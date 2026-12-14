@@ -376,15 +376,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // haul truck far below; he leans on the rail looking down, pointing, a coin viewer on its post beside him and a bench
   // on the paving behind him
   view: (s, f) => { const T = Td(-1.0, 0.08, VIEW.z + 0.7);
-    const cam = move({ pos: Td(-2.0, 3.5, VIEW.z - 2.0), look: Td(3, -10.5, VIEW.z + 17), fov: 50 }, { pos: Td(-1.95, 3.45, VIEW.z - 1.9), look: Td(3, -10.7, VIEW.z + 17), fov: 50 }, f, s.a, s.b);
+    const cam = move({ pos: Td(-1.95, 3.4, VIEW.z - 1.75), look: Td(3, -10.0, VIEW.z + 17), fov: 50 }, { pos: Td(-1.9, 3.35, VIEW.z - 1.65), look: Td(3, -10.2, VIEW.z + 17), fov: 50 }, f, s.a, s.b);
     return { light: "today", dof: 0, cam, flatSun: true,
-      fg: [{ kind: "viewer", p: Td(-1.65, 0.08, VIEW.z + 1.0), yaw: 0 }, { kind: "bench", p: Td(-0.6, 0.08, VIEW.z - 0.55), yaw: PI, w: 1.7 }],
+      fg: [{ kind: "viewer", p: Td(-1.65, 0.08, VIEW.z + 1.0), yaw: 0 }],
       people: [P("tourist", T, "beam", 0, { y0: 0.08, heading: 0.2, headTilt: 0.35, hw: [Td(-0.55, 1.18, VIEW.z + 1.6)] })],
       subjects: [["the visitor", head(T), 0.25]] }; },
   // used to be. Would you have moved?: the visitor turns to us at the railing, smiling, the pit behind him (the end card: the
   // mascot walks in at the left and smacks Subscribe; the visitor framed low so the card clears his hat)
   end: (s, f) => { const T = Td(-1.6, 0.08, VIEW.z - 0.6);
-    const cam = move({ pos: Td(-1.05, 1.75, VIEW.z - 6.4), look: Td(-1.0, 1.95, VIEW.z + 2), fov: 46 }, { pos: Td(-1.2, 1.75, VIEW.z - 6.0), look: Td(-1.15, 1.95, VIEW.z + 2), fov: 46 }, f, s.a, s.b);
+    const cam = move({ pos: Td(-1.05, 1.75, VIEW.z - 6.4), look: Td(-1.0, 1.68, VIEW.z + 2), fov: 46 }, { pos: Td(-1.2, 1.75, VIEW.z - 6.0), look: Td(-1.15, 1.68, VIEW.z + 2), fov: 46 }, f, s.a, s.b);
     return { light: "today", dof: 0.04, focus: head(T), cam,
       people: [P("tourist", T, "beam", 0.3, { y0: 0.08, heading: PI })],
       subjects: [["the visitor", head(T), 0.25]] }; },

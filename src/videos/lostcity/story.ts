@@ -82,6 +82,7 @@ export type St3 = {
   props?: Prop[];
   /** foreground stones near the lens (world x, z, radius), so no lower half is bare (Lake Mead fix 6) */
   fore?: [number, number, number][];
+  /** shot 7: the big house drawn as rooms (standing walls, earth floors; place.ts BIG_ROOMS) instead of the rubble ruin */ bigRooms?: boolean;
   /** houses that must be whole or fully out of the frame */ whole?: ("big" | "small" | "ridge")[];
 };
 
@@ -264,14 +265,19 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const hp = sroom(o[5], o[6]);
     return { light: "day", dof: 0, focus: t, shadowR: 60, cam: c, whole: ["small"],
       people: [P("harrington", hp, "smile")], subjects: [["harrington", head(hp), 0.25], ["the house", t, 6]] }; },
-  // ...more, one with over 100.: the big house's 118 rooms from its south-east corner, a slant view so the walls read as walls; two
-  // small figures at the near corner for size
-  big: (s, f) => { const t = gL(BIG.cx, BIG.cz), o = TU("bg", [140, 10, 34, 50, 0, 0.33]), c = mv(s, f, orb(t, o[0], o[1], o[2], o[3], o[4]), orb(t, o[0] - 4, o[1] + 1, o[2] - 1.5, o[3], o[4]));
-    // the two men stand on the open ground at the house's near edge, about where the picture's lower third begins (placed from the
-    // first frame's camera so they stay put)
-    const c0 = orb(t, o[0], o[1], o[2], o[3], o[4]), gx = c0.pos[0] + (t[0] - c0.pos[0]) * o[5], gz = c0.pos[2] + (t[2] - c0.pos[2]) * o[5], a = axes(gL(gx, gz), c0);
-    const p1 = gL(gx - a.rx * 2.2, gz - a.rz * 2.2), p2 = gL(gx - a.rx * 1.3 + a.tx * 0.4, gz - a.rz * 1.3 + a.tz * 0.4);
-    return { light: "day", dof: 0, focus: t, shadowR: 80, cam: c, whole: ["big"], people: [P("harrington", p1, "smile"), P("ccc1", p2, "beam")], subjects: [["the big house", t, 14], ["the men", head(p1), 0.3]] }; },
+  // ...more, one with over 100.: (Lost City review 3, shot 7: a pebble maze with no one house of rooms, the two men under the
+  // captions) the big house drawn as rooms (place.ts BIG_ROOMS: its 118 rooms with chest-high walls of big blocks and earth
+  // floors round an open plaza), seen whole from high over its south-east corner, much higher than shot 6's 32 degrees; the two
+  // men stand in its plaza, among the rooms, waving, so they sit well above the captions and give the house its size
+  big: (s, f) => { const o = TU("bg", [178, 52, 98, 50, 0, 15, -3, 1.5, 2]), o1 = TU("bg1", [176, 34, 9, 50, 1.0, 0.55, 5, 9]), t = gL(BIG.cx + o[6], BIG.cz + o[5]), pc = room(o1[6], o1[7]);
+    // a crane: close on the two men in a room at the far side, up and back over the whole house by the middle of the shot, then a
+    // slow drift round
+    const c0 = orb(pc, o1[0], o1[1], o1[2], o1[3], o1[4]), cW = orb(t, o[0], o[1], o[2], o[3], o[4]), cE = orb(t, o[0] - o[7], o[1], o[2] - o[8], o[3], o[4]), m = s.a + o1[5] * (s.b - s.a);
+    const c = f < m ? move(c0, cW, f, s.a, m) : move(cW, cE, f, m, s.b, (u) => u);
+    const a = axes(pc, c0), p1 = gL(pc[0] - a.rx * 0.55, pc[2] - a.rz * 0.55), p2 = gL(pc[0] + a.rx * 0.55, pc[2] + a.rz * 0.55);
+    return { light: "day", dof: 0, focus: t, shadowR: 80, cam: c, bigRooms: true, whole: f >= m - 4 ? ["big"] : [], fore: foreAt(cE, t[1], [[-0.85, -0.74, 0.24], [-0.55, -0.9, 0.36], [-0.22, -0.76, 0.22], [0.08, -0.93, 0.3], [0.32, -0.78, 0.26], [0.6, -0.9, 0.34], [0.86, -0.75, 0.24], [-0.05, -0.85, 0.18], [0.82, -0.95, 0.3]]),
+      people: [P("harrington", p1, "smile", 0, { wave: 1 }), P("ccc1", p2, "beam", 0, { wave: 1 })],
+      subjects: [["the big house", t, 14], ["harrington", head(p1), 0.25], ["the ccc man", head(p2), 0.25]] }; },
   // He named it Pueblo Grande de Nevada: Harrington writing it in his notebook, pleased, a low angle from the west, the sky behind
   named: (s, f) => { const hp = room(2, 5), c = mv(s, f, orb(hp, 250, 4, 3.3, 46, 1.25), orb(hp, 238, 4, 3.1, 46, 1.25)), w = writing("harrington", hp, c, 1.0);
     return { light: "day", dof: 0.35, focus: head(hp), cam: c, props: w.props, people: [P("harrington", hp, "beam", 0, { hw: w.hands })], subjects: [["harrington", head(hp), 0.25]] }; },
@@ -395,7 +401,9 @@ export const ITEMS = (): Item[] => ([
   { key: "1924", kind: "stamp", text: "1924", f0: W(1, "1924"), f1: B("y1924"), y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 150 },
   { key: "perkins", kind: "pill", text: "JOHN & FAY PERKINS", f0: W(1, "john"), f1: gs(Wc(1, "along")), y: 21, size: 74 },
   { key: "harr", kind: "pill", text: "MARK HARRINGTON", sub: "archaeologist", f0: W(2, "mark"), f1: B("gov"), y: 21, size: 74 },
-  { key: "100", kind: "stamp", text: "100+ ROOMS", f0: W(2, "100"), f1: B("big"), y: 21.5, rot: 3, bg: RED, fg: "#ffffff", size: 130 },
+  // (Lost City review 3: "no 100+ ROOMS label in the still" of shot 7) up from "one", as the crane shows the whole house, not
+  // only on the last word
+  { key: "100", kind: "stamp", text: "100+ ROOMS", f0: W(2, "one"), f1: B("big"), y: 21.5, rot: 3, bg: RED, fg: "#ffffff", size: 130 },
   { key: "pgn", kind: "pill", text: "PUEBLO GRANDE DE NEVADA", f0: W(3, "pueblo"), f1: B("named"), y: 21, size: 64 },
   { key: "dam", kind: "pill", text: "HOOVER DAM", f0: W(5, "hoover"), f1: A(6), y: 21, size: 86 },
   { key: "feb", kind: "stamp", text: "FEB. 1, 1935", f0: W(6, "february"), f1: B("dam"), y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 120 },
