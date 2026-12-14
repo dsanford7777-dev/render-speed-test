@@ -70,6 +70,8 @@ export const MU_LIFT = 0.35;
  *  whole between the frame top and the car in museum A, and whole under the PENSACOLA pill in museum B (Contact review 3, #25) */
 export const MU_MODEL: [number, number, number, number, number] = [-3, 5.8, -4, 0.6, 0.12];
 export const MU_BENCH: [number, number, number] = [9.5, 4.5, 1.84];
+/** (round 5 group 3) a second bench near museum B's lens (bottom right of that frame): x, z, yaw */
+export const MU_BENCH2: [number, number, number] = [13.2, 18.1, 0.69];
 
 export const SUN_DAY: V3 = [0.5, 0.7, 0.45];
 

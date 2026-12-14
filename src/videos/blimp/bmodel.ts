@@ -293,14 +293,22 @@ export class Blimp {
     // board from near the floor to the window band, the two outlines one above the other, and no writing on it, so the close
     // shot holds the whole board in the 9:16 frame and its lower part fills the bottom of the picture
     { const BW = 0.8, BH = 1.2, BX = -2.07, BY0 = 0.08, BZ = hw - 0.09, PX = 384, PY = 576, ppy = PY / BH;
-      const VS = 0.98, vest = (g: CanvasRenderingContext2D, cx: number, oy: number) => { const Y = (y: number) => oy + (y - 70) * VS, X = (x: number) => cx + x * VS;
-        g.strokeStyle = "#e8b62a"; g.lineWidth = 9; g.setLineDash([22, 12]); g.beginPath();
-        g.moveTo(X(-34), Y(70)); g.quadraticCurveTo(X(0), Y(112), X(34), Y(70)); g.lineTo(X(80), Y(92)); g.lineTo(X(74), Y(300)); g.quadraticCurveTo(X(40), Y(326), X(10), Y(300)); g.lineTo(X(8), Y(150));
-        g.lineTo(X(-8), Y(150)); g.lineTo(X(-10), Y(300)); g.quadraticCurveTo(X(-40), Y(326), X(-74), Y(300)); g.lineTo(X(-80), Y(92)); g.closePath();
-        g.fillStyle = "rgba(232,182,42,0.28)"; g.fill(); g.stroke(); g.setLineDash([]);
-        // the painted vest's buckled straps, so the empty outline reads as a life jacket that is gone
-        g.strokeStyle = "rgba(232,182,42,0.8)"; g.lineWidth = 7; for (const y of [200, 250]) { g.beginPath(); g.moveTo(X(-72), Y(y)); g.lineTo(X(72), Y(y)); g.stroke(); g.strokeRect(X(-10), Y(y - 9), 20 * VS, 18 * VS); } };
-      const tops = [30, 302];
+      // (Contact review 4, #18 B: two narrow lobes split down the middle read as shoe soles or footprints) each outline is now a
+      // whole vest's silhouette: two shoulder straps either side of a deep V neck, scooped armholes, a broad body with rounded
+      // hem corners, a closed front with a dashed centre seam, two buckled straps across and a collar band round the V
+      const VS = 0.86, vest = (g: CanvasRenderingContext2D, cx: number, oy: number) => { const Y = (y: number) => oy + y * VS, X = (x: number) => cx + x * VS;
+        const path = () => { g.beginPath(); g.moveTo(X(-30), Y(0)); g.lineTo(X(0), Y(118)); g.lineTo(X(30), Y(0)); g.lineTo(X(66), Y(0)); g.lineTo(X(70), Y(34));
+          g.quadraticCurveTo(X(74), Y(112), X(128), Y(118)); g.lineTo(X(128), Y(262)); g.quadraticCurveTo(X(128), Y(290), X(100), Y(290)); g.lineTo(X(-100), Y(290));
+          g.quadraticCurveTo(X(-128), Y(290), X(-128), Y(262)); g.lineTo(X(-128), Y(118)); g.quadraticCurveTo(X(-74), Y(112), X(-70), Y(34)); g.lineTo(X(-66), Y(0)); g.closePath(); };
+        path(); g.fillStyle = "rgba(232,182,42,0.34)"; g.fill();
+        g.strokeStyle = "#f0c030"; g.lineWidth = 10; g.lineJoin = "round"; g.setLineDash([26, 10]); path(); g.stroke();
+        // the collar band round the V and the shoulder seams
+        g.lineWidth = 6; g.setLineDash([14, 8]); g.beginPath(); g.moveTo(X(-48), Y(0)); g.lineTo(X(0), Y(150)); g.lineTo(X(48), Y(0)); g.stroke();
+        // the closed front's centre seam, from the V to the hem
+        g.beginPath(); g.moveTo(X(0), Y(150)); g.lineTo(X(0), Y(290)); g.stroke(); g.setLineDash([]);
+        // two buckled straps across the body
+        g.strokeStyle = "rgba(240,192,48,0.9)"; g.lineWidth = 8; for (const y of [190, 245]) { g.beginPath(); g.moveTo(X(-124), Y(y)); g.lineTo(X(124), Y(y)); g.stroke(); g.strokeRect(X(-13), Y(y - 11), 26 * VS, 22 * VS); } };
+      const tops = [24, 300];
       const bt = ctex("blJacketBoard2", PX, PY, (g) => { g.fillStyle = "#8a8f86"; g.fillRect(0, 0, PX, PY); g.strokeStyle = "#4a4e48"; g.lineWidth = 10; g.strokeRect(5, 5, PX - 10, PY - 10);
         for (const ty of tops) vest(g, PX / 2, ty); });
       const bd = new THREE.Mesh(new THREE.PlaneGeometry(BW, BH), lam("blJBoardM", () => ({ map: bt }))); bd.position.set(BX, BY0 + BH / 2, BZ); bd.rotation.y = Math.PI; I.add(bd); this.board.push(bd);
