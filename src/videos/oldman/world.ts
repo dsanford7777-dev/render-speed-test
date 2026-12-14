@@ -297,11 +297,18 @@ export class OmWorld {
     // cone read as a torch beam)
     { const jm = new THREE.MeshBasicMaterial({ color: "#eef4f8", transparent: true, opacity: 0.85, depthWrite: false });
       tool("jet", [Object.assign(new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.006, 1, 10, 1, true).translate(0, 0.5, 0), jm), { renderOrder: 5 })]);
-      const sp: THREE.Mesh[] = [Object.assign(new THREE.Mesh(new THREE.SphereGeometry(0.06, 14, 8).scale(1.4, 0.45, 1.4), jm), { renderOrder: 5 })];
-      for (let i = 0; i < 9; i++) { const a = (i / 9) * Math.PI * 2 + 0.3, el = 0.55 + 0.35 * ((i * 7) % 3) / 2, l = 0.12 + 0.06 * ((i * 5) % 3) / 2;
-        const d = V(Math.cos(a) * Math.cos(el), Math.sin(el), Math.sin(a) * Math.cos(el));
-        const st = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.009, l, 6).translate(0, l / 2 + 0.02, 0), jm); st.quaternion.setFromUnitVectors(V(0, 1, 0), d); st.renderOrder = 5; sp.push(st);
-        const dr = new THREE.Mesh(new THREE.SphereGeometry(0.013, 8, 6), jm); dr.position.copy(d.clone().multiplyScalar(l + 0.03)); dr.renderOrder = 5; sp.push(dr); }
+      // a foam rim of overlapping flat blobs of different sizes round the impact, a low mound in it, and a few short teardrop
+      // streaks leaving it low and fast: no sticks, no ball tips (contact review 4: it read as a dandelion clock)
+      const sp: THREE.Mesh[] = [], rnd = (i: number) => { const x = Math.sin(i * 91.7 + 3.1) * 43758.5; return x - Math.floor(x); };
+      const blob = (r: number, sx: number, sy: number, sz: number, x: number, y: number, z: number, ry = 0) => { const m = Object.assign(new THREE.Mesh(new THREE.SphereGeometry(r, 12, 8).scale(sx, sy, sz), jm), { renderOrder: 5 }); m.position.set(x, y, z); m.rotation.y = ry; sp.push(m); };
+      blob(0.05, 1.3, 0.8, 1.2, 0, 0.012, 0);
+      for (let i = 0; i < 11; i++) { const a = (i / 11) * Math.PI * 2 + 0.4 * rnd(i), d = 0.055 + 0.05 * rnd(i + 20), r = 0.016 + 0.022 * rnd(i + 40);
+        blob(r, 1.2 + 0.5 * rnd(i + 60), 0.42, 0.9, Math.cos(a) * d, 0.006 + 0.004 * rnd(i + 80), Math.sin(a) * d * 0.9, rnd(i) * 3); }
+      for (let i = 0; i < 7; i++) { const a = (i / 7) * Math.PI * 2 + 0.7 + 0.3 * rnd(i + 5), el = 0.5 + 0.5 * rnd(i + 9), l = 0.05 + 0.05 * rnd(i + 13), d0 = 0.07 + 0.03 * rnd(i + 17);
+        const d = V(Math.cos(a) * Math.cos(el), Math.sin(el), Math.sin(a) * Math.cos(el)), w = 0.009 + 0.006 * rnd(i + 25);
+        const dr = new THREE.Mesh(new THREE.SphereGeometry(w, 8, 6).scale(1, 2.2 + 1.2 * rnd(i + 30), 1), jm); dr.quaternion.setFromUnitVectors(V(0, 1, 0), d);
+        dr.position.copy(d.clone().multiplyScalar(d0 + l * 0.5)); dr.renderOrder = 5; sp.push(dr); }
+      for (const m of sp) { m.position.multiplyScalar(1.9); m.position.y += 0.05; m.scale.multiplyScalar(1.9); }
       tool("splash", sp); }
     tool("mist", [Object.assign(new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.8, 20, 1, true).rotateX(Math.PI).translate(0, 0.4, 0), new THREE.MeshBasicMaterial({ color: "#e8eef2", transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide })), { renderOrder: 5 })]);
     tool("tank", [new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.36, 14).translate(0, 0.18, 0), M("omTank", "#d84a2a")), new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.12, 8).translate(0, 0.42, 0), dark)]);

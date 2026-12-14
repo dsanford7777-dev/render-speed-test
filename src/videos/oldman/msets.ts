@@ -292,8 +292,14 @@ export const buildRods = (gone: boolean, surf?: (x: number, z: number) => number
       const m = seam(pts, 0.05, ep); m.name = "epoxy"; G.add(m); }); }
   // (gone: the old epoxy is on the scar, buildScar)
   // moss on the forehead's top near the brow (dark green patches lying on the rock; the caretakers sprayed it off)
-  if (!gone) { const l: Fol = []; for (let i = 0; i < 16; i++) { const a = i * 2.4, r = 0.12 + 0.5 * rr(i * 3.3); l.push({ g: rockGeo(0.09 + 0.07 * rr(i * 4.4), i + 950, 1, 0.35), m: M4(-0.7 + r * Math.cos(a) * 0.6, 0.175, -1.6 + r * Math.sin(a), rr(i) * 6, 1), tint: 0.85 + 0.3 * rr(i) }); }
-    const mo = new THREE.Mesh(mergeFacets(l), M("omMoss", "#55683a")); mo.name = "moss"; G.add(mo); }
+  // a cushion of many small rounded clumps of uneven height (tall near the middle of each lobe, a ragged fringe of single tufts
+  // round it), tinted from dark to bright, so the top is soft and bumpy and not a stack of flat plates (contact review 4)
+  if (!gone) { const l: Fol = [], lobes: [number, number, number, number][] = [[-0.7, -1.6, 0.34, 46], [-0.42, -1.38, 0.2, 22], [-0.95, -1.82, 0.22, 24]]; let n = 0;
+    lobes.forEach(([cx, cz, R, k], j) => { for (let i = 0; i < k; i++, n++) { const a = i * 2.39 + j * 1.3, u = Math.sqrt((i + 0.5) / k), r = R * u * (0.85 + 0.3 * rr(n * 2.9)), hh = (1.5 - u) * (0.7 + 0.6 * rr(n * 5.3));
+      l.push({ g: rockGeo(0.03 + 0.022 * rr(n * 4.1 + 7), n + 950, 1, 1.0), m: M4(cx + r * Math.cos(a), 0.165 + 0.02 * hh, cz + r * Math.sin(a) * 0.85, rr(n) * 6, 1, 0.8 + 0.9 * hh), tint: 0.62 + 0.62 * rr(n * 1.7) + 0.12 * hh }); } });
+    for (let i = 0; i < 16; i++, n++) { const a = i * 2.4 + 0.5, r = 0.38 + 0.3 * rr(i * 3.3);
+      l.push({ g: rockGeo(0.022 + 0.014 * rr(n * 4.1), n + 950, 1, 0.9), m: M4(-0.7 + r * Math.cos(a) * 0.95, 0.17, -1.6 + r * Math.sin(a) * 0.85, rr(n) * 6, 1, 0.9), tint: 0.7 + 0.35 * rr(n) }); }
+    const mo = new THREE.Mesh(mergeFacets(l), M("omMoss", "#5a6e3a")); mo.name = "moss"; G.add(mo); }
   // the crew's wider moss (crew shot only, st.moss "crew"): ragged mats of small dark tufts where one man pushes his broom and
   // the other scrubs on his knees, and a little heap of loosened moss pushed up ahead of the broom
   if (!gone) { const l: Fol = [], spots: [number, number, number, number][] = [[-0.33, -1.45, 0.5, 46], [-0.6, -2.15, 0.4, 28], [-0.95, -2.45, 0.42, 30], [0.35, -1.05, 0.4, 26], [0.55, -2.0, 0.36, 22], [-1.3, -1.0, 0.4, 24], [0.9, -0.3, 0.4, 20]];
@@ -574,6 +580,17 @@ export function buildNotch(): NotchSet {
   const bridge = buildBridge(BRIDGE.L); bridge.position.set(ox + BRIDGE.x, BRIDGE.y, BRIDGE.z); G.add(bridge);
   const car = buildCar(); car.position.set(ox + ROAD.carX, groundY(ROAD.carX, ROAD.carZ) + 0.06, ROAD.carZ); G.add(car);
   const sign = buildRouteSign(2.1); sign.position.set(ox + ROAD.signX, groundY(ROAD.signX, ROAD.signZ), ROAD.signZ); G.add(sign);
+  // the road's verge (contact review 4, #14: the route-sign picture was bare mown lawn): a gravel shoulder beside the asphalt, a
+  // galvanized guard rail on steel posts along its outer edge, a patch of gravel round the sign's foot, and stones on the shoulder
+  { const gx0 = ROAD.x + ROAD.w / 2 - 0.2, gx1 = gx0 + 3.1, z0 = -110, z1 = -10, nz = 50, g = new THREE.PlaneGeometry(gx1 - gx0, z1 - z0, 4, nz); g.rotateX(-Math.PI / 2); const p = g.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < p.count; i++) { const x = gx0 + (p.getX(i) + (gx1 - gx0) / 2), z = z0 + (p.getZ(i) + (z1 - z0) / 2) + 0; p.setXYZ(i, ox + x + 0.18 * Math.sin(z * 0.37), groundY(x, z) + 0.035, z); }
+    g.computeVertexNormals(); const gm = new THREE.Mesh(g, M("omGravel", "#a39a8a")); gm.receiveShadow = true; gm.layers.set(NOINK); G.add(gm);
+    const ap = new THREE.Mesh(new THREE.CircleGeometry(1.1, 18).rotateX(-Math.PI / 2).scale(1.3, 1, 1), M("omGravel2", "#9a9182")); ap.position.set(ox + ROAD.signX, groundY(ROAD.signX, ROAD.signZ) + 0.03, ROAD.signZ); ap.layers.set(NOINK); G.add(ap);
+    const rail = new THREE.Group(), rx = gx1 + 0.45, steel = M("omGuardRail", "#b9bec3"), post = M("omGuardPost", "#6c7076");
+    for (let z = z0; z <= z1; z += 2) { const y = groundY(rx, z), pm = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.85, 0.1), post); pm.position.set(ox + rx, y + 0.4, z); rail.add(pm); }
+    for (let z = z0; z < z1; z += 4) { const y = groundY(rx, z + 2), bm = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.3, 4.02), steel); bm.position.set(ox + rx - 0.08, y + 0.66, z + 2); rail.add(bm);
+      const rib = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.08, 4.02), steel); rib.position.set(ox + rx - 0.1, y + 0.66, z + 2); rail.add(rib); }
+    rail.traverse((o) => { o.castShadow = false; }); rail.layers.set(NOINK); rail.traverse((o) => o.layers.set(NOINK)); G.add(rail); }
   // ---- the cloud bank (May 2003): soft grey cloud cards across the mountainside, turned to the lake ----
   const clouds: THREE.Mesh[] = [];
   for (let i = 0; i < 9; i++) { const tx = cloudHD(40 + i, { lit: "#d4d8da", mid: "#bcc2c6", shade: "#a2a8ae" }), w = 520 + 160 * rr(i * 3.3);
