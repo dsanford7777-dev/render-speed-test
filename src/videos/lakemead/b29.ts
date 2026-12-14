@@ -131,9 +131,20 @@ const triMap = (m: THREE.MeshLambertMaterial, tile: number, key: string) => { co
   m.onBeforeCompile = (sh, r) => { prev.call(m, sh, r);
     // declarations prepended once (the shared tone patch may repeat <common>)
     sh.vertexShader = "varying vec3 vB29P; varying vec3 vB29N;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvB29P = position; vB29N = normal;");
-    sh.fragmentShader = "varying vec3 vB29P; varying vec3 vB29N; uniform float uMus;\n" + sh.fragmentShader.replace("#include <map_fragment>", `#ifdef USE_MAP
+    sh.fragmentShader = "varying vec3 vB29P; varying vec3 vB29N; uniform float uMus; uniform float uMac;\n" + sh.fragmentShader.replace("#include <map_fragment>", `#ifdef USE_MAP
   vec3 tb = pow(abs(normalize(vB29N)), vec3(10.0)); tb /= (tb.x + tb.y + tb.z); float s = ${(1 / tile).toFixed(4)};
   vec4 tt = texture2D(map, vB29P.zy * s) * tb.x + texture2D(map, vB29P.xz * s) * tb.y + texture2D(map, vB29P.xy * s) * tb.z;
+  // (Lake Mead fix 14: in the close-up on the engine the striped shell mat, a few pixels a shell, read as a zigzag chevron or seed
+  // print, three rounds running) close up, the crust under the shell clusters is drawn as packed round lumps 4-6 cm across, overlapping,
+  // each domed and lit on top, dark in the hollows between them, in brown and tan: crusty lumps, no stripes at all
+  if (uMac > 0.5) { vec3 cp = vB29P * 15.0, ci = floor(cp), cf = fract(cp); float best = 0.0; vec3 bn = vec3(0.0), bh = vec3(0.5);
+    for (int a = -1; a <= 1; a++) for (int b = -1; b <= 1; b++) for (int c = -1; c <= 1; c++) { vec3 o = vec3(float(a), float(b), float(c));
+      vec3 h = fract(sin(vec3(dot(ci + o, vec3(127.1, 311.7, 74.7)), dot(ci + o, vec3(269.5, 183.3, 246.1)), dot(ci + o, vec3(113.5, 271.9, 124.6)))) * 43758.5453);
+      float rad = 0.5 + 0.3 * h.z; vec3 rr = (cf - (o + 0.2 + 0.6 * h)) / rad; float dm = 1.0 - dot(rr, rr);
+      if (dm > best) { best = dm; bn = rr; bh = h; } }
+    float dome = sqrt(max(best, 0.0)), lit = clamp(0.8 + 0.75 * bn.y, 0.35, 1.5), edge = smoothstep(0.0, 0.12, best);
+    vec3 avgM = vec3(${MUS_AVG.map((v) => v.toFixed(4)).join(", ")}) * vec3(1.0 + 0.35 * bh.y, 1.0 + 0.1 * bh.y, 1.0 - 0.15 * bh.y);
+    tt.rgb = avgM * mix(0.22, (0.55 + 0.9 * dome) * lit * (0.7 + 0.6 * bh.x), edge); }
   // far off, where one shell would be a few pixels, the crust is drawn as soft lumps (clumps of shells) on its average colour,
   // never as a sandpaper of sub-pixel shells (Lake Mead review 4: the crust read as sandpaper or gravel in the wide shots)
   { float px = length(fwidth(vB29P)) * s; float far = smoothstep(0.010, 0.03, px);
@@ -147,11 +158,13 @@ const triMap = (m: THREE.MeshLambertMaterial, tile: number, key: string) => { co
 #endif`).replace("#include <opaque_fragment>", `{ float lo = dot(outgoingLight, vec3(0.3, 0.59, 0.11)), ld = max(dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11)), 1e-3);
   outgoingLight = mix(outgoingLight, max(diffuseColor.rgb * (lo / ld), diffuseColor.rgb * 0.55), uMus * 0.8); } // the crust's own colour in the shade too (Lake Mead review 2: shaded sides read as bare blue-grey metal)
 #include <opaque_fragment>`);
-    sh.uniforms.uMus = U_MUS;
+    sh.uniforms.uMus = U_MUS; sh.uniforms.uMac = U_MAC;
   };
   m.customProgramCacheKey = () => key; return m;
 };
 const U_MUS = { value: 0 };
+/** (Lake Mead fix 14) 1 in the close-up on the engine (macro): the crust drawn as rounded lumps, not the striped shell mat */
+const U_MAC = { value: 0 };
 /** the crust on the small engine parts (no vertex colours): the same shells, the same triplanar mapping */
 const CRUST_M = () => triMap(lam("lmCrustM", () => ({ color: "#9a8670", flatShading: true, map: musselTex(), side: THREE.DoubleSide })) as THREE.MeshLambertMaterial, 1.5, "lmCrustTri2");
 /** (Lake Mead fix 13: a glazed nose of green panes in a crust lattice read as a pineapple or a barrel, then as a glass globe)
@@ -329,7 +342,7 @@ export class B29 {
       for (let k = 0; k < pa.count; k++) { const x = pa.getX(k), y = pa.getY(k), z = pa.getZ(k), n = 0.85 + 0.15 * Math.sin(x * 3.1 + 1) * Math.sin(z * 2.7 + 2); pa.setXYZ(k, x * n * 1.3, y * n * 0.8, z * n); }
       rg.computeVertexNormals(); this.finRock = new THREE.Mesh(rg, CRUST_M()); this.finRock.castShadow = this.finRock.receiveShadow = true; this.finRock.visible = false; this.body.add(this.finRock);
       const sm = lam("lmSiltHeap3", () => ({ color: "#5e5848", flatShading: true })); // lumpy, a little darker than the lit bed (smooth, it read as a pale blob)
-      for (const [sx, sy, sz] of [[0.75, 0.32, 2.4], [0.6, 0.28, 1.0]]) { const hg = new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), hp = hg.attributes.position as THREE.BufferAttribute; for (let k = 0; k < hp.count; k++) { const x = hp.getX(k), y = hp.getY(k), z = hp.getZ(k), n = 1 + 0.16 * Math.sin(x * 7.1 + z * 3.3) * Math.sin(z * 5.3 + 1) + 0.1 * Math.sin(x * 13 - z * 11); hp.setXYZ(k, x * n, y * n, z * n); } hg.computeVertexNormals(); const h = new THREE.Mesh(hg, sm); h.scale.set(sx, sy, sz); h.receiveShadow = true; h.layers.set(NOINK); h.visible = false; this.body.add(h); this.finHeaps.push(h); } }
+      for (const [sx, sy, sz] of [[0.75, 0.32, 2.4], [0.6, 0.28, 1.0]]) { const hg = new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), hp = hg.attributes.position as THREE.BufferAttribute; for (let k = 0; k < hp.count; k++) { const x = hp.getX(k), y = hp.getY(k), z = hp.getZ(k), n = 1 + 0.16 * Math.sin(x * 7.1 + z * 3.3) * Math.sin(z * 5.3 + 1) + 0.1 * Math.sin(x * 13 - z * 11); hp.setXYZ(k, x * n, y * n, z * n); } hg.computeVertexNormals(); const h = new THREE.Mesh(hg, sm); h.scale.set(sx, sy, sz); h.receiveShadow = true; h.layers.set(NOINK); h.visible = false; this.finHeaps.push(h); /* (Lake Mead fix 14: lit by the shallow light, the silt heap at the fin's broken foot read as a pale cloth sack beside it) kept out of the scene: the foot sunk in the bed alone */ } }
     // insignia on both sides of the rear fuselage, the left upper wing, the right lower wing
     { const mk = (w: number, h: number) => new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: starTex(), transparent: true, alphaTest: 0.3, fog: true, polygonOffset: true, polygonOffsetFactor: -2 }));
       for (const s of [-1, 1]) { const d = mk(3.4, 1.7); d.position.set(-7.0, 0.15, s * 1.47); d.rotation.y = s > 0 ? 0 : Math.PI; this.body.add(d); this.decals.push(d); }
@@ -360,11 +373,12 @@ export class B29 {
       // them, so the engine's round face and its stubs read under the shells
       if (z === ENG_Z[2]) { const L: { m: THREE.Matrix4; c: number }[] = [], S = 2.5, V = (a: number, b: number, c: number) => new THREE.Vector3(a, b, c);
         const r0 = (x: number) => (x > x0 - 0.5 ? 0.66 + ((x0 - x) / 0.5) * 0.1 : 0.76 - ((x0 - 0.5 - x) / (x0 - 0.5 - leX(z) - 0.2)) * 0.07);
-        // the cowling: heaps of every size over its top, outboard flank and lower front (th from the top, + outboard)
-        for (let k = 0; k < 46; k++) { const q = (j: number) => h3(k * 0.37 + j, 7.1, j * 1.3), x = x0 - 0.06 - q(1) * (x0 - leX(z) - 0.3), th = -0.7 + q(2) * 2.9, r = r0(x);
+        // the cowling: heaps of every size over its top, outboard flank and lower front (th from the top, + outboard); (Lake Mead fix 14) more
+        // than twice as many, so clusters of shells cover most of it and the lumpy crust shows only between them
+        for (let k = 0; k < 200; k++) { const q = (j: number) => h3(k * 0.37 + j, 7.1, j * 1.3), x = x0 - 0.06 - q(1) * (x0 - leX(z) - 0.3), th = -0.7 + q(2) * 2.9, r = r0(x);
           heap(L, V(x, y + r * Math.cos(th), r * Math.sin(th)), V(0, Math.cos(th), Math.sin(th)), 0.07 + 0.13 * q(3), S, k + 1); }
         // the lip: heaps round the cowling's round front edge, a few gaps
-        for (let k = 0; k < 18; k++) { if (h3(k, 5, 1) < 0.2) continue; const th = (k / 18) * Math.PI * 2 + 0.2 * h3(k, 2, 3);
+        for (let k = 0; k < 24; k++) { if (h3(k, 5, 1) < 0.1) continue; const th = (k / 24) * Math.PI * 2 + 0.2 * h3(k, 2, 3);
           heap(L, V(x0 + 0.05, y + 0.7 * Math.cos(th), 0.7 * Math.sin(th)), V(0.5, Math.cos(th), Math.sin(th)), 0.07 + 0.05 * h3(k, 9, 2), S, 100 + k); }
         // the hub (a cone along +x from 0.155 behind the prop's centre) and the four blade stubs, turned as pose() turns the stopped prop
         const P = V(x0 + 0.1, y, 0), A0 = Math.PI / 4 + 0.2 * 2;
@@ -372,6 +386,8 @@ export class B29 {
         for (let k = 0; k < 4; k++) { const a = (k * Math.PI) / 2 + 0.4 + A0, d = V(0, Math.cos(a), Math.sin(a));
           for (const [u, R] of [[0.38, 0.1], [0.5, 0.09]]) heap(L, P.clone().addScaledVector(d, u).add(V(0.04, 0, 0)), V(1, 0, 0).addScaledVector(d, 0.2), R, S, 300 + k * 7 + u * 10);
           heap(L, P.clone().addScaledVector(d, 0.57), d, 0.07, S, 400 + k); }
+        // (Lake Mead fix 14) clusters on the round face itself, between the stubs, so the face reads crusted with shells too
+        for (let k = 0; k < 14; k++) { const th = k * 2.39996, rr = 0.25 + 0.3 * h3(k, 4.4, 8.8); heap(L, V(x0 + 0.03, y + rr * Math.cos(th), rr * Math.sin(th)), V(1, 0, 0), 0.06 + 0.05 * h3(k, 1.7, 2.9), S, 600 + k); }
         const im = shellMesh(L, shellGeo(), 1.35); E.add(im); this.macro.push(im); }
     });
     // (Lake Mead fix 13: in the view of the engine on the wing the crust was a fine sandy speckle, no shell to be seen) heaps of
@@ -425,7 +441,7 @@ export class B29 {
         bb.children.forEach((piece, j) => (piece.visible = (q.skin ?? "metal") !== "metal" && j < (q.skin === "mussel" ? 1 : 2))); /* (Lake Mead fix 10: close up, two-piece crusted stubs read as a big crossed paddle) one short stub each */ } }); }); // (Lake Mead fix 9: after the hit, the curled blades seen from above read as little planes or birds) on the crashing plane the blades are gone, the hub only
     this.discs.forEach((d) => { d.visible = sp > 0.4; (d.material as THREE.MeshBasicMaterial).opacity = Math.min(1, (sp - 0.4) * 2.5); });
     const en = q.engines ?? [true, true, true, true]; this.engs.forEach((e, i) => (e.visible = en[i]));
-    this.down = !!q.finDown; this.stub.visible = this.down; for (const m of this.finWhole) m.visible = !this.down; for (const m of this.finTop) m.visible = this.down; this.finRock.visible = this.down; for (const m of this.macro) m.visible = q.macro === true && q.skin === "mussel"; for (const m of this.clumps) m.visible = q.macro === "a" && q.skin === "mussel"; for (const h of this.finHeaps) h.visible = this.down;
+    this.down = !!q.finDown; this.stub.visible = this.down; for (const m of this.finWhole) m.visible = !this.down; for (const m of this.finTop) m.visible = this.down; this.finRock.visible = this.down; for (const m of this.macro) m.visible = q.macro === true && q.skin === "mussel"; U_MAC.value = q.macro === true && q.skin === "mussel" ? 1 : 0; for (const m of this.clumps) m.visible = q.macro === "a" && q.skin === "mussel"; for (const h of this.finHeaps) h.visible = this.down;
     if (q.finDown) { // (Lake Mead fix 12: lying near flat with its chord running away from the cameras behind the tail, it showed
       // as a triangle, then a plank edge-on) fallen on its side behind the tail, its chord across the view from behind, its torn
       // foot sunk in a heap of silt on the near side, the fin leaning far back toward the tail with its top propped on a crusted
