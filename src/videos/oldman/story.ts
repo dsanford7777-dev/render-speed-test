@@ -257,14 +257,17 @@ const HUNG_LIP: V3 = FL(-5.25, -3.15, HUNG_Z);
 const HUNG_CABLE: V3[] = [FL(6.2, 0.3, HUNG_Z), FL(3.6, 0.45, HUNG_Z), FL(-1.2, 0.35, HUNG_Z), FL(-2.95, -0.2, HUNG_Z), FL(-4.3, -1.25, HUNG_Z), FL(-5.15, -2.45, HUNG_Z), HUNG_LIP];
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
-  // This stone face was bolted to a mountain for nearly ninety years, and later glued.: the face in profile against the sky,
-  // from below; on "to a mountain" a whip to a high view from out over the valley: the face on the top of its cliff, the cliff
+  // This stone face was bolted to a mountain for nearly ninety years, and later glued.: the face in profile from the cliff's
+  // south side, a little above it; on "to a mountain" a whip to a high view from out over the valley: the face on the top of its cliff, the cliff
   // dropping away under it to the forest; on "ninety years" to the tie rods and turnbuckles across the forehead's top, the far
   // side of the notch beyond (sharp, not blurred); on "and later glued" low along the long crack and its grey epoxy, the crack
   // running from the bottom of the frame up the forehead's top
   hook: (s, f) => {
-    if (f < H2) { const cam = move(prof(54, 0, 30), prof(49, -2, 30), f, s.a, H2);
-      return { light: "summer", dof: 0.02, focus: FC, cam, subjects: [["the face", FACE_PT, 5]] }; }
+    // (contact review 4: the low view up the slab's straight left edge read as concrete, and #3b used the same view) from the
+    // cliff's south side instead, a little above the face, the face looking screen LEFT out over the notch with the rocky
+    // wall dropping under it; the sun swung round to this side so the face is lit (the only mirrored view of the Short)
+    if (f < H2) { const cam = move({ pos: FL(-20, 2, 48), look: FL(-4, -11, 0), fov: 34 }, { pos: FL(-19, 1.5, 45.5), look: FL(-4, -11, 0), fov: 34 }, f, s.a, H2);
+      return { light: "summer", dof: 0.02, focus: FC, cam, sun: [-0.55, 0.7, 0.45], subjects: [["the face", FACE_PT, 5]] }; }
     if (f < H3) { const cam = move({ pos: FL(-24, 14, -92), look: FL(-3, -17, 0), fov: 34 }, { pos: FL(-22, 13.5, -86), look: FL(-3, -17, 0), fov: 34 }, f, H2, H3);
       return { light: "summer", dof: 0.0, focus: FC, cam, subjects: [["the face", FACE_PT, 5]] }; }
     // (contact review 3: from behind, the rods ran across bare ground off both edges: now from the near side, above the
