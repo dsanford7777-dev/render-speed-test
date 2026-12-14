@@ -381,17 +381,26 @@ const notebook = () => { const g = new THREE.Group(); const pg = new THREE.Mesh(
 /** a newspaper held open (0.58 m tall, the paper's own proportions) */
 const newspaper = () => { const g = new THREE.Group(); const t = paperTex(); const pg = new THREE.Mesh(new THREE.PlaneGeometry(0.45, 0.58), new THREE.MeshLambertMaterial({ map: t, emissive: "#ffffff", emissiveIntensity: 0.4, emissiveMap: t })); pg.position.z = 0.004; g.add(pg);
   const bk = new THREE.Mesh(new THREE.PlaneGeometry(0.45, 0.58), M("lcPaperB", "#d8d0bc")); bk.rotation.y = Math.PI; g.add(bk); return g; };
-/** a crate of finds: a slatted wooden box (planks with gaps, corner posts) with painted pots standing in it, their necks
- *  showing over the top (Lost City review 1: a plain box read as cardboard) */
-const crate = () => { const g = new THREE.Group(), b = new Batch(), wd = M("lcCrate", "#8a6236", { flatShading: true }), wd2 = M("lcCrate2", "#6e4c2a", { flatShading: true }), in2 = M("lcCrateIn", "#4e3826");
-  b.add(new THREE.BoxGeometry(0.58, 0.02, 0.4), wd2, new THREE.Matrix4().makeTranslation(0, 0.02, 0));
-  for (const [x, z, sx, sz] of [[0, -0.2, 0.62, 0.025], [0, 0.2, 0.62, 0.025], [-0.3, 0, 0.025, 0.42], [0.3, 0, 0.025, 0.42]] as [number, number, number, number][])
-    for (let l = 0; l < 3; l++) b.add(new THREE.BoxGeometry(sx, 0.085, sz), l % 2 ? wd : wd2, new THREE.Matrix4().makeTranslation(x, 0.07 + l * 0.11, z));
-  for (const [x, z] of [[-0.3, -0.2], [0.3, -0.2], [-0.3, 0.2], [0.3, 0.2]]) b.add(new THREE.BoxGeometry(0.045, 0.34, 0.045), wd2, new THREE.Matrix4().makeTranslation(x, 0.17, z));
-  b.add(new THREE.BoxGeometry(0.56, 0.01, 0.38), in2, new THREE.Matrix4().makeTranslation(0, 0.3, 0));
-  b.build(g);
-  for (const [x, z, sc] of [[-0.14, -0.04, 0.85], [0.13, 0.05, 0.75], [0.0, 0.1, 0.6]] as [number, number, number][]) { const p = pot(); p.scale.setScalar(sc); p.position.set(x, 0.08, z); g.add(p); }
-  shadowAll(g); return g; };
+/** a crate of finds: a plain open packing crate of wide planks (no gaps between them, so nothing shows through like a drawer
+ *  slot), corner battens, packed to the rim with straw for the pots (round-4 group 10, review 3 fault 13: the slatted crate
+ *  with pot rims in it read as a chest of drawers with a ring on top). 0.72 x 0.5 m, 0.42 m high; its front faces +z */
+const crate = () => { const g = new THREE.Group(), b = new Batch(), wd = M("lcCrate", "#9a7040", { flatShading: true }), wd2 = M("lcCrate2", "#8a6236", { flatShading: true }), bat = M("lcCrateBat", "#6e4c2a", { flatShading: true });
+  const W = 0.72, D = 0.5, H = 0.42, ph3 = H / 3;
+  b.add(new THREE.BoxGeometry(W, 0.03, D), bat, new THREE.Matrix4().makeTranslation(0, 0.015, 0));
+  // four sides, three wide planks each, edge to edge (a hairline shade change only, no gap)
+  for (const [x, z, sx, sz] of [[0, -D / 2, W, 0.022], [0, D / 2, W, 0.022], [-W / 2, 0, 0.022, D], [W / 2, 0, 0.022, D]] as [number, number, number, number][])
+    for (let l = 0; l < 3; l++) b.add(new THREE.BoxGeometry(sx, ph3 - 0.004, sz), l % 2 ? wd2 : wd, new THREE.Matrix4().makeTranslation(x, ph3 / 2 + l * ph3, z));
+  // corner battens, a little proud of the planks
+  for (const [x, z] of [[-W / 2, -D / 2], [W / 2, -D / 2], [-W / 2, D / 2], [W / 2, D / 2]]) b.add(new THREE.BoxGeometry(0.055, H + 0.01, 0.055), bat, new THREE.Matrix4().makeTranslation(x, H / 2, z));
+  // the straw: a lumpy pale-gold bed just over the rim, loose stalks poking out over the edges
+  const st = M("lcStraw", "#d8b862", { flatShading: true }), st2 = M("lcStraw2", "#c4a250", { flatShading: true });
+  { const sg = new THREE.IcosahedronGeometry(0.5, 2); const p = sg.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), n = 1 + 0.18 * ph(x * 7, y * 7, z * 7, 3); p.setXYZ(i, x * (W - 0.03) * n, Math.max(-0.1, y) * 0.16 * n, z * (D - 0.03) * n); }
+    sg.computeVertexNormals(); b.add(sg, st, new THREE.Matrix4().makeTranslation(0, H - 0.04, 0)); }
+  for (let i = 0; i < 18; i++) { const a = rr(i * 3.7) * Math.PI * 2, r = 0.55 + 0.45 * rr(i * 5.1), x = Math.cos(a) * r * (W / 2 - 0.02), z = Math.sin(a) * r * (D / 2 - 0.02), L = 0.1 + 0.1 * rr(i * 7.3);
+    const sg = new THREE.CylinderGeometry(0.006, 0.006, L, 4); sg.rotateZ(1.0 + 0.5 * rr(i * 2.3)); sg.rotateY(-a);
+    b.add(sg, i % 2 ? st : st2, new THREE.Matrix4().makeTranslation(x, H + 0.02, z)); }
+  b.build(g); shadowAll(g); return g; };
 /** a hand's grip on a held paper or prop edge (a small rounded mitten in the holder's skin, drawn in front of the edge so the
  *  hand reads as holding it) */
 const grip = () => { const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.SphereGeometry(0.038, 10, 8).scale(0.8, 1.15, 0.7), new THREE.MeshLambertMaterial({ color: "#e8c09a" })); g.add(m);
@@ -415,9 +424,13 @@ const ruin = () => { const b = new Batch(), g = new THREE.Group(); stoneWall(b, 
 /** a stack of adobe bricks */
 /** a sun-dried adobe block's face: mud brown, darker toward the edges, flecked with straw (round 3: plain flat-shaded boxes read as
  *  planks and cardboard boxes) */
-const adobeBlockM = (k: number) => lam(`lcAdobeBlk${k}`, () => ({ map: (() => { const cv = document.createElement("canvas"); cv.width = cv.height = 64; const g = cv.getContext("2d")!;
-  g.fillStyle = k ? "#6e4c34" : "#7a5638"; g.fillRect(0, 0, 64, 64); g.fillStyle = k ? "#86603e" : "#916a46"; g.fillRect(5, 5, 54, 54);
-  g.fillStyle = "rgba(220,190,120,0.8)"; for (let i = 0; i < 26; i++) { const x = (i * 37 + k * 11) % 56 + 4, y = (i * 23 + k * 5) % 56 + 4; g.save(); g.translate(x, y); g.rotate(i * 1.3); g.fillRect(-3, -0.6, 6, 1.2); g.restore(); }
+const adobeBlockM = (k: number) => lam(`lcAdobeBlkE${k}`, () => ({ map: (() => { const cv = document.createElement("canvas"); cv.width = cv.height = 64; const g = cv.getContext("2d")!;
+  // (round-4 group 10, review 3 R1-46: straw-yellow hatched tops read as hay bales) the same mud as the walls, a darker rim, only
+  // a few faint straw flecks
+  g.fillStyle = k ? "#866448" : "#8e6a4c"; g.fillRect(0, 0, 64, 64); g.fillStyle = k ? "#a07c5a" : "#a8835e"; g.fillRect(5, 5, 54, 54);
+  // rough dried mud, not card: blotches lighter and darker and a few pits
+  for (let i = 0; i < 46; i++) { const x = 6 + ((i * 41 + k * 17) % 52), y = 6 + ((i * 29 + k * 13) % 52), r = 1.5 + ((i * 7) % 4); g.fillStyle = i % 3 ? "rgba(120,88,58,0.28)" : "rgba(196,160,118,0.3)"; g.beginPath(); g.arc(x, y, r, 0, 6.3); g.fill(); }
+  g.fillStyle = "rgba(190,164,112,0.3)"; for (let i = 0; i < 5; i++) { const x = (i * 37 + k * 11) % 48 + 8, y = (i * 23 + k * 5) % 48 + 8; g.save(); g.translate(x, y); g.rotate(i * 1.3); g.fillRect(-3, -0.6, 6, 1.2); g.restore(); }
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; })() }));
 const bricks = () => { const b = new Batch(), m = adobeBlockM(0), m2 = adobeBlockM(1); for (let l = 0; l < 3; l++) for (let i = 0; i < 3 - l; i++) for (let k = 0; k < 2; k++) { const g = new THREE.BoxGeometry(0.46, 0.16, 0.3, 2, 1, 2); jag(g, 0.025, 0.025, l * 9 + i * 3 + k); b.add(g, (i + k + l) % 2 ? m : m2, new THREE.Matrix4().makeTranslation((i - (2 - l) / 2) * 0.5, 0.08 + l * 0.17, (k - 0.5) * 0.34)); }
   const g = new THREE.Group(); b.build(g); shadowAll(g); return g; };
@@ -459,11 +472,30 @@ export class Props { private pool = new Map<PropKind, THREE.Object3D[]>(); const
  *  facing -x (down toward the valley), the sign board over the porch; the rebuilt pueblo and the pit house beside it. `build`
  *  is the half-built state (walls a few courses up, no roof, stacks of bricks) */
 const museum = (G: THREE.Group, done: boolean) => { const b = new Batch(), wm = done ? M("lcMusW", "#c8986a", { flatShading: true }) : adobeBrickM(), wm2 = done ? M("lcMusW2", "#bb8c60", { flatShading: true }) : adobeBrickM(), log = M("lcViga", "#8e6c4a"), dark = M("lcWin", "#2c2a2a"), trim = M("lcTrim", "#5a3a24");
-  const gy = (x: number, z: number) => lakeY(x, z), x0 = MUS.x - 5, x1 = MUS.x + 5, z0 = MUS.z - 13, z1 = MUS.z + 13, H = done ? 4.6 : 1.25;
+  // (round-4 group 10, review 3 R1-46: the half-built museum was one long knee-high wall in a red and grey brick pattern, no
+  // building) half-built, the walls stand 2 m (about half the finished 4.6 m) with the openings of a building in them: the
+  // door's gap in a timber frame and four window openings in the front wall, each a timber frame on its sill with a lintel
+  const gy = (x: number, z: number) => lakeY(x, z), x0 = MUS.x - 5, x1 = MUS.x + 5, z0 = MUS.z - 13, z1 = MUS.z + 13, H = done ? 4.6 : 2.0;
   const top = (k: number) => 0 * k;
   // four walls (the front, facing -x, has the door's gap)
-  const seg = (ax: number, az: number, bx: number, bz: number, k: number) => wallSeg(b, rr(k) > 0.5 ? wm : wm2, ax, az, bx, bz, gy, H - top(k), 0.6, k, false);
-  seg(x0, z0, x0, MUS.z - 1.2, 1); seg(x0, MUS.z + 1.2, x0, z1, 2); seg(x1, z0, x1, z1, 3); seg(x0, z0, x1, z0, 4); seg(x0, z1, x1, z1, 5);
+  const seg = (ax: number, az: number, bx: number, bz: number, k: number, h = H - top(k)) => wallSeg(b, rr(k) > 0.5 ? wm : wm2, ax, az, bx, bz, gy, h, 0.6, k, false);
+  if (done) { seg(x0, z0, x0, MUS.z - 1.2, 1); seg(x0, MUS.z + 1.2, x0, z1, 2); }
+  else { const WIN = [-8, -4.5, 4.5, 8], hw = 0.6, sill = 0.95, tm = M("lcFrameW", "#6e5034", { flatShading: true });
+    // the front wall in runs between the openings: full height between, sill height under each window
+    const cuts: [number, number, number][] = []; let zc = z0;
+    for (const w of [...WIN.filter((v) => v < 0).map((v) => MUS.z + v), MUS.z - 1.2, MUS.z + 1.2, ...WIN.filter((v) => v > 0).map((v) => MUS.z + v)]) {
+      if (Math.abs(w - (MUS.z - 1.2)) < 1e-6) { cuts.push([zc, w, H]); zc = MUS.z + 1.2; continue; } if (Math.abs(w - (MUS.z + 1.2)) < 1e-6) continue;
+      cuts.push([zc, w - hw - 0.27, H], [w - hw, w + hw, sill]); zc = w + hw + 0.27; } // wallSeg runs 0.27 m past each end: trimmed so the opening stays 1.2 m
+    cuts.push([zc, z1, H]); cuts.forEach(([za, zb, h], i) => seg(x0, za, x0, zb, 11 + i, h));
+    // the window frames (posts, sill board, head) and a lintel log over each opening, on the wall's line
+    for (const w of WIN) { const z = MUS.z + w, yb = gy(x0, z) + sill;
+      for (const d of [-hw + 0.05, hw - 0.05]) b.add(new THREE.BoxGeometry(0.66, H - sill, 0.1), tm, new THREE.Matrix4().makeTranslation(x0, yb + (H - sill) / 2, z + d));
+      b.add(new THREE.BoxGeometry(0.72, 0.08, 1.3), tm, new THREE.Matrix4().makeTranslation(x0, yb + 0.04, z));
+      { const lg = new THREE.CylinderGeometry(0.1, 0.11, 1.7, 10); lg.rotateX(Math.PI / 2); b.add(lg, log, new THREE.Matrix4().makeTranslation(x0, gy(x0, z) + H - 0.08, z)); } }
+    // the door frame: two posts and a head beam, standing a little over the walls (the door's height)
+    for (const dz of [-0.88, 0.88]) b.add(new THREE.BoxGeometry(0.66, 2.5, 0.14), tm, new THREE.Matrix4().makeTranslation(x0, gy(x0, MUS.z) + 1.25, MUS.z + dz));
+    b.add(new THREE.BoxGeometry(0.7, 0.16, 2.0), tm, new THREE.Matrix4().makeTranslation(x0, gy(x0, MUS.z) + 2.5, MUS.z)); }
+  seg(x1, z0, x1, z1, 3); seg(x0, z0, x1, z0, 4); seg(x0, z1, x1, z1, 5);
   if (done) {
     // over the door: the wall above the opening, the roof, the parapet, the log ends
     b.add(new THREE.BoxGeometry(0.6, 1.6, 2.6), wm, new THREE.Matrix4().makeTranslation(x0, gy(x0, MUS.z) + H - 0.8, MUS.z));
@@ -498,11 +530,18 @@ let adobeBrickC: THREE.Material | null = null;
 /** memoised: triplanar() chains onBeforeCompile, so applying it twice to the cached material redefined vTpP/vTpN and the shader
  *  failed (the half-built museum's walls drew nothing but their shadows) */
 const adobeBrickM = () => adobeBrickC ?? (adobeBrickC = adobeBrickM0());
-const adobeBrickM0 = () => { const m = lam("lcAdobeBrick", () => ({ map: (() => { const cv = document.createElement("canvas"); cv.width = cv.height = 256; const g = cv.getContext("2d")!; g.fillStyle = "#a88866"; g.fillRect(0, 0, 256, 256);
-    for (let r = 0; r < 4; r++) for (let c = -1; c < 3; c++) { const x = c * 128 + (r % 2) * 64 + 5, y = r * 64 + 5; g.fillStyle = `rgb(${150 + ((r * 7 + c * 13) % 5) * 3},${112 + ((r * 3 + c * 7) % 5) * 3},${78 + ((r + c) % 3) * 3})`; g.fillRect(x, y, 118, 54);
-      g.fillStyle = "rgba(210,180,120,0.5)"; for (let k = 0; k < 14; k++) g.fillRect(x + ((k * 37 + r * 11 + c * 5) % 110), y + ((k * 23 + c * 7) % 48), 7, 2); }
+const adobeBrickM0 = () => { const m = lam("lcAdobeBrick4", () => ({ map: (() => { const cv = document.createElement("canvas"); cv.width = cv.height = 256; const g = cv.getContext("2d")!;
+    // (round-4 group 10, review 3 R1-46: the courses read as red and grey fired brick) sun-dried mud blocks: one mud colour (the
+    // blocks only a shade apart, no red/grey alternation), wide mud joints a little darker, soft darker block edges, a few
+    // pale straw flecks; 4 courses x 2 blocks a tile (tile 0.8 m: blocks 0.4 x 0.2 m)
+    g.fillStyle = "#a27448"; g.fillRect(0, 0, 256, 256);
+    for (let r = 0; r < 4; r++) for (let c = -1; c < 3; c++) { const x = c * 128 + (r % 2) * 64 + 5, y = r * 64 + 5, v = ((r * 7 + c * 13 + 20) % 5) - 2;
+      g.fillStyle = `rgb(${176 + v * 4},${128 + v * 3},${82 + v * 2})`; g.fillRect(x, y, 118, 54);
+      g.fillStyle = `rgb(${190 + v * 4},${140 + v * 3},${92 + v * 2})`; g.fillRect(x + 4, y + 4, 110, 46);
+      for (let k = 0; k < 22; k++) { g.fillStyle = k % 3 ? "rgba(130,90,56,0.22)" : "rgba(214,172,124,0.25)"; g.beginPath(); g.arc(x + 6 + ((k * 41 + r * 13 + c * 7 + 300) % 106), y + 6 + ((k * 29 + c * 11 + 50) % 42), 2 + (k % 4) * 1.5, 0, 6.3); g.fill(); }
+      g.fillStyle = "rgba(214,176,110,0.4)"; for (let k = 0; k < 6; k++) { g.save(); g.translate(x + 8 + ((k * 37 + r * 11 + c * 5 + 400) % 100), y + 8 + ((k * 23 + c * 7 + 100) % 38)); g.rotate(k * 1.1 + r); g.fillRect(-4, -0.8, 8, 1.6); g.restore(); } }
     const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })() }));
-  return triplanar(m as THREE.MeshLambertMaterial, 1.6, "lcAdobeBrickTp"); };
+  return triplanar(m as THREE.MeshLambertMaterial, 0.8, "lcAdobeBrickTp4"); };
 /** the rebuilt pueblo (a two-storey block of rooms, a ladder) and the pit house (an earth mound, a hatch, ladder poles) */
 const pithouse = (G: THREE.Group) => { const gy = lakeY(PIT[0], PIT[1]), R = 3.6, Hh = 2.1; const dg = new THREE.SphereGeometry(R, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2); dg.scale(1, Hh / R, 1); jag(dg, 0.06, 0.08, 5);
   const m = new THREE.Mesh(dg, M("lcPit", "#9c7652", { flatShading: true })); m.position.set(PIT[0], gy - 0.05, PIT[1]); G.add(m);
