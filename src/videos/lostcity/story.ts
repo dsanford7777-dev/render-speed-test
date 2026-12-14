@@ -231,14 +231,29 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // the bottom fifth: a low line of fallen wall stones along the bluff's lip in front of them (no bare sand under the captions),
     // placed from the first frame's camera so they stay put
     const fr = foreAt(sh(orb(m, o[0], o[1], o[2], o[3], o[4])), m[1], [[-0.9, -0.71, 1.9], [-0.3, -0.83, 2.3], [0.3, -0.75, 1.8], [0.88, -0.79, 2.1]]);
-    return { light: "day", level: RIVER, water: "river", rip: 1.6, glare: 2.2, crest: [1.4, 0.6, 0.55, 0], dof: 0, focus: head(m), shadowR: 220, cam: c, fore: fr,
+    // (Lost City review 3: "reported ruins along the Muddy River" showed no ruins) the broken stone walls of a block of rooms on
+    // the bluff behind them, running down toward the river: rows across the view and walls between them, some fallen away
+    // (each [across, behind, 0 = across the view / 1 = running away], metres from the pair, placed from the first frame's camera)
+    const RU = TU("pkR", [4.2, 3.6, 1.8, 1.4, 0.55]), ruins: Prop[] = ([
+      [-3.9, 0, 0], [-1.3, 0, 0], [1.3, 0, 0], [3.9, 0, 0], [-2.6, 1, 1], [0, 1, 1], [2.6, 1, 1], [5.2, 1, 1],
+      [-3.9, 2, 0], [1.3, 2, 0], [3.9, 2, 0], [-2.6, 3, 1], [2.6, 3, 1], [-1.3, 4, 0], [3.9, 4, 0], [0, 5, 1],
+    ] as [number, number, number][]).map(([x, r, run]) => { const th = RU[4], ux = a.rx * Math.cos(th) - a.tx * Math.sin(th), uz = a.rz * Math.cos(th) - a.tz * Math.sin(th), vx = -a.rx * Math.sin(th) - a.tx * Math.cos(th), vz = -a.rz * Math.sin(th) - a.tz * Math.cos(th);
+      const X = x * RU[2] / 1.3, D = r * RU[1] * 0.5 - RU[1], p0 = gL(m0[0] - a.tx * (RU[0] + RU[1]) + ux * X + vx * D, m0[2] - a.tz * (RU[0] + RU[1]) + uz * X + vz * D);
+      // the block turned th off the view, so no wall is seen end-on (end-on they read as stacked pillars)
+      return { k: "ruin" as PropKind, p: add(p0, 0, -0.08, 0), r: [0, run ? Math.atan2(-vz, vx) : Math.atan2(-uz, ux), 0], s: RU[3] }; });
+    return { light: "day", level: RIVER, water: "river", rip: 1.6, glare: 2.2, crest: [1.4, 0.6, 0.55, 0], dof: 0, focus: head(m), shadowR: 220, cam: c, fore: fr, props: ruins,
       people: [P("john", jp, "beam", 0, {}), P("fay", fp, "smile", 0, {})], subjects: [["john", head(jp), 0.25], ["fay", head(fp), 0.25], ["the river", rv, 4]] }; },
-  // The governor sent for archaeologist Mark Harrington: the governor in his dark suit beside the Stars and Stripes on its pole,
-  // shaking Harrington's hand on the open terrace, the ruins behind
-  gov: (s, f) => { const m = L3(GOV2, HARR2, 0.5), o = TU("gv", [96, 8, 4.6, 46, 1.55]), c = mv(s, f, orb(m, o[0], o[1], o[2], o[3], o[4]), orb(m, o[0] - 9, o[1], o[2] - 0.3, o[3], o[4])), a = axes(m, c), hs = add(m, a.tx * 0.25, 1.32, a.tz * 0.25);
-    const sd = Math.sign((GOV2[0] - m[0]) * a.rx + (GOV2[2] - m[2]) * a.rz) || -1, fp = add(m, -a.tx * 3.6 - a.rx * 0.3, 0, -a.tz * 3.6 - a.rz * 0.3); void sd;
-    return { light: "day", dof: 0.25, focus: head(m), cam: c, props: [{ k: "flag", p: fp, r: [0, faceYaw(fp, c), 0], s: 0.85 }, ...grips("gov", c, [hs])],
-      people: [P("gov", GOV2, "beam", 0, { hw: [hs] }), P("harrington", HARR2, "smile", 0, { hw: [hs] })], subjects: [["the governor", head(GOV2), 0.25], ["harrington", head(HARR2), 0.25], ["the flag", add(fp, 0, 2.2, 0), 0.5], ["the pole foot", fp, 0.1]] }; },
+  // The governor sent for archaeologist Mark Harrington: the governor in his dark suit and Harrington side by side on the open
+  // terrace, the ruins behind, Nevada's state flag on its pole between and behind them, flying over the governor
+  // (Lost City review 3: the US flag is federal and said nothing about a governor; its pole rose out of Harrington's hat; the
+  // handshake's grip and sleeve read as a floating stick with a knob) the 1924 Nevada flag, its pole in the gap between the two
+  // hats and its cloth flying above the governor's hat, low enough to stay clear of the MARK HARRINGTON label; no handshake,
+  // arms at their sides; a small orbit so the pole stays in the gap; everything placed from the first frame's camera
+  gov: (s, f) => { const m = L3(GOV2, HARR2, 0.5), o = TU("gv", [96, 8, 4.6, 46, 1.55, 0.47, 0.13, 4.4, 0.78, 0.12, 3]), c0 = orb(m, o[0], o[1], o[2], o[3], o[4]), a = axes(m, c0);
+    const sh = (q: Shot): Shot => ({ ...q, look: add(q.look, a.rx * o[6], 0, a.rz * o[6]) }), c = mv(s, f, sh(c0), sh(orb(m, o[0] - o[10], o[1], o[2] - 0.3, o[3], o[4])));
+    const gp = gL(m[0] + a.rx * o[5], m[2] + a.rz * o[5]), hp = gL(m[0] - a.rx * o[5], m[2] - a.rz * o[5]), fp = gL(m[0] - a.tx * o[7] + a.rx * o[9], m[2] - a.tz * o[7] + a.rz * o[9]);
+    return { light: "day", dof: 0.25, focus: head(m), cam: c, props: [{ k: "flag", p: fp, r: [0, faceYaw(fp, c0), 0], s: o[8] }],
+      people: [P("gov", gp, "beam"), P("harrington", hp, "smile")], subjects: [["the governor", head(gp), 0.25], ["harrington", head(hp), 0.25], ["the flag", add(fp, 0, 2.6 * o[8], 0), 0.5], ["the pole foot", fp, 0.1]] }; },
   // ...and the ruins held houses of 20 rooms or more: from just behind Harrington at the small house's corner, its 24 roofless
   // stone rooms running away from him; he stands in profile, his hand on a wall stub
   rooms: (s, f) => { const hp = sroom(5.9, -1.0), t = gL(SMALL.cx, SMALL.cz), o = TU("rm", [5.2, 1.9, 0.3, 50, 1.6]), c = mv(s, f, along(add(hp, 0, 1.0, 0), t, o[0], o[1], o[2], o[3], o[4]), along(add(hp, 0, 1.0, 0), t, o[0] - 0.4, o[1] + 0.1, o[2], o[3], o[4] - 0.5));
