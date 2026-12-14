@@ -162,10 +162,13 @@ const SEEP0 = -27.24, SEEP1 = -27.02;
  *  hand a third of the way down, the far hand on the T grip), the blade in the soil in front of him from the first frame, pushed
  *  in, levered back and lifted with a load, then put back in (u runs a smooth cycle), a heap of dug dirt beside the hole
  *  (Lost City review 2: a front-on digger, a spade held across the body with its blade in the air) */
-const digS = (p: V3, u: number, c: Shot, faceRight: boolean) => { const a = axes(p, c), dx = faceRight ? a.rx : -a.rx, dz = faceRight ? a.rz : -a.rz, at = (k: number, y: number): V3 => add(p, dx * k, y, dz * k);
+const digS = (p: V3, u: number, c: Shot, faceRight: boolean, load = false) => { const a = axes(p, c), dx = faceRight ? a.rx : -a.rx, dz = faceRight ? a.rz : -a.rz, at = (k: number, y: number): V3 => add(p, dx * k, y, dz * k);
   const k1 = smooth(u / 0.35), k2 = smooth((u - 0.35) / 0.2), k3 = smooth((u - 0.55) / 0.45);
   const tip = at(0.84 + 0.04 * k2 + 0.06 * k3, -0.08 - 0.08 * k1 + 0.08 * k2 + 0.62 * k3), grip = at(0.4 - 0.1 * k2 + 0.06 * k3, 0.88 - 0.06 * k1 - 0.04 * k2 + 0.1 * k3);
   const props: Prop[] = [{ k: "shovel", p: tip, to: grip, face: true, s: 0.82 }, { k: "heap", p: add(at(1.3, -0.1), a.tx * -0.2, 0, a.tz * -0.2), s: 1.1 }];
+  // (Lost City review 3, hookB: a spade lifted with nothing on it read as held across the body, not dug) with `load`, a shovelful
+  // of dirt sits on the blade's lens side from the moment it levers out of the soil until it comes back down
+  if (load && k2 > 0.5) props.push({ k: "heap", p: add(tip, a.tx * 0.05, 0.05, a.tz * 0.05), s: 0.5 });
   return { props, side: { phase: 0, mirror: faceRight ? a.rx < 0 : !(a.rx < 0), stand: true, carry: L3(grip, tip, 0.33), carry2: add(grip, 0, -0.01, 0) } }; };
 /** the dig's cycle over a shot: from the blade going in, to the load lifted, and back down (no jump) */
 const cyc = (s: ShotDef, f: number, per = 40, ph = 0) => 0.3 + 0.7 * (0.5 - 0.5 * Math.cos(((f - s.a) / per) * Math.PI * 2 + ph));
@@ -203,18 +206,33 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // bottom fifth below the captions; the archaeologist kneels just out of the picture (never half in it). The water stands just
   // behind the outer wall, not over their floor (no pale shallow sheet under their feet)
   hookB: (s, f) => { const pa = room(0, 5, 0.6, -0.7), pb = room(0, 5, -0.4, 0.4), pc = room(0, 5, 1.6, -2.9), m = cen(pa, pb), o = TU("hB", [84, 10, 9, 44, 0.5, 5]), cA = orb(m, o[0], o[1], o[2], o[3], o[4]), cB = orb(m, o[0] + o[5], o[1], o[2] - 0.4, o[3], o[4]), c = mv(s, f, cA, cB);
-    const d1 = digS(pa, cyc(s, f, 26), c, false), d2 = digS(pb, cyc(s, f, 26, 2.6), c, false), w = writing("arch", pc, c, 0.62, 0.3);
-    return { light: "day", level: SEEP0 + 0.02, water: "flood", rip: 2.4, dof: 0, focus: head(m), camp: true, cam: c, crest: [1, 0, 1, 0], props: [...d1.props, ...d2.props, ...w.props],
-      people: [P("ccc3", pa, "firm", 0, { side: d1.side }), P("ccc2", pb, "firm", 0, { side: d2.side }), P("arch", pc, "talk", 0, { mode: "kneel", hw: w.hands })], subjects: [["the crew", head(m), 0.4], ["the archaeologist", add(pc, 0, 1.0, 0), 0.3]] }; },
+    // (Lost City review 3: "a crew was racing the lake" read as two men standing still) both dig hard and fast, leaning into it,
+    // out of step: at the middle frame both heave shovelfuls of dirt out of the soil, one a beat behind the other;
+    // the brown water creeps up behind the outer wall through the shot
+    const d1 = digS(pa, cyc(s, f, 22, 3.23), c, false, true), d2 = digS(pb, cyc(s, f, 22, 2.34), c, false, true), w = writing("arch", pc, c, 0.62, 0.3);
+    return { light: "day", level: SEEP0 + 0.035 * u01(s, f) - 0.005, water: "flood", rip: 2.4, dof: 0, focus: head(m), camp: true, cam: c, crest: [1, 0, 1, 0], props: [...d1.props, ...d2.props, ...w.props],
+      people: [P("ccc3", pa, "nervous", 0, { side: d1.side }), P("ccc2", pb, "nervous", 0, { side: d2.side }), P("arch", pc, "talk", 0, { mode: "kneel", hw: w.hands })], subjects: [["the crew", head(m), 0.4], ["the archaeologist", add(pc, 0, 1.0, 0), 0.3]] }; },
   // In 1924, two brothers from Overton: the two brothers side by side among the broken walls, smiling at us, arms at their sides
-  y1924: (s, f) => { const m = L3(JOHN, FAY, 0.5), o = TU("y24", [96, 10, 4.6, 46, 1.5]), c = mv(s, f, orb(m, o[0], o[1], o[2], o[3], o[4]), orb(m, o[0] - 10, o[1], o[2] - 0.3, o[3], o[4])), a = axes(m, c);
+  // (Lost City review 3: the right brother's brim reached 93 % across, into the Like/Share column) the camera a little further
+  // back and its look stepped right (o[5] metres), so the pair sits left of centre with both brims inside 8-84 %
+  y1924: (s, f) => { const m = L3(JOHN, FAY, 0.5), o = TU("y24", [96, 10, 5.4, 46, 1.5, 0.14]), sh = (q: Shot): Shot => { const a = axes(m, q); return { ...q, look: add(q.look, a.rx * o[5], 0, a.rz * o[5]) }; }, c = mv(s, f, sh(orb(m, o[0], o[1], o[2], o[3], o[4])), sh(orb(m, o[0] - 10, o[1], o[2] - 0.3, o[3], o[4]))), a = axes(m, c);
     const jl = add(m, -a.rx * 0.48, 0, -a.rz * 0.48), fl = add(m, a.rx * 0.48 - a.tx * 0.2, 0, a.rz * 0.48 - a.tz * 0.2);
     return { light: "day", dof: 0.2, focus: head(m), cam: c, people: [P("john", jl, "beam"), P("fay", fl, "smile")], subjects: [["the brothers", head(m), 0.5]] }; },
   // John and Fay Perkins, reported ruins along the Muddy River.: high over the brothers at the terrace's west edge, the valley
   // falling away behind them to the Muddy River winding along its floor
-  perkins: (s, f) => { const m = L3(JOHN3, FAY3, 0.5), rv = gL(midX(m[2]) + 8, m[2]), o = TU("pk", [96, 18, 4.2, 60, 1.6]), c = mv(s, f, orb(m, o[0], o[1], o[2], o[3], o[4]), orb(m, o[0] - 9, o[1] - 2, o[2] - 0.3, o[3], o[4]));
-    return { light: "day", level: RIVER, water: "river", rip: 1.2, dof: 0, focus: head(m), shadowR: 220, cam: c,
-      people: [P("john", JOHN3, "beam", 0, {}), P("fay", FAY3, "smile", 0, {})], subjects: [["john", head(JOHN3), 0.25], ["fay", head(FAY3), 0.25], ["the river", rv, 4]] }; },
+  perkins: (s, f) => { const m0 = L3(JOHN3, FAY3, 0.5), o = TU("pk", [128, 16, 4.6, 58, 1.5]), c0 = orb(m0, o[0], o[1], o[2], o[3], o[4]), a = axes(m0, c0);
+    // (Lost City review 3: the river was a flat teal band with ruled straight edges across the picture) the camera turned so it
+    // looks north-west, down the valley: the Muddy River runs away from the brothers on a slant and narrows into the distance,
+    // with big drifting silt mottling, ripple crests large enough to survive 150 m off, and the sun's glare on it. The brothers
+    // stand side by side across the view (John on the left, as in shot 3)
+    // (their brims clear of the Like/Share column: the look stepped 0.16 m right so the pair sits a little left of centre)
+    const jp = gL(m0[0] - a.rx * 0.44, m0[2] - a.rz * 0.44), fp = gL(m0[0] + a.rx * 0.44, m0[2] + a.rz * 0.44), m = L3(jp, fp, 0.5), rv = gL(midX(m[2] + 160) + 8, m[2] + 160);
+    const sh = (q: Shot): Shot => ({ ...q, look: add(q.look, a.rx * 0.16, 0, a.rz * 0.16) }), c = mv(s, f, sh(orb(m, o[0], o[1], o[2], o[3], o[4])), sh(orb(m, o[0] - 8, o[1] - 2, o[2] - 0.3, o[3], o[4])));
+    // the bottom fifth: a low line of fallen wall stones along the bluff's lip in front of them (no bare sand under the captions),
+    // placed from the first frame's camera so they stay put
+    const fr = foreAt(sh(orb(m, o[0], o[1], o[2], o[3], o[4])), m[1], [[-0.9, -0.71, 1.9], [-0.3, -0.83, 2.3], [0.3, -0.75, 1.8], [0.88, -0.79, 2.1]]);
+    return { light: "day", level: RIVER, water: "river", rip: 1.6, glare: 2.2, crest: [1.4, 0.6, 0.55, 0], dof: 0, focus: head(m), shadowR: 220, cam: c, fore: fr,
+      people: [P("john", jp, "beam", 0, {}), P("fay", fp, "smile", 0, {})], subjects: [["john", head(jp), 0.25], ["fay", head(fp), 0.25], ["the river", rv, 4]] }; },
   // The governor sent for archaeologist Mark Harrington: the governor in his dark suit beside the Stars and Stripes on its pole,
   // shaking Harrington's hand on the open terrace, the ruins behind
   gov: (s, f) => { const m = L3(GOV2, HARR2, 0.5), o = TU("gv", [96, 8, 4.6, 46, 1.55]), c = mv(s, f, orb(m, o[0], o[1], o[2], o[3], o[4]), orb(m, o[0] - 9, o[1], o[2] - 0.3, o[3], o[4])), a = axes(m, c), hs = add(m, a.tx * 0.25, 1.32, a.tz * 0.25);
