@@ -51,7 +51,7 @@ export type Cam = { pos: V3; look: V3; fov: number; roll: number };
 export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?: number; facing?: -1 | 0 | 1; wave?: number; low?: boolean; extra?: boolean;
   march?: number; hw?: V3[]; s?: number; tilt?: number; mode?: "stand" | "sit" | "kneel" | "kneel2"; lean?: number; eyes?: number;
   seated?: boolean; air?: boolean; noCast?: boolean; onBoard?: boolean; heading?: number; sling?: string; bandage?: "l" | "r";
-  side?: { phase: number; mirror: boolean; stride?: number; carry?: V3; carry2?: V3; stand?: boolean; point?: V3; sit?: boolean }; ride?: { pose: number; mirror: boolean; tilt?: number } };
+  side?: { phase: number; mirror: boolean; stride?: number; stomp?: number; carry?: V3; carry2?: V3; stand?: boolean; point?: V3; sit?: boolean }; ride?: { pose: number; mirror: boolean; tilt?: number } };
 export type St3 = {
   light: "dawn" | "day" | "late" | "street" | "room" | "museum"; set: SetKey;
   cam: Cam; dof?: number; focus?: V3; closeup?: boolean; shadowR?: number; key?: V3; near?: number;
@@ -285,15 +285,21 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const o = gS(0, 0), H = TU("SE", [58, 2.7, -12.2, -4, 3, 1, 46, 54.5, -9.7]), cp = add(gS(H[0], H[2]), 0, H[1], 0), lk = add(o, H[3], H[4], H[5]);
     return { light: "street", set: "street", dof: 0, focus: envMid(q), shadowR: 90, blimp: q, blimpCrop: true, fore: [{ k: "fence", p: gS(H[7], H[8]), yaw: 0 }, { k: "fence", p: gS(H[7] - 5, H[8] - 4.9), yaw: Math.PI / 2 }],
       cam: mv(s, f, { pos: cp, look: lk, fov: H[6] }, { pos: add(cp, -0.3, -0.1, 0), look: add(lk, 0, -0.5, 0), fov: H[6] }), subjects: [["the blimp", envMid(q), 4]] }; },
-  // Firemen ran to the control car. Its door was standing open.: A, side-on down the street: two Daly City firemen running from
-  // their red engine toward the car (right), its open door ahead of them; B (on "Its door"), at the car's open door: the two
+  // Firemen ran to the control car. Its door was standing open.: A, from the far lawn square to the car's door side: two Daly
+  // City firemen running in from the left straight at the open door; B (on "Its door"), at the car's open door: the two
   // firemen at it, the nearer one leaning in to look, the other looking at it
   fire: (s0, f) => { const [i, s] = beat(s0, f, [gs(Wc(8, "its"))]), q = REST(), d = carIn(q, (DOOR_X0 + DOOR_X1) / 2, 0, CAR_W / 2), eng = gS(-28, 6.5);
-    if (i === 0) { const u = u01(s, f), H = TU("FR", [-17, 0.3, 3, 0, 0.9, 0, 50, -11, 2.0]), ph = t(f) * 1.9;
-      const p1 = add(d, H[7] + 3 * u, 0, H[8]), p2 = add(d, H[7] - 1.4 + 3 * u, 0, H[8] - 0.9);
-      return { light: "street", set: "street", dof: 0.1, focus: head(p1), shadowR: 50, blimp: q, blimpCrop: true, engine: eng, engineYaw: 0.4,
-        people: [P("fire1", gS(p1[0] - SET.street[0], p1[2]), "set", 0, { side: { phase: ph % 1, mirror: false, stride: 1.0 } }), P("fire2", gS(p2[0] - SET.street[0], p2[2]), "set", 0, { side: { phase: (ph + 0.5) % 1, mirror: false, stride: 1.0 } })],
-        cam: mv(s, f, CT(d, H), slide(CT(d, H), 0.8, 0, 0)), subjects: [["the fireman", head(p1, 1.45), 0.25], ["the second fireman", head(p2, 1.45), 0.25], ["the door", add(d, 0, 1, 0), 0.3]] }; }
+    if (i === 0) { // (Contact review 3: they walked to the right past the open door toward a propeller whose hub sat by a helmet,
+      // over a bare asphalt bottom; the line says "ran") from the far kerb's lawn, square to the car's door side: the two firemen
+      // RUN in from the left, leaning in, long strides, straight at the open door; the engine and its propeller stay out past the
+      // right edge; kerb, lawn and grass near the lens fill the bottom
+      const u = u01(s, f), H = TU("FR", [-2.6, 0.5, 11.2, -1.7, 0.25, 0, 46, -2.85, 1.75, 1.75, 0.65, 0.5, 0.6, 2.6, -0.6, 3.0, 1.0, 2.5, 0.5]), ph = t(f) * 1.35, run = H[9] * (1 - Math.pow(1 - u, 1.6));
+      const p1 = add(d, H[7] + run, 0, H[8]), p2 = add(d, H[7] - H[10] + run * 0.97, 0, H[8] + H[12]), cp = CT(d, H);
+      const runner = (ph0: number) => ({ tilt: -0.13, side: { phase: ph0 % 1, mirror: false, stride: 1.45, stomp: 1.1 } });
+      return { light: "street", set: "street", dof: 0.1, focus: head(p1), shadowR: 50, blimp: q, blimpCrop: true,
+        people: [P("fire1", gS(p1[0] - SET.street[0], p1[2]), "shock", 0, runner(ph)), P("fire2", gS(p2[0] - SET.street[0], p2[2]), "shock", 0, runner(ph + 0.5))],
+        fore: [{ k: "grass", p: fgPt(cp.pos, cp.look, H[13], H[14], gS, SET.street[0]), s: 0.6 }, { k: "grass", p: fgPt(cp.pos, cp.look, H[17], H[18], gS, SET.street[0]), s: 0.5 }, { k: "bush", p: fgPt(cp.pos, cp.look, H[15], H[16], gS, SET.street[0]), s: 0.6 }],
+        cam: mv(s, f, cp, slide(cp, H[11], 0, 0)), subjects: [["the fireman", head(p1, 1.45), 0.25], ["the second fireman", head(p2, 1.45), 0.25], ["the door", add(d, 0, 1, 0), 0.3]] }; }
     const H = TU("FD", [-0.5, 0.55, 9.0, -0.3, 1.05, 0.3, 34, -0.55, 0.75, 0.3, 1.45]), e1 = gS(d[0] - SET.street[0] + H[7], d[2] + H[8]), e2 = gS(d[0] - SET.street[0] + H[9], d[2] + H[10]);
     return { light: "street", set: "street", dof: 0.15, focus: add(d, 0, 1.0, 0), shadowR: 40, blimp: { ...q, door: 0.55, inside: true }, blimpCrop: true, engine: eng, engineYaw: 0.4,
       people: [P("fire1", e1, "set", 0, { lean: 0.15, side: { phase: 0, mirror: false, stand: true, point: add(d, 0.1, 1.25, -0.3) } }), P("fire2", e2, "shock", 0, { side: { phase: 0, mirror: false, stand: true } })],
