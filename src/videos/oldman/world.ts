@@ -52,8 +52,9 @@ export const OUT: Record<string, Who> = {
   // 1805: two surveyors in long coats and round broad hats (a brown coat; a dark olive coat, never the mascot's blue)
   surv1: who({ jacket: "#6a4a30", pants: "#c8b890", boots: "#2a1e18", hat: "broad", cap: "#2e2a26", band: "#4a3a2a", hatLevel: true, browUnderBrim: true, buttons: "#c8a050", skin: "#eec4a0", hair: "#5a3e28", shirt: "#e8e0cc", tie: "#e8e0cc" } as Outfit, 7001, "surv1"),
   surv2: who({ jacket: "#5a5440", pants: "#b8ac90", boots: "#2a1e18", hat: "broad", cap: "#3a3028", band: "#2a2420", hatLevel: true, browUnderBrim: true, buttons: "#c8a050", skin: "#f0caa4", hair: "#8a6a44", moustache: "#8a6a44", shirt: "#ece6d6", tie: "#ece6d6" } as Outfit, 7002, "surv2"),
-  // 1916: Edward Geddes, the quarry superintendent: a flat grey cap, a dark waistcoat over white shirtsleeves, a brown moustache
-  geddes: who({ jacket: "#3a3430", pants: "#4a4440", boots: "#2a1e18", hat: "cap", cap: "#6a6a6e", skin: "#eec4a0", hair: "#4a3424", moustache: "#5a3a24", buttons: "#c8a050", shirt: "#f2eee4", sleeve: "#6a7a8a", tie: "#2a2a30" } as Outfit, 7011, "geddes"),
+  // 1916: Edward Geddes, the quarry superintendent: a flat grey cap, a dark coat (its sleeves the same dark brown: pale-blue
+  // sleeves read as a cord tied round him, contact review 4), a white shirt, a brown moustache
+  geddes: who({ jacket: "#3a3430", pants: "#4a4440", boots: "#2a1e18", hat: "cap", cap: "#6a6a6e", skin: "#eec4a0", hair: "#4a3424", moustache: "#5a3a24", buttons: "#c8a050", shirt: "#f2eee4", sleeve: "#4a403a", tie: "#2a2a30" } as Outfit, 7011, "geddes"),
   // 1945: two lawmakers in suits (a navy double-breasted suit; a brown suit, glasses)
   law1: who(H({ jacket: "#22304a", pants: "#22304a", boots: "#141418", hat: "hair", hair: "#8e8a86", browCol: "#6a6662", buttons: "#c8b080", skin: "#eec4a0", shirt: "#f4f4f0", tie: "#8a2a2a" }) as Outfit, 7021, "law1"),
   law2: who(H({ jacket: "#5a4434", pants: "#4a3a2e", boots: "#141418", hat: "hair", hair: "#4a3424", browCol: "#3a2a1e", buttons: "#c8b080", skin: "#f0caa4", shirt: "#f4f4f0", tie: "#2a4a6a", glasses: true }) as Outfit, 7022, "law2"),

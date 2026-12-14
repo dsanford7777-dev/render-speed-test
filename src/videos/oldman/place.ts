@@ -46,6 +46,8 @@ export const PROFILERS: number[] = [-12.8, -11.2, -9.6, -8, -6.4, -4.8, -3.2];
 export const ROAD = { x: -118, w: 9, carX: -116.75, carZ: -70, signX: -108.5, signZ: -56 };
 /** a steel truss bridge across the lake's south outlet (along x; its deck's top at y): the state bridge man's work */
 export const BRIDGE = { x: -6, z: 158, L: 40, y: 4.2, w: 3.4 };
+/** the bolted splice plates on the bridge's truss posts: their nut's height above the deck (Niels's wrench is on one) */
+export const BOLT_Y = 0.84;
 /** the 1805 surveyors' spot on the valley floor, looking up at the cliff */
 export const SURVEY = { x: -60, z: 300 };
 /** the knob the surveyors stand on (its middle at SURVEY; h its height, flat inside r0, down to the valley floor at r1) */

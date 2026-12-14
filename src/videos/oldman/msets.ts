@@ -10,7 +10,7 @@ import { Batch, boxGeo, V, lam } from "../bridge/build";
 import { mergeFacets, pineGeo, rockGeo } from "../bridge/scenery";
 import { M } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
-import { SET, FACE, PROFILE, LEDGE_Y, RODS, LAKE, PLAZA, PROFILERS, ROAD, BRIDGE, SURVEY, KNOB, groundY, sst, lakeQ, lakeWob } from "./place";
+import { SET, FACE, PROFILE, LEDGE_Y, RODS, LAKE, PLAZA, PROFILERS, ROAD, BRIDGE, BOLT_Y, SURVEY, KNOB, groundY, sst, lakeQ, lakeWob } from "./place";
 import { skyTex, SkyKind, plateTex, routeTex, steelTex, footTex, graniteTex, texRep } from "./mpaint";
 import { cloudHD, CLOUD_DAY } from "../bridge/paint";
 
@@ -400,13 +400,20 @@ const buildCar = (): THREE.Group => { const G = new THREE.Group(), b = new Batch
 
 /** a steel truss bridge (the state's bridges were Niels Nielsen's job): two green Pratt trusses on concrete abutments, a deck
  *  between them, along x; its middle at the origin, the deck's top at y 0 */
-const buildBridge = (L: number): THREE.Group => { const G = new THREE.Group(), b = new Batch(), st = M("omTruss", "#4e7462"), dk = M("omDeck", "#7a7670"), con = M("omConc", "#b4aea4");
+const buildBridge = (L: number): THREE.Group => { const G = new THREE.Group(), b = new Batch(), st = M("omTruss", "#4e7462"), plate = M("omTrussPl", "#5a8270"), nut = M("omTrussNut", "#3a4640"), dk = M("omDeck", "#7a7670"), con = M("omConc", "#b4aea4");
   const H = 4.2, W = 3.4, n = Math.round(L / 4), pw = L / n;
   const bar = (x0: number, y0: number, x1: number, y1: number, z: number, t: number) => { const d = Math.hypot(x1 - x0, y1 - y0), g = new THREE.BoxGeometry(d, t, t); g.rotateZ(Math.atan2(y1 - y0, x1 - x0)); g.translate((x0 + x1) / 2, (y0 + y1) / 2, z); b.add(g, st); };
   for (const sz of [-1, 1]) { const z = sz * W / 2;
     bar(-L / 2, 0, L / 2, 0, z, 0.32); bar(-L / 2 + pw, H, L / 2 - pw, H, z, 0.28); bar(-L / 2, 0, -L / 2 + pw, H, z, 0.28); bar(L / 2, 0, L / 2 - pw, H, z, 0.28);
     for (let k = 1; k < n; k++) { const x = -L / 2 + k * pw; bar(x, 0, x, H, z, 0.2); if (k < n / 2) bar(x, H, x + pw, 0, z, 0.14); else if (k > n / 2) bar(x, H, x - pw, 0, z, 0.14); }
-    for (let k = 1; k < n; k++) { const x = -L / 2 + k * pw; b.add(B(x - 0.22, -0.2, z - 0.2, x + 0.22, 0.2, z + 0.2), st); } }
+    for (let k = 1; k < n; k++) { const x = -L / 2 + k * pw; b.add(B(x - 0.22, -0.2, z - 0.2, x + 0.22, 0.2, z + 0.2), st); }
+    // a bolted splice plate on each post's inner face at hand height, a big hex nut in its middle and four bolt heads round it
+    // (contact review 4: Niels's wrench jaw hung in the air; it now sits on one of these nuts)
+    const fz = z - sz * 0.1, dz = -sz;
+    for (let k = 1; k < n; k++) { const x = -L / 2 + k * pw;
+      b.add(B(x - 0.15, BOLT_Y - 0.17, fz, x + 0.15, BOLT_Y + 0.17, fz + dz * 0.016), plate);
+      b.add(new THREE.CylinderGeometry(0.045, 0.045, 0.05, 6).rotateX(Math.PI / 2).translate(x, BOLT_Y, fz + dz * 0.04), nut);
+      for (const [bx, by] of [[-0.1, -0.12], [0.1, -0.12], [-0.1, 0.12], [0.1, 0.12]]) b.add(new THREE.CylinderGeometry(0.022, 0.022, 0.03, 6).rotateX(Math.PI / 2).translate(x + bx, BOLT_Y + by, fz + dz * 0.028), nut); } }
   for (let k = 1; k < n; k++) { const x = -L / 2 + k * pw; b.add(B(x - 0.1, H - 0.1, -W / 2, x + 0.1, H + 0.1, W / 2), st); }
   b.add(B(-L / 2, -0.25, -W / 2 + 0.1, L / 2, 0, W / 2 - 0.1), dk);
   for (const sx of [-1, 1]) b.add(B(sx * L / 2 - (sx > 0 ? 0 : 2.2), -6, -W / 2 - 0.6, sx * L / 2 + (sx > 0 ? 2.2 : 0), -0.25, W / 2 + 0.6), con);

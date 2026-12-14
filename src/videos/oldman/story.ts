@@ -4,7 +4,7 @@
 // screen right. Nobody is hurt: the fall itself is never shown, only the empty cliff the morning after.
 import type { Expr } from "../bridge/toon";
 import { slingKnotUp } from "../bridge/toon";
-import { V3, FPS, Rm, DESK, FACE, RODS, PLAZA, PROFILERS, ROAD, SURVEY, BRIDGE, LAKE, groundY } from "./place";
+import { V3, FPS, Rm, DESK, FACE, RODS, PLAZA, PROFILERS, ROAD, SURVEY, BRIDGE, BOLT_Y, LAKE, groundY } from "./place";
 import { SEG_TIMES, TOTAL, wordAt, words } from "./timeline";
 import { groupWords } from "../shared/capgroup";
 import { SHAKE } from "../shared/shake";
@@ -230,12 +230,6 @@ const wrenchOn = (J: V3, cam: Cam, side: 1 | -1, kneel: boolean) => { const r = 
   const d: V3 = nrm([r[0] * side, 0.32, r[2] * side]), p = add(J, ...sc(d, 0.8)), h1 = add(J, ...sc(d, 0.74)), h2 = add(J, ...sc(d, 0.46)), mid = add(J, ...sc(d, 0.6));
   const G = gp(mid[0] - tw[0] * 0.38, mid[2] - tw[2] * 0.38); void kneel; // behind the handle: the hands reach forward onto it
   return { tool: { kind: "wrench" as const, p, dir: sc(d, -1) as V3 }, hw: [h1, h2], G }; };
-/** a long wrench on a fitting at J, its handle raised steeply toward the camera's `side` (up: the handle's rise per unit of
- *  sideways run), both hands close together near its top end, in front of the kneeling worker's chest (feet point behind them) */
-const wrenchUp = (J: V3, cam: Cam, side: 1 | -1, up: number) => { const r = camRight(cam), tw = nrm([cam.pos[0] - J[0], 0, cam.pos[2] - J[2]]);
-  const d: V3 = nrm([r[0] * side, up, r[2] * side]), p = add(J, ...sc(d, 0.8)), h1 = add(J, ...sc(d, 0.78)), h2 = add(J, ...sc(d, 0.6)), mid = add(J, ...sc(d, 0.69));
-  const G = gp(mid[0] - tw[0] * 0.34 - r[0] * side * 0.42, mid[2] - tw[2] * 0.34 - r[2] * side * 0.42);
-  return { tool: { kind: "wrench" as const, p, dir: sc(d, -1) as V3 }, hw: [h1, h2], G }; };
 /** a long wrench on a bolt at J (on a post at chest height), its handle running level across in front of the standing worker
  *  toward the camera's `side`; his two hands on it either side of his torso, just outside its outline (so both arms run down
  *  his sides to the handle and the hands read against the background), the worker (feet point) a little behind the handle */
@@ -361,17 +355,25 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       const G = gp(dp[0] + r[0] * 0.3 - tw[0] * 0.15, dp[2] + r[2] * 0.3 - tw[2] * 0.15), sg = add(G, r[0] * 0.42 + tw[0] * 0.15, 0.62, r[2] * 0.42 + tw[2] * 0.15);
       const sd = nrm([r[0] * 0.35, 1, r[2] * 0.35]);
       return { light: "summer", dof: 0.03, focus: head(G), face: "bare", cam, tools: [{ kind: "drill", p: dp, dir: [0, 1, 0] }, { kind: "sledge", p: sg, dir: sd }], grips: [dp, sg], gripR: 0.024,
-        fg: [fgAt(cam, "toolbox", 3.2, -0.35, 0.4), fgAt(cam, "shrub", 2.15, 0.17, 0.2, 0.5)],
+        fg: [{ ...fgAt(cam, "rope", 2.8, -0.1, 0.4), s: 0.72 }, fgAt(cam, "shrub", 2.15, 0.17, 0.2, 0.5)],
         people: [P("geddes", G, "firm", 0, { mode: "kneel", heading: yawTo(G, cam.pos), hw: [dp, sg] })], subjects: [["Geddes", head(G, 1.05), 0.25], ["the drill", dp, 0.1]] }; }
     // (contact review 3: his arms hung at his sides with the wrench across his legs, the TIED BACK stamp sat on his cap and the
     // bottom 40 % was bare ground: now from the cliff top just inland of the anchors, looking out along the three tie rods,
     // which run from their anchors at the bottom of the frame, through their turnbuckles, out across the forehead to the brow
     // and the valley haze; he kneels at the middle rod's turnbuckle, both hands
     // together on the wrench's raised handle in front of his chest, his cap a clear gap under the stamp)
-    const t = TB(1), cam = move({ pos: FL(7.4, 2.0, -0.9), look: FL(2.6, 0.72, 0.45), fov: 40 }, { pos: FL(7.1, 1.95, -0.8), look: FL(2.6, 0.72, 0.45), fov: 40 }, f, GD2, s.b);
-    const w = wrenchUp(t, cam, 1, 1.25);
+    // (contact review 4, new 1: his pale-blue sleeves looped across his chest up to the raised handle and read as a rope lashed
+    // round him, and the brow's edge and the crack ran behind his head at ear height: the sleeves are now his coat's colour, the
+    // wrench's handle runs level across in front of him at knee height with a hand on it either side of his body, so each arm
+    // comes straight down its own side; the lens is lowered to his head's height, so the cliff top's far edge, the crack and the
+    // rods all lie below his head, which stands against the far side of the notch)
+    const t = TB(1), P0 = FL(7.3, 1.3, -0.75), P1 = FL(7.0, 1.27, -0.65), w0 = wrenchAcross(t, full({ pos: P0, look: t }), 1, 0.3);
+    // aimed between the turnbuckle and him (he sits right of it), so he is whole and left of the Like / Share column
+    const lk = L3(t, w0.G, 0.62), lk2: V3 = [lk[0], FACE.y + 0.82, lk[2]];
+    const cam = move({ pos: P0, look: lk2, fov: 40 }, { pos: P1, look: lk2, fov: 40 }, f, GD2, s.b);
+    const w = wrenchAcross(t, cam, 1, 0.3);
     return { light: "summer", dof: 0.03, focus: t, face: "1916", cam, tools: [w.tool], grips: w.hw, gripR: 0.03,
-      fg: [fgAt(cam, "shrub", 3.5, -0.45, 0.4, 0.5)],
+      fg: [fgAt(cam, "shrub", 3.5, -0.45, 0.4, 0.5), fgAt(cam, "shrub", 3.05, 0.42, 1.2, 0.55), fgAt(cam, "rock", 3.15, 0.28, 0.6, 0.26)],
       people: [P("geddes", w.G, "firm", 0, { mode: "kneel", heading: yawTo(w.G, cam.pos), hw: w.hw })], subjects: [["Geddes", head(w.G, 1.05), 0.25], ["the turnbuckle", t, 0.2]] }; },
   // In 1945 it became the state emblem.: in the chamber, a lawmaker holds the state's new emblem (the profile in its oval) in
   // front of his chest with both hands on its side edges, its top under his chin, the card well above the captions; the camera
@@ -388,12 +390,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // of his body; his red
   // toolbox whole on the deck at the bottom left; the trusses running away behind him (contact review 3: the wrench floated
   // across his chest with the hand dots lost inside his torso and one sleeve hanging, and the toolbox was cut by the right edge)
-  niels: (s, f) => { const J: V3 = [BRIDGE.x, BRIDGE.y + 1.0, BRIDGE.z - BRIDGE.w / 2 + 0.13];
+  // (contact review 4, round-3 fault 13: the handle sat at his chest, so both arms hung down past it to his hips and looped
+  // back up, and the jaw hung in the air: the bolt is now on a bolted splice plate on the truss post (msets.ts buildBridge), at
+  // his hands' height, so his arms come straight down outside his torso onto the handle, and the jaw sits on the nut; the
+  // toolbox is smaller, at his feet's distance, smaller on screen than he is)
+  niels: (s, f) => { const J: V3 = [BRIDGE.x, BRIDGE.y + BOLT_Y, BRIDGE.z - BRIDGE.w / 2 + 0.16];
     const cam = move({ pos: [BRIDGE.x + 4.4, BRIDGE.y + 1.45, BRIDGE.z + 0.35], look: [BRIDGE.x - 0.3, BRIDGE.y + 1.0, BRIDGE.z - 1.25], fov: 46 }, { pos: [BRIDGE.x + 4.1, BRIDGE.y + 1.43, BRIDGE.z + 0.25], look: [BRIDGE.x - 0.3, BRIDGE.y + 1.0, BRIDGE.z - 1.25], fov: 46 }, f, s.a, s.b);
     const w = wrenchAcross(J, cam, -1), N: V3 = [w.G[0], BRIDGE.y, w.G[2]];
-    const tb = add(cam.pos, ...sc(nrm([cam.look[0] - cam.pos[0], 0, cam.look[2] - cam.pos[2]]), 3.3)), r = camRight(cam);
-    return { light: "summer", dof: 0.04, focus: head(N), cam, tools: [w.tool], grips: w.hw, gripR: 0.024,
-      fg: [{ kind: "toolbox", p: [tb[0] - r[0] * 0.3, BRIDGE.y, tb[2] - r[2] * 0.3], yaw: yawTo(tb, cam.pos) - 0.3 }],
+    const tb = add(cam.pos, ...sc(nrm([cam.look[0] - cam.pos[0], 0, cam.look[2] - cam.pos[2]]), 3.6)), r = camRight(cam);
+    return { light: "summer", dof: 0.04, focus: head(N), cam, tools: [w.tool], grips: w.hw, gripR: 0.03,
+      fg: [{ kind: "toolbox", p: [tb[0] - r[0] * 0.45, BRIDGE.y, tb[2] - r[2] * 0.45], yaw: yawTo(tb, cam.pos) - 0.3, s: 0.75 }],
       people: [P("niels", N, "set", 0, { heading: yawTo(N, cam.pos), hw: w.hw, onBoard: true })], subjects: [["Niels", head(N), 0.25], ["the bolt", J, 0.1]] }; },
   // Every summer for decades he hung over the face on a steel cable,: the face in profile, Niels sitting in his rope harness out
   // in front of the nose, his boots dangling; the steel cable comes from the hoist on the cliff top, over the forehead and down
@@ -422,7 +428,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       const d = nrm([r[0] * 0.75, -0.55, r[2] * 0.75]), uz = nrm(sub(up, sc(d, d[1])));
       const g = sub(sub(tip, sc(d, CAULK_TIP)), sc(uz, CAULK_UP)), g2 = add(g, ...add(sc(d, 0.2), ...sc(uz, 0.03)));
       return { light: "summer", dof: 0.03, focus: tip, cam, rods: false, softShadow: true, tools: [{ kind: "caulk", p: g, dir: d, up }], grips: [g, g2], gripR: 0.024,
-        fg: [fgAt(cam, "toolbox", 2.0, -0.1, 0.5), fgAt(cam, "shrub", 2.1, 0.33, 0.2, 0.4)],
+        fg: [fgAt(cam, "bucket", 2.3, -0.2, 0.5), fgAt(cam, "shrub", 2.1, 0.33, 0.2, 0.4)],
         people: [P("niels", T.p, "smile", 0, { mode: "kneel", y0: T.y0, heading: yawTo(T.p, cam.pos), hw: [g, g2] })], subjects: [["Niels", head(T.p, 1.05), 0.25], ["the crack", tip, 0.1]] }; }
     const T = onTop(-1.25, -0.35), w0: V3 = FL(-1.72, 0.78, -0.75), moss: V3 = FL(-0.7, 0.2, -1.6), wd = nrm(sub(moss, w0)), w1 = add(w0, ...sc(wd, 0.3)), nz = add(w0, ...sc(wd, 0.6));
     // turned toward the brow (contact review 3: the cliff top's rise behind read as a grey block at the left); the tank is out of frame;
@@ -446,11 +452,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const g1 = add(H, ...sc(bd, 0.9)), g2 = add(g1, ...sc(bd, 0.4));
     // the hand brush on the moss at his left side (on his right it stood in the Like / Share column)
     const b2 = add(C2.p, -r[0] * 0.3 + tw[0] * 0.1, 0.1, -r[2] * 0.3 + tw[2] * 0.1);
-    // the red toolbox on the rock in front (placed from the middle camera, on the forehead's top)
-    const tb = fgAt(m, "toolbox", 3.3, -0.3, 0.4);
+    // (contact review 4, new 7: the red toolbox stood in five shots' foregrounds: none here, the moss they clear fills the bottom)
     return { light: "summer", dof: 0.0, focus: head(C1.p), cam, rods: false, crack: false, moss: "crew", softShadow: true,
       tools: [{ kind: "broom", p: g1, dir: bd, up: tw }, { kind: "scrub", p: b2, dir: [0, 1, 0], up: tw }], grips: [g1, g2, b2], gripR: 0.024,
-      fg: [{ ...tb, p: [tb.p[0], FACE.y + TOPY - 0.09, tb.p[2]] as V3 }],
       people: [P("crew1", C1.p, "beam", 0.3, { y0: C1.y0, heading: yawTo(C1.p, cam.pos), hw: [g1, g2] }), P("crew2", C2.p, "laugh", -0.4, { mode: "kneel", y0: C2.y0, heading: yawTo(C2.p, cam.pos), hw: [b2] })],
       subjects: [["a crewman", head(C1.p), 0.25], ["the other crewman", head(C2.p, 1.05), 0.25]] }; },
   // His son David took over.: on the cliff top by the tie rods' anchors, Niels (yellow hard hat) hands his long wrench to his
@@ -463,7 +467,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // own man's body, so both arms read as reaching to it)
     const p = add(mid, -r[0] * 0.41, 0, -r[2] * 0.41), hN = add(p, r[0] * 0.08, 0, r[2] * 0.08), hD = add(p, r[0] * 0.5, 0, r[2] * 0.5);
     return { light: "summer", dof: 0.03, focus: mid, cam, tools: [{ kind: "wrench2", p, dir: r, up: tw0(m, c0) }], grips: [hN, hD], gripR: 0.028,
-      fg: [((t) => ({ ...t, p: add(t.p, 0, -0.07, 0) }))(fgAt(m, "toolbox", 3.0, -0.25, 0.4)), fgAt(m, "shrub", 5.7, -1.35, 0.3, 1.0)],
+      fg: [((t) => ({ ...t, p: add(t.p, 0, -0.07, 0) }))(fgAt(m, "toolbox", 3.4, -0.25, 0.4)), fgAt(m, "shrub", 5.7, -1.35, 0.3, 1.0), fgAt(m, "shrub", 3.5, 0.62, 0.9, 0.55), fgAt(m, "rock", 3.3, 0.3, 0.5, 0.24)].map((q) => (q.kind === "toolbox" ? { ...q, s: 0.75 } : q)),
       people: [P("david", D, "smile", -0.7, { heading: yawTo(D, m.pos), facing: -1, hw: [hD] }), P("niels", N, "smile", 0.7, { heading: yawTo(N, m.pos), facing: 1, hw: [hN] })],
       subjects: [["David", head(D), 0.25], ["Niels", head(N), 0.25], ["the wrench", mid, 0.1]] }; },
   // The face rode on license plates,: a car in its lane on the highway through the notch, seen from just behind it, close: its

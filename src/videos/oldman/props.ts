@@ -10,12 +10,19 @@ import { NOINK } from "../bridge/ink";
 import { mergeFacets, pineGeo } from "../bridge/scenery";
 import { smoothShade, roundRock, mergeSmooth } from "./msets";
 
-export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "rock" | "shrub" | "trailsign" | "toolbox";
+export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "rock" | "shrub" | "trailsign" | "toolbox" | "rope" | "bucket";
 /** width (along local x) and height of each, for the framing measurements */
 export const FG_SIZE: Record<FgKind, [number, number]> = { bench: [1.6, 0.9], rail: [2.4, 1.0], barrel: [0.62, 0.9], crate: [0.62, 0.62], hydrant: [0.42, 0.78], hydrantOld: [0.4, 0.95],
-  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], rock: [1.2, 0.7], shrub: [1.0, 0.8], trailsign: [0.9, 1.6], toolbox: [0.6, 0.32] };
+  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], rock: [1.2, 0.7], shrub: [1.0, 0.8], trailsign: [0.9, 1.6], toolbox: [0.6, 0.32], rope: [0.5, 0.36], bucket: [0.3, 0.3] };
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const cyl = (rt: number, rb: number, h: number, x: number, y: number, z: number, n = 16) => new THREE.CylinderGeometry(rt, rb, h, n).translate(x, y, z);
+
+/** twisted rope strands: dark diagonal lines on hemp (repeated along a tube's length) */
+let ropeT: THREE.CanvasTexture | null = null;
+const ropeTex = () => { if (ropeT) return ropeT; const c = document.createElement("canvas"); c.width = 64; c.height = 32; const g = c.getContext("2d")!;
+  g.fillStyle = "#c8aa74"; g.fillRect(0, 0, 64, 32); g.strokeStyle = "rgba(90,66,36,0.55)"; g.lineWidth = 4;
+  for (let x = -32; x < 96; x += 10) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 16, 32); g.stroke(); }
+  ropeT = new THREE.CanvasTexture(c); ropeT.wrapS = ropeT.wrapT = THREE.RepeatWrapping; ropeT.repeat.set(10, 1); ropeT.colorSpace = THREE.SRGBColorSpace; return ropeT; };
 
 export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
   const g = new THREE.Group(), b = new Batch();
@@ -84,5 +91,20 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
   if (kind === "toolbox") { // a red steel toolbox with a handle on top
     const red = M("omTbRed", "#b83a2a"); b.add(B(-0.3, 0, -0.14, 0.3, 0.26, 0.14), red); b.add(B(-0.31, 0.24, -0.15, 0.31, 0.27, 0.15), M("omTbLid", "#9a2e22"));
     for (const sx of [-1, 1]) b.add(B(sx * 0.12 - 0.015, 0.27, -0.015, sx * 0.12 + 0.015, 0.34, 0.015), iron); b.add(B(-0.13, 0.33, -0.018, 0.13, 0.35, 0.018), iron); }
+  if (kind === "rope") { // a coil of hemp rope lying on the ground: six loose stacked loops (twisted strands drawn on them), a
+    // loose end running off it
+    // (contact review 4, new 7: the same red toolbox filled five shots' foregrounds; each shot now has its own small dressing)
+    const hemp = lam("omRope5", () => ({ color: "#ddd2c0", map: ropeTex() }));
+    // a flaked coil: loops stacked into a short drum, each a little off the last, so it reads as rope and not as one ring
+    for (let i = 0; i < 7; i++) { const r = 0.2 + 0.018 * Math.sin(i * 2.3) - 0.008 * i, y = 0.032 + i * 0.05;
+      b.add(new THREE.TorusGeometry(r, 0.032, 8, 40).rotateX(Math.PI / 2 + 0.06 * Math.sin(i * 2.1)).rotateZ(0.05 * Math.cos(i * 1.7)).translate(0.012 * Math.sin(i * 1.3), y, 0.012 * Math.cos(i * 1.9)), hemp); }
+    const tail = new THREE.CatmullRomCurve3([V(0.18, 0.33, -0.08), V(0.27, 0.2, -0.2), V(0.36, 0.035, -0.26), V(0.56, 0.032, -0.36)]);
+    b.add(new THREE.TubeGeometry(tail, 20, 0.03, 8), hemp); }
+  if (kind === "bucket") { // a galvanized pail on the ground, a wire bail handle laid over to one side, grey epoxy inside
+    const zinc = lam("omPail2", () => ({ color: "#8c9094" })), rim = M("omPailRim", "#8a8e92"), fill = M("omPailIn", "#6e6c68");
+    b.add(new THREE.CylinderGeometry(0.15, 0.12, 0.28, 18, 1, true).translate(0, 0.14, 0), zinc); b.add(new THREE.CircleGeometry(0.12, 18).rotateX(Math.PI / 2).translate(0, 0.005, 0), zinc);
+    b.add(new THREE.TorusGeometry(0.15, 0.012, 6, 24).rotateX(Math.PI / 2).translate(0, 0.28, 0), rim); b.add(new THREE.TorusGeometry(0.135, 0.008, 6, 24).rotateX(Math.PI / 2).translate(0, 0.1, 0), rim);
+    b.add(new THREE.CircleGeometry(0.145, 18).rotateX(-Math.PI / 2).translate(0, 0.255, 0), fill);
+    b.add(new THREE.TorusGeometry(0.15, 0.006, 6, 20, Math.PI).rotateX(-1.2).translate(0, 0.28, 0), iron); }
   b.build(g, true); g.traverse((o) => o.layers.set(NOINK)); return g;
 };
