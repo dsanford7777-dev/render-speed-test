@@ -6,7 +6,7 @@ import { Batch, boxGeo, V, lam } from "../bridge/build";
 import { mergeFacets, bushGeo, rockGeo } from "../bridge/scenery";
 import { M, shadowAll, sheet } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
-import { SET, lakeY, lakeGLSL, midX, ST, LC, MUS, RIDGE, sstep, damY, CANYON_H, DAM_H, DAM_Z, gorgeW, Plan, BIG, SMALL, RIDGEP, cellAt, PropKind, MUS_DOOR, RE_PUEBLO, PIT, ARCH_R, archZ, SIGN } from "./place";
+import { SET, lakeY, lakeGLSL, midX, ST, LC, MUS, RIDGE, sstep, damY, CANYON_H, DAM_H, DAM_Z, gorgeW, Plan, BIG, BIG_ROOMS, SMALL, RIDGEP, cellAt, PropKind, MUS_DOOR, RE_PUEBLO, PIT, ARCH_R, archZ, SIGN } from "./place";
 export type { PropKind };
 import { desertSkyTex, planformTex, museumSignTex, paperTex, noteTex, windowTex, doorTex } from "./cpaint";
 
@@ -270,9 +270,9 @@ export const stoneWall = (b: Batch, mats: THREE.Material[], mound: THREE.Materia
 export const stoneMats = () => [M("lcStone1", "#a89074", { flatShading: true }), M("lcStone2", "#988068", { flatShading: true }), M("lcStone3", "#b49c7c", { flatShading: true }), M("lcStone4", "#8c7a68", { flatShading: true })];
 /** the houses as ruins (1924-1935): low broken walls of rough stone laid in mud, fallen rubble mounds along them, a few rooms
  *  heaped with rubble; muted tan and grey (never one saturated orange) */
-const ruins = (G: THREE.Group, plans: Plan[]) => { const b = new Batch(), ms = stoneMats(), mound = M("lcMound", "#b99a78", { flatShading: true });
+const ruins = (G: THREE.Group, plans: Plan[], pi0 = 0) => { const b = new Batch(), ms = stoneMats(), mound = M("lcMound", "#b99a78", { flatShading: true });
   const gy = (x: number, z: number) => lakeY(x, z);
-  plans.forEach((P, pi) => { walls(P).forEach(([ax, az, bx, bz, k]) => { const kk = k + pi * 1000; if (rr(kk * 1.7) < (P.gap ?? 0.24)) return;
+  plans.forEach((P, pj) => { const pi = pj + pi0; walls(P).forEach(([ax, az, bx, bz, k]) => { const kk = k + pi * 1000; if (rr(kk * 1.7) < (P.gap ?? 0.24)) return;
       const [h0, hx] = P.ruinH ?? [0.6, 0.9], h = h0 + hx * rr(kk * 3.1); stoneWall(b, ms, mound, ax, az, bx, bz, gy, h, 0.4, kk, true, P.stoneS ?? 1); });
     // a packed-earth floor in every room, darker than the sand, so each room reads as a room between its walls
     if (P.floor) { const fm = M(`lcFloor${pi}`, P.floor, { flatShading: true }), w = P.cell - 0.45, c = Math.cos(P.ry), sn = Math.sin(P.ry);
@@ -522,7 +522,7 @@ const pithouse = (G: THREE.Group) => { const gy = lakeY(PIT[0], PIT[1]), R = 3.6
 
 // =====================================================================================================================
 export type Valley = { group: THREE.Group; water: ReturnType<typeof lakeWater>; waterMesh: THREE.Mesh; skies: Record<"day" | "late", THREE.Mesh>;
-  ruins: THREE.Group; pueblo: THREE.Group; camp: THREE.Group; musDone: THREE.Group; musBuild: THREE.Group; props: Props };
+  ruins: THREE.Group; bigOld: THREE.Group; bigRooms: THREE.Group; pueblo: THREE.Group; camp: THREE.Group; musDone: THREE.Group; musBuild: THREE.Group; props: Props };
 export function buildValley(): Valley {
   const G = new THREE.Group(), ox = SET.lake[0];
   const gm = smoothGround(lam("lcGround", () => ({ vertexColors: true })), 0.35, 0.07, "lcGroundSm");
@@ -551,7 +551,10 @@ export function buildValley(): Valley {
       const s = 0.25 + 0.5 * rr(i * 4.4); rl.push({ g: rockGeo(s, i + 300, 1, 0.6), m: M4(x, y - s * 0.25, z, rr(i) * 6, 1) }); }
     facets(G, bl, "lcBush", "#7c8460", false); facets(G, rl, "lcRock", "#a58a6c"); }
   // the houses: ruined (1924-1935, and under the lake) and whole (about AD 1100)
-  const ruinsG = new THREE.Group(); G.add(ruinsG); ruins(ruinsG, [BIG, SMALL, RIDGEP]);
+  // (the big house in its own group, built with the same seeds as before, so shot 7 can swap it for BIG_ROOMS: the same 118
+  // rooms with standing walls and earth floors; Lost City review 3, shot 7: "the over 100 ruin is a pebble maze")
+  const ruinsG = new THREE.Group(); G.add(ruinsG); const bigOld = new THREE.Group(), bigRooms = new THREE.Group(), rest = new THREE.Group(); ruinsG.add(bigOld, bigRooms, rest);
+  ruins(bigOld, [BIG], 0); ruins(rest, [SMALL, RIDGEP], 1); ruins(bigRooms, [BIG_ROOMS], 3); bigRooms.visible = false;
   const puebloG = new THREE.Group(); G.add(puebloG); pueblo(puebloG, [BIG, SMALL, RIDGEP]);
   // the 1934 dig camp: wall tents on the terrace's back
   const camp = new THREE.Group(); G.add(camp);
@@ -562,7 +565,7 @@ export function buildValley(): Valley {
   // sets carry no ink line (background rules): only the people and the props in hands are inked
   G.traverse((o) => o.layers.set(NOINK));
   const props = new Props(G);
-  return { group: G, water, waterMesh, skies, ruins: ruinsG, pueblo: puebloG, camp, musDone, musBuild, props };
+  return { group: G, water, waterMesh, skies, ruins: ruinsG, bigOld, bigRooms, pueblo: puebloG, camp, musDone, musBuild, props };
 }
 
 // ---------------- Black Canyon and the dam ----------------
