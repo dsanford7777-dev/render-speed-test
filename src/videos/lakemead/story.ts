@@ -334,6 +334,11 @@ const RZ8 = TU("RZ8", [1.1, 3.1, 28.5, -2.5, -1.0, 3.0, 2.2, 5.4, 27.9, -2.5, -3
 const FN9 = TU("FN9", [9, 10.5, -37, 0, -1.2, -16, 52]); // (Lake Mead fix 9: the fuselage ran off the left edge with the tail inside) ends low behind the tail on its left, the wings past both edges, the nose inside
 const TH = TU("TH", [-0.4, 0.8, 1.0, 50]);
 const FN8 = TU("FN8", [-2, 10, -38, 0.6, 0.5, -18, 60]); // (Lake Mead fix 9: from straight above the tail read as a cross and the crane barely moved) from low behind the tail, arcing round to its left // (Lake Mead fix 8b: the crane ended on a stabilizer cut by the left edge) a shorter crane
+// Lake Mead fix 11 (agent F): 21B, 23 and the end of 25 low (the wreck from a high quarter read as an X; 23 was 9 % of the frame
+// and nearly still). Each is pos x y z, look x y z, fov (deep set); two cameras where the shot moves
+const TB11 = TU("TB11", [-57, 11.5, 16, 1, -5.5, -0.5, 64, -55.5, 12, 17.5]); // 21B: low off its right side, about 8 degrees down to the wreck: the whole crusted bomber in profile, nose to the right, the fallen fin by the tail
+const SH11 = TU("SH11", [0, 9.3, -44.5, -2, -1.8, -8, 50, -14.0, 14.5, -51.9, 0, -1.8, -10, 50]); // 23: low behind the tail (about 8 degrees down), arcing round to its right rear quarter and rising (about 16 m, 8 to 12 degrees down), on a narrower lens (fov 50): the fuselage about 14 % of the frame high, the wings past both edges, the stabilizers and the fallen fin whole above the captions (closer in, the fin lying behind the tail ran into the captions or out of the edge; higher up, the wreck read as an X)
+const FN11 = TU("FN11", [-1, 8.5, -38, 0.6, 0, -18, 60, 7, 6.5, -40, -1, -2, -14, 52]); // 25: from low behind the tail, craning down round to its left, ending about 14 degrees down to the fallen fin (it was 25-30)
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // There's a B-29 bomber at the bottom of Lake Mead...: today, from high off its nose on the left, the whole crusted plane on
   // the silt above the captions: the glazed nose, the long fuselage, the long straight wings, the fallen fin by the tail
@@ -636,8 +641,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // (Lake Mead fix 8: A, low off the crusted nose, read as a barrel; B, high over the front left, had the cross outline and the lone
     // engine read as a toy plane) A: from high off its right front quarter, the whole crusted plane on the bed, its nose to the
     // right; B (on "giving it back"): rising off its right rear quarter, the fallen fin by the tail; crusted stones near the lens
-    const c0: Shot = i === 0 ? { pos: Dp(TA8[0], TA8[1], TA8[2]), look: Dp(TA8[3], TA8[4], TA8[5]), fov: TA8[6], roll: 0.02 } : { pos: Dp(TB8[0], TB8[1] - 1.2, TB8[2]), look: Dp(TB8[3], TB8[4], TB8[5]), fov: TB8[6], roll: 0.02 };
-    const c1: Shot = i === 0 ? { ...c0, pos: Dp(TA8[0] + 1.4, TA8[1] - 0.5, TA8[2] - 1.0), roll: -0.01 } : { ...c0, pos: Dp(TB8[0] - 1.0, TB8[1] + 0.4, TB8[2] + 1.2), roll: -0.01 };
+    const c0: Shot = i === 0 ? { pos: Dp(TA8[0], TA8[1], TA8[2]), look: Dp(TA8[3], TA8[4], TA8[5]), fov: TA8[6], roll: 0.02 } : { pos: Dp(TB11[0], TB11[1], TB11[2]), look: Dp(TB11[3], TB11[4], TB11[5]), fov: TB11[6], roll: 0.02 }; // (Lake Mead fix 11: B from a high right quarter read as an X) low off its right side
+    const c1: Shot = i === 0 ? { ...c0, pos: Dp(TA8[0] + 1.4, TA8[1] - 0.5, TA8[2] - 1.0), roll: -0.01 } : { ...c0, pos: Dp(TB11[7], TB11[8], TB11[9]), roll: -0.01 };
     return { light: "shallow", dof: 0, focus: WR_MID, wreck: MUSSEL, planeCrop: true, cam: mv(s, f, c0, c1), fore: foreAt(c0, 0.15, MOUND), subjects: [["the bomber", WR_MID, 4]] }; },
   // Drought has dropped Lake Mead so far...: a bank of the arm, its pale bathtub ring growing as the water drops down it
   drought: (s, f) => { const u = u01(s, f);
@@ -649,7 +654,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // (Lake Mead fix 8: its first picture was only 25 frames, a flash) one picture: the camera arcs round the plane's left side,
     // from off its left rear quarter to abeam, the whole crusted plane on the bed, the fallen fin by the tail; crusted stones near
     // the lens
-    const c0: Shot = { pos: Dp(SH8[0], SH8[1], SH8[2]), look: Dp(SH8[3], SH8[4], SH8[5]), fov: SH8[6], roll: -0.02 }, c1: Shot = { pos: Dp(SH8[7], SH8[8], SH8[9]), look: Dp(SH8[10], SH8[11], SH8[12]), fov: SH8[13], roll: 0.02 };
+    // (Lake Mead fix 11: from far behind the wreck was 9 % of the frame, a barrel with sticks, and the camera hardly moved) closer, off
+    // its right rear quarter, craning up and round toward the tail
+    const c0: Shot = { pos: Dp(SH11[0], SH11[1], SH11[2]), look: Dp(SH11[3], SH11[4], SH11[5]), fov: SH11[6], roll: -0.02 }, c1: Shot = { pos: Dp(SH11[7], SH11[8], SH11[9]), look: Dp(SH11[10], SH11[11], SH11[12]), fov: SH11[13], roll: 0.02 };
     return { light: "shallow", dof: 0, focus: WR_MID, wreck: MUSSEL, planeCrop: true, cam: mv(s, f, c0, c1), fore: foreAt(mix(full(c0), full(c1), 0.5), 0.15, MOUND), subjects: [["the bomber", Dp(-1.2, 3.4, -6.2), 4] /* (Lake Mead fix 10: from behind, the mid point sat under the rear fuselage's top) a point on the rear fuselage's top */] }; },
   // Tons of invasive mussels cover it...: close on the one engine still on the wing, its bent prop and nacelle crusted over
   // with shells, the wing and the fuselage behind it (Lake Mead review 2: a crust with no bomber part in it showed nothing)
@@ -689,8 +696,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // (Lake Mead fix 9: the rear fuselage ended in a smooth point, and the crane barely moved) the jagged stub of the fin's root on
     // the fuselage; the camera cranes down from high over the rear fuselage to low behind the tail on its left, crusted stones near
     // the lens at the end
-    fore: foreAt({ pos: Dp(FN9[0], FN9[1], FN9[2]), look: Dp(FN9[3], FN9[4], FN9[5]), fov: FN9[6] }, 0.15, MOUND),
-    cam: mv(s, f, { pos: Dp(FN8[0], FN8[1], FN8[2]), look: Dp(FN8[3], FN8[4], FN8[5]), fov: FN8[6], roll: 0.0 }, { pos: Dp(FN9[0], FN9[1], FN9[2]), look: Dp(FN9[3], FN9[4], FN9[5]), fov: FN9[6], roll: 0.02 }),
+    // (Lake Mead fix 11: it ended on a high left rear quarter, an X) lower all the way, ending low behind the tail on its left
+    fore: foreAt({ pos: Dp(FN11[7], FN11[8], FN11[9]), look: Dp(FN11[10], FN11[11], FN11[12]), fov: FN11[13] }, 0.15, MOUND),
+    cam: mv(s, f, { pos: Dp(FN11[0], FN11[1], FN11[2]), look: Dp(FN11[3], FN11[4], FN11[5]), fov: FN11[6], roll: 0.0 }, { pos: Dp(FN11[7], FN11[8], FN11[9]), look: Dp(FN11[10], FN11[11], FN11[12]), fov: FN11[13], roll: 0.02 }),
     subjects: [["the fin", Dp(2.8, 2.05, -20.0), 1.5] /* (Lake Mead fix 10: tilted, the fin plate covered the old point) on its upper face */, ["the tail", Dp(0.3, WRECK_AXIS + 1.3, -12.0), 1]] }),
   // The same shrinking lake has even brought back a drowned town...: from above, the old town's foundations on the dry flat
   // (Lake Mead review 4: the foundations filled the lower half under the caption, walls cut by the edges, the lake ruled) from
