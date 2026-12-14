@@ -196,7 +196,7 @@ export class LmWorld {
       if (st.glareSun) U.uSun.value.set(...st.glareSun).normalize();
       U.uGhost.value.set(st.ghost ? st.ghost[0] : 0, st.ghost ? st.ghost[1] : 0, st.ghost ? st.ghost[2] : 0, 0);
       for (let k = 0; k < 3; k++) { const sp = st.splash?.[k]; (U.uSpl.value as THREE.Vector4[])[k].set(sp ? sp[0] : 0, sp ? sp[1] : 0, sp ? sp[2] : 1, sp ? sp[3] : 0); }
-      U.uBank.value = st.bank ?? 1; (U.uVP.value as THREE.Matrix4).multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
+      U.uBank.value = st.bank ?? 1; if (K.rockMirror) K.rockMirror.visible = (st.bank ?? 1) > 0 && Math.abs(lvl) < 0.5; /* (Lake Mead fix 11) the outcrops' mirror image, on the 1948 water only */ (U.uVP.value as THREE.Matrix4).multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
       const rg = st.ring; U.uRing.value.set(rg ? rg.c[0] : 0, rg ? rg.c[1] : 0, rg ? rg.r : 1, rg ? rg.s : 0);
       // the plane, the engines torn off, the spray
       this.plane.g.visible = !!st.plane; if (st.plane) this.plane.pose(st.plane, t);

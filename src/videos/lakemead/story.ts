@@ -278,7 +278,7 @@ const pilotsAt = (): { M: V3; H: V3; hm: V3[]; hh: V3[] } => { const M = C(0.55,
 const TU = (k: string, d: number[]): number[] => ((globalThis as unknown as Record<string, number[]>)[k]) ?? d;
 const GA10 = TU("GA10", [PX + 4.2, 2.2, STOP_Z - 21.5, PX, 1.0, STOP_Z - 11.5, 50, 3.0, -0.5, 1.2]);
 const GA9 = TU("GA9", [PX + 4.5, 0.3, STOP_Z - 20, PX, 2.35, STOP_Z - 11.5, 52, PX + 3.2, 0.3, STOP_Z - 17, PX, 1.4, STOP_Z - 11.5]); // (Lake Mead fix 9: the lower 40 % empty water) the lens on the water, tilted up: the near water a thin band under the fin void GA9;
-const GA8 = TU("GA8", [PX + 5.5, 3.4, STOP_Z - 20, PX, 1.0, STOP_Z - 11, 52, 7.6, 3.0]); // (Lake Mead fix 8b: the fin sank into the caption band) aimed lower: the fin and its rings above the captions // (Lake Mead fix 7: the captions sat on the fin's serial) aimed higher: the serial under the caption band
+const GA8 = TU("GA8", [PX + 5.5, 3.4, STOP_Z - 20, PX, 1.0, STOP_Z - 11, 52, 7.6, 0.7]); // (Lake Mead fix 11: by the cut the serial had gone under and the bare fin read as a gravestone) it sinks a quarter as far: the serial 521847 stays above the water // (Lake Mead fix 8b: the fin sank into the caption band) aimed lower: the fin and its rings above the captions // (Lake Mead fix 7: the captions sat on the fin's serial) aimed higher: the serial under the caption band
 // (Lake Mead fix 7: the raft's bottom edge at 75 % over empty water, the white-shirt man cut by the right edge) closer, the
 // near raft's tube into the bottom tenth, the three men closer together and left of the Like column
 const WA = TU("WA", [15, 1.6, 34, 10, -11.5, 3.3, 0.0]), WB = TU("WB", [14, 1.6, 32, 10, -2, 3.1, 0.0, 60]);
@@ -551,10 +551,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // bottom third empty white) from inside the near raft, a man's eye height over the water: the raft's yellow front tube across the
     // bottom of the frame past both edges, the blue rippled water beyond, the fin going under in a ring of foam
     const gc0 = Lk(GA10[0], GA10[1], GA10[2]), gl0 = Lk(GA10[3], GA10[4], GA10[5]), gfx = gl0[0] - gc0[0], gfz = gl0[2] - gc0[2], gfl = Math.hypot(gfx, gfz);
-    const graft = { p: add(gc0, gfx / gfl * GA10[7], -gc0[1] + bob(f, 0), gfz / gfl * GA10[7]), yaw: Math.atan2(-gfx / gfl, -gfz / gfl) + 0.03 };
+    // (Lake Mead fix 11: the camera drifted forward past the raft, so its tube left the bottom of the frame and the lower third was
+    // bare water) the raft drifts with the lens: its front tube stays across the bottom of the frame for the whole picture
+    const gcam = mv(s, f, { pos: gc0, look: gl0, fov: GA10[6], roll: 0.03 }, { pos: add(gc0, GA10[8], 0, GA10[9]), look: gl0, fov: GA10[6], roll: -0.02 });
+    const graft = { p: add(gcam.pos, gfx / gfl * GA10[7], -gcam.pos[1] + bob(f, 0), gfz / gfl * GA10[7]), yaw: Math.atan2(-gfx / gfl, -gfz / gfl) + 0.03 };
     return { light: "lake", dof: 0, bank: 0, focus: Lk(PX, 0, STOP_Z - 12), plane: q, rafts: [graft], glare: 0, ring: { c: [PX, STOP_Z - 11.5], r: 2.0 + 3 * u, s: 0.55 } /* (Lake Mead fix 8b: rings spread under the lens read as white blobs) small rings round the fin */, rip: 0.4,
       hull: { a: [PX, STOP_Z - 12.6], b: [PX, STOP_Z - 10.6], r: 1.1, s: 0.9 },
-      cam: mv(s, f, { pos: gc0, look: gl0, fov: GA10[6], roll: 0.03 }, { pos: add(gc0, GA10[8], 0, GA10[9]), look: gl0, fov: GA10[6], roll: -0.02 }),
+      cam: gcam,
       subjects: [["where it went down", Lk(PX, 2.2, STOP_Z - 10), 3]] }; }, // (Lake Mead fix 7) the fin above the water, not the water under the captions
   // In 2001, a private team searching with sonar found it...: the team's boat, two of them at the screen, the plane's shape on it
   sonar: (s0, f) => { const [i, s] = beat(s0, f, [gs(Wc(9, "searching"))]), OP = sb(-0.12, 0.06, 0.86), O2 = sb(-0.5, 0.06, -0.9), SC = sb(0.11, 1.36, 0);
