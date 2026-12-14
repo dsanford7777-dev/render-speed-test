@@ -110,7 +110,7 @@ export class OmWorld {
   private notch: NotchSet; private room: RoomSet;
   private cards: Record<CardKind, CardPool>;
   private grips: THREE.Mesh[] = [];
-  private cable: RopeLine; private coin!: THREE.Mesh; private plank!: THREE.Mesh; private ropes!: RopeLine[]; private ring!: THREE.Mesh; private hoist: THREE.Group; private flags!: THREE.Group; private tools: Record<string, THREE.Group> = {};
+  private cable: RopeLine; private coin!: THREE.Mesh; private palm!: THREE.Group; private plank!: THREE.Mesh; private ropes!: RopeLine[]; private ring!: THREE.Mesh; private hoist: THREE.Group; private flags!: THREE.Group; private tools: Record<string, THREE.Group> = {};
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
   private fgPool = new Map<string, THREE.Group[]>();
@@ -141,7 +141,23 @@ export class OmWorld {
       g.visible = false; g.traverse((o) => o.layers.set(NOINK)); R.add(g); this.hoist = g; }
     // the quarter as a real coin (a thin disc, the reverse on top, a reeded silver edge) for the inserts where it lies on something
     { const top = new THREE.MeshLambertMaterial({ map: coinTex() }), edge = M("omCoinEdge", "#a8aaae");
-      this.coin = new THREE.Mesh(new THREE.CylinderGeometry(0.01213, 0.01213, 0.00175, 48), [edge, top, edge]); this.coin.visible = false; this.coin.layers.set(NOINK); R.add(this.coin); }
+      this.coin = new THREE.Mesh(new THREE.CylinderGeometry(0.01213, 0.01213, 0.00175, 48), [edge, top, edge]); this.coin.visible = false; this.coin.castShadow = true; this.coin.layers.set(NOINK); R.add(this.coin); }
+    // an open right hand, palm up (its palm's top at the origin, fingers along +z, thumb toward -x, forearm and a green shirt
+    // cuff back along -z): rounded fingers with small gaps between them, so it reads as a hand at the coin's close-up
+    { const g = new THREE.Group(), skin = M("omHandSkin", "#eec4a0"), cuff = M("omHandCuff", "#3a8a5a");
+      const cap = (r: number, len: number, x: number, z0: number, ang: number, yaw = 0) => { const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, len, 6, 12).rotateX(Math.PI / 2), skin);
+        m.rotation.set(-ang, yaw, 0, "YXZ"); m.position.set(x, -r * 0.55, z0); m.translateZ(len / 2 + r * 0.6); return m; };
+      { const sh = new THREE.Shape(), w = 0.036, h = 0.042, r = 0.016; sh.moveTo(-w + r, -h); sh.lineTo(w - r, -h); sh.quadraticCurveTo(w, -h, w, -h + r); sh.lineTo(w, h - r); sh.quadraticCurveTo(w, h, w - r, h);
+        sh.lineTo(-w + r, h); sh.quadraticCurveTo(-w, h, -w, h - r); sh.lineTo(-w, -h + r); sh.quadraticCurveTo(-w, -h, -w + r, -h);
+        const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.01, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.006, bevelSegments: 4, curveSegments: 6 }).rotateX(Math.PI / 2).translate(0, -0.006, 0.0);
+        geo.computeVertexNormals(); g.add(new THREE.Mesh(geo, skin)); }
+      // the heel of the hand, a pad under the thumb
+      const pad = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), skin); pad.scale.set(0.02, 0.013, 0.03); pad.position.set(-0.028, -0.007, -0.022); g.add(pad);
+      ([[0.031, 0.0075, 0.052, 0.034], [0.0105, 0.0085, 0.062, 0.046], [-0.0105, 0.0088, 0.066, 0.05], [-0.0305, 0.0085, 0.06, 0.044]] as const).forEach(([x, r, z0, len], i) => g.add(cap(r, len, x, z0 - 0.012, 0.18 + 0.04 * i)));
+      g.add(cap(0.0095, 0.034, -0.044, -0.026, 0.05, -0.42));
+      g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.027, 0.03, 0.3, 20).rotateX(Math.PI / 2).scale(1.15, 0.75, 1).translate(0, -0.03, -0.19), skin));
+      g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.043, 0.047, 0.3, 20).rotateX(Math.PI / 2).scale(1.2, 0.85, 1).translate(0, -0.03, -0.23), cuff));
+      g.traverse((o) => { o.layers.set(NOINK); o.castShadow = o.receiveShadow = true; }); g.visible = false; R.add(g); this.palm = g; }
     // the bosun's chair: a plank seat, two ropes from its ends up to a steel ring well above the head, the cable on the ring
     { this.plank = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.04, 0.2), M("omPlank", "#9a7046")); this.plank.visible = false; this.plank.layers.set(NOINK); R.add(this.plank);
       this.ropes = [new RopeLine(R, M("omChairRope", "#c8b080"), 16, 0.011), new RopeLine(R, M("omChairRope", "#c8b080"), 16, 0.011)];
@@ -235,6 +251,7 @@ export class OmWorld {
     for (const cd of st.cards ?? []) { const k = cn[cd.kind] ?? 0; cn[cd.kind] = k + 1; this.cards[cd.kind].put(k, cd.p, cam, cd.spin, cd.s); }
     this.grips.forEach((m, i) => { const q = st.grips?.[i]; m.visible = !!q; if (!q) return; m.position.set(...q); m.quaternion.copy(cam.quaternion); m.translateZ(0.012); m.scale.setScalar(st.gripR ?? 0.026); });
     this.cable.set(st.cable, cam, false);
+    this.palm.visible = !!st.palm; if (st.palm) { this.palm.position.set(...st.palm.p); this.palm.rotation.set(st.palm.rx, st.palm.ry ?? 0, 0); }
     this.coin.visible = !!st.coin; if (st.coin) { this.coin.position.set(...st.coin.p); this.coin.rotation.set(st.coin.rx ?? 0, st.coin.ry ?? 0, 0); }
     { const c = st.chair; this.plank.visible = this.ring.visible = !!c; this.ropes[0].set(c ? [c.a, c.ring] : null, cam, false); this.ropes[1].set(c ? [c.b, c.ring] : null, cam, false);
       if (c) { this.plank.position.set((c.a[0] + c.b[0]) / 2, (c.a[1] + c.b[1]) / 2 - 0.02, (c.a[2] + c.b[2]) / 2); this.plank.rotation.set(0, Math.atan2(-(c.b[2] - c.a[2]), c.b[0] - c.a[0]), 0);

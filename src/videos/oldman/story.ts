@@ -83,6 +83,9 @@ export type St3 = {
   slip?: number;
   /** the quarter lying on something: its middle, turned rx about x */
   coin?: { p: V3; rx?: number; ry?: number };
+  /** an open right hand, palm up, its palm's middle at p, fingers toward +z before it is turned (rx about x, then ry about y),
+   *  the thumb toward -x, the forearm and a shirt cuff running back toward -z (the quarter held out at its real size) */
+  palm?: { p: V3; rx: number; ry?: number };
   /** the bosun's chair: the plank's two ends and the ring the ropes meet at (the cable ends on the ring) */
   chair?: { a: V3; b: V3; ring: V3 };
   /** the May 2003 cloud bank across the mountainside */
@@ -234,13 +237,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     if (f < H4) { const cam = move({ pos: FL(-4.5, 5.5, -13), look: FL(-0.3, -1.0, 0.2), fov: 55 }, { pos: FL(-4.3, 5.3, -12.4), look: FL(-0.3, -1.0, 0.2), fov: 55 }, f, H3, H4);
       return { light: "summer", dof: 0.0, focus: TB(1), cam, subjects: [["the tie rods", TB(0), 0.6]] }; }
     // turned right of the crack's line so the cliff top's rise behind the face stays out of frame (contact review 3: a grey block)
-    const cam = move({ pos: FL(-0.6, 0.85, -4.9), look: FL(-2.0, 0.05, 0.4), fov: 46 }, { pos: FL(-0.65, 0.82, -4.6), look: FL(-2.05, 0.05, 0.4), fov: 46 }, f, H4, s.b);
-    return { light: "summer", dof: 0.03, focus: FL(-0.95, 0.22, -1.2), cam, rods: false, subjects: [["the epoxy", FL(-0.95, 0.24, -1.2), 0.2]] }; },
-  // And in 2000, New Hampshire put it on the quarter.: the new quarter stood on its edge on a stone wall by the lake, the face's
-  // side up, the mountain behind it across the water
-  quarter: (s, f) => { const c: V3 = [COIN_WALL[0], PLAZA.y + 0.55 + 0.01213, COIN_WALL[2]];
-    const cam = move({ pos: add(c, 0.014, -0.0052, -0.158), look: add(c, 0.002, -0.0052, 0), fov: 40 }, { pos: add(c, -0.006, -0.0052, -0.148), look: add(c, 0, -0.0052, 0), fov: 40 }, f, s.a, s.b);
-    return { light: "summer", dof: 0.3, focus: c, cam, closeup: true, near: 0.01, coin: { p: c, rx: -PI / 2 }, subjects: [["the quarter", c, 0.012]] }; },
+    const cam = move({ pos: FL(-0.75, 1.45, -5.3), look: FL(-2.25, -0.85, 2.2), fov: 40 }, { pos: FL(-0.8, 1.4, -4.95), look: FL(-2.25, -0.85, 2.2), fov: 40 }, f, H4, s.b);
+    return { light: "summer", dof: 0.03, focus: FL(-0.95, 0.22, -1.2), cam, subjects: [["the epoxy", FL(-0.95, 0.24, -1.2), 0.2]] }; },
+  // And in 2000, New Hampshire put it on the quarter.: the new quarter at its real size on an open palm held out by the lake,
+  // the coin's face to us, the lake and the mountain soft behind (contact review 3: stood on edge on the wall it read as a giant
+  // coin as tall as the pines; its bottom 45 % was bare gravel). The hand, the wrist and the green cuff fill the bottom.
+  quarter: (s, f) => { const tilt = -1.0, G0 = gp(-6, -156), H: V3 = [G0[0], Math.max(G0[1], 0) + 1.3, G0[2] + 1.6];
+    const yaw = 0.14, loc = (x0: number, y: number, z0: number): V3 => { const x = x0 * Math.cos(yaw) + z0 * Math.sin(yaw), z = -x0 * Math.sin(yaw) + z0 * Math.cos(yaw); return add(H, x, y * Math.cos(tilt) - z * Math.sin(tilt), y * Math.sin(tilt) + z * Math.cos(tilt)); };
+    const c = loc(0, 0.0043, -0.004), v: V3 = nrm([0, 0.17, -0.985]), lk = add(c, 0, -0.006, 0);
+    const cam = move({ pos: add(c, v[0] * 0.245 + 0.01, v[1] * 0.245, v[2] * 0.245), look: lk, fov: 40 }, { pos: add(c, v[0] * 0.235 - 0.006, v[1] * 0.235, v[2] * 0.235), look: lk, fov: 40 }, f, s.a, s.b);
+    return { light: "summer", dof: 0.3, focus: c, cam, closeup: true, near: 0.01, palm: { p: H, rx: tilt, ry: yaw }, coin: { p: c, rx: tilt, ry: -PI / 2 }, subjects: [["the quarter", c, 0.012]] }; },
   // Surveyors first spotted it in 1805:: two surveyors in the valley seen from behind and to one side, low, both turned up to
   // the cliff, one pointing at it, the other with his compass on its staff; the mountain rising behind them with the face on
   // its top; on "it in 1805" a whip to what they saw through the spruce: the face on the cliff top on the long lens
