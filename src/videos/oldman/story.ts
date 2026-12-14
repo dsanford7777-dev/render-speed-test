@@ -344,7 +344,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // the forehead, looking along its crack toward the valley: the brow, cut from the cliff along the crack, tips out toward the
   // drop and the dark crack opens into a V between it and the cliff; the brow's top sits a clear gap under the stamp, which is
   // on the sky and far valley; scrub spruce on the cliff top fill the bottom left)
-  slip: (s, f) => { const k = smooth(u01(s, f)), cam = move({ pos: FL(0.2, 5.2, -15), look: FL(-2.2, 0.3, 0), fov: 44 }, { pos: FL(0.1, 5.0, -14.3), look: FL(-2.2, 0.3, 0), fov: 44 }, f, s.a, s.b);
+  // (contact review 4, new 10: the promontory's far end stood at the top left as a flat grey spire, like a cardboard sheet on
+  // the haze: the camera is moved a little inland and turned right, so the brow and the crack stay where they were and the
+  // promontory's end passes out of the frame's left edge)
+  slip: (s, f) => { const k = smooth(u01(s, f)), cam = move({ pos: FL(3.0, 5.2, -15), look: FL(-3.1, 0.3, 0), fov: 44 }, { pos: FL(2.9, 5.0, -14.3), look: FL(-3.1, 0.3, 0), fov: 44 }, f, s.a, s.b);
     return { light: "summer", dof: 0.0, focus: FL(-3.4, -1.6, -3.8), face: "bare", slip: 0.07 + 0.18 * k, cam, fg: [fgAt(cam, "shrub", 6.2, -1.9, 0.3, 1.6), fgAt(cam, "shrub", 7.6, -0.8, 1.1, 1.1), fgAt(cam, "shrub", 8.4, -2.4, 2.0, 1.3), fgAt(cam, "shrub", 9.4, -1.5, 0.7, 1.2), fgAt(cam, "shrub", 7.0, -1.35, 1.6, 1.4), fgAt(cam, "shrub", 5.3, -1.15, 2.6, 1.2)], subjects: [["the forehead", FL(-3.6, -1.4, -4.2), 1.2]] }; },
   // so a quarry man named Edward Geddes tied it back to the cliff.: on the cliff top behind the forehead, the quarry
   // superintendent on one knee at the anchor hole, a steel drill in one hand, the sledge held up beside him in the other (its

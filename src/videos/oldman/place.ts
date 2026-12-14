@@ -72,6 +72,18 @@ const valley = (x: number, z: number) => {
   if (Math.abs(x - PLAZA.x) < PLAZA.hx + 6 && Math.abs(z - PLAZA.z) < PLAZA.hz + 6) { const k = sst(PLAZA.hx + 6, PLAZA.hx, Math.abs(x - PLAZA.x)) * sst(PLAZA.hz + 6, PLAZA.hz, Math.abs(z - PLAZA.z)); y = y * (1 - k) + PLAZA.y * k; }
   // the road's bed
   { const k = sst(ROAD.w / 2 + 5, ROAD.w / 2, Math.abs(x - ROAD.x)); y = y * (1 - k) + (1.8 + 0.002 * z) * k; }
+  // the notch's two far ends closed by ridges of peaks and saddles (contact review 4: seen from the brow the valley ended in
+  // one ruler-straight hazy shelf, the ground sheet's own far edge, like the end of a table): to the north beyond the lake,
+  // and to the south beyond the cliff; each crest wanders along z, its peaks of uneven height and width along x, and it drops
+  // a little behind (added after the road's and the plaza's beds, so the road runs in under the ridge's foot, not through it)
+  if (z < -490 || z > 1395) { const pk = (x: number, P: number[][]) => 30 + P.reduce((m, [c, h, w]) => m + h * Math.exp(-((x - c) / w) * ((x - c) / w)), 0) + 12 * Math.sin(x * 0.021 + 0.7);
+    const PN = [[-700, 150, 120], [-520, 190, 110], [-330, 100, 100], [-170, 170, 115], [-10, 120, 95], [150, 185, 120], [340, 130, 105], [520, 170, 125]];
+    const PS = [[-640, 160, 115], [-450, 110, 100], [-280, 190, 120], [-90, 130, 105], [80, 175, 115], [260, 115, 100], [450, 185, 125]];
+    const zn = -640 - 60 * Math.sin(x * 0.006 + 0.8) - 25 * Math.sin(x * 0.017 + 2.4), zs = 1650 + 90 * Math.sin(x * 0.005 + 2.2) + 40 * Math.sin(x * 0.015 + 0.9);
+    // (faded out under the east wall, which closes those corners already: stacked on it they made a taller, spiky crest)
+    const ew = 1 - sst(-300, -620, x);
+    y += ew * pk(x, PN) * sst(zn + 60, zn - 260, z) * (1 - 0.25 * sst(zn - 280, zn - 360, z)) + bump(x, z, 14) * sst(zn + 60, zn - 220, z);
+    y += ew * pk(x, PS) * sst(zs - 120, zs + 480, z) * (1 - 0.25 * sst(zs + 520, zs + 760, z)) + bump(x, z, 18) * sst(zs - 120, zs + 400, z); }
   return y;
 };
 /** where the cliff's edge runs (x, metres): straight through the face's promontory (z 800-842), then curling away west (+x)

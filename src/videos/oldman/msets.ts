@@ -89,7 +89,10 @@ const groundSheet = (x0: number, x1: number, z0: number, z1: number, nx: number,
     const m1 = 0.5 + 0.5 * Math.sin(x * 0.031 + 0.4) * Math.sin(z * 0.027 + 1.1), m2 = 0.5 + 0.5 * Math.sin(x * 0.083 - z * 0.061 + 2.0);
     const q = lakeQ(x, z), sh = 0.5 + 0.5 * Math.sin(x * 0.21 + 1.3) * Math.sin(z * 0.17 + 0.6);
     t.copy(y < 40 ? meadow : forest).lerp(forestD, 0.5 * m1).lerp(forest, sst(15, 60, y));
-    if (y < 40) t.lerp(forest, sst(0.9, 0.3, m2) * 0.8 * sst(2.5, 5, y + (q < 1.3 ? -10 : 0)));
+    // woods and clearings on the valley floor in round, ragged patches (contact review 4, new 8: one diagonal sine laid regular
+    // green stripes over the far valley, like a ploughed field): products of sines at two scales, never one long wave
+    const m3 = 0.5 + 0.5 * (0.6 * Math.sin(x * 0.047 + 0.3) * Math.sin(z * 0.039 + 1.7) + 0.4 * Math.sin(x * 0.13 + z * 0.05 + 0.9) * Math.sin(z * 0.11 - x * 0.06 + 2.4));
+    if (y < 40) t.lerp(forest, sst(0.75, 0.4, m3) * 0.85 * sst(2.5, 5, y + (q < 1.3 ? -10 : 0)));
     // the shore (contact review 3: a wide even mud band read as a hard brown ring round a crater): a thin, broken strip of wet
     // mud and stones at the water's edge, then reeds and sedge in patches, the meadow and the woods coming down close
     t.lerp(sedge, sst(1.16, 1.02, q) * sst(0.9, 1.0, q) * (0.35 + 0.65 * sh)).lerp(mud, sst(1.06, 0.99, q) * sst(0.85, 0.99, q) * (0.45 + 0.55 * sh));
@@ -440,7 +443,7 @@ const lakeMat = () => { const U = { uTime: { value: 0 }, uSky: { value: new THRE
   return { mat: m, U }; };
 
 export type NotchSet = { group: THREE.Group; skies: Record<SkyKind, THREE.Mesh>; face: THREE.Group; ledges: THREE.Group; rodsOn: THREE.Group; rodsGone: THREE.Group; scar: THREE.Group;
-  lake: ReturnType<typeof lakeMat>; profilers: THREE.Group[]; markers: THREE.Mesh[]; car: THREE.Group; sign: THREE.Group; clouds: THREE.Mesh[]; plaza: THREE.Group; bridge: THREE.Group };
+  lake: ReturnType<typeof lakeMat>; profilers: THREE.Group[]; markers: THREE.Mesh[]; car: THREE.Group; sign: THREE.Group; clouds: THREE.Mesh[]; plaza: THREE.Group; bridge: THREE.Group; knobWood: THREE.Group };
 export function buildNotch(): NotchSet {
   const G = new THREE.Group(), ox = SET.notch[0];
   // ---- the ground: a coarse sheet out to the ranges, fine sheets over the cliff top and over the lake and the plaza (the
@@ -480,6 +483,13 @@ export function buildNotch(): NotchSet {
       if (x > -160 && x < 200 && z > 680 && z < 1160 && y > 30 && Math.hypot(groundY(x + 8, z) - groundY(x - 8, z), groundY(x, z + 8) - groundY(x, z - 8)) / 16 > 0.7) continue;
       if (s > 1.25 || y > 640 || (y > 330 && (x < 22 && Math.abs(z - FACE.z) < 40)) || !keep(x, z)) continue; const sc = 0.9 + 0.8 * rr(i * 2.2), [f, t] = pineGeo(14 * sc, 3.2 * sc, (i % 23) + 3);
       fol.push({ g: f, m: M4(ox + x, y - 0.4, z, rr(i) * 6), tint: 0.75 + 0.3 * rr(i * 5) }); bark.push({ g: t, m: M4(ox + x, y - 0.4, z, rr(i) * 6) }); n++; }
+    // the far valley and the ridges closing its two ends (contact review 4: past the near woods the floor was bare and striped):
+    // bigger, sparser pines out to the far ends, none on steep rock or the high tops
+    for (let i = 0, m = 0; i < 16000 && m < 2600; i++) { const north = i % 3 === 0, x = -640 + rr(i * 5.9 + 3) * 980, z = north ? -1000 + rr(i * 2.7 + 8) * 580 : 1280 + rr(i * 3.3 + 5) * 1150, y = groundY(x, z), e = 4;
+      if (y > 560 || !keep(x, z)) continue; if (x > -20 && z > 1100 && z < 1700) continue; // not on Cannon's walls behind the face
+      const s = Math.hypot(groundY(x + e, z) - groundY(x - e, z), groundY(x, z + e) - groundY(x, z - e)) / (2 * e); if (s > 0.9) continue;
+      const sc = 1.1 + 0.9 * rr(i * 4.1), [f, t] = pineGeo(14 * sc, 3.4 * sc, (i % 23) + 4);
+      fol.push({ g: f, m: M4(ox + x, y - 0.5, z, rr(i * 0.7) * 6), tint: 0.72 + 0.3 * rr(i * 6.1) }); bark.push({ g: t, m: M4(ox + x, y - 0.5, z, rr(i * 0.7) * 6) }); m++; }
     const a = new THREE.Mesh(mergeFacets(fol), lam("omPine", () => ({ color: "#3a5a3c", vertexColors: true, flatShading: true }))); a.castShadow = false; a.receiveShadow = false; G.add(a);
     const b2 = new THREE.Mesh(mergeFacets(bark), lam("omBark", () => ({ color: "#4a3c30", vertexColors: true, flatShading: true }))); G.add(b2); }
   // ---- spruce on Cannon's top behind the face (contact review 3: a bare flat top read as a table): a ragged wood from 22 m
@@ -490,6 +500,14 @@ export function buildNotch(): NotchSet {
       const sc = 0.55 + 0.45 * rr(i * 3.9), [f, t] = pineGeo(14 * sc, 3.4 * sc, (i % 23) + 5);
       fol.push({ g: f, m: M4(ox + x, y - 0.4, z, rr(i * 1.3) * 6), tint: 0.7 + 0.3 * rr(i * 5.5) }); bark.push({ g: t, m: M4(ox + x, y - 0.4, z, rr(i * 1.3) * 6) }); n++; }
     G.add(new THREE.Mesh(mergeFacets(fol), lam("omPine", () => ({ color: "#3a5a3c", vertexColors: true, flatShading: true }))), new THREE.Mesh(mergeFacets(bark), lam("omBark", () => ({ color: "#4a3c30", vertexColors: true, flatShading: true })))); }
+  // ---- a wood over the surveyors' knob, shown only in the views from far above (contact review 4, new 9: from the brow its
+  // bare grey dome read as a dark lump or a hole in the forest); the 1805 shots on the knob itself never see it ----
+  const knobWood = new THREE.Group(); knobWood.visible = false; G.add(knobWood);
+  { const fol: Fol = [], bark: Fol = [];
+    for (let i = 0, n = 0; i < 900 && n < 260; i++) { const a = rr(i * 4.3 + 21) * 6.283, d = Math.sqrt(rr(i * 6.1 + 3)) * (i % 2 ? KNOB.r1 + 2 : KNOB.r1 + 10), x = KNOB.x + Math.cos(a) * d, z = KNOB.z + Math.sin(a) * d, y = groundY(x, z);
+      const sc = 0.85 + 0.55 * rr(i * 2.9), [f, t] = pineGeo(13 * sc, 3.8 * sc, (i % 23) + 6);
+      fol.push({ g: f, m: M4(ox + x, y - 0.6, z, rr(i * 1.9) * 6), tint: 0.72 + 0.3 * rr(i * 3.7) }); bark.push({ g: t, m: M4(ox + x, y - 0.6, z, rr(i * 1.9) * 6) }); n++; }
+    knobWood.add(new THREE.Mesh(mergeFacets(fol), lam("omPine", () => ({ color: "#3a5a3c", vertexColors: true, flatShading: true }))), new THREE.Mesh(mergeFacets(bark), lam("omBark", () => ({ color: "#4a3c30", vertexColors: true, flatShading: true })))); }
   // ---- the surveyors' knob: granite blocks lying on the apron round its foot ----
   { const l: Fol = [], scrub: Fol = [], e = 1.0;
     for (let i = 0, n = 0; i < 4000 && n < 70; i++) { const a = rr(i * 3.7 + 11) * 6.283, d = 7 + rr(i * 5.3 + 2) * 14, x = KNOB.x + Math.cos(a) * d, z = KNOB.z + Math.sin(a) * d, y = groundY(x, z);
@@ -556,5 +574,5 @@ export function buildNotch(): NotchSet {
     m.position.set(ox - 260 + 90 * i + 40 * rr(i), 180 + 70 * (i % 3) + 30 * rr(i * 7), 640 + 60 * (i % 2)); m.renderOrder = 4; m.visible = false; m.layers.set(NOINK); G.add(m); clouds.push(m); }
   void CLOUD_DAY;
   noInk(G);
-  return { group: G, skies, face, ledges, rodsOn, rodsGone, scar, lake, profilers, markers, car, sign, clouds, plaza, bridge };
+  return { group: G, skies, face, ledges, rodsOn, rodsGone, scar, lake, profilers, markers, car, sign, clouds, plaza, bridge, knobWood };
 }

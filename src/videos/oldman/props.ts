@@ -73,7 +73,8 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
   if (kind === "shrub") { // a low clump of young spruce and blueberry scrub
     const s = w / 1.0, l: { g: THREE.BufferGeometry; m: THREE.Matrix4; tint?: number }[] = [];
     [[0, 0, 1], [0.32, 0.12, 0.7], [-0.3, -0.1, 0.8], [0.1, -0.28, 0.6]].forEach(([x, z, k], i) => { const [f2] = pineGeo(0.9 * k * s, 0.38 * k * s, 31 + i); l.push({ g: f2, m: new THREE.Matrix4().makeTranslation(x * s, -0.15 * 0.9 * k * s, z * s), tint: 0.9 + 0.08 * i }); });
-    const m = new THREE.Mesh(mergeFacets(l), lam("omShrub", () => ({ color: "#3e5a34", vertexColors: true }))); m.castShadow = true; g.add(m); }
+    // (contact review 4, new 10: the low-poly spruce laid black jagged shards on the pale rock round them: trees cast no shadows)
+    const m = new THREE.Mesh(mergeFacets(l), lam("omShrub", () => ({ color: "#3e5a34", vertexColors: true }))); m.castShadow = false; g.add(m); }
   if (kind === "trailsign") { // a park trail sign: a square cedar post, an arrow-shaped brown board with a routed yellow border (no words)
     const brown = M("omTsBrown", "#5a3a22"), yel = M("omTsYel", "#e0b840");
     b.add(B(-0.06, 0, -0.06, 0.06, 1.6, 0.06), M("omTsPost", "#7a5a3a"));
