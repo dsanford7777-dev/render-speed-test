@@ -9,6 +9,7 @@ import { NOINK } from "../bridge/ink";
 import { headK, SET, SHORE, lakeY, lakeGLSL, midX, ST, CAB, WATER_NOW, bedY, sstep, PANEL_RAKE, PANEL_PIVOT } from "./place";
 import { desertSkyTex, sonarTex, altTex, panelTex, signTex, planformTex, navTex, consoleTex } from "./lpaint";
 import { loft } from "../bomber/b17";
+import { mergeVertices, mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 const rr = (k: number) => { const s = Math.sin(k * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -541,19 +542,32 @@ export type DeepSet = { group: THREE.Group; surface: THREE.Mesh; surfU: { uTime:
 /** the lake bed: silt in soft mottling, a few half-buried rocks, the water's surface far above (for the shallow shots) */
 export function buildDeep(): DeepSet {
   const G = new THREE.Group(), ox = SET.deep[0];
-  const gm = smoothGround(lam("lmBed2", () => ({ vertexColors: true })), 0.6, 0.08, "lmBedSm");
+  const gm = smoothGround(lam("lmBed2", () => ({ vertexColors: true })), 0.45, 0.1, "lmBedSm");
   { const g = sheet(-90, 90, -90, 90, 200, 200, (x, z) => bedY(x, z), 6); g.translate(ox, 0, 0);
     const p = g.attributes.position as THREE.BufferAttribute, c = new Float32Array(p.count * 3), a = new THREE.Color("#8a8270"), b2 = new THREE.Color("#706a5c"), t = new THREE.Color();
-    for (let i = 0; i < p.count; i++) { const x = p.getX(i) - ox, z = p.getZ(i), n = clamp01(0.5 + 0.35 * Math.sin(x * 0.13 + 0.4) * Math.sin(z * 0.11 + 1.2) + 0.15 * Math.sin(x * 0.37 - z * 0.29)); t.copy(a).lerp(b2, n); c[i * 3] = t.r; c[i * 3 + 1] = t.g; c[i * 3 + 2] = t.b; }
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i) - ox, z = p.getZ(i), n = clamp01(0.5 + 0.35 * Math.sin(x * 0.13 + 0.4) * Math.sin(z * 0.11 + 1.2) + 0.15 * Math.sin(x * 0.37 - z * 0.29)); t.copy(a).lerp(b2, n);
+      // (Lake Mead fix 13) soft silt: broad, soft-edged paler drifts and darker hollows a few metres across, never a hard edge
+      { const v = 0.5 * Math.sin(x * 0.53 + 1.1 + Math.sin(z * 0.31)) * Math.sin(z * 0.47 - 0.6 + Math.sin(x * 0.29)) + 0.3 * Math.sin(x * 1.07 + z * 0.83 + 2.0) * Math.sin(z * 0.97 - x * 0.41); t.multiplyScalar(1 + 0.17 * v); } c[i * 3] = t.r; c[i * 3 + 1] = t.g; c[i * 3 + 2] = t.b; }
     g.setAttribute("color", new THREE.BufferAttribute(c, 3)); const m = new THREE.Mesh(g, gm); m.receiveShadow = true; m.layers.set(NOINK); G.add(m); }
   { const rl: Fol = []; for (let i = 0; i < 70; i++) { if (i === 30) continue; /* (Lake Mead fix 10: this one sat under the raise's lens, cut by the bottom right corner) */ const a = rr(i * 3.3) * 6.283, r0 = 22 + rr(i * 5.1) * 50, x = Math.cos(a) * r0, z = Math.sin(a) * r0, s = 0.3 + 0.9 * rr(i * 2.7);
-      rl.push({ g: rockGeo(s, i + 300, 1, 0.55), m: M4(ox + x, bedY(x, z) - s * 0.25, z, rr(i) * 6, 1) }); }
+      rl.push({ g: rockGeo(s, i + 300, 1, 0.55), m: M4(ox + x, bedY(x, z) - s * 0.25, z, rr(i) * 6, s) }); }
     // smaller stones nearer the wreck, so the bed under it is never a blank lower third (Lake Mead review 4)
     for (let i = 0; i < 130; i++) { if (i === 69 || i === 127) continue; /* (Lake Mead fix 10: under the hook's lens, cut by the bottom right corner) */ const a = rr(i * 7.7 + 1) * 6.283, r0 = 15 + rr(i * 4.3 + 2) * 30, x = Math.cos(a) * r0, z = Math.sin(a) * r0, s = 0.18 + 0.45 * rr(i * 1.9 + 3);
-      rl.push({ g: rockGeo(s, i + 900, 1, 0.55), m: M4(ox + x, bedY(x, z) - s * 0.25, z, rr(i + 0.5) * 6, 1) }); }
+      rl.push({ g: rockGeo(s, i + 900, 1, 0.55), m: M4(ox + x, bedY(x, z) - s * 0.25, z, rr(i + 0.5) * 6, s) }); }
     for (let i = 0; i < 80; i++) { const a = rr(i * 3.9 + 5) * 6.283, r0 = 8 + rr(i * 6.1 + 4) * 8, x = Math.cos(a) * r0, z = Math.sin(a) * r0, s = 0.08 + 0.17 * rr(i * 2.9 + 6);
-      rl.push({ g: rockGeo(s, i + 1400, 1, 0.55), m: M4(ox + x, bedY(x, z) - s * 0.25, z, rr(i + 0.7) * 6, 1) }); }
-    facets(G, rl, "lmBedRock", "#6a6052"); }
+      rl.push({ g: rockGeo(s, i + 1400, 1, 0.55), m: M4(ox + x, bedY(x, z) - s * 0.25, z, rr(i + 0.7) * 6, s) }); }
+    // (Lake Mead fix 13: pale low-poly faceted stones with ink on every facet read as crumpled paper or small boxes) rounded
+    // smooth stones (no facets, so no inner ink lines), half sunk, a pale silt dusting on top and dark crusted brown sides
+    { const parts: THREE.BufferGeometry[] = [], cTop = new THREE.Color("#544c3e"), cSide = new THREE.Color("#2c241c"), cc = new THREE.Color(), q = new THREE.Vector3();
+      for (const { m: mt } of rl) { const sd = parts.length * 7.31 + 3, g0 = new THREE.IcosahedronGeometry(1, 2); g0.deleteAttribute("uv"); g0.deleteAttribute("normal");
+        const g = mergeVertices(g0), p = g.attributes.position as THREE.BufferAttribute;
+        for (let k = 0; k < p.count; k++) { q.fromBufferAttribute(p, k).normalize(); const n = 0.86 + 0.12 * Math.sin(q.x * 2.3 + sd) * Math.sin(q.z * 2.1 + sd * 1.7) + 0.06 * Math.sin(q.y * 3.1 + q.x * 1.3 + sd * 0.7);
+          p.setXYZ(k, q.x * n * (1 + 0.2 * Math.sin(sd)), q.y * n * 0.62, q.z * n); }
+        g.computeVertexNormals(); const nr = g.attributes.normal as THREE.BufferAttribute, col = new Float32Array(p.count * 3);
+        for (let k = 0; k < p.count; k++) { cc.copy(cSide).lerp(cTop, clamp01((nr.getY(k) - 0.35) / 0.5) * (0.75 + 0.25 * Math.sin(k * 1.7 + sd))); col[k * 3] = cc.r; col[k * 3 + 1] = cc.g; col[k * 3 + 2] = cc.b; }
+        g.setAttribute("color", new THREE.BufferAttribute(col, 3)); g.applyMatrix4(mt); parts.push(g); }
+      const brm = smoothGround(lam("lmBedRock3", () => ({ vertexColors: true, color: "#ffffff" })), 3.0, 0.12, "lmBedRockSm");
+      const br = new THREE.Mesh(mergeGeometries(parts), brm); shadowAll(br); G.add(br); } }
   // the surface seen from below: bright and wavering (only in the shallow shots)
   const surfU = { uTime: { value: 0 }, uFog: { value: new THREE.Color("#24605e") } };
   // broad soft brightening only (calm water: no flecks), fading into the murk with distance
