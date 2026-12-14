@@ -198,7 +198,16 @@ export class HbWorld {
             this.shown.push([q.pullCrop ? "~horse" : `horse ${i + 1}`, h.g]);
             if (pair === 0 && chi < this.chains.length) { const hip = V(x - fx * 0.85, 1.0, z - fz * 0.85); hip.y += groundY(SETOF[st.light], x, z); rod(this.chains[chi++], hip, ring!.clone().add(V(rx * side * 0.25, 0, rz * side * 0.25))); } });
           // the leaders' traces run back to the wheel pair's collars
-          if (q.reins) for (let k = 0; k < 2; k++) { const h = this.horses[k], bit = h.bit.getWorldPosition(new THREE.Vector3()); rod(this.reins[k], bit, V(...q.reins)); } } } }
+          if (q.reins) for (let k = 0; k < 2; k++) { const h = this.horses[k], bit = h.bit.getWorldPosition(new THREE.Vector3()); rod(this.reins[k], bit, V(...q.reins)); } } }
+      // extra pullers on their own chains to the same drawbar (a tractor's ring, or the horse team's wheel pair's hips)
+      if (ring) for (const x of q.also ?? []) {
+        if (x.pull === "tractor") { const t = this.tractors[tri++]; if (!t) continue; place(t, { p: x.at, yaw: 0 }); this.shown.push([q.pullCrop ? "~puller" : "the tractor", t]);
+          const a = (t.userData.ring as THREE.Vector3).clone().applyMatrix4(t.matrixWorld); rod(this.chains[chi++], a, ring); }
+        if (x.pull === "horses" && hsi++ === 0) { const hp = x.at, ph = q.phase ?? 0;
+          this.horses.forEach((h, i) => { const pair = Math.floor(i / 2), side = i % 2 ? 1 : -1, hx = hp[0] + side * 0.62, hz = hp[2] - pair * 3.2;
+            h.g.visible = true; h.g.position.set(hx, groundY(SETOF[st.light], hx, hz), hz); h.g.rotation.set(0, Math.PI / 2, 0); h.pose({ gait: q.moving ? "walk" : "stand", phase: (ph + i * 0.23) % 1, head: q.moving ? 0 : 0.1 }); h.g.updateMatrixWorld(true);
+            this.shown.push([q.pullCrop ? "~horse" : `horse ${i + 1}`, h.g]);
+            if (pair === 0 && chi < this.chains.length) { const hip = V(hx, 1.0 + groundY(SETOF[st.light], hx, hz), hz + 0.85); rod(this.chains[chi++], hip, ring.clone().add(V(side * 0.25, 0, 0))); } }); } } }
     this.pieceCribs.forEach((c) => (c.visible = false));
     { const q = st.pieces; if (q) q.forEach((pp, i) => { const g = this.pieces[i]; const c = this.pieceCribs[i]; if (!g || !c) return; place(c, { p: pp.p, yaw: pp.yaw ?? 0 }); place(g, { p: [pp.p[0], pp.p[1] + (c.userData.top as number), pp.p[2]], yaw: pp.yaw ?? 0 });
       this.shown.push([pp.crop ? "~piece" : `piece ${i + 1}`, g], [pp.crop ? "~crib" : `piece ${i + 1}'s timbers`, c]);

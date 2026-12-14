@@ -207,16 +207,23 @@ export const winBox = (w: number, h: number, apron: number, wall: string, trim: 
 
 /** the timbers a moved building rides on: two long beams along z under it, crossbeams, and logs across (rollers) under the
  *  beams; local origin on the ground, length L along z, width W */
+/** a sawn log end facing ±x at (x, y, z): pale wood with a dark bark rim and two growth rings, so it reads as a log's end */
+const logEnd = (rb: Batch, sx: number, x: number, y: number, z: number, r: number, end: THREE.Material) => {
+  const ring = M("hbLogRing", "#8a6844"), bark = M("hbLogBark", "#4a3424");
+  const put = (g: THREE.BufferGeometry, dx: number) => { g.rotateY(sx * Math.PI / 2); g.translate(x + sx * dx, y, z); rb.add(g, g.userData.m); };
+  const e = new THREE.CircleGeometry(r * 0.96, 16); e.userData.m = end; put(e, 0);
+  const b = new THREE.RingGeometry(r * 0.84, r * 1.0, 16); b.userData.m = bark; put(b, 0.004);
+  for (const k of [0.52, 0.22]) { const g = new THREE.RingGeometry(r * k, r * (k + 0.07), 16); g.userData.m = ring; put(g, 0.004); } };
 export const cribbing = (W: number, L: number, nLogs = 6) => { const g = new THREE.Group(), rb = new Batch(), wood = lam("hbBeam", () => ({ color: "#7a5a3a" })), log = lam("hbLog", () => ({ color: "#8a6a48" })), end = M("hbLogEnd", "#c8a878");
   const r = 0.2;
   // the rollers reach just past the house's walls (W * 0.86 long), their pale sawn ends showing
   const LL = W * 0.86;
   for (let k = 0; k < nLogs; k++) { const z = -L / 2 + 0.6 + (k * (L - 1.2)) / Math.max(1, nLogs - 1), c = new THREE.CylinderGeometry(r, r, LL, 14); c.rotateZ(Math.PI / 2); c.translate(0, r, z); rb.add(c, log);
-    for (const sx of [-1, 1]) { const e = new THREE.CircleGeometry(r * 0.96, 14); e.rotateY(sx * Math.PI / 2); e.translate(sx * (LL / 2 + 0.01), r, z); rb.add(e, end); } }
+    for (const sx of [-1, 1]) logEnd(rb, sx, sx * (LL / 2 + 0.01), r, z, r, end); }
   // the next roller already laid on the road in front, ready for the house to roll onto (the crews carried each roller
   // from the back round to the front)
   { const z = -L / 2 - 0.62, c = new THREE.CylinderGeometry(r, r, LL, 14); c.rotateZ(Math.PI / 2); c.translate(0, r, z); rb.add(c, log);
-    for (const sx of [-1, 1]) { const e = new THREE.CircleGeometry(r * 0.96, 14); e.rotateY(sx * Math.PI / 2); e.translate(sx * (LL / 2 + 0.01), r, z); rb.add(e, end); } }
+    for (const sx of [-1, 1]) logEnd(rb, sx, sx * (LL / 2 + 0.01), r, z, r, end); }
   for (const sx of [-1, 1]) rb.add(B(sx * W * 0.36 - 0.18, 2 * r, -L / 2, sx * W * 0.36 + 0.18, 2 * r + 0.36, L / 2), wood);
   for (let k = 0; k < 5; k++) { const z = -L / 2 + 0.3 + (k * (L - 0.6)) / 4; rb.add(B(-W * 0.42, 2 * r + 0.36, z - 0.15, W * 0.42, 2 * r + 0.6, z + 0.15), wood); }
   // the tow beam across the front with an iron ring in its middle (where the chain is tied)
