@@ -224,6 +224,7 @@ export class LmWorld {
       // the altimeter: hundreds on the long hand, thousands on the short
       const ft = st.alt ?? 400; K.alt.hand.rotation.set(0, Math.PI, -((ft % 1000) / 1000) * Math.PI * 2); K.alt.small.rotation.set(0, Math.PI, -(ft / 10000) * Math.PI * 2);
       K.cabin.visible = !!st.cabin; K.cabShell.scale.x = st.cabinWide ?? 1; K.cabin.position.set(...(st.cabinAt ? [SET.lake[0] + st.cabinAt[0], st.cabinAt[1], st.cabinAt[2]] as V3 : [SET.lake[0] + CAB[0], CAB[1], CAB[2]] as V3)); K.console.visible = !!st.cabinWide && !st.noConsole; K.cabin.traverse((o) => { if (o.name === "bulkhead" || o.name === "seatback" || o.name === "navbox") o.visible = !st.noConsole; }); K.stool.visible = false; /* (Lake Mead fix 7) noConsole: the glare's over-the-shoulder camera stands behind the bulkhead and the seat backs */ // a dark block in the pilots' foreground otherwise
+      K.cabin.traverse((o) => { if (o.name === "panel") o.visible = !st.noPanel; }); // (Lake Mead fix 11)
     }
     this.fore.forEach((m, i) => { const r = st.fore?.[i]; m.visible = !!r; m.material = st.wreck?.skin === "mussel" ? this.foreCrust : st.wreck ? this.foreDeep : set === "lake" ? this.foreLake : this.foreBare; m.layers.set(st.wreck ? NOINK : 0); if (r) { const [x, z, sc] = r, gy = set === "deep" ? bedY(x - SET.deep[0], z) : lakeY(x - SET.lake[0], z); m.position.set(x, gy - sc * 0.22, z); m.scale.setScalar(sc); m.rotation.set(0, i * 1.7, 0); } });
     if (set === "deep") {

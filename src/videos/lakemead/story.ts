@@ -88,6 +88,7 @@ export type St3 = {
   /** the whole town must be in frame: every foundation whole or fully out (Lake Mead recheck 5) */ townWhole?: boolean;
   /** the splash collar of thrown water round the belly where it meets the water, 0..1 (Lake Mead recheck 5) */ collar?: number;
   /** the water mirrors the banks (default on) */ bank?: number;
+  /** the pilots' instrument panel hidden (where it stood cut in a corner of the frame) */ noPanel?: boolean;
   /** the plane's mirror image in glassy water (a dim copy under the surface) */ mirror?: number;
   /** foreground rocks on the bed or the shore near the lens (world x, z, radius), so no lower half is bare (Lake Mead fix 6) */
   fore?: [number, number, number][];
@@ -305,7 +306,7 @@ const EN8 = TU("EN8", [4.8, 1.65, 1.48, 50]); // (Lake Mead fix 9: the caption t
 const AR = TU("AR", [-0.2, 2.1, -1.9, 0.95, 58, -1.5, 2.1, -1.85]); // (Lake Mead fix 9: the caption sat on the sling, the first-aid box cut by the bottom edge) further back: the sling above the captions, the box whole // (Lake Mead fix 8b: a life ring cut by the right edge, a small arc) closer, a wider arc
 const R11 = TU("R11", [0.0, 0.7]); // (Lake Mead fix 11) rafts2: the captain's place across the near raft, the side men's distance out
 const R2 = TU("R2", [19, 2.6, -8, -0.2, -2.5, 3.6, -9.0, 9.6, 71]); // (Lake Mead fix 11: the same three men in a row as shots 2 and 16) the men restaged in a triangle with actions, aimed a little lower so the front-on faces clear the captions; shot 2A is now one raft alone (from the other side of the rafts the far shore was one straight line) // (Lake Mead fix 10: the far raft was cut by the left edge) further off and nearer the middle, whole // (Lake Mead fix 9) low and close: the near raft past both edges, its tube in the bottom fifth, the men's faces above the captions; the far raft small up on the left, clear of the pill
-const SE = TU("SE", [1.12, 1.38, 1.3, 0.8, 1.25, 1.66, 1.10, 1.6, 64]), SE8 = TU("SE8", [0.95, 1.15, 1.6, -0.6, 1.0, 1.22, 80]), SS8 = TU("SS8", [1.0, 1.3, 0.6, -0.6, 1.05, 1.25, 80]); // (Lake Mead fix 9: bare floor under his feet, a creeping push-in) bigger, his feet near the bottom fifth, the camera arcing a metre round him
+const SE = TU("SE", [1.12, 1.38, 1.3, 0.8, 1.25, 1.66, 1.10, 1.6, 64]), SE8 = TU("SE8", [0.9, 1.15, 0.95, -0.6, 1.0, 1.2, 86]) /* (Lake Mead fix 11: arcing on to z 1.6 the box slid over the front half of his face) the arc ends with the box clear of his nose, the box whole */, SS8 = TU("SS8", [1.0, 1.3, 0.6, -0.6, 1.05, 1.25, 80]); // (Lake Mead fix 9: bare floor under his feet, a creeping push-in) bigger, his feet near the bottom fifth, the camera arcing a metre round him
 const GL = TU("GL", [-0.9, 0.8, -2.2, 1.6, 0.9, 1.0, 52, 25, 60, 1.4, 1.6, 1.6, 3.2]); // (Lake Mead fix 10: no glare, a crate for a seat, no wheel) + the glare's bloom ahead of his face (x, y, z, size): a white starburst just inside the glazing, in front of his face (further out it sat behind his head and only greyed the glass) // (Lake Mead fix 9: from high behind he read as standing in the nose, hand on his chest, over bare floor) from low behind the empty co-pilot seat: he sits in profile at his wheel, the glare blazing through the panes ahead of his face // (Lake Mead fix 8b: the glare sat behind his head) from behind the empty right seat: he sits left of the frame facing right, the blazing glazing ahead of his face // (Lake Mead fix 8: from behind him the captain's profile faced away from the glare) from his left side, the glare ahead of his face
 const FB = TU("FB", [-0.7, 10.1, -40.7, -5.0, -0.5, 9.0, 60]); // (Lake Mead fix 10: from a high rear quarter it read as an X, one wing inside the frame) low from behind the tail, the tall fin standing, the wings past both edges // (Lake Mead fix 8: the bomber sat in the caption band over bare silt) off its right rear quarter, higher in the frame
 const GB = TU("GB", [42.7, 19.5, 32.2, 1.2, 1.5, -5.2, 74]); // (Lake Mead fix 9: from above the clean wreck read as a cross) low off its left front quarter, the whole plane clear of the Like column
@@ -390,7 +391,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // (Lake Mead review 4: the near arm read as a strap across his chest, no hand on the box, no instrument to read) the scientist
     // in profile at his instrument, both hands on its knobs; its face square to the camera with the compass card and the SECRET
     // plate; the sky and the lake far below through the glazing behind him
-    return { light: "cabin", dof: 0.25, focus: head(SIM), cabin: true, alt: 4200,
+    return { light: "cabin", dof: 0.25, focus: head(SIM), cabin: true, alt: 4200, noPanel: true /* (Lake Mead fix 11: the pilots' panel crossed the bottom-right corner, cut by two edges) */,
       // (Lake Mead fix 7: in B a sliver of his head poked in at the top right) B is the instrument alone, close and whole
       people: i === 0 ? [P("simeroth", SIM, "smile", 0, { onBoard: true, noCast: true, side: { phase: 0, mirror: true, stand: true, carry: C(-0.48, 1.45, 1.42), carry2: C(-0.48, 1.45, 1.58) } })] : [],
       // (Lake Mead fix 6: one setup 2.1 s) B (on "navigation test"): close on the instrument under his hands, its SECRET plate
@@ -403,12 +404,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
         : mv(s, f, { pos: C(SE[3], SE[4], SE[5]), look: C(-0.45, SE[6], SE[7]), fov: SE[8], roll: 0.0 }, { pos: C(SE[3] - 0.04, SE[4], SE[5] + 0.02), look: C(-0.45, SE[6], SE[7]), fov: SE[8], roll: 0.01 }),
       subjects: i === 0 ? [["the scientist", head(SIM), 0.25], ["the instrument", C(-0.4, 1.05, 1.62), 0.2]] : [["the instrument", C(-0.4, 1.05, 1.62), 0.2]] }; },
   // Then the pilots dropped low over the lake.: from the water on its right, the bomber coming down out of the sky
-  drop: (s0, f) => { const u = u01(s0, f), z = -900 + V_PLANE * t(f - s0.a), h = 128 - 106 * smooth(u * 1.05), q = fly(z, h, -0.16 * (1 - smooth(u * 1.2)) - 0.03, 0.03 * Math.sin(u * 3)), c = planeAt(q);
+  drop: (s0, f) => { const u = u01(s0, f), z = -1300 /* (Lake Mead fix 11) further down the arm, over the smoothed shore */ + V_PLANE * t(f - s0.a), h = 128 - 106 * smooth(u * 1.05), q = fly(z, h, -0.16 * (1 - smooth(u * 1.2)) - 0.03, 0.03 * Math.sin(u * 3)), c = planeAt(q);
     // abeam on its right and a little ahead (every flying shot keeps it flying screen left; Lake Mead review 3: head-on it broke
     // screen direction): the camera comes down less than the plane, so the bomber sinks from the sky to low over the water
     // (Lake Mead fix 6: the plane 8 % of the frame) chasing it close from behind its right side, a little above: the tail in the
     // bottom fifth, the plane flying away up the frame toward the far shore as the lake rises under it
-    return { light: "lake", dof: 0, focus: c, shadowR: 160, plane: q, planeCrop: true,
+    return { light: "lake", dof: 0, focus: c, shadowR: 160, plane: q, planeCrop: true, bank: 0 /* (Lake Mead fix 11: from above, the bank's mirror hung under the near shore in drooping tongues with shards on the water) */,
       // B (on "the lake"): low ahead on its right, the glazed nose big, the plane skimming the water
       // (Lake Mead fix 7: the second picture on "the lake" was only 19 frames) one picture: the camera swings round the plane as it
       // comes down, from close behind its tail out over its right wingtip to low ahead on its right, the nose big over the water
@@ -417,7 +418,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // facing the nose, hands on their wheels, the instrument panel in front of them and the glazed nose and the lake beyond
   // (Lake Mead review 2: seen from the nose, facing the camera with the dome behind them, they read as sitting backwards)
   pilots: (s, f) => { const { MF, HF, wm, wh } = pilotsSide();
-    return { light: "cabin", dof: 0.2, focus: L3(head(MF, 1.15), head(HF, 1.15), 0.5), cabin: true, cabinWide: 2.4, alt: 400,
+    return { light: "cabin", dof: 0.2, focus: L3(head(MF, 1.15), head(HF, 1.15), 0.5), cabin: true, cabinWide: 2.4, alt: 400, noPanel: true /* (Lake Mead fix 11: wider, the main panel's end stood cut in the bottom-left corner; the side console stays) */,
       people: [P("madison", MF, PILOT_FACE, 0, { onBoard: true, seated: true, noCast: true, side: { phase: 0, mirror: PILOT_MIRROR, sit: true, carry: wm } }),
         P("hesler", HF, PILOT_FACE, 0, { onBoard: true, seated: true, noCast: true, side: { phase: 0, mirror: PILOT_MIRROR, sit: true, carry: wh } })],
       cam: mv(s, f, { pos: C(1.6, 1.55, 0.95), look: C(0.12, 0.92, -0.6), fov: 68, roll: -0.02 }, { pos: C(1.56, 1.54, 0.9), look: C(0.12, 0.92, -0.6), fov: 68, roll: 0.02 }), // (Lake Mead fix 6: the pilots 15 % of the frame) closer // aimed low so the hands on the wheels ride above the captions (Lake Mead review 4) // ahead on the captain's side: the two side by side across the frame, the co-pilot's head clear of the captain's brim (Lake Mead review 3)
@@ -726,7 +727,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
 /** every shot is hand-held: a slow sway on top of its move (not the loop frames) */
 /** a shot's framing nudged across the screen (NDC: + moves the picture left / up) and widened (k > 1): keeps the bomber clear of
  *  the frame edges and the Like/Share column (Lake Mead review 4, fault 3) */
-const NUDGE: Record<string, [number, number, number]> = { rafts: [0, 0, 1.05] /* (Lake Mead fix 10: the third man's face touched the Like column) a little wider */, town: [0.16, 0, 1.12], pilots: [0.1, 0, 1.2], rescue: [0.0, -0.04, 1.08], secret: [-0.15, -0.02, 0.96], rafts2: [0.03, -0.1, 0.95] /* (Lake Mead fix 10: the third man at the Like column) */, hook: [-0.02, 0, 1.14], raise: [0.04, 0, 1.06], shallow: [0.01, 0, 1.08], thomas: [0.06, 0, 1.0] }; // (Lake Mead fix 9: the captain's cheek in the Like column) // (Lake Mead fix 8: a foundation in the Like column)
+const NUDGE: Record<string, [number, number, number]> = { rafts: [0, 0, 1.05] /* (Lake Mead fix 10: the third man's face touched the Like column) a little wider */, town: [0.16, 0, 1.12], pilots: [0.0, 0.07, 1.4] /* (Lake Mead fix 11: the co-pilot's wheel cut by the left edge, the captain's hands under the captions) wider, the picture right and up: both wheels whole, the hands above the captions */, rescue: [0.0, -0.04, 1.08], secret: [-0.15, -0.02, 0.96], rafts2: [0.03, -0.1, 0.95] /* (Lake Mead fix 10: the third man at the Like column) */, hook: [-0.02, 0, 1.14], raise: [0.04, 0, 1.06], shallow: [0.01, 0, 1.08], thomas: [0.06, 0, 1.0] }; // (Lake Mead fix 9: the captain's cheek in the Like column) // (Lake Mead fix 8: a foundation in the Like column)
 const nudge = (c: Cam, n?: [number, number, number]): Cam => { if (!n) return c;
   const fw = [c.look[0] - c.pos[0], c.look[1] - c.pos[1], c.look[2] - c.pos[2]], d = Math.hypot(fw[0], fw[1], fw[2]), F = fw.map((x) => x / d);
   const r0 = [-F[2], 0, F[0]], rl = Math.hypot(r0[0], r0[2]) || 1, R = [r0[0] / rl, 0, r0[2] / rl], U = [R[1] * F[2] - R[2] * F[1], R[2] * F[0] - R[0] * F[2], R[0] * F[1] - R[1] * F[0]];
