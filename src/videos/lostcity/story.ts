@@ -284,15 +284,33 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // The newspapers called it the Lost City: Fay holding the paper up at his chest, the headline well above the captions
   paper: (s, f) => { const fp = gL(BIG.cx + 22, BIG.cz + 4), o = TU("pa", [96, 10, 3.6, 46, 0.95]), c = mv(s, f, orb(fp, o[0], o[1], o[2], o[3], o[4]), orb(fp, o[0] - 8, o[1] - 1, o[2] - 0.2, o[3], o[4])), np = held("fay", fp, c, "paper", 0.98, 0.235);
     return { light: "day", dof: 0.4, focus: np.props[0].p, cam: c, props: np.props, people: [P("fay", fp, "beam", 0, { hw: np.hands })], subjects: [["the newspaper", np.props[0].p, 0.2], ["fay", head(fp), 0.25]] }; },
-  // Ancestral Puebloan people built it, at the far western edge of their world: close on the builders at a new room's wall (a man
-  // setting a stone on its top, a woman bringing mud in a pot, a boy carrying a stone), then the camera cranes up and back over
-  // the whole village standing on its terrace, the empty desert running off to the west beyond the river
-  built: (s, f) => { const pm = add(NEW, 0.2, 0, 0.2), pw = add(NEW, 0.6, 0, 1.1), pk = add(NEW, 1.3, 0, -0.6), g = (p: V3): V3 => gL(p[0], p[2]), cc = cen(g(pm), g(pw), g(pk));
-    const o = TU("bu", [96, 9, 5.6, 50, 1.3]), a0 = orb(cc, o[0], o[1], o[2], o[3], o[4]), t2 = gL(BIG.cx - 4, BIG.cz), o2 = TU("bu2", [110, 20, 66, 54, 9]), c = crane(s, f, a0, orb(t2, o2[0], o2[1], o2[2], o2[3], o2[4]), 0.4);
-    const wl = g(add(NEW, -1.3, 0, 0.2)), a = axes(cc, a0), top = add(wl, a.tx * 0.1, 0.66, a.tz * 0.1), st = { props: [{ k: "stone" as PropKind, p: add(top, 0, 0.08, 0), r: [0, faceYaw(top, a0), 0] as V3, s: 0.9 }, ...grips("pm", a0, [add(top, a.rx * 0.17, 0.1, a.rz * 0.17), add(top, -a.rx * 0.17, 0.1, -a.rz * 0.17)])], hands: [add(top, a.rx * 0.17, 0.1, a.rz * 0.17), add(top, -a.rx * 0.17, 0.1, -a.rz * 0.17)] };
-    const pt = holdPot("pw", g(pw), a0, 1.0), ks = carryStone("pk", g(pk), a0, 0.62);
-    return { light: "old", era: "whole", level: -61.5, water: "river", dof: 0.1, focus: head(g(pm)), shadowR: 200, cam: c, props: [{ k: "newwall", p: wl, r: [0, faceYaw(wl, a0), 0] }, ...st.props, ...pt.props, ...ks.props.map((x) => x.k === "stone" ? { ...x, s: 0.6 } : x)],
-      people: [P("pm", g(pm), "beam", 0, { hw: st.hands }), P("pw", g(pw), "smile", 0, { hw: pt.hands }), P("pk", g(pk), "beam", 0, { hw: ks.hands })], subjects: [["the builders", head(g(pm)), 0.4]] }; },
+  // Ancestral Puebloan people built it, at the far western edge of their world: close and low on three builders at a new room's
+  // wall, the wall across the picture between them and us, then the camera cranes up and back over the whole village standing
+  // on its terrace, the empty desert running off to the west beyond the river. (Lost City review 3, N12: three people stood
+  // facing us holding a pot, a stone and a lump, nobody built, the bottom 20 % bare; the caption hid the props) all three work
+  // ON the wall, their hands on it above the caption band: the man lowers a stone onto its top course, the boy lifts the next
+  // stone up to it, the woman presses mud from her pot along the top; the wall's stone face and a pile of building stones fill
+  // the bottom of the picture. (N13: "the far western edge" was not shown) the EdgeMap overlay (LostCity.tsx) pins the village
+  // at the west tip of the Ancestral Puebloan world as the crane rises (the crane starts about "far": the work holds for 1.7 s)
+  built: (s, f) => { const W0 = gL(NEW[0], NEW[2]), o = TU("bu", [96, 10, 4.5, 50, 1.0, 1.3]), a0 = orb(W0, o[0], o[1], o[2], o[3], o[4]), a = axes(W0, a0);
+    const t2 = gL(BIG.cx - 4, BIG.cz), o2 = TU("bu2", [110, 20, 66, 54, 9]), c = crane(s, f, a0, orb(t2, o2[0], o2[1], o2[2], o2[3], o2[4]), 0.52);
+    // the wall (newwall: 2.2 m long at s 1) square to the first frame's lens; `top`: where its top course reads on screen (measured on stills)
+    const ws = o[5], top = 0.62 * ws - 0.1, at = (r: number, t: number, y = 0): V3 => { const q = gL(W0[0] + a.rx * r + a.tx * t, W0[2] + a.rz * r + a.tz * t); return add(q, 0, y, 0); };
+    const pm = at(-0.62, -0.4), pk = at(0.06, -1.7), pw = at(0.68, -0.42);
+    // the man: a stone held in both hands comes down onto the wall's top over the first part of the shot, then sits there
+    const u = smooth(u01(s, f) / 0.38), sm = at(-0.55 + 0.25 * (1 - u), -0.02, top + 0.1 + 0.06 * (1 - u)), mh = [add(sm, a.rx * 0.17, 0.02, a.rz * 0.17), add(sm, -a.rx * 0.17, 0.02, -a.rz * 0.17)];
+    // the boy: behind the builders, bringing the next stone to the wall in both hands at his chest
+    const ub = 0.5 - 0.5 * Math.cos(((f - s.a) / 40) * Math.PI * 2), sk = add(pk, a.rx * 0.12 - a.tx * 0.05, 0.47 + 0.03 * ub, a.rz * 0.12 - a.tz * 0.05), kh = [add(sk, a.rx * 0.15, 0, a.rz * 0.15), add(sk, -a.rx * 0.15, 0, -a.rz * 0.15)];
+    // the woman: her pot standing on the wall's top, one hand on its rim, the other pressing a lump of mud along the top
+    const pot = at(0.92, -0.04, top - 0.01), mud = at(0.46, -0.04, top - 0.02), wh = [add(pot, -a.rx * 0.15, 0.26, -a.rz * 0.15), add(mud, 0, 0.06, 0)];
+    // building stones piled in front of the wall (the bottom of the picture), placed from the first frame's camera
+    const fr = foreAt(a0, W0[1], TU("buF", [-0.82, -0.84, 0.9, -0.4, -0.96, 1.1, 0.1, -0.86, 0.8, 0.5, -0.97, 1.0, 0.86, -0.85, 0.9]).reduce((L: [number, number, number][], v, i, A) => (i % 3 === 0 ? [...L, [v, A[i + 1], A[i + 2]] as [number, number, number]] : L), []));
+    const props: Prop[] = [{ k: "newwall", p: at(0, 0), r: [0, faceYaw(W0, a0), 0], s: ws },
+      { k: "stone", p: sm, r: [0, faceYaw(sm, a0), 0], s: 0.9 }, ...grips("pm", a0, mh),
+      { k: "stone", p: sk, r: [0, faceYaw(sk, a0) + 0.4, 0], s: 0.7 }, ...grips("pk", a0, kh),
+      { k: "pot", p: pot, s: 1.0 }, { k: "heap", p: mud, s: 0.42 }, ...grips("pw", a0, wh)];
+    return { light: "old", era: "whole", level: -61.5, water: "river", dof: 0.1, focus: head(pm), shadowR: 200, cam: c, fore: fr, props,
+      people: [P("pm", pm, "beam", 0, { hw: mh }), P("pk", pk, "beam", 0, { hw: kh }), P("pw", pw, "smile", 0, { hw: wh })], subjects: [["the builders", head(pm), 0.4], ["the boy", add(pk, 0, 1.05, 0), 0.25], ["the woman", head(pw), 0.25]] }; },
   // ...and lived there until around 1150: late light at a house front, a family at home: the woman with a pot at the doorway, the
   // man and the boy waving
   lived: (s, f) => { const d = cellAt(BIG, 0, 3), dx = d[0] - BIG.cell / 2 - 1.3, pw = gL(dx, d[1] + 0.5), pk = gL(dx - 0.3, d[1] + 1.0), pm = gL(dx + 0.2, d[1] - 0.3), cc = cen(pw, pk, pm), c = mv(s, f, orb(cc, 262, 7, 5.2, 50, 1.45), orb(cc, 254, 7, 5.0, 50, 1.45)), pt = holdPot("pw", pw, c, 1.05);
@@ -389,6 +407,8 @@ export const specAt = (s: ShotDef, f: number): St3 => {
   const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, loop = s.g === "hookA" ? clamp01(f / 20) : s.g === "end" ? clamp01((TOTAL - 3 - f) / 20) : 1, sw = SHAKE.sway * 0.0032 * Math.min(d, 60) * loop;
   return { ...st, focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
 };
+/** the EdgeMap card (LostCity.tsx) comes up on "far" in the built shot */
+export const EDGE_MAP_F0 = Wc(4, "far");
 /** a sideways blur on the cuts that whip */
 const WHIP = new Set(["y1924", "built", "dam", "rise", "saved", "under"]);
 export const whipAt = (s: ShotDef, f: number) => WHIP.has(s.g) ? Math.max(0, 1 - Math.abs(f - (s.a + 2)) / 4) : 0;
