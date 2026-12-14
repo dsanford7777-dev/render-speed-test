@@ -13,9 +13,13 @@ import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { V3, FPS, SET, SUN_DAY, lakeY, bedY, WATER_1948, WATER_NOW, WRECK_AXIS, CAB } from "./place";
 import { rockGeo } from "../bridge/scenery";
-import { buildLake, buildDeep, buildCollar, FOUNDS, LakeSet, DeepSet, RING_U } from "./lsets";
+import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { buildLake, buildDeep, buildCollar, FOUNDS, LakeSet, DeepSet, RING_U, triplanar } from "./lsets";
 import { B29, LooseEngine, hullAt, musselTex } from "./b29";
 import type { St3, Person3 } from "./story";
+/** (Lake Mead fix 13) a soft round contact shadow for the foreground boulders */
+const ctexFore = () => { const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d")!, gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.45, "rgba(255,255,255,0.75)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); };
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
 type Light = St3["light"];
@@ -147,7 +151,20 @@ export class LmWorld {
     this.deep.group.add(this.wreck.g);
     // foreground rocks (Lake Mead fix 6, dead ground): a low mound of stones near the lens, placed per shot (st.fore)
     { const fm = new THREE.MeshLambertMaterial({ color: "#d8c8a8", emissive: "#3a3226", map: musselTex() }); this.foreBare = new THREE.MeshLambertMaterial({ color: "#b0a488", emissive: "#2e2a20", flatShading: true }); /* (Lake Mead fix 9: smooth pale unlinked stones drew as flat see-through green blotches in the deep) faceted, darker, inked like the bed's small stones */ this.foreCrust = fm; this.foreLake = new THREE.MeshLambertMaterial({ color: "#d8bc98", emissive: "#5a4430", flatShading: true }); /* (Lake Mead fix 10: the end card's stones drew near-black on the sand) */ this.foreDeep = new THREE.MeshLambertMaterial({ color: "#d4c8aa", emissive: "#5a5242", map: musselTex() }); /* (Lake Mead fix 10: the deep's inked stones still read as flat see-through green discs) textured like the shallows' stones, darker, no ink */
-      for (let i = 0; i < 10; i++) { const g = rockGeo(1, 7100 + i * 13, 1, 0.55).toNonIndexed(); g.deleteAttribute("normal"); const g2 = new THREE.IcosahedronGeometry(1, 3); { const pa = g2.attributes.position as THREE.BufferAttribute; for (let k = 0; k < pa.count; k++) { const x = pa.getX(k), y = pa.getY(k), z = pa.getZ(k), n = 0.82 + 0.18 * Math.sin(x * 3.1 + i) * Math.sin(z * 2.7 + 2 * i) + 0.1 * Math.sin(y * 4 + i); pa.setXYZ(k, x * n * (1 + 0.25 * Math.sin(i)), y * n * 0.6, z * n); } g2.computeVertexNormals(); } void g; const m = new THREE.Mesh(g2, fm); m.layers.set(NOINK); m.visible = false; m.castShadow = m.receiveShadow = true; R.add(m); this.fore.push(m); } }
+      // (Lake Mead fix 13: squashed smooth stones under a flat glow read as hard flat brown blobs, mud patches or cow pats) round,
+      // standing boulders: taller, lumpy with shell clusters, the crust mapped in world space at shell size, dark round their
+      // sides and under them, pale silt on their tops, a soft dark contact shadow on the silt
+      { const sh = ctexFore(), fd = this.foreDeep as THREE.MeshLambertMaterial; triplanar(fm, 3.5, "lmForeCrustTp"); triplanar(fd, 3.5, "lmForeDeepTp"); fm.emissive.set("#1c1812"); fd.emissive.set("#26221a"); fm.color.set("#f4d8b0"); fd.color.set("#f4d8b0");
+        for (const [mm, key] of [[fm, "lmForeCrust13"], [fd, "lmForeDeep13"]] as [THREE.MeshLambertMaterial, string][]) { const prev = mm.onBeforeCompile;
+          mm.onBeforeCompile = (sh2, r) => { prev.call(mm, sh2, r); sh2.fragmentShader = sh2.fragmentShader.replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
+  vec3 fNw = normalize(normal) * mat3(viewMatrix); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.44, 0.33, 0.21), 0.3 * smoothstep(0.75, 0.97, fNw.y));`)
+            .replace("#include <opaque_fragment>", `{ float fac = clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0);
+  outgoingLight *= mix(0.3, 1.0, smoothstep(0.04, 0.6, fac)) * mix(0.45, 1.1, smoothstep(-0.5, 0.75, fNw.y)); }
+#include <opaque_fragment>`); }; mm.customProgramCacheKey = () => key; }
+      for (let i = 0; i < 10; i++) { const g0 = new THREE.IcosahedronGeometry(1, 4); g0.deleteAttribute("uv"); g0.deleteAttribute("normal"); const g2 = mergeVertices(g0); { const pa = g2.attributes.position as THREE.BufferAttribute, q = new THREE.Vector3(); for (let k = 0; k < pa.count; k++) { q.fromBufferAttribute(pa, k).normalize(); const { x, y, z } = q, n = 0.84 + 0.12 * Math.sin(x * 2.6 + i) * Math.sin(z * 2.3 + 2 * i) + 0.06 * Math.sin(y * 3.4 + i) + 0.03 * Math.sin(x * 11 + i) * Math.sin(y * 13) * Math.sin(z * 12 + i); pa.setXYZ(k, x * n * (1 + 0.15 * Math.sin(i)), y * n * 0.82, z * n); } g2.computeVertexNormals(); }
+        const m = new THREE.Mesh(g2, fm); m.layers.set(NOINK); m.visible = false; m.castShadow = m.receiveShadow = true;
+        const cs = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.2).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#000000", map: sh, transparent: true, opacity: 0.55, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); cs.position.y = 0.33; /* above the bed's rise under it: a plane sunk into the slope drew hard wedges */ cs.layers.set(NOINK); cs.renderOrder = 1; m.add(cs);
+        R.add(m); this.fore.push(m); } } }
   }
 
   /** the splash collar (Lake Mead recheck 5): its loop round the hull's waterline in the body's own frame, from the tail's
