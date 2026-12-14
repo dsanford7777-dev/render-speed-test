@@ -63,7 +63,9 @@ export type Card = { kind: CardKind; p: V3; spin: number; s: number; flat?: bool
 /** a house that moves: one of HOUSES (hsets.ts) on its timbers (logs) at p (the ground under its middle), yaw 0 = front toward
  *  -z (it travels front first); pull = what tows it (standing at pullAt, the wheel pair's middle for horses) */
 export type HouseQ = { kind: number; p: V3; yaw?: number; logs?: boolean; name?: string; crop?: boolean; pull?: "crawler" | "tractor" | "horses"; pullAt?: V3; pullCrop?: boolean;
-  phase?: number; moving?: boolean; reins?: V3 };
+  phase?: number; moving?: boolean; reins?: V3;
+  /** more pullers hitched to the same timbers (a heavy building: each on its own chain to the drawbar), facing -z */
+  also?: { pull: "tractor" | "horses"; at: V3 }[] };
 export type St3 = {
   light: Light;
   /** switch the sun's shadow map off for this picture (no shadow-box wedges, no hard shadow slashes) */
@@ -249,35 +251,35 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("mayor", Mr, "beam", -0.3, { heading: PI, headTilt: 0.15, hw: [add(Mr, 0.5, 1.72, 0.1)] }), P("agent", A, "smile", 0.4, { heading: PI, headTilt: 0.2 })],
       subjects: [["the mayor", head(Mr), 0.25], ["the agent", head(A), 0.25], ["the HOTEL board", So(0, 5.6, 8.9), 0.3]],
       wholes: [["the HOTEL board", So(-4.5, 5.6 - 0.95, 8.9), So(4.5, 5.6 + 0.95, 8.94)]] }; },
-  // Crews set houses on logs and rolled them south: low at the side of a house up on its timbers, looking along the row of log
-  // rollers under it (their round ends toward us, the nearest big at the bottom of the picture); two workmen heave on long iron
-  // pry bars set under the timbers' ends
-  crews: (s, f) => { const hp = Tw(0, 0, 45), C1 = Tw(6.7, 0, 40.4), C2 = Tw(6.95, 0, 43.2);
-    const cam = move({ pos: Tw(9.9, 1.45, 35.0), look: Tw(5.4, 1.95, 45), fov: 46 }, { pos: Tw(9.8, 1.45, 35.25), look: Tw(5.4, 1.95, 45), fov: 46 }, f, s.a, s.b);
-    const heave = (o: number) => 0.06 * Math.sin(f * 0.18 + o);
-    const h1: V3 = Tw(6.15, 1.05 + heave(0), 40.4), h2: V3 = Tw(6.4, 1.05 + heave(1.5), 43.2);
+  // Crews set houses on logs and rolled them south: low at the front corner of a house up on its timbers, looking back along
+  // its side: the house's sill rests on the timbers, the timbers on the row of log rollers (their ringed ends poking out past
+  // the wall), the next roller laid ready in front; two workmen in profile beside the house heave on iron pry bars set under
+  // the timbers' crossbeams, their hands high above the captions; spare rollers stacked in the near corner
+  crews: (s, f) => { const u = u01(s, f), hp = Tw(0, 0, 45 - 0.35 * u);
+    const cam = move({ pos: Tw(7.9, 1.05, 34.6), look: Tw(4.2, 1.55, 46), fov: 46 }, { pos: Tw(7.85, 1.05, 34.8), look: Tw(4.2, 1.55, 46), fov: 46 }, f, s.a, s.b);
+    const heave = (o: number) => 0.05 * Math.sin(f * 0.18 + o);
+    // each bar: its tip under a crossbeam's end, rising out past the wall to the workman's two hands
+    const bar = (z: number, o: number) => { const T: V3 = add(hp, 4.3, 0.72, z - 45), H: V3 = add(hp, 5.0, 1.15 + heave(o), z - 45), d = [H[0] - T[0], H[1] - T[1], 0], l = Math.hypot(d[0], d[1]), e: V3 = [d[0] / l, d[1] / l, 0];
+      return { T, h1: add(T, e[0] * 0.75, e[1] * 0.75, 0), h2: add(T, e[0] * 0.95, e[1] * 0.95, 0), end: add(T, e[0] * 1.05, e[1] * 1.05, 0) }; };
+    const b1 = bar(42.6, 0), b2 = bar(47.4, 1.5), C1 = Tw(b1.h1[0] + 0.5, 0, 42.6), C2 = Tw(b2.h1[0] + 0.5, 0, 47.4);
     return { light: "town", dof: 0.03, focus: head(C1), cam, flatSun: true,
       houses: [{ kind: 0, p: hp, crop: true }],
-      bars: [[add(h1, 0.25, 0.12, 0), Tw(4.4, 0.7, 40.3)], [add(h2, 0.25, 0.12, 0), Tw(4.4, 0.7, 42.7)]],
-      people: [P("crew1", C1, "set", 0, { side: { phase: 0, mirror: true, stand: true, carry: h1, carry2: add(h1, 0.2, -0.08, 0) } }),
-        P("crew2", C2, "set", 0, { side: { phase: 0, mirror: true, stand: true, carry: h2, carry2: add(h2, 0.2, -0.08, 0) } })],
-      subjects: [["a workman", head(C1), 0.25], ["the other workman", head(C2), 0.25], ["the logs under the house", Tw(5.9, 0.2, 42.3), 0.2]] }; },
-  // with horses, tractors and a steam crawler.: from up behind the convoy's side, the camera runs along it past each puller as it
-  // is named: the horse team towing a house, a tractor towing another; then a cut in close behind the steam crawler at the head:
-  // its engineer at the wheel under the canopy seen from behind, the long boiler and stack ahead of him (never the boiler's end)
-  team: (s, f) => { const hA = Rd(0, 0, 25.5), hB = Rd(0, 0, 48), hC = Rd(0, 0, 71), cw = crawlerFor(hA), E = add(cw, -0.2, 1.35, 2.1), tr = tractorFor(hB), Dv = add(tr, 0, 1.27, 1.05);
-    const fT = G("tractors"), fC = G("and a steam");
-    const K: [number, Shot][] = [[s.a, { pos: Rd(9.5, 3.4, 71), look: Rd(0, 1.3, 59.5) }], [fT + 1, { pos: Rd(9, 3.3, 49), look: Rd(0, 1.2, 38) }],
-      [fC - 1, { pos: Rd(8.7, 3.3, 46.8), look: Rd(0, 1.2, 37.0) }],
-      [fC, { pos: Rd(-0.7, 4.0, 21.1), look: Rd(0.2, 1.6, 11), fov: 50 }], [s.b, { pos: Rd(-0.7, 3.95, 20.6), look: Rd(0.2, 1.6, 11), fov: 50 }]];
-    let k = 0; while (k < K.length - 2 && f >= K[k + 1][0]) k++;
-    const cam = move(K[k][1], K[k + 1][1], f, K[k][0], K[k + 1][0]);
-    const ph2 = f * 0.035;
-    return { light: "road", dof: 0.02, sun: [0.15, 0.95, -0.3], focus: f < fT ? horsesFor(hC) : f < fC ? Dv : E, cam, shadowR: 60, flatSun: true,
-      houses: [{ kind: 5, p: hA, pull: "crawler", pullAt: cw, crop: true, pullCrop: f < fC }, { kind: 2, p: hB, pull: "tractor", pullAt: tr, crop: true, pullCrop: true },
-        { kind: 4, p: hC, pull: "horses", pullAt: horsesFor(hC), moving: true, phase: ph2, crop: true, pullCrop: true }],
-      people: [P("engineer", E, "beam", 0, { onBoard: true, heading: PI, extra: f < fC }), P("crew2", Dv, "smile", 0, { onBoard: true, heading: PI, mode: "sit", seated: true, extra: true })],
-      subjects: f >= fC ? [["the crawler's driver", head(E), 0.25], ["the crawler", add(cw, 0, 2, 0), 0.5]] : [] }; },
+      fg: [fgAt(cam, "logs", 4.2, 0.95, PI / 2 - 0.35, 1.3)],
+      bars: [[b1.end, b1.T], [b2.end, b2.T]],
+      people: [P("crew1", C1, "set", 0, { side: { phase: 0, mirror: true, stand: true, carry: b1.h1, carry2: b1.h2 } }),
+        P("crew2", C2, "set", 0, { side: { phase: 0, mirror: true, stand: true, carry: b2.h1, carry2: b2.h2 } })],
+      subjects: [["a workman", head(C1), 0.25], ["the other workman", head(C2), 0.25], ["the logs under the house", add(hp, 4.4, 0.2, -2.7), 0.2]] }; },
+  // with horses, tractors and a steam crawler.: a heavy two-storey house on its timbers and rollers, hitched to all three at once
+  // (each on its own chain to the drawbar): the horse team on the left, the steam crawler in the middle (its boiler, stack,
+  // red tracks and canopy, the engineer at the wheel facing us), a farm tractor on the right with its driver; seen low from
+  // ahead and to the left side of the road, the camera drifting back with them as they come on
+  team: (s, f) => { const u = u01(s, f), z0 = 31 - 1.6 * u, hp = Rd(0, 0, z0 + 5.5), cw = crawlerFor(Rd(0, 0, z0)), E = add(cw, 1.12, 1.35, 2.3), tr = Rd(-3.1, 0, z0 - 11.0), Dv = add(tr, 0, 1.27, 1.05), hz: V3 = Rd(3.4, 0, z0 - 10.0);
+    const cam = move({ pos: Rd(2.6, 1.7, z0 - 33.5), look: Rd(0.2, 3.75, z0 - 12), fov: 46 }, { pos: Rd(2.6, 1.7, z0 - 33.0), look: Rd(0.2, 3.75, z0 - 12), fov: 46 }, f, s.a, s.b);
+    return { light: "road", dof: 0.02, sun: [0.15, 0.95, -0.3], focus: E, cam, shadowR: 60, flatSun: true, chainW: 2.2,
+      houses: [{ kind: 2, p: hp, pull: "crawler", pullAt: cw, crop: true, moving: true, phase: f * 0.035, also: [{ pull: "horses", at: hz }, { pull: "tractor", at: tr }] }],
+      fg: [fgAt(cam, "logs", 6.2, -1.25, PI / 2 + 0.3, 1.4)],
+      people: [P("engineer", E, "beam", 0, { onBoard: true, heading: PI, hw: [add(cw, 0.96, 2.52, 1.92)] }), P("crew2", Dv, "smile", 0, { onBoard: true, heading: PI, mode: "sit", seated: true })],
+      subjects: [["the crawler's driver", head(E), 0.25], ["the crawler", add(cw, 0, 2, 0), 0.5], ["the tractor's driver", head(Dv, 1.0), 0.2], ["the horses", add(hz, 0, 1.6, -1.6), 0.4]] }; },
   // About 200 buildings made the trip.: from high over the road, a long line of houses on their timbers rolling south between the
   // fields, each behind its crawler, tractor or horse team, the line running away into the distance (the nearest whole in frame)
   trip: (s, f) => { const u = u01(s, f), dz = -2.4 * u, at = (z: number) => Rd(0, 0, z + dz);
