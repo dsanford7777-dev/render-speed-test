@@ -184,6 +184,7 @@ export class HbWorld {
     this.cribs.forEach((c) => (c.visible = false)); this.pieces.forEach((c) => (c.visible = false));
     this.chains.forEach((m) => (m.visible = false)); this.reins.forEach((m) => (m.visible = false)); this.horses.forEach((h) => (h.g.visible = false));
     for (const o of [...this.crawlers, ...this.tractors]) o.visible = false;
+    for (const o of this.crawlers) { const cb = o.getObjectByName("cabBack"); if (cb) cb.visible = !!st.cab; }
     const used: number[] = HOUSES.map(() => 0); let ci = 0, chi = 0, cwi = 0, tri = 0, hsi = 0;
     for (const q of st.houses ?? []) { const g = this.houses[q.kind][used[q.kind]++]; if (!g) continue; const yaw = q.yaw ?? 0;
       let top = 0, ring: THREE.Vector3 | null = null;

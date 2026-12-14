@@ -18,13 +18,26 @@ const rr = (k: number) => { const s = Math.sin(k * 127.1 + 311.7) * 43758.5453; 
 const lin = (h: string) => { const c = new THREE.Color(h); return `vec3(${c.r.toFixed(4)}, ${c.g.toFixed(4)}, ${c.b.toFixed(4)})`; };
 const NOISE = `float hbH(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float hbN(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hbH(i), hbH(i + vec2(1.0, 0.0)), f.x), mix(hbH(i + vec2(0.0, 1.0)), hbH(i + vec2(1.0, 1.0)), f.x), f.y); }
+// a rounded rock boss pattern (cellular): returns a shade factor ~0.6..1.15, bosses lit on top, soft hollows between
+float hbBoss(vec2 q, float k){ k *= 1.0 - smoothstep(0.025, 0.08, length(fwidth(q))); if (k <= 0.0) return 1.0; vec2 qi = floor(q), qf = fract(q); float d1 = 9.0, d2 = 9.0; vec2 v1 = vec2(0.0), id1 = vec2(0.0);
+  for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { vec2 o2 = vec2(float(i), float(j)), cid = qi + o2;
+    vec2 pt = o2 + 0.1 + 0.8 * vec2(fract(sin(dot(cid + 3.1, vec2(127.1, 311.7))) * 43758.5453), fract(sin(dot(cid + 7.7, vec2(127.1, 311.7))) * 43758.5453)) - qf;
+    float dd = length(pt * vec2(1.0, 1.2));
+    if (dd < d1) { d2 = d1; d1 = dd; v1 = pt; id1 = cid; } else if (dd < d2) d2 = dd; }
+  float r = 0.5 * (d1 + d2), u = clamp(d1 / max(r, 0.05), 0.0, 1.0);
+  float dome = sqrt(max(0.0, 1.0 - u * u));
+  float top = clamp(-v1.y / max(d1, 0.05), -1.0, 1.0) * u;
+  float sh = 0.84 + 0.3 * top + 0.14 * dome;
+  sh *= 0.88 + 0.2 * fract(sin(dot(id1 + 0.5, vec2(127.1, 311.7))) * 43758.5453);
+  sh *= 0.72 + 0.28 * smoothstep(0.0, 0.5, d2 - d1);
+  return mix(1.0, sh, k); }
 float hbF(vec2 p){ mat2 R = mat2(0.8, -0.6, 0.6, 0.8); float n = 0.5 * hbN(p); p = R * p * 2.3 + 7.1; n += 0.3 * hbN(p); p = R * p * 2.3 + 3.7; n += 0.2 * hbN(p); return n; }`;
 const noInk = <O extends THREE.Object3D>(o: O) => { o.traverse((c) => c.layers.set(NOINK)); return o; };
 const shadowAll = <O extends THREE.Object3D>(o: O) => { o.traverse((m) => { m.castShadow = true; m.receiveShadow = true; }); return o; };
 
 /** ground: grass and worn dirt on the flat (dirt streets drawn per pixel where `road` says), the pit's benches in rust and
  *  ochre ore below y -0.6, each band blended over metres; soft value-noise mottling everywhere (no tiles, no ruled lines) */
-const groundMat = (key: string, o: { grass: string; dirt: string; roads: string; pit?: boolean }) => { const m = lam(key, () => ({ color: "#ffffff" }));
+const groundMat = (key: string, o: { grass: string; dirt: string; roads: string; pit?: boolean; bosses?: boolean }) => { const m = lam(key, () => ({ color: "#ffffff" }));
   // every ground has its own shader text: key the program cache by it (three.js otherwise reuses the first one compiled)
   m.customProgramCacheKey = () => key;
   m.onBeforeCompile = (sh) => {
@@ -58,10 +71,15 @@ const groundMat = (key: string, o: { grass: string; dirt: string; roads: string;
     rock *= 0.88 + 0.24 * hbN(vec2(al + al2, y) * 4.5);
     // close up: the face is broken into blocks (staggered courses of fractured stone, each its own shade) with crisp dark
     // joints between them, so a wall a few metres away reads as rock and not as a smooth smear
-    { vec2 cb = vec2(al * 0.75, y * 0.5); cb.x += 0.5 * floor(cb.y); vec2 ci = floor(cb), cf = fract(cb);
+    ${o.bosses ? `// (round 5 g03: no block courses here, they read as brickwork) the face is heaped with irregular rounded bosses of
+    // rock at two sizes: a warped cellular pattern, each boss its own size and shade, lit on its upper side and shaded under,
+    // the hollows between them soft and wide (never a thin joint line), no rows
+    { vec2 q = vec2(al * 0.36, y * 0.42); q += 1.3 * vec2(hbF(q * 0.3 + 2.0), hbF(q * 0.3 + 9.0)) - 0.65;
+      rock *= hbBoss(q, 1.0);
+      rock *= mix(1.0, hbBoss(q * 2.3 + 17.0, 0.6), 0.55); }` : `{ vec2 cb = vec2(al * 0.75, y * 0.5); cb.x += 0.5 * floor(cb.y); vec2 ci = floor(cb), cf = fract(cb);
       rock *= 0.8 + 0.36 * hbN(ci * 1.37 + 0.5);
       float jn = min(min(cf.x, 1.0 - cf.x) * 1.4, min(cf.y, 1.0 - cf.y));
-      rock *= 0.62 + 0.38 * smoothstep(0.0, 0.07, jn); }
+      rock *= 0.62 + 0.38 * smoothstep(0.0, 0.07, jn); }`}
     vec3 ore = mix(top, rock, wall);
     ore = mix(ore, ore * 0.78, d * 0.5);
     c = mix(c, ore, 1.0 - smoothstep(-1.4, -0.2, y));` : ""}
@@ -261,7 +279,15 @@ export const crawler = () => { const g = new THREE.Group(), rb = new Batch(), bl
   rb.add(new THREE.TorusGeometry(0.28, 0.035, 6, 20).rotateX(-1.1).translate(0.7, 2.55, 1.85), iron); rb.add(B(0.68, 1.35, 1.95, 0.72, 2.5, 1.99), iron);
   // the drawbar and its ring at the back
   rb.add(B(-0.12, 0.75, 2.6, 0.12, 0.9, 3.2), iron); rb.add(new THREE.TorusGeometry(0.12, 0.03, 6, 14).rotateX(Math.PI / 2).translate(0, 0.82, 3.3), iron);
-  rb.build(g, true); g.userData.ring = V(0, 0.82, 3.35); g.userData.driver = V(-0.2, 1.35, 2.1); return noInk(g); };
+  rb.build(g, true); g.userData.ring = V(0, 0.82, 3.35); g.userData.driver = V(-0.2, 1.35, 2.1);
+  // the cab's back wall (switched on per shot, St3.cab): a red boarded panel between the rear posts under the canopy, with a
+  // brass rail along its top, so a driver seen from the front stands against his own machine and not the house behind it
+  { const cb = new THREE.Group(); cb.name = "cabBack"; const cr = new Batch();
+    cr.add(B(-1.38, 1.35, 2.47, 1.38, 3.7, 2.55), red);
+    for (const y of [1.95, 2.55, 3.15]) cr.add(B(-1.38, y - 0.02, 2.44, 1.38, y + 0.02, 2.47), M("hbRedC2", "#6e1e18"));
+    cr.add(B(-1.38, 3.55, 2.42, 1.38, 3.62, 2.47), M("hbBrass", "#c8a040"));
+    cr.build(cb, true); cb.visible = false; g.add(cb); }
+  return noInk(g); };
 
 /** a wheel with all its spokes, its axis along x, at (x, r, z) */
 const ironWheel = (rb: Batch, x: number, z: number, r: number, w: number, iron: THREE.Material, n = 12) => {
@@ -324,8 +350,8 @@ export type TownSet = { group: THREE.Group; north: THREE.Group; south: THREE.Gro
 export function buildTown(): TownSet {
   const G = new THREE.Group(), ox = SET.town[0], north = new THREE.Group(), south = new THREE.Group(), pitStuff = new THREE.Group(); G.add(north, south, pitStuff);
   skyCyl(G, "old", "#6a8eb8", ox, 0, 1400, 700, -200);
-  G.add(sheet(ox, -560, 560, -520, 520, 1.25, (x, z) => pitY(TOWN_P, x, z), groundMat("hbTownG", { grass: "#7e8a50", dirt: "#9a7e5c", roads: townRoads, pit: true })));
-  talus(G, TOWN_P, ox, 3500, -330, 330, -120, 330);
+  G.add(sheet(ox, -560, 560, -520, 520, 1.25, (x, z) => pitY(TOWN_P, x, z), groundMat("hbTownG", { grass: "#7e8a50", dirt: "#9a7e5c", roads: townRoads, pit: true, bosses: true })));
+  talus(G, TOWN_P, ox, 3500, -330, 330, -120, 330, (x, z) => !(x > -34 && x < 26 && z > 72 && z < 104)); // (none at the foot of the wall the save shot looks at: a boulder there was cut by the bottom edge)
   // houses: rows along the main street both sides, and along the cross streets; north of z 10 is the "north end"
   const rb = new Batch(), rs = new Batch();
   let k = 0;
