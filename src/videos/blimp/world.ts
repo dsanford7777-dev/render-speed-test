@@ -144,6 +144,13 @@ export class BlWorld {
     const rm = new THREE.MeshLambertMaterial({ color: "#8a8478", flatShading: true });
     mk("rock", 6, () => { const m = new THREE.Mesh(new THREE.DodecahedronGeometry(0.6, 0), rm); m.scale.set(1.3, 0.6, 1); m.position.y = 0.15; const g = new THREE.Group(); g.add(m); return g; });
     const wd = new THREE.MeshLambertMaterial({ color: "#b39c7a", emissive: "#b39c7a", emissiveIntensity: 0.35 });
+    // a white picket fence along a front lawn, 10 m long (its local x), pointed pickets on two rails between square posts
+    const fw = new THREE.MeshLambertMaterial({ color: "#f2eee4", emissive: "#f2eee4", emissiveIntensity: 0.2 });
+    mk("fence", 2, () => { const g = new THREE.Group(); const pk = new THREE.BoxGeometry(0.09, 1.1, 0.03); pk.translate(0, 0.35, 0); const tip = new THREE.ConeGeometry(0.064, 0.14, 4); tip.rotateY(Math.PI / 4); tip.scale(1, 1, 0.33); tip.translate(0, 0.97, 0);
+      for (let x = -5; x <= 5.001; x += 0.17) { const a = new THREE.Mesh(pk, fw); a.position.set(x, 0, 0.03); g.add(a); const b = new THREE.Mesh(tip, fw); b.position.set(x, 0, 0.03); g.add(b); }
+      for (const y of [0.25, 0.7]) { const r = new THREE.Mesh(new THREE.BoxGeometry(10.1, 0.08, 0.04), fw); r.position.set(0, y, -0.01); g.add(r); }
+      for (let x = -5; x <= 5.001; x += 2.5) { const po = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.3, 0.12), fw); po.position.set(x, 0.45, -0.05); g.add(po); }
+      g.traverse((c) => c.layers.set(NOINK)); return g; });
     mk("log", 3, () => { const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 2.6, 8), wd); m.rotation.z = Math.PI / 2; m.position.y = 0.15; g.add(m); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.8, 6), wd); b.rotation.set(0, 0, 0.9); b.position.set(0.6, 0.35, 0.1); g.add(b); return g; });
   }
   private paper!: THREE.Group; private cord!: RopeLine; private propM!: Record<string, THREE.Object3D[]>;
