@@ -1,0 +1,491 @@
+// The Old Man of the Mountain: every shot's camera, cast and props, frame by frame (house moving camera: nothing is still).
+// Cuts come from the narration (timeline.ts), so re-timing the voice re-times the shots. Sets are in place.ts: in the notch the
+// cameras mostly sit on the -z side looking toward +z (world +x is screen LEFT), so the face, which looks toward -x, looks
+// screen right. Nobody is hurt: the fall itself is never shown, only the empty cliff the morning after.
+import type { Expr } from "../bridge/toon";
+import { slingKnotUp } from "../bridge/toon";
+import { V3, FPS, Rm, DESK, FACE, RODS, PLAZA, PROFILERS, ROAD, SURVEY, BRIDGE, LAKE, groundY } from "./place";
+import { SEG_TIMES, TOTAL, wordAt, words } from "./timeline";
+import { groupWords } from "../shared/capgroup";
+import { SHAKE } from "../shared/shake";
+export type { V3 };
+
+export type ShotDef = { id: number; g: string; a: number; b: number; k: "3d" };
+const A = (seg: number) => (seg === 0 ? 0 : Math.ceil(SEG_TIMES[seg][0] * FPS));
+const W = (seg: number, w: string) => wordAt(seg, w);
+const norm = (s: string) => s.toLowerCase().replace(/[^\w]/g, "");
+/** the exact frame of the n-th (1-based) match of w in a segment */
+const Wc = (seg: number, w: string, n = 1) => { const ws = words().filter((x) => x.seg === seg && norm(x.w) === norm(w)); const hit = ws[n - 1] ?? ws[ws.length - 1]; return hit ? Math.ceil(hit.s * FPS) : W(seg, w); };
+const CUTS: [string, number][] = [
+  // the opening: one shot whose picture changes on whips at the caption-group starts (the face; its tie rods; the mountain;
+  // the epoxy in its joints)
+  ["hook", 0],
+  ["quarter", A(1)],
+  ["surveyors", A(2)],
+  ["ledges", Wc(2, "five", 2)],
+  ["tall", A(3)],
+  ["slip", A(4)],
+  ["geddes", Wc(4, "so")],
+  ["emblem", A(5)],
+  ["niels", A(6)],
+  ["hung", A(7)],
+  ["epoxy", Wc(7, "sealed")],
+  ["crew", A(8)],
+  ["david", A(9)],
+  ["plates", Wc(10, "on")],
+  ["quarter2", Wc(10, "and")],
+  ["clouds", Wc(11, "in")],
+  ["trail", A(12)],
+  ["gone", A(13)],
+  ["david2", A(15)],
+  ["rebuild", A(16)],
+  ["plaza", A(17)],
+  ["spot", A(18)],
+  // the end card: the visitor at Profile Plaza, right of centre; the mascot's spot on the left kept clear
+  ["end", A(19)],
+];
+/** the captions' tidy grouping (shared/capgroup.ts) and the phrases it must never split */
+export const CAP_TIDY = { size: 55, width: 690, keep: [
+  "old man of the mountain", "cannon mountain", "new hampshire", "edward geddes", "niels nielsen", "david nielsen", "profile lake",
+  "shave and a haircut", "state emblem", "steel profilers", "1,200 feet up", "40 feet tall"] };
+export const GROUPS = groupWords(words(), [], FPS, CAP_TIDY);
+export const GROUP_STARTS = GROUPS.map((g) => Math.ceil(g.s * FPS));
+/** every cut is snapped onto the nearest caption group's start, so no caption is carried across a cut */
+const snap = (f: number) => (f === 0 ? 0 : GROUP_STARTS.reduce((b, g) => (Math.abs(g - f) < Math.abs(b - f) ? g : b), GROUP_STARTS[0]));
+export const SHOTS: ShotDef[] = CUTS.map(([g, a]) => [g, snap(a)] as [string, number]).map(([g, a], i, L) => ({ id: i + 1, g, a, b: i === L.length - 1 ? TOTAL : L[i + 1][1], k: "3d" as const }));
+export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
+
+export type Cam = { pos: V3; look: V3; fov: number; roll: number };
+export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?: number; facing?: -1 | 0 | 1; wave?: number; low?: boolean; extra?: boolean;
+  march?: number; hw?: V3[]; s?: number; tilt?: number; mode?: "stand" | "sit" | "kneel" | "kneel2" | "sling";
+  lean?: number; eyes?: number; seated?: boolean; air?: boolean; noCast?: boolean; onBoard?: boolean; y0?: number;
+  /** wears the rope harness (the bosun's chair) */
+  harness?: boolean;
+  /** the way they face (a yaw: 0 = +z); set it for anyone a camera could get behind */
+  heading?: number;
+  /** in profile: walking (phase) or standing (stand); mirror = facing -x; carry = hands out to a point; point = an arm pointing */
+  side?: { phase: number; mirror: boolean; stride?: number; carry?: V3; carry2?: V3; stand?: boolean; point?: V3; sit?: boolean } };
+export type CardKind = "emblem" | "coin";
+export type Card = { kind: CardKind; p: V3; spin: number; s: number };
+export type Tool = { kind: "compass" | "trowel" | "wand" | "broom" | "sledge" | "tank" | "wrench" | "drill" | "mist"; p: V3; dir: V3 };
+export type St3 = {
+  light: "summer" | "grey" | "morning" | "room";
+  cam: Cam; dof?: number; focus?: V3; closeup?: boolean; near?: number; shadowR?: number; sun?: V3; fogNear?: number; fogFar?: number;
+  /** the face: on with everything the caretakers added (default), "1916" (the tie rods only), "bare" (no rods), "gone" */
+  face?: "gone" | "bare" | "1916";
+  /** false: the rods' hardware left out (the crack, the epoxy and the moss stay) */
+  rods?: boolean;
+  /** the moss patches on the forehead's top (only where the caretakers spray it off) */
+  moss?: boolean;
+  /** the chamber's flags (1945 only) */
+  flags?: boolean;
+  /** the forehead block tipped forward (radians, about its top back edge): "the forehead was slipping" */
+  slip?: number;
+  /** the quarter lying on something: its middle, turned rx about x */
+  coin?: { p: V3; rx?: number; ry?: number };
+  /** the bosun's chair: the plank's two ends and the ring the ropes meet at (the cable ends on the ring) */
+  chair?: { a: V3; b: V3; ring: V3 };
+  /** the May 2003 cloud bank across the mountainside */
+  clouds?: boolean;
+  people?: Person3[]; subjects?: [string, V3, number][];
+  cards?: Card[];
+  /** hands on a held card or tool: ink dots at these points (the holder's hands end there too), gripR their radius */
+  grips?: V3[]; gripR?: number;
+  /** the caretaker's steel cable (points from the hoist to the harness knot) and the grip hoist it runs from */
+  cable?: V3[]; hoist?: { p: V3; yaw: number };
+  tools?: Tool[];
+  /** things that must be whole in frame or fully out (name, min corner, max corner) */
+  wholes?: [string, V3, V3][];
+  /** foreground things (props.ts): a boulder, a shrub... (yaw turns it; w its size) */
+  fg?: { kind: string; p: V3; yaw?: number; w?: number; s?: number }[];
+  /** things allowed in the Like / Share column */
+  likeOk?: string[];
+  /** background things allowed to run past the frame edge */
+  crop?: string[];
+};
+
+// ---------------- helpers (the house kit) ----------------
+const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
+const smooth = (x: number) => { const u = clamp01(x); return u * u * (3 - 2 * u); };
+const L3 = (a: V3, b: V3, k: number): V3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+type Shot = Partial<Cam> & { pos: V3; look: V3 };
+const full = (c: Shot): Cam => ({ fov: 42, roll: 0, ...c });
+const mix = (a: Cam, b: Cam, k: number): Cam => ({ pos: L3(a.pos, b.pos, k), look: L3(a.look, b.look, k), fov: a.fov + (b.fov - a.fov) * k, roll: a.roll + (b.roll - a.roll) * k });
+const move = (a: Shot, b: Shot, f: number, f0: number, f1: number, ease: (u: number) => number = smooth): Cam => mix(full(a), full(b), ease((f - f0) / Math.max(1, f1 - f0)));
+const u01 = (s: { a: number; b: number }, f: number) => clamp01((f - s.a) / Math.max(1, s.b - s.a));
+const P = (who: string, p: V3, expr: Expr, look = 0, extra: Partial<Person3> = {}): Person3 => ({ who, p, expr, look, noCast: true, ...extra });
+const add = (p: V3, x: number, y: number, z: number): V3 => [p[0] + x, p[1] + y, p[2] + z];
+const nrm = (v: V3): V3 => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+const sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const sc = (v: V3, k: number): V3 => [v[0] * k, v[1] * k, v[2] * k];
+/** a standing person's head */
+const head = (p: V3, y = 1.5): V3 => add(p, 0, y, 0);
+const PI = Math.PI;
+/** the camera's right (horizontal) */
+const camRight = (c: Cam): V3 => { const fx = c.look[0] - c.pos[0], fz = c.look[2] - c.pos[2], l = Math.hypot(fx, fz) || 1; return [-fz / l, 0, fx / l]; };
+/** the yaw that faces from p toward q (0 = +z) */
+const yawTo = (p: V3, q: V3) => Math.atan2(q[0] - p[0], q[2] - p[2]);
+/** a lateral move: the camera slides along its own right by dx over the shot, looking at the same point (no push-in) */
+const slide = (s: { a: number; b: number }, f: number, pos: V3, look: V3, dx: number, fov = 44, dy = 0): Cam => { const c0: Cam = { pos, look, fov, roll: 0 }, r = camRight(c0), u = smooth(u01(s, f)) - 0.5;
+  return { pos: add(pos, r[0] * dx * u, dy * u, r[2] * dx * u), look: add(look, r[0] * dx * u * 0.6, 0, r[2] * dx * u * 0.6), fov, roll: 0 }; };
+/** the camera swings round the point `c` at distance r from angle a0 to a1 (degrees; 0 = on the -z side looking +z, + = round
+ *  toward +x, screen left) and from height y0 to y1 (above c), always looking at c lifted by ly */
+const orbit = (s: { a: number; b: number }, f: number, c: V3, r: number, a0: number, a1: number, y0: number, y1: number, fov = 46, ly = 0): Cam => {
+  const k = smooth(u01(s, f)), a = ((a0 + (a1 - a0) * k) * PI) / 180;
+  return { pos: [c[0] + Math.sin(a) * r, c[1] + y0 + (y1 - y0) * k, c[2] - Math.cos(a) * r], look: add(c, 0, ly, 0), fov, roll: 0 }; };
+/** a foreground thing on the ground d metres in front of camera c and `side` metres to its right (+ = screen right) */
+const fgAt = (c: Cam, kind: string, d: number, side: number, yaw = 0, w?: number) => { const fx = c.look[0] - c.pos[0], fz = c.look[2] - c.pos[2], l = Math.hypot(fx, fz) || 1, r = camRight(c);
+  const x = c.pos[0] + (fx / l) * d + r[0] * side, z = c.pos[2] + (fz / l) * d + r[2] * side;
+  return { kind, p: [x, groundY(x, z), z] as V3, yaw: Math.atan2(fx / l, fz / l) + yaw, w }; };
+const midOf = (a: number, b: number) => Math.round((a + b) / 2);
+
+// ---------------- the notch's places ----------------
+/** a point on the ground */
+const gp = (x: number, z: number): V3 => [x, groundY(x, z), z];
+/** face-local to world: origin at the forehead's top on the cliff's edge, the face toward -x */
+const FL = (x: number, y: number, z: number): V3 => [FACE.x + x, FACE.y + y, FACE.z + z];
+/** the face's middle (the eye), and a point on its near surface for the framing checks */
+const FC: V3 = FL(-3.5, -6.5, 0), FACE_PT: V3 = FL(-5.2, -6.2, -3.6);
+/** the ledges' top (the forehead's flat top, with its bevel) */
+const TOPY = 0.17;
+/** someone standing (or kneeling) on the forehead's top: y0 says how far that is above the ground model under them */
+const onTop = (x: number, z: number): { p: V3; y0: number } => { const p = FL(x, TOPY, z); return { p, y0: p[1] - groundY(p[0], p[2]) }; };
+/** the classic view: from Profile Plaza's markers up to the face (a unit vector from the face toward the viewer) */
+const EYE0: V3 = [PROFILERS[3], PLAZA.y + 1.46, PLAZA.rowZ - PLAZA.markD];
+const DIRP = nrm(sub(EYE0, FC));
+/** the same, turned round the vertical by deg (+ = toward +x) */
+const dirRot = (deg: number): V3 => { const a = (deg * PI) / 180, c = Math.cos(a), s = Math.sin(a); return [DIRP[0] * c + DIRP[2] * s, DIRP[1], -DIRP[0] * s + DIRP[2] * c]; };
+/** a camera on the line of sight toward the face, D metres out (deg turned), looking at the face's middle */
+const prof = (D: number, deg = 0, fov = 30, look: V3 = FC): Shot => ({ pos: add(look, ...sc(dirRot(deg), D)), look, fov });
+/** the tie rods' turnbuckles (face-local x RODS.tx, on top) */
+const TB = (i: number): V3 => FL(RODS.tx, 0.24, RODS.fz[i]);
+/** the bosun's chair: the harness knot's height above the feet point of someone hanging in it */
+const KNOT = (seed: number) => slingKnotUp({ jacket: "", pants: "", boots: "" }, seed) * 0.00216;
+/** Niels in the bosun's chair under the brow, his harness knot at k (the cable ends there, above his head) */
+const NK: V3 = FL(-5.35, -3.3, -0.8);
+const slung = (who: string, seed: number, k: V3, expr: Expr = "set", look = 0): Person3 => P(who, add(k, 0, -KNOT(seed), 0), expr, look, { mode: "sling", air: true, harness: true });
+/** the steel cable: from the hoist on the cliff top, across the forehead and over the brow, straight down to the knot */
+const CABLE = (k: V3): V3[] => [FL(6.2, 0.3, k[2] - FACE.z), FL(3.6, 0.5, k[2] - FACE.z), FL(-1.5, 0.5, k[2] - FACE.z), FL(-3.05, -0.45, k[2] - FACE.z), FL(-4.3, -1.45, k[2] - FACE.z), FL(-5.1, -2.55, k[2] - FACE.z), FL(-5.3, -2.9, k[2] - FACE.z), k];
+const HOIST = { p: gp(FACE.x + 6.6, FACE.z - 0.8), yaw: PI / 2 };
+/** the boy with the new quarter (2000), on the lake's north shore */
+const BOY: V3 = gp(30, -150);
+/** the car on the highway's shoulder: its plate's middle, and the route sign's */
+const PLATE: V3 = add(gp(ROAD.carX, ROAD.carZ), 0, 0.58, -2.56);
+const SIGN: V3 = add(gp(ROAD.signX, ROAD.signZ), 0, 2.1, -0.07);
+/** the plaza: a profiler's plate (its middle) and its marker */
+const PROF_H = (i: number) => 1.85 + 0.04 * (i % 3);
+const PLATE_AT = (i: number): V3 => [PROFILERS[i], PLAZA.y + PROF_H(i) + 0.42, PLAZA.rowZ];
+const MARK = (i: number): V3 => [PROFILERS[i], PLAZA.y + 0.02, PLAZA.rowZ - PLAZA.markD];
+/** the trail crew's spot on the east shore, and David's by the lake in 2003 */
+const TRAIL: V3 = gp(80, -40), DAV: V3 = gp(24, -152);
+
+// whips inside shots, each on a caption group's start
+const H2 = snap(W(0, "to")), H3 = snap(W(0, "ninety")), H4 = snap(W(0, "and"));
+const Q2 = snap(Wc(1, "on"));
+const SV2 = snap(Wc(2, "it"));
+const L2 = snap(Wc(2, "that"));
+const TL2 = snap(W(3, "1,200"));
+const GD2 = snap(Wc(4, "tied"));
+const HG2 = snap(Wc(7, "over"));
+const EP2 = snap(Wc(7, "and"));
+const PL2 = snap(Wc(10, "highway"));
+const CL2 = snap(Wc(11, "clouds"));
+const GN2 = snap(Wc(14, "only"));
+const DV2 = snap(Wc(15, "in"));
+const RB2 = snap(Wc(16, "not"));
+const PZ2 = snap(Wc(17, "seven"));
+const BK2 = snap(Wc(18, "with"));
+
+/** the quarter held up by its rim (one hand: a hand dot for the fingers under it) */
+const coinHeld = (c: V3) => ({ cards: [{ kind: "coin" as CardKind, p: c, spin: 0, s: 1 }], grips: [add(c, 0, -0.019, 0)], gripR: 0.011, hand: add(c, 0, -0.035, 0) });
+/** a long wrench on a fitting at J, its handle running from J toward the camera's `side` (1 = screen right) and up a little;
+ *  the hands on the handle either side of the worker's middle, the worker (feet point) behind the handle's middle */
+const wrenchOn = (J: V3, cam: Cam, side: 1 | -1, kneel: boolean) => { const r = camRight(cam), tw = nrm([cam.pos[0] - J[0], 0, cam.pos[2] - J[2]]);
+  const d: V3 = nrm([r[0] * side, 0.32, r[2] * side]), p = add(J, ...sc(d, 0.8)), h1 = add(J, ...sc(d, 0.74)), h2 = add(J, ...sc(d, 0.46)), mid = add(J, ...sc(d, 0.6));
+  const G = gp(mid[0] - tw[0] * 0.38, mid[2] - tw[2] * 0.38); void kneel; // behind the handle: the hands reach forward onto it
+  return { tool: { kind: "wrench" as const, p, dir: sc(d, -1) as V3 }, hw: [h1, h2], G }; };
+/** the coin lying on the plaza's lakeside wall (the lake and the mountain beyond) */
+const COIN_WALL: V3 = [-1.0, PLAZA.y + 0.55 + 0.0009, PLAZA.z + PLAZA.hz - 0.25];
+/** the coin lying on the chamber's desk */
+const COIN_DESK: V3 = Rm(0.25, DESK.y + 0.05 + 0.0009, DESK.z - 0.12);
+/** the marker the visitor walks to and stands on (the row's east end) */
+const SPOT_I = 6;
+/** the bosun's chair: Niels sits on its plank in front of the nose; the plank's ends along the camera's right (so the ropes run
+ *  up beside him, never across his head) to a ring 1 m above his hard hat */
+const SEAT: V3 = FL(-5.5, -3.35, -1.2);
+const chairAt = (r: V3) => { const p = add(SEAT, 0, -0.3, 0), a = add(SEAT, r[0] * 0.3, -0.02, r[2] * 0.3), b = add(SEAT, -r[0] * 0.3, -0.02, -r[2] * 0.3), ring = add(p, 0, 3.1, 0);
+  const at = (e: V3, h: number) => L3(e, ring, (h - 0.28) / 2.82);
+  return { p, chair: { a, b, ring }, hw: [at(a, 0.92), at(b, 0.92)] as V3[], cable: [FL(6.2, 0.3, ring[2] - FACE.z), FL(3.6, 0.42, ring[2] - FACE.z), FL(-1.0, 0.42, ring[2] - FACE.z), FL(-1.9, 0.3, ring[2] - FACE.z), ring] as V3[] }; };
+const HUNG_R: V3 = nrm([0.97, 0, -0.25]);
+
+export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
+  // This stone face was bolted to a mountain for nearly ninety years, and later glued.: the face in profile against the sky,
+  // from below; on "to a mountain" a whip to a high view from out over the valley: the face on the top of its cliff, the cliff
+  // dropping away under it to the forest; on "ninety years" to the tie rods and turnbuckles across the forehead's top, the far
+  // side of the notch beyond (sharp, not blurred); on "and later glued" low along the long crack and its grey epoxy, the crack
+  // running from the bottom of the frame up the forehead's top
+  hook: (s, f) => {
+    if (f < H2) { const cam = move(prof(54, 0, 30), prof(49, -2, 30), f, s.a, H2);
+      return { light: "summer", dof: 0.02, focus: FC, cam, subjects: [["the face", FACE_PT, 5]] }; }
+    if (f < H3) { const cam = move({ pos: FL(-24, 14, -92), look: FL(-3, -17, 0), fov: 34 }, { pos: FL(-22, 13.5, -86), look: FL(-3, -17, 0), fov: 34 }, f, H2, H3);
+      return { light: "summer", dof: 0.0, focus: FC, cam, subjects: [["the face", FACE_PT, 5]] }; }
+    if (f < H4) { const cam = move({ pos: FL(6.2, 3.3, 4.6), look: FL(-3.0, -1.6, -3.6), fov: 50 }, { pos: FL(5.8, 3.2, 4.2), look: FL(-3.0, -1.6, -3.6), fov: 50 }, f, H3, H4);
+      return { light: "summer", dof: 0.0, focus: TB(1), cam, subjects: [["the tie rods", TB(0), 0.6]] }; }
+    const cam = move({ pos: FL(-0.6, 0.85, -4.9), look: FL(-0.95, 0.05, 0.4), fov: 46 }, { pos: FL(-0.65, 0.82, -4.6), look: FL(-0.95, 0.05, 0.4), fov: 46 }, f, H4, s.b);
+    return { light: "summer", dof: 0.03, focus: FL(-0.95, 0.22, -1.2), cam, rods: false, subjects: [["the epoxy", FL(-0.95, 0.24, -1.2), 0.2]] }; },
+  // And in 2000, New Hampshire put it on the quarter.: the new quarter stood on its edge on a stone wall by the lake, the face's
+  // side up, the mountain behind it across the water
+  quarter: (s, f) => { const c: V3 = [COIN_WALL[0], PLAZA.y + 0.55 + 0.01213, COIN_WALL[2]];
+    const cam = move({ pos: add(c, 0.014, -0.0052, -0.158), look: add(c, 0.002, -0.0052, 0), fov: 40 }, { pos: add(c, -0.006, -0.0052, -0.148), look: add(c, 0, -0.0052, 0), fov: 40 }, f, s.a, s.b);
+    return { light: "summer", dof: 0.3, focus: c, cam, closeup: true, near: 0.01, coin: { p: c, rx: -PI / 2 }, subjects: [["the quarter", c, 0.012]] }; },
+  // Surveyors first spotted it in 1805:: two surveyors in the valley seen from behind and to one side, low, both turned up to
+  // the cliff, one pointing at it, the other with his compass on its staff; the mountain rising behind them with the face on
+  // its top; on "it in 1805" a whip to what they saw through the spruce: the face on the cliff top on the long lens
+  surveyors: (s, f) => { const g0 = gp(SURVEY.x, SURVEY.z), dS = nrm([FC[0] - g0[0], 0, FC[2] - g0[2]]), pr: V3 = [dS[2], 0, -dS[0]];
+    if (f < SV2) { const S1 = gp(g0[0] + pr[0] * 0.55, g0[2] + pr[2] * 0.55), S2 = gp(g0[0] - pr[0] * 0.6 + dS[0] * 0.5, g0[2] - pr[2] * 0.6 + dS[2] * 0.5), staff = gp(S2[0] + pr[0] * 0.35 - dS[0] * 0.1, S2[2] + pr[2] * 0.35 - dS[2] * 0.1);
+      const p0 = add(g0, -dS[0] * 4.8 + pr[0] * 0.2, 0.95, -dS[2] * 4.8 + pr[2] * 0.2), lk = add(g0, dS[0] * 30, 3.9, dS[2] * 30);
+      const cam = slide({ a: s.a, b: SV2 }, f, p0, lk, 0.4, 52);
+      const h1 = add(staff, 0, 1.08, 0), h2 = add(staff, 0, 1.24, 0);
+      return { light: "summer", dof: 0.0, focus: head(S1), cam, tools: [{ kind: "compass", p: staff, dir: [0, 1, 0] }],
+        people: [P("surv1", S1, "smile", 0, { side: { phase: 0, mirror: true, stand: true, point: FC } }), P("surv2", S2, "smile", 0, { side: { phase: 0, mirror: true, stand: true, carry: h1, carry2: h2 } })],
+        subjects: [["a surveyor", head(S1), 0.25], ["the other surveyor", head(S2), 0.25]] }; }
+    const e = add(gp(SURVEY.x + 1, SURVEY.z + 3), 0, 1.6, 0), d = nrm(sub(FC, e)), el = Math.asin(d[1]) + (0.12 * PI) / 180, az = Math.atan2(d[0], d[2]);
+    const lk = add(e, Math.sin(az) * Math.cos(el) * 100, Math.sin(el) * 100, Math.cos(az) * Math.cos(el) * 100);
+    const cam = move({ pos: e, look: lk, fov: 4.6 }, { pos: add(e, 0.4, 0, 0), look: lk, fov: 4.3 }, f, SV2, s.b);
+    return { light: "summer", dof: 0.0, focus: FC, cam, fogNear: 700, fogFar: 4200, subjects: [["the face", FACE_PT, 5]] }; },
+  // five granite ledges on Cannon Mountain that made an old man's profile.: close round the five ledges from below their front,
+  // the face high in the frame; on "that made an old man's profile" a whip to the long lens from the lake: the profile on the sky
+  ledges: (s, f) => {
+    if (f < L2) { const cam = orbit({ a: s.a, b: L2 }, f, FL(-3.5, -8.0, -1), 42, -34, -22, -6, -4, 42, -3.2);
+      return { light: "summer", dof: 0.02, focus: FC, cam, subjects: [["the face", FACE_PT, 5]] }; }
+    const cam = move(prof(950, 1.0, 3.0, FL(-4.6, -10.2, 0)), prof(950, -1.0, 3.0, FL(-4.6, -10.2, 0)), f, L2, s.b);
+    return { light: "summer", dof: 0.0, focus: FC, cam, fogNear: 900, fogFar: 5200, subjects: [["the face", FACE_PT, 5]] }; },
+  // 40 feet tall, 1,200 feet up.: the face in profile with a hiker on the forehead's top pointing down at it (his size against
+  // its 40 feet); on "1,200 feet up" a whip to the view from the forehead's top: the brow's rock in front, and far below it the
+  // lake, the forest and the highway
+  tall: (s, f) => {
+    if (f < TL2) { const T = onTop(-1.6, -3.0), cam = move({ pos: FL(-9.5, -3.2, -33), look: FL(-2.6, -2.2, 0), fov: 34 }, { pos: FL(-9.0, -3.1, -31), look: FL(-2.6, -2.2, 0), fov: 34 }, f, s.a, TL2);
+      return { light: "summer", dof: 0.0, focus: FC, cam, people: [P("hiker", T.p, "smile", 0, { y0: T.y0, extra: true, side: { phase: 0, mirror: true, stand: true, point: FL(-4.6, -2.6, -3.4) } })],
+        subjects: [["the face", FACE_PT, 5]] }; }
+    const tg: V3 = [LAKE.x + 10, 0, LAKE.z + 60], cam = move({ pos: FL(-3.6, 0.2, -2.6), look: tg, fov: 50 }, { pos: FL(-3.9, 0.1, -2.7), look: tg, fov: 48 }, f, TL2, s.b);
+    return { light: "summer", dof: 0.0, focus: tg, cam, rods: false, subjects: [["the lake far below", tg, 30]] }; },
+  // By 1916 the forehead was slipping,: the upper face in profile from a little above, the forehead block (no rods yet) tipping
+  // slowly forward off the nose, the crack behind it opening
+  slip: (s, f) => { const k = smooth(u01(s, f)), cam = move({ pos: FL(-7.4, 2.6, -21), look: FL(-2.4, -2.6, 0), fov: 34 }, { pos: FL(-7.0, 2.5, -19.5), look: FL(-2.4, -2.6, 0), fov: 34 }, f, s.a, s.b);
+    return { light: "summer", dof: 0.0, focus: FL(-3.4, -1.6, -3.8), face: "bare", slip: 0.04 + 0.11 * k, cam, subjects: [["the forehead", FL(-3.6, -1.4, -4.2), 1.2]] }; },
+  // so a quarry man named Edward Geddes tied it back to the cliff.: on the cliff top behind the forehead, the quarry
+  // superintendent on one knee at the anchor hole, a steel drill in one hand, the sledge held up beside him in the other (its
+  // handle clear of his head), his toolbox in front; on "tied it back" a whip to him behind the new tie rod, both hands on a
+  // long wrench tightening its turnbuckle
+  geddes: (s, f) => {
+    if (f < GD2) { const cam = move({ pos: FL(1.4, 1.1, -6.0), look: FL(4.3, 0.55, -1.9), fov: 46 }, { pos: FL(1.7, 1.05, -5.7), look: FL(4.3, 0.55, -1.9), fov: 46 }, f, s.a, GD2);
+      const r = camRight(cam), tw = nrm([cam.pos[0] - FACE.x - 4.2, 0, cam.pos[2] - FACE.z + 1.6]), dp = FL(4.2, 0.62, -1.6);
+      const G = gp(dp[0] + r[0] * 0.3 - tw[0] * 0.15, dp[2] + r[2] * 0.3 - tw[2] * 0.15), sg = add(G, r[0] * 0.42 + tw[0] * 0.15, 0.62, r[2] * 0.42 + tw[2] * 0.15);
+      const sd = nrm([r[0] * 0.35, 1, r[2] * 0.35]);
+      return { light: "summer", dof: 0.03, focus: head(G), face: "bare", cam, tools: [{ kind: "drill", p: dp, dir: [0, 1, 0] }, { kind: "sledge", p: sg, dir: sd }], grips: [dp, sg], gripR: 0.024,
+        fg: [fgAt(cam, "toolbox", 3.2, -0.35, 0.4), fgAt(cam, "rock", 2.6, 0.6, 0.2, 0.9)],
+        people: [P("geddes", G, "firm", 0, { mode: "kneel", heading: yawTo(G, cam.pos), hw: [dp, sg] })], subjects: [["Geddes", head(G, 1.05), 0.25], ["the drill", dp, 0.1]] }; }
+    const t = TB(0), cam = move({ pos: FL(1.9, 1.75, -5.9), look: add(t, -0.2, 0.35, -0.5), fov: 44 }, { pos: FL(2.2, 1.7, -5.6), look: add(t, -0.2, 0.35, -0.5), fov: 44 }, f, GD2, s.b);
+    const w = wrenchOn(t, cam, 1, true);
+    return { light: "summer", dof: 0.04, focus: t, face: "1916", cam, tools: [w.tool], grips: w.hw, gripR: 0.024,
+      people: [P("geddes", w.G, "firm", 0, { mode: "kneel", heading: yawTo(w.G, cam.pos), hw: w.hw })], subjects: [["Geddes", head(w.G, 1.05), 0.25], ["the turnbuckle", t, 0.2]] }; },
+  // In 1945 it became the state emblem.: in the chamber, a lawmaker holds the state's new emblem (the profile in its oval) up
+  // beside his face with both hands, both well above the captions; the camera slides across him
+  emblem: (s, f) => { const L1 = Rm(0.3, 0, 1.0);
+    const cam = slide(s, f, Rm(0.3, 1.5, -2.9), Rm(0.3, 1.34, 1.0), 0.45, 40);
+    const r = camRight(cam), tx = cam.pos[0] - L1[0], tz = cam.pos[2] - L1[2], l = Math.hypot(tx, tz) || 1, cp = add(L1, (tx / l) * 0.3 + r[0] * 0.3, 1.47, (tz / l) * 0.3 + r[2] * 0.3), e = 0.1;
+    const hw: V3[] = [add(cp, -r[0] * e, -0.13, -r[2] * e), add(cp, r[0] * e, -0.13, r[2] * e)];
+    return { light: "room", flags: false, dof: 0.06, focus: cp, cam, cards: [{ kind: "emblem", p: cp, spin: 0, s: 1.2 }], grips: hw, gripR: 0.022,
+      people: [P("law1", add(L1, -r[0] * 0.12, 0, -r[2] * 0.12), "smile", 0.3, { heading: PI, hw })], subjects: [["the emblem", cp, 0.1], ["the lawmaker", head(L1), 0.25]] }; },
+  // Then came Niels Nielsen, a state bridge man.: on a steel truss bridge by the lake, Niels with both hands on a long wrench,
+  // tightening a bolt on one of its posts, his toolbox on the deck in front, the trusses running away behind him
+  niels: (s, f) => { const J: V3 = [BRIDGE.x, BRIDGE.y + 0.78, BRIDGE.z - BRIDGE.w / 2 + 0.16];
+    const cam = move({ pos: [BRIDGE.x + 4.6, BRIDGE.y + 1.35, BRIDGE.z + 0.55], look: [BRIDGE.x - 0.4, BRIDGE.y + 0.95, BRIDGE.z - 1.0], fov: 48 }, { pos: [BRIDGE.x + 4.3, BRIDGE.y + 1.33, BRIDGE.z + 0.45], look: [BRIDGE.x - 0.4, BRIDGE.y + 0.95, BRIDGE.z - 1.0], fov: 48 }, f, s.a, s.b);
+    const w = wrenchOn(J, cam, -1, false), N: V3 = [w.G[0], BRIDGE.y, w.G[2]];
+    const tb = add(cam.pos, ...sc(nrm([cam.look[0] - cam.pos[0], 0, cam.look[2] - cam.pos[2]]), 3.6)), r = camRight(cam);
+    return { light: "summer", dof: 0.04, focus: head(N), cam, tools: [w.tool], grips: w.hw, gripR: 0.024,
+      fg: [{ kind: "toolbox", p: [tb[0] + r[0] * 0.75, BRIDGE.y, tb[2] + r[2] * 0.75], yaw: yawTo(tb, cam.pos) + 0.4 }],
+      people: [P("niels", N, "smile", 0, { heading: yawTo(N, cam.pos), hw: w.hw, onBoard: true })], subjects: [["Niels", head(N), 0.25], ["the bolt", J, 0.1]] }; },
+  // Every summer for decades he hung over the face on a steel cable,: the face in profile, Niels in the bosun's chair in front of
+  // its nose (a plank seat, its two ropes up beside him to the ring the cable is shackled to, his hands on the ropes); on "over
+  // the face" a whip in closer
+  hung: (s, f) => { const C = chairAt(HUNG_R), N = P("niels", C.p, "smile", 0.3, { mode: "sling", air: true, harness: true, hw: C.hw });
+    if (f < HG2) { const cam = move({ pos: FL(-8.4, -3.2, -15.5), look: FL(-4.4, -3.9, 0), fov: 40 }, { pos: FL(-8.1, -3.1, -14.5), look: FL(-4.4, -3.9, 0), fov: 40 }, f, s.a, HG2);
+      return { light: "summer", dof: 0.0, focus: C.p, cam, cable: C.cable, chair: C.chair, hoist: HOIST, people: [N], grips: C.hw, gripR: 0.024, subjects: [["Niels", add(C.p, 0, 0.9, 0), 0.4], ["the face", FACE_PT, 5]] }; }
+    const cam = move({ pos: FL(-8.2, -2.4, -6.8), look: add(C.p, 0.4, 0.55, 0), fov: 46 }, { pos: FL(-8.0, -2.35, -6.4), look: add(C.p, 0.4, 0.55, 0), fov: 46 }, f, HG2, s.b);
+    return { light: "summer", dof: 0.03, focus: C.p, cam, cable: C.cable, chair: C.chair, hoist: HOIST, people: [N], grips: C.hw, gripR: 0.024, subjects: [["Niels", add(C.p, 0, 0.9, 0), 0.4]] }; },
+  // sealed the cracks with epoxy: on the forehead's top, on one knee, pressing grey epoxy into the long crack with a trowel, the
+  // trowel's tip high in the frame, clear of the captions; on "and sprayed off the moss" a whip round to him at the brow's edge,
+  // a mist from the sprayer's wand onto a patch of moss
+  epoxy: (s, f) => {
+    if (f < EP2) { const T = onTop(-0.3, -1.05), g: V3 = FL(-0.82, 0.5, -1.1), tip: V3 = FL(-0.95, 0.24, -1.15);
+      const cam = move({ pos: FL(-3.3, 2.7, -3.6), look: FL(-0.6, 0.53, -1.05), fov: 44 }, { pos: FL(-3.0, 2.6, -3.3), look: FL(-0.6, 0.53, -1.05), fov: 44 }, f, s.a, EP2);
+      return { light: "summer", dof: 0.04, focus: g, cam, rods: false, tools: [{ kind: "trowel", p: g, dir: nrm(sub(tip, g)) }], grips: [g], gripR: 0.024,
+        people: [P("niels", T.p, "set", 0, { mode: "kneel", y0: T.y0, heading: yawTo(T.p, cam.pos), hw: [g] })], subjects: [["Niels", head(T.p, 1.05), 0.25], ["the crack", tip, 0.1]] }; }
+    const T = onTop(-1.25, -0.35), w0: V3 = FL(-1.72, 0.78, -0.75), moss: V3 = FL(-0.7, 0.2, -1.6), wd = nrm(sub(moss, w0)), w1 = add(w0, ...sc(wd, 0.3)), nz = add(w0, ...sc(wd, 0.6));
+    const cam = move({ pos: FL(-0.6, 1.6, -5.4), look: FL(-1.3, 0.4, -1.4), fov: 46 }, { pos: FL(-0.8, 1.55, -5.1), look: FL(-1.3, 0.4, -1.4), fov: 46 }, f, EP2, s.b);
+    return { light: "summer", dof: 0.04, focus: w0, cam, rods: false, moss: true, tools: [{ kind: "wand", p: w0, dir: wd }, { kind: "mist", p: nz, dir: wd }, { kind: "tank", p: FL(-0.55, TOPY, 0.45), dir: [0, 1, 0] }], grips: [w0, w1], gripR: 0.024,
+      people: [P("niels", T.p, "smile", 0, { mode: "kneel", y0: T.y0, heading: yawTo(T.p, cam.pos), hw: [w0, w1] })], subjects: [["Niels", head(T.p, 1.05), 0.25], ["the moss", moss, 0.2]] }; },
+  // The crew called it the Old Man's shave and a haircut.: two of the crew laughing on the forehead's top, seen from the cliff
+  // top behind them: one sweeping the loosened moss off with a broom, the other laughing beside him; beyond them the brow's
+  // edge and the notch far below, the far ridge across it
+  crew: (s, f) => { const C1 = onTop(-1.0, -2.3), C2 = onTop(-0.2, -3.5);
+    const g1: V3 = FL(-1.45, 0.85, -2.55), bd = nrm([0.35, 1, 0.12]), g2 = add(g1, ...sc(bd, 0.32));
+    const cam = orbit(s, f, FL(-0.6, 0, -2.8), 4.4, 76, 68, 0.85, 0.8, 50, 1.15);
+    return { light: "summer", dof: 0.0, focus: head(C1.p), cam, rods: false, moss: true, tools: [{ kind: "broom", p: g1, dir: bd }], grips: [g1, g2], gripR: 0.024,
+      people: [P("crew1", C1.p, "beam", 0.3, { y0: C1.y0, heading: yawTo(C1.p, cam.pos), hw: [g1, g2] }), P("crew2", C2.p, "laugh", -0.4, { y0: C2.y0, heading: yawTo(C2.p, cam.pos) })],
+      subjects: [["a crewman", head(C1.p), 0.25], ["the other crewman", head(C2.p), 0.25]] }; },
+  // His son David took over.: on the cliff top, David (white hard hat, brown work jacket) on the right beside his father, both
+  // smiling, the hoist between them
+  david: (s, f) => { const c0 = FL(5.6, 0, 0.0), cam = orbit(s, f, c0, 4.6, 156, 150, 1.35, 1.3, 46, 1.2), r = camRight(cam);
+    const D = gp(c0[0] + r[0] * 0.55, c0[2] + r[2] * 0.55), N = gp(c0[0] - r[0] * 0.55, c0[2] - r[2] * 0.55);
+    return { light: "summer", dof: 0.03, focus: head(D), cam,
+      people: [P("david", D, "smile", -0.3, { heading: yawTo(D, cam.pos) }), P("niels", N, "smile", 0.6, { heading: yawTo(N, cam.pos) })],
+      subjects: [["David", head(D), 0.25], ["Niels", head(N), 0.25]] }; },
+  // The face rode on license plates,: a parked car on the highway's shoulder from behind, low and close: its New Hampshire plate
+  // with the profile; on "highway signs" a whip to the route sign beside the road, the profile on its shield
+  plates: (s, f) => { const car = gp(ROAD.carX, ROAD.carZ);
+    if (f < PL2) { const cam = move({ pos: add(car, -2.0, 0.72, -6.6), look: add(car, -0.1, 0.62, -1.4), fov: 40 }, { pos: add(car, -1.8, 0.7, -6.2), look: add(car, -0.1, 0.62, -1.4), fov: 40 }, f, s.a, PL2);
+      return { light: "summer", dof: 0.03, focus: PLATE, cam, fg: [fgAt(cam, "shrub", 2.3, -0.75, 0.4, 0.8)], subjects: [["the plate", PLATE, 0.05]], wholes: [["the car", add(car, -0.95, 0.05, -2.5), add(car, 0.95, 1.44, 2.5)]] }; }
+    const cam = move({ pos: add(SIGN, 0.6, -0.3, -3.6), look: add(SIGN, 0, -0.35, 0), fov: 44 }, { pos: add(SIGN, 0.2, -0.35, -3.3), look: add(SIGN, 0, -0.35, 0), fov: 44 }, f, PL2, s.b);
+    return { light: "summer", dof: 0.05, focus: SIGN, cam, subjects: [["the route sign", SIGN, 0.05]],
+      wholes: [["the route sign", add(SIGN, -0.39, -0.39, -0.02), add(SIGN, 0.39, 0.39, 0.02)]] }; },
+  // and then the quarter.: the quarter from straight above, lying on a warm wooden desk, the desk's grain all round it
+  quarter2: (s, f) => { const c: V3 = [COIN_WALL[0] - 6.5, COIN_WALL[1], COIN_WALL[2]];
+    const cam = move({ pos: add(c, 0.035, 0.055, -0.095), look: add(c, -0.004, -0.016, 0.02), fov: 40 }, { pos: add(c, 0.028, 0.051, -0.087), look: add(c, -0.004, -0.016, 0.02), fov: 40 }, f, s.a, s.b);
+    return { light: "summer", dof: 0.35, focus: c, cam, closeup: true, near: 0.01, coin: { p: c, ry: PI + 1.2 }, subjects: [["the quarter", add(c, 0, 0.002, 0), 0.005]] }; },
+  // Less than three years later, in May 2003, clouds hid the cliff for two days.: a grey day, the face on the long lens with
+  // cloud thickening round it; on "clouds hid" a whip back to the lake shore, the mountain's foot in the forest and its cliff
+  // lost in the cloud above
+  clouds: (s, f) => { const k = smooth(u01({ a: s.a, b: CL2 }, f));
+    if (f < CL2) { const cam = move(prof(900, 3, 5.5, FL(-5, -7, 0)), prof(900, 1.5, 5.5, FL(-5, -7, 0)), f, s.a, CL2);
+      return { light: "grey", dof: 0.0, focus: FC, cam, fogNear: 300 - 120 * k, fogFar: 1500 - 300 * k, subjects: [["the face", FACE_PT, 5]] }; }
+    const c0 = add(gp(30, -160), 0, 1.6, 0), cam = move({ pos: c0, look: FL(-40, -200, -80), fov: 46 }, { pos: add(c0, 1.5, 0.3, 4), look: FL(-40, -196, -80), fov: 46 }, f, CL2, s.b);
+    return { light: "grey", dof: 0.0, focus: FC, cam, clouds: true, fogNear: 120, fogFar: 1350, fg: [fgAt(cam, "rock", 3.2, 0.9, 0.3, 1.6), fgAt(cam, "shrub", 2.6, -1.2, 0, 1.1)] }; },
+  // On Saturday morning, a park trail crew looked up.: two of the park's trail crew on the shore path seen from behind, low, both
+  // looking up at the cliff, one pointing at it: a ranger in a campaign hat and a crewman in an orange hard hat; the trail sign
+  // beside the path; the mountain rising in front of them
+  trail: (s, f) => { const t0 = gp(TRAIL[0], TRAIL[2]), dS = nrm([FC[0] - t0[0], 0, FC[2] - t0[2]]), pr: V3 = [dS[2], 0, -dS[0]];
+    const T1 = gp(t0[0] + pr[0] * 0.5, t0[2] + pr[2] * 0.5), T2 = gp(t0[0] - pr[0] * 0.55 + dS[0] * 0.4, t0[2] - pr[2] * 0.55 + dS[2] * 0.4);
+    const p0 = add(t0, -dS[0] * 4.6 - pr[0] * 0.25, 0.95, -dS[2] * 4.6 - pr[2] * 0.25), lk = add(t0, dS[0] * 30, 3.85, dS[2] * 30), cam = slide(s, f, p0, lk, 0.4, 52);
+    const up = add(T1, dS[0] * 0.25 + pr[0] * 0.25, 1.95, dS[2] * 0.25 + pr[2] * 0.25);
+    const sg = gp(t0[0] - pr[0] * 1.45 + dS[0] * 0.9, t0[2] - pr[2] * 1.45 + dS[2] * 0.9);
+    return { light: "morning", dof: 0.0, focus: head(T1), cam,
+      fg: [{ kind: "trailsign", p: sg, yaw: yawTo(sg, cam.pos) + PI - 0.5 }],
+      people: [P("trail1", T1, "shock", 0, { heading: yawTo(T1, FC), hw: [up] }), P("trail2", T2, "nervous", 0, { heading: yawTo(T2, FC) })],
+      subjects: [["a ranger", head(T1), 0.25], ["the other ranger", head(T2), 0.25]] }; },
+  // The face was gone.: the face's old place from the hook's angle, nothing on it: the broken stump of paler rock, the rods
+  // hanging off the edge; on "Only the cables" a whip in close to the stump, the rods and cables hanging over it, the old grey
+  // epoxy still in its joints
+  gone: (s, f) => {
+    if (f < GN2) { const cam = move(prof(54, 0, 30, FL(-2.5, -6.5, 0)), prof(49, -2, 30, FL(-2.5, -6.5, 0)), f, s.a, GN2);
+      return { light: "summer", dof: 0.0, focus: FC, face: "gone", cam, subjects: [["the empty cliff", FL(0.6, -3, -3.2), 6]] }; }
+    const cam = move({ pos: FL(-13.5, -1.4, -8.5), look: FL(-1.6, -3.4, 0.2), fov: 40 }, { pos: FL(-12.8, -1.45, -8.0), look: FL(-1.6, -3.4, 0.2), fov: 40 }, f, GN2, s.b);
+    return { light: "morning", dof: 0.02, focus: FL(-1.6, -3.0, -1.5), face: "gone", cam, subjects: [["the hanging rods", FL(-2.3, -2.2, -1.4), 0.6]] }; },
+  // David Nielsen said: "The oldest person in my family just died.": David (the same brown jacket and white hard hat) by the
+  // lake that morning, the empty cliff behind; on "in my family" a whip in close on his face, the face high in the frame
+  david2: (s, f) => {
+    if (f < DV2) { const cam = slide({ a: s.a, b: DV2 }, f, add(DAV, -0.25, 1.5, -2.3), add(DAV, -0.05, 1.2, 0), 0.4, 42);
+      return { light: "morning", dof: 0.05, focus: head(DAV), face: "gone", cam, closeup: true, people: [P("david03", DAV, "weary", 0.2, { heading: PI })], subjects: [["David", head(DAV), 0.25]] }; }
+    const cam = move({ pos: add(DAV, 0.3, 1.56, -1.95), look: add(DAV, 0, 1.18, 0), fov: 38 }, { pos: add(DAV, 0.2, 1.56, -1.82), look: add(DAV, 0, 1.18, 0), fov: 38 }, f, DV2, s.b);
+    return { light: "morning", dof: 0.08, focus: head(DAV), face: "gone", cam, closeup: true, people: [P("david03", DAV, "weary", -0.2, { heading: PI })], subjects: [["David", head(DAV), 0.25]] }; },
+  // The state chose not to rebuild him on the cliff.: three of the state's people standing together in the chamber, two raising
+  // a hand straight up in the vote; on "not to rebuild" a whip to a high view of the empty cliff top, the broken stump where he was
+  rebuild: (s, f) => {
+    if (f < RB2) { const cam = slide({ a: s.a, b: RB2 }, f, Rm(0, 1.45, -1.7), Rm(0, 1.12, 2.6), 0.4, 46);
+      const O1 = Rm(-0.62, 0, 2.2), O2 = Rm(0.0, 0, 2.35), O3 = Rm(0.62, 0, 2.2), r = camRight(cam);
+      const up1: V3 = add(O1, -r[0] * 0.26, 1.86, -r[2] * 0.26), up3: V3 = add(O3, r[0] * 0.26, 1.86, r[2] * 0.26);
+      return { light: "room", dof: 0.03, focus: head(O2), cam, grips: [up1, up3], gripR: 0.034,
+        people: [P("off1", O1, "firm", 0.2, { heading: PI, hw: [up1] }), P("off2", O2, "firm", 0, { heading: PI }), P("off3", O3, "firm", -0.2, { heading: PI, hw: [up3] })],
+        subjects: [["the officials", head(O2), 0.25]] }; }
+    const cam = move({ pos: FL(-44, 30, -66), look: FL(0, -14, 4), fov: 30 }, { pos: FL(-41, 29, -62), look: FL(0, -14, 4), fov: 30 }, f, RB2, s.b);
+    return { light: "summer", dof: 0.0, focus: FL(0, -2, 0), face: "gone", cam, subjects: [["the empty cliff", FL(0.6, -3, -3.2), 6]] }; },
+  // Instead, by Profile Lake, seven steel profilers stand.: Profile Plaza on the lake's shore: a visitor walks along the row toward
+  // its last marker (bronze footprints on the paving), the lake and the mountain beyond; on "seven steel profilers" a whip back
+  // to the whole row of seven from in front, side by side, every one apart
+  plaza: (s, f) => {
+    if (f < PZ2) { const u = u01({ a: s.a, b: PZ2 }, f), vx = 1.9 - 2.0 * u, V = gp(vx, PLAZA.rowZ - 3.8), cx = vx - 0.6;
+      const cam: Cam = { pos: [cx, PLAZA.y + 1.75, PLAZA.rowZ - 9.2], look: [cx - 0.5, PLAZA.y + 0.95, PLAZA.rowZ + 10], fov: 44, roll: 0 };
+      return { light: "summer", dof: 0.02, focus: head(V), face: "gone", cam, people: [P("visitor", V, "smile", 0, { side: { phase: (f * 0.05) % 1, mirror: true, stride: 0.75 } })],
+        subjects: [["the visitor", head(V), 0.25]] }; }
+    const mx = (PROFILERS[0] + PROFILERS[6]) / 2, cam = move({ pos: [mx + 0.5, PLAZA.y + 0.95, PLAZA.rowZ - 24.0], look: [mx, PLAZA.y + 1.75, PLAZA.rowZ], fov: 46 }, { pos: [mx - 0.5, PLAZA.y + 0.95, PLAZA.rowZ - 23.2], look: [mx, PLAZA.y + 1.75, PLAZA.rowZ], fov: 46 }, f, PZ2, s.b);
+    return { light: "summer", dof: 0.0, focus: PLATE_AT(3), face: "gone", cam, fg: [fgAt(cam, "shrub", 3.4, -0.68, 0, 0.9), fgAt(cam, "shrub", 3.9, 0.74, 0.6, 0.85), fgAt(cam, "rock", 2.35, 0.32, 0.3, 0.5)], subjects: [["a profiler", PLATE_AT(3), 0.2], ["the far profiler", PLATE_AT(0), 0.2], ["the near profiler", PLATE_AT(6), 0.2]],
+      wholes: PROFILERS.map((x, i) => [`profiler ${i + 1}`, [x - 0.5, PLAZA.y, PLAZA.rowZ - 0.05], [x + 0.5, PLAZA.y + PROF_H(i) + 0.92, PLAZA.rowZ + 0.05]] as [string, V3, V3]) }; },
+  // Stand on the right spot, line one up: over the visitor's shoulder as he stands on the marker's footprints, his profiler in
+  // front of him and the empty cliff far beyond; on "with the cliff, and the Old Man is back." a whip to his eye line: the steel
+  // profile sits on the cliff's edge where the face was, high in the frame
+  spot: (s, f) => { const m = MARK(SPOT_I), V: V3 = [m[0], groundY(m[0], m[2]), m[2]], pl = PLATE_AT(SPOT_I);
+    if (f < BK2) { const dl = nrm(sub(FL(-0.5, -7.0, 0), pl)), pr: V3 = nrm([dl[2], 0, -dl[0]]);
+      const p0 = add(V, -dl[0] * 2.0 - pr[0] * 0.35, 3.05, -dl[2] * 2.0 - pr[2] * 0.35), lk = [pl[0] + dl[0] * 30, PLAZA.y - 9.6, pl[2] + dl[2] * 30] as V3;
+      const cam = slide({ a: s.a, b: BK2 }, f, p0, lk, 0.25, 52);
+      return { light: "summer", dof: 0.0, focus: pl, face: "gone", cam, people: [P("visitor", V, "smile", 0, { heading: yawTo(V, pl) })],
+        subjects: [["the visitor", head(V), 0.25], ["the profiler", pl, 0.2]],
+        wholes: [["the profiler", [m[0] - 0.5, PLAZA.y, PLAZA.rowZ - 0.05], [m[0] + 0.5, PLAZA.y + PROF_H(SPOT_I) + 0.92, PLAZA.rowZ + 0.05]]] }; }
+    const d = nrm(sub(FL(-0.5, -7.0, 0), pl)), k = smooth(u01({ a: BK2, b: s.b }, f)), a = (3.0 * PI) / 180, t = 4.5;
+    const pos = add(pl, ...sc(d, -t - 0.4 * (1 - k))), dd: V3 = nrm([d[0], d[1] - Math.tan(a) * Math.hypot(d[0], d[2]), d[2]]);
+    const cam: Cam = { pos, look: add(pos, ...sc(dd, 40)), fov: 40, roll: 0 };
+    return { light: "summer", dof: 0.0, focus: FC, face: "gone", cam, subjects: [["the steel profile", pl, 0.1]] }; },
+  // Would you have kept gluing him on?: the visitor on the plaza, right of centre and well back, the lake and the mountain
+  // behind; the mascot's spot on the left kept clear for the end card (he walks in there and smacks the button)
+  end: (s, f) => { const V = gp(-1.35, PLAZA.rowZ - 1.2);
+    const cam = move({ pos: [-0.1, PLAZA.y + 1.55, PLAZA.rowZ - 7.4], look: [-0.1, PLAZA.y + 1.55, PLAZA.rowZ + 10] }, { pos: [-0.1, PLAZA.y + 1.55, PLAZA.rowZ - 7.15], look: [-0.1, PLAZA.y + 1.55, PLAZA.rowZ + 10] }, f, s.a, s.b);
+    return { light: "summer", dof: 0.03, focus: head(V), face: "gone", cam: { ...cam, fov: 48 }, people: [P("visitor", V, "smile", 0.3, { heading: yawTo(V, cam.pos) })],
+      subjects: [["the visitor", head(V), 0.25]] }; },
+};
+
+/** framing trims from the local framing check (scripts/qa.mjs): dx slides the camera sideways (metres, + = to its right, so
+ *  the picture moves left, out of the Like / Share column), dy moves only its aim up or down, z widens the lens */
+const TRIM: Record<string, { dx?: number; dy?: number; z?: number; like?: string[] }> = {};
+const trim = (st: St3, g: string): St3 => { const t = TRIM[g]; if (!t) return st; const c = st.cam, r = camRight(c), dx = t.dx ?? 0;
+  const pos = add(c.pos, r[0] * dx, 0, r[2] * dx), look = add(c.look, r[0] * dx, t.dy ?? 0, r[2] * dx);
+  return { ...st, cam: { ...c, pos, look, fov: c.fov * (t.z ?? 1) }, likeOk: [...(st.likeOk ?? []), ...(t.like ?? [])] }; };
+/** every shot is hand-held: a slow sway on top of its move (scaled to the lens, so the long lens doesn't shake the mountain) */
+export const specAt = (s: ShotDef, f: number): St3 => {
+  const st = trim(SPECS[s.g](s, f), s.g), c = st.cam;
+  const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, sw = SHAKE.sway * 0.0032 * Math.min(d, 60) * (st.closeup ? 0.3 : 1) * Math.min(1, c.fov / 30);
+  return { ...st, likeOk: [...(st.likeOk ?? []), "the clerk's desk"], focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
+};
+/** a sideways blur on the cuts that whip */
+const WHIP = new Set(["quarter", "surveyors", "tall", "geddes", "hung", "clouds", "gone", "plaza"]);
+/** the new pictures inside a shot (each a whip on a caption group's start) */
+export const innerCuts = (g: string): number[] => ({ hook: [H2, H3, H4], surveyors: [SV2], ledges: [L2], tall: [TL2], geddes: [GD2], hung: [HG2], epoxy: [EP2], plates: [PL2], clouds: [CL2], gone: [GN2], david2: [DV2], rebuild: [RB2], plaza: [PZ2], spot: [BK2] } as Record<string, number[]>)[g] ?? [];
+export const whipAt = (s: ShotDef, f: number) => { const inner = innerCuts(s.g);
+  return Math.max(WHIP.has(s.g) ? Math.max(0, 1 - Math.abs(f - (s.a + 2)) / 4) : 0, ...inner.map((w) => Math.max(0, 1 - Math.abs(f - (w + 1)) / 3)), 0); };
+
+// ---------------- name tags and stamps (Shorts: nothing important above y = 19.6 %) ----------------
+export type Item = { strike?: boolean; noPop?: boolean; tail?: boolean; /** the tail's length (px), so its tip reaches the head */ tailPx?: number; x?: number; key: string; kind: "stamp" | "pill" | "call"; text: string; sub?: string; f0: number; f1: number; y: number; rot?: number; bg?: string; fg?: string; size?: number };
+const B = (g: string) => SHOTS.find((x) => x.g === g)!.b;
+const S = (g: string) => SHOTS.find((x) => x.g === g)!.a;
+const DARK = "#2f2a3a", RED = "#c0402a", GREEN = "#2e6a44";
+/** the pill's second line size */
+export const SUB = 50;
+/** a label never repeats the caption on screen with it (contact review 2: "a stamp that repeats the caption's words is not
+ *  made"): it is kept to the longest stretch of its frames during which no caption group showing one of its words is up */
+const tok = (t: string) => t.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 1);
+const offCaption = (i: Item): Item => { const mine = new Set(tok(i.text));
+  const bad = GROUPS.map((g, k) => [GROUP_STARTS[k], GROUP_STARTS[k + 1] ?? TOTAL, g] as const).filter(([a, b, g]) => b > i.f0 && a < i.f1 && g.ws.some((w) => tok(w.w).some((t) => mine.has(t))));
+  let best: [number, number] = [i.f0, i.f0], cur = i.f0;
+  for (const [a, b] of [...bad, [i.f1, i.f1] as const].sort((x, y) => x[0] - y[0])) { if (Math.min(a, i.f1) - cur > best[1] - best[0]) best = [cur, Math.min(a, i.f1)]; cur = Math.max(cur, b); }
+  return { ...i, f0: best[0], f1: best[1] }; };
+export const ITEMS = (): Item[] => ([
+  { key: "2000", kind: "stamp", text: "2000", f0: S("quarter"), f1: B("quarter"), y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 150 },
+  { key: "1805", kind: "stamp", text: "1805", f0: S("surveyors"), f1: B("surveyors"), x: 26, y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 150 },
+  { key: "cannon", kind: "pill", text: "CANNON MOUNTAIN", sub: "Franconia Notch, N.H.", f0: snap(Wc(2, "on")), f1: B("ledges"), y: 21, size: 72 },
+  { key: "40ft", kind: "call", text: "40 FT", f0: S("tall"), f1: snap(W(3, "1,200")), x: 72, y: 40, size: 130 },
+  { key: "1916", kind: "stamp", text: "1916", f0: S("slip"), f1: B("slip"), y: 21.5, rot: 3, bg: DARK, fg: "#ffffff", size: 150 },
+  { key: "geddes", kind: "pill", text: "EDWARD GEDDES", sub: "Quarry Superintendent", f0: S("geddes"), f1: GD2, y: 21, size: 72 },
+  { key: "tied", kind: "stamp", text: "TIED BACK", f0: GD2, f1: B("geddes"), y: 21.5, rot: -3, bg: RED, fg: "#ffffff", size: 130 },
+  { key: "1945", kind: "stamp", text: "1945", f0: S("emblem"), f1: snap(Wc(5, "the")), y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 150 },
+  { key: "emblem", kind: "pill", text: "STATE EMBLEM", f0: snap(Wc(5, "the")), f1: B("emblem"), y: 21, size: 74 },
+  { key: "niels", kind: "pill", text: "NIELS NIELSEN", sub: "Caretaker", f0: snap(W(6, "niels")), f1: B("niels"), y: 21, size: 72 },
+  { key: "david", kind: "pill", text: "DAVID NIELSEN", sub: "Caretaker", f0: snap(W(9, "david")), f1: B("david"), x: 64, y: 21, size: 66, tail: true, tailPx: 60 },
+  { key: "may3", kind: "stamp", text: "MAY 3, 2003", f0: S("trail"), f1: B("trail"), y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 120 },
+  { key: "lake", kind: "pill", text: "PROFILE LAKE", f0: snap(Wc(17, "by")), f1: PZ2, y: 21, size: 74 },
+] as Item[]).map(offCaption).filter((i) => i.f1 - i.f0 >= 18)
+  .map((i) => ({ ...i, f0: Math.max(i.f0, shotAt(i.f1 - 1).a) })).map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }))
+  .map((i) => { const n = i.text.length, fit = i.kind === "stamp" ? Math.min(i.size ?? 160, 700 / (n * 0.75)) : i.kind === "pill" ? Math.min(i.size ?? 66, 840 / (n * 0.68)) : Math.min(i.size ?? 130, 960 / (n * 0.7));
+    const halfPx = i.kind === "stamp" ? (fit + 80) / 2 + 24 : i.kind === "pill" ? (fit * 1.05 + (i.sub ? SUB * 1.1 : 0) + 60) / 2 : fit / 2;
+    return { ...i, y: Math.max(i.y, 19.6 + (halfPx / 1920) * 100) }; });
+/** caption words that something on screen already says are left out of the captions (none here: every label adds to the
+ *  line under it rather than repeating it) */
+export const CAPTION_MUTE: [number, number][] = [];

@@ -43,27 +43,6 @@
   },
   {
     "channel": "ai",
-    "videoId": "BSExd5avhas",
-    "release": "Bowls-20261210-1808",
-    "publishAt": "2026-12-13T16:00:00Z",
-    "comment": "Toledo or Georgia Southern?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "kUnt1lk6YdU",
-    "release": "BowlsGrok-20261210-1521",
-    "publishAt": "2026-12-13T22:00:00Z",
-    "comment": "Would you take Grok's 28-24 on every game?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "OzdMU3Xc4GQ",
-    "release": "BowlsClaude-20261210-1522",
-    "publishAt": "2026-12-14T01:00:00Z",
-    "comment": "Which of Claude's five would you take?"
-  },
-  {
-    "channel": "ai",
     "videoId": "YZQZKPZetHA",
     "release": "CtyGrok-20261210-1529",
     "publishAt": "2026-12-28T22:00:00Z",
@@ -127,24 +106,10 @@
   },
   {
     "channel": "shorts",
-    "videoId": "gbZEHRKVuc0",
-    "release": "Clark-20261211-1332-patch",
-    "publishAt": "2026-12-12T16:00:00Z",
-    "comment": "Would you have stayed with the wagon, or gone looking for water?"
-  },
-  {
-    "channel": "shorts",
     "videoId": "kKf5ORQreaM",
     "release": "LakeMead-20261211-1228",
     "publishAt": "2026-12-14T16:00:00Z",
     "comment": "Should they raise the bomber, or leave it where it fell?"
-  },
-  {
-    "channel": "shorts",
-    "videoId": "oZ-Gh4kB08s",
-    "release": "Yerkes-20261211-1551",
-    "publishAt": "2026-12-13T16:00:00Z",
-    "comment": "Yerkes died before a single one of his tube lines opened. Would you have trusted him with your money?"
   },
   {
     "channel": "ai",
@@ -187,5 +152,12 @@
     "release": "DreamWall-20261212-2321",
     "publishAt": "2026-12-23T01:00:00Z",
     "comment": "Was running the right call?"
+  },
+  {
+    "channel": "shorts",
+    "videoId": "bLez63f2ciE",
+    "release": "Fdny-20261212-2240-patch",
+    "publishAt": "2026-12-16T16:00:00Z",
+    "comment": "Did you think the fire department came first?"
   }
 ]
