@@ -160,9 +160,10 @@ const writing = (who: string, p: V3, c: Shot, y: number, out = 0.26): { props: P
 const dig = (p: V3, c: Shot, side = 1, lift = 0): { props: Prop[]; hands: V3[] } => { const a = axes(p, c);
   const B = add(p, a.rx * 0.62 * side + a.tx * 0.55, -0.04 + lift, a.rz * 0.62 * side + a.tz * 0.55), T = add(p, -a.rx * 0.12 * side + a.tx * 0.2, 1.0 + lift * 0.1, -a.rz * 0.12 * side + a.tz * 0.2);
   const at = (u: number): V3 => L3(B, T, u); return { props: [{ k: "shovel", p: B, to: T, face: true }, ...(lift < 0.2 ? [{ k: "heap" as PropKind, p: add(B, a.tx * 0.04, -0.12, a.tz * 0.04), s: 0.9 }] : [])], hands: [at(0.55), at(0.9)] }; };
-/** a pot held in both hands at the waist, its rim up */
-const holdPot = (who: string, p: V3, c: Shot, y = 0.9): { props: Prop[]; hands: V3[] } => { const a = axes(p, c), m = add(p, a.tx * 0.26, y, a.tz * 0.26);
-  const hands = [add(m, a.rx * 0.19, 0, a.rz * 0.19), add(m, -a.rx * 0.19, 0, -a.rz * 0.19)];
+/** a pot held in both hands at the waist, its rim up (hx: the hands' half spread; round-4 group 14, review 3 fault 17: at 0.19 m
+ *  the hands sat inside the pot's 0.22 m belly, so the pot hid them and it read as floating on his chest with no hands on it) */
+const holdPot = (who: string, p: V3, c: Shot, y = 0.9, hx = 0.19): { props: Prop[]; hands: V3[] } => { const a = axes(p, c), m = add(p, a.tx * 0.26, y, a.tz * 0.26);
+  const hands = [add(m, a.rx * hx, 0, a.rz * hx), add(m, -a.rx * hx, 0, -a.rz * hx)];
   return { props: [{ k: "pot", p: add(m, 0, -0.15, 0), s: 1.1 }, ...grips(who, c, hands)], hands }; };
 /** a stone carried in both hands at the chest */
 const carryStone = (who: string, p: V3, c: Shot, y = 0.95): { props: Prop[]; hands: V3[] } => { const a = axes(p, c), m = add(p, a.tx * 0.28, y, a.tz * 0.28);
@@ -185,9 +186,12 @@ const digS = (p: V3, u: number, c: Shot, faceRight: boolean, load = false) => { 
   return { props, side: { phase: 0, mirror: faceRight ? a.rx < 0 : !(a.rx < 0), stand: true, carry: L3(grip, tip, 0.33), carry2: add(grip, 0, -0.01, 0) } }; };
 /** the dig's cycle over a shot: from the blade going in, to the load lifted, and back down (no jump) */
 const cyc = (s: ShotDef, f: number, per = 40, ph = 0) => 0.3 + 0.7 * (0.5 - 0.5 * Math.cos(((f - s.a) / per) * Math.PI * 2 + ph));
-/** a hand resting on the top of a low wall stub beside a person (screen side sd), the stub turned square to the lens */
-const stub = (p: V3, c: Shot, sd: number, s = 1.2): { prop: Prop; hand: V3 } => { const a = axes(p, c), w = add(p, a.rx * 0.95 * sd + a.tx * 0.25, 0, a.rz * 0.95 * sd + a.tz * 0.25);
-  return { prop: { k: "newwall", p: w, r: [0, faceYaw(w, c), 0], s }, hand: add(p, a.rx * 0.5 * sd + a.tx * 0.3, 0.62 * s + 0.02, a.rz * 0.5 * sd + a.tz * 0.3) }; };
+/** a hand resting on the top of a low wall stub beside a person (screen side sd), the stub turned square to the lens.
+ *  (round-4 group 14, review 3 fault 16: the hand 0.5 m out to the side at 0.76 m drew the arm ~1.6x the hanging one, down to a
+ *  stone like a walking stick) the hand sits where a hanging hand would be, 0.3 m out at hip height (0.83 m), and the stub
+ *  stands beside him (its near end 0.12 m out, the same depth as the hand) with its top just under the hand */
+const stub = (p: V3, c: Shot, sd: number, s = 1.3): { prop: Prop; hand: V3 } => { const a = axes(p, c), lx = (0.12 + 1.1 * s) * sd, w = add(p, a.rx * lx + a.tx * 0.12, 0, a.rz * lx + a.tz * 0.12);
+  return { prop: { k: "newwall", p: w, r: [0, faceYaw(w, c), 0], s }, hand: add(p, a.rx * 0.3 * sd + a.tx * 0.12, 0.62 * s + 0.02, a.rz * 0.3 * sd + a.tz * 0.12) }; };
 /** a crane: the first part of the shot holds near a, then the camera rises and pulls back to b */
 const crane = (s: ShotDef, f: number, a: Shot, b: Shot, hold = 0.35) => move(a, b, f, s.a + hold * (s.b - s.a), s.b);
 // the Perkins brothers, 1924: on the terrace among the low broken walls
@@ -196,8 +200,6 @@ const JOHN: V3 = room(1, 2, -0.4, -0.6), FAY: V3 = room(1, 2, 0.45, 0.65);
 const JOHN3: V3 = gL(LC.x - 44, LC.z - 2.2), FAY3: V3 = gL(LC.x - 43.5, LC.z - 1.25);
 // the governor and Harrington on the open terrace east of the big house
 const HARR2: V3 = room(12.6, 4, 0, 0.42), GOV2: V3 = room(12.6, 4, 0.15, -0.42);
-// the museum's yard
-const MDOOR: V3 = gL(MUS_DOOR[0] - 3.6, MUS_DOOR[1] - 0.8);
 /** the wall-building spot about AD 1100 (outside the big house's east rooms, where a new room is going up) */
 const NEW: V3 = gL(BIG.cx + 20, BIG.cz + 3);
 
@@ -475,13 +477,28 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // the ruins he found; low from the west
   fayYoung: (s, f) => { const fp = room(2, 1, -0.4, 0), o = TU("fy", [236, 6, 4.4, 46, 1.45]), c = mv(s, f, orb(fp, o[0], o[1], o[2], o[3], o[4]), orb(fp, o[0] - 8, o[1], o[2] - 0.3, o[3], o[4])), st = stub(fp, c, 1);
     return { light: "day", dof: 0.3, focus: head(fp), cam: c, props: [st.prop, ...grips("fay", c, [st.hand])], people: [P("fay", fp, "beam", 0, { hw: [st.hand] })], subjects: [["fay", head(fp), 0.25]] }; },
-  // ...ended up as the museum's curator.: Fay older, in his suit, at the museum's door with a painted pot
-  fay: (s, f) => { const p = MDOOR, o = TU("fo", [232, 10, 4.4, 46, 1.3]), c = mv(s, f, orb(p, o[0], o[1], o[2], o[3], o[4]), orb(p, o[0] - 8, o[1], o[2] - 0.3, o[3], o[4])), pt = holdPot("fayOld", p, c, 1.05);
-    return { light: "day", museum: "done", dof: 0.2, focus: head(p), cam: c, props: pt.props, people: [P("fayOld", p, "beam", 0, { hw: pt.hands })], subjects: [["the curator", head(p), 0.25]] }; },
+  // ...ended up as the museum's curator.: Fay older, in his suit, in the museum's yard with a painted pot, the museum's front door
+  // whole behind him on the left. (round-4 group 14, review 3 fault 17: no hands on the pot, it floated on his chest under the
+  // caption; the door was cut by the left edge) he stands 6 m out in the yard, a metre south of the door's line, the camera further
+  // back from the south-west (az 239, so the yard sign stays off the left edge) with a slow push-in (no orbit, so the door does not
+  // slide out of the frame), the door with its frame whole at ~5-42 % across,
+  // Fay right of it (brim inside ~46-80 %), the pot held at the waist with both hands on its belly's sides (pot bottom ~56 %,
+  // above the caption band), and the yard below his feet planted like the sign's (agaves, a fieldstone curb), not bare sand
+  fay: (s, f) => { const q = TU("foP", [-6, -1]), p = gL(MUS.x - 5 + q[0], MUS.z + q[1]), o = TU("fo", [239, 8, 7.2, 44, 1.15, -0.4, 0.4]), sh = (c: Shot): Shot => { const a = axes(p, c); return { ...c, look: add(c.look, a.rx * o[5], 0, a.rz * o[5]) }; };
+    const c0 = sh(orb(p, o[0], o[1], o[2], o[3], o[4])), c = mv(s, f, c0, sh(orb(p, o[0] + 1, o[1], o[2] - o[6], o[3], o[4]))), pt = holdPot("fayOld", p, c, 1.0, 0.25);
+    const trip = (v: number[]) => v.reduce((L: [number, number, number][], _, i, A) => (i % 3 === 0 ? [...L, [A[i], A[i + 1], A[i + 2]] as [number, number, number]] : L), []);
+    const fr = foreAt(c0, p[1], trip(TU("foF", [-0.95, -0.96, 0.42, -0.45, -0.92, 0.36, 0.05, -0.97, 0.4, 0.5, -0.93, 0.36, -0.35, -0.57, 0.4, 0.62, -0.55, 0.32])));
+    const bz = foreAt(c0, p[1], trip(TU("foB", [-0.8, -0.82, 0.85, 0.85, -0.8, 0.9, 0.3, -0.62, 0.42])));
+    const bushes: Prop[] = bz.map(([x, z, rad], i) => ({ k: "agave", p: gL(x, z), r: [0, 0.7 + i * 1.9, 0], s: rad / 0.45 }));
+    return { light: "day", museum: "done", dof: 0.2, focus: head(p), cam: c, fore: fr, props: [...bushes, ...pt.props], people: [P("fayOld", p, "beam", 0, { hw: pt.hands })], subjects: [["the curator", head(p), 0.25]] }; },
   // Would you have kept digging with the water coming in?: a CCC man digging in profile at the edge of the muddy water spreading
   // into the west room round him
   q: (s, f) => { const p = room(0, 5, 0.9, 0), o = TU("qq", [300, 12, 4.6, 48, 1.3]), c = mv(s, f, orb(p, o[0], o[1], o[2], o[3], o[4]), orb(p, o[0] - 8, o[1], o[2] - 0.3, o[3], o[4])), d = digS(p, cyc(s, f, 30), c, false);
-    return { light: "day", level: lakeY(p[0], p[2]) - 0.01 + 0.03 * u01(s, f), water: "flood", rip: 2.4, mir: 0.22, dof: 0.3, focus: head(p), cam: c, props: d.props, people: [P("ccc1", p, "firm", 0, { side: d.side })], subjects: [["the digger", head(p), 0.25]] }; },
+    // (round-4 group 14, review 3 R1-57: the water was one flat pale grey-green sheet, read as concrete or snow) the water a few
+    // cm deep over the flat floor sat wholly inside the wet line's 4.5 cm, so all of it was drawn as the pale wet-line band: no
+    // wet line here (crest[3] 0), so it is the muddy water's own olive-brown with its mottling, and strong ripple crests turned
+    // across this view (camera from az ~296: long axis (cos t, -sin t) along the screen's right) and made finer for the near water
+    return { light: "day", level: lakeY(p[0], p[2]) - 0.01 + 0.03 * u01(s, f), water: "flood", rip: 2.4, mir: 0.22, crest: TU("qC", [1.5, 2.05, 4.5, 0]) as [number, number, number, number], glare: 1.6, dof: 0.3, focus: head(p), cam: c, props: d.props, people: [P("ccc1", p, "firm", 0, { side: d.side })], subjects: [["the digger", head(p), 0.25]] }; },
   // the end card's own picture: the museum's yard, Fay the curator standing right of centre with a friendly face, the open yard
   // left of him (floor under the mascot's walk), sky above for the card
   end: (s, f) => { const p = gL(MUS_DOOR[0] - 7.5, MUS_DOOR[1] + 2.0), c0 = orb(p, 248, 20, 5.2, 50, 2.1), a = axes(p, c0), hold: Shot = { ...c0, look: add(c0.look, -a.rx * 0.55, 0, -a.rz * 0.55) }, c = move({ ...hold, pos: add(hold.pos, 0, 0.2, 0.5) }, hold, f, s.a, s.a + 24);
