@@ -219,19 +219,25 @@ const wrenchUp = (J: V3, cam: Cam, side: 1 | -1, up: number) => { const r = camR
   const d: V3 = nrm([r[0] * side, up, r[2] * side]), p = add(J, ...sc(d, 0.8)), h1 = add(J, ...sc(d, 0.78)), h2 = add(J, ...sc(d, 0.6)), mid = add(J, ...sc(d, 0.69));
   const G = gp(mid[0] - tw[0] * 0.34 - r[0] * side * 0.42, mid[2] - tw[2] * 0.34 - r[2] * side * 0.42);
   return { tool: { kind: "wrench" as const, p, dir: sc(d, -1) as V3 }, hw: [h1, h2], G }; };
+/** a long wrench on a bolt at J (on a post at chest height), its handle running level across in front of the standing worker
+ *  toward the camera's `side`; his two hands on it either side of his torso, just outside its outline (so both arms run down
+ *  his sides to the handle and the hands read against the background), the worker (feet point) a little behind the handle */
+const wrenchAcross = (J: V3, cam: Cam, side: 1 | -1, span = 0.29) => { const r = camRight(cam), tw = nrm([cam.pos[0] - J[0], 0, cam.pos[2] - J[2]]);
+  const d: V3 = nrm([r[0] * side, 0.06, r[2] * side]), c = 0.56, p = add(J, ...sc(d, 0.8)), mid = add(J, ...sc(d, c)), h1 = add(J, ...sc(d, c + span)), h2 = add(J, ...sc(d, c - span));
+  const G = gp(mid[0] - tw[0] * 0.22, mid[2] - tw[2] * 0.22);
+  return { tool: { kind: "wrench" as const, p, dir: sc(d, -1) as V3 }, hw: [h1, h2], G }; };
 /** the coin lying on the plaza's lakeside wall (the lake and the mountain beyond) */
 const COIN_WALL: V3 = [-1.0, PLAZA.y + 0.55 + 0.0009, PLAZA.z + PLAZA.hz - 0.25];
 /** the coin lying on the chamber's desk */
 const COIN_DESK: V3 = Rm(0.25, DESK.y + 0.05 + 0.0009, DESK.z - 0.12);
 /** the marker the visitor walks to and stands on (the row's east end) */
 const SPOT_I = 6;
-/** the bosun's chair: Niels sits on its plank in front of the nose; the plank's ends along the camera's right (so the ropes run
- *  up beside him, never across his head) to a ring 1 m above his hard hat */
-const SEAT: V3 = FL(-5.5, -3.35, -1.2);
-const chairAt = (r: V3) => { const p = add(SEAT, 0, -0.3, 0), a = add(SEAT, r[0] * 0.3, -0.02, r[2] * 0.3), b = add(SEAT, -r[0] * 0.3, -0.02, -r[2] * 0.3), ring = add(p, 0, 3.1, 0);
-  const at = (e: V3, h: number) => L3(e, ring, (h - 0.28) / 2.82);
-  return { p, chair: { a, b, ring }, hw: [at(a, 0.92), at(b, 0.92)] as V3[], cable: [FL(6.2, 0.3, ring[2] - FACE.z), FL(3.6, 0.42, ring[2] - FACE.z), FL(-1.0, 0.42, ring[2] - FACE.z), FL(-1.9, 0.3, ring[2] - FACE.z), ring] as V3[] }; };
-const HUNG_R: V3 = nrm([0.97, 0, -0.25]);
+/** Niels hanging in his rope harness out in front of the nose (his feet point; he sits in it, the knot on his chest 0.47 m up),
+ *  and the steel cable: from the hoist on the cliff top, over the forehead, down the brow and the nose, leaving the rock at the
+ *  brow's tip (HUNG_LIP; he sits out in front of the eye notch, the nose 1 m under his boots), a little nearer the camera than he is, so it comes in to his chest knot from the rock side */
+const NP: V3 = FL(-6.2, -4.6, -0.9), HUNG_Z = -1.3;
+const HUNG_LIP: V3 = FL(-5.25, -3.15, HUNG_Z);
+const HUNG_CABLE: V3[] = [FL(6.2, 0.3, HUNG_Z), FL(3.6, 0.45, HUNG_Z), FL(-1.2, 0.35, HUNG_Z), FL(-2.95, -0.2, HUNG_Z), FL(-4.3, -1.25, HUNG_Z), FL(-5.15, -2.45, HUNG_Z), HUNG_LIP];
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // This stone face was bolted to a mountain for nearly ninety years, and later glued.: the face in profile against the sky,
@@ -340,31 +346,42 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "summer", dof: 0.03, focus: t, face: "1916", cam, tools: [w.tool], grips: w.hw, gripR: 0.03,
       fg: [fgAt(cam, "shrub", 3.5, -0.45, 0.4, 0.5)],
       people: [P("geddes", w.G, "firm", 0, { mode: "kneel", heading: yawTo(w.G, cam.pos), hw: w.hw })], subjects: [["Geddes", head(w.G, 1.05), 0.25], ["the turnbuckle", t, 0.2]] }; },
-  // In 1945 it became the state emblem.: in the chamber, a lawmaker holds the state's new emblem (the profile in its oval) up
-  // beside his face with both hands, both well above the captions; the camera slides across him
+  // In 1945 it became the state emblem.: in the chamber, a lawmaker holds the state's new emblem (the profile in its oval) in
+  // front of his chest with both hands on its side edges, its top under his chin, the card well above the captions; the camera
+  // slides across him (contact review 3: the card was held up beside his face with both hand dots right of his middle, so one
+  // arm looped out of his chest and the other dot floated: now the card is centred on him and each arm runs to its own edge)
   emblem: (s, f) => { const L1 = Rm(0.3, 0, 1.0);
-    const cam = slide(s, f, Rm(0.3, 1.5, -2.9), Rm(0.3, 1.34, 1.0), 0.45, 40);
-    const r = camRight(cam), tx = cam.pos[0] - L1[0], tz = cam.pos[2] - L1[2], l = Math.hypot(tx, tz) || 1, cp = add(L1, (tx / l) * 0.3 + r[0] * 0.3, 1.47, (tz / l) * 0.3 + r[2] * 0.3), e = 0.1;
-    const hw: V3[] = [add(cp, -r[0] * e, -0.13, -r[2] * e), add(cp, r[0] * e, -0.13, r[2] * e)];
+    const cam = slide(s, f, Rm(0.3, 1.36, -3.3), Rm(0.3, 1.1, 1.0), 0.45, 40);
+    const r = camRight(cam), tx = cam.pos[0] - L1[0], tz = cam.pos[2] - L1[2], l = Math.hypot(tx, tz) || 1, cp = add(L1, (tx / l) * 0.16, 0.99, (tz / l) * 0.16), e = 0.148;
+    const hw: V3[] = [add(cp, r[0] * e, -0.04, r[2] * e), add(cp, -r[0] * e, -0.04, -r[2] * e)];
     return { light: "room", flags: false, dof: 0.06, focus: cp, cam, cards: [{ kind: "emblem", p: cp, spin: 0, s: 1.2 }], grips: hw, gripR: 0.022,
-      people: [P("law1", add(L1, -r[0] * 0.12, 0, -r[2] * 0.12), "smile", 0.3, { heading: PI, hw })], subjects: [["the emblem", cp, 0.1], ["the lawmaker", head(L1), 0.25]] }; },
-  // Then came Niels Nielsen, a state bridge man.: on a steel truss bridge by the lake, Niels with both hands on a long wrench,
-  // tightening a bolt on one of its posts, his toolbox on the deck in front, the trusses running away behind him
-  niels: (s, f) => { const J: V3 = [BRIDGE.x, BRIDGE.y + 0.78, BRIDGE.z - BRIDGE.w / 2 + 0.16];
-    const cam = move({ pos: [BRIDGE.x + 4.6, BRIDGE.y + 1.35, BRIDGE.z + 0.55], look: [BRIDGE.x - 0.4, BRIDGE.y + 0.95, BRIDGE.z - 1.0], fov: 48 }, { pos: [BRIDGE.x + 4.3, BRIDGE.y + 1.33, BRIDGE.z + 0.45], look: [BRIDGE.x - 0.4, BRIDGE.y + 0.95, BRIDGE.z - 1.0], fov: 48 }, f, s.a, s.b);
-    const w = wrenchOn(J, cam, -1, false), N: V3 = [w.G[0], BRIDGE.y, w.G[2]];
-    const tb = add(cam.pos, ...sc(nrm([cam.look[0] - cam.pos[0], 0, cam.look[2] - cam.pos[2]]), 3.6)), r = camRight(cam);
+      people: [P("law1", L1, "smile", 0.3, { heading: PI, hw })], subjects: [["the emblem", cp, 0.1], ["the lawmaker", head(L1), 0.25]] }; },
+  // Then came Niels Nielsen, a state bridge man.: on a steel truss bridge by the lake, Niels standing on the deck beside one of
+  // its posts, a long wrench's jaw on a bolt on the post and its handle level across in front of him, a hand on it either side
+  // of his body; his red
+  // toolbox whole on the deck at the bottom left; the trusses running away behind him (contact review 3: the wrench floated
+  // across his chest with the hand dots lost inside his torso and one sleeve hanging, and the toolbox was cut by the right edge)
+  niels: (s, f) => { const J: V3 = [BRIDGE.x, BRIDGE.y + 1.0, BRIDGE.z - BRIDGE.w / 2 + 0.13];
+    const cam = move({ pos: [BRIDGE.x + 4.4, BRIDGE.y + 1.45, BRIDGE.z + 0.35], look: [BRIDGE.x - 0.3, BRIDGE.y + 1.0, BRIDGE.z - 1.25], fov: 46 }, { pos: [BRIDGE.x + 4.1, BRIDGE.y + 1.43, BRIDGE.z + 0.25], look: [BRIDGE.x - 0.3, BRIDGE.y + 1.0, BRIDGE.z - 1.25], fov: 46 }, f, s.a, s.b);
+    const w = wrenchAcross(J, cam, -1), N: V3 = [w.G[0], BRIDGE.y, w.G[2]];
+    const tb = add(cam.pos, ...sc(nrm([cam.look[0] - cam.pos[0], 0, cam.look[2] - cam.pos[2]]), 3.3)), r = camRight(cam);
     return { light: "summer", dof: 0.04, focus: head(N), cam, tools: [w.tool], grips: w.hw, gripR: 0.024,
-      fg: [{ kind: "toolbox", p: [tb[0] + r[0] * 0.75, BRIDGE.y, tb[2] + r[2] * 0.75], yaw: yawTo(tb, cam.pos) + 0.4 }],
-      people: [P("niels", N, "smile", 0, { heading: yawTo(N, cam.pos), hw: w.hw, onBoard: true })], subjects: [["Niels", head(N), 0.25], ["the bolt", J, 0.1]] }; },
-  // Every summer for decades he hung over the face on a steel cable,: the face in profile, Niels in the bosun's chair in front of
-  // its nose (a plank seat, its two ropes up beside him to the ring the cable is shackled to, his hands on the ropes); on "over
-  // the face" a whip in closer
-  hung: (s, f) => { const C = chairAt(HUNG_R), N = P("niels", C.p, "smile", 0.3, { mode: "sling", air: true, harness: true, hw: C.hw });
-    if (f < HG2) { const cam = move({ pos: FL(-8.4, -3.2, -15.5), look: FL(-4.4, -3.9, 0), fov: 40 }, { pos: FL(-8.1, -3.1, -14.5), look: FL(-4.4, -3.9, 0), fov: 40 }, f, s.a, HG2);
-      return { light: "summer", dof: 0.0, focus: C.p, cam, cable: C.cable, chair: C.chair, hoist: HOIST, people: [N], grips: C.hw, gripR: 0.024, subjects: [["Niels", add(C.p, 0, 0.9, 0), 0.4], ["the face", FACE_PT, 5]] }; }
-    const cam = move({ pos: FL(-8.2, -2.4, -6.8), look: add(C.p, 0.4, 0.55, 0), fov: 46 }, { pos: FL(-8.0, -2.35, -6.4), look: add(C.p, 0.4, 0.55, 0), fov: 46 }, f, HG2, s.b);
-    return { light: "summer", dof: 0.03, focus: C.p, cam, cable: C.cable, chair: C.chair, hoist: HOIST, people: [N], grips: C.hw, gripR: 0.024, subjects: [["Niels", add(C.p, 0, 0.9, 0), 0.4]] }; },
+      fg: [{ kind: "toolbox", p: [tb[0] - r[0] * 0.3, BRIDGE.y, tb[2] - r[2] * 0.3], yaw: yawTo(tb, cam.pos) - 0.3 }],
+      people: [P("niels", N, "set", 0, { heading: yawTo(N, cam.pos), hw: w.hw, onBoard: true })], subjects: [["Niels", head(N), 0.25], ["the bolt", J, 0.1]] }; },
+  // Every summer for decades he hung over the face on a steel cable,: the face in profile, Niels sitting in his rope harness out
+  // in front of the nose, his boots dangling; the steel cable comes from the hoist on the cliff top, over the forehead and down
+  // the brow and leaves the rock at the brow's tip to the knot on his chest, both his hands on it above the knot; on
+  // "over the face" a whip in closer (contact review 3: the plank seat and its two ropes read as a playground swing, the ropes
+  // ran down past his hat brim and the harness knot drawn above his head read as the cable hooked to his hat: no plank, no
+  // ropes over him, the knot on his chest, the cable coming in from the rock side well clear of his head)
+  hung: (s, f) => {
+    const hang = (cam: Cam) => { const tw = nrm([cam.pos[0] - NP[0], 0, cam.pos[2] - NP[2]]), K = add(NP, tw[0] * 0.07, 0.47, tw[2] * 0.07), Lp = HUNG_LIP;
+      const hw: V3[] = [L3(K, Lp, 0.62), L3(K, Lp, 0.3)];
+      return { cable: [...HUNG_CABLE, K] as V3[], hw, people: [P("niels", NP, "set", 0.3, { mode: "sit", seated: true, air: true, harness: true, hw })] }; };
+    if (f < HG2) { const cam = move({ pos: FL(-8.4, -4.9, -15.5), look: FL(-4.4, -4.8, 0), fov: 40 }, { pos: FL(-8.1, -4.85, -14.5), look: FL(-4.4, -4.8, 0), fov: 40 }, f, s.a, HG2), h = hang(cam);
+      return { light: "summer", dof: 0.0, focus: NP, cam, cable: h.cable, hoist: HOIST, people: h.people, grips: h.hw, gripR: 0.024, subjects: [["Niels", add(NP, 0, 0.8, 0), 0.4], ["the face", FACE_PT, 5]] }; }
+    const cam = move({ pos: FL(-3.4, -3.55, -6.2), look: add(NP, 0, 0.3, 0), fov: 46 }, { pos: FL(-3.7, -3.5, -5.85), look: add(NP, 0, 0.3, 0), fov: 46 }, f, HG2, s.b), h = hang(cam);
+    return { light: "summer", dof: 0.03, focus: NP, cam, cable: h.cable, hoist: HOIST, people: h.people, grips: h.hw, gripR: 0.024, subjects: [["Niels", add(NP, 0, 0.8, 0), 0.4]] }; },
   // sealed the cracks with epoxy: on the forehead's top, on one knee, pressing grey epoxy into the long crack with a trowel, the
   // trowel's tip high in the frame, clear of the captions; on "and sprayed off the moss" a whip round to him at the brow's edge,
   // a mist from the sprayer's wand onto a patch of moss
