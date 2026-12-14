@@ -288,7 +288,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Firemen ran to the control car. Its door was standing open.: A, from the far lawn square to the car's door side: two Daly
   // City firemen running in from the left straight at the open door; B (on "Its door"), at the car's open door: the two
   // firemen at it, the nearer one leaning in to look, the other looking at it
-  fire: (s0, f) => { const [i, s] = beat(s0, f, [gs(Wc(8, "its"))]), q = REST(), d = carIn(q, (DOOR_X0 + DOOR_X1) / 2, 0, CAR_W / 2), eng = gS(-28, 6.5);
+  fire: (s0, f) => { const [i, s] = beat(s0, f, [gs(Wc(8, "its"))]), q = REST(), d = carIn(q, (DOOR_X0 + DOOR_X1) / 2, 0, CAR_W / 2);
     if (i === 0) { // (Contact review 3: they walked to the right past the open door toward a propeller whose hub sat by a helmet,
       // over a bare asphalt bottom; the line says "ran") from the far kerb's lawn, square to the car's door side: the two firemen
       // RUN in from the left, leaning in, long strides, straight at the open door; the engine and its propeller stay out past the
@@ -300,10 +300,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
         people: [P("fire1", gS(p1[0] - SET.street[0], p1[2]), "shock", 0, runner(ph)), P("fire2", gS(p2[0] - SET.street[0], p2[2]), "shock", 0, runner(ph + 0.5))],
         fore: [{ k: "grass", p: fgPt(cp.pos, cp.look, H[13], H[14], gS, SET.street[0]), s: 0.6 }, { k: "grass", p: fgPt(cp.pos, cp.look, H[17], H[18], gS, SET.street[0]), s: 0.5 }, { k: "bush", p: fgPt(cp.pos, cp.look, H[15], H[16], gS, SET.street[0]), s: 0.6 }],
         cam: mv(s, f, cp, slide(cp, H[11], 0, 0)), subjects: [["the fireman", head(p1, 1.45), 0.25], ["the second fireman", head(p2, 1.45), 0.25], ["the door", add(d, 0, 1, 0), 0.3]] }; }
-    const H = TU("FD", [-0.5, 0.55, 9.0, -0.3, 1.05, 0.3, 34, -0.55, 0.75, 0.3, 1.45]), e1 = gS(d[0] - SET.street[0] + H[7], d[2] + H[8]), e2 = gS(d[0] - SET.street[0] + H[9], d[2] + H[10]);
-    return { light: "street", set: "street", dof: 0.15, focus: add(d, 0, 1.0, 0), shadowR: 40, blimp: { ...q, door: 0.55, inside: true }, blimpCrop: true, engine: eng, engineYaw: 0.4,
-      people: [P("fire1", e1, "set", 0, { lean: 0.15, side: { phase: 0, mirror: false, stand: true, point: add(d, 0.1, 1.25, -0.3) } }), P("fire2", e2, "shock", 0, { side: { phase: 0, mirror: false, stand: true } })],
-      cam: mv(s, f, CT(d, H), slide(CT(d, H), -0.3, 0, -0.15)), subjects: [["the door", add(d, 0, 1.0, 0), 0.3], ["the fireman", head(e1, 1.45), 0.25]] }; },
+    // (Contact review 3: the right fireman stood in front of the door facing away from it, his head in the Like/Share column, the
+    // left one faced him, nobody looked into the door; the engine nacelle was a grey cylinder cut by the right edge) the nearer
+    // fireman stands at the doorway's jamb leaning in, his head in the opening, pointing inside; the second stands left of him,
+    // facing the door, shocked; both heads left of the door's hinge side; the fire engine is left out of this beat; verge grass near the lens
+    const H = TU("FD", [-0.6, 0.15, 11, -0.55, 1.0, 0.3, 28, -0.55, 0.35, -1.45, 0.95, 4.3, -0.42, 4.6, 0.45]), cB = CT(d, H), e1 = gS(d[0] - SET.street[0] + H[7], d[2] + H[8]), e2 = gS(d[0] - SET.street[0] + H[9], d[2] + H[10]);
+    return { light: "street", set: "street", dof: 0.15, focus: add(d, 0, 1.0, 0), shadowR: 40, blimp: { ...q, door: 0.55, inside: true }, blimpCrop: true,
+      fore: [{ k: "grass", p: fgPt(cB.pos, cB.look, H[11], H[12], gS, SET.street[0]), s: 0.32 }, { k: "grass", p: fgPt(cB.pos, cB.look, H[13], H[14], gS, SET.street[0]), s: 0.28 }],
+      people: [P("fire1", e1, "set", 0, { lean: 0.25, side: { phase: 0, mirror: false, stand: true, point: add(d, 0.15, 1.3, -0.4) } }), P("fire2", e2, "shock", 0, { side: { phase: 0, mirror: false, stand: true } })],
+      cam: mv(s, f, cB, slide(cB, -0.3, 0, -0.15)), subjects: [["the door", add(d, 0, 1.0, 0), 0.3], ["the second fireman", head(e2, 1.45), 0.25]] }; },
   // The parachutes were still aboard.: inside, looking aft along the left wall: the three parachute packs stowed on their rack,
   // harness straps hanging; the PARACHUTES pill
   chutes: (s, f) => { const q = REST(), c = carIn(q, -2.1, 1.2, -0.7), H = TU("PC", [-0.75, 1.32, 0.3, -2.1, 1.08, -0.72, 50]);
