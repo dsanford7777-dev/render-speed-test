@@ -436,8 +436,9 @@ const ruin = () => { const b = new Batch(), g = new THREE.Group(); stoneWall(b, 
 /** a sun-dried adobe brick's mud: the same mud as the half-built walls' blocks, mottled lighter and darker, a few pits and straw
  *  flecks, and no painted rim (round-4 group 11, review 3 N20: the stacked and carried blocks, sharp boxes with a dark painted
  *  rim and lighter tops, read as hay bales or wooden crates) */
-const adobeMudM = () => lam("lcAdobeMudR", () => ({ map: (() => { const cv = document.createElement("canvas"); cv.width = cv.height = 64; const g = cv.getContext("2d")!;
-  g.fillStyle = "#b88758"; g.fillRect(0, 0, 64, 64);
+const adobeMudM = () => lam("lcAdobeMudR3", () => ({ map: (() => { const cv = document.createElement("canvas"); cv.width = cv.height = 64; const g = cv.getContext("2d")!;
+  // (Lost City review 4, R1-46) the same duller grey-brown mud as the walls' blocks (was a bright #b88758 that read yellow)
+  g.fillStyle = "#7e634b"; g.fillRect(0, 0, 64, 64);
   for (let i = 0; i < 60; i++) { const x = (i * 41) % 64, y = (i * 29 + 7) % 64, r = 1.5 + ((i * 7) % 4); g.fillStyle = i % 3 ? "rgba(122,86,54,0.25)" : "rgba(214,172,124,0.28)"; g.beginPath(); g.arc(x, y, r, 0, 6.3); g.fill(); }
   g.fillStyle = "rgba(214,180,118,0.35)"; for (let i = 0; i < 4; i++) { g.save(); g.translate((i * 37) % 52 + 6, (i * 23) % 52 + 6); g.rotate(i * 1.3); g.fillRect(-3, -0.6, 6, 1.2); g.restore(); }
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; })() }));
@@ -561,6 +562,11 @@ const museum = (G: THREE.Group, done: boolean) => { const b = new Batch(), wm = 
       const nb = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.84), new THREE.MeshLambertMaterial({ map: museumSignTex(), emissive: "#ffffff", emissiveIntensity: 0.55, emissiveMap: museumSignTex() }));
       nb.rotation.y = Math.PI; nb.position.set(xd, gd + 3.6, zf - 0.07); G.add(nb);
       b.add(new THREE.BoxGeometry(2.56, 0.96, 0.08), M("lcSignBd", "#4a3020"), new THREE.Matrix4().makeTranslation(xd, gd + 3.6, zf - 0.02)); }
+    // (Lost City review 4, R1-46: from down the hill's north-west slope the finished museum's north end was one blank, flat
+    // yellow face, a box) the north end gets two glass windows with sills and heads like the other walls'
+    { const zn = z1 + 0.3; for (const x of [MUS.x - 2.6, MUS.x + 2.6]) { b.add(new THREE.PlaneGeometry(1.1, 1.2), lam("lcWinG", () => ({ map: windowTex() })), new THREE.Matrix4().makeTranslation(x, gy(x, z1) + 2.1, zn + 0.01));
+      b.add(new THREE.BoxGeometry(1.35, 0.1, 0.22), trimM, new THREE.Matrix4().makeTranslation(x, gy(x, z1) + 1.47, zn + 0.06));
+      b.add(new THREE.BoxGeometry(1.4, 0.12, 0.16), trimM, new THREE.Matrix4().makeTranslation(x, gy(x, z1) + 2.75, zn + 0.03)); } }
     // the porch: two log posts and a beam in front of the door
     for (const dz of [-1.6, 1.6]) b.add(new THREE.CylinderGeometry(0.13, 0.15, 3.3, 7), log, new THREE.Matrix4().makeTranslation(x0 - 2.2, gy(x0 - 2.2, MUS.z + dz) + 1.65, MUS.z + dz));
     b.add(new THREE.BoxGeometry(2.6, 0.2, 4.0), M("lcMusRoof", "#9a7652", { flatShading: true }), new THREE.Matrix4().makeTranslation(x0 - 1.2, gy(x0, MUS.z) + 3.35, MUS.z));
@@ -582,18 +588,23 @@ let adobeBrickC: THREE.Material | null = null;
 /** memoised: triplanar() chains onBeforeCompile, so applying it twice to the cached material redefined vTpP/vTpN and the shader
  *  failed (the half-built museum's walls drew nothing but their shadows) */
 const adobeBrickM = () => adobeBrickC ?? (adobeBrickC = adobeBrickM0());
-const adobeBrickM0 = () => { const m = lam("lcAdobeBrick4", () => ({ map: (() => { const cv = document.createElement("canvas"); cv.width = cv.height = 256; const g = cv.getContext("2d")!;
-    // (round-4 group 10, review 3 R1-46: the courses read as red and grey fired brick) sun-dried mud blocks: one mud colour (the
-    // blocks only a shade apart, no red/grey alternation), wide mud joints a little darker, soft darker block edges, a few
-    // pale straw flecks; 4 courses x 2 blocks a tile (tile 0.8 m: blocks 0.4 x 0.2 m)
-    g.fillStyle = "#a27448"; g.fillRect(0, 0, 256, 256);
-    for (let r = 0; r < 4; r++) for (let c = -1; c < 3; c++) { const x = c * 128 + (r % 2) * 64 + 5, y = r * 64 + 5, v = ((r * 7 + c * 13 + 20) % 5) - 2;
-      g.fillStyle = `rgb(${176 + v * 4},${128 + v * 3},${82 + v * 2})`; g.fillRect(x, y, 118, 54);
-      g.fillStyle = `rgb(${190 + v * 4},${140 + v * 3},${92 + v * 2})`; g.fillRect(x + 4, y + 4, 110, 46);
-      for (let k = 0; k < 22; k++) { g.fillStyle = k % 3 ? "rgba(130,90,56,0.22)" : "rgba(214,172,124,0.25)"; g.beginPath(); g.arc(x + 6 + ((k * 41 + r * 13 + c * 7 + 300) % 106), y + 6 + ((k * 29 + c * 11 + 50) % 42), 2 + (k % 4) * 1.5, 0, 6.3); g.fill(); }
-      g.fillStyle = "rgba(214,176,110,0.4)"; for (let k = 0; k < 6; k++) { g.save(); g.translate(x + 8 + ((k * 37 + r * 11 + c * 5 + 400) % 100), y + 8 + ((k * 23 + c * 7 + 100) % 38)); g.rotate(k * 1.1 + r); g.fillRect(-4, -0.8, 8, 1.6); g.restore(); } }
+const adobeBrickM0 = () => { const m = lam("lcAdobeBrick6", () => ({ map: (() => { const cv = document.createElement("canvas"); cv.width = cv.height = 256; const g = cv.getContext("2d")!;
+    // (round-4 group 10, review 3 R1-46: the courses read as red and grey fired brick) sun-dried mud blocks, 4 courses x 2 blocks
+    // a tile (tile 0.8 m: blocks 0.4 x 0.2 m). (Lost City review 4, R1-46: under the noon sun the blocks still read as bright
+    // yellow fired brick in ruled courses) a duller grey-brown mud: the blocks only a little lighter than the mud joints, each
+    // block a slightly different size and shade with ragged, slumped edges, mud smeared over the joints in patches, pits and
+    // straw flecks, so the wall reads as hand-made mud brick, not a toy brick pattern
+    g.fillStyle = "#6e5642"; g.fillRect(0, 0, 256, 256);
+    const jr = (i: number) => (((i * 9301 + 49297) % 233280) / 233280);
+    for (let r = 0; r < 4; r++) for (let c = -1; c < 3; c++) { const q = r * 5 + c + 7, x = c * 128 + (r % 2) * 64 + 4 + jr(q) * 5, y = r * 64 + 4 + jr(q + 40) * 4, w = 114 + jr(q + 80) * 8, h = 52 + jr(q + 120) * 6, v = Math.round(jr(q + 160) * 10) - 5;
+      g.fillStyle = `rgb(${122 + v * 2},${98 + v * 2},${76 + v})`; g.beginPath(); g.moveTo(x + 3, y + jr(q + 1) * 3); g.lineTo(x + w - 2, y + jr(q + 2) * 3); g.lineTo(x + w - jr(q + 3) * 3, y + h - 2);
+      g.lineTo(x + jr(q + 4) * 4, y + h - jr(q + 5) * 3); g.closePath(); g.fill();
+      for (let k = 0; k < 18; k++) { g.fillStyle = k % 3 ? "rgba(92,72,54,0.14)" : "rgba(160,132,104,0.14)"; g.beginPath(); g.arc(x + 6 + ((k * 41 + r * 13 + c * 7 + 300) % 106), y + 6 + ((k * 29 + c * 11 + 50) % 42), 3 + (k % 4) * 2.5, 0, 6.3); g.fill(); }
+      g.fillStyle = "rgba(186,160,112,0.35)"; for (let k = 0; k < 6; k++) { g.save(); g.translate(x + 8 + ((k * 37 + r * 11 + c * 5 + 400) % 100), y + 8 + ((k * 23 + c * 7 + 100) % 38)); g.rotate(k * 1.1 + r); g.fillRect(-4, -0.7, 8, 1.4); g.restore(); } }
+    // mud smeared over the joints in broad soft patches (a plastered, hand-worked wall, not ruled courses)
+    for (let k = 0; k < 14; k++) { const x = jr(k + 300) * 256, y = jr(k + 340) * 256, rg = g.createRadialGradient(x, y, 2, x, y, 26 + jr(k + 380) * 30); rg.addColorStop(0, "rgba(116,92,70,0.55)"); rg.addColorStop(1, "rgba(116,92,70,0)"); g.fillStyle = rg; g.fillRect(0, 0, 256, 256); }
     const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })() }));
-  return triplanar(m as THREE.MeshLambertMaterial, 0.8, "lcAdobeBrickTp4"); };
+  return triplanar(m as THREE.MeshLambertMaterial, 0.8, "lcAdobeBrickTp6"); };
 /** the rebuilt pueblo (a two-storey block of rooms, a ladder) and the pit house (an earth mound, a hatch, ladder poles) */
 const pithouse = (G: THREE.Group) => { const gy = lakeY(PIT[0], PIT[1]), R = 3.6, Hh = 2.1; const dg = new THREE.SphereGeometry(R, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2); dg.scale(1, Hh / R, 1); jag(dg, 0.06, 0.08, 5);
   const m = new THREE.Mesh(dg, M("lcPit", "#9c7652", { flatShading: true })); m.position.set(PIT[0], gy - 0.05, PIT[1]); G.add(m);
