@@ -472,7 +472,13 @@ export function buildToday(): TodaySet {
   const G = new THREE.Group(), ox = SET.today[0], rb = new Batch();
   skyCyl(G, "today", "#4a86c8", ox, 0, 1400, 700, -200);
   const P: Plateau = TODAY_P;
-  G.add(sheet(ox, -600, 600, -560, 560, 2, (x, z) => pitY(P, x, z), groundMat("hbTodayG", { grass: "#7a8a4e", dirt: "#a08870", roads: `{ road = (1.0 - smoothstep(3.0, 4.5, abs(p.x - ${ox.toFixed(1)}))) * step(p.y, ${(VIEW.z - 6).toFixed(1)}); }`, pit: true })));
+  const todayG = groundMat("hbTodayG", { grass: "#7a8a4e", dirt: "#a08870", roads: `{ road = (1.0 - smoothstep(3.0, 4.5, abs(p.x - ${ox.toFixed(1)}))) * step(p.y, ${(VIEW.z - 6).toFixed(1)}); }`, pit: true });
+  // under the Mine View the rim and the benches it looks down on are drawn from a fine patch (0.5 m cells): the big sheet's 2 m
+  // cells made the bench edges seen just past the railing rows of flat triangular facets. The big sheet sinks 3 m inside the patch (from 2 m in) so
+  // only the patch shows there; at the patch's edges the two meet at the same height
+  const NP = { x0: -40, x1: 70, z0: -152, z1: -50 }, sink = (x: number, z: number) => 3 * Math.max(0, Math.min(1, Math.min(x - NP.x0, NP.x1 - x, z - NP.z0, NP.z1 - z) / 2));
+  G.add(sheet(ox, -600, 600, -560, 560, 2, (x, z) => pitY(P, x, z) - sink(x, z), todayG));
+  G.add(sheet(ox, NP.x0, NP.x1, NP.z0, NP.z1, 0.5, (x, z) => pitY(P, x, z), todayG));
   talus(G, P, ox, 4000, -330, 330, -230, 330);
   // the Mine View: a paved pad, a steel railing along the rim (posts, two rails), a bench
   rb.add(B(ox - 14, 0, VIEW.z - 8, ox + 14, 0.08, VIEW.z + 1.6), M("hbPad", "#8a857c"));
@@ -484,7 +490,7 @@ export function buildToday(): TodaySet {
   for (const y of [VIEW.railY - 0.04, 0.55]) rb.add(B(ox - 13.6, y, VIEW.z + 1.28, ox + 13.6, y + 0.06, VIEW.z + 1.4), rail);
   // haul trucks on the benches and the floor (a dump body with its canopy over the cab, the cab on the deck, a dark grille,
   // huge tyres with grey hubs): the size cue
-  for (const [x, z, yaw, sc] of [[-60, 40, 0.4, 1], [70, 90, -1.0, 1], [205, -80, 0.3, 1], [200, -30, 2.2, 1], [40, -86, -0.6, 1.1], [-56, -130, 1.2, 1]] as [number, number, number, number][]) {
+  for (const [x, z, yaw, sc] of [[-60, 40, 0.4, 1], [70, 90, -1.0, 1], [205, -80, 0.3, 1], [200, -30, 2.2, 1], [62, -86, -0.6, 1.1], [-56, -130, 1.2, 1]] as [number, number, number, number][]) {
     const g = haulTruck(); g.scale.setScalar(sc); g.position.set(ox + x, pitY(P, x, z) - 0.2, z); g.rotation.y = yaw; G.add(g); }
   // old North Hibbing's streets where they run into the pit: two avenues and a cross street of old paving between kerbs, the
   // walks beside them, the stone foundations of the houses on their lots; the paving, the walks and the foundations run on
@@ -517,6 +523,40 @@ export function buildToday(): TodaySet {
         const m = new THREE.Matrix4().compose(new THREE.Vector3(ox + x, y + h2 / 2 + 0.05, z), new THREE.Quaternion().setFromEuler(new THREE.Euler((rr(n + 2) - 0.5) * 0.25, rr(n + 3) * 6.28, (rr(n + 4) - 0.5) * 0.25)), new THREE.Vector3(w2, h2, d2));
         st.add(new THREE.BoxGeometry(1, 1, 1), slab ? pave : stoneM, m); k++; } }
     st.build(G, true); }
+  // the lip just past the railing: a row of rounded, half-buried boulders along the broken edge (the ground sheet's 2 m
+  // cells there read as flat triangular facets), a few smaller ones tumbled a step further out
+  { const lb = new Batch(), geos = [0, 1, 2, 3].map((k) => boulderGeo(k * 2.3 + 0.9)), mats = ["#6e5a4e", "#625a56", "#76604e", "#585048"].map((c, i) => lam("hbLip" + i, () => ({ color: c })));
+    for (let i = 0, x = -17; x < 17; i++) { const r = 0.22 + rr(i * 5 + 601) * 0.3; x += r * 1.7;
+      let z = VIEW.z + 1.5; while (z < VIEW.z + 6 && pitY(P, x, z) > -0.25) z += 0.1;
+      for (const [dz, k] of [[-0.15, 1], [0.7, 0.6]] as [number, number][]) { if (k < 1 && rr(i * 3 + 603) > 0.5) continue; const rk = r * k, y = Math.min(0, pitY(P, x, z + dz));
+        const m = new THREE.Matrix4().compose(new THREE.Vector3(ox + x, y + rk * 0.2, z + dz), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, rr(i + 607) * 6.28, 0)), new THREE.Vector3(rk * 1.2, rk * 0.75, rk));
+        lb.add(geos[i % 4], mats[Math.floor(rr(i * 7 + 605) * 4)], m); } }
+    // and rubble down the top of the cut face below the lip (bedded into the face, so none hangs in air)
+    for (let i = 0; i < 900; i++) { const x = -22 + rr(i * 3 + 701) * 44, z = VIEW.z + 0.5 + rr(i * 3 + 702) * 7, y = pitY(P, x, z); if (y > -0.4 || y < -6) continue;
+      const r = 0.4 + rr(i * 5 + 703) * 0.6, m = new THREE.Matrix4().compose(new THREE.Vector3(ox + x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rr(i + 704) * 0.6, rr(i + 705) * 6.28, 0)), new THREE.Vector3(r * 1.3, r, r * 1.1));
+      lb.add(geos[i % 4], mats[Math.floor(rr(i * 7 + 706) * 4)], m); }
+    lb.build(G, true); }
+  // the pit's far (north) wall, the one the Mine View looks across at: haul ramps cut down across the benches in a zigzag (a
+  // dusty road on top, a rock face in front, each ramp dropping one bench), and stands of pines grown up on the old bench
+  // tops, so the wall reads as a worked, overgrown pit and never as ruled stripes running edge to edge
+  const onRamp: [number, number, number, number][] = [];
+  { const rp = new Batch(), road = lam("hbRampRd", () => ({ color: "#b89a78" })), face = lam("hbRampF", () => ({ color: "#8e5e44" }));
+    for (const [k, xa, xb] of [[1, 75, -15], [2, -15, 70], [3, 70, -10]] as [number, number, number][]) { const yTop = -(k - 1) * BENCH.h, yBot = -k * BENCH.h, dir = Math.sign(xb - xa), n = Math.round(Math.abs(xb - xa) / 2);
+      for (let i = 0; i < n; i++) { const x = xa + dir * i * 2, u = (i + 0.5) / n, yr = yTop + (yBot - yTop) * u + 0.4;
+        // the foot of this bench's wall at this x (where the ground starts to climb from bench k's top)
+        let zf = 30; while (zf < 135 && pitY(P, x, zf) < yBot + 1.5) zf += 0.5; if (zf >= 135) continue;
+        const x0 = Math.min(x, x + dir * 2), x1 = Math.max(x, x + dir * 2);
+        rp.add(B(ox + x0, yBot - 1.5, zf - 7, ox + x1 + 0.05, yr - 0.3, zf + 9), face); rp.add(B(ox + x0, yr - 0.3, zf - 7, ox + x1 + 0.05, yr, zf + 9), road);
+        onRamp.push([x0 - 2, x1 + 2, zf - 9, zf + 9]); } }
+    rp.build(G, true); }
+  { const spots: [number, number, number, number][] = [];
+    for (let c = 0; c < 120; c++) { const up = c >= 80, cx = up ? -5 + rr(c * 7 + 401) * 80 : -85 + rr(c * 7 + 401) * 170, cz = up ? 85 + rr(c * 7 + 403) * 40 : 40 + rr(c * 7 + 403) * 85;
+      for (let t = 0; t < 3 + Math.floor(rr(c + 405) * 6); t++) { const x = cx + (rr(c * 13 + t * 3 + 407) - 0.5) * 16, z = cz + (rr(c * 13 + t * 5 + 409) - 0.5) * 10, y = pitY(P, x, z);
+        if (y > -6 || y < -62) continue; if (y > -30 && x > -75 && x < 8) continue;
+        const sl = Math.max(Math.abs(pitY(P, x + 1.5, z) - pitY(P, x - 1.5, z)), Math.abs(pitY(P, x, z + 1.5) - pitY(P, x, z - 1.5))); if (sl > 0.6) continue;
+        if (onRamp.some(([a, b, c0, c1]) => x > a && x < b && z > c0 && z < c1)) continue;
+        spots.push([ox + x, y, z, 0.7 + rr(c * 3 + t + 411) * 0.5]); } }
+    pines(G, spots, "V"); }
   rb.build(G, true);
   { const spots: [number, number, number, number][] = [];
     for (let i = 0; i < 260; i++) { const a = rr(i + 13) * Math.PI * 2, d = 420 + rr(i + 17) * 160, x = Math.cos(a) * d, z = Math.sin(a) * d; if (z < -150) continue; spots.push([ox + x, pitY(P, x, z), z, 0.9 + rr(i) * 0.6]); }
