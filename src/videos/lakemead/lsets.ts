@@ -268,7 +268,7 @@ const launch = () => { const g = hull(7.2, 2.7, 1.25, "#eeeae0", "#8a5a32", "lmL
     for (let k = 0; k < 4; k++) { const b = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.09, 10, 5, 0.5), lam("lmLifeRed", () => ({ color: "#d8382e" }))); b.rotation.z = k * Math.PI / 2 - 0.25; lr.add(b); }
     lr.position.set(1.1, 1.15, -0.99); cab.add(lr); }
   // a first-aid kit (white, a red cross) and a coil of rope on the deck aft (Lake Mead review 4: a blank deck under Rico)
-  { const kit = new THREE.Mesh(boxGeo(V(-0.85, 0.44, 0.85), V(-0.45, 0.72, 1.15)) /* (Lake Mead fix 12: on the deck the caption sat on it) on the bench beside Rico, above the captions */, lam("lmKit", () => ({ map: kitTex() }))); g.add(kit);
+  { const kit = new THREE.Mesh(boxGeo(V(-1.25, 0.06, 0.1), V(-0.85, 0.34, 0.4)) /* (Lake Mead fix 13: Rico small over a lower half of bare planking) on the deck in front of his feet, low in the closer arm shot, under the captions */ /* (Lake Mead fix 12: on the deck the caption sat on it) on the bench beside Rico, above the captions */, lam("lmKit", () => ({ map: kitTex() }))); g.add(kit);
     /* (Lake Mead fix 9: the rope coil was cut by the right edge of the arm shot) no coil */ }
   shadowAll(cab); g.add(cab); return g; };
 /** a first-aid kit's sides: white with a red cross */
