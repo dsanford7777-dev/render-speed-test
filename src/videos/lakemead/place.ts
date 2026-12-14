@@ -27,6 +27,16 @@ export const ST = { x: 245, z: 300, r: 70, y: -27 };
 const shoreD = (z: number) => 40 * Math.sin(z * 0.007) + 25 * Math.sin(z * 0.017 + 2);
 /** the 1948 shore's headlands and coves (metres up or down) */
 const shoreBump = (x: number, z: number) => 9.0 * Math.sin(z * 0.021 + x * 0.006 + 0.5) * Math.sin(z * 0.0093 - x * 0.011 + 1.1) + 5.0 * Math.sin(z * 0.053 - x * 0.017 + 1.9) + (2.5 * Math.sin(z * 0.13 + x * 0.07) + 3.0 * Math.sin(z * 0.29 + x * 0.11 + 0.4)) * sstep(-820, -660, z) /* (Lake Mead fix 11: seen from above in the drop, the small points hung into the water as drips) none below z -820, where only the high drop and fly shots look */; // (Lake Mead fix 10: from the rafts the far shore still met the water on one ruled line) bigger headlands, coves and small points
+/** the glass shot's headlands (Lake Mead fix 12): [z, half-width, tip distance, crest height] */
+const HEADS: [number, number, number, number][] = [[-480, 60, 170, 52], [-700, 60, 130, 46], [-300, 45, 60, 38], [-395, 40, 55, 34], [-190, 45, 45, 42]];
+const headlands = (x: number, z: number, d: number, y: number) => { if (x > midX(z)) return y;
+  for (const [z0, w, dt, h] of HEADS) { const g = Math.exp(-(((z - z0) / w) ** 2)) * sstep(dt - 45, dt + 15, d);
+    const crest = -8 + h * sstep(dt - 20, dt + 110, d) + 5 * Math.sin(d * 0.07 + z0) * sstep(dt, dt + 60, d);
+    y = y + (Math.max(y, crest) - y) * g; }
+  return y; };
+/** how much of the ground here is a glass-shot headland (0-1): their slopes carry no pale ring colour in the vertex colours,
+ *  which bled up their steep flanks above the 1948 water as a white glow */
+export const headK = (x: number, z: number) => x > midX(z) ? 0 : Math.max(0, ...HEADS.map(([z0, w]) => Math.exp(-(((z - z0) / (w * 1.5)) ** 2))));
 /** ground height (set-local x, z). The same function is written in GLSL for the water's shallows (lakeGLSL below) */
 export const lakeY = (x: number, z: number) => {
   const d = Math.abs(x - midX(z)) + shoreD(z);
@@ -40,6 +50,10 @@ export const lakeY = (x: number, z: number) => {
   // the 1948 shore: headlands and coves (Lake Mead review 3: flat sand meeting flat water drew one ruled straight shoreline in
   // every water shot), so the waterline wanders in and out and the near bank rises from it in uneven humps
   y += shoreBump(x, z) * sstep(250, 320, d) * (1 - sstep(430, 520, d));
+  // (Lake Mead fix 12: the glass shot's far shore was still one ruled line under a flat band) three rocky headlands of the far
+  // (-x) bank running out into the water across from the glass shot, their ridges rising from the water: they stand in front of
+  // the far waterline and break it, and the water mirrors their shapes
+  y = headlands(x, z, d, y);
   // the St. Thomas flat: levelled, a gentle slope down toward today's water
   const sd = Math.hypot(x - ST.x, z - ST.z), k = 1 - sstep(ST.r * 0.6, ST.r * 1.4, sd);
   y = y * (1 - k) + (ST.y - 0.02 * (ST.x - x)) * k;
@@ -55,6 +69,10 @@ float lakeY(float x, float z){
   y += 22.0 * sst(330.0, 430.0, d) + 95.0 * sst(420.0, 950.0, d) * (0.65 + 0.35 * sin(z * 0.004 + x * 0.002)) + 14.0 * sin(z * 0.011 + x * 0.007) * sin(x * 0.013 - z * 0.005) * sst(340.0, 520.0, d);
   y += (6.0 * sin(z * 0.043 + x * 0.011) * sin(x * 0.029 + 1.3) + 3.5 * sin(z * 0.071 - x * 0.023 + 0.7)) * sst(80.0, 150.0, d) * (1.0 - sst(260.0, 320.0, d));
   y += (9.0 * sin(z * 0.021 + x * 0.006 + 0.5) * sin(z * 0.0093 - x * 0.011 + 1.1) + 5.0 * sin(z * 0.053 - x * 0.017 + 1.9) + (2.5 * sin(z * 0.13 + x * 0.07) + 3.0 * sin(z * 0.29 + x * 0.11 + 0.4)) * sst(-820.0, -660.0, z)) * sst(250.0, 320.0, d) * (1.0 - sst(430.0, 520.0, d));
+  if (x < midX(z)) { ${HEADS.map(([z0, w, dt, h]) => `{ vec4 H = vec4(${z0.toFixed(1)}, ${w.toFixed(1)}, ${dt.toFixed(1)}, ${h.toFixed(1)});
+    float g = exp(-pow((z - H.x) / H.y, 2.0)) * sst(H.z - 45.0, H.z + 15.0, d);
+    float crest = -8.0 + H.w * sst(H.z - 20.0, H.z + 110.0, d) + 5.0 * sin(d * 0.07 + H.x) * sst(H.z, H.z + 60.0, d);
+    y = y + (max(y, crest) - y) * g; }`).join("\n  ")} }
   float sd = length(vec2(x - ${ST.x.toFixed(1)}, z - ${ST.z.toFixed(1)})), k = 1.0 - sst(${(ST.r * 0.6).toFixed(1)}, ${(ST.r * 1.4).toFixed(1)}, sd);
   y = y * (1.0 - k) + (${ST.y.toFixed(1)} - 0.02 * (${ST.x.toFixed(1)} - x)) * k;
   return y;
