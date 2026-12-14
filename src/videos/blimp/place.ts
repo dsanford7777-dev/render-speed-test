@@ -86,6 +86,7 @@ export type BlimpPose = { p: V3; yaw: number; pitch?: number; roll?: number;
   /** the pilot's seat left out (a camera standing just above it, looking aft at Adams at the radio) */ noPilotSeat?: boolean;
   /** the radio's headset and hand microphone hung up on their hooks (nobody using them) */ hung?: boolean;
   /** the envelope without its lettering (crumpled letters seen edge-on read as black holes or an eye: Contact review 3) */ plain?: boolean;
+  /** the envelope and fins cast no shadow (Contact review 3: its shadow lay as a flat grey slab over the sand under it) */ softShadow?: boolean;
   /** close on the board by the door where the two life jackets hung (its hooks empty) */ jackets?: boolean };
 /** a point in the blimp's own frame to the world */
 export const bw = (q: BlimpPose, l: V3): V3 => {

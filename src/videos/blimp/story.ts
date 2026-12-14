@@ -120,7 +120,7 @@ const crewIn = (q: BlimpPose, adamsMic: boolean, exprC: Expr = "firm", exprA: Ex
 // ---------------- the beach ----------------
 /** drifting in over the surf, nose first toward the land, and bumping down on the sand */
 const beachPose = (f: number, f0: number, fb: number): BlimpPose => { const u = clamp01((f - f0) / (fb - f0)), e = smooth(u);
-  const z = BEACH[2] + 95 * (1 - e), floor = 0.62 + 9 * (1 - e) * (1 - e) + (u >= 1 ? 0.25 * Math.max(0, Math.sin(Math.min(1, (f - fb) / 14) * Math.PI)) : 0);
+  const z = BEACH[2] + 40 * (1 - e), floor = 0.62 + 9 * (1 - e) * (1 - e) + (u >= 1 ? 0.25 * Math.max(0, Math.sin(Math.min(1, (f - fb) / 14) * Math.PI)) : 0);
   return fly(add(BEACH, 0, coastY(BEACH[0] - SET.coast[0], z) * 0 + Math.max(0, coastY(0, z)) + floor, z - BEACH[2]), YAW_MZ, { prop: 0.6, pitch: -0.03 * (1 - e) }); };
 const TEAR = () => Wc(6, "tore");
 
@@ -238,7 +238,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // facing the car's glazed bow as it hangs low over the sand, the envelope above it: the two handling lines are knotted to the
     // bow and run out in a V to the two men, one each side, hauling (each line ends in his hands, clear of both heads)
     const q0: BlimpPose = { ...beachPose(s.a + 999, 0, 1), pitch: H[8] }; q0.p = add(q0.p, 0, H[7], 0);
-    const q: BlimpPose = { ...q0, p: add(q0.p, 0, 7 * smooth(up), 1.5 * up), pitch: H[8] * (1 - up) + 0.05 * up };
+    const q: BlimpPose = { ...q0, p: add(q0.p, 0, 7 * smooth(up), 1.5 * up), pitch: H[8] * (1 - up) + 0.05 * up, softShadow: true };
     const ring = (qq: BlimpPose) => bw(qq, [3.95, 0.45, 0]), bow = ring(q), b0 = ring(q0);
     const f1 = gC(b0[0] - SET.coast[0] + H[5], b0[2] - H[6]), f2 = gC(b0[0] - SET.coast[0] - H[5], b0[2] - H[6] - 0.3), held = up <= 0;
     const h1 = add(f1, -0.4, 1.15, 0.2), h2 = add(f2, 0.4, 1.15, 0.2);
@@ -253,14 +253,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...dropped one of its depth charges, and rose again.: A, low on the sand looking up past dune grass: the car just above, a
   // depth bomb falling away from its rack; B (on "and rose again"), the bomb lying on the sand near us, the whole blimp
   // climbing away inland over the bluff
+  // (Contact review 3: the DEPTH CHARGE pill lay across the car, cut by the left and top edges) the camera stands back and
+  // low, so the whole car sits under the pill with the bomb falling from it to the sand; the look follows the car as it rises
   charge: (s0, f) => { const [i, s] = beat(s0, f, [gs(Wc(6, "and"))]), q0 = beachPose(s0.a + 999, 0, 1);
     const qa = (k: number): BlimpPose => ({ ...q0, p: add(q0.p, 0, 8.2 + 3 * k, -2 - 2 * k), pitch: 0.05, charges: [true, false] });
     if (i === 0) { const u = u01(s, f), q = qa(u), rack = bw(q, [-2.4, 0.42, CAR_W / 2 + 0.34]), fall = clamp01((f - s.a - 3) / 22), chP = add(rack, 0, -9 * fall * fall, 0);
-      const H = TU("CH", [-10, -4.8, 12, 0, -2.5, 0, 60, 12, -2.2, 12.5, 2.3, 11]), o = bw(qa(0), [0, 0, 0]), cp = add(o, H[0], H[1], H[2]), lk = add(o, H[3], H[4], H[5]);
+      const H = TU("CH", [-13, -5.5, 24, 0, 0.8, 1, 54, 24, -4.5, 24.5, 4.5, 19, 1.3]), o = bw(qa(0), [0, 0, 0]), cp = add(o, H[0], H[1], H[2]), lk = add(o, H[3], H[4], H[5]);
       return { light: "day", set: "coast", dof: 0, focus: o, shadowR: 60, blimp: q, blimpCrop: true, charge: { p: chP, r: [0, 0.1, -1.3 * fall], puff: 0 },
         fore: [{ k: "grass", p: fgPt(cp, lk, H[11] ?? 5, -1.2, gC, 0), s: 1.3 }, { k: "grass", p: fgPt(cp, lk, (H[11] ?? 5) + 0.6, 1.4, gC, 0), s: 1.1 }, { k: "rock", p: fgPt(cp, lk, (H[11] ?? 5) + 0.3, 0.2, gC, 0), s: 0.6 }],
         people: [P("fish1", fgPt(cp, lk, H[7], H[8], gC, 0), "shock", 0, { side: { phase: 0, mirror: false, stand: true } }), P("fish2", fgPt(cp, lk, H[9], H[10], gC, 0), "shock", 0, { side: { phase: 0, mirror: true, stand: true } })],
-        cam: mv(s, f, CT(o, H), slide(CT(o, H), 0, -0.15, 0.2)), subjects: [["the depth charge", chP, 0.2], ["the car", o, 1]] }; }
+        cam: mv(s, f, CT(o, H), { ...slide(CT(o, H), 0, -0.15, 0.2), look: add(lk, 0, H[12] ?? 0, 0) }), subjects: [["the depth charge", chP, 0.2], ["the car", o, 1]] }; }
     const u = u01(s, f), q = { ...q0, p: add(q0.p, 0, 16 + 6 * smooth(u), -45 - 5 * smooth(u)), yaw: q0.yaw - 0.4, pitch: 0.06, charges: [true, false] as [boolean, boolean] }, m = envMid(q);
     const H = TU("CR", [0.8, 1.0, 2.2, -6, 15, -50, 52, 4, 12, 0.0, -3.8]), land = gC(H[7], BEACH[2] + H[8]);
     return { light: "day", set: "coast", dof: 0, focus: m, shadowR: 150, blimp: q, charge: { p: add(land, H[9] ?? 0, 0.3, H[10] ?? 0), r: [0, 0.5, 0.12] },

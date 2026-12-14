@@ -326,6 +326,7 @@ export class Blimp {
     this.props.forEach((p, i) => { p.rotation.x = q.prop ? q.prop * t * 31 + i * 0.9 : Math.PI / 2 + 0.9; }); // stopped: blades at a slant, so they read as a propeller
     const ch = q.charges ?? [true, true]; this.charges.forEach((c, i) => { c.visible = !only && ch[i]; });
     this.lamp.intensity = q.inside ? 2.2 : 0; this.hung.visible = !!q.hung; for (const d of this.dash) d.visible = !q.noDash; for (const d of this.pilotSeat) d.visible = !q.noPilotSeat;
+    this.env.castShadow = !q.softShadow; this.fins.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).castShadow = !q.softShadow; });
     // the lettering faces sun or shade as the rest of the skin; the fins sag a little with the envelope
     this.fins.position.y = -(sag * 4.6); // lying in the street the tail sinks with the skin and the fins lean over
     this.nose.position.y = Math.max(ENV_Y - sag * 6.8, 0.9); // the nose cap stays on the drooping nose

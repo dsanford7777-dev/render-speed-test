@@ -95,6 +95,10 @@ export const BIG: Plan = { cx: LC.x + 6, cz: LC.z + 4, nx: 12, nz: 11, cell: 2.6
 // nearly whole (a few fallen pieces for doorways), of bigger blocks (not pebbles), with dark packed-earth floors, so its 20 rooms
 // (4 across, 5 deep) read as rooms
 export const SMALL: Plan = { cx: LC.x + 30, cz: LC.z - 26, nx: 4, nz: 5, cell: 2.3, ry: -0.08, skip: new Set(), two: new Set(), ruinH: [1.0, 0.45], gap: 0.1, stoneS: 1.7, floor: "#9a7b5c" };
+// (Lost City review 3, shot 7: "one with over 100" read as a pebble maze) the same big house as shot 7 sees it: its 118 rooms
+// with walls standing chest-high and nearly whole, of big blocks, and a packed-earth floor in every room (as SMALL), so the
+// whole block reads as one house of very many rooms round its open plaza. Only shot 7 shows it (St3 bigRooms)
+export const BIG_ROOMS: Plan = { ...BIG, ruinH: [1.0, 0.45], gap: 0.1, stoneS: 1.7, floor: "#9a7b5c" };
 export const RIDGEP: Plan = { cx: RIDGE.x, cz: RIDGE.z, nx: 3, nz: 2, cell: 2.4, ry: 0.2, skip: new Set(), two: new Set() };
 /** a cell's centre (world, set-local lake) */
 export const cellAt = (P: Plan, i: number, k: number): [number, number] => { const lx = (i - (P.nx - 1) / 2) * P.cell, lz = (k - (P.nz - 1) / 2) * P.cell, c = Math.cos(P.ry), s = Math.sin(P.ry);

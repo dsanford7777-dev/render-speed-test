@@ -145,7 +145,7 @@ export class LcWorld {
     if (set === "lake") {
       K.skies.day.visible = light !== "late"; K.skies.late.visible = light === "late";
       const lvl = st.level ?? RIVER; K.waterMesh.position.y = lvl; setWater(K.water.U, lvl, WATER[st.water ?? "river"], st.rip ?? 1);
-      const era = st.era ?? "ruin"; K.ruins.visible = era === "ruin"; K.pueblo.visible = era === "whole"; K.camp.visible = !!st.camp;
+      const era = st.era ?? "ruin"; K.ruins.visible = era === "ruin"; K.bigOld.visible = !st.bigRooms; K.bigRooms.visible = !!st.bigRooms; K.pueblo.visible = era === "whole"; K.camp.visible = !!st.camp;
       K.musDone.visible = st.museum === "done"; K.musBuild.visible = st.museum === "build";
     } else {
       const up = st.damUp ?? 20; Dm.upMesh.position.y = up; setWater(Dm.up.U, up, WATER.lake, st.rip ?? 1); setWater(Dm.down.U, 1.2, WATER.river, 1);
