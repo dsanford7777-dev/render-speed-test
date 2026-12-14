@@ -354,19 +354,32 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "day", bigRooms: true, shore: 1, camp: true, level: w[0] + w[1] * smooth(u), water: "flood", rip: 2.2, crest: [w[2], w[3], 1, 0], dof: 0, focus: head(m), shadowR: 120, cam: c, props: [...d1.props, ...pt.props],
       people: [P("ccc4", p1, "nervous", 0, { side: d1.side }), P("ccc2", p2, "nervous", 0, { hw: pt.hands })], subjects: [["the men", head(m), 0.4], ["edgeA", gL(xw - 12, d0[1]), 1], ["edgeB", gL(xw - 6, d0[1]), 1]] }; },
   // The Park Service had already sent young men of the: three young CCC men digging in the rooms, the tents behind
-  ccc: (s, f) => { const p1 = room(6, 6, -1.3, -0.4), p2 = room(6, 6, 0.9, 0.5), p3 = room(6, 7, -0.6, 0.4), m = cen(p1, p2, p3), c = mv(s, f, orb(m, 160, 18, 8.4, 50, 0.7), orb(m, 168, 17, 8.0, 50, 0.7));
-    const d1 = digS(p1, cyc(s, f, 38), c, false), d2 = digS(p2, cyc(s, f, 38, 2), c, true), d3 = digS(p3, cyc(s, f, 38, 4), c, false);
-    return { light: "day", level: -50, dof: 0.1, focus: head(p2), camp: true, cam: c, props: [...d1.props, ...d2.props, ...d3.props],
+  ccc: (s, f) => { const q = TU("ccP", [-1.0, -0.7, 0.9, 0.5, 0]), p1 = room(6, 6, q[0], q[1]), p2 = room(6, 6, q[2], q[3]), p3 = room(6, 7, q[5] ?? -0.6, q[6] ?? 0.4), m = cen(p1, p2, p3), o = TU("cc", [160, 18, 9.6, 50, 0.0, 0.15]), sh = (c: Shot): Shot => { const a = axes(m, c); return { ...c, look: add(c.look, a.rx * o[5], 0, a.rz * o[5]) }; }, c = mv(s, f, sh(orb(m, o[0], o[1], o[2], o[3], o[4])), sh(orb(m, o[0] + 8, o[1] - 1, o[2] - 0.4, o[3], o[4])));
+    const d1 = digS(p1, cyc(s, f, 38), c, q[4] > 0), d2 = digS(p2, cyc(s, f, 38, Math.PI), c, true), d3 = digS(p3, cyc(s, f, 38, 4), c, false);
+    // (Lost City review 3, fault 11: the caption HAD ALREADY SENT sat on both blades where they went into the soil) aimed lower
+    // (the look at the crew's feet, not 0.7 m over them) so the dig sits at about 45-55 % and the caption on the rubble below;
+    // the right man a step in off the wall line and the look stepped right (o[5]) so his face stays clear of the Like/Share
+    // column, the two blades a hand apart in one pit; stones near the lens fill the bottom fifth
+    const fr = foreAt(sh(orb(m, o[0], o[1], o[2], o[3], o[4])), m[1], [[-0.85, -0.8, 1.8], [-0.3, -0.92, 2.2], [0.3, -0.82, 1.8], [0.88, -0.9, 2.1], [-0.62, -0.58, 1.0], [0.05, -0.63, 0.9], [0.66, -0.56, 1.0]]);
+    return { light: "day", level: -50, dof: 0.1, focus: head(p2), camp: true, cam: c, fore: fr, props: [...d1.props, ...d2.props, ...d3.props],
       people: [P("ccc1", p1, "beam", 0, { side: d1.side }), P("ccc3", p2, "smile", 0, { side: d2.side }), P("ccc4", p3, "beam", 0, { side: d3.side })], subjects: [["the crew", head(p2), 0.4]] }; },
   // ...Civilian Conservation Corps to dig as much as they could.: two of them digging in profile, the sifting screen with its finds
   // whole beside them, the dirt heaped under it
-  corps: (s, f) => { const p1 = room(5, 3, -0.5, 0), p2 = room(5, 3, 0.6, 0.3), m = L3(p1, p2, 0.5), o = TU("co", [150, 12, 5.8, 50, 0.85]), c = mv(s, f, orb(m, o[0], o[1], o[2], o[3], o[4]), orb(m, o[0] + 8, o[1], o[2] - 0.4, o[3], o[4])), a = axes(m, c);
-    const d1 = digS(p1, cyc(s, f, 34), c, true), d2 = digS(p2, cyc(s, f, 34, 2.5), c, false), sf = add(m, a.tx * -1.9, 0, a.tz * -1.9);
-    return { light: "day", level: -50, dof: 0.2, focus: head(m), camp: true, cam: c, props: [...d1.props, ...d2.props, { k: "sifter", p: sf, r: [0, faceYaw(sf, c) + Math.PI / 2, 0] }],
-      people: [P("ccc2", p1, "beam", 0, { side: d1.side }), P("ccc4", p2, "firm", 0, { side: d2.side })], subjects: [["the diggers", head(m), 0.6], ["the sifter", add(sf, 0, 0.6, 0), 0.6]] }; },
+  corps: (s, f) => { const m0 = room(5, 3, 0, 0.15), o = TU("co", [150, 32, 7.8, 50, 0.45, 1.0]), a0 = axes(m0, orb(m0, o[0], o[1], o[2])), side = (k: number) => { const q = add(m0, a0.rx * k, 0, a0.rz * k); return gL(q[0], q[2]); };
+    const p1 = side(-o[5]), p2 = side(o[5]), m = L3(p1, p2, 0.5), c = mv(s, f, orb(m, o[0], o[1], o[2], o[3], o[4]), orb(m, o[0] + 8, o[1], o[2] - 0.4, o[3], o[4])), a = axes(m, c);
+    // (Lost City review 3, N17: "to dig as much as they could" showed two men standing, one spade held across the body like a
+    // rifle, the other hanging at his side) the two faced away from each other, so both blades were off the frame's edges and
+    // hidden by the near wall: now they face each other across one pit, a step apart, from higher, so both blades go into the
+    // soil in the middle of the picture, out of step (at the middle frame one heaves a shovelful out, the other drives in)
+    const d1 = digS(p1, cyc(s, f, 30, 3.2), c, true, true), d2 = digS(p2, cyc(s, f, 30, 0.6), c, false, true), sf = add(m, a.tx * -2.2, 0, a.tz * -2.2);
+    const fr = foreAt(orb(m, o[0], o[1], o[2], o[3], o[4]), m[1], [[-0.85, -0.8, 1.8], [-0.3, -0.92, 2.2], [0.3, -0.82, 1.8], [0.88, -0.9, 2.1]]);
+    return { light: "day", level: -50, dof: 0.2, focus: head(m), camp: true, cam: c, fore: fr, props: [...d1.props, ...d2.props, { k: "sifter", p: sf, r: [0, faceYaw(sf, c) + Math.PI / 2, 0] }],
+      people: [P("ccc4", p1, "smile", 0, { side: d1.side }), P("ccc2", p2, "beam", 0, { side: d2.side })], subjects: [["the diggers", head(m), 0.6], ["the sifter", add(sf, 0, 0.6, 0), 0.6]] }; },
   // By the Park Service's account, its archaeologists kept recording: the Park Service archaeologist (the service's green coat and
-  // broad hat) close, writing in his notebook, the crew digging behind him
-  account: (s, f) => { const pa = room(1, 7, 0.3, 0.4), p1 = room(4.2, 6.0, 0, 0), p2 = room(4.9, 6.8, 0, 0), o = TU("ac", [290, 10, 4.2, 46, 1.0]), c = mv(s, f, orb(pa, o[0], o[1], o[2], o[3], o[4]), orb(pa, o[0] - 8, o[1], o[2] - 0.3, o[3], o[4])), w = writing("arch", pa, c, 0.9, 0.3);
+  // broad hat) close, writing in his notebook, the crew digging behind him. (Lost City review 3, N18: nothing showed the Park
+  // Service) he wears the ranger's campaign hat and gold badge (world.ts parkRanger); his tall crown and wide brim sit at the
+  // far diggers' head height, so they stand clear of it, one each side (acP), and the orbit is cut to 3 degrees so they stay there
+  account: (s, f) => { const qa = TU("acP", [4.2, 5.0, 4.9, 6.6, 3]), pa = room(1, 7, 0.3, 0.4), p1 = room(qa[0], qa[1], 0, 0), p2 = room(qa[2], qa[3], 0, 0), o = TU("ac", [290, 10, 4.2, 46, 1.0]), c = mv(s, f, orb(pa, o[0], o[1], o[2], o[3], o[4]), orb(pa, o[0] - qa[4], o[1], o[2] - 0.3, o[3], o[4])), w = writing("arch", pa, c, 0.9, 0.3);
     const d1 = digS(p1, cyc(s, f, 36), c, true), d2 = digS(p2, cyc(s, f, 36, 2), c, false);
     return { light: "day", level: SEEP0, water: "flood", rip: 2, dof: 0.25, focus: add(pa, 0, 1.2, 0), camp: true, cam: c, props: [...w.props, ...d1.props, ...d2.props],
       people: [P("arch", pa, "smile", 0, { hw: w.hands }), P("ccc1", p1, "firm", 0, { side: d1.side }), P("ccc3", p2, "firm", 0, { side: d2.side })], subjects: [["the archaeologist", add(pa, 0, 1.3, 0), 0.3]] }; },
