@@ -318,9 +318,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // width: both halves in the same cream siding with blue trim, each on its own timbers and rollers, a gap between them, the two
   // halves turned a little apart so both sawn faces (rooms open floor by floor, the clapboard shell round them) face us; the crew
   // boss in front points at the gap
-  cut: (s, f) => { const u = u01(s, f), p1 = Rd(6.0 + 0.5 * u, 0, 18 - 0.8 * u), p2 = Rd(-6.0, 0, 18.5), B = Rd(2.0, 0, -22);
-    const cam = move({ pos: Rd(0.3, 3.6, -32), look: Rd(0, 4.6, 18), fov: 50 }, { pos: Rd(0.35, 3.6, -31.5), look: Rd(0, 4.6, 18), fov: 50 }, f, s.a, s.b);
-    return { light: "road", dof: 0.01, focus: Rd(0, 4.5, 18), cam, shadowR: 70, flatSun: true,
+  // (round 6 g03: the boss stood 10 m from a 3.6 m-high camera, so his head fell in the caption band; the camera now sits
+  // lower (2.4 m) and he stands 22 m out, up the road in front of the gap, his head just under the halves' first floor and
+  // above the captions; a spare-roller pile on the road's near edge fills the bottom)
+  cut: (s, f) => { const u = u01(s, f), p1 = Rd(6.0 + 0.5 * u, 0, 18 - 0.8 * u), p2 = Rd(-6.0, 0, 18.5), B = Rd(1.0, 0, -23);
+    const cam = move({ pos: Rd(0.3, 1.7, -32), look: Rd(0, 2.4, 18), fov: 50 }, { pos: Rd(0.35, 1.7, -31.5), look: Rd(0, 2.4, 18), fov: 50 }, f, s.a, s.b);
+    return { light: "road", dof: 0.01, focus: Rd(0, 4.5, 18), cam, shadowR: 70, flatSun: true, fg: [fgAt(cam, "logs", 5.3, 0.85, PI / 2 - 0.3, 1.0)],
       pieces: [{ p: p2, yaw: 0.35 }, { p: p1, yaw: -0.35 - 0.05 * u }],
       people: [P("boss", B, "talk", -0.4, { heading: PI, hw: [add(B, -0.62, 1.5, 0.1)] })],
       subjects: [["the cut face", Rd(0, 4.5, 18), 0.5], ["the crew boss", head(B), 0.25]] }; },
@@ -342,8 +345,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the girl", head(Gl, 1.0), 0.15], ["the mother", head(M), 0.15], ["the logs", Rd(wx, 0.2, zH - 4.5), 0.3]] }; },
   // and one mother went into labor at the old address: the cream house up on its timbers in front of its old lot; at the porch's
   // open front the mother, eyes shut in pain, a hand on her belly; the father turned to her, holding her arm
-  labor: (s, f) => { const hp = Tw(0, 0, 50), M = add(hp, -1.3, TOP + 0.08, -5.7), D = add(hp, -2.12, TOP + 0.08, -5.55);
-    const cam = move({ pos: add(hp, -1.65, 2.35, -10.9), look: add(hp, -1.7, 2.75, -5.5), fov: 46 }, { pos: add(hp, -1.7, 2.35, -10.5), look: add(hp, -1.7, 2.75, -5.5), fov: 46 }, f, s.a, s.b);
+  labor: (s, f) => { const hp = Tw(0, 0, 50), M = add(hp, -1.3, TOP + 0.08, -4.75), D = add(hp, -2.12, TOP + 0.08, -4.6);
+    // (round 6 g03: the father's hand on her arm ran under the caption. The pair stand a metre further back on the porch and
+    // the camera comes in to 3.4 m from them, a little above, looking down a touch: the pair rise (faces ~20-37 %, his hand on
+    // her arm ~42 %, her hand on her belly ~50 %, all above the captions) and the porch planks fill the bottom, not the
+    // plain timbers under it)
+    const cam = move({ pos: add(hp, -1.65, 2.3, -8.2), look: add(hp, -1.7, 1.85, -4.5), fov: 52 }, { pos: add(hp, -1.7, 2.3, -7.9), look: add(hp, -1.7, 1.85, -4.5), fov: 52 }, f, s.a, s.b);
     return { light: "town", dof: 0.05, focus: head(M), cam, flatSun: true,
       houses: [{ kind: 0, p: hp, crop: true }],
       people: [P("mom", M, "nervous", -0.3, { onBoard: true, heading: PI, headTilt: 0.1, hw: [add(M, 0.02, 0.82, -0.2)] }),
@@ -376,11 +383,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   save: (s, f) => {
     // (round 5 g03: the camera hangs below the rim, out over the pit, and looks across at the cut wall under the houses, so
     // the wall's rounded rock fills the lower half down to the bottom edge, no foreshortened bench floor or boulder there)
-    const cam = move({ pos: Tw(-6, -3, 106), look: Tw(-4, -1.4, 66), fov: 46 }, { pos: Tw(-5.7, -3.1, 103.5), look: Tw(-4, -1.5, 66), fov: 46 }, f, s.a, s.b);
+    // (round 6 g03: the house and camera moved 14 m west along the rim, to a straight stretch of wall: at x -3 a rock spur
+    // under the house ran out toward the camera as a faceted rib on the left; the camera 13 m nearer, so no bench floor (the
+    // pale haze in the bottom corners) shows below the wall)
+    const cam = move({ pos: Tw(-18.2, -2.2, 93), look: Tw(-17.6, -1.2, 66), fov: 46 }, { pos: Tw(-18.0, -2.3, 92), look: Tw(-17.6, -1.3, 66), fov: 46 }, f, s.a, s.b);
     return { light: "town", dof: 0, cam, shadowR: 90, flatSun: true, sun: [0.3, 0.75, 0.6], northGone: true, southGone: true,
       // (round 5 g04: only the one house at the rim; its neighbours on either side were each cut in half by the frame edges)
-      houses: [{ kind: 4, p: Tw(-3, 0, 64), yaw: PI, logs: false, name: "a house left behind" }],
-      subjects: [["the house at the rim", Tw(-3, 4, 60), 0.6]] }; },
+      houses: [{ kind: 4, p: Tw(-17, 0, 64), yaw: PI, logs: false, name: "a house left behind" }],
+      subjects: [["the house at the rim", Tw(-17, 4, 60), 0.6]] }; },
   // The company came back for what was left of North Hibbing, bought it up and cleared it.: on the main street's edge the agent
   // counts banknotes into an owner's hand; behind them the lots stand cleared to their old stone foundations and stacked boards;
   // the camera rises and pulls back over the cleared north end, the pit all round it
