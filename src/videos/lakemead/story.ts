@@ -456,7 +456,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the altimeter", AC, 0.05]] }; },
   // The official verdict was pilot error.: the pilot, closer, side-on at his wheel, the same face as in the pilots' shot (one face
   // per person per scene), his head well above the captions
-  verdict: (s, f) => { const { MF, wm } = pilotsSide(), hd = head(MF, 1.15);
+  verdict: (s, f) => { const { MF } = pilotsSide(), hd = head(MF, 1.15), wm = C(...(TU("LM_VW", [0.55, 1.0, -0.125]) as V3)) /* (Lake Mead review 12: the hand ended in mid-air under the caption) on the top of the wheel's rim as seen here, above the caption */;
     return { light: "cabin", dof: 0.5, focus: hd, closeup: true, cabin: true, cabinWide: 2.4, alt: 330,
       people: [P("madison", MF, PILOT_FACE, 0, { onBoard: true, seated: true, noCast: true, side: { phase: 0, mirror: PILOT_MIRROR, sit: true, carry: wm } })],
       cam: mv(s, f, { pos: add(hd, 1.9, 0.3, 0.6), look: add(hd, 0, -0.04, 0.12), fov: 52, roll: 0.02 }, { pos: add(hd, 1.86, 0.29, 0.58), look: add(hd, 0, -0.04, 0.12), fov: 52, roll: -0.01 }), // (Lake Mead fix 10: the pill's edge sat on his cap) aimed higher: a clear gap under the pill // the cap well under the name pill and its tail (Lake Mead review 3)
@@ -465,7 +465,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   speed: (s, f) => { const q = crashPose(f, [true, true, true, true]), c = planeAt(q), u = u01(s, f);
     // ahead of it on its right, a little above: the bomber racing at us a few feet off the water
     // the camera low over the glassy water, so the plane's mirror image lies right under it (Lake Mead review 4: no mirror copy)
-    return { light: "lake", dof: 0, focus: c, shadowR: 90, rip: 0.05, mirror: 1, plane: q, planeCrop: true, cam: pc(q, [3.3 + 0.8 * u, 3.3, 23.6 - 1.0 * u], [0, 0.84, 0], 56, 0.02), subjects: [["the bomber", c, 5]] }; },
+    return { light: "lake", dof: 0, focus: c, shadowR: 90, rip: 0.05, mirror: 1, plane: q, planeCrop: true, cam: pc(q, [3.3 + 0.8 * u, 3.3, 23.6 - 1.0 * u], [0, 1.95, 0], 56, 0.02), subjects: [["the bomber", c, 5]] }; }, // (Lake Mead review 12: the fin tip sat 20 px under the 230 MPH stamp, which cannot go higher) aimed higher: the plane lower, a clear gap under the stamp
   // ...the bomber hit the lake.: from above on its right, flying with it: open water all round, its belly hits, spray thrown up
   hit: (s, f) => { const q = crashPose(f), c = planeAt(q), cz = crash(f).z;
     // from behind its right wing, flying with it: its belly hits, ploughs, skips once and comes down again in the spray
@@ -756,7 +756,7 @@ export const ITEMS = (): Item[] => ([
   // every narrated number gets a callout (Lake Mead review 4): what they thought, about 400 feet (NPS)
   { key: "400", kind: "stamp", text: "~400 FT?", f0: W(3, "hundreds"), f1: B("pilots"), y: 21, rot: -3, bg: BLUE, fg: "#ffffff", size: 96 },
   { key: "madison", kind: "pill", text: "CAPT. ROBERT MADISON", sub: "pilot", f0: W(4, "verdict"), f1: B("verdict"), y: 21, size: 70, tail: true },
-  { key: "230", kind: "stamp", text: "230 MPH", f0: W(5, "230"), f1: B("speed"), y: 21.5, rot: 3, bg: RED, fg: "#ffffff", size: 140 },
+  { key: "230", kind: "stamp", text: "230 MPH", f0: W(5, "230"), f1: B("speed"), y: 17 /* (Lake Mead review 12: the fin tip sat 20 px under it) a clear gap over the fin */, rot: 3, bg: RED, fg: "#ffffff", size: 140 },
   { key: "five", kind: "pill", text: "5 MEN", sub: "2 rafts", f0: W(7, "5"), f1: B("rafts2"), y: 12, size: 90 },
   { key: "rico", kind: "pill", text: "SGT. FRANK RICO", f0: W(7, "one"), f1: B("arm"), y: 15, size: 76, tail: true },
   { key: "50", kind: "stamp", text: "50+ YEARS", f0: W(8, "50"), f1: B("gone"), y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 130 },
