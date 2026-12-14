@@ -300,12 +300,12 @@ const GA8 = TU("GA8", [PX + 5.5, 3.4, STOP_Z - 20, PX, 1.0, STOP_Z - 11, 52, 7.6
 const WA = TU("WA", [15, 1.6, 34, 14, -11.5, 3.3, 0.0]) /* (Lake Mead fix 11: the sinking fin's foot sat on the white man's head) turned so the fin stands clear to the right of his head; was 10 */, WB = TU("WB", [14, 1.6, 32, 10, -2, 3.1, 0.0, 60]);
 // (Lake Mead fix 7: the raft ended at 77 % over empty water; the launch ran past the right edge with its stern inside) the near
 // raft closer, its tube into the bottom tenth; the launch smaller and whole above and right of the men
-const RS = TU("RS", [3.0, -1.45, 4.0, -1.5, -2.5, 18]); // (Lake Mead fix 11: the same three men in a row front-on as shots 2 and 14, facing away from the launch) lower, the launch coming in from the left, the men turned to it; was [3.2, -1.5, 4.0, -2, 4, 16] // (Lake Mead fix 9) the launch further off, turned three-quarters, whole
-const R16 = TU("R16", [0.65, 0.15]); // (Lake Mead fix 11) rescue: the side men's distance out, how much the olive man's point turns from across the frame toward the launch
+const RS = TU("RS", [2.2, 0.05, 1.3, -1.5, -1.5, 9.5, 55, 0.35]); // (Lake Mead fix 12) wide with the launch: camera height, look height, the raft's place right of and toward us from the boatman, the launch's bearing and distance, fov, the launch's turn // // (Lake Mead fix 11: the same three men in a row front-on as shots 2 and 14, facing away from the launch) lower, the launch coming in from the left, the men turned to it; was [3.2, -1.5, 4.0, -2, 4, 16] // (Lake Mead fix 9) the launch further off, turned three-quarters, whole
+const R16 = TU("R16", [-0.45, -0.5, 0.6, 1.2, 0.3, 1.05]); // (Lake Mead fix 12) the captain's place in the end-on raft (across, along the view), his hand (out to the left, height), the boatman's hand (out to the right, height) // (Lake Mead fix 11) rescue: the side men's distance out, how much the olive man's point turns from across the frame toward the launch
 const EN8 = TU("EN8", [4.8, 1.65, 1.48, 50]); // (Lake Mead fix 9: the caption touched his chin) a little further back and aimed lower: his chin clear of the captions, the cap still under the card // (Lake Mead fix 8b: the card sat on his cap) further back, aimed lower: his head under the raised card
 const AR = TU("AR", [-1.2, 3.2, -4.6, 0.1, 58, -1.5, 2.1, -1.85, 0.81]); // (Lake Mead fix 11: a 1.3 m arc, a hold; the pill's tail 90 px over his head) a crane down and push in from 6 m to 3 m, his head top held at the tail // (Lake Mead fix 9: the caption sat on the sling, the first-aid box cut by the bottom edge) further back: the sling above the captions, the box whole // (Lake Mead fix 8b: a life ring cut by the right edge, a small arc) closer, a wider arc
 const R11 = TU("R11", [0.0, 0.7]); // (Lake Mead fix 11) rafts2: the captain's place across the near raft, the side men's distance out
-const R2 = TU("R2", [19, 2.6, -8, -0.2, -2.5, 3.6, -9.0, 9.6, 71]); // (Lake Mead fix 11: the same three men in a row as shots 2 and 16) the men restaged in a triangle with actions, aimed a little lower so the front-on faces clear the captions; shot 2A is now one raft alone (from the other side of the rafts the far shore was one straight line) // (Lake Mead fix 10: the far raft was cut by the left edge) further off and nearer the middle, whole // (Lake Mead fix 9) low and close: the near raft past both edges, its tube in the bottom fifth, the men's faces above the captions; the far raft small up on the left, clear of the pill
+const R2 = TU("R2", [19, 1.3, -8, 0.1, 0.15, 4, 8, -16, 3.6, 55, 0.4, 0]); // (Lake Mead fix 12) over the shoulder: camera x, y, z, heading dz, look height, the far raft's bearing and distance, the near raft's, fov, Burns's place in the near raft // // (Lake Mead fix 11: the same three men in a row as shots 2 and 16) the men restaged in a triangle with actions, aimed a little lower so the front-on faces clear the captions; shot 2A is now one raft alone (from the other side of the rafts the far shore was one straight line) // (Lake Mead fix 10: the far raft was cut by the left edge) further off and nearer the middle, whole // (Lake Mead fix 9) low and close: the near raft past both edges, its tube in the bottom fifth, the men's faces above the captions; the far raft small up on the left, clear of the pill
 const SE = TU("SE", [1.12, 1.38, 1.3, 0.8, 1.25, 1.66, 1.10, 1.6, 64]), SE8 = TU("SE8", [0.9, 1.15, 0.95, -0.6, 1.0, 1.2, 86]) /* (Lake Mead fix 11: arcing on to z 1.6 the box slid over the front half of his face) the arc ends with the box clear of his nose, the box whole */, SS8 = TU("SS8", [1.0, 1.3, 0.6, -0.6, 1.05, 1.25, 80]); // (Lake Mead fix 9: bare floor under his feet, a creeping push-in) bigger, his feet near the bottom fifth, the camera arcing a metre round him
 const GL = TU("GL", [-0.9, 0.8, -2.2, 1.6, 0.9, 1.0, 52, 25, 60, 1.4, 1.6, 1.6, 3.2]); // (Lake Mead fix 10: no glare, a crate for a seat, no wheel) + the glare's bloom ahead of his face (x, y, z, size): a white starburst just inside the glazing, in front of his face (further out it sat behind his head and only greyed the glass) // (Lake Mead fix 9: from high behind he read as standing in the nose, hand on his chest, over bare floor) from low behind the empty co-pilot seat: he sits in profile at his wheel, the glare blazing through the panes ahead of his face // (Lake Mead fix 8b: the glare sat behind his head) from behind the empty right seat: he sits left of the frame facing right, the blazing glazing ahead of his face // (Lake Mead fix 8: from behind him the captain's profile faced away from the glare) from his left side, the glare ahead of his face
 const FB = TU("FB", [-0.7, 10.1, -40.7, -5.0, -0.5, 9.0, 60]); // (Lake Mead fix 10: from a high rear quarter it read as an X, one wing inside the frame) low from behind the tail, the tall fin standing, the wings past both edges // (Lake Mead fix 8: the bomber sat in the caption band over bare silt) off its right rear quarter, higher in the frame
@@ -511,19 +511,20 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // running into the bottom fifth, the far raft just behind it and higher, all five men's heads clear of each other
     // (Lake Mead fix 8: the near raft overlapped the far one and the far one was cut by the right edge) higher, the far raft
     // further off and higher in the frame, whole, clear of the near men's heads
-    const cp0 = Lk(PX + R2[0], R2[1], STOP_Z + R2[2]), lk0 = aim(cp0, -1, 0.1, 6, R2[3]);
-    const cam = mv(s, f, { pos: cp0, look: lk0, fov: 52, roll: 0.0 }, { pos: add(cp0, -0.15, 0.02, 0.1), look: lk0, fov: 52, roll: 0.02 });
-    const R = stageRafts(cp0, lk0, f, [[R2[4], R2[5]], [R2[6], R2[7]]], [true, false], "firm"); // far raft right of the 5 MEN pill (fix 6)
-    // (Lake Mead fix 11: the same three men in a row, idle, as in shots 2 and 16) the men in a triangle, each doing something:
-    // the captain points across to the far raft, the man in olive holds on to the tube, the man in white waves to the far raft,
-    // where Burns waves back
-    const frr = R.rafts![1];
-    restage(R, 0, cp0, { madison: [R11[0], 0.45, { point: add(R.rafts![0].p, -R.right[0] * 5 + (frr.p[0] - R.rafts![0].p[0]) * 0.15, 0, -R.right[2] * 5 + (frr.p[2] - R.rafts![0].p[2]) * 0.15), face: false }], hesler: [-R11[1], -0.1, { mode: "sit", look: 0.3, hold: [[-0.95, -0.7], [-0.45, -0.88]] }],
-      simeroth: [R11[1], -0.05, { mode: "sit", wave: -1, look: -0.3, expr: "smile" }] });
-    restage(R, 1, cp0, { burns: [0.5, 0, { mode: "sit", wave: -1, expr: "smile" }] });
+    // (Lake Mead fix 12: the same three men in a row front-on in the same raft as shots 2 and 16, the captain's arm out into
+    // the air behind the olive man's head) over the shoulder: low beside the second raft, Burns big and side-on in front on
+    // the left, hands on his knees, looking across the water at the first raft; there the captain sits at the front
+    // with both hands on the tube, the men in olive and white behind him look across (a wave ran up to the captain's cap); Rico
+    // is out of frame
+    const cp0 = Lk(PX + R2[0], R2[1], STOP_Z + R2[2]), lk0 = aim(cp0, -1, R2[3], 6, R2[4]);
+    const cam = mv(s, f, { pos: cp0, look: lk0, fov: R2[9], roll: 0.0 }, { pos: add(cp0, -0.12, 0.03, 0.12), look: lk0, fov: R2[9], roll: 0.015 });
+    const R = stageRafts(cp0, lk0, f, [[R2[5], R2[6]], [R2[7], R2[8]]], [false, true], "firm");
+    restage(R, 0, cp0, { madison: [R11[0], -0.3, { mode: "sit", look: -0.3, hold: [[R11[0] - 0.4, -0.92], [R11[0] + 0.4, -0.92]] }],
+      hesler: [-R11[1], 0.4, { mode: "sit", look: -0.4 }], simeroth: [R11[1], 0.4, { mode: "sit", look: -0.4 }] });
+    restage(R, 1, cp0, { burns: [R2[10], R2[11], { face: true }], rico: [-1.6, 0.3, { face: true }] });
     void q; // the bomber is behind the camera: looking back down its wake (Lake Mead review 3 by eye: the bomber whole would make the men tiny)
     return { light: "lake", dof: 0, bank: 0, focus: add(R.rafts[0].p, 0, 0.8, 0), rafts: R.rafts, people: R.people,
-      cam: { ...cam, fov: R2[8] ?? 52 }, subjects: [["the crew", add(R.rafts[0].p, 0, 0.9, 0), 0.5], ["the second raft", add(R.rafts[1].p, 0, 0.9, 0), 0.5]] }; },
+      cam, subjects: [["the crew", add(R.rafts[0].p, 0, 0.9, 0), 0.5], ["Burns in the second raft", add(R.people.find((q2) => q2.who === "burns")!.p, 0, 0.8, 0), 0.4]] }; },
   // ...life rafts and watched their plane sink.: lower and further round, the two rafts on the left of the frame, the men turned
   // side-on to the right, all looking at the bomber's tail and tall fin standing up out of the water as it goes down nose first
   // (Lake Mead review 3: they faced away from the fin, and the fin stood behind the captain's head)
@@ -547,23 +548,23 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // They were rescued hours later.: late light, from high beyond the rafts: the Park Service launch coming alongside, its boatman
   // at the wheel, the men in the same rafts turned to it, two of them pointing at it
   rescue: (s, f) => { const u = u01(s, f), cp0 = Lk(PX + 27, RS[0], STOP_Z - 9), lk0 = aim(cp0, -14, -6, 10, RS[1]);
-    const cam = mv(s, f, { pos: cp0, look: lk0, fov: 55, roll: -0.02 }, { pos: add(cp0, -0.3, -0.1, -0.15), look: lk0, fov: 55, roll: 0.02 });
+    const cam = mv(s, f, { pos: cp0, look: lk0, fov: RS[6], roll: -0.02 }, { pos: add(cp0, -0.3, -0.1, -0.15), look: lk0, fov: RS[6], roll: 0.02 });
     // (Lake Mead review 4: the boat's stern was cut by the left edge, the boatman only 9 % of the frame) the launch whole and
     // close, turned a little toward us as it comes alongside the near raft, the boatman at its wheel; the other raft is off to
     // the right, out of the picture
-    const R = stageRafts(cp0, lk0, f, [[RS[3], RS[2]], [70, 9]], [false, false], "smile"); // (Lake Mead fix 11: they faced away from the launch) facing it // (Lake Mead fix 6: the men 8 % of the frame over empty water) the near raft close, its tube into the bottom fifth
-    // (Lake Mead review 4, recheck by eye: the boatman stood hidden behind the cabin, far too small) the launch coming in bow
-    // first, turned a little toward the near raft, the boatman standing on its foredeck in front of the cabin, waving
-    const lp = add(R.at(RS[4] - 0.3 * smooth(u), RS[5] - 0.3 * smooth(u)), 0, 0.02, 0), dl = [cp0[0] - lp[0], cp0[2] - lp[2]], LY = Math.atan2(-dl[1], dl[0]) - TU("LY", [0.8])[0]; // (Lake Mead fix 9: bow-on, the launch read as a round tub) turned three-quarters, its pointed bow and long hull side toward us
-    const BM = lwY(lp, LY, 2.45, 0.08, 0);
-    // (Lake Mead fix 11: the same three men in a row, idle, as in shots 2 and 14) the launch comes in from the left, the men
-    // turned to it: the man in olive points at it (across the frame: an arm aimed into the depth does not show), the captain
-    // throws both hands up, the man in white (sitting further back, his face clear of the captions) waves with his left hand (the
-    // right one reached the Like column)
-    restage(R, 0, cp0, { hesler: [-R16[0], 0.05, { point: add(R.rafts![0].p, -R.right[0] * 4 + (lp[0] - R.rafts![0].p[0]) * R16[1], 0, -R.right[2] * 4 + (lp[2] - R.rafts![0].p[2]) * R16[1]), face: false }],
-      madison: [0.0, 0.45, { mode: "sit", wave: 2, look: -0.4 }], simeroth: [R16[0], 0.3, { mode: "sit", wave: -1, look: -0.5 }] });
+    // (Lake Mead fix 12: the same three men in a row front-on as shots 2 and 14; the boatman 8 % of the frame) wide with the
+    // launch: the launch near and whole, three-quarters on, the boatman big on its foredeck reaching down; the raft alongside
+    // its bow, turned end-on, the men side-on in it facing the launch, spread across it, the captain reaching up to
+    // take the boatman's hand
+    const R = stageRafts(cp0, lk0, f, [[0, 8], [70, 9]], [false, false], "smile");
+    const lp = add(R.at(RS[4] - 0.3 * smooth(u), RS[5] - 0.3 * smooth(u)), 0, 0.02, 0), dl = [cp0[0] - lp[0], cp0[2] - lp[2]], LY = Math.atan2(-dl[1], dl[0]) - RS[7];
+    const BM = lwY(lp, LY, 2.45, 0.08, 0), fl = Math.hypot(lk0[0] - cp0[0], lk0[2] - cp0[2]), fx = (lk0[0] - cp0[0]) / fl, fz = (lk0[2] - cp0[2]) / fl;
+    const r0 = R.rafts![0]; r0.p = [BM[0] + R.right[0] * RS[2] + fx * RS[3], r0.p[1], BM[2] + R.right[2] * RS[2] + fz * RS[3]]; r0.yaw += Math.PI / 2;
+    const rl = Math.hypot(r0.p[0] - cp0[0], r0.p[2] - cp0[2]), ax = (r0.p[0] - cp0[0]) / rl, az = (r0.p[2] - cp0[2]) / rl;
+    const MP: V3 = [r0.p[0] - az * R16[0] + ax * R16[1], 0, r0.p[2] + ax * R16[0] + az * R16[1]], G: V3 = [MP[0] - R.right[0] * R16[2], R16[3], MP[2] - R.right[2] * R16[2]];
+    restage(R, 0, cp0, { madison: [R16[0], R16[1], { face: false, carry: G }], hesler: [0.1, 0.0, { face: false }], simeroth: [0.7, 0.45, { face: false }] });
     const people = R.people;
-    return { light: "late", dof: 0, bank: 0, focus: add(R.rafts[0].p, 0, 0.8, 0), rafts: R.rafts, people: [...people, P("boatman", BM, "smile", 0, { onBoard: true, noCast: true, wave: 1, s: 1.15 })],
+    return { light: "late", dof: 0, bank: 0, focus: add(R.rafts[0].p, 0, 0.8, 0), rafts: R.rafts, people: [...people, P("boatman", BM, "smile", 0, { onBoard: true, noCast: true, s: 1.3, hw: [[BM[0] + R.right[0] * R16[4], BM[1] + R16[5], BM[2] + R.right[2] * R16[4]]] })],
       launch: { p: lp, yaw: LY }, cam,
       subjects: [["the crew", add(R.rafts[0].p, 0, 0.8, 0), 0.5], ["the boatman", head(BM), 0.25]] }; },
   // The worst injury? One broken arm.: aboard the launch, from above its side, Sgt. Rico sitting on the deck, his left arm in a
