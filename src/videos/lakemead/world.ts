@@ -89,7 +89,7 @@ export class LmWorld {
   private hemi: THREE.HemisphereLight; private sun: THREE.DirectionalLight;
   private fog = new THREE.Fog("#2a2024", 80, 600); private bg = new THREE.Color();
   private lake: LakeSet; private deep: DeepSet;
-  private plane = new B29(); private wreck = new B29(); private mirror = new B29(); private mirU = { uMir: { value: new THREE.Vector4(0, 0.3, 0, 1) }, uMirOn: { value: 0 } }; private collar: THREE.Mesh; private loose: LooseEngine[] = []; private fore: THREE.Mesh[] = []; private glow!: THREE.Sprite; private foreBare!: THREE.Material; private foreCrust!: THREE.Material; private foreDeep!: THREE.Material; private foreLake!: THREE.Material;
+  private plane = new B29(); private wreck = new B29(); private mirror = new B29(); private mirU = { uMir: { value: new THREE.Vector4(0, 0.3, 0, 1) }, uMirOn: { value: 0 } }; private collar: THREE.Mesh; private shade!: THREE.Group; private loose: LooseEngine[] = []; private fore: THREE.Mesh[] = []; private glow!: THREE.Sprite; private foreBare!: THREE.Material; private foreCrust!: THREE.Material; private foreDeep!: THREE.Material; private foreLake!: THREE.Material;
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
   private ray = new THREE.Raycaster();
@@ -122,6 +122,15 @@ export class LmWorld {
         m.customProgramCacheKey = () => "lmMirror1"; return m; };
       this.mirror.g.traverse((o) => { const m = o as THREE.Mesh; o.layers.set(NOINK); if (m.isMesh) { const src = m.material as THREE.Material; m.material = src.transparent ? hide : own.get(src) ?? own.set(src, mk(src)).get(src)!; m.userData.own = m.material; m.renderOrder = 5; m.castShadow = m.receiveShadow = false; } });
       this.mirror.g.visible = false; this.lake.group.add(this.mirror.g); }
+    // (Lake Mead fix 12: the mirror image still read as a see-through ghost of a second plane under glass) the plane's shadow on
+    // the water instead: one soft dark blur of its shape (body, wings, tailplane), no edges, never a second plane
+    { const N = 128, d = new Uint8Array(N * N * 4), sm = (e: number) => { const k = Math.max(0, Math.min(1, (1.6 - e) / 1.3)); return k * k * (3 - 2 * k); };
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const x = -22 + 36 * i / (N - 1), z = -25 + 50 * j / (N - 1);
+        const a = Math.max(sm(((x + 3.5) / 15.5) ** 2 + (z / 2.4) ** 2), 0.9 * sm(((x + 0.3) / 3.6) ** 2 + (z / 21.5) ** 2), 0.75 * sm(((x + 17) / 2.2) ** 2 + (z / 6.2) ** 2));
+        d.set([255, 255, 255, Math.round(255 * a)], (j * N + i) * 4); }
+      const tx = new THREE.DataTexture(d, N, N); tx.magFilter = tx.minFilter = THREE.LinearFilter; tx.needsUpdate = true;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(36, 50).rotateX(-Math.PI / 2).translate(-4, 0, 0), new THREE.MeshBasicMaterial({ color: "#0b2230", map: tx, transparent: true, depthWrite: false, fog: true }));
+      m.layers.set(NOINK); m.renderOrder = 4; m.castShadow = m.receiveShadow = false; this.shade = new THREE.Group(); this.shade.add(m); this.shade.visible = false; this.lake.group.add(this.shade); }
     for (let i = 0; i < 3; i++) { const e = new LooseEngine(); e.g.visible = false; this.lake.group.add(e.g); this.loose.push(e); }
     // the sun's glare blazing off the water ahead of the nose (Lake Mead fix 10: "with the glare, they couldn't tell where the water
     // was" showed clear sky and a sharp shore through the glazing): a big soft white bloom, drawn after the cabin's frame
@@ -212,6 +221,7 @@ export class LmWorld {
       const rg = st.ring; U.uRing.value.set(rg ? rg.c[0] : 0, rg ? rg.c[1] : 0, rg ? rg.r : 1, rg ? rg.s : 0);
       // the plane, the engines torn off, the spray
       this.plane.g.visible = !!st.plane; if (st.plane) this.plane.pose(st.plane, t);
+      this.shade.visible = !!st.plane && (st.shade ?? 0) > 0; if (st.plane && this.shade.visible) { this.shade.position.set(st.plane.p[0], lvl + 0.04, st.plane.p[2]); this.shade.rotation.set(0, st.plane.yaw, 0); ((this.shade.children[0] as THREE.Mesh).material as THREE.MeshBasicMaterial).opacity = st.shade!; } // (Lake Mead fix 12)
       this.mirror.g.visible = !!st.plane && !!st.mirror; if (st.plane && st.mirror) { const mg = this.mirror.g; this.mirror.pose(st.plane, t);
         { const dP = cam.position.distanceTo(V(...st.plane.p)); this.mirU.uMir.value.set(lvl, 0.3, dP - 30, dP + 30); this.mirU.uMirOn.value = st.mirror === 1 ? 1 : 0; } // near parts lifted a little higher, so they win over the far ones
         if (st.mirror === 2) {

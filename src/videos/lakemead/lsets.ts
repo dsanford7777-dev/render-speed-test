@@ -328,7 +328,7 @@ export function buildLake(): LakeSet {
     // boulders and rock ledges along the 1948 waterline, in clusters, half in the water (Lake Mead review 3: flat sand meeting
     // flat water drew one ruled straight shoreline): they break the line into an uneven edge, each with its mirror below it
     { let n = 0; for (let i = 0; i < 60000 && n < 1400; i++) { const x = -900 + rr(i * 5.7 + 3) * 1900, z = -1400 + rr(i * 9.1 + 7) * 3800, y = lakeY(x, z);
-        if (y < -0.9 || y > 1.8 || z < -760 /* (Lake Mead fix 11: from the drop's height they read as shards floating on the water) */ || Math.hypot(x - SHORE[0], z - SHORE[2]) < 28) continue; if (rr(Math.floor(z / 37) * 3.3 + Math.floor(x / 37) * 7.7) < 0.35) continue;
+        if (y < -0.9 || y > 1.8 || z < -760 /* (Lake Mead fix 11: from the drop's height they read as shards floating on the water) */ || Math.hypot(x - SHORE[0], z - SHORE[2]) < 28 || Math.hypot(x - 325, z - 120) < 16 /* (Lake Mead fix 12: in drought these three sat alone on the white old lakebed as a small dark block) */) continue; if (rr(Math.floor(z / 37) * 3.3 + Math.floor(x / 37) * 7.7) < 0.35) continue;
         const sc = 0.8 + 3.2 * Math.pow(rr(i * 1.9), 2); rl.push({ g: rockGeo(sc, i + 5000, 1, 0.6), m: M4(x, y - sc * 0.3, z, rr(i * 2.3) * 6, 1, 0.75) }); n++; } }
     // (Lake Mead fix 10: from the rafts the far shore still met the water on one ruled line: at 300 m a 4 m boulder is a speck) big
     // dark rock outcrops and headlands standing in the water along the 1948 shore, 6-18 m, so the far waterline is broken by rock
