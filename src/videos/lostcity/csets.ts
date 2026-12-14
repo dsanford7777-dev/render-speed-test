@@ -67,13 +67,13 @@ export const lakeWater = (skyT: THREE.Texture, key: string, groundGLSL = lakeGLS
     uWake: { value: new THREE.Vector4(0, 0, 0, 1) }, uWakeP: { value: new THREE.Vector4(4, 0, 0, 0) },
     uHull: { value: new THREE.Vector4(0, 0, 0, 1) }, uHullP: { value: new THREE.Vector4(1.5, 0, 0, 0) }, uRing: { value: new THREE.Vector4(0, 0, 1, 0) },
     uGhost: { value: new THREE.Vector4(0, 0, 0, 0) }, uGhostT: { value: planformTex() },
-    uSpl: { value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()] }, uBank: { value: 1 }, uMir: { value: 1 }, uMud: { value: 0 }, uCrest: { value: new THREE.Vector4(1, 0, 1, 0.045) }, uVP: { value: new THREE.Matrix4() } };
+    uSpl: { value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()] }, uBank: { value: 1 }, uMir: { value: 1 }, uMud: { value: 0 }, uCrest: { value: new THREE.Vector4(1, 0, 1, 0.045) }, uVP: { value: new THREE.Matrix4() } };
   const m = new THREE.MeshLambertMaterial({ color: 0xffffff });
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vWP;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz;");
     sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>
-uniform float uTime, uRip, uLevel, uGlare; uniform vec3 uSun, uDeep, uShal; uniform sampler2D uSky, uGhostT; uniform vec4 uWake, uWakeP, uHull, uHullP, uRing, uGhost; uniform vec4 uSpl[3]; uniform float uBank; uniform float uMir; uniform float uMud; uniform vec4 uCrest; uniform mat4 uVP; varying vec3 vWP;
+uniform float uTime, uRip, uLevel, uGlare; uniform vec3 uSun, uDeep, uShal; uniform sampler2D uSky, uGhostT; uniform vec4 uWake, uWakeP, uHull, uHullP, uRing, uGhost; uniform vec4 uSpl[4]; uniform float uBank; uniform float uMir; uniform float uMud; uniform vec4 uCrest; uniform mat4 uVP; varying vec3 vWP;
 float hs(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hs(i), hs(i + vec2(1.0, 0.0)), f.x), mix(hs(i + vec2(0.0, 1.0)), hs(i + vec2(1.0, 1.0)), f.x), f.y); }
 float segD(vec2 p, vec2 a, vec2 b, out float u){ vec2 v = b - a; u = clamp(dot(p - a, v) / max(dot(v, v), 1e-4), 0.0, 1.0); return length(p - a - u * v); }
@@ -164,7 +164,7 @@ vec2 grad(vec2 p, float t, float px){
   // the ripples: a lighter crest (no dark troughs), the bubbles white
   wc = mix(wc, vec3(0.86, 0.9, 0.9), clamp(0.45 * ring, 0.0, 0.8));
   // foam where the torn-off engines came down and lie half sunk: a broken white collar round each
-  for (int k = 0; k < 3; k++) { vec4 sp = uSpl[k]; if (sp.w <= 0.0) continue; float ds = length(p - sp.xy);
+  for (int k = 0; k < 4; k++) { vec4 sp = uSpl[k]; if (sp.w <= 0.0) continue; float ds = length(p - sp.xy);
     // (Lake Mead fix 8: round white patches round each engine read as cotton-ball puffs or clouds over the water) a thin broken
     // ring of foam close round the engine, and a fainter ripple ring further out, never a filled disc
     float rr = ds + 0.25 * sp.z * (vn(p * 0.6 + float(k) * 7.0) - 0.5);
@@ -196,7 +196,7 @@ vec2 grad(vec2 p, float t, float px){
   diffuseColor.rgb = wc;`)
       .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\n  reflectedLight.directDiffuse = diffuseColor.rgb * 0.0; reflectedLight.indirectDiffuse = diffuseColor.rgb * 1.0;");
   };
-  m.customProgramCacheKey = () => "lcWater_" + key;
+  m.customProgramCacheKey = () => "lcWater4_" + key;
   return { mat: m, U };
 };
 
@@ -523,9 +523,21 @@ const pithouse = (G: THREE.Group) => { const gy = lakeY(PIT[0], PIT[1]), R = 3.6
 // =====================================================================================================================
 export type Valley = { group: THREE.Group; water: ReturnType<typeof lakeWater>; waterMesh: THREE.Mesh; skies: Record<"day" | "late", THREE.Mesh>;
   ruins: THREE.Group; bigOld: THREE.Group; bigRooms: THREE.Group; pueblo: THREE.Group; camp: THREE.Group; musDone: THREE.Group; musBuild: THREE.Group; props: Props };
+/** per-shot ground uniforms (world.ts sets them each frame) */
+export const GROUND_U = { uShore: { value: 0 } };
 export function buildValley(): Valley {
   const G = new THREE.Group(), ox = SET.lake[0];
   const gm = smoothGround(lam("lcGround", () => ({ vertexColors: true })), 0.35, 0.07, "lcGroundSm");
+  // (round-4 group 08, rise: the sheets' fine 4 cm ripple, sampled on the 1 m grid, cut the flood's edge on the near-level terrace
+  // into straight-edged sawtooth wedges) per shot, GROUND_U.uShore swaps that ripple for a slow ~30 m swell west of the big house,
+  // so the waterline there wanders in smooth coves and points (0: as built, every other shot)
+  if (!gm.userData.shore) { gm.userData.shore = true; const prev = gm.onBeforeCompile; gm.onBeforeCompile = (sh, r) => { prev.call(gm, sh, r); sh.uniforms.uShore = GROUND_U.uShore;
+      sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nuniform float uShore;").replace("#include <project_vertex>", `{ vec2 wq = (modelMatrix * vec4(transformed, 1.0)).xz;
+  float sw = 0.05 * sin(wq.x * 0.19 + wq.y * 0.11 + 0.4) * sin(wq.y * 0.23 - wq.x * 0.05 + 1.1) + 0.025 * sin(wq.y * 0.47 + wq.x * 0.13);
+  float fade = 1.0 - smoothstep(${(BIG.cx - BIG.nx * BIG.cell / 2 - 9).toFixed(1)}, ${(BIG.cx - BIG.nx * BIG.cell / 2 - 2).toFixed(1)}, wq.x);
+  transformed.y += uShore * fade * (sw - 0.04 * sin(wq.x * 1.7 + wq.y * 0.9)); }
+#include <project_vertex>`); };
+    gm.customProgramCacheKey = () => "lcGroundSm_shore"; }
   const ground = (x0: number, x1: number, z0: number, z1: number, nx: number, nz: number, sink = (x: number, z: number) => 0) => { const g = colourSheet(sheet(x0, x1, z0, z1, nx, nz, (x, z) => lakeY(x, z) - sink(x, z) + (nx > 100 ? 0.04 * Math.sin(x * 1.7 + z * 0.9) : 0), 4)); const m = new THREE.Mesh(g, gm); m.receiveShadow = true; m.layers.set(NOINK); G.add(m); };
   // fine sheets over the Lost City's terrace (and the river below it) and the museum's hilltop; the coarse sheet sinks under them
   const FX0 = -60, FX1 = 400, FZ0 = 150, FZ1 = 460, MX0 = MUS.x - 110, MX1 = MUS.x + 90, MZ0 = MUS.z - 100, MZ1 = MUS.z + 100;
