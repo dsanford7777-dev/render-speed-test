@@ -3,8 +3,8 @@
 // Built to the background rules: sets carry no ink line (NOINK), the ground is shaded per pixel in world space (soft value
 // noise, no tiled bitmap), skies are closed, every post reaches the ground, nothing floats, wheels have all their spokes.
 import * as THREE from "three";
-import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { Batch, boxGeo, V, lam } from "../bridge/build";
+import { mergeVertices, mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { Batch, boxGeo, V, lam, quad } from "../bridge/build";
 import { roofHD, planksHD } from "../bridge/paint";
 import { M } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
@@ -37,7 +37,7 @@ const shadowAll = <O extends THREE.Object3D>(o: O) => { o.traverse((m) => { m.ca
 
 /** ground: grass and worn dirt on the flat (dirt streets drawn per pixel where `road` says), the pit's benches in rust and
  *  ochre ore below y -0.6, each band blended over metres; soft value-noise mottling everywhere (no tiles, no ruled lines) */
-const groundMat = (key: string, o: { grass: string; dirt: string; roads: string; pit?: boolean; bosses?: boolean }) => { const m = lam(key, () => ({ color: "#ffffff" }));
+const groundMat = (key: string, o: { grass: string; dirt: string; roads: string; pit?: boolean; bosses?: boolean; bossFar?: number }) => { const m = lam(key, () => ({ color: "#ffffff" }));
   // every ground has its own shader text: key the program cache by it (three.js otherwise reuses the first one compiled)
   m.customProgramCacheKey = () => key;
   m.onBeforeCompile = (sh) => {
@@ -65,18 +65,25 @@ const groundMat = (key: string, o: { grass: string; dirt: string; roads: string;
     // gullies running down the face, crisp blocky fractures and fine grit
     float al = p.x * 0.7071 + p.y * 0.7071, al2 = p.x * 0.7071 - p.y * 0.7071;
     vec3 rock = mix(${lin("#9a5a3e")}, ${lin("#7e7268")}, smoothstep(0.35, 0.65, hbF(vec2(al * 0.03 + al2 * 0.03, y * 0.05) + 1.0)));
-    rock *= 0.78 + 0.42 * hbN(vec2(al * 0.9 + al2 * 0.9, y * 0.07));
-    rock *= 0.82 + 0.3 * smoothstep(0.4, 0.6, hbN(vec2((al + al2) * 0.55, y * 0.45) + 7.0));
-    rock = mix(rock, rock * 1.25, smoothstep(0.62, 0.7, hbN(vec2((al - al2) * 0.7, y * 0.6) + 3.0)) * 0.6);
-    rock *= 0.88 + 0.24 * hbN(vec2(al + al2, y) * 4.5);
+    // (round 5 g04: each fine term fades out once a pixel spans too much of its period: seen from far off or high above, the
+    // streaks aliased into a cross-hatched herringbone that read as brickwork or a mesh; far off the face keeps only its big
+    // patches of colour)
+    float hbFw = length(fwidth(vHbP)), kS = 1.0 - smoothstep(0.06, 0.16, hbFw), kG = 1.0 - smoothstep(0.03, 0.08, hbFw);
+    rock *= 1.0 + kS * (0.42 * hbN(vec2(al * 0.9 + al2 * 0.9, y * 0.07)) - 0.22);
+    rock *= 1.0 + kS * (0.3 * smoothstep(0.4, 0.6, hbN(vec2((al + al2) * 0.55, y * 0.45) + 7.0)) - 0.18);
+    rock = mix(rock, rock * 1.25, kS * smoothstep(0.62, 0.7, hbN(vec2((al - al2) * 0.7, y * 0.6) + 3.0)) * 0.6);
+    rock *= 1.0 + kG * (0.24 * hbN(vec2(al + al2, y) * 4.5) - 0.12);
+    rock *= 1.0 + (1.0 - kS) * (0.3 * hbF(vec2(al * 0.05 + al2 * 0.05, y * 0.08) + 5.0) - 0.15);
     // close up: the face is broken into blocks (staggered courses of fractured stone, each its own shade) with crisp dark
     // joints between them, so a wall a few metres away reads as rock and not as a smooth smear
     ${o.bosses ? `// (round 5 g03: no block courses here, they read as brickwork) the face is heaped with irregular rounded bosses of
     // rock at two sizes: a warped cellular pattern, each boss its own size and shade, lit on its upper side and shaded under,
     // the hollows between them soft and wide (never a thin joint line), no rows
     { vec2 q = vec2(al * 0.36, y * 0.42); q += 1.3 * vec2(hbF(q * 0.3 + 2.0), hbF(q * 0.3 + 9.0)) - 0.65;
-      rock *= hbBoss(q, 1.0);
-      rock *= mix(1.0, hbBoss(q * 2.3 + 17.0, 0.6), 0.55); }` : `{ vec2 cb = vec2(al * 0.75, y * 0.5); cb.x += 0.5 * floor(cb.y); vec2 ci = floor(cb), cf = fract(cb);
+      ${o.bossFar ? `// (round 5 g04: drawn only near the camera; further off the bosses smear into chevrons on the wobbly walls)
+      float kb = 1.0 - smoothstep(${(o.bossFar * 0.5).toFixed(1)}, ${o.bossFar.toFixed(1)}, length(vHbP - cameraPosition));` : "float kb = 1.0;"}
+      rock *= hbBoss(q, kb);
+      rock *= mix(1.0, hbBoss(q * 2.3 + 17.0, 0.6 * kb), 0.55); }` : `{ vec2 cb = vec2(al * 0.75, y * 0.5); cb.x += 0.5 * floor(cb.y); vec2 ci = floor(cb), cf = fract(cb);
       rock *= 0.8 + 0.36 * hbN(ci * 1.37 + 0.5);
       float jn = min(min(cf.x, 1.0 - cf.x) * 1.4, min(cf.y, 1.0 - cf.y));
       rock *= 0.62 + 0.38 * smoothstep(0.0, 0.07, jn); }`}
@@ -500,13 +507,13 @@ const oldLot = (rb: Batch, i: number, cx: number, cz: number, face: 1 | -1, soli
   if (solid(lx, lz)) for (let k = 0; k < 4; k++) { const r = 0.9 + rr(i * 11 + k) * 0.5, a = k * 1.6 + i;
     rb.add(new THREE.SphereGeometry(r, 10, 8).translate(ox + lx + Math.cos(a) * 0.7, r * 0.85, lz + Math.sin(a) * 0.7), lilac);
     if (k % 2 === 0) rb.add(new THREE.SphereGeometry(0.3, 8, 6).translate(ox + lx + Math.cos(a) * 0.9, r * 1.5, lz + Math.sin(a) * 0.9), bloom); } };
-export type TodaySet = { group: THREE.Group };
+export type TodaySet = { group: THREE.Group; mineView: THREE.Group };
 /** today: the Hull-Rust pit where north Hibbing stood (the plateau shrunk to a tongue), the Mine View's railing at its tip */
 export function buildToday(): TodaySet {
   const G = new THREE.Group(), ox = SET.today[0], rb = new Batch();
   skyCyl(G, "today", "#4a86c8", ox, 0, 1400, 700, -200);
   const P: Plateau = TODAY_P;
-  const todayG = groundMat("hbTodayG", { grass: "#7a8a4e", dirt: "#a08870", roads: `{ road = (1.0 - smoothstep(3.0, 4.5, abs(p.x - ${ox.toFixed(1)}))) * step(p.y, ${(VIEW.z - 6).toFixed(1)}); }`, pit: true });
+  const todayG = groundMat("hbTodayG", { grass: "#7a8a4e", dirt: "#a08870", roads: `{ road = (1.0 - smoothstep(3.0, 4.5, abs(p.x - ${ox.toFixed(1)}))) * step(p.y, ${(VIEW.z - 6).toFixed(1)}); }`, pit: true, bosses: true, bossFar: 50 }); // (round 5 g04: rounded rock bosses near by, plain streaky rock further off, never block courses: those read as brickwork or a mesh in hullrust and end)
   // under the Mine View the rim and the benches it looks down on are drawn from a fine patch (0.5 m cells): the big sheet's 2 m
   // cells made the bench edges seen just past the railing rows of flat triangular facets. The big sheet sinks 3 m inside the patch (from 2 m in) so
   // only the patch shows there; at the patch's edges the two meet at the same height
@@ -514,14 +521,17 @@ export function buildToday(): TodaySet {
   G.add(sheet(ox, -600, 600, -560, 560, 2, (x, z) => pitY(P, x, z) - sink(x, z), todayG));
   G.add(sheet(ox, NP.x0, NP.x1, NP.z0, NP.z1, 0.5, (x, z) => pitY(P, x, z), todayG));
   talus(G, P, ox, 4000, -330, 330, -230, 330);
+  // the Mine View: a paved pad (its own group: hullrust hides it, a pad cut by the frame edge read as a floor tile patch)
+  const mv = new Batch(), mineView = new THREE.Group(); G.add(mineView);
   // the Mine View: a paved pad, a steel railing along the rim (posts, two rails), a bench
-  rb.add(B(ox - 14, 0, VIEW.z - 8, ox + 14, 0.08, VIEW.z + 1.6), M("hbPad", "#8a857c"));
+  mv.add(B(ox - 14, 0, VIEW.z - 8, ox + 14, 0.08, VIEW.z + 1.6), M("hbPad", "#8a857c"));
   // the pad's paving joints, every 1.6 m both ways
-  for (let x = -12.8; x < 14; x += 1.6) rb.add(B(ox + x - 0.02, 0.08, VIEW.z - 8, ox + x + 0.02, 0.085, VIEW.z + 1.6), M("hbPadJ", "#6e6a62"));
-  for (let z = VIEW.z - 6.4; z < VIEW.z + 1.6; z += 1.6) rb.add(B(ox - 14, 0.08, z - 0.02, ox + 14, 0.085, z + 0.02), M("hbPadJ", "#6e6a62"));
+  for (let x = -12.8; x < 14; x += 1.6) mv.add(B(ox + x - 0.02, 0.08, VIEW.z - 8, ox + x + 0.02, 0.085, VIEW.z + 1.6), M("hbPadJ", "#6e6a62"));
+  for (let z = VIEW.z - 6.4; z < VIEW.z + 1.6; z += 1.6) mv.add(B(ox - 14, 0.08, z - 0.02, ox + 14, 0.085, z + 0.02), M("hbPadJ", "#6e6a62"));
   const rail = M("hbRailG", "#2e4a3a");
-  for (let x = -13.5; x <= 13.6; x += 1.5) rb.add(B(ox + x - 0.04, 0, VIEW.z + 1.3, ox + x + 0.04, VIEW.railY, VIEW.z + 1.38), rail);
-  for (const y of [VIEW.railY - 0.04, 0.55]) rb.add(B(ox - 13.6, y, VIEW.z + 1.28, ox + 13.6, y + 0.06, VIEW.z + 1.4), rail);
+  for (let x = -13.5; x <= 13.6; x += 1.5) mv.add(B(ox + x - 0.04, 0, VIEW.z + 1.3, ox + x + 0.04, VIEW.railY, VIEW.z + 1.38), rail);
+  for (const y of [VIEW.railY - 0.04, 0.55]) mv.add(B(ox - 13.6, y, VIEW.z + 1.28, ox + 13.6, y + 0.06, VIEW.z + 1.4), rail);
+  mv.build(mineView, true);
   // haul trucks on the benches and the floor (a dump body with its canopy over the cab, the cab on the deck, a dark grille,
   // huge tyres with grey hubs): the size cue
   for (const [x, z, yaw, sc] of [[-60, 40, 0.4, 1], [70, 90, -1.0, 1], [205, -80, 0.3, 1], [200, -30, 2.2, 1], [62, -86, -0.6, 1.1], [-56, -130, 1.2, 1]] as [number, number, number, number][]) {
@@ -575,13 +585,23 @@ export function buildToday(): TodaySet {
   // tops, so the wall reads as a worked, overgrown pit and never as ruled stripes running edge to edge
   const onRamp: [number, number, number, number][] = [];
   { const rp = new Batch(), road = lam("hbRampRd", () => ({ color: "#b89a78" })), face = lam("hbRampF", () => ({ color: "#8e5e44" }));
+    // (round 5 g04: each ramp is one smooth sloped road, built as segments whose ends meet: the old flat 2 m steps showed
+    // pale risers and read as a staircase or a ladder laid on the slope. The foot line it follows is smoothed too, so its
+    // edge runs straight and even, never a sawtooth)
+    const hexa = (c: (ix: number, iy: number, iz: number) => THREE.Vector3) => mergeGeometries([
+      quad(c(0, 0, 1), c(1, 0, 1), c(1, 1, 1), c(0, 1, 1)), quad(c(1, 0, 0), c(0, 0, 0), c(0, 1, 0), c(1, 1, 0)),
+      quad(c(0, 0, 0), c(0, 0, 1), c(0, 1, 1), c(0, 1, 0)), quad(c(1, 0, 1), c(1, 0, 0), c(1, 1, 0), c(1, 1, 1)),
+      quad(c(0, 1, 1), c(1, 1, 1), c(1, 1, 0), c(0, 1, 0))], false);
     for (const [k, xa, xb] of [[1, 75, -15], [2, -15, 70], [3, 70, -10]] as [number, number, number][]) { const yTop = -(k - 1) * BENCH.h, yBot = -k * BENCH.h, dir = Math.sign(xb - xa), n = Math.round(Math.abs(xb - xa) / 2);
-      for (let i = 0; i < n; i++) { const x = xa + dir * i * 2, u = (i + 0.5) / n, yr = yTop + (yBot - yTop) * u + 0.4;
-        // the foot of this bench's wall at this x (where the ground starts to climb from bench k's top)
-        let zf = 30; while (zf < 135 && pitY(P, x, zf) < yBot + 1.5) zf += 0.5; if (zf >= 135) continue;
-        const x0 = Math.min(x, x + dir * 2), x1 = Math.max(x, x + dir * 2);
-        rp.add(B(ox + x0, yBot - 1.5, zf - 7, ox + x1 + 0.05, yr - 0.3, zf + 9), face); rp.add(B(ox + x0, yr - 0.3, zf - 7, ox + x1 + 0.05, yr, zf + 9), road);
-        onRamp.push([x0 - 2, x1 + 2, zf - 9, zf + 9]); } }
+      // the foot of this bench's wall at each sample x (where the ground starts to climb from bench k's top), then smoothed
+      const raw: number[] = []; for (let i = 0; i <= n; i++) { const x = xa + dir * i * 2; let zf = 30; while (zf < 135 && pitY(P, x, zf) < yBot + 1.5) zf += 0.5; raw.push(zf >= 135 ? NaN : zf); }
+      const zs = raw.map((z, i) => { if (isNaN(z)) return NaN; let a = 0, w = 0; for (let j = Math.max(0, i - 4); j <= Math.min(n, i + 4); j++) if (!isNaN(raw[j])) { a += raw[j]; w++; } return a / w; });
+      for (let i = 0; i < n; i++) { if (isNaN(zs[i]) || isNaN(zs[i + 1])) continue;
+        const xs = [xa + dir * i * 2, xa + dir * (i + 1) * 2], ys = [i / n, (i + 1) / n].map((u) => yTop + (yBot - yTop) * u + 0.4), zz = [zs[i], zs[i + 1]];
+        // corners: ix picks the end, iy bottom/top, iz the near (-7) / far (+9) side of the foot line
+        const at = (lo: (e: number) => number, hi: (e: number) => number) => (ix: number, iy: number, iz: number) => { const e = dir > 0 ? ix : 1 - ix; return new THREE.Vector3(ox + xs[e] + (ix ? 0.05 : 0), iy ? hi(e) : lo(e), zz[e] + (iz ? 9 : -7)); };
+        rp.add(hexa(at(() => yBot - 1.5, (e) => ys[e] - 0.3)), face); rp.add(hexa(at((e) => ys[e] - 0.3, (e) => ys[e])), road);
+        onRamp.push([Math.min(...xs) - 2, Math.max(...xs) + 2, Math.min(...zz) - 9, Math.max(...zz) + 9]); } }
     rp.build(G, true); }
   { const spots: [number, number, number, number][] = [];
     for (let c = 0; c < 120; c++) { const up = c >= 80, cx = up ? -5 + rr(c * 7 + 401) * 80 : -85 + rr(c * 7 + 401) * 170, cz = up ? 85 + rr(c * 7 + 403) * 40 : 40 + rr(c * 7 + 403) * 85;
@@ -595,7 +615,7 @@ export function buildToday(): TodaySet {
   { const spots: [number, number, number, number][] = [];
     for (let i = 0; i < 260; i++) { const a = rr(i + 13) * Math.PI * 2, d = 420 + rr(i + 17) * 160, x = Math.cos(a) * d, z = Math.sin(a) * d; if (z < -150) continue; spots.push([ox + x, pitY(P, x, z), z, 0.9 + rr(i) * 0.6]); }
     pines(G, spots, "D"); }
-  noInk(G); return { group: G };
+  noInk(G); return { group: G, mineView };
 }
 
 export type RoomKind = "office" | "hall" | "archive";
