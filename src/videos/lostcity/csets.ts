@@ -6,7 +6,7 @@ import { Batch, boxGeo, V, lam } from "../bridge/build";
 import { mergeFacets, bushGeo, rockGeo } from "../bridge/scenery";
 import { M, shadowAll, sheet } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
-import { SET, lakeY, lakeGLSL, midX, ST, LC, MUS, RIDGE, sstep, damY, CANYON_H, DAM_H, DAM_Z, gorgeW, Plan, BIG, BIG_ROOMS, SMALL, RIDGEP, cellAt, PropKind, MUS_DOOR, RE_PUEBLO, PIT, ARCH_R, archZ, SIGN, damRock, MUS_BACK_H, MUS_STACK, MUS_KNOLL } from "./place";
+import { SET, lakeY, lakeGLSL, midX, ST, LC, MUS, RIDGE, sstep, damY, CANYON_H, DAM_H, DAM_Z, gorgeW, Plan, BIG, BIG_ROOMS, SMALL, RIDGEP, cellAt, PropKind, MUS_DOOR, RE_PUEBLO, PIT, ARCH_R, archZ, SIGN, damRock, ROCK_TOP, MUS_BACK_H, MUS_STACK, MUS_KNOLL } from "./place";
 export type { PropKind };
 import { desertSkyTex, planformTex, museumSignTex, paperTex, noteTex, windowTex, doorTex } from "./cpaint";
 
@@ -722,7 +722,7 @@ float lakeY(float x, float z){ x -= ${SET.dam[0].toFixed(1)};
   y += (4.0 * sin(z * 0.07 + x * 0.05) * sin(x * 0.11 - z * 0.03) + 2.5 * sin(z * 0.19 + 1.3 * x * 0.1)) * sst(14.0, 30.0, d);
   y += 25.0 * sst(${(CANYON_H + 30).toFixed(1)}, 400.0, d * 0.55 + 14.0) * (0.6 + 0.4 * sin(z * 0.01 + x * 0.007));
   float zz = z + 5.0 * sin(x * 0.29 + 0.4), xx = x + 1.6 * sin(z * 0.21 + 1.2);
-  y += (3.6 * sin(zz * 0.15) * sin(xx * 0.31 + 1.0) + 2.1 * sin(zz * 0.36 + 2.0) * sin(xx * 0.72 + 0.3) + 1.0 * sin(zz * 0.8 + 0.5) * sin(xx * 1.6 + 1.3)) * sst(14.5, 19.0, d) * (1.0 - sst(178.0, 196.0, d));
+  y += (4.4 * sin(zz * 0.15) * sin(xx * 0.31 + 1.0) + 1.7 * sin(zz * 0.36 + 2.0) * sin(xx * 0.72 + 0.3) + 0.3 * sin(zz * 0.8 + 0.5) * sin(xx * 1.6 + 1.3)) * sst(14.5, 19.0, d) * (1.0 - sst(${ROCK_TOP[0].toFixed(1)}, ${ROCK_TOP[1].toFixed(1)}, d));
   return y; }`;
 const ROCK = [hex("#7a5a46"), hex("#6a4c3c"), hex("#8a6a52")];
 const damCol = (x: number, z: number, out: THREE.Color) => { const n = clamp01(0.5 + 0.3 * Math.sin(z * 0.031 + x * 0.02) * Math.sin(x * 0.05 - 0.3) + 0.2 * Math.sin(z * 0.09 + 2) * Math.sin(x * 0.07 + 1));
@@ -741,7 +741,7 @@ export function buildDam(): DamSet {
     for (let j = 0; j < zs.length - 1; j++) for (let i = 0; i < NX - 1; i++) { const a = j * NX + i, b = a + 1, c = a + NX, d = c + 1; idx.push(a, c, b, b, c, d); }
     const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
     const nrm = g.attributes.normal as THREE.BufferAttribute, col = new Float32Array(pos.length), t = new THREE.Color(), DUST = hex("#a88d72"), VARN = hex("#4a362c"), HOLLOW = hex("#4c3a30"), BOSS = hex("#b08c70"), t2 = new THREE.Color();
-    for (let i = 0; i < pos.length / 3; i++) { const x = pos[i * 3], z = pos[i * 3 + 2], c0 = 6 * Math.sin(z * 0.013) + 3 * Math.sin(z * 0.041 + 1), wall = sstep(14.5, 19, Math.abs(x - c0)) * (1 - sstep(178, 196, Math.abs(x - c0)));
+    for (let i = 0; i < pos.length / 3; i++) { const x = pos[i * 3], z = pos[i * 3 + 2], c0 = 6 * Math.sin(z * 0.013) + 3 * Math.sin(z * 0.041 + 1), wall = sstep(14.5, 19, Math.abs(x - c0)) * (1 - sstep(ROCK_TOP[0], ROCK_TOP[1], Math.abs(x - c0)));
       damCol(x, z, t); const b = clamp01(0.5 + damRock(x, z) / 9), ny = nrm.getY(i);
       t.lerp(t2.copy(HOLLOW).lerp(BOSS, b), wall * 0.7);
       t.lerp(VARN, wall * 0.45 * sstep(0.25, 0.75, Math.sin(z * 0.045 + 1.3) * Math.sin(x * 0.09 - 0.7) + 0.35 * Math.sin(z * 0.11) * Math.sin(x * 0.23 + 2)));

@@ -254,7 +254,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Two fishermen grabbed its lines, but it tore free: side-on, the car hanging low over the sand with its two handling lines
   // knotted to the bow ring under its nose; the two fishermen near us leaning back hauling on them, facing it; on "tore" the
   // blimp lifts and the lines run up out of their hands
-  fish: (s, f) => { const ft = TEAR(), up = clamp01((f - ft) / 26), H = TU("FI", [9, 1.3, 0.3, 1.5, 56, 0.78, 2.4, 1.0, 0]);
+  fish: (s, f) => { const ft = TEAR(), up = clamp01((f - ft) / 26), H = TU("FI", [9, 1.3, 0.3, 1.5, 56, 0.78, 2.4, 2.2, 0]);
+    // (Contact review 5, round 6: the car's lower outrigger bar ran along the hat brim and through the blond head) the car now
+    // hangs 1.2 m higher over the sand, so both outrigger bars run well above the hat crown and the blond head
     // (Contact review 3: the lines ran off the top-left corner to nothing, so they read as two bamboo poles) from the land side,
     // facing the car's glazed bow as it hangs low over the sand, the envelope above it: the two handling lines are knotted to the
     // bow and run out in a V to the two men, one each side, hauling (each line ends in his hands, clear of both heads)
@@ -318,10 +320,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       // over a bare asphalt bottom; the line says "ran") from the far kerb's lawn, square to the car's door side: the two firemen
       // RUN in from the left, leaning in, long strides, straight at the open door; the engine and its propeller stay out past the
       // right edge; kerb, lawn and grass near the lens fill the bottom
-      const u = u01(s, f), H = TU("FR", [-2.6, 0.5, 11.2, -1.7, 0.25, 0, 46, -2.85, 1.75, 1.75, 0.65, 0.5, 0.6, 2.6, -0.6, 3.0, 1.0, 2.5, 0.5]), ph = t(f) * 1.35, run = H[9] * (1 - Math.pow(1 - u, 1.6));
+      const u = u01(s, f), H = TU("FR", [-2.6, 1.8, 11.2, -1.7, -0.3, 0, 46, -2.6, 3.5, 1.35, 0.65, 0.5, 0.6, 4.3, -0.75, 4.6, 1.0, 4.0, 0.45]), ph = t(f) * 1.35, run = H[9] * (1 - Math.pow(1 - u, 1.6));
       const p1 = add(d, H[7] + run, 0, H[8]), p2 = add(d, H[7] - H[10] + run * 0.97, 0, H[8] + H[12]), cp = CT(d, H);
       const runner = (ph0: number) => ({ tilt: -0.13, side: { phase: ph0 % 1, mirror: false, stride: 1.45, stomp: 1.1 } });
-      return { light: "street", set: "street", dof: 0.1, focus: head(p1), shadowR: 50, blimp: q, blimpCrop: true,
+      // (Contact review 5, round 6: the porthole row sat on both helmets and giant cut-off "NA" letters filled the top) the lens is
+      // 1.3 m higher and the runners 1.75 m nearer it, so their helmets pass well below the portholes against the hull's lower
+      // skin; the envelope is plain in this beat, as in B
+      return { light: "street", set: "street", dof: 0.1, focus: head(p1), shadowR: 50, blimp: { ...q, plain: true }, blimpCrop: true,
         people: [P("fire1", gS(p1[0] - SET.street[0], p1[2]), "shock", 0, runner(ph)), P("fire2", gS(p2[0] - SET.street[0], p2[2]), "shock", 0, runner(ph + 0.5))],
         fore: [{ k: "grass", p: fgPt(cp.pos, cp.look, H[13], H[14], gS, SET.street[0]), s: 0.6 }, { k: "grass", p: fgPt(cp.pos, cp.look, H[17], H[18], gS, SET.street[0]), s: 0.5 }, { k: "bush", p: fgPt(cp.pos, cp.look, H[15], H[16], gS, SET.street[0]), s: 0.6 }],
         cam: mv(s, f, cp, slide(cp, H[11], 0, 0)), subjects: [["the fireman", head(p1, 1.45), 0.25], ["the second fireman", head(p2, 1.45), 0.25], ["the door", add(d, 0, 1, 0), 0.3]] }; }
