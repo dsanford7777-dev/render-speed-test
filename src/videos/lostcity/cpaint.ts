@@ -31,12 +31,22 @@ export const planformTex = () => ctex("lmPlanform5", 512, 512, (g) => {
   g.beginPath(); g.ellipse(X(-4.6), Y(-18.4), 1.9 * SX, 2.0 * SY, 0.3, 0, 6.3); g.fill();
 });
 
-/** a 1924 newspaper's front page: masthead, the big headline THE LOST CITY, a drawing of the ruins, columns of grey "text" */
-export const paperTex = () => ctex("lcPaper", 700, 900, (g, r) => {
+/** a 1924 newspaper's front page: an unnamed masthead, the big headline THE LOST CITY, a drawing of the ruins, columns of grey
+ *  "text". (Lost City review 3, fault 20: the masthead "The Evening Review" named a paper that is not in factcheck.md) the
+ *  masthead carries no name: an ornamental band (rules, a centre star, scrollwork) with a dateline row of grey "type" under it */
+export const paperTex = () => ctex("lcPaper2", 700, 900, (g, r) => {
   g.fillStyle = "#ece4cf"; g.fillRect(0, 0, 700, 900);
   g.fillStyle = "#2a2622"; g.textAlign = "center"; g.textBaseline = "middle";
-  g.font = "700 54px Georgia, serif"; g.fillText("The Evening Review", 350, 58, 640);
-  g.fillRect(30, 96, 640, 5); g.fillRect(30, 106, 640, 2);
+  g.fillRect(30, 22, 640, 3); g.fillRect(30, 29, 640, 1.5);
+  // the centre star and two scrolls either side of it
+  const star = (cx: number, cy: number, R: number) => { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? R * 0.42 : R; g.lineTo(cx + rr * Math.cos(a), cy + rr * Math.sin(a)); } g.closePath(); g.fill(); };
+  star(350, 56, 22);
+  g.strokeStyle = "#2a2622"; g.lineWidth = 4; g.lineCap = "round";
+  for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(350 + sd * 36, 56); g.bezierCurveTo(350 + sd * 110, 30, 350 + sd * 170, 82, 350 + sd * 260, 56); g.stroke();
+    g.beginPath(); g.arc(350 + sd * 270, 56, 9, 0, 6.3); g.stroke(); star(350 + sd * 300, 56, 9); }
+  g.fillRect(30, 84, 640, 1.5);
+  for (let i = 0; i < 3; i++) { g.fillStyle = "rgba(42,38,34,0.45)"; g.fillRect(40 + i * 225, 89, 170, 4); }
+  g.fillStyle = "#2a2622"; g.fillRect(30, 96, 640, 5); g.fillRect(30, 106, 640, 2);
   g.font = "900 118px Montserrat, sans-serif"; g.fillText("THE LOST", 350, 200, 650); g.fillText("CITY", 350, 318, 650);
   g.fillRect(30, 388, 640, 3);
   // a drawing: low ruined walls on a flat under a hill

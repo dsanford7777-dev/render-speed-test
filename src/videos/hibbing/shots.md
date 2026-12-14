@@ -4,7 +4,7 @@
 |---|---|---|---|---|---|
 | 1 | hookA | 0-54 | 0:00.0-0:01.8 | moves | In Minnesota, a mining company told |
 | 2 | hookA2 | 55-112 | 0:01.8-0:03.8 | still | a whole town it could stay. |
-| 3 | hookB | 113-205 | 0:03.8-0:06.9 | still, whip | Several years later, that town was rolling down the road. |
+| 3 | hookB | 113-205 | 0:03.8-0:06.9 | moves, whip | Several years later, that town was rolling down the road. |
 | 4 | town | 206-283 | 0:06.9-0:09.5 | moves | Hibbing sat on iron ore, and by the 1910s |
 | 5 | pit | 284-400 | 0:09.5-0:13.4 | still, whip | the Oliver Iron Mining Company's open pit surrounded it on three sides. |
 | 6 | y1912 | 401-499 | 0:13.4-0:16.7 | moves, whip | In 1912, the company said it had no plans to move the town. |
@@ -23,7 +23,7 @@
 | 19 | legend | 1241-1334 | 0:41.4-0:44.5 | moves, whip | Minnesota's historical society calls those stories legends. |
 | 20 | save | 1335-1401 | 0:44.5-0:46.7 | moves | But moving the town didn't save the old one. |
 | 21 | bought | 1402-1511 | 0:46.7-0:50.4 | moves | The company came back for what was left of North Hibbing, bought it up and cleared it. |
-| 22 | hullrust | 1512-1601 | 0:50.4-0:53.4 | still, whip | Today part of old Hibbing lies inside the Hull-Rust mine, |
-| 23 | canyon | 1602-1671 | 0:53.4-0:55.7 | still | a pit people call the Grand Canyon of the North. |
+| 22 | hullrust | 1512-1601 | 0:50.4-0:53.4 | moves, whip | Today part of old Hibbing lies inside the Hull-Rust mine, |
+| 23 | canyon | 1602-1671 | 0:53.4-0:55.7 | moves | a pit people call the Grand Canyon of the North. |
 | 24 | view | 1672-1744 | 0:55.7-0:58.2 | still | You can stand at the edge and look down at where part of Hibbing |
 | 25 | end | 1745-1898 | 0:58.2-1:03.3 | moves | used to be. Would you have moved? |

@@ -71,7 +71,7 @@ export const VIEW = { z: -150.6, railY: 1.05 };
 // ---- the room ----
 export const ROOM = { w: 6.4, z0: -6, z1: 4.0, h: 3.8 };
 export const DESK = { x: 0.0, z: 1.6, y: 0.78, w: 2.0, d: 0.9 };
-export const BOARD = { x: -1.6, y: 1.75, z: 3.92, w: 2.2, h: 1.5 };
+export const BOARD = { x: -1.6, y: 1.75, z: 3.92, w: 1.76, h: 1.2 }; // (round 7: 2.2 x 1.5 -> 1.76 x 1.2, so y1918 can come close with the map whole and the agent big beside it)
 
 export const groundY = (set: SetKey, x: number, z: number) => set === "town" ? pitY(TOWN_P, x - SET.town[0], z) : set === "today" ? pitY(TODAY_P, x - SET.today[0], z) : 0;
 export const SUN: V3 = [-0.4, 0.78, -0.5];

@@ -27,6 +27,8 @@ export const ST = { x: 245, z: 300, r: 70, y: -27 };
 export const LC = ST;
 /** the museum's hilltop pad, Overton */
 export const MUS = { x: 500, z: 1100, r: 42, y: 25 };
+/** how far the museum's knoll lifts its yard over the old pad (metres) */
+export const MUS_KNOLL = 11;
 /** the small house on the ridge above the terrace (stays above the lake) */
 export const RIDGE = { x: 334, z: 300 };
 /** the Muddy River's level before the dam (the channel bottom is at -62) */
@@ -54,6 +56,17 @@ export const lakeY = (x: number, z: number) => {
   // the museum's hilltop pad in Overton (level, its edge rounding down into the hill)
   const md = Math.hypot(x - MUS.x, z - MUS.z), km = 1 - sstep(MUS.r * 0.7, MUS.r * 1.6, md);
   y = y * (1 - km) + (MUS.y + 0.004 * (x - MUS.x)) * km;
+  // (round-4 group 11, review 3 N21: "on a hill in Overton" showed no hill: the pad was a shelf cut into the slope, the land
+  // rising behind it) the pad stands on its own knoll: its yard (34 m round to the west, south and east: every other museum
+  // shot's ground) is lifted MUS_KNOLL m and the knoll's sides fall away all round to the old ground by about 60 m out (inside
+  // the fine ground sheet's sunk margin)
+  // its north side (behind the building's north end, where no other shot stands) falls away close to the building, so from
+  // down that slope the museum stands at the top of the hill
+  // (a concave profile there, steepest at the brow, so the brow hides little of the building from down the slope); its south
+  // side's top reaches out to 57 m (the rebuilt pueblo's and pit house's yard, where shot 21's far worker stands)
+  const tn = md > 1e-3 ? clamp01((z - MUS.z) / md) : 0, ts = md > 1e-3 ? clamp01((MUS.z - z) / md) : 0, rf = 34 - 18 * tn * tn + 23 * ts * ts, rk = 62 - 4 * tn * tn + 10 * ts * ts;
+  const ku = clamp01((md - rf) / (rk - rf)), pS = 1 - ku * ku * (3 - 2 * ku), pN = (1 - ku) * (1 - ku);
+  y += MUS_KNOLL * (pS + (pN - pS) * tn * tn);
   return y;
 };
 /** the same in GLSL (for the water: depth under the surface, the shore's edge) */
@@ -82,19 +95,44 @@ export const damY = (x: number, z: number) => { const c = 6 * Math.sin(z * 0.013
   // walls: steep, bulging, rounded (no strata), up to a rough rim, then rolling desert
   let y = d < 14 ? 0 : Math.min(CANYON_H, (d - 14) / 0.55); y += (4 * Math.sin(z * 0.07 + x * 0.05) * Math.sin(x * 0.11 - z * 0.03) + 2.5 * Math.sin(z * 0.19 + 1.3 * x * 0.1)) * sstep(14, 30, d);
   y += 25 * sstep(CANYON_H + 30, 400, d * 0.55 + 14) * (0.6 + 0.4 * Math.sin(z * 0.01 + x * 0.007));
-  return y; };
+  return y + damRock(x, z) * sstep(14.5, 19, d) * (1 - sstep(ROCK_TOP[0], ROCK_TOP[1], d)); };
+/** (Lost City review 3, N15: both canyon walls read as smooth flat brown slabs, cardboard) rounded rock bosses on the walls only (from the waterline to the rim; the desert above stays smooth) at
+ *  three sizes (about 40, 17 and 8 m across on the face), products of sines on a lightly warped grid, so they are round on the
+ *  61-degree face (x is squeezed about 2:1 by the slope) and never run in long slanted ridges or ruled lines. Mirrored in damGLSL */
+// (Lost City review 4, new fault 5: from high over the canyon the walls read as crumpled foil with needle-spike skylines) the
+// bosses had run on past the rim (d 66) across the flat desert top to d 178, where their 4-9 m bumps stood up as spikes along
+// both skylines: they now stop at the rim (ROCK_TOP, d 58-70), and the smallest bosses are cut to a trace, the big ones grown,
+// so what is left reads as large round lumps at a distance
+export const ROCK_TOP: [number, number] = [58, 70];
+export const damRock = (x: number, z: number) => { const zz = z + 5 * Math.sin(x * 0.29 + 0.4), xx = x + 1.6 * Math.sin(z * 0.21 + 1.2);
+  return 4.4 * Math.sin(zz * 0.15) * Math.sin(xx * 0.31 + 1) + 1.7 * Math.sin(zz * 0.36 + 2) * Math.sin(xx * 0.72 + 0.3) + 0.3 * Math.sin(zz * 0.8 + 0.5) * Math.sin(xx * 1.6 + 1.3); };
 
 // ---- the houses (plans shared by the sets and the story) ----
 /** a house of rooms: nx by nz cells of `cell` metres round (cx, cz), turned ry; rooms in `skip` left out; `two`: a second storey */
-export type Plan = { cx: number; cz: number; nx: number; nz: number; cell: number; ry: number; skip: Set<string>; two: Set<string> };
+export type Plan = { cx: number; cz: number; nx: number; nz: number; cell: number; ry: number; skip: Set<string>; two: Set<string>;
+  /** as a ruin: its walls' lowest height and the extra up to the tallest (metres), and the share of wall pieces fallen away */ ruinH?: [number, number]; gap?: number;
+  /** as a ruin: its stones' size (1 = the city's rubble; bigger: no rubble mound along the feet) and a packed-earth floor colour in every room */ stoneS?: number; floor?: string };
 export const BIG: Plan = { cx: LC.x + 6, cz: LC.z + 4, nx: 12, nz: 11, cell: 2.6, ry: 0.06,
   skip: new Set(["0,0", "1,0", "0,1", "9,10", "8,10", "9,9", "0,10", "9,0", "4,5", "5,5", "4,6", "5,6", "4,4", "5,4"]), two: new Set(["6,7", "7,7", "6,8", "7,8", "8,7", "8,8", "1,3", "2,3", "1,4", "2,4"]) };
-export const SMALL: Plan = { cx: LC.x + 30, cz: LC.z - 26, nx: 6, nz: 4, cell: 2.5, ry: -0.08, skip: new Set(), two: new Set() };
+// (Lost City review 3, shot 6: "houses of 20 rooms" read as an even rubble field) the small house's walls stand taller and
+// nearly whole (a few fallen pieces for doorways), of bigger blocks (not pebbles), with dark packed-earth floors, so its 20 rooms
+// (4 across, 5 deep) read as rooms
+// (Lost City review 4, faults 21 + new 2: shot 6 is now low and near, so) its walls stand waist-high, not chest-high: from a
+// low camera a chest-high wall hides the room behind it, and the house read as one heap of stones
+export const SMALL: Plan = { cx: LC.x + 30, cz: LC.z - 26, nx: 4, nz: 5, cell: 2.3, ry: -0.08, skip: new Set(), two: new Set(), ruinH: [0.62, 0.25], gap: 0.1, stoneS: 1.7, floor: "#9a7b5c" };
+// (Lost City review 3, shot 7: "one with over 100" read as a pebble maze) the same big house as shot 7 sees it: its 118 rooms
+// with walls standing chest-high and nearly whole, of big blocks, and a packed-earth floor in every room (as SMALL), so the
+// whole block reads as one house of very many rooms round its open plaza. Only shot 7 shows it (St3 bigRooms)
+export const BIG_ROOMS: Plan = { ...BIG, ruinH: [1.0, 0.45], gap: 0.1, stoneS: 1.7, floor: "#9a7b5c" };
 export const RIDGEP: Plan = { cx: RIDGE.x, cz: RIDGE.z, nx: 3, nz: 2, cell: 2.4, ry: 0.2, skip: new Set(), two: new Set() };
 /** a cell's centre (world, set-local lake) */
 export const cellAt = (P: Plan, i: number, k: number): [number, number] => { const lx = (i - (P.nx - 1) / 2) * P.cell, lz = (k - (P.nz - 1) / 2) * P.cell, c = Math.cos(P.ry), s = Math.sin(P.ry);
   return [P.cx + lx * c - lz * s, P.cz + lx * s + lz * c]; };
-export type PropKind = "shovel" | "sifter" | "barrow" | "pot" | "notebook" | "paper" | "crate" | "bricks" | "brick" | "tent" | "grip" | "pencil" | "stone" | "newwall" | "heap" | "flag";
+export type PropKind = "shovel" | "sifter" | "barrow" | "pot" | "notebook" | "paper" | "crate" | "bricks" | "brick" | "tent" | "grip" | "pencil" | "stone" | "newwall" | "heap" | "flag" | "ruin" | "agave";
+/** the half-built museum's back wall height (a few courses up: the museum shot lays the next course on it) */
+export const MUS_BACK_H = 0.85;
+/** a stack of mud bricks in the yard north of the half-built museum (the museum shot's first picture: x, z) */
+export const MUS_STACK: [number, number] = [MUS.x - 0.85, MUS.z + 14.4];
 export const MUS_DOOR: [number, number] = [MUS.x - 6.2, MUS.z];
 export const RE_PUEBLO: Plan = { cx: MUS.x - 4, cz: MUS.z - 21, nx: 3, nz: 2, cell: 2.5, ry: 0, skip: new Set(), two: new Set(["2,0", "2,1"]) };
 export const PIT: [number, number] = [MUS.x + 5, MUS.z - 31];

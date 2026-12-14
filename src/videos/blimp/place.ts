@@ -63,6 +63,15 @@ export const ROOM = { w: 6.4, d: 5.2, h: 3.0 };
 export const HALL = { w: 40, d: 50, h: 14 };
 /** the control car on its stand in the hall (its floor's middle) */
 export const CAR_MU: V3 = [0, 0.5, 0];
+/** how far the museum car stands up off its plinth on its two cradles, so its boat-shaped belly shows (Contact review 3, round 4) */
+export const MU_LIFT = 0.35;
+/** (round 4 group 12) the visitors' bench near museum A's lens: x, z on the hall floor and its yaw */
+/** (round 4 group 12) the hanging model of the L-8 in the hall: x, y, z, yaw, scale. Lower and smaller than before so it sits
+ *  whole between the frame top and the car in museum A, and whole under the PENSACOLA pill in museum B (Contact review 3, #25) */
+export const MU_MODEL: [number, number, number, number, number] = [-3, 5.8, -4, 0.6, 0.12];
+export const MU_BENCH: [number, number, number] = [9.5, 4.5, 1.84];
+/** (round 5 group 3) a second bench near museum B's lens (bottom right of that frame): x, z, yaw */
+export const MU_BENCH2: [number, number, number] = [13.2, 18.1, 0.69];
 
 export const SUN_DAY: V3 = [0.5, 0.7, 0.45];
 
@@ -79,9 +88,24 @@ export type BlimpPose = { p: V3; yaw: number; pitch?: number; roll?: number;
   /** props turning (0 stopped) */ prop?: number;
   /** the two depth charges on their racks (left, right) */ charges?: [boolean, boolean];
   /** the control car alone (the museum): no envelope, fins, engines */ carOnly?: boolean;
+  /** (round 4 group 12) with carOnly: the car keeps its two engines on their outriggers, props stopped (no depth charges), so
+   *  on its museum stand it reads as an airship's gondola, not a bus or RV body (Contact review 3, R1-31) */ withEngines?: boolean;
   /** the car's inside lit for a shot from inside it */ inside?: boolean;
+  /** the instrument panel and its console left out (a camera standing where they are, looking aft at the pilot) */ noDash?: boolean;
+  /** the pilot's seat left out (a camera standing just above it, looking aft at Adams at the radio) */ noPilotSeat?: boolean;
   /** the radio's headset and hand microphone hung up on their hooks (nobody using them) */ hung?: boolean;
-  /** close on the board by the door where the two life jackets hung (its hooks empty) */ jackets?: boolean };
+  /** the envelope without its lettering (crumpled letters seen edge-on read as black holes or an eye: Contact review 3) */ plain?: boolean;
+  /** the envelope and fins cast no shadow (Contact review 3: its shadow lay as a flat grey slab over the sand under it) */ softShadow?: boolean;
+  /** close on the board by the door where the two life jackets hung (its hooks empty) */ jackets?: boolean;
+  /** the life-jacket board and its hooks left out (Contact review 3: in the raft shot it was cut by the edge and gave the
+   *  missing-jackets reveal away two lines early) */ noBoard?: boolean;
+  /** the three parachute packs and their rack left out (round 5: seen through the open door in the firemen's shot, a pack sat
+   *  right over a fireman's helmet, and it gave the next line's reveal away) */ noChutes?: boolean;
+  /** Adams's seat left out (round 5: in the radio close its back, cut by the frame edge, read as a brown slab) */ noRadioSeat?: boolean;
+  /** the life raft left out (Contact review 3, round 4: in the jacket-board close its corner showed cut by the right edge) */ noRaft?: boolean;
+  /** the helm and its post left out (Contact review 3, round 4: a camera standing just aft of the windscreen, looking down the
+   *  car, had it cut across the bottom edge) */ noHelm?: boolean;
+  /** the seat cushions take no window-sun patch: one even brown (round 6: a sunlit patch on the near cushion in missing A read as an orange stain) */ seatShade?: boolean };
 /** a point in the blimp's own frame to the world */
 export const bw = (q: BlimpPose, l: V3): V3 => {
   const [x0, y0, z0] = l, pi = q.pitch ?? 0, ro = q.roll ?? 0, ya = q.yaw;

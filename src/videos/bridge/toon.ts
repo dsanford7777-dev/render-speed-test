@@ -41,6 +41,8 @@ export type Outfit = {
    *  that comes down only at the temples (front) or behind the ear (profile), with no scalloped dips. With the default the
    *  brows land on the hair and the fringe cuts the tops of the eyes, so the hair reads as a cap with brows painted on it
    *  (Sinks review 6). Pair it with `browY`. */ hairTop?: number;
+  /** hat "hardhat"/"minerhat": the hat pushed back on the head, this far up (fraction of the head's height), so the forehead and brows
+   *  show under the brim (a hard hat sits so low that no brow fits under it: raised sad brows were dropped, oldman round 5) */ hatUp?: number;
   /** how far above the eyes the brows sit (face units; default 20, 17 under a brim) */ browY?: number;
   /** brows drawn in this colour, an even width (default: ink, or a mid tone on dark hair). For fair hair, a shade of the hair:
    *  ink brows on a blond head read heavy and cross (Sinks review 7) */ browCol?: string;
@@ -301,7 +303,7 @@ const DEF_LIGHT = rad(-120);
 
 // ---------------- faces ----------------
 export type Expr = "neutral" | "stern" | "grin" | "laugh" | "whistle" | "nervous" | "shock" | "relief" | "relief_open" | "dazed"
-  | "pained" | "smile" | "smile_closed" | "lick" | "set" | "pray" | "resolve" | "firm" | "angry" | "beam" | "sly" | "weary" | "talk";
+  | "pained" | "smile" | "smile_closed" | "lick" | "set" | "pray" | "resolve" | "firm" | "angry" | "beam" | "sly" | "weary" | "talk" | "sad";
 type EyeK = "dot" | "small" | "lid" | "slit" | "happy" | "dash" | "squeeze" | "shock" | "shockHalf" | "spiral";
 type MouthK = "dash" | "frown" | "smirk" | "smile" | "smileWide" | "grin" | "laugh" | "o" | "O" | "wave" | "teeth" | "lick";
 /** eyes [back, front], brows [inner, outer] offsets in u (+ = down), mouth kind */
@@ -341,6 +343,9 @@ const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: Mou
   // speaking (blimp contact review 1: a dash mouth on the man the line says "radioed" read as silent): eyes open, brows level,
   // the mouth a small open "o"
   talk: { eye: ["dot", "dot"], brow: [0, 0], mouth: "o" },
+  // grief (oldman round 5): eyes wide open, the brows' inner ends raised and the outer ends down, the mouth turned down. `weary`'s
+  // half-shut lids read as bored (and slid to the side as an eye-roll); this one reads as sad
+  sad: { eye: ["dot", "dot"], brow: [-4, 0.5], mouth: "frown" },
 };
 const halfLid = (k: EyeK): EyeK => (k === "dot" || k === "small" ? "lid" : k === "lid" ? "slit" : k === "shock" ? "shockHalf" : k);
 const eyeKind = (k: EyeK, lid: number): EyeK =>
@@ -518,7 +523,7 @@ const brimBottom = (o: Outfit, H: Blob, hc: number): number | undefined => {
   if (o.hat === "fire") return hc - H.b + 0.3 * HH + 1.5 * u + 0.07 * HH + ow / 2 + tip;
   // a work hard hat's brim (the ellipse 1.5u under the dome's cut line, half-height 0.055 HH; Old Man contact review 2: brows
   // were drawn on the hard hat above its brim)
-  if (o.hat === "hardhat" || o.hat === "minerhat") return hc - H.b + 0.3 * HH + 1.5 * u + 0.055 * HH + ow / 2 + tip;
+  if (o.hat === "hardhat" || o.hat === "minerhat") return hc - H.b + (0.3 - (o.hatUp ?? 0)) * HH + 1.5 * u + 0.055 * HH + ow / 2 + tip;
   return undefined;
 };
 const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, light: number, seed: number, facing: number, side: boolean, lv = 0) => {
@@ -713,7 +718,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
   } else if (o.hat === "hardhat" || o.hat === "minerhat" || o.hat === "m1") {
     // a work hard hat (colour = o.cap): a smooth dome with a raised ridge and a brim all round; "minerhat" adds the
     // cap lamp on the front (Lake Peigneur, Nov 21)
-    const hx = cx + 0.5 * H.asym * H.a, yb = crown + 0.3 * HH, wb = 0.52 * W, hd = 0.48 * HH, col = o.cap ?? "#e8c43a";
+    const hx = cx + 0.5 * H.asym * H.a, yb = crown + (0.3 - (o.hatUp ?? 0)) * HH, wb = 0.52 * W, hd = 0.48 * HH, col = o.cap ?? "#e8c43a";
     const dome: P2[] = [];
     for (let i = 0; i <= 16; i++) { const t = (i / 16) * Math.PI; dome.push([hx - wb * Math.cos(t), yb - hd * Math.sin(t)]); }
     const body = R(dome);

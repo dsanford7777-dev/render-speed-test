@@ -10,7 +10,7 @@ import { NOINK } from "../bridge/ink";
 import { Pool, Actor, Fx } from "../bridge/cast";
 import { RopeLine } from "../bridge/rope";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
-import { V3, FPS, SET, SetKey, SUN_DAY, coastY, islandY, streetY, HOUSE_Z } from "./place";
+import { V3, FPS, SET, SetKey, SUN_DAY, coastY, islandY, streetY, HOUSE_Z, HALL, MU_MODEL } from "./place";
 import { buildSets, Sets } from "./bsets";
 import { Blimp } from "./bmodel";
 import type { St3, Person3 } from "./story";
@@ -103,9 +103,10 @@ export class BlWorld {
     R.add(this.blimp.g); this.blimp.g.visible = false;
     // the museum's model of an L-class blimp hanging from the hall's roof on two wires (Contact review 1: the car alone on its
     // stand read as a shipping container; the model says what it hung from)
-    { const mdl = new Blimp(); mdl.pose({ p: [0, 0, 0], yaw: 0, prop: 0, sag: 0, door: 0 }, 0); mdl.g.scale.setScalar(0.16); mdl.g.position.set(SET.museum[0] - 1.5, 7.6, -3.0); mdl.g.rotation.y = 0.35;
-      const wm = new THREE.MeshLambertMaterial({ color: "#2a2a2e" });
-      for (const dx of [-12, 9]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 26, 4), wm); w.position.set(dx, 27, 0); mdl.g.add(w); }
+    { const mdl = new Blimp(); mdl.pose({ p: [0, 0, 0], yaw: 0, prop: 0, sag: 0, door: 0 }, 0); const [mx, my, mz, myaw, ms] = MU_MODEL; mdl.g.scale.setScalar(ms); mdl.g.position.set(SET.museum[0] + mx, my, mz); mdl.g.rotation.y = myaw;
+      // its two wires run from the envelope's top up to the roof trusses (model units: the envelope's top is at y 14)
+      const wm = new THREE.MeshLambertMaterial({ color: "#2a2a2e" }), wTop = (HALL.h - my) / ms, wLen = wTop - 13.5;
+      for (const dx of [-12, 9]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.08 * 0.16 / ms, 0.08 * 0.16 / ms, wLen, 4), wm); w.position.set(dx, 13.5 + wLen / 2, 0); mdl.g.add(w); }
       this.S.museum.add(mdl.g); }
     const rm = new THREE.MeshLambertMaterial({ color: "#c8b48a" });
     for (let i = 0; i < 2; i++) this.ropes.push(new RopeLine(R, rm, 48, 0.035));
@@ -116,7 +117,7 @@ export class BlWorld {
       const mh = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 10), new THREE.MeshLambertMaterial({ color: "#d8dade", emissive: "#d8dade", emissiveIntensity: 0.4 })); mh.position.y = 0.1; mic.add(mh);
       const ms = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.05, 0.02), chr); ms.position.set(0, 0.02, 0.045); mic.add(ms);
       // olive-drab binoculars with pale metal rims, long enough to read as two barrels (Contact review 3 prep: a black pair end-on read as a black disc)
-      const od = new THREE.MeshLambertMaterial({ color: "#5e6b4a" }), bino = new THREE.Group(); for (const x of [-0.05, 0.05]) { const t2 = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.046, 0.2, 12), od); t2.rotation.x = Math.PI / 2; t2.position.x = x; bino.add(t2);
+      const od = new THREE.MeshLambertMaterial({ color: "#5e6b4a", emissive: "#5e6b4a", emissiveIntensity: 0.35 }), bino = new THREE.Group(); for (const x of [-0.05, 0.05]) { const t2 = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.046, 0.2, 12), od); t2.rotation.x = Math.PI / 2; t2.position.x = x; bino.add(t2);
         for (const z of [-0.1, 0.1]) { const rim = new THREE.Mesh(new THREE.TorusGeometry(z > 0 ? 0.044 : 0.034, 0.008, 6, 16), chr); rim.position.set(x, 0, z); bino.add(rim); } }
       const br = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.03, 0.08), od); bino.add(br);
       const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.022, 1, 6), new THREE.MeshLambertMaterial({ color: "#6a4a2a" })); rod.geometry.translate(0, 0.5, 0);
@@ -144,6 +145,13 @@ export class BlWorld {
     const rm = new THREE.MeshLambertMaterial({ color: "#8a8478", flatShading: true });
     mk("rock", 6, () => { const m = new THREE.Mesh(new THREE.DodecahedronGeometry(0.6, 0), rm); m.scale.set(1.3, 0.6, 1); m.position.y = 0.15; const g = new THREE.Group(); g.add(m); return g; });
     const wd = new THREE.MeshLambertMaterial({ color: "#b39c7a", emissive: "#b39c7a", emissiveIntensity: 0.35 });
+    // a white picket fence along a front lawn, 10 m long (its local x), pointed pickets on two rails between square posts
+    const fw = new THREE.MeshLambertMaterial({ color: "#f2eee4", emissive: "#f2eee4", emissiveIntensity: 0.2 });
+    mk("fence", 2, () => { const g = new THREE.Group(); const pk = new THREE.BoxGeometry(0.09, 1.1, 0.03); pk.translate(0, 0.35, 0); const tip = new THREE.ConeGeometry(0.064, 0.14, 4); tip.rotateY(Math.PI / 4); tip.scale(1, 1, 0.33); tip.translate(0, 0.97, 0);
+      for (let x = -5; x <= 5.001; x += 0.17) { const a = new THREE.Mesh(pk, fw); a.position.set(x, 0, 0.03); g.add(a); const b = new THREE.Mesh(tip, fw); b.position.set(x, 0, 0.03); g.add(b); }
+      for (const y of [0.25, 0.7]) { const r = new THREE.Mesh(new THREE.BoxGeometry(10.1, 0.08, 0.04), fw); r.position.set(0, y, -0.01); g.add(r); }
+      for (let x = -5; x <= 5.001; x += 2.5) { const po = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.3, 0.12), fw); po.position.set(x, 0.45, -0.05); g.add(po); }
+      g.traverse((c) => c.layers.set(NOINK)); return g; });
     mk("log", 3, () => { const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 2.6, 8), wd); m.rotation.z = Math.PI / 2; m.position.y = 0.15; g.add(m); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.8, 6), wd); b.rotation.set(0, 0, 0.9); b.position.set(0.6, 0.35, 0.1); g.add(b); return g; });
   }
   private paper!: THREE.Group; private cord!: RopeLine; private propM!: Record<string, THREE.Object3D[]>;
@@ -186,7 +194,7 @@ export class BlWorld {
     for (const k of ["coast", "island"] as const) { const U = S.waters[k].w.U; U.uTime.value = t; U.uSun.value.copy(sunDir); U.uGlare.value = st.glare ?? 1;
       U.uSlick.value.set(st.slick ? st.slick[0] : 0, st.slick ? st.slick[1] : 0, st.slick ? st.slick[2] : 1, st.slick ? st.slick[3] : 0);
       const b = st.boat; U.uWake.value.set(b ? b.p[0] : 0, b ? b.p[2] : 0, b ? 26 : 0, b && b.wake ? b.wake : 0); if (b) U.uWakeD.value.set(Math.cos(b.yaw), -Math.sin(b.yaw)); }
-    S.boat.visible = !!st.boat; if (st.boat) { S.boat.position.set(...st.boat.p); S.boat.rotation.set(0, st.boat.yaw, 0.02 * Math.sin(t * 1.3)); }
+    S.boat.visible = !!st.boat; if (st.boat) { S.boat.position.set(...st.boat.p); S.boat.rotation.set(0, st.boat.yaw, 0.02 * Math.sin(t * 1.3)); const nc = !!st.boat.noCoils, nm = !!st.boat.noMast, nf = !!st.boat.noFoam; S.boat.traverse((c) => { if (c.name === "coil") c.visible = !nc; else if (c.name === "mast") c.visible = !nm; else if (c.name === "foam") c.visible = !nf; }); }
     this.paper.visible = !!st.paper; if (st.paper) { this.paper.position.set(...st.paper.p); this.paper.rotation.set(-0.9, st.paper.yaw, 0); }
     S.charge.visible = !!st.charge; if (st.charge) { S.charge.position.set(...st.charge.p); S.charge.rotation.set(st.charge.r[0], st.charge.r[1], st.charge.r[2]);
       const pf = S.charge.getObjectByName("puff")!, k = st.charge.puff ?? 0; pf.visible = k > 0 && k < 1; pf.traverse((c) => { const mm = (c as THREE.Mesh).material as THREE.MeshLambertMaterial | undefined; if (mm && "opacity" in mm) mm.opacity = 0.55 * (1 - k); }); pf.rotation.set(-st.charge.r[0], 0, -st.charge.r[2]); pf.scale.setScalar(0.6 + 1.6 * k); pf.position.y = -0.25;
@@ -201,7 +209,7 @@ export class BlWorld {
       o.visible = true; o.position.set(...fp.p); o.scale.setScalar(fp.s ?? 1); o.rotation.set(0, fp.yaw ?? i * 1.7, 0); } }
     for (const L2 of Object.values(this.propM)) for (const o of L2) o.visible = false;
     { const used: Record<string, number> = {}; let cord: V3[] | null = null;
-      for (const pr of st.props ?? []) { const k = pr.k, i = used[k] ?? 0; used[k] = i + 1; const o = this.propM[k]?.[i]; if (!o) continue; o.visible = true; o.position.set(...pr.p);
+      for (const pr of st.props ?? []) { const k = pr.k, i = used[k] ?? 0; used[k] = i + 1; const o = this.propM[k]?.[i]; if (!o) continue; o.visible = true; o.position.set(...pr.p); if (k !== "rod") o.scale.setScalar(pr.s ?? 1);
         if (pr.q) { const d = V(pr.q[0] - pr.p[0], pr.q[1] - pr.p[1], pr.q[2] - pr.p[2]); if (k === "rod") { o.scale.set(1, d.length(), 1); o.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); } else o.lookAt(V(...pr.q)); }
         if (k === "rod") { const r2 = this.propM.reel[i]; r2.visible = true; r2.position.set(pr.p[0] + (pr.q![0] - pr.p[0]) * 0.12, pr.p[1] + (pr.q![1] - pr.p[1]) * 0.12 - 0.05, pr.p[2] + (pr.q![2] - pr.p[2]) * 0.12); }
         if (k === "mic" && pr.cord) cord = [pr.p, ...pr.cord]; }
@@ -234,8 +242,8 @@ export class BlWorld {
         const ph = Math.round(q.side.phase * 16) / 16, cw3 = q.side.carry, cy = cw3 ? onCard(V(...cw3)) : null, carry = cy ? [300 + (mirror ? -cy[0] : cy[0]) / SUc, 975 - cy[1] / SUc] as [number, number] : undefined;
         const pw = q.side.point, py = pw ? onCard(V(...pw)) : null, point = py ? [300 + (mirror ? -py[0] : py[0]) / SUc, 975 - py[1] / SUc] as [number, number] : undefined;
         const c23 = q.side.carry2, cy2 = c23 ? onCard(V(...c23)) : null, carry2 = cy2 ? [300 + (mirror ? -cy2[0] : cy2[0]) / SUc, 975 - cy2[1] / SUc] as [number, number] : undefined;
-        const kkey = `S|${w.key}|${q.expr}|${ph}|${bl}|${lt.toFixed(2)}|${carry ? carry.map((x) => Math.round(x / 12)).join(",") : ""}|${point ? point.map((x) => Math.round(x / 12)).join(",") : ""}|${carry2 ? carry2.map((x) => Math.round(x / 12)).join(",") : ""}|${q.side.sit ? "si" : q.side.stand ? "st" : ""}|${q.side.stride ?? 0.8}`;
-        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodySide(p, w.o, { mode: q.side!.sit ? "sit" : q.side!.stand ? "stand" : "march", phase: ph, expr: q.expr, blink: bl, stride: q.side!.stride ?? 0.8, stomp: 0.4, light: lt, seed: w.seed, carry, carry2, point }));
+        const kkey = `S|${w.key}|${q.expr}|${ph}|${bl}|${lt.toFixed(2)}|${carry ? carry.map((x) => Math.round(x / 12)).join(",") : ""}|${point ? point.map((x) => Math.round(x / 12)).join(",") : ""}|${carry2 ? carry2.map((x) => Math.round(x / 12)).join(",") : ""}|${q.side.sit ? "si" : q.side.stand ? "st" : ""}|${q.side.stride ?? 0.8}|${q.side.stomp ?? 0.4}`;
+        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodySide(p, w.o, { mode: q.side!.sit ? "sit" : q.side!.stand ? "stand" : "march", phase: ph, expr: q.expr, blink: bl, stride: q.side!.stride ?? 0.8, stomp: q.side!.stomp ?? 0.4, light: lt, seed: w.seed, carry, carry2, point }));
       } else {
         let hr: [number, number] | undefined, hl: [number, number] | undefined;
         const give = (hc: [number, number]) => { if ((hc[0] >= 0 && !hr) || hl) hr = hc; else hl = hc; };
