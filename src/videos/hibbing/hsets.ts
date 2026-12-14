@@ -565,7 +565,7 @@ export function buildToday(): TodaySet {
 }
 
 export type RoomKind = "office" | "hall" | "archive";
-export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; map: THREE.Mesh; mapMarked: THREE.Mesh; lamp: THREE.PointLight; win: THREE.PointLight; officeDesk: THREE.Group };
+export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; map: THREE.Mesh; mapMarked: THREE.Mesh; board: THREE.Group; lamp: THREE.PointLight; win: THREE.PointLight; officeDesk: THREE.Group };
 /** one room: plaster walls over a wood wainscot, a plank floor, a ceiling, tall windows on the left wall (glass), a panelled door
  *  in a frame with a knob on the right wall; three dressings */
 export function buildRoom(): RoomSet {
@@ -592,11 +592,13 @@ export function buildRoom(): RoomSet {
     b.add(B(ox + x - w / 2 + 0.05, 0.3, z + d / 2 - 0.08, ox + x + w / 2 - 0.05, DESK.y - 0.05, z + d / 2 - 0.04), m); b.build(R, true); };
   // office: the company's map board on the back wall, a desk, the company's name over the board
   let map: THREE.Mesh, mapMarked: THREE.Mesh;
-  const officeDesk = new THREE.Group(); dress.office.add(officeDesk);
+  const officeDesk = new THREE.Group(); dress.office.add(officeDesk); const board = new THREE.Group();
   { const R = dress.office; desk(officeDesk, DESK.x, DESK.z, DESK.w, DESK.d, "#5a3a24");
-    const fb = new Batch(); fb.add(B(ox + BOARD.x - BOARD.w / 2 - 0.08, BOARD.y - BOARD.h / 2 - 0.08, BOARD.z - 0.02, ox + BOARD.x + BOARD.w / 2 + 0.08, BOARD.y + BOARD.h / 2 + 0.08, BOARD.z + 0.04), M("hbMapF", "#3a2416")); fb.build(R, true);
-    map = new THREE.Mesh(new THREE.PlaneGeometry(BOARD.w, BOARD.h), lam("hbMapA", () => ({ map: mapTex(false) }))); map.rotation.y = Math.PI; map.position.set(ox + BOARD.x, BOARD.y, BOARD.z - 0.03); R.add(map);
-    mapMarked = new THREE.Mesh(new THREE.PlaneGeometry(BOARD.w, BOARD.h), lam("hbMapB", () => ({ map: mapTex(true) }))); mapMarked.rotation.y = Math.PI; mapMarked.position.set(ox + BOARD.x, BOARD.y, BOARD.z - 0.031); R.add(mapMarked);
+    // (the board, its frame and both maps in one group, so a shot can leave the whole board out: y1912's view cut it at the edge)
+    R.add(board);
+    const fb = new Batch(); fb.add(B(ox + BOARD.x - BOARD.w / 2 - 0.08, BOARD.y - BOARD.h / 2 - 0.08, BOARD.z - 0.02, ox + BOARD.x + BOARD.w / 2 + 0.08, BOARD.y + BOARD.h / 2 + 0.08, BOARD.z + 0.04), M("hbMapF", "#3a2416")); fb.build(board, true);
+    map = new THREE.Mesh(new THREE.PlaneGeometry(BOARD.w, BOARD.h), lam("hbMapA", () => ({ map: mapTex(false) }))); map.rotation.y = Math.PI; map.position.set(ox + BOARD.x, BOARD.y, BOARD.z - 0.03); board.add(map);
+    mapMarked = new THREE.Mesh(new THREE.PlaneGeometry(BOARD.w, BOARD.h), lam("hbMapB", () => ({ map: mapTex(true) }))); mapMarked.rotation.y = Math.PI; mapMarked.position.set(ox + BOARD.x, BOARD.y, BOARD.z - 0.031); board.add(mapMarked);
     // (no filing cabinet: half hidden behind the desk it read as a grey slab)
   }
   // the village hall: a long council table across the room, chairs, a flag on a pole standing on the floor
@@ -620,7 +622,7 @@ export function buildRoom(): RoomSet {
     b.build(R, true); }
   const lamp = new THREE.PointLight("#ffe2b0", 4, 12, 1.4); lamp.position.set(ox, 3.2, 0.4); G.add(lamp);
   const win = new THREE.PointLight("#e8f0ff", 6, 14, 1.2); win.position.set(ox + W / 2 - 0.8, 2.2, -0.9); G.add(win);
-  noInk(G); return { group: G, dress, map: map!, mapMarked: mapMarked!, lamp, win, officeDesk };
+  noInk(G); return { group: G, dress, map: map!, mapMarked: mapMarked!, board, lamp, win, officeDesk };
 }
 /** a 48-star flag (1912-1959) */
 const usFlag = () => { const c = document.createElement("canvas"); c.width = 380; c.height = 200; const g = c.getContext("2d")!;
