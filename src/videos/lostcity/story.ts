@@ -472,14 +472,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // on the slope across the bottom
   museum: (s0, f) => { const [bi, s] = beat(s0, f, [gs(Wc(9, "hill"))]), W0 = gL(MUS.x - 1.4, MUS.z + 13), o = TU("mu", [6, 4, 3.5, 50, 0.85]), a0 = orb(W0, o[0], o[1], o[2], o[3], o[4]), a = axes(W0, a0);
     const at = (r: number, t: number): V3 => gL(W0[0] + a.rx * r + a.tx * t, W0[2] + a.rz * r + a.tz * t), top = W0[1] + MUS_BACK_H;
-    const o2 = TU("mu2", [-10, 46, 22, 3, 0, 0, 46]), b1: Shot = { pos: add(gL(MUS.x + o2[0], MUS.z + o2[1]), 0, o2[2], 0), look: add(gL(MUS.x + o2[3], MUS.z + o2[4]), 0, o2[5], 0), fov: o2[6], roll: 0 };
-    const b2: Shot = { ...b1, pos: L3(b1.pos, b1.look, 0.04) }, mt = TU("muT", [0.12, 0.8, 5]), n = s.b - s.a, f0 = s.a + mt[0] * n, f1 = s.a + mt[1] * n;
+    const o2 = TU("mu2", [2, 20.5, 7, -1.4, 11.8, 0.3, 46]), b1: Shot = { pos: add(gL(MUS.x + o2[0], MUS.z + o2[1]), 0, o2[2], 0), look: add(gL(MUS.x + o2[3], MUS.z + o2[4]), 0, o2[5], 0), fov: o2[6], roll: 0 };
+    const b2: Shot = { ...b1, pos: L3(b1.pos, b1.look, 0.04) }, mt = TU("muT", [0.12, 0.8, 2]), n = s.b - s.a, f0 = s.a + mt[0] * n, f1 = s.a + mt[1] * n;
     // the crane: up and back on an arc (rising mt[2] m over the straight line at its middle), so it never dips into the slope
     const k = bi === 0 ? smooth((f - f0) / (f1 - f0)) : 1, arc = (A: V3, B: V3): V3 => add(L3(A, B, k), 0, 4 * k * (1 - k) * mt[2], 0);
     const o3 = TU("mu3", [-24, 58, 12, 3.2, 0, 1.6, 44]), h1: Shot = { pos: add(gL(MUS.x + o3[0], MUS.z + o3[1]), 0, o3[2], 0), look: add(gL(MUS.x + o3[3], MUS.z + o3[4]), 0, o3[5], 0), fov: o3[6], roll: 0 };
     const h2: Shot = { ...h1, pos: L3(h1.pos, h1.look, 0.03) };
     const c: Cam = bi === 1 ? full(mv(s, f, h1, h2)) : f < f1 ? { pos: arc(a0.pos, b1.pos), look: L3(a0.look, b1.look, k), fov: a0.fov! + (b1.fov! - a0.fov!) * k, roll: 0 } : full(move(b1, b2, f, f1, s.b, (x) => x));
-    const m1 = at(-0.45, -0.62), m2 = at(0.62, -1.9);
+    const m1 = at(-0.45, -0.62), m2 = at(0.75, -1.9);
     // the laying man: a brick in both hands comes down onto the wall's top over the first part of the shot, then sits there
     const u = smooth(u01(s, f) / 0.3), lb: V3 = [...at(-0.42 + 0.18 * (1 - u), -0.04)].map((v, i) => (i === 1 ? top + 0.064 + 0.14 * (1 - u) : v)) as V3;
     const hb = [add(lb, a.rx * 0.2, 0.02, a.rz * 0.2), add(lb, -a.rx * 0.2, 0.02, -a.rz * 0.2)];
