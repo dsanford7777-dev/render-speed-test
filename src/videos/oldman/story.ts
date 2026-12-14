@@ -88,6 +88,8 @@ export type St3 = {
   palm?: { p: V3; rx: number; ry?: number };
   /** the bosun's chair: the plank's two ends and the ring the ropes meet at (the cable ends on the ring) */
   chair?: { a: V3; b: V3; ring: V3 };
+  /** a view from far above the valley: the plaza's pad and the bridge are left out (from 366 m up they read as white cards) */
+  far?: boolean;
   /** the May 2003 cloud bank across the mountainside */
   clouds?: boolean;
   people?: Person3[]; subjects?: [string, V3, number][];
@@ -286,17 +288,20 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       return { light: "summer", dof: 0.02, focus: FC, cam, face: "bare", subjects: [["the face", FACE_PT, 5]] }; }
     // from out over the notch and a little above the face (contact review 3: not the hook's low view up the slab's edge): the
     // profile against the forest far below, the face above the captions
-    const cam = move({ pos: FL(-14, 6, -45), look: FL(-4, -10.9, 0), fov: 48 }, { pos: FL(-13.4, 5.8, -43), look: FL(-4, -10.9, 0), fov: 48 }, f, L2, s.b);
+    // (contact review 3: the CANNON MOUNTAIN pill sat on the forehead: pulled back 1.8x, the face smaller and lower, a real gap under the pill)
+    const cam = move({ pos: FL(-21.8, 19.3, -80.2), look: FL(-4, -9.3, 0), fov: 48 }, { pos: FL(-20.8, 18.9, -76.6), look: FL(-4, -9.3, 0), fov: 48 }, f, L2, s.b);
     return { light: "summer", dof: 0.0, focus: FC, cam, fogNear: 900, fogFar: 5200, face: "bare", subjects: [["the face", FACE_PT, 5]] }; },
   // 40 feet tall, 1,200 feet up.: the face in profile with a hiker on the forehead's top pointing down at it (his size against
   // its 40 feet); on "1,200 feet up" a whip to the view from the forehead's top: the brow's rock in front, and far below it the
   // lake, the forest and the highway
   tall: (s, f) => {
-    if (f < TL2) { const T = onTop(-1.6, -3.0), cam = move({ pos: FL(-9.5, -3.2, -33), look: FL(-2.6, -2.2, 0), fov: 34 }, { pos: FL(-9.0, -3.1, -31), look: FL(-2.6, -2.2, 0), fov: 34 }, f, s.a, TL2);
+    // (contact review 3: the chin was cut by the bottom edge and the caption ran across the face: pulled back to 70 m, the whole
+    // face, brow to chin, between the stamp band and the caption, the hiker on its top)
+    if (f < TL2) { const T = onTop(-1.6, -3.0), cam = move({ pos: FL(-18.4, -2.7, -75.5), look: FL(-2.6, -11, 0), fov: 34 }, { pos: FL(-17.6, -2.6, -73.2), look: FL(-2.6, -11, 0), fov: 34 }, f, s.a, TL2);
       return { light: "summer", dof: 0.0, focus: FC, cam, people: [P("hiker", T.p, "smile", 0, { y0: T.y0, extra: true, side: { phase: 0, mirror: true, stand: true, point: FL(-4.6, -2.6, -3.4) } })],
         subjects: [["the face", FACE_PT, 5]] }; }
-    const tg: V3 = [LAKE.x + 10, 0, LAKE.z + 60], cam = move({ pos: FL(-3.6, 0.2, -2.6), look: tg, fov: 50 }, { pos: FL(-3.9, 0.1, -2.7), look: tg, fov: 48 }, f, TL2, s.b);
-    return { light: "summer", dof: 0.0, focus: tg, cam, rods: false, subjects: [["the lake far below", tg, 30]] }; },
+    const tg: V3 = [LAKE.x - 75, 0, LAKE.z + 40], cam = move({ pos: FL(-2.4, 1.0, -2.8), look: tg, fov: 50 }, { pos: FL(-2.6, 0.94, -2.9), look: tg, fov: 48 }, f, TL2, s.b);
+    return { light: "summer", dof: 0.0, focus: tg, cam, rods: false, far: true, subjects: [["the lake far below", tg, 30]] }; },
   // By 1916 the forehead was slipping,: the upper face in profile from a little above, the forehead block (no rods yet) tipping
   // slowly forward off the nose, the crack behind it opening
   slip: (s, f) => { const k = smooth(u01(s, f)), cam = move({ pos: FL(-7.4, 2.6, -21), look: FL(-2.4, -2.6, 0), fov: 34 }, { pos: FL(-7.0, 2.5, -19.5), look: FL(-2.4, -2.6, 0), fov: 34 }, f, s.a, s.b);

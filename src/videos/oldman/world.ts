@@ -235,6 +235,8 @@ export class OmWorld {
       const bare = st.face === "bare";
       for (const o of N.rodsOn.children) o.visible = o.name === "crack" ? true : bare ? false : o.name === "moss" ? !!st.moss : o.name === "epoxy" ? st.face !== "1916" : hw && (o.name !== "later" || st.face !== "1916");
       { const L0 = N.ledges.children[0]; L0.rotation.z = st.slip ?? 0; }
+      // seen from far above, the plaza's pad and the bridge read as two white cards floating by the lake (contact review 3)
+      N.plaza.visible = !st.far; N.bridge.visible = !st.far;
       N.clouds.forEach((m) => { m.visible = !!st.clouds; m.quaternion.copy(cam.quaternion); m.position.x += 0; });
       if (st.clouds) N.clouds.forEach((m, i) => { m.position.x = SET.notch[0] - 260 + 90 * i + ((f * 0.35 + i * 37) % 120) - 60; });
       N.lake.U.uTime.value = f / FPS; N.lake.U.uSky.value.set(light === "grey" ? "#a8aeb2" : light === "morning" ? "#b8c6d2" : "#a8c4dc"); }

@@ -10,7 +10,7 @@ import { Batch, boxGeo, V, lam } from "../bridge/build";
 import { mergeFacets, pineGeo, rockGeo } from "../bridge/scenery";
 import { M } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
-import { SET, FACE, PROFILE, LEDGE_Y, RODS, LAKE, PLAZA, PROFILERS, ROAD, BRIDGE, SURVEY, KNOB, groundY, sst } from "./place";
+import { SET, FACE, PROFILE, LEDGE_Y, RODS, LAKE, PLAZA, PROFILERS, ROAD, BRIDGE, SURVEY, KNOB, groundY, sst, lakeQ, lakeWob } from "./place";
 import { skyTex, SkyKind, plateTex, routeTex, steelTex, footTex, graniteTex, texRep } from "./mpaint";
 import { cloudHD, CLOUD_DAY } from "../bridge/paint";
 
@@ -25,7 +25,19 @@ float sgN(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
 float sgF(vec2 p){ mat2 R = mat2(0.8, -0.6, 0.6, 0.8); float n = 0.5 * sgN(p); p = R * p * 2.3 + 7.1; n += 0.3 * sgN(p); p = R * p * 2.3 + 3.7; n += 0.2 * sgN(p); return n; }`;
 /** smooth seamless shading (Lake Mead review): soft value noise in world space, sampled over the surface's own two directions
  *  (triplanar), at two scales; `k` the broad scale, `amp` its strength */
-export const smoothShade = (m: THREE.MeshLambertMaterial, k: number, amp: number, key: string) => {
+export const smoothShade = (m: THREE.MeshLambertMaterial, k: number, amp: number, key: string, grain = 0) => {
+  // grain > 0: granite seen close (contact review 3: the brow's top read as a smooth brown plane): fine dark and pale crystals
+  // faded out where they would be finer than a pixel (so far views stay as they were)
+  const gr = grain <= 0 ? "" : `
+  { vec3 b = pow(abs(normalize(vSgN)), vec3(4.0)); b /= (b.x + b.y + b.z);
+    float s1 = sgN(vSgP.zy * 150.0) * b.x + sgN(vSgP.xz * 150.0) * b.y + sgN(vSgP.xy * 150.0) * b.z;
+    float s2 = sgN(vSgP.zy * 47.0 + 5.0) * b.x + sgN(vSgP.xz * 47.0 + 5.0) * b.y + sgN(vSgP.xy * 47.0 + 5.0) * b.z;
+    float fw = fwidth(vSgP.x) + fwidth(vSgP.y) + fwidth(vSgP.z);
+    float near1 = 1.0 - smoothstep(0.003, 0.009, fw), near2 = 1.0 - smoothstep(0.01, 0.03, fw);
+    float g = ${grain.toFixed(3)};
+    diffuseColor.rgb *= 1.0 - g * near1 * smoothstep(0.6, 0.78, s1) * 0.45 + g * near1 * smoothstep(0.62, 0.8, 1.0 - s1) * 0.3;
+    diffuseColor.rgb *= 1.0 - g * near2 * (s2 - 0.5) * 0.35;
+  }`;
   m.onBeforeCompile = (sh) => {
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vSgP; varying vec3 vSgN;")
       .replace("#include <begin_vertex>", "#include <begin_vertex>\nvSgP = (modelMatrix * vec4(transformed, 1.0)).xyz; vSgN = normalize(mat3(modelMatrix) * objectNormal);");
@@ -35,7 +47,7 @@ export const smoothShade = (m: THREE.MeshLambertMaterial, k: number, amp: number
     float n = sgF(vSgP.zy * kk) * b.x + sgF(vSgP.xz * kk) * b.y + sgF(vSgP.xy * kk) * b.z;
     float n2 = sgF(vSgP.zy * kk * 7.0 + 3.0) * b.x + sgF(vSgP.xz * kk * 7.0 + 3.0) * b.y + sgF(vSgP.xy * kk * 7.0 + 3.0) * b.z;
     float fine = 1.0 - smoothstep(0.3, 1.2, fwidth(vSgP.x * kk * 7.0) + fwidth(vSgP.y * kk * 7.0));
-    diffuseColor.rgb *= 1.0 + ${amp.toFixed(3)} * (n - 0.5) * 2.0 + ${(amp * 0.6).toFixed(3)} * (n2 - 0.5) * 2.0 * fine; }`);
+    diffuseColor.rgb *= 1.0 + ${amp.toFixed(3)} * (n - 0.5) * 2.0 + ${(amp * 0.6).toFixed(3)} * (n2 - 0.5) * 2.0 * fine; }${gr}`);
   };
   m.customProgramCacheKey = () => key; return m; };
 
@@ -55,13 +67,15 @@ const groundSheet = (x0: number, x1: number, z0: number, z1: number, nx: number,
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); p.setY(i, groundY(x, z) - sink(x, z)); }
   g.computeVertexNormals();
   const n = g.attributes.normal as THREE.BufferAttribute, c = new Float32Array(p.count * 3), t = new THREE.Color();
-  const granite = new THREE.Color("#8e8f90"), graniteD = new THREE.Color("#5f6164"), forest = new THREE.Color("#3c5334"), forestD = new THREE.Color("#2e4229"), meadow = new THREE.Color("#6e7a46"), mud = new THREE.Color("#6a5e4a"), lichen = new THREE.Color("#8a8a70");
+  const granite = new THREE.Color("#8e8f90"), graniteD = new THREE.Color("#5f6164"), forest = new THREE.Color("#3c5334"), forestD = new THREE.Color("#2e4229"), meadow = new THREE.Color("#6e7a46"), mud = new THREE.Color("#6a5e4a"), sedge = new THREE.Color("#5c6a3a"), lichen = new THREE.Color("#8a8a70");
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), ny = n.getY(i), cliff = sst(50, 90, y) * sst(-150, -120, x) * sst(690, 720, z) * sst(1150, 1120, z) * sst(400, 345, y), steep = Math.max(sst(0.62, 0.42, ny), cliff * sst(0.86, 0.7, ny));
     const m1 = 0.5 + 0.5 * Math.sin(x * 0.031 + 0.4) * Math.sin(z * 0.027 + 1.1), m2 = 0.5 + 0.5 * Math.sin(x * 0.083 - z * 0.061 + 2.0);
-    const q = Math.hypot((x - LAKE.x) / LAKE.rx, (z - LAKE.z) / LAKE.rz);
+    const q = lakeQ(x, z), sh = 0.5 + 0.5 * Math.sin(x * 0.21 + 1.3) * Math.sin(z * 0.17 + 0.6);
     t.copy(y < 40 ? meadow : forest).lerp(forestD, 0.5 * m1).lerp(forest, sst(15, 60, y));
     if (y < 40) t.lerp(forest, sst(0.9, 0.3, m2) * 0.8 * sst(2.5, 5, y + (q < 1.3 ? -10 : 0)));
-    t.lerp(mud, sst(1.25, 1.0, q) * sst(0.7, 1.0, q));
+    // the shore (contact review 3: a wide even mud band read as a hard brown ring round a crater): a thin, broken strip of wet
+    // mud and stones at the water's edge, then reeds and sedge in patches, the meadow and the woods coming down close
+    t.lerp(sedge, sst(1.16, 1.02, q) * sst(0.9, 1.0, q) * (0.35 + 0.65 * sh)).lerp(mud, sst(1.06, 0.99, q) * sst(0.85, 0.99, q) * (0.45 + 0.55 * sh));
     // bare rock on the steep faces, high up, and on the cliff top round the face
     const top = sst(340, 360, y);
     t.lerp(graniteD.clone().lerp(granite, m2), Math.max(steep, top * 0.85 * sst(30, 12, x - FACE.x), sst(380, 520, y) * 0.5)); if (top > 0.5) t.lerp(lichen, 0.25 * m1);
@@ -97,7 +111,7 @@ export const buildLedges = (): THREE.Group => {
     for (let i = 0; i < pm.count; i++) { const y = pm.getY(i), z = pm.getZ(i), under = sst(-0.2, -0.8, n.getY(i)), joint = Math.max(sst(ya - 0.5, ya, y), sst(yb + 0.5, yb, y));
       t.copy(base).lerp(moss, 0.45 * Math.max(under, joint) * (0.5 + 0.5 * Math.sin(z * 1.7 + y))); c.set([t.r, t.g, t.b], i * 3); }
     mg.setAttribute("color", new THREE.BufferAttribute(c, 3));
-    const m = new THREE.Mesh(mg, smoothShade(lam("omLedge", () => ({ vertexColors: true })), 0.9, 0.09, "omLedgeSm"));
+    const m = new THREE.Mesh(mg, smoothShade(lam("omLedge", () => ({ vertexColors: true })), 0.9, 0.09, "omLedgeSmG", 1));
     m.castShadow = true; m.receiveShadow = true; G.add(m);
   }
   // the core behind the blocks: one mass of granite following the profile 0.7 m further back, so every joint between the
@@ -246,7 +260,8 @@ const lakeMat = () => { const U = { uTime: { value: 0 }, uSky: { value: new THRE
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vWP;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz;");
     sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>\nvarying vec3 vWP; uniform float uTime; uniform vec3 uSky; uniform vec3 uDeep; uniform vec3 uShal;\n${NOISE}`)
       .replace("#include <color_fragment>", `#include <color_fragment>
-  { vec2 p = vWP.xz; vec3 V = normalize(cameraPosition - vWP); float q = length((p - vec2(${LAKE.x.toFixed(1)}, ${LAKE.z.toFixed(1)})) / vec2(${LAKE.rx.toFixed(1)}, ${LAKE.rz.toFixed(1)}));
+  { vec2 p = vWP.xz; vec3 V = normalize(cameraPosition - vWP); vec2 e = (p - vec2(${LAKE.x.toFixed(1)}, ${LAKE.z.toFixed(1)})) / vec2(${LAKE.rx.toFixed(1)}, ${LAKE.rz.toFixed(1)}); float an = atan(e.y, e.x);
+    float q = length(e) / (1.0 + smoothstep(-40.0, 20.0, p.y) * (0.11 * sin(3.0 * an + 1.0) + 0.06 * sin(5.0 * an + 2.3) + 0.035 * sin(11.0 * an + 0.4)));
     float r1 = sgF(p * 0.06 + vec2(uTime * 0.02, uTime * 0.013)), r2 = sgF(p * 0.7 + vec2(-uTime * 0.11, uTime * 0.07));
     float fine = 1.0 - smoothstep(0.2, 0.9, fwidth(p.x * 0.7) + fwidth(p.y * 0.7));
     float fres = pow(1.0 - clamp(V.y, 0.0, 1.0), 3.0);
@@ -256,7 +271,7 @@ const lakeMat = () => { const U = { uTime: { value: 0 }, uSky: { value: new THRE
   return { mat: m, U }; };
 
 export type NotchSet = { group: THREE.Group; skies: Record<SkyKind, THREE.Mesh>; face: THREE.Group; ledges: THREE.Group; rodsOn: THREE.Group; rodsGone: THREE.Group; scar: THREE.Group;
-  lake: ReturnType<typeof lakeMat>; profilers: THREE.Group[]; car: THREE.Group; sign: THREE.Group; clouds: THREE.Mesh[]; plaza: THREE.Group };
+  lake: ReturnType<typeof lakeMat>; profilers: THREE.Group[]; car: THREE.Group; sign: THREE.Group; clouds: THREE.Mesh[]; plaza: THREE.Group; bridge: THREE.Group };
 export function buildNotch(): NotchSet {
   const G = new THREE.Group(), ox = SET.notch[0];
   // ---- the ground: a coarse sheet out to the ranges, fine sheets over the cliff top and over the lake and the plaza (the
@@ -269,14 +284,15 @@ export function buildNotch(): NotchSet {
   // ---- skies ----
   const skies = { summer: skyCyl(G, "summer", "#4f86c8", ox, 400, 3000, 3600, -600), grey: skyCyl(G, "grey", "#8a9298", ox, 400, 3000, 3600, -600) } as Record<SkyKind, THREE.Mesh>;
   // ---- the lake ----
-  const lake = lakeMat(); { const w = new THREE.Mesh(new THREE.PlaneGeometry(LAKE.rx * 2.6, LAKE.rz * 2.6).rotateX(-Math.PI / 2), lake.mat); w.position.set(ox + LAKE.x, 0, LAKE.z); w.receiveShadow = false; G.add(w); }
+  const lake = lakeMat(); { const w = new THREE.Mesh(new THREE.PlaneGeometry(LAKE.rx * 3.2, LAKE.rz * 2.9).rotateX(-Math.PI / 2), lake.mat); w.position.set(ox + LAKE.x, 0, LAKE.z); w.receiveShadow = false; G.add(w); }
   // ---- the face, its rods, the scar ----
   const face = new THREE.Group(); face.position.set(ox + FACE.x, FACE.y, FACE.z); G.add(face);
   const ledges = buildLedges(), rodsOn = buildRods(false), rodsGone = buildRods(true), scar = buildScar(); face.add(ledges, rodsOn, rodsGone, scar);
   // ---- pines: on the valley floor round the lake (not in it, not on the road or the plaza, not where the cameras work) and
   // up the mountain's lower slopes; a band along the cliff's foot ----
   { const fol: Fol = [], bark: Fol = [];
-    const keep = (x: number, z: number) => { const q = Math.hypot((x - LAKE.x) / LAKE.rx, (z - LAKE.z) / LAKE.rz); if (q < 1.25) return false;
+    // (the woods come down close to the south, east and west shores, raggedly; the north shore keeps its open ground)
+    const keep = (x: number, z: number) => { const q = lakeQ(x, z); if (q < 1.25 - (0.13 + 0.08 * Math.sin(x * 0.13 + z * 0.09)) * sst(-40, 20, z)) return false;
       if (Math.abs(x - ROAD.x) < 12) return false; if (Math.abs(x - PLAZA.x) < PLAZA.hx + 16 && Math.abs(z - PLAZA.z) < PLAZA.hz + 30) return false;
       if (Math.abs(x - SURVEY.x) < 26 && z - SURVEY.z < 30 && z - SURVEY.z > -50) return false; // the surveyors' knob and the camera at its foot
       if (z < -205 && z > -330 && Math.abs(x + 8) < 60) return false; // behind the plaza's cameras
@@ -316,7 +332,7 @@ export function buildNotch(): NotchSet {
         l.push({ g: rockGeo(r, i + 1700, 1, 0.8), m: new THREE.Matrix4().compose(V(ox + x - dir[0] * 0.3 * r, y - 0.35 * r, z - dir[1] * 0.3 * r), new THREE.Quaternion().setFromEuler(new THREE.Euler(0.3 * rr(i * 3.1), rr(i * 1.9) * 6.28, 0.3 * rr(i * 2.3))), V(1, 1, 1)), tint: 0.8 + 0.3 * rr(i * 5.1) }); } }
     const m = new THREE.Mesh(mergeFacets(l), smoothShade(lam("omKnobRk", () => ({ color: "#8e8c88", vertexColors: true })), 0.9, 0.1, "omKnobRkSm")); m.castShadow = true; m.receiveShadow = true; G.add(m); }
   // ---- boulders along the shore and the talus at the cliff's foot ----
-  { const l: Fol = []; for (let i = 0; i < 260; i++) { const a = rr(i * 4.1) * 6.283, k = 1.05 + 0.25 * rr(i * 2.9), x = LAKE.x + Math.cos(a) * LAKE.rx * k, z = LAKE.z + Math.sin(a) * LAKE.rz * k;
+  { const l: Fol = []; for (let i = 0; i < 260; i++) { const a = rr(i * 4.1) * 6.283, k = 1.05 + 0.25 * rr(i * 2.9), x0 = LAKE.x + Math.cos(a) * LAKE.rx * k, z0 = LAKE.z + Math.sin(a) * LAKE.rz * k, wb = lakeWob(x0, z0), x = LAKE.x + (x0 - LAKE.x) * wb, z = LAKE.z + (z0 - LAKE.z) * wb;
       if (Math.abs(x - PLAZA.x) < PLAZA.hx + 2 && Math.abs(z - PLAZA.z) < PLAZA.hz + 14) continue; if (Math.abs(x - BRIDGE.x) < BRIDGE.L / 2 + 4 && Math.abs(z - BRIDGE.z) < 6) continue; const s = 0.4 + 1.2 * rr(i * 1.7); l.push({ g: rockGeo(s, i + 200, 1, 0.6), m: M4(ox + x, groundY(x, z) - s * 0.3, z, rr(i) * 6), tint: 0.9 + 0.2 * rr(i * 3) }); }
     G.add(new THREE.Mesh(mergeFacets(l), smoothShade(lam("omBoulder", () => ({ color: "#9a9088", vertexColors: true })), 0.6, 0.08, "omBoulderSm"))); }
   // ---- the plaza: granite pavers, a low stone wall on the lake side, the markers, the seven profilers ----
@@ -347,5 +363,5 @@ export function buildNotch(): NotchSet {
     m.position.set(ox - 260 + 90 * i + 40 * rr(i), 180 + 70 * (i % 3) + 30 * rr(i * 7), 640 + 60 * (i % 2)); m.renderOrder = 4; m.visible = false; m.layers.set(NOINK); G.add(m); clouds.push(m); }
   void CLOUD_DAY;
   noInk(G);
-  return { group: G, skies, face, ledges, rodsOn, rodsGone, scar, lake, profilers, car, sign, clouds, plaza };
+  return { group: G, skies, face, ledges, rodsOn, rodsGone, scar, lake, profilers, car, sign, clouds, plaza, bridge };
 }

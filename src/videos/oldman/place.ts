@@ -32,6 +32,12 @@ export const RODS = { fx: [-2.6, -1.9, -2.8], fz: [-1.6, 0.2, 1.9], bx: 4.2, tx:
 
 /** Profile Lake (its middle, its half sizes) at y = 0, and Profile Plaza on its north shore */
 export const LAKE = { x: -6, z: 0, rx: 70, rz: 150 };
+/** the lake's shore wobble (contact review 3: from the brow the lake read as a puddle in a hard ring): coves and points round its
+ *  south, east and west sides; none north of z -40, so the north shore (the plaza, the quarter, David, the trail crew) stays put */
+export const lakeWob = (x: number, z: number) => { const a = Math.atan2((z - LAKE.z) / LAKE.rz, (x - LAKE.x) / LAKE.rx), w = sst(-40, 20, z);
+  return 1 + w * (0.11 * Math.sin(3 * a + 1.0) + 0.06 * Math.sin(5 * a + 2.3) + 0.035 * Math.sin(11 * a + 0.4)); };
+/** how far out from the lake's middle (1 = about its shore), wobble included */
+export const lakeQ = (x: number, z: number) => Math.hypot((x - LAKE.x) / LAKE.rx, (z - LAKE.z) / LAKE.rz) / lakeWob(x, z);
 /** the plaza: a paved pad (its middle, half sizes, its top); the seven profilers stand in a row along x at z = PLAZA.rowZ,
  *  each with its marker 1.5 m behind it (toward -z) */
 export const PLAZA = { x: -8, z: -192, hx: 18, hz: 9, y: 1.6, rowZ: -190, markD: 1.5 };
@@ -54,7 +60,7 @@ const bump = (x: number, z: number, a: number) => a * (0.55 * Math.sin(x * 0.043
  *  rising on the far -x side */
 const valley = (x: number, z: number) => {
   let y = 1.5 + bump(x, z, 1.2) + 0.004 * Math.abs(z);
-  const q = Math.hypot((x - LAKE.x) / LAKE.rx, (z - LAKE.z) / LAKE.rz); if (q < 1.15) y -= 5.5 * sst(1.15, 0.55, q) + 0.3 * (1 - sst(0.9, 1.15, q));
+  const q = lakeQ(x, z); if (q < 1.15) y -= 5.5 * sst(1.15, 0.55, q) + 0.3 * (1 - sst(0.9, 1.15, q));
   // the east wall: a ridge of peaks and saddles along z, never one flat crest line (contact review 2: it read as a curtain)
   y += (440 + 120 * Math.sin(z * 0.0045 + 0.6) + 80 * Math.sin(z * 0.013 + 2.1) + 35 * Math.sin(z * 0.031)) * sst(-330, -1000, x) + bump(x, z, 30) * sst(-330, -600, x);
   // the surveyors' knob (1805): a granite knob about 14 m high on the valley floor south of the lake, its sides dropping steeply from a sharp brink and easing out
@@ -115,7 +121,9 @@ const relief = (x: number, z: number, y: number) => {
   return w * (1.6 * Math.sin(x * 0.37 + z * 0.21 + y * 0.11) * Math.sin(z * 0.33 - x * 0.17 + y * 0.19 + 1.3) + 0.9 * Math.sin(x * 0.71 + y * 0.29 + 0.5) * Math.sin(z * 0.63 + y * 0.23 + 2.2) + 0.45 * Math.sin(x * 1.37 + z * 0.9 + 1.1) * Math.sin(z * 1.21 - y * 0.5));
 };
 /** ground height anywhere in the notch set (set-local x, z) */
-export const groundY = (x: number, z: number) => { const c = cannon(x, z), v = valley(x, z); return c > v ? Math.max(v, c + relief(x, z, c)) : v; };
+export const groundY = (x: number, z: number) => { const qL = lakeQ(x, z), c = cannon(x, z) - (qL < 0.97 ? 40 * sst(0.97, 0.8, qL) : 0), v = valley(x, z);
+  // (the mountain's foot is kept out of the lake's bed: its bumps made a green island in the water)
+  return c > v ? Math.max(v, c + relief(x, z, c)) : v; };
 /** the cliff-top ground near the face (people stand here: x 0.5 .. 14 behind the forehead) */
 export const topY = (x: number, z: number) => groundY(x, z);
 
