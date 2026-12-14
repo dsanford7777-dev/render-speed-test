@@ -209,7 +209,7 @@ export class B29 {
     // nacelles: the rear part stays in the wing; the engine (cowling, face, prop) is its own group and can be torn off
     ENG_Z.forEach((z) => {
       const x0 = leX(z) + 3.0, y = wingY(z) - 0.1;
-      add(loft([[leX(z) + 0.2, 0.68, 0.66, y], [leX(z) - 2.5, 0.58, 0.55, y - 0.05], [teX(z) - 1.2, 0.22, 0.3, y + 0.1]], 14, true, true));
+      add(loft([[leX(z) + 0.2, 0.72, 0.7, y], [leX(z) - 1.2, 0.78, 0.66, y + 0.06], [teX(z) + 0.3, 0.6, 0.5, y + 0.1], [teX(z) - 1.6, 0.2, 0.24, y + 0.18]], 14, true, true).translate(0, 0, z)); // (Lake Mead fix 11: seen from ahead and above, the cowling stood in front of a flat wing with water under it, so the engine read as hanging loose: this rear nacelle was built at z = 0, hidden in the fuselage) at its engine's span, a hump over the wing running on past its trailing edge
       const E = new THREE.Group(); E.position.set(0, 0, z); this.body.add(E); this.engs.push(E);
       add(loft([[x0, 0.66, 0.66, y], [x0 - 0.5, 0.76, 0.76, y], [leX(z) + 0.2, 0.7, 0.68, y]], 16, true, false), E);
       const face = new THREE.Mesh(new THREE.CircleGeometry(0.6, 16), METAL_M()); face.rotation.y = Math.PI / 2; face.position.set(x0 + 0.01, y, 0); E.add(face);
