@@ -61,7 +61,7 @@ const chuteTex = () => ctex("blChute", 256, 256, (g) => {
 export class Blimp {
   g = new THREE.Group(); body = new THREE.Group();
   env: THREE.Mesh; fins = new THREE.Group(); car = new THREE.Group(); engines = new THREE.Group();
-  cables = new THREE.Group(); hung = new THREE.Group(); dash: THREE.Object3D[] = []; pilotSeat: THREE.Object3D[] = []; inside = new THREE.Group(); door = new THREE.Group(); props: THREE.Object3D[] = []; charges: THREE.Object3D[] = []; lamp: THREE.PointLight;
+  cables = new THREE.Group(); hung = new THREE.Group(); dash: THREE.Object3D[] = []; pilotSeat: THREE.Object3D[] = []; board: THREE.Object3D[] = []; inside = new THREE.Group(); door = new THREE.Group(); props: THREE.Object3D[] = []; charges: THREE.Object3D[] = []; lamp: THREE.PointLight;
   private base: Float32Array; private lastSag = -1;
   constructor() {
     this.g.add(this.body);
@@ -290,10 +290,10 @@ export class Blimp {
           // the painted vest's buckled straps, so the empty outline reads as a life jacket that is gone
           g.strokeStyle = "rgba(232,182,42,0.8)"; g.lineWidth = 7; for (const y of [200, 250]) { g.beginPath(); g.moveTo(cx - 72, y); g.lineTo(cx + 72, y); g.stroke(); g.strokeRect(cx - 10, y - 9, 20, 18); } }
         g.fillStyle = "#f2efe4"; g.font = "bold 40px sans-serif"; g.textAlign = "center"; g.fillText("LIFE JACKETS", 256, 50); });
-      const bd = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.62), lam("blJBoardM", () => ({ map: bt }))); bd.position.set(-2.25, 0.55, hw - 0.05); bd.rotation.y = Math.PI; I.add(bd);
+      const bd = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.62), lam("blJBoardM", () => ({ map: bt }))); bd.position.set(-2.25, 0.55, hw - 0.05); bd.rotation.y = Math.PI; I.add(bd); this.board.push(bd);
       const hm = lam("blBrass", () => ({ color: "#c8a040" }));
-      for (const x of [-2.5, -2.0]) { const st = add(boxGeo(V(x - 0.015, 0.68, hw - 0.12), V(x + 0.015, 0.71, hw - 0.05)), hm, I); void st;
-        const tip = add(boxGeo(V(x - 0.015, 0.71, hw - 0.13), V(x + 0.015, 0.76, hw - 0.1)), hm, I); void tip; } }
+      for (const x of [-2.5, -2.0]) { const st = add(boxGeo(V(x - 0.015, 0.68, hw - 0.12), V(x + 0.015, 0.71, hw - 0.05)), hm, I);
+        const tip = add(boxGeo(V(x - 0.015, 0.71, hw - 0.13), V(x + 0.015, 0.76, hw - 0.1)), hm, I); this.board.push(st, tip); } }
     C.add(I);
   }
   radioFace!: THREE.Mesh;
@@ -325,7 +325,7 @@ export class Blimp {
     this.door.rotation.y = (q.door ?? 0) * 1.6; // swung out from the side (the leaf lies aft of the hinge when shut)
     this.props.forEach((p, i) => { p.rotation.x = q.prop ? q.prop * t * 31 + i * 0.9 : Math.PI / 2 + 0.9; }); // stopped: blades at a slant, so they read as a propeller
     const ch = q.charges ?? [true, true]; this.charges.forEach((c, i) => { c.visible = !only && ch[i]; });
-    this.lamp.intensity = q.inside ? 2.2 : 0; this.hung.visible = !!q.hung; for (const d of this.dash) d.visible = !q.noDash; for (const d of this.pilotSeat) d.visible = !q.noPilotSeat;
+    this.lamp.intensity = q.inside ? 2.2 : 0; this.hung.visible = !!q.hung; for (const d of this.dash) d.visible = !q.noDash; for (const d of this.pilotSeat) d.visible = !q.noPilotSeat; for (const d of this.board) d.visible = !q.noBoard;
     this.env.castShadow = !q.softShadow; this.fins.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).castShadow = !q.softShadow; });
     // the lettering faces sun or shade as the rest of the skin; the fins sag a little with the envelope
     this.fins.position.y = -(sag * 4.6); // lying in the street the tail sinks with the skin and the fins lean over
