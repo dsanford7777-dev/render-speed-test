@@ -332,13 +332,19 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // two empty seats, the stowed packs, the radio, the open door with the street outside; B (on "and their life jackets"), close
   // on the board by the door where the two life jackets hung: two empty hooks under their stencilled outlines
   missing: (s0, f) => { const [i, s] = beat(s0, f, [gs(Wc(10, "and"))]), q = REST();
-    if (i === 0) { const c = carIn(q, 1.4, 0.8, -0.2), H = TU("MS", [3.0, 1.9, 0.0, 0.0, 0.3, -0.5, 70]); // (Contact review 3: the raft bag was cut by the left edge) wider, from the windscreen's middle, so the raft and the radio are whole; the jacket board (the next beat's reveal, here a sideways sliver at the edge) is left out
+    // (Contact review 3, round 4: the near seat was cut by the bottom edge) tilted further down and a little wider, so both
+    // empty seats stand whole down to their foot rings; the helm, right under this camera, is left out (noHelm) so it is not a
+    // cut shape across the bottom
+    if (i === 0) { const c = carIn(q, 1.4, 0.8, -0.2), H = TU("MS", [3.0, 1.9, 0.0, 0.0, -0.3, -0.5, 74]); // (Contact review 3: the raft bag was cut by the left edge) wider, from the windscreen's middle, so the raft and the radio are whole; the jacket board (the next beat's reveal, here a sideways sliver at the edge) is left out
       const c0: Shot = { pos: carIn(q, H[0], H[1], H[2]), look: carIn(q, H[3], H[4], H[5]), fov: H[6] };
-      return { light: "street", set: "street", dof: 0.25, focus: c, shadowR: 30, blimp: { ...q, inside: true, hung: true, noBoard: true }, blimpCrop: true, near: 0.05, cam: mv(s, f, c0, slide(c0, -0.08, 0, -0.04)), subjects: [["the empty seats", c, 0.2]] }; }
-    const jb = carIn(q, -2.25, 0.62, CAR_W / 2 - 0.06), H = TU("MB", [-2.25, 0.8, -0.55, -2.25, 0.6, 0.9, 50]);
+      return { light: "street", set: "street", dof: 0.25, focus: c, shadowR: 30, blimp: { ...q, inside: true, hung: true, noBoard: true, noHelm: true }, blimpCrop: true, near: 0.05, cam: mv(s, f, c0, slide(c0, -0.04, 0, -0.04)), subjects: [["the empty seats", c, 0.2]] }; }
+    // (Contact review 3, round 4: the board was cut by both edges, blank wall filled the lower 22 %, and its painted title repeated
+    // the caption) the board is now tall and has no writing (bmodel.ts); the camera stands across the aisle in front of the parachute rack, square on,
+    // so the whole board stands in the frame from just under the top safe line to the bottom fifth, with a slow settle, no push
+    const jb = carIn(q, -2.07, 0.68, CAR_W / 2 - 0.09), H = TU("MB", [-2.07, 0.8, -0.4, -2.07, 0.78, 0.86, 70]);
     const c0: Shot = { pos: carIn(q, H[0], H[1], H[2]), look: carIn(q, H[3], H[4], H[5]), fov: H[6] };
-    return { light: "street", set: "street", dof: 0.2, focus: jb, shadowR: 30, blimp: { ...q, inside: true, jackets: true }, blimpCrop: true, near: 0.05,
-      cam: mv(s, f, c0, push(c0, 0.12)), subjects: [["the empty hooks", jb, 0.2]] }; },
+    return { light: "street", set: "street", dof: 0.2, focus: jb, shadowR: 30, blimp: { ...q, inside: true, jackets: true, noRaft: true }, blimpCrop: true, near: 0.05,
+      cam: mv(s, f, c0, push(c0, 0.03)), subjects: [["the empty hooks", jb, 0.2]] }; },
   // The Navy searched the sea and the coast.: on the patrol boat's deck, from forward along the rail: two sailors at it in
   // profile looking out over the water toward the coast, one with binoculars to his eyes, the other pointing
   search: (s, f) => { const tt = t(f - s.a), bp = Co(40 - 4 * tt, 0, 120), deck = add(bp, 0, 0.08, 0);
