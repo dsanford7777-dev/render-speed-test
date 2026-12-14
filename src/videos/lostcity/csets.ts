@@ -527,6 +527,20 @@ const museum = (G: THREE.Group, done: boolean) => { const b = new Batch(), wm = 
     for (const z of [MUS.z - 8, MUS.z - 4.5, MUS.z + 4.5, MUS.z + 8]) { b.add(new THREE.PlaneGeometry(1.1, 1.2).rotateY(-Math.PI / 2), lam("lcWinG", () => ({ map: windowTex() })), new THREE.Matrix4().makeTranslation(x0 - 0.31, gy(x0, z) + 2.1, z));
       b.add(new THREE.BoxGeometry(0.22, 0.1, 1.35), trimM, new THREE.Matrix4().makeTranslation(x0 - 0.36, gy(x0, z) + 1.47, z));
       b.add(new THREE.BoxGeometry(0.16, 0.12, 1.4), trimM, new THREE.Matrix4().makeTranslation(x0 - 0.33, gy(x0, z) + 2.75, z)); }
+    // (round-4 group 12, review 3 N22: from the rebuilt pueblo's side the museum was its blank south end, a plain box that read
+    // as nothing) the south end facing the pueblo and the pit house gets a door like the front's (plank leaf, dark frame, brass
+    // knob), two glass windows and a name board over the door, so from there too it reads as the museum
+    { const zf = z0 - 0.3, xd = MUS.x + 1.0, gd = gy(xd, z0);
+      b.add(new THREE.BoxGeometry(1.9, 2.4, 0.08), lam("lcDoorLeaf", () => ({ map: doorTex() })), new THREE.Matrix4().makeTranslation(xd, gd + 1.2, zf - 0.02));
+      for (const dx of [-1.02, 1.02]) b.add(new THREE.BoxGeometry(0.16, 2.62, 0.3), trimM, new THREE.Matrix4().makeTranslation(xd + dx, gd + 1.31, zf - 0.08));
+      b.add(new THREE.BoxGeometry(2.3, 0.2, 0.3), trimM, new THREE.Matrix4().makeTranslation(xd, gd + 2.62, zf - 0.08));
+      b.add(new THREE.SphereGeometry(0.06, 10, 8), M("lcKnob", "#c8a040"), new THREE.Matrix4().makeTranslation(xd - 0.7, gd + 1.1, zf - 0.09));
+      for (const x of [MUS.x - 3.0, MUS.x + 3.9]) { b.add(new THREE.PlaneGeometry(1.1, 1.2).rotateY(Math.PI), lam("lcWinG", () => ({ map: windowTex() })), new THREE.Matrix4().makeTranslation(x, gy(x, z0) + 2.1, zf - 0.01));
+        b.add(new THREE.BoxGeometry(1.35, 0.1, 0.22), trimM, new THREE.Matrix4().makeTranslation(x, gy(x, z0) + 1.47, zf - 0.06));
+        b.add(new THREE.BoxGeometry(1.4, 0.12, 0.16), trimM, new THREE.Matrix4().makeTranslation(x, gy(x, z0) + 2.75, zf - 0.03)); }
+      const nb = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.84), new THREE.MeshLambertMaterial({ map: museumSignTex(), emissive: "#ffffff", emissiveIntensity: 0.55, emissiveMap: museumSignTex() }));
+      nb.rotation.y = Math.PI; nb.position.set(xd, gd + 3.6, zf - 0.07); G.add(nb);
+      b.add(new THREE.BoxGeometry(2.56, 0.96, 0.08), M("lcSignBd", "#4a3020"), new THREE.Matrix4().makeTranslation(xd, gd + 3.6, zf - 0.02)); }
     // the porch: two log posts and a beam in front of the door
     for (const dz of [-1.6, 1.6]) b.add(new THREE.CylinderGeometry(0.13, 0.15, 3.3, 7), log, new THREE.Matrix4().makeTranslation(x0 - 2.2, gy(x0 - 2.2, MUS.z + dz) + 1.65, MUS.z + dz));
     b.add(new THREE.BoxGeometry(2.6, 0.2, 4.0), M("lcMusRoof", "#9a7652", { flatShading: true }), new THREE.Matrix4().makeTranslation(x0 - 1.2, gy(x0, MUS.z) + 3.35, MUS.z));
