@@ -229,9 +229,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       return { light: "summer", dof: 0.02, focus: FC, cam, subjects: [["the face", FACE_PT, 5]] }; }
     if (f < H3) { const cam = move({ pos: FL(-24, 14, -92), look: FL(-3, -17, 0), fov: 34 }, { pos: FL(-22, 13.5, -86), look: FL(-3, -17, 0), fov: 34 }, f, H2, H3);
       return { light: "summer", dof: 0.0, focus: FC, cam, subjects: [["the face", FACE_PT, 5]] }; }
-    if (f < H4) { const cam = move({ pos: FL(6.2, 3.3, 4.6), look: FL(-3.0, -1.6, -3.6), fov: 50 }, { pos: FL(5.8, 3.2, 4.2), look: FL(-3.0, -1.6, -3.6), fov: 50 }, f, H3, H4);
+    // (contact review 3: from behind, the rods ran across bare ground off both edges: now from the near side, above the
+    // forehead: its block and the brow's edge in frame, the rods running from their ends set in the forehead back to the cliff)
+    if (f < H4) { const cam = move({ pos: FL(-4.5, 5.5, -13), look: FL(-0.3, -1.0, 0.2), fov: 55 }, { pos: FL(-4.3, 5.3, -12.4), look: FL(-0.3, -1.0, 0.2), fov: 55 }, f, H3, H4);
       return { light: "summer", dof: 0.0, focus: TB(1), cam, subjects: [["the tie rods", TB(0), 0.6]] }; }
-    const cam = move({ pos: FL(-0.6, 0.85, -4.9), look: FL(-0.95, 0.05, 0.4), fov: 46 }, { pos: FL(-0.65, 0.82, -4.6), look: FL(-0.95, 0.05, 0.4), fov: 46 }, f, H4, s.b);
+    // turned right of the crack's line so the cliff top's rise behind the face stays out of frame (contact review 3: a grey block)
+    const cam = move({ pos: FL(-0.6, 0.85, -4.9), look: FL(-2.0, 0.05, 0.4), fov: 46 }, { pos: FL(-0.65, 0.82, -4.6), look: FL(-2.05, 0.05, 0.4), fov: 46 }, f, H4, s.b);
     return { light: "summer", dof: 0.03, focus: FL(-0.95, 0.22, -1.2), cam, rods: false, subjects: [["the epoxy", FL(-0.95, 0.24, -1.2), 0.2]] }; },
   // And in 2000, New Hampshire put it on the quarter.: the new quarter stood on its edge on a stone wall by the lake, the face's
   // side up, the mountain behind it across the water
@@ -251,14 +254,19 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
         subjects: [["a surveyor", head(S1), 0.25], ["the other surveyor", head(S2), 0.25]] }; }
     const e = add(gp(SURVEY.x + 1, SURVEY.z + 3), 0, 1.6, 0), d = nrm(sub(FC, e)), el = Math.asin(d[1]) + (0.12 * PI) / 180, az = Math.atan2(d[0], d[2]);
     const lk = add(e, Math.sin(az) * Math.cos(el) * 100, Math.sin(el) * 100, Math.cos(az) * Math.cos(el) * 100);
-    const cam = move({ pos: e, look: lk, fov: 4.6 }, { pos: add(e, 0.4, 0, 0), look: lk, fov: 4.3 }, f, SV2, s.b);
+    // the surveyors' own eye line from the valley floor, on a medium-long lens (contact review 3: four pictures shared one low
+    // view up the slab; the other two now look from out over the notch): the face high on the top of its cliff, the wall under it
+    const lk2 = add(lk, 0, -100 * Math.tan((2.8 * PI) / 180), 0);
+    const cam = move({ pos: e, look: lk2, fov: 9.2 }, { pos: add(e, 0.4, 0, 0), look: lk2, fov: 9 }, f, SV2, s.b);
     return { light: "summer", dof: 0.0, focus: FC, cam, fogNear: 700, fogFar: 4200, subjects: [["the face", FACE_PT, 5]] }; },
   // five granite ledges on Cannon Mountain that made an old man's profile.: close round the five ledges from below their front,
   // the face high in the frame; on "that made an old man's profile" a whip to the long lens from the lake: the profile on the sky
   ledges: (s, f) => {
     if (f < L2) { const cam = orbit({ a: s.a, b: L2 }, f, FL(-3.5, -8.0, -1), 42, -34, -22, -6, -4, 42, -3.2);
       return { light: "summer", dof: 0.02, focus: FC, cam, subjects: [["the face", FACE_PT, 5]] }; }
-    const cam = move(prof(950, 1.0, 3.0, FL(-4.6, -10.2, 0)), prof(950, -1.0, 3.0, FL(-4.6, -10.2, 0)), f, L2, s.b);
+    // from out over the notch and a little above the face (contact review 3: not the hook's low view up the slab's edge): the
+    // profile against the forest far below, the face above the captions
+    const cam = move({ pos: FL(-14, 6, -45), look: FL(-4, -10.9, 0), fov: 48 }, { pos: FL(-13.4, 5.8, -43), look: FL(-4, -10.9, 0), fov: 48 }, f, L2, s.b);
     return { light: "summer", dof: 0.0, focus: FC, cam, fogNear: 900, fogFar: 5200, subjects: [["the face", FACE_PT, 5]] }; },
   // 40 feet tall, 1,200 feet up.: the face in profile with a hiker on the forehead's top pointing down at it (his size against
   // its 40 feet); on "1,200 feet up" a whip to the view from the forehead's top: the brow's rock in front, and far below it the
@@ -323,7 +331,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       return { light: "summer", dof: 0.04, focus: g, cam, rods: false, tools: [{ kind: "trowel", p: g, dir: nrm(sub(tip, g)) }], grips: [g], gripR: 0.024,
         people: [P("niels", T.p, "set", 0, { mode: "kneel", y0: T.y0, heading: yawTo(T.p, cam.pos), hw: [g] })], subjects: [["Niels", head(T.p, 1.05), 0.25], ["the crack", tip, 0.1]] }; }
     const T = onTop(-1.25, -0.35), w0: V3 = FL(-1.72, 0.78, -0.75), moss: V3 = FL(-0.7, 0.2, -1.6), wd = nrm(sub(moss, w0)), w1 = add(w0, ...sc(wd, 0.3)), nz = add(w0, ...sc(wd, 0.6));
-    const cam = move({ pos: FL(-0.6, 1.6, -5.4), look: FL(-1.3, 0.4, -1.4), fov: 46 }, { pos: FL(-0.8, 1.55, -5.1), look: FL(-1.3, 0.4, -1.4), fov: 46 }, f, EP2, s.b);
+    // turned toward the brow (contact review 3: the cliff top's rise behind read as a grey block at the left); the tank is out of frame
+    const cam = move({ pos: FL(0.4, 1.6, -5.2), look: FL(-1.5, 0.4, -1.4), fov: 46 }, { pos: FL(0.2, 1.55, -4.9), look: FL(-1.5, 0.4, -1.4), fov: 46 }, f, EP2, s.b);
     return { light: "summer", dof: 0.04, focus: w0, cam, rods: false, moss: true, tools: [{ kind: "wand", p: w0, dir: wd }, { kind: "mist", p: nz, dir: wd }, { kind: "tank", p: FL(-0.55, TOPY, 0.45), dir: [0, 1, 0] }], grips: [w0, w1], gripR: 0.024,
       people: [P("niels", T.p, "smile", 0, { mode: "kneel", y0: T.y0, heading: yawTo(T.p, cam.pos), hw: [w0, w1] })], subjects: [["Niels", head(T.p, 1.05), 0.25], ["the moss", moss, 0.2]] }; },
   // The crew called it the Old Man's shave and a haircut.: two of the crew laughing on the forehead's top, seen from the cliff
@@ -378,7 +387,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // hanging off the edge; on "Only the cables" a whip in close to the stump, the rods and cables hanging over it, the old grey
   // epoxy still in its joints
   gone: (s, f) => {
-    if (f < GN2) { const cam = move(prof(54, 0, 30, FL(-2.5, -6.5, 0)), prof(49, -2, 30, FL(-2.5, -6.5, 0)), f, s.a, GN2);
+    // (contact review 3: not the hook's low view up the slab) from high out over the notch, as in the hook's second picture but
+    // further round: the empty cliff top, the broken stump where the face was, the wall dropping to the forest
+    if (f < GN2) { const cam = move({ pos: FL(-40, 18, -80), look: FL(-2, -14, 0), fov: 30 }, { pos: FL(-37, 17, -75), look: FL(-2, -14, 0), fov: 30 }, f, s.a, GN2);
       return { light: "summer", dof: 0.0, focus: FC, face: "gone", cam, subjects: [["the empty cliff", FL(0.6, -3, -3.2), 6]] }; }
     const cam = move({ pos: FL(-13.5, -1.4, -8.5), look: FL(-1.6, -3.4, 0.2), fov: 40 }, { pos: FL(-12.8, -1.45, -8.0), look: FL(-1.6, -3.4, 0.2), fov: 40 }, f, GN2, s.b);
     return { light: "morning", dof: 0.02, focus: FL(-1.6, -3.0, -1.5), face: "gone", cam, subjects: [["the hanging rods", FL(-2.3, -2.2, -1.4), 0.6]] }; },

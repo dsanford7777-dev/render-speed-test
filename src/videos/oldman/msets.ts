@@ -260,7 +260,7 @@ export function buildNotch(): NotchSet {
   const gm = smoothShade(lam("omGround", () => ({ vertexColors: true })), 0.08, 0.16, "omGroundSm");
   const inCliff = (x: number, z: number) => x > -150 && x < 110 && z > 700 && z < 960, inVal = (x: number, z: number) => x > -150 && x < 90 && z > -240 && z < 400;
   { const g = groundSheet(-1600, 1600, -1000, 2600, 260, 300, (x, z) => (inCliff(x + 8, z) && inCliff(x - 8, z) ? 3 : inVal(x + 10, z) && inVal(x - 10, z) ? 1.5 : 0)); g.translate(ox, 0, 0); const m = new THREE.Mesh(g, gm); m.receiveShadow = true; G.add(m); }
-  { const g = groundSheet(-150, 110, 700, 960, 208, 208, () => 0); g.translate(ox, 0, 0); const m = new THREE.Mesh(g, gm); m.receiveShadow = true; m.castShadow = true; G.add(m); }
+  { const g = groundSheet(-150, 110, 700, 960, 312, 312, () => 0); g.translate(ox, 0, 0); const m = new THREE.Mesh(g, gm); m.receiveShadow = true; m.castShadow = true; G.add(m); }
   { const g = groundSheet(-150, 90, -240, 400, 160, 400, () => 0); g.translate(ox, 0, 0); const m = new THREE.Mesh(g, gm); m.receiveShadow = true; G.add(m); }
   // ---- skies ----
   const skies = { summer: skyCyl(G, "summer", "#4f86c8", ox, 400, 3000, 3600, -600), grey: skyCyl(G, "grey", "#8a9298", ox, 400, 3000, 3600, -600) } as Record<SkyKind, THREE.Mesh>;

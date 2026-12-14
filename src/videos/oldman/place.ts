@@ -69,8 +69,22 @@ export const edgeX = (z: number) => z > 842 ? 0.42 * (z - 842) + 5 * Math.sin(z 
 /** Cannon Mountain: its cliff top level near the face (where people stand), rising behind toward the summit to the west (+x),
  *  the east face (-x) dropping almost sheer for the first few metres under the edge, then steeply (buttresses and gullies,
  *  round bumps, never one straight plane) down to the talus */
+/** how much the cliff's rim is rounded at z: none on the face's promontory (the ledges sit on a sheer edge there), full
+ *  along the rest of the edge (contact review 3: a sharp rim, diagonal to the ground mesh, read as a staircase on the sky) */
+const rimW = (z: number) => Math.max(sst(836, 852, z), sst(806, 790, z));
+/** the rounded rim: the top dips toward the edge over RIM_T metres (curling back into the hill) and the wall starts gently,
+ *  its slope growing to full over RIM_R metres, both matching at the edge (no corner for the mesh to step on) */
+const RIM_T = 5, RIM_R = 7;
 const cannon = (x: number, z: number) => {
-  const t = crest(z), xr = x - edgeX(z);
+  const t = crest(z), xr = x - edgeX(z), w = rimW(z), sharp = cannonSharp(x, z, t, xr);
+  if (w <= 0) return sharp;
+  // the top: lowered by a parabola, RIM_T*0.6 at the edge, rising inland at 1.2 m per metre at the edge
+  if (xr >= 0) return sharp - w * (xr < RIM_T ? (0.6 * (RIM_T - xr) * (RIM_T - xr)) / RIM_T : 0);
+  // the wall: starts at the same height and the same slope (5 x 0.24 = 1.2), steepening to the sheer wall over RIM_R metres
+  const d = -xr, dr = d < RIM_R ? 0.24 * d + (0.76 * d * d) / (2 * RIM_R) : d - 0.38 * RIM_R;
+  return (1 - w) * sharp + w * (cannonSharp(x, z, t, -dr) - 0.6 * RIM_T);
+};
+const cannonSharp = (x: number, z: number, t: number, xr: number) => {
   if (xr >= 0) return t + 0.22 * Math.max(0, xr - 3) * sst(3, 14, xr) * sst(740, 806, z) + 150 * sst(18, 420, xr) * sst(700, 860, z) + bump(x, z, 3) * sst(10, 40, xr);
   const d = -xr, k = 2.75 + 0.7 * Math.sin(z * 0.045 + 0.8) * sst(4, 30, d), drop = 5 * Math.min(d, 3) + (d > 3 ? k * (d - 3) : 0) - (d > 90 ? 1.2 * (d - 90) : 0);
   // buttresses and ribs down the wall (contact review 2: the edge seen from the lake ran ruler-straight from top to foot)
