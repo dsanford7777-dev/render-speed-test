@@ -346,18 +346,26 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "street", set: "street", dof: 0.2, focus: jb, shadowR: 30, blimp: { ...q, inside: true, jackets: true, noRaft: true }, blimpCrop: true, near: 0.05,
       cam: mv(s, f, c0, push(c0, 0.03)), subjects: [["the empty hooks", jb, 0.2]] }; },
   // The Navy searched the sea and the coast.: on the patrol boat's deck, from forward along the rail: two sailors at it in
-  // profile looking out over the water toward the coast, one with binoculars to his eyes, the other pointing
+  // profile looking out over the water toward the coast, one with binoculars to his eyes, the other pointing.
+  // (Contact review 3, round 4 group 11: both faced away from the coast with the binoculars out of the back of a head, and a
+  // black slab (the boat's boot-top band, never rotated) ran across their legs) both now face the coast (mirror false), the
+  // binoculars held ahead of the face at 3/4 with both hands under the barrels; the deck is 0.6 m up so they stand on it at the
+  // port bulwark; the lens is high (horizon and coast above the heads) and aft of them, the wheelhouse out at the left; a coil of
+  // line on the deck fills the bottom fifth
   search: (s, f) => { const tt = t(f - s.a), bp = Co(40 - 4 * tt, 0, 120), deck = add(bp, 0, 0.08, 0);
-    const H = TU("SR", [4.5, 2.4, 0.6, -0.5, 1.6, -2.0, 50, 0.95]), s1 = add(deck, 1.2, H[7], -1.15), s2 = add(deck, -0.4, H[7], -1.2), coastP = Co(0, 30, -70), seaP = add(bp, -10, -2, -60);
-    const bi = add(s1, 0.0, 1.43, -0.2);
+    const H = TU("SR", [7.4, 3.4, 1.4, 2.1, 1.3, -2.2, 48, 0.52, 3.6, 2.1]), s1 = add(deck, H[8], H[7], -1.15), s2 = add(deck, H[9], H[7], -1.25), coastP = Co(0, 30, -70);
+    const bi = add(s1, 0.07, 1.41, -0.34), bq = add(bi, 12, -2, -60);
     return { light: "day", set: "coast", dof: 0.15, focus: head(s1, 1.4), shadowR: 40, boat: { p: bp, yaw: Math.PI, wake: 1 },
-      people: [P("sail1", s1, "set", 0, { onBoard: true, noCast: true, side: { phase: 0, mirror: true, stand: true, carry: add(bi, 0.04, -0.05, 0), carry2: add(bi, -0.04, -0.05, 0) } }),
-        P("sail2", s2, "set", 0, { onBoard: true, noCast: true, side: { phase: 0, mirror: true, stand: true, point: L3(head(s2, 1.35), coastP, 0.012) } })],
-      props: [{ k: "bino", p: bi, q: seaP }],
+      people: [P("sail1", s1, "set", 0, { onBoard: true, noCast: true, side: { phase: 0, mirror: false, stand: true, carry: add(bi, 0.03, -0.09, -0.05), carry2: add(bi, -0.02, -0.09, 0.04) } }),
+        P("sail2", s2, "set", 0, { onBoard: true, noCast: true, side: { phase: 0, mirror: false, stand: true, point: L3(head(s2, 1.35), coastP, 0.012) } })],
+      props: [{ k: "bino", p: bi, q: bq, s: 1.4 }],
       cam: mv(s, f, CT(deck, H), slide(CT(deck, H), 0.25, 0, 0)), subjects: [["the sailor", head(s1, 1.4), 0.25], ["the second sailor", head(s2, 1.4), 0.25]] }; },
   // Neither man was ever found. The Navy's best guess:: on the patrol boat's stern in the late light, from above it: a sailor at
-  // the stern rail looking back over the empty sea, the wake running away behind
-  never: (s, f) => { const tt = t(f - s.a), bp = Co(-60 - 3 * tt, 0, 520), sp = add(bp, 5.4, 0.63, 0.3), H = TU("NV", [-1.6, 1.25, 1.5, 0.6, 1.2, -0.2, 54]);
+  // the stern rail looking back over the empty sea, the wake running away behind. (Contact review 3, round 4 group 11: the coast's
+  // horizon ran through his face and a dithered smear showed on the bulwark) the lens is raised to ~2.9 m over the deck looking
+  // down, so the horizon and the coast sit above his head; the smear was the boot-top slab, now fixed in bsets.ts; a coil of line
+  // beside him in the bottom fifth
+  never: (s, f) => { const tt = t(f - s.a), bp = Co(-60 - 3 * tt, 0, 520), sp = add(bp, 5.4, 0.63, 0.3), H = TU("NV", [-1.9, 2.3, 1.9, 0.5, 1.15, -0.3, 52]);
     return { light: "late", set: "coast", dof: 0.15, focus: head(sp, 1.4), shadowR: 60, boat: { p: bp, yaw: Math.PI, wake: 0.6 }, glare: 1.2,
       people: [P("sail1", sp, "weary", 0, { onBoard: true, noCast: true, side: { phase: 0, mirror: false, stand: true } })],
       cam: mv(s, f, CT(sp, H), slide(CT(sp, H), -0.15, -0.03, 0.1)), subjects: [["the sailor", head(sp, 1.4), 0.25]] }; },
