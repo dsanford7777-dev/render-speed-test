@@ -292,9 +292,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // middle third, it repeated hook B) from a front porch up the street ahead of its nose, over the white picket fences round its front lawn: the blimp
   // sinking the last few metres onto the road between the row houses, its envelope folding; it
   // swings into line with the street as it comes down (seen 3/4, not nose-on: nose-on the folded envelope read as a blob)
-  settle: (s, f) => { const u = u01(s, f), r = REST(), k = smooth(clamp01(u * 1.4)), q: BlimpPose = { ...r, p: add(r.p, 0, 5 * (1 - k), 0), yaw: TU("SEY", [-0.06, -0.19])[0] * (1 - u) + TU("SEY", [-0.06, -0.19])[1], sag: 0.6 + 0.4 * k, door: 0, roll: 0.04 * (1 - k) };
-    const o = gS(0, 0), H = TU("SE", [58, 2.7, -12.2, -4, 3, 1, 46, 54.5, -9.7]), cp = add(gS(H[0], H[2]), 0, H[1], 0), lk = add(o, H[3], H[4], H[5]);
-    return { light: "street", set: "street", dof: 0, focus: envMid(q), shadowR: 90, blimp: q, blimpCrop: true, fore: [{ k: "fence", p: gS(H[7], H[8]), yaw: 0 }, { k: "fence", p: gS(H[7] - 5, H[8] - 4.9), yaw: Math.PI / 2 }],
+  // (Contact review 4, round 5: from the porch it was still near end-on, a white beanbag with NAVY wrapped round to "NAVI" and
+  // the car hidden) now from high over the door side's back gardens, nose quarter: the whole tube with its car, the four fins,
+  // L-8 and the whole NAVY, swinging from 0.12 rad into the street's line (REST, as the firemen's shots); the near row's
+  // roofs fill the bottom, two garden bushes cover the bare backyard corner
+  settle: (s, f) => { const u = u01(s, f), r = REST(), k = smooth(clamp01(u * 1.4)), q: BlimpPose = { ...r, p: add(r.p, 0, 5 * (1 - k), 0), yaw: TU("SEY", [0.12, 0])[0] * (1 - u) + TU("SEY", [0.12, 0])[1], sag: 0.6 + 0.4 * k, door: 0, roll: 0.04 * (1 - k) };
+    const o = gS(0, 0), H = TU("SE", [50, 32, 40, 6, 3.5, 2, 56, 31, 29, 5, -9, -1]), cp = add(gS(H[0], H[2]), 0, H[1], 0), lk = add(o, H[3], H[4], H[5]);
+    return { light: "street", set: "street", dof: 0, focus: envMid(q), shadowR: 90, blimp: q, blimpCrop: true, fore: [{ k: "bush", p: gS(H[7], H[8]), s: H[9] }, { k: "bush", p: gS(H[7] + H[10], H[8] + H[11]), s: H[9] * 0.8 }],
       cam: mv(s, f, { pos: cp, look: lk, fov: H[6] }, { pos: add(cp, -0.3, -0.1, 0), look: add(lk, 0, -0.5, 0), fov: H[6] }), subjects: [["the blimp", envMid(q), 4]] }; },
   // Firemen ran to the control car. Its door was standing open.: A, from the far lawn square to the car's door side: two Daly
   // City firemen running in from the left straight at the open door; B (on "Its door"), at the car's open door: the two
@@ -315,8 +319,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // left one faced him, nobody looked into the door; the engine nacelle was a grey cylinder cut by the right edge) the nearer
     // fireman stands at the doorway's jamb leaning in, his head in the opening, pointing inside; the second stands left of him,
     // facing the door, shocked; both heads left of the door's hinge side; the fire engine is left out of this beat; verge grass near the lens
-    const H = TU("FD", [-0.6, 0.15, 11, -0.55, 1.0, 0.3, 28, -0.55, 0.35, -1.45, 0.95, 4.3, -0.42, 4.6, 0.45]), cB = CT(d, H), e1 = gS(d[0] - SET.street[0] + H[7], d[2] + H[8]), e2 = gS(d[0] - SET.street[0] + H[9], d[2] + H[10]);
-    return { light: "street", set: "street", dof: 0.15, focus: add(d, 0, 1.0, 0), shadowR: 40, blimp: { ...q, door: 0.55, inside: true }, blimpCrop: true,
+    // (Contact review 4, round 5: the porthole row sat on the left man's helmet and a parachute pack, seen through the doorway,
+    // over the right man's) the second fireman now stands aft of the portholes, against plain skin; the nearer one stands in the
+    // open doorway with the door latched open (its leaf stands out at the hinge), the packs left out (noChutes, they are the next
+    // line's reveal); the envelope's giant cut-off letters left off (plain); the grass tufts nearer the lens
+    const H = TU("FD", [-0.95, 0.15, 11, -0.9, 0.95, 0.3, 38, -0.15, 0.35, -2.25, 0.9, 2.6, -0.42, 2.9, 0.4]), cB = CT(d, H), e1 = gS(d[0] - SET.street[0] + H[7], d[2] + H[8]), e2 = gS(d[0] - SET.street[0] + H[9], d[2] + H[10]);
+    return { light: "street", set: "street", dof: 0.15, focus: add(d, 0, 1.0, 0), shadowR: 40, blimp: { ...q, door: 1, inside: true, noChutes: true, plain: true }, blimpCrop: true,
       fore: [{ k: "grass", p: fgPt(cB.pos, cB.look, H[11], H[12], gS, SET.street[0]), s: 0.32 }, { k: "grass", p: fgPt(cB.pos, cB.look, H[13], H[14], gS, SET.street[0]), s: 0.28 }],
       people: [P("fire1", e1, "set", 0, { lean: 0.25, side: { phase: 0, mirror: false, stand: true, point: add(d, 0.15, 1.3, -0.4) } }), P("fire2", e2, "shock", 0, { side: { phase: 0, mirror: false, stand: true } })],
       cam: mv(s, f, cB, slide(cB, -0.3, 0, -0.15)), subjects: [["the door", add(d, 0, 1.0, 0), 0.3], ["the second fireman", head(e2, 1.45), 0.25]] }; },
@@ -336,9 +344,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     if (i === 0) { const rf = carIn(q, -2.95, 0.3, 0.25), H = TU("RF", [-2.5, 2.1, -0.28, -3.15, 0.45, 0.67, 75]); // the LIFE RAFT pill stands from the beat's first frame and "So was the life raft" is muted under it (the raft fills the caption band)
       const c0: Shot = { pos: carIn(q, H[0], H[1], H[2]), look: carIn(q, H[3], H[4], H[5]), fov: H[6] };
       return { light: "street", set: "street", dof: 0.25, focus: rf, shadowR: 30, blimp: { ...q, inside: true, noBoard: true }, blimpCrop: true, near: 0.05, cam: mv(s, f, c0, push(c0, 0.06)), subjects: [["the life raft", rf, 0.2]] }; }
-    const rd = carIn(q, 0.8, 1.11, -CAR_W / 2 + 0.47), H = TU("RD", [0.85, 1.55, 0.75, 0.92, 1.05, -0.95, 78]);
+    // (Contact review 4, round 5: Adams's seat back, cut by the left edge, was a brown slab) pulled back to the car's right wall
+    // and tilted up, so his empty seat stands whole in front of the working radio, foot ring to back; the hung headset/mic left
+    // off (the mic's chrome ball peeked from behind the seat back as a white sliver)
+    const rd = carIn(q, 0.8, 1.11, -CAR_W / 2 + 0.47), H = TU("RD", [0.8, 1.25, 0.85, 0.8, 0.86, -0.5, 84]);
     const c0: Shot = { pos: carIn(q, H[0], H[1], H[2]), look: carIn(q, H[3], H[4], H[5]), fov: H[6] };
-    return { light: "street", set: "street", dof: 0.25, focus: rd, shadowR: 30, blimp: { ...q, inside: true, hung: true }, blimpCrop: true, near: 0.05, cam: mv(s, f, c0, push(c0, 0.08)), subjects: [["the radio", rd, 0.2]] }; },
+    return { light: "street", set: "street", dof: 0.25, focus: rd, shadowR: 30, blimp: { ...q, inside: true }, blimpCrop: true, near: 0.05, cam: mv(s, f, c0, push(c0, 0.05)), subjects: [["the radio", rd, 0.2]] }; },
   // The only things missing were the two men, and their life jackets.: A, from the windscreen looking aft down the empty car: the
   // two empty seats, the stowed packs, the radio, the open door with the street outside; B (on "and their life jackets"), close
   // on the board by the door where the two life jackets hung: two empty hooks under their stencilled outlines

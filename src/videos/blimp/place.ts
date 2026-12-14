@@ -97,6 +97,9 @@ export type BlimpPose = { p: V3; yaw: number; pitch?: number; roll?: number;
   /** close on the board by the door where the two life jackets hung (its hooks empty) */ jackets?: boolean;
   /** the life-jacket board and its hooks left out (Contact review 3: in the raft shot it was cut by the edge and gave the
    *  missing-jackets reveal away two lines early) */ noBoard?: boolean;
+  /** the three parachute packs and their rack left out (round 5: seen through the open door in the firemen's shot, a pack sat
+   *  right over a fireman's helmet, and it gave the next line's reveal away) */ noChutes?: boolean;
+  /** Adams's seat left out (round 5: in the radio close its back, cut by the frame edge, read as a brown slab) */ noRadioSeat?: boolean;
   /** the life raft left out (Contact review 3, round 4: in the jacket-board close its corner showed cut by the right edge) */ noRaft?: boolean;
   /** the helm and its post left out (Contact review 3, round 4: a camera standing just aft of the windscreen, looking down the
    *  car, had it cut across the bottom edge) */ noHelm?: boolean };
