@@ -88,6 +88,8 @@ export type St3 = {
   northGone?: boolean; noPitStuff?: boolean; mapMarked?: boolean;
   /** the office's own desk left out (y1918 puts a desk in the foreground instead) */
   noDesk?: boolean;
+  /** the office's map board (frame and map) left out */
+  noMap?: boolean;
   fg?: { kind: string; p: V3; yaw?: number; w?: number; s?: number }[];
   likeOk?: string[];
   crop?: string[];
@@ -154,12 +156,15 @@ const TOP = 1.0;
 /** the house at the north end the family lives in (static, main street's east side, porch toward the street) */
 const FAM = { x: 12.48, z: 17, front: 8.18, porch: 5.98, door: 18.6 };
 
+const NORTH_SWING = 15;
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // In Minnesota, a mining company told...: on North Hibbing's main street the company's man (grey suit, fedora) shakes the
   // father's hand in front of the family's house, their hands meeting at chest height between them; the mother stands on the
   // porch off to the left, smiling
-  hookA: (s, f) => { const D = Tw(4.3, 0, 17.95), A = Tw(4.25, 0, 18.8), M = Tw(7.2, 0.63, 19.85);
-    const cam = orbit(s, f, Tw(4.4, 0, 18.4), 4.9, -96, -89, 1.5, 1.45, 46, 1.42);
+  // (round 5: the pair and the camera moved 0.67 m along the porch and the arc shortened, so the porch post stands in the gap
+  // between their heads all through the shot instead of rising out of the father's cap)
+  hookA: (s, f) => { const D = Tw(4.3, 0, 17.28), A = Tw(4.25, 0, 18.13);
+    const cam = orbit(s, f, Tw(4.4, 0, 17.73), 4.9, -92.8, -91.2, 1.5, 1.45, 46, 1.42);
     const hs = between(D, A, 1.34, cam, 0.12);
     return { light: "town", dof: 0.08, focus: hs, cam,
       people: [P("dad", D, "beam", -0.45, { heading: -PI / 2, hw: [hs] }), P("agent", A, "smile", 0.45, { heading: -PI / 2, hw: [hs] })],
@@ -208,7 +213,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   y1912: (s, f) => { const A = Rm(-0.3, 0, 2.25), C = Rm(0.6, 0, 0.95);
     const cam = orbit(s, f, Rm(0.15, 0, 1.6), 4.9, 7, -2, 1.55, 1.5, 46, 1.2);
     const S2 = swap(cam, A, C, "notice", 1.12);
-    return { light: "office", dof: 0.08, focus: S2.card.p, cam, cards: [S2.card], grips: [S2.a, S2.b],
+    // (round 5: the map board left out: in this view it was cut by the right edge and ran under the 1912 pill; the pill names the year)
+    return { light: "office", dof: 0.08, focus: S2.card.p, cam, cards: [S2.card], grips: [S2.a, S2.b], noMap: true,
       people: [P("agent", A, "smile", 0.4, { heading: PI, hw: [S2.a] }), P("coun1", C, "relief", -0.5, { heading: -PI * 0.75, hw: [S2.b] })],
       subjects: [["the agent", head(A), 0.25], ["the townsman", head(C), 0.25], ["the letter", S2.card.p, 0.05]] }; },
   // In 1918, it changed its mind.: the company's map of Hibbing on the office wall, whole between the year pill and the captions
@@ -223,8 +229,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       wholes: [["the map", Rm(-2.78, 0.92, 3.9), Rm(-0.42, 2.58, 3.94)]] }; },
   // The north end of Hibbing had to go.: on their street at the north end, in front of their own house, the mother holds up the
   // company's notice (a pale printed sheet in both hands), the father beside her reading it, both worried; the north end's houses behind
+  // (round 5: the camera swung NORTH_SWING degrees round the pair, looking more down the street, so the porch posts of the
+  // house behind them slide off to the right instead of one rising out of the mother's head)
   north: (s, f) => { const D = Tw(3.55, 0, 59.35), M = Tw(4.5, 0, 59.7);
-    const cam = move({ pos: Tw(2.4, 1.5, 63.9), look: Tw(6.65, 1.5, 53.0), fov: 46 }, { pos: Tw(2.5, 1.5, 63.7), look: Tw(6.65, 1.5, 53.0), fov: 46 }, f, s.a, s.b);
+    const sw = (x: number, y: number, z: number) => { const t = (NORTH_SWING * PI) / 180, vx = x - 4.0, vz = z - 59.5; return Tw(4.0 + vx * Math.cos(t) + vz * Math.sin(t), y, 59.5 - vx * Math.sin(t) + vz * Math.cos(t)); };
+    const cam = move({ pos: sw(2.4, 1.5, 63.9), look: sw(6.65, 1.5, 53.0), fov: 46 }, { pos: sw(2.5, 1.5, 63.7), look: sw(6.65, 1.5, 53.0), fov: 46 }, f, s.a, s.b);
     const H = held(cam, M, "notice", 1.1, 1.05);
     return { light: "town", dof: 0.05, focus: H.card.p, cam, cards: [H.card], grips: H.grips,
       people: [P("dad", D, "nervous", 0.5), P("mom", M, "nervous", -0.2, { hw: H.hw })],

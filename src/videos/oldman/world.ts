@@ -181,7 +181,31 @@ export class OmWorld {
         for (let i = 0; i < pp.count; i++) { const x = pp.getX(i); pp.setZ(i, 0.07 * Math.sin(x * 9.5) + 0.025 * Math.sin(x * 23 + 1)); }
         geo.computeVertexNormals(); const dr = new THREE.Mesh(geo, lam("omDrape", () => ({ color: "#7a1e26", side: THREE.DoubleSide })));
         dr.position.set(SET.room[0], 1.65, 3.86); dr.rotation.y = Math.PI; dr.layers.set(NOINK); dr.receiveShadow = true; this.room.dress.leg.add(dr);
-        const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 4.6, 8).rotateZ(Math.PI / 2), M("omDrapeRod", "#c8a050")); rod.position.set(SET.room[0], 3.32, 3.8); rod.layers.set(NOINK); this.room.dress.leg.add(rod); } }
+        const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 4.6, 8).rotateZ(Math.PI / 2), M("omDrapeRod", "#c8a050")); rod.position.set(SET.room[0], 3.32, 3.8); rod.layers.set(NOINK); this.room.dress.leg.add(rod); }
+      // the state's seal hung on the drape above the lawmakers' heads, and a panelled front on the clerk's desk (contact review 3:
+      // the plank desk read as a brick wall and nothing said "state house"): a gilt-rimmed round seal, a navy ring of stars round
+      // a cream field with the sun rising over the water and a ship on its stocks (no lettering); the desk's front in framed
+      // mahogany panels with a gilt rail
+      { const c = document.createElement("canvas"); c.width = c.height = 512; const g = c.getContext("2d")!, C = 256;
+        const ring = (r: number, col: string) => { g.fillStyle = col; g.beginPath(); g.arc(C, C, r, 0, 6.283); g.fill(); };
+        ring(256, "#b8862c"); ring(242, "#e8c060"); ring(226, "#1e2c5a"); ring(160, "#e8c060"); ring(150, "#f2ead4");
+        g.fillStyle = "#f2d070"; for (let k = 0; k < 20; k++) { const a = (k / 20) * 6.283, x = C + Math.cos(a) * 193, y = C + Math.sin(a) * 193; g.beginPath(); for (let j = 0; j < 10; j++) { const rr = j % 2 ? 6 : 15, aa = a + (j * Math.PI) / 5; g.lineTo(x + Math.cos(aa) * rr, y + Math.sin(aa) * rr); } g.closePath(); g.fill(); }
+        g.save(); g.beginPath(); g.arc(C, C, 150, 0, 6.283); g.clip();
+        g.fillStyle = "#f0c048"; g.beginPath(); g.arc(C, C + 30, 70, Math.PI, 0); g.fill(); g.strokeStyle = "#e0a830"; g.lineWidth = 7; for (let k = 0; k < 9; k++) { const a = Math.PI + ((k + 0.5) / 9) * Math.PI; g.beginPath(); g.moveTo(C + Math.cos(a) * 82, C + 30 + Math.sin(a) * 82); g.lineTo(C + Math.cos(a) * 118, C + 30 + Math.sin(a) * 118); g.stroke(); }
+        g.fillStyle = "#3a6a9a"; g.fillRect(0, C + 30, 512, 140); g.fillStyle = "#6a4a2a"; g.fillRect(0, C + 78, 512, 100);
+        g.fillStyle = "#5a3a20"; g.beginPath(); g.moveTo(C - 95, C + 10); g.lineTo(C + 95, C + 10); g.lineTo(C + 70, C + 52); g.lineTo(C - 80, C + 52); g.closePath(); g.fill();
+        g.fillStyle = "#3a2a1a"; g.fillRect(C - 4, C - 105, 8, 118); g.fillRect(C - 54, C - 80, 6, 92); g.fillRect(C + 46, C - 80, 6, 92);
+        g.fillStyle = "#f2ead4"; g.strokeStyle = "#8a7a5a"; g.lineWidth = 2; for (const [x, y, w2, h2] of [[C + 6, C - 98, 38, 34], [C + 6, C - 58, 46, 36], [C - 46, C - 72, 30, 26], [C + 54, C - 72, 26, 26]]) { g.fillRect(x, y, w2, h2); g.strokeRect(x, y, w2, h2); }
+        g.fillStyle = "#4a6a3a"; g.fillRect(C - 150, C + 52, 300, 26); g.restore();
+        g.strokeStyle = "#7a5a1c"; g.lineWidth = 5; for (const r of [242, 226, 160]) { g.beginPath(); g.arc(C, C, r, 0, 6.283); g.stroke(); }
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.center.set(0.5, 0.5); t.rotation = Math.PI / 2;
+        const seal = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.04, 48).rotateX(Math.PI / 2), [M("omSealRim", "#b8862c"), new THREE.MeshLambertMaterial({ map: t }), M("omSealRim", "#b8862c")]);
+        seal.rotation.y = Math.PI; seal.position.set(SET.room[0] + 0.15, 2.66, 3.76); seal.layers.set(NOINK); this.room.dress.leg.add(seal);
+        const pan = M("omDeskPanel", "#3e1a12"), frame = M("omDeskFrame", "#4e2618"), gilt = M("omDeskGilt", "#c89a40"), zf = 2.7 - 0.35 - 0.045, x0 = SET.room[0] - 1.1, x1 = SET.room[0] + 1.1;
+        const bx = (a: number, b: number, y0: number, y1: number, dz: number, m: THREE.Material) => { const mm = new THREE.Mesh(new THREE.BoxGeometry(b - a, y1 - y0, dz), m); mm.position.set((a + b) / 2, (y0 + y1) / 2, zf - dz / 2 + 0.04); mm.layers.set(NOINK); this.room.dress.leg.add(mm); };
+        bx(x0 - 0.02, x1 + 0.02, 0, 0.86, 0.05, frame); bx(x0 - 0.04, x1 + 0.04, 0.76, 0.81, 0.08, gilt); bx(x0 - 0.03, x1 + 0.03, 0, 0.09, 0.07, frame);
+        for (let k = 0; k < 4; k++) { const a = x0 + 0.1 + k * 0.52, b = a + 0.42; bx(a, b, 0.17, 0.68, 0.08, pan); bx(a + 0.05, b - 0.05, 0.22, 0.63, 0.1, frame); } }
+    }
     // tools, each with its origin at the grip and running along +y: the surveyor's compass on its staff (origin at the staff's
     // foot), a trowel, a sprayer's wand and tank hose, a broom, a sledge
     const tool = (name: string, parts: THREE.Mesh[]) => { const g = new THREE.Group(); parts.forEach((p) => g.add(p)); g.visible = false; g.traverse((o) => o.layers.set(NOINK)); R.add(g); this.tools[name] = g; };
