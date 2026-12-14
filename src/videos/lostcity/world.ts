@@ -13,7 +13,7 @@ import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { V3, FPS, SET, lakeY, damY, RIVER, BIG, SMALL, RIDGEP, Plan, PropKind } from "./place";
 import { rockGeo } from "../bridge/scenery";
-import { buildValley, buildDam, Valley, DamSet } from "./csets";
+import { buildValley, buildDam, Valley, DamSet, GROUND_U } from "./csets";
 import type { St3, Person3 } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
@@ -141,9 +141,10 @@ export class LcWorld {
     K.group.visible = set === "lake"; Dm.group.visible = set === "dam";
     K.props.begin();
     const setWater = (U: ReturnType<typeof buildValley>["water"]["U"], lvl: number, tint: [string, string], rip: number) => { U.uLevel.value = lvl; U.uTime.value = t; U.uSun.value.copy(sunDir); U.uRip.value = rip; U.uGlare.value = st.glare ?? 1;
-      U.uDeep.value.set(tint[0]); U.uShal.value.set(tint[1]); U.uBank.value = st.bank ?? (st.water === "flood" || st.water === "river" ? 0 : 1); U.uMir.value = st.mir ?? (st.water === "flood" || st.water === "river" ? 0.4 : 1); U.uMud.value = tint === WATER.lake ? 0 : st.mud ?? 0.88; U.uCrest.value.set(st.crest?.[0] ?? 1, st.crest?.[1] ?? 0, st.crest?.[2] ?? 1, st.crest?.[3] ?? 0.045); (U.uVP.value as THREE.Matrix4).multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); };
+      U.uDeep.value.set(tint[0]); U.uShal.value.set(tint[1]); U.uBank.value = st.bank ?? (st.water === "flood" || st.water === "river" ? 0 : 1); U.uMir.value = st.mir ?? (st.water === "flood" || st.water === "river" ? 0.4 : 1); U.uMud.value = tint === WATER.lake ? st.lakeMud ?? 0 : st.mud ?? 0.88; (U.uSpl.value as THREE.Vector4[]).forEach((v, k) => { const q = st.spl?.[k]; if (q) v.set(...q); else v.set(0, 0, 0, 0); }); U.uCrest.value.set(st.crest?.[0] ?? 1, st.crest?.[1] ?? 0, st.crest?.[2] ?? 1, st.crest?.[3] ?? 0.045); (U.uVP.value as THREE.Matrix4).multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); };
     if (set === "lake") {
       K.skies.day.visible = light !== "late"; K.skies.late.visible = light === "late";
+      GROUND_U.uShore.value = st.shore ?? 0;
       const lvl = st.level ?? RIVER; K.waterMesh.position.y = lvl; setWater(K.water.U, lvl, WATER[st.water ?? "river"], st.rip ?? 1);
       const era = st.era ?? "ruin"; K.ruins.visible = era === "ruin"; K.bigOld.visible = !st.bigRooms; K.bigRooms.visible = !!st.bigRooms; K.pueblo.visible = era === "whole"; K.camp.visible = !!st.camp;
       K.musDone.visible = st.museum === "done"; K.musBuild.visible = st.museum === "build";

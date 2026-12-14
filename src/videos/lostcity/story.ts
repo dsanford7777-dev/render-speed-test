@@ -75,6 +75,10 @@ export type St3 = {
   /** silty water: how muddy (default 0.88), and its ripple crests' strength (1 = default), turn (radians, so their long axis
    *  runs across the picture), fineness (1 = default) and the wet line's depth
    *  (metres, default 0.045; 0: no wet line) */ mud?: number; crest?: [number, number, number?, number?];
+  /** the clear blue lake drawn with the silty water's mottling and ripple crests in its own blues (0 = off, the default; round-4
+   *  group 08: the reservoir seen from high above was one flat blue plane) */ lakeMud?: number;
+  /** the terrace's ground west of the big house swells gently so the flood's edge wanders (1), not the default fine ripple (0) */ shore?: number;
+  /** up to four thin broken foam collars on the water, [x, z, size, strength] (the ring sits at 0.55 x size) */ spl?: [number, number, number, number][];
   /** the houses as ruins (1924-35) or whole (about AD 1100) */ era?: "ruin" | "whole";
   /** the 1934 dig's tents */ camp?: boolean;
   /** the museum half-built or done (hidden otherwise) */ museum?: "build" | "done";
@@ -334,11 +338,21 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...the dam began holding back the Colorado: high over the lake side, the reservoir right up the dam's face, the towers
   // standing in it, the canyon dropping away below the crest to the low river
   towers: (s, f) => { const u = u01(s, f), t = Dm(0, DAM_H * 0.4, 30), c = mv(s, f, { pos: Dm(0, DAM_H + 80, -250), look: t, fov: 50, roll: 0 }, { pos: Dm(0, DAM_H + 76, -238), look: t, fov: 50, roll: 0 });
-    return { light: "dam", damUp: DAM_H - 14 + 4 * u, bank: 0, glare: 0, dof: 0, focus: t, shadowR: 300, cam: c, subjects: [["the towers", Dm(26, DAM_H + 8, -40), 6]] }; },
-  // ...and the water started to rise: low at the terrace's south end looking north along it, the ruined city's west rooms on the
-  // right, the brown water on the left, its edge running up across the flat toward their walls during the shot
-  rise: (s, f) => { const u = u01(s, f), t = room(0, 6, -0.6, 0), o = TU("rs", [2, 3.6, -14, -2, 50]), cp = room(o[0], 6), c0: Shot = { pos: add(cp, 0, o[1], 0), look: [t[0] + o[2], -27.6, t[2] + o[3]], fov: o[4], roll: 0 }, c = mv(s, f, c0, { ...c0, pos: add(c0.pos, 0.4, 0.1, 1.2) });
-    return { light: "day", level: -27.75 + 0.55 * smooth(u * 1.05), water: "flood", rip: 2.2, dof: 0, focus: t, shadowR: 120, cam: c, subjects: [["the ruins", add(t, 0, 0.6, 0), 2], ["edge0", gL(t[0] - 28, t[2]), 1], ["edge1", gL(t[0] - 3, t[2]), 1]] }; },
+    // (Lost City review 3, fault 10: the lower half was one flat blue plane) the reservoir gets the silty water's slow mottling in
+    // its own blues and wind ripple crests across the picture, a broken collar of foam where it presses round each tower's foot,
+    // and a soft sun glare
+    const o = TU("tw", [0.55, 1.4, 0, 0.32, 1.4]), spl = ([[-26, -40], [26, -40], [-30, -78], [30, -78]] as [number, number][]).map(([x, z]) => { const q = Dm(x, 0, z); return [q[0], q[2], 12, 1] as [number, number, number, number]; });
+    return { light: "dam", damUp: DAM_H - 14 + 4 * u, bank: 0, glare: o[4], dof: 0, focus: t, shadowR: 300, cam: c, lakeMud: o[0], crest: [o[1], o[2], o[3], 0], spl, subjects: [["the towers", Dm(26, DAM_H + 8, -40), 6]] }; },
+  // ...and the water started to rise. (Lost City review 3, R1-33/N16: a still water band far off, empty sand, a see-through band
+  // with ruled wedges, rock piles cut by the edges; nothing rising, no ruins or people under threat) from low over the flood to
+  // the south-west, looking up the shore at the big house's west wall: two CCC men still at work in front of it (one digging in
+  // profile, one holding a pot he has saved), the muddy water in the bottom of the picture, its wandering edge (shore: 1, no wet
+  // line) creeping up the sand to their feet over the shot
+  rise: (s, f) => { const u = u01(s, f), d0 = cellAt(BIG, 0, 5), xw = d0[0] - BIG.cell / 2, q = TU("rsP", [-1.5, 1.0, -2.6, -1.0]), p1 = gL(xw + q[0], d0[1] + q[1]), p2 = gL(xw + q[2], d0[1] + q[3]), m = cen(p1, p2);
+    const o = TU("rs", [236, 12, 24, 36, 0.9, 4]), c0 = orb(m, o[0], o[1], o[2], o[3], o[4]), c = mv(s, f, c0, orb(m, o[0] + o[5], o[1] - 1, o[2] - 1.2, o[3], o[4])), w = TU("rsW", [-27.35, 0.085, 1.2, 0.6]);
+    const d1 = digS(p1, cyc(s, f, 32), c, true), pt = holdPot("ccc2", p2, c, 0.9);
+    return { light: "day", bigRooms: true, shore: 1, camp: true, level: w[0] + w[1] * smooth(u), water: "flood", rip: 2.2, crest: [w[2], w[3], 1, 0], dof: 0, focus: head(m), shadowR: 120, cam: c, props: [...d1.props, ...pt.props],
+      people: [P("ccc4", p1, "nervous", 0, { side: d1.side }), P("ccc2", p2, "nervous", 0, { hw: pt.hands })], subjects: [["the men", head(m), 0.4], ["edgeA", gL(xw - 12, d0[1]), 1], ["edgeB", gL(xw - 6, d0[1]), 1]] }; },
   // The Park Service had already sent young men of the: three young CCC men digging in the rooms, the tents behind
   ccc: (s, f) => { const p1 = room(6, 6, -1.3, -0.4), p2 = room(6, 6, 0.9, 0.5), p3 = room(6, 7, -0.6, 0.4), m = cen(p1, p2, p3), c = mv(s, f, orb(m, 160, 18, 8.4, 50, 0.7), orb(m, 168, 17, 8.0, 50, 0.7));
     const d1 = digS(p1, cyc(s, f, 38), c, false), d2 = digS(p2, cyc(s, f, 38, 2), c, true), d3 = digS(p3, cyc(s, f, 38, 4), c, false);
