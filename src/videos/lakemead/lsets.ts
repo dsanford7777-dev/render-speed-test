@@ -48,7 +48,12 @@ float sgF(vec2 p){ mat2 R = mat2(0.8, -0.6, 0.6, 0.8); float n = 0.5 * sgN(p); p
     float rk = (1.0 - smoothstep(-0.9, -0.25, vSgP.y)) * smoothstep(${(WATER_NOW - 1).toFixed(1)}, ${(WATER_NOW + 1).toFixed(1)}, vSgP.y)
       * smoothstep(${(ST.r * 0.55).toFixed(1)}, ${(ST.r * 1.25).toFixed(1)}, length(vSgP.xz - vec2(${(SET.lake[0] + ST.x).toFixed(1)}, ${ST.z.toFixed(1)}))); // not on St. Thomas's dried flat
     float bands = 0.93 + 0.07 * sin(vSgP.y * 2.1 + 0.6 * sgN(vSgP.xz * 0.05));
-    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.93, 0.91, 0.87) * bands * (0.97 + 0.06 * n), 0.9 * rk);` : ""} }`); };
+    // (Lake Mead fix 11: a near-white slope with green bushes on it read as snow) a pale stone-grey crust, warmer, with darker brown
+    // mineral lines along the old water levels, so it reads as a stained rock bank, still pale against the tan desert above it
+    vec3 crust = vec3(0.7, 0.66, 0.58) * bands * (0.94 + 0.12 * n);
+    float lines = smoothstep(0.78, 0.97, sin(vSgP.y * 1.3 + 1.2 * sgN(vSgP.xz * 0.04))) * (0.6 + 0.4 * sgN(vSgP.xz * 0.15 + 3.0));
+    crust = mix(crust, vec3(0.48, 0.41, 0.33), 0.6 * lines);
+    diffuseColor.rgb = mix(diffuseColor.rgb, crust, 0.9 * rk);` : ""} }`); };
   m.customProgramCacheKey = () => key; return m; };
 
 // ---------------- the sky ----------------
@@ -129,6 +134,10 @@ vec2 grad(vec2 p, float t, float px){
     if (hitT > 0.0) { float a = lastT, b = hitT; for (int j = 0; j < 7; j++) { float m = 0.5 * (a + b); vec3 q = P0 + Rr * m; if (q.y < lakeY(q.x, q.z)) b = m; else a = m; } hitT = b;
       vec3 q = P0 + Rr * hitT; float hy = lakeY(q.x, q.z); float nn = vn(q.xz * 0.02) * 0.6 + vn(q.xz * 0.07) * 0.4;
       vec3 sand = mix(vec3(0.62, 0.42, 0.25), vec3(0.55, 0.36, 0.2), nn);
+      // (Lake Mead fix 11: the mirrored bank was one flat beige band that did not show the hills' shapes) lit by the sun over the
+      // ground's own slope like the bank itself, the steep faces darker, so the ridges and gullies show turned over in the water
+      { float e = 3.0; vec3 hn = normalize(vec3(lakeY(q.x - e, q.z) - lakeY(q.x + e, q.z), 2.0 * e, lakeY(q.x, q.z - e) - lakeY(q.x, q.z + e)));
+        sand *= 0.62 + 0.6 * max(dot(hn, normalize(vec3(0.45, 0.62, 0.62))), 0.0); sand = mix(sand, vec3(0.4, 0.27, 0.18), 0.55 * smoothstep(0.2, 0.55, 1.0 - hn.y)); }
       // today's pale bathtub ring and wet mud under the old waterline
       sand = mix(sand, vec3(0.7, 0.64, 0.52), (1.0 - smoothstep(-1.0, -0.2, hy)) * step(uLevel + 0.5, hy) * step(uLevel, -1.0));
       sand = mix(sand, vec3(0.62, 0.64, 0.66), smoothstep(250.0, 3200.0, hitT) * 0.85); // the haze over far hills
@@ -277,7 +286,7 @@ const sonarBoat = () => { const g = hull(6.4, 2.3, 1.0, "#9aa0a6", "#6a7078", "l
 // =====================================================================================================================
 export type LakeSet = { group: THREE.Group; water: ReturnType<typeof lakeWater>; waterMesh: THREE.Mesh; skies: Record<"day" | "late", THREE.Mesh>;
   rafts: THREE.Group[]; launch: THREE.Group; sonar: THREE.Group; cabin: THREE.Group; cabShell: THREE.Group; console: THREE.Group; town: THREE.Group; alt: { hand: THREE.Mesh; small: THREE.Mesh; face: THREE.Mesh }; stool: THREE.Mesh;
-  spray: THREE.Mesh[] };
+  spray: THREE.Mesh[]; rockMirror?: THREE.Mesh };
 export function buildLake(): LakeSet {
   const G = new THREE.Group(), ox = SET.lake[0];
   const gm = smoothGround(lam("lmGround2", () => ({ vertexColors: true })), 0.35, 0.07, "lmGroundSm");
@@ -295,6 +304,7 @@ export function buildLake(): LakeSet {
   const skyT = desertSkyTex("day").clone(); skyT.wrapS = THREE.MirroredRepeatWrapping; skyT.needsUpdate = true;
   const water = lakeWater(skyT, "lake");
   const waterMesh = new THREE.Mesh(new THREE.PlaneGeometry(7000, 7000, 1, 1).rotateX(-Math.PI / 2), water.mat); waterMesh.position.set(ox, 0, 400); waterMesh.receiveShadow = false; waterMesh.layers.set(NOINK); G.add(waterMesh);
+  let rockMirror: THREE.Mesh | undefined;
   // ---- creosote bushes on the desert slopes above 1948's shore, tamarisk on the town's flat; a few boulders ----
   { const bl: Fol = [], rl: Fol = [];
     for (let i = 0; i < 2600; i++) { const x = -1400 + rr(i * 3.1) * 2800, z = -1200 + rr(i * 7.3 + 1) * 3200, y = lakeY(x, z);
@@ -303,7 +313,7 @@ export function buildLake(): LakeSet {
       bl.push({ g: bushGeo(0.6 + 0.5 * rr(i), i, 4), m: M4(x, y - 0.1, z, rr(i * 1.3) * 6, 1.2 + rr(i * 2.2), 0.8), tint: 0.85 + 0.2 * rr(i * 5) }); }
     // the town's flat: tamarisk thickets round its edges, clear of the ruins and the cameras' spots
     for (let i = 0; i < 260; i++) { const a = rr(i * 4.7) * 6.283, r0 = ST.r * (0.55 + 0.6 * rr(i * 9.1)), x = ST.x + Math.cos(a) * r0, z = ST.z + Math.sin(a) * r0, y = lakeY(x, z);
-      if (y < WATER_NOW + 1.5 || Math.hypot(x - (ST.x - 30), z - (ST.z - 22)) < 26) continue;
+      if (y < WATER_NOW + 1.5 || y > ST.y + 5 /* (Lake Mead fix 11: bushes stuck on the pale ring slope read as a snowy hillside) on the flat only */ || Math.hypot(x - (ST.x - 30), z - (ST.z - 22)) < 26) continue;
       // upright clumps sunk into the ground, taller than wide (Lake Mead review 2: wide flat ones read as discs hovering on pale rings)
       { const sc = 1.1 + 1.1 * rr(i * 3.2); bl.push({ g: bushGeo(0.9 + 0.6 * rr(i), i + 900, 6), m: M4(x, y - 0.55 * sc, z, rr(i * 1.7) * 6, sc, sc * 1.9), tint: 0.9 + 0.15 * rr(i * 6) }); } }
     for (let i = 0; i < 160; i++) { const x = ST.x - 90 + rr(i * 2.9) * 180, z = ST.z - 90 + rr(i * 8.1) * 180, y = lakeY(x, z); if (y < WATER_NOW + 0.5 || Math.hypot(x - (ST.x - 30), z - (ST.z - 22)) < 28) continue;
@@ -311,7 +321,7 @@ export function buildLake(): LakeSet {
     // boulders and rock ledges along the 1948 waterline, in clusters, half in the water (Lake Mead review 3: flat sand meeting
     // flat water drew one ruled straight shoreline): they break the line into an uneven edge, each with its mirror below it
     { let n = 0; for (let i = 0; i < 60000 && n < 1400; i++) { const x = -900 + rr(i * 5.7 + 3) * 1900, z = -1400 + rr(i * 9.1 + 7) * 3800, y = lakeY(x, z);
-        if (y < -0.9 || y > 1.8 || Math.hypot(x - SHORE[0], z - SHORE[2]) < 28) continue; if (rr(Math.floor(z / 37) * 3.3 + Math.floor(x / 37) * 7.7) < 0.35) continue;
+        if (y < -0.9 || y > 1.8 || z < -760 /* (Lake Mead fix 11: from the drop's height they read as shards floating on the water) */ || Math.hypot(x - SHORE[0], z - SHORE[2]) < 28) continue; if (rr(Math.floor(z / 37) * 3.3 + Math.floor(x / 37) * 7.7) < 0.35) continue;
         const sc = 0.8 + 3.2 * Math.pow(rr(i * 1.9), 2); rl.push({ g: rockGeo(sc, i + 5000, 1, 0.6), m: M4(x, y - sc * 0.3, z, rr(i * 2.3) * 6, 1, 0.75) }); n++; } }
     // (Lake Mead fix 10: from the rafts the far shore still met the water on one ruled line: at 300 m a 4 m boulder is a speck) big
     // dark rock outcrops and headlands standing in the water along the 1948 shore, 6-18 m, so the far waterline is broken by rock
@@ -320,7 +330,27 @@ export function buildLake(): LakeSet {
       let x = midX(z), found = false; for (let d = 200; d < 520; d += 2) { x = midX(z) + side * d; if (lakeY(x, z) > -0.5) { found = true; break; } }
       if (!found || Math.hypot(x - SHORE[0], z - SHORE[2]) < 90) continue;
       const sc = 6 + 12 * Math.pow(rr(k * 2.9 + 4), 1.5), y = lakeY(x, z); rh.push({ g: rockGeo(sc, k + 9000, 1, 0.6), m: M4(x - side * sc * 0.3, Math.min(y, 0) - sc * 0.12, z, rr(k * 2.3) * 6, 1, 1.1 + 0.5 * rr(k * 6.1)) }); }
-    facets(G, bl, "lmBush", "#7c8460", false); facets(G, rl, "lmRock", "#a58a6c"); facets(G, rh, "lmRockH", "#8c7058"); }
+    // (Lake Mead fix 11: the glass shot's far shore (z about -300) and the gone shot's far left (+x, z past 900) were still one ruled
+    // line with a flat sand band) the same outcrops along the rest of the far (-x) bank, and on the +x bank only well up the arm,
+    // far from St. Thomas, the drought bank and the end card's shore
+    for (let k = 0; k < 420; k++) { const side = k % 2 ? 1 : -1, z = -1150 + (k >> 1) * 14 + 6 * rr(k * 4.1 + 3); if (rr(k * 6.7 + 5) < 0.3) continue;
+      if (side < 0 && z >= 245 && z <= 1035) continue; if (side > 0 && z < 950) continue;
+      let x = midX(z), found = false; for (let d = 200; d < 520; d += 2) { x = midX(z) + side * d; if (lakeY(x, z) > -0.5) { found = true; break; } }
+      if (!found || Math.hypot(x - SHORE[0], z - SHORE[2]) < 250) continue;
+      const sc = 6 + 12 * Math.pow(rr(k * 3.3 + 8), 1.5), y = lakeY(x, z); rh.push({ g: rockGeo(sc, k + 9400, 1, 0.6), m: M4(x - side * sc * 0.3, Math.min(y, 0) - sc * 0.12, z, rr(k * 2.7) * 6, 1, 1.1 + 0.5 * rr(k * 6.9)) }); }
+    facets(G, bl, "lmBush", "#7c8460", false); facets(G, rl, "lmRock", "#a58a6c"); const rhm = facets(G, rh, "lmRockH", "#8c7058");
+    // (Lake Mead fix 11: the outcrops stood on the glassy water with no mirror image under them) their mirror image: the same rocks
+    // turned over about the 1948 water, darker and bluer, drawn after the water at the water surface's own depth along each ray (so
+    // they show only where the water does, and anything in front of the water still hides them); off with the bank mirror
+    if (rhm) { const mm = new THREE.MeshBasicMaterial({ color: "#8e8c8c", vertexColors: true, side: THREE.DoubleSide, fog: true });
+      mm.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying float vMy;").replace("#include <project_vertex>", `#include <project_vertex>
+  { vec3 wp = (modelMatrix * vec4(transformed, 1.0)).xyz; float tw = cameraPosition.y / max(cameraPosition.y - wp.y, 1e-3);
+    vec3 ws = cameraPosition + (wp - cameraPosition) * clamp(tw, 0.0, 1.0); vec4 cw = projectionMatrix * viewMatrix * vec4(ws, 1.0);
+    gl_Position.z = (cw.z / cw.w - 2e-6) * gl_Position.w; vMy = wp.y; }`);
+        // the rocks' feet under the water turn over to above it: never drawn (only what stands above the water is mirrored)
+        sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vMy;").replace("#include <clipping_planes_fragment>", "#include <clipping_planes_fragment>\n  if (vMy > 0.0) discard;"); };
+      mm.customProgramCacheKey = () => "lmRockMirror";
+      const mr = new THREE.Mesh(rhm.geometry, mm); mr.scale.y = -1; mr.renderOrder = 3; mr.layers.set(NOINK); mr.castShadow = mr.receiveShadow = false; mr.name = "rockMirror"; G.add(mr); rockMirror = mr; } }
   // ---- St. Thomas: concrete foundations and low broken walls on the dry flat, the Park Service sign ----
   const town = new THREE.Group(); G.add(town);
   { const b = new Batch(), conc = M("lmConc8", "#c2b49c", { flatShading: true }), conc2 = M("lmConc8b", "#a89a84", { flatShading: true });
@@ -352,7 +382,7 @@ export function buildLake(): LakeSet {
     found(ST.x - 6, ST.z + 10, 9, 7, 1.1, 1, 0.1); found(ST.x + 9, ST.z + 4, 7, 6, 0.8, 2, 0.12); found(ST.x - 4, ST.z - 8, 11, 6, 0.6, 3, 0.08);
     found(ST.x + 14, ST.z - 12, 6, 5, 1.3, 4, 0.1);
     // the ruins round the Park Service sign (Lake Mead review 4: the sign stood alone on empty sand)
-    found(ST.x - 26.5, ST.z - 15.5, 7, 6, 0.75, 7, 0.1); found(ST.x - 29, ST.z - 23.5, 5, 4, 0.6, 8, 0.05); /* (Lake Mead fix 10: its walls sat in the Like column of the sign shot) the small one right of the sign left out */ // (Lake Mead fix 9: a wall piece cut by the left edge) no foundation in front of the sign's left end
+    found(ST.x - 26.5, ST.z - 17.3, 7, 3.6, 0.75, 7, 0.1); /* (Lake Mead fix 11: its right side ran off the right edge into the Like column) narrower, its right side nearer the sign */ found(ST.x - 29, ST.z - 23.5, 5, 4, 0.6, 8, 0.05); /* (Lake Mead fix 10: its walls sat in the Like column of the sign shot) the small one right of the sign left out */ // (Lake Mead fix 9: a wall piece cut by the left edge) no foundation in front of the sign's left end
     // broken chunks of concrete scattered on the sand in front of the sign, small enough that one at the frame's edge is rubble,
     // not a cut wall (Lake Mead review 4: an empty lower third)
     for (let i = 0; i < 26; i++) { const x = ST.x - 39.8 + rr(i * 4.7 + 11) * 4.6, z = ST.z - 22 + rr(i * 8.3 + 5) * 8, w = 0.16 + 0.3 * rr(i * 2.2 + 1), h = 0.06 + 0.1 * rr(i * 3.1 + 2), y = lakeY(x, z);
@@ -427,7 +457,7 @@ export function buildLake(): LakeSet {
     // the instrument panel in front of the seats (its top below their chins), the altimeter on its face (facing the pilots).
     // Raked back (PANEL_RAKE) so its dials face up toward the pilots and read from the side-on cameras beside them (Lake Mead
     // review 2: seen edge-on or from behind, the panel read as an empty green box)
-    const PG = new THREE.Group(); PG.position.set(...PANEL_PIVOT); PG.rotation.x = PANEL_RAKE; C.add(PG);
+    const PG = new THREE.Group(); PG.position.set(...PANEL_PIVOT); PG.rotation.x = PANEL_RAKE; PG.name = "panel"; C.add(PG);
     PG.add(new THREE.Mesh(boxGeo(V(-1.1, 0, -0.07), V(1.1, 0.8, 0.08)), M("lmPanelBox", "#4e5648", { flatShading: true })));
     { const pf = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.75), lam("lmPanelF2", () => ({ map: panelTex(), emissive: "#101010" }))); pf.rotation.y = Math.PI; pf.position.set(0, 0.42, -0.075); PG.add(pf);
       // the altimeter: its face and bezel are one painted disc (a separate ring read as broken segments, off centre)
@@ -461,7 +491,7 @@ export function buildLake(): LakeSet {
       const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: st, transparent: true, depthWrite: false, side: THREE.DoubleSide, color: new THREE.Color(0.95, 0.97, 1.0), fog: true }));
       m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; G.add(m); spray.push(m); } }
   void midX; void loft;
-  return { group: G, water, waterMesh, skies, rafts, launch: ln, sonar: sb, cabin, cabShell: cabShell!, console: consoleG!, town, alt: alt!, spray, stool: stool! };
+  return { group: G, water, waterMesh, skies, rafts, launch: ln, sonar: sb, cabin, cabShell: cabShell!, console: consoleG!, town, alt: alt!, spray, stool: stool!, rockMirror };
 }
 /** every St. Thomas foundation's footprint [cx, cz, w, d, h, ry] (world x, z of the lake set before its offset), for the
  *  framing check (Lake Mead recheck 5: wall pieces cut by the frame's left and right edges) */
