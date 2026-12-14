@@ -112,7 +112,9 @@ export const BIG: Plan = { cx: LC.x + 6, cz: LC.z + 4, nx: 12, nz: 11, cell: 2.6
 // (Lost City review 3, shot 6: "houses of 20 rooms" read as an even rubble field) the small house's walls stand taller and
 // nearly whole (a few fallen pieces for doorways), of bigger blocks (not pebbles), with dark packed-earth floors, so its 20 rooms
 // (4 across, 5 deep) read as rooms
-export const SMALL: Plan = { cx: LC.x + 30, cz: LC.z - 26, nx: 4, nz: 5, cell: 2.3, ry: -0.08, skip: new Set(), two: new Set(), ruinH: [1.0, 0.45], gap: 0.1, stoneS: 1.7, floor: "#9a7b5c" };
+// (Lost City review 4, faults 21 + new 2: shot 6 is now low and near, so) its walls stand waist-high, not chest-high: from a
+// low camera a chest-high wall hides the room behind it, and the house read as one heap of stones
+export const SMALL: Plan = { cx: LC.x + 30, cz: LC.z - 26, nx: 4, nz: 5, cell: 2.3, ry: -0.08, skip: new Set(), two: new Set(), ruinH: [0.62, 0.25], gap: 0.1, stoneS: 1.7, floor: "#9a7b5c" };
 // (Lost City review 3, shot 7: "one with over 100" read as a pebble maze) the same big house as shot 7 sees it: its 118 rooms
 // with walls standing chest-high and nearly whole, of big blocks, and a packed-earth floor in every room (as SMALL), so the
 // whole block reads as one house of very many rooms round its open plaza. Only shot 7 shows it (St3 bigRooms)

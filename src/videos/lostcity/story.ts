@@ -236,11 +236,17 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // 28 % was bare sand with three loose rocks) seen over a broken rubble wall of the rooms between, whose top runs across the
   // bottom fifth below the captions; the archaeologist kneels just out of the picture (never half in it). The water stands just
   // behind the outer wall, not over their floor (no pale shallow sheet under their feet)
-  hookB: (s, f) => { const pa = room(0, 5, 0.6, -0.7), pb = room(0, 5, -0.4, 0.4), pc = room(0, 5, 1.6, -2.9), m = cen(pa, pb), o = TU("hB", [84, 10, 9, 44, 0.5, 5]), cA = orb(m, o[0], o[1], o[2], o[3], o[4]), cB = orb(m, o[0] + o[5], o[1], o[2] - 0.4, o[3], o[4]), c = mv(s, f, cA, cB);
+  // (Lost City review 4, new fault 1: the right man dug toward his partner, his loaded blade against the left man's shin and the
+  // two shafts tangled with the left man's legs) the two men now stand back to back and each digs AWAY from the other: the
+  // left man's stroke goes out to the left, the right man's out to the right, so no blade or shaft comes near the other man;
+  // the right man's dirt heap lies behind his heels (between them), so nothing sits in the Like/Share column
+  hookB: (s, f) => { const q = TU("hB2", [0.6, -0.42, -0.4, 0.45]), pa = room(0, 5, q[0], q[1]), pb = room(0, 5, q[2], q[3]), pc = room(0, 5, 1.6, -2.9), m = cen(pa, pb), o = TU("hB", [84, 10, 9.6, 44, 0.5, 5, 0.15]),
+      sh = (q0: Shot): Shot => { const a = axes(m, q0); return { ...q0, look: add(q0.look, a.rx * o[6], 0, a.rz * o[6]) }; }, cA = sh(orb(m, o[0], o[1], o[2], o[3], o[4])), cB = sh(orb(m, o[0] + o[5], o[1], o[2] - 0.4, o[3], o[4])), c = mv(s, f, cA, cB);
     // (Lost City review 3: "a crew was racing the lake" read as two men standing still) both dig hard and fast, leaning into it,
     // out of step: at the middle frame both heave shovelfuls of dirt out of the soil, one a beat behind the other;
     // the brown water creeps up behind the outer wall through the shot
-    const d1 = digS(pa, cyc(s, f, 22, 3.23), c, false, true), d2 = digS(pb, cyc(s, f, 22, 2.34), c, false, true), w = writing("arch", pc, c, 0.62, 0.3);
+    const d1 = digS(pa, cyc(s, f, 22, 3.23), c, true, true), d2 = digS(pb, cyc(s, f, 22, 2.34), c, false, true), w = writing("arch", pc, c, 0.62, 0.3);
+    { const a = axes(pa, c), hp = d1.props.findIndex((x) => x.k === "heap"); if (hp >= 0) d1.props[hp] = { ...d1.props[hp], p: add(pa, -a.rx * 0.42 + a.tx * 0.1, -0.1, -a.rz * 0.42 + a.tz * 0.1), s: 0.8 }; }
     return { light: "day", level: SEEP0 + 0.035 * u01(s, f) - 0.005, water: "flood", rip: 2.4, dof: 0, focus: head(m), camp: true, cam: c, crest: [1, 0, 1, 0], props: [...d1.props, ...d2.props, ...w.props],
       people: [P("ccc3", pa, "nervous", 0, { side: d1.side }), P("ccc2", pb, "nervous", 0, { side: d2.side }), P("arch", pc, "talk", 0, { mode: "kneel", hw: w.hands })], subjects: [["the crew", head(m), 0.4], ["the archaeologist", add(pc, 0, 1.0, 0), 0.3]] }; },
   // In 1924, two brothers from Overton: the two brothers side by side among the broken walls, smiling at us, arms at their sides
@@ -290,10 +296,25 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // 5 deep, chest-high walls of big stones, dark packed-earth floors) seen whole from its north end, high enough (el 32) that
   // every room shows as a room (from lower, the walls stack and hide the floors); its near wall reaches the bottom fifth.
   // Harrington stands in a far room, the walls round his chest, for size. Shot 7 is the big house of 118 rooms
-  rooms: (s, f) => { const t = gL(SMALL.cx, SMALL.cz), o = TU("rm", [7, 32, 24, 46, 5, 1.2, 0.15]), c0 = orb(t, o[0], o[1], o[2], o[3], o[4]), c = mv(s, f, c0, orb(t, o[0] - 1.5, o[1], o[2] - 0.5, o[3], o[4]));
-    // Harrington stands inside one of the far rooms (o[5], o[6]: its cell), smiling at us
-    const hp = sroom(o[5], o[6]);
-    return { light: "day", dof: 0, focus: t, shadowR: 60, cam: c, whole: ["small"],
+  // (Lost City review 4, faults 21 + new 2: shots 6 and 7 were both high near-top-down views of a grid of rooms, back to back,
+  // the second reading as the first zoomed out; in shot 6 the top half was bare hillside, Harrington a speck about 5 % tall, and
+  // the house's corner ran into the Like/Share column) shot 6 is now LOW (el 20) and NEAR, from off the house's south-east corner
+  // (az 125): Harrington stands in the corner room right at its wall, ~16 % tall, face at ~46 % (above the captions); the house's
+  // rooms with their earth floors run back and away to his left (off the left edge), its far corner at ~80 % across (clear of
+  // the Like/Share column); the dunes, the big house's rubble far off and the sky above. Its walls are now waist-high (place.ts
+  // SMALL), since from this low a chest-high wall hid the room behind it. The bottom fifth is the broken stub walls of the next
+  // house near the lens. Shot 7 stays the high wide of the big house.
+  rooms: (s, f) => { const t = gL(SMALL.cx, SMALL.cz), o = TU("rm", [125, 20, 10.5, 55, 1.35, 1.15, 0.25, 0.3]), o2 = TU("rm2", [3, 0, 0.15, -0.15]);
+    // Harrington standing in one of the house's rooms (o2: its cell and an offset), the camera low and near on him
+    const hp = sroom(o2[0], o2[1], o2[2], o2[3]);
+    // the move: a slow pan (o[7] metres of look) with a slight push-in (o[6]), so the stub walls near the lens stay in the bottom
+    const sh = (q0: Shot, k = 0): Shot => { const a = axes(hp, q0); return { ...q0, look: add(q0.look, a.rx * (o[5] + k), 0, a.rz * (o[5] + k)) }; };
+    const c0 = sh(orb(hp, o[0], o[1], o[2], o[3], o[4])), c = mv(s, f, c0, sh(orb(hp, o[0], o[1], o[2] - o[6], o[3], o[4]), o[7]));
+    // the bottom fifth: seen over the broken stub walls of the next house's rooms, low across the view near the lens (no bare
+    // sand under the captions; as hookB), placed from the first frame's camera
+    const a0 = axes(hp, c0), RU = TU("rm3", [-0.5, -0.79, 0.45, -0.8, 1.1]), rus: Prop[] = foreAt(c0, hp[1], [[RU[0], RU[1], 0.01], [RU[2], RU[3], 0.01]], lakeY).map(([x, z], n) => ({ k: "ruin" as PropKind, p: add(gL(x, z), 0, 0.03, 0), r: [0, Math.atan2(-a0.rz, a0.rx) + (n ? -0.1 : 0.12), 0], s: RU[4] }));
+    return { light: "day", dof: 0, focus: head(hp), shadowR: 60, cam: c, props: rus,
+      fore: foreAt(c0, hp[1], [[-0.8, -0.4, 0.4], [0.1, -0.45, 0.32], [0.75, -0.38, 0.4]], lakeY),
       people: [P("harrington", hp, "smile")], subjects: [["harrington", head(hp), 0.25], ["the house", t, 6]] }; },
   // ...more, one with over 100.: (Lost City review 3, shot 7: a pebble maze with no one house of rooms, the two men under the
   // captions) the big house drawn as rooms (place.ts BIG_ROOMS: its 118 rooms with chest-high walls of big blocks and earth
