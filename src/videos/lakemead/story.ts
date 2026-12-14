@@ -90,6 +90,7 @@ export type St3 = {
   /** the water mirrors the banks (default on) */ bank?: number;
   /** the pilots' instrument panel hidden (where it stood cut in a corner of the frame) */ noPanel?: boolean;
   /** the plane's mirror image in glassy water (a dim copy under the surface) */ mirror?: number;
+  /** the plane's soft dark shadow on the water right under it, this strong (Lake Mead fix 12: in place of the mirror image) */ shade?: number;
   /** foreground rocks on the bed or the shore near the lens (world x, z, radius), so no lower half is bare (Lake Mead fix 6) */
   fore?: [number, number, number][];
   /** a deliberate close-up on part of the aircraft: the whole-plane-in-frame check is off */ planeCrop?: boolean;
@@ -328,7 +329,7 @@ const T2A = TU("T2A", [0.0, 0.5, 0.5, 40, 12]); // (Lake Mead fix 11) rafts A: t
 // Lake Mead fix 8 tuning: hook A (oblique off the left rear quarter), today A/B, shallow's orbit, raise's rise (front-left
 // quarter), the fin's crane, found B, the arm's arc, the end card's hold
 const HK = TU("HK", [8.6, 3.2, 27.5, -2.5, -2.5, -3.0, 60]); // (Lake Mead fix 10: shots 1, 21 and 23 were the same low right-front-quarter view) low off its left front quarter, rising, the wings past both edges // (Lake Mead fix 8b: from high off the left rear the wreck still read as a cross) low off its right side: the bomber in profile on the bed
-const TA8 = TU("TA8", [-9.4, 11.2, 31.9, -0.5, -0.5, 6, 66]), TB8 = TU("TB8", [-46, 23.2, 36, -3, -0.5, 4, 60]); // (Lake Mead fix 9: from a high quarter the wreck read as an X, 18 % of the frame) low off its right front quarter, the whole plane in profile above the captions, the fallen fin by the tail
+const TA8 = TU("TA8", [-21, 8, 37, -1, -1.0, 4, 60]) /* (Lake Mead fix 12: from 11 m up, 35-40 degrees down to the nose, the wreck read as an X) low off its right front quarter, about 9-12 degrees down */, TB8 = TU("TB8", [-46, 23.2, 36, -3, -0.5, 4, 60]); // (Lake Mead fix 9: from a high quarter the wreck read as an X, 18 % of the frame) low off its right front quarter, the whole plane in profile above the captions, the fallen fin by the tail
 const SH8 = TU("SH8", [-7.9, 4.6, -42.2, 5.0, -4.5, 6.0, 60, -5.4, 6.6, -38.8, 5.0, -4.2, 6.0, 60]); // (Lake Mead fix 10: the same view as shots 1 and 21B) low off its right rear quarter, craning up and in, the wings past both edges, the fallen fin by the tail // (Lake Mead fix 9: 13 % of the frame and the camera hardly moved) the camera arcs a quarter turn from its right front quarter to abeam, the whole plane above the captions
 const RZ8 = TU("RZ8", [1.1, 3.1, 28.5, -2.5, -1.0, 3.0, 2.2, 5.4, 27.9, -2.5, -3.6, 3.0, 60]); // (Lake Mead fix 10: from high off the nose it read as a cross) low head-on off its nose, rising toward the surface, the wings past both edges // (Lake Mead fix 9: a slow creeping rise for 2 s) a real arc across the nose from its left front quarter to its right, rising
 const FN9 = TU("FN9", [9, 10.5, -37, 0, -1.2, -16, 52]); // (Lake Mead fix 9: the fuselage ran off the left edge with the tail inside) ends low behind the tail on its left, the wings past both edges, the nose inside
@@ -469,8 +470,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // At about 230 miles an hour...: alongside the bomber, its props a few feet off the water, racing
   speed: (s, f) => { const q = crashPose(f, [true, true, true, true]), c = planeAt(q), u = u01(s, f);
     // ahead of it on its right, a little above: the bomber racing at us a few feet off the water
-    // the camera low over the glassy water, so the plane's mirror image lies right under it (Lake Mead review 4: no mirror copy)
-    return { light: "lake", dof: 0, focus: c, shadowR: 90, rip: 0.05, mirror: 1, plane: q, planeCrop: true, cam: pc(q, [3.3 + 0.8 * u, 3.3, 23.6 - 1.0 * u], [0, 1.95, 0], 56, 0.02), subjects: [["the bomber", c, 5]] }; }, // (Lake Mead review 12: the fin tip sat 20 px under the 230 MPH stamp, which cannot go higher) aimed higher: the plane lower, a clear gap under the stamp
+    // the camera low over the glassy water, the plane's soft shadow on the water right under it
+    return { light: "lake", dof: 0, focus: c, shadowR: 90, rip: 0.05, shade: 0.75 /* (Lake Mead fix 12: the mirror image read as a see-through ghost of a second plane under glass, three rounds) no mirror: a soft dark shadow on the water under it */, plane: q, planeCrop: true, cam: pc(q, [3.3 + 0.8 * u, 3.3, 23.6 - 1.0 * u], [0, 1.95, 0], 56, 0.02), subjects: [["the bomber", c, 5]] }; }, // (Lake Mead review 12: the fin tip sat 20 px under the 230 MPH stamp, which cannot go higher) aimed higher: the plane lower, a clear gap under the stamp
   // ...the bomber hit the lake.: from above on its right, flying with it: open water all round, its belly hits, spray thrown up
   hit: (s, f) => { const q = crashPose(f), c = planeAt(q), cz = crash(f).z;
     // from behind its right wing, flying with it: its belly hits, ploughs, skips once and comes down again in the spray
