@@ -254,12 +254,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const gp = gL(m[0] + a.rx * o[5], m[2] + a.rz * o[5]), hp = gL(m[0] - a.rx * o[5], m[2] - a.rz * o[5]), fp = gL(m[0] - a.tx * o[7] + a.rx * o[9], m[2] - a.tz * o[7] + a.rz * o[9]);
     return { light: "day", dof: 0.25, focus: head(m), cam: c, props: [{ k: "flag", p: fp, r: [0, faceYaw(fp, c0), 0], s: o[8] }],
       people: [P("gov", gp, "beam"), P("harrington", hp, "smile")], subjects: [["the governor", head(gp), 0.25], ["harrington", head(hp), 0.25], ["the flag", add(fp, 0, 2.6 * o[8], 0), 0.5], ["the pole foot", fp, 0.1]] }; },
-  // ...and the ruins held houses of 20 rooms or more: from just behind Harrington at the small house's corner, its 24 roofless
-  // stone rooms running away from him; he stands in profile, his hand on a wall stub
-  rooms: (s, f) => { const hp = sroom(5.9, -1.0), t = gL(SMALL.cx, SMALL.cz), o = TU("rm", [5.2, 1.9, 0.3, 50, 1.6]), c = mv(s, f, along(add(hp, 0, 1.0, 0), t, o[0], o[1], o[2], o[3], o[4]), along(add(hp, 0, 1.0, 0), t, o[0] - 0.4, o[1] + 0.1, o[2], o[3], o[4] - 0.5));
-    const a = axes(hp, c), hand = add(hp, -a.rx * 0.45, 1.0, -a.rz * 0.45), w = add(hp, -a.rx * 1.0, 0, -a.rz * 1.0);
-    return { light: "day", dof: 0.1, focus: t, shadowR: 60, cam: c, whole: ["small"], props: [{ k: "newwall", p: w, r: [0, faceYaw(w, c) + Math.PI / 2, 0], s: 1.6 }],
-      people: [P("harrington", hp, "beam", 0, { side: { phase: 0, mirror: !(a.rx < 0), stand: true, carry: hand } })], subjects: [["harrington", head(hp), 0.25], ["the house", t, 6]] }; },
+  // ...and the ruins held houses of 20 rooms or more: (Lost City review 3, shots 6-7: both shots showed the same even rubble field
+  // from above, "a maze of pebbles", and the bottom 27 % was bare sand) one house block of 20 rooms (place.ts SMALL: 4 across,
+  // 5 deep, chest-high walls of big stones, dark packed-earth floors) seen whole from its north end, high enough (el 32) that
+  // every room shows as a room (from lower, the walls stack and hide the floors); its near wall reaches the bottom fifth.
+  // Harrington stands in a far room, the walls round his chest, for size. Shot 7 is the big house of 118 rooms
+  rooms: (s, f) => { const t = gL(SMALL.cx, SMALL.cz), o = TU("rm", [7, 32, 24, 46, 5, 1.2, 0.15]), c0 = orb(t, o[0], o[1], o[2], o[3], o[4]), c = mv(s, f, c0, orb(t, o[0] - 1.5, o[1], o[2] - 0.5, o[3], o[4]));
+    // Harrington stands inside one of the far rooms (o[5], o[6]: its cell), smiling at us
+    const hp = sroom(o[5], o[6]);
+    return { light: "day", dof: 0, focus: t, shadowR: 60, cam: c, whole: ["small"],
+      people: [P("harrington", hp, "smile")], subjects: [["harrington", head(hp), 0.25], ["the house", t, 6]] }; },
   // ...more, one with over 100.: the big house's 118 rooms from its south-east corner, a slant view so the walls read as walls; two
   // small figures at the near corner for size
   big: (s, f) => { const t = gL(BIG.cx, BIG.cz), o = TU("bg", [140, 10, 34, 50, 0, 0.33]), c = mv(s, f, orb(t, o[0], o[1], o[2], o[3], o[4]), orb(t, o[0] - 4, o[1] + 1, o[2] - 1.5, o[3], o[4]));
