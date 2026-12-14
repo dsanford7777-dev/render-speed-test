@@ -181,7 +181,7 @@ export class LcWorld {
       // (round-4 group 13) see-through water only in the shot that asks for it: every other shot keeps the opaque water as before
       // (the see-through water is two passes: K.seeMesh multiplies what lies under it by the water's transmission, then the
       // water's own colour is added on top, One + One)
-      { const want = (st.see?.[0] ?? 0) > 0, wm = K.water.mat; K.seeMesh.visible = want; K.seeMesh.position.y = lvl; K.waterMesh.renderOrder = want ? 2 : 0; /* (drawn after the people's contact shadows otherwise covered them) */
+      { const want = (st.see?.[0] ?? 0) > 0, wm = K.water.mat; K.seeMesh.visible = want; if (K.lowBush) K.lowBush.visible = !want; /* (round-5 group 5) the bushes standing in the lake's shallows are hidden under clear water */ K.seeMesh.position.y = lvl; K.waterMesh.renderOrder = want ? 2 : 0; /* (drawn after the people's contact shadows otherwise covered them) */
         if (wm.transparent !== want) { wm.transparent = want; wm.blending = want ? THREE.CustomBlending : THREE.NormalBlending; wm.blendSrc = THREE.OneFactor; wm.blendDst = THREE.OneFactor; wm.depthWrite = true; wm.needsUpdate = true; } }
       const era = st.era ?? "ruin"; K.ruins.visible = era === "ruin"; K.ridge.visible = st.ridge !== false; K.bigOld.visible = !st.bigRooms; K.bigRooms.visible = !!st.bigRooms; K.pueblo.visible = era === "whole"; K.camp.visible = !!st.camp;
       K.musDone.visible = st.museum === "done"; K.musBuild.visible = st.museum === "build";

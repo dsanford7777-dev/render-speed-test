@@ -284,15 +284,22 @@ export const stoneMats = () => [M("lcStone1", "#a89074", { flatShading: true }),
  *  heaped with rubble; muted tan and grey (never one saturated orange) */
 const ruins = (G: THREE.Group, plans: Plan[], pi0 = 0) => { const b = new Batch(), ms = stoneMats(), mound = M("lcMound", "#b99a78", { flatShading: true });
   const gy = (x: number, z: number) => lakeY(x, z);
-  plans.forEach((P, pj) => { const pi = pj + pi0; walls(P).forEach(([ax, az, bx, bz, k]) => { const kk = k + pi * 1000; if (rr(kk * 1.7) < (P.gap ?? 0.24)) return;
+  plans.forEach((P, pj) => { const pi = pj + pi0; walls(P).forEach(([ax, az, bx, bz, k]) => { const kk = k + pi * 1000;
+      if (rr(kk * 1.7) < (P.gap ?? 0.24)) {
+        // (round-5 group 5, review 4 fault 7: the strip of bare sand where a wall piece has fallen away ran between two earth floors
+        // as a pale straight line, plain through the lake's clear water) a strip of the same packed earth fills the doorway gap
+        if (P.floor) { const L = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / L, uz = (bz - az) / L, W = 0.62, g = new THREE.PlaneGeometry(L + 0.3, W, 4, 1); g.rotateX(-Math.PI / 2);
+          const pp = g.attributes.position as THREE.BufferAttribute; for (let v = 0; v < pp.count; v++) { const lx = pp.getX(v) + L / 2, lz = pp.getZ(v), x = ax + ux * lx - uz * lz, z = az + uz * lx + ux * lz; pp.setXYZ(v, x, gy(x, z) + 0.06, z); }
+          g.computeVertexNormals(); b.add(g, M(`lcFloor${pi}`, P.floor, { flatShading: true }), new THREE.Matrix4()); }
+        return; }
       const [h0, hx] = P.ruinH ?? [0.6, 0.9], h = h0 + hx * rr(kk * 3.1); stoneWall(b, ms, mound, ax, az, bx, bz, gy, h, 0.4, kk, true, P.stoneS ?? 1); });
     // a packed-earth floor in every room, darker than the sand, so each room reads as a room between its walls
-    if (P.floor) { const fm = M(`lcFloor${pi}`, P.floor, { flatShading: true }), w = P.cell - 0.45, c = Math.cos(P.ry), sn = Math.sin(P.ry);
+    if (P.floor) { const fm = M(`lcFloor${pi}`, P.floor, { flatShading: true }), w = P.cell - 0.12, wS = P.cell - 0.45, c = Math.cos(P.ry), sn = Math.sin(P.ry); /* (round-5 group 5) the floors run nearly to each other under the walls (were 0.45 m apart: pale sand hairlines along every wall line seen from above); stones keep their old spread wS */
       for (let i = 0; i < P.nx; i++) for (let kq = 0; kq < P.nz; kq++) { if (P.skip.has(`${i},${kq}`)) continue; const [x0, z0] = cellAt(P, i, kq), g = new THREE.PlaneGeometry(w, w, 8, 8); g.rotateX(-Math.PI / 2);
         const pp = g.attributes.position as THREE.BufferAttribute; for (let v = 0; v < pp.count; v++) { const lx = pp.getX(v), lz = pp.getZ(v), x = x0 + lx * c - lz * sn, z = z0 + lx * sn + lz * c; pp.setXYZ(v, x, gy(x, z) + 0.06, z); }
         g.computeVertexNormals(); b.add(g, fm, new THREE.Matrix4());
         // a fallen stone or two lying on the floor of about half the rooms
-        for (let r = 0; r < 2; r++) { const kk = i * 17 + kq * 5 + r * 3 + pi * 100; if (rr(kk * 2.9) < 0.55) continue; const sz = (0.22 + 0.14 * rr(kk * 1.3)) * (P.stoneS ?? 1), lx = (rr(kk * 4.7) - 0.5) * w * 0.6, lz = (rr(kk * 6.1) - 0.5) * w * 0.6, x = x0 + lx * c - lz * sn, z = z0 + lx * sn + lz * c;
+        for (let r = 0; r < 2; r++) { const kk = i * 17 + kq * 5 + r * 3 + pi * 100; if (rr(kk * 2.9) < 0.55) continue; const sz = (0.22 + 0.14 * rr(kk * 1.3)) * (P.stoneS ?? 1), lx = (rr(kk * 4.7) - 0.5) * wS * 0.6, lz = (rr(kk * 6.1) - 0.5) * wS * 0.6, x = x0 + lx * c - lz * sn, z = z0 + lx * sn + lz * c;
           b.add(stoneG(sz * 1.3, sz * 0.55, sz, kk), ms[r % ms.length], new THREE.Matrix4().compose(V(x, gy(x, z) + 0.06 + sz * 0.15, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0.15, rr(kk) * 3, 0.1)), V(1, 1, 1))); } } }
   });
   b.build(G); shadowAll(G); };
@@ -635,7 +642,7 @@ void main(){ float dep = max(uLevel - lakeY(vWP.x, vWP.z), 0.0); vec3 Vd = norma
   // the brush drowned on the terrace does not show through as blobs)
   float k = uSee.x * exp(-dep / uSee.y) * smoothstep(0.04, 0.45, Vd.y) * (1.0 - smoothstep(uSeeC.z, uSeeC.w, length(vWP.xz - uSeeC.xy)));
   gl_FragColor = vec4(k * vec3(0.42, 0.74, 0.80), 1.0); }` });
-export type Valley = { group: THREE.Group; water: ReturnType<typeof lakeWater>; waterMesh: THREE.Mesh; seeMesh: THREE.Mesh; skies: Record<"day" | "late", THREE.Mesh>;
+export type Valley = { group: THREE.Group; water: ReturnType<typeof lakeWater>; waterMesh: THREE.Mesh; seeMesh: THREE.Mesh; lowBush: THREE.Object3D | null; skies: Record<"day" | "late", THREE.Mesh>;
   ruins: THREE.Group; ridge: THREE.Group; bigOld: THREE.Group; bigRooms: THREE.Group; pueblo: THREE.Group; camp: THREE.Group; musDone: THREE.Group; musBuild: THREE.Group; props: Props };
 /** per-shot ground uniforms (world.ts sets them each frame) */
 export const GROUND_U = { uShore: { value: 0 } };
@@ -663,36 +670,41 @@ export function buildValley(): Valley {
   const water = lakeWater(skyT, "lake");
   const waterMesh = new THREE.Mesh(new THREE.PlaneGeometry(7000, 7000, 1, 1).rotateX(-Math.PI / 2), water.mat); waterMesh.position.set(ox, 0, 400); waterMesh.receiveShadow = false; waterMesh.layers.set(NOINK); G.add(waterMesh);
   const seeMesh = new THREE.Mesh(waterMesh.geometry, seeMat(water.U)); seeMesh.position.set(ox, 0, 400); seeMesh.renderOrder = 1; seeMesh.visible = false; seeMesh.frustumCulled = false; G.add(seeMesh);
+  let lowBush: THREE.Object3D | null = null;
   // creosote on the desert slopes, mesquite and arrowweed along the river's banks; boulders; all clear of the houses
   const clearOf = (x: number, z: number) => Math.hypot(x - BIG.cx, z - BIG.cz) < 24 || Math.hypot(x - SMALL.cx, z - SMALL.cz) < 12 || Math.hypot(x - RIDGE.x, z - RIDGE.z) < 9 || Math.hypot(x - MUS.x, z - MUS.z) < 52;
-  { const bl: Fol = [], rl: Fol = [];
+  { const bl: Fol = [], bLow: Fol = [], rl: Fol = [], rLow: Fol = [];
+    // (round-5 group 5, review 4 fault 7) bushes whose foot lies under the lake of shot 23 ("under": level = the big house's ground + 2.9 m)
+    // are kept in their own mesh, hidden in that shot: their tops poked through the surface as dark green discs
+    const UL = lakeY(BIG.cx, BIG.cz) + 2.9 + 0.3, addB = (y: number, it: Fol[number]) => (y < UL ? bLow : bl).push(it), addR = (y: number, it: Fol[number]) => (y < UL ? rLow : rl).push(it);
     for (let i = 0; i < 3200; i++) { const x = -1400 + rr(i * 3.1) * 2800, z = -1200 + rr(i * 7.3 + 1) * 3200, y = lakeY(x, z);
       const e = 2, s = Math.hypot(lakeY(x + e, z) - lakeY(x - e, z), lakeY(x, z + e) - lakeY(x, z - e)) / (2 * e);
       if (y < -57 || s > 0.5 || clearOf(x, z) || (y < -26.7 && Math.hypot(x - LC.x, z - LC.z) < 260)) continue;
-      bl.push({ g: bushGeo(0.6 + 0.5 * rr(i), i, 4), m: M4(x, y - 0.1, z, rr(i * 1.3) * 6, 1.2 + rr(i * 2.2), 0.8), tint: 0.85 + 0.2 * rr(i * 5) }); }
+      addB(y, { g: bushGeo(0.6 + 0.5 * rr(i), i, 4), m: M4(x, y - 0.1, z, rr(i * 1.3) * 6, 1.2 + rr(i * 2.2), 0.8), tint: 0.85 + 0.2 * rr(i * 5) }); }
     // the terrace: scattered low brush and stones round the houses (never inside them)
     for (let i = 0; i < 420; i++) { const x = LC.x - 70 + rr(i * 4.7) * 140, z = LC.z - 70 + rr(i * 9.1) * 140, y = lakeY(x, z); if (clearOf(x, z) || y < -26.7) continue;
-      if (rr(i * 2.2) < 0.55) { const sc = 0.6 + 0.6 * rr(i * 3.2); bl.push({ g: bushGeo(0.7, i + 900, 5), m: M4(x, y - 0.1, z, rr(i * 1.7) * 6, sc, sc * 0.8), tint: 0.9 + 0.15 * rr(i * 6) }); }
-      else { const s = 0.2 + 0.4 * rr(i * 4.4); rl.push({ g: rockGeo(s, i, 1, 0.6), m: M4(x, y - s * 0.25, z, rr(i) * 6, 1) }); } }
+      if (rr(i * 2.2) < 0.55) { const sc = 0.6 + 0.6 * rr(i * 3.2); addB(y, { g: bushGeo(0.7, i + 900, 5), m: M4(x, y - 0.1, z, rr(i * 1.7) * 6, sc, sc * 0.8), tint: 0.9 + 0.15 * rr(i * 6) }); }
+      else { const s = 0.2 + 0.4 * rr(i * 4.4); addR(y, { g: rockGeo(s, i, 1, 0.6), m: M4(x, y - s * 0.25, z, rr(i) * 6, 1) }); } }
     for (let i = 0; i < 160; i++) { const x = MUS.x - 90 + rr(i * 2.9) * 180, z = MUS.z - 90 + rr(i * 8.1) * 180, y = lakeY(x, z); if (Math.hypot(x - MUS.x, z - MUS.z) < 50) continue;
-      const s = 0.25 + 0.5 * rr(i * 4.4); rl.push({ g: rockGeo(s, i + 300, 1, 0.6), m: M4(x, y - s * 0.25, z, rr(i) * 6, 1) }); }
+      const s = 0.25 + 0.5 * rr(i * 4.4); addR(y, { g: rockGeo(s, i + 300, 1, 0.6), m: M4(x, y - s * 0.25, z, rr(i) * 6, 1) }); }
     // (round-4 group 11, review 3 N21: "on a hill in Overton" showed no hill: the museum's hillside was one even sheet of sand,
     // so its slope read as flat ground) creosote and boulders down the knoll's north slope (behind the building's north end)
     // and its west slope below the yard (from 30 m west of the building: the yard itself stays clear) and on the back yard east
     // of the building, so the slope falling away reads as a hillside
     for (let i = 0; i < 700; i++) { const a = rr(i * 5.3 + 2) * Math.PI * 2, d = 26 + Math.sqrt(rr(i * 6.7 + 4)) * 170, x = MUS.x + Math.cos(a) * d, z = MUS.z + Math.sin(a) * d, y = lakeY(x, z);
       if ((x > MUS.x - 30 && z < MUS.z + 22) || trackD(x, z) < 3 || camLane(x, z) < 1.5) continue;
-      if (rr(i * 2.7) < 0.62) { const sc = 0.8 + 0.9 * rr(i * 3.9); bl.push({ g: bushGeo(0.7, i + 4000, 5), m: M4(x, y - 0.12, z, rr(i * 1.9) * 6, sc, sc * 0.8), tint: 0.85 + 0.2 * rr(i * 6.1) }); }
-      else { const sz = 0.35 + 0.8 * rr(i * 4.1); rl.push({ g: rockGeo(sz, i + 5000, 1, 0.6), m: M4(x, y - sz * 0.25, z, rr(i) * 6, 1) }); } }
+      if (rr(i * 2.7) < 0.62) { const sc = 0.8 + 0.9 * rr(i * 3.9); addB(y, { g: bushGeo(0.7, i + 4000, 5), m: M4(x, y - 0.12, z, rr(i * 1.9) * 6, sc, sc * 0.8), tint: 0.85 + 0.2 * rr(i * 6.1) }); }
+      else { const sz = 0.35 + 0.8 * rr(i * 4.1); addR(y, { g: rockGeo(sz, i + 5000, 1, 0.6), m: M4(x, y - sz * 0.25, z, rr(i) * 6, 1) }); } }
     // the north slope itself (the museum shot looks up it): creosote and stones every few metres on a jittered grid
     for (let gx = -46; gx <= 34; gx += 3.6) for (let gz = 19; gz <= 96; gz += 3.6) { const i = Math.round(gx * 31 + gz * 7 + 9000), x = MUS.x + gx + 2.6 * (rr(i * 1.1) - 0.5), z = MUS.z + gz + 2.6 * (rr(i * 2.3) - 0.5), y = lakeY(x, z), q = rr(i * 3.7);
       if (trackD(x, z) < 2.6 || camLane(x, z) < 1.2 || (Math.abs(x - MUS.x) < 9 && z < MUS.z + 20)) continue;
-      if (q < 0.42) { const sc = 0.9 + 0.9 * rr(i * 3.9); bl.push({ g: bushGeo(0.7, i, 5), m: M4(x, y - 0.12, z, rr(i * 1.9) * 6, sc, sc * 0.8), tint: 0.82 + 0.22 * rr(i * 6.1) }); }
-      else if (q < 0.7) { const sz = 0.3 + 0.7 * rr(i * 4.1); rl.push({ g: rockGeo(sz, i + 500, 1, 0.6), m: M4(x, y - sz * 0.25, z, rr(i) * 6, 1) }); } }
+      if (q < 0.42) { const sc = 0.9 + 0.9 * rr(i * 3.9); addB(y, { g: bushGeo(0.7, i, 5), m: M4(x, y - 0.12, z, rr(i * 1.9) * 6, sc, sc * 0.8), tint: 0.82 + 0.22 * rr(i * 6.1) }); }
+      else if (q < 0.7) { const sz = 0.3 + 0.7 * rr(i * 4.1); addR(y, { g: rockGeo(sz, i + 500, 1, 0.6), m: M4(x, y - sz * 0.25, z, rr(i) * 6, 1) }); } }
     for (let i = 0; i < 70; i++) { const x = MUS.x + 14 + rr(i * 3.3 + 9) * 30, z = MUS.z - 30 + rr(i * 7.7 + 5) * 60, y = lakeY(x, z);
-      if (rr(i * 2.1) < 0.5) { const sc = 0.7 + 0.6 * rr(i * 3.1); bl.push({ g: bushGeo(0.7, i + 6000, 5), m: M4(x, y - 0.1, z, rr(i * 1.3) * 6, sc, sc * 0.8), tint: 0.9 + 0.15 * rr(i * 6) }); }
-      else { const sz = 0.3 + 0.5 * rr(i * 4.7); rl.push({ g: rockGeo(sz, i + 7000, 1, 0.6), m: M4(x, y - sz * 0.25, z, rr(i) * 6, 1) }); } }
-    facets(G, bl, "lcBush", "#7c8460", false); facets(G, rl, "lcRock", "#a58a6c"); }
+      if (rr(i * 2.1) < 0.5) { const sc = 0.7 + 0.6 * rr(i * 3.1); addB(y, { g: bushGeo(0.7, i + 6000, 5), m: M4(x, y - 0.1, z, rr(i * 1.3) * 6, sc, sc * 0.8), tint: 0.9 + 0.15 * rr(i * 6) }); }
+      else { const sz = 0.3 + 0.5 * rr(i * 4.7); addR(y, { g: rockGeo(sz, i + 7000, 1, 0.6), m: M4(x, y - sz * 0.25, z, rr(i) * 6, 1) }); } }
+    facets(G, bl, "lcBush", "#7c8460", false); facets(G, rl, "lcRock", "#a58a6c");
+    { const lg = new THREE.Group(); facets(lg, bLow, "lcBushLo", "#7c8460", false); facets(lg, rLow, "lcRockLo", "#a58a6c"); G.add(lg); lowBush = lg; } }
   // the cart track climbing the museum's hill from the valley: a strip of packed, wheel-rutted earth winding down the north slope
   // from the yard behind the building's north end (no other shot looks there)
   { const pts: THREE.Vector3[] = [], N = 90; for (let i = 0; i <= N; i++) { const [x, z] = trackP(i / N); pts.push(V(x, 0, z)); }
@@ -721,7 +733,7 @@ export function buildValley(): Valley {
   // sets carry no ink line (background rules): only the people and the props in hands are inked
   G.traverse((o) => o.layers.set(NOINK));
   const props = new Props(G);
-  return { group: G, water, waterMesh, seeMesh, skies, ruins: ruinsG, ridge: ridgeG, bigOld, bigRooms, pueblo: puebloG, camp, musDone, musBuild, props };
+  return { group: G, water, waterMesh, seeMesh, lowBush, skies, ruins: ruinsG, ridge: ridgeG, bigOld, bigRooms, pueblo: puebloG, camp, musDone, musBuild, props };
 }
 
 // ---------------- Black Canyon and the dam ----------------
