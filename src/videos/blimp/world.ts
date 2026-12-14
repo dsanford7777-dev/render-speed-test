@@ -194,7 +194,7 @@ export class BlWorld {
     for (const k of ["coast", "island"] as const) { const U = S.waters[k].w.U; U.uTime.value = t; U.uSun.value.copy(sunDir); U.uGlare.value = st.glare ?? 1;
       U.uSlick.value.set(st.slick ? st.slick[0] : 0, st.slick ? st.slick[1] : 0, st.slick ? st.slick[2] : 1, st.slick ? st.slick[3] : 0);
       const b = st.boat; U.uWake.value.set(b ? b.p[0] : 0, b ? b.p[2] : 0, b ? 26 : 0, b && b.wake ? b.wake : 0); if (b) U.uWakeD.value.set(Math.cos(b.yaw), -Math.sin(b.yaw)); }
-    S.boat.visible = !!st.boat; if (st.boat) { S.boat.position.set(...st.boat.p); S.boat.rotation.set(0, st.boat.yaw, 0.02 * Math.sin(t * 1.3)); }
+    S.boat.visible = !!st.boat; if (st.boat) { S.boat.position.set(...st.boat.p); S.boat.rotation.set(0, st.boat.yaw, 0.02 * Math.sin(t * 1.3)); const nc = !!st.boat.noCoils, nm = !!st.boat.noMast, nf = !!st.boat.noFoam; S.boat.traverse((c) => { if (c.name === "coil") c.visible = !nc; else if (c.name === "mast") c.visible = !nm; else if (c.name === "foam") c.visible = !nf; }); }
     this.paper.visible = !!st.paper; if (st.paper) { this.paper.position.set(...st.paper.p); this.paper.rotation.set(-0.9, st.paper.yaw, 0); }
     S.charge.visible = !!st.charge; if (st.charge) { S.charge.position.set(...st.charge.p); S.charge.rotation.set(st.charge.r[0], st.charge.r[1], st.charge.r[2]);
       const pf = S.charge.getObjectByName("puff")!, k = st.charge.puff ?? 0; pf.visible = k > 0 && k < 1; pf.traverse((c) => { const mm = (c as THREE.Mesh).material as THREE.MeshLambertMaterial | undefined; if (mm && "opacity" in mm) mm.opacity = 0.55 * (1 - k); }); pf.rotation.set(-st.charge.r[0], 0, -st.charge.r[2]); pf.scale.setScalar(0.6 + 1.6 * k); pf.position.y = -0.25;

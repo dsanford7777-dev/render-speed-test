@@ -150,7 +150,7 @@ const hull = (len: number, w: number, h: number, col: string, rim: string, key: 
   const rimS = new THREE.Shape(out.getPoints(24)); rimS.holes.push(new THREE.Path(inner.getPoints(24)));
   const rimG = new THREE.ExtrudeGeometry(rimS, { depth: 0.08, bevelEnabled: false }); rimG.rotateX(-Math.PI / 2); rimG.translate(0, h - 0.6, 0);
   g.add(new THREE.Mesh(rimG, lam(key + "R", () => ({ color: rim, flatShading: true }))));
-  const fl = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(inner.getPoints(24))), lam(key + "F", () => ({ color: "#6a6a66" }))); fl.rotation.x = -Math.PI / 2; fl.position.y = 0.6; g.add(fl); // the deck 0.6 up: the bulwark stands ~0.8 m over it, waist high (round 4 group 11)
+  const fl = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(inner.getPoints(24))), lam(key + "F", () => ({ color: "#6a6a66" }))); fl.rotation.x = -Math.PI / 2; fl.position.y = 0.6; fl.name = "deck"; g.add(fl); // the deck 0.6 up: the bulwark stands ~0.8 m over it, waist high (round 4 group 11)
   // the waterline: a dark boot-top band round the hull where it meets the water, and a ring of white foam on the water round it
   // (Contact review 1: with a flat bottom edge and no waterline the boat sat on top of the sea)
   { const btS = new THREE.Shape(out.getPoints(24)); btS.holes.push(new THREE.Path(inner.getPoints(24))); const bt = new THREE.ExtrudeGeometry(btS, { depth: 0.22, bevelEnabled: false });
@@ -159,8 +159,9 @@ const hull = (len: number, w: number, h: number, col: string, rim: string, key: 
     bt.rotateX(-Math.PI / 2); bt.scale(1.01, 1, 1.02); bt.translate(0, -0.12, 0);
     g.add(new THREE.Mesh(bt, lam("blBootTop", () => ({ color: "#2a2e32" }))));
     const pts = out.getPoints(32), fo = new THREE.Shape(pts.map((q) => new THREE.Vector2(q.x * 1.06 + (q.x < 0 ? -0.35 : 0.2), q.y * 1.35))); fo.holes.push(new THREE.Path(pts.map((q) => new THREE.Vector2(q.x * 0.99, q.y * 0.99))));
-    const fm = new THREE.Mesh(new THREE.ShapeGeometry(fo), new THREE.MeshBasicMaterial({ color: "#eef2f2", transparent: true, opacity: 0.75, depthWrite: false })); fm.rotation.x = -Math.PI / 2; fm.position.y = 0.04; fm.layers.set(NOINK); g.add(fm); }
-  shadowAll(g); return g; };
+    const fm = new THREE.Mesh(new THREE.ShapeGeometry(fo), new THREE.MeshBasicMaterial({ color: "#eef2f2", transparent: true, opacity: 0.75, depthWrite: false })); fm.rotation.x = -Math.PI / 2; fm.position.y = 0.04; fm.layers.set(NOINK); fm.name = "foam"; g.add(fm); }
+  // the deck takes no sun shadows (round 6 group 3: seen from high in never, the wheelhouse's shadow left a lit trapezoid on it)
+  shadowAll(g); fl.receiveShadow = false; return g; };
 /** a Navy patrol boat, 1942: a long grey hull, a wheelhouse forward with dark windows, a mast, the hull number in white */
 const numTex = () => ctex("blHullNo", 256, 128, (g) => { g.clearRect(0, 0, 256, 128); g.fillStyle = "#f2f2ee"; g.font = "900 96px Montserrat, Arial Black, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("32", 128, 68); });
 export const patrolBoat = () => { const g = hull(14, 3.8, 1.9, "#8a9096", "#5c6268", "blPB");
@@ -168,9 +169,9 @@ export const patrolBoat = () => { const g = hull(14, 3.8, 1.9, "#8a9096", "#5c62
   const cab = new THREE.Group(); cab.add(new THREE.Mesh(boxGeo(V(0.6, 0.6, -1.2), V(3.6, 2.6, 1.2)), grey)); cab.add(new THREE.Mesh(boxGeo(V(0.5, 2.6, -1.3), V(3.7, 2.75, 1.3)), lam("blPBr", () => ({ color: "#6e747a", flatShading: true }))));
   for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.6), dark); w.position.set(2.1, 2.05, s * 1.21); w.rotation.y = s > 0 ? 0 : Math.PI; cab.add(w); }
   const fw = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 0.6), dark); fw.position.set(3.61, 2.05, 0); fw.rotation.y = Math.PI / 2; cab.add(fw);
-  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 3.2, 8), grey); mast.position.set(2.0, 4.3, 0); cab.add(mast);
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 3.2, 8), grey); mast.position.set(2.0, 4.3, 0); mast.name = "mast"; cab.add(mast);
   // no yard across the mast (Contact review 2: mast and yard read as a cross over "neither man was ever found"); a small ensign on a halyard
-  const flag = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.45), lam("blPBflag", () => ({ color: "#2a3a6a", side: THREE.DoubleSide }))); flag.position.set(1.62, 5.5, 0); cab.add(flag);
+  const flag = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.45), lam("blPBflag", () => ({ color: "#2a3a6a", side: THREE.DoubleSide }))); flag.position.set(1.62, 5.5, 0); flag.name = "mast"; cab.add(flag);
   for (const s of [-1, 1]) { const n = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.7), new THREE.MeshBasicMaterial({ map: numTex(), transparent: true, depthWrite: false })); n.position.set(4.6, 0.75, s * 1.92 * (1 - 0.12)); n.rotation.y = s > 0 ? -0.18 : Math.PI + 0.18; n.layers.set(NOINK); g.add(n); }
   // a coil of line and a life ring aft
   const lr = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.09, 10, 24), lam("blLifeR", () => ({ color: "#f0ece2" }))); lr.position.set(1.4, 1.5, -1.25); cab.add(lr); // hung on the wheelhouse side
@@ -180,7 +181,7 @@ export const patrolBoat = () => { const g = hull(14, 3.8, 1.9, "#8a9096", "#5c62
   for (const [cx, cz, r0] of [[-4.2, 0.55, 0.38], [-5.85, -0.55, 0.28]] as [number, number, number][]) { const pts: THREE.Vector3[] = [];
     for (let i = 0; i <= 150; i++) { const a = (i / 150) * Math.PI * 2 * 4.2, r = r0 * (0.32 + 0.68 * (i / 150)), y = 0.66 + 0.07 * Math.max(0, 1 - i / 60); pts.push(V(cx + r * Math.cos(a), y, cz + r * Math.sin(a))); }
     pts.push(V(cx + r0 * 0.9, 0.64, cz - r0 * 0.6)); // the tail end lies flat on the deck
-    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 300, 0.035, 6, false), rope)); }
+    const cm = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 300, 0.035, 6, false), rope); cm.name = "coil"; g.add(cm); }
   shadowAll(cab); g.add(cab); return g; };
 /** the lost depth charge: a heavy dark drum with domed ends, a yellow band (live), lifting lugs and its arming pistol; and the
  *  burst of sand it throws up where it lands (child "puff": scaled 0..1 by the story) */
