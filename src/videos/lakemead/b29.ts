@@ -89,19 +89,40 @@ const MUS_AVG: [number, number, number] = [0.06, 0.045, 0.03];
 const musK = () => Math.min(3.5, 0.15 / Math.max(1e-3, 0.3 * MUS_AVG[0] + 0.59 * MUS_AVG[1] + 0.11 * MUS_AVG[2]));
 /** one quagga mussel's shell seen close: dark brown to black, pale zigzag growth stripes round the pointed hinge end, a dark
  *  hinge and rim (u along the shell from the hinge end, v across it, the belly edge at v = 0) */
-const shellTex = () => ctex("lmQuagga3", 256, 256, (g) => {
-  g.fillStyle = "#2a190c"; g.fillRect(0, 0, 256, 256);
-  for (let k = 1; k <= 7; k++) { const rr = 36 * k; g.beginPath();
-    for (let t = -1.7, n = 0; t <= 1.71; t += 0.06, n++) { const q = rr + 5 * Math.abs(((n % 4) - 2)) - 5; const px = -10 + Math.cos(t) * q, py = 216 + Math.sin(t) * q; if (n === 0) g.moveTo(px, py); else g.lineTo(px, py); }
-    g.lineWidth = 12; g.lineJoin = "miter"; g.strokeStyle = "rgb(196,170,124)"; g.stroke(); }
-  const rim = g.createRadialGradient(128, 128, 90, 128, 128, 140); rim.addColorStop(0, "rgba(0,0,0,0)"); rim.addColorStop(1, "rgba(10,6,3,0.6)"); g.fillStyle = rim; g.fillRect(0, 0, 256, 256);
-  g.fillStyle = "rgba(14,9,5,0.9)"; g.fillRect(0, 242, 256, 14); // the dark belly edge (v = 0: the canvas bottom)
+const shellTex = () => ctex("lmQuagga4", 256, 256, (g) => {
+  // (Lake Mead fix 13: sharp cream zigzag stripes on every shell read as a chevron print or snakeskin) a real quagga's look in
+  // soft paint: a pale cream hinge end, then broad brown growth bands, darker toward the rounded back, gently wavy, low contrast
+  const cx = -6, cy = 222;
+  for (let k = 11; k >= 0; k--) { const rr = 14 + k * 26; g.beginPath(); g.moveTo(cx, cy);
+    for (let t = -1.9; t <= 0.35; t += 0.05) { const q = rr * (1 + 0.035 * Math.sin(t * 9 + k * 1.7)); g.lineTo(cx + Math.cos(t) * q, cy + Math.sin(t) * q); }
+    g.closePath(); const v = k === 0 ? [214, 196, 160] : k === 1 ? [170, 140, 98] : k % 2 ? [92 - k * 3, 66 - k * 2, 40 - k] : [122 - k * 3, 92 - k * 2, 58 - k]; g.fillStyle = `rgb(${v[0]},${v[1]},${v[2]})`; g.fill(); }
+  // the domed back's sheen, the rim and the belly edge dark
+  const sh = g.createLinearGradient(0, 0, 0, 256); sh.addColorStop(0, "rgba(255,240,210,0.16)"); sh.addColorStop(0.45, "rgba(0,0,0,0)"); sh.addColorStop(1, "rgba(0,0,0,0.35)"); g.fillStyle = sh; g.fillRect(0, 0, 256, 256);
+  const rim = g.createRadialGradient(128, 128, 96, 128, 128, 150); rim.addColorStop(0, "rgba(0,0,0,0)"); rim.addColorStop(1, "rgba(16,10,5,0.75)"); g.fillStyle = rim; g.fillRect(0, 0, 256, 256);
+  g.fillStyle = "rgba(14,9,5,0.95)"; g.fillRect(0, 240, 256, 16); // the dark belly edge where the two valves meet (v = 0: the canvas bottom)
 });
 /** the shell: a low D-shaped dome 3.4 cm long (x from the pointed hinge end to the rounded back, y up off the surface, z across) */
-const shellGeo = () => { const g = new THREE.SphereGeometry(1, 14, 6, 0, Math.PI * 2, 0, Math.PI / 2), p = g.attributes.position as THREE.BufferAttribute, uv = g.attributes.uv as THREE.BufferAttribute;
+const shellGeo = (ws = 14, hs = 6) => { const g = new THREE.SphereGeometry(1, ws, hs, 0, Math.PI * 2, 0, Math.PI / 2), p = g.attributes.position as THREE.BufferAttribute, uv = g.attributes.uv as THREE.BufferAttribute;
   for (let i = 0; i < p.count; i++) { const px = p.getX(i), py = p.getY(i), pz = p.getZ(i), f = 0.3 + 0.7 * Math.sqrt((px + 1) / 2), zz = pz < 0 ? pz * 0.55 : pz;
-    uv.setXY(i, (px + 1) / 2, (pz + 0.55) / 1.55); p.setXYZ(i, px * 0.017, py * 0.0075 * (0.55 + 0.45 * f), zz * 0.011 * f); }
+    uv.setXY(i, (px + 1) / 2, (pz + 0.55) / 1.55); p.setXYZ(i, px * 0.017, py * 0.011 * (0.55 + 0.45 * f), zz * 0.011 * f); } // (Lake Mead fix 13) a fatter dome: two valves, not a flake
   g.computeVertexNormals(); return g; };
+/** (Lake Mead fix 13) a heap of shells on a surface: about two layers of shells piled in a low dome of radius R round p (n the
+ *  surface's outward normal), each at its own angle, s their size (x the 3.4 cm shell); the matrices (in p's frame) and a
+ *  shade for each appended to out */
+const heap = (out: { m: THREE.Matrix4; c: number }[], p: THREE.Vector3, nrm: THREE.Vector3, R: number, s: number, seed: number, hk = 0.5) => {
+  const n = nrm.clone().normalize(), t1 = Math.abs(n.x) > 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0); t1.addScaledVector(n, -t1.dot(n)).normalize(); const t2 = n.clone().cross(t1);
+  const N = Math.max(4, Math.round((1.6 * Math.PI * R * R) / (0.00045 * s * s)));
+  for (let k = 0; k < N; k++) { const q = (j: number) => h3(seed * 1.37 + j * 0.71, k * 0.113 + j, seed * 0.29 + 3.1);
+    const a = q(1) * Math.PI * 2, d = Math.sqrt(q(2)) * R, ca = Math.cos(a), sa = Math.sin(a), h = hk * R * (1 - (d / R) ** 2) * (0.5 + 0.5 * q(3));
+    const pos = p.clone().addScaledVector(t1, ca * d).addScaledVector(t2, sa * d).addScaledVector(n, h);
+    const up = n.clone().addScaledVector(t1, ca * (d / R) * 0.8 + (q(4) - 0.5) * 0.9).addScaledVector(t2, sa * (d / R) * 0.8 + (q(5) - 0.5) * 0.9).normalize();
+    const b = q(6) * Math.PI * 2, ax = t1.clone().multiplyScalar(Math.cos(b)).addScaledVector(t2, Math.sin(b)); ax.addScaledVector(up, -ax.dot(up)).normalize();
+    const az = ax.clone().cross(up), sc = s * (0.75 + 0.5 * q(7));
+    out.push({ m: new THREE.Matrix4().makeBasis(ax, up, az).scale(new THREE.Vector3(sc, sc, sc)).setPosition(pos), c: q(8) }); } };
+/** the shells of a list of heaps as one instanced mesh: dark brown to tan, a few near black */
+const shellMesh = (list: { m: THREE.Matrix4; c: number }[], geo: THREE.BufferGeometry, k = 1) => { const im = new THREE.InstancedMesh(geo, lam("lmQuaggaM4", () => ({ map: shellTex(), color: "#fff0dc" })), list.length), c = new THREE.Color();
+  list.forEach((e, j) => { im.setMatrixAt(j, e.m); const v = e.c; im.setColorAt(j, (v < 0.15 ? c.setRGB(0.5, 0.4, 0.32) : v > 0.85 ? c.setRGB(1.25, 1.12, 0.95) : c.setScalar(0.7 + 0.45 * v)).multiplyScalar(k)); });
+  im.visible = false; im.castShadow = false; im.receiveShadow = true; return im; };
 const discTex = () => ctex("lmPropDisc", 256, 256, (g) => { g.clearRect(0, 0, 256, 256); const gr = g.createRadialGradient(128, 128, 18, 128, 128, 126); gr.addColorStop(0, "rgba(40,40,40,0.0)"); gr.addColorStop(0.6, "rgba(40,40,40,0.2)"); gr.addColorStop(0.93, "rgba(230,200,60,0.32)"); gr.addColorStop(1, "rgba(40,40,40,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); });
 
 /** triplanar sampling of the material's map in the mesh's own frame (shells never smeared along a tube), with a sharp blend
@@ -133,25 +154,16 @@ const triMap = (m: THREE.MeshLambertMaterial, tile: number, key: string) => { co
 const U_MUS = { value: 0 };
 /** the crust on the small engine parts (no vertex colours): the same shells, the same triplanar mapping */
 const CRUST_M = () => triMap(lam("lmCrustM", () => ({ color: "#9a8670", flatShading: true, map: musselTex(), side: THREE.DoubleSide })) as THREE.MeshLambertMaterial, 1.5, "lmCrustTri2");
-/** the glazing under the crust: shells packed over the panes, the dark frame lines still showing through (Lake Mead review 4:
- *  the crusted wreck read as a cigar with no glazed nose) */
-const glazeCrustTex = () => ctex("lmGlazeCrust2", 512, 256, (g, r) => {
-  // (Lake Mead fix 8: thick dark hoops round a shell-covered cone read as a wooden barrel, and shells squeezed toward the tip read
-  // as a pinecone) a glazed nose under a patchy crust: many small panes of dark murky glass in thin frames, the crust clumped
-  // over the frames and spilling over some panes, the tip a plain crusted cap
-  g.fillStyle = "#24302e"; g.fillRect(0, 0, 512, 256);
-  const m = musselTex().image as HTMLCanvasElement, cols = 6, rows = 5, pw = 512 / cols, ph = 200 / rows;
-  for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) { const x = i * pw, y = 56 + j * ph, gl = 0.55 + 0.25 * r();
-    const gr = g.createLinearGradient(0, y, 0, y + ph); gr.addColorStop(0, `rgba(70,96,96,${gl})`); gr.addColorStop(1, `rgba(20,30,30,${gl})`); g.fillStyle = gr; g.fillRect(x + 3, y + 3, pw - 6, ph - 6);
-    if (r() < 0.45) { g.save(); g.beginPath(); g.ellipse(x + pw * (0.2 + 0.6 * r()), y + ph * (0.2 + 0.6 * r()), pw * (0.3 + 0.3 * r()), ph * (0.3 + 0.3 * r()), 0, 0, Math.PI * 2); g.clip(); g.drawImage(m, (i * 83) % 600, (j * 131) % 600, 320, 320, x - 20, y - 20, pw + 40, ph + 40); g.restore(); } }
-  // the frames: crust along every bar (a band of shells), a thin dark line in its middle
-  g.save(); g.beginPath(); for (let i = 0; i <= cols; i++) g.rect(i * pw - 6, 50, 12, 210); for (let j = 0; j <= rows; j++) g.rect(0, 56 + j * ph - 6, 512, 12); g.clip(); g.drawImage(m, 0, 0, 1024, 512, 0, 0, 512, 256); g.restore();
-  g.strokeStyle = "rgba(23,19,15,0.7)"; g.lineWidth = 2.5; for (let i = 0; i <= cols; i++) { g.beginPath(); g.moveTo(i * pw, 56); g.lineTo(i * pw, 256); g.stroke(); }
-  for (let j = 0; j <= rows; j++) { g.beginPath(); g.moveTo(0, 56 + j * ph); g.lineTo(512, 56 + j * ph); g.stroke(); }
-  // the tip (v near 1: the canvas top): a plain crusted cap, its colour the crust's average, no shells squeezed to a point
-  g.fillStyle = "#6e604e"; g.fillRect(0, 0, 512, 50); const tg = g.createLinearGradient(0, 40, 0, 62); tg.addColorStop(0, "rgba(110,96,78,1)"); tg.addColorStop(1, "rgba(110,96,78,0)"); g.fillStyle = tg; g.fillRect(0, 40, 512, 22);
-});
-const GLAZE_CRUST_M = () => lam("lmGlazeCrustM2", () => ({ map: glazeCrustTex(), color: "#d8ccb8", side: THREE.DoubleSide }));
+/** (Lake Mead fix 13: a glazed nose of green panes in a crust lattice read as a pineapple or a barrel, then as a glass globe)
+ *  on the wreck the nose is crusted like the fuselage, one with it, and a few panes of its glazing still show through the crust
+ *  as dark murky glass on its upper front (Lake Mead review 4: a cigar with no glazed nose) */
+const PANE_M = () => lam("lmPaneM", () => ({ color: "#1e2a2a", emissive: "#050a0a", side: THREE.DoubleSide }));
+/** the nose's section at body x: [half height, half width, centre y] */
+const noseAt = (x: number): [number, number, number] => { for (let i = 1; i < NOSE.length; i++) if (x <= NOSE[i][0]) { const a = NOSE[i - 1], b = NOSE[i], u = (x - a[0]) / (b[0] - a[0]); return [a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u, a[3] + (b[3] - a[3]) * u]; } return [0.06, 0.06, -0.24]; };
+/** one pane: the nose's skin between x0..x1 and the angles a0..a1 (from the top, + toward +z), lifted 2 cm off it */
+const paneGeo = (x0: number, x1: number, a0: number, a1: number) => { const P: number[] = [], n = 5, at = (u: number, v: number) => { const x = x0 + (x1 - x0) * u, a = a0 + (a1 - a0) * v, [rh, rw, cy] = noseAt(x); return [x, cy + (rh + 0.02) * Math.cos(a), (rw + 0.02) * Math.sin(a)]; };
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const A = at(i / n, j / n), B = at((i + 1) / n, j / n), C = at((i + 1) / n, (j + 1) / n), D = at(i / n, (j + 1) / n); P.push(...A, ...B, ...C, ...A, ...C, ...D); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.computeVertexNormals(); return g; };
 const blank = () => ctex("lmBlank", 4, 4, (g) => { g.fillStyle = "#808080"; g.fillRect(0, 0, 4, 4); });
 
 /** a prop blade's piece: a flat paddle (thickness along x), w0 wide at its root, w1 at its end, its end rounded when tip; drawn
@@ -239,10 +251,10 @@ const STUB_LE = (y: number) => (y < 0.6 ? 2.6 + ((0.6 - y) / 0.9) * 1.9 : FIN_LE
 export type PlanePose = { p: [number, number, number]; yaw: number; pitch?: number; roll?: number; prop?: number; skin?: Skin;
   /** which engines are still on (default all four) */ engines?: [boolean, boolean, boolean, boolean];
   /** today: the fin broken off and lying on the bed, beside the tail */ finDown?: boolean;
-  /** the close-up on the crusted engine: its real shells */ macro?: boolean };
+  /** the close-up on the crusted engine: its real shells (true); "a": heaps of shells over the wing and nacelle round it */ macro?: boolean | "a" };
 
 export class B29 {
-  g = new THREE.Group(); body = new THREE.Group(); fin = new THREE.Group(); stub = new THREE.Group(); private finWhole: THREE.Mesh[] = []; private finTop: THREE.Mesh[] = []; private finRock!: THREE.Mesh; private finHeaps: THREE.Mesh[] = []; private down = false; private macro: THREE.InstancedMesh[] = [];
+  g = new THREE.Group(); body = new THREE.Group(); fin = new THREE.Group(); stub = new THREE.Group(); private finWhole: THREE.Mesh[] = []; private finTop: THREE.Mesh[] = []; private finRock!: THREE.Mesh; private finHeaps: THREE.Mesh[] = []; private down = false; private macro: THREE.InstancedMesh[] = []; private panes: THREE.Mesh[] = []; private clumps: THREE.InstancedMesh[] = [];
   private parts: Part[] = []; private engs: THREE.Group[] = []; private props: THREE.Group[] = []; private discs: THREE.Mesh[] = []; private decals: THREE.Mesh[] = []; private glass: THREE.Mesh[] = [];
   private mat: THREE.MeshLambertMaterial;
   constructor() {
@@ -254,7 +266,10 @@ export class B29 {
     // the bullet nose: glazed all round, the frame painted on
     { const g = loft(NOSE, 24, false, true), p = g.attributes.position as THREE.BufferAttribute, uv = new Float32Array(p.count * 2);
       for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); uv[i * 2] = (Math.atan2(z, y) / Math.PI + 1) * 2; uv[i * 2 + 1] = (x - 11) / 4.2; }
-      g.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); const n = new THREE.Mesh(g, GLAZE_M()); this.body.add(n); this.glass.push(n); }
+      g.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); const n = new THREE.Mesh(g, GLAZE_M()); this.body.add(n); this.glass.push(n); 
+      // the wreck's panes showing through the crust: a broken row across the upper front, two higher, the flat bomb-aimer's pane near the tip
+      for (const [x0, x1, a0, a1] of [[12.15, 12.95, -1.05, -0.5], [12.15, 12.95, -0.38, 0.12], [12.2, 12.9, 0.3, 0.85], [13.1, 13.85, -0.8, -0.18], [13.1, 13.8, 0.05, 0.7], [14.0, 14.55, -0.45, 0.4]] as const) {
+        const pm = new THREE.Mesh(paneGeo(x0, x1, a0, a1), PANE_M()); pm.visible = false; this.body.add(pm); this.panes.push(pm); } }
     // the tail gunner's glazing, small dark side windows, the blisters
     { const tg = new THREE.Mesh(new THREE.SphereGeometry(0.42, 12, 8), GLAZE_M()); tg.position.set(-15.0, 0.55, 0); tg.scale.set(0.8, 1, 1); this.body.add(tg); this.glass.push(tg);
       for (const s of [-1, 1]) for (const x of [-4.5, 5.5]) { const w = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.4, 0.04), DARK_M()); w.position.set(x, 0.55, s * 1.39); this.body.add(w); this.glass.push(w); } }
@@ -327,16 +342,6 @@ export class B29 {
       const E = new THREE.Group(); E.position.set(0, 0, z); this.body.add(E); this.engs.push(E);
       add(loft([[x0, 0.66, 0.66, y], [x0 - 0.5, 0.76, 0.76, y], [leX(z) + 0.2, 0.7, 0.68, y]], 16, true, false), E);
       const face = new THREE.Mesh(new THREE.CircleGeometry(0.6, 16), METAL_M()); face.rotation.y = Math.PI / 2; face.position.set(x0 + 0.01, y, 0); E.add(face);
-      // (Lake Mead fix 12: at phone size the crust texture read as popcorn or cork) for the close-up on the one engine left: the
-      // cowling's top and outboard flank packed with real shells, each a dark striped dome 3.4 cm long, big on screen one by one
-      if (z === ENG_Z[2]) { const n = 46 * 96, im = new THREE.InstancedMesh(shellGeo(), lam("lmQuaggaM", () => ({ map: shellTex(), color: "#ffffff" })), n), rr = (k: number) => h3(k, k * 0.37, 1.7);
-        const cx0 = x0, r0 = (x: number) => (x > cx0 - 0.5 ? 0.66 + (cx0 - x) / 0.5 * 0.1 : 0.76 - (cx0 - 0.5 - x) / (cx0 - 0.5 - leX(z) - 0.2) * 0.07), m4 = new THREE.Matrix4(), c = new THREE.Color();
-        for (let i = 0, k = 0; i < 46; i++) for (let j = 0; j < 96; j++, k++) { const x = cx0 - 0.08 - (i + rr(k)) * 0.026, th = -0.35 + (j + rr(k + 0.5)) * 0.0155 + (i % 2) * 0.008, r = r0(x) + 0.004 + rr(k + 0.2) * 0.006;
-          const nrm = new THREE.Vector3(0, Math.cos(th), Math.sin(th)), t1 = new THREE.Vector3(1, 0, 0), t2 = nrm.clone().cross(t1), al = Math.sin(x * 9 + th * 5) * 1.3 + (rr(k + 0.7) - 0.5) * 2.2;
-          const ax = t1.multiplyScalar(Math.cos(al)).add(t2.multiplyScalar(Math.sin(al))), az = ax.clone().cross(nrm), up = nrm.clone().applyAxisAngle(ax, (rr(k + 0.9) - 0.5) * 0.6);
-          m4.makeBasis(ax, up, az.crossVectors(ax, up)).scale(new THREE.Vector3().setScalar(0.85 + 0.35 * rr(k + 0.3))).setPosition(x, y + r * Math.cos(th), r * Math.sin(th)); im.setMatrixAt(k, m4);
-          im.setColorAt(k, c.setScalar(0.7 + 0.35 * rr(k + 0.4))); }
-        im.visible = false; im.castShadow = false; im.receiveShadow = true; E.add(im); this.macro.push(im); }
       { const lip = new THREE.Mesh(new THREE.TorusGeometry(0.64, 0.09, 8, 24), METAL_M()); lip.rotation.y = Math.PI / 2; lip.position.set(x0 + 0.02, y, 0); E.add(lip); } // the cowling's round lip: a radial engine's face
       const pg = new THREE.Group(); pg.position.set(x0 + 0.1, y, 0); E.add(pg); this.props.push(pg); // (Lake Mead fix 8: a prop 0.25 m ahead of the cowling read as floating in front of it)
       const hub = new THREE.Mesh(new THREE.ConeGeometry(0.36, 0.75, 14), METAL_M()); hub.rotation.z = -Math.PI / 2; hub.position.x = 0.22; pg.add(hub);
@@ -349,7 +354,42 @@ export class B29 {
         curl(bent, 0.25 * Math.sin(k * 2.3 + z)); // curled back in a smooth arc (Lake Mead review 4: two straight pieces read as flat rocket fins)
         }
       const disc = new THREE.Mesh(new THREE.CircleGeometry(2.5, 32), new THREE.MeshBasicMaterial({ map: discTex(), transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: true })); disc.rotation.y = Math.PI / 2; disc.position.set(x0 + 0.13, y, 0); disc.layers.set(NOINK); E.add(disc); this.discs.push(disc);
+      // (Lake Mead fix 12: at phone size the crust texture read as popcorn or cork) for the close-up on the one engine left, its real
+      // shells; (Lake Mead fix 13: a frame filled edge to edge with striped shells showed nothing of what they cover) now heaps of
+      // shells, each 8 cm (a big quagga, so each reads at phone size), over the cowling, round its lip, on the hub and on each broken blade stub, the crusted skin between
+      // them, so the engine's round face and its stubs read under the shells
+      if (z === ENG_Z[2]) { const L: { m: THREE.Matrix4; c: number }[] = [], S = 2.5, V = (a: number, b: number, c: number) => new THREE.Vector3(a, b, c);
+        const r0 = (x: number) => (x > x0 - 0.5 ? 0.66 + ((x0 - x) / 0.5) * 0.1 : 0.76 - ((x0 - 0.5 - x) / (x0 - 0.5 - leX(z) - 0.2)) * 0.07);
+        // the cowling: heaps of every size over its top, outboard flank and lower front (th from the top, + outboard)
+        for (let k = 0; k < 46; k++) { const q = (j: number) => h3(k * 0.37 + j, 7.1, j * 1.3), x = x0 - 0.06 - q(1) * (x0 - leX(z) - 0.3), th = -0.7 + q(2) * 2.9, r = r0(x);
+          heap(L, V(x, y + r * Math.cos(th), r * Math.sin(th)), V(0, Math.cos(th), Math.sin(th)), 0.07 + 0.13 * q(3), S, k + 1); }
+        // the lip: heaps round the cowling's round front edge, a few gaps
+        for (let k = 0; k < 18; k++) { if (h3(k, 5, 1) < 0.2) continue; const th = (k / 18) * Math.PI * 2 + 0.2 * h3(k, 2, 3);
+          heap(L, V(x0 + 0.05, y + 0.7 * Math.cos(th), 0.7 * Math.sin(th)), V(0.5, Math.cos(th), Math.sin(th)), 0.07 + 0.05 * h3(k, 9, 2), S, 100 + k); }
+        // the hub (a cone along +x from 0.155 behind the prop's centre) and the four blade stubs, turned as pose() turns the stopped prop
+        const P = V(x0 + 0.1, y, 0), A0 = Math.PI / 4 + 0.2 * 2;
+        for (let k = 0; k < 5; k++) { const th = k * 1.3, xr = -0.1 + k * 0.08, rr = 0.36 * (1 - (xr + 0.155) / 0.75); heap(L, P.clone().add(V(xr, rr * Math.cos(th), rr * Math.sin(th))), V(0.45, Math.cos(th), Math.sin(th)), 0.08, S, 200 + k); }
+        for (let k = 0; k < 4; k++) { const a = (k * Math.PI) / 2 + 0.4 + A0, d = V(0, Math.cos(a), Math.sin(a));
+          for (const [u, R] of [[0.38, 0.1], [0.5, 0.09]]) heap(L, P.clone().addScaledVector(d, u).add(V(0.04, 0, 0)), V(1, 0, 0).addScaledVector(d, 0.2), R, S, 300 + k * 7 + u * 10);
+          heap(L, P.clone().addScaledVector(d, 0.57), d, 0.07, S, 400 + k); }
+        const im = shellMesh(L, shellGeo(), 1.35); E.add(im); this.macro.push(im); }
     });
+    // (Lake Mead fix 13: in the view of the engine on the wing the crust was a fine sandy speckle, no shell to be seen) heaps of
+    // shells 10 cm long over the wing, the nacelle and the fuselage round the one engine left, big enough to read in that view
+    { const LB: { m: THREE.Matrix4; c: number }[] = [], LE: { m: THREE.Matrix4; c: number }[] = [], E3 = this.engs[2], T: { p: THREE.Vector3[]; n: THREE.Vector3; a: number; e: boolean }[] = [];
+      const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3();
+      for (const pt of this.parts) { const par = pt.mesh.parent, e = par === E3; if (par !== this.body && !e) continue; const g = pt.mesh.geometry, pa = g.attributes.position as THREE.BufferAttribute, ix = g.index;
+        g.computeBoundingBox(); const ctr = g.boundingBox!.getCenter(new THREE.Vector3()), nt = (ix ? ix.count : pa.count) / 3, oz = e ? ENG_Z[2] : 0;
+        for (let t = 0; t < nt; t++) { const i0 = ix ? ix.getX(t * 3) : t * 3, i1 = ix ? ix.getX(t * 3 + 1) : t * 3 + 1, i2 = ix ? ix.getX(t * 3 + 2) : t * 3 + 2;
+          A.fromBufferAttribute(pa, i0); B.fromBufferAttribute(pa, i1); C.fromBufferAttribute(pa, i2); const c = A.clone().add(B).add(C).divideScalar(3);
+          if (c.x < -5 || c.x > 11.5 || c.z + oz < 0.3 || c.z + oz > 19) continue;
+          const n = B.clone().sub(A).cross(C.clone().sub(A)), ar = n.length() / 2; if (ar < 1e-4) continue; n.normalize(); if (n.dot(c.clone().sub(ctr)) < 0) n.negate(); if (n.y < -0.35) continue;
+          T.push({ p: [A.clone(), B.clone(), C.clone()], n, a: ar, e }); } }
+      const tot = T.reduce((q, t) => q + t.a, 0);
+      for (let k = 0; k < 480; k++) { let w = h3(k * 0.61, 3.3, 1.9) * tot, t = T[0]; for (const q of T) { w -= q.a; if (w <= 0) { t = q; break; } }
+        let u = h3(k, 2.2, 0.3), v = h3(k, 0.7, 5.1); if (u + v > 1) { u = 1 - u; v = 1 - v; } // a point anywhere on the face (the wing is a few big triangles)
+        heap(t.e ? LE : LB, t.p[0].clone().addScaledVector(t.p[1].clone().sub(t.p[0]), u).addScaledVector(t.p[2].clone().sub(t.p[0]), v), t.n, 0.1 + 0.18 * h3(k, 1.1, 4.4), 3.0, 500 + k, 0.8); }
+      for (const [L, par] of [[LB, this.body], [LE, E3]] as const) if (L.length) { const im = shellMesh(L, shellGeo(8, 3), 1.4); im.layers.set(NOINK); /* an ink line round every small shell drew each heap as a black blot */ par.add(im); this.clumps.push(im); } }
   }
   /** the points that must stay inside the frame (body frame): nose, tail, both wingtips, the stabilizer tips, every prop disc's
    *  rim on an engine still on (Lake Mead review 2: wingtips, a prop and the stabilizer cut by the frame edge). The fin is
@@ -369,8 +409,8 @@ export class B29 {
     U_MUS.value = k === "mussel" ? 1 : 0;
     // the props, hubs and engine faces crusted too (Lake Mead review 2: clean black blades with yellow tips on a 70-year wreck)
     // the glazing crusted over like the rest (Lake Mead review 2: its pale panes showed through the crust as a see-through hole)
-    for (const m of this.glass) { if (!m.userData.own) m.userData.own = m.material; m.material = k === "mussel" ? (m.userData.own === GLAZE_M() && m.geometry.type !== "SphereGeometry" ? GLAZE_CRUST_M() : CRUST_M()) : m.userData.own; } // the side windows crusted too (Lake Mead review 4: a clean blue window square)
-    for (const E of this.engs) E.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh || m.material === this.mat || (m.material as THREE.Material).transparent || this.macro.includes(m as THREE.InstancedMesh)) return; // (the close-up's shells keep their own striped shell)
+    for (const m of this.glass) { if (!m.userData.own) m.userData.own = m.material; m.material = k === "mussel" ? CRUST_M() : m.userData.own; } for (const p of this.panes) p.visible = k === "mussel"; // the side windows crusted too (Lake Mead review 4: a clean blue window square)
+    for (const E of this.engs) E.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh || m.material === this.mat || (m.material as THREE.Material).transparent || this.macro.includes(m as THREE.InstancedMesh) || this.clumps.includes(m as THREE.InstancedMesh)) return; // (the close-up's shells keep their own striped shell)
       if (!m.userData.own) m.userData.own = m.material; m.material = k === "mussel" ? CRUST_M() : m.userData.own; });
     // the glazing: clear in 1948, murky under silt in 2001, crusted over today
     const gm = GLAZE_M() as THREE.MeshLambertMaterial; gm.color.set(k === "metal" ? "#ffffff" : k === "silt" ? "#7a7a6a" : "#4a4038"); gm.emissive.set(k === "metal" ? "#1a2a36" : "#000000"); }
@@ -385,7 +425,7 @@ export class B29 {
         bb.children.forEach((piece, j) => (piece.visible = (q.skin ?? "metal") !== "metal" && j < (q.skin === "mussel" ? 1 : 2))); /* (Lake Mead fix 10: close up, two-piece crusted stubs read as a big crossed paddle) one short stub each */ } }); }); // (Lake Mead fix 9: after the hit, the curled blades seen from above read as little planes or birds) on the crashing plane the blades are gone, the hub only
     this.discs.forEach((d) => { d.visible = sp > 0.4; (d.material as THREE.MeshBasicMaterial).opacity = Math.min(1, (sp - 0.4) * 2.5); });
     const en = q.engines ?? [true, true, true, true]; this.engs.forEach((e, i) => (e.visible = en[i]));
-    this.down = !!q.finDown; this.stub.visible = this.down; for (const m of this.finWhole) m.visible = !this.down; for (const m of this.finTop) m.visible = this.down; this.finRock.visible = this.down; for (const m of this.macro) m.visible = !!q.macro && q.skin === "mussel"; for (const h of this.finHeaps) h.visible = this.down;
+    this.down = !!q.finDown; this.stub.visible = this.down; for (const m of this.finWhole) m.visible = !this.down; for (const m of this.finTop) m.visible = this.down; this.finRock.visible = this.down; for (const m of this.macro) m.visible = q.macro === true && q.skin === "mussel"; for (const m of this.clumps) m.visible = q.macro === "a" && q.skin === "mussel"; for (const h of this.finHeaps) h.visible = this.down;
     if (q.finDown) { // (Lake Mead fix 12: lying near flat with its chord running away from the cameras behind the tail, it showed
       // as a triangle, then a plank edge-on) fallen on its side behind the tail, its chord across the view from behind, its torn
       // foot sunk in a heap of silt on the near side, the fin leaning far back toward the tail with its top propped on a crusted
