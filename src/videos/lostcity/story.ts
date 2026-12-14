@@ -192,6 +192,11 @@ const cyc = (s: ShotDef, f: number, per = 40, ph = 0) => 0.3 + 0.7 * (0.5 - 0.5 
  *  stands beside him (its near end 0.12 m out, the same depth as the hand) with its top just under the hand */
 const stub = (p: V3, c: Shot, sd: number, s = 1.3): { prop: Prop; hand: V3 } => { const a = axes(p, c), lx = (0.12 + 1.1 * s) * sd, w = add(p, a.rx * lx + a.tx * 0.12, 0, a.rz * lx + a.tz * 0.12);
   return { prop: { k: "newwall", p: w, r: [0, faceYaw(w, c), 0], s }, hand: add(p, a.rx * 0.3 * sd + a.tx * 0.12, 0.62 * s + 0.02, a.rz * 0.3 * sd + a.tz * 0.12) }; };
+/** a point on the swelling sand west of the big house as the ground is drawn with `shore: 1` (csets.ts buildValley's uShore:
+ *  the slow swell, fading in from 2 to 9 m west of the house, in place of the fine sheet's 4 cm ripple) */
+const shoreL = (x: number, z: number): V3 => { const w0 = BIG.cx - (BIG.nx * BIG.cell) / 2, t = clamp01((x - (w0 - 9)) / 7), fd = 1 - t * t * (3 - 2 * t);
+  const sw = 0.05 * Math.sin(x * 0.19 + z * 0.11 + 0.4) * Math.sin(z * 0.23 - x * 0.05 + 1.1) + 0.025 * Math.sin(z * 0.47 + x * 0.13);
+  return Lk(x, lakeY(x, z) + fd * sw + (1 - fd) * 0.04 * Math.sin(x * 1.7 + z * 0.9), z); };
 /** a crane: the first part of the shot holds near a, then the camera rises and pulls back to b */
 const crane = (s: ShotDef, f: number, a: Shot, b: Shot, hold = 0.35) => move(a, b, f, s.a + hold * (s.b - s.a), s.b);
 // the Perkins brothers, 1924: on the terrace among the low broken walls
@@ -491,18 +496,31 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const bz = foreAt(c0, p[1], trip(TU("foB", [-0.8, -0.82, 0.85, 0.85, -0.8, 0.9, 0.3, -0.62, 0.42])));
     const bushes: Prop[] = bz.map(([x, z, rad], i) => ({ k: "agave", p: gL(x, z), r: [0, 0.7 + i * 1.9, 0], s: rad / 0.45 }));
     return { light: "day", museum: "done", dof: 0.2, focus: head(p), cam: c, fore: fr, props: [...bushes, ...pt.props], people: [P("fayOld", p, "beam", 0, { hw: pt.hands })], subjects: [["the curator", head(p), 0.25]] }; },
-  // Would you have kept digging with the water coming in?: a CCC man digging in profile at the edge of the muddy water spreading
-  // into the west room round him
-  q: (s, f) => { const p = room(0, 5, 0.9, 0), o = TU("qq", [300, 12, 4.6, 48, 1.3]), c = mv(s, f, orb(p, o[0], o[1], o[2], o[3], o[4]), orb(p, o[0] - 8, o[1], o[2] - 0.3, o[3], o[4])), d = digS(p, cyc(s, f, 30), c, false);
-    // (round-4 group 14, review 3 R1-57: the water was one flat pale grey-green sheet, read as concrete or snow) the water a few
-    // cm deep over the flat floor sat wholly inside the wet line's 4.5 cm, so all of it was drawn as the pale wet-line band: no
-    // wet line here (crest[3] 0), so it is the muddy water's own olive-brown with its mottling, and strong ripple crests turned
-    // across this view (camera from az ~296: long axis (cos t, -sin t) along the screen's right) and made finer for the near water
-    return { light: "day", level: lakeY(p[0], p[2]) - 0.01 + 0.03 * u01(s, f), water: "flood", rip: 2.4, mir: 0.22, crest: TU("qC", [1.5, 2.05, 4.5, 0]) as [number, number, number, number], glare: 1.6, dof: 0.3, focus: head(p), cam: c, props: d.props, people: [P("ccc1", p, "firm", 0, { side: d.side })], subjects: [["the digger", head(p), 0.25]] }; },
+  // Would you have kept digging with the water coming in?: a CCC man digging in profile on the dry sand just west of the big
+  // house, the muddy flood creeping up the slope toward him from the bottom of the picture
+  // (round-4 group 15, review 3 N27 + fault 18: inside the west room the flood covered the flat floor, so he stood on the water;
+  // the blade sat in that water behind a stone, the shovel read as a bare pole leant on a rock like a cane; a tan wedge was cut by
+  // the left edge) he stands 2 m out from the wall's foot on the swelling sand (shore: 1), the camera low from the west-north-west
+  // over the water; the water's level runs from ~11 cm to ~3 cm under his feet, so its wandering edge creeps from the near
+  // foreground to a stride short of him and never reaches him or the blade; each shovelful comes up loaded (load) so the blade
+  // reads; the big house drawn as rooms (bigRooms) behind him
+  q: (s, f) => { const d0 = cellAt(BIG, 0, 8), xw = d0[0] - BIG.cell / 2, k = TU("qP", [-10, 0.0]), p = shoreL(xw + k[0], d0[1] + k[1]), o = TU("qq", [106, 16, 6.5, 48, 0.6, 0.4]), w = TU("qW", [-0.045, 0.027]);
+    // the look stepped to his left (o[5]) so he stands right of centre and the shovel and its dirt heap, on his left, stay whole
+    const sh = (c: Shot): Shot => { const a = axes(p, c); return { ...c, look: add(c.look, -a.rx * o[5], 0, -a.rz * o[5]) }; };
+    const c = mv(s, f, sh(orb(p, o[0], o[1], o[2], o[3], o[4])), sh(orb(p, o[0] - 8, o[1], o[2] - 0.3, o[3], o[4]))), d = digS(p, cyc(s, f, 36, 4.53), c, false, true);
+    // the dug-dirt heap set on the sand as drawn here (digS puts it 10 cm under his feet; on this slope that buried it to a flat
+    // tan lid with an outline, review 3 fault 18's "tan object"), a little larger so it reads as a mound of dirt
+    const dp = d.props.map((r, i) => (i === 1 && r.k === "heap" ? { ...r, p: shoreL(r.p[0], r.p[2]).map((v, j) => (j === 1 ? v - 0.02 : v)) as V3, s: 1.25 } : r));
+    const fr = foreAt(sh(orb(p, o[0], o[1], o[2], o[3], o[4])), p[1], [[-0.85, -0.86, 1.6], [-0.25, -0.93, 2.0], [0.35, -0.86, 1.7], [0.9, -0.92, 2.0], [-0.6, -0.64, 0.9], [0.1, -0.67, 0.8], [0.7, -0.62, 0.9]]);
+    return { light: "day", bigRooms: true, shore: 1, level: p[1] + w[0] + w[1] * smooth(u01(s, f)), water: "flood", rip: 2.2, crest: TU("qC", [1.2, 0.6, 1, 0]) as [number, number, number, number], glare: 1.4, dof: 0.3, focus: head(p), cam: c, fore: fr, props: dp, people: [P("ccc1", p, "firm", 0, { side: d.side })], subjects: [["the digger", head(p), 0.25]] }; },
   // the end card's own picture: the museum's yard, Fay the curator standing right of centre with a friendly face, the open yard
   // left of him (floor under the mascot's walk), sky above for the card
-  end: (s, f) => { const p = gL(MUS_DOOR[0] - 7.5, MUS_DOOR[1] + 2.0), c0 = orb(p, 248, 20, 5.2, 50, 2.1), a = axes(p, c0), hold: Shot = { ...c0, look: add(c0.look, -a.rx * 0.55, 0, -a.rz * 0.55) }, c = move({ ...hold, pos: add(hold.pos, 0, 0.2, 0.5) }, hold, f, s.a, s.a + 24);
-    return { light: "day", museum: "done", dof: 0.15, focus: head(p), cam: c, people: [P("fayOld", p, "smile")], subjects: [["the curator", head(p), 0.25]] }; },
+  // (round-4 group 15, review 3 fault 19: Fay's brim tip reached ~86 % across at ~60 % down, in the Like/Share column) the look
+  // stepped 0.3 m (was 0.55) to his right of him, so he stands just right of centre with the brim's right tip at ~77 %; the look
+  // point 0.2 m lower so his face sits above the 61 % line; a few yard stones along the bottom edge (no bare sand there)
+  end: (s, f) => { const p = gL(MUS_DOOR[0] - 7.5, MUS_DOOR[1] + 2.0), eo = TU("enO", [0.3, 1.9]), c0 = orb(p, 248, 20, 5.2, 50, eo[1]), a = axes(p, c0), hold: Shot = { ...c0, look: add(c0.look, -a.rx * eo[0], 0, -a.rz * eo[0]) }, c = move({ ...hold, pos: add(hold.pos, 0, 0.2, 0.5) }, hold, f, s.a, s.a + 24);
+    const fr = foreAt(hold, p[1], [[-0.8, -0.86, 0.9], [-0.15, -0.9, 0.8], [0.45, -0.87, 1.0], [0.95, -0.83, 0.8]]);
+    return { light: "day", museum: "done", dof: 0.15, focus: head(p), cam: c, fore: fr, people: [P("fayOld", p, "smile")], subjects: [["the curator", head(p), 0.25]] }; },
 };
 
 /** a shot's framing nudged across the screen (NDC: + moves the picture left / up) and widened (k > 1) */
