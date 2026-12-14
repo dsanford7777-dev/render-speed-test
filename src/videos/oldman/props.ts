@@ -7,8 +7,8 @@ import { planksHD } from "../bridge/paint";
 import { M } from "../frozen/fsets";
 import { lam } from "../bridge/build";
 import { NOINK } from "../bridge/ink";
-import { mergeFacets, pineGeo, rockGeo } from "../bridge/scenery";
-import { smoothShade } from "./msets";
+import { mergeFacets, pineGeo } from "../bridge/scenery";
+import { smoothShade, roundRock, mergeSmooth } from "./msets";
 
 export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "rock" | "shrub" | "trailsign" | "toolbox";
 /** width (along local x) and height of each, for the framing measurements */
@@ -65,9 +65,11 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     for (let x = -w / 2 + 0.3; x < w / 2 - 0.15; x += 0.6) b.add(B(x - 0.22, 0.12, -0.29, x + 0.22, 0.7, -0.28), oak);
     for (const x of [-w / 4, w / 4]) b.add(new THREE.BoxGeometry(0.22, 0.004, 0.28).rotateY(0.15 * Math.sign(x)).translate(x, 0.845, 0.02), pap); }
   if (kind === "rock") { // a granite boulder (w its width), sunk a little into the ground, lichen-grey, softly shaded
-    const s = w / 1.2, l = [{ g: rockGeo(0.6 * s, 11 + Math.round(w * 7), 1, 0.62), m: new THREE.Matrix4().makeTranslation(0, 0.12 * s, 0), tint: 1 },
-      { g: rockGeo(0.32 * s, 23 + Math.round(w * 5), 1, 0.7), m: new THREE.Matrix4().makeTranslation(0.5 * s, 0.05 * s, -0.25 * s), tint: 0.93 }];
-    const m = new THREE.Mesh(mergeFacets(l), smoothShade(lam("omRockFg", () => ({ color: "#a39a90", vertexColors: true })), 1.4, 0.1, "omRockFgSm")); m.castShadow = true; m.receiveShadow = true; g.add(m); }
+    // (contact review 4: flat-faceted low-poly rocks read as crumpled paper): rounded, weathered stones with smooth shading,
+    // a fine granite grain close up and a soft mottle
+    const s = w / 1.2, l = [{ g: roundRock(0.6 * s, 11 + Math.round(w * 7), 0.6), m: new THREE.Matrix4().makeTranslation(0, 0.16 * s, 0), tint: 1 },
+      { g: roundRock(0.3 * s, 23 + Math.round(w * 5), 0.68), m: new THREE.Matrix4().makeTranslation(0.55 * s, 0.07 * s, -0.25 * s), tint: 0.93 }];
+    const m = new THREE.Mesh(mergeSmooth(l), smoothShade(lam("omRockFg2", () => ({ color: "#a39d95", vertexColors: true })), 3.0, 0.12, "omRockFgSm2", 1)); m.castShadow = true; m.receiveShadow = true; g.add(m); }
   if (kind === "shrub") { // a low clump of young spruce and blueberry scrub
     const s = w / 1.0, l: { g: THREE.BufferGeometry; m: THREE.Matrix4; tint?: number }[] = [];
     [[0, 0, 1], [0.32, 0.12, 0.7], [-0.3, -0.1, 0.8], [0.1, -0.28, 0.6]].forEach(([x, z, k], i) => { const [f2] = pineGeo(0.9 * k * s, 0.38 * k * s, 31 + i); l.push({ g: f2, m: new THREE.Matrix4().makeTranslation(x * s, -0.15 * 0.9 * k * s, z * s), tint: 0.9 + 0.08 * i }); });

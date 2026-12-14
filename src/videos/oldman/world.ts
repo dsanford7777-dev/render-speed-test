@@ -5,6 +5,8 @@
 // in profile, hanging in the bosun's chair on the steel cable), the caretaker's cable from the grip hoist, held papers and the
 // quarter, tools (the surveyor's compass on its staff, a trowel, a sprayer's wand, a broom, a sledge).
 import * as THREE from "three";
+import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { V, Kit, lam } from "../bridge/build";
 import { Pen, bodyFront, bodySide, fxContact, Outfit, sideSitUp, slingKnotUp } from "../bridge/toon";
 import { LIGHTS, LOOK, LightPreset, WorldLook } from "../bridge/lights";
@@ -157,21 +159,39 @@ export class OmWorld {
     { const top = new THREE.MeshLambertMaterial({ map: coinTex() }), edge = M("omCoinEdge", "#a8aaae");
       this.coin = new THREE.Mesh(new THREE.CylinderGeometry(0.01213, 0.01213, 0.00175, 48), [edge, top, edge]); this.coin.visible = false; this.coin.castShadow = true; this.coin.layers.set(NOINK); R.add(this.coin); }
     // an open right hand, palm up (its palm's top at the origin, fingers along +z, thumb toward -x, forearm and a green shirt
-    // cuff back along -z): rounded fingers with small gaps between them, so it reads as a hand at the coin's close-up
-    { const g = new THREE.Group(), skin = M("omHandSkin", "#eec4a0"), cuff = M("omHandCuff", "#3a8a5a");
-      const cap = (r: number, len: number, x: number, z0: number, ang: number, yaw = 0) => { const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, len, 6, 12).rotateX(Math.PI / 2), skin);
-        m.rotation.set(-ang, yaw, 0, "YXZ"); m.position.set(x, -r * 0.55, z0); m.translateZ(len / 2 + r * 0.6); return m; };
-      { const sh = new THREE.Shape(), w = 0.036, h = 0.042, r = 0.016; sh.moveTo(-w + r, -h); sh.lineTo(w - r, -h); sh.quadraticCurveTo(w, -h, w, -h + r); sh.lineTo(w, h - r); sh.quadraticCurveTo(w, h, w - r, h);
-        sh.lineTo(-w + r, h); sh.quadraticCurveTo(-w, h, -w, h - r); sh.lineTo(-w, -h + r); sh.quadraticCurveTo(-w, -h, -w + r, -h);
-        const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.01, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.006, bevelSegments: 4, curveSegments: 6 }).rotateX(Math.PI / 2).translate(0, -0.006, 0.0);
-        geo.computeVertexNormals(); g.add(new THREE.Mesh(geo, skin)); }
-      // the heel of the hand, a pad under the thumb
-      const pad = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), skin); pad.scale.set(0.02, 0.013, 0.03); pad.position.set(-0.028, -0.007, -0.022); g.add(pad);
-      ([[0.031, 0.0075, 0.052, 0.034], [0.0105, 0.0085, 0.062, 0.046], [-0.0105, 0.0088, 0.066, 0.05], [-0.0305, 0.0085, 0.06, 0.044]] as const).forEach(([x, r, z0, len], i) => g.add(cap(r, len, x, z0 - 0.012, 0.18 + 0.04 * i)));
-      g.add(cap(0.0095, 0.034, -0.044, -0.026, 0.05, -0.42));
-      g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.027, 0.03, 0.3, 20).rotateX(Math.PI / 2).scale(1.15, 0.75, 1).translate(0, -0.03, -0.19), skin));
-      g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.043, 0.047, 0.3, 20).rotateX(Math.PI / 2).scale(1.2, 0.85, 1).translate(0, -0.03, -0.23), cuff));
-      g.traverse((o) => { o.layers.set(NOINK); o.castShadow = o.receiveShadow = true; }); g.visible = false; R.add(g); this.palm = g; }
+    // cuff back along -z), drawn like the Short's people (contact review 4: a smooth outline-less hand read as a foam glove):
+    // an ink outline round every part (a dark shell a little bigger than it, its back faces only), a palm with rounded corners,
+    // four fingers of two joints each, bent up a little, of different lengths with gaps between them, and a thumb of two joints
+    // coming off the heel of the hand, turned out to the side
+    { const g = new THREE.Group(), skin = M("omHandSkin", "#eec4a0"), cuff = M("omHandCuff", "#3a8a5a"), ink = new THREE.MeshBasicMaterial({ color: "#1a1218", side: THREE.BackSide });
+      const weld = (geo: THREE.BufferGeometry) => { geo.deleteAttribute("uv"); geo.deleteAttribute("normal"); return mergeVertices(geo, 1e-5); };
+      const part = (geo0: THREE.BufferGeometry, m: THREE.Material, t = 0.0013) => { const geo = weld(geo0); geo.computeVertexNormals(); g.add(new THREE.Mesh(geo, m));
+        const h = geo.clone(), p = h.attributes.position as THREE.BufferAttribute, n = h.attributes.normal as THREE.BufferAttribute;
+        for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) + n.getX(i) * t, p.getY(i) + n.getY(i) * t, p.getZ(i) + n.getZ(i) * t);
+        const hm = new THREE.Mesh(h, ink); hm.castShadow = false; g.add(hm); };
+      /** a tapering segment from a to b (radius ra at a, rb at b), rounded ends */
+      const seg = (a: THREE.Vector3, b: THREE.Vector3, ra: number, rb: number) => { const d = b.clone().sub(a), L = d.length();
+        const pts = [new THREE.Vector2(0, -ra)]; for (let k = 1; k <= 5; k++) { const t = (k / 5) * (Math.PI / 2); pts.push(new THREE.Vector2(ra * Math.sin(t), -ra * Math.cos(t))); }
+        for (let k = 0; k <= 5; k++) { const t = (k / 5) * (Math.PI / 2); pts.push(new THREE.Vector2(rb * Math.cos(t), L + rb * Math.sin(t))); }
+        const geo = new THREE.LatheGeometry(pts, 14); geo.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())); geo.translate(a.x, a.y, a.z); return geo; };
+      // the palm: a rounded slab a little wider at the knuckles, its top at y 0.0034 (the coin lies on it)
+      { const geo = new RoundedBoxGeometry(0.076, 0.022, 0.088, 4, 0.0095); const p = geo.attributes.position as THREE.BufferAttribute;
+        for (let i = 0; i < p.count; i++) { const z = p.getZ(i); p.setX(i, p.getX(i) * (0.9 + 0.1 * (z + 0.044) / 0.088)); }
+        geo.translate(0, -0.0076, 0.0); part(geo, skin); }
+      // the heel of the thumb (a soft pad on the palm's thumb side)
+      { const geo = new THREE.SphereGeometry(1, 18, 12); geo.scale(0.019, 0.011, 0.03); geo.translate(-0.022, -0.003, -0.018); part(geo, skin, 0.0011); }
+      // the fingers: index (thumb side, -x) to little finger; knuckle on the palm's front edge, two segments, bent up a little
+      ([[-0.0275, 0.0082, 0.05, 0.1], [-0.0092, 0.0086, 0.056, 0.03], [0.0092, 0.0083, 0.052, -0.04], [0.0272, 0.0072, 0.041, -0.12]] as const).forEach(([x, r, len, splay]) => {
+        const k0 = new THREE.Vector3(x, -0.0062, 0.038), dir1 = new THREE.Vector3(Math.sin(splay) * 0.98, 0.16, Math.cos(splay)).normalize(), k1 = k0.clone().addScaledVector(dir1, len * 0.56);
+        const dir2 = new THREE.Vector3(Math.sin(splay) * 0.98, 0.42, Math.cos(splay)).normalize(), k2 = k1.clone().addScaledVector(dir2, len * 0.44);
+        part(seg(k0, k1, r, r * 0.93), skin); part(seg(k1, k2, r * 0.93, r * 0.82), skin); });
+      // the thumb: off the heel, out to the side and forward, its tip bent up
+      { const t0 = new THREE.Vector3(-0.034, -0.006, -0.022), t1 = t0.clone().add(new THREE.Vector3(-0.022, 0.006, 0.024)), t2 = t1.clone().add(new THREE.Vector3(-0.008, 0.012, 0.024));
+        part(seg(t0, t1, 0.0112, 0.0102), skin); part(seg(t1, t2, 0.0102, 0.009), skin); }
+      // the wrist and forearm, and his green shirt cuff
+      { const geo = new THREE.CylinderGeometry(0.026, 0.03, 0.3, 22).rotateX(Math.PI / 2).scale(1.18, 0.72, 1).translate(0, -0.012, -0.19); part(geo, skin); }
+      { const geo = new THREE.CylinderGeometry(0.041, 0.045, 0.3, 22).rotateX(Math.PI / 2).scale(1.18, 0.82, 1).translate(0, -0.012, -0.235); part(geo, cuff); }
+      g.traverse((o) => { o.layers.set(NOINK); if ((o as THREE.Mesh).material !== ink) o.castShadow = o.receiveShadow = true; }); g.visible = false; R.add(g); this.palm = g; }
     // the bosun's chair: a plank seat, two ropes from its ends up to a steel ring well above the head, the cable on the ring
     { this.plank = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.04, 0.2), M("omPlank", "#9a7046")); this.plank.visible = false; this.plank.layers.set(NOINK); R.add(this.plank);
       this.ropes = [new RopeLine(R, M("omChairRope", "#c8b080"), 16, 0.011), new RopeLine(R, M("omChairRope", "#c8b080"), 16, 0.011)];

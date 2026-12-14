@@ -280,11 +280,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // And in 2000, New Hampshire put it on the quarter.: the new quarter at its real size on an open palm held out by the lake,
   // the coin's face to us, the lake and the mountain soft behind (contact review 3: stood on edge on the wall it read as a giant
   // coin as tall as the pines; its bottom 45 % was bare gravel). The hand, the wrist and the green cuff fill the bottom.
-  quarter: (s, f) => { const tilt = -1.0, G0 = gp(-6, -156), H: V3 = [G0[0], Math.max(G0[1], 0) + 1.3, G0[2] + 1.6];
+  quarter: (s, f) => { const tilt = -1.25, G0 = gp(-6, -152.2), H: V3 = [G0[0], Math.max(G0[1], 0) + 1.3, G0[2] + 1.6];
     const yaw = 0.14, loc = (x0: number, y: number, z0: number): V3 => { const x = x0 * Math.cos(yaw) + z0 * Math.sin(yaw), z = -x0 * Math.sin(yaw) + z0 * Math.cos(yaw); return add(H, x, y * Math.cos(tilt) - z * Math.sin(tilt), y * Math.sin(tilt) + z * Math.cos(tilt)); };
-    const c = loc(0, 0.0043, -0.004), v: V3 = nrm([0, 0.17, -0.985]), lk = add(c, 0, -0.006, 0);
-    const cam = move({ pos: add(c, v[0] * 0.245 + 0.01, v[1] * 0.245, v[2] * 0.245), look: lk, fov: 40 }, { pos: add(c, v[0] * 0.235 - 0.006, v[1] * 0.235, v[2] * 0.235), look: lk, fov: 40 }, f, s.a, s.b);
-    return { light: "summer", dof: 0.3, focus: c, cam, closeup: true, near: 0.01, palm: { p: H, rx: tilt, ry: yaw }, coin: { p: c, rx: tilt, ry: -PI / 2 }, subjects: [["the quarter", c, 0.012]] }; },
+    const c = loc(0, 0.0043, 0.016), v: V3 = nrm([0, 0.17, -0.985]), lk = add(c, 0, 0.024, 0);
+    // (contact review 4: the hand filled the frame and read as a foam glove) farther back: the whole inked hand, a real quarter
+    // on its palm, with the lake and the cliff round it
+    const cam = move({ pos: add(c, v[0] * 0.63 + 0.012, v[1] * 0.63, v[2] * 0.63), look: lk, fov: 40 }, { pos: add(c, v[0] * 0.6 - 0.008, v[1] * 0.6, v[2] * 0.6), look: lk, fov: 40 }, f, s.a, s.b);
+    // low spruce scrub on the bank either side of his arm (the bottom corners were bare dark meadow)
+    const c0: Cam = { pos: add(c, v[0] * 0.63, v[1] * 0.63, v[2] * 0.63), look: lk, fov: 40, roll: 0 };
+    return { light: "summer", dof: 0.3, focus: c, cam, closeup: true, near: 0.01, palm: { p: H, rx: tilt, ry: yaw }, fg: [fgAt(c0, "shrub", 4.4, -0.85, 0.3, 1.2), fgAt(c0, "shrub", 4.8, 0.9, 1.2, 1.3), fgAt(c0, "rock", 4.2, 0.55, 0.6, 0.5)], coin: { p: c, rx: tilt, ry: -PI / 2 }, subjects: [["the quarter", c, 0.012]] }; },
   // Surveyors first spotted it in 1805:: two surveyors on the top of a granite knob on the valley floor, seen from its foot
   // behind them on a long lens, both in profile facing screen right toward the cliff, one pointing up at the face, the other
   // with his compass on its staff; the cliff rises behind them with the face on its top, upper right, above their heads

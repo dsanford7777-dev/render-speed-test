@@ -5,7 +5,7 @@
 // the rods and the epoxy left), the 1916 tie rods and turnbuckles, Profile Plaza's seven steel profilers, the highway with
 // a parked car and the state route sign, the cloud bank of May 2003.
 import * as THREE from "three";
-import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { mergeVertices, mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { Batch, boxGeo, V, lam } from "../bridge/build";
 import { mergeFacets, pineGeo, rockGeo } from "../bridge/scenery";
 import { M } from "../frozen/fsets";
@@ -23,6 +23,23 @@ const noInk = <O extends THREE.Object3D>(o: O) => { o.traverse((c) => c.layers.s
 const NOISE = `float sgH(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float sgN(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(sgH(i), sgH(i + vec2(1.0, 0.0)), f.x), mix(sgH(i + vec2(0.0, 1.0)), sgH(i + vec2(1.0, 1.0)), f.x), f.y); }
 float sgF(vec2 p){ mat2 R = mat2(0.8, -0.6, 0.6, 0.8); float n = 0.5 * sgN(p); p = R * p * 2.3 + 7.1; n += 0.3 * sgN(p); p = R * p * 2.3 + 3.7; n += 0.2 * sgN(p); return n; }`;
+/** a rounded, weathered granite stone (contact review 4: the low-poly flat-faceted boulders read as crumpled paper or crystals):
+ *  a fine sphere pushed in and out by smooth low-frequency lumps, flattened a little, with smooth normals and a soft mottle of
+ *  lighter and darker vertex colour (lichen, weathering); radius `rad`, seed `seed`, height `squash` of its width */
+export const roundRock = (rad: number, seed: number, squash = 0.7) => {
+  let g: THREE.BufferGeometry = new THREE.IcosahedronGeometry(1, 3); g.deleteAttribute("normal"); g.deleteAttribute("uv"); g = mergeVertices(g, 1e-4);
+  const p = g.attributes.position as THREE.BufferAttribute, c = new Float32Array(p.count * 3), s1 = seed * 1.37, s2 = seed * 2.11, s3 = seed * 0.73;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    const k = 1 + 0.16 * Math.sin(x * 2.1 + s1) * Math.cos(z * 1.9 + s2) + 0.1 * Math.sin(y * 2.7 + z * 1.3 + s3) + 0.05 * Math.sin(x * 4.3 - y * 3.1 + s2) + 0.12 * Math.sin(x * 1.1 + y * 0.6 + s3);
+    const flat = y < -0.35 ? 0.55 : 1; // its foot flattened where it sits
+    p.setXYZ(i, x * k * rad, y * k * rad * squash * flat, z * k * rad * 0.92);
+    const m = 0.92 + 0.08 * Math.sin(x * 5.3 + z * 4.1 + s1) + 0.06 * Math.sin(y * 6.7 - x * 3.3 + s2) + (y > 0.3 ? 0.06 : y < -0.2 ? -0.08 : 0); c.set([m, m, m], i * 3); }
+  g.setAttribute("color", new THREE.BufferAttribute(c, 3)); g.computeVertexNormals(); return g; };
+/** several smooth-shaded pieces merged into one geometry (each moved by its matrix, its colour scaled by its tint); unlike
+ *  mergeFacets this keeps the smooth normals */
+export const mergeSmooth = (list: { g: THREE.BufferGeometry; m: THREE.Matrix4; tint?: number }[]) => mergeGeometries(list.map(({ g, m, tint = 1 }) => {
+  const q = g.clone(); q.applyMatrix4(m); const c = q.attributes.color as THREE.BufferAttribute; if (c) for (let i = 0; i < c.count; i++) c.setXYZ(i, c.getX(i) * tint, c.getY(i) * tint, c.getZ(i) * tint); return q; }));
+
 /** smooth seamless shading (Lake Mead review): soft value noise in world space, sampled over the surface's own two directions
  *  (triplanar), at two scales; `k` the broad scale, `amp` its strength */
 export const smoothShade = (m: THREE.MeshLambertMaterial, k: number, amp: number, key: string, grain = 0) => {
@@ -77,6 +94,8 @@ const groundSheet = (x0: number, x1: number, z0: number, z1: number, nx: number,
     // mud and stones at the water's edge, then reeds and sedge in patches, the meadow and the woods coming down close
     t.lerp(sedge, sst(1.16, 1.02, q) * sst(0.9, 1.0, q) * (0.35 + 0.65 * sh)).lerp(mud, sst(1.06, 0.99, q) * sst(0.85, 0.99, q) * (0.45 + 0.55 * sh));
     // bare rock on the steep faces, high up, and on the cliff top round the face
+    // the surveyors' knob: a stony granite apron round its foot (contact review 4: bare dark meadow there was dead ground)
+    { const kd = Math.hypot(x - KNOB.x, z - KNOB.z); if (kd < KNOB.r1 + 8) t.lerp(graniteD.clone().lerp(granite, 0.35 + 0.5 * m2).lerp(lichen, 0.3 * sh), 0.8 * sst(KNOB.r1 + 8, KNOB.r1 + 1, kd)); }
     const top = sst(340, 360, y);
     t.lerp(graniteD.clone().lerp(granite, m2), Math.max(steep, top * 0.85 * sst(30, 12, x - FACE.x), sst(380, 520, y) * 0.5)); if (top > 0.5) t.lerp(lichen, 0.25 * m1);
     // rock relief (contact review 3: the cliff read as a smooth sheet): on bare rock, gullies and hollows darker, ribs and
@@ -85,6 +104,12 @@ const groundSheet = (x0: number, x1: number, z0: number, z1: number, nx: number,
       t.multiplyScalar(1 - rk * Math.max(-0.22, Math.min(0.3, lap * 0.55))); } }
     c.set([t.r, t.g, t.b], i * 3); }
   g.setAttribute("color", new THREE.BufferAttribute(c, 3)); return g; };
+
+/** the valley's fine ground sheet's own height at (x, z) (its 1.5 m cells, split as PlaneGeometry splits them): on the steep
+ *  sides of the surveyors' knob it runs above or below groundY, so stones and scrub there are set on it, not floating or buried */
+const sheetY = (x: number, z: number) => { const dx = 240 / 160, dz = 640 / 400, fx = (x + 150) / dx, fz = (z + 240) / dz, i = Math.floor(fx), j = Math.floor(fz), u = fx - i, v = fz - j;
+  const Y = (a: number, b: number) => groundY(-150 + a * dx, -240 + b * dz), ya = Y(i, j), yb = Y(i, j + 1), yc = Y(i + 1, j + 1), yd = Y(i + 1, j);
+  return u + v <= 1 ? ya + (yd - ya) * u + (yb - ya) * v : yc + (yb - yc) * (1 - u) + (yd - yc) * (1 - v); };
 
 /** the five ledges: each block the outline between two joints, run back into the cliff, given depth along z and roughened
  *  (hashed vertex jitter, smooth normals), each a slightly different shade and shifted a little, so they read as five
@@ -172,25 +197,67 @@ const turnbuckle = (len: number, m: THREE.Material) => { const g = new THREE.Gro
   for (const sx of [-1, 1]) g.add(new THREE.Mesh(new THREE.BoxGeometry(0.035, len * 0.7, 0.05).translate(sx * 0.07, 0, 0), m));
   for (const sy of [-1, 1]) g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, len * 0.16, 6).translate(0, sy * len * 0.42, 0), m));
   return g; };
-/** an anchor: a square steel plate bolted flat on the rock, an eye standing up from it that the rod is pinned to */
-const anchor = (G: THREE.Group, at: THREE.Vector3, m: THREE.Material) => { const g = new THREE.Group();
-  g.add(new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.05, 0.3).translate(0, 0.0, 0), m));
-  for (const [bx, bz] of [[-0.1, -0.1], [0.1, -0.1], [-0.1, 0.1], [0.1, 0.1]]) g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.04, 6).translate(bx, 0.04, bz), m));
-  g.add(new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.16, 0.1).translate(0, 0.1, 0), m)); g.position.copy(at); G.add(g); return g; };
+/** an anchor: a plain square steel plate bolted flat on the rock (four low hex bolt heads; contact review 4: round studs read as
+ *  Lego bricks), an upright with a round eye at `eye` (height above the plate) that the rod or cable is pinned to */
+const anchor = (G: THREE.Group, at: THREE.Vector3, m: THREE.Material, eye = 0.12) => { const g = new THREE.Group(), bm = M("omBoltHd", "#4a4540");
+  g.add(new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.03, 0.3).translate(0, 0.0, 0), m));
+  for (const [bx, bz] of [[-0.105, -0.105], [0.105, -0.105], [-0.105, 0.105], [0.105, 0.105]]) g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.026, 0.016, 6).translate(bx, 0.022, bz), bm));
+  g.add(new THREE.Mesh(new THREE.BoxGeometry(0.05, Math.max(0.03, eye - 0.03), 0.03).translate(0, (Math.max(0.03, eye - 0.03)) / 2 + 0.01, 0), m));
+  g.add(new THREE.Mesh(new THREE.TorusGeometry(0.035, 0.012, 6, 14).translate(0, eye, 0), m));
+  g.position.copy(at); G.add(g); return g; };
+
+/** the forehead's long crack cut into its top (contact review 4: a raised tube with a pale tube on it read as a snake or a hose):
+ *  flat strips lying on the rock (draped on its top by `topY`, drawn over it): a narrow, ragged dark groove, its deeper shaded
+ *  side darker still, and along its middle stretch a flush grey fill of epoxy with the groove's dark edges showing either side;
+ *  a few short hairline cracks off it, and pale and dark lichen blotches on the top round it (it read as flat sand) */
+const crackCut = (G: THREE.Group, topY: (x: number, z: number) => number) => {
+  const mat = (key: string, col: string, k: number) => lam(key, () => ({ color: col, polygonOffset: true, polygonOffsetFactor: -2 - k, polygonOffsetUnits: -4 - 2 * k }));
+  const dark = mat("omCrkDark", "#4a423c", 0), deep = mat("omCrkDeep", "#221d1a", 1), fillM = mat("omCrkFill", "#8c8984", 2), hair = mat("omCrkHair", "#3a342f", 0);
+  const lichP = mat("omLichP", "#6f685c", 0), lichD = mat("omLichD", "#625a50", 0), lichG = mat("omLichG", "#646a4e", 0);
+  /** a strip along a line of (x, z) points, half-width w(k) on each side (left, right), draped 4 mm over the rock */
+  const strip = (pts: [number, number][], wl: (k: number) => number, wr: (k: number) => number, m: THREE.Material, lift = 0.004) => {
+    const pos: number[] = [], idx: number[] = [];
+    pts.forEach(([x, z], k) => { const [xa, za] = pts[Math.max(0, k - 1)], [xb, zb] = pts[Math.min(pts.length - 1, k + 1)], tx = xb - xa, tz = zb - za, l = Math.hypot(tx, tz) || 1, nx = -tz / l, nz = tx / l;
+      const L = [x + nx * wl(k), z + nz * wl(k)], R = [x - nx * wr(k), z - nz * wr(k)];
+      pos.push(L[0], topY(L[0], L[1]) + lift, L[1], R[0], topY(R[0], R[1]) + lift, R[1]);
+      if (k) { const a = 2 * (k - 1); idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); } });
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+    const mm = new THREE.Mesh(g, m); mm.name = "crack"; mm.receiveShadow = true; G.add(mm); return mm; };
+  const n = 90, line: [number, number][] = Array.from({ length: n + 1 }, (_, k) => { const z = -3.6 + (7.0 * k) / n;
+    return [-0.95 + 0.07 * Math.sin(k * 0.41) + 0.035 * Math.sin(k * 0.93 + 1) + 0.012 * Math.sin(k * 2.7), z]; });
+  const jag = (k: number, s: number) => 0.55 + 0.45 * rr(k * 3.1 + s) + 0.25 * Math.sin(k * 0.37 + s);
+  const W = (k: number) => 0.03 * (0.7 + 0.5 * Math.sin(k * 0.13 + 0.4) ** 2) * Math.min(1, k / 6, (n - k) / 6 + 0.15);
+  strip(line, (k) => W(k) * jag(k, 1), (k) => W(k) * jag(k, 7), dark);
+  strip(line, (k) => W(k) * 0.45 * jag(k, 3), (k) => W(k) * 0.15, deep, 0.005);
+  // the epoxy: flush grey fill along the middle stretch (z -2.6 to 2.2), a little narrower than the groove
+  const k0 = line.findIndex(([, z]) => z > -2.6), fz = line.filter(([, z]) => z > -2.6 && z < 2.2);
+  strip(fz, (k) => W(k + k0) * jag(k + k0, 1) * 0.55, (k) => W(k + k0) * jag(k + k0, 7) * 0.5, fillM, 0.006).name = "fill";
+  // short hairline cracks branching off it
+  [[12, 1, 0.5], [34, -1, 0.65], [58, 1, 0.45], [76, -1, 0.55], [47, 1, 0.35], [5, -1, 0.9], [21, -1, 0.7], [27, 1, 0.6]].forEach(([k0, sd, len], j) => { const [x0, z0] = line[k0], pts: [number, number][] = [];
+    for (let q = 0; q <= 10; q++) { const t = q / 10; pts.push([x0 + sd * len * t * 0.9 + 0.03 * Math.sin(q * 1.7 + j), z0 + len * t * 0.45 * (j % 2 ? 1 : -1) + 0.02 * Math.sin(q * 2.3 + j)]); }
+    strip(pts, (q) => 0.007 * (1 - q / 12), (q) => 0.005 * (1 - q / 12), hair); });
+  // lichen blotches on the top (not on the crack itself)
+  for (let i = 0; i < 90; i++) { const cx = -2.9 + rr(i * 4.3 + 1) * 5.8, cz = -3.4 + rr(i * 7.7 + 2) * 6.8; if (Math.abs(cx + 0.95) < 0.18) continue;
+    const r = 0.04 + 0.14 * rr(i * 2.9 + 3) ** 2, m = i % 3 === 0 ? lichD : i % 3 === 1 ? lichP : lichG, seg = 14, pos: number[] = [cx, topY(cx, cz) + 0.003, cz], idx: number[] = [];
+    for (let q = 0; q <= seg; q++) { const a = (q / seg) * Math.PI * 2, rq = r * (0.65 + 0.45 * rr(i * 11 + (q % seg) * 1.3)), x = cx + Math.cos(a) * rq, z = cz + Math.sin(a) * rq * 0.8; pos.push(x, topY(x, z) + 0.003, z); if (q) idx.push(0, q + 1, q); }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); const mm = new THREE.Mesh(g, m); mm.name = "crack"; mm.receiveShadow = true; G.add(mm); }
+};
 
 /** the 1916 tie rods (and later the cables) from the forehead's top back to anchors in the cliff, each with a turnbuckle in
  *  its middle; face-local like the ledges. `gone`: the forehead has fallen and the rods hang over the edge from their anchors.
  *  Nothing here casts a shadow (contact review 1: the rods' shadows ran across the rock as ruled black strokes). */
-export const buildRods = (gone: boolean): THREE.Group => {
+export const buildRods = (gone: boolean, surf?: (x: number, z: number) => number | null): THREE.Group => {
   const G = new THREE.Group(), iron = M("omIron2", "#6a625a"), rust = M("omRust2", "#8a5232");
+  /** the rock's top under (x, z), face-local: the forehead block (raycast, given by buildNotch) or the cliff top's ground */
+  const topY = (x: number, z: number) => { const h = surf?.(x, z); return h ?? groundY(FACE.x + x, FACE.z + z) - FACE.y; };
   const rod = (a: THREE.Vector3, b: THREE.Vector3, r: number, m: THREE.Material) => { const d = b.clone().sub(a), g = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d.length(), 8), m); g.position.copy(a).addScaledVector(d, 0.5); g.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); G.add(g); return g; };
   RODS.fz.forEach((z, i) => {
     const bolt = V(RODS.bx + 0.3 * i, 0.15, z);
-    anchor(G, V(bolt.x, 0.04, z), iron);
+    { const y0 = surf ? topY(bolt.x, z) + 0.015 : 0.04; anchor(G, V(bolt.x, y0, z), iron, Math.max(0.05, 0.15 - y0)); }
     if (!gone) { const a = V(RODS.fx[i], 0.33, z), mid = V(RODS.tx, 0.24, z);
       rod(a, bolt, 0.04, rust);
       const tb = turnbuckle(0.6, iron); tb.position.copy(mid); tb.quaternion.setFromUnitVectors(V(0, 1, 0), bolt.clone().sub(a).normalize()); G.add(tb);
-      anchor(G, V(a.x, 0.2, z), iron); }
+      { const y0 = surf ? topY(a.x, z) + 0.015 : 0.2; anchor(G, V(a.x, y0, z), iron, Math.max(0.05, 0.33 - y0)); } }
     else { // bent over the edge: from the anchor back to the edge, then hanging down the bare scar, close over the broken rock
       // (contact review 3: rods standing out over a stump read as skewers)
       const zz = z + 0.15 * i, e = V(0.3, 0.06, zz), y1 = -1.3, y2 = -3.0 - 0.9 * i, d1 = V(scarX(y1, zz) - 0.22, y1, zz + 0.1), d2 = V(scarX(y2, zz + 0.25) - 0.3, y2, zz + 0.25);
@@ -198,17 +265,25 @@ export const buildRods = (gone: boolean): THREE.Group => {
       const tb = turnbuckle(0.6, iron); tb.position.copy(d1.clone().lerp(d2, 0.45)); tb.quaternion.setFromUnitVectors(V(0, 1, 0), d2.clone().sub(d1).normalize()); G.add(tb); }
   });
   // the steel cables of later years: two lines from anchors further back, over the brow (or hanging when gone)
-  [[-0.9, 5.4], [1.0, 5.6]].forEach(([z, bx], i) => { const b = V(bx, 0.16, z), m = M("omCable", "#7a7c80");
-    const u = anchor(G, V(bx, 0.04, z), iron); u.name = "later";
-    if (!gone) { rod(b, V(3.7, 0.3, z), 0.025, m).name = "later"; rod(V(3.7, 0.3, z), V(-1.2, 0.32, z), 0.025, m).name = "later"; rod(V(-1.2, 0.32, z), V(-3.0 - 0.3 * i, -0.45, z + 0.1), 0.025, m).name = "later"; }
+  // (contact review 4: three straight pieces bent at sharp kinks in mid-air): one smooth cable lying on the rock, taut over its
+  // hollows (the highest rock within 0.35 m either side carries it), easing over the brow's edge and down to where it ends
+  [[-0.9, 5.4], [1.0, 5.6]].forEach(([z, bx], i) => { const m = M("omCable", "#7a7c80"), y0 = surf ? topY(bx, z) + 0.015 : 0.04, b = V(bx, surf ? y0 + 0.1 : 0.16, z);
+    const u = anchor(G, V(bx, y0, z), iron, b.y - y0); u.name = "later";
+    if (!gone && surf) { const pts: THREE.Vector3[] = [b], xs: number[] = []; for (let x = bx - 0.3; x > -1.6; x -= 0.15) xs.push(x);
+      const ys = xs.map((x) => { let y = -9; for (let q = -0.35; q <= 0.351; q += 0.07) y = Math.max(y, topY(x + q, z)); return y + 0.03; });
+      xs.forEach((x, k) => { let a = 0, c = 0; for (let q = -3; q <= 3; q++) { const y = k + q < 0 ? b.y : ys[Math.min(ys.length - 1, k + q)]; a += y; c++; } pts.push(V(x, Math.max(a / c, topY(x, z) + 0.028), z)); });
+      pts.push(V(-2.35 - 0.15 * i, 0.05, z + 0.05), V(-3.0 - 0.3 * i, -0.45, z + 0.1));
+      const t = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, "centripetal"), 120, 0.025, 8, false), m); t.name = "later"; G.add(t); }
+    else if (!gone) { rod(b, V(3.7, 0.3, z), 0.025, m).name = "later"; rod(V(3.7, 0.3, z), V(-1.2, 0.32, z), 0.025, m).name = "later"; rod(V(-1.2, 0.32, z), V(-3.0 - 0.3 * i, -0.45, z + 0.1), 0.025, m).name = "later"; }
     else { const ya = -0.9, yb = -5.6 - 1.6 * i, a1 = V(scarX(ya, z + 0.1) - 0.2, ya, z + 0.1), a2 = V(scarX(yb, z + 0.3) - 0.28, yb, z + 0.3); rod(b, V(0.3, 0.06, z), 0.025, m); rod(V(0.3, 0.06, z), a1, 0.035, m); rod(a1, a2, 0.035, m); } });
   // the epoxy: grey seams the caretakers pressed into the cracks: the long crack across the forehead's top (a dark crack, its
   // filled middle stretch grey), and the joints between the ledges on the near (-z) side
   const ep = M("omEpoxy2", "#9a968e"), crackM = M("omCrack", "#3a3430");
   if (!gone) {
     const zig = (z0: number, z1: number, n: number, x: number, y: number) => Array.from({ length: n + 1 }, (_, k) => V(x + 0.07 * Math.sin(k * 2.3) + 0.035 * Math.sin(k * 5.1), y, z0 + ((z1 - z0) * k) / n));
+    if (surf) crackCut(G, topY); else {
     const cr = seam(zig(-3.6, 3.4, 16, -0.95, 0.135), 0.045, crackM); cr.name = "crack"; G.add(cr);
-    const fill = seam(zig(-2.6, 2.2, 11, -0.95, 0.16), 0.03, M("omEpoxyF", "#8e8a82")); fill.name = "fill"; G.add(fill);
+    const fill = seam(zig(-2.6, 2.2, 11, -0.95, 0.16), 0.03, M("omEpoxyF", "#8e8a82")); fill.name = "fill"; G.add(fill); }
     LEDGE_Y.slice(1, 5).forEach((y, j) => { const zf = Math.max(LEDGE_FRONT(j), LEDGE_FRONT(j + 1)) - 0.12, x0 = -3.4, x1 = 1.4;
       const pts = Array.from({ length: 9 }, (_, k) => V(x0 + ((x1 - x0) * k) / 8, y + 0.07 * Math.sin(k * 1.9 + j), zf + 0.05 * Math.sin(k * 2.7)));
       const m = seam(pts, 0.05, ep); m.name = "epoxy"; G.add(m); }); }
@@ -381,7 +456,12 @@ export function buildNotch(): NotchSet {
   const lake = lakeMat(); { const w = new THREE.Mesh(new THREE.PlaneGeometry(LAKE.rx * 3.2, LAKE.rz * 2.9).rotateX(-Math.PI / 2), lake.mat); w.position.set(ox + LAKE.x, 0, LAKE.z); w.receiveShadow = false; G.add(w); }
   // ---- the face, its rods, the scar ----
   const face = new THREE.Group(); face.position.set(ox + FACE.x, FACE.y, FACE.z); G.add(face);
-  const ledges = buildLedges(), rodsOn = buildRods(false), rodsGone = buildRods(true), scar = buildScar(); face.add(ledges, rodsOn, rodsGone, scar);
+  const ledges = buildLedges();
+  // the forehead's top, face-local, found by a ray straight down onto its block (the crack, its anchors and the cables lie on it)
+  // (a two-sided stand-in of its geometry: the block's own faces are wound so a ray from above meets their back)
+  const surf = (() => { const rc = new THREE.Raycaster(), L0 = new THREE.Mesh((ledges.children[0] as THREE.Mesh).geometry, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })), dn = new THREE.Vector3(0, -1, 0), o = new THREE.Vector3();
+    return (x: number, z: number) => { o.set(x, 3, z); rc.set(o, dn); const h = rc.intersectObject(L0, false)[0]; return h && h.point.y > -1.2 ? h.point.y : null; }; })();
+  const rodsOn = buildRods(false, surf), rodsGone = buildRods(true), scar = buildScar(); face.add(ledges, rodsOn, rodsGone, scar);
   // ---- pines: on the valley floor round the lake (not in it, not on the road or the plaza, not where the cameras work) and
   // up the mountain's lower slopes; a band along the cliff's foot ----
   { const fol: Fol = [], bark: Fol = [];
@@ -411,24 +491,39 @@ export function buildNotch(): NotchSet {
       fol.push({ g: f, m: M4(ox + x, y - 0.4, z, rr(i * 1.3) * 6), tint: 0.7 + 0.3 * rr(i * 5.5) }); bark.push({ g: t, m: M4(ox + x, y - 0.4, z, rr(i * 1.3) * 6) }); n++; }
     G.add(new THREE.Mesh(mergeFacets(fol), lam("omPine", () => ({ color: "#3a5a3c", vertexColors: true, flatShading: true }))), new THREE.Mesh(mergeFacets(bark), lam("omBark", () => ({ color: "#4a3c30", vertexColors: true, flatShading: true })))); }
   // ---- the surveyors' knob: granite blocks lying on the apron round its foot ----
-  { const l: Fol = [], e = 1.0;
+  { const l: Fol = [], scrub: Fol = [], e = 1.0;
     for (let i = 0, n = 0; i < 4000 && n < 70; i++) { const a = rr(i * 3.7 + 11) * 6.283, d = 7 + rr(i * 5.3 + 2) * 14, x = KNOB.x + Math.cos(a) * d, z = KNOB.z + Math.sin(a) * d, y = groundY(x, z);
       const gx = (groundY(x + e, z) - groundY(x - e, z)) / (2 * e), gz = (groundY(x, z + e) - groundY(x, z - e)) / (2 * e), sl = Math.hypot(gx, gz); if (y > 3.0 + KNOB.h * 0.35 || sl > 1.6) continue; // on its apron only (none stuck on the steep rock)
-      const nl = Math.hypot(gx, 1, gz), r = 0.35 + 1.1 * rr(i * 2.9) * rr(i * 1.1 + 5), k = 0.35 * r;
-      l.push({ g: rockGeo(r, i + 1400, 1, 0.75), m: new THREE.Matrix4().compose(V(ox + x + (gx / nl) * k, y - k / nl, z + (gz / nl) * k), new THREE.Quaternion().setFromEuler(new THREE.Euler(0.4 * rr(i), rr(i * 1.7) * 6.28, 0.4 * rr(i * 2.1))), V(1, 1, 1)), tint: 0.85 + 0.25 * rr(i * 4.3) }); n++; }
+      const nl = Math.hypot(gx, 1, gz), r = 0.3 + 0.8 * rr(i * 2.9) * rr(i * 1.1 + 5), k = 0.3 * r;
+      l.push({ g: roundRock(r, i + 1400, 0.62), m: new THREE.Matrix4().compose(V(ox + x + (gx / nl) * k, y - k / nl, z + (gz / nl) * k), new THREE.Quaternion().setFromEuler(new THREE.Euler(0.4 * rr(i), rr(i * 1.7) * 6.28, 0.4 * rr(i * 2.1))), V(1, 1, 1)), tint: 0.85 + 0.25 * rr(i * 4.3) }); n++; }
     // the lip on the side facing the cliff's viewers' camera (south, -z): a rubble of granite blocks set into the top of its
     // steep face, below the surveyors' feet (on the long lens this strip fills the bottom of the frame: bare it read as dead
     // ground)
     { const ax = Math.atan2(FACE.x - KNOB.x, FACE.z - KNOB.z) + Math.PI;
-      for (let i = 0; i < 90; i++) { const a = ax + (rr(i * 6.1 + 3) - 0.5) * 1.3, dir = [Math.sin(a), Math.cos(a)];
+      for (let i = 0; i < 260; i++) { const a = ax + (rr(i * 6.1 + 3) - 0.5) * 1.3, dir = [Math.sin(a), Math.cos(a)];
         let k = 0; while (k < 20 && groundY(KNOB.x + dir[0] * k, KNOB.z + dir[1] * k) - groundY(KNOB.x + dir[0] * (k + 0.5), KNOB.z + dir[1] * (k + 0.5)) < 0.25) k += 0.25;
-        const d = k + 0.5 + rr(i * 2.7) * 3.2, x = KNOB.x + dir[0] * d, z = KNOB.z + dir[1] * d, y = groundY(x, z), r = 0.45 + 0.7 * rr(i * 4.4 + 1);
-        l.push({ g: rockGeo(r, i + 1700, 1, 0.8), m: new THREE.Matrix4().compose(V(ox + x - dir[0] * 0.3 * r, y - 0.35 * r, z - dir[1] * 0.3 * r), new THREE.Quaternion().setFromEuler(new THREE.Euler(0.3 * rr(i * 3.1), rr(i * 1.9) * 6.28, 0.3 * rr(i * 2.3))), V(1, 1, 1)), tint: 0.8 + 0.3 * rr(i * 5.1) }); } }
-    const m = new THREE.Mesh(mergeFacets(l), smoothShade(lam("omKnobRk", () => ({ color: "#8e8c88", vertexColors: true })), 0.9, 0.1, "omKnobRkSm")); m.castShadow = true; m.receiveShadow = true; G.add(m); }
+        // (contact review 4: big flat-faceted blocks here read as crumpled paper and dwarfed the men: small rounded stones now,
+        // with scrub between them, below)
+        const d = k + 0.3 + rr(i * 2.7) * 3.6, x = KNOB.x + dir[0] * d, z = KNOB.z + dir[1] * d, y = sheetY(x, z), r = 0.09 + 0.2 * rr(i * 4.4 + 1);
+        if (i % 3 === 0 && d > k + 1.6) { const [f2] = pineGeo(0.4 + 0.45 * rr(i * 3.3), 0.24 + 0.16 * rr(i * 1.9), (i % 19) + 7); scrub.push({ g: f2, m: M4(ox + x, y - 0.1, z, rr(i) * 6), tint: 0.85 + 0.25 * rr(i * 2.2) }); continue; }
+        l.push({ g: roundRock(r, i + 1700, 0.66), m: new THREE.Matrix4().compose(V(ox + x, y - 0.3 * r, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0.3 * rr(i * 3.1), rr(i * 1.9) * 6.28, 0.3 * rr(i * 2.3))), V(1, 1, 1)), tint: 0.8 + 0.3 * rr(i * 5.1) }); } }
+    // and a close cluster of small stones and low spruce scrub on the steep top of the slope right under the surveyors, where
+    // the camera at the knob's foot sees it (contact review 4: there it was bare dark ground once the big blocks went); none
+    // nearer the brink than 0.9 m, so nothing rises in front of their feet
+    { const ax = Math.atan2(FACE.x - KNOB.x, FACE.z - KNOB.z) + Math.PI;
+      for (let i = 0; i < 320; i++) { const a = ax + (rr(i * 3.9 + 41) - 0.5) * 0.34, dir = [Math.sin(a), Math.cos(a)];
+        let k = 0; while (k < 20 && groundY(KNOB.x + dir[0] * k, KNOB.z + dir[1] * k) - groundY(KNOB.x + dir[0] * (k + 0.5), KNOB.z + dir[1] * (k + 0.5)) < 0.25) k += 0.25;
+        const d = k + 0.9 + Math.pow(rr(i * 5.7 + 2), 1.4) * 3.4, x = KNOB.x + dir[0] * d, z = KNOB.z + dir[1] * d, y = sheetY(x, z);
+        if (i % 3 === 0) { const [f2] = pineGeo(0.32 + 0.3 * rr(i * 2.3), 0.2 + 0.12 * rr(i * 4.9), (i % 17) + 9); scrub.push({ g: f2, m: M4(ox + x, y - 0.05, z, rr(i * 1.7) * 6), tint: 0.8 + 0.3 * rr(i * 3.1) }); continue; }
+        const r = 0.08 + 0.17 * rr(i * 6.6 + 4);
+        l.push({ g: roundRock(r, i + 2300, 0.66), m: new THREE.Matrix4().compose(V(ox + x, y - 0.3 * r, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0.3 * rr(i * 2.1), rr(i * 1.3) * 6.28, 0.3 * rr(i * 3.7))), V(1, 1, 1)), tint: 0.85 + 0.3 * rr(i * 7.1) }); } }
+    const m = new THREE.Mesh(mergeSmooth(l), smoothShade(lam("omKnobRk2", () => ({ color: "#94918b", vertexColors: true })), 2.2, 0.13, "omKnobRkSm2", 1)); m.castShadow = false; m.receiveShadow = true; G.add(m);
+    if (scrub.length) { const sc = new THREE.Mesh(mergeFacets(scrub), lam("omShrub", () => ({ color: "#3e5a34", vertexColors: true }))); sc.castShadow = false; G.add(sc); } }
   // ---- boulders along the shore and the talus at the cliff's foot ----
   { const l: Fol = []; for (let i = 0; i < 260; i++) { const a = rr(i * 4.1) * 6.283, k = 1.05 + 0.25 * rr(i * 2.9), x0 = LAKE.x + Math.cos(a) * LAKE.rx * k, z0 = LAKE.z + Math.sin(a) * LAKE.rz * k, wb = lakeWob(x0, z0), x = LAKE.x + (x0 - LAKE.x) * wb, z = LAKE.z + (z0 - LAKE.z) * wb;
-      if (Math.abs(x - PLAZA.x) < PLAZA.hx + 2 && Math.abs(z - PLAZA.z) < PLAZA.hz + 14) continue; if (Math.abs(x - BRIDGE.x) < BRIDGE.L / 2 + 4 && Math.abs(z - BRIDGE.z) < 6) continue; const s = 0.4 + 1.2 * rr(i * 1.7); l.push({ g: rockGeo(s, i + 200, 1, 0.6), m: M4(ox + x, groundY(x, z) - s * 0.3, z, rr(i) * 6), tint: 0.9 + 0.2 * rr(i * 3) }); }
-    G.add(new THREE.Mesh(mergeFacets(l), smoothShade(lam("omBoulder", () => ({ color: "#9a9088", vertexColors: true })), 0.6, 0.08, "omBoulderSm"))); }
+      if (Math.abs(x - PLAZA.x) < PLAZA.hx + 2 && Math.abs(z - PLAZA.z) < PLAZA.hz + 14) continue; if (Math.abs(x - BRIDGE.x) < BRIDGE.L / 2 + 4 && Math.abs(z - BRIDGE.z) < 6) continue; const s = 0.4 + 1.2 * rr(i * 1.7); l.push({ g: roundRock(s, i + 200, 0.6), m: M4(ox + x, groundY(x, z) - s * 0.25, z, rr(i) * 6), tint: 0.9 + 0.2 * rr(i * 3) }); }
+    // (contact review 4: flat-faceted rocks read as crumpled paper: rounded, weathered boulders)
+    G.add(new THREE.Mesh(mergeSmooth(l), smoothShade(lam("omBoulder2", () => ({ color: "#9a9088", vertexColors: true })), 1.6, 0.1, "omBoulderSm2", 1))); }
   const markers: THREE.Mesh[] = [];
   // ---- the plaza: granite pavers, a low stone wall on the lake side, the markers, the seven profilers ----
   const plaza = new THREE.Group(); G.add(plaza);
