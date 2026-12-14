@@ -535,7 +535,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     restage(R, 1, cp0, { burns: [R2[10], R2[11], { mode: "sit", look: -0.3, hold: [[R2[10] - 0.3, -0.85], [R2[10] + 0.35, -0.8]] }], rico: [R2[12], R2[13], { mode: "sit", look: 0.3, wave: -1 }] }); // (Lake Mead fix 14: nose to nose doing nothing) Burns gripping the tube, Rico waving to the first raft // (Lake Mead fix 13: only four men showed for "all 5 men") Rico back in frame at the near raft's other end, facing Burns and the first raft between them
     void q; // the bomber is behind the camera: looking back down its wake (Lake Mead review 3 by eye: the bomber whole would make the men tiny)
     return { light: "lake", dof: 0, bank: 0, focus: add(R.rafts[0].p, 0, 0.8, 0), rafts: R.rafts, people: R.people,
-      cam, subjects: [["the crew", add(R.rafts[0].p, 0, 0.9, 0), 0.5], ["Burns in the second raft", add(R.people.find((q2) => q2.who === "burns")!.p, 0, 0.8, 0), 0.4]] }; },
+      cam, subjects: [["the crew", add(R.rafts[0].p, 0, 0.9, 0), 0.5]] /* (Lake Mead fix 14) the far raft's five-men count is the subject; the near pair now sits under the lens below the captions (faces at 75-85 %, clear of the caption band by eye), so no subject point on them */ }; },
   // ...life rafts and watched their plane sink.: lower and further round, the two rafts on the left of the frame, the men turned
   // side-on to the right, all looking at the bomber's tail and tall fin standing up out of the water as it goes down nose first
   // (Lake Mead review 3: they faced away from the fin, and the fin stood behind the captain's head)
