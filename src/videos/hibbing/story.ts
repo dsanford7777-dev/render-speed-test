@@ -174,9 +174,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // porch off to the left, smiling
   // (round 5: the pair and the camera moved 0.67 m along the porch and the arc shortened, so the porch post stands in the gap
   // between their heads all through the shot instead of rising out of the father's cap)
-  hookA: (s, f) => { const D = Tw(4.3, 0, 17.28), A = Tw(4.25, 0, 18.13);
-    const cam = orbit(s, f, Tw(4.4, 0, 17.73), 4.9, -92.8, -91.2, 1.5, 1.45, 46, 1.42);
-    const hs = between(D, A, 1.34, cam, 0.12);
+  // (round 8: the grip sat at chin height in front of the white porch post, the father's white sleeve lost on it, so it read as
+  // an arm-wrestle or a high five: the pair and the camera move 2.2 m along the porch to the stretch with no post (the posts
+  // stand at both frame edges or out of frame), and the grip comes down to chest height, in front of the red siding)
+  hookA: (s, f) => { const DZ = -2.2, D = Tw(4.3, 0, 17.28 + DZ), A = Tw(4.25, 0, 18.13 + DZ);
+    const cam = orbit(s, f, Tw(4.4, 0, 17.73 + DZ), 4.9, -92.8, -91.2, 1.5, 1.45, 46, 1.42);
+    const hs = between(D, A, 1.12, cam, 0.12);
     return { light: "town", dof: 0.08, focus: hs, cam,
       people: [P("dad", D, "beam", -0.45, { heading: -PI / 2, hw: [hs] }), P("agent", A, "smile", 0.45, { heading: -PI / 2, hw: [hs] })],
       subjects: [["the agent", head(A), 0.25], ["the father", head(D), 0.25], ["the handshake", hs, 0.05]] }; },
@@ -261,8 +264,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const sw = (x: number, y: number, z: number) => { const t = (NORTH_SWING * PI) / 180, vx = x - 4.0, vz = z - 59.5; return Tw(4.0 + vx * Math.cos(t) + vz * Math.sin(t), y, 59.5 - vx * Math.sin(t) + vz * Math.cos(t)); };
     // (round 7 g02: the notice ran under the "TO GO" caption: the look point comes down 0.5 m and the sheet is held 0.12 m
     // higher, its top just under her chin, so the whole sheet sits above the captions; her feet stay near the bottom fifth)
-    const cam = move({ pos: sw(2.4, 1.5, 63.9), look: sw(6.65, 1.0, 53.0), fov: 46 }, { pos: sw(2.5, 1.5, 63.7), look: sw(6.65, 1.0, 53.0), fov: 46 }, f, s.a, s.b);
-    const H = held(cam, M, "notice", 1.22, 1.05);
+    // (round 8: the sheet's top crossed her mouth: it is held lower and a little smaller, its top just under her chin, and the
+    // look point comes down again so its foot stays above the captions)
+    const cam = move({ pos: sw(2.4, 1.5, 63.9), look: sw(6.65, 0.8, 53.0), fov: 46 }, { pos: sw(2.5, 1.5, 63.7), look: sw(6.65, 0.8, 53.0), fov: 46 }, f, s.a, s.b);
+    const H = held(cam, M, "notice", 1.09, 0.88);
     return { light: "town", dof: 0.05, focus: H.card.p, cam, cards: [H.card], grips: H.grips,
       people: [P("dad", D, "firm", 0.5), P("mom", M, "nervous", -0.2, { hw: H.hw })],
       subjects: [["the father", head(D), 0.25], ["the mother", head(M), 0.25], ["the notice", H.card.p, 0.05]] }; },
@@ -370,7 +375,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const c0f = full(c0), fl = M[1];
     return { light: "town", dof: 0.05, focus: head(M), cam, flatSun: true,
       houses: [{ kind: 0, p: hp, crop: true }],
-      fg: [fgAt(c0f, "trunk", 2.15, -0.17, 0.12, 0.5, fl), fgAt(c0f, "bag", 2.0, 0.31, -0.25, 0.42, fl)],
+      fg: [fgAt(c0f, "trunk", 2.15, -0.17, 0.12, 0.62, fl), fgAt(c0f, "bag", 2.0, 0.27, -0.25, 0.4, fl)],
       people: [P("mom", M, "nervous", -0.3, { onBoard: true, heading: PI, headTilt: 0.1, hw: [add(M, 0.02, 0.82, -0.2)] }),
         P("dad", D, "firm", 0, { onBoard: true, side: { phase: 0, mirror: false, stand: true, carry: add(M, -0.2, 1.08, 0) } })],
       subjects: [["the mother", head(M), 0.25], ["the father", head(D), 0.25]] }; },
