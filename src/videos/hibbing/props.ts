@@ -71,7 +71,10 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     const log = lam("hbLog", () => ({ color: "#8a6a48" })), end = M("hbLogEnd", "#c8a878");
     const lay = [[-0.36, 0.17], [0, 0.17], [0.36, 0.17], [-0.18, 0.47], [0.18, 0.47]];
     for (const [z, y] of lay) { b.add(cyl(0.17, 0.17, w, 0, 0, 0, 12).rotateZ(Math.PI / 2).translate(0, y, z), log);
-      for (const sx of [-1, 1]) b.add(new THREE.CircleGeometry(0.163, 12).rotateY(sx * Math.PI / 2).translate(sx * (w / 2 + 0.002), y, z), end); } }
+      for (const sx of [-1, 1]) { b.add(new THREE.CircleGeometry(0.163, 16).rotateY(sx * Math.PI / 2).translate(sx * (w / 2 + 0.002), y, z), end);
+        // a dark bark rim and two growth rings, so each end reads as a sawn log
+        b.add(new THREE.RingGeometry(0.143, 0.172, 16).rotateY(sx * Math.PI / 2).translate(sx * (w / 2 + 0.006), y, z), M("hbLogBark", "#4a3424"));
+        for (const k of [0.09, 0.04]) b.add(new THREE.RingGeometry(k, k + 0.012, 16).rotateY(sx * Math.PI / 2).translate(sx * (w / 2 + 0.006), y, z), M("hbLogRing", "#8a6844")); } } }
   if (kind === "viewer") { // a coin-operated viewer at a lookout: a green pedestal on a round foot, a head with two big lenses
     // toward the view (+z) and a hood over the eyepieces on the back
     const grn = M("fdPrViewG", "#2e5a44"), dk = M("fdPrViewD", "#1e2a26"), gl = M("fdPrViewL", "#9ab8c8");

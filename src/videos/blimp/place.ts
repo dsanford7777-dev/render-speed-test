@@ -63,6 +63,8 @@ export const ROOM = { w: 6.4, d: 5.2, h: 3.0 };
 export const HALL = { w: 40, d: 50, h: 14 };
 /** the control car on its stand in the hall (its floor's middle) */
 export const CAR_MU: V3 = [0, 0.5, 0];
+/** how far the museum car stands up off its plinth on its two cradles, so its boat-shaped belly shows (Contact review 3, round 4) */
+export const MU_LIFT = 0.35;
 
 export const SUN_DAY: V3 = [0.5, 0.7, 0.45];
 

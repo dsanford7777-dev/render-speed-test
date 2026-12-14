@@ -3,7 +3,7 @@
 // place.ts. The two officers are shown only alive, at their work, early on; their loss is told by the empty car, the open
 // door and the empty sea (no fall is shown, nothing playful over it; the end card has its own living picture on the beach).
 import { Expr } from "../bridge/toon";
-import { V3, FPS, Co, Is, St, Rm, Mu, SET, BlimpPose, bw, envMid, coastY, islandY, streetY, ENV_X, ENV_Y, ENV_L, CAR_L, CAR_W, DOOR_X0, DOOR_X1, MAST, MAST_H, ISLAND_Y, SLICK, BEACH, ROOM, SetKey } from "./place";
+import { V3, FPS, Co, Is, St, Rm, Mu, SET, BlimpPose, bw, envMid, coastY, islandY, streetY, ENV_X, ENV_Y, ENV_L, CAR_L, CAR_W, DOOR_X0, DOOR_X1, MAST, MAST_H, ISLAND_Y, SLICK, BEACH, ROOM, MU_LIFT, SetKey } from "./place";
 import { SEG_TIMES, TOTAL, VOICE_END, wordAt, words } from "./timeline";
 import { SHAKE, kickWave } from "../shared/shake";
 export type { V3 };
@@ -152,16 +152,20 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: mv(s, f, c0, push(c0, 0.1)), subjects: [["the empty seat", carIn(q, 2.0, 0.8, -0.1), 0.2]] }; },
   // That morning in August 1942...: Treasure Island at dawn, the whole blimp at its mast from off its nose quarter, a sailor of
   // the ground crew in his whites in the near ground turned to it, another by the car
-  mast: (s, f) => { const q = MOORED(), m = envMid(q), H = TU("MA", [75, -7.4, 58, 10, -5.5, 0, 46, 6.5, -0.45]);
+  mast: (s, f) => { const q = MOORED(), m = envMid(q), H = TU("MA", [75, -6.9, 58, 10, -9.5, 0, 46, 7.5, -0.85, 5.6, 0.5, 6.0, -1.15]);
     const cp = add(m, H[0], H[1], H[2]), lk = add(m, H[3], H[4], H[5]), w1 = fgPt(cp, lk, H[7], H[8], gI, SET.island[0]), c1 = carIn(q, 0, 0, 0), w2 = gI(c1[0] - SET.island[0] + 0.6, c1[2] + 2.4);
     return { light: "dawn", set: "island", dof: 0, focus: m, shadowR: 90, blimp: q, glare: 0.6,
       people: [P("crew1", w1, "smile", 0, { side: { phase: 0, mirror: false, stand: true } }), P("crew2", w2, "smile", 0, { extra: true, side: { phase: 0, mirror: false, stand: true, carry: carIn(q, 0.8, 0.95, CAR_W / 2 + 0.05) } })],
       cam: mv(s, f, { pos: cp, look: lk, fov: H[6] }, { pos: L3(cp, lk, 0.015), look: add(lk, 0, 0.3, 0), fov: H[6] }),
+      // (Contact review 3: the envelope and the car sat on his head) the lens a little higher and the sailor further left, so
+      // his head sits below the far car and clear of it; dry grass near the lens fills the bottom fifth
+      fore: [{ k: "grass", p: fgPt(cp, lk, H[9], H[10], gI, SET.island[0]), s: 1.0 }, { k: "grass", p: fgPt(cp, lk, H[11], H[12], gI, SET.island[0]), s: 0.9 }],
       subjects: [["the blimp", flank(q, 1), 3], ["the sailor", head(w1, 1.45), 0.25]] }; },
   // ...the L-8 had lifted off from Treasure Island: free of the mast, rising over the field, the props turning; the two ground
   // crew in their whites close in the near ground watching it go, one waving
-  liftoff: (s, f) => { const u = u01(s, f), q0 = MOORED(), q = { ...q0, p: add(q0.p, 4 * u, 4 + 22 * smooth(u), 0), pitch: 0.06, prop: 1 }, m0 = envMid(q0);
-    const H = TU("LO", [50, -7.6, 100, 8, -1.5, 0, 44, 5.0, -0.6, 5.8, 0.75, 3]), cp = add(m0, H[0], H[1], H[2]), lk0 = add(m0, H[3], H[4], H[5]);
+  // (Contact review 3: the far mast's red top sat on the right sailor's head) he stands left of the mast, between it and the car
+  liftoff: (s, f) => { const u = u01(s, f), q0 = MOORED(), q = { ...q0, p: add(q0.p, 4 * u, 10 + 16 * u * u, 0), pitch: 0.06, prop: 1 }, m0 = envMid(q0);
+    const H = TU("LO", [50, -7.6, 100, 8, -1.5, 0, 44, 5.3, -0.85, 5.8, 0.3, 3]), cp = add(m0, H[0], H[1], H[2]), lk0 = add(m0, H[3], H[4], H[5]);
     const g1 = fgPt(cp, lk0, H[7], H[8], gI, SET.island[0]), g2 = fgPt(cp, lk0, H[9], H[10], gI, SET.island[0]);
     return { light: "dawn", set: "island", dof: 0, focus: envMid(q), shadowR: 120, blimp: q,
       people: [P("crew1", g1, "smile", 0, { wave: 1, heading: Math.atan2(cp[0] - g1[0], cp[2] - g1[2]) + 0.6 }), P("crew2", g2, "smile", 0, { heading: Math.atan2(cp[0] - g2[0], cp[2] - g2[2]) + 0.6 })],
@@ -337,7 +341,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Today its empty control car sits in the National Naval Aviation Museum...: A, the museum hall: the car on its plinth behind
   // a rope, the model of the blimp hanging above it, banners on the walls, the rope near us; B (on "Naval Aviation"), a visitor
   // at the rope, quiet, looking at the car's open door
-  museum: (s0, f) => { const [i, s] = beat(s0, f, [gs(Wc(15, "naval"))]), q: BlimpPose = { p: Mu(0, 0.45 + 0.62, 0), yaw: 0.0, carOnly: true, door: 1, prop: 0, inside: true }, c = carIn(q, 0, 1.0, 0);
+  museum: (s0, f) => { const [i, s] = beat(s0, f, [gs(Wc(15, "naval"))]), q: BlimpPose = { p: Mu(0, 0.45 + 0.62 + MU_LIFT, 0), yaw: 0.0, carOnly: true, door: 1, prop: 0, inside: true }, c = carIn(q, 0, 1.0, 0);
     let vis = Mu(0, 0, 0);
     if (i === 0) { const H = TU("MU", [11, -1.2, 16, -1, 2.0, -1, 46]);
       return { light: "museum", set: "museum", dof: 0, focus: c, shadowR: 30, blimp: q, blimpCrop: true,
