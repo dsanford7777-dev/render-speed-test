@@ -411,7 +411,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const hang = (cam: Cam) => { const tw = nrm([cam.pos[0] - NP[0], 0, cam.pos[2] - NP[2]]), K = add(NP, tw[0] * 0.07, 0.47, tw[2] * 0.07), Lp = HUNG_LIP;
       const hw: V3[] = [L3(K, Lp, 0.62), L3(K, Lp, 0.3)];
       return { cable: [...HUNG_CABLE, K] as V3[], hw, people: [P("niels", NP, "set", 0.3, { mode: "sit", seated: true, air: true, harness: true, hw })] }; };
-    if (f < HG2) { const cam = move({ pos: FL(-8.4, -4.9, -15.5), look: FL(-4.4, -4.8, 0), fov: 40 }, { pos: FL(-8.1, -4.85, -14.5), look: FL(-4.4, -4.8, 0), fov: 40 }, f, s.a, HG2), h = hang(cam);
+    if (f < HG2) { const cam = move({ pos: FL(-7.6, -4.9, -11.0), look: FL(-6.2, -4.6, 0), fov: 40 }, { pos: FL(-7.3, -4.85, -10.2), look: FL(-6.2, -4.6, 0), fov: 40 }, f, s.a, HG2), h = hang(cam);
       return { light: "summer", dof: 0.0, focus: NP, cam, cable: h.cable, hoist: HOIST, people: h.people, grips: h.hw, gripR: 0.024, subjects: [["Niels", add(NP, 0, 0.8, 0), 0.4], ["the face", FACE_PT, 5]] }; }
     const cam = move({ pos: FL(-3.4, -3.55, -6.2), look: add(NP, 0, 0.3, 0), fov: 46 }, { pos: FL(-3.7, -3.5, -5.85), look: add(NP, 0, 0.3, 0), fov: 46 }, f, HG2, s.b), h = hang(cam);
     return { light: "summer", dof: 0.03, focus: NP, cam, cable: h.cable, hoist: HOIST, people: h.people, grips: h.hw, gripR: 0.024, subjects: [["Niels", add(NP, 0, 0.8, 0), 0.4]] }; },
@@ -480,6 +480,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       return { light: "summer", dof: 0.03, focus: PLATE, cam, subjects: [["the plate", PLATE, 0.05]], crop: ["the car"], wholes: [["the plate", add(PLATE, -0.16, -0.08, -0.01), add(PLATE, 0.16, 0.08, 0.01)]] }; }
     const cam = move({ pos: add(SIGN, 0.6, -0.3, -3.6), look: add(SIGN, 0, -0.35, 0), fov: 44 }, { pos: add(SIGN, 0.2, -0.35, -3.3), look: add(SIGN, 0, -0.35, 0), fov: 44 }, f, PL2, s.b);
     return { light: "summer", dof: 0.05, focus: SIGN, cam, subjects: [["the route sign", SIGN, 0.05]],
+      fg: [fgAt(cam, "shrub", 3.2, 0.5, 0.3, 0.8), fgAt(cam, "shrub", 3.4, -1.1, 1.1, 1.1), fgAt(cam, "rock", 3.0, -0.45, 0.5, 0.32), fgAt(cam, "shrub", 4.2, -0.6, 2.0, 0.9), fgAt(cam, "rock", 3.1, 1.2, 1.0, 0.25),
+        fgAt(cam, "shrub", 5.6, -1.5, 0.4, 0.8), fgAt(cam, "shrub", 6.4, -0.5, 1.5, 0.6), fgAt(cam, "shrub", 5.3, 0.9, 2.5, 0.7), fgAt(cam, "rock", 5.0, -0.7, 0.9, 0.35), fgAt(cam, "shrub", 7.2, -1.9, 0.8, 1.0), fgAt(cam, "rock", 6.2, 0.7, 2.0, 0.3)],
       wholes: [["the route sign", add(SIGN, -0.39, -0.39, -0.02), add(SIGN, 0.39, 0.39, 0.02)]] }; },
   // and then the quarter.: the quarter from straight above, lying on a warm wooden desk, the desk's grain all round it
   quarter2: (s, f) => { const c: V3 = [COIN_WALL[0] - 6.5, COIN_WALL[1], COIN_WALL[2]];
