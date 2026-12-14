@@ -84,6 +84,8 @@ export type St3 = {
   /** a steam shovel standing in the pit (its own, beside the set's) */
   shovel?: { p: V3; yaw?: number; sc?: number };
   tractor?: { p: V3; yaw?: number; crop?: boolean }; crawler?: { p: V3; yaw?: number; crop?: boolean };
+  /** the crawlers' cab back wall shown (a driver seen from the front then stands against the machine, not what is behind it) */
+  cab?: boolean;
   /** the north end's houses gone (only the movers drawn), the pit's shovel and ore train hidden, the office map marked */
   northGone?: boolean; noPitStuff?: boolean; mapMarked?: boolean;
   /** the office's own desk left out (y1918 puts a desk in the foreground instead) */
@@ -146,6 +148,7 @@ const ph = (f: number, rate = 0.06, o = 0) => (f * rate + o) % 1;
 // ---- the movers' geometry (hsets.ts): the timbers are 10.2 m long, their tow ring 5.6 m in front of the middle ----
 const RING = 5.6;
 /** where a puller stands so its chain reaches the ring of a house at p (yaw 0, travelling toward -z) */
+const FAM_CHAIN = 6;
 const crawlerFor = (p: V3): V3 => add(p, 0, 0, -(RING + 1.6 + 3.35));
 const tractorFor = (p: V3): V3 => add(p, 0, 0, -(RING + 1.6 + 1.65));
 const horsesFor = (p: V3): V3 => add(p, 0, 0, -(RING + 2.6));
@@ -285,7 +288,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ahead and to the left side of the road, the camera drifting back with them as they come on
   team: (s, f) => { const u = u01(s, f), z0 = 31 - 1.6 * u, hp = Rd(0, 0, z0 + 5.5), cw = crawlerFor(Rd(0, 0, z0)), E = add(cw, 1.12, 1.35, 2.3), tr = Rd(-3.1, 0, z0 - 11.0), Dv = add(tr, 0, 1.27, 1.05), hz: V3 = Rd(3.4, 0, z0 - 10.0);
     const cam = move({ pos: Rd(2.6, 1.7, z0 - 33.5), look: Rd(0.2, 3.75, z0 - 12), fov: 46 }, { pos: Rd(2.6, 1.7, z0 - 33.0), look: Rd(0.2, 3.75, z0 - 12), fov: 46 }, f, s.a, s.b);
-    return { light: "road", dof: 0.02, sun: [0.15, 0.95, -0.3], focus: E, cam, shadowR: 60, flatSun: true, chainW: 2.2,
+    return { light: "road", dof: 0.02, sun: [0.15, 0.95, -0.3], focus: E, cam, shadowR: 60, flatSun: true, chainW: 2.2, cab: true,
       houses: [{ kind: 2, p: hp, pull: "crawler", pullAt: cw, crop: true, moving: true, phase: f * 0.035, also: [{ pull: "horses", at: hz }, { pull: "tractor", at: tr }] }],
       fg: [fgAt(cam, "logs", 6.2, -1.25, PI / 2 + 0.3, 1.4)],
       people: [P("engineer", E, "beam", 0, { onBoard: true, heading: PI, hw: [add(cw, 0.96, 2.52, 1.92)] }), P("crew2", Dv, "smile", 0, { onBoard: true, heading: PI, mode: "sit", seated: true })],
@@ -309,6 +312,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the cut face", Rd(0, 4.5, 18), 0.5], ["the crew boss", head(B), 0.25]] }; },
   // Stories say families rode along inside,: low on the road in front of a house rolling on its timbers and log rollers: in its
   // front window a mother and her girl look out, the girl waving; the timbers and the round logs under the house fill the bottom
+  // (round 5 g03: the crawler sits FAM_CHAIN m further up the road on a longer chain, out past the right edge: only the chain
+  // runs off the frame, no cut sliver of the machine with its dark wheel)
   families: (s, f) => { const u = u01(s, f), zH = 26 - 2.6 * u, hp = Rd(0, 0, zH), zf = zH - 4.012, wx = 2.87;
     const wp: V3 = Rd(wx, TOP + 0.95, zf), M = Rd(wx + 0.12, TOP, zf - 0.2), Gl = Rd(wx - 0.45, TOP + 0.42, zf - 0.2);
     // (round 4 g03: a front-quarter view from the roadside, so the house reads as travelling: its window with the mother and
@@ -316,7 +321,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // alongside; the camera keeps pace with the house, so the road and the fields slide by)
     const cam = full({ pos: Rd(wx + 4.8, 1.75, zf - 9.2), look: Rd(wx - 1.6, 1.8, zf - 0.6), fov: 48 });
     return { light: "road", dof: 0, focus: head(M), cam, shadowR: 40, flatSun: true, chainW: 2.5, fg: [fgAt(cam, "logs", 4.6, -0.7, PI / 2, 2.4)],
-      houses: [{ kind: 5, p: hp, moving: true, phase: f * 0.035, name: "the family's house", crop: true, pull: "crawler", pullAt: crawlerFor(hp), pullCrop: true }],
+      houses: [{ kind: 5, p: hp, moving: true, phase: f * 0.035, name: "the family's house", crop: true, pull: "crawler", pullAt: add(crawlerFor(hp), 0, 0, -FAM_CHAIN), pullCrop: true }],
       wins: [{ p: wp, w: 1.7, h: 1.42, apron: 0.95, wall: "#f0ece0", trim: "#2e4a6a" }],
       people: [P("mom", M, "smile", -0.3, { onBoard: true, heading: PI, s: 1.08 }), P("girl", Gl, "laugh", 0.2, { onBoard: true, heading: PI, wave: Math.sin(f * 0.4), s: 1.08 }),
         P("crew1", Rd(2.3, 0, zf - 2.9), "beam", 0.6, { heading: PI - 0.5, headTilt: -0.15, march: ph(f, 0.05) })],
@@ -355,7 +360,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // standing at the rim, the rock benches dropping away right below them, a steam shovel on the first bench biting into the
   // rim under them; the camera hangs out over the pit and drifts in)
   save: (s, f) => {
-    const cam = move({ pos: Tw(-6, 1.5, 116), look: Tw(-4, -7.5, 66), fov: 46 }, { pos: Tw(-5.7, 1.4, 113.5), look: Tw(-4, -7.5, 66), fov: 46 }, f, s.a, s.b);
+    // (round 5 g03: the camera hangs below the rim, out over the pit, and looks across at the cut wall under the houses, so
+    // the wall's rounded rock fills the lower half down to the bottom edge, no foreshortened bench floor or boulder there)
+    const cam = move({ pos: Tw(-6, -3, 106), look: Tw(-4, -1.4, 66), fov: 46 }, { pos: Tw(-5.7, -3.1, 103.5), look: Tw(-4, -1.5, 66), fov: 46 }, f, s.a, s.b);
     return { light: "town", dof: 0, cam, shadowR: 90, flatSun: true, sun: [0.3, 0.75, 0.6], northGone: true,
       houses: [{ kind: 4, p: Tw(-3, 0, 64), yaw: PI, logs: false, name: "a house left behind" }, { kind: 1, p: Tw(9.5, 0, 63.5), yaw: PI + 0.1, logs: false, name: "the next house" },
         { kind: 5, p: Tw(-16, 0, 63), yaw: PI - 0.08, logs: false, crop: true }, { kind: 0, p: Tw(22, 0, 62.5), yaw: PI, logs: false, crop: true }],

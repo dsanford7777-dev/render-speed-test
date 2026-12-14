@@ -218,6 +218,31 @@ export class OmWorld {
     tool("sledge", [new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.022, 0.8, 8).translate(0, 0.2, 0), wood), new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.09, 0.09).translate(0, 0.62, 0), dark)]);
     tool("wrench", [new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.9, 8).translate(0, 0.25, 0), steel), new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.06, 0.05).translate(0, 0.72, 0), steel), new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.14, 0.05).translate(-0.08, 0.8, 0), steel), new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.14, 0.05).translate(0.08, 0.8, 0), steel)]);
     tool("drill", [new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.7, 8).translate(0, -0.2, 0), steel), new THREE.Mesh(new THREE.ConeGeometry(0.028, 0.06, 8).rotateX(Math.PI).translate(0, -0.58, 0), steel)]);
+    // the caulking gun (epoxy a): origin at the hand on its pistol grip, the barrel along +y toward the nozzle, the grip hanging
+    // toward local -z (Tool.up sets which way that is): a white cartridge with a blue label in a steel cradle, a pale pointed
+    // nozzle, a black pistol grip with its trigger, and the plunger rod out the back with its thumb ring (contact review 3: a
+    // thin orange stick with a white wire did not read as a caulking gun)
+    { const k = 1.6, B = 0.05 * k, red = M("omCaulkF", "#c23a26"), cart = M("omCaulkC", "#efebe2"), lab = M("omCaulkL", "#2f5aa0"), noz = M("omCaulkN", "#e2d6b4"), blk = M("omCaulkG", "#1e1e20");
+      const cy = (r0: number, r1: number, y0: number, y1: number, m: THREE.Material, z = B) => new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, y1 - y0, 14).translate(0, (y0 + y1) / 2, z), m);
+      const bx = (w: number, y0: number, y1: number, z0: number, z1: number, m: THREE.Material, x = 0) => new THREE.Mesh(new THREE.BoxGeometry(w, y1 - y0, z1 - z0).translate(x, (y0 + y1) / 2, (z0 + z1) / 2), m);
+      const L = 0.24 * k, r = 0.03 * k;
+      tool("caulk", [cy(r, r, 0, L * 0.18, cart), cy(r * 1.02, r * 1.02, L * 0.18, L * 0.78, lab), cy(r, r, L * 0.78, L, cart), cy(r * 0.5, r * 0.5, L, L + 0.012 * k, cart),
+        cy(0.014 * k, 0.003 * k, L + 0.012 * k, L + 0.11 * k, noz),
+        bx(0.012 * k, -0.01 * k, L + 0.004 * k, B - r - 0.012 * k, B - r + 0.002 * k, red), bx(0.008 * k, -0.01 * k, L + 0.004 * k, B - 0.004 * k, B + 0.004 * k, red, r + 0.002 * k), bx(0.008 * k, -0.01 * k, L + 0.004 * k, B - 0.004 * k, B + 0.004 * k, red, -r - 0.002 * k),
+        cy(r * 1.18, r * 1.18, L - 0.004 * k, L + 0.01 * k, red), cy(r * 1.18, r * 1.18, -0.022 * k, -0.006 * k, red),
+        bx(0.026 * k, -0.035 * k, 0.0, -0.075 * k, B - r, blk), bx(0.014 * k, 0.012 * k, 0.03 * k, -0.06 * k, B - r - 0.005 * k, red),
+        cy(0.0055 * k, 0.0055 * k, -0.17 * k, -0.02 * k, M("omCaulkR", "#a8acb4")), bx(0.04 * k, -0.18 * k, -0.165 * k, B - 0.02 * k, B + 0.02 * k, red)]); }
+    // the sprayer's jet (epoxy b): a thin water jet of unit length along +y (Tool.len stretches it), and its splash where it hits
+    // the moss: a little foam and short droplet streaks thrown up and out from that point (contact review 3: a translucent white
+    // cone read as a torch beam)
+    { const jm = new THREE.MeshBasicMaterial({ color: "#eef4f8", transparent: true, opacity: 0.85, depthWrite: false });
+      tool("jet", [Object.assign(new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.006, 1, 10, 1, true).translate(0, 0.5, 0), jm), { renderOrder: 5 })]);
+      const sp: THREE.Mesh[] = [Object.assign(new THREE.Mesh(new THREE.SphereGeometry(0.06, 14, 8).scale(1.4, 0.45, 1.4), jm), { renderOrder: 5 })];
+      for (let i = 0; i < 9; i++) { const a = (i / 9) * Math.PI * 2 + 0.3, el = 0.55 + 0.35 * ((i * 7) % 3) / 2, l = 0.12 + 0.06 * ((i * 5) % 3) / 2;
+        const d = V(Math.cos(a) * Math.cos(el), Math.sin(el), Math.sin(a) * Math.cos(el));
+        const st = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.009, l, 6).translate(0, l / 2 + 0.02, 0), jm); st.quaternion.setFromUnitVectors(V(0, 1, 0), d); st.renderOrder = 5; sp.push(st);
+        const dr = new THREE.Mesh(new THREE.SphereGeometry(0.013, 8, 6), jm); dr.position.copy(d.clone().multiplyScalar(l + 0.03)); dr.renderOrder = 5; sp.push(dr); }
+      tool("splash", sp); }
     tool("mist", [Object.assign(new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.8, 20, 1, true).rotateX(Math.PI).translate(0, 0.4, 0), new THREE.MeshBasicMaterial({ color: "#e8eef2", transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide })), { renderOrder: 5 })]);
     tool("tank", [new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.36, 14).translate(0, 0.18, 0), M("omTank", "#d84a2a")), new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.12, 8).translate(0, 0.42, 0), dark)]);
   }
@@ -287,7 +312,10 @@ export class OmWorld {
       if (c) { this.plank.position.set((c.a[0] + c.b[0]) / 2, (c.a[1] + c.b[1]) / 2 - 0.02, (c.a[2] + c.b[2]) / 2); this.plank.rotation.set(0, Math.atan2(-(c.b[2] - c.a[2]), c.b[0] - c.a[0]), 0);
         this.ring.position.set(...c.ring); this.ring.quaternion.copy(cam.quaternion); } }
     this.hoist.visible = !!st.hoist; if (st.hoist) { this.hoist.position.set(...st.hoist.p); this.hoist.rotation.set(0, st.hoist.yaw, 0); }
-    for (const [k, g] of Object.entries(this.tools)) { const t = (st.tools ?? []).find((x) => x.kind === k); g.visible = !!t; if (t) { g.position.set(...t.p); g.quaternion.setFromUnitVectors(V(0, 1, 0), V(...t.dir).normalize()); } }
+    for (const [k, g] of Object.entries(this.tools)) { const t = (st.tools ?? []).find((x) => x.kind === k); g.visible = !!t; if (t) { g.position.set(...t.p); const y = V(...t.dir).normalize();
+      if (t.up) { const z = V(...t.up).addScaledVector(y, -V(...t.up).dot(y)).normalize(), x = y.clone().cross(z); g.quaternion.setFromRotationMatrix(this.m4.makeBasis(x, y, z)); }
+      else g.quaternion.setFromUnitVectors(V(0, 1, 0), y);
+      g.scale.set(1, t.len ?? 1, 1); } }
     // ---- cast ----
     this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
@@ -330,7 +358,8 @@ export class OmWorld {
     }
     for (let i = ai; i < this.actors.length; i++) this.actors[i].mesh.visible = this.actors[i].caster.visible = false;
     // ---- contact shadows ----
-    const cc = set !== "notch" ? "#2a2420" : "#3a3a34";
+    // (st.softShadow: a paler, wider, flatter blob, for a close view down onto someone on bare rock, where the dark one read as a hole)
+    const cc = set !== "notch" ? "#2a2420" : st.softShadow ? "#8e8a80" : "#3a3a34";
     let fi = 0;
     for (const { q } of people) {
       if (q.low || q.air || q.seated || q.side?.sit || q.mode === "sling") continue;
@@ -338,7 +367,7 @@ export class OmWorld {
       if (!this.frustum.intersectsSphere(this.sph.set(this.v.set(...pos), 0.6))) continue;
       const e2 = this.fx(fi++);
       e2.r = this.pool.req(`blob|contact|${cc}`, 128, 128, 1, (p) => fxContact(p, cc));
-      e2.use(false); e2.mesh.visible = true; e2.mesh.position.set(...pos); e2.mesh.rotation.set(-Math.PI / 2, 0, 0); e2.mesh.scale.set(0.55, 0.42, 1);
+      e2.use(false); e2.mesh.visible = true; e2.mesh.position.set(...pos); e2.mesh.rotation.set(-Math.PI / 2, 0, 0); e2.mesh.scale.set(st.softShadow ? 0.8 : 0.55, st.softShadow ? 0.4 : 0.42, 1);
     }
     for (let i = fi; i < this.fxs.length; i++) this.fxs[i].mesh.visible = false;
     this.pool.flush();
