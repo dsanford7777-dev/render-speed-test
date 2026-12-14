@@ -116,7 +116,7 @@ export class BlWorld {
       const mh = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 10), new THREE.MeshLambertMaterial({ color: "#d8dade", emissive: "#d8dade", emissiveIntensity: 0.4 })); mh.position.y = 0.1; mic.add(mh);
       const ms = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.05, 0.02), chr); ms.position.set(0, 0.02, 0.045); mic.add(ms);
       // olive-drab binoculars with pale metal rims, long enough to read as two barrels (Contact review 3 prep: a black pair end-on read as a black disc)
-      const od = new THREE.MeshLambertMaterial({ color: "#5e6b4a" }), bino = new THREE.Group(); for (const x of [-0.05, 0.05]) { const t2 = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.046, 0.2, 12), od); t2.rotation.x = Math.PI / 2; t2.position.x = x; bino.add(t2);
+      const od = new THREE.MeshLambertMaterial({ color: "#5e6b4a", emissive: "#5e6b4a", emissiveIntensity: 0.35 }), bino = new THREE.Group(); for (const x of [-0.05, 0.05]) { const t2 = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.046, 0.2, 12), od); t2.rotation.x = Math.PI / 2; t2.position.x = x; bino.add(t2);
         for (const z of [-0.1, 0.1]) { const rim = new THREE.Mesh(new THREE.TorusGeometry(z > 0 ? 0.044 : 0.034, 0.008, 6, 16), chr); rim.position.set(x, 0, z); bino.add(rim); } }
       const br = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.03, 0.08), od); bino.add(br);
       const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.022, 1, 6), new THREE.MeshLambertMaterial({ color: "#6a4a2a" })); rod.geometry.translate(0, 0.5, 0);
@@ -201,7 +201,7 @@ export class BlWorld {
       o.visible = true; o.position.set(...fp.p); o.scale.setScalar(fp.s ?? 1); o.rotation.set(0, fp.yaw ?? i * 1.7, 0); } }
     for (const L2 of Object.values(this.propM)) for (const o of L2) o.visible = false;
     { const used: Record<string, number> = {}; let cord: V3[] | null = null;
-      for (const pr of st.props ?? []) { const k = pr.k, i = used[k] ?? 0; used[k] = i + 1; const o = this.propM[k]?.[i]; if (!o) continue; o.visible = true; o.position.set(...pr.p);
+      for (const pr of st.props ?? []) { const k = pr.k, i = used[k] ?? 0; used[k] = i + 1; const o = this.propM[k]?.[i]; if (!o) continue; o.visible = true; o.position.set(...pr.p); if (k !== "rod") o.scale.setScalar(pr.s ?? 1);
         if (pr.q) { const d = V(pr.q[0] - pr.p[0], pr.q[1] - pr.p[1], pr.q[2] - pr.p[2]); if (k === "rod") { o.scale.set(1, d.length(), 1); o.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); } else o.lookAt(V(...pr.q)); }
         if (k === "rod") { const r2 = this.propM.reel[i]; r2.visible = true; r2.position.set(pr.p[0] + (pr.q![0] - pr.p[0]) * 0.12, pr.p[1] + (pr.q![1] - pr.p[1]) * 0.12 - 0.05, pr.p[2] + (pr.q![2] - pr.p[2]) * 0.12); }
         if (k === "mic" && pr.cord) cord = [pr.p, ...pr.cord]; }

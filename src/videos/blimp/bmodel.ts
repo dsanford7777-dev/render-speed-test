@@ -61,7 +61,7 @@ const chuteTex = () => ctex("blChute", 256, 256, (g) => {
 export class Blimp {
   g = new THREE.Group(); body = new THREE.Group();
   env: THREE.Mesh; fins = new THREE.Group(); car = new THREE.Group(); engines = new THREE.Group();
-  cables = new THREE.Group(); hung = new THREE.Group(); inside = new THREE.Group(); door = new THREE.Group(); props: THREE.Object3D[] = []; charges: THREE.Object3D[] = []; lamp: THREE.PointLight;
+  cables = new THREE.Group(); hung = new THREE.Group(); dash: THREE.Object3D[] = []; inside = new THREE.Group(); door = new THREE.Group(); props: THREE.Object3D[] = []; charges: THREE.Object3D[] = []; lamp: THREE.PointLight;
   private base: Float32Array; private lastSag = -1;
   constructor() {
     this.g.add(this.body);
@@ -242,7 +242,7 @@ export class Blimp {
         const hub = add(new THREE.CylinderGeometry(0.06, 0.06, 0.07, 12), hubM, I); hub.rotation.z = Math.PI / 2; hub.position.set(2.75, 1.0, -0.1); }
       // the instrument panel under the windscreen, tipped up toward him
       const pn = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.62), lam("blPanelM", () => ({ map: panelTex() }))); pn.position.set(3.0, 1.12, -0.1); pn.rotation.set(0, -Math.PI / 2, 0); pn.rotateX(-0.45); I.add(pn);
-      add(boxGeo(V(2.95, 0.02, -0.75), V(3.2, 0.86, 0.6)), dk, I); }
+      this.dash.push(pn, add(boxGeo(V(2.95, 0.02, -0.75), V(3.2, 0.86, 0.6)), dk, I)); }
     // the radio on its shelf on the left wall beside Adams's seat, its dials lit
     { add(boxGeo(V(0.35, 0.72, -hw + 0.04), V(1.25, 0.8, -hw + 0.55)), dk, I);
       add(boxGeo(V(0.42, 0.8, -hw + 0.06), V(1.18, 1.42, -hw + 0.46)), lam("blRadioB", () => ({ color: "#3a3e40" })), I);
@@ -325,7 +325,7 @@ export class Blimp {
     this.door.rotation.y = (q.door ?? 0) * 1.6; // swung out from the side (the leaf lies aft of the hinge when shut)
     this.props.forEach((p, i) => { p.rotation.x = q.prop ? q.prop * t * 31 + i * 0.9 : Math.PI / 2 + 0.9; }); // stopped: blades at a slant, so they read as a propeller
     const ch = q.charges ?? [true, true]; this.charges.forEach((c, i) => { c.visible = !only && ch[i]; });
-    this.lamp.intensity = q.inside ? 2.2 : 0; this.hung.visible = !!q.hung;
+    this.lamp.intensity = q.inside ? 2.2 : 0; this.hung.visible = !!q.hung; for (const d of this.dash) d.visible = !q.noDash;
     // the lettering faces sun or shade as the rest of the skin; the fins sag a little with the envelope
     this.fins.position.y = -(sag * 4.6); // lying in the street the tail sinks with the skin and the fins lean over
     this.nose.position.y = Math.max(ENV_Y - sag * 6.8, 0.9); // the nose cap stays on the drooping nose

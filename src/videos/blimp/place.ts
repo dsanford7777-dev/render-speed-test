@@ -82,6 +82,7 @@ export type BlimpPose = { p: V3; yaw: number; pitch?: number; roll?: number;
   /** the two depth charges on their racks (left, right) */ charges?: [boolean, boolean];
   /** the control car alone (the museum): no envelope, fins, engines */ carOnly?: boolean;
   /** the car's inside lit for a shot from inside it */ inside?: boolean;
+  /** the instrument panel and its console left out (a camera standing where they are, looking aft at the pilot) */ noDash?: boolean;
   /** the radio's headset and hand microphone hung up on their hooks (nobody using them) */ hung?: boolean;
   /** the envelope without its lettering (crumpled letters seen edge-on read as black holes or an eye: Contact review 3) */ plain?: boolean;
   /** close on the board by the door where the two life jackets hung (its hooks empty) */ jackets?: boolean };

@@ -62,7 +62,7 @@ export type St3 = {
   /** the handling lines, each through these points (world) */ lines?: V3[][];
   roomMode?: "radio" | "report"; paper?: { p: V3; yaw: number };
   /** hand props: a microphone (with its cord's points back to the radio), binoculars (q: the point they look at), a surf rod (p butt, q tip) */
-  props?: { k: "mic" | "bino" | "rod"; p: V3; q?: V3; cord?: V3[] }[];
+  props?: { k: "mic" | "bino" | "rod"; p: V3; q?: V3; cord?: V3[]; /** size (binoculars, the mic) */ s?: number }[];
   /** the fire engine in the street, where it stands and its heading */ engine?: V3; engineYaw?: number;
   /** foreground dressing near the lens: a bush, dune grass, a stone, driftwood (reaches the bottom fifth) */
   fore?: { k: "bush" | "grass" | "rock" | "log"; p: V3; s?: number; yaw?: number }[];
@@ -172,22 +172,27 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: mv(s, f, { pos: cp, look: lk0, fov: H[6] }, { pos: add(cp, 0, -0.2, 0), look: add(lk0, 0, H[11], 0), fov: H[6] }),
       subjects: [["the blimp", flank(q, 1), 3], ["the sailors", head(g1, 1.45), 0.25]] }; },
   // ...to hunt for Japanese submarines.: inside the car, from the right side across it: Adams waist-up in profile at the left
-  // windows, binoculars to his eyes, scanning the sea far below
-  hunt: (s, f) => { const tt = t(f - s.a), q = fly(Co(-60, 150, 300 + 20 * tt), YAW_PZ, { pitch: 0.02 }), H = TU("HU", [-2.6, 1.4, 0.4, -0.1, 1.25, -0.6, 50, 1.42, 0.2, -0.3]), ap = carIn(q, H[9], 0, -0.5);
-    const hd = head(ap, 1.45), bp = carIn(q, H[9], H[7], -0.5 - H[8]), look = carIn(q, 30, -80, -60);
+  // windows, binoculars to his eyes, scanning the sea far below. (Contact review 3, round 4: the binoculars floated at his eye
+  // with no hand on them and an arm curled over his chin: they are bigger, held out level ahead of his face at 3/4 so both
+  // barrels show, both hands under the barrels; the camera is panned so the parachute rack and its ring stay out at the left)
+  hunt: (s, f) => { const tt = t(f - s.a), q = fly(Co(-60, 150, 300 + 20 * tt), YAW_PZ, { pitch: 0.02 }), H = TU("HU", [-2.6, 1.4, 0.4, -0.1, 1.25, -0.2, 50, 1.4, 0.45, -0.3, -0.12]), ap = carIn(q, H[9], 0, H[10]);
+    const hd = head(ap, 1.45), bp = carIn(q, H[9], H[7], H[10] - H[8]), look = carIn(q, H[9] - 0.92, H[7] - 0.1, H[10] - H[8] - 0.77);
     const c0: Shot = { pos: carIn(q, H[0], H[1], H[2]), look: carIn(q, H[3], H[4], H[5]), fov: H[6] };
     return { light: "day", set: "coast", dof: 0.2, focus: hd, closeup: true, shadowR: 30, blimp: { ...q, inside: true }, blimpCrop: true, near: 0.05,
-      people: [P("adams", ap, "set", 0, { onBoard: true, noCast: true, side: { phase: 0, mirror: false, stand: true, carry: add(bp, 0, -0.06, 0.03), carry2: add(bp, 0, -0.06, -0.03) } })],
-      props: [{ k: "bino", p: bp, q: look }],
+      people: [P("adams", ap, "set", 0, { onBoard: true, noCast: true, side: { phase: 0, mirror: false, stand: true, carry: carIn(q, H[9] + 0.02, H[7] - 0.075, H[10] - H[8] + 0.04), carry2: carIn(q, H[9] - 0.04, H[7] - 0.07, H[10] - H[8] - 0.07) } })],
+      props: [{ k: "bino", p: bp, q: look, s: 1.5 }],
       cam: mv(s, f, c0, slide(c0, 0.06, 0, 0)), subjects: [["Adams", hd, 0.2]] }; },
   // Aboard were two officers: Lieutenant Ernest Cody...: from the nose, inside, looking aft: Cody big in front at the rudder wheel,
-  // his hands on it, and Adams behind him at the radio, both in their yellow life jackets
-  cody: (s, f) => { const q = fly(Co(-60, 150, 520 + 20 * t(f - s.a)), YAW_PZ), hd = carIn(q, 2.15, 1.25, -0.1), H = TU("CO", [3.4, 1.55, 0.75, 0.8, 0.8, -0.35, 70]);
+  // his hands on it, and Adams standing behind him by the right windows, both in their yellow life jackets. (Contact review 3,
+  // round 4: the helm was a cut dark shape at the bottom right with his arms running off the edge, the panel's edge a black
+  // slash: the camera stands where the instrument panel is (left out: noDash), the whole helm low in front of him with his hands
+  // on its rim, Cody centred and below the name pill)
+  cody: (s, f) => { const q = fly(Co(-60, 150, 520 + 20 * t(f - s.a)), YAW_PZ), hd = carIn(q, 2.15, 1.25, -0.1), H = TU("CO", [3.55, 1.6, -0.2, 1, 0.95, 0, 80]);
     const c0: Shot = { pos: carIn(q, H[0], H[1], H[2]), look: carIn(q, H[3], H[4], H[5]), fov: H[6] };
     const cody = P("cody", carIn(q, 2.1, 0.5, -0.1), "set", 0, { mode: "sit", onBoard: true, seated: true, noCast: true, hw: [carIn(q, 2.7, 1.12, -0.28), carIn(q, 2.7, 1.12, 0.08)] });
-    const adams = P("adams", carIn(q, 0.9, 0.5, -0.25), "set", 0, { mode: "sit", onBoard: true, seated: true, noCast: true });
-    return { light: "day", set: "coast", dof: 0.3, focus: hd, closeup: true, shadowR: 30, blimp: { ...q, inside: true }, blimpCrop: true, near: 0.05, people: [cody, adams],
-      cam: mv(s, f, c0, slide(c0, 0, 0, -0.08)), subjects: [["Cody", hd, 0.2], ["Adams", carIn(q, 0.9, 1.25, -0.25), 0.2]] }; },
+    const adams = P("adams", carIn(q, 0.75, 0, 0.72), "set", 0, { mode: "stand", onBoard: true, noCast: true });
+    return { light: "day", set: "coast", dof: 0.3, focus: hd, closeup: true, shadowR: 30, blimp: { ...q, inside: true, noDash: true }, blimpCrop: true, near: 0.05, people: [cody, adams],
+      cam: mv(s, f, c0, slide(c0, 0, 0.03, -0.03)), subjects: [["Cody", hd, 0.2], ["Adams", carIn(q, 0.75, 1.5, 0.72), 0.2]] }; },
   // ...and Ensign Charles Adams.: from aft in the car, Adams in profile turned to the radio on the left wall, his hands on its
   // knobs, the windscreen and the sea ahead
   adams: (s, f) => { const q = fly(Co(-60, 150, 540 + 20 * t(f - s.a)), YAW_PZ), ap = carIn(q, 0.8, 0, -0.1), hd = head(ap, 1.0), H = TU("AD", [2.2, 1.3, 0.55, 0.75, 1.0, -0.05, 52]);
