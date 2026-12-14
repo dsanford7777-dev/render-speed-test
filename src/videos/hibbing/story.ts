@@ -252,7 +252,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = move({ pos: sw(2.4, 1.5, 63.9), look: sw(6.65, 1.5, 53.0), fov: 46 }, { pos: sw(2.5, 1.5, 63.7), look: sw(6.65, 1.5, 53.0), fov: 46 }, f, s.a, s.b);
     const H = held(cam, M, "notice", 1.1, 1.05);
     return { light: "town", dof: 0.05, focus: H.card.p, cam, cards: [H.card], grips: H.grips,
-      people: [P("dad", D, "nervous", 0.5), P("mom", M, "nervous", -0.2, { hw: H.hw })],
+      people: [P("dad", D, "firm", 0.5), P("mom", M, "nervous", -0.2, { hw: H.hw })],
       subjects: [["the father", head(D), 0.25], ["the mother", head(M), 0.25], ["the notice", H.card.p, 0.05]] }; },
   // Mayor Victor Power's village agreed, and the company: the village hall; the mayor (black coat) front and centre under his
   // name, shaking the hand of the company's man, who stands in profile at the side
@@ -264,8 +264,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // paid for a new downtown to the south,: looking along the new street: a long row of brick blocks with glass shop windows
   // and the grand hotel down the way, street lamps along the kerb; a mother and her girl on the new sidewalk, pleased
   downtown: (s, f) => { const M = So(-34, 0.15, 5.45), Gl = So(-34.9, 0.15, 6.1);
-    const cam = move({ pos: So(-41, 1.9, 6.2), look: So(-5, 2.4, 5.0), fov: 48 }, { pos: So(-40.7, 1.9, 6.2), look: So(-4.7, 2.4, 5.0), fov: 48 }, f, s.a, s.b);
+    const cam = move({ pos: So(-42.5, 2.3, 6.2), look: So(-5, -1.2, 5.0), fov: 48 }, { pos: So(-42.2, 2.3, 6.2), look: So(-4.7, -1.2, 5.0), fov: 48 }, f, s.a, s.b);
     return { light: "south", dof: 0.02, focus: head(M), cam,
+      fg: [fgAt(cam, "bench", 6.2, 0.85, -PI / 2 + 0.2, 1.6, 0.15), fgAt(cam, "hydrantOld", 4.9, -0.72, 0, undefined, 0.15)],
       people: [P("mom", M, "beam", -0.4, { y0: 0.15 }), P("girl", Gl, "beam", 0.4, { y0: 0.15, wave: 0.5 })],
       subjects: [["the mother", head(M), 0.25], ["the girl", head(Gl, 1.0), 0.2]] }; },
   // with a grand new hotel.: in the street in front of the new hotel, the mayor points up at it, the agent beside him looking up;
@@ -346,7 +347,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "town", dof: 0.05, focus: head(M), cam, flatSun: true,
       houses: [{ kind: 0, p: hp, crop: true }],
       people: [P("mom", M, "nervous", -0.3, { onBoard: true, heading: PI, headTilt: 0.1, hw: [add(M, 0.02, 0.82, -0.2)] }),
-        P("dad", D, "nervous", 0, { onBoard: true, side: { phase: 0, mirror: false, stand: true, carry: add(M, -0.2, 1.08, 0) } })],
+        P("dad", D, "firm", 0, { onBoard: true, side: { phase: 0, mirror: false, stand: true, carry: add(M, -0.2, 1.08, 0) } })],
       subjects: [["the mother", head(M), 0.25], ["the father", head(D), 0.25]] }; },
   // and gave birth at the new one.: the same cream house set down at its new lot on the town's south side, seen from low at its
   // corner; in front of it on the new ground the father holds the baby wrapped in blue, the mother beside him, both beaming
