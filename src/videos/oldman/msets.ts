@@ -10,7 +10,7 @@ import { Batch, boxGeo, V, lam } from "../bridge/build";
 import { mergeFacets, pineGeo, rockGeo } from "../bridge/scenery";
 import { M } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
-import { SET, FACE, PROFILE, LEDGE_Y, RODS, LAKE, PLAZA, PROFILERS, ROAD, BRIDGE, SURVEY, groundY, sst } from "./place";
+import { SET, FACE, PROFILE, LEDGE_Y, RODS, LAKE, PLAZA, PROFILERS, ROAD, BRIDGE, SURVEY, KNOB, groundY, sst } from "./place";
 import { skyTex, SkyKind, plateTex, routeTex, steelTex, footTex, graniteTex, texRep } from "./mpaint";
 import { cloudHD, CLOUD_DAY } from "../bridge/paint";
 
@@ -56,7 +56,7 @@ const groundSheet = (x0: number, x1: number, z0: number, z1: number, nx: number,
   g.computeVertexNormals();
   const n = g.attributes.normal as THREE.BufferAttribute, c = new Float32Array(p.count * 3), t = new THREE.Color();
   const granite = new THREE.Color("#8e8f90"), graniteD = new THREE.Color("#5f6164"), forest = new THREE.Color("#3c5334"), forestD = new THREE.Color("#2e4229"), meadow = new THREE.Color("#6e7a46"), mud = new THREE.Color("#6a5e4a"), lichen = new THREE.Color("#8a8a70");
-  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), ny = n.getY(i), steep = sst(0.62, 0.42, ny);
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), ny = n.getY(i), cliff = sst(50, 90, y) * sst(-150, -120, x) * sst(690, 720, z) * sst(1150, 1120, z) * sst(400, 345, y), steep = Math.max(sst(0.62, 0.42, ny), cliff * sst(0.86, 0.7, ny));
     const m1 = 0.5 + 0.5 * Math.sin(x * 0.031 + 0.4) * Math.sin(z * 0.027 + 1.1), m2 = 0.5 + 0.5 * Math.sin(x * 0.083 - z * 0.061 + 2.0);
     const q = Math.hypot((x - LAKE.x) / LAKE.rx, (z - LAKE.z) / LAKE.rz);
     t.copy(y < 40 ? meadow : forest).lerp(forestD, 0.5 * m1).lerp(forest, sst(15, 60, y));
@@ -65,6 +65,10 @@ const groundSheet = (x0: number, x1: number, z0: number, z1: number, nx: number,
     // bare rock on the steep faces, high up, and on the cliff top round the face
     const top = sst(340, 360, y);
     t.lerp(graniteD.clone().lerp(granite, m2), Math.max(steep, top * 0.85 * sst(30, 12, x - FACE.x), sst(380, 520, y) * 0.5)); if (top > 0.5) t.lerp(lichen, 0.25 * m1);
+    // rock relief (contact review 3: the cliff read as a smooth sheet): on bare rock, gullies and hollows darker, ribs and
+    // bosses lighter, from the ground's curvature over 3 m
+    { const rk = Math.max(steep, sst(380, 520, y) * 0.5); if (rk > 0.05) { const e = 3, lap = (groundY(x + e, z) + groundY(x - e, z) + groundY(x, z + e) + groundY(x, z - e) - 4 * groundY(x, z)) / (e * e);
+      t.multiplyScalar(1 - rk * Math.max(-0.22, Math.min(0.3, lap * 0.55))); } }
     c.set([t.r, t.g, t.b], i * 3); }
   g.setAttribute("color", new THREE.BufferAttribute(c, 3)); return g; };
 
@@ -258,9 +262,9 @@ export function buildNotch(): NotchSet {
   // ---- the ground: a coarse sheet out to the ranges, fine sheets over the cliff top and over the lake and the plaza (the
   // coarse one sunk a little under them, so it never shows through) ----
   const gm = smoothShade(lam("omGround", () => ({ vertexColors: true })), 0.08, 0.16, "omGroundSm");
-  const inCliff = (x: number, z: number) => x > -150 && x < 110 && z > 700 && z < 960, inVal = (x: number, z: number) => x > -150 && x < 90 && z > -240 && z < 400;
-  { const g = groundSheet(-1600, 1600, -1000, 2600, 260, 300, (x, z) => (inCliff(x + 8, z) && inCliff(x - 8, z) ? 3 : inVal(x + 10, z) && inVal(x - 10, z) ? 1.5 : 0)); g.translate(ox, 0, 0); const m = new THREE.Mesh(g, gm); m.receiveShadow = true; G.add(m); }
-  { const g = groundSheet(-150, 110, 700, 960, 312, 312, () => 0); g.translate(ox, 0, 0); const m = new THREE.Mesh(g, gm); m.receiveShadow = true; m.castShadow = true; G.add(m); }
+  const inCliff = (x: number, z: number) => x > -150 && x < 200 && z > 700 && z < 1150, inVal = (x: number, z: number) => x > -150 && x < 90 && z > -240 && z < 400;
+  { const g = groundSheet(-1600, 1600, -1000, 2600, 260, 300, (x, z) => (inCliff(x + 8, z) && inCliff(x - 8, z) ? 14 : inVal(x + 10, z) && inVal(x - 10, z) ? (Math.hypot(x - KNOB.x, z - KNOB.z) < 40 ? 8 : 1.5) : 0)); g.translate(ox, 0, 0); const m = new THREE.Mesh(g, gm); m.receiveShadow = true; G.add(m); }
+  { const g = groundSheet(-150, 200, 700, 1150, 420, 540, () => 0); g.translate(ox, 0, 0); const m = new THREE.Mesh(g, gm); m.receiveShadow = true; m.castShadow = true; G.add(m); }
   { const g = groundSheet(-150, 90, -240, 400, 160, 400, () => 0); g.translate(ox, 0, 0); const m = new THREE.Mesh(g, gm); m.receiveShadow = true; G.add(m); }
   // ---- skies ----
   const skies = { summer: skyCyl(G, "summer", "#4f86c8", ox, 400, 3000, 3600, -600), grey: skyCyl(G, "grey", "#8a9298", ox, 400, 3000, 3600, -600) } as Record<SkyKind, THREE.Mesh>;
@@ -274,7 +278,7 @@ export function buildNotch(): NotchSet {
   { const fol: Fol = [], bark: Fol = [];
     const keep = (x: number, z: number) => { const q = Math.hypot((x - LAKE.x) / LAKE.rx, (z - LAKE.z) / LAKE.rz); if (q < 1.25) return false;
       if (Math.abs(x - ROAD.x) < 12) return false; if (Math.abs(x - PLAZA.x) < PLAZA.hx + 16 && Math.abs(z - PLAZA.z) < PLAZA.hz + 30) return false;
-      if (Math.abs(x - SURVEY.x) < 26 && Math.abs(z - SURVEY.z) < 30) return false; // the surveyors' clearing
+      if (Math.abs(x - SURVEY.x) < 26 && z - SURVEY.z < 30 && z - SURVEY.z > -50) return false; // the surveyors' knob and the camera at its foot
       if (z < -205 && z > -330 && Math.abs(x + 8) < 60) return false; // behind the plaza's cameras
       if (Math.abs(x - ROAD.carX) < 16 && z < -30 && z > -110) return false;
       if (Math.abs(x - BRIDGE.x) < BRIDGE.L / 2 + 14 && Math.abs(z - BRIDGE.z) < 14) return false;
@@ -282,10 +286,35 @@ export function buildNotch(): NotchSet {
     let n = 0;
     for (let i = 0; i < 14000 && n < 3600; i++) { const x = -420 + rr(i * 3.1) * 820, z = -420 + rr(i * 7.3 + 1) * 1700, y = groundY(x, z), e = 3;
       const s = Math.hypot(groundY(x + e, z) - groundY(x - e, z), groundY(x, z + e) - groundY(x, z - e)) / (2 * e);
+      // never on a ledge of Cannon's cliff (a wall above or below would slice it): the slope over 8 m round it must be gentle too
+      if (x > -160 && x < 200 && z > 680 && z < 1160 && y > 30 && Math.hypot(groundY(x + 8, z) - groundY(x - 8, z), groundY(x, z + 8) - groundY(x, z - 8)) / 16 > 0.7) continue;
       if (s > 1.25 || y > 640 || (y > 330 && (x < 22 && Math.abs(z - FACE.z) < 40)) || !keep(x, z)) continue; const sc = 0.9 + 0.8 * rr(i * 2.2), [f, t] = pineGeo(14 * sc, 3.2 * sc, (i % 23) + 3);
       fol.push({ g: f, m: M4(ox + x, y - 0.4, z, rr(i) * 6), tint: 0.75 + 0.3 * rr(i * 5) }); bark.push({ g: t, m: M4(ox + x, y - 0.4, z, rr(i) * 6) }); n++; }
     const a = new THREE.Mesh(mergeFacets(fol), lam("omPine", () => ({ color: "#3a5a3c", vertexColors: true, flatShading: true }))); a.castShadow = false; a.receiveShadow = false; G.add(a);
     const b2 = new THREE.Mesh(mergeFacets(bark), lam("omBark", () => ({ color: "#4a3c30", vertexColors: true, flatShading: true }))); G.add(b2); }
+  // ---- spruce on Cannon's top behind the face (contact review 3: a bare flat top read as a table): a ragged wood from 22 m
+  // behind the forehead's edge inland, none where the cliff top is steep ----
+  { const fol: Fol = [], bark: Fol = [];
+    for (let i = 0, n = 0; i < 3000 && n < 170; i++) { const z = 730 + rr(i * 4.7 + 9) * 260, x = 18 + Math.pow(rr(i * 2.3 + 4), 0.8) * 110, y = groundY(x, z), e = 2;
+      if (x < 22 + 10 * rr(i * 8.1) || y < 300) continue; const s2 = Math.hypot(groundY(x + e, z) - groundY(x - e, z), groundY(x, z + e) - groundY(x, z - e)) / (2 * e); if (s2 > 0.6) continue;
+      const sc = 0.55 + 0.45 * rr(i * 3.9), [f, t] = pineGeo(14 * sc, 3.4 * sc, (i % 23) + 5);
+      fol.push({ g: f, m: M4(ox + x, y - 0.4, z, rr(i * 1.3) * 6), tint: 0.7 + 0.3 * rr(i * 5.5) }); bark.push({ g: t, m: M4(ox + x, y - 0.4, z, rr(i * 1.3) * 6) }); n++; }
+    G.add(new THREE.Mesh(mergeFacets(fol), lam("omPine", () => ({ color: "#3a5a3c", vertexColors: true, flatShading: true }))), new THREE.Mesh(mergeFacets(bark), lam("omBark", () => ({ color: "#4a3c30", vertexColors: true, flatShading: true })))); }
+  // ---- the surveyors' knob: granite blocks lying on the apron round its foot ----
+  { const l: Fol = [], e = 1.0;
+    for (let i = 0, n = 0; i < 4000 && n < 70; i++) { const a = rr(i * 3.7 + 11) * 6.283, d = 7 + rr(i * 5.3 + 2) * 14, x = KNOB.x + Math.cos(a) * d, z = KNOB.z + Math.sin(a) * d, y = groundY(x, z);
+      const gx = (groundY(x + e, z) - groundY(x - e, z)) / (2 * e), gz = (groundY(x, z + e) - groundY(x, z - e)) / (2 * e), sl = Math.hypot(gx, gz); if (y > 3.0 + KNOB.h * 0.35 || sl > 1.6) continue; // on its apron only (none stuck on the steep rock)
+      const nl = Math.hypot(gx, 1, gz), r = 0.35 + 1.1 * rr(i * 2.9) * rr(i * 1.1 + 5), k = 0.35 * r;
+      l.push({ g: rockGeo(r, i + 1400, 1, 0.75), m: new THREE.Matrix4().compose(V(ox + x + (gx / nl) * k, y - k / nl, z + (gz / nl) * k), new THREE.Quaternion().setFromEuler(new THREE.Euler(0.4 * rr(i), rr(i * 1.7) * 6.28, 0.4 * rr(i * 2.1))), V(1, 1, 1)), tint: 0.85 + 0.25 * rr(i * 4.3) }); n++; }
+    // the lip on the side facing the cliff's viewers' camera (south, -z): a rubble of granite blocks set into the top of its
+    // steep face, below the surveyors' feet (on the long lens this strip fills the bottom of the frame: bare it read as dead
+    // ground)
+    { const ax = Math.atan2(FACE.x - KNOB.x, FACE.z - KNOB.z) + Math.PI;
+      for (let i = 0; i < 90; i++) { const a = ax + (rr(i * 6.1 + 3) - 0.5) * 1.3, dir = [Math.sin(a), Math.cos(a)];
+        let k = 0; while (k < 20 && groundY(KNOB.x + dir[0] * k, KNOB.z + dir[1] * k) - groundY(KNOB.x + dir[0] * (k + 0.5), KNOB.z + dir[1] * (k + 0.5)) < 0.25) k += 0.25;
+        const d = k + 0.5 + rr(i * 2.7) * 3.2, x = KNOB.x + dir[0] * d, z = KNOB.z + dir[1] * d, y = groundY(x, z), r = 0.45 + 0.7 * rr(i * 4.4 + 1);
+        l.push({ g: rockGeo(r, i + 1700, 1, 0.8), m: new THREE.Matrix4().compose(V(ox + x - dir[0] * 0.3 * r, y - 0.35 * r, z - dir[1] * 0.3 * r), new THREE.Quaternion().setFromEuler(new THREE.Euler(0.3 * rr(i * 3.1), rr(i * 1.9) * 6.28, 0.3 * rr(i * 2.3))), V(1, 1, 1)), tint: 0.8 + 0.3 * rr(i * 5.1) }); } }
+    const m = new THREE.Mesh(mergeFacets(l), smoothShade(lam("omKnobRk", () => ({ color: "#8e8c88", vertexColors: true })), 0.9, 0.1, "omKnobRkSm")); m.castShadow = true; m.receiveShadow = true; G.add(m); }
   // ---- boulders along the shore and the talus at the cliff's foot ----
   { const l: Fol = []; for (let i = 0; i < 260; i++) { const a = rr(i * 4.1) * 6.283, k = 1.05 + 0.25 * rr(i * 2.9), x = LAKE.x + Math.cos(a) * LAKE.rx * k, z = LAKE.z + Math.sin(a) * LAKE.rz * k;
       if (Math.abs(x - PLAZA.x) < PLAZA.hx + 2 && Math.abs(z - PLAZA.z) < PLAZA.hz + 14) continue; if (Math.abs(x - BRIDGE.x) < BRIDGE.L / 2 + 4 && Math.abs(z - BRIDGE.z) < 6) continue; const s = 0.4 + 1.2 * rr(i * 1.7); l.push({ g: rockGeo(s, i + 200, 1, 0.6), m: M4(ox + x, groundY(x, z) - s * 0.3, z, rr(i) * 6), tint: 0.9 + 0.2 * rr(i * 3) }); }

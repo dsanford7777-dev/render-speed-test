@@ -47,9 +47,9 @@ type Who = { o: Outfit; seed: number; key: string };
 const who = (o: Outfit, seed: number, key: string): Who => ({ o, seed, key });
 const H = (o: Partial<Outfit>) => ({ noParting: true, hairTop: 0.15, browY: 15, browLevel: true, ...o });
 export const OUT: Record<string, Who> = {
-  // 1805: two surveyors in long coats and round broad hats (a brown coat with a green waistcoat; a grey-blue coat)
+  // 1805: two surveyors in long coats and round broad hats (a brown coat; a dark olive coat, never the mascot's blue)
   surv1: who({ jacket: "#6a4a30", pants: "#c8b890", boots: "#2a1e18", hat: "broad", cap: "#2e2a26", band: "#4a3a2a", hatLevel: true, browUnderBrim: true, buttons: "#c8a050", skin: "#eec4a0", hair: "#5a3e28", shirt: "#e8e0cc", tie: "#e8e0cc" } as Outfit, 7001, "surv1"),
-  surv2: who({ jacket: "#4a5a6a", pants: "#b8ac90", boots: "#2a1e18", hat: "broad", cap: "#3a3028", band: "#2a2420", hatLevel: true, browUnderBrim: true, buttons: "#c8a050", skin: "#f0caa4", hair: "#8a6a44", moustache: "#8a6a44", shirt: "#ece6d6", tie: "#ece6d6" } as Outfit, 7002, "surv2"),
+  surv2: who({ jacket: "#5a5440", pants: "#b8ac90", boots: "#2a1e18", hat: "broad", cap: "#3a3028", band: "#2a2420", hatLevel: true, browUnderBrim: true, buttons: "#c8a050", skin: "#f0caa4", hair: "#8a6a44", moustache: "#8a6a44", shirt: "#ece6d6", tie: "#ece6d6" } as Outfit, 7002, "surv2"),
   // 1916: Edward Geddes, the quarry superintendent: a flat grey cap, a dark waistcoat over white shirtsleeves, a brown moustache
   geddes: who({ jacket: "#3a3430", pants: "#4a4440", boots: "#2a1e18", hat: "cap", cap: "#6a6a6e", skin: "#eec4a0", hair: "#4a3424", moustache: "#5a3a24", buttons: "#c8a050", shirt: "#f2eee4", sleeve: "#6a7a8a", tie: "#2a2a30" } as Outfit, 7011, "geddes"),
   // 1945: two lawmakers in suits (a navy double-breasted suit; a brown suit, glasses)

@@ -42,6 +42,8 @@ export const ROAD = { x: -118, w: 9, carX: -111.5, carZ: -70, signX: -108.5, sig
 export const BRIDGE = { x: -6, z: 158, L: 40, y: 4.2, w: 3.4 };
 /** the 1805 surveyors' spot on the valley floor, looking up at the cliff */
 export const SURVEY = { x: -60, z: 300 };
+/** the knob the surveyors stand on (its middle at SURVEY; h its height, flat inside r0, down to the valley floor at r1) */
+export const KNOB = { x: SURVEY.x, z: SURVEY.z, h: 14, r0: 9, r1: 16.5 };
 
 /** the crest of Cannon Mountain's ridge along z (its height on the cliff's edge, x = 0): the face's promontory at z ~ 806-834,
  *  a steep north end falling toward the lake, rising slowly to the summit behind */
@@ -55,6 +57,11 @@ const valley = (x: number, z: number) => {
   const q = Math.hypot((x - LAKE.x) / LAKE.rx, (z - LAKE.z) / LAKE.rz); if (q < 1.15) y -= 5.5 * sst(1.15, 0.55, q) + 0.3 * (1 - sst(0.9, 1.15, q));
   // the east wall: a ridge of peaks and saddles along z, never one flat crest line (contact review 2: it read as a curtain)
   y += (440 + 120 * Math.sin(z * 0.0045 + 0.6) + 80 * Math.sin(z * 0.013 + 2.1) + 35 * Math.sin(z * 0.031)) * sst(-330, -1000, x) + bump(x, z, 30) * sst(-330, -600, x);
+  // the surveyors' knob (1805): a granite knob about 14 m high on the valley floor south of the lake, its sides dropping steeply from a sharp brink and easing out
+  // to a gentle apron at its foot, its top a low grassy dome
+  // enough for two men to stand on; from its foot the two stand against the cliff with the face above them (contact review
+  // 3: from level ground the men and the face 366 m up could never share one picture)
+  { const dx = x - KNOB.x, dz = z - KNOB.z, a = Math.atan2(dz, dx), r = Math.hypot(dx, dz) / (1 + 0.12 * Math.sin(3 * a + 1) + 0.06 * Math.sin(5 * a + 2)); const u = Math.max(0, Math.min(1, (r - KNOB.r0) / (KNOB.r1 - KNOB.r0))); y += KNOB.h * (1 - u) * (1 - u) + 1.2 * sst(KNOB.r0, 2, r); }
   // the plaza's pad
   if (Math.abs(x - PLAZA.x) < PLAZA.hx + 6 && Math.abs(z - PLAZA.z) < PLAZA.hz + 6) { const k = sst(PLAZA.hx + 6, PLAZA.hx, Math.abs(x - PLAZA.x)) * sst(PLAZA.hz + 6, PLAZA.hz, Math.abs(z - PLAZA.z)); y = y * (1 - k) + PLAZA.y * k; }
   // the road's bed
@@ -75,8 +82,16 @@ const rimW = (z: number) => Math.max(sst(836, 852, z), sst(806, 790, z));
 /** the rounded rim: the top dips toward the edge over RIM_T metres (curling back into the hill) and the wall starts gently,
  *  its slope growing to full over RIM_R metres, both matching at the edge (no corner for the mesh to step on) */
 const RIM_T = 5, RIM_R = 7;
+/** rock bands (contact review 3: the cliff read as one smooth sheet with a ruler-straight edge): a drop v (metres under the
+ *  top) is pulled toward a terrace of 26 m steps (steep rock, then a narrower sloping ledge), the steps wandering up and down
+ *  along z so they never make level lines; none in the top 14 m (the face's own wall) and only over the fine cliff sheet */
+const TERR_H = 26;
+const terr = (v: number, z: number) => { const ph = 0.55 * Math.sin(z * 0.029 + 0.7) + 0.4 * Math.sin(z * 0.083 + 2.3), u = v / TERR_H + ph, fl = Math.floor(u), fr = u - fl;
+  // patchy: the bands fade in and out along the wall and down it, so they break into short steps instead of running as stripes
+  const patch = sst(-0.2, 0.6, Math.sin(z * 0.047 + v * 0.031 + 1.7) * Math.sin(z * 0.019 - v * 0.013 + 0.4) + 0.25 * Math.sin(z * 0.11 + v * 0.07));
+  return v + 0.5 * TERR_H * (sst(0.3, 1.0, fr) - fr) * patch * sst(14, 30, v) * sst(690, 730, z) * sst(1145, 1105, z); };
 const cannon = (x: number, z: number) => {
-  const t = crest(z), xr = x - edgeX(z), w = rimW(z), sharp = cannonSharp(x, z, t, xr);
+  const t0 = crest(z), t = 366 - terr(366 - t0, z), xr = x - edgeX(z), w = rimW(z), sharp = cannonSharp(x, z, t, xr);
   if (w <= 0) return sharp;
   // the top: lowered by a parabola, RIM_T*0.6 at the edge, rising inland at 1.2 m per metre at the edge
   if (xr >= 0) return sharp - w * (xr < RIM_T ? (0.6 * (RIM_T - xr) * (RIM_T - xr)) / RIM_T : 0);
@@ -86,13 +101,21 @@ const cannon = (x: number, z: number) => {
 };
 const cannonSharp = (x: number, z: number, t: number, xr: number) => {
   if (xr >= 0) return t + 0.22 * Math.max(0, xr - 3) * sst(3, 14, xr) * sst(740, 806, z) + 150 * sst(18, 420, xr) * sst(700, 860, z) + bump(x, z, 3) * sst(10, 40, xr);
-  const d = -xr, k = 2.75 + 0.7 * Math.sin(z * 0.045 + 0.8) * sst(4, 30, d), drop = 5 * Math.min(d, 3) + (d > 3 ? k * (d - 3) : 0) - (d > 90 ? 1.2 * (d - 90) : 0);
+  const d = -xr, k = 2.75 + 0.7 * Math.sin(z * 0.045 + 0.8) * sst(4, 30, d), drop = terr(5 * Math.min(d, 3) + (d > 3 ? k * (d - 3) : 0) - (d > 90 ? 1.2 * (d - 90) : 0), z + 0.6 * d);
   // buttresses and ribs down the wall (contact review 2: the edge seen from the lake ran ruler-straight from top to foot)
   const rib = (3.2 * Math.sin(d * 0.19 + z * 0.045) + 1.6 * Math.sin(d * 0.47 + z * 0.11 + 1.7) + 0.8 * Math.sin(d * 1.1 + z * 0.23)) * sst(5, 14, d);
   return t - drop + rib + bump(x, z, 7) * sst(3, 20, d) + 6 * Math.sin(z * 0.06 + d * 0.03) * sst(6, 30, d);
 };
+/** rock relief on Cannon's steep faces: bosses and hollows a few metres across (products of sines: no long ridges), none on
+ *  the face's own wall round the ledges, faded in with the slope so the cliff top and the forest stay as they are */
+const relief = (x: number, z: number, y: number) => {
+  const e = 1.5, sl = Math.abs(cannon(x + e, z) - cannon(x - e, z)) / (2 * e) + Math.abs(cannon(x, z + e) - cannon(x, z - e)) / (2 * e);
+  const w = sst(0.9, 1.8, sl) * sst(690, 730, z) * sst(1145, 1105, z) * sst(9, 15, Math.hypot(z - 821, Math.max(0, 352 - y)));
+  if (w <= 0) return 0;
+  return w * (1.6 * Math.sin(x * 0.37 + z * 0.21 + y * 0.11) * Math.sin(z * 0.33 - x * 0.17 + y * 0.19 + 1.3) + 0.9 * Math.sin(x * 0.71 + y * 0.29 + 0.5) * Math.sin(z * 0.63 + y * 0.23 + 2.2) + 0.45 * Math.sin(x * 1.37 + z * 0.9 + 1.1) * Math.sin(z * 1.21 - y * 0.5));
+};
 /** ground height anywhere in the notch set (set-local x, z) */
-export const groundY = (x: number, z: number) => Math.max(valley(x, z), cannon(x, z));
+export const groundY = (x: number, z: number) => { const c = cannon(x, z), v = valley(x, z); return c > v ? Math.max(v, c + relief(x, z, c)) : v; };
 /** the cliff-top ground near the face (people stand here: x 0.5 .. 14 behind the forehead) */
 export const topY = (x: number, z: number) => groundY(x, z);
 

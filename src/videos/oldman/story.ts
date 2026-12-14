@@ -182,6 +182,10 @@ const MARK = (i: number): V3 => [PROFILERS[i], PLAZA.y + 0.02, PLAZA.rowZ - PLAZ
 /** the trail crew's spot on the east shore, and David's by the lake in 2003 */
 const TRAIL: V3 = gp(80, -40), DAV: V3 = gp(24, -152);
 
+/** the surveyors' spot on their knob: on its top, 0.9 m back from where its near (camera-side, -dS) brink starts to drop */
+const KNOB_EDGE = (g0: V3, dS: V3): V3 => { const y = (k: number) => groundY(g0[0] - dS[0] * k, g0[2] - dS[2] * k);
+  let k = 0; while (k < 20 && y(k) - y(k + 0.5) < 0.25) k += 0.25; // k: where the ground starts to fall faster than 1 in 2
+  return gp(g0[0] - dS[0] * Math.max(0, k - 0.9), g0[2] - dS[2] * Math.max(0, k - 0.9)); };
 // whips inside shots, each on a caption group's start
 const H2 = snap(W(0, "to")), H3 = snap(W(0, "ninety")), H4 = snap(W(0, "and"));
 const Q2 = snap(Wc(1, "on"));
@@ -247,33 +251,43 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const c = loc(0, 0.0043, -0.004), v: V3 = nrm([0, 0.17, -0.985]), lk = add(c, 0, -0.006, 0);
     const cam = move({ pos: add(c, v[0] * 0.245 + 0.01, v[1] * 0.245, v[2] * 0.245), look: lk, fov: 40 }, { pos: add(c, v[0] * 0.235 - 0.006, v[1] * 0.235, v[2] * 0.235), look: lk, fov: 40 }, f, s.a, s.b);
     return { light: "summer", dof: 0.3, focus: c, cam, closeup: true, near: 0.01, palm: { p: H, rx: tilt, ry: yaw }, coin: { p: c, rx: tilt, ry: -PI / 2 }, subjects: [["the quarter", c, 0.012]] }; },
-  // Surveyors first spotted it in 1805:: two surveyors in the valley seen from behind and to one side, low, both turned up to
-  // the cliff, one pointing at it, the other with his compass on its staff; the mountain rising behind them with the face on
-  // its top; on "it in 1805" a whip to what they saw through the spruce: the face on the cliff top on the long lens
+  // Surveyors first spotted it in 1805:: two surveyors on the top of a granite knob on the valley floor, seen from its foot
+  // behind them on a long lens, both in profile facing screen right toward the cliff, one pointing up at the face, the other
+  // with his compass on its staff; the cliff rises behind them with the face on its top, upper right, above their heads
+  // (contact review 3: they looked at each other and off frame, with no face in their picture). On "it in 1805" a whip to
+  // what they saw: the face on the cliff top on the long lens
   surveyors: (s, f) => { const g0 = gp(SURVEY.x, SURVEY.z), dS = nrm([FC[0] - g0[0], 0, FC[2] - g0[2]]), pr: V3 = [dS[2], 0, -dS[0]];
-    if (f < SV2) { const S1 = gp(g0[0] + pr[0] * 0.55, g0[2] + pr[2] * 0.55), S2 = gp(g0[0] - pr[0] * 0.6 + dS[0] * 0.5, g0[2] - pr[2] * 0.6 + dS[2] * 0.5), staff = gp(S2[0] + pr[0] * 0.35 - dS[0] * 0.1, S2[2] + pr[2] * 0.35 - dS[2] * 0.1);
-      const p0 = add(g0, -dS[0] * 4.8 + pr[0] * 0.2, 0.95, -dS[2] * 4.8 + pr[2] * 0.2), lk = add(g0, dS[0] * 30, 3.9, dS[2] * 30);
-      const cam = slide({ a: s.a, b: SV2 }, f, p0, lk, 0.4, 52);
-      const h1 = add(staff, 0, 1.08, 0), h2 = add(staff, 0, 1.24, 0);
-      return { light: "summer", dof: 0.0, focus: head(S1), cam, tools: [{ kind: "compass", p: staff, dir: [0, 1, 0] }],
-        people: [P("surv1", S1, "smile", 0, { side: { phase: 0, mirror: true, stand: true, point: FC } }), P("surv2", S2, "smile", 0, { side: { phase: 0, mirror: true, stand: true, carry: h1, carry2: h2 } })],
-        subjects: [["a surveyor", head(S1), 0.25], ["the other surveyor", head(S2), 0.25]] }; }
+    if (f < SV2) { const M0 = KNOB_EDGE(g0, dS), S1 = gp(M0[0] - pr[0] * 0.42, M0[2] - pr[2] * 0.42), S2 = gp(M0[0] + pr[0] * 0.42 + dS[0] * 0.35, M0[2] + pr[2] * 0.42 + dS[2] * 0.35);
+      const staff = gp(S2[0] - pr[0] * 0.3 - dS[0] * 0.05, S2[2] - pr[2] * 0.3 - dS[2] * 0.05), h1 = add(staff, 0, 1.08, 0), h2 = add(staff, 0, 1.24, 0);
+      // the camera at the knob's foot, behind the pair and a little to their right, so the face sits right of them in frame
+      const camAt = (k: number): V3 => { const x = M0[0] - dS[0] * 23.5 - pr[0] * (0.9 + 0.15 * k), z = M0[2] - dS[2] * 23.5 - pr[2] * (0.9 + 0.15 * k); return [x, groundY(x, z) + 1.2, z]; };
+      const aim = (c: V3): V3 => { const mid = add(M0, 0, 1.5, 0), dF = nrm(sub(FC, c)), dM = nrm(sub(mid, c)), azF = Math.atan2(dF[0], dF[2]), azM = Math.atan2(dM[0], dM[2]);
+        const az = 0.5 * (azF + azM), el = Math.asin(dF[1]) - (2.4 * PI) / 180; return add(c, Math.sin(az) * Math.cos(el) * 100, Math.sin(el) * 100, Math.cos(az) * Math.cos(el) * 100); };
+      const c0 = camAt(-1), c1 = camAt(1), cam = move({ pos: c0, look: aim(c0), fov: 10.5 }, { pos: c1, look: aim(c1), fov: 10.5 }, f, s.a, SV2);
+      // he points up and out toward the face: a steeper arm would hide behind his own head on the card
+      const rr0 = camRight(cam), ptAt = add(S1, rr0[0] * 1.5, 1.85, rr0[2] * 1.5);
+      return { light: "summer", dof: 0.0, focus: head(S1), cam, fogNear: 700, fogFar: 4200, tools: [{ kind: "compass", p: staff, dir: [0, 1, 0] }],
+        people: [P("surv1", S1, "smile", 0, { side: { phase: 0, mirror: true, stand: true, point: ptAt } }), P("surv2", S2, "smile", 0, { side: { phase: 0, mirror: true, stand: true, carry: h1, carry2: h2 } })],
+        subjects: [["a surveyor", head(S1), 0.25], ["the other surveyor", head(S2), 0.25], ["the face", FACE_PT, 5]] }; }
     const e = add(gp(SURVEY.x + 1, SURVEY.z + 3), 0, 1.6, 0), d = nrm(sub(FC, e)), el = Math.asin(d[1]) + (0.12 * PI) / 180, az = Math.atan2(d[0], d[2]);
     const lk = add(e, Math.sin(az) * Math.cos(el) * 100, Math.sin(el) * 100, Math.cos(az) * Math.cos(el) * 100);
     // the surveyors' own eye line from the valley floor, on a medium-long lens (contact review 3: four pictures shared one low
     // view up the slab; the other two now look from out over the notch): the face high on the top of its cliff, the wall under it
-    const lk2 = add(lk, 0, -100 * Math.tan((2.8 * PI) / 180), 0);
-    const cam = move({ pos: e, look: lk2, fov: 9.2 }, { pos: add(e, 0.4, 0, 0), look: lk2, fov: 9 }, f, SV2, s.b);
-    return { light: "summer", dof: 0.0, focus: FC, cam, fogNear: 700, fogFar: 4200, subjects: [["the face", FACE_PT, 5]] }; },
+    // (contact review 3: the caption ran across the chin ledges: the face now sits whole at about 20-42 % down, a tighter lens so
+    // it reads bigger, the captions on the wall well under the chin)
+    const lk2 = add(lk, 0, -100 * Math.tan((1.3 * PI) / 180), 0);
+    const cam = move({ pos: e, look: lk2, fov: 7.2 }, { pos: add(e, 0.4, 0, 0), look: lk2, fov: 7.0 }, f, SV2, s.b);
+    return { light: "summer", dof: 0.0, focus: FC, cam, fogNear: 700, fogFar: 4200, face: "bare", subjects: [["the face", FACE_PT, 5]] }; },
   // five granite ledges on Cannon Mountain that made an old man's profile.: close round the five ledges from below their front,
   // the face high in the frame; on "that made an old man's profile" a whip to the long lens from the lake: the profile on the sky
   ledges: (s, f) => {
     if (f < L2) { const cam = orbit({ a: s.a, b: L2 }, f, FL(-3.5, -8.0, -1), 42, -34, -22, -6, -4, 42, -3.2);
-      return { light: "summer", dof: 0.02, focus: FC, cam, subjects: [["the face", FACE_PT, 5]] }; }
+      // no rods and no epoxy in 1805 (contact review 3: the rods' ends on the forehead's top read as arrows or twigs stuck in the rock)
+      return { light: "summer", dof: 0.02, focus: FC, cam, face: "bare", subjects: [["the face", FACE_PT, 5]] }; }
     // from out over the notch and a little above the face (contact review 3: not the hook's low view up the slab's edge): the
     // profile against the forest far below, the face above the captions
     const cam = move({ pos: FL(-14, 6, -45), look: FL(-4, -10.9, 0), fov: 48 }, { pos: FL(-13.4, 5.8, -43), look: FL(-4, -10.9, 0), fov: 48 }, f, L2, s.b);
-    return { light: "summer", dof: 0.0, focus: FC, cam, fogNear: 900, fogFar: 5200, subjects: [["the face", FACE_PT, 5]] }; },
+    return { light: "summer", dof: 0.0, focus: FC, cam, fogNear: 900, fogFar: 5200, face: "bare", subjects: [["the face", FACE_PT, 5]] }; },
   // 40 feet tall, 1,200 feet up.: the face in profile with a hiker on the forehead's top pointing down at it (his size against
   // its 40 feet); on "1,200 feet up" a whip to the view from the forehead's top: the brow's rock in front, and far below it the
   // lake, the forest and the highway
