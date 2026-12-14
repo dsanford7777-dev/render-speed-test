@@ -136,9 +136,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // on the lawns either side near the lens (the lettering left off: crumpled edge-on it read as holes or an eye); C (on
   // "California..."), off the car's nose quarter: the rounded glazed bow, the propeller, the door standing open, the envelope folded over it, a bush near the lens
   hook: (s0, f) => { const [i, s] = beat(s0, f, [gs(40), gs(71)]), q = REST(), m = envMid(q);
-    if (i === 0) { const H = TU("HKA", [-46, 26, 24, 0, -17, -4, 56]); // (Contact review 3: from straight above, with no lettering or car, it read as an egg or a rock) high off its tail quarter on the car side: L-8 and NAVY on the flank, the car and its door, the tail fins in an X
+    if (i === 0) { const H = TU("HKA", [-46, 26, 24, -2.5, -17, -4, 56]); // (Contact review 3: from straight above, with no lettering or car, it read as an egg or a rock) high off its tail quarter on the car side: L-8 and NAVY on the flank, the car and its door, the tail fins in an X
       return { light: "street", set: "street", dof: 0, focus: m, shadowR: 70, blimp: q, blimpCrop: true, cam: mv(s, f, CT(m, H), slide(CT(m, H), -1.5, -0.3, 0.6)), subjects: [["the blimp", flank(q, 1), 3]] }; }
-    if (i === 1) { const q = { ...REST(), plain: true }, o = gS(0, 0), H = TU("HKB", [-45, -0.5, 8, -8, 1.5, 0, 52, 3.5, -1.3, 4, 1.4]), cp = add(o, H[0], H[1], H[2]), lk = add(o, H[3], H[4], H[5]);
+    if (i === 1) { const q = { ...REST(), plain: true }, o = gS(0, 0), H = TU("HKB", [-48, -0.5, 4, -13, 1.5, -3, 58, 3.5, -1.3, 4, 1.4]), cp = add(o, H[0], H[1], H[2]), lk = add(o, H[3], H[4], H[5]);
       return { light: "street", set: "street", dof: 0, focus: m, shadowR: 80, blimp: q, blimpCrop: true, cam: mv(s, f, CT(o, H), slide(CT(o, H), -1.2, 0, -0.3)), subjects: [["the blimp", bw(q, [-12, 4, 0]), 3]],
         fore: [{ k: "bush", p: fgPt(cp, lk, H[7], H[8], gS, SET.street[0]), s: 1.0 }, { k: "bush", p: fgPt(cp, lk, H[9], H[10], gS, SET.street[0]), s: 0.9 }] }; }
     const c = carIn(q, 2.0, 1, 0), H = TU("HKC", [12, 2.4, 6, -3, -1.6, 0, 50, 4.5, 0.8, 2.8, -0.75]), cp = add(c, H[0], H[1], H[2]), lk = add(c, H[3], H[4], H[5]);
@@ -164,12 +164,19 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...the L-8 had lifted off from Treasure Island: free of the mast, rising over the field, the props turning; the two ground
   // crew in their whites close in the near ground watching it go, one waving
   // (Contact review 3: the far mast's red top sat on the right sailor's head) he stands left of the mast, between it and the car
-  liftoff: (s, f) => { const u = u01(s, f), q0 = MOORED(), q = { ...q0, p: add(q0.p, 4 * u, 10 + 16 * u * u, 0), pitch: 0.06, prop: 1 }, m0 = envMid(q0);
-    const H = TU("LO", [50, -7.6, 100, 8, -1.5, 0, 44, 5.3, -0.85, 5.8, 0.3, 3]), cp = add(m0, H[0], H[1], H[2]), lk0 = add(m0, H[3], H[4], H[5]);
+  // (Contact review 4, #4: the hangar's roofline ran across the left sailor's hair and its corner stood behind the right one's
+  // head) the lens is lifted above the sailors' heads, so the far field's edge, the hangar and the mast all stand above their
+  // hats and their heads are seen against the near grass; the camera swung round toward the nose so the hangar sits off at the
+  // right, the two men a little further apart (his wave clear of the other's head), the blimp further off and rising less
+  // steeply so it stays whole under the TREASURE ISLAND pill
+  liftoff: (s, f) => { const u = u01(s, f), q0 = MOORED(), H = TU("LO", [150, -6.9, 105, 8, -22, 0, 44, 5.3, -0.9, 5.8, -0.15, 3, 2, 5, 4.0, 0.55, 3.7, 1.05]);
+    const q = { ...q0, p: add(q0.p, 4 * u, H[12] + H[13] * u * u, 0), pitch: 0.06, prop: 1 }, m0 = envMid(q0);
+    const cp = add(m0, H[0], H[1], H[2]), lk0 = add(m0, H[3], H[4], H[5]);
     const g1 = fgPt(cp, lk0, H[7], H[8], gI, SET.island[0]), g2 = fgPt(cp, lk0, H[9], H[10], gI, SET.island[0]);
     return { light: "dawn", set: "island", dof: 0, focus: envMid(q), shadowR: 120, blimp: q,
       people: [P("crew1", g1, "smile", 0, { wave: 1, heading: Math.atan2(cp[0] - g1[0], cp[2] - g1[2]) + 0.6 }), P("crew2", g2, "smile", 0, { heading: Math.atan2(cp[0] - g2[0], cp[2] - g2[2]) + 0.6 })],
-      cam: mv(s, f, { pos: cp, look: lk0, fov: H[6] }, { pos: add(cp, 0, -0.2, 0), look: add(lk0, 0, H[11], 0), fov: H[6] }),
+      cam: mv(s, f, { pos: cp, look: lk0, fov: H[6] }, { pos: add(cp, 0.04, 0, -0.03), look: add(lk0, 0, H[11], 0), fov: H[6] }),
+      fore: [{ k: "grass", p: fgPt(cp, lk0, H[14], H[15], gI, SET.island[0]), s: 0.85 }, { k: "grass", p: fgPt(cp, lk0, H[16], H[17], gI, SET.island[0]), s: 0.75 }],
       subjects: [["the blimp", flank(q, 1), 3], ["the sailors", head(g1, 1.45), 0.25]] }; },
   // ...to hunt for Japanese submarines.: inside the car, from the right side across it: Adams waist-up in profile at the left
   // windows, binoculars to his eyes, scanning the sea far below. (Contact review 3, round 4: the binoculars floated at his eye
@@ -218,7 +225,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: move(c0, { ...c0, pos: add(sp, H[0] * H[7], H[1] * H[7], H[2] * H[7]) }, f, s.a, s.b, (x) => smooth(x) * 0.9 + 0.1 * x), subjects: [["the blimp", m, 4], ["the slick", sp, 20]] }; },
   // Hours later, the blimp drifted in and bumped down on a beach.: from up the sand, the whole blimp coming in nose first over
   // the surf and its car bumping down; the two surf fishermen with their rods close in the near ground, turned to it
-  beach: (s, f) => { const fb = Wc(5, "bumped") + 6, q = beachPose(f, s.a, fb), qe = beachPose(fb, s.a, fb), me = envMid(qe), H = TU("BE", [100, 2.2, -8, 0, 3, 0, 52, 5.2, -0.35, 6.0, 0.45]);
+  beach: (s, f) => { const fb = Wc(5, "bumped") + 6, q = beachPose(f, s.a, fb), qe = beachPose(fb, s.a, fb), me = envMid(qe), H = TU("BE", [110, 3.4, -8, -2, -19, -5, 52, 5.2, -0.35, 6.0, 0.45, 4.4, -0.8, 4.6, 0.85]);
     const cp = add(me, H[0], H[1] - me[1] + BEACH[1], H[2]), lk = add(me, H[3], H[4] - me[1] + 6, H[5]), w1 = fgPt(cp, lk, H[7], H[8], gC, SET.coast[0]), w2 = fgPt(cp, lk, H[9], H[10], gC, SET.coast[0]);
     // (Contact review 3: the blond man's rod ran up behind the other man's head, and both hands sat under the caption) each rod
     // is held at chest height and leans outward, away from the other man: the left man's to the frame's left (+z), the right
@@ -229,6 +236,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("fish1", w1, "shock", 0, { side: { phase: 0, mirror: true, stand: true, carry: r1[0] } }), P("fish2", w2, "shock", 0, { side: { phase: 0, mirror: true, stand: true, carry: r2[0] } })],
       props: [{ k: "rod", p: r1[0], q: r1[1] }, { k: "rod", p: r2[0], q: r2[1] }],
       cam: { pos: L3(cp, lk, 0.015 * smooth(u01(s, f))), look: lk, fov: H[6], roll: 0 },
+      // (Contact review 4, #10: the blimp sat behind both men's heads, the nose in the Like column) the lens stands higher and
+      // looks a little down, so the whole envelope rides clear above the hats and the nose stays left of the column; dune grass
+      // near the lens at both bottom corners keeps the bottom fifth from being bare sand
+      fore: [{ k: "grass", p: fgPt(cp, lk, H[11], H[12], gC, SET.coast[0]), s: 0.45 }, { k: "grass", p: fgPt(cp, lk, H[13], H[14], gC, SET.coast[0]), s: 0.4 }],
       subjects: [["the blimp", flank(q, 1), 3], ["the fishermen", head(w1, 1.45), 0.25]] }; },
   // Two fishermen grabbed its lines, but it tore free: side-on, the car hanging low over the sand with its two handling lines
   // knotted to the bow ring under its nose; the two fishermen near us leaning back hauling on them, facing it; on "tore" the

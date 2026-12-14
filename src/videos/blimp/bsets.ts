@@ -239,7 +239,7 @@ export function buildSets(): Sets {
     skies.island = skyCyl(island, skyTex("dawn", true, true), "#4e5c90", ox, 0);
     const gm = smoothGround(lam("blIslG", () => ({ color: "#ffffff", vertexColors: true })), 0.04, 0.06, "blIslG");
     const gs = sheet(-340, 340, -300, 300, 170, 150, (x, z) => islandY(x, z), 10);
-    colourSheet(gs, (x, y, z, o) => { const r = Math.hypot(x * 0.8, z); o.set("#a8a296"); if (r > 120) o.lerp(hex("#8a9a5a"), 0.7); if (r > 258) o.set("#8a8278"); void y; });
+    colourSheet(gs, (x, y, z, o) => { const r = Math.hypot(x * 0.8, z); o.set("#a8a296"); o.lerp(hex("#8a9a5a"), 0.7 * sstep(95, 175, r)); /* (Contact review 4, #4) the apron fades into the grass: its hard edge ran level with the sailors' hair */ if (r > 258) o.set("#8a8278"); void y; });
     gs.translate(ox, 0, 0); { const m = new THREE.Mesh(gs, gm); m.receiveShadow = true; m.layers.set(NOINK); island.add(m); }
     // the mooring mast: a tapered steel tower, four legs and their braces, a cup at the top; painted red and white bands
     { const mm = lam("blMastR", () => ({ color: "#b8463a" })), mw = lam("blMastW", () => ({ color: "#e8e4dc" })); const T = new THREE.Group();

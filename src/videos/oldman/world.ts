@@ -329,6 +329,9 @@ export class OmWorld {
         (S.userData.set as (th: number) => void)(st.slip ?? 0); }
       // seen from far above, the plaza's pad and the bridge read as two white cards floating by the lake (contact review 3)
       N.plaza.visible = !st.far; N.bridge.visible = !st.far;
+      // one profiler alone (St3.solo): the others and their markers are left out of a close view in which they could only be
+      // cut by the frame's edge
+      N.profilers.forEach((g, i) => { g.visible = st.solo === undefined || st.solo === i; N.markers[i].visible = g.visible; });
       N.clouds.forEach((m) => { m.visible = !!st.clouds; m.quaternion.copy(cam.quaternion); m.position.x += 0; });
       if (st.clouds) N.clouds.forEach((m, i) => { m.position.x = SET.notch[0] - 260 + 90 * i + ((f * 0.35 + i * 37) % 120) - 60; });
       N.lake.U.uTime.value = f / FPS; N.lake.U.uSky.value.set(light === "grey" ? "#a8aeb2" : light === "morning" ? "#b8c6d2" : "#a8c4dc"); }
