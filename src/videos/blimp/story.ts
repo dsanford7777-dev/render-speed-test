@@ -319,9 +319,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // the LIFE RAFT pill; B (on "The radio worked"), the radio close: its lit tuning band and red lamp, the headset and the hand
   // microphone hung beside it
   raft: (s0, f) => { const [i, s] = beat(s0, f, [gs(Wc(9, "the", 3))]), q = REST();
-    if (i === 0) { const rf = carIn(q, -2.95, 0.3, 0.25), H = TU("RF", [-1.25, 2.1, 0.5, -2.95, 0.2, 0.25, 70]);
+    // (Contact review 3: the jacket board was cut by the left edge and gave the missing-jackets reveal away, and the lower third
+    // was bare floor) from the forward-left corner looking diagonally aft and down, so the raft's long diagonal stands up the
+    // frame and reaches the bottom fifth; the board is left out of this shot (noBoard)
+    if (i === 0) { const rf = carIn(q, -2.95, 0.3, 0.25), H = TU("RF", [-2.5, 2.1, -0.28, -3.15, 0.45, 0.67, 75]); // the LIFE RAFT pill stands from the beat's first frame and "So was the life raft" is muted under it (the raft fills the caption band)
       const c0: Shot = { pos: carIn(q, H[0], H[1], H[2]), look: carIn(q, H[3], H[4], H[5]), fov: H[6] };
-      return { light: "street", set: "street", dof: 0.25, focus: rf, shadowR: 30, blimp: { ...q, inside: true }, blimpCrop: true, near: 0.05, cam: mv(s, f, c0, push(c0, 0.06)), subjects: [["the life raft", rf, 0.2]] }; }
+      return { light: "street", set: "street", dof: 0.25, focus: rf, shadowR: 30, blimp: { ...q, inside: true, noBoard: true }, blimpCrop: true, near: 0.05, cam: mv(s, f, c0, push(c0, 0.06)), subjects: [["the life raft", rf, 0.2]] }; }
     const rd = carIn(q, 0.8, 1.11, -CAR_W / 2 + 0.47), H = TU("RD", [0.85, 1.55, 0.75, 0.92, 1.05, -0.95, 78]);
     const c0: Shot = { pos: carIn(q, H[0], H[1], H[2]), look: carIn(q, H[3], H[4], H[5]), fov: H[6] };
     return { light: "street", set: "street", dof: 0.25, focus: rd, shadowR: 30, blimp: { ...q, inside: true, hung: true }, blimpCrop: true, near: 0.05, cam: mv(s, f, c0, push(c0, 0.08)), subjects: [["the radio", rd, 0.2]] }; },
@@ -329,9 +332,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // two empty seats, the stowed packs, the radio, the open door with the street outside; B (on "and their life jackets"), close
   // on the board by the door where the two life jackets hung: two empty hooks under their stencilled outlines
   missing: (s0, f) => { const [i, s] = beat(s0, f, [gs(Wc(10, "and"))]), q = REST();
-    if (i === 0) { const c = carIn(q, 1.4, 0.8, -0.2), H = TU("MS", [3.0, 1.9, 0.5, 0.6, 0.6, -0.2, 62]);
+    if (i === 0) { const c = carIn(q, 1.4, 0.8, -0.2), H = TU("MS", [3.0, 1.9, 0.0, 0.0, 0.3, -0.5, 70]); // (Contact review 3: the raft bag was cut by the left edge) wider, from the windscreen's middle, so the raft and the radio are whole; the jacket board (the next beat's reveal, here a sideways sliver at the edge) is left out
       const c0: Shot = { pos: carIn(q, H[0], H[1], H[2]), look: carIn(q, H[3], H[4], H[5]), fov: H[6] };
-      return { light: "street", set: "street", dof: 0.25, focus: c, shadowR: 30, blimp: { ...q, inside: true, hung: true }, blimpCrop: true, near: 0.05, cam: mv(s, f, c0, slide(c0, -0.08, 0, -0.04)), subjects: [["the empty seats", c, 0.2]] }; }
+      return { light: "street", set: "street", dof: 0.25, focus: c, shadowR: 30, blimp: { ...q, inside: true, hung: true, noBoard: true }, blimpCrop: true, near: 0.05, cam: mv(s, f, c0, slide(c0, -0.08, 0, -0.04)), subjects: [["the empty seats", c, 0.2]] }; }
     const jb = carIn(q, -2.25, 0.62, CAR_W / 2 - 0.06), H = TU("MB", [-2.25, 0.8, -0.55, -2.25, 0.6, 0.9, 50]);
     const c0: Shot = { pos: carIn(q, H[0], H[1], H[2]), look: carIn(q, H[3], H[4], H[5]), fov: H[6] };
     return { light: "street", set: "street", dof: 0.2, focus: jb, shadowR: 30, blimp: { ...q, inside: true, jackets: true }, blimpCrop: true, near: 0.05,
@@ -414,7 +417,7 @@ export const ITEMS = (): Item[] => ([
   { key: "adams", kind: "pill", text: "CHARLES ADAMS", sub: "Ensign", f0: Wc(2, "ensign"), f1: B("adams"), y: 21, size: 80, tail: true },
   { key: "charge", kind: "pill", text: "DEPTH CHARGE", f0: Wc(6, "depth"), f1: gs(Wc(6, "and")), y: 30, size: 80, tail: true },
   { key: "chutes", kind: "pill", text: "PARACHUTES", f0: Wc(9, "parachutes"), f1: B("chutes"), y: 24, size: 80, tail: true },
-  { key: "raft", kind: "pill", text: "LIFE RAFT", f0: Wc(9, "life"), f1: gs(Wc(9, "the", 3)), y: 30, size: 80, tail: true },
+  { key: "raft", kind: "pill", text: "LIFE RAFT", f0: Wc(9, "so"), f1: gs(Wc(9, "the", 3)), y: 30, size: 80, tail: true },
   { key: "pens", kind: "pill", text: "PENSACOLA, FLORIDA", sub: "National Naval Aviation Museum", f0: Wc(15, "national"), f1: B("museum"), y: 21, size: 70 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   .map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }))
@@ -428,5 +431,5 @@ export const SUB = 58;
 const MW = (seg: number, first: string, last: string): [number, number] => { const ws = words().filter((x) => x.seg === seg), i0 = ws.findIndex((x) => norm(x.w) === norm(first));
   const i1 = ws.findIndex((x, k) => k >= i0 && norm(x.w) === norm(last)); return [Math.round(ws[i0].s * FPS), Math.round(ws[i1].s * FPS) + 1]; };
 export const CAPTION_MUTE: [number, number][] = [MW(1, "august", "1942"), MW(1, "treasure", "island"), MW(2, "lieutenant", "cody"), MW(2, "ensign", "adams"),
-  MW(6, "depth", "charges"), MW(9, "parachutes", "parachutes"), MW(9, "life", "raft"), MW(15, "national", "florida")];
+  MW(6, "depth", "charges"), MW(9, "parachutes", "parachutes"), MW(9, "so", "raft"), MW(15, "national", "florida")];
 void VOICE_END; void kickWave; void MAST_H; void ISLAND_Y; void St;
