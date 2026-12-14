@@ -67,7 +67,7 @@ export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?
   side?: { phase: number; mirror: boolean; stride?: number; carry?: V3; carry2?: V3; stand?: boolean; point?: V3; sit?: boolean } };
 export type CardKind = "emblem" | "coin";
 export type Card = { kind: CardKind; p: V3; spin: number; s: number };
-export type Tool = { kind: "compass" | "trowel" | "wand" | "broom" | "sledge" | "tank" | "wrench" | "drill" | "mist" | "caulk" | "jet" | "splash"; p: V3; dir: V3;
+export type Tool = { kind: "compass" | "trowel" | "wand" | "broom" | "scrub" | "sledge" | "tank" | "wrench" | "drill" | "mist" | "caulk" | "jet" | "splash"; p: V3; dir: V3;
   /** which way the tool's local +z points (its roll about dir), e.g. a caulking gun's barrel side, its grip hanging opposite */
   up?: V3;
   /** stretch along dir (the jet: its length in metres) */
@@ -77,10 +77,13 @@ export type St3 = {
   cam: Cam; dof?: number; focus?: V3; closeup?: boolean; near?: number; shadowR?: number; sun?: V3; fogNear?: number; fogFar?: number;
   /** the face: on with everything the caretakers added (default), "1916" (the tie rods only), "bare" (no rods), "gone" */
   face?: "gone" | "bare" | "1916";
+  /** false: the crack across the forehead's top and its epoxy fill left out (the crew's close view down onto the top, where it
+   *  read as a ruled line or a hose lying on the rock) */
+  crack?: boolean;
   /** false: the rods' hardware left out (the crack, the epoxy and the moss stay) */
   rods?: boolean;
-  /** the moss patches on the forehead's top (only where the caretakers spray it off) */
-  moss?: boolean;
+  /** the moss patches on the forehead's top (only where the caretakers spray it off); "crew": also the crew's wider patches */
+  moss?: boolean | "crew";
   /** a paler, wider contact shadow under people (close views down onto bare rock, where the dark blob read as a hole) */
   softShadow?: boolean;
   /** the chamber's flags (1945 only) */
@@ -411,15 +414,29 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = move({ pos: FL(0.4, 1.6, -5.2), look: FL(-1.5, 0.4, -1.4), fov: 46 }, { pos: FL(0.2, 1.55, -4.9), look: FL(-1.5, 0.4, -1.4), fov: 46 }, f, EP2, s.b);
     return { light: "summer", dof: 0.04, focus: w0, cam, rods: false, moss: true, softShadow: true, tools: [{ kind: "wand", p: w0, dir: wd }, { kind: "jet", p: nz, dir: wd, len: Math.hypot(...sub(moss, nz)) }, { kind: "splash", p: moss, dir: [0, 1, 0] }, { kind: "tank", p: FL(-0.55, TOPY, 0.45), dir: [0, 1, 0] }], grips: [w0, w1], gripR: 0.024,
       people: [P("niels", T.p, "smile", 0, { mode: "kneel", y0: T.y0, heading: yawTo(T.p, cam.pos), hw: [w0, w1] })], subjects: [["Niels", head(T.p, 1.05), 0.25], ["the moss", moss, 0.2]] }; },
-  // The crew called it the Old Man's shave and a haircut.: two of the crew laughing on the forehead's top, seen from the cliff
-  // top behind them: one sweeping the loosened moss off with a broom, the other laughing beside him; beyond them the brow's
-  // edge and the notch far below, the far ridge across it
-  crew: (s, f) => { const C1 = onTop(-1.0, -2.3), C2 = onTop(-0.2, -3.5);
-    const g1: V3 = FL(-1.45, 0.85, -2.55), bd = nrm([0.35, 1, 0.12]), g2 = add(g1, ...sc(bd, 0.32));
-    const cam = orbit(s, f, FL(-0.6, 0, -2.8), 4.4, 76, 68, 0.85, 0.8, 50, 1.15);
-    return { light: "summer", dof: 0.0, focus: head(C1.p), cam, rods: false, moss: true, tools: [{ kind: "broom", p: g1, dir: bd }], grips: [g1, g2], gripR: 0.024,
-      people: [P("crew1", C1.p, "beam", 0.3, { y0: C1.y0, heading: yawTo(C1.p, cam.pos), hw: [g1, g2] }), P("crew2", C2.p, "laugh", -0.4, { y0: C2.y0, heading: yawTo(C2.p, cam.pos) })],
-      subjects: [["a crewman", head(C1.p), 0.25], ["the other crewman", head(C2.p), 0.25]] }; },
+  // The crew called it the Old Man's shave and a haircut.: the crew at work on the forehead's top, seen from above and in front
+  // of them on the cliff top: the orange-cap man pushes a push broom through the loosened moss (both hands on its handle, a
+  // heap of moss ahead of its bristles), the blue-cap man kneels beyond the crack scrubbing a moss patch with a hand brush,
+  // both laughing; beyond them the brow's edge and the notch far below, the far ridge across it (contact review 3: both men
+  // stood idle, the broom's head read as a shovel, one hand dot floated, the tan cap read as a bald head, the low camera left
+  // the crack as a ruled line behind their feet and the bottom quarter bare)
+  crew: (s, f) => { const c = FL(-0.6, 0.2, -1.9), O = (k: number) => orbit(s, k, c, 4.8, 138, 131, 2.9, 2.8, 42, 0.45), cam = O(f);
+    // the people and the tools are placed from the shot's middle camera, so they stay put while it swings
+    const m = O(midOf(s.a, s.b)), r = camRight(m), tw = nrm([m.pos[0] - c[0], 0, m.pos[2] - c[2]]);
+    const at = (dr: number, dt: number) => onTop(-0.6 + r[0] * dr + tw[0] * dt, -1.9 + r[2] * dr + tw[2] * dt);
+    const C1 = at(-0.6, 0), C2 = at(0.45, -0.75);
+    // the broom: its bristles on the moss ahead of him, the handle leaning back to him and across his body, a hand either side
+    const H = add(C1.p, r[0] * 0.47 + tw[0] * 0.75, 0.005, r[2] * 0.47 + tw[2] * 0.75), bd = nrm([-r[0] * 0.45 - tw[0] * 0.5, 0.8, -r[2] * 0.45 - tw[2] * 0.5]);
+    const g1 = add(H, ...sc(bd, 0.9)), g2 = add(g1, ...sc(bd, 0.4));
+    // the hand brush on the moss at his left side (on his right it stood in the Like / Share column)
+    const b2 = add(C2.p, -r[0] * 0.3 + tw[0] * 0.1, 0.1, -r[2] * 0.3 + tw[2] * 0.1);
+    // the red toolbox on the rock in front (placed from the middle camera, on the forehead's top)
+    const tb = fgAt(m, "toolbox", 3.3, -0.3, 0.4);
+    return { light: "summer", dof: 0.0, focus: head(C1.p), cam, rods: false, crack: false, moss: "crew", softShadow: true,
+      tools: [{ kind: "broom", p: g1, dir: bd, up: tw }, { kind: "scrub", p: b2, dir: [0, 1, 0], up: tw }], grips: [g1, g2, b2], gripR: 0.024,
+      fg: [{ ...tb, p: [tb.p[0], FACE.y + TOPY - 0.09, tb.p[2]] as V3 }],
+      people: [P("crew1", C1.p, "beam", 0.3, { y0: C1.y0, heading: yawTo(C1.p, cam.pos), hw: [g1, g2] }), P("crew2", C2.p, "laugh", -0.4, { mode: "kneel", y0: C2.y0, heading: yawTo(C2.p, cam.pos), hw: [b2] })],
+      subjects: [["a crewman", head(C1.p), 0.25], ["the other crewman", head(C2.p, 1.05), 0.25]] }; },
   // His son David took over.: on the cliff top, David (white hard hat, brown work jacket) on the right beside his father, both
   // smiling, the hoist between them
   david: (s, f) => { const c0 = FL(5.6, 0, 0.0), cam = orbit(s, f, c0, 4.6, 156, 150, 1.35, 1.3, 46, 1.2), r = camRight(cam);

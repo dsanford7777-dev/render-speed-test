@@ -206,7 +206,7 @@ export const buildRods = (gone: boolean): THREE.Group => {
   if (!gone) {
     const zig = (z0: number, z1: number, n: number, x: number, y: number) => Array.from({ length: n + 1 }, (_, k) => V(x + 0.07 * Math.sin(k * 2.3) + 0.035 * Math.sin(k * 5.1), y, z0 + ((z1 - z0) * k) / n));
     const cr = seam(zig(-3.6, 3.4, 16, -0.95, 0.135), 0.045, crackM); cr.name = "crack"; G.add(cr);
-    const fill = seam(zig(-2.6, 2.2, 11, -0.95, 0.16), 0.03, M("omEpoxyF", "#8e8a82")); fill.name = "epoxy"; G.add(fill);
+    const fill = seam(zig(-2.6, 2.2, 11, -0.95, 0.16), 0.03, M("omEpoxyF", "#8e8a82")); fill.name = "fill"; G.add(fill);
     LEDGE_Y.slice(1, 5).forEach((y, j) => { const zf = Math.max(LEDGE_FRONT(j), LEDGE_FRONT(j + 1)) - 0.12, x0 = -3.4, x1 = 1.4;
       const pts = Array.from({ length: 9 }, (_, k) => V(x0 + ((x1 - x0) * k) / 8, y + 0.07 * Math.sin(k * 1.9 + j), zf + 0.05 * Math.sin(k * 2.7)));
       const m = seam(pts, 0.05, ep); m.name = "epoxy"; G.add(m); }); }
@@ -214,6 +214,13 @@ export const buildRods = (gone: boolean): THREE.Group => {
   // moss on the forehead's top near the brow (dark green patches lying on the rock; the caretakers sprayed it off)
   if (!gone) { const l: Fol = []; for (let i = 0; i < 16; i++) { const a = i * 2.4, r = 0.12 + 0.5 * rr(i * 3.3); l.push({ g: rockGeo(0.09 + 0.07 * rr(i * 4.4), i + 950, 1, 0.35), m: M4(-0.7 + r * Math.cos(a) * 0.6, 0.175, -1.6 + r * Math.sin(a), rr(i) * 6, 1), tint: 0.85 + 0.3 * rr(i) }); }
     const mo = new THREE.Mesh(mergeFacets(l), M("omMoss", "#55683a")); mo.name = "moss"; G.add(mo); }
+  // the crew's wider moss (crew shot only, st.moss "crew"): ragged mats of small dark tufts where one man pushes his broom and
+  // the other scrubs on his knees, and a little heap of loosened moss pushed up ahead of the broom
+  if (!gone) { const l: Fol = [], spots: [number, number, number, number][] = [[-0.33, -1.45, 0.5, 46], [-0.6, -2.15, 0.4, 28], [-0.95, -2.45, 0.42, 30], [0.35, -1.05, 0.4, 26], [0.55, -2.0, 0.36, 22], [-1.3, -1.0, 0.4, 24], [0.9, -0.3, 0.4, 20]];
+    let n = 0; spots.forEach(([cx, cz, R, k], j) => { for (let i = 0; i < k; i++, n++) { const a = i * 2.39 + j, r = R * Math.sqrt((i + 0.5) / k) * (0.8 + 0.4 * rr(n * 2.9));
+      l.push({ g: rockGeo(0.045 + 0.035 * rr(n * 4.1 + 7), n + 1700, 1, 0.3), m: M4(cx + r * Math.cos(a), 0.17, cz + r * Math.sin(a) * 0.8, rr(n) * 6, 1, 0.55), tint: 0.75 + 0.4 * rr(n * 1.3) }); } });
+    for (let i = 0; i < 9; i++) l.push({ g: rockGeo(0.06 + 0.025 * rr(i + 40), i + 1800, 1, 0.8), m: M4(0.04 + 0.08 * Math.cos(i * 2.1), 0.18, -1.2 + 0.05 * Math.sin(i * 2.1), rr(i) * 6, 1), tint: 0.7 + 0.3 * rr(i * 2.7) });
+    const mo = new THREE.Mesh(mergeFacets(l), M("omMoss2", "#435530")); mo.name = "moss2"; G.add(mo); }
   G.traverse((o) => { o.castShadow = false; }); return noInk(G);
 };
 

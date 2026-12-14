@@ -61,9 +61,10 @@ export const OUT: Record<string, Who> = {
   david: who({ jacket: "#8a6038", pants: "#3a3a44", boots: "#3a2a1e", hat: "hardhat", cap: "#f2f0ea", skin: "#f0c8a4", hair: "#5a3e28", buttons: "#5a3e22", shirt: "#8a6038", sleeve: "#8a6038", browLow: true, browUnderBrim: true } as Outfit, 7032, "david"),
   // David in 2003, at the lake: the same man in the same brown work jacket and white hard hat (one costume per character)
   david03: who({ jacket: "#8a6038", pants: "#3a3a44", boots: "#3a2a1e", hat: "hardhat", cap: "#f2f0ea", skin: "#f0c8a4", hair: "#5a3e28", buttons: "#5a3e22", shirt: "#8a6038", sleeve: "#8a6038", browLow: true, browUnderBrim: true } as Outfit, 7032, "david03"),
-  // the volunteer crew: an orange cap and a grey T-shirt; a tan bucket hat and an olive shirt
+  // the volunteer crew: an orange cap and a grey T-shirt; a royal-blue cap and an olive shirt (contact review 3: his pale tan
+  // cap was close to his skin and read as a bald head with a stripe)
   crew1: who({ jacket: "#8a8c90", pants: "#3a4a6a", boots: "#3a2a1e", hat: "cap", cap: "#d8702a", skin: "#f0caa4", hair: "#3a2a1e", buttons: "#8a8c90", shirt: "#8a8c90", sleeve: "#8a8c90" } as Outfit, 7041, "crew1"),
-  crew2: who({ jacket: "#6a7040", pants: "#5a4e3e", boots: "#3a2a1e", hat: "cap", cap: "#c8b080", skin: "#e8bc96", hair: "#8a6a44", moustache: "#8a6a44", buttons: "#6a7040", shirt: "#6a7040", sleeve: "#6a7040" } as Outfit, 7042, "crew2"),
+  crew2: who({ jacket: "#6a7040", pants: "#5a4e3e", boots: "#3a2a1e", hat: "cap", cap: "#2f5aa8", skin: "#e8bc96", hair: "#8a6a44", moustache: "#8a6a44", buttons: "#6a7040", shirt: "#6a7040", sleeve: "#6a7040" } as Outfit, 7042, "crew2"),
   // the state park trail crew, May 3, 2003: forest-green park shirts, tan trousers, orange hard hats
   // (contact review 2: a park cue) a ranger's tan campaign hat with a brown band over the forest-green park uniform
   trail1: who({ jacket: "#2e5a3a", pants: "#a8946a", boots: "#3a2a1e", hat: "broad", cap: "#c8a870", band: "#5a3a22", hatLevel: true, skin: "#f0caa4", hair: "#4a3424", buttons: "#c8a050", shirt: "#2e5a3a", sleeve: "#2e5a3a", browLow: true, browUnderBrim: true } as Outfit, 7051, "trail1"),
@@ -214,7 +215,18 @@ export class OmWorld {
       new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.03, 18).translate(0, 1.38, 0), brass), new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.12, 0.03).translate(-0.09, 1.42, 0), brass), new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.12, 0.03).translate(0.09, 1.42, 0), brass)]);
     tool("trowel", [new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.12, 8).translate(0, 0.0, 0), wood), new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.2, 0.01).translate(0, 0.16, 0), steel)]);
     tool("wand", [new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.62, 6).translate(0, 0.25, 0), dark), new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.012, 0.07, 8).translate(0, 0.58, 0), brass)]);
-    tool("broom", [new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.3, 8).translate(0, 0.15, 0), wood), new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.16, 0.06).translate(0, -0.55, 0), M("omBristle", "#c8a050"))]);
+    // the push broom (crew): origin at the lower hand, the handle along +y, its head 0.9 m down the handle: a dark wooden block
+    // across the handle's foot (along local x; Tool.up turns its broad side to the camera), a metal brace, and a thick row of
+    // dark bristles under it (contact review 3: a yellow block in the handle's plane read as a shovel or a sign)
+    { const bris = M("omBristle2", "#2e2620"), blockM = M("omBroomB", "#6a4426");
+      const tufts: THREE.Mesh[] = []; for (let i = 0; i < 9; i++) tufts.push(new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.1, 0.07).translate(-0.2 + i * 0.05, -0.85, 0), bris));
+      tool("broom", [new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.3, 8).translate(0, -0.13, 0), wood), new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.07, 0.09).translate(0, -0.775, 0), blockM),
+        new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.03, 0.08).translate(0, -0.81, 0), bris), ...tufts,
+        new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.3, 6).rotateZ(0.9).translate(0.09, -0.68, 0.03), steel), new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.3, 6).rotateZ(-0.9).translate(-0.09, -0.68, 0.03), steel)]); }
+    // a hand scrub brush (crew): origin at the hand on its back, a curved wooden back over a block of dark bristles
+    { const bris = M("omBristle2", "#2e2620"), blockM = M("omBroomB", "#6a4426");
+      tool("scrub", [new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.05, 0.1).translate(0, -0.03, 0), blockM), new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.16, 10).rotateZ(Math.PI / 2).translate(0, 0.0, 0), blockM),
+        new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.06, 0.085).translate(0, -0.085, 0), bris)]); }
     tool("sledge", [new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.022, 0.8, 8).translate(0, 0.2, 0), wood), new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.09, 0.09).translate(0, 0.62, 0), dark)]);
     tool("wrench", [new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.9, 8).translate(0, 0.25, 0), steel), new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.06, 0.05).translate(0, 0.72, 0), steel), new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.14, 0.05).translate(-0.08, 0.8, 0), steel), new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.14, 0.05).translate(0.08, 0.8, 0), steel)]);
     tool("drill", [new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.7, 8).translate(0, -0.2, 0), steel), new THREE.Mesh(new THREE.ConeGeometry(0.028, 0.06, 8).rotateX(Math.PI).translate(0, -0.58, 0), steel)]);
@@ -283,7 +295,7 @@ export class OmWorld {
       const hw = st.rods !== false;
       const bare = st.face === "bare";
       const slipping = st.slip != null;
-      for (const o of N.rodsOn.children) o.visible = o.name === "crack" ? !slipping : bare ? false : o.name === "moss" ? !!st.moss : o.name === "epoxy" ? st.face !== "1916" : hw && (o.name !== "later" || st.face !== "1916");
+      for (const o of N.rodsOn.children) o.visible = (o.name === "crack" || o.name === "fill") && st.crack === false ? false : o.name === "crack" ? !slipping : bare ? false : o.name === "moss" ? !!st.moss : o.name === "moss2" ? st.moss === "crew" : o.name === "epoxy" || o.name === "fill" ? st.face !== "1916" : hw && (o.name !== "later" || st.face !== "1916");
       // the slipping forehead: the forehead cut along its crack, its brow tipped out on its bottom front edge (the open crack is
       // the gap behind it, so the drawn crack is hidden); every other shot shows the whole forehead
       { const L0 = N.ledges.children[0], S = N.ledges.getObjectByName("slip")!; L0.visible = !slipping; S.visible = slipping; N.ledges.getObjectByName("core")!.visible = !slipping;
