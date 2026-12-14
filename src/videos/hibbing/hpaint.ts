@@ -71,7 +71,7 @@ export const hotelTex = (wm: number, hm: number) => { const PX = 40, W = Math.ro
 
 /** the face of a building sawn in two: the floors' joists, plaster walls of the rooms, a staircase, wallpaper strips */
 export const cutTex = (wm: number, hm: number) => { const PX = 48, W = Math.round(wm * PX), H = Math.round(hm * PX);
-  return ctex("hbCut2" + wm + "_" + hm, W, H, (g, r) => {
+  return ctex("hbCut3" + wm + "_" + hm, W, H, (g, r) => {
     // the sawn end of a building: its rooms open to the air, floor by floor (wallpaper, a door to the next room, a picture,
     // a hanging lamp), thick sawn floors between them, the raw stud ends at both edges
     g.fillStyle = "#c8b08a"; g.fillRect(0, 0, W, H);
@@ -91,6 +91,11 @@ export const cutTex = (wm: number, hm: number) => { const PX = 48, W = Math.roun
       // the sawn floor: joists and boards, light sawn wood with dark joist ends
       g.fillStyle = "#d8bc8a"; g.fillRect(0, y0 + fh - slab, W, slab); g.fillStyle = "#8a6440"; for (let s = 10; s < W; s += 30) g.fillRect(s, y0 + fh - slab + 6, 14, slab - 12); }
     g.fillStyle = "#d8bc8a"; g.fillRect(0, 0, W, slab * 0.5); g.fillStyle = "#e0cca4"; g.fillRect(0, 0, 0.2 * PX, H); g.fillRect(W - 0.2 * PX, 0, 0.2 * PX, H);
+    // the outer walls' clapboard shell round the sawn face (the same cream siding as the building's sides, so both pieces read
+    // as halves of one building), with its corner board
+    const shell = 0.35 * PX; g.fillStyle = "#e8dcc0"; g.fillRect(0, 0, shell, H); g.fillRect(W - shell, 0, shell, H); g.fillRect(0, 0, W, shell * 0.8);
+    g.fillStyle = "#b8ac92"; for (let y = 8; y < H; y += 12) { g.fillRect(0, y, shell, 2); g.fillRect(W - shell, y, shell, 2); }
+    g.fillStyle = "#4a5a6a"; g.fillRect(shell - 5, 0, 5, H); g.fillRect(W - shell, 0, 5, H);
   }); };
 
 /** crawler tread: dark steel plates with raised grousers */

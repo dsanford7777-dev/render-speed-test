@@ -14,7 +14,7 @@ import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { Horse, COATS } from "../hayes/horse";
 import { V3, FPS, SUN, groundY, SetKey } from "./place";
-import { buildTown, buildRoad, buildSouth, buildToday, buildRoom, houseGroup, cutPiece, cribbing, crawler, tractor, ruinGroup, winBox, HOUSES, TownSet, RoadSet, SouthSet, TodaySet, RoomSet, RoomKind } from "./hsets";
+import { buildTown, buildRoad, buildSouth, buildToday, buildRoom, houseGroup, cutPiece, cribbing, crawler, tractor, shovel, ruinGroup, winBox, HOUSES, TownSet, RoadSet, SouthSet, TodaySet, RoomSet, RoomKind } from "./hsets";
 import { signTex } from "./cpaint";
 import { bookTex } from "./hpaint";
 import { ctex } from "../bridge/paint";
@@ -80,7 +80,7 @@ const SUc = 0.00216;
 const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
 
 /** papers people hold: a lined notice, the deed, a bundle of banknotes, the history book (open) */
-const noticeTex = () => ctex("hbNotice", 432, 558, (g) => { g.fillStyle = "#f2ead6"; g.fillRect(0, 0, 432, 558); g.fillStyle = "#2a1e16"; g.fillRect(40, 40, 352, 26); for (let y = 110; y < 500; y += 30) g.fillRect(40, y, 300 - ((y * 13) % 70), 8); });
+const noticeTex = () => ctex("hbNotice2", 432, 558, (g) => { g.fillStyle = "#f2ead6"; g.fillRect(0, 0, 432, 558); g.fillStyle = "#2a1e16"; g.fillRect(60, 44, 312, 20); g.fillStyle = "#5a4a3a"; for (let y = 104; y < 500; y += 28) g.fillRect(48, y, 320 - ((y * 13) % 70), 5); });
 const moneyTex = () => ctex("hbMoney", 400, 200, (g) => { g.fillStyle = "#5a7a4a"; g.fillRect(0, 0, 400, 200); g.fillStyle = "#cfe0b8"; g.fillRect(14, 14, 372, 172); g.fillStyle = "#3a5a2a"; g.font = "900 130px Montserrat, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("$", 200, 104); g.strokeStyle = "#3a5a2a"; g.lineWidth = 8; g.strokeRect(30, 30, 340, 140); });
 /** a baby swaddled in a pale blue blanket: a white fold framing a round face (sleeping eyes, rosy cheeks), seen from the front
  *  held across the chest (no ribbing lines: those read as a grub) */
@@ -93,18 +93,24 @@ const babyTex = () => ctex("hbBaby2", 460, 300, (g) => { g.clearRect(0, 0, 460, 
   g.strokeStyle = "#120c16"; g.lineWidth = 6; g.beginPath(); g.arc(108, 150, 10, Math.PI * 0.15, Math.PI * 0.85); g.stroke(); g.beginPath(); g.arc(148, 150, 10, Math.PI * 0.15, Math.PI * 0.85); g.stroke();
   g.lineWidth = 5; g.beginPath(); g.arc(128, 180, 9, 0.25, Math.PI - 0.25); g.stroke(); });
 /** a lump of iron ore: a rough rust-red rock with dark facets and an ink outline (held up in both hands) */
-const oreTex = () => ctex("hbOreLump", 400, 300, (g) => { g.clearRect(0, 0, 400, 300);
-  const pts = [[40, 170], [70, 90], [140, 50], [230, 44], [310, 70], [360, 130], [356, 210], [300, 262], [190, 270], [90, 250]];
-  g.fillStyle = "#9a3e24"; g.strokeStyle = "#120c16"; g.lineWidth = 12; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill();
-  g.fillStyle = "#c25a32"; g.beginPath(); g.moveTo(140, 50); g.lineTo(230, 44); g.lineTo(250, 130); g.lineTo(150, 140); g.lineTo(70, 90); g.closePath(); g.fill();
-  g.fillStyle = "#6a2a1a"; g.beginPath(); g.moveTo(250, 130); g.lineTo(360, 130); g.lineTo(356, 210); g.lineTo(300, 262); g.lineTo(230, 200); g.closePath(); g.fill();
-  g.fillStyle = "#8a8078"; for (const [x, y, r2] of [[120, 190, 10], [200, 220, 7], [290, 170, 8], [180, 100, 6]]) { g.beginPath(); g.arc(x, y, r2, 0, 7); g.fill(); }
+const oreTex = () => ctex("hbOreLump2", 400, 300, (g) => { g.clearRect(0, 0, 400, 300);
+  // iron ore: a heavy dark red-grey rock, rough, with steel-grey patches and a few metallic glints (never a roast's brown)
+  const pts = [[40, 175], [66, 96], [130, 52], [226, 40], [306, 66], [362, 128], [352, 214], [296, 262], [186, 272], [86, 252]];
+  g.fillStyle = "#6a3e36"; g.strokeStyle = "#120c16"; g.lineWidth = 12; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill();
+  g.save(); g.clip();
+  g.fillStyle = "#8a5448"; g.beginPath(); g.moveTo(130, 52); g.lineTo(226, 40); g.lineTo(246, 128); g.lineTo(146, 140); g.lineTo(66, 96); g.closePath(); g.fill();
+  g.fillStyle = "#4a3030"; g.beginPath(); g.moveTo(246, 128); g.lineTo(362, 128); g.lineTo(352, 214); g.lineTo(296, 262); g.lineTo(226, 196); g.closePath(); g.fill();
+  g.fillStyle = "#7a7676"; for (const [x, y, r2] of [[120, 196, 26], [212, 222, 18], [290, 160, 20], [176, 96, 14], [320, 230, 14]]) { g.beginPath(); g.ellipse(x, y, r2, r2 * 0.7, 0.4, 0, 7); g.fill(); }
+  g.fillStyle = "#3a2626"; for (let k = 0; k < 40; k++) { const x = 50 + ((k * 97) % 300), y = 60 + ((k * 53) % 200); g.fillRect(x, y, 5, 5); }
+  g.fillStyle = "#e8eef4"; for (const [x, y] of [[170, 80], [300, 150], [110, 180], [236, 210]]) { g.beginPath(); g.moveTo(x - 12, y); g.lineTo(x, y - 4); g.lineTo(x + 12, y); g.lineTo(x, y + 4); g.closePath(); g.fill(); g.beginPath(); g.moveTo(x, y - 12); g.lineTo(x + 4, y); g.lineTo(x, y + 12); g.lineTo(x - 4, y); g.closePath(); g.fill(); }
+  g.restore();
   g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.stroke(); });
 export const CARD_SIZE: Record<CardKind, [number, number]> = { notice: [0.216, 0.279], deed: [0.216, 0.279], money: [0.2, 0.1], book: [0.36, 0.25], baby: [0.46, 0.3], ore: [0.3, 0.225] };
 class CardPool {
   list: THREE.Mesh[] = [];
   constructor(root: THREE.Object3D, tex: THREE.Texture, n: number, w: number, h: number, layer: number) {
-    const mat = new THREE.MeshLambertMaterial({ map: tex, transparent: false, alphaTest: 0.4, side: THREE.DoubleSide });
+    // a little self-light so a held paper reads as paper (pale, printed) even with the sun behind it, never a dark slate
+    const mat = new THREE.MeshLambertMaterial({ map: tex, emissiveMap: tex, emissive: new THREE.Color(0.42, 0.42, 0.42), transparent: false, alphaTest: 0.4, side: THREE.DoubleSide });
     for (let i = 0; i < n; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.visible = false; m.layers.set(layer); m.renderOrder = 2; root.add(m); this.list.push(m); }
   }
   hide() { for (const m of this.list) m.visible = false; }
@@ -126,8 +132,9 @@ export class HbWorld {
   private cards: Record<CardKind, CardPool>;
   private grips: THREE.Mesh[] = []; private roomSign: THREE.Mesh;
   /** movable houses: a pool per house spec (each shot uses at most two of one kind) */
-  private houses: THREE.Group[][] = []; private cribs: THREE.Group[] = []; private pieces: THREE.Group[] = [];
+  private houses: THREE.Group[][] = []; private cribs: THREE.Group[] = []; private pieceCribs: THREE.Group[] = []; private pieces: THREE.Group[] = [];
   private crawlers = [crawler(), crawler()]; private tractors = [tractor(), tractor(), tractor()]; private get crawler() { return this.crawlers[0]; } private get tractor() { return this.tractors[0]; }
+  private shovelM = shovel();
   private bars: THREE.Mesh[] = []; private wins: THREE.Group[] = []; private ruins: THREE.Group[] = []; private horses: Horse[] = []; private chains: THREE.Mesh[] = []; private reins: THREE.Mesh[] = [];
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
@@ -146,8 +153,9 @@ export class HbWorld {
     R.add(this.town.group, this.road.group, this.south.group, this.today.group, this.room.group);
     for (const s of HOUSES) { const list: THREE.Group[] = []; for (let k = 0; k < 3; k++) { const g = houseGroup(s, true); g.visible = false; R.add(g); list.push(g); } this.houses.push(list); }
     for (let k = 0; k < 16; k++) { const c = cribbing(10.4, 10.2); c.visible = false; R.add(c); this.cribs.push(c); }
-    for (const side of [1, -1] as const) { const g = cutPiece(9, 12, 9.2, "#e8dcc0", "#4a5a6a", "#3a3434", side); g.visible = false; R.add(g); this.pieces.push(g); }
+    for (const side of [1, -1] as const) { const g = cutPiece(7, 8, 8.2, "#e8dcc0", "#4a5a6a", "#3a3434", side); g.visible = false; R.add(g); this.pieces.push(g); const c = cribbing(7.6, 8.4); c.visible = false; R.add(c); this.pieceCribs.push(c); }
     for (const o of [...this.crawlers, ...this.tractors]) { o.visible = false; R.add(o); }
+    this.shovelM.visible = false; R.add(this.shovelM);
     { const im = lam("hbBar", () => ({ color: "#2e2e32" })); for (let i = 0; i < 6; i++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1, 8), im); m.visible = false; m.layers.set(NOINK); R.add(m); this.bars.push(m); } }
     for (let i = 0; i < 12; i++) { const g = ruinGroup(i); g.visible = false; R.add(g); this.ruins.push(g); }
     const coats = [COATS.bay, COATS.darkbay, COATS.chestnut, COATS.grey];
@@ -191,7 +199,8 @@ export class HbWorld {
             if (pair === 0 && chi < this.chains.length) { const hip = V(x - fx * 0.85, 1.0, z - fz * 0.85); hip.y += groundY(SETOF[st.light], x, z); rod(this.chains[chi++], hip, ring!.clone().add(V(rx * side * 0.25, 0, rz * side * 0.25))); } });
           // the leaders' traces run back to the wheel pair's collars
           if (q.reins) for (let k = 0; k < 2; k++) { const h = this.horses[k], bit = h.bit.getWorldPosition(new THREE.Vector3()); rod(this.reins[k], bit, V(...q.reins)); } } } }
-    { const q = st.pieces; if (q) q.forEach((pp, i) => { const g = this.pieces[i]; const c = this.cribs[ci++]; if (!g || !c) return; place(c, { p: pp.p, yaw: pp.yaw ?? 0 }); place(g, { p: [pp.p[0], pp.p[1] + (c.userData.top as number), pp.p[2]], yaw: pp.yaw ?? 0 });
+    this.pieceCribs.forEach((c) => (c.visible = false));
+    { const q = st.pieces; if (q) q.forEach((pp, i) => { const g = this.pieces[i]; const c = this.pieceCribs[i]; if (!g || !c) return; place(c, { p: pp.p, yaw: pp.yaw ?? 0 }); place(g, { p: [pp.p[0], pp.p[1] + (c.userData.top as number), pp.p[2]], yaw: pp.yaw ?? 0 });
       this.shown.push([pp.crop ? "~piece" : `piece ${i + 1}`, g], [pp.crop ? "~crib" : `piece ${i + 1}'s timbers`, c]);
       if (pp.pull === "crawler" && pp.pullAt) { const cw = this.crawlers[cwi++]; place(cw, { p: pp.pullAt, yaw: pp.yaw ?? 0 }); this.shown.push(["the crawler", cw]);
         const a = (cw.userData.ring as THREE.Vector3).clone().applyMatrix4(cw.matrixWorld), ring = (c.userData.ring as THREE.Vector3).clone().applyMatrix4(c.matrixWorld); rod(this.chains[chi++], a, ring); } }); }
@@ -209,7 +218,9 @@ export class HbWorld {
     // ---- lights ----
     const sunDir = this.v.set(...(st.sun ?? SUN)).normalize().clone();
     this.hemi.color.set(L.sky); this.hemi.groundColor.set(L.ground); this.hemi.intensity = L.hemiI;
-    this.sun.color.set(L.sunCol); this.sun.intensity = L.sunI; this.sun.castShadow = true;
+    this.sun.color.set(L.sunCol); this.sun.intensity = L.sunI;
+    // rooms and flatSun pictures: no shadow map at all (its box's edge drew see-through wedges; log and rail shadows read as cracks)
+    this.sun.castShadow = !(st.flatSun || set === "room");
     const Rr = THREE.MathUtils.clamp(dist * 1.15 + 6, 10, st.shadowR ?? 70);
     this.sun.position.copy(focus).addScaledVector(sunDir, 300); this.sun.target.position.copy(focus);
     const sc = this.sun.shadow.camera;
@@ -229,6 +240,7 @@ export class HbWorld {
     { const rs = st.roomSign; this.roomSign.visible = !!rs; if (rs) { const m = this.roomSign.material as THREE.MeshLambertMaterial; const tx = signTex(rs.text, rs.sub ?? "", rs.bg ?? "#2a3a2e", rs.fg ?? "#f2e6c4", 1536, rs.sub ? 420 : 320);
         if (m.map !== tx) { m.map = tx; m.needsUpdate = true; } this.roomSign.position.set(...rs.p); this.roomSign.scale.set(rs.w, rs.w * (rs.sub ? 420 : 320) / 1536, 1); } }
     this.poseMovers(st);
+    place(this.shovelM, st.shovel); this.shovelM.scale.setScalar(st.shovel?.sc ?? 1);
     this.bars.forEach((m, i) => { const q = st.bars?.[i]; m.visible = !!q; if (q) rod(m, V(...q[0]), V(...q[1])); });
     this.ruins.forEach((g, i) => { const q = st.ruins?.[i]; place(g, q ? { p: q, yaw: (i % 3) * 0.04 } : undefined); });
     while (this.wins.length < (st.wins?.length ?? 0)) { const g = new THREE.Group(); g.visible = false; this.root.add(g); this.wins.push(g); }

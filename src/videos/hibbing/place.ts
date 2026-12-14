@@ -37,6 +37,9 @@ export const pitY = (P: Plateau, x: number, z: number) => {
   let dd = d < span + BENCH.floor / 2 ? d : Math.max(0, span - (d - far));
   // the benches' widths wander along the pit (a bench narrows to a slope in places, widens elsewhere)
   dd = dd * (0.82 + 0.36 * wob(z * 1.3 + 40, x * 1.3 - 20));
+  // broken bench edges: the walls jog in and out every 10-30 m (spurs, slumps, notches), so no bench runs ruler-straight
+  dd += Math.min(1, d / 5) * (2.6 * Math.sin(x * 0.23 + z * 0.11 + 0.7 * Math.sin(z * 0.09)) * Math.sin(z * 0.19 - x * 0.07 + 1.3) + 1.4 * Math.sin((x - z) * 0.41 + 2.2));
+  if (dd < 0) dd = 0;
   const k = Math.min(BENCH.n - 1, Math.floor(dd / BENCH.w)), u = dd - k * BENCH.w;
   // each wall its own height and steepness: the walls take 3-7 m of the bench
   const wl = BENCH.wall * (0.8 + 0.9 * wob(x * 0.7 + k * 31, z * 0.7 - k * 17));
@@ -63,7 +66,7 @@ export const ROAD = { w: 9 };
 export const DT = { z: 9, hotelX: 0, hotelW: 34, hotelH: 21, hotelD: 22, blockH: 11 };
 
 // ---- today: the Mine View at the tongue's tip (x 0, z -150), its railing along the rim ----
-export const VIEW = { z: -152, railY: 1.05 };
+export const VIEW = { z: -150.6, railY: 1.05 };
 
 // ---- the room ----
 export const ROOM = { w: 6.4, z0: -6, z1: 4.0, h: 3.8 };
