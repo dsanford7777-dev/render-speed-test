@@ -393,7 +393,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "dam", damUp: DAM_H - 22, bank: 0, glare: 0, dof: 0, focus: t, shadowR: 300, cam: c, subjects: [["the dam", Dm(0, DAM_H - 6, archZ(0)), 6]] }; },
   // ...the dam began holding back the Colorado: high over the lake side, the reservoir right up the dam's face, the towers
   // standing in it, the canyon dropping away below the crest to the low river
-  towers: (s, f) => { const u = u01(s, f), t = Dm(0, DAM_H * 0.4, 30), c = mv(s, f, { pos: Dm(0, DAM_H + 80, -250), look: t, fov: 50, roll: 0 }, { pos: Dm(0, DAM_H + 76, -238), look: t, fov: 50, roll: 0 });
+  towers: (s, f) => { const u = u01(s, f), g = TU("twC", [0, 0.35, 0, 16, 44, 300, 4]), t = Dm(g[0], DAM_H * g[1], g[2]), c = mv(s, f, orb(t, g[3], g[4], g[5], 50), orb(t, g[3] - g[6], g[4] + 1, g[5] - 8, 50));
     // (Lost City review 3, fault 10: the lower half was one flat blue plane) the reservoir gets the silty water's slow mottling in
     // its own blues and wind ripple crests across the picture, a broken collar of foam where it presses round each tower's foot,
     // and a soft sun glare
@@ -410,15 +410,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "day", bigRooms: true, shore: 1, camp: true, level: w[0] + w[1] * smooth(u), water: "flood", rip: 2.2, crest: [w[2], w[3], 1, 0], dof: 0, focus: head(m), shadowR: 120, cam: c, props: [...d1.props, ...pt.props],
       people: [P("ccc4", p1, "nervous", 0, { side: d1.side }), P("ccc2", p2, "nervous", 0, { hw: pt.hands })], subjects: [["the men", head(m), 0.4], ["edgeA", gL(xw - 12, d0[1]), 1], ["edgeB", gL(xw - 6, d0[1]), 1]] }; },
   // The Park Service had already sent young men of the: three young CCC men digging in the rooms, the tents behind
-  ccc: (s, f) => { const q = TU("ccP", [-1.0, -0.7, 0.9, 0.5, 0]), p1 = room(6, 6, q[0], q[1]), p2 = room(6, 6, q[2], q[3]), p3 = room(6, 7, q[5] ?? -0.6, q[6] ?? 0.4), m = cen(p1, p2, p3), o = TU("cc", [160, 18, 9.6, 50, 0.0, 0.15]), sh = (c: Shot): Shot => { const a = axes(m, c); return { ...c, look: add(c.look, a.rx * o[5], 0, a.rz * o[5]) }; }, c = mv(s, f, sh(orb(m, o[0], o[1], o[2], o[3], o[4])), sh(orb(m, o[0] + 8, o[1] - 1, o[2] - 0.4, o[3], o[4])));
-    const d1 = digS(p1, cyc(s, f, 38), c, q[4] > 0), d2 = digS(p2, cyc(s, f, 38, Math.PI), c, true), d3 = digS(p3, cyc(s, f, 38, 4), c, false);
-    // (Lost City review 3, fault 11: the caption HAD ALREADY SENT sat on both blades where they went into the soil) aimed lower
-    // (the look at the crew's feet, not 0.7 m over them) so the dig sits at about 45-55 % and the caption on the rubble below;
-    // the right man a step in off the wall line and the look stepped right (o[5]) so his face stays clear of the Like/Share
-    // column, the two blades a hand apart in one pit; stones near the lens fill the bottom fifth
+  ccc: (s, f) => { const q = TU("ccP", [4, 6, 0.05, 0.1, 5, 6, 0.1, -0.15, 4.5, 6, 0, 0.95]), p1 = room(q[0], q[1], q[2], q[3]), p2 = room(q[4], q[5], q[6], q[7]), p3 = room(q[8], q[9], q[10], q[11]), m = cen(p1, p2, p3), o = TU("cc", [174, 15, 11.2, 50, 0.1, 0.05]), sh = (c: Shot): Shot => { const a = axes(m, c); return { ...c, look: add(c.look, a.rx * o[5], 0, a.rz * o[5]) }; }, c = mv(s, f, sh(orb(m, o[0], o[1], o[2], o[3], o[4])), sh(orb(m, o[0] + 8, o[1] - 1, o[2] - 0.4, o[3], o[4])));
+    // (Lost City review 4, new fault 8: the third man reached out with empty hands over dark specks, and the two diggers' shafts
+    // met in a V with both blades hidden behind the room's near wall stones) the crew now works on the open floor at the north
+    // end of the big house's plaza (no wall between the lens and the dig; the plaza's far rooms stand behind them): the two
+    // diggers side by side, both stroking to the same side (a row along a trench, not back to back as hookB nor face to face as
+    // corps), each blade in his own spot; the third man behind them carries a stone out in both hands at his chest
+    const d1 = digS(p1, cyc(s, f, 38), c, false, true), d2 = digS(p2, cyc(s, f, 38, Math.PI), c, false, true), cs = carryStone("ccc4", p3, c, 1.0);
     const fr = foreAt(sh(orb(m, o[0], o[1], o[2], o[3], o[4])), m[1], [[-0.85, -0.8, 1.8], [-0.3, -0.92, 2.2], [0.3, -0.82, 1.8], [0.88, -0.9, 2.1], [-0.62, -0.58, 1.0], [0.05, -0.63, 0.9], [0.66, -0.56, 1.0]]);
-    return { light: "day", level: -50, dof: 0.1, focus: head(p2), camp: true, cam: c, fore: fr, props: [...d1.props, ...d2.props, ...d3.props],
-      people: [P("ccc1", p1, "beam", 0, { side: d1.side }), P("ccc3", p2, "smile", 0, { side: d2.side }), P("ccc4", p3, "beam", 0, { side: d3.side })], subjects: [["the crew", head(p2), 0.4]] }; },
+    return { light: "day", level: -50, dof: 0.1, focus: head(m), camp: true, cam: c, fore: fr, props: [...d1.props, ...d2.props, ...cs.props],
+      people: [P("ccc1", p1, "beam", 0, { side: d1.side }), P("ccc3", p2, "smile", 0, { side: d2.side }), P("ccc4", p3, "beam", 0, { hw: cs.hands })], subjects: [["the crew", head(m), 0.4]] }; },
   // ...Civilian Conservation Corps to dig as much as they could.: two of them digging in profile, the sifting screen with its finds
   // whole beside them, the dirt heaped under it
   corps: (s, f) => { const m0 = room(5, 3, 0, 0.15), o = TU("co", [150, 32, 7.8, 50, 0.45, 1.0]), a0 = axes(m0, orb(m0, o[0], o[1], o[2])), side = (k: number) => { const q = add(m0, a0.rx * k, 0, a0.rz * k); return gL(q[0], q[2]); };
