@@ -8,11 +8,27 @@ import { planksHD } from "../bridge/paint";
 import { M } from "../frozen/fsets";
 import { lam } from "../bridge/build";
 import { NOINK } from "../bridge/ink";
+import { ctex } from "../bridge/paint";
 
-export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "ore" | "logs" | "lamp" | "boulders" | "viewer";
+/** the iron ore's rock (the held lump's colours): dark brown-red, darker mottling, grey patches, a few silver flecks */
+const oreRockTex = () => ctex("hbOreRock", 256, 256, (g) => { g.fillStyle = "#4a322e"; g.fillRect(0, 0, 256, 256);
+  for (let k = 0; k < 60; k++) { const x = (k * 97) % 256, y = (k * 61 + 17) % 256, r = 6 + ((k * 13) % 14); g.fillStyle = k % 3 ? "rgba(46,26,22,0.35)" : "rgba(104,60,52,0.35)"; g.beginPath(); g.ellipse(x, y, r, r * 0.7, k, 0, 7); g.fill(); }
+  g.fillStyle = "#6a6464"; for (let k = 0; k < 26; k++) { const x = (k * 71 + 30) % 256, y = (k * 113 + 50) % 256, r = 4 + ((k * 7) % 6); g.beginPath(); g.ellipse(x, y, r, r * 0.7, k * 0.6, 0, 7); g.fill(); }
+  g.fillStyle = "#dfe6ec"; for (let k = 0; k < 18; k++) { const x = (k * 53 + 11) % 256, y = (k * 89 + 23) % 256; g.fillRect(x, y, 3, 3); } });
+/** an office rug, muted: a dark red field with a small repeat of navy-and-gold diamonds, a navy border between cream lines */
+const rugTex = () => ctex("hbRug2", 512, 580, (g) => { g.fillStyle = "#33404e"; g.fillRect(0, 0, 512, 580); g.fillStyle = "#cdbf9c"; g.fillRect(16, 16, 480, 548); g.fillStyle = "#33404e"; g.fillRect(22, 22, 468, 536);
+  g.fillStyle = "#cdbf9c"; g.fillRect(52, 52, 408, 476); g.fillStyle = "#6c302a"; g.fillRect(58, 58, 396, 464);
+  const dia = (x: number, y: number, r: number) => { g.beginPath(); g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.closePath(); g.fill(); };
+  g.fillStyle = "#a88a58"; for (let x = 40; x < 480; x += 26) { dia(x, 37, 6); dia(x, 543, 6); } for (let y = 64; y < 520; y += 26) { dia(37, y, 6); dia(475, y, 6); }
+  for (let y = 100; y < 500; y += 66) for (let x = 108 + ((y / 66) % 2) * 33; x < 420; x += 66) { g.fillStyle = "#3a3a48"; dia(x, y, 20); g.fillStyle = "#a88a58"; dia(x, y, 8); }
+  g.fillStyle = "rgba(30,14,12,0.22)"; for (let k = 0; k < 500; k++) g.fillRect((k * 97) % 512, (k * 61) % 580, 3, 3); });
+/** a soft round contact shadow (dark in the middle, fading out) */
+const softShadowTex = () => ctex("hbSoftShadow", 128, 128, (g) => { g.clearRect(0, 0, 128, 128); const gr = g.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, "rgba(52,32,18,0.5)"); gr.addColorStop(0.6, "rgba(52,32,18,0.28)"); gr.addColorStop(1, "rgba(52,32,18,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
+
+export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "ore" | "logs" | "lamp" | "boulders" | "viewer" | "rug";
 /** width (along local x) and height of each, for the framing measurements */
 export const FG_SIZE: Record<FgKind, [number, number]> = { bench: [1.6, 0.9], rail: [2.4, 1.0], barrel: [0.62, 0.9], crate: [0.62, 0.62], hydrant: [0.42, 0.78], hydrantOld: [0.4, 0.95],
-  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [3.0, 1.2], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45] };
+  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [1.3, 0.55], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45], rug: [3.0, 0.02] };
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const cyl = (rt: number, rb: number, h: number, x: number, y: number, z: number, n = 16) => new THREE.CylinderGeometry(rt, rb, h, n).translate(x, y, z);
 
@@ -63,10 +79,17 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     const pap = M("fdPapers", "#ece4cc"); b.add(B(-w / 2, 0, -0.28, w / 2, 0.8, 0.28), dark); b.add(B(-w / 2 - 0.03, 0.8, -0.31, w / 2 + 0.03, 0.84, 0.31), oak);
     for (let x = -w / 2 + 0.3; x < w / 2 - 0.15; x += 0.6) b.add(B(x - 0.22, 0.12, -0.29, x + 0.22, 0.7, -0.28), oak);
     for (const x of [-w / 4, w / 4]) b.add(new THREE.BoxGeometry(0.22, 0.004, 0.28).rotateY(0.15 * Math.sign(x)).translate(x, 0.845, 0.02), pap); }
-  if (kind === "ore") { // a heap of iron ore dumped by the street: rust-red lumps, flat-shaded, heaped up to the middle
-    const ore = lam("hbOreHeap", () => ({ color: "#74301e", flatShading: true })), ore2 = lam("hbOreHeap2", () => ({ color: "#5a2416", flatShading: true }));
-    b.add(new THREE.DodecahedronGeometry(1, 1).scale(w / 2, 0.75, 0.9).translate(0, 0.05, 0), ore);
-    for (let k = 0; k < 9; k++) { const a = k * 2.4, rr2 = 0.18 + ((k * 37) % 10) / 40; b.add(new THREE.DodecahedronGeometry(rr2, 0).rotateY(a).translate(Math.cos(a) * w * 0.42, rr2 * 0.6, Math.sin(a) * 0.85), k % 2 ? ore : ore2); } }
+  if (kind === "ore") { // a heap of iron ore dumped by the street, in metres: several rounded lumps of the held lump's own rock
+    // (dark brown-red with grey patches and silver flecks, smooth-shaded, no flat facets), a soft contact shadow under it
+    // (round 7: was one bright orange-red faceted blob with a purple underside, read as plastic or raw meat)
+    const rock = lam("hbOreHeap3", () => ({ map: oreRockTex() }));
+    const heap: [number, number, number][] = [[0, 0, 0.26], [-0.34, 0.06, 0.2], [0.33, -0.04, 0.21], [-0.12, -0.26, 0.17], [0.16, 0.27, 0.18], [0.5, 0.2, 0.13], [-0.52, -0.16, 0.13], [0.2, -0.3, 0.12], [-0.2, 0.08, 0.15]];
+    heap.forEach(([x, z, r], i) => { let geo: THREE.BufferGeometry = new THREE.IcosahedronGeometry(1, 3); geo.deleteAttribute("normal"); geo = mergeVertices(geo);
+      const p = geo.attributes.position as THREE.BufferAttribute; for (let k = 0; k < p.count; k++) { const X = p.getX(k), Y = p.getY(k), Z = p.getZ(k), f = 1 + 0.16 * Math.sin(X * 4.3 + i * 2.1) * Math.sin(Y * 3.7 + i) + 0.09 * Math.sin(Z * 6.1 + i * 0.7) + 0.05 * Math.sin((X + Z) * 9 + i); p.setXYZ(k, X * f, Y * f, Z * f); }
+      geo.computeVertexNormals(); geo.rotateY(i * 1.3); geo.scale(r * 1.2, r * 0.85, r); geo.translate(x, r * 0.3 + (i === 8 ? 0.14 : 0), z);
+      b.add(geo, rock); });
+    const sh = new THREE.Mesh(new THREE.CircleGeometry(1, 32).rotateX(-Math.PI / 2).scale(0.85, 1, 0.6).translate(0, 0.012, 0), new THREE.MeshBasicMaterial({ map: softShadowTex(), transparent: true, depthWrite: false }));
+    sh.renderOrder = 1; g.add(sh); }
   if (kind === "logs") { // spare rollers: peeled logs stacked in a low pyramid across the ground (round ends toward the cameras' sides)
     const log = lam("hbLog", () => ({ color: "#8a6a48" })), end = M("hbLogEnd", "#c8a878");
     const lay = [[-0.36, 0.17], [0, 0.17], [0.36, 0.17], [-0.18, 0.47], [0.18, 0.47]];
@@ -83,6 +106,8 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     for (const sx of [-1, 1]) { b.add(new THREE.CylinderGeometry(0.08, 0.09, 0.16, 14).rotateX(Math.PI / 2).translate(sx * 0.11, 1.26, 0.2), grn); b.add(new THREE.CircleGeometry(0.07, 14).translate(sx * 0.11, 1.26, 0.285), gl);
       b.add(new THREE.CylinderGeometry(0.035, 0.035, 0.08, 10).rotateX(Math.PI / 2).translate(sx * 0.08, 1.27, -0.2), dk); }
     b.add(B(-0.06, 0.9, 0.06, 0.06, 1.0, 0.1), M("fdPrBrassV", "#c8a040")); }
+  if (kind === "rug") { // a rug on the office floor, w wide and 1.13 w deep, a hair above the planks
+    const d = w * 1.13; b.add(new THREE.PlaneGeometry(w, d).rotateX(-Math.PI / 2).translate(0, 0.012, 0), lam("hbRugM2", () => ({ map: rugTex() }))); }
   if (kind === "lamp") { // a street lamp: an iron post on a base, a glass globe
     b.add(cyl(0.16, 0.2, 0.3, 0, 0.15, 0), iron); b.add(cyl(0.06, 0.08, 4.0, 0, 2.3, 0), iron); b.add(new THREE.SphereGeometry(0.24, 14, 10).translate(0, 4.5, 0), M("hbLampG", "#f2ecd8")); }
   if (kind === "boulders") { // a heap of rounded rock at the rim: big jittered spheres, smooth-shaded, half sunk in the ground
@@ -92,5 +117,8 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
       const p = geo.attributes.position as THREE.BufferAttribute; for (let k = 0; k < p.count; k++) { const X = p.getX(k), Y = p.getY(k), Z = p.getZ(k), f = 1 + 0.14 * Math.sin(X * 3.3 + i) * Math.sin(Y * 2.9 + i * 1.7) + 0.08 * Math.sin(Z * 5.1 + i); p.setXYZ(k, X * f, Y * f, Z * f); }
       geo.computeVertexNormals(); geo.scale(r * 1.15, r * 0.8, r); geo.translate(x, r * 0.45 + yk * 0.3, z);
       b.add(geo, lam("hbFgRock" + (i % 4), () => ({ color: cols[i % 4] }))); }); }
-  b.build(g, true); g.traverse((o) => o.layers.set(NOINK)); return g;
+  b.build(g, true); g.traverse((o) => o.layers.set(NOINK));
+  // the ore heap casts and takes no sun shadow (shadowed faces came out a pale lavender); its own soft shadow sits under it
+  if (kind === "ore") g.traverse((o) => { o.castShadow = false; o.receiveShadow = false; });
+  return g;
 };

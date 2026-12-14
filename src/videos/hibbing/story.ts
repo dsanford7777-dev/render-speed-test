@@ -179,7 +179,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...a whole town it could stay.: from up high, looking south down the main street: the company's man in the middle of the
   // street, one hand raised as he speaks; the townsfolk round him in profile, turned to him and listening (the mother with a hand
   // on her heart), a workman behind waving his cap; everyone well inside the frame and clear of the button column
-  hookA2: (s, f) => { const A = Tw(-0.7, 0, 19.6), Dd = Tw(0.2, 0, 21.0), Mm = Tw(-1.15, 0, 21.0), W = Tw(0.4, 0, 18.0);
+  hookA2: (s, f) => { const A = Tw(-0.7, 0, 19.6), Dd = Tw(0.2, 0, 21.0), Mm = Tw(-1.15, 0, 21.0), W = Tw(0.0, 0, 12.5);
+    // (round 7: the waving workman was lined up right behind the father, his head on the father's cap (a totem); now he stands
+    // further up the street, small, in the gap between the agent's and the father's heads, his head above both and clear of them)
     // (round 6: no waving arm (its hand ended on the father's cap visor): the agent holds his right hand out open, palm up, in the
     // clear air between him and the father, a "you can stay" gesture; agent and mother stepped left, the father right, for the gap)
     const open = add(A, 0.46, 0.99, 0);
@@ -214,7 +216,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const tx = cam.pos[0] - C1[0], tz = cam.pos[2] - C1[2], l = Math.hypot(tx, tz), cp = add(C1, (tx / l) * 0.3, 0.94, (tz / l) * 0.3), r = camRight(cam), sc = 1.55, hw = CARD_W.ore * sc * 0.37, hy = 0.225 * sc * 0.12;
     const hl = add(cp, -r[0] * hw, -hy, -r[2] * hw), hr = add(cp, r[0] * hw, -hy, r[2] * hw);
     return { light: "town", dof: 0.02, focus: cp, cam, sun: [0.35, 0.8, -0.5], cards: [{ kind: "ore", p: cp, spin: 0, s: sc }], grips: [hl, hr],
-      fg: [fgAt(cam, "ore", 3.2, 0.2, 0.4, 1.0)].map((q) => ({ ...q, s: 0.3 })),
+      // (round 7: the heap is now several rounded lumps of the held lump's own rock with a soft shadow, built in metres)
+      fg: [fgAt(cam, "ore", 3.4, 0.3, 0.4)].map((q) => ({ ...q, s: 0.62 })),
       people: [P("crew1", C1, "beam", 0, { heading: PI, hw: [hl, hr] })],
       subjects: [["the miner", head(C1), 0.25], ["the ore", cp, 0.05]] }; },
   // the Oliver Iron Mining Company's open pit surrounded it on three sides.: from high over the pit's north side, looking south
@@ -234,13 +237,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // In 1918, it changed its mind.: the company's map of Hibbing on the office wall, whole between the year pill and the captions
   // (the street grid, the pit drawn round it on three sides); the agent stands at its left edge and lays a pointer on the north
   // end, which turns red-hatched on "it changed its mind"
-  y1918: (s, f) => { const A = Rm(-0.1, 0, 3.45), tip: V3 = Rm(-0.98, 1.86, 3.86), hand: V3 = add(A, -0.42, 1.22, 0.12);
-    const cam = move({ pos: Rm(-1.47, 1.5, -4.8), look: Rm(-1.47, 1.42, 3.9), fov: 46 }, { pos: Rm(-1.47, 1.5, -4.5), look: Rm(-1.47, 1.42, 3.9), fov: 46 }, f, s.a, s.b);
+  y1918: (s, f) => { const A = Rm(-0.62, 0, 3.2), tip: V3 = Rm(-1.25, 1.93, 3.86), hand: V3 = add(A, -0.3, 1.0, 0.15);
+    // (round 7: the agent was small, hat to chest behind a desk, with the desk front and bare floor filling the bottom 40 %; now
+    // the camera stands 6.4 m from the (smaller) map, level: the agent whole from hat to feet at the map's left edge, his pointer
+    // on the red block, the map whole between the year pill and the captions, and an office rug filling the floor to the bottom edge)
+    const cam = move({ pos: Rm(-1.57, 1.37, -2.65), look: Rm(-1.57, 1.37, 3.9), fov: 46 }, { pos: Rm(-1.57, 1.37, -2.45), look: Rm(-1.57, 1.37, 3.9), fov: 46 }, f, s.a, s.b);
     return { light: "office", dof: 0.04, focus: tip, cam, mapMarked: f >= G("it changed"), bars: [[hand, tip]], noDesk: true,
-      fg: [{ kind: "desk", p: Rm(-1.3, 0, 0.95), yaw: 0, w: 1.9, s: 1.1 }],
+      fg: [{ kind: "rug", p: Rm(-1.1, 0, 2.0), yaw: 0, w: 3.0 }],
       people: [P("agent", A, "firm", -0.6, { heading: PI, hw: [hand] })],
       subjects: [["the agent", head(A), 0.25], ["the north end on the map", tip, 0.1]],
-      wholes: [["the map", Rm(-2.78, 0.92, 3.9), Rm(-0.42, 2.58, 3.94)]] }; },
+      wholes: [["the map", Rm(-2.56, 1.07, 3.9), Rm(-0.64, 2.43, 3.94)]] }; },
   // The north end of Hibbing had to go.: on their street at the north end, in front of their own house, the mother holds up the
   // company's notice (a pale printed sheet in both hands), the father beside her reading it, both worried; the north end's houses behind
   // (round 5: the camera swung NORTH_SWING degrees round the pair, looking more down the street, so the porch posts of the
