@@ -142,7 +142,7 @@ const END_STONES: [number, number, number][] = [[-0.82, -0.62, 0.7], [-0.5, -0.8
 /** the standard low mound of stones across the bottom of a frame (radii relative to the distance) */
 // (Lake Mead fix 13: ten big stones filled the bottom 30-45 % of every bed shot as flat brown blobs) two small groups of
 // round crusted boulders low in the bottom corners, soft silt showing between and above them
-const MOUND: [number, number, number][] = [[-0.6, -0.74, 0.7], [-0.28, -0.8, 0.4], [-0.5, -0.56, 0.3], [0.6, -0.72, 0.75], [0.27, -0.79, 0.38], [0.5, -0.55, 0.28], [0.02, -0.66, 0.2]];
+const MOUND: [number, number, number][] = [[-0.48, -0.72, 0.7], [-0.2, -0.79, 0.4], [-0.4, -0.55, 0.3], [0.48, -0.7, 0.75], [0.2, -0.78, 0.38], [0.4, -0.54, 0.28], [0.02, -0.64, 0.2]];
 
 // ---------------- the plane ----------------
 /** flying up the arm (+z) along its middle: the nose toward +z */
