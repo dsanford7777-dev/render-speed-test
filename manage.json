@@ -1,9 +1,210 @@
 [
   {
-    "channel": "shorts",
-    "videoId": "hVtV4zXzdjA",
-    "action": "replace_text",
-    "find": "the New York Times of November 19, 1883",
-    "replace": "the New York Times (November 1883)"
+    "channel": "ai",
+    "videoId": "vnOKKfz6CcY",
+    "action": "thumbnail",
+    "title": "He Went From 0-12 to 6-6. Three AIs Still Ranked Him Last. #ai #shorts",
+    "file": "thumbs/covers/CoachUMass.jpg",
+    "allowPublic": true
+  },
+  {
+    "channel": "ai",
+    "videoId": "nZY5oKf58_I",
+    "action": "thumbnail",
+    "title": "4 AIs Picked the Coach of the Year. 5 of Their Picks Aren't Even Finalists. #ai #shorts",
+    "file": "thumbs/covers/CoachSnub.jpg",
+    "allowPublic": true
+  },
+  {
+    "channel": "ai",
+    "videoId": "BSExd5avhas",
+    "action": "thumbnail",
+    "title": "4 AIs Picked Every Bowl Game. They Agree on Exactly Half #ai #shorts",
+    "file": "thumbs/covers/Bowls.jpg",
+    "allowPublic": true
+  },
+  {
+    "channel": "ai",
+    "videoId": "nvLG0cmJsic",
+    "action": "thumbnail",
+    "title": "4 AIs Seeded the College Football Playoff Twice. The Second Time We Deleted the Rankings.",
+    "file": "thumbs/long/BracketLong.jpg",
+    "allowPublic": true
+  },
+  {
+    "channel": "ai",
+    "videoId": "kUnt1lk6YdU",
+    "action": "thumbnail",
+    "title": "Grok Picked Every Bowl Game With Just 2 Scores #ai #shorts",
+    "file": "thumbs/covers/BowlsGrok.jpg",
+    "allowPublic": true
+  },
+  {
+    "channel": "ai",
+    "videoId": "OzdMU3Xc4GQ",
+    "action": "thumbnail",
+    "title": "Claude Went Against 3 AIs on 5 Bowl Games #ai #shorts",
+    "file": "thumbs/covers/BowlsClaude.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "nb1DEXRgi1A",
+    "action": "thumbnail",
+    "title": "4 AIs Graded Every New College Football Coach. 3 Famous Names Landed at the Bottom. #ai #shorts",
+    "file": "thumbs/covers/Hires.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "TG9YvFGYTNg",
+    "action": "thumbnail",
+    "title": "Philip Rivers Is NC State's Head Coach. 4 AIs Graded the Hire. #ai #shorts",
+    "file": "thumbs/covers/HiresRivers.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "-6hdpAaXJWo",
+    "action": "thumbnail",
+    "title": "Florida State Hired a 36-Year-Old. Best Hire or Biggest Gamble? 4 AIs Split. #ai #shorts",
+    "file": "thumbs/covers/HiresFsu.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "sKekbCgavf0",
+    "action": "thumbnail",
+    "title": "4 AIs Picked Every College Football Playoff Game. Only One Picked Against Georgia. #ai #shorts",
+    "file": "thumbs/covers/Picks.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "MZE6s5l8dRs",
+    "action": "thumbnail",
+    "title": "3 AIs Picked the Same Score for Indiana at BYU. Not the Same Winner. #shorts",
+    "file": "thumbs/covers/PicksByu.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "MBsTyfCIseo",
+    "action": "thumbnail",
+    "title": "Only One AI Picked Against Georgia. Its Reason Was 3 Words. #shorts",
+    "file": "thumbs/covers/PicksGrok.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "INGMaIOh28k",
+    "action": "thumbnail",
+    "title": "We Swapped 6 Teams Into New Conferences. 4 AIs Called Every Game. #ai #shorts",
+    "file": "thumbs/covers/Swap.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "6sEdJk2eCAU",
+    "action": "thumbnail",
+    "title": "Alabama in the Pac-12? 4 AIs Called Every Game #ai #shorts",
+    "file": "thumbs/covers/SwapBama.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "DVEcsxGD1YU",
+    "action": "thumbnail",
+    "title": "We Gave the Big Ten Champion an SEC Schedule #ai #shorts",
+    "file": "thumbs/covers/SwapInd.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "ZB5jxGSCjXk",
+    "action": "thumbnail",
+    "title": "We Told 4 AIs to Favor the SEC. Then We Hid Every Team's Name. #ai #shorts",
+    "file": "thumbs/covers/SecBias.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "49Ol6s7phMI",
+    "action": "thumbnail",
+    "title": "One Rule Took Alabama From 1 Playoff Bracket to 10 #ai #shorts",
+    "file": "thumbs/covers/SecBama.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "xVmp2SIP7hw",
+    "action": "thumbnail",
+    "title": "We Hid Every Team's Name. The SEC Lost 6 Playoff Spots. #ai #shorts",
+    "file": "thumbs/covers/SecBlind.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "2E5G29lUAnw",
+    "action": "thumbnail",
+    "title": "4 AIs Drafted College Football Dream Teams, Then Played for a Title #ai #shorts",
+    "file": "thumbs/covers/Draft.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "aIHD4672-Cw",
+    "action": "thumbnail",
+    "title": "Grok Waited Until the Last Pick to Draft a Defense #ai #shorts",
+    "file": "thumbs/covers/DraftGrok.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "31Me1TU1JXY",
+    "action": "thumbnail",
+    "title": "The Punt Worked. Then GPT Went 96 Yards. #ai #shorts",
+    "file": "thumbs/covers/DraftPunt.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "SUQY_5wWmpc",
+    "action": "thumbnail",
+    "title": "4 AIs Coached 2017 Alabama Against the 0-16 Browns. Alabama Went 0-4 #ai #shorts",
+    "file": "thumbs/covers/Dream.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "wCS6p_loeQQ",
+    "action": "thumbnail",
+    "title": "The 2017 National Champs Led the 0-16 Browns. Here's How #ai #shorts",
+    "file": "thumbs/covers/DreamLead.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "XgvaIjxsKMQ",
+    "action": "thumbnail",
+    "title": "Claude Coached the 2017 Champs Against the 0-16 Browns. It Scored 3 Points #ai #shorts",
+    "file": "thumbs/covers/DreamWall.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "E1-IILPXk6Y",
+    "action": "thumbnail",
+    "title": "Four AIs Ran a Snowed-In Town. One Grocer Starved Next to 50 Meals. #ai #shorts",
+    "file": "thumbs/covers/Buffalo.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "oBrsGK5KWm8",
+    "action": "thumbnail",
+    "title": "Grok's Grocer Starved Next to 50 Meals. He Followed the Ration. #ai #shorts",
+    "file": "thumbs/covers/BufGrocer.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "deYm9d9jC7M",
+    "action": "thumbnail",
+    "title": "We Put 4 AIs in the Trenches of Christmas 1914. One Never Lost a Man #ai #shorts",
+    "file": "thumbs/covers/Truce.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "CzzAgC1O5Yc",
+    "action": "thumbnail",
+    "title": "An AI Soldier Said Merry Christmas. Then He Shot a Man Burying His Dead #ai #shorts",
+    "file": "thumbs/covers/TruceWebb.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "YXOds-H8f-s",
+    "action": "thumbnail",
+    "title": "HQ Ordered an AI Captain to Shoot. He Did It Once, Then Refused #ai #shorts",
+    "file": "thumbs/covers/TruceHale.jpg"
   }
 ]
