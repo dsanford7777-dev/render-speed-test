@@ -115,7 +115,6 @@ export class Blimp {
     // floor, roof, the lower walls, the band over the windows, window posts; the door's gap on the right
     add(boxGeo(V(-hl, -0.08, -hw), V(hl - 0.6, 0.02, hw)), fl);
     add(boxGeo(V(-hl, CAR_H, -hw), V(hl - 0.6, CAR_H + 0.08, hw)), sk);
-    add(boxGeo(V(-hl, -0.24, -hw - 0.03), V(hl - 0.6, 0.0, hw + 0.03)), sk); // the skin down over the floor's edge to the keel
     for (const s of [-1, 1]) { const z = s * hw;
       const segs: [number, number][] = s > 0 ? [[-hl, DOOR_X0], [DOOR_X1, hl - 0.6]] : [[-hl, hl - 0.6]];
       for (const [a, b] of segs) add(boxGeo(V(a, 0, z - 0.04), V(b, wy0, z + 0.04)), sk);
@@ -126,7 +125,7 @@ export class Blimp {
       for (const [a, b] of segs) add(boxGeo(V(a, wy0 - 0.05, z - 0.06), V(b, wy0, z + 0.06)), dk); }
     // the back wall, and behind it a tapered tail fairing (Contact review 2: a square back end read as a bus or a rail car)
     add(boxGeo(V(-hl - 0.04, 0, -hw), V(-hl + 0.04, CAR_H, hw)), sk);
-    { const T = 1.4, tail = new THREE.Shape(); tail.moveTo(-hl, -0.24); tail.quadraticCurveTo(-hl - T * 0.7, 0.2, -hl - T, 0.95); tail.quadraticCurveTo(-hl - T * 0.75, CAR_H - 0.05, -hl, CAR_H + 0.08); tail.closePath();
+    { const T = 1.4, tail = new THREE.Shape(); tail.moveTo(-hl, -0.06); tail.quadraticCurveTo(-hl - T * 0.7, 0.3, -hl - T, 0.95); tail.quadraticCurveTo(-hl - T * 0.75, CAR_H - 0.05, -hl, CAR_H + 0.08); tail.closePath();
       const tg = new THREE.ExtrudeGeometry(tail, { depth: CAR_W, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.1, bevelSegments: 3, curveSegments: 10 }); tg.translate(0, 0, -hw);
       const tm = add(tg, sk); tm.scale.set(1, 1, 1); }
     // (Contact review 3: a flat slanted nose plate, a floor plank sticking out under it and square edges read as a bus or an RV)
@@ -157,12 +156,14 @@ export class Blimp {
     }
     // the floor inside the bow, kept inside its skin (no plank under the nose)
     add(boxGeo(V(n0, -0.08, -hw + 0.1), V(n0 + 0.45, 0.02, hw - 0.1)), fl);
-    // the keel: a rounded boat bottom under the floor, deepest at the middle, faired up into the tail and the bow
-    loft(30, 16, (t, k) => { const x = -hl + (n0 + 0.01 + hl) * t, d = 0.34 * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.15)), 0.7);
-      return [x, yB - d * Math.sin(Math.PI * k), hw * 1.02 * Math.cos(Math.PI * k)]; }, sk);
+    // (Contact review 3, round 4: a straight skirt along the whole car under a straight window row still read as a bus) the
+    // hull under the floor is a boat's: a deep rounded belly whose keel line curves up toward the tail and into the bow (the
+    // L-class car was built to float), round in section in the middle, squaring off only where it meets the bow
+    loft(36, 18, (t, k) => { const x = -hl + (n0 + 0.01 + hl) * t, d = 0.56 * Math.max(0.12, 1 - ((t - 0.55) / 0.6) ** 2), e = 0.75 - 0.5 * sst(0.82, 1, t), an = Math.PI * k;
+      return [x, 0.0 - d * se(Math.sin(an), e), (hw + 0.045) * se(Math.cos(an), e)]; }, sk);
     // the roof's edges rounded over: a low curved top along the body
     loft(30, 12, (t, k) => { const x = -hl + (n0 + 0.01 + hl) * t, an = Math.PI * k, tp = Math.min(1, t / 0.12, (1 - t) / 0.12);
-      return [x, yT - 0.02 + 0.2 * tp * Math.pow(Math.sin(an), 0.6), hw * 1.02 * Math.cos(an)]; }, sk);
+      return [x, yT - 0.02 + 0.3 * tp * Math.pow(Math.sin(an), 0.6), hw * 1.02 * Math.cos(an)]; }, sk);
     // glass: faintly tinted, see-through, never inked (the inside reads through it; Lake Mead rule: a vehicle's inside shows
     // frames, glazing and controls)
     { const gm = new THREE.MeshBasicMaterial({ color: "#9cc0d8", transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide });
@@ -170,6 +171,15 @@ export class Blimp {
       pane(CAR_L - 0.6, wy1 - wy0, -0.3, (wy0 + wy1) / 2, -hw, 0);
       for (const [a, b] of [[-hl, DOOR_X0], [DOOR_X1, hl - 0.6]]) pane(b - a, wy1 - wy0, (a + b) / 2, (wy0 + wy1) / 2, hw, 0);
     }
+    // (Contact review 3, round 4: one long even row of square windows read as a bus) aft of the door the window band is closed
+    // skin with a row of three round portholes a side, as on a boat; the square windows stay forward, where the crew sat
+    { const xa = DOOR_X0 - 0.12, pm = lam("blPort", () => ({ color: "#8fa8b8" })), rim = lam("blPortRim", () => ({ color: "#4a5058" }));
+      for (const s of [-1, 1]) { const z = s * hw;
+        add(boxGeo(V(-hl, wy0 - 0.02, z - 0.065), V(xa, wy1 + 0.02, z + 0.065)), sk);
+        // (outside only: from inside, cut-off rings at the frame edges read as odd shapes in the close interior shots)
+        for (const x of [-2.76, -2.38, -2.0]) for (const zs of [s]) { const zz = z + zs * 0.07;
+          const r = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.028, 8, 24), rim); r.position.set(x, (wy0 + wy1) / 2, zz); r.castShadow = true; C.add(r);
+          const g = new THREE.Mesh(new THREE.CircleGeometry(0.118, 24), pm); g.position.set(x, (wy0 + wy1) / 2, zz - zs * 0.004); if (zs < 0) g.rotation.y = Math.PI; C.add(g); } } }
     // a single landing wheel under the car
     { const wh = add(new THREE.CylinderGeometry(0.32, 0.32, 0.16, 16), lam("blTyre", () => ({ color: "#2a2a2c" }))); wh.rotation.x = Math.PI / 2; wh.position.set(0.4, -0.3, 0); }
     // the door: hinged on its front edge, swinging aft and out against the side
