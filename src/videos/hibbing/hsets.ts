@@ -386,9 +386,17 @@ export function buildSouth(): SouthSet {
   rb.add(B(ox - hw / 2, 0, z, ox + hw / 2, hh, z + DT.hotelD), M("hbHotelB", "#8e4430"));
   { const f = new THREE.Mesh(new THREE.PlaneGeometry(hw, hh), lam("hbHotelF", () => ({ map: hotelTex(hw, hh) }))); f.rotation.y = Math.PI; f.position.set(ox, hh / 2, z - 0.02); G.add(f); }
   rb.add(B(ox - hw / 2 - 0.4, hh, z - 0.6, ox + hw / 2 + 0.4, hh + 0.9, z + DT.hotelD), M("hbCornH", "#dccfb4"));
-  // the entrance canopy on two posts
-  rb.add(B(ox - 3, 3.9, z - 2.6, ox + 3, 4.15, z), M("hbCanopyH", "#3a2a22"));
-  for (const sx of [-1, 1]) rb.add(B(ox + sx * 2.8 - 0.07, 0.15, z - 2.5, ox + sx * 2.8 + 0.07, 3.9, z - 2.36), M("hbCanPost", "#2a2a2e"));
+  // the entrance canopy (round 5): a marquee hung off the wall with NO posts (seen end-on down the street a lone post read as a
+  // gallows, and from the front a post stood on a man's head): a dark roof, a deep cream fascia with a gold trim line on its
+  // front and both ends, and two iron knee-brackets under each end running back down to the wall
+  rb.add(B(ox - 3.2, 4.0, z - 2.7, ox + 3.2, 4.2, z), M("hbCanopyH", "#3a2a22"));
+  { const fas = M("hbCanFas", "#e8dcbc"), gold = M("hbCanGold", "#b08a3a");
+    rb.add(B(ox - 3.2, 3.5, z - 2.72, ox + 3.2, 4.0, z - 2.6), fas); rb.add(B(ox - 3.22, 3.56, z - 2.75, ox + 3.22, 3.64, z - 2.7), gold);
+    for (const sx of [-1, 1]) { rb.add(B(ox + sx * 3.2 - 0.06, 3.5, z - 2.72, ox + sx * 3.2 + 0.06, 4.0, z - 0.02), fas);
+      rb.add(B(ox + sx * 3.2 - 0.07, 3.56, z - 2.72, ox + sx * 3.2 + 0.07, 3.64, z - 0.02), gold); }
+    const iron = M("hbCanPost", "#2a2a2e");
+    for (const sx of [-1, 1]) for (const dx of [0, -0.5]) { const x = ox + sx * (3.0 + dx), a = new THREE.Vector3(x, 2.55, z - 0.04), b2 = new THREE.Vector3(x, 3.5, z - 2.3), d = b2.clone().sub(a);
+      const g = new THREE.BoxGeometry(0.08, d.length(), 0.08); g.rotateX(Math.atan2(d.z, d.y)); g.translate((a.x + b2.x) / 2, (a.y + b2.y) / 2, (a.z + b2.z) / 2); rb.add(g, iron); } }
   // HOTEL on a board over the canopy
   const sign = new THREE.Mesh(new THREE.PlaneGeometry(9, 9 * 320 / 1536), lam("hbHotelSign", () => ({ map: boardTex("HOTEL", "#f2e6c4", "#5a1e18"), emissive: new THREE.Color("#3a3020") })));
   sign.rotation.y = Math.PI; sign.position.set(ox, 5.6, z - 0.06); G.add(sign);
