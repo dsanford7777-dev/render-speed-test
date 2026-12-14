@@ -61,7 +61,7 @@ const chuteTex = () => ctex("blChute", 256, 256, (g) => {
 export class Blimp {
   g = new THREE.Group(); body = new THREE.Group();
   env: THREE.Mesh; fins = new THREE.Group(); car = new THREE.Group(); engines = new THREE.Group();
-  cables = new THREE.Group(); hung = new THREE.Group(); dash: THREE.Object3D[] = []; inside = new THREE.Group(); door = new THREE.Group(); props: THREE.Object3D[] = []; charges: THREE.Object3D[] = []; lamp: THREE.PointLight;
+  cables = new THREE.Group(); hung = new THREE.Group(); dash: THREE.Object3D[] = []; pilotSeat: THREE.Object3D[] = []; inside = new THREE.Group(); door = new THREE.Group(); props: THREE.Object3D[] = []; charges: THREE.Object3D[] = []; lamp: THREE.PointLight;
   private base: Float32Array; private lastSag = -1;
   constructor() {
     this.g.add(this.body);
@@ -223,14 +223,14 @@ export class Blimp {
     // a seat: a rounded tan leather cushion and back with a darker welt, on a metal pedestal with a foot ring
     const seatL = lam("blSeatL", () => ({ color: "#9a6a44" })), seatW = lam("blSeatW", () => ({ color: "#5a3a24" }));
     const rb = (w: number, h: number, d: number, r: number) => new RoundedBoxGeometry(w, h, d, 3, r);
-    const seat = (x: number, z: number) => { const c = add(rb(0.5, 0.12, 0.5, 0.05), seatL, I); c.position.set(x, 0.48, z);
+    const seat = (x: number, z: number, keep?: THREE.Object3D[]) => { const c = add(rb(0.5, 0.12, 0.5, 0.05), seatL, I); c.position.set(x, 0.48, z);
       const bk = add(rb(0.1, 0.62, 0.48, 0.045), seatL, I); bk.position.set(x - 0.27, 0.86, z); bk.rotation.z = -0.12;
       const wl = add(rb(0.12, 0.08, 0.5, 0.03), seatW, I); wl.position.set(x - 0.29, 1.17, z); wl.rotation.z = -0.12;
-      add(boxGeo(V(x - 0.05, 0.02, z - 0.05), V(x + 0.05, 0.42, z + 0.05)), metal, I);
+      const pd = add(boxGeo(V(x - 0.05, 0.02, z - 0.05), V(x + 0.05, 0.42, z + 0.05)), metal, I);
       const ring = add(new THREE.TorusGeometry(0.16, 0.02, 6, 18), metal, I); ring.rotation.x = Math.PI / 2; ring.position.set(x, 0.18, z);
-      const ft = add(new THREE.CylinderGeometry(0.2, 0.22, 0.04, 16), metal, I); ft.position.set(x, 0.02, z); void seatM; };
+      const ft = add(new THREE.CylinderGeometry(0.2, 0.22, 0.04, 16), metal, I); ft.position.set(x, 0.02, z); void seatM; keep?.push(c, bk, wl, pd, ring, ft); };
     // the pilot's seat facing the nose, the rudder wheel ahead of him (the elevator wheel left out: it hid his face from the windows)
-    seat(2.0, -0.1); seat(0.75, -0.35);
+    seat(2.0, -0.1, this.pilotSeat); seat(0.75, -0.35);
     { const wm = lam("blWheel", () => ({ color: "#8a5a32" }));
       const rw = add(new THREE.TorusGeometry(0.2, 0.028, 8, 28), wm, I); rw.rotation.y = Math.PI / 2; rw.position.set(2.75, 1.0, -0.1); // the rudder wheel ahead
       add(boxGeo(V(2.72, 0.02, -0.15), V(2.82, 0.95, -0.05)), metal, I);
@@ -325,7 +325,7 @@ export class Blimp {
     this.door.rotation.y = (q.door ?? 0) * 1.6; // swung out from the side (the leaf lies aft of the hinge when shut)
     this.props.forEach((p, i) => { p.rotation.x = q.prop ? q.prop * t * 31 + i * 0.9 : Math.PI / 2 + 0.9; }); // stopped: blades at a slant, so they read as a propeller
     const ch = q.charges ?? [true, true]; this.charges.forEach((c, i) => { c.visible = !only && ch[i]; });
-    this.lamp.intensity = q.inside ? 2.2 : 0; this.hung.visible = !!q.hung; for (const d of this.dash) d.visible = !q.noDash;
+    this.lamp.intensity = q.inside ? 2.2 : 0; this.hung.visible = !!q.hung; for (const d of this.dash) d.visible = !q.noDash; for (const d of this.pilotSeat) d.visible = !q.noPilotSeat;
     // the lettering faces sun or shade as the rest of the skin; the fins sag a little with the envelope
     this.fins.position.y = -(sag * 4.6); // lying in the street the tail sinks with the skin and the fins lean over
     this.nose.position.y = Math.max(ENV_Y - sag * 6.8, 0.9); // the nose cap stays on the drooping nose

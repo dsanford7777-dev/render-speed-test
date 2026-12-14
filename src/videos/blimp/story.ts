@@ -195,10 +195,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: mv(s, f, c0, slide(c0, 0, 0.03, -0.03)), subjects: [["Cody", hd, 0.2], ["Adams", carIn(q, 0.75, 1.5, 0.72), 0.2]] }; },
   // ...and Ensign Charles Adams.: from aft in the car, Adams in profile turned to the radio on the left wall, his hands on its
   // knobs, the windscreen and the sea ahead
-  adams: (s, f) => { const q = fly(Co(-60, 150, 540 + 20 * t(f - s.a)), YAW_PZ), ap = carIn(q, 0.8, 0, -0.1), hd = head(ap, 1.0), H = TU("AD", [2.2, 1.3, 0.55, 0.75, 1.0, -0.05, 52]);
+  adams: (s, f) => { const q = fly(Co(-60, 150, 540 + 20 * t(f - s.a)), YAW_PZ), ap = carIn(q, 1.04, 0, -0.1), hd = head(ap, 1.0), H = TU("AD", [2.45, 1.25, 0.85, 0.8, 1.05, -0.3, 64]);
     const c0: Shot = { pos: carIn(q, H[0], H[1], H[2]), look: carIn(q, H[3], H[4], H[5]), fov: H[6] };
-    return { light: "day", set: "coast", dof: 0.3, focus: hd, closeup: true, shadowR: 30, blimp: { ...q, inside: true, hung: true }, blimpCrop: true, near: 0.05,
-      people: [P("adams", ap, "set", 0, { onBoard: true, seated: true, noCast: true, side: { phase: 0, mirror: false, sit: true, carry: carIn(q, 0.62, 1.0, -CAR_W / 2 + 0.47), carry2: carIn(q, 0.95, 1.0, -CAR_W / 2 + 0.47) } })],
+    return { light: "day", set: "coast", dof: 0.3, focus: hd, closeup: true, shadowR: 30, blimp: { ...q, inside: true, hung: true, noPilotSeat: true }, blimpCrop: true, near: 0.05,
+      people: [P("adams", ap, "set", 0, { onBoard: true, seated: true, noCast: true, side: { phase: 0, mirror: false, sit: true, carry: carIn(q, 0.98, 0.96, -CAR_W / 2 + 0.47), carry2: carIn(q, 1.15, 0.98, -CAR_W / 2 + 0.47) } })],
       cam: mv(s, f, c0, slide(c0, 0.08, 0, 0)), subjects: [["Adams", hd, 0.2]] }; },
   // Off the coast, they radioed...: Adams from the front, three-quarter, talking into the hand microphone (its cord running back
   // to the radio), the headset on, one hand on the radio's knob, the coast through the windows
@@ -220,8 +220,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // the surf and its car bumping down; the two surf fishermen with their rods close in the near ground, turned to it
   beach: (s, f) => { const fb = Wc(5, "bumped") + 6, q = beachPose(f, s.a, fb), qe = beachPose(fb, s.a, fb), me = envMid(qe), H = TU("BE", [100, 2.2, -8, 0, 3, 0, 52, 5.2, -0.35, 6.0, 0.45]);
     const cp = add(me, H[0], H[1] - me[1] + BEACH[1], H[2]), lk = add(me, H[3], H[4] - me[1] + 6, H[5]), w1 = fgPt(cp, lk, H[7], H[8], gC, SET.coast[0]), w2 = fgPt(cp, lk, H[9], H[10], gC, SET.coast[0]);
-    const rod = (w: V3, sx: number): [V3, V3] => [add(w, 0.25 * sx, 0.95, 0.3), add(w, 0.9 * sx, 2.0, 1.6)];
-    const r1 = rod(w1, -1), r2 = rod(w2, -1);
+    // (Contact review 3: the blond man's rod ran up behind the other man's head, and both hands sat under the caption) each rod
+    // is held at chest height and leans outward, away from the other man: the left man's to the frame's left (+z), the right
+    // man's to the frame's right (-z)
+    const rod = (w: V3, sz: number): [V3, V3] => [add(w, -0.25, 1.22, 0.3 * sz), add(w, -1.0, 2.6, 1.5 * sz)];
+    const r1 = rod(w1, 1), r2 = rod(w2, -1);
     return { light: "day", set: "coast", dof: 0, focus: envMid(q), shadowR: 120, blimp: q, glare: 0.8,
       people: [P("fish1", w1, "shock", 0, { side: { phase: 0, mirror: true, stand: true, carry: r1[0] } }), P("fish2", w2, "shock", 0, { side: { phase: 0, mirror: true, stand: true, carry: r2[0] } })],
       props: [{ k: "rod", p: r1[0], q: r1[1] }, { k: "rod", p: r2[0], q: r2[1] }],
@@ -230,18 +233,23 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Two fishermen grabbed its lines, but it tore free: side-on, the car hanging low over the sand with its two handling lines
   // knotted to the bow ring under its nose; the two fishermen near us leaning back hauling on them, facing it; on "tore" the
   // blimp lifts and the lines run up out of their hands
-  fish: (s, f) => { const ft = TEAR(), up = clamp01((f - ft) / 26), H = TU("FI", [7.5, 1.3, 0, 0, -0.9, -1.1, 44, 1.9, 2.5, 1.6, -0.15]), q0 = { ...beachPose(s.a + 999, 0, 1), pitch: H[10] }, q = { ...q0, p: add(q0.p, 0, 7 * smooth(up), -2 * up), pitch: H[10] * (1 - up) + 0.05 * up };
-    const eye = (qq: BlimpPose) => bw(qq, [ENV_X + ENV_L / 2 + 0.05, ENV_Y - 0.1, 0]), nose = eye(q), n0 = eye(q0);
-    const f1 = gC(n0[0] - SET.coast[0] - 0.3, n0[2] - H[7]), f2 = gC(n0[0] - SET.coast[0] + 0.5, n0[2] - H[8]), held = up <= 0;
-    const h1 = add(f1, 0, 1.38, 0.45), h2 = add(f2, 0, 1.38, 0.45);
-    const end1 = held ? h1 : add(nose, 0.1, -3.0 * (1 - up) - 1.2, -0.3), end2 = held ? h2 : add(nose, -0.1, -3.2 * (1 - up) - 1.3, -0.5);
-    const line = (a: V3, b: V3): V3[] => [a, add(L3(a, b, 0.5), 0, -0.3, 0), b];
-    const o = L3(f1, n0, 0.5), cp = add(o, H[0], H[1], H[2]), lk = add(o, H[3], H[4], H[5]);
+  fish: (s, f) => { const ft = TEAR(), up = clamp01((f - ft) / 26), H = TU("FI", [9, 1.3, 0.3, 1.5, 56, 0.78, 2.4, 1.0, 0]);
+    // (Contact review 3: the lines ran off the top-left corner to nothing, so they read as two bamboo poles) from the land side,
+    // facing the car's glazed bow as it hangs low over the sand, the envelope above it: the two handling lines are knotted to the
+    // bow and run out in a V to the two men, one each side, hauling (each line ends in his hands, clear of both heads)
+    const q0: BlimpPose = { ...beachPose(s.a + 999, 0, 1), pitch: H[8] }; q0.p = add(q0.p, 0, H[7], 0);
+    const q: BlimpPose = { ...q0, p: add(q0.p, 0, 7 * smooth(up), 1.5 * up), pitch: H[8] * (1 - up) + 0.05 * up };
+    const ring = (qq: BlimpPose) => bw(qq, [3.95, 0.45, 0]), bow = ring(q), b0 = ring(q0);
+    const f1 = gC(b0[0] - SET.coast[0] + H[5], b0[2] - H[6]), f2 = gC(b0[0] - SET.coast[0] - H[5], b0[2] - H[6] - 0.3), held = up <= 0;
+    const h1 = add(f1, -0.4, 1.15, 0.2), h2 = add(f2, 0.4, 1.15, 0.2);
+    const end1 = held ? h1 : add(bow, 0.3, -2.2 * (1 - up) - 0.9, 0.1), end2 = held ? h2 : add(bow, -0.3, -2.4 * (1 - up) - 1.0, 0.1);
+    const line = (a: V3, b: V3): V3[] => [a, add(L3(a, b, 0.33), 0, -0.2, 0), add(L3(a, b, 0.66), 0, -0.16, 0), b];
+    const o: V3 = [b0[0], f1[1], b0[2]], cp = add(o, H[2], H[1], -H[0]), lk = add(o, 0, H[3], 0);
     return { light: "day", set: "coast", dof: 0, focus: head(f1, 1.4), shadowR: 60, blimp: q, blimpCrop: true,
-      lines: [line(nose, end1), line(add(nose, 0, -0.1, 0), end2)],
-      people: [P("fish1", f1, held ? "set" : "shock", 0, { lean: held ? 0.2 : 0, side: { phase: 0, mirror: false, stand: true, carry: held ? h1 : undefined, carry2: held ? add(h1, 0, -0.08, -0.22) : undefined } }), P("fish2", f2, held ? "set" : "shock", 0, { lean: held ? 0.2 : 0, side: { phase: 0, mirror: false, stand: true, carry: held ? h2 : undefined, carry2: held ? add(h2, 0, -0.08, -0.22) : undefined } })],
-      cam: mv(s, f, { pos: cp, look: lk, fov: H[6] }, { pos: add(cp, 0, 0.1, -0.3), look: lk, fov: H[6] }), fore: [{ k: "log", p: fgPt(cp, lk, 4.6, -0.4, gC, 0), s: 1.0, yaw: 1.2 }, { k: "grass", p: fgPt(cp, lk, 4.3, -0.75, gC, 0), s: 1.1 }, { k: "grass", p: fgPt(cp, lk, 4.5, 0.8, gC, 0), s: 1.0 }],
-      subjects: [["the first fisherman", head(f1, 1.4), 0.25], ["the second fisherman", head(f2, 1.4), 0.25], ["the envelope's nose", nose, 0.5]] }; },
+      lines: [line(add(bow, 0.08, 0, 0), end1), line(add(bow, -0.08, 0, 0), end2)],
+      people: [P("fish1", f1, held ? "set" : "shock", 0, { lean: held ? 0.2 : 0, side: { phase: 0, mirror: true, stand: true, carry: held ? h1 : undefined, carry2: held ? add(h1, 0.22, -0.08, -0.1) : undefined } }), P("fish2", f2, held ? "set" : "shock", 0, { lean: held ? 0.2 : 0, side: { phase: 0, mirror: false, stand: true, carry: held ? h2 : undefined, carry2: held ? add(h2, -0.22, -0.08, -0.1) : undefined } })],
+      cam: mv(s, f, { pos: cp, look: lk, fov: H[4] }, { pos: add(cp, 0, 0.1, -0.3), look: lk, fov: H[4] }), fore: [{ k: "grass", p: fgPt(cp, lk, 3.2, -1.15, gC, 0), s: 1.1 }, { k: "grass", p: fgPt(cp, lk, 3.4, 1.1, gC, 0), s: 1.0 }, { k: "log", p: fgPt(cp, lk, 2.3, 0.2, gC, 0), s: 0.9, yaw: 0.25 }, { k: "grass", p: fgPt(cp, lk, 2.5, -0.45, gC, 0), s: 0.8 }],
+      subjects: [["the first fisherman", head(f1, 1.4), 0.25], ["the second fisherman", head(f2, 1.4), 0.25], ["the car's bow", bow, 0.5]] }; },
   // ...dropped one of its depth charges, and rose again.: A, low on the sand looking up past dune grass: the car just above, a
   // depth bomb falling away from its rack; B (on "and rose again"), the bomb lying on the sand near us, the whole blimp
   // climbing away inland over the bluff
