@@ -8,7 +8,7 @@ import { mergeFacets, bushGeo } from "../bridge/scenery";
 import { shadowAll, sheet } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
 import { radioTex } from "./bmodel";
-import { SET, coastY, coastGLSL, islandY, islandGLSL, ISLAND_Y, MAST, MAST_H, HOUSE_Z, streetY, ROOM, HALL, sstep, shoreZ, bluffZ, MU_LIFT, MU_BENCH } from "./place";
+import { SET, coastY, coastGLSL, islandY, islandGLSL, ISLAND_Y, MAST, MAST_H, HOUSE_Z, streetY, ROOM, HALL, sstep, shoreZ, bluffZ, MU_LIFT, MU_BENCH, MU_BENCH2 } from "./place";
 
 const rr = (k: number) => { const s = Math.sin(k * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 const noInk = <O extends THREE.Object3D>(o: O) => { o.traverse((c) => c.layers.set(NOINK)); return o; };
@@ -429,7 +429,10 @@ export function buildSets(): Sets {
       for (let k = 0; k < 4; k++) B.add(new THREE.Mesh(boxGeo(V(-1.1, 0.42, -0.24 + k * 0.125), V(1.1, 0.47, -0.15 + k * 0.125)), wood));
       for (const x of [-0.85, 0.85]) { B.add(new THREE.Mesh(boxGeo(V(x - 0.04, 0, -0.22), V(x + 0.04, 0.42, -0.16)), stl)); B.add(new THREE.Mesh(boxGeo(V(x - 0.04, 0, 0.16), V(x + 0.04, 0.42, 0.22)), stl));
         B.add(new THREE.Mesh(boxGeo(V(x - 0.04, 0.36, -0.24), V(x + 0.04, 0.42, 0.24)), stl)); B.add(new THREE.Mesh(boxGeo(V(x - 0.05, 0, -0.26), V(x + 0.05, 0.03, 0.26)), stl)); }
-      B.position.set(MU_BENCH[0], 0, MU_BENCH[1]); B.rotation.y = MU_BENCH[2]; R.add(B); }
+      B.position.set(MU_BENCH[0], 0, MU_BENCH[1]); B.rotation.y = MU_BENCH[2]; R.add(B);
+      // (Contact review 4, #24 B: museum B was pulled back to hold the whole car, which left bare floor at the bottom right) a
+      // second bench of the same kind near museum B's lens, angled away down the hall
+      const B2 = B.clone(); B2.position.set(MU_BENCH2[0], 0, MU_BENCH2[1]); B2.rotation.y = MU_BENCH2[2]; R.add(B2); }
     // it reads as a museum: tall navy banners with a gold stripe down the walls, framed photograph panels, a second rope
     // barrier with brass posts, a few more exhibits in the hall (a propeller on a stand, an anchor)
     { const ban = lam("blBanner", () => ({ color: "#22386a", side: THREE.DoubleSide })), gold = lam("blBanG", () => ({ color: "#d8b040", side: THREE.DoubleSide }));

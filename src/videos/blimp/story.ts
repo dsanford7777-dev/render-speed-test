@@ -424,7 +424,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     if (i === 0) { const H = TU("MU", [13.5, -0.6, 6, -1.3, -0.3, -1.1, 57]);
       return { light: "museum", set: "museum", dof: 0, focus: c, shadowR: 30, blimp: q, blimpCrop: true,
         cam: mv(s, f, CT(c, H), slide(CT(c, H), -0.9, -0.2, -0.3)), subjects: [["the control car", c, 1]] }; }
-    const H = TU("MV", [11, -1.45, 13, -1, 1.0, 1.3, 56, 3.6, -0.78, 0.05, 0]); vis = fgPt(add(c, H[0], H[1], H[2]), add(c, H[3], H[4], H[5]), H[7], H[8], (x, z) => Mu(x, 0, z), SET.museum[0]);
+    const H = TU("MV", [16, -1.2, 22, -1.3, 1.0, 1.0, 52, 3.6, -0.72, 0.05, 0]); vis = fgPt(add(c, H[0], H[1], H[2]), add(c, H[3], H[4], H[5]), H[7], H[8], (x, z) => Mu(x, 0, z), SET.museum[0]);
     return { light: "museum", set: "museum", dof: 0.15, focus: head(vis, 1.4), shadowR: 20, blimp: q, blimpCrop: true,
       people: [P("visitor", vis, "firm", 0, { side: { phase: 0, mirror: false, stand: true } })],
       cam: mv(s, f, CT(c, H), slide(CT(c, H), H[9] ?? 0.4, 0, H[10] ?? -0.3)), subjects: [["the visitor", head(vis, 1.4), 0.25], ["the car's door", carIn(q, -1.1, 1.0, CAR_W / 2), 0.2]] }; },
