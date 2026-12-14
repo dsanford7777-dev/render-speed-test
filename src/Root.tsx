@@ -44,6 +44,7 @@ import { Doss, DOSS_FRAMES } from "./videos/doss/Doss";
 import { WindRiver, WINDRIVER_FRAMES } from "./videos/windriver/WindRiver";
 import { Sinks, SINKS_FRAMES } from "./videos/sinks/Sinks";
 import { LakeMead, LAKEMEAD_FRAMES } from "./videos/lakemead/LakeMead";
+import { LostCity, LOSTCITY_FRAMES } from "./videos/lostcity/LostCity";
 import { Showdown, SHOWDOWN_FRAMES } from "./videos/showdown/Showdown";
 import { ShowdownGpt, SHOWDOWN_GPT_FRAMES } from "./videos/showdowngpt/ShowdownGpt";
 import { ShowdownGrok, SHOWDOWN_GROK_FRAMES } from "./videos/showdowngrok/ShowdownGrok";
@@ -59,6 +60,9 @@ import { Crater, CRATER_FRAMES } from "./videos/crater/Crater";
 import { Clark, CLARK_FRAMES } from "./videos/clark/Clark";
 import { Yerkes, YERKES_FRAMES } from "./videos/yerkes/Yerkes";
 import { Fdny, FDNY_FRAMES } from "./videos/fdny/Fdny";
+import { Hibbing, HIBBING_FRAMES } from "./videos/hibbing/Hibbing";
+import { Blimp, BLIMP_FRAMES } from "./videos/blimp/Blimp";
+import { OldMan, OLDMAN_FRAMES } from "./videos/oldman/OldMan";
 import { Cfp, CFP_FRAMES } from "./videos/cfp/Cfp";
 import { LooksSheet, LOOKS_SHEET_FRAMES } from "./videos/looks/LooksSheet";
 import { FootballPreview, FOOTBALL_PREVIEW_FRAMES } from "./videos/football/FootballPreview";
@@ -67,6 +71,7 @@ import { Crossing, CROSSING_FRAMES, CrossGrok, CROSSGROK_FRAMES, CrossClaude, CR
 import { Dream, DREAM_FRAMES } from "./videos/dream/Dream";
 import { DreamLead, DREAMLEAD_FRAMES } from "./videos/dreamlead/DreamLead";
 import { DreamWall, DREAMWALL_FRAMES } from "./videos/dreamwall/DreamWall";
+import { BracketLong, BRACKETLONG_FRAMES } from "./videos/bracketlong/BracketLong";
 import { BomberLong, BomberThumb, BOMBERLONG_FRAMES } from "./videos/bomberlong/BomberLong";
 import { Dutchman, DUTCHMAN_FRAMES } from "./videos/dutchman/Dutchman";
 import { DutchmanLong, DutchmanThumb, DUTCHMANLONG_FRAMES } from "./videos/dutchmanlong/DutchmanLong";
@@ -153,6 +158,7 @@ const DossPadded = padded(Doss);
 const WindRiverPadded = padded(WindRiver);
 const SinksPadded = padded(Sinks);
 const LakeMeadPadded = padded(LakeMead);
+const LostCityPadded = padded(LostCity);
 const ShowdownPadded = padded(Showdown);
 const ShowdownGptPadded = padded(ShowdownGpt);
 const ShowdownGrokPadded = padded(ShowdownGrok);
@@ -170,6 +176,9 @@ const CraterPadded = padded(Crater);
 const ClarkPadded = padded(Clark);
 const YerkesPadded = padded(Yerkes);
 const FdnyPadded = padded(Fdny);
+const HibbingPadded = padded(Hibbing);
+const BlimpPadded = padded(Blimp);
+const OldManPadded = padded(OldMan);
 const CfpPadded = padded(Cfp);
 const FootballPreviewPadded = padded(FootballPreview);
 const CrossingPreviewPadded = padded(CrossingPreview);
@@ -179,6 +188,7 @@ const CrossClaudePadded = padded(CrossClaude);
 const DreamPadded = padded(Dream);
 const DreamLeadPadded = padded(DreamLead);
 const DreamWallPadded = padded(DreamWall);
+const BracketLongPadded = padded(BracketLong);
 const BomberLongPadded = padded(BomberLong);
 const BomberThumbPadded = padded(BomberThumb);
 const DutchmanPadded = padded(Dutchman);
@@ -302,6 +312,8 @@ export const Root: React.FC = () => (<>
   <Composition id="SinksPadded" component={SinksPadded} durationInFrames={SINKS_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="LakeMead" component={LakeMead} durationInFrames={LAKEMEAD_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="LakeMeadPadded" component={LakeMeadPadded} durationInFrames={LAKEMEAD_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="LostCity" component={LostCity} durationInFrames={LOSTCITY_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="LostCityPadded" component={LostCityPadded} durationInFrames={LOSTCITY_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Showdown" component={Showdown} durationInFrames={SHOWDOWN_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="ShowdownPadded" component={ShowdownPadded} durationInFrames={SHOWDOWN_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="ShowdownGpt" component={ShowdownGpt} durationInFrames={SHOWDOWN_GPT_FRAMES} fps={30} width={1080} height={1920} />
@@ -336,6 +348,12 @@ export const Root: React.FC = () => (<>
   <Composition id="YerkesPadded" component={YerkesPadded} durationInFrames={YERKES_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Fdny" component={Fdny} durationInFrames={FDNY_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="FdnyPadded" component={FdnyPadded} durationInFrames={FDNY_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Hibbing" component={Hibbing} durationInFrames={HIBBING_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="HibbingPadded" component={HibbingPadded} durationInFrames={HIBBING_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Blimp" component={Blimp} durationInFrames={BLIMP_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="BlimpPadded" component={BlimpPadded} durationInFrames={BLIMP_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="OldMan" component={OldMan} durationInFrames={OLDMAN_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="OldManPadded" component={OldManPadded} durationInFrames={OLDMAN_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="CrossingPreview" component={CrossingPreview} durationInFrames={CROSSING_PREVIEW_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="Crossing" component={Crossing} durationInFrames={CROSSING_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="CrossingPadded" component={CrossingPadded} durationInFrames={CROSSING_FRAMES + PAD} fps={30} width={1080} height={1920} />
@@ -356,6 +374,8 @@ export const Root: React.FC = () => (<>
   <Composition id="LooksSheetPadded" component={LooksSheet} durationInFrames={LOOKS_SHEET_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Cfp" component={Cfp} durationInFrames={CFP_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="CfpPadded" component={CfpPadded} durationInFrames={CFP_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="BracketLong" component={BracketLong} durationInFrames={BRACKETLONG_FRAMES} fps={30} width={1920} height={1080} />
+  <Composition id="BracketLongPadded" component={BracketLongPadded} durationInFrames={BRACKETLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="Bomber" component={Bomber} durationInFrames={BOMBER_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="BomberPadded" component={BomberPadded} durationInFrames={BOMBER_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="BomberLong" component={BomberLong} durationInFrames={BOMBERLONG_FRAMES} fps={30} width={1920} height={1080} />
