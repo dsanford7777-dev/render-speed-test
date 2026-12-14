@@ -213,6 +213,12 @@ const wrenchOn = (J: V3, cam: Cam, side: 1 | -1, kneel: boolean) => { const r = 
   const d: V3 = nrm([r[0] * side, 0.32, r[2] * side]), p = add(J, ...sc(d, 0.8)), h1 = add(J, ...sc(d, 0.74)), h2 = add(J, ...sc(d, 0.46)), mid = add(J, ...sc(d, 0.6));
   const G = gp(mid[0] - tw[0] * 0.38, mid[2] - tw[2] * 0.38); void kneel; // behind the handle: the hands reach forward onto it
   return { tool: { kind: "wrench" as const, p, dir: sc(d, -1) as V3 }, hw: [h1, h2], G }; };
+/** a long wrench on a fitting at J, its handle raised steeply toward the camera's `side` (up: the handle's rise per unit of
+ *  sideways run), both hands close together near its top end, in front of the kneeling worker's chest (feet point behind them) */
+const wrenchUp = (J: V3, cam: Cam, side: 1 | -1, up: number) => { const r = camRight(cam), tw = nrm([cam.pos[0] - J[0], 0, cam.pos[2] - J[2]]);
+  const d: V3 = nrm([r[0] * side, up, r[2] * side]), p = add(J, ...sc(d, 0.8)), h1 = add(J, ...sc(d, 0.78)), h2 = add(J, ...sc(d, 0.6)), mid = add(J, ...sc(d, 0.69));
+  const G = gp(mid[0] - tw[0] * 0.34 - r[0] * side * 0.42, mid[2] - tw[2] * 0.34 - r[2] * side * 0.42);
+  return { tool: { kind: "wrench" as const, p, dir: sc(d, -1) as V3 }, hw: [h1, h2], G }; };
 /** the coin lying on the plaza's lakeside wall (the lake and the mountain beyond) */
 const COIN_WALL: V3 = [-1.0, PLAZA.y + 0.55 + 0.0009, PLAZA.z + PLAZA.hz - 0.25];
 /** the coin lying on the chamber's desk */
@@ -324,9 +330,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       return { light: "summer", dof: 0.03, focus: head(G), face: "bare", cam, tools: [{ kind: "drill", p: dp, dir: [0, 1, 0] }, { kind: "sledge", p: sg, dir: sd }], grips: [dp, sg], gripR: 0.024,
         fg: [fgAt(cam, "toolbox", 3.2, -0.35, 0.4), fgAt(cam, "shrub", 2.15, 0.17, 0.2, 0.5)],
         people: [P("geddes", G, "firm", 0, { mode: "kneel", heading: yawTo(G, cam.pos), hw: [dp, sg] })], subjects: [["Geddes", head(G, 1.05), 0.25], ["the drill", dp, 0.1]] }; }
-    const t = TB(0), cam = move({ pos: FL(1.9, 1.75, -5.9), look: add(t, -0.2, 0.35, -0.5), fov: 44 }, { pos: FL(2.2, 1.7, -5.6), look: add(t, -0.2, 0.35, -0.5), fov: 44 }, f, GD2, s.b);
-    const w = wrenchOn(t, cam, 1, true);
-    return { light: "summer", dof: 0.04, focus: t, face: "1916", cam, tools: [w.tool], grips: w.hw, gripR: 0.024,
+    // (contact review 3: his arms hung at his sides with the wrench across his legs, the TIED BACK stamp sat on his cap and the
+    // bottom 40 % was bare ground: now from the cliff top just inland of the anchors, looking out along the three tie rods,
+    // which run from their anchors at the bottom of the frame, through their turnbuckles, out across the forehead to the brow
+    // and the valley haze; he kneels at the middle rod's turnbuckle, both hands
+    // together on the wrench's raised handle in front of his chest, his cap a clear gap under the stamp)
+    const t = TB(1), cam = move({ pos: FL(7.4, 2.0, -0.9), look: FL(2.6, 0.72, 0.45), fov: 40 }, { pos: FL(7.1, 1.95, -0.8), look: FL(2.6, 0.72, 0.45), fov: 40 }, f, GD2, s.b);
+    const w = wrenchUp(t, cam, 1, 1.25);
+    return { light: "summer", dof: 0.03, focus: t, face: "1916", cam, tools: [w.tool], grips: w.hw, gripR: 0.03,
+      fg: [fgAt(cam, "shrub", 3.5, -0.45, 0.4, 0.5)],
       people: [P("geddes", w.G, "firm", 0, { mode: "kneel", heading: yawTo(w.G, cam.pos), hw: w.hw })], subjects: [["Geddes", head(w.G, 1.05), 0.25], ["the turnbuckle", t, 0.2]] }; },
   // In 1945 it became the state emblem.: in the chamber, a lawmaker holds the state's new emblem (the profile in its oval) up
   // beside his face with both hands, both well above the captions; the camera slides across him
