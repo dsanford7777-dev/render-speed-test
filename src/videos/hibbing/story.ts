@@ -255,8 +255,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // red house's gable wall fills the right side)
   north: (s, f) => { const D = Tw(3.55, 0, 59.35), M = Tw(4.5, 0, 59.7);
     const sw = (x: number, y: number, z: number) => { const t = (NORTH_SWING * PI) / 180, vx = x - 4.0, vz = z - 59.5; return Tw(4.0 + vx * Math.cos(t) + vz * Math.sin(t), y, 59.5 - vx * Math.sin(t) + vz * Math.cos(t)); };
-    const cam = move({ pos: sw(2.4, 1.5, 63.9), look: sw(6.65, 1.5, 53.0), fov: 46 }, { pos: sw(2.5, 1.5, 63.7), look: sw(6.65, 1.5, 53.0), fov: 46 }, f, s.a, s.b);
-    const H = held(cam, M, "notice", 1.1, 1.05);
+    // (round 7 g02: the notice ran under the "TO GO" caption: the look point comes down 0.5 m and the sheet is held 0.12 m
+    // higher, its top just under her chin, so the whole sheet sits above the captions; her feet stay near the bottom fifth)
+    const cam = move({ pos: sw(2.4, 1.5, 63.9), look: sw(6.65, 1.0, 53.0), fov: 46 }, { pos: sw(2.5, 1.5, 63.7), look: sw(6.65, 1.0, 53.0), fov: 46 }, f, s.a, s.b);
+    const H = held(cam, M, "notice", 1.22, 1.05);
     return { light: "town", dof: 0.05, focus: H.card.p, cam, cards: [H.card], grips: H.grips,
       people: [P("dad", D, "firm", 0.5), P("mom", M, "nervous", -0.2, { hw: H.hw })],
       subjects: [["the father", head(D), 0.25], ["the mother", head(M), 0.25], ["the notice", H.card.p, 0.05]] }; },
@@ -288,7 +290,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // the wall), the next roller laid ready in front; two workmen in profile beside the house heave on iron pry bars set under
   // the timbers' crossbeams, their hands high above the captions; spare rollers stacked in the near corner
   crews: (s, f) => { const u = u01(s, f), hp = Tw(0, 0, 45 - 0.35 * u);
-    const cam = move({ pos: Tw(7.9, 1.05, 34.6), look: Tw(4.2, 1.55, 46), fov: 46 }, { pos: Tw(7.85, 1.05, 34.8), look: Tw(4.2, 1.55, 46), fov: 46 }, f, s.a, s.b);
+    // (round 7 g02: the rollers sat under the "HOUSES ON LOGS" caption: the camera rises and looks down a little, so the
+    // rollers and the bar tips sit above the captions; the rollers now wear dark bark, apart from the road)
+    const cam = move({ pos: Tw(7.9, 1.9, 34.6), look: Tw(4.2, 0.1, 46), fov: 46 }, { pos: Tw(7.85, 1.9, 34.8), look: Tw(4.2, 0.1, 46), fov: 46 }, f, s.a, s.b);
     const heave = (o: number) => 0.05 * Math.sin(f * 0.18 + o);
     // each bar (round 5): its tip down on the ground under the timbers' edge, running steeply up out past the wall to the
     // workman's two hands at his waist; he leans in over it (a pry bar, never held level like a rifle)
@@ -297,7 +301,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const b1 = bar(42.6, 0), b2 = bar(47.4, 1.5), C1 = Tw(b1.h1[0] + 0.62, 0, 42.6), C2 = Tw(b2.h1[0] + 0.62, 0, 47.4);
     return { light: "town", dof: 0.03, focus: head(C1), cam, flatSun: true,
       houses: [{ kind: 0, p: hp, crop: true }],
-      fg: [fgAt(cam, "logs", 4.2, 0.95, PI / 2 - 0.35, 1.3)],
+      fg: [fgAt(cam, "logs", 4.0, -0.05, 0.22, 1.5)],
       bars: [[b1.end, b1.T], [b2.end, b2.T]],
       people: [P("crew1", C1, "set", 0, { tilt: CREW_LEAN, side: { phase: 0, mirror: true, stand: true, carry: b1.h1, carry2: b1.h2 } }),
         P("crew2", C2, "set", 0, { tilt: CREW_LEAN, side: { phase: 0, mirror: true, stand: true, carry: b2.h1, carry2: b2.h2 } })],
@@ -356,9 +360,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // the camera comes in to 3.4 m from them, a little above, looking down a touch: the pair rise (faces ~20-37 %, his hand on
     // her arm ~42 %, her hand on her belly ~50 %, all above the captions) and the porch planks fill the bottom, not the
     // plain timbers under it)
-    const cam = move({ pos: add(hp, -1.65, 2.3, -8.2), look: add(hp, -1.7, 1.85, -4.5), fov: 52 }, { pos: add(hp, -1.7, 2.3, -7.9), look: add(hp, -1.7, 1.85, -4.5), fov: 52 }, f, s.a, s.b);
+    const c0: Shot = { pos: add(hp, -1.65, 2.3, -8.2), look: add(hp, -1.7, 1.85, -4.5), fov: 52 }, cam = move(c0, { pos: add(hp, -1.7, 2.3, -7.9), look: add(hp, -1.7, 1.85, -4.5), fov: 52 }, f, s.a, s.b);
+    // (round 7 g02: the bottom of the picture was bare porch planks. Their packed trunk and a carpet bag stand on the porch
+    // near the lens, ready for the move, filling the bottom below the pair's feet)
+    const c0f = full(c0), fl = M[1];
     return { light: "town", dof: 0.05, focus: head(M), cam, flatSun: true,
       houses: [{ kind: 0, p: hp, crop: true }],
+      fg: [fgAt(c0f, "trunk", 2.15, -0.17, 0.12, 0.5, fl), fgAt(c0f, "bag", 2.0, 0.31, -0.25, 0.42, fl)],
       people: [P("mom", M, "nervous", -0.3, { onBoard: true, heading: PI, headTilt: 0.1, hw: [add(M, 0.02, 0.82, -0.2)] }),
         P("dad", D, "firm", 0, { onBoard: true, side: { phase: 0, mirror: false, stand: true, carry: add(M, -0.2, 1.08, 0) } })],
       subjects: [["the mother", head(M), 0.25], ["the father", head(D), 0.25]] }; },

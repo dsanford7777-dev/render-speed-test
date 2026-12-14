@@ -55,9 +55,9 @@ export const OUT: Record<string, Who> = {
   coun1: who(H({ jacket: "#6a4a32", pants: "#4a4038", boots: "#2a1e18", hat: "hair", hair: "#8e8a86", browCol: "#6a6662", buttons: "#6a4a32", skin: "#eec4a0", shirt: "#ece4d2", tie: "#2a3a5a", glasses: true }) as Outfit, 7003, "coun1"),
   coun2: who(H({ jacket: "#3e4a3e", pants: "#34382e", boots: "#141418", hat: "hair", hair: "#a88a5a", browCol: "#7a5a3a", buttons: "#c8b080", skin: "#f2cca8", shirt: "#f4f4f0", tie: "#7a1e22" }) as Outfit, 7004, "coun2"),
   // a family of the north end: the father in shirtsleeves and braces with a flat cap; the mother in a long plum dress, hair up;
-  // a girl in yellow
+  // a girl in yellow (round 7: the mother's sleeves a light rose, so her arms read against the plum dress)
   dad: who({ jacket: "#e8e2d4", pants: "#4a4a52", boots: "#2a1e18", hat: "cap", cap: "#6a5a4a", skin: "#f0caa4", hair: "#5a3a24", moustache: "#5a3a24", braces: "#3a2a1e", sleeve: "#e8e2d4", buttons: "#e8e2d4", shirt: "#e8e2d4" } as Outfit, 7011, "dad"),
-  mom: who(H({ jacket: "#7a3a5a", pants: "#7a3a5a", boots: "#2a1e18", hat: "hair", hair: "#6a3a22", browCol: "#4a2a18", dress: "#7a3a5a", skin: "#f2cca8", buttons: "#f2eee4", shirt: "#f2eee4" }) as Outfit, 7012, "mom"),
+  mom: who(H({ jacket: "#7a3a5a", pants: "#7a3a5a", boots: "#2a1e18", hat: "hair", hair: "#6a3a22", browCol: "#4a2a18", dress: "#7a3a5a", skin: "#f2cca8", buttons: "#f2eee4", shirt: "#f2eee4", sleeve: "#d8a6bc" }) as Outfit, 7012, "mom"),
   girl: who(H({ jacket: "#e0b032", pants: "#e0b032", boots: "#3a2a1e", hat: "hair", hair: "#a86a34", browCol: "#7a4a22", dress: "#e0b032", skin: "#f2cca8", build: "kid", buttons: "#f2eee4", shirt: "#f2eee4" }) as Outfit, 7013, "girl"),
   // the movers: a crew boss in a tan coat and a brown slouch hat; two workmen in overalls (blue-grey and brown) and caps; the
   // teamster with the horses in a red-brown plaid shirt; the crawler's engineer in a striped cap and black jacket

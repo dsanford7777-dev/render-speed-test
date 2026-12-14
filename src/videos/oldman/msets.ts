@@ -119,7 +119,8 @@ export const buildLedges = (): THREE.Group => {
   for (let k = 0; k < 5; k++) {
     const ya = LEDGE_Y[k], yb = LEDGE_Y[k + 1], outline = outlineOf(k);
     const sh = new THREE.Shape(); sh.moveTo(3.2, ya); for (const [x, y] of outline) sh.lineTo(x, y); sh.lineTo(3.2, yb); sh.closePath();
-    G.add(block(sh, k, ya, yb));
+    // the chin casts no shadow (contact review 4: its hard cast shadow on the wall under it read as a black slot in the cliff)
+    const bk = block(sh, k, ya, yb); if (k === 4) bk.castShadow = false; G.add(bk);
   }
   // the core behind the blocks: one mass of granite following the profile 0.7 m further back, so every joint between the
   // ledges shows rock in shade (contact review 2: the gaps read as flat navy bands)

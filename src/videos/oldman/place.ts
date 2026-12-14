@@ -110,13 +110,16 @@ const cannonSharp = (x: number, z: number, t: number, xr: number) => {
   const d = -xr, k = 2.75 + 0.7 * Math.sin(z * 0.045 + 0.8) * sst(4, 30, d), drop = terr(5 * Math.min(d, 3) + (d > 3 ? k * (d - 3) : 0) - (d > 90 ? 1.2 * (d - 90) : 0), z + 0.6 * d);
   // buttresses and ribs down the wall (contact review 2: the edge seen from the lake ran ruler-straight from top to foot)
   const rib = (3.2 * Math.sin(d * 0.19 + z * 0.045) + 1.6 * Math.sin(d * 0.47 + z * 0.11 + 1.7) + 0.8 * Math.sin(d * 1.1 + z * 0.23)) * sst(5, 14, d);
-  return t - drop + rib + bump(x, z, 7) * sst(3, 20, d) + 6 * Math.sin(z * 0.06 + d * 0.03) * sst(6, 30, d);
+  // the sheer top wall (its first ~15 m, the face's own height): lumps and shallow grooves so, seen edge-on, it is not one flat
+  // ruler-straight plane (contact review 4: the opener's wall read as concrete); none on the rock right round the ledges
+  const lump = (2.6 * Math.sin(z * 0.41 + d * 1.3 + 0.7) * Math.sin(d * 2.1 - z * 0.17) + 1.6 * Math.sin(z * 0.93 + d * 0.6 + 2.2) + 0.9 * Math.sin(z * 1.7 - d * 2.7)) * sst(0.2, 1.4, d) * sst(6, 1, d) * sst(5.2, 8.5, Math.abs(z - 820.5));
+  return t - drop + rib + lump + bump(x, z, 7) * sst(3, 20, d) + 6 * Math.sin(z * 0.06 + d * 0.03) * sst(6, 30, d);
 };
 /** rock relief on Cannon's steep faces: bosses and hollows a few metres across (products of sines: no long ridges), none on
  *  the face's own wall round the ledges, faded in with the slope so the cliff top and the forest stay as they are */
 const relief = (x: number, z: number, y: number) => {
   const e = 1.5, sl = Math.abs(cannon(x + e, z) - cannon(x - e, z)) / (2 * e) + Math.abs(cannon(x, z + e) - cannon(x, z - e)) / (2 * e);
-  const w = sst(0.9, 1.8, sl) * sst(690, 730, z) * sst(1145, 1105, z) * sst(9, 15, Math.hypot(z - 821, Math.max(0, 352 - y)));
+  const w = sst(0.9, 1.8, sl) * sst(690, 730, z) * sst(1145, 1105, z) * sst(1.5, 6, Math.hypot(Math.max(0, Math.abs(z - 820.5) - 4.5), Math.max(0, 352.5 - y)));
   if (w <= 0) return 0;
   return w * (1.6 * Math.sin(x * 0.37 + z * 0.21 + y * 0.11) * Math.sin(z * 0.33 - x * 0.17 + y * 0.19 + 1.3) + 0.9 * Math.sin(x * 0.71 + y * 0.29 + 0.5) * Math.sin(z * 0.63 + y * 0.23 + 2.2) + 0.45 * Math.sin(x * 1.37 + z * 0.9 + 1.1) * Math.sin(z * 1.21 - y * 0.5));
 };

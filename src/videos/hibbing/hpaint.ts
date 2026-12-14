@@ -163,3 +163,10 @@ export const roomInTex = () => ctex("hbRoomIn", 512, 512, (g, r) => {
   g.fillStyle = "#4a3020"; g.fillRect(430, 60, 82, 452); g.fillStyle = "#6a4a30"; g.fillRect(446, 80, 66, 432);
   g.fillStyle = "#6a4a2e"; g.fillRect(0, 440, 512, 72); void r;
 });
+/** log bark (round 7: the rollers' bodies were the road's brown, so only their pale ends read): dark grey-brown bark with
+ *  furrows running along the log (canvas x = round the log, y = along it) and a few knots */
+export const barkTex = () => ctex("hbBark2", 128, 256, (g) => { g.fillStyle = "#54463c"; g.fillRect(0, 0, 128, 256);
+  for (let k = 0; k < 22; k++) { const x = (k * 5.9 + ((k * 37) % 7)) % 128, w = 2 + ((k * 13) % 3); g.fillStyle = k % 2 ? "rgba(34,26,20,0.75)" : "rgba(30,22,16,0.6)";
+    g.beginPath(); g.moveTo(x, 0); for (let y = 0; y <= 256; y += 16) g.lineTo(x + 2.2 * Math.sin(y * 0.05 + k), y); for (let y = 256; y >= 0; y -= 16) g.lineTo(x + w + 2.2 * Math.sin(y * 0.05 + k), y); g.closePath(); g.fill(); }
+  g.fillStyle = "rgba(128,112,96,0.35)"; for (let k = 0; k < 16; k++) g.fillRect((k * 29 + 3) % 128, 0, 1.5, 256);
+  for (let k = 0; k < 5; k++) { const x = (k * 47 + 20) % 128, y = (k * 83 + 40) % 256; g.fillStyle = "#2a2018"; g.beginPath(); g.ellipse(x, y, 4, 6, 0, 0, 7); g.fill(); g.fillStyle = "#6a5848"; g.beginPath(); g.ellipse(x, y, 2, 3, 0, 0, 7); g.fill(); } });
