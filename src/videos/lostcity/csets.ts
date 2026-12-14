@@ -67,13 +67,13 @@ export const lakeWater = (skyT: THREE.Texture, key: string, groundGLSL = lakeGLS
     uWake: { value: new THREE.Vector4(0, 0, 0, 1) }, uWakeP: { value: new THREE.Vector4(4, 0, 0, 0) },
     uHull: { value: new THREE.Vector4(0, 0, 0, 1) }, uHullP: { value: new THREE.Vector4(1.5, 0, 0, 0) }, uRing: { value: new THREE.Vector4(0, 0, 1, 0) },
     uGhost: { value: new THREE.Vector4(0, 0, 0, 0) }, uGhostT: { value: planformTex() },
-    uSpl: { value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()] }, uBank: { value: 1 }, uMir: { value: 1 }, uMud: { value: 0 }, uVP: { value: new THREE.Matrix4() } };
+    uSpl: { value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()] }, uBank: { value: 1 }, uMir: { value: 1 }, uMud: { value: 0 }, uCrest: { value: new THREE.Vector4(1, 0, 1, 0.045) }, uVP: { value: new THREE.Matrix4() } };
   const m = new THREE.MeshLambertMaterial({ color: 0xffffff });
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vWP;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz;");
     sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>
-uniform float uTime, uRip, uLevel, uGlare; uniform vec3 uSun, uDeep, uShal; uniform sampler2D uSky, uGhostT; uniform vec4 uWake, uWakeP, uHull, uHullP, uRing, uGhost; uniform vec4 uSpl[3]; uniform float uBank; uniform float uMir; uniform float uMud; uniform mat4 uVP; varying vec3 vWP;
+uniform float uTime, uRip, uLevel, uGlare; uniform vec3 uSun, uDeep, uShal; uniform sampler2D uSky, uGhostT; uniform vec4 uWake, uWakeP, uHull, uHullP, uRing, uGhost; uniform vec4 uSpl[3]; uniform float uBank; uniform float uMir; uniform float uMud; uniform vec4 uCrest; uniform mat4 uVP; varying vec3 vWP;
 float hs(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hs(i), hs(i + vec2(1.0, 0.0)), f.x), mix(hs(i + vec2(0.0, 1.0)), hs(i + vec2(1.0, 1.0)), f.x), f.y); }
 float segD(vec2 p, vec2 a, vec2 b, out float u){ vec2 v = b - a; u = clamp(dot(p - a, v) / max(dot(v, v), 1e-4), 0.0, 1.0); return length(p - a - u * v); }
@@ -175,14 +175,20 @@ vec2 grad(vec2 p, float t, float px){
   // or snow): its own muddy olive-brown, mottled in slow drifting patches, light ripple crests in short broken streaks across
   // the flow that fade out before they get finer than a few pixels, a little of the sky, and the wet line at its edge
   if (uMud > 0.0) { float pxm = max(fw.x, fw.y);
-    float n1 = vn(p * 0.23 + vec2(t * 0.04, 0.0)), n2 = vn(p * 0.9 - vec2(0.0, t * 0.07));
-    vec3 mud = mix(uDeep, uShal, clamp(0.25 + 0.45 * n1 + 0.3 * n2 * (1.0 - smoothstep(0.05, 0.3, pxm)), 0.0, 1.0));
-    float cr = smoothstep(0.66, 0.8, vn(vec2(p.x * 2.2 + p.y * 0.6 + t * 0.9, p.y * 6.0 - p.x * 0.8))) * (1.0 - smoothstep(0.04, 0.16, pxm));
-    float cr2 = smoothstep(0.6, 0.78, vn(vec2(p.x * 0.4 + p.y * 0.15 + t * 0.3, p.y * 1.1 - p.x * 0.2 + 7.0))) * (1.0 - smoothstep(0.15, 0.6, pxm));
-    mud = mix(mud, vec3(0.74, 0.72, 0.62), 0.12 * max(cr, 0.6 * cr2));
+    float n1 = vn(p * 0.23 + vec2(t * 0.04, 0.0)), n2 = vn(p * 0.9 * uCrest.z - vec2(0.0, t * 0.07));
+    vec3 mud = mix(uDeep, uShal, clamp(0.25 + 0.45 * n1 + 0.3 * n2 * (1.0 - smoothstep(0.05, 0.3, pxm * uCrest.z)), 0.0, 1.0));
+    // (Lost City review 3, hookA: crests drawn out along the view read as pale vertical scratches) per shot, the crest pattern can
+    // be turned (uCrest.y, radians) so its long axis runs across the picture, made stronger (uCrest.x; 1 = as before) and finer
+    // (uCrest.z; 1 = as before: near the lens the default crests and mottling drew metre-wide pale blotches)
+    vec2 pq = mat2(cos(uCrest.y), sin(uCrest.y), -sin(uCrest.y), cos(uCrest.y)) * p * uCrest.z;
+    float cr = smoothstep(0.66, 0.8, vn(vec2(pq.x * 2.2 + pq.y * 0.6 + t * 0.9, pq.y * 6.0 - pq.x * 0.8))) * (1.0 - smoothstep(0.04, 0.16, pxm * uCrest.z));
+    float cr2 = smoothstep(0.6, 0.78, vn(vec2(pq.x * 0.4 + pq.y * 0.15 + t * 0.3, pq.y * 1.1 - pq.x * 0.2 + 7.0))) * (1.0 - smoothstep(0.15, 0.6, pxm * uCrest.z));
+    mud = mix(mud, vec3(0.74, 0.72, 0.62), clamp(0.12 * uCrest.x, 0.0, 0.6) * max(cr, 0.6 * cr2));
     mud = mix(mud, skyC, 0.18 * clamp(fr / max(uMir, 0.05), 0.0, 1.0));
     wc = mix(wc, mud, uMud);
-    float edge = (1.0 - smoothstep(0.0, 0.045, dep)) * (0.6 + 0.4 * vn(vec2(p.x * 0.5 + p.y * 0.3, p.y * 0.5)));
+    // (uCrest.w: the wet line's depth, default 0.045 m; 0 or less: none. On the flat terrace, where the ground sheet's 4 cm ripple
+    // and the water lie within a few cm of each other, it drew a pale grey sheet metres wide over the floor, Lost City review 3)
+    float edge = step(0.0001, uCrest.w) * (1.0 - smoothstep(0.0, max(uCrest.w, 0.0001), dep)) * (0.6 + 0.4 * vn(vec2(p.x * 0.5 + p.y * 0.3, p.y * 0.5)));
     wc = mix(wc, vec3(0.80, 0.76, 0.64), 0.5 * edge * uMud); }
   // the sun on the water: a soft glare
   vec3 sD = normalize(uSun); float sp = max(dot(R, sD), 0.0);

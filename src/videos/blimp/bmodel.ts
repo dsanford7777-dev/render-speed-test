@@ -20,7 +20,7 @@ const sst = (a: number, b: number, x: number) => { const u = clamp01((x - a) / (
 
 /** the envelope's paint: doped silver with faint panel seams along it, NAVY and L-8 in black on both flanks (u along the
  *  length tail -> nose, v round it from the top: the right flank at v 0.25, the left at 0.75, drawn turned over there) */
-const envTex = () => ctex("blEnv3", 4096, 2048, (g) => {
+const envTex = (words = true) => ctex(words ? "blEnv3" : "blEnvPlain", 4096, 2048, (g) => {
   const W = 4096, H = 2048;
   const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#d6d9dc"); gr.addColorStop(0.5, "#c8ccd0"); gr.addColorStop(1, "#d6d9dc"); g.fillStyle = gr; g.fillRect(0, 0, W, H);
   g.strokeStyle = "rgba(120,126,134,0.22)"; g.lineWidth = 3; for (let i = 1; i < 24; i++) { g.beginPath(); g.moveTo(0, (i * H) / 24); g.lineTo(W, (i * H) / 24); g.stroke(); }
@@ -29,7 +29,7 @@ const envTex = () => ctex("blEnv3", 4096, 2048, (g) => {
     g.fillStyle = "#16181c"; g.font = `900 ${hgt}px Montserrat, Arial Black, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle";
     // the texture is squeezed along the length (45 m over 4096 px, 36 m round over 2048): widen the letters to stay in proportion
     g.scale(4096 / 45 / (2048 / 36), 1); g.fillText(txt, 0, 0); g.restore(); };
-  for (const [v, fl] of [[0.27, false], [0.73, true]] as [number, boolean][]) { word("NAVY", 0.56, v, 190, fl); word("L-8", 0.24, v, 190, fl); }
+  if (words) for (const [v, fl] of [[0.27, false], [0.73, true]] as [number, boolean][]) { word("NAVY", 0.56, v, 190, fl); word("L-8", 0.24, v, 190, fl); }
 });
 /** the radio's face: two round dials with lit needles, knobs, a grille */
 export const radioTex = () => ctex("blRadio2", 512, 320, (g) => {
@@ -76,6 +76,7 @@ export class Blimp {
     const eg = new THREE.BufferGeometry(); eg.setAttribute("position", new THREE.BufferAttribute(pos, 3)); eg.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); eg.setIndex(idx); eg.computeVertexNormals();
     const etx = envTex(); etx.wrapS = etx.wrapT = THREE.ClampToEdgeWrapping; etx.anisotropy = 8;
     this.env = new THREE.Mesh(eg, lam("blEnvM", () => ({ map: etx, side: THREE.DoubleSide })));
+    this.envMaps = [etx, envTex(false)]; this.envMaps[1].wrapS = this.envMaps[1].wrapT = THREE.ClampToEdgeWrapping; this.envMaps[1].anisotropy = 8;
     this.env.castShadow = this.env.receiveShadow = true; this.body.add(this.env);
     // the nose cap and its battens: a darker cone at the very front, where the mast's cup takes hold
     { const nx = ENV_X + ENV_L / 2; const cap = new THREE.Mesh(new THREE.SphereGeometry(0.9, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), lam("blNoseM", () => ({ color: "#c2c6ca" })));
@@ -105,6 +106,7 @@ export class Blimp {
     this.lamp = new THREE.PointLight("#fff1d8", 0, 6, 1.6); this.lamp.position.set(0.6, 1.75, 0); this.car.add(this.lamp);
   }
   private nose!: THREE.Mesh;
+  private envMaps: THREE.Texture[] = [];
 
   private buildCar() {
     const C = this.car, sk = lam("blCarM", () => ({ color: "#c4c8cc", side: THREE.DoubleSide })), dk = lam("blCarDk", () => ({ color: "#5a6068" })), fl = lam("blFloor", () => ({ color: "#55534e" }));
@@ -127,17 +129,47 @@ export class Blimp {
     { const T = 1.4, tail = new THREE.Shape(); tail.moveTo(-hl, -0.24); tail.quadraticCurveTo(-hl - T * 0.7, 0.2, -hl - T, 0.95); tail.quadraticCurveTo(-hl - T * 0.75, CAR_H - 0.05, -hl, CAR_H + 0.08); tail.closePath();
       const tg = new THREE.ExtrudeGeometry(tail, { depth: CAR_W, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.1, bevelSegments: 3, curveSegments: 10 }); tg.translate(0, 0, -hw);
       const tm = add(tg, sk); tm.scale.set(1, 1, 1); }
-    { const n0 = hl - 0.6; const nose = new THREE.Shape(); nose.moveTo(n0, 0); nose.lineTo(hl, 0.35); nose.lineTo(hl, wy0); nose.lineTo(n0 + 0.35, CAR_H); nose.lineTo(n0, CAR_H); nose.closePath();
-      for (const s of [-1, 1]) { const g = new THREE.ShapeGeometry(nose); g.translate(0, 0, s * hw); add(g, sk); }
-      add(boxGeo(V(n0, -0.08, -hw), V(hl, 0.02, hw)), fl); add(boxGeo(V(hl - 0.04, 0.35, -hw), V(hl + 0.02, wy0, hw)), sk);
-      const roofN = new THREE.Mesh(new THREE.PlaneGeometry(CAR_W, 0.6), sk); roofN.rotation.x = -Math.PI / 2; roofN.position.set(n0 + 0.18, CAR_H + 0.08, 0); C.add(roofN); }
+    // (Contact review 3: a flat slanted nose plate, a floor plank sticking out under it and square edges read as a bus or an RV)
+    // the L-8's own car: a rounded boat-shaped hull. A lofted bow, round in plan and in profile, skinned below and glazed above
+    // with curved dark frames; a rounded keel under the floor along the whole car; the roof's edges rounded over.
+    const loft = (n: number, m: number, ring: (t: number, a: number) => [number, number, number], mat: THREE.Material, layer = -1) => {
+      const pos: number[] = [], idx: number[] = [];
+      for (let i = 0; i <= n; i++) for (let k = 0; k <= m; k++) pos.push(...ring(i / n, k / m));
+      for (let i = 0; i < n; i++) for (let k = 0; k < m; k++) { const a = i * (m + 1) + k, b = a + 1, c = a + m + 1, d = c + 1; idx.push(a, c, b, b, c, d); }
+      const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+      const ms = new THREE.Mesh(g, mat); if (layer >= 0) ms.layers.set(layer); else { ms.castShadow = ms.receiveShadow = true; } C.add(ms); return ms; };
+    const se = (v: number, e: number) => Math.sign(v) * Math.pow(Math.abs(v), e);
+    const n0 = hl - 0.6, BL = 1.15, yB = -0.24, yT = CAR_H + 0.08; // the bow runs from n0 to n0 + BL
+    // a bow ring at t (0 at the body, 1 at the tip), angle a (0 top, 0.5 the right side, 1 the bottom, 1.5 the left side, in turns)
+    const bowRing = (t: number, a: number): [number, number, number] => { const tt = Math.min(t, 0.999);
+      const w = hw * Math.pow(1 - tt * tt, 0.5), yb = yB + 0.55 * tt * tt, yt = yT - 0.75 * tt * tt, yc = (yb + yt) / 2, h = (yt - yb) / 2, ex = 0.25 + 0.55 * tt;
+      const an = a * Math.PI * 2; return [n0 + BL * tt, yc + h * se(Math.cos(an), ex), w * se(Math.sin(an), ex)]; };
+    const GL0 = 0.06, GL1 = 0.25; // the glazed band round the bow: from near the top down to the side's middle (in turns)
+    loft(16, 12, (t, k) => bowRing(t, 0.25 + 0.5 * k + 0.0001), sk); // the lower half: skin
+    for (const [a0, a1] of [[GL1, 0.25], [0.75, 1 - GL1]]) loft(16, 3, (t, k) => bowRing(t, a0 + (a1 - a0) * k), sk);
+    loft(16, 4, (t, k) => bowRing(t, -GL0 + 2 * GL0 * k), sk); // the roof's strip, forward over the glass
+    const bowGlass = new THREE.MeshBasicMaterial({ color: "#9cc0d8", transparent: true, opacity: 0.2, depthWrite: false, side: THREE.DoubleSide });
+    for (const [a0, a1] of [[GL0, GL1], [1 - GL1, 1 - GL0]]) loft(16, 6, (t, k) => bowRing(t, a0 + (a1 - a0) * k), bowGlass, NOINK);
+    { const fm = lam("blFrame", () => ({ color: "#3e444c" }));
+      const tube = (pts: THREE.Vector3[], r = 0.028) => { const tg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, r, 6, false); const ms = new THREE.Mesh(tg, fm); ms.castShadow = true; C.add(ms); };
+      for (const a of [GL0, (GL0 + GL1) / 2, GL1, 1 - GL1, 1 - (GL0 + GL1) / 2, 1 - GL0]) tube(Array.from({ length: 13 }, (_, i) => V(...bowRing(Math.min(0.97, i / 12), a))));
+      for (const t of [0.02, 0.4, 0.72]) for (const [a0, a1] of [[GL0, GL1], [1 - GL1, 1 - GL0]]) tube(Array.from({ length: 7 }, (_, i) => V(...bowRing(t, a0 + ((a1 - a0) * i) / 6))));
+    }
+    // the floor inside the bow, kept inside its skin (no plank under the nose)
+    add(boxGeo(V(n0, -0.08, -hw + 0.1), V(n0 + 0.45, 0.02, hw - 0.1)), fl);
+    // the keel: a rounded boat bottom under the floor, deepest at the middle, faired up into the tail and the bow
+    loft(30, 16, (t, k) => { const x = -hl + (n0 + 0.01 + hl) * t, d = 0.34 * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.15)), 0.7);
+      return [x, yB - d * Math.sin(Math.PI * k), hw * 1.02 * Math.cos(Math.PI * k)]; }, sk);
+    // the roof's edges rounded over: a low curved top along the body
+    loft(30, 12, (t, k) => { const x = -hl + (n0 + 0.01 + hl) * t, an = Math.PI * k, tp = Math.min(1, t / 0.12, (1 - t) / 0.12);
+      return [x, yT - 0.02 + 0.2 * tp * Math.pow(Math.sin(an), 0.6), hw * 1.02 * Math.cos(an)]; }, sk);
     // glass: faintly tinted, see-through, never inked (the inside reads through it; Lake Mead rule: a vehicle's inside shows
     // frames, glazing and controls)
     { const gm = new THREE.MeshBasicMaterial({ color: "#9cc0d8", transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide });
       const pane = (w: number, h: number, x: number, y: number, z: number, ry: number, rx = 0) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), gm); m.position.set(x, y, z); m.rotation.set(rx, ry, 0); m.layers.set(NOINK); C.add(m); };
       pane(CAR_L - 0.6, wy1 - wy0, -0.3, (wy0 + wy1) / 2, -hw, 0);
       for (const [a, b] of [[-hl, DOOR_X0], [DOOR_X1, hl - 0.6]]) pane(b - a, wy1 - wy0, (a + b) / 2, (wy0 + wy1) / 2, hw, 0);
-      const n0 = hl - 0.6; const L = Math.hypot(0.6 - 0.35, CAR_H - wy0); pane(CAR_W, L, n0 + 0.6 - 0.12, (wy0 + CAR_H) / 2, 0, Math.PI / 2, 0); void L; }
+    }
     // a single landing wheel under the car
     { const wh = add(new THREE.CylinderGeometry(0.32, 0.32, 0.16, 16), lam("blTyre", () => ({ color: "#2a2a2c" }))); wh.rotation.x = Math.PI / 2; wh.position.set(0.4, -0.3, 0); }
     // the door: hinged on its front edge, swinging aft and out against the side
@@ -189,9 +221,15 @@ export class Blimp {
       const ft = add(new THREE.CylinderGeometry(0.2, 0.22, 0.04, 16), metal, I); ft.position.set(x, 0.02, z); void seatM; };
     // the pilot's seat facing the nose, the rudder wheel ahead of him (the elevator wheel left out: it hid his face from the windows)
     seat(2.0, -0.1); seat(0.75, -0.35);
-    { const wm = lam("blWheel", () => ({ color: "#2e2a26" }));
-      const rw = add(new THREE.TorusGeometry(0.26, 0.035, 8, 28), wm, I); rw.rotation.y = Math.PI / 2; rw.position.set(2.75, 1.0, -0.1); // the rudder wheel ahead
+    { const wm = lam("blWheel", () => ({ color: "#8a5a32" }));
+      const rw = add(new THREE.TorusGeometry(0.2, 0.028, 8, 28), wm, I); rw.rotation.y = Math.PI / 2; rw.position.set(2.75, 1.0, -0.1); // the rudder wheel ahead
       add(boxGeo(V(2.72, 0.02, -0.15), V(2.82, 0.95, -0.05)), metal, I);
+      // (Contact review 3: a plain ring facing him read as a car's steering wheel) a ship's helm: eight spokes through the rim,
+      // each ending in a turned wooden handle, and a brass hub
+      { const wood = lam("blHelmW", () => ({ color: "#8a5a32" })), hubM = lam("blBrass", () => ({ color: "#c8a040" }));
+        for (let k = 0; k < 8; k++) { const a = (k * Math.PI) / 4, sp = add(new THREE.CylinderGeometry(0.014, 0.014, 0.5, 6), wood, I); sp.position.set(2.75, 1.0, -0.1); sp.rotation.x = a;
+          const hd = add(new THREE.CylinderGeometry(0.024, 0.018, 0.09, 8), wood, I); hd.position.set(2.75, 1.0 + Math.cos(a) * 0.29, -0.1 + Math.sin(a) * 0.29); hd.rotation.x = a; }
+        const hub = add(new THREE.CylinderGeometry(0.06, 0.06, 0.07, 12), hubM, I); hub.rotation.z = Math.PI / 2; hub.position.set(2.75, 1.0, -0.1); }
       // the instrument panel under the windscreen, tipped up toward him
       const pn = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.62), lam("blPanelM", () => ({ map: panelTex() }))); pn.position.set(3.0, 1.12, -0.1); pn.rotation.set(0, -Math.PI / 2, 0); pn.rotateX(-0.45); I.add(pn);
       add(boxGeo(V(2.95, 0.02, -0.75), V(3.2, 0.86, 0.6)), dk, I); }
@@ -257,11 +295,11 @@ export class Blimp {
     for (let i = 0; i <= NS; i++) { const u = i / NS;
       for (let a = 0; a <= NA; a++) { const j = i * (NA + 1) + a, x = b[j * 3], y0 = b[j * 3 + 1] - ENV_Y, z0 = b[j * 3 + 2], ang = (a / NA) * Math.PI * 2, ca = Math.cos(ang);
         if (k <= 0) { P.setXYZ(j, x, b[j * 3 + 1], z0); continue; }
-        const mid = Math.sin(Math.PI * u), wr = 1 + k * 0.06 * Math.sin(ang * 7 + u * 23) * Math.sin(u * 37 + ang * 2) * mid;
-        let y = y0 * (1 - 0.5 * k * mid) * wr, z = z0 * (1 + 0.16 * k * mid) * wr;
+        const mid = Math.sin(Math.PI * u), wr = 1 + k * 0.035 * Math.sin(ang * 7 + u * 23) * Math.sin(u * 37 + ang * 2) * mid;
+        let y = y0 * (1 - 0.32 * k * mid) * wr, z = z0 * (1 + 0.1 * k * mid) * wr;
         const e2 = (2 * u - 1) ** 2; y -= k * (3.4 * (1 - e2) + 4.6 * e2 * e2); // the middle sinks, and lying in the street the nose and tail droop down too
         { const ax = Math.abs(x), r0 = CAR_L / 2 + 1, r1 = CAR_L / 2 + 7, sm = Math.min(1, Math.max(0, (ax - r0) / (r1 - r0))); y -= k * 2.2 * sm * sm * (3 - 2 * sm); } // away from the car the whole skin slumps onto the street
-        y -= k * 1.8 * Math.max(0, ca) ** 2 * mid * (0.6 + 0.4 * Math.sin(u * 9)); // the top caves in
+        y -= k * 0.9 * Math.max(0, ca) ** 2 * mid * (0.6 + 0.4 * Math.sin(u * 9)); // the top caves in
         z -= k * k * LIE_Z; // lying in the street the skin falls over to the car's left, so the car's right side and its door stay clear
         let Y = ENV_Y + y; const nearCar = Math.abs(x) < CAR_L / 2 + 0.6 && Math.abs(z) < CAR_W / 2 + 0.5;
         if (nearCar) Y = Math.max(Y, CAR_H + 0.15 + 0.05 * Math.abs(z));
@@ -272,17 +310,18 @@ export class Blimp {
   pose(q: BlimpPose, t: number) {
     this.g.position.set(...q.p); this.body.rotation.set(q.roll ?? 0, q.yaw, q.pitch ?? 0, "YZX");
     const sag = Math.round((q.sag ?? 0) * 40) / 40; if (sag !== this.lastSag) { this.shape(sag); this.lastSag = sag; }
+    { const em = this.env.material as THREE.MeshLambertMaterial, want = this.envMaps[q.plain ? 1 : 0]; if (want && em.map !== want) { em.map = want; em.needsUpdate = true; } }
     const only = !!q.carOnly; this.env.visible = this.fins.visible = this.nose.visible = !only; this.cables.visible = !only && sag < 0.7; this.engines.visible = !only;
     this.door.rotation.y = (q.door ?? 0) * 1.6; // swung out from the side (the leaf lies aft of the hinge when shut)
     this.props.forEach((p, i) => { p.rotation.x = q.prop ? q.prop * t * 31 + i * 0.9 : Math.PI / 2 + 0.9; }); // stopped: blades at a slant, so they read as a propeller
     const ch = q.charges ?? [true, true]; this.charges.forEach((c, i) => { c.visible = !only && ch[i]; });
     this.lamp.intensity = q.inside ? 2.2 : 0; this.hung.visible = !!q.hung;
     // the lettering faces sun or shade as the rest of the skin; the fins sag a little with the envelope
-    this.fins.position.y = -(sag * 5.6); // lying in the street the tail sinks with the skin and the fins lean over
+    this.fins.position.y = -(sag * 4.6); // lying in the street the tail sinks with the skin and the fins lean over
     this.nose.position.y = Math.max(ENV_Y - sag * 6.8, 0.9); // the nose cap stays on the drooping nose
     this.nose.position.z = this.fins.position.z = -sag * sag * LIE_Z;
-    this.fins.rotation.x = sag * 0.35; // the fins flop over with the skin (edge-on from behind the top fin read as a spike)
-    this.fins.children.forEach((fn, i) => { const b = (fn.userData.r0 ??= fn.rotation.x) as number; fn.rotation.x = b + sag * 0.55 * (i % 2 ? -1 : 1); });
+    this.fins.rotation.x = sag * Math.PI / 4; // (Contact review 3: the bottom fin lay flat on the street like a card) lying down the cross turns to an X: two fins up in a V, two dug in at the sides // the fins flop over with the skin (edge-on from behind the top fin read as a spike)
+    this.fins.children.forEach((fn, i) => { const b = (fn.userData.r0 ??= fn.rotation.x) as number; fn.rotation.x = b + sag * 0.12 * (i % 2 ? -1 : 1); });
   }
   /** key points of the whole blimp in its own frame, for the "whole in frame" check */
   static keyPoints(): [string, [number, number, number]][] {
