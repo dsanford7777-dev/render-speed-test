@@ -46,6 +46,9 @@ const beat = (s: ShotDef, f: number, at: number[]): [number, ShotDef] => { const
   let i = 0; while (i < cuts.length - 2 && f >= cuts[i + 1]) i++; return [i, { ...s, a: cuts[i], b: cuts[i + 1] }]; };
 /** the caption-group start nearest a frame */
 const gs = (f: number) => GROUP_STARTS.reduce((b, g) => (Math.abs(g - f) < Math.abs(b - f) ? g : b), GROUP_STARTS[0]);
+/** (Lost City review 3, new fault 1) the hook's second picture starts on the caption group "desert was about" (frame 41), so
+ *  the first 3 s are three pictures: the diggers at the water (0-40), the whole city's west side going under (41-75), hookB */
+const HOOK_WHIP = gs(Wc(0, "desert"));
 const snap = (f: number) => (f === 0 ? 0 : f >= TOTAL - 104 ? f : gs(f));
 export const SHOTS: ShotDef[] = CUTS.map(([g, a]) => [g, snap(a)] as [string, number]).map(([g, a], i, L) => ({ id: i + 1, g, a, b: i === L.length - 1 ? TOTAL : L[i + 1][1], k: "3d" as const }));
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -213,12 +216,20 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // west room close to the water, the ruined city's stone walls running back behind them to the hills. (Lost City review 3: the
   // second man stood behind a wall with his blade floating over its top) both stand on open floor in front of every wall: the
   // second in the west room whose outer wall has fallen, a step from the water, his whole spade in both hands, blade in the soil
-  hookA: (s, f) => { const q2 = TU("hA2", [0, 6, 0.8, -0.9, 1]), q1 = TU("hA1", [0.1, 0.6]), p1 = room(1, 5, q1[0], q1[1]), p2 = room(q2[0], q2[1], q2[2], q2[3]), m = L3(p1, p2, 0.58), o = TU("hA", [256, 17, 10.5, 52, 0.2, 0.0]), a0 = orb(m, o[0], o[1], o[2], o[3], o[4]), a1 = orb(m, o[0] + 8, o[1] + 1, o[2] - 0.6, o[3], o[4]);
-    const sh = (c: Shot): Shot => { const a = axes(m, c); return { ...c, look: add(c.look, a.tx * o[5], -0.6, a.tz * o[5]) }; }, c = mv(s, f, sh(a0), sh(a1));
-    const d1 = digS(p1, cyc(s, f, 34), c, false), d2 = digS(p2, cyc(s, f, 34, 2.2), c, q2[4] > 0);
+  hookA: (s0, f) => { const [bi, s] = beat(s0, f, [HOOK_WHIP]), q2 = TU("hA2", [0, 6, 0.8, -0.9, 1]), q1 = TU("hA1", [0.1, 0.6]), p1 = room(1, 5, q1[0], q1[1]), p2 = room(q2[0], q2[1], q2[2], q2[3]), m = L3(p1, p2, 0.58), o = TU("hA", [256, 17, 10.5, 52, 0.2, 0.0]), a0 = orb(m, o[0], o[1], o[2], o[3], o[4]), a1 = orb(m, o[0] + 8, o[1] + 1, o[2] - 0.6, o[3], o[4]);
+    const sh = (c: Shot): Shot => { const a = axes(m, c); return { ...c, look: add(c.look, a.tx * o[5], -0.6, a.tz * o[5]) }; };
+    // (Lost City review 3, new fault 1: the first 3 s were two pictures) on "desert was about to go" the picture whips to a second
+    // setup: from higher up off the city's south-west corner, the whole west side of the ruined city running away along the
+    // flood's edge, the two diggers small at the water, the brown water spreading over the desert to the far hills
+    const t3 = TU("hA3", [1, 5, -3, 0]), t2 = room(t3[0], t3[1], t3[2], t3[3]), o2 = TU("hA4", [210, 24, 22, 46, 0]),
+      c = bi === 0 ? mv(s, f, sh(a0), sh(a1)) : mv(s, f, orb(t2, o2[0], o2[1], o2[2], o2[3], o2[4]), orb(t2, o2[0] - 4, o2[1] - 1, o2[2] - 1.5, o2[3], o2[4]));
+    // each lifted blade carries a shovelful (a bare lifted blade read as a spade held up in the air)
+    const d1 = digS(p1, cyc(s0, f, 34), c, false, true), d2 = digS(p2, cyc(s0, f, 34, 2.2), c, q2[4] > 0, true);
     // (Lost City review 3: the near water was a blurred grey smear with pale vertical streaks) no lens blur, and the crests turned
     // across the view and made finer, so the near water reads as rippling water; no pale wet-line sheet over the flat floor
-    return { light: "day", level: SEEP0 + 0.05, water: "flood", rip: 2, dof: 0, focus: head(m), camp: true, cam: c, crest: [1, Math.PI / 2, 3, 0], props: [...d1.props, ...d2.props],
+    // the second picture's water stands a few cm higher (TU hA5), so the low sand south of the house is under it (at 5 cm, pale
+    // saw-toothed sand wedges stuck out into the water from this height)
+    return { light: "day", level: SEEP0 + (bi === 1 ? TU("hA5", [0.075])[0] : 0.05), water: "flood", rip: 2, dof: 0, focus: head(m), camp: true, cam: c, crest: bi === 0 ? [1, Math.PI / 2, 3, 0] : [1, 0, 2, 0], props: [...d1.props, ...d2.props],
       people: [P("ccc1", p1, "firm", 0, { side: d1.side }), P("ccc4", p2, "firm", 0, { side: d2.side })], subjects: [["the crew", head(m), 0.5], ["the water", add(m, -6, -0.2, 0), 1]] }; },
   // ...underwater, and a crew was racing the lake: close and low from the east on the crew in the westmost room, both digging fast,
   // the archaeologist kneeling with his notebook, the muddy water right behind them at the wall. (Lost City review 3: the bottom
@@ -540,7 +551,9 @@ export const specAt = (s: ShotDef, f: number): St3 => {
 export const EDGE_MAP_F0 = Wc(4, "far") + 6;
 /** a sideways blur on the cuts that whip */
 const WHIP = new Set(["y1924", "built", "dam", "rise", "saved", "under"]);
-export const whipAt = (s: ShotDef, f: number) => WHIP.has(s.g) ? Math.max(0, 1 - Math.abs(f - (s.a + 2)) / 4) : 0;
+export const whipAt = (s: ShotDef, f: number) => Math.max(WHIP.has(s.g) ? Math.max(0, 1 - Math.abs(f - (s.a + 2)) / 4) : 0,
+  // the hook's second picture whips in (as Clark's `whipAt`), so the first 3 s are three pictures
+  s.g === "hookA" ? Math.max(0, 1 - Math.abs(f - (HOOK_WHIP + 1)) / 3) : 0);
 
 // ---------------- name tags and stamps (Shorts: nothing important above y = 19.6 %) ----------------
 export type Item = { /** a pill's pointer down at the person it names (centred under it) */ tail?: boolean; key: string; kind: "stamp" | "pill" | "call"; text: string; sub?: string; f0: number; f1: number; y: number; rot?: number; bg?: string; fg?: string; size?: number };
