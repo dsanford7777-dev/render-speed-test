@@ -303,7 +303,7 @@ const WA = TU("WA", [15, 1.6, 34, 14, -11.5, 3.3, 0.0]) /* (Lake Mead fix 11: th
 const RS = TU("RS", [3.0, -1.45, 4.0, -1.5, -2.5, 18]); // (Lake Mead fix 11: the same three men in a row front-on as shots 2 and 14, facing away from the launch) lower, the launch coming in from the left, the men turned to it; was [3.2, -1.5, 4.0, -2, 4, 16] // (Lake Mead fix 9) the launch further off, turned three-quarters, whole
 const R16 = TU("R16", [0.65, 0.15]); // (Lake Mead fix 11) rescue: the side men's distance out, how much the olive man's point turns from across the frame toward the launch
 const EN8 = TU("EN8", [4.8, 1.65, 1.48, 50]); // (Lake Mead fix 9: the caption touched his chin) a little further back and aimed lower: his chin clear of the captions, the cap still under the card // (Lake Mead fix 8b: the card sat on his cap) further back, aimed lower: his head under the raised card
-const AR = TU("AR", [-0.2, 2.1, -1.9, 0.95, 58, -1.5, 2.1, -1.85]); // (Lake Mead fix 9: the caption sat on the sling, the first-aid box cut by the bottom edge) further back: the sling above the captions, the box whole // (Lake Mead fix 8b: a life ring cut by the right edge, a small arc) closer, a wider arc
+const AR = TU("AR", [-1.2, 3.2, -4.6, 0.1, 58, -1.5, 2.1, -1.85, 0.81]); // (Lake Mead fix 11: a 1.3 m arc, a hold; the pill's tail 90 px over his head) a crane down and push in from 6 m to 3 m, his head top held at the tail // (Lake Mead fix 9: the caption sat on the sling, the first-aid box cut by the bottom edge) further back: the sling above the captions, the box whole // (Lake Mead fix 8b: a life ring cut by the right edge, a small arc) closer, a wider arc
 const R11 = TU("R11", [0.0, 0.7]); // (Lake Mead fix 11) rafts2: the captain's place across the near raft, the side men's distance out
 const R2 = TU("R2", [19, 2.6, -8, -0.2, -2.5, 3.6, -9.0, 9.6, 71]); // (Lake Mead fix 11: the same three men in a row as shots 2 and 16) the men restaged in a triangle with actions, aimed a little lower so the front-on faces clear the captions; shot 2A is now one raft alone (from the other side of the rafts the far shore was one straight line) // (Lake Mead fix 10: the far raft was cut by the left edge) further off and nearer the middle, whole // (Lake Mead fix 9) low and close: the near raft past both edges, its tube in the bottom fifth, the men's faces above the captions; the far raft small up on the left, clear of the pill
 const SE = TU("SE", [1.12, 1.38, 1.3, 0.8, 1.25, 1.66, 1.10, 1.6, 64]), SE8 = TU("SE8", [0.9, 1.15, 0.95, -0.6, 1.0, 1.2, 86]) /* (Lake Mead fix 11: arcing on to z 1.6 the box slid over the front half of his face) the arc ends with the box clear of his nose, the box whole */, SS8 = TU("SS8", [1.0, 1.3, 0.6, -0.6, 1.05, 1.25, 80]); // (Lake Mead fix 9: bare floor under his feet, a creeping push-in) bigger, his feet near the bottom fifth, the camera arcing a metre round him
@@ -475,7 +475,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // (Lake Mead recheck 5: the burst where it came down after the skip stood alone behind the tail as a floating patch of
     // streaks) no burst behind it here: the collar round the belly carries the spray
     return { light: "lake", dof: 0, focus: c, shadowR: 140, plane: q, spray: sprayAt(f)!.map((sp) => ({ ...sp, k: -1 })) /* (Lake Mead fix 8: the burst behind the tail read as a beam of light) the collar carries the spray */, wake: f < SKIP_B() ? undefined : { ...wakeAt(f)!, s: 0.55 } /* (Lake Mead fix 8: seen from high off the nose, the fresh wake's streaks fanned up from the tail like a beam) */, loose: looseAt(f), rip: 0.3, collar: collarAt(f),
-      hull: wet ? { a: [PX, cz - 13.5], b: [PX, cz + 13], r: 1.3, s: 1 } : undefined,
+      hull: wet && f < SKIP_B() ? { a: [PX, cz - 13.5], b: [PX, cz + 13], r: 1.3, s: 1 } : undefined, // (Lake Mead fix 11: in B the hull foam's lumps read as cotton-ball puffs trailing the plane) B: the collar alone
       // (Lake Mead fix 6: the plane 8 % of the frame over empty water, one setup 2.5 s) A: high off its nose's right, close, the belly
       // hitting in its collar of spray, the nose in the bottom fifth; B (on "It skipped"): chasing close behind its right side
       // (Lake Mead fix 7: the nose ended at 76 % over empty water) A tilted so the glazed nose reaches into the bottom fifth
@@ -571,7 +571,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("rico", R, "smile", 0, { mode: "sit", seated: true, onBoard: true, noCast: true, sling: "#f4f1ea" /* (Lake Mead fix 9: the bandaged hand read as a white disc with a red dot, a flower or a target) the bare hand out of the sling */ })],
       // (Lake Mead fix 8: one still picture for 1.9 s, the name pill on his hair, a life ring cut by the right edge) the camera arcs
       // round him from his right front to his left front, aimed higher so his head sits a clear gap under the pill
-      cam: mv(s, f, { pos: lw(lp, AR[0], AR[1], AR[2]), look: lw(lp, -1.3, AR[3], 0.85), fov: AR[4], roll: 0.02 }, { pos: lw(lp, AR[5], AR[6], AR[7]), look: lw(lp, -1.3, AR[3], 0.85), fov: AR[4], roll: -0.01 }),
+      // (Lake Mead fix 11: the 1.3 m arc round a figure who always faces the lens drew nearly the same picture for 1.9 s, and the
+      // pill's tail stopped short of his head) a crane down and push in of several metres from high off the launch's port side,
+      // aimed so his head top meets the pill's tail while the pill shows
+      cam: mv(s, f, { pos: lw(lp, AR[0], AR[1], AR[2]), look: lw(lp, -1.3, AR[3], 0.85), fov: AR[4], roll: 0.02 }, { pos: lw(lp, AR[5], AR[6], AR[7]), look: lw(lp, -1.3, AR[8], 0.85), fov: AR[4], roll: -0.01 }),
       subjects: [["Rico", add(R, 0, 0.72, 0), 0.25]] }; },
   // Then it was gone for over 50 years.: the fin's tip slipping under, rings spreading on the calm water
   gone: (s0, f) => { const [i, s] = beat(s0, f, [gs(Wc(8, "50"))]), u = u01(s, f), q = line(STOP_Z, -GA8[7] - GA8[8] * u, -0.45, 0.05, { engines: TORN, prop: 0 }); // (Lake Mead fix 7) starts lower: the serial is under the captions from the first frame
@@ -693,7 +696,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // (Lake Mead review 4: the foundations filled the lower half under the caption, walls cut by the edges, the lake ruled) from
   // further and higher: the whole cluster of broken walls above the captions, the sand flat in front, the calm lake beyond
   town: (s, f) => ({ light: "today", dof: 0, focus: gL(ST.x, ST.z), shadowR: 160, rip: 0.02, bank: 0, townWhole: true,
-    cam: mv(s, f, { pos: Lk(ST.x + 60, ST.y + 46, ST.z + 8), look: Lk(ST.x - 14, ST.y - 14, ST.z + 5), fov: 67, roll: 0.03 }, { pos: Lk(ST.x + 59, ST.y + 45, ST.z + 7), look: Lk(ST.x - 14, ST.y - 14, ST.z + 5), fov: 67, roll: -0.02 }), // (Lake Mead fix 6: the foundations were specks) closer // (Lake Mead recheck 5: walls cut by the edges) further back, centred on the cluster: every foundation whole
+    // (Lake Mead fix 11: the far bank's rock outcrops hung cut from the top edge above the pale band) aimed a little lower, so the
+    // top edge falls in the pale band below them (the foundations rise further from the captions)
+    cam: nudge(mv(s, f, { pos: Lk(ST.x + 60, ST.y + 46, ST.z + 8), look: Lk(ST.x - 14, ST.y - 14, ST.z + 5), fov: 67, roll: 0.03 }, { pos: Lk(ST.x + 59, ST.y + 45, ST.z + 7), look: Lk(ST.x - 14, ST.y - 14, ST.z + 5), fov: 67, roll: -0.02 }), [0, 0.06, 1]), // (Lake Mead fix 6: the foundations were specks) closer // (Lake Mead recheck 5: walls cut by the edges) further back, centred on the cluster: every foundation whole
     subjects: [["the ruins", add(gL(ST.x - 3, ST.z + 4), 0, 0.6, 0), 2]] }),
   // ...St. Thomas.: the Park Service sign among the foundations, from low, above the captions
   // (Lake Mead fix 8: at the right end with his hand at his cap he read as saluting) at the sign's screen-left end, his hand on the
