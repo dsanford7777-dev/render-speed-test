@@ -279,13 +279,18 @@ const buildScar = (): THREE.Group => { const G = new THREE.Group();
   G.traverse((o) => { if (o !== m) o.castShadow = false; });
   return noInk(G); };
 
-/** a steel profiler: a post, and on it the cut steel profile (alpha-tested, facing the marker behind it, toward -z) */
-const buildProfiler = (h: number): THREE.Group => { const G = new THREE.Group(), steel = M("omPost", "#4a3a32");
-  G.add(new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, h, 10).translate(0, h / 2, 0), steel));
-  G.add(new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.24, 0.12, 14).translate(0, 0.06, 0), M("omPostBase", "#6a6460")));
+/** a steel profiler: a post, and on it the cut steel profile (alpha-tested, facing the marker behind it, toward -z).
+ *  Round-4 g14 (contact review 3, fault 25: brown posts and grained plates read as wooden boards on posts): a thin dark steel
+ *  pipe on a square base plate with four bolt heads, a flat steel bar up into the plate, and two hex bolt heads through the
+ *  plate on each face where it is bolted to the bar */
+const buildProfiler = (h: number): THREE.Group => { const G = new THREE.Group(), steel = M("omPost2", "#3c3b3a"), bolt = M("omBolt2", "#9a948c");
+  G.add(new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.05, h, 12).translate(0, h / 2, 0), steel));
+  G.add(new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.03, 0.34).translate(0, 0.015, 0), M("omPostBase2", "#4a4744")));
+  for (const [bx, bz] of [[-0.12, -0.12], [0.12, -0.12], [-0.12, 0.12], [0.12, 0.12]]) G.add(new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.022, 6).translate(bx, 0.04, bz), steel));
   const tx = steelTex().clone(); tx.wrapS = THREE.RepeatWrapping; tx.repeat.x = -1; tx.offset.x = 1; tx.needsUpdate = true;
   const pl = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.0), new THREE.MeshLambertMaterial({ map: tx, alphaTest: 0.5, side: THREE.DoubleSide })); pl.rotation.y = Math.PI; pl.position.set(0.0, h + 0.42, 0); pl.name = "plate"; G.add(pl);
-  G.add(new THREE.Mesh(B(-0.035, h - 0.02, -0.035, 0.035, h + 0.2, 0.035), steel));
+  G.add(new THREE.Mesh(B(-0.03, h - 0.02, 0.008, 0.03, h + 0.2, 0.024), steel));
+  for (const by of [h + 0.03, h + 0.15]) for (const bz of [-0.012, 0.03]) G.add(new THREE.Mesh(new THREE.CylinderGeometry(0.021, 0.021, 0.016, 6).rotateX(Math.PI / 2).translate(0, by, bz), bolt));
   return noInk(G); };
 
 /** a 1990s sedan (nose toward +z), its plate on the rear (toward -z): a body extruded from its side outline (bumpers, a trunk
@@ -359,7 +364,7 @@ const lakeMat = () => { const U = { uTime: { value: 0 }, uSky: { value: new THRE
   return { mat: m, U }; };
 
 export type NotchSet = { group: THREE.Group; skies: Record<SkyKind, THREE.Mesh>; face: THREE.Group; ledges: THREE.Group; rodsOn: THREE.Group; rodsGone: THREE.Group; scar: THREE.Group;
-  lake: ReturnType<typeof lakeMat>; profilers: THREE.Group[]; car: THREE.Group; sign: THREE.Group; clouds: THREE.Mesh[]; plaza: THREE.Group; bridge: THREE.Group };
+  lake: ReturnType<typeof lakeMat>; profilers: THREE.Group[]; markers: THREE.Mesh[]; car: THREE.Group; sign: THREE.Group; clouds: THREE.Mesh[]; plaza: THREE.Group; bridge: THREE.Group };
 export function buildNotch(): NotchSet {
   const G = new THREE.Group(), ox = SET.notch[0];
   // ---- the ground: a coarse sheet out to the ranges, fine sheets over the cliff top and over the lake and the plaza (the
@@ -423,6 +428,7 @@ export function buildNotch(): NotchSet {
   { const l: Fol = []; for (let i = 0; i < 260; i++) { const a = rr(i * 4.1) * 6.283, k = 1.05 + 0.25 * rr(i * 2.9), x0 = LAKE.x + Math.cos(a) * LAKE.rx * k, z0 = LAKE.z + Math.sin(a) * LAKE.rz * k, wb = lakeWob(x0, z0), x = LAKE.x + (x0 - LAKE.x) * wb, z = LAKE.z + (z0 - LAKE.z) * wb;
       if (Math.abs(x - PLAZA.x) < PLAZA.hx + 2 && Math.abs(z - PLAZA.z) < PLAZA.hz + 14) continue; if (Math.abs(x - BRIDGE.x) < BRIDGE.L / 2 + 4 && Math.abs(z - BRIDGE.z) < 6) continue; const s = 0.4 + 1.2 * rr(i * 1.7); l.push({ g: rockGeo(s, i + 200, 1, 0.6), m: M4(ox + x, groundY(x, z) - s * 0.3, z, rr(i) * 6), tint: 0.9 + 0.2 * rr(i * 3) }); }
     G.add(new THREE.Mesh(mergeFacets(l), smoothShade(lam("omBoulder", () => ({ color: "#9a9088", vertexColors: true })), 0.6, 0.08, "omBoulderSm"))); }
+  const markers: THREE.Mesh[] = [];
   // ---- the plaza: granite pavers, a low stone wall on the lake side, the markers, the seven profilers ----
   const plaza = new THREE.Group(); G.add(plaza);
   { const pav = smoothShade(lam("omPaver", () => ({ color: "#b4aca2" })), 1.6, 0.06, "omPaverSm"); const pad = new THREE.Mesh(B(PLAZA.x - PLAZA.hx, PLAZA.y - 0.4, PLAZA.z - PLAZA.hz, PLAZA.x + PLAZA.hx, PLAZA.y + 0.02, PLAZA.z + PLAZA.hz), pav); pad.position.x += ox; pad.receiveShadow = true; plaza.add(pad);
@@ -434,12 +440,15 @@ export function buildNotch(): NotchSet {
       for (let row = 0; row < 3; row++) { const y0 = PLAZA.y - 0.2 + row * 0.25; let x = PLAZA.x - PLAZA.hx + (row % 2) * 0.3, k = row * 17;
         while (x < PLAZA.x + PLAZA.hx - 0.05) { const L = Math.min(0.38 + 0.4 * rr(k * 3.7 + 1), PLAZA.x + PLAZA.hx - x); wb.add(B(ox + x + gap / 2, y0 + gap / 2, zf - 0.025, ox + x + L - gap / 2, y0 + 0.25 - gap / 2, zf + 0.01), ms[Math.floor(rr(k * 5.3) * 4) % 4]); x += L; k++; } }
       wb.add(B(ox + PLAZA.x - PLAZA.hx, PLAZA.y - 0.2, zf - 0.014, ox + PLAZA.x + PLAZA.hx, PLAZA.y + 0.549, zf - 0.006), M("omMortar", "#4a443e")); wb.build(plaza, true); }
-    const ft = new THREE.MeshLambertMaterial({ map: footTex() }), bronze = M("omMarker", "#6a4e2a"); for (const x of PROFILERS) { const mk = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.025, 0.42), [bronze, bronze, ft, bronze, bronze, bronze]); mk.position.set(ox + x, PLAZA.y + 0.02, PLAZA.rowZ - PLAZA.markD); plaza.add(mk); } }
+    const ft = new THREE.MeshLambertMaterial({ map: footTex() }), bronze = M("omMarker", "#6a4e2a"); for (const x of PROFILERS) { const mk = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.025, 0.42), [bronze, bronze, ft, bronze, bronze, bronze]); mk.position.set(ox + x, PLAZA.y + 0.02, PLAZA.rowZ - PLAZA.markD); plaza.add(mk); markers.push(mk); } }
   const profilers = PROFILERS.map((x, i) => { const p = buildProfiler(1.85 + 0.04 * (i % 3)); p.position.set(ox + x, PLAZA.y, PLAZA.rowZ); plaza.add(p); return p; });
   noInk(plaza);
   // ---- the highway, the parked car, the route sign ----
   { const g = new THREE.PlaneGeometry(ROAD.w, 1400, 1, 280); g.rotateX(-Math.PI / 2); const p = g.attributes.position as THREE.BufferAttribute;
-    for (let i = 0; i < p.count; i++) { const x = ROAD.x + p.getX(i), z = p.getZ(i) + 200; p.setXYZ(i, ox + x, groundY(x, z) + 0.06, z); } g.computeVertexNormals();
+    // (contact review 3, R2-29: where Cannon's foot reaches the road's line, z ~760-830 and past 880, the road sheet climbed the
+    // cliff wall, and its white edge lines and yellow centre line read as straight waterfall streaks down the rock) the road
+    // keeps to its own bed (1.8 + 0.002 z) and runs on under the rock there, out of sight
+    for (let i = 0; i < p.count; i++) { const x = ROAD.x + p.getX(i), z = p.getZ(i) + 200; p.setXYZ(i, ox + x, Math.min(groundY(x, z), 2.3 + 0.002 * z) + 0.06, z); } g.computeVertexNormals();
     const t = asphaltTex(); t.repeat.set(1, 140); const m = new THREE.Mesh(g, lam("omRoad", () => ({ map: t }))); m.receiveShadow = true; m.layers.set(NOINK); G.add(m); }
   const bridge = buildBridge(BRIDGE.L); bridge.position.set(ox + BRIDGE.x, BRIDGE.y, BRIDGE.z); G.add(bridge);
   const car = buildCar(); car.position.set(ox + ROAD.carX, groundY(ROAD.carX, ROAD.carZ) + 0.06, ROAD.carZ); G.add(car);
@@ -451,5 +460,5 @@ export function buildNotch(): NotchSet {
     m.position.set(ox - 260 + 90 * i + 40 * rr(i), 180 + 70 * (i % 3) + 30 * rr(i * 7), 640 + 60 * (i % 2)); m.renderOrder = 4; m.visible = false; m.layers.set(NOINK); G.add(m); clouds.push(m); }
   void CLOUD_DAY;
   noInk(G);
-  return { group: G, skies, face, ledges, rodsOn, rodsGone, scar, lake, profilers, car, sign, clouds, plaza, bridge };
+  return { group: G, skies, face, ledges, rodsOn, rodsGone, scar, lake, profilers, markers, car, sign, clouds, plaza, bridge };
 }
