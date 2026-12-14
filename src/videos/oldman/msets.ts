@@ -279,13 +279,18 @@ const buildScar = (): THREE.Group => { const G = new THREE.Group();
   G.traverse((o) => { if (o !== m) o.castShadow = false; });
   return noInk(G); };
 
-/** a steel profiler: a post, and on it the cut steel profile (alpha-tested, facing the marker behind it, toward -z) */
-const buildProfiler = (h: number): THREE.Group => { const G = new THREE.Group(), steel = M("omPost", "#4a3a32");
-  G.add(new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, h, 10).translate(0, h / 2, 0), steel));
-  G.add(new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.24, 0.12, 14).translate(0, 0.06, 0), M("omPostBase", "#6a6460")));
+/** a steel profiler: a post, and on it the cut steel profile (alpha-tested, facing the marker behind it, toward -z).
+ *  Round-4 g14 (contact review 3, fault 25: brown posts and grained plates read as wooden boards on posts): a thin dark steel
+ *  pipe on a square base plate with four bolt heads, a flat steel bar up into the plate, and two hex bolt heads through the
+ *  plate on each face where it is bolted to the bar */
+const buildProfiler = (h: number): THREE.Group => { const G = new THREE.Group(), steel = M("omPost2", "#3c3b3a"), bolt = M("omBolt2", "#9a948c");
+  G.add(new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.05, h, 12).translate(0, h / 2, 0), steel));
+  G.add(new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.03, 0.34).translate(0, 0.015, 0), M("omPostBase2", "#4a4744")));
+  for (const [bx, bz] of [[-0.12, -0.12], [0.12, -0.12], [-0.12, 0.12], [0.12, 0.12]]) G.add(new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.022, 6).translate(bx, 0.04, bz), steel));
   const tx = steelTex().clone(); tx.wrapS = THREE.RepeatWrapping; tx.repeat.x = -1; tx.offset.x = 1; tx.needsUpdate = true;
   const pl = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.0), new THREE.MeshLambertMaterial({ map: tx, alphaTest: 0.5, side: THREE.DoubleSide })); pl.rotation.y = Math.PI; pl.position.set(0.0, h + 0.42, 0); pl.name = "plate"; G.add(pl);
-  G.add(new THREE.Mesh(B(-0.035, h - 0.02, -0.035, 0.035, h + 0.2, 0.035), steel));
+  G.add(new THREE.Mesh(B(-0.03, h - 0.02, 0.008, 0.03, h + 0.2, 0.024), steel));
+  for (const by of [h + 0.03, h + 0.15]) for (const bz of [-0.012, 0.03]) G.add(new THREE.Mesh(new THREE.CylinderGeometry(0.021, 0.021, 0.016, 6).rotateX(Math.PI / 2).translate(0, by, bz), bolt));
   return noInk(G); };
 
 /** a 1990s sedan (nose toward +z), its plate on the rear (toward -z): a body extruded from its side outline (bumpers, a trunk

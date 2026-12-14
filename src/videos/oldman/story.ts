@@ -217,7 +217,6 @@ const PL2 = snap(Wc(10, "highway"));
 const CL2 = snap(Wc(11, "clouds"));
 const GN2 = snap(Wc(14, "only"));
 const DV2 = snap(Wc(15, "in"));
-const RB2 = snap(Wc(16, "not"));
 const PZ2 = snap(Wc(17, "seven"));
 const BK2 = snap(Wc(18, "with"));
 
@@ -518,31 +517,34 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "morning", dof: 0.0, focus: head(DAV), face: "gone", cam, closeup: true, people: [P("david03", DAV, "weary", 1, { facing: 1, headTilt: -8 })], subjects: [["David", head(DAV), 0.25]],
       fg: [fgAt(cam, "shrub", 4.1, 0.85, 0.4, 0.5), fgAt(cam, "rock", 3.9, -0.62, 0.3, 0.4)] }; },
   // The state chose not to rebuild him on the cliff.: three of the state's people standing together in the chamber, two raising
-  // a hand straight up in the vote; on "not to rebuild" a whip to a high view of the empty cliff top, the broken stump where he was
+  // a hand straight up in the vote, for the whole line. (Round-4 g14, contact review 3 fault 23: the second picture, a high
+  // view down on the empty cliff top, read as a crumpled paper bag on a murky grey wall; it is cut. The empty cliff is seen
+  // just before, in gone a/b and David's second picture, and just after, behind the plaza and in the line-up.)
   rebuild: (s, f) => {
-    if (f < RB2) {
       // (contact review 3, R2-25: the raised arms rose from the gaps between the bodies and ended in balls, and the screen-right
       // head ran into the Like column) the three stand closer together and the camera is farther back, so all three heads sit
       // between 16 % and 80 % across; each outer official raises his OUTER arm straight up from his own shoulder, ending in an
       // open hand (palm to the lens, thumb toward his head), so whose hand is whose is plain; the state seal over their heads
-      const cam = slide({ a: s.a, b: RB2 }, f, Rm(0, 1.5, -2.55), Rm(0, 1.22, 2.6), 0.12, 46);
+      const cam = slide({ a: s.a, b: s.b }, f, Rm(0, 1.5, -2.55), Rm(0, 1.22, 2.6), 0.12, 46);
       const O1 = Rm(-0.47, 0, 2.2), O2 = Rm(0.0, 0, 2.35), O3 = Rm(0.47, 0, 2.2), r = camRight(cam);
       const up1: V3 = add(O1, r[0] * 0.3, 1.9, r[2] * 0.3), up3: V3 = add(O3, -r[0] * 0.3, 1.9, -r[2] * 0.3);
       return { light: "room", dof: 0.03, focus: head(O2), cam, grips: [up1, up3], gripR: 0.05, gripOpen: true, rug: true, gripFlip: [false, true],
         people: [P("off1", O1, "firm", -0.2, { heading: PI, hw: [up1] }), P("off2", O2, "firm", 0, { heading: PI }), P("off3", O3, "firm", 0.2, { heading: PI, hw: [up3] })],
-        subjects: [["the officials", head(O2), 0.25]] }; }
-    const cam = move({ pos: FL(-44, 30, -66), look: FL(0, -14, 4), fov: 30 }, { pos: FL(-41, 29, -62), look: FL(0, -14, 4), fov: 30 }, f, RB2, s.b);
-    return { light: "summer", dof: 0.0, focus: FL(0, -2, 0), face: "gone", cam, subjects: [["the empty cliff", FL(0.6, -3, -3.2), 6]] }; },
+        subjects: [["the officials", head(O2), 0.25]] }; },
   // Instead, by Profile Lake, seven steel profilers stand.: Profile Plaza on the lake's shore: a visitor walks along the row toward
-  // its last marker (bronze footprints on the paving), the lake and the mountain beyond; on "seven steel profilers" a whip back
-  // to the whole row of seven from in front, side by side, every one apart
+  // its last marker (bronze footprints on the paving), the lake and the mountain beyond; on "seven steel profilers" a whip to
+  // the whole row of seven from above one end, every one whole and apart
   plaza: (s, f) => {
     if (f < PZ2) { const u = u01({ a: s.a, b: PZ2 }, f), vx = 1.9 - 2.0 * u, V = gp(vx, PLAZA.rowZ - 3.8), cx = vx - 0.6;
       const cam: Cam = { pos: [cx, PLAZA.y + 1.75, PLAZA.rowZ - 9.2], look: [cx - 0.5, PLAZA.y + 0.95, PLAZA.rowZ + 10], fov: 44, roll: 0 };
       return { light: "summer", dof: 0.02, focus: head(V), face: "gone", cam, people: [P("visitor", V, "smile", 0, { side: { phase: (f * 0.05) % 1, mirror: true, stride: 0.75 } })],
         subjects: [["the visitor", head(V), 0.25]] }; }
-    const mx = (PROFILERS[0] + PROFILERS[6]) / 2, cam = move({ pos: [mx + 0.5, PLAZA.y + 0.95, PLAZA.rowZ - 24.0], look: [mx, PLAZA.y + 1.75, PLAZA.rowZ], fov: 46 }, { pos: [mx - 0.5, PLAZA.y + 0.95, PLAZA.rowZ - 23.2], look: [mx, PLAZA.y + 1.75, PLAZA.rowZ], fov: 46 }, f, PZ2, s.b);
-    return { light: "summer", dof: 0.0, focus: PLATE_AT(3), face: "gone", cam, fg: [fgAt(cam, "shrub", 3.4, -0.68, 0, 0.9), fgAt(cam, "shrub", 3.9, 0.74, 0.6, 0.85), fgAt(cam, "rock", 2.35, 0.32, 0.3, 0.5)], subjects: [["a profiler", PLATE_AT(3), 0.2], ["the far profiler", PLATE_AT(0), 0.2], ["the near profiler", PLATE_AT(6), 0.2]],
+    // (contact review 3, fault 24: front-on, the row ran into the Like column and the profilers were small and half behind
+    // pines) seven in a row cannot be big front-on in a tall frame, so the row is seen at an angle from above one end:
+    // all seven whole and apart from about 3 % to 81 % across, the nearest the biggest, each against the pale lawn behind
+    // the plaza (so the cut profile reads), nothing in front of them; scrub and a rock in the bottom fifth
+    const cam = move({ pos: [-27.0, PLAZA.y + 4.5, PLAZA.rowZ - 23.5], look: [-9.3, PLAZA.y - 0.8, PLAZA.rowZ], fov: 36 }, { pos: [-26.0, PLAZA.y + 4.0, PLAZA.rowZ - 21.0], look: [-9.8, PLAZA.y - 0.6, PLAZA.rowZ], fov: 38 }, f, PZ2, s.b);
+    return { light: "summer", dof: 0.0, focus: PLATE_AT(3), face: "gone", cam, fg: [fgAt(cam, "shrub", 8.6, -1.4, 0, 1.2), fgAt(cam, "rock", 8.8, 1.5, 0.4, 1.0), fgAt(cam, "shrub", 10.0, 2.7, 0.8, 1.1)],
       wholes: PROFILERS.map((x, i) => [`profiler ${i + 1}`, [x - 0.5, PLAZA.y, PLAZA.rowZ - 0.05], [x + 0.5, PLAZA.y + PROF_H(i) + 0.92, PLAZA.rowZ + 0.05]] as [string, V3, V3]) }; },
   // Stand on the right spot, line one up: over the visitor's shoulder as he stands on the marker's footprints, his profiler in
   // front of him and the empty cliff far beyond; on "with the cliff, and the Old Man is back." a whip to his eye line: the steel
@@ -581,7 +583,7 @@ export const specAt = (s: ShotDef, f: number): St3 => {
 /** a sideways blur on the cuts that whip */
 const WHIP = new Set(["quarter", "surveyors", "tall", "geddes", "hung", "clouds", "gone", "plaza"]);
 /** the new pictures inside a shot (each a whip on a caption group's start) */
-export const innerCuts = (g: string): number[] => ({ hook: [H2, H3, H4], surveyors: [SV2], ledges: [L2], tall: [TL2], geddes: [GD2], hung: [HG2], epoxy: [EP2], plates: [PL2], clouds: [CL2], gone: [GN2], david2: [DV2], rebuild: [RB2], plaza: [PZ2], spot: [BK2] } as Record<string, number[]>)[g] ?? [];
+export const innerCuts = (g: string): number[] => ({ hook: [H2, H3, H4], surveyors: [SV2], ledges: [L2], tall: [TL2], geddes: [GD2], hung: [HG2], epoxy: [EP2], plates: [PL2], clouds: [CL2], gone: [GN2], david2: [DV2], plaza: [PZ2], spot: [BK2] } as Record<string, number[]>)[g] ?? [];
 export const whipAt = (s: ShotDef, f: number) => { const inner = innerCuts(s.g);
   return Math.max(WHIP.has(s.g) ? Math.max(0, 1 - Math.abs(f - (s.a + 2)) / 4) : 0, ...inner.map((w) => Math.max(0, 1 - Math.abs(f - (w + 1)) / 3)), 0); };
 

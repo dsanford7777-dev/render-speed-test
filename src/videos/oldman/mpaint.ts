@@ -84,14 +84,20 @@ export const emblemTex = () => ctex("omEmblem", 640, 820, (g, r) => {
   g.fillStyle = "#2a3a5a"; g.font = "bold 56px serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("NEW HAMPSHIRE", 320, 46); g.fillText("1945", 320, 780);
 });
 
-/** the steel profilers' cut plates: the profile cut from dark weathered steel on a transparent ground (alpha-tested), facing
- *  left, a lighter rim along its cut edge so the outline reads at a distance */
-export const steelTex = () => ctex("omSteel3", 512, 512, (g, r) => {
-  g.clearRect(0, 0, 512, 512); g.fillStyle = "#4e4440"; profilePath(g, 60, 12, 488, true, 0.3); g.fill();
-  g.save(); g.globalCompositeOperation = "source-atop"; // weathering steel: an even rust brown with fine vertical run-off streaks (contact review 2: big round blotches read as a
-  // leopard print)
-  g.fillStyle = "#6a4430"; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 260; i++) { g.fillStyle = r() > 0.5 ? "rgba(140,90,56,0.22)" : "rgba(40,28,22,0.16)"; g.fillRect(r() * 512, r() * 512, 1.5 + r() * 2.5, 20 + r() * 70); } g.restore();
-  g.strokeStyle = "#8a7a6c"; g.lineWidth = 8; profilePath(g, 60, 12, 488, true, 0.3); g.stroke();
+/** the steel profilers' cut plates: the profile cut from one thin sheet of weathering steel on a transparent ground (alpha-tested),
+ *  facing left. Round-4 g14 (contact review 3, fault 25: the old run-off streaks read as wood grain, so the plates read as
+ *  boards): a smooth, even rust-brown sheet, only a soft light-to-dark sheen across it and a fine sand-like speckle too small to
+ *  read as spots (no streaks, no grain, no round blotches), a darker rust at the bottom where rain sits, and a thin bright line
+ *  along the cut edge, the bare steel of a plate's edge catching the light */
+export const steelTex = () => ctex("omSteel4", 512, 512, (g, r) => {
+  g.clearRect(0, 0, 512, 512); g.fillStyle = "#7a4424"; profilePath(g, 60, 12, 488, true, 0.3); g.fill();
+  g.save(); g.globalCompositeOperation = "source-atop";
+  const sh = g.createLinearGradient(40, 0, 470, 512); sh.addColorStop(0, "#9a5a32"); sh.addColorStop(0.45, "#80482a"); sh.addColorStop(1, "#5e3420");
+  g.fillStyle = sh; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 26000; i++) { g.fillStyle = r() > 0.5 ? "rgba(170,104,60,0.18)" : "rgba(52,30,18,0.16)"; g.fillRect(r() * 512, r() * 512, 1, 1); }
+  const bt = g.createLinearGradient(0, 380, 0, 512); bt.addColorStop(0, "rgba(60,30,16,0)"); bt.addColorStop(1, "rgba(60,30,16,0.35)"); g.fillStyle = bt; g.fillRect(0, 380, 512, 132);
+  g.restore();
+  g.save(); profilePath(g, 60, 12, 488, true, 0.3); g.clip(); g.strokeStyle = "#c07a48"; g.lineWidth = 12; profilePath(g, 60, 12, 488, true, 0.3); g.stroke(); g.restore();
 });
 /** the plaza wall's cap stone: speckled grey granite (feldspar, mica and quartz grains), seen up close round the quarter */
 export const graniteTex = () => ctex("omGranite3", 512, 512, (g, r) => {
