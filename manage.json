@@ -1,1 +1,11 @@
-[{"channel":"ai","videoId":"5wZ2V4rU5KM","action":"list_comments","full":true}]
+[
+  {
+    "channel": "ai",
+    "videoId": "5wZ2V4rU5KM",
+    "action": "reply",
+    "author": "@lkfacility4718",
+    "commentId": "Ugz7yMdKgStS_cX5Yfl4AaABAg",
+    "again": true,
+    "text": "@lkfacility4718 You were right that it was worth a shot. We gave 4 AIs all of it: every game by quarter, team stats, 10 past seasons, the awards. More data didn't fix much, GPT actually got worse. https://youtu.be/XY5u8OnoUG0"
+  }
+]
