@@ -396,7 +396,7 @@ const buildScar = (): THREE.Group => { const G = new THREE.Group();
  *  Round-4 g14 (contact review 3, fault 25: brown posts and grained plates read as wooden boards on posts): a thin dark steel
  *  pipe on a square base plate with four bolt heads, a flat steel bar up into the plate, and two hex bolt heads through the
  *  plate on each face where it is bolted to the bar */
-const buildProfiler = (h: number): THREE.Group => { const G = new THREE.Group(), steel = M("omPost2", "#3c3b3a"), bolt = M("omBolt2", "#9a948c");
+const buildProfiler = (h: number): THREE.Group => { const G = new THREE.Group(), steel = M("omPost2", "#3c3b3a"), bolt = M("omBolt2", "#34322f");
   G.add(new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.05, h, 12).translate(0, h / 2, 0), steel));
   G.add(new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.03, 0.34).translate(0, 0.015, 0), M("omPostBase2", "#4a4744")));
   for (const [bx, bz] of [[-0.12, -0.12], [0.12, -0.12], [-0.12, 0.12], [0.12, 0.12]]) G.add(new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.022, 6).translate(bx, 0.04, bz), steel));
@@ -436,7 +436,7 @@ const buildCar = (): THREE.Group => { const G = new THREE.Group(), b = new Batch
 
 /** a steel truss bridge (the state's bridges were Niels Nielsen's job): two green Pratt trusses on concrete abutments, a deck
  *  between them, along x; its middle at the origin, the deck's top at y 0 */
-const buildBridge = (L: number): THREE.Group => { const G = new THREE.Group(), b = new Batch(), st = M("omTruss", "#4e7462"), plate = M("omTrussPl", "#5a8270"), nut = M("omTrussNut", "#3a4640"), dk = M("omDeck", "#7a7670"), con = M("omConc", "#b4aea4");
+const buildBridge = (L: number): THREE.Group => { const G = new THREE.Group(), b = new Batch(), st = M("omTruss", "#4e7462"), plate = M("omTrussPl", "#5a8270"), nut = M("omTrussNut", "#3a4640"), dk = M("omDeck", "#7a7670"), con = M("omConc", "#8a857c");
   const H = 4.2, W = 3.4, n = Math.round(L / 4), pw = L / n;
   const bar = (x0: number, y0: number, x1: number, y1: number, z: number, t: number) => { const d = Math.hypot(x1 - x0, y1 - y0), g = new THREE.BoxGeometry(d, t, t); g.rotateZ(Math.atan2(y1 - y0, x1 - x0)); g.translate((x0 + x1) / 2, (y0 + y1) / 2, z); b.add(g, st); };
   for (const sz of [-1, 1]) { const z = sz * W / 2;
@@ -502,9 +502,9 @@ const lakeMat = () => { const U = { uTime: { value: 0 }, uSky: { value: new THRE
     // and west of the lake, up to a spruce's height) the water shows dark spruce, thicker the nearer the woods
     vec2 dh = normalize(p - cameraPosition.xz); float sl = V.y / max(length(V.xz), 0.001), wood = 0.0;
     for (int k = 0; k < 7; k++) { float s = 22.0 + 52.0 * float(k) * (1.0 + 0.18 * float(k)); vec2 p2 = p + dh * s; float q2 = lkQ(p2);
-      wood += smoothstep(0.99, 1.07, q2) * smoothstep(-45.0, -5.0, p2.y) * (1.0 - smoothstep(14.0, 24.0, sl * s)) / 7.0; }
+      wood += smoothstep(0.99, 1.07, q2) * smoothstep(-45.0, -5.0, p2.y) * (1.0 - smoothstep(9.0 + 9.0 * sgF(vec2(p2.x * 0.8, 1.7)), 17.0 + 11.0 * sgF(vec2(p2.x * 0.8, 1.7)), sl * s)) / 7.0; }
     float stk = smoothstep(0.25, 0.7, sgF(vec2(p.x * 0.3, p.y * 0.022 + 2.0))) * (0.55 + 0.45 * smoothstep(0.3, 0.65, sgF(vec2(p.x * 0.2, p.y * 1.8 + uTime * 0.12))));
-    col = mix(col, vec3(0.1, 0.22, 0.15), clamp(wood * 3.0, 0.0, 1.0) * (0.35 + 0.6 * stk) * (0.5 + 0.5 * fres));
+    col = mix(col, vec3(0.1, 0.22, 0.15), clamp(wood * 4.5, 0.0, 1.0) * (0.55 + 0.45 * stk) * (0.6 + 0.4 * fres));
     diffuseColor.rgb = col; }`); };
   return { mat: m, U }; };
 
