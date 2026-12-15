@@ -584,9 +584,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // profiler alone (St3.solo)
     if (f < BK2) { const u = smooth(u01({ a: s.a, b: BK2 }, f)), a = (-45 * PI) / 180, R = 4.35 - 0.3 * u;
       const p0: V3 = [V[0] + Math.sin(a) * R, V[1] + 1.0, V[2] - Math.cos(a) * R];
-      const yw = Math.atan2(pl[0] - p0[0], pl[2] - p0[2]) + (5 * PI) / 180, el = (4 * PI) / 180;
+      const yw = Math.atan2(pl[0] - p0[0], pl[2] - p0[2]) + (5 * PI) / 180, el = (6 * PI) / 180;
       const cam: Cam = { pos: p0, look: add(p0, Math.sin(yw) * Math.cos(el) * 10, Math.sin(el) * 10, Math.cos(yw) * Math.cos(el) * 10), fov: 46, roll: 0 };
-      return { light: "summer", dof: 0.0, focus: pl, face: "gone", cam, solo: SPOT_I, fogNear: 220, fogFar: 2200, people: [P("visitor", V, "smile", 0, { heading: yawTo(V, pl) })],
+      return { light: "summer", dof: 0.0, focus: pl, face: "gone", cam, solo: SPOT_I, fogNear: 520, fogFar: 3400, people: [P("visitor", V, "smile", 0, { heading: yawTo(V, pl) })],
         subjects: [["the visitor", head(V), 0.25], ["the profiler", pl, 0.2]],
         wholes: [["the profiler", [m[0] - 0.5, PLAZA.y, PLAZA.rowZ - 0.05], [m[0] + 0.5, PLAZA.y + PROF_H(SPOT_I) + 0.92, PLAZA.rowZ + 0.05]]] }; }
     const d = nrm(sub(FL(-0.5, -7.0, 0), pl)), k = smooth(u01({ a: BK2, b: s.b }, f)), a = (3.0 * PI) / 180, t = 4.5;
