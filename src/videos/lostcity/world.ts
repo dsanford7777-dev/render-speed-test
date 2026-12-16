@@ -5,7 +5,7 @@
 // done, the dam's two waters, the props in hands.
 import * as THREE from "three";
 import { V, Kit } from "../bridge/build";
-import { Pen, bodyFront, bodySide, fxContact, Outfit } from "../bridge/toon";
+import { Pen, bodyFront, bodySide, fxContact, Outfit, headBlob, mul } from "../bridge/toon";
 import { LIGHTS, LOOK, LightPreset, WorldLook } from "../bridge/lights";
 import { TONE, CHAR, untone } from "../bridge/shade";
 import { NOINK } from "../bridge/ink";
@@ -13,7 +13,7 @@ import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { V3, FPS, SET, lakeY, damY, RIVER, BIG, SMALL, RIDGEP, Plan, PropKind } from "./place";
 import { rockGeo } from "../bridge/scenery";
-import { buildValley, buildDam, Valley, DamSet } from "./csets";
+import { buildValley, buildDam, Valley, DamSet, GROUND_U } from "./csets";
 import type { St3, Person3 } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
@@ -48,6 +48,33 @@ const WATER: Record<"river" | "flood" | "lake", [string, string]> = { river: ["#
 // ---------------- cast ----------------
 type Who = { o: Outfit; seed: number; key: string };
 const who = (o: Outfit, seed: number, key: string): Who => ({ o, seed, key });
+/** the people drawn as Park Service men: the campaign hat and the badge are painted over their front-view card */
+const RANGER = new Set(["arch"]);
+/** the Park Service ranger's look, painted on a front-view card after the body (bridge/toon has no campaign hat): a flat,
+ *  wide, stiff brim and a tall crown pinched to a peak by four dents (the "Montana peak" of the 1920s-30s ranger Stetson), a
+ *  brown leather band; and a gold shield badge on the left chest. Head geometry follows bodyFront (adult build, stand or
+ *  kneel, facing 0, no tilt) */
+const parkRanger = (p: Pen, w: Who, mode: string | undefined, light: number) => {
+  const H = headBlob(w.seed, 118, 0), W = 2 * H.a, HH = 2 * H.b, u = W / 100, ow = 0.85 * 5 * u;
+  const torsoBot = 975 - (mode === "kneel" ? 0.52 : mode === "kneel2" ? 0.36 : 1.4) * HH, chin = torsoBot - 1.1 * HH, hc = chin - H.b, crown = hc - H.b;
+  const hx = 300 + 0.5 * H.asym * H.a, yb = crown + 0.2 * HH, col = w.o.cap ?? "#a88a5a", dk = mul(col, [0.7, 0.68, 0.66]), felt = (c: string) => mul(c, [0.62, 0.62, 0.7]);
+  p.rot = null;
+  const body: [number, number][] = [[hx - 0.37 * W, yb + 0.02 * HH], [hx - 0.35 * W, yb - 0.28 * HH], [hx - 0.27 * W, yb - 0.46 * HH], [hx - 0.15 * W, yb - 0.57 * HH], [hx - 0.06 * W, yb - 0.66 * HH], [hx, yb - 0.69 * HH],
+    [hx + 0.06 * W, yb - 0.66 * HH], [hx + 0.15 * W, yb - 0.57 * HH], [hx + 0.27 * W, yb - 0.46 * HH], [hx + 0.35 * W, yb - 0.28 * HH], [hx + 0.37 * W, yb + 0.02 * HH]];
+  p.shadedFill(body, col, felt(col), light, 0.37 * W, 0.4);
+  // the four dents: the front crease down from the peak, and a dent each side
+  p.stroke([[hx, yb - 0.64 * HH], [hx - 0.01 * W, yb - 0.5 * HH], [hx, yb - 0.38 * HH]], 3 * u, dk);
+  p.stroke([[hx - 0.2 * W, yb - 0.5 * HH], [hx - 0.24 * W, yb - 0.36 * HH], [hx - 0.25 * W, yb - 0.24 * HH]], 2.6 * u, dk);
+  p.stroke([[hx + 0.2 * W, yb - 0.5 * HH], [hx + 0.24 * W, yb - 0.36 * HH], [hx + 0.25 * W, yb - 0.24 * HH]], 2.6 * u, dk);
+  p.clip(body, () => p.band([[hx - 0.45 * W, yb - 0.07 * HH], [hx + 0.45 * W, yb - 0.07 * HH]], "#5a3a22", 0.11 * HH, 0.8 * u));
+  p.poly(body, null, ow);
+  // the brim: flat and stiff, wider than the shoulders' top
+  p.ell(hx, yb + 1 * u, 0.95 * W, 0.075 * HH, mul(col, [0.86, 0.85, 0.84]), ow);
+  // the badge: a gold shield, its eagle a darker mark
+  const bx = 300 + 0.22 * W, by = chin + 0.2 * HH, bw = 0.075 * W, bh = 0.085 * HH;
+  p.poly([[bx - bw, by - bh], [bx - 0.3 * bw, by - 0.8 * bh], [bx, by - 1.05 * bh], [bx + 0.3 * bw, by - 0.8 * bh], [bx + bw, by - bh], [bx + bw, by + 0.15 * bh], [bx, by + bh], [bx - bw, by + 0.15 * bh]], "#e2b844", 2.2 * u);
+  p.ell(bx, by - 0.05 * bh, 0.38 * bw, 0.38 * bh, "#a07a24", 0);
+};
 const OUT: Record<string, Who> = {
   // the Perkins brothers of Overton, 1924: work shirts and wide hats, one costume each, neither in the mascot's red and blue
   john: who({ jacket: "#6a7a4a", pants: "#4e4436", boots: "#3a2a1a", hat: "cowboy", cap: "#b08a5a", buttons: "#6a7a4a", skin: "#e8c09a", shirt: "#6a7a4a", noseOut: true, levelBrim: true, hatLevel: true, browUnderBrim: true }, 901, "john"),
@@ -66,7 +93,12 @@ const OUT: Record<string, Who> = {
   ccc3: who({ jacket: "#7a8068", pants: "#3e4234", boots: "#3a2a1a", hat: "cap", cap: "#5a5a46", buttons: "#7a8068", skin: "#f4d6b8", shirt: "#7a8068", noseOut: true }, 906, "ccc3"),
   ccc4: who({ jacket: "#8a7458", pants: "#4a4034", boots: "#3a2a1a", hat: "hair", hair: "#8a5a32", noParting: true, hairTop: 0.15, browY: 15, buttons: "#8a7458", skin: "#f2d2b0", shirt: "#8a7458", noseOut: true }, 907, "ccc4"),
   // the Park Service archaeologist, 1934-35: a wide-brimmed field hat, a khaki shirt, dark green trousers
-  arch: who({ jacket: "#56664a", pants: "#4a4a38", boots: "#2a2018", hat: "broad", cap: "#a88a5a", buttons: "#c8a040", skin: "#eccaa8", shirt: "#e4dcc4", tie: "#2e3426", noseOut: true, hatLevel: true, browUnderBrim: true }, 908, "arch"),
+  // (Lost City review 3, N18: "By the Park Service's account" showed nothing of the Park Service) he wears the Park Service
+  // ranger's flat-brimmed campaign hat with its pinched "Montana peak" crown and the ranger's gold shield badge on his left
+  // chest: no toon hat draws that crown, so `hat` is left off here and parkRanger() paints both over his card (front view)
+  // (round-4 group 10, review 3 fault 12: his tan hat and green coat were brother John's look, tan hat and green vest) a
+  // charcoal-slate coat and trousers and a pale grey felt hat: no other character wears either
+  arch: who({ jacket: "#46505a", pants: "#34383e", boots: "#2a2018", hat: null, cap: "#bdb4a2", buttons: "#c8a040", skin: "#eccaa8", shirt: "#e4dcc4", tie: "#2e3426", noseOut: true, hatLevel: true, browUnderBrim: true }, 908, "arch"),
   // the Ancestral Puebloan people who built and lived in it (about AD 1100): plain woven cotton and hide, black hair; drawn
   // as ordinary people at work, never as a costume
   pw: who({ jacket: "#e0d2b0", pants: "#8a6a48", boots: "#6a4a30", hat: "hair", hair: "#1e1a16", noParting: true, hairTop: 0.22, browY: 15, buttons: "#e0d2b0", skin: "#a8724e", noseOut: true, chest: " ", chestBig: true, sash: "#8a4a2e" }, 910, "pw"),
@@ -141,11 +173,17 @@ export class LcWorld {
     K.group.visible = set === "lake"; Dm.group.visible = set === "dam";
     K.props.begin();
     const setWater = (U: ReturnType<typeof buildValley>["water"]["U"], lvl: number, tint: [string, string], rip: number) => { U.uLevel.value = lvl; U.uTime.value = t; U.uSun.value.copy(sunDir); U.uRip.value = rip; U.uGlare.value = st.glare ?? 1;
-      U.uDeep.value.set(tint[0]); U.uShal.value.set(tint[1]); U.uBank.value = st.bank ?? (st.water === "flood" || st.water === "river" ? 0 : 1); U.uMir.value = st.mir ?? (st.water === "flood" || st.water === "river" ? 0.4 : 1); U.uMud.value = tint === WATER.lake ? 0 : 0.88; (U.uVP.value as THREE.Matrix4).multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); };
+      U.uDeep.value.set(tint[0]); U.uShal.value.set(tint[1]); U.uBank.value = st.bank ?? (st.water === "flood" || st.water === "river" ? 0 : 1); U.uMir.value = st.mir ?? (st.water === "flood" || st.water === "river" ? 0.4 : 1); U.uMud.value = tint === WATER.lake ? st.lakeMud ?? 0 : st.mud ?? 0.88; (U.uSpl.value as THREE.Vector4[]).forEach((v, k) => { const q = st.spl?.[k]; if (q) v.set(...q); else v.set(0, 0, 0, 0); }); U.uCrest.value.set(st.crest?.[0] ?? 1, st.crest?.[1] ?? 0, st.crest?.[2] ?? 1, st.crest?.[3] ?? 0.045); (U.uVP.value as THREE.Matrix4).multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); (U.uSee.value as THREE.Vector2).set(st.see?.[0] ?? 0, st.see?.[1] ?? 3); (U.uSeeC.value as THREE.Vector4).set(st.see?.[2] ?? 0, st.see?.[3] ?? 0, st.see?.[4] ?? 1e5, st.see?.[5] ?? 2e5); };
     if (set === "lake") {
       K.skies.day.visible = light !== "late"; K.skies.late.visible = light === "late";
+      GROUND_U.uShore.value = st.shore ?? 0;
       const lvl = st.level ?? RIVER; K.waterMesh.position.y = lvl; setWater(K.water.U, lvl, WATER[st.water ?? "river"], st.rip ?? 1);
-      const era = st.era ?? "ruin"; K.ruins.visible = era === "ruin"; K.pueblo.visible = era === "whole"; K.camp.visible = !!st.camp;
+      // (round-4 group 13) see-through water only in the shot that asks for it: every other shot keeps the opaque water as before
+      // (the see-through water is two passes: K.seeMesh multiplies what lies under it by the water's transmission, then the
+      // water's own colour is added on top, One + One)
+      { const want = (st.see?.[0] ?? 0) > 0, wm = K.water.mat; K.seeMesh.visible = want; if (K.lowBush) K.lowBush.visible = !want; /* (round-5 group 5) the bushes standing in the lake's shallows are hidden under clear water */ K.seeMesh.position.y = lvl; K.waterMesh.renderOrder = want ? 2 : 0; /* (drawn after the people's contact shadows otherwise covered them) */
+        if (wm.transparent !== want) { wm.transparent = want; wm.blending = want ? THREE.CustomBlending : THREE.NormalBlending; wm.blendSrc = THREE.OneFactor; wm.blendDst = THREE.OneFactor; wm.depthWrite = true; wm.needsUpdate = true; } }
+      const era = st.era ?? "ruin"; K.ruins.visible = era === "ruin"; K.ridge.visible = st.ridge !== false; K.bigOld.visible = !st.bigRooms; K.bigRooms.visible = !!st.bigRooms; K.pueblo.visible = era === "whole"; K.camp.visible = !!st.camp;
       K.musDone.visible = st.museum === "done"; K.musBuild.visible = st.museum === "build";
     } else {
       const up = st.damUp ?? 20; Dm.upMesh.position.y = up; setWater(Dm.up.U, up, WATER.lake, st.rip ?? 1); setWater(Dm.down.U, 1.2, WATER.river, 1);
@@ -202,7 +240,7 @@ export class LcWorld {
         const hk = hr || hl ? [hr, hl].flat().map((x) => (x ?? 9).toFixed(2)).join(",") : "";
         const eb = q.eyes ?? bl, kkey = `F|${q.sling ? "SL|" : ""}${q.bandage ? "BD" + q.bandage + "|" : ""}${w.key}|${q.expr}|${q.look ?? 0}|${(q.headTilt ?? 0).toFixed(2)}|${q.facing ?? 0}|${eb}|${q.wave ?? "-"}|${hk}|${q.march === undefined ? "" : Math.round(q.march * 12)}|${lt.toFixed(2)}|${q.mode ?? ""}|${back ? "B" : ""}|${(q.lean ?? 0).toFixed(1)}`;
         const hands = hr || hl ? { r: hr ? [300 + hr[0] / SUc, 975 - hr[1] / SUc] as [number, number] : undefined, l: hl ? [300 + hl[0] / SUc, 975 - hl[1] / SUc] as [number, number] : undefined } : undefined;
-        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodyFront(p, w.o, { mode: q.mode ?? (q.march === undefined ? "stand" : "march"), phase: q.march === undefined ? undefined : Math.round(q.march * 12) / 12, expr: q.expr, look: q.look ?? 0, headTilt: q.headTilt ?? 0, facing: q.facing ?? 0, blink: eb, wave: hands ? undefined : q.wave, hands, light: lt, seed: w.seed, back, tilt: q.lean ?? 0, armSling: q.sling, bandage: q.bandage }));
+        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => { bodyFront(p, w.o, { mode: q.mode ?? (q.march === undefined ? "stand" : "march"), phase: q.march === undefined ? undefined : Math.round(q.march * 12) / 12, expr: q.expr, look: q.look ?? 0, headTilt: q.headTilt ?? 0, facing: q.facing ?? 0, blink: eb, wave: hands ? undefined : q.wave, hands, light: lt, seed: w.seed, back, tilt: q.lean ?? 0, armSling: q.sling, bandage: q.bandage }); if (RANGER.has(w.key) && !back) parkRanger(p, w, q.mode, lt); });
       }
       act.mesh.visible = true;
       act.mesh.position.set(...q.p);
@@ -270,7 +308,7 @@ export class LcWorld {
         for (const yy of [y, y + (st.era === "whole" ? 2.5 : 1)]) { const s2 = V(x, yy, z).project(cam); if (Math.abs(s2.x) < 0.97 && Math.abs(s2.y) < 0.97 && s2.z < 1) inn++; else outn++; } }
       if (inn > 0 && outn > 0) out.push(`house ${P}: cut by the frame edge`); }
     // the camera under the ground or the water
-    { const c = cam.position, g = ground(c.x, c.z); if (c.y < g + 0.3) out.push(`camera: under the ground (${(g - c.y).toFixed(1)} m)`); if (c.y < lvl + 0.25) out.push(`camera: under the water (${(lvl - c.y).toFixed(2)} m)`); }
+    { const c = cam.position, g = ground(c.x, c.z); if (c.y < g + 0.3) out.push(`camera: under the ground (${(g - c.y).toFixed(1)} m)`); if (set === "lake" && c.y < lvl + 0.25) out.push(`camera: under the water (${(lvl - c.y).toFixed(2)} m)`); }
     // world matrices must be current before any ray is cast (a mesh not drawn yet still sits at the origin)
     this.root.updateMatrixWorld(true);
     for (const [name, at, r] of st.subjects ?? []) {

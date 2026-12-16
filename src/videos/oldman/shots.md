@@ -21,7 +21,7 @@
 | 17 | trail | 1233-1301 | 0:41.1-0:43.4 | still | On Saturday morning, a park trail crew looked up. |
 | 18 | gone | 1302-1395 | 0:43.4-0:46.5 | moves, whip | The face was gone. Only the cables and epoxy were left. |
 | 19 | david2 | 1396-1490 | 0:46.5-0:49.7 | moves | David Nielsen said: "The oldest person in my family just died." |
-| 20 | rebuild | 1491-1557 | 0:49.7-0:51.9 | moves | The state chose not to rebuild him on the cliff. |
+| 20 | rebuild | 1491-1557 | 0:49.7-0:51.9 | still | The state chose not to rebuild him on the cliff. |
 | 21 | plaza | 1558-1654 | 0:51.9-0:55.2 | moves, whip | Instead, by Profile Lake, seven steel profilers stand. |
 | 22 | spot | 1655-1760 | 0:55.2-0:58.7 | moves | Stand on the right spot, line one up with the cliff, and the Old Man is back. |
 | 23 | end | 1761-1900 | 0:58.7-1:03.4 | still | Would you have kept gluing him on? |

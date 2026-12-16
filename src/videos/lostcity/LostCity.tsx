@@ -3,7 +3,8 @@ import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, getInputProps, staticFile, useCurrentFrame } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Montserrat";
 import { View3D, useKit } from "./View3D";
-import { shotAt, ITEMS, SUB } from "./story";
+import { shotAt, ITEMS, SUB, SHOTS, EDGE_MAP_F0 } from "./story";
+import { EdgeMap } from "./EdgeMap";
 import { TOTAL } from "./timeline";
 import { Captions } from "./Captions";
 import { SubscribeTag } from "../shared/SubscribeTag";
@@ -53,6 +54,8 @@ export const LostCity: React.FC = () => {
     <AbsoluteFill style={{ background: "#1a1416" }}>
       <View3D kit={kit} shot={shotAt(f)} f={f} visible />
       <Overlays />
+      {/* "the far western edge of their world": the map card over the built shot's crane (Lost City review 3, N13) */}
+      <EdgeMap f0={EDGE_MAP_F0} f1={SHOTS.find((x) => x.g === "built")!.b} />
       <Captions />
       {/* the shared end card (shared/SubscribeTag.tsx, PR #246): the mascot walks in from the left edge, stops left of the card
           (mascotX 11 %), hops for the button (reach 280, so his arm is never longer than normal) and smacks SUBSCRIBE 70 frames

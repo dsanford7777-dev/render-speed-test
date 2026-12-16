@@ -8,7 +8,7 @@ import { mergeFacets, bushGeo } from "../bridge/scenery";
 import { shadowAll, sheet } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
 import { radioTex } from "./bmodel";
-import { SET, coastY, coastGLSL, islandY, islandGLSL, ISLAND_Y, MAST, MAST_H, HOUSE_Z, streetY, ROOM, HALL, sstep, shoreZ, bluffZ } from "./place";
+import { SET, coastY, coastGLSL, islandY, islandGLSL, ISLAND_Y, MAST, MAST_H, HOUSE_Z, streetY, ROOM, HALL, sstep, shoreZ, bluffZ, MU_LIFT, MU_BENCH, MU_BENCH2 } from "./place";
 
 const rr = (k: number) => { const s = Math.sin(k * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 const noInk = <O extends THREE.Object3D>(o: O) => { o.traverse((c) => c.layers.set(NOINK)); return o; };
@@ -150,14 +150,18 @@ const hull = (len: number, w: number, h: number, col: string, rim: string, key: 
   const rimS = new THREE.Shape(out.getPoints(24)); rimS.holes.push(new THREE.Path(inner.getPoints(24)));
   const rimG = new THREE.ExtrudeGeometry(rimS, { depth: 0.08, bevelEnabled: false }); rimG.rotateX(-Math.PI / 2); rimG.translate(0, h - 0.6, 0);
   g.add(new THREE.Mesh(rimG, lam(key + "R", () => ({ color: rim, flatShading: true }))));
-  const fl = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(inner.getPoints(24))), lam(key + "F", () => ({ color: "#6a6a66" }))); fl.rotation.x = -Math.PI / 2; fl.position.y = 0.08; g.add(fl);
+  const fl = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(inner.getPoints(24))), lam(key + "F", () => ({ color: "#6a6a66" }))); fl.rotation.x = -Math.PI / 2; fl.position.y = 0.6; fl.name = "deck"; g.add(fl); // the deck 0.6 up: the bulwark stands ~0.8 m over it, waist high (round 4 group 11)
   // the waterline: a dark boot-top band round the hull where it meets the water, and a ring of white foam on the water round it
   // (Contact review 1: with a flat bottom edge and no waterline the boat sat on top of the sea)
-  { const btS = new THREE.Shape(out.getPoints(24)); btS.holes.push(new THREE.Path(inner.getPoints(24))); const bt = new THREE.ExtrudeGeometry(btS, { depth: 0.22, bevelEnabled: false }); // a band, not a lid over the deck bt.rotateX(-Math.PI / 2); bt.scale(1.01, 1, 1.02); bt.translate(0, -0.12, 0);
+  { const btS = new THREE.Shape(out.getPoints(24)); btS.holes.push(new THREE.Path(inner.getPoints(24))); const bt = new THREE.ExtrudeGeometry(btS, { depth: 0.22, bevelEnabled: false });
+    // a band, not a lid over the deck. (Contact review 3, round 4 group 11: these calls sat behind the comment on its line, so the
+    // band stood unrotated as a tall dark slab along the keel: the "huge black beam" across the search shot and the black frame in never)
+    bt.rotateX(-Math.PI / 2); bt.scale(1.01, 1, 1.02); bt.translate(0, -0.12, 0);
     g.add(new THREE.Mesh(bt, lam("blBootTop", () => ({ color: "#2a2e32" }))));
     const pts = out.getPoints(32), fo = new THREE.Shape(pts.map((q) => new THREE.Vector2(q.x * 1.06 + (q.x < 0 ? -0.35 : 0.2), q.y * 1.35))); fo.holes.push(new THREE.Path(pts.map((q) => new THREE.Vector2(q.x * 0.99, q.y * 0.99))));
-    const fm = new THREE.Mesh(new THREE.ShapeGeometry(fo), new THREE.MeshBasicMaterial({ color: "#eef2f2", transparent: true, opacity: 0.75, depthWrite: false })); fm.rotation.x = -Math.PI / 2; fm.position.y = 0.04; fm.layers.set(NOINK); g.add(fm); }
-  shadowAll(g); return g; };
+    const fm = new THREE.Mesh(new THREE.ShapeGeometry(fo), new THREE.MeshBasicMaterial({ color: "#eef2f2", transparent: true, opacity: 0.75, depthWrite: false })); fm.rotation.x = -Math.PI / 2; fm.position.y = 0.04; fm.layers.set(NOINK); fm.name = "foam"; g.add(fm); }
+  // the deck takes no sun shadows (round 6 group 3: seen from high in never, the wheelhouse's shadow left a lit trapezoid on it)
+  shadowAll(g); fl.receiveShadow = false; return g; };
 /** a Navy patrol boat, 1942: a long grey hull, a wheelhouse forward with dark windows, a mast, the hull number in white */
 const numTex = () => ctex("blHullNo", 256, 128, (g) => { g.clearRect(0, 0, 256, 128); g.fillStyle = "#f2f2ee"; g.font = "900 96px Montserrat, Arial Black, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("32", 128, 68); });
 export const patrolBoat = () => { const g = hull(14, 3.8, 1.9, "#8a9096", "#5c6268", "blPB");
@@ -165,12 +169,19 @@ export const patrolBoat = () => { const g = hull(14, 3.8, 1.9, "#8a9096", "#5c62
   const cab = new THREE.Group(); cab.add(new THREE.Mesh(boxGeo(V(0.6, 0.6, -1.2), V(3.6, 2.6, 1.2)), grey)); cab.add(new THREE.Mesh(boxGeo(V(0.5, 2.6, -1.3), V(3.7, 2.75, 1.3)), lam("blPBr", () => ({ color: "#6e747a", flatShading: true }))));
   for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.6), dark); w.position.set(2.1, 2.05, s * 1.21); w.rotation.y = s > 0 ? 0 : Math.PI; cab.add(w); }
   const fw = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 0.6), dark); fw.position.set(3.61, 2.05, 0); fw.rotation.y = Math.PI / 2; cab.add(fw);
-  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 3.2, 8), grey); mast.position.set(2.0, 4.3, 0); cab.add(mast);
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 3.2, 8), grey); mast.position.set(2.0, 4.3, 0); mast.name = "mast"; cab.add(mast);
   // no yard across the mast (Contact review 2: mast and yard read as a cross over "neither man was ever found"); a small ensign on a halyard
-  const flag = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.45), lam("blPBflag", () => ({ color: "#2a3a6a", side: THREE.DoubleSide }))); flag.position.set(1.62, 5.5, 0); cab.add(flag);
+  const flag = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.45), lam("blPBflag", () => ({ color: "#2a3a6a", side: THREE.DoubleSide }))); flag.position.set(1.62, 5.5, 0); flag.name = "mast"; cab.add(flag);
   for (const s of [-1, 1]) { const n = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.7), new THREE.MeshBasicMaterial({ map: numTex(), transparent: true, depthWrite: false })); n.position.set(4.6, 0.75, s * 1.92 * (1 - 0.12)); n.rotation.y = s > 0 ? -0.18 : Math.PI + 0.18; n.layers.set(NOINK); g.add(n); }
   // a coil of line and a life ring aft
-  const lr = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.09, 10, 24), lam("blLifeR", () => ({ color: "#f0ece2" }))); lr.position.set(1.4, 1.5, -1.25); // hung on the wheelhouse side cab.add(lr);
+  const lr = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.09, 10, 24), lam("blLifeR", () => ({ color: "#f0ece2" }))); lr.position.set(1.4, 1.5, -1.25); cab.add(lr); // hung on the wheelhouse side
+  // (round 4 group 11) coils of line flaked down on the deck aft: flat spirals of tan rope, in the search and never shots' bottom
+  // fifth (the deck there was bare)
+  const rope = lam("blPBrope", () => ({ color: "#c8a872" }));
+  for (const [cx, cz, r0] of [[-4.2, 0.55, 0.38], [-5.85, -0.55, 0.28]] as [number, number, number][]) { const pts: THREE.Vector3[] = [];
+    for (let i = 0; i <= 150; i++) { const a = (i / 150) * Math.PI * 2 * 4.2, r = r0 * (0.32 + 0.68 * (i / 150)), y = 0.66 + 0.07 * Math.max(0, 1 - i / 60); pts.push(V(cx + r * Math.cos(a), y, cz + r * Math.sin(a))); }
+    pts.push(V(cx + r0 * 0.9, 0.64, cz - r0 * 0.6)); // the tail end lies flat on the deck
+    const cm = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 300, 0.035, 6, false), rope); cm.name = "coil"; g.add(cm); }
   shadowAll(cab); g.add(cab); return g; };
 /** the lost depth charge: a heavy dark drum with domed ends, a yellow band (live), lifting lugs and its arming pistol; and the
  *  burst of sand it throws up where it lands (child "puff": scaled 0..1 by the story) */
@@ -229,7 +240,7 @@ export function buildSets(): Sets {
     skies.island = skyCyl(island, skyTex("dawn", true, true), "#4e5c90", ox, 0);
     const gm = smoothGround(lam("blIslG", () => ({ color: "#ffffff", vertexColors: true })), 0.04, 0.06, "blIslG");
     const gs = sheet(-340, 340, -300, 300, 170, 150, (x, z) => islandY(x, z), 10);
-    colourSheet(gs, (x, y, z, o) => { const r = Math.hypot(x * 0.8, z); o.set("#a8a296"); if (r > 120) o.lerp(hex("#8a9a5a"), 0.7); if (r > 258) o.set("#8a8278"); void y; });
+    colourSheet(gs, (x, y, z, o) => { const r = Math.hypot(x * 0.8, z); o.set("#a8a296"); o.lerp(hex("#8a9a5a"), 0.7 * sstep(95, 175, r)); /* (Contact review 4, #4) the apron fades into the grass: its hard edge ran level with the sailors' hair */ if (r > 258) o.set("#8a8278"); void y; });
     gs.translate(ox, 0, 0); { const m = new THREE.Mesh(gs, gm); m.receiveShadow = true; m.layers.set(NOINK); island.add(m); }
     // the mooring mast: a tapered steel tower, four legs and their braces, a cup at the top; painted red and white bands
     { const mm = lam("blMastR", () => ({ color: "#b8463a" })), mw = lam("blMastW", () => ({ color: "#e8e4dc" })); const T = new THREE.Group();
@@ -333,12 +344,15 @@ export function buildSets(): Sets {
     R.add(new THREE.Mesh(boxGeo(V(-w / 2, h, -d / 2), V(w / 2, h + 0.1, d / 2), 0, true), wu));
     const wall = (a: THREE.Vector3, b: THREE.Vector3) => { R.add(new THREE.Mesh(boxGeo(a, V(b.x, 1.1, b.z)), wl)); R.add(new THREE.Mesh(boxGeo(V(a.x, 1.1, a.z), b), wu)); };
     // the back wall with a window onto the bay; the side walls; a front wall behind the camera (the fourth wall)
-    wall(V(-w / 2, 0, -d / 2 - 0.1), V(-0.9, h, -d / 2)); wall(V(0.9, 0, -d / 2 - 0.1), V(w / 2, h, -d / 2));
-    R.add(new THREE.Mesh(boxGeo(V(-0.9, 0, -d / 2 - 0.1), V(0.9, 1.0, -d / 2)), wl)); R.add(new THREE.Mesh(boxGeo(V(-0.9, 2.3, -d / 2 - 0.1), V(0.9, h, -d / 2)), wu));
+    // (round 4 group 12) the window is narrower (1.3 m, was 1.8), so the back wall beside it shows the Navy's crest on one side
+    // and the flag on the other in the conjecture shot (Contact review 3, R1-29: nothing in the room said Navy office)
+    const WX = 0.65;
+    wall(V(-w / 2, 0, -d / 2 - 0.1), V(-WX, h, -d / 2)); wall(V(WX, 0, -d / 2 - 0.1), V(w / 2, h, -d / 2));
+    R.add(new THREE.Mesh(boxGeo(V(-WX, 0, -d / 2 - 0.1), V(WX, 1.0, -d / 2)), wl)); R.add(new THREE.Mesh(boxGeo(V(-WX, 2.3, -d / 2 - 0.1), V(WX, h, -d / 2)), wu));
     wall(V(-w / 2 - 0.1, 0, -d / 2), V(-w / 2, h, d / 2)); wall(V(w / 2, 0, -d / 2), V(w / 2 + 0.1, h, d / 2)); wall(V(-w / 2, 0, d / 2), V(w / 2, h, d / 2 + 0.1));
-    const view = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1.3), new THREE.MeshBasicMaterial({ map: ctex("blRmView", 512, 384, (g) => { const gr = g.createLinearGradient(0, 0, 0, 384); gr.addColorStop(0, "#8ab0d8"); gr.addColorStop(0.55, "#dce6ea"); gr.addColorStop(0.56, "#6a8aa0"); gr.addColorStop(1, "#4a6a80"); g.fillStyle = gr; g.fillRect(0, 0, 512, 384); g.fillStyle = "#7a7a8a"; g.beginPath(); g.moveTo(0, 215); for (let x = 0; x <= 512; x += 16) g.lineTo(x, 200 - 18 * Math.sin(x * 0.02) - 8 * Math.sin(x * 0.07)); g.lineTo(512, 215); g.fill(); }) }));
+    const view = new THREE.Mesh(new THREE.PlaneGeometry(2 * WX, 1.3), new THREE.MeshBasicMaterial({ map: ctex("blRmView", 512, 384, (g) => { const gr = g.createLinearGradient(0, 0, 0, 384); gr.addColorStop(0, "#8ab0d8"); gr.addColorStop(0.55, "#dce6ea"); gr.addColorStop(0.56, "#6a8aa0"); gr.addColorStop(1, "#4a6a80"); g.fillStyle = gr; g.fillRect(0, 0, 512, 384); g.fillStyle = "#7a7a8a"; g.beginPath(); g.moveTo(0, 215); for (let x = 0; x <= 512; x += 16) g.lineTo(x, 200 - 18 * Math.sin(x * 0.02) - 8 * Math.sin(x * 0.07)); g.lineTo(512, 215); g.fill(); }) }));
     view.position.set(0, 1.65, -d / 2 - 0.12); R.add(view); roomDress.window = view;
-    { const fm = lam("blWinF", () => ({ color: "#f4f0e8" })); for (const x of [-0.92, 0, 0.92]) R.add(new THREE.Mesh(boxGeo(V(x - 0.04, 1.0, -d / 2 - 0.08), V(x + 0.04, 2.3, -d / 2 + 0.02)), fm)); for (const y of [1.0, 1.65, 2.3]) R.add(new THREE.Mesh(boxGeo(V(-0.95, y - 0.04, -d / 2 - 0.08), V(0.95, y + 0.04, -d / 2 + 0.02)), fm)); }
+    { const fm = lam("blWinF", () => ({ color: "#f4f0e8" })); for (const x of [-WX - 0.02, 0, WX + 0.02]) R.add(new THREE.Mesh(boxGeo(V(x - 0.04, 1.0, -d / 2 - 0.08), V(x + 0.04, 2.3, -d / 2 + 0.02)), fm)); for (const y of [1.0, 1.65, 2.3]) R.add(new THREE.Mesh(boxGeo(V(-WX - 0.05, y - 0.04, -d / 2 - 0.08), V(WX + 0.05, y + 0.04, -d / 2 + 0.02)), fm)); }
     // the desk under the window, a chair, a filing cabinet, a ceiling lamp
     R.add(new THREE.Mesh(boxGeo(V(-1.1, 0.74, -d / 2 + 0.3), V(1.1, 0.8, -d / 2 + 1.2)), wd));
     for (const [x, z] of [[-1.0, -d / 2 + 0.4], [1.0, -d / 2 + 0.4], [-1.0, -d / 2 + 1.1], [1.0, -d / 2 + 1.1]]) R.add(new THREE.Mesh(boxGeo(V(x - 0.05, 0, z - 0.05), V(x + 0.05, 0.74, z + 0.05)), wd));
@@ -354,10 +368,22 @@ export function buildSets(): Sets {
     // it reads as a Navy office: the national flag on its pole in the corner, a framed picture of a Navy blimp on the wall
     { const flagT = ctex("blFlag48", 512, 320, (g) => { for (let k = 0; k < 13; k++) { g.fillStyle = k % 2 ? "#f4f2ec" : "#b8282e"; g.fillRect(0, (k * 320) / 13, 512, 320 / 13 + 1); }
         g.fillStyle = "#26386a"; g.fillRect(0, 0, 220, (7 * 320) / 13); g.fillStyle = "#f4f2ec"; for (let r = 0; r < 6; r++) for (let c = 0; c < 8; c++) { g.beginPath(); g.arc(16 + c * 27, 14 + r * 26, 5, 0, 7); g.fill(); } });
-      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 2.5, 10), lam("blPole", () => ({ color: "#8a6a3a" }))); pole.position.set(-w / 2 + 0.6, 1.25, -d / 2 + 0.5); R.add(pole);
-      const fin = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), lam("blBrass", () => ({ color: "#c8a040" }))); fin.position.set(-w / 2 + 0.6, 2.53, -d / 2 + 0.5); R.add(fin);
+      // (round 4 group 12) the flag stands just left of the window (it was in the far corner, out of every shot) and its cloth
+      // flies toward the window, the stars at the pole
+      const FX = -WX - 0.6, FZ = -d / 2 + 0.3;
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 2.5, 10), lam("blPole", () => ({ color: "#8a6a3a" }))); pole.position.set(FX, 1.25, FZ); R.add(pole);
+      const fin = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), lam("blBrass", () => ({ color: "#c8a040" }))); fin.position.set(FX, 2.53, FZ); R.add(fin);
+      const fbase = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 0.06, 14), lam("blBrass", () => ({ color: "#c8a040" }))); fbase.position.set(FX, 0.03, FZ); R.add(fbase);
       const fg = new THREE.PlaneGeometry(1.1, 0.7, 12, 1); const fp = fg.attributes.position as THREE.BufferAttribute; for (let i = 0; i < fp.count; i++) { const x = fp.getX(i); fp.setZ(i, 0.06 * Math.sin((x + 0.55) * 6)); fp.setY(i, fp.getY(i) - 0.25 * (x + 0.55) * (x + 0.55)); } fg.computeVertexNormals();
-      const flag = new THREE.Mesh(fg, lam("blFlagM", () => ({ map: flagT, side: THREE.DoubleSide }))); flag.position.set(-w / 2 + 0.6 + 0.57, 2.05, -d / 2 + 0.5); flag.rotation.y = 0.5; R.add(flag);
+      const flag = new THREE.Mesh(fg, lam("blFlagM", () => ({ map: flagT, side: THREE.DoubleSide }))); flag.rotation.y = -0.75; flag.position.set(FX + 0.57 * Math.cos(0.75), 2.05, FZ + 0.57 * Math.sin(0.75)); R.add(flag);
+      // the Navy's crest on the wall right of the window: a navy-blue disc in a gold ring with a gold fouled anchor (no words)
+      { const crT = ctex("blNavyCrest", 256, 256, (g) => { g.fillStyle = "#c8a040"; g.beginPath(); g.arc(128, 128, 126, 0, 7); g.fill(); g.fillStyle = "#1e2e5a"; g.beginPath(); g.arc(128, 128, 108, 0, 7); g.fill();
+          g.strokeStyle = "#e0b848"; g.fillStyle = "#e0b848"; g.lineCap = "round"; g.lineWidth = 14; g.beginPath(); g.moveTo(128, 58); g.lineTo(128, 196); g.stroke();
+          g.beginPath(); g.moveTo(92, 84); g.lineTo(164, 84); g.stroke(); g.lineWidth = 10; g.beginPath(); g.arc(128, 48, 13, 0, 7); g.stroke();
+          g.lineWidth = 14; g.beginPath(); g.arc(128, 142, 58, 0.25 * Math.PI, 0.75 * Math.PI); g.stroke();
+          for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(128 + sx * 41, 183); g.lineTo(128 + sx * 66, 170); g.lineTo(128 + sx * 52, 198); g.closePath(); g.fill(); }
+          g.strokeStyle = "#f2eee4"; g.lineWidth = 4; g.beginPath(); g.moveTo(100, 70); g.bezierCurveTo(150, 100, 90, 130, 150, 160); g.stroke(); });
+        const crest = new THREE.Mesh(new THREE.CircleGeometry(0.3, 40), lam("blCrest", () => ({ map: crT }))); crest.position.set(WX + 0.42, 1.85, -d / 2 + 0.01); R.add(crest); }
       const picT = ctex("blPicBlimp", 512, 360, (g) => { g.fillStyle = "#d8dee4"; g.fillRect(0, 0, 512, 360); g.fillStyle = "#8a96a4"; g.fillRect(0, 250, 512, 110);
         g.fillStyle = "#c4c8cc"; g.strokeStyle = "#1a1c20"; g.lineWidth = 8; g.beginPath(); g.ellipse(250, 140, 180, 62, 0, 0, 7); g.fill(); g.stroke();
         g.beginPath(); g.moveTo(90, 140); g.lineTo(52, 92); g.lineTo(110, 112); g.closePath(); g.fill(); g.stroke(); g.beginPath(); g.moveTo(90, 140); g.lineTo(52, 188); g.lineTo(110, 168); g.closePath(); g.fill(); g.stroke();
@@ -366,8 +392,14 @@ export function buildSets(): Sets {
       const pf = new THREE.Mesh(boxGeo(V(-0.04, -0.36, -0.5), V(0.0, 0.36, 0.5)), lam("blPicF", () => ({ color: "#3a2a1a" }))); pf.position.set(w / 2 - 0.0, 1.75, -0.6); R.add(pf);
       const pic2 = pic.clone(); pic2.position.set(-w / 2 + 0.02, 1.75, 0.4); pic2.rotation.y = Math.PI / 2; R.add(pic2);
       const pf2 = pf.clone(); pf2.position.set(-w / 2 + 0.04, 1.75, 0.4); R.add(pf2); }
-    const lampS = new THREE.Mesh(new THREE.SphereGeometry(0.22, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), lam("blLampS", () => ({ color: "#2e4a3a", side: THREE.DoubleSide }))); lampS.position.set(0, h - 0.55, 0); R.add(lampS);
-    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(3, 2.6, 2) })); bulb.position.set(0, h - 0.6, 0); R.add(bulb);
+    // (round 4 group 12) the ceiling lamp's shade hangs nearer the front wall, behind the conjecture shot's lens (it showed cut
+    // by the top edge once that shot was widened); its light stays over the middle of the room
+    const LZ = d / 2 - 0.2;
+    // a navy-blue rug with a gold border on the floor, so the bottom fifth of the office shots is not bare boards
+    { const rugT = ctex("blRug", 256, 256, (g) => { g.fillStyle = "#26355e"; g.fillRect(0, 0, 256, 256); g.strokeStyle = "#c8a040"; g.lineWidth = 10; g.strokeRect(14, 14, 228, 228); g.lineWidth = 3; g.strokeRect(30, 30, 196, 196); });
+      const rug = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.0), lam("blRugM", () => ({ map: rugT }))); rug.rotation.x = -Math.PI / 2; rug.position.set(0.15, 0.005, 0.1); R.add(rug); }
+    const lampS = new THREE.Mesh(new THREE.SphereGeometry(0.22, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), lam("blLampS", () => ({ color: "#2e4a3a", side: THREE.DoubleSide }))); lampS.position.set(0, h - 0.55, LZ); R.add(lampS);
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(3, 2.6, 2) })); bulb.position.set(0, h - 0.6, LZ); R.add(bulb);
     const pl = new THREE.PointLight("#ffe8c8", 4, 12, 1.4); pl.position.set(0, h - 0.7, 0.3); R.add(pl);
     R.position.set(ox, 0, 0); shadowAll(R); noInk(R); room.add(R); }
   // ---------------- the museum hall ----------------
@@ -383,11 +415,25 @@ export function buildSets(): Sets {
     for (let k = -4; k <= 4; k++) R.add(new THREE.Mesh(boxGeo(V(-w / 2, h - 1.0, k * 5.5 - 0.15), V(w / 2, h - 0.7, k * 5.5 + 0.15)), lam("blTruss", () => ({ color: "#8a9098" }))));
     // the stand: a low black plinth with a rail round it
     R.add(new THREE.Mesh(boxGeo(V(-5, 0, -2.6), V(5, 0.45, 2.6)), lam("blPlinth", () => ({ color: "#2a2e34" }))));
+    // two dark steel cradles on the plinth that the car's rounded belly rests in (its wheel clear of the plinth)
+    for (const [x, top] of [[-1.8, 0.45 + 0.62 + MU_LIFT - 0.38], [1.5, 0.45 + 0.62 + MU_LIFT - 0.42]]) {
+      const cr = new THREE.Mesh(boxGeo(V(x - 0.12, 0.45, -0.6), V(x + 0.12, top, 0.6)), lam("blCradle", () => ({ color: "#3a4048" }))); R.add(cr);
+      const ft = new THREE.Mesh(boxGeo(V(x - 0.25, 0.45, -0.75), V(x + 0.25, 0.53, 0.75)), lam("blCradle", () => ({ color: "#3a4048" }))); R.add(ft); }
     for (const [x, z] of [[-5.6, -3.2], [5.6, -3.2], [-5.6, 3.2], [5.6, 3.2], [0, 3.2], [0, -3.2]]) R.add(new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.95, 8), lam("blRail", () => ({ color: "#b8bcc0" }))).translateX(x).translateY(0.47).translateZ(z));
     for (const [a, b] of [[V(-5.6, 0.92, -3.24), V(5.6, 0.97, -3.16)], [V(-5.6, 0.92, 3.16), V(5.6, 0.97, 3.24)], [V(-5.64, 0.92, -3.2), V(-5.56, 0.97, 3.2)], [V(5.56, 0.92, -3.2), V(5.64, 0.97, 3.2)]] as [THREE.Vector3, THREE.Vector3][]) R.add(new THREE.Mesh(boxGeo(a, b), lam("blRail", () => ({ color: "#b8bcc0" }))));
     // the placard on its post at the front of the rail (no words to read: the pill names the place)
     { const pst = new THREE.Mesh(boxGeo(V(-0.04, 0, -0.04), V(0.04, 1.0, 0.04)), dark); pst.position.set(3.2, 0, 3.6); R.add(pst);
       const pl = new THREE.Mesh(boxGeo(V(-0.4, 0, -0.03), V(0.4, 0.5, 0.03)), dark); pl.position.set(3.2, 1.0, 3.6); pl.rotation.x = -0.5; R.add(pl); }
+    // (round 4 group 12) a visitors' bench off the car's bow quarter, near the lens of museum A, so the hall's floor in the
+    // bottom fifth is not bare (Contact review 3, R1-31): dark wooden slats on two black steel legs
+    { const B = new THREE.Group(), wood = lam("blBenchW", () => ({ color: "#6a4a32" })), stl = lam("blBenchS", () => ({ color: "#26282c" }));
+      for (let k = 0; k < 4; k++) B.add(new THREE.Mesh(boxGeo(V(-1.1, 0.42, -0.24 + k * 0.125), V(1.1, 0.47, -0.15 + k * 0.125)), wood));
+      for (const x of [-0.85, 0.85]) { B.add(new THREE.Mesh(boxGeo(V(x - 0.04, 0, -0.22), V(x + 0.04, 0.42, -0.16)), stl)); B.add(new THREE.Mesh(boxGeo(V(x - 0.04, 0, 0.16), V(x + 0.04, 0.42, 0.22)), stl));
+        B.add(new THREE.Mesh(boxGeo(V(x - 0.04, 0.36, -0.24), V(x + 0.04, 0.42, 0.24)), stl)); B.add(new THREE.Mesh(boxGeo(V(x - 0.05, 0, -0.26), V(x + 0.05, 0.03, 0.26)), stl)); }
+      B.position.set(MU_BENCH[0], 0, MU_BENCH[1]); B.rotation.y = MU_BENCH[2]; R.add(B);
+      // (Contact review 4, #24 B: museum B was pulled back to hold the whole car, which left bare floor at the bottom right) a
+      // second bench of the same kind near museum B's lens, angled away down the hall
+      const B2 = B.clone(); B2.position.set(MU_BENCH2[0], 0, MU_BENCH2[1]); B2.rotation.y = MU_BENCH2[2]; R.add(B2); }
     // it reads as a museum: tall navy banners with a gold stripe down the walls, framed photograph panels, a second rope
     // barrier with brass posts, a few more exhibits in the hall (a propeller on a stand, an anchor)
     { const ban = lam("blBanner", () => ({ color: "#22386a", side: THREE.DoubleSide })), gold = lam("blBanG", () => ({ color: "#d8b040", side: THREE.DoubleSide }));

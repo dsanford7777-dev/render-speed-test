@@ -10,6 +10,7 @@ import { Pen, bodyFront, bodySide, fxContact, Outfit, sideSitUp } from "../bridg
 import { LIGHTS, LOOK, LightPreset, WorldLook } from "../bridge/lights";
 import { TONE, CHAR, untone } from "../bridge/shade";
 import { NOINK } from "../bridge/ink";
+import { Grass } from "../bridge/grass";
 import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { Horse, COATS } from "../hayes/horse";
@@ -55,9 +56,9 @@ export const OUT: Record<string, Who> = {
   coun1: who(H({ jacket: "#6a4a32", pants: "#4a4038", boots: "#2a1e18", hat: "hair", hair: "#8e8a86", browCol: "#6a6662", buttons: "#6a4a32", skin: "#eec4a0", shirt: "#ece4d2", tie: "#2a3a5a", glasses: true }) as Outfit, 7003, "coun1"),
   coun2: who(H({ jacket: "#3e4a3e", pants: "#34382e", boots: "#141418", hat: "hair", hair: "#a88a5a", browCol: "#7a5a3a", buttons: "#c8b080", skin: "#f2cca8", shirt: "#f4f4f0", tie: "#7a1e22" }) as Outfit, 7004, "coun2"),
   // a family of the north end: the father in shirtsleeves and braces with a flat cap; the mother in a long plum dress, hair up;
-  // a girl in yellow
+  // a girl in yellow (round 7: the mother's sleeves a light rose, so her arms read against the plum dress)
   dad: who({ jacket: "#e8e2d4", pants: "#4a4a52", boots: "#2a1e18", hat: "cap", cap: "#6a5a4a", skin: "#f0caa4", hair: "#5a3a24", moustache: "#5a3a24", braces: "#3a2a1e", sleeve: "#e8e2d4", buttons: "#e8e2d4", shirt: "#e8e2d4" } as Outfit, 7011, "dad"),
-  mom: who(H({ jacket: "#7a3a5a", pants: "#7a3a5a", boots: "#2a1e18", hat: "hair", hair: "#6a3a22", browCol: "#4a2a18", dress: "#7a3a5a", skin: "#f2cca8", buttons: "#f2eee4", shirt: "#f2eee4" }) as Outfit, 7012, "mom"),
+  mom: who(H({ jacket: "#7a3a5a", pants: "#7a3a5a", boots: "#2a1e18", hat: "hair", hair: "#6a3a22", browCol: "#4a2a18", dress: "#7a3a5a", skin: "#f2cca8", buttons: "#f2eee4", shirt: "#f2eee4", sleeve: "#d8a6bc" }) as Outfit, 7012, "mom"),
   girl: who(H({ jacket: "#e0b032", pants: "#e0b032", boots: "#3a2a1e", hat: "hair", hair: "#a86a34", browCol: "#7a4a22", dress: "#e0b032", skin: "#f2cca8", build: "kid", buttons: "#f2eee4", shirt: "#f2eee4" }) as Outfit, 7013, "girl"),
   // the movers: a crew boss in a tan coat and a brown slouch hat; two workmen in overalls (blue-grey and brown) and caps; the
   // teamster with the horses in a red-brown plaid shirt; the crawler's engineer in a striped cap and black jacket
@@ -140,6 +141,8 @@ export class HbWorld {
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
   private fgPool = new Map<string, THREE.Group[]>();
   private shown: [string, THREE.Object3D][] = [];
+  /** a mown lawn on the town's ground, grown only where a shot asks for it (St3.lawn) */
+  private lawn!: Grass; private lawnZ: number | null = null; private lawnWas = false; private lawnFeet: V3[] = [];
   private ray = new THREE.Raycaster();
   private frustum = new THREE.Frustum(); private m4 = new THREE.Matrix4(); private sph = new THREE.Sphere(); private v = new THREE.Vector3();
 
@@ -151,6 +154,9 @@ export class HbWorld {
     R.add(this.hemi, this.sun, this.sun.target);
     this.town = buildTown(); this.road = buildRoad(); this.south = buildSouth(); this.today = buildToday(); this.room = buildRoom();
     R.add(this.town.group, this.road.group, this.south.group, this.today.group, this.room.group);
+    // (cut low round the cast's feet: the turf sinks within 0.8 m of each, so no blade stands up over a shoe)
+    this.lawn = new Grass(this.town.group, (x, z) => { if (this.lawnZ === null || z >= this.lawnZ) return null; let k = 0;
+      for (const p of this.lawnFeet) k = Math.max(k, 1 - Math.hypot(x - p[0], z - p[2]) / 0.8); return groundY("town", x, z) - 0.12 * k; }, 0.38);
     for (const s of HOUSES) { const list: THREE.Group[] = []; for (let k = 0; k < 3; k++) { const g = houseGroup(s, true); g.visible = false; R.add(g); list.push(g); } this.houses.push(list); }
     for (let k = 0; k < 16; k++) { const c = cribbing(10.4, 10.2); c.visible = false; R.add(c); this.cribs.push(c); }
     for (const side of [1, -1] as const) { const g = cutPiece(7, 8, 8.2, "#e8dcc0", "#4a5a6a", "#3a3434", side); g.visible = false; R.add(g); this.pieces.push(g); const c = cribbing(7.6, 8.4); c.visible = false; R.add(c); this.pieceCribs.push(c); }
@@ -184,6 +190,7 @@ export class HbWorld {
     this.cribs.forEach((c) => (c.visible = false)); this.pieces.forEach((c) => (c.visible = false));
     this.chains.forEach((m) => (m.visible = false)); this.reins.forEach((m) => (m.visible = false)); this.horses.forEach((h) => (h.g.visible = false));
     for (const o of [...this.crawlers, ...this.tractors]) o.visible = false;
+    for (const o of this.crawlers) { const cb = o.getObjectByName("cabBack"); if (cb) cb.visible = !!st.cab; }
     const used: number[] = HOUSES.map(() => 0); let ci = 0, chi = 0, cwi = 0, tri = 0, hsi = 0;
     for (const q of st.houses ?? []) { const g = this.houses[q.kind][used[q.kind]++]; if (!g) continue; const yaw = q.yaw ?? 0;
       let top = 0, ring: THREE.Vector3 | null = null;
@@ -198,12 +205,23 @@ export class HbWorld {
             this.shown.push([q.pullCrop ? "~horse" : `horse ${i + 1}`, h.g]);
             if (pair === 0 && chi < this.chains.length) { const hip = V(x - fx * 0.85, 1.0, z - fz * 0.85); hip.y += groundY(SETOF[st.light], x, z); rod(this.chains[chi++], hip, ring!.clone().add(V(rx * side * 0.25, 0, rz * side * 0.25))); } });
           // the leaders' traces run back to the wheel pair's collars
-          if (q.reins) for (let k = 0; k < 2; k++) { const h = this.horses[k], bit = h.bit.getWorldPosition(new THREE.Vector3()); rod(this.reins[k], bit, V(...q.reins)); } } } }
+          if (q.reins) for (let k = 0; k < 2; k++) { const h = this.horses[k], bit = h.bit.getWorldPosition(new THREE.Vector3()); rod(this.reins[k], bit, V(...q.reins)); } } }
+      // extra pullers on their own chains to the same drawbar (a tractor's ring, or the horse team's wheel pair's hips)
+      if (ring) for (const x of q.also ?? []) {
+        if (x.pull === "tractor") { const t = this.tractors[tri++]; if (!t) continue; place(t, { p: x.at, yaw: 0 }); this.shown.push([q.pullCrop ? "~puller" : "the tractor", t]);
+          const a = (t.userData.ring as THREE.Vector3).clone().applyMatrix4(t.matrixWorld); rod(this.chains[chi++], a, ring); }
+        if (x.pull === "horses" && hsi++ === 0) { const hp = x.at, ph = q.phase ?? 0;
+          this.horses.forEach((h, i) => { const pair = Math.floor(i / 2), side = i % 2 ? 1 : -1, hx = hp[0] + side * 0.62, hz = hp[2] - pair * 3.2;
+            h.g.visible = true; h.g.position.set(hx, groundY(SETOF[st.light], hx, hz), hz); h.g.rotation.set(0, Math.PI / 2, 0); h.pose({ gait: q.moving ? "walk" : "stand", phase: (ph + i * 0.23) % 1, head: q.moving ? 0 : 0.1 }); h.g.updateMatrixWorld(true);
+            this.shown.push([q.pullCrop ? "~horse" : `horse ${i + 1}`, h.g]);
+            if (pair === 0 && chi < this.chains.length) { const hip = V(hx, 1.0 + groundY(SETOF[st.light], hx, hz), hz + 0.85); rod(this.chains[chi++], hip, ring.clone().add(V(side * 0.25, 0, 0))); } }); } } }
     this.pieceCribs.forEach((c) => (c.visible = false));
     { const q = st.pieces; if (q) q.forEach((pp, i) => { const g = this.pieces[i]; const c = this.pieceCribs[i]; if (!g || !c) return; place(c, { p: pp.p, yaw: pp.yaw ?? 0 }); place(g, { p: [pp.p[0], pp.p[1] + (c.userData.top as number), pp.p[2]], yaw: pp.yaw ?? 0 });
       this.shown.push([pp.crop ? "~piece" : `piece ${i + 1}`, g], [pp.crop ? "~crib" : `piece ${i + 1}'s timbers`, c]);
       if (pp.pull === "crawler" && pp.pullAt) { const cw = this.crawlers[cwi++]; place(cw, { p: pp.pullAt, yaw: pp.yaw ?? 0 }); this.shown.push(["the crawler", cw]);
         const a = (cw.userData.ring as THREE.Vector3).clone().applyMatrix4(cw.matrixWorld), ring = (c.userData.ring as THREE.Vector3).clone().applyMatrix4(c.matrixWorld); rod(this.chains[chi++], a, ring); } }); }
+    // a thicker tow chain where the picture is about the tow (it must read as joining the puller to the house)
+    if (st.chainW) for (const m of this.chains) if (m.visible) { m.scale.x = st.chainW; m.scale.z = st.chainW; }
     for (const [k, o] of [["tractor", this.tractors[tri]], ["crawler", this.crawlers[cwi]]] as const) { const q = st[k]; if (!q || !o) continue; place(o, q); this.shown.push([q.crop ? "~" + k : `the ${k}`, o]); }
   }
 
@@ -234,9 +252,11 @@ export class HbWorld {
 
     // ---------------- the sets ----------------
     this.town.group.visible = set === "town"; this.road.group.visible = set === "road"; this.south.group.visible = set === "south"; this.today.group.visible = set === "today"; this.room.group.visible = set === "room";
-    if (set === "town") { this.town.north.visible = !st.northGone; this.town.pitStuff.visible = !st.noPitStuff; }
+    if (set === "town") { this.town.north.visible = !st.northGone; this.town.pitStuff.visible = !st.noPitStuff; this.town.south.visible = !st.southGone; }
+    if (set === "today") { this.today.mineView.visible = !st.noMineView; for (const g of this.today.talus) g.visible = !st.noTalus; }
+    { const on = set === "town" && st.lawn !== undefined; this.lawnZ = on ? st.lawn! : null; this.lawnFeet = (st.people ?? []).map((q) => q.p); if (on || this.lawnWas) this.lawn.update(cam); this.lawnWas = on; }
     if (set === "room") { const kind = light as RoomKind; for (const [k, g] of Object.entries(this.room.dress)) g.visible = k === kind;
-      this.room.mapMarked.visible = !!st.mapMarked; this.room.win.intensity = 6; this.room.lamp.intensity = 4; }
+      this.room.mapMarked.visible = !!st.mapMarked; this.room.officeDesk.visible = !st.noDesk; this.room.board.visible = !st.noMap; this.room.win.intensity = 6; this.room.lamp.intensity = 4; }
     { const rs = st.roomSign; this.roomSign.visible = !!rs; if (rs) { const m = this.roomSign.material as THREE.MeshLambertMaterial; const tx = signTex(rs.text, rs.sub ?? "", rs.bg ?? "#2a3a2e", rs.fg ?? "#f2e6c4", 1536, rs.sub ? 420 : 320);
         if (m.map !== tx) { m.map = tx; m.needsUpdate = true; } this.roomSign.position.set(...rs.p); this.roomSign.scale.set(rs.w, rs.w * (rs.sub ? 420 : 320) / 1536, 1); } }
     this.poseMovers(st);
@@ -270,7 +290,9 @@ export class HbWorld {
       const d = cam.position.distanceTo(this.v.set(q.p[0], q.p[1] + 1.2, q.p[2]));
       const [cw, ch, kk] = tier(d), act = this.actor(ai++), bl = 0, ks = q.s ?? 1;
       const o3 = V(...q.p), nx = cam.position.x - q.p[0], nz2 = cam.position.z - q.p[2], nl2 = Math.hypot(nx, nz2) || 1, n3 = V(nx / nl2, 0, nz2 / nl2), crs = V(n3.z, 0, -n3.x);
-      const onCard = (wp: THREE.Vector3): [number, number] => { const dir = wp.clone().sub(cam.position), tt = o3.clone().sub(cam.position).dot(n3) / dir.dot(n3), pc = cam.position.clone().addScaledVector(dir, tt); return [pc.clone().sub(o3).dot(crs) / ks, (pc.y - q.p[1]) / ks]; };
+      const onCard = (wp: THREE.Vector3): [number, number] => { const dir = wp.clone().sub(cam.position), tt = o3.clone().sub(cam.position).dot(n3) / dir.dot(n3), pc = cam.position.clone().addScaledVector(dir, tt); const cx = pc.clone().sub(o3).dot(crs) / ks, cy0 = (pc.y - q.p[1]) / ks, t = q.tilt ?? 0;
+        // a tilted (leaning) card: undo its roll so the drawn hands still land on the point after the card turns
+        return t ? [cx * Math.cos(t) + cy0 * Math.sin(t), -cx * Math.sin(t) + cy0 * Math.cos(t)] : [cx, cy0]; };
       const back = backTo(q, cam);
       const mirror = !!q.side && (q.side.mirror !== (right.x < 0));
       const lt = mirror ? Math.PI - lightA : lightA;

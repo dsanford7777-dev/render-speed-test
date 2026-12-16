@@ -28,31 +28,41 @@ export const profilePath = (g: CanvasRenderingContext2D, x0: number, y0: number,
   for (const [px, py] of PROFILE) g.lineTo(ox + sx * px * k, y0 - py * k);
   g.lineTo(ox + sx * 3.2 * k, y0 + 13.1 * k); g.closePath(); };
 
-/** the 2000 New Hampshire quarter's reverse: a silver disc, the profile in relief on its rock, NEW HAMPSHIRE and 2000 round the
- *  top, LIVE FREE OR DIE beside it, the stars and E PLURIBUS UNUM / QUARTER DOLLAR round the bottom */
-export const coinTex = () => ctex("omCoin", 512, 512, (g) => {
+/** the 2000 New Hampshire quarter's reverse: a silver disc, the Old Man's profile looking right off his rock in high relief (a lit
+ *  face with a dark cast edge, so it reads at phone size), NEW HAMPSHIRE round the top, LIVE FREE OR DIE and nine stars at the
+ *  right, 2000 and E PLURIBUS UNUM round the bottom. Every arc of lettering reads left to right, upright (contact review 3: the
+ *  bottom arc was drawn upside down and read backwards) */
+export const coinTex = () => ctex("omCoin2", 512, 512, (g) => {
   const c = 256, rg = g.createRadialGradient(200, 190, 30, c, c, 250); rg.addColorStop(0, "#f4f4f2"); rg.addColorStop(0.7, "#c8cacc"); rg.addColorStop(1, "#8e9094");
   g.fillStyle = rg; g.beginPath(); g.arc(c, c, 254, 0, 6.283); g.fill();
   g.strokeStyle = "#7a7c80"; g.lineWidth = 14; g.beginPath(); g.arc(c, c, 240, 0, 6.283); g.stroke();
-  g.fillStyle = "#6e7074"; g.font = "bold 40px serif"; g.textAlign = "center"; g.textBaseline = "middle";
-  const arcText = (t: string, rad: number, a0: number, a1: number) => { const n = t.length; for (let i = 0; i < n; i++) { const a = a0 + ((a1 - a0) * (i + 0.5)) / n; g.save(); g.translate(c + Math.cos(a) * rad, c + Math.sin(a) * rad); g.rotate(a + Math.PI / 2); g.fillText(t[i], 0, 0); g.restore(); } };
-  arcText("NEW HAMPSHIRE 2000", 205, -Math.PI * 0.9, -Math.PI * 0.1);
-  g.font = "bold 30px serif"; arcText("E PLURIBUS UNUM · QUARTER DOLLAR", 210, Math.PI * 0.92, Math.PI * 0.08);
-  // the rock and the face (the face looks left), a little shadow below its edge
-  g.fillStyle = "#9a9c9e"; g.beginPath(); g.moveTo(250, 380); g.quadraticCurveTo(300, 300, 330, 160); g.lineTo(400, 170); g.quadraticCurveTo(410, 300, 380, 390); g.closePath(); g.fill();
-  g.save(); g.fillStyle = "#7e8084"; profilePath(g, 238, 140, 190, true); g.fill(); g.restore();
-  g.save(); g.fillStyle = "#d6d8da"; profilePath(g, 234, 136, 190, true); g.fill(); g.restore();
-  g.fillStyle = "#6e7074"; g.font = "bold 28px serif"; g.fillText("LIVE", 150, 230); g.fillText("FREE", 150, 262); g.fillText("OR DIE", 150, 294);
-  for (let i = 0; i < 9; i++) { const a = Math.PI * (0.18 + i * 0.08); g.fillText("★", c + Math.cos(a) * 150 - 40, c + Math.sin(a) * 60 + 120); }
+  g.fillStyle = "#5e6064"; g.textAlign = "center"; g.textBaseline = "middle";
+  // top arc: left to right over the top (letters' feet toward the middle); bottom arc: left to right under the bottom
+  const arcTop = (t: string, rad: number, a0: number, a1: number) => { const n = t.length; for (let i = 0; i < n; i++) { const a = a0 + ((a1 - a0) * (i + 0.5)) / n; g.save(); g.translate(c + Math.cos(a) * rad, c + Math.sin(a) * rad); g.rotate(a + Math.PI / 2); g.fillText(t[i], 0, 0); g.restore(); } };
+  const arcBot = (t: string, rad: number, a0: number, a1: number) => { const n = t.length; for (let i = 0; i < n; i++) { const a = a0 + ((a1 - a0) * (i + 0.5)) / n; g.save(); g.translate(c + Math.cos(a) * rad, c + Math.sin(a) * rad); g.rotate(a - Math.PI / 2); g.fillText(t[i], 0, 0); g.restore(); } };
+  g.font = "bold 44px serif"; arcTop("NEW HAMPSHIRE", 200, -Math.PI * 0.84, -Math.PI * 0.16);
+  g.font = "bold 34px serif"; arcBot("2000 · E PLURIBUS UNUM", 206, Math.PI * 0.86, Math.PI * 0.14);
+  // the rock the face juts from (a darker crag, left), then the face: a deep cast edge below and right, the face lit at its front
+  // and fading into the rock at its back, a dark eye socket under the brow (contact review 3: a grey block, no face)
+  g.fillStyle = "#86888c"; g.beginPath(); g.moveTo(96, 330); g.quadraticCurveTo(100, 196, 150, 118); g.lineTo(226, 110); g.lineTo(236, 170); g.lineTo(206, 300); g.quadraticCurveTo(196, 350, 206, 384); g.lineTo(122, 390); g.closePath(); g.fill();
+  const X0 = 322, Y0 = 118, FH = 240, kk = FH / 13.1;
+  g.save(); g.fillStyle = "#3e4044"; profilePath(g, X0 + 9, Y0 + 7, FH, false); g.fill(); g.restore();
+  g.save(); const lg = g.createLinearGradient(X0 - 7.5 * kk, 0, X0, 0); lg.addColorStop(0, "#8a8c90"); lg.addColorStop(0.45, "#d4d6d8"); lg.addColorStop(1, "#f4f5f6");
+  g.fillStyle = lg; profilePath(g, X0, Y0, FH, false); g.fill(); g.strokeStyle = "#4e5054"; g.lineWidth = 3.5; g.stroke(); g.restore();
+  g.fillStyle = "#3e4044"; g.beginPath(); g.ellipse(X0 - 3.9 * kk, Y0 + 2.9 * kk, 13, 6, -0.15, 0, 6.283); g.fill();
+  g.strokeStyle = "#6a6c70"; g.lineWidth = 4; g.beginPath(); g.moveTo(X0 - 5.4 * kk, Y0 + 2.3 * kk); g.quadraticCurveTo(X0 - 3.6 * kk, Y0 + 1.6 * kk, X0 - 2.0 * kk, Y0 + 2.4 * kk); g.stroke();
+  g.fillStyle = "#5e6064"; g.font = "bold 26px serif"; g.fillText("LIVE", 380, 226); g.fillText("FREE", 380, 256); g.fillText("OR DIE", 380, 286);
+  g.font = "bold 22px serif"; for (let i = 0; i < 9; i++) { const a = ((-30 + i * 8.5) * Math.PI) / 180; g.fillText("\u2605", c + Math.cos(a) * 184, c + Math.sin(a) * 184); }
 });
 
-/** a 1990s New Hampshire plate: white, green letters, NEW HAMPSHIRE across the top, the profile at the left, LIVE FREE OR DIE
- *  along the bottom (30 x 15 cm) */
-export const plateTex = () => ctex("omPlate", 600, 300, (g) => {
+/** a 1990s New Hampshire plate: white, green letters, NEW HAMPSHIRE across the top, the Old Man's profile big in the middle
+ *  between the two groups of figures (as on the 1987-98 plates), LIVE FREE OR DIE along the bottom (30 x 15 cm) (contact review
+ *  3: a small profile at the left edge read as a dark blob at phone size) */
+export const plateTex = () => ctex("omPlate2", 600, 300, (g) => {
   g.fillStyle = "#f4f6f0"; g.fillRect(0, 0, 600, 300); g.strokeStyle = "#1e6a3a"; g.lineWidth = 12; g.strokeRect(8, 8, 584, 284);
-  g.fillStyle = "#1e6a3a"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = "bold 40px sans-serif"; g.fillText("NEW HAMPSHIRE", 300, 46);
-  g.font = "bold 112px sans-serif"; g.fillText("238 401", 368, 160); g.font = "bold 32px sans-serif"; g.fillText("LIVE FREE OR DIE", 300, 262);
-  g.fillStyle = "#3a5a4a"; profilePath(g, 22, 92, 130, true); g.fill();
+  g.fillStyle = "#1e6a3a"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = "bold 38px sans-serif"; g.fillText("NEW HAMPSHIRE", 300, 40);
+  g.font = "bold 104px sans-serif"; g.fillText("238", 128, 160); g.fillText("401", 486, 160); g.font = "bold 28px sans-serif"; g.fillText("LIVE FREE OR DIE", 300, 274);
+  g.fillStyle = "#1e6a3a"; profilePath(g, 238, 64, 192, true); g.fill();
 });
 
 /** the state route sign: a white square, the Old Man's profile in black, the route number in it (NH 18 runs through the notch) */
@@ -74,20 +84,26 @@ export const emblemTex = () => ctex("omEmblem", 640, 820, (g, r) => {
   g.fillStyle = "#2a3a5a"; g.font = "bold 56px serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("NEW HAMPSHIRE", 320, 46); g.fillText("1945", 320, 780);
 });
 
-/** the steel profilers' cut plates: the profile cut from dark weathered steel on a transparent ground (alpha-tested), facing
- *  left, a lighter rim along its cut edge so the outline reads at a distance */
-export const steelTex = () => ctex("omSteel3", 512, 512, (g, r) => {
-  g.clearRect(0, 0, 512, 512); g.fillStyle = "#4e4440"; profilePath(g, 60, 12, 488, true, 0.3); g.fill();
-  g.save(); g.globalCompositeOperation = "source-atop"; // weathering steel: an even rust brown with fine vertical run-off streaks (contact review 2: big round blotches read as a
-  // leopard print)
-  g.fillStyle = "#6a4430"; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 260; i++) { g.fillStyle = r() > 0.5 ? "rgba(140,90,56,0.22)" : "rgba(40,28,22,0.16)"; g.fillRect(r() * 512, r() * 512, 1.5 + r() * 2.5, 20 + r() * 70); } g.restore();
-  g.strokeStyle = "#8a7a6c"; g.lineWidth = 8; profilePath(g, 60, 12, 488, true, 0.3); g.stroke();
+/** the steel profilers' cut plates: the profile cut from one thin sheet of weathering steel on a transparent ground (alpha-tested),
+ *  facing left. Round-4 g14 (contact review 3, fault 25: the old run-off streaks read as wood grain, so the plates read as
+ *  boards): a smooth, even rust-brown sheet, only a soft light-to-dark sheen across it and a fine sand-like speckle too small to
+ *  read as spots (no streaks, no grain, no round blotches), a darker rust at the bottom where rain sits, and a thin bright line
+ *  along the cut edge, the bare steel of a plate's edge catching the light */
+export const steelTex = () => ctex("omSteel4", 512, 512, (g, r) => {
+  g.clearRect(0, 0, 512, 512); g.fillStyle = "#7a4424"; profilePath(g, 60, 12, 488, true, 0.3); g.fill();
+  g.save(); g.globalCompositeOperation = "source-atop";
+  const sh = g.createLinearGradient(40, 0, 470, 512); sh.addColorStop(0, "#9a5a32"); sh.addColorStop(0.45, "#80482a"); sh.addColorStop(1, "#5e3420");
+  g.fillStyle = sh; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 26000; i++) { g.fillStyle = r() > 0.5 ? "rgba(170,104,60,0.18)" : "rgba(52,30,18,0.16)"; g.fillRect(r() * 512, r() * 512, 1, 1); }
+  const bt = g.createLinearGradient(0, 380, 0, 512); bt.addColorStop(0, "rgba(60,30,16,0)"); bt.addColorStop(1, "rgba(60,30,16,0.35)"); g.fillStyle = bt; g.fillRect(0, 380, 512, 132);
+  g.restore();
+  g.save(); profilePath(g, 60, 12, 488, true, 0.3); g.clip(); g.strokeStyle = "#c07a48"; g.lineWidth = 12; profilePath(g, 60, 12, 488, true, 0.3); g.stroke(); g.restore();
 });
 /** the plaza wall's cap stone: speckled grey granite (feldspar, mica and quartz grains), seen up close round the quarter */
-export const graniteTex = () => ctex("omGranite2", 512, 512, (g, r) => {
-  g.fillStyle = "#9c968e"; g.fillRect(0, 0, 512, 512);
+export const graniteTex = () => ctex("omGranite3", 512, 512, (g, r) => {
+  g.fillStyle = "#9c968e"; g.fillRect(0, 0, 512, 512); // fine grains (contact review 3: big hard round blotches read as coarse gravel)
   const cols = ["rgba(70,66,62,0.35)", "rgba(50,48,46,0.4)", "rgba(214,208,200,0.4)", "rgba(178,152,134,0.3)", "rgba(124,118,112,0.35)"];
-  for (let i = 0; i < 9000; i++) { g.fillStyle = cols[Math.floor(r() * cols.length)]; g.beginPath(); g.ellipse(r() * 512, r() * 512, 1 + r() * 3.5, 1 + r() * 2.5, r() * 3.14, 0, 6.283); g.fill(); }
+  for (let i = 0; i < 22000; i++) { g.fillStyle = cols[Math.floor(r() * cols.length)]; g.beginPath(); g.ellipse(r() * 512, r() * 512, 0.6 + r() * 1.6, 0.5 + r() * 1.2, r() * 3.14, 0, 6.283); g.fill(); }
 });
 export const texRep = (t: THREE.Texture, x: number, y: number) => { const c = t.clone(); c.repeat.set(x, y); c.wrapS = c.wrapT = THREE.RepeatWrapping; c.needsUpdate = true; return c; };
 

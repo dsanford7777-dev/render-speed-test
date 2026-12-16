@@ -3,28 +3,41 @@
 // Built to the background rules: sets carry no ink line (NOINK), the ground is shaded per pixel in world space (soft value
 // noise, no tiled bitmap), skies are closed, every post reaches the ground, nothing floats, wheels have all their spokes.
 import * as THREE from "three";
-import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { Batch, boxGeo, V, lam } from "../bridge/build";
+import { mergeVertices, mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { Batch, boxGeo, V, lam, quad } from "../bridge/build";
 import { roofHD, planksHD } from "../bridge/paint";
 import { M } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
 import { mergeFacets, pineGeo } from "../bridge/scenery";
 import { SET, TOWN_P, TODAY_P, pitY, DT, VIEW, ROOM, DESK, BOARD, Plateau, V3, BENCH, PIT_DEEP } from "./place";
 import { rep, skyTex, SkyKind, rowFrontTex } from "./cpaint";
-import { clapTex, hotelTex, cutTex, treadTex, mapTex, boardTex, roomInTex } from "./hpaint";
+import { clapTex, hotelTex, cutTex, treadTex, mapTex, boardTex, roomInTex, barkTex } from "./hpaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const rr = (k: number) => { const s = Math.sin(k * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 const lin = (h: string) => { const c = new THREE.Color(h); return `vec3(${c.r.toFixed(4)}, ${c.g.toFixed(4)}, ${c.b.toFixed(4)})`; };
 const NOISE = `float hbH(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float hbN(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hbH(i), hbH(i + vec2(1.0, 0.0)), f.x), mix(hbH(i + vec2(0.0, 1.0)), hbH(i + vec2(1.0, 1.0)), f.x), f.y); }
+// a rounded rock boss pattern (cellular): returns a shade factor ~0.6..1.15, bosses lit on top, soft hollows between
+float hbBoss(vec2 q, float k){ k *= 1.0 - smoothstep(0.025, 0.08, length(fwidth(q))); if (k <= 0.0) return 1.0; vec2 qi = floor(q), qf = fract(q); float d1 = 9.0, d2 = 9.0; vec2 v1 = vec2(0.0), id1 = vec2(0.0);
+  for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { vec2 o2 = vec2(float(i), float(j)), cid = qi + o2;
+    vec2 pt = o2 + 0.1 + 0.8 * vec2(fract(sin(dot(cid + 3.1, vec2(127.1, 311.7))) * 43758.5453), fract(sin(dot(cid + 7.7, vec2(127.1, 311.7))) * 43758.5453)) - qf;
+    float dd = length(pt * vec2(1.0, 1.2));
+    if (dd < d1) { d2 = d1; d1 = dd; v1 = pt; id1 = cid; } else if (dd < d2) d2 = dd; }
+  float r = 0.5 * (d1 + d2), u = clamp(d1 / max(r, 0.05), 0.0, 1.0);
+  float dome = sqrt(max(0.0, 1.0 - u * u));
+  float top = clamp(-v1.y / max(d1, 0.05), -1.0, 1.0) * u;
+  float sh = 0.84 + 0.3 * top + 0.14 * dome;
+  sh *= 0.88 + 0.2 * fract(sin(dot(id1 + 0.5, vec2(127.1, 311.7))) * 43758.5453);
+  sh *= 0.72 + 0.28 * smoothstep(0.0, 0.5, d2 - d1);
+  return mix(1.0, sh, k); }
 float hbF(vec2 p){ mat2 R = mat2(0.8, -0.6, 0.6, 0.8); float n = 0.5 * hbN(p); p = R * p * 2.3 + 7.1; n += 0.3 * hbN(p); p = R * p * 2.3 + 3.7; n += 0.2 * hbN(p); return n; }`;
 const noInk = <O extends THREE.Object3D>(o: O) => { o.traverse((c) => c.layers.set(NOINK)); return o; };
 const shadowAll = <O extends THREE.Object3D>(o: O) => { o.traverse((m) => { m.castShadow = true; m.receiveShadow = true; }); return o; };
 
 /** ground: grass and worn dirt on the flat (dirt streets drawn per pixel where `road` says), the pit's benches in rust and
  *  ochre ore below y -0.6, each band blended over metres; soft value-noise mottling everywhere (no tiles, no ruled lines) */
-const groundMat = (key: string, o: { grass: string; dirt: string; roads: string; pit?: boolean }) => { const m = lam(key, () => ({ color: "#ffffff" }));
+const groundMat = (key: string, o: { grass: string; dirt: string; roads: string; pit?: boolean; bosses?: boolean; bossFar?: number }) => { const m = lam(key, () => ({ color: "#ffffff" }));
   // every ground has its own shader text: key the program cache by it (three.js otherwise reuses the first one compiled)
   m.customProgramCacheKey = () => key;
   m.onBeforeCompile = (sh) => {
@@ -52,16 +65,28 @@ const groundMat = (key: string, o: { grass: string; dirt: string; roads: string;
     // gullies running down the face, crisp blocky fractures and fine grit
     float al = p.x * 0.7071 + p.y * 0.7071, al2 = p.x * 0.7071 - p.y * 0.7071;
     vec3 rock = mix(${lin("#9a5a3e")}, ${lin("#7e7268")}, smoothstep(0.35, 0.65, hbF(vec2(al * 0.03 + al2 * 0.03, y * 0.05) + 1.0)));
-    rock *= 0.78 + 0.42 * hbN(vec2(al * 0.9 + al2 * 0.9, y * 0.07));
-    rock *= 0.82 + 0.3 * smoothstep(0.4, 0.6, hbN(vec2((al + al2) * 0.55, y * 0.45) + 7.0));
-    rock = mix(rock, rock * 1.25, smoothstep(0.62, 0.7, hbN(vec2((al - al2) * 0.7, y * 0.6) + 3.0)) * 0.6);
-    rock *= 0.88 + 0.24 * hbN(vec2(al + al2, y) * 4.5);
+    // (round 5 g04: each fine term fades out once a pixel spans too much of its period: seen from far off or high above, the
+    // streaks aliased into a cross-hatched herringbone that read as brickwork or a mesh; far off the face keeps only its big
+    // patches of colour)
+    float hbFw = length(fwidth(vHbP)), kS = 1.0 - smoothstep(0.06, 0.16, hbFw), kG = 1.0 - smoothstep(0.03, 0.08, hbFw);
+    rock *= 1.0 + kS * (0.42 * hbN(vec2(al * 0.9 + al2 * 0.9, y * 0.07)) - 0.22);
+    rock *= 1.0 + kS * (0.3 * smoothstep(0.4, 0.6, hbN(vec2((al + al2) * 0.55, y * 0.45) + 7.0)) - 0.18);
+    rock = mix(rock, rock * 1.25, kS * smoothstep(0.62, 0.7, hbN(vec2((al - al2) * 0.7, y * 0.6) + 3.0)) * 0.6);
+    rock *= 1.0 + kG * (0.24 * hbN(vec2(al + al2, y) * 4.5) - 0.12);
+    rock *= 1.0 + (1.0 - kS) * (0.3 * hbF(vec2(al * 0.05 + al2 * 0.05, y * 0.08) + 5.0) - 0.15);
     // close up: the face is broken into blocks (staggered courses of fractured stone, each its own shade) with crisp dark
     // joints between them, so a wall a few metres away reads as rock and not as a smooth smear
-    { vec2 cb = vec2(al * 0.75, y * 0.5); cb.x += 0.5 * floor(cb.y); vec2 ci = floor(cb), cf = fract(cb);
+    ${o.bosses ? `// (round 5 g03: no block courses here, they read as brickwork) the face is heaped with irregular rounded bosses of
+    // rock at two sizes: a warped cellular pattern, each boss its own size and shade, lit on its upper side and shaded under,
+    // the hollows between them soft and wide (never a thin joint line), no rows
+    { vec2 q = vec2(al * 0.36, y * 0.42); q += 1.3 * vec2(hbF(q * 0.3 + 2.0), hbF(q * 0.3 + 9.0)) - 0.65;
+      ${o.bossFar ? `// (round 5 g04: drawn only near the camera; further off the bosses smear into chevrons on the wobbly walls)
+      float kb = 1.0 - smoothstep(${(o.bossFar * 0.5).toFixed(1)}, ${o.bossFar.toFixed(1)}, length(vHbP - cameraPosition));` : "float kb = 1.0;"}
+      rock *= hbBoss(q, kb);
+      rock *= mix(1.0, hbBoss(q * 2.3 + 17.0, 0.6 * kb), 0.55); }` : `{ vec2 cb = vec2(al * 0.75, y * 0.5); cb.x += 0.5 * floor(cb.y); vec2 ci = floor(cb), cf = fract(cb);
       rock *= 0.8 + 0.36 * hbN(ci * 1.37 + 0.5);
       float jn = min(min(cf.x, 1.0 - cf.x) * 1.4, min(cf.y, 1.0 - cf.y));
-      rock *= 0.62 + 0.38 * smoothstep(0.0, 0.07, jn); }
+      rock *= 0.62 + 0.38 * smoothstep(0.0, 0.07, jn); }`}
     vec3 ore = mix(top, rock, wall);
     ore = mix(ore, ore * 0.78, d * 0.5);
     c = mix(c, ore, 1.0 - smoothstep(-1.4, -0.2, y));` : ""}
@@ -77,7 +102,7 @@ const boulderGeo = (seed: number) => { let g: THREE.BufferGeometry = new THREE.I
 /** loose rock on the pit's bench tops: boulders heaped at the foot of each wall (talus) and scattered across the tops, so a
  *  bench reads as broken rock, never a painted stripe. Nothing on the steep walls (their shadows would run down as wedges). */
 const talus = (G: THREE.Object3D, P: Plateau, ox: number, n: number, x0: number, x1: number, z0: number, z1: number, keep: (x: number, z: number) => boolean = () => true) => {
-  const rb = new Batch(), geos = [0, 1, 2, 3, 4, 5].map((k) => boulderGeo(k * 1.7 + 0.3));
+  const rbT = new Batch(), rbL = new Batch(), geos = [0, 1, 2, 3, 4, 5].map((k) => boulderGeo(k * 1.7 + 0.3));
   const mats = ["#7e5a48", "#766c64", "#86604c", "#6a564c"].map((c, i) => lam("hbBoulder2" + i, () => ({ color: c })));
   let placed = 0;
   for (let i = 0; i < n * 6 && placed < n; i++) { const x = x0 + rr(i * 3 + 1) * (x1 - x0), z = z0 + rr(i * 3 + 2) * (z1 - z0); if (!keep(x, z)) continue;
@@ -86,8 +111,11 @@ const talus = (G: THREE.Object3D, P: Plateau, ox: number, n: number, x0: number,
     let up = -1e9; for (const [dx, dz] of [[5, 0], [-5, 0], [0, 5], [0, -5]]) up = Math.max(up, pitY(P, x + dx, z + dz));
     const toe = up > y + 4; if (!toe && rr(i * 7 + 5) > 0.08) continue;
     const r = (toe ? 0.9 : 0.6) + rr(i * 5 + 3) * (toe ? 2.4 : 1.4), m = new THREE.Matrix4().compose(new THREE.Vector3(ox + x, y + r * 0.25, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, rr(i) * 6.28, 0)), new THREE.Vector3(r * (0.9 + rr(i + 9) * 0.5), r * (0.55 + rr(i + 11) * 0.3), r * (0.8 + rr(i + 13) * 0.5)));
-    rb.add(geos[i % 6], mats[Math.floor(rr(i * 11 + 7) * 4)], m); placed++; }
-  const g = new THREE.Group(); rb.build(g, false); g.traverse((o) => { o.layers.set(NOINK); (o as THREE.Mesh).castShadow = false; }); G.add(g); };
+    (toe ? rbT : rbL).add(geos[i % 6], mats[Math.floor(rr(i * 11 + 7) * 4)], m); placed++; }
+  // two groups: the big ones heaped at the walls' feet, and the loose ones out on the bench tops (a shot looking down the walls
+  // from high up hides the first: seen from above they sit against the walls and read as blobs stuck on the faces)
+  const out = [rbT, rbL].map((rb) => { const g = new THREE.Group(); rb.build(g, false); g.traverse((o) => { o.layers.set(NOINK); (o as THREE.Mesh).castShadow = false; }); G.add(g); return g; });
+  return { toe: out[0], loose: out[1] }; };
 
 /** a sky all the way round with a lid in its top colour (skies are closed); mirrored repeat, an even number of times */
 const skyCyl = (G: THREE.Object3D, kind: SkyKind, top: string, x: number, z: number, r: number, h: number, y0: number) => {
@@ -207,16 +235,23 @@ export const winBox = (w: number, h: number, apron: number, wall: string, trim: 
 
 /** the timbers a moved building rides on: two long beams along z under it, crossbeams, and logs across (rollers) under the
  *  beams; local origin on the ground, length L along z, width W */
-export const cribbing = (W: number, L: number, nLogs = 6) => { const g = new THREE.Group(), rb = new Batch(), wood = lam("hbBeam", () => ({ color: "#7a5a3a" })), log = lam("hbLog", () => ({ color: "#8a6a48" })), end = M("hbLogEnd", "#c8a878");
+/** a sawn log end facing ±x at (x, y, z): pale wood with a dark bark rim and two growth rings, so it reads as a log's end */
+const logEnd = (rb: Batch, sx: number, x: number, y: number, z: number, r: number, end: THREE.Material) => {
+  const ring = M("hbLogRing", "#8a6844"), bark = M("hbLogBark", "#4a3424");
+  const put = (g: THREE.BufferGeometry, dx: number) => { g.rotateY(sx * Math.PI / 2); g.translate(x + sx * dx, y, z); rb.add(g, g.userData.m); };
+  const e = new THREE.CircleGeometry(r * 0.96, 16); e.userData.m = end; put(e, 0);
+  const b = new THREE.RingGeometry(r * 0.84, r * 1.0, 16); b.userData.m = bark; put(b, 0.004);
+  for (const k of [0.52, 0.22]) { const g = new THREE.RingGeometry(r * k, r * (k + 0.07), 16); g.userData.m = ring; put(g, 0.004); } };
+export const cribbing = (W: number, L: number, nLogs = 6) => { const g = new THREE.Group(), rb = new Batch(), wood = lam("hbBeam", () => ({ color: "#7a5a3a" })), log = lam("hbLogBk", () => ({ map: barkTex(), color: "#ffffff" })), end = M("hbLogEnd", "#c8a878");
   const r = 0.2;
   // the rollers reach just past the house's walls (W * 0.86 long), their pale sawn ends showing
   const LL = W * 0.86;
   for (let k = 0; k < nLogs; k++) { const z = -L / 2 + 0.6 + (k * (L - 1.2)) / Math.max(1, nLogs - 1), c = new THREE.CylinderGeometry(r, r, LL, 14); c.rotateZ(Math.PI / 2); c.translate(0, r, z); rb.add(c, log);
-    for (const sx of [-1, 1]) { const e = new THREE.CircleGeometry(r * 0.96, 14); e.rotateY(sx * Math.PI / 2); e.translate(sx * (LL / 2 + 0.01), r, z); rb.add(e, end); } }
+    for (const sx of [-1, 1]) logEnd(rb, sx, sx * (LL / 2 + 0.01), r, z, r, end); }
   // the next roller already laid on the road in front, ready for the house to roll onto (the crews carried each roller
   // from the back round to the front)
   { const z = -L / 2 - 0.62, c = new THREE.CylinderGeometry(r, r, LL, 14); c.rotateZ(Math.PI / 2); c.translate(0, r, z); rb.add(c, log);
-    for (const sx of [-1, 1]) { const e = new THREE.CircleGeometry(r * 0.96, 14); e.rotateY(sx * Math.PI / 2); e.translate(sx * (LL / 2 + 0.01), r, z); rb.add(e, end); } }
+    for (const sx of [-1, 1]) logEnd(rb, sx, sx * (LL / 2 + 0.01), r, z, r, end); }
   for (const sx of [-1, 1]) rb.add(B(sx * W * 0.36 - 0.18, 2 * r, -L / 2, sx * W * 0.36 + 0.18, 2 * r + 0.36, L / 2), wood);
   for (let k = 0; k < 5; k++) { const z = -L / 2 + 0.3 + (k * (L - 0.6)) / 4; rb.add(B(-W * 0.42, 2 * r + 0.36, z - 0.15, W * 0.42, 2 * r + 0.6, z + 0.15), wood); }
   // the tow beam across the front with an iron ring in its middle (where the chain is tied)
@@ -254,7 +289,15 @@ export const crawler = () => { const g = new THREE.Group(), rb = new Batch(), bl
   rb.add(new THREE.TorusGeometry(0.28, 0.035, 6, 20).rotateX(-1.1).translate(0.7, 2.55, 1.85), iron); rb.add(B(0.68, 1.35, 1.95, 0.72, 2.5, 1.99), iron);
   // the drawbar and its ring at the back
   rb.add(B(-0.12, 0.75, 2.6, 0.12, 0.9, 3.2), iron); rb.add(new THREE.TorusGeometry(0.12, 0.03, 6, 14).rotateX(Math.PI / 2).translate(0, 0.82, 3.3), iron);
-  rb.build(g, true); g.userData.ring = V(0, 0.82, 3.35); g.userData.driver = V(-0.2, 1.35, 2.1); return noInk(g); };
+  rb.build(g, true); g.userData.ring = V(0, 0.82, 3.35); g.userData.driver = V(-0.2, 1.35, 2.1);
+  // the cab's back wall (switched on per shot, St3.cab): a red boarded panel between the rear posts under the canopy, with a
+  // brass rail along its top, so a driver seen from the front stands against his own machine and not the house behind it
+  { const cb = new THREE.Group(); cb.name = "cabBack"; const cr = new Batch();
+    cr.add(B(-1.38, 1.35, 2.47, 1.38, 3.7, 2.55), red);
+    for (const y of [1.95, 2.55, 3.15]) cr.add(B(-1.38, y - 0.02, 2.44, 1.38, y + 0.02, 2.47), M("hbRedC2", "#6e1e18"));
+    cr.add(B(-1.38, 3.55, 2.42, 1.38, 3.62, 2.47), M("hbBrass", "#c8a040"));
+    cr.build(cb, true); cb.visible = false; g.add(cb); }
+  return noInk(g); };
 
 /** a wheel with all its spokes, its axis along x, at (x, r, z) */
 const ironWheel = (rb: Batch, x: number, z: number, r: number, w: number, iron: THREE.Material, n = 12) => {
@@ -317,8 +360,8 @@ export type TownSet = { group: THREE.Group; north: THREE.Group; south: THREE.Gro
 export function buildTown(): TownSet {
   const G = new THREE.Group(), ox = SET.town[0], north = new THREE.Group(), south = new THREE.Group(), pitStuff = new THREE.Group(); G.add(north, south, pitStuff);
   skyCyl(G, "old", "#6a8eb8", ox, 0, 1400, 700, -200);
-  G.add(sheet(ox, -560, 560, -520, 520, 1.25, (x, z) => pitY(TOWN_P, x, z), groundMat("hbTownG", { grass: "#7e8a50", dirt: "#9a7e5c", roads: townRoads, pit: true })));
-  talus(G, TOWN_P, ox, 3500, -330, 330, -120, 330);
+  G.add(sheet(ox, -560, 560, -520, 520, 1.25, (x, z) => pitY(TOWN_P, x, z), groundMat("hbTownG", { grass: "#7e8a50", dirt: "#9a7e5c", roads: townRoads, pit: true, bosses: true })));
+  talus(G, TOWN_P, ox, 3500, -330, 330, -120, 330, (x, z) => !(x > -34 && x < 26 && z > 72 && z < 104)); // (none at the foot of the wall the save shot looks at: a boulder there was cut by the bottom edge)
   // houses: rows along the main street both sides, and along the cross streets; north of z 10 is the "north end"
   const rb = new Batch(), rs = new Batch();
   let k = 0;
@@ -379,9 +422,16 @@ export function buildSouth(): SouthSet {
   rb.add(B(ox - hw / 2, 0, z, ox + hw / 2, hh, z + DT.hotelD), M("hbHotelB", "#8e4430"));
   { const f = new THREE.Mesh(new THREE.PlaneGeometry(hw, hh), lam("hbHotelF", () => ({ map: hotelTex(hw, hh) }))); f.rotation.y = Math.PI; f.position.set(ox, hh / 2, z - 0.02); G.add(f); }
   rb.add(B(ox - hw / 2 - 0.4, hh, z - 0.6, ox + hw / 2 + 0.4, hh + 0.9, z + DT.hotelD), M("hbCornH", "#dccfb4"));
-  // the entrance canopy on two posts
-  rb.add(B(ox - 3, 3.9, z - 2.6, ox + 3, 4.15, z), M("hbCanopyH", "#3a2a22"));
-  for (const sx of [-1, 1]) rb.add(B(ox + sx * 2.8 - 0.07, 0.15, z - 2.5, ox + sx * 2.8 + 0.07, 3.9, z - 2.36), M("hbCanPost", "#2a2a2e"));
+  // the entrance canopy (round 5): a marquee hung off the wall with NO posts (seen end-on down the street a lone post read as a
+  // gallows, and from the front a post stood on a man's head): a dark roof, a deep cream fascia with a gold trim line on its
+  // front and both ends; its back edge sits on the wall (round 6: the iron knee-brackets under its ends were dropped: square-on
+  // they read as thin rods dangling over the windows, end-on as two black wires under the box)
+  rb.add(B(ox - 3.2, 4.0, z - 2.7, ox + 3.2, 4.2, z), M("hbCanopyH", "#3a2a22"));
+  { const fas = M("hbCanFas", "#e8dcbc"), gold = M("hbCanGold", "#b08a3a");
+    rb.add(B(ox - 3.2, 3.5, z - 2.72, ox + 3.2, 4.0, z - 2.6), fas); rb.add(B(ox - 3.22, 3.56, z - 2.75, ox + 3.22, 3.64, z - 2.7), gold);
+    for (const sx of [-1, 1]) { rb.add(B(ox + sx * 3.2 - 0.06, 3.5, z - 2.72, ox + sx * 3.2 + 0.06, 4.0, z - 0.02), fas);
+      rb.add(B(ox + sx * 3.2 - 0.07, 3.56, z - 2.72, ox + sx * 3.2 + 0.07, 3.64, z - 0.02), gold); }
+  }
   // HOTEL on a board over the canopy
   const sign = new THREE.Mesh(new THREE.PlaneGeometry(9, 9 * 320 / 1536), lam("hbHotelSign", () => ({ map: boardTex("HOTEL", "#f2e6c4", "#5a1e18"), emissive: new THREE.Color("#3a3020") })));
   sign.rotation.y = Math.PI; sign.position.set(ox, 5.6, z - 0.06); G.add(sign);
@@ -427,66 +477,163 @@ export const haulTruck = () => { const g = new THREE.Group(), rb = new Batch(), 
   // a ladder up to the cab
   for (const y of [0.6, 1.1, 1.6, 2.1]) rb.add(B(1.4, y, -4.7, 2.2, y + 0.06, -4.6), dark);
   rb.build(g, true); return noInk(g); };
-/** an old foundation on a cleared lot, grown over: a low stone wall round a grassy cellar hollow, a front step, a broken
- *  corner (local front toward -z) */
-const oldFoundation = (i: number) => { const g = new THREE.Group(), rb = new Batch(), stone = lam("hbOldStone", () => ({ color: "#a8a196" })), stone2 = lam("hbOldStone2", () => ({ color: "#8e877c" })), grass = M("hbOldGrass", "#6e7a46");
-  const w = 7.0 + (i % 3) * 0.6, d = 7.6, t = 0.4, h = 0.55 + (i % 2) * 0.2;
-  rb.add(B(-w / 2, 0, -d / 2, w / 2 - 1.6, h, -d / 2 + t), stone); rb.add(B(w / 2 - 0.8, 0, -d / 2, w / 2, h * 0.6, -d / 2 + t), stone2);
-  rb.add(B(-w / 2, 0, d / 2 - t, w / 2, h * 0.8, d / 2), stone2);
-  rb.add(B(-w / 2, 0, -d / 2, -w / 2 + t, h, d / 2), stone); rb.add(B(w / 2 - t, 0, -d / 2 + 2.2, w / 2, h * 0.9, d / 2), stone);
-  rb.add(B(-w / 2 + t, 0, -d / 2 + t, w / 2 - t, 0.12, d / 2 - t), grass);
-  rb.add(B(-1.0, 0, -d / 2 - 1.0, 0.4, 0.22, -d / 2), stone2);
-  rb.build(g, true); return noInk(g); };
-export type TodaySet = { group: THREE.Group };
+/** old North Hibbing's lots today: the stone foundation of a house (walls of rough stone blocks in courses, broken to
+ *  different heights, a cellar of dirt, rubble and weeds inside, stone steps up from the walk, a lilac bush), built in world
+ *  space and cut off where the pit has taken the ground (`solid` says where the ground is still the old level) */
+const oldLot = (rb: Batch, i: number, cx: number, cz: number, face: 1 | -1, solid: (x: number, z: number) => boolean, ox: number) => {
+  const stones = ["#80766a", "#6e665c", "#8c8070", "#766a5c"].map((c, k) => lam("hbOldSt" + k, () => ({ color: c })));
+  const dirt = M("hbCellar", "#6a5644"), weed = lam("hbWeed", () => ({ color: "#4e6a32" })), lilac = lam("hbLilac", () => ({ color: "#3e5e2e" })), bloom = M("hbBloom", "#9a7ab8");
+  const w = 7.2 + (i % 3) * 0.6, d = 8.0, t = 0.5, bl = 0.7;
+  // the walls run round the rectangle; each is laid block by block (one course high, each block its own height: broken tops)
+  const wall = (x0: number, z0: number, x1: number, z1: number, k0: number) => { const L = Math.hypot(x1 - x0, z1 - z0), n = Math.max(1, Math.round(L / bl));
+    for (let k = 0; k < n; k++) { const u0 = k / n, u1 = (k + 1) / n, xa = x0 + (x1 - x0) * u0, za = z0 + (z1 - z0) * u0, xb = x0 + (x1 - x0) * u1, zb = z0 + (z1 - z0) * u1;
+      if (!solid((xa + xb) / 2, (za + zb) / 2) || !solid(xa, za) || !solid(xb, zb)) continue;
+      // the top wanders (a slow rise and fall, a little jitter), slumped low in a few places where stones have fallen out
+      const r = rr(i * 97 + k0 * 13 + k), hgt = (r < 0.1 ? 0.45 : 0.8 + 0.28 * Math.sin(k * 0.55 + i * 1.7 + k0 * 2.3)) + rr(i * 31 + k0 * 7 + k * 3) * 0.12;
+      const along = Math.abs(x1 - x0) > Math.abs(z1 - z0);
+      rb.add(along ? B(ox + xa, 0, za - t / 2, ox + xb - 0.04, hgt, za + t / 2) : B(ox + xa - t / 2, 0, za, ox + xa + t / 2, hgt, zb - 0.04), stones[Math.floor(rr(i * 5 + k0 * 3 + k * 11) * 4)]);
+      // a second, offset course on the taller blocks (the joints between courses show)
+      if (hgt > 0.98) rb.add(along ? B(ox + xa + 0.2, hgt, za - t / 2 + 0.04, ox + xb - 0.25, hgt + 0.22, za + t / 2 - 0.04) : B(ox + xa - t / 2 + 0.04, hgt, za + 0.2, ox + xa + t / 2 - 0.04, hgt + 0.22, zb - 0.25), stones[Math.floor(rr(i * 9 + k0 * 5 + k * 7) * 4)]); } };
+  const x0 = cx - w / 2, x1 = cx + w / 2, z0 = cz - d / 2, z1 = cz + d / 2;
+  wall(x0, z0, x1, z0, 1); wall(x0, z1, x1, z1, 2); wall(x0, z0 + t / 2, x0, z1 - t / 2, 3); wall(x1, z0 + t / 2, x1, z1 - t / 2, 4);
+  // the cellar: dirt, a few fallen stones and weeds (never a flat lawn)
+  for (let gx = x0 + t; gx < x1 - t - 0.01; gx += 1) for (let gz = z0 + t; gz < z1 - t - 0.01; gz += 1) { const ex = Math.min(gx + 1, x1 - t), ez = Math.min(gz + 1, z1 - t);
+    if (solid(gx, gz) && solid(ex, ez) && solid(gx, ez) && solid(ex, gz)) rb.add(B(ox + gx, 0, gz, ox + ex, 0.1, ez), dirt); }
+  for (let k = 0; k < 7; k++) { const x = x0 + 1 + rr(i * 3 + k) * (w - 2), z = z0 + 1 + rr(i * 7 + k * 2) * (d - 2); if (!solid(x, z)) continue;
+    const r = 0.25 + rr(i + k * 5) * 0.35; rb.add(new THREE.SphereGeometry(1, 7, 5).scale(r * 1.3, r * 0.7, r).translate(ox + x, 0.1 + r * 0.3, z), k % 3 ? stones[k % 4] : weed); }
+  // stone steps up from the walk to where the front door stood (the street side: -x for face 1, +x for face -1)
+  const fx = face > 0 ? x0 : x1;
+  if (solid(fx, cz)) for (let k = 0; k < 3; k++) { const o = (3 - k) * 0.4; rb.add(B(ox + fx - face * o, 0, cz - 0.8, ox + fx - face * (o - 0.42), 0.22 + k * 0.22, cz + 0.8), stones[(k + i) % 4]); }
+  // a lilac grown up at the back corner of the lot
+  const lx = face > 0 ? x1 + 1.2 : x0 - 1.2, lz = z0 + (i % 2 ? 1.5 : d - 1.5);
+  if (solid(lx, lz)) for (let k = 0; k < 4; k++) { const r = 0.9 + rr(i * 11 + k) * 0.5, a = k * 1.6 + i;
+    rb.add(new THREE.SphereGeometry(r, 10, 8).translate(ox + lx + Math.cos(a) * 0.7, r * 0.85, lz + Math.sin(a) * 0.7), lilac);
+    if (k % 2 === 0) rb.add(new THREE.SphereGeometry(0.3, 8, 6).translate(ox + lx + Math.cos(a) * 0.9, r * 1.5, lz + Math.sin(a) * 0.9), bloom); } };
+/** mineView: the pad, its railing and the rubble along the lip below it; talus: the loose boulders on the benches */
+export type TodaySet = { group: THREE.Group; mineView: THREE.Group; talus: THREE.Group[] };
 /** today: the Hull-Rust pit where north Hibbing stood (the plateau shrunk to a tongue), the Mine View's railing at its tip */
 export function buildToday(): TodaySet {
   const G = new THREE.Group(), ox = SET.today[0], rb = new Batch();
   skyCyl(G, "today", "#4a86c8", ox, 0, 1400, 700, -200);
   const P: Plateau = TODAY_P;
-  G.add(sheet(ox, -600, 600, -560, 560, 2, (x, z) => pitY(P, x, z), groundMat("hbTodayG", { grass: "#7a8a4e", dirt: "#a08870", roads: `{ road = (1.0 - smoothstep(3.0, 4.5, abs(p.x - ${ox.toFixed(1)}))) * step(p.y, ${(VIEW.z - 6).toFixed(1)}); }`, pit: true })));
-  talus(G, P, ox, 4000, -330, 330, -230, 330);
+  const todayG = groundMat("hbTodayG", { grass: "#7a8a4e", dirt: "#a08870", roads: `{ road = (1.0 - smoothstep(3.0, 4.5, abs(p.x - ${ox.toFixed(1)}))) * step(p.y, ${(VIEW.z - 6).toFixed(1)}); }`, pit: true, bosses: true, bossFar: 50 }); // (round 5 g04: rounded rock bosses near by, plain streaky rock further off, never block courses: those read as brickwork or a mesh in hullrust and end)
+  // under the Mine View the rim and the benches it looks down on are drawn from a fine patch (0.5 m cells): the big sheet's 2 m
+  // cells made the bench edges seen just past the railing rows of flat triangular facets. The big sheet sinks 3 m inside the patch (from 2 m in) so
+  // only the patch shows there; at the patch's edges the two meet at the same height
+  const NP = { x0: -40, x1: 70, z0: -152, z1: -50 }, sink = (x: number, z: number) => 3 * Math.max(0, Math.min(1, Math.min(x - NP.x0, NP.x1 - x, z - NP.z0, NP.z1 - z) / 2));
+  G.add(sheet(ox, -600, 600, -560, 560, 2, (x, z) => pitY(P, x, z) - sink(x, z), todayG));
+  G.add(sheet(ox, NP.x0, NP.x1, NP.z0, NP.z1, 0.5, (x, z) => pitY(P, x, z), todayG));
+  const tal = talus(G, P, ox, 4000, -330, 330, -230, 330);
+  // the Mine View: a paved pad (its own group: hullrust hides it, a pad cut by the frame edge read as a floor tile patch)
+  const mv = new Batch(), mineView = new THREE.Group(); G.add(mineView);
   // the Mine View: a paved pad, a steel railing along the rim (posts, two rails), a bench
-  rb.add(B(ox - 14, 0, VIEW.z - 8, ox + 14, 0.08, VIEW.z + 1.6), M("hbPad", "#8a857c"));
+  mv.add(B(ox - 14, 0, VIEW.z - 8, ox + 14, 0.08, VIEW.z + 1.6), M("hbPad", "#8a857c"));
   // the pad's paving joints, every 1.6 m both ways
-  for (let x = -12.8; x < 14; x += 1.6) rb.add(B(ox + x - 0.02, 0.08, VIEW.z - 8, ox + x + 0.02, 0.085, VIEW.z + 1.6), M("hbPadJ", "#6e6a62"));
-  for (let z = VIEW.z - 6.4; z < VIEW.z + 1.6; z += 1.6) rb.add(B(ox - 14, 0.08, z - 0.02, ox + 14, 0.085, z + 0.02), M("hbPadJ", "#6e6a62"));
+  for (let x = -12.8; x < 14; x += 1.6) mv.add(B(ox + x - 0.02, 0.08, VIEW.z - 8, ox + x + 0.02, 0.085, VIEW.z + 1.6), M("hbPadJ", "#6e6a62"));
+  for (let z = VIEW.z - 6.4; z < VIEW.z + 1.6; z += 1.6) mv.add(B(ox - 14, 0.08, z - 0.02, ox + 14, 0.085, z + 0.02), M("hbPadJ", "#6e6a62"));
   const rail = M("hbRailG", "#2e4a3a");
-  for (let x = -13.5; x <= 13.6; x += 1.5) rb.add(B(ox + x - 0.04, 0, VIEW.z + 1.3, ox + x + 0.04, VIEW.railY, VIEW.z + 1.38), rail);
-  for (const y of [VIEW.railY - 0.04, 0.55]) rb.add(B(ox - 13.6, y, VIEW.z + 1.28, ox + 13.6, y + 0.06, VIEW.z + 1.4), rail);
+  for (let x = -13.5; x <= 13.6; x += 1.5) mv.add(B(ox + x - 0.04, 0, VIEW.z + 1.3, ox + x + 0.04, VIEW.railY, VIEW.z + 1.38), rail);
+  for (const y of [VIEW.railY - 0.04, 0.55]) mv.add(B(ox - 13.6, y, VIEW.z + 1.28, ox + 13.6, y + 0.06, VIEW.z + 1.4), rail);
+  mv.build(mineView, true);
   // haul trucks on the benches and the floor (a dump body with its canopy over the cab, the cab on the deck, a dark grille,
   // huge tyres with grey hubs): the size cue
-  for (const [x, z, yaw, sc] of [[-60, 40, 0.4, 1], [70, 90, -1.0, 1], [205, -80, 0.3, 1], [150, -95, 2.2, 1], [40, -70, -0.6, 1.1]] as [number, number, number, number][]) {
+  // (round 7 g03: the one hullrust sees was on a wall face at (-56, -130) and read as stuck to the slope; now it stands lengthwise
+  // in the middle of the first bench's 15 m wide floor west of the street ends, like on a haul road, its footprint near level)
+  for (const [x, z, yaw, sc] of [[-60, 40, 0.4, 1], [70, 90, -1.0, 1], [205, -80, 0.3, 1], [200, -30, 2.2, 1], [62, -86, -0.6, 1.1], [-56, -146.5, 0.1, 1]] as [number, number, number, number][]) {
     const g = haulTruck(); g.scale.setScalar(sc); g.position.set(ox + x, pitY(P, x, z) - 0.2, z); g.rotation.y = yaw; G.add(g); }
-  // old North Hibbing's streets where they run into the pit: two avenues and a cross street of broken old paving with kerbs,
-  // the stone foundations of the houses on their lots, steps up from the walk, grass over everything; the streets end at the rim
-  { const st = new Batch(), pave = lam("hbOldPave", () => ({ color: "#6e6a64" })), walk = M("hbOldWalk", "#9a948a"), kerb = M("hbOldKerb", "#b4aea2");
-    const rimZ = (xa: number, xb: number) => { let z = -200; while (z < -100) { let ok = true; for (let x = xa; x <= xb; x += 0.5) if (pitY(P, x, z + 0.5) < -0.03) ok = false; if (!ok) break; z += 0.5; } return z - 0.6; };
-    for (const sx of [-24, 24]) { const z0 = -262, z1 = rimZ(sx - 7, sx + 7);
-      st.add(B(ox + sx - 4, 0, z0, ox + sx + 4, 0.06, z1), pave);
-      for (const e of [-1, 1]) { st.add(B(ox + sx + e * 4 - 0.15, 0, z0, ox + sx + e * 4 + 0.15, 0.2, z1), kerb); st.add(B(ox + sx + e * 5.6 - 1.4, 0, z0, ox + sx + e * 5.6 + 1.4, 0.1, z1), walk); } }
+  // old North Hibbing's streets where they run into the pit: two avenues and a cross street of old paving between kerbs, the
+  // walks beside them, the stone foundations of the houses on their lots; the paving, the walks and the foundations run on
+  // to the rim and stop, broken off, where the pit has eaten the ground (the rest of the town was there, now the benches)
+  { const st = new Batch(), pave = lam("hbOldPave", () => ({ color: "#78746c" })), walk = M("hbOldWalk", "#a29c90"), kerb = M("hbOldKerb", "#bab4a8");
+    // the ground sheet is 2 m cells: a piece stands only where its whole cell is still at the old level (nothing hangs in air)
+    const c2 = (v: number) => { const a = Math.floor(v / 2) * 2; return [a, a + 2]; };
+    const solid = (x: number, z: number) => { for (const a of c2(x)) for (const b of c2(z)) if (pitY(P, a, b) < -0.04) return false; return true; };
+    // strips 0.5 m wide along z, each running north until its own ground gives out (a ragged broken end)
+    const strip = (xa: number, xb: number, z0: number, y1: number, m: THREE.Material, seed: number) => { for (let x = xa; x < xb - 0.01; x += 0.5) { const xe = Math.min(x + 0.5, xb);
+      let z = z0; while (z < -100 && solid(x, z + 0.5) && solid(xe, z + 0.5)) z += 0.5; z -= 0.3 + rr(seed + x * 3.1) * 1.6; if (z > z0) st.add(B(ox + x, 0, z0, ox + xe, y1, z), m); } };
+    for (const sx of [-24, 24]) { const z0 = -262;
+      strip(sx - 4, sx + 4, z0, 0.06, pave, 11);
+      for (const e of [-1, 1]) { strip(sx + e * 4 - 0.15, sx + e * 4 + 0.15, z0, 0.2, kerb, 21 + e); strip(sx + e * 5.6 - 1.4, sx + e * 5.6 + 1.4, z0, 0.1, walk, 31 + e); } }
     st.add(B(ox - 42, 0, -214, ox + 42, 0.06, -206), pave);
     for (const e of [-1, 1]) st.add(B(ox - 42, 0, -210 + e * 4 - 0.15, ox + 42, 0.2, -210 + e * 4 + 0.15), kerb);
-    // broken patches in the paving: darker cracked squares
-    for (let i = 0; i < 40; i++) { const sx = i % 2 ? -24 : 24, z = -258 + rr(i + 70) * 100; if (z > rimZ(sx - 4, sx + 4) - 4) continue; const w = 1 + rr(i + 71) * 2.5, d = 1 + rr(i + 72) * 3; st.add(B(ox + sx - 3 + rr(i + 73) * 4, 0.06, z, ox + sx - 3 + rr(i + 73) * 4 + w, 0.075, z + d), M("hbOldCrack", "#56524e")); }
-    st.build(G, true);
-    const lots: [number, number, number][] = [];
-    for (const sx of [-24, 24]) for (const e of [-1, 1]) for (let z = -252; z < -150; z += 13) { if (Math.abs(z + 210) < 9) continue; const x = sx + e * 13; if (Math.abs(x) > 40 || z + 5 > rimZ(x - 5, x + 5) || (Math.abs(x) < 17 && z > -172)) continue; lots.push([x, z, e]); }
-    lots.forEach(([x, z, e], i) => { const g = oldFoundation(i); g.position.set(ox + x, pitY(P, x, z), z); g.rotation.y = e > 0 ? -Math.PI / 2 : Math.PI / 2; G.add(g); }); }
+    // the lots: on both sides of both avenues, right up to the rim (the last ones cut off by it)
+    let i = 0;
+    for (const sx of [-24, 24]) for (const e of [-1, 1]) for (let z = -151.5; z > -260; z -= 13) { if (Math.abs(z + 210) < 9) continue; const x = sx + e * 13;
+      // (the Mine View's pad is on the lots by the tip; the hullrust shot looks along the east side from over the pit, so the
+      // lots it would cut at its left and right edges are left open: grass)
+      if (Math.abs(x) > 40 || (Math.abs(x) < 17 && z > -176) || (x === -37 && z < -205) || (x === 37 && z > -200)) continue; if (!solid(x, z - 3.5)) continue;
+      oldLot(st, i++, x, z, e > 0 ? 1 : -1, solid, ox); }
+    // what went over the edge: below each avenue's broken end, a heap of its paving slabs and foundation stones on the first
+    // bench's floor (round 7 g03: the slabs were strewn over 22 m of bench and wall and read as pale chips falling down the
+    // face): a low mound of broken rock with the pieces lying on its surface, each tipped to the mound's slope, none in air
+    { const stoneM = lam("hbOldSt0", () => ({ color: "#80766a" })), moundM = lam("hbHeapM", () => ({ color: "#5e5048" })), darkSt = lam("hbOldSt1", () => ({ color: "#5a544e" })), mg = boulderGeo(4.1);
+      for (const [hx, hz, R, H, n0] of [[-24, -138.5, 4.6, 1.6, 7], [23, -140, 3.6, 1.2, 41]] as [number, number, number, number, number][]) { const gy = pitY(P, hx, hz);
+        st.add(mg, moundM, new THREE.Matrix4().compose(new THREE.Vector3(ox + hx, gy - 0.1, hz), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, n0, 0)), new THREE.Vector3(R, H, R * 0.85)));
+        for (let k = 0; k < 26; k++) { const n = n0 * 13 + k, a = rr(n) * 6.283, rho = Math.sqrt(rr(n + 1)) * R * 0.78, x = hx + Math.cos(a) * rho, z = hz + Math.sin(a) * rho * 0.85;
+          const top = H * Math.sqrt(Math.max(0, 1 - (rho / R) ** 2)), slope = Math.atan2(H * (rho / R), R * Math.max(0.2, Math.sqrt(Math.max(0.04, 1 - (rho / R) ** 2))));
+          const slab = k % 3 !== 2, w2 = slab ? 1.6 + rr(n + 2) * 1.2 : 0.9 + rr(n + 2) * 0.5, d2 = slab ? 1.1 + rr(n + 3) * 0.9 : 0.7, h2 = slab ? 0.25 : 0.6;
+          const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(-Math.sin(a), 0, Math.cos(a)), -slope * 0.8 + (rr(n + 5) - 0.5) * 0.5).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, rr(n + 4) * 6.28, 0)));
+          st.add(new THREE.BoxGeometry(1, 1, 1), slab ? (k % 4 === 1 ? darkSt : pave) : stoneM, new THREE.Matrix4().compose(new THREE.Vector3(ox + x, gy - 0.1 + top * 0.92 + h2 * 0.2, z), q, new THREE.Vector3(w2, h2, d2))); } } }
+    st.build(G, true); }
+  // the lip just past the railing: a row of rounded, half-buried boulders along the broken edge (the ground sheet's 2 m
+  // cells there read as flat triangular facets), a few smaller ones tumbled a step further out
+  { const lb = new Batch(), geos = [0, 1, 2, 3].map((k) => boulderGeo(k * 2.3 + 0.9)), mats = ["#6e5a4e", "#625a56", "#76604e", "#585048"].map((c, i) => lam("hbLip" + i, () => ({ color: c })));
+    for (let i = 0, x = -17; x < 17; i++) { const r = 0.22 + rr(i * 5 + 601) * 0.3; x += r * 1.7;
+      let z = VIEW.z + 1.5; while (z < VIEW.z + 6 && pitY(P, x, z) > -0.25) z += 0.1;
+      for (const [dz, k] of [[-0.15, 1], [0.7, 0.6]] as [number, number][]) { if (k < 1 && rr(i * 3 + 603) > 0.5) continue; const rk = r * k, y = Math.min(0, pitY(P, x, z + dz));
+        const m = new THREE.Matrix4().compose(new THREE.Vector3(ox + x, y + rk * 0.2, z + dz), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, rr(i + 607) * 6.28, 0)), new THREE.Vector3(rk * 1.2, rk * 0.75, rk));
+        lb.add(geos[i % 4], mats[Math.floor(rr(i * 7 + 605) * 4)], m); } }
+    // and rubble down the top of the cut face below the lip (bedded into the face, so none hangs in air)
+    for (let i = 0; i < 900; i++) { const x = -22 + rr(i * 3 + 701) * 44, z = VIEW.z + 0.5 + rr(i * 3 + 702) * 7, y = pitY(P, x, z); if (y > -0.4 || y < -6) continue;
+      const r = 0.4 + rr(i * 5 + 703) * 0.6, m = new THREE.Matrix4().compose(new THREE.Vector3(ox + x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rr(i + 704) * 0.6, rr(i + 705) * 6.28, 0)), new THREE.Vector3(r * 1.3, r, r * 1.1));
+      lb.add(geos[i % 4], mats[Math.floor(rr(i * 7 + 706) * 4)], m); }
+    lb.build(mineView, true); } // (round 7 g03: part of the Mine View's group, so hullrust, which hides the pad, hides this rubble on the face too)
+  // the pit's far (north) wall, the one the Mine View looks across at: haul ramps cut down across the benches in a zigzag (a
+  // dusty road on top, a rock face in front, each ramp dropping one bench), and stands of pines grown up on the old bench
+  // tops, so the wall reads as a worked, overgrown pit and never as ruled stripes running edge to edge
+  const onRamp: [number, number, number, number][] = [];
+  { const rp = new Batch(), road = lam("hbRampRd", () => ({ color: "#b89a78" })), face = lam("hbRampF", () => ({ color: "#8e5e44" }));
+    // (round 5 g04: each ramp is one smooth sloped road, built as segments whose ends meet: the old flat 2 m steps showed
+    // pale risers and read as a staircase or a ladder laid on the slope. The foot line it follows is smoothed too, so its
+    // edge runs straight and even, never a sawtooth)
+    const hexa = (c: (ix: number, iy: number, iz: number) => THREE.Vector3) => mergeGeometries([
+      quad(c(0, 0, 1), c(1, 0, 1), c(1, 1, 1), c(0, 1, 1)), quad(c(1, 0, 0), c(0, 0, 0), c(0, 1, 0), c(1, 1, 0)),
+      quad(c(0, 0, 0), c(0, 0, 1), c(0, 1, 1), c(0, 1, 0)), quad(c(1, 0, 1), c(1, 0, 0), c(1, 1, 0), c(1, 1, 1)),
+      quad(c(0, 1, 1), c(1, 1, 1), c(1, 1, 0), c(0, 1, 0))], false);
+    for (const [k, xa, xb] of [[1, 75, -15], [2, -15, 70], [3, 70, -10]] as [number, number, number][]) { const yTop = -(k - 1) * BENCH.h, yBot = -k * BENCH.h, dir = Math.sign(xb - xa), n = Math.round(Math.abs(xb - xa) / 2);
+      // the foot of this bench's wall at each sample x (where the ground starts to climb from bench k's top), then smoothed
+      const raw: number[] = []; for (let i = 0; i <= n; i++) { const x = xa + dir * i * 2; let zf = 30; while (zf < 135 && pitY(P, x, zf) < yBot + 1.5) zf += 0.5; raw.push(zf >= 135 ? NaN : zf); }
+      const zs = raw.map((z, i) => { if (isNaN(z)) return NaN; let a = 0, w = 0; for (let j = Math.max(0, i - 4); j <= Math.min(n, i + 4); j++) if (!isNaN(raw[j])) { a += raw[j]; w++; } return a / w; });
+      for (let i = 0; i < n; i++) { if (isNaN(zs[i]) || isNaN(zs[i + 1])) continue;
+        const xs = [xa + dir * i * 2, xa + dir * (i + 1) * 2], ys = [i / n, (i + 1) / n].map((u) => yTop + (yBot - yTop) * u + 0.4), zz = [zs[i], zs[i + 1]];
+        // corners: ix picks the end, iy bottom/top, iz the near (-7) / far (+9) side of the foot line
+        const at = (lo: (e: number) => number, hi: (e: number) => number) => (ix: number, iy: number, iz: number) => { const e = dir > 0 ? ix : 1 - ix; return new THREE.Vector3(ox + xs[e] + (ix ? 0.05 : 0), iy ? hi(e) : lo(e), zz[e] + (iz ? 9 : -7)); };
+        rp.add(hexa(at(() => yBot - 1.5, (e) => ys[e] - 0.3)), face); rp.add(hexa(at((e) => ys[e] - 0.3, (e) => ys[e])), road);
+        onRamp.push([Math.min(...xs) - 2, Math.max(...xs) + 2, Math.min(...zz) - 9, Math.max(...zz) + 9]); } }
+    rp.build(G, true); }
+  { const spots: [number, number, number, number][] = [];
+    for (let c = 0; c < 120; c++) { const up = c >= 80, cx = up ? -5 + rr(c * 7 + 401) * 80 : -85 + rr(c * 7 + 401) * 170, cz = up ? 85 + rr(c * 7 + 403) * 40 : 40 + rr(c * 7 + 403) * 85;
+      for (let t = 0; t < 3 + Math.floor(rr(c + 405) * 6); t++) { const x = cx + (rr(c * 13 + t * 3 + 407) - 0.5) * 16, z = cz + (rr(c * 13 + t * 5 + 409) - 0.5) * 10, y = pitY(P, x, z);
+        if (y > -6 || y < -62) continue; if (y > -30 && x > -75 && x < 8) continue;
+        const sl = Math.max(Math.abs(pitY(P, x + 1.5, z) - pitY(P, x - 1.5, z)), Math.abs(pitY(P, x, z + 1.5) - pitY(P, x, z - 1.5))); if (sl > 0.6) continue;
+        if (onRamp.some(([a, b, c0, c1]) => x > a && x < b && z > c0 && z < c1)) continue;
+        spots.push([ox + x, y, z, 0.7 + rr(c * 3 + t + 411) * 0.5]); } }
+    pines(G, spots, "V"); }
   rb.build(G, true);
   { const spots: [number, number, number, number][] = [];
     for (let i = 0; i < 260; i++) { const a = rr(i + 13) * Math.PI * 2, d = 420 + rr(i + 17) * 160, x = Math.cos(a) * d, z = Math.sin(a) * d; if (z < -150) continue; spots.push([ox + x, pitY(P, x, z), z, 0.9 + rr(i) * 0.6]); }
     pines(G, spots, "D"); }
-  noInk(G); return { group: G };
+  noInk(G); return { group: G, mineView, talus: [tal.toe, tal.loose] };
 }
 
 export type RoomKind = "office" | "hall" | "archive";
-export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; map: THREE.Mesh; mapMarked: THREE.Mesh; lamp: THREE.PointLight; win: THREE.PointLight };
+export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; map: THREE.Mesh; mapMarked: THREE.Mesh; board: THREE.Group; lamp: THREE.PointLight; win: THREE.PointLight; officeDesk: THREE.Group };
 /** one room: plaster walls over a wood wainscot, a plank floor, a ceiling, tall windows on the left wall (glass), a panelled door
  *  in a frame with a knob on the right wall; three dressings */
 export function buildRoom(): RoomSet {
   const G = new THREE.Group(), ox = SET.room[0], rb = new Batch(), W = ROOM.w, z0 = ROOM.z0, z1 = ROOM.z1, h = ROOM.h;
   const plaster = M("hbPlaster", "#d8ccb0"), wain = lam("hbWain", () => ({ map: rep(planksHD(), 1, 0.4), color: "#7a5434" })), floorM = lam("hbFloor", () => ({ map: rep(planksHD(), 3, 3), color: "#9a7a58" }));
-  rb.add(B(ox - W / 2, -0.1, z0, ox + W / 2, 0, z1), floorM); rb.add(B(ox - W / 2, h, z0, ox + W / 2, h + 0.1, z1), M("hbCeil", "#e8e0cc"));
+  rb.add(B(ox - W / 2, -0.1, z0, ox + W / 2, 0, z1), floorM); rb.add(boxGeo(V(ox - W / 2, h, z0), V(ox + W / 2, h + 0.1, z1), 0, true), new THREE.MeshBasicMaterial({ color: "#c2b8a2" })); // (its underside drawn: a box has no bottom face by default, so the ceiling was the dark background)
   rb.add(B(ox - W / 2, 0, z1, ox + W / 2, h, z1 + 0.1), plaster); rb.add(B(ox - W / 2 - 0.1, 0, z0, ox - W / 2, h, z1), plaster); rb.add(B(ox + W / 2, 0, z0, ox + W / 2 + 0.1, h, z1), plaster);
   rb.add(B(ox - W / 2, 0, z1 - 0.04, ox + W / 2, 1.0, z1), wain); rb.add(B(ox - W / 2, 0, z0, ox - W / 2 + 0.04, 1.0, z1), wain); rb.add(B(ox + W / 2 - 0.04, 0, z0, ox + W / 2, 1.0, z1), wain);
   rb.add(B(ox - W / 2, h - 0.18, z1 - 0.08, ox + W / 2, h, z1), M("hbCrown", "#f0e8d8"));
@@ -507,10 +654,13 @@ export function buildRoom(): RoomSet {
     b.add(B(ox + x - w / 2 + 0.05, 0.3, z + d / 2 - 0.08, ox + x + w / 2 - 0.05, DESK.y - 0.05, z + d / 2 - 0.04), m); b.build(R, true); };
   // office: the company's map board on the back wall, a desk, the company's name over the board
   let map: THREE.Mesh, mapMarked: THREE.Mesh;
-  { const R = dress.office; desk(R, DESK.x, DESK.z, DESK.w, DESK.d, "#5a3a24");
-    const fb = new Batch(); fb.add(B(ox + BOARD.x - BOARD.w / 2 - 0.08, BOARD.y - BOARD.h / 2 - 0.08, BOARD.z - 0.02, ox + BOARD.x + BOARD.w / 2 + 0.08, BOARD.y + BOARD.h / 2 + 0.08, BOARD.z + 0.04), M("hbMapF", "#3a2416")); fb.build(R, true);
-    map = new THREE.Mesh(new THREE.PlaneGeometry(BOARD.w, BOARD.h), lam("hbMapA", () => ({ map: mapTex(false) }))); map.rotation.y = Math.PI; map.position.set(ox + BOARD.x, BOARD.y, BOARD.z - 0.03); R.add(map);
-    mapMarked = new THREE.Mesh(new THREE.PlaneGeometry(BOARD.w, BOARD.h), lam("hbMapB", () => ({ map: mapTex(true) }))); mapMarked.rotation.y = Math.PI; mapMarked.position.set(ox + BOARD.x, BOARD.y, BOARD.z - 0.031); R.add(mapMarked);
+  const officeDesk = new THREE.Group(); dress.office.add(officeDesk); const board = new THREE.Group();
+  { const R = dress.office; desk(officeDesk, DESK.x, DESK.z, DESK.w, DESK.d, "#5a3a24");
+    // (the board, its frame and both maps in one group, so a shot can leave the whole board out: y1912's view cut it at the edge)
+    R.add(board);
+    const fb = new Batch(); fb.add(B(ox + BOARD.x - BOARD.w / 2 - 0.08, BOARD.y - BOARD.h / 2 - 0.08, BOARD.z - 0.02, ox + BOARD.x + BOARD.w / 2 + 0.08, BOARD.y + BOARD.h / 2 + 0.08, BOARD.z + 0.04), M("hbMapF", "#3a2416")); fb.build(board, true);
+    map = new THREE.Mesh(new THREE.PlaneGeometry(BOARD.w, BOARD.h), lam("hbMapA", () => ({ map: mapTex(false) }))); map.rotation.y = Math.PI; map.position.set(ox + BOARD.x, BOARD.y, BOARD.z - 0.03); board.add(map);
+    mapMarked = new THREE.Mesh(new THREE.PlaneGeometry(BOARD.w, BOARD.h), lam("hbMapB", () => ({ map: mapTex(true) }))); mapMarked.rotation.y = Math.PI; mapMarked.position.set(ox + BOARD.x, BOARD.y, BOARD.z - 0.031); board.add(mapMarked);
     // (no filing cabinet: half hidden behind the desk it read as a grey slab)
   }
   // the village hall: a long council table across the room, chairs, a flag on a pole standing on the floor
@@ -534,7 +684,7 @@ export function buildRoom(): RoomSet {
     b.build(R, true); }
   const lamp = new THREE.PointLight("#ffe2b0", 4, 12, 1.4); lamp.position.set(ox, 3.2, 0.4); G.add(lamp);
   const win = new THREE.PointLight("#e8f0ff", 6, 14, 1.2); win.position.set(ox + W / 2 - 0.8, 2.2, -0.9); G.add(win);
-  noInk(G); return { group: G, dress, map: map!, mapMarked: mapMarked!, lamp, win };
+  noInk(G); return { group: G, dress, map: map!, mapMarked: mapMarked!, board, lamp, win, officeDesk };
 }
 /** a 48-star flag (1912-1959) */
 const usFlag = () => { const c = document.createElement("canvas"); c.width = 380; c.height = 200; const g = c.getContext("2d")!;
