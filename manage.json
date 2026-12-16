@@ -1,17 +1,5 @@
 [
-  {
-    "channel": "ai",
-    "videoId": "cTQ-19aE-GA",
-    "action": "status"
-  },
-  {
-    "channel": "ai",
-    "videoId": "ogchl-JpaW0",
-    "action": "status"
-  },
-  {
-    "channel": "ai",
-    "videoId": "v3-4oEsY1X4",
-    "action": "status"
-  }
+  {"channel": "ai", "videoId": "v3-4oEsY1X4", "action": "status"},
+  {"channel": "ai", "videoId": "ogchl-JpaW0", "action": "status"},
+  {"channel": "ai", "videoId": "cTQ-19aE-GA", "action": "status"}
 ]
