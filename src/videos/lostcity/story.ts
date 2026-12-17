@@ -455,8 +455,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // crate standing on another (round-4 group 10, review 3 fault 13: the slatted crate low by his feet read as a chest of drawers
   // with a ring on top) so the pot goes down into the straw in both hands through the shot
   saved: (s, f) => { const p = room(4, 2, 0, 0), o = TU("sv", [82, 8, 4.2, 48, 0.85]), c0 = orb(p, o[0], o[1], o[2], o[3], o[4]), a = axes(p, c0), side = (k: number) => add(p, a.rx * 0.55 * k + a.tx * 0.35, 0, a.rz * 0.55 * k + a.tz * 0.35);
-    const ctr = add(p, a.rx * 0.36, 0, a.rz * 0.36), c = mv(s, f, orb(ctr, o[0], o[1], o[2], o[3], o[4]), orb(ctr, o[0] - 8, o[1], o[2] - 0.3, o[3], o[4])), cb = side(1), u = u01(s, f), sv2 = TU("sv2", [1.22, 0.3]), pt = add(cb, -a.tx * 0.02, sv2[0] - sv2[1] * smooth(u), -a.tz * 0.02);
-    const hs = [add(pt, a.rx * 0.17, 0.06, a.rz * 0.17), add(pt, -a.rx * 0.17, 0.06, -a.rz * 0.17)];
+    const ctr = add(p, a.rx * 0.36, 0, a.rz * 0.36), c = mv(s, f, orb(ctr, o[0], o[1], o[2], o[3], o[4]), orb(ctr, o[0] - 8, o[1], o[2] - 0.3, o[3], o[4])), cb = side(1), u = u01(s, f), sv2 = TU("sv2", [1.06, 0.2]), pt = add(cb, -a.tx * 0.02, sv2[0] - sv2[1] * smooth(u), -a.tz * 0.02);
+    const hs = [add(pt, a.rx * 0.17, 0.0, a.rz * 0.17), add(pt, -a.rx * 0.17, 0.0, -a.rz * 0.17)];
     return { light: "day", level: -46, dof: 0.25, focus: head(p), camp: true, cam: c, props: [{ k: "crate", p: cb, r: [0, faceYaw(cb, c), 0] }, { k: "crate", p: add(cb, 0, 0.43, 0), r: [0, faceYaw(cb, c) + 0.06, 0] }, { k: "pot", p: add(pt, 0, -0.15, 0), s: 0.9 }, ...grips("ccc3", c, hs)],
       people: [P("ccc3", p, "beam", 0, { hw: hs })], subjects: [["the crate", add(cb, 0, 0.75, 0), 0.3], ["the pot", pt, 0.3]] }; },
   // ...crew built an adobe museum on a hill in Overton.: (round-4 group 11, review 3 R1-47/N20/N21: the bare sand bottom third,
@@ -556,12 +556,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Fay right of it (brim inside ~46-80 %), the pot held at the waist with both hands on its belly's sides (pot bottom ~56 %,
   // above the caption band), and the yard below his feet planted like the sign's (agaves, a fieldstone curb), not bare sand
   fay: (s, f) => { const q = TU("foP", [-6, -1]), p = gL(MUS.x - 5 + q[0], MUS.z + q[1]), o = TU("fo", [239, 8, 7.2, 44, 1.15, -0.4, 0.4]), sh = (c: Shot): Shot => { const a = axes(p, c); return { ...c, look: add(c.look, a.rx * o[5], 0, a.rz * o[5]) }; };
-    const c0 = sh(orb(p, o[0], o[1], o[2], o[3], o[4])), c = mv(s, f, c0, sh(orb(p, o[0] + 1, o[1], o[2] - o[6], o[3], o[4]))), pt = holdPot("fayOld", p, c, 1.0, 0.25);
+    const c0 = sh(orb(p, o[0], o[1], o[2], o[3], o[4])), c = mv(s, f, c0, sh(orb(p, o[0] + 1, o[1], o[2] - o[6], o[3], o[4]))), pt = holdPot("fay", p, c, 1.0, 0.25);
     const trip = (v: number[]) => v.reduce((L: [number, number, number][], _, i, A) => (i % 3 === 0 ? [...L, [A[i], A[i + 1], A[i + 2]] as [number, number, number]] : L), []);
     const fr = foreAt(c0, p[1], trip(TU("foF", [-0.95, -0.96, 0.42, -0.45, -0.92, 0.36, 0.05, -0.97, 0.4, 0.5, -0.93, 0.36, -0.35, -0.57, 0.4, 0.62, -0.55, 0.32])));
     const bz = foreAt(c0, p[1], trip(TU("foB", [-0.8, -0.82, 0.85, 0.85, -0.8, 0.9, 0.3, -0.62, 0.42])));
     const bushes: Prop[] = bz.map(([x, z, rad], i) => ({ k: "agave", p: gL(x, z), r: [0, 0.7 + i * 1.9, 0], s: rad / 0.45 }));
-    return { light: "day", museum: "done", dof: 0.2, focus: head(p), cam: c, fore: fr, props: [...bushes, ...pt.props], people: [P("fayOld", p, "beam", 0, { hw: pt.hands })], subjects: [["the curator", head(p), 0.25]] }; },
+    return { light: "day", museum: "done", dof: 0.2, focus: head(p), cam: c, fore: fr, props: [...bushes, ...pt.props], people: [P("fay", p, "beam", 0, { hw: pt.hands })], subjects: [["the curator", head(p), 0.25]] }; },
   // Would you have kept digging with the water coming in?: a CCC man digging in profile on the dry sand just west of the big
   // house, the muddy flood creeping up the slope toward him from the bottom of the picture
   // (round-4 group 15, review 3 N27 + fault 18: inside the west room the flood covered the flat floor, so he stood on the water;
@@ -586,7 +586,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // point 0.2 m lower so his face sits above the 61 % line; a few yard stones along the bottom edge (no bare sand there)
   end: (s, f) => { const p = gL(MUS_DOOR[0] - 7.5, MUS_DOOR[1] + 2.0), eo = TU("enO", [0.3, 1.9]), c0 = orb(p, 248, 20, 5.2, 50, eo[1]), a = axes(p, c0), hold: Shot = { ...c0, look: add(c0.look, -a.rx * eo[0], 0, -a.rz * eo[0]) }, c = move({ ...hold, pos: add(hold.pos, 0, 0.2, 0.5) }, hold, f, s.a, s.a + 24);
     const fr = foreAt(hold, p[1], [[-0.8, -0.86, 0.9], [-0.15, -0.9, 0.8], [0.45, -0.87, 1.0], [0.95, -0.83, 0.8]]);
-    return { light: "day", museum: "done", dof: 0.15, focus: head(p), cam: c, fore: fr, people: [P("fayOld", p, "smile")], subjects: [["the curator", head(p), 0.25]] }; },
+    return { light: "day", museum: "done", dof: 0.15, focus: head(p), cam: c, fore: fr, people: [P("fay", p, "smile")], subjects: [["the curator", head(p), 0.25]] }; },
 };
 
 /** a shot's framing nudged across the screen (NDC: + moves the picture left / up) and widened (k > 1) */
@@ -611,20 +611,20 @@ export const whipAt = (s: ShotDef, f: number) => Math.max(WHIP.has(s.g) ? Math.m
   s.g === "hookA" ? Math.max(0, 1 - Math.abs(f - (HOOK_WHIP + 1)) / 3) : 0);
 
 // ---------------- name tags and stamps (Shorts: nothing important above y = 19.6 %) ----------------
-export type Item = { /** a pill's pointer down at the person it names (centred under it) */ tail?: boolean; key: string; kind: "stamp" | "pill" | "call"; text: string; sub?: string; f0: number; f1: number; y: number; rot?: number; bg?: string; fg?: string; size?: number };
+export type Item = { /** pill centre (% of width, default 50), tail offset from the pill centre (px) and length (px) */ x?: number; tailX?: number; tailLen?: number; /** a pill's pointer down at the person it names (centred under it) */ tail?: boolean; key: string; kind: "stamp" | "pill" | "call"; text: string; sub?: string; f0: number; f1: number; y: number; rot?: number; bg?: string; fg?: string; size?: number };
 const B = (g: string) => SHOTS.find((x) => x.g === g)!.b;
 const DARK = "#2a2230", RED = "#c8402e", BLUE = "#2a5a8a";
 export const ITEMS = (): Item[] => ([
   { key: "1924", kind: "stamp", text: "1924", f0: W(1, "1924"), f1: B("y1924"), y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 150 },
   { key: "perkins", kind: "pill", text: "JOHN & FAY PERKINS", f0: W(1, "john"), f1: gs(Wc(1, "along")), y: 21, size: 74 },
-  { key: "harr", kind: "pill", text: "MARK HARRINGTON", sub: "archaeologist", f0: W(2, "mark"), f1: B("gov"), y: 21, size: 74 },
+  { key: "harr", kind: "pill", text: "MARK HARRINGTON", sub: "archaeologist", f0: B("gov") - 46, f1: B("gov"), y: 21, size: 60, x: 40, tail: true, tailX: -178, tailLen: 295 },
   // (Lost City review 3: "no 100+ ROOMS label in the still" of shot 7) up from "one", as the crane shows the whole house, not
   // only on the last word
   { key: "100", kind: "stamp", text: "100+ ROOMS", f0: W(2, "one"), f1: B("big"), y: 21.5, rot: 3, bg: RED, fg: "#ffffff", size: 130 },
   { key: "pgn", kind: "pill", text: "PUEBLO GRANDE DE NEVADA", f0: W(3, "pueblo"), f1: B("named"), y: 21, size: 64 },
-  { key: "dam", kind: "pill", text: "HOOVER DAM", f0: W(5, "hoover"), f1: A(6), y: 21, size: 86 },
+  { key: "dam", kind: "pill", text: "HOOVER DAM", f0: W(5, "hoover"), f1: W(6, "february"), y: 21, size: 86 },
   { key: "feb", kind: "stamp", text: "FEB. 1, 1935", f0: W(6, "february"), f1: B("dam"), y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 120 },
-  { key: "ccc", kind: "pill", text: "CIVILIAN CONSERVATION CORPS", f0: W(7, "civilian"), f1: B("corps"), y: 21, size: 60 },
+  { key: "ccc", kind: "pill", text: "CIVILIAN CONSERVATION CORPS", f0: Wc(7, "the", 2), f1: B("corps"), y: 21, size: 60 },
   { key: "fay", kind: "pill", text: "FAY PERKINS", sub: "curator", f0: Wc(13, "ended"), f1: B("fay"), y: 21, size: 80 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   .map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }))
@@ -640,7 +640,7 @@ export const CAPTION_ONE_LINE: [number, number][] = [[Wc(9, "adobe"), Wc(9, "a",
  *  BOULDER DAM PARK MUSEUM, so those caption groups are left out while each is up */
 export const CAPTION_MUTE: [number, number][] = [
   // the names and numbers a pill or stamp on screen already says (Lost City review 1: PUEBLO GRANDE DE under the same pill)
-  [W(1, "1924"), Wc(1, "two")], [Wc(1, "john"), Wc(1, "reported")], [Wc(2, "mark"), Wc(2, "and")], [Wc(2, "100"), A(3)],
+  [W(1, "in"), W(1, "two")], [Wc(1, "john"), Wc(1, "reported")], [Wc(2, "archaeologist"), Wc(2, "and")], [Wc(2, "100"), A(3)],
   [Wc(3, "pueblo"), Wc(3, "the")], [Wc(3, "the", 2), B("paper")], [Wc(5, "hoover"), A(6)], [A(6), Wc(6, "the")],
-  [Wc(7, "civilian"), Wc(7, "to")], [Wc(11, "the"), B("sign")]];
+  [Wc(7, "the", 2), Wc(7, "to")], [Wc(11, "the"), B("sign") - 1]];
 void VOICE_END; void RIVER; void SET; void BLUE; void RE_PUEBLO; void gD;
