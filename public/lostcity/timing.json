@@ -1312,7 +1312,7 @@
    "key": "harr",
    "kind": "pill",
    "text": "MARK HARRINGTON",
-   "f0": 358,
+   "f0": 338,
    "f1": 384
   },
   {
@@ -1334,7 +1334,7 @@
    "kind": "pill",
    "text": "HOOVER DAM",
    "f0": 812,
-   "f1": 830
+   "f1": 845
   },
   {
    "key": "feb",
@@ -1347,7 +1347,7 @@
    "key": "ccc",
    "kind": "pill",
    "text": "CIVILIAN CONSERVATION CORPS",
-   "f0": 1055,
+   "f0": 1052,
    "f1": 1135
   },
   {
