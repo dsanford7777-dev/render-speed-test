@@ -272,7 +272,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       lines: [line(add(bow, 0.08, 0, 0), end1), line(add(bow, -0.08, 0, 0), end2)],
       people: [P("fish1", f1, held ? "set" : "shock", 0, { lean: held ? 0.2 : 0, side: { phase: 0, mirror: true, stand: true, carry: held ? h1 : undefined, carry2: held ? add(h1, 0.22, -0.08, -0.1) : undefined } }), P("fish2", f2, held ? "set" : "shock", 0, { lean: held ? 0.2 : 0, side: { phase: 0, mirror: false, stand: true, carry: held ? h2 : undefined, carry2: held ? add(h2, -0.22, -0.08, -0.1) : undefined } })],
       cam: mv(s, f, { pos: cp, look: lk, fov: H[4] }, { pos: add(cp, 0, 0.1, -0.3), look: lk, fov: H[4] }), fore: [{ k: "grass", p: fgPt(cp, lk, 3.2, -1.15, gC, 0), s: 1.1 }, { k: "grass", p: fgPt(cp, lk, 3.4, 1.1, gC, 0), s: 1.0 }, { k: "log", p: fgPt(cp, lk, 2.3, 0.2, gC, 0), s: 0.9, yaw: 0.25 }, { k: "grass", p: fgPt(cp, lk, 2.5, -0.45, gC, 0), s: 0.8 }],
-      subjects: [["the first fisherman", head(f1, 1.4), 0.25], ["the second fisherman", head(f2, 1.4), 0.25], ["the car's bow", bow, 0.5]] }; },
+      subjects: [["the first fisherman", head(f1, 1.4), 0.25], ["the second fisherman", head(f2, 1.4), 0.25], ...(held ? [["the car's bow", bow, 6] as [string, V3, number]] : [])] }; },
   // ...dropped one of its depth charges, and rose again.: A, low on the sand looking up past dune grass: the car just above, a
   // depth bomb falling away from its rack; B (on "and rose again"), the bomb lying on the sand near us, the whole blimp
   // climbing away inland over the bluff
@@ -358,7 +358,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // frame and reaches the bottom fifth; the board is left out of this shot (noBoard)
     if (i === 0) { const rf = carIn(q, -2.95, 0.3, 0.25), H = TU("RF", [-2.5, 2.1, -0.28, -3.15, 0.45, 0.67, 75]); // the LIFE RAFT pill stands from the beat's first frame and "So was the life raft" is muted under it (the raft fills the caption band)
       const c0: Shot = { pos: carIn(q, H[0], H[1], H[2]), look: carIn(q, H[3], H[4], H[5]), fov: H[6] };
-      return { light: "street", set: "street", dof: 0.25, focus: rf, shadowR: 30, blimp: { ...q, inside: true, noBoard: true }, blimpCrop: true, near: 0.05, cam: mv(s, f, c0, push(c0, 0.06)), subjects: [["the life raft", rf, 0.2]] }; }
+      return { light: "street", set: "street", dof: 0.25, focus: rf, shadowR: 30, blimp: { ...q, inside: true, noBoard: true }, blimpCrop: true, near: 0.05, cam: mv(s, f, c0, push(c0, 0.06)), subjects: [["the life raft", rf, 2.4]] }; }
     // (Contact review 4, round 5: Adams's seat back, cut by the left edge, was a brown slab) pulled back to the car's right wall
     // and tilted up, so his empty seat stands whole in front of the working radio, foot ring to back; the hung headset/mic left
     // off (the mic's chrome ball peeked from behind the seat back as a white sliver)
