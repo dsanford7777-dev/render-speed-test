@@ -43,27 +43,6 @@
   },
   {
     "channel": "ai",
-    "videoId": "YZQZKPZetHA",
-    "release": "CtyGrok-20261210-1529",
-    "publishAt": "2026-12-28T22:00:00Z",
-    "comment": "Should a constitution ever let them push an election back?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "OcoJfVNxLxs",
-    "release": "CtyGem-20261210-1532",
-    "publishAt": "2026-12-29T01:00:00Z",
-    "comment": "Loophole or broken rule?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "93GEd4rdfSk",
-    "release": "Country-20261210-1809",
-    "publishAt": "2026-12-28T16:00:00Z",
-    "comment": "Which of the 4 would you actually live in?"
-  },
-  {
-    "channel": "ai",
     "videoId": "GtawJvFcAwY",
     "release": "Hunger-20261211-0252",
     "publishAt": "2027-01-27T16:00:00Z",
@@ -145,5 +124,26 @@
     "release": "CrossClaude-20261213-0914",
     "publishAt": "2026-12-26T01:00:00Z",
     "comment": "Would you have crossed?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "cCU92C5BCwI",
+    "release": "Country-20261214-1000",
+    "publishAt": "2026-12-28T16:00:00Z",
+    "comment": "Which of the 4 would you actually live in?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "cNIGzkrio_4",
+    "release": "CtyGrok-20261214-0929",
+    "publishAt": "2026-12-28T22:00:00Z",
+    "comment": "Should a constitution ever let them push an election back?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "BW3MKNutXyI",
+    "release": "CtyGem-20261214-0929",
+    "publishAt": "2026-12-29T01:00:00Z",
+    "comment": "Loophole or broken rule?"
   }
 ]
