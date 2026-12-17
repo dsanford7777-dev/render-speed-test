@@ -1,8 +1,9 @@
 [
   {
-    "channel": "ai",
-    "videoId": "YZQZKPZetHA",
-    "action": "delete",
-    "title": "Grok Postponed the Election. Its Own Constitution Said It Could. #ai #shorts"
+    "channel": "shorts",
+    "videoId": "hVtV4zXzdjA",
+    "action": "replace_text",
+    "find": "the New York Times of November 19, 1883",
+    "replace": "the New York Times (November 1883)"
   }
 ]
