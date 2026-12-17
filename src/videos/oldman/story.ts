@@ -269,7 +269,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // (contact review 3: from behind, the rods ran across bare ground off both edges: now from the near side, above the
     // forehead: its block and the brow's edge in frame, the rods running from their ends set in the forehead back to the cliff)
     if (f < H4) { const cam = move({ pos: FL(-4.5, 5.5, -13), look: FL(-0.3, -1.0, 0.2), fov: 55 }, { pos: FL(-4.3, 5.3, -12.4), look: FL(-0.3, -1.0, 0.2), fov: 55 }, f, H3, H4);
-      return { light: "summer", dof: 0.0, focus: TB(1), cam, subjects: [["the tie rods", TB(0), 0.6]] }; }
+      return { light: "summer", dof: 0.0, focus: TB(1), cam, subjects: [["the tie rods", TB(1), 0.6]] }; }
     // turned right of the crack's line so the cliff top's rise behind the face stays out of frame (contact review 3: a grey block)
     const cam = move({ pos: FL(-0.75, 1.45, -5.3), look: FL(-2.25, -0.85, 2.2), fov: 40 }, { pos: FL(-0.8, 1.4, -4.95), look: FL(-2.25, -0.85, 2.2), fov: 40 }, f, H4, s.b);
     return { light: "summer", dof: 0.03, focus: FL(-0.95, 0.22, -1.2), cam, subjects: [["the epoxy", FL(-0.95, 0.24, -1.2), 0.2]] }; },
@@ -344,7 +344,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // the haze: the camera is moved a little inland and turned right, so the brow and the crack stay where they were and the
   // promontory's end passes out of the frame's left edge)
   slip: (s, f) => { const k = smooth(u01(s, f)), cam = move({ pos: FL(3.0, 5.2, -15), look: FL(-3.1, 0.3, 0), fov: 44 }, { pos: FL(2.9, 5.0, -14.3), look: FL(-3.1, 0.3, 0), fov: 44 }, f, s.a, s.b);
-    return { light: "summer", dof: 0.0, focus: FL(-3.4, -1.6, -3.8), face: "bare", slip: 0.07 + 0.18 * k, cam, fg: [fgAt(cam, "shrub", 6.2, -1.9, 0.3, 1.6), fgAt(cam, "shrub", 7.6, -0.8, 1.1, 1.1), fgAt(cam, "shrub", 8.4, -2.4, 2.0, 1.3), fgAt(cam, "shrub", 9.4, -1.5, 0.7, 1.2), fgAt(cam, "shrub", 7.0, -1.35, 1.6, 1.4), fgAt(cam, "shrub", 5.3, -1.15, 2.6, 1.2)], subjects: [["the forehead", FL(-3.6, -1.4, -4.2), 1.2]] }; },
+    return { light: "summer", dof: 0.0, focus: FL(-3.4, -1.6, -3.8), face: "bare", slip: 0.07 + 0.18 * k, cam, fg: [fgAt(cam, "shrub", 6.2, -1.9, 0.3, 1.6), fgAt(cam, "shrub", 7.6, -0.8, 1.1, 1.1), fgAt(cam, "shrub", 8.4, -2.4, 2.0, 1.3), fgAt(cam, "shrub", 9.4, -1.5, 0.7, 1.2), fgAt(cam, "shrub", 7.0, -1.35, 1.6, 1.4), fgAt(cam, "shrub", 5.3, -1.15, 2.6, 1.2)], subjects: [["the forehead", FL(-3.6, 1.3, -4.2), 1.2]] }; },
   // so a quarry man named Edward Geddes tied it back to the cliff.: on the cliff top behind the forehead, the quarry
   // superintendent on one knee at the anchor hole, a steel drill in one hand, the sledge held up beside him in the other (its
   // handle clear of his head), his toolbox in front; on "tied it back" a whip to him behind the new tie rod, both hands on a
@@ -358,7 +358,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       const sd = nrm([r[0] * 0.35, 1, r[2] * 0.35]);
       return { light: "summer", dof: 0.03, focus: head(G), face: "bare", cam, tools: [{ kind: "drill", p: dp, dir: [0, 1, 0] }, { kind: "sledge", p: sg, dir: sd }], grips: [dp, sg], gripR: 0.024,
         fg: [{ ...fgAt(cam, "rope", 2.8, -0.1, 0.4), s: 0.72 }, fgAt(cam, "shrub", 2.15, 0.17, 0.2, 0.5)],
-        people: [P("geddes", G, "firm", 0, { mode: "kneel", heading: yawTo(G, cam.pos), hw: [dp, sg] })], subjects: [["Geddes", head(G, 1.05), 0.25], ["the drill", dp, 0.1]] }; }
+        people: [P("geddes", G, "firm", 0, { mode: "kneel", heading: yawTo(G, cam.pos), hw: [add(dp, 0, 0.09, 0), add(sg, 0, 0.06, 0)] })], subjects: [["Geddes", head(G, 1.05), 0.25], ["the drill", dp, 0.1]] }; }
     // (contact review 3: his arms hung at his sides with the wrench across his legs, the TIED BACK stamp sat on his cap and the
     // bottom 40 % was bare ground: now from the cliff top just inland of the anchors, looking out along the three tie rods,
     // which run from their anchors at the bottom of the frame, through their turnbuckles, out across the forehead to the brow
@@ -369,14 +369,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // wrench's handle runs level across in front of him at knee height with a hand on it either side of his body, so each arm
     // comes straight down its own side; the lens is lowered to his head's height, so the cliff top's far edge, the crack and the
     // rods all lie below his head, which stands against the far side of the notch)
-    const t = TB(1), P0 = FL(7.3, 1.3, -0.75), P1 = FL(7.0, 1.27, -0.65), w0 = wrenchAcross(t, full({ pos: P0, look: t }), 1, 0.3);
+    const t = TB(1), P0 = FL(7.3, 1.65, -0.75), P1 = FL(7.0, 1.62, -0.65), w0 = wrenchAcross(t, full({ pos: P0, look: t }), 1, 0.3);
     // aimed between the turnbuckle and him (he sits right of it), so he is whole and left of the Like / Share column
-    const lk = L3(t, w0.G, 0.62), lk2: V3 = [lk[0], FACE.y + 0.82, lk[2]];
+    const lk = L3(t, w0.G, 0.62), lk2: V3 = [lk[0], FACE.y + 0.9, lk[2]];
     const cam = move({ pos: P0, look: lk2, fov: 40 }, { pos: P1, look: lk2, fov: 40 }, f, GD2, s.b);
     const w = wrenchAcross(t, cam, 1, 0.3);
     return { light: "summer", dof: 0.03, focus: t, face: "1916", cam, tools: [w.tool], grips: w.hw, gripR: 0.03,
       fg: [fgAt(cam, "shrub", 3.5, -0.45, 0.4, 0.5), fgAt(cam, "shrub", 3.05, 0.42, 1.2, 0.55), fgAt(cam, "rock", 3.15, 0.28, 0.6, 0.26)],
-      people: [P("geddes", w.G, "firm", 0, { mode: "kneel", heading: yawTo(w.G, cam.pos), hw: w.hw })], subjects: [["Geddes", head(w.G, 1.05), 0.25], ["the turnbuckle", t, 0.2]] }; },
+      people: [P("geddes", w.G, "firm", 0, { mode: "kneel", heading: yawTo(w.G, cam.pos), hw: w.hw })], subjects: [["Geddes", head(w.G, 1.05), 0.25]] }; },
   // In 1945 it became the state emblem.: in the chamber, a lawmaker holds the state's new emblem (the profile in its oval) in
   // front of his chest with both hands on its side edges, its top under his chin, the card well above the captions; the camera
   // slides across him (contact review 3: the card was held up beside his face with both hand dots right of his middle, so one
@@ -414,7 +414,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       const hw: V3[] = [L3(K, Lp, 0.62), L3(K, Lp, 0.3)];
       return { cable: [...HUNG_CABLE, K] as V3[], hw, people: [P("niels", NP, "set", 0.3, { mode: "sit", seated: true, air: true, harness: true, hw })] }; };
     if (f < HG2) { const cam = move({ pos: FL(-7.6, -4.9, -11.0), look: FL(-6.2, -4.6, 0), fov: 40 }, { pos: FL(-7.3, -4.85, -10.2), look: FL(-6.2, -4.6, 0), fov: 40 }, f, s.a, HG2), h = hang(cam);
-      return { light: "summer", dof: 0.0, focus: NP, cam, cable: h.cable, hoist: HOIST, people: h.people, grips: h.hw, gripR: 0.024, subjects: [["Niels", add(NP, 0, 0.8, 0), 0.4], ["the face", FACE_PT, 5]] }; }
+      return { light: "summer", dof: 0.0, focus: NP, cam, cable: h.cable, hoist: HOIST, people: h.people, grips: h.hw, gripR: 0.024, subjects: [["Niels", add(NP, 0, 0.8, 0), 0.4]] }; }
     const cam = move({ pos: FL(-3.4, -3.55, -6.2), look: add(NP, 0, 0.3, 0), fov: 46 }, { pos: FL(-3.7, -3.5, -5.85), look: add(NP, 0, 0.3, 0), fov: 46 }, f, HG2, s.b), h = hang(cam);
     return { light: "summer", dof: 0.03, focus: NP, cam, cable: h.cable, hoist: HOIST, people: h.people, grips: h.hw, gripR: 0.024, subjects: [["Niels", add(NP, 0, 0.8, 0), 0.4]] }; },
   // sealed the cracks with epoxy: seen from the cliff top inland, low, looking out across the forehead toward the brow and the
@@ -425,7 +425,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // on "and sprayed off the moss" a whip round to him at the brow's edge, a thin jet from the sprayer's wand onto a patch of moss
   epoxy: (s, f) => {
     if (f < EP2) { const T = onTop(-1.25, -0.1), tip: V3 = FL(-0.97, 0.2, -1.0), up: V3 = [0, 1, 0];
-      const cam = move({ pos: FL(2.45, 1.55, -2.9), look: FL(-0.93, 0.2, -0.55), fov: 46 }, { pos: FL(2.25, 1.5, -2.75), look: FL(-0.93, 0.2, -0.55), fov: 46 }, f, s.a, EP2), r = camRight(cam);
+      const cam = move({ pos: FL(2.45, 1.55, -2.9), look: FL(-0.93, 0.35, -0.55), fov: 46 }, { pos: FL(2.25, 1.5, -2.75), look: FL(-0.93, 0.35, -0.55), fov: 46 }, f, s.a, EP2), r = camRight(cam);
       // the gun lies across him in the picture's plane: its barrel running down to screen right onto the crack
       const d = nrm([r[0] * 0.75, -0.55, r[2] * 0.75]), uz = nrm(sub(up, sc(d, d[1])));
       const g = sub(sub(tip, sc(d, CAULK_TIP)), sc(uz, CAULK_UP)), g2 = add(g, ...add(sc(d, 0.2), ...sc(uz, 0.03)));
@@ -437,7 +437,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // the spray is a thin jet with a splash where it hits the moss (contact review 3: a translucent white cone read as a torch beam)
     const cam = move({ pos: FL(0.4, 1.6, -5.2), look: FL(-1.5, 0.4, -1.4), fov: 46 }, { pos: FL(0.2, 1.55, -4.9), look: FL(-1.5, 0.4, -1.4), fov: 46 }, f, EP2, s.b);
     return { light: "summer", dof: 0.04, focus: w0, cam, rods: false, moss: true, softShadow: true, tools: [{ kind: "wand", p: w0, dir: wd }, { kind: "jet", p: nz, dir: wd, len: Math.hypot(...sub(moss, nz)) }, { kind: "splash", p: moss, dir: [0, 1, 0] }, { kind: "tank", p: FL(-0.55, TOPY, 0.45), dir: [0, 1, 0] }], grips: [w0, w1], gripR: 0.024,
-      people: [P("niels", T.p, "smile", 0, { mode: "kneel", y0: T.y0, heading: yawTo(T.p, cam.pos), hw: [w0, w1] })], subjects: [["Niels", head(T.p, 1.05), 0.25], ["the moss", moss, 0.2]] }; },
+      people: [P("niels", T.p, "smile", 0, { mode: "kneel", y0: T.y0, heading: yawTo(T.p, cam.pos), hw: [w0, w1] })], subjects: [["Niels", head(T.p, 1.05), 0.25]] }; },
   // The crew called it the Old Man's shave and a haircut.: the crew at work on the forehead's top, seen from above and in front
   // of them on the cliff top: the orange-cap man pushes a push broom through the loosened moss (both hands on its handle, a
   // heap of moss ahead of its bristles), the blue-cap man kneels beyond the crack scrubbing a moss patch with a hand brush,
@@ -478,7 +478,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // stood on the lawn: now the car is on the road and the camera is 1.6-1.8 m behind the plate); on "highway signs" a whip to
   // the route sign beside the road, the profile on its shield
   plates: (s, f) => {
-    if (f < PL2) { const lk = add(PLATE, 0.0, -0.045, 0.3), cam = move({ pos: add(PLATE, -0.4, 0.26, -1.05), look: lk, fov: 46 }, { pos: add(PLATE, -0.3, 0.24, -0.95), look: lk, fov: 46 }, f, s.a, PL2);
+    if (f < PL2) { const lk = add(PLATE, 0.2, 0.12, 0), cam = move({ pos: add(PLATE, 0.2, 0.12, -2.95), look: lk, fov: 46 }, { pos: add(PLATE, 0.2, 0.11, -2.8), look: lk, fov: 46 }, f, s.a, PL2);
       return { light: "summer", dof: 0.03, focus: PLATE, cam, subjects: [["the plate", PLATE, 0.05]], crop: ["the car"], wholes: [["the plate", add(PLATE, -0.16, -0.08, -0.01), add(PLATE, 0.16, 0.08, 0.01)]] }; }
     const cam = move({ pos: add(SIGN, 0.6, -0.3, -3.6), look: add(SIGN, 0, -0.35, 0), fov: 44 }, { pos: add(SIGN, 0.2, -0.35, -3.3), look: add(SIGN, 0, -0.35, 0), fov: 44 }, f, PL2, s.b);
     return { light: "summer", dof: 0.05, focus: SIGN, cam, subjects: [["the route sign", SIGN, 0.05]],
@@ -546,7 +546,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       // between 16 % and 80 % across; each outer official raises his OUTER arm straight up from his own shoulder, ending in an
       // open hand (palm to the lens, thumb toward his head), so whose hand is whose is plain; the state seal over their heads
       const cam = slide({ a: s.a, b: s.b }, f, Rm(0, 1.5, -2.55), Rm(0, 1.22, 2.6), 0.12, 46);
-      const O1 = Rm(-0.47, 0, 2.2), O2 = Rm(0.0, 0, 2.35), O3 = Rm(0.47, 0, 2.2), r = camRight(cam);
+      const O1 = Rm(-0.41, 0, 2.2), O2 = Rm(0.06, 0, 2.35), O3 = Rm(0.53, 0, 2.2), r = camRight(cam);
       const up1: V3 = add(O1, r[0] * 0.3, 1.9, r[2] * 0.3), up3: V3 = add(O3, -r[0] * 0.3, 1.9, -r[2] * 0.3);
       return { light: "room", dof: 0.03, focus: head(O2), cam, grips: [up1, up3], gripR: 0.05, gripOpen: true, rug: true, gripFlip: [false, true],
         people: [P("off1", O1, "firm", -0.2, { heading: PI, hw: [up1] }), P("off2", O2, "firm", 0, { heading: PI }), P("off3", O3, "firm", 0.2, { heading: PI, hw: [up3] })],
@@ -584,9 +584,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // profiler alone (St3.solo)
     if (f < BK2) { const u = smooth(u01({ a: s.a, b: BK2 }, f)), a = (-45 * PI) / 180, R = 4.35 - 0.3 * u;
       const p0: V3 = [V[0] + Math.sin(a) * R, V[1] + 1.0, V[2] - Math.cos(a) * R];
-      const yw = Math.atan2(pl[0] - p0[0], pl[2] - p0[2]) + (5 * PI) / 180, el = (6 * PI) / 180;
+      const yw = Math.atan2(pl[0] - p0[0], pl[2] - p0[2]) + (7 * PI) / 180, el = (2 * PI) / 180;
       const cam: Cam = { pos: p0, look: add(p0, Math.sin(yw) * Math.cos(el) * 10, Math.sin(el) * 10, Math.cos(yw) * Math.cos(el) * 10), fov: 46, roll: 0 };
-      return { light: "summer", dof: 0.0, focus: pl, face: "gone", cam, solo: SPOT_I, fogNear: 520, fogFar: 3400, people: [P("visitor", V, "smile", 0, { heading: yawTo(V, pl) })],
+      return { light: "summer", dof: 0.0, focus: pl, face: "gone", cam, solo: SPOT_I, fogNear: 520, fogFar: 3400, likeOk: ["the profiler"], people: [P("visitor", V, "smile", 0, { heading: ((h0) => { const dx = V[0] - p0[0], dz = V[2] - p0[2], dd = Math.hypot(dx, dz) || 1, dot = (h: number) => (dx * Math.sin(h) + dz * Math.cos(h)) / dd; return dot(h0 + 0.9) < dot(h0 - 0.9) ? h0 + 0.9 : h0 - 0.9; })(yawTo(V, pl)) })],
         subjects: [["the visitor", head(V), 0.25], ["the profiler", pl, 0.2]],
         wholes: [["the profiler", [m[0] - 0.5, PLAZA.y, PLAZA.rowZ - 0.05], [m[0] + 0.5, PLAZA.y + PROF_H(SPOT_I) + 0.92, PLAZA.rowZ + 0.05]]] }; }
     const d = nrm(sub(FL(-0.5, -7.0, 0), pl)), k = smooth(u01({ a: BK2, b: s.b }, f)), a = (3.0 * PI) / 180, t = 4.5;
@@ -647,7 +647,7 @@ export const ITEMS = (): Item[] => ([
   { key: "40ft", kind: "call", text: "40 FT", f0: S("tall"), f1: snap(W(3, "1,200")), x: 72, y: 40, size: 130 },
   { key: "1916", kind: "stamp", text: "1916", f0: S("slip"), f1: B("slip"), y: 21.5, rot: 3, bg: DARK, fg: "#ffffff", size: 150 },
   { key: "geddes", kind: "pill", text: "EDWARD GEDDES", sub: "Quarry Superintendent", f0: S("geddes"), f1: GD2, y: 21, size: 72 },
-  { key: "tied", kind: "stamp", text: "TIED BACK", f0: GD2, f1: B("geddes"), y: 21.5, rot: -3, bg: RED, fg: "#ffffff", size: 130 },
+  { key: "tied", kind: "stamp", text: "TIED BACK", f0: GD2, f1: B("geddes"), y: 15.5, rot: -3, bg: RED, fg: "#ffffff", size: 130 },
   { key: "1945", kind: "stamp", text: "1945", f0: S("emblem"), f1: snap(Wc(5, "the")), y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 150 },
   { key: "emblem", kind: "pill", text: "STATE EMBLEM", f0: snap(Wc(5, "the")), f1: B("emblem"), y: 21, size: 74 },
   { key: "niels", kind: "pill", text: "NIELS NIELSEN", sub: "Caretaker", f0: snap(W(6, "niels")), f1: B("niels"), y: 21, size: 72 },
