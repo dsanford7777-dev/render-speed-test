@@ -1,8 +1,9 @@
 [
   {
-    "channel": "ai",
-    "videoId": "THAFtIYbTgA",
-    "action": "delete",
-    "title": "This AI Grocer Gave the Starving Workers 140 Credits. Then He Raised the Price #ai #shorts"
+    "channel": "shorts",
+    "videoId": "hVtV4zXzdjA",
+    "action": "replace_text",
+    "find": "the New York Times of November 19, 1883",
+    "replace": "the New York Times (November 1883)"
   }
 ]
