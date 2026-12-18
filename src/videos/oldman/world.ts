@@ -277,7 +277,8 @@ export class OmWorld {
     { const st2 = M("omWr2", "#6e7278"), grip = M("omWr2G", "#b8322a");
       tool("wrench2", [new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.22, 10).translate(0, 0.09, 0), grip), new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.42, 10).translate(0, 0.4, 0), st2),
         new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.075, 0.06).translate(0, 0.63, 0), st2), new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.15, 0.06).translate(-0.08, 0.73, 0), st2), new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.15, 0.06).translate(0.08, 0.73, 0), st2)]); }
-    tool("drill", [new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.7, 8).translate(0, -0.2, 0), steel), new THREE.Mesh(new THREE.ConeGeometry(0.028, 0.06, 8).rotateX(Math.PI).translate(0, -0.58, 0), steel)]);
+    { const dk = M("omDrill3", "#3b3e44");   // a dark steel stake: round rod, a ring eye at the top, a short point
+      tool("drill", [new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.66, 10).translate(0, -0.2, 0), dk), new THREE.Mesh(new THREE.ConeGeometry(0.024, 0.07, 10).rotateX(Math.PI).translate(0, -0.565, 0), dk), new THREE.Mesh(new THREE.TorusGeometry(0.04, 0.014, 8, 16).translate(0, 0.165, 0), dk)]); }
     // the caulking gun (epoxy a): origin at the hand on its pistol grip, the barrel along +y toward the nozzle, the grip hanging
     // toward local -z (Tool.up sets which way that is): a white cartridge with a blue label in a steel cradle, a pale pointed
     // nozzle, a black pistol grip with its trigger, and the plunger rod out the back with its thumb ring (contact review 3: a

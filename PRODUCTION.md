@@ -942,7 +942,7 @@ Standing rules for every new video, Shorts and long-form. The look comes from th
   2. Add `<Name>` to `thumbs/covers/covers.json`: `theme` (`football` green, `town` navy), `kicker`, `lines` (2 or 3, each `[text, "w"|"y"]`; the topic in plain words, as someone would search for it), `strip` (one fact from the video's own claims). `python3 scripts/cover.py <Name>` builds `thumbs/covers/<Name>.jpg`; `--sheet out.jpg` shows covers at grid size (the grid crops 60 px top and bottom).
   3. After the upload has finished processing, set it with a `manage.json` action: `{"channel": "ai", "videoId": "...", "action": "thumbnail", "title": "<exact title>", "file": "thumbs/covers/<Name>.jpg"}` (a public video also needs `"allowPublic": true`). `upload.json`'s `"thumbnail"` also works for a Short now: `youtube_upload.py` waits (up to 20 min) until YouTube has finished processing and only then sets it; if processing is still not done, the run summary says **Cover NOT set** and you set it with the manage action. (Before Dec 14, 2026 it set the cover right after the upload: YouTube said OK but dropped it on all 29 camera-shake re-uploads, and their Shorts showed plain frames.) **Every swap or re-upload of a Short needs its cover again** (a new video id has none).
   The cover shows on the channel's Shorts and Home tabs and on the home page, not in the Shorts feed.
-- **Comment:** add `"comment": "..."` to `upload.json`. YouTube refuses comments on private videos, so it is queued in `pending-comments.json` and `comment.yml` posts it once the video is public. Its schedule says hourly at minute 17, but GitHub has been running it only about once a day (Dec 4 check: runs at Dec 2 10:53, Dec 3 13:26 and Dec 4 08:37 UTC), so **run it by hand after the publish time**: `gh workflow run comment.yml`. A video that is later set to Unlisted never counts as public, so its queued comment stays in the queue until it is removed by hand (the Sacagawea long-form entry was removed Dec 4). The refresh tokens need both scopes: `youtube.upload` and `youtube.force-ssl`.
+- **Comment (required on every video and Short; Daniel, Dec 17 2026):** add `"comment": "..."` to `upload.json`: one comment from the channel that sparks conversation, usually a short question for viewers about the story's choice or mystery. `youtube_upload.py` refuses an upload without one. Daniel would like it pinned, which only Studio can do. YouTube refuses comments on private videos, so it is queued in `pending-comments.json` and `comment.yml` posts it once the video is public. Its schedule says hourly at minute 17, but GitHub has been running it only about once a day (Dec 4 check: runs at Dec 2 10:53, Dec 3 13:26 and Dec 4 08:37 UTC), so **run it by hand after the publish time**: `gh workflow run comment.yml`. A video that is later set to Unlisted never counts as public, so its queued comment stays in the queue until it is removed by hand (the Sacagawea long-form entry was removed Dec 4). The refresh tokens need both scopes: `youtube.upload` and `youtube.force-ssl`.
 - **Replying to viewers' comments:** `manage.json` actions, run from a branch (`gh api -X POST repos/<owner>/<repo>/actions/workflows/manage.yml/dispatches -f ref=<branch>`), so nothing has to merge: `{"channel": "ai", "videoId": "...", "action": "list_comments"}` prints every top-level comment, and `{"channel": "ai", "videoId": "...", "action": "reply", "author": "@handle", "contains": "<words from the comment>", "text": "..."}` replies as the channel. It refuses unless exactly one comment matches and the channel has not already replied; add `"dryRun": true` first and read the run log. `{"channel": "ai", "action": "list_unanswered"}` (no videoId) goes through every public video and prints, in full, each comment the channel has not answered, with its comment id; a reply can then name `"commentId"` instead of `"contains"`. `list_comments` with `"full": true` prints the comment ids, the whole text and every reply under each comment (the only way to see a viewer's reply under one of ours). `"followUps": true` on `list_unanswered` also prints every comment where a viewer answered after the channel's last reply (the channel's reply and each viewer reply after it, with ids and times), so replies to our replies are not missed. `"again": true` on a reply allows one more reply under a comment the channel already answered (for example to add a follow-up video's link); it is skipped when a reply of ours there already has that link. Put `manage.json` back to main's copy afterwards. First used Dec 8, 2026 (7 replies on RQXshRzJNPw).
 - **Hearts** can't be given by the API. In Chrome, YouTube must be switched to the right channel first (account menu, Switch account): while it is on another of Daniel's channels the heart is greyed out in Studio and missing on the watch page. Studio's comment list only loads about 12 at a time; the watch page loads them all as you scroll with the mouse. Switch the account back afterwards.
 - Can't be done by the API: **pinning** the comment, end screens, Test & Compare. Do those in Studio.
@@ -997,21 +997,21 @@ composition `SponsorPreview`.
   the same tempo (it times the captions). `render.yml` uses `mix.m4a` over `voice.mp3`. Run it again whenever align
   rewrites `SEG_TIMES`. (Dec 9 takes: `line-dec9.mp3`, `line-full.mp3`; not used.)
 - **Description and pinned comment:** add `sponsorText(id)` from `sponsors.ts` as its own paragraph, e.g. "This episode
-  is brought to you by Healthcare Ready: https://axonlearningco.com/healthcareready?ref=yt".
-- **Link tracking (Daniel, Dec 11 2026):** every written plug link names its platform; the video itself says and shows
-  the plain address (typed-in visits can't be tracked, and that's fine). Use the sponsor's own site
-  (axonlearningco.com, /healthcareready, or fourpinesdigital.com):
-  - YouTube description and comments: `https://axonlearningco.com/?ref=yt` (`sponsorLink(id, "yt")`)
-  - Facebook post: `?ref=fb`; Instagram: captions aren't clickable, so the caption shows the plain address and the
-    bio link carries `?ref=ig` (the bio holds one link: `https://axonlearningco.com/?ref=ig`).
-  - Done in code (`scripts/plug_links.py`): `youtube_upload.py` and `youtube_comment.py` tag any bare link to these
-    sites with `?ref=yt`; `socials.py` adds the plug paragraph to the caption, tags it `?ref=fb` on Facebook and
-    shows the plain address on Instagram. When posting by hand (Chrome, Composio, vidIQ), write the tags yourself.
+  is brought to you by Healthcare Ready: https://axonlearningco.com/yt".
+- **Link tracking (Daniel, Dec 17 2026; replaces the Dec 11 `?ref=` tags):** the video itself says and shows the
+  plain address. Written links:
+  - YouTube descriptions and comments: `https://axonlearningco.com/yt` (Axon Learning AND Healthcare Ready) or
+    `https://fourpinesdigital.com/yt` (Four Pines Digital) (`sponsorLink(id, "yt")`). `/yt` is for YouTube only, so
+    YouTube clicks count separately.
+  - Facebook, Instagram and everywhere else: the normal link, no tag: `https://axonlearningco.com`,
+    `https://fourpinesdigital.com` (Healthcare Ready keeps `/healthcareready` off YouTube); Instagram captions show the
+    plain address.
+  - Done in code (`scripts/plug_links.py`): `youtube_upload.py` and `youtube_comment.py` turn any link to these sites
+    into the `/yt` page; `socials.py` adds the plug paragraph with the normal link. When posting by hand (Chrome,
+    Composio, vidIQ), write the right link yourself.
   - Already uploaded: manage.json `{"channel": "ai", "action": "tag_links", "ref": "yt", "dryRun": true}` lists
-    untagged links on every upload (public ones only with `"includePublic": true`); drop `dryRun` to fix them.
-  - Results: Cloudflare Web Analytics does NOT log query strings (its FAQ), so `?ref=` won't show there. Use its
-    Referrer view instead (youtube.com, facebook.com / l.facebook.com, instagram.com / l.instagram.com) compared with
-    the site's usual daily visits; the tags show up in any tool that reads query strings.
+    links to switch (public videos are skipped unless `"includePublic": true`; Daniel's Dec 17 choice: scheduled
+    videos only); drop `dryRun` to fix them.
   Links in Shorts descriptions and comments are not clickable (YouTube help 13748639), so the card's address and QR
   code do the work. Tick YouTube's "Includes paid promotion" box on every video with a sponsor spot or one of Daniel's brands in it
   (Daniel, Dec 10 2026): put `"paidPromotion": true` in its upload.json (youtube_upload.py sets it after the upload and

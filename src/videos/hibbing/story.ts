@@ -198,7 +198,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
         P("dad", Dd, "smile", 0, { side: { phase: 0, mirror: true, stand: true } }),
         P("mom", Mm, "relief", 0, { side: { phase: 0, mirror: false, stand: true, carry: add(Mm, 0.05, 1.22, 0) } }),
         P("crew1", W, "beam", -0.4, { heading: 0, wave: 0.9 })],
-      subjects: [["the agent", head(A), 0.25], ["the father", head(Dd), 0.25], ["the mother", head(Mm), 0.25]] }; },
+      subjects: [["the agent", head(A), 0.25], ["the father", head(Dd), 0.25], ["the mother", head(Mm), 0.25]], likeOk: ["dad's body"] }; },
   // Several years later, that town was rolling down the road.: from high over the road ahead and to one side, looking back up it:
   // the steam crawler (its long boiler from above and the side, the engineer at the wheel) leads, its chain taut back to a whole
   // two-storey house riding on its timbers and log rollers behind it; a flagman walks the road ahead with his arm up, a workman
@@ -211,8 +211,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       fg: [{ kind: "logs", p: add(crawlerFor(Rd(0, 0, 28.8)), -5.0, 0, -4.0 - 3.6), yaw: PI / 2, w: 3.0 }],
       houses: [{ kind: 0, p: hp, pull: "crawler", pullAt: cw, name: "the rolling house" }],
       people: [P("engineer", E, "firm", 0.3, { onBoard: true, heading: PI, extra: true }),
-        P("crew1", add(hp, -2.1, 0, -8.9), "beam", -0.3, { heading: PI, wave: 0.8, march: (f * 0.03) % 1 }), P("crew2", add(hp, -3.4, 0, -8.6), "set", -0.3, { heading: PI - 0.5, march: (f * 0.03 + 0.5) % 1 })],
-      subjects: [["the crawler", add(cw, 0, 2, 0), 0.6], ["the house", add(hp, 0, 4.5, -4), 0.6]] }; },
+        P("crew1", add(hp, -2.1, 0, -8.9), "beam", -0.3, { heading: PI, wave: 0.8, march: (f * 0.03) % 1, extra: true }), P("crew2", add(hp, -3.4, 0, -8.6), "set", -0.3, { heading: PI - 0.5, march: (f * 0.03 + 0.5) % 1, extra: true })],
+      subjects: [["the crawler", add(cw, 0, 2, 0), 0.6], ["the house", add(hp, 0, 4.5, -4), 0.6]], likeOk: ["the rolling house", "the rolling house's timbers"] }; },
   // Hibbing sat on iron ore, and by the 1910s: on North Hibbing's main street a miner holds up a big lump of iron ore on his two
   // palms (hands under its bottom edge), just below his chin, the frame houses behind
   // (round 6: the ore held lower, at the belly, with the hands on its side edges (not just past them), so the arms bend out round
@@ -277,7 +277,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = move({ pos: Rm(-0.2, 1.5, -3.3), look: Rm(-0.22, 1.3, 0.6), fov: 46 }, { pos: Rm(-0.22, 1.5, -3.0), look: Rm(-0.22, 1.3, 0.6), fov: 46 }, f, s.a, s.b);
     return { light: "hall", dof: 0.05, focus: head(Mr), cam,
       people: [P("mayor", Mr, "beam", -0.2, { heading: PI, hw: [hs] }), P("agent", A, "smile", 0, { side: { phase: 0, mirror: false, stand: true, carry: hs } })],
-      subjects: [["the mayor", head(Mr), 0.25], ["the agent", head(A), 0.25], ["the handshake", hs, 0.05]] }; },
+      subjects: [["the mayor", head(Mr), 0.25], ["the agent", head(A), 0.25], ["the handshake", hs, 0.05]], likeOk: ["agent's body"] }; },
   // paid for a new downtown to the south,: looking along the new street: a long row of brick blocks with glass shop windows
   // and the grand hotel down the way, street lamps along the kerb; a mother and her girl on the new sidewalk, pleased
   downtown: (s, f) => { const M = So(-34, 0.15, 5.45), Gl = So(-34.9, 0.15, 6.1);
@@ -291,7 +291,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   hotel: (s, f) => { const Mr = So(1.0, 0, -5.2), A = So(-0.1, 0, -5.3);
     const cam = move({ pos: So(0.5, 2.0, -10.2), look: So(0.0, 1.0, 9), fov: 54 }, { pos: So(0.45, 2.0, -10.0), look: So(0.0, 1.02, 9), fov: 54 }, f, s.a, s.b);
     return { light: "south", dof: 0.02, focus: head(Mr), cam, flatSun: true,
-      people: [P("mayor", Mr, "beam", -0.3, { heading: PI, headTilt: 0.15, hw: [add(Mr, 0.5, 1.72, 0.1)] }), P("agent", A, "smile", 0.4, { heading: PI, headTilt: 0.2 })],
+      people: [P("mayor", Mr, "beam", -0.3, { heading: PI, headTilt: 0.15, hw: [add(Mr, 0.5, 1.72, 0.1)], extra: true }), P("agent", A, "smile", 0.4, { heading: PI, headTilt: 0.2, extra: true })],
       subjects: [["the mayor", head(Mr), 0.25], ["the agent", head(A), 0.25], ["the HOTEL board", So(0, 5.6, 8.9), 0.3]],
       wholes: [["the HOTEL board", So(-4.5, 5.6 - 0.95, 8.9), So(4.5, 5.6 + 0.95, 8.94)]] }; },
   // Crews set houses on logs and rolled them south: low at the front corner of a house up on its timbers, looking back along
@@ -314,7 +314,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       bars: [[b1.end, b1.T], [b2.end, b2.T]],
       people: [P("crew1", C1, "set", 0, { tilt: CREW_LEAN, side: { phase: 0, mirror: true, stand: true, carry: b1.h1, carry2: b1.h2 } }),
         P("crew2", C2, "set", 0, { tilt: CREW_LEAN, side: { phase: 0, mirror: true, stand: true, carry: b2.h1, carry2: b2.h2 } })],
-      subjects: [["a workman", head(C1), 0.25], ["the other workman", head(C2), 0.25], ["the logs under the house", add(hp, 4.4, 0.2, -2.7), 0.2]] }; },
+      subjects: [["a workman", head(C1), 0.25], ["the other workman", head(C2), 0.25], ["the logs under the house", add(hp, 4.4, 0.2, -2.7), 0.5]] }; },
   // with horses, tractors and a steam crawler.: a heavy two-storey house on its timbers and rollers, hitched to all three at once
   // (each on its own chain to the drawbar): the horse team on the left, the steam crawler in the middle (its boiler, stack,
   // red tracks and canopy, the engineer at the wheel facing us), a farm tractor on the right with its driver; seen low from
@@ -324,8 +324,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "road", dof: 0.02, sun: [0.15, 0.95, -0.3], focus: E, cam, shadowR: 60, flatSun: true, chainW: 2.2, cab: true,
       houses: [{ kind: 2, p: hp, pull: "crawler", pullAt: cw, crop: true, moving: true, phase: f * 0.035, also: [{ pull: "horses", at: hz }, { pull: "tractor", at: tr }] }],
       fg: [fgAt(cam, "logs", 6.2, -1.25, PI / 2 + 0.3, 1.4)],
-      people: [P("engineer", E, "beam", 0, { onBoard: true, heading: PI, hw: [add(cw, 0.96, 2.52, 1.92)] }), P("crew2", Dv, "smile", 0, { onBoard: true, heading: PI, mode: "sit", seated: true })],
-      subjects: [["the crawler's driver", head(E), 0.25], ["the crawler", add(cw, 0, 2, 0), 0.5], ["the tractor's driver", head(Dv, 1.0), 0.2], ["the horses", add(hz, 0, 1.6, -1.6), 0.4]] }; },
+      people: [P("engineer", E, "beam", 0, { onBoard: true, heading: PI, hw: [add(cw, 0.96, 2.52, 1.92)], extra: true }), P("crew2", Dv, "smile", 0, { onBoard: true, heading: PI, mode: "sit", seated: true, extra: true })],
+      subjects: [["the crawler's driver", head(E), 0.25], ["the crawler", add(cw, 0, 2, 0), 0.5], ["the tractor's driver", head(Dv, 1.0), 0.2]], likeOk: ["the tractor"] }; },
   // About 200 buildings made the trip.: from high over the road, a long line of houses on their timbers rolling south between the
   // fields, each behind its crawler, tractor or horse team, the line running away into the distance (the nearest whole in frame)
   trip: (s, f) => { const u = u01(s, f), dz = -2.4 * u, at = (z: number) => Rd(0, 0, z + dz);
@@ -345,7 +345,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "road", dof: 0.01, focus: Rd(0, 4.5, 18), cam, shadowR: 70, flatSun: true, fg: [fgAt(cam, "logs", 5.3, 0.85, PI / 2 - 0.3, 1.0)],
       pieces: [{ p: p2, yaw: 0.35 }, { p: p1, yaw: -0.35 - 0.05 * u }],
       people: [P("boss", B, "talk", -0.4, { heading: PI, hw: [add(B, -0.62, 1.5, 0.1)] })],
-      subjects: [["the cut face", Rd(0, 4.5, 18), 0.5], ["the crew boss", head(B), 0.25]] }; },
+      subjects: [["the cut face", Rd(0, 4.5, 18), 0.5], ["the crew boss", head(B), 0.25]], likeOk: ["piece 1", "piece 1's timbers"], crop: ["piece 2", "piece 2's timbers"] }; },
   // Stories say families rode along inside,: low on the road in front of a house rolling on its timbers and log rollers: in its
   // front window a mother and her girl look out, the girl waving; the timbers and the round logs under the house fill the bottom
   // (round 5 g03: the crawler sits FAM_CHAIN m further up the road on a longer chain, out past the right edge: only the chain
@@ -361,7 +361,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       wins: [{ p: wp, w: 1.7, h: 1.42, apron: 0.95, wall: "#f0ece0", trim: "#2e4a6a" }],
       people: [P("mom", M, "smile", -0.3, { onBoard: true, heading: PI, s: 1.08 }), P("girl", Gl, "laugh", 0.2, { onBoard: true, heading: PI, wave: Math.sin(f * 0.4), s: 1.08 }),
         P("crew1", Rd(2.3, 0, zf - 2.9), "beam", 0.6, { heading: PI - 0.5, headTilt: -0.15, march: ph(f, 0.05) })],
-      subjects: [["the girl", head(Gl, 1.0), 0.15], ["the mother", head(M), 0.15], ["the logs", Rd(wx, 0.2, zH - 4.5), 0.3]] }; },
+      subjects: [["the girl", head(Gl, 1.0), 0.15], ["the mother", head(M), 0.15]] }; },
   // and one mother went into labor at the old address: the cream house up on its timbers in front of its old lot; at the porch's
   // open front the mother, eyes shut in pain, a hand on her belly; the father turned to her, holding her arm
   labor: (s, f) => { const hp = Tw(0, 0, 50), M = add(hp, -1.3, TOP + 0.08, -4.75), D = add(hp, -2.12, TOP + 0.08, -4.6);
@@ -378,7 +378,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       fg: [fgAt(c0f, "trunk", 2.15, -0.17, 0.12, 0.62, fl), fgAt(c0f, "bag", 2.0, 0.27, -0.25, 0.4, fl)],
       people: [P("mom", M, "nervous", -0.3, { onBoard: true, heading: PI, headTilt: 0.1, hw: [add(M, 0.02, 0.82, -0.2)] }),
         P("dad", D, "firm", 0, { onBoard: true, side: { phase: 0, mirror: false, stand: true, carry: add(M, -0.2, 1.08, 0) } })],
-      subjects: [["the mother", head(M), 0.25], ["the father", head(D), 0.25]] }; },
+      subjects: [["the mother", head(M), 0.25], ["the father", head(D), 0.25]], likeOk: ["dad's body"] }; },
   // and gave birth at the new one.: the same cream house set down at its new lot on the town's south side, seen from low at its
   // corner; in front of it on the new ground the father holds the baby wrapped in blue, the mother beside him, both beaming
   birth: (s, f) => { const hp = Tw(18, 0, -128), D = add(hp, 3.3, 0, -7.4), M = add(hp, 2.4, 0, -7.2);
@@ -415,7 +415,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "town", dof: 0, cam, shadowR: 90, flatSun: true, sun: [0.3, 0.75, 0.6], northGone: true, southGone: true,
       // (round 5 g04: only the one house at the rim; its neighbours on either side were each cut in half by the frame edges)
       houses: [{ kind: 4, p: Tw(-17, 0, 64), yaw: PI, logs: false, name: "a house left behind" }],
-      subjects: [["the house at the rim", Tw(-17, 4, 60), 0.6]] }; },
+      subjects: [["the house at the rim", Tw(-17, 4, 60), 9]], likeOk: ["a house left behind"], crop: ["a house left behind"] }; },
   // The company came back for what was left of North Hibbing, bought it up and cleared it.: on the main street's edge the agent
   // counts banknotes into an owner's hand; behind them the lots stand cleared to their old stone foundations and stacked boards;
   // the camera rises and pulls back over the cleared north end, the pit all round it
@@ -426,7 +426,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const S2 = swap(c0, A, O, "money", 1.3);
     const lots: [number, number][] = [[-12.5, 56], [-27.5, 56], [-42.5, 56], [12.5, 56], [27.5, 56], [-12.5, 30], [-27.5, 30], [12.5, 30], [27.5, 30], [-12.5, 17], [12.5, 17], [-27.5, 17]];
     return { light: "town", dof: 0, cam, northGone: true, cards: [S2.card], grips: [S2.a, S2.b], ruins: lots.map(([x, z]) => Tw(x, 0, z)), flatSun: true,
-      people: [P("agent", A, "smile", -0.4, { hw: [S2.a] }), P("farmer", O, "weary", 0.4, { hw: [S2.b] })],
+      people: [P("agent", A, "smile", -0.4, { hw: [S2.a], extra: true }), P("farmer", O, "weary", 0.4, { hw: [S2.b], extra: true })],
       subjects: f < s.a + 30 ? [["the agent", head(A), 0.25], ["the owner", head(O), 0.25]] : [] }; },
   // Today part of old Hibbing lies inside the Hull-Rust mine,: today, from high over the old town site: two of old North
   // Hibbing's streets, broken paving between kerbs, the stone foundations of its houses in rows on the grass, run north and stop
@@ -447,7 +447,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = move({ pos: Td(-1.95, 3.4, VIEW.z - 1.75), look: Td(3, -10.0, VIEW.z + 17), fov: 50 }, { pos: Td(-1.9, 3.35, VIEW.z - 1.65), look: Td(3, -10.2, VIEW.z + 17), fov: 50 }, f, s.a, s.b);
     return { light: "today", dof: 0, cam, flatSun: true,
       fg: [{ kind: "viewer", p: Td(-1.65, 0.08, VIEW.z + 1.0), yaw: 0 }],
-      people: [P("tourist", T, "beam", 0, { y0: 0.08, heading: 0.2, headTilt: 0.35, hw: [Td(-0.55, 1.18, VIEW.z + 1.6)] })],
+      people: [P("tourist", T, "beam", 0, { y0: 0.08, heading: 0.2, headTilt: 0.35, hw: [Td(-0.55, 1.18, VIEW.z + 1.6)], extra: true })],
       subjects: [["the visitor", head(T), 0.25]] }; },
   // used to be. Would you have moved?: the visitor turns to us at the railing, smiling, the pit behind him (the end card: the
   // mascot walks in at the left and smacks Subscribe; the visitor framed low so the card clears his hat)

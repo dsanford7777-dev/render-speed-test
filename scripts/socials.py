@@ -25,8 +25,8 @@ upload.json fields read here (all optional):
   "socials": false            do not post this video to Facebook or Instagram
   "socialCaption": "..."      caption for both; default = title (without #shorts) + first
                               paragraph of the description + the sponsor plug's paragraph, if any,
-                              + the YouTube handle. Plug links are tagged ?ref=fb on Facebook and shown
-                              as the plain address on Instagram (scripts/plug_links.py)
+                              + the YouTube handle. Plug links are the normal untagged link on Facebook and
+                              the plain address on Instagram (the /yt pages are YouTube only) (scripts/plug_links.py)
   "aiLabel": false            do not mark the posts as AI-made (default: marked, like
                               containsSyntheticMedia on YouTube)
 """
@@ -108,8 +108,8 @@ def caption_for(cfg: dict, channel: str) -> str:
     parts = [title]
     if first and first != title:
         parts.append(first)
-    # the sponsor plug's paragraph (link tracking, Daniel, Dec 11 2026): post_facebook tags it ?ref=fb,
-    # Instagram shows the plain address (captions aren't clickable; the bio link is ?ref=ig)
+    # the sponsor plug's paragraph (link tracking, Daniel, Dec 11 2026): post_facebook gives it the normal
+    # link (no /yt, no tag), Instagram the plain address (captions aren't clickable)
     plug = [p.strip() for p in cfg.get("description", "").split("\n\n") if plug_links.has_link(p)]
     if plug and plug[0] not in parts:
         parts.append(plug[0])
@@ -184,7 +184,7 @@ def facebook_video(k: dict, video: str, entry: dict, caption: str, title: str, w
 
 
 def post_facebook(k: dict, video: str, entry: dict, when: int | None) -> str:
-    entry = {**entry, "caption": plug_links.tag(entry["caption"], "fb")}  # plug links name Facebook
+    entry = {**entry, "caption": plug_links.tag(entry["caption"], "fb")}  # plug links: normal link, not the YouTube /yt page
     secs = duration(video)
     if secs <= REEL_MAX_SECONDS:
         vid = facebook_reel(k, video, entry["caption"], when, entry.get("ai", True))

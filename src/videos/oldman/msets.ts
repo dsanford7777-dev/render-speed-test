@@ -396,7 +396,7 @@ const buildScar = (): THREE.Group => { const G = new THREE.Group();
  *  Round-4 g14 (contact review 3, fault 25: brown posts and grained plates read as wooden boards on posts): a thin dark steel
  *  pipe on a square base plate with four bolt heads, a flat steel bar up into the plate, and two hex bolt heads through the
  *  plate on each face where it is bolted to the bar */
-const buildProfiler = (h: number): THREE.Group => { const G = new THREE.Group(), steel = M("omPost2", "#3c3b3a"), bolt = M("omBolt2", "#34322f");
+const buildProfiler = (h: number): THREE.Group => { const G = new THREE.Group(), steel = M("omPost2", "#3c3b3a"), bolt = M("omBolt3", "#8f5530");
   G.add(new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.05, h, 12).translate(0, h / 2, 0), steel));
   G.add(new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.03, 0.34).translate(0, 0.015, 0), M("omPostBase2", "#4a4744")));
   for (const [bx, bz] of [[-0.12, -0.12], [0.12, -0.12], [-0.12, 0.12], [0.12, 0.12]]) G.add(new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.022, 6).translate(bx, 0.04, bz), steel));
