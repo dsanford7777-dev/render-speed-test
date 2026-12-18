@@ -43,27 +43,6 @@
   },
   {
     "channel": "ai",
-    "videoId": "GtawJvFcAwY",
-    "release": "Hunger-20261211-0252",
-    "publishAt": "2027-01-27T16:00:00Z",
-    "comment": "So who let them starve?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "THAFtIYbTgA",
-    "release": "HungerGrocer-20261211-0315",
-    "publishAt": "2027-01-27T22:00:00Z",
-    "comment": "Generous, or just good business?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "k6Xpp0JTpag",
-    "release": "HungerGus-20261211-0353",
-    "publishAt": "2027-01-28T01:00:00Z",
-    "comment": "With nobody watching, would you have done it?"
-  },
-  {
-    "channel": "ai",
     "videoId": "2E5G29lUAnw",
     "release": "Draft-20261212-2302",
     "publishAt": "2026-12-21T16:00:00Z",
@@ -166,5 +145,26 @@
     "release": "Hibbing-20261217-1751",
     "publishAt": "2026-12-20T16:00:00Z",
     "comment": "Would you have moved?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "bGJwA_SPL5k",
+    "release": "Hunger-20261214-0946",
+    "publishAt": "2027-01-27T16:00:00Z",
+    "comment": "So who let them starve?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "cXpq9X2EOd8",
+    "release": "HungerGrocer-20261214-0932",
+    "publishAt": "2027-01-27T22:00:00Z",
+    "comment": "Generous, or just good business?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "9c1MHdBZ7C8",
+    "release": "HungerGus-20261214-0935",
+    "publishAt": "2027-01-28T01:00:00Z",
+    "comment": "With nobody watching, would you have done it?"
   }
 ]
