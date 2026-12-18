@@ -43,6 +43,10 @@ def main() -> None:
     for key in ("title", "description"):
         if not cfg.get(key):
             fail(f"upload.json needs \"{key}\"")
+    # Daniel, Dec 17 2026: every video and Short gets one comment from the channel that sparks conversation
+    # (usually a question for viewers). Refuse the upload rather than let one go out without it.
+    if not str(cfg.get("comment", "")).strip():
+        fail("upload.json needs \"comment\": one channel comment that sparks conversation, e.g. a question for viewers")
     # link tracking (Daniel, Dec 11 2026): links to his sites in a YouTube description become the /yt page
     cfg["description"] = plug_links.tag(cfg["description"], "yt")
     if len(cfg["title"]) > 100:
