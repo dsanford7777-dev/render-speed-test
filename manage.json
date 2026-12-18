@@ -1,9 +1,8 @@
 [
   {
-    "channel": "shorts",
-    "videoId": "hVtV4zXzdjA",
-    "action": "replace_text",
-    "find": "the New York Times of November 19, 1883",
-    "replace": "the New York Times (November 1883)"
+    "channel": "ai",
+    "videoId": "k6Xpp0JTpag",
+    "action": "delete",
+    "title": "The Police Died on Day 8. The Next Turn, This AI Started Robbing the Grocer #ai #shorts"
   }
 ]
