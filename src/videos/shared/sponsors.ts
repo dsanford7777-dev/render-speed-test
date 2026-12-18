@@ -22,7 +22,7 @@ export type Sponsor = {
   tagline: string;       // shown under the logo
   url: string[];         // the address as shown on the card, one entry per line
   qrUrl: string;         // where the QR code goes (scripts/sponsor_qr.py)
-  link: string;          // the plain link; descriptions and posts use sponsorLink(id, platform) (tagged ?ref=)
+  link: string;          // the plain link; descriptions and posts use sponsorLink(id, platform) (YouTube gets the /yt page)
   logo: string;          // staticFile path
   logoW: number;         // logo box on the card, px (portrait 1080 wide)
   logoH: number;
@@ -87,13 +87,14 @@ export const SPONSORS: Record<SponsorId, Sponsor> = {
  *  in PRODUCTION.md ("Sponsor spots"). */
 export const ROTATION: SponsorId[] = ["axon", "healthcareready", "fourpines"];
 
-/** Link tracking (Daniel, Dec 11 2026): every written plug link names its platform. yt = YouTube description and
- *  comment, fb = Facebook post, ig = Instagram bio link (captions aren't clickable). The video itself shows and says
- *  the plain address. e.g. https://axonlearningco.com/?ref=yt, https://axonlearningco.com/healthcareready?ref=fb */
+/** Link tracking (Daniel, Dec 17 2026): YouTube descriptions and comments use the /yt page (Axon Learning and
+ *  Healthcare Ready: https://axonlearningco.com/yt, Four Pines: https://fourpinesdigital.com/yt) so YouTube clicks
+ *  count separately. Facebook, Instagram and everywhere else use the normal link, untagged. The video itself shows
+ *  and says the plain address. */
 export type RefPlatform = "yt" | "fb" | "ig";
 export const sponsorLink = (id: SponsorId, platform: RefPlatform) => {
   const l = SPONSORS[id].link;
-  return `${l.split("/").length > 3 ? l : l + "/"}?ref=${platform}`;
+  return platform === "yt" ? `${l.split("/").slice(0, 3).join("/")}/yt` : l;
 };
 
 /** Description and pinned-comment text (links aren't clickable on Shorts, but the address still shows). */

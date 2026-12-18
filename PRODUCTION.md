@@ -997,21 +997,21 @@ composition `SponsorPreview`.
   the same tempo (it times the captions). `render.yml` uses `mix.m4a` over `voice.mp3`. Run it again whenever align
   rewrites `SEG_TIMES`. (Dec 9 takes: `line-dec9.mp3`, `line-full.mp3`; not used.)
 - **Description and pinned comment:** add `sponsorText(id)` from `sponsors.ts` as its own paragraph, e.g. "This episode
-  is brought to you by Healthcare Ready: https://axonlearningco.com/healthcareready?ref=yt".
-- **Link tracking (Daniel, Dec 11 2026):** every written plug link names its platform; the video itself says and shows
-  the plain address (typed-in visits can't be tracked, and that's fine). Use the sponsor's own site
-  (axonlearningco.com, /healthcareready, or fourpinesdigital.com):
-  - YouTube description and comments: `https://axonlearningco.com/?ref=yt` (`sponsorLink(id, "yt")`)
-  - Facebook post: `?ref=fb`; Instagram: captions aren't clickable, so the caption shows the plain address and the
-    bio link carries `?ref=ig` (the bio holds one link: `https://axonlearningco.com/?ref=ig`).
-  - Done in code (`scripts/plug_links.py`): `youtube_upload.py` and `youtube_comment.py` tag any bare link to these
-    sites with `?ref=yt`; `socials.py` adds the plug paragraph to the caption, tags it `?ref=fb` on Facebook and
-    shows the plain address on Instagram. When posting by hand (Chrome, Composio, vidIQ), write the tags yourself.
+  is brought to you by Healthcare Ready: https://axonlearningco.com/yt".
+- **Link tracking (Daniel, Dec 17 2026; replaces the Dec 11 `?ref=` tags):** the video itself says and shows the
+  plain address. Written links:
+  - YouTube descriptions and comments: `https://axonlearningco.com/yt` (Axon Learning AND Healthcare Ready) or
+    `https://fourpinesdigital.com/yt` (Four Pines Digital) (`sponsorLink(id, "yt")`). `/yt` is for YouTube only, so
+    YouTube clicks count separately.
+  - Facebook, Instagram and everywhere else: the normal link, no tag: `https://axonlearningco.com`,
+    `https://fourpinesdigital.com` (Healthcare Ready keeps `/healthcareready` off YouTube); Instagram captions show the
+    plain address.
+  - Done in code (`scripts/plug_links.py`): `youtube_upload.py` and `youtube_comment.py` turn any link to these sites
+    into the `/yt` page; `socials.py` adds the plug paragraph with the normal link. When posting by hand (Chrome,
+    Composio, vidIQ), write the right link yourself.
   - Already uploaded: manage.json `{"channel": "ai", "action": "tag_links", "ref": "yt", "dryRun": true}` lists
-    untagged links on every upload (public ones only with `"includePublic": true`); drop `dryRun` to fix them.
-  - Results: Cloudflare Web Analytics does NOT log query strings (its FAQ), so `?ref=` won't show there. Use its
-    Referrer view instead (youtube.com, facebook.com / l.facebook.com, instagram.com / l.instagram.com) compared with
-    the site's usual daily visits; the tags show up in any tool that reads query strings.
+    links to switch (public videos are skipped unless `"includePublic": true`; Daniel's Dec 17 choice: scheduled
+    videos only); drop `dryRun` to fix them.
   Links in Shorts descriptions and comments are not clickable (YouTube help 13748639), so the card's address and QR
   code do the work. Tick YouTube's "Includes paid promotion" box on every video with a sponsor spot or one of Daniel's brands in it
   (Daniel, Dec 10 2026): put `"paidPromotion": true` in its upload.json (youtube_upload.py sets it after the upload and

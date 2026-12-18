@@ -43,7 +43,7 @@ def main() -> None:
     for key in ("title", "description"):
         if not cfg.get(key):
             fail(f"upload.json needs \"{key}\"")
-    # link tracking (Daniel, Dec 11 2026): links to his sites in a YouTube description carry ?ref=yt
+    # link tracking (Daniel, Dec 11 2026): links to his sites in a YouTube description become the /yt page
     cfg["description"] = plug_links.tag(cfg["description"], "yt")
     if len(cfg["title"]) > 100:
         fail(f"title is {len(cfg['title'])} characters; YouTube allows 100")
