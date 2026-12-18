@@ -26,7 +26,7 @@ Reads manage.json: a list of actions, run in order:
       under a comment the channel already answered, unless a reply of the channel's there already has the
       text's link (or, with no link, the same text).
   {"channel": ..., "action": "tag_links", "ref": "yt", "dryRun": true}
-      link tracking (Daniel, Dec 11 2026): tags the links to Daniel's sites in descriptions with ?ref=yt
+      link tracking (Daniel, Dec 11 2026): switches the links to Daniel's sites in descriptions to the /yt pages
       (scripts/plug_links.py), on every upload or only "videoIds"; public videos only with "includePublic": true
   {"channel": ..., "action": "list_unanswered"}
       no videoId: goes through every public video on the channel and prints, in full, each top-level comment
@@ -125,7 +125,7 @@ def threads(yt, vid):
 
 def tag_links(yt, ch, it):
     """{"channel": "ai", "action": "tag_links", "ref": "yt", "dryRun": true}: goes through every upload (or only
-    "videoIds") and tags the links to Daniel's sites in its description (link tracking, Daniel, Dec 11 2026).
+    "videoIds") and switches the links to Daniel's sites in its description to the /yt pages (link tracking, Daniel, Dec 17 2026).
     Public videos are only touched with "includePublic": true. Prints each change; "dryRun" changes nothing."""
     ref = it.get("ref", "yt")
     ids = it.get("videoIds")
