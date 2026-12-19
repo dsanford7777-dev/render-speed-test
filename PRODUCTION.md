@@ -1004,8 +1004,8 @@ composition `SponsorPreview`.
     `https://fourpinesdigital.com/yt` (Four Pines Digital) (`sponsorLink(id, "yt")`). `/yt` is for YouTube only, so
     YouTube clicks count separately.
   - Facebook, Instagram and everywhere else: the normal link, no tag: `https://axonlearningco.com`,
-    `https://fourpinesdigital.com` (Healthcare Ready keeps `/healthcareready` off YouTube); Instagram captions show the
-    plain address.
+    `https://fourpinesdigital.com` (Healthcare Ready has no site of its own, so it also gets `https://axonlearningco.com`; Daniel, Dec 18);
+    Instagram captions show the plain address.
   - Done in code (`scripts/plug_links.py`): `youtube_upload.py` and `youtube_comment.py` turn any link to these sites
     into the `/yt` page; `socials.py` adds the plug paragraph with the normal link. When posting by hand (Chrome,
     Composio, vidIQ), write the right link yourself.

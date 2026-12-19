@@ -2,8 +2,8 @@
 
   YouTube description and comments  https://axonlearningco.com/yt  (Axon Learning AND Healthcare Ready)
                                     https://fourpinesdigital.com/yt (Four Pines Digital)
-  Facebook, Instagram, everywhere   the normal link, no tag: https://axonlearningco.com (Healthcare Ready keeps its
-                                    /healthcareready page), https://fourpinesdigital.com
+  Facebook, Instagram, everywhere   the normal link, no tag: https://axonlearningco.com (Healthcare Ready has no
+                                    site of its own, so it gets the Axon home page), https://fourpinesdigital.com
 The /yt pages exist only so YouTube clicks can be counted separately. The video itself says and shows the plain
 address. Used by youtube_manage.py (tag_links) and socials.py."""
 import re
@@ -31,8 +31,7 @@ def tag(text, ref):
         path = u[u.index(host) + len(host):].split("?")[0].rstrip("/")
         if ref == "yt":
             return f"https://{host}/yt{tail}"
-        if path == "/yt":
-            path = ""
+        path = ""  # off YouTube: the site's home page (Healthcare Ready has no site of its own; Daniel, Dec 18)
         return f"https://{host}{path}{tail}"
     return ANY2.sub(sub, text)
 

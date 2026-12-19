@@ -94,7 +94,8 @@ export const ROTATION: SponsorId[] = ["axon", "healthcareready", "fourpines"];
 export type RefPlatform = "yt" | "fb" | "ig";
 export const sponsorLink = (id: SponsorId, platform: RefPlatform) => {
   const l = SPONSORS[id].link;
-  return platform === "yt" ? `${l.split("/").slice(0, 3).join("/")}/yt` : l;
+  const site = l.split("/").slice(0, 3).join("/");
+  return platform === "yt" ? `${site}/yt` : site; // Healthcare Ready has no site of its own: Axon home page (Daniel, Dec 18)
 };
 
 /** Description and pinned-comment text (links aren't clickable on Shorts, but the address still shows). */
