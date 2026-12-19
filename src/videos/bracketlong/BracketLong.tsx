@@ -18,7 +18,7 @@ import { sponsorBreak, SponsorBreak, OutsideSpot } from "../shared/SponsorSpot";
 import { OUT } from "./world";
 
 /** the sponsor spot (v3): before segment 39 ("All 4 flipped the committee"); 275 = len from scripts/sponsor_mix.py (tempo 1.0) */
-export const SP = sponsorBreak("fourpines", SEG_TIMES, 39, 275, 1.0);
+export const SP = sponsorBreak("fourpinesDec10", SEG_TIMES, 39, 275, 1.0);
 export const BRACKETLONG_FRAMES = TOTAL + SP.len;
 
 export const BracketLong: React.FC = () => {
