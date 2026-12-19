@@ -990,7 +990,9 @@ composition `SponsorPreview`.
   with `TOTAL + SP.len` frames. Everything inside SponsorBreak must take its frame from `useCurrentFrame()` (not from a
   prop computed outside it), so it sees the episode's own clock. Frame and framing checks count on the longer clock.
 - **Sound:** one take per sponsor (Aaron Gerard, eleven_v4, Dec 10 2026) in `public/sponsors/<id>/line.mp3`, with
-  ElevenLabs' word timings in `sponsors.ts` (`words`). Never generate them again for an episode. After align, run
+  ElevenLabs' word timings in `sponsors.ts` (`words`). Never generate them again for an episode. Four Pines was re-recorded Dec 18 2026
+  without "local" (Daniel: "Where it says local businesses just say businesses"): new episodes use `fourpines`; the
+  old take stays as `fourpinesDec10` only for episodes already mixed with it (Dream, BracketLong). After align, run
   `python3 scripts/sponsor_mix.py <Comp> <id> <k> <tempo>` (tempo = the voice's tempo in the Align log, e.g. 1.12). It
   writes `public/<comp>/mix.m4a` (the voice with the line spliced in 3 frames into the spot, read at the episode's
   speed and loudness, 0.25 s after it) and prints `at len`; use `sponsorBreak("<id>", SEG_TIMES, k, len, tempo)` with

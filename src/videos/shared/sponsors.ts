@@ -13,7 +13,12 @@
 // the spot uses only the first sentence, "This episode is brought to you by <name>." (line.mp3, cut from the same take
 // at its first pause: Axon 3.10 s, Healthcare Ready 2.84 s, Four Pines 3.00 s). scripts/sponsor_mix.py speeds a line up
 // to the episode's tempo and prints the spot's length. Change a `say` only together with a new take.
-export type SponsorId = "axon" | "healthcareready" | "fourpines";
+// Dec 18 2026 (Daniel): "Where it says local businesses just say businesses", for all future videos; videos already
+// made keep the old line. New Four Pines take: Aaron Gerard, eleven_v4, flow VpCHLPNTUUSA1rH2ytWs, 71 credits, 8.6 s;
+// `words` from ElevenLabs Scribe on that take. The Dec 10 take with "local" is line-dec10-local.mp3 and lives on as
+// `fourpinesDec10`, used only by episodes mixed with it (Dream, BracketLong), so a re-render of those still matches
+// their audio. New episodes use "fourpines".
+export type SponsorId = "axon" | "healthcareready" | "fourpines" | "fourpinesDec10";
 
 export type Sponsor = {
   id: SponsorId;
@@ -31,6 +36,8 @@ export type Sponsor = {
   /** the line's words, [word, start s, end s] on the take after sponsor_mix.py's trimming at tempo 1 (written by
    *  scripts/sponsor_words.py); the spot's captions. Missing = no captions during the spot. */
   words?: [string, number, number][];
+  /** QR image (staticFile path); default sponsors/<id>/qr.png */
+  qr?: string;
 };
 
 /** frames between the spot's first frame and the line's first word (scripts/sponsor_mix.py LEAD: keep them equal) */
@@ -70,6 +77,20 @@ export const SPONSORS: Record<SponsorId, Sponsor> = {
   fourpines: {
     id: "fourpines",
     name: "Four Pines Digital",
+    say: "Before we reveal the results, this video is brought to you by Four Pines Digital, where businesses see a free demo of their new website first.",
+    words: [["Before", 0, 0.4], ["we", 0.48, 0.56], ["reveal", 0.64, 0.96], ["the", 1.0, 1.04], ["results,", 1.36, 1.92], ["this", 2.0, 2.16], ["video", 2.24, 2.56], ["is", 2.64, 2.72], ["brought", 2.8, 3.04], ["to", 3.08, 3.12], ["you", 3.2, 3.28], ["by", 3.36, 3.52], ["Four", 3.6, 3.76], ["Pines", 3.84, 4.16], ["Digital,", 4.24, 4.88], ["where", 4.96, 5.04], ["businesses", 5.12, 5.68], ["see", 5.76, 5.84], ["a", 5.92, 6.0], ["free", 6.08, 6.32], ["demo", 6.48, 6.64], ["of", 6.72, 6.8], ["their", 6.92, 7.04], ["new", 7.12, 7.2], ["website", 7.52, 7.84], ["first.", 8.08, 8.64]],
+    tagline: "Websites for businesses.\nSee a free demo first.",
+    url: ["fourpinesdigital.com"],
+    qrUrl: "https://fourpinesdigital.com/" + UTM,
+    link: "https://fourpinesdigital.com",
+    logo: "sponsors/fourpines/logo.png",
+    logoW: 470, logoH: 344,
+    nameUnderLogo: false,
+    accent: "#2f6b3a",
+  },
+  fourpinesDec10: {
+    id: "fourpinesDec10",
+    name: "Four Pines Digital",
     say: "Before we reveal the results, this video is brought to you by Four Pines Digital, where local businesses see a free demo of their new website first.",
     words: [["Before", 0, 0.34], ["we", 0.42, 0.5], ["reveal", 0.58, 0.9], ["the", 0.94, 0.98], ["results,", 1.3, 1.86], ["this", 1.94, 2.1], ["video", 2.18, 2.5], ["is", 2.58, 2.66], ["brought", 2.7, 2.9], ["to", 2.94, 2.98], ["you", 3.06, 3.14], ["by", 3.22, 3.46], ["Four", 3.54, 3.62], ["Pines", 3.78, 4.1], ["Digital,", 4.18, 4.82], ["where", 4.9, 4.98], ["local", 5.14, 5.3], ["businesses", 5.38, 5.94], ["see", 6.02, 6.1], ["a", 6.18, 6.26], ["free", 6.34, 6.58], ["demo", 6.74, 6.9], ["of", 6.98, 7.06], ["their", 7.18, 7.3], ["new", 7.38, 7.46], ["website", 7.78, 8.1], ["first.", 8.18, 8.9]],
     tagline: "Websites for local businesses.\nSee a free demo first.",
@@ -78,6 +99,7 @@ export const SPONSORS: Record<SponsorId, Sponsor> = {
     link: "https://fourpinesdigital.com",
     logo: "sponsors/fourpines/logo.png",
     logoW: 470, logoH: 344,
+    qr: "sponsors/fourpines/qr.png",
     nameUnderLogo: false,
     accent: "#2f6b3a",
   },
