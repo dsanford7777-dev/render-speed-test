@@ -108,7 +108,7 @@ const Flyer: React.FC<{ id: SponsorId; t: number; out?: number; wide?: boolean }
           </div>
         ) : <Img src={staticFile(s.logo)} style={{ width: s.logoW * k, height: s.logoH * k, objectFit: "contain" }} />}
         <div style={{ fontWeight: 700, fontSize: 29, lineHeight: 1.22, textAlign: "center", marginTop: 14, color: "#2c2433", whiteSpace: "pre-line" }}>{s.tagline}</div>
-        <Img src={staticFile(`sponsors/${s.id}/qr.png`)} style={{ width: 290, height: 290, marginTop: 18, border: `5px solid ${INK}`, borderRadius: 12, imageRendering: "pixelated" }} />
+        <Img src={staticFile(s.qr ?? `sponsors/${s.id}/qr.png`)} style={{ width: 290, height: 290, marginTop: 18, border: `5px solid ${INK}`, borderRadius: 12, imageRendering: "pixelated" }} />
         <div style={{ marginTop: 14, display: "flex", flexDirection: "column", alignItems: "center" }}>
           {s.url.map((u, i) => <div key={i} style={{ fontWeight: 900, fontSize: 38, lineHeight: 1.1 }}>{u}</div>)}
         </div>
