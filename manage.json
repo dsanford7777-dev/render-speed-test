@@ -1,9 +1,9 @@
 [
-{"channel":"ai","videoId":"ZB5jxGSCjXk","action":"reply","author":"@rodneyjones675","commentId":"UgwqM_zxnB2Eq25TARR4AaABAg","text":"Georgia was the AIs' favorite in our playoff picks too. They took Georgia to win it in 11 of 12 tries."},
-{"channel":"ai","videoId":"ZB5jxGSCjXk","action":"reply","author":"@AEMT-ks4so","commentId":"UgyD8K5UGCfYQQ2BzLd4AaABAg","text":"Fair point. The SEC rule mostly helped teams on the bubble. Alabama got in 10 of 12 times with it and once without it."},
-{"channel":"ai","videoId":"ZB5jxGSCjXk","action":"reply","author":"@DavidJames-z2s","commentId":"Ugw9FrMtECfKbU7qNNd4AaABAg","text":"They didn't get an SOS number, just every game's score and each opponent's record, so they had to judge it themselves."},
-{"channel":"ai","videoId":"ZB5jxGSCjXk","action":"reply","author":"@vuggy1","commentId":"UgyJI062ErqbCAhbaz54AaABAg","text":"That's why we ran a blind version with every team and conference name hidden. With names hidden they picked 29 SEC teams, with names showing 35."},
-{"channel":"ai","videoId":"ZB5jxGSCjXk","action":"reply","author":"@joshmcmahan9663","commentId":"UgwkHIfE20Pi86RICzt4AaABAg","text":"Yeah, schedule is a big part of it. The AIs only had scores and opponents' records to go on, so how much to weigh it was up to each one."},
-{"channel":"ai","videoId":"ZB5jxGSCjXk","action":"reply","author":"@liberTvalance","commentId":"UgyhGtJQnAwpbNENGRZ4AaABAg","text":"We looked at that in our toughest-conference video. Outside the conference the SEC went 31-3 against other FBS teams this season."},
-{"channel":"ai","videoId":"DVEcsxGD1YU","action":"reply","author":"@Undertaker5579","commentId":"UgxQzj7NiHHrEn05I7F4AaABAg","text":"They weren't told who to favor. They only got scores and schedules, and most of them still had Texas going 12-0 or 11-1 on Indiana's schedule."}
+  {
+    "channel": "shorts",
+    "videoId": "hVtV4zXzdjA",
+    "action": "replace_text",
+    "find": "the New York Times of November 19, 1883",
+    "replace": "the New York Times (November 1883)"
+  }
 ]
