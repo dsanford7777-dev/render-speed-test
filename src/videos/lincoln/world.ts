@@ -13,7 +13,7 @@ import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { V3, FPS, SUN, groundY, SetKey } from "./place";
 import { buildTomb, buildVillage, buildRoom, TombSet, VillageSet, RoomSet } from "./lsets";
-import { sketchTex, noteTex, framedTex } from "./lpaint";
+import { sketchTex, noteTex, framedTex, bankTex } from "./lpaint";
 import { letterTex } from "./spaint";
 import type { St3, CardKind, Person3, Light } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
@@ -85,7 +85,7 @@ const SUc = 0.00216;
 const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
 
 /** papers people hold: letters, a child's letter, the newspaper, an envelope */
-export const CARD_SIZE: Record<CardKind, [number, number]> = { letter: [0.216, 0.279], sketch: [0.216, 0.279], note: [0.216, 0.279], framed: [0.3, 0.39] };
+export const CARD_SIZE: Record<CardKind, [number, number]> = { letter: [0.216, 0.279], sketch: [0.216, 0.279], note: [0.216, 0.279], framed: [0.3, 0.39], bank: [0.34, 0.15] };
 class CardPool {
   list: THREE.Mesh[] = [];
   constructor(root: THREE.Object3D, tex: THREE.Texture, n: number, w: number, h: number, layer: number) {
@@ -127,7 +127,7 @@ export class HbWorld {
     this.tomb = buildTomb(); this.village = buildVillage(); this.room = buildRoom();
     R.add(this.tomb.group, this.village.group, this.room.group);
     { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 10; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
-    const tx: Record<CardKind, () => THREE.Texture> = { letter: letterTex, sketch: sketchTex, note: noteTex, framed: framedTex };
+    const tx: Record<CardKind, () => THREE.Texture> = { letter: letterTex, sketch: sketchTex, note: noteTex, framed: framedTex, bank: bankTex };
     this.cards = Object.fromEntries((Object.keys(tx) as CardKind[]).map((k) => [k, new CardPool(R, tx[k](), 2, CARD_SIZE[k][0], CARD_SIZE[k][1], NOINK)])) as Record<CardKind, CardPool>;
   }
 

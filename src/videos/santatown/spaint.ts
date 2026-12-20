@@ -8,7 +8,7 @@ const shade = (hex: string, k: number) => { const n = parseInt(hex.slice(1), 16)
 
 /** a log wall face wm x hm metres: round logs 0.3 m thick (lit on top, shaded under), pale chinking between them, each log
  *  its own shade with a little grain; optionally a plank door (doorX: 0..1 along the face) and small windows (warm when lit) */
-export const logTex = (key: string, wm: number, hm: number, o: { door?: number; wins?: number[]; lit?: boolean; base?: string } = {}) => {
+export const logTex = (key: string, wm: number, hm: number, o: { door?: number; wins?: number[]; lit?: boolean; base?: string; night?: boolean; big?: boolean; folk?: boolean } = {}) => {
   const PX = 64, W = Math.round(wm * PX), H = Math.round(hm * PX), base = o.base ?? "#7a5a3c";
   return ctex("stLog" + key, W, H, (g, r) => {
     g.fillStyle = "#cfc2a6"; g.fillRect(0, 0, W, H);
@@ -19,10 +19,16 @@ export const logTex = (key: string, wm: number, hm: number, o: { door?: number; 
       g.strokeStyle = "rgba(40,24,12,0.25)"; g.lineWidth = 2; for (let k = 0; k < W / 40; k++) { const x = r() * W; g.beginPath(); g.moveTo(x, t + 8 + r() * 4); g.lineTo(x + 20 + r() * 40, t + 8 + r() * 6); g.stroke(); } }
     // the log ends at both corners (sawn rounds), so the wall reads as stacked logs
     for (let y = H; y > 0; y -= lh) for (const x of [0, W]) { g.fillStyle = "#c8a878"; g.beginPath(); g.ellipse(x, y - lh / 2, lh * 0.32, lh * 0.42, 0, 0, 6.3); g.fill(); g.strokeStyle = "#5a3a20"; g.lineWidth = 3; g.stroke(); }
-    for (const wx of o.wins ?? []) { const ww = 0.7 * PX, wh = 0.8 * PX, x = wx * W - ww / 2, y = H * 0.32;
+    for (const wx of o.wins ?? []) { const ww = (o.big ? 1.0 : 0.7) * PX, wh = (o.big ? 1.25 : 0.8) * PX, x = wx * W - ww / 2, y = o.big ? H * 0.2 : H * 0.32;
       g.fillStyle = "#4a3020"; g.fillRect(x - 8, y - 8, ww + 16, wh + 16);
-      const gr = g.createLinearGradient(0, y, 0, y + wh); if (o.lit) { gr.addColorStop(0, "#ffe2a0"); gr.addColorStop(1, "#f0a850"); } else { gr.addColorStop(0, "#b8ccda"); gr.addColorStop(1, "#5a6c7e"); }
-      g.fillStyle = gr; g.fillRect(x, y, ww, wh); g.fillStyle = "#e8e0d0"; g.fillRect(x, y + wh / 2 - 3, ww, 6); g.fillRect(x + ww / 2 - 3, y, 6, wh); }
+      const gr = g.createLinearGradient(0, y, 0, y + wh);
+      if (o.night) { gr.addColorStop(0, "#27407a"); gr.addColorStop(1, "#131f4a"); } else if (o.lit) { gr.addColorStop(0, "#ffe2a0"); gr.addColorStop(1, "#f0a850"); } else { gr.addColorStop(0, "#b8ccda"); gr.addColorStop(1, "#5a6c7e"); }
+      g.fillStyle = gr; g.fillRect(x, y, ww, wh);
+      if (o.night) { g.fillStyle = "#f4f2e6"; for (let k = 0; k < 7; k++) g.fillRect(x + 8 + ((k * 37) % (ww - 16)), y + 8 + ((k * 53) % (wh - 40)), 3, 3);
+        g.fillStyle = "#f4f2e6"; g.beginPath(); g.arc(x + ww * 0.72, y + wh * 0.26, 9, 0, 6.3); g.fill(); g.fillStyle = "#27407a"; g.beginPath(); g.arc(x + ww * 0.72 + 5, y + wh * 0.26 - 3, 8, 0, 6.3); g.fill();
+        g.fillStyle = "#eef2f8"; g.fillRect(x, y + wh - 9, ww, 9); }
+      if (o.folk) { g.fillStyle = "#4a2c14"; for (const fx of [0.3, 0.7]) { g.beginPath(); g.arc(x + ww * fx, y + wh * 0.5, ww * 0.12, 0, 6.3); g.fill(); g.beginPath(); g.ellipse(x + ww * fx, y + wh * 0.5 + ww * 0.3, ww * 0.2, ww * 0.17, 0, Math.PI, 0); g.fill(); g.fillRect(x + ww * fx - ww * 0.2, y + wh * 0.5 + ww * 0.3, ww * 0.4, wh * 0.5 - ww * 0.3); } }
+      g.fillStyle = "#e8e0d0"; g.fillRect(x, y + wh / 2 - 3, ww, 6); g.fillRect(x + ww / 2 - 3, y, 6, wh); }
     if (o.door !== undefined) { const dw = 0.95 * PX, dh = 1.95 * PX, x = o.door * W - dw / 2, y = H - dh;
       g.fillStyle = "#3a2414"; g.fillRect(x - 10, y - 10, dw + 20, dh + 10);
       for (let k = 0; k < 5; k++) { g.fillStyle = shade("#8a6440", (k % 2 ? -0.1 : 0.05)); g.fillRect(x + (k * dw) / 5, y, dw / 5 - 2, dh); }

@@ -188,29 +188,33 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the mother", head(MOM), 0.25], ["the boy", head(B0, 1.0), 0.2], ["the ad", h.card.p, 0.05]] }; },
   // ...paper told kids to call Santa direct.: close on the page in her hands: HEY, KIDDIES! / CALL ME DIRECT under the Santa,
   // her smiling face over it
-  direct: (s, f) => {
-    const cam = move({ pos: add(MOM, -0.05, 1.3, -3.0), look: add(MOM, -0.02, 1.1, 0) , fov: 46 }, { pos: add(MOM, -0.05, 1.3, -2.8), look: add(MOM, -0.02, 1.1, 0), fov: 46 }, f, s.a, s.b);
-    const h = held(cam, MOM, "news", HOLD + 0.1, 1.15);
-    return { light: "home", closeup: true, dof: 0.02, focus: h.card.p, cam,
-      people: [P("mom", MOM, "smile", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
-      subjects: [["the ad", h.card.p, 0.05]] }; },
+  direct: (s, f) => { const B1 = Rm(-0.12, 0, 2.5), M1 = Rm(0.5, 0, 2.6);
+    const cam = move({ pos: Rm(2.9, 1.5, 0.3), look: Rm(0.2, 1.35, 2.6), fov: 46 }, { pos: Rm(2.75, 1.5, 0.5), look: Rm(0.2, 1.35, 2.6), fov: 46 }, f, s.a, s.b);
+    const h = held(cam, M1, "news", 0.95, 0.9), pt = add(h.card.p, -camRight(cam)[0] * 0.08, 0.1, -camRight(cam)[2] * 0.08);
+    return { light: "home", noPic: true, dof: 0.03, focus: h.card.p, cam,
+      people: [P("mom", M1, "smile", 0.4, { heading: PI, hw: h.hw }), P("boy", B1, "beam", 0.6, { heading: PI, hw: [pt] })], cards: [h.card], grips: h.grips,
+      fg: [{ kind: "rug", p: Rm(0.1, 0, 1.6) }],
+      subjects: [["the mother", head(M1), 0.25], ["the boy", head(B1, 1.0), 0.2], ["the ad", h.card.p, 0.05]] }; },
+
   // But the call reached CONAD, the Continental Air Defense Command,: the operations room wide: the lit plotting board of North
   // America across the back wall, an airman at each end of it with a clipboard, the colonel at his desk in the middle
   // (the pill CONAD / Continental Air Defense Command)
-  conad: (s, f) => {
-    const cam = move({ pos: Rm(0.0, 1.8, -2.9), look: Rm(0.0, 1.45, 3.2), fov: 50 }, { pos: Rm(0.0, 1.8, -2.5), look: Rm(0.0, 1.45, 3.2), fov: 50 }, f, s.a, s.b);
-    const h1 = held(cam, A1, "letter", 1.08, 0.8), h2 = held(cam, A2, "letter", 1.08, 0.8), h0 = held(cam, SH, "letter", 1.08, 0.8);
-    return { light: "ops", dof: 0.02, focus: head(SH), cam,
-      people: [P("shoup", SH, "firm", 0, { heading: PI, hw: h0.hw }), P("airman1", A1, "firm", -0.3, { heading: PI, hw: h1.hw }), P("airman2", A2, "firm", 0.3, { heading: PI, hw: h2.hw })],
-      cards: [h0.card, h1.card, h2.card], grips: [...h0.grips, ...h1.grips, ...h2.grips], fg: [phone(PH)],
-      subjects: [["Shoup", head(SH), 0.25], ["the board", Rm(0, 2.6, 3.7), 0.2]] }; },
+  conad: (s, f) => { const OF = Rm(-0.05, 0, 2.45);
+    const cam = move({ pos: Rm(1.5, 1.75, -0.9), look: Rm(-0.2, 1.45, 2.8), fov: 50 }, { pos: Rm(1.35, 1.75, -0.7), look: Rm(-0.2, 1.45, 2.8), fov: 50 }, f, s.a, s.b);
+    const yawTo = Math.atan2(-(cam.pos[0] - PH[0]), -(cam.pos[2] - PH[2])), sh = 0.03 * Math.sin(f * 2.3);
+    return { light: "ops", dof: 0.02, focus: head(OF), cam,
+      people: [P("airman1", OF, "firm", -0.3, { heading: PI, hw: [add(PH, 0, 0.26, 0.0)] })],
+      fg: [{ kind: "phone", p: PH, yaw: yawTo + sh, roll: 0.05 * Math.sin(f * 3.1), s: 1.35 }, { kind: "ring", p: add(PH, 0, 0.17, 0.03), yaw: yawTo, roll: 0.07 * Math.sin(f * 2.3), s: 1.0 + 0.1 * Math.sin(f * 1.4) }],
+      subjects: [["the officer", head(OF), 0.25], ["the phone", add(PH, 0, 0.1, 0), 0.08], ["the board", Rm(0, 2.6, 3.7), 0.2]] }; },
+
   // ...watching the skies for a Soviet attack.: an airman in profile at the board, his hand on a yellow grease-pencil plot coming
   // in toward the coast
-  soviet: (s, f) => { const A = Rm(1.62, 0, 3.35), pt = Rm(2.3, 1.3, 3.72);
-    const cam = move({ pos: Rm(1.5, 1.45, 0.45), look: Rm(1.8, 1.22, 3.6), fov: 46 }, { pos: Rm(1.52, 1.45, 0.65), look: Rm(1.8, 1.22, 3.6), fov: 46 }, f, s.a, s.b);
+  soviet: (s, f) => { const A = Rm(1.25, 0, 2.3), hand = Rm(0.85, 2.0, 2.2);
+    const cam = move({ pos: Rm(0.7, 1.5, -2.2), look: Rm(0.7, 1.65, 3.6), fov: 50 }, { pos: Rm(0.7, 1.5, -1.95), look: Rm(0.7, 1.65, 3.6), fov: 50 }, f, s.a, s.b);
     return { light: "ops", dof: 0.03, focus: head(A), cam,
-      people: [P("airman1", A, "firm", 0, { side: { phase: 0, mirror: false, stand: true, point: pt } })],
-      subjects: [["the airman", head(A), 0.25], ["the plot", pt, 0.05]] }; },
+      people: [P("airman1", A, "firm", -0.5, { heading: PI, hw: [hand] })],
+      subjects: [["the airman", head(A), 0.25], ["the raid", Rm(0.7, 2.5, 3.72), 0.1]] }; },
+
   // The colonel on duty, Harry Shoup, thought it was a prank.: the colonel behind his desk with the handset at his ear, frowning
   // (the pill COL. HARRY SHOUP)
   shoup: (s, f) => {
@@ -315,13 +319,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the boy", head(Bd, 1.0), 0.2], ["the dial", dial, 0.04]] }; },
   // Even the date is disputed: November 30th, or Christmas Eve.: high in the corner of the operations room: the colonel on the
   // phone at his desk, the airmen at the board (the pill NOV. 30? / dec. 24?)
-  date: (s, f) => {
-    const cam = move({ pos: Rm(1.6, 2.6, -1.9), look: Rm(0.12, 1.25, 2.7), fov: 50 }, { pos: Rm(1.45, 2.6, -1.65), look: Rm(0.12, 1.25, 2.7), fov: 50 }, f, s.a, s.b);
-    const hs = hset(cam, SH, 1, PH), h1 = held(cam, A1, "letter", 1.08, 0.8), h2 = held(cam, A2, "letter", 1.08, 0.8);
-    return { light: "ops", dof: 0.02, focus: head(SH), cam,
-      people: [P("shoup", SH, "smile", 0, { heading: PI, hw: [hs.hw] }), P("airman1", A1, "firm", -0.3, { heading: PI, hw: h1.hw }), P("airman2", A2, "smile", 0.3, { heading: PI, hw: h2.hw })],
-      fg: [hs.fg, phone(PH, true)], cords: [hs.cord], cards: [h1.card, h2.card], grips: [...h1.grips, ...h2.grips],
-      subjects: [["Shoup", head(SH), 0.25]] }; },
+  date: (s, f) => { const D1 = Rm(0.5, 0, 0.9), D2 = Rm(-0.5, 0, 0.9), mid = L3(D1, D2, 0.5);
+    const cam = std(s, f, mid, 0, 3.6, 0.3, 1.3);
+    const r = camRight(cam), pg = (D: V3, kind: string) => { const tx = cam.pos[0] - D[0], tz = cam.pos[2] - D[2], l = Math.hypot(tx, tz) || 1, c0 = add(D, (tx / l) * 0.2, 0.9, (tz / l) * 0.2), e = 0.17 * 1.35 * 0.5;
+      return { fg: { kind, p: c0, yaw: Math.atan2(-tx, -tz), s: 1.35 }, hw: [add(c0, -r[0] * e, -0.2, -r[2] * e), add(c0, r[0] * e, -0.2, r[2] * e)] }; };
+    const c1 = pg(D1, "calA"), c2 = pg(D2, "calB");
+    return { light: "ops", dof: 0.02, focus: mid, cam,
+      people: [P("airman1", D1, "talk", -0.5, { heading: PI, hw: c1.hw }), P("airman2", D2, "firm", 0.5, { heading: PI, hw: c2.hw })],
+      fg: [c1.fg, c2.fg],
+      subjects: [["airman 1", head(D1), 0.25], ["airman 2", head(D2), 0.25], ["page 1", c1.fg.p, 0.1], ["page 2", c2.fg.p, 0.1]] }; },
+
   // And here's the twist: the ad itself warned kids,: the mother and the boy with the page again, she points out the bottom line;
   // "Be sure and dial the correct number.": close on the ad's warning in her hands
   twist: (s, f) => { const cut = innerCuts("twist")[0], late = f >= cut, B0 = Rm(1.2, 0, 2.4);

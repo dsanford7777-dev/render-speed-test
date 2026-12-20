@@ -70,6 +70,10 @@ export const boardTex = (sleigh: boolean) => ctex("ndBoard" + (sleigh ? "S" : ""
     g.beginPath(); g.moveTo(x + Math.cos(a) * 30, y + Math.sin(a) * 30); g.lineTo(x + Math.cos(a + 2.5) * 30, y + Math.sin(a + 2.5) * 30); g.lineTo(x + Math.cos(a - 2.5) * 30, y + Math.sin(a - 2.5) * 30); g.closePath(); g.fill(); };
   plot(1700, 640, 2.6); plot(300, 820, -0.5); plot(1560, 260, 2.2); plot(560, 160, 0.9);
   void r;
+  // a Soviet raid (not on the sleigh board): three red plots coming in over the pole from the top edge, long tracks down to the heads
+  if (!sleigh) for (const [x, y0, y1] of [[640, 0, 420], [900, 0, 470], [1160, 0, 400]] as [number, number, number][]) { g.strokeStyle = g.fillStyle = "#e0332e"; g.lineWidth = 10; g.setLineDash([26, 16]);
+    g.beginPath(); g.moveTo(x, y0); g.lineTo(x, y1 - 30); g.stroke(); g.setLineDash([]);
+    g.beginPath(); g.moveTo(x, y1 + 20); g.lineTo(x - 34, y1 - 34); g.lineTo(x + 34, y1 - 34); g.closePath(); g.fill(); }
   if (sleigh) { const sx = 1040, sy = 600; g.strokeStyle = "#e8342e"; g.lineWidth = 12; g.lineCap = "round"; g.lineJoin = "round";
     // the sleigh: a curled runner, the body, a sack
     g.beginPath(); g.moveTo(sx - 120, sy + 70); g.lineTo(sx + 90, sy + 70); g.quadraticCurveTo(sx + 140, sy + 70, sx + 130, sy + 20); g.stroke();
