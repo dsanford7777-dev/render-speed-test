@@ -1,0 +1,398 @@
+// NORAD Tracks Santa: every shot's camera, cast and props, frame by frame. Cuts come from the narration (timeline.ts) and sit on
+// caption group starts, so re-timing the voice re-times the shots. Sets are in place.ts; in each, cameras mostly sit on the -z
+// side looking toward +z (world +x is screen LEFT).
+import type { Expr } from "../bridge/toon";
+import { V3, FPS, Wd, Vg, Rm, groundY, SetKey } from "./place";
+import { TOTAL, words, wordAt } from "./timeline";
+import { groupWords } from "../shared/capgroup";
+import { SHAKE } from "../shared/shake";
+export type { V3 };
+
+export type ShotDef = { id: number; g: string; a: number; b: number; k: "3d" };
+/** home / ops / office / calls: the room's four dressings (a 1955 living room, CONAD's operations room, an office for the press,
+ *  today's NORAD Tracks Santa call room); woods / night / village / today are the unused outdoor sets of the copied world */
+export type Light = "woods" | "night" | "village" | "today" | "home" | "office" | "ops" | "calls";
+
+/** the captions' tidy grouping (shared/capgroup.ts) and the phrases it must never split */
+export const CAP_TIDY = { size: 55, width: 690, keep: ["santa claus", "continental air defense command", "harry shoup", "christmas eve", "november 30th", "air defense command", "the correct number"] };
+export const GROUPS = groupWords(words(), [], FPS, CAP_TIDY);
+export const GROUP_STARTS = GROUPS.map((g) => Math.ceil(g.s * FPS));
+const snap = (f: number) => (f === 0 ? 0 : GROUP_STARTS.reduce((b, g) => (Math.abs(g - f) < Math.abs(b - f) ? g : b), GROUP_STARTS[0]));
+/** the caption group that starts with these words (its first frame; -1 if none, never throws: Root imports every comp) */
+const G = (head: string) => { const h = head.toLowerCase(); const g = GROUPS.find((x) => x.ws.map((w) => w.w.toLowerCase().replace(/[^\w'-]/g, "")).join(" ").startsWith(h)); if (!g) return -1; return Math.ceil(g.s * FPS); };
+
+// every cut on a caption group's start (no shot under 45 frames)
+/** a cut at a word (segment index, word), snapped onto the nearest caption-group start */
+const W = (seg: number, w: string) => snap(wordAt(seg, w));
+const CUTS: [string, number][] = [
+  ["hookA", 0],                   // A phone rang inside America's air defense command,
+  ["hookB", G("and a small")],    // and a small voice asked, "Is this Santa Claus?"
+  ["ad", G("you see")],           // You see, in 1955, a Sears ad in a Colorado Springs
+  ["direct", G("paper told")],    // paper told kids to call Santa direct.
+  ["conad", G("but the call")],   // But the call reached CONAD, the Continental Air Defense Command,
+  ["soviet", G("watching")],      // watching the skies for a Soviet attack.
+  ["shoup", G("the colonel")],    // The colonel on duty, Harry Shoup, thought it was a prank.
+  ["private", G("his family")],   // His family says it was a private line to the Pentagon,
+  ["cry", G("and the child")],    // and the child started to cry.
+  ["hoho", G("in their")],        // In their telling, Shoup played along. He went "Ho,
+  ["good", G("ho and asked")],    // ho," and asked if the child had been good.
+  ["airmen", G("they say")],      // They say more kids called, so he put airmen on the phones to play Santa.
+  ["sleigh", G("at christmas")],  // At Christmas, someone drew a sleigh on the glass board
+  ["board", G("where conad")],    // where CONAD tracked unknown aircraft.
+  ["press", G("instead")],        // Instead of erasing it, his command told reporters it would track and guard Santa's sleigh.
+  ["norad", G("in 1958")],        // In 1958, a new American and Canadian command took over the job: NORAD.
+  ["nobody", G("but nobody")],    // But nobody agrees how that first call happened.
+  ["accounts", G("some accounts")], // Some accounts say the paper misprinted the number. Others say one child simply misdialed.
+  ["date", G("even the date")],   // Even the date is disputed: November 30th, or Christmas Eve.
+  ["twist", G("and here's")],     // And here's the twist: the ad itself warned kids, "Be sure and dial the correct number."
+  ["today", G("every christmas")],// Every Christmas Eve, volunteers at NORAD still answer that call, telling kids where Santa is.
+  ["end", W(15, "So")],           // So: misprint, or misdial? Which do you believe? (the end card)
+];
+export const SHOTS: ShotDef[] = CUTS.map(([g, a]) => [g, snap(a)] as [string, number]).map(([g, a], i, L) => ({ id: i + 1, g, a, b: i === L.length - 1 ? TOTAL : L[i + 1][1], k: "3d" as const }));
+export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
+
+export type Cam = { pos: V3; look: V3; fov: number; roll: number };
+export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?: number; facing?: -1 | 0 | 1; wave?: number; low?: boolean; extra?: boolean;
+  march?: number; hw?: V3[]; s?: number; tilt?: number; mode?: "stand" | "sit" | "kneel" | "kneel2";
+  lean?: number; eyes?: number; seated?: boolean; air?: boolean; noCast?: boolean; onBoard?: boolean; y0?: number;
+  /** the way they face (a yaw: 0 = +z); set it for anyone a camera could get behind */
+  heading?: number;
+  /** in profile: walking (phase) or standing (stand) or seated (sit); mirror = facing -x; carry = hands out to a point */
+  side?: { phase: number; mirror: boolean; stride?: number; carry?: V3; carry2?: V3; stand?: boolean; point?: V3; sit?: boolean } };
+/** papers: a handwritten letter (the application, the replies, the senator's message), a child's letter, a newspaper, an envelope */
+export type CardKind = "letter" | "kid" | "news" | "env";
+export type Card = { kind: CardKind; p: V3; spin: number; s: number; flat?: boolean; wall?: boolean };
+export type St3 = {
+  light: Light;
+  /** switch the sun's shadow map off for this picture (no shadow-box wedges, no hard shadow slashes) */
+  flatSun?: boolean;
+  cam: Cam; dof?: number; focus?: V3; closeup?: boolean; shadowR?: number; sun?: V3;
+  people?: Person3[]; subjects?: [string, V3, number][];
+  cards?: Card[];
+  /** hands on a held card: ink dots at these points (the holder's hands end there too) */
+  grips?: V3[];
+  /** things that must be whole in frame or fully out (name, min corner, max corner) */
+  wholes?: [string, V3, V3][];
+  /** the office without its flag (the 1850s) */
+  noFlag?: boolean;
+  fg?: { kind: string; p: V3; yaw?: number; w?: number; s?: number; pitch?: number; roll?: number }[];
+  /** telephone cords: from, to, sag (m) */
+  cords?: [V3, V3, number?][];
+  /** the plotting board with the sleigh drawn on it */
+  sleigh?: boolean;
+  likeOk?: string[];
+  crop?: string[];
+};
+
+// ---------------- helpers ----------------
+const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
+const smooth = (x: number) => { const u = clamp01(x); return u * u * (3 - 2 * u); };
+const L3 = (a: V3, b: V3, k: number): V3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+type Shot = Partial<Cam> & { pos: V3; look: V3 };
+const full = (c: Shot): Cam => ({ fov: 46, roll: 0, ...c });
+const mix = (a: Cam, b: Cam, k: number): Cam => ({ pos: L3(a.pos, b.pos, k), look: L3(a.look, b.look, k), fov: a.fov + (b.fov - a.fov) * k, roll: a.roll + (b.roll - a.roll) * k });
+const move = (a: Shot, b: Shot, f: number, f0: number, f1: number, ease: (u: number) => number = smooth): Cam => mix(full(a), full(b), ease((f - f0) / Math.max(1, f1 - f0)));
+const u01 = (s: { a: number; b: number }, f: number) => clamp01((f - s.a) / Math.max(1, s.b - s.a));
+const P = (who: string, p: V3, expr: Expr, look = 0, extra: Partial<Person3> = {}): Person3 => ({ who, p, expr, look, noCast: true, ...extra });
+const add = (p: V3, x: number, y: number, z: number): V3 => [p[0] + x, p[1] + y, p[2] + z];
+const head = (p: V3, y = 1.5): V3 => add(p, 0, y, 0);
+const PI = Math.PI;
+const camRight = (c: Cam): V3 => { const fx = c.look[0] - c.pos[0], fz = c.look[2] - c.pos[2], l = Math.hypot(fx, fz) || 1; return [-fz / l, 0, fx / l]; };
+export const CARD_W: Record<CardKind, number> = { letter: 0.216, kid: 0.216, news: 0.38, env: 0.24 };
+/** a paper held up in front of a standing figure at p: centred at y, 0.22 m toward the camera; both hands on its side edges */
+const held = (c: Cam, p: V3, kind: CardKind, y = 0.95, s = 1): { card: Card; hw: V3[]; grips: V3[] } => {
+  const tx = c.pos[0] - p[0], tz = c.pos[2] - p[2], l = Math.hypot(tx, tz) || 1, cp = add(p, (tx / l) * 0.22, y, (tz / l) * 0.22), r = camRight(c), e = (CARD_W[kind] / 2 - 0.002) * s;
+  const L = add(cp, -r[0] * e, -0.04, -r[2] * e), Rr = add(cp, r[0] * e, -0.04, r[2] * e);
+  return { card: { kind, p: cp, spin: 0, s }, hw: [L, Rr], grips: [L, Rr] }; };
+/** a thing changing hands between two people standing side by side (a and b), at height y: each one's hand on its near edge */
+const swap = (c: Cam, a: V3, b: V3, kind: CardKind, y: number, s = 1): { card: Card; a: V3; b: V3 } => {
+  const m = L3(a, b, 0.5), tx = c.pos[0] - m[0], tz = c.pos[2] - m[2], l = Math.hypot(tx, tz) || 1, cp = add(m, (tx / l) * 0.22, y, (tz / l) * 0.22), r = camRight(c), e = (CARD_W[kind] * s) / 2;
+  const sa = Math.sign((a[0] - m[0]) * r[0] + (a[2] - m[2]) * r[2]) || 1;
+  return { card: { kind, p: cp, spin: 0, s }, a: add(cp, r[0] * e * sa, -0.01, r[2] * e * sa), b: add(cp, -r[0] * e * sa, -0.01, -r[2] * e * sa) }; };
+/** the camera swings round the point c at distance r from angle a0 to a1 (degrees; 0 = on the -z side looking +z, + = round
+ *  toward +x) and from height y0 to y1, always looking at c (lifted by ly) */
+const orbit = (s: { a: number; b: number }, f: number, c: V3, r: number, a0: number, a1: number, y0: number, y1: number, fov = 46, ly = 0): Cam => {
+  const k = smooth(u01(s, f)), a = ((a0 + (a1 - a0) * k) * PI) / 180;
+  return { pos: [c[0] + Math.sin(a) * r, c[1] + y0 + (y1 - y0) * k, c[2] - Math.cos(a) * r], look: add(c, 0, ly, 0), fov, roll: 0 }; };
+/** a foreground thing standing on the ground d metres in front of camera c and `side` metres to its right */
+const fgAt = (c: Cam, kind: string, d: number, side: number, yaw = 0, w?: number, y0 = 0) => { const fx = c.look[0] - c.pos[0], fz = c.look[2] - c.pos[2], l = Math.hypot(fx, fz) || 1, r = camRight(c);
+  return { kind, p: [c.pos[0] + (fx / l) * d + r[0] * side, y0, c.pos[2] + (fz / l) * d + r[2] * side] as V3, yaw: Math.atan2(fx / l, fz / l) + yaw, w }; };
+const midOf = (a: number, b: number) => Math.round((a + b) / 2);
+const between = (a: V3, b: V3, y: number, c: Cam, toCam = 0.15): V3 => { const m = L3(a, b, 0.5), tx = c.pos[0] - m[0], tz = c.pos[2] - m[2], l = Math.hypot(tx, tz) || 1; return add(m, (tx / l) * toCam, y, (tz / l) * toCam); };
+/** a point on the ground of a set (world coordinates in, ground height filled in) */
+const gnd = (set: SetKey, p: V3): V3 => [p[0], groundY(set, p[0], p[2]), p[2]];
+/** a walk's phase at frame f */
+const ph = (f: number, rate = 0.06, o = 0) => (f * rate + o) % 1;
+
+
+// ---- the room (place.ts ROOM / DESK): the back wall at z 4, cameras on the -z side; world +x is screen LEFT ----
+/** a held paper's middle: chin height on a standing figure */
+const HOLD = 1.12;
+/** the standard framing for a standing figure (or a pair's middle) at p: camera d m in front (-z), `side` m to screen left,
+ *  1.5 m up, aimed so the feet land near 87 %; a push of `push` m in */
+const std = (s: { a: number; b: number }, f: number, p: V3, side = 0, d = 4, push = 0.35, ly = 1.26, cy = 1.5): Cam => {
+  const a: Shot = { pos: add(p, side, cy - p[1] + (p[1] > 0.3 ? p[1] : 0), -d), look: add(p, side * 0.25, ly, 0) };
+  const b: Shot = { pos: add(a.pos, 0, 0, push), look: a.look };
+  return move(a, b, f, s.a, s.b); };
+// the ops room: the colonel behind his steel desk, his phone on it to screen right; the airmen's desks at the board's ends
+const SH = Rm(0.25, 0, 2.45), PH = Rm(-0.45, 0.78, 1.85), A1 = Rm(0.75, 0, 3.45), A2 = Rm(-0.75, 0, 3.45), P1 = Rm(0.92, 0.78, 2.85), P2 = Rm(-0.92, 0.78, 2.85);
+// the living room: the hall table with the phone at the back wall (screen right), the boy beside it, his mother by the sofa
+const HP = Rm(-1.45, 0.72, 3.3), BOY = Rm(-0.95, 0, 2.9), MOM = Rm(0.45, 0, 2.55);
+// today's call room: the volunteers behind the long table, their phones in front of them
+const V1 = Rm(0.55, 0, 2.4), V2 = Rm(-0.52, 0, 2.4), Q1 = Rm(0.95, 0.78, 1.7), Q2 = Rm(-0.12, 0.78, 1.7);
+/** the ear height of a standing adult / of the boy */
+const EAR = 1.5, KEAR = 1.02;
+/** a lifted handset at the ear of the person at p (side +1 = the screen-right ear), its cord down to the phone at ph:
+ *  the handset prop, the hand on it, the cord */
+const hset = (c: Cam, p: V3, side: number, ph: V3, ear = EAR, sag = 0.12) => {
+  const r = camRight(c), tx = c.pos[0] - p[0], tz = c.pos[2] - p[2], l = Math.hypot(tx, tz) || 1;
+  const hp = add(p, r[0] * side * 0.25 + (tx / l) * 0.05, ear, r[2] * side * 0.25 + (tz / l) * 0.05);
+  const foot = add(hp, -r[0] * side * 0.04, -0.095, -r[2] * side * 0.04);
+  // the cups turn in toward the face (local -z points at the head's middle), so the camera sees the handset's side profile;
+  // the pitch tips its foot toward the mouth
+  return { fg: { kind: "handset", p: hp, yaw: Math.atan2(side * r[0], side * r[2]), pitch: side * 0.3 }, hw: add(hp, 0, -0.04, 0), cord: [foot, add(ph, 0, 0.05, 0.06), sag] as [V3, V3, number] }; };
+const phone = (p: V3, off = false, roll = 0) => ({ kind: off ? "phoneOff" : "phone", p, yaw: 0, roll });
+export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
+  // A phone rang inside America's air defense command,: close and low on the black desk phone rattling on its cradle on the
+  // colonel's steel desk, the lit plotting board behind it
+  hookA: (s, f) => {
+    const cam = move({ pos: Rm(-0.45, 1.1, 1.05), look: Rm(-0.42, 0.2, 3.8), fov: 46 }, { pos: Rm(-0.45, 1.08, 1.2), look: Rm(-0.42, 0.2, 3.8), fov: 46 }, f, s.a, s.b);
+    return { light: "ops", closeup: true, dof: 0.02, focus: add(PH, 0, 0.08, 0), cam,
+      fg: [{ ...phone(PH, false, 0.06 * Math.sin(f * 2.3)), yaw: 0.04 * Math.sin(f * 1.7) }],
+      subjects: [["the phone", add(PH, 0, 0.1, -0.04), 0.05]] }; },
+  // ...and a small voice asked, "Is this Santa Claus?": a 1955 living room: the boy at the hall table holds the handset to his ear,
+  // beaming
+  hookB: (s, f) => {
+    const cam = move({ pos: Rm(-0.85, 1.7, 0.4), look: Rm(-1.05, 0.88, 3.0), fov: 44 }, { pos: Rm(-0.86, 1.69, 0.55), look: Rm(-1.05, 0.88, 3.0), fov: 44 }, f, s.a, s.b);
+    const hs = hset(cam, BOY, 1, HP, KEAR);
+    return { light: "home", dof: 0.03, focus: head(BOY, 1.0), cam,
+      people: [P("boy", BOY, "beam", 0, { heading: PI, hw: [hs.hw] })], fg: [hs.fg, phone(HP, true)], cords: [hs.cord],
+      subjects: [["the boy", head(BOY, 1.0), 0.2], ["the handset", hs.fg.p, 0.04]] }; },
+  // You see, in 1955, a Sears ad in a Colorado Springs paper: his mother holds up the newspaper page with the Santa ad; the boy
+  // beside her looks up at it, smiling (the pill SEARS AD / Colorado Springs, 1955)
+  ad: (s, f) => { const B0 = Rm(0.0, 0, 2.4);
+    const cam = std(s, f, L3(MOM, B0, 0.5), -0.12, 3.6, 0.3, 1.15);
+    const h = held(cam, MOM, "news", HOLD - 0.06, 0.9);
+    return { light: "home", dof: 0.04, focus: h.card.p, cam,
+      people: [P("mom", MOM, "smile", -0.3, { heading: PI, hw: h.hw }), P("boy", B0, "beam", 0.6, { heading: PI })], cards: [h.card], grips: h.grips,
+      fg: [{ kind: "rug", p: Rm(0.1, 0, 1.6) }],
+      subjects: [["the mother", head(MOM), 0.25], ["the boy", head(B0, 1.0), 0.2], ["the ad", h.card.p, 0.05]] }; },
+  // ...paper told kids to call Santa direct.: close on the page in her hands: HEY, KIDDIES! / CALL ME DIRECT under the Santa,
+  // her smiling face over it
+  direct: (s, f) => {
+    const cam = move({ pos: add(MOM, -0.05, 1.3, -3.0), look: add(MOM, -0.02, 1.1, 0) , fov: 46 }, { pos: add(MOM, -0.05, 1.3, -2.8), look: add(MOM, -0.02, 1.1, 0), fov: 46 }, f, s.a, s.b);
+    const h = held(cam, MOM, "news", HOLD + 0.1, 1.15);
+    return { light: "home", closeup: true, dof: 0.02, focus: h.card.p, cam,
+      people: [P("mom", MOM, "smile", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
+      subjects: [["the ad", h.card.p, 0.05]] }; },
+  // But the call reached CONAD, the Continental Air Defense Command,: the operations room wide: the lit plotting board of North
+  // America across the back wall, an airman at each end of it with a clipboard, the colonel at his desk in the middle
+  // (the pill CONAD / Continental Air Defense Command)
+  conad: (s, f) => {
+    const cam = move({ pos: Rm(0.0, 1.8, -2.9), look: Rm(0.0, 1.45, 3.2), fov: 50 }, { pos: Rm(0.0, 1.8, -2.5), look: Rm(0.0, 1.45, 3.2), fov: 50 }, f, s.a, s.b);
+    const h1 = held(cam, A1, "letter", 1.08, 0.8), h2 = held(cam, A2, "letter", 1.08, 0.8), h0 = held(cam, SH, "letter", 1.08, 0.8);
+    return { light: "ops", dof: 0.02, focus: head(SH), cam,
+      people: [P("shoup", SH, "firm", 0, { heading: PI, hw: h0.hw }), P("airman1", A1, "firm", -0.3, { heading: PI, hw: h1.hw }), P("airman2", A2, "firm", 0.3, { heading: PI, hw: h2.hw })],
+      cards: [h0.card, h1.card, h2.card], grips: [...h0.grips, ...h1.grips, ...h2.grips], fg: [phone(PH)],
+      subjects: [["Shoup", head(SH), 0.25], ["the board", Rm(0, 2.6, 3.7), 0.2]] }; },
+  // ...watching the skies for a Soviet attack.: an airman in profile at the board, his hand on a yellow grease-pencil plot coming
+  // in toward the coast
+  soviet: (s, f) => { const A = Rm(1.62, 0, 3.35), pt = Rm(2.3, 1.3, 3.72);
+    const cam = move({ pos: Rm(1.5, 1.45, 0.45), look: Rm(1.8, 1.22, 3.6), fov: 46 }, { pos: Rm(1.52, 1.45, 0.65), look: Rm(1.8, 1.22, 3.6), fov: 46 }, f, s.a, s.b);
+    return { light: "ops", dof: 0.03, focus: head(A), cam,
+      people: [P("airman1", A, "firm", 0, { side: { phase: 0, mirror: false, stand: true, point: pt } })],
+      subjects: [["the airman", head(A), 0.25], ["the plot", pt, 0.05]] }; },
+  // The colonel on duty, Harry Shoup, thought it was a prank.: the colonel behind his desk with the handset at his ear, frowning
+  // (the pill COL. HARRY SHOUP)
+  shoup: (s, f) => {
+    const cam = std(s, f, SH, 0.1, 2.9, 0.25, 1.2);
+    const hs = hset(cam, SH, 1, PH);
+    return { light: "ops", dof: 0.03, focus: head(SH), cam,
+      people: [P("shoup", SH, "firm", 0, { heading: PI, hw: [hs.hw] })], fg: [hs.fg, phone(PH, true)], cords: [hs.cord],
+      subjects: [["Shoup", head(SH), 0.25], ["the handset", hs.fg.p, 0.04]] }; },
+  // His family says it was a private line to the Pentagon,: from low at the desk's corner, the black phone big in the near right,
+  // its cord up to the handset at the colonel's ear (the pill PRIVATE LINE? / family's account)
+  private: (s, f) => {
+    const cam = move({ pos: Rm(-1.15, 1.3, 0.0), look: Rm(0.3, 1.35, 2.45), fov: 46 }, { pos: Rm(-1.08, 1.3, 0.2), look: Rm(0.3, 1.35, 2.45), fov: 46 }, f, s.a, s.b);
+    const hs = hset(cam, SH, 1, PH);
+    return { light: "ops", dof: 0.03, focus: head(SH), cam,
+      people: [P("shoup", SH, "firm", -0.2, { heading: PI, hw: [hs.hw] })], fg: [hs.fg, phone(PH, true)], cords: [hs.cord],
+      subjects: [["Shoup", head(SH), 0.25], ["the handset", hs.fg.p, 0.04]] }; },
+  // ...and the child started to cry.: the boy at the phone, closer and lower, the handset at his ear, crying
+  cry: (s, f) => {
+    const cam = move({ pos: Rm(-0.8, 1.3, 0.6), look: Rm(-1.02, 0.92, 3.0), fov: 44 }, { pos: Rm(-0.81, 1.3, 0.72), look: Rm(-1.02, 0.92, 3.0), fov: 44 }, f, s.a, s.b);
+    const hs = hset(cam, BOY, 1, HP, KEAR);
+    return { light: "home", dof: 0.03, focus: head(BOY, 1.0), cam,
+      people: [P("boy", BOY, "sad", 0, { heading: PI, hw: [hs.hw] })], fg: [hs.fg, phone(HP, true)], cords: [hs.cord],
+      subjects: [["the boy", head(BOY, 1.0), 0.2]] }; },
+  // In their telling, Shoup played along. He went "Ho,: the colonel laughing into the handset, seen from screen left
+  hoho: (s, f) => {
+    const cam = std(s, f, SH, 0.55, 3.0, 0.25, 1.2);
+    const hs = hset(cam, SH, 1, PH);
+    return { light: "ops", dof: 0.03, focus: head(SH), cam,
+      people: [P("shoup", SH, "laugh", 0, { heading: PI, hw: [hs.hw] })], fg: [hs.fg, phone(PH, true)], cords: [hs.cord],
+      subjects: [["Shoup", head(SH), 0.25]] }; },
+  // ...ho," and asked if the child had been good.: the boy beaming into the handset; his mother behind him by the sofa, smiling
+  good: (s, f) => { const Mo = Rm(-0.15, 0, 3.25);
+    const cam = std(s, f, L3(BOY, Mo, 0.5), -0.28, 4.1, 0.25, 1.0, 1.45);
+    const hs = hset(cam, BOY, 1, HP, KEAR);
+    return { light: "home", dof: 0.03, focus: head(BOY, 1.0), cam,
+      people: [P("boy", BOY, "beam", 0, { heading: PI, hw: [hs.hw] }), P("mom", Mo, "smile", -0.5, { heading: PI })], fg: [hs.fg, phone(HP, true)], cords: [hs.cord],
+      subjects: [["the boy", head(BOY, 1.0), 0.2], ["the mother", head(Mo), 0.25]] }; },
+  // They say more kids called, so he put airmen on the phones to play Santa.: the two airmen at their desks at the board's ends,
+  // each with a handset at his ear, smiling; seen along the room from the screen-right corner
+  airmen: (s, f) => {
+    const cam = move({ pos: Rm(0.0, 1.6, -1.6), look: Rm(0.0, 1.25, 3.4), fov: 50 }, { pos: Rm(0.0, 1.6, -1.35), look: Rm(0.0, 1.25, 3.4), fov: 50 }, f, s.a, s.b);
+    const a1 = Rm(0.52, 0, 3.4), a2 = Rm(-0.52, 0, 3.4), h1 = hset(cam, a1, -1, P1), h2 = hset(cam, a2, 1, P2);
+    return { light: "ops", dof: 0.02, focus: head(a2), cam,
+      people: [P("airman1", a1, "beam", 0, { heading: PI, hw: [h1.hw] }), P("airman2", a2, "smile", 0, { heading: PI, hw: [h2.hw] })],
+      fg: [h1.fg, h2.fg, phone(P1, true), phone(P2, true), phone(PH)], cords: [h1.cord, h2.cord],
+      subjects: [["airman 1", head(a1), 0.25], ["airman 2", head(a2), 0.25]] }; },
+  // At Christmas, someone drew a sleigh on the glass board: an airman in profile at the board, his hand on the red grease-pencil
+  // sleigh he has drawn, eight reindeer running up over Canada
+  sleigh: (s, f) => { const A = Rm(0.72, 0, 3.4), pt = Rm(0.1, 1.35, 3.72);
+    const cam = move({ pos: Rm(0.62, 1.6, -0.3), look: Rm(0.62, 1.4, 3.8), fov: 54 }, { pos: Rm(0.62, 1.6, -0.08), look: Rm(0.62, 1.4, 3.8), fov: 54 }, f, s.a, s.b);
+    return { light: "ops", sleigh: true, dof: 0.03, focus: pt, cam,
+      people: [P("airman2", A, "grin", 0, { side: { phase: 0, mirror: true, stand: true, point: pt } })],
+      subjects: [["the airman", head(A), 0.25], ["the sleigh", Rm(-0.05, 1.95, 3.75), 0.1]] }; },
+  // ...where CONAD tracked unknown aircraft.: wide on the board with the sleigh on it; the colonel beside it, smiling at it
+  board: (s, f) => {
+    const cam = move({ pos: Rm(0.28, 1.75, -1.8), look: Rm(0.25, 1.55, 3.6), fov: 50 }, { pos: Rm(0.26, 1.75, -1.55), look: Rm(0.25, 1.55, 3.6), fov: 50 }, f, s.a, s.b);
+    const b1 = Rm(0.95, 0, 3.4), b2 = Rm(-0.2, 0, 3.4), h1 = held(cam, b1, "letter", 1.08, 0.8), h2 = held(cam, b2, "letter", 1.08, 0.8);
+    return { light: "ops", sleigh: true, dof: 0.02, focus: Rm(0.3, 1.9, 3.7), cam,
+      people: [P("airman1", b1, "smile", -0.4, { heading: PI, hw: h1.hw }), P("airman2", b2, "grin", 0.4, { heading: PI, hw: h2.hw })], cards: [h1.card, h2.card], grips: [...h1.grips, ...h2.grips], fg: [phone(PH)],
+      subjects: [["airman 1", head(b1), 0.25], ["airman 2", head(b2), 0.25], ["the sleigh", Rm(-0.05, 1.95, 3.75), 0.1]] }; },
+  // Instead of erasing it, his command told reporters it would: a press officer behind a desk (flag behind) holds up a typed
+  // release; two reporters in hats stand in profile either side in front, notepads up; then closer on him
+  press: (s, f) => { const P0 = Rm(0.0, 0, 2.45), R1 = Rm(0.45, 0, 0.8), R2 = Rm(-0.45, 0, 0.8), cut = innerCuts("press")[0], late = f >= cut;
+    const cam = late ? std({ a: cut, b: s.b }, f, P0, -0.35, 2.7, 0.2, 1.22) : move({ pos: Rm(-0.02, 1.6, -3.1), look: Rm(-0.12, 1.2, 2.0), fov: 48 }, { pos: Rm(-0.02, 1.6, -2.85), look: Rm(-0.12, 1.2, 2.0), fov: 48 }, f, s.a, cut);
+    const h = held(cam, P0, "letter", HOLD - 0.05, 0.9);
+    const n1 = add(R1, -0.26, 1.12, -0.02), n2 = add(R2, 0.26, 1.12, -0.02);
+    return { light: "office", closeup: late, dof: 0.03, focus: head(P0), cam,
+      people: [P("press", P0, "talk", 0, { heading: PI, hw: h.hw }), ...(late ? [] : [P("rep1", R1, "firm", 0, { side: { phase: 0, mirror: true, stand: true, carry: n1 } }), P("rep2", R2, "smile", 0, { side: { phase: 0, mirror: false, stand: true, carry: n2 } })])],
+      cards: [h.card], grips: h.grips, fg: late ? [] : [{ kind: "notepad", p: n1, yaw: PI }, { kind: "notepad", p: n2, yaw: PI }],
+      subjects: [["the press officer", head(P0), 0.25], ["the release", h.card.p, 0.05]] }; },
+  // In 1958, a new American and Canadian command: in front of the board an American general and a Canadian air officer, in
+  // profile, shake hands; then lower and from the other side (the pill NORAD / 1958)
+  norad: (s, f) => { const U = Rm(0.42, 0, 0.9), C = Rm(-0.42, 0, 0.9), hand = Rm(0, 1.0, 0.85), cut = innerCuts("norad")[0], late = f >= cut;
+    const cam = late ? move({ pos: Rm(-0.3, 0.85, -2.7), look: Rm(-0.12, 1.55, 0.9), fov: 50 }, { pos: Rm(-0.28, 0.85, -2.5), look: Rm(-0.12, 1.55, 0.9), fov: 50 }, f, cut, s.b)
+      : move({ pos: Rm(0.05, 1.6, -3.4), look: Rm(-0.15, 1.5, 1.2), fov: 46 }, { pos: Rm(0.03, 1.6, -3.1), look: Rm(-0.15, 1.5, 1.2), fov: 46 }, f, s.a, cut);
+    return { light: "ops", dof: 0.03, focus: hand, cam,
+      people: [P("usgen", U, "smile", 0, { side: { phase: 0, mirror: true, stand: true, carry: hand } }), P("rcaf", C, "smile", 0, { side: { phase: 0, mirror: false, stand: true, carry: hand } })],
+      subjects: [["the general", head(U), 0.25], ["the Canadian", head(C), 0.25]] }; },
+  // But nobody agrees how that first call happened.: the living room from screen left: the mother and the boy at the hall table
+  // looking at the telephone, puzzled
+  nobody: (s, f) => { const Mo = Rm(-0.3, 0, 2.75);
+    const cam = move({ pos: Rm(1.6, 1.6, -0.6), look: Rm(-0.85, 1.0, 3.0), fov: 44 }, { pos: Rm(1.45, 1.6, -0.4), look: Rm(-0.85, 1.0, 3.0), fov: 44 }, f, s.a, s.b);
+    return { light: "home", dof: 0.03, focus: head(Mo), cam,
+      people: [P("mom", Mo, "talk", -0.6, { heading: PI, headTilt: 0.08 }), P("boy", BOY, "talk", -0.5, { heading: PI })], fg: [phone(HP), { kind: "rug", p: Rm(0.1, 0, 1.6) }],
+      subjects: [["the mother", head(Mo), 0.25], ["the boy", head(BOY, 1.0), 0.2], ["the phone", add(HP, 0, 0.06, -0.12), 0.05]] }; },
+  // Some accounts say the paper misprinted the number.: the mother holds the page out and frowns at it; Others say one child simply
+  // misdialed.: the boy at the corner of the hall table, his finger in the dial (the pill MISPRINT? / misdial?)
+  accounts: (s, f) => { const cut = innerCuts("accounts")[0], late = f >= cut;
+    if (!late) { const cam = std({ a: s.a, b: cut }, f, MOM, -0.7, 3.0, 0.25, 1.32);
+      const h = held(cam, MOM, "news", HOLD + 0.06, 0.85);
+      return { light: "home", dof: 0.03, focus: head(MOM), cam,
+        people: [P("mom", MOM, "firm", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips, fg: [{ kind: "rug", p: Rm(0.1, 0, 1.6) }],
+        subjects: [["the mother", head(MOM), 0.25], ["the ad", h.card.p, 0.05]] }; }
+    const Bd = Rm(-1.08, 0, 2.98);
+    const cam = move({ pos: Rm(-0.3, 1.5, 0.55), look: Rm(-1.22, 0.9, 3.05), fov: 44 }, { pos: Rm(-0.33, 1.5, 0.72), look: Rm(-1.22, 0.9, 3.05), fov: 44 }, f, cut, s.b);
+    const dial = add(HP, 0, 0.07, -0.09);
+    return { light: "home", dof: 0.03, focus: dial, cam,
+      people: [P("boy", Bd, "set", -0.6, { heading: PI, hw: [dial] })], fg: [phone(HP)],
+      subjects: [["the boy", head(Bd, 1.0), 0.2], ["the dial", dial, 0.04]] }; },
+  // Even the date is disputed: November 30th, or Christmas Eve.: high in the corner of the operations room: the colonel on the
+  // phone at his desk, the airmen at the board (the pill NOV. 30? / dec. 24?)
+  date: (s, f) => {
+    const cam = move({ pos: Rm(1.6, 2.6, -1.9), look: Rm(0.12, 1.25, 2.7), fov: 50 }, { pos: Rm(1.45, 2.6, -1.65), look: Rm(0.12, 1.25, 2.7), fov: 50 }, f, s.a, s.b);
+    const hs = hset(cam, SH, 1, PH), h1 = held(cam, A1, "letter", 1.08, 0.8), h2 = held(cam, A2, "letter", 1.08, 0.8);
+    return { light: "ops", dof: 0.02, focus: head(SH), cam,
+      people: [P("shoup", SH, "smile", 0, { heading: PI, hw: [hs.hw] }), P("airman1", A1, "firm", -0.3, { heading: PI, hw: h1.hw }), P("airman2", A2, "smile", 0.3, { heading: PI, hw: h2.hw })],
+      fg: [hs.fg, phone(PH, true)], cords: [hs.cord], cards: [h1.card, h2.card], grips: [...h1.grips, ...h2.grips],
+      subjects: [["Shoup", head(SH), 0.25]] }; },
+  // And here's the twist: the ad itself warned kids,: the mother and the boy with the page again, she points out the bottom line;
+  // "Be sure and dial the correct number.": close on the ad's warning in her hands
+  twist: (s, f) => { const cut = innerCuts("twist")[0], late = f >= cut, B0 = Rm(1.2, 0, 2.4);
+    if (!late) { const cam = std({ a: s.a, b: cut }, f, L3(MOM, B0, 0.5), -0.45, 3.6, 0.3, 1.02);
+      const h = held(cam, MOM, "news", HOLD + 0.04, 0.9);
+      return { light: "home", dof: 0.03, focus: h.card.p, cam,
+        people: [P("mom", MOM, "smile", -0.4, { heading: PI, hw: h.hw }), P("boy", B0, "beam", -0.6, { heading: PI })], cards: [h.card], grips: h.grips, fg: [{ kind: "rug", p: Rm(0.6, 0, 1.6) }],
+        subjects: [["the mother", head(MOM), 0.25], ["the boy", head(B0, 1.0), 0.2], ["the ad", h.card.p, 0.05]] }; }
+    const cam = move({ pos: add(MOM, 0.7, 1.8, -2.5), look: add(MOM, 0.05, 1.04, 0), fov: 44 }, { pos: add(MOM, 0.66, 1.78, -2.35), look: add(MOM, 0.05, 1.04, 0), fov: 44 }, f, cut, s.b);
+    const h = held(cam, MOM, "news", HOLD + 0.03, 0.85);
+    return { light: "home", closeup: true, dof: 0.02, focus: h.card.p, cam,
+      people: [P("mom", MOM, "smile", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
+      subjects: [["the warning", add(h.card.p, 0, -0.12, 0), 0.05]] }; },
+  // Every Christmas Eve, volunteers at NORAD still answer that call,: today's call room: two volunteers behind the long table,
+  // handsets at their ears, laptops in front, the big tracking screen with the sleigh behind them; then closer on one
+  // (the pill 1-877-HI-NORAD)
+  today: (s, f) => { const cut = innerCuts("today")[0], late = f >= cut;
+    const cam = late ? std({ a: cut, b: s.b }, f, V1, 0.55, 3.0, 0.2, 1.22) : move({ pos: Rm(0.0, 1.75, -2.7), look: Rm(-0.05, 1.45, 2.5), fov: 46 }, { pos: Rm(0.0, 1.75, -2.4), look: Rm(-0.05, 1.45, 2.5), fov: 46 }, f, s.a, cut);
+    const h1 = hset(cam, V1, -1, Q1), h2 = hset(cam, V2, 1, Q2);
+    return { light: "calls", closeup: late, dof: 0.03, focus: head(V1), cam,
+      people: [P("vol1", V1, "beam", 0, { heading: PI, hw: [h1.hw] }), ...(late ? [] : [P("vol2", V2, "talk", 0, { heading: PI, hw: [h2.hw] })])],
+      fg: [h1.fg, phone(Q1, true), ...(late ? [] : [h2.fg, phone(Q2, true)])], cords: late ? [h1.cord] : [h1.cord, h2.cord],
+      subjects: [["the volunteer", head(V1), 0.25]] }; },
+  // So: misprint, or misdial? Which do you believe?: a third volunteer behind the table turns to us, smiling (the end card:
+  // the mascot walks in at the left and smacks Subscribe; she stands right of middle, face near 50 %, feet near the bottom fifth)
+  end: (s, f) => { const V3p = Rm(-0.15, 0, 2.3);
+    const cam = move({ pos: Rm(0.2, 1.65, -2.4), look: Rm(0.2, 1.58, 1.5), fov: 46 }, { pos: Rm(0.2, 1.65, -2.2), look: Rm(0.2, 1.58, 1.5), fov: 46 }, f, s.a, s.b);
+    return { light: "calls", dof: 0.03, focus: head(V3p), cam,
+      people: [P("vol3", V3p, "smile", 0.3, { heading: PI })],
+      subjects: [["the volunteer", head(V3p), 0.25]] }; },
+};
+
+/** framing trims from the local framing check: dx slides the camera sideways (metres, + = to its right), dy moves only its
+ *  aim up or down, z widens the lens */
+const TRIM: Record<string, { dx?: number; dy?: number; z?: number; like?: string[] }> = {};
+const trim = (st: St3, g: string): St3 => { const t = TRIM[g]; if (!t) return st; const c = st.cam, r = camRight(c), dx = t.dx ?? 0;
+  const pos = add(c.pos, r[0] * dx, 0, r[2] * dx), look = add(c.look, r[0] * dx, t.dy ?? 0, r[2] * dx);
+  return { ...st, cam: { ...c, pos, look, fov: c.fov * (t.z ?? 1) }, likeOk: [...(st.likeOk ?? []), ...(t.like ?? [])] }; };
+export const specAt = (s: ShotDef, f: number): St3 => {
+  const st = trim(SPECS[s.g](s, f), s.g), c = st.cam;
+  const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, sw = SHAKE.sway * 0.0032 * Math.min(d, 60) * (st.closeup ? 0.3 : 1);
+  return { ...st, focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
+};
+/** a sideways blur on the cuts that whip, and on the cuts inside a shot */
+const WHIP = new Set(["hookB", "conad", "cry", "press", "nobody", "today"]);
+/** cuts inside a shot (a new angle on the same moment), each on a caption group's start */
+const INNER: Record<string, () => number> = { press: () => G("track and"), norad: () => G("command took"), accounts: () => G("others say"), twist: () => G("be sure"), today: () => G("that call") };
+export const innerCuts = (g: string): number[] => { const k = INNER[g]; if (!k) return []; const f = k(); return f > 0 ? [f] : []; };
+export const whipAt = (s: ShotDef, f: number) => { const inner = innerCuts(s.g);
+  return Math.max(WHIP.has(s.g) ? Math.max(0, 1 - Math.abs(f - (s.a + 2)) / 4) : 0, ...inner.map((w) => Math.max(0, 1 - Math.abs(f - (w + 1)) / 3)), 0); };
+
+// ---------------- name tags and stamps (Shorts: nothing important above y = 19.6 %) ----------------
+// Every label's words are listed as verified in factcheck.md's "On-screen text" table, exactly.
+export type Item = { strike?: boolean; noPop?: boolean; tail?: boolean; tailPx?: number; x?: number; key: string; kind: "stamp" | "pill" | "call"; text: string; sub?: string; f0: number; f1: number; y: number; rot?: number; bg?: string; fg?: string; size?: number };
+const B = (g: string) => SHOTS.find((x) => x.g === g)!.b;
+const S = (g: string) => SHOTS.find((x) => x.g === g)!.a;
+/** the pill's second line size */
+export const SUB = 58;
+export const ITEMS = (): Item[] => ([
+  { key: "sears", kind: "pill", text: "SEARS AD", sub: "COLORADO SPRINGS, 1955", f0: G("in 1955"), f1: B("ad"), y: 21, size: 90 },
+  { key: "conad", kind: "pill", text: "CONAD", sub: "CONTINENTAL AIR DEFENSE COMMAND", f0: G("reached conad"), f1: B("conad"), y: 21, size: 96 },
+  { key: "shoup", kind: "pill", text: "COL. HARRY SHOUP", f0: G("harry shoup"), f1: B("shoup"), y: 21, size: 76 },
+  { key: "private", kind: "pill", text: "PRIVATE LINE?", sub: "FAMILY'S ACCOUNT", f0: G("a private"), f1: B("private"), y: 21, size: 84 },
+  { key: "norad", kind: "pill", text: "NORAD", sub: "1958", f0: S("norad"), f1: B("norad"), y: 21, size: 96 },
+  { key: "mis", kind: "pill", text: "MISPRINT?", sub: "MISDIAL?", f0: S("accounts"), f1: B("accounts"), y: 21, size: 90 },
+  { key: "date", kind: "pill", text: "NOV. 30?", sub: "DEC. 24?", f0: G("november"), f1: B("date"), y: 21, size: 90 },
+  { key: "hotline", kind: "pill", text: "1-877-HI-NORAD", f0: S("today"), f1: B("today"), y: 21, size: 80 },
+] as Item[]).filter((i) => i.f1 > i.f0)
+  .map((i) => ({ ...i, f0: Math.max(i.f0, shotAt(i.f1 - 1).a) })).map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }))
+  .map((i) => { const n = Math.max(i.text.length, (i.sub ?? "").length * 0.85), fit = i.kind === "stamp" ? Math.min(i.size ?? 160, 700 / (n * 0.75)) : i.kind === "pill" ? Math.min(i.size ?? 66, 840 / (i.text.length * 0.68)) : Math.min(i.size ?? 130, 960 / (n * 0.7));
+    const halfPx = i.kind === "stamp" ? (fit + 80) / 2 + 24 : i.kind === "pill" ? (fit * 1.05 + (i.sub ? SUB * 1.1 : 0) + 60) / 2 : fit / 2;
+    return { ...i, y: Math.max(i.y, 19.6 + (halfPx / 1920) * 100) }; });
+/** caption groups whose words a label (or a sign in the picture) already says are left out of the captions */
+const grp = (a: number) => { const i = GROUP_STARTS.indexOf(snap(a)); return GROUP_STARTS[i]; };
+const grpEnd = (a: number) => { const i = GROUP_STARTS.indexOf(snap(a)); return GROUP_STARTS[i + 1] ?? TOTAL; };
+/** one frame early at both ends (a word starting in a frame's first half must not slip past the mute) */
+const muteGroups = (g0: string, g1: string): [number, number] => [grp(G(g0)) - 1, grpEnd(G(g1)) - 1];
+export const CAPTION_MUTE: [number, number][] = [
+  muteGroups("in 1955", "ad in a"),
+  muteGroups("reached conad", "the continental"),
+  muteGroups("harry shoup", "harry shoup"),
+  muteGroups("a private", "a private"),
+  muteGroups("in 1958", "in 1958"),
+  muteGroups("norad", "norad"),
+  muteGroups("november", "or christmas"),
+];
