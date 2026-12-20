@@ -155,6 +155,41 @@ for x in ("Down 14 with 6:40 left, Gemini converted 4th and 10, scored, and made
           "Miami, 41 to 35.", "58 seconds, 68 yards.", "Miami got the ball at Utah's 47, then turned it over.", "Claude's Miami answered with a 75-yard touchdown. Down 13,"):
     has(x)
 
+
+# ---------------- what the boards show (games.ts, story.ts, pages.ts) ----------------
+games_ts = (ROOT / "src/videos/fiesta/games.ts").read_text()
+st = {v: (ROOT / f"src/videos/{v}/story.ts").read_text() for v in ("fiesta", "fiestagrok", "fiestagem")}
+pages = (ROOT / "src/videos/fiesta/pages.ts").read_text()
+m = re.search(r"__GAMES__(.*?)__END_GAMES__", games_ts, re.S).group(1)
+for n in G:
+    c = S["coaches"][f"game-{n}"]; sc = G[n]["score"]
+    row = re.search(rf"\b{n}:\s*\{{[^}}]*\}}", m).group(0)
+    need(f'utah: "{NAME[c["2026 Utah"]]}"' in row and f'mia: "{NAME[c["2026 Miami"]]}"' in row and f"fin: [{sc[0]}, {sc[1]}]" in row, f"games.ts game {n}: {row.strip()}")
+for n in G:
+    c = S["coaches"][f"game-{n}"]; d = G[n]["score"][1] - G[n]["score"][0]
+    want = f'["{NAME[c["2026 Miami"]].upper()}", "{"WON" if d > 0 else "LOST"} BY {abs(d)}"'
+    need(want in st["fiesta"], f"tally coaching Miami: {want}")
+for ai, rec in (("GROK", "2-0"), ("GPT", "1-1"), ("CLAUDE", "1-1"), ("GEMINI", "0-2")):
+    w = wins[ai.lower()]; need(f'["{ai}", "{w}-{2 - w}"' in pages and rec == f"{w}-{2 - w}", f"record board: {ai} {rec}")
+# every score shown mid-game was a real score at that point of that game
+def scores(n): return {tuple(d["score"]) for d in drives(n)}
+for v, txt in st.items():
+    for g, a, b in re.findall(r"SC\((\d), \[(\d+), (\d+)\]", txt):
+        need((int(a), int(b)) in scores(int(g)), f"{v}: game {g} board shows {a}-{b}, a real score")
+leads = re.search(r'"GAME 2: UTAH LEADS", \[(.*?)\]', st["fiesta"]).group(1)
+need(leads == '"24-17, THEN 24-25", "30-25, THEN 30-33", "37-33, THEN 37-41"', "game 2 lead board")
+seq = [d["score"] for d in drives(2) if d["points"]]
+for x, y in (([24, 17], [24, 25]), ([30, 25], [30, 33]), ([37, 33], [37, 41])):
+    need(seq[seq.index(x) + 1] == y, f"game 2: {x} then {y}")
+six = re.search(r'"GAME 3: UTAH SCORES", \[(.*?)\]', st["fiesta"]).group(1)
+want = ", ".join(f'"{"FG" if d["result"] == "field goal" else "TD"} {d["score"][0]}-{d["score"][1]}"' for d in run6)
+need(six == want, f"game 3 run board {want}")
+need('"13 GAMES EACH"' in st["fiesta"] and all(t["real"]["games"] == 13 for t in json.loads((ROOT / "experiments/football/data/teams-2026.json").read_text())["teams"] if t["school"] in ("Utah", "Miami")), "13 games each")
+need('"6:40 LEFT"' in st["fiesta"] and '"1:55 LEFT"' in st["fiesta"] and '"6:33 LEFT"' in st["fiestagrok"], "clock notes on the boards")
+need('"\\"~65%+", "CONVERSION", "PROBABILITY\\""' in st["fiestagrok"] and "~65%+ conversion probability" in dec(2, M, "fourth_down", "Q4 6:33")[0]["why"], "Grok quote board")
+need('"\\"STILL LEAVES", "US DOWN", "TWO SCORES\\""' in st["fiestagem"], "Gemini quote board")
+need('"STOPPED AT THE 11"' in st["fiestagem"] and '"STOPPED AT THE 1"' in st["fiesta"], "stops at the 11 (game 4) and the 1 (game 2)")
+
 # ---------------- the voice spelling ----------------
 for v in ("fiesta", "fiestagrok", "fiestagem"):
     for a in say(v):

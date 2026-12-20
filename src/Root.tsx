@@ -71,6 +71,9 @@ import { Crossing, CROSSING_FRAMES, CrossGrok, CROSSGROK_FRAMES, CrossClaude, CR
 import { Dream, DREAM_FRAMES } from "./videos/dream/Dream";
 import { DreamLead, DREAMLEAD_FRAMES } from "./videos/dreamlead/DreamLead";
 import { DreamWall, DREAMWALL_FRAMES } from "./videos/dreamwall/DreamWall";
+import { Fiesta, FIESTA_FRAMES } from "./videos/fiesta/Fiesta";
+import { FiestaGrok, FIESTAGROK_FRAMES } from "./videos/fiestagrok/FiestaGrok";
+import { FiestaGem, FIESTAGEM_FRAMES } from "./videos/fiestagem/FiestaGem";
 import { BracketLong, BRACKETLONG_FRAMES } from "./videos/bracketlong/BracketLong";
 import { BomberLong, BomberThumb, BOMBERLONG_FRAMES } from "./videos/bomberlong/BomberLong";
 import { Dutchman, DUTCHMAN_FRAMES } from "./videos/dutchman/Dutchman";
@@ -188,6 +191,9 @@ const CrossClaudePadded = padded(CrossClaude);
 const DreamPadded = padded(Dream);
 const DreamLeadPadded = padded(DreamLead);
 const DreamWallPadded = padded(DreamWall);
+const FiestaPadded = padded(Fiesta);
+const FiestaGrokPadded = padded(FiestaGrok);
+const FiestaGemPadded = padded(FiestaGem);
 const BracketLongPadded = padded(BracketLong);
 const BomberLongPadded = padded(BomberLong);
 const BomberThumbPadded = padded(BomberThumb);
@@ -370,6 +376,12 @@ export const Root: React.FC = () => (<>
       <Composition id="DreamLeadPadded" component={DreamLeadPadded} durationInFrames={DREAMLEAD_FRAMES + PAD} fps={30} width={1080} height={1920} />
       <Composition id="DreamWall" component={DreamWall} durationInFrames={DREAMWALL_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="DreamWallPadded" component={DreamWallPadded} durationInFrames={DREAMWALL_FRAMES + PAD} fps={30} width={1080} height={1920} />
+      <Composition id="Fiesta" component={Fiesta} durationInFrames={FIESTA_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="FiestaPadded" component={FiestaPadded} durationInFrames={FIESTA_FRAMES + PAD} fps={30} width={1080} height={1920} />
+      <Composition id="FiestaGrok" component={FiestaGrok} durationInFrames={FIESTAGROK_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="FiestaGrokPadded" component={FiestaGrokPadded} durationInFrames={FIESTAGROK_FRAMES + PAD} fps={30} width={1080} height={1920} />
+      <Composition id="FiestaGem" component={FiestaGem} durationInFrames={FIESTAGEM_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="FiestaGemPadded" component={FiestaGemPadded} durationInFrames={FIESTAGEM_FRAMES + PAD} fps={30} width={1080} height={1920} />
       <Composition id="LooksSheet" component={LooksSheet} durationInFrames={LOOKS_SHEET_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="LooksSheetPadded" component={LooksSheet} durationInFrames={LOOKS_SHEET_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Cfp" component={Cfp} durationInFrames={CFP_FRAMES} fps={30} width={1080} height={1920} />
