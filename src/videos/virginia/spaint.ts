@@ -1,81 +1,118 @@
-// Painted textures for the Santa Claus world: log walls (round logs with pale chinking, a plank door, small glass windows),
-// the post office's pigeonhole case full of letters, envelopes, a newspaper page, a children's letter to Santa, a held
-// letter, a garland, the elves' tables. No readable words except where a shot needs them (none: names come from the pills).
+// Painted textures for the "Yes, Virginia" world: wallpaper, The Sun's folded page, the editorial page close up (three
+// columns, a bicycle drawing over the last column's piece, ringed in red pencil), Virginia's 1897 letter, envelopes, the open
+// family scrapbook with the letter glued in, a blackboard, stage drapes, the pigeonhole case, a garland, a hand-written answer.
+// Readable words only on the newspaper's masthead; names and numbers come from the pills.
 import { ctex } from "../bridge/paint";
 
 const shade = (hex: string, k: number) => { const n = parseInt(hex.slice(1), 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
   const f = (c: number) => Math.max(0, Math.min(255, Math.round(k >= 0 ? c + (255 - c) * k : c * (1 + k)))); return `rgb(${f(r)},${f(g)},${f(b)})`; };
+const SERIF = "Georgia, 'DejaVu Serif', serif";
 
-/** a log wall face wm x hm metres: round logs 0.3 m thick (lit on top, shaded under), pale chinking between them, each log
- *  its own shade with a little grain; optionally a plank door (doorX: 0..1 along the face) and small windows (warm when lit) */
-export const logTex = (key: string, wm: number, hm: number, o: { door?: number; wins?: number[]; lit?: boolean; base?: string } = {}) => {
-  const PX = 64, W = Math.round(wm * PX), H = Math.round(hm * PX), base = o.base ?? "#7a5a3c";
-  return ctex("stLog" + key, W, H, (g, r) => {
-    g.fillStyle = "#cfc2a6"; g.fillRect(0, 0, W, H);
-    const lh = 0.3 * PX;
-    for (let y = H; y > -lh; y -= lh) { const t = y - lh, c = shade(base, (r() - 0.5) * 0.25);
-      const gr = g.createLinearGradient(0, t + 3, 0, y - 3); gr.addColorStop(0, shade(base, 0.28)); gr.addColorStop(0.35, c); gr.addColorStop(1, shade(base, -0.45));
-      g.fillStyle = gr; g.beginPath(); g.moveTo(0, t + 5); g.lineTo(W, t + 5); g.lineTo(W, y - 4); g.lineTo(0, y - 4); g.closePath(); g.fill();
-      g.strokeStyle = "rgba(40,24,12,0.25)"; g.lineWidth = 2; for (let k = 0; k < W / 40; k++) { const x = r() * W; g.beginPath(); g.moveTo(x, t + 8 + r() * 4); g.lineTo(x + 20 + r() * 40, t + 8 + r() * 6); g.stroke(); } }
-    // the log ends at both corners (sawn rounds), so the wall reads as stacked logs
-    for (let y = H; y > 0; y -= lh) for (const x of [0, W]) { g.fillStyle = "#c8a878"; g.beginPath(); g.ellipse(x, y - lh / 2, lh * 0.32, lh * 0.42, 0, 0, 6.3); g.fill(); g.strokeStyle = "#5a3a20"; g.lineWidth = 3; g.stroke(); }
-    for (const wx of o.wins ?? []) { const ww = 0.7 * PX, wh = 0.8 * PX, x = wx * W - ww / 2, y = H * 0.32;
-      g.fillStyle = "#4a3020"; g.fillRect(x - 8, y - 8, ww + 16, wh + 16);
-      const gr = g.createLinearGradient(0, y, 0, y + wh); if (o.lit) { gr.addColorStop(0, "#ffe2a0"); gr.addColorStop(1, "#f0a850"); } else { gr.addColorStop(0, "#b8ccda"); gr.addColorStop(1, "#5a6c7e"); }
-      g.fillStyle = gr; g.fillRect(x, y, ww, wh); g.fillStyle = "#e8e0d0"; g.fillRect(x, y + wh / 2 - 3, ww, 6); g.fillRect(x + ww / 2 - 3, y, 6, wh); }
-    if (o.door !== undefined) { const dw = 0.95 * PX, dh = 1.95 * PX, x = o.door * W - dw / 2, y = H - dh;
-      g.fillStyle = "#3a2414"; g.fillRect(x - 10, y - 10, dw + 20, dh + 10);
-      for (let k = 0; k < 5; k++) { g.fillStyle = shade("#8a6440", (k % 2 ? -0.1 : 0.05)); g.fillRect(x + (k * dw) / 5, y, dw / 5 - 2, dh); }
-      g.fillStyle = "#5a3a20"; g.fillRect(x, y + dh * 0.22, dw, 10); g.fillRect(x, y + dh * 0.72, dw, 10);
-      g.fillStyle = "#2a2a2e"; g.beginPath(); g.arc(x + dw * 0.82, y + dh * 0.5, 6, 0, 6.3); g.fill(); }
-  }); };
-
-/** the post office's pigeonhole case: a dark wood grid of cubbies, letters standing in most of them */
-export const pigeonTex = () => ctex("stPigeon", 1024, 640, (g, r) => {
+/** Victorian wallpaper: a deep green ground, a soft gold damask repeat, a darker frieze band at the top */
+export const wallpaperTex = () => ctex("vgPaper", 512, 512, (g) => {
+  g.fillStyle = "#3e5a4a"; g.fillRect(0, 0, 512, 512);
+  g.fillStyle = "rgba(200,176,110,0.35)";
+  for (let y = 0; y < 512; y += 128) for (let x = (y / 128) % 2 ? 64 : 0; x < 576; x += 128) {
+    g.beginPath(); g.ellipse(x, y + 64, 18, 34, 0, 0, 6.3); g.fill();
+    for (const s of [-1, 1]) { g.beginPath(); g.ellipse(x + s * 22, y + 70, 10, 20, s * 0.6, 0, 6.3); g.fill(); }
+    g.beginPath(); g.arc(x, y + 22, 7, 0, 6.3); g.fill(); }
+  g.fillStyle = "rgba(20,30,24,0.12)"; for (let k = 0; k < 400; k++) g.fillRect((k * 97) % 512, (k * 61) % 512, 2, 2);
+});
+/** a folded newspaper page (1897): the masthead THE SUN in black letter-like serif, rules, six columns of grey type, two
+ *  small headline blocks */
+export const newsTex = (mast = true) => ctex("vgNews" + (mast ? "" : "0"), 480, 640, (g, r) => {
+  g.fillStyle = "#ece4cc"; g.fillRect(0, 0, 480, 640); g.strokeStyle = "#120c16"; g.lineWidth = 8; g.strokeRect(4, 4, 472, 632);
+  g.fillStyle = "#16120e"; if (mast) { g.font = `900 84px ${SERIF}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("THE SUN", 240, 70); } else g.fillRect(90, 50, 300, 40);
+  g.fillRect(30, 118, 420, 6); g.fillRect(30, 132, 420, 2);
+  for (let c = 0; c < 6; c++) { const x = 32 + c * 71; g.fillStyle = "rgba(60,50,40,0.5)"; if (c) g.fillRect(x - 5, 146, 2, 470);
+    let y = 150; if (c % 2 === 0) { g.fillStyle = "#2a2420"; g.fillRect(x, y + 6, 58, 12); y += 30; }
+    for (; y < 610; y += 12) { g.fillStyle = `rgba(40,34,30,${0.45 + r() * 0.3})`; g.fillRect(x, y, 60 - r() * 10, 5); } }
+});
+/** the editorial page close up: three columns of type; in the last (screen right) a small drawing of a bicycle, then the
+ *  piece's headline bar and its type, ringed in red pencil */
+export const pageTex = () => ctex("vgPage", 600, 760, (g, r) => {
+  g.fillStyle = "#ece4cc"; g.fillRect(0, 0, 600, 760); g.strokeStyle = "#120c16"; g.lineWidth = 8; g.strokeRect(4, 4, 592, 752);
+  g.fillStyle = "#16120e"; g.fillRect(30, 30, 540, 6);
+  const cw = 170, xs = [30, 215, 400];
+  for (const [ci, x] of xs.entries()) { if (ci) { g.fillStyle = "rgba(60,50,40,0.6)"; g.fillRect(x - 9, 44, 3, 690); }
+    let y = 50; const skipA = ci === 2 ? 50 : -1, skipB = ci === 2 ? 270 : -1;
+    for (; y < 730; y += 15) { if (y >= skipA && y < skipB) continue; g.fillStyle = `rgba(40,34,30,${0.45 + r() * 0.3})`; g.fillRect(x, y, cw - r() * 14, 6); }
+    if (ci < 2) for (const hy of [120, 420]) { g.fillStyle = "#ece4cc"; g.fillRect(x, hy - 4, cw, 30); g.fillStyle = "#2a2420"; g.fillRect(x + 20, hy, cw - 40, 14); } }
+  // the bicycle drawing at the top of the last column: two wheels with spokes, a diamond frame, saddle and bars
+  { const x0 = 400, y0 = 56, w = 170, h = 150; g.fillStyle = "#f6f0de"; g.fillRect(x0, y0, w, h); g.strokeStyle = "#16120e"; g.lineWidth = 3; g.strokeRect(x0, y0, w, h);
+    const R = 30, a = [x0 + 44, y0 + 102], b = [x0 + 128, y0 + 102];
+    g.lineWidth = 5; for (const c of [a, b]) { g.beginPath(); g.arc(c[0], c[1], R, 0, 6.3); g.stroke(); }
+    g.lineWidth = 1.5; for (const c of [a, b]) for (let k = 0; k < 12; k++) { const t = (k * Math.PI) / 6; g.beginPath(); g.moveTo(c[0], c[1]); g.lineTo(c[0] + Math.cos(t) * R, c[1] + Math.sin(t) * R); g.stroke(); }
+    const crank = [x0 + 84, y0 + 104], seat = [x0 + 72, y0 + 56], head = [x0 + 118, y0 + 58];
+    g.lineWidth = 5; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(crank[0], crank[1]); g.lineTo(seat[0], seat[1]); g.lineTo(a[0], a[1]); g.moveTo(seat[0], seat[1]); g.lineTo(head[0], head[1]); g.lineTo(crank[0], crank[1]); g.moveTo(head[0], head[1]); g.lineTo(b[0], b[1]); g.stroke();
+    g.fillStyle = "#16120e"; g.fillRect(seat[0] - 12, seat[1] - 8, 24, 6); g.fillRect(head[0] - 4, head[1] - 12, 18, 5); g.beginPath(); g.arc(crank[0], crank[1], 6, 0, 6.3); g.fill(); }
+  // the piece: a headline bar, then its type; a red pencil ring round it
+  g.fillStyle = "#16120e"; g.fillRect(412, 236, 146, 18);
+  g.strokeStyle = "rgba(200,40,34,0.9)"; g.lineWidth = 9; g.lineCap = "round"; g.beginPath(); g.ellipse(486, 470, 100, 250, 0.02, 0, 6.3); g.stroke();
+});
+/** Virginia's letter (1897): cream note paper, a child's even ink handwriting lines, a signature */
+export const kidLetterTex = () => ctex("vgKid", 432, 558, (g, r) => {
+  g.fillStyle = "#f6f0de"; g.fillRect(0, 0, 432, 558); g.strokeStyle = "#120c16"; g.lineWidth = 8; g.strokeRect(4, 4, 424, 550);
+  g.strokeStyle = "#c8d4e0"; g.lineWidth = 2; for (let y = 80; y < 470; y += 34) { g.beginPath(); g.moveTo(30, y); g.lineTo(402, y); g.stroke(); }
+  g.strokeStyle = "#1e2240"; g.lineWidth = 6; g.lineCap = "round";
+  for (let y = 74; y < 400; y += 34) { g.beginPath(); g.moveTo(44, y); let x = 44; const end = 370 - r() * 90; while (x < end) { x += 16; g.lineTo(x, y - 6 + r() * 8); } g.stroke(); }
+  g.lineWidth = 7; g.beginPath(); g.moveTo(210, 470); g.bezierCurveTo(240, 430, 270, 500, 300, 456); g.bezierCurveTo(320, 440, 350, 480, 380, 460); g.stroke();
+});
+/** an envelope (front): pale paper, a stamp, address lines */
+export const envTex = (k = 0) => ctex("vgEnv" + k, 320, 200, (g) => {
+  g.fillStyle = ["#f4ecd4", "#f2e8dc", "#e6eef4", "#f6f2e6"][k % 4]; g.fillRect(0, 0, 320, 200);
+  g.strokeStyle = "#120c16"; g.lineWidth = 8; g.strokeRect(4, 4, 312, 192);
+  g.fillStyle = ["#c83a32", "#2e6a3a", "#3a4a9a", "#c8962a"][k % 4]; g.fillRect(246, 18, 54, 62);
+  g.fillStyle = "#3a3040"; for (const [y, w] of [[104, 150], [130, 170], [156, 120]] as [number, number][]) g.fillRect(90, y, w, 9);
+});
+/** a hand-written answer: ruled ink lines, a flourish */
+export const letterTex = () => ctex("vgLetter", 432, 558, (g, r) => {
+  g.fillStyle = "#f4eedc"; g.fillRect(0, 0, 432, 558); g.strokeStyle = "#120c16"; g.lineWidth = 8; g.strokeRect(4, 4, 424, 550);
+  g.strokeStyle = "#2a2a4a"; g.lineWidth = 5; g.lineCap = "round";
+  for (let y = 60; y < 470; y += 26) { g.beginPath(); g.moveTo(40, y); let x = 40; const end = 392 - r() * 50; while (x < end) { x += 14; g.lineTo(x, y + (r() - 0.5) * 8); } g.stroke(); }
+  g.lineWidth = 6; g.beginPath(); g.moveTo(230, 510); g.bezierCurveTo(260, 470, 290, 540, 320, 490); g.stroke();
+});
+/** the open family scrapbook: a dark red cloth cover round two cream pages; the left page holds the yellowed letter glued in
+ *  (corner mounts), the right page an old photograph and a clipping */
+export const bookTex = () => ctex("vgBook", 900, 600, (g, r) => {
+  g.fillStyle = "#6a1e22"; g.fillRect(0, 0, 900, 600); g.strokeStyle = "#120c16"; g.lineWidth = 10; g.strokeRect(5, 5, 890, 590);
+  for (const x of [26, 454]) { g.fillStyle = "#ece2c8"; g.fillRect(x, 24, 420, 552); }
+  const gr = g.createLinearGradient(430, 0, 470, 0); gr.addColorStop(0, "rgba(60,40,20,0.35)"); gr.addColorStop(0.5, "rgba(60,40,20,0.05)"); gr.addColorStop(1, "rgba(60,40,20,0.35)"); g.fillStyle = gr; g.fillRect(420, 24, 60, 552);
+  // the letter, a little tilted, yellowed, with its ink lines; dark corner mounts
+  g.save(); g.translate(236, 300); g.rotate(-0.05); g.fillStyle = "#e8d6a4"; g.fillRect(-150, -200, 300, 400); g.strokeStyle = "#5a4630"; g.lineWidth = 3; g.strokeRect(-150, -200, 300, 400);
+  g.strokeStyle = "#2a2440"; g.lineWidth = 5; g.lineCap = "round"; for (let y = -160; y < 120; y += 30) { g.beginPath(); g.moveTo(-120, y); let x = -120; const e = 110 - r() * 70; while (x < e) { x += 14; g.lineTo(x, y - 4 + r() * 6); } g.stroke(); }
+  g.fillStyle = "#2a2420"; for (const [cx, cy, a] of [[-150, -200, 0], [150, -200, 1], [150, 200, 2], [-150, 200, 3]] as [number, number, number][]) { g.save(); g.translate(cx, cy); g.rotate((a * Math.PI) / 2); g.beginPath(); g.moveTo(-6, -6); g.lineTo(40, -6); g.lineTo(-6, 40); g.closePath(); g.fill(); g.restore(); }
+  g.restore();
+  // the right page: a sepia photo in a white border, and a clipping
+  g.fillStyle = "#f8f4ea"; g.fillRect(520, 70, 220, 170); const pg = g.createLinearGradient(0, 84, 0, 226); pg.addColorStop(0, "#c8a880"); pg.addColorStop(1, "#7a5a3a"); g.fillStyle = pg; g.fillRect(534, 84, 192, 142);
+  g.fillStyle = "#4a3422"; g.beginPath(); g.arc(630, 135, 26, 0, 6.3); g.fill(); g.fillRect(596, 165, 68, 61);
+  g.fillStyle = "#e4dcc4"; g.fillRect(560, 300, 270, 230); g.strokeStyle = "#8a7a5a"; g.lineWidth = 2; g.strokeRect(560, 300, 270, 230);
+  for (let y = 320; y < 515; y += 13) { g.fillStyle = `rgba(40,34,30,${0.4 + r() * 0.3})`; g.fillRect(574, y, 240 - r() * 30, 5); }
+});
+/** a slate blackboard: dark green, chalk dust, chalk arithmetic and a row of chalk letters' shapes (no words) */
+export const boardTex = () => ctex("vgBoard2", 880, 480, (g, r) => {
+  g.fillStyle = "#2e4a3a"; g.fillRect(0, 0, 880, 480);
+  for (let k = 0; k < 50; k++) { g.fillStyle = `rgba(230,236,230,${0.03 + r() * 0.05})`; g.beginPath(); g.ellipse(r() * 880, r() * 480, 60 + r() * 110, 14 + r() * 20, r() * 0.4, 0, 6.3); g.fill(); }
+  g.fillStyle = "rgba(240,240,232,0.88)"; g.font = `700 96px ${SERIF}`; g.textBaseline = "middle"; g.textAlign = "center";
+  g.fillText("2 + 3 = 5", 440, 170); g.fillText("A  B  C", 440, 320);
+  g.strokeStyle = "#6a4a2e"; g.lineWidth = 30; g.strokeRect(15, 15, 850, 450);
+});
+/** stage drapes: vertical folds in one colour, lit crests and dark troughs */
+export const drapeTex = (col: string) => ctex("vgDrape" + col, 512, 512, (g) => {
+  for (let x = 0; x < 512; x++) { const t = Math.sin((x / 512) * Math.PI * 2 * 8); g.fillStyle = shade(col, t * 0.22 - 0.05); g.fillRect(x, 0, 1, 512); }
+  const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, "rgba(0,0,0,0.25)"); gr.addColorStop(0.3, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
+});
+/** The Sun's pigeonhole case: a dark wood grid of cubbies, letters and folded papers in most of them */
+export const pigeonTex = () => ctex("vgPigeon", 1024, 640, (g, r) => {
   g.fillStyle = "#4a3020"; g.fillRect(0, 0, 1024, 640);
   const nx = 10, ny = 6, cw = 1024 / nx, ch = 640 / ny;
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const x = i * cw + 8, y = j * ch + 8, w = cw - 16, h = ch - 16;
     g.fillStyle = "#24160e"; g.fillRect(x, y, w, h);
     const n = Math.floor(r() * 4); for (let k = 0; k < n; k++) { const lw = w * (0.55 + r() * 0.3), lh = h * (0.45 + r() * 0.35), lx = x + 4 + r() * (w - lw - 8);
-      g.fillStyle = ["#f4f0e4", "#e8dcc4", "#f2e6e0", "#e0e8f0"][k % 4]; g.fillRect(lx, y + h - lh, lw, lh); g.strokeStyle = "rgba(0,0,0,0.35)"; g.lineWidth = 2; g.strokeRect(lx, y + h - lh, lw, lh); } }
+      g.fillStyle = ["#f4f0e4", "#e8dcc4", "#ece4cc", "#e0e8f0"][k % 4]; g.fillRect(lx, y + h - lh, lw, lh); g.strokeStyle = "rgba(0,0,0,0.35)"; g.lineWidth = 2; g.strokeRect(lx, y + h - lh, lw, lh); } }
 });
-/** an envelope (front): pale paper, a red-and-blue air-mail-free plain border, a stamp, address lines */
-export const envTex = (k = 0) => ctex("stEnv" + k, 320, 200, (g) => {
-  g.fillStyle = ["#f6f2e6", "#f2e4e4", "#e6eef4", "#f4ecd4"][k % 4]; g.fillRect(0, 0, 320, 200);
-  g.strokeStyle = "#120c16"; g.lineWidth = 8; g.strokeRect(4, 4, 312, 192);
-  g.fillStyle = ["#c83a32", "#2e6a3a", "#3a4a9a", "#c8962a"][k % 4]; g.fillRect(246, 18, 54, 62);
-  g.fillStyle = "#3a3040"; for (const [y, w] of [[104, 150], [130, 170], [156, 120]] as [number, number][]) g.fillRect(90, y, w, 9);
-});
-/** a newspaper page held open: a masthead bar, a big headline bar, columns of grey type and one boxed drawing (Ripley's panel) */
-export const newsTex = () => ctex("stNews", 480, 620, (g, r) => {
-  g.fillStyle = "#ece6d4"; g.fillRect(0, 0, 480, 620); g.strokeStyle = "#120c16"; g.lineWidth = 8; g.strokeRect(4, 4, 472, 612);
-  g.fillStyle = "#1e1a18"; g.fillRect(40, 30, 400, 44); g.fillRect(40, 92, 400, 14); g.fillStyle = "#2a2420"; g.fillRect(40, 124, 300, 30);
-  for (let c = 0; c < 3; c++) for (let y = 176; y < 590; y += 16) { if (c === 1 && y > 200 && y < 420) continue; g.fillStyle = `rgba(40,34,30,${0.5 + r() * 0.3})`; g.fillRect(40 + c * 140, y, 120 - r() * 20, 7); }
-  // the boxed cartoon panel in the middle column: a little drawing of a frame building with a flag
-  g.fillStyle = "#f8f4e8"; g.fillRect(176, 204, 128, 206); g.strokeStyle = "#120c16"; g.lineWidth = 5; g.strokeRect(176, 204, 128, 206);
-  g.fillStyle = "#3a3030"; g.beginPath(); g.moveTo(196, 330); g.lineTo(240, 290); g.lineTo(284, 330); g.closePath(); g.fill(); g.fillRect(202, 330, 76, 50);
-  g.fillStyle = "#f8f4e8"; g.fillRect(232, 350, 16, 30);
-  g.fillStyle = "#3a3030"; g.fillRect(268, 250, 4, 60); g.fillRect(272, 250, 22, 14);
-});
-/** a child's letter to Santa: lined paper, crayon scrawl lines, a drawn tree and a star */
-export const kidLetterTex = () => ctex("stKidLetter", 432, 558, (g) => {
-  g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, 432, 558); g.strokeStyle = "#120c16"; g.lineWidth = 8; g.strokeRect(4, 4, 424, 550);
-  g.strokeStyle = "#9ab4d8"; g.lineWidth = 3; for (let y = 90; y < 520; y += 40) { g.beginPath(); g.moveTo(24, y); g.lineTo(408, y); g.stroke(); }
-  g.strokeStyle = "#c8322a"; g.lineWidth = 10; g.lineCap = "round"; for (const [y, w] of [[80, 220], [120, 300], [160, 260], [200, 180]] as [number, number][]) { g.beginPath(); g.moveTo(40, y); for (let x = 40; x < 40 + w; x += 20) g.lineTo(x + 10, y - 8 + ((x / 20) % 2) * 10); g.stroke(); }
-  g.fillStyle = "#2e8a3a"; g.beginPath(); g.moveTo(216, 270); g.lineTo(300, 470); g.lineTo(132, 470); g.closePath(); g.fill(); g.fillStyle = "#6a4020"; g.fillRect(200, 470, 32, 36);
-  g.fillStyle = "#f0c020"; g.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + (k * Math.PI) / 5, rr = k % 2 ? 12 : 28; g.lineTo(216 + rr * Math.cos(a), 262 + rr * Math.sin(a)); } g.closePath(); g.fill();
-  for (const [x, y, c] of [[190, 380, "#e0322a"], [240, 420, "#2a5ac8"], [216, 340, "#f0c020"]] as [number, number, string][]) { g.fillStyle = c; g.beginPath(); g.arc(x, y, 11, 0, 6.3); g.fill(); }
-});
-/** a handwritten letter (a reply, an application): ruled ink lines, a signature flourish */
-export const letterTex = () => ctex("stLetter", 432, 558, (g, r) => {
-  g.fillStyle = "#f4eedc"; g.fillRect(0, 0, 432, 558); g.strokeStyle = "#120c16"; g.lineWidth = 8; g.strokeRect(4, 4, 424, 550);
-  g.fillStyle = "#2a1e16"; g.fillRect(60, 50, 200, 14);
-  g.strokeStyle = "#2a2a4a"; g.lineWidth = 5; g.lineCap = "round";
-  for (let y = 110; y < 440; y += 30) { g.beginPath(); g.moveTo(50, y); let x = 50; const end = 380 - r() * 60; while (x < end) { x += 14; g.lineTo(x, y + (r() - 0.5) * 8); } g.stroke(); }
-  g.lineWidth = 6; g.beginPath(); g.moveTo(230, 500); g.bezierCurveTo(260, 460, 290, 530, 320, 480); g.bezierCurveTo(340, 460, 360, 500, 390, 486); g.stroke();
-});
-/** a red and green Christmas garland along a wall: a swag of pine with red baubles and a bow at each peak */
-export const garlandTex = () => ctex("stGarland", 1024, 160, (g) => {
+/** a red and green Christmas garland: a swag of pine with baubles and a bow at each peak */
+export const garlandTex = () => ctex("vgGarland", 1024, 160, (g) => {
   g.clearRect(0, 0, 1024, 160);
   for (let s = 0; s < 4; s++) { const x0 = s * 256, x1 = x0 + 256;
     g.strokeStyle = "#2e6a3a"; g.lineWidth = 30; g.lineCap = "round"; g.beginPath(); g.moveTo(x0 + 10, 30); g.quadraticCurveTo((x0 + x1) / 2, 150, x1 - 10, 30); g.stroke();
@@ -83,14 +120,9 @@ export const garlandTex = () => ctex("stGarland", 1024, 160, (g) => {
     for (const t of [0.25, 0.5, 0.75]) { const x = x0 + 10 + t * 236, y = 30 + 4 * t * (1 - t) * 120 * 0.8 + 18; g.fillStyle = ["#d8322a", "#e0b030", "#d8322a"][Math.round(t * 4) % 3]; g.beginPath(); g.arc(x, y, 13, 0, 6.3); g.fill(); g.strokeStyle = "#120c16"; g.lineWidth = 3; g.stroke(); }
     g.fillStyle = "#c8222a"; g.beginPath(); g.moveTo(x0 + 10, 30); g.lineTo(x0 - 18, 10); g.lineTo(x0 - 18, 50); g.closePath(); g.fill(); g.beginPath(); g.moveTo(x0 + 10, 30); g.lineTo(x0 + 38, 10); g.lineTo(x0 + 38, 50); g.closePath(); g.fill(); }
 });
-/** snowy shingle roof: pale snow with a few darker shingle rows showing at the eaves */
-export const snowRoofTex = () => ctex("stSnowRoof", 256, 256, (g, r) => {
-  g.fillStyle = "#eef2f4"; g.fillRect(0, 0, 256, 256);
-  for (let k = 0; k < 60; k++) { g.fillStyle = `rgba(150,165,180,${0.08 + r() * 0.1})`; g.beginPath(); g.ellipse(r() * 256, r() * 256, 20 + r() * 40, 6 + r() * 8, 0, 0, 6.3); g.fill(); }
-});
-/** the night sky over the woods: deep blue fading to a paler band at the horizon, small stars */
-export const nightSkyTex = () => ctex("stNightSky", 2048, 1024, (g, r) => {
-  const gr = g.createLinearGradient(0, 0, 0, 1024); gr.addColorStop(0, "#0e1634"); gr.addColorStop(0.55, "#1e2c5a"); gr.addColorStop(0.82, "#3a4c7e"); gr.addColorStop(1, "#4a5a86");
-  g.fillStyle = gr; g.fillRect(0, 0, 2048, 1024);
-  for (let k = 0; k < 260; k++) { const y = r() * 700; g.fillStyle = `rgba(240,240,255,${0.4 + r() * 0.5})`; g.beginPath(); g.arc(r() * 2048, y, 1 + r() * 1.8, 0, 6.3); g.fill(); }
+/** a framed picture's canvas: a soft landscape (hills, a sky) in oils */
+export const landscapeTex = () => ctex("vgLand", 320, 240, (g) => {
+  const gr = g.createLinearGradient(0, 0, 0, 240); gr.addColorStop(0, "#9ab4c8"); gr.addColorStop(0.6, "#e0d8c0"); gr.addColorStop(1, "#7a8a5a"); g.fillStyle = gr; g.fillRect(0, 0, 320, 240);
+  g.fillStyle = "#6a7a4a"; g.beginPath(); g.moveTo(0, 170); g.quadraticCurveTo(110, 110, 200, 160); g.quadraticCurveTo(260, 140, 320, 150); g.lineTo(320, 240); g.lineTo(0, 240); g.fill();
+  g.fillStyle = "#4a5a34"; g.beginPath(); g.moveTo(0, 210); g.quadraticCurveTo(160, 170, 320, 205); g.lineTo(320, 240); g.lineTo(0, 240); g.fill();
 });
