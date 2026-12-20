@@ -66,6 +66,8 @@ export type St3 = {
   light: Light;
   /** switch the sun's shadow map off for this picture (no shadow-box wedges, no hard shadow slashes) */
   flatSun?: boolean;
+  /** raise the harbour by this many metres for this picture (the shallows lap the Rock) */
+  waterUp?: number;
   cam: Cam; dof?: number; focus?: V3; closeup?: boolean; shadowR?: number; sun?: V3;
   people?: Person3[]; subjects?: [string, V3, number][];
   cards?: Card[];
@@ -136,7 +138,7 @@ const yawTo = (p: V3, c: Cam) => Math.atan2(c.pos[0] - p[0], c.pos[2] - p[2]);
 void yawTo; void HOLD;
 /** the Rock in its bed on the shore (the point under its middle) and its top */
 const R0: V3 = Sh(ROCK.x, rockY(), ROCK.z);
-const RTOP = R0[1] + ROCK.h * 0.82;
+const RTOP = R0[1] + 1.12; // the Rock's flat top (pprops.ts)
 /** the Rock's whole box (for "whole or out") */
 const rockBox = (p: V3 = R0, h = ROCK.h): [string, V3, V3] => ["the Rock", add(p, -ROCK.l / 2 - 0.1, 0, -ROCK.d / 2 - 0.1), add(p, ROCK.l / 2 + 0.1, h, ROCK.d / 2 + 0.1)];
 const TOPH = ROCK.h - ROCK.cut;
@@ -145,11 +147,12 @@ const hallBox: [string, V3, V3] = ["Pilgrim Hall", Tn(HALL.x - HALL.w / 2 - 0.3,
 void canopyBox; void hallBox; void POLE; void HOUSE; void DESK; void TOPH;
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
-  // Plymouth Rock, where the Pilgrims supposedly stepped ashore...: the Rock at the waterline, the harbour behind; a Pilgrim in
-  // a tall black hat steps up onto it from the shallows side, walking toward us (pill PLYMOUTH ROCK)
-  hookA: (s, f) => { const u = u01(s, f), Pg: V3 = [R0[0] + 0.2, RTOP - 0.06, R0[2] + 0.25 - 0.35 * u];
-    const cam = move({ pos: Sh(2.6, 1.25, 2.2), look: Sh(0.1, 1.05, 8.4) }, { pos: Sh(2.4, 1.25, 2.7), look: Sh(0.1, 1.05, 8.4) }, f, s.a, s.b);
-    return { light: "shore", dof: 0.01, focus: R0, cam,
+  // Plymouth Rock, where the Pilgrims supposedly stepped ashore...: the Rock at the waterline with the shallows lapping it; a
+  // Pilgrim (capotain hat, white falling collar) steps up onto it, walking toward us; low camera so the rock's foot, the wet sand
+  // and the shallows fill the bottom fifth (pill PLYMOUTH ROCK)
+  hookA: (s, f) => { const u = u01(s, f), Pg: V3 = [R0[0] + 0.2, RTOP - 0.02, R0[2] + 0.25 - 0.35 * u];
+    const cam = move({ pos: Sh(1.8, 0.8, 3.0), look: Sh(0.1, 1.48, 8.4) }, { pos: Sh(1.7, 0.8, 3.4), look: Sh(0.1, 1.48, 8.4) }, f, s.a, s.b);
+    return { light: "shore", dof: 0.01, focus: R0, cam, waterUp: 0.17,
       people: [P("pilgrim", Pg, "smile", 0.2, { heading: PI, march: ph(f, 0.04), y0: Pg[1] - groundY("shore", Pg[0], Pg[2]) })],
       fg: [{ kind: "rock", p: R0 }],
       wholes: [rockBox()], crop: ["the Rock"], likeOk: ["the Rock"],
@@ -273,7 +276,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = move({ pos: Tn(0.1, 1.3, 2.9), look: Tn(-0.2, 2.6, 10) }, { pos: Tn(0.0, 1.3, 3.2), look: Tn(-0.2, 2.6, 10) }, f, s.a, s.b);
     return { light: "town", dof: 0.01, focus: Rt, cam: { ...cam, fov: 58 },
       people: [P("pat2", A, "smile", 0.4, { heading: PI + 0.6 }), P("woman", Wm, "smile", -0.4, { heading: PI - 0.6 })],
-      fg: [{ kind: "rockTop", p: Rt }],
+      fg: [{ kind: "rockChunk", p: Rt }],
       wholes: [["the Rock's top half", add(Rt, -1.6, 0, -1.0), add(Rt, 1.6, TOPH + 0.1, 1.0)]], crop: ["the Rock's top half"],
       subjects: [["the top half", add(Rt, 0, TOPH, -0.3), 0.3]] }; },
   // 60 years later, the top half was paraded to Pilgrim Hall,: July 4, 1834: two men in top hats lead the carriage with the top
@@ -282,7 +285,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = move({ pos: Tn(cx - 0.4, 1.7, Cz - 7.4), look: Tn(cx - 2.6, 2.0, Cz + 6) }, { pos: Tn(cx - 0.6, 1.7, Cz - 7.2), look: Tn(cx - 2.8, 2.0, Cz + 6) }, f, s.a, s.b);
     return { light: "town", dof: 0.01, focus: M1, cam: { ...cam, fov: 55 },
       people: [P("march1", M1, "smile", 0, { side: { phase: p2, mirror: true, stride: 0.6, carry: Tn(cx - 2.3, 0.68, Cz - 0.05) } }), P("march2", M2, "smile", 0, { side: { phase: (p2 + 0.5) % 1, mirror: true, stride: 0.6, carry: Tn(cx - 2.3, 0.68, Cz + 0.05) } })],
-      fg: [{ kind: "cart", p: Tn(cx, 0, Cz), yaw: PI }, { kind: "rockTop", p: Tn(cx, 0.77, Cz), s: 0.9 }],
+      fg: [{ kind: "cart", p: Tn(cx, 0, Cz), yaw: PI }, { kind: "rockChunk", p: Tn(cx, 0.77, Cz), s: 0.9 }],
       wholes: [hallBox], crop: ["Pilgrim Hall"],
       subjects: [["the carriage", Tn(cx, 1.2, Cz - 0.8), 0.3], ["the first marcher", head(M1), 0.25], ["Pilgrim Hall", Tn(HALL.x + HALL.w / 2 - 2, 4.5, HALL.z - HALL.d / 2), 1.0]] }; },
   // ...and the story goes it fell off the cart.: close: the carriage stopped and tipped, the top half lying on the road beside it,
@@ -291,7 +294,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = move({ pos: Tn(cx - 1.0, 1.55, Cz - 6.6), look: Tn(cx - 0.3, 0.85, Cz - 0.6) }, { pos: Tn(cx - 1.0, 1.55, Cz - 6.3), look: Tn(cx - 0.3, 0.85, Cz - 0.6) }, f, s.a, s.b);
     return { light: "town", dof: 0.02, focus: head(M1), cam,
       people: [P("march1", M1, "shock", 0.4, { heading: PI + 0.3 }), P("march2", M2, "shock", -0.3, { heading: PI - 0.3 })],
-      fg: [{ kind: "cart", p: Tn(cx, 0, Cz + 0.4), yaw: PI, w: 0.12 }, { kind: "rockTop", p: Rk, s: 0.9, roll: 0.35, tilt: 0.1 }],
+      fg: [{ kind: "cart", p: Tn(cx, 0, Cz + 0.4), yaw: PI, w: 0.12 }, { kind: "rockChunk", p: Rk, s: 0.9, roll: 0.35, tilt: 0.1 }],
       wholes: [["the top half", add(Rk, -1.5, 0, -1.0), add(Rk, 1.5, 0.9, 1.0)]], crop: ["the top half"], likeOk: ["the top half"],
       subjects: [["the top half", add(Rk, 0, 0.7, -0.2), 0.3], ["the marcher", head(M1), 0.25]] }; },
   // Souvenir hunters chipped at both halves with hammers.: on Pilgrim Hall's lawn a man knocks a chip off the top half with a
@@ -301,7 +304,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = { ...move({ pos: Tn(HALL.x + 2.4, 1.7, HALL.z - 12.6), look: Tn(HALL.x + 1.7, 1.0, HALL.z - 5.2) }, { pos: Tn(HALL.x + 2.3, 1.7, HALL.z - 12.3), look: Tn(HALL.x + 1.7, 1.0, HALL.z - 5.2) }, f, s.a, s.b), fov: 50 };
     return { light: "town", dof: 0.02, focus: head(Hn), cam,
       people: [P("hunter", Hn, "set", 0, { side: { phase: 0, mirror: false, stand: true, carry: hp } }), P("lady", Ld, "smile", 0.4, { heading: PI + 0.5, hw: [add(Ld, 0.3, 1.0, -0.15)] })],
-      fg: [{ kind: "rockTop", p: Rk, s: 0.9 }, { kind: "hammer", p: hp, yaw: 0, roll: 0.9 + 0.4 * hit }],
+      fg: [{ kind: "rockChunk", p: Rk, s: 0.9 }, { kind: "hammer", p: hp, yaw: 0, roll: 0.9 + 0.4 * hit }],
       wholes: [["the top half", add(Rk, -1.5, 0, -1.0), add(Rk, 1.5, 0.9, 1.0)]],
       subjects: [["the hunter", head(Hn), 0.25], ["the top half", add(Rk, 0.5, 0.75, -0.2), 0.3]] }; },
   // One 400-pound chunk became a doorstep.: the Harlow house's front door; its doorstep is a rough grey slab of the Rock; the woman
@@ -318,7 +321,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = move({ pos: Sh(5.0, 2.0, -6.4), look: Sh(3.6, 1.5, 5.0) }, { pos: Sh(4.9, 2.0, -6.1), look: Sh(3.6, 1.5, 5.0) }, f, s.a, s.b);
     return { light: "shore", canopy: true, dof: 0.01, focus: SG(cx, Cz), cam: { ...cam, fov: 54 },
       people: [P("worker", W1, "set", 0, { side: { phase: p2, mirror: true, stride: 0.6, carry: add(W1, -0.1, 0.88, 0.4) } })],
-      fg: [{ kind: "rockBot", p: R0 }, { kind: "cart", p: SG(cx, Cz), yaw: PI }, { kind: "rockTop", p: add(SG(cx, Cz), 0, 0.77, 0), s: 0.9 }],
+      fg: [{ kind: "rockBot", p: R0 }, { kind: "cart", p: SG(cx, Cz), yaw: PI }, { kind: "rockChunk", p: add(SG(cx, Cz), 0, 0.77, 0), s: 0.9 }],
       wholes: [canopyBox], crop: ["the canopy"],
       subjects: [["the carriage", add(SG(cx, Cz), 0, 1.2, -0.8), 0.3], ["the workman", head(W1), 0.25]] }; },
   // ...and reunited with the bottom on the shore.: under the canopy the top half settles back onto the bottom half, two workmen

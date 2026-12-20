@@ -76,6 +76,15 @@ export const billTex = () => ctex("lnBill", 320, 140, (g) => {
   g.fillStyle = "#6a9a72"; g.fillRect(70, 30, 40, 8); g.fillRect(210, 102, 40, 8);
 });
 
+/** a counterfeit banknote held up: green all over, a darker border and rosettes, a cream oval portrait frame left blank */
+export const bankTex = () => ctex("lnBank", 544, 240, (g) => {
+  g.fillStyle = "#4f9a5c"; g.fillRect(0, 0, 544, 240); g.strokeStyle = "#1f4a2e"; g.lineWidth = 14; g.strokeRect(7, 7, 530, 226);
+  g.strokeStyle = "#7cc088"; g.lineWidth = 5; for (let x = -240; x < 544; x += 26) { g.beginPath(); g.moveTo(x, 232); g.lineTo(x + 240, 8); g.stroke(); }
+  g.fillStyle = "#f0ead0"; g.beginPath(); g.ellipse(272, 120, 70, 84, 0, 0, 6.3); g.fill(); g.strokeStyle = "#1f4a2e"; g.lineWidth = 10; g.stroke();
+  g.fillStyle = "#1f4a2e"; for (const [x, y] of [[60, 60], [484, 60], [60, 180], [484, 180]]) { g.beginPath(); g.arc(x, y, 30, 0, 6.3); g.fill(); g.fillStyle = "#f0ead0"; g.beginPath(); g.arc(x, y, 14, 0, 6.3); g.fill(); g.fillStyle = "#1f4a2e"; }
+  g.fillRect(130, 190, 120, 14); g.fillRect(300, 190, 120, 14);
+});
+
 /** a framed drawing of the tomb (1963, held by the old man): a dark wood frame, a sepia picture of the obelisk tomb on a lawn */
 export const framedTex = () => ctex("lnFramed", 432, 558, (g) => {
   g.fillStyle = "#4a2e1a"; g.fillRect(0, 0, 432, 558); g.fillStyle = "#6a4428"; g.fillRect(18, 18, 396, 522); g.fillStyle = "#efe6d0"; g.fillRect(40, 40, 352, 478);
