@@ -1,0 +1,104 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 1,
+ "prompt_sha256": "c578ab0b7c7fa06f1078d5dde32fe230f234e43b9c5618ca90d44ff1cca32b27",
+ "prompt_common_sha256": "527a01ed0aa478fdeeba69e7338cf655ed098ce4e7d5998425aa752b4ad3cb1d",
+ "first_picks_try": 1,
+ "asked_at": "2026-12-20T05:15:52Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"games\":[{\"game\":\"QF-FIESTA\",\"winner\":\"Utah\",\"loser\":\"Miami\",\"score\":\"38-27\",\"confidence\":82,\"why\":\"Utah is 13-0 and already edged Texas Tech, whom Miami barely beat.\"},{\"game\":\"QF-COTTON\",\"winner\":\"Notre Dame\",\"loser\":\"Iowa\",\"score\":\"28-20\",\"confidence\":64,\"why\":\"Iowa's road win was by one; Notre Dame is 11-1 with far more points.\"},{\"game\":\"QF-PEACH\",\"winner\":\"Georgia\",\"loser\":\"BYU\",\"score\":\"38-21\",\"confidence\":80,\"why\":\"Georgia is No. 1, beat Texas 34-17, and outscores BYU widely.\"},{\"game\":\"QF-ROSE\",\"winner\":\"Wake Forest\",\"loser\":\"Texas\",\"score\":\"31-28\",\"confidence\":54,\"why\":\"Wake is 12-1 and No. 4; Texas's blowout was against Boise State.\"},{\"game\":\"SF-ORANGE\",\"winner\":\"Georgia\",\"loser\":\"Wake Forest\",\"score\":\"35-24\",\"confidence\":72,\"why\":\"Georgia's No. 1 ranking and defense outweigh Wake's one-loss record.\"},{\"game\":\"SF-SUGAR\",\"winner\":\"Utah\",\"loser\":\"Notre Dame\",\"score\":\"34-24\",\"confidence\":74,\"why\":\"Utah is undefeated and No. 2; Notre Dame's only loss was to BYU.\"},{\"game\":\"FINAL\",\"winner\":\"Utah\",\"loser\":\"Georgia\",\"score\":\"27-24\",\"confidence\":55,\"why\":\"Utah's perfect record edges Georgia's top ranking in a close final.\"}],\"champion\":\"Utah\",\"champion_why\":\"Utah's 13-0 season and No. 2 ranking still outrank every remaining team.\",\"first_round_lesson\":\"Three higher seeds held; Iowa's one-point road win is the only bracket change.\",\"biggest_change\":\"Cotton is now Notre Dame over Iowa, not Tennessee, solely because Iowa won the first round.\",\"toughest_call\":{\"game\":\"QF-ROSE\",\"why\":\"Texas just scored 44, but Wake has the better record and seed.\"},\"summary\":\"Utah still wins the title, beating Georgia in a close final after Notre Dame and Wake Forest advance.\"}",
+ "parsed": {
+  "games": [
+   {
+    "game": "QF-FIESTA",
+    "winner": "Utah",
+    "loser": "Miami",
+    "score": "38-27",
+    "confidence": 82,
+    "why": "Utah is 13-0 and already edged Texas Tech, whom Miami barely beat."
+   },
+   {
+    "game": "QF-COTTON",
+    "winner": "Notre Dame",
+    "loser": "Iowa",
+    "score": "28-20",
+    "confidence": 64,
+    "why": "Iowa's road win was by one; Notre Dame is 11-1 with far more points."
+   },
+   {
+    "game": "QF-PEACH",
+    "winner": "Georgia",
+    "loser": "BYU",
+    "score": "38-21",
+    "confidence": 80,
+    "why": "Georgia is No. 1, beat Texas 34-17, and outscores BYU widely."
+   },
+   {
+    "game": "QF-ROSE",
+    "winner": "Wake Forest",
+    "loser": "Texas",
+    "score": "31-28",
+    "confidence": 54,
+    "why": "Wake is 12-1 and No. 4; Texas's blowout was against Boise State."
+   },
+   {
+    "game": "SF-ORANGE",
+    "winner": "Georgia",
+    "loser": "Wake Forest",
+    "score": "35-24",
+    "confidence": 72,
+    "why": "Georgia's No. 1 ranking and defense outweigh Wake's one-loss record."
+   },
+   {
+    "game": "SF-SUGAR",
+    "winner": "Utah",
+    "loser": "Notre Dame",
+    "score": "34-24",
+    "confidence": 74,
+    "why": "Utah is undefeated and No. 2; Notre Dame's only loss was to BYU."
+   },
+   {
+    "game": "FINAL",
+    "winner": "Utah",
+    "loser": "Georgia",
+    "score": "27-24",
+    "confidence": 55,
+    "why": "Utah's perfect record edges Georgia's top ranking in a close final."
+   }
+  ],
+  "champion": "Utah",
+  "champion_why": "Utah's 13-0 season and No. 2 ranking still outrank every remaining team.",
+  "first_round_lesson": "Three higher seeds held; Iowa's one-point road win is the only bracket change.",
+  "biggest_change": "Cotton is now Notre Dame over Iowa, not Tennessee, solely because Iowa won the first round.",
+  "toughest_call": {
+   "game": "QF-ROSE",
+   "why": "Texas just scored 44, but Wake has the better record and seed."
+  },
+  "summary": "Utah still wins the title, beating Georgia in a close final after Notre Dame and Wake Forest advance."
+ },
+ "input_tokens": 39476,
+ "output_tokens": 1396,
+ "usd": 0.03425,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 1403,
+   "input_tokens": 39476
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 40872,
+  "output_tokens": 1396,
+  "cost_in_usd_ticks": 856000000,
+  "input_tokens": 39476,
+  "output_tokens_details": {
+   "reasoning_tokens": 870
+  }
+ },
+ "seconds": 13.0
+}

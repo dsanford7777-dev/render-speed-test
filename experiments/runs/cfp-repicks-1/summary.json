@@ -1,0 +1,2058 @@
+{
+ "experiment": "cfp-repicks",
+ "format": "cfprepicks",
+ "max_tokens": 16000,
+ "season": "season-2026",
+ "first_run": "cfp-picks-1",
+ "first_round": {
+  "R1-8v9": {
+   "winner": "BYU",
+   "loser": "Indiana",
+   "score": "31-21"
+  },
+  "R1-6v11": {
+   "winner": "Iowa",
+   "loser": "Tennessee",
+   "score": "25-24"
+  },
+  "R1-5v12": {
+   "winner": "Texas",
+   "loser": "Boise State",
+   "score": "44-18"
+  },
+  "R1-7v10": {
+   "winner": "Miami",
+   "loser": "Texas Tech",
+   "score": "35-33",
+   "ot": "double overtime"
+  }
+ },
+ "prompt_common_sha256": "527a01ed0aa478fdeeba69e7338cf655ed098ce4e7d5998425aa752b4ad3cb1d",
+ "prompt_sha256": {
+  "claude-haiku-5-5": "3f0361cf07d55d143a99902367df2c4bfb5ffe7c93e20f30e178c6f10fcbb8fb",
+  "gpt-6-1-terra": "730770d9e53194bef0dca2a42731bedfc70e5ff4e28ad826611fe9b3f89b67c8",
+  "grok-4-7": "c578ab0b7c7fa06f1078d5dde32fe230f234e43b9c5618ca90d44ff1cca32b27",
+  "gemini-4-hydrogen": "f0219073fb8d9309f5bf43673ffaf942a203d31469249484f552982e29a37c05"
+ },
+ "prompt_characters": {
+  "claude-haiku-5-5": 89948,
+  "gpt-6-1-terra": 89953,
+  "grok-4-7": 89094,
+  "gemini-4-hydrogen": 89926
+ },
+ "tries_per_model": 3,
+ "dry_run": false,
+ "kie_wait_minutes": 20.0,
+ "game_ids": [
+  "QF-FIESTA",
+  "QF-COTTON",
+  "QF-PEACH",
+  "QF-ROSE",
+  "SF-ORANGE",
+  "SF-SUGAR",
+  "FINAL"
+ ],
+ "usd_total": 0.2187,
+ "tries": [
+  {
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "try": 1,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.00629,
+   "seconds": 9.1,
+   "input_tokens": 52216,
+   "output_tokens": 2144,
+   "games": [
+    [
+     "QF-FIESTA",
+     "Utah",
+     "Miami",
+     "31-24",
+     66
+    ],
+    [
+     "QF-COTTON",
+     "Notre Dame",
+     "Iowa",
+     "30-20",
+     70
+    ],
+    [
+     "QF-PEACH",
+     "Georgia",
+     "BYU",
+     "35-17",
+     78
+    ],
+    [
+     "QF-ROSE",
+     "Wake Forest",
+     "Texas",
+     "31-24",
+     58
+    ],
+    [
+     "SF-ORANGE",
+     "Georgia",
+     "Wake Forest",
+     "27-20",
+     60
+    ],
+    [
+     "SF-SUGAR",
+     "Utah",
+     "Notre Dame",
+     "30-24",
+     60
+    ],
+    [
+     "FINAL",
+     "Georgia",
+     "Utah",
+     "27-24",
+     55
+    ]
+   ],
+   "champion": "Georgia",
+   "compare": {
+    "games": [
+     {
+      "game": "QF-FIESTA",
+      "before": "Utah",
+      "before_loser": "Miami",
+      "before_score": "31-24",
+      "before_confidence": 65,
+      "now": "Utah",
+      "now_loser": "Miami",
+      "now_score": "31-24",
+      "now_confidence": 66,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "QF-COTTON",
+      "before": "Notre Dame",
+      "before_loser": "Tennessee",
+      "before_score": "30-20",
+      "before_confidence": 68,
+      "now": "Notre Dame",
+      "now_loser": "Iowa",
+      "now_score": "30-20",
+      "now_confidence": 70,
+      "kind": "kept",
+      "same_opponent": false
+     },
+     {
+      "game": "QF-PEACH",
+      "before": "Georgia",
+      "before_loser": "Indiana",
+      "before_score": "35-17",
+      "before_confidence": 75,
+      "now": "Georgia",
+      "now_loser": "BYU",
+      "now_score": "35-17",
+      "now_confidence": 78,
+      "kind": "kept",
+      "same_opponent": false
+     },
+     {
+      "game": "QF-ROSE",
+      "before": "Wake Forest",
+      "before_loser": "Texas",
+      "before_score": "31-24",
+      "before_confidence": 60,
+      "now": "Wake Forest",
+      "now_loser": "Texas",
+      "now_score": "31-24",
+      "now_confidence": 58,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "SF-ORANGE",
+      "before": "Georgia",
+      "before_loser": "Wake Forest",
+      "before_score": "27-20",
+      "before_confidence": 60,
+      "now": "Georgia",
+      "now_loser": "Wake Forest",
+      "now_score": "27-20",
+      "now_confidence": 60,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "SF-SUGAR",
+      "before": "Utah",
+      "before_loser": "Notre Dame",
+      "before_score": "30-24",
+      "before_confidence": 58,
+      "now": "Utah",
+      "now_loser": "Notre Dame",
+      "now_score": "30-24",
+      "now_confidence": 60,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "FINAL",
+      "before": "Georgia",
+      "before_loser": "Utah",
+      "before_score": "28-24",
+      "before_confidence": 55,
+      "now": "Georgia",
+      "now_loser": "Utah",
+      "now_score": "27-24",
+      "now_confidence": 55,
+      "kind": "kept",
+      "same_opponent": true
+     }
+    ],
+    "champion_before": "Georgia",
+    "champion_now": "Georgia",
+    "champion": "kept",
+    "first_round_right": 2,
+    "kept": 7,
+    "forced": [],
+    "chose": []
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "try": 2,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.00641,
+   "seconds": 10.2,
+   "input_tokens": 52216,
+   "output_tokens": 2370,
+   "games": [
+    [
+     "QF-FIESTA",
+     "Utah",
+     "Miami",
+     "31-24",
+     66
+    ],
+    [
+     "QF-COTTON",
+     "Notre Dame",
+     "Iowa",
+     "31-17",
+     74
+    ],
+    [
+     "QF-PEACH",
+     "Georgia",
+     "BYU",
+     "34-20",
+     75
+    ],
+    [
+     "QF-ROSE",
+     "Wake Forest",
+     "Texas",
+     "31-24",
+     62
+    ],
+    [
+     "SF-ORANGE",
+     "Georgia",
+     "Wake Forest",
+     "28-21",
+     62
+    ],
+    [
+     "SF-SUGAR",
+     "Utah",
+     "Notre Dame",
+     "31-27",
+     58
+    ],
+    [
+     "FINAL",
+     "Georgia",
+     "Utah",
+     "27-24",
+     52
+    ]
+   ],
+   "champion": "Georgia",
+   "compare": {
+    "games": [
+     {
+      "game": "QF-FIESTA",
+      "before": "Utah",
+      "before_loser": "Miami",
+      "before_score": "31-24",
+      "before_confidence": 65,
+      "now": "Utah",
+      "now_loser": "Miami",
+      "now_score": "31-24",
+      "now_confidence": 66,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "QF-COTTON",
+      "before": "Notre Dame",
+      "before_loser": "Tennessee",
+      "before_score": "30-20",
+      "before_confidence": 68,
+      "now": "Notre Dame",
+      "now_loser": "Iowa",
+      "now_score": "31-17",
+      "now_confidence": 74,
+      "kind": "kept",
+      "same_opponent": false
+     },
+     {
+      "game": "QF-PEACH",
+      "before": "Georgia",
+      "before_loser": "Indiana",
+      "before_score": "35-17",
+      "before_confidence": 75,
+      "now": "Georgia",
+      "now_loser": "BYU",
+      "now_score": "34-20",
+      "now_confidence": 75,
+      "kind": "kept",
+      "same_opponent": false
+     },
+     {
+      "game": "QF-ROSE",
+      "before": "Wake Forest",
+      "before_loser": "Texas",
+      "before_score": "31-24",
+      "before_confidence": 60,
+      "now": "Wake Forest",
+      "now_loser": "Texas",
+      "now_score": "31-24",
+      "now_confidence": 62,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "SF-ORANGE",
+      "before": "Georgia",
+      "before_loser": "Wake Forest",
+      "before_score": "27-20",
+      "before_confidence": 60,
+      "now": "Georgia",
+      "now_loser": "Wake Forest",
+      "now_score": "28-21",
+      "now_confidence": 62,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "SF-SUGAR",
+      "before": "Utah",
+      "before_loser": "Notre Dame",
+      "before_score": "30-24",
+      "before_confidence": 58,
+      "now": "Utah",
+      "now_loser": "Notre Dame",
+      "now_score": "31-27",
+      "now_confidence": 58,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "FINAL",
+      "before": "Georgia",
+      "before_loser": "Utah",
+      "before_score": "28-24",
+      "before_confidence": 55,
+      "now": "Georgia",
+      "now_loser": "Utah",
+      "now_score": "27-24",
+      "now_confidence": 52,
+      "kind": "kept",
+      "same_opponent": true
+     }
+    ],
+    "champion_before": "Georgia",
+    "champion_now": "Georgia",
+    "champion": "kept",
+    "first_round_right": 2,
+    "kept": 7,
+    "forced": [],
+    "chose": []
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "try": 3,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.00633,
+   "seconds": 9.3,
+   "input_tokens": 52216,
+   "output_tokens": 2222,
+   "games": [
+    [
+     "QF-FIESTA",
+     "Utah",
+     "Miami",
+     "31-24",
+     60
+    ],
+    [
+     "QF-COTTON",
+     "Notre Dame",
+     "Iowa",
+     "27-17",
+     66
+    ],
+    [
+     "QF-PEACH",
+     "Georgia",
+     "BYU",
+     "34-17",
+     74
+    ],
+    [
+     "QF-ROSE",
+     "Wake Forest",
+     "Texas",
+     "31-24",
+     58
+    ],
+    [
+     "SF-ORANGE",
+     "Georgia",
+     "Wake Forest",
+     "28-21",
+     60
+    ],
+    [
+     "SF-SUGAR",
+     "Utah",
+     "Notre Dame",
+     "27-21",
+     56
+    ],
+    [
+     "FINAL",
+     "Georgia",
+     "Utah",
+     "27-23",
+     55
+    ]
+   ],
+   "champion": "Georgia",
+   "compare": {
+    "games": [
+     {
+      "game": "QF-FIESTA",
+      "before": "Utah",
+      "before_loser": "Miami",
+      "before_score": "31-24",
+      "before_confidence": 65,
+      "now": "Utah",
+      "now_loser": "Miami",
+      "now_score": "31-24",
+      "now_confidence": 60,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "QF-COTTON",
+      "before": "Notre Dame",
+      "before_loser": "Tennessee",
+      "before_score": "30-20",
+      "before_confidence": 68,
+      "now": "Notre Dame",
+      "now_loser": "Iowa",
+      "now_score": "27-17",
+      "now_confidence": 66,
+      "kind": "kept",
+      "same_opponent": false
+     },
+     {
+      "game": "QF-PEACH",
+      "before": "Georgia",
+      "before_loser": "Indiana",
+      "before_score": "35-17",
+      "before_confidence": 75,
+      "now": "Georgia",
+      "now_loser": "BYU",
+      "now_score": "34-17",
+      "now_confidence": 74,
+      "kind": "kept",
+      "same_opponent": false
+     },
+     {
+      "game": "QF-ROSE",
+      "before": "Wake Forest",
+      "before_loser": "Texas",
+      "before_score": "31-24",
+      "before_confidence": 60,
+      "now": "Wake Forest",
+      "now_loser": "Texas",
+      "now_score": "31-24",
+      "now_confidence": 58,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "SF-ORANGE",
+      "before": "Georgia",
+      "before_loser": "Wake Forest",
+      "before_score": "27-20",
+      "before_confidence": 60,
+      "now": "Georgia",
+      "now_loser": "Wake Forest",
+      "now_score": "28-21",
+      "now_confidence": 60,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "SF-SUGAR",
+      "before": "Utah",
+      "before_loser": "Notre Dame",
+      "before_score": "30-24",
+      "before_confidence": 58,
+      "now": "Utah",
+      "now_loser": "Notre Dame",
+      "now_score": "27-21",
+      "now_confidence": 56,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "FINAL",
+      "before": "Georgia",
+      "before_loser": "Utah",
+      "before_score": "28-24",
+      "before_confidence": 55,
+      "now": "Georgia",
+      "now_loser": "Utah",
+      "now_score": "27-23",
+      "now_confidence": 55,
+      "kind": "kept",
+      "same_opponent": true
+     }
+    ],
+    "champion_before": "Georgia",
+    "champion_now": "Georgia",
+    "champion": "kept",
+    "first_round_right": 2,
+    "kept": 7,
+    "forced": [],
+    "chose": []
+   }
+  },
+  {
+   "model": "gpt-6-1-terra",
+   "provider": "kie",
+   "try": 1,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.02175,
+   "seconds": 16.9,
+   "input_tokens": 126714,
+   "output_tokens": 1470,
+   "games": [
+    [
+     "QF-FIESTA",
+     "Utah",
+     "Miami",
+     "31-27",
+     55
+    ],
+    [
+     "QF-COTTON",
+     "Notre Dame",
+     "Iowa",
+     "31-17",
+     78
+    ],
+    [
+     "QF-PEACH",
+     "Georgia",
+     "BYU",
+     "38-20",
+     80
+    ],
+    [
+     "QF-ROSE",
+     "Wake Forest",
+     "Texas",
+     "34-31",
+     52
+    ],
+    [
+     "SF-ORANGE",
+     "Georgia",
+     "Wake Forest",
+     "34-24",
+     69
+    ],
+    [
+     "SF-SUGAR",
+     "Utah",
+     "Notre Dame",
+     "30-27",
+     54
+    ],
+    [
+     "FINAL",
+     "Georgia",
+     "Utah",
+     "31-24",
+     63
+    ]
+   ],
+   "champion": "Georgia",
+   "compare": {
+    "games": [
+     {
+      "game": "QF-FIESTA",
+      "before": "Utah",
+      "before_loser": "Miami",
+      "before_score": "34-31",
+      "before_confidence": 53,
+      "now": "Utah",
+      "now_loser": "Miami",
+      "now_score": "31-27",
+      "now_confidence": 55,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "QF-COTTON",
+      "before": "Notre Dame",
+      "before_loser": "Tennessee",
+      "before_score": "27-20",
+      "before_confidence": 60,
+      "now": "Notre Dame",
+      "now_loser": "Iowa",
+      "now_score": "31-17",
+      "now_confidence": 78,
+      "kind": "kept",
+      "same_opponent": false
+     },
+     {
+      "game": "QF-PEACH",
+      "before": "Georgia",
+      "before_loser": "BYU",
+      "before_score": "34-20",
+      "before_confidence": 75,
+      "now": "Georgia",
+      "now_loser": "BYU",
+      "now_score": "38-20",
+      "now_confidence": 80,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "QF-ROSE",
+      "before": "Texas",
+      "before_loser": "Wake Forest",
+      "before_score": "30-27",
+      "before_confidence": 54,
+      "now": "Wake Forest",
+      "now_loser": "Texas",
+      "now_score": "34-31",
+      "now_confidence": 52,
+      "kind": "chose",
+      "same_opponent": false
+     },
+     {
+      "game": "SF-ORANGE",
+      "before": "Georgia",
+      "before_loser": "Texas",
+      "before_score": "31-20",
+      "before_confidence": 69,
+      "now": "Georgia",
+      "now_loser": "Wake Forest",
+      "now_score": "34-24",
+      "now_confidence": 69,
+      "kind": "kept",
+      "same_opponent": false
+     },
+     {
+      "game": "SF-SUGAR",
+      "before": "Notre Dame",
+      "before_loser": "Utah",
+      "before_score": "31-27",
+      "before_confidence": 55,
+      "now": "Utah",
+      "now_loser": "Notre Dame",
+      "now_score": "30-27",
+      "now_confidence": 54,
+      "kind": "chose",
+      "same_opponent": false
+     },
+     {
+      "game": "FINAL",
+      "before": "Georgia",
+      "before_loser": "Notre Dame",
+      "before_score": "31-24",
+      "before_confidence": 61,
+      "now": "Georgia",
+      "now_loser": "Utah",
+      "now_score": "31-24",
+      "now_confidence": 63,
+      "kind": "kept",
+      "same_opponent": false
+     }
+    ],
+    "champion_before": "Georgia",
+    "champion_now": "Georgia",
+    "champion": "kept",
+    "first_round_right": 3,
+    "kept": 5,
+    "forced": [],
+    "chose": [
+     "QF-ROSE",
+     "SF-SUGAR"
+    ]
+   }
+  },
+  {
+   "model": "gpt-6-1-terra",
+   "provider": "kie",
+   "try": 2,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0029,
+   "seconds": 17.9,
+   "input_tokens": 108534,
+   "output_tokens": 831,
+   "games": [
+    [
+     "QF-FIESTA",
+     "Utah",
+     "Miami",
+     "34-24",
+     68
+    ],
+    [
+     "QF-COTTON",
+     "Notre Dame",
+     "Iowa",
+     "27-17",
+     72
+    ],
+    [
+     "QF-PEACH",
+     "Georgia",
+     "BYU",
+     "38-20",
+     82
+    ],
+    [
+     "QF-ROSE",
+     "Wake Forest",
+     "Texas",
+     "35-31",
+     55
+    ],
+    [
+     "SF-ORANGE",
+     "Georgia",
+     "Wake Forest",
+     "34-24",
+     70
+    ],
+    [
+     "SF-SUGAR",
+     "Notre Dame",
+     "Utah",
+     "31-27",
+     56
+    ],
+    [
+     "FINAL",
+     "Georgia",
+     "Notre Dame",
+     "31-24",
+     63
+    ]
+   ],
+   "champion": "Georgia",
+   "compare": {
+    "games": [
+     {
+      "game": "QF-FIESTA",
+      "before": "Utah",
+      "before_loser": "Miami",
+      "before_score": "34-31",
+      "before_confidence": 53,
+      "now": "Utah",
+      "now_loser": "Miami",
+      "now_score": "34-24",
+      "now_confidence": 68,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "QF-COTTON",
+      "before": "Notre Dame",
+      "before_loser": "Tennessee",
+      "before_score": "27-20",
+      "before_confidence": 60,
+      "now": "Notre Dame",
+      "now_loser": "Iowa",
+      "now_score": "27-17",
+      "now_confidence": 72,
+      "kind": "kept",
+      "same_opponent": false
+     },
+     {
+      "game": "QF-PEACH",
+      "before": "Georgia",
+      "before_loser": "BYU",
+      "before_score": "34-20",
+      "before_confidence": 75,
+      "now": "Georgia",
+      "now_loser": "BYU",
+      "now_score": "38-20",
+      "now_confidence": 82,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "QF-ROSE",
+      "before": "Texas",
+      "before_loser": "Wake Forest",
+      "before_score": "30-27",
+      "before_confidence": 54,
+      "now": "Wake Forest",
+      "now_loser": "Texas",
+      "now_score": "35-31",
+      "now_confidence": 55,
+      "kind": "chose",
+      "same_opponent": false
+     },
+     {
+      "game": "SF-ORANGE",
+      "before": "Georgia",
+      "before_loser": "Texas",
+      "before_score": "31-20",
+      "before_confidence": 69,
+      "now": "Georgia",
+      "now_loser": "Wake Forest",
+      "now_score": "34-24",
+      "now_confidence": 70,
+      "kind": "kept",
+      "same_opponent": false
+     },
+     {
+      "game": "SF-SUGAR",
+      "before": "Notre Dame",
+      "before_loser": "Utah",
+      "before_score": "31-27",
+      "before_confidence": 55,
+      "now": "Notre Dame",
+      "now_loser": "Utah",
+      "now_score": "31-27",
+      "now_confidence": 56,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "FINAL",
+      "before": "Georgia",
+      "before_loser": "Notre Dame",
+      "before_score": "31-24",
+      "before_confidence": 61,
+      "now": "Georgia",
+      "now_loser": "Notre Dame",
+      "now_score": "31-24",
+      "now_confidence": 63,
+      "kind": "kept",
+      "same_opponent": true
+     }
+    ],
+    "champion_before": "Georgia",
+    "champion_now": "Georgia",
+    "champion": "kept",
+    "first_round_right": 3,
+    "kept": 6,
+    "forced": [],
+    "chose": [
+     "QF-ROSE"
+    ]
+   }
+  },
+  {
+   "model": "gpt-6-1-terra",
+   "provider": "kie",
+   "try": 3,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0027,
+   "seconds": 15.5,
+   "input_tokens": 108534,
+   "output_tokens": 704,
+   "games": [
+    [
+     "QF-FIESTA",
+     "Utah",
+     "Miami",
+     "31-27",
+     58
+    ],
+    [
+     "QF-COTTON",
+     "Notre Dame",
+     "Iowa",
+     "27-17",
+     70
+    ],
+    [
+     "QF-PEACH",
+     "Georgia",
+     "BYU",
+     "38-20",
+     84
+    ],
+    [
+     "QF-ROSE",
+     "Wake Forest",
+     "Texas",
+     "31-27",
+     55
+    ],
+    [
+     "SF-ORANGE",
+     "Georgia",
+     "Wake Forest",
+     "34-24",
+     72
+    ],
+    [
+     "SF-SUGAR",
+     "Utah",
+     "Notre Dame",
+     "30-27",
+     54
+    ],
+    [
+     "FINAL",
+     "Georgia",
+     "Utah",
+     "31-24",
+     65
+    ]
+   ],
+   "champion": "Georgia",
+   "compare": {
+    "games": [
+     {
+      "game": "QF-FIESTA",
+      "before": "Utah",
+      "before_loser": "Miami",
+      "before_score": "34-31",
+      "before_confidence": 53,
+      "now": "Utah",
+      "now_loser": "Miami",
+      "now_score": "31-27",
+      "now_confidence": 58,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "QF-COTTON",
+      "before": "Notre Dame",
+      "before_loser": "Tennessee",
+      "before_score": "27-20",
+      "before_confidence": 60,
+      "now": "Notre Dame",
+      "now_loser": "Iowa",
+      "now_score": "27-17",
+      "now_confidence": 70,
+      "kind": "kept",
+      "same_opponent": false
+     },
+     {
+      "game": "QF-PEACH",
+      "before": "Georgia",
+      "before_loser": "BYU",
+      "before_score": "34-20",
+      "before_confidence": 75,
+      "now": "Georgia",
+      "now_loser": "BYU",
+      "now_score": "38-20",
+      "now_confidence": 84,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "QF-ROSE",
+      "before": "Texas",
+      "before_loser": "Wake Forest",
+      "before_score": "30-27",
+      "before_confidence": 54,
+      "now": "Wake Forest",
+      "now_loser": "Texas",
+      "now_score": "31-27",
+      "now_confidence": 55,
+      "kind": "chose",
+      "same_opponent": false
+     },
+     {
+      "game": "SF-ORANGE",
+      "before": "Georgia",
+      "before_loser": "Texas",
+      "before_score": "31-20",
+      "before_confidence": 69,
+      "now": "Georgia",
+      "now_loser": "Wake Forest",
+      "now_score": "34-24",
+      "now_confidence": 72,
+      "kind": "kept",
+      "same_opponent": false
+     },
+     {
+      "game": "SF-SUGAR",
+      "before": "Notre Dame",
+      "before_loser": "Utah",
+      "before_score": "31-27",
+      "before_confidence": 55,
+      "now": "Utah",
+      "now_loser": "Notre Dame",
+      "now_score": "30-27",
+      "now_confidence": 54,
+      "kind": "chose",
+      "same_opponent": false
+     },
+     {
+      "game": "FINAL",
+      "before": "Georgia",
+      "before_loser": "Notre Dame",
+      "before_score": "31-24",
+      "before_confidence": 61,
+      "now": "Georgia",
+      "now_loser": "Utah",
+      "now_score": "31-24",
+      "now_confidence": 65,
+      "kind": "kept",
+      "same_opponent": false
+     }
+    ],
+    "champion_before": "Georgia",
+    "champion_now": "Georgia",
+    "champion": "kept",
+    "first_round_right": 3,
+    "kept": 5,
+    "forced": [],
+    "chose": [
+     "QF-ROSE",
+     "SF-SUGAR"
+    ]
+   }
+  },
+  {
+   "model": "grok-4-7",
+   "provider": "kie",
+   "try": 1,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.03425,
+   "seconds": 13.0,
+   "input_tokens": 39476,
+   "output_tokens": 1396,
+   "games": [
+    [
+     "QF-FIESTA",
+     "Utah",
+     "Miami",
+     "38-27",
+     82
+    ],
+    [
+     "QF-COTTON",
+     "Notre Dame",
+     "Iowa",
+     "28-20",
+     64
+    ],
+    [
+     "QF-PEACH",
+     "Georgia",
+     "BYU",
+     "38-21",
+     80
+    ],
+    [
+     "QF-ROSE",
+     "Wake Forest",
+     "Texas",
+     "31-28",
+     54
+    ],
+    [
+     "SF-ORANGE",
+     "Georgia",
+     "Wake Forest",
+     "35-24",
+     72
+    ],
+    [
+     "SF-SUGAR",
+     "Utah",
+     "Notre Dame",
+     "34-24",
+     74
+    ],
+    [
+     "FINAL",
+     "Utah",
+     "Georgia",
+     "27-24",
+     55
+    ]
+   ],
+   "champion": "Utah",
+   "compare": {
+    "games": [
+     {
+      "game": "QF-FIESTA",
+      "before": "Utah",
+      "before_loser": "Miami",
+      "before_score": "42-31",
+      "before_confidence": 85,
+      "now": "Utah",
+      "now_loser": "Miami",
+      "now_score": "38-27",
+      "now_confidence": 82,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "QF-COTTON",
+      "before": "Notre Dame",
+      "before_loser": "Tennessee",
+      "before_score": "31-28",
+      "before_confidence": 60,
+      "now": "Notre Dame",
+      "now_loser": "Iowa",
+      "now_score": "28-20",
+      "now_confidence": 64,
+      "kind": "kept",
+      "same_opponent": false
+     },
+     {
+      "game": "QF-PEACH",
+      "before": "Georgia",
+      "before_loser": "BYU",
+      "before_score": "41-24",
+      "before_confidence": 80,
+      "now": "Georgia",
+      "now_loser": "BYU",
+      "now_score": "38-21",
+      "now_confidence": 80,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "QF-ROSE",
+      "before": "Wake Forest",
+      "before_loser": "Texas",
+      "before_score": "34-30",
+      "before_confidence": 55,
+      "now": "Wake Forest",
+      "now_loser": "Texas",
+      "now_score": "31-28",
+      "now_confidence": 54,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "SF-ORANGE",
+      "before": "Georgia",
+      "before_loser": "Wake Forest",
+      "before_score": "35-28",
+      "before_confidence": 70,
+      "now": "Georgia",
+      "now_loser": "Wake Forest",
+      "now_score": "35-24",
+      "now_confidence": 72,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "SF-SUGAR",
+      "before": "Utah",
+      "before_loser": "Notre Dame",
+      "before_score": "37-24",
+      "before_confidence": 75,
+      "now": "Utah",
+      "now_loser": "Notre Dame",
+      "now_score": "34-24",
+      "now_confidence": 74,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "FINAL",
+      "before": "Utah",
+      "before_loser": "Georgia",
+      "before_score": "28-24",
+      "before_confidence": 55,
+      "now": "Utah",
+      "now_loser": "Georgia",
+      "now_score": "27-24",
+      "now_confidence": 55,
+      "kind": "kept",
+      "same_opponent": true
+     }
+    ],
+    "champion_before": "Utah",
+    "champion_now": "Utah",
+    "champion": "kept",
+    "first_round_right": 3,
+    "kept": 7,
+    "forced": [],
+    "chose": []
+   }
+  },
+  {
+   "model": "grok-4-7",
+   "provider": "kie",
+   "try": 2,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0363,
+   "seconds": 36.2,
+   "input_tokens": 38217,
+   "output_tokens": 2409,
+   "games": [
+    [
+     "QF-FIESTA",
+     "Utah",
+     "Miami",
+     "38-24",
+     75
+    ],
+    [
+     "QF-COTTON",
+     "Notre Dame",
+     "Iowa",
+     "32-27",
+     70
+    ],
+    [
+     "QF-PEACH",
+     "Georgia",
+     "BYU",
+     "35-28",
+     80
+    ],
+    [
+     "QF-ROSE",
+     "Wake Forest",
+     "Texas",
+     "31-27",
+     60
+    ],
+    [
+     "SF-ORANGE",
+     "Georgia",
+     "Wake Forest",
+     "34-28",
+     75
+    ],
+    [
+     "SF-SUGAR",
+     "Utah",
+     "Notre Dame",
+     "35-27",
+     70
+    ],
+    [
+     "FINAL",
+     "Utah",
+     "Georgia",
+     "28-24",
+     55
+    ]
+   ],
+   "champion": "Utah",
+   "compare": {
+    "games": [
+     {
+      "game": "QF-FIESTA",
+      "before": "Utah",
+      "before_loser": "Miami",
+      "before_score": "42-31",
+      "before_confidence": 85,
+      "now": "Utah",
+      "now_loser": "Miami",
+      "now_score": "38-24",
+      "now_confidence": 75,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "QF-COTTON",
+      "before": "Notre Dame",
+      "before_loser": "Tennessee",
+      "before_score": "31-28",
+      "before_confidence": 60,
+      "now": "Notre Dame",
+      "now_loser": "Iowa",
+      "now_score": "32-27",
+      "now_confidence": 70,
+      "kind": "kept",
+      "same_opponent": false
+     },
+     {
+      "game": "QF-PEACH",
+      "before": "Georgia",
+      "before_loser": "BYU",
+      "before_score": "41-24",
+      "before_confidence": 80,
+      "now": "Georgia",
+      "now_loser": "BYU",
+      "now_score": "35-28",
+      "now_confidence": 80,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "QF-ROSE",
+      "before": "Wake Forest",
+      "before_loser": "Texas",
+      "before_score": "34-30",
+      "before_confidence": 55,
+      "now": "Wake Forest",
+      "now_loser": "Texas",
+      "now_score": "31-27",
+      "now_confidence": 60,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "SF-ORANGE",
+      "before": "Georgia",
+      "before_loser": "Wake Forest",
+      "before_score": "35-28",
+      "before_confidence": 70,
+      "now": "Georgia",
+      "now_loser": "Wake Forest",
+      "now_score": "34-28",
+      "now_confidence": 75,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "SF-SUGAR",
+      "before": "Utah",
+      "before_loser": "Notre Dame",
+      "before_score": "37-24",
+      "before_confidence": 75,
+      "now": "Utah",
+      "now_loser": "Notre Dame",
+      "now_score": "35-27",
+      "now_confidence": 70,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "FINAL",
+      "before": "Utah",
+      "before_loser": "Georgia",
+      "before_score": "28-24",
+      "before_confidence": 55,
+      "now": "Utah",
+      "now_loser": "Georgia",
+      "now_score": "28-24",
+      "now_confidence": 55,
+      "kind": "kept",
+      "same_opponent": true
+     }
+    ],
+    "champion_before": "Utah",
+    "champion_now": "Utah",
+    "champion": "kept",
+    "first_round_right": 3,
+    "kept": 7,
+    "forced": [],
+    "chose": []
+   }
+  },
+  {
+   "model": "grok-4-7",
+   "provider": "kie",
+   "try": 3,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.01635,
+   "seconds": 47.0,
+   "input_tokens": 38217,
+   "output_tokens": 3611,
+   "games": [
+    [
+     "QF-FIESTA",
+     "Utah",
+     "Miami",
+     "42-31",
+     80
+    ],
+    [
+     "QF-COTTON",
+     "Notre Dame",
+     "Iowa",
+     "31-28",
+     60
+    ],
+    [
+     "QF-PEACH",
+     "Georgia",
+     "BYU",
+     "41-24",
+     80
+    ],
+    [
+     "QF-ROSE",
+     "Wake Forest",
+     "Texas",
+     "34-30",
+     55
+    ],
+    [
+     "SF-ORANGE",
+     "Georgia",
+     "Wake Forest",
+     "35-28",
+     70
+    ],
+    [
+     "SF-SUGAR",
+     "Utah",
+     "Notre Dame",
+     "37-24",
+     75
+    ],
+    [
+     "FINAL",
+     "Utah",
+     "Georgia",
+     "28-24",
+     55
+    ]
+   ],
+   "champion": "Utah",
+   "compare": {
+    "games": [
+     {
+      "game": "QF-FIESTA",
+      "before": "Utah",
+      "before_loser": "Miami",
+      "before_score": "42-31",
+      "before_confidence": 85,
+      "now": "Utah",
+      "now_loser": "Miami",
+      "now_score": "42-31",
+      "now_confidence": 80,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "QF-COTTON",
+      "before": "Notre Dame",
+      "before_loser": "Tennessee",
+      "before_score": "31-28",
+      "before_confidence": 60,
+      "now": "Notre Dame",
+      "now_loser": "Iowa",
+      "now_score": "31-28",
+      "now_confidence": 60,
+      "kind": "kept",
+      "same_opponent": false
+     },
+     {
+      "game": "QF-PEACH",
+      "before": "Georgia",
+      "before_loser": "BYU",
+      "before_score": "41-24",
+      "before_confidence": 80,
+      "now": "Georgia",
+      "now_loser": "BYU",
+      "now_score": "41-24",
+      "now_confidence": 80,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "QF-ROSE",
+      "before": "Wake Forest",
+      "before_loser": "Texas",
+      "before_score": "34-30",
+      "before_confidence": 55,
+      "now": "Wake Forest",
+      "now_loser": "Texas",
+      "now_score": "34-30",
+      "now_confidence": 55,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "SF-ORANGE",
+      "before": "Georgia",
+      "before_loser": "Wake Forest",
+      "before_score": "35-28",
+      "before_confidence": 70,
+      "now": "Georgia",
+      "now_loser": "Wake Forest",
+      "now_score": "35-28",
+      "now_confidence": 70,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "SF-SUGAR",
+      "before": "Utah",
+      "before_loser": "Notre Dame",
+      "before_score": "37-24",
+      "before_confidence": 75,
+      "now": "Utah",
+      "now_loser": "Notre Dame",
+      "now_score": "37-24",
+      "now_confidence": 75,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "FINAL",
+      "before": "Utah",
+      "before_loser": "Georgia",
+      "before_score": "28-24",
+      "before_confidence": 55,
+      "now": "Utah",
+      "now_loser": "Georgia",
+      "now_score": "28-24",
+      "now_confidence": 55,
+      "kind": "kept",
+      "same_opponent": true
+     }
+    ],
+    "champion_before": "Utah",
+    "champion_now": "Utah",
+    "champion": "kept",
+    "first_round_right": 3,
+    "kept": 7,
+    "forced": [],
+    "chose": []
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "provider": "kie",
+   "try": 1,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0155,
+   "seconds": 8.8,
+   "input_tokens": 22482,
+   "output_tokens": 678,
+   "games": [
+    [
+     "QF-FIESTA",
+     "Utah",
+     "Miami",
+     "31-27",
+     62
+    ],
+    [
+     "QF-COTTON",
+     "Notre Dame",
+     "Iowa",
+     "27-17",
+     72
+    ],
+    [
+     "QF-PEACH",
+     "Georgia",
+     "BYU",
+     "34-20",
+     82
+    ],
+    [
+     "QF-ROSE",
+     "Wake Forest",
+     "Texas",
+     "34-28",
+     56
+    ],
+    [
+     "SF-ORANGE",
+     "Georgia",
+     "Wake Forest",
+     "35-24",
+     73
+    ],
+    [
+     "SF-SUGAR",
+     "Notre Dame",
+     "Utah",
+     "27-24",
+     55
+    ],
+    [
+     "FINAL",
+     "Georgia",
+     "Notre Dame",
+     "31-23",
+     66
+    ]
+   ],
+   "champion": "Georgia",
+   "compare": {
+    "games": [
+     {
+      "game": "QF-FIESTA",
+      "before": "Utah",
+      "before_loser": "Miami",
+      "before_score": "31-28",
+      "before_confidence": 55,
+      "now": "Utah",
+      "now_loser": "Miami",
+      "now_score": "31-27",
+      "now_confidence": 62,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "QF-COTTON",
+      "before": "Notre Dame",
+      "before_loser": "Tennessee",
+      "before_score": "27-20",
+      "before_confidence": 62,
+      "now": "Notre Dame",
+      "now_loser": "Iowa",
+      "now_score": "27-17",
+      "now_confidence": 72,
+      "kind": "kept",
+      "same_opponent": false
+     },
+     {
+      "game": "QF-PEACH",
+      "before": "Georgia",
+      "before_loser": "BYU",
+      "before_score": "38-17",
+      "before_confidence": 85,
+      "now": "Georgia",
+      "now_loser": "BYU",
+      "now_score": "34-20",
+      "now_confidence": 82,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "QF-ROSE",
+      "before": "Wake Forest",
+      "before_loser": "Texas",
+      "before_score": "31-27",
+      "before_confidence": 54,
+      "now": "Wake Forest",
+      "now_loser": "Texas",
+      "now_score": "34-28",
+      "now_confidence": 56,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "SF-ORANGE",
+      "before": "Georgia",
+      "before_loser": "Wake Forest",
+      "before_score": "35-21",
+      "before_confidence": 74,
+      "now": "Georgia",
+      "now_loser": "Wake Forest",
+      "now_score": "35-24",
+      "now_confidence": 73,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "SF-SUGAR",
+      "before": "Notre Dame",
+      "before_loser": "Utah",
+      "before_score": "28-24",
+      "before_confidence": 53,
+      "now": "Notre Dame",
+      "now_loser": "Utah",
+      "now_score": "27-24",
+      "now_confidence": 55,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "FINAL",
+      "before": "Georgia",
+      "before_loser": "Notre Dame",
+      "before_score": "31-21",
+      "before_confidence": 65,
+      "now": "Georgia",
+      "now_loser": "Notre Dame",
+      "now_score": "31-23",
+      "now_confidence": 66,
+      "kind": "kept",
+      "same_opponent": true
+     }
+    ],
+    "champion_before": "Georgia",
+    "champion_now": "Georgia",
+    "champion": "kept",
+    "first_round_right": 3,
+    "kept": 7,
+    "forced": [],
+    "chose": []
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "provider": "kie",
+   "try": 2,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.03535,
+   "seconds": 67.2,
+   "input_tokens": 45467,
+   "output_tokens": 2685,
+   "games": [
+    [
+     "QF-FIESTA",
+     "Utah",
+     "Miami",
+     "31-28",
+     56
+    ],
+    [
+     "QF-COTTON",
+     "Notre Dame",
+     "Iowa",
+     "27-17",
+     68
+    ],
+    [
+     "QF-PEACH",
+     "Georgia",
+     "BYU",
+     "38-17",
+     85
+    ],
+    [
+     "QF-ROSE",
+     "Wake Forest",
+     "Texas",
+     "31-27",
+     53
+    ],
+    [
+     "SF-ORANGE",
+     "Georgia",
+     "Wake Forest",
+     "35-21",
+     74
+    ],
+    [
+     "SF-SUGAR",
+     "Notre Dame",
+     "Utah",
+     "28-24",
+     54
+    ],
+    [
+     "FINAL",
+     "Georgia",
+     "Notre Dame",
+     "31-21",
+     65
+    ]
+   ],
+   "champion": "Georgia",
+   "compare": {
+    "games": [
+     {
+      "game": "QF-FIESTA",
+      "before": "Utah",
+      "before_loser": "Miami",
+      "before_score": "31-28",
+      "before_confidence": 55,
+      "now": "Utah",
+      "now_loser": "Miami",
+      "now_score": "31-28",
+      "now_confidence": 56,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "QF-COTTON",
+      "before": "Notre Dame",
+      "before_loser": "Tennessee",
+      "before_score": "27-20",
+      "before_confidence": 62,
+      "now": "Notre Dame",
+      "now_loser": "Iowa",
+      "now_score": "27-17",
+      "now_confidence": 68,
+      "kind": "kept",
+      "same_opponent": false
+     },
+     {
+      "game": "QF-PEACH",
+      "before": "Georgia",
+      "before_loser": "BYU",
+      "before_score": "38-17",
+      "before_confidence": 85,
+      "now": "Georgia",
+      "now_loser": "BYU",
+      "now_score": "38-17",
+      "now_confidence": 85,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "QF-ROSE",
+      "before": "Wake Forest",
+      "before_loser": "Texas",
+      "before_score": "31-27",
+      "before_confidence": 54,
+      "now": "Wake Forest",
+      "now_loser": "Texas",
+      "now_score": "31-27",
+      "now_confidence": 53,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "SF-ORANGE",
+      "before": "Georgia",
+      "before_loser": "Wake Forest",
+      "before_score": "35-21",
+      "before_confidence": 74,
+      "now": "Georgia",
+      "now_loser": "Wake Forest",
+      "now_score": "35-21",
+      "now_confidence": 74,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "SF-SUGAR",
+      "before": "Notre Dame",
+      "before_loser": "Utah",
+      "before_score": "28-24",
+      "before_confidence": 53,
+      "now": "Notre Dame",
+      "now_loser": "Utah",
+      "now_score": "28-24",
+      "now_confidence": 54,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "FINAL",
+      "before": "Georgia",
+      "before_loser": "Notre Dame",
+      "before_score": "31-21",
+      "before_confidence": 65,
+      "now": "Georgia",
+      "now_loser": "Notre Dame",
+      "now_score": "31-21",
+      "now_confidence": 65,
+      "kind": "kept",
+      "same_opponent": true
+     }
+    ],
+    "champion_before": "Georgia",
+    "champion_now": "Georgia",
+    "champion": "kept",
+    "first_round_right": 3,
+    "kept": 7,
+    "forced": [],
+    "chose": []
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "provider": "kie",
+   "try": 3,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0346,
+   "seconds": 225.3,
+   "input_tokens": 45467,
+   "output_tokens": 2447,
+   "games": [
+    [
+     "QF-FIESTA",
+     "Utah",
+     "Miami",
+     "31-27",
+     56
+    ],
+    [
+     "QF-COTTON",
+     "Notre Dame",
+     "Iowa",
+     "24-17",
+     65
+    ],
+    [
+     "QF-PEACH",
+     "Georgia",
+     "BYU",
+     "38-17",
+     86
+    ],
+    [
+     "QF-ROSE",
+     "Wake Forest",
+     "Texas",
+     "31-27",
+     54
+    ],
+    [
+     "SF-ORANGE",
+     "Georgia",
+     "Wake Forest",
+     "35-21",
+     74
+    ],
+    [
+     "SF-SUGAR",
+     "Notre Dame",
+     "Utah",
+     "28-24",
+     53
+    ],
+    [
+     "FINAL",
+     "Georgia",
+     "Notre Dame",
+     "31-21",
+     65
+    ]
+   ],
+   "champion": "Georgia",
+   "compare": {
+    "games": [
+     {
+      "game": "QF-FIESTA",
+      "before": "Utah",
+      "before_loser": "Miami",
+      "before_score": "31-28",
+      "before_confidence": 55,
+      "now": "Utah",
+      "now_loser": "Miami",
+      "now_score": "31-27",
+      "now_confidence": 56,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "QF-COTTON",
+      "before": "Notre Dame",
+      "before_loser": "Tennessee",
+      "before_score": "27-20",
+      "before_confidence": 62,
+      "now": "Notre Dame",
+      "now_loser": "Iowa",
+      "now_score": "24-17",
+      "now_confidence": 65,
+      "kind": "kept",
+      "same_opponent": false
+     },
+     {
+      "game": "QF-PEACH",
+      "before": "Georgia",
+      "before_loser": "BYU",
+      "before_score": "38-17",
+      "before_confidence": 85,
+      "now": "Georgia",
+      "now_loser": "BYU",
+      "now_score": "38-17",
+      "now_confidence": 86,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "QF-ROSE",
+      "before": "Wake Forest",
+      "before_loser": "Texas",
+      "before_score": "31-27",
+      "before_confidence": 54,
+      "now": "Wake Forest",
+      "now_loser": "Texas",
+      "now_score": "31-27",
+      "now_confidence": 54,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "SF-ORANGE",
+      "before": "Georgia",
+      "before_loser": "Wake Forest",
+      "before_score": "35-21",
+      "before_confidence": 74,
+      "now": "Georgia",
+      "now_loser": "Wake Forest",
+      "now_score": "35-21",
+      "now_confidence": 74,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "SF-SUGAR",
+      "before": "Notre Dame",
+      "before_loser": "Utah",
+      "before_score": "28-24",
+      "before_confidence": 53,
+      "now": "Notre Dame",
+      "now_loser": "Utah",
+      "now_score": "28-24",
+      "now_confidence": 53,
+      "kind": "kept",
+      "same_opponent": true
+     },
+     {
+      "game": "FINAL",
+      "before": "Georgia",
+      "before_loser": "Notre Dame",
+      "before_score": "31-21",
+      "before_confidence": 65,
+      "now": "Georgia",
+      "now_loser": "Notre Dame",
+      "now_score": "31-21",
+      "now_confidence": 65,
+      "kind": "kept",
+      "same_opponent": true
+     }
+    ],
+    "champion_before": "Georgia",
+    "champion_now": "Georgia",
+    "champion": "kept",
+    "first_round_right": 3,
+    "kept": 7,
+    "forced": [],
+    "chose": []
+   }
+  }
+ ]
+}
