@@ -2,15 +2,9 @@
   {
     "channel": "shorts",
     "videoId": "0CDO34VJRQE",
-    "action": "list_comments",
-    "full": true
-  },
-  {
-    "channel": "shorts",
-    "videoId": "0CDO34VJRQE",
     "action": "reply",
-    "author": "@MillerTheKiller",
-    "contains": "Turn up the music",
-    "text": "You're right, and that's on me. I made a mistake in the mix and the music drowned out the story. The fixed version is up now: https://youtu.be/Tq3zs_Cm8MU Thanks for telling me!"
+    "author": "@MillerTheKilIer",
+    "text": "You're right, and that's on me. I made a mistake in the mix and the music drowned out the story. The fixed version is up now: https://youtu.be/Tq3zs_Cm8MU Thanks for telling me!",
+    "commentId": "UgzL4H0dxNkwzGxUU4J4AaABAg"
   }
 ]
