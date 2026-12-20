@@ -64,8 +64,10 @@ import { Hibbing, HIBBING_FRAMES } from "./videos/hibbing/Hibbing";
 import { Santatown, SANTATOWN_FRAMES } from "./videos/santatown/Santatown";
 import { Flyer, FLYER_FRAMES } from "./videos/flyer/Flyer";
 import { Lincoln, LINCOLN_FRAMES } from "./videos/lincoln/Lincoln";
+import { Plymouth, PLYMOUTH_FRAMES } from "./videos/plymouth/Plymouth";
 import { Virginia, VIRGINIA_FRAMES } from "./videos/virginia/Virginia";
 import { Norad, NORAD_FRAMES } from "./videos/norad/Norad";
+import { Tybee, TYBEE_FRAMES } from "./videos/tybee/Tybee";
 import { Blimp, BLIMP_FRAMES } from "./videos/blimp/Blimp";
 import { OldMan, OLDMAN_FRAMES } from "./videos/oldman/OldMan";
 import { Cfp, CFP_FRAMES } from "./videos/cfp/Cfp";
@@ -185,8 +187,10 @@ const HibbingPadded = padded(Hibbing);
 const SantatownPadded = padded(Santatown);
 const FlyerPadded = padded(Flyer);
 const LincolnPadded = padded(Lincoln);
+const PlymouthPadded = padded(Plymouth);
 const VirginiaPadded = padded(Virginia);
 const NoradPadded = padded(Norad);
+const TybeePadded = padded(Tybee);
 const BlimpPadded = padded(Blimp);
 const OldManPadded = padded(OldMan);
 const CfpPadded = padded(Cfp);
@@ -366,10 +370,14 @@ export const Root: React.FC = () => (<>
   <Composition id="FlyerPadded" component={FlyerPadded} durationInFrames={FLYER_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Lincoln" component={Lincoln} durationInFrames={LINCOLN_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="LincolnPadded" component={LincolnPadded} durationInFrames={LINCOLN_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Plymouth" component={Plymouth} durationInFrames={PLYMOUTH_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="PlymouthPadded" component={PlymouthPadded} durationInFrames={PLYMOUTH_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Virginia" component={Virginia} durationInFrames={VIRGINIA_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="VirginiaPadded" component={VirginiaPadded} durationInFrames={VIRGINIA_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Norad" component={Norad} durationInFrames={NORAD_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="NoradPadded" component={NoradPadded} durationInFrames={NORAD_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Tybee" component={Tybee} durationInFrames={TYBEE_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="TybeePadded" component={TybeePadded} durationInFrames={TYBEE_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Blimp" component={Blimp} durationInFrames={BLIMP_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="BlimpPadded" component={BlimpPadded} durationInFrames={BLIMP_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="OldMan" component={OldMan} durationInFrames={OLDMAN_FRAMES} fps={30} width={1080} height={1920} />
