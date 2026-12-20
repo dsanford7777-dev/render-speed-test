@@ -61,9 +61,9 @@ The final CFP rankings and the resulting bracket pairings were released by the c
 |-
 | 3:30 p.m. || [[2026 Boise State Broncos football team|Boise State]] 18, [[2026 Boise State Broncos football team|'''Texas''']] 44 || [[Darrell K Royal–Texas Memorial Stadium]] • [[Austin, Texas]] || rowspan=4|[[College Football on TNT Sports|TNT/TruTV/TBS]]/[[HBO Max]]
 |-
-| 7:30 p.m. || [[2026 Texas Tech Red Raiders football team|Texas Tech]] at [[2026 Miami Hurricanes football team|Miami (FL)]] || [[Hard Rock Stadium]] • [[Miami Gardens, Florida]]
+| 7:30 p.m. || [[2026 Texas Tech Red Raiders football team|Texas Tech]] 33, [[2026 Miami Hurricanes football team|Miami (FL)]] 35 || [[Hard Rock Stadium]] • [[Miami Gardens, Florida]]
 |-
-| rowspan=4| Quarterfinals || {{dow tooltip|December 30, 2026}} || 7:30 p.m. || MIA/TTU winner vs. [[2026 Utah Utes football team|Utah]] || [[2026 Fiesta Bowl (December)|Fiesta Bowl]] || [[State Farm Stadium]] • [[Glendale, Arizona]]
+| rowspan=4| Quarterfinals || {{dow tooltip|December 30, 2026}} || 7:30 p.m. || [[Miami Hurricanes football|Miami (FL)]] vs. [[2026 Utah Utes football team|Utah]] || [[2026 Fiesta Bowl (December)|Fiesta Bowl]] || [[State Farm Stadium]] • [[Glendale, Arizona]]
 |-
 | rowspan=3| {{dow tooltip|January 1, 2027}} || Noon || Iowa vs. [[2026 Notre Dame Fighting Irish football team|Notre Dame]] || [[2027 Cotton Bowl Classic|Cotton Bowl Classic]] || [[AT&T Stadium]] • [[Arlington, Texas]]
 |-
@@ -389,9 +389,9 @@ The Boise State Broncos and Texas Longhorns met for the first time in the second
 |date=December 19, 2026
 |time=7:30 p.m. [[Eastern Time Zone|EST]]
 |road=(10) No. 10 Texas Tech
-|R1=0|R2=3|R3=14|R4=3|R5=-
-|home=(7) No. 7 Miami (FL)
-|H1=0|H2=14|H3=0|H4=6|H5=-
+|R1=0|R2=3|R3=14|R4=3|R5=7|R6=6
+|home='''(7) No. 7 Miami (FL)'''
+|H1=0|H2=14|H3=0|H4=6|H5=7|H6=8
 |referee=Jason Nickleby ([[Big Ten Conference|Big Ten]])
 |weather=Clear {{bullet}}{{convert|62|F|C}}
 |attendance=64,285
@@ -412,7 +412,7 @@ No. 10 Texas Tech at No. 7 Miami (FL) will conclude the first round. Both progra
 |title=2026 Fiesta Bowl
 |date=December 31, 2026
 |time=5:30 p.m. [[Mountain Time Zone|MST]]
-|road=<!--(10) No. 10 Texas Tech / (7) No. 7 Miami (FL)-->
+|road=(7) No. 7 Miami (FL)
 |R1=-|R2=-|R3=-|R4=-
 |home=(2) No. 2 Utah
 |H1=-|H2=-|H3=-|H4=-
@@ -425,6 +425,7 @@ No. 10 Texas Tech at No. 7 Miami (FL) will conclude the first round. Both progra
 |reference=[https://www.espn.com/college-football/boxscore/_/gameId/401874299 ESPN box score] / [https://stats.statbroadcast.com/broadcast/index.html?id=695426 Statbroadcast.com]
 }}
 {{-}}
+
 ====Cotton Bowl Classic====
 {{Main|2027 Cotton Bowl Classic}}
 {{Americanfootballbox

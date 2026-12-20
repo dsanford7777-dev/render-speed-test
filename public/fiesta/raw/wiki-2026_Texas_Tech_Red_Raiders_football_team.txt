@@ -11,7 +11,7 @@
 | CoachRank = 9
 | APRank = 9
 | CFPRank = 10
-| record = 11–2
+| record = 11–3
 | conf_record = 8–1
 | head_coach = [[Joey McGuire]]
 | hc_year = 5th
@@ -28,10 +28,10 @@
 | conf_champ = [[2026 Big 12 Championship Game|Big 12 Championship Game]]
 | conf_champ_result = {{Tooltip|L|Lost}} 33–34 vs. [[2026 Utah Utes football team|Utah]]
 | bowl = [[2026–27 College Football Playoff|CFP]] First Round
-| bowl_result = at [[2026 Miami Hurricanes football team|Miami (FL)]]
+| bowl_result = {{Tooltip|L|Lost}} 33–35 {{sup|{{Tooltip|2OT|Double overtime}}}} at [[2026 Miami Hurricanes football team|Miami (FL)]]
 }}
 {{2026 Big 12 Conference football standings}}
-The '''2026 Texas Tech Red Raiders football team''' represents [[Texas Tech University]] as a member of the [[Big 12 Conference]] during the [[2026 NCAA Division I FBS football season]]. The Red Raiders are led by fifth-year head coach [[Joey McGuire]] and play their home games at [[Galaxy Stadium]] in [[Lubbock, Texas]].<ref>{{cite web |publisher=[[Yahoo! Sports]] |url=https://sports.yahoo.com/articles/jones-t-stadium-called-now-215211936.html |title=What will Jones AT&T Stadium be called now? Texas Tech signs $75M naming rights deal |date=July 17, 2026 |access-date=July 17, 2026}}</ref> The Red Raiders entered the 2026 season as the defending Big 12 champions.<ref>{{cite news |newspaper=[[USA Today]] |url=https://www.usatoday.com/story/sports/ncaaf/2025/12/06/texas-tech-byu-live-updates-score-big-12-championship-game/87591159007/ |title=Texas Tech wins Big 12 championship, highlights from Red Raiders' win |date=December 6, 2025 |access-date=February 25, 2026}}</ref>
+The '''2026 Texas Tech Red Raiders football team''' represented [[Texas Tech University]] as a member of the [[Big 12 Conference]] during the [[2026 NCAA Division I FBS football season]]. The Red Raiders were led by fifth-year head coach [[Joey McGuire]] and played their home games at [[Galaxy Stadium]] in [[Lubbock, Texas]].<ref>{{cite web |publisher=[[Yahoo! Sports]] |url=https://sports.yahoo.com/articles/jones-t-stadium-called-now-215211936.html |title=What will Jones AT&T Stadium be called now? Texas Tech signs $75M naming rights deal |date=July 17, 2026 |access-date=July 17, 2026}}</ref> The Red Raiders entered the 2026 season as the defending Big 12 champions.<ref>{{cite news |newspaper=[[USA Today]] |url=https://www.usatoday.com/story/sports/ncaaf/2025/12/06/texas-tech-byu-live-updates-score-big-12-championship-game/87591159007/ |title=Texas Tech wins Big 12 championship, highlights from Red Raiders' win |date=December 6, 2025 |access-date=February 25, 2026}}</ref>
 
 With a dominant win over their [[TCU–Texas Tech football rivalry|Battle for the Saddle rival]] TCU, the Red Raiders matched their 11–1 regular-season record from [[2025 Texas Tech Red Raiders football team|the year before]] and also clinched a trip to the [[2026 Big 12 Championship Game|Big 12 title game]] for the second straight year, becoming the first team to reach the Big 12 title game in consecutive seasons since the [[Oklahoma Sooners football team|Oklahoma Sooners]] did it from [[2017 Oklahoma Sooners football team|2017]]–[[2020 Oklahoma Sooners football team|2020]].
 
@@ -609,7 +609,7 @@ With a dominant win over their [[TCU–Texas Tech football rivalry|Battle for th
 |{{CFB schedule entry
 | date = December 19
 | time = 6:30 p.m.
-| w/l = 
+| w/l = l
 | nonconf = y
 | away = y
 | seed = 10
@@ -621,8 +621,9 @@ With a dominant win over their [[TCU–Texas Tech football rivalry|Battle for th
 | site_cityst = [[Miami Gardens, Florida|Miami Gardens, FL]]
 | gamename = [[2026–27 College Football Playoff#Texas Tech at Miami (FL)|CFP First Round]]
 | tv = TNT/TBS/TruTV/HBO Max
-| score = 
-| attend = 
+| score = 33–35
+| overtime = 2OT
+| attend = 64,285
 }}
 }}
 
@@ -1895,9 +1896,9 @@ With a dominant win over their [[TCU–Texas Tech football rivalry|Battle for th
 |date=December 19
 |time=6:30 p.m. CST / 7:30 p.m. EST
 |road=No. 10 Red Raiders
-|R1=0 |R2=3 |R3=14 |R4=3
+|R1=0 |R2=3 |R3=14 |R4=3 |R5=7
 |home=No. 7 Hurricanes
-|H1=0 |H2=14 |H3=0 |H4=3
+|H1=0 |H2=14 |H3=0 |H4=6 |H5=0
 |stadium=[[Hard Rock Stadium]] • [[Miami Gardens, Florida]]
 |attendance=
 |weather=

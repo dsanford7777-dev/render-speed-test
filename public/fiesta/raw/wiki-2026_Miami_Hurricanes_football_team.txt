@@ -11,7 +11,7 @@
 | CoachRank = 6
 | APRank = 6
 | CFPRank = 7
-| record = 11–2
+| record = 12–2
 | conf_record = 9–0
 | head_coach = [[Mario Cristobal]]
 | hc_year = 5th
@@ -29,13 +29,15 @@
 | conf_champ = [[2026 ACC Championship Game|ACC Championship Game]]
 | conf_champ_result = L 31–34 vs. [[2026 Wake Forest Demon Deacons football team|Wake Forest]]
 | bowl = [[2026–27 College Football Playoff|CFP]] First Round 
-| bowl_result = vs. [[2026 Texas Tech Red Raiders football team|Texas Tech]] 
+| bowl_result = W 35–33 {{sup|{{Tooltip|2OT|Double overtime}}}} vs. [[2026 Texas Tech Red Raiders football team|Texas Tech]]<br>[[2026 Fiesta Bowl (December)|Fiesta Bowl (CFP Quarterfinal)]], vs. [[2026 Utah Utes football team|Utah]]
 | uniform = [[File:Miami hurricanes football unif.png|250px]]
 }}
 {{2026 Atlantic Coast Conference football standings}}
 The '''2026 Miami Hurricanes football team''' represents the [[University of Miami]] in the [[Atlantic Coast Conference]] (ACC) during the [[2026 NCAA Division I FBS football season]]. The Hurricanes are led by fifth-year head coach [[Mario Cristobal]]. They play their home games at [[Hard Rock Stadium]] in [[Miami Gardens, Florida]].
 
 The Hurricanes lost the [[2026 ACC Championship Game|ACC Championship Game]] to the No. 4 [[2026 Wake Forest Demon Deacons football team|Wake Forest Demon Deacons]] and qualified for the first round of the [[2026–27 College Football Playoff|College Football Playoff]] as the seventh seed. They will host the No. 10 [[2026 Texas Tech Red Raiders football team|Texas Tech Red Raiders]] at Hard Rock Stadium.
+
+{{clear}}
 
 ==Schedule==
 {{CFB schedule
@@ -255,7 +257,7 @@ The Hurricanes lost the [[2026 ACC Championship Game|ACC Championship Game]] to 
 |{{CFB schedule entry
 | date = December 19
 | time = 7:30 p.m.
-| w/l =
+| w/l = w
 | seed = 7
 | rank = 7
 | nonconf = y
@@ -265,9 +267,27 @@ The Hurricanes lost the [[2026 ACC Championship Game|ACC Championship Game]] to 
 | stadium = Hard Rock Stadium
 | site_cityst = Miami Gardens, FL
 | gamename = [[2026–27 College Football Playoff#Texas Tech at Miami (FL)|CFP First Round]]
-| tv = [[College Football on TNT Sports|TNT/TBS/TruTV]]/[[HBO Max]]
+| tv = [[College Football on TNT Sports|TNT]]
+| score = 35–33
+| overtime = 2OT
+| attend = 64,285
+}}
+|{{CFB schedule entry
+| date = {{dow tooltip|December 30, 2026}}
+| time = 7:30 p.m.
+| w/l = 
+| seed = 7
+| rank = 7
+| neutral = y
+| opponent = [[2026 Utah Utes football team|Utah]]
+| opprank = 2
+| oppseed = 2
+| stadium = [[State Farm Stadium]]
+| cityst = [[Glendale, Arizona|Glendale, AZ]]
+| gamename =  [[2026 Fiesta Bowl (December)|Fiesta Bowl–CFP Quarterfinal]]
+| tv = TNT
 | score = 
-| attend =
+| attend = 
 }}
 }}
 <ref>{{cite web |title=Hurricanes Release 2026 Football Schedule |url=https://miamihurricanes.com/news/2026/01/26/hurricanes-release-2026-football-schedule/ |website=University of Miami Athletics |access-date=15 February 2026}}</ref><ref>{{cite web |title=2026 Miami (FL) Football Schedule |url=https://fbschedules.com/2026-miami-football-schedule/ |website=FBSchedules.com |access-date=15 February 2026}}</ref>
