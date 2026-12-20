@@ -1,5 +1,5 @@
 {
-  "release": "R1Card-20261220-0627",
+  "release": "R1CardByu-20261220-0553",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
   "tags": [
@@ -27,10 +27,10 @@
     "ai runs everything"
   ],
   "paidPromotion": true,
-  "title": "4 AIs Picked Every College Football Playoff Game. Here Is Round 1. #ai #shorts",
-  "description": "Before the College Football Playoff started, four AI models picked the winner and the score of all 11 games: https://youtu.be/sKekbCgavf0\nRound one is over, so here is the score. One point for every game an AI got right; each AI's first try is its official set of picks.\n\nIndiana at BYU: BYU won 31-21. GPT, Grok and Gemini had BYU. Claude had Indiana. Closest score: Gemini, 27-23.\nIowa at Tennessee: Iowa won 25-24. All four AIs had Tennessee.\nBoise State at Texas: Texas won 44-18. All four had Texas. Closest score: GPT and Gemini, 34-17.\nTexas Tech at Miami: Miami won 35-33 in double overtime. All four had Miami. Closest score: Grok, 34-31.\n\nAfter round one: GPT-6.1 Terra, Grok 4.7 and Gemini 4 Hydrogen 3 of 4. Claude Haiku 5.5 2 of 4.\nEvery champion pick is still alive: Georgia for Claude, GPT and Gemini, Utah for Grok.\nNext: the Fiesta Bowl on December 30, Utah against Miami. All four AIs have Utah.\n\nThis episode is brought to you by Healthcare Ready: https://axonlearningco.com/yt\n\nThe fine print:\n- The picks were made before the first game was played, and nothing was changed after. The scores are the real final scores.\n- Claude ran as its smallest model, Haiku 5.5.\n\nThe scenes are an animation of the picks and the real results.\n\n#ai #collegefootball #cfp #claude #chatgpt #gemini #grok #shorts",
-  "publishAt": "2026-12-20T10:00:00-06:00",
-  "comment": "Utah or Miami in the Fiesta Bowl?",
-  "thumbnail": "thumbs/covers/R1Card.jpg",
-  "asset": "R1Card.mp4"
+  "title": "Only 1 AI Picked Indiana Over BYU. BYU Won 31-21. #shorts",
+  "description": "Four AI models picked the first game of the College Football Playoff, Indiana at BYU, before kickoff.\n\nGPT-6.1 Terra, Grok 4.7 and Gemini 4 Hydrogen took BYU. Claude Haiku 5.5 took Indiana, all three times we asked it.\nBYU won 31-21. Closest score: Gemini, 27-23.\nAfter round one, Claude is one point out of first, with 2 of 4.\n\nThe full first-round scorecard: https://youtu.be/3osXNucW7Ao\n\n#ai #collegefootball #byu #indiana #claude #chatgpt #gemini #grok #shorts",
+  "publishAt": "2026-12-20T16:00:00-06:00",
+  "comment": "Were you with Claude or the other three?",
+  "asset": "R1CardByu.mp4",
+  "thumbnail": "thumbs/covers/R1CardByu.jpg"
 }
