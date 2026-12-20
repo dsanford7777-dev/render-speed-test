@@ -47,7 +47,9 @@ const SLOW = 12;
 /** Runs the episode on its own clock with `len` extra frames at `at` for the sponsor's line. The children's frame is
  *  f before the spot, f-len after it, and during it a slow-motion stretch of the SLOW frames before `at`; the tree is
  *  never swapped, so a 3D canvas inside keeps its state. */
-export const SponsorBreak: React.FC<{ id: SponsorId; at: number; len: number; tempo?: number; host?: Host; children: React.ReactNode }> = ({ id, at, len, tempo = 1, children }) => {
+/** `wide`: a 16:9 (1920x1080) episode (BracketLong, Dec 10): the flyer is pinned on the right third, clear of the
+ *  middle of the scene, and the line's captions sit at 80 % with the long-form's caption width. */
+export const SponsorBreak: React.FC<{ id: SponsorId; at: number; len: number; tempo?: number; host?: Host; wide?: boolean; children: React.ReactNode }> = ({ id, at, len, tempo = 1, wide = false, children }) => {
   const f = useCurrentFrame();
   const during = f >= at && f < at + len;
   const after = f >= at + len;
@@ -57,9 +59,9 @@ export const SponsorBreak: React.FC<{ id: SponsorId; at: number; len: number; te
   return (
     <AbsoluteFill>
       <Sequence from={from} layout="none">{children}</Sequence>
-      {during ? <PinnedFlyer id={id} t={t} len={len} /> : null}
+      {during ? <PinnedFlyer id={id} t={t} len={len} wide={wide} /> : null}
       {/* the line's captions, a little lower than an episode's usual 61 % so they clear any label left on screen */}
-      {during ? <ShortCaptions words={lineWords(id, tempo)} frame={t} top={70} /> : null}
+      {during ? (wide ? <ShortCaptions words={lineWords(id, tempo)} frame={t} top={80} maxWidth={1400} /> : <ShortCaptions words={lineWords(id, tempo)} frame={t} top={70} />) : null}
     </AbsoluteFill>
   );
 };
@@ -83,8 +85,10 @@ const Pin: React.FC<{ col?: string; x?: string }> = ({ col = "#d8322c", x = "50%
 
 // The flyer sits between YouTube's top band (19.6 %) and the captions (61 %), clear of the buttons on the right.
 const FLY_CX = 540, FLY_TOP = 0.205 * 1920, FLY_W = 540;
+// 16:9 (1920x1080): the right third, top to just above the captions at 80 %
+const WIDE_CX = 1530, WIDE_TOP = 52, WIDE_K = 0.96;
 
-const Flyer: React.FC<{ id: SponsorId; t: number; out?: number }> = ({ id, t, out = 0 }) => {
+const Flyer: React.FC<{ id: SponsorId; t: number; out?: number; wide?: boolean }> = ({ id, t, out = 0, wide = false }) => {
   const s = SPONSORS[id];
   // pinned up: drops onto the board with a little settle, the pin lands a beat later
   const drop = spring({ frame: t - 3, fps: FPS, config: { damping: 11, stiffness: 200, mass: 0.6 } });
@@ -92,7 +96,7 @@ const Flyer: React.FC<{ id: SponsorId; t: number; out?: number }> = ({ id, t, ou
   const logoMaxW = 430, logoMaxH = 170;
   const k = Math.min(logoMaxW / s.logoW, logoMaxH / s.logoH);
   return (
-    <div style={{ position: "absolute", left: FLY_CX - FLY_W / 2, top: FLY_TOP, width: FLY_W, transform: `translateY(${(1 - drop) * -40 + out * 1500}px) rotate(${rot + out * 14}deg) scale(${1.08 - 0.08 * drop})`, transformOrigin: "50% 0%", background: "#fffdf6", border: `6px solid ${INK}`, borderRadius: 10, boxShadow: "10px 16px 0 rgba(40,22,10,0.4)", fontFamily, color: INK, zIndex: 3 }}>
+    <div style={{ position: "absolute", left: (wide ? WIDE_CX : FLY_CX) - FLY_W / 2, top: wide ? WIDE_TOP : FLY_TOP, width: FLY_W, transform: `translateY(${(1 - drop) * -40 + out * 1500}px) rotate(${rot + out * 14}deg) scale(${(1.08 - 0.08 * drop) * (wide ? WIDE_K : 1)})`, transformOrigin: "50% 0%", background: "#fffdf6", border: `6px solid ${INK}`, borderRadius: 10, boxShadow: "10px 16px 0 rgba(40,22,10,0.4)", fontFamily, color: INK, zIndex: 3 }}>
       <Pin col="#2b6fd6" />
       <div style={{ height: 16, background: s.accent, borderBottom: `5px solid ${INK}` }} />
       <div style={{ padding: "26px 30px 24px", display: "flex", flexDirection: "column", alignItems: "center" }}>
@@ -104,7 +108,7 @@ const Flyer: React.FC<{ id: SponsorId; t: number; out?: number }> = ({ id, t, ou
           </div>
         ) : <Img src={staticFile(s.logo)} style={{ width: s.logoW * k, height: s.logoH * k, objectFit: "contain" }} />}
         <div style={{ fontWeight: 700, fontSize: 29, lineHeight: 1.22, textAlign: "center", marginTop: 14, color: "#2c2433", whiteSpace: "pre-line" }}>{s.tagline}</div>
-        <Img src={staticFile(`sponsors/${s.id}/qr.png`)} style={{ width: 290, height: 290, marginTop: 18, border: `5px solid ${INK}`, borderRadius: 12, imageRendering: "pixelated" }} />
+        <Img src={staticFile(s.qr ?? `sponsors/${s.id}/qr.png`)} style={{ width: 290, height: 290, marginTop: 18, border: `5px solid ${INK}`, borderRadius: 12, imageRendering: "pixelated" }} />
         <div style={{ marginTop: 14, display: "flex", flexDirection: "column", alignItems: "center" }}>
           {s.url.map((u, i) => <div key={i} style={{ fontWeight: 900, fontSize: 38, lineHeight: 1.1 }}>{u}</div>)}
         </div>
@@ -114,9 +118,9 @@ const Flyer: React.FC<{ id: SponsorId; t: number; out?: number }> = ({ id, t, ou
 };
 
 /** The flyer pinned over the episode for the length of the line, then pulled off (down and out) in the last frames. */
-const PinnedFlyer: React.FC<{ id: SponsorId; t: number; len: number }> = ({ id, t, len }) => {
+const PinnedFlyer: React.FC<{ id: SponsorId; t: number; len: number; wide?: boolean }> = ({ id, t, len, wide = false }) => {
   const out = interpolate(t, [len - 7, len], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.in(Easing.cubic) });
-  return <AbsoluteFill style={{ pointerEvents: "none" }}><Flyer id={id} t={t} out={out} /></AbsoluteFill>;
+  return <AbsoluteFill style={{ pointerEvents: "none" }}><Flyer id={id} t={t} out={out} wide={wide} /></AbsoluteFill>;
 };
 
 /** Preview of every sponsor's flyer over a plain sky, 3 s each (Root.tsx: SponsorPreview). */

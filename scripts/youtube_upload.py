@@ -43,7 +43,11 @@ def main() -> None:
     for key in ("title", "description"):
         if not cfg.get(key):
             fail(f"upload.json needs \"{key}\"")
-    # link tracking (Daniel, Dec 11 2026): links to his sites in a YouTube description carry ?ref=yt
+    # Daniel, Dec 17 2026: every video and Short gets one comment from the channel that sparks conversation
+    # (usually a question for viewers). Refuse the upload rather than let one go out without it.
+    if not str(cfg.get("comment", "")).strip():
+        fail("upload.json needs \"comment\": one channel comment that sparks conversation, e.g. a question for viewers")
+    # link tracking (Daniel, Dec 11 2026): links to his sites in a YouTube description become the /yt page
     cfg["description"] = plug_links.tag(cfg["description"], "yt")
     if len(cfg["title"]) > 100:
         fail(f"title is {len(cfg['title'])} characters; YouTube allows 100")
@@ -132,11 +136,31 @@ def main() -> None:
         except HttpError as e:
             summary(f"- **Paid promotion NOT ticked:** {e.resp.status} {e._get_reason()} (tick it in Studio)")
     if thumb:
-        try:
-            yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(thumb)).execute()
-            summary(f"- Thumbnail set from `{os.path.basename(thumb)}`")
-        except HttpError as e:
-            summary(f"- **Thumbnail not set:** {e.resp.status} {e._get_reason()} (set it in Studio)")
+        # Wait for YouTube to finish processing first. Dec 12-13 2026: 29 re-uploads set their cover right after the
+        # upload; YouTube answered OK every time but dropped all 29 (the Shorts tab showed plain frames), so the cover
+        # is now set only once processingStatus is "succeeded" (YouTube's own rule for Shorts thumbnails).
+        proc, waited = None, 0
+        while waited <= 20 * 60:
+            try:
+                items = yt.videos().list(part="processingDetails", id=vid).execute().get("items", [])
+                proc = items[0].get("processingDetails", {}).get("processingStatus") if items else None
+            except HttpError as e:
+                proc = f"unreadable ({e.resp.status})"
+            if proc in ("succeeded", "failed", "terminated"):
+                break
+            time.sleep(20)
+            waited += 20
+        if proc != "succeeded":
+            print(f"::warning::Cover NOT set on {vid}: processing is {proc!r} after {waited} s")
+            summary(f"- **Cover NOT set:** processing is {proc!r} after {waited} s. Set it later with manage.json "
+                    f'`{{"channel": "{cfg["channel"]}", "videoId": "{vid}", "action": "thumbnail", "title": ..., "file": ...}}`')
+        else:
+            try:
+                yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(thumb)).execute()
+                summary(f"- Thumbnail set from `{os.path.basename(thumb)}` after processing finished ({waited} s)")
+            except HttpError as e:
+                print(f"::warning::Cover NOT set on {vid}: {e.resp.status} {e._get_reason()}")
+                summary(f"- **Thumbnail not set:** {e.resp.status} {e._get_reason()} (set it with manage.json or in Studio)")
 
     with open("upload-result.json", "w", encoding="utf-8") as f:
         json.dump({"videoId": vid, "channelId": snip.get("channelId"), "channelTitle": snip.get("channelTitle"),

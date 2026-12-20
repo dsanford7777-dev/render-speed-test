@@ -8,8 +8,8 @@ import { planksHD, brick } from "../bridge/paint";
 import { bushGeo, rockGeo, mergeFacets } from "../bridge/scenery";
 import { M, noInk, sheet, shadowAll } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
-import { SET, groundY, floorY, rockH, ROAD, roadZ, CRADLE, WAG, MEM, MARK, PSIGN, ROOM, DESK, COTS, COT, CHART, SAMPLER, FLAGS, WINDOWS } from "./place";
-import { rep, desertSkyTex, windowTex, markerTex, parkSignTex, plaqueTex, flagTex, samplerTex, quiltTex, babyTex, chartTex } from "./cpaint";
+import { SET, groundY, floorY, rockH, ROAD, roadZ, CRADLE, WAG, MEM, MARK, PSIGN, ROOM, DESK, COTS, COT, CHART, SAMPLER, FLAGS, WINDOWS, WINSZ } from "./place";
+import { rep, desertSkyTex, windowTex, winterWindowTex, markerTex, parkSignTex, plaqueTex, flagTex, samplerTex, quiltTex, babyTex, chartTex } from "./cpaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const M4 = (x: number, y: number, z: number, ry = 0, s = 1, sy = s) => new THREE.Matrix4().compose(V(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0)), V(s, sy, s));
@@ -117,6 +117,10 @@ const skyCyl = (G: THREE.Object3D, tex: THREE.Texture, top: string, x: number, z
 export const CLEAR: [number, number, number][] = [[WAG.x, WAG.z, 16], [-13, -15, 6], [292, -12.5, 6], [39, 14, 7], [-10.3, 30.9, 2.5], [-13, -15, 6], [WAG.x + 1, -32, 6], [WAG.x + 1, -25, 6], [WAG.x + 1, -18, 5], [WAG.x + 18, -22, 8], [WAG.x + 12, -14, 6], [MEM.x, MEM.z, 10], [PSIGN.x, PSIGN.z, 14], [-40, -6, 10], [30, -10, 10], [-18, 14, 9], [14, 22, 8], [22, -7.5, 5], [PSIGN.x - 10, PSIGN.z - 21, 6], [1, -14.5, 6]];
 const clearOf = (x: number, z: number) => Math.abs(z - roadZ(x)) > ROAD.hw + 3.5 && CLEAR.every(([cx, cz, r]) => Math.hypot(x - cx, z - cz) > r);
 
+/** shot 02's second picture looks at the hat from the front quarter (camera about WAG + (-0.9, 0.6, -2.65)): a low rock
+ *  mound in its lower frame (offset x, offset z, size, squash, seed) */
+const FORE: [number, number, number, number, number][] = [[-0.3, -1.2, 0.2, 0.62, 91001], [-0.12, -1.32, 0.13, 0.7, 91002], [-0.45, -1.08, 0.12, 0.66, 91003], [-0.2, -1.45, 0.08, 0.7, 91004], [-0.5, -1.36, 0.09, 0.6, 91005], [-0.62, -1.42, 0.14, 0.62, 91006], [-0.7, -1.25, 0.08, 0.7, 91007]];
+
 export type DesertSet = { group: THREE.Group; skies: Record<"day" | "late" | "today", THREE.Object3D>; today: THREE.Group };
 
 // =====================================================================================================================
@@ -139,7 +143,7 @@ export function buildDesert(): DesertSet {
       sl.push({ g: rockGeo(s, i, 0, 0.55), m: M4(x, floorY(x, z) - s * 0.15, z, rr(i) * 6, 1), tint: 0.8 + 0.3 * rr(i * 7) }); }
     // the near ground of every desert camera: a field of stones and red rock chips along both sides of the road (the bottom
     // third of a tall frame is near sand; bare, it reads as a dead lower third). Big ones keep to the clear zones' outside.
-    const fl: Fol = [], keep: [number, number, number][] = [[WAG.x, WAG.z, 6.5], [WAG.x - 3, WAG.z - 7, 6.5], [MEM.x, MEM.z, 4], [MARK.x, MARK.z, 3], [PSIGN.x, PSIGN.z, 4.5], [-30.2, -1.3, 2], [WAG.x - 19.5, WAG.z - 1.2, 2], [19.8, -1.45, 2]];
+    const fl: Fol = [], keep: [number, number, number][] = [[WAG.x, WAG.z, 6.5], [WAG.x - 3, WAG.z - 7, 6.5], [MEM.x, MEM.z, 4], [MARK.x, MARK.z, 3], [PSIGN.x, PSIGN.z, 4.5], [-30.2, -2.3, 2.4], [WAG.x - 19.5, WAG.z - 1.2, 2], [19.8, -1.45, 2]];
     // the field's edges are ragged (Clark review 1: it ended in ruler-straight lines): its density falls off over a noisy margin
     // of several metres at its bounds, and the clear strip down the road follows the road's own wandering centre line
     const wob = (x: number, z: number) => 0.5 + 0.3 * Math.sin(x * 0.37 + z * 0.21) * Math.sin(z * 0.43 - x * 0.19) + 0.2 * Math.sin(x * 1.1 - z * 0.7);
@@ -154,6 +158,21 @@ export function buildDesert(): DesertSet {
     for (let i = 0; i < 1400; i++) { const a = rr(i * 5.3 + 17) * Math.PI * 2, r = 1.2 + 5.8 * Math.sqrt(rr(i * 7.7 + 19)), x = WAG.x + Math.cos(a) * r, z = WAG.z + Math.sin(a) * r * 0.8;
       if (Math.hypot(x - WAG.x - 0.25, z - WAG.z - 0.05) < 0.45) continue; const s = 0.025 + 0.05 * rr(i * 2.3 + 23);
       fl.push({ g: rockGeo(s, i + 52000, 0, 0.5), m: M4(x, floorY(x, z) - s * 0.2, z, rr(i * 1.1) * 6, 1), tint: 0.5 + 0.45 * rr(i * 4.1) }); }
+    // a few bigger stones on the sand in front of the wagon (the -z side), low enough not to hide the hat in its shade,
+    // so the low shots of the hat have stones in their bottom half, not bare sand (Clark recheck 3)
+    for (let i = 0; i < 160; i++) { const x = WAG.x - 2.2 + 4.8 * rr(i * 3.9 + 71), z = WAG.z - 3.4 + 1.6 * rr(i * 6.7 + 73), hx = WAG.x + 0.25, hz = WAG.z + 0.05;
+      const dh = Math.hypot(x - hx, z - hz);
+      if (dh < 0.6 || rr(i * 8.1 + 79) > 0.8) continue; const s = 0.035 + (dh > 1.3 ? 0.09 : 0.03) * rr(i * 2.7 + 77);
+      fl.push({ g: rockGeo(s, i + 61000, 0, 0.5 + 0.2 * rr(i * 1.3)), m: M4(x, floorY(x, z) - s * 0.2, z, rr(i * 1.7) * 6, 1), tint: 0.5 + 0.45 * rr(i * 4.9) }); }
+    // and a dense scatter of pebbles there, so the near ground under those low lenses is gravel, not a flat colour
+    for (let i = 0; i < 900; i++) { const x = WAG.x - 2.2 + 4.8 * rr(i * 2.3 + 171), z = WAG.z - 3.6 + 2.6 * rr(i * 4.1 + 173), dh = Math.hypot(x - WAG.x - 0.25, z - WAG.z - 0.05);
+      if (dh < 0.55) continue; const s = 0.018 + 0.03 * rr(i * 3.1 + 177);
+      fl.push({ g: rockGeo(s, i + 63000, 0, 0.5), m: M4(x, floorY(x, z) - s * 0.2, z, rr(i * 1.9) * 6, 1), tint: 0.45 + 0.5 * rr(i * 5.3) }); }
+    // a low rock mound on the sand in front of the wagon, in the line of the close look at the hat
+    // from the front quarter (shot 02's second picture; Clark recheck 4: its bottom 40 % was still flat sand with pebbles).
+    // Low enough to stay under the hat in that picture, and left of the first picture's narrow view
+    for (const [dx, dz, s, sq, sd] of FORE) { const x = WAG.x + dx, z = WAG.z + dz;
+      sl.push({ g: rockGeo(s, sd, 1, sq), m: M4(x, floorY(x, z) - s * 0.25, z, sd * 0.7, 1), tint: 0.78 + 0.08 * (sd % 3) }); }
     facets(G, bl, "clBush", "#7a8a58", false); facets(G, sl, "clStone", "#a86e50"); facets(G, fl, "clChip", "#9a5a3e", false); }
   // ---- today's dressing: the memorial, the park's marker, the entrance sign (switched on in "today" light) ----
   const today = new THREE.Group(); G.add(today);
@@ -187,16 +206,17 @@ export function buildDesert(): DesertSet {
 
 // =====================================================================================================================
 export type RoomKind = "office" | "discharge" | "ward" | "farm";
-export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; win: THREE.PointLight; lamp: THREE.PointLight };
+export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; win: THREE.PointLight; lamp: THREE.PointLight; bedBlanket: THREE.Group };
 export function buildRoom(): RoomSet {
   const G = new THREE.Group(), ox = SET.room[0], { w, z0, z1, h } = ROOM;
   const dress = { office: new THREE.Group(), discharge: new THREE.Group(), ward: new THREE.Group(), farm: new THREE.Group() } as Record<RoomKind, THREE.Group>;
   for (const g of Object.values(dress)) G.add(g);
+  const bedBlanket = new THREE.Group(); dress.ward.add(bedBlanket);
   const floorM = lam("clRmFloor", () => ({ map: planksHD(), color: "#8a7458" })), oak = lam("clRmOak", () => ({ map: planksHD(), color: "#6a4630" })), darkOak = lam("clRmDark", () => ({ map: planksHD(), color: "#4a3224" }));
   const walls = (bb: Batch, wallM: THREE.Material, ceil: THREE.Material, wains: THREE.Material = darkOak) => { bb.add(B(ox - w, -0.1, z0, ox + w, 0, z1, 2), floorM); bb.add(boxGeo(V(ox - w, h, z0), V(ox + w, h + 0.1, z1), 0, true), ceil); bb.add(B(ox - w, 0, z1, ox + w, h, z1 + 0.15, 2), wallM); for (const sx of [-1, 1]) bb.add(B(ox + sx * w, 0, z0, ox + sx * (w + 0.15), h, z1, 2), wallM); bb.add(B(ox - w, 0, z0 - 0.15, ox + w, h, z0), wallM);
     bb.add(B(ox - w, 0, z1 - 0.04, ox + w, 0.9, z1), wains); };
-  const windowAt = (R: THREE.Group, rb: Batch, wx: number) => { const wd = 1.4, ht = 1.8, wy = 1.95, trim = M("clTrim", "#efe8d8");
-    const wt = windowTex().clone(); wt.needsUpdate = true;
+  const windowAt = (R: THREE.Group, rb: Batch, wx: number, winter = false) => { const [wd, ht, wy] = WINSZ[winter ? "farm" : "ward"], trim = M("clTrim", "#efe8d8");
+    const wt = (winter ? winterWindowTex() : windowTex()).clone(); wt.needsUpdate = true;
     const wn = new THREE.Mesh(new THREE.PlaneGeometry(wd, ht), new THREE.MeshBasicMaterial({ map: wt, color: new THREE.Color(1.12, 1.12, 1.12) })); wn.rotation.y = Math.PI; wn.position.set(ox + wx, wy, z1 - 0.04); R.add(wn);
     rb.add(B(ox + wx - wd / 2 - 0.08, wy - ht / 2 - 0.08, z1 - 0.1, ox + wx + wd / 2 + 0.08, wy - ht / 2, z1 - 0.02), trim); };
   /** a flat picture on the back wall (its middle x, y, its width and height) */
@@ -226,13 +246,24 @@ export function buildRoom(): RoomSet {
       rb.add(B(x - L + 0.02, COT.y + 0.1, z - W2 - 0.01, x - 0.1, COT.y + 0.15, z + W2 - 0.02), blanket);
       rb.add(B(x - L + 0.02, COT.y - 0.12, z - W2 - 0.03, x - 0.1, COT.y + 0.15, z - W2 - 0.01), blanket);
       rb.add(B(x + L - 0.5, COT.y + 0.1, z - 0.3, x + L - 0.08, COT.y + 0.22, z + 0.3), sheetM);
+      // (Clark fix 5) the patient's blanket drawn up over him to his waist, a white sheet turned down over its top edge;
+      // switched on per shot (st.inBed)
+      { const bbk = new Batch(); bbk.add(B(x - L + 0.02, COT.y + 0.1, z - W2 - 0.04, x - 0.17, COT.y + 0.33, z + W2 + 0.02), blanket);
+        bbk.add(B(x - 0.25, COT.y + 0.325, z - W2 - 0.045, x - 0.14, COT.y + 0.35, z + W2 + 0.025), sheetM);
+        bbk.add(B(x - L + 0.02, COT.y - 0.12, z - W2 - 0.06, x - 0.17, COT.y + 0.33, z - W2 - 0.03), blanket); bbk.build(bedBlanket, true); }
       // the fever chart pinned on the wall above the head of the cot, at head height
       onWall(R, chartTex(), CHART.x, CHART.y, CHART.w, CHART.h, "clChartW"); }
     rb.build(R, true); }
-  // ---- the farmhouse (Canada West, 1844): plank walls, a window, the sampler, the cradle with the baby ----
-  { const R = dress.farm, rb = new Batch(); const logs = lam("clFmWall", () => ({ map: rep(planksHD(), 2, 1), color: "#9a6a44" }));
-    walls(rb, logs, M("clFmCeil", "#6a4a32"), darkOak);
-    windowAt(R, rb, WINDOWS.farm);
+  // ---- the farmhouse (Canada West, 1844): (Clark fix 5: plank walls read as any wooden room) a log cabin: round logs laid
+  // along every wall over pale chinking, a small window full of snow and snowy pines, the cradle with the baby ----
+  { const R = dress.farm, rb = new Batch();
+    walls(rb, M("clFmChink", "#c9b896"), M("clFmCeil", "#5a3e2a"), darkOak);
+    windowAt(R, rb, WINDOWS.farm, true);
+    { const logM = [lam("clLog0", () => ({ color: "#8a5a36" })), lam("clLog1", () => ({ color: "#7a4e2e" })), lam("clLog2", () => ({ color: "#94643c" }))], r0 = 0.135, wx = WINDOWS.farm, [ww0, wh0, wyc] = WINSZ.farm, wy0 = wyc - wh0 / 2 - 0.08, wy1 = wyc + wh0 / 2 + 0.08, hw0 = ww0 / 2 + 0.08;
+      const log = (x0: number, x1: number, y: number, z: number, k: number) => { if (x1 - x0 < 0.05) return; const g = new THREE.CylinderGeometry(r0, r0, x1 - x0, 12); g.rotateZ(Math.PI / 2); g.translate(ox + (x0 + x1) / 2, y, z); rb.add(g, logM[k % 3]); };
+      for (let k = 0; ; k++) { const y = r0 + k * 0.26; if (y > h - 0.05) break;
+        if (y > wy0 - r0 && y < wy1 + r0) { log(-w, wx - hw0, y, z1 - r0 + 0.02, k); log(wx + hw0, w, y, z1 - r0 + 0.02, k + 1); } else log(-w, w, y, z1 - r0 + 0.02, k);
+        for (const sx of [-1, 1]) { const g = new THREE.CylinderGeometry(r0, r0, z1 - z0, 12); g.rotateX(Math.PI / 2); g.translate(ox + sx * (w - r0 + 0.02), y, (z0 + z1) / 2); rb.add(g, logM[(k + 2) % 3]); } } }
     // no sampler (Clark review 2: its CANADA WEST repeated the caption and the CANADA, 1844 label, and the label covered it)
     void samplerTex; void SAMPLER;
     const { x: cx, z: cz } = CRADLE, X = ox + cx, cw = M("clCradle", "#7a4a2a");
@@ -240,11 +271,14 @@ export function buildRoom(): RoomSet {
     rb.add(B(X - 0.45, 0.16, cz - 0.24, X + 0.45, 0.2, cz + 0.24), cw);
     for (const s2 of [-1, 1]) { rb.add(B(X - 0.45, 0.16, cz + s2 * 0.24 - 0.02, X + 0.45, 0.5, cz + s2 * 0.24 + 0.02), cw); rb.add(B(X + s2 * 0.45 - 0.02, 0.16, cz - 0.24, X + s2 * 0.45 + 0.02, s2 > 0 ? 0.62 : 0.5, cz + 0.24), cw); }
     for (const s2 of [-1, 1]) { const rk = new THREE.TorusGeometry(0.9, 0.025, 6, 24, 0.9); rk.rotateZ(-Math.PI / 2 - 0.45); rk.translate(X, 0.93, cz + s2 * 0.2); rb.add(rk, cw); }
-    { const q = new THREE.Mesh(new THREE.PlaneGeometry(0.82, 0.4), lam("clQuiltM", () => ({ map: quiltTex() }))); q.rotation.x = -Math.PI / 2; q.position.set(X - 0.08, 0.42, cz); R.add(q); }
-    { const bm = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.4), new THREE.MeshLambertMaterial({ map: babyTex(), transparent: true, alphaTest: 0.5 })); bm.rotation.set(-Math.PI / 2 + 0.75, Math.PI, 0, "YXZ"); bm.position.set(X + 0.22, 0.47, cz - 0.02); R.add(bm); }
+    { const q = new THREE.Mesh(new THREE.PlaneGeometry(0.82, 0.4), lam("clQuiltM", () => ({ map: quiltTex() }))); q.rotation.x = -Math.PI / 2; q.position.set(X - 0.08, 0.47, cz); R.add(q); }
+    { const bm = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.4), new THREE.MeshLambertMaterial({ map: babyTex(), transparent: true, alphaTest: 0.5 })); bm.rotation.set(-Math.PI / 2 + 0.75, Math.PI, 0, "YXZ"); bm.position.set(X + 0.22, 0.52, cz - 0.02); R.add(bm); }
+    // (Clark fix 5) an oval braided rug under the cradle, so the floor in front of it is not bare
+    { const cols = ["#8a3a2e", "#c8a46a", "#4a5a7a", "#b86a3a", "#6a7a4a", "#c8a46a"];
+      cols.forEach((c, i) => { const r = 1.05 - i * 0.16, g = new THREE.CircleGeometry(r, 40); g.rotateX(-Math.PI / 2); g.scale(1, 1, 0.68); g.translate(X, 0.004 + i * 0.002, cz + 0.05); rb.add(g, M(`clRug${i}`, c)); }); }
     rb.build(R, true); }
   const win = new THREE.PointLight("#fff6e0", 0, 14, 1.1); win.position.set(ox + 1.6, 2.5, 1.0); G.add(win);
   const lamp = new THREE.PointLight("#ffe0a8", 0, 10, 1.2); lamp.position.set(ox - 0.5, h - 0.7, -0.6); G.add(lamp);
   noInk(G);
-  return { group: G, dress, win, lamp };
+  return { group: G, dress, win, lamp, bedBlanket };
 }

@@ -1318,6 +1318,13 @@
    "f1": 235
   },
   {
+   "key": "400",
+   "kind": "stamp",
+   "text": "~400 FT?",
+   "f0": 379,
+   "f1": 411
+  },
+  {
    "key": "madison",
    "kind": "pill",
    "text": "CAPT. ROBERT MADISON",
@@ -1372,13 +1379,6 @@
    "text": "~100 FT",
    "f0": 1402,
    "f1": 1442
-  },
-  {
-   "key": "quagga",
-   "kind": "pill",
-   "text": "QUAGGA MUSSELS",
-   "f0": 1476,
-   "f1": 1504
   }
  ]
 }

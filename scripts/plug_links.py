@@ -1,16 +1,17 @@
-"""Link tracking for sponsor plugs (Daniel, Dec 11 2026): every written link to Daniel's sites names its platform.
+"""Link tracking for sponsor plugs (Daniel, Dec 17 2026; replaces the Dec 11 ?ref= tags).
 
-  YouTube description and comments  https://axonlearningco.com/?ref=yt
-  Facebook post                     https://axonlearningco.com/?ref=fb
-  Instagram                         captions aren't clickable: the caption shows the plain address
-                                    (axonlearningco.com); the bio link is https://axonlearningco.com/?ref=ig
-The video itself says and shows the plain address. Used by youtube_manage.py (tag_links) and socials.py."""
+  YouTube description and comments  https://axonlearningco.com/yt  (Axon Learning AND Healthcare Ready)
+                                    https://fourpinesdigital.com/yt (Four Pines Digital)
+  Facebook, Instagram, everywhere   the normal link, no tag: https://axonlearningco.com (Healthcare Ready keeps its
+                                    /healthcareready page), https://fourpinesdigital.com
+The /yt pages exist only so YouTube clicks can be counted separately. The video itself says and shows the plain
+address. Used by youtube_manage.py (tag_links) and socials.py."""
 import re
 
 SITES = r"(?:axonlearningco|fourpinesdigital)\.com"
 # a bare link: no query string or fragment after it
 BARE = re.compile(r"https?://(?:www\.)?" + SITES + r"(?:/[A-Za-z0-9_\-./]*)?(?![A-Za-z0-9_\-/?#])")
-# any link to the sites, with an optional ?ref= tag
+# any link to the sites, with an optional ?ref= tag (older tagged links)
 ANY = re.compile(r"https?://(?:www\.)?(" + SITES + r"(?:/[A-Za-z0-9_\-./]*?)?)/?(?:\?ref=\w+)?(?=[\s.,;:!)\]]|$)")
 
 
@@ -22,20 +23,27 @@ def _split_tail(u):
 
 
 def tag(text, ref):
-    """Tags every bare link to the sites with ?ref=<ref> and switches an existing ?ref= to <ref>.
-    https://axonlearningco.com -> https://axonlearningco.com/?ref=yt; .../healthcareready -> .../healthcareready?ref=yt.
-    Running it twice changes nothing."""
-    text = re.sub(r"(https?://(?:www\.)?" + SITES + r"[^\s?#]*\?ref=)\w+", lambda m: m.group(1) + ref, text)
-
+    """ref "yt": every link to the sites becomes the /yt page (axonlearningco.com/yt, fourpinesdigital.com/yt).
+    Any other ref ("fb", "ig"): the normal link, with no tag and no /yt. Running it twice changes nothing."""
     def sub(m):
         u, tail = _split_tail(m.group(0))
-        base = u if u.count("/") > 2 else u + "/"
-        return f"{base}?ref={ref}{tail}"
-    return BARE.sub(sub, text)
+        host = re.match(r"https?://(?:www\.)?(" + SITES + ")", u).group(1)
+        path = u[u.index(host) + len(host):].split("?")[0].rstrip("/")
+        if ref == "yt":
+            return f"https://{host}/yt{tail}"
+        if path == "/yt":
+            path = ""
+        return f"https://{host}{path}{tail}"
+    return ANY2.sub(sub, text)
+
+
+# any link to the sites, with an optional query (?ref=..) and trailing punctuation left to _split_tail
+ANY2 = re.compile(r"https?://(?:www\.)?" + SITES + r"(?:/[A-Za-z0-9_\-./]*)?(?:\?ref=\w+)?")
 
 
 def plain(text):
-    """Instagram captions: https://axonlearningco.com/healthcareready?ref=yt -> axonlearningco.com/healthcareready"""
+    """Instagram captions: the normal address without https:// or any tag (captions aren't clickable)."""
+    text = tag(text, "plain")
     return ANY.sub(lambda m: m.group(1).rstrip("/"), text)
 
 

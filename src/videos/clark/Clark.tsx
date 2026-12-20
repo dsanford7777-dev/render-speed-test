@@ -5,7 +5,7 @@ import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, getInputProps, staticFile, useCurrentFrame } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Montserrat";
 import { View3D, useKit } from "./View3D";
-import { shotAt, ITEMS, SUB } from "./story";
+import { shotAt, ITEMS, SUB, CARD_LEN } from "./story";
 import { TOTAL } from "./timeline";
 import { Captions } from "./Captions";
 import { SubscribeTag } from "../shared/SubscribeTag";
@@ -56,9 +56,10 @@ export const Clark: React.FC = () => {
       <View3D kit={kit} shot={shotAt(f)} f={f} visible />
       <Overlays />
       <Captions />
-      {/* a quiet subscribe card over a death story (Clark review 1): no slap, no SMACK!, no grin; the mascot stands still beside the
-          card, hands folded, his feet at about 57 % (digest); opaque from its first frame, held to the last (Crater review 2) */}
-      <SubscribeTag total={TOTAL} top={37.5} cardScale={0.86} feet={57} scale={0.9} tail={0} len={100} hold mascotX={11} popIn solid quiet />
+      {/* a quiet subscribe card over a death story (Clark review 1): no slap, no SMACK!, no grin, no mascot (recheck 3); opaque
+          from its first frame, held to the last (Crater review 2). Clark fix 5: it plays only over the last shot ("card": the
+          park's entrance sign today), never over the memorial: CARD_LEN frames, all after the voice */}
+      <SubscribeTag total={TOTAL} top={27} cardScale={0.82} tail={0} len={CARD_LEN} hold mascot={false} solid quiet />
       {voice ? <Audio src={staticFile("clark/voice.mp3")} /> : null}
     </AbsoluteFill>
   );

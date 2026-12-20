@@ -73,8 +73,14 @@ On a recheck `FAIL`, the next round fixes what it lists and the following rechec
   `splice.json` / `restitch.json`, or the whole Short with `render.json` when the faults are spread through it), and
   starts a **new** reviewer on the new release, who also rechecks the shots either side of each change. Repeat
   until a review says `PASS`.
-- If the third review in a row still says `FAIL`, stop and send Daniel the three review files and the frames:
-  something is wrong that another render will not fix.
+- **Split fix rounds, capped (Daniel, Dec 14, 2026).** After every `FAIL`, split the review's numbered faults (the
+  not-fixed ones and the new ones) into groups of about three, and give each group to its own **fresh** fixer agent
+  (9 faults = 3 agents x 3). Each fixer fixes only its group, checks the stills of the shots it touched, commits and
+  hands over; group agents that edit the same Short run one after another (they share files), different Shorts run side
+  by side. Then a **new** reviewer does a full review of the whole Short. **To save usage: fixer agents run on Sonnet
+  (model "sonnet"); reviewers stay on Opus.** **Cap: 3 failed full reviews per Short** (contact sheet and MP4 reviews
+  together, counted from the start of the split rounds). After the third `FAIL`, stop fixing and give Daniel the latest
+  review inputs (contact sheet or MP4) to watch himself; he decides. Uploads still go to him as one list.
 - `upload.json` is not pushed until the review file for that exact release says `PASS`. The file is committed
   before the upload request. `upload.yml` enforces this for the `shorts` channel: it stops when
   `reviews/<release tag>.md` is missing or its first line does not say `PASS`.
@@ -95,5 +101,5 @@ apply, with these inputs and outputs:
 - **You write:** `reviews/<folder>-contact.md`, first line `PASS` or `FAIL`, then numbered faults by shot number (what is
   wrong, the digest rule or "new"), then the one-line table of every shot.
 - **The builder** fixes every fault, re-runs `scripts/plancheck.mjs` and the stills of the changed shots, and starts a **new**
-  reviewer, until `PASS`; then renders without asking. Three `FAIL`s in a row: stop and send Daniel the three files and the
-  sheets, as above. This gate does not replace the review of the rendered MP4.
+  reviewer, until `PASS`; then renders without asking. Fix rounds are split into groups of about three faults, one
+  fresh fixer agent per group, as above, and repeat until `PASS` (no three-FAIL stop since Dec 14, 2026). This gate does not replace the review of the rendered MP4.

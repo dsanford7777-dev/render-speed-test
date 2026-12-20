@@ -29,6 +29,7 @@ export type Outfit = {
   /** arm colour (default: the jacket darkened toward the ink) */ sleeve?: string;
   /** brows sit under the hat's edge even for a soft cap (default: only for brimmed hats) */ browLow?: boolean;
   /** hat "m1" or "visor": an officer's (captain's) two white bars on the front of the helmet or cap */ bars?: boolean;
+  /** with bars on a "visor" cap: draw the bars in the side view too (Lake Mead fix 8) */ sideBars?: boolean;
   /** round wire spectacles */ glasses?: boolean;
   /** hat "hair": no parting stroke on the crown (at phone size it read as a stray black slash on the scalp) */ noParting?: boolean;
   /** the hat sits level, not tipped with the head (a tipped wide brim reads lopsided: one side flat, the other angled up to a point) */ hatLevel?: boolean;
@@ -40,6 +41,8 @@ export type Outfit = {
    *  that comes down only at the temples (front) or behind the ear (profile), with no scalloped dips. With the default the
    *  brows land on the hair and the fringe cuts the tops of the eyes, so the hair reads as a cap with brows painted on it
    *  (Sinks review 6). Pair it with `browY`. */ hairTop?: number;
+  /** hat "hardhat"/"minerhat": the hat pushed back on the head, this far up (fraction of the head's height), so the forehead and brows
+   *  show under the brim (a hard hat sits so low that no brow fits under it: raised sad brows were dropped, oldman round 5) */ hatUp?: number;
   /** how far above the eyes the brows sit (face units; default 20, 17 under a brim) */ browY?: number;
   /** brows drawn in this colour, an even width (default: ink, or a mid tone on dark hair). For fair hair, a shade of the hair:
    *  ink brows on a blond head read heavy and cross (Sinks review 7) */ browCol?: string;
@@ -58,6 +61,9 @@ export type Outfit = {
   /** block letters on the left chest (a coach's polo); with `chestBig` a number across the chest and the back (a jersey) */ chest?: string;
   chestBig?: boolean;
   /** a polo collar and a short placket in this colour; no row of buttons */ collar?: string;
+  /** hat "fire": a number or letters on the front shield (front view only), in `markCol` */ shieldMark?: string;
+  /** a wooden peg in place of the right lower leg (front view, standing: Peter Stuyvesant) */ pegLeg?: boolean;
+  /** a wide white falling collar (band) over the shoulders, 1600s (colour) */ fallingCollar?: string;
   /** a coach's headset (the band's colour): a band over the head, ear cups, a boom microphone */ headset?: string;
   /** hat "helmet": the face mask's colour (default grey) */ mask?: string;
   /** a small beard on the chin only (colour), under the mouth */ goatee?: string;
@@ -297,7 +303,7 @@ const DEF_LIGHT = rad(-120);
 
 // ---------------- faces ----------------
 export type Expr = "neutral" | "stern" | "grin" | "laugh" | "whistle" | "nervous" | "shock" | "relief" | "relief_open" | "dazed"
-  | "pained" | "smile" | "smile_closed" | "lick" | "set" | "pray" | "resolve" | "firm";
+  | "pained" | "smile" | "smile_closed" | "lick" | "set" | "pray" | "resolve" | "firm" | "angry" | "beam" | "sly" | "weary" | "talk" | "sad";
 type EyeK = "dot" | "small" | "lid" | "slit" | "happy" | "dash" | "squeeze" | "shock" | "shockHalf" | "spiral";
 type MouthK = "dash" | "frown" | "smirk" | "smile" | "smileWide" | "grin" | "laugh" | "o" | "O" | "wave" | "teeth" | "lick";
 /** eyes [back, front], brows [inner, outer] offsets in u (+ = down), mouth kind */
@@ -325,6 +331,21 @@ const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: Mou
   // serious and alert, not bored: eyes wide open, brows level, the mouth turned down (Crater review 2: every flat dash mouth,
   // `set` and `resolve` included, read as bored on a banker, an investigator and a worker)
   firm: { eye: ["dot", "dot"], brow: [0, 0], mouth: "frown" },
+  // angry (a scuffle, nobody hurt): open eyes, brows hard down toward the nose, teeth clenched (fdny recheck 1: `set` read blank)
+  angry: { eye: ["dot", "dot"], brow: [8, -4], mouth: "teeth" },
+  // a broad open-eyed laugh (fdny review 1: the closed-eye `grin` read as eyes shut on every laughing face)
+  beam: { eye: ["dot", "dot"], brow: [-3, -3], mouth: "grin" },
+  // sly and pleased with himself, eyes open (Boss Tweed): brows a little down at the middle, a sideways smirk
+  sly: { eye: ["dot", "dot"], brow: [2, -2], mouth: "smirk" },
+  // tired or unwell, not hurt (Clark fix 5): heavy lids, brows raised a little at the middle, the mouth turned down. Use it in
+  // place of `nervous`, whose wavy mouth read as a moustache on a clean-shaven man
+  weary: { eye: ["lid", "lid"], brow: [-3, 2], mouth: "frown" },
+  // speaking (blimp contact review 1: a dash mouth on the man the line says "radioed" read as silent): eyes open, brows level,
+  // the mouth a small open "o"
+  talk: { eye: ["dot", "dot"], brow: [0, 0], mouth: "o" },
+  // grief (oldman round 5): eyes wide open, the brows' inner ends raised and the outer ends down, the mouth turned down. `weary`'s
+  // half-shut lids read as bored (and slid to the side as an eye-roll); this one reads as sad
+  sad: { eye: ["dot", "dot"], brow: [-4, 0.5], mouth: "frown" },
 };
 const halfLid = (k: EyeK): EyeK => (k === "dot" || k === "small" ? "lid" : k === "lid" ? "slit" : k === "shock" ? "shockHalf" : k);
 const eyeKind = (k: EyeK, lid: number): EyeK =>
@@ -495,9 +516,14 @@ const hatBehind = (p: Pen, o: Outfit, H: Blob, cx: number, hc: number, light: nu
 const brimBottom = (o: Outfit, H: Blob, hc: number): number | undefined => {
   const W = 2 * H.a, HH = 2 * H.b, u = W / 100, yb = hc - H.b + 0.2 * HH, ow = 0.85 * 5 * u, tip = o.hatLevel ? 0 : 3 * u;
   if (o.hat === "fedora") return yb + 1 * u + 0.06 * HH + ow / 2 + tip;
+  if (o.hat === "broad") return yb + 1 * u + 0.07 * HH + ow / 2 + tip;
   if (o.hat === "cowboy") return yb + 0.08 * HH + ow / 2 + tip;
   // a cap's visor: the half-ellipse under the cap's cut line (Crater review 1: brows were drawn on the visor)
   if (o.hat === "cap") return hc - H.b + 0.3 * HH + 1.5 * u + 0.06 * HH + ow / 2 + tip;
+  if (o.hat === "fire") return hc - H.b + 0.3 * HH + 1.5 * u + 0.07 * HH + ow / 2 + tip;
+  // a work hard hat's brim (the ellipse 1.5u under the dome's cut line, half-height 0.055 HH; Old Man contact review 2: brows
+  // were drawn on the hard hat above its brim)
+  if (o.hat === "hardhat" || o.hat === "minerhat") return hc - H.b + (0.3 - (o.hatUp ?? 0)) * HH + 1.5 * u + 0.055 * HH + ow / 2 + tip;
   return undefined;
 };
 const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, light: number, seed: number, facing: number, side: boolean, lv = 0) => {
@@ -629,6 +655,16 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.poly(body, null, ow);
     const [bx, by] = R([[hx, yb + 1 * u]])[0];
     p.ell(bx, by, 0.64 * W, 0.06 * HH, shade(col, 0.82), ow, 0, 360, (a * 180) / Math.PI);
+  } else if (o.hat === "broad") {
+    // a 1600s broad-brimmed felt hat (FDNY, Dec 11 2026: New Amsterdam, 1648): a flat-topped, slightly tapered crown, a dark band,
+    // a very wide flat brim (colour = o.cap). Not a top hat (too tall, 1800s) and not a tricorn (1700s)
+    const hx = cx + 0.5 * H.asym * H.a, yb = crown + 0.2 * HH, ht = 0.5 * HH, wb = 0.4 * W, wt = 0.34 * W, col = o.cap ?? "#24222a";
+    const body = R([...sag(yb, wb).map(([x, y]) => [x + hx - cx, y] as P2).reverse(), [hx - wt, yb - ht], [hx + wt, yb - ht]]);
+    p.shadedFill(body, col, mul(col, SH_FELT), light, wt, 0.4);
+    p.clip(body, () => p.band(R([[hx - wb - 4 * u, yb - 0.08 * HH], [hx + wb + 4 * u, yb - 0.08 * HH]]), o.band ?? "#4a3a24", 0.1 * HH, 0.8 * u));
+    p.poly(body, null, ow);
+    const [bx, by] = R([[hx, yb + 1 * u]])[0];
+    p.ell(bx, by, 0.86 * W, 0.07 * HH, shade(col, 0.85), ow, 0, 360, (a * 180) / Math.PI);
   } else if (o.hat === "cowboy") {
     // a Western hat (Dubois, 1889): a tall crown pinched into two lobes, a band, a wide brim curled up at both sides (colour = o.cap)
     const hx = cx + 0.5 * H.asym * H.a, yb = crown + 0.2 * HH, ht = 0.5 * HH, wb = 0.415 * W, wt = 0.32 * W, col = o.cap ?? "#b08a5a";
@@ -648,7 +684,10 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.clip(body, () => p.band(R([[hx - wt - 4 * u, yb - bandH / 2 + 1 * u], [hx + wt + 4 * u, yb - bandH / 2 + 1 * u]]), o.band ?? "#c0353a", bandH, 0.8 * u));
     p.poly(body, null, ow);
     const deg = (a * 180) / Math.PI;
-    if (side) p.poly(R([[hx + 30 * u, yb - 2 * u], [hx + 66 * u, yb + 6 * u], [hx + 30 * u, yb + 5 * u]]), "#16171b", ow);
+    if (side) { p.poly(R([[hx + 30 * u, yb - 2 * u], [hx + 66 * u, yb + 6 * u], [hx + 30 * u, yb + 5 * u]]), "#16171b", ow);
+      // (Lake Mead fix 8, opt-in: a captain's cap seen side-on had no bars, so he read as a different man from the end card's
+      // front view) the two bars on the crown's front quarter, above the band
+      if (o.bars && o.sideBars) { const cy0 = yb - 0.6 * ht; for (const dx of [0.42, 0.66]) p.band(R([[hx + dx * wt, cy0 - 7 * u], [hx + dx * wt, cy0 + 7 * u]]), "#f4f1ea", 6 * u, 1.6 * u); } }
     else {
       if (o.bars) { // a captain: two silver bars on the cap's front, no cockade (Lake Mead review: a crescent badge read as no rank)
         const cy0 = yb - 0.55 * ht; for (const dx of [-6, 6]) p.band(R([[hx + dx * u, cy0 - 8 * u], [hx + dx * u, cy0 + 8 * u]]), "#f4f1ea", 6.5 * u, 1.6 * u);
@@ -679,7 +718,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
   } else if (o.hat === "hardhat" || o.hat === "minerhat" || o.hat === "m1") {
     // a work hard hat (colour = o.cap): a smooth dome with a raised ridge and a brim all round; "minerhat" adds the
     // cap lamp on the front (Lake Peigneur, Nov 21)
-    const hx = cx + 0.5 * H.asym * H.a, yb = crown + 0.3 * HH, wb = 0.52 * W, hd = 0.48 * HH, col = o.cap ?? "#e8c43a";
+    const hx = cx + 0.5 * H.asym * H.a, yb = crown + (0.3 - (o.hatUp ?? 0)) * HH, wb = 0.52 * W, hd = 0.48 * HH, col = o.cap ?? "#e8c43a";
     const dome: P2[] = [];
     for (let i = 0; i <= 16; i++) { const t = (i / 16) * Math.PI; dome.push([hx - wb * Math.cos(t), yb - hd * Math.sin(t)]); }
     const body = R(dome);
@@ -701,6 +740,31 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
       if (m1 && o.medic) { const cy0 = yb - 0.52 * hd, cx0 = hx + 3 * u * facing; const [mx, my] = R([[cx0, cy0]])[0]; p.ell(mx, my, 15 * u, 15 * u, "#f4f1ea", 2 * u, 0, 360, deg); p.band(R([[cx0 - 9.5 * u, cy0], [cx0 + 9.5 * u, cy0]]), "#d02a2a", 6 * u, 0); p.band(R([[cx0, cy0 - 9.5 * u], [cx0, cy0 + 9.5 * u]]), "#d02a2a", 6 * u, 0); }
       if (m1 && o.bars) { const cy0 = yb - 0.5 * hd, cx0 = hx + 3 * u * facing; for (const dx of [-6, 6]) p.band(R([[cx0 + dx * u, cy0 - 9 * u], [cx0 + dx * u, cy0 + 9 * u]]), "#f4f1ea", 6.5 * u, 1.6 * u); }
       if (o.hat === "minerhat") { const [lx, ly] = R([[hx + 3 * u * facing, yb - 0.38 * hd]])[0]; p.ell(lx, ly, 9 * u, 8 * u, "#fff3b8", 2.2 * u, 0, 360, deg); p.ell(lx, ly, 4.5 * u, 4 * u, "#ffffff", 0, 0, 360, deg); }
+    }
+  } else if (o.hat === "fire") {
+    // a fireman's helmet (FDNY, Dec 11 2026): the traditional leather dome (colour = cap) with a raised comb, a brim that runs
+    // long at the back, and a front shield (colour = band) standing up from the brim over the dome's front
+    const hx = cx + 0.5 * H.asym * H.a, yb = crown + 0.3 * HH, wb = 0.5 * W, hd = 0.46 * HH, col = o.cap ?? "#1e1c1e", sh = o.band ?? "#e8e2d2";
+    const dome: P2[] = [];
+    for (let i = 0; i <= 16; i++) { const t = (i / 16) * Math.PI; dome.push([hx - wb * Math.cos(t), yb - hd * Math.sin(t)]); }
+    const deg = (a * 180) / Math.PI;
+    if (side) {
+      // the long back brim (the figure faces +x in its own frame), the short front brim, the dome, the comb, the shield
+      p.poly(R([[hx - wb + 4 * u, yb - 3 * u], [hx - wb - 30 * u, yb + 9 * u], [hx - wb - 26 * u, yb + 13 * u], [hx - wb + 4 * u, yb + 5 * u]]), shade(col, 0.85), ow);
+      p.poly(R([[hx + wb - 2 * u, yb - 3 * u], [hx + wb + 12 * u, yb + 3 * u], [hx + wb - 2 * u, yb + 4 * u]]), shade(col, 0.85), ow);
+      const body = R(dome); p.shadedFill(body, col, mul(col, SH_FELT), light, wb, 0.4); p.poly(body, null, ow);
+      p.stroke(R([[hx - 0.6 * wb, yb - 0.75 * hd], [hx - 0.1 * wb, yb - hd - 2 * u], [hx + 0.45 * wb, yb - 0.8 * hd]]), 3 * u);
+      p.poly(R([[hx + 0.62 * wb, yb - 1 * u], [hx + 0.82 * wb, yb - 1 * u], [hx + 0.78 * wb, yb - 1.05 * hd], [hx + 0.6 * wb, yb - 0.95 * hd]]), sh, ow * 0.8);
+    } else {
+      const [bx, by] = R([[hx, yb + 1.5 * u]])[0];
+      p.ell(bx, by, 0.7 * W, 0.07 * HH, shade(col, 0.85), ow, 0, 360, deg);
+      const body = R(dome); p.shadedFill(body, col, mul(col, SH_FELT), light, wb, 0.4); p.poly(body, null, ow);
+      p.stroke(R([[hx, yb - hd - 1 * u], [hx, yb - 0.82 * hd]]), 2.4 * u);
+      // the front shield: a rounded plate from the brim up over the dome's front, a dark rim
+      const sw = 0.3 * wb, st = yb - 1.08 * hd, sb = yb - 0.08 * hd;
+      const shield: P2[] = [[hx - sw, sb], [hx - sw * 1.08, st + 0.3 * (sb - st)], [hx - sw * 0.7, st + 4 * u], [hx, st], [hx + sw * 0.7, st + 4 * u], [hx + sw * 1.08, st + 0.3 * (sb - st)], [hx + sw, sb]];
+      p.poly(R(shield), sh, ow * 0.85);
+      if (o.shieldMark) { const [mx, my] = R([[hx, (st + sb) / 2 + 1 * u]])[0]; p.text(o.shieldMark, mx, my, (sb - st) * 0.62, o.markCol ?? "#120c16", sw * 1.7); }
     }
   } else if (o.hat === "kettle") {
     // medieval kettle hat (War of the Bucket, Nov 25): an iron dome with a wide, slightly drooping brim (colour = o.cap)
@@ -834,6 +898,9 @@ export type FrontOpts = {
   /** a broken arm (front view, stand): the left forearm folded across the chest in a cloth sling of this colour, knotted at
    *  the right shoulder (Lake Mead review: "one broken arm" needs the arm in a sling) */
   armSling?: string;
+  /** with armSling: the sling drawn as a triangular cloth with its folds, and the bare hand (fingers and thumb) out past its end
+   *  (Lake Mead fix 10: a plain white rectangle with no hand read as an empty tray). Off by default: other videos unchanged */
+  slingHand?: boolean;
   /** a bandaged hand (front view): a white wrap drawn round that hand ("l" or "r"), a visible wound dressing (Clark review 1:
    *  "shot in the hand" needs a hand you can see is bandaged) */
   bandage?: "l" | "r";
@@ -907,6 +974,15 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       const up = Math.max(0, Math.sin(two * (phase + ph))) * L;
       const hx = 300 + side * 15 * u, fx = 300 + side * 22 * u, fy = sole - 4 * u - up;
       const k: P2 = [(hx + fx) / 2 + side * (1.5 * u + up * 0.16 + crouch * 16 * u), (hipY + fy) / 2 - up * 0.08];
+      if (o.pegLeg && side === 1) {
+        // the thigh in the breeches down to the knee, a wooden peg from there to the ground (tapered, an iron ferrule at its foot)
+        const kn = curve([hx, hipY], k, [fx, fy]), kk = kn[Math.floor(kn.length / 2)], ft: P2 = [fx - 2 * u, sole - 1 * u];
+        p.stroke(kn.slice(0, Math.floor(kn.length / 2) + 1), legW * 1.25, legCol);
+        p.poly([[kk[0] - 4.2 * u, kk[1] - 1 * u], [kk[0] + 4.2 * u, kk[1] - 1 * u], [ft[0] + 2.2 * u, ft[1] - 4 * u], [ft[0] - 2.2 * u, ft[1] - 4 * u]], "#9a6a3a", 1.6 * u);
+        p.dot(kk[0], kk[1], 5.4 * u, "#7a5030");
+        p.poly([[ft[0] - 2.4 * u, ft[1] - 5 * u], [ft[0] + 2.4 * u, ft[1] - 5 * u], [ft[0] + 2.2 * u, ft[1]], [ft[0] - 2.2 * u, ft[1]]], "#3a3a40", 1.2 * u);
+        continue;
+      }
       p.stroke(curve([hx, hipY], k, [fx, fy]), legW, legCol);
       footStroke(p, [fx - side * 3 * u, fy], [fx + side * 13 * u, fy + 0.5 * u], footW, footCol);
     }
@@ -1031,6 +1107,10 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
         p.dot(tcx + 2 * u * facing, y, 2.2 * u + 0.8 * u, INK); p.dot(tcx + 2 * u * facing, y, 2.2 * u, o.buttons ?? shade(o.jacket, 0.7));
       }
     });
+    if (o.fallingCollar && !back) { // a wide flat white collar lying over the shoulders, open at the front under the chin
+      const vx = tcx + 2 * u * facing, y0 = chin - 0.08 * HH;
+      for (const s2 of [-1, 1]) p.poly([[vx, y0], [vx + s2 * 0.92 * T.a, y0 + 0.02 * HH], [vx + s2 * 0.98 * T.a, chin + 0.16 * HH], [vx + s2 * 0.5 * T.a, chin + 0.27 * HH], [vx + s2 * 0.06 * T.a, chin + 0.2 * HH]], o.fallingCollar, 1.8 * u);
+    }
     if (o.sash) { const s = facing || 1; p.poly([[tcx + s * 0.55 * T.a, torsoBot - 0.3 * HH], [tcx + s * 0.75 * T.a, torsoBot + 0.05 * HH], [tcx + s * 0.45 * T.a, torsoBot + 0.02 * HH]], o.sash, 1.6 * u); }
     p.inkRing(tp, ow, thick);
   }
@@ -1068,7 +1148,15 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   }
   if (opts.armSling) { // the cradle: a cloth trough under and round the folded forearm, the hand peeking out past it
     const S = sh(-1), y0 = S[1] + 0.42 * HH, xl = tcx - 1.12 * T.a - 10 * u, xr = tcx + 0.5 * T.a;
-    p.poly([[xl, y0 - 0.12 * HH], [xr, y0 - 0.14 * HH], [xr - 6 * u, y0 + 0.12 * HH], [xl + 10 * u, y0 + 0.2 * HH]], opts.armSling, 2.2 * u);
+    if (!opts.slingHand) p.poly([[xl, y0 - 0.12 * HH], [xr, y0 - 0.14 * HH], [xr - 6 * u, y0 + 0.12 * HH], [xl + 10 * u, y0 + 0.2 * HH]], opts.armSling, 2.2 * u);
+    else { // a triangular cloth: its long top edge along the forearm, its point hanging under the elbow, two fold lines, the hand out
+      // past its end, fingers curled over the cloth's edge and the thumb up
+      p.poly([[xl - 2 * u, y0 - 0.13 * HH], [xr, y0 - 0.15 * HH], [xr - 4 * u, y0 + 0.06 * HH], [xl + 6 * u, y0 + 0.34 * HH]], opts.armSling, 2.2 * u);
+      for (const k of [0.35, 0.65]) p.stroke([[xl + 4 * u + (xr - xl) * k * 0.2, y0 + 0.24 * HH * (1 - k)], [xl + (xr - xl) * (0.35 + 0.5 * k), y0 - 0.08 * HH]], 1.6 * u, "#b8b2a4");
+      const hx = xr + 7 * u, hy = y0 - 0.06 * HH;
+      p.ell(hx, hy, 9 * u, 11 * u, skin, 2.2 * u);
+      for (let k = 0; k < 4; k++) p.ell(hx + 7 * u, hy - 7 * u + k * 5 * u, 5 * u, 2.8 * u, skin, 1.6 * u);
+      p.ell(hx - 2 * u, hy - 12 * u, 3 * u, 5.5 * u, skin, 1.6 * u, 0, 360, 20); }
   }
   if (opts.bandage) { // a white dressing wound round the hand: a rounded wrap with two wrap lines
     const a = arms.find((x, i) => (opts.bandage === "l" ? (opts.armSling ? i === 0 : x.pts[2][0] < tcx) : x.pts[2][0] >= tcx));
