@@ -10,7 +10,7 @@ import { TONE, CHAR, untone } from "../bridge/shade";
 import { NOINK } from "../bridge/ink";
 import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
-import { V3, FPS, SUN, groundY, SetKey } from "./place";
+import { V3, FPS, SUN, groundY, SetKey, WATER_Y } from "./place";
 import { buildShore, buildTown, buildRoom, ShoreSet, TownSet, RoomSet, WATERU } from "./psets";
 import { bookTex, planTex } from "./ppaint";
 import { letterTex } from "./spaint";
@@ -42,8 +42,8 @@ const H = (o: Partial<Outfit>) => ({ noParting: true, hairTop: 0.15, browY: 15, 
 const FED = (cap: string) => ({ hat: "fedora", cap, hatLevel: true, browUnderBrim: true });
 const TRI = (cap: string) => ({ hat: "tricorn", cap, hatLevel: true, browUnderBrim: true });
 export const OUT: Record<string, Who> = {
-  // a Pilgrim (1620, the legend): a black coat, a white collar, a tall black hat, dark brown hair
-  pilgrim: who({ jacket: "#26242a", pants: "#2e2c30", boots: "#141418", hat: "tophat", cap: "#1e1c20", hatLevel: true, browUnderBrim: true, skin: "#eec4a0", hair: "#4a3020", buttons: "#26242a", sleeve: "#26242a", shirt: "#f4f0e6" } as Outfit, 9101, "pilgrim"),
+  // a Pilgrim (1620, the legend): a dark doublet, a wide white falling collar, a capotain (a dark steeple-crowned hat with a flat brim and a buckle band), dark brown hair
+  pilgrim: who({ jacket: "#2a2a30", pants: "#2e2c30", boots: "#141418", hat: "capotain", cap: "#1e1c20", band: "#16141a", buckle: "#d8b04a", hatLevel: true, browUnderBrim: true, fallingCollar: "#f4f0e6", skin: "#eec4a0", hair: "#4a3020", buttons: "#2a2a30", sleeve: "#2a2a30" } as Outfit, 9101, "pilgrim"),
   // William Bradford at his desk: a dark brown doublet, a white collar, bare dark hair, a brown moustache
   bradford: who(H({ jacket: "#4a3424", pants: "#3a2a1e", boots: "#1e1812", hat: "hair", hair: "#3a2618", browCol: "#3a2618", moustache: "#3a2618", skin: "#eec4a0", buttons: "#4a3424", sleeve: "#4a3424", shirt: "#f4f0e6" }) as Outfit, 9102, "bradford"),
   // Edward Winslow: a slate-green doublet, a white collar, bare chestnut hair, clean-shaven
@@ -161,7 +161,7 @@ export class HbWorld {
 
     // ---------------- the sets ----------------
     this.shore.group.visible = set === "shore"; this.town.group.visible = set === "town"; this.room.group.visible = set === "room";
-    WATERU.uT.value = f / FPS;
+    WATERU.uT.value = f / FPS; { const dw = st.waterUp ?? 0; this.shore.water.position.y = dw; WATERU.uWY.value = WATER_Y + dw; }
     this.shore.canopy.visible = !!st.canopy;
     if (set === "room") { this.room.win.intensity = 5; this.room.lamp.intensity = 3; if (st.lampAt) this.room.lamp.position.set(...st.lampAt); }
 
