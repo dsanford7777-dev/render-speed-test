@@ -79,6 +79,8 @@ class Script:
         """one phrase: its words, its shot (TS taking s, f; K = the frame of its cue word) and the fact behind it.
         item: a label over the picture from the cue to the end of the shot. cue: the word the cut lands on (default: the
         phrase's first word)."""
+        # the narrator reads plain "AI" as "Aze" and "AIs" as "A-is": spell it "A.I." in say (Daniel, Dec 19)
+        say = re.sub(r"\bAI(?=s\b|'s\b|\b)", "A.I.", say)
         self.segs[-1].append({"say": say, "show": show, "shot": shot, "claim": claim, "item": item, "cue": cue})
         return self
 
