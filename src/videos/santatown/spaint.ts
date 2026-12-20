@@ -108,3 +108,46 @@ export const nightSkyTex = () => ctex("stNightSky", 2048, 1024, (g, r) => {
   g.fillStyle = gr; g.fillRect(0, 0, 2048, 1024);
   for (let k = 0; k < 260; k++) { const y = r() * 700; g.fillStyle = `rgba(240,240,255,${0.4 + r() * 0.5})`; g.beginPath(); g.arc(r() * 2048, y, 1 + r() * 1.8, 0, 6.3); g.fill(); }
 });
+/** an application marked SANTA FE: the handwritten letter with the town's name big across its top, ruled lines under it */
+export const feLetterTex = () => ctex("stLetterFe", 432, 558, (g, r) => {
+  g.fillStyle = "#f4eedc"; g.fillRect(0, 0, 432, 558); g.strokeStyle = "#120c16"; g.lineWidth = 8; g.strokeRect(4, 4, 424, 550);
+  g.fillStyle = "#2a1e3a"; g.font = "900 112px Montserrat, 'DejaVu Sans', Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "alphabetic";
+  g.fillText("SANTA", 216, 150); g.fillText("FE", 216, 262);
+  g.fillStyle = "#c83a32"; g.fillRect(70, 290, 292, 8);
+  g.strokeStyle = "#2a2a4a"; g.lineWidth = 5; g.lineCap = "round";
+  for (let y = 350; y < 520; y += 34) { g.beginPath(); g.moveTo(50, y); let x = 50; const end = 380 - r() * 60; while (x < end) { x += 14; g.lineTo(x, y + (r() - 0.5) * 8); } g.stroke(); }
+});
+/** the notice Brown holds: SANTA CLAUS with a thick red line struck through it */
+export const struckTex = () => ctex("stStruck", 432, 558, (g) => {
+  g.fillStyle = "#f4eedc"; g.fillRect(0, 0, 432, 558); g.strokeStyle = "#120c16"; g.lineWidth = 8; g.strokeRect(4, 4, 424, 550);
+  g.fillStyle = "#26304a"; g.font = "900 96px Montserrat, 'DejaVu Sans', Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "alphabetic";
+  g.fillText("SANTA", 216, 230); g.fillText("CLAUS", 216, 350);
+  g.strokeStyle = "#d4201c"; g.lineWidth = 34; g.lineCap = "round"; g.beginPath(); g.moveTo(40, 400); g.lineTo(392, 150); g.stroke();
+  g.beginPath(); g.moveTo(40, 150); g.lineTo(392, 400); g.stroke();
+});
+/** a painted plank sign: cream capitals on a dark green board with a pale border */
+export const plankSignTex = (text: string) => ctex("stPlank" + text, 1024, 320, (g) => {
+  g.fillStyle = "#2e5a40"; g.fillRect(0, 0, 1024, 320); g.strokeStyle = "#f2ead0"; g.lineWidth = 14; g.strokeRect(22, 22, 980, 276);
+  g.fillStyle = "rgba(0,0,0,0.12)"; for (let y = 90; y < 320; y += 90) g.fillRect(0, y, 1024, 4);
+  g.fillStyle = "#f6efd6"; g.textAlign = "center"; g.textBaseline = "middle";
+  let px = 190; g.font = `900 ${px}px Montserrat, 'DejaVu Sans', Arial, sans-serif`; while (g.measureText(text).width > 880 && px > 40) { px -= 4; g.font = `900 ${px}px Montserrat, 'DejaVu Sans', Arial, sans-serif`; }
+  g.fillText(text, 512, 166);
+});
+/** a framed portrait for the Washington office wall: a grey-haired man in a dark coat and white collar on a deep red ground, in a cream oval mat */
+export const portraitTex = () => ctex("stPortrait", 400, 520, (g) => {
+  g.fillStyle = "#6a2a2a"; g.fillRect(0, 0, 400, 520);
+  g.fillStyle = "#e8dcc0"; g.beginPath(); g.ellipse(200, 260, 168, 224, 0, 0, 6.3); g.fill();
+  g.fillStyle = "#2e3a4e"; g.beginPath(); g.ellipse(200, 260, 150, 206, 0, 0, 6.3); g.fill();
+  g.save(); g.beginPath(); g.ellipse(200, 260, 150, 206, 0, 0, 6.3); g.clip();
+  g.fillStyle = "#1e2230"; g.beginPath(); g.moveTo(40, 520); g.quadraticCurveTo(60, 380, 200, 372); g.quadraticCurveTo(340, 380, 360, 520); g.fill();
+  g.fillStyle = "#f4f0e6"; g.beginPath(); g.moveTo(150, 372); g.lineTo(200, 440); g.lineTo(250, 372); g.lineTo(226, 356); g.lineTo(174, 356); g.fill();
+  g.fillStyle = "#7a1e22"; g.beginPath(); g.moveTo(188, 410); g.lineTo(212, 410); g.lineTo(220, 500); g.lineTo(180, 500); g.fill();
+  g.fillStyle = "#e8bc96"; g.fillRect(172, 316, 56, 52);
+  g.fillStyle = "#e8bc96"; g.beginPath(); g.ellipse(200, 248, 76, 94, 0, 0, 6.3); g.fill();
+  g.beginPath(); g.ellipse(124, 252, 12, 22, 0, 0, 6.3); g.ellipse(276, 252, 12, 22, 0, 0, 6.3); g.fill();
+  g.fillStyle = "#b8b4ae"; g.beginPath(); g.ellipse(200, 168, 80, 42, 0, Math.PI, 0); g.fill(); g.fillRect(122, 160, 18, 70); g.fillRect(260, 160, 18, 70);
+  g.fillStyle = "#1e1a18"; for (const x of [172, 228]) { g.beginPath(); g.arc(x, 240, 8, 0, 6.3); g.fill(); }
+  g.strokeStyle = "#8a8680"; g.lineWidth = 9; g.lineCap = "round"; for (const x of [172, 228]) { g.beginPath(); g.moveTo(x - 20, 218); g.lineTo(x + 20, 216); g.stroke(); }
+  g.fillStyle = "#b8b4ae"; g.beginPath(); g.moveTo(160, 292); g.quadraticCurveTo(200, 270, 240, 292); g.quadraticCurveTo(200, 312, 160, 292); g.fill();
+  g.restore();
+});

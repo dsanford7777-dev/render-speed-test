@@ -3,7 +3,7 @@
 | # | shot | frames | time | camera | words |
 |---|---|---|---|---|---|
 | 1 | hookA | 0-81 | 0:00.0-0:02.7 | moves | Abraham Lincoln's coffin sits in a steel cage, |
-| 2 | hookB | 82-134 | 0:02.7-0:04.5 | still, whip | sealed in two tons of concrete... |
+| 2 | hookB | 82-134 | 0:02.7-0:04.5 | moves, whip | sealed in two tons of concrete... |
 | 3 | hookC | 135-193 | 0:04.5-0:06.5 | moves | because somebody already tried to steal him. |
 | 4 | gang | 194-266 | 0:06.5-0:08.9 | moves, whip | You see, by 1876, Chicago counterfeiters |
 | 5 | engraver | 267-319 | 0:08.9-0:10.7 | moves | had lost their engraver to prison. |

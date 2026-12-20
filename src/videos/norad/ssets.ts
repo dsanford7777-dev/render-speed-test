@@ -236,7 +236,7 @@ export function buildVillage(): VillageSet {
 }
 
 export type RoomKind = "home" | "office" | "ops" | "calls";
-export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; plain: THREE.Group; flag: THREE.Object3D; board: THREE.Object3D; boardS: THREE.Object3D; lamp: THREE.PointLight; win: THREE.PointLight };
+export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; plain: THREE.Group; flag: THREE.Object3D; homePic: THREE.Object3D; board: THREE.Object3D; boardS: THREE.Object3D; lamp: THREE.PointLight; win: THREE.PointLight };
 /** one room: plaster walls over a wood wainscot, a plank floor, a ceiling, tall windows on the +x wall (screen left), a
  *  panelled door on the -x wall (screen right); the church dressing covers the walls with logs */
 export function buildRoom(): RoomSet {
@@ -270,6 +270,7 @@ export function buildRoom(): RoomSet {
     fb.build(R, true); flag = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.7), lam("hbFlag", () => ({ map: usFlag(), side: THREE.DoubleSide }))); flag.position.set(ox - 1.83, 2.5, 3.3); flag.rotation.y = Math.PI; flag.scale.x = -1; R.add(flag); // flying toward screen left, the canton at the pole
     const pf = new Batch(); pf.add(B(ox + 0.4, 1.55, ROOM.z1 - 0.05, ox + 1.6, 2.45, ROOM.z1 - 0.01), M("stPicF", "#3a2416")); pf.build(R, true);
     const pic = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.7), lam("stPic", () => ({ map: roomInTex() }))); pic.rotation.y = Math.PI; pic.position.set(ox + 1.0, 2.0, ROOM.z1 - 0.06); R.add(pic); }
+  let homePic: THREE.Group;
   // ---- a 1955 living room in Colorado Springs: a hall table with the telephone, a sofa against the back wall with a framed
   //      picture over it, a floor lamp, a rug, curtains at the windows ----
   { const R = dress.home, b = new Batch();
@@ -278,7 +279,6 @@ export function buildRoom(): RoomSet {
     b.add(B(ox + 0.1, 0.12, 3.15, ox + 2.5, 0.5, 3.95), sofa); b.add(B(ox + 0.1, 0.5, 3.6, ox + 2.5, 1.05, 3.95), sofaD);
     for (const x of [0.1, 2.3]) b.add(B(ox + x, 0.12, 3.1, ox + x + 0.2, 0.72, 3.95), sofaD);
     for (const x of [0.2, 2.4]) b.add(B(ox + x - 0.04, 0, 3.2, ox + x + 0.04, 0.12, 3.9), M("ndSofaLeg", "#2a1e16"));
-    b.add(B(ox + 0.65, 1.55, ROOM.z1 - 0.05, ox + 1.95, 2.45, ROOM.z1 - 0.01), M("stPicF", "#3a2416"));
     // floor lamp at the sofa's end (screen left): a pole on a round foot, a drum shade
     b.add(new THREE.CylinderGeometry(0.18, 0.2, 0.04, 16).translate(ox + 2.75, 0.02, 3.6), M("ndLampF", "#2a2420")); b.add(new THREE.CylinderGeometry(0.02, 0.02, 1.5, 8).translate(ox + 2.75, 0.77, 3.6), M("ndLampF", "#2a2420"));
     b.add(new THREE.CylinderGeometry(0.2, 0.26, 0.32, 18, 1, true).translate(ox + 2.75, 1.62, 3.6), M("ndShade", "#efe0b8"));
@@ -286,7 +286,9 @@ export function buildRoom(): RoomSet {
     for (const wz of [-2.4, 0.6]) for (const sz of [-1, 1]) b.add(B(ox + ROOM.w / 2 - 0.16, 0.9, wz + sz * 0.95 - 0.16, ox + ROOM.w / 2 - 0.08, 3.05, wz + sz * 0.95 + 0.16), M("ndCurtain", "#c89a4a"));
     b.add(B(ox + ROOM.w / 2 - 0.18, 3.05, -3.5, ox + ROOM.w / 2 - 0.06, 3.12, 1.7), M("ndRod", "#5a3a22"));
     b.build(R, true);
-    const pic = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.7), lam("stPic", () => ({ map: roomInTex() }))); pic.rotation.y = Math.PI; pic.position.set(ox + 1.3, 2.0, ROOM.z1 - 0.06); R.add(pic); }
+    const pic = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.7), lam("stPic", () => ({ map: roomInTex() }))); pic.rotation.y = Math.PI; pic.position.set(ox + 1.3, 2.0, ROOM.z1 - 0.06);
+    // the picture over the sofa sits in its own group so a shot can leave it out (St3.noPic)
+    homePic = new THREE.Group(); const pf2 = new Batch(); pf2.add(B(ox + 0.65, 1.55, ROOM.z1 - 0.05, ox + 1.95, 2.45, ROOM.z1 - 0.01), M("stPicF", "#3a2416")); pf2.build(homePic, true); homePic.add(pic); R.add(homePic); }
   // ---- CONAD's operations room, 1955: the big plexiglass plotting board of North America on the back wall (lit from its
   //      edges), the colonel's steel desk, two airmen's desks along the side walls ----
   let board: THREE.Mesh, boardS: THREE.Mesh;
@@ -317,7 +319,7 @@ export function buildRoom(): RoomSet {
     const gar = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.4, (W - 0.4) * 160 / 1024), lam("stGarland", () => ({ map: garlandTex(), transparent: false, alphaTest: 0.4 }))); gar.rotation.y = Math.PI; gar.position.set(ox, h - 0.38, z1 - 0.02); R.add(gar); }
   const lamp = new THREE.PointLight("#ffe2b0", 4, 12, 1.4); lamp.position.set(ox, 3.2, 0.4); G.add(lamp);
   const win = new THREE.PointLight("#e8f0ff", 6, 14, 1.2); win.position.set(ox + W / 2 - 0.8, 2.2, -0.9); G.add(win);
-  noInk(G); return { group: G, dress, plain, flag: flag!, board: board!, boardS: boardS!, lamp, win };
+  noInk(G); return { group: G, dress, plain, flag: flag!, homePic: homePic!, board: board!, boardS: boardS!, lamp, win };
 }
 /** a 48-star flag (1912-1959) */
 const usFlag = () => { const c = document.createElement("canvas"); c.width = 380; c.height = 200; const g = c.getContext("2d")!;
