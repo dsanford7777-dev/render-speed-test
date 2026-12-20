@@ -166,4 +166,5 @@ export const ITEMS = (): Item[] => ([
 ] as Item[]).filter((i) => i.f1 > i.f0)
   .map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.size }));
 /** caption words left out where a label says them: [first frame, end frame) */
-export const CAPTION_MUTE: [number, number][] = [];
+// the pause between the sponsor spot (at 552) and segment 2: without this the rules line's last caption flashes back
+export const CAPTION_MUTE: [number, number][] = [[552, 560]];
