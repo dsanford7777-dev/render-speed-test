@@ -20,5 +20,10 @@
   {"id": "SF-SUGAR", "round": "semifinal", "date": "2027-01-15", "a": "QF-FIESTA", "b": "QF-COTTON", "site": "Sugar Bowl, New Orleans, Louisiana"},
   {"id": "FINAL", "round": "championship", "date": "2027-01-25", "a": "SF-ORANGE", "b": "SF-SUGAR", "site": "Las Vegas, Nevada"}
  ],
- "results": {}
+ "results": {
+  "R1-8v9": {"winner": "BYU", "loser": "Indiana", "score": "31-21"},
+  "R1-6v11": {"winner": "Iowa", "loser": "Tennessee", "score": "25-24"},
+  "R1-5v12": {"winner": "Texas", "loser": "Boise State", "score": "44-18"},
+  "R1-7v10": {"winner": "Miami", "loser": "Texas Tech", "score": "35-33", "ot": "double overtime"}
+ }
 }
