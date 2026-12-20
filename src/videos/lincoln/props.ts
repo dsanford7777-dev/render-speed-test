@@ -11,6 +11,8 @@ import { NOINK } from "../bridge/ink";
 import { ctex, rep } from "../bridge/paint";
 import { barkTex } from "./hpaint";
 import { envTex } from "./spaint";
+import { coffinGroup, cageGroup } from "./lsets";
+import { billTex } from "./lpaint";
 
 /** the iron ore's rock (the held lump's colours): dark brown-red, darker mottling, grey patches, a few silver flecks */
 const oreRockTex = () => ctex("hbOreRock", 256, 256, (g) => { g.fillStyle = "#4a322e"; g.fillRect(0, 0, 256, 256);
@@ -40,10 +42,10 @@ const trunkWoodTex = () => ctex("hbTrunkWood", 256, 256, (g) => { g.fillStyle = 
 /** a soft round contact shadow (dark in the middle, fading out) */
 const softShadowTex = () => ctex("hbSoftShadow", 128, 128, (g) => { g.clearRect(0, 0, 128, 128); const gr = g.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, "rgba(52,32,18,0.5)"); gr.addColorStop(0.6, "rgba(52,32,18,0.28)"); gr.addColorStop(1, "rgba(52,32,18,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
 
-export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "ore" | "logs" | "lamp" | "boulders" | "viewer" | "rug" | "trunk" | "bag" | "sack" | "pile" | "tub" | "stack" | "picket" | "split";
+export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "ore" | "logs" | "lamp" | "boulders" | "viewer" | "rug" | "trunk" | "bag" | "sack" | "pile" | "tub" | "stack" | "picket" | "split" | "coffin" | "cage" | "lantern" | "trestle" | "table" | "bills" | "crowbar" | "pistol" | "flash" | "plates" | "stool" | "headstone" | "pour";
 /** width (along local x) and height of each, for the framing measurements */
 export const FG_SIZE: Record<FgKind, [number, number]> = { bench: [1.6, 0.9], rail: [2.4, 1.0], barrel: [0.62, 0.9], crate: [0.62, 0.62], hydrant: [0.42, 0.78], hydrantOld: [0.4, 0.95],
-  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [1.3, 0.55], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45], rug: [3.0, 0.02], trunk: [0.7, 0.32], bag: [0.44, 0.38], sack: [0.6, 0.85], pile: [1.4, 0.5], tub: [0.62, 0.3], stack: [0.3, 0.12], picket: [2.4, 1.0], split: [3.0, 1.2] };
+  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [1.3, 0.55], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45], rug: [3.0, 0.02], trunk: [0.7, 0.32], bag: [0.44, 0.38], sack: [0.6, 0.85], pile: [1.4, 0.5], tub: [0.62, 0.3], stack: [0.3, 0.12], picket: [2.4, 1.0], split: [3.0, 1.2], coffin: [2.0, 0.6], cage: [2.3, 0.8], lantern: [0.2, 0.36], trestle: [0.8, 0.7], table: [1.1, 0.76], bills: [0.3, 0.06], crowbar: [0.9, 0.05], pistol: [0.25, 0.1], flash: [0.5, 0.5], plates: [0.3, 0.03], stool: [0.4, 0.7], headstone: [0.8, 1.1], pour: [0.4, 3.0] };
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const cyl = (rt: number, rb: number, h: number, x: number, y: number, z: number, n = 16) => new THREE.CylinderGeometry(rt, rb, h, n).translate(x, y, z);
 
@@ -197,6 +199,41 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     for (const y of [0.35, 0.7, 1.02]) { const cg = new THREE.CylinderGeometry(0.065, 0.065, w, 7); cg.rotateZ(Math.PI / 2); cg.translate(0, y, 0); b.add(cg, wd); }
     { const cg = new THREE.CylinderGeometry(0.06, 0.06, w - 0.2, 7, 1, false, 0, Math.PI); cg.rotateZ(Math.PI / 2); cg.translate(0, 1.07, 0); b.add(cg, sn); }
     b.add(B(-w / 2 - 0.1, -0.02, -0.3, w / 2 + 0.1, 0.1, 0.3), sn); }
+  if (kind === "coffin") { const c = coffinGroup(); g.add(c); }
+  if (kind === "cage") { const c = cageGroup(w0 !== 1); g.add(c); }
+  if (kind === "lantern") { // a hand lantern (origin at its bail's top, where the hand holds it): a wire bail, a tin cap, a lit glass globe, a tin base
+    const tin = M("lnTin", "#4a4a4e"); const bail = new THREE.TorusGeometry(0.06, 0.006, 6, 16, Math.PI); bail.translate(0, -0.06, 0); b.add(bail, tin);
+    b.add(cyl(0.05, 0.07, 0.06, 0, -0.1, 0, 12), tin); b.add(cyl(0.075, 0.075, 0.03, 0, -0.33, 0, 12), tin);
+    for (const a of [0, 2.1, 4.2]) b.add(cyl(0.006, 0.006, 0.2, Math.sin(a) * 0.072, -0.22, Math.cos(a) * 0.072, 4), tin);
+    const glass = new THREE.Mesh(new THREE.SphereGeometry(0.065, 14, 10).scale(1, 1.4, 1).translate(0, -0.22, 0), new THREE.MeshBasicMaterial({ color: "#ffd890" })); g.add(glass); }
+  if (kind === "trestle") { // a sawhorse: a plank top on splayed legs
+    b.add(B(-w / 2, 0.66, -0.06, w / 2, 0.72, 0.06), oak);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const lg = new THREE.BoxGeometry(0.05, 0.72, 0.05); lg.rotateX(sz * 0.18); lg.translate(sx * (w / 2 - 0.1), 0.35, sz * 0.07); b.add(lg, dark); } }
+  if (kind === "table") { // a round saloon table on a pedestal: a dark top, a turned post, a cross foot
+    b.add(cyl(0.55, 0.55, 0.05, 0, 0.74, 0, 24), dark); b.add(cyl(0.06, 0.08, 0.7, 0, 0.37, 0, 10), dark);
+    for (const a of [0, Math.PI / 2]) { const f = new THREE.BoxGeometry(0.9, 0.06, 0.08); f.rotateY(a); f.translate(0, 0.03, 0); b.add(f, dark); } }
+  if (kind === "bills") { // stacks of counterfeit banknotes and two engraved plates lying on a table (origin on the table top)
+    const bill = lam("lnBillM", () => ({ map: billTex() }));
+    for (let k = 0; k < 3; k++) { const x = -0.2 + k * 0.17, n = 5 + k * 2; for (let j = 0; j < n; j++) b.add(new THREE.BoxGeometry(0.16, 0.006, 0.07).rotateY((k - 1) * 0.3 + j * 0.02).translate(x, 0.003 + j * 0.006, (k % 2) * 0.06), bill); }
+    b.add(B(0.18, 0, -0.12, 0.32, 0.012, -0.03), brass); b.add(B(0.2, 0, 0.0, 0.34, 0.012, 0.09), brass); }
+  if (kind === "plates") { b.add(B(-0.08, 0, -0.05, 0.08, 0.012, 0.05), brass); }
+  if (kind === "crowbar") { // an iron crowbar (origin at its middle, along local x): a straight bar, a bent claw end
+    b.add(cyl(0.014, 0.014, 0.8, 0, 0, 0, 6).rotateZ(Math.PI / 2), iron); const cl = cyl(0.014, 0.012, 0.14, 0, 0, 0, 6); cl.rotateZ(Math.PI / 2 + 0.9); cl.translate(0.43, 0.05, 0); b.add(cl, iron); }
+  if (kind === "pistol") { // a percussion pistol (origin at the grip, barrel along local x)
+    b.add(cyl(0.012, 0.012, 0.22, 0, 0, 0, 8).rotateZ(Math.PI / 2).translate(0.13, 0.05, 0), iron); b.add(B(-0.03, -0.08, -0.015, 0.03, 0.05, 0.015), dark); }
+  if (kind === "flash") { // a muzzle flash: a star of pale yellow (no hit, no smoke), always drawn on top
+    const sh = new THREE.Shape(); for (let k = 0; k < 16; k++) { const a = (k / 16) * Math.PI * 2, r = k % 2 ? 0.08 : 0.24 + (k % 4 === 0 ? 0.06 : 0); if (k === 0) sh.moveTo(Math.cos(a) * r, Math.sin(a) * r); else sh.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+    const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshBasicMaterial({ color: "#fff2a8", side: THREE.DoubleSide })); m.renderOrder = 4; g.add(m);
+    const m2 = new THREE.Mesh(new THREE.CircleGeometry(0.08, 16), new THREE.MeshBasicMaterial({ color: "#ffffff", side: THREE.DoubleSide })); m2.position.z = 0.002; m2.renderOrder = 5; g.add(m2); }
+  if (kind === "headstone") { // a rounded-top granite headstone on a low base (the lawn's own)
+    const w = 0.75, h = 1.05, sh = new THREE.Shape(); sh.moveTo(-w / 2, 0); sh.lineTo(w / 2, 0); sh.lineTo(w / 2, h - w / 2); sh.absarc(0, h - w / 2, w / 2, 0, Math.PI, false); sh.lineTo(-w / 2, 0);
+    const sg = new THREE.ExtrudeGeometry(sh, { depth: 0.18, bevelEnabled: true, bevelSize: 0.015, bevelThickness: 0.015, bevelSegments: 1 }); sg.translate(0, 0.12, -0.09); b.add(sg, M("lnStone", "#9c988e"));
+    b.add(B(-0.5, -0.02, -0.2, 0.5, 0.13, 0.2), M("lnStone2", "#b4aea0")); }
+  if (kind === "pour") { // wet concrete falling from a wooden chute into the vault (origin at the chute's lip; the stream falls w metres)
+    const L = w0 || 3.0, wet = M("lnWetConc", "#8e8a84"); const st = cyl(0.1, 0.13, L, 0, -L / 2, 0, 12); b.add(st, wet);
+    const ch = new THREE.BoxGeometry(0.4, 0.08, 1.6); ch.translate(0, 0, -0.8); ch.rotateX(-0.45); b.add(ch, oak);
+    for (const sx of [-1, 1]) { const sd = new THREE.BoxGeometry(0.03, 0.16, 1.6); sd.translate(sx * 0.2, 0.06, -0.8); sd.rotateX(-0.45); b.add(sd, dark); } }
+  if (kind === "stool") { b.add(cyl(0.2, 0.2, 0.05, 0, 0.68, 0, 16), dark); for (let k = 0; k < 3; k++) { const a = k * 2.1, lg = new THREE.CylinderGeometry(0.02, 0.025, 0.68, 6); lg.translate(Math.sin(a) * 0.14, 0.34, Math.cos(a) * 0.14); b.add(lg, dark); } }
   b.build(g, true); g.traverse((o) => o.layers.set(NOINK));
   // the ore heap casts and takes no sun shadow (shadowed faces came out a pale lavender); its own soft shadow sits under it
   if (kind === "ore" || kind === "tub") g.traverse((o) => { o.castShadow = false; o.receiveShadow = false; });

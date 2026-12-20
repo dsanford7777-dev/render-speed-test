@@ -11,6 +11,7 @@ import { NOINK } from "../bridge/ink";
 import { ctex, rep } from "../bridge/paint";
 import { barkTex } from "./hpaint";
 import { envTex } from "./spaint";
+import { dialTex } from "./npaint";
 
 /** the iron ore's rock (the held lump's colours): dark brown-red, darker mottling, grey patches, a few silver flecks */
 const oreRockTex = () => ctex("hbOreRock", 256, 256, (g) => { g.fillStyle = "#4a322e"; g.fillRect(0, 0, 256, 256);
@@ -40,10 +41,10 @@ const trunkWoodTex = () => ctex("hbTrunkWood", 256, 256, (g) => { g.fillStyle = 
 /** a soft round contact shadow (dark in the middle, fading out) */
 const softShadowTex = () => ctex("hbSoftShadow", 128, 128, (g) => { g.clearRect(0, 0, 128, 128); const gr = g.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, "rgba(52,32,18,0.5)"); gr.addColorStop(0.6, "rgba(52,32,18,0.28)"); gr.addColorStop(1, "rgba(52,32,18,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
 
-export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "ore" | "logs" | "lamp" | "boulders" | "viewer" | "rug" | "trunk" | "bag" | "sack" | "pile" | "tub" | "stack" | "picket" | "split";
+export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "ore" | "logs" | "lamp" | "boulders" | "viewer" | "rug" | "trunk" | "bag" | "sack" | "pile" | "tub" | "stack" | "picket" | "split" | "phone" | "phoneOff" | "handset" | "notepad";
 /** width (along local x) and height of each, for the framing measurements */
 export const FG_SIZE: Record<FgKind, [number, number]> = { bench: [1.6, 0.9], rail: [2.4, 1.0], barrel: [0.62, 0.9], crate: [0.62, 0.62], hydrant: [0.42, 0.78], hydrantOld: [0.4, 0.95],
-  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [1.3, 0.55], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45], rug: [3.0, 0.02], trunk: [0.7, 0.32], bag: [0.44, 0.38], sack: [0.6, 0.85], pile: [1.4, 0.5], tub: [0.62, 0.3], stack: [0.3, 0.12], picket: [2.4, 1.0], split: [3.0, 1.2] };
+  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [1.3, 0.55], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45], rug: [3.0, 0.02], trunk: [0.7, 0.32], bag: [0.44, 0.38], sack: [0.6, 0.85], pile: [1.4, 0.5], tub: [0.62, 0.3], stack: [0.3, 0.12], picket: [2.4, 1.0], split: [3.0, 1.2], phone: [0.24, 0.16], phoneOff: [0.24, 0.12], handset: [0.08, 0.22], notepad: [0.12, 0.17] };
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const cyl = (rt: number, rb: number, h: number, x: number, y: number, z: number, n = 16) => new THREE.CylinderGeometry(rt, rb, h, n).translate(x, y, z);
 
@@ -197,6 +198,21 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     for (const y of [0.35, 0.7, 1.02]) { const cg = new THREE.CylinderGeometry(0.065, 0.065, w, 7); cg.rotateZ(Math.PI / 2); cg.translate(0, y, 0); b.add(cg, wd); }
     { const cg = new THREE.CylinderGeometry(0.06, 0.06, w - 0.2, 7, 1, false, 0, Math.PI); cg.rotateZ(Math.PI / 2); cg.translate(0, 1.07, 0); b.add(cg, sn); }
     b.add(B(-w / 2 - 0.1, -0.02, -0.3, w / 2 + 0.1, 0.1, 0.3), sn); }
+  if (kind === "phone" || kind === "phoneOff" || kind === "handset") { // a 1950s black desk telephone (origin on the desk top under
+    // its middle, the dial facing local -z), its handset lying across the cradle; "handset" alone stands along local y (earpiece up)
+    const blk = M("ndPhone", "#1c1c20"), hs = (gg: Batch, m: THREE.Matrix4) => {
+      const bar = new THREE.CylinderGeometry(0.018, 0.018, 0.16, 10); bar.applyMatrix4(m); gg.add(bar, blk);
+      for (const sy of [-1, 1]) { const cup = new THREE.CylinderGeometry(0.03, 0.026, 0.05, 14); cup.rotateX(Math.PI / 2); cup.translate(0, sy * 0.085, -0.022); cup.applyMatrix4(m); gg.add(cup, blk); } };
+    if (kind === "handset") hs(b, new THREE.Matrix4());
+    else { b.add(new THREE.CylinderGeometry(0.1, 0.12, 0.09, 20).scale(1.1, 1, 0.9).translate(0, 0.045, 0), blk);
+      const dial = new THREE.Mesh(new THREE.CircleGeometry(0.052, 24), new THREE.MeshLambertMaterial({ map: dialTex() }));
+      dial.position.set(0, 0.06, -0.085); dial.lookAt(0, 0.06 + 0.6, -0.085 - 1); g.add(dial);
+      for (const sx of [-1, 1]) b.add(B(sx * 0.075 - 0.012, 0.08, -0.02, sx * 0.075 + 0.012, 0.125, 0.02), blk);
+      if (kind === "phone") hs(b, new THREE.Matrix4().makeRotationZ(Math.PI / 2).premultiply(new THREE.Matrix4().makeRotationY(0)).setPosition(0, 0.135, 0)); }
+  }
+  if (kind === "notepad") { // a reporter's notepad: a card back and a white page, held upright (origin at its middle)
+    b.add(B(-0.06, -0.085, 0.004, 0.06, 0.085, 0.012), M("ndPadB", "#7a5a3a")); b.add(B(-0.056, -0.08, -0.002, 0.056, 0.08, 0.004), M("ndPadW", "#f6f2e6"));
+    for (let k = 0; k < 6; k++) b.add(B(-0.045, 0.05 - k * 0.022, -0.004, 0.03 - (k % 2) * 0.02, 0.054 - k * 0.022, -0.002), M("ndInk", "#2a2a4a")); }
   b.build(g, true); g.traverse((o) => o.layers.set(NOINK));
   // the ore heap casts and takes no sun shadow (shadowed faces came out a pale lavender); its own soft shadow sits under it
   if (kind === "ore" || kind === "tub") g.traverse((o) => { o.castShadow = false; o.receiveShadow = false; });

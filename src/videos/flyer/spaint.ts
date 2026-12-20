@@ -94,3 +94,24 @@ export const nightSkyTex = () => ctex("stNightSky", 2048, 1024, (g, r) => {
   g.fillStyle = gr; g.fillRect(0, 0, 2048, 1024);
   for (let k = 0; k < 260; k++) { const y = r() * 700; g.fillStyle = `rgba(240,240,255,${0.4 + r() * 0.5})`; g.beginPath(); g.arc(r() * 2048, y, 1 + r() * 1.8, 0, 6.3); g.fill(); }
 });
+/** the 1948 contract: long legal paper, a heavy rule at the top, a seal, typed lines, two signature lines (no readable words) */
+export const contractTex = () => ctex("fwContract", 432, 600, (g, r) => {
+  g.fillStyle = "#f4f0e2"; g.fillRect(0, 0, 432, 600); g.strokeStyle = "#120c16"; g.lineWidth = 8; g.strokeRect(4, 4, 424, 592);
+  g.fillStyle = "#1e1a18"; g.fillRect(60, 40, 312, 22); g.fillRect(110, 74, 212, 10);
+  for (let y = 112; y < 470; y += 17) { g.fillStyle = `rgba(40,34,30,${0.55 + r() * 0.25})`; g.fillRect(44, y, 344 - (y % 51 === 10 ? 120 : r() * 30), 6); }
+  g.fillStyle = "#b8322a"; g.beginPath(); g.arc(96, 528, 30, 0, 6.3); g.fill(); g.fillStyle = "#e8d080"; g.beginPath(); g.arc(96, 528, 14, 0, 6.3); g.fill();
+  g.fillStyle = "#1e1a18"; g.fillRect(170, 506, 210, 4); g.fillRect(170, 556, 210, 4);
+  g.strokeStyle = "#2a3a7a"; g.lineWidth = 4; g.beginPath(); g.moveTo(180, 500); g.bezierCurveTo(220, 470, 240, 520, 300, 490); g.stroke(); });
+/** the 1942 report: a grey-blue paper-bound pamphlet cover, a title block of bars, a seal ring */
+export const reportTex = () => ctex("fwReport", 432, 600, (g) => {
+  g.fillStyle = "#c8ccc4"; g.fillRect(0, 0, 432, 600); g.strokeStyle = "#120c16"; g.lineWidth = 8; g.strokeRect(4, 4, 424, 592);
+  g.fillStyle = "#26303a"; g.fillRect(50, 60, 332, 26); g.fillRect(90, 104, 252, 18); g.fillRect(120, 140, 192, 12);
+  g.strokeStyle = "#26303a"; g.lineWidth = 6; g.beginPath(); g.arc(216, 320, 70, 0, 6.3); g.stroke(); g.beginPath(); g.arc(216, 320, 44, 0, 6.3); g.stroke();
+  g.fillStyle = "#26303a"; g.fillRect(130, 470, 172, 10); g.fillRect(160, 496, 112, 8); });
+/** a one-dollar bill: green-grey paper, a dark border, a portrait oval, a big 1 in the corners */
+export const dollarTex = () => ctex("fwDollar", 400, 170, (g) => {
+  g.fillStyle = "#dfe6d2"; g.fillRect(0, 0, 400, 170); g.strokeStyle = "#2a4a32"; g.lineWidth = 10; g.strokeRect(6, 6, 388, 158);
+  g.fillStyle = "#cfdcc2"; g.beginPath(); g.ellipse(200, 85, 46, 56, 0, 0, 6.3); g.fill(); g.strokeStyle = "#2a4a32"; g.lineWidth = 4; g.stroke();
+  g.fillStyle = "#3a4a3a"; g.beginPath(); g.ellipse(200, 78, 20, 25, 0, 0, 6.3); g.fill(); g.fillRect(180, 100, 40, 30);
+  g.fillStyle = "#1e3a26"; g.font = "bold 54px Georgia, serif"; g.textAlign = "center"; g.fillText("1", 44, 66); g.fillText("1", 356, 150);
+  g.fillStyle = "#2a4a32"; g.fillRect(80, 120, 70, 8); g.fillRect(250, 30, 70, 8); });

@@ -1,4 +1,4 @@
-// Santa Claus, Indiana (Paradox Town Short): the Post Office refused "Santa Fe", then tried to take "Santa Claus" back in 1931.
+// The 1876 plot to steal Lincoln's body (Paradox Town Short): counterfeiters tried to ransom it; in 1901 it was sealed in a cage under concrete.
 // One persistent 3D canvas (View3D), name tags, captions. Voice: public/lincoln/voice.mp3.
 import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, getInputProps, staticFile, useCurrentFrame } from "remotion";
