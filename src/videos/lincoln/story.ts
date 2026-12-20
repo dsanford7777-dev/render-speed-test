@@ -145,19 +145,19 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Abraham Lincoln's coffin sits in a steel cage,: looking straight down into the vault dug in the burial room's floor (1901):
   // the shut black coffin inside its steel cage at the bottom, the stone walls lit (pill STEEL CAGE / 10 feet down)
   hookA: (s, f) => {
-    const cam = move({ pos: Rm(0, 3.5, PZ - 0.95), look: Rm(0, -3.0, PZ + 0.12) }, { pos: Rm(0, 3.3, PZ - 0.9), look: Rm(0, -3.0, PZ + 0.12) }, f, s.a, s.b);
+    const cam = move({ pos: Rm(0, 0.9, PZ - 0.4), look: Rm(0, -3.05, PZ + 0.02), roll: PI / 2 }, { pos: Rm(0, 0.6, PZ - 0.36), look: Rm(0, -3.05, PZ + 0.02), roll: PI / 2 }, f, s.a, s.b);
     return { light: "crypt01", cageIn: true, fill: 0, lampAt: Rm(0, 2.6, PZ - 0.3), dof: 0.01, focus: Rm(0, -2.5, PZ), cam,
       subjects: [["the coffin in its cage", Rm(0, -2.3, PZ), 0.3]] }; },
   // ...sealed in two tons of concrete...: from the vault's corner, wet concrete pours down a wooden chute and rises over the cage
-  hookB: (s, f) => { const u = u01(s, f), fill = 0.2 + 0.75 * u;
-    const cam = move({ pos: Rm(1.55, 2.5, PZ - 1.2), look: Rm(-0.25, -2.5, PZ + 0.1) }, { pos: Rm(1.45, 2.4, PZ - 1.15), look: Rm(-0.25, -2.5, PZ + 0.1) }, f, s.a, s.b);
+  hookB: (s, f) => { const u = u01(s, f), fill = 0.1 + 0.85 * u;
+    const cam = move({ pos: Rm(1.36, 1.8, PZ), look: Rm(-0.5, -1.7, PZ), fov: 56 }, { pos: Rm(1.36, 1.6, PZ), look: Rm(-0.5, -1.7, PZ), fov: 56 }, f, s.a, s.b);
     return { light: "crypt01", cageIn: true, fill, lampAt: Rm(0, 2.6, PZ - 0.3), dof: 0.01, focus: Rm(0, -3.05 + fill, PZ), cam,
-      fg: [{ kind: "pour", p: Rm(-0.85, 0.3, PZ + 0.45), yaw: PI, w: 3.35 - fill }],
-      subjects: [["the concrete", Rm(0.2, -3.0 + fill, PZ - 0.2), 0.2]] }; },
+      fg: [{ kind: "pour", p: Rm(-0.6, -0.3, PZ), yaw: PI / 2, w: 2.75 - fill }],
+      subjects: [["the concrete", Rm(0.2, -3.05 + fill, PZ - 0.2), 0.2]] }; },
   // ...because somebody already tried to steal him.: 1876, night: two thieves creep along the tomb's granite front toward its
   // lit grille door, one with a lantern
-  hookC: (s, f) => { const u = u01(s, f), M0 = TG(3.9 - 1.2 * u, 7.5), H0 = TG(4.9 - 1.2 * u, 7.2);
-    const cam = move({ pos: Tb(7.4, 1.5, 2.4), look: Tb(2.4, 1.25, 9.4) }, { pos: Tb(7.1, 1.5, 2.6), look: Tb(2.2, 1.25, 9.4) }, f, s.a, s.b);
+  hookC: (s, f) => { const u = u01(s, f), M0 = TG(3.6 - 1.2 * u, 7.7), H0 = TG(7.0 - 1.2 * u, 6.3);
+    const cam = move({ pos: Tb(10.0, 1.5, 1.6), look: Tb(3.9, 1.25, 9.4) }, { pos: Tb(9.5, 1.5, 1.8), look: Tb(3.0, 1.25, 9.4) }, f, s.a, s.b);
     const lp = add(M0, -0.34, 0.86, -0.05);
     return { light: "tombN", flatSun: true, dof: 0.02, focus: head(M0), cam,
       people: [P("mullen", M0, "set", 0, { side: { phase: ph(f, 0.05), mirror: true, carry: lp, stride: 0.6 } }), P("hughes", H0, "set", 0, { side: { phase: ph(f, 0.05, 0.4), mirror: true, stride: 0.6 } })],
@@ -354,7 +354,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
 /** framing trims from the local framing check: dx slides the camera sideways (metres, + = to its right), dy moves only its
  *  aim up or down, z widens the lens */
 const TRIM: Record<string, { dx?: number; dy?: number; z?: number; like?: string[] }> = {
-  hookB: { dy: -0.6 }, engraver: { dx: 0.3 }, plan: { z: 1.1, dx: 0.12 }, springfield: { dy: -5 }, price: { z: 1.08 }, freed: { dy: -0.35, z: 1.15 },
+  engraver: { dx: 0.3 }, plan: { z: 1.1, dx: 0.12 }, springfield: { dy: -5 }, price: { z: 1.08 }, freed: { dy: -0.35, z: 1.15 },
   election: { z: 1.12 }, informer: { dx: 0.3 }, waiting: { dx: 0.4 }, caught: { z: 1.2, dx: 0.12 }, opened: { dx: 0.15 }, face: { dx: 0.08 },
   hid: { z: 1.08 }, empty: { dy: -0.3, z: 1.15 },
 };

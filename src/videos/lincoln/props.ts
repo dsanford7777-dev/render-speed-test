@@ -230,9 +230,15 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     const sg = new THREE.ExtrudeGeometry(sh, { depth: 0.18, bevelEnabled: true, bevelSize: 0.015, bevelThickness: 0.015, bevelSegments: 1 }); sg.translate(0, 0.12, -0.09); b.add(sg, M("lnStone", "#9c988e"));
     b.add(B(-0.5, -0.02, -0.2, 0.5, 0.13, 0.2), M("lnStone2", "#b4aea0")); }
   if (kind === "pour") { // wet concrete falling from a wooden chute into the vault (origin at the chute's lip; the stream falls w metres)
-    const L = w0 || 3.0, wet = M("lnWetConc", "#8e8a84"); const st = cyl(0.1, 0.13, L, 0, -L / 2, 0, 12); b.add(st, wet);
-    const ch = new THREE.BoxGeometry(0.4, 0.08, 1.6); ch.translate(0, 0, -0.8); ch.rotateX(-0.45); b.add(ch, oak);
-    for (const sx of [-1, 1]) { const sd = new THREE.BoxGeometry(0.03, 0.16, 1.6); sd.translate(sx * 0.2, 0.06, -0.8); sd.rotateX(-0.45); b.add(sd, dark); } }
+    // the chute slopes down toward the lip along local -z (its far end higher), the stream is a fat lumpy column of wet grey concrete with a
+    // heap where it lands
+    const L = w0 || 3.0, wet = M("lnWetConc", "#6f737a"), wet2 = M("lnWetConc2", "#868a92");
+    b.add(cyl(0.17, 0.2, L, 0, -L / 2, 0, 14), wet);
+    for (let k = 0; k < 6; k++) { const y = -0.25 - k * (L - 0.6) / 6; const bl = new THREE.SphereGeometry(0.2 + (k % 2) * 0.03, 10, 8); bl.scale(1, 0.8, 1); bl.translate(((k % 3) - 1) * 0.03, y, 0.03); b.add(bl, wet2); }
+    const mound = new THREE.SphereGeometry(0.5, 14, 8); mound.scale(1, 0.32, 0.8); mound.translate(0, -L + 0.04, 0); b.add(mound, wet2);
+    const ch = new THREE.BoxGeometry(0.5, 0.07, 1.1); ch.translate(0, -0.04, -0.55); ch.rotateX(0.5); b.add(ch, oak);
+    for (const sx of [-1, 1]) { const sd = new THREE.BoxGeometry(0.04, 0.2, 1.1); sd.translate(sx * 0.26, 0.04, -0.55); sd.rotateX(0.5); b.add(sd, dark); }
+    const slab = new THREE.BoxGeometry(0.44, 0.05, 0.7); slab.translate(0, 0.03, -0.35); slab.rotateX(0.5); b.add(slab, wet); }
   if (kind === "stool") { b.add(cyl(0.2, 0.2, 0.05, 0, 0.68, 0, 16), dark); for (let k = 0; k < 3; k++) { const a = k * 2.1, lg = new THREE.CylinderGeometry(0.02, 0.025, 0.68, 6); lg.translate(Math.sin(a) * 0.14, 0.34, Math.cos(a) * 0.14); b.add(lg, dark); } }
   b.build(g, true); g.traverse((o) => o.layers.set(NOINK));
   // the ore heap casts and takes no sun shadow (shadowed faces came out a pale lavender); its own soft shadow sits under it

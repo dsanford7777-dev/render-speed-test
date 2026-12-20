@@ -181,7 +181,7 @@ export function buildRoom(): RoomSet {
     b.add(B(x0 - 0.12, 0, pz0 - 0.12, x1 + 0.12, 0.04, pz0), M("lnRim", "#a8a294")); b.add(B(x0 - 0.12, 0, pz1, x1 + 0.12, 0.04, pz1 + 0.12), M("lnRim", "#a8a294"));
     b.add(B(x0 - 0.12, 0, pz0, x0, 0.04, pz1), M("lnRim", "#a8a294")); b.add(B(x1, 0, pz0, x1 + 0.12, 0.04, pz1), M("lnRim", "#a8a294"));
     b.build(pit, true);
-    fill = new THREE.Mesh(new THREE.BoxGeometry(P.w - 0.02, 1, P.d - 0.02), lam("lnConcrete", () => ({ map: rep(marbleTex("c", "#a6a29a"), 2, 1), emissive: new THREE.Color("#141210") })));
+    fill = new THREE.Mesh(new THREE.BoxGeometry(P.w - 0.02, 1, P.d - 0.02), lam("lnConcrete", () => ({ color: "#80848b", emissive: new THREE.Color("#101214") })));
     fill.position.set(ox + P.x, -P.depth, P.z); pit.add(fill); }
   const cage = cageGroup(); cage.position.set(ox + PIT.x, -PIT.depth, PIT.z); pit.add(cage);
   // the sarcophagus: a plinth, the marble chest, its +x end panel (taken off by the thieves), the lid (shifted by them)
@@ -239,7 +239,10 @@ export const coffinGroup = () => { const g = new THREE.Group(), L = 1.95, H = 0.
   g.add(new THREE.Mesh(body, cloth));
   const lid = new THREE.ExtrudeGeometry(sh, { depth: 0.05, bevelEnabled: false }); lid.rotateX(-Math.PI / 2); lid.scale(0.92, 1, 0.84); lid.translate(0.0, H + 0.04, 0); g.add(new THREE.Mesh(lid, M("lnCoffinLid", "#3e3236")));
   const band = new THREE.ExtrudeGeometry(sh, { depth: 0.03, bevelEnabled: false }); band.rotateX(-Math.PI / 2); band.scale(1.02, 1, 1.04); band.translate(0, H * 0.72, 0); g.add(new THREE.Mesh(band, silver));
-  for (const sz of [-1, 1]) for (const x of [-0.6, 0.0, 0.6]) { const w = x > 0.3 ? wF / 2 : x > -0.3 ? (wH + wT / 2) / 2 + 0.02 : wT / 2 + 0.06, hb = new THREE.TorusGeometry(0.07, 0.014, 6, 12, Math.PI); hb.rotateX(sz > 0 ? Math.PI / 2 : -Math.PI / 2); hb.translate(x, H * 0.45, sz * (w + 0.04)); g.add(new THREE.Mesh(hb, silver)); }
+  // dark iron bar handles flat on the case's sides (the case's half-width at x from its outline), a small loop standing 2.5 cm out
+  const halfW = (x: number) => { const a = [[-L / 2, wT / 2], [L * 0.18, wH], [L / 2, wF / 2 - 0.06]]; for (let i = 0; i < 2; i++) if (x <= a[i + 1][0]) return a[i][1] + (a[i + 1][1] - a[i][1]) * (x - a[i][0]) / (a[i + 1][0] - a[i][0]); return a[2][1]; };
+  const iron = M("lnIron", "#2c2e34");
+  for (const sz of [-1, 1]) for (const x of [-0.55, 0.0, 0.55]) { const hb = new THREE.TorusGeometry(0.07, 0.013, 6, 12, Math.PI); hb.scale(1, 0.32, 1); hb.rotateX(sz > 0 ? Math.PI / 2 : -Math.PI / 2); hb.translate(x, H * 0.45, sz * (halfW(x) + 0.012)); g.add(new THREE.Mesh(hb, iron)); }
   return noInk(g); };
 
 /** the steel cage (origin on the floor under its middle): a box of flat steel bars round the coffin, open to show it inside */

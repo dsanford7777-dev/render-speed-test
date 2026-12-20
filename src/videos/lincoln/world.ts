@@ -79,7 +79,7 @@ export const OUT: Record<string, Who> = {
   oldfleet: who(H({ jacket: "#7a7a74", pants: "#4a4a4e", boots: "#2a2a2a", hat: "hair", hair: "#b8b4ae", browCol: "#8e8a86", skin: "#eec4a0", buttons: "#5a5a56", shirt: "#f4f0e6", tie: "#5a2a22", sleeve: "#7a7a74", glasses: true }) as Outfit, 9018, "oldfleet"),
   man: who({ jacket: "#5a5a5a", pants: "#5a5a5a", boots: "#2a1e18", hat: "hair", hair: "#3a2a20" } as Outfit, 999, "man"),
 };
-for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.noseOut = true; if (w.o.hat === "cap" || w.o.hat === "visor" || w.o.hat === "sunvisor") { w.o.browLow = true; w.o.browUnderBrim = true; } }
+for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.noseOut = true; if (w.o.hat === "cap" || w.o.hat === "visor" || w.o.hat === "sunvisor") { w.o.browLow = true; w.o.browUnderBrim = true; if (w.o.hat === "cap") { w.o.browY = 11; if (!w.o.browCol && w.o.hair) w.o.browCol = w.o.hair; } } }
 
 const SUc = 0.00216;
 const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
