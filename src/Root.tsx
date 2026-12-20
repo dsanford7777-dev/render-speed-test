@@ -62,6 +62,7 @@ import { Yerkes, YERKES_FRAMES } from "./videos/yerkes/Yerkes";
 import { Fdny, FDNY_FRAMES } from "./videos/fdny/Fdny";
 import { Hibbing, HIBBING_FRAMES } from "./videos/hibbing/Hibbing";
 import { Santatown, SANTATOWN_FRAMES } from "./videos/santatown/Santatown";
+import { Lincoln, LINCOLN_FRAMES } from "./videos/lincoln/Lincoln";
 import { Virginia, VIRGINIA_FRAMES } from "./videos/virginia/Virginia";
 import { Blimp, BLIMP_FRAMES } from "./videos/blimp/Blimp";
 import { OldMan, OLDMAN_FRAMES } from "./videos/oldman/OldMan";
@@ -180,6 +181,7 @@ const YerkesPadded = padded(Yerkes);
 const FdnyPadded = padded(Fdny);
 const HibbingPadded = padded(Hibbing);
 const SantatownPadded = padded(Santatown);
+const LincolnPadded = padded(Lincoln);
 const VirginiaPadded = padded(Virginia);
 const BlimpPadded = padded(Blimp);
 const OldManPadded = padded(OldMan);
@@ -356,6 +358,8 @@ export const Root: React.FC = () => (<>
   <Composition id="HibbingPadded" component={HibbingPadded} durationInFrames={HIBBING_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Santatown" component={Santatown} durationInFrames={SANTATOWN_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="SantatownPadded" component={SantatownPadded} durationInFrames={SANTATOWN_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Lincoln" component={Lincoln} durationInFrames={LINCOLN_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="LincolnPadded" component={LincolnPadded} durationInFrames={LINCOLN_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Virginia" component={Virginia} durationInFrames={VIRGINIA_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="VirginiaPadded" component={VirginiaPadded} durationInFrames={VIRGINIA_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Blimp" component={Blimp} durationInFrames={BLIMP_FRAMES} fps={30} width={1080} height={1920} />
