@@ -1,0 +1,201 @@
+{{Short description|Cabinet formed after the 2026 election}}
+{{pp-extended|small=yes}}
+{{Use dmy dates|date=December 2026}}
+{{Infobox government cabinet
+| cabinet_name = Eisenkot government
+| cabinet_number = 38th
+| jurisdiction = [[Israel]]
+| flag = Flag of Israel.svg
+| flag_border = true
+| incumbent = Incumbent
+| image =
+| caption = Ministers of the government with President Herzog
+| date_formed = {{Start date|2026|12|10|df=y}}
+| date_dissolved = <!-- {{End date|YYYY|MM|DD|df=y}} -->
+| state_head_title = [[President of Israel|President]]
+| state_head = [[Isaac Herzog]]
+| government_head_title = [[Prime minister of Israel|Prime minister]]
+| government_head = [[Gadi Eisenkot]]
+| deputy_government_head_title = <!--[[Alternate Prime Minister of Israel|Alternate prime minister]]-->
+| deputy_government_head = 
+| members_number = 23<ref name="toi9dec"/>
+| political_party = {{ubl|[[Yashar (political party)|Yashar]]|[[Yesh Atid |Yesh Atid]]|[[The Democrats (Israel)|The Democrats]]|[[Yisrael Beiteinu]]|[[United Torah Judaism]]{{efn|name=UTJ|The [[United Torah Judaism]] is an alliance of three parties: [[Degel HaTorah]], [[Agudat Yisrael]], and [[Homat Torat Yisrael]]. Only Degel HaTorah and Agudat Yisrael joined the government.}}}}
+| legislature_status = [[Minority government|Minority]] [[Coalition government|coalition]]<br />with external support from [[Ra'am]]{{efn|Without a formal [[confidence and supply]] deal.}}
+| opposition_cabinet = 
+| opposition_party = {{ubl|[[Likud]]|[[Joint List]]{{efn|Abstained on the vote for formation of the government.<ref>{{cite news|url=https://www.ynetnews.com/article/bksdxy5lxg|title=After helping oust Netanyahu, Israel’s Arab parties face a new test under Eisenkot|date=12 December 2026|first=Einav |last=Halabi| website=[[Ynet]]}}</ref>}}|[[Otzma Yehudit]]|[[Shas]]|[[Religious Zionist Party]]|[[Homat Torat Yisrael]]{{efn|name=UTJ}}|[[Bennett 2026]]|[[Zehut]]}}
+| opposition_leader = ''TBD''
+| election = [[2026 Israeli legislative election|2026 Knesset election]]
+| legislature_term = [[List of members of the twenty-sixth Knesset|26th Knesset]]
+| incoming_formation = 
+| outgoing_formation = 
+| predecessor = [[Thirty-seventh government of Israel|37th government]]
+| successor = 
+}}
+
+The '''thirty-eighth government of Israel''' is the current [[cabinet of Israel]], formed on 10 December 2026 following the [[2026 Israeli legislative election]]. It is led by [[Gadi Eisenkot]], the current [[prime minister of Israel]] and leader of [[Yashar (political party)|Yashar]].
+
+== Background ==
+The bloc of parties supporting [[Benjamin Netanyahu]]'s [[thirty-seventh government of Israel]] won 64 seats in the [[2022 Israeli legislative election]] compared to the parties which had formed the [[thirty-sixth government of Israel|previous cabinet]], which won 54 seats.<ref>{{Cite web|title=Israel election: Final results show Netanyahu bloc at 64 seats |work=[[I24NEWS]] |date=3 November 2022 |url=https://www.i24news.tv/en/news/israeli-elections/1667497728-israel-election-final-results-show-netanyahu-bloc-at-64-seats|access-date=4 December 2026}}</ref>
+
+== Government formation ==
+{{Main|2026 Israeli government formation}}
+
+After the 27 October [[2026 Israeli legislative election|2026 election]], in which neither [[Benjamin Netanyahu]]'s right-wing bloc nor the anti-Netanyahu opposition won an outright majority,<ref name="Website-1">{{Cite web |last=Da Silva |first=Chantal |title=Israel's final election results show neither Netanyahu nor rival can immediately form government |work=[[NBC News]] |date=29 October 2026 |url=https://www.nbcnews.com/world/israel/israels-final-election-results-show-neither-netanyahu-rival-can-immedi-rcna606290 }}</ref> President [[Isaac Herzog]] granted [[Yashar (political party)|Yashar]] leader [[Gadi Eisenkot]] the mandate to form a government on 8 November,<ref>{{cite web|title=Receiving mandate to form government, Eisenkot acknowledges task 'requires creative and unconventional political moves'|url=https://www.timesofisrael.com/liveblog_entry/receiving-mandate-to-form-government-eisenkot-acknowledges-task-requires-creative-and-extraordinary-political-moves/|work=[[The Times of Israel]]|access-date=8 November 2026|date=8 November 2026|last=Karmel|first=Ariela|archive-url=https://web.archive.org/web/20261108162220/https://www.timesofisrael.com/liveblog_entry/receiving-mandate-to-form-government-eisenkot-acknowledges-task-requires-creative-and-extraordinary-political-moves/|archive-date=8 November 2026|url-status=live}}</ref> after he received a majority of 67 of 120 recommendations compared to Netanyahu's 46.<ref>{{cite web |title=Eisenkot secures 67 recommendations, nears mandate to form Israel's next government |url=https://www.ynetnews.com/article/ryuqebc6zg |work=[[ynet]] |access-date=5 December 2026 |date=5 November 2026 |last=Ettinger |first=Amir |archive-url=https://web.archive.org/web/20261105182500/https://www.ynetnews.com/article/ryuqebc6zg |archive-date=5 November 2026 |url-status=live }}</ref>
+
+During his 28-day mandate, Eisenkot reached coalition agreements with [[Yisrael Beiteinu]],<ref>{{cite web|title=Crisis in Eisenkot bloc: Liberman agrees to sign coalition deal, Golan halts talks|url=https://www.ynetnews.com/article/r1k4gdxy7e|work=[[ynet]]|access-date=24 November 2026|date=24 November 2026|last1=Azulay|first1=Moran|archive-url=https://web.archive.org/web/20261124231826/https://www.ynetnews.com/article/r1k4gdxy7e|archive-date=24 November 2026|url-status=live}}</ref> [[The Democrats (Israel)|The Democrats]],<ref name="toi26nov">{{cite web|title=Eisenkot edges closer to government as his party announces coalition deal with Democrats|url=https://www.timesofisrael.com/eisenkot-edges-closer-to-government-as-his-party-announces-coalition-deal-with-democrats/|work=[[The Times of Israel]]|access-date=30 November 2026|date=26 November 2026|last1=Karmel|first1=Ariela|last2=Levaton|first2=Stav|archive-url=https://web.archive.org/web/20261128193158/https://www.timesofisrael.com/eisenkot-edges-closer-to-government-as-his-party-announces-coalition-deal-with-democrats/|archive-date=28 November 2026|url-status=live}}</ref> [[Together (Israel)|Together]],<ref>{{cite web|title=Who will hold the key positions in Israel's new government? Inside Eisenkot's emerging cabinet lineup|url=https://www.i24news.tv/en/news/israel/politics/artc-eisenkot-seals-change-bloc-coalition-pacts-as-emerging-cabinet-lineup-takes-shape|work=[[I24NEWS]]|access-date=1 December 2026|date=1 December 2026}}</ref> and the ultra-Orthodox [[United Torah Judaism]],<ref name="tjp9dec">{{Cite web|url=https://www.jpost.com/israel-news/article-917592|title=Eisenkot set to become Israel's next prime minister as Yashar, UTJ seal coalition agreement|work=The Jerusalem Post|date=9 December 2026|language=en|access-date=9 December 2026|last1=Neev |first1=Keshet}}</ref> reversing demands on [[Haredi conscription in Israel|Haredi conscription]].<ref>{{Cite web|url=https://www.jpost.com/israel-news/politics-and-diplomacy/article-917476|title=Gadi Eisenkot edges closer to government as UTJ's top rabbis greenlight coalition deal|work=The Jerusalem Post|date=8 December 2026|language=en|access-date=8 December 2026|last1=Neev |first1=Keshet |last2=Genn |first2=James}}</ref> After Together head [[Naftali Bennett]] declined to back an emerging coalition over outside Arab parliamentary support and Haredi conscription,<ref>{{cite news |title=Bennett upends coalition talks, ruling out Joint List and demanding UTJ compromise on draft |url=https://www.timesofisrael.com/bennett-rules-out-minority-govt-reliant-on-joint-list-sets-demands-for-enlistment-opposed-by-utj/ |work=The Times of Israel |access-date=7 December 2026|date=3 December 2026|last1=Karmel |first1=Ariela|last2=Levaton |first2=Stav}}</ref> the 12-seat alliance fractured, with [[Yesh Atid]]'s five members expected to form a separate faction and the rest of Bennett's faction expected to merge into Yashar.<ref>{{cite news |title=All six members of Bennett's B'Yachad to join Yashar, bringing it even with Likud |url=https://www.timesofisrael.com/all-six-members-of-bennetts-byachad-to-join-yashar-bringing-it-even-with-likud/ |work=The Times of Israel |date=6 December 2026 |access-date=12 December 2026}}</ref> Eisenkot also held national unity talks with [[Likud]], but they failed to reach an agreement.<ref>{{cite web|title=Eisenkot Rejects Netanyahu Unity Offer |url=https://www.jfeed.com/news-israel/eisenkot-netanyahu-unity-government-pressure|work=JFeed|access-date=8 December 2026|date=5 December 2026}}</ref>
+
+On 10 December 2026, Eisenkot became the [[Prime Minister of Israel|prime minister]] and established the 38th government of Israel by assembling a [[minority government]] comprising Yashar, Yisrael Beiteinu, The Democrats, Yesh Atid, and United Torah Judaism in a 58–50 confidence vote, with [[Ra'am]] voting in favor from outside the coalition and the [[Joint List]] abstaining.<ref>{{Cite web |date=10 December 2026 |title=Gadi Eisenkot becomes Israel's PM as Knesset approves Israel's 38th government |url=https://www.jpost.com/israel-news/politics-and-diplomacy/article-917786 |access-date=11 December 2026 |website=The Jerusalem Post|first=Keshet|last=Neev}}</ref>
+
+{| class="wikitable" style="text-align:center; font-size:95%;"
+|+ 38th Government confirmation vote
+|-
+! colspan="2" style="width:150px;"| Ballot →
+! 10 December 2026
+|-
+! colspan="2"| Required majority →
+| Simple {{tick|15}}
+|-
+! style="width:1px; background:green;"|
+| style="text-align:left;"| {{Collapsible list
+| title = <span style="font-weight:normal;">'''Yes'''</span>|• [[Yashar (political party)|Yashar]] (20)|• [[B'Yachad (political alliance)|B'Yachad]] (11){{efn|name="Bennett"}}|• [[The Democrats (Israel)|Democrats]] (8)|• [[Ra'am]] (8)|• [[Yisrael Beiteinu]] (6)|• [[United Torah Judaism]] (5){{efn|name=UTJ}}
+}}
+| {{Composition bar|58|120|green|width=125px}}
+|-
+! style="width:1px; background:red;"|
+| style="text-align:left;"| {{Collapsible list
+| title = <span style="font-weight:normal;">'''No'''</span>|• [[Likud]] (26)|• [[Otzma Yehudit]] (7)|• [[Shas]] (6)|• [[Religious Zionist Party|RZP]] (5)|• [[United Torah Judaism]] (2){{efn|name=UTJ}}|• [[Yashar (political party)|Yashar]] ([[Elyasaf Peretz|1]]){{efn|[[Elyasaf Peretz]] bolted from the party line and voted against the formation of the government.}}|• [[B'Yachad (political alliance)|B'Yachad]] ([[Naftali Bennett|1]]){{efn|name="Bennett"|Party leader [[Naftali Bennett]] parted ways from other members of [[B'Yachad (political alliance)|B'Yachad]] and voted against the formation of the government.}}|• [[Yisrael Beiteinu]] ([[Sharon Sharabi|1]]){{efn|[[Sharon Sharabi]] bolted from the party line and voted against the formation of the government.}}|• [[Zehut]] ([[Moshe Feiglin|1]])
+}}
+| {{Composition bar|50|120|red|width=125px}}
+|-
+! style="color:inherit;background:gray;"|
+| style="text-align:left;"| {{Collapsible list | title = <span style="font-weight:normal;">'''Abstention'''</span>
+| • [[Joint List]] (11)
+}}
+| {{Composition bar|11|120|gray|width=125px}}
+|-
+! style="color:inherit;background:black;"|
+| style="text-align:left;"| {{Collapsible list
+| title = <span style="font-weight:normal;">'''Absent'''</span>|• [[Likud]] ([[Nir Barkat|1]]){{efn|[[Nir Barkat]] bolted from the party line and left the building to avoid casting a party line vote against the government.<ref>{{cite news|url=https://www.i24news.tv/en/news/israel/politics/artc-nir-barkat-leaves-knesset-after-calling-on-netanyahu-to-resign-as-likud-leader|title=Nir Barkat leaves Knesset after calling on Netanyahu to resign as Likud leader|website=[[i24News]]|date=10 December 2026 }}</ref>}}
+}}
+| {{Composition bar|1|120|black|width=125px}}
+|}
+
+== Members of government ==
+
+=== Ministers ===
+The following are the ministers of the 38th Israeli government.<ref name="toi9dec">{{Cite news |title=Meet the 23 ministers in Gadi Eisenkot's emerging government |url=https://www.timesofisrael.com/meet-the-25-ministers-in-gadi-eisenkots-emerging-government/ |access-date=12 December 2026|date=9 December 2026 |work=The Times of Israel |language=en-US |issn=0040-7909|last1=Horovitz|first1=Michael}}</ref><ref name="toi9decmp">{{Cite news |title= UTJ's Porush vows not to take cabinet post without law regulating yeshiva students' status |url=https://www.timesofisrael.com/meet-the-25-ministers-in-gadi-eisenkots-emerging-government/ |access-date=12 December 2026|date=10 December 2026 |work=The Times of Israel |language=en-US |last1=Levaton|first1=Stav}}</ref><ref>{{Cite web |title=Thirty-Eighth Government |url=https://main.knesset.gov.il/EN/mk/government/Pages/governments.aspx?govId=38 |access-date=10 December 2026 |website=Knesset.gov.il}}</ref><ref>{{Cite web |title=הממשלה השלושים ושמונה |url=https://www.gov.il/he/pages/gov38 |access-date=10 December 2026 |website=Prime Minister's Office |publisher=gov.il|language=he}}</ref><ref>{{Cite news |title=Lapid Confirms: Deborah Sharfian-Bachar to Serve as Deputy Foreign Minister |url=https://www.ynetnews.com/article/nvounyppt |access-date=9 December 2026|date=11 December 2026 |work=ynet |language=en-US |last1=Azulay|first1=Moran}}</ref> The cabinet includes a record ten women among its 23 ministers (43 percent), surpassing the previous high of nine set by the [[thirty-sixth government of Israel]], and features [[Liran Avishar Ben-Horin]] as first female minister of finance.<ref>{{Cite news |title=Eisenkot's government sets record with ten female ministers |url=https://www.thejc.com/news/israel/eisenkots-government-sets-record-with-ten-female-ministers-dwmq2wj1 |access-date=15 December 2026 |date=11 December 2026 |work=The Jewish Chronicle|first=Melanie|last=Swan |language=en-GB}}</ref>
+
+{| class="wikitable sortable"
+|-
+!Portfolio
+!Minister
+!colspan=2|Party
+|-
+|[[Prime Minister of Israel|Prime Minister]]<br />[[Ministry of Interior (Israel)|Minister of Interior]]{{efn|name=fn1|Reserved for a member of the [[Shas]] party should the party decide to join the government.}}<br />[[Ministry of Religious Services|Minister of Religious Affairs]]{{efn|name=fn1}}<br />[[Ministry of Jerusalem Affairs (Israel)|Minister of Jerusalem,]] [[Ministry for the Development of the Periphery, the Negev and the Galilee|the Negev, the Galilee,]] [[Ministry of Jerusalem Affairs (Israel)|and Jewish Tradition]]{{efn|The expanded ministry is reserved for UTJ MK [[Meir Porush]], but has said he would not take the position until there is passed legislation, in regards to regulating the status of yeshiva students.<ref name="toi9decmp"/>}}
+|[[Gadi Eisenkot]]|| bgcolor="{{party color|Yashar (political party)}}" | ||[[Yashar (political party)|Yashar]]
+|-
+|[[Acting Prime Minister of Israel|Acting Prime Minister]]{{efn|Is designated next in line to serve as an "Acting Prime Minister", in the event Eisenkot is abroad or unable to perform his duties.}}<br />[[Ministry of Defense (Israel)|Minister of Defense]]
+||[[Avigdor Lieberman]]|| bgcolor="{{party color|Yisrael Beiteinu}}" | ||[[Yisrael Beiteinu]]
+|-
+|[[Deputy leaders of Israel|Deputy Prime Minister]]<br />[[Ministry of Internal Security (Israel)|Minister of Public Security]]
+|[[Yair Golan]]|| style="background:{{party color|The Democrats (Israel)}}" | ||[[The Democrats (Israel)|Democrats]]
+|-
+|[[Deputy leaders of Israel|Deputy Prime Minister]]<br />[[Minister without portfolio#Israel|Minister without portfolio]]{{efn|name=fn2|Minister within the [[Prime Minister's Office (Israel)|Prime Minister's Office]].}}
+|[[Yoram Cohen]]|| bgcolor="{{party color|Yashar (political party)}}" | ||[[Yashar (political party)|Yashar]]
+|-
+|[[Ministry of Agriculture and Food Security (Israel)|Minister of Agriculture and Food Security]]||[[Elazar Stern]]||bgcolor={{party color|Yashar (political party)}}| ||[[Yashar (political party)|Yashar]]
+|-
+|[[Ministry of Aliyah and Integration|Minister of Aliyah, Integration,]] and [[Ministry of Diaspora Affairs and Combating Antisemitism|Diaspora Affairs]]||[[Alex Kushnir]]{{efn|Not a Member of Knesset.}}||bgcolor={{party color|Yisrael Beiteinu}}| ||[[Yisrael Beiteinu]]
+|-
+|[[Ministry of Communications (Israel)|Minister of Communications]]||[[Efrat Rayten]]{{efn|name=Norwegian|Resigned from the [[Knesset]] under the provisions of the [[Norwegian Law (Israel)|Norwegian Law]]}}|| style="background:{{party color|The Democrats (Israel)}}" | ||[[The Democrats (Israel)|Democrats]]
+|-
+|[[Ministry of Construction and Housing|Minister of Construction and Housing]]||[[Yitzhak Goldknopf]]{{efn|name=Norwegian}}|| style="background:{{party color|United Torah Judaism}}" | ||[[United Torah Judaism]]
+|-
+|[[Ministry of Culture and Sport (Israel)|Minister of Culture and Sport]]{{efn|Responsible for a newly-formed Democracy Directorate.}}||[[Gilad Kariv]]{{efn|name=Norwegian}}|| style="background:{{party color|The Democrats (Israel)}}" | ||[[The Democrats (Israel)|Democrats]]
+|-
+|[[Ministry of Settlement and National Missions|Minister of Directorates and Settlement]]{{efn|Responsible for the [[Tkuma Directorate]].}}||[[Oshrat Gani Gonen]]||bgcolor={{party color|Yashar (political party)}}| ||[[Yashar (political party)|Yashar]]
+|-
+|[[Ministry of Economy (Israel)|Minister of Economy and Industry]]||[[Shaul Meridor]]||bgcolor={{party color|Yashar (political party)}}| ||[[Yashar (political party)|Yashar]]
+|-
+|[[Ministry of Education (Israel)|Minister of Education]]||[[Adi Altschuler]]||bgcolor={{party color|Yashar (political party)}}| ||[[Yashar (political party)|Yashar]]
+|-
+|[[Ministry of Energy and Infrastructure (Israel)|Minister of Energy and Infrastructure]]||[[Orit Farkash-Hacohen]]||bgcolor={{party color|Yashar (political party)}}| ||[[Yashar (political party)|Yashar]]
+|-
+|[[Ministry of Environmental Protection (Israel)|Minister of Environmental Protection]]||[[Noam Tibon]]||bgcolor={{party color|Yesh Atid}}| ||[[Yesh Atid]]
+|-
+|[[Ministry of Finance (Israel)|Minister of Finance]]||[[Liran Avishar Ben-Horin]]||bgcolor={{party color|Yashar (political party)}}| ||[[Yashar (political party)|Yashar]]
+|-
+|[[Ministry of Foreign Affairs (Israel)|Minister of Foreign Affairs]]||[[Yair Lapid]]||bgcolor={{party color|Yesh Atid}}| ||[[Yesh Atid]]
+|-
+|[[Ministry of Health (Israel)|Minister of Health]]||[[Eitan Ginzburg]] ||bgcolor={{party color|Yashar (political party)}}| ||[[Yashar (political party)|Yashar]]
+|-
+|[[Jerusalem Affairs and Heritage Minister of Israel|Minister of Heritage, National Resilience, and Social Cohesion]]{{efn|Ministry's responsibilities include issues relating to the commemorations of the 7 October 2023 [[October 7 attacks|massacre]] and ensuing war.}}
+||[[Shira Shapira]]||bgcolor={{party color|Yashar (political party)}}| ||[[Yashar (political party)|Yashar]]
+|-
+|[[Ministry of Science, Technology and Space|Minister of Innovation, Science, and Technology]]||[[Tair Ifergan]]||bgcolor={{party color|Yashar (political party)}}| ||[[Yashar (political party)|Yashar]]
+|-
+|[[Ministry of Justice (Israel)|Minister of Justice]]||[[Oded Forer]]{{efn|name=Norwegian}}||bgcolor={{party color|Yisrael Beiteinu}}| ||[[Yisrael Beiteinu]]
+|-
+|[[Ministry of Tourism (Israel)|Minister of Tourism]]||[[Meirav Ben-Ari]]{{efn|Also serves as the liaison minister between the government and the Knesset.}}||bgcolor={{party color|Yesh Atid}}| ||[[Yesh Atid]]
+|-
+|[[Ministry of Transport and Road Safety|Minister of Transport and Road Safety]]||[[Keren Terner]]||bgcolor={{party color|Yashar (political party)}}| ||[[Yashar (political party)|Yashar]]
+|-
+|[[Ministry of Welfare and Social Affairs|Minister of Welfare and Social Affairs]]{{efn|Expanded ministry that absorbed the [[Labor Minister of Israel|Labor]] and [[Ministry for Social Equality|Social Equality]] ministries.}}||[[Naama Lazimi]]{{efn|name=Norwegian}}|| style="background:{{party color|The Democrats (Israel)}}" | ||[[The Democrats (Israel)|Democrats]]
+|}
+
+===Deputy ministers===
+The following are the deputy ministers of the 38th Israeli government.<ref>{{Cite news |first1=Jeremy |last1=Sharon |first2=Lazar |last2=Berman |first3=Ariela |last3=Karmel |title=Eisenkot holds first meeting with AG, whom Netanyahu government tried to fire |url=https://www.timesofisrael.com/eisenkot-holds-first-meeting-with-ag-who-had-bitter-ties-with-last-government/ |date=14 December 2026 |access-date=15 December 2026 |work=[[The Times of Israel]] }}</ref>
+{| class="wikitable sortable"
+|-
+!Portfolio
+!Minister
+!colspan=2|Party
+|-
+| [[Ministry of Defense (Israel)|Deputy Minister of Defense]]||[[Hamad Amar]]||bgcolor={{party color|Yisrael Beiteinu}}| ||[[Yisrael Beiteinu]]
+|-
+| [[Ministry of Education (Israel)|Deputy Minister of Education]]||[[Moshe Rosenthal (politician)|Moshe Rosenthal]]||bgcolor={{party color|United Torah Judaism}}| ||[[United Torah Judaism]]
+|-
+| [[Ministry of Finance (Israel)|Deputy Minister of Finance]]||[[Bruria Naim Erman]]||bgcolor={{party color|Yashar (political party)}}| ||[[Yashar (political party)|Yashar]]
+|-
+| [[Ministry of Foreign Affairs (Israel)|Deputy Minister of Foreign Affairs]]||[[Deborah Sharifian Bachar]]||bgcolor={{party color|Yashar (political party)}}| ||[[Yashar (political party)|Yashar]]
+|-
+| [[Ministry of Interior (Israel)|Deputy Minister of Interior]]||[[Ya'akov Asher]]||bgcolor={{party color|United Torah Judaism}}| ||[[United Torah Judaism]]
+|-
+| [[Prime Minister's Office (Israel)|Deputy Minister in the Prime Minister's office]]||[[Kamil Abu Rokon]]||bgcolor={{party color|Yashar (political party)}}| ||[[Yashar (political party)|Yashar]]
+|-
+| [[Ministry of Public Security (Israel)|Deputy Minister of Public Security]]||[[Nimrod Sheffer]]||bgcolor={{party color|The Democrats (Israel)}}| ||[[The Democrats (Israel)|Democrats]]
+|}
+
+== Policy ==
+On 11 December 2026, the day after the government's formation, Defense Minister [[Avigdor Lieberman]] renewed the policy of [[administrative detention]] against [[Israeli settler violence|Israeli settlers who are suspected of committing violent acts against Palestinians]]. Lieberman's predecessor, [[Israel Katz]], had suspended such administrative detentions two years earlier.<ref>{{cite news|title=Liberman renews administrative detention for extremist Jews to tackle settler violence|url=https://www.timesofisrael.com/liberman-renews-administrative-detention-for-extremist-jews-to-tackle-settler-violence/|date= 11 December 2026|first=Emanuel |last=Fabian|website=[[The Times of Israel]]}}</ref> On 14 December 2026, the cabinet unanimously approved establishing a five-member [[State Commission of Inquiry into the October 7, 2023 Massacre|state commission of inquiry]] into the [[October 7 attacks]], mandated to examine Israeli policy and military decisions from 26 August 2014 to 26 January 2026.<ref>{{Cite web |title=Gov’t unanimously approves October 7 state commission of inquiry, 1,164 days since massacre |url=https://www.jpost.com/israel-news/politics-and-diplomacy/article-918093 |work=The Jerusalem Post|first1=Keshet|last1=Neev|first2=Sarah|last2=Ben-Nun|first3=Jonah|last3=Davidov |date=14 December 2026 |access-date=14 December 2026}}</ref>
+
+On 16 December 2026, the new government approved the construction of 3,000 houses in 19 [[West Bank settlements|settlements]] in the [[Israeli occupation of the West Bank|occupied West Bank]],<ref>{{Cite news |last=Magid |first=Jacob |title=In a first under Eisenkot, Israel advances plans for over 3,000 settlement homes |url=https://www.timesofisrael.com/israel-greenlights-new-settlement-construction-for-first-time-under-eisenkot-government/|date=16 December 2026 |access-date=17 December 2026 |work=The Times of Israel |language=en-US |issn=0040-7909}}</ref><ref>{{Cite news |last=Knell |first=Yolande |date=17 December 2026 |title=Israel's new government condemned for advancing plans for 3,000 settler homes |url=https://www.bbc.com/news/articles/c5gm3327y983o |access-date=18 December 2026 |work=BBC |language=en-GB}}</ref> and gave "official status to three [[Israeli outpost|outposts]]".<ref>{{Cite web |last=Graham-Harrison |first=Emma |date=16 December 2026 |title=Israel approves new settlement expansion in occupied West Bank |url=https://www.theguardian.com/world/2026/dec/16/israel-settlement-expansion-west-bank-eisenkot-government |website=The Guardian}}</ref>
+
+== Aftermath ==
+=== Riots ===
+==== 12 December – Tel Aviv ====
+Three days after the Eisenkot government was sworn into office, pro- and anti-Eisenkot supporters  held duelling rallies in [[Tel Aviv]].  Former prime minister Netanyahu had called for his supporters to "flood the streets." The anti-Eisenkot rally became a [[riot]], with rioters blocking [[Highway 20 (Israel)|Highway 20]] for hours. One vehicle's windshield was broken. In addition, 32 protestors were arrested, and five police officers were wounded. The protestors yelled various [[anti-Arab]] chants, including "[[Death to Arabs]]", "Death to Terrorists", "[[May Your Village Burn]]" and "[[Ahmad Tibi]] is Dead."<ref>{{cite web|title=32 arrested as right-wing protest blocks Tel Aviv highway for 5 hours; Netanyahu: ‘We’re just getting started’|url=https://www.timesofisrael.com/30-arrested-as-right-wing-protest-blocks-tel-aviv-highway-for-5-hours-netanyahu-were-just-getting-started/|work=[[The Times of Israel]]|access-date=16 December 2026|date=13 December 2026|last=Lehmann|first=Noam}}</ref>
+
+==== 15 December – Jerusalem ====
+300 protestors gathered at [[Chords Bridge]] in [[Jerusalem]], with some of them attacking Arabs; the windows of an Arab woman's car was smashed, while an Arab bus driver was attacked. A [[Wolt]] delivery driver was also attacked, but police successfully intervened. "At least" four protestors were arrested.<ref>{{cite web|title=Right-wing rioters attack Arab Israelis as anti-gov't protest in Jerusalem turns violent|url=https://www.jpost.com/israel-news/article-918347|work=[[The Jerusalem Post]]|access-date=18 December 2026|date=16 December 2026|last=Ran|first=Hodaya}}</ref>
+
+==== 16 December – Kiryat Ata and Nahariya ====
+A protestor was hit by a car in [[Kiryat Ata]].<ref>{{cite web|title=Teen Protester: "He Threw Me Off the Car"|url=https://www.jfeed.com/news-israel/kiryat-ata-protest-teen-hit-by-car|work=JFeed|access-date=18 December 2026|date=17 December 2026|last=Fleming|first=Eliana}}</ref> An Arab bus driver was also attacked.<ref>{{cite web|title=Police arrest driver suspected of running over protester, 18 detained over northern protests|url=https://www.jpost.com/israel-news/article-918456|work=[[The Jerusalem Post]]|access-date=18 December 2026|date=17 December 2026|last=Etiel|first=Yoav}}</ref> 18 people were arrested in total, in both Kiryat Ata and [[Nahariya]].<ref>{{cite web|title=Anti-government rioters target Arab drivers in north; Golan slams ‘Jewish terror’|url=https://www.timesofisrael.com/anti-government-rioters-target-arab-drivers-in-north-golan-slams-jewish-terror/|work=The Times of Israel|access-date=18 December 2026|date=17 December 2026|last=Lehmann|first=Noam}}</ref>
+
+== Notes ==
+{{notelist}}
+
+== References ==
+{{reflist}}
+
+{{Current government of Israel}}
+{{Israeli governments}}
+
+[[Category:2026 establishments in Israel]]
+[[Category:2020s in Israeli politics]]
+[[Category:Cabinets established in 2026]]
+[[Category:Governments of Israel| 38]]
+[[Category:Gadi Eisenkot]]
+[[Category:Yair Lapid]]
+[[Category:Avigdor Lieberman]]
+[[Category:Current governments in Asia|Israel]]
