@@ -1,8 +1,27 @@
 [
   {
     "channel": "ai",
-    "videoId": "EsN6Dgzqn_Y",
+    "videoId": "1A2v6n0o7pk",
+    "action": "replace_text",
+    "find": "youtu.be/2E5G29lUAnw",
+    "replace": "youtu.be/GiklenyQN08"
+  },
+  {
+    "channel": "ai",
+    "videoId": "2E5G29lUAnw",
     "action": "delete",
-    "title": "A Pope Caught Christians Bowing to the Sun. 4 AIs Ruled on It #ai #shorts"
+    "title": "4 AIs Drafted College Football Dream Teams, Then Played for a Title #ai #shorts"
+  },
+  {
+    "channel": "ai",
+    "videoId": "aIHD4672-Cw",
+    "action": "delete",
+    "title": "Grok Waited Until the Last Pick to Draft a Defense #ai #shorts"
+  },
+  {
+    "channel": "ai",
+    "videoId": "31Me1TU1JXY",
+    "action": "delete",
+    "title": "The Punt Worked. Then GPT Went 96 Yards. #ai #shorts"
   }
 ]
