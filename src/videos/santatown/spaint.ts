@@ -83,10 +83,24 @@ export const garlandTex = () => ctex("stGarland", 1024, 160, (g) => {
     for (const t of [0.25, 0.5, 0.75]) { const x = x0 + 10 + t * 236, y = 30 + 4 * t * (1 - t) * 120 * 0.8 + 18; g.fillStyle = ["#d8322a", "#e0b030", "#d8322a"][Math.round(t * 4) % 3]; g.beginPath(); g.arc(x, y, 13, 0, 6.3); g.fill(); g.strokeStyle = "#120c16"; g.lineWidth = 3; g.stroke(); }
     g.fillStyle = "#c8222a"; g.beginPath(); g.moveTo(x0 + 10, 30); g.lineTo(x0 - 18, 10); g.lineTo(x0 - 18, 50); g.closePath(); g.fill(); g.beginPath(); g.moveTo(x0 + 10, 30); g.lineTo(x0 + 38, 10); g.lineTo(x0 + 38, 50); g.closePath(); g.fill(); }
 });
-/** snowy shingle roof: pale snow with a few darker shingle rows showing at the eaves */
-export const snowRoofTex = () => ctex("stSnowRoof", 256, 256, (g, r) => {
-  g.fillStyle = "#eef2f4"; g.fillRect(0, 0, 256, 256);
-  for (let k = 0; k < 60; k++) { g.fillStyle = `rgba(150,165,180,${0.08 + r() * 0.1})`; g.beginPath(); g.ellipse(r() * 256, r() * 256, 20 + r() * 40, 6 + r() * 8, 0, 0, 6.3); g.fill(); }
+/** a refused application: the handwritten letter with a big red NO stamp across its upper half */
+export const noLetterTex = () => ctex("stLetterNo", 432, 558, (g, r) => {
+  g.fillStyle = "#f4eedc"; g.fillRect(0, 0, 432, 558); g.strokeStyle = "#120c16"; g.lineWidth = 8; g.strokeRect(4, 4, 424, 550);
+  g.strokeStyle = "#2a2a4a"; g.lineWidth = 5; g.lineCap = "round";
+  for (let y = 300; y < 520; y += 34) { g.beginPath(); g.moveTo(50, y); let x = 50; const end = 380 - r() * 60; while (x < end) { x += 14; g.lineTo(x, y + (r() - 0.5) * 8); } g.stroke(); }
+  g.save(); g.translate(216, 150); g.rotate(-0.2);
+  g.strokeStyle = "#d4201c"; g.lineWidth = 16; g.strokeRect(-170, -95, 340, 190); g.lineWidth = 6; g.strokeRect(-150, -77, 300, 154);
+  g.fillStyle = "#d4201c"; g.font = "900 170px Montserrat, 'DejaVu Sans', Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("NO", 0, 8);
+  g.restore();
+});
+/** snow lying on a roof: smooth pale snow, soft blue drifts and a few faint wind ripples along the slope; no tiles, no grid */
+export const snowRoofTex = () => ctex("stSnowRoof2", 512, 512, (g, r) => {
+  const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, "#f2f6f9"); gr.addColorStop(0.5, "#e8eef3"); gr.addColorStop(1, "#f0f4f7");
+  g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
+  for (let k = 0; k < 40; k++) { const x = r() * 512, y = r() * 512, rx = 50 + r() * 90, ry = 10 + r() * 22;
+    for (const dx of [-512, 0, 512]) { g.fillStyle = `rgba(160,180,200,${0.07 + r() * 0.07})`; g.beginPath(); g.ellipse(x + dx, y, rx, ry, 0, 0, 6.3); g.fill(); } }
+  for (let k = 0; k < 24; k++) { const x = r() * 512, y = r() * 512, rx = 40 + r() * 80;
+    for (const dx of [-512, 0, 512]) { g.fillStyle = "rgba(255,255,255,0.45)"; g.beginPath(); g.ellipse(x + dx, y - 5, rx, 6, 0, 0, 6.3); g.fill(); } }
 });
 /** the night sky over the woods: deep blue fading to a paler band at the horizon, small stars */
 export const nightSkyTex = () => ctex("stNightSky", 2048, 1024, (g, r) => {

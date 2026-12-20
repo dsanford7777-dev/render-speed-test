@@ -60,7 +60,7 @@ export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?
   /** in profile: walking (phase) or standing (stand) or seated (sit); mirror = facing -x; carry = hands out to a point */
   side?: { phase: number; mirror: boolean; stride?: number; carry?: V3; carry2?: V3; stand?: boolean; point?: V3; sit?: boolean } };
 /** papers: a handwritten letter (the application, the replies, the senator's message), a child's letter, a newspaper, an envelope */
-export type CardKind = "letter" | "kid" | "news" | "env";
+export type CardKind = "letter" | "kid" | "news" | "env" | "no";
 export type Card = { kind: CardKind; p: V3; spin: number; s: number; flat?: boolean; wall?: boolean };
 export type St3 = {
   light: Light;
@@ -94,7 +94,7 @@ const add = (p: V3, x: number, y: number, z: number): V3 => [p[0] + x, p[1] + y,
 const head = (p: V3, y = 1.5): V3 => add(p, 0, y, 0);
 const PI = Math.PI;
 const camRight = (c: Cam): V3 => { const fx = c.look[0] - c.pos[0], fz = c.look[2] - c.pos[2], l = Math.hypot(fx, fz) || 1; return [-fz / l, 0, fx / l]; };
-export const CARD_W: Record<CardKind, number> = { letter: 0.216, kid: 0.216, news: 0.38, env: 0.24 };
+export const CARD_W: Record<CardKind, number> = { letter: 0.216, kid: 0.216, news: 0.38, env: 0.24, no: 0.216 };
 /** a paper held up in front of a standing figure at p: centred at y, 0.22 m toward the camera; both hands on its side edges */
 const held = (c: Cam, p: V3, kind: CardKind, y = 0.95, s = 1): { card: Card; hw: V3[]; grips: V3[] } => {
   const tx = c.pos[0] - p[0], tz = c.pos[2] - p[2], l = Math.hypot(tx, tz) || 1, cp = add(p, (tx / l) * 0.22, y, (tz / l) * 0.22), r = camRight(c), e = (CARD_W[kind] / 2 - 0.002) * s;
@@ -135,18 +135,17 @@ const std = (s: { a: number; b: number }, f: number, p: V3, side = 0, d = 4, pus
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Santa Claus, Indiana, got its name: the little frame post office on the snowy village street, U.S. MAIL over its porch, the
-  // postmaster on the porch smiling at us; a snowy picket fence along the near kerb (the pill over the roof); a slow push in
-  hookA: (s, f) => { const M = Vg(-1.1, PORCH, 6.7);
-    const cam = move({ pos: Vg(0.2, 1.7, -5.6), look: Vg(0.0, 2.4, 8) }, { pos: Vg(0.15, 1.7, -5.0), look: Vg(0.0, 2.4, 8) }, f, s.a, s.b);
+  // postmaster on the porch (in the rail's gap before the door) smiling at us, close enough to read; no fence; a slow push in
+  hookA: (s, f) => { const M = Vg(-0.3, PORCH, 6.6);
+    const cam = move({ pos: Vg(0.15, 2.3, -2.9), look: Vg(0.0, 2.5, 8) }, { pos: Vg(0.1, 2.3, -2.3), look: Vg(0.0, 2.5, 8) }, f, s.a, s.b);
     return { light: "village", dof: 0.03, focus: head(M), cam,
       people: [P("martin", M, "smile", -0.2, { y0: PORCH, heading: PI })],
-      fg: [{ kind: "picket", p: Vg(1.25, 0, -1.2), w: 2.4 }, { kind: "picket", p: Vg(-1.75, 0, -1.2), w: 2.0 }],
       subjects: [["the post office sign", Vg(0, 3.3, 5.3), 0.3], ["the postmaster", head(M), 0.25]] }; },
   // ...because the Post Office said no...: in an 1850s Post Office Department office, a clerk in a black frock coat behind his
-  // desk holds up a letter, firm (no flag: the 48-star flag belongs to 1931); the desk fills the bottom of the frame
+  // desk holds up a letter stamped NO in red, firm (no flag: the 48-star flag belongs to 1931); the desk fills the bottom of the frame
   hookB: (s, f) => { const C = Rm(0, 0, 2.45);
     const cam = std(s, f, C, 0.3, 3.3);
-    const h = held(cam, C, "letter", HOLD);
+    const h = held(cam, C, "no", HOLD, 1.5);
     return { light: "office", noFlag: true, dof: 0.04, focus: head(C), cam,
       people: [P("clerk", C, "firm", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
       subjects: [["the clerk", head(C), 0.25], ["the letter", h.card.p, 0.05]] }; },
