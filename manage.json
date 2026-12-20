@@ -1,9 +1,9 @@
 [
   {
-    "channel": "shorts",
-    "videoId": "hVtV4zXzdjA",
-    "action": "replace_text",
-    "find": "the New York Times of November 19, 1883",
-    "replace": "the New York Times (November 1883)"
+    "channel": "ai",
+    "videoId": "UkffNQt04sI",
+    "action": "schedule",
+    "title": "Does the Bible Ban Christmas Trees? 4 AIs Read Jeremiah 10 #ai #shorts",
+    "publishAt": "2027-03-01T10:00:00-06:00"
   }
 ]
