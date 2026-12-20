@@ -1,0 +1,1385 @@
+{{Short description|Election to replace Keir Starmer}}
+{{no image carousel}}
+
+{{Use British English|date=May 2026}}
+{{Use dmy dates|date=July 2026}}
+{{About|the leadership election for the UK Labour Party|the leadership election in Wales|2026 Welsh Labour leadership election|the leadership election in Scotland|2026 Scottish Labour leadership election}}
+{{Infobox election
+| election_name = {{nowrap|2026 Labour Party leadership election}}
+| flag_image = 
+| type = presidential
+| ongoing = no
+| previous_election = 2020 Labour Party leadership election (UK)
+| previous_year = 2020
+| next_election = 
+| next_year = 
+| election_date = {{Start and end dates|2026|07|09|2026|07|16|df=yes}}
+| image1 = Official portrait of Andy Burnham MP 2026 (cropped 3x4).jpg
+| candidate1 = '''[[Andy Burnham]]'''
+| popular_vote1 = '''''Unopposed'''''
+| title = Leader
+| before_election = [[Keir Starmer]]
+| after_election = [[Andy Burnham]]
+}}
+The '''2026 Labour Party leadership election''' was triggered by [[Keir Starmer]]'s 22 June 2026 announcement that, due to [[2026 Labour Party leadership crisis|the lack of confidence in his leadership]] by his [[Member of Parliament (United Kingdom)|MPs]], he intended to resign as [[Leader of the Labour Party (UK)|Leader of the Labour Party]] and [[Prime Minister of the United Kingdom]].
+
+[[Andy Burnham]], a minister under [[Tony Blair]] and [[Gordon Brown]] who had been the [[mayor of Greater Manchester]] and previously ran for the Labour leadership in 2010 and 2015, had been tipped since 2025 as a potential leadership challenger to Starmer, but Labour rules dictate that only MPs can stand for the leadership. Burnham was blocked from standing in the [[2026 Gorton and Denton by-election]] (held on 26 February) by the party's [[National Executive Committee of the Labour Party (UK)|National Executive Committee]]. However he stood and won the [[2026 Makerfield by-election]] on 18 June after the constituency's MP, [[Josh Simons]], resigned to allow Burnham to stand. Burnham's by-election victory intensified discussion of a leadership challenge; Starmer announced his resignation four days after the by-election, on the same day that Burnham was sworn in as an MP.
+
+Nominations from MPs opened on 9 July and closed on 16 July. With 379 nominations, Burnham was the only eligible candidate when nominations closed, as he was nominated by over 94% of all Labour MPs, exceeding [[Gordon Brown]]'s 88% of nominations in [[2007 Labour Party leadership election (UK)|2007]]. He was acclaimed as [[Leader of the Labour Party (UK)|Leader of the Labour Party]] on 17 July 2026, and became [[Prime Minister of the United Kingdom|Prime Minister]] three days later, on 20 July 2026. Burnham became the first Labour prime minister who is also a member of the [[Co-operative Party]].
+
+== Background ==
+=== Starmer leadership and premiership ===
+{{See also|Premiership of Keir Starmer}}
+[[File:Approval ratings of Keir Starmer (moving average).svg|thumb|400px|left|Approval ratings of Keir Starmer as Prime Minister]]
+[[Keir Starmer]] was elected Labour leader by winning the [[2020 Labour Party leadership election (UK)|2020 leadership election]]. His party made significant gains at the [[2023 United Kingdom local elections|2023]] and [[2024 United Kingdom local elections|2024 local elections]] amidst a significant drop in membership in the years prior. Starmer became the fifth Labour leader to become prime minister after a general election but with the smallest share of the electoral vote of any majority government since records began [[1830 United Kingdom general election|in 1830]].<ref>{{Cite web |last1=Murphy|first1=Matt|last2=Baker|first2=Graeme|date=4 July 2024|title=UK Election: What's Happened, And What Comes Next|url=https://www.bbc.co.uk/news/articles/c2v0e074jejo|access-date=11 May 2026|website=BBC News|language=en-GB|archive-date=21 March 2026|archive-url=https://web.archive.org/web/20260321170154/https://www.bbc.co.uk/news/articles/c2v0e074jejo|url-status=live}}</ref><ref>{{Cite web|date=6 July 2024|title=Election 2024: Our Least Representative Election Ever – Make Votes Matter|url=https://makevotesmatter.org.uk/news/2024/7/6/election-2024-our-least-representative-election-ever/|access-date=26 June 2026|website=makevotesmatter.org.uk|language=en-US|archive-date=28 June 2026|archive-url=https://web.archive.org/web/20260628025349/https://makevotesmatter.org.uk/news/2024/7/6/election-2024-our-least-representative-election-ever/|url-status=live}}</ref>
+
+Starmer's [[Leadership approval opinion polling for the next United Kingdom general election#Leadership approval|net approval rating]] began slightly positive but fell over the course of his premiership to an average {{nowrap|of −46%}} by November 2025.<ref>{{Cite web |last=Gilbert|first=Jeremy|date=23 December 2025|title=Why Is Keir Starmer so Unpopular?|url=https://www.newstatesman.com/politics/uk-politics/2025/12/why-is-keir-starmer-so-unpopular|access-date=12 May 2026|website=New Statesman|language=en-US|archive-date=11 May 2026|archive-url=https://web.archive.org/web/20260511225240/https://www.newstatesman.com/politics/uk-politics/2025/12/why-is-keir-starmer-so-unpopular|url-status=live}}</ref><ref name=":5">{{Cite web |date=13 February 2026|title=Is Sir Keir Starmer the 'Most Unpopular' PM in Recent Times?|url=https://fullfact.org/politics/keir-starmer-popularity/|access-date=12 May 2026|website=Full Fact|first=Nasim|last=Asl|language=en|archive-date=5 May 2026|archive-url=https://web.archive.org/web/20260505020923/https://fullfact.org/politics/keir-starmer-popularity/|url-status=live}}</ref> Starmer also presided over a period of low support for Labour, with the party facing record electoral losses during the [[2025 United Kingdom local elections|2025 local elections]]. In January 2026, [[Andy Burnham]], who had been speculated since 2025 to be planning to enter Parliament to challenge Starmer's leadership, attempted to stand to be the Labour Party candidate in the [[Gorton and Denton by-election]] but was blocked from standing by the party's [[National Executive Committee of the Labour Party (UK)|National Executive Committee]].<ref name="guardian-courea-25sep25">{{Cite news |date=25 September 2025 |last=Courea |first=Eleni |title=Burnham says MPs are privately urging him to challenge Starmer for Labour leadership |url=https://www.theguardian.com/politics/2025/sep/25/andy-burnham-mps-challenge-starmer-labour-leadership-prime-minister-greater-manchester-mayo |access-date=10 July 2026 |work=The Guardian |language=en-GB}}</ref><ref name="guardian-taylor-24jan26">{{Cite news |date=24 January 2026 |last1=Stacey |first1=Kiran |last2=McKelvie |first2=Geraldine |last3=Taylor |first3=Harry |title=Starmer allies urge him to block Andy Burnham from running in byelection |url=https://www.theguardian.com/politics/2026/jan/24/andy-burnham-applies-to-stand-for-labour-in-gorton-and-denton-byelection |access-date=31 January 2026 |work=The Guardian |language=en-GB}}</ref><ref name=":3">{{Cite web |last=Nevett |first=Joshua |date=23 January 2026 |title=Andy Burnham Faces Decision on Bid to Return as MP |url=https://www.bbc.co.uk/news/articles/clyeeqyvv78o |access-date=12 May 2026 |website=BBC News |language=en-GB |archive-date=23 January 2026 |archive-url=https://web.archive.org/web/20260123113842/https://www.bbc.co.uk/news/articles/clyeeqyvv78o |url-status=live }}</ref><ref name=":4">{{Cite news |last=Coates |first=Sam |date=23 January 2026 |title=Andy Burnham, Next PM? The Big Hurdle Facing Popular Mayor |url=https://news.sky.com/story/andy-burnham-next-pm-the-big-hurdle-facing-popular-mayor-13497844 |access-date=12 May 2026 |work=Sky News |archive-date=23 January 2026 |archive-url=https://web.archive.org/web/20260123010458/https://news.sky.com/story/andy-burnham-next-pm-the-big-hurdle-facing-popular-mayor-13497844 |url-status=live }}</ref> In February, [[Anas Sarwar]], the [[Leader of the Scottish Labour Party]], called for Starmer to resign as party leader amid the [[Relationship of Peter Mandelson and Jeffrey Epstein|Peter Mandelson appointment scandal]].<ref>{{Cite news |last1=Crerar |first1=Pippa |last2=Carrell |first2=Severin |date=9 February 2026 |title=Scottish Labour Leader Anas Sarwar Calls on Keir Starmer to Stand Down |url=https://www.theguardian.com/politics/2026/feb/09/scottish-labour-leader-anas-sarwar-keir-starmer-to-stand-down |access-date=11 May 2026 |work=The Guardian |language=en-GB |issn=0261-3077}}</ref><ref>{{Cite web |date=24 March 2026 |title=Sarwar Made Last-Minute Decision to Call for Starmer's Resignation |url=https://www.bbc.co.uk/news/articles/cm2rm779p3ro |access-date=11 May 2026 |website=BBC News |language=en-GB |archive-date=10 May 2026 |archive-url=https://web.archive.org/web/20260510022719/https://www.bbc.co.uk/news/articles/cm2rm779p3ro |url-status=live }}</ref>
+
+=== 2026 local elections ===
+{{Main|2026 Labour Party leadership crisis|2026 United Kingdom local elections}}{{Andy Burnham sidebar}}
+In the May 2026 UK local elections, the Labour Party lost control of over half of the councils up for election.<ref name=":0">{{Cite news |last1=Carr |first1=Jess |last2=Thomson |first2=Callum |date=10 May 2026 |title=How Britain's Political Map Has Been Torn Up |url=https://www.bbc.co.uk/news/resources/idt-5927b565-a763-459f-b348-759f80689d52 |url-status=live |archive-url=https://web.archive.org/web/20260510125528/https://www.bbc.co.uk/news/resources/idt-5927b565-a763-459f-b348-759f80689d52 |archive-date=10 May 2026 |access-date=10 May 2026 |work=BBC |lang=en-GB}}</ref> Labour also lost over 1,400 councillors, which [[BBC News]] reported as the single largest loss of councillors Labour had had in a single local election.<ref name=":0" /> [[Reform UK]] and the [[Green Party of England and Wales|Green Party]] made their highest gains ever.<ref name=":0" />
+
+At the same time, Labour suffered a historic defeat in the [[2026 Senedd election]], failing to win either an outright majority or plurality in the Senedd for the first time in its history, losing to [[Plaid Cymru]].<ref name=":0" /><ref>{{Cite web |last1=Deans |first1=David |last2=Browne |first2=Adrian |date=7 May 2026 |title=Senedd Election 2026: Plaid Seeking to Run Minority Welsh Government |url=https://www.bbc.co.uk/news/articles/cdrpxvz61vko |access-date=11 May 2026 |website=BBC News |language=en-GB |archive-date=5 July 2026 |archive-url=https://web.archive.org/web/20260705033132/https://www.bbc.co.uk/news/articles/cdrpxvz61vko |url-status=live }}</ref> In the [[2026 Scottish Parliament election]] as well, the Labour Party failed to make expected gains, coming in joint-second with Reform UK in terms of [[MSPs]].<ref name=":0" />
+
+On 9 May, Labour MP [[Catherine West]] issued an ultimatum for a leadership challenger to Starmer to step forward by 11 May or that West would put herself forward as a candidate.<ref name=":2">{{Cite web |last1=Morton |first1=Becky |last2=Zeffman |first2=Henry |date=9 May 2026 |title=Challenge Keir Starmer by Monday or I Will, Labour MP Catherine West Tells Cabinet |url=https://www.bbc.co.uk/news/articles/cx210w87l4do |access-date=11 May 2026 |website=BBC News |language=en-GB |archive-date=11 May 2026 |archive-url=https://web.archive.org/web/20260511034940/https://www.bbc.co.uk/news/articles/cx210w87l4do |url-status=live }}</ref> West said her preferred option was that someone already in the cabinet become leader, with Starmer "given a different role".<ref name=":2" /> That same day, around Labour 30 MPs had either directly called for Keir Starmer to resign, or for him to set out a timetable on his departure.<ref name=":2" /> On 11 May, no candidate had been put forward, and West refused herself to stand as a challenger.<ref>{{Cite web |last=Whannel |first=Kate |date=11 May 2026 |title=Catherine West Says Keir Starmer Should Go but Pulls Back from Leadership Challenge |url=https://www.bbc.co.uk/news/articles/cy02jewvr18o |access-date=11 May 2026 |website=BBC News |language=en-GB |archive-date=11 May 2026 |archive-url=https://web.archive.org/web/20260511202108/https://www.bbc.co.uk/news/articles/cy02jewvr18o |url-status=live }}</ref>
+
+By 11 May's evening, 70 MPs had called for Starmer to resign.<ref>{{Cite web |last1=Hadfield |first1=Charlotte |last2=Zeffman |first2=Henry |date=11 May 2026 |title=Cabinet Split as Home Secretary Shabana Mahmood Among Ministers Calling for Starmer to Set out Timetable for Resignation |url=https://www.bbc.co.uk/news/live/c1m2e4nl1z1t |access-date=11 May 2026 |website=BBC News |language=en-GB |archive-date=11 May 2026 |archive-url=https://web.archive.org/web/20260511031355/https://www.bbc.co.uk/news/live/c1m2e4nl1z1t |url-status=live }}</ref> On 13 May, allies of [[Secretary of State for Health and Social Care|Health Secretary]] [[Wes Streeting]] told BBC News that they expected him to resign and launch a leadership bid as soon as tomorrow.<ref>{{Cite web |last1=Doherty |first1=Caitlin |last2=Humphrey |first2=Andrew |last3=Zeffman |first3=Henry |date=13 May 2026 |title=PM Has 'Full Confidence' in Streeting, No 10 Says, As Health Secretary's Allies Expect Him to Launch Challenge |url=https://www.bbc.co.uk/news/live/c1e2n923v1lt |access-date=13 May 2026 |website=BBC News |language=en-GB |archive-date=12 May 2026 |archive-url=https://web.archive.org/web/20260512055200/https://www.bbc.co.uk/news/live/c1e2n923v1lt |url-status=live }}</ref> A spokesperson for Streeting stated that he would not do anything to "distract" from the [[State Opening of Parliament]].<ref>{{Cite web |last=Rigby |first=Beth |date=13 May 2026 |title=Beth Rigby: Streeting Ally Says He's Preparing to Resign |url=https://news.sky.com/video/beth-rigby-streeting-ally-says-hes-preparing-to-resign-13543515 |access-date=22 June 2026 |website=[[Sky News]]}}</ref> In a meeting with MPs later in the evening, Starmer vowed to fight a leadership challenge if the health secretary ran.<ref>{{Cite web |last1=Brigaud |first1=Millie |last2=Swinford |first2=Steven |last3=Wright |first3=Oliver |last4=Allegretti |first4=Aubrey |last5=Kendix |first5=Max |last6=Scott |first6=Geraldine |date=13 May 2026 |title=Keir Starmer Latest: PM 'Vows to Fight Wes Streeting Leadership Challenge' |url=https://www.thetimes.com/uk/politics/article/keir-starmer-latest-news-kings-speech-resign-cx5vk5t6g |access-date=13 May 2026 |website=The Times |language=en-GB}}</ref> Cabinet ministers loyal to Starmer attempted to convince colleagues that a change in leadership would paralyse the government and cause chaos.<ref>{{Cite web |last1=Hancock |first1=Sam |last2=Humphrey |first2=Andrew |last3=Zeffman |first3=Henry |date=13 May 2026 |title=Keir Starmer Meets Ministers and MPs as He Tries to Stop Possible Leadership Challenge |url=https://www.bbc.co.uk/news/live/c1e2n923v1lt |access-date=13 May 2026 |website=BBC News |language=en-GB |archive-date=12 May 2026 |archive-url=https://web.archive.org/web/20260512055200/https://www.bbc.co.uk/news/live/c1e2n923v1lt |url-status=live }}</ref>
+
+On 13 May, Starmer said to ''[[The Observer]]'' that he wanted to be in office for ten years and would stand in a possible leadership contest.<ref>{{Cite web |last=Sylvester |first=Rachel |date=9 May 2026 |title=Keir Starmer: I Want 10 Years in No 10 and Will Fight My Challengers |url=https://observer.co.uk/news/politics/article/keir-starmer-i-want-10-years-in-no-10-and-will-fight-my-challengers |access-date=13 May 2026 |website=The Observer |language=en |archive-date=12 May 2026 |archive-url=https://web.archive.org/web/20260512032428/https://observer.co.uk/news/politics/article/keir-starmer-i-want-10-years-in-no-10-and-will-fight-my-challengers |url-status=live }}</ref> Starmer's position rapidly deteriorated on 14 May. Former [[Deputy Prime Minister of the United Kingdom|Deputy Prime Minister]] [[Angela Rayner]] was cleared by the [[HM Revenue and Customs]] over her [[Angela Rayner tax scandal|tax scandal]], which was viewed as paving the way for her to join a leadership race.<ref>{{Cite news |last=Crerar |first=Pippa |date=14 May 2026 |title=Angela Rayner Cleared by HMRC over Tax Affairs, Paving Way for Potential Leadership Bid |url=https://www.theguardian.com/politics/2026/may/14/angela-rayner-cleared-hmrc-tax-affairs-labour-leadership-starmer |access-date=14 May 2026 |work=The Guardian |language=en-GB |issn=0261-3077}}</ref> Streeting announced his resignation at 1:00pm [[GMT]], stating that he had lost confidence in Starmer's government. [[Al Carns]] was reported by Sky News to be interested in a leadership challenge.<ref>{{Cite web |date=14 May 2026 |title=Starmer Latest: Wes Streeting Resigns, Paving the Way for Leadership Challenge |url=https://news.sky.com/story/starmer-latest-burnham-streeting-rayner-leadership-quit-cabinet-resign-kings-speech-local-elections-12593360 |access-date=14 May 2026 |website=Sky News}}</ref>
+
+===Return of Burnham to Parliament===
+On 14 May, [[Josh Simons]], the Labour member for Makerfield, resigned his seat in parliament, paving the way for Burnham to contest the by-election and so to stand for the Labour leadership,<ref>{{cite web |last=Green |first=Daniel |date=14 May 2026 |title=Josh Simons to Stand Down as MP to Allow Burnham Return to Parliament |url=https://labourlist.org/2026/05/josh-simons-resigns-andy-burnham-makerfield-by-election/ |access-date=14 May 2026 |website=LabourList |language=en-GB}}</ref> in accordance with party rules that require any candidate for leader to be a member of the Parliamentary Labour Party.<ref>{{cite web |last=Langford |first=Eleanor |date=14 May 2026 |title=The Five Stages of a Labour Leadership Challenge – and Why It Favours Keir Starmer |url=https://inews.co.uk/news/politics/five-stages-labour-leadership-challenge-favours-keir-starmer-4416982 |url-status=live |archive-url=https://web.archive.org/web/20260515093813/https://inews.co.uk/news/politics/five-stages-labour-leadership-challenge-favours-keir-starmer-4416982 |archive-date=15 May 2026 |access-date=15 May 2026 |website=The i Paper |language=en-US}}</ref> Whilst Burnham had previously been blocked from standing in the 2026 Gorton and Denton by-election in February 2026 by the National Executive Committee of the Labour Party (NEC), they did not block his candidacy for the Makerfield by-election.
+
+On 16 May, Wes Streeting stated he would stand in a leadership election, should there be one, but that he only supported having a "proper contest" to give Burnham time to return to Parliament and be eligible to stand, thus delaying any leadership contest until June.<ref>{{cite web |date=16 May 2026 |title=Wes Streeting Confirms He Will Run in Any Labour Leadership Race |url=https://www.independent.co.uk/bulletin/news/wes-streeting-speech-labour-leadership-b2977924.html |website=The Independent |language=en}}</ref>
+
+The 2026 Makerfield by-election was held on 18 June, with Burnham exceeding expectations to win the by-election with a large majority of over 9,000 votes. Burnham gained the support of over 200 Labour MPs by 20 June. ''The Guardian'' reported on 20 June that a Burnham leadership campaign was inevitable and that his allies were confident that Burnham would be elected uncontested, though some Labour MPs still wanted a contested leadership race.<ref>{{cite news |last1=Elgot |first1=Jessica |first2=Geraldine |last2=McKelvie |date=20 June 2026 |title=Burnham allies confident of No 10 'coronation' after surge in backers |url=https://www.theguardian.com/politics/2026/jun/20/burnham-allies-confident-no-10-coronation-after-surge-backers-labour-leadership |accessdate=20 June 2026 |newspaper=The Guardian |language=en |archive-url=https://web.archive.org/web/20260620225940/https://www.theguardian.com/politics/2026/jun/20/burnham-allies-confident-no-10-coronation-after-surge-backers-labour-leadership |archive-date=20 June 2026 |url-status=live}}</ref>
+
+Starmer announced his intention to resign on 22 June 2026, four days after the by-election.<ref name=":8">{{Cite web |last1=Hoyle |first1=Craig |last2=Hadfield |first2=Charlotte |first3=Henry |last3=Zeffman |date=22 June 2026 |title=Keir Starmer Resigns, As Andy Burnham Confirms He Will Run to Replace Him as Labour Leader and PM |url=https://www.bbc.co.uk/news/live/ckger03mrl0t |access-date=22 June 2026 |website=BBC News |language=en-GB |archive-date=22 June 2026 |archive-url=https://web.archive.org/web/20260622093131/https://www.bbc.co.uk/news/live/ckger03mrl0t |url-status=live }}</ref>
+
+== Timeline ==
+* 22 June – Sir Keir Starmer announces his resignation as Leader of the Labour Party
+* 9 July – PLP nominations open
+* 15 July – PLP nominations close and affiliate nominations open
+* 16 July – Affiliate nominations close
+* 17 July – Result announced at Special Conference
+* 20 July – Sir Keir Starmer resigns as Prime Minister. Andy Burnham is asked by King [[Charles III]] to form a new government.
+
+== Candidates ==
+Under the Labour Party's rules, for a leadership contender to be on the ballot, they must be nominated by at least 20% of the [[Parliamentary Labour Party]], meaning 81 MPs would be required.<ref name=":2" /><ref name=":1">{{Cite web |last=Green |first=Daniel |date=22 June 2026 |title=What are Labour’s rules for a leadership contest after Starmer’s resignation? |url=https://labourlist.org/2026/06/labour-leadership-election-starmer-resignation/ |access-date=8 December 2026 |website=LabourList |language=en-GB |archive-date=8 December 2026 |archive-url=https://web.archive.org/web/20261208165631/https://labourlist.org/2026/06/labour-leadership-election-starmer-resignation/ |url-status=live }}</ref>
+
+Burnham was the first to announce his candidacy for the leadership contest after Starmer's resignation announcement, stating he "will put [himself] forward as part of this process."<ref name=":6">{{Cite web |date=22 June 2026 |title=Burnham Confirms He Will Seek to Replace Starmer as PM |url=https://www.bbc.co.uk/news/live/ckger03mrl0t |access-date=22 June 2026 |website=[[BBC News]] |language=en-GB |archive-date=22 June 2026 |archive-url=https://web.archive.org/web/20260622093131/https://www.bbc.co.uk/news/live/ckger03mrl0t |url-status=live }}</ref> [[Wes Streeting]] and [[Al Carns]], who were both seen as potential candidates, endorsed Burnham.<ref name=":7">{{Cite web |date=22 June 2026 |title=Streeting Backs Burnham: His Statement in Full |url=https://www.bbc.co.uk/news/live/ckger03mrl0t |access-date=22 June 2026 |website=[[BBC News]] |language=en-GB |archive-date=22 June 2026 |archive-url=https://web.archive.org/web/20260622093131/https://www.bbc.co.uk/news/live/ckger03mrl0t |url-status=live }}</ref>
+
+While not formally putting herself forward for the leadership position, [[Catherine West]], the MP for [[Hornsey and Friern Barnet]], was nominated by [[Neil Coyle]] after nominations had opened. This occurred after it was already mathematically impossible for a candidate other than Burnham to reach the required level of 81 MPs.<ref name=West>{{cite web | last=Hughes | first=David | title=Starmer thanks campaigners who helped 'shape me and make me who I am' | website=The Independent | date=14 July 2026 | url=https://www.independent.co.uk/news/uk/home-news/keir-starmer-andy-burnham-john-prime-minister-catherine-west-b3014794.html | access-date=14 July 2026 | archive-date=15 July 2026 | archive-url=https://web.archive.org/web/20260715094737/https://www.independent.co.uk/news/uk/home-news/keir-starmer-andy-burnham-john-prime-minister-catherine-west-b3014794.html | url-status=live }}</ref>
+
+=== Nominated ===
+{| class="wikitable sortable"
+|+
+! scope="col"|Candidate
+! scope="col"|Born
+! scope="col"|Political office
+! scope="col"|Announced
+! scope="col"|Nominated
+|-
+! scope="row"|[[File:Official portrait of Andy Burnham MP 2026 (cropped 3x4).jpg|133x133px]]<br />{{centre|{{Sortname|Andy|Burnham}}}}
+|{{Centre|7 January 1970{{break}}[[Aintree]], [[Lancashire]]}}
+|MP for [[Makerfield (constituency)|Makerfield]] {{small|(2026–present)}}<br />[[Mayor of Greater Manchester]] {{small|(2017–2026)}}<br />MP for [[Leigh (constituency)|Leigh]] {{small|(2001–2017)}}<br />[[Secretary of State for Health]] {{small|(2009–2010)}}<br />[[Secretary of State for Culture, Media and Sport]] {{small|(2008–2009)}}<br />[[Chief Secretary to the Treasury]] {{small|(2007–2008)}}
+|22 June 2026<ref name=":6" />
+|9 July 2026
+|}
+
+=== Eliminated ===
+{| class="wikitable sortable"
+|+
+! scope="col"|Candidate
+! scope="col"|Born
+! scope="col"|Political office
+! scope="col"|Announced
+! scope="col"|Eliminated
+|-
+! scope="row"| [[File:Catherine West Official Portrait 2024.png|133x133px]]<br />{{centre|{{Sortname|Catherine|West}}}}
+| {{Centre|14 September 1966{{break}}
+[[Mansfield, Victoria|Mansfield]], Victoria, Australia}}
+| MP for [[Hornsey and Friern Barnet]] {{small|(2015–present)}}<br />[[Parliamentary Under-Secretary of State for Indo-Pacific]] {{small|(2024–2025)}}
+| N/A{{efn|West did not launch a leadership bid and nominated Andy Burnham herself; she was nominated by one MP without her consent.<ref name=West />}}
+| 15 July 2026
+|}
+
+=== Declined ===
+* [[Al Carns]], former [[Parliamentary Under-Secretary of State for the Armed Forces]] (2025–2026) ''(endorsed Burnham)''<ref name="sky8jul">{{cite web|url=https://news.sky.com/story/politics-latest-burnham-starmer-labour-tories-badenoch-farage-12593360?postid=12023058#liveblog-body|title=Burnham's last remaining Labour leadership threat tells Sky News he will not run|date=8 July 2026|website=Sky News}}</ref>
+* [[Darren Jones]], [[Chancellor of the Duchy of Lancaster]] (2025–2026) ''(endorsed Burnham)''<ref name=JonesNo>{{cite web|url=https://www.theguardian.com/politics/2026/jun/24/darren-jones-will-not-challenge-andy-burnham-labour-leadership|title=Darren Jones Says He Will Not Challenge Andy Burnham for Labour Leadership|last=Quinn|first=Ben|work=[[The Guardian]]|date=24 June 2026|accessdate=24 June 2026}}</ref>
+* [[David Lammy]], [[Deputy Prime Minister of the United Kingdom]] (2025–2026) ''(endorsed Burnham)''<ref name=":10">{{Cite web |date=23 June 2026 |title=Lammy Backs Burnham for PM |url=https://www.telegraph.co.uk/politics/2026/06/23/andy-burnham-labour-downing-street-starmer-lammy-streeting/ |website=The Telegraph}}</ref>
+* [[Wes Streeting]], former [[Secretary of State for Health and Social Care]] (2024–2026) ''(endorsed Burnham)''<ref name=":7" />
+
+== Endorsements ==
+=== Andy Burnham ===
+<!-- PLEASE READ [[WP:ENDORSE]]. Endorsements sourced to a politician's social media will be removed. -->
+{{hidden top|title=List of MPs who endorsed Andy Burnham}}
+{{colbegin}}
+* [[David Lammy]], [[Deputy Prime Minister of the United Kingdom]]<ref name=":10" />
+* [[Lucy Powell]],  [[Deputy Leader of the Labour Party (UK)|Deputy Leader of the Labour Party]]<ref>{{cite news |title=Senior Labour figures say party is united behind Andy Burnham |url=https://www.bbc.co.uk/news/articles/cn0vkle1q5ro |work=BBC News |date=28 June 2026 |first=Jennifer |last=McKiernan |archive-date=2 July 2026 |access-date=2 July 2026 |archive-url=https://web.archive.org/web/20260702234246/https://www.bbc.co.uk/news/articles/cn0vkle1q5ro |url-status=live }}</ref>
+* [[Rachel Reeves]], [[Chancellor of the Exchequer]]<ref>{{Cite web |date=25 June 2026 |title=Reeves Backs Burnham for PM |url=https://www.telegraph.co.uk/politics/2026/06/25/rachel-reeves-backs-burnham-for-pm/ |website=The Telegraph}}</ref>
+* [[Yvette Cooper]], [[Foreign Secretary (United Kingdom)|Foreign Secretary]]<ref>{{cite news |url=https://www.itv.com/news/2026-06-25/yvette-cooper-backs-burnham-for-labour-leadership|title=Exclusive 'We have got to earn back respect and support': Cooper backs Burnham as Labour leader and new PM|date=25 June 2026|work=ITV News}}</ref>
+* [[Bridget Phillipson]], [[Secretary of State for Education]]<ref>{{Cite web |title=Stream of Cabinet Ministers Throw Weight Behind Andy Burnham |url=https://www.ft.com/content/70332195-4151-4c8c-b516-7358d8e8969a |access-date=23 June 2026 |website=Financial Times}}</ref>
+* [[Darren Jones]], [[Chancellor of the Duchy of Lancaster]]<ref name="JonesNo" />
+* [[Steve Reed (politician)|Steve Reed]], [[Secretary of State for Housing, Communities and Local Government]]<ref>{{Cite web |date=28 June 2026 |title=Steve Reed on Andy Burnham and Prospect of General Election |url=https://news.sky.com/video/steve-reed-on-andy-burnham-and-prospect-of-general-election-13558487 |website=Sky News}}</ref>
+* [[Emma Reynolds]], [[Secretary of State for Environment, Food and Rural Affairs]]<ref name=":11">{{Cite web |date=23 June 2026 |title=Minister Supports Burnham as Labour MPs Split over Possible Contest for Leadership |url=https://www.bbc.co.uk/news/articles/ce8k38gjl66o |access-date=23 June 2026 |website=BBC News |language=en-GB |first1=Jennifer |last1=McKiernan |first2=Henry |last2=Zeffman |archive-date=24 June 2026 |archive-url=https://web.archive.org/web/20260624013742/https://www.bbc.co.uk/news/articles/ce8k38gjl66o |url-status=live }}</ref>
+* [[James Murray (British politician, born 1983)|James Murray]], [[Secretary of State for Health and Social Care]]<ref>{{Cite web |date=24 June 2026 |title=Watch: Health Secretary James Murray Backs Burnham as PM |url=https://www.bbc.co.uk/news/videos/cwy0nw0z224o |access-date=24 June 2026 |website=BBC News |language=en-GB}}</ref>
+*[[Dan Jarvis]], [[Secretary of State for Defence]]<ref>{{cite news |title=Defence Secretary Dan Jarvis says Andy Burnham would make "excellent" Prime Minister |url=https://www.thestar.co.uk/news/politics/defence-secretary-barnsley-mp-dan-jarvis-andy-burnham-prime-minister-8765316 |work=The Star |date=27 June 2026 |language=en |first=Sarah |last=Marshall |archive-date=28 June 2026 |access-date=27 June 2026 |archive-url=https://web.archive.org/web/20260628025248/https://www.thestar.co.uk/news/politics/defence-secretary-barnsley-mp-dan-jarvis-andy-burnham-prime-minister-8765316 |url-status=live }}</ref>
+* [[Nick Thomas-Symonds]], [[Minister for the Cabinet Office]]<ref name=":11" />
+* [[Douglas Alexander]], [[Secretary of State for Scotland]]<ref name=":9">{{Cite news |date=22 June 2026 |title=Sarwar 'Proud' of Work with Starmer Despite Resignation Call |url=https://www.bbc.com/news/articles/cpweyv5y4xlo |access-date=22 June 2026 |website=www.bbc.com |language=en-GB |first=Angus |last=Cochrane |archive-date=22 June 2026 |archive-url=https://web.archive.org/web/20260622122448/https://www.bbc.com/news/articles/cpweyv5y4xlo |url-status=live }}</ref>
+* [[Jo Stevens]], [[Secretary of State for Wales]]<ref>{{cite news |title=Jo Stevens backing Andy Burnham to become next prime minister |url=https://www.bbc.co.uk/news/articles/c2dyr68g91go |work=BBC News |date=26 June 2026 |first=Karl |last=Necke |archive-date=30 June 2026 |access-date=30 June 2026 |archive-url=https://web.archive.org/web/20260630220443/https://www.bbc.co.uk/news/articles/c2dyr68g91go |url-status=live }}</ref>
+* [[Wes Streeting]], former [[Secretary of State for Health and Social Care]]<ref name=":7" />
+* [[Louise Haigh]], former [[Secretary of State for Transport]]<ref name="whoarelabour">{{Cite web|url=https://labourlist.org/2026/06/who-are-labour-mps-backing-to-become-the-partys-next-leader-and-prime-minister/|title=Who Are Labour MPs Backing to Become the Party's Next Leader and Prime Minister?|first=Daniel|last=Green|date=25 June 2026|work=LabourList|access-date=26 June 2026|archive-date=26 June 2026|archive-url=https://web.archive.org/web/20260626225203/https://labourlist.org/2026/06/who-are-labour-mps-backing-to-become-the-partys-next-leader-and-prime-minister/|url-status=live}}</ref>
+* [[Stephen Kinnock]], [[Minister of State for Social Care (UK)|Minister of State for Care]]<ref>{{Cite web |last=Peters |first=Kit |date=22 June 2026 |title=STARMER RESIGNATION: Kinnock Backs Burnham for PM as Local Labour MPs React |url=https://swanseabaynews.com/starmer-resignation-kinnock-backs-burnham-for-pm-as-local-labour-mps-react/ |access-date=23 June 2026 |website=Swansea Bay News |language=en-GB}}</ref>
+* [[Alison McGovern]], [[Minister of State for Local Government and Homelessness]]<ref>{{Cite web |first=Alison |last=McGovern |date=24 June 2026 |title='Progressives like Me Need Andy to Succeed' |url=https://labourlist.org/2026/06/progressives-like-me-need-andy-to-succeed/ |access-date=24 June 2026 |website=LabourList |language=en-GB |archive-date=24 June 2026 |archive-url=https://web.archive.org/web/20260624080506/https://labourlist.org/2026/06/progressives-like-me-need-andy-to-succeed/ |url-status=live }}</ref>
+* [[Hamish Falconer]], [[Parliamentary Under-Secretary of State for the Middle East, Afghanistan and Pakistan|Parliamentary Under-Secretary of State]]<ref>{{Cite web |date=23 June 2026 |title=County MP Backs Burnham's PM Bid |url=https://www.lincsonline.co.uk/lincoln/county-mp-backs-burnham-s-pm-bid-9471225/ |access-date=23 June 2026 |website=LincsOnline |language=en |first=Oliver |last=Castle |archive-date=23 June 2026 |archive-url=https://web.archive.org/web/20260623223918/https://www.lincsonline.co.uk/lincoln/county-mp-backs-burnham-s-pm-bid-9471225/ |url-status=live }}</ref>
+* [[Al Carns]], former [[Parliamentary Under-Secretary of State for the Armed Forces]]<ref name="sky8jul" /> 
+* [[Luke Charters]], Member of Parliament for [[York Outer]]<ref name=":12" />
+* [[Jo White]], Member of Parliament for [[Bassetlaw (constituency)|Bassetlaw]]<ref name=":11" />
+* [[Melanie Ward]], Member of Parliament for [[Cowdenbeath and Kirkcaldy]]<ref name=":11" />
+* [[Connor Naismith]], Member of Parliament for [[Crewe and Nantwich (constituency)|Crewe and Nantwich]]<ref>{{Cite web |last=Parker |first=Ryan |date=22 June 2026 |title=MP Backs Andy Burnham After Keir Starmer Announces Resignation Plans |url=https://crewe.nub.news/news/local-news/mp-backs-andy-burnham-after-keir-starmer-announces-resignation-plans-299768 |access-date=23 June 2026 |website=Crewe Nub News |language=en}}</ref>
+* [[Rachel Taylor (politician)|Rachel Taylor]], Member of Parliament for [[North Warwickshire and Bedworth]]<ref>{{Cite press release |title=Rachel Welcomes Prime Minister's Resignation and Backs Andy Burnham to Be the Next Prime Minister |url=https://rachel-taylor.co.uk/2026/06/22/rachel-welcomes-prime-ministers-resignation-and-backs-andy-burnham-to-be-the-next-prime-minister/ |access-date=23 June 2026 |website=Rachel Taylor MP |language=en-GB|date=22 June 2026}}</ref>
+* [[Paul Waugh]], Member of Parliament for [[Rochdale (constituency)|Rochdale]]<ref>{{Cite web |title=Rochdale MP Backs Andy Burnham for Labour Leadership After Keir Starmer Resignation |url=https://www.rochvalleyradio.com/news/local-news/rochdale-mp-backs-andy-burnham-for-labour-leadership-after-keir-starmer-resignation/ |access-date=23 June 2026 |website=Roch Valley Radio |language=en|first=Adam|last=Clark}}</ref>
+* [[Rachael Maskell]], Member of Parliament for [[York Central (constituency)|York Central]]<ref name=":12">{{Cite web |date=22 June 2026 |title=York MPs Back Andy Burnham for Prime Minister as Keir Starmer Resigns |url=https://www.yorkpress.co.uk/news/26215871.york-mps-back-andy-burnham-keir-starmer-resigns/ |access-date=23 June 2026 |website=York Press |language=en |first=Dylan |last=Connell |archive-date=22 June 2026 |archive-url=https://web.archive.org/web/20260622170929/https://www.yorkpress.co.uk/news/26215871.york-mps-back-andy-burnham-keir-starmer-resigns/ |url-status=live }}</ref>
+* [[Rosie Wrighting]], Member of Parliament for [[Kettering (constituency)|Kettering]]<ref name=":13">{{Cite news |date=23 June 2026 |title=Northamptonshire MPs Share Their Thoughts on Keir Starmer's Resignation |url=https://www.northantstelegraph.co.uk/news/people/northamptonshire-mps-share-their-views-on-keir-starmers-resignation-8757690 |access-date=23 June 2026 |work=Northamptonshire Telegraph |language=en-GB |issn=0307-1235 |first=Nadia |last=Lincoln |archive-date=24 June 2026 |archive-url=https://web.archive.org/web/20260624063910/https://www.northantstelegraph.co.uk/news/people/northamptonshire-mps-share-their-views-on-keir-starmers-resignation-8757690 |url-status=live }}</ref>
+* [[Lee Barron (politician)|Lee Barron]], Member of Parliament for [[Corby and East Northamptonshire]]<ref name=":13" />
+* [[Matt Bishop (politician)|Matt Bishop]], Member of Parliament for [[Forest of Dean (constituency)|Forest of Dean]]<ref>{{Cite web |date=23 June 2026 |title=Matt Bishop Backs Andy Burnham for Labour Leadership |url=https://www.theforestreview.co.uk/news/politics/matt-bishop-backs-andy-burnham-for-labour-leadership-919743 |access-date=23 June 2026 |website=Forest of Dean & Wye Valley Review|first=Luke|last=Davis}}</ref>
+* [[Gill Furniss]], Member of Parliament for [[Sheffield Brightside and Hillsborough]]<ref>{{Cite news |title=Sheffield MPs Respond to Resignation of Prime Minister as Leadership Contest Begins |url=https://www.thestar.co.uk/news/politics/sheffield-mps-labour-leadership-contest-8753915?r=1959 |access-date=23 June 2026 |work=The Star |language=en-GB|first=Finn|last=Smith|date=22 June 2026}}</ref>
+* [[Sarah Champion]], Member of Parliament for [[Rotherham (constituency)|Rotherham]]<ref>{{Cite tweet |user=BBCPM|number=2069101125572194710 |date=22 June 2026|access-date=23 June 2026 |work=X (formerly Twitter) |language=en|title="We're changing leaders. We're not changing our underlying policies." Labour MP for Rotherham Sarah Champion, who backs Andy Burnham for prime minister, tells  @EvanHD that she'd like the process to happen quickly.}}</ref>
+* [[Chris Curtis (politician)|Chris Curtis]], Member of Parliament for [[Milton Keynes North]]<ref>{{Cite web |date=22 June 2026 |title=Milton Keynes MP Backs Andy Burnham to Be Next Labour Party Leader |url=https://www.miltonkeynes.co.uk/news/people/milton-keynes-mp-backs-andy-burnham-to-be-next-labour-party-leader-8755207 |access-date=23 June 2026 |website=Milton Keynes Citizen |language=en |first=Neil |last=Shefferd |archive-date=23 June 2026 |archive-url=https://web.archive.org/web/20260623054552/https://www.miltonkeynes.co.uk/news/people/milton-keynes-mp-backs-andy-burnham-to-be-next-labour-party-leader-8755207 |url-status=live }}</ref>
+* [[Paul Foster (politician)|Paul Foster]], Member of Parliament for [[South Ribble (constituency)|South Ribble]]<ref name=":14">{{Cite web |date=22 June 2026 |title='Inevitable and the Right Move': Lancashire Labour MPs React to Sir Keir Starmer's Resignation |url=https://www.lep.co.uk/news/politics/lancashire-mps-react-to-sir-keir-starmers-resignation-and-give-thoughts-on-andy-burnham-8754264 |access-date=23 June 2026 |website=Lancashire Evening Post |language=en |first=Paul |last=Falkner |archive-date=23 June 2026 |archive-url=https://web.archive.org/web/20260623070449/https://www.lep.co.uk/news/politics/lancashire-mps-react-to-sir-keir-starmers-resignation-and-give-thoughts-on-andy-burnham-8754264 |url-status=live }}</ref>
+* [[Chris Webb]], Member of Parliament for [[Blackpool South (constituency)|Blackpool South]]<ref name=":14" />
+* [[Oliver Ryan]], Member of Parliament for [[Burnley (constituency)|Burnley]]<ref name=":14" />
+* [[Clive Lewis (politician)|Clive Lewis]], Member of Parliament for [[Norwich South]]<ref>{{Cite web |date=22 June 2026 |title=Backing for Burnham from Norfolk MPs as Sir Keir Starmer Resigns as PM |url=https://www.northnorfolknews.co.uk/news/26215788.labour-mps-react-sir-keir-starmers-resignation/ |access-date=23 June 2026 |website=North Norfolk News |language=en |first=Dan |last=Grimmer |archive-date=23 June 2026 |archive-url=https://web.archive.org/web/20260623221724/https://www.northnorfolknews.co.uk/news/26215788.labour-mps-react-sir-keir-starmers-resignation/ |url-status=live }}</ref>
+* [[Patrick Hurley (British politician)|Patrick Hurley]], Member of Parliament for [[Southport (constituency)|Southport]]<ref>{{Cite web |date=19 June 2026 |title=Starmer Loyalist Patrick Hurley Backs Andy Burnham for Leader |url=https://www.bbc.co.uk/news/articles/c1kyv2vp7kmo |access-date=23 June 2026 |website=BBC News |language=en-GB |first=Paul |last=Burnell |archive-date=23 June 2026 |archive-url=https://web.archive.org/web/20260623222612/https://www.bbc.co.uk/news/articles/c1kyv2vp7kmo |url-status=live }}</ref>
+* [[Jo Platt]], Member of Parliament for [[Leigh and Atherton]]<ref>{{Cite web|date=23 June 2026|title=Leigh and Atherton MP Backs Burnham After PM Quits and Calls for Renewal|url=https://www.leighjournal.co.uk/news/26219486.jo-platt-mp-backs-andy-burnham-pm-resignation/|access-date=24 June 2026|website=Leigh Journal|language=en|first=Jo|last=Platt|archive-date=24 June 2026|archive-url=https://web.archive.org/web/20260624083524/https://www.leighjournal.co.uk/news/26219486.jo-platt-mp-backs-andy-burnham-pm-resignation/|url-status=live}}</ref>
+* [[Debbie Abrahams]], Member of Parliament for [[Oldham East and Saddleworth]]<ref>{{Cite news |date=24 June 2026 |title=Oldham MP Shares Who She Is Backing for Prime Minister After Starmer |url=https://www.theoldhamtimes.co.uk/news/26220607.oldham-mp-backing-andy-burnham-pm-starmer/ |access-date=25 June 2026 |website=The Oldham Times |language=en |first=Sofia |last=Fedeczko |archive-date=25 June 2026 |archive-url=https://web.archive.org/web/20260625100102/https://www.theoldhamtimes.co.uk/news/26220607.oldham-mp-backing-andy-burnham-pm-starmer/ |url-status=live }}</ref>
+* [[Neil Duncan-Jordan]], Member of Parliament for [[Poole (constituency)|Poole]]<ref>{{cite news |last1=Hudson |first1=Emily |title=PM Must Go so Party Can Rebuild Trust, Labour MP Says |url=https://www.bbc.co.uk/news/articles/cjw1wd2pw2qo |access-date=28 June 2026 |publisher=BBC News |date=6 February 2026 |archive-date=17 February 2026 |archive-url=https://web.archive.org/web/20260217221506/https://www.bbc.co.uk/news/articles/cjw1wd2pw2qo |url-status=live }}</ref>
+*[[Liam Byrne]], Member of Parliament for [[Birmingham Hodge Hill and Solihull North]]<ref name="whoarelabour" />
+*[[Tom Hayes (British politician)|Tom Hayes]], Member of Parliament for [[Bournemouth East]]<ref name="whoarelabour" />
+*[[Gordon McKee (politician)|Gordon McKee]], Member of Parliament for [[Glasgow South]]<ref name="whoarelabour" />
+*[[Anna McMorrin]], Member of Parliament for [[Cardiff North (UK Parliament constituency)|Cardiff North]]<ref>{{cite news |last1=Mansfield |first1=Mark |title=Cardiff North MP Anna McMorrin 'campaigning to be Burnham's Welsh Secretary' |url=https://nation.cymru/news/cardiff-north-mp-anna-mcmorrin-campaigning-to-be-burnhams-welsh-secretary/ |work=Nation.Cymru |date=29 June 2026 |archive-date=1 July 2026 |access-date=30 June 2026 |archive-url=https://web.archive.org/web/20260701045022/https://nation.cymru/news/cardiff-north-mp-anna-mcmorrin-campaigning-to-be-burnhams-welsh-secretary/ |url-status=live }}</ref>
+* [[Lizzi Collinge]], Member of Parliament for [[Morecambe and Lunesdale]]<ref>{{cite news |title=Morecambe MP column: Why I am backing Andy Burnham to become the next Prime Minister |url=https://www.lancasterguardian.co.uk/news/pedigree-news/morecambe-mp-column-why-i-am-backing-andy-burnham-to-become-the-next-prime-minister-8772690 |work=Lancaster Guardian |date=1 July 2026 |language=en |first=Lizzi |last=Collinge |archive-date=9 July 2026 |access-date=6 July 2026 |archive-url=https://web.archive.org/web/20260709200416/https://www.lancasterguardian.co.uk/news/pedigree-news/morecambe-mp-column-why-i-am-backing-andy-burnham-to-become-the-next-prime-minister-8772690 |url-status=live }}</ref>
+{{colend}}
+{{hidden bottom}}
+
+== Nominations ==
+<!-- this section is transcluded on Electoral history of Andy Burnham -->:
+<section begin="2026 Labour election"/>
+Burnham received 322 nominations on the day nominations opened, one short of the 323 that would mean no other candidate could receive enough nominations to challenge him.<ref>{{cite news |last1=Session |first1=Paul |title=Andy Burnham on course for No 10 as Labour nominations open |url=https://www.bbc.co.uk/news/articles/c77y0n7k801o |work=BBC News |date=9 July 2026 |archive-date=9 July 2026 |access-date=9 July 2026 |archive-url=https://web.archive.org/web/20260709133534/https://www.bbc.co.uk/news/articles/c77y0n7k801o |url-status=live }}</ref> By convention, the outgoing party leader (Starmer), [[National Executive Committee of the Labour Party (UK)|NEC chair]] (Shabana Mahmood) and [[Chair of the Labour Party (UK)|party chair]] ([[Anna Turley]]) did not nominate anyone.<ref name="guardian13july" >{{cite web |url=https://www.theguardian.com/politics/2026/jul/13/andy-burnham-confirmed-labour-leader-landslide-support |title=Andy Burnham Secures Labour Leadership with Landslide Support, Paving Way to Becoming UK PM |date=13 July 2026 |accessdate=14 July 2026 |work=[[The Guardian]] |first1=Aletha |last1=Adu |author-link1=Aletha Adu |first2=Pippa |last2=Crerar |author-link2=Pippa Crerar |quote=Reed was the only member of the cabinet not to nominate Burnham last week – Shabana Mahmood and Anna Turley, by convention, will not nominate anyone because of their positions as chairs of Labour's NEC and the party respectively. Starmer, as outgoing leader, also by convention does not take part.}}</ref> 
+
+By 13 July he had received 349 PLP nominations, rising to 379 by 15 July.<ref name="guardian13july" /><ref>{{cite web |title=Labour Leadership Election 2026 |url=https://www.pollcheck.co.uk/leadership-challenge |website=PollCheck |access-date=20 July 2026 |archive-date=20 July 2026 |archive-url=https://web.archive.org/web/20260720222033/https://www.pollcheck.co.uk/leadership-challenge |url-status=live }}</ref> After the deadline had passed, Burnham was the only remaining candidate, and secured the nominations of 23 [[Labour Party affiliates]];<ref name=AffilNoms /> as there were no other eligible candidates by the affiliate deadline, Burnham was declared Leader of the Labour Party at a special party conference on 17th July.<ref>{{cite web | last1=Ambrose | first1=Tom | last2=Sparrow | first2=Andrew | last3=Stewart | first3=Heather | last4=Rawlinson | first4=Kevin | archive-url=https://web.archive.org/web/20260720221708/https://www.theguardian.com/politics/live/2026/jul/17/andy-burnham-labour-leader-speech-latest-news-updates?page=with%3Ablock-6a5a11688f0844800b10cf53#liveblog-navigation|archive-date=20 July 2026|url-status=live|title=Burnham to announce cabinet picks on Monday – as it happened | website=The Guardian | date=17 July 2026 | url=https://www.theguardian.com/politics/live/2026/jul/17/andy-burnham-labour-leader-speech-latest-news-updates?page=with%3Ablock-6a5a11688f0844800b10cf53#liveblog-navigation | access-date=20 July 2026}}</ref>
+
+{{hidden top|title=List of MPs who nominated Andy Burnham (379)}}
+By 9 July:
+{{colbegin}}
+# [[Debbie Abrahams]], MP for [[Oldham East and Saddleworth]]
+# [[Zubir Ahmed]], MP for [[Glasgow South West]]
+# [[Luke Akehurst]], MP for [[North Durham]]
+# [[Bayo Alaba]], MP for [[Southend East and Rochford]]
+# [[Dan Aldridge]], MP for [[Weston-super-Mare (constituency)|Weston-super-Mare]]
+# [[Douglas Alexander]], MP for [[Lothian East]]
+# [[Heidi Alexander]], MP for [[Swindon South]]
+# [[Sadik Al-Hassan]], MP for [[North Somerset (constituency)|North Somerset]]
+# [[Rushanara Ali]], MP for [[Bethnal Green and Stepney]]
+# [[Rosena Allin-Khan]], MP for [[Tooting (constituency)|Tooting]]
+# [[Callum Anderson]], MP for [[Buckingham and Bletchley]]
+# [[Fleur Anderson]], MP for [[Putney (UK Parliament constituency)|Putney]]
+# [[Tonia Antoniazzi]], MP for [[Gower (UK Parliament constituency)|Gower]]
+# [[Scott Arthur]], MP for [[Edinburgh South West]]
+# [[Jess Asato]], MP for [[Lowestoft (constituency)|Lowestoft]]
+# [[Jas Athwal]], MP for [[Ilford South]]
+# [[Catherine Atkinson]], MP for [[Derby North]]
+# [[Lewis Atkinson]], MP for [[Sunderland Central]]
+# [[Calvin Bailey]], MP for [[Leyton and Wanstead]]
+# [[Olivia Bailey]], MP for [[Reading West and Mid Berkshire]]
+# [[David Baines]], MP for [[St Helens North]]
+# [[Alex Baker]], MP for [[Aldershot (constituency)|Aldershot]]
+# [[Richard Baker (Scottish politician)|Richard Baker]], MP for [[Glenrothes and Mid Fife]]
+# [[Alex Ballinger]], MP for [[Halesowen (constituency)|Halesowen]]
+# [[Antonia Bance]], MP for [[Tipton and Wednesbury]]
+# [[Paula Barker]], MP for [[Liverpool Wavertree]]
+# [[Lee Barron (politician)|Lee Barron]], MP for [[Corby and East Northamptonshire]]
+# [[Alex Barros-Curtis]], MP for [[Cardiff West (UK Parliament constituency)|Cardiff West]]
+# [[Danny Beales]], MP for [[Uxbridge and South Ruislip]]
+# [[Lorraine Beavers]], MP for [[Blackpool North and Fleetwood]]
+# [[Torsten Bell]], MP for [[Swansea West (UK Parliament constituency)|Swansea West]]
+# [[Hilary Benn]], MP for [[Leeds South]]
+# [[Clive Betts]], MP for [[Sheffield South East]]
+# [[Polly Billington]], MP for [[East Thanet]]
+# [[Matt Bishop (politician)|Matt Bishop]], MP for [[Forest of Dean (constituency)|Forest of Dean]]
+# [[Olivia Blake]], MP for [[Sheffield Hallam (constituency)|Sheffield Hallam]]
+# [[Rachel Blake]], MP for [[Cities of London and Westminster (UK Parliament constituency)|Cities of London and Westminster]]
+# [[Chris Bloore]], MP for [[Redditch (constituency)|Redditch]]
+# [[Elsie Blundell]], MP for [[Heywood and Middleton North]]
+# [[Kevin Bonavia]], MP for [[Stevenage (constituency)|Stevenage]]
+# [[Jade Botterill]], MP for [[Ossett and Denby Dale]]
+# [[Sureena Brackenridge]], MP for [[Wolverhampton North East]]
+# [[Jonathan Brash]], MP for [[Hartlepool (constituency)|Hartlepool]]
+# [[Chris Bryant]], MP for [[Rhondda and Ogmore]]
+# [[Julia Buckley]], MP for [[Shrewsbury (constituency)|Shrewsbury]]
+# [[Maureen Burke]], MP for [[Glasgow North East]]
+# [[Andy Burnham]], MP for [[Makerfield (constituency)|Makerfield]]
+# [[David Burton-Sampson]], MP for [[Southend West and Leigh]]
+# [[Dawn Butler]], MP for [[Brent East]]
+# [[Liam Byrne]], MP for [[Birmingham Hodge Hill and Solihull North]]
+# [[Ruth Cadbury]], MP for [[Brentford and Isleworth]]
+# [[Nesil Caliskan]], MP for [[Barking (constituency)|Barking]]
+# [[Irene Campbell]], MP for [[North Ayrshire and Arran]]
+# [[Alan Campbell (politician)|Alan Campbell]], MP for [[Tynemouth (constituency)|Tynemouth]]
+# [[Dan Carden]], MP for [[Liverpool Walton]]
+# [[Sam Carling]], MP for [[North West Cambridgeshire]]
+# [[Al Carns]], MP for [[Birmingham Selly Oak]]
+# [[Sarah Champion]], MP for [[Rotherham (constituency)|Rotherham]]
+# [[Bambos Charalambous]], MP for [[Southgate and Wood Green]]
+# [[Luke Charters]], MP for [[York Outer]]
+# [[Feryal Clark]], MP for [[Enfield North]]
+# [[Ben Coleman (politician)|Ben Coleman]], MP for [[Chelsea and Fulham]]
+# [[Jacob Collier (politician)|Jacob Collier]], MP for [[Burton and Uttoxeter]]
+# [[Lizzi Collinge]], MP for [[Morecambe and Lunesdale]]
+# [[Liam Conlon]], MP for [[Beckenham and Penge]]
+# [[Sarah Coombes]], MP for [[West Bromwich (constituency)|West Bromwich]]
+# [[Andrew Cooper (Labour politician)|Andrew Cooper]], MP for [[Mid Cheshire]]
+# [[Beccy Cooper]], MP for [[Worthing West]]
+# [[Yvette Cooper]], MP for [[Pontefract, Castleford and Knottingley]]
+# [[Deirdre Costigan]], MP for [[Ealing Southall]]
+# [[Mary Creagh]], MP for [[Coventry East]]
+# [[Stella Creasy]], MP for [[Walthamstow (constituency)|Walthamstow]]
+# [[Torcuil Crichton]], MP for [[Na h-Eileanan an Iar (UK Parliament constituency)|Na h-Eileanan an Iar]]
+# [[Chris Curtis (politician)|Chris Curtis]], MP for [[Milton Keynes North]]
+# [[Janet Daby]], MP for [[Lewisham East (UK Parliament constituency)|Lewisham East]]
+# [[Nicholas Dakin]], MP for [[Scunthorpe (constituency)|Scunthorpe]]
+# [[Ashley Dalton]], MP for [[West Lancashire (constituency)|West Lancashire]]
+# [[Emily Darlington]], MP for [[Milton Keynes Central (constituency)|Milton Keynes Central]]
+# [[Paul Davies]], MP for [[Colne Valley (constituency)|Colne Valley]]
+# [[Shaun Davies (politician)|Shaun Davies]], MP for [[Telford (constituency)|Telford]]
+# [[Alex Davies-Jones]], MP for [[Pontypridd (UK Parliament constituency)|Pontypridd]]
+# [[Marsha De Cordova]], MP for [[Battersea (UK Parliament constituency)|Battersea]]
+# [[Kate Dearden]], MP for [[Halifax (constituency)|Halifax]]
+# [[Tanmanjeet Singh Dhesi]], MP for [[Slough (constituency)|Slough]]
+# [[Jim Dickson (politician)|Jim Dickson]], MP for [[Dartford (constituency)|Dartford]]
+# [[Anna Dixon]], MP for [[Shipley (constituency)|Shipley]]
+# [[Samantha Dixon]], MP for [[Chester North and Neston]]
+# [[Anneliese Dodds]], MP for [[Oxford East]]
+# [[Helena Dollimore]], MP for [[Hastings and Rye]]
+# [[Stephen Doughty]], MP for [[Cardiff South and Penarth (UK Parliament constituency)|Cardiff South and Penarth]]
+# [[Peter Dowd]], MP for [[Bootle (constituency)|Bootle]]
+# [[Graeme Downie]], MP for [[Dunfermline and Dollar]]
+# [[Angela Eagle]], MP for [[Wallasey (constituency)|Wallasey]]
+# [[Maria Eagle]], MP for [[Liverpool Garston]]
+# [[Cat Eccles]], MP for [[Stourbridge (constituency)|Stourbridge]]
+# [[Lauren Edwards]], MP for [[Rochester and Strood]]
+# [[Clive Efford]], MP for [[Eltham and Chislehurst]]
+# [[Damien Egan]], MP for [[Bristol North East]]
+# [[Maya Ellis]], MP for [[Ribble Valley (constituency)|Ribble Valley]]
+# [[Chris Elmore]], MP for [[Bridgend (UK Parliament constituency)|Bridgend]]
+# [[Kirith Entwistle]], MP for [[Bolton North East]]
+# [[Florence Eshalomi]], MP for [[Vauxhall and Camberwell Green]]
+# [[Bill Esterson]], MP for [[Sefton Central]]
+# [[Miatta Fahnbulleh]], MP for [[Peckham (UK Parliament constituency)|Peckham]]
+# [[Hamish Falconer]], MP for [[Lincoln (constituency)|Lincoln]]
+# [[Linsey Farnsworth]], MP for [[Amber Valley (constituency)|Amber Valley]]
+# [[Josh Fenton-Glynn]], MP for [[Calder Valley (constituency)|Calder Valley]]
+# [[Mark Ferguson (politician)|Mark Ferguson]], MP for [[Gateshead Central and Whickham]]
+# [[Patricia Ferguson]], MP for [[Glasgow West]]
+# [[Natalie Fleet]], MP for [[Bolsover (constituency)|Bolsover]]
+# [[Emma Foody]], MP for [[Cramlington and Killingworth]]
+# [[Paul Foster (politician)|Paul Foster]], MP for [[South Ribble (constituency)|South Ribble]]
+# [[Vicky Foxcroft]], MP for [[Lewisham North]]
+# [[Mary Kelly Foy]], MP for [[City of Durham (constituency)|City of Durham]]
+# [[James Frith]], MP for [[Bury North]]
+# [[Gill Furniss]], MP for [[Sheffield Brightside and Hillsborough]]
+# [[Barry Gardiner]], MP for [[Brent West]]
+# [[Allison Gardner]], MP for [[Stoke-on-Trent South]]
+# [[Anna Gelderd]], MP for [[South East Cornwall]]
+# [[Alan Gemmell]], MP for [[Central Ayrshire]]
+# [[Tracy Gilbert]], MP for [[Edinburgh North and Leith (UK Parliament constituency)|Edinburgh North and Leith]]
+# [[Preet Kaur Gill]], MP for [[Birmingham Edgbaston]]
+# [[Becky Gittins]], MP for [[Clwyd East]]
+# [[Ben Goldsborough]], MP for [[South Norfolk (constituency)|South Norfolk]]
+# [[Georgia Gould]], MP for [[Queen's Park and Maida Vale]]
+# [[John Grady (politician)|John Grady]], MP for [[Glasgow East]]
+# [[Lilian Greenwood]], MP for [[Nottingham South]]
+# [[Nia Griffith]], MP for [[Llanelli (UK Parliament constituency)|Llanelli]]
+# [[Louise Haigh]], MP for [[Sheffield Heeley]]
+# [[Sarah Hall (British politician)|Sarah Hall]], MP for [[Warrington South]]
+# [[Fabian Hamilton]], MP for [[Leeds North East]]
+# [[Paulette Hamilton]], MP for [[Birmingham Erdington]]
+# [[Emma Hardy]], MP for [[Kingston upon Hull West and Haltemprice]]
+# [[Lloyd Hatton]], MP for [[South Dorset]]
+# [[Helen Hayes (politician)|Helen Hayes]], MP for [[Dulwich and West Norwood]]
+# [[Tom Hayes (British politician)|Tom Hayes]], MP for [[Bournemouth East]]
+# [[Claire Hazelgrove]], MP for [[Filton and Bradley Stoke]]
+# [[John Healey]], MP for [[Rawmarsh and Conisbrough]]
+# [[Rachel Hopkins]], MP for [[Luton South and South Bedfordshire]]
+# [[Claire Hughes]], MP for [[Bangor Aberconwy]]
+# [[Alison Hume]], MP for [[Scarborough and Whitby]]
+# [[Rupa Huq]], MP for [[Ealing Central and Acton]]
+# [[Patrick Hurley (British politician)|Patrick Hurley]], MP for [[Southport (constituency)|Southport]]
+# [[Natasha Irons]], MP for [[Croydon East (constituency)|Croydon East]]
+# [[Sally Jameson]], MP for [[Doncaster Central]]
+# [[Dan Jarvis]], MP for [[Barnsley North]]
+# [[Terry Jermy]], MP for [[South West Norfolk]]
+# [[Adam Jogee]], MP for [[Newcastle-under-Lyme (constituency)|Newcastle-under-Lyme]]
+# [[Diana Johnson]], MP for [[Kingston upon Hull North and Cottingham]]
+# [[Kim Johnson (politician)|Kim Johnson]], MP for [[Liverpool Riverside]]
+# [[Darren Jones]], MP for [[Bristol North West]]
+# [[Lillian Jones]], MP for [[Kilmarnock and Loudoun (UK Parliament constituency)|Kilmarnock and Loudoun]]
+# [[Ruth Jones (politician)|Ruth Jones]], MP for [[Newport West and Islwyn]]
+# [[Sarah Jones (politician)|Sarah Jones]], MP for [[Croydon West]]
+# [[Sojan Joseph]], MP for [[Ashford (constituency)|Ashford]]
+# [[Warinder Juss]], MP for [[Wolverhampton West (constituency)|Wolverhampton West]]
+# [[Chris Kane (politician)|Chris Kane]], MP for [[Stirling and Strathallan]]
+# [[Mike Kane]], MP for [[Wythenshawe and Sale East]]
+# [[Satvir Kaur]], MP for [[Southampton Test]]
+# [[Liz Kendall]], MP for [[Leicester West]]
+# [[Afzal Khan (British politician)|Afzal Khan]], MP for [[Manchester Rusholme]]
+# [[Naushabah Khan]], MP for [[Gillingham and Rainham]]
+# [[Stephen Kinnock]], MP for [[Aberafan Maesteg]]
+# [[Sonia Kumar]], MP for [[Dudley (constituency)|Dudley]]
+# [[Uma Kumaran]], MP for [[Stratford and Bow]]
+# [[Peter Kyle]], MP for [[Hove and Portslade]]
+# [[Laura Kyrke-Smith]], MP for [[Aylesbury (constituency)|Aylesbury]]
+# [[Peter Lamb (politician)|Peter Lamb]], MP for [[Crawley (constituency)|Crawley]]
+# [[David Lammy]], MP for [[Tottenham (constituency)|Tottenham]]
+# [[Ian Lavery]], MP for [[Blyth and Ashington]]
+# [[Noah Law]], MP for [[St Austell and Newquay]]
+# [[Kim Leadbeater]], MP for [[Spen Valley (constituency)|Spen Valley]]
+# [[Emma Lewell]], MP for [[South Shields (constituency)|South Shields]]
+# [[Andrew Lewin]], MP for [[Welwyn Hatfield (constituency)|Welwyn Hatfield]]
+# [[Clive Lewis (politician)|Clive Lewis]], MP for [[Norwich South]]
+# [[Simon Lightwood]], MP for [[Wakefield and Rothwell]]
+# [[Rebecca Long-Bailey]], MP for [[Salford (constituency)|Salford]]
+# [[Josh MacAlister]], MP for [[Whitehaven and Workington]]
+# [[Alice Macdonald]], MP for [[Norwich North]]
+# [[Andy MacNae]], MP for [[Rossendale and Darwen]]
+# [[Justin Madders]], MP for [[Ellesmere Port and Bromborough]]
+# [[Seema Malhotra]], MP for [[Feltham and Heston]]
+# [[Amanda Martin]], MP for [[Portsmouth North]]
+# [[Rachael Maskell]], MP for [[York Central (constituency)|York Central]]
+# [[Keir Mather]], MP for [[Selby (constituency)|Selby]]
+# [[Douglas McAllister]], MP for [[West Dunbartonshire (constituency)|West Dunbartonshire]]
+# [[Kerry McCarthy]], MP for [[Bristol East]]
+# [[Martin McCluskey]], MP for [[Inverclyde and Renfrewshire West]]
+# [[Andy McDonald (politician)|Andy McDonald]], MP for [[Middlesbrough and Thornaby East]]
+# [[Chris McDonald (politician)|Chris McDonald]], MP for [[Stockton North]]
+# [[Blair McDougall]], MP for [[East Renfrewshire (constituency)|East Renfrewshire]]
+# [[Lola McEvoy]], MP for [[Darlington (constituency)|Darlington]]
+# [[Pat McFadden]], MP for [[Wolverhampton South East]]
+# [[Alison McGovern]], MP for [[Birkenhead (constituency)|Birkenhead]]
+# [[Alex McIntyre]], MP for [[Gloucester (constituency)|Gloucester]]
+# [[Gordon McKee (politician)|Gordon McKee]], MP for [[Glasgow South]]
+# [[Kevin McKenna (politician)|Kevin McKenna]], MP for [[Sittingbourne and Sheppey]]
+# [[Catherine McKinnell]], MP for [[Newcastle upon Tyne North]]
+# [[Jim McMahon (politician)|Jim McMahon]], MP for [[Oldham West, Chadderton and Royton]]
+# [[Anna McMorrin]], MP for [[Cardiff North (UK Parliament constituency)|Cardiff North]]
+# [[Frank McNally (politician)|Frank McNally]], MP for [[Coatbridge and Bellshill]]
+# [[Kirsty McNeill]], MP for [[Midlothian (UK Parliament constituency)|Midlothian]]
+# [[Anneliese Midgley]], MP for [[Knowsley (constituency)|Knowsley]]
+# [[Ed Miliband]], MP for [[Doncaster North]]
+# [[Navendu Mishra]], MP for [[Stockport (constituency)|Stockport]]
+# [[Abtisam Mohamed]], MP for [[Sheffield Central]]
+# [[Stephen Morgan (British politician)|Stephen Morgan]], MP for [[Portsmouth South]]
+# [[Grahame Morris]], MP for [[Easington (constituency)|Easington]]
+# [[Joe Morris (politician)|Joe Morris]], MP for [[Hexham (constituency)|Hexham]]
+# [[Luke Murphy (politician)|Luke Murphy]], MP for [[Basingstoke (constituency)|Basingstoke]]
+# [[Chris Murray (British politician)|Chris Murray]], MP for [[Edinburgh East and Musselburgh (UK Parliament constituency)|Edinburgh East and Musselburgh]]
+# [[Ian Murray (Scottish politician)|Ian Murray]], MP for [[Edinburgh South (UK Parliament constituency)|Edinburgh South]]
+# [[James Murray (British politician, born 1983)|James Murray]], MP for [[Ealing North]]
+# [[James Naish]], MP for [[Rushcliffe (constituency)|Rushcliffe]]
+# [[Connor Naismith]], MP for [[Crewe and Nantwich]]
+# [[Lisa Nandy]], MP for [[Wigan (constituency)|Wigan]]
+# [[Kanishka Narayan]], MP for [[Vale of Glamorgan (UK Parliament constituency)|Vale of Glamorgan]]
+# [[Pamela Nash]], MP for [[Motherwell, Wishaw and Carluke]]
+# [[Josh Newbury]], MP for [[Cannock Chase (constituency)|Cannock Chase]]
+# [[Charlotte Nichols]], MP for [[Warrington North]]
+# [[Alex Norris (British politician)|Alex Norris]], MP for [[Nottingham North and Kimberley]]
+# [[Melanie Onn]], MP for [[Great Grimsby and Cleethorpes]]
+# [[Chi Onwurah]], MP for [[Newcastle upon Tyne Central and West]]
+# [[Simon Opher]], MP for [[Stroud (constituency)|Stroud]]
+# [[Kate Osborne]], MP for [[Jarrow and Gateshead East]]
+# [[Tristan Osborne]], MP for [[Chatham and Aylesford]]
+# [[Taiwo Owatemi]], MP for [[Coventry North West]]
+# [[Sarah Owen]], MP for [[Luton North]]
+# [[Andrew Pakes]], MP for [[Peterborough (constituency)|Peterborough]]
+# [[Matthew Patrick (British politician)|Matthew Patrick]], MP for [[Wirral West]]
+# [[Michael Payne (politician)|Michael Payne]], MP for [[Gedling (constituency)|Gedling]]
+# [[Stephanie Peacock]], MP for [[Barnsley South]]
+# [[Jon Pearce]], MP for [[High Peak (constituency)|High Peak]]
+# [[Matthew Pennycook]], MP for [[Greenwich and Woolwich]]
+# [[Toby Perkins]], MP for [[Chesterfield (constituency)|Chesterfield]]
+# [[Bridget Phillipson]], MP for [[Houghton and Sunderland South]]
+# [[David Pinto-Duschinsky]], MP for [[Hendon (constituency)|Hendon]]
+# [[Lee Pitcher]], MP for [[Doncaster East and the Isle of Axholme]]
+# [[Jo Platt]], MP for [[Leigh and Atherton]]
+# [[Luke Pollard]], MP for [[Plymouth Sutton and Devonport]]
+# [[Joe Powell (politician)|Joe Powell]], MP for [[Kensington and Bayswater]]
+# [[Lucy Powell]], MP for [[Manchester Central (UK Parliament constituency)|Manchester Central]]
+# [[Gregor Poynton]], MP for [[Livingston (UK Parliament constituency)|Livingston]]
+# [[Peter Prinsley]], MP for [[Bury St Edmunds and Stowmarket]]
+# [[Yasmin Qureshi]], MP for [[Bolton South and Walkden]]
+# [[Steve Race (politician)|Steve Race]], MP for [[Exeter (constituency)|Exeter]]
+# [[Connor Rand]], MP for [[Altrincham and Sale West]]
+# [[Andrew Ranger (politician)|Andrew Ranger]], MP for [[Wrexham (UK Parliament constituency)|Wrexham]]
+# [[Angela Rayner]], MP for [[Ashton-under-Lyne (constituency)|Ashton-under-Lyne]]
+# [[Ellie Reeves]], MP for [[Lewisham West and East Dulwich]]
+# [[Rachel Reeves]], MP for [[Leeds West and Pudsey]]
+# [[Emma Reynolds]], MP for [[Wycombe (constituency)|Wycombe]]
+# [[Jonathan Reynolds]], MP for [[Stalybridge and Hyde]]
+# [[Martin Rhodes]], MP for [[Glasgow North]]
+# [[Jake Richards (politician)|Jake Richards]], MP for [[Rother Valley (constituency)|Rother Valley]]
+# [[Jenny Riddell-Carpenter]], MP for [[Suffolk Coastal (constituency)|Suffolk Coastal]]
+# [[Lucy Rigby]], MP for [[Northampton North]]
+# [[Dave Robertson (British politician)|Dave Robertson]], MP for [[Lichfield (constituency)|Lichfield]]
+# [[Tim Roca]], MP for [[Macclesfield (constituency)|Macclesfield]]
+# [[Matt Rodda]], MP for [[Reading Central]]
+# [[Sam Rushworth]], MP for [[Bishop Auckland (constituency)|Bishop Auckland]]
+# [[Sarah Russell (politician)|Sarah Russell]], MP for [[Congleton (constituency)|Congleton]]
+# [[Tom Rutland]], MP for [[East Worthing and Shoreham]]
+# [[Oliver Ryan]], MP for [[Burnley (constituency)|Burnley]]
+# [[Sarah Sackman]], MP for [[Finchley and Golders Green]]
+# [[Jeevun Sandher]], MP for [[Loughborough (constituency)|Loughborough]]
+# [[Naz Shah]], MP for [[Bradford West]]
+# [[Baggy Shanker]], MP for [[Derby South]]
+# [[Michael Shanks (politician)|Michael Shanks]], MP for [[Rutherglen (UK Parliament constituency)|Rutherglen]]
+# [[Andy Slaughter]], MP for [[Hammersmith and Chiswick]]
+# [[David Smith (British Labour politician)|David Smith]], MP for [[North Northumberland]]
+# [[Jeff Smith (British politician)|Jeff Smith]], MP for [[Manchester Withington]]
+# [[Sarah Smith (politician)|Sarah Smith]], MP for [[Hyndburn (constituency)|Hyndburn]]
+# [[Karin Smyth]], MP for [[Bristol South]]
+# [[Gareth Snell]], MP for [[Stoke-on-Trent Central]]
+# [[Alex Sobel]], MP for [[Leeds Central and Headingley]]
+# [[Euan Stainbank]], MP for [[Falkirk (constituency)|Falkirk]]
+# [[Jo Stevens]], MP for [[Cardiff East]]
+# [[Kenneth Stevenson (politician)|Kenneth Stevenson]], MP for [[Airdrie and Shotts (UK Parliament constituency)|Airdrie and Shotts]]
+# [[Elaine Stewart (politician)|Elaine Stewart]], MP for [[Ayr, Carrick and Cumnock]]
+# [[Will Stone]], MP for [[Swindon North]]
+# [[Alistair Strathern]], MP for [[Hitchin (constituency)|Hitchin]]
+# [[Wes Streeting]], MP for [[Ilford North]]
+# [[Alan Strickland]], MP for [[Newton Aycliffe and Spennymoor]]
+# [[Lauren Sullivan]], MP for [[Gravesham (constituency)|Gravesham]]
+# [[Kirsteen Sullivan]], MP for [[Bathgate and Linlithgow]]
+# [[Peter Swallow]], MP for [[Bracknell (constituency)|Bracknell]]
+# [[Mark Tami]], MP for [[Alyn and Deeside (UK Parliament constituency)|Alyn and Deeside]]
+# [[Alison Taylor (politician)|Alison Taylor]], MP for [[Paisley and Renfrewshire North]]
+# [[Rachel Taylor (politician)|Rachel Taylor]], MP for [[North Warwickshire and Bedworth]]
+# [[Fred Thomas (British politician)|Fred Thomas]], MP for [[Plymouth Moor View]]
+# [[Gareth Thomas (English politician)|Gareth Thomas]], MP for [[Harrow West]]
+# [[Nick Thomas-Symonds]], MP for [[Torfaen (UK Parliament constituency)|Torfaen]]
+# [[Adam Thompson (British politician)|Adam Thompson]], MP for [[Erewash (constituency)|Erewash]]
+# [[Emily Thornberry]], MP for [[Islington South and Finsbury]]
+# [[Marie Tidball]], MP for [[Penistone and Stocksbridge]]
+# [[Stephen Timms]], MP for [[East Ham (constituency)|East Ham]]
+# [[Dan Tomlinson]], MP for [[Chipping Barnet (constituency)|Chipping Barnet]]
+# [[Henry Tufnell (Labour politician)|Henry Tufnell]], MP for [[Mid and South Pembrokeshire]]
+# [[Matt Turmaine]], MP for [[Watford (constituency)|Watford]]
+# [[Laurence Turner (politician)|Laurence Turner]], MP for [[Birmingham Northfield]]
+# [[Derek Twigg]], MP for [[Widnes and Halewood]]
+# [[Liz Twist]], MP for [[Blaydon and Consett]]
+# [[Harpreet Uppal]], MP for [[Huddersfield (constituency)|Huddersfield]]
+# [[Tony Vaughan (politician)|Tony Vaughan]], MP for [[Folkestone and Hythe (constituency)|Folkestone and Hythe]]
+# [[Valerie Vaz]], MP for [[Walsall and Bloxwich]]
+# [[Christian Wakeford]], MP for [[Bury South]]
+# [[Melanie Ward]], MP for [[Cowdenbeath and Kirkcaldy]]
+# [[Paul Waugh]], MP for [[Rochdale (constituency)|Rochdale]]
+# [[Chris Webb]], MP for [[Blackpool South (constituency)|Blackpool South]]
+# [[Michelle Welsh]], MP for [[Sherwood Forest (constituency)|Sherwood Forest]]
+# [[Andrew Western]], MP for [[Stretford and Urmston]]
+# [[Michael Wheeler (politician)|Michael Wheeler]], MP for [[Worsley and Eccles]]
+# [[Jo White]], MP for [[Bassetlaw (constituency)|Bassetlaw]]
+# [[Katie White (politician)|Katie White]], MP for [[Leeds North West]]
+# [[David Williams (Stoke-on-Trent North MP)|David Williams]], MP for [[Stoke-on-Trent North]]
+# [[Sean Woodcock]], MP for [[Banbury (constituency)|Banbury]]
+# [[Rosie Wrighting]], MP for [[Kettering (constituency)|Kettering]]
+# [[Yuan Yang]], MP for [[Earley and Woodley]]
+# [[Mohammad Yasin (politician)|Mohammad Yasin]], MP for [[Bedford (constituency)|Bedford]]
+# [[Steve Yemm]], MP for [[Mansfield (constituency)|Mansfield]]
+# [[Daniel Zeichner]], MP for [[Cambridge (constituency)|Cambridge]]
+By 13 July:
+# [[Jack Abbott (politician)|Jack Abbott]], MP for [[Ipswich (constituency)|Ipswich]]
+# [[Tahir Ali]], MP for [[Birmingham Hall Green and Moseley]]
+# [[Richard Burgon]], MP for [[Leeds East]]
+# [[Ian Byrne]], MP for [[Liverpool West Derby]]
+# [[Juliet Campbell (politician)|Juliet Campbell]], MP for [[Broxtowe (constituency)|Broxtowe]]
+# [[Catherine Fookes]], MP for [[Monmouthshire (constituency)|Monmouthshire]]
+# [[Gill German]], MP for [[Clwyd North]]
+# [[Amanda Hack]], MP for [[North West Leicestershire]]
+# [[Meg Hillier]], MP for [[Hackney South and Shoreditch]]
+# [[Imran Hussain (British politician)|Imran Hussain]], MP for [[Bradford East]]
+# [[Louise Sandher-Jones]], MP for [[North East Derbyshire]]
+# [[Jayne Kirkham]], MP for [[Truro and Falmouth]]
+# [[Margaret Mullane]], MP for [[Dagenham and Rainham]]
+# [[Katrina Murray]], MP for [[Cumbernauld and Kirkintilloch]]
+# [[Kate Osamor]], MP for [[Edmonton and Winchmore Hill]]
+# [[Darren Paffey]], MP for [[Southampton Itchen]]
+# [[Jess Phillips]], MP for [[Birmingham Yardley]]
+# [[Mike Reader]], MP for [[Northampton South]]
+# [[Steve Reed (politician)|Steve Reed]], MP for [[Streatham and Croydon North]]
+# [[Michelle Scrogham]], MP for [[Barrow and Furness]]
+# [[Mike Tapp]], MP for [[Dover and Deal]]
+# [[David Taylor (Hemel Hempstead MP)|David Taylor]], MP for [[Hemel Hempstead (constituency)|Hemel Hempstead]]
+# [[Chris Vince]], MP for [[Harlow (constituency)|Harlow]]
+# [[Imogen Walker]], MP for [[Hamilton and Clyde Valley]]
+# [[Chris Ward (British politician)|Chris Ward]], MP for [[Brighton Kemptown and Peacehaven]]
+# [[Catherine West]], MP for [[Hornsey and Friern Barnet]]
+# [[John Whitby]], MP for [[Derbyshire Dales]]
+By 14 July:
+#[[James Asser]], MP for [[West Ham and Beckton]]
+#[[Markus Campbell-Savours]], MP for [[Penrith and Solway]]
+#[[Pam Cox]], MP for [[Colchester (constituency)|Colchester]]
+#[[Jen Craft]], MP for [[Thurrock (constituency)|Thurrock]]
+#[[Judith Cummins]], MP for [[Bradford South]] 
+#[[Jonathan Davies (politician)|Jonathan Davies]], MP for [[Mid Derbyshire]]
+#[[Josh Dean (politician)|Josh Dean]], MP for [[Hertford and Stortford]] 
+#[[Sarah Edwards (British politician)|Sarah Edwards]], MP for [[Tamworth (constituency)|Tamworth]]
+#[[Chris Evans (British politician)|Chris Evans]] MP for [[Caerphilly (UK Parliament constituency)|Caerphilly]] 
+#[[Mark Hendrick]], MP for [[Preston (constituency)|Preston]]
+#[[Sharon Hodgson]], MP for [[Washington and Gateshead South]]
+#[[Gerald Jones]], MP for [[Merthyr Tydfil and Aberdare]]
+#[[Gen Kitchen]], MP for [[Wellingborough and Rushden]]
+#[[Brian Leishman]], MP for [[Alloa and Grangemouth]]
+#[[Jessica Morden]], MP for [[Newport East (UK Parliament constituency)|Newport East]] 
+#[[Luke Myer]], MP for [[Middlesbrough South and East Cleveland]]
+#[[Abena Oppong-Asare]], MP for [[Erith and Thamesmead]]
+#[[Marie Rimmer]], MP for [[St Helens South and Whiston]]
+#[[Cat Smith]], MP for [[Lancaster and Wyre]]
+#[[Steve Witherden]], MP for [[Montgomeryshire and Glyndŵr]]
+By 15 July (close of nominations):
+#[[Johanna Baxter]], MP for [[Paisley and Renfrewshire South]]
+#[[Daniel Francis (politician)|Daniel Francis]], MP for [[Bexleyheath and Crayford]]
+#[[Jodie Gosling]], MP for [[Nuneaton (constituency)|Nuneaton]]
+#[[Jonathan Hinder]], MP for [[Pendle and Clitheroe]]
+#[[Leigh Ingham]], MP for [[Stafford (constituency)|Stafford]]
+#[[Gurinder Singh Josan]], MP for [[Smethwick (constituency)|Smethwick]]
+#[[Julie Minns]], MP for [[Carlisle (constituency)|Carlisle]]
+#[[Mark Sewards]], MP for [[Leeds South West and Morley]]
+#[[Tulip Siddiq]], MP for [[Hampstead and Highgate]]
+#[[Matt Western]], MP for [[Warwick and Leamington]]
+{{colend}}
+{{hidden bottom}}
+
+{{hidden top|title=List of MPs who nominated Catherine West (1)}}
+On 14 July:
+#[[Neil Coyle]], MP for [[Bermondsey and Old Southwark]]
+{{hidden bottom}}
+
+{{hidden top|title=List of MPs who did not endorse a candidate (23)}}
+#[[Apsana Begum]], MP for [[Poplar and Limehouse]]
+#[[Phil Brickell]], MP for [[Bolton West]]
+#[[Tom Collins (politician)|Tom Collins]], MP for [[Worcester (UK Parliament constituency)|Worcester]]
+#[[Neil Duncan-Jordan]], MP for [[Poole (constituency)|Poole]]
+#[[Mary Glindon]], MP for [[Newcastle upon Tyne East and Wallsend]]
+#[[Carolyn Harris]], MP for [[Neath and Swansea East]]
+#[[Chris Hinchliff]], MP for [[North East Hertfordshire]]
+#[[Alex Mayer]], MP for [[Dunstable and Leighton Buzzard]]
+#[[Siobhain McDonagh]], MP for [[Mitcham and Morden]]
+#[[John McDonnell]], MP for [[Hayes and Harlington (constituency)|Hayes and Harlington]]
+#[[Perran Moon]], MP for [[Camborne and Redruth]]
+#[[Samantha Niblett]], MP for [[South Derbyshire (constituency)|South Derbyshire]]
+#[[Richard Quigley]], MP for [[Isle of Wight West]]
+#[[Bell Ribeiro-Addy]], MP for [[Clapham and Brixton Hill]]
+#[[John Slinger]], MP for [[Rugby (constituency)|Rugby]]
+#[[Nick Smith (British politician)|Nick Smith]], MP for [[Blaenau Gwent and Rhymney]]
+#[[Graham Stringer]], MP for [[Blackley and Middleton South]]
+#[[Jessica Toale]], MP for [[Bournemouth West]]
+#[[Jon Trickett]], MP for [[Normanton and Hemsworth]]
+#[[Nadia Whittome]], MP for [[Nottingham East]]
+
+Did not endorse due to Labour party convention:
+#[[Shabana Mahmood]], MP for [[Birmingham Ladywood]]{{efn|Due to being the NEC chair}}
+#[[Keir Starmer]], MP for [[Holborn and St Pancras]]{{efn|Due to being the outgoing party leader}}
+#[[Anna Turley]], MP for [[Redcar (constituency)|Redcar]]{{efn|Due to being Chair of the Labour Party}}
+{{hidden bottom}}
+{{hidden top|title=List of Labour Party affiliates who nominated Andy Burnham (23)}}
+# [[Labour Party Irish Society]]<ref>{{Cite news |date=2026-07-13 |title=Labour Party Irish Society (@labourirish) on X |url=https://x.com/labourirish/status/2076790143780823547?s=20 |access-date=2026-07-15 |work=X (formerly Twitter) |language=en-US}}</ref>
+# [[UNISON]]<ref>{{Cite news |date=2026-07-14 |title=UNISON – UK's largest union (@unisontheunion) on X |url=https://x.com/unisontheunion/status/2076999590000173359?s=20 |access-date=2026-07-15 |work=X (formerly Twitter) |language=en-US}}</ref><ref>{{Cite web |title=UNISON backs Andy Burnham as Labour leader {{!}} UNISON – the public service union |url=https://unison.org.uk/press/2026/07/unison-backs-andy-burnham-labour-leader |access-date=2026-07-15 |website=unison.org.uk}}</ref>
+# [[ASLEF]]<ref>{{Cite news |date=2026-07-14 |title=ASLEF (@ASLEFunion) on X |url=https://x.com/ASLEFunion/status/2077039134909055454?s=20 |access-date=2026-07-15 |work=X (formerly Twitter) |language=en-US}}</ref>
+# [[Transport Salaried Staffs' Association|TSSA]]<ref>{{Cite web |date=2026-07-15 |title=TSSA endorses Andy Burnham |url=https://www.tssa.org.uk/tssa-endorses-andy-burnham |access-date=2026-07-15 |website=TSSA |language=en |archive-date=15 July 2026 |archive-url=https://web.archive.org/web/20260715171631/https://www.tssa.org.uk/tssa-endorses-andy-burnham |url-status=live }}</ref>
+# [[Community (trade union)|Community]]<ref>{{Cite web |date=2026-07-14 |title=Community backs Andy Burnham for Labour Party leadership |url=https://community-tu.org/community-backs-andy-burnham-for-labour-party-leadership/ |access-date=2026-07-15 |website=Community Trade Union |language=en-GB |archive-date=15 July 2026 |archive-url=https://web.archive.org/web/20260715133710/https://community-tu.org/community-backs-andy-burnham-for-labour-party-leadership/ |url-status=live }}</ref>
+# [[USDAW]]<ref>{{Cite web |title=USDAW – 322 MPs nominate Andy Burnham |url=https://www.usdaw.org.uk/latest-news/322-mps-nominate-andy-burnham/ |access-date=2026-07-15 |website=www.usdaw.org.uk |language=en |archive-date=15 July 2026 |archive-url=https://web.archive.org/web/20260715133654/https://www.usdaw.org.uk/latest-news/322-mps-nominate-andy-burnham/ |url-status=live }}</ref>
+# [[Communication Workers Union (United Kingdom)|Communication Workers Union]]
+# [[GMB (trade union)|GMB]]
+# [[Musicians' Union (United Kingdom)|Musician's Union]]
+# [[National Union of Mineworkers (Great Britain)|National Union of Mineworkers]]
+# [[Unite the Union|Unite]]
+# East and South East Asians for Labour
+# [[Christians on the Left]]
+# [[Disability Labour]]
+# [[Jewish Labour Movement]]
+# Labour Business
+#[[Labour Campaign for International Development]]
+#Labour Housing Group
+#[[Labour Movement for Europe]]
+#[[Scientists for Labour]]
+#[[Socialist Environment and Resources Association]]
+#Labour in Local and Regional Government
+#[[Fire Brigades Union]]
+{{hidden bottom}}
+{| class="wikitable" style="font-size:95%; text-align:center"
+|-
+! scope="col" rowspan="2" |Candidate
+! scope="col" colspan="3" |First stage<br />Parliamentary Labour Party members
+! scope="col" colspan="3"| Second stage<br />Labour Party affiliates 
+|-
+! Nominations<ref name="PLPNoms">{{Cite web |title=Labour Leadership 2026 PLP Nominations |url=https://labour.org.uk/labour-leadership-2026/labour-leadership-2026-plp-nominations/ |access-date=15 July 2026 |website=The Labour Party |language=en-GB|archive-url=https://web.archive.org/web/20260716143953/https://labour.org.uk/labour-leadership-2026/labour-leadership-2026-plp-nominations/|archive-date=16 July 2026|url-status=live}}</ref>
+!%
+!
+! Nominations<ref name=AffilNoms>{{Cite web |url-status=live|archive-url=https://web.archive.org/web/20260717224542/https://labour.org.uk/labour-leadership-2026-affiliate-nominations/|archive-date=17 July 2026|title=Labour Leadership 2026 Affiliate Nominations |url=https://labour.org.uk/labour-leadership-2026-affiliate-nominations/ |access-date=17 July 2026 |website=The Labour Party |language=en-GB}}</ref>
+! %
+!
+|-{{yes2}}
+| style="width: 170px; text-align:left" |[[Andy Burnham]]
+| {{Infobox political party/seats|379|403|{{party color|Labour and Co-operative}}}}
+| {{percentage|379|403|1}}
+| {{aye}}
+| {{Infobox political party/seats|23|33|{{party color|Labour and Co-operative}}}}
+| {{percentage|23|33|1}}
+| {{aye}}
+|-{{no2}}
+| style="width: 170px; text-align:left" |[[Catherine West]] ''(eliminated)''
+| {{Infobox political party/seats|1|403|{{party color|Labour Party (UK)}}}}
+| {{percentage|1|403|1}}
+| {{nay}}
+| colspan=6 {{Not polled}}|
+|-
+| style="text-align:right;" |Total nominations
+| {{Infobox political party/seats|380|403|{{party color|Labour Party (UK)}}}}
+| colspan=2| {{percentage|380|403|1}}
+| {{Infobox political party/seats|23|33|{{party color|Labour Party (UK)}}}}
+| colspan=2|{{percentage|23|33|1}}
+|-
+|}
+<section end="2026 Labour election" />
+
+==Opinion polls==
+<!-- = = = don't edit the line below = = = -->
+{{hidden begin|titlestyle=background:#cff|title=Hypothetical polling|contentstyle=border:solid 1px silver; padding:8px; background:var(--background-color-base); color:var(--color-base);}}
+<!-- = = = don't edit the line above = = = -->
+Polling companies began polling Labour members on their preferred candidate in a potential leadership contest prior to Starmer's resignation announcement.
+
+;Multi-candidate polling
+
+{| class="wikitable sticky-header" style="font-size:90%;text-align:center"
+|-
+! Dates<br/>conducted
+! Pollster
+! Sample size
+! [[Andy Burnham|Andy<br/>Burnham]]
+! [[Al Carns|Al<br/>Carns]]
+! [[Yvette Cooper|Yvette<br/>Cooper]]
+! [[Louise Haigh|Louise<br/>Haigh]]
+! [[Sadiq Khan|Sadiq<br/>Khan]]
+! [[David Lammy|David<br/>Lammy]]
+! [[Shabana Mahmood|Shabana<br/>Mahmood]]
+! [[Ed Miliband|Ed<br/>Miliband]]
+! [[Bridget Phillipson|Bridget<br/>Phillipson]]
+! [[Lucy Powell|Lucy<br/>Powell]]
+! [[Angela Rayner|Angela<br/>Rayner]]
+! [[Keir Starmer|Keir<br/>Starmer]]
+! [[Wes Streeting|Wes<br/>Streeting]]
+|-
+| rowspan="2"| 15–19 May 2026
+| rowspan="2"| [[Ipsos]]<ref>{{Cite web |title=As Pressure on Starmer Continues, Andy Burnham Continues to Be the Most Popular Alternative |url=https://www.ipsos.com/en-uk/pressure-starmer-continues-andy-burnham-continues-be-most-popular-alternative |url-status=live |archive-url=https://web.archive.org/web/20260604093100/https://www.ipsos.com/en-uk/pressure-starmer-continues-andy-burnham-continues-be-most-popular-alternative |archive-date=4 June 2026 |access-date=4 June 2026 |website=Ipsos |date=22 May 2026 |language=en-gb}}</ref>
+| rowspan="2"| 346 Labour voters
+| {{Party shading/Labour}}|'''38%'''
+| 0%
+| 3%
+| {{N/A}}
+| 3%
+| 3%
+| 2%
+| 3%
+| 0%
+| 1%
+| 7%
+| {{N/A}}
+| 4%
+|-
+| {{Party shading/Labour}}|'''31%'''
+| 0%
+| 4%
+| {{N/A}}
+| 1%
+| 1%
+| 0%
+| 2%
+| 1%
+| 1%
+| 4%
+| 18%
+| 2%
+|-
+| 14–18 May 2026
+| [[YouGov]]<ref name="YG18May26">{{Cite web |title=What Do Labour Members Think of the Party Leadership, May 2026? |url=https://yougov.com/en-gb/articles/54797-what-do-labour-members-think-of-the-party-leadership-may-2026 |access-date=19 May 2026 |website=YouGov |language=en-gb}}</ref>
+| 706 Labour members
+| {{Party shading/Labour}}|'''47%'''
+| 0%
+| 3%
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 1%
+| 3%
+| {{N/A}}
+| {{N/A}}
+| 8%
+| 31%
+| 4%
+|-
+| 15–16 May 2026
+| Find Out Now<ref>{{Cite web |title=Labour Leader Poll for Mail on Sunday |url=https://findoutnow.co.uk/blog/labour-leader-poll-for-mail-on-sunday/ |access-date=4 June 2026 |website=Find Out Now |language=en-gb}}</ref>
+| 306 Labour members
+| {{Party shading/Labour}}|'''36%'''
+| 1%
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 4%
+| {{N/A}}
+| {{N/A}}
+| 7%
+| {{Party shading/Labour}}|'''36%'''
+| 2%
+|-
+| 30 Apr – 5 May 2026
+| Survation<ref>{{Cite web |date=12 May 2026 |title=Keir Starmer's Replacement? Andy Burnham's Prospects Among Labour Members and the General Public |url=https://www.survation.com/keir-starmers-replacement-andy-burnhams-prospects-among-labour-members-and-the-general-public/ |url-status=live |archive-url=https://web.archive.org/web/20260604090457/https://www.survation.com/keir-starmers-replacement-andy-burnhams-prospects-among-labour-members-and-the-general-public/ |archive-date=4 June 2026 |access-date=4 June 2026 |website=Survation |language=en-gb}}</ref>
+| 1,078 Labour members
+| {{Party shading/Labour}}|'''42%'''
+| 2%
+| 5%
+| 1%
+| {{N/A}}
+| {{N/A}}
+| 4%
+| 10%
+| {{N/A}}
+| 1%
+| 11%
+| {{N/A}}
+| 11%
+|-
+| 29 Jan – 3 February 2026
+| Survation<ref name="Surv3Feb26">{{Cite web |date=6 February 2026 |title=Starmer Would Defeat Streeting in Leadership Contest, Poll Suggests |url=https://labourlist.org/2026/02/keir-starmer-wes-streeting-leadership-survation-poll/ |url-status=live |archive-url=https://web.archive.org/web/20260604090457/https://labourlist.org/2026/02/keir-starmer-wes-streeting-leadership-survation-poll/ |archive-date=4 June 2026 |access-date=4 June 2026 |website=LabourList |language=en-gb}}</ref>
+| 1,264 Labour members
+| {{Party shading/Labour}}|'''41%'''
+| {{N/A}}
+| 7%
+| 1%
+| {{N/A}}
+| {{N/A}}
+| 7%
+| 8%
+| {{N/A}}
+| 1%
+| 17%
+| {{N/A}}
+| 19%
+|}
+
+;Head-to-head
+{| class="wikitable sticky-header" style="font-size:90%;text-align:center"
+|-
+! Dates<br/>conducted
+! Pollster
+! Sample size
+! [[Andy Burnham|Andy<br/>Burnham]]
+! [[Al Carns|Al<br/>Carns]]
+! [[Yvette Cooper|Yvette<br/>Cooper]]
+! [[Louise Haigh|Louise<br/>Haigh]]
+! [[Darren Jones|Darren<br/>Jones]]
+! [[Shabana Mahmood|Shabana<br/>Mahmood]]
+! [[Ed Miliband|Ed<br/>Miliband]]
+! [[Bridget Phillipson|Bridget<br/>Phillipson]]
+! [[Lucy Powell|Lucy<br/>Powell]]
+! [[Angela Rayner|Angela<br/>Rayner]]
+! [[Keir Starmer|Keir<br/>Starmer]]
+! [[Wes Streeting|Wes<br/>Streeting]]
+|-
+| rowspan="10"| 14–18 May 2026
+| rowspan="10"| [[YouGov]]<ref name="YG18May26"/>
+| rowspan="10"| 706 Labour members
+| {{Party shading/Labour}}|'''75%'''
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 21%
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+|-
+| {{Party shading/Labour}}|'''69%'''
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 27%
+| {{N/A}}
+| {{N/A}}
+|-
+| {{Party shading/Labour}}|'''59%'''
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 37%
+| {{N/A}}
+|-
+| {{Party shading/Labour}}|'''80%'''
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 10%
+|-
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 35%
+| {{N/A}}
+| {{N/A}}
+| {{Party shading/Labour}}|'''61%'''
+| {{N/A}}
+| {{N/A}}
+|-
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 38%
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{Party shading/Labour}}|'''58%'''
+| {{N/A}}
+|-
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{Party shading/Labour}}|'''58%'''
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 28%
+|-
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 47%
+| {{Party shading/Labour}}|'''49%'''
+| {{N/A}}
+|-
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{Party shading/Labour}}|'''70%'''
+| {{N/A}}
+| 19%
+|-
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{Party shading/Labour}}|'''65%'''
+| 15%
+|-
+| rowspan="16"| 13–14 May 2026
+| rowspan="16"| Survation<ref>{{Cite web |date=14 May 2026 |title=Streeting Would Lose Leadership Contest Against Keir Starmer, Poll Reveals |url=https://labourlist.org/2026/05/labour-leadership-challenge-polling-survation/ |url-status=live |archive-url=https://web.archive.org/web/20260604090457/https://labourlist.org/2026/05/labour-leadership-challenge-polling-survation/ |archive-date=4 June 2026 |access-date=4 June 2026 |website=LabourList |language=en-gb}}</ref>
+| rowspan="16"| 1,124 Labour members
+| {{Party shading/Labour}}|'''61%'''
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 28%
+| {{N/A}}
+|-
+| {{Party shading/Labour}}|'''71%'''
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 18%
+|-
+| {{N/A}}
+| 17%
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{Party shading/Labour}}|'''45%'''
+| {{N/A}}
+|-
+| {{N/A}}
+| {{N/A}}
+| 31%
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{Party shading/Labour}}|'''45%'''
+| {{N/A}}
+|-
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 29%
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{Party shading/Labour}}|'''50%'''
+| {{N/A}}
+|-
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 25%
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{Party shading/Labour}}|'''40%'''
+| {{N/A}}
+|-
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 15%
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{Party shading/Labour}}|'''64%'''
+| {{N/A}}
+|-
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 19%
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{Party shading/Labour}}|'''43%'''
+|-
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{Party shading/Labour}}|'''46%'''
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 39%
+| {{N/A}}
+|-
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{Party shading/Labour}}|'''58%'''
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 30%
+|-
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 25%
+| {{N/A}}
+| {{N/A}}
+| {{Party shading/Labour}}|'''46%'''
+| {{N/A}}
+|-
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 27%
+| {{N/A}}
+| {{Party shading/Labour}}|'''51%'''
+| {{N/A}}
+|-
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{Party shading/Labour}}|'''45%'''
+| {{N/A}}
+| {{N/A}}
+| 34%
+|-
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{Party shading/Labour}}|'''45%'''
+| 41%
+| {{N/A}}
+|-
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{Party shading/Labour}}|'''54%'''
+| {{N/A}}
+| 29%
+|-
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{Party shading/Labour}}|'''53%'''
+| 23%
+|-
+| rowspan="8"| 29 Jan – 3 February 2026
+| rowspan="8"| Survation<ref name="Surv3Feb26"/>
+| rowspan="8"| 1,264 Labour members
+| {{Party shading/Labour}}|'''53%'''
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 37%
+| {{N/A}}
+|-
+| {{N/A}}
+| {{N/A}}
+| 26%
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{Party shading/Labour}}|'''49%'''
+| {{N/A}}
+|-
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 25%
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{Party shading/Labour}}|'''52%'''
+| {{N/A}}
+|-
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 17%
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{Party shading/Labour}}|'''55%'''
+| {{N/A}}
+|-
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 41%
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{Party shading/Labour}}|'''44%'''
+| {{N/A}}
+|-
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 29%
+| {{N/A}}
+| {{Party shading/Labour}}|'''52%'''
+| {{N/A}}
+|-
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{Party shading/Labour}}|'''48%'''
+| 37%
+| {{N/A}}
+|-
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{Party shading/Labour}}|'''42%'''
+| 30%
+|-
+| 22–23 Jan 2026
+| Find Out Now<ref>{{Cite web |title=Labour Members Polling |url=https://findoutnow.co.uk/blog/labour-members-polling/ |url-status=live |archive-url=https://web.archive.org/web/20260604090457/https://findoutnow.co.uk/blog/labour-members-polling/ |archive-date=4 June 2026 |access-date=4 June 2026 |website=Find Out Now |language=en-gb}}</ref>
+| 501 Labour members
+| {{Party shading/Labour}}|'''48%'''
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 26%
+| {{N/A}}
+|-
+| rowspan="7"| 18–20 Nov 2025
+| rowspan="7"| Survation<ref>{{Cite web |date=22 November 2025 |title=Starmer Would Lose Leadership Contest to Streeting, Rayner, Burnham and Miliband |url=https://labourlist.org/2025/11/keir-starmer-leadership-contest-streeting-rayner-burnham-miliband/ |url-status=live |archive-url=https://web.archive.org/web/20260604090457/https://labourlist.org/2025/11/keir-starmer-leadership-contest-streeting-rayner-burnham-miliband/ |archive-date=4 June 2026 |access-date=4 June 2026 |website=LabourList |language=en-gb}}</ref>
+| rowspan="7"| 1,013 Labour members
+| {{Party shading/Labour}}|'''58%'''
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 32%
+| {{N/A}}
+|-
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 16%
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{Party shading/Labour}}|'''50%'''
+| {{N/A}}
+|-
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{Party shading/Labour}}|'''44%'''
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 40%
+| {{N/A}}
+|-
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 26%
+| {{N/A}}
+| {{N/A}}
+| {{Party shading/Labour}}|'''42%'''
+| {{N/A}}
+|-
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 30%
+| {{N/A}}
+| {{Party shading/Labour}}|'''48%'''
+| {{N/A}}
+|-
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{Party shading/Labour}}|'''52%'''
+| 33%
+| {{N/A}}
+|-
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| {{N/A}}
+| 31%
+| {{Party shading/Labour}}|'''33%'''
+|}
+
+{{hidden end}}
+
+== See also ==
+{{Portal|United Kingdom|Politics|2020s}}
+* [[2025 Labour Party deputy leadership election]]
+* [[2026 Greater Manchester mayoral by-election]]
+
+==Notes==
+{{Notelist}}
+
+==References==
+{{reflist}}
+
+{{2026 United Kingdom party elections}}
+{{Labour Party (UK)}}
+{{Keir Starmer}}
+
+[[Category:2026 political party leadership elections in the United Kingdom|Labour Party]]
+[[Category:Andy Burnham]]
+[[Category:July 2026 in the United Kingdom|Labour Party leadership election]]
+[[Category:Keir Starmer]]
+[[Category:Labour Party (UK) leadership elections|2026]]
+[[Category:Premiership of Andy Burnham]]
+[[Category:Uncontested political party leadership elections in the United Kingdom]]
