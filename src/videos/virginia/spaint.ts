@@ -65,6 +65,17 @@ export const envTex = (k = 0) => ctex("vgEnv" + k, 320, 200, (g) => {
   g.fillStyle = ["#c83a32", "#2e6a3a", "#3a4a9a", "#c8962a"][k % 4]; g.fillRect(246, 18, 54, 62);
   g.fillStyle = "#3a3040"; for (const [y, w] of [[104, 150], [130, 170], [156, 120]] as [number, number][]) g.fillRect(90, y, w, 9);
 });
+/** the envelope Virginia did NOT send to Santa: "SANTA / NORTH POLE" written as the address, struck through with a red X, a small
+ *  Santa-hat doodle by the stamp */
+export const envXTex = () => ctex("vgEnvX", 320, 200, (g) => {
+  g.fillStyle = "#f4ecd4"; g.fillRect(0, 0, 320, 200);
+  g.strokeStyle = "#120c16"; g.lineWidth = 8; g.strokeRect(4, 4, 312, 192);
+  g.fillStyle = "#c83a32"; g.fillRect(250, 16, 50, 58);
+  g.fillStyle = "#f8f4ea"; g.beginPath(); g.moveTo(256, 62); g.lineTo(275, 26); g.lineTo(294, 62); g.closePath(); g.fill(); g.fillRect(254, 60, 42, 8);
+  g.fillStyle = "#2a2230"; g.font = `800 33px ${SERIF}`; g.textAlign = "left"; g.textBaseline = "alphabetic"; g.fillText("SANTA", 24, 112); g.fillText("NORTH POLE", 24, 162);
+  g.strokeStyle = "#d02a24"; g.lineWidth = 12; g.lineCap = "round";
+  g.beginPath(); g.moveTo(14, 84); g.lineTo(300, 176); g.moveTo(300, 84); g.lineTo(14, 176); g.stroke();
+});
 /** a hand-written answer: ruled ink lines, a flourish */
 export const letterTex = () => ctex("vgLetter", 432, 558, (g, r) => {
   g.fillStyle = "#f4eedc"; g.fillRect(0, 0, 432, 558); g.strokeStyle = "#120c16"; g.lineWidth = 8; g.strokeRect(4, 4, 424, 550);
