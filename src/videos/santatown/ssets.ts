@@ -205,8 +205,8 @@ export function buildWoods(): WoodsSet {
     const l = put(logBuilding("cb" + i, c.w, c.d, c.h, { doorX: 0.35, lit: true }), c.x, c.z, c.yaw) as THREE.Group; l.visible = false; cabinsLit.push(l); }
   // a woodpile against cabin A's side, a chopping block; a split-rail fence along the clearing's sides
   { const wood = lam("stWoodEnd", () => ({ color: "#b08a5a" })), bark = M("stBark", "#5a4430");
-    for (let r = 0; r < 4; r++) for (let k = 0; k < 7 - r; k++) { const cg = new THREE.CylinderGeometry(0.12, 0.12, 1.0, 8); cg.rotateX(Math.PI / 2); cg.translate(ox - 18.2 + k * 0.25 + r * 0.12, 0.12 + r * 0.22, oz + 6.2); rb.add(cg, k % 3 ? bark : wood); }
-    rb.add(new THREE.CylinderGeometry(0.3, 0.32, 0.5, 12).translate(ox - 17.0, 0.25, oz + 4.4), M("stBlock", "#8a6a48")); }
+    for (let r = 0; r < 4; r++) for (let k = 0; k < 7 - r; k++) { const cg = new THREE.CylinderGeometry(0.12, 0.12, 1.0, 8); cg.rotateX(Math.PI / 2); cg.translate(ox - 20.4 + k * 0.25 + r * 0.12, 0.12 + r * 0.22, oz + 6.2); rb.add(cg, k % 3 ? bark : wood); }
+    rb.add(new THREE.CylinderGeometry(0.3, 0.32, 0.5, 12).translate(ox - 19.2, 0.25, oz + 4.4), M("stBlock", "#8a6a48")); }
   railFence(rb, [-24, -18], [-24, 30], woodsY); railFence(rb, [24, -18], [24, 32], woodsY);
   rb.build(G, true);
   // pines: a ring round the clearing, none closer than 30 m to the church's middle line behind it (a gap behind the cross)
@@ -279,7 +279,11 @@ export function buildRoom(): RoomSet {
   // ---- the post office: a panelled counter across the room, the pigeonhole case on the back wall, a stove-black safe ----
   { const R = dress.po, b = new Batch(), wood = lam("stCounter", () => ({ map: rep(planksHD(), 2, 0.5), color: "#8a5e3a" })), dark = M("stCounterD", "#5a3a22");
     const c = COUNTER; b.add(B(ox - c.w / 2, 0, c.z, ox + c.w / 2, c.y - 0.06, c.z + c.d), wood); b.add(B(ox - c.w / 2 - 0.05, c.y - 0.06, c.z - 0.05, ox + c.w / 2 + 0.05, c.y, c.z + c.d + 0.03), dark);
-    for (let k = 0; k < 5; k++) { const x = ox - c.w / 2 + 0.25 + k * (c.w - 0.5) / 5; b.add(B(x + 0.06, 0.18, c.z - 0.012, x + (c.w - 0.5) / 5 - 0.06, c.y - 0.2, c.z), dark); }
+    // the counter's front: raised-panel wainscot (light frame of rails and stiles round flush dark panels), a kick board at the floor
+    { const lt = M("stCounterL", "#a87a4c"), n = 6, x0 = ox - c.w / 2 + 0.1, seg = (c.w - 0.2) / n;
+      b.add(B(ox - c.w / 2, 0, c.z - 0.03, ox + c.w / 2, 0.16, c.z), lt); b.add(B(ox - c.w / 2, c.y - 0.22, c.z - 0.03, ox + c.w / 2, c.y - 0.06, c.z), lt);
+      for (let k = 0; k <= n; k++) b.add(B(x0 + k * seg - 0.05, 0.16, c.z - 0.03, x0 + k * seg + 0.05, c.y - 0.22, c.z), lt);
+      for (let k = 0; k < n; k++) b.add(B(x0 + k * seg + 0.05, 0.16, c.z - 0.012, x0 + (k + 1) * seg - 0.05, c.y - 0.22, c.z), dark); }
     b.add(B(ox - 1.5, 1.0, ROOM.z1 - 0.32, ox + 1.5, 2.85, ROOM.z1 - 0.02), M("stCase", "#4a3020"));
     const pg = new THREE.PlaneGeometry(2.86, 1.71); pg.rotateY(Math.PI); pg.translate(ox, 1.925, ROOM.z1 - 0.33); b.add(pg, lam("stPigeon", () => ({ map: pigeonTex(), emissive: new THREE.Color("#141008") })));
     b.add(B(ox - 1.6, 0, ROOM.z1 - 0.5, ox + 1.6, 1.0, ROOM.z1 - 0.02), M("stCaseLow", "#5a3a22"));

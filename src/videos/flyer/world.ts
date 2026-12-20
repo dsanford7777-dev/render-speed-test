@@ -47,6 +47,8 @@ const FED = (cap: string) => ({ hat: "fedora", cap, hatLevel: true, browUnderBri
 export const OUT: Record<string, Who> = {
   // Orville Wright: a charcoal three-piece suit, a high white collar, a dark tie, grey hair and a grey moustache, a bowler
   orville: who(H({ jacket: "#3a3a40", pants: "#34343a", boots: "#1a1a1e", hat: "hair", hair: "#8e8a86", browCol: "#6a6662", moustache: "#8e8a86", skin: "#f0caa4", buttons: "#3a3a40", shirt: "#f4f0e6", tie: "#5a2a2a" }) as Outfit, 9001, "orville"),
+  // Orville in a temper (Dec 20 round 2): the same man with dark, heavy brows that slant down to the nose (the shared H() levels them)
+  orvilleMad: who(H({ jacket: "#3a3a40", pants: "#34343a", boots: "#1a1a1e", hat: "hair", hair: "#8e8a86", browCol: "#2a2622", browLevel: false, browY: 17, moustache: "#8e8a86", skin: "#f0caa4", buttons: "#3a3a40", shirt: "#f4f0e6", tie: "#5a2a2a" }) as Outfit, 9001, "orvilleMad"),
   // Samuel Langley: a black frock coat, balding with grey sides, a grey moustache
   langley: who(H({ jacket: "#1e1e24", pants: "#26262c", boots: "#141418", hat: "balding", hair: "#9a968e", browCol: "#7a7670", moustache: "#9a968e", skin: "#eec4a0", buttons: "#1e1e24", shirt: "#f4f0e6", tie: "#1e1e26" }) as Outfit, 9002, "langley"),
   // Charles Walcott, the Smithsonian's secretary in 1914: a brown suit, dark hair, a dark moustache, glasses
@@ -163,7 +165,7 @@ export class FwWorld {
       if (ws.spray) { const sy = st.spray; ws.spray.visible = !!sy; if (sy) { ws.spray.position.set(sy.p[0], 0, sy.p[2]); ws.spray.rotation.set(0, sy.yaw, 0); ws.spray.scale.set(1, sy.k, 1); } }
       const c = st.crown; ws.crown.visible = !!c; if (c) { ws.crown.position.set(c.p[0], 0, c.p[2]); ws.crown.scale.set(c.r, c.h, c.r); } }
     if (set === "hall") { const k = light as HallKind; for (const [n, g] of Object.entries(this.hall.shells)) g.visible = n === k;
-      this.hall.aero.visible = k === "smith"; this.hall.flyer.visible = k !== "smith"; this.hall.label.visible = k === "smith" && !st.noLabel;
+      this.hall.aero.visible = k === "smith"; this.hall.flyer.visible = k !== "smith" && !st.noFlyer; this.hall.label.visible = k === "smith" && !st.noLabel;
       this.hall.flag.visible = k === "wash"; this.hall.bunting.visible = k === "wash"; this.hall.crate.visible = k === "london" && !!st.crate; this.hall.panel.visible = k === "today"; }
     if (set === "vault") this.vault.flyerCrate.visible = true;
     if (set === "room") { this.room.flag.visible = light === "office" && !st.noFlag; this.room.prop.visible = false; }

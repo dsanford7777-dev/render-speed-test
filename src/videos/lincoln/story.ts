@@ -189,9 +189,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...from his tomb in Springfield, Illinois, and hold it for ransom.: the whole tomb on its lawn in Oak Ridge Cemetery, the
   // obelisk on its granite base, headstones near the lens (pill SPRINGFIELD, ILLINOIS / lincoln's tomb)
   springfield: (s, f) => {
-    const cam = move({ pos: Tb(-7.5, 2.4, -52), look: Tb(0, 9.0, 14) }, { pos: Tb(-5.5, 3.2, -49), look: Tb(0, 9.0, 14) }, f, s.a, s.b);
+    const cam = move({ pos: Tb(-4.0, 1.6, -46), look: Tb(0, 15.0, 14) }, { pos: Tb(-3.2, 1.9, -44), look: Tb(0, 15.0, 14) }, f, s.a, s.b);
     return { light: "tombD", dof: 0.01, focus: Tb(0, 6, 14), cam, shadowR: 70,
-      fg: [{ kind: "headstone", p: TG(-10.8, -43.6), yaw: 0.2 }, { kind: "headstone", p: TG(-3.4, -44.8), yaw: -0.15 }],
+      fg: [{ kind: "headstone", p: TG(-1.6, -34.0), yaw: 0.2 }, { kind: "headstone", p: TG(-4.0, -35.0), yaw: -0.15 }, { kind: "headstone", p: TG(-2.8, -31.0), yaw: 0.1 }],
       wholes: [["the tomb", Tb(-8.3, 0, 9.7), Tb(8.3, 20.0, 26.3)]],
       subjects: [["the tomb's door", Tb(0, 1.5, 10), 0.4], ["the obelisk", Tb(0, 13, 16.9), 0.6]] }; },
   // The price: $200,000,: close on the boss with the ransom note held up, sly (pill $200,000)
@@ -201,23 +201,22 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "saloon", dof: 0.04, focus: head(Bs), cam,
       people: [P("boss", Bs, "sly", 0, { side: { phase: 0, mirror: false, stand: true, carry: np } })], cards: [{ kind: "note", p: add(np, 0, 0.09, 0), spin: 0, s: 1 }], grips: [np],
       subjects: [["the boss", head(Bs), 0.25], ["the note", np, 0.05]] }; },
-  // ...and the engraver set free.: in his cell the engraver stands under the barred window, looking up at the light, hopeful
+  // ...and the engraver set free.: in his cell the engraver stands in the back corner under the high barred window (it sits above the pill), head turned and tilted up toward it, hopeful
   // (pill + the engraver freed)
-  freed: (s, f) => { const E = Rm(0.25, 0, 2.95);
-    const cam = move({ pos: Rm(1.5, 1.25, -0.6), look: Rm(0.2, 1.75, 3.3) }, { pos: Rm(1.4, 1.25, -0.35), look: Rm(0.2, 1.75, 3.3) }, f, s.a, s.b);
+  freed: (s, f) => { const E = Rm(-0.9, 0, 3.5);
+    const cam = { ...move({ pos: Rm(-0.45, 1.3, -1.8), look: Rm(-0.45, 1.62, 3.5) }, { pos: Rm(-0.45, 1.3, -1.5), look: Rm(-0.45, 1.62, 3.5) }, f, s.a, s.b), fov: 38 };
     return { light: "cell", dof: 0.03, focus: head(E), cam,
-      people: [P("engraver", E, "smile", -0.2, { heading: PI - 0.3, headTilt: -0.08 })],
-      subjects: [["the engraver", head(E), 0.25], ["the window", Rm(0, 2.68, 3.9), 0.3]] }; },
-  // They struck on election night.: night: the two thieves and the third man of the gang walk up to the tomb's door, a lantern
-  // lit (pill ELECTION NIGHT / nov. 7, 1876)
-  election: (s, f) => { const u = u01(s, f), M0 = TG(-2.6 + 0.5 * u, -30.0), H0 = TG(-3.3 + 0.5 * u, -30.3), I0 = TG(-4.0 + 0.5 * u, -30.6);
-    const cam = { ...move({ pos: Tb(-4.4, 1.6, -40.0), look: Tb(-1.0, 5.0, 6.0) }, { pos: Tb(-3.8, 1.6, -39.2), look: Tb(-1.0, 5.0, 6.0) }, f, s.a, s.b), fov: 50 };
-    const lp = add(M0, 0.34, 0.86, -0.05);
+      people: [P("engraver", E, "smile", -1, { heading: PI, facing: -1, headTilt: -13 })],
+      subjects: [["the engraver", head(E), 0.25], ["the window", Rm(0, 3.05, 3.9), 0.3]] }; },
+  // They struck on election night.: night: the two thieves and the third man of the gang walk up the path toward the tomb's door
+  // (seen from the side, low and near), the lead thief's lantern in his hand (pill ELECTION NIGHT / nov. 7, 1876)
+  election: (s, f) => { const u = u01(s, f), M0 = TG(1.5 - 0.5 * u, 6.6 + 1.0 * u), H0 = TG(1.9 - 0.5 * u, 5.6 + 1.0 * u), I0 = TG(2.3 - 0.5 * u, 4.6 + 1.0 * u);
+    const cam = { ...move({ pos: Tb(5.6, 1.0, 2.0), look: Tb(0.5, 1.95, 7.6) }, { pos: Tb(5.3, 1.0, 2.5), look: Tb(0.4, 1.95, 7.8) }, f, s.a, s.b), fov: 50 };
+    const r = camRight(cam), lp = add(M0, -r[0] * 0.3, 0.9, -r[2] * 0.3);
     return { light: "tombN", flatSun: true, dof: 0.02, focus: head(H0), cam,
       people: [P("mullen", M0, "set", 0, { side: { phase: ph(f, 0.05), mirror: false, carry: lp, stride: 0.6 } }), P("hughes", H0, "set", 0, { side: { phase: ph(f, 0.05, 0.3), mirror: false, stride: 0.6 } }), P("informer", I0, "set", 0, { side: { phase: ph(f, 0.05, 0.6), mirror: false, stride: 0.6 } })],
       fg: [lantern(lp)], shadowR: 70,
-      wholes: [["the tomb", Tb(-8.3, 0, 9.7), Tb(8.3, 20.0, 26.3)]],
-      subjects: [["the thieves", head(H0), 0.25], ["the third man", head(I0), 0.25], ["the obelisk", Tb(0, 13, 16.9), 0.6]] }; },
+      subjects: [["the thieves", head(H0), 0.25], ["the third man", head(I0), 0.25], ["the lantern", lp, 0.1], ["the door", Tb(0, 1.5, 10.2), 0.4]] }; },
   // ...gang member was a Secret Service informer,: at the door the informer looks aside to us, uneasy, while a thief works the
   // grille's lock behind him (pill SECRET SERVICE / informer)
   informer: (s, f) => { const I0 = TG(1.2, 7.7), M0 = Tb(0.45, 0.34, 9.35);
@@ -279,11 +278,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "court", dof: 0.03, focus: head(J), cam,
       people: [P("judge", J, "firm", 0, { heading: PI, hw: h.hw, y0: 0.45 })], cards: [h.card], grips: h.grips,
       subjects: [["the judge", head(J), 0.25], ["the charge", h.card.p, 0.05]] }; },
-  // ...for trying to steal a $75 coffin.: the two thieves in prison grey in their cell, weary (pill $75 COFFIN / 1 year in prison)
-  year: (s, f) => { const Mu = Rm(1.05, 0, 1.55), Hu = Rm(0.05, 0, 1.85);
-    const cam = move({ pos: Rm(2.1, 1.5, -2.0), look: Rm(0.4, 1.2, 1.7) }, { pos: Rm(2.0, 1.5, -1.75), look: Rm(0.4, 1.2, 1.7) }, f, s.a, s.b);
+  // ...for trying to steal a $75 coffin.: the two thieves in prison grey in their cell, weary, seen from the cell's back corner so the barred door and cot are behind them (pill $75 COFFIN / 1 year in prison)
+  year: (s, f) => { const Mu = Rm(-1.35, 0, 0.9), Hu = Rm(-0.75, 0, 0.3);
+    const cam = move({ pos: Rm(2.6, 1.45, 3.7), look: Rm(-1.1, 1.33, 0.6) }, { pos: Rm(2.45, 1.45, 3.4), look: Rm(-1.1, 1.33, 0.6) }, f, s.a, s.b);
     return { light: "cell", dof: 0.03, focus: head(Mu), cam,
-      people: [P("mullenP", Mu, "weary", -0.2, { heading: PI - 0.4 }), P("hughesP", Hu, "weary", 0.2, { heading: PI - 0.4 })],
+      people: [P("mullenP", Mu, "weary", -0.2, { heading: yawTo(Mu, cam) }), P("hughesP", Hu, "weary", 0.2, { heading: yawTo(Hu, cam) })],
       subjects: [["the first thief", head(Mu), 0.25], ["the second thief", head(Hu), 0.25]] }; },
   // Lincoln's friends then hid the coffin inside the tomb,: by lantern light the custodian and a friend carry the shut coffin
   // across the dark burial room between them

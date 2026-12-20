@@ -79,7 +79,7 @@ export type St3 = {
   /** the office without its flag (before 1912) */
   noFlag?: boolean;
   /** the hall: no label board (1942 on), the opened crate beside the Flyer (London 1928) */
-  noLabel?: boolean; crate?: boolean;
+  noLabel?: boolean; crate?: boolean; /** London 1928: the Flyer is still in its crate (not yet on the plinth) */ noFlyer?: boolean;
   /** Kitty Hawk, Dec 17 1903 (the river set, far off): the Flyer on its rail on the sand */
   kitty?: boolean;
   /** the Aerodrome on the river or the lake: its origin, yaw (0 = nose +z), pitch (+ = nose down), roll */
@@ -231,13 +231,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   furious: (s, f) => { const O = Rm(1.35, 0, 1.15), pp = Rm(0.5, 0.83, 1.55);
     const cam = move({ pos: Rm(3.0, 1.55, -2.6), look: Rm(0.6, 1.05, 1.5) }, { pos: Rm(2.8, 1.55, -2.4), look: Rm(0.6, 1.05, 1.5) }, f, s.a, s.b);
     return { light: "dayton", dof: 0.04, focus: head(O), cam, cards: [{ kind: "news", p: pp, spin: 0.3, s: 1, flat: true }],
-      people: [P("orville", O, "angry", 0, { side: { phase: 0, mirror: false, stand: true, point: add(pp, 0, 0.06, 0) } })], subjects: [["Orville", head(O), 0.25]] }; },
-  // he shipped his Flyer to the Science Museum in London.: London, the Flyer newly set on its plinth, the opened crate beside it,
-  // a museum man with his hand on the crate
-  ship: (s, f) => { const Pm = Hl(-5.3, 0, RAIL - 3.25);
-    const cam = move({ pos: Hl(-6.4, 1.7, RAIL - 9.5), look: Hl(-3.0, 0.3, PLINTH.z) }, { pos: Hl(-6.1, 1.7, RAIL - 9.0), look: Hl(-3.0, 0.3, PLINTH.z) }, f, s.a, s.b);
-    return { light: "london", crate: true, dof: 0.01, focus: FLY, cam, people: [P("porter", Pm, "smile", -0.3, { heading: PI + 0.4, hw: [Hl(-4.95, 1.17, RAIL - 2.8)] })],
-      subjects: [["the Flyer", FLY, 0.6], ["the porter", head(Pm), 0.25], ["the crate", Hl(-4.5, 0.6, RAIL - 2.0), 0.8]] }; },
+      people: [P("orvilleMad", O, "angry", 0, { side: { phase: 0, mirror: false, stand: true, point: add(pp, 0, 0.06, 0) } })], subjects: [["Orville", head(O), 0.25]] }; },
+  // he shipped his Flyer to the Science Museum in London.: London under the SCIENCE MUSEUM sign: the Flyer's crate opened on the floor,
+  // a bay of its wings standing out of the straw, a museum man with his hand on the crate (the plinth still empty)
+  ship: (s, f) => { const Cx = -1.5, Cz = RAIL - 0.85, Pm = Hl(0.75, 0, Cz + 0.3), top = Hl(Cx + 1.75, 1.12, Cz + 0.4);
+    const cam = move({ pos: Hl(-1.2, 1.7, Cz - 11.4), look: Hl(-1.2, 1.5, Cz + 1.0) }, { pos: Hl(-1.2, 1.7, Cz - 10.8), look: Hl(-1.2, 1.5, Cz + 1.0) }, f, s.a, s.b);
+    return { light: "london", crate: true, noFlyer: true, dof: 0.01, focus: head(Pm), cam, people: [P("porter", Pm, "smile", -0.3, { heading: PI + 0.5, hw: [top] })],
+      subjects: [["the crate", Hl(Cx, 0.9, Cz), 1.2], ["the porter", head(Pm), 0.25]] }; },
   // In the war, it hid underground with Britain's national treasures.: the stone tunnel, lamps on the wall, crates along it, the
   // Flyer's long crates on bearers; a Home Guard man beside them
   vault: (s, f) => { const Gd = Vt(-2.0, 0, 0.6);

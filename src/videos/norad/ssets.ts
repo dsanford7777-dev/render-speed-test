@@ -236,7 +236,7 @@ export function buildVillage(): VillageSet {
 }
 
 export type RoomKind = "home" | "office" | "ops" | "calls";
-export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; plain: THREE.Group; flag: THREE.Object3D; homePic: THREE.Object3D; board: THREE.Object3D; boardS: THREE.Object3D; lamp: THREE.PointLight; win: THREE.PointLight };
+export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; plain: THREE.Group; flag: THREE.Object3D; homePic: THREE.Object3D; tray: THREE.Object3D; board: THREE.Object3D; boardS: THREE.Object3D; lamp: THREE.PointLight; win: THREE.PointLight };
 /** one room: plaster walls over a wood wainscot, a plank floor, a ceiling, tall windows on the +x wall (screen left), a
  *  panelled door on the -x wall (screen right); the church dressing covers the walls with logs */
 export function buildRoom(): RoomSet {
@@ -270,7 +270,7 @@ export function buildRoom(): RoomSet {
     fb.build(R, true); flag = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.7), lam("hbFlag", () => ({ map: usFlag(), side: THREE.DoubleSide }))); flag.position.set(ox - 1.83, 2.5, 3.3); flag.rotation.y = Math.PI; flag.scale.x = -1; R.add(flag); // flying toward screen left, the canton at the pole
     const pf = new Batch(); pf.add(B(ox + 0.4, 1.55, ROOM.z1 - 0.05, ox + 1.6, 2.45, ROOM.z1 - 0.01), M("stPicF", "#3a2416")); pf.build(R, true);
     const pic = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.7), lam("stPic", () => ({ map: roomInTex() }))); pic.rotation.y = Math.PI; pic.position.set(ox + 1.0, 2.0, ROOM.z1 - 0.06); R.add(pic); }
-  let homePic: THREE.Group;
+  let homePic: THREE.Group; const tray = new THREE.Group();
   // ---- a 1955 living room in Colorado Springs: a hall table with the telephone, a sofa against the back wall with a framed
   //      picture over it, a floor lamp, a rug, curtains at the windows ----
   { const R = dress.home, b = new Batch();
@@ -301,7 +301,7 @@ export function buildRoom(): RoomSet {
     board = mk(false); boardS = mk(true);
     desk(R, DESK.x, DESK.z, DESK.w, DESK.d, "#5e6a5e");
     desk(R, 1.15, 2.95, 0.9, 0.6, "#5e6a5e"); desk(R, -1.15, 2.95, 0.9, 0.6, "#5e6a5e");
-    const tb = new Batch(); tb.add(B(ox + 0.55, DESK.y, 1.4, ox + 0.85, DESK.y + 0.06, 1.75), steel); tb.add(B(ox + 0.58, DESK.y + 0.06, 1.43, ox + 0.82, DESK.y + 0.08, 1.72), M("ndPaper", "#efe8d8")); tb.build(R, true); }
+    const tb = new Batch(); tb.add(B(ox + 0.55, DESK.y, 1.4, ox + 0.85, DESK.y + 0.06, 1.75), steel); tb.add(B(ox + 0.58, DESK.y + 0.06, 1.43, ox + 0.82, DESK.y + 0.08, 1.72), M("ndPaper", "#efe8d8")); tb.build(tray, true); R.add(tray); }
   // ---- today's NORAD Tracks Santa call room: a long table of laptops and phones, a big tracking screen on the back wall, a
   //      small decorated tree, a garland ----
   { const R = dress.calls; desk(R, 0, 1.6, 3.6, 0.9, "#d8d4cc");
@@ -319,7 +319,7 @@ export function buildRoom(): RoomSet {
     const gar = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.4, (W - 0.4) * 160 / 1024), lam("stGarland", () => ({ map: garlandTex(), transparent: false, alphaTest: 0.4 }))); gar.rotation.y = Math.PI; gar.position.set(ox, h - 0.38, z1 - 0.02); R.add(gar); }
   const lamp = new THREE.PointLight("#ffe2b0", 4, 12, 1.4); lamp.position.set(ox, 3.2, 0.4); G.add(lamp);
   const win = new THREE.PointLight("#e8f0ff", 6, 14, 1.2); win.position.set(ox + W / 2 - 0.8, 2.2, -0.9); G.add(win);
-  noInk(G); return { group: G, dress, plain, flag: flag!, homePic: homePic!, board: board!, boardS: boardS!, lamp, win };
+  noInk(G); return { group: G, dress, plain, flag: flag!, homePic: homePic!, tray, board: board!, boardS: boardS!, lamp, win };
 }
 /** a 48-star flag (1912-1959) */
 const usFlag = () => { const c = document.createElement("canvas"); c.width = 380; c.height = 200; const g = c.getContext("2d")!;
