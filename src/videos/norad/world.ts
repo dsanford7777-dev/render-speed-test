@@ -1,4 +1,4 @@
-// The Santa Claus world: three sets (ssets.ts), only the one in shot is switched on: the 1850s woods (day or night), the
+// The NORAD world (from the Santa Claus world): three sets (ssets.ts), only the one in shot is switched on: the 1850s woods (day or night), the
 // village street with the little post office (old or today), and one room dressed four ways (the post office, the Washington
 // office, the log church, today's elves' room).
 // Look: character look B (bridge/toon.ts) and the background rules: sets carry no ink line, every light has a source.
@@ -13,7 +13,8 @@ import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { V3, FPS, SUN, groundY, SetKey } from "./place";
 import { buildWoods, buildVillage, buildRoom, WoodsSet, VillageSet, RoomSet, RoomKind } from "./ssets";
-import { letterTex, kidLetterTex, newsTex, envTex } from "./spaint";
+import { letterTex, kidLetterTex, envTex } from "./spaint";
+import { adTex } from "./npaint";
 import type { St3, CardKind, Person3, Light } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
@@ -29,11 +30,11 @@ const SNOW: LightPreset = { ...D, fogNear: 220, fogFar: 1400, lit: [1.24, 1.2, 1
 const LP: Record<Light, LightPreset> = {
   woods: SNOW, village: SNOW, today: { ...SNOW, lit: [1.3, 1.26, 1.18], fog: "#e2e6ec" },
   night: { ...D, fogNear: 60, fogFar: 600, lit: [0.66, 0.74, 1.0], shade: [0.3, 0.34, 0.54], lift: [0.045, 0.05, 0.1], charTint: [0.9, 0.92, 1.04], sideTint: [0.84, 0.86, 1.0], hemiI: 0.6, sunI: 0.9, sunCol: "#b8c8ff", sky: "#4a5a8e", ground: "#5a6488", fog: "#1e2a4e", charShade: 0.82 },
-  po: ROOMP("#e0d8c4", [1.12, 1.08, 1.0]), office: ROOMP("#e0d8c4", [1.12, 1.08, 1.0]), church: ROOMP("#e8c890", [1.14, 1.04, 0.92]), elves: ROOMP("#e8e0d0", [1.16, 1.12, 1.04]),
+  home: ROOMP("#e8dcc4", [1.14, 1.08, 1.0]), office: ROOMP("#e0d8c4", [1.12, 1.08, 1.0]), ops: ROOMP("#d8e0dc", [1.1, 1.12, 1.1]), calls: ROOMP("#e8e0d0", [1.16, 1.12, 1.04]),
 };
 const LK: WorldLook = LOOK.day;
-const BG: Record<Light, string> = { woods: "#dfe4ea", village: "#dfe4ea", today: "#e2e6ec", night: "#1e2a4e", po: "#2a2420", office: "#2a2420", church: "#2a2420", elves: "#2a2420" };
-const SETOF: Record<Light, SetKey> = { woods: "woods", night: "woods", village: "village", today: "village", po: "room", office: "room", church: "room", elves: "room" };
+const BG: Record<Light, string> = { woods: "#dfe4ea", village: "#dfe4ea", today: "#e2e6ec", night: "#1e2a4e", home: "#2a2420", office: "#2a2420", ops: "#2a2420", calls: "#2a2420" };
+const SETOF: Record<Light, SetKey> = { woods: "woods", night: "woods", village: "village", today: "village", home: "room", office: "room", ops: "room", calls: "room" };
 const LAMPLIT = (l: Light) => SETOF[l] === "room";
 
 // ---------------- cast ----------------
@@ -42,31 +43,29 @@ const who = (o: Outfit, seed: number, key: string): Who => ({ o, seed, key });
 const H = (o: Partial<Outfit>) => ({ noParting: true, hairTop: 0.15, browY: 15, browLevel: true, ...o });
 const FED = (cap: string) => ({ hat: "fedora", cap, hatLevel: true, browUnderBrim: true });
 export const OUT: Record<string, Who> = {
-  // the settler of the 1850s: a long brown coat, a broad black hat, a dark beard-less moustache (never the mascot's blue/red)
-  settler: who({ jacket: "#6a4a2e", pants: "#4a4038", boots: "#2a1e18", hat: "broad", cap: "#2a2420", hatLevel: true, browUnderBrim: true, skin: "#f0caa4", hair: "#5a3a24", moustache: "#5a3a24", buttons: "#6a4a2e", sleeve: "#6a4a2e", shirt: "#e8e2d4" } as Outfit, 8001, "settler"),
-  // his wife: a bonnet, a long dark green dress, a cream shawl-coloured sleeve
-  wife: who(H({ jacket: "#3e5a46", pants: "#3e5a46", dress: "#3e5a46", boots: "#2a1e18", hat: "bonnet", cap: "#e8dcc0", hair: "#7a4a2a", browCol: "#5a3418", skin: "#f2cca8", buttons: "#e8dcc0", shirt: "#e8dcc0", sleeve: "#c8b890" }) as Outfit, 8002, "wife"),
-  // a townsman at the meeting: a grey frock coat, bare head, grey hair and a beard-less face
-  elder: who(H({ jacket: "#4a4a52", pants: "#3a3a40", boots: "#1e1e22", hat: "hair", hair: "#b8b4ae", browCol: "#8e8a86", skin: "#eec4a0", buttons: "#c8a040", shirt: "#f0ece2", tie: "#1e1e26" }) as Outfit, 8003, "elder"),
-  // a young townsman in a red-brown plaid work shirt and a cap
-  towns: who({ jacket: "#8a3a2a", pants: "#4a4a52", boots: "#2a1e18", hat: "cap", cap: "#4a3a2a", skin: "#e8bc96", hair: "#3a2a1e", plaid: "#4a1e16", buttons: "#8a3a2a", sleeve: "#8a3a2a", shirt: "#8a3a2a" } as Outfit, 8004, "towns"),
-  // the 1850s Post Office clerk in Washington: a black frock coat, a high white collar, dark hair combed flat, side whiskers
-  clerk: who(H({ jacket: "#1e1e26", pants: "#26262e", boots: "#141418", hat: "hair", hair: "#2a1e16", browCol: "#2a1e16", skin: "#f0caa4", buttons: "#1e1e26", shirt: "#f4f0e6", tie: "#1e1e26" }) as Outfit, 8005, "clerk"),
-  // James Martin, the village postmaster: white shirtsleeves, brown braces, a green eyeshade, grey hair and moustache
-  martin: who({ jacket: "#ece6d8", pants: "#3a3a40", boots: "#1e1e22", hat: "sunvisor", cap: "#2e6a4a", skin: "#eec4a0", hair: "#8e8a86", moustache: "#8e8a86", braces: "#6a4a32", sleeve: "#ece6d8", buttons: "#ece6d8", shirt: "#ece6d8", tie: "#3a2a1e" } as Outfit, 8006, "martin"),
-  // a girl with her letter: a yellow coat, a knitted green cap colour on the hair (no red: never the mascot's cap)
-  girl: who(H({ jacket: "#e0b032", pants: "#e0b032", dress: "#e0b032", boots: "#3a2a1e", hat: "hair", hair: "#a86a34", browCol: "#7a4a22", skin: "#f2cca8", build: "kid", buttons: "#f2eee4", shirt: "#f2eee4" }) as Outfit, 8007, "girl"),
-  // a reader of the newspaper (the 1930s): a camel overcoat, a brown fedora
-  reader: who({ jacket: "#b89a62", pants: "#5a4a3a", boots: "#2a1e18", ...FED("#5a3a22"), skin: "#e8bc96", hair: "#3a2a1e", buttons: "#8a6a40", sleeve: "#b89a62", shirt: "#e8e2d4", tie: "#6a2a22" } as Outfit, 8008, "reader"),
-  // Walter Brown, Postmaster General: a navy three-piece suit, balding with grey sides, round glasses
-  brown: who(H({ jacket: "#26304a", pants: "#222a40", boots: "#141418", hat: "balding", hair: "#9a968e", browCol: "#7a7670", skin: "#f0caa4", buttons: "#c8a040", shirt: "#f4f0e6", tie: "#7a1e22", glasses: true }) as Outfit, 8009, "brown"),
-  // Senator James Watson: a light grey suit, mid-grey hair, a dark bow tie, a full face
-  watson: who(H({ jacket: "#8a8a8e", pants: "#6e6e72", boots: "#1e1e22", hat: "hair", hair: "#8e8a86", browCol: "#6a6662", skin: "#eec4a0", buttons: "#4a4a4e", shirt: "#f4f0e6", tie: "#1e1e26" }) as Outfit, 8010, "watson"),
-  // today's volunteer elves: a green sweater with a red scarf colour (shirt), a red sweater (no blue jacket: never the mascot)
-  elf1: who(H({ jacket: "#2e7a4a", pants: "#3a3a40", boots: "#2a2a2e", hat: "hair", hair: "#6a3a22", browCol: "#4a2a18", dress: "#2e7a4a", skin: "#f2cca8", buttons: "#2e7a4a", shirt: "#f2eee4", sleeve: "#2e7a4a" }) as Outfit, 8011, "elf1"),
-  elf2: who(H({ jacket: "#b8322a", pants: "#4a4038", boots: "#2a1e18", hat: "hair", hair: "#d8d4cc", browCol: "#a8a49c", skin: "#eec4a0", buttons: "#b8322a", shirt: "#f2eee4", sleeve: "#b8322a", glasses: true }) as Outfit, 8012, "elf2"),
-  // today's letter carrier: the postal blue-grey shirt and navy trousers, a navy cap
-  carrier: who({ jacket: "#8aa0b8", pants: "#26304a", boots: "#141418", hat: "cap", cap: "#26304a", skin: "#c89470", hair: "#2a1e16", buttons: "#8aa0b8", sleeve: "#8aa0b8", shirt: "#8aa0b8" } as Outfit, 8013, "carrier"),
+  // Col. Harry Shoup, 1955: the Air Force's slate blue-grey service coat (never the mascot's bright blue), pale blue shirt, dark
+  // tie, dark brown hair combed flat, no hat indoors
+  shoup: who(H({ jacket: "#4a5670", pants: "#434e66", boots: "#141418", hat: "hair", hair: "#3a2a1e", browCol: "#3a2a1e", skin: "#eec4a0", buttons: "#c8c0a0", shirt: "#c8d4e4", tie: "#1e2230" }) as Outfit, 9001, "shoup"),
+  // an airman on the phones: shirt-sleeve light blue-grey shirt, dark tie, sandy hair
+  airman1: who(H({ jacket: "#a8b4c4", pants: "#434e66", boots: "#141418", hat: "hair", hair: "#9a7240", browCol: "#7a5430", skin: "#f2cca8", buttons: "#a8b4c4", shirt: "#a8b4c4", sleeve: "#a8b4c4", tie: "#1e2230" }) as Outfit, 9002, "airman1"),
+  // a second airman: the tan summer uniform shirt, black hair
+  airman2: who(H({ jacket: "#b8a478", pants: "#8a7a58", boots: "#141418", hat: "hair", hair: "#1e1a18", browCol: "#3a3030", skin: "#d8a882", buttons: "#b8a478", shirt: "#b8a478", sleeve: "#b8a478", tie: "#3a3020" }) as Outfit, 9003, "airman2"),
+  // the child on the phone, 1955: a green sweater, brown trousers, brown hair (no red cap, no blue: never the mascot)
+  boy: who(H({ jacket: "#3e7a4a", pants: "#6a4a32", boots: "#3a2a1e", hat: "hair", hair: "#7a4a26", browCol: "#5a3418", skin: "#f2cca8", build: "kid", buttons: "#3e7a4a", shirt: "#f2eee4", sleeve: "#3e7a4a" }) as Outfit, 9004, "boy"),
+  // his mother with the newspaper: a rose dress under a cream cardigan (one colour top to toe read as a robe), auburn hair
+  mom: who(H({ jacket: "#d0a040", pants: "#a8524a", dress: "#a8524a", boots: "#5a3a22", hat: "hair", hair: "#8a4a2a", browCol: "#6a3418", skin: "#f2cca8", buttons: "#f2eee4", shirt: "#f2eee4", sleeve: "#d0a040" }) as Outfit, 9005, "mom"),
+  // the command's press officer: an older officer, balding grey, glasses, a lighter grey-blue coat
+  press: who(H({ jacket: "#6a7488", pants: "#5a6478", boots: "#141418", hat: "balding", hair: "#9a968e", browCol: "#7a7670", skin: "#f0caa4", buttons: "#c8c0a0", shirt: "#e8ecf2", tie: "#5a1e22", glasses: true }) as Outfit, 9006, "press"),
+  // two reporters: a camel trench coat and brown fedora; a charcoal suit and grey fedora
+  rep1: who({ jacket: "#b89a62", pants: "#5a4a3a", boots: "#2a1e18", ...FED("#5a3a22"), skin: "#e8bc96", hair: "#3a2a1e", buttons: "#8a6a40", sleeve: "#b89a62", shirt: "#e8e2d4", tie: "#6a2a22" } as Outfit, 9007, "rep1"),
+  rep2: who({ jacket: "#4a4a50", pants: "#3a3a40", boots: "#1e1e22", ...FED("#8a8a8e"), skin: "#c89470", hair: "#1e1a18", buttons: "#4a4a50", sleeve: "#4a4a50", shirt: "#f0ece2", tie: "#2a4a6a" } as Outfit, 9008, "rep2"),
+  // 1958: an American general (grey hair, slate coat, peaked cap) and a Canadian air officer (darker blue-grey, moustache)
+  usgen: who({ jacket: "#4a5670", pants: "#434e66", boots: "#141418", hat: "visor", cap: "#434e66", band: "#1e1e22", skin: "#f0caa4", hair: "#9a968e", buttons: "#d8b84a", sleeve: "#4a5670", shirt: "#c8d4e4", tie: "#1e2230" } as Outfit, 9009, "usgen"),
+  rcaf: who({ jacket: "#2e3a58", pants: "#2a3450", boots: "#141418", hat: "visor", cap: "#2e3a58", band: "#1e1e22", skin: "#eec4a0", hair: "#5a3a24", moustache: "#5a3a24", buttons: "#d8b84a", sleeve: "#2e3a58", shirt: "#e8ecf2", tie: "#1e1e26" } as Outfit, 9010, "rcaf"),
+  // today's volunteers: a green sweater; a red Christmas sweater with glasses and white hair
+  vol1: who(H({ jacket: "#2e7a4a", pants: "#3a3a40", boots: "#2a2a2e", hat: "hair", hair: "#6a3a22", browCol: "#4a2a18", dress: "#2e7a4a", skin: "#f2cca8", buttons: "#2e7a4a", shirt: "#f2eee4", sleeve: "#2e7a4a" }) as Outfit, 9011, "vol1"),
+  vol2: who(H({ jacket: "#b8322a", pants: "#4a4038", boots: "#2a1e18", hat: "hair", hair: "#d8d4cc", browCol: "#a8a49c", skin: "#eec4a0", buttons: "#b8322a", shirt: "#f2eee4", sleeve: "#b8322a", glasses: true }) as Outfit, 9012, "vol2"),
+  vol3: who(H({ jacket: "#6a4a8a", pants: "#2a2a30", boots: "#1e1e22", hat: "hair", hair: "#1e1a18", browCol: "#2a2020", skin: "#a8724e", buttons: "#6a4a8a", shirt: "#f2eee4", sleeve: "#6a4a8a" }) as Outfit, 9013, "vol3"),
   man: who({ jacket: "#5a5a5a", pants: "#5a5a5a", boots: "#2a1e18", hat: "hair", hair: "#3a2a20" } as Outfit, 999, "man"),
 };
 for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.noseOut = true; if (w.o.hat === "cap" || w.o.hat === "visor" || w.o.hat === "sunvisor") { w.o.browLow = true; w.o.browUnderBrim = true; } }
@@ -101,7 +100,7 @@ export class HbWorld {
   private fog = new THREE.Fog("#2a2024", 80, 600); private bg = new THREE.Color();
   private woods: WoodsSet; private village: VillageSet; private room: RoomSet;
   private cards: Record<CardKind, CardPool>;
-  private grips: THREE.Mesh[] = [];
+  private grips: THREE.Mesh[] = []; private cords: THREE.Mesh[] = [];
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
   private fgPool = new Map<string, THREE.Group[]>();
@@ -117,7 +116,7 @@ export class HbWorld {
     this.woods = buildWoods(); this.village = buildVillage(); this.room = buildRoom();
     R.add(this.woods.group, this.village.group, this.room.group);
     { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 10; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
-    const tx: Record<CardKind, () => THREE.Texture> = { letter: letterTex, kid: kidLetterTex, news: newsTex, env: () => envTex(0) };
+    const tx: Record<CardKind, () => THREE.Texture> = { letter: letterTex, kid: kidLetterTex, news: adTex, env: () => envTex(0) };
     this.cards = Object.fromEntries((Object.keys(tx) as CardKind[]).map((k) => [k, new CardPool(R, tx[k](), 2, CARD_SIZE[k][0], CARD_SIZE[k][1], NOINK)])) as Record<CardKind, CardPool>;
   }
 
@@ -156,8 +155,9 @@ export class HbWorld {
       this.woods.cabinsDay.forEach((g) => (g.visible = !n)); this.woods.cabinsLit.forEach((g) => (g.visible = n)); }
     if (set === "village") this.village.box.visible = light === "today";
     if (set === "room") { const kind = light as RoomKind; for (const [k, g] of Object.entries(this.room.dress)) g.visible = k === kind;
-      this.room.plain.visible = kind !== "church"; this.room.flag.visible = kind === "office" && !st.noFlag;
-      this.room.win.intensity = kind === "church" ? 0 : 6; this.room.lamp.intensity = kind === "church" ? 5 : 4; }
+      this.room.plain.visible = true; this.room.flag.visible = kind === "office" && !st.noFlag;
+      this.room.board.visible = kind === "ops" && !st.sleigh; this.room.boardS.visible = kind === "ops" && !!st.sleigh;
+      this.room.win.intensity = 6; this.room.lamp.intensity = 4; }
 
     // ---------------- props ----------------
     for (const list of this.fgPool.values()) for (const g of list) g.visible = false;
@@ -165,7 +165,12 @@ export class HbWorld {
       for (const q of st.fg ?? []) { const key = `${q.kind}|${q.w ?? 0}`, n = used[key] ?? 0; used[key] = n + 1;
         let list = this.fgPool.get(key); if (!list) { list = []; this.fgPool.set(key, list); }
         while (list.length <= n) { const g = buildProp(q.kind as FgKind, q.w ?? 0); this.root.add(g); list.push(g); }
-        const g = list[n]; g.visible = true; g.position.set(...q.p); g.rotation.set(0, q.yaw ?? 0, 0); g.scale.setScalar(q.s ?? 1); } }
+        const g = list[n]; g.visible = true; g.position.set(...q.p); g.rotation.set(q.pitch ?? 0, q.yaw ?? 0, q.roll ?? 0, "YXZ"); g.scale.setScalar(q.s ?? 1); } }
+    // telephone cords: a dark coiled-looking tube sagging between the handset's foot and the phone
+    for (const m of this.cords) m.visible = false;
+    (st.cords ?? []).forEach(([a, b2, sag], i) => { while (this.cords.length <= i) { const m = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshLambertMaterial({ color: "#1c1c20" })); m.layers.set(NOINK); this.root.add(m); this.cords.push(m); }
+      const m = this.cords[i], A = V(...a), Bv = V(...b2), mid = A.clone().lerp(Bv, 0.5); mid.y -= sag ?? 0.12;
+      const curve = new THREE.QuadraticBezierCurve3(A, mid, Bv); m.geometry.dispose(); m.geometry = new THREE.TubeGeometry(curve, 24, 0.008, 6, false); m.visible = true; });
     for (const p of Object.values(this.cards)) p.hide();
     const cn: Record<string, number> = {};
     for (const cd of st.cards ?? []) { const k = cn[cd.kind] ?? 0; cn[cd.kind] = k + 1; this.cards[cd.kind].put(k, cd.p, cam, cd.spin, cd.s, !!cd.flat, !!cd.wall); }
