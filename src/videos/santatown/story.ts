@@ -60,7 +60,7 @@ export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?
   /** in profile: walking (phase) or standing (stand) or seated (sit); mirror = facing -x; carry = hands out to a point */
   side?: { phase: number; mirror: boolean; stride?: number; carry?: V3; carry2?: V3; stand?: boolean; point?: V3; sit?: boolean } };
 /** papers: a handwritten letter (the application, the replies, the senator's message), a child's letter, a newspaper, an envelope */
-export type CardKind = "letter" | "kid" | "news" | "env" | "no";
+export type CardKind = "letter" | "kid" | "news" | "env" | "no" | "fe" | "struck";
 export type Card = { kind: CardKind; p: V3; spin: number; s: number; flat?: boolean; wall?: boolean };
 export type St3 = {
   light: Light;
@@ -75,6 +75,8 @@ export type St3 = {
   wholes?: [string, V3, V3][];
   /** the office without its flag (the 1850s) */
   noFlag?: boolean;
+  /** the office without its desk (a picture of Brown standing in the open room) */
+  noDesk?: boolean;
   fg?: { kind: string; p: V3; yaw?: number; w?: number; s?: number }[];
   likeOk?: string[];
   crop?: string[];
@@ -94,7 +96,7 @@ const add = (p: V3, x: number, y: number, z: number): V3 => [p[0] + x, p[1] + y,
 const head = (p: V3, y = 1.5): V3 => add(p, 0, y, 0);
 const PI = Math.PI;
 const camRight = (c: Cam): V3 => { const fx = c.look[0] - c.pos[0], fz = c.look[2] - c.pos[2], l = Math.hypot(fx, fz) || 1; return [-fz / l, 0, fx / l]; };
-export const CARD_W: Record<CardKind, number> = { letter: 0.216, kid: 0.216, news: 0.38, env: 0.24, no: 0.216 };
+export const CARD_W: Record<CardKind, number> = { letter: 0.216, kid: 0.216, news: 0.38, env: 0.24, no: 0.216, fe: 0.216, struck: 0.216 };
 /** a paper held up in front of a standing figure at p: centred at y, 0.22 m toward the camera; both hands on its side edges */
 const held = (c: Cam, p: V3, kind: CardKind, y = 0.95, s = 1): { card: Card; hw: V3[]; grips: V3[] } => {
   const tx = c.pos[0] - p[0], tz = c.pos[2] - p[2], l = Math.hypot(tx, tz) || 1, cp = add(p, (tx / l) * 0.22, y, (tz / l) * 0.22), r = camRight(c), e = (CARD_W[kind] / 2 - 0.002) * s;
@@ -149,13 +151,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "office", noFlag: true, dof: 0.04, focus: head(C), cam,
       people: [P("clerk", C, "firm", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
       subjects: [["the clerk", head(C), 0.25], ["the letter", h.card.p, 0.05]] }; },
-  // ...and then the Post Office tried to take it back.: 1931, the same office with its flag: the Postmaster General (navy suit,
-  // glasses) at the end of his desk under the flag, stern
-  hookC: (s, f) => { const B0 = Rm(-1.1, 0, 2.4);
-    const cam = std(s, f, B0, -0.25, 3.8);
-    return { light: "office", dof: 0.04, focus: head(B0), cam,
-      people: [P("brown", B0, "stern", 0.3, { heading: PI - 0.35 })],
-      subjects: [["Brown", head(B0), 0.25]] }; },
+  // ...and then the Post Office tried to take it back.: 1931, the same office with its flag whole at the right: the Postmaster
+  // General (navy suit, glasses), firm, holds up the notice SANTA CLAUS struck through with red, both hands on it; no desk in shot
+  hookC: (s, f) => { const B0 = Rm(-1.15, 0, 2.7);
+    const cam = move({ pos: Rm(-1.55, 1.5, -2.4), look: Rm(-1.5, 1.05, 3) }, { pos: Rm(-1.5, 1.5, -2.0), look: Rm(-1.5, 1.05, 3) }, f, s.a, s.b);
+    const h = held(cam, B0, "struck", 0.98, 1.7);
+    return { light: "office", noDesk: true, dof: 0.04, focus: head(B0), cam,
+      people: [P("brown", B0, "firm", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
+      fg: [{ kind: "rug", p: Rm(-1.0, 0.0, 0.6) }],
+      wholes: [["the flag", Rm(-2.4, 2.1, 3.3), Rm(-1.25, 2.9, 3.31)]],
+      subjects: [["Brown", head(B0), 0.25], ["the notice", h.card.p, 0.05]] }; },
   // You see, in the 1850s, settlers in southern Indiana...: the snowy clearing in the woods, a settler (brown coat, broad hat)
   // walks past his log cabin toward screen left; his wife stands by the cabin, smiling
   settle: (s, f) => { const u = u01(s, f), S0 = WOODS(12.5 + 0.5 * u, 8.6), Wf = WOODS(14.5, 11.4);
@@ -163,44 +168,46 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "woods", flatSun: true, dof: 0.03, focus: head(S0), cam,
       people: [P("settler", S0, "set", 0, { side: { phase: ph(f), mirror: false } }), P("wife", Wf, "smile", -0.3, { heading: PI })],
       subjects: [["the settler", head(S0), 0.25], ["the wife", head(Wf), 0.25]] }; },
-  // ...asked for a post office named Santa Fe.: the settler in front of the cabin holds up the letter he is sending, talking;
-  // his wife beside him, smiling
-  ask: (s, f) => { const S0 = WOODS(13.9, 9.9), Wf = WOODS(14.85, 10.4);
-    const cam = std(s, f, L3(S0, Wf, 0.5), -0.6, 4.2);
-    const h = held(cam, S0, "letter", HOLD);
-    return { light: "woods", flatSun: true, dof: 0.04, focus: head(S0), cam,
-      people: [P("settler", S0, "talk", 0, { heading: PI, hw: h.hw }), P("wife", Wf, "smile", -0.4, { heading: PI })], cards: [h.card], grips: h.grips,
-      subjects: [["the settler", head(S0), 0.25], ["the letter", h.card.p, 0.05]] }; },
-  // The answer came back: Indiana already had a Santa Fe. Pick another name.: by the woodpile at the other cabin the settler
-  // reads the reply, worried (the pill SANTA FE / name taken)
-  answer: (s, f) => { const S0 = WOODS(-15.6, 4.3);
-    const cam = std(s, f, S0, 0.4, 3.9);
-    const h = held(cam, S0, "letter", HOLD);
-    return { light: "woods", flatSun: true, dof: 0.04, focus: head(S0), cam,
-      people: [P("settler", S0, "nervous", 0, { heading: PI, hw: h.hw, headTilt: 0.08 })], cards: [h.card], grips: h.grips,
-      subjects: [["the settler", head(S0), 0.25], ["the letter", h.card.p, 0.05]] }; },
-  // Legend says they chose the new one at a church meeting...: inside the log church by candlelight, an elder speaks at the
-  // lectern; the settler and a young townsman stand in profile between the benches, turned to each other; benches in front
-  church: (s, f) => { const E = Rm(0.12, 0, 3.3), S0 = Rm(0.75, 0, 1.15), T = Rm(-0.4, 0, 1.3);
-    const cam = move({ pos: Rm(0.15, 1.6, -4.0), look: Rm(0.13, 1.2, 2.2) }, { pos: Rm(0.14, 1.6, -3.8), look: Rm(0.14, 1.2, 2.2) }, f, s.a, s.b);
-    return { light: "church", dof: 0.03, focus: head(E), cam,
-      people: [P("elder", E, "talk", 0, { heading: PI }), P("settler", S0, "smile", 0, { side: { phase: 0, mirror: true, stand: true } }), P("towns", T, "smile", 0, { side: { phase: 0, mirror: false, stand: true } })],
+  // ...asked for a post office named Santa Fe.: in front of the cabin the settler hands his letter marked SANTA FE to a mail rider
+  // (blue coat, flat cap); the rider's horse stands behind him with its mail pouch; seen from the side, a low-ish camera
+  ask: (s, f) => { const S0 = WOODS(14.6, 9.9), Rd = WOODS(13.45, 9.9), Hs = WOODS(12.5, 11.5);
+    const m = L3(S0, Rd, 0.5);
+    const cam = move({ pos: Wd(m[0] + 1.45, 1.45, m[2] - 6.3), look: Wd(m[0] - 0.15, 1.5, m[2]) }, { pos: Wd(m[0] + 1.35, 1.45, m[2] - 5.9), look: Wd(m[0] - 0.15, 1.5, m[2]) }, f, s.a, s.b);
+    const x = swap(cam, S0, Rd, "fe", HOLD - 0.02, 1.6);
+    return { light: "woods", flatSun: true, dof: 0.04, focus: x.card.p, cam,
+      people: [P("settler", S0, "talk", 0, { heading: PI, hw: [x.a] }), P("rider", Rd, "smile", 0.2, { heading: PI, hw: [x.b] })], cards: [x.card], grips: [x.a, x.b],
+      fg: [{ kind: "horse", p: Hs, yaw: 0.5 }, { kind: "trunk", p: WOODS(14.3, 8.5), yaw: 0.25, s: 0.9 }],
+      subjects: [["the settler", head(S0), 0.25], ["the rider", head(Rd), 0.25], ["the letter", x.card.p, 0.05]] }; },
+  // The answer came back: Indiana already had a Santa Fe. Pick another name.: a low camera on the settler by the woodpile; he holds the reply
+  // up big, opened, a big red NO stamped across it, firm; (the pill SANTA FE / name taken)
+  answer: (s, f) => { const S0 = WOODS(-14.5, 4.3);
+    const cam = move({ pos: add(S0, 1.25, 1.1 - S0[1], -4.6), look: add(S0, 0.4, 1.36, 0) }, { pos: add(S0, 1.15, 1.1 - S0[1], -4.2), look: add(S0, 0.35, 1.36, 0) }, f, s.a, s.b);
+    const h = held(cam, S0, "no", 0.98, 1.9);
+    return { light: "woods", flatSun: true, closeup: true, dof: 0.04, focus: head(S0), cam,
+      people: [P("settler", S0, "firm", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
+      subjects: [["the settler", head(S0), 0.25], ["the reply", h.card.p, 0.05]] }; },
+  // Legend says they chose the new one at a church meeting...: inside the log church on a winter night, candles lit: the elder (grey hair,
+  // dark coat) stands whole beside his lectern, a hand on it, under a wooden cross; two townsmen in profile in the foreground turn to him
+  // (night windows, firs and a garland round the cross); the camera is high and close so the people fill the frame
+  church: (s, f) => { const E = Rm(0.05, 0, 3.1), S0 = Rm(0.68, 0, 1.9), T = Rm(-0.62, 0, 2.0), LX = Rm(0.48, 0.97, 3.0);
+    const cam = move({ pos: Rm(0.0, 1.95, -3.1), look: Rm(0.0, 1.12, 2.9), fov: 50 }, { pos: Rm(0.0, 1.9, -2.8), look: Rm(0.0, 1.12, 2.9), fov: 50 }, f, s.a, s.b);
+    return { light: "church", flatSun: true, dof: 0.03, focus: head(E), cam,
+      people: [P("elder", E, "talk", 0, { heading: PI, hw: [LX] }), P("settler", S0, "smile", 0, { side: { phase: 0, mirror: true, stand: true } }), P("towns", T, "smile", 0, { side: { phase: 0, mirror: false, stand: true } })],
       subjects: [["the elder", head(E), 0.25]] }; },
-  // ...on Christmas Eve. Nobody really knows.: the log church at night in the snow, its windows warm, pines all round, a split-rail
-  // fence in the near snow (the pill CHRISTMAS EVE / legend over the sky)
+  // ...on Christmas Eve. Nobody really knows.: the log church at night in the snow, its big windows warm with townsfolk in them, a lit
+  // belfry with a golden bell and a cross over the door, pines all round (the pill LEGEND over the sky)
   knows: (s, f) => {
-    const cam = move({ pos: Wd(1.2, 1.7, -2.0), look: Wd(0.2, 6.6, 26) }, { pos: Wd(1.0, 1.7, -0.6), look: Wd(0.2, 6.6, 26) }, f, s.a, s.b);
-    return { light: "night", dof: 0.02, focus: Wd(0, 2, 21), cam,
-      fg: [{ kind: "split", p: WOODS(2.6, 3.2), yaw: 0.25 }, { kind: "split", p: WOODS(-1.9, 3.6), yaw: -0.2 }],
+    const cam = move({ pos: Wd(1.2, 1.7, 3.0), look: Wd(0.2, 7.3, 26) }, { pos: Wd(1.0, 1.7, 4.4), look: Wd(0.2, 7.3, 26) }, f, s.a, s.b);
+    return { light: "night", flatSun: true, dof: 0.02, focus: Wd(0, 2, 21), cam,
       subjects: [["the bell tower", Wd(0, 6.2, 21.35), 0.3]] }; },
-  // In 1856, the Post Office accepted it: Santa Claus.: the settler and his wife beam over the acceptance letter in front of
-  // their cabin
-  y1856: (s, f) => { const S0 = WOODS(-12.0, 4.0), Wf = WOODS(-12.95, 4.5);
-    const cam = std(s, f, L3(S0, Wf, 0.5), -0.35, 4.2);
-    const h = held(cam, S0, "letter", HOLD);
+  // In 1856, the Post Office accepted it: Santa Claus.: the new plank sign SANTA CLAUS stands over the cabin's door; the settler
+  // (pointing up at it) and his wife, in profile, beam up at it from a low camera
+  y1856: (s, f) => { const S0 = WOODS(-11.55, 4.22), Wf = WOODS(-12.1, 3.68);
+    const cam = move({ pos: Wd(-8.6, 0.95, -0.2), look: Wd(-13.0, 1.8, 5.5) }, { pos: Wd(-8.9, 0.95, 0.2), look: Wd(-13.0, 1.8, 5.5) }, f, s.a, s.b);
     return { light: "woods", flatSun: true, dof: 0.04, focus: head(S0), cam,
-      people: [P("settler", S0, "beam", 0, { heading: PI, hw: h.hw }), P("wife", Wf, "beam", -0.4, { heading: PI })], cards: [h.card], grips: h.grips,
-      subjects: [["the settler", head(S0), 0.25], ["the letter", h.card.p, 0.05]] }; },
+      people: [P("settler", S0, "beam", 0, { side: { phase: 0, mirror: false, stand: true, point: add(S0, -0.9, 2.2, 2.0) } }), P("wife", Wf, "beam", -0.4, { side: { phase: 0, mirror: false, stand: true } })],
+      fg: [{ kind: "signboard", p: Wd(-13.04, 2.45, 6.1), yaw: 0.35 }],
+      subjects: [["the settler", head(S0), 0.25], ["the wife", head(Wf), 0.25], ["the sign", Wd(-13.04, 2.66, 6.1), 0.3]] }; },
   // Decades later, children's letters to Santa started arriving.: in the little post office a girl in a yellow coat hands her
   // letter across the counter to the postmaster
   letters: (s, f) => { const Mt = Rm(-0.3, 0, 1.9), Gl = Rm(0.45, 0, 0.62);
@@ -347,7 +354,7 @@ export const SUB = 58;
 export const ITEMS = (): Item[] => ([
   { key: "santa", kind: "pill", text: "SANTA CLAUS, INDIANA", f0: S("hookA"), f1: B("hookA"), y: 21, size: 72 },
   { key: "santafe", kind: "pill", text: "SANTA FE", sub: "name taken", f0: G("indiana already"), f1: B("answer"), y: 21, size: 90 },
-  { key: "eve", kind: "pill", text: "CHRISTMAS EVE", sub: "legend", f0: S("knows"), f1: B("knows"), y: 21, size: 80 },
+  { key: "eve", kind: "pill", text: "LEGEND", f0: S("knows"), f1: B("knows"), y: 21, size: 90 },
   { key: "1856", kind: "pill", text: "1856", sub: "santa claus post office", f0: S("y1856"), f1: B("y1856"), y: 21, size: 90 },
   { key: "martin", kind: "pill", text: "JAMES MARTIN", sub: "postmaster", f0: S("martin"), f1: B("martin"), y: 21, size: 80 },
   { key: "postmark", kind: "pill", text: "SANTA CLAUS POSTMARK", f0: G("plus cards"), f1: B("poured"), y: 21, size: 72 },

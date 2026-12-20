@@ -8,7 +8,7 @@ import { planksHD, ctex } from "../bridge/paint";
 import { M } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
 import { mergeFacets, pineGeo } from "../bridge/scenery";
-import { SET, ROOM, DESK, BOAT, DECK_Y, FAR_Z, SLIP, HALL, PLINTH, VAULT, lakeY } from "./place";
+import { SET, ROOM, DESK, BOAT, DECK_Y, FAR_Z, KITTY, SLIP, HALL, PLINTH, VAULT, lakeY } from "./place";
 import { rep, skyTex } from "./cpaint";
 import { roomInTex } from "./hpaint";
 import { flyer, aerodrome, crateBox } from "./planes";
@@ -90,12 +90,38 @@ export const splashCrown = () => { const g = new THREE.Group(), n = 26, pos: num
   const inner = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.15, 0.35, 24, 1, true), new THREE.MeshBasicMaterial({ color: "#d4e2ea", side: THREE.DoubleSide })); inner.position.y = 0.15; inner.layers.set(NOINK); g.add(inner);
   g.visible = false; return g; };
 
-export type WaterSet = { group: THREE.Group; aero: THREE.Group; crown: THREE.Group };
+export type WaterSet = { group: THREE.Group; aero: THREE.Group; crown: THREE.Group; kitty?: THREE.Group };
+/** Kitty Hawk, Dec 17 1903: a spit of pale sand and dunes in the sea, the Wrights' 18 m launching rail, the Flyer on its launching
+ *  truck at the rail's end (nose toward +x), the camp shed behind. Its own group, shown only for its shot. */
+const buildKitty = (): THREE.Group => {
+  const G = new THREE.Group(), ox = SET.river[0] + KITTY.x, kz = KITTY.z, sy = KITTY.sand, kb = new Batch();
+  const dune = (x: number, z: number) => { const e = Math.max(0, 1 - Math.hypot(x / 70, (z + 6) / 44) ** 2.2);
+    const d = 2.6 * Math.exp(-(((x + 26) / 16) ** 2 + ((z + 18) / 9) ** 2)) + 3.4 * Math.exp(-(((x - 34) / 20) ** 2 + ((z + 22) / 10) ** 2)) + 1.8 * Math.exp(-(((x + 62) / 18) ** 2 + ((z + 10) / 12) ** 2));
+    return -0.7 + (sy + 0.7) * Math.min(1, e * 3) + d * Math.min(1, e * 2) + 0.12 * Math.sin(x * 0.9 + z * 0.4) * e; };
+  const flat = (x: number, z: number) => { const k = Math.min(1, Math.max(0, (Math.hypot(x / 26, (z + 3) / 7) - 1) * 1.2)); return sy + (dune(x, z) - sy) * k; };
+  const sand = groundMat("fwSandKH", "#dccb9e", "#cdb88a", "#dccb9e");
+  G.add(sheet(ox, -90, 90, kz - 60, kz + 60, 1.5, (x, z) => flat(x, z - kz), sand));
+  // the rail: a plank track along x with sleepers, the launching truck, the Flyer on it
+  const wd = M("fwKRail", "#8a6a44"), sl = M("fwKSleeper", "#6a5034");
+  for (let x = -10; x <= 24; x += 1.5) kb.add(B(ox + x - 0.1, sy, kz - 0.5, ox + x + 0.1, sy + 0.08, kz + 0.5), sl);
+  kb.add(B(ox - 10, sy + 0.08, kz - 0.06, ox + 24, sy + 0.16, kz + 0.06), wd);
+  kb.add(B(ox - 8.6, sy + 0.16, kz - 0.25, ox - 7.4, sy + 0.24, kz + 0.25), M("fwKTruck", "#4a3828"));
+  // dune grass: small clumps of thin blades on the sand (they break up the bare ground), kept off the rail
+  { const gm = M("fwKGrass", "#9a9456"); for (let i = 0; i < 160; i++) { const gx = (rr(i + 40) - 0.5) * 70, gz = -14 + rr(i + 7) * 44; if (Math.abs(gz) < 1.4) continue; const gy = flat(gx, gz) - 0.05;
+      for (let k = 0; k < 4; k++) { const c = new THREE.ConeGeometry(0.035, 0.5 + 0.35 * rr(i * 4 + k), 4); c.rotateZ((rr(i + k) - 0.5) * 0.7); c.translate(ox + gx + (k - 1.5) * 0.07, gy + 0.25, kz + gz + (rr(k + i) - 0.5) * 0.1); kb.add(c, gm); } } }
+  // the camp shed: boards, a gabled roof, a dark door
+  { const sx = ox - 34, sz = kz + 3, h = 3.0; kb.add(B(sx - 3.2, sy, sz - 2.4, sx + 3.2, sy + h, sz + 2.4), lam("fwKShed", () => ({ map: rep(planksHD(), 2, 1), color: "#9a8a72" })));
+    const rg = new THREE.BoxGeometry(7.0, 0.14, 3.2); rg.rotateX(-0.5); rg.translate(sx, sy + h + 0.75, sz - 1.2); kb.add(rg, M("fwKRoof", "#5a4c40"));
+    const rg2 = new THREE.BoxGeometry(7.0, 0.14, 3.2); rg2.rotateX(0.5); rg2.translate(sx, sy + h + 0.75, sz + 1.2); kb.add(rg2, M("fwKRoof", "#5a4c40"));
+    kb.add(B(sx + 3.18, sy, sz - 0.6, sx + 3.25, sy + 2.1, sz + 0.6), M("fwKDoor", "#2e2218")); }
+  kb.build(G, true);
+  const fl = flyer(); fl.position.set(ox - 8, sy + 0.24, kz); fl.rotation.y = Math.PI / 2; G.add(fl); G.userData.flyer = fl;
+  noInk(G); fl.traverse((c) => c.layers.set(0)); G.visible = false; return G; };
 /** the Potomac, December 1903: grey-blue water, the far bank's bare winter woods (dark pines and brown hills), Langley's
  *  houseboat moored mid-river with the catapult track on its roof, the Aerodrome on it facing -x (screen right) */
 export function buildRiver(): WaterSet {
   const G = new THREE.Group(), ox = SET.river[0], rb = new Batch();
-  skyCyl(G, "#8a9cb0", ox, 0, 1400, 700, -100);
+  skyCyl(G, "#6a8eb8", ox, 0, 1400, 700, -100);
   G.add(sheet(ox, -700, 700, -400, 700, 2.5, () => 0, waterMat("fwRiverW", "#34464e", "#7a8e96", "#8a9aa0")));
   const hillY = (x: number, z: number) => Math.max(0, (z - FAR_Z) * 0.22) * (0.8 + 0.25 * Math.sin(x * 0.012)) + 3 * Math.sin(x * 0.03) * Math.min(1, Math.max(0, (z - FAR_Z) / 20)) - 0.6;
   G.add(sheet(ox, -900, 900, FAR_Z - 10, 700, 6, hillY, groundMat("fwRiverG", "#7a6e5a", "#8a7a62", "#9a8e78")));
@@ -120,12 +146,13 @@ export function buildRiver(): WaterSet {
   rb.build(G, true);
   const aero = aerodrome(false); G.add(aero); aero.position.set(ox, 0, 0);
   const crown = splashCrown(); G.add(crown);
-  noInk(G); aero.traverse((c) => c.layers.set(0)); return { group: G, aero, crown };
+  const kitty = buildKitty(); G.add(kitty);
+  noInk(G); aero.traverse((c) => c.layers.set(0)); (kitty.userData.flyer as THREE.Group).traverse((c) => c.layers.set(0)); return { group: G, aero, crown, kitty };
 }
 /** Keuka Lake, June 1914: blue water, green hills round it, a plank slipway from the grassy shore, the rebuilt Aerodrome */
 export function buildLake(): WaterSet {
   const G = new THREE.Group(), ox = SET.lake[0], rb = new Batch();
-  skyCyl(G, "#7a96b8", ox, 0, 1400, 700, -100);
+  skyCyl(G, "#6a8eb8", ox, 0, 1400, 700, -100);
   G.add(sheet(ox, -700, 700, -6, 900, 2.5, () => 0, waterMat("fwLakeW", "#244a62", "#6a98b0", "#86a8bc")));
   // the near shore and the hills round the lake (the far hills beyond z 420)
   const far = (x: number, z: number) => Math.max(0, z - 420) * 0.3 * (0.7 + 0.3 * Math.sin(x * 0.01 + 1)) - 2;

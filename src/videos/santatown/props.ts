@@ -10,7 +10,7 @@ import { lam } from "../bridge/build";
 import { NOINK } from "../bridge/ink";
 import { ctex, rep } from "../bridge/paint";
 import { barkTex } from "./hpaint";
-import { envTex } from "./spaint";
+import { envTex, plankSignTex } from "./spaint";
 
 /** the iron ore's rock (the held lump's colours): dark brown-red, darker mottling, grey patches, a few silver flecks */
 const oreRockTex = () => ctex("hbOreRock", 256, 256, (g) => { g.fillStyle = "#4a322e"; g.fillRect(0, 0, 256, 256);
@@ -40,10 +40,10 @@ const trunkWoodTex = () => ctex("hbTrunkWood", 256, 256, (g) => { g.fillStyle = 
 /** a soft round contact shadow (dark in the middle, fading out) */
 const softShadowTex = () => ctex("hbSoftShadow", 128, 128, (g) => { g.clearRect(0, 0, 128, 128); const gr = g.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, "rgba(52,32,18,0.5)"); gr.addColorStop(0.6, "rgba(52,32,18,0.28)"); gr.addColorStop(1, "rgba(52,32,18,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
 
-export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "ore" | "logs" | "lamp" | "boulders" | "viewer" | "rug" | "trunk" | "bag" | "sack" | "pile" | "tub" | "stack" | "picket" | "split";
+export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "ore" | "logs" | "lamp" | "boulders" | "viewer" | "rug" | "trunk" | "bag" | "sack" | "pile" | "tub" | "stack" | "picket" | "split" | "horse" | "signboard";
 /** width (along local x) and height of each, for the framing measurements */
 export const FG_SIZE: Record<FgKind, [number, number]> = { bench: [1.6, 0.9], rail: [2.4, 1.0], barrel: [0.62, 0.9], crate: [0.62, 0.62], hydrant: [0.42, 0.78], hydrantOld: [0.4, 0.95],
-  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [1.3, 0.55], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45], rug: [3.0, 0.02], trunk: [0.7, 0.32], bag: [0.44, 0.38], sack: [0.6, 0.85], pile: [1.4, 0.5], tub: [0.62, 0.3], stack: [0.3, 0.12], picket: [2.4, 1.0], split: [3.0, 1.2] };
+  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [1.3, 0.55], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45], rug: [3.0, 0.02], trunk: [0.7, 0.32], bag: [0.44, 0.38], sack: [0.6, 0.85], pile: [1.4, 0.5], tub: [0.62, 0.3], stack: [0.3, 0.12], picket: [2.4, 1.0], split: [3.0, 1.2], horse: [2.2, 1.6], signboard: [1.3, 0.42] };
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const cyl = (rt: number, rb: number, h: number, x: number, y: number, z: number, n = 16) => new THREE.CylinderGeometry(rt, rb, h, n).translate(x, y, z);
 
@@ -197,6 +197,23 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     for (const y of [0.35, 0.7, 1.02]) { const cg = new THREE.CylinderGeometry(0.065, 0.065, w, 7); cg.rotateZ(Math.PI / 2); cg.translate(0, y, 0); b.add(cg, wd); }
     { const cg = new THREE.CylinderGeometry(0.06, 0.06, w - 0.2, 7, 1, false, 0, Math.PI); cg.rotateZ(Math.PI / 2); cg.translate(0, 1.07, 0); b.add(cg, sn); }
     b.add(B(-w / 2 - 0.1, -0.02, -0.3, w / 2 + 0.1, 0.1, 0.3), sn); }
+  if (kind === "horse") { // a brown mail horse standing side-on (head toward +x), a saddle blanket and a leather mail pouch hanging on its near (-z) side
+    const hc = M("stHorse", "#7a4a2c"), hd = M("stHorseD", "#3a2416"), pouch = M("stPouch", "#5a3a22"), blank = M("stBlanket", "#3a4a6a"), sn = M("stSnowCap", "#f6f8fa");
+    const bodyG = new THREE.SphereGeometry(1, 16, 12).scale(0.8, 0.36, 0.3).translate(0, 1.02, 0); b.add(bodyG, hc);
+    for (const [x, z] of [[-0.5, -0.17], [-0.5, 0.17], [0.52, -0.16], [0.52, 0.16]]) { b.add(cyl(0.055, 0.045, 0.82, x, 0.5, z, 8), hc); b.add(cyl(0.06, 0.06, 0.1, x, 0.05, z, 8), hd); }
+    const neck = new THREE.CylinderGeometry(0.11, 0.17, 0.62, 10); neck.rotateZ(-0.7); neck.translate(0.82, 1.35, 0); b.add(neck, hc);
+    const hg = new THREE.BoxGeometry(0.42, 0.2, 0.17); hg.rotateZ(-0.35); hg.translate(1.2, 1.55, 0); b.add(hg, hc);
+    b.add(new THREE.SphereGeometry(0.075, 8, 6).translate(1.4, 1.46, 0), hd);
+    for (const z of [-0.05, 0.05]) { const ear = new THREE.ConeGeometry(0.035, 0.12, 6); ear.translate(1.03, 1.74, z); b.add(ear, hc); }
+    b.add(B(0.62, 1.4, -0.03, 1.0, 1.78, 0.03), hd);
+    const tail = new THREE.CylinderGeometry(0.03, 0.07, 0.55, 8); tail.rotateZ(0.35); tail.translate(-0.88, 0.95, 0); b.add(tail, hd);
+    b.add(B(-0.2, 1.3, -0.3, 0.3, 1.36, 0.3), blank);
+    b.add(B(-0.2, 0.9, -0.36, 0.22, 1.3, -0.28), pouch); b.add(B(-0.22, 1.18, -0.375, 0.24, 1.32, -0.27), hd);
+    b.add(new THREE.CylinderGeometry(0.01, 0.01, 0.36, 5).translate(0.02, 1.34, -0.3), hd);
+    b.add(B(-0.3, 1.36, -0.15, 0.3, 1.4, 0.15), sn); }
+  if (kind === "signboard") { // a painted plank sign nailed to a wall: dark edge board, the board's face toward -z
+    b.add(B(-w / 2 - 0.03, -0.03, -0.01, w / 2 + 0.03, 0.45, 0.05), M("stSignEdge", "#3a2416"));
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(w, 0.42), new THREE.MeshLambertMaterial({ map: plankSignTex("SANTA CLAUS"), emissiveMap: plankSignTex("SANTA CLAUS"), emissive: new THREE.Color(0.35, 0.35, 0.35) })); face.rotation.y = Math.PI; face.position.set(0, 0.21, -0.016); g.add(face); }
   b.build(g, true); g.traverse((o) => o.layers.set(NOINK));
   // the ore heap casts and takes no sun shadow (shadowed faces came out a pale lavender); its own soft shadow sits under it
   if (kind === "ore" || kind === "tub") g.traverse((o) => { o.castShadow = false; o.receiveShadow = false; });
