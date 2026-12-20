@@ -181,10 +181,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["Virginia", head(V0, 1.0), 0.2]] }; },
   // little friends said there was no Santa Claus.: two friends (a boy in a cap, a girl in plum) grin at her, sly; Virginia
   // between them, worried (seen from the mantel's side, a wider lens)
-  friends: (s, f) => { const V0 = R(0.2, 0, 1.0), B0 = R(-0.25, 0, 1.35), F0 = R(0.68, 0, 1.4);
-    const cam = line(s, f, R(-0.6, 1.35, -2.4), R(0.2, 0.7, 1.2), 0.3);
+  friends: (s, f) => { const V0 = R(0.15, 0, 1.0), B0 = R(-0.5, 0, 1.05), F0 = R(0.84, 0, 1.05);
+    const cam = line(s, f, R(-0.1, 1.3, -2.4), R(0.15, 0.7, 1.2), 0.3);
+    // the two friends stand in profile, each turned toward Virginia: the girl points at her and talks, the boy scowls
     return { light: "parlor", dof: 0.03, focus: head(V0, 1.0), cam,
-      people: [P("boy", B0, "sly", 0.3, { heading: toCam(cam, B0) }), P("virginia", V0, "nervous", 0, { heading: toCam(cam, V0) }), P("friend", F0, "sly", -0.3, { heading: toCam(cam, F0) })],
+      people: [P("boy", B0, "stern", 0, { side: { phase: 0, mirror: false, stand: true } }), P("virginia", V0, "nervous", 0, { heading: toCam(cam, V0) }),
+        P("friend", F0, "talk", 0, { side: { phase: 0, mirror: false, stand: true, point: add(V0, 0.12, 0.85, -0.05) } })],
+      fg: [{ kind: "books", p: R(0.45, 0, 0.2), yaw: 0.3 }],
       subjects: [["Virginia", head(V0, 1.0), 0.2], ["the boy", head(B0, 1.0), 0.2], ["the girl", head(F0, 1.0), 0.2]] }; },
   // Her papa said: if you see it in The Sun,: her papa by the armchair holds up his copy of The Sun, smiling; Virginia beside
   // him looks up at it
@@ -194,13 +197,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "parlor", dof: 0.04, focus: head(Pa), cam,
       people: [P("papa", Pa, "smile", -0.2, { heading: toCam(cam, Pa), hw: h.hw }), P("virginia", V0, "smile", 0.5, { heading: toCam(cam, V0) })], cards: [h.card], grips: h.grips,
       subjects: [["Papa", head(Pa), 0.25], ["Virginia", head(V0, 1.0), 0.2], ["the newspaper", h.card.p, 0.05]] }; },
-  // it's so. So she wrote to The Sun,: by the round table with the oil lamp, Virginia holds up her finished letter, beaming
-  wrote: (s, f) => { const V0 = R(0.7, 0, 1.2);
-    const cam = line(s, f, R(1.7, 1.3, -1.7), R(0.75, 0.62, 1.2), 0.25);
-    const h = heldT(cam, V0, "kid", KHOLD);
-    return { light: "parlor", dof: 0.04, focus: head(V0, 1.0), cam,
-      people: [P("virginia", V0, "beam", 0, { heading: toCam(cam, V0), hw: h.hw })], cards: [h.card], grips: h.grips,
-      subjects: [["Virginia", head(V0, 1.0), 0.2], ["the letter", h.card.p, 0.05]] }; },
+  // it's so. So she wrote to The Sun,: Virginia at a small writing table writes her letter with a dip pen, seen from above and the side
+  wrote: (s, f) => { const V0 = R(0.55, 0, 2.0), T0 = R(0.55, 0, 1.65);
+    const cam = line(s, f, R(1.9, 1.5, -1.5), R(0.5, 0.8, 1.85), 0.3, 40);
+    // the pen's top end and the letter's corner (the table's local coordinates: see props.ts "wtable", yaw 0)
+    const penTop = add(T0, 0.075, 0.8, 0.17), sheet = add(T0, 0.0, 0.726, 0.0);
+    return { light: "parlor", dof: 0.04, focus: head(V0, 0.85), cam,
+      people: [P("virginia", V0, "smile", 0, { heading: toCam(cam, V0), hw: [penTop, add(sheet, -0.12, 0.01, 0.12)] })],
+      cards: [{ kind: "kid", p: sheet, spin: PI, s: 1.5, flat: true }],
+      fg: [{ kind: "wtable", p: T0 }],
+      subjects: [["Virginia", head(V0, 0.85), 0.2], ["the letter", sheet, 0.1]] }; },
   // and checked the paper day after day.: at the window, Virginia holds the open newspaper, searching it, nervous
   checked: (s, f) => { const V0 = R(2.2, 0, -0.9);
     const cam = line(s, f, R(-0.3, 1.3, -3.2), R(2.25, 0.6, -0.75), 0.25);
@@ -256,15 +262,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "parlor", closeup: true, dof: 0.02, focus: T, cam,
       cards: [{ kind: "page", p: T, spin: PI, s: 1, flat: true }],
       subjects: [["the page", add(T, 0, 0.01, 0), 0.05]] }; },
-  // Yes, Virginia, there is a Santa Claus.: Virginia beams over the paper held up in both hands, Papa beside her smiling; the
-  // camera arcs round them
-  yes: (s, f) => { const V0 = R(0.1, 0, 1.2), Pa = R(0.85, 0, 1.55), C0 = L3(V0, Pa, 0.4);
-    const cam = orbit(s, f, C0, 3.5, 18, -14, 1.45, 1.35, 46, 0.6);
-    const h = heldT(cam, V0, "news", KHOLD, 0.55);
+  // Yes, Virginia, there is a Santa Claus.: a close single of Virginia beaming over the paper held up in both hands, seen from
+  // her right side, the camera arcing round
+  yes: (s, f) => { const V0 = R(0.1, 0, 1.2);
+    const cam = orbit(s, f, V0, 3.3, -40, -24, 1.3, 1.25, 42, 0.62);
+    const h = heldT(cam, V0, "news", KHOLD, 0.45);
     return { light: "parlor", dof: 0.04, focus: head(V0, 1.0), cam,
-      people: [P("papa", Pa, "beam", -0.2, { heading: toCam(cam, Pa) }), P("virginia", V0, "beam", 0, { heading: toCam(cam, V0), hw: h.hw })], cards: [h.card], grips: h.grips,
-      fg: [{ kind: "books", p: R(0.55, 0, 0.25), yaw: 0.3 }],
-      subjects: [["Virginia", head(V0, 1.0), 0.2], ["Papa", head(Pa), 0.25], ["the newspaper", h.card.p, 0.05]] }; },
+      people: [P("virginia", V0, "beam", 0.3, { heading: toCam(cam, V0), hw: h.hw })], cards: [h.card], grips: h.grips, fg: [{ kind: "books", p: R(-0.6, 0, 0.8), yaw: 0.5 }],
+      subjects: [["Virginia", head(V0, 1.0), 0.2], ["the newspaper", h.card.p, 0.05]] }; },
   // Readers kept asking for it, until it became the most: two readers of The Sun (a woman in mauve, a man in olive with a brown
   // fedora) stand in front of the pigeonhole case each holding up the letter they wrote in, eager; a heap of readers' letters
   // on the floor in front (seen from the door side, high enough to see the case behind)
@@ -300,15 +305,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "school", dof: 0.04, focus: head(T), cam,
       people: [P("teacher", T, "smile", 0.2, { heading: PI, hw: h.hw }), P("pupil", Pu, "smile", 0, { side: { phase: 0, mirror: true, stand: true, point: add(Pu, 0.35, 1.3, 0.3) } })], cards: [h.card], grips: h.grips,
       subjects: [["the teacher", head(T), 0.25], ["the pupil", head(Pu, 1.0), 0.2]] }; },
-  // But the letter itself? Her family says The Sun sent it back.: Virginia holds up her letter, beaming; Papa beside her with
-  // the opened envelope it came back in (the pill SENT BACK)
-  back: (s, f) => { const V0 = R(-0.3, 0, 1.3), Pa = R(0.3, 0, 1.75), u = smooth(u01(s, f));
-    const cam = std(s, f, L3(V0, Pa, 0.5), 0, 5.0, 0.2, 1.05); void u;
-    const h = heldT(cam, V0, "kid", KHOLD), e = heldT(cam, Pa, "env", HOLD);
-    return { light: "parlor", dof: 0.03, focus: h.card.p, cam,
-      people: [P("virginia", V0, "beam", 0, { heading: toCam(cam, V0), hw: h.hw }), P("papa", Pa, "smile", -0.3, { heading: toCam(cam, Pa), hw: e.hw })], cards: [h.card, e.card], grips: [...h.grips, ...e.grips],
-      fg: [{ kind: "books", p: R(0.0, 0, 0.1), yaw: -0.3 }],
-      subjects: [["the letter", h.card.p, 0.05]] }; },
+  // But the letter itself? Her family says The Sun sent it back.: at the front door the letter carrier hands Papa an envelope, Virginia
+  // beside them beaming (seen from across the parlor toward the door; the pill SENT BACK)
+  back: (s, f) => { const V0 = R(-2.0, 0, -0.25), Pa = R(-2.3, 0, -0.8), Po = R(-2.45, 0, -1.45);
+    const cam = line(s, f, R(2.8, 1.5, -1.0), R(-2.3, 0.95, -1.0), 0.3);
+    const x = swap(cam, Po, Pa, "env", HOLD - 0.12);
+    return { light: "parlor", dof: 0.03, focus: head(Pa), cam,
+      people: [P("virginia", V0, "beam", 0.2, { heading: toCam(cam, V0) }), P("papa", Pa, "smile", 0.3, { heading: toCam(cam, Pa), hw: [x.b] }), P("postman", Po, "smile", -0.3, { heading: toCam(cam, Po), hw: [x.a] })],
+      cards: [x.card], grips: [x.a, x.b], fg: [fgAt(cam, "books", 3.4, -0.1, 0.5)],
+      subjects: [["Papa", head(Pa), 0.25], ["the postman", head(Po), 0.25], ["Virginia", head(V0, 1.0), 0.2], ["the envelope", x.card.p, 0.05]] }; },
   // It ended up glued in a family scrapbook...: the family's living room today: a mother (teal sweater) by the sofa holds the
   // scrapbook open, the old letter glued on its left page (the pill SCRAPBOOK)
   scrap: (s, f) => { const Mo = R(-0.9, 0, 2.2);
@@ -377,14 +382,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
 /** framing trims from the local framing check: dx slides the camera sideways (metres, + = to its right), dy moves only its
  *  aim up or down, z widens the lens */
 const TRIM: Record<string, { dx?: number; dy?: number; sy?: number; z?: number; like?: string[] }> = {
-  paper: { dy: 0.12, z: 1.06 }, virg: { dy: 0.1 }, friends: { dx: 0.12, dy: 0.05, z: 1.15 }, papa: { dx: 0.15, z: 1.12 }, church: { z: 1.25 }, asking: { dx: 0.18 },
-  ran: { dy: 0.08 }, said: { dx: 0.3 }, yes: { dx: 0.1, dy: 0.12, z: 1.12 }, reprint: { dy: 0.15 }, named: { dx: 0.35, dy: 0.1 }, teacher: { dx: 0.3 },
+  paper: { dy: 0.12, z: 1.06 }, virg: { dy: 0.1 }, friends: { dx: 0.1, dy: 0.05, z: 1.48 }, papa: { dx: 0.15, z: 1.12 }, church: { z: 1.25 }, asking: { dx: 0.18 },
+  ran: { dy: 0.08 }, said: { dx: 0.3 }, reprint: { dy: 0.15 }, named: { dx: 0.35, dy: 0.1 }, teacher: { dx: 0.3 },
   scrap: { dy: 0.15 }, show: { dy: 0.12 }, huddle: { dx: 0.1, z: 1.25 }, sale: { dx: 0.1, dy: 0.15, z: 1.12 }, end: { dx: 0.6 },
 };
 /** `sy`: slide the whole picture DOWN by this fraction of the screen's height (the aim goes up), so the feet sit near 82-86 %
  *  and the bottom fifth is not bare floor (round 2, group 1). Added to the trims above. */
-const SY: Record<string, { sy: number; z?: number }> = { hookA: { sy: 0.05 }, hookB: { sy: 0.06 }, virg: { sy: 0.08 }, friends: { sy: 0.09, z: 0.95 }, papa: { sy: 0.05 },
-  checked: { sy: 0.12 }, church: { sy: 0.07 }, yes: { sy: 0.05 }, back: { sy: 0.02 }, huddle: { sy: 0.06 }, end: { sy: 0.12, z: 0.8 } };
+const SY: Record<string, { sy: number; z?: number }> = { hookA: { sy: 0.05 }, hookB: { sy: 0.06 }, virg: { sy: 0.08 }, friends: { sy: 0.12, z: 0.95 }, papa: { sy: 0.05 },
+  checked: { sy: 0.12 }, church: { sy: 0.07 }, yes: { sy: 0.1 }, back: { sy: 0.04 }, huddle: { sy: 0.06 }, end: { sy: 0.12, z: 0.8 } };
 const trim = (st: St3, g: string): St3 => { const t = TRIM[g] ?? {}, y = SY[g]; if (!TRIM[g] && !y) return st; const c = st.cam, r = camRight(c), dx = t.dx ?? 0;
   const fov = c.fov * (t.z ?? 1) * (y?.z ?? 1), d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]);
   const pos = add(c.pos, r[0] * dx, 0, r[2] * dx), look = add(c.look, r[0] * dx, (t.dy ?? 0) + (y ? y.sy * 2 * d * Math.tan((fov * PI) / 360) : 0), r[2] * dx);

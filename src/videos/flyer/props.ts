@@ -40,10 +40,10 @@ const trunkWoodTex = () => ctex("hbTrunkWood", 256, 256, (g) => { g.fillStyle = 
 /** a soft round contact shadow (dark in the middle, fading out) */
 const softShadowTex = () => ctex("hbSoftShadow", 128, 128, (g) => { g.clearRect(0, 0, 128, 128); const gr = g.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, "rgba(52,32,18,0.5)"); gr.addColorStop(0.6, "rgba(52,32,18,0.28)"); gr.addColorStop(1, "rgba(52,32,18,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
 
-export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "ore" | "logs" | "lamp" | "boulders" | "viewer" | "rug" | "trunk" | "bag" | "sack" | "pile" | "tub" | "stack" | "picket" | "split" | "skiff";
+export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "ore" | "logs" | "lamp" | "boulders" | "viewer" | "rug" | "trunk" | "bag" | "sack" | "pile" | "tub" | "stack" | "picket" | "split" | "skiff" | "mallet" | "pointer";
 /** width (along local x) and height of each, for the framing measurements */
 export const FG_SIZE: Record<FgKind, [number, number]> = { bench: [1.6, 0.9], rail: [2.4, 1.0], barrel: [0.62, 0.9], crate: [0.62, 0.62], hydrant: [0.42, 0.78], hydrantOld: [0.4, 0.95],
-  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [1.3, 0.55], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45], rug: [3.0, 0.02], trunk: [0.7, 0.32], bag: [0.44, 0.38], sack: [0.6, 0.85], pile: [1.4, 0.5], tub: [0.62, 0.3], stack: [0.3, 0.12], picket: [2.4, 1.0], split: [3.0, 1.2], skiff: [1.5, 0.6] };
+  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [1.3, 0.55], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45], rug: [3.0, 0.02], trunk: [0.7, 0.32], bag: [0.44, 0.38], sack: [0.6, 0.85], pile: [1.4, 0.5], tub: [0.62, 0.3], stack: [0.3, 0.12], picket: [2.4, 1.0], split: [3.0, 1.2], mallet: [0.5, 0.14], pointer: [0.4, 0.8], skiff: [1.5, 0.6] };
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const cyl = (rt: number, rb: number, h: number, x: number, y: number, z: number, n = 16) => new THREE.CylinderGeometry(rt, rb, h, n).translate(x, y, z);
 
@@ -205,6 +205,11 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     const floor = new THREE.ExtrudeGeometry(outline(0.86), { depth: 0.02, bevelEnabled: false, curveSegments: 14 }); floor.rotateX(-Math.PI / 2); floor.translate(0, 0.46, 0); b.add(floor, inn);
     for (const z of [-0.55, 0.45]) b.add(B(-hw * 0.9, 0.44, z - 0.14, hw * 0.9, 0.5, z + 0.14), th);
     for (const sx of [-1, 1]) { const og = new THREE.BoxGeometry(0.05, 0.04, 2.6); og.rotateY(sx * 0.35); og.translate(sx * 0.95, 0.62, -0.05); b.add(og, oar); } }
+  if (kind === "mallet") { // a wooden mallet held at the handle's end (origin), head out along +x: a flat handle, an iron-banded head
+    b.add(B(-0.04, -0.015, -0.015, 0.4, 0.015, 0.015), M("fwMalH", "#9a6a3a")); b.add(B(0.36, -0.075, -0.055, 0.52, 0.075, 0.055), M("fwMalHead", "#6a4a2e")); for (const x of [0.375, 0.505]) b.add(B(x - 0.01, -0.08, -0.06, x + 0.01, 0.08, 0.06), iron); }
+  if (kind === "pointer") { // a museum pointer: a slim pale wooden rod held at its lower end (origin), rising 65 degrees toward +x, a white tip
+    const L = 0.85, cp = Math.cos(1.13), sp = Math.sin(1.13), rg = new THREE.CylinderGeometry(0.014, 0.014, L, 8); rg.translate(0, L / 2, 0); rg.rotateZ(-(Math.PI / 2 - 1.13)); b.add(rg, M("fwPtr", "#d8c08a"));
+    const tp = new THREE.CylinderGeometry(0.02, 0.014, 0.08, 8); tp.translate(0, L + 0.04, 0); tp.rotateZ(-(Math.PI / 2 - 1.13)); b.add(tp, M("fwPtrTip", "#f4f0e6")); void cp; void sp; }
   b.build(g, true); g.traverse((o) => o.layers.set(NOINK));
   // the ore heap casts and takes no sun shadow (shadowed faces came out a pale lavender); its own soft shadow sits under it
   if (kind === "ore" || kind === "tub") g.traverse((o) => { o.castShadow = false; o.receiveShadow = false; });

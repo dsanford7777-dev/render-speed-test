@@ -30,11 +30,11 @@ const groundMat = (key: string, a: string, b: string, pathCol: string, paths = "
 
 /** moving water: the harbour's own colour, soft swells and fine ripples in world space, sun glints, the sky's sheen at a grazing
  *  view, a thin broken line of foam where it meets the sand; uT is the time in seconds */
-export const WATERU = { uT: { value: 0 } };
+export const WATERU = { uT: { value: 0 }, uWY: { value: WATER_Y } };
 const waterMat = (deep: string, sheen: string) => { const m = new THREE.MeshLambertMaterial({ color: deep });
-  m.onBeforeCompile = (sh) => { sh.uniforms.uT = WATERU.uT;
+  m.onBeforeCompile = (sh) => { sh.uniforms.uT = WATERU.uT; sh.uniforms.uWY = WATERU.uWY;
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vSgP;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvSgP = (modelMatrix * vec4(transformed, 1.0)).xyz;");
-    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nuniform float uT; varying vec3 vSgP;\n" + NOISE).replace("#include <color_fragment>", `#include <color_fragment>
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nuniform float uT; uniform float uWY; varying vec3 vSgP;\n" + NOISE).replace("#include <color_fragment>", `#include <color_fragment>
   { vec2 p = vSgP.xz; float t = uT;
     float sw = hbF(vec2(p.x * 0.08 + t * 0.05, p.y * 0.2)), rp = hbF(vec2(p.x * 0.9 - t * 0.3, p.y * 1.6 + t * 0.4));
     float w = fwidth(p.x * 0.9) + fwidth(p.y * 1.6), fine = 1.0 - smoothstep(0.3, 1.0, w);
@@ -43,7 +43,7 @@ const waterMat = (deep: string, sheen: string) => { const m = new THREE.MeshLamb
     float crest = smoothstep(0.62, 0.78, rp) * fine; diffuseColor.rgb = mix(diffuseColor.rgb, ${lin(sheen)} * 1.15, 0.35 * crest);
     float gl = smoothstep(0.8, 0.9, hbF(vec2(p.x * 2.1 + t * 0.4, p.y * 6.0 - t * 0.3))) * fine; diffuseColor.rgb += vec3(0.22) * gl;
     // the shallows over the sand: lighter and greener near the waterline, a soft broken foam line right at it
-    float depth = ${WATER_Y.toFixed(3)} - (-0.03 * (p.y - ${SET.shore[2].toFixed(1)}) - 0.0012 * pow(max(0.0, p.y - ${SET.shore[2].toFixed(1)}), 2.0));
+    float depth = uWY - (-0.03 * (p.y - ${SET.shore[2].toFixed(1)}) - 0.0012 * pow(max(0.0, p.y - ${SET.shore[2].toFixed(1)}), 2.0));
     float sh2 = 1.0 - smoothstep(0.0, 0.7, -depth); diffuseColor.rgb = mix(diffuseColor.rgb, ${lin("#8aa49a")}, 0.45 * sh2);
     float foam = (1.0 - smoothstep(0.0, 0.07, abs(depth + 0.02 + 0.03 * sin(p.x * 0.7 + t * 0.8)))) * smoothstep(0.35, 0.6, hbF(vec2(p.x * 0.6 + t * 0.2, t * 0.1)));
     diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.92, 0.94, 0.95), 0.7 * foam * fine);
@@ -51,15 +51,16 @@ const waterMat = (deep: string, sheen: string) => { const m = new THREE.MeshLamb
   m.customProgramCacheKey = () => "plyWater" + deep;
   return m; };
 
-export type ShoreSet = { group: THREE.Group; canopy: THREE.Group };
+export type ShoreSet = { group: THREE.Group; canopy: THREE.Group; water: THREE.Mesh };
 /** the beach (sand, wet near the water), the harbour, the far shore across the bay (a low green ridge and a pale sand spit), a
  *  few far houses up the slope behind the beach (kept out of the cameras looking toward the water); the canopy round the Rock */
 export function buildShore(): ShoreSet {
   const G = new THREE.Group(), ox = SET.shore[0], oz = SET.shore[2];
+  let water!: THREE.Mesh;
   skyCyl(G, "old", "#7a96b8", ox, oz, 1400, 700, -100);
   G.add(sheet(ox, -300, 300, -200, 60, 1.0, (x, z) => shoreY(x, z), groundMat("plySand", "#c8b48e", "#b8a27a", "#a89474", `wet = 1.0 - smoothstep(-0.05, 0.25, vHbP.y - (${WATER_Y.toFixed(3)}) - 0.12 * hbN(p * 0.5));`)));
   { const g = new THREE.PlaneGeometry(4000, 2400, 1, 1); g.rotateX(-Math.PI / 2); g.translate(ox, WATER_Y, oz + 1200 - 2);
-    const w = new THREE.Mesh(g, waterMat("#3e5e66", "#a8bcc8")); w.receiveShadow = false; G.add(w); }
+    water = new THREE.Mesh(g, waterMat("#3e5e66", "#a8bcc8")); water.receiveShadow = false; G.add(water); }
   // the far shore: a long low ridge with soft rises, green-brown, its foot in the water; a pale spit of sand along its front
   { const sh = sheet(ox, -1600, 1600, 520, 760, 20, (x, z) => { const k = (z - 520) / 240; return WATER_Y - 2 + Math.sin(Math.min(1, k) * Math.PI) * (14 + 10 * Math.sin(x * 0.004) + 6 * Math.sin(x * 0.011 + 1.3)); },
       groundMat("plyFar", "#6a7448", "#7e7a50", "#c8b896", `path = 1.0 - smoothstep(0.0, 4.0, vHbP.y - (${(WATER_Y - 1).toFixed(2)}));`));
@@ -84,7 +85,7 @@ export function buildShore(): ShoreSet {
     // the stone platform under it and a low iron rail between the piers on the land side and the sides
     rb.add(B(cx - hw - 0.4, y0 - 0.3, cz - hw - 0.4, cx + hw + 0.4, y0 + 0.08, cz + hw + 0.4), M("plyCanF", "#a8a294"));
     rb.build(canopy, true); }
-  noInk(G); return { group: G, canopy };
+  noInk(G); return { group: G, canopy, water };
 }
 
 export type TownSet = { group: THREE.Group };

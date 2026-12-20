@@ -7,11 +7,12 @@ import { Batch, boxGeo, V, lam } from "../bridge/build";
 import { planksHD } from "../bridge/paint";
 import { M } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
+import { twoTone } from "../bridge/shade";
 import { rep } from "../bridge/paint";
 import { ROCK } from "./place";
 import { bookTex, carveTex } from "./ppaint";
 
-export const PKINDS = ["rock", "rockTop", "rockBot", "rock1620", "oxen", "cart", "sedan", "hammer", "mallet", "chisel", "jack", "lever", "timbers", "stakes", "desktop", "slab", "cap"] as const;
+export const PKINDS = ["rock", "rockTop", "rockChunk", "rockBot", "rock1620", "oxen", "cart", "sedan", "hammer", "mallet", "chisel", "jack", "lever", "timbers", "stakes", "desktop", "slab", "cap"] as const;
 export type PKind = typeof PKINDS[number];
 export const isPKind = (k: string): k is PKind => (PKINDS as readonly string[]).includes(k);
 
@@ -23,30 +24,65 @@ const vn = (x: number, y: number, z: number) => { // smooth value noise in 3D
   const c = (a: number, b: number, d: number) => hsh(xi + a, yi + b, zi + d), l = (a: number, b: number, t: number) => a + (b - a) * t;
   return l(l(l(c(0, 0, 0), c(1, 0, 0), u), l(c(0, 1, 0), c(1, 1, 0), u), v), l(l(c(0, 0, 1), c(1, 0, 1), u), l(c(0, 1, 1), c(1, 1, 1), u), v), w); };
 
-/** the Rock's shape: a squat boulder (l x h x d), lumpy (soft noise, no facets), flat-footed and sunk a little into the sand;
- *  `part` keeps only what lies below or above the split (a ragged split face, flattened onto the break); the top part's origin
- *  is on its split face, so it stands on its break when set on the ground */
+/** the Rock: a granite boulder (about 3.1 m long, 1.7 m deep, 1.1 m tall above the sand): the intersection of an ellipsoid and a
+ *  dozen chiselled planes (a flat top to stand on, a flat front for the carved date, sloped shoulders), edges eased a little so
+ *  they read as chipped, flat shaded so every face is a facet; its foot is buried in the sand (no flat rim). `part` keeps only
+ *  what lies below or above the split: a rough, pale, freshly broken face, clamped to the true cross-section (no overhanging lip);
+ *  the top part's origin is on its split face, so it stands on its break when set on the ground */
+const RK = { cy: 0.5, a: 1.58, b: 0.82, c: 0.98, k: 48 };
+const unit = (n: number[]) => { const l = Math.hypot(n[0], n[1], n[2]); return [n[0] / l, n[1] / l, n[2] / l]; };
+const PLANES: { n: number[]; c: number }[] = ([
+  [[0.04, 1, 0.03], 0.625], [[0, 0.74, -0.67], 0.8], [[0.12, 0.7, 0.7], 0.8], [[0.82, 0.58, 0.08], 1.2], [[-0.86, 0.5, 0.1], 1.25],
+  [[0.03, 0.02, -1], 0.8], [[-0.06, 0.05, 1], 0.86], [[1, 0.04, 0.12], 1.4], [[-1, 0.06, -0.14], 1.36],
+  [[0.7, 0.1, -0.7], 1.12], [[-0.66, 0.12, 0.74], 1.12], [[-0.7, 0.05, -0.7], 1.06], [[0.62, 0.15, 0.77], 1.1], [[0, -0.5, -0.85], 0.8],
+] as [number[], number][]).map(([n, c]) => ({ n: unit(n), c }));
+/** the Rock's implicit field (metres, negative inside): a smooth max of the ellipsoid and the planes */
+const rkField = (x: number, y: number, z: number) => {
+  const dy = y - RK.cy, ex = x / RK.a, ey = dy / RK.b, ez = z / RK.c;
+  let s = Math.exp(RK.k * (Math.sqrt(ex * ex + ey * ey + ez * ez) - 1) * 0.75);
+  for (const p of PLANES) s += Math.exp(RK.k * (p.n[0] * x + p.n[1] * dy + p.n[2] * z - p.c));
+  return Math.log(s) / RK.k; };
+/** distance along a direction from a point inside, to the surface */
+const rkHit = (ox: number, oy: number, oz: number, dx: number, dy: number, dz: number) => { let lo = 0, hi = 4; for (let i = 0; i < 20; i++) { const m = (lo + hi) / 2; if (rkField(ox + dx * m, oy + dy * m, oz + dz * m) < 0) lo = m; else hi = m; } return (lo + hi) / 2; };
 const rockGeo = (part: "whole" | "top" | "bot") => {
-  const R = ROCK, g = new THREE.SphereGeometry(1, 64, 40), p = g.attributes.position as THREE.BufferAttribute, col: number[] = [];
-  const jag = (x: number, z: number) => 0.06 * Math.sin(x * 3.1 + 0.7) + 0.04 * Math.sin(z * 5.3 + x * 1.7) + 0.035 * (vn(x * 4, 0, z * 4) - 0.5);
-  for (let i = 0; i < p.count; i++) { const ux = p.getX(i), uy = p.getY(i), uz = p.getZ(i);
-    let x = ux * R.l / 2, y = (uy * 0.5 + 0.5) * R.h * 1.05 - 0.08, z = uz * R.d / 2;
-    // the front's middle (where "1620" is cut) stays smooth; elsewhere soft lumps
-    const front = uz < 0 ? (1 - Math.min(1, Math.abs(ux) / 0.42)) * (1 - Math.min(1, Math.abs(uy - 0.0) / 0.55)) : 0;
-    const k = (0.16 * (vn(ux * 2.2 + 3, uy * 2.2, uz * 2.2) - 0.5) + 0.07 * (vn(ux * 5 + 9, uy * 5, uz * 5) - 0.5)) * (1 - front);
-    x += ux * k * R.l / 2; z += uz * k * R.d / 2; y += Math.max(0, uy) * k * R.h * 0.6;
-    if (uy > 0.55) y -= (uy - 0.55) * 0.35 * R.h; // a broad, slightly flattened top
-    y = Math.max(y, -0.08);
-    const cut = R.cut + jag(x, z);
-    if (part === "bot") y = Math.min(y, cut); else if (part === "top") y = Math.max(y, cut) - R.cut;
-    p.setXYZ(i, x, y, z);
-    const n = vn(x * 3 + 5, y * 3, z * 3), wet = part === "top" ? 0 : Math.max(0, 1 - (y + 0.08) / 0.3);
-    const split = part !== "whole" && Math.abs((part === "top" ? y + R.cut : y) - cut) < 0.012 ? 1 : 0;
-    const c = new THREE.Color().setRGB(0.5 + 0.12 * n, 0.47 + 0.11 * n, 0.42 + 0.1 * n);
-    if (split) c.setRGB(0.66 + 0.06 * n, 0.62 + 0.06 * n, 0.56 + 0.05 * n); // the fresh break: paler, warmer
-    c.multiplyScalar(1 - 0.28 * wet); col.push(c.r, c.g, c.b); }
+  const R = ROCK, g = new THREE.IcosahedronGeometry(1, 20), p = g.attributes.position as THREE.BufferAttribute, col: number[] = [];
+  const jag = (x: number, z: number) => 0.07 * Math.sin(x * 3.1 + 0.7) + 0.05 * Math.sin(z * 5.3 + x * 1.7) + 0.05 * (vn(x * 4, 0, z * 4) - 0.5) + 0.03 * (vn(x * 11 + 4, 0, z * 11) - 0.5);
+  const cutS = new Map<number, number>(); // the section's radius along an azimuth at the split (cached per azimuth bucket)
+  const sect = (px: number, pz: number) => { const az = Math.atan2(pz, px), key = Math.round(az * 400); let s = cutS.get(key); if (s === undefined) { s = rkHit(0, R.cut, 0, Math.cos(az), 0, Math.sin(az)); cutS.set(key, s); } return s; };
+  const base = new THREE.Color("#8c8880"), fresh = new THREE.Color("#8e867a"), c = new THREE.Color();
+  for (let i = 0; i < p.count; i++) { const ux = p.getX(i), uy = p.getY(i), uz = p.getZ(i), t = rkHit(0, RK.cy, 0, ux, uy, uz);
+    let x = ux * t, y = RK.cy + uy * t, z = uz * t, isCut = 0;
+    if (part !== "whole") { const cy = R.cut + jag(x, z), out = part === "top" ? y < cy : y > cy;
+      if (out) { y = cy; isCut = 1; const r = Math.hypot(x, z), s = sect(x, z) - 0.015; if (r > s) { x *= s / r; z *= s / r; } } }
+    // pale near the break: a fresh edge (a hand's width) and the whole broken face
+    const dcut = part === "whole" ? 9 : Math.abs(y - R.cut), pale = isCut ? 1 : Math.max(0, 1 - dcut / 0.08) * 0.55;
+    const n = vn(x * 3 + 5, y * 3, z * 3), wet = part === "top" ? 0 : Math.max(0, 1 - (y + 0.05) / 0.4);
+    c.copy(base).lerp(fresh, pale).multiplyScalar((0.92 + 0.16 * n) * (1 - 0.34 * wet));
+    col.push(c.r, c.g, c.b);
+    if (part === "top") y -= R.cut;
+    p.setXYZ(i, x, y, z); }
   g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); return g; };
-const rockMat = () => lam("plyRockM", () => ({ color: "#77746e" }));
+/** speckled granite on facets: dark mica and pale feldspar flecks, soft blotches, a few hairline cracks (object-space noise, no uv) */
+const rockMat = () => { const m = twoTone(new THREE.MeshLambertMaterial({ color: "#ffffff", vertexColors: true, flatShading: true })), prev = m.onBeforeCompile;
+  m.onBeforeCompile = (sh, r) => { prev.call(m, sh, r);
+    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vRkP;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvRkP = position;");
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>
+varying vec3 vRkP;
+float rkH(vec3 p){ p = 50.0 * fract(p * 0.3183099 + vec3(0.71, 0.113, 0.419)); return -1.0 + 2.0 * fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float rkN(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(rkH(i), rkH(i + vec3(1,0,0)), f.x), mix(rkH(i + vec3(0,1,0)), rkH(i + vec3(1,1,0)), f.x), f.y), mix(mix(rkH(i + vec3(0,0,1)), rkH(i + vec3(1,0,1)), f.x), mix(rkH(i + vec3(0,1,1)), rkH(i + vec3(1,1,1)), f.x), f.y), f.z); }`)
+      .replace("#include <color_fragment>", `#include <color_fragment>
+  { vec3 q = vRkP; float fw = length(fwidth(q));
+    float k1 = 1.0 - smoothstep(0.4, 1.2, fw * 80.0), k2 = 1.0 - smoothstep(0.4, 1.2, fw * 30.0);
+    float fl = rkN(q * 80.0) * 0.5 + 0.5, fl2 = rkN(q * 30.0 + 9.0) * 0.5 + 0.5, bl = rkN(q * 6.0 + 3.0) * 0.5 + 0.5, bg = rkN(q * 1.6 + 5.0) * 0.5 + 0.5;
+    // each flat face (its object-space normal from the screen derivatives) gets its own value: tops pale, sides darker, a little jitter
+    vec3 fn = normalize(cross(dFdx(q), dFdy(q))); float up = fn.y, jit = rkH(floor(fn * 5.0) + 3.0);
+    float sh = (0.78 + 0.3 * smoothstep(-0.2, 0.95, up) + 0.12 * jit) * (1.0 + 0.2 * (bl - 0.5) + 0.12 * (bg - 0.5));
+    sh *= 1.0 - 0.34 * smoothstep(0.72, 0.8, fl) * k1;
+    sh *= 1.0 - 0.28 * smoothstep(0.7, 0.8, fl2) * k2;
+    sh *= 1.0 + 0.22 * smoothstep(0.72, 0.84, rkN(q * 36.0 + 21.0) * 0.5 + 0.5) * k2;
+    diffuseColor.rgb *= sh * mix(vec3(1.0), vec3(1.07, 0.98, 0.94), smoothstep(0.5, 0.8, bl)); }`); };
+  m.customProgramCacheKey = () => "plyRockG2"; return m; };
 
 /** the ox: a broad brown body (a stretched sphere), a deep chest, four legs to the ground with dark hooves, a heavy head low in
  *  front with short curved horns, a tail; heading +x */
@@ -70,14 +106,18 @@ const wheel = (b: Batch, x: number, y: number, z: number, r: number) => { const 
   b.add(cyl(0.09, 0.09, 0.2, 0, 0, 0, 12).rotateX(Math.PI / 2).translate(x, y, z), w);
   for (let k = 0; k < 12; k++) { const s = cyl(0.022, 0.022, r - 0.08, 0, (r - 0.08) / 2, 0, 6); s.rotateZ((k / 12) * Math.PI * 2); s.translate(x, y, z); b.add(s, w); } };
 
+let rkM: THREE.Material | null = null;
+const rockMatShared = () => (rkM ??= rockMat());
+
 export const buildPProp = (kind: PKind, w = 0): THREE.Group => {
   const g = new THREE.Group(), b = new Batch();
   const oak = lam("plyPrOak", () => ({ map: planksHD(), color: "#7a5236" })), dark = lam("plyPrDark", () => ({ map: planksHD(), color: "#4e3424" })), iron = M("plyPrIron", "#2c2a2c");
   // the rock keeps its own mesh: Batch drops vertex colours
-  const rk = (geo: THREE.BufferGeometry) => { const m = new THREE.Mesh(geo, rockMat()); m.castShadow = true; m.receiveShadow = true; g.add(m); };
+  const rk = (geo: THREE.BufferGeometry) => { const m = new THREE.Mesh(geo, rockMatShared()); m.castShadow = true; m.receiveShadow = true; g.add(m); };
   if (kind === "rock") rk(rockGeo("whole"));
   if (kind === "rockBot") rk(rockGeo("bot"));
   if (kind === "rockTop") rk(rockGeo("top"));
+  if (kind === "rockChunk") { const t = rockGeo("top"); t.scale(1, 1.6, 1); t.translate(0, -0.1, 0); rk(t); } // the broken top half out in the town: a thick chunk, its fresh split face underneath
   if (kind === "rock1620") { rk(rockGeo("bot")); const t = rockGeo("top"); t.translate(0, ROCK.cut + 0.005, 0); rk(t);
     // the carved date on the front's smooth middle (w = digits cut so far, 0..4)
     const n = Math.round(w || 4); if (n > 0) { const d = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.31), new THREE.MeshLambertMaterial({ map: carveTex(n), transparent: true, alphaTest: 0.3, polygonOffset: true, polygonOffsetFactor: -2 }));

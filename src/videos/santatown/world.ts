@@ -29,7 +29,7 @@ const SNOW: LightPreset = { ...D, fogNear: 220, fogFar: 1400, lit: [1.24, 1.2, 1
 const LP: Record<Light, LightPreset> = {
   woods: SNOW, village: SNOW, today: { ...SNOW, lit: [1.3, 1.26, 1.18], fog: "#e2e6ec" },
   night: { ...D, fogNear: 60, fogFar: 600, lit: [0.66, 0.74, 1.0], shade: [0.3, 0.34, 0.54], lift: [0.045, 0.05, 0.1], charTint: [0.9, 0.92, 1.04], sideTint: [0.84, 0.86, 1.0], hemiI: 0.6, sunI: 0.9, sunCol: "#b8c8ff", sky: "#4a5a8e", ground: "#5a6488", fog: "#1e2a4e", charShade: 0.82 },
-  po: ROOMP("#e0d8c4", [1.12, 1.08, 1.0]), office: ROOMP("#e0d8c4", [1.12, 1.08, 1.0]), church: ROOMP("#e8c890", [1.14, 1.04, 0.92]), elves: ROOMP("#e8e0d0", [1.16, 1.12, 1.04]),
+  po: ROOMP("#e0d8c4", [1.12, 1.08, 1.0]), office: ROOMP("#e0d8c4", [1.12, 1.08, 1.0]), church: { ...ROOMP("#3a3050", [1.0, 0.86, 0.68]), hemiI: 0.5, shade: [0.26, 0.25, 0.32], lift: [0.05, 0.05, 0.085], charTint: [1.0, 0.94, 0.88], sideTint: [0.88, 0.86, 0.94] }, elves: ROOMP("#e8e0d0", [1.16, 1.12, 1.04]),
 };
 const LK: WorldLook = LOOK.day;
 const BG: Record<Light, string> = { woods: "#dfe4ea", village: "#dfe4ea", today: "#e2e6ec", night: "#1e2a4e", po: "#2a2420", office: "#2a2420", church: "#2a2420", elves: "#2a2420" };
@@ -159,7 +159,7 @@ export class HbWorld {
     if (set === "village") this.village.box.visible = light === "today";
     if (set === "room") { const kind = light as RoomKind; for (const [k, g] of Object.entries(this.room.dress)) g.visible = k === kind;
       this.room.plain.visible = kind !== "church"; this.room.flag.visible = kind === "office" && !st.noFlag; this.room.deskG.visible = !st.noDesk;
-      this.room.win.intensity = kind === "church" ? 0 : 6; this.room.lamp.intensity = kind === "church" ? 5 : 4; }
+      this.room.win.intensity = kind === "church" ? 0 : 6; this.room.lamp.intensity = kind === "church" ? 7 : 4; }
 
     // ---------------- props ----------------
     for (const list of this.fgPool.values()) for (const g of list) g.visible = false;

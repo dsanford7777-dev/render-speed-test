@@ -18,7 +18,7 @@
 | 14 | pull | 776-822 | 0:25.9-0:27.4 | still | and started pulling out the coffin. |
 | 15 | shot | 823-886 | 0:27.4-0:29.6 | moves | Then a detective's pistol went off by accident, |
 | 16 | away | 887-960 | 0:29.6-0:32.0 | moves | the lawmen fired at each other, and the thieves got away. |
-| 17 | caught | 961-1013 | 0:32.0-0:33.8 | still, whip | They were caught 10 days later. But they weren't |
+| 17 | caught | 961-1013 | 0:32.0-0:33.8 | moves, whip | They were caught 10 days later. But they weren't |
 | 18 | charged | 1014-1077 | 0:33.8-0:35.9 | moves | charged with stealing a body. They got 1 year |
 | 19 | year | 1078-1153 | 0:35.9-0:38.5 | moves | for trying to steal a $75 coffin. |
 | 20 | hid | 1154-1221 | 0:38.5-0:40.7 | moves, whip | Lincoln's friends then hid the coffin inside the tomb, |

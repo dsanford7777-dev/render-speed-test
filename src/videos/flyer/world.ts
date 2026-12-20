@@ -53,8 +53,8 @@ export const OUT: Record<string, Who> = {
   walcott: who(H({ jacket: "#6a4a32", pants: "#5a4030", boots: "#2a1e18", hat: "hair", hair: "#4a3424", browCol: "#3a2a1e", moustache: "#4a3424", skin: "#f0caa4", buttons: "#c8a040", shirt: "#f4f0e6", tie: "#2a3a2a", glasses: true }) as Outfit, 9003, "walcott"),
   // Glenn Curtiss: a tan leather flying jacket, an olive flat cap, clean-shaven, dark hair
   curtiss: who({ jacket: "#a8784a", pants: "#4a4a40", boots: "#2a1e18", hat: "cap", cap: "#5a6040", skin: "#ecc29c", hair: "#2e2018", buttons: "#7a5432", sleeve: "#a8784a", shirt: "#e8e2d4" } as Outfit, 9004, "curtiss"),
-  // a museum attendant: a dark green uniform coat, a peaked cap in the same green
-  keeper: who({ jacket: "#2e4a3a", pants: "#2a3a30", boots: "#141418", hat: "cap", cap: "#2e4a3a", skin: "#e8bc96", hair: "#5a3a24", buttons: "#c8a040", sleeve: "#2e4a3a", shirt: "#f2eee4" } as Outfit, 9005, "keeper"),
+  // a museum attendant: a maroon uniform coat, a peaked cap in the same maroon
+  keeper: who({ jacket: "#7a2a34", pants: "#3a2a2e", boots: "#141418", hat: "cap", cap: "#7a2a34", skin: "#e8bc96", hair: "#5a3a24", buttons: "#c8a040", sleeve: "#7a2a34", shirt: "#f2eee4" } as Outfit, 9005, "keeper"),
   // a Science Museum man in London: a long white work coat over a waistcoat, dark hair
   porter: who(H({ jacket: "#ece8de", pants: "#4a4a52", boots: "#1e1e22", hat: "hair", hair: "#2a1e16", browCol: "#2a1e16", skin: "#f0caa4", buttons: "#ece8de", shirt: "#ece8de", sleeve: "#ece8de", tie: "#3a3a52" }) as Outfit, 9006, "porter"),
   // a Home Guard man in the war: khaki battledress and a khaki side cap
@@ -160,6 +160,7 @@ export class FwWorld {
     const sp = st.splash; WATER.uSplash.value.set(sp ? sp.p[0] : 0, sp ? sp.p[2] : 0, sp ? sp.t0 / FPS : -99, sp ? sp.k ?? 1 : 0);
     for (const ws of [this.river, this.lake]) { if (!ws.group.visible) continue;
       if (ws.kitty) ws.kitty.visible = !!st.kitty; const a = st.aero; ws.aero.visible = !!a; if (a) { ws.aero.position.set(...a.p); ws.aero.rotation.set(a.pitch ?? 0, a.yaw ?? 0, a.roll ?? 0, "YXZ"); }
+      if (ws.spray) { const sy = st.spray; ws.spray.visible = !!sy; if (sy) { ws.spray.position.set(sy.p[0], 0, sy.p[2]); ws.spray.rotation.set(0, sy.yaw, 0); ws.spray.scale.set(1, sy.k, 1); } }
       const c = st.crown; ws.crown.visible = !!c; if (c) { ws.crown.position.set(c.p[0], 0, c.p[2]); ws.crown.scale.set(c.r, c.h, c.r); } }
     if (set === "hall") { const k = light as HallKind; for (const [n, g] of Object.entries(this.hall.shells)) g.visible = n === k;
       this.hall.aero.visible = k === "smith"; this.hall.flyer.visible = k !== "smith"; this.hall.label.visible = k === "smith" && !st.noLabel;

@@ -24,7 +24,7 @@ export type Outfit = {
   sash?: string; sword?: boolean; /** hat "m1" (the WWII steel helmet): a medic's white disc with a red cross on it */ medic?: boolean; /** a spear held at the order instead of the rifle (medieval foot) */ spear?: boolean; /** a cross on the tunic (colour), e.g. Bologna's red cross on white */ cross?: string; moustache?: string; /** visor cap: the coloured band round it */ band?: string; /** a kerchief tied over the nose and mouth (colour) */ bandana?: string; /** a full beard (colour): cheeks and chin, the mouth drawn over it */ beard?: string; /** beard: no dark patch behind the mouth (the patch reads as an open mouth on a closed-mouth face) */ beardNoPatch?: boolean; /** beard: trimmed close, no long point under the chin */ beardShort?: boolean; skin?: string; head?: number; cap?: string; hair?: string; dress?: string;
   build?: Build;
   /** costume detail (front view): shirt front + lapels, tie, plaid lines, braces */
-  shirt?: string; tie?: string; plaid?: string; braces?: string;
+  shirt?: string; tie?: string; plaid?: string; braces?: string; /** capotain hat's buckle colour */ buckle?: string;
   /** no sweat drop beside a "nervous" face (it reads as a blue bead stuck on a helmet) */ noDrop?: boolean;
   /** arm colour (default: the jacket darkened toward the ink) */ sleeve?: string;
   /** brows sit under the hat's edge even for a soft cap (default: only for brimmed hats) */ browLow?: boolean;
@@ -517,6 +517,7 @@ const brimBottom = (o: Outfit, H: Blob, hc: number): number | undefined => {
   const W = 2 * H.a, HH = 2 * H.b, u = W / 100, yb = hc - H.b + 0.2 * HH, ow = 0.85 * 5 * u, tip = o.hatLevel ? 0 : 3 * u;
   if (o.hat === "fedora") return yb + 1 * u + 0.06 * HH + ow / 2 + tip;
   if (o.hat === "broad") return yb + 1 * u + 0.07 * HH + ow / 2 + tip;
+  if (o.hat === "capotain") return yb + 1 * u + 0.06 * HH + ow / 2 + tip;
   if (o.hat === "cowboy") return yb + 0.08 * HH + ow / 2 + tip;
   // a cap's visor: the half-ellipse under the cap's cut line (Crater review 1: brows were drawn on the visor)
   if (o.hat === "cap") return hc - H.b + 0.3 * HH + 1.5 * u + 0.06 * HH + ow / 2 + tip;
@@ -665,6 +666,17 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.poly(body, null, ow);
     const [bx, by] = R([[hx, yb + 1 * u]])[0];
     p.ell(bx, by, 0.86 * W, 0.07 * HH, shade(col, 0.85), ow, 0, 360, (a * 180) / Math.PI);
+  } else if (o.hat === "capotain") {
+    // the 1620s Pilgrim's capotain (Plymouth, Dec 20 2026): a tall crown tapering toward a flat top, a narrow flat brim, a dark band
+    // with a square buckle (colour = o.cap, band = o.band, buckle = o.buckle). Not a top hat (straight, 1800s) and not a broad hat
+    const hx = cx + 0.5 * H.asym * H.a, yb = crown + 0.2 * HH, ht = 0.66 * HH, wb = 0.36 * W, wt = 0.23 * W, col = o.cap ?? "#24222a", by = yb - 0.1 * HH;
+    const body = R([...sag(yb, wb).map(([x, y]) => [x + hx - cx, y] as P2).reverse(), [hx - wt, yb - ht], [hx + wt, yb - ht]]);
+    p.shadedFill(body, col, mul(col, SH_FELT), light, wt, 0.4);
+    p.clip(body, () => p.band(R([[hx - wb - 4 * u, by], [hx + wb + 4 * u, by]]), o.band ?? "#16141a", 0.1 * HH, 0.8 * u));
+    p.poly(body, null, ow);
+    p.poly(R([[hx - 0.07 * W, by - 0.065 * HH], [hx + 0.07 * W, by - 0.065 * HH], [hx + 0.07 * W, by + 0.065 * HH], [hx - 0.07 * W, by + 0.065 * HH]]), o.buckle ?? "#d8b04a", 1.2 * u);
+    const [bx, by2] = R([[hx, yb + 1 * u]])[0];
+    p.ell(bx, by2, 0.6 * W, 0.055 * HH, shade(col, 0.85), ow, 0, 360, (a * 180) / Math.PI);
   } else if (o.hat === "cowboy") {
     // a Western hat (Dubois, 1889): a tall crown pinched into two lobes, a band, a wide brim curled up at both sides (colour = o.cap)
     const hx = cx + 0.5 * H.asym * H.a, yb = crown + 0.2 * HH, ht = 0.5 * HH, wb = 0.415 * W, wt = 0.32 * W, col = o.cap ?? "#b08a5a";
