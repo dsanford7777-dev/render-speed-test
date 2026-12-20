@@ -85,6 +85,9 @@ import { HayesLong, HayesThumb, HAYESLONG_FRAMES } from "./videos/hayeslong/Haye
 import { CentraliaLong, CentraliaThumb, CENTRALIALONG_FRAMES } from "./videos/centralialong/CentraliaLong";
 import { ToledoLong, ToledoThumb, TOLEDOLONG_FRAMES } from "./videos/toledolong/ToledoLong";
 import { SubscribeTag } from "./videos/shared/SubscribeTag";
+import { Repick, REPICK_FRAMES } from "./videos/repick/Repick";
+import { RepickGpt, REPICKGPT_FRAMES } from "./videos/repickgpt/RepickGpt";
+import { RepickClaude, REPICKCLAUDE_FRAMES } from "./videos/repickclaude/RepickClaude";
 import { AbsoluteFill as AF } from "remotion";
 import { Draft, DRAFT_FRAMES } from "./videos/draft/Draft";
 import { DraftGrok, DRAFTGROK_FRAMES } from "./videos/draftgrok/DraftGrok";
@@ -224,6 +227,9 @@ const CrashIfPadded = padded(CrashIf);
 const PhoneIfPadded = padded(PhoneIf);
 const PhoneThumbPadded = padded(PhoneThumb);
 const CrashThumbPadded = padded(CrashThumb);
+const RepickPadded = padded(Repick);
+const RepickGptPadded = padded(RepickGpt);
+const RepickClaudePadded = padded(RepickClaude);
 const CountryPadded = padded(Country);
 const CtyGrokPadded = padded(CtyGrok);
 const CtyGemPadded = padded(CtyGem);
@@ -461,6 +467,12 @@ export const Root: React.FC = () => (<>
   <Composition id="HungerGus" component={HungerGus} durationInFrames={HUNGER_GUS_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="HungerGusPadded" component={HungerGusPadded} durationInFrames={HUNGER_GUS_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="PigWarLongPadded" component={PigWarLongPadded} durationInFrames={PIGWARLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="Repick" component={Repick} durationInFrames={REPICK_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="RepickPadded" component={RepickPadded} durationInFrames={REPICK_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="RepickGpt" component={RepickGpt} durationInFrames={REPICKGPT_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="RepickGptPadded" component={RepickGptPadded} durationInFrames={REPICKGPT_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="RepickClaude" component={RepickClaude} durationInFrames={REPICKCLAUDE_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="RepickClaudePadded" component={RepickClaudePadded} durationInFrames={REPICKCLAUDE_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Country" component={Country} durationInFrames={COUNTRY_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="CountryPadded" component={CountryPadded} durationInFrames={COUNTRY_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="CtyGrok" component={CtyGrok} durationInFrames={CTYGROK_FRAMES} fps={30} width={1080} height={1920} />
