@@ -71,6 +71,8 @@ export const OUT: Record<string, Who> = {
   // two readers of The Sun (1897) who wrote in asking for the editorial: a woman in a mauve dress, a man in an olive coat and a brown fedora
   readerW: who(H({ jacket: "#7a4a5a", pants: "#7a4a5a", dress: "#7a4a5a", boots: "#2a1e18", hat: "hair", hair: "#4a3020", browCol: "#3a2414", skin: "#f2cca8", buttons: "#f2eee4", shirt: "#f2eee4", sleeve: "#7a4a5a" }) as Outfit, 8116, "readerW"),
   readerM: who(H({ ...FED("#5a4430"), jacket: "#5a6a3e", pants: "#4a4238", boots: "#2a1e18", hair: "#3a2a1e", browCol: "#2e2016", skin: "#eec4a0", buttons: "#5a6a3e", shirt: "#f4f0e6", sleeve: "#5a6a3e", tie: "#4a2a22" }) as Outfit, 8117, "readerM"),
+  // the letter carrier (1897): a grey-blue uniform with brass buttons, a flat grey-blue cap, a brown moustache
+  postman: who({ jacket: "#4a5a6e", pants: "#3e4858", boots: "#1e1e22", hat: "cap", cap: "#38485a", skin: "#eec4a0", hair: "#4a3424", moustache: "#5a3a24", buttons: "#d8b04a", sleeve: "#4a5a6e", shirt: "#e8e2d4", tie: "#2a2a30" } as Outfit, 8118, "postman"),
   man: who({ jacket: "#5a5a5a", pants: "#5a5a5a", boots: "#2a1e18", hat: "hair", hair: "#3a2a20" } as Outfit, 999, "man"),
 };
 for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.noseOut = true; if (w.o.hat === "cap" || w.o.hat === "visor" || w.o.hat === "sunvisor") { w.o.browLow = true; w.o.browUnderBrim = true; } }
