@@ -1,0 +1,76 @@
+INFOBOX
+country = Israel
+previous_election = 2022
+next_election = Next
+election_date = 2026-10-27
+opinion_polls = Opinion polling for the 2026 Israeli legislative election
+outgoing_members = List of members of the twenty-fifth Knesset
+elected_members = List of members of the twenty-sixth Knesset
+seats_for_election = All 120 seats in the Knesset
+majority_seats = 61
+turnout = 77.98% ( 7.35pp)
+party1 = Likud
+leader1 = Benjamin Netanyahu
+percentage1 = 20.51
+seats1 = 27
+last_election1 = 36
+party2 = Yashar
+leader2 = Gadi Eisenkot
+percentage2 = 16.05
+seats2 = 21
+last_election2 = New
+party3 = Together (Israel)
+leader3 = Naftali Bennett
+percentage3 = 9.35
+seats3 = 12
+last_election3 = 24
+party4 = Joint List
+leader4 = Yousef Jabareen
+percentage4 = 8.80
+seats4 = 11
+last_election4 = 5
+party5 = Democrats
+leader5 = Yair Golan
+percentage5 = 6.44
+seats5 = 8
+last_election5 = 4
+party6 = Ra'am
+leader6 = Mansour Abbas
+percentage6 = 5.93
+seats6 = 8
+last_election6 = 5
+party7 = Yisrael Beiteinu
+leader7 = Avigdor Lieberman
+percentage7 = 5.93
+seats7 = 7
+last_election7 = 6
+party8 = Otzma Yehudit
+leader8 = Itamar Ben-Gvir
+percentage8 = 5.74
+seats8 = 7
+last_election8 = 6
+party9 = United Torah Judaism
+leader9 = Ya'akov Asher
+percentage9 = 5.49
+seats9 = 7
+last_election9 = 7
+party10 = Shas
+leader10 = Aryeh Deri
+percentage10 = 5.26
+seats10 = 6
+last_election10 = 11
+party11 = RZP–<wbr>Zehut
+leader11 = Bezalel Smotrich
+percentage11 = 5.11
+seats11 = 6
+last_election11 = 7
+title = Prime Minister
+before_election = Benjamin Netanyahu
+before_party = Likud (37th)
+after_election = Gadi Eisenkot
+after_party = Yashar (38th)
+
+LEAD
+Legislative elections were held in Israel on 27 October 2026 to elect the 120 members of the 26th Knesset and determine which parties would succeed the 37th government, which was led by Benjamin Netanyahu. The 38th government, led by Gadi Eisenkot, passed a confidence vote and was formed on 10 December.
+The outgoing 25th Knesset became the first Israeli legislature to complete its full four-year term without early dissolution since 1988, ending the prolonged political crisis of 2018–2022 that saw five consecutive snap elections. However, the government's tenure was marked by political turmoil, including mass protests over judicial reform, the 7 October attacks and the subsequent Gaza war, and recurring coalition crises over Haredi military conscription. Key issues in the election campaign were national security, rising cost of living, military conscription, and crime. The election saw several new parties compete, most notably Yashar and Together, led by Eisenkot and Naftali Bennett, respectively.
+The day of the election saw an exceptionally high voter turnout especially among Arab communities, along with allegations regarding election integrity and controversies regarding threats to physical security. Netanyahu's bloc alleged irregularities in the election process in the Arab communities, however, these claims were largely dismissed by electoral and law enforcement officials. No party or bloc won a clear majority in the Knesset following the election, with parties in the previous government losing 11 seats, Jewish opposition parties gaining two seats and Arab parties gaining nine seats. Eisenkot was given the mandate to form a government, which passed a confidence vote on 10 December 2026.

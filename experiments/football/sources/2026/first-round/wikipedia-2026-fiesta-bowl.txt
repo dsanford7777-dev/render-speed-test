@@ -1,0 +1,156 @@
+{{short description|Postseason college football bowl game}}
+{{Infobox NCAA football yearly game
+| game_name          = Fiesta Bowl
+| subheader          = '''''College Football Playoff Quarterfinal'''''<br>56th Fiesta Bowl
+| title_sponsor      = Vrbo
+| image              = State Farm Stadium 2022.jpg
+| caption            = [[State Farm Stadium]] in [[Glendale, Arizona]], will be the site of the Fiesta Bowl.
+| date_game_played   = December 30
+| year_game_played   = 2026
+| football_season    = 2026
+| stadium            = [[State Farm Stadium]]
+| city               = [[Glendale, Arizona]]
+| visitor_school     = University of Miami
+| visitor_name_short = Miami
+| visitor_nickname   = Hurricanes
+| visitor_record     = 12–2
+| visitor_conference = [[Atlantic Coast Conference|ACC]]
+| visitor_rank_AP         = 6
+| visitor_rank_coaches    = 6
+| visitor_rank_CFP        = 7
+| visitor_coach        = [[Mario Cristobal]]
+| visitor_1q           = 
+| visitor_2q           = 
+| visitor_3q           = 
+| visitor_4q           = 
+| home_school        = University of Utah
+| home_name_short    = Utah
+| home_nickname      = Utes
+| home_record        = 13–0
+| home_conference    = [[Big 12 Conference|Big 12]]
+| home_rank_AP            = 2
+| home_rank_coaches       = 2
+| home_rank_CFP           = 2
+| home_coach         = [[Morgan Scalley]]
+| home_1q              = 
+| home_2q              = 
+| home_3q              = 
+| home_4q              = 
+| MVP                = 
+| odds               = 
+| anthem             = 
+| halftime           = 
+| referee            = 
+| attendance         = 
+| payout             =  
+| us_network         = [[College Football on TNT Sports|TNT/TruTV/TBS]] <br> [[ESPN Radio]]
+| us_announcers      = [[Bob Wischusen]] (play-by-play), [[Louis Riddick]] (analyst), Dana Boyle and Stormy Buonantony (sideline reporters) (TNT/TruTV/TBS) <br> [[Mike Monaco]] (play-by-play), [[Mike Golic|Mike Golic Sr.]], [[Mike Golic Jr.]] (analysts) and Michella Chester (sideline reporter) (ESPN Radio)
+| ratings            = 
+| intl_network       = 
+| intl_announcers    = 
+| different_previous = [[2026 Fiesta Bowl (January)|2026 (Jan.)]]
+}}
+The '''2026 Fiesta Bowl''' is a [[college football]] [[bowl game]] that is scheduled to be played on December 30, 2026, at [[State Farm Stadium]] in [[Glendale, Arizona]]. The 56th annual [[Fiesta Bowl]] will be one of the [[College Football Playoff]] quarterfinal games, and the winner will advance to the semifinals.<ref>{{cite web |date=June 1, 2026 |url=https://arizonasports.com/ncaa/2026-fiesta-bowl-date-time-announced |title=Fiesta Bowl Date, Time Announced with Full 2026-27 CFP Schedule |work=Arizona Sports |agency=Associated Press |access-date=June 17, 2026}}</ref> The game is scheduled to begin at 5:30 p.m. [[Mountain Time Zone|MST]] and will air on [[College Football on TNT Sports|TNT/TruTV/TBS]].<ref>{{cite web |title=2026-27 College Football Playoff, bowl schedule |url=https://www.espn.com/college-football/story/_/id/48958840/2026-college-football-playoff-bowl-schedule-46-games |website=ESPN |access-date=14 June 2026}}</ref><ref>{{cite web |title=College Football Bowl Schedule 2026 |url=https://fbschedules.com/college-football-bowl-schedule/ |website=FBSchedules.com |access-date=14 June 2026}}</ref> The Fiesta Bowl will be one of the [[2026–27 NCAA football bowl games|2026–27 bowl games]] concluding the [[2026 NCAA Division I FBS football season|2026 FBS football season]]. The game is sponsored by vacation rental marketplace [[Vrbo]] and is officially known as the '''Vrbo Fiesta Bowl'''.
+
+==Background==
+{{3TeamBracket
+| boldwinner = high
+| RD1='''[[2026–27 College Football Playoff#Texas Tech at Miami (FL)|First round]]'''
+| RD2='''Fiesta Bowl'''
+|RD1-seed1 = 10
+|RD1-team1 = Texas Tech
+|RD1-score1 = 33
+|RD1-seed2 = 7
+|RD1-team2 = Miami (FL) {{small|({{Tooltip|2OT|Double overtime}})}}
+|RD1-score2 = 35
+|RD2-seed1 = 2
+|RD2-team1 = Utah
+|RD2-score1 = 
+|RD2-seed2 = 7
+|RD2-team2 = Miami (FL)
+|RD2-score2 = 
+}}
+
+==Teams==
+The Fiesta Bowl, like the other College Football Playoff quarterfinal games, will feature a team that wins a CFP first-round game and a team that receives a first-round bye.
+
+{{clear}}
+==Game summary==
+{{Americanfootballbox
+|titlestyle= background:#EE3A43; color:#FFFFFF; {{box-shadow border|a|#FFE11A|2px}}; text-align:center;
+|state=autocollapse
+|bg=#fff
+|bg2=#eee
+|title=College Football Playoff Quarterfinal at the 2026 Vrbo Fiesta Bowl
+|date=Wednesday, December 30, 2026
+|time=5:30 p.m. [[Mountain Time Zone|MST]]
+|road=(7) No. 7 Miami (FL)
+|R1=-|R2=-|R3=-|R4=-
+|home=(2) No. 2 Utah
+|H1=-|H2=-|H3=-|H4=-
+|stadium= [[State Farm Stadium]] • [[Glendale, Arizona]]
+|attendance=
+|weather=<!-- • '''Temperature''': {{convert||F|C}} • '''Wind''': -->
+|referee=
+|TV=[[College Football on TNT Sports|TNT/TruTV/TBS]]
+|TVAnnouncers=[[Bob Wischusen]] (play-by-play), [[Louis Riddick]] (analyst), Dana Boyle and Stormy Buonantony (sideline reporters) 
+|reference= 
+}}
+
+===Statistics===
+{{AmFootballGameStatistics
+| Float          = left
+| Visitor        = Miami Hurricanes
+| VisitorDisplay = MIA
+| Home           = Utah Utes
+| HomeDisplay    = UTAH
+| VisFirsts      = 
+| VisPlaysYds    = –
+| VisRushing     = –
+| VisPassYds     = 
+| VisPassing     = ––
+| VisTOP         = 
+| HomeFirsts     = 
+| HomePlaysYds   = –
+| HomeRushing    = –
+| HomePassYds    = 
+| HomePassing    = ––
+| HomeTOP        = 
+}}
+{{AmFootballGameTopPlayers
+| Float              = right
+| Visitor            = Miami Hurricanes
+| VisitorDisplay     = Miami (FL)
+| Home               = Utah Utes
+| HomeDisplay        = Utah
+| VisPasser          = 
+| VisPassStats       = 
+| VisRusher          = 
+| VisRushStats       = 
+| VisReceiver        = 
+| VisReceivingStats  = 
+| HomePasser         = 
+| HomePassStats      = 
+| HomeRusher         = 
+| HomeRushStats      = 
+| HomeReceiver       = 
+| HomeReceivingStats = 
+}}
+{{clear}}
+
+==References==
+{{reflist}}
+
+{{2026 bowl game navbox}}
+{{Fiesta Bowl navbox}}
+{{College Football Playoff navbox}}
+{{Utah Utes bowl game navbox}}
+{{Miami Hurricanes bowl game navbox}}
+
+
+[[Category:2026–27 NCAA football bowl games|Fiesta Bowl]]
+[[Category:Fiesta Bowl]]
+[[Category:2026 in sports in Arizona|Fiesta Bowl]]
+[[Category:December 2026 sports events in the United States|Fiesta Bowl]]
+[[Category:Utah Utes football bowl games]]
+[[Category:Miami Hurricanes football bowl games]]

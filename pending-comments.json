@@ -22,48 +22,6 @@
   },
   {
     "channel": "ai",
-    "videoId": "RzgJUWQVCxA",
-    "release": "Xmas-20261214-0025",
-    "publishAt": "2026-12-19T16:00:00Z",
-    "comment": "Where would you draw the line?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "EsN6Dgzqn_Y",
-    "release": "XmasSun-20261214-0005",
-    "publishAt": "2026-12-19T22:00:00Z",
-    "comment": "Does it come down to what's in your heart?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "UkffNQt04sI",
-    "release": "XmasTree-20261214-0004",
-    "publishAt": "2026-12-20T01:00:00Z",
-    "comment": "Real difference, or a loophole?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "2E5G29lUAnw",
-    "release": "Draft-20261212-2302",
-    "publishAt": "2026-12-21T16:00:00Z",
-    "comment": "Which team would you have drafted first?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "aIHD4672-Cw",
-    "release": "DraftGrok-20261212-2240",
-    "publishAt": "2026-12-21T22:00:00Z",
-    "comment": "Would you have waited on defense?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "31Me1TU1JXY",
-    "release": "DraftPunt-20261212-2243",
-    "publishAt": "2026-12-22T01:00:00Z",
-    "comment": "Punt, or go for it?"
-  },
-  {
-    "channel": "ai",
     "videoId": "SUQY_5wWmpc",
     "release": "Dream-20261212-2336",
     "publishAt": "2026-12-22T16:00:00Z",
@@ -127,13 +85,6 @@
   },
   {
     "channel": "shorts",
-    "videoId": "nbHBjiofo14",
-    "release": "Blimp-20261217-1811",
-    "publishAt": "2026-12-19T16:00:00Z",
-    "comment": "What do you think happened out there?"
-  },
-  {
-    "channel": "shorts",
     "videoId": "0CDO34VJRQE",
     "release": "Hibbing-20261217-1751",
     "publishAt": "2026-12-20T16:00:00Z",
@@ -159,5 +110,26 @@
     "release": "HungerGus-20261214-0935",
     "publishAt": "2027-01-28T01:00:00Z",
     "comment": "With nobody watching, would you have done it?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "GiklenyQN08",
+    "release": "Draft-20261220-0021-mix",
+    "publishAt": "2026-12-21T16:00:00Z",
+    "comment": "Which team would you have drafted first?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "1A2v6n0o7pk",
+    "release": "DraftGrok-20261220-0022-mix",
+    "publishAt": "2026-12-21T22:00:00Z",
+    "comment": "Would you have waited on defense?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "BjyxDj6XMMg",
+    "release": "DraftPunt-20261220-0021-mix",
+    "publishAt": "2026-12-22T01:00:00Z",
+    "comment": "Punt, or go for it?"
   }
 ]
