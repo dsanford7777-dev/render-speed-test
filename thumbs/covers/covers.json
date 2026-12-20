@@ -730,5 +730,50 @@
       ]
     ],
     "strip": "THE OTHER 3: GEORGIA"
+  },
+  "R1Card": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "AI PLAYOFF PICKS",
+        "w"
+      ],
+      [
+        "ROUND 1 SCORED",
+        "y"
+      ]
+    ],
+    "strip": "ONE GAME FOOLED ALL 4"
+  },
+  "R1CardByu": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "1 AI PICKED",
+        "w"
+      ],
+      [
+        "INDIANA",
+        "y"
+      ]
+    ],
+    "strip": "BYU WON 31-21"
+  },
+  "R1CardX": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "ALL 4 AIs PICKED",
+        "w"
+      ],
+      [
+        "TENNESSEE",
+        "y"
+      ]
+    ],
+    "strip": "IOWA WON 25-24"
   }
 }
