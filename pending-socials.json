@@ -180,5 +180,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "OKMcdZYm6pk",
+    "release": "R1CardX-20261220-0557",
+    "asset": "R1CardX.mp4",
+    "publishAt": "2026-12-21T01:00:00Z",
+    "title": "All 4 AIs Picked Tennessee. Iowa Won 25-24. #shorts",
+    "caption": "All 4 AIs Picked Tennessee. Iowa Won 25-24.\n\nFour AI models picked every game of the College Football Playoff before kickoff. In round one, all four got the same game wrong: Iowa at Tennessee.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
