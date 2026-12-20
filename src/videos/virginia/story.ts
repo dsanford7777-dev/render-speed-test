@@ -65,7 +65,7 @@ export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?
   /** in profile: walking (phase) or standing (stand) or seated (sit); mirror = facing -x; carry = hands out to a point */
   side?: { phase: number; mirror: boolean; stride?: number; carry?: V3; carry2?: V3; stand?: boolean; point?: V3; sit?: boolean } };
 /** papers: Church's hand-written answer, Virginia's letter, The Sun folded, the editorial page close up, an envelope, the open scrapbook */
-export type CardKind = "letter" | "kid" | "news" | "page" | "env" | "book";
+export type CardKind = "letter" | "kid" | "news" | "page" | "env" | "envx" | "book";
 export type Card = { kind: CardKind; p: V3; spin: number; s: number; flat?: boolean; wall?: boolean };
 export type St3 = {
   light: Light;
@@ -97,8 +97,8 @@ const add = (p: V3, x: number, y: number, z: number): V3 => [p[0] + x, p[1] + y,
 const head = (p: V3, y = 1.5): V3 => add(p, 0, y, 0);
 const PI = Math.PI;
 const camRight = (c: Cam): V3 => { const fx = c.look[0] - c.pos[0], fz = c.look[2] - c.pos[2], l = Math.hypot(fx, fz) || 1; return [-fz / l, 0, fx / l]; };
-export const CARD_W: Record<CardKind, number> = { letter: 0.216, kid: 0.216, news: 0.42, page: 0.42, env: 0.24, book: 0.6 };
-export const CARD_H: Record<CardKind, number> = { letter: 0.279, kid: 0.279, news: 0.56, page: 0.532, env: 0.15, book: 0.4 };
+export const CARD_W: Record<CardKind, number> = { letter: 0.216, kid: 0.216, news: 0.42, page: 0.42, env: 0.24, envx: 0.24, book: 0.6 };
+export const CARD_H: Record<CardKind, number> = { letter: 0.279, kid: 0.279, news: 0.56, page: 0.532, env: 0.15, envx: 0.15, book: 0.4 };
 /** a paper held with its TOP EDGE at y (the chin), so it never covers the mouth */
 const heldT = (c: Cam, p: V3, kind: CardKind, top: number, s = 1) => held(c, p, kind, top - (CARD_H[kind] * s) / 2, s);
 /** a paper held up in front of a standing figure at p: centred at y, 0.22 m toward the camera; both hands on its side edges */
@@ -161,7 +161,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // windows)
   hookB: (s, f) => { const V0 = R(1.9, 0, 0.4);
     const cam = line(s, f, R(-1.0, 1.3, -0.3), R(2.4, 0.68, 0.55), 0.25);
-    const h = heldT(cam, V0, "env", KHOLD);
+    const h = heldT(cam, V0, "envx", KHOLD, 1.75);
     return { light: "parlor", dof: 0.04, focus: head(V0, 1.0), cam,
       people: [P("virginia", V0, "nervous", 0, { heading: toCam(cam, V0), hw: h.hw })], cards: [h.card], grips: h.grips,
       subjects: [["Virginia", head(V0, 1.0), 0.2], ["the envelope", h.card.p, 0.05]] }; },
@@ -210,7 +210,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // and checked the paper day after day.: at the window, Virginia holds the open newspaper, searching it, nervous
   checked: (s, f) => { const V0 = R(2.2, 0, -0.9);
     const cam = line(s, f, R(-0.3, 1.3, -3.2), R(2.25, 0.6, -0.75), 0.25);
-    const h = heldT(cam, V0, "news", KHOLD, 0.45);
+    const h = heldT(cam, V0, "news", KHOLD, 0.8);
     return { light: "parlor", dof: 0.04, focus: head(V0, 1.0), cam,
       people: [P("virginia", V0, "nervous", 0, { heading: toCam(cam, V0), hw: h.hw })], cards: [h.card], grips: h.grips,
       subjects: [["Virginia", head(V0, 1.0), 0.2], ["the newspaper", h.card.p, 0.05]] }; },
@@ -224,13 +224,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       fg: [{ kind: "pile", p: R(1.9, 0, 2.2), w: 1.0 }],
       subjects: [["the clerk", head(C), 0.25], ["the envelope", h.card.p, 0.05]] }; },
   // Then the writer Francis Church grumbled at the job...: in front of the case the editor (brown suit, glasses) hands Church
-  // (black frock coat, grey moustache) her letter; Church cross (the pill FRANCIS P. CHURCH)
+  // (black frock coat, grey moustache) her letter; Church cross, turned from it, hands down (the pill FRANCIS P. CHURCH, tail onto his head)
   church: (s, f) => { const Ch = R(-0.55, 0, 0.9), Ed = R(0.4, 0, 0.95);
     const cam = std(s, f, L3(Ch, Ed, 0.5), -0.3, 3.8, 0.1);
-    const x = swap(cam, Ch, Ed, "kid", HOLD - 0.1);
+    const h = held(cam, Ed, "kid", 0.98);
     return { light: "news", dof: 0.04, focus: head(Ch), cam,
-      people: [P("church", Ch, "set", 0.3, { heading: toCam(cam, Ch), hw: [x.a] }), P("editor", Ed, "smile", -0.3, { heading: toCam(cam, Ed), hw: [x.b] })], cards: [x.card], grips: [x.a, x.b],
-      subjects: [["Church", head(Ch), 0.25], ["the editor", head(Ed), 0.25], ["the letter", x.card.p, 0.05]] }; },
+      people: [P("church", Ch, "stern", 0.3, { heading: toCam(cam, Ch) + 0.5 }), P("editor", Ed, "talk", -0.3, { heading: toCam(cam, Ed), hw: h.hw })], cards: [h.card], grips: h.grips,
+      subjects: [["Church", head(Ch), 0.25], ["the editor", head(Ed), 0.25], ["the letter", h.card.p, 0.05]] }; },
   // and wrote his answer quickly. It ran on September 21,: Church behind his desk holds up the written answer, closer
   answer: (s, f) => { const Ch = R(-0.3, 0, 2.6);
     const cam = std(s, f, Ch, -0.3, 3.3, 0.3, 0.9);
@@ -288,15 +288,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "news", dof: 0.04, focus: head(Ed), cam,
       people: [P("editor", Ed, "beam", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
       subjects: [["the editor", head(Ed), 0.25], ["the newspaper", h.card.p, 0.05]] }; },
-  // Church was named only after his death, in 1906.: Church's desk with his bowler on it, his lamp off; the editor, older,
-  // stands beside it holding the paper, solemn (the pill 1906)
-  named: (s, f) => { const Ed = R(-1.45, 0, 1.15);
-    const cam = line(s, f, R(-1.0, 1.5, -2.7), R(-1.0, 1.1, 1.4), 0.3);
-    const h = heldT(cam, Ed, "news", HOLD, 0.65);
-    return { light: "news", dof: 0.04, focus: head(Ed), cam,
-      people: [P("editor", Ed, "sad", 0, { heading: toCam(cam, Ed), hw: h.hw })], cards: [h.card], grips: h.grips,
-      fg: [{ kind: "hat", p: R(-0.6, 0.78, 1.8), yaw: 0.4 }],
-      subjects: [["the editor", head(Ed), 0.25], ["the hat", R(-0.6, 0.94, 1.8), 0.08]] }; },
+  // Church was named only after his death, in 1906.: Church's own desk, empty: his bowler on the blotter, nobody in the room (the pill
+  // 1906); never a living man on a death line
+  named: (s, f) => { const H = R(-0.6, 0.8, 1.8);
+    const cam = line(s, f, R(-0.2, 1.45, -1.0), R(-0.2, 0.75, 1.8), 0.3);
+    return { light: "news", dof: 0.04, focus: H, cam,
+      fg: [{ kind: "hat", p: H, yaw: 0.4 }, { kind: "books", p: R(-0.1, 0, 0.35), yaw: 0.3 }],
+      subjects: [["the hat", add(H, 0, 0.16, 0), 0.1]] }; },
   // Virginia grew up to be a New York City teacher and principal.: the schoolroom: Virginia grown up (plum jacket) in front of
   // the blackboard, smiling; a pupil in yellow side-on at her desk, her hand up (the pill TEACHER / PRINCIPAL)
   teacher: (s, f) => { const T = R(0.45, 0, 3.0), Pu = R(-0.55, 0, 2.0);
@@ -409,7 +407,7 @@ export const whipAt = (s: ShotDef, f: number) => { const inner = innerCuts(s.g);
 
 // ---------------- name tags and stamps (Shorts: nothing important above y = 19.6 %) ----------------
 // Every label's words are listed as verified in factcheck.md's "On-screen text" table, exactly.
-export type Item = { strike?: boolean; noPop?: boolean; tail?: boolean; tailPx?: number; x?: number; key: string; kind: "stamp" | "pill" | "call"; text: string; sub?: string; f0: number; f1: number; y: number; rot?: number; bg?: string; fg?: string; size?: number };
+export type Item = { strike?: boolean; noPop?: boolean; tail?: boolean; tailPx?: number; tailX?: number; x?: number; key: string; kind: "stamp" | "pill" | "call"; text: string; sub?: string; f0: number; f1: number; y: number; rot?: number; bg?: string; fg?: string; size?: number };
 const B = (g: string) => SHOTS.find((x) => x.g === g)!.b;
 const S = (g: string) => SHOTS.find((x) => x.g === g)!.a;
 /** the pill's second line size */
@@ -417,7 +415,7 @@ export const SUB = 58;
 export const ITEMS = (): Item[] => ([
   { key: "sun", kind: "pill", text: "THE SUN", sub: "new york", f0: S("paper"), f1: B("paper"), y: 21, size: 90 },
   { key: "virginia", kind: "pill", text: "VIRGINIA O'HANLON", sub: "age 8", f0: S("virg"), f1: B("virg"), y: 21, size: 72 },
-  { key: "church", kind: "pill", text: "FRANCIS P. CHURCH", f0: G("francis church"), f1: B("church"), y: 21, size: 72 },
+  { key: "church", kind: "pill", text: "FRANCIS P. CHURCH", f0: G("francis church"), f1: B("church"), y: 21, size: 72, tail: true, tailX: 190, tailPx: 330 },
   { key: "sept", kind: "pill", text: "SEPT. 21, 1897", f0: S("ran"), f1: G("with no"), y: 21, size: 80 },
   { key: "byline", kind: "pill", text: "NO BYLINE", f0: G("with no"), f1: B("ran"), y: 21, size: 90 },
   { key: "column", kind: "pill", text: "LAST COLUMN", f0: S("column"), f1: B("column"), y: 21, size: 90 },
