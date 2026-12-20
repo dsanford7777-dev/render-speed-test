@@ -1,5 +1,5 @@
 {
-  "release": "R1CardByu-20261220-0553",
+  "release": "R1CardX-20261220-0557",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
   "tags": [
@@ -27,10 +27,10 @@
     "ai runs everything"
   ],
   "paidPromotion": true,
-  "title": "Only 1 AI Picked Indiana Over BYU. BYU Won 31-21. #shorts",
-  "description": "Four AI models picked the first game of the College Football Playoff, Indiana at BYU, before kickoff.\n\nGPT-6.1 Terra, Grok 4.7 and Gemini 4 Hydrogen took BYU. Claude Haiku 5.5 took Indiana, all three times we asked it.\nBYU won 31-21. Closest score: Gemini, 27-23.\nAfter round one, Claude is one point out of first, with 2 of 4.\n\nThe full first-round scorecard: https://youtu.be/3osXNucW7Ao\n\n#ai #collegefootball #byu #indiana #claude #chatgpt #gemini #grok #shorts",
-  "publishAt": "2026-12-20T16:00:00-06:00",
-  "comment": "Were you with Claude or the other three?",
-  "asset": "R1CardByu.mp4",
-  "thumbnail": "thumbs/covers/R1CardByu.jpg"
+  "title": "All 4 AIs Picked Tennessee. Iowa Won 25-24. #shorts",
+  "description": "Four AI models picked every game of the College Football Playoff before kickoff. In round one, all four got the same game wrong: Iowa at Tennessee.\n\nTennessee was the 6 seed, at home. Iowa was the 11. All four AIs took Tennessee. How sure, out of 100: Claude 55, GPT 61, Grok 65, Gemini 64.\nIowa won 25-24. Next for Iowa: Notre Dame in the Cotton Bowl on New Year's Day. All four AIs have Notre Dame.\n\nThe full first-round scorecard: https://youtu.be/3osXNucW7Ao\n\n#ai #collegefootball #iowa #tennessee #claude #chatgpt #gemini #grok #shorts",
+  "publishAt": "2026-12-20T19:00:00-06:00",
+  "comment": "Can Iowa do it again?",
+  "asset": "R1CardX.mp4",
+  "thumbnail": "thumbs/covers/R1CardX.jpg"
 }
