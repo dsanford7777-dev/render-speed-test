@@ -1,5 +1,5 @@
 // R1CardX: the narration, written by experiments/cfp/scorecard_video.py (run it again to change it).
-// TEST RESULTS from /tmp/sc/r_ind.json
+// Results: picks-2026.json.
 // Everything is timed from SEGMENTS (seconds); scripts/align.py rewrites SEG_TIMES and WORDS from the voice.
 export const FPS = 30;
 
@@ -7,10 +7,10 @@ export const FPS = 30;
 export type Segment = { say: string; show: string };
 export const SEGMENTS: Segment[] = [
   { say: "Four AIs picked every game of the College Football Playoff. In round one, all four got the same game wrong.", show: "4 AIs picked every game of the College Football Playoff. In round 1, all 4 got the same game wrong." },
-  { say: "Boise State at Texas. Texas was the five seed, at home. Boise State, the twelve.", show: "Boise State at Texas. Texas was the 5 seed, at home. Boise State, the 12." },
-  { say: "All four took Texas. How sure, out of a hundred? Claude sixty-two, GPT eighty-three, Grok seventy, Gemini eighty-two.", show: "All 4 took Texas. How sure, out of 100? Claude 62, GPT 83, Grok 70, Gemini 82." },
-  { say: "Boise State won, twenty-eight, twenty-seven. Every bracket loses that point. GPT loses more: it also had Texas winning the Rose Bowl.", show: "Boise State won, 28-27. Every bracket loses that point. GPT loses more: it also had Texas winning the Rose Bowl." },
-  { say: "Next for Boise State: Wake Forest, in the Rose Bowl, on New Year's Day. Claude, Grok and Gemini have Wake Forest. Can Boise State do it again?", show: "Next for Boise State: Wake Forest, in the Rose Bowl, on New Year's Day. Claude, Grok and Gemini have Wake Forest. Can Boise State do it again?" },
+  { say: "Iowa at Tennessee. Tennessee was the six seed, at home. Iowa, the eleven.", show: "Iowa at Tennessee. Tennessee was the 6 seed, at home. Iowa, the 11." },
+  { say: "All four took Tennessee. How sure, out of a hundred? Claude fifty-five, GPT sixty-one, Grok sixty-five, Gemini sixty-four.", show: "All 4 took Tennessee. How sure, out of 100? Claude 55, GPT 61, Grok 65, Gemini 64." },
+  { say: "Iowa won, twenty-five, twenty-four. Every bracket loses that point.", show: "Iowa won, 25-24. Every bracket loses that point." },
+  { say: "Next for Iowa: Notre Dame, in the Cotton Bowl, on New Year's Day. All four AIs have Notre Dame. Can Iowa do it again?", show: "Next for Iowa: Notre Dame, in the Cotton Bowl, on New Year's Day. All 4 AIs have Notre Dame. Can Iowa do it again?" },
 ];
 
 const WPS = 3.0, PAUSE = 0.35;
@@ -18,7 +18,7 @@ const spoken = (s: string) => s.split(/[\s-]+/).filter(Boolean).length;
 const est = (): [number, number][] => { let t = 0; return SEGMENTS.map((s) => { const a = t, b = a + spoken(s.say) / WPS; t = b + PAUSE; return [Math.round(a * 100) / 100, Math.round(b * 100) / 100]; }); };
 /** [start, end] seconds per segment; replaced by scripts/align.py once the voice exists */
 // __SEG_TIMES__
-export const SEG_TIMES: [number, number][] = [[0.0, 6.67], [7.02, 12.02], [12.37, 19.37], [19.72, 27.38], [27.73, 36.73]];
+export const SEG_TIMES: [number, number][] = [[0.0, 6.67], [7.02, 11.35], [11.7, 19.03], [19.38, 23.05], [23.4, 31.4]];
 // __END_SEG_TIMES__
 /** the voice's end; the film ends 8 frames after it */
 export const VOICE_END = Math.ceil((SEG_TIMES[SEG_TIMES.length - 1][1] + 0.35) * FPS);

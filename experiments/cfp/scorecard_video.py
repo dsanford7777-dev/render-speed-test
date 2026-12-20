@@ -43,6 +43,11 @@ def nw(n):
     raise ValueError(n)
 
 
+def ot(g):
+    """', in double overtime' when the results entry has "ot": "double overtime"."""
+    return f", in {g['ot']}" if g.get('ot') else ""
+
+
 def score_say(s):
     a, b = picks.points(s)
     return f"{nw(a)}, {nw(b)}"
@@ -280,7 +285,7 @@ def episode(f):
         S.p(f"{ls}, {g['away']} at {g['home']}.", f"{lw}, {g['away']} at {g['home']}.",
             f'two(s, f, ["{g["home"]}", "set"], ["{g["away"]}", "set"], {1 if gid in ("R1-8v9", "R1-5v12") else -1}, K)',
             f"picks-2026.json: {gid} {g['away']} at {g['home']}, {g['date']}")
-        S.p(f"{g['winner']} won, {score_say(g['score'])}.", f"{g['winner']} won, {g['score']}.",
+        S.p(f"{g['winner']} won, {score_say(g['score'])}{ot(g)}.", f"{g['winner']} won, {g['score']}{ot(g)}.",
             f'hc(s, f, "{g["winner"]}", "{g["loser"]}", "grin", 1, K)', f"result {gid}: {g['winner']} {g['score']} over {g['loser']}",
             item={"kind": "pill", "text": g["score"], "sub": f"Final: {g['winner']}", "y": 24.5, "size": 104}, cue="won")
         WHO, hi = who_board(S, g)
@@ -365,14 +370,14 @@ def short_byu(f):
         "grok try-1 why: 'BYU higher committee rank'", item={"kind": "tag", "text": "GROK 4.7", "y": 18.2, "bg": "#22222a"})
     S.seg()
     S.p("Friday night, they played.", "Friday night, they played.", 'two(s, f, ["BYU", "set"], ["Indiana", "set"], -1, K)', "picks-2026.json: 2026-12-18")
-    S.p(f"{W} won, {score_say(g['score'])}.", f"{W} won, {g['score']}.", f'hc(s, f, "{W}", "{L}", "grin", 1, K)', f"result R1-8v9: {W} {g['score']}",
+    S.p(f"{W} won, {score_say(g['score'])}{ot(g)}.", f"{W} won, {g['score']}{ot(g)}.", f'hc(s, f, "{W}", "{L}", "grin", 1, K)', f"result R1-8v9: {W} {g['score']}",
         item={"kind": "pill", "text": g["score"], "sub": f"Final: {W}", "y": 24.5, "size": 104}, cue="won")
     if W == "Indiana":
         S.p("Claude was right. The other three were wrong.", "Claude was right. The other 3 were wrong.", 'ai(s, f, "claude", "grin", -1, K, ["Indiana", "BYU"])', "official picks vs result")
     else:
         S.p("The other three were right. Claude was the one that missed.", "The other 3 were right. Claude was the one that missed.", 'ai(s, f, "claude", "dazed", -1, K, ["BYU", "Indiana"])', "official picks vs result")
     S.seg()
-    S.p("And the scores they wrote:", "And the scores they wrote:", f'bd(s, f, {PICK}(), 1, K, ["{W}", "{L}"])', "official picks R1-8v9 scores")
+    S.p("Now the scores they wrote.", "Now the scores they wrote.", f'bd(s, f, {PICK}(), 1, K, ["{W}", "{L}"])', "official picks R1-8v9 scores")
     c = closest_phrase(S, g)
     if c:
         say, show, m, claim = c
@@ -431,7 +436,7 @@ def short_x(f):
         S.p(f"How sure, out of a hundred? {conf}.", f"How sure, out of 100? {confs}.", f'bd(s, f, {SURE}([0, 1, 2, 3]), -1, K, ["{L}", "{W}"])',
             "official picks' confidence (50-100): " + confs)
         S.seg()
-        S.p(f"{W} won, {score_say(g['score'])}.", f"{W} won, {g['score']}.", f'hc(s, f, "{W}", "{L}", "grin", 1, K)', f"result {g['id']}: {W} {g['score']}",
+        S.p(f"{W} won, {score_say(g['score'])}{ot(g)}.", f"{W} won, {g['score']}{ot(g)}.", f'hc(s, f, "{W}", "{L}", "grin", 1, K)', f"result {g['id']}: {W} {g['score']}",
             item={"kind": "pill", "text": g["score"], "sub": f"Final: {W}", "y": 24.5, "size": 104}, cue="won")
         S.p("Every bracket loses that point.", "Every bracket loses that point.", 'four(s, f, { claude: "dazed", gpt: "dazed", grok: "dazed", gemini: "dazed" }, -1, K)', "README-picks.md: one point per game")
         for s in f["standings"]:

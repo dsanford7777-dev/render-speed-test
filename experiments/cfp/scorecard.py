@@ -59,7 +59,7 @@ def facts(run_dir, results):
         real = team_points(r["winner"], r["loser"], r["score"])
         home, away = won.get(a, a), won.get(b, b)
         row = {"id": gid, "date": next(g["date"] for g in picks.BRACKET["games"] if g["id"] == gid), "home": home, "away": away,
-               "winner": r["winner"], "loser": r["loser"], "score": r["score"],
+               "winner": r["winner"], "loser": r["loser"], "score": r["score"], "ot": r.get("ot", ""),
                "seeds": {home: picks.SEEDS[home], away: picks.SEEDS[away]},
                "upset": picks.SEEDS[r["winner"]] > picks.SEEDS[r["loser"]], "picks": {}}
         for m in MODELS:

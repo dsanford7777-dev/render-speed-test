@@ -1,5 +1,5 @@
 // R1CardByu: the narration, written by experiments/cfp/scorecard_video.py (run it again to change it).
-// TEST RESULTS from /tmp/sc/r_ind.json
+// Results: picks-2026.json.
 // Everything is timed from SEGMENTS (seconds); scripts/align.py rewrites SEG_TIMES and WORDS from the voice.
 export const FPS = 30;
 
@@ -8,9 +8,9 @@ export type Segment = { say: string; show: string };
 export const SEGMENTS: Segment[] = [
   { say: "Four AIs picked the first game of the playoff, Indiana at BYU. Three took BYU. Claude took Indiana, all three times we asked.", show: "4 AIs picked the first game of the playoff, Indiana at BYU. 3 took BYU. Claude took Indiana, all 3 times we asked." },
   { say: "Claude's reasons: Indiana's bigger scoring margin, and its Big Ten title. GPT and Gemini pointed to BYU's wins at home. Grok's reason: BYU's higher committee rank.", show: "Claude's reasons: Indiana's bigger scoring margin, and its Big Ten title. GPT and Gemini pointed to BYU's wins at home. Grok's reason: BYU's higher committee rank." },
-  { say: "Friday night, they played. Indiana won, twenty-seven, twenty-four. Claude was right. The other three were wrong.", show: "Friday night, they played. Indiana won, 27-24. Claude was right. The other 3 were wrong." },
-  { say: "And the scores they wrote: Claude had the exact score.", show: "And the scores they wrote: Claude had the exact score." },
-  { say: "After round one, Claude is alone in first, with three of four. Indiana plays Georgia next, in the Peach Bowl, on New Year's Day. All four AIs have Georgia. Were you with Claude, or the other three?", show: "After round 1, Claude is alone in first, with 3 of 4. Indiana plays Georgia next, in the Peach Bowl, on New Year's Day. All 4 AIs have Georgia. Were you with Claude, or the other 3?" },
+  { say: "Friday night, they played. BYU won, thirty-one, twenty-one. The other three were right. Claude was the one that missed.", show: "Friday night, they played. BYU won, 31-21. The other 3 were right. Claude was the one that missed." },
+  { say: "Now the scores they wrote. Closest score: Gemini, with twenty-seven, twenty-three.", show: "Now the scores they wrote. Closest score: Gemini, with 27-23." },
+  { say: "After round one, Claude is one point out of first, with two of four. BYU plays Georgia next, in the Peach Bowl, on New Year's Day. All four AIs have Georgia. Were you with Claude, or the other three?", show: "After round 1, Claude is 1 point out of first, with 2 of 4. BYU plays Georgia next, in the Peach Bowl, on New Year's Day. All 4 AIs have Georgia. Were you with Claude, or the other 3?" },
 ];
 
 const WPS = 3.0, PAUSE = 0.35;
@@ -18,7 +18,7 @@ const spoken = (s: string) => s.split(/[\s-]+/).filter(Boolean).length;
 const est = (): [number, number][] => { let t = 0; return SEGMENTS.map((s) => { const a = t, b = a + spoken(s.say) / WPS; t = b + PAUSE; return [Math.round(a * 100) / 100, Math.round(b * 100) / 100]; }); };
 /** [start, end] seconds per segment; replaced by scripts/align.py once the voice exists */
 // __SEG_TIMES__
-export const SEG_TIMES: [number, number][] = [[0.0, 7.67], [8.02, 16.68], [17.03, 23.03], [23.38, 26.72], [27.07, 39.4]];
+export const SEG_TIMES: [number, number][] = [[0.0, 7.67], [8.02, 16.68], [17.03, 24.03], [24.38, 28.72], [29.07, 42.07]];
 // __END_SEG_TIMES__
 /** the voice's end; the film ends 8 frames after it */
 export const VOICE_END = Math.ceil((SEG_TIMES[SEG_TIMES.length - 1][1] + 0.35) * FPS);
