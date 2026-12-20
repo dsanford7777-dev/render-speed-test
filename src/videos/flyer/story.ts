@@ -2,7 +2,7 @@
 // and sit on caption group starts, so re-timing the voice re-times the shots. Sets are in place.ts; in each, cameras mostly sit
 // on the -z side looking toward +z (world +x is screen LEFT).
 import type { Expr } from "../bridge/toon";
-import { V3, FPS, Rv, Lk, Hl, Vt, Rm, groundY, SetKey, DECK_Y, TRACK, PLINTH, DESK } from "./place";
+import { V3, FPS, Rv, Lk, Hl, Vt, Rm, groundY, SetKey, DECK_Y, TRACK, PLINTH, DESK, KITTY } from "./place";
 import { TOTAL, words, wordAt } from "./timeline";
 import { groupWords } from "../shared/capgroup";
 import { SHAKE } from "../shared/shake";
@@ -80,6 +80,8 @@ export type St3 = {
   noFlag?: boolean;
   /** the hall: no label board (1942 on), the opened crate beside the Flyer (London 1928) */
   noLabel?: boolean; crate?: boolean;
+  /** Kitty Hawk, Dec 17 1903 (the river set, far off): the Flyer on its rail on the sand */
+  kitty?: boolean;
   /** the Aerodrome on the river or the lake: its origin, yaw (0 = nose +z), pitch (+ = nose down), roll */
   aero?: { p: V3; yaw?: number; pitch?: number; roll?: number };
   /** foam rings on the water from p since frame t0; a crown of thrown water at p (radius r, height h) */
@@ -160,21 +162,27 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = move({ pos: Hl(9, 5.5, RAIL - 12), look: Hl(0, -1.4, PLINTH.z) }, { pos: Hl(8.4, 5.3, RAIL - 11.4), look: Hl(0, -1.4, PLINTH.z) }, f, cut, s.b);
     return { light: "london", dof: 0.01, focus: FLY, cam, people: [P("porter", Pm, "smile", 0.4, { heading: PI })], subjects: [["the Flyer", FLY, 0.6]] }; },
   // ...and Orville Wright sent it there.: Orville in his Dayton office (a propeller on the wall behind), holding the letter, firm
-  hookC: (s, f) => { const O = BEHIND(0.25); const cam = std(s, f, O, 0.35); const h = held(cam, O, "letter", HOLD);
-    return { light: "dayton", dof: 0.04, focus: head(O), cam, people: [P("orville", O, "firm", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
-      subjects: [["Orville", head(O), 0.25], ["the letter", h.card.p, 0.05]] }; },
+  hookC: (s, f) => { const c0 = full({ pos: Rm(-1.8, 1.5, -4.1), look: Rm(1.6, 1.1, -0.6) }), r = camRight(c0), O = Rm(1.95, 0, -0.95), CR: V3 = add(O, r[0] * 1.0, 0, r[2] * 1.0);
+    const cam = move({ pos: Rm(-1.8, 1.5, -4.1), look: Rm(1.6, 1.1, -0.6) }, { pos: Rm(-1.6, 1.5, -3.8), look: Rm(1.6, 1.1, -0.6) }, f, s.a, s.b);
+    return { light: "dayton", dof: 0.04, focus: head(O), cam, fg: [{ kind: "crate", p: CR, yaw: Math.atan2(c0.look[0] - c0.pos[0], c0.look[2] - c0.pos[2]), s: 1.15 }],
+      people: [P("orville", O, "firm", 0, { heading: PI, hw: [add(CR, -r[0] * 0.3, 0.78, -r[2] * 0.3)] })], subjects: [["Orville", head(O), 0.25], ["the crate", add(CR, 0, 0.35, 0), 0.4]] }; },
   // You see, nine days before the Wrights flew at Kitty Hawk,: the Potomac in December, Langley's houseboat with the Aerodrome on
   // its catapult on the roof, seen from the river off its launching end
-  potomac: (s, f) => { const cam = move({ pos: Rv(-34, 6.5, -26), look: Rv(-4, 5.2, 0) }, { pos: Rv(-32, 6.3, -24.5), look: Rv(-4, 5.2, 0) }, f, s.a, s.b);
-    return { light: "river", dof: 0, focus: TRACKP, cam, aero: { p: TRACKP, yaw: AY }, subjects: [["the Aerodrome", add(TRACKP, 0, 1.6, 0), 1.5]] }; },
+  potomac: (s, f) => { const cut = innerCuts("potomac")[0] ?? s.b;
+    if (f < cut) { const cam = move({ pos: Rv(-36, 2.6, -27), look: Rv(-1.5, 5.6, 0) }, { pos: Rv(-34.5, 2.6, -26), look: Rv(-1.5, 5.6, 0) }, f, s.a, cut);
+      return { light: "river", dof: 0, focus: TRACKP, cam, aero: { p: TRACKP, yaw: AY }, fg: [{ kind: "skiff", p: Rv(-24, 0, -15), yaw: 0.5, w: 3.8 }], subjects: [["the Aerodrome", add(TRACKP, 0, 1.6, 0), 1.5]] }; }
+    // ...the Wrights flew at Kitty Hawk,: the Wrights' Flyer on its rail on the Kitty Hawk sand, the sea behind (Dec 17, nine days on)
+    const K = KITTY.x, kz = KITTY.z, ky = KITTY.sand + 0.24, Fk: V3 = Rv(K - 8, ky + 1.6, kz);
+    const cam = move({ pos: Rv(K + 22, 11, kz + 6), look: Rv(K - 8, 0.6, kz) }, { pos: Rv(K + 20, 10, kz + 5), look: Rv(K - 8, 0.7, kz) }, f, cut, s.b);
+    return { light: "river", kitty: true, sun: [0.35, 0.7, 0.55], dof: 0, focus: Fk, cam, subjects: [["the Flyer", Fk, 1.5]] }; },
   // a rival machine crashed into the Potomac.: it leaves the track and plunges nose first into the river, a crown of water;
   // then (It was the Aerodrome) the wreck lies broken in the water by the houseboat's end, foam spreading
   crash: (s, f) => { const t0 = s.a + 32, u = clamp01((f - s.a - 2) / 30), e = u * u, v = smooth((f - t0) / 30);
     const p0: V3 = [TRACKP[0] - 4 - 16 * u, TRACKP[1] - (TRACKP[1] - 1.0) * e, 0.3 * u], p1: V3 = [SPLASH[0] + 4.5, -0.9, 0.6];
     const p = L3(p0, p1, v), pitch = 1.0 * e + (0.55 - 1.0) * v, roll = 0.35 * v, yaw = AY + 0.25 * v;
-    const cam = move({ pos: Rv(-50, 4.2, -40), look: Rv(-16, 3.0, 0) }, { pos: Rv(-48, 3.8, -38), look: Rv(-19, 1.4, 0) }, f, s.a, s.b);
+    const cam = move({ pos: Rv(-44, 2.4, -31), look: Rv(-11, 5.6, 0), fov: 52 }, { pos: Rv(-42, 2.3, -29), look: Rv(-21, 4.0, 0), fov: 52 }, f, s.a, s.b);
     const k = clamp01((f - t0) / 18);
-    return { light: "river", dof: 0, focus: p, cam, aero: { p, yaw, pitch, roll }, splash: { p: SPLASH, t0 },
+    return { light: "river", dof: 0, focus: p, cam, aero: { p, yaw, pitch, roll }, splash: { p: SPLASH, t0 }, fg: [{ kind: "skiff", p: Rv(-36.4, 0, -22.4), yaw: 0.55, w: 4.2 }],
       crown: f >= t0 && f < t0 + 40 ? { p: SPLASH, r: 1.4 + 2.2 * k, h: Math.max(0.05, (0.4 + 2.6 * Math.sin(Math.min(1, k * 1.4) * PI * 0.8)) * (1 - clamp01((f - t0 - 22) / 18))) } : undefined,
       subjects: [["the Aerodrome", add(p, 0, 1.2, 0), 1.5]] }; },
   // built by Samuel Langley, head of the Smithsonian.: Langley (black frock coat) behind his desk with the telegram, weary
@@ -196,13 +204,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Curtiss changed the wings and tail, added floats,: at Keuka Lake the rebuilt Aerodrome sits on its new floats at the end
   // of the slipway; Curtiss stands on the slipway with his hand on a float
   rebuild: (s, f) => { const A: V3 = Lk(0, -0.1, 9), Cu = Lk(-1.2, 0.25, 4.7);
-    const cam = move({ pos: Lk(-7.6, 2.3, -1.6), look: Lk(-0.8, 1.0, 7.0) }, { pos: Lk(-7.3, 2.25, -1.2), look: Lk(-0.8, 1.0, 7.0) }, f, s.a, s.b);
-    return { light: "lake", dof: 0.01, focus: add(Cu, 0, 1.5, 0), cam, aero: { p: A, yaw: PI * 0.92 }, people: [P("curtiss", Cu, "smile", 0, { onBoard: true, side: { phase: 0, mirror: true, stand: true, point: add(Cu, 0.6, 0.55, 0.8) } })],
+    const cam = move({ pos: Lk(-7.6, 2.3, -1.6), look: Lk(-0.8, 2.0, 7.0) }, { pos: Lk(-7.3, 2.25, -1.2), look: Lk(-0.8, 2.0, 7.0) }, f, s.a, s.b);
+    return { light: "lake", dof: 0.01, focus: add(Cu, 0, 1.5, 0), cam, fg: [{ kind: "skiff", p: Lk(-4.2, 0, 2.6), yaw: 1.2, w: 2.9 }], aero: { p: A, yaw: PI * 0.92 }, people: [P("curtiss", Cu, "smile", 0, { onBoard: true, side: { phase: 0, mirror: true, stand: true, point: add(Cu, 0.6, 0.55, 0.8) } })],
       subjects: [["Curtiss", head(Cu), 0.25], ["the Aerodrome", add(A, 0, 2.3, 0), 1.5]] }; },
   // and made brief hops off a New York lake.: the Aerodrome skims a metre over the lake, spray behind its floats, green hills
   hops: (s, f) => { const u = u01(s, f), p: V3 = Lk(23 - 15 * u, 0.4 + 1.1 * Math.sin(Math.min(1, u * 1.6) * PI * 0.5), 60);
-    const cam = move({ pos: Lk(36, 2.2, 36), look: Lk(18, 1.8, 60) }, { pos: Lk(26, 2.2, 36), look: Lk(8, 1.8, 60) }, f, s.a, s.b);
-    return { light: "lake", dof: 0, focus: p, cam, aero: { p, yaw: -PI / 2, pitch: -0.06 }, splash: { p: Lk(23, 0, 60), t0: s.a - 10, k: 0.8 },
+    const cam = move({ pos: Lk(36, 1.6, 36), look: Lk(18, 5.6, 60) }, { pos: Lk(26, 1.6, 36), look: Lk(8, 5.6, 60) }, f, s.a, s.b);
+    return { light: "lake", dof: 0, focus: p, cam, fg: [{ kind: "skiff", p: [cam.pos[0] - 6.0, 0, cam.pos[2] + 6.7], yaw: -PI / 2 + 0.35, w: 3.2 }], aero: { p, yaw: -PI / 2, pitch: -0.06 }, splash: { p: Lk(23, 0, 60), t0: s.a - 10, k: 0.8 },
       subjects: [["the Aerodrome", add(p, 0, 2.3, 0), 1.5]] }; },
   // Then the museum labeled it...: the Smithsonian hall, the Aerodrome on show; an attendant beside the new label board, his
   // hand on its corner, Walcott beside him; then (man-carrying...) a low view up past the board at the machine
@@ -213,9 +221,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = move({ pos: Hl(-5.4, 1.0, RAIL - 3.8), look: Hl(0.0, 2.2, PLINTH.z - 1) }, { pos: Hl(-5.2, 1.0, RAIL - 3.5), look: Hl(0.0, 2.2, PLINTH.z - 1) }, f, cut, s.b);
     return { light: "smith", dof: 0.01, focus: AER, cam, subjects: [["the Aerodrome", AER, 1.2], ["the label", Hl(-3.5, 1.35, RAIL - 0.75), 0.2]] }; },
   // Orville was furious. So in 1928,: Orville in Dayton with the newspaper, angry
-  furious: (s, f) => { const O = BEHIND(-0.2); const cam = std(s, f, O, -0.6, 4.4, 0.3, 1.3); const h = held(cam, O, "letter", HOLD);
-    return { light: "dayton", dof: 0.04, focus: head(O), cam, people: [P("orville", O, "angry", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
-      subjects: [["Orville", head(O), 0.25]] }; },
+  furious: (s, f) => { const O = Rm(1.35, 0, 1.15), pp = Rm(0.5, 0.83, 1.55);
+    const cam = move({ pos: Rm(3.0, 1.55, -2.6), look: Rm(0.6, 1.05, 1.5) }, { pos: Rm(2.8, 1.55, -2.4), look: Rm(0.6, 1.05, 1.5) }, f, s.a, s.b);
+    return { light: "dayton", dof: 0.04, focus: head(O), cam, cards: [{ kind: "news", p: pp, spin: 0.3, s: 1, flat: true }],
+      people: [P("orville", O, "angry", 0, { side: { phase: 0, mirror: false, stand: true, point: add(pp, 0, 0.06, 0) } })], subjects: [["Orville", head(O), 0.25]] }; },
   // he shipped his Flyer to the Science Museum in London.: London, the Flyer newly set on its plinth, the opened crate beside it,
   // a museum man with his hand on the crate
   ship: (s, f) => { const Pm = Hl(-5.3, 0, RAIL - 3.25);
@@ -229,8 +238,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "vault", dof: 0.02, focus: head(Gd), cam, people: [P("guard", Gd, "firm", 0.3, { heading: PI })],
       subjects: [["the guard", head(Gd), 0.25], ["the crates", Vt(-1.2, 1.0, 4), 0.5]] }; },
   // Only in 1942 did the Smithsonian publish Curtiss's changes: Abbot in the Smithsonian office holds up the printed report
-  y1942: (s, f) => { const A0 = BEHIND(0.35); const cam = std(s, f, A0, 0.5, 4.2, 0.3, 1.25); const h = held(cam, A0, "report", HOLD);
-    return { light: "office", noFlag: true, dof: 0.04, focus: head(A0), cam, people: [P("abbot", A0, "set", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
+  y1942: (s, f) => { const A0 = Hl(-3.0, 0, RAIL - 1.3); const cam = move({ pos: Hl(-5.0, 1.05, RAIL - 5.6), look: Hl(-3.0, 1.45, RAIL - 1.3) }, { pos: Hl(-4.7, 1.05, RAIL - 5.2), look: Hl(-3.0, 1.45, RAIL - 1.3) }, f, s.a, s.b); const h = held(cam, A0, "report", HOLD);
+    return { light: "smith", noLabel: true, dof: 0.04, focus: head(A0), cam, people: [P("abbot", A0, "smile", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
       subjects: [["Abbot", head(A0), 0.25], ["the report", h.card.p, 0.05]] }; },
   // ...and take back its claims.: in the hall the attendant has taken the label board down and holds it, the Aerodrome behind
   claims: (s, f) => { const K = Hl(1.6, 0, RAIL - 0.8);
@@ -239,9 +248,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "smith", noLabel: true, dof: 0.02, focus: head(K), cam, people: [P("keeper", K, "firm", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
       subjects: [["the attendant", head(K), 0.25], ["the board", h.card.p, 0.15]] }; },
   // Orville agreed to bring the Flyer home, but died: Orville, older, at his desk with the letter, smiling
-  agree: (s, f) => { const O = BEHIND(0.1); const cam = std(s, f, O, 0.9, 4.0); const h = held(cam, O, "letter", HOLD);
-    return { light: "dayton", dof: 0.04, focus: head(O), cam, people: [P("orville", O, "smile", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
-      subjects: [["Orville", head(O), 0.25]] }; },
+  agree: (s, f) => { const O = Rm(2.4, 0, -2.4), LT = add(O, -0.3, 1.02, 0.0);
+    const cam = move({ pos: Rm(-1.4, 1.5, 0.5), look: Rm(2.2, 1.25, -2.4) }, { pos: Rm(-1.2, 1.5, 0.3), look: Rm(2.2, 1.25, -2.4) }, f, s.a, s.b);
+    return { light: "dayton", dof: 0.04, focus: head(O), cam, cards: [{ kind: "letter", p: add(LT, -0.05, 0.02, 0.1), spin: 0, s: 1 }],
+      people: [P("orville", O, "smile", 0, { side: { phase: 0, mirror: true, stand: true, carry: LT } })], subjects: [["Orville", head(O), 0.25]] }; },
   // in January 1948, before it came back.: London, the Flyer still on its plinth, the museum man alone at the rail, sad
   died: (s, f) => { const Pm = Hl(-1.0, 0, RAIL - 0.6);
     const cam = move({ pos: Hl(-2.0, 1.45, RAIL - 5.2), look: Hl(-0.4, 0.6, PLINTH.z) }, { pos: Hl(-1.9, 1.45, RAIL - 4.9), look: Hl(-0.4, 0.6, PLINTH.z) }, f, s.a, s.b);
@@ -258,8 +268,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "wash", dof: 0.02, focus: head(Of), cam, people: [P("official", Of, "beam", 0.3, { heading: PI }), P("executor", Ex, "smile", 0.4, { heading: PI })],
       subjects: [["the official", head(Of), 0.25], ["the executor", head(Ex), 0.25]] }; },
   // Here's the twist. The United States: in an office the estate's executor holds up the contract, sly
-  twist: (s, f) => { const E = BEHIND(-0.4); const cam = std(s, f, E, -0.6); const h = held(cam, E, "contract", HOLD);
-    return { light: "office", dof: 0.04, focus: head(E), cam, people: [P("executor", E, "sly", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
+  twist: (s, f) => { const E = Rm(-2.1, 0, -1.9); const cam = move({ pos: Rm(0.9, 1.5, -4.9), look: Rm(-2.3, 1.2, -1.6) }, { pos: Rm(0.8, 1.5, -4.6), look: Rm(-2.3, 1.2, -1.6) }, f, s.a, s.b); const h = held(cam, E, "contract", HOLD);
+    return { light: "office", noFlag: true, dof: 0.04, focus: head(E), cam, people: [P("executor", E, "sly", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
       subjects: [["the executor", head(E), 0.25]] }; },
   // bought it from Orville's estate for $1.: in front of the desk the official hands the executor a one-dollar bill
   dollar: (s, f) => { const Of = Rm(-0.6, 0, 0.5), Ex = Rm(0.2, 0, 0.5);
@@ -308,7 +318,7 @@ export const specAt = (s: ShotDef, f: number): St3 => {
 /** a sideways blur on the cuts that whip, and on the cuts inside a shot */
 const WHIP = new Set(["hookC", "y1914", "hops", "vault", "y1942", "unveilA", "dollar"]);
 /** cuts inside a shot (a new angle on the same moment), each on a caption group's start */
-const INNER: Record<string, () => number> = { hookA: () => G("years in exile"), label: () => G("of sustained") };
+const INNER: Record<string, () => number> = { potomac: () => G("the wrights flew"), hookA: () => G("years in exile"), label: () => G("of sustained") };
 export const innerCuts = (g: string): number[] => { const k = INNER[g]; if (!k) return []; const f = k(); return f > 0 ? [f] : []; };
 export const whipAt = (s: ShotDef, f: number) => { const inner = innerCuts(s.g);
   return Math.max(WHIP.has(s.g) ? Math.max(0, 1 - Math.abs(f - (s.a + 2)) / 4) : 0, ...inner.map((w) => Math.max(0, 1 - Math.abs(f - (w + 1)) / 3)), 0); };

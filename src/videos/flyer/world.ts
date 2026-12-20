@@ -159,7 +159,7 @@ export class FwWorld {
     WATER.uT.value = f / FPS;
     const sp = st.splash; WATER.uSplash.value.set(sp ? sp.p[0] : 0, sp ? sp.p[2] : 0, sp ? sp.t0 / FPS : -99, sp ? sp.k ?? 1 : 0);
     for (const ws of [this.river, this.lake]) { if (!ws.group.visible) continue;
-      const a = st.aero; ws.aero.visible = !!a; if (a) { ws.aero.position.set(...a.p); ws.aero.rotation.set(a.pitch ?? 0, a.yaw ?? 0, a.roll ?? 0, "YXZ"); }
+      if (ws.kitty) ws.kitty.visible = !!st.kitty; const a = st.aero; ws.aero.visible = !!a; if (a) { ws.aero.position.set(...a.p); ws.aero.rotation.set(a.pitch ?? 0, a.yaw ?? 0, a.roll ?? 0, "YXZ"); }
       const c = st.crown; ws.crown.visible = !!c; if (c) { ws.crown.position.set(c.p[0], 0, c.p[2]); ws.crown.scale.set(c.r, c.h, c.r); } }
     if (set === "hall") { const k = light as HallKind; for (const [n, g] of Object.entries(this.hall.shells)) g.visible = n === k;
       this.hall.aero.visible = k === "smith"; this.hall.flyer.visible = k !== "smith"; this.hall.label.visible = k === "smith" && !st.noLabel;
