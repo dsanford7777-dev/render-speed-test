@@ -63,7 +63,7 @@ export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?
   /** in profile: walking (phase) or standing (stand) or seated (sit); mirror = facing -x; carry = hands out to a point */
   side?: { phase: number; mirror: boolean; stride?: number; carry?: V3; carry2?: V3; stand?: boolean; point?: V3; sit?: boolean } };
 /** papers: a letter (the judge's sentence), the sketch of the tomb, the ransom note, a framed drawing of the tomb */
-export type CardKind = "letter" | "sketch" | "note" | "framed";
+export type CardKind = "letter" | "sketch" | "note" | "framed" | "bank";
 export type Card = { kind: CardKind; p: V3; spin: number; s: number; flat?: boolean; wall?: boolean };
 export type St3 = {
   light: Light;
@@ -99,7 +99,7 @@ const add = (p: V3, x: number, y: number, z: number): V3 => [p[0] + x, p[1] + y,
 const head = (p: V3, y = 1.5): V3 => add(p, 0, y, 0);
 const PI = Math.PI;
 const camRight = (c: Cam): V3 => { const fx = c.look[0] - c.pos[0], fz = c.look[2] - c.pos[2], l = Math.hypot(fx, fz) || 1; return [-fz / l, 0, fx / l]; };
-export const CARD_W: Record<CardKind, number> = { letter: 0.216, sketch: 0.216, note: 0.216, framed: 0.3 };
+export const CARD_W: Record<CardKind, number> = { letter: 0.216, sketch: 0.216, note: 0.216, framed: 0.3, bank: 0.34 };
 /** a paper held up in front of a standing figure at p: centred at y, 0.22 m toward the camera; both hands on its side edges */
 const held = (c: Cam, p: V3, kind: CardKind, y = 0.95, s = 1): { card: Card; hw: V3[]; grips: V3[] } => {
   const tx = c.pos[0] - p[0], tz = c.pos[2] - p[2], l = Math.hypot(tx, tz) || 1, cp = add(p, (tx / l) * 0.22, y, (tz / l) * 0.22), r = camRight(c), e = (CARD_W[kind] / 2 - 0.002) * s;
@@ -166,8 +166,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // You see, by 1876, Chicago counterfeiters...: the saloon: the gang's boss behind a table of fake banknotes holds one up, his
   // two men either side (pill 1876 / chicago counterfeiters)
   gang: (s, f) => { const Bs = Rm(0, 0, 1.25), Mu = Rm(0.7, 0, 1.0), Hu = Rm(-0.6, 0, 1.05);
-    const cam = std(s, f, Rm(-0.2, 0, 1.1), 0, 5.6, 0.3, 1.0);
-    const h = held(cam, Bs, "note", HOLD, 0.8);
+    const cam = std(s, f, Rm(0.05, 0, 1.1), 0, 5.5, 0.3, 1.4);
+    const h = held(cam, Bs, "bank", HOLD, 1.15);
     return { light: "saloon", dof: 0.03, focus: head(Bs), cam,
       people: [P("boss", Bs, "sly", 0, { heading: PI, hw: h.hw }), P("mullen", Mu, "grin", -0.4, { heading: PI }), P("hughes", Hu, "grin", 0.4, { heading: PI })], cards: [h.card], grips: h.grips,
       fg: [{ kind: "table", p: Rm(0, 0, 0.35) }, { kind: "bills", p: Rm(0, 0.765, 0.3) }],
@@ -179,12 +179,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("engraver", E, "weary", -0.3, { heading: PI + 0.6, hw: [Rm(-3.08, 1.25, -0.06)] })],
       subjects: [["the engraver", head(E), 0.25]] }; },
   // Their plan: steal Lincoln's body: the boss holds up a pencil sketch of the tomb, talking; one of his men leans in to look
-  plan: (s, f) => { const Bs = Rm(0.35, 0, 1.3), Hu = Rm(-0.55, 0, 1.45);
-    const cam = std(s, f, L3(Bs, Hu, 0.5), -0.2, 3.8, 0.25);
-    const h = held(cam, Bs, "sketch", HOLD);
-    return { light: "saloon", dof: 0.04, focus: head(Bs), cam,
-      people: [P("boss", Bs, "talk", 0, { heading: PI, hw: h.hw }), P("hughes", Hu, "smile", 0.5, { heading: PI })], cards: [h.card], grips: h.grips,
-      subjects: [["the boss", head(Bs), 0.25], ["the sketch", h.card.p, 0.05]] }; },
+  plan: (s, f) => { const T = Rm(0, 0, 1.2), Bs = Rm(0.64, 0, 1.2), Hu = Rm(-0.64, 0, 1.2), sk = add(T, 0, 0.775, 0.02);
+    const cam = { ...move({ pos: Rm(0.15, 2.1, -3.0), look: Rm(0, 1.05, 1.2) }, { pos: Rm(0.1, 2.0, -2.75), look: Rm(0, 1.05, 1.2) }, f, s.a, s.b), fov: 54 };
+    return { light: "saloon", dof: 0.04, focus: sk, cam,
+      people: [P("boss", Bs, "talk", 0, { side: { phase: 0, mirror: true, stand: true, point: add(sk, 0.17, 0, -0.1) } }), P("hughes", Hu, "smile", 0, { side: { phase: 0, mirror: false, stand: true, point: add(sk, -0.17, 0, -0.1) } })],
+      cards: [{ kind: "sketch", p: sk, spin: PI, s: 2.4, flat: true }],
+      fg: [{ kind: "rug", p: Rm(0, 0, 0.5), w: 3.6 }, { kind: "table", p: T }],
+      subjects: [["the boss", head(Bs), 0.25], ["the sketch", sk, 0.05]] }; },
   // ...from his tomb in Springfield, Illinois, and hold it for ransom.: the whole tomb on its lawn in Oak Ridge Cemetery, the
   // obelisk on its granite base, headstones near the lens (pill SPRINGFIELD, ILLINOIS / lincoln's tomb)
   springfield: (s, f) => {
@@ -195,11 +196,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the tomb's door", Tb(0, 1.5, 10), 0.4], ["the obelisk", Tb(0, 13, 16.9), 0.6]] }; },
   // The price: $200,000,: close on the boss with the ransom note held up, sly (pill $200,000)
   price: (s, f) => { const Bs = Rm(-0.25, 0, 1.35);
-    const cam = std(s, f, Bs, 0.2, 3.0, 0.2, 1.3);
-    const h = held(cam, Bs, "note", HOLD);
+    const cam = move({ pos: Rm(1.7, 1.3, -0.9), look: Rm(-0.25, 1.5, 1.35) }, { pos: Rm(1.55, 1.3, -0.75), look: Rm(-0.25, 1.5, 1.35) }, f, s.a, s.b);
+    const r = camRight(cam), np = add(Bs, -r[0] * 0.36, 0.95, -r[2] * 0.36);
     return { light: "saloon", dof: 0.04, focus: head(Bs), cam,
-      people: [P("boss", Bs, "sly", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
-      subjects: [["the boss", head(Bs), 0.25], ["the note", h.card.p, 0.05]] }; },
+      people: [P("boss", Bs, "sly", 0, { side: { phase: 0, mirror: false, stand: true, carry: np } })], cards: [{ kind: "note", p: add(np, 0, 0.09, 0), spin: 0, s: 1 }], grips: [np],
+      subjects: [["the boss", head(Bs), 0.25], ["the note", np, 0.05]] }; },
   // ...and the engraver set free.: in his cell the engraver stands under the barred window, looking up at the light, hopeful
   // (pill + the engraver freed)
   freed: (s, f) => { const E = Rm(0.25, 0, 2.95);
@@ -266,8 +267,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the first thief", head(M0), 0.25], ["the second thief", head(H0), 0.25]] }; },
   // They were caught 10 days later.: back in the saloon the Secret Service man has a thief by the shoulder (pill CAUGHT / 10 days later)
   caught: (s, f) => { const T0 = Rm(0.6, 0, 1.35), Mu = Rm(-0.3, 0, 1.25);
-    const cam = std(s, f, L3(T0, Mu, 0.5), 0, 3.4, 0.08, 1.22);
-    return { light: "saloon", dof: 0.03, focus: head(Mu), cam,
+    const cam = move({ pos: Rm(-1.9, 1.4, -3.4), look: Rm(0.1, 1.6, 1.3) }, { pos: Rm(-1.8, 1.4, -3.25), look: Rm(0.1, 1.6, 1.3) }, f, s.a, s.b);
+    return { light: "saloon", dof: 0.03, focus: head(Mu), cam, fg: [{ kind: "rug", p: Rm(0.1, 0, 0.3), w: 4.2 }],
       people: [P("tyrrell", T0, "firm", -0.4, { heading: PI - 0.3, hw: [Rm(0.0, 1.32, 1.2)] }), P("mullen", Mu, "nervous", 0.3, { heading: PI + 0.2 })],
       subjects: [["the Secret Service man", head(T0), 0.25], ["the thief", head(Mu), 0.25]] }; },
   // ...charged with stealing a body.: in court the judge stands at his high bench with the charge in his hands, firm (pill NOT
@@ -354,8 +355,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
 /** framing trims from the local framing check: dx slides the camera sideways (metres, + = to its right), dy moves only its
  *  aim up or down, z widens the lens */
 const TRIM: Record<string, { dx?: number; dy?: number; z?: number; like?: string[] }> = {
-  engraver: { dx: 0.3 }, plan: { z: 1.1, dx: 0.12 }, springfield: { dy: -5 }, price: { z: 1.08 }, freed: { dy: -0.35, z: 1.15 },
-  election: { z: 1.12 }, informer: { dx: 0.3 }, waiting: { dx: 0.4 }, caught: { z: 1.2, dx: 0.12 }, opened: { dx: 0.15 }, face: { dx: 0.08 },
+  engraver: { dx: 0.3 }, springfield: { dy: -5 }, freed: { dy: -0.35, z: 1.15 },
+  election: { z: 1.12 }, informer: { dx: 0.3 }, waiting: { dx: 0.4 }, opened: { dx: 0.15 }, face: { dx: 0.08 },
   hid: { z: 1.08 }, empty: { dy: -0.3, z: 1.15 },
 };
 const trim = (st: St3, g: string): St3 => { const t = TRIM[g]; if (!t) return st; const c = st.cam, r = camRight(c), dx = t.dx ?? 0;
