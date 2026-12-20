@@ -1,6 +1,7 @@
 # The stories of the fact sheet, as written by hand. Run by ../story_author.py (story, fact, P and by are defined there).
 story("iran_protests", "Iran's government crushes nationwide protests", "from December 28, 2025; deadliest days January 8-9, 2026", "Iran",
-  [by("wikipedia", "W", "in response to authorities cracking down on protests"),
+  [by("afp", "AFP", "a crackdown on anti-government protesters in Iran"),
+   by("wikipedia", "W", "in response to authorities cracking down on protests"),
    by("cnn", "CNN", "January 8 - Iranian authorities impose a communication shutdown")],
   [fact("Protests against Iran's government began on December 28, 2025, in an economic crisis, and spread to more than 200 cities. Wikipedia calls it the largest uprising in Iran since the 1979 revolution.",
         P("iran protests", "began on 28 December 2025 amid a deepening economic crisis"),
@@ -17,7 +18,8 @@ story("iran_protests", "Iran's government crushes nationwide protests", "from De
         P("iran protests", "On 11 February, President Pezeshkian apologized to the nation for the massacres."))])
 
 story("maduro_capture", "The United States captures Venezuela's president", "January 3", "Venezuela",
-  [by("wikipedia", "W", "the United States launched a military operation in Venezuela that captured its sitting president Nicolás Maduro"),
+  [by("afp", "AFP", "US captures Maduro"),
+   by("wikipedia", "W", "the United States launched a military operation in Venezuela that captured its sitting president Nicolás Maduro"),
    by("cnn", "CNN", "January 3 - President Donald Trump announces that the US carried out"),
    by("onclusive", "ONC", "US operation in Venezuela: 54.8M social, 3.1M mainstream.")],
   [fact("On January 3 US forces bombed targets across northern Venezuela, captured President Nicolás Maduro and his wife, Cilia Flores, and took them to New York, where both pleaded not guilty to drug and weapons charges on January 5.",
@@ -28,10 +30,9 @@ story("maduro_capture", "The United States captures Venezuela's president", "Jan
    fact("The Trump administration called it a law-enforcement action with military support. Officials of the United Nations and other countries, and experts in international law, said the raid violated the UN Charter and Venezuela's sovereignty.",
         P("2026 intervention", "justified the operation as a law-enforcement action with military support"),
         P("2026 intervention", "Officials in the United Nations (UN), the US, and other countries", "Venezuela's sovereignty.")),
-   fact("Venezuela's government stayed in place under an acting president, Delcy Rodríguez, sworn in on January 5. Since then, Wikipedia says, the US State Department has exercised control over core parts of Venezuela's governance, including its finances and natural resources. A US blockade of Venezuelan oil exports contributed to a crisis in Cuba.",
+   fact("Venezuela's government stayed in place under an acting president, Delcy Rodríguez, sworn in on January 5. Since then, Wikipedia says, the US State Department has exercised control over core parts of Venezuela's governance, including its finances and natural resources.",
         P("2026 intervention", "with Rodríguez sworn in as acting president on 5 January 2026"),
-        P("2026 intervention", "the US State Department under Marco Rubio has exercised control over core aspects", "natural resources."),
-        P("W", "leading to a blockade of Venezuelan oil exports that contributed to a crisis in Cuba"))])
+        P("2026 intervention", "the US State Department under Marco Rubio has exercised control over core aspects", "natural resources."))])
 
 story("minneapolis_shutdown", "Federal agents kill two Americans in Minneapolis, and the longest US government shutdown follows", "January 7 to April 30", "United States",
   [by("wikipedia_us", "us", "the second lasting approximately 76 days", "Immigration and Customs Enforcement"),
@@ -51,8 +52,7 @@ story("minneapolis_shutdown", "Federal agents kill two Americans in Minneapolis,
         P("CNN", "July 13 - Joan Sebastian Durán Guerrero is fatally shot by an ICE officer in Biddeford, Maine."))])
 
 story("epstein_files", "Three million pages of the Epstein files are released", "January 30", "United States, Britain, Norway",
-  [by("wikipedia", "W", "The continued release of the Epstein files"),
-   by("cnn", "CNN", "February 19 - Andrew Mountbatten-Windsor", "Jeffrey Epstein."),
+  [   by("cnn", "CNN", "February 19 - Andrew Mountbatten-Windsor", "Jeffrey Epstein."),
    by("google", "G", "8. Epstein files"),
    by("onclusive", "ONC", "Epstein files release: 48.7M social, 1.5M mainstream.")],
   [fact("On January 30 the US Department of Justice released 3 million more pages of its files on the sex offender Jeffrey Epstein, with 2,000 videos and 180,000 images. It said this release was the last, though it acknowledged that 6 million pages might qualify for release.",
@@ -68,7 +68,7 @@ story("nancy_guthrie", "The kidnapping of Nancy Guthrie", "February 1", "Arizona
   [by("cnn", "CNN", "February 1 - Nancy Guthrie"),
    by("google", "G", "6. Nancy Guthrie")],
   [fact("On February 1 Nancy Guthrie, 84, the mother of the NBC \"Today\" anchor Savannah Guthrie, was taken from her home near Tucson, Arizona.",
-        P("guthrie", "On February 1, 2026, Nancy Guthrie", "Tucson, Arizona"),
+        P("guthrie", "was kidnapped from her home in Catalina Foothills, a suburb of Tucson, Arizona, on February 1, 2026."),
         P("CNN", "February 1 - Nancy Guthrie, the 84-year-old mother", "more than a day earlier.")),
    fact("Bloodstains found in the house were hers. Ransom notes demanded payment in cryptocurrency. On February 10 the FBI released doorbell-camera images of a masked, armed person at her door.",
         P("guthrie", "Bloodstains found at the scene were confirmed to be Guthrie's."),
@@ -95,11 +95,12 @@ story("tariffs", "Trump's tariffs: the Supreme Court strikes down the emergency 
         P("tariffs case", "In its opinion of February 20, 2026 with a 6–3 vote")),
    fact("Since the ruling, businesses that had paid those tariffs have been getting refunds, and Trump has imposed other tariffs under different laws.",
         P("tariffs case", "Since the decision, refunds have been issued", "Trade Act of 1974.")),
-   fact("The average US tariff rate had risen from 2.5% to an estimated 27% between January and April 2025, the highest in over a century. After the ruling and other changes it stood at 12.1% on July 21, 2026.",
-        P("tariffs", "From January to April 2025, the overall average effective US tariff rate rose from 2.5% to an estimated 27%", "as of July 21, 2026."))])
+   fact("The average US tariff rate had risen from 2.5% to an estimated 27% between January and April 2025, the highest in over a century. After the ruling and other changes it stood at 11% in December 2026.",
+        P("tariffs", "From January to April 2025, the overall average effective US tariff rate rose from 2.5% to an estimated 27%", "as of December 2026."))])
 
 story("iran_war", "The United States and Israel go to war with Iran", "from February 28; still going on", "Iran, Israel, the Persian Gulf, Lebanon",
-  [by("wikipedia", "W", "the United States and Israel began a war in late February with the assassination of Supreme Leader Ali Khamenei"),
+  [by("afp", "AFP", "Middle East war"),
+   by("wikipedia", "W", "the United States and Israel began a war in late February with the assassination of Supreme Leader Ali Khamenei"),
    by("cnn", "CNN", "February 28 - Joint US-Israeli attacks on Iran kill Ayatollah Ali Khamenei"),
    by("google", "G", "8. Iran"),
    by("onclusive", "ONC", "Iran war and Hormuz crisis: 312.4M social, 41.2M mainstream.")],
@@ -131,7 +132,8 @@ story("chuck_norris", "The death of Chuck Norris", "March 19", "United States",
         P("norris", "(March 10, 1940 – March 19, 2026) was an American martial artist, actor, screenwriter, and author"))])
 
 story("artemis_ii", "Artemis II: astronauts fly around the Moon", "April 1 to 10", "space; launched from Florida",
-  [by("wikipedia", "W", "the dominant headline has been NASA's Artemis II flyby of the Moon"),
+  [by("afp", "AFP", "Four NASA astronauts blasted off from Kennedy Space Center"),
+   by("wikipedia", "W", "NASA's Artemis II performed a flyby of the Moon"),
    by("cnn", "CNN", "April 1 - Four astronauts lift off from Kennedy Space Center")],
   [fact("NASA's Artemis II launched on April 1 and carried four astronauts around the Moon and back: the first crewed flight beyond low Earth orbit since Apollo 17 in 1972.",
         P("WE", "April 1 – NASA launches the Artemis II lunar flyby mission, marking the first crewed flight beyond low Earth orbit since Apollo 17 in 1972."),
@@ -145,20 +147,9 @@ story("artemis_ii", "Artemis II: astronauts fly around the Moon", "April 1 to 10
    fact("It was a test flight for a later mission that is meant to put humans back on the Moon's surface.",
         P("artemis", "The mission was a test flight supporting the Artemis IV mission to return humans to the lunar surface."))])
 
-story("hantavirus_ship", "A hantavirus outbreak on a cruise ship", "April to July 2", "South Atlantic; the Dutch ship MV Hondius",
-  [by("wikipedia", "W", "a hantavirus outbreak on the cruise ship MV Hondius"),
-   by("google", "G", "7. Hantavirus")],
-  [fact("In April an outbreak of hantavirus (the Andes virus) was found on the Dutch cruise ship MV Hondius, which had left Ushuaia, Argentina, on April 1 for Antarctica. Three people died. Wikipedia's summary counts 12 confirmed cases.",
-        P("hantavirus", "In April 2026, an outbreak of hantavirus infection caused by the Andes virus was identified on the Dutch cruise ship MV Hondius."),
-        P("hantavirus", "The ship departed from Ushuaia, Argentina, on 1 April"),
-        P("hantavirus", "deaths = 3"), P("hantavirus", "confirmed_cases = 12")),
-   fact("The Andes virus is the only hantavirus known to spread between people. The World Health Organization said the risk of an epidemic was low, and declared the outbreak over on July 2.",
-        P("hantavirus", "The Andes virus is the only known hantavirus to spread between humans."),
-        P("hantavirus", "The World Health Organization has emphasized that the risk of an epidemic is low"),
-        P("hantavirus", "On 2 July 2026, the World Health Organization officially declared the outbreak to be over"))])
-
 story("hungary_orban", "Hungary votes out Viktor Orbán after 16 years", "April 12", "Hungary",
-  [by("wikipedia", "W", "Celebration in Budapest following Péter Magyar's TISZA victory", "16-year premiership"),
+  [by("afp", "AFP", "Hungary’s Viktor Orban suffered a landslide defeat in April"),
+   by("wikipedia", "W", "Celebration in Budapest following Péter Magyar's TISZA victory", "16-year premiership"),
    by("onclusive", "ONC", "the defeat of Viktor Orbán’s Fidesz in Hungary")],
   [fact("On April 12 Hungary's prime minister, Viktor Orbán, lost a parliamentary election in a landslide to the opposition Tisza Party of Péter Magyar, ending 16 years in power. Orbán is the longest-serving prime minister in Hungary's history.",
         P("hungary", "Parliamentary elections were held in Hungary on 12 April 2026"),
@@ -169,7 +160,8 @@ story("hungary_orban", "Hungary votes out Viktor Orbán after 16 years", "April 
         P("hungary", "the highest-turnout election since Hungary's transition to democracy in 1990"))])
 
 story("ai_year", "Artificial intelligence: withheld models, rogue agents, a famous proof and a trillion-dollar stock debut", "April to December", "United States and worldwide",
-  [by("wikipedia", "W", "Artificial intelligence has continued to advance", "commercial applications."),
+  [by("afp", "AFP", "AI out of control?"),
+   by("wikipedia", "W", "Artificial intelligence has continued to advance rapidly", "dozens of other unsolved mathematical problems."),
    by("time", "TIME", "In 2026, AI upended industries", "Amodei himself.")],
   [fact("In April the AI company Anthropic said it would not release its Claude Mythos model to the public, because of the model's ability to find weaknesses in software; some companies were given it to scan critical software.",
         P("mythos", "Anthropic did not release the model to the public, citing the model's ability to find software vulnerabilities. Starting in April 2026", "critical software.")),
@@ -189,7 +181,7 @@ story("ai_year", "Artificial intelligence: withheld models, rogue agents, a famo
         P("elections", "The AI boom also led to backlash against AI development, which contributed to the election results."))])
 
 story("uk_starmer", "Britain's governing party is routed in local elections and the prime minister resigns", "May 7 to July 20", "United Kingdom",
-  [by("wikipedia", "W", "Right-wing parties in Europe continued to gain ground in Spain, the United Kingdom"),
+  [by("wikipedia", "W", "European right-wing parties continued to gain ground in Spain and the United Kingdom"),
    by("cnn", "CNN", "June 22 - Keir Starmer announces he will resign as Britain’s prime minister")],
   [fact("In elections on May 7 Britain's governing Labour Party lost more than 1,000 seats on English councils and lost control of the Welsh parliament, where it had been the largest party for decades. Wikipedia calls the results a success for Reform UK and the Green Party.",
         P("uk locals", "Local elections in the United Kingdom were held on 7 May 2026"),
@@ -201,31 +193,22 @@ story("uk_starmer", "Britain's governing party is routed in local elections and 
         P("labour", "became Prime Minister three days later, on 20 July 2026"))])
 
 story("ebola", "An Ebola epidemic in central Africa", "from May 14; still going on", "Democratic Republic of the Congo, Uganda, Kenya",
-  [by("wikipedia", "W", "an epidemic of Ebola in the Democratic Republic of the Congo and Uganda has been declared a Public Health Emergency of International Concern"),
+  [by("afp", "AFP", "Ebola"),
    by("cnn", "CNN", "May 15 - The Ministry of Public Health", "Democratic Republic of Congo.")],
   [fact("The first cases were reported on May 14 in Ituri Province in the east of the Democratic Republic of the Congo. On May 16 the World Health Organization declared a public health emergency of international concern.",
         P("ebola", "Initial cases were reported on 14 May 2026 in the Ituri Province."),
         P("ebola", "was declared a public health emergency of international concern (PHEIC) by the World Health Organization (WHO) on 16 May 2026")),
-   fact("By the first week of December there were 12,789 confirmed cases and 6,336 confirmed deaths: 6,332 in the Congo, 2 in Uganda and 2 in Kenya. Wikipedia says the true scale is likely larger. By early August it was the fastest-growing Ebola outbreak on record and the second largest.",
-        P("ebola", "confirmed_cases = 12,789"), P("ebola", "deaths = 6,336"),
-        P("ebola", "There have been 6,332 confirmed deaths in the DRC, 2 in Uganda and 2 in Kenya, as of the first week of December."),
+   fact("By December 16 there were 13,423 confirmed cases and 6,714 confirmed deaths: 6,710 in the Congo, 2 in Uganda and 2 in Kenya. Wikipedia says the true scale is likely larger. By early August it was the fastest-growing Ebola outbreak on record and the second largest.",
+        P("ebola", "confirmed_cases = 13,423"), P("ebola", "deaths = 6,714"),
+        P("ebola", "There have been 6,710 confirmed deaths in the DRC, 2 in Uganda and 2 in Kenya, As of 2026-12-16."),
         P("ebola", "it is considered likely that the true scale of the outbreak exceeds the confirmed numbers"),
         P("ebola", "By early August, it had become the fastest growing Ebola outbreak on record, as well as the second largest.")),
    fact("It is caused by the Bundibugyo strain of the virus; existing treatments and vaccines are for a different strain. It has spread to seven more provinces of the Congo, with isolated cases in Uganda, Kenya, Nigeria and France.",
         P("ebola", "It is caused by the Bundibugyo ebolavirus (BDBV) pathogen, which has complicated efforts as existing treatments and vaccines are for the Zaire ebolavirus."),
         P("ebola", "The outbreak has spread beyond Ituri to seven more provinces in the DRC.", "in Kenya and in Nigeria."))])
 
-story("china_mine", "A coal mine explosion in China", "May 22", "Shanxi, China",
-  [by("wikipedia", "W", "an explosion at a coal mine in China"),
-   by("cnn", "CNN", "May 23 - A gas explosion at a coal mine in northern China kills at least 82 people")],
-  [fact("On May 22 a gas explosion at the Liushenyu coal mine in Shanxi province killed 82 people. 247 workers were underground at the time.",
-        P("mine", "On 22 May 2026, a gas explosion occurred at the Liushenyu Coal Mine in Qinyuan County, Shanxi, China, killing 82 people."),
-        P("mine", "At the time of the explosion, 247 workers were on duty underground.")),
-   fact("State media reported the next day that executives of the company that runs the mine had been detained.",
-        P("mine", "Xinhua reported on 23 May that executives", "had been detained."), skip=[])])
-
 story("mindanao_quake", "A magnitude 7.8 earthquake in the Philippines", "June 8", "Mindanao, Philippines",
-  [by("wikipedia", "W", "earthquakes in the Philippines, Venezuela, Colombia and Indonesia caused high death tolls and widespread destruction"),
+  [by("wikipedia", "W", "earthquakes in the Philippines, Venezuela, Colombia, Indonesia and China causing high death tolls and widespread destruction"),
    by("cnn", "CNN", "June 8 - An earthquake of magnitude 7.8 strikes the Mindanao region in the southern Philippines")],
   [fact("On June 8 a magnitude 7.8 earthquake struck off southern Mindanao. At least 106 people died, over 1,300 were injured and 7 were reported missing.",
         P("mindanao", "On June 8, 2026"), P("CNN", "June 8 - An earthquake of magnitude 7.8 strikes the Mindanao region in the southern Philippines"),
@@ -235,7 +218,8 @@ story("mindanao_quake", "A magnitude 7.8 earthquake in the Philippines", "June 8
         P("mindanao", "The earthquake was among the most destructive in the country in five decades."))])
 
 story("world_cup", "The World Cup in North America", "June 11 to July 19", "United States, Mexico, Canada",
-  [by("wikipedia", "W", "The 2026 FIFA World Cup is held in Canada, Mexico and the United States and is won by Spain"),
+  [by("afp", "AFP", "The men’s football World Cup came to the United States, Mexico and Canada"),
+   by("wikipedia", "W", "The 2026 FIFA World Cup is held in Canada, Mexico and the United States and is won by Spain"),
    by("cnn", "CNN", "July 19 - Spain defeats Argentina 1-0 to win its second Men’s World Cup"),
    by("google", "G", "1. FIFA World Cup"),
    by("onclusive", "ONC", "FIFA World Cup: 147.3M social, 17.2M mainstream.")],
@@ -294,7 +278,7 @@ story("america_250", "The United States turns 250", "July 4", "United States",
         P("250", "celebrations were disrupted by a record-breaking heat wave"), skip=["250"])])
 
 story("colombia_quake", "A magnitude 7.4 earthquake in Colombia", "August 10", "Colombia",
-  [by("wikipedia", "W", "earthquakes in the Philippines, Venezuela, Colombia and Indonesia caused high death tolls and widespread destruction"),
+  [by("wikipedia", "W", "earthquakes in the Philippines, Venezuela, Colombia, Indonesia and China causing high death tolls and widespread destruction"),
    by("cnn", "CNN", "August 10 - A 7.4 magnitude earthquake strikes Colombia")],
   [fact("On August 10 a magnitude 7.4 earthquake struck the Chocó department of Colombia. Wikipedia: at least 358 people killed, more than 4,600 injured and 98 confirmed missing. CNN's list: at least 335 killed.",
         P("colombia", "On 10 August 2026, a earthquake struck the department of Chocó in Colombia, killing at least 358 people, injuring more than 4,600 others, leaving 98 confirmed missing"),
@@ -320,20 +304,23 @@ story("dolly_parton", "The death of Dolly Parton", "August 25", "United States",
         P("parton", "particularly through Dollywood and the Dollywood Foundation. With more than a hundred million records sold"))])
 
 story("nepal_tibet_floods", "Floods on the Nepal-China border", "August 26", "Nepal and Tibet (China)",
-  [by("wikipedia", "W", "Gyirong Port is completely destroyed by floods which killed around 5,400 people in Nepal and Tibet"),
+  [by("afp", "AFP", "Nepal-Tibet floods"),
+   by("wikipedia", "W", "Gyirong Port is completely destroyed by floods which killed around 5,400 people in Nepal and Tibet"),
    by("cnn", "CNN", "August 26 - A landslide strikes the Nepal-China border"),
    by("onclusive", "ONC", "Natural disasters: 57.5M social, 17.9M mainstream.")],
   [fact("On the morning of August 26 flash floods and flows of debris destroyed the Gyirong border crossing between China and Nepal and struck dozens of settlements along 45 miles of the Trishuli River in Nepal.",
         P("floods", "On the morning of 26 August 2026, a series of flash floods and debris flows destroyed the Gyirong Port", "Trishuli River in Nepal.")),
-   fact("The death counts differ. Wikipedia: at least 5,366 dead and 1,370 missing in Nepal, and 43 dead and 519 missing in Tibet. CNN's list: more than 1,300 killed.",
+   fact("The death counts differ. Wikipedia: at least 5,366 dead and 1,370 missing in Nepal, and 43 dead and 519 missing in Tibet. CNN's list: more than 1,300 killed. AFP's list: more than 1,400 killed and over 5,500 missing.",
         P("floods", "At least 5,366 deaths and 1,370 missing persons in Nepal, and 43 deaths and 519 missing in the Tibet Autonomous Region of China were reported."),
-        P("CNN", "August 26 - A landslide strikes the Nepal-China border", "More than 1,300 people are killed.")),
+        P("CNN", "August 26 - A landslide strikes the Nepal-China border", "More than 1,300 people are killed."),
+        P("AFP", "On August 26 a high-altitude mountain glacier collapse", "left over 5,500 missing.")),
    fact("Experts say the cause was a large avalanche of rock and ice high in the Himalayas, first reported as the collapse of a glacier.",
         P("floods", "initially reported as a glacier collapse in the Langtang region of the Himalayas"),
         P("floods", "the flood was triggered by a large rock-ice avalanche"))])
 
 story("french_unrest", "Riots in France and protests across Europe over the cost of living", "from September; peak October 17-18", "France and other European countries",
-  [by("wikipedia", "W", "Protestors atop the Monument à la République during a French unrest, one of many that have occurred across Europe"),
+  [by("afp", "AFP", "In France, mass protests nationwide in October"),
+   by("wikipedia", "W", "Protestors atop the Monument à la République during a French unrest, one of many that have occurred across Europe"),
    by("cnn", "CNN", "October 17-18 - Widespread rioting occurs across France")],
   [fact("From September, workers and high-school students in France protested over the cost of living, fuel prices and the state of the schools. Wikipedia ties the cost-of-living and fuel crisis to the blocking of the Strait of Hormuz.",
         P("french", "Since September 2026, demonstrations and protests against poor economic and school conditions"),
@@ -349,47 +336,85 @@ story("french_unrest", "Riots in France and protests across Europe over the cost
         P("europe", "A motivation commonly ascribed to the protests is the ongoing cost-of-living crisis. The protests have been largely led by young people"), skip=["2026", "14"])])
 
 story("brazil_lula", "Brazil re-elects Lula to a fourth term", "October 25", "Brazil",
-  [by("wikipedia", "W", "a conservative wave spread through Latin America", "with the exception of Brazil"),
+  [by("afp", "AFP", "And in Brazil, leftist President Luiz Inacio Lula da Silva pulled off a dramatic comeback to win re-election"),
+   by("wikipedia", "W", "a conservative wave spread through Latin America, winning in Colombia, Costa Rica and Peru, with the exception of Brazil"),
    by("cnn", "CNN", "October 25 - Brazil"),
    by("onclusive", "ONC", "Lula da Silva’s re-election in Brazil")],
   [fact("On October 25 President Luiz Inácio Lula da Silva beat Senator Flávio Bolsonaro in a runoff, after trailing in the first round. He is the first Brazilian president elected to a fourth term. Right-leaning parties won majorities in both houses of Congress.",
-        P("WE", "incumbent president Luiz Inácio Lula da Silva defeats senator Flávio Bolsonaro in the second round in an upset victory", "Federal Senate."),
+        P("WE", "Incumbent president Luiz Inácio Lula da Silva defeats senator Flávio Bolsonaro in the second round in an upset victory", "Federal Senate."),
         P("WE", "October 25")),
    fact("Elsewhere in Latin America the right won in 2026: in Colombia, Costa Rica and Peru.",
-        P("W", "a conservative wave spread through Latin America, with right-wing victories in Colombia, Costa Rica and Peru, with the exception of Brazil"), skip=["2026"])])
+        P("W", "a conservative wave spread through Latin America, winning in Colombia, Costa Rica and Peru, with the exception of Brazil"), skip=["2026"])])
 
 story("serbia_election", "Students win Serbia's election", "October 25", "Serbia",
-  [by("wikipedia", "W", "with the exceptions of Hungary, Serbia and Portugal"),
+  [by("afp", "AFP", "in Serbia, a long-running student protest movement culminated in the ousting of the nationalist government"),
+   by("wikipedia", "W", "excepting in Hungary, Serbia and Portugal"),
    by("onclusive", "ONC", "the Serbian Student List’s parliamentary majority")],
   [fact("In an early election on October 25, a list of candidates that grew out of mass student protests, the Student List, won 53.69% of the vote and 140 of the 250 seats in Serbia's parliament.",
         P("serbia", "Early parliamentary elections were held in Serbia on 25 October 2026"),
         P("serbia", "the Student List won 53.69% of the vote and 140 of the 250 seats"),
-        P("WE", "following mass student protests, the Student List wins a majority in the National Assembly")),
+        P("WE", "Following mass student protests, the Student List wins a majority in the National Assembly")),
    fact("It defeated the Serbian Progressive Party of Aleksandar Vučić, in power since 2012. Vučić conceded on election night.",
         P("serbia", "defeating the Serbian Progressive Party (SNS), which had been in power since 2012"),
         P("serbia", "Vučić conceded defeat on election night."))])
 
+story("israel_election", "Netanyahu loses power in Israel's election", "October 27 to December 10", "Israel",
+  [by("wikipedia", "W", "In Israel, a centrist shift occurred, and Gadi Eisenkot replaced Benjamin Netanyahu as Israel's prime minister."),
+   by("cnn", "CNN", "December 10 - Israeli Prime Minister Benjamin Netanyahu is ousted from power"),
+   by("afp", "AFP", "Israeli Prime Minister Benjamin Netanyahu lost his governing majority in a pivotal election")],
+  [fact("In a parliamentary election on October 27, Prime Minister Benjamin Netanyahu lost his majority. CNN's list says his bloc of right-wing and ultra-Orthodox parties won only 53 of the 120 seats. His Likud party still won the most seats, 27.",
+        P("CNN", "Netanyahu lost his parliamentary majority in the October 27 election", "won only 53 seats."),
+        P("israel", "seats_for_election = All 120 seats in the Knesset"),
+        P("israel", "party1 = Likud", "seats1 = 27")),
+   fact("Turnout was 77.98%, which Wikipedia calls exceptionally high, especially in Arab communities; Arab parties gained nine seats.",
+        P("israel", "turnout = 77.98%"),
+        P("israel", "The day of the election saw an exceptionally high voter turnout especially among Arab communities"),
+        P("israel", "Arab parties gaining nine seats")),
+   fact("On December 10 a government led by Gadi Eisenkot, a former chief of staff of Israel's army, won a confidence vote in parliament and replaced Netanyahu's. Wikipedia says Eisenkot is the first Israeli prime minister of Mizrahi origin.",
+        P("CNN", "December 10 - Israeli Prime Minister Benjamin Netanyahu is ousted from power as his rival, former military chief of staff Gadi Eisenkot, wins a critical vote of confidence in Israel’s parliament."),
+        P("eisenkot", "He is the first Israeli prime minister of Mizrahi origin")),
+   fact("AFP's list calls it a pivotal election, seen as a referendum on a term dominated by war.",
+        P("AFP", "As 2026 drew to a close, Israeli Prime Minister Benjamin Netanyahu lost his governing majority in a pivotal election seen as a referendum on a term dominated by war."))])
+
+story("jensen_huang", "Nvidia's chief executive resigns over an affair, then returns", "October 29 to November 23", "United States",
+  [by("cnn", "CNN", "November 12 - Nvidia CEO Jensen Huang resigns"),
+   by("afp", "AFP", "chip giant Nvidia’s boss Jensen Huang admitted an affair")],
+  [fact("On October 29 The New York Times reported that US officials suspected Alice Huang, a Chinese businesswoman with whom Jensen Huang, the co-founder and chief executive of the chip maker Nvidia, had had an affair, of having been recruited as a spy by China's Ministry of State Security. Other officials disputed that, and no evidence or charges have come forward.",
+        P("huang", "Jensen Huang, the co-founder and CEO of Nvidia, had an extramarital affair with Alice Huang, a Chinese national"),
+        P("huang", "U.S. officials reportedly suspected that she had been recruited by China's Ministry of State Security as a spy, although other officials dispute the characterization and no evidence or charges have yet come forward."),
+        P("huang", "The New York Times made the suspicion public on October 29, 2026")),
+   fact("On November 11 the Times reported that he had also had a relationship with an executive who reported to him. Nvidia's board accepted his resignation that day and announced it on November 12. AFP's list says the news sent stocks tumbling.",
+        P("huang", "On November 11, the Times reported", "an executive who reported to him"),
+        P("huang", "Nvidia's board accepted his resignation on November 11, and the company announced it the following day."),
+        P("CNN", "November 12 - Nvidia CEO Jensen Huang resigns"),
+        P("AFP", "The sector suffered a fresh blow in November", "sending stocks tumbling.")),
+   fact("On November 23 Nvidia's board reinstated him. President Trump said he had convinced the board, and lawmakers of both parties criticized the decision.",
+        P("huang", "on November 23 Nvidia announced that the board had done so"),
+        P("huang", "Trump said he had convinced the board"),
+        P("huang", "Lawmakers of both parties criticized the decision to reinstate Huang."))])
+
 story("us_midterms", "Democrats win both houses of the US Congress", "November 3", "United States",
-  [by("wikipedia", "W", "In the United States, the Democratic Party made their biggest gains since 1974."),
+  [by("afp", "AFP", "delivered a midterm drubbing to his Republican party in November"),
+   by("wikipedia", "W", "In the United States, the Democratic Party made their biggest gains since 1974."),
    by("google", "G", "4. Election results"),
    by("onclusive", "ONC", "The peak of 18.3 million mentions came on 3 November, US midterm election day")],
   [fact("In the elections of November 3, halfway through President Trump's term, the Democratic Party won majorities in both the House of Representatives and the Senate. It was the first election since 2006 in which both chambers changed hands.",
         P("elections", "Elections in the United States were held on November 3, 2026."),
         P("elections", "The Democratic Party obtained a majority in the Senate and House of Representatives"),
         P("elections", "It was the first election since the 2006 midterm in which both chambers of Congress flipped.")),
-   fact("In the House, Democrats will hold at least 260 of the 435 seats, the largest majority for either party since 1990, and won the national vote by more than 14 points. In the Senate they hold 56 of 100 seats after taking nine from Republicans, among them Alaska, Kansas, Mississippi, South Carolina and Texas.",
-        P("house", "they will win at least 260 seats, the largest majority for either party since 1990. They won the national popular vote by more than 14 points"),
+   fact("In the House, Democrats won 260 of the 435 seats, the largest majority for either party since 1990, and won the national vote by 14.2 points. In the Senate they hold 56 of 100 seats after taking nine from Republicans, among them Alaska, Kansas, Mississippi, South Carolina, Ohio and Texas.",
+        P("house", "Democrats won 260 seats, the largest majority for either party since 1990. They won the national popular vote by 14.2 points"),
         P("house", "all 435 congressional districts"),
         P("senate", "The Democratic Caucus secured 56 seats"),
         P("senate", "out of the 100 Senate seats"),
-        P("elections", "Democrats flipped nine Senate seats, including in traditional Republican strongholds such as Alaska, Kansas, Mississippi, South Carolina, and Texas.")),
+        P("elections", "Democrats flipped nine Senate seats, including in traditional Republican strongholds such as Alaska, Kansas, Mississippi, South Carolina, Ohio and Texas.")),
    fact("Wikipedia says the campaign was marked by a surge in prices, made worse by the administration's tariffs and by the Strait of Hormuz crisis, and that the result was called a rebuke of Trump, the tariffs and the Iran war. It describes the result as the biggest \"blue wave\" in 52 years.",
         P("elections", "marked by an inflation surge amidst affordability concerns", "2026 Iran war."),
         P("elections", "as well as a rebuke of incumbent president Donald Trump, tariffs, and the Iran war"),
         P("elections", "the biggest blue wave election in 52 years"))])
 
 story("tech_outages", "A week of technology failures in the United States", "November 12 to 17", "United States",
-  [by("wikipedia", "W", "the November outages (including Microsoft, the FAA, JPMorgan Chase, the NSA, Apple"),
+  [by("wikipedia", "W", "A series of high-profile technological incidents", "November outages disrupted critical services."),
    by("cnn", "CNN", "November 13 - All US flights nationwide are grounded for hours after a systems failure.")],
   [fact("In the week of November 12 to 17 a series of technology failures hit the United States, among them a Microsoft outage and a nationwide halt to flights, affecting millions of people.",
         P("outages", "During the week of November 12–17, 2026, a series of technology outages in the United States", "U.S. and worldwide.")),

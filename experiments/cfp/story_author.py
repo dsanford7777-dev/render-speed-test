@@ -59,15 +59,19 @@ rogue=wikipedia-2026-cyberattacks-by-rogue-openai-agents.txt
 riemann=wikipedia-alpoge-s-proof-of-the-riemann-hypothesis.txt
 anthropic ipo=wikipedia-initial-public-offering-of-anthropic.txt
 mythos=wikipedia-claude-mythos.txt
-us=wikipedia-2026-in-the-united-states.txt"""
+us=wikipedia-2026-in-the-united-states.txt
+israel=wikipedia-2026-israeli-legislative-election.txt
+eisenkot=wikipedia-gadi-eisenkot.txt
+huang=wikipedia-jensen-huang-scandal.txt"""
 N = dict(l.split("=") for l in WIKI.split("\n"))
 N.update({"W": "wikipedia-2026.txt", "WE": "wikipedia-2026-events.txt", "CNN": "cnn-2026-in-review.txt", "G": "google-year-in-search-2026-us.txt",
-          "ONC": "onclusive-top-news-stories-2026.txt", "TIME": "time-person-of-the-year-2026.txt", "TODAY": "today-time-person-of-the-year-2026.txt"})
+          "ONC": "onclusive-top-news-stories-2026.txt", "TIME": "time-person-of-the-year-2026.txt", "TODAY": "today-time-person-of-the-year-2026.txt",
+          "AFP": "afp-ten-events-that-defined-2026.txt"})
 
 files = {v: {"kind": "wikipedia", "download": v, "sections": []} for k, v in N.items() if v.startswith("wikipedia-") and k not in ("W", "WE")}
 files["wikipedia-2026.txt"] = {"kind": "wikipedia", "download": "wikipedia-2026.txt", "sections": [], "captions": True}
 files["wikipedia-2026-events.txt"] = {"kind": "wikipedia", "download": "wikipedia-2026.txt", "sections": ["Events"]}
-CNN_ONLY = """2026 In Review Fast Facts|Updated Dec 1, 2026|January 3 - President Donald Trump announces|January 7 - A 10-year veteran officer|January 24 - Federal immigration agents|January 8 - Iranian authorities impose|February 1 - Nancy Guthrie|February 14 - A partial government shutdown|February 19 - Andrew Mountbatten-Windsor|February 20 - The Supreme Court rules|February 28 - Joint US-Israeli attacks|February 28 - Trump announces|March 8 - Iran|March 31 - US gas prices|April 1 - Four astronauts lift off|April 27 - Britain|May 15 - The Ministry of Public Health|May 23 - A gas explosion|June 8 - An earthquake of magnitude 7.8|June 12 - Elon Musk|June 13 - The New York Knicks|June 22 - Keir Starmer|June 24 - Two major back-to-back|July 7 - Lorenzo Salgado|July 13 - Joan Sebastian|July 7 - The US military launches|July 19 - Spain defeats Argentina|July 21 - Defense Secretary Hegseth testifies|August 10 - A 7.4 magnitude|August 26 - A landslide strikes|September 11 - The price of diesel|October 17-18 - Widespread rioting|October 25 - Brazil|November 13 - All US flights|February 6-22 - The 2026 Winter Olympics|Dolly Parton , who rose|Actress Hayden Panettiere|Chuck Norris , the martial arts""".split("|")
+CNN_ONLY = """2026 In Review Fast Facts|Updated Dec 18, 2026|December 10 - Israeli Prime Minister Benjamin Netanyahu is ousted|November 12 - Nvidia CEO Jensen Huang|January 3 - President Donald Trump announces|January 7 - A 10-year veteran officer|January 24 - Federal immigration agents|January 8 - Iranian authorities impose|February 1 - Nancy Guthrie|February 14 - A partial government shutdown|February 19 - Andrew Mountbatten-Windsor|February 20 - The Supreme Court rules|February 28 - Joint US-Israeli attacks|February 28 - Trump announces|March 8 - Iran|March 31 - US gas prices|April 1 - Four astronauts lift off|April 27 - Britain|May 15 - The Ministry of Public Health|May 23 - A gas explosion|June 8 - An earthquake of magnitude 7.8|June 12 - Elon Musk|June 13 - The New York Knicks|June 22 - Keir Starmer|June 24 - Two major back-to-back|July 7 - Lorenzo Salgado|July 13 - Joan Sebastian|July 7 - The US military launches|July 19 - Spain defeats Argentina|July 21 - Defense Secretary Hegseth testifies|August 10 - A 7.4 magnitude|August 26 - A landslide strikes|September 11 - The price of diesel|October 17-18 - Widespread rioting|October 25 - Brazil|November 13 - All US flights|February 6-22 - The 2026 Winter Olympics|Dolly Parton , who rose|Actress Hayden Panettiere|Chuck Norris , the martial arts""".split("|")
 files["cnn-2026-in-review.txt"] = {"kind": "page", "download": "cnn-2026-in-review.html", "from": "2026 In Review Fast Facts", "to": "November 1 - The New York City Marathon", "only": CNN_ONLY}
 files["google-year-in-search-2026-us.txt"] = {"kind": "page", "download": "google-year-in-search-2026-us.html", "from": "Year in Search 2026", "to": "1. Grand Theft Auto VI"}
 files["onclusive-top-news-stories-2026.txt"] = {"kind": "page", "download": "onclusive-top-news-stories-2026.html", "from": "Top news stories 2026 vs 2025: how", "to": "Four stories entered",
@@ -77,7 +81,14 @@ files["time-person-of-the-year-2026.txt"] = {"kind": "page", "download": "time-p
     "only": ["Why Dario Amodei Is TIME", "What is increasingly certain", "Since Charles Lindbergh"]}
 files["today-time-person-of-the-year-2026.txt"] = {"kind": "page", "download": "today-time-poy-2026.html", "from": "TODAY exclusively revealed Dec. 10", "to": "Martin Schoeller for TIME @martinschoeller Now Claude",
     "only": ["TODAY exclusively revealed Dec. 10", "Martin Schoeller for TIME @martinschoeller Now Claude"]}
-json.dump({"downloaded": "2026-12-10, about 13:05 to 13:21 UTC, by the repo's fetch-files workflow on a GitHub runner", "files": files},
+AFP_ONLY = ["PARIS: War in the Middle East", "US captures Maduro", "Three days into the new year", "Middle East war", "The year opened in the Middle East",
+            "As 2026 drew to a close, Israeli Prime Minister", "Artemis II", "Four NASA astronauts blasted off", "Ebola", "By November the outbreak passed",
+            "World Cup", "The men’s football World Cup came", "Heatwaves and wildfires", "The European summer brought", "Nepal-Tibet floods",
+            "On August 26 a high-altitude", "AI out of control?", "The artificial intelligence revolution gathered pace", "The sector suffered a fresh blow",
+            "Gen Z protests", "In France, mass protests nationwide", "There was unrest on a smaller scale", "Reversals for the right", "American voters battered",
+            "Democrats took control of Congress", "Hungary’s Viktor Orban", "And in Brazil, leftist President"]
+files["afp-ten-events-that-defined-2026.txt"] = {"kind": "page", "download": "afp-ten-events-that-defined-2026.html", "from": "By", "to": "Read Also", "only": AFP_ONLY}
+json.dump({"downloaded": "2026-12-20, about 14:02 to 14:08 UTC, by the repo's fetch-files workflow on a GitHub runner", "files": files},
           open(FOLDER + "/sources.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 for f in os.listdir(FOLDER + "/sources") if os.path.isdir(FOLDER + "/sources") else []:
     if f != "README.md":
@@ -117,13 +128,14 @@ exec(open(FOLDER + "/author.py", encoding="utf-8").read())
 lists = [
  {"id": "wikipedia", "publisher": "Wikipedia", "name": "Wikipedia, article \"2026\": the lead section and the captions of its lead pictures", "file": N["W"]},
  {"id": "wikipedia_us", "publisher": "Wikipedia", "name": "Wikipedia, article \"2026 in the United States\": the lead section", "file": N["us"]},
- {"id": "cnn", "publisher": "CNN", "name": "CNN Editorial Research, \"2026 In Review Fast Facts\" (updated 1 December 2026)", "file": N["CNN"]},
+ {"id": "cnn", "publisher": "CNN", "name": "CNN Editorial Research, \"2026 In Review Fast Facts\" (updated 18 December 2026)", "file": N["CNN"]},
  {"id": "google", "publisher": "Google", "name": "Google, \"Year in Search 2026\", United States: the Overall and News top tens and the number one of every other list", "file": N["G"]},
  {"id": "onclusive", "publisher": "Onclusive", "name": "Onclusive, \"Media Wrapped 2026\": the six global stories with the most media mentions, as summarised on its blog", "file": N["ONC"]},
+ {"id": "afp", "publisher": "AFP", "name": "AFP, \"Ten events that defined 2026\" (26 November 2026), as published by Business Recorder", "file": N["AFP"]},
  {"id": "time", "publisher": "TIME", "name": "TIME, \"Why Dario Amodei Is TIME's 2026 Person of the Year\" (10 December 2026)", "file": N["TIME"]},
 ]
 doc = {"what": "The fact sheet of the story-of-2026 experiment: stories of 2026 that at least two published year-end lists name, each with facts checked against the files in sources/. See README-story.md.",
-       "as_of": "2026-12-10", "as_of_words": "10 December 2026", "lists": lists, "stories": S}
+       "as_of": "2026-12-20", "as_of_words": "20 December 2026", "lists": lists, "stories": S}
 json.dump(doc, open(FOLDER + "/stories.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 for e in ERR: print("LOCATOR:", e)
 import story
