@@ -1,0 +1,16 @@
+{
+ "what": "Chart coaches on both sides, no AI. Built by fiesta.py.",
+ "games": 2000,
+ "teams": [
+  "2026 Utah",
+  "2026 Miami"
+ ],
+ "wins": [
+  766,
+  1234
+ ],
+ "average_score": [
+  29.4,
+  33.8
+ ]
+}

@@ -71,3 +71,10 @@ and decision, replayable), `game-N-calls.json` (every call: prompt tail, reply, 
 ## Free checks
 `python3 experiments/football/season2026.py` (the three sources agree, the ratings are what the sources give),
 `python3 experiments/cfp/test_fiesta.py` and the dry run in `fiesta.py`'s docstring. None calls a model.
+
+## Opponent set (Dec 19 2026, 11:25 PM Central)
+Miami beat Texas Tech 35-33 in double overtime in the first round on Dec 19 (final on ESPN's schedule and scoreboard
+and on Wikipedia's 2026-27 College Football Playoff and 2026 Fiesta Bowl pages; copies in
+`experiments/football/sources/2026/first-round/`). `fiesta.json` now names Miami (2390) and was pinned. The ratings
+were not rebuilt: they are the Dec 10 ratings above (Utah 766, Miami 1,234 of 2,000 chart-coach games, average 29-34).
+The run: `fiesta-1`, Daniel's OK on Dec 10 2026 ("Run and narrate").
