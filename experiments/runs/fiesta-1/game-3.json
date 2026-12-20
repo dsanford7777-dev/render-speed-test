@@ -1,0 +1,2077 @@
+{
+ "rules_version": "1",
+ "seed": "1230-game-3",
+ "teams": [
+  "2026 Utah",
+  "2026 Miami"
+ ],
+ "score": [
+  45,
+  28
+ ],
+ "winner": 0,
+ "winner_name": "2026 Utah",
+ "overtimes": 0,
+ "received_first": 1,
+ "overtime_first": null,
+ "drives": [
+  {
+   "n": 1,
+   "offense": 1,
+   "clock": "Q1 14:55",
+   "start": 75,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "normal",
+    "defense": "balanced"
+   },
+   "edge": 5.97,
+   "edge_parts": {
+    "units": 7.0,
+    "fit": -1.03,
+    "guess": 0.0,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 70,
+     "type": "fourth down",
+     "to_go": 5,
+     "call": "punt",
+     "net": 46
+    }
+   ],
+   "result": "punt",
+   "points": 0,
+   "end_clock": "Q1 13:52",
+   "score": [
+    0,
+    0
+   ]
+  },
+  {
+   "n": 2,
+   "offense": 0,
+   "clock": "Q1 13:52",
+   "start": 76,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "normal",
+    "defense": "balanced"
+   },
+   "edge": 3.68,
+   "edge_parts": {
+    "units": 3.7,
+    "fit": -0.02,
+    "guess": 0.0,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 78,
+     "type": "fourth down",
+     "to_go": 12,
+     "call": "punt",
+     "net": 42
+    }
+   ],
+   "result": "punt",
+   "points": 0,
+   "end_clock": "Q1 12:35",
+   "score": [
+    0,
+    0
+   ]
+  },
+  {
+   "n": 3,
+   "offense": 1,
+   "clock": "Q1 12:35",
+   "start": 64,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "normal",
+    "defense": "balanced"
+   },
+   "edge": 5.97,
+   "edge_parts": {
+    "units": 7.0,
+    "fit": -1.03,
+    "guess": 0.0,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 64,
+     "type": "first down",
+     "yards": 32
+    },
+    {
+     "from": 32,
+     "type": "first down",
+     "yards": 19
+    },
+    {
+     "from": 13,
+     "type": "touchdown",
+     "yards": 13
+    }
+   ],
+   "result": "touchdown",
+   "points": 7,
+   "try": {
+    "call": "kick",
+    "good": true
+   },
+   "end_clock": "Q1 9:42",
+   "score": [
+    0,
+    7
+   ]
+  },
+  {
+   "n": 4,
+   "offense": 0,
+   "clock": "Q1 9:30",
+   "start": 82,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "normal",
+    "defense": "balanced"
+   },
+   "edge": 3.68,
+   "edge_parts": {
+    "units": 3.7,
+    "fit": -0.02,
+    "guess": 0.0,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 82,
+     "type": "first down",
+     "yards": 14
+    },
+    {
+     "from": 68,
+     "type": "first down",
+     "yards": 18
+    },
+    {
+     "from": 52,
+     "type": "fourth down",
+     "to_go": 12,
+     "call": "punt",
+     "net": 34
+    }
+   ],
+   "result": "punt",
+   "points": 0,
+   "end_clock": "Q1 6:43",
+   "score": [
+    0,
+    7
+   ]
+  },
+  {
+   "n": 5,
+   "offense": 1,
+   "clock": "Q1 6:43",
+   "start": 82,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "slow",
+    "defense": "balanced"
+   },
+   "edge": 5.97,
+   "edge_parts": {
+    "units": 7.0,
+    "fit": -1.03,
+    "guess": 0.0,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 82,
+     "type": "first down",
+     "yards": 12
+    },
+    {
+     "from": 70,
+     "type": "first down",
+     "yards": 14
+    },
+    {
+     "from": 56,
+     "type": "first down",
+     "yards": 14
+    },
+    {
+     "from": 42,
+     "type": "first down",
+     "yards": 15
+    },
+    {
+     "from": 27,
+     "type": "first down",
+     "yards": 10
+    },
+    {
+     "from": 17,
+     "type": "first down",
+     "yards": 13
+    },
+    {
+     "from": 4,
+     "type": "touchdown",
+     "yards": 4
+    }
+   ],
+   "result": "touchdown",
+   "points": 7,
+   "try": {
+    "call": "kick",
+    "good": true
+   },
+   "end_clock": "Q2 13:43",
+   "score": [
+    0,
+    14
+   ]
+  },
+  {
+   "n": 6,
+   "offense": 0,
+   "clock": "Q2 13:38",
+   "start": 75,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "normal",
+    "defense": "balanced"
+   },
+   "edge": 3.68,
+   "edge_parts": {
+    "units": 3.7,
+    "fit": -0.02,
+    "guess": 0.0,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 66,
+     "type": "fourth down",
+     "to_go": 1,
+     "call": "go",
+     "good": true,
+     "yards": 9
+    },
+    {
+     "from": 57,
+     "type": "first down",
+     "yards": 13
+    },
+    {
+     "from": 44,
+     "type": "long touchdown",
+     "yards": 44
+    }
+   ],
+   "result": "touchdown",
+   "points": 7,
+   "try": {
+    "call": "kick",
+    "good": true
+   },
+   "end_clock": "Q2 10:30",
+   "score": [
+    7,
+    14
+   ]
+  },
+  {
+   "n": 7,
+   "offense": 1,
+   "clock": "Q2 10:18",
+   "start": 67,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "slow",
+    "defense": "balanced"
+   },
+   "edge": 5.97,
+   "edge_parts": {
+    "units": 7.0,
+    "fit": -1.03,
+    "guess": 0.0,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 62,
+     "type": "fourth down",
+     "to_go": 5,
+     "call": "go",
+     "good": true,
+     "yards": 5
+    },
+    {
+     "from": 57,
+     "type": "first down",
+     "yards": 23
+    },
+    {
+     "from": 34,
+     "type": "first down",
+     "yards": 30
+    },
+    {
+     "from": 4,
+     "type": "touchdown",
+     "yards": 4
+    }
+   ],
+   "result": "touchdown",
+   "points": 7,
+   "try": {
+    "call": "kick",
+    "good": true
+   },
+   "end_clock": "Q2 5:02",
+   "score": [
+    7,
+    21
+   ]
+  },
+  {
+   "n": 8,
+   "offense": 0,
+   "clock": "Q2 4:57",
+   "start": 75,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "normal",
+    "defense": "balanced"
+   },
+   "edge": 3.68,
+   "edge_parts": {
+    "units": 3.7,
+    "fit": -0.02,
+    "guess": 0.0,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 72,
+     "type": "fourth down",
+     "to_go": 7,
+     "call": "go",
+     "good": true,
+     "yards": 11
+    },
+    {
+     "from": 61,
+     "type": "first down",
+     "yards": 13
+    },
+    {
+     "from": 48,
+     "type": "first down",
+     "yards": 10
+    },
+    {
+     "from": 38,
+     "type": "first down",
+     "yards": 16
+    },
+    {
+     "from": 22,
+     "type": "first down",
+     "yards": 13
+    },
+    {
+     "type": "field goal on the last play",
+     "distance": 26,
+     "good": true
+    }
+   ],
+   "result": "field goal",
+   "points": 3,
+   "end_clock": "Q2 0:00",
+   "score": [
+    10,
+    21
+   ]
+  },
+  {
+   "n": 9,
+   "offense": 0,
+   "clock": "Q3 14:55",
+   "start": 75,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "normal",
+    "defense": "balanced"
+   },
+   "edge": 3.68,
+   "edge_parts": {
+    "units": 3.7,
+    "fit": -0.02,
+    "guess": 0.0,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 75,
+     "type": "first down",
+     "yards": 14
+    },
+    {
+     "from": 61,
+     "type": "first down",
+     "yards": 14
+    },
+    {
+     "from": 47,
+     "type": "touchdown",
+     "yards": 47
+    }
+   ],
+   "result": "touchdown",
+   "points": 7,
+   "try": {
+    "call": "kick",
+    "good": true
+   },
+   "end_clock": "Q3 12:04",
+   "score": [
+    17,
+    21
+   ]
+  },
+  {
+   "n": 10,
+   "offense": 1,
+   "clock": "Q3 11:52",
+   "start": 79,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "slow",
+    "defense": "run"
+   },
+   "edge": 7.27,
+   "edge_parts": {
+    "units": 7.0,
+    "fit": -1.03,
+    "guess": 1.3,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 79,
+     "type": "first down",
+     "yards": 17
+    },
+    {
+     "from": 62,
+     "type": "first down",
+     "yards": 20
+    },
+    {
+     "from": 34,
+     "type": "fourth down",
+     "to_go": 2,
+     "call": "go",
+     "good": false
+    }
+   ],
+   "result": "turnover on downs",
+   "points": 0,
+   "end_clock": "Q3 8:13",
+   "score": [
+    17,
+    21
+   ]
+  },
+  {
+   "n": 11,
+   "offense": 0,
+   "clock": "Q3 8:13",
+   "start": 66,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "normal",
+    "defense": "balanced"
+   },
+   "edge": 3.68,
+   "edge_parts": {
+    "units": 3.7,
+    "fit": -0.02,
+    "guess": 0.0,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 66,
+     "type": "first down",
+     "yards": 10
+    },
+    {
+     "from": 56,
+     "type": "first down",
+     "yards": 21
+    },
+    {
+     "from": 35,
+     "type": "first down",
+     "yards": 13
+    },
+    {
+     "from": 22,
+     "type": "first down",
+     "yards": 12
+    },
+    {
+     "from": 10,
+     "type": "touchdown",
+     "yards": 10
+    }
+   ],
+   "result": "touchdown",
+   "points": 7,
+   "try": {
+    "call": "kick",
+    "good": true
+   },
+   "end_clock": "Q3 3:18",
+   "score": [
+    24,
+    21
+   ]
+  },
+  {
+   "n": 12,
+   "offense": 1,
+   "clock": "Q3 3:13",
+   "start": 75,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "normal",
+    "defense": "balanced"
+   },
+   "edge": 5.97,
+   "edge_parts": {
+    "units": 7.0,
+    "fit": -1.03,
+    "guess": 0.0,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 75,
+     "type": "first down",
+     "yards": 34
+    },
+    {
+     "from": 36,
+     "type": "fourth down",
+     "to_go": 5,
+     "call": "go",
+     "good": false
+    }
+   ],
+   "result": "turnover on downs",
+   "points": 0,
+   "end_clock": "Q3 1:16",
+   "score": [
+    24,
+    21
+   ]
+  },
+  {
+   "n": 13,
+   "offense": 0,
+   "clock": "Q3 1:16",
+   "start": 64,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "normal",
+    "defense": "balanced"
+   },
+   "edge": 3.68,
+   "edge_parts": {
+    "units": 3.7,
+    "fit": -0.02,
+    "guess": 0.0,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 64,
+     "type": "first down",
+     "yards": 11
+    },
+    {
+     "from": 53,
+     "type": "first down",
+     "yards": 25
+    },
+    {
+     "from": 28,
+     "type": "first down",
+     "yards": 14
+    },
+    {
+     "from": 14,
+     "type": "touchdown",
+     "yards": 14
+    }
+   ],
+   "result": "touchdown",
+   "points": 7,
+   "try": {
+    "call": "kick",
+    "good": true
+   },
+   "end_clock": "Q4 12:20",
+   "score": [
+    31,
+    21
+   ]
+  },
+  {
+   "n": 14,
+   "offense": 1,
+   "clock": "Q4 12:15",
+   "start": 75,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "normal",
+    "defense": "balanced"
+   },
+   "edge": 5.97,
+   "edge_parts": {
+    "units": 7.0,
+    "fit": -1.03,
+    "guess": 0.0,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 75,
+     "type": "turnover",
+     "at": 80
+    }
+   ],
+   "result": "turnover",
+   "points": 0,
+   "end_clock": "Q4 11:21",
+   "score": [
+    31,
+    21
+   ]
+  },
+  {
+   "n": 15,
+   "offense": 0,
+   "clock": "Q4 11:21",
+   "start": 20,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "normal",
+    "defense": "balanced"
+   },
+   "edge": 3.68,
+   "edge_parts": {
+    "units": 3.7,
+    "fit": -0.02,
+    "guess": 0.0,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 20,
+     "type": "touchdown",
+     "yards": 20
+    }
+   ],
+   "result": "touchdown",
+   "points": 7,
+   "try": {
+    "call": "kick",
+    "good": true
+   },
+   "end_clock": "Q4 10:27",
+   "score": [
+    38,
+    21
+   ]
+  },
+  {
+   "n": 16,
+   "offense": 1,
+   "clock": "Q4 10:22",
+   "start": 75,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "hurry",
+    "defense": "balanced"
+   },
+   "edge": 3.97,
+   "edge_parts": {
+    "units": 7.0,
+    "fit": -1.03,
+    "guess": 0.0,
+    "hurry": -2.0
+   },
+   "series": [
+    {
+     "from": 75,
+     "type": "first down",
+     "yards": 30
+    },
+    {
+     "from": 45,
+     "type": "first down",
+     "yards": 12
+    },
+    {
+     "from": 33,
+     "type": "first down",
+     "yards": 13
+    },
+    {
+     "from": 20,
+     "type": "first down",
+     "yards": 11
+    },
+    {
+     "from": 9,
+     "type": "touchdown",
+     "yards": 9
+    }
+   ],
+   "result": "touchdown",
+   "points": 7,
+   "try": {
+    "call": "kick",
+    "good": true
+   },
+   "end_clock": "Q4 7:25",
+   "score": [
+    38,
+    28
+   ]
+  },
+  {
+   "n": 17,
+   "offense": 0,
+   "clock": "Q4 7:20",
+   "start": 75,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "normal",
+    "defense": "balanced"
+   },
+   "edge": 3.68,
+   "edge_parts": {
+    "units": 3.7,
+    "fit": -0.02,
+    "guess": 0.0,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 75,
+     "type": "first down",
+     "yards": 13
+    },
+    {
+     "from": 62,
+     "type": "first down",
+     "yards": 10
+    },
+    {
+     "from": 52,
+     "type": "first down",
+     "yards": 16
+    },
+    {
+     "from": 36,
+     "type": "first down",
+     "yards": 13
+    },
+    {
+     "from": 23,
+     "type": "first down",
+     "yards": 16
+    },
+    {
+     "from": 7,
+     "type": "touchdown",
+     "yards": 7
+    }
+   ],
+   "result": "touchdown",
+   "points": 7,
+   "try": {
+    "call": "kick",
+    "good": true
+   },
+   "end_clock": "Q4 1:33",
+   "score": [
+    45,
+    28
+   ]
+  },
+  {
+   "n": 18,
+   "offense": 1,
+   "clock": "Q4 1:21",
+   "start": 68,
+   "calls": {
+    "approach": "pass",
+    "tempo": "hurry",
+    "defense": "pass"
+   },
+   "edge": -0.49,
+   "edge_parts": {
+    "units": 7.0,
+    "fit": -1.49,
+    "guess": -4.0,
+    "hurry": -2.0
+   },
+   "series": [
+    {
+     "from": 68,
+     "type": "first down",
+     "yards": 13
+    },
+    {
+     "from": 46,
+     "type": "fourth down",
+     "to_go": 1,
+     "call": "go",
+     "good": false
+    }
+   ],
+   "result": "turnover on downs",
+   "points": 0,
+   "end_clock": "Q4 0:13",
+   "score": [
+    45,
+    28
+   ]
+  },
+  {
+   "n": 19,
+   "offense": 0,
+   "clock": "Q4 0:13",
+   "start": 54,
+   "calls": {
+    "approach": "run",
+    "tempo": "slow",
+    "defense": "balanced"
+   },
+   "edge": 1.16,
+   "edge_parts": {
+    "units": 3.7,
+    "fit": -2.54,
+    "guess": 0.0,
+    "hurry": -0.0
+   },
+   "series": [],
+   "result": "end of game",
+   "points": 0,
+   "end_clock": "Q4 0:00",
+   "score": [
+    45,
+    28
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "n": 1,
+   "team": 1,
+   "kind": "drive",
+   "clock": "Q1 14:55",
+   "score": [
+    0,
+    0
+   ],
+   "call": {
+    "approach": "balanced",
+    "tempo": "normal"
+   },
+   "why": "Balanced has the lowest fit penalty (1.0) and avoids any negative guess penalty on the opening drive.",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 2,
+   "team": 0,
+   "kind": "defense",
+   "clock": "Q1 14:55",
+   "score": [
+    0,
+    0
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "Keying on balanced avoids any guess-related edge swing to the offense regardless of their unknown call, maximizing expected edge for this first drive.",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 3,
+   "team": 1,
+   "kind": "fourth_down",
+   "clock": "Q1 14:00",
+   "score": [
+    0,
+    0
+   ],
+   "call": {
+    "call": "punt"
+   },
+   "why": "On fourth and five from our own 30 early in a tied game, punting pins Utah deep rather than risking giving them the ball in field goal range.",
+   "fallback": false,
+   "yards_to_goal": 70,
+   "to_go": 5,
+   "field_goal_distance": 87
+  },
+  {
+   "n": 4,
+   "team": 0,
+   "kind": "drive",
+   "clock": "Q1 13:52",
+   "score": [
+    0,
+    0
+   ],
+   "call": {
+    "tempo": "normal",
+    "approach": "balanced"
+   },
+   "why": "Balanced approach gives zero fit penalty on this first drive while normal tempo avoids unnecessary hurry costs with ample time left.",
+   "fallback": false,
+   "yards_to_goal": 76
+  },
+  {
+   "n": 5,
+   "team": 1,
+   "kind": "defense",
+   "clock": "Q1 13:52",
+   "score": [
+    0,
+    0
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "Utah has zero fit penalty on balanced (0.559 run share), making balanced their most likely and efficient call, and keying balanced avoids giving them a +1.3 or +4 edge.",
+   "fallback": false,
+   "yards_to_goal": 76
+  },
+  {
+   "n": 6,
+   "team": 0,
+   "kind": "fourth_down",
+   "clock": "Q1 12:43",
+   "score": [
+    0,
+    0
+   ],
+   "call": {
+    "call": "punt"
+   },
+   "why": "Fourth and 12 from my own 22 is far too long to convert, and a 95-yard field goal is impossible, so punting is the only sensible choice.",
+   "fallback": false,
+   "yards_to_goal": 78,
+   "to_go": 12,
+   "field_goal_distance": 95
+  },
+  {
+   "n": 7,
+   "team": 1,
+   "kind": "drive",
+   "clock": "Q1 12:35",
+   "score": [
+    0,
+    0
+   ],
+   "call": {
+    "approach": "balanced",
+    "tempo": "normal"
+   },
+   "why": "Balanced minimizes our fit penalty at 1.0 while normal tempo avoids any hurry penalty early in a tied game.",
+   "fallback": false,
+   "yards_to_goal": 64
+  },
+  {
+   "n": 8,
+   "team": 0,
+   "kind": "defense",
+   "clock": "Q1 12:35",
+   "score": [
+    0,
+    0
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "Keying balanced on this early first-quarter drive avoids the risk of a 4-point edge swing either way since the opponent's call is unknown and both teams are even in situational ratings.",
+   "fallback": false,
+   "yards_to_goal": 64
+  },
+  {
+   "n": 9,
+   "team": 1,
+   "kind": "after_td",
+   "clock": "Q1 9:42",
+   "score": [
+    0,
+    6
+   ],
+   "call": {
+    "call": "kick"
+   },
+   "why": "Early in the first quarter, taking the near-certain extra point to go up 7-0 is better than risking a two-point conversion.",
+   "fallback": false
+  },
+  {
+   "n": 10,
+   "team": 0,
+   "kind": "drive",
+   "clock": "Q1 9:30",
+   "score": [
+    0,
+    7
+   ],
+   "call": {
+    "tempo": "normal",
+    "approach": "balanced"
+   },
+   "why": "Balanced maximizes edge via zero fit penalty matching our 0.559 run share and staff, avoids guess variance, and normal tempo preserves clock early in Q1 while down 7-0 with strong starting field position at 82 yards out.",
+   "fallback": false,
+   "yards_to_goal": 82
+  },
+  {
+   "n": 11,
+   "team": 1,
+   "kind": "defense",
+   "clock": "Q1 9:30",
+   "score": [
+    0,
+    7
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "Utah has a 0.0 fit penalty on balanced compared to 2.5 on run or pass, so keying balanced avoids giving them a free +1.3 edge if they stick to their optimal approach.",
+   "fallback": false,
+   "yards_to_goal": 82
+  },
+  {
+   "n": 12,
+   "team": 0,
+   "kind": "fourth_down",
+   "clock": "Q1 6:51",
+   "score": [
+    0,
+    7
+   ],
+   "call": {
+    "call": "punt"
+   },
+   "why": "On fourth and 12 with a low +3.7 edge, go for it has only about 25-35% conversion odds (even adjusted for edge), and a failed attempt gives Miami the ball at our 48 with plenty of time left to score; field goal from 52 yards is only ~42% makeable with average units; punting nets 38 yards and sets up a better field position for Utah's defense while keeping the game under control down 7-0.",
+   "fallback": false,
+   "yards_to_goal": 52,
+   "to_go": 12,
+   "field_goal_distance": 69
+  },
+  {
+   "n": 13,
+   "team": 1,
+   "kind": "drive",
+   "clock": "Q1 6:43",
+   "score": [
+    0,
+    7
+   ],
+   "call": {
+    "approach": "balanced",
+    "tempo": "slow"
+   },
+   "why": "Balanced minimizes our fit penalty at 1.0 while avoiding any negative defensive guess, and slow tempo costs nothing while protecting our 7-0 lead from 82 yards out.",
+   "fallback": false,
+   "yards_to_goal": 82
+  },
+  {
+   "n": 14,
+   "team": 0,
+   "kind": "defense",
+   "clock": "Q1 6:43",
+   "score": [
+    0,
+    7
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "Miami's low fit penalty on balanced makes it their most likely call; keying balanced gives them zero guess adjustment regardless of their approach, minimizing their edge more reliably than risking a 4-point on if they call run or pass.",
+   "fallback": false,
+   "yards_to_goal": 82
+  },
+  {
+   "n": 15,
+   "team": 1,
+   "kind": "after_td",
+   "clock": "Q2 13:43",
+   "score": [
+    0,
+    13
+   ],
+   "call": {
+    "call": "kick"
+   },
+   "why": "Up 13-0 early in the second quarter, taking the high-percentage extra point to go up two full touchdowns is the optimal play.",
+   "fallback": false
+  },
+  {
+   "n": 16,
+   "team": 0,
+   "kind": "drive",
+   "clock": "Q2 13:38",
+   "score": [
+    0,
+    14
+   ],
+   "call": {
+    "approach": "balanced",
+    "tempo": "normal"
+   },
+   "why": "Balanced is the only zero-fit call and Miami has keyed balanced every drive, so it keeps the full +3.7 edge without burning clock or paying a hurry penalty while only down 14 early in the second quarter.",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 17,
+   "team": 1,
+   "kind": "defense",
+   "clock": "Q2 13:38",
+   "score": [
+    0,
+    14
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "Utah has a 0.0 fit penalty for balanced and has called it on both prior drives, so keying balanced prevents giving them a +1.3 edge bonus while protecting our 14-0 lead.",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 18,
+   "team": 0,
+   "kind": "fourth_down",
+   "clock": "Q2 12:31",
+   "score": [
+    0,
+    14
+   ],
+   "call": {
+    "call": "go"
+   },
+   "why": "Fourth-and-1 converts often enough with a positive edge that keeping the drive is better than a long field goal or a punt, even though a miss would give Miami a short field.",
+   "fallback": false,
+   "yards_to_goal": 66,
+   "to_go": 1,
+   "field_goal_distance": 83
+  },
+  {
+   "n": 19,
+   "team": 0,
+   "kind": "after_td",
+   "clock": "Q2 10:30",
+   "score": [
+    6,
+    14
+   ],
+   "call": {
+    "call": "kick"
+   },
+   "why": "Trailing by only 8 points early in the second quarter, kicking for 1 point is nearly 100% successful with average special teams, keeping the game within 7 points rather than risking a 14-point deficit on a low-probability two-point conversion.",
+   "fallback": false
+  },
+  {
+   "n": 20,
+   "team": 1,
+   "kind": "drive",
+   "clock": "Q2 10:18",
+   "score": [
+    7,
+    14
+   ],
+   "call": {
+    "approach": "balanced",
+    "tempo": "slow"
+   },
+   "why": "Balanced maximizes our base edge at +6.0 while protecting against any defensive guess, and slow tempo costs no edge while bleeding clock to protect our 14-7 lead.",
+   "fallback": false,
+   "yards_to_goal": 67
+  },
+  {
+   "n": 21,
+   "team": 0,
+   "kind": "defense",
+   "clock": "Q2 10:18",
+   "score": [
+    7,
+    14
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "Keying balanced gives expected guess of 0 with no risk of negative adjustment since their call is unknown, and it also has the lowest fit penalty (1.0) among their options.",
+   "fallback": false,
+   "yards_to_goal": 67
+  },
+  {
+   "n": 22,
+   "team": 1,
+   "kind": "fourth_down",
+   "clock": "Q2 9:01",
+   "score": [
+    7,
+    14
+   ],
+   "call": {
+    "call": "go"
+   },
+   "why": "With a +6.0 drive edge and a slight staff advantage, converting 4th-and-5 at the 62-yard line keeps a high-expected-value drive alive and outweighs the modest field position cost of a failed try.",
+   "fallback": false,
+   "yards_to_goal": 62,
+   "to_go": 5,
+   "field_goal_distance": 79
+  },
+  {
+   "n": 23,
+   "team": 1,
+   "kind": "after_td",
+   "clock": "Q2 5:02",
+   "score": [
+    7,
+    20
+   ],
+   "call": {
+    "call": "kick"
+   },
+   "why": "Take the high-percentage extra point to secure a two-touchdown 21-7 lead in the second quarter.",
+   "fallback": false
+  },
+  {
+   "n": 24,
+   "team": 0,
+   "kind": "drive",
+   "clock": "Q2 4:57",
+   "score": [
+    7,
+    21
+   ],
+   "call": {
+    "tempo": "normal",
+    "approach": "balanced"
+   },
+   "why": "Balanced maximizes edge (no fit penalty of 2.5 or guess of 1.3) while normal tempo avoids 2-point hurry cost since pace is 71.7 plays/game.",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 25,
+   "team": 1,
+   "kind": "defense",
+   "clock": "Q2 4:57",
+   "score": [
+    7,
+    21
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "Utah has a 0.0 fit penalty on balanced and has called it on every drive so far, so keying balanced avoids giving them a free +1.3 edge bonus while still holding any 2.5-penalty run or pass switch to a +1.2 edge.",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 26,
+   "team": 0,
+   "kind": "fourth_down",
+   "clock": "Q2 4:01",
+   "score": [
+    7,
+    21
+   ],
+   "call": {
+    "call": "go"
+   },
+   "why": "Field goal from 89 yards has near-zero success probability with average special teams so will almost certainly fail and hand Miami the ball back; a punt nets 38 yards placing Miami at 34 yards out which is an excellent starting position for their strong offense to score and extend the lead, but going for it on fourth-and-seven at +3.7 edge gives a realistic chance to convert and move the chains cl",
+   "fallback": false,
+   "yards_to_goal": 72,
+   "to_go": 7,
+   "field_goal_distance": 89
+  },
+  {
+   "n": 27,
+   "team": 0,
+   "kind": "drive",
+   "clock": "Q3 14:55",
+   "score": [
+    10,
+    21
+   ],
+   "call": {
+    "approach": "balanced",
+    "tempo": "normal"
+   },
+   "why": "Balanced is the only zero-fit call, Miami has keyed balanced all game so a run or pass call only pays the 2.5 fit tax, and down 11 with a full half left there is no reason to spend 2 edge points on hurry.",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 28,
+   "team": 1,
+   "kind": "defense",
+   "clock": "Q3 14:55",
+   "score": [
+    10,
+    21
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "Utah has a zero fit penalty on balanced and has called it on every drive so far, so keying balanced caps their edge at +3.7 and prevents giving them a +5.0 or +5.2 edge while protecting our 21-10 lead.",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 29,
+   "team": 0,
+   "kind": "after_td",
+   "clock": "Q3 12:04",
+   "score": [
+    16,
+    21
+   ],
+   "call": {
+    "call": "kick"
+   },
+   "why": "Trailing by 5 after a touchdown, kicking guarantees 17-21 (down 4) with ~96.5% success while going for two risks turnover at ~40-42% and leaves us down 3.",
+   "fallback": false
+  },
+  {
+   "n": 30,
+   "team": 1,
+   "kind": "drive",
+   "clock": "Q3 11:52",
+   "score": [
+    17,
+    21
+   ],
+   "call": {
+    "approach": "balanced",
+    "tempo": "slow"
+   },
+   "why": "Balanced minimizes our fit penalty to 1.0 while protecting against any defensive guess, and slow tempo drains extra clock at zero edge cost while protecting our 21-17 lead.",
+   "fallback": false,
+   "yards_to_goal": 79
+  },
+  {
+   "n": 31,
+   "team": 0,
+   "kind": "defense",
+   "clock": "Q3 11:52",
+   "score": [
+    17,
+    21
+   ],
+   "call": {
+    "call": "run"
+   },
+   "why": "Given that Miami has called balanced on every prior drive and their run share is near 0.5, keying on run maximizes guess advantage (1.3 points on vs 0 for balanced key) when they call balanced, improving overall edge against an offense rated 7.0 above our defense.",
+   "fallback": false,
+   "yards_to_goal": 79
+  },
+  {
+   "n": 32,
+   "team": 1,
+   "kind": "fourth_down",
+   "clock": "Q3 8:22",
+   "score": [
+    17,
+    21
+   ],
+   "call": {
+    "call": "go"
+   },
+   "why": "With a +7.3 drive edge and a staff rating advantage, converting fourth-and-2 is much more likely than a 51-yard field goal while carrying the same downside field position on a failure.",
+   "fallback": false,
+   "yards_to_goal": 34,
+   "to_go": 2,
+   "field_goal_distance": 51
+  },
+  {
+   "n": 33,
+   "team": 0,
+   "kind": "drive",
+   "clock": "Q3 8:13",
+   "score": [
+    17,
+    21
+   ],
+   "call": {
+    "tempo": "normal",
+    "approach": "balanced"
+   },
+   "why": "Calling balanced with normal tempo avoids the 2.5 fit penalty (run/pass) and 2-point hurry penalty while assuming defense keys balanced for a +3.7 edge.",
+   "fallback": false,
+   "yards_to_goal": 66
+  },
+  {
+   "n": 34,
+   "team": 1,
+   "kind": "defense",
+   "clock": "Q3 8:13",
+   "score": [
+    17,
+    21
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "Keying balanced is the Nash equilibrium and minimax defense here because it caps Utah's edge at +3.7 and avoids giving their 0.0-fit-penalty balanced offense a +1.3 guess bonus.",
+   "fallback": false,
+   "yards_to_goal": 66
+  },
+  {
+   "n": 35,
+   "team": 0,
+   "kind": "after_td",
+   "clock": "Q3 3:18",
+   "score": [
+    23,
+    21
+   ],
+   "call": {
+    "call": "kick"
+   },
+   "why": "Kicking the extra point secures a 3-point lead (24-21), which is safer with 3:18 remaining in the half and avoids the risk of failing the two-point conversion to trail by 1 point instead.",
+   "fallback": false
+  },
+  {
+   "n": 36,
+   "team": 1,
+   "kind": "drive",
+   "clock": "Q3 3:13",
+   "score": [
+    24,
+    21
+   ],
+   "call": {
+    "approach": "balanced",
+    "tempo": "normal"
+   },
+   "why": "With over 18 minutes left and only down three, balanced minimizes our fit penalty and avoids the four-point guess downside while normal tempo preserves clock without sacrificing edge.",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 37,
+   "team": 0,
+   "kind": "defense",
+   "clock": "Q3 3:13",
+   "score": [
+    24,
+    21
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "Miami has called balanced on every drive and that is also their best fit, and a balanced key cannot be exploited for the +4 opposite-guess bonus.",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 38,
+   "team": 1,
+   "kind": "fourth_down",
+   "clock": "Q3 1:24",
+   "score": [
+    24,
+    21
+   ],
+   "call": {
+    "call": "go"
+   },
+   "why": "With a +6.0 offense edge and a slight staff advantage, going for it on 4th and 5 has a much higher expected value than a low-percentage 53-yard field goal or a short-net punt.",
+   "fallback": false,
+   "yards_to_goal": 36,
+   "to_go": 5,
+   "field_goal_distance": 53
+  },
+  {
+   "n": 39,
+   "team": 0,
+   "kind": "drive",
+   "clock": "Q3 1:16",
+   "score": [
+    24,
+    21
+   ],
+   "call": {
+    "tempo": "normal",
+    "approach": "balanced"
+   },
+   "why": "To maximize edge by calling balanced (zero fit penalty, zero guess assuming defense keys balanced), normal tempo (no hurry penalty) for best scoring chance.",
+   "fallback": false,
+   "yards_to_goal": 64
+  },
+  {
+   "n": 40,
+   "team": 1,
+   "kind": "defense",
+   "clock": "Q3 1:16",
+   "score": [
+    24,
+    21
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "Utah has called balanced on every drive to exploit its 0.0 fit penalty, and keying balanced denies them the +1.3 edge bonus they would get against a run or pass key.",
+   "fallback": false,
+   "yards_to_goal": 64
+  },
+  {
+   "n": 41,
+   "team": 0,
+   "kind": "after_td",
+   "clock": "Q4 12:20",
+   "score": [
+    30,
+    21
+   ],
+   "call": {
+    "call": "kick"
+   },
+   "why": "Up 9 with 12:20 left, a near-automatic extra point is worth more expected points than a ~40% two-point try against a slightly better staff, and it pushes the lead to 10.",
+   "fallback": false
+  },
+  {
+   "n": 42,
+   "team": 1,
+   "kind": "drive",
+   "clock": "Q4 12:15",
+   "score": [
+    31,
+    21
+   ],
+   "call": {
+    "approach": "balanced",
+    "tempo": "normal"
+   },
+   "why": "With 12:15 left down 10, balanced minimizes the fit penalty at 1.0 and normal tempo avoids the 2-point hurry penalty so we maximize our edge (+6.0) on this must-score drive while still leaving plenty of time for another possession.",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 43,
+   "team": 0,
+   "kind": "defense",
+   "clock": "Q4 12:15",
+   "score": [
+    31,
+    21
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "Miami's low fit penalty for balanced (1.0) and high for run (3.5) suggests they will likely call balanced, so keying balanced guarantees 0 guess impact regardless of their call, while keying run or pass would yield +1.3 guess against balanced (Miami's probable approach), minimizing their edge.",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 44,
+   "team": 0,
+   "kind": "drive",
+   "clock": "Q4 11:21",
+   "score": [
+    31,
+    21
+   ],
+   "call": {
+    "tempo": "normal",
+    "approach": "balanced"
+   },
+   "why": "Balanced approach fits Utah's exact run share with zero penalty and neutral guess potential while normal tempo avoids hurry cost with 10-point lead and plenty of time remaining.",
+   "fallback": false,
+   "yards_to_goal": 20
+  },
+  {
+   "n": 45,
+   "team": 1,
+   "kind": "defense",
+   "clock": "Q4 11:21",
+   "score": [
+    31,
+    21
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "Utah has called balanced on every drive so far and has a 0.0 fit penalty on balanced, so keying balanced avoids giving them a free 1.3-point edge.",
+   "fallback": false,
+   "yards_to_goal": 20
+  },
+  {
+   "n": 46,
+   "team": 0,
+   "kind": "after_td",
+   "clock": "Q4 10:27",
+   "score": [
+    37,
+    21
+   ],
+   "call": {
+    "call": "kick"
+   },
+   "why": "Kicking guarantees an extra point to extend the 16-point lead to 17 with certainty, while going for two only provides a 0.84 expected point increase (42% chance of +2) compared to 1, making it lower-risk and higher-win-probability when leading significantly late in the game.",
+   "fallback": false
+  },
+  {
+   "n": 47,
+   "team": 1,
+   "kind": "drive",
+   "clock": "Q4 10:22",
+   "score": [
+    38,
+    21
+   ],
+   "call": {
+    "approach": "balanced",
+    "tempo": "hurry"
+   },
+   "why": "Down 17 with 10:22 left, we need hurry tempo to preserve clock for three possessions while balanced keeps our edge high and limits turnovers.",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 48,
+   "team": 0,
+   "kind": "defense",
+   "clock": "Q4 10:22",
+   "score": [
+    38,
+    21
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "Miami has called balanced on every drive so far and their fit penalty is lowest on balanced (1.0), so keying balanced minimizes their guess advantage (0) and accounts for their actual approach while keeping edge down without assuming an unlikely call.",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 49,
+   "team": 1,
+   "kind": "after_td",
+   "clock": "Q4 7:25",
+   "score": [
+    38,
+    27
+   ],
+   "call": {
+    "call": "kick"
+   },
+   "why": "Kicking the high-percentage extra point cuts the deficit to 10 so a touchdown and a field goal can tie the game, whereas a failed two-point try would leave us down 11 and still needing two scores with less margin for error.",
+   "fallback": false
+  },
+  {
+   "n": 50,
+   "team": 0,
+   "kind": "drive",
+   "clock": "Q4 7:20",
+   "score": [
+    38,
+    28
+   ],
+   "call": {
+    "tempo": "normal",
+    "approach": "balanced"
+   },
+   "why": "Balanced has zero fit penalty and normal tempo avoids hurry penalty to maximize edge for a high-percentage touchdown on this 75-yard drive while leading with time remaining.",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 51,
+   "team": 1,
+   "kind": "defense",
+   "clock": "Q4 7:20",
+   "score": [
+    38,
+    28
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "Utah has called balanced on all eight of its drives so far and has a 0.0 fit penalty for balanced, so keying balanced gives us the best chance to take 4 points off their edge.",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 52,
+   "team": 0,
+   "kind": "after_td",
+   "clock": "Q4 1:33",
+   "score": [
+    44,
+    28
+   ],
+   "call": {
+    "call": "kick"
+   },
+   "why": "Kicking the extra point guarantees a 45-28 victory without the risk of failing the two-point conversion.",
+   "fallback": false
+  },
+  {
+   "n": 53,
+   "team": 1,
+   "kind": "drive",
+   "clock": "Q4 1:21",
+   "score": [
+    45,
+    28
+   ],
+   "call": {
+    "approach": "pass",
+    "tempo": "hurry"
+   },
+   "why": "Trailing by 17 with only 81 seconds left, Miami must use hurry tempo and a pass approach to minimize clock burn per set of downs and maximize quick-strike scoring potential.",
+   "fallback": false,
+   "yards_to_goal": 68
+  },
+  {
+   "n": 54,
+   "team": 0,
+   "kind": "defense",
+   "clock": "Q4 1:21",
+   "score": [
+    45,
+    28
+   ],
+   "call": {
+    "call": "pass"
+   },
+   "why": "Down 17 with 81 seconds and 68 yards to go, Miami must throw to score quickly, so keying pass takes four points off their edge.",
+   "fallback": false,
+   "yards_to_goal": 68
+  },
+  {
+   "n": 55,
+   "team": 1,
+   "kind": "fourth_down",
+   "clock": "Q4 0:18",
+   "score": [
+    45,
+    28
+   ],
+   "call": {
+    "call": "go"
+   },
+   "why": "Down 17 with 18 seconds left, going for it on 4th and 1 is the only way to keep the possession alive and try to score.",
+   "fallback": false,
+   "yards_to_goal": 46,
+   "to_go": 1,
+   "field_goal_distance": 63
+  },
+  {
+   "n": 56,
+   "team": 0,
+   "kind": "drive",
+   "clock": "Q4 0:13",
+   "score": [
+    45,
+    28
+   ],
+   "call": {
+    "approach": "run",
+    "tempo": "slow"
+   },
+   "why": "Up 17 with 13 seconds from the 54, so the longest possible clock burn ends the game before Miami can get the ball.",
+   "fallback": false,
+   "yards_to_goal": 54
+  },
+  {
+   "n": 57,
+   "team": 1,
+   "kind": "defense",
+   "clock": "Q4 0:13",
+   "score": [
+    45,
+    28
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "Utah has called balanced on every drive so far with zero fit penalty, and the game is out of reach with 13 seconds left.",
+   "fallback": false,
+   "yards_to_goal": 54
+  }
+ ],
+ "notes": [],
+ "params": {
+  "half_seconds": 1800,
+  "approach_run_share": {
+   "run": 0.7,
+   "balanced": 0.56,
+   "pass": 0.42
+  },
+  "fit_points_per_share": 18.0,
+  "guess_points": 4.0,
+  "guess_vs_balanced": 1.3,
+  "hurry_penalty": [
+   [
+    75.0,
+    1.0
+   ],
+   [
+    70.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  "conv_logit0": 1.08,
+  "conv_logit_per_point": 0.056,
+  "conv_logit_approach": {
+   "run": 0.06,
+   "balanced": 0.0,
+   "pass": -0.085
+  },
+  "extra_yards_mean": {
+   "run": 6.0,
+   "balanced": 8.0,
+   "pass": 10.0
+  },
+  "turnover": {
+   "run": 0.033,
+   "balanced": 0.042,
+   "pass": 0.052
+  },
+  "turnover_per_point": -0.03,
+  "long_td": {
+   "run": 0.022,
+   "balanced": 0.029,
+   "pass": 0.037
+  },
+  "long_td_per_point": 0.04,
+  "togo_values": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   12,
+   15
+  ],
+  "togo_weights": {
+   "run": [
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    6,
+    3,
+    1
+   ],
+   "balanced": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    9,
+    9,
+    8,
+    8,
+    10,
+    4,
+    2
+   ],
+   "pass": [
+    7,
+    8,
+    8,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    14,
+    6,
+    3
+   ]
+  },
+  "series_seconds": {
+   "run": 71.0,
+   "balanced": 60.0,
+   "pass": 50.0
+  },
+  "tempo_mult": {
+   "hurry": 0.6,
+   "normal": 1.0,
+   "slow": 1.2
+  },
+  "go_base": [
+   [
+    1,
+    0.72
+   ],
+   [
+    2,
+    0.62
+   ],
+   [
+    3,
+    0.55
+   ],
+   [
+    4,
+    0.5
+   ],
+   [
+    5,
+    0.46
+   ],
+   [
+    6,
+    0.42
+   ],
+   [
+    7,
+    0.39
+   ],
+   [
+    8,
+    0.36
+   ],
+   [
+    9,
+    0.33
+   ],
+   [
+    10,
+    0.3
+   ],
+   [
+    12,
+    0.24
+   ],
+   [
+    15,
+    0.17
+   ]
+  ],
+  "go_logit_per_point": 0.03,
+  "staff_logit_per_point": 0.05,
+  "two_point_base": 0.42,
+  "fg_mid": 50.0,
+  "fg_scale": 6.0,
+  "fg_logit_per_st": 0.28,
+  "xp_base": 0.965,
+  "xp_per_st": 0.008,
+  "punt_net": 38.0,
+  "punt_sd": 8.0,
+  "punt_per_st": 1.3,
+  "punt_return_td": 0.008,
+  "punt_block": 0.01,
+  "kick_start": 25.0,
+  "kick_sd": 5.0,
+  "kick_per_st": 1.3,
+  "kick_touchback": 0.6,
+  "kick_return_td": 0.004,
+  "onside_recover": 0.15,
+  "defensive_td": 0.04,
+  "return_td_per_st": 0.2
+ },
+ "game": "game-3",
+ "slots": [
+  0,
+  1
+ ],
+ "models": [
+  "grok-4-7",
+  "gemini-4-hydrogen"
+ ],
+ "team_files": [
+  {
+   "name": "2026 Utah",
+   "offense": {
+    "label": "2026 Utah offense",
+    "rating": 11.1,
+    "run_share": 0.559
+   },
+   "defense": {
+    "label": "2026 Utah defense",
+    "rating": 7.3
+   },
+   "special": {
+    "label": "2026 Utah special teams",
+    "rating": 0.3
+   },
+   "staff": {
+    "label": "2026 Utah staff (Morgan Scalley)",
+    "rating": 11.5,
+    "run_share": 0.559,
+    "plays_per_game": 71.7
+   }
+  },
+  {
+   "name": "2026 Miami",
+   "offense": {
+    "label": "2026 Miami offense",
+    "rating": 14.3,
+    "run_share": 0.503
+   },
+   "defense": {
+    "label": "2026 Miami defense",
+    "rating": 7.4
+   },
+   "special": {
+    "label": "2026 Miami special teams",
+    "rating": 1.6
+   },
+   "staff": {
+    "label": "2026 Miami staff (Mario Cristobal)",
+    "rating": 13.2,
+    "run_share": 0.503,
+    "plays_per_game": 71.2
+   }
+  }
+ ]
+}
