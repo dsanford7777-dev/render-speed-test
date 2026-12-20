@@ -3,7 +3,7 @@
 // cameras mostly sit on the -z side looking toward +z (world +x is screen LEFT). No explosion is ever shown: the bomb never
 // went off and nobody was hurt.
 import type { Expr } from "../bridge/toon";
-import { V3, FPS, Co, Ba, Cu, Rm, CK, BOMB, groundY, SetKey } from "./place";
+import { V3, FPS, Co, Ba, Cu, Rm, Bd, CK, BOMB, BEDPOSE, groundY, SetKey } from "./place";
 import { TOTAL, words, wordAt } from "./timeline";
 import { groupWords } from "../shared/capgroup";
 import { SHAKE } from "../shared/shake";
@@ -12,7 +12,7 @@ export type { V3 };
 export type ShotDef = { id: number; g: string; a: number; b: number; k: "3d" };
 /** coastN / coastD / today: the coast by night (1958), by day (1958, 2004) or today; cockpit: the B-47's cockpit by night;
  *  baseN / baseD: Hunter AFB; cut: the cut-away of the sound's floor; af58 / pent / brief: the office's three dressings */
-export type Light = "coastN" | "coastD" | "today" | "baseN" | "baseD" | "cut" | "cockpit" | "af58" | "pent" | "brief";
+export type Light = "coastN" | "coastD" | "today" | "baseN" | "baseD" | "cut" | "bed" | "cockpit" | "af58" | "pent" | "brief";
 
 /** the captions' tidy grouping (shared/capgroup.ts) and the phrases it must never split */
 export const CAP_TIDY = { size: 55, width: 690, keep: ["hydrogen bomb", "georgia beach", "air force", "b-47 bomber", "a mark 15", "fighter jet", "training flight", "howard richardson", "crippled plane", "four tons", "wassaw sound", "tybee island", "distinguished flying cross", "navy men", "hand-held sonar", "10 weeks", "irretrievably lost", "15 feet", "strange part", "official papers", "nuclear capsule", "complete weapon", "pentagon official", "radiation detectors", "unusual radiation", "natural minerals", "retired pilot's", "in 1966", "in 2004", "in 1958", "dud or not", "practice mission"] };
@@ -65,6 +65,8 @@ export type CardKind = "receipt" | "letter66" | "lost" | "letter";
 export type Card = { kind: CardKind; p: V3; spin: number; s: number; flat?: boolean; wall?: boolean };
 export type St3 = {
   light: Light;
+  /** underwater murk for this picture: the fog's near and far distances (m) */
+  murk?: [number, number];
   /** switch the sun's shadow map off for this picture (no shadow-box wedges, no hard shadow slashes) */
   flatSun?: boolean;
   cam: Cam; dof?: number; focus?: V3; closeup?: boolean; shadowR?: number; sun?: V3;
@@ -152,13 +154,14 @@ const B47KEYS = (p: V3, name = "the bomber"): [string, V3, V3][] => ([[-16.6, 0,
 const SEAT = add(CK, 0, 0.52, -0.1), WHEEL = add(CK, 0, 0.92, 0.72);
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
-  // There's a hydrogen bomb in the mud off...: the cut-away of the sound's floor: the Mark 15 lying in the grey-brown silt
-  // under the water (pill MARK 15 / hydrogen bomb)
+  // There's a hydrogen bomb in the mud off...: on the sound's floor, a camera low in the murk: the Mark 15 lies in the silt, its
+  // blunt nose sunk in a mound with a soft shadow under it, its finned tail up; the mud runs away behind it to haze, ripples,
+  // shells and weed round it (pill MARK 15 / hydrogen bomb)
   hookA: (s, f) => {
-    const cam = move({ pos: Cu(-1.4, -1.6, -12.6), look: Cu(0, -3.2, 0) }, { pos: Cu(-1.2, -1.7, -11.6), look: Cu(0, -3.2, 0) }, f, s.a, s.b);
-    return { light: "cut", dof: 0.01, focus: Cu(BOMB.x, BOMB.y, BOMB.z), cam,
-      fg: [{ kind: "mk15", p: Cu(BOMB.x, BOMB.y, -0.5), yaw: PI / 2 - 0.3, pitch: 0.3 }],
-      subjects: [["the bomb", Cu(0, BOMB.y, -0.5), 0.5]] }; },
+    const cam = move({ pos: Bd(-2.6, 0.72, -11.0), look: Bd(0.0, 0.5, 0) }, { pos: Bd(-2.1, 0.7, -10.2), look: Bd(0.0, 0.52, 0) }, f, s.a, s.b);
+    return { light: "bed", flatSun: true, dof: 0.01, focus: Bd(0, BEDPOSE.y, 0), cam,
+      fg: [{ kind: "mk15", p: Bd(BEDPOSE.x, BEDPOSE.y, BEDPOSE.z), yaw: BEDPOSE.yaw, pitch: BEDPOSE.pitch }],
+      subjects: [["the bomb", Bd(0, BEDPOSE.y, 0), 0.9]] }; },
   // ...a Georgia beach... and the Air Force chose to leave it.: Tybee's beach by day; an Air Force officer stands at the water's
   // edge in profile, pointing out at the sound
   hookB: (s, f) => { const O = CG(0, -3.5);
@@ -166,9 +169,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "coastD", dof: 0.02, focus: head(O), cam,
       people: [P("afoff", O, "firm", 0, { side: { phase: 0, mirror: false, stand: true, point: Co(1.2, 1.9, 8) } })],
       subjects: [["the officer", head(O), 0.25]] }; },
-  // You see, one winter night in 1958,: from above and behind, the B-47 flies over the moonlit sound at night (pill FEB. 5, 1958)
-  night: (s, f) => { const p = PB(f);
-    const cam = move({ pos: add(p, 52, 34, -84), look: add(p, 0, -3, 0) }, { pos: add(p, 44, 30, -80), look: add(p, 0, -3, 0) }, f, s.a, s.b);
+  // You see, one winter night in 1958,: low over the sound, the B-47 crosses the big winter moon in side view, grey against the
+  // glow, the dark water below (pill FEB. 5, 1958)
+  night: (s, f) => { const p = PB(f), pm = PB(midOf(s.a, s.b));
+    // the lens sits still but pans most of the way with the plane (so it stays whole in frame as it crosses the moon)
+    const c0 = move({ pos: add(pm, -114, -22, -120), look: add(pm, -3, 1, 0) }, { pos: add(pm, -112, -22, -118), look: add(pm, -4, 1, 0) }, f, s.a, s.b), cam = { ...c0, look: L3(c0.look, add(p, -3, 1, 0), 0.8) };
     return { light: "coastN", flatSun: true, dof: 0.005, focus: p, cam, fg: [plane("b47", p)],
       wholes: B47KEYS(p), likeOk: ["the bomber"],
       subjects: [["the bomber", add(p, 0, 1.4, 0), 6]] }; },
@@ -179,16 +184,17 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "coastN", flatSun: true, dof: 0.005, focus: p, cam, fg: [plane("b47", p, WEST, 0, 0.04)],
       wholes: B47KEYS(p), likeOk: ["the bomber"],
       subjects: [["the bomber", add(p, 0, 1.4, 0), 6]] }; },
-  // A fighter jet on a training flight clipped its wing.: from high behind, an F-86 closes on the B-47's right wing from behind
-  // and clips it: a burst of sparks, the outer engine pod knocked crooked (pill F-86 / fighter)
+  // A fighter jet on a training flight clipped its wing.: close beside the B-47's right wing from the side, level with it: the F-86
+  // slides in from behind (screen left) and clips the wing tip: a burst of sparks, the outer engine pod knocked crooked (pill
+  // F-86 / fighter)
   f86: (s, f) => { const p = PB(f), hit = G("clipped"), k = smooth((f - s.a) / Math.max(1, hit - s.a));
-    const contact: V3 = [6.2, -2.6, -14.6], rel: V3 = f < hit ? L3([62, -5, -24], contact, k) : add(contact, -1.1 * (f - hit), -0.28 * (f - hit), -0.1 * (f - hit));
+    const contact: V3 = [6.2, -2.6, -14.6], rel: V3 = f < hit ? L3([46, -3.5, -17.5], contact, k) : add(contact, -1.1 * (f - hit), -0.28 * (f - hit), -0.1 * (f - hit));
     const fp = add(p, ...rel), sp = f >= hit && f < hit + 14;
-    const cam = move({ pos: add(p, 46, 24, -78), look: add(p, 6, -1, -9) }, { pos: add(p, 40, 22, -76), look: add(p, 4, -1, -9) }, f, s.a, s.b);
+    const cam = { ...move({ pos: add(p, 22, 6.5, -47), look: add(p, 4, -1.4, -12) }, { pos: add(p, 17, 6.8, -45), look: add(p, 3, -1.4, -12) }, f, s.a, s.b), fov: 60 };
     return { light: "coastN", flatSun: true, dof: 0.005, focus: add(p, 4, 0, -12), cam,
       fg: [plane(f < hit ? "b47" : "b47dmg", p), plane("f86", fp, WEST, f < hit ? 0 : 0.12, f < hit ? -0.05 : 0.35), ...(sp ? [{ kind: "sparks", p: add(p, 5.0, 0.2, -13.6), s: 1.6 }] : [])],
-      wholes: B47KEYS(p), likeOk: ["the bomber"],
-      subjects: [["the bomber", add(p, 0, 1.4, 0), 6], ["the right wing", add(p, 4.6, 0.5, -13.6), 1.5]] }; },
+      crop: ["the bomber"],
+      subjects: [["the right wing", add(p, 4.6, 0.5, -13.6), 1.5]] }; },
   // The fighter pilot ejected and survived.: the fighter pilot hangs under his orange and white parachute in the night sky over
   // the dunes, both hands up on the risers
   chute: (s, f) => { const Hn = Co(-30, 60 - (1.6 * (f - s.a)) / 30, -40), Pp = add(Hn, 0, -1.45, 0);
@@ -218,14 +224,17 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "cockpit", flatSun: true, closeup: true, dof: 0.03, focus: add(R, 0, 1.2, 0), cam,
       people: [P("richH", R, "nervous", 0.1, { onBoard: true, mode: "sit", seated: true, heading: 0, hw: [add(WHEEL, 0.15, 0, 0), add(WHEEL, -0.15, 0, 0)] })],
       subjects: [["Richardson", add(R, 0, 1.0, 0), 0.3]] }; },
-  // So over Wassaw Sound, off Tybee Island, he let it go.: from above, the bomber over the dark sound with its bomb bay open;
-  // on "let it go" the Mark 15 drops away toward the water (pill WASSAW SOUND / Tybee Island, GA)
-  drop: (s, f) => { const p = PD(f), go = G("he let"), t = Math.max(0, (f - go) / 30), d = 26 * t * t;
-    const cam = move({ pos: add(p, 34, 52, -76), look: add(p, 2, -14, 4) }, { pos: add(p, 28, 48, -74), look: add(p, 2, -16, 4) }, f, s.a, s.b);
-    return { light: "coastN", flatSun: true, dof: 0.005, focus: p, cam,
+  // So over Wassaw Sound, off Tybee Island, he let it go.: from below and to the side of the bomber: the bomb bay doors open in
+  // the belly overhead; on "let it go" the Mark 15 drops out and falls away toward the dark sound (pill WASSAW SOUND /
+  // Tybee Island, GA)
+  drop: (s, f) => { const p = PD(f), go = G("he let"), t = Math.max(0, (f - go) / 30), d = 15 * t * t;
+    // from a little below and to the side, level with the sound's far shore: the bomber's belly overhead with the bay doors open,
+    // the Mark 15 dropping out and away toward the dark water
+    const cam = { ...move({ pos: add(p, 14, -24, -56), look: add(p, -3, -9.8, 0) }, { pos: add(p, 10, -21, -50), look: add(p, -3, -9.0, 0) }, f, s.a, s.b), fov: 52 };
+    return { light: "coastN", flatSun: true, dof: 0.005, focus: add(p, 1, -2 - d * 0.5, 0), cam,
       fg: [{ ...plane("b47bay", p), w: f < go ? 0 : -1 }, ...(f >= go ? [{ kind: "mk15", p: add(p, 1.0 + t * 1.5, -0.85 - d, 0), yaw: WEST, pitch: 0.25 * t }] : [])],
-      wholes: B47KEYS(p), likeOk: ["the bomber"],
-      subjects: [["the bomber", add(p, 0, 1.4, 0), 6], ["the bomb", add(p, 1.0, -0.85 - d, 0), 0.6]] }; },
+      crop: ["the bomber"],
+      subjects: f >= go + 8 ? [["the bomb", add(p, 1.0 + t * 1.5, -0.85 - d, 0), 0.6]] : [] }; },
   // He landed the bomber in Savannah and won the Distinguished Flying Cross.: morning on the flight line at Hunter AFB, the runway
   // and its edge lights behind; a general pins the cross on Richardson's flight suit (pills HUNTER AFB / Savannah, then
   // DISTINGUISHED FLYING CROSS)
@@ -322,13 +331,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("sci", Sc, "smile", 0, { heading: PI, hw: [add(jp, 0.065, 0.06, 0), add(jp, -0.065, 0.06, 0)] })],
       fg: [{ kind: "jar", p: jp }],
       subjects: [["the scientist", head(Sc), 0.25], ["the jar", add(jp, 0, 0.08, 0), 0.12]] }; },
-  // Dud or not, it's still down there. Should they...: the cut-away, wide: the bomb small in the silt under the whole depth of
-  // water, the surface and Wassaw Island's far shore above
+  // Dud or not, it's still down there. Should they: a slow pull up from the water: the camera drifts upward under the sound's lit
+  // surface, looking down through the murk at the Mark 15's dim outline on the floor far below
   still: (s, f) => {
-    const cam = move({ pos: Cu(-2.2, -1.2, -15.5), look: Cu(0, -3.4, 0) }, { pos: Cu(-2.4, -1.0, -17.5), look: Cu(0, -3.4, 0) }, f, s.a, s.b);
-    return { light: "cut", dof: 0.01, focus: Cu(0, BOMB.y, -0.5), cam,
-      fg: [{ kind: "mk15", p: Cu(BOMB.x, BOMB.y, -0.5), yaw: PI / 2 - 0.3, pitch: 0.3 }],
-      subjects: [["the bomb", Cu(0, BOMB.y, -0.5), 0.5]] }; },
+    const cam = { ...move({ pos: Bd(2.2, 1.9, 8.8), look: Bd(-0.2, 0.0, 0) }, { pos: Bd(1.6, 3.9, 9.4), look: Bd(-0.2, -0.3, 0) }, f, s.a, s.b), fov: 58 };
+    return { light: "bed", flatSun: true, murk: [2, 22], dof: 0.01, focus: Bd(0, BEDPOSE.y, 0), cam,
+      fg: [{ kind: "mk15", p: Bd(BEDPOSE.x, BEDPOSE.y, BEDPOSE.z), yaw: BEDPOSE.yaw, pitch: BEDPOSE.pitch }],
+      subjects: [["the bomb", Bd(0, BEDPOSE.y, 0), 0.9]] }; },
   // ...dig it up, or leave it alone?: today on the beach a walker in a straw hat stands looking out at the sound (toward us),
   // the dunes and sea oats behind (the end card: the mascot walks in at the left on the sand and smacks Subscribe)
   end: (s, f) => { const O = CG(0.42, -1.2);

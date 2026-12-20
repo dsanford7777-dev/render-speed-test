@@ -110,11 +110,13 @@ export const buildF86 = (): { group: THREE.Group; keyPoints: () => THREE.Vector3
 /** the Mark 15 (about 3.6 m long, 0.88 m across): a blunt round nose, a long drab body, a boxed cruciform tail. Origin at its
  *  middle, nose toward +z. A darker band marks where the nose cap joins the body. */
 export const buildMk15 = (): THREE.Group => {
-  const G = new THREE.Group(), b = new Batch(), drab = M("tyBomb", "#8a8e78", DS), dk = M("tyBombD", "#5e6254", DS);
-  b.add(lathe([[1.8, 0.05], [1.72, 0.3], [1.5, 0.42], [1.1, 0.44], [-0.9, 0.44], [-1.35, 0.36], [-1.6, 0.22]], 24), drab);
+  const G = new THREE.Group(), b = new Batch(), drab = M("tyBomb", "#8a8e78", DS), dk = M("tyBombD", "#5e6254", DS), fin = M("tyBombF", "#7a7e68", DS);
+  // body: blunt nose, long barrel, then a tapering tail cone that ends in a small round exhaust-like cap
+  b.add(lathe([[1.8, 0.05], [1.72, 0.3], [1.5, 0.42], [1.1, 0.44], [-0.8, 0.44], [-1.2, 0.4], [-1.6, 0.3], [-1.95, 0.2], [-2.05, 0.1]], 24), drab);
   b.add(new THREE.TorusGeometry(0.445, 0.025, 6, 24).translate(0, 0, 1.12), dk);
-  for (let k = 0; k < 4; k++) { const fin = new THREE.BoxGeometry(0.03, 0.42, 0.62); fin.translate(0, 0.42, -1.55); fin.rotateZ((k * Math.PI) / 2 + Math.PI / 4); b.add(fin, drab); }
-  { const ring = new THREE.CylinderGeometry(0.62, 0.62, 0.55, 4, 1, true); ring.rotateY(Math.PI / 4); ring.rotateX(Math.PI / 2); ring.translate(0, 0, -1.58); b.add(ring, drab); }
+  b.add(new THREE.TorusGeometry(0.445, 0.02, 6, 24).translate(0, 0, -0.78), dk);
+  // four big swept fins (cruciform: up, down, left, right), each a tall trapezoid, 
+  for (let k = 0; k < 4; k++) { const g = panel([[0.3, -0.95], [0.86, -1.55], [0.86, -2.12], [0.22, -1.95]], 0.045); g.rotateX(Math.PI / 2); g.rotateZ((k * Math.PI) / 2); b.add(g, fin); }
   b.build(G, true); return G; };
 
 /** a parachute: a round canopy of orange and white gores, its lines from the skirt down to the harness at the shoulders

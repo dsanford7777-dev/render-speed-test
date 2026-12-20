@@ -86,6 +86,8 @@ export type St3 = {
   aero?: { p: V3; yaw?: number; pitch?: number; roll?: number };
   /** foam rings on the water from p since frame t0; a crown of thrown water at p (radius r, height h) */
   splash?: { p: V3; t0: number; k?: number }; crown?: { p: V3; r: number; h: number };
+  /** the Aerodrome's spray and wake at its floats (p: the plane's x and z, yaw as the plane, k: height scale) */
+  spray?: { p: V3; yaw: number; k: number };
   fg?: { kind: string; p: V3; yaw?: number; w?: number; s?: number }[];
   likeOk?: string[];
   crop?: string[];
@@ -201,25 +203,30 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const h = held(cam, Cu, "contract", HOLD);
     return { light: "office", dof: 0.04, focus: head(Cu), cam, people: [P("curtiss", Cu, "sly", 0, { heading: PI - 0.5, hw: h.hw })], cards: [h.card], grips: h.grips,
       subjects: [["Curtiss", head(Cu), 0.25]] }; },
-  // Curtiss changed the wings and tail, added floats,: at Keuka Lake the rebuilt Aerodrome sits on its new floats at the end
-  // of the slipway; Curtiss stands on the slipway with his hand on a float
-  rebuild: (s, f) => { const A: V3 = Lk(0, -0.1, 9), Cu = Lk(-1.2, 0.25, 4.7);
-    const cam = move({ pos: Lk(-7.6, 2.3, -1.6), look: Lk(-0.8, 2.0, 7.0) }, { pos: Lk(-7.3, 2.25, -1.2), look: Lk(-0.8, 2.0, 7.0) }, f, s.a, s.b);
-    return { light: "lake", dof: 0.01, focus: add(Cu, 0, 1.5, 0), cam, fg: [{ kind: "skiff", p: Lk(-4.2, 0, 2.6), yaw: 1.2, w: 2.9 }], aero: { p: A, yaw: PI * 0.92 }, people: [P("curtiss", Cu, "smile", 0, { onBoard: true, side: { phase: 0, mirror: true, stand: true, point: add(Cu, 0.6, 0.55, 0.8) } })],
-      subjects: [["Curtiss", head(Cu), 0.25], ["the Aerodrome", add(A, 0, 2.3, 0), 1.5]] }; },
-  // and made brief hops off a New York lake.: the Aerodrome skims a metre over the lake, spray behind its floats, green hills
-  hops: (s, f) => { const u = u01(s, f), p: V3 = Lk(23 - 15 * u, 0.4 + 1.1 * Math.sin(Math.min(1, u * 1.6) * PI * 0.5), 60);
-    const cam = move({ pos: Lk(36, 1.6, 36), look: Lk(18, 5.6, 60) }, { pos: Lk(26, 1.6, 36), look: Lk(8, 5.6, 60) }, f, s.a, s.b);
-    return { light: "lake", dof: 0, focus: p, cam, fg: [{ kind: "skiff", p: [cam.pos[0] - 6.0, 0, cam.pos[2] + 6.7], yaw: -PI / 2 + 0.35, w: 3.2 }], aero: { p, yaw: -PI / 2, pitch: -0.06 }, splash: { p: Lk(23, 0, 60), t0: s.a - 10, k: 0.8 },
-      subjects: [["the Aerodrome", add(p, 0, 2.3, 0), 1.5]] }; },
+  // Curtiss changed the wings and tail, added floats,: at Keuka Lake Curtiss on a crate at the Aerodrome's tail, a mallet in his hand
+  rebuild: (s, f) => { const A: V3 = Lk(0, -0.1, 14), Cu = Lk(0.0, 0.0, 4.15), hand: V3 = Lk(0.0, 1.45, 4.6);
+    const cam = move({ pos: Lk(-7.2, 3.6, -0.6), look: Lk(0.8, 1.5, 6.3) }, { pos: Lk(-6.9, 3.6, -0.3), look: Lk(0.8, 1.5, 6.3) }, f, s.a, s.b);
+    return { light: "lake", dof: 0.01, focus: add(Cu, 0, 1.5, 0), cam, fg: [{ kind: "mallet", p: hand, yaw: -PI / 2, s: 1.6 }], aero: { p: A, yaw: 0 },
+      people: [P("curtiss", Cu, "smile", 0, { onBoard: true, side: { phase: 0, mirror: true, stand: true, carry: hand } })],
+      subjects: [["Curtiss", head(Cu), 0.25], ["the tail", add(A, 0, 2.3, -8), 1.3]] }; },
+  // and made brief hops off a New York lake.: the Aerodrome skims just over the lake, spray and a wake joined to its floats,
+  // Curtiss at the wheel in its pilot's car, green hills
+  hops: (s, f) => { const u = u01(s, f), yaw = -PI / 2, py = 0.15 + 0.75 * smooth(Math.min(1, u * 1.3)), p: V3 = Lk(22 - 12 * u, py, 60);
+    const cam = move({ pos: Lk(22.2, 2.8, 31), look: Lk(22.2, 4.4, 60), fov: 62 }, { pos: Lk(12.2, 2.8, 31), look: Lk(12.2, 4.4, 60), fov: 62 }, f, s.a, s.b);
+    const loc = (lx: number, ly: number, lz: number): V3 => [p[0] + lx * Math.cos(yaw) + lz * Math.sin(yaw), p[1] + ly, p[2] - lx * Math.sin(yaw) + lz * Math.cos(yaw)];
+    const Pi = loc(0, 2.2, 0.15);
+    return { light: "lake", dof: 0, focus: p, cam, fg: [{ kind: "skiff", p: [cam.pos[0] - 0.3, 0, cam.pos[2] + 8.5], yaw: -PI / 2 + 0.35, w: 3.4 }], aero: { p, yaw, pitch: -0.04 },
+      spray: { p, yaw, k: 1.5 - 0.3 * u },
+      people: [P("curtiss", Pi, "smile", 0, { mode: "sit", s: 1.8, heading: PI, hw: [loc(-0.2, 2.0, 1.08), loc(0.2, 2.0, 1.08)], air: true })],
+      subjects: [["the Aerodrome", add(p, 0, 2.3, 0), 1.5], ["Curtiss", add(Pi, 0, 0.6, 0), 0.2]] }; },
   // Then the museum labeled it...: the Smithsonian hall, the Aerodrome on show; an attendant beside the new label board, his
   // hand on its corner, Walcott beside him; then (man-carrying...) a low view up past the board at the machine
-  label: (s, f) => { const cut = innerCuts("label")[0] ?? s.b, K = Hl(-2.6, 0, RAIL - 0.9), Wa = Hl(-3.95, 0, RAIL - 0.9);
-    if (f < cut) { const cam = move({ pos: Hl(-3.4, 1.6, RAIL - 7.6), look: Hl(-3.4, 0.6, PLINTH.z) }, { pos: Hl(-3.4, 1.6, RAIL - 7.1), look: Hl(-3.4, 0.6, PLINTH.z) }, f, s.a, cut);
-      return { light: "smith", dof: 0.02, focus: head(K), cam, people: [P("keeper", K, "smile", 0.3, { heading: PI, hw: [Hl(-3.0, 1.2, RAIL - 0.75)] }), P("walcott", Wa, "smile", 0.2, { heading: PI })],
-        subjects: [["the attendant", head(K), 0.25], ["the label", Hl(-3.5, 1.35, RAIL - 0.75), 0.3]] }; }
-    const cam = move({ pos: Hl(-5.4, 1.0, RAIL - 3.8), look: Hl(0.0, 2.2, PLINTH.z - 1) }, { pos: Hl(-5.2, 1.0, RAIL - 3.5), look: Hl(0.0, 2.2, PLINTH.z - 1) }, f, cut, s.b);
-    return { light: "smith", dof: 0.01, focus: AER, cam, subjects: [["the Aerodrome", AER, 1.2], ["the label", Hl(-3.5, 1.35, RAIL - 0.75), 0.2]] }; },
+  label: (s, f) => { const cut = innerCuts("label")[0] ?? s.b, K = Hl(-2.6, 0, RAIL - 1.3), Wa = Hl(-4.05, 0, RAIL - 1.3), BD = Hl(-3.5, 2.45, RAIL - 0.7);
+    if (f < cut) { const cam = move({ pos: Hl(-3.4, 1.5, RAIL - 7.2), look: Hl(-3.4, 1.72, RAIL) }, { pos: Hl(-3.4, 1.5, RAIL - 6.8), look: Hl(-3.4, 1.72, RAIL) }, f, s.a, cut);
+      return { light: "smith", dof: 0.02, focus: BD, cam, fg: [{ kind: "pointer", p: Hl(-2.9, 1.25, RAIL - 0.85), yaw: PI }], people: [P("keeper", K, "smile", 0.3, { heading: PI, hw: [Hl(-2.9, 1.25, RAIL - 0.85)] }), P("walcott", Wa, "smile", 0.2, { heading: PI })],
+        subjects: [["the attendant", head(K), 0.25], ["the label", BD, 0.5]] }; }
+    const cam = move({ pos: Hl(2.4, 1.0, RAIL - 3.6), look: Hl(0.4, 2.8, PLINTH.z - 1) }, { pos: Hl(2.3, 1.0, RAIL - 3.3), look: Hl(0.4, 2.8, PLINTH.z - 1) }, f, cut, s.b);
+    return { light: "smith", dof: 0.01, focus: AER, cam, subjects: [["the Aerodrome", AER, 1.2], ["the label", Hl(-3.5, 2.45, RAIL - 0.7), 0.2]] }; },
   // Orville was furious. So in 1928,: Orville in Dayton with the newspaper, angry
   furious: (s, f) => { const O = Rm(1.35, 0, 1.15), pp = Rm(0.5, 0.83, 1.55);
     const cam = move({ pos: Rm(3.0, 1.55, -2.6), look: Rm(0.6, 1.05, 1.5) }, { pos: Rm(2.8, 1.55, -2.4), look: Rm(0.6, 1.05, 1.5) }, f, s.a, s.b);

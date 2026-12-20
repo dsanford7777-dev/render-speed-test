@@ -90,7 +90,22 @@ export const splashCrown = () => { const g = new THREE.Group(), n = 26, pos: num
   const inner = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.15, 0.35, 24, 1, true), new THREE.MeshBasicMaterial({ color: "#d4e2ea", side: THREE.DoubleSide })); inner.position.y = 0.15; inner.layers.set(NOINK); g.add(inner);
   g.visible = false; return g; };
 
-export type WaterSet = { group: THREE.Group; aero: THREE.Group; crown: THREE.Group; kitty?: THREE.Group };
+/** the Aerodrome's spray (local frame: nose +z, origin under the middle of the plane at the waterline): a white wake joined to the rear of
+ *  each float, a bow wave and flung sheets of water at the float's sides, a few drops. Scaled in height per frame (k). */
+export const planeSpray = () => { const g = new THREE.Group(), pos: number[] = [], tri = (a: number[], b: number[], c: number[]) => pos.push(...a, ...b, ...c);
+  for (const sx of [-2.4, 2.4]) { const o = Math.sign(sx);
+    // the wake on the water: a long tapering V joined to the float's stern, with broken chevrons
+    tri([sx - 0.7, 0.12, -0.3], [sx + 0.7, 0.12, -0.3], [sx + o * 0.9, 0.12, -13]); tri([sx - 0.5, 0.12, -1.4], [sx - 1.5, 0.12, -6.5], [sx - 0.05, 0.12, -4.5]); tri([sx + 0.5, 0.12, -1.4], [sx + 1.5, 0.12, -6.5], [sx + 0.05, 0.12, -4.5]);
+    tri([sx - 0.9, 0.12, -7.5], [sx - 1.9, 0.12, -10.5], [sx - 0.3, 0.12, -9.5]); tri([sx + 0.9, 0.12, -7.5], [sx + 1.9, 0.12, -10.5], [sx + 0.3, 0.12, -9.5]);
+    // flung sheets of water at the float's sides and bow (rising from the waterline, leaning out and back)
+    for (let i = 0; i < 7; i++) { const z = 3.8 - i * 0.62, h = 0.8 + 0.45 * Math.sin(i * 1.7 + 1) + (i === 0 ? 0.4 : 0);
+      for (const side of [-1, 1]) tri([sx + side * 0.42, 0.1, z], [sx + side * 0.42, 0.1, z - 0.7], [sx + side * (1.2 + 0.3 * (i % 3)), h, z - 0.55]); }
+    // drops thrown higher
+    for (let i = 0; i < 9; i++) { const z = 3.0 - i * 0.55, side = i % 2 ? 1 : -1, x = sx + side * (1.0 + (i % 4) * 0.22), y = 0.7 + (i % 3) * 0.3; tri([x - 0.1, y, z], [x + 0.1, y, z], [x, y + 0.2, z - 0.15]); } }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.computeVertexNormals();
+  const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: "#f2f7fa", side: THREE.DoubleSide })); m.layers.set(NOINK); g.add(m); g.visible = false; return g; };
+
+export type WaterSet = { group: THREE.Group; aero: THREE.Group; crown: THREE.Group; spray?: THREE.Group; kitty?: THREE.Group };
 /** Kitty Hawk, Dec 17 1903: a spit of pale sand and dunes in the sea, the Wrights' 18 m launching rail, the Flyer on its launching
  *  truck at the rail's end (nose toward +x), the camp shed behind. Its own group, shown only for its shot. */
 const buildKitty = (): THREE.Group => {
@@ -162,7 +177,7 @@ export function buildLake(): WaterSet {
   pines(G, Array.from({ length: 50 }, (_, i) => { const x = (rr(i + 50) - 0.5) * 300, z = -40 - rr(i + 9) * 120; return [ox + x, lakeY(x, z), z, 0.8 + rr(i + 2) * 0.5] as [number, number, number, number]; }).filter(([x]) => Math.abs(x - ox) > 25), "L2", "#3a6a3e");
   // the slipway: a plank ramp on posts from the shore into the water
   { const pl = lam("fwSlip", () => ({ map: rep(planksHD(), 1, 4), color: "#a89070" })), post = M("fwSlipPost", "#5a4a3a");
-    for (let z = SLIP.z0; z < SLIP.z1; z += 0.5) { const y = Math.max(lakeY(0, z), -0.25) + 0.25; rb.add(B(ox - SLIP.w / 2, y - 0.08, z, ox + SLIP.w / 2, y, z + 0.5), pl); }
+    for (let z = SLIP.z0; z < SLIP.z1; z += 0.5) { const y = Math.max(lakeY(0, z), -0.1) + 0.25; rb.add(B(ox - SLIP.w / 2, y - 0.08, z, ox + SLIP.w / 2, y, z + 0.5), pl); }
     for (let z = -2; z <= SLIP.z1; z += 2) for (const sx of [-1, 1]) rb.add(B(ox + sx * (SLIP.w / 2 - 0.1) - 0.1, -1.5, z - 0.1, ox + sx * (SLIP.w / 2 - 0.1) + 0.1, 0.22, z + 0.1), post); }
   // the shed on the shore behind (a plain hangar of boards with a wide open front)
   { const wall = lam("fwShed", () => ({ map: rep(planksHD(), 2, 1), color: "#b8a080" }));
@@ -170,8 +185,8 @@ export function buildLake(): WaterSet {
     rb.add(B(ox + sx - 5.5, y0, sz + 5, ox + sx + 5.5, y0 + 4.2, sz + 5.05), M("fwShedIn", "#4a3a2a"));
     const r = new THREE.BoxGeometry(15, 0.2, 11); r.translate(ox + sx, y0 + 5.2, sz); rb.add(r, M("fwShedRoof", "#5a5048")); }
   rb.build(G, true);
-  const aero = aerodrome(true); G.add(aero); const crown = splashCrown(); G.add(crown);
-  noInk(G); aero.traverse((c) => c.layers.set(0)); return { group: G, aero, crown };
+  const aero = aerodrome(true); G.add(aero); const crown = splashCrown(); G.add(crown); const spray = planeSpray(); G.add(spray);
+  noInk(G); aero.traverse((c) => c.layers.set(0)); spray.traverse((c) => c.layers.set(NOINK)); return { group: G, aero, crown, spray };
 }
 
 export type HallKind = "smith" | "london" | "wash" | "today";
@@ -186,8 +201,11 @@ const floorTex = (key: string, a: string, b: string) => ctex("fwFloor" + key, 51
   g.fillStyle = b; g.fillRect(0, 0, 512, 3); g.fillRect(0, 0, 3, 512); g.fillRect(0, 256, 512, 2); g.fillRect(256, 0, 2, 512); });
 const brickTex = () => ctex("fwBrick", 512, 512, (g) => { g.fillStyle = "#c8b8a0"; g.fillRect(0, 0, 512, 512);
   for (let r = 0; r < 16; r++) for (let c = 0; c < 9; c++) { const x = c * 64 - (r % 2) * 32, y = r * 32; g.fillStyle = ["#9a4e3a", "#a85a42", "#8e4634", "#a2523e"][(r * 7 + c * 3) % 4]; g.fillRect(x + 2, y + 2, 60, 28); } });
-export const labelTex = () => ctex("fwLabelBoard", 768, 512, (g) => { g.fillStyle = "#1e1a16"; g.fillRect(0, 0, 768, 512); g.strokeStyle = "#c8a24a"; g.lineWidth = 10; g.strokeRect(18, 18, 732, 476);
-  g.fillStyle = "#d8b85a"; g.fillRect(120, 80, 528, 40); for (let i = 0; i < 6; i++) g.fillRect(90, 170 + i * 48, i === 5 ? 380 : 588, 16); });
+export const labelTex = () => ctex("fwLabelBoard2", 1024, 640, (g) => { g.fillStyle = "#1e1a16"; g.fillRect(0, 0, 1024, 640); g.strokeStyle = "#c8a24a"; g.lineWidth = 14; g.strokeRect(20, 20, 984, 600);
+  // the placard's words, 3 lines of big capitals (about 100 px type on the page): what the museum wrote under the Aerodrome
+  g.fillStyle = "#f2e6b8"; g.textAlign = "center"; g.textBaseline = "middle"; const lines = ["FIRST", "MAN-CARRYING", "AEROPLANE"];
+  lines.forEach((t, i) => { let px = 150; g.font = `900 ${px}px Impact, "Arial Narrow", "Arial Black", sans-serif`; while (g.measureText(t).width > 900 && px > 60) { px -= 4; g.font = `900 ${px}px Impact, "Arial Narrow", "Arial Black", sans-serif`; } g.fillText(t, 512, 130 + i * 190); });
+  });
 const panelTex = () => ctex("fwPanelToday", 768, 512, (g) => { g.fillStyle = "#26324a"; g.fillRect(0, 0, 768, 512); g.fillStyle = "#e8e4da"; g.fillRect(40, 60, 440, 36);
   for (let i = 0; i < 7; i++) g.fillRect(40, 140 + i * 40, i === 6 ? 260 : 420, 12); g.fillStyle = "#8aa0b8"; g.fillRect(520, 60, 200, 300); g.fillStyle = "#e8e4da"; g.fillRect(560, 160, 120, 10); g.fillRect(540, 190, 160, 10); });
 
@@ -231,9 +249,11 @@ export function buildHall(): HallSet {
   { const tb = new Batch(), t = M("fwTrestle", "#4a3a2e"); for (const z of [-1.2, 1.6]) tb.add(B(-0.5, -P.h - 0.25 + P.h, z - 0.15, 0.5, 0.15, z + 0.15), t); tb.build(aero, true); }
   const fl = flyer(); fl.position.set(ox + P.x, P.h, P.z); fl.rotation.y = -Math.PI / 2 - 0.8; G.add(fl);
   // the label board on a stand at the plinth's front corner (lettering drawn as lines: the caption says the words)
-  const label = new THREE.Group(); { const b = new Batch(); b.add(B(-0.04, 0, -0.04, 0.04, 1.05, 0.04), M("fwStand", "#2a2420")); b.add(B(-0.3, 0, -0.2, 0.3, 0.04, 0.2), M("fwStand", "#2a2420")); b.build(label, true);
-    const bd = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.8, 0.05), [M("fwBoardE", "#3a2a1e"), M("fwBoardE", "#3a2a1e"), M("fwBoardE", "#3a2a1e"), M("fwBoardE", "#3a2a1e"), M("fwBoardE", "#3a2a1e"), lam("fwBoardF", () => ({ map: labelTex(), emissive: new THREE.Color("#1a160e") }))]);
-    bd.rotation.x = 0.25; bd.position.set(0, 1.35, 0); label.add(bd); }
+  const label = new THREE.Group(); { const b = new Batch(), st = M("fwStand", "#2a2420");
+    // a big placard on two posts with feet (board 2.0 x 1.25 m, its middle 2.5 m up)
+    for (const sx of [-0.8, 0.8]) { b.add(B(sx - 0.05, 0, -0.05, sx + 0.05, 2.0, 0.05), st); b.add(B(sx - 0.35, 0, -0.3, sx + 0.35, 0.05, 0.3), st); } b.build(label, true);
+    const bd = new THREE.Mesh(new THREE.BoxGeometry(2.0, 1.25, 0.06), [M("fwBoardE", "#3a2a1e"), M("fwBoardE", "#3a2a1e"), M("fwBoardE", "#3a2a1e"), M("fwBoardE", "#3a2a1e"), M("fwBoardE", "#3a2a1e"), lam("fwBoardF2", () => ({ map: labelTex(), emissive: new THREE.Color("#2a2418") }))]);
+    bd.rotation.x = 0.1; bd.position.set(0, 2.45, 0); label.add(bd); }
   label.position.set(ox + P.x - 3.5, 0, P.z - P.d / 2 - 1.6); G.add(label);
   // the 1948 flag on its pole, bunting along the plinth front
   const flag = new THREE.Group(); { const b = new Batch(); b.add(new THREE.CylinderGeometry(0.04, 0.04, 4.2, 8).translate(0, 2.1, 0), M("fwFlagP", "#c8a040")); b.add(new THREE.CylinderGeometry(0.3, 0.35, 0.12, 12).translate(0, 0.06, 0), M("fwFlagB", "#3a2a1e")); b.build(flag, true);

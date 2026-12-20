@@ -69,7 +69,7 @@ export const flyer = () => {
 /** Langley's Aerodrome A (origin under the middle of the frame at the launch-car level, nose toward +z); floats: the 1914 rebuild */
 export const aerodrome = (floats: boolean) => {
   const G = new THREE.Group(), b = new Batch();
-  const wingM = cloth("A", 22, "#f2ecdc"), tailM = cloth("T", 8, "#f2ecdc"), tube = M("fwTube", "#8a8e94"), edge = M("fwAEdge", "#6a6460"), car = M("fwCar", "#7a5a3a"), wood = M("fwProp", "#9a6a3a");
+  const wingM = cloth("A", 22, "#f2ecdc"), tailM = cloth("T", 8, "#f2ecdc"), tube = M("fwTube", "#8a8e94"), edge = M("fwAEdge", "#6a6460"), car = M("fwCar", "#8a5a34"), wood = M("fwProp", "#9a6a3a");
   const y = floats ? 2.3 : 1.5, span = 7.3, chord = 3.3, dih = 0.1;
   // the frame: a long tube along z with a second one under it, ribs of struts between
   rod(b, tube, [0, y, -6.8], [0, y, 6.2], 0.16, true); rod(b, tube, [0, y - 0.7, -3.5], [0, y - 0.7, 4.0], 0.1, true);
@@ -79,11 +79,21 @@ export const aerodrome = (floats: boolean) => {
   for (const wz of [3.0, -3.2]) for (const h of [-1, 1] as const) wing(b, wingM, edge, 0, y + 0.05, wz, span, chord, dih, h);
   // king posts above and below each wing pair (no wires: the posts carry the look)
   for (const wz of [3.0, -3.2]) { rod(b, tube, [0, y, wz], [0, y + 1.4, wz], 0.06, true); }
-  // the pilot's car: a small open boat under the frame between the wings
-  box(b, car, 0, y - 1.05, 0.6, 0.9, 0.55, 2.2); box(b, M("fwCarIn", "#3a2a1e"), 0, y - 0.76, 0.6, 0.7, 0.04, 1.8);
-  // the engine between, and the two propellers on outriggers between the wing pairs
-  box(b, M("fwEng", "#4a4644"), 0, y - 0.35, -0.6, 0.6, 0.5, 0.8);
-  for (const x of [-1.7, 1.7]) { rod(b, tube, [0, y - 0.3, -0.6], [x, y - 0.15, -0.6], 0.06, true); prop(b, wood, x, y - 0.15, -0.3, 3.0, x > 0 ? 0.7 : -0.7); }
+  // the pilot's car: a small open boat hull (varnished wood, a dark open cockpit, a seat, a steering wheel on a column) under the frame
+  { const h = new THREE.CapsuleGeometry(0.4, 1.5, 4, 12); h.rotateX(Math.PI / 2); h.scale(1, 0.7, 1); h.translate(0, y - 1.0, 0.6); b.add(h, car);
+    box(b, M("fwCarIn", "#2a1c12"), 0, y - 0.73, 0.5, 0.46, 0.04, 1.3); box(b, M("fwSeat", "#5a3a22"), 0, y - 0.66, 0.15, 0.4, 0.1, 0.4);
+    rod(b, tube, [0, y - 0.74, 1.3], [0, y - 0.36, 1.1], 0.05, true);
+    { const w = new THREE.TorusGeometry(0.22, 0.03, 8, 18); w.translate(0, y - 0.3, 1.08); b.add(w, M("fwWheel", "#3a2a1e")); }
+    for (const z of [-0.2, 1.4]) rod(b, tube, [0, y - 0.72, z], [0, y - 0.7, z], 0.05, true); }
+  // the engine between the wing pairs: a dark crankcase with a cylinder out to each side (finned rings), a flywheel, an exhaust pipe;
+  // shafts from it run out to the two propellers
+  { const dk = M("fwEng", "#3e3a3a"), fin = M("fwEngFin", "#8a8480");
+    box(b, dk, 0, y - 0.42, -0.6, 0.55, 0.34, 0.7);
+    for (const sx of [-1, 1]) { rod(b, fin, [sx * 0.28, y - 0.42, -0.6], [sx * 0.72, y - 0.42, -0.6], 0.3, true); for (const dx of [0.4, 0.52, 0.64]) rod(b, dk, [sx * dx, y - 0.42, -0.6], [sx * (dx + 0.03), y - 0.42, -0.6], 0.36, true); }
+    rod(b, dk, [0, y - 0.42, -0.95], [0, y - 0.42, -1.02], 0.62, true);
+    rod(b, M("fwPipe", "#6a6460"), [0.2, y - 0.24, -0.3], [0.2, y - 0.16, -1.25], 0.07, true); }
+  // the two propellers on outriggers between the wing pairs
+  for (const x of [-1.7, 1.7]) { rod(b, tube, [0, y - 0.42, -0.6], [x, y - 0.15, -0.6], 0.06, true); prop(b, wood, x, y - 0.15, -0.3, 3.0, x > 0 ? 0.7 : -0.7); }
   // the cross-shaped tail at the back
   box(b, tailM, 0, y, -8.0, 3.2, 0.04, 2.2); box(b, tailM, 0, y, -8.0, 0.04, 2.6, 2.2); rod(b, tube, [0, y, -6.8], [0, y, -8.9], 0.08, true);
   if (floats) { // two long floats under the front wings and one under the tail, on struts
