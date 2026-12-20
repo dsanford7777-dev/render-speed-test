@@ -90,11 +90,13 @@ export const bookTex = () => ctex("vgBook", 900, 600, (g, r) => {
   for (let y = 320; y < 515; y += 13) { g.fillStyle = `rgba(40,34,30,${0.4 + r() * 0.3})`; g.fillRect(574, y, 240 - r() * 30, 5); }
 });
 /** a slate blackboard: dark green, chalk dust, chalk arithmetic and a row of chalk letters' shapes (no words) */
-export const boardTex = () => ctex("vgBoard2", 880, 480, (g, r) => {
+export const boardTex = () => ctex("vgBoard3", 880, 480, (g, r) => {
   g.fillStyle = "#2e4a3a"; g.fillRect(0, 0, 880, 480);
   for (let k = 0; k < 50; k++) { g.fillStyle = `rgba(230,236,230,${0.03 + r() * 0.05})`; g.beginPath(); g.ellipse(r() * 880, r() * 480, 60 + r() * 110, 14 + r() * 20, r() * 0.4, 0, 6.3); g.fill(); }
-  g.fillStyle = "rgba(240,240,232,0.88)"; g.font = `700 96px ${SERIF}`; g.textBaseline = "middle"; g.textAlign = "center";
-  g.fillText("2 + 3 = 5", 440, 170); g.fillText("A  B  C", 440, 320);
+  g.strokeStyle = "rgba(240,240,232,0.85)"; g.lineWidth = 8; g.lineJoin = "round"; g.lineCap = "round";
+  g.beginPath(); g.moveTo(560, 400); g.lineTo(560, 300); g.lineTo(630, 240); g.lineTo(700, 300); g.lineTo(700, 400); g.closePath(); g.stroke();
+  g.strokeRect(612, 340, 36, 60);
+  g.beginPath(); for (let k = 0; k < 11; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? 22 : 52; g.lineTo(780 + Math.cos(a) * rr, 250 + Math.sin(a) * rr); } g.stroke();
   g.strokeStyle = "#6a4a2e"; g.lineWidth = 30; g.strokeRect(15, 15, 850, 450);
 });
 /** stage drapes: vertical folds in one colour, lit crests and dark troughs */

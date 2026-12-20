@@ -11,7 +11,7 @@
 | 7 | wrote | 351-413 | 0:11.7-0:13.8 | moves | it's so. So she wrote to The Sun, |
 | 8 | checked | 414-467 | 0:13.8-0:15.6 | moves | and checked the paper day after day. |
 | 9 | misplaced | 468-533 | 0:15.6-0:17.8 | moves, whip | Her letter was reportedly misplaced for a while. |
-| 10 | church | 534-601 | 0:17.8-0:20.1 | moves | Then the writer Francis Church grumbled at the job... |
+| 10 | church | 534-601 | 0:17.8-0:20.1 | still | Then the writer Francis Church grumbled at the job... |
 | 11 | answer | 602-681 | 0:20.1-0:22.7 | moves | and wrote his answer quickly. It ran on September 21, |
 | 12 | ran | 682-748 | 0:22.7-0:25.0 | moves | three months before Christmas, with no name on it. |
 | 13 | said | 749-824 | 0:25.0-0:27.5 | moves | It said it was answering "at once and thus prominently"... |

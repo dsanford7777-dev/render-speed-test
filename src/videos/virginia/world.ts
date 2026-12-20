@@ -31,6 +31,9 @@ const LK: WorldLook = LOOK.day;
 const BG: Record<Light, string> = { parlor: "#2a2420", news: "#2a2420", school: "#2a2420", home: "#2a2420", hall: "#1a2030", back: "#1a1a1e" };
 const SETOF: Record<Light, SetKey> = { parlor: "room", news: "room", school: "room", home: "room", hall: "room", back: "room" };
 const LAMPLIT = (_l: Light) => true;
+/** a child (build "kid") stands about 0.73 of an adult's height: measured off hookA (head drawn 0.85-1.23 m against the adult
+ *  box 1.2-1.68 m), so the qa head and body boxes are scaled by it */
+const KIDQ = 0.73;
 
 // ---------------- cast ----------------
 type Who = { o: Outfit; seed: number; key: string };
@@ -168,7 +171,7 @@ export class HbWorld {
     this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     const lightA = Math.round(Math.atan2(-sunDir.y, sunDir.dot(right)) / (Math.PI / 4)) * (Math.PI / 4);
     const people = (st.people ?? []).map((q0) => { const w = OUT[q0.who] ?? OUT.man; return { q: q0, w }; });
-    this.lastPeople = people.map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.side?.sit ? [q.p[0], q.p[1] - sideSitUp((OUT[q.who] ?? OUT.man).o) * SUc, q.p[2]] : q.mode === "sit" ? [q.p[0], q.p[1] - 0.52, q.p[2]] : q.mode === "kneel" || q.mode === "kneel2" ? [q.p[0], q.p[1] - (q.mode === "kneel2" ? 0.48 : 0.4), q.p[2]] : q.p) as V3, low: !!q.low, extra: !!q.extra || !!q.side, s: q.s ?? 1, mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry }));
+    this.lastPeople = people.map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.side?.sit ? [q.p[0], q.p[1] - sideSitUp((OUT[q.who] ?? OUT.man).o) * SUc, q.p[2]] : q.mode === "sit" ? [q.p[0], q.p[1] - 0.52, q.p[2]] : q.mode === "kneel" || q.mode === "kneel2" ? [q.p[0], q.p[1] - (q.mode === "kneel2" ? 0.48 : 0.4), q.p[2]] : q.p) as V3, low: !!q.low, extra: !!q.extra || !!q.side, s: (q.s ?? 1) * ((OUT[q.who] ?? OUT.man).o.build === "kid" ? KIDQ : 1), mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry }));
     let ai = 0;
     for (const { q, w } of people) {
       if (!this.frustum.intersectsSphere(this.sph.set(this.v.set(q.p[0], q.p[1] + 1.1, q.p[2]), 3.5))) continue;

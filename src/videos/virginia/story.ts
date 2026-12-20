@@ -175,13 +175,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the clerk", head(C), 0.25], ["the envelope", h.card.p, 0.05]] }; },
   // in 1897, 8-year-old Virginia O'Hanlon's: Virginia close on the rug by the armchair, smiling (the pill VIRGINIA O'HANLON / AGE 8)
   virg: (s, f) => { const V0 = R(-1.0, 0, 1.5);
-    const cam = stdK(s, f, V0, -0.3, 3.0, 0.2);
+    const cam = stdK(s, f, V0, -0.3, 3.4, 0.2);
     return { light: "parlor", dof: 0.04, focus: head(V0, 1.0), cam,
       people: [P("virginia", V0, "smile", 0, { heading: toCam(cam, V0) })],
       subjects: [["Virginia", head(V0, 1.0), 0.2]] }; },
   // little friends said there was no Santa Claus.: two friends (a boy in a cap, a girl in plum) grin at her, sly; Virginia
   // between them, worried (seen from the mantel's side, a wider lens)
-  friends: (s, f) => { const V0 = R(0.2, 0, 1.0), B0 = R(-0.45, 0, 1.35), F0 = R(0.85, 0, 1.4);
+  friends: (s, f) => { const V0 = R(0.2, 0, 1.0), B0 = R(-0.25, 0, 1.35), F0 = R(0.68, 0, 1.4);
     const cam = line(s, f, R(-0.6, 1.35, -2.4), R(0.2, 0.7, 1.2), 0.3);
     return { light: "parlor", dof: 0.03, focus: head(V0, 1.0), cam,
       people: [P("boy", B0, "sly", 0.3, { heading: toCam(cam, B0) }), P("virginia", V0, "nervous", 0, { heading: toCam(cam, V0) }), P("friend", F0, "sly", -0.3, { heading: toCam(cam, F0) })],
@@ -195,23 +195,23 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("papa", Pa, "smile", -0.2, { heading: toCam(cam, Pa), hw: h.hw }), P("virginia", V0, "smile", 0.5, { heading: toCam(cam, V0) })], cards: [h.card], grips: h.grips,
       subjects: [["Papa", head(Pa), 0.25], ["Virginia", head(V0, 1.0), 0.2], ["the newspaper", h.card.p, 0.05]] }; },
   // it's so. So she wrote to The Sun,: by the round table with the oil lamp, Virginia holds up her finished letter, beaming
-  wrote: (s, f) => { const V0 = R(-1.6, 0, 0.45);
-    const cam = line(s, f, R(-0.5, 1.3, -2.0), R(-1.7, 0.62, 0.6), 0.25);
+  wrote: (s, f) => { const V0 = R(0.7, 0, 1.2);
+    const cam = line(s, f, R(1.7, 1.3, -1.7), R(0.75, 0.62, 1.2), 0.25);
     const h = heldT(cam, V0, "kid", KHOLD);
     return { light: "parlor", dof: 0.04, focus: head(V0, 1.0), cam,
       people: [P("virginia", V0, "beam", 0, { heading: toCam(cam, V0), hw: h.hw })], cards: [h.card], grips: h.grips,
       subjects: [["Virginia", head(V0, 1.0), 0.2], ["the letter", h.card.p, 0.05]] }; },
   // and checked the paper day after day.: at the window, Virginia holds the open newspaper, searching it, nervous
   checked: (s, f) => { const V0 = R(2.2, 0, -0.9);
-    const cam = line(s, f, R(0.0, 1.3, -2.8), R(2.3, 0.62, -0.75), 0.25);
-    const h = heldT(cam, V0, "news", KHOLD, 0.55);
+    const cam = line(s, f, R(-0.3, 1.3, -3.2), R(2.25, 0.6, -0.75), 0.25);
+    const h = heldT(cam, V0, "news", KHOLD, 0.45);
     return { light: "parlor", dof: 0.04, focus: head(V0, 1.0), cam,
       people: [P("virginia", V0, "nervous", 0, { heading: toCam(cam, V0), hw: h.hw })], cards: [h.card], grips: h.grips,
       subjects: [["Virginia", head(V0, 1.0), 0.2], ["the newspaper", h.card.p, 0.05]] }; },
   // Her letter was reportedly misplaced for a while.: at the far desk heaped with envelopes, the clerk holds up one envelope,
   // puzzled; mail sacks on the floor in front
   misplaced: (s, f) => { const C = R(1.9, 0, 3.6);
-    const cam = std(s, f, C, 0.25, 3.6, 0.3, 0.98);
+    const cam = std(s, f, C, 0.25, 3.7, 0.3, 0.86);
     const h = heldT(cam, C, "env", HOLD);
     return { light: "news", dof: 0.04, focus: head(C), cam,
       people: [P("clerk", C, "nervous", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
@@ -219,15 +219,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the clerk", head(C), 0.25], ["the envelope", h.card.p, 0.05]] }; },
   // Then the writer Francis Church grumbled at the job...: in front of the case the editor (brown suit, glasses) hands Church
   // (black frock coat, grey moustache) her letter; Church cross (the pill FRANCIS P. CHURCH)
-  church: (s, f) => { const Ch = R(-0.65, 0, 0.9), Ed = R(0.45, 0, 0.95);
-    const cam = std(s, f, L3(Ch, Ed, 0.5), -0.3, 3.8);
+  church: (s, f) => { const Ch = R(-0.55, 0, 0.9), Ed = R(0.4, 0, 0.95);
+    const cam = std(s, f, L3(Ch, Ed, 0.5), -0.3, 3.8, 0.1);
     const x = swap(cam, Ch, Ed, "kid", HOLD - 0.1);
     return { light: "news", dof: 0.04, focus: head(Ch), cam,
       people: [P("church", Ch, "set", 0.3, { heading: toCam(cam, Ch), hw: [x.a] }), P("editor", Ed, "smile", -0.3, { heading: toCam(cam, Ed), hw: [x.b] })], cards: [x.card], grips: [x.a, x.b],
       subjects: [["Church", head(Ch), 0.25], ["the editor", head(Ed), 0.25], ["the letter", x.card.p, 0.05]] }; },
   // and wrote his answer quickly. It ran on September 21,: Church behind his desk holds up the written answer, closer
   answer: (s, f) => { const Ch = R(-0.3, 0, 2.6);
-    const cam = std(s, f, Ch, -0.3, 3.3, 0.3, 0.98);
+    const cam = std(s, f, Ch, -0.3, 3.3, 0.3, 0.9);
     const h = heldT(cam, Ch, "letter", HOLD);
     return { light: "news", closeup: true, dof: 0.04, focus: head(Ch), cam,
       people: [P("church", Ch, "firm", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
@@ -244,7 +244,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // It said it was answering "at once and thus prominently"...: Virginia in the armchair's corner holds the paper open,
   // reading, Papa behind her shoulder
   said: (s, f) => { const V0 = R(-1.5, 0, 1.6), Pa = R(-0.8, 0, 2.1);
-    const cam = line(s, f, R(-2.5, 1.45, -1.9), R(-1.2, 0.72, 1.8), 0.3);
+    const cam = line(s, f, R(-1.6, 1.45, -2.3), R(-1.0, 0.68, 1.8), 0.3);
     const h = heldT(cam, V0, "news", KHOLD, 0.55);
     return { light: "parlor", dof: 0.04, focus: head(V0, 1.0), cam,
       people: [P("papa", Pa, "smile", 0.3, { heading: toCam(cam, Pa) }), P("virginia", V0, "nervous", 0, { heading: toCam(cam, V0), hw: h.hw })], cards: [h.card], grips: h.grips,
@@ -259,7 +259,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Yes, Virginia, there is a Santa Claus.: Virginia beams over the paper held up in both hands, Papa beside her smiling; the
   // camera arcs round them
   yes: (s, f) => { const V0 = R(0.1, 0, 1.2), Pa = R(0.85, 0, 1.55), C0 = L3(V0, Pa, 0.4);
-    const cam = orbit(s, f, C0, 3.4, 18, -14, 1.45, 1.35, 46, 0.7);
+    const cam = orbit(s, f, C0, 3.5, 18, -14, 1.45, 1.35, 46, 0.6);
     const h = heldT(cam, V0, "news", KHOLD, 0.55);
     return { light: "parlor", dof: 0.04, focus: head(V0, 1.0), cam,
       people: [P("papa", Pa, "beam", -0.2, { heading: toCam(cam, Pa) }), P("virginia", V0, "beam", 0, { heading: toCam(cam, V0), hw: h.hw })], cards: [h.card], grips: h.grips,
@@ -284,12 +284,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Church was named only after his death, in 1906.: Church's desk with his bowler on it, his lamp off; the editor, older,
   // stands beside it holding the paper, solemn (the pill 1906)
   named: (s, f) => { const Ed = R(-1.45, 0, 1.15);
-    const cam = line(s, f, R(0.4, 1.45, -2.2), R(-0.9, 1.0, 1.4), 0.3);
+    const cam = line(s, f, R(-1.0, 1.5, -2.7), R(-1.0, 1.1, 1.4), 0.3);
     const h = heldT(cam, Ed, "news", HOLD, 0.65);
     return { light: "news", dof: 0.04, focus: head(Ed), cam,
       people: [P("editor", Ed, "sad", 0, { heading: toCam(cam, Ed), hw: h.hw })], cards: [h.card], grips: h.grips,
-      fg: [{ kind: "hat", p: R(-0.2, 0.78, 1.8), yaw: 0.4 }],
-      subjects: [["the editor", head(Ed), 0.25], ["the hat", R(-0.2, 0.86, 1.8), 0.08]] }; },
+      fg: [{ kind: "hat", p: R(-0.6, 0.78, 1.8), yaw: 0.4 }],
+      subjects: [["the editor", head(Ed), 0.25], ["the hat", R(-0.6, 0.94, 1.8), 0.08]] }; },
   // Virginia grew up to be a New York City teacher and principal.: the schoolroom: Virginia grown up (plum jacket) in front of
   // the blackboard, smiling; a pupil in yellow side-on at her desk, her hand up (the pill TEACHER / PRINCIPAL)
   teacher: (s, f) => { const T = R(0.45, 0, 3.0), Pu = R(-0.55, 0, 2.0);
@@ -298,11 +298,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "school", dof: 0.04, focus: head(T), cam,
       people: [P("teacher", T, "smile", 0.2, { heading: PI, hw: h.hw }), P("pupil", Pu, "smile", 0, { side: { phase: 0, mirror: true, stand: true, point: add(Pu, 0.35, 1.3, 0.3) } })], cards: [h.card], grips: h.grips,
       subjects: [["the teacher", head(T), 0.25], ["the pupil", head(Pu, 1.0), 0.2]] }; },
-  // But the letter itself? Her family says The Sun sent it back.: close on the letter in Virginia's hands, the camera pulls back
-  // to show Papa beside her with the opened envelope (the pill SENT BACK)
-  back: (s, f) => { const V0 = R(-0.25, 0, 1.0), Pa = R(0.35, 0, 1.45), u = smooth(u01(s, f));
-    const near: Shot = { pos: R(-0.2, 0.95, -0.4), look: R(-0.2, 0.75, 1.0) }, far: Shot = { pos: R(0.05, 1.45, -3.2), look: R(0.05, 0.85, 1.2) };
-    const cam = mix(full(near), full(far), u);
+  // But the letter itself? Her family says The Sun sent it back.: Virginia holds up her letter, beaming; Papa beside her with
+  // the opened envelope it came back in (the pill SENT BACK)
+  back: (s, f) => { const V0 = R(-0.3, 0, 1.3), Pa = R(0.3, 0, 1.75), u = smooth(u01(s, f));
+    const cam = std(s, f, L3(V0, Pa, 0.5), 0, 5.0, 0.2, 1.05); void u;
     const h = heldT(cam, V0, "kid", KHOLD), e = heldT(cam, Pa, "env", HOLD);
     return { light: "parlor", dof: 0.03, focus: h.card.p, cam,
       people: [P("virginia", V0, "beam", 0, { heading: toCam(cam, V0), hw: h.hw }), P("papa", Pa, "smile", -0.3, { heading: toCam(cam, Pa), hw: e.hw })], cards: [h.card, e.card], grips: [...h.grips, ...e.grips],
@@ -333,7 +332,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the guest", head(G0), 0.25], ["the appraiser", head(A0), 0.25], ["the scrapbook", h.card.p, 0.05]] }; },
   // The appraisers huddled backstage...: backstage among road cases, the appraiser holds the scrapbook open; two colleagues
   // lean in either side, side-on, pointing at it
-  huddle: (s, f) => { const A0 = R(0.0, 0, 2.0), B0 = R(-0.62, 0, 1.75), C0 = R(0.62, 0, 1.75);
+  huddle: (s, f) => { const A0 = R(0.0, 0, 2.0), B0 = R(-0.5, 0, 1.75), C0 = R(0.5, 0, 1.75);
     const cam = std(s, f, A0, 0.0, 3.9, 0.3);
     const h = heldT(cam, A0, "book", HOLD, 0.8);
     return { light: "back", dof: 0.04, focus: h.card.p, cam,
@@ -342,13 +341,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // and said $20,000 to $30,000.: at the table the appraiser tells the guest across it, the scrapbook open on the cloth between
   // them; the guest astonished (the pill $20,000-$30,000)
   said2: (s, f) => { const A0 = R(0.35, 0, 2.35), G0 = R(-0.6, 0, 1.0);
-    const cam = line(s, f, R(-0.2, 1.6, -2.9), R(-0.15, 1.0, 1.7), 0.3);
+    const cam = line(s, f, R(-0.4, 1.6, -2.9), R(-0.35, 1.0, 1.7), 0.3);
     return { light: "hall", dof: 0.04, focus: head(G0), cam,
       people: [P("apprA", A0, "talk", -0.3, { heading: toCam(cam, A0) }), P("guest", G0, "shock", 0.3, { heading: toCam(cam, G0) })],
       cards: [{ kind: "book", p: R(-0.25, 0.81, 1.6), spin: PI, s: 0.8, flat: true }],
       subjects: [["the guest", head(G0), 0.25], ["the appraiser", head(A0), 0.25], ["the scrapbook", R(-0.25, 0.82, 1.6), 0.05]] }; },
   // Later, up to $50,000. The family: the guest close, holding the scrapbook to his chest, beaming
-  later: (s, f) => { const G0 = R(1.2, 0, 1.4);
+  later: (s, f) => { const G0 = R(2.0, 0, 1.0);
     const cam = std(s, f, G0, 0.35, 2.8, 0.25, 1.2);
     const h = heldT(cam, G0, "book", HOLD, 0.8);
     return { light: "hall", closeup: true, dof: 0.04, focus: head(G0), cam,
@@ -365,8 +364,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Merry Christmas. What's the one thing your family would never sell?: the living room, the tree at screen left; the mother
   // and her son shoulder to shoulder right of middle, smiling at us (the end card: the mascot walks in at the left and smacks
   // Subscribe over the tree's side)
-  end: (s, f) => { const Mo = R(-0.25, 0, 1.9), G0 = R(0.2, 0, 2.2);
-    const cam = move({ pos: R(0.45, 1.5, -2.1), look: R(0.45, 1.0, 3) }, { pos: R(0.45, 1.5, -1.85), look: R(0.45, 1.0, 3) }, f, s.a, s.b);
+  end: (s, f) => { const Mo = R(-0.25, 0, 1.9), G0 = R(0.22, 0, 2.15);
+    const cam = move({ pos: R(0.8, 1.7, -5.4), look: R(0.8, 1.05, 3) }, { pos: R(0.8, 1.7, -5.0), look: R(0.8, 1.05, 3) }, f, s.a, s.b);
     return { light: "home", dof: 0.03, focus: head(Mo), cam,
       people: [P("guest", G0, "smile", 0.2, { heading: toCam(cam, G0) }), P("mom", Mo, "smile", 0.2, { heading: toCam(cam, Mo) })],
       subjects: [["the mother", head(Mo), 0.25], ["the guest", head(G0), 0.25]] }; },
@@ -374,7 +373,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
 
 /** framing trims from the local framing check: dx slides the camera sideways (metres, + = to its right), dy moves only its
  *  aim up or down, z widens the lens */
-const TRIM: Record<string, { dx?: number; dy?: number; z?: number; like?: string[] }> = {};
+const TRIM: Record<string, { dx?: number; dy?: number; z?: number; like?: string[] }> = {
+  paper: { dy: 0.12, z: 1.06 }, virg: { dy: 0.1 }, friends: { dx: 0.12, dy: 0.05, z: 1.15 }, papa: { dx: 0.15, z: 1.12 }, church: { z: 1.25 },
+  ran: { dy: 0.08 }, said: { dx: 0.3 }, yes: { dx: 0.1, dy: 0.12, z: 1.12 }, reprint: { dy: 0.15 }, named: { dx: 0.35, dy: 0.1 }, teacher: { dx: 0.3 },
+  scrap: { dy: 0.15 }, show: { dy: 0.12 }, huddle: { dx: 0.1, z: 1.25 }, sale: { dx: 0.1, dy: 0.15, z: 1.12 }, end: { dx: 0.25 },
+};
 const trim = (st: St3, g: string): St3 => { const t = TRIM[g]; if (!t) return st; const c = st.cam, r = camRight(c), dx = t.dx ?? 0;
   const pos = add(c.pos, r[0] * dx, 0, r[2] * dx), look = add(c.look, r[0] * dx, t.dy ?? 0, r[2] * dx);
   return { ...st, cam: { ...c, pos, look, fov: c.fov * (t.z ?? 1) }, likeOk: [...(st.likeOk ?? []), ...(t.like ?? [])] }; };
