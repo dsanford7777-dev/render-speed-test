@@ -43,13 +43,12 @@ const who = (o: Outfit, seed: number, key: string): Who => ({ o, seed, key });
 const H = (o: Partial<Outfit>) => ({ noParting: true, hairTop: 0.15, browY: 15, browLevel: true, ...o });
 const FED = (cap: string) => ({ hat: "fedora", cap, hatLevel: true, browUnderBrim: true });
 export const OUT: Record<string, Who> = {
-  // Col. Harry Shoup, 1955: the Air Force's slate blue-grey service coat (never the mascot's bright blue), pale blue shirt, dark
-  // tie, dark brown hair combed flat, no hat indoors
-  shoup: who(H({ jacket: "#4a5670", pants: "#434e66", boots: "#141418", hat: "hair", hair: "#3a2a1e", browCol: "#3a2a1e", skin: "#eec4a0", buttons: "#c8c0a0", shirt: "#c8d4e4", tie: "#1e2230" }) as Outfit, 9001, "shoup"),
-  // an airman on the phones: shirt-sleeve light blue-grey shirt, dark tie, sandy hair
-  airman1: who(H({ jacket: "#a8b4c4", pants: "#434e66", boots: "#141418", hat: "hair", hair: "#9a7240", browCol: "#7a5430", skin: "#f2cca8", buttons: "#a8b4c4", shirt: "#a8b4c4", sleeve: "#a8b4c4", tie: "#1e2230" }) as Outfit, 9002, "airman1"),
-  // a second airman: the tan summer uniform shirt, black hair
-  airman2: who(H({ jacket: "#b8a478", pants: "#8a7a58", boots: "#141418", hat: "hair", hair: "#1e1a18", browCol: "#3a3030", skin: "#d8a882", buttons: "#b8a478", shirt: "#b8a478", sleeve: "#b8a478", tie: "#3a3020" }) as Outfit, 9003, "airman2"),
+  // Col. Harry Shoup, 1955: Air Force blue service coat, silver eagles and ribbons, peaked cap (round 2: the grey suit read as civilian)
+  shoup: who(H({ jacket: "#4a6a9a", pants: "#3e5882", boots: "#141418", hat: "visor", cap: "#3e5882", band: "#1e2230", hair: "#3a2a1e", browCol: "#3a2a1e", skin: "#eec4a0", buttons: "#e8c45a", shirt: "#d4e0ee", tie: "#1e2230", eagles: "#e8eaf0", sleeve: "#4a6a9a" }) as Outfit, 9001, "shoup"),
+  // an airman on the phones: blue Air Force service coat, peaked cap, yellow sleeve stripes
+  airman1: who(H({ jacket: "#5a7aa6", pants: "#3e5882", boots: "#141418", hat: "visor", cap: "#3e5882", band: "#1e2230", hair: "#9a7240", browCol: "#7a5430", skin: "#f2cca8", buttons: "#e8c45a", shirt: "#d4e0ee", sleeve: "#5a7aa6", tie: "#1e2230", chevrons: "#e8d070" }) as Outfit, 9002, "airman1"),
+  // a second airman: the tan summer uniform, peaked cap, dark sleeve stripes
+  airman2: who(H({ jacket: "#a8946a", pants: "#6a5e44", boots: "#141418", hat: "visor", cap: "#8a7a54", band: "#3a3020", hair: "#1e1a18", browCol: "#3a3030", skin: "#d8a882", buttons: "#e8c45a", shirt: "#e8dcc0", sleeve: "#a8946a", tie: "#3a3020", chevrons: "#4a3a20" }) as Outfit, 9003, "airman2"),
   // the child on the phone, 1955: a green sweater, brown trousers, brown hair (no red cap, no blue: never the mascot)
   boy: who(H({ jacket: "#3e7a4a", pants: "#6a4a32", boots: "#3a2a1e", hat: "hair", hair: "#7a4a26", browCol: "#5a3418", skin: "#f2cca8", build: "kid", buttons: "#3e7a4a", shirt: "#f2eee4", sleeve: "#3e7a4a" }) as Outfit, 9004, "boy"),
   // his mother with the newspaper: a rose dress under a cream cardigan (one colour top to toe read as a robe), auburn hair
@@ -155,7 +154,7 @@ export class HbWorld {
       this.woods.cabinsDay.forEach((g) => (g.visible = !n)); this.woods.cabinsLit.forEach((g) => (g.visible = n)); }
     if (set === "village") this.village.box.visible = light === "today";
     if (set === "room") { const kind = light as RoomKind; for (const [k, g] of Object.entries(this.room.dress)) g.visible = k === kind;
-      this.room.plain.visible = true; this.room.homePic.visible = !st.noPic; this.room.flag.visible = kind === "office" && !st.noFlag;
+      this.room.plain.visible = true; this.room.homePic.visible = !st.noPic; this.room.tray.visible = !st.noTray; this.room.flag.visible = kind === "office" && !st.noFlag;
       this.room.board.visible = kind === "ops" && !st.sleigh; this.room.boardS.visible = kind === "ops" && !!st.sleigh;
       this.room.win.intensity = 6; this.room.lamp.intensity = 4; }
 

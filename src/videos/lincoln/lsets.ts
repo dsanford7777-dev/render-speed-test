@@ -136,11 +136,11 @@ export function buildRoom(): RoomSet {
     b.add(B(ox - W / 2, -0.1, z0, ox + W / 2, 0, z1), lam("lnCellF", () => ({ map: rep(graniteTex("cf", 4, 4, "#7a766c"), 2, 2) })));
     { const g = new THREE.PlaneGeometry(W, h); g.rotateY(Math.PI); g.translate(ox, h / 2, z1); b.add(g, gm("B", W)); }
     for (const sx of [-1, 1]) { const g = new THREE.PlaneGeometry(z1 - z0, h); g.rotateY(-sx * Math.PI / 2); g.translate(ox + sx * W / 2, h / 2, (z0 + z1) / 2); b.add(g, gm("S", z1 - z0)); }
-    // the window: a deep reveal, bright sky, four bars
-    b.add(B(ox - 0.55, 2.3, z1 - 0.3, ox + 0.55, 2.36, z1), M("lnCellRev", "#6e6a60")); b.add(B(ox - 0.55, 3.0, z1 - 0.3, ox + 0.55, 3.06, z1), M("lnCellRev", "#6e6a60"));
-    for (const sx of [-1, 1]) b.add(B(ox + sx * 0.55 - 0.03, 2.3, z1 - 0.3, ox + sx * 0.55 + 0.03, 3.06, z1), M("lnCellRev", "#6e6a60"));
-    { const g = new THREE.PlaneGeometry(1.1, 0.7); g.rotateY(Math.PI); g.translate(ox, 2.68, z1 - 0.02); b.add(g, new THREE.MeshBasicMaterial({ color: new THREE.Color(0.95, 1.0, 1.08) })); }
-    for (let k = 0; k < 5; k++) b.add(new THREE.CylinderGeometry(0.025, 0.025, 0.72, 8).translate(ox - 0.44 + k * 0.22, 2.68, z1 - 0.15), M("lnIron", "#2c2a2c"));
+    // the window: a deep reveal, bright sky, five bars, high in the back wall (y 2.75-3.15, clear of a pill over a face)
+    b.add(B(ox - 0.55, 2.75, z1 - 0.3, ox + 0.55, 2.8, z1), M("lnCellRev", "#6e6a60")); b.add(B(ox - 0.55, 3.1, z1 - 0.3, ox + 0.55, 3.15, z1), M("lnCellRev", "#6e6a60"));
+    for (const sx of [-1, 1]) b.add(B(ox + sx * 0.55 - 0.03, 2.75, z1 - 0.3, ox + sx * 0.55 + 0.03, 3.15, z1), M("lnCellRev", "#6e6a60"));
+    { const g = new THREE.PlaneGeometry(1.1, 0.3); g.rotateY(Math.PI); g.translate(ox, 2.95, z1 - 0.02); b.add(g, new THREE.MeshBasicMaterial({ color: new THREE.Color(0.95, 1.0, 1.08) })); }
+    for (let k = 0; k < 5; k++) b.add(new THREE.CylinderGeometry(0.025, 0.025, 0.32, 8).translate(ox - 0.44 + k * 0.22, 2.95, z1 - 0.15), M("lnIron", "#2c2a2c"));
     // the barred door in the -x wall (screen right): a frame and upright bars, a cross bar, a lock box
     const dz = -0.2; b.add(B(ox - W / 2, 0, dz - 0.65, ox - W / 2 + 0.12, 2.3, dz - 0.55), M("lnIron", "#2c2a2c")); b.add(B(ox - W / 2, 0, dz + 0.55, ox - W / 2 + 0.12, 2.3, dz + 0.65), M("lnIron", "#2c2a2c"));
     b.add(B(ox - W / 2, 2.2, dz - 0.65, ox - W / 2 + 0.12, 2.3, dz + 0.65), M("lnIron", "#2c2a2c")); b.add(B(ox - W / 2, 1.1, dz - 0.6, ox - W / 2 + 0.12, 1.18, dz + 0.6), M("lnIron", "#2c2a2c"));

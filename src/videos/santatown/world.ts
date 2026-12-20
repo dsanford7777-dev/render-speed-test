@@ -52,10 +52,10 @@ export const OUT: Record<string, Who> = {
   towns: who({ jacket: "#8a3a2a", pants: "#4a4a52", boots: "#2a1e18", hat: "cap", cap: "#4a3a2a", skin: "#e8bc96", hair: "#3a2a1e", plaid: "#4a1e16", buttons: "#8a3a2a", sleeve: "#8a3a2a", shirt: "#8a3a2a" } as Outfit, 8004, "towns"),
   // the 1850s Post Office clerk in Washington: a grey-green frock coat (lighter than the wall panelling), a high white collar, dark hair combed flat, side whiskers
   clerk: who(H({ jacket: "#c6d0c4", pants: "#9a9c92", boots: "#2a2420", hat: "hair", hair: "#2a1e16", browCol: "#2a1e16", skin: "#f0caa4", buttons: "#2a2e2a", shirt: "#f4f0e6", tie: "#7a1e22" }) as Outfit, 8005, "clerk"),
-  // James Martin, the village postmaster: white shirtsleeves, brown braces, a green eyeshade, grey hair and moustache
-  martin: who({ jacket: "#ece6d8", pants: "#3a3a40", boots: "#1e1e22", hat: "sunvisor", cap: "#2e6a4a", skin: "#eec4a0", hair: "#8e8a86", moustache: "#8e8a86", braces: "#6a4a32", sleeve: "#ece6d8", buttons: "#ece6d8", shirt: "#ece6d8", tie: "#3a2a1e" } as Outfit, 8006, "martin"),
+  // James Martin, the village postmaster: white shirtsleeves, brown braces, a plain green visor cap (brim over the brows), a grey moustache
+  martin: who({ jacket: "#ece6d8", pants: "#3a3a40", boots: "#1e1e22", hat: "cap", cap: "#2e6a4a", skin: "#eec4a0", hair: "#8e8a86", moustache: "#8e8a86", braces: "#6a4a32", sleeve: "#ece6d8", buttons: "#ece6d8", shirt: "#ece6d8", tie: "#3a2a1e" } as Outfit, 8006, "martin"),
   // a girl with her letter: a yellow coat, a knitted green cap colour on the hair (no red: never the mascot's cap)
-  girl: who(H({ jacket: "#e0b032", pants: "#e0b032", dress: "#e0b032", boots: "#3a2a1e", hat: "hair", hair: "#a86a34", browCol: "#7a4a22", skin: "#f2cca8", build: "kid", buttons: "#f2eee4", shirt: "#f2eee4" }) as Outfit, 8007, "girl"),
+  girl: who(H({ jacket: "#e0b032", pants: "#e0b032", dress: "#e0b032", boots: "#3a2a1e", hat: "hair", hair: "#a86a34", browCol: "#7a4a22", hairTop: 0.07, browY: 14, skin: "#f2cca8", build: "kid", buttons: "#f2eee4", shirt: "#f2eee4" }) as Outfit, 8007, "girl"),
   // a reader of the newspaper (the 1930s): a camel overcoat, a brown fedora
   reader: who({ jacket: "#b89a62", pants: "#5a4a3a", boots: "#2a1e18", ...FED("#5a3a22"), skin: "#e8bc96", hair: "#3a2a1e", buttons: "#8a6a40", sleeve: "#b89a62", shirt: "#e8e2d4", tie: "#6a2a22" } as Outfit, 8008, "reader"),
   // Walter Brown, Postmaster General: a navy three-piece suit, balding with grey sides, round glasses

@@ -52,6 +52,7 @@ export type Outfit = {
    *  the one eye read as a second, squinting eye: a wink, Sinks review 6) */ noseOut?: boolean;
   /** front view: a sergeant's three chevrons (this colour) on both upper sleeves, drawn at the shoulders over the torso's
    *  edge (Clark review 1: "discharged as a sergeant" showed no rank on the figure) */ chevrons?: string;
+  /** front view: a colonel's silver eagles (this colour): a small spread-winged bird on a shoulder board over each shoulder (norad round 2) */ eagles?: string;
   // ---- sports looks (AIRunsEverything football episodes, Dec 10 2026; src/videos/shared/looks.ts builds these). New hats:
   // "sunvisor" (a coach's visor over the hair: colour = cap), "balding" (hair at the sides only: colour = hair), "helmet"
   // (a football helmet: shell = cap, centre stripe = band, face mask = mask). All letters are plain type: never a team's
@@ -1131,6 +1132,11 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     const cx = tcx + side * 0.62 * T.a, cy = chin + 0.28 * HH, hw = 13 * u;
     for (let k = 0; k < 3; k++) { const y = cy + k * 8 * u; const pts: P2[] = [[cx - hw, y - 7 * u], [cx, y + 3 * u], [cx + hw, y - 7 * u]];
       p.stroke(pts, 6.4 * u, INK); p.stroke(pts, 4.2 * u, o.chevrons); } } });
+  if (o.eagles && !back) p.clip(tp, () => { for (const side of [-1, 1]) { // a dark shoulder board with a spread-winged bird on it
+    const cx = tcx + side * 0.5 * T.a, cy = chin + 0.24 * HH;
+    p.poly([[cx - 17 * u, cy - 10 * u], [cx + 17 * u, cy - 10 * u], [cx + 17 * u, cy + 10 * u], [cx - 17 * u, cy + 10 * u]], mul(o.jacket, [0.55, 0.55, 0.6]), 1.6 * u);
+    p.poly([[cx - 15 * u, cy - 5 * u], [cx - 9 * u, cy - 8 * u], [cx - 3 * u, cy - 3 * u], [cx, cy - 7 * u], [cx + 3 * u, cy - 3 * u], [cx + 9 * u, cy - 8 * u], [cx + 15 * u, cy - 5 * u], [cx + 9 * u, cy + 1 * u], [cx + 3 * u, cy + 2 * u], [cx + 2.5 * u, cy + 8 * u], [cx - 2.5 * u, cy + 8 * u], [cx - 3 * u, cy + 2 * u], [cx - 9 * u, cy + 1 * u]], o.eagles, 1.3 * u); }
+    for (let k = 0; k < 3; k++) { const rx = tcx + 0.3 * T.a * facing + (k - 1) * 8 * u, ry = chin + 0.5 * HH; p.poly([[rx - 3.5 * u, ry - 3 * u], [rx + 3.5 * u, ry - 3 * u], [rx + 3.5 * u, ry + 3 * u], [rx - 3.5 * u, ry + 3 * u]], ["#c8262a", "#2e5aa8", "#e8d070"][k], 1.1 * u); } }); // three ribbon bars on the chest
   if (opts.harness) {
     // the chest band and the seat loop over the clothes; worn (not hanging): the two lines meet at a knot on the chest
     p.clip(tp, () => hRope([[tcx - 1.3 * T.a, chin + 0.36 * HH], [tcx + 1.3 * T.a, chin + 0.32 * HH]]));
