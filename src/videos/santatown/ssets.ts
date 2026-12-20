@@ -138,7 +138,7 @@ export const logBuilding = (key: string, w: number, d: number, h: number, o: { c
   rb.add(B(-w / 2, base, -d / 2, w / 2, base + h, d / 2), logM);
   const face = (k: string, ww: number, x: number, z: number, ry: number, opt: Parameters<typeof logTex>[3]) => { const pg = new THREE.PlaneGeometry(ww, h); pg.rotateY(ry); pg.translate(x, base + h / 2, z);
     rb.add(pg, lam(`stLogF${key}${k}${o.lit ? "L" : ""}`, () => ({ map: logTex(`${key}${k}${o.lit ? "L" : ""}`, ww, h, opt), ...(o.lit ? { emissive: new THREE.Color("#1a1006") } : {}) }))); };
-  face("F", w, 0, -d / 2 - 0.012, Math.PI, { door: o.doorX ?? 0.5, wins: o.church ? [0.18, 0.82] : [0.22], lit: o.lit });
+  face("F", w, 0, -d / 2 - 0.012, Math.PI, { door: o.doorX ?? 0.5, wins: o.church ? [0.17, 0.83] : [0.22], lit: o.lit, big: !!o.church, folk: !!o.church && !!o.lit });
   face("B", w, 0, d / 2 + 0.012, 0, { wins: [], lit: o.lit });
   face("S", d, -w / 2 - 0.012, 0, -Math.PI / 2, { wins: o.church ? [0.25, 0.75] : [0.5], lit: o.lit });
   face("S", d, w / 2 + 0.012, 0, Math.PI / 2, { wins: o.church ? [0.25, 0.75] : [0.5], lit: o.lit });
@@ -150,17 +150,29 @@ export const logBuilding = (key: string, w: number, d: number, h: number, o: { c
     for (const sz of [-1, 1]) { const bg = new THREE.BoxGeometry(w + 2 * oh, 0.22, L); bg.translate(0, 0.11, sz * (L / 2 - 0.02)); bg.rotateX(sz * a); bg.translate(0, base + h + rise + 0.02, 0); rb.add(bg, roofM);
       const eg = new THREE.BoxGeometry(w + 2 * oh + 0.02, 0.1, L); eg.translate(0, -0.02, sz * (L / 2 - 0.02)); eg.rotateX(sz * a); eg.translate(0, base + h + rise + 0.02, 0); rb.add(eg, M("stEave", "#4a3424")); }
   }
-  if (o.church) { // a little square bell tower astride the ridge near the front, a pyramid roof, a wooden cross
-    const tz = -d / 2 + 1.2, ty = base + h + rise * 0.7;
-    rb.add(B(-0.75, ty - 0.5, tz - 0.75, 0.75, ty + 1.5, tz + 0.75), lam("stTower", () => ({ map: rep(planksHD(), 1, 1), color: "#9a7650" })));
-    rb.add(B(-0.4, ty + 0.5, tz - 0.77, 0.4, ty + 1.2, tz - 0.74), M("stBellOpen", "#2a1e14"));
-    const pr = new THREE.ConeGeometry(1.15, 1.3, 4); pr.rotateY(Math.PI / 4); pr.translate(0, ty + 1.5 + 0.65, tz); rb.add(pr, lam("stSnowRoofM", () => ({ map: rep(snowRoofTex(), 2, 2), color: "#ffffff" })));
-    rb.add(B(-0.05, ty + 2.2, tz - 0.05, 0.05, ty + 3.0, tz + 0.05), M("stCross", "#3a2818")); rb.add(B(-0.25, ty + 2.65, tz - 0.05, 0.25, ty + 2.75, tz + 0.05), M("stCross", "#3a2818"));
+  if (o.church) { // a belfry tower over the front wall: a boarded base, four posts, louvred sides, a golden bell hung in the open front, a snowy pyramid roof and a pale cross
+    const hw2 = 1.2, tz = -d / 2 + hw2 - 0.03, y0 = base + h - 0.1, y1 = y0 + 1.85, y2 = y1 + 1.9, wood = M("stBelfryW", "#e6dcc4"), post = M("stBelfryP", "#f4eee0"), inner = o.lit ? new THREE.MeshBasicMaterial({ color: "#d8923a" }) : M("stBelfryIn", "#5a4430");
+    rb.add(B(-hw2, y0, tz - hw2, hw2, y1, tz + hw2), wood);
+    { const pg = new THREE.PlaneGeometry(2 * hw2, y1 - y0); pg.rotateY(Math.PI); pg.translate(0, (y0 + y1) / 2, tz - hw2 - 0.012); rb.add(pg, lam("stTowerF" + (o.lit ? "L" : ""), () => ({ map: clapTex("tower" + (o.lit ? "L" : ""), 2 * hw2, y1 - y0, "#e6dcc4", "#f4eee0", { win: 0 }) }))); }
+    rb.add(B(-hw2 - 0.06, y1 - 0.08, tz - hw2 - 0.06, hw2 + 0.06, y1 + 0.04, tz + hw2 + 0.06), post);
+    rb.add(B(-hw2 + 0.05, y1, tz + hw2 - 0.12, hw2 - 0.05, y2, tz + hw2 - 0.04), inner); // the lit back wall seen through the open front
+    for (const sx of [-1, 1]) rb.add(B(sx * (hw2 - 0.08) - 0.03, y1, tz - hw2 + 0.1, sx * (hw2 - 0.08) + 0.03, y2, tz + hw2 - 0.1), inner); // the lit side walls
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) rb.add(B(sx * hw2 - 0.1, y1, tz + sz * hw2 - 0.1, sx * hw2 + 0.1, y2, tz + sz * hw2 + 0.1), post);
+    rb.add(B(-hw2 - 0.1, y2 - 0.12, tz - hw2 - 0.1, hw2 + 0.1, y2 + 0.06, tz + hw2 + 0.1), post);
+    for (let y = y1 + 0.08; y < y1 + 0.4; y += 0.17) rb.add(B(-hw2 + 0.08, y, tz - hw2 - 0.02, hw2 - 0.08, y + 0.1, tz - hw2 + 0.05), post); // louvre slats across the lower front
+    for (const sx of [-1, 1]) for (let y = y1 + 0.08; y < y2 - 0.2; y += 0.17) rb.add(B(sx * hw2 - 0.04 + sx * 0.03, y, tz - hw2 + 0.12, sx * hw2 + 0.06 + sx * 0.03, y + 0.1, tz + hw2 - 0.12), post); // louvres on both sides
+    rb.add(B(-hw2 + 0.1, y2 - 0.3, tz - 0.05, hw2 - 0.1, y2 - 0.2, tz + 0.05), post); // the beam the bell hangs from
+    { const bellM = o.lit ? new THREE.MeshBasicMaterial({ color: "#f4c648" }) : M("stBellBrass", "#d9a62c"), pts: THREE.Vector2[] = [];
+      for (let k = 0; k <= 12; k++) { const t = k / 12; pts.push(new THREE.Vector2(0.14 + 0.3 * Math.pow(t, 2.2) + (t > 0.93 ? 0.04 : 0), 0.62 - t * 0.62)); }
+      const bg = new THREE.LatheGeometry(pts, 20); bg.scale(1.45, 1.45, 1.45); bg.translate(0, y2 - 0.34 - 0.9, tz - 0.12); rb.add(bg, bellM);
+      rb.add(new THREE.SphereGeometry(0.1, 8, 6).translate(0, y2 - 0.34 - 0.9 - 0.02, tz - 0.12), M("stBellClap", "#4a3a1c")); }
+    const pr = new THREE.ConeGeometry(1.8, 1.3, 4); pr.rotateY(Math.PI / 4); pr.translate(0, y2 + 0.06 + 0.65, tz); rb.add(pr, lam("stSnowRoofM", () => ({ map: rep(snowRoofTex(), 2, 2), color: "#ffffff" })));
+    const crm = M("stCross", "#f2e8d0"); rb.add(B(-0.07, y2 + 1.18, tz - 0.07, 0.07, y2 + 2.1, tz + 0.07), crm); rb.add(B(-0.34, y2 + 1.62, tz - 0.07, 0.34, y2 + 1.76, tz + 0.07), crm);
     // two plank steps up to the door
     rb.add(B(-0.9, 0, -d / 2 - 0.9, 0.9, 0.12, -d / 2), M("stStep", "#7a5a3c")); rb.add(B(-0.9, 0.12, -d / 2 - 0.45, 0.9, 0.24, -d / 2), M("stStep", "#7a5a3c"));
   } else { // a fieldstone chimney up the side wall (+x)
     rb.add(B(w / 2, 0, -0.45, w / 2 + 0.7, base + h + rise + 0.6, 0.45), lam("stChim", () => ({ color: "#9a9088" })));
-    rb.add(B(-0.7, 0, -d / 2 - 0.6, 0.7, 0.14, -d / 2), M("stStep", "#7a5a3c"));
+    // (no loose step at the cabin door: cut by a frame edge or off the door it read as a floating plank)
   }
   rb.build(g, true); return noInk(g); };
 
@@ -291,19 +303,29 @@ export function buildRoom(): RoomSet {
     // a framed portrait (a man in a dark coat) in a gilt frame: it reads as a picture of a person, not a blank panel
     const pf = new Batch(); pf.add(B(ox + 0.55, 1.7, ROOM.z1 - 0.05, ox + 0.95, 2.22, ROOM.z1 - 0.01), M("stPicF", "#a8842e")); pf.add(B(ox + 0.59, 1.74, ROOM.z1 - 0.055, ox + 0.91, 2.18, ROOM.z1 - 0.045), M("stPicF2", "#3a2416")); pf.build(R, true);
     const pic = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.416), lam("stPic", () => { const t = portraitTex(); return { map: t, emissiveMap: t, emissive: new THREE.Color(0.4, 0.4, 0.4) }; })); pic.rotation.y = Math.PI; pic.position.set(ox + 0.75, 1.96, ROOM.z1 - 0.062); R.add(pic); }
-  // ---- the log church: log walls inside the shell, rows of plank benches, a lectern, a candle table ----
+  // ---- the log church at night: log walls with two night windows, a wooden cross over a plank altar with candles, small fir trees, a
+  // pine garland, a slanted lectern, a runner down the aisle (the shot stands the people in the aisle; no pews in frame) ----
   { const R = dress.church, b = new Batch();
-    const logIn = (k: string, wm: number) => lam("stLogIn" + k, () => ({ map: logTex("in" + k, wm, h, { wins: k === "S" ? [0.3, 0.7] : [], lit: true }), emissive: new THREE.Color("#140c06") }));
+    const logIn = (k: string, wm: number) => lam("stLogIn" + k, () => ({ map: logTex("in" + k, wm, h, { wins: k === "S" ? [0.3, 0.7] : [0.33, 0.67], lit: true, night: true, big: k === "B" }), emissive: new THREE.Color("#0c0804") }));
     { const pb = new THREE.PlaneGeometry(W, h); pb.rotateY(Math.PI); pb.translate(ox, h / 2, z1 - 0.01); b.add(pb, logIn("B", W)); }
     for (const sx of [-1, 1]) { const ps = new THREE.PlaneGeometry(z1 - z0, h); ps.rotateY(sx * Math.PI / 2); ps.translate(ox + sx * (W / 2 - 0.01), h / 2, (z0 + z1) / 2); b.add(ps, logIn("S", z1 - z0)); }
-    const bench = lam("stPew", () => ({ map: rep(planksHD(), 1, 0.3), color: "#8a6440" }));
-    for (const bz of [-0.6, 0.6]) for (const sx of [-1, 1]) { const x0 = sx > 0 ? 0.35 : -2.6, x1 = sx > 0 ? 2.6 : -0.35;
-      b.add(B(ox + x0, 0.42, bz - 0.17, ox + x1, 0.48, bz + 0.17), bench); for (const lx of [x0 + 0.12, x1 - 0.12]) b.add(B(ox + lx - 0.04, 0, bz - 0.14, ox + lx + 0.04, 0.42, bz + 0.14), bench); }
-    b.add(B(ox - 0.28, 0, 2.6, ox + 0.28, 0.9, 2.95), M("stLectern", "#6a4428")); b.add(new THREE.BoxGeometry(0.62, 0.05, 0.45).rotateX(-0.35).translate(ox, 0.96, 2.72), M("stLectern", "#6a4428"));
-    desk(R, 1.6, 3.2, 1.2, 0.6, "#5a3a22", 0.85);
-    for (const cx of [1.25, 1.6, 1.95]) { b.add(new THREE.CylinderGeometry(0.03, 0.03, 0.26, 10).translate(ox + cx, 0.98, 3.2), M("stCandle", "#f2ead8")); }
+    // the cross on the back wall: a pale wooden cross on a dark backing board
+    b.add(B(ox - 0.5, 1.45, z1 - 0.07, ox + 0.5, 3.35, z1 - 0.03), M("stCrossBack", "#2e1c0e"));
+    b.add(B(ox - 0.09, 1.55, z1 - 0.11, ox + 0.09, 3.3, z1 - 0.07), M("stCrossW", "#e4c88a")); b.add(B(ox - 0.4, 2.55, z1 - 0.11, ox + 0.4, 2.73, z1 - 0.07), M("stCrossW", "#e4c88a"));
+    // the lectern: a slanted top on a tapered stand with a pale open book
+    const LX = 0.62; b.add(B(ox + LX - 0.24, 0, 2.86, ox + LX + 0.24, 0.9, 3.14), M("stLectern", "#8a5c38")); b.add(new THREE.BoxGeometry(0.62, 0.05, 0.46).rotateX(-0.35).translate(ox + LX, 0.95, 2.96), M("stLecternT", "#6a4428"));
+    b.add(new THREE.BoxGeometry(0.4, 0.03, 0.28).rotateX(-0.35).translate(ox + LX, 0.99, 2.94), M("stBook", "#f2ead6"));
+    // the altar: a plank table below the cross with three candles
+    desk(R, 0, 3.62, 1.5, 0.5, "#6a4428", 0.9);
+    for (const cx of [-0.5, 0, 0.5]) b.add(new THREE.CylinderGeometry(0.035, 0.035, 0.3, 10).translate(ox + cx, 1.05, 3.62), M("stCandle", "#f6eedc"));
+    // two wall sconces either side of the cross: a bracket, a candle (flames and glows added below)
+    for (const sx of [-1, 1]) { b.add(B(ox + sx * 0.3 - 0.1, 1.78, z1 - 0.12, ox + sx * 0.3 + 0.1, 1.82, z1 - 0.03), M("stSconce", "#3a2a18")); b.add(new THREE.CylinderGeometry(0.03, 0.03, 0.22, 10).translate(ox + sx * 0.3, 1.93, z1 - 0.1), M("stCandle", "#f6eedc")); }
     b.build(R, true);
-    const fl = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 6), new THREE.MeshBasicMaterial({ color: "#ffd070" })); for (const cx of [1.25, 1.6, 1.95]) { const m = fl.clone(); m.scale.set(1, 1.6, 1); m.position.set(ox + cx, 1.15, 3.2); R.add(m); } }
+    const gar = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.3, (W - 0.3) * 160 / 1024), lam("stGarland", () => ({ map: garlandTex(), transparent: false, alphaTest: 0.4 }))); gar.rotation.y = Math.PI; gar.position.set(ox, h - 0.35, z1 - 0.03); R.add(gar);
+    const rg = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 5.4), lam("stRunner", () => ({ color: "#7a2a26" }))); rg.rotation.x = -Math.PI / 2; rg.position.set(ox, 0.012, 0.9); R.add(rg);
+    const fl = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 6), new THREE.MeshBasicMaterial({ color: "#ffd070" })); for (const cx of [-0.5, 0, 0.5]) { const m = fl.clone(); m.scale.set(1, 1.7, 1); m.position.set(ox + cx, 1.25, 3.62); R.add(m); }
+    for (const sx of [-1, 1]) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), new THREE.MeshBasicMaterial({ color: "#ffe090" })); m.scale.set(1, 1.7, 1); m.position.set(ox + sx * 0.3, 2.1, z1 - 0.1); R.add(m);
+      const gl = new THREE.Mesh(new THREE.CircleGeometry(0.22, 20), new THREE.MeshBasicMaterial({ color: "#ffb860", transparent: true, opacity: 0.3, depthWrite: false })); gl.rotation.y = Math.PI; gl.position.set(ox + sx * 0.3, 2.1, z1 - 0.06); R.add(gl); } }
   // ---- today's elves' room: two tables with stacks of letters, a small decorated tree, a garland along the back wall ----
   { const R = dress.elves; desk(R, -0.6, 1.2, 2.4, 0.9, "#c8b090"); desk(R, 1.9, 2.6, 1.6, 0.8, "#c8b090");
     const b = new Batch();
