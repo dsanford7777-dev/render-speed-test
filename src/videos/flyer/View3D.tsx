@@ -1,4 +1,4 @@
-// The Hibbing Short's 3D layer: one persistent canvas (the world is built once per render tab), posed per frame from the
+// The Wright Flyer Short's 3D layer: one persistent canvas (the world is built once per render tab), posed per frame from the
 // current shot's spec (story.ts). Same render stack as the Shorts: InkPass -> lens blur -> bloom + tone map + grade.
 // Hidden (and the world switched off) while a non-3D shot is on screen.
 import React, { useEffect, useMemo, useState } from "react";
@@ -13,13 +13,13 @@ import { InkPass, noInkFallback } from "../bridge/ink";
 import { LensBlur } from "../bridge/lensblur";
 import { GradeEffect, GRADES, GradeParams } from "../bridge/grade";
 import { Kit } from "../bridge/build";
-import { HbWorld } from "./world";
+import { FwWorld } from "./world";
 import { SPECS, specAt, whipAt, ShotDef } from "./story";
 
 const sat = (k: number) => GRADES.day.sat.map((x) => x * k) as [number, number, number];
 const G0 = { ...GRADES.day, sat: sat(1.0), vig: [0.3, 0.36] as [number, number] }, GI = { ...GRADES.day, sat: sat(0.95), vig: [0.38, 0.3] as [number, number] };
 const OLDG = { ...GRADES.day, sat: sat(0.94), vig: [0.3, 0.36] as [number, number] };
-const GR: Record<string, GradeParams> = { today: G0, village: OLDG, woods: OLDG, night: { ...OLDG, sat: sat(0.9), vig: [0.36, 0.4] as [number, number] }, po: GI, office: GI, church: GI, elves: G0 };
+const GR: Record<string, GradeParams> = { river: { ...OLDG, sat: sat(0.86) }, lake: G0, smith: GI, london: GI, wash: GI, today: G0, vault: { ...GI, vig: [0.42, 0.34] as [number, number] }, office: GI, dayton: GI };
 const QA = !!(getInputProps() as { qa?: boolean }).qa;
 
 const makeBloom = () => {
@@ -41,7 +41,7 @@ export const has3D = (s: ShotDef | null | undefined) => !!s && s.k === "3d" && !
 
 const Inner: React.FC<{ kit: Kit; shot: ShotDef | null; f: number }> = ({ kit, shot, f }) => {
   const { camera, scene } = useThree();
-  const world = useMemo(() => new HbWorld(kit), [kit]);
+  const world = useMemo(() => new FwWorld(kit), [kit]);
   const fx = useMemo(() => ({
     ink: Object.assign(new InkPass(scene, camera as THREE.PerspectiveCamera), { afterInk: true }),
     lens: new LensBlur({ maxCoC: 24, nearScale: 1.2 }),

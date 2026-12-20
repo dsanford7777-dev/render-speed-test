@@ -1,5 +1,5 @@
-// Santa Claus, Indiana (Paradox Town Short): the Post Office refused "Santa Fe", then tried to take "Santa Claus" back in 1931.
-// One persistent 3D canvas (View3D), name tags, captions. Voice: public/flyer/voice.mp3.
+// The Wright Flyer in London (Paradox Town Short): Orville sent the 1903 Flyer to London over the Smithsonian's Langley label;
+// it came home in 1948, bought for $1 under a contract that still stands. One persistent 3D canvas (View3D), labels, captions.
 import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, getInputProps, staticFile, useCurrentFrame } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Montserrat";
