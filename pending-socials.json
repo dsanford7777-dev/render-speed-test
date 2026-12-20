@@ -152,5 +152,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "3osXNucW7Ao",
+    "release": "R1Card-20261220-0627",
+    "asset": "R1Card.mp4",
+    "publishAt": "2026-12-20T16:00:00Z",
+    "title": "4 AIs Picked Every College Football Playoff Game. Here Is Round 1. #ai #shorts",
+    "caption": "4 AIs Picked Every College Football Playoff Game. Here Is Round 1. #ai\n\nBefore the College Football Playoff started, four AI models picked the winner and the score of all 11 games: https://youtu.be/sKekbCgavf0\nRound one is over, so here is the score. One point for every game an AI got right; each AI's first try is its official set of picks.\n\nThis episode is brought to you by Healthcare Ready: https://axonlearningco.com/yt\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
