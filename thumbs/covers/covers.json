@@ -685,5 +685,55 @@
       0.5,
       0.47
     ]
+  },
+  "Repick": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "AI PLAYOFF PICKS",
+        "w"
+      ],
+      [
+        "SECOND CHANCE",
+        "y"
+      ]
+    ],
+    "strip": "NONE CHANGED ITS CHAMPION",
+    "zoom": 1.0,
+    "focus": [
+      0.5,
+      0.43
+    ]
+  },
+  "RepickGpt": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "GPT DROPS",
+        "w"
+      ],
+      [
+        "TEXAS",
+        "y"
+      ]
+    ],
+    "strip": "AFTER TEXAS WON 44-18"
+  },
+  "RepickClaude": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "CLAUDE KEEPS",
+        "w"
+      ],
+      [
+        "EVERY PICK",
+        "y"
+      ]
+    ],
+    "strip": "AFTER MISSING 2 OF 4"
   }
 }
