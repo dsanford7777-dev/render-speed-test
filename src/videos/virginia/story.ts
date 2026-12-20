@@ -263,16 +263,18 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const h = heldT(cam, V0, "news", KHOLD, 0.55);
     return { light: "parlor", dof: 0.04, focus: head(V0, 1.0), cam,
       people: [P("papa", Pa, "beam", -0.2, { heading: toCam(cam, Pa) }), P("virginia", V0, "beam", 0, { heading: toCam(cam, V0), hw: h.hw })], cards: [h.card], grips: h.grips,
+      fg: [{ kind: "books", p: R(0.55, 0, 0.25), yaw: 0.3 }],
       subjects: [["Virginia", head(V0, 1.0), 0.2], ["Papa", head(Pa), 0.25], ["the newspaper", h.card.p, 0.05]] }; },
-  // Readers kept asking for it, until it became the most: the clerk, sacks of readers' letters round him, holds up a letter,
-  // beaming (seen from the case's side)
-  asking: (s, f) => { const C = R(-1.6, 0, 1.2);
-    const cam = line(s, f, R(0.4, 1.5, -2.0), R(-1.75, 1.1, 1.4), 0.3);
-    const h = heldT(cam, C, "env", HOLD);
-    return { light: "news", dof: 0.04, focus: head(C), cam,
-      people: [P("clerk", C, "beam", 0, { heading: toCam(cam, C), hw: h.hw })], cards: [h.card], grips: h.grips,
-      fg: [{ kind: "pile", p: R(-1.55, 0, 0.35), w: 1.2 }],
-      subjects: [["the clerk", head(C), 0.25], ["the letter", h.card.p, 0.05]] }; },
+  // Readers kept asking for it, until it became the most: two readers of The Sun (a woman in mauve, a man in olive with a brown
+  // fedora) stand in front of the pigeonhole case each holding up the letter they wrote in, eager; a heap of readers' letters
+  // on the floor in front (seen from the door side, high enough to see the case behind)
+  asking: (s, f) => { const W0 = R(-1.25, 0, 1.45), M0 = R(-2.25, 0, 1.75);
+    const cam = line(s, f, R(0.5, 1.7, -1.7), R(-1.7, 0.95, 1.6), 0.3);
+    const a = heldT(cam, W0, "env", HOLD), b = heldT(cam, M0, "letter", HOLD);
+    return { light: "news", dof: 0.04, focus: head(W0), cam,
+      people: [P("readerM", M0, "talk", 0.3, { heading: toCam(cam, M0), hw: b.hw }), P("readerW", W0, "beam", -0.3, { heading: toCam(cam, W0), hw: a.hw })], cards: [a.card, b.card], grips: [...a.grips, ...b.grips],
+      fg: [{ kind: "pile", p: R(-1.4, 0, 0.75), w: 1.5 }],
+      subjects: [["the woman", head(W0), 0.25], ["the man", head(M0), 0.25], ["the letter", a.card.p, 0.05]] }; },
   // reprinted editorial in American journalism.: the editor holds up the paper, proud, in front of the pinned-up pages (the
   // pill MOST REPRINTED / EDITORIAL)
   reprint: (s, f) => { const Ed = R(0.0, 0, 3.0);
@@ -305,6 +307,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const h = heldT(cam, V0, "kid", KHOLD), e = heldT(cam, Pa, "env", HOLD);
     return { light: "parlor", dof: 0.03, focus: h.card.p, cam,
       people: [P("virginia", V0, "beam", 0, { heading: toCam(cam, V0), hw: h.hw }), P("papa", Pa, "smile", -0.3, { heading: toCam(cam, Pa), hw: e.hw })], cards: [h.card, e.card], grips: [...h.grips, ...e.grips],
+      fg: [{ kind: "books", p: R(0.0, 0, 0.1), yaw: -0.3 }],
       subjects: [["the letter", h.card.p, 0.05]] }; },
   // It ended up glued in a family scrapbook...: the family's living room today: a mother (teal sweater) by the sofa holds the
   // scrapbook open, the old letter glued on its left page (the pill SCRAPBOOK)
@@ -373,14 +376,19 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
 
 /** framing trims from the local framing check: dx slides the camera sideways (metres, + = to its right), dy moves only its
  *  aim up or down, z widens the lens */
-const TRIM: Record<string, { dx?: number; dy?: number; z?: number; like?: string[] }> = {
-  paper: { dy: 0.12, z: 1.06 }, virg: { dy: 0.1 }, friends: { dx: 0.12, dy: 0.05, z: 1.15 }, papa: { dx: 0.15, z: 1.12 }, church: { z: 1.25 },
+const TRIM: Record<string, { dx?: number; dy?: number; sy?: number; z?: number; like?: string[] }> = {
+  paper: { dy: 0.12, z: 1.06 }, virg: { dy: 0.1 }, friends: { dx: 0.12, dy: 0.05, z: 1.15 }, papa: { dx: 0.15, z: 1.12 }, church: { z: 1.25 }, asking: { dx: 0.18 },
   ran: { dy: 0.08 }, said: { dx: 0.3 }, yes: { dx: 0.1, dy: 0.12, z: 1.12 }, reprint: { dy: 0.15 }, named: { dx: 0.35, dy: 0.1 }, teacher: { dx: 0.3 },
-  scrap: { dy: 0.15 }, show: { dy: 0.12 }, huddle: { dx: 0.1, z: 1.25 }, sale: { dx: 0.1, dy: 0.15, z: 1.12 }, end: { dx: 0.25 },
+  scrap: { dy: 0.15 }, show: { dy: 0.12 }, huddle: { dx: 0.1, z: 1.25 }, sale: { dx: 0.1, dy: 0.15, z: 1.12 }, end: { dx: 0.6 },
 };
-const trim = (st: St3, g: string): St3 => { const t = TRIM[g]; if (!t) return st; const c = st.cam, r = camRight(c), dx = t.dx ?? 0;
-  const pos = add(c.pos, r[0] * dx, 0, r[2] * dx), look = add(c.look, r[0] * dx, t.dy ?? 0, r[2] * dx);
-  return { ...st, cam: { ...c, pos, look, fov: c.fov * (t.z ?? 1) }, likeOk: [...(st.likeOk ?? []), ...(t.like ?? [])] }; };
+/** `sy`: slide the whole picture DOWN by this fraction of the screen's height (the aim goes up), so the feet sit near 82-86 %
+ *  and the bottom fifth is not bare floor (round 2, group 1). Added to the trims above. */
+const SY: Record<string, { sy: number; z?: number }> = { hookA: { sy: 0.05 }, hookB: { sy: 0.06 }, virg: { sy: 0.08 }, friends: { sy: 0.09, z: 0.95 }, papa: { sy: 0.05 },
+  checked: { sy: 0.12 }, church: { sy: 0.07 }, yes: { sy: 0.05 }, back: { sy: 0.02 }, huddle: { sy: 0.06 }, end: { sy: 0.12, z: 0.8 } };
+const trim = (st: St3, g: string): St3 => { const t = TRIM[g] ?? {}, y = SY[g]; if (!TRIM[g] && !y) return st; const c = st.cam, r = camRight(c), dx = t.dx ?? 0;
+  const fov = c.fov * (t.z ?? 1) * (y?.z ?? 1), d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]);
+  const pos = add(c.pos, r[0] * dx, 0, r[2] * dx), look = add(c.look, r[0] * dx, (t.dy ?? 0) + (y ? y.sy * 2 * d * Math.tan((fov * PI) / 360) : 0), r[2] * dx);
+  return { ...st, cam: { ...c, pos, look, fov }, likeOk: [...(st.likeOk ?? []), ...(t.like ?? [])] }; };
 export const specAt = (s: ShotDef, f: number): St3 => {
   const st = trim(SPECS[s.g](s, f), s.g), c = st.cam;
   const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, sw = SHAKE.sway * 0.0032 * Math.min(d, 60) * (st.closeup ? 0.3 : 1);

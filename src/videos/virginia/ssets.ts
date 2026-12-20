@@ -39,10 +39,19 @@ export function buildRoom(): RoomSet {
     b.build(plain, true); }
   const dress = Object.fromEntries(ROOM_KINDS.map((k) => [k, new THREE.Group()])) as Record<RoomKind, THREE.Group>;
   for (const g of Object.values(dress)) G.add(g);
-  const desk = (b: Batch, x: number, z: number, w: number, d: number, col: string, y = DESK.y) => { const m = M("vgDesk" + col, col);
-    b.add(B(ox + x - w / 2, y - 0.05, z - d / 2, ox + x + w / 2, y, z + d / 2), m);
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.add(B(ox + x + sx * (w / 2 - 0.08) - 0.05, 0, z + sz * (d / 2 - 0.1) - 0.05, ox + x + sx * (w / 2 - 0.08) + 0.05, y - 0.05, z + sz * (d / 2 - 0.1) + 0.05), m);
-    b.add(B(ox + x - w / 2 + 0.05, 0.3, z + d / 2 - 0.08, ox + x + w / 2 - 0.05, y - 0.05, z + d / 2 - 0.04), m); };
+  // a pedestal desk: a lighter top with a green leather blotter, a drawer pedestal (raised on four feet, three drawers with brass
+  // knobs) at each end and an open kneehole between them (the one sitting behind it shows through), a rail under the top
+  const desk = (b: Batch, x: number, z: number, w: number, d: number, col: string, y = DESK.y) => { const m = M("vgDesk" + col, col), top = M("vgDeskTop" + col, "#8a5c36"), drw = M("vgDrawer" + col, "#6a4228"), brs = M("vgBrass", "#c89a40");
+    b.add(B(ox + x - w / 2 - 0.03, y - 0.05, z - d / 2 - 0.03, ox + x + w / 2 + 0.03, y, z + d / 2 + 0.03), top);
+    b.add(B(ox + x - w / 2 + 0.2, y, z - d / 2 + 0.12, ox + x + w / 2 - 0.2, y + 0.006, z + d / 2 - 0.12), M("vgBlotter", "#2e4a3a"));
+    const pw = Math.min(0.46, w * 0.28), fz = z - d / 2;
+    for (const sx of [-1, 1]) { const x0 = ox + x + sx * (w / 2 - pw / 2 - 0.02);
+      b.add(B(x0 - pw / 2, 0.09, z - d / 2 + 0.02, x0 + pw / 2, y - 0.05, z + d / 2 - 0.02), m);
+      for (const fx of [-1, 1]) for (const fz2 of [-1, 1]) b.add(B(x0 + fx * (pw / 2 - 0.04) - 0.035, 0, z + fz2 * (d / 2 - 0.08) - 0.035, x0 + fx * (pw / 2 - 0.04) + 0.035, 0.09, z + fz2 * (d / 2 - 0.08) + 0.035), m);
+      const dh = (y - 0.05 - 0.09) / 3; for (let k = 0; k < 3; k++) { const y0 = 0.09 + k * dh + 0.015;
+        b.add(B(x0 - pw / 2 + 0.03, y0, fz - 0.004, x0 + pw / 2 - 0.03, y0 + dh - 0.03, fz + 0.022), drw);
+        b.add(new THREE.SphereGeometry(0.022, 8, 6).translate(x0, y0 + (dh - 0.03) / 2, fz - 0.012), brs); } }
+    b.add(B(ox + x - w / 2 + pw + 0.04, y - 0.15, fz + 0.06, ox + x + w / 2 - pw - 0.04, y - 0.05, fz + 0.09), m); };
   const paperStack = (b: Batch, x: number, y: number, z: number, n: number, seed: number) => { for (let k = 0; k < n; k++) b.add(new THREE.BoxGeometry(0.3, 0.012, 0.22).rotateY((rr(k + seed) - 0.5) * 0.7).translate(ox + x + (rr(k * 3 + seed) - 0.5) * 0.05, y + 0.006 + k * 0.013, z), M("vgSheet" + (k % 3), ["#f2ead6", "#e8dcc0", "#f6f2e6"][k % 3])); };
   const envStack = (b: Batch, x: number, y: number, z: number, n: number, seed: number) => { for (let k = 0; k < n; k++) b.add(new THREE.BoxGeometry(0.24, 0.012, 0.15).rotateY((rr(k + seed) - 0.5) * 0.8).translate(ox + x + (rr(k * 5 + seed) - 0.5) * 0.18, y + 0.006 + k * 0.013, z + (rr(k * 7 + seed) - 0.5) * 0.12), lam("vgEnvM" + (k % 4), () => ({ map: envTex(k % 4) }))); };
   const wallPlane = (R: THREE.Object3D, mat: THREE.Material, inset: number, y0: number, y1: number) => {
