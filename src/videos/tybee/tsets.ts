@@ -5,13 +5,14 @@ import * as THREE from "three";
 import { Batch, boxGeo, V, lam } from "../bridge/build";
 import { planksHD } from "../bridge/paint";
 import { M } from "../frozen/fsets";
-import { SET, ROOM, CK, RWY, HANGAR, WATER, coastY } from "./place";
+import { SET, ROOM, CK, RWY, HANGAR, WATER, BEDW, BEDPOSE, coastY } from "./place";
 import { rep } from "./cpaint";
 import { nightSkyTex } from "./spaint";
 import { NOISE, noInk, skyCyl, sheet, pines, lin, rr } from "./ssets";
 import { pWater } from "../peigneur/psets";
 import { b47PicTex, panelTex, farShoreTex } from "./tpaint";
 import { ctex } from "../bridge/paint";
+import { NOINK } from "../bridge/ink";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 
@@ -31,7 +32,7 @@ const nightSky = (G: THREE.Object3D, ox: number, oz: number, y0: number) => {
   const lid = new THREE.Mesh(new THREE.CircleGeometry(1190, 64), new THREE.MeshBasicMaterial({ color: "#0e1634", fog: false, depthWrite: false, side: THREE.DoubleSide })); lid.rotation.x = Math.PI / 2; lid.position.y = 449; lid.renderOrder = -5; m.add(lid);
   const moonT = ctex("tyMoon", 128, 128, (g) => { const gr = g.createRadialGradient(64, 64, 30, 64, 64, 64); gr.addColorStop(0, "rgba(255,250,232,1)"); gr.addColorStop(0.72, "rgba(255,250,232,1)"); gr.addColorStop(0.78, "rgba(200,210,255,0.35)"); gr.addColorStop(1, "rgba(200,210,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
     g.fillStyle = "rgba(200,196,180,0.5)"; g.beginPath(); g.arc(52, 56, 9, 0, 7); g.fill(); g.beginPath(); g.arc(74, 76, 6, 0, 7); g.fill(); });
-  const moon = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), new THREE.MeshBasicMaterial({ map: moonT, transparent: true, fog: false, depthWrite: false }));
+  const moon = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), new THREE.MeshBasicMaterial({ map: moonT, transparent: true, fog: false, depthWrite: false }));
   moon.position.set(ox + 700, y0 + 330, oz + 900); moon.lookAt(ox, y0 + 200, oz); moon.renderOrder = -4; m.parent; G.add(moon);
   G.add(m); return [m, moon] as THREE.Object3D[]; };
 
@@ -170,6 +171,69 @@ export function buildCut(): CutSet {
   { const g = new THREE.PlaneGeometry(300, 140, 150, 70); g.rotateX(-Math.PI / 2); g.translate(ox, WATER, oz + 70.2); G.add(new THREE.Mesh(g, water.mat)); }
   // the far shore's beach strip at the water line under the backdrop
   noInk(G); return { group: G, water, time };
+}
+
+export type BedSet = { group: THREE.Group; time: { value: number } };
+/** the sound's floor seen from the water (an underwater set at SET.bed): a flat silt bed with sand ripples running away to a
+ *  murky haze, a low silt mound round the bomb's nose with a soft contact shadow under it, shells and tufts of weed scattered
+ *  about, a dome of murk (lighter overhead) and the surface seen from below as a rippling lit ceiling BEDW up. The bomb itself
+ *  is a prop placed by the shot (its nose in the mound). */
+export function buildBed(): BedSet {
+  const G = new THREE.Group(), ox = SET.bed[0], oz = SET.bed[2], time = { value: 0 };
+  // the murk: a dome round everything, darker toward the floor and lighter overhead (the haze colour at the horizon is the fog's)
+  { const t = ctex("tyMurk4", 4, 256, (g) => { const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, "#2f5650"); gr.addColorStop(1, "#2f5650"); g.fillStyle = gr; g.fillRect(0, 0, 4, 256); });
+    const m = new THREE.Mesh(new THREE.SphereGeometry(300, 32, 24), new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, fog: false, depthWrite: false })); m.position.set(ox, 0, oz); m.renderOrder = -6; G.add(m); }
+  // the floor: silt with fine sand ripples (crests run along x, broken up by noise), a few darker pits, specks of shell
+  const bed = groundMat("tyBedG", `
+    vec2 q = p - vec2(${ox.toFixed(1)}, ${oz.toFixed(1)});
+    float n = hbF(q * 0.12), n2 = hbN(q * 1.6 + 5.0), n3 = hbN(q * 7.0);
+    float rp = q.y * 3.2 + 2.2 * hbN(q * vec2(0.35, 0.9)) + 0.5 * n;
+    float rip = 0.5 + 0.5 * sin(rp * 3.14159 * 2.0);
+    rip = smoothstep(0.15, 0.85, rip);
+    vec3 base = mix(${lin("#7e6c4c")}, ${lin("#5c5038")}, n);
+    c = base * (0.82 + 0.3 * rip) * (0.92 + 0.14 * n2);
+    c = mix(c, c * 0.7, smoothstep(0.62, 0.8, hbN(q * 0.5 + 9.0)) * 0.6);
+    vec2 pc = q * 9.0; vec2 pf = fract(pc) - 0.5; float pr = hbH(floor(pc)); float pd = smoothstep(0.3, 0.2, length(pf - (vec2(hbH(floor(pc) + 1.7), hbH(floor(pc) + 4.1)) - 0.5) * 0.4));
+    c = mix(c, mix(c * 1.45, c * 0.55, step(0.5, hbH(floor(pc) + 9.0))), pd * step(0.9, pr) * 0.8);
+    c *= 0.94 + 0.1 * n3;`);
+  G.add(sheet(ox, -120, 120, -120, 120, 3, () => 0, bed));
+  // the contact shadow: a soft dark blot on the floor under the bomb (a long ellipse along its axis)
+  { const t = ctex("tyBlot", 128, 128, (g) => { const gr = g.createRadialGradient(64, 64, 6, 64, 64, 62); gr.addColorStop(0, "rgba(10,8,4,0.78)"); gr.addColorStop(0.55, "rgba(10,8,4,0.42)"); gr.addColorStop(1, "rgba(10,8,4,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.scale.set(2.8, 6.2, 1); m.renderOrder = 2; m.layers.set(NOINK);
+    const gp = new THREE.Group(); gp.position.set(ox + BEDPOSE.x, 0.025, oz + BEDPOSE.z); gp.rotation.y = BEDPOSE.yaw; gp.add(m); G.add(gp); }
+  // the mound: a fine patch of floor raised in a ridge along the bomb's axis (its nose and front third sink into it), a lower lump
+  // either side and a broken lip round the nose; the same silt shading, so it joins the flat floor without a seam
+  { const ca = Math.cos(BEDPOSE.yaw), sa = Math.sin(BEDPOSE.yaw);
+    const bump = (x: number, z: number) => { const dx = x - BEDPOSE.x, dz = z - BEDPOSE.z, u = dx * sa + dz * ca, v = dx * ca - dz * sa;
+      const g = (c0: number, w: number, hv: number, h: number) => h * Math.exp(-((u - c0) * (u - c0)) / (w * w) - (v * v) / (hv * hv));
+      return g(1.2, 1.1, 0.75, 0.5) + g(2.4, 0.6, 0.55, 0.28) + g(-0.2, 0.8, 1.35, 0.1) + g(0.4, 0.5, 1.5, 0.12) * Math.sin(v * 3.1 + 1); };
+    const m = sheet(ox, -6, 7, -6, 7, 0.16, (x, z) => 0.003 + Math.max(0, bump(x, z)), bed); G.add(m); }
+  // shells: small pale flattened domes, bigger and nearer in the foreground (-z of the bomb), fewer far off
+  { const b = new Batch(), sh1 = M("tyShellA", "#e6dcc4"), sh2 = M("tyShellB", "#c8b490");
+    for (let i = 0; i < 90; i++) { const a = (rr(i + 700) - 0.5) * 2.6, d = i < 40 ? 1.5 + rr(i + 701) * 8 : 4 + rr(i + 701) * 16, x = BEDPOSE.x + Math.sin(a) * d * 1.1, z = BEDPOSE.z + (i % 2 ? -1 : 1) * Math.cos(a) * d;
+      const s = (i < 34 ? 0.13 : 0.1) + rr(i + 702) * 0.12, g = new THREE.SphereGeometry(s, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2); g.scale(1, 0.45, 0.85); g.rotateY(rr(i + 703) * 6); g.rotateX((rr(i + 704) - 0.5) * 0.5); g.translate(ox + x, 0.005, oz + z); b.add(g, i % 3 ? sh1 : sh2); }
+    b.build(G, true); }
+  // weed: tufts of thin blades leaning with the current, olive and brown
+  { const b = new Batch(), w1 = M("tyWeedA", "#4a7a2c"), w2 = M("tyWeedB", "#76692a"), w3 = M("tyWeedC", "#34602c");
+    const clump = (cx: number, cz: number, k: number, near = false) => { const n = 8 + Math.floor(rr(k) * 8);
+      for (let j = 0; j < n; j++) { const h = (near ? 0.14 : 0.6) + rr(k + j * 3 + 1) * (near ? 0.18 : 0.8), g = new THREE.ConeGeometry(0.028 + rr(k + j) * 0.015, h, 4); g.translate(0, h / 2, 0); g.rotateZ(0.22 + rr(k + j * 5) * 0.28); g.rotateY(rr(k + j * 7) * 0.8 + 1.2); g.translate(ox + cx + (rr(k + j * 11) - 0.5) * 0.35, 0, oz + cz + (rr(k + j * 13) - 0.5) * 0.3); b.add(g, [w1, w2, w3][(k + j) % 3]); } };
+    const sp: [number, number][] = [[-4.4, -4.2], [-5.2, -7.6], [3.6, -5.6], [4.4, -3.0], [-4.6, -1.8], [5.6, -7.8], [-3.2, -9.6], [2.2, -9.0], [5.6, 1.8], [-4.8, 2.4], [-2.6, 4.8], [3.2, 5.6], [-6.2, -1], [6.8, -4], [0.6, 8.2], [-5.4, 7], [5.0, 8.4], [-1.6, 6.6], [2.8, 10], [-3, 11]];
+    sp.forEach(([x, z], i) => clump(BEDPOSE.x + x, BEDPOSE.z + z, 800 + i * 17));
+    // low tufts and big shells in the near ground of the first picture (the lens sits near x -2, z -9.4)
+    ([[-2.0, -6.9], [-1.2, -6.3], [-2.8, -6.4], [1.0, 6.0], [2.4, 5.2], [-0.4, 6.4], [3.4, 6.6], [-1.6, 5.4]] as [number, number][]).forEach(([x, z], i) => clump(x, z, 1100 + i * 13, true)); b.build(G, true); }
+  { const b = new Batch(), sh1 = M("tyShellN1", "#ece2c8"), sh2 = M("tyShellN2", "#cdb88e");
+    ([[-2.21, -9.4, 0.06], [-1.71, -9.2, 0.05], [-2.36, -8.9, 0.07], [-1.66, -8.6, 0.08], [-2.21, -8.3, 0.09], [-1.46, -8.0, 0.1], [-1.9, -7.7, 0.11], [-1.1, -7.2, 0.12], [-2.8, -7.4, 0.12], [-0.5, -8.1, 0.1], [-2.5, -9.7, 0.05], [-1.95, -9.55, 0.04], [0.2, 6.9, 0.25], [1.8, 6.1, 0.22], [2.9, 5.6, 0.28], [-0.8, 5.8, 0.2], [3.6, 7.0, 0.2], [1.2, 4.8, 0.24]] as [number, number, number][]).forEach(([x, z, r], i) => { const g = new THREE.SphereGeometry(r, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2); g.scale(1, 0.45, 0.85); g.rotateY(i * 1.7); g.rotateX(0.15 * (i % 3 - 1)); g.translate(ox + x, 0.005, oz + z); b.add(g, i % 2 ? sh1 : sh2); });
+    b.build(G, true); }
+  // the surface from below: a wide rippling ceiling, bright overhead and sinking into the murk with distance
+  { const m = new THREE.ShaderMaterial({ uniforms: { uTime: time }, side: THREE.DoubleSide, fog: false,
+      vertexShader: "varying vec3 vP; void main(){ vP = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(vP, 1.0); }",
+      fragmentShader: `uniform float uTime; varying vec3 vP;\n${NOISE}\nvoid main(){ vec2 q = vP.xz * 0.35; float a = hbN(q + vec2(uTime * 0.25, uTime * 0.12)), b = hbN(q * 2.3 - vec2(uTime * 0.2, 0.0));
+        float k = 0.5 + 0.5 * sin(vP.x * 1.4 + a * 5.0 + uTime * 1.1) * sin(vP.z * 1.1 + b * 4.0 - uTime * 0.8);
+        vec3 c = mix(vec3(0.20, 0.42, 0.40), vec3(0.62, 0.86, 0.80), smoothstep(0.25, 0.95, k * 0.8 + 0.2 * a));
+        float d = distance(vP, cameraPosition); c = mix(c, vec3(0.15, 0.33, 0.30), smoothstep(3.0, 34.0, d));
+        gl_FragColor = vec4(pow(c, vec3(2.2)), 1.0); }` });
+    const g = new THREE.PlaneGeometry(400, 400); g.rotateX(Math.PI / 2); g.translate(ox, BEDW, oz); const mesh = new THREE.Mesh(g, m); mesh.layers.set(NOINK); G.add(mesh); }
+  noInk(G); return { group: G, time };
 }
 
 export type RoomKind = "af58" | "pent" | "brief";
