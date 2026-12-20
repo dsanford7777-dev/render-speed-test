@@ -3,14 +3,14 @@
 // the ground is shaded per pixel in world space (soft value noise, no tiled bitmap), skies are closed, nothing floats.
 import * as THREE from "three";
 import { Batch, boxGeo, V, lam } from "../bridge/build";
-import { roofHD, planksHD } from "../bridge/paint";
+import { planksHD } from "../bridge/paint";
 import { M } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
 import { mergeFacets, pineGeo } from "../bridge/scenery";
 import { SET, ROOM, DESK, COUNTER, CHURCH, CABIN_A, CABIN_B, PO, woodsY, V3 } from "./place";
 import { rep, skyTex, SkyKind, signTex } from "./cpaint";
 import { clapTex, roomInTex } from "./hpaint";
-import { logTex, pigeonTex, garlandTex, envTex, nightSkyTex } from "./spaint";
+import { logTex, pigeonTex, garlandTex, envTex, nightSkyTex, snowRoofTex } from "./spaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const rr = (k: number) => { const s = Math.sin(k * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -67,7 +67,7 @@ export const HOUSES: HouseSpec[] = [
 /** add a house's pieces to a batch, placed by the matrix m (its local frame as above) */
 export const addHouse = (rb: Batch, G: THREE.Object3D, m: THREE.Matrix4, s: HouseSpec, opts: { noBase?: boolean } = {}) => {
   const base = opts.noBase ? 0 : (s.base ?? 0.55), w = s.w, d = s.d, h = s.h, rise = d * 0.36, oh = 0.4, st = s.storeys ?? 2;
-  const wallM = M("hbWall" + s.wall, s.wall), trimM = M("hbTrim" + s.trim, s.trim), roofM = lam("hbRoof" + s.roof, () => ({ map: rep(roofHD(s.roof), 2, 2), color: "#ffffff" }));
+  const wallM = M("hbWall" + s.wall, s.wall), trimM = M("hbTrim" + s.trim, s.trim), roofM = lam("stSnowRoofM", () => ({ map: rep(snowRoofTex(), 2, 2), color: "#ffffff" }));
   const tex = (key: string, wm: number, door: boolean) => lam(`hbClapM${s.seed}${key}`, () => ({ map: clapTex(`${s.seed}${key}`, wm, h, s.wall, s.trim, { door, doorX: s.doorX, storeys: st, win: door ? undefined : Math.max(1, Math.round(wm / 3.4)) }) }));
   const add = (g: THREE.BufferGeometry, mat: THREE.Material) => rb.add(g, mat, m);
   // foundation: grey stone under the walls
@@ -146,7 +146,7 @@ export const logBuilding = (key: string, w: number, d: number, h: number, o: { c
   { const shp = new THREE.Shape([new THREE.Vector2(-d / 2, 0), new THREE.Vector2(d / 2, 0), new THREE.Vector2(0, rise)]);
     for (const sx of [-1, 1]) { const tg = new THREE.ShapeGeometry(shp); tg.rotateY(sx * Math.PI / 2); tg.translate(sx * (w / 2 + 0.01), base + h, 0); rb.add(tg, M("stGable", "#7a5a3c")); } }
   // the roof: ridge along x (gables at the sides), snow on top: pale shingles; a dark edge board under the snow
-  { const L = Math.hypot(d / 2, rise) + oh, a = Math.atan2(rise, d / 2), roofM = lam("stSnowRoof", () => ({ map: rep(roofHD("#e6ecf0"), 2, 2), color: "#ffffff" }));
+  { const L = Math.hypot(d / 2, rise) + oh, a = Math.atan2(rise, d / 2), roofM = lam("stSnowRoofM", () => ({ map: rep(snowRoofTex(), 2, 2), color: "#ffffff" }));
     for (const sz of [-1, 1]) { const bg = new THREE.BoxGeometry(w + 2 * oh, 0.22, L); bg.translate(0, 0.11, sz * (L / 2 - 0.02)); bg.rotateX(sz * a); bg.translate(0, base + h + rise + 0.02, 0); rb.add(bg, roofM);
       const eg = new THREE.BoxGeometry(w + 2 * oh + 0.02, 0.1, L); eg.translate(0, -0.02, sz * (L / 2 - 0.02)); eg.rotateX(sz * a); eg.translate(0, base + h + rise + 0.02, 0); rb.add(eg, M("stEave", "#4a3424")); }
   }
@@ -154,7 +154,7 @@ export const logBuilding = (key: string, w: number, d: number, h: number, o: { c
     const tz = -d / 2 + 1.2, ty = base + h + rise * 0.7;
     rb.add(B(-0.75, ty - 0.5, tz - 0.75, 0.75, ty + 1.5, tz + 0.75), lam("stTower", () => ({ map: rep(planksHD(), 1, 1), color: "#9a7650" })));
     rb.add(B(-0.4, ty + 0.5, tz - 0.77, 0.4, ty + 1.2, tz - 0.74), M("stBellOpen", "#2a1e14"));
-    const pr = new THREE.ConeGeometry(1.15, 1.3, 4); pr.rotateY(Math.PI / 4); pr.translate(0, ty + 1.5 + 0.65, tz); rb.add(pr, lam("stSnowRoof", () => ({ map: rep(roofHD("#e6ecf0"), 2, 2), color: "#ffffff" })));
+    const pr = new THREE.ConeGeometry(1.15, 1.3, 4); pr.rotateY(Math.PI / 4); pr.translate(0, ty + 1.5 + 0.65, tz); rb.add(pr, lam("stSnowRoofM", () => ({ map: rep(snowRoofTex(), 2, 2), color: "#ffffff" })));
     rb.add(B(-0.05, ty + 2.2, tz - 0.05, 0.05, ty + 3.0, tz + 0.05), M("stCross", "#3a2818")); rb.add(B(-0.25, ty + 2.65, tz - 0.05, 0.25, ty + 2.75, tz + 0.05), M("stCross", "#3a2818"));
     // two plank steps up to the door
     rb.add(B(-0.9, 0, -d / 2 - 0.9, 0.9, 0.12, -d / 2), M("stStep", "#7a5a3c")); rb.add(B(-0.9, 0.12, -d / 2 - 0.45, 0.9, 0.24, -d / 2), M("stStep", "#7a5a3c"));
@@ -258,7 +258,9 @@ export function buildRoom(): RoomSet {
     b.build(plain, true); }
   const dress = { po: new THREE.Group(), office: new THREE.Group(), church: new THREE.Group(), elves: new THREE.Group() } as Record<RoomKind, THREE.Group>;
   for (const g of Object.values(dress)) G.add(g);
-  const desk = (R: THREE.Object3D, x: number, z: number, w: number, d: number, col: string, y = DESK.y) => { const b = new Batch(), m = M("hbDesk" + col, col);
+  const desk = (R: THREE.Object3D, x: number, z: number, w: number, d: number, col: string, y = DESK.y, front = false) => { const b = new Batch(), m = M("hbDesk" + col, col);
+    if (front) b.add(B(ox + x - w / 2 + 0.03, 0, z - d / 2 - 0.02, ox + x + w / 2 - 0.03, y - 0.05, z - d / 2 + 0.04), M("hbDeskFront", "#9a6a42")); // a panelled front down to the floor
+    if (front) for (const sx of [-1, 0, 1]) b.add(B(ox + x + sx * (w / 3) - w / 7, 0.14, z - d / 2 - 0.04, ox + x + sx * (w / 3) + w / 7, y - 0.2, z - d / 2 - 0.02), M("hbDeskInset", "#6a4426"));
     b.add(B(ox + x - w / 2, y - 0.05, z - d / 2, ox + x + w / 2, y, z + d / 2), m);
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.add(B(ox + x + sx * (w / 2 - 0.08) - 0.05, 0, z + sz * (d / 2 - 0.1) - 0.05, ox + x + sx * (w / 2 - 0.08) + 0.05, y - 0.05, z + sz * (d / 2 - 0.1) + 0.05), m);
     b.add(B(ox + x - w / 2 + 0.05, 0.3, z + d / 2 - 0.08, ox + x + w / 2 - 0.05, y - 0.05, z + d / 2 - 0.04), m); b.build(R, true); };
@@ -272,7 +274,18 @@ export function buildRoom(): RoomSet {
     b.build(R, true); }
   // ---- the Washington office: a big desk, a 48-star flag on its pole, a framed picture ----
   let flag: THREE.Object3D;
-  { const R = dress.office; desk(R, DESK.x, DESK.z, DESK.w, DESK.d, "#4a2e1c");
+  { const R = dress.office; desk(R, DESK.x, DESK.z, DESK.w, DESK.d, "#8a5a38", DESK.y, true);
+    { const wb = new Batch(); // light painted panelling over the dark wainscot, so a dark-edged figure stands out against it
+      wb.add(B(ox - W / 2 + 0.04, 0, z1 - 0.075, ox + W / 2 - 0.04, 1.0, z1 - 0.04), M("hbWainLt", "#efe4c6"));
+      for (let k = 0; k <= 8; k++) wb.add(B(ox - W / 2 + 0.04 + k * (W - 0.08) / 8 - 0.04, 0.0, z1 - 0.09, ox - W / 2 + 0.04 + k * (W - 0.08) / 8 + 0.04, 1.0, z1 - 0.04), M("hbWainStile", "#b89a68"));
+      wb.add(B(ox - W / 2 + 0.04, 0.0, z1 - 0.09, ox + W / 2 - 0.04, 0.1, z1 - 0.04), M("hbWainStile", "#b89a68"));
+      wb.add(B(ox - W / 2 + 0.04, 1.0, z1 - 0.1, ox + W / 2 - 0.04, 1.08, z1 - 0.04), M("hbWainCap", "#8a6a44")); wb.build(R, true); }
+    { const db = new Batch(), y = DESK.y; // on the desk: a green blotter, a stack of letters, an inkwell with a quill
+      db.add(B(ox - 0.55, y, 1.28, ox + 0.55, y + 0.012, 1.86), M("hbBlotter", "#2e5a44"));
+      for (let k = 0; k < 6; k++) db.add(B(ox + 0.62 + k * 0.004, y + 0.012 + k * 0.014, 1.3 - k * 0.003, ox + 0.9 + k * 0.004, y + 0.026 + k * 0.014, 1.64 - k * 0.003), M("hbStackP" + (k % 2), k % 2 ? "#ece4cc" : "#f6f2e6"));
+      db.add(new THREE.CylinderGeometry(0.06, 0.07, 0.09, 14).translate(ox + 0.0 + 0.78, y + 0.045, 1.45), M("hbInk", "#1e1a22"));
+      db.add(new THREE.CylinderGeometry(0.008, 0.008, 0.3, 6).rotateZ(0.5).translate(ox + 0.78, y + 0.2, 1.45), M("hbQuill", "#f2ead8"));
+      db.build(R, true); }
     const fb = new Batch(); fb.add(new THREE.CylinderGeometry(0.03, 0.03, 2.9, 8).translate(ox - 2.4, 1.45, 3.3), M("hbFlagP", "#c8a040")); fb.add(new THREE.CylinderGeometry(0.25, 0.3, 0.1, 12).translate(ox - 2.4, 0.05, 3.3), M("hbFlagB", "#3a2a1e"));
     fb.build(R, true); flag = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.7), lam("hbFlag", () => ({ map: usFlag(), side: THREE.DoubleSide }))); flag.position.set(ox - 1.83, 2.5, 3.3); flag.rotation.y = Math.PI; flag.scale.x = -1; R.add(flag); // flying toward screen left, the canton at the pole
     const pf = new Batch(); pf.add(B(ox + 0.4, 1.55, ROOM.z1 - 0.05, ox + 1.6, 2.45, ROOM.z1 - 0.01), M("stPicF", "#3a2416")); pf.build(R, true);
