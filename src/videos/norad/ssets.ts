@@ -10,7 +10,8 @@ import { mergeFacets, pineGeo } from "../bridge/scenery";
 import { SET, ROOM, DESK, COUNTER, CHURCH, CABIN_A, CABIN_B, PO, woodsY, V3 } from "./place";
 import { rep, skyTex, SkyKind, signTex } from "./cpaint";
 import { clapTex, roomInTex } from "./hpaint";
-import { logTex, pigeonTex, garlandTex, envTex, nightSkyTex } from "./spaint";
+import { logTex, garlandTex, nightSkyTex } from "./spaint";
+import { boardTex, screenTex } from "./npaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const rr = (k: number) => { const s = Math.sin(k * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -234,8 +235,8 @@ export function buildVillage(): VillageSet {
   noInk(G); return { group: G, sign, box };
 }
 
-export type RoomKind = "po" | "office" | "church" | "elves";
-export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; plain: THREE.Group; flag: THREE.Object3D; lamp: THREE.PointLight; win: THREE.PointLight };
+export type RoomKind = "home" | "office" | "ops" | "calls";
+export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; plain: THREE.Group; flag: THREE.Object3D; board: THREE.Object3D; boardS: THREE.Object3D; lamp: THREE.PointLight; win: THREE.PointLight };
 /** one room: plaster walls over a wood wainscot, a plank floor, a ceiling, tall windows on the +x wall (screen left), a
  *  panelled door on the -x wall (screen right); the church dressing covers the walls with logs */
 export function buildRoom(): RoomSet {
@@ -256,20 +257,12 @@ export function buildRoom(): RoomSet {
       for (const [y0, y1] of [[0.25, 1.0], [1.2, 2.0]]) b.add(B(ox - W / 2 + 0.12, y0, dz - 0.38, ox - W / 2 + 0.14, y1, dz + 0.38), M("hbDoorP", "#5a3820"));
       b.add(new THREE.SphereGeometry(0.045, 10, 8).translate(ox - W / 2 + 0.17, 1.05, dz + 0.38), M("hbKnob", "#d8b04a")); }
     b.build(plain, true); }
-  const dress = { po: new THREE.Group(), office: new THREE.Group(), church: new THREE.Group(), elves: new THREE.Group() } as Record<RoomKind, THREE.Group>;
+  const dress = { home: new THREE.Group(), office: new THREE.Group(), ops: new THREE.Group(), calls: new THREE.Group() } as Record<RoomKind, THREE.Group>;
   for (const g of Object.values(dress)) G.add(g);
   const desk = (R: THREE.Object3D, x: number, z: number, w: number, d: number, col: string, y = DESK.y) => { const b = new Batch(), m = M("hbDesk" + col, col);
     b.add(B(ox + x - w / 2, y - 0.05, z - d / 2, ox + x + w / 2, y, z + d / 2), m);
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.add(B(ox + x + sx * (w / 2 - 0.08) - 0.05, 0, z + sz * (d / 2 - 0.1) - 0.05, ox + x + sx * (w / 2 - 0.08) + 0.05, y - 0.05, z + sz * (d / 2 - 0.1) + 0.05), m);
     b.add(B(ox + x - w / 2 + 0.05, 0.3, z + d / 2 - 0.08, ox + x + w / 2 - 0.05, y - 0.05, z + d / 2 - 0.04), m); b.build(R, true); };
-  // ---- the post office: a panelled counter across the room, the pigeonhole case on the back wall, a stove-black safe ----
-  { const R = dress.po, b = new Batch(), wood = lam("stCounter", () => ({ map: rep(planksHD(), 2, 0.5), color: "#8a5e3a" })), dark = M("stCounterD", "#5a3a22");
-    const c = COUNTER; b.add(B(ox - c.w / 2, 0, c.z, ox + c.w / 2, c.y - 0.06, c.z + c.d), wood); b.add(B(ox - c.w / 2 - 0.05, c.y - 0.06, c.z - 0.05, ox + c.w / 2 + 0.05, c.y, c.z + c.d + 0.03), dark);
-    for (let k = 0; k < 5; k++) { const x = ox - c.w / 2 + 0.25 + k * (c.w - 0.5) / 5; b.add(B(x + 0.06, 0.18, c.z - 0.012, x + (c.w - 0.5) / 5 - 0.06, c.y - 0.2, c.z), dark); }
-    b.add(B(ox - 1.5, 1.0, ROOM.z1 - 0.32, ox + 1.5, 2.85, ROOM.z1 - 0.02), M("stCase", "#4a3020"));
-    const pg = new THREE.PlaneGeometry(2.86, 1.71); pg.rotateY(Math.PI); pg.translate(ox, 1.925, ROOM.z1 - 0.33); b.add(pg, lam("stPigeon", () => ({ map: pigeonTex(), emissive: new THREE.Color("#141008") })));
-    b.add(B(ox - 1.6, 0, ROOM.z1 - 0.5, ox + 1.6, 1.0, ROOM.z1 - 0.02), M("stCaseLow", "#5a3a22"));
-    b.build(R, true); }
   // ---- the Washington office: a big desk, a 48-star flag on its pole, a framed picture ----
   let flag: THREE.Object3D;
   { const R = dress.office; desk(R, DESK.x, DESK.z, DESK.w, DESK.d, "#4a2e1c");
@@ -277,32 +270,54 @@ export function buildRoom(): RoomSet {
     fb.build(R, true); flag = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.7), lam("hbFlag", () => ({ map: usFlag(), side: THREE.DoubleSide }))); flag.position.set(ox - 1.83, 2.5, 3.3); flag.rotation.y = Math.PI; flag.scale.x = -1; R.add(flag); // flying toward screen left, the canton at the pole
     const pf = new Batch(); pf.add(B(ox + 0.4, 1.55, ROOM.z1 - 0.05, ox + 1.6, 2.45, ROOM.z1 - 0.01), M("stPicF", "#3a2416")); pf.build(R, true);
     const pic = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.7), lam("stPic", () => ({ map: roomInTex() }))); pic.rotation.y = Math.PI; pic.position.set(ox + 1.0, 2.0, ROOM.z1 - 0.06); R.add(pic); }
-  // ---- the log church: log walls inside the shell, rows of plank benches, a lectern, a candle table ----
-  { const R = dress.church, b = new Batch();
-    const logIn = (k: string, wm: number) => lam("stLogIn" + k, () => ({ map: logTex("in" + k, wm, h, { wins: k === "S" ? [0.3, 0.7] : [], lit: true }), emissive: new THREE.Color("#140c06") }));
-    { const pb = new THREE.PlaneGeometry(W, h); pb.rotateY(Math.PI); pb.translate(ox, h / 2, z1 - 0.01); b.add(pb, logIn("B", W)); }
-    for (const sx of [-1, 1]) { const ps = new THREE.PlaneGeometry(z1 - z0, h); ps.rotateY(sx * Math.PI / 2); ps.translate(ox + sx * (W / 2 - 0.01), h / 2, (z0 + z1) / 2); b.add(ps, logIn("S", z1 - z0)); }
-    const bench = lam("stPew", () => ({ map: rep(planksHD(), 1, 0.3), color: "#8a6440" }));
-    for (const bz of [-0.6, 0.6]) for (const sx of [-1, 1]) { const x0 = sx > 0 ? 0.35 : -2.6, x1 = sx > 0 ? 2.6 : -0.35;
-      b.add(B(ox + x0, 0.42, bz - 0.17, ox + x1, 0.48, bz + 0.17), bench); for (const lx of [x0 + 0.12, x1 - 0.12]) b.add(B(ox + lx - 0.04, 0, bz - 0.14, ox + lx + 0.04, 0.42, bz + 0.14), bench); }
-    b.add(B(ox - 0.28, 0, 2.6, ox + 0.28, 0.9, 2.95), M("stLectern", "#6a4428")); b.add(new THREE.BoxGeometry(0.62, 0.05, 0.45).rotateX(-0.35).translate(ox, 0.96, 2.72), M("stLectern", "#6a4428"));
-    desk(R, 1.6, 3.2, 1.2, 0.6, "#5a3a22", 0.85);
-    for (const cx of [1.25, 1.6, 1.95]) { b.add(new THREE.CylinderGeometry(0.03, 0.03, 0.26, 10).translate(ox + cx, 0.98, 3.2), M("stCandle", "#f2ead8")); }
+  // ---- a 1955 living room in Colorado Springs: a hall table with the telephone, a sofa against the back wall with a framed
+  //      picture over it, a floor lamp, a rug, curtains at the windows ----
+  { const R = dress.home, b = new Batch();
+    desk(R, -1.5, 3.3, 0.7, 0.45, "#6a4428", 0.72);
+    const sofa = M("ndSofa", "#4e7a74"), sofaD = M("ndSofaD", "#3e625e");
+    b.add(B(ox + 0.1, 0.12, 3.15, ox + 2.5, 0.5, 3.95), sofa); b.add(B(ox + 0.1, 0.5, 3.6, ox + 2.5, 1.05, 3.95), sofaD);
+    for (const x of [0.1, 2.3]) b.add(B(ox + x, 0.12, 3.1, ox + x + 0.2, 0.72, 3.95), sofaD);
+    for (const x of [0.2, 2.4]) b.add(B(ox + x - 0.04, 0, 3.2, ox + x + 0.04, 0.12, 3.9), M("ndSofaLeg", "#2a1e16"));
+    b.add(B(ox + 0.65, 1.55, ROOM.z1 - 0.05, ox + 1.95, 2.45, ROOM.z1 - 0.01), M("stPicF", "#3a2416"));
+    // floor lamp at the sofa's end (screen left): a pole on a round foot, a drum shade
+    b.add(new THREE.CylinderGeometry(0.18, 0.2, 0.04, 16).translate(ox + 2.75, 0.02, 3.6), M("ndLampF", "#2a2420")); b.add(new THREE.CylinderGeometry(0.02, 0.02, 1.5, 8).translate(ox + 2.75, 0.77, 3.6), M("ndLampF", "#2a2420"));
+    b.add(new THREE.CylinderGeometry(0.2, 0.26, 0.32, 18, 1, true).translate(ox + 2.75, 1.62, 3.6), M("ndShade", "#efe0b8"));
+    // curtains either side of both windows (+x wall)
+    for (const wz of [-2.4, 0.6]) for (const sz of [-1, 1]) b.add(B(ox + ROOM.w / 2 - 0.16, 0.9, wz + sz * 0.95 - 0.16, ox + ROOM.w / 2 - 0.08, 3.05, wz + sz * 0.95 + 0.16), M("ndCurtain", "#c89a4a"));
+    b.add(B(ox + ROOM.w / 2 - 0.18, 3.05, -3.5, ox + ROOM.w / 2 - 0.06, 3.12, 1.7), M("ndRod", "#5a3a22"));
     b.build(R, true);
-    const fl = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 6), new THREE.MeshBasicMaterial({ color: "#ffd070" })); for (const cx of [1.25, 1.6, 1.95]) { const m = fl.clone(); m.scale.set(1, 1.6, 1); m.position.set(ox + cx, 1.15, 3.2); R.add(m); } }
-  // ---- today's elves' room: two tables with stacks of letters, a small decorated tree, a garland along the back wall ----
-  { const R = dress.elves; desk(R, -0.6, 1.2, 2.4, 0.9, "#c8b090"); desk(R, 1.9, 2.6, 1.6, 0.8, "#c8b090");
+    const pic = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.7), lam("stPic", () => ({ map: roomInTex() }))); pic.rotation.y = Math.PI; pic.position.set(ox + 1.3, 2.0, ROOM.z1 - 0.06); R.add(pic); }
+  // ---- CONAD's operations room, 1955: the big plexiglass plotting board of North America on the back wall (lit from its
+  //      edges), the colonel's steel desk, two airmen's desks along the side walls ----
+  let board: THREE.Mesh, boardS: THREE.Mesh;
+  { const R = dress.ops, b = new Batch(), steel = M("ndSteel", "#7a8478");
+    const bw = 5.8, bh = 2.9, by = 0.75, bz = ROOM.z1 - 0.18;
+    b.add(B(ox - bw / 2 - 0.1, by - 0.1, bz - 0.04, ox + bw / 2 + 0.1, by + bh + 0.1, bz + 0.12), M("ndBoardF", "#3a3e42"));
+    for (const x of [-bw / 2 + 0.3, bw / 2 - 0.3]) b.add(B(ox + x - 0.05, 0, bz - 0.02, ox + x + 0.05, by - 0.1, bz + 0.1), M("ndBoardF", "#3a3e42"));
+    b.build(R, true);
+    const mk = (sl: boolean) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), new THREE.MeshBasicMaterial({ map: boardTex(sl), toneMapped: false })); m.rotation.y = Math.PI; m.position.set(ox, by + bh / 2, bz - 0.05); R.add(m); return m; };
+    board = mk(false); boardS = mk(true);
+    desk(R, DESK.x, DESK.z, DESK.w, DESK.d, "#5e6a5e");
+    desk(R, 1.15, 2.95, 0.9, 0.6, "#5e6a5e"); desk(R, -1.15, 2.95, 0.9, 0.6, "#5e6a5e");
+    const tb = new Batch(); tb.add(B(ox + 0.55, DESK.y, 1.4, ox + 0.85, DESK.y + 0.06, 1.75), steel); tb.add(B(ox + 0.58, DESK.y + 0.06, 1.43, ox + 0.82, DESK.y + 0.08, 1.72), M("ndPaper", "#efe8d8")); tb.build(R, true); }
+  // ---- today's NORAD Tracks Santa call room: a long table of laptops and phones, a big tracking screen on the back wall, a
+  //      small decorated tree, a garland ----
+  { const R = dress.calls; desk(R, 0, 1.6, 3.6, 0.9, "#d8d4cc");
     const b = new Batch();
-    for (const [x, z, n] of [[-1.4, 1.35, 5], [-0.9, 1.05, 3], [1.6, 2.7, 6], [2.2, 2.5, 4]] as [number, number, number][]) for (let k = 0; k < n; k++) b.add(new THREE.BoxGeometry(0.24, 0.012, 0.15).rotateY((rr(k + x * 3) - 0.5) * 0.6).translate(ox + x, DESK.y + 0.006 + k * 0.013, z), lam("stEnvM" + (k % 4), () => ({ map: envTex(k % 4) })));
-    // the tree: three stacked cones on a trunk in a red pot, baubles
-    const tg = M("stTree", "#2e6a3a"); for (const [y, r, hh] of [[0.55, 0.55, 0.8], [0.95, 0.42, 0.7], [1.3, 0.28, 0.55]] as [number, number, number][]) b.add(new THREE.ConeGeometry(r, hh, 12).translate(ox - 2.4, y + hh / 2 - 0.1, 3.2), tg);
-    b.add(new THREE.CylinderGeometry(0.2, 0.16, 0.3, 12).translate(ox - 2.4, 0.15, 3.2), M("stPot", "#b8322a"));
-    for (let k = 0; k < 10; k++) { const a = k * 2.1, y = 0.6 + (k % 5) * 0.2, r = 0.5 - (k % 5) * 0.08; b.add(new THREE.SphereGeometry(0.05, 8, 6).translate(ox - 2.4 + Math.sin(a) * r * 0.9, y, 3.2 - Math.abs(Math.cos(a)) * r * 0.9), M("stBall" + (k % 3), ["#d8322a", "#e0b030", "#e8e8f0"][k % 3])); }
+    b.add(B(ox - 1.7, 1.15, ROOM.z1 - 0.1, ox + 1.7, 3.05, ROOM.z1 - 0.02), M("ndScrF", "#1a1a1e"));
+    for (const x of [-1.2, 0.0, 1.2]) { // laptops: a dark base and a lid tipped back, its screen glowing
+      b.add(B(ox + x - 0.17, DESK.y, 1.45, ox + x + 0.17, DESK.y + 0.02, 1.7), M("ndLap", "#3a3c42"));
+      b.add(new THREE.BoxGeometry(0.34, 0.24, 0.015).rotateX(0.25).translate(ox + x, DESK.y + 0.13, 1.74), M("ndLap", "#3a3c42")); }
+    const tg = M("stTree", "#2e6a3a"); for (const [y, r, hh] of [[0.55, 0.55, 0.8], [0.95, 0.42, 0.7], [1.3, 0.28, 0.55]] as [number, number, number][]) b.add(new THREE.ConeGeometry(r, hh, 12).translate(ox - 2.5, y + hh / 2 - 0.1, 3.2), tg);
+    b.add(new THREE.CylinderGeometry(0.2, 0.16, 0.3, 12).translate(ox - 2.5, 0.15, 3.2), M("stPot", "#b8322a"));
+    for (let k = 0; k < 10; k++) { const a = k * 2.1, y = 0.6 + (k % 5) * 0.2, r = 0.5 - (k % 5) * 0.08; b.add(new THREE.SphereGeometry(0.05, 8, 6).translate(ox - 2.5 + Math.sin(a) * r * 0.9, y, 3.2 - Math.abs(Math.cos(a)) * r * 0.9), M("stBall" + (k % 3), ["#d8322a", "#e0b030", "#e8e8f0"][k % 3])); }
     b.build(R, true);
-    const gar = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.4, (W - 0.4) * 160 / 1024), lam("stGarland", () => ({ map: garlandTex(), transparent: false, alphaTest: 0.4 }))); gar.rotation.y = Math.PI; gar.position.set(ox, h - 0.6, z1 - 0.02); R.add(gar); }
+    const sc = new THREE.Mesh(new THREE.PlaneGeometry(3.3, 1.8), new THREE.MeshBasicMaterial({ map: screenTex(), toneMapped: false })); sc.rotation.y = Math.PI; sc.position.set(ox, 2.1, ROOM.z1 - 0.11); R.add(sc);
+    for (const x of [-1.2, 0.0, 1.2]) { const s2 = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.2), new THREE.MeshBasicMaterial({ color: "#9cc4e8" })); s2.rotation.set(-0.25, Math.PI, 0); s2.position.set(ox + x, DESK.y + 0.13, 1.73); R.add(s2); }
+    const gar = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.4, (W - 0.4) * 160 / 1024), lam("stGarland", () => ({ map: garlandTex(), transparent: false, alphaTest: 0.4 }))); gar.rotation.y = Math.PI; gar.position.set(ox, h - 0.38, z1 - 0.02); R.add(gar); }
   const lamp = new THREE.PointLight("#ffe2b0", 4, 12, 1.4); lamp.position.set(ox, 3.2, 0.4); G.add(lamp);
   const win = new THREE.PointLight("#e8f0ff", 6, 14, 1.2); win.position.set(ox + W / 2 - 0.8, 2.2, -0.9); G.add(win);
-  noInk(G); return { group: G, dress, plain, flag: flag!, lamp, win };
+  noInk(G); return { group: G, dress, plain, flag: flag!, board: board!, boardS: boardS!, lamp, win };
 }
 /** a 48-star flag (1912-1959) */
 const usFlag = () => { const c = document.createElement("canvas"); c.width = 380; c.height = 200; const g = c.getContext("2d")!;
