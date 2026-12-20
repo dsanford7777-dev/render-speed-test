@@ -75,6 +75,8 @@ export type St3 = {
   wholes?: [string, V3, V3][];
   /** the living room without the picture over the sofa (a shot that would cut its frame at an edge) */
   noPic?: boolean;
+  /** the operations room without the steel in-tray and its paper on the colonel's desk (a shot that would cut it at an edge) */
+  noTray?: boolean;
   /** the office without its flag (the 1850s) */
   noFlag?: boolean;
   fg?: { kind: string; p: V3; yaw?: number; w?: number; s?: number; pitch?: number; roll?: number }[];
@@ -148,14 +150,14 @@ const EAR = 1.5, KEAR = 1.02;
 const TEAR_DY = 0.17;
 /** a lifted handset at the ear of the person at p (side +1 = the screen-right ear), its cord down to the phone at ph:
  *  the handset prop, the hand on it, the cord */
-const hset = (c: Cam, p: V3, side: number, ph: V3, ear = EAR, sag = 0.12) => {
+const hset = (c: Cam, p: V3, side: number, ph: V3, ear = EAR, sag = 0.12, red = false) => {
   const r = camRight(c), tx = c.pos[0] - p[0], tz = c.pos[2] - p[2], l = Math.hypot(tx, tz) || 1;
   const hp = add(p, r[0] * side * 0.25 + (tx / l) * 0.05, ear, r[2] * side * 0.25 + (tz / l) * 0.05);
   const foot = add(hp, -r[0] * side * 0.04, -0.095, -r[2] * side * 0.04);
   // the cups turn in toward the face (local -z points at the head's middle), so the camera sees the handset's side profile;
   // the pitch tips its foot toward the mouth
-  return { fg: { kind: "handset", p: hp, yaw: Math.atan2(side * r[0], side * r[2]), pitch: side * 0.3 }, hw: add(hp, 0, -0.04, 0), cord: [foot, add(ph, 0, 0.05, 0.06), sag] as [V3, V3, number] }; };
-const phone = (p: V3, off = false, roll = 0) => ({ kind: off ? "phoneOff" : "phone", p, yaw: 0, roll });
+  return { fg: { kind: red ? "handsetR" : "handset", p: hp, yaw: Math.atan2(side * r[0], side * r[2]), pitch: side * 0.3 }, hw: add(hp, 0, -0.04, 0), cord: [foot, add(ph, 0, 0.05, 0.06), sag] as [V3, V3, number] }; };
+const phone = (p: V3, off = false, roll = 0, red = false) => ({ kind: (red ? "phoneR" : "phone") + (off ? "Off" : ""), p, yaw: 0, roll });
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // A phone rang inside America's air defense command,: the colonel's steel desk seen at three quarters from above its near corner:
   // the black rotary phone shaking on its cradle with yellow ring lines, an airman behind it reaching for the handset, the lit
@@ -218,19 +220,19 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // The colonel on duty, Harry Shoup, thought it was a prank.: the colonel behind his desk with the handset at his ear, frowning
   // (the pill COL. HARRY SHOUP)
   shoup: (s, f) => {
-    const cam = std(s, f, SH, 0.1, 2.9, 0.25, 1.2);
-    const hs = hset(cam, SH, 1, PH);
-    return { light: "ops", dof: 0.03, focus: head(SH), cam,
-      people: [P("shoup", SH, "firm", 0, { heading: PI, hw: [hs.hw] })], fg: [hs.fg, phone(PH, true)], cords: [hs.cord],
+    const cam = move({ pos: Rm(0.1, 1.3, -0.35), look: Rm(0.1, 1.42, 2.45), fov: 46 }, { pos: Rm(0.1, 1.3, -0.15), look: Rm(0.1, 1.42, 2.45), fov: 46 }, f, s.a, s.b);
+    const PS = Rm(-0.12, 0.78, 1.95), hs = hset(cam, SH, 1, PS);
+    return { light: "ops", noTray: true, dof: 0.03, focus: head(SH), cam,
+      people: [P("shoup", SH, "firm", 0, { heading: PI, hw: [hs.hw] })], fg: [hs.fg, phone(PS, true), { kind: "blotter", p: Rm(0.05, 0.78, 1.6), yaw: Math.PI, s: 0.75 }], cords: [hs.cord],
       subjects: [["Shoup", head(SH), 0.25], ["the handset", hs.fg.p, 0.04]] }; },
   // His family says it was a private line to the Pentagon,: from low at the desk's corner, the black phone big in the near right,
   // its cord up to the handset at the colonel's ear (the pill PRIVATE LINE? / family's account)
-  private: (s, f) => {
-    const cam = move({ pos: Rm(-1.15, 1.3, 0.0), look: Rm(0.3, 1.35, 2.45), fov: 46 }, { pos: Rm(-1.08, 1.3, 0.2), look: Rm(0.3, 1.35, 2.45), fov: 46 }, f, s.a, s.b);
-    const hs = hset(cam, SH, 1, PH);
-    return { light: "ops", dof: 0.03, focus: head(SH), cam,
-      people: [P("shoup", SH, "firm", -0.2, { heading: PI, hw: [hs.hw] })], fg: [hs.fg, phone(PH, true)], cords: [hs.cord],
-      subjects: [["Shoup", head(SH), 0.25], ["the handset", hs.fg.p, 0.04]] }; },
+  private: (s, f) => { const RP = Rm(0.72, 0.78, 1.7);
+    const cam = move({ pos: Rm(1.8, 1.15, 0.2), look: Rm(0.45, 1.32, 2.0), fov: 46 }, { pos: Rm(1.7, 1.15, 0.35), look: Rm(0.45, 1.32, 2.0), fov: 46 }, f, s.a, s.b);
+    const hs = hset(cam, SH, 1, RP, EAR, 0.12, true), yawTo = Math.atan2(-(cam.pos[0] - RP[0]), -(cam.pos[2] - RP[2]));
+    return { light: "ops", noTray: true, dof: 0.03, focus: RP, cam,
+      people: [P("shoup", SH, "firm", -0.2, { heading: PI, hw: [hs.hw] })], fg: [hs.fg, { kind: "phoneROff", p: RP, yaw: yawTo, s: 1.6 }], cords: [hs.cord],
+      subjects: [["Shoup", head(SH), 0.25], ["the red phone", add(RP, 0, 0.1, 0), 0.12]] }; },
   // ...and the child started to cry.: the boy at the phone, closer and lower, the handset at his ear, crying
   cry: (s, f) => {
     const cam = move({ pos: Rm(-0.25, 1.75, 1.3), look: add(BOY, -0.05, 0.98, 0), fov: 40 }, { pos: Rm(-0.3, 1.7, 1.5), look: add(BOY, -0.05, 0.98, 0), fov: 40 }, f, s.a, s.b);
@@ -243,10 +245,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the boy", head(BOY, 1.0), 0.2]] }; },
   // In their telling, Shoup played along. He went "Ho,: the colonel laughing into the handset, seen from screen left
   hoho: (s, f) => {
-    const cam = std(s, f, SH, 0.55, 3.0, 0.25, 1.2);
+    const cam = move({ pos: Rm(-1.7, 1.95, -0.15), look: Rm(0.15, 1.2, 2.45), fov: 46 }, { pos: Rm(-1.6, 1.95, 0.05), look: Rm(0.15, 1.2, 2.45), fov: 46 }, f, s.a, s.b);
     const hs = hset(cam, SH, 1, PH);
     return { light: "ops", dof: 0.03, focus: head(SH), cam,
-      people: [P("shoup", SH, "laugh", 0, { heading: PI, hw: [hs.hw] })], fg: [hs.fg, phone(PH, true)], cords: [hs.cord],
+      people: [P("shoup", SH, "laugh", 0, { heading: PI, hw: [hs.hw] })], fg: [hs.fg, phone(PH, true), { kind: "blotter", p: Rm(-0.5, 0.78, 1.5), s: 0.9 }], cords: [hs.cord],
       subjects: [["Shoup", head(SH), 0.25]] }; },
   // ...ho," and asked if the child had been good.: the boy beaming into the handset; his mother behind him by the sofa, smiling
   good: (s, f) => { const Mo = Rm(-0.15, 0, 3.25);
@@ -257,12 +259,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the boy", head(BOY, 1.0), 0.2], ["the mother", head(Mo), 0.25]] }; },
   // They say more kids called, so he put airmen on the phones to play Santa.: the two airmen at their desks at the board's ends,
   // each with a handset at his ear, smiling; seen along the room from the screen-right corner
-  airmen: (s, f) => {
-    const cam = move({ pos: Rm(0.0, 1.6, -1.6), look: Rm(0.0, 1.25, 3.4), fov: 50 }, { pos: Rm(0.0, 1.6, -1.35), look: Rm(0.0, 1.25, 3.4), fov: 50 }, f, s.a, s.b);
-    const a1 = Rm(0.52, 0, 3.4), a2 = Rm(-0.52, 0, 3.4), h1 = hset(cam, a1, -1, P1), h2 = hset(cam, a2, 1, P2);
-    return { light: "ops", dof: 0.02, focus: head(a2), cam,
+  airmen: (s, f) => { const a1 = Rm(0.38, 0, 2.55), a2 = Rm(-0.38, 0, 2.55), Q1 = Rm(0.38, 0.78, 1.8), Q2 = Rm(-0.38, 0.78, 1.8);
+    const cam = move({ pos: Rm(0.0, 1.4, -1.3), look: Rm(0.0, 1.4, 2.55), fov: 46 }, { pos: Rm(0.0, 1.4, -1.05), look: Rm(0.0, 1.4, 2.55), fov: 46 }, f, s.a, s.b);
+    const h1 = hset(cam, a1, -1, Q1), h2 = hset(cam, a2, 1, Q2);
+    return { light: "ops", noTray: true, dof: 0.02, focus: head(a2), cam,
       people: [P("airman1", a1, "beam", 0, { heading: PI, hw: [h1.hw] }), P("airman2", a2, "smile", 0, { heading: PI, hw: [h2.hw] })],
-      fg: [h1.fg, h2.fg, phone(P1, true), phone(P2, true), phone(PH)], cords: [h1.cord, h2.cord],
+      fg: [h1.fg, h2.fg, phone(Q1, true), phone(Q2, true), { kind: "blotter", p: Rm(0.0, 0.78, 1.5), s: 0.95 }], cords: [h1.cord, h2.cord],
       subjects: [["airman 1", head(a1), 0.25], ["airman 2", head(a2), 0.25]] }; },
   // At Christmas, someone drew a sleigh on the glass board: an airman in profile at the board, his hand on the red grease-pencil
   // sleigh he has drawn, eight reindeer running up over Canada
