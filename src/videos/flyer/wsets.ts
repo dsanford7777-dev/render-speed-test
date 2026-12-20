@@ -57,15 +57,15 @@ vec3 fwWave(vec2 p){ float h = 0.0; vec2 d = vec2(0.0);
     // finer ripples (fade with the pixel footprint so they never alias into bands)
     vec2 q = p * 1.7 + vec2(uT * 0.3, uT * 0.2); float r1 = fwN(q) - 0.5, r2 = fwN(q * 2.3 + 5.0) - 0.5; float f2 = 1.0 - smoothstep(0.03, 0.15, length(fwidth(p)));
     vec3 n = normalize(vec3(-w.y - r1 * 0.25 * f2, 1.0, -w.z - r2 * 0.25 * f2));
-    float lit = clamp(dot(n, normalize(vec3(-0.35, 0.8, 0.5))), 0.0, 1.0), slope = (lit - 0.82) * 3.0 * mix(0.35, 1.0, fade);
+    float lit = clamp(dot(n, normalize(vec3(-0.35, 0.8, 0.5))), 0.0, 1.0), slope = (lit - 0.86) * 5.0 * mix(0.4, 1.0, fade);
     float mott = fwF(p * 0.04);
     vec3 c = mix(${lin(deep)}, ${lin(light)}, clamp(0.45 + slope + 0.35 * (mott - 0.5), 0.0, 1.0));
-    float dist = length(vFwP - cameraPosition); c = mix(c, ${lin(far)}, smoothstep(40.0, 260.0, dist) * 0.7);
+    float dist = length(vFwP - cameraPosition); c = mix(c, ${lin(far)}, smoothstep(80.0, 400.0, dist) * 0.5);
     // splash: broken foam rings spreading from uSplash.xy since time uSplash.z, strength uSplash.w
     float age = uT - uSplash.z; if (age > 0.0 && age < 6.0 && uSplash.w > 0.0) { vec2 sp = p - uSplash.xy; float d = length(sp), a = atan(sp.y, sp.x);
       float ring = 0.0; for (int k = 0; k < 3; k++) { float rad = 0.6 + age * (2.2 + float(k) * 1.1) - float(k) * 1.2; float br = fwN(vec2(a * 3.0 + float(k) * 7.0, rad * 0.7)); ring += smoothstep(0.35, 0.0, abs(d - rad) - 0.15 * br) * step(0.42, br) * (1.0 - age / 6.0); }
-      float patch = (1.0 - smoothstep(0.5, 2.6 + age * 0.4, d + 0.8 * (fwN(sp * 1.3) - 0.5))) * (1.0 - age / 7.0) * step(0.5, fwN(sp * 3.0 + 2.0) + 0.3);
-      c = mix(c, vec3(0.92, 0.94, 0.95), clamp((ring * 0.8 + patch * 0.7) * uSplash.w, 0.0, 0.9)); }
+      float pch = (1.0 - smoothstep(0.5, 2.6 + age * 0.4, d + 0.8 * (fwN(sp * 1.3) - 0.5))) * (1.0 - age / 7.0) * step(0.5, fwN(sp * 3.0 + 2.0) + 0.3);
+      c = mix(c, vec3(0.92, 0.94, 0.95), clamp((ring * 0.8 + pch * 0.7) * uSplash.w, 0.0, 0.9)); }
     diffuseColor.rgb *= c; }`); };
   return m; };
 /** ground shaded per pixel: grass or winter turf mottling, a pebble/sand band at the water's edge */
@@ -96,7 +96,7 @@ export type WaterSet = { group: THREE.Group; aero: THREE.Group; crown: THREE.Gro
 export function buildRiver(): WaterSet {
   const G = new THREE.Group(), ox = SET.river[0], rb = new Batch();
   skyCyl(G, "#8a9cb0", ox, 0, 1400, 700, -100);
-  G.add(sheet(ox, -700, 700, -400, 700, 2.5, () => 0, waterMat("fwRiverW", "#4a5e6a", "#8a9ca4", "#a8b4b8")));
+  G.add(sheet(ox, -700, 700, -400, 700, 2.5, () => 0, waterMat("fwRiverW", "#34464e", "#7a8e96", "#8a9aa0")));
   const hillY = (x: number, z: number) => Math.max(0, (z - FAR_Z) * 0.22) * (0.8 + 0.25 * Math.sin(x * 0.012)) + 3 * Math.sin(x * 0.03) * Math.min(1, Math.max(0, (z - FAR_Z) / 20)) - 0.6;
   G.add(sheet(ox, -900, 900, FAR_Z - 10, 700, 6, hillY, groundMat("fwRiverG", "#7a6e5a", "#8a7a62", "#9a8e78")));
   pines(G, Array.from({ length: 360 }, (_, i) => { const x = (rr(i) - 0.5) * 1500, z = FAR_Z + 12 + rr(i + 3) * 300; return [ox + x, hillY(x, z), z, 0.8 + rr(i + 1) * 0.7] as [number, number, number, number]; }), "R", "#3e5444");
@@ -107,7 +107,7 @@ export function buildRiver(): WaterSet {
     for (const sx of [-1, 1]) { const g = new THREE.BoxGeometry(1.6, BOAT.hull + 0.6, hw, 1, 1, 1); g.translate(ox + sx * (hl / 2 + 0.6), BOAT.hull / 2 - 0.3, 0); const p = g.attributes.position as THREE.BufferAttribute;
       for (let i = 0; i < p.count; i++) if (Math.sign(p.getX(i) - ox) === sx && Math.abs(p.getX(i) - ox) > hl / 2 + 0.5 && p.getY(i) < 0) p.setX(i, ox + sx * (hl / 2 + 0.1)); g.computeVertexNormals(); rb.add(g, hull); }
     rb.add(B(ox - hl / 2 + 0.6, BOAT.hull, -hw / 2 + 0.5, ox + hl / 2 - 0.6, DECK_Y, hw / 2 - 0.5), cab);
-    for (let x = -hl / 2 + 2; x < hl / 2 - 1; x += 3) { rb.add(B(ox + x - 0.45, BOAT.hull + 1.0, -hw / 2 + 0.47, ox + x + 0.45, BOAT.hull + 2.0, -hw / 2 + 0.49), M("fwBoatWin", "#3a4650"));
+    for (let x = -hl / 2 + 2; x < hl / 2 - 1; x += 3) { rb.add(B(ox + x - 0.45, BOAT.hull + 1.0, -hw / 2 + 0.41, ox + x + 0.45, BOAT.hull + 2.0, -hw / 2 + 0.43), M("fwBoatWin", "#3a4650"));
       rb.add(B(ox + x - 0.52, BOAT.hull + 0.93, -hw / 2 + 0.45, ox + x + 0.52, BOAT.hull + 2.07, -hw / 2 + 0.47), M("fwBoatWinF", "#e8e0cc")); }
     rb.add(B(ox - hl / 2 + 0.3, DECK_Y, -hw / 2 + 0.2, ox + hl / 2 - 0.3, DECK_Y + 0.18, hw / 2 - 0.2), roofM);
     // the catapult: two rails on a timber bed along x, raised on trestles, overhanging the boat's -x end
@@ -126,7 +126,7 @@ export function buildRiver(): WaterSet {
 export function buildLake(): WaterSet {
   const G = new THREE.Group(), ox = SET.lake[0], rb = new Batch();
   skyCyl(G, "#7a96b8", ox, 0, 1400, 700, -100);
-  G.add(sheet(ox, -700, 700, -6, 900, 2.5, () => 0, waterMat("fwLakeW", "#2e5a74", "#6e9cb4", "#9ab8c8")));
+  G.add(sheet(ox, -700, 700, -6, 900, 2.5, () => 0, waterMat("fwLakeW", "#244a62", "#6a98b0", "#86a8bc")));
   // the near shore and the hills round the lake (the far hills beyond z 420)
   const far = (x: number, z: number) => Math.max(0, z - 420) * 0.3 * (0.7 + 0.3 * Math.sin(x * 0.01 + 1)) - 2;
   G.add(sheet(ox, -700, 700, -300, 8, 1.5, (x, z) => lakeY(x, z), groundMat("fwShore", "#5e8a46", "#6e9a52", "#a89a7a")));
@@ -191,8 +191,8 @@ export function buildHall(): HallSet {
   };
   // the plinth: a low platform with a dark edge and a felt top, a brass rail on posts round it
   const pb = new Batch(), P = PLINTH;
-  pb.add(B(ox + P.x - P.w / 2, 0, P.z - P.d / 2, ox + P.x + P.w / 2, P.h - 0.05, P.z + P.d / 2), M("fwPlinth", "#3a3230"));
-  pb.add(B(ox + P.x - P.w / 2 + 0.1, P.h - 0.05, P.z - P.d / 2 + 0.1, ox + P.x + P.w / 2 - 0.1, P.h, P.z + P.d / 2 - 0.1), M("fwFelt", "#6a2e2a"));
+  pb.add(B(ox + P.x - P.w / 2, 0, P.z - P.d / 2, ox + P.x + P.w / 2, P.h - 0.05, P.z + P.d / 2), M("fwPlinth", "#2e2a28"));
+  pb.add(B(ox + P.x - P.w / 2 + 0.1, P.h - 0.05, P.z - P.d / 2 + 0.1, ox + P.x + P.w / 2 - 0.1, P.h, P.z + P.d / 2 - 0.1), M("fwFelt", "#5a524a"));
   { const brass = M("fwBrass", "#c8a24a"), m = 0.9, x0 = P.x - P.w / 2 - m, x1 = P.x + P.w / 2 + m, za = P.z - P.d / 2 - m, zb = P.z + P.d / 2 + m;
     for (const [a, c] of [[[x0, za], [x1, za]], [[x0, zb], [x1, zb]], [[x0, za], [x0, zb]], [[x1, za], [x1, zb]]] as [[number, number], [number, number]][]) {
       const L = Math.hypot(c[0] - a[0], c[1] - a[1]), n = Math.round(L / 2.2);
@@ -206,7 +206,7 @@ export function buildHall(): HallSet {
   // the label board on a stand at the plinth's front corner (lettering drawn as lines: the caption says the words)
   const label = new THREE.Group(); { const b = new Batch(); b.add(B(-0.04, 0, -0.04, 0.04, 1.05, 0.04), M("fwStand", "#2a2420")); b.add(B(-0.3, 0, -0.2, 0.3, 0.04, 0.2), M("fwStand", "#2a2420")); b.build(label, true);
     const bd = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.8, 0.05), [M("fwBoardE", "#3a2a1e"), M("fwBoardE", "#3a2a1e"), M("fwBoardE", "#3a2a1e"), M("fwBoardE", "#3a2a1e"), M("fwBoardE", "#3a2a1e"), lam("fwBoardF", () => ({ map: labelTex(), emissive: new THREE.Color("#1a160e") }))]);
-    bd.rotation.y = Math.PI; bd.rotation.x = 0.25; bd.position.set(0, 1.35, 0); label.add(bd); }
+    bd.rotation.x = 0.25; bd.position.set(0, 1.35, 0); label.add(bd); }
   label.position.set(ox + P.x - 3.5, 0, P.z - P.d / 2 - 1.6); G.add(label);
   // the 1948 flag on its pole, bunting along the plinth front
   const flag = new THREE.Group(); { const b = new Batch(); b.add(new THREE.CylinderGeometry(0.04, 0.04, 4.2, 8).translate(0, 2.1, 0), M("fwFlagP", "#c8a040")); b.add(new THREE.CylinderGeometry(0.3, 0.35, 0.12, 12).translate(0, 0.06, 0), M("fwFlagB", "#3a2a1e")); b.build(flag, true);
@@ -216,11 +216,11 @@ export function buildHall(): HallSet {
   flag.position.set(ox + P.x + P.w / 2 + 2.2, 0, P.z + 1.5); G.add(flag);
   const bunting = new THREE.Group(); { const b = new Batch(); const cols = ["#b22234", "#f2eee4", "#2e3a6e"]; for (let i = 0; i < 3; i++) b.add(B(ox + P.x - P.w / 2, P.h - 0.12 - i * 0.11, P.z - P.d / 2 - 0.02 - 0.001 * i, ox + P.x + P.w / 2, P.h - 0.01 - i * 0.11, P.z - P.d / 2 - 0.01), M("fwBunt" + i, cols[i])); b.build(bunting, true); } G.add(bunting);
   // an opened shipping crate beside the plinth (London, 1928): lid leaning against it
-  const crate = crateBox(2.4, 1.2, 1.4, "H"); crate.position.set(ox + P.x - P.w / 2 - 3.2, 0, P.z - 2.5); crate.rotation.y = 0.2; G.add(crate);
+  const crate = crateBox(2.4, 1.2, 1.4, "H"); crate.position.set(ox + P.x - 4.5, 0, P.z - P.d / 2 - 2.9); crate.rotation.y = 0.2; G.add(crate);
   // today's information panel on a slanted lectern
   const panel = new THREE.Group(); { const b = new Batch(); b.add(B(-0.5, 0, -0.15, 0.5, 0.95, 0.15), M("fwLect", "#5a5e66")); b.build(panel, true);
     const pm = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.8), lam("fwPanelT", () => ({ map: panelTex(), emissive: new THREE.Color("#141820") }))); pm.rotation.set(-Math.PI / 2 + 0.6, Math.PI, 0); pm.position.set(0, 1.05, 0); panel.add(pm); }
-  panel.position.set(ox + P.x - 3.5, 0, P.z - P.d / 2 - 1.6); G.add(panel);
+  panel.position.set(ox + P.x - 5.5, 0, P.z - P.d / 2 - 1.6); G.add(panel);
   const lamp = new THREE.PointLight("#fff0d8", 3, 40, 1.2); lamp.position.set(ox, 8, -4); G.add(lamp);
   noInk(G); aero.traverse((c) => c.layers.set(0)); fl.traverse((c) => c.layers.set(0));
   return { group: G, shells, aero, flyer: fl, label, flag, crate, bunting, panel };
@@ -286,14 +286,21 @@ export function buildRoom(): RoomSet {
   { const m = M("hbDesk", "#4a2e1c"), x = DESK.x, z = DESK.z, w = DESK.w, d = DESK.d, y = DESK.y;
     b.add(B(ox + x - w / 2, y - 0.05, z - d / 2, ox + x + w / 2, y, z + d / 2), m);
     for (const sx of [-1, 1]) b.add(B(ox + x + sx * (w / 2 - 0.3) - 0.28, 0, z - d / 2 + 0.04, ox + x + sx * (w / 2 - 0.3) + 0.28, y - 0.05, z + d / 2 - 0.04), m);
-    b.add(B(ox + x - 0.6, y, z + 0.15, ox + x - 0.3, y + 0.04, z + 0.35), M("fwBlotter", "#2e4a3a")); }
+    b.add(B(ox + x - 0.6, y, z + 0.15, ox + x - 0.3, y + 0.04, z + 0.35), M("fwBlotter", "#2e4a3a"));
+    // drawer fronts with brass pulls on both pedestals, a centre drawer, a lighter top edge: the desk reads as a desk
+    const fz = z - d / 2 + 0.04, dm = M("hbDrawer", "#6a4228"), km = M("hbPull", "#c8a040");
+    for (const sx of [-1, 1]) { const cx = ox + x + sx * (w / 2 - 0.3);
+      for (const [y0, y1] of [[0.08, 0.3], [0.34, 0.5], [0.54, 0.7]] as [number, number][]) { b.add(B(cx - 0.24, y0, fz - 0.02, cx + 0.24, y1, fz), dm); b.add(B(cx - 0.06, (y0 + y1) / 2 - 0.012, fz - 0.035, cx + 0.06, (y0 + y1) / 2 + 0.012, fz - 0.02), km); } }
+    b.add(B(ox + x - 0.38, y - 0.17, z - d / 2 + 0.1, ox + x + 0.38, y - 0.05, z - d / 2 + 0.12), dm);
+    b.add(B(ox + x - 0.07, y - 0.123, z - d / 2 + 0.085, ox + x + 0.07, y - 0.097, z - d / 2 + 0.1), km);
+    b.add(B(ox + x - w / 2 - 0.02, y - 0.06, z - d / 2 - 0.02, ox + x + w / 2 + 0.02, y - 0.02, z - d / 2 + 0.01), M("hbDeskEdge", "#7a5034")); }
   // a framed picture on the back wall (screen right)
   b.add(B(ox - 2.2, 1.55, z1 - 0.05, ox - 1.0, 2.45, z1 - 0.01), M("stPicF", "#3a2416"));
   b.build(G, true);
   const pic = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.7), lam("stPic", () => ({ map: roomInTex() }))); pic.rotation.y = Math.PI; pic.position.set(ox - 1.6, 2.0, z1 - 0.06); G.add(pic);
   const flag = new THREE.Group(); { const fb = new Batch(); fb.add(new THREE.CylinderGeometry(0.03, 0.03, 2.9, 8).translate(ox + 2.4, 1.45, 3.3), M("hbFlagP", "#c8a040")); fb.add(new THREE.CylinderGeometry(0.25, 0.3, 0.1, 12).translate(ox + 2.4, 0.05, 3.3), M("hbFlagB", "#3a2a1e")); fb.build(flag, true);
     const f = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.7), lam("hbFlag", () => ({ map: usFlag(), side: THREE.DoubleSide }))); f.position.set(ox + 1.83, 2.5, 3.3); f.rotation.y = Math.PI; flag.add(f); }
-  G.add(flag);
+  flag.position.x = -0.5; G.add(flag);
   // Orville's office: a long wooden propeller mounted across the back wall over the desk
   const prop = new THREE.Group(); { const pb = new Batch(), wd = M("fwProp", "#9a6a3a");
     for (const s of [-1, 1]) { const g = new THREE.BoxGeometry(1.25, 0.16, 0.05); g.translate(s * 0.68, 0, 0); g.rotateZ(s * 0.04); pb.add(g, wd); }

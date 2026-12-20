@@ -165,7 +165,7 @@ export class FwWorld {
       this.hall.aero.visible = k === "smith"; this.hall.flyer.visible = k !== "smith"; this.hall.label.visible = k === "smith" && !st.noLabel;
       this.hall.flag.visible = k === "wash"; this.hall.bunting.visible = k === "wash"; this.hall.crate.visible = k === "london" && !!st.crate; this.hall.panel.visible = k === "today"; }
     if (set === "vault") this.vault.flyerCrate.visible = true;
-    if (set === "room") { this.room.flag.visible = light === "office" && !st.noFlag; this.room.prop.visible = light === "dayton"; }
+    if (set === "room") { this.room.flag.visible = light === "office" && !st.noFlag; this.room.prop.visible = false; }
 
     // ---------------- props ----------------
     for (const list of this.fgPool.values()) for (const g of list) g.visible = false;
