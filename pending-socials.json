@@ -166,5 +166,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "kI13-SmEKh0",
+    "release": "R1CardByu-20261220-0553",
+    "asset": "R1CardByu.mp4",
+    "publishAt": "2026-12-20T22:00:00Z",
+    "title": "Only 1 AI Picked Indiana Over BYU. BYU Won 31-21. #shorts",
+    "caption": "Only 1 AI Picked Indiana Over BYU. BYU Won 31-21.\n\nFour AI models picked the first game of the College Football Playoff, Indiana at BYU, before kickoff.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
