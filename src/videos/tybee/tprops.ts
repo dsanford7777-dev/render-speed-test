@@ -9,9 +9,9 @@ import { buildProp as lnProp, FgKind as LnKind } from "../lincoln/props";
 import { buildB47, buildF86, buildMk15, buildChute, buildLaunch, buildSkiff } from "./jets";
 import { dialTex, jarTex, boardTex } from "./tpaint";
 
-export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "boatwake";
+export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "b47x" | "debris" | "oats" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "boatwake";
 export type FgKind = TyKind | LnKind;
-const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "boatwake"]);
+const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "b47x", "debris", "oats", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "boatwake"]);
 
 const soft = (key: string, inner: string, outer: string) => ctex(key, 128, 128, (g) => { g.clearRect(0, 0, 128, 128); const gr = g.createRadialGradient(64, 64, 6, 64, 64, 64); gr.addColorStop(0, inner); gr.addColorStop(1, outer); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
 /** a foam ring: a soft broken white band (noise breaks, never dashes round the angle) */
@@ -24,6 +24,20 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
   if (!TY.has(kind)) return lnProp(kind as LnKind, w0);
   const g = new THREE.Group(), b = new Batch(), dk = M("tyPrDk", "#2e3034"), mid = M("tyPrMid", "#6a6e74");
   if (kind === "b47" || kind === "b47bay" || kind === "b47dmg" || kind === "b47gear") { const p = buildB47(); p.pose({ bay: kind === "b47bay" ? 1 : 0, damaged: kind === "b47dmg" || kind === "b47bay", gear: kind === "b47gear", bomb: kind === "b47bay" && w0 >= 0, drop: kind === "b47bay" ? Math.max(0, w0) : 0 }); g.add(p.group); (g as unknown as { b47: typeof p }).b47 = p; return g; }
+  if (kind === "b47x") { const p = buildB47(true); p.pose({ bay: 0, bomb: true, show: true }); g.add(p.group); (g as unknown as { b47: typeof p }).b47 = p; return g; }
+  if (kind === "debris") { // torn metal flying off a wing: ragged grey panels (thin triangles and slivers, never boxes), the largest 1.2 m
+    const mm = M("tyDebris", "#c4c8ce", { side: THREE.DoubleSide }), dm = M("tyDebrisD", "#6a6e76", { side: THREE.DoubleSide });
+    const pts: [number, number, number, number, number, number, number, number, number][] = [[0.3, 0.2, 0, 1.2, 0.3, 0.4], [-0.7, -0.5, 0.3, 0.8, 0.9, 0.2], [0.9, -0.7, -0.4, 0.6, 0.5, 0.8], [-1.2, 0.5, -0.2, 0.7, 0.2, 0.9], [1.6, 0.4, 0.5, 0.45, 0.7, 0.3], [-0.2, -1.1, 0.2, 0.55, 0.3, 0.6], [2.0, -0.2, -0.3, 0.4, 0.6, 0.9], [-1.9, -0.3, 0.4, 0.5, 0.5, 0.4]]
+      .map((a) => [...a, 0, 0, 0] as [number, number, number, number, number, number, number, number, number]);
+    pts.forEach(([x, y, z, sz, r1, r2], i) => { const t = new THREE.Shape([new THREE.Vector2(0, 0), new THREE.Vector2(sz, sz * 0.15), new THREE.Vector2(sz * 0.35, sz * 0.8)]); const m = new THREE.Mesh(new THREE.ShapeGeometry(t), i % 3 ? mm : dm);
+      m.position.set(x, y, z); m.rotation.set(r1 * 3, r2 * 3, i); g.add(m); });
+    return g; }
+  if (kind === "oats") { // a patch of sea oats on the dune (w = width, default 9 m): clumps of tall blades, taller than wide, sunk in the sand
+    const W = w0 || 9, gm = M("tyOatsP", "#8e9a58", { side: THREE.DoubleSide }), gm2 = M("tyOatsP2", "#b4ae68", { side: THREE.DoubleSide }); let r = 7;
+    const rnd = () => { r = (r * 16807) % 2147483647; return r / 2147483647; };
+    for (let k = 0; k < 16; k++) { const cx = (rnd() - 0.5) * W, cz = (rnd() - 0.5) * W * 0.4;
+      for (let j = 0; j < 7; j++) { const h = 0.7 + rnd() * 0.7, a = rnd() * 6.28, lean = (rnd() - 0.5) * 0.5, c = new THREE.ConeGeometry(0.035 + rnd() * 0.03, h, 4); c.translate(0, h / 2, 0); c.rotateZ(lean); c.rotateY(a); c.translate(cx + (rnd() - 0.5) * 0.4, 0, cz + (rnd() - 0.5) * 0.4); b.add(c, j % 2 ? gm : gm2); } }
+    b.build(g, true); return g; }
   if (kind === "f86") { g.add(buildF86().group); return g; }
   if (kind === "mk15") { g.add(buildMk15()); return g; }
   if (kind === "chute") { g.add(buildChute()); return g; }

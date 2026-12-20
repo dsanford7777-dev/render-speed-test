@@ -4,7 +4,7 @@
 |---|---|---|---|---|---|
 | 1 | hookA | 0-49 | 0:00.0-0:01.7 | moves | There's a hydrogen bomb in the mud off |
 | 2 | hookB | 50-133 | 0:01.7-0:04.5 | moves, whip | a Georgia beach... and the Air Force chose to leave it. |
-| 3 | night | 134-199 | 0:04.5-0:06.7 | moves, whip | You see, one winter night in 1958, |
+| 3 | night | 134-199 | 0:04.5-0:06.7 | still, whip | You see, one winter night in 1958, |
 | 4 | b47 | 200-293 | 0:06.7-0:09.8 | moves | a B-47 bomber on a practice mission carried a Mark 15. |
 | 5 | f86 | 294-361 | 0:09.8-0:12.1 | moves, whip | A fighter jet on a training flight clipped its wing. |
 | 6 | chute | 362-424 | 0:12.1-0:14.2 | moves | The fighter pilot ejected and survived. |
