@@ -52,17 +52,28 @@ export const envTex = (k = 0) => ctex("stEnv" + k, 320, 200, (g) => {
   g.fillStyle = ["#c83a32", "#2e6a3a", "#3a4a9a", "#c8962a"][k % 4]; g.fillRect(246, 18, 54, 62);
   g.fillStyle = "#3a3040"; for (const [y, w] of [[104, 150], [130, 170], [156, 120]] as [number, number][]) g.fillRect(90, y, w, 9);
 });
-/** a newspaper page held open: a masthead bar, a big headline bar, columns of grey type and one boxed drawing (Ripley's panel) */
-export const newsTex = () => ctex("stNews", 480, 620, (g, r) => {
+/** a newspaper page held open: a big red BELIEVE IT OR NOT! masthead, a boxed drawing of the little frame post office (porch, flag,
+ *  a mail sack at the door) filling the middle, a headline bar and columns of grey type under it (Ripley's panel) */
+export const newsTex = () => ctex("stNews2", 480, 620, (g, r) => {
   g.fillStyle = "#ece6d4"; g.fillRect(0, 0, 480, 620); g.strokeStyle = "#120c16"; g.lineWidth = 8; g.strokeRect(4, 4, 472, 612);
-  g.fillStyle = "#1e1a18"; g.fillRect(40, 30, 400, 44); g.fillRect(40, 92, 400, 14); g.fillStyle = "#2a2420"; g.fillRect(40, 124, 300, 30);
-  for (let c = 0; c < 3; c++) for (let y = 176; y < 590; y += 16) { if (c === 1 && y > 200 && y < 420) continue; g.fillStyle = `rgba(40,34,30,${0.5 + r() * 0.3})`; g.fillRect(40 + c * 140, y, 120 - r() * 20, 7); }
-  // the boxed cartoon panel in the middle column: a little drawing of a frame building with a flag
-  g.fillStyle = "#f8f4e8"; g.fillRect(176, 204, 128, 206); g.strokeStyle = "#120c16"; g.lineWidth = 5; g.strokeRect(176, 204, 128, 206);
-  g.fillStyle = "#3a3030"; g.beginPath(); g.moveTo(196, 330); g.lineTo(240, 290); g.lineTo(284, 330); g.closePath(); g.fill(); g.fillRect(202, 330, 76, 50);
-  g.fillStyle = "#f8f4e8"; g.fillRect(232, 350, 16, 30);
-  g.fillStyle = "#3a3030"; g.fillRect(268, 250, 4, 60); g.fillRect(272, 250, 22, 14);
+  g.fillStyle = "#b8322a"; g.fillRect(16, 16, 448, 150); g.fillStyle = "#f6f0dc"; g.textAlign = "center"; g.textBaseline = "alphabetic";
+  g.font = "900 82px Arial Black, Impact, sans-serif"; g.fillText("BELIEVE IT", 240, 92); g.fillText("OR NOT!", 240, 156);
+  // the boxed picture: a pale sky, snowy ground, the frame post office with a porch, a flag, a sack at the door
+  g.fillStyle = "#d8e4ee"; g.fillRect(40, 186, 400, 236); g.fillStyle = "#f4f6f8"; g.fillRect(40, 382, 400, 40);
+  g.fillStyle = "#8a6a4a"; g.fillRect(110, 286, 260, 100); g.fillStyle = "#5a3a28"; g.beginPath(); g.moveTo(96, 290); g.lineTo(240, 226); g.lineTo(384, 290); g.closePath(); g.fill();
+  g.fillStyle = "#f4f6f8"; g.beginPath(); g.moveTo(110, 286); g.lineTo(240, 234); g.lineTo(370, 286); g.closePath(); g.fill();
+  g.fillStyle = "#ece6d4"; g.fillRect(168, 330, 70, 56); g.fillStyle = "#3a2418"; g.fillRect(256, 316, 50, 70); g.fillStyle = "#9ab4cc"; g.fillRect(176, 338, 54, 32);
+  g.fillStyle = "#3a2418"; g.fillRect(120, 308, 300 - 120, 8); g.fillRect(122, 386, 232, 10);
+  g.fillStyle = "#2a4a8a"; g.fillRect(150, 300, 180, 26); g.fillStyle = "#f6f0dc"; g.font = "bold 22px Arial, sans-serif"; g.fillText("U.S. MAIL", 240, 320);
+  g.fillStyle = "#3a3030"; g.fillRect(396, 244, 6, 150); g.fillStyle = "#c83a32"; g.fillRect(402, 244, 30, 18); g.fillStyle = "#f6f0dc"; g.fillRect(402, 262, 30, 8);
+  g.fillStyle = "#b8ac90"; g.beginPath(); g.ellipse(332, 388, 22, 26, 0, 0, 6.3); g.fill();
+  g.strokeStyle = "#120c16"; g.lineWidth = 6; g.strokeRect(40, 186, 400, 236);
+  g.fillStyle = "#1e1a18"; g.fillRect(40, 440, 400, 22);
+  for (let c = 0; c < 3; c++) for (let y = 484; y < 600; y += 16) { g.fillStyle = `rgba(40,34,30,${0.5 + r() * 0.3})`; g.fillRect(40 + c * 140, y, 120 - r() * 20, 7); }
 });
+/** a mail sack's stencilled patch: tan canvas, a blue panel with U.S. MAIL */
+export const sackTex = () => ctex("stSackTx", 256, 256, (g) => { g.fillStyle = "#b8ac90"; g.fillRect(0, 0, 256, 256); g.fillStyle = "rgba(90,76,52,0.14)"; for (let k = 0; k < 400; k++) g.fillRect((k * 97) % 256, (k * 61) % 256, 7, 1);
+  g.fillStyle = "#2a4a8a"; g.fillRect(14, 84, 228, 88); g.fillStyle = "#f2ecd8"; g.font = "bold 50px Arial, sans-serif"; g.textAlign = "center"; g.fillText("U.S. MAIL", 128, 146); });
 /** a child's letter to Santa: lined paper, crayon scrawl lines, a drawn tree and a star */
 export const kidLetterTex = () => ctex("stKidLetter", 432, 558, (g) => {
   g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, 432, 558); g.strokeStyle = "#120c16"; g.lineWidth = 8; g.strokeRect(4, 4, 424, 550);
