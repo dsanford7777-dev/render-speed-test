@@ -29,7 +29,7 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
   const g = new THREE.Group(), b = new Batch(), dk = M("tyPrDk", "#2e3034"), mid = M("tyPrMid", "#6a6e74");
   if (kind === "b47" || kind === "b47bay" || kind === "b47dmg" || kind === "b47gear") { const p = buildB47(); p.pose({ bay: kind === "b47bay" ? 1 : 0, damaged: kind === "b47dmg" || kind === "b47bay", gear: kind === "b47gear", bomb: kind === "b47bay" && w0 >= 0, drop: kind === "b47bay" ? Math.max(0, w0) : 0 }); g.add(p.group); (g as unknown as { b47: typeof p }).b47 = p; return g; }
   if (kind === "b47x") { const p = buildB47(true); p.pose({ bay: 0, bomb: true, show: true }); g.add(p.group); (g as unknown as { b47: typeof p }).b47 = p; return g; }
-  if (kind === "b47dx") { const p = buildB47(true, true); p.pose({ bay: 0, bomb: true, show: true, damaged: true }); p.bomb.scale.setScalar(1.35); g.add(p.group); (g as unknown as { b47: typeof p }).b47 = p; return g; }
+  if (kind === "b47dx") { const p = buildB47(true, true); p.pose({ bay: 0, bomb: true, show: true, damaged: true }); p.bomb.scale.setScalar(2.0); g.add(p.group); (g as unknown as { b47: typeof p }).b47 = p; return g; }
   if (kind === "wingout") { g.add(buildWingOut()); return g; }
   if (kind === "omask") { g.add(buildMask()); return g; }
   if (kind === "debris") { // torn metal flying off a wing: ragged grey panels (thin triangles and slivers, never boxes), the largest 1.2 m
