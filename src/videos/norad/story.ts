@@ -171,10 +171,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   hookA: (s, f) => { const AM = Rm(-0.4, 0, 3.0), PA = Rm(-0.1, 0.78, 1.98), CP = Rm(-1.0, 2.3, -0.55);
     const lk = Rm(-0.36, 0.86, 2.0), cam = move({ pos: CP, look: lk, fov: 46 }, { pos: add(CP, 0.05, -0.02, 0.15), look: lk, fov: 46 }, f, s.a, s.b);
     const dx = PA[0] - cam.pos[0], dz = PA[2] - cam.pos[2], dl = Math.hypot(dx, dz), rt = camRight(cam);
-    const sh = 0.03 * Math.sin(f * 2.3), ringPos = add(PA, 0, 0.17, 0.03), yawTo = Math.atan2(-(cam.pos[0] - PA[0]), -(cam.pos[2] - PA[2]));
+    const sh = 0.03 * Math.sin(f * 2.3), ringPos = add(PA, 0, 0.19, 0.03), yawTo = Math.atan2(-(cam.pos[0] - PA[0]), -(cam.pos[2] - PA[2]));
     return { light: "ops", dof: 0.03, focus: add(PA, 0, 0.1, 0), cam,
-      people: [P("airman1", AM, "firm", -0.4, { heading: PI, hw: [add(PA, 0.0, 0.26, 0.0)] })],
-      fg: [{ kind: "phone", p: PA, yaw: yawTo + sh, roll: 0.05 * Math.sin(f * 3.1), s: 1.35 }, { kind: "ring", p: ringPos, yaw: yawTo, roll: 0.07 * Math.sin(f * 2.3), s: 1.2 + 0.1 * Math.sin(f * 1.4) },
+      people: [P("airman1", AM, "firm", -0.4, { heading: PI, hw: [add(PA, 0.0, 0.285, 0.0)] })],
+      fg: [{ kind: "phone", p: PA, yaw: yawTo + sh, roll: 0.05 * Math.sin(f * 3.1), s: 1.5 }, { kind: "ring", p: ringPos, yaw: yawTo, roll: 0.07 * Math.sin(f * 2.3), s: 1.15 + 0.08 * Math.sin(f * 1.4) },
         { kind: "deskx", p: Rm(-0.55, 0, 1.15), w: 3.1 }, { kind: "blotter", p: add(PA, rt[0] * 0.05 - (dx / dl) * 0.75, 0, rt[2] * 0.05 - (dz / dl) * 0.75), yaw: yawTo * 0.5, s: 1.7 }],
       subjects: [["the phone", add(PA, 0, 0.1, 0), 0.08]] }; },
   // ...and a small voice asked, "Is this Santa Claus?": a 1955 living room: the boy at the hall table holds the handset to his ear,
@@ -194,15 +194,17 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("mom", MOM, "smile", -0.3, { heading: PI, hw: h.hw }), P("boy", B0, "beam", 0.6, { heading: PI })], cards: [h.card], grips: h.grips,
       fg: [{ kind: "rug", p: Rm(0.1, 0, 1.6) }],
       subjects: [["the mother", head(MOM), 0.25], ["the boy", head(B0, 1.0), 0.2], ["the ad", h.card.p, 0.05]] }; },
-  // ...paper told kids to call Santa direct.: close on the page in her hands: HEY, KIDDIES! / CALL ME DIRECT under the Santa,
-  // her smiling face over it
-  direct: (s, f) => { const B1 = Rm(-0.12, 0, 2.5), M1 = Rm(0.5, 0, 2.6);
-    const cam = move({ pos: Rm(2.9, 1.5, 0.3), look: Rm(0.2, 1.35, 2.6), fov: 46 }, { pos: Rm(2.75, 1.5, 0.5), look: Rm(0.2, 1.35, 2.6), fov: 46 }, f, s.a, s.b);
-    const h = held(cam, M1, "news", 0.95, 0.9), pt = add(h.card.p, -camRight(cam)[0] * 0.08, 0.1, -camRight(cam)[2] * 0.08);
-    return { light: "home", noPic: true, dof: 0.03, focus: h.card.p, cam,
-      people: [P("mom", M1, "smile", 0.4, { heading: PI, hw: h.hw }), P("boy", B1, "beam", 0.6, { heading: PI, hw: [pt] })], cards: [h.card], grips: h.grips,
-      fg: [{ kind: "rug", p: Rm(0.1, 0, 1.6) }],
-      subjects: [["the mother", head(M1), 0.25], ["the boy", head(B1, 1.0), 0.2], ["the ad", h.card.p, 0.05]] }; },
+  // ...paper told kids to call Santa direct.: round 3: no longer the #3 picture again. Mother and boy stand in profile facing each
+  // other by the hall table (its black phone behind them): she holds the Sears page out by its near edge, he reaches up and points
+  // at the telephone drawn on it, his face turned to read it (the page sits at head height, above the captions)
+  direct: (s, f) => { const MO = Rm(-1.38, 0, 2.4), BO = Rm(-0.34, 0, 2.4), AD = Rm(-0.84, 1.14, 2.44);
+    const cam = move({ pos: Rm(-1.0, 1.62, -1.85), look: Rm(-1.0, 1.08, 2.4), fov: 46 }, { pos: Rm(-1.0, 1.6, -1.7), look: Rm(-1.0, 1.08, 2.4), fov: 46 }, f, s.a, s.b);
+    const r = camRight(cam), hold = add(AD, r[0] * 0.17, -0.02, r[2] * 0.17), pt = add(AD, -r[0] * 0.18, -0.13, -0.02 - r[2] * 0.18);
+    return { light: "home", noPic: true, dof: 0.03, focus: AD, cam,
+      people: [P("mom", MO, "smile", 0, { side: { phase: 0, mirror: false, stand: true, carry: hold } }), P("boy", BO, "beam", 0, { side: { phase: 0, mirror: true, stand: true, point: pt } })],
+      cards: [{ kind: "news", p: AD, spin: 0, s: 0.95 }], grips: [hold],
+      fg: [{ kind: "rug", p: Rm(-0.8, 0, 1.9) }],
+      subjects: [["the mother", head(MO), 0.25], ["the boy", head(BO, 1.0), 0.2], ["the ad", AD, 0.05]] }; },
 
   // But the call reached CONAD, the Continental Air Defense Command,: the operations room wide: the lit plotting board of North
   // America across the back wall, an airman at each end of it with a clipboard, the colonel at his desk in the middle
