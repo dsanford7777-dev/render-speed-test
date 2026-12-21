@@ -61,8 +61,8 @@ export const OUT: Record<string, Who> = {
   // the Secret Service man: a black overcoat, a black hat, a dark moustache; a Pinkerton man: charcoal, a grey broad hat
   tyrrell: who({ jacket: "#1e1e24", pants: "#26262c", boots: "#141418", ...FED("#141418"), skin: "#f0caa4", hair: "#2a1e16", moustache: "#2a1e16", buttons: "#1e1e24", sleeve: "#1e1e24", shirt: "#f0ece2", tie: "#1e1e24" } as Outfit, 9006, "tyrrell"),
   pink: who({ jacket: "#4a4a4e", pants: "#3a3a3e", boots: "#141418", hat: "broad", cap: "#6e6a66", hatLevel: true, browUnderBrim: true, skin: "#e8bc96", hair: "#4a3424", buttons: "#4a4a4e", sleeve: "#4a4a4e", shirt: "#e8e2d4" } as Outfit, 9007, "pink"),
-  // the judge: a black robe, grey hair at the sides, white collar
-  judge: who(H({ jacket: "#1a1a1e", pants: "#1a1a1e", dress: "#1a1a1e", boots: "#141418", hat: "balding", hair: "#9a968e", browCol: "#7a7670", skin: "#f0caa4", buttons: "#1a1a1e", shirt: "#f4f0e6", sleeve: "#1a1a1e" }) as Outfit, 9008, "judge"),
+  // the judge: a black robe, a full head of grey hair, white collar
+  judge: who(H({ jacket: "#1a1a1e", pants: "#1a1a1e", dress: "#1a1a1e", boots: "#141418", hat: "hair", hair: "#b4b0a8", browCol: "#8a867e", skin: "#f0caa4", buttons: "#1a1a1e", shirt: "#f4f0e6", sleeve: "#1a1a1e" }) as Outfit, 9008, "judge"),
   // the tomb's custodian and a friend of Lincoln's (the hiding): a brown coat and grey moustache; a slate-green coat, dark hair
   power: who(H({ jacket: "#5a4430", pants: "#3a3630", boots: "#1e1812", hat: "hair", hair: "#8e8a86", browCol: "#6a6662", moustache: "#8e8a86", skin: "#eec4a0", buttons: "#5a4430", sleeve: "#5a4430", shirt: "#e8e2d4" }) as Outfit, 9009, "power"),
   friend: who(H({ jacket: "#3e4e46", pants: "#2e2e32", boots: "#141418", hat: "hair", hair: "#3a2a1e", browCol: "#3a2a1e", skin: "#f0caa4", buttons: "#3e4e46", sleeve: "#3e4e46", shirt: "#e8e2d4", tie: "#1e1e26" }) as Outfit, 9010, "friend"),
@@ -171,6 +171,7 @@ export class HbWorld {
       R.cage.visible = dug && !!st.cageIn; R.fill.visible = dug && (st.fill ?? 0) > 0.001;
       const fh = Math.max(0.001, (st.fill ?? 0) * 1.0); R.fill.scale.y = fh; R.fill.position.y = -3.05 + fh / 2 + 0.0;
       { const fk = k === "cryptW" ? 0.38 : 1; R.floorWhole.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshLambertMaterial | undefined; if (m?.color) m.color.setScalar(fk); }); }
+      R.ceilM.color.set(k === "cryptW" ? "#262631" : k === "cryptN" ? "#2c2c38" : "#c2b8a2");
       const lo = st.lidOpen ?? 0; R.sarcLid.position.z = 1.6 - 0.55 * lo; R.sarcLid.rotation.y = 0.18 * lo; R.sarcEnd.visible = !st.endOff;
       if (st.lidAt) { R.sarcLid.position.x = 12000 + st.lidAt[0]; R.sarcLid.position.z = 1.6 + st.lidAt[1]; R.sarcLid.rotation.y = st.lidAt[2]; } else R.sarcLid.position.x = 12000;
       R.win.intensity = k === "cryptN" || k === "cryptW" ? 0 : k === "cell" ? 4 : 6; R.lamp.intensity = k === "cryptN" ? 2.2 : k === "cryptW" ? 4 : 4;

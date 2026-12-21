@@ -9,9 +9,9 @@ import { buildProp as lnProp, FgKind as LnKind } from "../lincoln/props";
 import { buildB47, buildF86, buildMk15, buildChute, buildWingOut, buildMask, buildLaunch, buildSkiff } from "./jets";
 import { dialTex, jarTex, boardTex } from "./tpaint";
 
-export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "b47x" | "elights" | "b47dx" | "wingout" | "omask" | "debris" | "oats" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "boatwake";
+export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "b47x" | "elights" | "b47dx" | "wingout" | "omask" | "debris" | "oats" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "boatwake" | "odesk" | "flag" | "typer";
 export type FgKind = TyKind | LnKind;
-const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "b47x", "elights", "b47dx", "wingout", "omask", "debris", "oats", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "boatwake"]);
+const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "b47x", "elights", "b47dx", "wingout", "omask", "debris", "oats", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "boatwake", "odesk", "flag", "typer"]);
 
 const soft = (key: string, inner: string, outer: string) => ctex(key, 128, 128, (g) => { g.clearRect(0, 0, 128, 128); const gr = g.createRadialGradient(64, 64, 6, 64, 64, 64); gr.addColorStop(0, inner); gr.addColorStop(1, outer); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
 /** a foam ring: a soft broken white band (noise breaks, never dashes round the angle) */
@@ -19,6 +19,10 @@ const ringTex = () => ctex("tyFoamRing", 256, 256, (g, r) => { g.clearRect(0, 0,
   for (let y = 0; y < 256; y++) for (let x = 0; x < 256; x++) { const dx = (x - 128) / 128, dy = (y - 128) / 128, d = Math.hypot(dx, dy), band = Math.exp(-Math.pow((d - 0.72) / 0.1, 2)), n = 0.6 + 0.4 * Math.sin(x * 0.21 + Math.sin(y * 0.13) * 3) * Math.sin(y * 0.17 + x * 0.05);
     const a = Math.max(0, Math.min(1, band * n * 1.3 + (d < 0.7 ? 0.15 * Math.exp(-d * 2) : 0))); const i = (y * 256 + x) * 4; img.data[i] = 245; img.data[i + 1] = 248; img.data[i + 2] = 250; img.data[i + 3] = a * 255; }
   void r; g.putImageData(img, 0, 0); });
+
+/** a 48-star-ish U.S. flag: 13 stripes, a blue canton with rows of white stars (drawn small; no lettering) */
+const flagTex = () => ctex("tyFlag", 260, 160, (g) => { for (let k = 0; k < 13; k++) { g.fillStyle = k % 2 ? "#f4f2ea" : "#b8283a"; g.fillRect(0, (k * 160) / 13, 260, 160 / 13 + 1); }
+  g.fillStyle = "#26356a"; g.fillRect(0, 0, 108, 86); g.fillStyle = "#f4f2ea"; for (let r = 0; r < 5; r++) for (let c = 0; c < 6; c++) { g.beginPath(); g.arc(10 + c * 17 + (r % 2) * 8, 10 + r * 16, 3.2, 0, 7); g.fill(); } });
 
 export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
   if (!TY.has(kind)) return lnProp(kind as LnKind, w0);
@@ -53,7 +57,8 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
   if (kind === "sonar") { // a hand-held sonar: a long pole (origin at its top end, held), a drum-shaped head at its foot (local -y), 3 m
     b.add(new THREE.CylinderGeometry(0.03, 0.03, 3.0, 8).translate(0, -1.5, 0), M("tyPole", "#c8b88a"));
     b.add(new THREE.CylinderGeometry(0.14, 0.14, 0.3, 14).translate(0, -3.05, 0), M("tySonar", "#e0c040"));
-    b.add(new THREE.BoxGeometry(0.14, 0.2, 0.1).translate(0, -0.25, 0.04), mid); }
+    b.add(new THREE.BoxGeometry(0.3, 0.05, 0.05).translate(0, 0.0, 0), M("tyPoleT", "#8a7a52"));  // a T grip across the top
+    b.add(new THREE.CylinderGeometry(0.04, 0.04, 0.3, 8).translate(0, -0.15, 0), M("tyPoleG", "#2e2e32")); }  // a rubber hand grip below it
   if (kind === "detector") { // a radiation detector: a yellow box with a dial on its face and a handle (origin at the handle)
     b.add(new THREE.BoxGeometry(0.34, 0.2, 0.16).translate(0, -0.14, 0), M("tyDet", "#e8c02a")); b.add(new THREE.TorusGeometry(0.08, 0.018, 6, 12, Math.PI).translate(0, -0.04, 0), dk);
     b.add(new THREE.PlaneGeometry(0.15, 0.15).translate(0, -0.14, -0.081).rotateY(0), lam("tyDial", () => ({ map: dialTex(), emissive: new THREE.Color("#2a2a26") }))); }
@@ -70,6 +75,42 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     for (const s of [-1, 1]) { const l = new THREE.BoxGeometry(0.05, 2.1, 0.05); l.rotateZ(s * 0.08); l.translate(s * 0.6, 1.05, 0.05); b.add(l, M("tyEasel", "#6a4a2e")); }
     { const l = new THREE.BoxGeometry(0.05, 2.0, 0.05); l.rotateX(-0.3); l.translate(0, 1.0, 0.36); b.add(l, M("tyEasel", "#6a4a2e")); }
     b.add(new THREE.BoxGeometry(1.4, 0.05, 0.1).translate(0, 1.03, -0.03), M("tyEasel", "#6a4a2e")); }
+  if (kind === "odesk") { // an office kneehole desk (w wide, 0.72 deep, front toward -z): a top with a lip, a drawer pedestal at each end, an open kneehole with a back panel, a blotter, two papers and a telephone on top
+    const W = w0 || 1.6, top = M("tyDeskT", "#8a5a34"), ped = M("tyDeskP", "#6a4428"), drw = M("tyDeskD", "#7a4e2e"), hd = M("tyDeskH", "#d8b04a"), back = M("tyDeskB", "#4a3018"), pap = M("tyDeskPap", "#ece4cc");
+    b.add(new THREE.BoxGeometry(W + 0.08, 0.05, 0.78).translate(0, 0.745, 0), top);
+    for (const s of [-1, 1]) { const cx = s * (W / 2 - 0.22);
+      b.add(new THREE.BoxGeometry(0.44, 0.72, 0.66).translate(cx, 0.36, 0.02), ped);
+      for (let k = 0; k < 3; k++) { b.add(new THREE.BoxGeometry(0.38, 0.2, 0.03).translate(cx, 0.12 + k * 0.23, -0.325), drw); b.add(new THREE.BoxGeometry(0.12, 0.025, 0.03).translate(cx, 0.15 + k * 0.23, -0.355), hd); } }
+    b.add(new THREE.BoxGeometry(W - 0.88, 0.5, 0.03).translate(0, 0.46, 0.3), back);
+    b.add(new THREE.BoxGeometry(W - 0.88, 0.04, 0.5).translate(0, 0.2, 0.06), ped);  // a footrest board in the kneehole
+    b.add(new THREE.BoxGeometry(0.5, 0.008, 0.36).translate(0, 0.774, -0.06), M("tyBlot", "#2e3a2a"));
+    b.add(new THREE.BoxGeometry(0.22, 0.004, 0.28).rotateY(0.15).translate(-W / 4, 0.78, -0.12), pap); b.add(new THREE.BoxGeometry(0.22, 0.004, 0.28).rotateY(-0.2).translate(W / 4, 0.78, -0.1), pap);
+    { const px = W / 2 - 0.3, pc = M("tyPhone", "#4a5058"), pd = M("tyPhoneD", "#e8e4d4");   // a desk telephone: a squat base, a dial, a handset across the top
+      b.add(new THREE.BoxGeometry(0.22, 0.06, 0.18).translate(px, 0.805, 0.14), pc);
+      b.add(new THREE.CylinderGeometry(0.05, 0.05, 0.012, 14).translate(px, 0.838, 0.14), pd);
+      b.add(new THREE.BoxGeometry(0.2, 0.03, 0.045).translate(px, 0.865, 0.14), pc);
+      for (const s of [-1, 1]) b.add(new THREE.SphereGeometry(0.035, 10, 8).translate(px + s * 0.1, 0.855, 0.14), pc); } }
+  if (kind === "flag") { // an indoor flag on a staff (origin on the floor): a gold finial, a weighted base, the flag hanging from the staff toward local +x, facing -z
+    const pole = M("tyStaff", "#6a4428"), gold = M("tyStaffG", "#d8b04a");
+    b.add(new THREE.CylinderGeometry(0.022, 0.022, 2.5, 8).translate(0, 1.25, 0), pole); b.add(new THREE.CylinderGeometry(0.16, 0.19, 0.06, 14).translate(0, 0.03, 0), M("tyStaffB", "#2e2e32"));
+    b.add(new THREE.SphereGeometry(0.045, 10, 8).translate(0, 2.54, 0), gold);
+    const dir = w0 < 0 ? -1 : 1;
+    b.add(new THREE.BoxGeometry(0.64, 0.022, 0.022).translate(0.32 * dir, 2.36, 0), pole);
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.4, 8, 3), lam("tyFlagM", () => ({ map: flagTex(), side: THREE.DoubleSide })));
+    const pa = fl.geometry.attributes.position as THREE.BufferAttribute; for (let k = 0; k < pa.count; k++) pa.setZ(k, 0.025 * Math.sin((pa.getX(k) + 0.31) * 8));
+    fl.geometry.scale(dir, 1, 1); fl.position.set(0.32 * dir, 2.16, 0); g.add(fl); b.build(g, true); return g; }
+  if (kind === "typer") { // a typing table (1.0 x 0.64) with a manual typewriter: keyboard toward local -z, carriage and platen toward +z; the table top is 0.74 high
+    const tb = M("tyTypT", "#7a5030"), lg = M("tyTypL", "#3a2616"), body = M("tyTyper", "#3e4a48"), key = M("tyTyperK", "#d8d4c0"), met = M("tyTyperM", "#a8acb0");
+    b.add(new THREE.BoxGeometry(1.0, 0.04, 0.64).translate(0, 0.72, 0), tb);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.add(new THREE.BoxGeometry(0.05, 0.7, 0.05).translate(sx * 0.45, 0.35, sz * 0.27), lg);
+    b.add(new THREE.BoxGeometry(0.46, 0.1, 0.38).translate(0, 0.79, 0.02), body);                                   // the machine's base
+    const slope = new THREE.BoxGeometry(0.44, 0.04, 0.2); slope.rotateX(-0.45); slope.translate(0, 0.87, -0.1); b.add(slope, body);   // the sloped key bank
+    for (let r = 0; r < 3; r++) for (let k = 0; k < 9; k++) { const kg = new THREE.CylinderGeometry(0.016, 0.016, 0.014, 8); kg.translate(-0.17 + k * 0.042, 0.895 - r * 0.02, -0.04 - r * 0.045 + (r * 0.0)); b.add(kg, key); }
+    b.add(new THREE.BoxGeometry(0.46, 0.16, 0.16).translate(0, 0.9, 0.14), body);                                   // the back housing
+    b.add(new THREE.CylinderGeometry(0.035, 0.035, 0.56, 10).rotateZ(Math.PI / 2).translate(0, 1.0, 0.1), M("tyPlat", "#1e1e22")); // the platen
+    for (const sx of [-1, 1]) b.add(new THREE.CylinderGeometry(0.03, 0.03, 0.02, 10).rotateZ(Math.PI / 2).translate(sx * 0.29, 1.0, 0.1), met);
+    b.add(new THREE.BoxGeometry(0.5, 0.02, 0.05).translate(0, 1.06, 0.05), met);                                    // the paper bail
+    for (let k = 0; k < 3; k++) b.add(new THREE.BoxGeometry(0.01, 0.1, 0.02).translate(-0.15 + k * 0.15, 0.97, 0.15), met); }
   if (kind === "splash" || kind === "ring" || kind === "boatwake") { // foam on the water: a broken ring (w = radius), laid flat
     const r = w0 || (kind === "splash" ? 3 : 2.2); const m = new THREE.Mesh(new THREE.PlaneGeometry(r * 2, r * 2), new THREE.MeshBasicMaterial({ map: ringTex(), transparent: true, depthWrite: false, opacity: kind === "boatwake" ? 0.7 : 0.9 }));
     m.rotation.x = -Math.PI / 2; m.position.y = 0.06; if (kind === "boatwake") m.scale.set(0.55, 1.6, 1); g.add(m);

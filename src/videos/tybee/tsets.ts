@@ -59,6 +59,8 @@ export function buildCoast(): CoastSet {
   // water: a near sheet fine enough for waves, a coarse far one; day and night materials
   const water = pWater("#2e5a62", "#5a8a86", "#b8cfdc", "tyDay"); water.U.uAmp.value = 0.35;
   const waterN = pWater("#0e1a30", "#1e3050", "#4a5a86", "tyNight"); waterN.U.uAmp.value = 0.35;
+  // the shared water's square glint cells read as pale flat slabs floating on the surface (tybee g05): leave them out
+  for (const w of [water, waterN]) { const prev = w.mat.onBeforeCompile; w.mat.onBeforeCompile = (sh, r) => { prev(sh, r); sh.fragmentShader = sh.fragmentShader.replace("fl * 0.75", "fl * 0.0"); }; }
   const mkW = (mat: THREE.Material, x0: number, x1: number, z0: number, z1: number, cell: number) => { const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0, Math.round((x1 - x0) / cell), Math.round((z1 - z0) / cell)); g.rotateX(-Math.PI / 2); g.translate(ox + (x0 + x1) / 2, 0, oz + (z0 + z1) / 2);
     const m = new THREE.Mesh(g, mat); G.add(m); return m; };
   const waterD = [mkW(water.mat, -500, 500, -4, 420, 2.5), mkW(water.mat, -1200, 1200, 420, 1150, 20), mkW(water.mat, -1200, -500, -4, 420, 20), mkW(water.mat, 500, 1200, -4, 420, 20)];

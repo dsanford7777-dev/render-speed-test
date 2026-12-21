@@ -270,10 +270,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
         ...(fa ? [{ kind: "flash", p: add(L1, -0.5, 1.3, -0.25), yaw: PI, s: 2.2 }] : []), ...(fb ? [{ kind: "flash", p: add(L2, 0.5, 1.3, -0.25), yaw: PI, s: 2.2 }] : [])],
       subjects: [["the first thief", head(M0), 0.25], ["the second thief", head(H0), 0.25]] }; },
   // They were caught 10 days later.: back in the saloon the Secret Service man has a thief by the shoulder (pill CAUGHT / 10 days later)
-  caught: (s, f) => { const T0 = Rm(0.6, 0, 1.35), Mu = Rm(-0.3, 0, 1.25);
+  caught: (s, f) => { const T0 = Rm(0.46, 0, 1.3), Mu = Rm(-0.3, 0, 1.25);
     const cam = move({ pos: Rm(-1.9, 1.4, -3.4), look: Rm(0.1, 1.6, 1.3) }, { pos: Rm(-1.8, 1.4, -3.25), look: Rm(0.1, 1.6, 1.3) }, f, s.a, s.b);
     return { light: "saloon", dof: 0.03, focus: head(Mu), cam, fg: [{ kind: "rug", p: Rm(0.1, 0, 0.3), w: 4.2 }],
-      people: [P("tyrrell", T0, "firm", -0.4, { heading: PI - 0.3, hw: [Rm(0.0, 1.32, 1.2)] }), P("mullen", Mu, "nervous", 0.3, { heading: PI + 0.2 })],
+      people: [P("tyrrell", T0, "firm", -0.4, { heading: PI - 0.3, hw: [Rm(-0.1, 1.24, 1.1)] }), P("mullen", Mu, "nervous", 0.3, { heading: PI + 0.2 })],
       subjects: [["the Secret Service man", head(T0), 0.25], ["the thief", head(Mu), 0.25]] }; },
   // ...charged with stealing a body.: in court the judge stands at his high bench with the charge in his hands, firm (pill NOT
   // CHARGED FOR THE BODY)
@@ -291,12 +291,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the first thief", head(Mu), 0.25], ["the second thief", head(Hu), 0.25]] }; },
   // Lincoln's friends then hid the coffin inside the tomb,: by lantern light the custodian and a friend carry the shut coffin
   // across the dark burial room between them
-  hid: (s, f) => { const u = smooth(u01(s, f)), xc = 0.25 - 0.5 * u, z = -0.45, Pw = Rm(xc - 1.15, 0, z), Fr = Rm(xc + 1.15, 0, z);
-    const cam = { ...move({ pos: Rm(2.6, 1.85, -5.6), look: Rm(-0.05, 0.95, -0.4) }, { pos: Rm(2.3, 1.85, -5.4), look: Rm(-0.25, 0.95, -0.4) }, f, s.a, s.b), fov: 60 };
-    const ph2 = ph(f, 0.035);
-    return { light: "cryptN", lampAt: Rm(-0.6, 2.2, 0.6), dof: 0.03, focus: Rm(xc, 1.0, z), cam,
-      people: [P("power", Pw, "set", 0, { side: { phase: 1 - ph2, mirror: false, stride: 0.5, carry: Rm(xc - 0.9, 0.95, z - 0.05), carry2: Rm(xc - 0.9, 0.85, z + 0.12) } }), P("friend", Fr, "set", 0, { side: { phase: ph2, mirror: true, stride: 0.5, carry: Rm(xc + 0.9, 0.95, z - 0.05), carry2: Rm(xc + 0.9, 0.85, z + 0.12) } })],
-      fg: [{ kind: "coffin", p: Rm(xc, 0.42, z) }, lantern(Rm(-0.55, SARC.base + SARC.h + SARC.lid + 0.36, SZ - 0.1))],
+  hid: (s, f) => { const u = smooth(u01(s, f)), xc = 0.25 - 0.5 * u, z = -0.45, Pw = Rm(xc - 1.36, 0, z), Fr = Rm(xc + 1.36, 0, z);
+    const cam = { ...move({ pos: Rm(0.7, 1.2, -6.0), look: Rm(0.1, 1.8, -0.4) }, { pos: Rm(0.45, 1.2, -5.85), look: Rm(-0.1, 1.8, -0.4) }, f, s.a, s.b), fov: 62 };
+    const ph2 = ph(f, 0.035), hy = 0.8, ex = 1.0;
+    return { light: "cryptW", lampAt: Rm(xc - 0.2, 1.5, -3.1), dof: 0.03, focus: Rm(xc, 1.0, z), cam,
+      people: [P("power", Pw, "set", 0, { side: { phase: 1 - ph2, mirror: true, stride: 0.5, carry: Rm(xc - ex, hy, z - 0.1), carry2: Rm(xc - ex, hy - 0.06, z + 0.1) } }), P("friend", Fr, "set", 0, { side: { phase: ph2, mirror: true, stride: 0.5, carry: Rm(xc + ex, hy, z - 0.1), carry2: Rm(xc + ex, hy - 0.06, z + 0.1) } })],
+      fg: [{ kind: "coffin", w: 2, p: Rm(xc, 0.46, z) }, lantern(Rm(-0.55, SARC.base + SARC.h + SARC.lid + 0.36, SZ - 0.1)), { ...fgAt(cam, "crate", 3.3, 0.5, 0.25), s: 0.7 }, { ...fgAt(cam, "bag", 3.2, -0.55, 0.5), s: 1.0 }],
       subjects: [["the coffin", Rm(xc, 0.7, z - 0.34), 0.2], ["the custodian", head(Pw), 0.25], ["the friend", head(Fr), 0.25]] }; },
   // ...and for years, visitors mourned at an empty sarcophagus.: daylight in the burial room: a man and a woman in mourning stand
   // at the closed marble sarcophagus, heads bowed (seen from behind it) (pill EMPTY SARCOPHAGUS)
@@ -361,7 +361,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
 const TRIM: Record<string, { dx?: number; dy?: number; z?: number; like?: string[] }> = {
   engraver: { dx: 0.3 }, springfield: { dy: -5 }, freed: { dy: -0.35, z: 1.15 },
   election: { z: 1.12 }, informer: { dx: 0.3 }, waiting: { dx: 0.4 }, opened: { dx: 0.15 }, face: { dx: 0.08 },
-  hid: { z: 1.08 }, empty: { dy: -0.3, z: 1.15 },
+  empty: { dy: -0.3, z: 1.15 },
 };
 const trim = (st: St3, g: string): St3 => { const t = TRIM[g]; if (!t) return st; const c = st.cam, r = camRight(c), dx = t.dx ?? 0;
   const pos = add(c.pos, r[0] * dx, 0, r[2] * dx), look = add(c.look, r[0] * dx, t.dy ?? 0, r[2] * dx);
