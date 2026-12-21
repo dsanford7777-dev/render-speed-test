@@ -309,16 +309,17 @@ export function buildRoom(): RoomSet {
   //      small decorated tree, a garland ----
   { const R = dress.calls; desk(R, 0, 1.6, 3.6, 0.9, "#d8d4cc");
     const b = new Batch();
+    // a long red tablecloth hangs from the table top to just above the floor, with cream and gold bands (the table stands on it, nothing floats)
+    { const x0 = ox - 1.8, x1 = ox + 1.8, zf = 1.15, hy = DESK.y - 0.05, cl = M("ndCloth", "#8e2a30");
+      b.add(B(x0 + 0.02, 0.1, zf - 0.03, x1 - 0.02, hy, zf + 0.02), cl);
+      b.add(B(x0 + 0.02, 0.22, zf - 0.04, x1 - 0.02, 0.3, zf + 0.02), M("ndClothC", "#f0e6cc")); b.add(B(x0 + 0.02, hy - 0.12, zf - 0.04, x1 - 0.02, hy - 0.07, zf + 0.02), M("ndClothG", "#e0b030"));
+      for (const sx of [x0 + 0.02, x1 - 0.1]) b.add(B(sx, 0.1, zf, sx + 0.08, hy, 2.05), cl); }
     b.add(B(ox - 1.7, 1.15, ROOM.z1 - 0.1, ox + 1.7, 3.05, ROOM.z1 - 0.02), M("ndScrF", "#1a1a1e"));
-    for (const x of [-1.2, 0.0, 1.2]) { // laptops: a dark base and a lid tipped back, its screen glowing
-      b.add(B(ox + x - 0.17, DESK.y, 1.45, ox + x + 0.17, DESK.y + 0.02, 1.7), M("ndLap", "#3a3c42"));
-      b.add(new THREE.BoxGeometry(0.34, 0.24, 0.015).rotateX(0.25).translate(ox + x, DESK.y + 0.13, 1.74), M("ndLap", "#3a3c42")); }
     const tg = M("stTree", "#2e6a3a"); for (const [y, r, hh] of [[0.55, 0.55, 0.8], [0.95, 0.42, 0.7], [1.3, 0.28, 0.55]] as [number, number, number][]) b.add(new THREE.ConeGeometry(r, hh, 12).translate(ox - 2.5, y + hh / 2 - 0.1, 3.2), tg);
     b.add(new THREE.CylinderGeometry(0.2, 0.16, 0.3, 12).translate(ox - 2.5, 0.15, 3.2), M("stPot", "#b8322a"));
     for (let k = 0; k < 10; k++) { const a = k * 2.1, y = 0.6 + (k % 5) * 0.2, r = 0.5 - (k % 5) * 0.08; b.add(new THREE.SphereGeometry(0.05, 8, 6).translate(ox - 2.5 + Math.sin(a) * r * 0.9, y, 3.2 - Math.abs(Math.cos(a)) * r * 0.9), M("stBall" + (k % 3), ["#d8322a", "#e0b030", "#e8e8f0"][k % 3])); }
     b.build(R, true);
     const sc = new THREE.Mesh(new THREE.PlaneGeometry(3.3, 1.8), new THREE.MeshBasicMaterial({ map: screenTex(), toneMapped: false })); sc.rotation.y = Math.PI; sc.position.set(ox, 2.1, ROOM.z1 - 0.11); R.add(sc);
-    for (const x of [-1.2, 0.0, 1.2]) { const s2 = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.2), new THREE.MeshBasicMaterial({ color: "#9cc4e8" })); s2.rotation.set(-0.25, Math.PI, 0); s2.position.set(ox + x, DESK.y + 0.13, 1.73); R.add(s2); }
     const gar = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.4, (W - 0.4) * 160 / 1024), lam("stGarland", () => ({ map: garlandTex(), transparent: false, alphaTest: 0.4 }))); gar.rotation.y = Math.PI; gar.position.set(ox, h - 0.38, z1 - 0.02); R.add(gar); }
   const lamp = new THREE.PointLight("#ffe2b0", 4, 12, 1.4); lamp.position.set(ox, 3.2, 0.4); G.add(lamp);
   const win = new THREE.PointLight("#e8f0ff", 6, 14, 1.2); win.position.set(ox + W / 2 - 0.8, 2.2, -0.9); G.add(win);
