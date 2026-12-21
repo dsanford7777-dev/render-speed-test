@@ -267,9 +267,9 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
   if (kind === "flagUS" || kind === "flagCA") { // a flag on a gold pole (origin on the floor under the pole): the cloth hangs from the pole's top, flying
     // toward -x (the U.S. flag: screen right when the prop's yaw is 0) or +x (Canada's Red Ensign), its face toward the cameras (-z)
     const us = kind === "flagUS", gold = M("ndFlagP", "#c8a040");
-    b.add(cyl(0.022, 0.022, 2.3, 0, 1.15, 0, 8), gold); b.add(cyl(0.2, 0.24, 0.06, 0, 0.03, 0, 14), M("ndFlagB", "#8a6a34")); b.add(new THREE.SphereGeometry(0.045, 10, 8).translate(0, 2.33, 0), gold);
-    const cloth = new THREE.Mesh(new THREE.PlaneGeometry(0.85, 0.54).rotateY(Math.PI), lam(us ? "ndFlagUSm" : "ndFlagCAm", () => ({ map: us ? usFlagTex() : caFlagTex(), side: THREE.DoubleSide })));
-    cloth.position.set(us ? -0.425 : 0.425, 1.9, 0); if (!us) cloth.scale.x = -1; g.add(cloth); }
+    b.add(cyl(0.022, 0.022, 2.45, 0, 1.225, 0, 8), gold); b.add(cyl(0.2, 0.24, 0.06, 0, 0.03, 0, 14), M("ndFlagB", "#8a6a34")); b.add(new THREE.SphereGeometry(0.045, 10, 8).translate(0, 2.48, 0), gold);
+    const cloth = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.474).rotateY(Math.PI), lam(us ? "ndFlagUSm" : "ndFlagCAm", () => ({ map: us ? usFlagTex() : caFlagTex(), side: THREE.DoubleSide })));
+    cloth.position.set(us ? -0.45 : 0.45, 2.1, 0); if (!us) cloth.scale.x = -1; g.add(cloth); }
   b.build(g, true); g.traverse((o) => o.layers.set(NOINK));
   // the ore heap casts and takes no sun shadow (shadowed faces came out a pale lavender); its own soft shadow sits under it
   if (kind === "ore" || kind === "tub") g.traverse((o) => { o.castShadow = false; o.receiveShadow = false; });
