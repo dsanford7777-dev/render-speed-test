@@ -233,19 +233,19 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...and almost four tons of bomb.: a cut-away from far below the whole bomber, big across the upper picture: its belly a pale
   // see-through shell with the Mark 15 filling the bay inside, the damaged right wing drooping, a thick grey smoke plume streaming back
   // from its crooked engine pod
-  wing: (s, f) => { const p = PB(f), pod = add(p, 4.6, -0.4, -13.6);
-    const cam = { ...move({ pos: add(p, -32.0, -30.9, -50.5), look: add(p, 6.6, -8.5, -4.8) }, { pos: add(p, -30.0, -30.2, -49.0), look: add(p, 6.6, -8.5, -4.8) }, f, s.a, s.b), fov: 52, roll: -0.65 };
-    return { light: "coastN", flatSun: true, dof: 0.005, focus: add(p, -1, -0.9, 0), cam, fg: [plane("b47dx", p, WEST, 0, 0), { kind: "smoke", p: add(pod, 2.0, 0.2, 0), yaw: WEST, w: 44 }],
+  wing: (s, f) => { const p = PB(f), pod = add(p, 1.3, 7.2, -12.6);
+    const cam = { ...move({ pos: add(p, 2, -9, -64), look: add(p, 0.2, -2.5, 0) }, { pos: add(p, 1, -9, -61), look: add(p, 0.2, -2.5, 0) }, f, s.a, s.b), fov: 54, roll: 0 };
+    return { light: "coastN", flatSun: true, dof: 0.005, focus: add(p, -1, -0.9, 0), cam, fg: [plane("b47dx", p, WEST, 0.38, -0.5), { kind: "smoke", p: add(pod, 2.0, 0.2, 0), yaw: WEST, w: 44 }],
       crop: ["the bomber"],
       subjects: [["the bomb bay", add(p, -1.0, -0.9, 0), 1.2], ["the damaged pod", pod, 1.0]] }; },
   // He feared it would tear through the plane on landing.: what he pictured: from the runway looking straight up, the B-47 comes in
   // low over the camera for touchdown, wheels down, nose up, and the Mark 15 has burst out through its belly, tilting nose down
   // toward us in a spray of sparks and torn metal (sky only: no ground in the picture)
-  feared: (s, f) => { const k = f - s.a, p = Ba(0, 15, -4 + 0.4 * k), bp = add(p, -0.5, -2.0 - 0.012 * k, 0.5), belly = add(p, 0, -1.1, 0.5);
-    const cam = { ...move({ pos: add(p, -9, -14, -5), look: add(p, 0.2, -1.7, 2) }, { pos: add(p, -9, -14, -4), look: add(p, 0.2, -2.1, 1) }, f, s.a, s.b), fov: 78 };
+  feared: (s, f) => { const k = f - s.a, p = Ba(0, 24, 42 - 0.2 * k), bp = add(p, 0.4, -1.9 - 0.012 * k, -0.6), belly = add(p, 0, -1.1, -0.6);
+    const cam = { ...move({ pos: Ba(0, 1.4, 1), look: add(p, 0, -3, 0) }, { pos: Ba(0, 1.4, 3), look: add(p, 0, -3, 0) }, f, s.a, s.b), fov: 84, roll: 0 };
     return { light: "baseD", flatSun: true, dof: 0.005, focus: bp, cam,
-      fg: [plane("b47gear", p, 0, -0.07, 0), { kind: "mk15", p: bp, yaw: 0.5, pitch: 0.7, s: 1.6 }, { kind: "sparks", p: belly, s: 3.4 }, { kind: "sparks", p: add(bp, 0.5, 0.4, -1.8), s: 2.2 },
-        { kind: "debris", p: add(belly, -1.3, -0.9, 1.5), s: 1.5, yaw: 0.6, pitch: 0.4 }, { kind: "debris", p: add(belly, 1.1, -1.4, -1.2), s: 1.3, yaw: 2.0, pitch: 0.2 }, { kind: "debris", p: add(belly, -0.9, -2.2, -1.6), s: 1.0, yaw: 4.0, pitch: 0.9 }],
+      fg: [plane("b47gear", p, PI, 0.1, 0), { kind: "mk15", p: bp, yaw: 0.5 + PI, pitch: 0.7, s: 2.4 }, { kind: "sparks", p: belly, s: 3.4 }, { kind: "sparks", p: add(bp, 0.5, 0.4, 1.8), s: 2.2 },
+        { kind: "debris", p: add(belly, -1.3, -0.9, -1.5), s: 1.5, yaw: 0.6, pitch: 0.4 }, { kind: "debris", p: add(belly, 1.1, -1.4, 1.2), s: 1.3, yaw: 2.0, pitch: 0.2 }, { kind: "debris", p: add(belly, -0.9, -2.2, 1.6), s: 1.0, yaw: 4.0, pitch: 0.9 }],
       crop: ["the bomber"],
       subjects: [["the bomb", bp, 1.2]] }; },
   // So over Wassaw Sound, off Tybee Island, he let it go.: the whole bomber broadside from well below, level with the far shore: the
