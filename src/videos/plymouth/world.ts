@@ -113,6 +113,8 @@ export class HbWorld {
   private shore: ShoreSet; private town: TownSet; private room: RoomSet;
   private cards: Record<CardKind, CardPool>;
   private grips: THREE.Mesh[] = [];
+  /** skin-coloured hands (ink ring + disc) drawn at the end of a seated figure's reaching arm: a dark dot on a dark sleeve reads as an arm that ends in the air */
+  private skin: THREE.Mesh[] = [];
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
   private fgPool = new Map<string, THREE.Group[]>();
@@ -128,6 +130,8 @@ export class HbWorld {
     this.shore = buildShore(); this.town = buildTown(); this.room = buildRoom();
     R.add(this.shore.group, this.town.group, this.room.group);
     { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 10; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
+    { const rm = new THREE.MeshBasicMaterial({ color: "#120c16", depthTest: false }), dm = new THREE.MeshBasicMaterial({ color: "#f0c8a2", depthTest: false });
+      for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 24), rm), d = new THREE.Mesh(new THREE.CircleGeometry(0.74, 24), dm); d.position.z = 0.01; d.renderOrder = 6; d.layers.set(NOINK); m.add(d); m.visible = false; m.layers.set(NOINK); m.renderOrder = 5; R.add(m); this.skin.push(m); } }
     const tx: Record<CardKind, () => THREE.Texture> = { letter: letterTex, book: bookTex, plan: planTex };
     this.cards = Object.fromEntries((Object.keys(tx) as CardKind[]).map((k) => [k, new CardPool(R, tx[k](), 2, CARD_SIZE[k][0], CARD_SIZE[k][1], NOINK)])) as Record<CardKind, CardPool>;
   }
@@ -184,7 +188,8 @@ export class HbWorld {
     const lightA = Math.round(Math.atan2(-sunDir.y, sunDir.dot(right)) / (Math.PI / 4)) * (Math.PI / 4);
     const people = (st.people ?? []).map((q0) => { const w = OUT[q0.who] ?? OUT.man; return { q: q0, w }; });
     this.lastPeople = people.map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.side?.sit ? [q.p[0], q.p[1] - sideSitUp((OUT[q.who] ?? OUT.man).o) * SUc, q.p[2]] : q.side?.kneel ? [q.p[0], q.p[1] - 0.4, q.p[2]] : q.mode === "sit" ? [q.p[0], q.p[1] - 0.52, q.p[2]] : q.mode === "kneel" || q.mode === "kneel2" ? [q.p[0], q.p[1] - (q.mode === "kneel2" ? 0.48 : 0.4), q.p[2]] : q.p) as V3, low: !!q.low, extra: !!q.extra || !!q.side, s: q.s ?? 1, mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry }));
-    let ai = 0;
+    let ai = 0, si = 0;
+    this.skin.forEach((m) => { m.visible = false; });
     for (const { q, w } of people) {
       if (!this.frustum.intersectsSphere(this.sph.set(this.v.set(q.p[0], q.p[1] + 1.1, q.p[2]), 3.5))) continue;
       const d = cam.position.distanceTo(this.v.set(q.p[0], q.p[1] + 1.2, q.p[2]));
@@ -207,6 +212,8 @@ export class HbWorld {
         let hr: [number, number] | undefined, hl: [number, number] | undefined;
         const give = (hc: [number, number]) => { if ((hc[0] >= 0 && !hr) || hl) hr = hc; else hl = hc; };
         for (const hwp of q.hw ?? []) give(onCard(V(...hwp)));
+        if (q.skinHands) for (const hwp of q.hw ?? []) { const m = this.skin[si++]; if (!m) break; const wp = V(...hwp), dir = wp.clone().sub(cam.position), tt = o3.clone().sub(cam.position).dot(n3) / dir.dot(n3), pc = cam.position.clone().addScaledVector(dir, tt);
+          m.visible = true; m.position.copy(pc); m.quaternion.copy(cam.quaternion); m.translateZ(0.05); m.scale.setScalar(0.04); }
         const hk = hr || hl ? [hr, hl].flat().map((x) => (x ?? 9).toFixed(2)).join(",") : "";
         const eb = q.eyes ?? bl, kkey = `F|${w.key}|${q.expr}|${q.look ?? 0}|${(q.headTilt ?? 0).toFixed(2)}|${q.facing ?? 0}|${eb}|${q.wave ?? "-"}|${hk}|${q.march === undefined ? "" : Math.round(q.march * 12)}|${lt.toFixed(2)}|${q.mode ?? ""}|${back ? "B" : ""}|${(q.lean ?? 0).toFixed(1)}`;
         const hands = hr || hl ? { r: hr ? [300 + hr[0] / SUc, 975 - hr[1] / SUc] as [number, number] : undefined, l: hl ? [300 + hl[0] / SUc, 975 - hl[1] / SUc] as [number, number] : undefined } : undefined;

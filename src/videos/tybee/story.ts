@@ -146,7 +146,7 @@ const WEST = -PI / 2;
 /** the bomber's middle at frame f: one steady track through shots night .. wing (40 m/s, so it stays in frame) */
 const PB = (f: number): V3 => Co(100 - (40 * (f - 134)) / 30, 160, 250);
 /** the drop run over the sound */
-const PD = (f: number): V3 => Co(80 - (40 * (f - 588)) / 30, 140, 320);
+const PD = (f: number): V3 => Co(80 - (40 * (f - 588)) / 30, 75, 320);
 const plane = (kind: string, p: V3, yaw = WEST, pitch = 0, roll = 0) => ({ kind, p, yaw, pitch, roll });
 /** a B-47 flying toward -x: its box (nose to tail along x, wing tip to tip along z) */
 const B47BOX = (p: V3): [V3, V3] => [add(p, -16.8, -1.8, -17.6), add(p, 16.8, 6.9, 17.6)];
@@ -233,26 +233,26 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...and almost four tons of bomb.: a cut-away from far below the whole bomber, big across the upper picture: its belly a pale
   // see-through shell with the Mark 15 filling the bay inside, the damaged right wing drooping, a thick grey smoke plume streaming back
   // from its crooked engine pod
-  wing: (s, f) => { const p = PB(f), pod = add(p, 4.6, -0.4, -13.6);
-    const cam = { ...move({ pos: add(p, -32.0, -30.9, -50.5), look: add(p, 6.6, -8.5, -4.8) }, { pos: add(p, -30.0, -30.2, -49.0), look: add(p, 6.6, -8.5, -4.8) }, f, s.a, s.b), fov: 52, roll: -0.65 };
-    return { light: "coastN", flatSun: true, dof: 0.005, focus: add(p, -1, -0.9, 0), cam, fg: [plane("b47dx", p, WEST, 0, 0), { kind: "smoke", p: add(pod, 2.0, 0.2, 0), yaw: WEST, w: 44 }],
+  wing: (s, f) => { const p = PB(f), pod = add(p, 1.3, 7.2, -12.6);
+    const cam = { ...move({ pos: add(p, 2, -9, -64), look: add(p, 0.2, -2.5, 0) }, { pos: add(p, 1, -9, -61), look: add(p, 0.2, -2.5, 0) }, f, s.a, s.b), fov: 54, roll: 0 };
+    return { light: "coastN", flatSun: true, dof: 0.005, focus: add(p, -1, -0.9, 0), cam, fg: [plane("b47dx", p, WEST, 0.38, -0.5), { kind: "smoke", p: add(pod, 2.0, 0.2, 0), yaw: WEST, w: 44 }],
       crop: ["the bomber"],
       subjects: [["the bomb bay", add(p, -1.0, -0.9, 0), 1.2], ["the damaged pod", pod, 1.0]] }; },
   // He feared it would tear through the plane on landing.: what he pictured: from the runway looking straight up, the B-47 comes in
   // low over the camera for touchdown, wheels down, nose up, and the Mark 15 has burst out through its belly, tilting nose down
   // toward us in a spray of sparks and torn metal (sky only: no ground in the picture)
-  feared: (s, f) => { const k = f - s.a, p = Ba(0, 15, -4 + 0.4 * k), bp = add(p, -0.5, -2.0 - 0.012 * k, 0.5), belly = add(p, 0, -1.1, 0.5);
-    const cam = { ...move({ pos: add(p, -9, -14, -5), look: add(p, 0.2, -1.7, 2) }, { pos: add(p, -9, -14, -4), look: add(p, 0.2, -2.1, 1) }, f, s.a, s.b), fov: 78 };
+  feared: (s, f) => { const k = f - s.a, p = Ba(0, 24, 42 - 0.2 * k), bp = add(p, 0.4, -1.9 - 0.012 * k, -0.6), belly = add(p, 0, -1.1, -0.6);
+    const cam = { ...move({ pos: Ba(0, 1.4, 1), look: add(p, 0, -3, 0) }, { pos: Ba(0, 1.4, 3), look: add(p, 0, -3, 0) }, f, s.a, s.b), fov: 84, roll: 0 };
     return { light: "baseD", flatSun: true, dof: 0.005, focus: bp, cam,
-      fg: [plane("b47gear", p, 0, -0.07, 0), { kind: "mk15", p: bp, yaw: 0.5, pitch: 0.7, s: 1.6 }, { kind: "sparks", p: belly, s: 3.4 }, { kind: "sparks", p: add(bp, 0.5, 0.4, -1.8), s: 2.2 },
-        { kind: "debris", p: add(belly, -1.3, -0.9, 1.5), s: 1.5, yaw: 0.6, pitch: 0.4 }, { kind: "debris", p: add(belly, 1.1, -1.4, -1.2), s: 1.3, yaw: 2.0, pitch: 0.2 }, { kind: "debris", p: add(belly, -0.9, -2.2, -1.6), s: 1.0, yaw: 4.0, pitch: 0.9 }],
+      fg: [plane("b47gear", p, PI, 0.1, 0), { kind: "mk15", p: bp, yaw: 0.5 + PI, pitch: 0.7, s: 2.4 }, { kind: "sparks", p: belly, s: 3.4 }, { kind: "sparks", p: add(bp, 0.5, 0.4, 1.8), s: 2.2 },
+        { kind: "debris", p: add(belly, -1.3, -0.9, -1.5), s: 1.5, yaw: 0.6, pitch: 0.4 }, { kind: "debris", p: add(belly, 1.1, -1.4, 1.2), s: 1.3, yaw: 2.0, pitch: 0.2 }, { kind: "debris", p: add(belly, -0.9, -2.2, 1.6), s: 1.0, yaw: 4.0, pitch: 0.9 }],
       crop: ["the bomber"],
       subjects: [["the bomb", bp, 1.2]] }; },
   // So over Wassaw Sound, off Tybee Island, he let it go.: the whole bomber broadside from well below, level with the far shore: the
   // bomb bay doors hang open under the belly with the Mark 15 on its rack; on "let it go" the bomb drops out of the bay, nose
   // tipping down, and falls toward the dark sound that fills the lower picture (pill WASSAW SOUND / Tybee Island, GA)
-  drop: (s, f) => { const p = PD(f), go = G("he let"), t = Math.max(0, (f - go) / 30), d = 45 * t * t, bp = add(p, 1.0 + t * 1.2, -0.85 - d, 0);
-    const cam = { ...move({ pos: add(p, 4, -21, -58), look: add(p, -1, -4.2, 0) }, { pos: add(p, 2, -22, -56), look: add(p, -1, -7.0, 0) }, f, s.a, s.b), fov: 60 };
+  drop: (s, f) => { const p = PD(f), go = G("he let"), t = Math.max(0, (f - go) / 30), d = 13 * t * t, bp = add(p, 1.0 + t * 1.2, -0.85 - d, 0);
+    const cam = { ...move({ pos: add(p, 3, -10, -63), look: add(p, 0, -5, 0) }, { pos: add(p, 2, -10, -61), look: add(p, 0, -8, 0) }, f, s.a, s.b), fov: 60 };
     return { light: "coastN", flatSun: true, dof: 0.005, focus: add(p, 1, -2 - d * 0.5, 0), cam,
       fg: [{ ...plane("b47bay", p), w: f < go ? 0 : -1 }, ...(f >= go ? [{ kind: "mk15", p: bp, yaw: WEST, pitch: 0.2 + 0.7 * t, s: 1.5 }] : [])],
       wholes: B47KEYS(p), likeOk: ["the bomber"],
@@ -312,11 +312,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // (pill CUSTODY RECEIPT / 1958); at "simulated" a close insert from above: the receipt flat on the desk's blotter, the hand-written word large and
   // circled in red
   receipt: (s, f) => { const cut = innerCuts("receipt")[0], late = f >= cut, R = Rm(-2.0, 0, -1.0);
-    const cam = late ? move({ pos: Rm(-2.0, 1.5, -1.62), look: Rm(-2.0, 0.78, -1.02), fov: 42 }, { pos: Rm(-2.0, 1.46, -1.58), look: Rm(-2.0, 0.78, -1.02), fov: 42 }, f, cut, s.b)
+    const cam = late ? move({ pos: Rm(-2.0, 1.52, -2.18), look: Rm(-2.0, 0.5, -1.0), fov: 50 }, { pos: Rm(-2.0, 1.48, -2.1), look: Rm(-2.0, 0.5, -1.0), fov: 50 }, f, cut, s.b)
       : move({ pos: Rm(1.9, 1.5, -1.0), look: Rm(-2.0, 1.2, -1.0), fov: 54 }, { pos: Rm(1.5, 1.5, -1.0), look: Rm(-2.0, 1.2, -1.0), fov: 54 }, f, s.a, cut);
-    if (late) { const pg: Card = { kind: "receiptC", p: Rm(-2.0, 0.79, -1.06), spin: PI, s: 0.95, flat: true };
+    if (late) { const pg: Card = { kind: "receiptC", p: Rm(-2.0, 0.79, -1.06), spin: PI, s: 1.35, flat: true };
       return { light: "af58", lampAt: Rm(-1.4, 3.0, -1.2), dof: 0.03, focus: pg.p, cam, closeup: true, people: [], cards: [pg],
-        fg: [{ kind: "odesk", p: Rm(-2.0, 0, -1.0), yaw: 0, w: 1.5 }], subjects: [["the receipt", pg.p, 0.05]] }; }
+        fg: [{ kind: "odesk", p: Rm(-2.0, 0, -1.0), yaw: 0, w: 1.5 }, { kind: "inkwell", p: Rm(-2.3, 0.775, -0.93), yaw: 0.5 }, { kind: "pen", p: Rm(-1.86, 0.784, -1.28), yaw: 0.2, w: 1.4 }], subjects: [["the receipt", pg.p, 0.05]] }; }
     const h = held(cam, R, "receiptC", 1.0, 1.25);
     return { light: "af58", lampAt: Rm(-0.6, 3.0, 0.5), dof: 0.03, focus: head(R), cam,
       people: [P("rich", R, "firm", 0, { heading: PI / 2, hw: h.hw })], cards: [h.card], grips: h.grips,
@@ -324,13 +324,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["Richardson", head(R), 0.25], ["the receipt", h.card.p, 0.05]] }; },
   // The Air Force says no nuclear capsule was on board, so it can't go nuclear.: in the briefing room the officer, in profile,
   // points at a board: the bomb drawn in outline, its empty capsule circle crossed out
-  capsule: (s, f) => { const O = Rm(0.9, 0, 2.3), bd = Rm(-0.45, 0, 2.85);
+  capsule: (s, f) => { const O = Rm(0.45, 0, 2.5), bd = Rm(-0.45, -0.5, 2.85);
     const cam = move({ pos: Rm(0.3, 1.6, -3.0), look: Rm(-0.05, 1.4, 2.7) }, { pos: Rm(0.25, 1.6, -2.7), look: Rm(-0.05, 1.4, 2.7) }, f, s.a, s.b);
     return { light: "brief", lampAt: Rm(0.2, 3.0, 0.8), dof: 0.03, focus: head(O), cam,
-      people: [P("afoff", O, "firm", 0, { side: { phase: 0, mirror: true, stand: true, point: Rm(-0.3, 1.6, 2.83) } })],
+      people: [P("afoff", O, "firm", 0, { side: { phase: 0, mirror: true, stand: true, point: Rm(-0.03, 1.05, 2.83) } })],
       fg: [{ kind: "board", p: bd, yaw: 0 }],
-      wholes: [["the board", Rm(-1.28, 0, 2.8), Rm(0.38, 2.1, 3.25)]], likeOk: ["the board"],
-      subjects: [["the officer", head(O), 0.25], ["the board", Rm(-0.45, 1.55, 2.84), 0.1]] }; },
+      wholes: [["the board", Rm(-1.28, 0.4, 2.8), Rm(0.38, 1.7, 3.25)]], likeOk: ["the board"],
+      subjects: [["the officer", head(O), 0.25], ["the board", Rm(-0.45, 1.05, 2.84), 0.1]] }; },
   // But in 1966, a Pentagon official wrote to Congress that it was a complete weapon, capsule and all.: the Pentagon office from the
   // side: the official sits in profile at a typing table, both hands on a manual typewriter, the letter rolled up in it, the
   // bookcase wall behind; a brass PENTAGON plaque on the wall above; then closer on his face, his hands and the typed page (pill COMPLETE WEAPON / 1966 Pentagon letter)
@@ -410,7 +410,7 @@ const WHIP = new Set(["hookB", "night", "f86", "drop", "medal", "strange", "duke
 const INNER: Record<string, () => number> = { receipt: () => G("simulated"), pent: () => G("a complete"), duke: () => G("found unusual") };
 export const innerCuts = (g: string): number[] => { const k = INNER[g]; if (!k) return []; const f = k(); return f > 0 ? [f] : []; };
 export const whipAt = (s: ShotDef, f: number) => { const inner = innerCuts(s.g);
-  return Math.max(WHIP.has(s.g) ? Math.max(0, 1 - Math.abs(f - (s.a + 2)) / 4) : 0, ...inner.map((w) => Math.max(0, 1 - Math.abs(f - (w + 1)) / 3)), 0); };
+  return Math.max(WHIP.has(s.g) ? Math.max(0, 1 - Math.abs(f - (s.a + 2)) / 4) : 0, ...(s.g === "receipt" ? [] : inner).map((w) => Math.max(0, 1 - Math.abs(f - (w + 1)) / 3)), 0); };
 
 
 // ---------------- labels: every text is listed as verified in factcheck.md ("On-screen text") ----------------

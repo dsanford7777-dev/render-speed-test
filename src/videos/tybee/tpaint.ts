@@ -54,17 +54,19 @@ export const dialTex = () => ctex("tyDial", 256, 256, (g) => {
 
 /** the Air Force's board: the bomb drawn side-on, its middle cut open, and the empty place where a capsule would go shown as a
  *  dashed circle crossed out in red (no words) */
-export const boardTex = () => ctex("tyBoard", 1024, 640, (g) => {
+export const boardTex = () => ctex("tyBoard5", 1024, 640, (g) => {
   g.fillStyle = "#f4f2ea"; g.fillRect(0, 0, 1024, 640); g.strokeStyle = "#3a2a1e"; g.lineWidth = 22; g.strokeRect(11, 11, 1002, 618);
+  g.save(); g.translate(-40, 0);   // the drawing sits toward the left of the board, within a presenter's arm reach
   // the bomb outline
   g.fillStyle = "#9a9e86"; g.strokeStyle = INK; g.lineWidth = 12; g.beginPath(); g.moveTo(150, 250); g.lineTo(700, 250); g.quadraticCurveTo(900, 250, 900, 320); g.quadraticCurveTo(900, 390, 700, 390); g.lineTo(150, 390); g.closePath(); g.fill(); g.stroke();
   g.beginPath(); g.moveTo(150, 260); g.lineTo(70, 200); g.lineTo(70, 440); g.lineTo(150, 380); g.closePath(); g.fill(); g.stroke();
   // the cut-open middle and the empty dashed circle
-  g.fillStyle = "#e8e6dc"; g.fillRect(400, 262, 220, 116); g.strokeRect(400, 262, 220, 116);
-  g.setLineDash([22, 16]); g.lineWidth = 10; g.beginPath(); g.arc(510, 320, 44, 0, 7); g.stroke(); g.setLineDash([]);
-  g.strokeStyle = "#d02a2a"; g.lineWidth = 18; g.lineCap = "round"; g.beginPath(); g.moveTo(450, 260); g.lineTo(570, 380); g.moveTo(570, 260); g.lineTo(450, 380); g.stroke();
-  // an arrow from the label area to the empty place
-  g.strokeStyle = "#2a3a6a"; g.lineWidth = 12; g.beginPath(); g.moveTo(510, 540); g.lineTo(510, 400); g.stroke(); g.fillStyle = "#2a3a6a"; g.beginPath(); g.moveTo(480, 420); g.lineTo(510, 384); g.lineTo(540, 420); g.fill();
+  g.fillStyle = "#e8e6dc"; g.fillRect(165, 262, 220, 116); g.strokeRect(165, 262, 220, 116);
+  g.setLineDash([22, 16]); g.lineWidth = 10; g.beginPath(); g.arc(285, 320, 44, 0, 7); g.stroke(); g.setLineDash([]);
+  g.strokeStyle = "#d02a2a"; g.lineWidth = 18; g.lineCap = "round"; g.beginPath(); g.moveTo(225, 260); g.lineTo(345, 380); g.moveTo(345, 260); g.lineTo(225, 380); g.stroke();
+  g.restore();
+  // an arrow coming down from above onto the empty place
+  g.strokeStyle = "#2a3a6a"; g.lineWidth = 12; g.beginPath(); g.moveTo(245, 70); g.lineTo(245, 200); g.stroke(); g.fillStyle = "#2a3a6a"; g.beginPath(); g.moveTo(215, 186); g.lineTo(245, 236); g.lineTo(275, 186); g.fill();
 });
 
 /** a framed painting of a B-47 in flight over clouds (the Air Force office's wall) */

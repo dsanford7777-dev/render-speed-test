@@ -260,16 +260,19 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     // or a little fir tree (B, Dec 24), a grid of day cells, the last-but-few cell ringed in red; no digits, no words
     const A = kind === "calA", pg = M("ndCalPg", "#f6f1e2"), hd = M(A ? "ndCalHa" : "ndCalHb", A ? "#d9822b" : "#c8262a"), gy = M("ndCalCell", "#b9b2a0"), rd = M("ndCalRing", "#d82a2a");
     b.add(B(-0.15, -0.18, 0.0, 0.15, 0.18, 0.012), pg); b.add(B(-0.15, 0.09, -0.004, 0.15, 0.18, 0.0), hd);
-    if (A) { b.add(new THREE.SphereGeometry(0.04, 12, 8).scale(1, 1.4, 0.25).rotateZ(0.5).translate(0, 0.135, -0.012), M("ndCalLeaf", "#7a3a14")); }
+    if (A) { // a maple leaf (the flag's outline) in dark red-brown on the header, with a stem, flat on the page face
+      const lp: [number, number][] = [[0, -1], [0.18, -0.6], [0.4, -0.72], [0.34, -0.3], [0.8, -0.45], [0.62, -0.05], [0.9, 0.02], [0.45, 0.45], [0.5, 0.7], [0.1, 0.58], [0.06, 1], [-0.06, 1], [-0.1, 0.58], [-0.5, 0.7], [-0.45, 0.45], [-0.9, 0.02], [-0.62, -0.05], [-0.8, -0.45], [-0.34, -0.3], [-0.4, -0.72], [-0.18, -0.6]];
+      const sh = new THREE.Shape(); lp.forEach(([x, y], i) => (i ? sh.lineTo(x * 0.04, -y * 0.036) : sh.moveTo(x * 0.04, -y * 0.036))); sh.closePath();
+      b.add(new THREE.ShapeGeometry(sh).rotateY(Math.PI).translate(0, 0.137, -0.006), M("ndCalLeaf", "#7a2410")); }
     else { b.add(new THREE.ConeGeometry(0.045, 0.08, 10).rotateX(-Math.PI / 2).rotateX(Math.PI / 2).translate(0, 0.14, -0.015), M("ndCalTree", "#2e7a3a")); b.add(B(-0.006, 0.09, -0.012, 0.006, 0.1, -0.004), M("ndCalTrunk", "#5a3a22")); }
     for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) { if (r === 4 && c > 4) continue; b.add(B(-0.125 + c * 0.0375, 0.05 - r * 0.045, -0.004, -0.098 + c * 0.0375, 0.075 - r * 0.045, 0.0), gy); }
-    const rc = A ? [4, 4] : [3, 2]; b.add(new THREE.TorusGeometry(0.026, 0.0045, 6, 18).translate(-0.1115 + rc[1] * 0.0375, 0.0625 - rc[0] * 0.045, -0.006), rd); }
+    const rc = A ? [0, 4] : [0, 2]; b.add(new THREE.TorusGeometry(0.024, 0.0045, 6, 18).translate(-0.1115 + rc[1] * 0.0375, 0.0625 - rc[0] * 0.045 - 0.002, -0.006), rd); }
   if (kind === "flagUS" || kind === "flagCA") { // a flag on a gold pole (origin on the floor under the pole): the cloth hangs from the pole's top, flying
     // toward -x (the U.S. flag: screen right when the prop's yaw is 0) or +x (Canada's Red Ensign), its face toward the cameras (-z)
     const us = kind === "flagUS", gold = M("ndFlagP", "#c8a040");
-    b.add(cyl(0.022, 0.022, 2.3, 0, 1.15, 0, 8), gold); b.add(cyl(0.2, 0.24, 0.06, 0, 0.03, 0, 14), M("ndFlagB", "#8a6a34")); b.add(new THREE.SphereGeometry(0.045, 10, 8).translate(0, 2.33, 0), gold);
-    const cloth = new THREE.Mesh(new THREE.PlaneGeometry(0.85, 0.54).rotateY(Math.PI), lam(us ? "ndFlagUSm" : "ndFlagCAm", () => ({ map: us ? usFlagTex() : caFlagTex(), side: THREE.DoubleSide })));
-    cloth.position.set(us ? -0.425 : 0.425, 1.9, 0); if (!us) cloth.scale.x = -1; g.add(cloth); }
+    b.add(cyl(0.022, 0.022, 2.45, 0, 1.225, 0, 8), gold); b.add(cyl(0.2, 0.24, 0.06, 0, 0.03, 0, 14), M("ndFlagB", "#8a6a34")); b.add(new THREE.SphereGeometry(0.045, 10, 8).translate(0, 2.48, 0), gold);
+    const cloth = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.474).rotateY(Math.PI), lam(us ? "ndFlagUSm" : "ndFlagCAm", () => ({ map: us ? usFlagTex() : caFlagTex(), side: THREE.DoubleSide })));
+    cloth.position.set(us ? -0.45 : 0.45, 2.1, 0); if (!us) cloth.scale.x = -1; g.add(cloth); }
   b.build(g, true); g.traverse((o) => o.layers.set(NOINK));
   // the ore heap casts and takes no sun shadow (shadowed faces came out a pale lavender); its own soft shadow sits under it
   if (kind === "ore" || kind === "tub") g.traverse((o) => { o.castShadow = false; o.receiveShadow = false; });

@@ -55,7 +55,7 @@ export const OUT: Record<string, Who> = {
   // James Martin, the village postmaster: white shirtsleeves, brown braces, a plain green visor cap (brim over the brows), a grey moustache
   martin: who({ jacket: "#ece6d8", pants: "#3a3a40", boots: "#1e1e22", hat: "cap", cap: "#2e6a4a", browY: 2, browCol: "#8e8a86", skin: "#eec4a0", hair: "#8e8a86", moustache: "#8e8a86", braces: "#6a4a32", sleeve: "#ece6d8", buttons: "#ece6d8", shirt: "#ece6d8", tie: "#3a2a1e" } as Outfit, 8006, "martin"),
   // a girl with her letter: a yellow coat, a knitted green cap colour on the hair (no red: never the mascot's cap)
-  girl: who(H({ jacket: "#e0b032", pants: "#e0b032", dress: "#e0b032", boots: "#3a2a1e", hat: "hair", hair: "#a86a34", browCol: "#7a4a22", hairTop: 0.07, browY: 14, skin: "#f2cca8", build: "kid", buttons: "#f2eee4", shirt: "#f2eee4" }) as Outfit, 8007, "girl"),
+  girl: who(H({ jacket: "#e0b032", pants: "#e0b032", dress: "#e0b032", boots: "#3a2a1e", hat: "hair", hair: "#6a3418", browCol: "#4a2410", hairTop: 0.3, browY: 12, skin: "#f2cca8", build: "kid", buttons: "#f2eee4", shirt: "#f2eee4" }) as Outfit, 8007, "girl"),
   // a reader of the newspaper (the 1930s): a camel overcoat, a brown fedora
   reader: who({ jacket: "#b89a62", pants: "#5a4a3a", boots: "#2a1e18", ...FED("#5a3a22"), skin: "#e8bc96", hair: "#3a2a1e", buttons: "#8a6a40", sleeve: "#b89a62", shirt: "#e8e2d4", tie: "#6a2a22" } as Outfit, 8008, "reader"),
   // Walter Brown, Postmaster General: a navy three-piece suit, balding with grey sides, round glasses
@@ -69,7 +69,7 @@ export const OUT: Record<string, Who> = {
   // today's letter carrier: the postal blue-grey shirt and navy trousers, a navy cap
   carrier: who({ jacket: "#8aa0b8", pants: "#26304a", boots: "#141418", hat: "cap", cap: "#26304a", browY: 2, skin: "#c89470", hair: "#2a1e16", buttons: "#8aa0b8", sleeve: "#8aa0b8", shirt: "#8aa0b8" } as Outfit, 8013, "carrier"),
   // the 1850s mail rider: a dark blue riding coat, a flat cap, buff trousers, a grey moustache-free face
-  rider: who({ jacket: "#6a7a4a", pants: "#5a4a3a", boots: "#2a1e18", hat: "cap", cap: "#d8c48a", skin: "#e8bc96", hair: "#4a3424", buttons: "#e0b840", sleeve: "#6a7a4a", shirt: "#e8e2d4", tie: "#e8e2d4" } as Outfit, 8014, "rider"),
+  rider: who({ jacket: "#80848c", pants: "#4a4440", boots: "#2a1e18", hat: "cap", cap: "#262a38", browLow: true, skin: "#e8bc96", hair: "#4a3424", buttons: "#e0b840", sleeve: "#80848c", shirt: "#e8e2d4", tie: "#e8e2d4" } as Outfit, 8014, "rider"),
   man: who({ jacket: "#5a5a5a", pants: "#5a5a5a", boots: "#2a1e18", hat: "hair", hair: "#3a2a20" } as Outfit, 999, "man"),
 };
 for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.noseOut = true; if (w.o.hat === "cap" || w.o.hat === "visor" || w.o.hat === "sunvisor") { w.o.browLow = true; w.o.browUnderBrim = true; } }
