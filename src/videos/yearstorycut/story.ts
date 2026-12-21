@@ -26,7 +26,7 @@ const CUTS: [string, number][] = [
   // 3: In their first answers, GPT and Grok both cut the death of Chuck Norris. GPT: it changed neither institutions nor the lives of populations at the scale of the other stories.
   ["cn", A(3)], ["gpq", Wn(3, "gpt", 2) - 2],
   // 4: GPT's other 2 answers cut the death of Hayden Panettiere. Grok's cut Dolly Parton's death and the World Cup. Which story would you cut?
-  ["hay", A(4)], ["grk", W(4, "grok's") - 2], ["end", W(4, "which") - 2],
+  ["hay", A(4)], ["grk", W(4, "grok's") - 2], ["wc", W(4, "and") - 2], ["end", W(4, "which") - 2],
 ];
 export const SHOTS: ShotDef[] = CUTS.map(([g, a], i) => ({ id: i + 1, g, a, b: i === CUTS.length - 1 ? TOTAL : CUTS[i + 1][1], k: "3d" as const }));
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -122,7 +122,7 @@ const SPOT = (who: string): V3 => AT[DEPT_OF[who]];
 const ALL = DEPTS.map((d) => AGENT[d]);
 const atHome = (names: string[], expr: Expr = "set", extra = false): Person3[] => names.map((n) => P(n, SPOT(n), expr, 0, extra ? { extra: true } : {}));
 /** who carries which plate (the same person every time) */
-const CARRY: Record<string, string> = { "CUT ONE?": "cora", "YOUR CUT?": "cora", "KNICKS": "gus", "GTA VI": "ivo", "CHUCK NORRIS": "briggs" };
+const CARRY: Record<string, string> = { "CUT ONE?": "cora", "YOUR CUT?": "cora", "KNICKS": "gus", "GTA VI": "ivo", "CHUCK NORRIS": "briggs", "WORLD CUP": "ellis" };
 /** in front of the town hall (the AIs' parts) */
 const HALL: V3 = [26, 0, 10.0];
 
@@ -219,8 +219,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   gpq: (s, f) => { const b = f >= W(3, "lives"), a = f >= W(3, "changed"); return boardAll(s, f, GPQ(b ? [2, 3, 4] : a ? [0, 1] : []), GP, -1, b ? W(3, "lives") : W(3, "changed"), []); },
   // GPT's other 2 answers cut the death of Hayden Panettiere.
   hay: (s, f) => boardAll(s, f, GP3(f >= W(4, "hayden") ? [1, 2] : []), GP, 1, W(4, "hayden"), []),
-  // Grok's cut Dolly Parton's death and the World Cup.
-  grk: (s, f) => { const b = f >= W(4, "world"), a = f >= W(4, "dolly"); return boardAll(s, f, GK3(b ? [2] : a ? [1] : []), GK, -1, b ? W(4, "world") : W(4, "dolly"), []); },
+  // Grok's cut Dolly Parton's death
+  grk: (s, f) => boardAll(s, f, GK3(f >= W(4, "dolly") ? [1] : []), GK, -1, W(4, "dolly"), []),
+  // and the World Cup.: to the right of where the subscribe card's character walks in
+  wc: (s, f) => aside(holder(s, f, "WORLD CUP", DOORP("WORLD CUP"), "set", {}, 1, W(4, "world"), 5.2)),
   // Which story would you cut?: to the right of where the subscribe card's character walks in
   end: (s, f) => aside(holder(s, f, "YOUR CUT?", DOORP("YOUR CUT?"), "smile", {}, -1, W(4, "you"), 5.2)),
 };
@@ -233,8 +235,8 @@ const swayed = (s: ShotDef, f: number): St3 => {
   return { ...st, board, focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
 };
 // The camera travels from shot to shot instead of cutting. Over a shot's first TRAVEL frames the camera flies from where
-// the shot before it ended to this shot's own move. Each place's part opens with a dive: from high over the lawn, looking
-// at the board, down into the part's first shot.
+// the shot before it ended to this shot's own move. Each exhibit's part opens with a dive: from high over the lawn, looking
+// at the board (the list of exhibits, this one marked), down into the part's first shot.
 const TRAVEL = 9, DIVE = 30;
 const SECTION = new Set<string>([]);
 /** shots that open on a hard cut: the first frame of the video */

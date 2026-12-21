@@ -26,7 +26,7 @@ const CUTS: [string, number][] = [
   // 3: Gemini: it will reshape global security, science and economies for decades. GPT: it could transform work, knowledge, warfare and governance for a decade.
   ["gm", A(3)], ["gp", W(3, "gpt") - 2],
   // 4: The holdout was Grok. In 2 of its 3 answers, it picked the Iran war instead. Who's right?
-  ["grok", A(4)], ["war", W(4, "iran") - 2], ["end", W(4, "who's") - 2],
+  ["grok", A(4)], ["war", W(4, "answers") - 10], ["end", W(4, "who's") - 2],
 ];
 export const SHOTS: ShotDef[] = CUTS.map(([g, a], i) => ({ id: i + 1, g, a, b: i === CUTS.length - 1 ? TOTAL : CUTS[i + 1][1], k: "3d" as const }));
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -215,10 +215,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   gm: (s, f) => boardAll(s, f, GMQ(f >= W(3, "reshape") ? [0, 1, 2, 3, 4] : []), GM, 1, W(3, "reshape"), []),
   // GPT: it could transform work, knowledge, warfare and governance for a decade.
   gp: (s, f) => boardAll(s, f, GPQ(f >= W(3, "transform") ? [0, 1, 2, 3, 4] : []), GP, -1, W(3, "transform"), []),
-  // The holdout was Grok. In 2 of its 3 answers,
+  // The holdout was Grok. In 2 of its 3
   grok: (s, f) => boardAll(s, f, GK3(f >= W(4, "2") ? [1, 2] : []), GK, 1, W(4, "2"), []),
-  // it picked the Iran war instead.
-  war: (s, f) => holder(s, f, "IRAN WAR", DOORP("IRAN WAR"), "set", {}, -1, W(4, "war")),
+  // answers, it picked the Iran war instead.: to the right of where the subscribe card's character walks in
+  war: (s, f) => aside(holder(s, f, "IRAN WAR", DOORP("IRAN WAR"), "set", {}, 1, W(4, "war"), 5.2)),
   // Who's right?: to the right of where the subscribe card's character walks in
   end: (s, f) => aside(holder(s, f, "WHO'S RIGHT?", DOORP("WHO'S RIGHT?"), "smile", {}, -1, W(4, "right"), 5.2)),
 };
@@ -231,8 +231,8 @@ const swayed = (s: ShotDef, f: number): St3 => {
   return { ...st, board, focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
 };
 // The camera travels from shot to shot instead of cutting. Over a shot's first TRAVEL frames the camera flies from where
-// the shot before it ended to this shot's own move. Each place's part opens with a dive: from high over the lawn, looking
-// at the board, down into the part's first shot.
+// the shot before it ended to this shot's own move. Each exhibit's part opens with a dive: from high over the lawn, looking
+// at the board (the list of exhibits, this one marked), down into the part's first shot.
 const TRAVEL = 9, DIVE = 30;
 const SECTION = new Set<string>([]);
 /** shots that open on a hard cut: the first frame of the video */

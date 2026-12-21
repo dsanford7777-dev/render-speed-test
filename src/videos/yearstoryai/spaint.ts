@@ -161,7 +161,7 @@ export const CONFS: Record<string, { col: string; fg: string; out: string }> = {
 export const STORY: Record<string, { col: string; fg: string }> = {
   "IRAN WAR": { col: "#8a1c1c", fg: "#ffffff" }, "IRAN PROTESTS": { col: "#8a1c1c", fg: "#ffffff" }, "MADURO": { col: "#8a1c1c", fg: "#ffffff" },
   "EBOLA": { col: "#1f7a72", fg: "#ffffff" }, "MIDTERMS": { col: "#1f3a6b", fg: "#ffffff" }, "AI": { col: "#3f7fe8", fg: "#ffffff" },
-  "KNICKS": { col: "#e0a21a", fg: "#16121a" }, "GTA VI": { col: "#2f6b3a", fg: "#ffffff" }, "CHUCK NORRIS": { col: "#5b3a7a", fg: "#ffffff" },
+  "KNICKS": { col: "#e0a21a", fg: "#16121a" }, "GTA VI": { col: "#2f6b3a", fg: "#ffffff" }, "CHUCK NORRIS": { col: "#5b3a7a", fg: "#ffffff" }, "WORLD CUP": { col: "#2a5a8a", fg: "#ffffff" },
   "BIGGEST STORY?": { col: "#1c1a24", fg: "#ffd84a" }, "YOUR PICK?": { col: "#1c1a24", fg: "#ffd84a" }, "2036?": { col: "#1c1a24", fg: "#ffd84a" },
   "WHO'S RIGHT?": { col: "#1c1a24", fg: "#ffd84a" }, "CUT ONE?": { col: "#1c1a24", fg: "#ffd84a" }, "YOUR CUT?": { col: "#1c1a24", fg: "#ffd84a" },
 };

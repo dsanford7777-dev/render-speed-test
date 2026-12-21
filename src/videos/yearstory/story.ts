@@ -24,22 +24,22 @@ const CUTS: [string, number][] = [
   // 1: Every AI got the same fact sheet. 32 stories, each one named on the year-end lists of at least 2 different publishers. Every fact checked against its source. No favorite given. Each AI ranked its top 5, and named the story it hated to leave out.
   ["sheet", A(1)], ["lists", W(1, "each") - 2], ["nofav", W(1, "no") - 2], ["ask", Wn(1, "each", 2) - 2],
   // 2: We added up their first answers. 5 points for a number one, down to 1 point for a number 5. Just off the podium, a 3-way tie. The capture of Venezuela's president. The Democrats taking both houses of Congress. And AI itself. More on that one later.
-  ["pts", A(2)], ["tie", W(2, "just") - 2], ["later", W(2, "more") - 2],
+  ["pts", A(2)], ["tie", W(2, "just") - 2], ["tieM", W(2, "democrats") - 2], ["later", W(2, "and") - 2],
   // (the sponsor's line plays here, in the pause before segment 3)
   // 3: Third place: the Ebola epidemic in central Africa. Over 13,000 confirmed cases and over 6,700 confirmed deaths by mid-December. GPT ranked it second: it spread across borders, and it's a strain with no existing vaccines or treatments.
-  ["p3", A(3)], ["ebn", W(3, "over") - 2], ["gq3", W(3, "gpt") - 2],
+  ["p3", A(3)], ["ebn", W(3, "over") - 2], ["gq3", W(3, "gpt") - 2], ["gq3b", W(3, "strain") - 2],
   // 4: Second place: Iran crushing its own protests. More than 200 cities. All 31 provinces. Iran's government counted 3,117 deaths. One rights group estimated at least 43,000. Claude and Gemini both ranked it second.
-  ["p2", A(4)], ["irn", W(4, "more") - 2], ["toll", W(4, "iran's") - 2], ["r2", W(4, "claude") - 2],
+  ["p2", A(4)], ["irn", W(4, "more") - 2], ["toll", W(4, "iran's") - 2], ["toll2", W(4, "one") - 2], ["r2", W(4, "claude") - 2],
   // 5: And number one, for all 4 AIs, in all 12 answers: the war on Iran. February 28th. The United States and Israel strike. Iran's supreme leader is killed. Iran blocks the Strait of Hormuz, which carried a quarter of the world's seaborne oil. Oil hits $126 a barrel. Grok: it disrupted global oil, killed a supreme leader, and reshaped power in the Middle East.
-  ["n1", A(5)], ["war", W(5, "the") - 2], ["feb", W(5, "february") - 2], ["hz", W(5, "blocks") - 8], ["grq", W(5, "grok") - 2],
+  ["n1", A(5)], ["war", W(5, "the") - 2], ["feb", W(5, "february") - 2], ["hz", W(5, "blocks") - 8], ["hz2", Wn(5, "oil", 2) - 2], ["grq", W(5, "grok") - 2],
   // 6: But each AI also had to argue against its own pick. Gemini: the war stayed largely regional, while Ebola or the AI revolution could claim more lives or change daily life more permanently. Claude: the protest crackdown may have killed far more people in a few days.
   ["against", A(6)], ["gmq", W(6, "gemini") - 2], ["clq", W(6, "claude") - 2],
   // 7: The story they hated to cut? Claude and Gemini both named the midterms. Democrats won both houses of Congress, the first time both changed hands since 2006. Gemini called it a direct rebuke of the tariffs and the Iran war.
   ["cut", A(7)], ["mid", W(7, "democrats") - 2], ["gmid", Wn(7, "gemini", 2) - 2],
   // 8: Then we asked which story will matter most in 2036. In 10 of 12 answers, the AIs picked AI. Full disclosure: one of the judges is Claude. Its maker, Anthropic, is part of that story. And Claude wrote the fact sheet.
-  ["q36", A(8)], ["ai10", W(8, "10") - 2], ["disc", W(8, "full") - 2],
+  ["q36", A(8)], ["ai10", W(8, "10") - 2], ["disc", W(8, "full") - 2], ["sheet8", W(8, "and") - 2],
   // 9: So. 4 AIs. 12 answers. One number one. Did they get it right? What was the biggest story of your year?
-  ["endAll", A(9)], ["end1", W(9, "one") - 2], ["end", W(9, "did") - 2],
+  ["endAll", A(9)], ["end1", W(9, "12") - 2], ["end", W(9, "did") - 2],
 ];
 export const SHOTS: ShotDef[] = CUTS.map(([g, a], i) => ({ id: i + 1, g, a, b: i === CUTS.length - 1 ? TOTAL : CUTS[i + 1][1], k: "3d" as const }));
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -76,6 +76,8 @@ export type St3 = {
 
 // ---------------- the board's pages ----------------
 const NAVY = "#1c2a4a", DARKB = "#16121a", WAR = "#8a1c1c", HEALTH = "#1f7a72", POL = "#1f3a6b", SCI = "#3f7fe8";
+/** a closer look at the lower part of the board (the lines, not the title): the second shot on one page */
+const boardIn = (s: ShotDef, f: number, b: BoardSpec, x: X = {}, side = 1, kAt = -1): St3 => ({ ...boardAll(s, f, b, x, side, kAt, []), cam: bandCam(s, f, BRD.y0, BRD.y0 + BRD.h * 0.62, side, kAt) });
 const page = (key: string, title: string, lines: string[], hi: number[] = [], col = DARKB, small = false): BoardSpec => ({ kind: "page", key, title, col, lines, hi, small });
 /** stories.json: 32 stories; the rule of the sheet (README-story.md) */
 const S32 = (hi: number[] = []) => page("s32", "32 STORIES", ["NAMED ON THE", "YEAR-END LISTS OF", "AT LEAST 2", "PUBLISHERS"], hi, NAVY);
@@ -263,26 +265,32 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ---------------- the points and the tie ----------------
   // We added up their first answers. 5 points for a number one, down to 1 point for a number 5.
   pts: (s, f) => { const b = f >= W(2, "down"), a = f >= W(2, "5"); return boardAll(s, f, PTS(b ? [0, 1, 2, 3, 4] : a ? [0] : []), {}, -1, b ? W(2, "down") : W(2, "5"), []); },
-  // Just off the podium, a 3-way tie. The capture of Venezuela's president. The Democrats taking both houses of Congress. And AI itself.
-  tie: (s, f) => { const k = f >= W(2, "ai") ? [3, 4] : f >= W(2, "democrats") ? [1, 2] : f >= W(2, "capture") ? [0] : []; return boardAll(s, f, TIE(k), {}, 1, f >= W(2, "ai") ? W(2, "ai") : f >= W(2, "democrats") ? W(2, "democrats") : W(2, "capture")); },
-  // More on that one later.
-  later: (s, f) => holder(s, f, "AI", DOORP("AI"), "smile", {}, -1, W(2, "later")),
+  // Just off the podium, a 3-way tie. The capture of Venezuela's president.
+  tie: (s, f) => boardAll(s, f, TIE(f >= W(2, "capture") ? [0] : []), {}, 1, W(2, "capture")),
+  // The Democrats taking both houses of Congress.
+  tieM: (s, f) => holder(s, f, "MIDTERMS", DOORP("MIDTERMS"), "set", { board: TIE([0, 1, 2]) }, -1, W(2, "democrats")),
+  // And AI itself. More on that one later.
+  later: (s, f) => holder(s, f, "AI", DOORP("AI"), "smile", { board: TIE([0, 1, 2, 3, 4]) }, 1, W(2, "itself")),
 
   // ---------------- third place: Ebola ----------------
   // Third place: the Ebola epidemic in central Africa.
   p3: (s, f) => holder(s, f, "EBOLA", DOORP("EBOLA"), "set", { board: EBN() }, 1, W(3, "ebola")),
   // Over 13,000 confirmed cases and over 6,700 confirmed deaths by mid-December.
   ebn: (s, f) => { const b = f >= W(3, "6700"), a = f >= W(3, "13000"); return boardAll(s, f, EBN(b ? [2, 3] : a ? [0, 1] : []), {}, -1, b ? W(3, "6700") : W(3, "13000"), []); },
-  // GPT ranked it second: it spread across borders, and it's a strain with no existing vaccines or treatments.
-  gq3: (s, f) => { const b = f >= W(3, "strain"), a = f >= W(3, "spread"); return boardAll(s, f, GQ3(b ? [1, 2, 3, 4] : a ? [0, 1] : []), GP, 1, b ? W(3, "strain") : W(3, "spread"), []); },
+  // GPT ranked it second: it spread across borders,
+  gq3: (s, f) => boardAll(s, f, GQ3(f >= W(3, "spread") ? [0, 1] : []), GP, 1, W(3, "spread"), []),
+  // and it's a strain with no existing vaccines or treatments.
+  gq3b: (s, f) => boardIn(s, f, GQ3([1, 2, 3, 4]), GP, -1, W(3, "existing")),
 
   // ---------------- second place: Iran's protests ----------------
   // Second place: Iran crushing its own protests.
   p2: (s, f) => holder(s, f, "IRAN PROTESTS", DOORP("IRAN PROTESTS"), "set", { board: IRN() }, -1, W(4, "protests")),
   // More than 200 cities. All 31 provinces.
   irn: (s, f) => { const b = f >= W(4, "31"), a = f >= W(4, "200"); return boardAll(s, f, IRN(b ? [2, 3] : a ? [0, 1] : []), {}, 1, b ? W(4, "31") : W(4, "200"), []); },
-  // Iran's government counted 3,117 deaths. One rights group estimated at least 43,000.
-  toll: (s, f) => { const b = f >= W(4, "43000"), a = f >= W(4, "3117"); return boardAll(s, f, TOLL(b ? [2, 3] : a ? [0, 1] : []), {}, -1, b ? W(4, "43000") : W(4, "3117"), []); },
+  // Iran's government counted 3,117 deaths.
+  toll: (s, f) => boardAll(s, f, TOLL(f >= W(4, "3117") ? [0, 1] : []), {}, -1, W(4, "3117"), []),
+  // One rights group estimated at least 43,000.
+  toll2: (s, f) => boardIn(s, f, TOLL([2, 3]), {}, 1, W(4, "43000")),
   // Claude and Gemini both ranked it second.
   r2: (s, f) => boardAll(s, f, R2(f >= W(4, "gemini") ? [0, 1] : f >= W(4, "claude") ? [0] : []), {}, 1, W(4, "gemini")),
 
@@ -293,8 +301,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   war: (s, f) => holder(s, f, "IRAN WAR", DOORP("IRAN WAR"), "set", {}, 1, W(5, "war")),
   // February 28th. The United States and Israel strike. Iran's supreme leader is killed.
   feb: (s, f) => { const b = f >= W(5, "supreme"), a = f >= W(5, "united"); return boardAll(s, f, FEB(b ? [2, 3] : a ? [0, 1] : []), {}, -1, b ? W(5, "supreme") : W(5, "united"), []); },
-  // Iran blocks the Strait of Hormuz, which carried a quarter of the world's seaborne oil. Oil hits $126 a barrel.
-  hz: (s, f) => { const k = f >= W(5, "126") ? [3] : f >= W(5, "quarter") ? [1, 2] : f >= W(5, "blocks") ? [0] : []; return boardAll(s, f, HZ(k), {}, 1, f >= W(5, "126") ? W(5, "126") : f >= W(5, "quarter") ? W(5, "quarter") : W(5, "blocks"), []); },
+  // Iran blocks the Strait of Hormuz, which carried a quarter of the world's seaborne oil.
+  hz: (s, f) => { const k = f >= W(5, "quarter") ? [1, 2] : f >= W(5, "blocks") ? [0] : []; return boardAll(s, f, HZ(k), {}, 1, f >= W(5, "quarter") ? W(5, "quarter") : W(5, "blocks"), []); },
+  // Oil hits $126 a barrel.
+  hz2: (s, f) => boardIn(s, f, HZ([3]), {}, -1, W(5, "126")),
   // Grok: it disrupted global oil, killed a supreme leader, and reshaped power in the Middle East.
   grq: (s, f) => { const k = f >= W(5, "reshaped") ? [2, 3, 4] : f >= Wn(5, "killed", 2) ? [1, 2] : f >= W(5, "disrupted") ? [0] : []; return boardAll(s, f, GRQ(k), GK, -1, f >= W(5, "reshaped") ? W(5, "reshaped") : W(5, "disrupted"), []); },
 
@@ -319,13 +329,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   q36: (s, f) => holder(s, f, "2036?", DOORP("2036?"), "set", { board: A36() }, -1, W(8, "2036")),
   // In 10 of 12 answers, the AIs picked AI.
   ai10: (s, f) => boardAll(s, f, A36(f >= W(8, "picked") ? [0, 1, 2, 3] : []), {}, 1, W(8, "picked")),
-  // Full disclosure: one of the judges is Claude. Its maker, Anthropic, is part of that story. And Claude wrote the fact sheet.
-  disc: (s, f) => { const k = f >= W(8, "wrote") ? [4, 5] : f >= W(8, "anthropic") ? [2, 3] : f >= W(8, "judges") ? [0, 1] : []; return boardAll(s, f, DISC(k), CL, -1, f >= W(8, "wrote") ? W(8, "wrote") : f >= W(8, "anthropic") ? W(8, "anthropic") : W(8, "judges"), []); },
+  // Full disclosure: one of the judges is Claude. Its maker, Anthropic, is part of that story.
+  disc: (s, f) => { const k = f >= W(8, "anthropic") ? [2, 3] : f >= W(8, "judges") ? [0, 1] : []; return boardAll(s, f, DISC(k), CL, -1, f >= W(8, "anthropic") ? W(8, "anthropic") : W(8, "judges"), []); },
+  // And Claude wrote the fact sheet.: the librarian with the folder
+  sheet8: (s, f) => filer(s, f, 1, W(8, "sheet")),
 
   // ---------------- the close ----------------
-  // So. 4 AIs. 12 answers.: each AI's banner in turn
+  // So. 4 AIs.: each AI's banner in turn
   endAll: (s, f) => banners(s, f),
-  // One number one.
+  // 12 answers. One number one.
   end1: (s, f) => holder(s, f, "IRAN WAR", DOORP("IRAN WAR"), "set", {}, -1, Wn(9, "one", 2)),
   // Did they get it right? What was the biggest story of your year?: to the right of where the subscribe card's character walks in
   end: (s, f) => aside(holder(s, f, "YOUR PICK?", DOORP("YOUR PICK?"), "smile", {}, -1, W(9, "your"), 5.2)),
@@ -339,8 +351,8 @@ const swayed = (s: ShotDef, f: number): St3 => {
   return { ...st, board, focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
 };
 // The camera travels from shot to shot instead of cutting. Over a shot's first TRAVEL frames the camera flies from where
-// the shot before it ended to this shot's own move. Each place's part opens with a dive: from high over the lawn, looking
-// at the board, down into the part's first shot.
+// the shot before it ended to this shot's own move. Each exhibit's part opens with a dive: from high over the lawn, looking
+// at the board (the list of exhibits, this one marked), down into the part's first shot.
 const TRAVEL = 9, DIVE = 30;
 const SECTION = new Set<string>(["p3", "p2", "n1", "cut", "q36"]);
 /** shots that open on a hard cut: the first frame of the video */
@@ -379,23 +391,23 @@ const RED = "#d2262a", DARK = "#1c1a24", GREEN = "#1e8a46";
 export const AI_COL: Record<Town, string> = { claude: "#d97745", gpt: "#12a37f", grok: "#22222a", gemini: "#3f7fe8" };
 export const ITEMS = (): Item[] => ([
   { key: "four", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: W(0, "4"), f1: B("hook"), y: 18.6 },
-  { key: "f-32", kind: "pill", text: "32 STORIES", sub: "every fact checked against its source", f0: W(1, "32"), f1: B("lists"), y: 24.5, size: 92 },
-  { key: "x-first", kind: "pill", text: "FIRST ANSWERS", sub: "try 1 of each AI", f0: Af("pts") + 6, f1: B("pts"), y: 24.5, size: 84 },
+  { key: "f-32", kind: "pill", text: "32 STORIES", sub: "one fact sheet for all 4", f0: W(1, "32"), f1: B("sheet"), y: 24.5, size: 92 },
+  { key: "x-first", kind: "pill", text: "FIRST ANSWERS", sub: "try 1 of each AI", f0: Af("pts") + 6, f1: B("pts"), y: 11.5, size: 84 },
   { key: "x3", kind: "pill", text: "3RD PLACE", sub: "9 points", f0: Af("p3") + 26, f1: B("p3"), y: 24.5, size: 84 },
   { key: "x2", kind: "pill", text: "2ND PLACE", sub: "11 points", f0: Af("p2") + 26, f1: B("p2"), y: 24.5, size: 84 },
   { key: "x1", kind: "pill", text: "NUMBER 1", sub: "20 points", f0: Af("war"), f1: B("war"), y: 24.5, size: 84 },
-  { key: "s-12", kind: "stamp", text: "12 OF 12", f0: W(5, "iran"), f1: B("war"), y: 31, rot: -3, bg: RED, fg: "#ffffff", size: 150 },
+  { key: "s-12", kind: "stamp", text: "12 OF 12", f0: W(5, "12"), f1: B("n1"), y: 76, rot: -3, bg: RED, fg: "#ffffff", size: 150 },
   // whose words are on the board
   { key: "t-gq", kind: "tag", text: "GPT-6.1 TERRA", f0: Af("gq3"), f1: B("gq3"), y: 18.2, bg: AI_COL.gpt },
   { key: "t-gr", kind: "tag", text: "GROK 4.7", f0: Af("grq"), f1: B("grq"), y: 18.2, bg: AI_COL.grok },
   { key: "t-gm", kind: "tag", text: "GEMINI 4 HYDROGEN", f0: Af("gmq"), f1: B("gmq"), y: 18.2, bg: AI_COL.gemini },
   { key: "t-cl", kind: "tag", text: "CLAUDE HAIKU 5.5", f0: Af("clq"), f1: B("clq"), y: 18.2, bg: AI_COL.claude },
   { key: "t-gm2", kind: "tag", text: "GEMINI 4 HYDROGEN", f0: Af("gmid"), f1: B("gmid"), y: 18.2, bg: AI_COL.gemini },
-  { key: "s-10", kind: "stamp", text: "10 OF 12", f0: W(8, "picked"), f1: B("ai10"), y: 31, rot: -3, bg: RED, fg: "#ffffff", size: 150 },
+  { key: "s-10", kind: "stamp", text: "10 OF 12", f0: W(8, "picked"), f1: B("ai10"), y: 76, rot: -3, bg: RED, fg: "#ffffff", size: 150 },
   { key: "e-four", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: Af("endAll") + 4, f1: B("endAll"), y: 18.6 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   // every label fits the 1080 px frame with a margin, at its largest pop-in size
   .map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }));
 /** caption words that a label says at the same moment in the same place are left out of the captions: [first frame, end frame) */
 export const CAPTION_MUTE: [number, number][] = [];
-void expo; void t; void pair; void deptCam; void mayor; void champ; void banners; void bannersAt; void street; void aside; void DARK; void GREEN; void beat; void CL; void GP; void GK; void GM; void Wn; void NAVY; void HEALTH; void POL; void SCI;
+void expo; void t; void pair; void deptCam; void mayor; void champ; void banners; void bannersAt; void street; void aside; void DARK; void GREEN; void beat; void CL; void GP; void GK; void GM; void Wn; void NAVY; void HEALTH; void POL; void SCI; void boardIn;

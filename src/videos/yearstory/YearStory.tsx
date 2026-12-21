@@ -19,7 +19,7 @@ import { OUT } from "./world";
 // The sponsor spot (rotation: Healthcare Ready; Dec 27 and 29 carry Four Pines, Dec 30 Axon): the narrator's line goes
 // in the pause before segment 3, after the three-way tie and before third place. LEN = len printed by
 // scripts/sponsor_mix.py, TEMPO = the voice's tempo in the Align log; run sponsor_mix.py again after every align.
-const LEN = 262, TEMPO = 1.0;
+const LEN = 261, TEMPO = 1.1151329785714286;
 const SP = sponsorBreak("healthcareready", SEG_TIMES, 3, LEN, TEMPO);
 
 /** the 3D film and its labels on the episode's own clock (inside SponsorBreak the frame is the episode's, slowed under
