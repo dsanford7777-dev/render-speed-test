@@ -25,7 +25,7 @@ export const CANOPY = { x: 0, z: 8.2, w: 5.6, h: 4.6, pier: 0.62 };
 
 // ---- the town ----
 /** the liberty pole in the square, the top half of the Rock at its foot */
-export const POLE = { x: 0, z: 10, h: 16 };
+export const POLE = { x: 0, z: 10, h: 4.9 };
 /** Pilgrim Hall: its front (with columns) at z, middle at x, along the road; the Rock's top half on its lawn in front */
 export const HALL = { x: -60, z: 22, w: 15, h: 10.5, d: 14 };
 /** the Harlow house's door (its sill at y 0.3 on the doorstep), the front wall at z */

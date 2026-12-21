@@ -81,6 +81,8 @@ export type St3 = {
   /** the Smithsonian castle window + plaque on the office back wall (the Langley picture) */
   castle?: boolean;
   /** the hall: no label board (1942 on), the opened crate beside the Flyer (London 1928) */
+  /** the unveiling's dust sheet still hanging off the Flyer's near wing */
+  sheet?: boolean;
   noLabel?: boolean; crate?: boolean; /** London 1928: the Flyer is still in its crate (not yet on the plinth) */ noFlyer?: boolean;
   /** Kitty Hawk, Dec 17 1903 (the river set, far off): the Flyer on its rail on the sand */
   kitty?: boolean;
@@ -287,14 +289,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // 45 years to the day after it flew, it was unveiled in Washington.: closer, the official and the executor at the rail under
   // the Flyer's wing, smiling up
   unveilB: (s, f) => { const cut = innerCuts("unveilB")[0] ?? s.b, Of = Hl(2.1, 0, RAIL - 0.3), Ex = Hl(0.2, 0, RAIL - 1.5), Ga = Hl(2.0, 0, RAIL - 2.3), Gb = Hl(3.2, 0, RAIL - 0.9);
-        if (f < cut) { // 45 years to the day after it flew,: low from the left end of the rail, the guests clapping, the Flyer overhead running off both sides, the dust sheet on the floor
-      const cam = move({ pos: Hl(-6.5, 1.15, RAIL - 3.8), look: Hl(0.8, 1.6, RAIL - 1.9), fov: 50 }, { pos: Hl(-6.1, 1.15, RAIL - 3.5), look: Hl(0.8, 1.6, RAIL - 1.9), fov: 50 }, f, s.a, cut);
-      return { light: "wash", dof: 0.01, focus: head(Of), cam, fg: [fgAt(cam, "sheet", 4.6, -0.1, 0.4, 2.0)], people: [P("official", Of, "beam", 0.3, { heading: -1.9 }), P("executor", Ex, "smile", 0.4, { heading: -1.8 }), P("guestA", Ga, "beam", 0.2, { heading: -2.0, wave: 1 }), P("guestB", Gb, "beam", 0.3, { heading: -2.1 })],
-        subjects: [["the official", head(Of), 0.25], ["the guests", head(Ga), 0.25]] }; }
+        if (f < cut) { // 45 years to the day after it flew,: (Dec 21 round 3 g06) from behind the four guests, who face the Flyer: its near wing still has the dust sheet hanging off it, the rest of the sheet on the floor in front
+      const cam = move({ pos: Hl(2.0, 2.1, -12.4), look: Hl(1.9, 1.0, 0), fov: 58 }, { pos: Hl(2.0, 2.1, -11.9), look: Hl(1.9, 1.0, 0), fov: 58 }, f, s.a, cut);
+      const Ob = Hl(2.45, 0, -5.5), Eb = Hl(1.4, 0, -5.9), Gc = Hl(0.5, 0, -5.4), Gd = Hl(3.4, 0, -5.9);
+      return { light: "wash", sheet: true, dof: 0.01, focus: FLY, cam, fg: [fgAt(cam, "sheet", 4.6, 0.0, 0.3, 1.7)], people: [P("official", Ob, "beam", 0.3, { heading: 0 }), P("executor", Eb, "smile", 0.4, { heading: 0 }), P("guestA", Gc, "beam", 0.2, { heading: 0, wave: 1 }), P("guestB", Gd, "beam", 0.3, { heading: 0 })],
+        subjects: [["the Flyer", FLY, 0.6], ["the guests", head(Ob), 0.25]] }; }
     // ...it was unveiled in Washington.: low from the far end of the rail, the guests in a line clapping under the Flyer, the dust sheet dropped on the floor
-    const O2 = Hl(2.8, 0, RAIL - 0.3), E2 = Hl(2.0, 0, RAIL - 1.5), G2 = Hl(3.8, 0, RAIL - 2.3), H2 = Hl(4.8, 0, RAIL - 0.9);
+    const O2 = Hl(0.6, 0, RAIL - 0.2), E2 = Hl(2.0, 0, RAIL - 1.5), G2 = Hl(3.8, 0, RAIL - 2.3), H2 = Hl(5.2, 0, RAIL - 0.9);
     const cam = move({ pos: Hl(8.0, 5.0, RAIL - 12.5), look: Hl(0.4, -0.5, PLINTH.z), fov: 46 }, { pos: Hl(7.5, 4.9, RAIL - 11.8), look: Hl(0.4, -0.5, PLINTH.z), fov: 46 }, f, cut, s.b);
-    return { light: "wash", dof: 0.01, focus: head(O2), cam, fg: [fgAt(cam, "sheet", 7.6, 0.15, 0.3, 2.8)], people: [P("official", O2, "beam", 0.3, { heading: 0.9 }), P("executor", E2, "smile", 0.4, { heading: 0.8 }), P("guestA", G2, "beam", 0.2, { heading: 1.0, wave: 1 }), P("guestB", H2, "beam", 0.3, { heading: 1.0 })],
+    return { light: "wash", sheet: true, dof: 0.01, focus: head(O2), cam, fg: [fgAt(cam, "sheet", 8.0, 0.1, 0.3, 2.3)], people: [P("official", O2, "beam", 0.3, { heading: 0 }), P("executor", E2, "smile", 0.4, { heading: 0 }), P("guestA", G2, "beam", 0.2, { heading: 0, wave: 1 }), P("guestB", H2, "beam", 0.3, { heading: 0 })],
       subjects: [["the official", head(O2), 0.25], ["the guests", head(G2), 0.25]] }; },
   // Here's the twist. The United States: in an office the estate's executor holds up the contract, sly
   twist: (s, f) => { const E = Rm(-2.1, 0, -1.9); const cam = move({ pos: Rm(0.9, 1.5, -4.9), look: Rm(-2.3, 1.2, -1.6) }, { pos: Rm(0.8, 1.5, -4.6), look: Rm(-2.3, 1.2, -1.6) }, f, s.a, s.b); const h = held(cam, E, "contract", HOLD);
@@ -319,7 +322,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       const cam = move({ pos: Hl(-1.5, 2.3, RAIL - 6.0), look: Hl(-1.5, 1.0, PLINTH.z) }, { pos: Hl(-1.5, 2.3, RAIL - 5.6), look: Hl(-1.5, 1.0, PLINTH.z) }, f, s.a, cut);
       return { light: "smith", noLabel: true, dof: 0.01, focus: AER, cam, people: [P("keeper", K, "smile", 0.4, { heading: PI })], subjects: [["the Aerodrome", AER, 1.2], ["the attendant", head(K), 0.25]] }; }
     // ...a man under its own power in controlled flight,: the clause on the page, held up by the Smithsonian man
-    const O = Hl(0.6, 0, RAIL - 0.8), cam = move({ pos: Hl(1.4, 1.5, RAIL - 3.4), look: Hl(0.55, 1.0, RAIL - 0.8) }, { pos: Hl(1.3, 1.5, RAIL - 3.1), look: Hl(0.55, 1.0, RAIL - 0.8) }, f, cut, s.b), h = held(cam, O, "clause", 0.92, 2.0);
+    const O = Hl(0.6, 0, RAIL - 0.8), cam = move({ pos: Hl(1.4, 1.5, RAIL - 3.4), look: Hl(0.55, 1.0, RAIL - 0.8) }, { pos: Hl(1.3, 1.5, RAIL - 3.1), look: Hl(0.55, 1.0, RAIL - 0.8) }, f, cut, s.b), h = held(cam, O, "clause", 1.1, 2.0);
     return { light: "smith", noLabel: true, dof: 0.02, focus: head(O), cam, people: [P("official", O, "smile", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips, subjects: [["the official", head(O), 0.25], ["the clause", h.card.p, 0.1]] }; },
   // the Flyer can go back to the Wright estate.: Washington, the executor alone at the rail, his hand on it, the Flyer behind him
   goback: (s, f) => { const Ex = Hl(0.6, 0, RAIL - 0.55);

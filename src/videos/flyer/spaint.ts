@@ -102,15 +102,13 @@ export const contractTex = () => ctex("fwContract", 432, 600, (g, r) => {
   g.fillStyle = "#b8322a"; g.beginPath(); g.arc(96, 528, 30, 0, 6.3); g.fill(); g.fillStyle = "#e8d080"; g.beginPath(); g.arc(96, 528, 14, 0, 6.3); g.fill();
   g.fillStyle = "#1e1a18"; g.fillRect(170, 506, 210, 4); g.fillRect(170, 556, 210, 4);
   g.strokeStyle = "#2a3a7a"; g.lineWidth = 4; g.beginPath(); g.moveTo(180, 500); g.bezierCurveTo(220, 470, 240, 520, 300, 490); g.stroke(); });
-/** the contract's clause (d) as a big-print excerpt (a held page): the words that matter, "CONTROLLED FLIGHT" marked in yellow */
-export const clauseTex = () => ctex("fwClause", 432, 600, (g) => {
-  g.fillStyle = "#f4f0e2"; g.fillRect(0, 0, 432, 600); g.strokeStyle = "#120c16"; g.lineWidth = 8; g.strokeRect(4, 4, 424, 592);
+/** the contract's clause (d) as a big-print excerpt (a held page): the clause heading and "CONTROLLED FLIGHT" marked in yellow, nothing else (round 3 g06: no running text for the caption to collide with), all in the top of a short page */
+export const clauseTex = () => ctex("fwClause2", 432, 400, (g) => {
+  g.fillStyle = "#f4f0e2"; g.fillRect(0, 0, 432, 400); g.strokeStyle = "#120c16"; g.lineWidth = 8; g.strokeRect(4, 4, 424, 392);
   g.textAlign = "center"; g.textBaseline = "middle"; const fit = (t: string, px: number, maxW: number) => { g.font = `900 ${px}px Impact, "Arial Narrow", "Arial Black", sans-serif`; while (g.measureText(t).width > maxW && px > 20) { px -= 2; g.font = `900 ${px}px Impact, "Arial Narrow", "Arial Black", sans-serif`; } };
-  g.fillStyle = "#6a6258"; fit("CONTRACT  2 (d)", 30, 360); g.fillText("CONTRACT  2 (d)", 216, 44); g.fillRect(40, 72, 352, 4);
-  g.fillStyle = "#1e1a18"; fit("A MAN UNDER ITS OWN POWER IN", 44, 372); g.fillText("A MAN UNDER ITS OWN POWER IN", 216, 112);
-  g.fillStyle = "#ffd84a"; g.fillRect(24, 146, 384, 150); g.strokeStyle = "#120c16"; g.lineWidth = 5; g.strokeRect(24, 146, 384, 150);
-  g.fillStyle = "#120c16"; for (const [t, y] of [["CONTROLLED", 190], ["FLIGHT", 260]] as [string, number][]) { fit(t, 84, 350); g.fillText(t, 216, y); }
-  g.fillStyle = "#1e1a18"; [["ANY EARLIER AIRCRAFT", 360], ["CAPABLE OF CARRYING", 424], ["A MAN", 488]].forEach(([t, y]) => { fit(t as string, 46, 372); g.fillText(t as string, 216, y as number); }); });
+  g.fillStyle = "#6a6258"; fit("CLAUSE (d)", 54, 360); g.fillText("CLAUSE (d)", 216, 52); g.fillRect(40, 92, 352, 5);
+  g.fillStyle = "#ffd84a"; g.fillRect(24, 122, 384, 250); g.strokeStyle = "#120c16"; g.lineWidth = 5; g.strokeRect(24, 122, 384, 250);
+  g.fillStyle = "#120c16"; for (const [t, y] of [["CONTROLLED", 192], ["FLIGHT", 302]] as [string, number][]) { fit(t, 104, 350); g.fillText(t, 216, y); } });
 /** the 1942 report: a grey-blue paper-bound pamphlet cover, a title block of bars, a seal ring */
 export const reportTex = () => ctex("fwReport2", 432, 600, (g) => {
   // a bound bulletin: dark blue cloth cover, a darker spine with stitches on the left, a cream title panel with SMITHSONIAN and 1942

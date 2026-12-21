@@ -99,11 +99,11 @@ export function buildTown(): TownSet {
       path = max(rd, sq); }`)));
   // houses round the square (no porches: 18th-century fronts), and along the road
   const old = (k: number, seed: number): HouseSpec => ({ ...HOUSES[k], porch: false, seed });
-  for (const [x, k, z, s] of [[-22, 5, 26, 41], [-8, 2, 30, 42], [8, 0, 30, 43], [22, 3, 26, 44], [-34, 1, 22, 45], [34, 4, 22, 46]] as [number, number, number, number][]) addHouse(rb, G, new THREE.Matrix4().makeTranslation(ox + x, 0, z), old(k, s));
-  for (const [x, k, z, s] of [[-80, 2, 18, 47], [-40, 0, 16, 48], [40, 5, 16, 49], [80, 1, 18, 50]] as [number, number, number, number][]) addHouse(rb, G, new THREE.Matrix4().makeTranslation(ox + x, 0, z), old(k, s));
+  for (const [x, k, z, s] of [[-22, 5, 26, 41], [22, 3, 26, 44], [-34, 1, 22, 45], [34, 4, 22, 46]] as [number, number, number, number][]) addHouse(rb, G, new THREE.Matrix4().makeTranslation(ox + x, 0, z), old(k, s));
+  for (const [x, k, z, s] of [[-130, 2, 18, 47], [-16, 0, 16, 48], [40, 5, 16, 49], [80, 1, 18, 50]] as [number, number, number, number][]) addHouse(rb, G, new THREE.Matrix4().makeTranslation(ox + x, 0, z), old(k, s));
   // the liberty pole: a tall tapered mast with a crosstree near the top
   { const pc = M("plyPole", "#8a6a48"), x = ox + POLE.x, z = POLE.z; rb.add(new THREE.CylinderGeometry(0.09, 0.2, POLE.h, 12).translate(x, POLE.h / 2, z), pc);
-    rb.add(new THREE.CylinderGeometry(0.05, 0.05, 2.2, 8).rotateZ(Math.PI / 2).translate(x, POLE.h - 2.2, z), pc);
+    rb.add(new THREE.CylinderGeometry(0.04, 0.04, 2.2, 8).rotateZ(Math.PI / 2).translate(x + 0.9, POLE.h - 0.55, z), pc);
     rb.add(new THREE.SphereGeometry(0.16, 12, 10).translate(x, POLE.h + 0.1, z), M("plyBall", "#d8b04a")); }
   // Pilgrim Hall: a granite front set back from the road on a lawn: a base, steps, four columns, an entablature and pediment
   { const H = HALL, x = ox + H.x, z = H.z, hw = H.w / 2, gran = lam("plyHallG", () => ({ map: rep(graniteTex("hl", 4, 3, "#c4beb0"), 2, 1) })), pale = M("plyHallP", "#d4ceC0".toLowerCase());
@@ -136,7 +136,7 @@ export function buildTown(): TownSet {
     rb.add(B(x - hw - 0.05, 0, z - 0.1, x + hw + 0.05, 0.3, z), M("plyFound", "#8a8478")); }
   rb.build(G, true);
   // the pole's flag: nine red and white upright stripes on a plain cloth, hanging from the crosstree
-  { const f = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.25), lam("plyFlag", () => ({ map: flagTex(), side: THREE.DoubleSide }))); f.position.set(ox + POLE.x + 1.05, POLE.h - 2.95, POLE.z); f.rotation.y = 0.2; G.add(f); }
+  { const f = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.25), lam("plyFlag", () => ({ map: flagTex(), side: THREE.DoubleSide }))); f.position.set(ox + POLE.x + 1.05, POLE.h - 1.2, POLE.z); f.rotation.y = 0; G.add(f); }
   void hallSignTex;
   pines(G, Array.from({ length: 220 }, (_, i) => { const x = (rr(i) - 0.5) * 700, z = 60 + rr(i + 3) * 260; return [ox + x, 0, z, 0.8 + rr(i + 1) * 0.6] as [number, number, number, number]; }), "Tn");
   noInk(G); return { group: G };

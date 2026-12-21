@@ -219,6 +219,7 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     const tail = new THREE.CylinderGeometry(0.03, 0.07, 0.55, 8); tail.rotateZ(0.35); tail.translate(-0.88, 0.95, 0); b.add(tail, hd);
     b.add(B(-0.2, 1.3, -0.3, 0.3, 1.36, 0.3), blank);
     b.add(B(-0.2, 0.9, -0.36, 0.22, 1.3, -0.28), pouch); b.add(B(-0.22, 1.18, -0.375, 0.24, 1.32, -0.27), hd);
+    b.add(B(-0.2, 0.9, 0.28, 0.22, 1.3, 0.36), pouch); b.add(B(-0.22, 1.18, 0.27, 0.24, 1.32, 0.375), hd); // the same pouch on the far side, so it shows from either side
     b.add(new THREE.CylinderGeometry(0.01, 0.01, 0.36, 5).translate(0.02, 1.34, -0.3), hd);
     b.add(B(-0.3, 1.36, -0.15, 0.3, 1.4, 0.15), sn); }
   if (kind === "signboard") { // a painted plank sign nailed to a wall: dark edge board, the board's face toward -z

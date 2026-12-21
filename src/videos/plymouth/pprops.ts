@@ -10,9 +10,9 @@ import { NOINK } from "../bridge/ink";
 import { twoTone } from "../bridge/shade";
 import { rep } from "../bridge/paint";
 import { ROCK } from "./place";
-import { bookTex, carveTex } from "./ppaint";
+import { bookTex, carveTex, flagTex } from "./ppaint";
 
-export const PKINDS = ["rock", "rockTop", "rockChunk", "rockBot", "rock1620", "oxen", "cart", "sedan", "hammer", "mallet", "chisel", "jack", "lever", "timbers", "stakes", "desktop", "quill", "slab", "cap", "gull", "pebbles", "bucket", "rod"] as const;
+export const PKINDS = ["rock", "rockTop", "rockChunk", "rockBot", "rock1620", "oxen", "cart", "sedan", "hammer", "mallet", "chisel", "jack", "lever", "timbers", "stakes", "desktop", "quill", "slab", "cap", "gull", "pebbles", "bucket", "rod", "drum", "flagp"] as const;
 export type PKind = typeof PKINDS[number];
 export const isPKind = (k: string): k is PKind => (PKINDS as readonly string[]).includes(k);
 
@@ -198,6 +198,15 @@ export const buildPProp = (kind: PKind, w = 0): THREE.Group => {
     const tl = new THREE.ConeGeometry(0.06, 0.2, 4); tl.rotateZ(0.3); tl.translate(0.03, -0.3, 0); b.add(tl, M("plyFish", "#b8c4cc")); b.add(cyl(0.008, 0.008, 0.2, 0, -0.2, 0, 5), iron); }
   if (kind === "rod") { // a long thin fishing rod lying along local x (origin at its middle), a short line hanging off the tip
     b.add(cyl(0.008, 0.018, 2.4, 0, 0, 0, 6).rotateZ(Math.PI / 2), M("plyRod", "#6a4a2a")); b.add(cyl(0.004, 0.004, 0.6, 1.2, -0.3, 0, 4), M("plyLine", "#d8d4c8")); }
+  if (kind === "drum") { // a side drum slung at the belly (origin at its middle, axis up): red shell with white hoops, a pale head, two sticks resting on the
+    // head, and a strap rising behind (toward local +x) to where the drummer's neck is
+    b.add(cyl(0.2, 0.2, 0.26, 0, 0, 0, 20), M("plyDrumS", "#a8322c")); for (const y of [-0.13, 0.13]) b.add(cyl(0.215, 0.215, 0.03, 0, y, 0, 20), M("plyDrumH", "#f0ead8"));
+    b.add(cyl(0.2, 0.2, 0.012, 0, 0.14, 0, 20), M("plyDrumK", "#f6f0e0"));
+    for (const sz of [-1, 1]) { const st = cyl(0.014, 0.014, 0.34, 0, 0, 0, 6); st.rotateZ(0.5); st.translate(-0.07, 0.3, sz * 0.09); b.add(st, oak); }
+    const sp = cyl(0.016, 0.016, 0.72, 0, 0, 0, 6); sp.rotateZ(-0.22); sp.translate(0.3, 0.3, 0); b.add(sp, M("plyDrumB", "#6a4a2e")); }
+  if (kind === "flagp") { // a flag on a staff (origin on the ground at the staff's foot): a tall pole with a gold ball, the nine-stripe cloth streaming toward local +x
+    b.add(cyl(0.022, 0.03, 2.8, 0, 1.4, 0, 8), oak); b.add(new THREE.SphereGeometry(0.05, 10, 8).translate(0, 2.84, 0), M("plyFlagBall", "#d8b04a"));
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.68), lam("plyFlagP", () => ({ map: flagTex(), side: THREE.DoubleSide }))); f.position.set(0.52, 2.42, 0); g.add(f); }
   b.build(g, true);
   if (kind === "cart" && w) { const inner = new THREE.Group(); while (g.children.length) inner.add(g.children[0]); inner.rotation.x = w; g.add(inner); }
   if (kind === "sedan") g.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).receiveShadow = false; }); // no self-shadow: it painted lilac ghost panels on the wood

@@ -57,12 +57,21 @@ const orvilleBust = () => ctex("fwOrvilleBust", 360, 460, (g) => { const gr = g.
   g.fillStyle = "#8e8a86"; g.strokeStyle = "#120c16"; g.lineWidth = 7; g.beginPath(); g.moveTo(180, 222); g.quadraticCurveTo(120, 214, 110, 250); g.quadraticCurveTo(150, 246, 180, 238); g.quadraticCurveTo(210, 246, 250, 250); g.quadraticCurveTo(240, 214, 180, 222); g.closePath(); g.fill(); g.stroke();
   g.strokeStyle = "#120c16"; g.lineWidth = 7; g.beginPath(); g.moveTo(158, 266); g.quadraticCurveTo(180, 270, 202, 266); g.stroke(); });
 
-export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "ore" | "logs" | "lamp" | "boulders" | "viewer" | "rug" | "trunk" | "bag" | "sack" | "pile" | "tub" | "stack" | "picket" | "split" | "skiff" | "skiffRow" | "mallet" | "pointer" | "standEmpty" | "lantern" | "portrait" | "fedora" | "sheet" | "propeller" | "pen";
+export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "ore" | "logs" | "lamp" | "boulders" | "viewer" | "rug" | "trunk" | "bag" | "sack" | "pile" | "tub" | "stack" | "picket" | "split" | "skiff" | "skiffRow" | "mallet" | "pointer" | "standEmpty" | "lantern" | "portrait" | "fedora" | "sheet" | "drape" | "propeller" | "pen";
 /** width (along local x) and height of each, for the framing measurements */
 export const FG_SIZE: Record<FgKind, [number, number]> = { bench: [1.6, 0.9], rail: [2.4, 1.0], barrel: [0.62, 0.9], crate: [0.62, 0.62], hydrant: [0.42, 0.78], hydrantOld: [0.4, 0.95],
-  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [1.3, 0.55], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45], rug: [3.0, 0.02], trunk: [0.7, 0.32], bag: [0.44, 0.38], sack: [0.6, 0.85], pile: [1.4, 0.5], tub: [0.62, 0.3], stack: [0.3, 0.12], picket: [2.4, 1.0], split: [3.0, 1.2], mallet: [0.5, 0.14], pointer: [0.4, 0.8], skiff: [1.5, 0.6], skiffRow: [1.5, 0.6], standEmpty: [1.5, 1.6], lantern: [0.25, 0.45], portrait: [0.62, 0.8], fedora: [0.36, 0.18], sheet: [2.2, 0.5], propeller: [1.0, 1.75], pen: [0.2, 0.1] };
+  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [1.3, 0.55], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45], rug: [3.0, 0.02], trunk: [0.7, 0.32], bag: [0.44, 0.38], sack: [0.6, 0.85], pile: [1.4, 0.5], tub: [0.62, 0.3], stack: [0.3, 0.12], picket: [2.4, 1.0], split: [3.0, 1.2], mallet: [0.5, 0.14], pointer: [0.4, 0.8], skiff: [1.5, 0.6], skiffRow: [1.5, 0.6], standEmpty: [1.5, 1.6], lantern: [0.25, 0.45], portrait: [0.62, 0.8], fedora: [0.36, 0.18], sheet: [2.2, 0.5], drape: [3.5, 1.9], propeller: [1.0, 1.75], pen: [0.2, 0.1] };
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const cyl = (rt: number, rb: number, h: number, x: number, y: number, z: number, n = 16) => new THREE.CylinderGeometry(rt, rb, h, n).translate(x, y, z);
+
+/** a cloth: a grid over (u, v) in the given ranges, each point placed by f; `lift` pushes it out along its normal (a hem laid on the cloth) */
+const clothGeo = (f: (u: number, v: number) => [number, number, number], u0: number, u1: number, v0: number, v1: number, nx: number, ny: number, lift = 0): THREE.BufferGeometry => {
+  const pos: number[] = [], idx: number[] = [];
+  for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) pos.push(...f(u0 + ((u1 - u0) * i) / nx, v0 + ((v1 - v0) * j) / ny));
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i, c = a + 1, d = a + nx + 1, e = d + 1; idx.push(a, d, c, c, d, e); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  if (lift) { const p = g.attributes.position as THREE.BufferAttribute, n = g.attributes.normal as THREE.BufferAttribute; for (let q = 0; q < p.count; q++) p.setXYZ(q, p.getX(q) + n.getX(q) * lift, p.getY(q) + n.getY(q) * lift, p.getZ(q) + n.getZ(q) * lift); }
+  return g; };
 
 export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
   const g = new THREE.Group(), b = new Batch();
@@ -228,11 +237,22 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
         seg(A, E, 0.028, oar); const E2 = E.clone().addScaledVector(D, 0.6); E2.y = Math.min(E2.y, -0.02); seg(E, E2, 0.1, bl);
         b.add(cyl(0.04, 0.04, 0.12, sx * 0.62, 0.58, 0.42), lk); }
     } else for (const sx of [-1, 1]) { const og = new THREE.BoxGeometry(0.05, 0.04, 2.6); og.rotateY(sx * 0.35); og.translate(sx * 0.95, 0.62, -0.05); b.add(og, oar); } }
-  if (kind === "sheet") { // a white dust sheet pulled off a display and dropped in a heap on the floor: soft humps, a corner trailing out
-    const cl = M("fwSheetW", "#f0ece2"), cl2 = M("fwSheetS", "#d8d2c4"), k = w / 2.2;
-    const hump = (x: number, z: number, rx: number, ry: number, rz: number, m: THREE.Material, rot = 0) => { const g2 = new THREE.SphereGeometry(1, 16, 10); g2.scale(rx * k, ry * k, rz * k); g2.rotateY(rot); g2.translate(x * k, 0, z * k); b.add(g2, m); };
-    hump(0, 0, 0.8, 0.42, 0.6, cl); hump(-0.5, 0.15, 0.55, 0.3, 0.42, cl2, 0.6); hump(0.45, -0.2, 0.5, 0.28, 0.4, cl2, -0.5); hump(0.1, 0.3, 0.45, 0.22, 0.35, cl, 0.3);
-    hump(0.95, 0.35, 0.4, 0.07, 0.3, cl2, 0.4); hump(-1.0, -0.25, 0.38, 0.06, 0.28, cl2, -0.3); }
+  if (kind === "sheet") { // the unveiling's dust sheet dropped on the floor (round 3 g06): one cloth with pleats and ridges, a navy hem all round, a corner trailing out
+    const k = w / 2.2, W = 2.5 * k, D = 1.7 * k;
+    const f = (u: number, v: number): [number, number, number] => { const a0 = (u - 0.5) * 2, c0 = (v - 0.5) * 2, a = a0 * (1 - 0.1 * Math.sin(4 * c0 + 1)), c = c0 * (1 - 0.14 * Math.sin(3 * a0 + 0.5)), r = Math.pow(Math.pow(Math.abs(a0), 2.4) + Math.pow(Math.abs(c0), 2.4), 1 / 2.4), env = Math.pow(Math.max(0, 1 - r * r), 0.5);
+      const h = env * k * (0.24 + 0.13 * Math.sin(5.2 * a0 + 1.1) + 0.1 * Math.sin(8.5 * c0 + 3 * a0) + 0.06 * Math.sin(13 * a0 - 2 * c0 + 0.7));
+      return [a * W / 2, 0.03 + h, c * D / 2]; };
+    for (const [u0, u1, v0, v1] of [[0, 1, 0, 1], [0, 0.045, 0, 1], [0.955, 1, 0, 1], [0.045, 0.955, 0, 0.06], [0.045, 0.955, 0.94, 1]]) {
+      const hem = !(u0 === 0 && u1 === 1), alongV = u1 - u0 < 0.1;
+      b.add(clothGeo(f, u0, u1, v0, v1, hem ? (alongV ? 2 : 44) : 44, hem ? (alongV ? 44 : 2) : 30, hem ? 0.016 : 0), hem ? M("fwSheetHem", "#2e3d5e") : M("fwSheetW", "#d6dee9")); } }
+  if (kind === "drape") { // the unveiling's dust sheet hanging off the Flyer's upper wing, seen from the leading edge (origin: the wing's middle on the ground; local x along the span, z toward the nose): the cloth over the wing top and down the front in pleats, a navy hem
+    const x0 = -5.7, x1 = -2.2, topY = 2.64, front = 1.04, wt = (z: number) => 2.625 + 0.06 * (1 - (z / 0.99) * (z / 0.99)) + 0.03;
+    const top = (u: number, v: number): [number, number, number] => { const x = x0 + u * (x1 - x0), z = -1.0 + v * (front + 1.0); return [x, wt(Math.min(z, 0.99)) + 0.02 * Math.sin(4 * x + 2 * z), z]; };
+    const hang = (u: number, v: number): [number, number, number] => { const x = x0 + u * (x1 - x0), len = 1.25 + 0.6 * Math.pow(1 - u, 1.4) + 0.07 * Math.sin(5.3 * x), y = topY - v * len;
+      const fold = 0.2 * Math.sin(3.4 * x + 0.5) * (0.3 + 0.7 * v) + 0.08 * Math.sin(8.2 * x + 2) * v; return [x, y, front + 0.02 + fold + 0.1 * v]; };
+    const sheetM = M("fwSheetW", "#d6dee9"), hemM = M("fwSheetHem", "#2e3d5e");
+    b.add(clothGeo(top, 0, 1, 0, 1, 30, 8, 0), sheetM); b.add(clothGeo(hang, 0, 1, 0, 0.9, 44, 14, 0), sheetM); b.add(clothGeo(hang, 0, 1, 0.9, 0.955, 44, 3, 0), sheetM);
+    b.add(clothGeo(hang, 0, 1, 0.955, 1, 44, 3, 0.012), hemM); b.add(clothGeo(hang, 0, 0.012, 0, 1, 2, 14, 0.01), hemM); }
   if (kind === "mallet") { // a wooden mallet held at the handle's end (origin), head out along +x: a flat handle, an iron-banded head
     b.add(B(-0.04, -0.015, -0.015, 0.4, 0.015, 0.015), M("fwMalH", "#9a6a3a")); b.add(B(0.36, -0.075, -0.055, 0.52, 0.075, 0.055), M("fwMalHead", "#6a4a2e")); for (const x of [0.375, 0.505]) b.add(B(x - 0.01, -0.08, -0.06, x + 0.01, 0.08, 0.06), iron); }
   if (kind === "pointer") { // a museum pointer: a slim pale wooden rod held at its lower end (origin), rising 65 degrees toward +x, a white tip

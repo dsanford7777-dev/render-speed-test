@@ -274,15 +274,17 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       grips: sp ? undefined : [...h1, ...h2],
       fg, wholes: [rockBox(R0, ROCK.h + 0.4)],
       subjects: [["the Rock", add(R0, 0, 0.6, -0.85), 0.3], ["the first patriot", head(M1), 0.25], ["the second patriot", head(M2), 0.25]] }; },
-  // Some took it as a sign: the colonies would split from Britain too.: from high on the other side, a patriot points at the
-  // break, grinning; another raises his tricorn in a cheer
-  sign: (s, f) => { const P1 = SG(2.5, 6.9), P2 = SG(3.2, 6.2);
-    const cam = move({ pos: Sh(5.6, 2.9, 2.4), look: Sh(1.2, 0.8, 7.6) }, { pos: Sh(5.3, 2.9, 2.7), look: Sh(1.2, 0.8, 7.6) }, f, s.a, s.b);
-    return { light: "shore", dof: 0.01, focus: head(P1), cam,
-      people: [P("pat1", P1, "grin", -0.4, { side: { phase: 0, mirror: false, stand: true, point: add(R0, 1.35, ROCK.cut + 0.05, -0.45) } }), P("pat2", P2, "beam", -0.2, { heading: PI - 0.6, wave: 1 })],
-      fg: [{ kind: "rockBot", p: R0 }, { kind: "rockTop", p: add(R0, -0.1, ROCK.cut + 0.2, 0.1), roll: 0.16, tilt: -0.06 }, { kind: "jack", p: SG(1.55, 7.6), w: 0.3 }],
-      wholes: [rockBox(R0, ROCK.h + 0.4)], crop: ["the Rock"],
-      subjects: [["the patriot", head(P1), 0.25], ["the break", add(R0, 0.9, ROCK.cut + 0.1, -0.7), 0.2]] }; },
+  // Some took it as a sign: the colonies would split from Britain too.: eye level, a patriot at each side in front with a gap between them,
+  // both pointing at the Rock behind: split open, its top half jacked up and tilted off the bottom half with a dark wedge between
+  sign: (s, f) => { const P1 = SG(0.8, 4.4), P2 = SG(-0.8, 4.4);
+    const cam = move({ pos: Sh(0.0, 2.4, -1.4), look: Sh(0.0, 0.9, 7.0) }, { pos: Sh(0.0, 2.35, -1.3), look: Sh(0.0, 0.95, 7.0) }, f, s.a, s.b);
+    const br = add(R0, 0, ROCK.cut + 0.3, -0.9);
+    return { light: "shore", dof: 0.01, focus: R0, cam: { ...cam, fov: 55 },
+      people: [P("pat1", P1, "grin", 0, { side: { phase: 0, mirror: true, stand: true, point: add(br, 0.35, 0, 0) } }), P("pat2", P2, "beam", 0, { side: { phase: 0, mirror: false, stand: true, point: add(br, -0.35, 0, 0) } })],
+      fg: [{ kind: "rockBot", p: R0 }, { kind: "rockTop", p: add(R0, -0.35, ROCK.cut + 0.5, 0.05), roll: 0.3, tilt: -0.08 }, { kind: "jack", p: SG(1.1, 7.25), yaw: PI / 2, w: 0.28 }, { kind: "jack", p: SG(-1.45, 7.25), yaw: PI / 2, w: 0.28 },
+        { kind: "pebbles", p: SG(0.0, 2.2), w: 5 }, { kind: "pebbles", p: SG(-1.8, 3.0), w: 2 }, { kind: "pebbles", p: SG(1.9, 2.7), w: 10 }],
+      wholes: [rockBox(R0, ROCK.h + 0.8)], crop: ["the Rock"],
+      subjects: [["the left patriot", head(P1), 0.25], ["the right patriot", head(P2), 0.25], ["the break", add(R0, 0, ROCK.cut + 0.3, -0.8), 0.3]] }; },
   // The bottom half stayed on the shore;: under a grey sky, the bottom half alone in its bed at the water's edge, its pale broken top
   bottom: (s, f) => { const u = u01(s, f), cx = 3.9 + 1.4 * u;
     const cam = move({ pos: Sh(-7.5, 1.9, 5.2), look: Sh(2.1, 0.6, 7.6) }, { pos: Sh(-7.2, 1.9, 5.3), look: Sh(2.1, 0.6, 7.6) }, f, s.a, s.b);
@@ -291,24 +293,30 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       fg: [{ kind: "rockBot", p: R0 }, { kind: "cart", p: SG(cx, 6.6), yaw: 0 }, { kind: "rockChunk", p: add(SG(cx, 6.6), 0, 0.77, 0), s: 0.9 }, { kind: "oxen", p: SG(cx + 4.2, 6.6), yaw: 0 }, { kind: "pebbles", p: SG(-4.6, 6.0), w: 4 }, { kind: "pebbles", p: SG(-4.2, 4.7), w: 5 }],
       wholes: [rockBox(R0, ROCK.cut + 0.1)], crop: ["the bottom half"], likeOk: ["the bottom half"],
       subjects: [["the bottom half", add(R0, 0.3, ROCK.cut, -0.2), 0.3], ["the carriage", add(SG(cx, 6.6), 0, 1.2, 0), 0.3]] }; },
-  // ...half went to the square, under a liberty pole.: the town square: the top half at the foot of the tall liberty pole, its
-  // striped flag high up; two townspeople at it (pill LIBERTY POLE)
-  pole: (s, f) => { const Rt = Tn(POLE.x - 0.3, 0, POLE.z - 0.55), A = Tn(-0.6, 0, 7.9), Wm = Tn(1.0, 0, 8.1);
-    const cam = move({ pos: Tn(0.1, 1.3, 2.9), look: Tn(-0.2, 2.6, 10) }, { pos: Tn(0.0, 1.3, 3.2), look: Tn(-0.2, 2.6, 10) }, f, s.a, s.b);
-    return { light: "town", dof: 0.01, focus: Rt, cam: { ...cam, fov: 58 },
-      people: [P("pat2", A, "smile", 0.4, { heading: PI + 0.6 }), P("woman", Wm, "smile", -0.4, { heading: PI - 0.6 })],
-      fg: [{ kind: "rockChunk", p: Rt }],
-      wholes: [["the Rock's top half", add(Rt, -1.6, 0, -1.0), add(Rt, 1.6, TOPH + 0.1, 1.0)]], crop: ["the Rock's top half"],
-      subjects: [["the top half", add(Rt, 0, TOPH, -0.3), 0.3]] }; },
-  // 60 years later, the top half was paraded to Pilgrim Hall,: July 4, 1834: two men in top hats lead the carriage with the top
-  // half on it along the road toward Pilgrim Hall's columns (pill PILGRIM HALL / 1834)
-  parade: (s, f) => { const u = u01(s, f), cx = -44 - 2.2 * u, Cz = 1.0, M1 = Tn(cx - 2.6, 0, Cz - 0.4), M2 = Tn(cx - 2.6, 0, Cz + 0.5), p2 = ph(f, 0.05);
-    const cam = move({ pos: Tn(cx - 0.4, 1.7, Cz - 7.4), look: Tn(cx - 2.6, 2.0, Cz + 6) }, { pos: Tn(cx - 0.6, 1.7, Cz - 7.2), look: Tn(cx - 2.8, 2.0, Cz + 6) }, f, s.a, s.b);
-    return { light: "town", dof: 0.01, focus: M1, cam: { ...cam, fov: 55 },
-      people: [P("march1", M1, "smile", 0, { side: { phase: p2, mirror: true, stride: 0.6, carry: Tn(cx - 2.3, 0.68, Cz - 0.05) } }), P("march2", M2, "smile", 0, { side: { phase: (p2 + 0.5) % 1, mirror: true, stride: 0.6, carry: Tn(cx - 2.3, 0.68, Cz + 0.05) } })],
-      fg: [{ kind: "cart", p: Tn(cx, 0, Cz), yaw: PI }, { kind: "rockChunk", p: Tn(cx, 0.77, Cz), s: 0.9 }],
-      wholes: [hallBox], crop: ["Pilgrim Hall"],
-      subjects: [["the carriage", Tn(cx, 1.2, Cz - 0.8), 0.3], ["the first marcher", head(M1), 0.25], ["Pilgrim Hall", Tn(HALL.x + HALL.w / 2 - 2, 4.5, HALL.z - HALL.d / 2), 1.0]] }; },
+  // ...half went to the square, under a liberty pole.: the town square: the whole pole with its crosstree, striped flag and red liberty
+  // cap in frame, the top half at its foot; a townsman points at the Rock, a woman sets her hands on it (pill LIBERTY POLE)
+  pole: (s, f) => { const Rt = Tn(POLE.x - 0.3, 0, POLE.z - 0.55), A = Tn(2.15, 0, 9.4), Wm = Tn(-1.45, 0, 10.5), u = u01(s, f);
+    const cam = move({ pos: Tn(0.1, 1.7, 1.0), look: Tn(0.0, 1.25, 10) }, { pos: Tn(0.0, 1.7, 1.5), look: Tn(0.0, 1.25, 10) }, f, s.a, s.b);
+    const hw: V3[] = [add(Rt, -0.75, 0.9, 0.6), add(Rt, -1.05, 0.85, 0.55)];
+    return { light: "town", dof: 0.01, focus: Rt, cam: { ...cam, fov: 62 },
+      people: [P("pat2", A, "smile", 0, { side: { phase: 0, mirror: true, stand: true, point: add(Rt, 1.0, 0.92, -0.45) } }), P("woman", Wm, "smile", 0, { heading: PI, hw })],
+      fg: [{ kind: "rockChunk", p: Rt }, { kind: "cap", p: Tn(POLE.x, POLE.h + 0.22, POLE.z), s: 1.9 },
+        { kind: "pebbles", p: Tn(0.6, 0, 4.0), w: 3 }, { kind: "pebbles", p: Tn(-1.4, 0, 5.2), w: 8 }],
+      grips: hw,
+      wholes: [["the Rock's top half", add(Rt, -1.8, 0, -1.0), add(Rt, 1.8, TOPH + 0.5, 1.0)], ["the pole", Tn(POLE.x - 0.4, 0, POLE.z - 0.3), Tn(POLE.x + 2.1, POLE.h + 0.9, POLE.z + 0.3)]], crop: ["the Rock's top half"],
+      subjects: [["the top half", add(Rt, 0, TOPH, -0.3), 0.3], ["the townsman", head(A), 0.25], ["the woman", head(Wm), 0.25]] }; },
+  // 60 years later, the top half was paraded to Pilgrim Hall,: July 4, 1834: from the road's side, an ox team draws the carriage with the
+  // top half on it toward Pilgrim Hall (whole, far ahead); a drummer and a flag-bearer in top hats march behind it (pill PILGRIM HALL / 1834)
+  parade: (s, f) => { const u = u01(s, f), cx = -34.8 - 1.2 * u, Z = 1.2, p2 = ph(f, 0.05), D = Tn(cx + 2.6, 0, Z - 0.9), F = Tn(cx + 2.9, 0, Z + 0.9);
+    const cam = move({ pos: Tn(-26, 1.4, -7), look: Tn(-48.34, 4.1, 13.0) }, { pos: Tn(-26.8, 1.4, -6.6), look: Tn(-49.53, 4.1, 12.97) }, f, s.a, s.b);
+    const drum: V3 = add(D, -0.3, 0.86, -0.1), dh: V3[] = [add(drum, -0.12, 0.3, 0.0), add(drum, 0.04, 0.3, 0.0)], fp: V3 = add(F, -0.36, 0, -0.1);
+    return { light: "town", dof: 0.01, focus: head(D), cam: { ...cam, fov: 64 },
+      people: [P("march1", D, "smile", 0, { side: { phase: p2, mirror: true, stride: 0.6, carry: dh[0], carry2: dh[1] } }), P("march2", F, "smile", 0, { side: { phase: (p2 + 0.5) % 1, mirror: true, stride: 0.6, carry: add(fp, 0, 1.02, 0), carry2: add(fp, 0, 1.42, 0) } })],
+      fg: [{ kind: "cart", p: Tn(cx, 0, Z), yaw: PI }, { kind: "rockChunk", p: Tn(cx, 0.77, Z), s: 1.08 }, { kind: "oxen", p: Tn(cx - 3.9, 0, Z), yaw: PI },
+        { kind: "drum", p: drum }, { kind: "flagp", p: fp }, { kind: "pebbles", p: Tn(cx + 2.4, 0, -2.6), w: 4 }, { kind: "pebbles", p: Tn(cx - 1.6, 0, -2.4), w: 9 }, { kind: "pebbles", p: Tn(cx - 5.2, 0, -2.5), w: 6 }, { kind: "pebbles", p: Tn(-28.6, 0, -4.4), w: 7 }, { kind: "pebbles", p: Tn(-30.2, 0, -3.5), w: 12 }, { kind: "pebbles", p: Tn(-27.0, 0, -5.4), w: 14 }],
+      grips: [...dh, add(fp, 0, 1.02, 0), add(fp, 0, 1.42, 0)],
+      wholes: [hallBox, ["the carriage", Tn(cx - 5.8, 0, Z - 1.3), Tn(cx + 1.6, 2.3, Z + 1.3)]], crop: ["Pilgrim Hall"],
+      subjects: [["the carriage", Tn(cx, 1.2, Z - 0.8), 0.3], ["the drummer", head(D), 0.25], ["the flag-bearer", head(F), 0.25], ["Pilgrim Hall", Tn(HALL.x + HALL.w / 2 - 2, 4.5, HALL.z - HALL.d / 2), 1.0]] }; },
   // ...and the story goes it fell off the cart.: close: the carriage stopped and tipped, the top half lying on the road beside it,
   // the two marchers staring at it
   fell: (s, f) => { const cx = -47, Cz = 1.0, M1 = Tn(cx - 1.4, 0, Cz - 1.9), M2 = Tn(cx - 0.2, 0, Cz - 2.3), Rk = Tn(cx + 0.3, 0, Cz - 1.6);
@@ -390,8 +398,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
  *  aim up or down, z widens the lens */
 const TRIM: Record<string, { dx?: number; dy?: number; z?: number; like?: string[] }> = {
   hookA: { dy: 0.12, z: 1.2 }, hookB: { dy: -0.05 }, twomen: { z: 1.15 }, wharf: { dx: -0.6, like: ["the Rock"] }, elder: { dy: 0.3 },
-  bottom: { dy: 0.1 }, fell: { z: 1.25, dx: 0.4 }, parade: { z: 1.2, dx: -0.4, like: ["Pilgrim Hall"] }, back: { z: 1.15, like: ["the canopy"] }, carve: { dy: -0.15, dx: 0.25 }, after: { dy: -1.0 }, chip: { like: ["the top half"] }, sign: { dy: -0.25, like: ["the Rock"] },
-  names: { z: 1.3 }, lift: { like: ["the Rock"] }, reunite: { like: ["the Rock"] }, pole: { dy: -1.45, like: ["the Rock's top half"] },
+  bottom: { dy: 0.1 }, fell: { z: 1.25, dx: 0.4 }, parade: { like: ["Pilgrim Hall", "the carriage"] }, back: { z: 1.15, like: ["the canopy"] }, carve: { dy: -0.15, dx: 0.25 }, after: { dy: -1.0 }, chip: { like: ["the top half"] }, sign: { like: ["the Rock"] },
+  names: { z: 1.3 }, lift: { like: ["the Rock"] }, reunite: { like: ["the Rock"] }, pole: { like: ["the Rock's top half"] },
 };
 const trim = (st: St3, g: string): St3 => { const t = TRIM[g]; if (!t) return st; const c = st.cam, r = camRight(c), dx = t.dx ?? 0;
   const pos = add(c.pos, r[0] * dx, 0, r[2] * dx), look = add(c.look, r[0] * dx, t.dy ?? 0, r[2] * dx);
@@ -424,8 +432,8 @@ export const ITEMS = (): Item[] => ([
   { key: "1741", kind: "pill", text: "1741", f0: G("in 1741"), f1: B("wharf"), y: 21, size: 90 },
   { key: "faunce", kind: "pill", text: "THOMAS FAUNCE", sub: "CHURCH ELDER", f0: S("elder"), f1: B("elder"), y: 21, size: 80 },
   { key: "1774", kind: "pill", text: "1774", f0: G("in 1774"), f1: G("teams of"), y: 21, size: 90 },
-  { key: "pole", kind: "pill", text: "LIBERTY POLE", f0: G("under a liberty"), f1: B("pole"), y: 21, size: 80 },
-  { key: "hall", kind: "pill", text: "PILGRIM HALL", sub: "1834", f0: S("parade"), f1: B("parade"), y: 21, size: 80 },
+  { key: "pole", kind: "pill", text: "LIBERTY POLE", x: 77, f0: G("under a liberty"), f1: B("pole"), y: 21, size: 44 },
+  { key: "hall", kind: "pill", text: "PILGRIM HALL", sub: "1834", f0: S("parade"), f1: B("parade"), y: 12, size: 80 },
   { key: "400", kind: "pill", text: "400 POUNDS", f0: G("one 400-pound"), f1: B("doorstep"), y: 21, size: 90 },
   { key: "1880", kind: "pill", text: "1880", f0: S("back"), f1: B("back"), y: 21, size: 90 },
   { key: "carved", kind: "pill", text: "CARVED IN 1880", f0: S("carve"), f1: B("carve"), y: 21, size: 80 },
