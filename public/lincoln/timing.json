@@ -1322,7 +1322,7 @@
    "key": "marble",
    "kind": "pill",
    "text": "MARBLE SARCOPHAGUS",
-   "f0": 750,
+   "f0": 725,
    "f1": 776
   },
   {
@@ -1378,7 +1378,7 @@
    "key": "lindley",
    "kind": "pill",
    "text": "FLEETWOOD LINDLEY",
-   "f0": 1597,
+   "f0": 1554,
    "f1": 1618
   },
   {

@@ -349,9 +349,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["Fleetwood Lindley", head(O), 0.25], ["the drawing", h.card.p, 0.05]] }; },
   // Would you have wanted that last look?: the old man on the front walk of his house, smiling (the end card: the mascot walks in
   // at the left and smacks Subscribe; he stands right of middle, face near 50 %, between two houses so none is cut)
-  end: (s, f) => { const O = Vg(8.4, 0, 3.0);
-    const cam = move({ pos: Vg(8.76, 1.75, -1.7), look: Vg(8.76, 1.5, 6) }, { pos: Vg(8.76, 1.75, -1.45), look: Vg(8.76, 1.5, 6) }, f, s.a, s.b);
-    return { light: "today", dof: 0.03, focus: head(O), cam,
+  end: (s, f) => { const O = Vg(8.65, 0, 3.0);
+    const cam = move({ pos: Vg(8.9, 1.75, -1.7), look: Vg(8.9, 1.5, 6) }, { pos: Vg(8.9, 1.75, -1.45), look: Vg(8.9, 1.5, 6) }, f, s.a, s.b);
+    return { light: "today", flatSun: true, dof: 0.03, focus: head(O), cam,
       people: [P("oldfleet", O, "smile", 0.3, { heading: PI })],
       subjects: [["Fleetwood Lindley", head(O), 0.25]] }; },
 };
@@ -394,7 +394,7 @@ export const ITEMS = (): Item[] => ([
   { key: "freed", kind: "pill", text: "+ THE ENGRAVER FREED", f0: S("freed"), f1: B("freed"), y: 21, size: 72 },
   { key: "night", kind: "pill", text: "ELECTION NIGHT", sub: "Nov. 7, 1876", f0: G("on election"), f1: B("election"), y: 21, size: 80 },
   { key: "ss", kind: "pill", text: "SECRET SERVICE", sub: "informer", f0: G("a secret"), f1: B("informer"), y: 21, size: 80 },
-  { key: "marble", kind: "pill", text: "MARBLE SARCOPHAGUS", f0: G("the marble"), f1: B("crack"), y: 21, size: 72 },
+  { key: "marble", kind: "pill", text: "MARBLE SARCOPHAGUS", f0: S("crack"), f1: B("crack"), y: 21, size: 72 },
   { key: "shot", kind: "pill", text: "ACCIDENTAL SHOT", f0: G("pistol went"), f1: B("shot"), y: 21, size: 80 },
   { key: "caught", kind: "pill", text: "CAUGHT", sub: "10 days later", f0: S("caught"), f1: B("caught"), y: 21, size: 90 },
   { key: "charged", kind: "pill", text: "NOT CHARGED FOR THE BODY", f0: S("charged"), f1: B("charged"), y: 21, size: 66 },
@@ -402,7 +402,7 @@ export const ITEMS = (): Item[] => ([
   { key: "empty", kind: "pill", text: "EMPTY SARCOPHAGUS", f0: G("at an empty"), f1: B("empty"), y: 21, size: 72 },
   { key: "robert", kind: "pill", text: "ROBERT TODD LINCOLN", sub: "son", f0: G("his son"), f1: B("robert"), y: 21, size: 72 },
   { key: "1901", kind: "pill", text: "SEPT. 26, 1901", sub: "last look", f0: S("opened"), f1: B("opened"), y: 21, size: 80 },
-  { key: "lindley", kind: "pill", tail: true, tailPx: 100, text: "FLEETWOOD LINDLEY", f0: G("fleetwood"), f1: G("whose father"), y: 21, size: 72 },
+  { key: "lindley", kind: "pill", tail: true, tailPx: 100, text: "FLEETWOOD LINDLEY", f0: S("boy"), f1: G("whose father"), y: 21, size: 72 },
   { key: "1963", kind: "pill", text: "1963", f0: G("until 1963"), f1: G("person known"), y: 21, size: 90 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   .map((i) => ({ ...i, f0: Math.max(i.f0, shotAt(i.f1 - 1).a) })).map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }))
