@@ -337,17 +337,17 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the father", head(Jo), 0.25], ["the official", head(Of), 0.25]] }; },
   // Watching was a teenage boy, Fleetwood Lindley,: the boy beside his father at the coffin, the father's hand on his shoulder;
   // then closer on the boy (pill FLEETWOOD LINDLEY over him)
-  boy: (s, f) => { const By = Rm(1.62, 0, -1.55), Jo = Rm(1.12, 0, -1.4), cut = innerCuts("boy")[0], late = f >= cut;
-    const cam = late ? std({ a: cut, b: s.b }, f, L3(By, Jo, 0.3), 0, 3.3, 0, 0.8, 1.15) : std({ a: s.a, b: cut }, f, L3(By, Jo, 0.4), 0, 3.6, 0.2, 1.3, 1.5);
+  boy: (s, f) => { const By = Rm(1.72, 0, -1.55), Jo = Rm(1.16, 0, -1.78), cut = innerCuts("boy")[0], late = f >= cut;
+    const cam = late ? std({ a: cut, b: s.b }, f, L3(By, Jo, 0.42), 0, 3.3, 0, 0.8, 1.15) : std({ a: s.a, b: cut }, f, L3(By, Jo, 0.5), 0, 3.6, 0.2, 1.3, 1.5);
     return { light: "crypt01", lampAt: Rm(0, 3.0, -2.2), closeup: late, dof: 0.04, focus: head(By, 1.0), cam,
-      people: [P("boy", By, "sad", 0.3, { heading: PI, headTilt: 0.12 }), P("joseph", Jo, "sad", -0.3, { heading: PI, hw: [Rm(1.46, 0.9, -1.55)] })],
+      people: [P("boy", By, "sad", 0.3, { heading: PI, headTilt: 0.12 }), P("joseph", Jo, "sad", -0.3, { heading: PI, hw: [Rm(1.6, 0.84, -1.85)] })],
       fg: [{ kind: "rug", p: Rm(1.4, 0, -2.0), w: 3.4 }, { kind: "coffin", p: Rm(-1.3, 0.7, -1.1) }, { kind: "trestle", p: Rm(-0.6, 0, -1.1), yaw: PI / 2 }, { kind: "trestle", p: Rm(-2.0, 0, -1.1), yaw: PI / 2 }],
       subjects: [["the boy", head(By, 1.0), 0.2], ["the father", head(Jo), 0.25]] }; },
   // He lived until 1963: Fleetwood Lindley as an old man in his parlour holds up a framed drawing of the tomb, a gentle smile
   // (pill 1963); then closer
   old: (s, f) => { const O = Rm(0.3, 0, 2.0), cut = innerCuts("old")[0], late = f >= cut;
     const cam = late ? std({ a: cut, b: s.b }, f, add(O, 0.25, 0, 0), -0.35, 2.4, 0.15, 1.3) : std({ a: s.a, b: cut }, f, add(O, -0.14, 0, 0), 0.3, 3.5, 0.3, 1.2);
-    const h = held(cam, O, "framed", late ? HOLD - 0.2 : HOLD - 0.35);
+    const h = held(cam, O, "framed", late ? HOLD - 0.33 : HOLD - 0.55);
     return { light: "parlor", closeup: late, dof: 0.04, focus: head(O), cam,
       people: [P("oldfleet", O, "smile", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
       fg: [{ kind: "rug", p: Rm(0.3, 0, 0.9), w: 2.6 }],
@@ -386,7 +386,7 @@ export const whipAt = (s: ShotDef, f: number) => { const inner = innerCuts(s.g);
 
 
 // ---------------- labels: every text is listed as verified in factcheck.md ("On-screen text") ----------------
-export type Item = { strike?: boolean; noPop?: boolean; tail?: boolean; tailPx?: number; x?: number; key: string; kind: "stamp" | "pill" | "call"; text: string; sub?: string; f0: number; f1: number; y: number; rot?: number; bg?: string; fg?: string; size?: number };
+export type Item = { strike?: boolean; noPop?: boolean; tail?: boolean; tailPx?: number; tailX?: number; x?: number; key: string; kind: "stamp" | "pill" | "call"; text: string; sub?: string; f0: number; f1: number; y: number; rot?: number; bg?: string; fg?: string; size?: number };
 const B = (g: string) => SHOTS.find((x) => x.g === g)!.b;
 const S = (g: string) => SHOTS.find((x) => x.g === g)!.a;
 /** the sub line's size */
@@ -407,7 +407,7 @@ export const ITEMS = (): Item[] => ([
   { key: "empty", kind: "pill", text: "EMPTY SARCOPHAGUS", f0: S("empty"), f1: B("empty"), y: 21, size: 72 },
   { key: "robert", kind: "pill", text: "ROBERT TODD LINCOLN", sub: "son", f0: G("his son"), f1: B("robert"), y: 21, size: 72 },
   { key: "1901", kind: "pill", text: "SEPT. 26, 1901", sub: "last look", f0: S("opened"), f1: B("opened"), y: 21, size: 80 },
-  { key: "lindley", kind: "pill", tail: true, tailPx: 100, text: "FLEETWOOD LINDLEY", f0: S("boy"), f1: G("whose father"), y: 21, size: 72 },
+  { key: "lindley", kind: "pill", tail: true, tailPx: 280, tailX: -115, text: "FLEETWOOD LINDLEY", f0: S("boy"), f1: G("whose father"), y: 28, size: 72 },
   { key: "1963", kind: "pill", text: "1963", f0: G("until 1963"), f1: G("person known"), y: 21, size: 90 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   .map((i) => ({ ...i, f0: Math.max(i.f0, shotAt(i.f1 - 1).a) })).map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }))

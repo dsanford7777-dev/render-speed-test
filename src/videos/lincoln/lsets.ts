@@ -232,9 +232,9 @@ export function buildRoom(): RoomSet {
     for (const sx of [1.7, 2.5]) b.add(B(ox + sx, 0.45, 2.7, ox + sx + 0.1, 0.75, 3.5), M("lnChair", "#4e604e"));
     b.add(B(ox - 2.5, 0, 3.0, ox - 1.9, 0.7, 3.6), M("lnSideT", "#5a3a22")); b.add(new THREE.CylinderGeometry(0.06, 0.1, 0.4, 12).translate(ox - 2.2, 0.9, 3.3), M("lnLampB", "#c89a40"));
     b.add(new THREE.CylinderGeometry(0.16, 0.24, 0.26, 16, 1, true).translate(ox - 2.2, 1.22, 3.3), lam("lnShade", () => ({ color: "#efe2c2", emissive: new THREE.Color("#4a3a20"), side: THREE.DoubleSide })));
-    for (const [x, w] of [[-0.9, 0.8], [0.6, 0.6]] as [number, number][]) b.add(B(ox + x - w / 2 - 0.05, 1.7, z1 - 0.05, ox + x + w / 2 + 0.05, 2.35, z1 - 0.01), M("stPicF", "#3a2416"));
+    for (const [x, w] of [[-0.78, 0.55], [0.95, 0.6]] as [number, number][]) b.add(B(ox + x - w / 2 - 0.05, 1.9, z1 - 0.05, ox + x + w / 2 + 0.05, 2.55, z1 - 0.01), M("stPicF", "#3a2416"));
     b.build(R, true);
-    for (const [x, w] of [[-0.9, 0.8], [0.6, 0.6]] as [number, number][]) { const pic = new THREE.Mesh(new THREE.PlaneGeometry(w, 0.55), lam("stPic", () => ({ map: roomInTex() }))); pic.rotation.y = Math.PI; pic.position.set(ox + x, 2.025, z1 - 0.06); R.add(pic); } }
+    for (const [x, w] of [[-0.78, 0.55], [0.95, 0.6]] as [number, number][]) { const pic = new THREE.Mesh(new THREE.PlaneGeometry(w, 0.55), lam("stPic", () => ({ map: roomInTex() }))); pic.rotation.y = Math.PI; pic.position.set(ox + x, 2.225, z1 - 0.06); R.add(pic); } }
   const lamp = new THREE.PointLight("#ffe2b0", 4, 12, 1.4); lamp.position.set(ox, 3.2, 0.4); G.add(lamp);
   const win = new THREE.PointLight("#e8f0ff", 6, 14, 1.2); win.position.set(ox + W / 2 - 0.8, 2.2, -0.9); G.add(win);
   noInk(G); return { group: G, ceilM, dress, plain, stone, crypt, sarc, sarcLid: sarcLid!, sarcEnd: sarcEnd!, floorWhole, floorPit, pit, fill: fill!, cage, lamp, win };
