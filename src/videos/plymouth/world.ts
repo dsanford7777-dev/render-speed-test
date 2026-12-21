@@ -75,7 +75,7 @@ export const OUT: Record<string, Who> = {
   worker: who({ jacket: "#2e3e5a", pants: "#3a3630", boots: "#1e1812", hat: "cap", cap: "#6a4a2e", skin: "#f0caa4", hair: "#2a1e16", buttons: "#2e3e5a", sleeve: "#2e3e5a", shirt: "#d8d0c0" } as Outfit, 9119, "worker"),
   // visitors of 1880: a man in a grey frock coat and a black top hat; a woman in a lilac dress and a black bonnet
   vman: who({ jacket: "#6a6a70", pants: "#3a3a40", boots: "#141418", hat: "tophat", cap: "#1e1a1e", hatLevel: true, browUnderBrim: true, skin: "#eec4a0", hair: "#5a3a24", moustache: "#5a3a24", buttons: "#6a6a70", sleeve: "#6a6a70", shirt: "#f4f0e6", tie: "#1e1e26" } as Outfit, 9120, "vman"),
-  vwoman: who(H({ jacket: "#8a6a9a", pants: "#8a6a9a", dress: "#8a6a9a", boots: "#1e1812", hat: "bonnet", cap: "#1e1a1e", hair: "#3a2414", browCol: "#3a2414", skin: "#f2cca8", buttons: "#8a6a9a", shirt: "#efe8d8", sleeve: "#8a6a9a" }) as Outfit, 9121, "vwoman"),
+  vwoman: who(H({ jacket: "#e8dcc0", pants: "#5a3a7a", dress: "#5a3a7a", boots: "#1e1812", hat: "bonnet", cap: "#1e1a1e", hair: "#3a2414", browCol: "#3a2414", skin: "#f2cca8", buttons: "#e8dcc0", shirt: "#efe8d8", sleeve: "#e8dcc0" }) as Outfit, 9121, "vwoman"),
   // a fisherman strolling past the Rock in 1700s shirtsleeves, a wool waistcoat and a knitted cap
   fisher: who({ jacket: "#8a7a5a", pants: "#4a4a52", boots: "#3a2a1e", hat: "cap", cap: "#4a5a6a", skin: "#e8bc96", hair: "#3a2a1e", braces: "#5a3a22", sleeve: "#e8e0cc", buttons: "#8a7a5a", shirt: "#e8e0cc" } as Outfit, 9122, "fisher"),
   man: who({ jacket: "#5a5a5a", pants: "#5a5a5a", boots: "#2a1e18", hat: "hair", hair: "#3a2a20" } as Outfit, 999, "man"),

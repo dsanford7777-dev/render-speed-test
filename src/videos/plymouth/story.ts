@@ -209,7 +209,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("town1", T1, "smile", 0.4, { heading: PI + 0.4, side: { phase: 0, mirror: true, stand: true, point: add(R0, 0.6, 0.9, -0.9) } }), P("town2", T2, "smile", -0.3, { heading: PI - 0.3, hw: h.hw })], cards: [h.card], grips: h.grips,
       fg: [{ kind: "rock", p: R0 }, { kind: "stakes", p: SG(0.0, 6.6), yaw: 0 }, { kind: "timbers", p: SG(0.15, 3.9), yaw: 0.5, w: 1.6, s: 0.6 }, { kind: "pebbles", p: SG(-1.2, 2.5), w: 3 }],
       wholes: [rockBox()], crop: ["the Rock"],
-      subjects: [["the townsman", head(T1), 0.25], ["the plan", h.card.p, 0.05], ["the Rock", add(R0, 0, 0.7, -0.9), 0.3]] }; },
+      subjects: [["the townsman", head(T1), 0.25], ["the plan", h.card.p, 0.05], ["the Rock", add(R0, -0.5, 0.7, -0.9), 0.3]] }; },
   // So a church elder in his nineties, Thomas Faunce,: close on old Elder Faunce in his carrying chair, held up on its poles
   // (pill THOMAS FAUNCE / church elder)
   elder: (s, f) => { const C = SG(6.0, 3.0), up = 0.22, Fc: V3 = add(C, 0, up + 0.56, -0.02);
@@ -424,31 +424,33 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       grips: [hg, ml],
       wholes: [rockBox()], crop: ["the Rock", "the canopy"], likeOk: ["the Rock"],
       subjects: [["the date", add(R0, 0, 0.4, -0.95), 0.2], ["the stonecutter", head(C1, 1.0), 0.25]] }; },
-  // 260 years after the landing.: from the front-east, a little higher, mid-distance: the Rock with its date under the front arch,
-  // a couple of 1880 visitors beside it, looking at it
-  after: (s, f) => { const Vm = SG(0.85, 3.7), Vw = SG(1.5, 3.4), px = (x: number, z: number, w: number): { kind: string; p: V3; w: number; s: number } => ({ kind: "pebbles", p: SG(x, z), w, s: 0.5 });
-    const cam = move({ pos: Sh(1.0, 2.1, -3.8), look: Sh(0.2, 0.35, 8.2) }, { pos: Sh(0.9, 2.1, -3.2), look: Sh(0.2, 0.35, 8.2) }, f, s.a, s.b);
-    return { light: "shore", canopy: true, flatSun: true, dof: 0.01, focus: R0, cam: { ...cam, fov: 56 },
-      people: [P("vman", Vm, "smile", 0.4, { heading: PI + 0.9 }), P("vwoman", Vw, "smile", 0.4, { heading: PI + 0.9 })],
-      fg: [{ kind: "rock1620", p: R0, w: 4 }, px(0.6, 1.4, 3), px(2.2, 1.0, 6), px(-1.0, 1.8, 9), px(1.2, 0.0, 12), px(-0.4, -0.2, 15), px(2.4, 2.4, 18), px(-1.6, 0.8, 21), px(0.3, 2.8, 24)],
-      wholes: [], crop: ["the canopy"], likeOk: ["the canopy", "the Rock"],
+  // 260 years after the landing.: the whole 1867 canopy from the road, a little off the front axis and above the visitors: the Rock with its
+  // date under the front arch, a couple of 1880 visitors in front of it, turned toward it, smiling (the canopy is whole: no edge cuts it)
+  after: (s, f) => { const px = (x: number, z: number, w: number): { kind: string; p: V3; w: number; s: number } => ({ kind: "pebbles", p: SG(x, z), w, s: 0.5 });
+    const Vm = SG(1.2, R0[2] - 6.4), Vw = SG(-1.05, R0[2] - 6.4);
+    const cam = move({ pos: Sh(0.1, 1.4, R0[2] - 14.4), look: Sh(0.1, 1.45, R0[2]) }, { pos: Sh(0.1, 1.4, R0[2] - 13.6), look: Sh(0.1, 1.45, R0[2]) }, f, s.a, s.b);
+    return { light: "shore", canopy: true, flatSun: true, dof: 0.01, focus: R0, cam: { ...cam, fov: 62 },
+      people: [P("vman", Vm, "smile", 0.4, { heading: PI + 0.45 }), P("vwoman", Vw, "smile", 0.4, { heading: PI - 0.45 })],
+      fg: [{ kind: "rock1620", p: R0, w: 4 }, px(0.6, -2.6, 3), px(-0.6, -1.4, 6), px(1.0, -0.2, 9), px(-1.2, 0.8, 12), px(0.4, 1.8, 15), px(1.6, -3.4, 18), px(-1.8, -2.8, 21), px(-0.2, 3.2, 24)],
+      wholes: [canopyBox], crop: [], likeOk: ["the canopy", "the Rock"],
       subjects: [["the dated Rock", add(R0, 0, 0.4, -0.95), 0.3], ["the visitor", head(Vm), 0.25]] }; },
   // So did a Pilgrim ever really step on it? What do you think?: back to the Pilgrim beside the Rock on the open shore, friendly,
   // right of centre; the mascot walks in on the sand at the left and smacks Subscribe (the end card)
-  end: (s, f) => { const Pg = SG(0.65, 5.9);
-    const cam = move({ pos: Sh(0.6, 4.0, 0.7), look: Sh(1.2, 0.13, 8.2) }, { pos: Sh(0.6, 4.0, 1.4), look: Sh(1.2, 0.13, 8.2) }, f, s.a, s.b);
-    return { light: "shore", dof: 0.01, focus: head(Pg), cam,
+  end: (s, f) => { const Pg = SG(-0.4, 5.9), px = (x: number, z: number, w: number): { kind: string; p: V3; w: number; s: number } => ({ kind: "pebbles", p: SG(x, z), w, s: 0.5 });
+    const cam = move({ pos: Sh(-0.8, 4.0, 0.7), look: Sh(-0.2, 0.13, 8.2) }, { pos: Sh(-0.8, 4.0, 1.4), look: Sh(-0.2, 0.13, 8.2) }, f, s.a, s.b);
+    return { light: "shore", flatSun: true, dof: 0.01, focus: head(Pg), cam, likeOk: ["the Rock"],
       people: [P("pilgrim", Pg, "smile", 0.3, { heading: PI })],
-      fg: [{ kind: "rock", p: R0 }],
+      fg: [{ kind: "rock", p: R0 }, px(0.3, 4.8, 3), px(2.4, 4.6, 6), px(-1.8, 4.9, 9), px(1.4, 5.5, 12), px(-0.6, 5.6, 15), px(3.0, 5.2, 18)],
+      wholes: [["the Rock", add(R0, -1.45, 0, -0.5), add(R0, 1.45, ROCK.h, 0.5)]],
       subjects: [["the Pilgrim", head(Pg), 0.25], ["the Rock", add(R0, -0.4, 0.95, -0.3), 0.3]] }; },
 };
 
 /** framing trims from the local framing check: dx slides the camera sideways (metres, + = to its right), dy moves only its
  *  aim up or down, z widens the lens */
 const TRIM: Record<string, { dx?: number; dy?: number; z?: number; like?: string[] }> = {
-  hookA: { dy: 0.12, z: 1.2 }, hookB: { dy: -0.05 }, twomen: { z: 1.15 }, wharf: { dx: -0.6, like: ["the Rock"] }, elder: { dy: 0.3 },
+  hookA: { dy: 0.12, z: 1.2 }, hookB: { dy: -0.05 }, twomen: { z: 1.15 }, wharf: { dx: -0.3, like: ["the Rock"] }, elder: { dy: 0.3 },
   bottom: { dy: 0.1 }, fell: { z: 1.25, dx: 0.4 }, parade: { like: ["Pilgrim Hall", "the carriage"] }, chip: { like: ["the top half"] }, sign: { like: ["the Rock"] },
-  names: { z: 1.2 }, lift: { like: ["the Rock"] }, reunite: { like: ["the Rock"] }, pole: { like: ["the Rock's top half"] }, end: { dy: 0.12 },
+  names: { z: 1.2 }, lift: { like: ["the Rock"] }, reunite: { like: ["the Rock"] }, pole: { like: ["the Rock's top half"] }, end: { dy: 0.12, z: 1.1 },
 };
 const trim = (st: St3, g: string): St3 => { const t = TRIM[g]; if (!t) return st; const c = st.cam, r = camRight(c), dx = t.dx ?? 0;
   const pos = add(c.pos, r[0] * dx, 0, r[2] * dx), look = add(c.look, r[0] * dx, t.dy ?? 0, r[2] * dx);
