@@ -224,7 +224,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = move({ pos: Rm(0.0, 1.5, -5.0), look: Rm(0.25, 1.05, 0.0) }, { pos: Rm(0.0, 1.5, -4.6), look: Rm(0.25, 1.05, 0.0) }, f, s.a, s.b);
     return { light: "po", dof: 0.04, focus: add(M0, 0, 1.5, 0), cam,
       people: [P("martin", M0, "smile", 0, { side: { phase: 0, mirror: false, stand: true, carry: hand } })],
-      fg: [{ kind: "wdesk", p: D, s: 1.2 }, { kind: "quill", p: hand }, { kind: "stack", p: add(D, 0.26, top, -0.05), s: 1.2 }, { kind: "pile", p: Rm(0.45, 0, -1.0), w: 1.05 }, { kind: "pile", p: Rm(-0.55, 0, -0.8), w: 0.9 }],
+      fg: [{ kind: "wdesk", p: D, s: 1.2 }, { kind: "quill", p: add(D, -0.112, top + 0.006, -0.2) }, { kind: "stack", p: add(D, 0.26, top, -0.05), s: 1.2 }, { kind: "pile", p: Rm(0.45, 0, -1.0), w: 1.05 }, { kind: "pile", p: Rm(-0.55, 0, -0.8), w: 0.9 }],
       cards: [{ kind: "letter", p: add(D, -0.1, top + 0.004, -0.2), spin: 0, s: 1, flat: true }],
       subjects: [["Martin", add(M0, 0, 1.55, 0), 0.25]] }; },
   // Then Ripley's Believe It or Not put the little post office in newspapers nationwide.: a man in an overcoat and fedora reads
