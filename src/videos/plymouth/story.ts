@@ -305,10 +305,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the bottom half", add(R0, 0.3, ROCK.cut, -0.2), 0.3], ["the carriage", add(C, 0, 1.2, 0), 0.3]] }; },
   // ...half went to the square, under a liberty pole.: the town square: the whole pole with its crosstree, striped flag and red liberty
   // cap in frame, the top half at its foot; a townsman points at the Rock, a woman sets her hands on it (pill LIBERTY POLE)
-  pole: (s, f) => { const Rt = Tn(POLE.x - 0.3, 0, POLE.z - 0.55), A = Tn(2.15, 0, 9.4), Wm = Tn(-1.45, 0, 10.5), u = u01(s, f);
+  pole: (s, f) => { const Rt = Tn(POLE.x - 0.3, 0, POLE.z - 0.55), A = Tn(2.15, 0, 9.4), Wm = Tn(-1.25, 0, 10.5), u = u01(s, f);
     const cam = move({ pos: Tn(0.1, 1.7, 1.0), look: Tn(0.0, 1.25, 10) }, { pos: Tn(0.0, 1.7, 1.5), look: Tn(0.0, 1.25, 10) }, f, s.a, s.b);
-    const hw: V3[] = [add(Rt, -0.75, 0.9, 0.6), add(Rt, -1.05, 0.85, 0.55)];
-    return { light: "town", dof: 0.01, focus: Rt, cam: { ...cam, fov: 62 },
+    const hw: V3[] = [add(Rt, -0.5, 0.6, 0.62), add(Rt, -0.8, 0.55, 0.55)];
+    return { light: "town", flatSun: true, dof: 0.01, focus: Rt, cam: { ...cam, fov: 62 },
       people: [P("pat2", A, "smile", 0, { side: { phase: 0, mirror: true, stand: true, point: add(Rt, 1.0, 0.92, -0.45) } }), P("woman", Wm, "smile", 0, { heading: PI, hw })],
       fg: [{ kind: "rockChunk", p: Rt }, { kind: "cap", p: Tn(POLE.x, POLE.h + 0.22, POLE.z), s: 1.9 },
         { kind: "pebbles", p: Tn(0.6, 0, 4.0), w: 3 }, { kind: "pebbles", p: Tn(-1.4, 0, 5.2), w: 8 }],
@@ -318,7 +318,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // 60 years later, the top half was paraded to Pilgrim Hall,: July 4, 1834: from the road's side, an ox team draws the carriage with the
   // top half on it toward Pilgrim Hall (whole, far ahead); a drummer and a flag-bearer in top hats march behind it (pill PILGRIM HALL / 1834)
   parade: (s, f) => { const u = u01(s, f), cx = -34.8 - 1.2 * u, Z = 1.2, p2 = ph(f, 0.05), D = Tn(cx + 2.6, 0, Z - 0.9), F = Tn(cx + 2.9, 0, Z + 0.9);
-    const cam = move({ pos: Tn(-26, 1.4, -7), look: Tn(-48.34, 4.1, 13.0) }, { pos: Tn(-26.8, 1.4, -6.6), look: Tn(-49.53, 4.1, 12.97) }, f, s.a, s.b);
+    const cam = move({ pos: Tn(-26, 1.4, -7), look: Tn(-48.34, 0.3, 13.0) }, { pos: Tn(-26.8, 1.4, -6.6), look: Tn(-49.53, 0.3, 12.97) }, f, s.a, s.b);
     const drum: V3 = add(D, -0.3, 0.86, -0.1), dh: V3[] = [add(drum, -0.12, 0.3, 0.0), add(drum, 0.04, 0.3, 0.0)], fp: V3 = add(F, -0.36, 0, -0.1);
     return { light: "town", dof: 0.01, focus: head(D), cam: { ...cam, fov: 64 },
       people: [P("march1", D, "smile", 0, { side: { phase: p2, mirror: true, stride: 0.6, carry: dh[0], carry2: dh[1] } }), P("march2", F, "smile", 0, { side: { phase: (p2 + 0.5) % 1, mirror: true, stride: 0.6, carry: add(fp, 0, 1.02, 0), carry2: add(fp, 0, 1.42, 0) } })],
@@ -331,12 +331,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // (seen from behind, tongue away from us), the top half lying on the road beside it, one marcher pointing at it, the other with his
   // hands up; nobody stands in the chunk or in line with the tongue
   fell: (s, f) => { const cx = -96, Cz = 1.0, Rk = Tn(cx + 0.1, 0, Cz - 0.8), M1 = Tn(cx + 1.15, 0, Cz - 1.1), M2 = Tn(cx - 1.0, 0, Cz - 0.6);
-    const cam = move({ pos: Tn(cx + 0.5, 1.0, Cz - 6.0), look: Tn(cx + 0.35, 1.0, Cz) }, { pos: Tn(cx + 0.45, 1.0, Cz - 5.7), look: Tn(cx + 0.35, 1.0, Cz) }, f, s.a, s.b);
+    const cam = move({ pos: Tn(cx + 0.5, 1.0, Cz - 6.0), look: Tn(cx + 0.35, 0.2, Cz) }, { pos: Tn(cx + 0.45, 1.0, Cz - 5.7), look: Tn(cx + 0.35, 0.2, Cz) }, f, s.a, s.b);
     const hs: V3[] = [add(M2, 0.26, 1.28 + 0.04 * Math.sin((f - s.a) * 0.5), -0.05), add(M2, -0.26, 1.3 - 0.04 * Math.sin((f - s.a) * 0.5), -0.05)];
     return { light: "town", dof: 0.01, focus: head(M1), cam: { ...cam, fov: 56 },
       people: [P("march1", M1, "shock", 0.4, { side: { phase: 0, mirror: false, stand: true, point: add(Rk, 0.3, 0.5, -0.2) } }), P("march2", M2, "shock", -0.3, { heading: PI + 0.2, hw: hs })],
       fg: [{ kind: "cart", p: Tn(cx + 0.5, 0, Cz + 1.5), yaw: -1.3, w: 0.1 }, { kind: "rockChunk", p: Rk, s: 0.7, yaw: 1.0, roll: 0.22, tilt: 0.06 },
-        { kind: "chips", p: add(Rk, 0.9, 0, -0.5) }, { kind: "pebbles", p: Tn(cx + 0.4, 0, Cz - 4.2), w: 3, s: 0.45 }, { kind: "pebbles", p: Tn(cx - 1.2, 0, Cz - 3.3), w: 6, s: 0.45 }, { kind: "pebbles", p: Tn(cx + 1.4, 0, Cz - 3.0), w: 9, s: 0.45 }, { kind: "pebbles", p: Tn(cx - 0.3, 0, Cz - 2.2), w: 12, s: 0.45 }, { kind: "chips", p: Tn(cx + 0.4, 0, Cz - 3.3) }],
+        { kind: "chips", p: add(Rk, 0.9, 0, -0.5) }, { kind: "pebbles", p: Tn(cx + 0.4, 0, Cz - 4.2), w: 3, s: 0.45 }, { kind: "pebbles", p: Tn(cx - 1.2, 0, Cz - 3.3), w: 6, s: 0.45 }, { kind: "pebbles", p: Tn(cx + 1.4, 0, Cz - 3.0), w: 9, s: 0.45 }, { kind: "pebbles", p: Tn(cx - 0.3, 0, Cz - 2.2), w: 12, s: 0.45 }, { kind: "chips", p: Tn(cx + 0.4, 0, Cz - 3.3) },
+        { kind: "pebbles", p: Tn(cx - 1.0, 0, Cz - 4.9), w: 15, s: 0.8 }, { kind: "pebbles", p: Tn(cx + 0.9, 0, Cz - 5.0), w: 18, s: 0.8 }, { kind: "pebbles", p: Tn(cx - 0.1, 0, Cz - 4.2), w: 21, s: 0.7 }],
       grips: hs,
       wholes: [["the top half", add(Rk, -1.4, 0, -1.0), add(Rk, 1.4, 0.8, 1.0)], ["the carriage", Tn(cx - 0.6, 0, Cz + 0.2), Tn(cx + 1.6, 1.2, Cz + 3.1)]], crop: ["the top half", "the carriage"], likeOk: ["the top half", "the carriage"],
       subjects: [["the top half", add(Rk, 0, 0.5, -0.2), 0.7], ["the marcher", head(M1), 0.25], ["the marcher", head(M2), 0.25], ["the carriage", Tn(cx + 0.5, 1.0, Cz + 1.5), 0.3]] }; },
@@ -345,8 +346,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   chip: (s, f) => { const cut = innerCuts("chip")[0] ?? s.b, late = f >= cut, k = f - (late ? cut : s.a), SC = late ? 0.55 : 0.5;
     const hit = (ph: number) => Math.abs(Math.sin(k * 0.2756 + ph)), lift = (ph: number) => 0.34 * Math.pow(hit(ph), 2.2);
     const O = late ? SG(0, 8.2) : Tn(HALL.x, 0, HALL.z - 4.5), topY = late ? SC * ROCK.cut + 0.03 : 0.82 * SC * 0.8, gp = (p: V3): V3 => (late ? gnd("shore", p) : p);
-    const cam: Cam = late ? move({ pos: add(O, -0.12, 0.9, -7.2), look: add(O, -0.12, 0.85, 0) }, { pos: add(O, -0.12, 0.9, -6.9), look: add(O, -0.12, 0.85, 0) }, f, cut, s.b)
-      : move({ pos: add(O, -0.12, 0.9, -7.2), look: add(O, -0.12, 0.85, 0) }, { pos: add(O, -0.12, 0.9, -6.9), look: add(O, -0.12, 0.85, 0) }, f, s.a, cut);
+    const cam: Cam = late ? move({ pos: add(O, -0.12, 0.9, -7.2), look: add(O, -0.12, 0.25, 0) }, { pos: add(O, -0.12, 0.9, -6.9), look: add(O, -0.12, 0.25, 0) }, f, cut, s.b)
+      : move({ pos: add(O, -0.12, 0.9, -7.2), look: add(O, -0.12, 0.25, 0) }, { pos: add(O, -0.12, 0.9, -6.9), look: add(O, -0.12, 0.25, 0) }, f, s.a, cut);
     const Ps: { who: string; x: number; face: Expr; ph: number; sg: number }[] = [{ who: "hunter", x: 0.72, face: "beam", ph: 0, sg: 1 }, { who: "lady", x: -0.72, face: "grin", ph: 0.5, sg: -1 }];
     const people: Person3[] = [], fg: NonNullable<St3["fg"]> = [], gr: V3[] = [];
     for (const q of Ps) { const Kp = gp(add(O, q.x, 0, -0.35)), C = add(O, q.x * 0.42, topY, -0.35), h = lift(q.ph), G = add(C, 0, 0.3 + h, -0.12);
@@ -355,17 +356,20 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       if (hit(q.ph) < 0.4) fg.push({ kind: "chips", p: add(C, 0, 0.05, -0.1), w: 1 }); }
     fg.push(late ? { kind: "rockBot", p: O, s: SC } : { kind: "rockChunk", p: O, s: SC });
     fg.push({ kind: "chips", p: gp(add(O, 0.5, 0, -1.1)) }, { kind: "chips", p: gp(add(O, -0.7, 0, -0.9)) }, { kind: "chips", p: gp(add(O, 0.1, 0, -2.6)) },
-      { kind: "pebbles", p: gp(add(O, 0.2, 0, -4.0)), w: 4, s: 0.5 }, { kind: "pebbles", p: gp(add(O, -1.4, 0, -3.1)), w: 7, s: 0.5 }, { kind: "pebbles", p: gp(add(O, 1.6, 0, -2.9)), w: 10, s: 0.5 }, { kind: "pebbles", p: gp(add(O, -0.6, 0, -2.0)), w: 13, s: 0.45 }, { kind: "pebbles", p: gp(add(O, 1.2, 0, -4.2)), w: 16, s: 0.5 });
+      { kind: "pebbles", p: gp(add(O, 0.2, 0, -4.0)), w: 4, s: 0.5 }, { kind: "pebbles", p: gp(add(O, -1.4, 0, -3.1)), w: 7, s: 0.5 }, { kind: "pebbles", p: gp(add(O, 1.6, 0, -2.9)), w: 10, s: 0.5 }, { kind: "pebbles", p: gp(add(O, -0.6, 0, -2.0)), w: 13, s: 0.45 }, { kind: "pebbles", p: gp(add(O, 1.2, 0, -4.2)), w: 16, s: 0.5 },
+      { kind: "pebbles", p: gp(add(O, -0.9, 0, -5.4)), w: 19, s: 0.8 }, { kind: "pebbles", p: gp(add(O, 0.7, 0, -5.6)), w: 22, s: 0.8 }, { kind: "pebbles", p: gp(add(O, -0.1, 0, -6.2)), w: 25, s: 0.8 }, { kind: "pebbles", p: gp(add(O, 1.5, 0, -6.0)), w: 28, s: 0.7 });
     return { light: late ? "shoreG" : "town", flatSun: true, dof: 0.01, focus: add(O, 0, 0.4, -0.3), cam: { ...cam, fov: 42 }, people, fg, grips: gr,
       wholes: [["the rock", add(O, -0.9, 0, -0.8), add(O, 0.9, 0.8, 0.8)]], crop: ["the rock"], likeOk: ["the rock"],
       subjects: [["the hunter", head(people[0].p, 1.0), 0.25], ["the lady", head(people[1].p, 1.0), 0.25], ["the rock", add(O, 0, topY, -0.35), 0.5]] }; },
   // One 400-pound chunk became a doorstep.: close and low on the Harlow house's front door: the doorstep is a rough block of the Rock's
   // own granite; the woman of the house stands on it in the doorway (pill 400 POUNDS); a worn path and a few chips lead to it
   doorstep: (s, f) => { const D = Tn(HOUSE.x, 0, HOUSE.z - 0.42), Hw: V3 = add(D, 0.0, 0.43, -0.06);
-    const cam = move({ pos: Tn(HOUSE.x - 0.8, 0.6, HOUSE.z - 6.5), look: Tn(HOUSE.x, 0.92, HOUSE.z) }, { pos: Tn(HOUSE.x - 0.75, 0.6, HOUSE.z - 6.1), look: Tn(HOUSE.x, 0.92, HOUSE.z) }, f, s.a, s.b);
+    const cam = move({ pos: Tn(HOUSE.x - 1.1, 0.6, HOUSE.z - 11.8), look: Tn(HOUSE.x, 0.5, HOUSE.z) }, { pos: Tn(HOUSE.x - 1.05, 0.6, HOUSE.z - 11.3), look: Tn(HOUSE.x, 0.5, HOUSE.z) }, f, s.a, s.b);
     return { light: "town", flatSun: true, dof: 0.02, focus: D, cam: { ...cam, fov: 54 },
       people: [P("harlow", Hw, "smile", 0, { heading: PI, y0: 0.43 })],
-      fg: [{ kind: "rockStep", p: D }, { kind: "chips", p: Tn(HOUSE.x - 0.9, 0, HOUSE.z - 1.0) }, { kind: "chips", p: Tn(HOUSE.x + 0.8, 0, HOUSE.z - 1.5) }, { kind: "pebbles", p: Tn(HOUSE.x - 0.3, 0, HOUSE.z - 2.9), w: 2, s: 0.4 }, { kind: "pebbles", p: Tn(HOUSE.x + 0.5, 0, HOUSE.z - 2.2), w: 5, s: 0.4 }, { kind: "pebbles", p: Tn(HOUSE.x - 0.4, 0, HOUSE.z - 3.8), w: 8, s: 0.4 }, { kind: "pebbles", p: Tn(HOUSE.x + 0.3, 0, HOUSE.z - 4.7), w: 11, s: 0.45 }, { kind: "pebbles", p: Tn(HOUSE.x - 0.5, 0, HOUSE.z - 5.4), w: 14, s: 0.45 }, { kind: "chips", p: Tn(HOUSE.x - 0.2, 0, HOUSE.z - 4.1) }, { kind: "chips", p: Tn(HOUSE.x + 0.9, 0, HOUSE.z - 3.2) }],
+      fg: [{ kind: "rockStep", p: D }, { kind: "chips", p: Tn(HOUSE.x - 0.9, 0, HOUSE.z - 1.0) }, { kind: "chips", p: Tn(HOUSE.x + 0.8, 0, HOUSE.z - 1.5) }, { kind: "pebbles", p: Tn(HOUSE.x - 0.3, 0, HOUSE.z - 2.9), w: 2, s: 0.4 }, { kind: "pebbles", p: Tn(HOUSE.x + 0.5, 0, HOUSE.z - 2.2), w: 5, s: 0.4 }, { kind: "pebbles", p: Tn(HOUSE.x - 0.4, 0, HOUSE.z - 3.8), w: 8, s: 0.4 }, { kind: "pebbles", p: Tn(HOUSE.x + 0.3, 0, HOUSE.z - 4.7), w: 11, s: 0.45 }, { kind: "pebbles", p: Tn(HOUSE.x - 0.5, 0, HOUSE.z - 5.4), w: 14, s: 0.45 }, { kind: "chips", p: Tn(HOUSE.x - 0.2, 0, HOUSE.z - 4.1) }, { kind: "chips", p: Tn(HOUSE.x + 0.9, 0, HOUSE.z - 3.2) },
+        { kind: "pebbles", p: Tn(HOUSE.x - 1.2, 0, HOUSE.z - 6.4), w: 17, s: 0.6 }, { kind: "pebbles", p: Tn(HOUSE.x + 0.6, 0, HOUSE.z - 7.0), w: 20, s: 0.7 }, { kind: "pebbles", p: Tn(HOUSE.x - 0.3, 0, HOUSE.z - 8.0), w: 23, s: 0.7 }, { kind: "pebbles", p: Tn(HOUSE.x + 1.4, 0, HOUSE.z - 8.4), w: 26, s: 0.7 },
+        { kind: "pebbles", p: Tn(HOUSE.x - 0.8, 0, HOUSE.z - 9.6), w: 29, s: 0.8 }, { kind: "pebbles", p: Tn(HOUSE.x + 0.8, 0, HOUSE.z - 10.2), w: 31, s: 0.8 }, { kind: "pebbles", p: Tn(HOUSE.x - 1.9, 0, HOUSE.z - 10.0), w: 33, s: 0.7 }],
       subjects: [["the doorstep", add(D, 0, 0.43, -0.12), 0.3], ["the woman", head(Hw), 0.25]] }; },
   // In 1880, the top half was hauled back: a team of oxen draws the heavy carriage (the top half on it) along the beach toward us; a
   // workman leads them with a hand on the yoke, a second pushes at the tail; the water behind (pill 1880). The canopy is out of frame
