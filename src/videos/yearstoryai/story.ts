@@ -77,7 +77,7 @@ const held = (p: V3, team: string): { card: Card; hw: V3[] } => team === "FILE"
 /** one person holding a card at a spot, the camera from one side; dist sets how much of them shows (knees up at about 4) */
 const holdAt = (s: ShotDef, f: number, who: string, team: string, p: V3, expr: Expr, side = 1, kAt = -1, dist = 4.2, x: X = {}): St3 => {
   const h = held(p, team), a = 0.32 * side, d = dist * 1.3;
-  const c = snap(add(p, Math.sin(a) * d, 1.15, -Math.cos(a) * d), add(p, -0.05 * side, 1.02, 0), f, s.a, { fov: 31, roll: 0.03 * side }, 1.5, 6);
+  const c = snap(add(p, Math.sin(a) * d, 1.15, -Math.cos(a) * d), add(p, -0.05 * side, 1.12, 0), f, s.a, { fov: 31, roll: 0.03 * side }, 1.5, 6);
   return { light: "day", dof: 0.6, focus: head(p), closeup: true, people: [P(who, p, expr, 0, { hw: h.hw })], cards: [h.card], cam: kAt >= 0 ? kick(c, f, kAt, 0.8) : c,
     subjects: [[who, head(p), 0.25], [team, h.card.p, 0.2]], ...x };
 };
@@ -91,19 +91,20 @@ const deptHold = (s: ShotDef, f: number, who: string, d: Dept, team: string, exp
  *  left; Gemini furthest), so the nearest reaches the bottom of the frame and every face and card shows. Five setups
  *  (never the same one twice in a row): "eye", "high", "low", "near", "wide" (from further left) */
 const G0 = (): V3 => add(HALL, 0.6, 0, -2.4);
-type Setup = { sx: number; sz: number; pos: V3; look: V3; fov: number };
+type Setup = { sx: number; sz: number; pos: V3; look: V3; fov: number; m?: number };
 const SETUPS: Record<string, Setup> = {
-  eye: { sx: 0.95, sz: 1.0, pos: [1.5, 1.8, -5.4], look: [-1.2, 1.1, 1.2], fov: 40 },
-  high: { sx: 0.95, sz: 1.0, pos: [1.5, 3.0, -5.4], look: [-1.2, 0.9, 1.2], fov: 40 },
-  low: { sx: 0.8, sz: 0.8, pos: [1.0, 1.2, -4.8], look: [-1.2, 1.3, 1.2], fov: 44 },
-  near: { sx: 0.95, sz: 1.0, pos: [0.3, 1.5, -3.9], look: [-0.8, 1.2, 1.2], fov: 50 },
-  wide: { sx: 1.1, sz: 0.7, pos: [2.5, 1.6, -4.2], look: [-1.6, 1.2, 1.2], fov: 44 },
+  eye: { sx: 0.9, sz: 0.7, pos: [1.7, 1.7, -5.6], look: [-1.35, 0.8, 1.2], fov: 46 },
+  high: { sx: 0.9, sz: 0.7, pos: [1.7, 3.2, -4.8], look: [-1.35, 0.4, 1.2], fov: 46 },
+  low: { sx: 0.9, sz: 0.7, pos: [1.7, 1.2, -5.6], look: [-1.35, 0.8, 1.2], fov: 46 },
+  near: { sx: 0.9, sz: 0.7, pos: [1.7, 2.4, -5.6], look: [-1.35, 0.4, 1.2], fov: 46, m: -1 },
+  wide: { sx: 0.9, sz: 0.7, pos: [2.0, 2.8, -6.0], look: [-1.35, 0.4, 1.2], fov: 42 },
 };
-const groupAt = (k: string): V3[] => { const u = SETUPS[k]; const G = G0(); return AIS.map((_, i) => add(G, -i * u.sx, 0, i * u.sz)); };
+const groupAt = (k: string): V3[] => { const u = SETUPS[k]; const G = G0(); const m = u.m ?? 1; return AIS.map((_, i) => add(G, -i * u.sx * m, 0, i * u.sz)); };
 const four = (s: ShotDef, f: number, plates: string[] | null, expr: Expr | Expr[], k = "eye", kAt = -1, x: X = {}): St3 => {
   const u = SETUPS[k], G = G0(), ps = groupAt(k), hs = plates ? ps.map((p, i) => held(p, plates[i])) : null;
-  const a: Shot = { pos: add(G, u.pos[0], u.pos[1], u.pos[2]), look: add(G, u.look[0], u.look[1], u.look[2]), fov: u.fov, roll: 0.02 };
-  const b: Shot = { pos: add(G, u.pos[0] - 0.25, u.pos[1] - 0.05, u.pos[2] + 0.35), look: add(G, u.look[0] - 0.1, u.look[1], u.look[2]), fov: u.fov, roll: -0.015 };
+  const m = u.m ?? 1;
+  const a: Shot = { pos: add(G, m * u.pos[0], u.pos[1], u.pos[2]), look: add(G, m * u.look[0], u.look[1], u.look[2]), fov: u.fov, roll: 0.02 * m };
+  const b: Shot = { pos: add(G, m * (u.pos[0] - 0.25), u.pos[1] - 0.05, u.pos[2] + 0.35), look: add(G, m * (u.look[0] - 0.1), u.look[1], u.look[2]), fov: u.fov, roll: -0.015 * m };
   const c = mv(s, f, a, b), ex = (i: number) => (Array.isArray(expr) ? expr[i] : expr);
   return { light: "day", dof: 0.25, focus: head(ps[1]), people: AIS.map((w, i) => P(w, ps[i], ex(i), 0, hs ? { hw: hs[i].hw } : {})), cards: hs ? hs.map((q) => q.card) : [],
     cam: kAt >= 0 ? kick(c, f, kAt, 0.9) : c, subjects: AIS.map((w, i) => [w, head(ps[i]), 0.25] as [string, V3, number]), ...x };
@@ -117,8 +118,8 @@ const two = (s: ShotDef, f: number, l: [string, string], r: [string, string], ex
 };
 /** three townsfolk in a loose row, each with a card (a rally, a tie): the middle one a step back */
 const three = (s: ShotDef, f: number, who: [string, string, string], cards: [string, string, string], expr: Expr, m: V3, side = 1, kAt = -1, x: X = {}): St3 => {
-  const ps = [add(m, 1.2, 0, 0), add(m, 0, 0, 0.5), add(m, -1.2, 0, 0)], hs = ps.map((p, i) => held(p, cards[i]));
-  const c = mv(s, f, { pos: add(m, 0.6 * side, 1.3, -9.4), look: add(m, 0, 1.15, 0), fov: 36, roll: 0.03 * side }, { pos: add(m, 0.2 * side, 1.25, -8.9), look: add(m, 0, 1.15, 0), fov: 36, roll: -0.02 * side });
+  const ps = [add(m, 0.82, 0, 0), add(m, 0, 0, 0.6), add(m, -0.82, 0, 0)], hs = ps.map((p, i) => held(p, cards[i]));
+  const c = mv(s, f, { pos: add(m, 0.5 * side, 1.3, -7.6), look: add(m, 0, 1.15, 0), fov: 36, roll: 0.03 * side }, { pos: add(m, 0.15 * side, 1.25, -7.2), look: add(m, 0, 1.15, 0), fov: 36, roll: -0.02 * side });
   return { light: "day", dof: 0.4, focus: head(m), people: who.map((w, i) => P(w, ps[i], expr, 0, { hw: hs[i].hw })), cards: hs.map((q) => q.card), cam: kAt >= 0 ? kick(c, f, kAt, 0.9) : c,
     subjects: who.map((w, i) => [w, head(ps[i]), 0.25] as [string, V3, number]), ...x };
 };
@@ -352,25 +353,25 @@ export const ITEMS = (): Item[] => ([
   { key: "n-hook-gemini", kind: "tag", text: "GEMINI", who: "gemini", up: 2.15, f0: W(0, "4"), f1: B("hook"), y: 0, bg: AI_COL.gemini },
   { key: "n-hook2-gpt", kind: "tag", text: "GPT", who: "gpt", up: 1.8, f0: Af("hook2") + 8, f1: B("hook2"), y: 0, bg: AI_COL.gpt },
   { key: "n-hook2-grok", kind: "tag", text: "GROK", who: "grok", up: 1.8, f0: Af("hook2") + 8, f1: B("hook2"), y: 0, bg: AI_COL.grok },
-  { key: "s-10", kind: "stamp", text: "10 OF 12", f0: W(0, "10"), f1: B("h10"), y: 22, rot: -3, bg: RED, fg: "#ffffff", size: 140 },
+  { key: "s-10", kind: "stamp", text: "10 OF 12", f0: W(0, "10"), f1: B("h10"), y: 24, rot: -3, bg: RED, fg: "#ffffff", size: 140 },
   { key: "n-hAI-claude", kind: "tag", text: "CLAUDE", who: "claude", up: 1.8, f0: Af("hAI") + 8, f1: B("hAI"), y: 0, bg: AI_COL.claude },
   { key: "n-hAI-gpt", kind: "tag", text: "GPT", who: "gpt", up: 1.8, f0: Af("hAI") + 8, f1: B("hAI"), y: 0, bg: AI_COL.gpt },
   { key: "n-hAI-grok", kind: "tag", text: "GROK", who: "grok", up: 1.8, f0: Af("hAI") + 8, f1: B("hAI"), y: 0, bg: AI_COL.grok },
   { key: "n-hAI-gemini", kind: "tag", text: "GEMINI", who: "gemini", up: 2.15, f0: Af("hAI") + 8, f1: B("hAI"), y: 0, bg: AI_COL.gemini },
-  { key: "p-disc", kind: "pill", text: "FULL DISCLOSURE", sub: "Claude is a judge", f0: W(1, "full"), f1: B("disc"), y: 21, size: 76 },
+  { key: "p-disc", kind: "pill", text: "FULL DISCLOSURE", sub: "Claude is a judge", f0: W(1, "full"), f1: B("disc"), y: 23.5, size: 76 },
   { key: "n-disc2-claude", kind: "tag", text: "CLAUDE", who: "claude", up: 1.6, f0: Af("disc2") + 8, f1: B("disc2"), y: 0, bg: AI_COL.claude },
   { key: "n-sheet-claude", kind: "tag", text: "CLAUDE", who: "claude", up: 1.6, f0: Af("sheet") + 8, f1: B("sheet"), y: 0, bg: AI_COL.claude },
-  { key: "p-apr", kind: "pill", text: "APRIL", sub: "from the fact sheet", f0: W(2, "april"), f1: B("apr"), y: 21, size: 90 },
+  { key: "p-apr", kind: "pill", text: "APRIL", sub: "from the fact sheet", f0: W(2, "april"), f1: B("apr"), y: 23.5, size: 90 },
   { key: "n-apr2-claude", kind: "tag", text: "CLAUDE", who: "claude", up: 1.6, f0: Af("apr2") + 8, f1: B("apr2"), y: 0, bg: AI_COL.claude },
-  { key: "p-may", kind: "pill", text: "MAY TO JULY", sub: "AI agents at OpenAI", f0: W(2, "may"), f1: B("may"), y: 21, size: 84 },
+  { key: "p-may", kind: "pill", text: "MAY TO JULY", sub: "AI agents at OpenAI", f0: W(2, "may"), f1: B("may"), y: 23.5, size: 84 },
   { key: "n-may2-gpt", kind: "tag", text: "GPT", who: "gpt", up: 1.6, f0: Af("may2") + 8, f1: B("may2"), y: 0, bg: AI_COL.gpt },
-  { key: "p-nov", kind: "pill", text: "NOVEMBER", sub: "developed with Claude", f0: W(2, "november"), f1: B("nov"), y: 21, size: 84 },
+  { key: "p-nov", kind: "pill", text: "NOVEMBER", sub: "developed with Claude", f0: W(2, "november"), f1: B("nov"), y: 23.5, size: 84 },
   { key: "n-gm-gemini", kind: "tag", text: "GEMINI", who: "gemini", up: 1.6, f0: Af("gm") + 8, f1: B("gm"), y: 0, bg: AI_COL.gemini },
   { key: "n-gm2-gemini", kind: "tag", text: "GEMINI", who: "gemini", up: 1.6, f0: Af("gm2") + 8, f1: B("gm2"), y: 0, bg: AI_COL.gemini },
   { key: "n-gp-gpt", kind: "tag", text: "GPT", who: "gpt", up: 1.6, f0: Af("gp") + 8, f1: B("gp"), y: 0, bg: AI_COL.gpt },
   { key: "n-gp2-gpt", kind: "tag", text: "GPT", who: "gpt", up: 1.6, f0: Af("gp2") + 8, f1: B("gp2"), y: 0, bg: AI_COL.gpt },
   { key: "n-grok-grok", kind: "tag", text: "GROK", who: "grok", up: 1.6, f0: Af("grok") + 8, f1: B("grok"), y: 0, bg: AI_COL.grok },
-  { key: "s-23", kind: "stamp", text: "2 OF 3", f0: W(4, "2"), f1: B("war"), y: 22, rot: -3, bg: RED, fg: "#ffffff", size: 140 },
+  { key: "s-23", kind: "stamp", text: "2 OF 3", f0: W(4, "2"), f1: B("war"), y: 24, rot: -3, bg: RED, fg: "#ffffff", size: 140 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   // every label fits the 1080 px frame with a margin, at its largest pop-in size
   .map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }));

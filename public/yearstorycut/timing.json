@@ -819,13 +819,6 @@
    "f1": 326
   },
   {
-   "key": "n-knk-gemini",
-   "kind": "tag",
-   "text": "GEMINI",
-   "f0": 334,
-   "f1": 456
-  },
-  {
    "key": "s-33",
    "kind": "stamp",
    "text": "3 OF 3",
@@ -838,13 +831,6 @@
    "text": "GEMINI",
    "f0": 464,
    "f1": 594
-  },
-  {
-   "key": "n-gta-claude",
-   "kind": "tag",
-   "text": "CLAUDE",
-   "f0": 602,
-   "f1": 700
   },
   {
    "key": "s-23",
