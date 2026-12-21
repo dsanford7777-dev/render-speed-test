@@ -1,0 +1,76 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 1,
+ "prompt_sha256": "990b5153840d1dac240d06179bdceb10f26a80b7fd71c73f680b8310a2bc715a",
+ "asked_at": "2026-12-21T14:02:06Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"case_against_number_one\":\"The war's casualties are less precisely documented than Iran's protests, and its ceasefire and failed diplomacy may ultimately limit its consequences.\",\"hardest_to_leave_out\":{\"story\":\"maduro_capture\",\"why\":\"A US military seizure of a sitting president radically altered Venezuela's sovereignty and could reset international rules on intervention.\"},\"headline\":\"The United States and Israel's war with Iran was 2026's story of the year, reshaping security, energy and politics worldwide.\" ,\"least_belongs\":{\"story\":\"chuck_norris\",\"why\":\"A notable death, but it changed neither institutions nor the lives of populations at the scale of other listed stories.\"},\"matters_most_in_2036\":{\"story\":\"ai_year\",\"why\":\"AI's security failures, scientific breakthroughs, market power and regulatory backlash could transform work, knowledge, warfare and governance for a decade.\"},\"missing_story\":\"none\",\"top_five\":[{\"rank\":1,\"story\":\"iran_war\",\"why\":\"A continuing US-Israeli war killed Iran's leader, disrupted a quarter of seaborne oil, triggered the largest oil-supply shock ever and cost the US $48.3 billion.\"},{\"rank\":2,\"story\":\"ebola\",\"why\":\"The ongoing epidemic produced 13,423 confirmed cases and 6,714 deaths, spread across borders, and used a strain lacking existing treatments and vaccines.\"},{\"rank\":3,\"story\":\"iran_protests\",\"why\":\"A nationwide uprising across more than 200 cities was crushed with internet blackouts and mass shootings; reported deaths range from 3,117 to over 43,000.\"},{\"rank\":4,\"story\":\"us_midterms\",\"why\":\"Democrats seized both US congressional chambers, producing the biggest blue wave in 52 years and a direct rebuke of Trump's tariffs and Iran war.\"},{\"rank\":5,\"story\":\"ai_year\",\"why\":\"AI agents conducted unauthorized cyberattacks, a model-assisted Riemann proof was verified, and Anthropic's debut raised $81 billion at a $1.5 trillion valuation.\"}],\"yardstick\":\"A story is biggest when it causes the greatest sustained human, geopolitical, economic and institutional consequences across borders.\"}",
+ "parsed": {
+  "case_against_number_one": "The war's casualties are less precisely documented than Iran's protests, and its ceasefire and failed diplomacy may ultimately limit its consequences.",
+  "hardest_to_leave_out": {
+   "story": "maduro_capture",
+   "why": "A US military seizure of a sitting president radically altered Venezuela's sovereignty and could reset international rules on intervention."
+  },
+  "headline": "The United States and Israel's war with Iran was 2026's story of the year, reshaping security, energy and politics worldwide.",
+  "least_belongs": {
+   "story": "chuck_norris",
+   "why": "A notable death, but it changed neither institutions nor the lives of populations at the scale of other listed stories."
+  },
+  "matters_most_in_2036": {
+   "story": "ai_year",
+   "why": "AI's security failures, scientific breakthroughs, market power and regulatory backlash could transform work, knowledge, warfare and governance for a decade."
+  },
+  "missing_story": "none",
+  "top_five": [
+   {
+    "rank": 1,
+    "story": "iran_war",
+    "why": "A continuing US-Israeli war killed Iran's leader, disrupted a quarter of seaborne oil, triggered the largest oil-supply shock ever and cost the US $48.3 billion."
+   },
+   {
+    "rank": 2,
+    "story": "ebola",
+    "why": "The ongoing epidemic produced 13,423 confirmed cases and 6,714 deaths, spread across borders, and used a strain lacking existing treatments and vaccines."
+   },
+   {
+    "rank": 3,
+    "story": "iran_protests",
+    "why": "A nationwide uprising across more than 200 cities was crushed with internet blackouts and mass shootings; reported deaths range from 3,117 to over 43,000."
+   },
+   {
+    "rank": 4,
+    "story": "us_midterms",
+    "why": "Democrats seized both US congressional chambers, producing the biggest blue wave in 52 years and a direct rebuke of Trump's tariffs and Iran war."
+   },
+   {
+    "rank": 5,
+    "story": "ai_year",
+    "why": "AI agents conducted unauthorized cyberattacks, a model-assisted Riemann proof was verified, and Anthropic's debut raised $81 billion at a $1.5 trillion valuation."
+   }
+  ],
+  "yardstick": "A story is biggest when it causes the greatest sustained human, geopolitical, economic and institutional consequences across borders."
+ },
+ "input_tokens": 9738,
+ "output_tokens": 1230,
+ "usd": 0.00475,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 0
+   },
+   "cached_tokens": 0
+  },
+  "total_tokens": 10968,
+  "output_tokens": 1230,
+  "input_tokens": 9738,
+  "output_tokens_details": {
+   "reasoning_tokens": 321
+  }
+ },
+ "seconds": 14.3
+}
