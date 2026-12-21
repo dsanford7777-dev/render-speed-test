@@ -300,10 +300,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the coffin", Rm(xc, 0.7, z - 0.34), 0.2], ["the custodian", head(Pw), 0.25], ["the friend", head(Fr), 0.25]] }; },
   // ...and for years, visitors mourned at an empty sarcophagus.: daylight in the burial room: a man and a woman in mourning stand
   // at the closed marble sarcophagus, heads bowed (seen from behind it) (pill EMPTY SARCOPHAGUS)
-  empty: (s, f) => { const Vm = Rm(0.32, 0, 0.45), Wd0 = Rm(-0.38, 0, 0.35);
-    const cam = move({ pos: Rm(0.25, 1.8, 3.65), look: Rm(0.0, 1.05, -1.2) }, { pos: Rm(0.15, 1.8, 3.55), look: Rm(0.0, 1.05, -1.2) }, f, s.a, s.b);
-    return { light: "crypt", lampAt: Rm(0, 3.2, -0.6), dof: 0.03, focus: head(Vm), cam,
-      people: [P("visitor", Vm, "sad", 0, { heading: 0, headTilt: 0.1, hw: [Rm(0.24, 0.98, 0.6), Rm(0.4, 0.98, 0.6)] }), P("widow", Wd0, "sad", 0, { heading: 0, headTilt: 0.1, hw: [Rm(-0.45, 0.98, 0.5), Rm(-0.31, 0.98, 0.5)] })],
+  empty: (s, f) => { const Vm = Rm(-0.05, 0, 0.2), Wd0 = Rm(0.35, 0, 2.7);
+    const cam = { ...move({ pos: Rm(3.05, 3.1, 3.5), look: Rm(0.1, 1.2, 1.5) }, { pos: Rm(2.95, 3.05, 3.35), look: Rm(0.05, 1.2, 1.5) }, f, s.a, s.b), fov: 68 };
+    return { light: "crypt", lampAt: Rm(0, 3.2, 1.0), dof: 0.03, focus: head(Vm), cam,
+      people: [P("visitor", Vm, "sad", 0, { heading: 0.7, headTilt: 0.3, hw: [Rm(0.02, 0.98, 0.46), Rm(0.12, 0.98, 0.4)] }), P("widow", Wd0, "sad", 0, { heading: PI * 0.75, headTilt: 0.3, hw: [Rm(0.55, 0.98, 2.55), Rm(0.5, 0.98, 2.45)] })],
       subjects: [["the sarcophagus", Rm(0, 1.15, SZ), 0.3], ["the visitor", head(Vm), 0.25], ["the woman", head(Wd0), 0.25]] }; },
   // In 1901, his son Robert insisted on the cage.: Robert Todd Lincoln at the vault's edge with his hand on the new steel cage,
   // firm (pill ROBERT TODD LINCOLN / son)
@@ -318,10 +318,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // its end with his hands on the lid; Fleetwood's father and an official stand behind it, looking down (pill SEPT. 26, 1901 /
   // last look). The coffin is never shown open.
   opened: (s, f) => { const C = Rm(0, 0.7, -1.7), Pl = Rm(1.35, 0, -1.75), Jo = Rm(0.6, 0, -0.95), Of = Rm(-0.3, 0, -1.0);
-    const cam = orbit(s, f, Rm(0.45, 0, -1.4), 5.0, -6, 6, 1.95, 1.85, 54, 1.05);
+    const cam = orbit(s, f, Rm(0.45, 0, -1.4), 4.4, -6, 6, 2.7, 2.5, 54, 1.5);
     return { light: "crypt01", lampAt: Rm(0, 3.0, -2.2), dof: 0.03, focus: head(Jo), cam,
-      people: [P("plumber", Pl, "set", 0, { side: { phase: 0, mirror: true, stand: true, carry: Rm(1.02, 1.28, -1.8), carry2: Rm(1.0, 1.18, -1.6) } }), P("joseph", Jo, "sad", 0.2, { heading: PI, headTilt: 0.12 }), P("official", Of, "sad", -0.2, { heading: PI, headTilt: 0.12 })],
-      fg: [{ kind: "trestle", p: Rm(0.6, 0, -1.7), yaw: PI / 2 }, { kind: "trestle", p: Rm(-0.6, 0, -1.7), yaw: PI / 2 }, { kind: "coffin", p: C }],
+      people: [P("plumber", Pl, "set", 0, { side: { phase: 0, mirror: true, stand: true, carry: Rm(0.86, 1.3, -1.8), carry2: Rm(0.82, 1.3, -1.6) } }), P("joseph", Jo, "sad", 0.2, { heading: PI, headTilt: 0.12 }), P("official", Of, "sad", -0.2, { heading: PI, headTilt: 0.12 })],
+      fg: [{ kind: "rug", p: Rm(0.3, 0, -3.2), w: 4.4 }, { kind: "bag", p: Rm(-0.9, 0, -3.3), yaw: 0.5 }, { kind: "trestle", p: Rm(0.6, 0, -1.7), yaw: PI / 2 }, { kind: "trestle", p: Rm(-0.6, 0, -1.7), yaw: PI / 2 }, { kind: "coffin", p: C }],
       subjects: [["the coffin", add(C, 0, 0.35, -0.34), 0.2], ["the father", head(Jo), 0.25], ["the official", head(Of), 0.25], ["the plumber", head(Pl), 0.25]] }; },
   // His face was still recognizable.: close on the two witnesses looking down into the coffin, solemn
   face: (s, f) => { const Jo = Rm(0.3, 0, -0.95), Of = Rm(-0.32, 0, -1.0);
@@ -360,8 +360,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
  *  aim up or down, z widens the lens */
 const TRIM: Record<string, { dx?: number; dy?: number; z?: number; like?: string[] }> = {
   engraver: { dx: 0.3 }, springfield: { dy: -5 }, freed: { dy: -0.35, z: 1.15 },
-  election: { z: 1.12 }, informer: { dx: 0.3 }, waiting: { dx: 0.4 }, opened: { dx: 0.15 }, face: { dx: 0.08 },
-  empty: { dy: -0.3, z: 1.15 },
+  election: { z: 1.12 }, informer: { dx: 0.3 }, waiting: { dx: 0.4 }, opened: { dx: -0.08, z: 1.1 }, face: { dx: 0.08 },
+  empty: {},
 };
 const trim = (st: St3, g: string): St3 => { const t = TRIM[g]; if (!t) return st; const c = st.cam, r = camRight(c), dx = t.dx ?? 0;
   const pos = add(c.pos, r[0] * dx, 0, r[2] * dx), look = add(c.look, r[0] * dx, t.dy ?? 0, r[2] * dx);
