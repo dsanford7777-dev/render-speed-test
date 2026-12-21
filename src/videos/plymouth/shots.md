@@ -14,7 +14,7 @@
 | 10 | oxen | 744-871 | 0:24.8-0:29.1 | moves, whip | In 1774, patriots brought teams of oxen to haul it to the town square. |
 | 11 | lift | 872-944 | 0:29.1-0:31.5 | moves | But as they lifted it, the rock split in two. |
 | 12 | sign | 945-1040 | 0:31.5-0:34.7 | still | Some took it as a sign: the colonies would split from Britain too. |
-| 13 | bottom | 1041-1091 | 0:34.7-0:36.4 | moves | The bottom half stayed on the shore; the top |
+| 13 | bottom | 1041-1091 | 0:34.7-0:36.4 | still | The bottom half stayed on the shore; the top |
 | 14 | pole | 1092-1159 | 0:36.4-0:38.7 | moves, whip | half went to the square, under a liberty pole. |
 | 15 | parade | 1160-1246 | 0:38.7-0:41.6 | moves, whip | 60 years later, the top half was paraded to Pilgrim Hall, |
 | 16 | fell | 1247-1308 | 0:41.6-0:43.6 | moves | and the story goes it fell off the cart. |

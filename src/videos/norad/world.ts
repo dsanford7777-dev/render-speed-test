@@ -53,6 +53,8 @@ export const OUT: Record<string, Who> = {
   boy: who(H({ jacket: "#3e7a4a", pants: "#6a4a32", boots: "#3a2a1e", hat: "hair", hair: "#7a4a26", browCol: "#5a3418", skin: "#f2cca8", build: "kid", buttons: "#3e7a4a", shirt: "#f2eee4", sleeve: "#3e7a4a" }) as Outfit, 9004, "boy"),
   // his mother with the newspaper: a rose dress under a cream cardigan (one colour top to toe read as a robe), auburn hair
   mom: who(H({ jacket: "#d0a040", pants: "#a8524a", dress: "#a8524a", boots: "#5a3a22", hat: "hair", hair: "#8a4a2a", browCol: "#6a3418", skin: "#f2cca8", buttons: "#f2eee4", shirt: "#f2eee4", sleeve: "#d0a040" }) as Outfit, 9005, "mom"),
+  // the mother seen in profile (quick-fix): the front view's rose dress with the mustard cardigan sleeves, so she is the same woman in every cut (a profile figure draws only the jacket for the body)
+  momS: who(H({ jacket: "#a8524a", pants: "#a8524a", boots: "#5a3a22", hat: "hair", hair: "#8a4a2a", browCol: "#6a3418", skin: "#f2cca8", buttons: "#f2eee4", shirt: "#d0a040", sleeve: "#d0a040" }) as Outfit, 9005, "momS"),
   // the command's press officer: an older officer, balding grey, glasses, a lighter grey-blue coat
   press: who(H({ jacket: "#6a7488", pants: "#5a6478", boots: "#141418", hat: "balding", hair: "#9a968e", browCol: "#7a7670", skin: "#f0caa4", buttons: "#c8c0a0", shirt: "#e8ecf2", tie: "#5a1e22", glasses: true }) as Outfit, 9006, "press"),
   // two reporters: a camel trench coat and brown fedora; a charcoal suit and grey fedora
@@ -101,7 +103,7 @@ export class HbWorld {
   private cards: Record<CardKind, CardPool>;
   private grips: THREE.Mesh[] = []; private cords: THREE.Mesh[] = [];
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
-  private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
+  private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean; kid: boolean }[] = [];
   private fgPool = new Map<string, THREE.Group[]>();
   private ray = new THREE.Raycaster();
   private frustum = new THREE.Frustum(); private m4 = new THREE.Matrix4(); private sph = new THREE.Sphere(); private v = new THREE.Vector3();
@@ -183,7 +185,7 @@ export class HbWorld {
     this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     const lightA = Math.round(Math.atan2(-sunDir.y, sunDir.dot(right)) / (Math.PI / 4)) * (Math.PI / 4);
     const people = (st.people ?? []).map((q0) => { const w = OUT[q0.who] ?? OUT.man; return { q: q0, w }; });
-    this.lastPeople = people.map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.side?.sit ? [q.p[0], q.p[1] - sideSitUp((OUT[q.who] ?? OUT.man).o) * SUc, q.p[2]] : q.mode === "sit" ? [q.p[0], q.p[1] - 0.52, q.p[2]] : q.mode === "kneel" || q.mode === "kneel2" ? [q.p[0], q.p[1] - (q.mode === "kneel2" ? 0.48 : 0.4), q.p[2]] : q.p) as V3, low: !!q.low, extra: !!q.extra || !!q.side, s: q.s ?? 1, mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry }));
+    this.lastPeople = people.map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.side?.sit ? [q.p[0], q.p[1] - sideSitUp((OUT[q.who] ?? OUT.man).o) * SUc, q.p[2]] : q.mode === "sit" ? [q.p[0], q.p[1] - 0.52, q.p[2]] : q.mode === "kneel" || q.mode === "kneel2" ? [q.p[0], q.p[1] - (q.mode === "kneel2" ? 0.48 : 0.4), q.p[2]] : q.p) as V3, low: !!q.low, extra: !!q.extra || !!q.side, s: q.s ?? 1, mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry, kid: (OUT[q.who] ?? OUT.man).o.build === "kid" }));
     let ai = 0;
     for (const { q, w } of people) {
       if (!this.frustum.intersectsSphere(this.sph.set(this.v.set(q.p[0], q.p[1] + 1.1, q.p[2]), 3.5))) continue;
@@ -253,7 +255,8 @@ export class HbWorld {
       return { frac: (ix * iy) / Math.max(1e-6, (b - a) * (d - cc)), h: d - cc, vcut: cc < -1 || d > 1, inX: b > -1 && a < 1 };
     };
     for (const q of this.lastPeople) {
-      const k = q.s, head = box(q.p, -0.27 * k, 0.27 * k, 1.16 * k, 1.84 * k), body = box(q.p, -0.3 * k, 0.3 * k, (q.low ? 1.0 : 0.05) * k, 1.16 * k);
+      // the boy is a child (kid build): his head is about 0.75-1.25 m up, not an adult's 1.16-1.84 m
+      const k = q.s, head = q.kid ? box(q.p, -0.27 * k, 0.27 * k, 0.82 * k, 1.3 * k) : box(q.p, -0.27 * k, 0.27 * k, 1.16 * k, 1.84 * k), body = box(q.p, -0.3 * k, 0.3 * k, (q.low ? 1.0 : 0.05) * k, (q.kid ? 0.82 : 1.16) * k);
       if (head.frac < 0 && body.frac !== 0) out.push(`${q.name}: too close to the camera`);
       else if (head.frac > 0.02 && head.frac < 0.97) out.push(`${q.name}: head cut off by the frame edge (${Math.round(head.frac * 100)}% in shot)`);
       else if (head.frac <= 0.02 && body.frac > 0.12) out.push(`${q.name}: body in shot without the head`);
@@ -265,7 +268,7 @@ export class HbWorld {
     { const rect = (c: V3, x0: number, x1: number, y0: number, y1: number): Rect | null => { let a = 9, b = -9, cc = 9, d = -9;
         for (const [dx, dy] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1]]) { p.set(c[0], c[1] + dy, c[2]).addScaledVector(right, dx); if (p.clone().sub(cam.position).dot(cam.getWorldDirection(this.v)) < 0.15) return null; p.project(cam); a = Math.min(a, p.x); b = Math.max(b, p.x); cc = Math.min(cc, p.y); d = Math.max(d, p.y); }
         return [a, cc, b, d]; };
-      const ppl: QaPerson[] = this.lastPeople.map((q) => ({ name: q.name, head: rect(q.p, -0.25 * q.s, 0.25 * q.s, 1.2 * q.s, 1.68 * q.s), body: rect(q.p, -0.17 * q.s, 0.17 * q.s, 0.72 * q.s, 1.12 * q.s), extra: q.extra, holds: q.holds, mode: q.mode, seated: q.seated }));
+      const ppl: QaPerson[] = this.lastPeople.map((q) => ({ name: q.name, head: q.kid ? rect(q.p, -0.25 * q.s, 0.25 * q.s, 0.9 * q.s, 1.26 * q.s) : rect(q.p, -0.25 * q.s, 0.25 * q.s, 1.2 * q.s, 1.68 * q.s), body: q.kid ? rect(q.p, -0.17 * q.s, 0.17 * q.s, 0.4 * q.s, 0.82 * q.s) : rect(q.p, -0.17 * q.s, 0.17 * q.s, 0.72 * q.s, 1.12 * q.s), extra: q.extra, holds: q.holds, mode: q.mode, seated: q.seated }));
       out.push(...screenChecks({ f, people: ppl, labels: f >= 0 ? this.labels : [], echoes: this.echoes, strictRight: true }));
       for (const q of ppl) if (!q.extra && q.head && q.head[2] > -1 && q.head[0] < 1 && q.head[1] < 1 - 2 * 0.61 && q.head[3] > -1) out.push(`${q.name}: head in the caption band (below 61 %)`);
     }
@@ -277,7 +280,7 @@ export class HbWorld {
     { const boxes: [string, THREE.Box3][] = [], bx = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number) => new THREE.Box3(V(x0, y0, z0), V(x1, y1, z1));
       for (const cd of st.cards ?? []) { const [w, h] = CARD_SIZE[cd.kind]; boxes.push([`the ${cd.kind}`, bx(cd.p[0] - w * cd.s / 2, cd.p[1] - h * cd.s / 2, cd.p[2] - 0.01, cd.p[0] + w * cd.s / 2, cd.p[1] + h * cd.s / 2, cd.p[2] + 0.01)]); }
       for (const [name, b0, b1] of st.wholes ?? []) boxes.push([name, bx(b0[0], b0[1], b0[2], b1[0], b1[1], b1[2])]);
-      for (const q of this.lastPeople) { const k = q.s; boxes.push([`${q.name}'s body`, bx(q.p[0] - 0.22 * k, q.p[1] + 0.05 * k, q.p[2] - 0.22 * k, q.p[0] + 0.22 * k, q.p[1] + 1.8 * k, q.p[2] + 0.22 * k)]); }
+      for (const q of this.lastPeople) { const k = q.s; const w = q.kid ? 0.18 : 0.22; boxes.push([`${q.name}'s body`, bx(q.p[0] - w * k, q.p[1] + 0.05 * k, q.p[2] - w * k, q.p[0] + w * k, q.p[1] + (q.kid ? 1.3 : 1.8) * k, q.p[2] + w * k)]); }
       const fwd = cam.getWorldDirection(new THREE.Vector3());
       for (const [name, b] of boxes) { let x0 = 9, x1 = -9, y0 = 9, y1 = -9, behind = 0, front = 0;
         for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) { p.set(x, y, z);

@@ -105,7 +105,7 @@ export const boardTex = (sleigh: boolean, planes = false, bare = false) => ctex(
         g.beginPath(); g.moveTo(-sz * 0.4, sy * sz * 0.04); g.lineTo(-sz * 0.56, sy * sz * 0.2); g.lineTo(-sz * 0.6, sy * sz * 0.2); g.lineTo(-sz * 0.5, sy * sz * 0.03); g.closePath(); g.fill(); g.stroke(); }
       g.restore(); };
     // the two being plotted now (each man's marker is at the front of one track), then the rest
-    plane(X(0.3), Y(1.55), -0.35, 120, true); plane(X(-0.3), Y(1.55), Math.PI + 0.35, 120, true);
+    plane(X(0.3), Y(1.38), -0.35, 120, true); plane(X(-0.3), Y(1.38), Math.PI + 0.35, 120, true);
     plane(X(1.0), Y(2.6), 0.25, 110, true); plane(X(-1.0), Y(2.55), Math.PI - 0.3, 110, true); plane(X(0.2), Y(2.55), 0.5, 100); plane(X(-0.1), Y(1.95), 2.6, 90);
     }
   if (sleigh) { g.strokeStyle = "#e8342e"; g.lineCap = "round"; g.lineJoin = "round"; g.lineWidth = 16; g.fillStyle = "rgba(232,52,46,0.28)";

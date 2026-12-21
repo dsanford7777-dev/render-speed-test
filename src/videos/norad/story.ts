@@ -170,15 +170,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // A phone rang inside America's air defense command,: the colonel's steel desk seen at three quarters from above its near corner:
   // the black rotary phone shaking on its cradle with yellow ring lines, an airman behind it reaching for the handset, the lit
   // plotting board of North America filling the wall behind (blotter, pencil cup and mug on the desk's near end)
-  hookA: (s, f) => { const AM = Rm(-0.4, 0, 3.0), PA = Rm(-0.1, 0.78, 1.98), CP = Rm(-1.0, 2.3, -0.55);
-    const lk = Rm(-0.36, 0.86, 2.0), cam = move({ pos: CP, look: lk, fov: 46 }, { pos: add(CP, 0.05, -0.02, 0.15), look: lk, fov: 46 }, f, s.a, s.b);
+  hookA: (s, f) => { const AM = Rm(-0.4, 0, 2.6), PA = Rm(-0.1, 0.78, 1.98), CP = Rm(-1.2, 2.65, -1.25);
+    const lk = Rm(-0.36, 0.9, 2.0), cam = move({ pos: CP, look: lk, fov: 46 }, { pos: add(CP, 0.04, -0.02, 0.07), look: lk, fov: 46 }, f, s.a, s.b);
     const dx = PA[0] - cam.pos[0], dz = PA[2] - cam.pos[2], dl = Math.hypot(dx, dz), rt = camRight(cam);
     const sh = 0.03 * Math.sin(f * 2.3), ringPos = add(PA, 0, 0.19, 0.03), yawTo = Math.atan2(-(cam.pos[0] - PA[0]), -(cam.pos[2] - PA[2]));
     return { light: "ops", dof: 0.03, focus: add(PA, 0, 0.1, 0), cam,
       people: [P("airman1", AM, "firm", -0.4, { heading: PI, hw: [add(PA, 0.0, 0.285, 0.0)] })],
       fg: [{ kind: "phone", p: PA, yaw: yawTo + sh, roll: 0.05 * Math.sin(f * 3.1), s: 1.5 }, { kind: "ring", p: ringPos, yaw: yawTo, roll: 0.07 * Math.sin(f * 2.3), s: 1.15 + 0.08 * Math.sin(f * 1.4) },
         { kind: "deskx", p: Rm(-0.55, 0, 1.15), w: 3.1 }, { kind: "blotter", p: add(PA, rt[0] * 0.05 - (dx / dl) * 0.75, 0, rt[2] * 0.05 - (dz / dl) * 0.75), yaw: yawTo * 0.5, s: 1.7 }],
-      subjects: [["the phone", add(PA, 0, 0.1, 0), 0.08]] }; },
+      subjects: [["the phone", add(PA, 0, 0.1, 0), 0.2]] }; },
   // ...and a small voice asked, "Is this Santa Claus?": a 1955 living room: the boy at the hall table holds the handset to his ear,
   // beaming
   hookB: (s, f) => {
@@ -189,8 +189,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the boy", head(BOY, 1.0), 0.2], ["the handset", hs.fg.p, 0.04]] }; },
   // You see, in 1955, a Sears ad in a Colorado Springs paper: his mother holds up the newspaper page with the Santa ad; the boy
   // beside her looks up at it, smiling (the pill SEARS AD / Colorado Springs, 1955)
-  ad: (s, f) => { const B0 = Rm(0.0, 0, 2.4);
-    const cam = std(s, f, L3(MOM, B0, 0.5), -0.12, 3.6, 0.3, 1.27);
+  ad: (s, f) => { const B0 = Rm(0.0, 0, 2.75);
+    const cam = std(s, f, L3(MOM, B0, 0.5), -0.12, 3.6, 0.3, 1.2);
     const h = held(cam, MOM, "news", HOLD - 0.06, 0.9);
     return { light: "home", noPic: true, dof: 0.04, focus: h.card.p, cam,
       people: [P("mom", MOM, "smile", -0.3, { heading: PI, hw: h.hw }), P("boy", B0, "beam", 0.6, { heading: PI })], cards: [h.card], grips: h.grips,
@@ -199,13 +199,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...paper told kids to call Santa direct.: round 3: no longer the #3 picture again. Mother and boy stand in profile facing each
   // other by the hall table (its black phone behind them): she holds the Sears page out by its near edge, he reaches up and points
   // at the telephone drawn on it, his face turned to read it (the page sits at head height, above the captions)
-  direct: (s, f) => { const MO = Rm(-1.38, 0, 2.4), BO = Rm(-0.34, 0, 2.4), AD = Rm(-0.84, 1.14, 2.44);
-    const cam = move({ pos: Rm(-1.0, 1.62, -1.85), look: Rm(-1.0, 1.08, 2.4), fov: 46 }, { pos: Rm(-1.0, 1.6, -1.7), look: Rm(-1.0, 1.08, 2.4), fov: 46 }, f, s.a, s.b);
-    const r = camRight(cam), hold = add(AD, r[0] * 0.17, -0.02, r[2] * 0.17), pt = add(AD, -r[0] * 0.18, -0.13, -0.02 - r[2] * 0.18);
-    return { light: "home", noPic: true, dof: 0.03, focus: AD, cam,
-      people: [P("mom", MO, "smile", 0, { side: { phase: 0, mirror: false, stand: true, carry: hold } }), P("boy", BO, "beam", 0, { side: { phase: 0, mirror: true, stand: true, point: pt } })],
-      cards: [{ kind: "news", p: AD, spin: 0, s: 0.95 }], grips: [hold],
-      fg: [{ kind: "rug", p: Rm(-0.8, 0, 1.9) }],
+  direct: (s, f) => { const MO = Rm(-1.3, 0, 2.4), BO = Rm(-0.3, 0, 2.4), AD = Rm(-0.85, 1.2, 2.44), AS = 1.45;
+    const cam = move({ pos: Rm(-0.93, 1.62, -1.85), look: Rm(-0.93, 1.08, 2.4), fov: 46 }, { pos: Rm(-0.93, 1.6, -1.7), look: Rm(-0.93, 1.08, 2.4), fov: 46 }, f, s.a, s.b);
+    // quick-fix: the mother is the same woman as in the front views (rose dress, mustard sleeves: `momS`); the page is bigger, and BOTH hands
+    // are on its side edges, in front of it (hand dots drawn), the boy's arm reaching up from his shoulder to the page's left edge
+    const r = camRight(cam), hw = (CARD_W.news * AS) / 2 - 0.03, hold = add(AD, r[0] * hw, -0.05, r[2] * hw - 0.03), pt = add(AD, -r[0] * hw, -0.3, -r[2] * hw - 0.03);
+    return { light: "home", noPic: true, noSofa: true, dof: 0.03, focus: AD, cam,
+      people: [P("momS", MO, "smile", 0, { side: { phase: 0, mirror: false, stand: true, carry: hold } }), P("boy", BO, "beam", 0, { side: { phase: 0, mirror: true, stand: true, point: pt } })],
+      cards: [{ kind: "news", p: AD, spin: 0, s: AS }], grips: [hold, pt],
+      fg: [{ kind: "rug", p: Rm(-0.85, 0, 1.9) }],
       subjects: [["the mother", head(MO), 0.25], ["the boy", head(BO, 1.0), 0.2], ["the ad", AD, 0.05]] }; },
 
   // But the call reached CONAD, the Continental Air Defense Command,: the operations room wide: the lit plotting board of North
@@ -231,7 +233,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // The colonel on duty, Harry Shoup, thought it was a prank.: the colonel behind his desk with the handset at his ear, frowning
   // (the pill COL. HARRY SHOUP)
   shoup: (s, f) => {
-    const cam = move({ pos: Rm(0.1, 1.3, -0.35), look: Rm(0.1, 1.42, 2.45), fov: 46 }, { pos: Rm(0.1, 1.3, -0.15), look: Rm(0.1, 1.42, 2.45), fov: 46 }, f, s.a, s.b);
+    const cam = move({ pos: Rm(0.1, 1.3, -0.85), look: Rm(0.1, 1.36, 2.45), fov: 46 }, { pos: Rm(0.1, 1.3, -0.65), look: Rm(0.1, 1.36, 2.45), fov: 46 }, f, s.a, s.b);
     const PS = Rm(-0.12, 0.78, 1.95), hs = hset(cam, SH, 1, PS);
     return { light: "ops", noTray: true, dof: 0.03, focus: head(SH), cam,
       people: [P("shoup", SH, "firm", 0, { heading: PI, hw: [hs.hw] })], fg: [hs.fg, phone(PS, true), { kind: "blotter", p: Rm(0.05, 0.78, 1.6), yaw: Math.PI, s: 0.75 }], cords: [hs.cord],
@@ -272,8 +274,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the boy", head(BOY, 1.0), 0.2], ["the mother", head(Mo), 0.25]] }; },
   // They say more kids called, so he put airmen on the phones to play Santa.: the two airmen at their desks at the board's ends,
   // each with a handset at his ear, smiling; seen along the room from the screen-right corner
-  airmen: (s, f) => { const a1 = Rm(0.38, 0, 2.55), a2 = Rm(-0.38, 0, 2.55), Q1 = Rm(0.38, 0.78, 1.8), Q2 = Rm(-0.38, 0.78, 1.8);
-    const cam = move({ pos: Rm(0.0, 1.4, -1.3), look: Rm(0.0, 1.4, 2.55), fov: 46 }, { pos: Rm(0.0, 1.4, -1.05), look: Rm(0.0, 1.4, 2.55), fov: 46 }, f, s.a, s.b);
+  airmen: (s, f) => { const a1 = Rm(0.33, 0, 2.55), a2 = Rm(-0.33, 0, 2.55), Q1 = Rm(0.33, 0.78, 1.8), Q2 = Rm(-0.33, 0.78, 1.8);
+    const cam = move({ pos: Rm(-0.1, 1.4, -1.3), look: Rm(-0.1, 1.4, 2.55), fov: 46 }, { pos: Rm(-0.1, 1.4, -1.05), look: Rm(-0.1, 1.4, 2.55), fov: 46 }, f, s.a, s.b);
     const h1 = hset(cam, a1, -1, Q1), h2 = hset(cam, a2, 1, Q2);
     return { light: "ops", noTray: true, dof: 0.02, focus: head(a2), cam,
       people: [P("airman1", a1, "beam", 0, { heading: PI, hw: [h1.hw] }), P("airman2", a2, "smile", 0, { heading: PI, hw: [h2.hw] })],
@@ -289,29 +291,33 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...where CONAD tracked unknown aircraft.: wide on the board with plane blips and plotted tracks; an airman at each end of
   // it in profile, a grease pencil touching a blip, plotting it
   board: (s, f) => {
-    const cam = move({ pos: Rm(0.0, 1.75, -1.8), look: Rm(0.0, 1.8, 3.6), fov: 60 }, { pos: Rm(0.0, 1.75, -1.6), look: Rm(0.0, 1.8, 3.6), fov: 60 }, f, s.a, s.b);
-    const b1 = Rm(0.8, 0, 3.45), b2 = Rm(-0.8, 0, 3.45), YW = 0.5, t1 = Rm(0.3, 1.55, 3.77), t2 = Rm(-0.3, 1.55, 3.77);
-    const h1 = add(t1, 0.2 * Math.sin(YW), 0, -0.2 * Math.cos(YW)), h2 = add(t2, -0.2 * Math.sin(YW), 0, -0.2 * Math.cos(YW));
-    return { light: "ops", planes: true, noDesk: true, dof: 0.02, focus: Rm(0.0, 1.8, 3.7), cam,
-      people: [P("airman1", b1, "smile", 0, { side: { phase: 0, mirror: true, stand: true, carry: h1 } }), P("airman2", b2, "grin", 0, { side: { phase: 0, mirror: false, stand: true, carry: h2 } })],
-      fg: [{ kind: "marker", p: h1, yaw: -YW }, { kind: "marker", p: h2, yaw: YW }, { kind: "rug", p: Rm(0.0, 0, 1.9), w: 3.8 }],
+    // quick-fix: no longer a profile pair with the pencil hand at the eye. Two airmen face the camera a step to each side of the two
+    // plotted planes (at shoulder height, 0.3 m either side of the board's middle); each reaches an arm out sideways to his plane,
+    // the arm clear of his face. The camera is lower and nearer than the sleigh shot's (a different picture).
+    const cam = move({ pos: Rm(-0.1, 1.3, -1.9), look: Rm(-0.1, 1.55, 3.6), fov: 58 }, { pos: Rm(-0.1, 1.3, -1.7), look: Rm(-0.1, 1.55, 3.6), fov: 58 }, f, s.a, s.b);
+    const b1 = Rm(0.78, 0, 3.3), b2 = Rm(-0.78, 0, 3.3), t1 = Rm(0.27, 1.38, 3.72), t2 = Rm(-0.27, 1.38, 3.72);
+    return { light: "ops", planes: true, noDesk: true, dof: 0.02, focus: Rm(0.0, 1.5, 3.7), cam,
+      people: [P("airman1", b1, "smile", -0.5, { heading: PI, hw: [t1] }), P("airman2", b2, "grin", 0.5, { heading: PI, hw: [t2] })],
+      fg: [{ kind: "marker", p: t1, yaw: 0.3 }, { kind: "marker", p: t2, yaw: -0.3 }, { kind: "rug", p: Rm(0.0, 0, 1.9), w: 3.8 }],
       subjects: [["airman 1", head(b1), 0.25], ["airman 2", head(b2), 0.25], ["the board", Rm(0.0, 2.2, 3.7), 0.3]] }; },
   // Instead of erasing it, his command told reporters it would: a press officer behind a desk (flag behind) holds up a typed
   // release; two reporters in hats stand in profile either side in front, notepads up; then closer on him
-  press: (s, f) => { const R1 = Rm(0.5, 0, 0.95), R2 = Rm(-0.5, 0, 0.95), cut = innerCuts("press")[0], late = f >= cut;
+  press: (s, f) => { const R1 = Rm(0.64, 0, 0.95), R2 = Rm(-0.64, 0, 0.95), cut = innerCuts("press")[0], late = f >= cut;
     // the second half ("...track and guard Santa's sleigh"): the officer stands in the operations room in front of the glass board
     // with the red sleigh on it, the release held up at chest height (above the caption band), the sleigh beside him
-    if (late) { const PL = Rm(-0.54, 0, 3.0);
-      const cam = move({ pos: Rm(0.02, 1.35, -2.0), look: Rm(0.02, 1.5, 3.0), fov: 52 }, { pos: Rm(0.02, 1.35, -1.85), look: Rm(0.02, 1.5, 3.0), fov: 52 }, f, cut, s.b);
+    if (late) { const PL = Rm(-0.7, 0, 2.95);
+      // quick-fix: a different picture from the sleigh shot: seen from the right and lower, close, the official at the board's edge with
+      // the release held up at chest height, the sleigh drawn on the glass slanting away behind his left shoulder
+      const cam = move({ pos: Rm(-2.75, 1.25, 0.05), look: Rm(0.0, 1.2, 3.35), fov: 50 }, { pos: Rm(-2.65, 1.25, 0.2), look: Rm(0.0, 1.2, 3.35), fov: 50 }, f, cut, s.b);
       const h = held(cam, PL, "letter", 1.14, 0.85);
       return { light: "ops", sleigh: true, noDesk: true, dof: 0.03, focus: head(PL), cam,
-        people: [P("press", PL, "talk", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips, fg: [{ kind: "rug", p: Rm(0.2, 0, 2.2), w: 3.0 }],
+        people: [P("press", PL, "talk", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips, fg: [{ kind: "rug", p: Rm(0.0, 0, 2.2), w: 3.0 }],
         subjects: [["the press officer", head(PL), 0.25], ["the release", h.card.p, 0.05], ["the sleigh", Rm(0.4, 1.5, 3.75), 0.1]] }; }
-    const P0 = Rm(0.0, 0, 2.45), cam = move({ pos: Rm(0.0, 1.55, -3.3), look: Rm(0.0, 1.25, 2.0), fov: 58 }, { pos: Rm(0.0, 1.55, -3.0), look: Rm(0.0, 1.25, 2.0), fov: 58 }, f, s.a, cut);
+    const P0 = Rm(0.0, 0, 2.45), cam = move({ pos: Rm(-0.08, 1.55, -3.3), look: Rm(-0.08, 1.25, 2.0), fov: 58 }, { pos: Rm(-0.08, 1.55, -3.0), look: Rm(-0.08, 1.25, 2.0), fov: 58 }, f, s.a, cut);
     const h = held(cam, P0, "letter", HOLD - 0.05, 0.9);
     // each reporter in profile, facing the official, his notepad up in front of his chest and a pencil in the hand at its edge
     const n1 = add(R1, -0.3, 1.1, -0.02), n2 = add(R2, 0.3, 1.1, -0.02);
-    return { light: "office", noFlag: true, dof: 0.03, focus: head(P0), cam,
+    return { light: "office", noFlag: true, noPic: true, dof: 0.03, focus: head(P0), cam,
       people: [P("press", P0, "talk", 0, { heading: PI, hw: h.hw }), P("rep1", R1, "firm", 0, { side: { phase: 0, mirror: true, stand: true, carry: n1 } }), P("rep2", R2, "smile", 0, { side: { phase: 0, mirror: false, stand: true, carry: n2 } })],
       cards: [h.card], grips: h.grips, fg: [{ kind: "notepad", p: n1, yaw: 0, s: 1.5 }, { kind: "notepad", p: n2, yaw: 0, s: 1.5 }, { kind: "rug", p: Rm(0.0, 0, 0.8), w: 3.6 }, { kind: "marker", p: add(n1, 0.15, -0.04, -0.03), yaw: -PI / 2 + 0.2, s: 0.8 }, { kind: "marker", p: add(n2, -0.15, -0.04, -0.03), yaw: PI / 2 - 0.2, s: 0.8 }],
       subjects: [["the press officer", head(P0), 0.25], ["the release", h.card.p, 0.05]] }; },
@@ -346,13 +352,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   accounts: (s, f) => { const cut = innerCuts("accounts")[0], late = f >= cut;
     // round 3 group 4: the page is held out beside her head (not across her chest), so the pill sits over the wall above her
     // crown, her face is clear below it, and the page stays above the captions
-    if (!late) { const cam = std({ a: s.a, b: cut }, f, MOM, 0.15, 3.8, 0.12, 1.2, 1.5), r = camRight(cam), AS = 1.2;
-      const cp = add(MOM, -r[0] * 0.5, 1.42, -0.1 - r[2] * 0.5), hand = add(cp, r[0] * (CARD_W.adn / 2 * AS - 0.01), -0.02, r[2] * (CARD_W.adn / 2 * AS - 0.01));
-      return { light: "home", noPic: true, dof: 0.03, focus: head(MOM), cam,
-        people: [P("mom", MOM, "nervous", -0.5, { heading: PI, hw: [hand] })], cards: [{ kind: "adn" as CardKind, p: cp, spin: 0, s: AS }], grips: [hand], fg: [{ kind: "rug", p: Rm(0.1, 0, 1.6) }],
-        subjects: [["the mother", head(MOM), 0.25], ["the ad", cp, 0.05]] }; }
+    if (!late) { const M0 = Rm(-0.27, 0, 2.7), cam = move({ pos: Rm(0.0, 1.5, -1.1), look: Rm(0.0, 1.2, 2.7), fov: 46 }, { pos: Rm(0.0, 1.5, -0.98), look: Rm(0.0, 1.2, 2.7), fov: 46 }, f, s.a, cut), r = camRight(cam), AS = 1.2;
+      // quick-fix: the mother stands in profile (the same rose dress and mustard sleeve as in #4) and holds the page out to the screen left at
+      // arm's length: her whole arm runs from her shoulder to her hand on the page's near edge, the page clear of her face and above the captions
+      const hand = add(M0, 0.44, 1.3, -0.03), cp = add(hand, -r[0] * (CARD_W.adn / 2 * AS - 0.025), 0.04, -r[2] * (CARD_W.adn / 2 * AS - 0.025));
+      return { light: "home", noPic: true, noSofa: true, dof: 0.03, focus: cp, cam,
+        people: [P("momS", M0, "nervous", 0, { side: { phase: 0, mirror: false, stand: true, point: hand } })], cards: [{ kind: "adn" as CardKind, p: cp, spin: 0, s: AS }], grips: [hand], fg: [{ kind: "rug", p: Rm(0.0, 0, 1.9) }],
+        subjects: [["the mother", head(M0), 0.25], ["the ad", cp, 0.05]] }; }
     const Bd = Rm(-0.85, 0, 3.1);
-    const cam = move({ pos: Rm(-0.8, 1.0, 0.5), look: Rm(-1.15, 0.95, 3.2), fov: 46 }, { pos: Rm(-0.85, 1.0, 0.65), look: Rm(-1.15, 0.95, 3.2), fov: 46 }, f, cut, s.b);
+    const cam = move({ pos: Rm(-0.88, 1.0, 0.2), look: Rm(-1.2, 0.95, 3.2), fov: 46 }, { pos: Rm(-0.93, 1.0, 0.35), look: Rm(-1.2, 0.95, 3.2), fov: 46 }, f, cut, s.b);
     const dial = add(HP, 0, 0.09, -0.11);
     return { light: "home", noPic: true, dof: 0.03, focus: dial, cam,
       people: [P("boy", Bd, "nervous", 0, { heading: -2.4, hw: [dial] })], fg: [{ ...phone(HP), s: 1.3 }],
@@ -373,19 +381,19 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
 
   // And here's the twist: the ad itself warned kids,: the mother and the boy with the page again, she points out the bottom line;
   // "Be sure and dial the correct number.": close on the ad's warning in her hands
-  twist: (s, f) => { const cut = innerCuts("twist")[0], late = f >= cut, Bt = Rm(-0.8, 0, 3.4), AD = Rm(-0.15, 1.15, 3.95), AS = 1.5;
-    // the ad pinned to the wall; the line at 0.9 m is the warning; the boy points a finger under it
-    const pt = Rm(-0.25, 0.8, 3.88), card = { kind: "adw" as CardKind, p: AD, spin: 0, s: AS, wall: true };
-    if (!late) { const cam = std({ a: s.a, b: cut }, f, Rm(-0.5, 0, 3.4), 0, 2.6, 0.2, 0.7, 0.95);
-      return { light: "home", noPic: true, dof: 0.03, focus: AD, cam,
-        people: [P("boy", Bt, "shock", -0.5, { heading: PI, hw: [pt] })], cards: [card], fg: [{ kind: "rug", p: Rm(0.6, 0, 1.6) }],
+  twist: (s, f) => { const cut = innerCuts("twist")[0], late = f >= cut;
+    // quick-fix: no sofa or hall-table slabs in either picture. (a) the boy (screen right, head clear of the edge) points at the ad pinned on the
+    // wall at the screen left; (b) the other side: the boy at the screen left reaches right with his whole arm to the red-boxed warning line
+    // on the ad, which hangs right of centre, the camera nearer and lower
+    if (!late) { const Bt = Rm(-0.5, 0, 3.4), AD = Rm(0.08, 1.15, 3.95), AS = 1.3, pt = Rm(-0.06, 0.85, 3.88), card = { kind: "adw" as CardKind, p: AD, spin: 0, s: AS, wall: true };
+      const cam = move({ pos: Rm(-0.35, 0.95, 0.2), look: Rm(-0.35, 0.75, 3.4), fov: 46 }, { pos: Rm(-0.35, 0.95, 0.4), look: Rm(-0.35, 0.75, 3.4), fov: 46 }, f, s.a, cut);
+      return { light: "home", noPic: true, noSofa: true, dof: 0.03, focus: AD, cam,
+        people: [P("boy", Bt, "shock", -0.5, { heading: PI, hw: [pt] })], cards: [card], grips: [pt], fg: [{ kind: "rug", p: Rm(-0.1, 0, 2.0), w: 3.2 }],
         subjects: [["the boy", head(Bt, 1.0), 0.2], ["the ad", AD, 0.05]] }; }
-    // round 3 group 5: the camera is farther back and aimed low, so the ad sits in the upper half (its foot above 58 %), the boy
-    // stands beside it with his whole arm reaching from his shoulder to the warning line, and the rug fills the bottom fifth
-    const LAD = Rm(-0.42, 1.2, 3.95), LAS = 1.9, lcard = { kind: "adw" as CardKind, p: LAD, spin: 0, s: LAS, wall: true }, LB = Rm(-1.02, 0, 3.55), lpt = Rm(-0.6, 0.72, 3.88);
-    const cam = move({ pos: Rm(-0.8, 0.95, 0.6), look: Rm(-0.8, 0.85, 3.95), fov: 48 }, { pos: Rm(-0.8, 0.95, 0.68), look: Rm(-0.8, 0.85, 3.95), fov: 48 }, f, cut, s.b);
-    return { light: "home", noPic: true, dof: 0.02, focus: LAD, cam,
-      people: [P("boy", LB, "set", -0.5, { heading: PI, hw: [lpt] })], cards: [lcard], grips: [lpt], fg: [{ kind: "rug", p: Rm(-0.4, 0, 2.2), w: 3.4 }],
+    const LAD = Rm(-0.1, 1.25, 3.95), LAS = 1.6, lcard = { kind: "adw" as CardKind, p: LAD, spin: 0, s: LAS, wall: true }, LB = Rm(0.5, 0, 3.5), lpt = Rm(0.1, 0.87, 3.88);
+    const cam = move({ pos: Rm(0.0, 1.0, -0.1), look: Rm(0.0, 1.0, 3.9), fov: 46 }, { pos: Rm(0.0, 1.0, 0.05), look: Rm(0.0, 1.0, 3.9), fov: 46 }, f, cut, s.b);
+    return { light: "home", noPic: true, noSofa: true, dof: 0.02, focus: LAD, cam,
+      people: [P("boy", LB, "set", 0.5, { heading: PI, hw: [lpt] })], cards: [lcard], grips: [lpt], fg: [{ kind: "rug", p: Rm(0.0, 0, 2.2), w: 3.4 }],
       subjects: [["the warning", lpt, 0.05], ["the boy", head(LB, 1.0), 0.2]] }; },
   // Every Christmas Eve, volunteers at NORAD still answer that call,: today's call room: two volunteers behind the long table,
   // handsets at their ears, phones on the table (solid panels to the floor), the big tracking screen with the sleigh behind them; then closer on one
@@ -401,11 +409,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // sits on a chair beside the hall table, her boy standing next to her, both smiling at each other with a shrug (hands out); the
   // Sears ad is pinned on the wall above the phone with clear wall between them (the end card: the mascot walks in at the left and
   // smacks Subscribe above; both heads sit at 52-60 % down, under the card, SMACK! has the open wall above them)
-  end: (s, f) => { const Bd = Rm(-0.85, 0, 3.0), AD = Rm(-1.5, 1.19, 3.95);
-    const cam = move({ pos: Rm(-1.05, 1.4, -3.2), look: Rm(-1.05, 1.33, 3.0), fov: 46 }, { pos: Rm(-1.05, 1.4, -3.0), look: Rm(-1.05, 1.33, 3.0), fov: 46 }, f, s.a, s.b);
+  end: (s, f) => { const Bd = Rm(-0.75, 0, 3.0), AD = Rm(-1.45, 1.26, 3.95);
+    // quick-fix: nearer and lower so the boy, the table, the phone and the ad fill 45-90 % down; the ad is big enough to read the ringed digit;
+    // his head stays under the card (SMACK! has the wall between the card and his crown)
+    const cam = move({ pos: Rm(-1.1, 1.0, -1.35), look: Rm(-1.1, 1.26, 3.0), fov: 46 }, { pos: Rm(-1.1, 1.0, -1.15), look: Rm(-1.1, 1.26, 3.0), fov: 46 }, f, s.a, s.b);
     return { light: "home", noPic: true, noSofa: true, dof: 0.02, focus: head(Bd, 1.0), cam,
       people: [P("boy", Bd, "beam", 0, { heading: PI, headTilt: 0.1, hw: [add(Bd, 0.3, 0.72, -0.1), add(Bd, -0.3, 0.72, -0.1)] })],
-      fg: [{ ...phone(HP), s: 1.0 }, { kind: "rug", p: Rm(-0.9, 0, 1.55), w: 3.2 }], cards: [{ kind: "adn" as CardKind, p: AD, spin: 0, s: 0.95, wall: true }],
+      fg: [{ ...phone(HP), s: 1.0 }, { kind: "rug", p: Rm(-0.9, 0, 1.55), w: 3.2 }], cards: [{ kind: "adn" as CardKind, p: AD, spin: 0, s: 1.3, wall: true }],
       subjects: [["the boy", head(Bd, 1.0), 0.2]] }; },
 };
 
