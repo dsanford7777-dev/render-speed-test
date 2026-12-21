@@ -1,27 +1,20 @@
 [
   {
     "channel": "ai",
-    "videoId": "1A2v6n0o7pk",
-    "action": "replace_text",
-    "find": "youtu.be/2E5G29lUAnw",
-    "replace": "youtu.be/GiklenyQN08"
+    "videoId": "SUQY_5wWmpc",
+    "action": "delete",
+    "title": "4 AIs Coached 2017 Alabama Against the 0-16 Browns. Alabama Went 0-4 #ai #shorts"
   },
   {
     "channel": "ai",
-    "videoId": "2E5G29lUAnw",
+    "videoId": "wCS6p_loeQQ",
     "action": "delete",
-    "title": "4 AIs Drafted College Football Dream Teams, Then Played for a Title #ai #shorts"
+    "title": "The 2017 National Champs Led the 0-16 Browns. Here's How #ai #shorts"
   },
   {
     "channel": "ai",
-    "videoId": "aIHD4672-Cw",
+    "videoId": "XgvaIjxsKMQ",
     "action": "delete",
-    "title": "Grok Waited Until the Last Pick to Draft a Defense #ai #shorts"
-  },
-  {
-    "channel": "ai",
-    "videoId": "31Me1TU1JXY",
-    "action": "delete",
-    "title": "The Punt Worked. Then GPT Went 96 Yards. #ai #shorts"
+    "title": "Claude Coached the 2017 Champs Against the 0-16 Browns. It Scored 3 Points #ai #shorts"
   }
 ]

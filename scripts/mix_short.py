@@ -4,7 +4,7 @@
 #   node scripts/plancheck.mjs <folder>                      (writes public/<folder>/timing.json: cuts, whips, labels)
 #   python3 scripts/mix_short.py <folder> [bed] [--out file] [--bed-db N]  (bed: one of BEDS below, default m2_history;
 #   --bed-db: the bed's level before ducking, default -7. A loud bed sits only ~9-10 dB under the voice at -7 (fdny review 4);
-#   lower it until the printed "music under voice" is about 16 dB under the voice)
+#   lower it until the printed "MUSIC IS N dB UNDER THE VOICE" reads about 16; under 12 the script refuses the mix)
 # Run it after the voice is aligned (public/<folder>/norender) and before render.json is pushed. Listen to it once.
 # Music and effects: YouTube Audio Library (public/molasseslong/audio/CREDITS.md).
 import json, os, subprocess, sys
@@ -73,4 +73,12 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ac", "2", "-ar",
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", out_path], check=True)
 sp = g > 0.9
 def rms(x, msk): return round(float(20 * np.log10(np.sqrt((x[msk] ** 2).mean()) + 1e-9)), 1) if msk.any() else None
-print(f"{out_path}: {TOTAL:.1f} s, bed {bed} at {bed_db:g} dB, {nfx} effects; voice {rms(voice, sp)} dB, music under voice {rms(music, sp)} dB, music in gaps {rms(music, ~sp)} dB")
+vo, mu, mg = rms(voice, sp), rms(music, sp), rms(music, ~sp)
+gap = round(vo - mu, 1) if vo is not None and mu is not None else None
+print(f"{out_path}: {TOTAL:.1f} s, bed {bed} at {bed_db:g} dB, {nfx} effects; voice {vo} dB, music while he talks {mu} dB, music in gaps {mg} dB")
+print(f"MUSIC IS {gap} dB UNDER THE VOICE (aim for about 16; it must be at least 12)")
+# Hibbing, Dec 2026: a builder read "music under voice -14.6 dB" (an absolute level) as "14.6 dB under the voice" and
+# raised the bed to +8 dB, so the music played louder than the narration on the published Short. Refuse that mix.
+if gap is not None and gap < 12:
+    os.remove(out_path)
+    sys.exit(f"REFUSED: the music is only {gap} dB under the voice. Lower --bed-db (each dB lower = 1 dB more gap) and run again.")
