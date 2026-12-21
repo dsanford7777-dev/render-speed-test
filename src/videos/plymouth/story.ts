@@ -420,7 +420,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "shore", dof: 0.01, focus: head(Pg), cam,
       people: [P("pilgrim", Pg, "smile", 0.3, { heading: PI })],
       fg: [{ kind: "rock", p: R0 }],
-      subjects: [["the Pilgrim", head(Pg), 0.25], ["the Rock", add(R0, -0.2, 0.9, -0.3), 0.3]] }; },
+      subjects: [["the Pilgrim", head(Pg), 0.25], ["the Rock", add(R0, -0.4, 0.95, -0.3), 0.3]] }; },
 };
 
 /** framing trims from the local framing check: dx slides the camera sideways (metres, + = to its right), dy moves only its
@@ -428,7 +428,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
 const TRIM: Record<string, { dx?: number; dy?: number; z?: number; like?: string[] }> = {
   hookA: { dy: 0.12, z: 1.2 }, hookB: { dy: -0.05 }, twomen: { z: 1.15 }, wharf: { dx: -0.6, like: ["the Rock"] }, elder: { dy: 0.3 },
   bottom: { dy: 0.1 }, fell: { z: 1.25, dx: 0.4 }, parade: { like: ["Pilgrim Hall", "the carriage"] }, chip: { like: ["the top half"] }, sign: { like: ["the Rock"] },
-  names: { z: 1.3 }, lift: { like: ["the Rock"] }, reunite: { like: ["the Rock"] }, pole: { like: ["the Rock's top half"] },
+  names: { z: 1.3 }, lift: { like: ["the Rock"] }, reunite: { like: ["the Rock"] }, pole: { like: ["the Rock's top half"] }, end: { dy: 0.12 },
 };
 const trim = (st: St3, g: string): St3 => { const t = TRIM[g]; if (!t) return st; const c = st.cam, r = camRight(c), dx = t.dx ?? 0;
   const pos = add(c.pos, r[0] * dx, 0, r[2] * dx), look = add(c.look, r[0] * dx, t.dy ?? 0, r[2] * dx);

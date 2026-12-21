@@ -159,6 +159,7 @@ export class HbWorld {
 
     // ---------------- the sets ----------------
     { const kind = light as RoomKind; for (const [k, g] of Object.entries(this.room.dress)) g.visible = k === kind;
+      this.room.garland.visible = !st.noGarland; this.room.hallTable.visible = !st.noTable;
       this.room.win.intensity = kind === "hall" || kind === "back" ? 0 : 6; this.room.lamp.intensity = kind === "back" ? 3.2 : 4; }
 
     // ---------------- props ----------------

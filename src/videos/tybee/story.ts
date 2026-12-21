@@ -167,11 +167,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       fg: [{ kind: "mk15", p: Bd(BEDPOSE.x, BEDPOSE.y, BEDPOSE.z), yaw: BEDPOSE.yaw, pitch: BEDPOSE.pitch }],
       subjects: [["the bomb", Bd(0, BEDPOSE.y, 0), 0.9]] }; },
   // ...a Georgia beach... and the Air Force chose to leave it.: Tybee's beach by day; an Air Force officer stands at the water's
-  // edge in profile, pointing out at the sound
+  // edge in profile, looking and pointing out at the sound; sea oats on the sand fill the bottom of the picture
   hookB: (s, f) => { const O = CG(0, -3.5);
-    const cam = move({ pos: Co(-3.9, 1.5, -6.9), look: Co(-0.39, 1.3, -3.19) }, { pos: Co(-3.6, 1.5, -6.6), look: Co(-0.39, 1.3, -3.19) }, f, s.a, s.b);
-    return { light: "coastD", dof: 0.02, focus: head(O), cam,
-      people: [P("afoff", O, "firm", 0, { side: { phase: 0, mirror: false, stand: true, point: Co(1.2, 1.9, 8) } })],
+    const A: Shot = { pos: Co(-3.5, 1.05, -6.5), look: Co(-0.39, 1.35, -3.19) }, cam0 = full(A), cam = move(A, { pos: Co(-3.25, 1.05, -6.25), look: A.look }, f, s.a, s.b);
+    // sea oats on the dune sand in front of the lens (fixed in the world, so the little push moves toward them)
+    const oats = [[3.1, 0.6, 3.0], [3.7, -1.0, 1.9], [4.3, 0.15, 3.0]].map(([d, sd, w]) => { const q = fgAt(cam0, "oats", d, sd, 0, w); return { ...q, s: 0.42, p: [q.p[0], coastY(q.p[0] - SET.coast[0], q.p[2] - SET.coast[2]) - 0.05, q.p[2]] as V3 }; });
+    return { light: "coastD", dof: 0.02, focus: head(O), cam, fg: oats,
+      people: [P("afoff", O, "firm", 0, { side: { phase: 0, mirror: true, stand: true, point: Co(1.2, 1.9, 8) } })],
       subjects: [["the officer", head(O), 0.25]] }; },
   // You see, one winter night in 1958,: low over the sound, the B-47 crosses the big winter moon in side view, grey against the
   // glow, the dark water below (pill FEB. 5, 1958)
@@ -185,23 +187,30 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // see-through shell and the Mark 15 lies on its rack inside it; the camera eases in on the bomb (pills B-47 / bomber, then
   // MARK 15 / hydrogen bomb)
   b47: (s, f) => { const p = PB(f);
-    const cam = move({ pos: add(p, 14, -4.5, -30), look: add(p, 0, -0.2, -1) }, { pos: add(p, 4.5, -3.0, -11.5), look: add(p, 1, -0.4, -1) }, f, s.a, s.b);
-    return { light: "coastN", flatSun: true, dof: 0.005, focus: add(p, 1, -0.85, 0), cam, fg: [plane("b47x", p, WEST, 0, 0)],
+    const cam = move({ pos: add(p, 6.5, -3.4, -39), look: add(p, 0.8, -3.3, -1) }, { pos: add(p, 4.5, -3.4, -35), look: add(p, 0.9, -3.4, -1) }, f, s.a, s.b);
+    return { light: "coastN", flatSun: true, dof: 0.005, focus: add(p, 1, -0.85, 0), cam, fg: [plane("b47x", p, WEST, 0, -0.32)],
       crop: ["the bomber"],
       subjects: [["the bomb", add(p, 1, -0.85, 0), 1.0]] }; },
-  // A fighter jet on a training flight clipped its wing.: from below and behind, outboard of the B-47's right wing: the F-86 closes
-  // from behind and below, its tall tail fin meets the wing beside the outer engine pod (a burst of sparks, torn metal flying), and
-  // the wing tip folds down; the F-86 big in the lower picture, the wing and pod above it (pill F-86 / fighter)
+  // A fighter jet on a training flight clipped its wing.: from outboard at the bomber's height, level with the shore: the banked B-47's
+  // right wing is raised toward us and the whole F-86 flies under it; the F-86's tall tail fin meets the wing beside the outer engine pod
+  // (a burst of sparks, a few small torn pieces flying), the wing tip droops; both planes whole in the upper picture, the sound's far
+  // shore and the water below (pill F-86 / fighter)
   f86: (s, f) => { const p = PB(f), hit = G("clipped") - 12, k = smooth((f - s.a) / Math.max(1, hit - s.a)), after = Math.max(0, f - hit);
-    const contact: V3 = [0.9, -2.3, -14.6], rel: V3 = f < hit ? L3([26, -4.2, -15.6], contact, k) : add(contact, -1.0 * after, -0.14 * after, 0.12 * after);
-    const fp = add(p, ...rel), sp = f >= hit && f < hit + 16, deb = f >= hit && f < hit + 26;
-    const cam = { ...move({ pos: add(p, 9, -15, -34), look: add(p, 1, 4.5, -12) }, { pos: add(p, 8, -14.5, -32.5), look: add(p, 1, 4.5, -12) }, f, s.a, s.b), fov: 66 };
-    return { light: "coastN", flatSun: true, dof: 0.005, focus: add(p, 6.5, 0.8, -14.6), cam,
-      fg: [plane(f < hit ? "b47" : "b47dmg", p), plane("f86", fp, WEST, f < hit ? 0 : 0.1 * Math.min(1, after / 8), f < hit ? -0.04 * k : -0.04 - 0.012 * after),
-        ...(sp ? [{ kind: "sparks", p: add(p, 6.5, 0.9, -14.6), s: 1.8 }] : []),
-        ...(f >= hit ? [{ kind: "debris", p: add(p, 6.5 + 0.16 * after, 0.9 - 1.0 * after - 0.05 * after * after, -14.6 - 1.2 * after), s: 0.6 + 0.2 * after, yaw: 0.2 * after, pitch: 0.15 * after }] : []),
-        ...(deb ? [{ kind: "debris", p: add(p, 6.5 + 0.9 * after, 1.0 - 0.15 * after, -14.8 - 0.8 * after), s: 0.5 + 0.12 * after, yaw: 0.35 * after }] : [])],
-      subjects: [["the right wing", add(p, 6.0, 0.8, -14.6), 1.5]] }; },
+    // the pair fly banked (the B-47's right wing raised toward us) so the camera sees the wing's underside and the fighter below it; every offset is turned
+    // about the flight line by the bank. The fighter closes from 7.5 m behind its contact point, its fin top meets the wing's leading edge behind the outer pod, then it drifts
+    // slowly on, staying in frame; a few small torn pieces fly off.
+    const BK = 0.5, cb = Math.cos(BK), sb = Math.sin(BK), bk = (v: V3): V3 => [v[0], v[1] * cb - v[2] * sb, v[1] * sb + v[2] * cb];
+    const contact: V3 = [0.9, -2.3, -14.6], rel: V3 = f < hit ? L3([7.5, -3.6, -15.1], contact, k) : [contact[0] - 0.05 * after, contact[1] - 0.04 * after, contact[2] + 0.02 * after];
+    const fp = add(p, ...bk(rel)), hitP = add(p, ...bk([6.5, 0.9, -14.6])), sp = f >= hit && f < hit + 16;
+    const cam = { ...move({ pos: add(p, 4.2, 0.4, -62), look: add(p, 4.2, 0.4, -14) }, { pos: add(p, 1.4, 0.4, -60), look: add(p, 1.4, 0.4, -14) }, f, s.a, s.b), fov: 46 };
+    const FV: [number, number, number, number][] = [[0.2, 0.1, 0.05, 1.5], [0.08, 0.14, -0.12, 1.9], [-0.07, 0.06, 0.1, 1.3], [0.16, 0.02, -0.06, 2.0], [-0.14, 0.12, -0.05, 1.7]];
+    const bits = f < hit || after > 30 ? [] : FV.map(([vx, vy, vz, sz], i) => ({ kind: "scrap", w: i + 1, p: add(hitP, vx * after, vy * after - 0.004 * after * after, vz * after), s: sz, yaw: 0.35 * after * (i % 2 ? 1 : -1) + i, pitch: 0.28 * after + i, roll: 0.2 * after }));
+    const fk = (c: V3): [string, V3, V3] => { const q = add(fp, ...bk(c)); return ["the fighter", add(q, -0.5, -0.5, -0.5), add(q, 0.5, 0.5, 0.5)]; };
+    return { light: "coastN", flatSun: true, dof: 0.005, focus: hitP, cam,
+      fg: [plane(f < hit ? "b47" : "b47dmg", p, WEST, 0, -BK), plane("f86", fp, WEST, f < hit ? 0 : 0.12 * Math.min(1, after / 10), -BK + (f < hit ? 0 : 0.05 * Math.sin(after * 0.2))),
+        ...(sp ? [{ kind: "sparks", p: hitP, s: 4.2 }] : []), ...bits],
+      wholes: [fk([-5.8, 0, 0]), fk([5.6, 0, 0]), fk([0, 0, 5.65]), fk([0, 0, -5.65]), fk([5.6, 3.1, 0])],
+      subjects: [["the fighter", fp, 1.5]] }; },
   // The fighter pilot ejected and survived.: close, level with the fighter pilot as he drifts down over the dunes under his orange
   // and white parachute: the lines gather into two risers that end at the harness straps on his shoulders (never across his face),
   // both hands up on the risers; sea oats on the dune in the bottom fifth
