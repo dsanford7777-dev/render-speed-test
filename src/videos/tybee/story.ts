@@ -146,7 +146,7 @@ const WEST = -PI / 2;
 /** the bomber's middle at frame f: one steady track through shots night .. wing (40 m/s, so it stays in frame) */
 const PB = (f: number): V3 => Co(100 - (40 * (f - 134)) / 30, 160, 250);
 /** the drop run over the sound */
-const PD = (f: number): V3 => Co(80 - (40 * (f - 588)) / 30, 75, 320);
+const PD = (f: number): V3 => Co(13 - (8 * (f - 588)) / 30, 16, 62);
 const plane = (kind: string, p: V3, yaw = WEST, pitch = 0, roll = 0) => ({ kind, p, yaw, pitch, roll });
 /** a B-47 flying toward -x: its box (nose to tail along x, wing tip to tip along z) */
 const B47BOX = (p: V3): [V3, V3] => [add(p, -16.8, -1.8, -17.6), add(p, 16.8, 6.9, 17.6)];
@@ -221,12 +221,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("stewart", Pp, "relief", 0, { air: true, hw: [add(Hn, 0.54, 0.4, -0.07), add(Hn, -0.54, 0.4, -0.07)] })],
       fg: [{ kind: "chute", p: Hn }, ...oats],
       subjects: [["the fighter pilot", head(Pp), 0.25]] }; },
-  // Pilot Howard Richardson had a crippled plane: a cut-away of the B-47's cockpit, side-on: Richardson in his white helmet and oxygen
-  // mask (a hose to its regulator), both hands on the wheel; through the far window the damaged right wing, its pod smoking and
-  // its tip snapped and drooping (pill HOWARD RICHARDSON / B-47 pilot)
+  // Pilot Howard Richardson had a crippled plane: the B-47's cockpit seen from outside and above, side-on: Richardson in his white helmet and oxygen
+  // mask (a hose to its regulator) sits behind the near wall's sill (it hides his lower body; the fuselage skin below it carries a star-and-bar
+  // roundel), both hands on the wheel; beyond the far window the damaged right wing, its pod smoking and its tip drooping (pill HOWARD RICHARDSON / B-47 pilot)
   cockpit: (s, f) => {
-    const cam = move({ pos: add(CK, 4.0, 1.78, 1.26), look: add(CK, -0.55, 0.88, -0.3), fov: 56 }, { pos: add(CK, 3.85, 1.74, 1.2), look: add(CK, -0.55, 0.88, -0.3), fov: 56 }, f, s.a, s.b);
-    return { light: "cockpit", flatSun: true, cutNear: true, closeup: true, dof: 0.03, focus: add(SEAT, 0, 0.8, 0), cam,
+    const cam = move({ pos: add(CK, 3.5, 1.76, 1.1), look: add(CK, -0.55, 0.96, -0.3), fov: 56 }, { pos: add(CK, 3.35, 1.72, 1.05), look: add(CK, -0.55, 0.96, -0.3), fov: 56 }, f, s.a, s.b);
+    return { light: "cockpit", flatSun: true, closeup: true, dof: 0.03, focus: add(SEAT, 0, 0.8, 0), cam,
       people: [P("richH", SEAT, "firm", 0, { onBoard: true, extra: true, side: { phase: 0, mirror: true, sit: true, carry: add(WHEEL, 0, 0.36, 0.0), carry2: add(WHEEL, 0, 0.32, -0.03) } })],
       fg: [{ kind: "wingout", p: add(CK, -24, -0.1, -6.6), yaw: -1.4, pitch: 0.5, s: 0.64 }, { kind: "smoke", p: add(CK, -26.0, -0.6, -10.8), w: 9, s: 1.3 }, { kind: "omask", p: add(SEAT, 0.12, 0.665, 0.212) }],
       subjects: [["Richardson", add(SEAT, 0, 0.85, 0.05), 0.2]] }; },
@@ -248,14 +248,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
         { kind: "debris", p: add(belly, -1.3, -0.9, -1.5), s: 1.5, yaw: 0.6, pitch: 0.4 }, { kind: "debris", p: add(belly, 1.1, -1.4, 1.2), s: 1.3, yaw: 2.0, pitch: 0.2 }, { kind: "debris", p: add(belly, -0.9, -2.2, 1.6), s: 1.0, yaw: 4.0, pitch: 0.9 }],
       crop: ["the bomber"],
       subjects: [["the bomb", bp, 1.2]] }; },
-  // So over Wassaw Sound, off Tybee Island, he let it go.: the whole bomber broadside from well below, level with the far shore: the
-  // bomb bay doors hang open under the belly with the Mark 15 on its rack; on "let it go" the bomb drops out of the bay, nose
-  // tipping down, and falls toward the dark sound that fills the lower picture (pill WASSAW SOUND / Tybee Island, GA)
-  drop: (s, f) => { const p = PD(f), go = G("he let"), t = Math.max(0, (f - go) / 30), d = 13 * t * t, bp = add(p, 1.0 + t * 1.2, -0.85 - d, 0);
-    const cam = { ...move({ pos: add(p, 3, -10, -63), look: add(p, 0, -5, 0) }, { pos: add(p, 2, -10, -61), look: add(p, 0, -8, 0) }, f, s.a, s.b), fov: 60 };
+  // So over Wassaw Sound, off Tybee Island, he let it go.: from the beach at the sound's edge, sea oats in front: the whole bomber flies low
+  // across the sound, broadside, the bomb bay doors hang open under the belly with the Mark 15 on its rack; on "let it go" the bomb drops
+  // out of the bay, nose tipping down, toward the water; the far shore at about 60 %, the sound and the oats below
+  // (pill WASSAW SOUND / Tybee Island, GA)
+  drop: (s, f) => { const p = PD(f), go = G("he let"), t = Math.max(0, (f - go) / 30), d = 14 * t * t, bp = add(p, 1.0 + t * 0.4, -0.85 - d, 0), CX = 13 + 8 * 0.2;
+    const A: Shot = { pos: Co(CX + 4.0, 2.3, -6), look: [p[0] + 0.6, 10.4, p[2]] }, cam = { ...move(A, { pos: Co(CX + 3.6, 2.3, -6), look: [p[0] + 0.6, 10.4, p[2]] }, f, s.a, s.b), fov: 56 };
+    const oats = [[3.4, 2.6, 4.4], [3.9, -1.4, 4.4], [4.6, 0.6, 4.4], [4.2, -4.4, 4.4], [4.9, 4.8, 4.4]].map(([dd, sd, w]) => { const q = fgAt(full(A), "oats", dd, sd, 0, w); return { ...q, p: [q.p[0], coastY(q.p[0] - SET.coast[0], q.p[2] - SET.coast[2]) - 0.05, q.p[2]] as V3 }; });
     return { light: "coastN", flatSun: true, dof: 0.005, focus: add(p, 1, -2 - d * 0.5, 0), cam,
-      fg: [{ ...plane("b47bay", p), w: f < go ? 0 : -1 }, ...(f >= go ? [{ kind: "mk15", p: bp, yaw: WEST, pitch: 0.2 + 0.7 * t, s: 1.5 }] : [])],
-      wholes: B47KEYS(p), likeOk: ["the bomber"],
+      fg: [{ ...plane("b47bay", p), w: f < go ? 0 : -1 }, ...(f >= go ? [{ kind: "mk15", p: bp, yaw: WEST, pitch: 0.2 + 0.7 * Math.min(1, t), s: 1.5 }] : []), ...oats],
+      wholes: B47KEYS(p), likeOk: ["the bomber"], crop: ["the bomber"],
       subjects: [] }; },
   // He landed the bomber in Savannah and won the Distinguished Flying Cross.: morning on the flight line at Hunter AFB: a general
   // pins a big bronze cross on the chest of Richardson (moustache, flight suit) with the B-47 parked on the apron behind them
@@ -325,21 +327,21 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // The Air Force says no nuclear capsule was on board, so it can't go nuclear.: in the briefing room the officer, in profile,
   // points at a board: the bomb drawn in outline, its empty capsule circle crossed out
   capsule: (s, f) => { const O = Rm(0.45, 0, 2.5), bd = Rm(-0.45, -0.5, 2.85);
-    const cam = move({ pos: Rm(0.3, 1.6, -3.0), look: Rm(-0.05, 1.4, 2.7) }, { pos: Rm(0.25, 1.6, -2.7), look: Rm(-0.05, 1.4, 2.7) }, f, s.a, s.b);
+    const cam = move({ pos: Rm(0.3, 1.6, -3.0), look: Rm(-0.05, 0.66, 2.7) }, { pos: Rm(0.25, 1.6, -2.7), look: Rm(-0.05, 0.66, 2.7) }, f, s.a, s.b);
     return { light: "brief", lampAt: Rm(0.2, 3.0, 0.8), dof: 0.03, focus: head(O), cam,
       people: [P("afoff", O, "firm", 0, { side: { phase: 0, mirror: true, stand: true, point: Rm(-0.03, 1.05, 2.83) } })],
-      fg: [{ kind: "board", p: bd, yaw: 0 }],
+      fg: [{ kind: "board", p: bd, yaw: 0 }, { kind: "rug", p: Rm(0.0, 0, 0.1), w: 3.4 }],
       wholes: [["the board", Rm(-1.28, 0.4, 2.8), Rm(0.38, 1.7, 3.25)]], likeOk: ["the board"],
       subjects: [["the officer", head(O), 0.25], ["the board", Rm(-0.45, 1.05, 2.84), 0.1]] }; },
   // But in 1966, a Pentagon official wrote to Congress that it was a complete weapon, capsule and all.: the Pentagon office from the
   // side: the official sits in profile at a typing table, both hands on a manual typewriter, the letter rolled up in it, the
   // bookcase wall behind; a brass PENTAGON plaque on the wall above; then closer on his face, his hands and the typed page (pill COMPLETE WEAPON / 1966 Pentagon letter)
   pent: (s, f) => { const cut = innerCuts("pent")[0], late = f >= cut, X = 0.15, H = Rm(X, 0.47, 1.75), T = Rm(X, 0, 2.36), ty = 0.015 * Math.sin(f * 0.55);
-    const cam = late ? move({ pos: Rm(3.02, 1.4, 0.6), look: Rm(X, 1.36, 1.9), fov: 52 }, { pos: Rm(2.8, 1.4, 0.7), look: Rm(X, 1.36, 1.9), fov: 50 }, f, cut, s.b)
+    const cam = late ? move({ pos: Rm(3.02, 1.4, 0.6), look: Rm(X, 1.3, 1.9), fov: 52 }, { pos: Rm(2.8, 1.4, 0.7), look: Rm(X, 1.3, 1.9), fov: 50 }, f, cut, s.b)
       : move({ pos: Rm(3.02, 1.2, 0.25), look: Rm(X, 0.95, 1.97), fov: 62 }, { pos: Rm(2.9, 1.2, 0.35), look: Rm(X, 0.95, 1.97), fov: 60 }, f, s.a, cut);
     const pg: Card = { kind: "letter66", p: Rm(X, 1.22, 2.46), spin: 0, s: late ? 1.5 : 1.15 };
     return { light: "pent", lampAt: Rm(0.3, 3.0, 1.0), closeup: late, dof: 0.03, focus: late ? pg.p : head(H, 0.85), cam,
-      people: [P("howard", H, "firm", 0, { side: { phase: 0, mirror: true, sit: true, carry: Rm(X, 1.22 + ty, 2.21), carry2: Rm(X, 1.22 - ty, 2.25) } })],
+      people: [P("howard", H, "firm", 0, { side: { phase: 0, mirror: false, sit: true, carry: Rm(X, 1.22 + ty, 2.21), carry2: Rm(X, 1.22 - ty, 2.25) } })],
       cards: [pg],
       fg: [{ kind: "rug", p: Rm(X + 0.1, 0, 1.4), w: 2.6 }, { kind: "chair", p: Rm(X, 0, 1.62), yaw: PI }, { kind: "typer", p: T }, ...(late ? [] : [{ kind: "plaque", p: Rm(-1.45, 2.6, 3.92), w: 2 }])],
       subjects: [["the official", head(H, 0.85), 0.2], ["the letter", pg.p, 0.05]] }; },
@@ -356,23 +358,27 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // us) and its probe on a cord held out at arm's length over the water; then closer on the dial (pill DEREK DUKE / retired Air Force pilot)
   duke: (s, f) => { const SK = Co(8.0, 0, 30.6), YAW = PI - 0.3, sk = (lx: number, lz: number, y: number): V3 => [SK[0] + lx * Math.cos(YAW) + lz * Math.sin(YAW), y, SK[2] + lz * Math.cos(YAW) - lx * Math.sin(YAW)];
     const D = sk(-0.62, 0.0, 0.2), cut = innerCuts("duke")[0], late = f >= cut;
-    const cam = late ? move({ pos: Co(8.7, 1.9, 26.4), look: add(D, -0.05, 1.0, 0) }, { pos: Co(8.7, 1.88, 26.7), look: add(D, -0.05, 1.0, 0) }, f, cut, s.b)
+    // first picture: from above and ahead of the bow, the whole skiff in the bottom half; second picture (on "found unusual radiation"): a different side and height,
+    // from the water behind the stern, low and close, the counter's dial big on his chest, the probe out over the water on the other side
+    const cam = late ? move({ pos: Co(9.05, 0.6, 34.3), look: add(D, 0.3, 0.85, 0), fov: 44 }, { pos: Co(9.05, 0.6, 34.05), look: add(D, 0.3, 0.85, 0), fov: 44 }, f, cut, s.b)
       : move({ pos: Co(8.2, 2.5, 24.2), look: add(D, -0.2, 1.1, 0) }, { pos: Co(8.2, 2.45, 24.6), look: add(D, -0.2, 1.1, 0) }, f, s.a, cut);
-    const r = camRight(cam), tc = Math.atan2(cam.pos[0] - cam.look[0], cam.pos[2] - cam.look[2]);
-    const GS = 1.3, bo = add(D, r[0] * 0.15, 1.08, r[2] * 0.15), hp = add(D, -r[0] * 0.62, 1.2, -r[2] * 0.62);
+    const r = camRight(cam), tc = Math.atan2(cam.pos[0] - cam.look[0], cam.pos[2] - cam.look[2]), sg = late ? 1 : -1;
+    const GS = late ? 1.55 : 1.3, PW = late ? 0.3 : 0.59, bo = add(D, r[0] * 0.15, 1.08, r[2] * 0.15), hp = add(bo, sg * r[0] * PW * GS, 0.1 * GS, sg * r[2] * PW * GS);
     return { light: "coastD", closeup: late, dof: 0.02, focus: late ? bo : head(D), cam,
-      people: [P("duke", D, "firm", 0.3, { onBoard: true, heading: PI, hw: [add(bo, 0, 0.0, 0), hp] })],
-      fg: [{ kind: "skiff", p: SK, yaw: YAW }, { kind: "geiger", p: bo, yaw: tc, w: 0.59, s: GS }],
+      people: [P("duke", D, "firm", 0.3, { onBoard: true, heading: late ? 0 : PI, hw: [add(bo, 0, 0.0, 0), hp] })],
+      fg: [{ kind: "skiff", p: SK, yaw: YAW }, { kind: "geiger", p: bo, yaw: tc, w: -sg * PW, s: GS }],
       crop: ["the skiff"],
       subjects: [["Duke", head(D), 0.25], ["the counter", add(bo, 0, -0.2, 0), 0.15]] }; },
-  // The Air Force traced it to natural minerals.: on the beach a survey scientist in a lab coat holds up a jar of grey sand from
-  // the sound's floor, the water behind him
-  minerals: (s, f) => { const Sc = CG(-12, -6.5), jp = add(Sc, 0.02, 1.02, -0.3);
-    const cam = std(s, f, Sc, 0.5, 3.2, 0.3, 1.2, 1.55);
+  // The Air Force traced it to natural minerals.: on the beach an Air Force officer (blue uniform and cap) holds up the survey report beside a
+  // scientist in a lab coat with a jar of grey sand from the sound's floor, a crate of sample jars in front, the water behind them
+  minerals: (s, f) => { const Sc = CG(-12, -6.5), jp = add(Sc, 0.02, 1.02, -0.3), Of = add(Sc, 0.95, 0, 0.1);
+    const cam = std(s, f, add(Sc, 0.4, 0, 0), 0, 4.6, 0.12, 0.95, 2.3), ho = held(cam, Of, "lost", 1.0);
     return { light: "coastD", flatSun: true, dof: 0.03, focus: head(Sc), cam,
-      people: [P("sci", Sc, "smile", 0, { heading: PI, hw: [add(jp, 0.065, 0.06, 0), add(jp, -0.065, 0.06, 0)] })],
-      fg: [{ kind: "jar", p: jp }, { kind: "oats", p: CG(-12 + 1.05, -6.5 + 1.1), w: 1.2 }, { kind: "crate", p: CG(-12 + 0.6, -6.5 + 0.1), s: 0.75 }, { kind: "jar", p: add(CG(-12 + 0.6, -6.5 + 0.1), 0.08, 0.47, 0), s: 1.4 }, { kind: "jar", p: add(CG(-12 + 0.6, -6.5 + 0.1), -0.1, 0.47, 0.04), s: 1.4 }, { kind: "boulders", p: CG(-12 - 0.42, -6.5 - 0.3), s: 0.1 }],
-      subjects: [["the scientist", head(Sc), 0.25], ["the jar", add(jp, 0, 0.08, 0), 0.12]] }; },
+      people: [P("sci", Sc, "smile", 0.5, { heading: PI, hw: [add(jp, 0.065, 0.06, 0), add(jp, -0.065, 0.06, 0)] }), P("afoff", Of, "firm", -0.5, { heading: PI, hw: ho.hw })],
+      cards: [ho.card], grips: ho.grips,
+      fg: [{ kind: "jar", p: jp }, { kind: "boulders", p: CG(-12 + 0.3, -6.5 - 1.3), s: 0.1 },
+        { kind: "crate", p: CG(-12 + 0.5, -6.5 - 1.1), s: 0.75 }, { kind: "jar", p: add(CG(-12 + 0.5, -6.5 - 1.1), 0.08, 0.47, 0), s: 1.4 }, { kind: "jar", p: add(CG(-12 + 0.5, -6.5 - 1.1), -0.1, 0.47, 0.04), s: 1.4 }],
+      subjects: [["the scientist", head(Sc), 0.25], ["the Air Force officer", head(Of), 0.25], ["the jar", add(jp, 0, 0.08, 0), 0.12]] }; },
   // Dud or not, it's still down there. Should they: a slow pull up from the water: the camera drifts upward under the sound's lit
   // surface, looking down through the murk at the Mark 15's dim outline on the floor far below
   still: (s, f) => {

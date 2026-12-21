@@ -4,7 +4,7 @@
 // People are flat cards with contact shadows only.
 import * as THREE from "three";
 import { V, Kit } from "../bridge/build";
-import { Pen, bodyFront, bodySide, fxContact, Outfit, sideSitUp } from "../bridge/toon";
+import { Pen, bodyFront, bodySide, fxContact, Outfit, sideSitUp, LOOK as TLOOK } from "../bridge/toon";
 import { LIGHTS, LOOK, LightPreset, WorldLook } from "../bridge/lights";
 import { TONE, CHAR, untone } from "../bridge/shade";
 import { NOINK } from "../bridge/ink";
@@ -204,7 +204,16 @@ export class HbWorld {
         const pt3 = q.side.point, py = pt3 ? onCard(V(...pt3)) : null, point = py ? [300 + (mirror ? -py[0] : py[0]) / SUc, 975 - py[1] / SUc] as [number, number] : undefined;
         const mode = q.side.sit ? "sit" : q.side.stand ? "stand" : "march";
         const kkey = `S|${w.key}|${q.expr}|${ph}|${bl}|${lt.toFixed(2)}|${carry ? carry.map((x) => Math.round(x / 12)).join(",") : ""}|${point ? point.map((x) => Math.round(x / 12)).join(",") : ""}|${carry2 ? carry2.map((x) => Math.round(x / 12)).join(",") : ""}|${q.side.stride ?? 0.8}|${mode}`;
-        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodySide(p, w.o, { mode, phase: ph, expr: q.expr, blink: bl, stride: q.side!.stride ?? 0.8, stomp: 0.4, light: lt, seed: w.seed, carry, carry2, point }));
+        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => {
+          // the profile card has no spectacles of its own: note where the head is drawn, then add the round wire glasses over the eye (same man as his front view)
+          const heads: [number, number][][] = [], sf = p.shadedFill.bind(p), skinCol = TLOOK.skin ?? w.o.skin;
+          if (w.o.glasses) p.shadedFill = (pts, base, ...rest) => { if (base === skinCol && pts.length > 20) heads.push(pts); return sf(pts, base, ...rest); };
+          bodySide(p, w.o, { mode, phase: ph, expr: q.expr, blink: bl, stride: q.side!.stride ?? 0.8, stomp: 0.4, light: lt, seed: w.seed, carry, carry2, point });
+          delete (p as unknown as { shadedFill?: unknown }).shadedFill;
+          const hp = heads[heads.length - 1];
+          if (w.o.glasses && hp) { const xs = hp.map((a) => a[0]), ys = hp.map((a) => a[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), hx = (x0 + x1) / 2, hy = (Math.min(...ys) + Math.max(...ys)) / 2, u0 = (x1 - x0) / 100, u = u0 * TLOOK.face, ex = hx + (27 - 5 * (TLOOK.face - 1)) * u0, rx = 10.5 * u, ry = 9.5 * u;
+            p.stroke([[ex - rx, hy - 1.5 * u], [hx - 6 * u0, hy - 3 * u]], 2.2 * u); p.stroke([[ex + rx, hy - 1.5 * u], [ex + rx + 5 * u, hy + 0.5 * u]], 2.2 * u); p.ell(ex, hy, rx, ry, null, 2.2 * u); }
+          return undefined; });
       } else {
         let hr: [number, number] | undefined, hl: [number, number] | undefined;
         const give = (hc: [number, number]) => { if ((hc[0] >= 0 && !hr) || hl) hr = hc; else hl = hc; };
