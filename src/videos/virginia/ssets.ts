@@ -130,7 +130,7 @@ export function buildRoom(): RoomSet {
     frame(R, b, -1.0, 2.2, 0.9, 0.65);
     rug(b, 0, 1.0, 3.4, 3.2, "#8a6a4a", "#4a3424");
     b.build(R, true);
-    const gar = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.4, (W - 0.4) * 160 / 1024), lam("vgGarlandM", () => ({ map: garlandTex(), transparent: false, alphaTest: 0.4 }))); gar.rotation.y = Math.PI; gar.position.set(ox, h - 0.6, z1 - 0.03); R.add(gar); }
+    const gar = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.4, (W - 0.4) * 160 / 1024), lam("vgGarlandM", () => ({ map: garlandTex(), transparent: false, alphaTest: 0.4 }))); gar.rotation.y = Math.PI; gar.position.set(ox, h - 0.45, z1 - 0.03); R.add(gar); }
   // ---- the appraisal hall (1997): royal blue drapes on every wall, an appraisal table with a white cloth, two light stands ----
   { const R = dress.hall, b = new Batch();
     wallPlane(R, lam("vgDrapeBlue", () => ({ map: rep(drapeTex("#2a4a8a"), 3, 1) })), 0.2, 0, h);
@@ -143,7 +143,7 @@ export function buildRoom(): RoomSet {
   { const R = dress.back, b = new Batch();
     wallPlane(R, lam("vgDrapeDark", () => ({ map: rep(drapeTex("#3a3640"), 3, 1) })), 0.2, 0, h);
     const caseM = M("vgCase2", "#26262a"), metal = M("vgMetal", "#a8a8b0");
-    for (const [x, z, w, y0, hh] of [[-2.2, 2.6, 1.0, 0, 0.9], [-2.2, 2.6, 0.7, 0.9, 0.55], [1.8, 3.3, 1.1, 0, 0.8]] as [number, number, number, number, number][]) { b.add(B(ox + x - w / 2, y0, z - 0.35, ox + x + w / 2, y0 + hh, z + 0.35), caseM);
+    for (const [x, z, w, y0, hh] of [[-2.2, 2.6, 1.0, 0, 0.9], [-2.2, 2.6, 0.7, 0.9, 0.55]] as [number, number, number, number, number][]) { b.add(B(ox + x - w / 2, y0, z - 0.35, ox + x + w / 2, y0 + hh, z + 0.35), caseM);
       for (const sx of [-1, 1]) for (const yy of [y0 + 0.06, y0 + hh - 0.06]) b.add(B(ox + x + sx * (w / 2 - 0.04) - 0.04, yy - 0.05, z - 0.37, ox + x + sx * (w / 2 - 0.04) + 0.04, yy + 0.05, z - 0.34), metal); }
     b.add(new THREE.CylinderGeometry(0.025, 0.025, 2.8, 8).translate(ox + 2.3, 1.4, 2.6), M("vgStand", "#2a2a2e")); b.add(new THREE.CylinderGeometry(0.25, 0.28, 0.05, 16).translate(ox + 2.3, 0.025, 2.6), M("vgStand", "#2a2a2e")); b.add(B(ox + 2.12, 2.75, 2.5, ox + 2.48, 3.0, 2.8), M("vgLampBox", "#2a2a2e"));
     b.add(B(ox + 2.15, 2.78, 2.49, ox + 2.45, 2.97, 2.5), new THREE.MeshBasicMaterial({ color: "#fff4d8" }));

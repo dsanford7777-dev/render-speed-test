@@ -133,7 +133,10 @@ export const garlandTex = () => ctex("vgGarland", 1024, 160, (g) => {
   for (let s = 0; s < 4; s++) { const x0 = s * 256, x1 = x0 + 256;
     g.strokeStyle = "#2e6a3a"; g.lineWidth = 30; g.lineCap = "round"; g.beginPath(); g.moveTo(x0 + 10, 30); g.quadraticCurveTo((x0 + x1) / 2, 150, x1 - 10, 30); g.stroke();
     g.strokeStyle = "#3e8a4a"; g.lineWidth = 12; g.beginPath(); g.moveTo(x0 + 10, 26); g.quadraticCurveTo((x0 + x1) / 2, 140, x1 - 10, 26); g.stroke();
-    for (const t of [0.25, 0.5, 0.75]) { const x = x0 + 10 + t * 236, y = 30 + 4 * t * (1 - t) * 120 * 0.8 + 18; g.fillStyle = ["#d8322a", "#e0b030", "#d8322a"][Math.round(t * 4) % 3]; g.beginPath(); g.arc(x, y, 13, 0, 6.3); g.fill(); g.strokeStyle = "#120c16"; g.lineWidth = 3; g.stroke(); }
+    // baubles hang from the swag on short strings (round 2, group 5: they used to float 50 px under it)
+    for (const t of [0.25, 0.5, 0.75]) { const x = x0 + 10 + t * 236, yc = 30 + 240 * t * (1 - t), by = yc + 36;
+      g.strokeStyle = "#120c16"; g.lineWidth = 3; g.beginPath(); g.moveTo(x, yc + 8); g.lineTo(x, by - 10); g.stroke();
+      g.fillStyle = ["#d8322a", "#e0b030", "#d8322a"][Math.round(t * 4) % 3]; g.beginPath(); g.arc(x, by, 13, 0, 6.3); g.fill(); g.stroke(); }
     g.fillStyle = "#c8222a"; g.beginPath(); g.moveTo(x0 + 10, 30); g.lineTo(x0 - 18, 10); g.lineTo(x0 - 18, 50); g.closePath(); g.fill(); g.beginPath(); g.moveTo(x0 + 10, 30); g.lineTo(x0 + 38, 10); g.lineTo(x0 + 38, 50); g.closePath(); g.fill(); }
 });
 /** a framed picture's canvas: a soft landscape (hills, a sky) in oils */
