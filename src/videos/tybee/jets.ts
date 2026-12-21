@@ -187,11 +187,11 @@ export const buildWingOut = (): THREE.Group => {
   const tip = new THREE.Group(), tb = new Batch(), zA = zlAt(xb), zB = ztAt(xb), hz = (zA + zB) / 2;
   tb.add(wing(xb, x1, zA, zB, zlAt(x1), ztAt(x1), 0.32), metal());
   { const ox = -10.6, oz = zlAt(ox) + 0.8; tb.add(new THREE.BoxGeometry(0.16, 0.8, 2.0).translate(ox, -0.4, oz - 0.6), metal()); pod(tb, ox, -0.9, oz, 4.0, 0.56, 1); }
-  { const jag = new THREE.Shape([new THREE.Vector2(0, 0), new THREE.Vector2(0.5, 0.5), new THREE.Vector2(0.9, 0), new THREE.Vector2(1.5, 0.6), new THREE.Vector2(2.0, 0.05), new THREE.Vector2(2.6, 0.55), new THREE.Vector2(3.0, 0), new THREE.Vector2(3.6, 0.4), new THREE.Vector2(5.2, 0)]);
+  { const jag = new THREE.Shape([new THREE.Vector2(0, 0), new THREE.Vector2(0.3, 1.4), new THREE.Vector2(0.6, 0.3), new THREE.Vector2(1.4, 0.7), new THREE.Vector2(1.55, 0.02), new THREE.Vector2(2.6, 1.9), new THREE.Vector2(2.8, 0.45), new THREE.Vector2(3.9, 0.9), new THREE.Vector2(4.25, 0.1), new THREE.Vector2(5.3, 0)]); // one ragged break edge: uneven bites of different widths and heights
     const jg = new THREE.ShapeGeometry(jag); jg.rotateY(Math.PI / 2); jg.translate(xb, 0.18, zB - 0.2); tb.add(jg, M("tyGash", "#4a4e56", DS)); }
   tb.build(tip, true);
-  const H = new THREE.Group(); H.position.set(xb, 0, hz); tip.position.set(-xb, 0, -hz); H.add(tip); H.rotation.set(-0.2, 0.1, 0.5); G.add(H);
-  const torn = new THREE.Group(), tr = new Batch(), sh = new THREE.Shape([new THREE.Vector2(-1.4, 0), new THREE.Vector2(-0.6, 1.4), new THREE.Vector2(0.1, 0.8), new THREE.Vector2(0.7, 1.6), new THREE.Vector2(1.5, 0)]);
+  const H = new THREE.Group(); H.position.set(xb, 0, hz); tip.position.set(-xb, 0, -hz); H.add(tip); H.rotation.set(-0.3, 0.12, 0.78); G.add(H);
+  const torn = new THREE.Group(), tr = new Batch(), sh = new THREE.Shape([new THREE.Vector2(-1.3, 0), new THREE.Vector2(-1.0, 0.95), new THREE.Vector2(-0.1, 1.25), new THREE.Vector2(0.9, 0.85), new THREE.Vector2(1.25, 0)]); // one bent panel peeled up
   { const g = new THREE.ShapeGeometry(sh); g.rotateX(-0.9); tr.add(g, M("tyTorn", "#d0d4da", DS)); tr.build(torn, true); torn.position.set(xb + 1.5, 0.2, zlAt(xb + 1.5) - 1.1); G.add(torn); }
   return G; };
 

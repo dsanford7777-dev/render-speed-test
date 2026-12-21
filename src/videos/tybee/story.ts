@@ -214,9 +214,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // The fighter pilot ejected and survived.: close, level with the fighter pilot as he drifts down over the dunes under his orange
   // and white parachute: the lines gather into two risers that end at the harness straps on his shoulders (never across his face),
   // both hands up on the risers; sea oats on the dune in the bottom fifth
-  chute: (s, f) => { const Hn = Co(-30 + 0.15 * Math.sin(f * 0.05), 7.0 - (1.2 * (f - s.a)) / 30, -40), Pp = add(Hn, 0, -1.45, 0);
-    const cam = move({ pos: add(Hn, 1.5, 0.25, -8.3), look: add(Hn, 0, 0.25, 0) }, { pos: add(Hn, 1.4, 0.25, -7.9), look: add(Hn, 0, 0.25, 0) }, f, s.a, s.b);
-    const oats = [[9.5, -1.7, 7], [11.0, 1.9, 8], [12.5, -0.2, 9], [15, -2.8, 8], [17, 2.4, 9], [19, 0, 10]].map(([d, sd, w]) => { const q = fgAt(cam, "oats", d, sd, 0, w); return { ...q, p: [q.p[0], coastY(q.p[0] - SET.coast[0], q.p[2] - SET.coast[2]) - 0.05, q.p[2]] as V3 }; });
+  chute: (s, f) => { const Hn = Co(-30 + 0.15 * Math.sin(f * 0.05), 10.0 - (1.0 * (f - s.a)) / 30, -30), Pp = add(Hn, 0, -1.45, 0);
+    const cam = move({ pos: add(Hn, 1.7, -0.77, -11.6), look: add(Hn, 0, -0.77, 0) }, { pos: add(Hn, 1.6, -0.77, -11.3), look: add(Hn, 0, -0.77, 0) }, f, s.a, s.b);
+    const oats = [[17, -2.6, 9], [18.5, 2.2, 10], [21, -0.3, 11], [24, -4.0, 11], [26, 3.3, 12], [30, 0.2, 13]].map(([d, sd, w]) => { const q = fgAt(cam, "oats", d, sd, 0, w); return { ...q, p: [q.p[0], coastY(q.p[0] - SET.coast[0], q.p[2] - SET.coast[2]) - 0.05, q.p[2]] as V3 }; });
     return { light: "coastN", flatSun: true, dof: 0.01, focus: head(Pp), cam,
       people: [P("stewart", Pp, "relief", 0, { air: true, hw: [add(Hn, 0.54, 0.4, -0.07), add(Hn, -0.54, 0.4, -0.07)] })],
       fg: [{ kind: "chute", p: Hn }, ...oats],
@@ -225,10 +225,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // mask (a hose to its regulator), both hands on the wheel; through the far window the damaged right wing, its pod smoking and
   // its tip snapped and drooping (pill HOWARD RICHARDSON / B-47 pilot)
   cockpit: (s, f) => {
-    const cam = move({ pos: add(CK, 2.95, 2.58, 0.87), look: add(CK, -0.58, 1.12, -0.29), fov: 56 }, { pos: add(CK, 2.8, 2.5, 0.8), look: add(CK, -0.58, 1.12, -0.29), fov: 56 }, f, s.a, s.b);
+    const cam = move({ pos: add(CK, 4.0, 1.78, 1.26), look: add(CK, -0.55, 0.88, -0.3), fov: 56 }, { pos: add(CK, 3.85, 1.74, 1.2), look: add(CK, -0.55, 0.88, -0.3), fov: 56 }, f, s.a, s.b);
     return { light: "cockpit", flatSun: true, cutNear: true, closeup: true, dof: 0.03, focus: add(SEAT, 0, 0.8, 0), cam,
       people: [P("richH", SEAT, "firm", 0, { onBoard: true, extra: true, side: { phase: 0, mirror: true, sit: true, carry: add(WHEEL, 0, 0.36, 0.0), carry2: add(WHEEL, 0, 0.32, -0.03) } })],
-      fg: [{ kind: "wingout", p: add(CK, -26, -5.5, -12), s: 1.4 }, { kind: "smoke", p: add(CK, -31.9, -6.76, -15.2), w: 9, s: 2.4 }, { kind: "omask", p: add(SEAT, 0.12, 0.665, 0.212) }],
+      fg: [{ kind: "wingout", p: add(CK, -24, -0.1, -6.6), yaw: -1.4, pitch: 0.5, s: 0.64 }, { kind: "smoke", p: add(CK, -26.0, -0.6, -10.8), w: 9, s: 1.3 }, { kind: "omask", p: add(SEAT, 0.12, 0.665, 0.212) }],
       subjects: [["Richardson", add(SEAT, 0, 0.85, 0.05), 0.2]] }; },
   // ...and almost four tons of bomb.: a cut-away from far below the whole bomber, big across the upper picture: its belly a pale
   // see-through shell with the Mark 15 filling the bay inside, the damaged right wing drooping, a thick grey smoke plume streaming back
