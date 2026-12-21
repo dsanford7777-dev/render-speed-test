@@ -74,7 +74,7 @@ export const OUT: Record<string, Who> = {
   // June, town hall (the mayor): a plum suit, a gold sash at the waist
   june: who(BASE("#6a3a6a", { pants: "#6a3a6a", dress: "#6a3a6a", sash: "#d8b04a", shirt: "#f6f2e8", hair: "#c9a050", skin: "#f2d4b4" }), 910, "june"),
   // the channel host on the subscribe card: nobody else in the town looks like this
-  host: who(BASE("#5b3fd0", { pants: "#2a2a34", hat: "cap", cap: "#ffc93c", hair: "#8a3c1c", skin: "#f2cfae", shirt: "#f6f2e8" }), 911, "host"),
+  host: who(BASE("#5b3fd0", { pants: "#2a2a34", hat: "cap", cap: "#d63a2f", hair: "#8a3c1c", skin: "#f2cfae", shirt: "#f6f2e8" }), 911, "host"),
   // the four AIs as people, in their own colours (the same looks as the football set's AI hosts)
   claude: who(BASE("#d97745", { shirt: "#f6f2e8", hair: "#5a3a24" }), 951, "claude"),
   gpt: who(BASE("#12a37f", { shirt: "#f6f2e8", hair: "#1a1414", skin: "#c99a6c" }), 952, "gpt"),
