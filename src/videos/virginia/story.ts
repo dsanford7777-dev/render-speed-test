@@ -166,8 +166,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   hookB: (s, f) => { const V0 = R(1.9, 0, 0.4);
     const cam = line(s, f, R(-1.0, 1.3, -0.3), R(2.4, 0.68, 0.55), 0.25);
     const h = heldT(cam, V0, "envx", KHOLD, 1.75);
+    const c0 = line(s, s.a, R(-1.0, 1.3, -0.3), R(2.4, 0.68, 0.55), 0.25);
     return { light: "parlor", dof: 0.04, focus: head(V0, 1.0), cam,
       people: [P("virginia", V0, "sad", 0, { heading: toCam(cam, V0), hw: h.hw })], cards: [h.card], grips: h.grips,
+      fg: [fgAt(c0, "books", 2.3, -0.2, 0.3)],
       subjects: [["Virginia", head(V0, 1.0), 0.2], ["the envelope", h.card.p, 0.05]] }; },
   // It went to a newspaper.: The Sun's editorial room: the mail clerk (shirtsleeves, visor) behind the heaped desk holds up her
   // envelope, curious (the pill THE SUN / NEW YORK)
@@ -419,7 +421,7 @@ const TRIM: Record<string, { dx?: number; dy?: number; sy?: number; z?: number; 
 };
 /** `sy`: slide the whole picture DOWN by this fraction of the screen's height (the aim goes up), so the feet sit near 82-86 %
  *  and the bottom fifth is not bare floor (round 2, group 1). Added to the trims above. */
-const SY: Record<string, { sy: number; z?: number }> = { hookA: { sy: 0.05 }, hookB: { sy: 0.06 }, virg: { sy: 0.08 }, friends: { sy: 0.12, z: 0.95 }, papa: { sy: 0.05 },
+const SY: Record<string, { sy: number; z?: number }> = { hookA: { sy: 0.05 }, hookB: { sy: 0.0 }, virg: { sy: 0.08 }, friends: { sy: 0.12, z: 0.95 }, papa: { sy: 0.05 },
   checked: { sy: 0.12 }, said: { sy: 0.1 }, church: { sy: 0.07 }, yes: { sy: 0.1 }, back: { sy: 0.04 }, huddle: { sy: 0.06 } };
 const trim = (st: St3, g: string): St3 => { const t = TRIM[g] ?? {}, y = SY[g]; if (!TRIM[g] && !y) return st; const c = st.cam, r = camRight(c), dx = t.dx ?? 0;
   const fov = c.fov * (t.z ?? 1) * (y?.z ?? 1), d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]);
