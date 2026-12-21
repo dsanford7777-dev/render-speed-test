@@ -57,10 +57,10 @@ const orvilleBust = () => ctex("fwOrvilleBust", 360, 460, (g) => { const gr = g.
   g.fillStyle = "#8e8a86"; g.strokeStyle = "#120c16"; g.lineWidth = 7; g.beginPath(); g.moveTo(180, 222); g.quadraticCurveTo(120, 214, 110, 250); g.quadraticCurveTo(150, 246, 180, 238); g.quadraticCurveTo(210, 246, 250, 250); g.quadraticCurveTo(240, 214, 180, 222); g.closePath(); g.fill(); g.stroke();
   g.strokeStyle = "#120c16"; g.lineWidth = 7; g.beginPath(); g.moveTo(158, 266); g.quadraticCurveTo(180, 270, 202, 266); g.stroke(); });
 
-export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "ore" | "logs" | "lamp" | "boulders" | "viewer" | "rug" | "trunk" | "bag" | "sack" | "pile" | "tub" | "stack" | "picket" | "split" | "skiff" | "mallet" | "pointer" | "standEmpty" | "lantern" | "portrait" | "fedora";
+export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "ore" | "logs" | "lamp" | "boulders" | "viewer" | "rug" | "trunk" | "bag" | "sack" | "pile" | "tub" | "stack" | "picket" | "split" | "skiff" | "mallet" | "pointer" | "standEmpty" | "lantern" | "portrait" | "fedora" | "sheet";
 /** width (along local x) and height of each, for the framing measurements */
 export const FG_SIZE: Record<FgKind, [number, number]> = { bench: [1.6, 0.9], rail: [2.4, 1.0], barrel: [0.62, 0.9], crate: [0.62, 0.62], hydrant: [0.42, 0.78], hydrantOld: [0.4, 0.95],
-  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [1.3, 0.55], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45], rug: [3.0, 0.02], trunk: [0.7, 0.32], bag: [0.44, 0.38], sack: [0.6, 0.85], pile: [1.4, 0.5], tub: [0.62, 0.3], stack: [0.3, 0.12], picket: [2.4, 1.0], split: [3.0, 1.2], mallet: [0.5, 0.14], pointer: [0.4, 0.8], skiff: [1.5, 0.6], standEmpty: [1.5, 1.6], lantern: [0.25, 0.45], portrait: [0.62, 0.8], fedora: [0.36, 0.18] };
+  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [1.3, 0.55], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45], rug: [3.0, 0.02], trunk: [0.7, 0.32], bag: [0.44, 0.38], sack: [0.6, 0.85], pile: [1.4, 0.5], tub: [0.62, 0.3], stack: [0.3, 0.12], picket: [2.4, 1.0], split: [3.0, 1.2], mallet: [0.5, 0.14], pointer: [0.4, 0.8], skiff: [1.5, 0.6], standEmpty: [1.5, 1.6], lantern: [0.25, 0.45], portrait: [0.62, 0.8], fedora: [0.36, 0.18], sheet: [2.2, 0.5] };
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const cyl = (rt: number, rb: number, h: number, x: number, y: number, z: number, n = 16) => new THREE.CylinderGeometry(rt, rb, h, n).translate(x, y, z);
 
@@ -222,6 +222,11 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     const floor = new THREE.ExtrudeGeometry(outline(0.86), { depth: 0.02, bevelEnabled: false, curveSegments: 14 }); floor.rotateX(-Math.PI / 2); floor.translate(0, 0.46, 0); b.add(floor, inn);
     for (const z of [-0.55, 0.45]) b.add(B(-hw * 0.9, 0.44, z - 0.14, hw * 0.9, 0.5, z + 0.14), th);
     for (const sx of [-1, 1]) { const og = new THREE.BoxGeometry(0.05, 0.04, 2.6); og.rotateY(sx * 0.35); og.translate(sx * 0.95, 0.62, -0.05); b.add(og, oar); } }
+  if (kind === "sheet") { // a white dust sheet pulled off a display and dropped in a heap on the floor: soft humps, a corner trailing out
+    const cl = M("fwSheetW", "#f0ece2"), cl2 = M("fwSheetS", "#d8d2c4"), k = w / 2.2;
+    const hump = (x: number, z: number, rx: number, ry: number, rz: number, m: THREE.Material, rot = 0) => { const g2 = new THREE.SphereGeometry(1, 16, 10); g2.scale(rx * k, ry * k, rz * k); g2.rotateY(rot); g2.translate(x * k, 0, z * k); b.add(g2, m); };
+    hump(0, 0, 0.8, 0.42, 0.6, cl); hump(-0.5, 0.15, 0.55, 0.3, 0.42, cl2, 0.6); hump(0.45, -0.2, 0.5, 0.28, 0.4, cl2, -0.5); hump(0.1, 0.3, 0.45, 0.22, 0.35, cl, 0.3);
+    hump(0.95, 0.35, 0.4, 0.07, 0.3, cl2, 0.4); hump(-1.0, -0.25, 0.38, 0.06, 0.28, cl2, -0.3); }
   if (kind === "mallet") { // a wooden mallet held at the handle's end (origin), head out along +x: a flat handle, an iron-banded head
     b.add(B(-0.04, -0.015, -0.015, 0.4, 0.015, 0.015), M("fwMalH", "#9a6a3a")); b.add(B(0.36, -0.075, -0.055, 0.52, 0.075, 0.055), M("fwMalHead", "#6a4a2e")); for (const x of [0.375, 0.505]) b.add(B(x - 0.01, -0.08, -0.06, x + 0.01, 0.08, 0.06), iron); }
   if (kind === "pointer") { // a museum pointer: a slim pale wooden rod held at its lower end (origin), rising 65 degrees toward +x, a white tip
