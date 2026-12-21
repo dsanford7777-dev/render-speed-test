@@ -6,12 +6,12 @@ import { M } from "../frozen/fsets";
 import { ctex } from "../bridge/paint";
 import { NOINK } from "../bridge/ink";
 import { buildProp as lnProp, FgKind as LnKind } from "../lincoln/props";
-import { buildB47, buildF86, buildMk15, buildChute, buildLaunch, buildSkiff } from "./jets";
+import { buildB47, buildF86, buildMk15, buildChute, buildWingOut, buildMask, buildLaunch, buildSkiff } from "./jets";
 import { dialTex, jarTex, boardTex } from "./tpaint";
 
-export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "b47x" | "debris" | "oats" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "boatwake";
+export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "b47x" | "b47dx" | "wingout" | "omask" | "debris" | "oats" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "boatwake";
 export type FgKind = TyKind | LnKind;
-const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "b47x", "debris", "oats", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "boatwake"]);
+const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "b47x", "b47dx", "wingout", "omask", "debris", "oats", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "boatwake"]);
 
 const soft = (key: string, inner: string, outer: string) => ctex(key, 128, 128, (g) => { g.clearRect(0, 0, 128, 128); const gr = g.createRadialGradient(64, 64, 6, 64, 64, 64); gr.addColorStop(0, inner); gr.addColorStop(1, outer); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
 /** a foam ring: a soft broken white band (noise breaks, never dashes round the angle) */
@@ -25,6 +25,9 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
   const g = new THREE.Group(), b = new Batch(), dk = M("tyPrDk", "#2e3034"), mid = M("tyPrMid", "#6a6e74");
   if (kind === "b47" || kind === "b47bay" || kind === "b47dmg" || kind === "b47gear") { const p = buildB47(); p.pose({ bay: kind === "b47bay" ? 1 : 0, damaged: kind === "b47dmg" || kind === "b47bay", gear: kind === "b47gear", bomb: kind === "b47bay" && w0 >= 0, drop: kind === "b47bay" ? Math.max(0, w0) : 0 }); g.add(p.group); (g as unknown as { b47: typeof p }).b47 = p; return g; }
   if (kind === "b47x") { const p = buildB47(true); p.pose({ bay: 0, bomb: true, show: true }); g.add(p.group); (g as unknown as { b47: typeof p }).b47 = p; return g; }
+  if (kind === "b47dx") { const p = buildB47(true, true); p.pose({ bay: 0, bomb: true, show: true, damaged: true }); p.bomb.scale.setScalar(1.35); g.add(p.group); (g as unknown as { b47: typeof p }).b47 = p; return g; }
+  if (kind === "wingout") { g.add(buildWingOut()); return g; }
+  if (kind === "omask") { g.add(buildMask()); return g; }
   if (kind === "debris") { // torn metal flying off a wing: ragged grey panels (thin triangles and slivers, never boxes), the largest 1.2 m
     const mm = M("tyDebris", "#c4c8ce", { side: THREE.DoubleSide }), dm = M("tyDebrisD", "#6a6e76", { side: THREE.DoubleSide });
     const pts: [number, number, number, number, number, number, number, number, number][] = [[0.3, 0.2, 0, 1.2, 0.3, 0.4], [-0.7, -0.5, 0.3, 0.8, 0.9, 0.2], [0.9, -0.7, -0.4, 0.6, 0.5, 0.8], [-1.2, 0.5, -0.2, 0.7, 0.2, 0.9], [1.6, 0.4, 0.5, 0.45, 0.7, 0.3], [-0.2, -1.1, 0.2, 0.55, 0.3, 0.6], [2.0, -0.2, -0.3, 0.4, 0.6, 0.9], [-1.9, -0.3, 0.4, 0.5, 0.5, 0.4]]
@@ -74,9 +77,10 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     const tex = soft("tySpark", "rgba(255,250,210,1)", "rgba(255,190,80,0)");
     for (let k = 0; k < 9; k++) { const s = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.08), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, color: new THREE.Color(2.4, 2.0, 1.2) })); const a = k * 0.7; s.position.set(Math.cos(a) * 0.4, Math.sin(a * 1.3) * 0.3, Math.sin(a) * 0.4); s.rotation.set(0, a, a * 0.6); g.add(s); }
     g.traverse((o) => o.layers.set(NOINK)); return g; }
-  if (kind === "smoke") { // a thin grey trail behind a damaged engine (w = length): soft puffs growing back along local -z
-    const tex = soft("tySmoke", "rgba(150,150,156,0.55)", "rgba(150,150,156,0)"), L = w0 || 20;
-    for (let k = 0; k < 10; k++) { const u = k / 9, s = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false })); s.position.set(0, u * 0.6, -u * L); s.scale.setScalar(0.8 + u * 3.2); (s as unknown as { bill: boolean }).bill = true; g.add(s); }
+  if (kind === "smoke") { // a smoke trail behind a damaged engine (w = length): a run of overlapping dark grey puffs, thin at the engine and
+    // widening and breaking up back along local -z, so it reads as one plume of smoke (never a row of separate dots)
+    const tex = soft("tySmoke", "rgba(150,154,166,0.95)", "rgba(150,154,166,0)"), L = w0 || 20, N = Math.round(1.5 * (w0 || 20)); let r = 11; const rnd = () => { r = (r * 16807) % 2147483647; return r / 2147483647 - 0.5; };
+    for (let k = 0; k < N; k++) { const u = k / (N - 1), s = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, opacity: 0.95 - 0.6 * u })); s.position.set(rnd() * u * 1.6, u * 0.6 + rnd() * u * 1.4, -u * L); s.scale.setScalar(1.5 + u * 4.2 + rnd() * 0.9); (s as unknown as { bill: boolean }).bill = true; g.add(s); }
     g.traverse((o) => o.layers.set(NOINK)); return g; }
   if (kind === "pen") { b.add(new THREE.CylinderGeometry(0.008, 0.006, 0.14, 8).rotateZ(Math.PI / 2 - 0.5), dk); }
   b.build(g, true); return g;

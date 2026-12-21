@@ -48,9 +48,9 @@ const VIS = (cap: string, band: string) => ({ hat: "visor", cap, band, hatLevel:
 export const OUT: Record<string, Who> = {
   // Howard Richardson: a sage flight suit; in the cockpit a white flight helmet, elsewhere bare brown hair (same face)
   rich: who(H({ jacket: "#7a7e5a", pants: "#7a7e5a", boots: "#2a2420", hat: "hair", hair: "#5a3e24", browCol: "#4a3018", skin: "#eec4a0", buttons: "#5e6246", sleeve: "#7a7e5a", shirt: "#7a7e5a" }) as Outfit, 9101, "rich"),
-  richH: who({ jacket: "#7a7e5a", pants: "#7a7e5a", boots: "#2a2420", hat: "helmet", cap: "#eeeee6", markCol: "#3a4a6e", skin: "#eec4a0", hair: "#5a3e24", buttons: "#5e6246", sleeve: "#7a7e5a", shirt: "#7a7e5a" } as Outfit, 9101, "richH"),
+  richH: who({ jacket: "#7a7e5a", pants: "#7a7e5a", boots: "#2a2420", hat: "m1", cap: "#eeeee6", skin: "#eec4a0", hair: "#5a3e24", buttons: "#5e6246", sleeve: "#7a7e5a", shirt: "#7a7e5a" } as Outfit, 9101, "richH"),
   // the fighter pilot under his parachute: an orange-brown flight jacket, a grey helmet
-  stewart: who({ jacket: "#8a5a32", pants: "#6a6a52", boots: "#2a2420", hat: "helmet", cap: "#a8acb2", markCol: "#e0c040", skin: "#f0caa4", hair: "#3a2a1e", buttons: "#8a5a32", sleeve: "#8a5a32", shirt: "#8a5a32" } as Outfit, 9102, "stewart"),
+  stewart: who({ jacket: "#8a5a32", pants: "#6a6a52", boots: "#2a2420", hat: "m1", cap: "#a8acb2", skin: "#f0caa4", hair: "#3a2a1e", buttons: "#8a5a32", sleeve: "#8a5a32", shirt: "#8a5a32" } as Outfit, 9102, "stewart"),
   // the Air Force officer (the service's voice): blue uniform, a blue peaked cap with a dark band, grey at the temples
   afoff: who({ jacket: AFB, pants: AFB, boots: "#141418", ...VIS("#3a4a6e", "#1e2638"), skin: "#f0caa4", hair: "#7a726a", buttons: "#c8a040", sleeve: AFB, shirt: "#a8b8d0", tie: "#1e2638" } as Outfit, 9103, "afoff"),
   // the general who pins the medal: blue, a peaked cap with a gold band, a grey moustache
@@ -156,7 +156,7 @@ export class HbWorld {
     const t = f / FPS;
     if (set === "coast") { const n = light === "coastN" || light === "cockpit", C = this.coast;
       for (const o of C.day) o.visible = !n; for (const o of C.night) o.visible = n; for (const o of C.waterD) o.visible = !n; for (const o of C.waterNm) o.visible = n;
-      C.cockpit.visible = light === "cockpit"; C.water.U.uTime.value = t; C.waterN.U.uTime.value = t;
+      C.cockpit.visible = light === "cockpit"; { const wn = C.cockpit.getObjectByName("wallNear"); if (wn) wn.visible = !st.cutNear; } C.water.U.uTime.value = t; C.waterN.U.uTime.value = t;
       C.water.U.uSun.value.set(...(st.sun ?? SUN)); C.waterN.U.uSun.value.set(0.6, 0.35, 0.75); }
     if (set === "base") { const n = light === "baseN"; for (const o of this.base.day) o.visible = !n; for (const o of this.base.night) o.visible = n; }
     if (set === "cut") { this.cut.time.value = t; this.cut.water.U.uTime.value = t; }

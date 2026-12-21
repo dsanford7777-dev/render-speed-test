@@ -84,19 +84,20 @@ export function buildCoast(): CoastSet {
 const buildCockpit = (): THREE.Group => {
   const G = new THREE.Group(), b = new Batch(), [cx, cy, cz] = CK, dk = M("tyCkD", "#3a3e44"), md = M("tyCkM", "#5a6068"), seat = M("tySeatC", "#4a4a3e");
   b.add(B(cx - 0.65, cy - 0.05, cz - 1.6, cx + 0.65, cy, cz + 1.8), dk); // floor
-  for (const s of [-1, 1]) b.add(B(cx + s * 0.62, cy, cz - 1.6, cx + s * 0.68, cy + 0.95, cz + 1.8), md); // side walls up to the sills
-  for (const s of [-1, 1]) b.add(B(cx + s * 0.58, cy + 0.9, cz - 1.6, cx + s * 0.72, cy + 0.98, cz + 1.8), M("tySill", "#7a8088"));
+  // side walls up to the sills; the near (+x) wall is its own group so a cut-away shot can hide it (name "wallNear")
+  b.add(B(cx - 0.62, cy, cz - 1.6, cx - 0.68, cy + 0.95, cz + 1.8), md); b.add(B(cx - 0.58, cy + 0.9, cz - 1.6, cx - 0.72, cy + 0.98, cz + 1.8), M("tySill", "#7a8088"));
+  { const wn = new Batch(), W = new THREE.Group(); W.name = "wallNear"; wn.add(B(cx + 0.62, cy, cz - 1.6, cx + 0.68, cy + 0.95, cz + 1.8), md); wn.add(B(cx + 0.58, cy + 0.9, cz - 1.6, cx + 0.72, cy + 0.98, cz + 1.8), M("tySill", "#7a8088")); wn.build(W, true); G.add(W); }
   // the seat: cushion, back, post, foot plate
   b.add(B(cx - 0.28, cy + 0.42, cz - 0.35, cx + 0.28, cy + 0.52, cz + 0.15), seat); b.add(B(cx - 0.28, cy + 0.52, cz - 0.45, cx + 0.28, cy + 1.25, cz - 0.33), seat);
-  b.add(B(cx - 0.06, cy, cz - 0.2, cx + 0.06, cy + 0.42, cz - 0.05), md); b.add(B(cx - 0.3, cy, cz + 0.55, cx + 0.3, cy + 0.12, cz + 0.9), md);
+  b.add(B(cx - 0.06, cy, cz - 0.2, cx + 0.06, cy + 0.42, cz - 0.05), md); b.add(B(cx - 0.3, cy, cz + 0.05, cx + 0.3, cy + 0.17, cz + 0.5), md);
   // the panel: raked back toward the pilot, painted dials, a glare shield over it
   { const pg = new THREE.PlaneGeometry(1.2, 0.6); pg.rotateX(-0.45); pg.rotateY(Math.PI); pg.translate(cx, cy + 0.98, cz + 1.25); b.add(pg, lam("tyPanelM", () => ({ map: panelTex(), emissive: new THREE.Color("#141618") })));
     b.add(B(cx - 0.62, cy + 1.22, cz + 1.05, cx + 0.62, cy + 1.3, cz + 1.5), dk); b.add(B(cx - 0.62, cy, cz + 1.3, cx + 0.62, cy + 0.72, cz + 1.8), dk); }
   // the control column and wheel
-  b.add(B(cx - 0.04, cy, cz + 0.68, cx + 0.04, cy + 0.82, cz + 0.76), md);
-  { const w = new THREE.TorusGeometry(0.16, 0.025, 6, 18, Math.PI); w.rotateZ(Math.PI); w.translate(cx, cy + 0.92, cz + 0.72); b.add(w, dk); b.add(B(cx - 0.17, cy + 0.9, cz + 0.7, cx + 0.17, cy + 0.94, cz + 0.74), dk); }
+  b.add(B(cx - 0.04, cy, cz + 0.28, cx + 0.04, cy + 0.82, cz + 0.36), md);
+  { const w = new THREE.TorusGeometry(0.16, 0.025, 6, 18, Math.PI); w.rotateZ(Math.PI); w.translate(cx, cy + 0.92, cz + 0.32); b.add(w, dk); b.add(B(cx - 0.17, cy + 0.9, cz + 0.3, cx + 0.17, cy + 0.94, cz + 0.34), dk); }
   // the canopy frame: arcs over the seat, a sill rail, and a bulkhead behind
-  for (const z of [-1.4, -0.3, 0.8, 1.6]) { const a = new THREE.TorusGeometry(0.7, 0.03, 6, 24, Math.PI); a.scale(1, 0.85, 1); a.translate(cx, cy + 0.95, cz + z); b.add(a, md); }
+  for (const z of [-1.4, -1.0, 0.8, 1.6]) { const a = new THREE.TorusGeometry(0.7, 0.03, 6, 24, Math.PI); a.scale(1, 0.85, 1); a.translate(cx, cy + 0.95, cz + z); b.add(a, md); }
   { const sp = new THREE.CylinderGeometry(0.03, 0.03, 3.0, 6); sp.rotateX(Math.PI / 2); sp.translate(cx, cy + 0.95 + 0.6, cz + 0.1); b.add(sp, md); }
   b.add(B(cx - 0.62, cy, cz - 1.62, cx + 0.62, cy + 1.45, cz - 1.55), M("tyBulk", "#2a2e34"));
   b.build(G, true); G.visible = false; return noInk(G); };
