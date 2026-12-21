@@ -174,28 +174,30 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("clerk", C, "smile", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
       subjects: [["the clerk", head(C), 0.25], ["the envelope", h.card.p, 0.05]] }; },
   // in 1897, 8-year-old Virginia O'Hanlon's: Virginia close on the rug by the armchair, smiling (the pill VIRGINIA O'HANLON / AGE 8)
-  virg: (s, f) => { const V0 = R(-1.0, 0, 1.5);
+  virg: (s, f) => { const V0 = R(-1.55, 0, 1.5);
     const cam = stdK(s, f, V0, -0.3, 3.4, 0.2);
     return { light: "parlor", dof: 0.04, focus: head(V0, 1.0), cam,
       people: [P("virginia", V0, "smile", 0, { heading: toCam(cam, V0) })],
+      fg: [{ kind: "books", p: R(-1.95, 0, 0.98), yaw: 0.4 }],
       subjects: [["Virginia", head(V0, 1.0), 0.2]] }; },
   // little friends said there was no Santa Claus.: two friends (a boy in a cap, a girl in plum) grin at her, sly; Virginia
   // between them, worried (seen from the mantel's side, a wider lens)
   friends: (s, f) => { const V0 = R(0.15, 0, 1.0), B0 = R(-0.5, 0, 1.05), F0 = R(0.84, 0, 1.05);
     const cam = line(s, f, R(-0.1, 1.3, -2.4), R(0.15, 0.7, 1.2), 0.3);
-    // the two friends stand in profile, each turned toward Virginia: the girl points at her and talks, the boy scowls
+    // the two friends stand in profile, each turned toward Virginia: the girl points at her and talks, the boy smiles and points (both face Virginia)
     return { light: "parlor", dof: 0.03, focus: head(V0, 1.0), cam,
-      people: [P("boy", B0, "stern", 0, { side: { phase: 0, mirror: false, stand: true } }), P("virginia", V0, "nervous", 0, { heading: toCam(cam, V0) }),
-        P("friend", F0, "talk", 0, { side: { phase: 0, mirror: false, stand: true, point: add(V0, 0.12, 0.85, -0.05) } })],
+      people: [P("boy", B0, "smile", 0, { side: { phase: 0, mirror: false, stand: true, point: add(V0, -0.12, 0.85, -0.05) } }), P("virginia", V0, "nervous", 0, { heading: toCam(cam, V0) }),
+        P("friend", F0, "talk", 0, { side: { phase: 0, mirror: true, stand: true, point: add(V0, 0.12, 0.85, -0.05) } })],
       fg: [{ kind: "books", p: R(0.45, 0, 0.2), yaw: 0.3 }],
       subjects: [["Virginia", head(V0, 1.0), 0.2], ["the boy", head(B0, 1.0), 0.2], ["the girl", head(F0, 1.0), 0.2]] }; },
   // Her papa said: if you see it in The Sun,: her papa by the armchair holds up his copy of The Sun, smiling; Virginia beside
   // him looks up at it
-  papa: (s, f) => { const Pa = R(-1.25, 0, 2.0), V0 = R(-0.35, 0, 1.75);
+  papa: (s, f) => { const Pa = R(-1.8, 0, 2.0), V0 = R(-0.9, 0, 1.75);
     const cam = std(s, f, L3(Pa, V0, 0.5), -0.05, 3.7, 0.3, 1.05);
     const h = heldT(cam, Pa, "news", HOLD, 0.65);
     return { light: "parlor", dof: 0.04, focus: head(Pa), cam,
       people: [P("papa", Pa, "smile", -0.2, { heading: toCam(cam, Pa), hw: h.hw }), P("virginia", V0, "smile", 0.5, { heading: toCam(cam, V0) })], cards: [h.card], grips: h.grips,
+      fg: [{ kind: "books", p: R(-2.1, 0, 1.2), yaw: -0.3 }],
       subjects: [["Papa", head(Pa), 0.25], ["Virginia", head(V0, 1.0), 0.2], ["the newspaper", h.card.p, 0.05]] }; },
   // it's so. So she wrote to The Sun,: Virginia at a small writing table writes her letter with a dip pen, seen from above and the side
   wrote: (s, f) => { const V0 = R(0.55, 0, 2.0), T0 = R(0.55, 0, 1.65);
