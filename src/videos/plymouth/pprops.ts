@@ -54,7 +54,7 @@ const rockGeo = (part: "whole" | "top" | "bot", mend = false) => {
   const jag = mend ? jagM : jagAt;
   const cutS = new Map<number, number>(); // the section's radius along an azimuth at the split (cached per azimuth bucket)
   const sect = (px: number, pz: number) => { const az = Math.atan2(pz, px), key = Math.round(az * 400); let s = cutS.get(key); if (s === undefined) { s = rkHit(0, R.cut, 0, Math.cos(az), 0, Math.sin(az)); cutS.set(key, s); } return s; };
-  const base = new THREE.Color("#8c8880"), fresh = new THREE.Color(mend ? "#cfc8b6" : "#8e867a"), c = new THREE.Color();
+  const base = new THREE.Color("#8c8880"), fresh = new THREE.Color(mend ? "#cfc8b6" : "#7a7874"), c = new THREE.Color();
   for (let i = 0; i < p.count; i++) { const ux = p.getX(i), uy = p.getY(i), uz = p.getZ(i), t = rkHit(0, RK.cy, 0, ux, uy, uz);
     let x = ux * t, y = RK.cy + uy * t, z = uz * t, isCut = 0;
     if (part !== "whole") { const cy = R.cut + jag(x, z), out = part === "top" ? y < cy : y > cy;
@@ -153,7 +153,7 @@ export const buildPProp = (kind: PKind, w = 0): THREE.Group => {
       d.position.set(0, 0.4, zf - 0.008); d.rotation.y = Math.PI; g.add(d); } }
   if (kind === "rockStep") { // the doorstep: a rough block of the Rock's own granite (its top half, squashed to a step: flat worn top at 0.3 m, chipped edges,
     // a pale fresh break low on its sides), same speckle as the Rock; origin on the ground under its middle, long side along x
-    const t = rockGeo("top"); t.scale(0.5, 0.85, 0.42); t.translate(0, -0.03, 0); rk(t); }
+    const t = rockGeo("top"); t.scale(0.5 * (w || 1), 0.85, 0.42 * (1 + ((w || 1) - 1) * 0.6)); t.translate(0, -0.03, 0); rk(t); }
   if (kind === "chips") { // fragments knocked off the Rock: w = 0 five lying on the ground around the origin (about 0.9 m across); w = 1 four in flight, a small
     // fan rising from the origin (frozen mid-air, sparks off a hammer's strike)
     const pts: [number, number, number, number][] = w ? [[-0.1, 0.06, 0.02, 0.026], [0.07, 0.15, -0.03, 0.03], [0.14, 0.26, 0.04, 0.022], [-0.04, 0.34, 0.0, 0.024]]
@@ -192,7 +192,7 @@ export const buildPProp = (kind: PKind, w = 0): THREE.Group => {
     // wooden brackets, well outside the sitter's body. w = 1: set down, the poles taken off
     // shade lift 0 (twoTone's second argument): the shared lift is a pale lilac ADDED on every face turned from the sun, which turned the
     // chair's far-side posts and rails into pale lilac-grey panels (Plymouth round 3); without it a shaded plank is just darker wood
-    const wood = (chairWood ??= twoTone(new THREE.MeshLambertMaterial({ map: planksHD(), color: "#86583a", emissive: new THREE.Color("#5a3216") }), 0));
+    const wood = (chairWood ??= twoTone(new THREE.MeshLambertMaterial({ color: "#8c5c3a", emissive: new THREE.Color("#3a200c") }), 0));
     b.add(B(-0.28, 0.5, -0.26, 0.28, 0.56, 0.26), wood); for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.add(B(sx * 0.24 - 0.03, 0, sz * 0.22 - 0.03, sx * 0.24 + 0.03, 0.5, sz * 0.22 + 0.03), wood);
     b.add(B(-0.28, 0.56, 0.2, 0.28, 1.25, 0.26), wood);
     for (const sx of [-1, 1]) { b.add(B(sx * 0.27 - 0.03, 0.78, -0.26, sx * 0.27 + 0.03, 0.83, 0.26), wood); b.add(B(sx * 0.27 - 0.03, 0.56, -0.26, sx * 0.27 + 0.03, 0.78, -0.2), wood); b.add(B(sx * 0.27 - 0.03, 0.56, 0.2, sx * 0.27 + 0.03, 0.78, 0.26), wood); }

@@ -110,7 +110,7 @@ export function buildTown(): TownSet {
       path = max(max(rd, sq), hp); }`)));
   // houses round the square (no porches: 18th-century fronts), and along the road
   const old = (k: number, seed: number): HouseSpec => ({ ...HOUSES[k], porch: false, seed });
-  for (const [x, k, z, s] of [[-22, 5, 26, 41], [22, 3, 26, 44], [-34, 1, 22, 45], [34, 4, 22, 46]] as [number, number, number, number][]) addHouse(rb, G, new THREE.Matrix4().makeTranslation(ox + x, 0, z), old(k, s));
+  for (const [x, k, z, s] of [[-22, 5, 26, 41], [22, 3, 26, 44], [-34, 1, 22, 45], [34, 4, 22, 46], [-4.2, 3, 30, 51], [4.4, 0, 31, 52]] as [number, number, number, number][]) addHouse(rb, G, new THREE.Matrix4().makeTranslation(ox + x, 0, z), old(k, s));
   for (const [x, k, z, s] of [[-130, 2, 18, 47], [-16, 0, 16, 48], [40, 5, 16, 49], [80, 1, 18, 50]] as [number, number, number, number][]) addHouse(rb, G, new THREE.Matrix4().makeTranslation(ox + x, 0, z), old(k, s));
   // the liberty pole: a tall tapered mast with a crosstree near the top
   { const pc = M("plyPole", "#8a6a48"), x = ox + POLE.x, z = POLE.z; rb.add(new THREE.CylinderGeometry(0.09, 0.2, POLE.h, 12).translate(x, POLE.h / 2, z), pc);
