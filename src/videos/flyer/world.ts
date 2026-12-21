@@ -12,7 +12,7 @@ import { NOINK } from "../bridge/ink";
 import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { V3, FPS, SUN, groundY, SetKey } from "./place";
-import { buildRiver, buildLake, buildHall, buildVault, buildRoom, WaterSet, HallSet, VaultSet, RoomSet, HallKind, WATER, labelTex } from "./wsets";
+import { buildRiver, buildLake, buildHall, buildVault, buildRoom, WaterSet, HallSet, VaultSet, RoomSet, HallKind, WATER, labelTex, labelTexX } from "./wsets";
 import { letterTex, newsTex, contractTex, reportTex, dollarTex } from "./spaint";
 import type { St3, CardKind, Person3, Light } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
@@ -59,8 +59,9 @@ export const OUT: Record<string, Who> = {
   keeper: who({ jacket: "#7a2a34", pants: "#3a2a2e", boots: "#141418", hat: "cap", cap: "#7a2a34", skin: "#e8bc96", hair: "#5a3a24", buttons: "#c8a040", sleeve: "#7a2a34", shirt: "#f2eee4" } as Outfit, 9005, "keeper"),
   // a Science Museum man in London: a long white work coat over a waistcoat, dark hair
   porter: who(H({ jacket: "#ece8de", pants: "#4a4a52", boots: "#1e1e22", hat: "hair", hair: "#2a1e16", browCol: "#2a1e16", skin: "#f0caa4", buttons: "#ece8de", shirt: "#ece8de", sleeve: "#ece8de", tie: "#3a3a52" }) as Outfit, 9006, "porter"),
-  // a Home Guard man in the war: khaki battledress and a khaki side cap
-  guard: who({ jacket: "#8a7a52", pants: "#7a6a48", boots: "#2a1e18", hat: "cap", cap: "#6a5e3e", skin: "#eec4a0", hair: "#6a4a2e", buttons: "#5a4e34", sleeve: "#8a7a52", shirt: "#8a7a52" } as Outfit, 9007, "guard"),
+  // an air-raid warden minding the store in the war (Dec 20 round 2: no longer an olive man who reads as Curtiss): a slate-blue boiler suit,
+  // a black steel helmet, grey hair and a grey moustache
+  guard: who(H({ jacket: "#2e5a7e", pants: "#26405a", boots: "#1a1a1e", hat: "m1", cap: "#1c2028", skin: "#eec4a0", hair: "#8a8680", browCol: "#6a6662", moustache: "#8a8680", buttons: "#c8d0d8", sleeve: "#2e5a7e", shirt: "#d8d4c8" }) as Outfit, 9007, "guard"),
   // Charles Abbot, the Smithsonian's secretary in 1942: a dark green-grey suit, white-grey hair, glasses
   abbot: who(H({ jacket: "#4a5248", pants: "#3e443c", boots: "#1a1a1e", hat: "balding", hair: "#a8a49c", browCol: "#8a8680", skin: "#f0caa4", buttons: "#4a5248", shirt: "#f4f0e6", tie: "#6a2a22", glasses: true }) as Outfit, 9008, "abbot"),
   // the estate's executor (1948): a navy pinstripe-colour suit, a grey fedora, dark hair
@@ -81,7 +82,7 @@ const SUc = 0.00216;
 const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
 
 /** papers people hold: a letter, a newspaper, the 1948 contract, the 1942 report, a dollar bill */
-export const CARD_SIZE: Record<CardKind, [number, number]> = { letter: [0.216, 0.279], news: [0.38, 0.49], contract: [0.216, 0.3], report: [0.18, 0.25], dollar: [0.156, 0.066], board: [0.6, 0.4] };
+export const CARD_SIZE: Record<CardKind, [number, number]> = { letter: [0.216, 0.279], news: [0.38, 0.49], contract: [0.216, 0.3], report: [0.18, 0.25], dollar: [0.156, 0.066], board: [0.6, 0.4], boardX: [0.6, 0.4] };
 class CardPool {
   list: THREE.Mesh[] = [];
   constructor(root: THREE.Object3D, tex: THREE.Texture, n: number, w: number, h: number, layer: number) {
@@ -123,7 +124,7 @@ export class FwWorld {
     this.river = buildRiver(); this.lake = buildLake(); this.hall = buildHall(); this.vault = buildVault(); this.room = buildRoom();
     R.add(this.river.group, this.lake.group, this.hall.group, this.vault.group, this.room.group);
     { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 10; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
-    const tx: Record<CardKind, () => THREE.Texture> = { letter: letterTex, news: newsTex, contract: contractTex, report: reportTex, dollar: dollarTex, board: labelTex };
+    const tx: Record<CardKind, () => THREE.Texture> = { letter: letterTex, news: newsTex, contract: contractTex, report: reportTex, dollar: dollarTex, board: labelTex, boardX: labelTexX };
     this.cards = Object.fromEntries((Object.keys(tx) as CardKind[]).map((k) => [k, new CardPool(R, tx[k](), 2, CARD_SIZE[k][0], CARD_SIZE[k][1], NOINK)])) as Record<CardKind, CardPool>;
   }
 

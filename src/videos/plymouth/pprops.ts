@@ -12,7 +12,7 @@ import { rep } from "../bridge/paint";
 import { ROCK } from "./place";
 import { bookTex, carveTex } from "./ppaint";
 
-export const PKINDS = ["rock", "rockTop", "rockChunk", "rockBot", "rock1620", "oxen", "cart", "sedan", "hammer", "mallet", "chisel", "jack", "lever", "timbers", "stakes", "desktop", "quill", "slab", "cap"] as const;
+export const PKINDS = ["rock", "rockTop", "rockChunk", "rockBot", "rock1620", "oxen", "cart", "sedan", "hammer", "mallet", "chisel", "jack", "lever", "timbers", "stakes", "desktop", "quill", "slab", "cap", "gull", "pebbles", "bucket", "rod"] as const;
 export type PKind = typeof PKINDS[number];
 export const isPKind = (k: string): k is PKind => (PKINDS as readonly string[]).includes(k);
 
@@ -163,6 +163,23 @@ export const buildPProp = (kind: PKind, w = 0): THREE.Group => {
     const n = new THREE.ConeGeometry(0.006, 0.04, 5); n.rotateX(Math.PI); n.translate(0, -0.12, 0); b.add(n, M("plyInk", "#2a2a30")); }
   if (kind === "cap") { // a liberty cap: a soft red cap hung at the pole's top (origin at its base)
     const c = new THREE.SphereGeometry(1, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2); c.scale(0.22, 0.3, 0.2); b.add(c, M("plyCap", "#b02a26")); }
+  if (kind === "gull") { // a gull standing on the sand (origin under it, beak toward local -z): white body, grey folded wings, yellow beak and legs
+    const bd = new THREE.SphereGeometry(1, 12, 9); bd.scale(0.1, 0.1, 0.2); bd.translate(0, 0.25, 0); b.add(bd, M("plyGullW", "#f2f0ea"));
+    const wg = new THREE.SphereGeometry(1, 10, 8); wg.scale(0.105, 0.06, 0.17); wg.translate(0, 0.29, 0.04); b.add(wg, M("plyGullG", "#9aa0a8"));
+    const hd = new THREE.SphereGeometry(0.065, 10, 8); hd.translate(0, 0.37, -0.17); b.add(hd, M("plyGullW", "#f2f0ea"));
+    const bk = new THREE.ConeGeometry(0.02, 0.09, 6); bk.rotateX(-Math.PI / 2); bk.translate(0, 0.365, -0.265); b.add(bk, M("plyGullB", "#e8a424"));
+    for (const sx of [-1, 1]) b.add(cyl(0.008, 0.008, 0.17, sx * 0.04, 0.085, -0.02, 5), M("plyGullB", "#e8a424"));
+    const tl = new THREE.ConeGeometry(0.05, 0.14, 6); tl.rotateX(Math.PI / 2); tl.translate(0, 0.27, 0.26); b.add(tl, M("plyGullG", "#9aa0a8")); }
+  if (kind === "pebbles") { // wet-sand stones scattered over about 5 x 2 m (x, z), half buried; w = a seed
+    const sd = (w || 1) * 7.3;
+    for (let i = 0; i < 16; i++) { const x = (hsh(i, sd, 1) - 0.5) * 5, z = (hsh(i, sd, 2) - 0.5) * 2, r = 0.05 + hsh(i, sd, 3) * 0.14;
+      const g2 = new THREE.IcosahedronGeometry(1, 1); g2.scale(r * 1.3, r * 0.75, r); g2.rotateY(hsh(i, sd, 4) * 6); g2.translate(x, r * 0.3, z);
+      b.add(g2, M(i % 3 ? "plyPebA" : "plyPebB", i % 3 ? "#8e887e" : "#b0a898")); } }
+  if (kind === "bucket") { // a wooden fish bucket hung from the hand (origin at the handle's top, 0.34 m above the rim): two bands, a silver fish tail sticking out
+    b.add(cyl(0.15, 0.11, 0.3, 0, -0.5, 0, 12), lam("plyBuck", () => ({ map: planksHD(), color: "#8a6a44" }))); b.add(cyl(0.155, 0.155, 0.025, 0, -0.42, 0, 12), iron); b.add(cyl(0.12, 0.12, 0.025, 0, -0.6, 0, 12), iron);
+    const tl = new THREE.ConeGeometry(0.06, 0.2, 4); tl.rotateZ(0.3); tl.translate(0.03, -0.3, 0); b.add(tl, M("plyFish", "#b8c4cc")); b.add(cyl(0.008, 0.008, 0.2, 0, -0.2, 0, 5), iron); }
+  if (kind === "rod") { // a long thin fishing rod lying along local x (origin at its middle), a short line hanging off the tip
+    b.add(cyl(0.008, 0.018, 2.4, 0, 0, 0, 6).rotateZ(Math.PI / 2), M("plyRod", "#6a4a2a")); b.add(cyl(0.004, 0.004, 0.6, 1.2, -0.3, 0, 4), M("plyLine", "#d8d4c8")); }
   b.build(g, true);
   if (kind === "cart" && w) { const inner = new THREE.Group(); while (g.children.length) inner.add(g.children[0]); inner.rotation.x = w; g.add(inner); }
   g.traverse((o) => o.layers.set(NOINK));

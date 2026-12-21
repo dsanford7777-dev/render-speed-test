@@ -206,6 +206,14 @@ export const labelTex = () => ctex("fwLabelBoard2", 1024, 640, (g) => { g.fillSt
   g.fillStyle = "#f2e6b8"; g.textAlign = "center"; g.textBaseline = "middle"; const lines = ["FIRST", "MAN-CARRYING", "AEROPLANE"];
   lines.forEach((t, i) => { let px = 150; g.font = `900 ${px}px Impact, "Arial Narrow", "Arial Black", sans-serif`; while (g.measureText(t).width > 900 && px > 60) { px -= 4; g.font = `900 ${px}px Impact, "Arial Narrow", "Arial Black", sans-serif`; } g.fillText(t, 512, 130 + i * 190); });
   });
+/** the same placard struck through with a red cross (the 1942 retraction) */
+export const labelTexX = () => ctex("fwLabelBoardX", 1024, 640, (g) => { g.fillStyle = "#1e1a16"; g.fillRect(0, 0, 1024, 640); g.strokeStyle = "#c8a24a"; g.lineWidth = 14; g.strokeRect(20, 20, 984, 600);
+  // the placard's words, 3 lines of big capitals (about 100 px type on the page): what the museum wrote under the Aerodrome
+  g.fillStyle = "#f2e6b8"; g.textAlign = "center"; g.textBaseline = "middle"; const lines = ["FIRST", "MAN-CARRYING", "AEROPLANE"];
+  lines.forEach((t, i) => { let px = 150; g.font = `900 ${px}px Impact, "Arial Narrow", "Arial Black", sans-serif`; while (g.measureText(t).width > 900 && px > 60) { px -= 4; g.font = `900 ${px}px Impact, "Arial Narrow", "Arial Black", sans-serif`; } g.fillText(t, 512, 130 + i * 190); });
+    // struck off: a big red cross over the words (the museum took the claim back)
+  g.strokeStyle = "rgba(208,42,36,0.92)"; g.lineWidth = 30; g.lineCap = "round"; g.beginPath(); g.moveTo(70, 60); g.lineTo(954, 580); g.moveTo(954, 60); g.lineTo(70, 580); g.stroke(); });
+
 /** the Union Jack (a plain version: blue field, white and red diagonals, white and red cross) */
 const jackTex = () => ctex("fwJack", 512, 256, (g) => { g.fillStyle = "#1c2f78"; g.fillRect(0, 0, 512, 256);
   g.lineCap = "butt"; g.strokeStyle = "#f4f0e8"; g.lineWidth = 56; for (const [a, b, c, d] of [[0, 0, 512, 256], [512, 0, 0, 256]]) { g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); }
@@ -314,6 +322,40 @@ export function buildHall(): HallSet {
   return { group: G, shells, aero, flyer: fl, label, flag, crate, bunting, panel };
 }
 
+
+/** two paintings for the store's gilt frames: a landscape (sky, hills, a tree) and a dark oval portrait */
+const paintLand = () => ctex("fwPaintL", 256, 320, (g) => { const gr = g.createLinearGradient(0, 0, 0, 320); gr.addColorStop(0, "#8ab0d0"); gr.addColorStop(0.5, "#e8d8a8"); gr.addColorStop(0.5, "#6a8a4a"); gr.addColorStop(1, "#3e5a30"); g.fillStyle = gr; g.fillRect(0, 0, 256, 320);
+  g.fillStyle = "#4a6a3e"; g.beginPath(); g.moveTo(0, 170); g.quadraticCurveTo(80, 110, 160, 160); g.quadraticCurveTo(210, 130, 256, 170); g.lineTo(256, 320); g.lineTo(0, 320); g.fill();
+  g.fillStyle = "#5a3a22"; g.fillRect(176, 120, 12, 80); g.fillStyle = "#2e5a2a"; g.beginPath(); g.arc(182, 108, 38, 0, 7); g.fill(); g.fillStyle = "#f4f0e0"; g.beginPath(); g.ellipse(70, 60, 34, 12, 0, 0, 7); g.fill(); });
+const paintFace = () => ctex("fwPaintF", 256, 320, (g) => { g.fillStyle = "#3a2a1e"; g.fillRect(0, 0, 256, 320); g.fillStyle = "#2a2018"; g.beginPath(); g.ellipse(128, 160, 108, 140, 0, 0, 7); g.fill();
+  g.fillStyle = "#1e1c22"; g.beginPath(); g.moveTo(40, 320); g.quadraticCurveTo(50, 230, 128, 222); g.quadraticCurveTo(206, 230, 216, 320); g.fill(); g.fillStyle = "#e8c8a0"; g.beginPath(); g.ellipse(128, 140, 46, 56, 0, 0, 7); g.fill();
+  g.fillStyle = "#4a3a2a"; g.beginPath(); g.ellipse(128, 100, 50, 26, 0, Math.PI, 0); g.fill(); g.fillStyle = "#2a1e16"; for (const sx of [-1, 1]) { g.beginPath(); g.arc(128 + sx * 18, 140, 5, 0, 7); g.fill(); } g.fillRect(114, 174, 28, 4); });
+/** a stencil on a crate: big black capitals on the plank colour */
+const stencilTex = (lines: string[], key: string) => ctex("fwStencil" + key, 512, 128, (g) => { g.clearRect(0, 0, 512, 128); g.fillStyle = "#16120e"; g.textAlign = "center"; g.textBaseline = "middle";
+  lines.forEach((t, i) => { g.font = `900 100px Impact, "Arial Black", sans-serif`; let px = 100; while (g.measureText(t).width > 480 && px > 30) { px -= 4; g.font = `900 ${px}px Impact, "Arial Black", sans-serif`; } g.fillText(t, 256, (128 / (lines.length + 1)) * (i + 1)); }); });
+/** a gilt-framed painting standing on the floor leaning back a little (origin: the foot's middle; faces -z) */
+const framedArt = (w: number, h: number, which: 0 | 1) => { const G = new THREE.Group(), fb = new Batch(), gilt = M("fwGiltV", "#d4a838"), dk = M("fwGiltVD", "#8a6a20"), t = 0.11;
+  fb.add(B(-w / 2, 0, -0.04, w / 2, t, 0.02), gilt); fb.add(B(-w / 2, h - t, -0.04, w / 2, h, 0.02), gilt); fb.add(B(-w / 2, 0, -0.04, -w / 2 + t, h, 0.02), gilt); fb.add(B(w / 2 - t, 0, -0.04, w / 2, h, 0.02), gilt);
+  fb.add(B(-w / 2 + t, t, -0.01, w / 2 - t, t + 0.03, 0.0), dk); fb.add(B(-w / 2 + t, h - t - 0.03, -0.01, w / 2 - t, h - t, 0.0), dk); fb.build(G, true);
+  const pm = new THREE.Mesh(new THREE.PlaneGeometry(w - 2 * t, h - 2 * t), lam(which ? "fwPaintFM" : "fwPaintLM", () => ({ map: which ? paintFace() : paintLand(), emissive: new THREE.Color("#2a2418"), emissiveMap: which ? paintFace() : paintLand() })));
+  pm.rotation.y = Math.PI; pm.position.set(0, h / 2, -0.03); G.add(pm); G.rotation.x = 0.1; return G; };
+/** a robed marble statue on a plinth: a flared robe, shoulders, a head with a plain face, one arm raised with a torch (about 2.3 m) */
+const statue = () => { const G = new THREE.Group(), sb = new Batch(), mar = M("fwMarble", "#dcd6c8"), dim = M("fwMarbleD", "#b8b2a4");
+  sb.add(B(-0.5, 0, -0.5, 0.5, 0.9, 0.5), dim); sb.add(B(-0.56, 0.9, -0.56, 0.56, 1.0, 0.56), mar);
+  const robe = new THREE.LatheGeometry([new THREE.Vector2(0.4, 0), new THREE.Vector2(0.36, 0.3), new THREE.Vector2(0.28, 0.7), new THREE.Vector2(0.2, 1.0), new THREE.Vector2(0.22, 1.2), new THREE.Vector2(0.14, 1.32), new THREE.Vector2(0.05, 1.36)], 18); robe.translate(0, 1.0, 0); sb.add(robe, mar);
+  sb.add(new THREE.SphereGeometry(0.15, 14, 10).translate(0, 2.48, 0), mar);
+  const arm = new THREE.CylinderGeometry(0.05, 0.06, 0.55, 8); arm.rotateZ(0.5); arm.translate(-0.28, 2.22, 0); sb.add(arm, mar);
+  const torch = new THREE.CylinderGeometry(0.03, 0.04, 0.32, 8); torch.translate(-0.4, 2.62, 0); sb.add(torch, dim); sb.add(new THREE.ConeGeometry(0.07, 0.16, 8).translate(-0.4, 2.86, 0), M("fwTorchF", "#e8b040"));
+  sb.add(B(0.2, 2.0, -0.1, 0.38, 2.2, 0.1), mar); sb.build(G, true); return G; };
+/** a crown on a red velvet cushion on a pedestal (the royal regalia's stand) */
+const crownStand = (ped = true) => { const G = new THREE.Group(), cb = new Batch(), au = M("fwCrownAu", "#e8b830"), red = M("fwVelvet", "#8a1e2a"), wd = M("fwPedestal", "#4a3626"), jw = [M("fwJewR", "#d0202a"), M("fwJewB", "#2a4ad0"), M("fwJewG", "#20a050")];
+  if (ped) { cb.add(B(-0.34, 0, -0.34, 0.34, 0.85, 0.34), wd); cb.add(B(-0.4, 0.85, -0.4, 0.4, 0.92, 0.4), M("fwPedTop", "#d8c490")); }
+  cb.add(new THREE.CylinderGeometry(0.26, 0.3, 0.08, 18).translate(0, 0.96, 0), red);
+  cb.add(new THREE.CylinderGeometry(0.2, 0.22, 0.17, 18, 1, true).translate(0, 1.09, 0), au); cb.add(new THREE.SphereGeometry(0.19, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2).translate(0, 1.16, 0), red);
+  for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2, c = new THREE.ConeGeometry(0.04, 0.14, 6); c.translate(Math.cos(a) * 0.205, 1.24, Math.sin(a) * 0.205); cb.add(c, au); cb.add(new THREE.SphereGeometry(0.022, 8, 6).translate(Math.cos(a) * 0.205, 1.32, Math.sin(a) * 0.205), jw[k % 3]); }
+  for (const a of [0, Math.PI / 2]) { const arch = new THREE.TorusGeometry(0.2, 0.018, 6, 16, Math.PI); arch.rotateY(a); arch.translate(0, 1.17, 0); cb.add(arch, au); }
+  cb.add(new THREE.SphereGeometry(0.04, 10, 8).translate(0, 1.38, 0), au); cb.build(G, true); return G; };
+
 export type VaultSet = { group: THREE.Group; flyerCrate: THREE.Group };
 /** the underground store: a tunnel cut in pale limestone (rounded bosses, no ruled lines), a dusty floor, electric lamps on iron
  *  brackets along one wall with their cable clipped to the rock, crates stacked along the walls, the Flyer's long crates */
@@ -347,7 +389,16 @@ export function buildVault(): VaultSet {
   // the Flyer's crates: one long crate (the wings) and a shorter one on timber bearers, screen right of the middle
   const flyerCrate = new THREE.Group(); { const c1 = crateBox(1.3, 1.1, 6.6, "F"); c1.position.set(0, 0.2, 0); flyerCrate.add(c1); const c2 = crateBox(1.1, 0.9, 3.0, "F"); c2.position.set(-1.4, 0.2, -1.2); flyerCrate.add(c2);
     const bb = new Batch(); for (const z of [-2.6, 0, 2.6]) bb.add(B(-2.1, 0, z - 0.12, 0.8, 0.2, z + 0.12), M("fwBearer", "#5a4430")); bb.build(flyerCrate, true); }
-  flyerCrate.position.set(ox - 1.2, 0, 4); G.add(flyerCrate);
+  flyerCrate.position.set(ox - 0.1, 0, 4); G.add(flyerCrate);
+  // the nation's treasures: gilt-framed paintings leaning in a row, a marble statue, the crown on its cushion; the Flyer's crate carries its name
+  { const art: [number, number, number, number, 0 | 1][] = [[1.0, 1.0, 1.1, 1.45, 0], [0.6, 2.3, 1.0, 1.3, 1]]; for (const [x, z, w, h, k] of art) { const f = framedArt(w, h, k); f.position.set(ox + x, 0, z); f.rotation.y = 0.12 * (x > 0 ? 1 : -1); G.add(f); }
+    const st = statue(); st.position.set(ox - 2.3, 0, 8.5); st.scale.setScalar(0.95); G.add(st);
+    
+    { const fc = crateBox(1.9, 0.42, 1.0, "V"); fc.position.set(ox + 0.1, 0, -3.4); fc.rotation.y = 0.06; G.add(fc); const cr = crownStand(false); cr.position.set(ox + 0.45, 0.42 - 0.92, -3.4); cr.rotation.y = 0.15; cr.scale.setScalar(0.85); G.add(cr); }
+    const sm = (lines: string[], key: string) => new THREE.MeshBasicMaterial({ map: stencilTex(lines, key), transparent: true, alphaTest: 0.4 });
+    const end = new THREE.Mesh(new THREE.PlaneGeometry(1.24, 0.31), sm(["WRIGHT FLYER"], "E")); end.rotation.y = Math.PI; end.position.set(0, 0.98, -3.37); flyerCrate.add(end);
+    const side = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.65), sm(["WRIGHT FLYER"], "S")); side.rotation.y = Math.PI / 2; side.position.set(0.67, 0.76, 0.2); flyerCrate.add(side); }
+
   const lamp = new THREE.PointLight("#ffe2b0", 3, 25, 1.4); lamp.position.set(ox + 1.5, 3, 2); G.add(lamp);
   noInk(G); return { group: G, flyerCrate };
 }

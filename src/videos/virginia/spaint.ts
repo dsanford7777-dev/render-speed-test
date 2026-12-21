@@ -30,8 +30,11 @@ export const newsTex = (mast = true) => ctex("vgNews" + (mast ? "" : "0"), 480, 
 });
 /** the editorial page close up: three columns of type; in the last (screen right) a small drawing of a bicycle, then the
  *  piece's headline bar and its type, ringed in red pencil */
-export const pageTex = () => ctex("vgPage", 600, 760, (g, r) => {
-  g.fillStyle = "#ece4cc"; g.fillRect(0, 0, 600, 760); g.strokeStyle = "#120c16"; g.lineWidth = 8; g.strokeRect(4, 4, 592, 752);
+export const pageTex = () => ctex("vgPage3", 600, 928, (g, r) => {
+  g.fillStyle = "#ece4cc"; g.fillRect(0, 0, 600, 928); g.strokeStyle = "#120c16"; g.lineWidth = 8; g.strokeRect(4, 4, 592, 920);
+  // the masthead strip, then the page proper (drawn 168 px lower)
+  g.fillStyle = "#16120e"; g.font = `900 112px ${SERIF}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("THE SUN", 300, 82);
+  g.fillRect(30, 150, 540, 6); g.fillRect(30, 162, 540, 2); g.translate(0, 168);
   g.fillStyle = "#16120e"; g.fillRect(30, 30, 540, 6);
   const cw = 170, xs = [30, 215, 400];
   for (const [ci, x] of xs.entries()) { if (ci) { g.fillStyle = "rgba(60,50,40,0.6)"; g.fillRect(x - 9, 44, 3, 690); }

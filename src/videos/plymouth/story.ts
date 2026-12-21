@@ -185,23 +185,28 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "study", lampAt: Rm(1.4, 2.4, 0.5), dof: 0.03, focus: head(Bd), cam,
       people: [P("bradford", Bd, "nervous", -0.3 + shake, { heading: PI / 2 - 0.3, hw: hb.hw }), P("winslow", Ws, "nervous", 0.3 - shake, { heading: PI / 2 + 0.3, hw: hw.hw })], cards: [hb.card, hw.card], grips: [...hb.grips, ...hw.grips],
       subjects: [["Bradford", head(Bd), 0.25], ["Winslow", head(Ws), 0.25]] }; },
-  // For 121 years, it was just a stone.: low on the sand at the Rock's end, alone, gulls' feathers no: just the stone, the tide
-  // lapping behind it (pill 121 YEARS)
-  stone: (s, f) => {
-    const cam = move({ pos: Sh(-3.6, 0.55, 4.6), look: Sh(0.2, 0.45, 8.6) }, { pos: Sh(-3.2, 0.6, 5.0), look: Sh(0.2, 0.45, 8.6) }, f, s.a, s.b);
-    return { light: "shoreG", dof: 0.01, focus: R0, cam,
-      fg: [{ kind: "rock", p: R0 }], wholes: [rockBox()], crop: ["the Rock"], likeOk: ["the Rock"],
-      subjects: [["the Rock", add(R0, -0.8, 0.75, -0.6), 0.3]] }; },
+  // For 121 years, it was just a stone.: the Rock on the sand, ignored: a fisherman strolls past with his rod, gulls on the sand, stones
+  // at our feet (pill 121 YEARS)
+  stone: (s, f) => { const u = u01(s, f), fx = -0.4 - 0.9 * u, Fi = SG(fx, 5.3), pf = ph(f, 0.05);
+    const cam = move({ pos: Sh(-2.4, 1.15, 1.6), look: Sh(0.1, 0.55, 8.3) }, { pos: Sh(-2.1, 1.15, 1.9), look: Sh(0.1, 0.55, 8.3) }, f, s.a, s.b);
+    // a fisherman strolls past the Rock with his fish bucket, not giving it a glance; gulls on the sand, stones at our feet
+    const bk = add(Fi, 0.12, 0.82, 0);
+    return { light: "shoreG", dof: 0.01, focus: R0, cam: { ...cam, fov: 60 },
+      people: [P("fisher", Fi, "smile", 0, { side: { phase: pf, mirror: true, stride: 0.6, carry: bk, carry2: bk } })],
+      fg: [{ kind: "rock", p: R0 }, { kind: "bucket", p: add(bk, 0, 0, 0) }, { kind: "pebbles", p: SG(-0.9, 2.7), w: 1 }, { kind: "pebbles", p: SG(1.2, 2.9), w: 2 },
+        { kind: "gull", p: SG(-1.65, 3.7), yaw: 1.2 }, { kind: "gull", p: SG(-1.0, 4.6), yaw: -0.8 }, { kind: "gull", p: add(R0, -0.9, 1.02, 0.1), yaw: 0.3 }],
+      wholes: [rockBox()], crop: ["the Rock"], likeOk: ["the Rock"],
+      subjects: [["the Rock", add(R0, -0.8, 0.75, -0.6), 0.3], ["the fisherman", head(Fi, 1.55), 0.25]] }; },
   // Then, in 1741, a wharf was planned right on top of it.: two townsmen beside the Rock, one holding up the wharf plan, the other
   // pointing at the Rock; survey stakes in the sand in front of it, squared timbers stacked near us (pill 1741 / wharf planned)
-  wharf: (s, f) => { const T1 = SG(2.35, 6.4), T2 = SG(3.2, 6.1);
-    const cam = move({ pos: Sh(5.2, 1.65, 1.3), look: Sh(1.4, 0.95, 7.2) }, { pos: Sh(4.95, 1.65, 1.6), look: Sh(1.4, 0.95, 7.2) }, f, s.a, s.b);
-    const h = held(cam, T2, "plan", 1.05);
-    return { light: "shore", dof: 0.01, focus: head(T1), cam,
-      people: [P("town1", T1, "smile", -0.4, { heading: PI - 0.5, side: { phase: 0, mirror: false, stand: true, point: add(R0, 1.2, 0.8, -0.5) } }), P("town2", T2, "smile", 0.3, { heading: PI - 0.5, hw: h.hw })], cards: [h.card], grips: h.grips,
-      fg: [{ kind: "rock", p: R0 }, { kind: "stakes", p: SG(0.2, 6.6), yaw: 0 }, { kind: "timbers", p: SG(4.4, 3.6), yaw: 0.4, w: 2.4 }],
+  wharf: (s, f) => { const T1 = SG(-1.25, 5.3), T2 = SG(0.6, 5.3);
+    const cam = move({ pos: Sh(-0.75, 1.3, 0.1), look: Sh(-0.75, 0.35, 8.2) }, { pos: Sh(-0.75, 1.3, 0.4), look: Sh(-0.75, 0.35, 8.2) }, f, s.a, s.b);
+    const h = held(cam, T2, "plan", 0.85);
+    return { light: "shore", dof: 0.01, focus: head(T1), cam: { ...cam, fov: 60 },
+      people: [P("town1", T1, "smile", 0.4, { heading: PI + 0.4, side: { phase: 0, mirror: true, stand: true, point: add(R0, 0.6, 0.9, -0.9) } }), P("town2", T2, "smile", -0.3, { heading: PI - 0.3, hw: h.hw })], cards: [h.card], grips: h.grips,
+      fg: [{ kind: "rock", p: R0 }, { kind: "stakes", p: SG(0.0, 6.6), yaw: 0 }, { kind: "timbers", p: SG(0.15, 3.9), yaw: 0.5, w: 1.6, s: 0.6 }, { kind: "pebbles", p: SG(-1.2, 2.5), w: 3 }],
       wholes: [rockBox()], crop: ["the Rock"],
-      subjects: [["the townsman", head(T1), 0.25], ["the plan", h.card.p, 0.05], ["the Rock", Sh(-0.3, 0.62, 7.8), 0.3]] }; },
+      subjects: [["the townsman", head(T1), 0.25], ["the plan", h.card.p, 0.05], ["the Rock", add(R0, 0, 0.7, -0.9), 0.3]] }; },
   // So a church elder in his nineties, Thomas Faunce,: close on old Elder Faunce in his carrying chair, held up on its poles
   // (pill THOMAS FAUNCE / church elder)
   elder: (s, f) => { const C = SG(6.0, 3.0), up = 0.22, Fc: V3 = add(C, 0, up + 0.56, -0.02);
@@ -268,11 +273,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       wholes: [rockBox(R0, ROCK.h + 0.4)], crop: ["the Rock"],
       subjects: [["the patriot", head(P1), 0.25], ["the break", add(R0, 0.9, ROCK.cut + 0.1, -0.7), 0.2]] }; },
   // The bottom half stayed on the shore;: under a grey sky, the bottom half alone in its bed at the water's edge, its pale broken top
-  bottom: (s, f) => {
-    const cam = move({ pos: Sh(1.8, 2.3, 4.4), look: Sh(-0.1, 0.0, 8.4) }, { pos: Sh(1.65, 2.25, 4.7), look: Sh(-0.1, 0.0, 8.4) }, f, s.a, s.b);
-    return { light: "shoreG", dof: 0.01, focus: R0, cam,
-      fg: [{ kind: "rockBot", p: R0 }], wholes: [rockBox(R0, ROCK.cut + 0.1)], crop: ["the Rock"], likeOk: ["the Rock"],
-      subjects: [["the bottom half", add(R0, 0.3, ROCK.cut, -0.2), 0.3]] }; },
+  bottom: (s, f) => { const u = u01(s, f), cx = 3.9 + 1.4 * u;
+    const cam = move({ pos: Sh(-7.5, 1.9, 5.2), look: Sh(2.1, 0.6, 7.6) }, { pos: Sh(-7.2, 1.9, 5.3), look: Sh(2.1, 0.6, 7.6) }, f, s.a, s.b);
+    // the bottom half stays put in its bed, its pale break facing the sky; up the beach the top half rides a carriage behind the oxen, pulling away
+    return { light: "shoreG", dof: 0.01, focus: R0, cam: { ...cam, fov: 58 },
+      fg: [{ kind: "rockBot", p: R0 }, { kind: "cart", p: SG(cx, 6.6), yaw: 0 }, { kind: "rockChunk", p: add(SG(cx, 6.6), 0, 0.77, 0), s: 0.9 }, { kind: "oxen", p: SG(cx + 4.2, 6.6), yaw: 0 }, { kind: "pebbles", p: SG(-4.6, 6.0), w: 4 }, { kind: "pebbles", p: SG(-4.2, 4.7), w: 5 }],
+      wholes: [rockBox(R0, ROCK.cut + 0.1)], crop: ["the bottom half"], likeOk: ["the bottom half"],
+      subjects: [["the bottom half", add(R0, 0.3, ROCK.cut, -0.2), 0.3], ["the carriage", add(SG(cx, 6.6), 0, 1.2, 0), 0.3]] }; },
   // ...half went to the square, under a liberty pole.: the town square: the top half at the foot of the tall liberty pole, its
   // striped flag high up; two townspeople at it (pill LIBERTY POLE)
   pole: (s, f) => { const Rt = Tn(POLE.x - 0.3, 0, POLE.z - 0.55), A = Tn(-0.6, 0, 7.9), Wm = Tn(1.0, 0, 8.1);

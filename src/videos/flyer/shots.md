@@ -18,7 +18,7 @@
 | 14 | y1942 | 1010-1085 | 0:33.7-0:36.2 | moves, whip | Only in 1942 did the Smithsonian publish Curtiss's |
 | 15 | claims | 1086-1144 | 0:36.2-0:38.2 | moves | changes and take back its claims. |
 | 16 | agree | 1145-1196 | 0:38.2-0:39.9 | moves | Orville agreed to bring the Flyer home, but died |
-| 17 | died | 1197-1272 | 0:39.9-0:42.4 | still | in January 1948, before it came back. |
+| 17 | died | 1197-1272 | 0:39.9-0:42.4 | moves | in January 1948, before it came back. |
 | 18 | unveilA | 1273-1330 | 0:42.4-0:44.4 | still, whip | On December 17, 1948, |
 | 19 | unveilB | 1331-1428 | 0:44.4-0:47.6 | moves | 45 years to the day after it flew, it was unveiled in Washington. |
 | 20 | twist | 1429-1474 | 0:47.6-0:49.2 | moves | Here's the twist. The United States |
