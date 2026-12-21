@@ -73,7 +73,7 @@ export type St3 = {
   grips?: V3[];
   /** things that must be whole in frame or fully out (name, min corner, max corner) */
   wholes?: [string, V3, V3][];
-  /** the living room without the picture over the sofa (a shot that would cut its frame at an edge) */
+  /** the living room (or the office) without the picture on its wall (a shot that would cut its frame at an edge) */
   noPic?: boolean;
   /** the operations room without the steel in-tray and its paper on the colonel's desk (a shot that would cut it at an edge) */
   noTray?: boolean;
@@ -84,6 +84,10 @@ export type St3 = {
   cords?: [V3, V3, number?][];
   /** the plotting board with the sleigh drawn on it */
   sleigh?: boolean;
+  /** the plotting board with plane blips and tracks (no sleigh) */
+  planes?: boolean;
+  /** the operations room without its desks (a shot whose near ground would be bare desks) */
+  noDesk?: boolean;
   likeOk?: string[];
   crop?: string[];
 };
@@ -268,27 +272,31 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["airman 1", head(a1), 0.25], ["airman 2", head(a2), 0.25]] }; },
   // At Christmas, someone drew a sleigh on the glass board: an airman in profile at the board, his hand on the red grease-pencil
   // sleigh he has drawn, eight reindeer running up over Canada
-  sleigh: (s, f) => { const A = Rm(0.72, 0, 3.4), pt = Rm(0.1, 1.35, 3.72);
-    const cam = move({ pos: Rm(0.62, 1.6, -0.3), look: Rm(0.62, 1.4, 3.8), fov: 54 }, { pos: Rm(0.62, 1.6, -0.08), look: Rm(0.62, 1.4, 3.8), fov: 54 }, f, s.a, s.b);
-    return { light: "ops", sleigh: true, dof: 0.03, focus: pt, cam,
-      people: [P("airman2", A, "grin", 0, { side: { phase: 0, mirror: true, stand: true, point: pt } })],
-      subjects: [["the airman", head(A), 0.25], ["the sleigh", Rm(-0.05, 1.95, 3.75), 0.1]] }; },
-  // ...where CONAD tracked unknown aircraft.: wide on the board with the sleigh on it; the colonel beside it, smiling at it
+  sleigh: (s, f) => { const A = Rm(-0.88, 0, 3.45), YW = 0.5, tip = Rm(-0.24, 1.32, 3.77), H = add(tip, -0.2 * Math.sin(YW), 0, -0.2 * Math.cos(YW));
+    const cam = move({ pos: Rm(0.2, 1.45, -1.5), look: Rm(0.2, 1.8, 3.8), fov: 58 }, { pos: Rm(0.2, 1.45, -1.3), look: Rm(0.2, 1.8, 3.8), fov: 58 }, f, s.a, s.b);
+    return { light: "ops", sleigh: true, noDesk: true, dof: 0.03, focus: tip, cam,
+      people: [P("airman2", A, "grin", 0, { side: { phase: 0, mirror: false, stand: true, carry: H } })], fg: [{ kind: "marker", p: H, yaw: YW }, { kind: "rug", p: Rm(0.2, 0, 1.8), w: 3.6 }],
+      subjects: [["the airman", head(A), 0.25], ["the sleigh", Rm(0.4, 1.5, 3.75), 0.1]] }; },
+  // ...where CONAD tracked unknown aircraft.: wide on the board with plane blips and plotted tracks; an airman at each end of
+  // it in profile, a grease pencil touching a blip, plotting it
   board: (s, f) => {
-    const cam = move({ pos: Rm(0.28, 1.75, -1.8), look: Rm(0.25, 1.55, 3.6), fov: 50 }, { pos: Rm(0.26, 1.75, -1.55), look: Rm(0.25, 1.55, 3.6), fov: 50 }, f, s.a, s.b);
-    const b1 = Rm(0.95, 0, 3.4), b2 = Rm(-0.2, 0, 3.4), h1 = held(cam, b1, "letter", 1.08, 0.8), h2 = held(cam, b2, "letter", 1.08, 0.8);
-    return { light: "ops", sleigh: true, dof: 0.02, focus: Rm(0.3, 1.9, 3.7), cam,
-      people: [P("airman1", b1, "smile", -0.4, { heading: PI, hw: h1.hw }), P("airman2", b2, "grin", 0.4, { heading: PI, hw: h2.hw })], cards: [h1.card, h2.card], grips: [...h1.grips, ...h2.grips], fg: [phone(PH)],
-      subjects: [["airman 1", head(b1), 0.25], ["airman 2", head(b2), 0.25], ["the sleigh", Rm(-0.05, 1.95, 3.75), 0.1]] }; },
+    const cam = move({ pos: Rm(0.0, 1.75, -1.8), look: Rm(0.0, 1.8, 3.6), fov: 50 }, { pos: Rm(0.0, 1.75, -1.55), look: Rm(0.0, 1.8, 3.6), fov: 50 }, f, s.a, s.b);
+    const b1 = Rm(0.95, 0, 3.45), b2 = Rm(-0.95, 0, 3.45), YW = 0.5, t1 = Rm(0.42, 1.55, 3.77), t2 = Rm(-0.42, 1.55, 3.77);
+    const h1 = add(t1, 0.2 * Math.sin(YW), 0, -0.2 * Math.cos(YW)), h2 = add(t2, -0.2 * Math.sin(YW), 0, -0.2 * Math.cos(YW));
+    return { light: "ops", planes: true, noDesk: true, dof: 0.02, focus: Rm(0.0, 1.8, 3.7), cam,
+      people: [P("airman1", b1, "smile", 0, { side: { phase: 0, mirror: true, stand: true, carry: h1 } }), P("airman2", b2, "grin", 0, { side: { phase: 0, mirror: false, stand: true, carry: h2 } })],
+      fg: [{ kind: "marker", p: h1, yaw: -YW }, { kind: "marker", p: h2, yaw: YW }, { kind: "rug", p: Rm(0.0, 0, 1.9), w: 3.8 }],
+      subjects: [["airman 1", head(b1), 0.25], ["airman 2", head(b2), 0.25], ["the board", Rm(0.0, 2.2, 3.7), 0.3]] }; },
   // Instead of erasing it, his command told reporters it would: a press officer behind a desk (flag behind) holds up a typed
   // release; two reporters in hats stand in profile either side in front, notepads up; then closer on him
-  press: (s, f) => { const P0 = Rm(0.0, 0, 2.45), R1 = Rm(0.45, 0, 0.8), R2 = Rm(-0.45, 0, 0.8), cut = innerCuts("press")[0], late = f >= cut;
-    const cam = late ? std({ a: cut, b: s.b }, f, P0, -0.35, 2.7, 0.2, 1.22) : move({ pos: Rm(-0.02, 1.6, -3.1), look: Rm(-0.12, 1.2, 2.0), fov: 48 }, { pos: Rm(-0.02, 1.6, -2.85), look: Rm(-0.12, 1.2, 2.0), fov: 48 }, f, s.a, cut);
+  press: (s, f) => { const P0 = Rm(0.0, 0, 2.45), R1 = Rm(0.75, 0, 0.95), R2 = Rm(-0.75, 0, 0.95), cut = innerCuts("press")[0], late = f >= cut;
+    const cam = late ? std({ a: cut, b: s.b }, f, P0, -0.35, 2.7, 0.2, 1.22) : move({ pos: Rm(0.0, 1.55, -3.3), look: Rm(0.0, 1.25, 2.0), fov: 58 }, { pos: Rm(0.0, 1.55, -3.0), look: Rm(0.0, 1.25, 2.0), fov: 58 }, f, s.a, cut);
     const h = held(cam, P0, "letter", HOLD - 0.05, 0.9);
-    const n1 = add(R1, -0.26, 1.12, -0.02), n2 = add(R2, 0.26, 1.12, -0.02);
-    return { light: "office", closeup: late, dof: 0.03, focus: head(P0), cam,
+    // each reporter in profile, facing the official, his notepad up in front of his chest and a pencil in the hand at its edge
+    const n1 = add(R1, -0.3, 1.1, -0.02), n2 = add(R2, 0.3, 1.1, -0.02);
+    return { light: "office", noFlag: true, noPic: late, closeup: late, dof: 0.03, focus: head(P0), cam,
       people: [P("press", P0, "talk", 0, { heading: PI, hw: h.hw }), ...(late ? [] : [P("rep1", R1, "firm", 0, { side: { phase: 0, mirror: true, stand: true, carry: n1 } }), P("rep2", R2, "smile", 0, { side: { phase: 0, mirror: false, stand: true, carry: n2 } })])],
-      cards: [h.card], grips: h.grips, fg: late ? [] : [{ kind: "notepad", p: n1, yaw: PI }, { kind: "notepad", p: n2, yaw: PI }],
+      cards: [h.card], grips: h.grips, fg: late ? [] : [{ kind: "notepad", p: n1, yaw: 0, s: 1.5 }, { kind: "notepad", p: n2, yaw: 0, s: 1.5 }, { kind: "rug", p: Rm(0.0, 0, 0.8), w: 3.6 }, { kind: "marker", p: add(n1, 0.15, -0.04, -0.03), yaw: -PI / 2 + 0.2, s: 0.8 }, { kind: "marker", p: add(n2, -0.15, -0.04, -0.03), yaw: PI / 2 - 0.2, s: 0.8 }],
       subjects: [["the press officer", head(P0), 0.25], ["the release", h.card.p, 0.05]] }; },
   // In 1958, a new American and Canadian command: in front of the board an American general and a Canadian air officer, in
   // profile, shake hands; then lower and from the other side (the pill NORAD / 1958)
