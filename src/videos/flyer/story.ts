@@ -233,15 +233,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // hand on its corner, Walcott beside him; then (man-carrying...) a low view up past the board at the machine
   label: (s, f) => { const cut = innerCuts("label")[0] ?? s.b, K = Hl(-2.6, 0, RAIL - 1.3), Wa = Hl(-4.05, 0, RAIL - 1.3), BD = Hl(-3.5, 2.45, RAIL - 0.7);
     if (f < cut) { const cam = move({ pos: Hl(-3.4, 1.5, RAIL - 7.2), look: Hl(-3.4, 1.72, RAIL) }, { pos: Hl(-3.4, 1.5, RAIL - 6.8), look: Hl(-3.4, 1.72, RAIL) }, f, s.a, cut);
-      return { light: "smith", dof: 0.02, focus: BD, cam, fg: [{ kind: "pointer", p: Hl(-2.9, 1.25, RAIL - 0.85), yaw: PI }], people: [P("keeper", K, "smile", 0.3, { heading: PI, hw: [Hl(-2.9, 1.25, RAIL - 0.85)] }), P("walcott", Wa, "smile", 0.2, { heading: PI })],
+      return { light: "smith", dof: 0.02, focus: BD, cam, fg: [{ kind: "pointer", p: Hl(-2.9, 1.55, RAIL - 0.85), yaw: PI }], people: [P("keeper", K, "smile", 0.3, { heading: PI, hw: [Hl(-2.9, 1.55, RAIL - 0.85)] }), P("walcott", Wa, "smile", 0.2, { heading: PI })],
         subjects: [["the attendant", head(K), 0.25], ["the label", BD, 0.5]] }; }
     const cam = move({ pos: Hl(2.4, 1.0, RAIL - 3.6), look: Hl(0.4, 2.8, PLINTH.z - 1) }, { pos: Hl(2.3, 1.0, RAIL - 3.3), look: Hl(0.4, 2.8, PLINTH.z - 1) }, f, cut, s.b);
     return { light: "smith", dof: 0.01, focus: AER, cam, subjects: [["the Aerodrome", AER, 1.2], ["the label", Hl(-3.5, 2.45, RAIL - 0.7), 0.2]] }; },
   // Orville was furious. So in 1928,: Orville in Dayton with the newspaper, angry
   furious: (s, f) => { const O = Rm(1.35, 0, 1.15), pp = Rm(0.5, 0.83, 1.55);
-    const cam = move({ pos: Rm(3.0, 1.55, -2.6), look: Rm(0.6, 1.3, 1.5) }, { pos: Rm(2.8, 1.55, -2.4), look: Rm(0.6, 1.3, 1.5) }, f, s.a, s.b);
-    return { light: "dayton", dof: 0.04, focus: head(O), cam, cards: [{ kind: "news", p: pp, spin: 0.3, s: 1, flat: true }],
-      people: [P("orvilleMad", O, "angry", 0, { side: { phase: 0, mirror: false, stand: true, point: add(pp, 0, 0.06, 0) } })], subjects: [["Orville", head(O), 0.25]] }; },
+    const cam = move({ pos: Rm(3.0, 2.3, -2.6), look: Rm(0.6, 1.3, 1.5) }, { pos: Rm(2.8, 2.3, -2.4), look: Rm(0.6, 1.3, 1.5) }, f, s.a, s.b);
+    return { light: "dayton", dof: 0.04, focus: head(O), cam, cards: [{ kind: "news", p: pp, spin: 0.3, s: 1.9, flat: true }],
+      people: [P("orvilleMad", O, "angry", 0, { side: { phase: 0, mirror: true, stand: true, point: add(pp, 0, 0.06, 0) } })], subjects: [["Orville", head(O), 0.25]] }; },
   // he shipped his Flyer to the Science Museum in London.: London under the SCIENCE MUSEUM sign: the Flyer's crate opened on the floor,
   // a bay of its wings standing out of the straw, a museum man with his hand on the crate (the plinth still empty)
   ship: (s, f) => { const Cx = -1.5, Cz = RAIL - 0.85, Pm = Hl(0.75, 0, Cz + 0.3), top = Hl(Cx + 1.75, 1.12, Cz + 0.4);
@@ -391,6 +391,7 @@ export const CAPTION_MUTE: [number, number][] = [
   muteGroups("in london", "in london"),
   muteGroups("it was the", "it was the"),
   muteGroups("built by samuel", "head of the"),
+  muteGroups("it the first", "man-carrying airplane"),
   muteGroups("glenn curtiss", "glenn curtiss"),
   muteGroups("so in 1928", "so in 1928"),
   muteGroups("it hid underground", "it hid underground"),

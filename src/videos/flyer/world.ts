@@ -167,7 +167,7 @@ export class FwWorld {
       const c = st.crown; ws.crown.visible = !!c; if (c) { ws.crown.position.set(c.p[0], 0, c.p[2]); ws.crown.scale.set(c.r, c.h, c.r); } }
     if (set === "hall") { const k = light as HallKind; for (const [n, g] of Object.entries(this.hall.shells)) g.visible = n === k;
       this.hall.aero.visible = k === "smith"; this.hall.flyer.visible = k !== "smith" && !st.noFlyer; this.hall.label.visible = k === "smith" && !st.noLabel;
-      this.hall.flag.visible = k === "wash"; this.hall.bunting.visible = k === "wash"; this.hall.crate.visible = k === "london" && !!st.crate; this.hall.panel.visible = k === "today"; }
+      this.hall.flag.visible = k === "wash"; this.hall.bunting.visible = k === "wash"; this.hall.crate.visible = k === "london" && !!st.crate; this.hall.londonEdge.visible = !st.crate; this.hall.panel.visible = k === "today"; }
     if (set === "vault") this.vault.flyerCrate.visible = true;
     if (set === "room") { this.room.flag.visible = light === "office" && !st.noFlag; this.room.prop.visible = false; this.room.castle.visible = !!st.castle; this.room.desk.visible = !st.castle; }
 

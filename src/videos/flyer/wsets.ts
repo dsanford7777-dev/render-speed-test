@@ -190,7 +190,7 @@ export function buildLake(): WaterSet {
 }
 
 export type HallKind = "smith" | "london" | "wash" | "today";
-export type HallSet = { group: THREE.Group; shells: Record<HallKind, THREE.Group>; aero: THREE.Group; flyer: THREE.Group; label: THREE.Group; flag: THREE.Group; crate: THREE.Group; bunting: THREE.Group; panel: THREE.Group };
+export type HallSet = { group: THREE.Group; shells: Record<HallKind, THREE.Group>; aero: THREE.Group; flyer: THREE.Group; label: THREE.Group; flag: THREE.Group; crate: THREE.Group; bunting: THREE.Group; panel: THREE.Group; londonEdge: THREE.Group };
 /** a tall window: a painted pane (pale sky at the top, darker below, a glare streak) with white sash bars and a frame */
 const winTex = () => ctex("fwHallWin", 256, 512, (g) => { const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, "#e8f0f6"); gr.addColorStop(1, "#9ab0c0"); g.fillStyle = gr; g.fillRect(0, 0, 256, 512);
   g.fillStyle = "rgba(255,255,255,0.35)"; g.beginPath(); g.moveTo(40, 0); g.lineTo(110, 0); g.lineTo(30, 512); g.lineTo(0, 512); g.fill();
@@ -261,18 +261,23 @@ export function buildHall(): HallSet {
     // today: the same brick hall as Washington's 1948 (Dec 21 fix: the Flyer is in Washington, never the white London hall), without the flag and bunting
     today: mkShell("today", lam("fwBrickM", () => ({ map: rep(brickTex(), 10, 5), color: "#ffffff" })), M("fwWainW", "#4a3a30"), lam("fwFloorW", () => ({ map: rep(floorTex("W", "#c4b49a", "#a0907a"), 8, 10) })), M("fwPilW", "#d8cfbe"), "#cfc6b4"),
   };
+  const londonEdge = new THREE.Group();
   // London's hall: Union Jacks between the pilasters of the back wall, Big Ben through a tall window, a SCIENCE MUSEUM LONDON sign
   // across the pilasters above them (it must read as London and not as Washington's brick hall)
-  { const ld = new THREE.Group(), zb = z1 - 0.04; const emis = new THREE.Color("#3a3830");
+  { const ld = new THREE.Group(), edge = londonEdge, zb = z1 - 0.04; const emis = new THREE.Color("#3a3830");
     const wall = (mat: THREE.Material, w: number, hh: number, cx: number, cy: number, z = zb) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, hh), mat); m.position.set(ox + cx, cy, z); m.rotation.y = Math.PI; ld.add(m); return m; };
     const jack = lam("fwJackM", () => ({ map: jackTex(), emissive: emis })), ben = lam("fwBenM", () => ({ map: benTex(), emissive: emis })), sign = lam("fwSciSignM", () => ({ map: signTex(), emissive: emis }));
     const pb = new Batch(), brass = M("fwBrassL", "#c8a24a");
-    for (const cx of [-3, 2, 7]) { wall(jack, 3.2, 1.6, cx, 3.9); pb.add(B(ox + cx - 1.7, 4.78, zb - 0.1, ox + cx + 1.7, 4.86, zb - 0.02), brass); }
-    wall(ben, 3.0, 5.6, -8, 4.3); pb.add(B(ox - 8 - 1.6, 1.4, zb - 0.1, ox - 8 + 1.6, 1.52, zb - 0.02), brass); pb.add(B(ox - 8 - 1.6, 7.0, zb - 0.1, ox - 8 + 1.6, 7.12, zb - 0.02), brass);
+    // the outer flag (x 7) and the Big Ben window (x -8) sit in londonEdge: hidden in the crate shot, where the frame edges would cut them
+    const eb = new Batch();
+    for (const cx of [-3, 2]) { wall(jack, 3.2, 1.6, cx, 3.9); pb.add(B(ox + cx - 1.7, 4.78, zb - 0.1, ox + cx + 1.7, 4.86, zb - 0.02), brass); }
+    { const m = wall(jack, 3.2, 1.6, 7, 3.9); ld.remove(m); edge.add(m); eb.add(B(ox + 7 - 1.7, 4.78, zb - 0.1, ox + 7 + 1.7, 4.86, zb - 0.02), brass); }
+    { const m = wall(ben, 3.0, 5.6, -8, 4.3); ld.remove(m); edge.add(m); eb.add(B(ox - 8 - 1.6, 1.4, zb - 0.1, ox - 8 + 1.6, 1.52, zb - 0.02), brass); eb.add(B(ox - 8 - 1.6, 7.0, zb - 0.1, ox - 8 + 1.6, 7.12, zb - 0.02), brass); }
+    eb.build(edge, true);
     // the sign: a slab across the pilasters, 6.6 m x 1.2 m
     const slab = new THREE.Mesh(new THREE.BoxGeometry(5.6, 1.3, 0.14), M("fwSignE", "#14382c")); slab.position.set(ox - 1.5, 7.7, z1 - 0.58); ld.add(slab);
     const face = new THREE.Mesh(new THREE.PlaneGeometry(5.4, 1.1), sign); face.position.set(ox - 1.5, 7.7, z1 - 0.665); face.rotation.y = Math.PI; ld.add(face);
-    pb.build(ld, true); shells.london.add(ld); }
+    pb.build(ld, true); shells.london.add(ld); shells.london.add(edge); }
   // the plinth: a low platform with a dark edge and a felt top, a brass rail on posts round it
   const pb = new Batch(), P = PLINTH;
   pb.add(B(ox + P.x - P.w / 2, 0, P.z - P.d / 2, ox + P.x + P.w / 2, P.h - 0.05, P.z + P.d / 2), M("fwPlinth", "#2e2a28"));
@@ -309,9 +314,11 @@ export function buildHall(): HallSet {
     cb.add(B(-L / 2 + t, 0.12, -D / 2 + t, L / 2 - t, 0.5, D / 2 - t), M("fwStraw", "#d8c070"));
     // the lid lying on the floor beside the crate, a crowbar across it
     // the lid lying on the floor in front of the crate (askew), a crowbar across it
-    { const lid = new THREE.Group(), lb = new Batch(); lb.add(B(-1.1, 0, -0.65, 1.1, 0.1, 0.65), pl); lb.add(B(-0.75, 0.1, -0.65, -0.62, 0.17, 0.65), dk); lb.add(B(0.62, 0.1, -0.65, 0.75, 0.17, 0.65), dk); lb.add(B(-0.6, 0.17, -0.04, 0.8, 0.25, 0.04), M("fwBar", "#3a3a3e")); lb.build(lid, true); lid.position.set(0.3, 0, -D / 2 - 4.4); lid.rotation.y = 0.25; cb.build(crate, true); crate.add(lid); lid.traverse((c) => c.layers.set(0)); }
+    { const lid = new THREE.Group(), lb = new Batch(); lb.add(B(-1.1, 0, -0.65, 1.1, 0.1, 0.65), pl); lb.add(B(-0.75, 0.1, -0.65, -0.62, 0.17, 0.65), dk); lb.add(B(0.62, 0.1, -0.65, 0.75, 0.17, 0.65), dk); { const bar = M("fwBarM", "#b4bac2"), rd = new THREE.CylinderGeometry(0.035, 0.035, 1.4, 12); rd.rotateZ(Math.PI / 2); rd.translate(0.1, 0.23, 0.0); lb.add(rd, bar);
+      const hk = new THREE.CylinderGeometry(0.035, 0.035, 0.32, 12); hk.rotateZ(Math.PI / 2 - 0.9); hk.translate(0.86, 0.34, 0.0); lb.add(hk, bar);
+      const tip = new THREE.BoxGeometry(0.1, 0.05, 0.09); tip.translate(-0.62, 0.23, 0); lb.add(tip, M("fwBarT", "#e6eaee")); } lb.build(lid, true); lid.position.set(0.3, 0, -D / 2 - 4.4); lid.rotation.y = 0.25; cb.build(crate, true); crate.add(lid); lid.traverse((c) => c.layers.set(0)); }
     crate.traverse((c) => c.layers.set(0));
-    const wb = wingBay(); wb.position.set(0.25, 0.45, 0.0); wb.rotation.set(0, 0.0, 0.15); crate.add(wb); wb.traverse((c) => c.layers.set(0));
+    const wb = wingBay(); wb.position.set(0.25, 0.35, 0.75); wb.rotation.set(-0.75, 0.0, 0.1); crate.add(wb); wb.traverse((c) => c.layers.set(0));
   }
   crate.position.set(ox - 1.5, 0, PLINTH.z - PLINTH.d / 2 - 0.9 - 0.85); G.add(crate);
   // today's information panel on a slanted lectern
@@ -320,7 +327,7 @@ export function buildHall(): HallSet {
   panel.position.set(ox + P.x - 5.5, 0, P.z - P.d / 2 - 1.6); G.add(panel);
   const lamp = new THREE.PointLight("#fff0d8", 3, 40, 1.2); lamp.position.set(ox, 8, -4); G.add(lamp);
   noInk(G); aero.traverse((c) => c.layers.set(0)); fl.traverse((c) => c.layers.set(0));
-  return { group: G, shells, aero, flyer: fl, label, flag, crate, bunting, panel };
+  return { group: G, shells, aero, flyer: fl, label, flag, crate, bunting, panel, londonEdge };
 }
 
 
