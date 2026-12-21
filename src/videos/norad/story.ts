@@ -75,6 +75,8 @@ export type St3 = {
   wholes?: [string, V3, V3][];
   /** the living room (or the office) without the picture on its wall (a shot that would cut its frame at an edge) */
   noPic?: boolean;
+  /** the living room without its sofa (a shot that would cut the sofa at an edge) */
+  noSofa?: boolean;
   /** the operations room without the steel in-tray and its paper on the colonel's desk (a shot that would cut it at an edge) */
   noTray?: boolean;
   /** the office without its flag (the 1850s) */
@@ -389,21 +391,22 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // handsets at their ears, phones on the table (solid panels to the floor), the big tracking screen with the sleigh behind them; then closer on one
   // (the pill 1-877-HI-NORAD)
   today: (s, f) => { const cut = innerCuts("today")[0], late = f >= cut;
-    const cam = late ? std({ a: cut, b: s.b }, f, V1, 0.55, 3.0, 0.2, 1.22) : move({ pos: Rm(0.0, 1.75, -2.7), look: Rm(-0.05, 1.45, 2.5), fov: 46 }, { pos: Rm(0.0, 1.75, -2.4), look: Rm(-0.05, 1.45, 2.5), fov: 46 }, f, s.a, cut);
+    const cam = late ? std({ a: cut, b: s.b }, f, V1, 0.2, 3.0, 0.2, 1.22) : move({ pos: Rm(0.0, 1.75, -2.7), look: Rm(-0.05, 1.45, 2.5), fov: 46 }, { pos: Rm(0.0, 1.75, -2.4), look: Rm(-0.05, 1.45, 2.5), fov: 46 }, f, s.a, cut);
     const h1 = hset(cam, V1, -1, Q1, EAR, 0.25), h2 = hset(cam, V2, 1, Q2, EAR, 0.25);
     return { light: "calls", closeup: late, dof: 0.03, focus: head(V1), cam,
       people: [P("vol1", V1, "beam", 0, { heading: PI, hw: [h1.hw] }), ...(late ? [] : [P("vol2", V2, "talk", 0, { heading: PI, hw: [h2.hw] })])],
       fg: [h1.fg, phone(Q1, true), ...(late ? [] : [h2.fg, phone(Q2, true)])], cords: late ? [h1.cord] : [h1.cord, h2.cord],
       subjects: [["the volunteer", head(V1), 0.25]] }; },
-  // So: misprint, or misdial? Which do you believe?: back in the living room, the boy at the hall table with his finger in the
-  // phone's dial and the ad (its circled number) pinned on the wall beside it (the end card: the mascot walks in at the left
-  // and smacks Subscribe above; the boy's head sits near 55 % down, the ad and the phone below the card)
-  end: (s, f) => { const Bd = Rm(-0.85, 0, 3.1), AD = Rm(-1.55, 1.2, 3.95);
-    const cam = move({ pos: Rm(-0.8, 1.0, -0.4), look: Rm(-0.9, 1.22, 3.2), fov: 46 }, { pos: Rm(-0.85, 1.0, -0.2), look: Rm(-0.9, 1.22, 3.2), fov: 46 }, f, s.a, s.b);
-    const dial = add(HP, 0, 0.09, -0.11);
-    return { light: "home", noPic: true, dof: 0.03, focus: dial, cam,
-      people: [P("boy", Bd, "nervous", 0, { heading: -2.4, hw: [dial] })], fg: [{ ...phone(HP), s: 1.3 }], cards: [{ kind: "adn" as CardKind, p: AD, spin: 0, s: 1.15, wall: true }],
-      subjects: [["the boy", head(Bd, 1.0), 0.2], ["the dial", dial, 0.04]] }; },
+  // So: misprint, or misdial? Which do you believe?: round 3 group 6: a new end picture (no longer the #18b boy at the dial): the mother
+  // sits on a chair beside the hall table, her boy standing next to her, both smiling at each other with a shrug (hands out); the
+  // Sears ad is pinned on the wall above the phone with clear wall between them (the end card: the mascot walks in at the left and
+  // smacks Subscribe above; both heads sit at 52-60 % down, under the card, SMACK! has the open wall above them)
+  end: (s, f) => { const Bd = Rm(-0.85, 0, 3.0), AD = Rm(-1.5, 1.19, 3.95);
+    const cam = move({ pos: Rm(-1.05, 1.4, -3.2), look: Rm(-1.05, 1.33, 3.0), fov: 46 }, { pos: Rm(-1.05, 1.4, -3.0), look: Rm(-1.05, 1.33, 3.0), fov: 46 }, f, s.a, s.b);
+    return { light: "home", noPic: true, noSofa: true, dof: 0.02, focus: head(Bd, 1.0), cam,
+      people: [P("boy", Bd, "beam", 0, { heading: PI, headTilt: 0.1, hw: [add(Bd, 0.3, 0.72, -0.1), add(Bd, -0.3, 0.72, -0.1)] })],
+      fg: [{ ...phone(HP), s: 1.0 }, { kind: "rug", p: Rm(-0.9, 0, 1.55), w: 3.2 }], cards: [{ kind: "adn" as CardKind, p: AD, spin: 0, s: 0.95, wall: true }],
+      subjects: [["the boy", head(Bd, 1.0), 0.2]] }; },
 };
 
 /** framing trims from the local framing check: dx slides the camera sideways (metres, + = to its right), dy moves only its
