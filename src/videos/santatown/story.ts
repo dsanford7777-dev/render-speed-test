@@ -77,6 +77,8 @@ export type St3 = {
   noFlag?: boolean;
   /** the office without its desk (a picture of Brown standing in the open room) */
   noDesk?: boolean;
+  /** the office without its wall portrait (a close shot where it would sit half under a label) */
+  noPic?: boolean;
   fg?: { kind: string; p: V3; yaw?: number; w?: number; s?: number }[];
   likeOk?: string[];
   crop?: string[];
@@ -257,11 +259,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the sacks", Vg(0.2, 1.2, 4.6), 0.3], ["the postmaster", head(M), 0.25]] }; },
   // ...the Postmaster General, Walter Brown, announced the name would change to something more commonplace.: Brown by the flag
   // holds up his announcement, stern; then a closer angle
-  brown: (s, f) => { const B0 = Rm(-1.35, 0, 2.6), cut = innerCuts("brown")[0], late = f >= cut;
-    const cam = late ? std({ a: cut, b: s.b }, f, B0, 0.3, 3.0, 0.2, 1.3) : std({ a: s.a, b: cut }, f, B0, 0.35, 3.8);
-    const h = held(cam, B0, "letter", HOLD);
-    return { light: "office", closeup: late, dof: 0.04, focus: head(B0), cam,
-      people: [P("brown", B0, "stern", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
+  brown: (s, f) => { const B0 = Rm(0.1, 0, 2.6), cut = innerCuts("brown")[0], late = f >= cut;
+    const cam = late ? std({ a: cut, b: s.b }, f, B0, 0.3, 3.0, 0.2, 1.3) : std({ a: s.a, b: cut }, f, B0, 0.5, 3.8);
+    const h = held(cam, B0, "letter", HOLD - 0.1);
+    return { light: "office", noPic: late, closeup: late, dof: 0.04, focus: head(B0), cam,
+      people: [P("brown", B0, "firm", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
       subjects: [["Brown", head(B0), 0.25], ["the announcement", h.card.p, 0.05]] }; },
   // Indiana fought back. Its senator, James Watson, the Senate majority leader, went straight to him.: Watson (light grey suit)
   // strides in from screen left toward Brown behind his desk; Brown looks up, nervous (the pill JAMES WATSON / senate majority leader)
@@ -290,14 +292,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
         { kind: "sack", p: Rm(1.0, 0, 2.7), yaw: -0.4, s: 1.3 }, { kind: "sack", p: Rm(-1.0, 0, 2.7), yaw: 0.5, s: 1.3 },
         { kind: "pile", p: Rm(-0.3, 0, 0.5), w: 2.2 }],
       subjects: [["Brown", head(B0), 0.25], ["the notice", N, 0.05]] }; },
-  // Santa Claus kept its name, and the letters never stopped.: the post office in the snow again, Martin on the porch beaming,
-  // a townsman on the porch with him waving to us, the picket fence again in front (the pill NAME KEPT)
-  kept: (s, f) => { const M = Vg(-1.1, PORCH, 6.7), R0 = Vg(1.9, PORCH, 6.6);
-    const cam = move({ pos: Vg(0.15, 1.7, -5.0), look: Vg(0.0, 2.4, 8) }, { pos: Vg(0.1, 1.7, -4.5), look: Vg(0.0, 2.4, 8) }, f, s.a, s.b);
-    return { light: "village", dof: 0.03, focus: head(M), cam,
-      people: [P("martin", M, "beam", 0, { y0: PORCH, heading: PI }), P("reader", R0, "beam", 0.3, { y0: PORCH, heading: PI, wave: 1 })],
-      fg: [{ kind: "picket", p: Vg(1.25, 0, -0.6), w: 2.4 }, { kind: "picket", p: Vg(-1.75, 0, -0.6), w: 2.0 }],
-      subjects: [["Martin", head(M), 0.25], ["the townsman", head(R0), 0.25]] }; },
+  // Santa Claus kept its name, and the letters never stopped.: seen from the street's left side, close, in profile on the post office
+  // porch: Martin in the doorway hands a stack of letters to the mail carrier; mail sacks and spilled letters in the foreground (the pill NAME KEPT)
+  kept: (s, f) => { const M = Vg(-0.62, PORCH, 7.3), C = Vg(0.38, PORCH, 7.3), mid = add(L3(M, C, 0.5), 0, 0.98, 0);
+    const cam = move({ pos: Vg(0.6, 1.3, 3.2), look: Vg(-0.12, 1.4, 7.3) }, { pos: Vg(0.5, 1.3, 3.5), look: Vg(-0.12, 1.4, 7.3) }, f, s.a, s.b);
+    return { light: "village", dof: 0.03, focus: mid, cam,
+      people: [P("martin", M, "beam", 0, { y0: PORCH, side: { phase: 0, mirror: false, stand: true, carry: mid } }), P("carrier", C, "smile", 0, { y0: PORCH, side: { phase: 0, mirror: true, stand: true, carry: mid } })],
+      fg: [{ kind: "stack", p: mid, s: 1.6 }, { kind: "sack", p: Vg(0.5, PORCH, 6.55), yaw: 0.5, s: 0.62 }, { kind: "sackSpill", p: Vg(-0.1, PORCH, 6.3), w: 0.8, yaw: 0.2 }, { kind: "sack", p: Vg(-0.55, PORCH, 6.6), yaw: 0.9, s: 0.62 }],
+      subjects: [["the postmaster", head(M), 0.25], ["the carrier", head(C), 0.25], ["the letters", mid, 0.1]] }; },
   // Today, volunteer elves answer every letter that reaches the town, more than 20,000 a year.: today's letter room: two volunteers
   // at tables of letters, one reading a child's letter, one holding up an envelope; then closer on the reader
   // (the pill 20,000+ / letters a year)

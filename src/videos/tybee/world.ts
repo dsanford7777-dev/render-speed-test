@@ -47,8 +47,8 @@ const AFB = "#3a4a6e"; // Air Force blue
 const VIS = (cap: string, band: string) => ({ hat: "visor", cap, band, hatLevel: true, browUnderBrim: true });
 export const OUT: Record<string, Who> = {
   // Howard Richardson: a sage flight suit; in the cockpit a white flight helmet, elsewhere bare brown hair (same face)
-  rich: who(H({ jacket: "#7a7e5a", pants: "#7a7e5a", boots: "#2a2420", hat: "hair", hair: "#5a3e24", browCol: "#4a3018", skin: "#eec4a0", buttons: "#5e6246", sleeve: "#7a7e5a", shirt: "#7a7e5a" }) as Outfit, 9101, "rich"),
-  richH: who({ jacket: "#7a7e5a", pants: "#7a7e5a", boots: "#2a2420", hat: "m1", cap: "#eeeee6", skin: "#eec4a0", hair: "#5a3e24", buttons: "#5e6246", sleeve: "#7a7e5a", shirt: "#7a7e5a" } as Outfit, 9101, "richH"),
+  rich: who(H({ jacket: "#7a7e5a", pants: "#7a7e5a", boots: "#2a2420", hat: "hair", hair: "#5a3e24", moustache: "#4a3018", browCol: "#4a3018", skin: "#eec4a0", buttons: "#5e6246", sleeve: "#7a7e5a", shirt: "#7a7e5a" }) as Outfit, 9101, "rich"),
+  richH: who({ jacket: "#7a7e5a", pants: "#7a7e5a", boots: "#2a2420", hat: "m1", cap: "#eeeee6", skin: "#eec4a0", hair: "#5a3e24", moustache: "#4a3018", buttons: "#5e6246", sleeve: "#7a7e5a", shirt: "#7a7e5a" } as Outfit, 9101, "richH"),
   // the fighter pilot under his parachute: an orange-brown flight jacket, a grey helmet
   stewart: who({ jacket: "#8a5a32", pants: "#6a6a52", boots: "#2a2420", hat: "m1", cap: "#a8acb2", skin: "#f0caa4", hair: "#3a2a1e", buttons: "#8a5a32", sleeve: "#8a5a32", shirt: "#8a5a32" } as Outfit, 9102, "stewart"),
   // the Air Force officer (the service's voice): blue uniform, a blue peaked cap with a dark band, grey at the temples

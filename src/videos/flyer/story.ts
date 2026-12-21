@@ -63,7 +63,7 @@ export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?
   /** in profile: walking (phase) or standing (stand) or seated (sit); mirror = facing -x; carry = hands out to a point */
   side?: { phase: number; mirror: boolean; stride?: number; carry?: V3; carry2?: V3; stand?: boolean; point?: V3; sit?: boolean } };
 /** papers: a letter, a newspaper, the 1948 contract, the 1942 report, a dollar bill */
-export type CardKind = "letter" | "news" | "contract" | "report" | "dollar" | "board" | "boardX";
+export type CardKind = "letter" | "news" | "contract" | "report" | "dollar" | "board" | "boardX" | "clause";
 export type Card = { kind: CardKind; p: V3; spin: number; s: number; flat?: boolean; wall?: boolean };
 export type St3 = {
   light: Light;
@@ -107,7 +107,7 @@ const add = (p: V3, x: number, y: number, z: number): V3 => [p[0] + x, p[1] + y,
 const head = (p: V3, y = 1.5): V3 => add(p, 0, y, 0);
 const PI = Math.PI;
 const camRight = (c: Cam): V3 => { const fx = c.look[0] - c.pos[0], fz = c.look[2] - c.pos[2], l = Math.hypot(fx, fz) || 1; return [-fz / l, 0, fx / l]; };
-export const CARD_W: Record<CardKind, number> = { letter: 0.216, news: 0.38, contract: 0.216, report: 0.18, dollar: 0.156, board: 0.6, boardX: 0.6 };
+export const CARD_W: Record<CardKind, number> = { letter: 0.216, news: 0.38, contract: 0.216, report: 0.18, dollar: 0.156, board: 0.6, boardX: 0.6, clause: 0.216 };
 /** a paper held up in front of a standing figure at p: centred at y, 0.22 m toward the camera; both hands on its side edges */
 const held = (c: Cam, p: V3, kind: CardKind, y = 0.95, s = 1): { card: Card; hw: V3[]; grips: V3[] } => {
   const tx = c.pos[0] - p[0], tz = c.pos[2] - p[2], l = Math.hypot(tx, tz) || 1, cp = add(p, (tx / l) * 0.22, y, (tz / l) * 0.22), r = camRight(c), e = (CARD_W[kind] / 2 - 0.002) * s;
@@ -189,7 +189,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the Aerodrome", add(p, 0, 1.2, 0), 1.5]] }; },
   // built by Samuel Langley, head of the Smithsonian.: Langley (black frock coat) behind his desk with the telegram, weary
   langley: (s, f) => { const L0 = BEHIND(-0.3); const cam = std(s, f, L0, -0.35); const h = held(cam, L0, "letter", HOLD);
-    return { light: "office", noFlag: true, dof: 0.04, focus: head(L0), cam, people: [P("langley", L0, "weary", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
+    return { light: "office", noFlag: true, dof: 0.04, focus: head(L0), cam, people: [P("langley", L0, "firm", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
       subjects: [["Langley", head(L0), 0.25], ["the telegram", h.card.p, 0.05]] }; },
   // In 1914, the Smithsonian hired: in the Smithsonian office (flag), Walcott hands the contract across to Curtiss, both smiling
   y1914: (s, f) => { const Wa = Rm(0.75, 0, 0.55), Cu = Rm(-0.2, 0, 0.45);
@@ -271,10 +271,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the Flyer", FLY, 0.6], ["the guests", head(Ga), 0.25]] }; },
   // 45 years to the day after it flew, it was unveiled in Washington.: closer, the official and the executor at the rail under
   // the Flyer's wing, smiling up
-  unveilB: (s, f) => { const Of = Hl(-2.0, 0, RAIL - 0.7), Ex = Hl(-2.8, 0, RAIL - 1.0);
-    const cam = move({ pos: Hl(-3.4, 1.45, RAIL - 5.4), look: Hl(-2.0, 1.0, RAIL + 2) }, { pos: Hl(-3.3, 1.45, RAIL - 5.0), look: Hl(-2.0, 1.0, RAIL + 2) }, f, s.a, s.b);
-    return { light: "wash", dof: 0.02, focus: head(Of), cam, people: [P("official", Of, "beam", 0.3, { heading: PI }), P("executor", Ex, "smile", 0.4, { heading: PI })],
-      subjects: [["the official", head(Of), 0.25], ["the executor", head(Ex), 0.25]] }; },
+  unveilB: (s, f) => { const cut = innerCuts("unveilB")[0] ?? s.b, Of = Hl(2.1, 0, RAIL - 0.3), Ex = Hl(0.2, 0, RAIL - 1.5), Ga = Hl(2.0, 0, RAIL - 2.3), Gb = Hl(3.2, 0, RAIL - 0.9);
+        if (f < cut) { // 45 years to the day after it flew,: low from the left end of the rail, the guests clapping, the Flyer overhead running off both sides, the dust sheet on the floor
+      const cam = move({ pos: Hl(-6.5, 1.15, RAIL - 3.8), look: Hl(0.8, 1.6, RAIL - 1.9), fov: 50 }, { pos: Hl(-6.1, 1.15, RAIL - 3.5), look: Hl(0.8, 1.6, RAIL - 1.9), fov: 50 }, f, s.a, cut);
+      return { light: "wash", dof: 0.01, focus: head(Of), cam, fg: [fgAt(cam, "sheet", 4.6, -0.1, 0.4, 2.0)], people: [P("official", Of, "beam", 0.3, { heading: -1.9 }), P("executor", Ex, "smile", 0.4, { heading: -1.8 }), P("guestA", Ga, "beam", 0.2, { heading: -2.0, wave: 1 }), P("guestB", Gb, "beam", 0.3, { heading: -2.1 })],
+        subjects: [["the official", head(Of), 0.25], ["the guests", head(Ga), 0.25]] }; }
+    // ...it was unveiled in Washington.: low from the far end of the rail, the guests in a line clapping under the Flyer, the dust sheet dropped on the floor
+    const O2 = Hl(2.8, 0, RAIL - 0.3), E2 = Hl(2.0, 0, RAIL - 1.5), G2 = Hl(3.8, 0, RAIL - 2.3), H2 = Hl(4.8, 0, RAIL - 0.9);
+    const cam = move({ pos: Hl(8.0, 5.0, RAIL - 12.5), look: Hl(0.4, -0.5, PLINTH.z), fov: 46 }, { pos: Hl(7.5, 4.9, RAIL - 11.8), look: Hl(0.4, -0.5, PLINTH.z), fov: 46 }, f, cut, s.b);
+    return { light: "wash", dof: 0.01, focus: head(O2), cam, fg: [fgAt(cam, "sheet", 7.6, 0.15, 0.3, 2.8)], people: [P("official", O2, "beam", 0.3, { heading: 0.9 }), P("executor", E2, "smile", 0.4, { heading: 0.8 }), P("guestA", G2, "beam", 0.2, { heading: 1.0, wave: 1 }), P("guestB", H2, "beam", 0.3, { heading: 1.0 })],
+      subjects: [["the official", head(O2), 0.25], ["the guests", head(G2), 0.25]] }; },
   // Here's the twist. The United States: in an office the estate's executor holds up the contract, sly
   twist: (s, f) => { const E = Rm(-2.1, 0, -1.9); const cam = move({ pos: Rm(0.9, 1.5, -4.9), look: Rm(-2.3, 1.2, -1.6) }, { pos: Rm(0.8, 1.5, -4.6), look: Rm(-2.3, 1.2, -1.6) }, f, s.a, s.b); const h = held(cam, E, "contract", HOLD);
     return { light: "office", noFlag: true, dof: 0.04, focus: head(E), cam, people: [P("executor", E, "sly", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
@@ -292,9 +298,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "office", dof: 0.04, focus: head(E), cam, people: [P("executor", E, "firm", 0, { heading: PI - 0.5, hw: h.hw })], cards: [h.card], grips: h.grips,
       subjects: [["the executor", head(E), 0.25], ["the contract", h.card.p, 0.05]] }; },
   // if the Smithsonian ever says an earlier machine could carry a man...: the Aerodrome on show, no label; the attendant looks up
-  ifsays: (s, f) => { const K = Hl(-2.0, 0, RAIL - 0.8);
-    const cam = orbit(s, f, Hl(0, 0, PLINTH.z - 3), 11, -24, -17, 2.0, 1.8, 46, 0.8);
-    return { light: "smith", noLabel: true, dof: 0.01, focus: AER, cam, people: [P("keeper", K, "nervous", 0.4, { heading: PI })], subjects: [["the Aerodrome", AER, 1.2], ["the attendant", head(K), 0.25]] }; },
+  ifsays: (s, f) => { const cut = innerCuts("ifsays")[0] ?? s.b;
+    if (f < cut) { const K = Hl(-2.0, 0, RAIL - 0.8);
+      const cam = move({ pos: Hl(-1.5, 2.3, RAIL - 6.0), look: Hl(-1.5, 1.0, PLINTH.z) }, { pos: Hl(-1.5, 2.3, RAIL - 5.6), look: Hl(-1.5, 1.0, PLINTH.z) }, f, s.a, cut);
+      return { light: "smith", noLabel: true, dof: 0.01, focus: AER, cam, people: [P("keeper", K, "smile", 0.4, { heading: PI })], subjects: [["the Aerodrome", AER, 1.2], ["the attendant", head(K), 0.25]] }; }
+    // ...a man under its own power in controlled flight,: the clause on the page, held up by the Smithsonian man
+    const O = Hl(0.6, 0, RAIL - 0.8), cam = move({ pos: Hl(1.4, 1.5, RAIL - 3.4), look: Hl(0.55, 1.0, RAIL - 0.8) }, { pos: Hl(1.3, 1.5, RAIL - 3.1), look: Hl(0.55, 1.0, RAIL - 0.8) }, f, cut, s.b), h = held(cam, O, "clause", 0.92, 2.0);
+    return { light: "smith", noLabel: true, dof: 0.02, focus: head(O), cam, people: [P("official", O, "smile", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips, subjects: [["the official", head(O), 0.25], ["the clause", h.card.p, 0.1]] }; },
   // the Flyer can go back to the Wright estate.: Washington, the executor alone at the rail, his hand on it, the Flyer behind him
   goback: (s, f) => { const Ex = Hl(0.6, 0, RAIL - 0.55);
     const cam = move({ pos: Hl(0.9, 1.3, RAIL - 5.4), look: Hl(0.6, 1.2, PLINTH.z) }, { pos: Hl(0.85, 1.3, RAIL - 5.0), look: Hl(0.6, 1.2, PLINTH.z) }, f, s.a, s.b);
@@ -326,7 +336,7 @@ export const specAt = (s: ShotDef, f: number): St3 => {
 /** a sideways blur on the cuts that whip, and on the cuts inside a shot */
 const WHIP = new Set(["hookC", "y1914", "hops", "vault", "y1942", "unveilA", "dollar"]);
 /** cuts inside a shot (a new angle on the same moment), each on a caption group's start */
-const INNER: Record<string, () => number> = { potomac: () => G("the wrights flew"), hookA: () => G("years in exile"), label: () => G("of sustained") };
+const INNER: Record<string, () => number> = { potomac: () => G("the wrights flew"), hookA: () => G("years in exile"), label: () => G("of sustained"), unveilB: () => G("it was unveiled"), ifsays: () => G("a man under") };
 export const innerCuts = (g: string): number[] => { const k = INNER[g]; if (!k) return []; const f = k(); return f > 0 ? [f] : []; };
 export const whipAt = (s: ShotDef, f: number) => { const inner = innerCuts(s.g);
   return Math.max(WHIP.has(s.g) ? Math.max(0, 1 - Math.abs(f - (s.a + 2)) / 4) : 0, ...inner.map((w) => Math.max(0, 1 - Math.abs(f - (w + 1)) / 3)), 0); };

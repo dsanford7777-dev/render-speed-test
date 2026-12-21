@@ -12,7 +12,7 @@
 | 8 | wing | 472-527 | 0:15.7-0:17.6 | moves | and almost four tons of bomb. |
 | 9 | feared | 528-587 | 0:17.6-0:19.6 | moves | He feared it would tear through the plane on landing. |
 | 10 | drop | 588-680 | 0:19.6-0:22.7 | moves, whip | So over Wassaw Sound, off Tybee Island, he let it go. |
-| 11 | medal | 681-772 | 0:22.7-0:25.8 | still, whip | He landed the bomber in Savannah and won the Distinguished Flying Cross. |
+| 11 | medal | 681-772 | 0:22.7-0:25.8 | moves, whip | He landed the bomber in Savannah and won the Distinguished Flying Cross. |
 | 12 | search | 773-865 | 0:25.8-0:28.9 | moves | About 100 Navy men searched with hand-held sonar for nearly 10 weeks. |
 | 13 | lost | 866-940 | 0:28.9-0:31.4 | moves | The bomb was declared irretrievably lost. |
 | 14 | silt | 941-1011 | 0:31.4-0:33.7 | moves | It's probably buried up to 15 feet in silt. |
