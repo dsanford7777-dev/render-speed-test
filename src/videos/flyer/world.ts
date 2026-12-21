@@ -50,7 +50,7 @@ export const OUT: Record<string, Who> = {
   // Orville in a temper (Dec 20 round 2): the same man with dark, heavy brows that slant down to the nose (the shared H() levels them)
   orvilleMad: who(H({ jacket: "#3a3a40", pants: "#34343a", boots: "#1a1a1e", hat: "hair", hair: "#8e8a86", browCol: "#2a2622", browLevel: false, browY: 17, moustache: "#8e8a86", skin: "#f0caa4", buttons: "#3a3a40", shirt: "#f4f0e6", tie: "#5a2a2a" }) as Outfit, 9001, "orvilleMad"),
   // Samuel Langley: a black frock coat, balding with grey sides, a grey moustache
-  langley: who(H({ jacket: "#1e1e24", pants: "#26262c", boots: "#141418", hat: "balding", hair: "#9a968e", browCol: "#7a7670", moustache: "#9a968e", skin: "#eec4a0", buttons: "#1e1e24", shirt: "#f4f0e6", tie: "#1e1e26" }) as Outfit, 9002, "langley"),
+  langley: who(H({ jacket: "#1e1e24", pants: "#26262c", boots: "#141418", hat: "wisps", hair: "#8e8a86", browCol: "#7a7670", moustache: "#9a968e", skin: "#eec4a0", buttons: "#1e1e24", shirt: "#f4f0e6", tie: "#1e1e26" }) as Outfit, 9002, "langley"),
   // Charles Walcott, the Smithsonian's secretary in 1914: a brown suit, dark hair, a dark moustache, glasses
   walcott: who(H({ jacket: "#6a4a32", pants: "#5a4030", boots: "#2a1e18", hat: "hair", hair: "#4a3424", browCol: "#3a2a1e", moustache: "#4a3424", skin: "#f0caa4", buttons: "#c8a040", shirt: "#f4f0e6", tie: "#2a3a2a", glasses: true }) as Outfit, 9003, "walcott"),
   // Glenn Curtiss: a tan leather flying jacket, an olive flat cap, clean-shaven, dark hair
@@ -63,14 +63,14 @@ export const OUT: Record<string, Who> = {
   // a black steel helmet, grey hair and a grey moustache
   guard: who(H({ jacket: "#2e5a7e", pants: "#26405a", boots: "#1a1a1e", hat: "m1", cap: "#1c2028", skin: "#eec4a0", hair: "#8a8680", browCol: "#6a6662", moustache: "#8a8680", buttons: "#c8d0d8", sleeve: "#2e5a7e", shirt: "#d8d4c8" }) as Outfit, 9007, "guard"),
   // Charles Abbot, the Smithsonian's secretary in 1942: a dark green-grey suit, white-grey hair, glasses
-  abbot: who(H({ jacket: "#4a5248", pants: "#3e443c", boots: "#1a1a1e", hat: "balding", hair: "#a8a49c", browCol: "#8a8680", skin: "#f0caa4", buttons: "#4a5248", shirt: "#f4f0e6", tie: "#6a2a22", glasses: true }) as Outfit, 9008, "abbot"),
+  abbot: who(H({ jacket: "#4a5248", pants: "#3e443c", boots: "#1a1a1e", hat: "wisps", hair: "#8e8a86", browCol: "#8a8680", skin: "#f0caa4", buttons: "#4a5248", shirt: "#f4f0e6", tie: "#6a2a22", glasses: true }) as Outfit, 9008, "abbot"),
   // the estate's executor (1948): a navy pinstripe-colour suit, a grey fedora, dark hair
   executor: who({ jacket: "#2a3450", pants: "#252e48", boots: "#141418", ...FED("#6a6a6e"), skin: "#e8bc96", hair: "#2a1e16", buttons: "#2a3450", sleeve: "#2a3450", shirt: "#f4f0e6", tie: "#8a2a2a" } as Outfit, 9009, "executor"),
   // the Smithsonian's man who pays the dollar (1948): a tan double-breasted suit, a brown moustache, bald crown
-  official: who(H({ jacket: "#b89a6a", pants: "#8a7450", boots: "#2a1e18", hat: "balding", hair: "#6a4a2e", browCol: "#5a3a24", moustache: "#6a4a2e", skin: "#f0caa4", buttons: "#7a5a34", shirt: "#f4f0e6", tie: "#2a3a5a" }) as Outfit, 9010, "official"),
-  // guests at the 1948 unveiling: a woman in a plum coat and hat, a man in a grey overcoat
+  official: who(H({ jacket: "#b89a6a", pants: "#8a7450", boots: "#2a1e18", hat: "wisps", hair: "#8e8a86", browCol: "#5a3a24", moustache: "#6a4a2e", skin: "#f0caa4", buttons: "#7a5a34", shirt: "#f4f0e6", tie: "#2a3a5a" }) as Outfit, 9010, "official"),
+  // guests at the 1948 unveiling: a woman in a plum coat and hat, a bareheaded man in a grey overcoat (the one fedora man is the executor, in every shot)
   guestA: who(H({ jacket: "#6a2e4a", pants: "#6a2e4a", dress: "#6a2e4a", boots: "#2a1e18", hat: "bonnet", cap: "#3a1e2e", hair: "#5a3a24", browCol: "#4a2a18", skin: "#f2cca8", buttons: "#e8dcc0", shirt: "#e8dcc0", sleeve: "#6a2e4a" }) as Outfit, 9011, "guestA"),
-  guestB: who({ jacket: "#6e7074", pants: "#4a4c50", boots: "#1a1a1e", ...FED("#3a3a3e"), skin: "#e0b088", hair: "#3a2a1e", buttons: "#4a4c50", sleeve: "#6e7074", shirt: "#f4f0e6", tie: "#3a5a3a" } as Outfit, 9012, "guestB"),
+  guestB: who(H({ jacket: "#6e7074", pants: "#4a4c50", boots: "#1a1a1e", hat: "hair", skin: "#e0b088", hair: "#3a2a1e", browCol: "#2a1e16", buttons: "#4a4c50", sleeve: "#6e7074", shirt: "#f4f0e6", tie: "#3a5a3a" }) as Outfit, 9012, "guestB"),
   // today's visitors: a girl in a yellow raincoat, her father in a rust-orange fleece (never green: the guard and Curtiss wore green) (no blue jacket, no red cap: never the mascot)
   girl: who(H({ jacket: "#e0b032", pants: "#3a4a6a", boots: "#3a2a1e", hat: "hair", hair: "#a86a34", browCol: "#7a4a22", skin: "#f2cca8", build: "kid", buttons: "#f2eee4", shirt: "#f2eee4" }) as Outfit, 9013, "girl"),
   dad: who(H({ jacket: "#c4622a", pants: "#4a4a52", boots: "#2a2a2e", hat: "hair", hair: "#4a3020", browCol: "#3a2418", skin: "#c89470", buttons: "#c4622a", sleeve: "#c4622a", shirt: "#c4622a" }) as Outfit, 9014, "dad"),

@@ -158,11 +158,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // The Wright brothers' first airplane...: the Science Museum in London, the 1903 Flyer on its plinth from its front quarter,
   // a museum man at the rail looking up at it; then (years in exile) a higher view down the hall with the Flyer whole
   hookA: (s, f) => { const cut = innerCuts("hookA")[0] ?? s.b, Pm = Hl(3.2, 0, RAIL - 0.6);
-    if (f < cut) { const cam = move({ pos: Hl(4.6, 1.5, RAIL - 6.2), look: Hl(1.0, 0.6, PLINTH.z) }, { pos: Hl(4.4, 1.5, RAIL - 5.8), look: Hl(1.0, 0.6, PLINTH.z) }, f, s.a, cut);
+    if (f < cut) { const cam = move({ pos: Hl(4.6, 1.45, RAIL - 4.6), look: Hl(1.0, 1.0, PLINTH.z) }, { pos: Hl(4.4, 1.45, RAIL - 4.3), look: Hl(1.0, 1.0, PLINTH.z) }, f, s.a, cut);
       return { light: "london", dof: 0.02, focus: FLY, cam, people: [P("porter", Pm, "smile", 0.4, { heading: PI })],
         subjects: [["the Flyer", FLY, 0.6], ["the porter", head(Pm), 0.25]] }; }
-    const cam = move({ pos: Hl(9, 5.5, RAIL - 12), look: Hl(0, -1.4, PLINTH.z) }, { pos: Hl(8.4, 5.3, RAIL - 11.4), look: Hl(0, -1.4, PLINTH.z) }, f, cut, s.b);
-    return { light: "london", dof: 0.01, focus: FLY, cam, people: [P("porter", Pm, "smile", 0.4, { heading: PI })], subjects: [["the Flyer", FLY, 0.6]] }; },
+    const cam = move({ pos: Hl(9, 5.5, RAIL - 12), look: Hl(0, -0.3, PLINTH.z) }, { pos: Hl(8.4, 5.3, RAIL - 11.4), look: Hl(0, -0.3, PLINTH.z) }, f, cut, s.b);
+    const Pm2 = Hl(4.6, 0, RAIL - 3.4); // nearer the camera than the rail, so he fills the lower picture
+    return { light: "london", dof: 0.01, focus: FLY, cam, people: [P("porter", Pm2, "smile", 0.4, { heading: PI, s: 1.5 })], subjects: [["the Flyer", FLY, 0.6]] }; },
   // ...and Orville Wright sent it there.: Orville in his Dayton office (a propeller on the wall behind), holding the letter, firm
   hookC: (s, f) => { const c0 = full({ pos: Rm(-1.8, 1.5, -4.1), look: Rm(1.6, 1.1, -0.6) }), r = camRight(c0), O = Rm(1.95, 0, -0.95), CR: V3 = add(O, r[0] * 1.0, 0, r[2] * 1.0);
     const cam = move({ pos: Rm(-1.8, 1.5, -4.1), look: Rm(1.6, 1.1, -0.6) }, { pos: Rm(-1.6, 1.5, -3.8), look: Rm(1.6, 1.1, -0.6) }, f, s.a, s.b);
@@ -267,8 +268,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the portrait", add(Pt, 0, 0.5, 0), 0.4]] }; },
   // On December 17, 1948,: Washington, the Flyer on its plinth with bunting and the flag, two guests at the rail clapping
   unveilA: (s, f) => { const Ga = Hl(1.4, 0, RAIL - 0.7), Gb = Hl(2.4, 0, RAIL - 1.1);
-    const cam = move({ pos: Hl(3.0, 1.55, RAIL - 6.4), look: Hl(0.2, 0.6, PLINTH.z) }, { pos: Hl(2.9, 1.55, RAIL - 6.0), look: Hl(0.2, 0.6, PLINTH.z) }, f, s.a, s.b);
-    return { light: "wash", dof: 0.01, focus: FLY, cam, people: [P("guestA", Ga, "beam", 0.2, { heading: PI, wave: 1 }), P("guestB", Gb, "beam", 0.3, { heading: PI })],
+    const cam = move({ pos: Hl(3.0, 1.55, RAIL - 6.4), look: Hl(0.2, 1.05, PLINTH.z) }, { pos: Hl(2.9, 1.55, RAIL - 6.0), look: Hl(0.2, 1.05, PLINTH.z) }, f, s.a, s.b);
+    return { light: "wash", dof: 0.01, focus: FLY, cam, people: [P("guestA", Ga, "beam", 0.2, { heading: PI, wave: 1 }), P("executor", Gb, "beam", 0.3, { heading: PI })],
       subjects: [["the Flyer", FLY, 0.6], ["the guests", head(Ga), 0.25]] }; },
   // 45 years to the day after it flew, it was unveiled in Washington.: closer, the official and the executor at the rail under
   // the Flyer's wing, smiling up

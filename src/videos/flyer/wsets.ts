@@ -439,9 +439,8 @@ export function buildRoom(): RoomSet {
     b.add(B(ox + x - 0.07, y - 0.123, z - d / 2 + 0.085, ox + x + 0.07, y - 0.097, z - d / 2 + 0.1), km);
     b.add(B(ox + x - w / 2 - 0.02, y - 0.06, z - d / 2 - 0.02, ox + x + w / 2 + 0.02, y - 0.02, z - d / 2 + 0.01), M("hbDeskEdge", "#7a5034")); }
   // a framed picture on the back wall (screen right)
-  b.add(B(ox - 2.2, 1.55, z1 - 0.05, ox - 1.0, 2.45, z1 - 0.01), M("stPicF", "#3a2416"));
+  // (Dec 21 round 2 g07: the frame was cut by the right edge in seven shots, so it is off: whole or fully out)
   b.build(G, true);
-  const pic = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.7), lam("stPic", () => ({ map: roomInTex() }))); pic.rotation.y = Math.PI; pic.position.set(ox - 1.6, 2.0, z1 - 0.06); G.add(pic);
   const flag = new THREE.Group(); { const fb = new Batch(); fb.add(new THREE.CylinderGeometry(0.03, 0.03, 2.9, 8).translate(ox + 2.4, 1.45, 3.3), M("hbFlagP", "#c8a040")); fb.add(new THREE.CylinderGeometry(0.25, 0.3, 0.1, 12).translate(ox + 2.4, 0.05, 3.3), M("hbFlagB", "#3a2a1e")); fb.build(flag, true);
     const f = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.7), lam("hbFlag", () => ({ map: usFlag(), side: THREE.DoubleSide }))); f.position.set(ox + 1.83, 2.5, 3.3); f.rotation.y = Math.PI; flag.add(f); }
   flag.position.x = -0.5; G.add(flag);
