@@ -227,32 +227,34 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "coastN", flatSun: true, dof: 0.005, focus: add(p, -1, -0.9, 0), cam, fg: [plane("b47dx", p, WEST, 0, 0), { kind: "smoke", p: add(pod, 2.0, 0.2, 0), yaw: WEST, w: 44 }],
       crop: ["the bomber"],
       subjects: [["the bomb bay", add(p, -1.0, -0.9, 0), 1.2], ["the damaged pod", pod, 1.0]] }; },
-  // He feared it would tear through the plane on landing.: over the instrument panel, Richardson's worried face in the cockpit,
-  // hands tight on the wheel
-  feared: (s, f) => { const R = add(CK, 0, 0, -0.12);
-    const cam = move({ pos: add(CK, -0.5, 1.9, 1.8), look: add(CK, 0, 0.78, -0.1) }, { pos: add(CK, -0.44, 1.88, 1.65), look: add(CK, 0, 0.78, -0.1) }, f, s.a, s.b);
-    return { light: "cockpit", flatSun: true, closeup: true, dof: 0.03, focus: add(R, 0, 1.2, 0), cam,
-      people: [P("richH", R, "nervous", 0.1, { onBoard: true, mode: "sit", seated: true, heading: 0, hw: [add(WHEEL, 0.15, 0, 0), add(WHEEL, -0.15, 0, 0)] })],
-      subjects: [["Richardson", add(R, 0, 1.0, 0), 0.3]] }; },
-  // So over Wassaw Sound, off Tybee Island, he let it go.: from below and to the side of the bomber: the bomb bay doors open in
-  // the belly overhead; on "let it go" the Mark 15 drops out and falls away toward the dark sound (pill WASSAW SOUND /
-  // Tybee Island, GA)
-  drop: (s, f) => { const p = PD(f), go = G("he let"), t = Math.max(0, (f - go) / 30), d = 15 * t * t;
-    // from a little below and to the side, level with the sound's far shore: the bomber's belly overhead with the bay doors open,
-    // the Mark 15 dropping out and away toward the dark water
-    const cam = { ...move({ pos: add(p, 14, -24, -56), look: add(p, -3, 3, 0) }, { pos: add(p, 10, -21, -50), look: add(p, -3, 4, 0) }, f, s.a, s.b), fov: 58 };
-    return { light: "coastN", flatSun: true, dof: 0.005, focus: add(p, 1, -2 - d * 0.5, 0), cam,
-      fg: [{ ...plane("b47bay", p), w: f < go ? 0 : -1 }, ...(f >= go ? [{ kind: "mk15", p: add(p, 1.0 + t * 1.5, -0.85 - d, 0), yaw: WEST, pitch: 0.25 * t }] : [])],
+  // He feared it would tear through the plane on landing.: what he pictured: from the runway looking straight up, the B-47 comes in
+  // low over the camera for touchdown, wheels down, nose up, and the Mark 15 has burst out through its belly, tilting nose down
+  // toward us in a spray of sparks and torn metal (sky only: no ground in the picture)
+  feared: (s, f) => { const k = f - s.a, p = Ba(0, 15, -4 + 0.4 * k), bp = add(p, -0.5, -2.0 - 0.012 * k, 0.5), belly = add(p, 0, -1.1, 0.5);
+    const cam = { ...move({ pos: add(p, -9, -14, -5), look: add(p, 0.2, -1.7, 2) }, { pos: add(p, -9, -14, -4), look: add(p, 0.2, -2.1, 1) }, f, s.a, s.b), fov: 78 };
+    return { light: "baseD", flatSun: true, dof: 0.005, focus: bp, cam,
+      fg: [plane("b47gear", p, 0, -0.07, 0), { kind: "mk15", p: bp, yaw: 0.5, pitch: 0.7, s: 1.6 }, { kind: "sparks", p: belly, s: 3.4 }, { kind: "sparks", p: add(bp, 0.5, 0.4, -1.8), s: 2.2 },
+        { kind: "debris", p: add(belly, -1.3, -0.9, 1.5), s: 1.5, yaw: 0.6, pitch: 0.4 }, { kind: "debris", p: add(belly, 1.1, -1.4, -1.2), s: 1.3, yaw: 2.0, pitch: 0.2 }, { kind: "debris", p: add(belly, -0.9, -2.2, -1.6), s: 1.0, yaw: 4.0, pitch: 0.9 }],
       crop: ["the bomber"],
-      subjects: f >= go + 8 ? [["the bomb", add(p, 1.0 + t * 1.5, -0.85 - d, 0), 0.6]] : [] }; },
-  // He landed the bomber in Savannah and won the Distinguished Flying Cross.: morning on the flight line at Hunter AFB, the runway
-  // and its edge lights behind; a general pins the cross on Richardson's flight suit (pills HUNTER AFB / Savannah, then
-  // DISTINGUISHED FLYING CROSS)
-  medal: (s, f) => { const R = Ba(59.65, 0, -40), Gn = Ba(58.85, 0, -39.85), md = add(R, -0.1, 1.27, -0.14);
-    const cam = move({ pos: Ba(59.45, 1.45, -45.6), look: Ba(59.45, 1.2, 0) }, { pos: Ba(59.35, 1.45, -44.7), look: Ba(59.35, 1.2, 0) }, f, s.a, s.b);
+      subjects: [["the bomb", bp, 1.2]] }; },
+  // So over Wassaw Sound, off Tybee Island, he let it go.: the whole bomber broadside from well below, level with the far shore: the
+  // bomb bay doors hang open under the belly with the Mark 15 on its rack; on "let it go" the bomb drops out of the bay, nose
+  // tipping down, and falls toward the dark sound that fills the lower picture (pill WASSAW SOUND / Tybee Island, GA)
+  drop: (s, f) => { const p = PD(f), go = G("he let"), t = Math.max(0, (f - go) / 30), d = 45 * t * t, bp = add(p, 1.0 + t * 1.2, -0.85 - d, 0);
+    const cam = { ...move({ pos: add(p, 4, -21, -58), look: add(p, -1, -4.2, 0) }, { pos: add(p, 2, -22, -56), look: add(p, -1, -7.0, 0) }, f, s.a, s.b), fov: 60 };
+    return { light: "coastN", flatSun: true, dof: 0.005, focus: add(p, 1, -2 - d * 0.5, 0), cam,
+      fg: [{ ...plane("b47bay", p), w: f < go ? 0 : -1 }, ...(f >= go ? [{ kind: "mk15", p: bp, yaw: WEST, pitch: 0.2 + 0.7 * t, s: 1.5 }] : [])],
+      wholes: B47KEYS(p), likeOk: ["the bomber"],
+      subjects: [] }; },
+  // He landed the bomber in Savannah and won the Distinguished Flying Cross.: morning on the flight line at Hunter AFB: a general
+  // pins a big bronze cross on the chest of Richardson (moustache, flight suit) with the B-47 parked on the apron behind them
+  // (pills HUNTER AFB / Savannah, then DISTINGUISHED FLYING CROSS)
+  medal: (s, f) => { const R = Ba(59.65, 0, -40), Gn = Ba(59.0, 0, -39.85), md = add(R, -0.1, 1.2, -0.14), PK = Ba(59.4, 1.85, 36);
+    const cam = { ...move({ pos: Ba(59.4, 1.2, -44.6), look: Ba(59.4, 1.4, -40) }, { pos: Ba(59.4, 1.2, -43.9), look: Ba(59.4, 1.4, -40) }, f, s.a, s.b), fov: 50 };
     return { light: "baseD", dof: 0.02, focus: head(R), cam, shadowR: 40,
       people: [P("rich", R, "smile", -0.3, { heading: PI - 0.4 }), P("general", Gn, "smile", 0.4, { heading: PI + 0.5, hw: [add(md, -0.03, -0.06, -0.01)] })],
-      fg: [{ kind: "medal", p: md, yaw: PI }],
+      fg: [{ kind: "medal", p: md, yaw: PI, s: 3.1 }, plane("b47gear", PK)],
+      wholes: B47KEYS(PK), likeOk: ["the bomber"],
       subjects: [["Richardson", head(R), 0.25], ["the general", head(Gn), 0.25]] }; },
   // About 100 Navy men searched with hand-held sonar for nearly 10 weeks.: by day on the sound, three sailors at the rail of a
   // grey Navy launch hold long sonar poles down into the water; more launches search behind
@@ -267,7 +269,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: xs.map((x, i) => [`sailor ${i + 1}`, head(Co(x, y, z)), 0.25] as [string, V3, number]) }; },
   // The bomb was declared irretrievably lost.: in the Air Force office (1958) an officer behind his desk holds up the report (pill APRIL 16, 1958 / irretrievably lost)
   lost: (s, f) => { const O = Rm(-2.25, 0, 2.75);
-    const cam = { ...move({ pos: Rm(-2.2, 1.45, -0.75), look: Rm(-2.2, 1.12, 4) }, { pos: Rm(-2.2, 1.45, -0.5), look: Rm(-2.2, 1.12, 4) }, f, s.a, s.b), fov: 54 };
+    const cam = { ...move({ pos: Rm(-2.2, 1.45, -0.75), look: Rm(-2.2, 1.12, 4) }, { pos: Rm(-2.2, 1.45, -0.5), look: Rm(-2.2, 1.12, 4) }, f, s.a, s.b), fov: 50 };
     const h = held(cam, O, "lost", 1.0);
     return { light: "af58", lampAt: Rm(-0.6, 3.0, 1.2), dof: 0.03, focus: head(O), cam,
       people: [P("afoff", O, "firm", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,

@@ -9,9 +9,9 @@ import { buildProp as lnProp, FgKind as LnKind } from "../lincoln/props";
 import { buildB47, buildF86, buildMk15, buildChute, buildWingOut, buildMask, buildLaunch, buildSkiff } from "./jets";
 import { dialTex, jarTex, boardTex } from "./tpaint";
 
-export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "b47x" | "b47dx" | "wingout" | "omask" | "debris" | "oats" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "boatwake";
+export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "b47x" | "elights" | "b47dx" | "wingout" | "omask" | "debris" | "oats" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "boatwake";
 export type FgKind = TyKind | LnKind;
-const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "b47x", "b47dx", "wingout", "omask", "debris", "oats", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "boatwake"]);
+const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "b47x", "elights", "b47dx", "wingout", "omask", "debris", "oats", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "boatwake"]);
 
 const soft = (key: string, inner: string, outer: string) => ctex(key, 128, 128, (g) => { g.clearRect(0, 0, 128, 128); const gr = g.createRadialGradient(64, 64, 6, 64, 64, 64); gr.addColorStop(0, inner); gr.addColorStop(1, outer); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
 /** a foam ring: a soft broken white band (noise breaks, never dashes round the angle) */
@@ -41,6 +41,10 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     for (let k = 0; k < 16; k++) { const cx = (rnd() - 0.5) * W, cz = (rnd() - 0.5) * W * 0.4;
       for (let j = 0; j < 7; j++) { const h = 0.7 + rnd() * 0.7, a = rnd() * 6.28, lean = (rnd() - 0.5) * 0.5, c = new THREE.ConeGeometry(0.035 + rnd() * 0.03, h, 4); c.translate(0, h / 2, 0); c.rotateZ(lean); c.rotateY(a); c.translate(cx + (rnd() - 0.5) * 0.4, 0, cz + (rnd() - 0.5) * 0.4); b.add(c, j % 2 ? gm : gm2); } }
     b.build(g, true); return g; }
+  if (kind === "elights") { // a row of runway edge lights along +z from the origin (w = the row's length, 9 m apart): low posts with glowing heads
+    const hd = new THREE.MeshBasicMaterial({ color: new THREE.Color(3.4, 2.7, 1.5) }), L = w0 || 90;
+    for (let z = 0; z <= L; z += 9) { b.add(new THREE.CylinderGeometry(0.07, 0.09, 0.7, 6).translate(0, 0.35, z), dk); b.add(new THREE.SphereGeometry(0.3, 12, 8).translate(0, 0.85, z), hd); }
+    b.build(g, true); g.traverse((o) => o.layers.set(NOINK)); return g; }
   if (kind === "f86") { g.add(buildF86().group); return g; }
   if (kind === "mk15") { g.add(buildMk15()); return g; }
   if (kind === "chute") { g.add(buildChute()); return g; }
