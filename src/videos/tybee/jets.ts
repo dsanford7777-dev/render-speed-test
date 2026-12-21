@@ -228,7 +228,7 @@ export const buildLaunch = (): THREE.Group => {
   b.add(new THREE.BoxGeometry(0.5, 0.4, 0.06).translate(0.0, 2.4, 3.9), M("tyNumW", "#f0f0ea", DS));
   b.build(G, true); return G; };
 
-/** a small white skiff (about 5 m) with an outboard motor; origin on the waterline under its middle, bow toward +z, floor y 0.2 */
+/** a small white rowing skiff (about 5 m); origin on the waterline under its middle, bow toward +z, floor y 0.2 */
 export const buildSkiff = (): THREE.Group => {
   const G = new THREE.Group(), b = new Batch(), wh = M("tySkiff", "#eeeee6", DS), tr = M("tySkiffT", "#3a6a8a", DS);
   const sh = new THREE.Shape([new THREE.Vector2(-0.95, -2.4), new THREE.Vector2(0.95, -2.4), new THREE.Vector2(1.0, 0.8), new THREE.Vector2(0, 2.6), new THREE.Vector2(-1.0, 0.8)]);
@@ -240,8 +240,7 @@ export const buildSkiff = (): THREE.Group => {
   b.add(new THREE.TorusGeometry(0.2, 0.04, 6, 16).rotateX(Math.PI / 2).translate(0.05, 0.24, 1.1), M("tyRope", "#b89a5a", DS));                     // a coil of rope on the floor, forward
   b.add(new THREE.BoxGeometry(0.34, 0.4, 0.17).translate(-0.5, 0.41, -1.6), M("tyFuel", "#b8302a", DS)); b.add(new THREE.BoxGeometry(0.1, 0.12, 0.1).translate(-0.4, 0.67, -1.6), M("tyFuelC", "#d8c84a", DS)); // a red fuel can aft
   void tr;  // (no thwart: the standing room is clear)
-  // the outboard on the transom
-  b.add(new THREE.BoxGeometry(0.4, 0.46, 0.5).translate(0, 0.7, -2.64), M("tyMotor", "#8a929a", DS)); b.add(new THREE.BoxGeometry(0.42, 0.08, 0.52).translate(0, 0.52, -2.64), M("tyMotorB", "#c8382a", DS)); b.add(new THREE.BoxGeometry(0.12, 0.9, 0.14).translate(0, 0.1, -2.72), M("tyMotorS", "#4a4e54", DS));
+  // (no outboard: seen from inside the boat its leg is hidden by the transom and the hood read as a lantern; a plain rowing skiff)
   b.build(G, true);
   // the hull's open top: hide the extrude's top cap by a darker inside floor already; ink is fine
   return G; };

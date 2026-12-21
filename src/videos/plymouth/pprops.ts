@@ -13,7 +13,7 @@ import { rep } from "../bridge/paint";
 import { ROCK } from "./place";
 import { bookTex, carveTex, flagTex } from "./ppaint";
 
-export const PKINDS = ["rock", "seam", "rockTop", "rockChunk", "rockBot", "rock1620", "oxen", "team", "cart", "sedan", "hammer", "mallet", "chisel", "jack", "lever", "timbers", "stakes", "desktop", "quill", "slab", "cap", "gull", "pebbles", "bucket", "rod", "drum", "flagp", "rockStep", "chips"] as const;
+export const PKINDS = ["rock", "seam", "rockTop", "rockChunk", "rockBot", "rock1620", "oxen", "team", "cart", "sedan", "hammer", "mallet", "chisel", "jack", "lever", "timbers", "stakes", "desktop", "quill", "slab", "cap", "gull", "pebbles", "bucket", "rod", "drum", "flagp", "rockStep", "chips", "goad"] as const;
 export type PKind = typeof PKINDS[number];
 export const isPKind = (k: string): k is PKind => (PKINDS as readonly string[]).includes(k);
 
@@ -89,17 +89,24 @@ float rkN(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
 
 /** the ox: a broad brown body (a stretched sphere), a deep chest, four legs to the ground with dark hooves, a heavy head low in
  *  front with short curved horns, a tail; heading +x */
+const OXA = "#583018", OXB = "#6e4a34";
 const oxGroup = (b: Batch, ox: number, oz: number, hide: string, seed: number) => {
-  const hm = M("plyOx" + hide, hide), dk = M("plyOxD", "#3a2618"), horn = M("plyHorn", "#e8dcc0"), muz = M("plyMuz", "#c8a890");
-  const body = new THREE.SphereGeometry(1, 24, 16); body.scale(1.15, 0.5, 0.42); body.translate(ox, 1.18, oz); b.add(body, hm);
-  const chest = new THREE.SphereGeometry(1, 18, 12); chest.scale(0.45, 0.48, 0.4); chest.translate(ox + 0.78, 1.08, oz); b.add(chest, hm);
-  const hump = new THREE.SphereGeometry(1, 16, 10); hump.scale(0.4, 0.3, 0.34); hump.translate(ox + 0.7, 1.45, oz); b.add(hump, hm);
+  const hm = M("plyOx" + hide, hide), dk = M("plyOxD", "#2e1c12"), horn = M("plyHorn", "#f2ead0"), muz = M("plyMuz", "#4a3630"), blaze = M("plyBlaze", "#efe6d2"), eyeW = M("plyEyeW", "#f6f2e8"), eyeP = M("plyEyeP", "#141014");
+  const ell = (sx: number, sy: number, sz: number, x: number, y: number, z: number, rz = 0, rx = 0, mat = hm, seg: [number, number] = [18, 12]) => { const g = new THREE.SphereGeometry(1, seg[0], seg[1]); g.scale(sx, sy, sz); g.rotateX(rx); g.rotateZ(rz); g.translate(ox + x, y, oz + z); b.add(g, mat); };
+  ell(1.15, 0.5, 0.42, 0, 1.18, 0, 0, 0, hm, [24, 16]); ell(0.45, 0.48, 0.4, 0.78, 1.08, 0); ell(0.4, 0.3, 0.34, 0.7, 1.45, 0, 0, 0, hm, [16, 10]);
+  // a thick neck rising from the shoulders to the head, the yoke lying on it; a darker dewlap hangs under it
+  ell(0.46, 0.3, 0.3, 1.12, 1.28, 0, -0.5); ell(0.3, 0.14, 0.2, 1.1, 0.96, 0, -0.3, 0, dk, [12, 8]);
   for (const [lx, lz] of [[0.75, -0.2], [0.75, 0.2], [-0.8, -0.2], [-0.8, 0.2]]) { b.add(cyl(0.085, 0.07, 0.9, ox + lx, 0.5, oz + lz, 10), hm); b.add(cyl(0.075, 0.085, 0.1, ox + lx, 0.05, oz + lz, 10), dk); }
-  const head = new THREE.SphereGeometry(1, 18, 12); head.scale(0.36, 0.26, 0.22); head.rotateZ(-0.5); head.translate(ox + 1.42, 1.18, oz); b.add(head, hm);
-  const m = new THREE.SphereGeometry(1, 14, 10); m.scale(0.15, 0.13, 0.15); m.translate(ox + 1.66, 0.98, oz); b.add(m, muz);
-  for (const sz of [-1, 1]) { const h = new THREE.TorusGeometry(0.16, 0.03, 6, 12, Math.PI * 0.6); h.rotateX(Math.PI / 2); h.rotateY(sz > 0 ? -0.3 : Math.PI + 0.3); h.translate(ox + 1.36, 1.42, oz + sz * 0.16); b.add(h, horn);
-    const ear = new THREE.SphereGeometry(1, 8, 6); ear.scale(0.1, 0.05, 0.08); ear.translate(ox + 1.3, 1.34, oz + sz * 0.22); b.add(ear, hm); }
-  const t = cyl(0.025, 0.02, 0.8, 0, -0.4, 0, 6); t.rotateZ(-0.15); t.translate(ox - 1.15, 1.32, oz); b.add(t, hm);
+  // the head: a long face pointing down and forward, a pale blaze down it, a dark muzzle with two nostrils
+  ell(0.4, 0.27, 0.23, 1.46, 1.16, 0, -0.55); ell(0.22, 0.07, 0.07, 1.54, 1.27, 0, -0.55, 0, blaze, [10, 8]);
+  ell(0.16, 0.13, 0.16, 1.72, 0.97, 0, -0.5, 0, muz, [14, 10]); for (const sz of [-1, 1]) ell(0.025, 0.025, 0.025, 1.83, 0.97, sz * 0.06, 0, 0, dk, [6, 5]);
+  for (const sz of [-1, 1]) {
+    // eyes on the sides of the face (white with a dark pupil), ears out to each side, a pale curved horn
+    ell(0.05, 0.05, 0.04, 1.5, 1.23, sz * 0.2, 0, 0, eyeW, [8, 6]); ell(0.032, 0.036, 0.03, 1.525, 1.225, sz * 0.222, 0, 0, eyeP, [8, 6]);
+    ell(0.07, 0.04, 0.16, 1.3, 1.36, sz * 0.36, 0, sz * 0.35, hm, [10, 8]); ell(0.045, 0.025, 0.1, 1.32, 1.36, sz * 0.37, 0, sz * 0.35, M("plyEarIn", "#c89a88"), [8, 6]);
+    const h1 = new THREE.ConeGeometry(0.058, 0.26, 8); h1.translate(0, 0.13, 0); h1.rotateX(sz * 1.15); h1.translate(ox + 1.3, 1.38, oz + sz * 0.14); b.add(h1, horn);
+    const h2 = new THREE.ConeGeometry(0.04, 0.22, 8); h2.translate(0, 0.11, 0); h2.rotateX(sz * 0.15); h2.translate(ox + 1.3, 1.38 + 0.26 * Math.cos(1.15) * 0.95, oz + sz * (0.14 + 0.26 * Math.sin(1.15) * 0.95)); b.add(h2, horn); }
+  const t = cyl(0.025, 0.02, 0.8, 0, -0.4, 0, 6); t.rotateZ(-0.15); t.translate(ox - 1.15, 1.32, oz); b.add(t, hm); ell(0.07, 0.14, 0.07, -1.28, 0.55, 0, 0, 0, dk, [8, 6]);
   void seed; };
 
 /** a spoked wheel (radius r, in the local x-y plane), hub at (x, y, z) */
@@ -157,16 +164,18 @@ export const buildPProp = (kind: PKind, w = 0): THREE.Group => {
     s.computeVertexNormals(); b.add(s, M("plySlab", "#8a847a")); }
   if (kind === "oxen") { // a pair under one yoke (along z), heading +x; the yoke beam lies ON the necks just ahead of the humps, a U-bow hanging round each
     // neck, and a chain of iron links from the yoke's ring sagging back to the carriage's tongue (w = its length in m, default 2.6)
-    oxGroup(b, 0, -0.55, "#7a4a2a", 1); oxGroup(b, 0, 0.55, "#8a5a34", 2);
+    oxGroup(b, 0, -0.55, OXA, 1); oxGroup(b, 0, 0.55, OXB, 2);
     b.add(B(1.02, 1.4, -0.95, 1.2, 1.54, 0.95), oak); for (const sz of [-1, 1]) { const bw = new THREE.TorusGeometry(0.36, 0.03, 6, 16, Math.PI); bw.rotateZ(Math.PI); bw.rotateY(Math.PI / 2); bw.translate(1.11, 1.44, sz * 0.55); b.add(bw, dark); }
-    const ironL = M("plyChain", "#8a8a96"), cl = w || 2.6, n = Math.max(3, Math.round(cl / 0.15)), x0 = 1.11, y0 = 1.36, y1 = 0.7;
-    b.add(new THREE.TorusGeometry(0.1, 0.025, 6, 12).translate(x0, y0 - 0.03, 0).rotateX(0), ironL);
-    for (let i = 1; i <= n; i++) { const t = i / n, x = x0 - cl * t, y = y0 + (y1 - y0) * t - 0.16 * Math.sin(Math.PI * t), lk = new THREE.TorusGeometry(0.08, 0.026, 6, 10);
-      if (i % 2) lk.rotateY(Math.PI / 2); lk.translate(x, y, 0); b.add(lk, ironL); } }
+    // dark iron chain: one from the yoke's ring back to the carriage tongue between the two animals, and a trace chain down each flank from the yoke's ends
+    // (big dark links, sagging), so the harness reads against the hide and the sand
+    const cl = w || 2.6, ironT = M("plyTrace", "#4a4d5a");
+    b.add(new THREE.TorusGeometry(0.1, 0.03, 6, 12).translate(1.11, 1.33, 0), ironT);
+    chainRun(b, [1.11, 1.3, 0], [1.11 - cl, 0.7, 0], 0.14);
+    for (const sz of [-1, 1]) { b.add(new THREE.TorusGeometry(0.075, 0.026, 6, 10).translate(1.11, 1.4, sz * 0.98), ironT); chainRun(b, [1.11, 1.4, sz * 0.98], [-1.3, 1.0, sz * 0.98], 0.3); chainRun(b, [-1.3, 1.0, sz * 0.98], [1.11 - cl, 0.72, sz * 0.05], 0.1); } }
   if (kind === "team") { // two ox pairs in a line, each under its own yoke, heading +x: the lead pair at the origin, the rear pair w m behind it (default 3.9); a trace chain
     // runs down EACH side, from the lead yoke's end along the flank to the rear yoke's end and on back out of the picture toward the load (a heavy log chain: big dark links)
     const sp = w || 3.9;
-    for (const px of [0, -sp]) { oxGroup(b, px, -0.55, "#7a4a2a", 1); oxGroup(b, px, 0.55, "#8a5a34", 2);
+    for (const px of [0, -sp]) { oxGroup(b, px, -0.55, OXA, 1); oxGroup(b, px, 0.55, OXB, 2);
       b.add(B(px + 1.02, 1.4, -0.95, px + 1.2, 1.54, 0.95), oak);
       for (const sz of [-1, 1]) { const bw = new THREE.TorusGeometry(0.36, 0.03, 6, 16, Math.PI); bw.rotateZ(Math.PI); bw.rotateY(Math.PI / 2); bw.translate(px + 1.11, 1.44, sz * 0.55); b.add(bw, dark);
         b.add(new THREE.TorusGeometry(0.075, 0.026, 6, 10).translate(px + 1.11, 1.4, sz * 0.98), M("plyTrace", "#4a4d5a")); } }
@@ -207,6 +216,8 @@ export const buildPProp = (kind: PKind, w = 0): THREE.Group => {
     b.add(cyl(0.085, 0.085, 0.07, 0, yt - 0.05, 0, 12), hi);
     b.add(cyl(0.022, 0.022, 1.12, 0, 0, 0, 7).rotateZ(Math.PI / 2).translate(0.38, yt - 0.05, 0), bar); b.add(new THREE.SphereGeometry(0.045, 8, 6).translate(0.94, yt - 0.05, 0), bar); b.add(new THREE.SphereGeometry(0.04, 8, 6).translate(-0.18, yt - 0.05, 0), bar);
     b.add(cyl(0.14, 0.14, 0.04, 0, yt + 0.02, 0, 14), hi); b.add(B(-0.17, yt + 0.04, -0.17, 0.17, yt + 0.24, 0.17), oak); }
+  if (kind === "goad") { // an ox driver's goad: a long straight stick standing on its iron-shod point (origin on the ground at its foot), a rounded grip knob on top
+    b.add(cyl(0.022, 0.026, 1.7, 0, 0.85, 0, 8), oak); b.add(cyl(0.03, 0.02, 0.12, 0, 0.06, 0, 8), iron); b.add(new THREE.SphereGeometry(0.04, 8, 6).translate(0, 1.71, 0), dark); }
   if (kind === "lever") { b.add(cyl(0.05, 0.062, 2.4, 0, 0, 0, 10).rotateZ(Math.PI / 2), oak); b.add(cyl(0.07, 0.055, 0.26, 0, 0, 0, 10).rotateZ(-Math.PI / 2).translate(1.2, 0, 0), iron); } // a long wooden lever along local x (origin at its middle), an iron-shod tip at +x
   if (kind === "timbers") { // squared timbers stacked in three layers on the sand, their ends toward the cameras' sides (along x)
     const L = w || 3.2; for (const [z, y] of [[-0.42, 0], [-0.14, 0], [0.14, 0], [0.42, 0], [-0.28, 0.26], [0, 0.26], [0.28, 0.26], [-0.14, 0.52], [0.14, 0.52]] as [number, number][]) b.add(B(-L / 2 + (y > 0.3 ? 0.2 : 0), y, z - 0.12, L / 2 - (y > 0.3 ? 0.1 : 0), y + 0.25, z + 0.12, 1), lam("plyTimber", () => ({ map: rep(planksHD(), 1, 0.3), color: "#a07850" }))); }

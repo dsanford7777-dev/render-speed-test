@@ -265,19 +265,21 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
         ["the near chain", SG(X + 0.8, Z - 0.98).map((v, i) => i === 1 ? v + 0.95 : v) as V3, 0.2], ["the rear pair", SG(X + 2.45, Z - 0.65).map((v, i) => i === 1 ? v + 1.15 : v) as V3, 0.3]] }; },
   // But as they lifted it, the rock split in two.: the jacks raise the Rock off its bed; on "split" it breaks: the bottom drops
   // back into its bed, the top hangs on the jacks, tipped, a pale fresh break between; the patriots start back
-  lift: (s, f) => { const sp = f >= G("split in"), k = smooth(clamp01((f - s.a) / Math.max(1, G("split in") - s.a))), e = sp ? 0.2 : 0.02 + 0.16 * k;
-    // two men wind the crank bars of two screw jacks under the Rock's front, both hands on the bar ends, the Rock tipping up on its
-    // front edge; on "split" it cracks open (a wedge of pale break), the men let go and stare
-    const J1 = SG(-0.3, 7.2), J2 = SG(0.3, 7.2), M1 = SG(-1.15, 6.7), M2 = SG(1.15, 6.7), by = 0.62 + e;
-    const cam = { ...move({ pos: Sh(-0.2, 1.0, 1.0), look: Sh(0.0, 0.85, 8) }, { pos: Sh(-0.1, 0.95, 1.6), look: Sh(0.0, 0.85, 8) }, f, s.a, s.b), fov: 56 };
-    const fg: St3["fg"] = sp ? [{ kind: "rockBot", p: R0 }, { kind: "rockTop", p: add(R0, 0, ROCK.cut + 0.17, 0), tilt: 0.27, roll: 0.03 }] : [{ kind: "rock", p: add(R0, 0, 0.05 * k, 0), tilt: 0.26 * k }];
-    fg.push({ kind: "jack", p: J1, yaw: Math.PI, w: e }, { kind: "jack", p: J2, w: e }, { kind: "pebbles", p: SG(-0.3, 4.6), w: 3 }, { kind: "pebbles", p: SG(1.9, 3.8), w: 6 }, { kind: "pebbles", p: SG(-2.2, 4.0), w: 9 }, { kind: "pebbles", p: SG(0.2, 5.6), w: 12 });
-    const h1: V3[] = [add(J1, -0.7, by, 0), add(J1, -0.88, by, 0)], h2: V3[] = [add(J2, 0.7, by, 0), add(J2, 0.88, by, 0)];
+  lift: (s, f) => { const SPL = G("split in"), sp = f >= SPL, k = smooth(clamp01((f - s.a) / Math.max(1, SPL - s.a))), th = 0.42 + 0.06 * k, Y = 0.43 + 0.2 * th, e = 0.043 + 0.135 * k, JS = 0.52;
+    // the Rock is pried up out of its bed on its back edge, its front lip tipped up 0.5 m: two short screw jacks stand under that lip with their timber pads
+    // pressed up against it (a jack's pad top = (0.88 + wind-out) x scale above the sand; the Rock's underside at the pad is 0.5 m up); a man kneels by the end of
+    // each crank bar with both hands on it. On "split" the break opens: the top half tips further on its back edge, a pale wedge showing at the front
+    const g = sp ? 0.1 * smooth(clamp01((f - SPL) / 8)) : 0, dl = sp ? 0.17 * smooth(clamp01((f - SPL) / 8)) : 0, cu = Math.cos(th), si = Math.sin(th);
+    const J1 = gnd("shore", [R0[0] + 0.38, 0, R0[2] - 0.5]), J2 = gnd("shore", [R0[0] - 0.38, 0, R0[2] - 0.5]), by = (0.59 + e) * JS, M1 = gnd("shore", [J1[0] + 0.62, 0, J1[2] - 0.15]), M2 = gnd("shore", [J2[0] - 0.62, 0, J2[2] - 0.15]);
+    const cam = { ...move({ pos: Sh(-0.2, 1.3, 1.0), look: Sh(0.0, 0.4, 8) }, { pos: Sh(-0.1, 1.25, 1.6), look: Sh(0.0, 0.4, 8) }, f, s.a, s.b), fov: 60 };
+    const fg: St3["fg"] = sp ? [{ kind: "rockBot", p: add(R0, 0, Y, 0), tilt: th }, { kind: "rockTop", p: add(R0, 0, Y + (ROCK.cut + g) * cu, (ROCK.cut + g) * si), tilt: th + dl }] : [{ kind: "rock", p: add(R0, 0, Y, 0), tilt: th }];
+    fg.push({ kind: "jack", p: J1, w: e, s: JS }, { kind: "jack", p: J2, yaw: Math.PI, w: e, s: JS }, { kind: "pebbles", p: SG(-0.3, 4.6), w: 3 }, { kind: "pebbles", p: SG(1.9, 3.8), w: 6 }, { kind: "pebbles", p: SG(-2.2, 4.0), w: 9 }, { kind: "pebbles", p: SG(0.2, 5.6), w: 12 });
+    const h1: V3[] = [add(J1, 0.66 * JS, by, 0), add(J1, 0.9 * JS, by, 0)], h2: V3[] = [add(J2, -0.66 * JS, by, 0), add(J2, -0.9 * JS, by, 0)];
     return { light: "shore", dof: 0.01, focus: R0, cam, crop: ["the Rock"], likeOk: ["the Rock"],
-      people: [P("pat1", M1, sp ? "shock" : "set", 0.3, { heading: PI + 0.2, hw: sp ? undefined : h1 }), P("pat3", M2, sp ? "shock" : "set", -0.3, { heading: PI - 0.2, hw: sp ? undefined : h2 })],
+      people: [P("pat1", M1, sp ? "shock" : "set", 0.3, { mode: "kneel", hw: sp ? undefined : h1 }), P("pat3", M2, sp ? "shock" : "set", -0.3, { mode: "kneel", hw: sp ? undefined : h2 })],
       grips: sp ? undefined : [...h1, ...h2],
-      fg, wholes: [rockBox(R0, ROCK.h + 0.4)],
-      subjects: [["the Rock", add(R0, 0, 0.6, -0.85), 0.3], ["the first patriot", head(M1), 0.25], ["the second patriot", head(M2), 0.25]] }; },
+      fg, wholes: [rockBox(R0, 2.3)],
+      subjects: [["the Rock", add(R0, 0, 0.6, -0.85), 0.3], ["the first patriot", head(M1, 0.9), 0.25], ["the second patriot", head(M2, 0.9), 0.25]] }; },
   // Some took it as a sign: the colonies would split from Britain too.: eye level, a patriot at each side in front with a gap between them,
   // both pointing at the Rock behind: split open, its top half jacked up and tilted off the bottom half with a dark wedge between
   sign: (s, f) => { const P1 = SG(0.8, 4.4), P2 = SG(-0.8, 4.4);
@@ -363,16 +365,19 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the doorstep", add(D, 0, 0.43, -0.12), 0.3], ["the woman", head(Hw), 0.25]] }; },
   // In 1880, the top half was hauled back: a team of oxen draws the heavy carriage (the top half on it) along the beach toward us; a
   // workman leads them with a hand on the yoke, a second pushes at the tail; the water behind (pill 1880). The canopy is out of frame
-  back: (s, f) => { const u = u01(s, f), X0 = 10.9 - 0.9 * u, Z = 2.6, p2 = ph(f, 0.06), M1 = SG(X0 - 5.35, Z - 1.4);
-    const cam = move({ pos: Sh(-1.4, 1.5, -2.4), look: Sh(7.2, 0.15, 3.0) }, { pos: Sh(-1.2, 1.5, -2.2), look: Sh(7.2, 0.15, 3.0) }, f, s.a, s.b);
-    const yoke: V3 = add(SG(X0 - 5.0, Z - 0.95), 0, 1.36, 0), pb = (x: number, z: number, w: number): { kind: string; p: V3; w: number; s: number } => ({ kind: "pebbles", p: SG(x, z), w, s: 0.5 });
+  back: (s, f) => { const u = u01(s, f), X0 = 10.6 - 0.9 * u, Z = 2.6, p2 = ph(f, 0.06), Mx = X0 - 2.3, M1 = SG(Mx, Z - 1.5);
+    // a different picture from the team before ("teams of oxen", from in front and above): side-on and low from the road side, wide, the whole team and the
+    // carriage with the top half crossing the beach toward the right (the Rock's side), the sea behind; the driver walks beside the tongue between team and
+    // carriage with his goad stick planted in his hand (clear of the yoke), big stones on the sand in the foreground
+    const xc = X0 - 2.3, cam = move({ pos: Sh(xc + 4.2, 1.1, Z - 15.0), look: Sh(xc - 0.2, 0.8, Z) }, { pos: Sh(xc + 3.8, 1.1, Z - 14.6), look: Sh(xc - 0.6, 0.8, Z) }, f, s.a, s.b);
+    const hand: V3 = add(M1, -0.34, 1.02, 0), pb = (x: number, z: number, w: number, sc = 0.55): { kind: string; p: V3; w: number; s: number } => ({ kind: "pebbles", p: SG(x, z), w, s: sc });
     return { light: "shore", dof: 0.01, focus: SG(X0 - 2.5, Z), cam: { ...cam, fov: 62 },
-      people: [P("worker", M1, "set", 0, { side: { phase: p2, mirror: true, stride: 0.6, carry: yoke } })],
-      fg: [{ kind: "cart", p: SG(X0, Z), yaw: PI }, { kind: "rockChunk", p: add(SG(X0, Z), 0, 0.77, 0), s: 0.9 }, { kind: "oxen", p: SG(X0 - 3.9, Z), yaw: PI },
-        pb(2.6, -0.4, 3), pb(4.6, 0.2, 6), pb(1.2, 0.6, 9), pb(5.8, -1.0, 12), pb(3.4, 1.0, 15), pb(0.4, -0.8, 18)],
-      grips: [yoke], likeOk: ["the carriage"],
-      wholes: [["the carriage", SG(X0 - 5.8, Z - 1.4), add(SG(X0 + 1.45, Z + 1.0), 0, 2.2, 0)]],
-      subjects: [["the carriage", add(SG(X0, Z), 0, 1.2, -0.8), 0.3], ["the workman", head(M1), 0.25]] }; },
+      people: [P("worker", M1, "set", 0, { side: { phase: p2, mirror: true, stride: 0.6, carry: hand, carry2: add(hand, 0, -0.04, 0) } })],
+      fg: [{ kind: "cart", p: SG(X0, Z), yaw: PI }, { kind: "rockChunk", p: add(SG(X0, Z), 0, 0.77, 0), s: 0.9 }, { kind: "oxen", p: SG(X0 - 3.9, Z), yaw: PI }, { kind: "goad", p: add(hand, 0, -1.04, 0) },
+        pb(xc + 3.4, Z - 10.4, 3, 0.8), pb(xc + 0.2, Z - 11.2, 6, 0.9), pb(xc - 3.0, Z - 10.2, 9, 0.8), pb(xc - 1.3, Z - 11.9, 33, 0.9), pb(xc + 2.2, Z - 12.1, 36, 0.8), pb(xc - 4.0, Z - 11.4, 39, 0.8), pb(xc + 5.0, Z - 9.0, 12), pb(xc - 4.8, Z - 9.4, 15), pb(xc + 1.8, Z - 8.6, 18), pb(xc - 1.6, Z - 7.6, 21), pb(xc + 3.6, Z - 6.4, 24), pb(xc - 3.2, Z - 6.0, 27), pb(xc + 0.4, Z - 5.2, 30)],
+      grips: [hand], likeOk: ["the carriage"],
+      wholes: [["the carriage and team", SG(X0 - 5.85, Z - 1.05), add(SG(X0 + 1.5, Z + 1.05), 0, 2.2, 0)]],
+      subjects: [["the carriage", add(SG(X0, Z), 0, 1.2, -0.8), 0.3], ["the workman", head(M1), 0.25], ["the team", add(SG(X0 - 4.4, Z), 0, 1.0, -0.8), 0.3]] }; },
   // ...and reunited with the bottom on the shore.: from the east side, low, through the arch: the top half is eased down onto the
   // bottom half with two levers, one from each side, whose iron tips are under its lip; the gap closes and a cement joint shows
   reunite: (s, f) => { const k = smooth(u01(s, f)), g = 0.25 * (1 - k), yT = R0[1] + ROCK.cut + 0.02 + g * 0.5, WS = SG(0.45, R0[2] - 1.5), WN = SG(-0.45, R0[2] + 1.5);
