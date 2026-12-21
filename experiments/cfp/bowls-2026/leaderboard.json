@@ -1,0 +1,57 @@
+{
+ "bowls_played": 5,
+ "board": [
+  {
+   "who": "gemini-4-hydrogen",
+   "right": 3,
+   "wrong": 2,
+   "confidence_points": 85,
+   "missed": [
+    "B03",
+    "B04"
+   ]
+  },
+  {
+   "who": "gpt-6-1-terra",
+   "right": 3,
+   "wrong": 2,
+   "confidence_points": 77,
+   "missed": [
+    "B03",
+    "B04"
+   ]
+  },
+  {
+   "who": "claude-haiku-5-5",
+   "right": 3,
+   "wrong": 2,
+   "confidence_points": 70,
+   "missed": [
+    "B03",
+    "B04"
+   ]
+  },
+  {
+   "who": "grok-4-7",
+   "right": 2,
+   "wrong": 3,
+   "confidence_points": 61,
+   "missed": [
+    "B02",
+    "B03",
+    "B04"
+   ]
+  },
+  {
+   "who": "better record (baseline, not an AI)",
+   "right": 2,
+   "wrong": 3,
+   "confidence_points": null,
+   "missed": [
+    "B02",
+    "B03",
+    "B04"
+   ]
+  }
+ ]
+}

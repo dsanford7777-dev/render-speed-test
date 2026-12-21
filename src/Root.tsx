@@ -101,6 +101,9 @@ import { HungerGrocer, HUNGER_GROCER_FRAMES } from "./videos/hungergrocer/Hunger
 import { HungerGus, HUNGER_GUS_FRAMES } from "./videos/hungergus/HungerGus";
 import { Country, COUNTRY_FRAMES } from "./videos/country/Country";
 import { CtyGrok, CTYGROK_FRAMES } from "./videos/ctygrok/CtyGrok";
+import { BowlBoard, BOWLBOARD_FRAMES } from "./videos/bowlboard/BowlBoard";
+import { BowlUpset, BOWLUPSET_FRAMES } from "./videos/bowlupset/BowlUpset";
+import { BowlFool, BOWLFOOL_FRAMES } from "./videos/bowlfool/BowlFool";
 import { CtyGem, CTYGEM_FRAMES } from "./videos/ctygem/CtyGem";
 const SubDemo: React.FC = () => <AF><Genin /><SubscribeTag total={GENIN_FRAMES} /></AF>;
 const SubDemoWide: React.FC = () => <AF><PhoneIf /><SubscribeTag at={3000} /></AF>;
@@ -241,6 +244,9 @@ const CrashThumbPadded = padded(CrashThumb);
 const CountryPadded = padded(Country);
 const CtyGrokPadded = padded(CtyGrok);
 const CtyGemPadded = padded(CtyGem);
+const BowlBoardPadded = padded(BowlBoard);
+const BowlUpsetPadded = padded(BowlUpset);
+const BowlFoolPadded = padded(BowlFool);
 
 export const Root: React.FC = () => (<>
   <Composition id="BridgeShort" component={BridgeShort} durationInFrames={BRIDGE_FRAMES} fps={30} width={1080} height={1920} />
@@ -495,4 +501,10 @@ export const Root: React.FC = () => (<>
   <Composition id="CtyGrokPadded" component={CtyGrokPadded} durationInFrames={CTYGROK_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="CtyGem" component={CtyGem} durationInFrames={CTYGEM_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="CtyGemPadded" component={CtyGemPadded} durationInFrames={CTYGEM_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="BowlBoard" component={BowlBoard} durationInFrames={BOWLBOARD_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="BowlBoardPadded" component={BowlBoardPadded} durationInFrames={BOWLBOARD_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="BowlUpset" component={BowlUpset} durationInFrames={BOWLUPSET_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="BowlUpsetPadded" component={BowlUpsetPadded} durationInFrames={BOWLUPSET_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="BowlFool" component={BowlFool} durationInFrames={BOWLFOOL_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="BowlFoolPadded" component={BowlFoolPadded} durationInFrames={BOWLFOOL_FRAMES + PAD} fps={30} width={1080} height={1920} />
 </>);
