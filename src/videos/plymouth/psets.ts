@@ -96,7 +96,9 @@ export function buildTown(): TownSet {
   skyCyl(G, "old", "#7a96b8", ox, 0, 1200, 600, -100);
   G.add(sheet(ox, -400, 400, -400, 400, 8, () => 0, groundMat("plyTownG", "#7a8450", "#8e8a58", "#a8946e", `{ float z = p.y; float rd = 1.0 - smoothstep(4.0, 4.6, abs(z) + 0.3 * (hbN(p * 0.4) - 0.5));
       vec2 q = p - vec2(${(ox + POLE.x).toFixed(1)}, ${POLE.z.toFixed(1)}); float sq = 1.0 - smoothstep(13.0, 14.0, length(q * vec2(0.8, 1.0)) + 0.6 * hbN(p * 0.3));
-      path = max(rd, sq); }`)));
+      // a worn dirt footpath from the road up to the Harlow house's door (the doorstep shot's foreground)
+      float hp = (1.0 - smoothstep(0.55, 1.15, abs(p.x - ${(ox + HOUSE.x).toFixed(1)} + 0.35 * (hbN(p * 0.7) - 0.5)))) * smoothstep(3.0, 4.8, z) * (1.0 - smoothstep(13.0, 13.9, z));
+      path = max(max(rd, sq), hp); }`)));
   // houses round the square (no porches: 18th-century fronts), and along the road
   const old = (k: number, seed: number): HouseSpec => ({ ...HOUSES[k], porch: false, seed });
   for (const [x, k, z, s] of [[-22, 5, 26, 41], [22, 3, 26, 44], [-34, 1, 22, 45], [34, 4, 22, 46]] as [number, number, number, number][]) addHouse(rb, G, new THREE.Matrix4().makeTranslation(ox + x, 0, z), old(k, s));
@@ -133,7 +135,7 @@ export function buildTown(): TownSet {
       rb.add(B(x + wx - 0.5, wy + 0.1, z - 0.1, x + wx + 0.5, wy + 1.5, z - 0.07), lam("plyHarlowG", () => ({ color: "#8aa0b0", emissive: new THREE.Color("#2a3440") })));
       rb.add(B(x + wx - 0.5, wy + 0.77, z - 0.12, x + wx + 0.5, wy + 0.83, z - 0.1), trim); rb.add(B(x + wx - 0.03, wy + 0.1, z - 0.12, x + wx + 0.03, wy + 1.5, z - 0.1), trim); }
     // a fieldstone foundation band along the front's foot
-    rb.add(B(x - hw - 0.05, 0, z - 0.1, x + hw + 0.05, 0.3, z), M("plyFound", "#8a8478")); }
+    rb.add(B(x - hw - 0.05, 0, z - 0.1, x + hw + 0.05, 0.3, z), M("plyFound", "#6a665c")); }
   rb.build(G, true);
   // the pole's flag: nine red and white upright stripes on a plain cloth, hanging from the crosstree
   { const f = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.25), lam("plyFlag", () => ({ map: flagTex(), side: THREE.DoubleSide }))); f.position.set(ox + POLE.x + 1.05, POLE.h - 1.2, POLE.z); f.rotation.y = 0; G.add(f); }
