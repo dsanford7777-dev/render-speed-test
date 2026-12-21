@@ -194,7 +194,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "parlor", dof: 0.03, focus: head(V0, 1.0), cam,
       people: [P("boy", B0, "smile", 0, { side: { phase: 0, mirror: false, stand: true, point: add(V0, -0.12, 0.85, -0.05) } }), P("virginia", V0, "sad", 0, { heading: toCam(cam, V0) }),
         P("friend", F0, "talk", 0, { side: { phase: 0, mirror: true, stand: true, point: add(V0, 0.12, 0.85, -0.05) } })],
-      fg: [{ kind: "books", p: R(0.45, 0, 0.2), yaw: 0.3 }],
+      fg: [{ kind: "books", p: R(0.45, 0, 0.2), yaw: 0.3 }, fgAt(cam, "books", 2.4, 0.4, -0.3)],
       subjects: [["Virginia", head(V0, 1.0), 0.2], ["the boy", head(B0, 1.0), 0.2], ["the girl", head(F0, 1.0), 0.2]] }; },
   // Her papa said: if you see it in The Sun,: her papa by the armchair holds up his copy of The Sun, smiling; Virginia beside
   // him looks up at it
@@ -218,9 +218,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // and checked the paper day after day.: at the window, Virginia holds the open newspaper, searching it, nervous
   checked: (s, f) => { const V0 = R(2.2, 0, -0.9);
     const cam = line(s, f, R(-0.3, 1.3, -3.2), R(2.25, 0.6, -0.75), 0.25);
-    const h = heldT(cam, V0, "news", KHOLD, 0.8);
+    // quick-fix: Virginia in profile at the window, both hands on the paper she searches (was front-on with the paper under her chin, like #12/#13/#15)
+    const h = heldT(cam, V0, "news", KHOLD, 0.7);
     return { light: "parlor", dof: 0.04, focus: head(V0, 1.0), cam,
-      people: [P("virginia", V0, "sad", 0, { heading: toCam(cam, V0), hw: h.hw })], cards: [h.card], grips: h.grips,
+      people: [P("virginia", V0, "sad", 0, { side: { phase: 0, mirror: true, stand: true, carry: h.hw[0], carry2: h.hw[1] } })], cards: [h.card],
       subjects: [["Virginia", head(V0, 1.0), 0.2], ["the newspaper", h.card.p, 0.05]] }; },
   // Her letter was reportedly misplaced for a while.: at the far desk heaped with envelopes, the clerk holds up one envelope,
   // puzzled; mail sacks on the floor in front
@@ -235,7 +236,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // (black frock coat, grey moustache) her letter; Church cross, turned from it, hands down (the pill FRANCIS P. CHURCH, tail onto his head)
   church: (s, f) => { const Ch = R(-0.55, 0, 0.9), Ed = R(0.4, 0, 0.95);
     const cam = std(s, f, L3(Ch, Ed, 0.5), -0.3, 3.8, 0.1);
-    const h = held(cam, Ed, "kid", 0.98);
+    const h = held(cam, Ed, "kid", 1.16);
     return { light: "news", dof: 0.04, focus: head(Ch), cam,
       people: [P("church", Ch, "stern", 0.3, { heading: toCam(cam, Ch) + 0.5 }), P("editor", Ed, "talk", -0.3, { heading: toCam(cam, Ed), hw: h.hw })], cards: [h.card], grips: h.grips,
       subjects: [["Church", head(Ch), 0.25], ["the editor", head(Ed), 0.25], ["the letter", h.card.p, 0.05]] }; },
@@ -250,16 +251,17 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // three months before Christmas, with no name on it.: Papa in front of the mantel reads the morning's Sun, pleased; the camera
   // moves in on the page (the pills SEPT. 21, 1897 then NO BYLINE)
   ran: (s, f) => { const Pa = R(1.2, 0, 2.6);
-    const cam = std(s, f, Pa, 0.2, 3.5, 0.6);
-    const h = heldT(cam, Pa, "news", HOLD, 0.65);
+    // quick-fix: a high camera looking down on Papa (was the same front-on chest-high Sun as #8/#13/#15); Papa now in profile
+    const cam = line(s, f, R(1.0, 2.0, -1.9), R(1.2, 1.15, 2.6), 0.3, 44);
+    const h = heldT(cam, Pa, "news", HOLD, 0.55);
     return { light: "parlor", dof: 0.04, focus: h.card.p, cam,
-      people: [P("papa", Pa, "smile", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
+      people: [P("papa", Pa, "smile", 0, { side: { phase: 0, mirror: false, stand: true, carry: h.hw[0], carry2: h.hw[1] } })], cards: [h.card],
       subjects: [["Papa", head(Pa), 0.25], ["the newspaper", h.card.p, 0.05]] }; },
   // It said it was answering "at once and thus prominently"...: Virginia in the armchair's corner holds the paper open,
   // reading, Papa behind her shoulder
   said: (s, f) => { const V0 = R(-0.3, 0, 1.6), Pa = R(0.45, 0, 2.1);
     const cam = line(s, f, R(-0.5, 1.45, -2.3), R(0.0, 0.4, 1.8), 0.3);
-    const h = heldT(cam, V0, "news", KHOLD, 0.8);
+    const h = heldT(cam, V0, "news", KHOLD, 0.64);
     return { light: "parlor", dof: 0.04, focus: head(V0, 1.0), cam,
       people: [P("papa", Pa, "smile", 0.3, { heading: toCam(cam, Pa) }), P("virginia", V0, "sad", 0, { heading: toCam(cam, V0), hw: h.hw })], cards: [h.card], grips: h.grips, fg: [fgAt(cam, "books", 2.7, -0.15, 0.5)],
       subjects: [["Virginia", head(V0, 1.0), 0.2], ["Papa", head(Pa), 0.25], ["the newspaper", h.card.p, 0.05]] }; },
@@ -267,17 +269,18 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // the top, the bicycle drawing and the red-ringed last column on it, seen from the side (the pill LAST COLUMN)
   column: (s, f) => { const Pa = R(-0.6, 0, 2.2);
     const cam = orbit(s, f, Pa, 2.6, 28, 18, 1.42, 1.4, 44, 1.39);
-    const h = heldT(cam, Pa, "page", 1.31, 1.2);
+    const h = heldT(cam, Pa, "page", 1.42, 0.9);
     return { light: "parlor", closeup: true, dof: 0.04, focus: h.card.p, cam,
       people: [P("papa", Pa, "smile", 0, { heading: toCam(cam, Pa), hw: h.hw })], cards: [h.card], grips: h.grips,
       subjects: [["Papa", head(Pa), 0.25], ["the page", h.card.p, 0.05]] }; },
   // Yes, Virginia, there is a Santa Claus.: a close single of Virginia beaming over the paper held up in both hands, seen from
   // her right side, the camera arcing round
   yes: (s, f) => { const V0 = R(0.1, 0, 1.2);
-    const cam = orbit(s, f, V0, 3.3, -40, -24, 1.3, 1.25, 42, 0.44);
-    const h = heldT(cam, V0, "news", KHOLD, 0.8);
+    // quick-fix: a low hero angle looking up at her (was eye level, paper under the chin, like #1)
+    const cam = line(s, f, R(0.35, 0.4, -2.2), R(0.1, 0.75, 1.2), 0.25, 52);
+    const h = heldT(cam, V0, "news", 0.84, 0.7);
     return { light: "parlor", dof: 0.04, focus: head(V0, 1.0), cam,
-      people: [P("virginia", V0, "beam", 0.3, { heading: toCam(cam, V0), hw: h.hw })], cards: [h.card], grips: h.grips, fg: [{ kind: "books", p: R(-0.6, 0, 0.8), yaw: 0.5 }],
+      people: [P("virginia", V0, "beam", 0.3, { heading: toCam(cam, V0), hw: h.hw })], cards: [h.card], grips: h.grips,
       subjects: [["Virginia", head(V0, 1.0), 0.2], ["the newspaper", h.card.p, 0.05]] }; },
   // Readers kept asking for it, until it became the most: two readers of The Sun (a woman in mauve, a man in olive with a brown
   // fedora) stand in front of the pigeonhole case each holding up the letter they wrote in, eager; a heap of readers' letters
@@ -292,8 +295,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // reprinted editorial in American journalism.: the editor holds up the paper, proud, in front of the pinned-up pages (the
   // pill MOST REPRINTED / EDITORIAL)
   reprint: (s, f) => { const Ed = R(0.0, 0, 3.0);
-    const cam = std(s, f, Ed, 0.15, 3.3, 0.3);
-    const h = heldT(cam, Ed, "news", HOLD, 0.65);
+    const cam = std(s, f, Ed, 0.15, 3.9, 0.3);
+    const h = heldT(cam, Ed, "news", HOLD, 0.5);
     return { light: "news", dof: 0.04, focus: head(Ed), cam,
       people: [P("editor", Ed, "beam", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
       subjects: [["the editor", head(Ed), 0.25], ["the newspaper", h.card.p, 0.05]] }; },
@@ -331,13 +334,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // stands behind it with the scrapbook lying open on the top and both hands pressing the old letter flat on its left page (the pill
   // SCRAPBOOK); round 3 group 4: was one person front-on holding the open book at chest height, like #22/#23/#26
   scrap: (s, f) => { const T0 = R(-0.6, 0, 2.1), Mo = R(-0.6, 0, 2.72), bk = add(T0, 0, 0.76, 0.28);
-    const cam = line(s, f, R(-0.55, 3.1, -3.4), R(-0.6, 1.05, 2.7), 0.3);
+    // quick-fix: much closer and steeper so the open book (the thing the line names) is about half the frame wide and reads, the table fills the lower frame
+    const cam = line(s, f, R(-0.6, 3.5, 1.5), R(-0.6, 0.62, 2.55), 0.2);
     // both hands flat on the left page (screen left = +x) either side of the glued letter
     const hands: V3[] = [add(bk, 0.31, 0.04, -0.06), add(bk, 0.05, 0.04, -0.06)];
     return { light: "home", dof: 0.04, focus: head(Mo), cam,
-      people: [P("mom", Mo, "smile", 0, { heading: toCam(cam, Mo), hw: hands })], cards: [{ kind: "book", p: bk, spin: PI, s: 1.1, flat: true }], grips: hands,
+      people: [P("mom", Mo, "smile", 0, { heading: toCam(cam, Mo), hw: hands, mode: "kneel" })], cards: [{ kind: "book", p: bk, spin: PI, s: 1.1, flat: true }], grips: hands,
       fg: [{ kind: "ltable", p: T0 }, fgAt(cam, "books", 3.9, -0.55, 0.3), fgAt(cam, "books", 3.8, 0.7, -0.4)],
-      subjects: [["the mother", head(Mo), 0.25], ["the scrapbook", bk, 0.05]] }; },
+      subjects: [["the mother", head(Mo, 1.1), 0.25], ["the scrapbook", bk, 0.05]] }; },
   // and went to school for show-and-tell.: the schoolroom seen low and from the side: the boy (orange sweater) stands at the blackboard
   // holding the scrapbook up, two classmates close to the lens in profile (yellow dress, plum dress) face him with a hand up; round 3
   // group 4: was the boy alone, front-on, with the book at his chest like #21/#23
@@ -356,16 +360,17 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // In 1997, the family brought it to Antiques Roadshow.: the appraisal hall in a wide shot from high: a grown son of the family (burgundy
   // sweater) walks in profile along the front of the white-clothed table carrying the scrapbook out in both hands, the appraiser
   // waiting behind it smiling (the pill ANTIQUES ROADSHOW / PHOENIX, 1997); round 3 group 4: was front-on at the table at chest height
-  road: (s, f) => { const A0 = R(0.0, 0, 2.4), k = u01(s, f), x = 1.9 - 1.1 * k, G0 = R(x, 0, 0.8);
-    const cam = line(s, f, R(0.2, 1.8, -5.9), R(-0.2, 1.75, 1.6), 0.3, 66);
-    const bk = add(G0, -0.32, 1.0, 0.0), c1 = add(bk, 0.1, -0.13, 0), c2 = add(bk, -0.08, -0.13, 0);
+  road: (s, f) => { const A0 = R(-0.7, 0, 2.4), k = u01(s, f), x = 0.85 - 0.4 * k, G0 = R(x, 0, 0.7);
+    // quick-fix: nearer and lower, the guest a third of the frame tall, the table top near the middle, both hands under the book
+    const cam = line(s, f, R(0.15, 1.1, -3.4), R(0.05, 0.9, 1.6), 0.3, 56);
+    const bk = add(G0, -0.32, 1.0, 0.0), c1 = add(bk, 0.07, -0.14, 0), c2 = add(bk, -0.05, -0.14, 0);
     return { light: "hall", dof: 0.03, focus: head(G0), cam,
       people: [P("apprA", A0, "smile", -0.3, { heading: toCam(cam, A0) }), P("guest", G0, "smile", 0, { side: { phase: ph(f, 0.02), mirror: true, stride: 0.8, carry: c1, carry2: c2 } })],
-      cards: [{ kind: "book", p: bk, spin: 0, s: 0.6 }], fg: [fgAt(cam, "books", 3.4, -0.35, 0.3), fgAt(cam, "books", 3.3, 0.75, -0.4)],
+      cards: [{ kind: "book", p: bk, spin: 0, s: 0.6 }], fg: [fgAt(cam, "books", 3.4, -0.35, 0.3), fgAt(cam, "books", 3.3, 0.75, -0.4), fgAt(cam, "books", 2.35, 0.25, 0.2)],
       subjects: [["the guest", head(G0), 0.25], ["the appraiser", head(A0), 0.25], ["the scrapbook", bk, 0.05]] }; },
   // The appraisers huddled backstage...: backstage among road cases, the appraiser holds the scrapbook open; two colleagues
   // lean in either side, side-on, pointing at it
-  huddle: (s, f) => { const A0 = R(0.0, 0, 2.0), B0 = R(-0.5, 0, 1.75), C0 = R(0.5, 0, 1.75);
+  huddle: (s, f) => { const A0 = R(0.0, 0, 2.0), B0 = R(-0.52, 0, 1.75), C0 = R(0.52, 0, 1.75);
     const cam = std(s, f, A0, 0.0, 3.9, 0.3);
     const h = heldT(cam, A0, "book", HOLD, 0.8);
     return { light: "back", dof: 0.04, focus: h.card.p, cam, fg: [fgAt(cam, "books", 3.2, -0.4, 0.3), fgAt(cam, "books", 3.1, 0.8, -0.5)],
@@ -394,10 +399,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // has said it's not for sale.: back home by the tree, the guest holds the scrapbook open, his mother beside him, both
   // smiling (the pill NOT FOR SALE)
   sale: (s, f) => { const G0 = R(-0.35, 0, 1.9), Mo = R(-1.15, 0, 1.8);
-    const cam = line(s, f, R(-1.5, 1.5, -1.7), R(-0.75, 1.0, 1.9), 0.3);
-    const h = heldT(cam, G0, "book", HOLD, 0.8);
-    return { light: "home", dof: 0.04, focus: head(G0), cam,
-      people: [P("mom", Mo, "smile", -0.3, { heading: toCam(cam, Mo) }), P("guest", G0, "smile", 0, { heading: toCam(cam, G0), hw: h.hw })], cards: [h.card], grips: h.grips,
+    // quick-fix: the other side and higher: the mother hugs the closed-up scrapbook to her chest while her son shakes his head (was the guest holding the open book front-on, same as #26)
+    const cam = line(s, f, R(1.3, 2.2, -1.9), R(-0.75, 1.15, 1.9), 0.3);
+    const h = heldT(cam, Mo, "book", HOLD, 0.8);
+    return { light: "home", dof: 0.04, focus: head(G0), cam, fg: [fgAt(cam, "books", 3.9, -0.5, 0.3), fgAt(cam, "books", 3.6, 0.8, -0.4)],
+      people: [P("mom", Mo, "smile", -0.3, { heading: toCam(cam, Mo), hw: h.hw }), P("guest", G0, "firm", 0, { heading: toCam(cam, G0), headTilt: 0.12 })], cards: [h.card], grips: h.grips,
       subjects: [["the guest", head(G0), 0.25], ["the mother", head(Mo), 0.25], ["the scrapbook", h.card.p, 0.05]] }; },
   // Merry Christmas. What's the one thing your family would never sell?: the living room, the tree at screen left; the mother
   // and her son shoulder to shoulder right of middle, smiling at us (the end card: the mascot walks in at the left and smacks
@@ -416,13 +422,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
  *  aim up or down, z widens the lens */
 const TRIM: Record<string, { dx?: number; dy?: number; sy?: number; z?: number; like?: string[] }> = {
   paper: { dy: 0.12, z: 1.06 }, virg: { dy: 0.1 }, friends: { dx: 0.1, dy: 0.05, z: 1.48 }, papa: { dx: 0.15, z: 1.12 }, church: { z: 1.25 }, asking: { dx: 0.18 },
-  ran: { dy: 0.16 }, said: { dx: -0.1 }, reprint: { dy: 0.15 }, 
-  huddle: { dx: 0.1, z: 1.25 }, sale: { dx: 0.1, dy: 0.15, z: 1.12 }
+  ran: { }, said: { dx: -0.1 }, reprint: { dy: 0.0 }, 
+  huddle: { dx: 0.1, z: 1.4 }, column: { dy: -0.1 }, sale: { dx: 0.1, dy: 0.15, z: 1.12 }
 };
 /** `sy`: slide the whole picture DOWN by this fraction of the screen's height (the aim goes up), so the feet sit near 82-86 %
  *  and the bottom fifth is not bare floor (round 2, group 1). Added to the trims above. */
-const SY: Record<string, { sy: number; z?: number }> = { hookA: { sy: 0.05 }, hookB: { sy: 0.0 }, virg: { sy: 0.08 }, friends: { sy: 0.12, z: 0.95 }, papa: { sy: 0.05 },
-  checked: { sy: 0.12 }, said: { sy: 0.1 }, church: { sy: 0.07 }, yes: { sy: 0.1 }, back: { sy: 0.04 }, huddle: { sy: 0.06 } };
+const SY: Record<string, { sy: number; z?: number }> = { hookA: { sy: 0.05 }, hookB: { sy: 0.0 }, virg: { sy: 0.08 }, friends: { sy: -0.03, z: 0.95 }, papa: { sy: 0.05 },
+  checked: { sy: 0.02 }, said: { sy: 0.06 }, church: { sy: 0.07 }, yes: { sy: 0 }, back: { sy: 0.04 }, huddle: { sy: 0.06 } };
 const trim = (st: St3, g: string): St3 => { const t = TRIM[g] ?? {}, y = SY[g]; if (!TRIM[g] && !y) return st; const c = st.cam, r = camRight(c), dx = t.dx ?? 0;
   const fov = c.fov * (t.z ?? 1) * (y?.z ?? 1), d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]);
   const pos = add(c.pos, r[0] * dx, 0, r[2] * dx), look = add(c.look, r[0] * dx, (t.dy ?? 0) + (y ? y.sy * 2 * d * Math.tan((fov * PI) / 360) : 0), r[2] * dx);
