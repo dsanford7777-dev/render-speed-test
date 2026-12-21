@@ -32,12 +32,32 @@ export const planTex = () => ctex("plyPlan", 560, 420, (g) => {
   g.strokeStyle = "#a8322a"; g.lineWidth = 7; g.beginPath(); g.moveTo(440, 120); g.quadraticCurveTo(400, 180, 340, 232); g.stroke(); g.beginPath(); g.moveTo(340, 232); g.lineTo(368, 226); g.moveTo(340, 232); g.lineTo(350, 206); g.stroke();
 });
 
-/** the carved date: "1620" cut into the stone (a dark recess with a pale lit lower lip on each stroke), on a clear ground; `n`
+/** the carved date: "1620" cut INTO the stone: a mid-dark recess floor, a deep shadow along each stroke's top and left inner edge
+ *  (the wall turned from the light) and a pale lit strip along its bottom and right inner edge; the stone around is bare. `n`
  *  digits cut so far (0..4) */
-export const carveTex = (n: number) => ctex("plyCarve" + n, 512, 200, (g) => {
-  g.clearRect(0, 0, 512, 200); const s = "1620".slice(0, n);
-  g.font = "bold 170px Georgia, 'DejaVu Serif', serif"; g.textAlign = "left"; g.textBaseline = "middle";
-  const x0 = 256 - g.measureText("1620").width / 2;
-  g.fillStyle = "rgba(230,224,210,0.9)"; g.fillText(s, x0 + 3, 108);
-  g.fillStyle = "rgba(38,34,30,0.95)"; g.fillText(s, x0, 102);
+export const carveTex = (n: number) => ctex("plyCarveB" + n, 512, 200, (g) => {
+  const W = 512, H = 200, s = "1620".slice(0, n), font = "bold 168px Georgia, 'DejaVu Serif', serif";
+  const mk = () => { const c = document.createElement("canvas"); c.width = W; c.height = H; return c; };
+  const glyph = (c: CanvasRenderingContext2D, col: string, dx: number, dy: number) => { c.font = font; c.textAlign = "left"; c.textBaseline = "middle"; c.lineJoin = "round"; c.lineWidth = 7; c.fillStyle = col; c.strokeStyle = col;
+    const x0 = 256 - c.measureText("1620").width / 2; c.strokeText(s, x0 + dx, 104 + dy); c.fillText(s, x0 + dx, 104 + dy); };
+  g.clearRect(0, 0, W, H); glyph(g, "rgb(106,100,92)", 0, 0);
+  // top-left wall in shadow: the glyph minus the glyph pushed 8 px down-right
+  const d = mk(), dc = d.getContext("2d")!; glyph(dc, "rgb(30,27,24)", 0, 0); dc.globalCompositeOperation = "destination-out"; glyph(dc, "#000", 9, 9);
+  g.globalCompositeOperation = "source-atop"; g.drawImage(d, 0, 0);
+  // bottom-right wall lit: the glyph minus the glyph pushed 5 px up-left
+  const l = mk(), lc = l.getContext("2d")!; glyph(lc, "rgb(224,218,203)", 0, 0); lc.globalCompositeOperation = "destination-out"; glyph(lc, "#000", -7, -7);
+  g.drawImage(l, 0, 0); g.globalCompositeOperation = "source-over";
+});
+
+/** the 1867 canopy's granite: big dressed blocks (courses 0.9 m high, blocks 1.8-2.4 m long) with thin soft joints, soft mottling and
+ *  a fine speckle, on a 3.6 m square tile: one joint per man's height, never a brick pattern */
+export const canopyStoneTex = () => ctex("plyCanStone", 512, 512, (g, r) => {
+  const PX = 512 / 3.6, ch = 0.9 * PX; g.fillStyle = "#bcb7ab"; g.fillRect(0, 0, 512, 512);
+  for (let y = 0, row = 0; y < 512; y += ch, row++) { let x = -((row * 83) % 150);
+    while (x < 512) { const bw = (1.8 + r() * 0.6) * PX, t = (r() - 0.5) * 0.07, v = Math.round(188 + 255 * t * 0.3);
+      g.fillStyle = `rgb(${v},${v - 3},${v - 10})`; g.fillRect(x, y, bw, ch);
+      g.fillStyle = "rgba(92,88,82,0.38)"; g.fillRect(x - 1, y, 3, ch); x += bw; }
+    g.fillStyle = "rgba(92,88,82,0.38)"; g.fillRect(0, y - 1, 512, 3); }
+  for (let k = 0; k < 70; k++) { g.fillStyle = `rgba(${r() < 0.5 ? "120,114,106" : "236,230,218"},${0.05 + r() * 0.06})`; g.beginPath(); g.ellipse(r() * 512, r() * 512, 20 + r() * 50, 12 + r() * 30, r() * 3, 0, 6.3); g.fill(); }
+  for (let k = 0; k < 5200; k++) { g.fillStyle = r() < 0.5 ? "rgba(70,66,60,0.2)" : "rgba(255,255,255,0.2)"; g.fillRect(r() * 512, r() * 512, 2, 2); }
 });

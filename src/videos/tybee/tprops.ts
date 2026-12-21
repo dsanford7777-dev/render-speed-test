@@ -9,9 +9,9 @@ import { buildProp as lnProp, FgKind as LnKind } from "../lincoln/props";
 import { buildB47, buildF86, buildMk15, buildChute, buildWingOut, buildMask, buildLaunch, buildSkiff } from "./jets";
 import { dialTex, jarTex, boardTex, plaqueTex } from "./tpaint";
 
-export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "b47x" | "elights" | "b47dx" | "wingout" | "omask" | "debris" | "oats" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "geiger" | "shovel" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "boatwake" | "odesk" | "flag" | "typer" | "depth" | "plaque";
+export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "b47x" | "elights" | "b47dx" | "wingout" | "omask" | "debris" | "scrap" | "oats" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "geiger" | "shovel" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "boatwake" | "odesk" | "flag" | "typer" | "depth" | "plaque";
 export type FgKind = TyKind | LnKind;
-const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "b47x", "elights", "b47dx", "wingout", "omask", "debris", "oats", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "geiger", "shovel", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "boatwake", "odesk", "flag", "typer", "depth", "plaque"]);
+const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "b47x", "elights", "b47dx", "wingout", "omask", "debris", "scrap", "oats", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "geiger", "shovel", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "boatwake", "odesk", "flag", "typer", "depth", "plaque"]);
 
 const soft = (key: string, inner: string, outer: string) => ctex(key, 128, 128, (g) => { g.clearRect(0, 0, 128, 128); const gr = g.createRadialGradient(64, 64, 6, 64, 64, 64); gr.addColorStop(0, inner); gr.addColorStop(1, outer); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
 /** a foam ring: a soft broken white band (noise breaks, never dashes round the angle) */
@@ -38,6 +38,15 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
       .map((a) => [...a, 0, 0, 0] as [number, number, number, number, number, number, number, number, number]);
     pts.forEach(([x, y, z, sz, r1, r2], i) => { const t = new THREE.Shape([new THREE.Vector2(0, 0), new THREE.Vector2(sz, sz * 0.15), new THREE.Vector2(sz * 0.35, sz * 0.8)]); const m = new THREE.Mesh(new THREE.ShapeGeometry(t), i % 3 ? mm : dm);
       m.position.set(x, y, z); m.rotation.set(r1 * 3, r2 * 3, i); g.add(m); });
+    return g; }
+  if (kind === "scrap") { // one torn piece of skin or spar (w = its shape, 1-9): an irregular, bent, many-cornered sliver about 1 m long, never a clean triangle
+    let r = 31 + 17 * (w0 || 1); const rnd = () => { r = (r * 16807) % 2147483647; return r / 2147483647; };
+    const n = 6 + Math.floor(rnd() * 3), len = 0.7 + rnd() * 0.5, wid = 0.16 + rnd() * 0.22, ptsA: THREE.Vector2[] = [];
+    for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2 + (rnd() - 0.5) * 0.5, rad = 0.55 + rnd() * 0.6; ptsA.push(new THREE.Vector2(Math.cos(a) * rad * len * 0.5, Math.sin(a) * rad * wid)); }
+    const sh = new THREE.Shape(ptsA), geo = new THREE.ShapeGeometry(sh), pos = geo.attributes.position;
+    for (let i = 0; i < pos.count; i++) pos.setZ(i, (pos.getX(i) * 0.32) * (rnd() > 0.5 ? 1 : 0.6) + (rnd() - 0.5) * 0.05); // bent along its length, a little crumpled
+    geo.computeVertexNormals();
+    g.add(new THREE.Mesh(geo, M(w0 % 3 === 0 ? "tyScrapD" : "tyScrap", w0 % 3 === 0 ? "#7c808a" : "#c8ccd2", { side: THREE.DoubleSide })));
     return g; }
   if (kind === "oats") { // a patch of sea oats on the dune (w = width, default 9 m): clumps of tall blades, taller than wide, sunk in the sand
     const W = w0 || 9, gm = M("tyOatsP", "#8e9a58", { side: THREE.DoubleSide }), gm2 = M("tyOatsP2", "#b4ae68", { side: THREE.DoubleSide }); let r = 7;

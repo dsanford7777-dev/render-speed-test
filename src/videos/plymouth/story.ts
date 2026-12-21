@@ -357,46 +357,62 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("harlow", Hw, "smile", 0, { heading: PI, y0: 0.43 })],
       fg: [{ kind: "rockStep", p: D }, { kind: "chips", p: Tn(HOUSE.x - 0.9, 0, HOUSE.z - 1.0) }, { kind: "chips", p: Tn(HOUSE.x + 0.8, 0, HOUSE.z - 1.5) }, { kind: "pebbles", p: Tn(HOUSE.x - 0.3, 0, HOUSE.z - 2.9), w: 2, s: 0.4 }, { kind: "pebbles", p: Tn(HOUSE.x + 0.5, 0, HOUSE.z - 2.2), w: 5, s: 0.4 }, { kind: "pebbles", p: Tn(HOUSE.x - 0.4, 0, HOUSE.z - 3.8), w: 8, s: 0.4 }, { kind: "pebbles", p: Tn(HOUSE.x + 0.3, 0, HOUSE.z - 4.7), w: 11, s: 0.45 }, { kind: "pebbles", p: Tn(HOUSE.x - 0.5, 0, HOUSE.z - 5.4), w: 14, s: 0.45 }, { kind: "chips", p: Tn(HOUSE.x - 0.2, 0, HOUSE.z - 4.1) }, { kind: "chips", p: Tn(HOUSE.x + 0.9, 0, HOUSE.z - 3.2) }],
       subjects: [["the doorstep", add(D, 0, 0.43, -0.12), 0.3], ["the woman", head(Hw), 0.25]] }; },
-  // In 1880, the top half was hauled back: the shore with the granite canopy standing over the bottom half; two workmen lead the
-  // carriage with the top half on it toward it (pill 1880)
-  back: (s, f) => { const u = u01(s, f), cx = 5.4 - 0.9 * u, Cz = 3.6, W1 = SG(cx - 1.0, Cz - 1.15), p2 = ph(f, 0.05);
-    const cam = move({ pos: Sh(5.0, 2.0, -6.4), look: Sh(3.6, 1.5, 5.0) }, { pos: Sh(4.9, 2.0, -6.1), look: Sh(3.6, 1.5, 5.0) }, f, s.a, s.b);
-    return { light: "shore", canopy: true, dof: 0.01, focus: SG(cx, Cz), cam: { ...cam, fov: 54 },
-      people: [P("worker", W1, "set", 0, { side: { phase: p2, mirror: true, stride: 0.6, carry: add(W1, -0.1, 0.88, 0.4) } })],
-      fg: [{ kind: "rockBot", p: R0 }, { kind: "cart", p: SG(cx, Cz), yaw: PI }, { kind: "rockChunk", p: add(SG(cx, Cz), 0, 0.77, 0), s: 0.9 }],
-      wholes: [canopyBox], crop: ["the canopy"],
-      subjects: [["the carriage", add(SG(cx, Cz), 0, 1.2, -0.8), 0.3], ["the workman", head(W1), 0.25]] }; },
-  // ...and reunited with the bottom on the shore.: under the canopy the top half settles back onto the bottom half, two workmen
-  // easing it down with levers
-  reunite: (s, f) => { const k = smooth(clamp01((f - s.a) / 40)), W1 = SG(1.6, 7.0), C1 = SG(-1.15, 7.0);
-    const cam = move({ pos: Sh(-0.5, 2.2, -0.2), look: Sh(0.0, 0.95, 8.0) }, { pos: Sh(-0.45, 2.2, 0.1), look: Sh(0.0, 0.95, 8.0) }, f, s.a, s.b);
-    return { light: "shore", canopy: true, dof: 0.01, focus: R0, cam: { ...cam, fov: 55 },
-      people: [P("worker", W1, "set", 0, { side: { phase: 0, mirror: true, stand: true, carry: add(W1, -0.45, 0.95, 0), carry2: add(W1, -0.35, 0.9, 0.1) } }), P("carver", C1, "set", 0, { side: { phase: 0, mirror: false, stand: true, carry: add(C1, 0.45, 0.95, 0), carry2: add(C1, 0.35, 0.9, 0.1) } })],
-      fg: [{ kind: "rockBot", p: R0 }, { kind: "rockTop", p: add(R0, 0, ROCK.cut + 0.005 + 0.25 * (1 - k), 0) },
-        { kind: "lever", p: add(W1, -0.6, 0.75, 0), yaw: 0, roll: 0.25 }, { kind: "lever", p: add(C1, 0.6, 0.75, 0), yaw: 0, roll: -0.25 }],
-      wholes: [rockBox(R0, ROCK.h + 0.3)],
-      subjects: [["the Rock", add(R0, 0, 0.9, -1.0), 0.3], ["the workman", head(W1), 0.25], ["the stonecutter", head(C1), 0.25]] }; },
-  // And they carved a date into it: 1620.: the stonecutter kneels at the Rock's face with mallet and chisel; the digits appear one
-  // by one: 1620 (pill CARVED IN 1880; the carving says the date)
+  // In 1880, the top half was hauled back: a team of oxen draws the heavy carriage (the top half on it) along the beach toward us; a
+  // workman leads them with a hand on the yoke, a second pushes at the tail; the water behind (pill 1880). The canopy is out of frame
+  back: (s, f) => { const u = u01(s, f), X0 = 10.9 - 0.9 * u, Z = 2.6, p2 = ph(f, 0.06), M1 = SG(X0 - 5.35, Z - 1.4);
+    const cam = move({ pos: Sh(-1.4, 1.5, -2.4), look: Sh(7.2, 0.15, 3.0) }, { pos: Sh(-1.2, 1.5, -2.2), look: Sh(7.2, 0.15, 3.0) }, f, s.a, s.b);
+    const yoke: V3 = add(SG(X0 - 5.0, Z - 0.95), 0, 1.36, 0), pb = (x: number, z: number, w: number): { kind: string; p: V3; w: number; s: number } => ({ kind: "pebbles", p: SG(x, z), w, s: 0.5 });
+    return { light: "shore", dof: 0.01, focus: SG(X0 - 2.5, Z), cam: { ...cam, fov: 62 },
+      people: [P("worker", M1, "set", 0, { side: { phase: p2, mirror: true, stride: 0.6, carry: yoke } })],
+      fg: [{ kind: "cart", p: SG(X0, Z), yaw: PI }, { kind: "rockChunk", p: add(SG(X0, Z), 0, 0.77, 0), s: 0.9 }, { kind: "oxen", p: SG(X0 - 3.9, Z), yaw: PI },
+        pb(2.6, -0.4, 3), pb(4.6, 0.2, 6), pb(1.2, 0.6, 9), pb(5.8, -1.0, 12), pb(3.4, 1.0, 15), pb(0.4, -0.8, 18)],
+      grips: [yoke], likeOk: ["the carriage"],
+      wholes: [["the carriage", SG(X0 - 5.8, Z - 1.4), add(SG(X0 + 1.45, Z + 1.0), 0, 2.2, 0)]],
+      subjects: [["the carriage", add(SG(X0, Z), 0, 1.2, -0.8), 0.3], ["the workman", head(M1), 0.25]] }; },
+  // ...and reunited with the bottom on the shore.: from the east side, low, through the arch: the top half is eased down onto the
+  // bottom half with two levers, one from each side, whose iron tips are under its lip; the gap closes and a cement joint shows
+  reunite: (s, f) => { const k = smooth(u01(s, f)), g = 0.25 * (1 - k), yT = R0[1] + ROCK.cut + 0.02 + g * 0.5, WS = SG(0.45, R0[2] - 1.5), WN = SG(-0.45, R0[2] + 1.5);
+    const cam = move({ pos: Sh(10.4, 1.3, R0[2] + 1.1), look: Sh(0.0, 0.5, R0[2] - 0.1) }, { pos: Sh(9.8, 1.3, R0[2] + 1.0), look: Sh(0.0, 0.5, R0[2] - 0.1) }, f, s.a, s.b);
+    const lv = (T: V3, H: V3) => { const d = [T[0] - H[0], T[1] - H[1], T[2] - H[2]], l = Math.hypot(d[0], d[1], d[2]), n = d.map((x) => x / l), c: V3 = [T[0] - n[0] * 1.2, T[1] - n[1] * 1.2, T[2] - n[2] * 1.2];
+      return { kind: "lever", p: c, yaw: Math.atan2(-n[2], n[0]), roll: Math.asin(n[1]) }; };
+    const out = 0, TS: V3 = [WS[0] + 0.1, yT, R0[2] - 0.62 - out], TN: V3 = [WN[0] + 0.1, yT, R0[2] + 0.62 + out];
+    const hand = (T: V3, W: V3, up: number): V3 => [W[0] + 0.1, W[1] + 0.98 + up * 0.5, W[2] - Math.sign(W[2] - T[2]) * 0.12 - Math.sign(W[2] - T[2]) * -0.0 + (up ? Math.sign(W[2] - T[2]) * 0.14 : 0)];
+    const H1 = hand(TS, WS, 0), H1b = hand(TS, WS, 0.3), H2 = hand(TN, WN, 0), H2b = hand(TN, WN, 0.3);
+    return { light: "shore", canopy: true, flatSun: true, dof: 0.01, focus: R0, cam: { ...cam, fov: 58 },
+      people: [P("worker", WS, "set", 0, { side: { phase: 0, mirror: true, stand: true, carry: H1, carry2: H1b } }), P("carver", WN, "set", 0, { side: { phase: 0, mirror: false, stand: true, carry: H2, carry2: H2b } })],
+      fg: [{ kind: "rockBot", p: R0 }, { kind: "rockTop", p: add(R0, 0, ROCK.cut + 0.005 + g, 0) }, ...(k > 0.96 ? [{ kind: "seam", p: R0 }] : []), lv(TS, H1), lv(TN, H2),
+        ...[[3.6, 1.0, 3], [4.6, -1.1, 6], [5.6, 0.2, 9], [6.6, 1.4, 12], [7.4, -0.9, 15], [4.0, 2.6, 18], [6.0, -2.4, 21], [3.4, -2.2, 24], [7.2, 2.2, 27]].map(([dx, dz, w]) => ({ kind: "pebbles", p: SG(dx, R0[2] + dz), w, s: 0.5 })),
+        ...[[3.4, 0.2], [4.4, -0.6], [5.2, 1.2], [3.0, -1.4]].map(([dx, dz]) => ({ kind: "chips", p: SG(dx, R0[2] + dz) }))],
+      grips: [H1, H1b, H2, H2b],
+      wholes: [rockBox(R0, ROCK.h + 0.3)], crop: ["the canopy"], likeOk: ["the canopy"],
+      subjects: [["the Rock", add(R0, 1.2, 0.7, 0), 0.3], ["the workman", head(WS), 0.25], ["the stonecutter", head(WN), 0.25]] }; },
+  // And they carved a date into it: 1620.: close and low, just outside the front arch: the stonecutter kneels at the Rock's face, a
+  // chisel on the stone in one hand and a mallet in the other; the digits are cut one by one (pill CARVED IN 1880)
   carve: (s, f) => { const n = 1 + Math.min(3, Math.floor(3 * clamp01((f - s.a) / Math.max(1, G("1620") - s.a)))), tap = Math.abs(Math.sin((f - s.a) * 0.5));
-    // the chisel sits on the digit being cut (the decal is turned to face us: its first digit is at world +x); the carver
-    // kneels just to its left, so his reach stays short
-    const dx = 0.222 - 0.148 * (n - 1), C1 = SG(dx - 0.5, 6.95);
-    const ch: V3 = Sh(dx, R0[1] + 0.5, 7.22), ml: V3 = add(ch, -0.22, 0.05 + 0.08 * tap, -0.06);
-    const cam = move({ pos: Sh(-1.8, 1.5, 0.8), look: Sh(0.2, 0.7, 7.3) }, { pos: Sh(-1.75, 1.5, 1.1), look: Sh(0.2, 0.7, 7.3) }, f, s.a, s.b);
-    return { light: "shore", canopy: true, dof: 0.02, focus: R0, cam,
-      people: [P("carver", C1, "set", 0, { side: { phase: 0, mirror: false, kneel: true, carry: ch, carry2: ml } })],
-      fg: [{ kind: "rock1620", p: R0, w: n }, { kind: "chisel", p: ch, yaw: 0, roll: 0.2 }, { kind: "mallet", p: ml, yaw: 0, roll: -0.5 }],
-      wholes: [rockBox()], crop: ["the Rock"], likeOk: ["the Rock"],
-      subjects: [["the date", add(R0, 0, 0.5, -0.95), 0.2], ["the stonecutter", head(C1, 1.1), 0.25]] }; },
-  // 260 years after the landing.: the canopy on the shore, the dated Rock under it, a couple of 1880 visitors looking at it
-  after: (s, f) => { const Vm = SG(1.15, 6.3), Vw = SG(1.75, 5.9);
-    const cam = move({ pos: Sh(3.4, 1.9, -0.6), look: Sh(0.6, 1.9, 8.2) }, { pos: Sh(3.2, 1.9, -0.3), look: Sh(0.6, 1.9, 8.2) }, f, s.a, s.b);
-    return { light: "shore", canopy: true, dof: 0.01, focus: R0, cam: { ...cam, fov: 54 },
-      people: [P("vman", Vm, "smile", 0.4, { heading: PI - 0.6 }), P("vwoman", Vw, "smile", 0.4, { heading: PI - 0.6 })],
-      fg: [{ kind: "rock1620", p: R0, w: 4 }],
-      wholes: [canopyBox], crop: ["the canopy"], likeOk: ["the canopy"],
-      subjects: [["the dated Rock", add(R0, 0, 0.5, -0.95), 0.3], ["the visitor", head(Vm), 0.25]] }; },
+    // the digits sit on the bottom half's flat front, one pitch (0.12 m) apart, the first at world +x (screen left); the chisel's blade is on the digit being
+    // cut, its butt up and back toward the carver (kneeling just right of it on screen), the mallet raised over the butt
+    const pp = 3 * clamp01((f - s.a) / Math.max(1, G("1620") - s.a)), fl = Math.floor(Math.min(pp, 2.999)), dxs = 0.18 - 0.12 * (fl + smooth(clamp01((pp - fl - 0.75) / 0.25)) * (pp >= 3 ? 0 : 1)), dx = pp >= 3 ? 0.18 - 0.36 : dxs, dir: V3 = [0.85, -0.25, 0.45], dl = Math.hypot(...dir), dn: V3 = [dir[0] / dl, dir[1] / dl, dir[2] / dl];
+    const T: V3 = [R0[0] + dx, R0[1] + 0.4, R0[2] - 0.82], B: V3 = [T[0] - dn[0] * 0.43, T[1] - dn[1] * 0.43, T[2] - dn[2] * 0.43], C1 = SG(B[0] - 0.42, B[2] - 0.35);
+    const hd: V3 = add(B, 0.0, 0.1 + 0.12 * tap, -0.06), ml: V3 = add(hd, -0.36 * Math.cos(0.8), -0.36 * Math.sin(0.8), 0), hg: V3 = add(B, -dn[0] * -0.1, -dn[1] * -0.1, -dn[2] * -0.1);
+    const cx = (dx - 0.18) * 0.55 - 0.3, cam = move({ pos: Sh(-0.9 + cx, 0.45, R0[2] - 5.3), look: Sh(0.0 + cx, 0.32, R0[2] - 0.4) }, { pos: Sh(-0.8 + cx, 0.45, R0[2] - 4.9), look: Sh(0.0 + cx, 0.32, R0[2] - 0.4) }, f, s.a, s.b);
+    const px = (x: number, z: number, w: number): { kind: string; p: V3; w: number; s: number } => ({ kind: "pebbles", p: SG(x, z), w, s: 0.5 }), ck = (x: number, z: number): { kind: string; p: V3 } => ({ kind: "chips", p: SG(x, z) });
+    return { light: "shore", canopy: true, flatSun: true, dof: 0.02, focus: R0, cam: { ...cam, fov: 54 },
+      people: [P("carver", C1, "set", 0, { side: { phase: 0, mirror: false, kneel: true, carry: hg, carry2: ml } })],
+      fg: [{ kind: "rock1620", p: R0, w: n }, { kind: "chisel", p: B, yaw: Math.atan2(-dn[2], dn[0]), roll: Math.asin(dn[1]) }, { kind: "mallet", p: ml, yaw: 0, roll: 0.8 }, { kind: "chips", p: add(T, 0.02, 0.05, -0.16), w: 1 },
+        ck(0.1, R0[2] - 1.2), ck(0.7, R0[2] - 1.7), ck(-0.5, R0[2] - 2.0), ck(0.3, R0[2] - 2.6), ck(-0.8, R0[2] - 3.1), ck(1.0, R0[2] - 3.4),
+        px(0.4, R0[2] - 1.5, 3), px(-1.4, R0[2] - 2.2, 6), px(1.5, R0[2] - 2.4, 9), px(-0.2, R0[2] - 3.2, 12), px(0.9, R0[2] - 4.0, 15), px(-1.6, R0[2] - 3.9, 18)],
+      grips: [hg, ml],
+      wholes: [rockBox()], crop: ["the Rock", "the canopy"], likeOk: ["the Rock"],
+      subjects: [["the date", add(R0, 0, 0.4, -0.95), 0.2], ["the stonecutter", head(C1, 1.0), 0.25]] }; },
+  // 260 years after the landing.: from the front-east, a little higher, mid-distance: the Rock with its date under the front arch,
+  // a couple of 1880 visitors beside it, looking at it
+  after: (s, f) => { const Vm = SG(0.85, 3.7), Vw = SG(1.5, 3.4), px = (x: number, z: number, w: number): { kind: string; p: V3; w: number; s: number } => ({ kind: "pebbles", p: SG(x, z), w, s: 0.5 });
+    const cam = move({ pos: Sh(1.0, 2.1, -3.8), look: Sh(0.2, 0.35, 8.2) }, { pos: Sh(0.9, 2.1, -3.2), look: Sh(0.2, 0.35, 8.2) }, f, s.a, s.b);
+    return { light: "shore", canopy: true, flatSun: true, dof: 0.01, focus: R0, cam: { ...cam, fov: 56 },
+      people: [P("vman", Vm, "smile", 0.4, { heading: PI + 0.9 }), P("vwoman", Vw, "smile", 0.4, { heading: PI + 0.9 })],
+      fg: [{ kind: "rock1620", p: R0, w: 4 }, px(0.6, 1.4, 3), px(2.2, 1.0, 6), px(-1.0, 1.8, 9), px(1.2, 0.0, 12), px(-0.4, -0.2, 15), px(2.4, 2.4, 18), px(-1.6, 0.8, 21), px(0.3, 2.8, 24)],
+      wholes: [], crop: ["the canopy"], likeOk: ["the canopy", "the Rock"],
+      subjects: [["the dated Rock", add(R0, 0, 0.4, -0.95), 0.3], ["the visitor", head(Vm), 0.25]] }; },
   // So did a Pilgrim ever really step on it? What do you think?: back to the Pilgrim beside the Rock on the open shore, friendly,
   // right of centre; the mascot walks in on the sand at the left and smacks Subscribe (the end card)
   end: (s, f) => { const Pg = SG(0.65, 5.9);
@@ -404,15 +420,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "shore", dof: 0.01, focus: head(Pg), cam,
       people: [P("pilgrim", Pg, "smile", 0.3, { heading: PI })],
       fg: [{ kind: "rock", p: R0 }],
-      subjects: [["the Pilgrim", head(Pg), 0.25], ["the Rock", add(R0, -0.2, 0.9, -0.3), 0.3]] }; },
+      subjects: [["the Pilgrim", head(Pg), 0.25], ["the Rock", add(R0, -0.4, 0.95, -0.3), 0.3]] }; },
 };
 
 /** framing trims from the local framing check: dx slides the camera sideways (metres, + = to its right), dy moves only its
  *  aim up or down, z widens the lens */
 const TRIM: Record<string, { dx?: number; dy?: number; z?: number; like?: string[] }> = {
   hookA: { dy: 0.12, z: 1.2 }, hookB: { dy: -0.05 }, twomen: { z: 1.15 }, wharf: { dx: -0.6, like: ["the Rock"] }, elder: { dy: 0.3 },
-  bottom: { dy: 0.1 }, fell: { z: 1.25, dx: 0.4 }, parade: { like: ["Pilgrim Hall", "the carriage"] }, back: { z: 1.15, like: ["the canopy"] }, carve: { dy: -0.15, dx: 0.25 }, after: { dy: -1.0 }, chip: { like: ["the top half"] }, sign: { like: ["the Rock"] },
-  names: { z: 1.3 }, lift: { like: ["the Rock"] }, reunite: { like: ["the Rock"] }, pole: { like: ["the Rock's top half"] },
+  bottom: { dy: 0.1 }, fell: { z: 1.25, dx: 0.4 }, parade: { like: ["Pilgrim Hall", "the carriage"] }, chip: { like: ["the top half"] }, sign: { like: ["the Rock"] },
+  names: { z: 1.3 }, lift: { like: ["the Rock"] }, reunite: { like: ["the Rock"] }, pole: { like: ["the Rock's top half"] }, end: { dy: 0.12 },
 };
 const trim = (st: St3, g: string): St3 => { const t = TRIM[g]; if (!t) return st; const c = st.cam, r = camRight(c), dx = t.dx ?? 0;
   const pos = add(c.pos, r[0] * dx, 0, r[2] * dx), look = add(c.look, r[0] * dx, t.dy ?? 0, r[2] * dx);
