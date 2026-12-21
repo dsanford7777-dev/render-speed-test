@@ -167,8 +167,8 @@ export class HbWorld {
     if (set === "room") { const R = this.room, k = light as string, isCrypt = k.startsWith("crypt");
       for (const [kk, g] of Object.entries(R.dress)) g.visible = kk === k;
       R.plain.visible = k === "saloon" || k === "court" || k === "parlor"; R.stone.visible = k === "cell"; R.crypt.visible = isCrypt;
-      const dug = k === "crypt01"; R.floorWhole.visible = !dug; R.floorPit.visible = dug; R.pit.visible = dug; R.sarc.visible = !dug;
-      R.cage.visible = dug && !!st.cageIn; R.fill.visible = dug && (st.fill ?? 0) > 0.001;
+      const dug = k === "crypt01", pitOn = dug && !st.noPit; R.floorWhole.visible = !pitOn; R.floorPit.visible = pitOn; R.pit.visible = pitOn; R.sarc.visible = !dug;
+      R.cage.visible = pitOn && !!st.cageIn; R.fill.visible = pitOn && (st.fill ?? 0) > 0.001;
       const fh = Math.max(0.001, (st.fill ?? 0) * 1.0); R.fill.scale.y = fh; R.fill.position.y = -3.05 + fh / 2 + 0.0;
       { const fk = k === "cryptW" ? 0.38 : 1; R.floorWhole.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshLambertMaterial | undefined; if (m?.color) m.color.setScalar(fk); }); }
       R.ceilM.color.set(k === "cryptW" ? "#262631" : k === "cryptN" ? "#2c2c38" : "#c2b8a2");

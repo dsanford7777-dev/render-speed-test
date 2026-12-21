@@ -153,10 +153,10 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     for (const sx of [-1, 1]) b.add(B(sx * w * 0.46 - 0.01, h - 0.05, -0.026, sx * w * 0.46 + 0.01, h + 0.012, 0.026), fr);
     for (const sz of [-0.035, 0.035]) b.add(new THREE.TorusGeometry(0.085, 0.013, 8, 16, Math.PI).translate(0, h + 0.02, sz), hd);
     // tools stick out of the open mouth: a wooden hammer handle with a steel head, a steel chisel, a coil of rope on the lip
-    const wd = M("hbBagWood", "#9a6a3a"), steel = M("hbBagSteel", "#b4b8c0"), rope = M("hbBagRope", "#c8a870");
+    const wd = M("hbBagWood", "#9a6a3a"), steel = M("hbBagSteel", "#b4b8c0");
     { const hg = cyl(0.016, 0.016, 0.42, 0, 0, 0, 8); hg.rotateZ(0.32); hg.translate(-0.07, h + 0.17, 0); b.add(hg, wd); b.add(B(-0.2, h + 0.33, -0.03, -0.07, h + 0.41, 0.03), steel); }
     { const cg = cyl(0.012, 0.012, 0.36, 0, 0, 0, 8); cg.rotateZ(-0.36); cg.translate(0.06, h + 0.15, 0.01); b.add(cg, steel); }
-    b.add(new THREE.TorusGeometry(0.05, 0.016, 6, 14).rotateX(Math.PI / 2).translate(0.15, h + 0.04, 0), rope); }
+    }
   if (kind === "rug") { // a rug on the office floor, w wide and 1.13 w deep, a hair above the planks
     const d = w * 1.13; b.add(new THREE.PlaneGeometry(w, d).rotateX(-Math.PI / 2).translate(0, 0.012, 0), lam("hbRugM2", () => ({ map: rugTex() }))); }
   if (kind === "lamp") { // a street lamp: an iron post on a base, a glass globe
@@ -208,9 +208,10 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     b.add(cyl(0.05, 0.07, 0.06, 0, -0.1, 0, 12), tin); b.add(cyl(0.075, 0.075, 0.03, 0, -0.33, 0, 12), tin);
     for (const a of [0, 2.1, 4.2]) b.add(cyl(0.006, 0.006, 0.2, Math.sin(a) * 0.072, -0.22, Math.cos(a) * 0.072, 4), tin);
     const glass = new THREE.Mesh(new THREE.SphereGeometry(0.065, 14, 10).scale(1, 1.4, 1).translate(0, -0.22, 0), new THREE.MeshBasicMaterial({ color: "#ffd890" })); g.add(glass); }
-  if (kind === "trestle") { // a sawhorse: a plank top on splayed legs
-    b.add(B(-w / 2, 0.66, -0.06, w / 2, 0.72, 0.06), oak);
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const lg = new THREE.BoxGeometry(0.05, 0.72, 0.05); lg.rotateX(sz * 0.18); lg.translate(sx * (w / 2 - 0.1), 0.35, sz * 0.07); b.add(lg, dark); } }
+  if (kind === "trestle") { // a sawhorse: a thick plank top on four straight square legs with a cross rail (round 4: no splayed/V legs)
+    b.add(B(-w / 2, 0.64, -0.1, w / 2, 0.72, 0.1), oak);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.add(B(sx * (w / 2 - 0.1) - 0.035, 0, sz * 0.07 - 0.035, sx * (w / 2 - 0.1) + 0.035, 0.64, sz * 0.07 + 0.035), dark);
+    for (const sx of [-1, 1]) b.add(B(sx * (w / 2 - 0.1) - 0.02, 0.3, -0.09, sx * (w / 2 - 0.1) + 0.02, 0.36, 0.09), dark); }
   if (kind === "table") { // a round saloon table on a pedestal: a dark top, a turned post, a cross foot
     b.add(cyl(0.55, 0.55, 0.05, 0, 0.74, 0, 24), dark); b.add(cyl(0.06, 0.08, 0.7, 0, 0.37, 0, 10), dark);
     for (const a of [0, Math.PI / 2]) { const f = new THREE.BoxGeometry(0.9, 0.06, 0.08); f.rotateY(a); f.translate(0, 0.03, 0); b.add(f, dark); } }
@@ -245,11 +246,17 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     // the chute slopes down toward the lip along local -z (its far end higher), the stream is a fat lumpy column of wet grey concrete with a
     // heap where it lands
     const L = w0 || 3.0, wet = M("lnWetConc", "#6f737a"), wet2 = M("lnWetConc2", "#868a92");
-    // one smooth stream: narrow where it leaves the chute, sagging fatter as it falls, flaring into a wide flat pool where it lands
-    b.add(cyl(0.13, 0.22, L, 0, -L / 2, 0, 18), wet);
-    const sag = new THREE.SphereGeometry(0.3, 14, 10); sag.scale(1, 1.6, 1); sag.translate(0, -L * 0.62, 0); b.add(sag, wet);
-    b.add(cyl(0.2, 0.62, 0.45, 0, -L + 0.22, 0, 20), wet);
-    const pool = new THREE.SphereGeometry(1.0, 22, 8); pool.scale(0.95, 0.07, 0.62); pool.translate(0, -L + 0.03, 0); b.add(pool, wet2);
+    // round 4: a thin stream that arcs out of the chute and breaks into a wide, lumpy, rippled grey puddle (glossy wet tint)
+    const wet3 = M("lnWetConc3", "#a4aab2"), zAt = (t: number) => 0.32 * Math.sin(t * Math.PI / 2);
+    { const pts: THREE.Vector3[] = []; for (let i = 0; i <= 12; i++) { const t = i / 12; pts.push(new THREE.Vector3(0.035 * Math.sin(t * 9), -t * L, zAt(t))); }
+      b.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.1, 12, false), wet3); }
+    const zL = zAt(1), pool = new THREE.SphereGeometry(1.0, 24, 8); pool.scale(1.5, 0.08, 1.05); pool.translate(0, -L + 0.05, zL); b.add(pool, wet2);
+    for (const [dx, dz, sx, sz, hy] of [[-0.9, 0.6, 0.7, 0.55, 0.07], [0.95, -0.3, 0.8, 0.55, 0.06], [-0.3, -0.7, 0.6, 0.45, 0.06], [1.2, 0.7, 0.5, 0.4, 0.06]]) {
+      const lb = new THREE.SphereGeometry(1.0, 16, 8); lb.scale(sx, hy, sz); lb.translate(dx, -L + 0.07, zL + dz); b.add(lb, wet); }
+    // the slurry heaps up over the coffin's foot (toward +z) and slumps in lumps
+    for (const [dx, dz, sx, sz, hy] of [[0, 1.15, 0.95, 0.7, 0.5], [-0.35, 1.6, 0.6, 0.45, 0.4], [0.4, 1.7, 0.55, 0.4, 0.35], [0, 0.45, 0.5, 0.4, 0.3]]) {
+      const lb = new THREE.SphereGeometry(1.0, 18, 10); lb.scale(sx, hy, sz); lb.translate(dx, -L + 0.05, zL + dz); b.add(lb, wet2); }
+    const mound = new THREE.SphereGeometry(0.4, 14, 8); mound.scale(1, 0.4, 1); mound.translate(0, -L + 0.1, zL); b.add(mound, wet3);
     const ch = new THREE.BoxGeometry(0.5, 0.07, 1.1); ch.translate(0, -0.04, -0.55); ch.rotateX(0.5); b.add(ch, oak);
     for (const sx of [-1, 1]) { const sd = new THREE.BoxGeometry(0.04, 0.2, 1.1); sd.translate(sx * 0.26, 0.04, -0.55); sd.rotateX(0.5); b.add(sd, dark); }
     const slab = new THREE.BoxGeometry(0.44, 0.05, 0.7); slab.translate(0, 0.03, -0.35); slab.rotateX(0.5); b.add(slab, wet); }

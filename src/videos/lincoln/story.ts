@@ -78,7 +78,7 @@ export type St3 = {
   wholes?: [string, V3, V3][];
   /** the burial room: the sarcophagus lid pushed aside (0..1), its +x end panel off; the 1901 vault: concrete depth (m), the cage in it */
   lidAt?: [number, number, number];
-  lidOpen?: number; lidTilt?: number; endOff?: boolean; fill?: number; cageIn?: boolean;
+  lidOpen?: number; lidTilt?: number; endOff?: boolean; /** crypt01: leave the dug pit out (plain floor) */ noPit?: boolean; fill?: number; cageIn?: boolean;
   /** the room's lamp (a lantern's light) at this point */
   lampAt?: V3;
   fg?: { kind: string; p: V3; yaw?: number; tilt?: number; w?: number; s?: number }[];
@@ -150,7 +150,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "crypt01", cageIn: true, fill: 0, lampAt: Rm(0, 2.6, PZ - 0.3), dof: 0.01, focus: Rm(0, -2.5, PZ), cam,
       subjects: [["the coffin in its cage", Rm(0, -2.3, PZ), 0.3]] }; },
   // ...sealed in two tons of concrete...: from the vault's corner, wet concrete pours down a wooden chute and rises over the cage
-  hookB: (s, f) => { const u = u01(s, f), fill = 0.3 + 0.65 * u;
+  hookB: (s, f) => { const u = u01(s, f), fill = 0.28 + 0.3 * u;
     const cam = move({ pos: Rm(1.36, 1.8, PZ), look: Rm(-0.5, -1.7, PZ), fov: 56 }, { pos: Rm(1.36, 1.6, PZ), look: Rm(-0.5, -1.7, PZ), fov: 56 }, f, s.a, s.b);
     return { light: "crypt01", cageIn: true, fill, lampAt: Rm(0, 2.6, PZ - 0.3), dof: 0.01, focus: Rm(0, -3.05 + fill, PZ), cam,
       fg: [{ kind: "pour", p: Rm(-0.6, -0.3, PZ), yaw: PI / 2, w: 2.75 - fill }],
@@ -158,7 +158,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...because somebody already tried to steal him.: 1876, night: at the tomb's lit grille door one thief holds his lantern up and works the
   // lock with his other hand while the second creeps along the granite front toward him
   hookC: (s, f) => { const u = u01(s, f), M0 = Tb(1.6, 0.34, 9.35), H0 = TG(4.2 - 0.6 * u, 8.3), LK = Tb(0.2, 1.11, 10.46);
-    const cam = move({ pos: Tb(7.2, 1.5, 3.4), look: Tb(2.4, 2.0, 9.4) }, { pos: Tb(6.9, 1.5, 3.6), look: Tb(1.7, 2.0, 9.4) }, f, s.a, s.b);
+    const cam = move({ pos: Tb(7.2, 1.5, 3.4), look: Tb(2.4, 1.25, 9.4) }, { pos: Tb(6.9, 1.5, 3.6), look: Tb(1.7, 1.25, 9.4) }, f, s.a, s.b);
     const r = camRight(cam), lp = add(M0, r[0] * 0.3, 1.38, r[2] * 0.3);
     return { light: "tombN", flatSun: true, dof: 0.02, focus: head(M0), cam,
       people: [P("mullen", M0, "set", 0, { y0: 0.34, extra: true, side: { phase: 0, mirror: true, stand: true, carry: lp, carry2: add(LK, 0.03, 0.02, 0) } }), P("hughes", H0, "set", 0, { side: { phase: ph(f, 0.05, 0.4), mirror: true, stride: 0.6 } })],
@@ -166,8 +166,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the first thief", head(M0, 1.5), 0.25], ["the second thief", head(H0), 0.25], ["the door", Tb(0, 1.5, 10.2), 0.4]] }; },
   // You see, by 1876, Chicago counterfeiters...: the saloon: the gang's boss behind a table of fake banknotes holds one up, his
   // two men either side (pill 1876 / chicago counterfeiters)
-  gang: (s, f) => { const Bs = Rm(0, 0, 1.25), Mu = Rm(0.7, 0, 1.0), Hu = Rm(-0.6, 0, 1.05);
-    const cam = std(s, f, Rm(0.05, 0, 1.1), 0, 5.5, 0.3, 1.4);
+  gang: (s, f) => { const Bs = Rm(0.17, 0, 1.25), Mu = Rm(0.9, 0, 1.0), Hu = Rm(-0.6, 0, 1.05);
+    const cam = std(s, f, Rm(-0.05, 0, 1.1), 0, 6.2, 0.3, 1.4);
     const h = held(cam, Bs, "bank", HOLD, 1.15);
     return { light: "saloon", dof: 0.03, focus: head(Bs), cam,
       people: [P("boss", Bs, "sly", 0, { heading: PI, hw: h.hw }), P("mullen", Mu, "grin", -0.4, { heading: PI }), P("hughes", Hu, "grin", 0.4, { heading: PI })], cards: [h.card], grips: h.grips,
@@ -235,20 +235,22 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the Secret Service man", head(T0, 0.8), 0.25], ["the Pinkerton man", head(K0, 0.8), 0.25]] }; },
   // The thieves cracked open the marble sarcophagus: by lantern light one thief prises the marble lid aside with a crowbar, the
   // other holds the lantern up (pill MARBLE SARCOPHAGUS)
-  crack: (s, f) => { const u = u01(s, f), Hu = Rm(2.3, 0, SZ - 0.8), Mu = Rm(-0.85, 0, SZ + 1.0), lp = add(Mu, 0.38, 1.4, -0.2);
+  crack: (s, f) => { const u = u01(s, f), Hu = Rm(2.6, 0, SZ - 0.85);
     const cam = move({ pos: Rm(4.5, 2.4, SZ - 5.4), look: Rm(1.15, 0.9, SZ - 0.2), fov: 52 }, { pos: Rm(4.4, 2.4, SZ - 5.2), look: Rm(1.15, 0.9, SZ - 0.2), fov: 52 }, f, s.a, s.b);
-    const T = Rm(1.06, 1.12, SZ - 0.45), dir: V3 = [-0.941, -0.199, 0.274], bar = add(T, -0.6 * dir[0], -0.6 * dir[1], -0.6 * dir[2]), gh = add(bar, -0.35 * dir[0], -0.35 * dir[1], -0.35 * dir[2]), gh2 = add(bar, -0.1 * dir[0], -0.1 * dir[1], -0.1 * dir[2]);
-    return { light: "cryptW", lidTilt: 0.1 + 0.06 * smooth(u), lampAt: add(lp, 0, 0.2, -0.3), dof: 0.03, focus: Rm(1.3, 1.1, SZ), cam,
-      people: [P("hughes", Hu, "set", 0, { side: { phase: 0, mirror: true, stand: true, carry: gh, carry2: gh2 } }), P("mullen", Mu, "set", -0.4, { heading: PI, hw: [lp] })],
-      fg: [lantern(lp), { kind: "crowbar", p: bar, yaw: -2.86, tilt: -0.2 }, { ...fgAt(cam, "bag", 4.3, 0.15, 0.4), s: 1.5 }],
+    // round 4: both hands on the bar, its tip angled down into the gap under the prised lid; the second thief's floating head is gone
+    const T = Rm(1.06, 1.1, SZ - 0.45), dir: V3 = [-0.86, -0.45, 0.2], bar = add(T, -0.5 * dir[0], -0.5 * dir[1], -0.5 * dir[2]), gh = add(T, -0.62 * dir[0], -0.62 * dir[1], -0.62 * dir[2]), gh2 = add(T, -0.3 * dir[0], -0.3 * dir[1], -0.3 * dir[2]);
+    return { light: "cryptW", lidTilt: 0.1 + 0.06 * smooth(u), lampAt: Rm(0.6, 2.2, SZ - 1.2), dof: 0.03, focus: Rm(1.3, 1.1, SZ), cam,
+      people: [P("hughes", Hu, "set", 0, { lean: 0.12, side: { phase: 0, mirror: true, stand: true, carry: gh, carry2: gh2 } })],
+      fg: [{ kind: "crowbar", p: bar, yaw: -2.912, tilt: -0.467 }, { ...fgAt(cam, "bag", 4.3, 0.15, 0.4), s: 1.5 }],
       subjects: [["the sarcophagus", Rm(0.5, 1.1, SZ - 0.53), 0.3], ["the thief with the crowbar", head(Hu), 0.25]] }; },
   // ...and started pulling out the coffin.: the end panel off, a thief hauls the black coffin out of the open end by its
   // handles; the other holds the lantern
   pull: (s, f) => { const u = smooth(u01(s, f)), xc = 1.75 + 0.2 * u, xe = xc + 0.975, Hu = Rm(xe + 0.38, 0, SZ - 0.05), Mu = Rm(0.75, 0, SZ + 0.95), lp = add(Mu, 0.3, 1.45, -0.2);
-    const cam = move({ pos: Rm(4.7, 1.9, SZ - 5.0), look: Rm(1.95, 0.8, SZ), fov: 60 }, { pos: Rm(4.6, 1.9, SZ - 4.8), look: Rm(1.95, 0.8, SZ), fov: 60 }, f, s.a, s.b);
-    return { light: "cryptN", lidAt: [-0.25, 0.62, 0.1], endOff: true, lampAt: add(lp, 0, 0.2, -0.3), dof: 0.03, focus: Rm(xc + 0.9, 0.8, SZ), cam,
+    // round 4: closer camera (no black void at the corners), the lid slid well back so the chest is open, no crate under the coffin
+    const cam = move({ pos: Rm(4.5, 1.9, SZ - 4.3), look: Rm(2.25, 0.8, SZ), fov: 58 }, { pos: Rm(4.4, 1.9, SZ - 4.1), look: Rm(2.25, 0.8, SZ), fov: 58 }, f, s.a, s.b);
+    return { light: "cryptN", lidAt: [-0.4, 0.95, 0.35], endOff: true, lampAt: add(lp, 0, 0.2, -0.3), dof: 0.03, focus: Rm(xc + 0.9, 0.8, SZ), cam,
       people: [P("hughes", Hu, "set", 0, { side: { phase: 0, mirror: true, stand: true, carry: Rm(xe + 0.04, 0.72, SZ - 0.12), carry2: Rm(xe + 0.04, 0.62, SZ + 0.1) } }), P("mullen", Mu, "set", 0.4, { heading: PI, hw: [lp] })],
-      fg: [{ kind: "coffin", w: 2, p: Rm(xc, SARC.base + 0.08, SZ) }, { kind: "crate", p: Rm(xe - 0.4, 0, SZ), s: 0.6 }, { kind: "trunk", p: Rm(2.0, 0, SZ - 2.0), yaw: 0.25, s: 1.4 }, { kind: "crowbar", p: Rm(0.6, 0.02, SZ - 2.2), yaw: 0.5 }, { ...fgAt(cam, "bag", 2.6, -0.5, 0.3), s: 1.5 }, lantern(lp)],
+      fg: [{ kind: "coffin", w: 2, p: Rm(xc, SARC.base + 0.08, SZ) }, { kind: "trunk", p: Rm(2.6, 0, SZ - 1.6), yaw: 0.25, s: 1.2 }, { kind: "crowbar", p: Rm(0.6, 0.02, SZ - 2.2), yaw: 0.5 }, { ...fgAt(cam, "rug", 2.3, -0.9, 0.2, 3.6), s: 1 }, { ...fgAt(cam, "bag", 2.4, -0.7, 0.3), s: 1.2 }, lantern(lp)],
       subjects: [["the coffin", Rm(xc + 1.1, 0.75, SZ - 0.32), 0.2], ["the thief", head(Hu), 0.25]] }; },
   // Then a detective's pistol went off by accident,: in the dark by the passage door a Pinkerton man's raised pistol flashes;
   // he jumps, startled (pill ACCIDENTAL SHOT)
@@ -261,10 +263,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...the lawmen fired at each other, and the thieves got away.: outside, the two thieves run off across the lawn past the
   // tomb's front, flashes in the doorway behind them
   away: (s, f) => { const u = u01(s, f), t = f - s.a, run = (o: number) => ({ phase: (0.5 * (Math.floor((t + o) / 5) % 2)) % 1, mirror: false, stride: 1.5 });
-    const M0 = TG(-0.5 + 0.85 * u, 3.0), H0 = TG(0.1 + 0.8 * u, 3.7);
+    const M0 = TG(-0.75 + 0.8 * u, 3.0), H0 = TG(0.3 + 0.8 * u, 3.7);
     const win = (a: number, b: number) => t >= a && t < b, fa = win(0, 8) || win(30, 40), fb = win(12, 20) || win(34, 44);
-    const L1 = TG(1.9, 6.9), L2 = TG(-1.9, 6.9), g1 = add(L1, -0.55, 1.4, -0.04), g2 = add(L2, 0.55, 1.4, -0.04);
-    const cam: Cam = { pos: Tb(0.2, 1.9, -1.8), look: Tb(0.1, 1.2, 9.0), fov: 54, roll: 0 };
+    const L1 = TG(2.0, 6.9), L2 = TG(-1.25, 6.9), g1 = add(L1, -0.55, 1.4, -0.04), g2 = add(L2, 0.55, 1.4, -0.04);
+    const cam: Cam = { pos: Tb(0.2, 1.9, -1.8), look: Tb(0.1, 0.55, 9.0), fov: 54, roll: 0 };
     return { light: "tombN", flatSun: true, dof: 0.02, focus: head(M0), cam,
       people: [P("tyrrell", L1, "shock", 0, { side: { phase: 0, mirror: true, stand: true, carry: g1, carry2: add(g1, 0.1, -0.1, 0) } }), P("pink", L2, "shock", 0, { side: { phase: 0, mirror: false, stand: true, carry: g2, carry2: add(g2, -0.1, -0.1, 0) } }),
         P("hughes", H0, "nervous", 0, { side: run(0) }), P("mullen", M0, "nervous", 0, { side: run(2) })],
@@ -291,7 +293,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = move({ pos: Rm(2.6, 1.45, 3.7), look: Rm(-1.1, 1.33, 0.6) }, { pos: Rm(2.45, 1.45, 3.4), look: Rm(-1.1, 1.33, 0.6) }, f, s.a, s.b);
     return { light: "cell", dof: 0.03, focus: head(Mu), cam,
       people: [P("mullenP", Mu, "weary", -0.2, { heading: yawTo(Mu, cam) }), P("hughesP", Hu, "weary", 0.2, { heading: yawTo(Hu, cam) })],
-      fg: [{ kind: "coffin", p: Rm(-2.4, 0.7, -1.0) }, { kind: "trestle", p: Rm(-1.7, 0, -1.0), yaw: PI / 2 }, { kind: "trestle", p: Rm(-3.1, 0, -1.0), yaw: PI / 2 }],
+      fg: [{ kind: "coffin", w: 2, yaw: 0.88, p: Rm(-2.6, 0.7, -0.9) }, { kind: "trestle", p: Rm(-2.6 + 0.45, 0, -0.9 - 0.54), yaw: 0.88 + PI / 2 }, { kind: "trestle", p: Rm(-2.6 - 0.45, 0, -0.9 + 0.54), yaw: 0.88 + PI / 2 }],
       subjects: [["the first thief", head(Mu), 0.25], ["the second thief", head(Hu), 0.25]] }; },
   // Lincoln's friends then hid the coffin inside the tomb,: by lantern light the custodian and a friend carry the shut coffin
   // across the dark burial room between them
@@ -307,7 +309,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   empty: (s, f) => { const Vm = Rm(-2.0, 0, 1.6), Wd0 = Rm(0.9, 0, 2.5);
     const cam = { ...move({ pos: Rm(3.05, 3.1, 3.5), look: Rm(0.4, 1.2, 1.5) }, { pos: Rm(2.95, 3.05, 3.35), look: Rm(0.35, 1.2, 1.5) }, f, s.a, s.b), fov: 68 };
     return { light: "crypt", lampAt: Rm(0, 3.2, 1.0), dof: 0.03, focus: head(Vm), cam,
-      people: [P("visitor", Vm, "sad", 0, { side: { phase: 0, mirror: false, stand: true } }), P("widow", Wd0, "sad", 0, { heading: PI + 0.15, headTilt: 8, hw: [Rm(0.95, 0.98, 2.25), Rm(0.85, 0.98, 2.2)] })],
+      people: [P("visitor", Vm, "sad", 0, { side: { phase: 0, mirror: false, stand: true } }), P("widow", Wd0, "sad", 0, { side: { phase: 0, mirror: true, stand: true, carry: Rm(0.75, 0.95, 2.1), carry2: Rm(0.7, 0.92, 2.0) } })],
       fg: [{ kind: "rug", p: Rm(2.0, 0, 3.0), w: 3.4 }],
       subjects: [["the sarcophagus", Rm(0, 1.15, SZ), 0.3], ["the visitor", head(Vm), 0.25], ["the woman", head(Wd0), 0.25]] }; },
   // In 1901, his son Robert insisted on the cage.: Robert Todd Lincoln at the vault's edge with his hand on the new steel cage,
@@ -323,15 +325,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // its end with his hands on the lid; Fleetwood's father and an official stand behind it, looking down (pill SEPT. 26, 1901 /
   // last look). The coffin is never shown open.
   opened: (s, f) => { const C = Rm(0, 0.7, -1.7), Pl = Rm(1.35, 0, -1.75), Jo = Rm(0.6, 0, -0.95), Of = Rm(-0.3, 0, -1.0);
-    const cam = orbit(s, f, Rm(0.45, 0, -1.4), 4.4, -6, 6, 2.7, 2.5, 54, 1.5);
+    const cam = orbit(s, f, Rm(0.3, 0, -1.4), 5.0, -6, 6, 2.8, 2.6, 54, 1.5);
     return { light: "crypt01", lampAt: Rm(0, 3.0, -2.2), dof: 0.03, focus: head(Jo), cam,
       people: [P("plumber", Pl, "set", 0, { side: { phase: 0, mirror: true, stand: true, carry: Rm(0.86, 1.3, -1.8), carry2: Rm(0.82, 1.3, -1.6) } }), P("joseph", Jo, "sad", 0.2, { heading: PI, headTilt: 0.12 }), P("official", Of, "sad", -0.2, { heading: PI, headTilt: 0.12 })],
-      fg: [{ kind: "rug", p: Rm(0.3, 0, -3.2), w: 4.4 }, { kind: "bag", p: Rm(-0.9, 0, -3.3), yaw: 0.5 }, { kind: "trestle", p: Rm(0.6, 0, -1.7), yaw: PI / 2 }, { kind: "trestle", p: Rm(-0.6, 0, -1.7), yaw: PI / 2 }, { kind: "coffin", p: C }],
+      fg: [{ kind: "rug", p: Rm(0.3, 0, -3.2), w: 4.4 }, { kind: "bag", p: Rm(-0.9, 0, -3.3), yaw: 0.5 }, { kind: "trestle", p: Rm(0.6, 0, -1.7), yaw: PI / 2 }, { kind: "trestle", p: Rm(-0.6, 0, -1.7), yaw: PI / 2 }, { kind: "coffin", w: 2, p: C }],
       subjects: [["the coffin", add(C, 0, 0.35, -0.34), 0.2], ["the father", head(Jo), 0.25], ["the official", head(Of), 0.25], ["the plumber", head(Pl), 0.25]] }; },
   // His face was still recognizable.: close on the two witnesses looking down into the coffin, solemn
   face: (s, f) => { const C = Rm(0, 0.7, -1.7), Jo = Rm(-1.12, 0, -1.7), Of = Rm(1.12, 0, -1.7);
     const cam = move({ pos: Rm(0.0, 3.6, -5.5), look: Rm(0, 0.7, -1.7), fov: 70 }, { pos: Rm(0.0, 3.5, -5.2), look: Rm(0, 0.7, -1.7), fov: 70 }, f, s.a, s.b);
-    return { light: "crypt01", lampAt: Rm(0, 3.0, -2.6), dof: 0.04, focus: C, cam,
+    return { light: "crypt01", noPit: true, lampAt: Rm(0, 3.0, -2.6), dof: 0.04, focus: C, cam,
       people: [P("joseph", Jo, "sad", 0, { side: { phase: 0, mirror: false, stand: true, carry: Rm(-1.02, 0.98, -1.8), carry2: Rm(-1.0, 0.96, -1.6) } }), P("official", Of, "sad", 0, { side: { phase: 0, mirror: true, stand: true, carry: Rm(1.02, 0.98, -1.8), carry2: Rm(1.0, 0.96, -1.6) } })],
       fg: [{ kind: "rug", p: Rm(0.3, 0, -3.4), w: 4.4 }, { kind: "coffin", w: 3, p: C }, { kind: "trestle", p: Rm(0.6, 0, -1.7), yaw: PI / 2 }, { kind: "trestle", p: Rm(-0.6, 0, -1.7), yaw: PI / 2 }],
       subjects: [["the father", head(Jo), 0.25], ["the official", head(Of), 0.25]] }; },
