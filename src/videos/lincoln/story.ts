@@ -77,6 +77,7 @@ export type St3 = {
   /** things that must be whole in frame or fully out (name, min corner, max corner) */
   wholes?: [string, V3, V3][];
   /** the burial room: the sarcophagus lid pushed aside (0..1), its +x end panel off; the 1901 vault: concrete depth (m), the cage in it */
+  lidAt?: [number, number, number];
   lidOpen?: number; endOff?: boolean; fill?: number; cageIn?: boolean;
   /** the room's lamp (a lantern's light) at this point */
   lampAt?: V3;
@@ -243,28 +244,30 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the sarcophagus", Rm(0.5, 0.95, SZ - 0.53), 0.3], ["the thief with the crowbar", head(Hu), 0.25]] }; },
   // ...and started pulling out the coffin.: the end panel off, a thief hauls the black coffin out of the open end by its
   // handles; the other holds the lantern
-  pull: (s, f) => { const u = smooth(u01(s, f)), xc = 0.35 + 0.18 * u, Hu = Rm(xc + 1.25, 0, SZ - 0.05), Mu = Rm(-0.2, 0, SZ + 0.95), lp = add(Mu, 0.3, 1.45, -0.2);
-    const cam = move({ pos: Rm(3.3, 2.0, SZ - 4.2), look: Rm(0.75, 0.9, SZ + 0.2) }, { pos: Rm(3.25, 2.0, SZ - 4.15), look: Rm(0.75, 0.9, SZ + 0.2) }, f, s.a, s.b);
-    return { light: "cryptN", lidOpen: 1, endOff: true, lampAt: add(lp, 0, 0.2, -0.3), dof: 0.03, focus: Rm(xc + 0.9, 0.8, SZ), cam,
-      people: [P("hughes", Hu, "set", 0, { side: { phase: 0, mirror: true, stand: true, carry: Rm(xc + 1.0, 0.78, SZ - 0.1), carry2: Rm(xc + 1.0, 0.68, SZ + 0.1) } }), P("mullen", Mu, "set", 0.4, { heading: PI, hw: [lp] })],
-      fg: [{ kind: "coffin", p: Rm(xc, SARC.base + 0.08, SZ) }, lantern(lp)],
+  pull: (s, f) => { const u = smooth(u01(s, f)), xc = 0.9 + 0.2 * u, xe = xc + 0.975, Hu = Rm(xe + 0.38, 0, SZ - 0.05), Mu = Rm(0.75, 0, SZ + 0.95), lp = add(Mu, 0.3, 1.45, -0.2);
+    const cam = move({ pos: Rm(2.6, 3.5, SZ - 3.7), look: Rm(1.85, 1.35, SZ), fov: 58 }, { pos: Rm(2.55, 3.45, SZ - 3.5), look: Rm(1.85, 1.35, SZ), fov: 58 }, f, s.a, s.b);
+    return { light: "cryptN", lidAt: [-0.25, 0.62, 0.1], endOff: true, lampAt: add(lp, 0, 0.2, -0.3), dof: 0.03, focus: Rm(xc + 0.9, 0.8, SZ), cam,
+      people: [P("hughes", Hu, "set", 0, { side: { phase: 0, mirror: true, stand: true, carry: Rm(xe + 0.04, 0.72, SZ - 0.12), carry2: Rm(xe + 0.04, 0.62, SZ + 0.1) } }), P("mullen", Mu, "set", 0.4, { heading: PI, hw: [lp] })],
+      fg: [{ kind: "coffin", w: 2, p: Rm(xc, SARC.base + 0.08, SZ) }, { kind: "crate", p: Rm(xe - 0.4, 0, SZ), s: 0.6 }, { kind: "trunk", p: Rm(1.75, 0, SZ - 1.25), yaw: 0.25, s: 1.1 }, { kind: "crowbar", p: Rm(0.45, 0.02, SZ - 1.5), yaw: 0.5 }, lantern(lp)],
       subjects: [["the coffin", Rm(xc + 1.1, 0.75, SZ - 0.32), 0.2], ["the thief", head(Hu), 0.25]] }; },
   // Then a detective's pistol went off by accident,: in the dark by the passage door a Pinkerton man's raised pistol flashes;
   // he jumps, startled (pill ACCIDENTAL SHOT)
-  shot: (s, f) => { const K0 = Rm(-2.05, 0, -1.55), gp = Rm(-1.72, 1.48, -1.72), fl = f >= G("pistol went") && f < G("pistol went") + 12;
-    const cam = std(s, f, K0, -0.5, 2.9, 0.2, 1.3);
-    return { light: "cryptN", lampAt: Rm(-2.6, 1.6, -1.6), dof: 0.03, focus: head(K0), cam,
-      people: [P("pink", K0, fl ? "shock" : "set", 0.2, { heading: PI + 0.4, hw: [gp] })],
-      fg: [{ kind: "pistol", p: gp, yaw: -0.5 }, ...(fl ? [{ kind: "flash", p: add(gp, 0.22, 0.12, -0.12), yaw: yawTo(gp, cam) }] : [])],
+  shot: (s, f) => { const K0 = Rm(-1.2, 0, -1.2), gp = add(K0, -0.55, 1.05, -0.04), g0 = G("pistol went"), fl = f >= g0 && f < g0 + 14, fp = add(gp, -0.6, 0.1, -0.05);
+    const cam = std(s, f, K0, -2.0, 3.6, 0.2, 1.3, 1.45);
+    return { light: "cryptW", lampAt: fl ? add(fp, 0.3, 0.1, -0.6) : Rm(-2.6, 1.7, -2.4), dof: 0.03, focus: head(K0), cam,
+      people: [P("pink", K0, fl ? "shock" : "set", 0, { side: { phase: 0, mirror: true, stand: true, carry: gp, carry2: add(gp, 0.1, -0.1, 0.0) } })],
+      fg: [{ ...fgAt(cam, "crate", 4.0, 0.15, 0.4), s: 0.7 }, { kind: "pistol", p: gp, yaw: PI, s: 1.6 }, ...(fl ? [{ kind: "flash", p: fp, yaw: yawTo(fp, cam), s: 1.1 }] : [])],
       subjects: [["the Pinkerton man", head(K0), 0.25]] }; },
   // ...the lawmen fired at each other, and the thieves got away.: outside, the two thieves run off across the lawn past the
   // tomb's front, flashes in the doorway behind them
-  away: (s, f) => { const u = u01(s, f), M0 = TG(0.9 + 2.6 * u, 6.6), H0 = TG(0.2 + 2.6 * u, 6.9), mx = 0.55 + 2.6 * u;
-    const fl = [[0, 6], [16, 22], [30, 35]].some(([a, b]) => f - s.a >= a && f - s.a < b);
-    const cam: Cam = { pos: Tb(mx + 1.0, 0.45, -3.4), look: Tb(mx * 0.6, 2.6, 8.0), fov: 54, roll: 0 };
+  away: (s, f) => { const u = u01(s, f), M0 = TG(0.95 - 0.1 * u, 7.5 - 2.9 * u), H0 = TG(-0.6 - 0.1 * u, 8.7 - 2.9 * u), t = f - s.a;
+    const win = (a: number, b: number) => t >= a && t < b, fa = win(0, 8) || win(30, 40), fb = win(12, 20) || win(34, 44);
+    const L1 = TG(0.5, 10.5), L2 = TG(-0.5, 10.5), cam: Cam = { pos: Tb(0.2, 1.25, 0.2), look: Tb(0.1, 1.8, 9.0), fov: 54, roll: 0 };
     return { light: "tombN", flatSun: true, dof: 0.02, focus: head(M0), cam,
-      people: [P("mullen", M0, "set", 0, { side: { phase: ph(f, 0.1), mirror: false, stride: 1.1 } }), P("hughes", H0, "set", 0, { side: { phase: ph(f, 0.1, 0.5), mirror: false, stride: 1.1 } })],
-      fg: fl ? [{ kind: "flash", p: Tb(0.2, 1.5, 10.35), yaw: PI }] : [],
+      people: [P("tyrrell", L1, "shock", 0, { hw: [add(L1, -0.3, 1.25, -0.2)] }), P("pink", L2, "shock", 0, { hw: [add(L2, 0.3, 1.25, -0.2)] }),
+        P("hughes", H0, "nervous", 0, { march: (t * 0.09) % 1 }), P("mullen", M0, "nervous", 0, { march: (t * 0.09 + 0.5) % 1 })],
+      fg: [{ kind: "headstone", p: fgAt(cam, "headstone", 2.9, 0.5, 0.2).p, yaw: 0.1, s: 0.5 }, { kind: "headstone", p: fgAt(cam, "headstone", 3.3, -0.55, -0.15).p, yaw: -0.1, s: 0.5 },
+        ...(fa ? [{ kind: "flash", p: add(L1, -0.5, 1.3, -0.25), yaw: PI, s: 2.2 }] : []), ...(fb ? [{ kind: "flash", p: add(L2, 0.5, 1.3, -0.25), yaw: PI, s: 2.2 }] : [])],
       subjects: [["the first thief", head(M0), 0.25], ["the second thief", head(H0), 0.25]] }; },
   // They were caught 10 days later.: back in the saloon the Secret Service man has a thief by the shoulder (pill CAUGHT / 10 days later)
   caught: (s, f) => { const T0 = Rm(0.6, 0, 1.35), Mu = Rm(-0.3, 0, 1.25);

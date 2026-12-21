@@ -199,7 +199,7 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     for (const y of [0.35, 0.7, 1.02]) { const cg = new THREE.CylinderGeometry(0.065, 0.065, w, 7); cg.rotateZ(Math.PI / 2); cg.translate(0, y, 0); b.add(cg, wd); }
     { const cg = new THREE.CylinderGeometry(0.06, 0.06, w - 0.2, 7, 1, false, 0, Math.PI); cg.rotateZ(Math.PI / 2); cg.translate(0, 1.07, 0); b.add(cg, sn); }
     b.add(B(-w / 2 - 0.1, -0.02, -0.3, w / 2 + 0.1, 0.1, 0.3), sn); }
-  if (kind === "coffin") { const c = coffinGroup(); g.add(c); }
+  if (kind === "coffin") { const c = coffinGroup(w0 === 2); g.add(c); }
   if (kind === "cage") { const c = cageGroup(w0 !== 1); g.add(c); }
   if (kind === "lantern") { // a hand lantern (origin at its bail's top, where the hand holds it): a wire bail, a tin cap, a lit glass globe, a tin base
     const tin = M("lnTin", "#4a4a4e"); const bail = new THREE.TorusGeometry(0.06, 0.006, 6, 16, Math.PI); bail.translate(0, -0.06, 0); b.add(bail, tin);
@@ -222,8 +222,14 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
   if (kind === "pick") { // a lock pick (origin at its middle, along local x): a thin iron rod, a bent tip, a ring grip
     b.add(cyl(0.006, 0.006, 0.26, 0, 0, 0, 6).rotateZ(Math.PI / 2), iron); const tp = cyl(0.006, 0.005, 0.06, 0, 0, 0, 6); tp.rotateZ(Math.PI / 2 + 0.8); tp.translate(0.15, 0.02, 0); b.add(tp, iron);
     const rg = new THREE.TorusGeometry(0.03, 0.007, 6, 14); rg.translate(-0.15, 0, 0); b.add(rg, iron); }
-  if (kind === "pistol") { // a percussion pistol (origin at the grip, barrel along local x)
-    b.add(cyl(0.012, 0.012, 0.22, 0, 0, 0, 8).rotateZ(Math.PI / 2).translate(0.13, 0.05, 0), iron); b.add(B(-0.03, -0.08, -0.015, 0.03, 0.05, 0.015), dark); }
+  if (kind === "pistol") { // a percussion pistol (origin at the grip, barrel along local x): steel barrel, brass lock, a curved walnut grip
+    const steel = M("lnSteelB", "#c4c8cc"), wood2 = M("lnPistolGrip", "#8a5a30");
+    const cx = (r: number, len: number, x: number, y: number) => new THREE.CylinderGeometry(r, r, len, 10).rotateZ(Math.PI / 2).translate(x, y, 0);
+    b.add(cx(0.024, 0.3, 0.17, 0.06), steel); b.add(cx(0.032, 0.03, 0.31, 0.06), steel);
+    b.add(B(-0.03, 0.02, -0.022, 0.11, 0.095, 0.022), brass);
+    const gr = new THREE.BoxGeometry(0.05, 0.15, 0.04); gr.rotateZ(0.32); gr.translate(-0.04, -0.045, 0); b.add(gr, wood2);
+    const hm = new THREE.BoxGeometry(0.025, 0.05, 0.012); hm.rotateZ(-0.5); hm.translate(-0.045, 0.115, 0); b.add(hm, steel);
+    const tg = new THREE.TorusGeometry(0.03, 0.006, 6, 12, Math.PI); tg.rotateZ(Math.PI); tg.translate(0.03, 0.02, 0); b.add(tg, brass); }
   if (kind === "flash") { // a muzzle flash: a star of pale yellow (no hit, no smoke), always drawn on top
     const sh = new THREE.Shape(); for (let k = 0; k < 16; k++) { const a = (k / 16) * Math.PI * 2, r = k % 2 ? 0.08 : 0.24 + (k % 4 === 0 ? 0.06 : 0); if (k === 0) sh.moveTo(Math.cos(a) * r, Math.sin(a) * r); else sh.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
     const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshBasicMaterial({ color: "#fff2a8", side: THREE.DoubleSide })); m.renderOrder = 4; g.add(m);

@@ -235,17 +235,17 @@ export function buildRoom(): RoomSet {
 
 /** the coffin (local origin on the floor under its middle, long axis along x): a six-sided walnut case covered in black cloth,
  *  a lid with a raised panel, silver handles along both sides and a silver plate-less edge band. Always closed. */
-export const coffinGroup = () => { const g = new THREE.Group(), L = 1.95, H = 0.5, wH = 0.33, wF = 0.6, wT = 0.44;
+export const coffinGroup = (bright = false) => { const g = new THREE.Group(), L = 1.95, H = 0.5, wH = 0.33, wF = 0.6, wT = 0.44;
   const sh = new THREE.Shape([new THREE.Vector2(-L / 2, -wT / 2), new THREE.Vector2(L * 0.18, -wH), new THREE.Vector2(L / 2, -wF / 2 + 0.06), new THREE.Vector2(L / 2, wF / 2 - 0.06), new THREE.Vector2(L * 0.18, wH), new THREE.Vector2(-L / 2, wT / 2)]);
   const body = new THREE.ExtrudeGeometry(sh, { depth: H, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 1 }); body.rotateX(-Math.PI / 2); body.translate(0, 0.02, 0);
-  const cloth = M("lnCoffin", "#2a2226"), silver = M("lnSilver", "#c8ccd0");
+  const cloth = M(bright ? "lnCoffinB" : "lnCoffin", bright ? "#4a3a30" : "#2a2226"), silver = M("lnSilver", "#c8ccd0");
   g.add(new THREE.Mesh(body, cloth));
-  const lid = new THREE.ExtrudeGeometry(sh, { depth: 0.05, bevelEnabled: false }); lid.rotateX(-Math.PI / 2); lid.scale(0.92, 1, 0.84); lid.translate(0.0, H + 0.04, 0); g.add(new THREE.Mesh(lid, M("lnCoffinLid", "#3e3236")));
+  const lid = new THREE.ExtrudeGeometry(sh, { depth: 0.05, bevelEnabled: false }); lid.rotateX(-Math.PI / 2); lid.scale(0.92, 1, 0.84); lid.translate(0.0, H + 0.04, 0); g.add(new THREE.Mesh(lid, M(bright ? "lnCoffinLidB" : "lnCoffinLid", bright ? "#6a5648" : "#3e3236")));
   const band = new THREE.ExtrudeGeometry(sh, { depth: 0.03, bevelEnabled: false }); band.rotateX(-Math.PI / 2); band.scale(1.02, 1, 1.04); band.translate(0, H * 0.72, 0); g.add(new THREE.Mesh(band, silver));
   // dark iron bar handles flat on the case's sides (the case's half-width at x from its outline), a small loop standing 2.5 cm out
   const halfW = (x: number) => { const a = [[-L / 2, wT / 2], [L * 0.18, wH], [L / 2, wF / 2 - 0.06]]; for (let i = 0; i < 2; i++) if (x <= a[i + 1][0]) return a[i][1] + (a[i + 1][1] - a[i][1]) * (x - a[i][0]) / (a[i + 1][0] - a[i][0]); return a[2][1]; };
-  const iron = M("lnIron", "#2c2e34");
-  for (const sz of [-1, 1]) for (const x of [-0.55, 0.0, 0.55]) { const hb = new THREE.TorusGeometry(0.07, 0.013, 6, 12, Math.PI); hb.scale(1, 0.32, 1); hb.rotateX(sz > 0 ? Math.PI / 2 : -Math.PI / 2); hb.translate(x, H * 0.45, sz * (halfW(x) + 0.012)); g.add(new THREE.Mesh(hb, iron)); }
+  const iron = bright ? M("lnIronB", "#d6d9de") : M("lnIron", "#2c2e34");
+  for (const sz of [-1, 1]) for (const x of [-0.55, 0.0, 0.55]) { const hb = new THREE.TorusGeometry(bright ? 0.1 : 0.07, bright ? 0.022 : 0.013, 6, 12, Math.PI); hb.scale(1, bright ? 0.5 : 0.32, 1); hb.rotateX(sz > 0 ? Math.PI / 2 : -Math.PI / 2); hb.translate(x, H * 0.45, sz * (halfW(x) + 0.012)); g.add(new THREE.Mesh(hb, iron)); }
   return noInk(g); };
 
 /** the steel cage (origin on the floor under its middle): a box of flat steel bars round the coffin, open to show it inside */

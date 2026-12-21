@@ -15,9 +15,9 @@
 | 11 | informer | 618-671 | 0:20.6-0:22.4 | moves | gang member was a Secret Service informer, |
 | 12 | waiting | 672-724 | 0:22.4-0:24.2 | moves | and detectives were waiting in the dark. |
 | 13 | crack | 725-775 | 0:24.2-0:25.9 | moves | The thieves cracked open the marble sarcophagus |
-| 14 | pull | 776-822 | 0:25.9-0:27.4 | still | and started pulling out the coffin. |
+| 14 | pull | 776-822 | 0:25.9-0:27.4 | moves | and started pulling out the coffin. |
 | 15 | shot | 823-886 | 0:27.4-0:29.6 | moves | Then a detective's pistol went off by accident, |
-| 16 | away | 887-960 | 0:29.6-0:32.0 | moves | the lawmen fired at each other, and the thieves got away. |
+| 16 | away | 887-960 | 0:29.6-0:32.0 | still | the lawmen fired at each other, and the thieves got away. |
 | 17 | caught | 961-1013 | 0:32.0-0:33.8 | moves, whip | They were caught 10 days later. But they weren't |
 | 18 | charged | 1014-1077 | 0:33.8-0:35.9 | moves | charged with stealing a body. They got 1 year |
 | 19 | year | 1078-1153 | 0:35.9-0:38.5 | moves | for trying to steal a $75 coffin. |
