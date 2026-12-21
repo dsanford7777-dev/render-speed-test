@@ -51,7 +51,7 @@ export const OUT: Record<string, Who> = {
   // Francis P. Church (1897): a black frock coat, grey hair, a grey moustache
   church: who(H({ jacket: "#1e1e26", pants: "#26262e", boots: "#141418", hat: "hair", hair: "#8e8a86", browCol: "#6a6662", skin: "#eec4a0", moustache: "#8e8a86", buttons: "#1e1e26", shirt: "#f4f0e6", tie: "#1e1e26" }) as Outfit, 8105, "church"),
   // the editor who hands him the letter: a brown suit, balding, round glasses
-  editor: who(H({ jacket: "#6a4a32", pants: "#4a3a2e", boots: "#1e1e22", hat: "balding", hair: "#5a4634", browCol: "#4a3a2a", skin: "#f0caa4", buttons: "#c8a040", shirt: "#f4f0e6", tie: "#2a3a5a", glasses: true }) as Outfit, 8106, "editor"),
+  editor: who(H({ jacket: "#6a4a32", pants: "#4a3a2e", boots: "#1e1e22", hair: "#5a4634", browCol: "#4a3a2a", skin: "#f0caa4", buttons: "#c8a040", shirt: "#f4f0e6", tie: "#2a3a5a", glasses: true }) as Outfit, 8106, "editor"),
   // The Sun's mail clerk: white shirtsleeves, grey braces, a black visor cap, dark hair
   clerk: who({ jacket: "#ece6d8", pants: "#3a3a40", boots: "#1e1e22", hat: "sunvisor", cap: "#2a2a2e", skin: "#e8bc96", hair: "#2a1e16", braces: "#5a5a62", sleeve: "#ece6d8", buttons: "#ece6d8", shirt: "#ece6d8", tie: "#3a2a1e" } as Outfit, 8107, "clerk"),
   // Virginia grown up, a teacher: a plum jacket over a white blouse, a grey skirt, dark hair up
