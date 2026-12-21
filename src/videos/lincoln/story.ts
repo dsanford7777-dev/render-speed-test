@@ -295,19 +295,20 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the first thief", head(Mu), 0.25], ["the second thief", head(Hu), 0.25]] }; },
   // Lincoln's friends then hid the coffin inside the tomb,: by lantern light the custodian and a friend carry the shut coffin
   // across the dark burial room between them
-  hid: (s, f) => { const u = smooth(u01(s, f)), xc = 0.25 - 0.5 * u, z = -0.45, Pw = Rm(xc - 1.36, 0, z), Fr = Rm(xc + 1.36, 0, z);
-    const cam = { ...move({ pos: Rm(0.7, 1.2, -6.0), look: Rm(0.1, 1.8, -0.4) }, { pos: Rm(0.45, 1.2, -5.85), look: Rm(-0.1, 1.8, -0.4) }, f, s.a, s.b), fov: 62 };
+  hid: (s, f) => { const u = smooth(u01(s, f)), xc = 0.25 - 0.5 * u, z = -2.3, Pw = Rm(xc - 1.36, 0, z), Fr = Rm(xc + 1.36, 0, z);
+    const cam = { ...move({ pos: Rm(0.7, 3.5, -7.5), look: Rm(0.1, 0.3, -2.2) }, { pos: Rm(0.45, 3.5, -7.35), look: Rm(-0.1, 0.3, -2.2) }, f, s.a, s.b), fov: 62 };
     const ph2 = ph(f, 0.035), hy = 0.8, ex = 1.0;
-    return { light: "cryptW", lampAt: Rm(xc - 0.2, 1.5, -3.1), dof: 0.03, focus: Rm(xc, 1.0, z), cam,
+    return { light: "cryptW", lampAt: Rm(xc - 0.2, 1.5, -4.3), dof: 0.03, focus: Rm(xc, 1.0, z), cam,
       people: [P("power", Pw, "set", 0, { side: { phase: 1 - ph2, mirror: true, stride: 0.5, carry: Rm(xc - ex, hy, z - 0.1), carry2: Rm(xc - ex, hy - 0.06, z + 0.1) } }), P("friend", Fr, "set", 0, { side: { phase: ph2, mirror: true, stride: 0.5, carry: Rm(xc + ex, hy, z - 0.1), carry2: Rm(xc + ex, hy - 0.06, z + 0.1) } })],
-      fg: [{ kind: "coffin", w: 2, p: Rm(xc, 0.46, z) }, lantern(Rm(-0.55, SARC.base + SARC.h + SARC.lid + 0.36, SZ - 0.1)), { ...fgAt(cam, "crate", 3.3, 0.5, 0.25), s: 0.7 }, { ...fgAt(cam, "bag", 3.2, -0.55, 0.5), s: 1.0 }],
+      fg: [{ kind: "coffin", w: 2, p: Rm(xc, 0.46, z) }, lantern(Rm(-0.55, SARC.base + SARC.h + SARC.lid + 0.36, SZ - 0.1)), { kind: "rug", p: Rm(0.2, 0, -4.1), w: 3.4 }, { kind: "crate", p: Rm(-1.0, 0, -4.6), yaw: 0.4, s: 0.9 }, { kind: "bag", p: Rm(1.1, 0, -4.7), yaw: 0.5, s: 1.3 }],
       subjects: [["the coffin", Rm(xc, 0.7, z - 0.34), 0.2], ["the custodian", head(Pw), 0.25], ["the friend", head(Fr), 0.25]] }; },
   // ...and for years, visitors mourned at an empty sarcophagus.: daylight in the burial room: a man and a woman in mourning stand
   // at the closed marble sarcophagus, heads bowed (seen from behind it) (pill EMPTY SARCOPHAGUS)
-  empty: (s, f) => { const Vm = Rm(-0.05, 0, 0.2), Wd0 = Rm(0.35, 0, 2.7);
-    const cam = { ...move({ pos: Rm(3.05, 3.1, 3.5), look: Rm(0.1, 1.2, 1.5) }, { pos: Rm(2.95, 3.05, 3.35), look: Rm(0.05, 1.2, 1.5) }, f, s.a, s.b), fov: 68 };
+  empty: (s, f) => { const Vm = Rm(-2.0, 0, 1.6), Wd0 = Rm(0.9, 0, 2.5);
+    const cam = { ...move({ pos: Rm(3.05, 3.1, 3.5), look: Rm(0.4, 1.2, 1.5) }, { pos: Rm(2.95, 3.05, 3.35), look: Rm(0.35, 1.2, 1.5) }, f, s.a, s.b), fov: 68 };
     return { light: "crypt", lampAt: Rm(0, 3.2, 1.0), dof: 0.03, focus: head(Vm), cam,
-      people: [P("visitor", Vm, "sad", 0, { heading: 0.7, headTilt: 0.3, hw: [Rm(0.02, 0.98, 0.46), Rm(0.12, 0.98, 0.4)] }), P("widow", Wd0, "sad", 0, { heading: PI * 0.75, headTilt: 0.3, hw: [Rm(0.55, 0.98, 2.55), Rm(0.5, 0.98, 2.45)] })],
+      people: [P("visitor", Vm, "sad", 0, { side: { phase: 0, mirror: false, stand: true } }), P("widow", Wd0, "sad", 0, { heading: PI + 0.15, headTilt: 8, hw: [Rm(0.95, 0.98, 2.25), Rm(0.85, 0.98, 2.2)] })],
+      fg: [{ kind: "rug", p: Rm(2.0, 0, 3.0), w: 3.4 }],
       subjects: [["the sarcophagus", Rm(0, 1.15, SZ), 0.3], ["the visitor", head(Vm), 0.25], ["the woman", head(Wd0), 0.25]] }; },
   // In 1901, his son Robert insisted on the cage.: Robert Todd Lincoln at the vault's edge with his hand on the new steel cage,
   // firm (pill ROBERT TODD LINCOLN / son)
@@ -328,11 +329,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       fg: [{ kind: "rug", p: Rm(0.3, 0, -3.2), w: 4.4 }, { kind: "bag", p: Rm(-0.9, 0, -3.3), yaw: 0.5 }, { kind: "trestle", p: Rm(0.6, 0, -1.7), yaw: PI / 2 }, { kind: "trestle", p: Rm(-0.6, 0, -1.7), yaw: PI / 2 }, { kind: "coffin", p: C }],
       subjects: [["the coffin", add(C, 0, 0.35, -0.34), 0.2], ["the father", head(Jo), 0.25], ["the official", head(Of), 0.25], ["the plumber", head(Pl), 0.25]] }; },
   // His face was still recognizable.: close on the two witnesses looking down into the coffin, solemn
-  face: (s, f) => { const Jo = Rm(0.3, 0, -0.95), Of = Rm(-0.32, 0, -1.0);
-    const cam = move({ pos: Rm(0.0, 3.5, -3.7), look: Rm(0, 0.8, -1.55), fov: 50 }, { pos: Rm(0.0, 3.4, -3.5), look: Rm(0, 0.8, -1.55), fov: 50 }, f, s.a, s.b);
-    return { light: "crypt01", lampAt: Rm(0, 3.0, -2.2), closeup: true, dof: 0.04, focus: head(Jo), cam,
-      people: [P("joseph", Jo, "weary", 0, { heading: PI, headTilt: 0.14 }), P("official", Of, "weary", 0, { heading: PI, headTilt: -0.14 })],
-      fg: [{ kind: "rug", p: Rm(0.3, 0, -2.3), w: 4.4 }, { kind: "coffin", p: Rm(0, 0.7, -1.7) }, { kind: "trestle", p: Rm(0.6, 0, -1.7), yaw: PI / 2 }, { kind: "trestle", p: Rm(-0.6, 0, -1.7), yaw: PI / 2 }],
+  face: (s, f) => { const C = Rm(0, 0.7, -1.7), Jo = Rm(-1.12, 0, -1.7), Of = Rm(1.12, 0, -1.7);
+    const cam = move({ pos: Rm(0.0, 3.6, -5.5), look: Rm(0, 0.7, -1.7), fov: 70 }, { pos: Rm(0.0, 3.5, -5.2), look: Rm(0, 0.7, -1.7), fov: 70 }, f, s.a, s.b);
+    return { light: "crypt01", lampAt: Rm(0, 3.0, -2.6), dof: 0.04, focus: C, cam,
+      people: [P("joseph", Jo, "sad", 0, { side: { phase: 0, mirror: false, stand: true, carry: Rm(-1.02, 0.98, -1.8), carry2: Rm(-1.0, 0.96, -1.6) } }), P("official", Of, "sad", 0, { side: { phase: 0, mirror: true, stand: true, carry: Rm(1.02, 0.98, -1.8), carry2: Rm(1.0, 0.96, -1.6) } })],
+      fg: [{ kind: "rug", p: Rm(0.3, 0, -3.4), w: 4.4 }, { kind: "coffin", w: 3, p: C }, { kind: "trestle", p: Rm(0.6, 0, -1.7), yaw: PI / 2 }, { kind: "trestle", p: Rm(-0.6, 0, -1.7), yaw: PI / 2 }],
       subjects: [["the father", head(Jo), 0.25], ["the official", head(Of), 0.25]] }; },
   // Watching was a teenage boy, Fleetwood Lindley,: the boy beside his father at the coffin, the father's hand on his shoulder;
   // then closer on the boy (pill FLEETWOOD LINDLEY over him)
@@ -403,7 +404,7 @@ export const ITEMS = (): Item[] => ([
   { key: "caught", kind: "pill", text: "CAUGHT", sub: "10 days later", f0: S("caught"), f1: B("caught"), y: 21, size: 90 },
   { key: "charged", kind: "pill", text: "NOT CHARGED FOR THE BODY", f0: S("charged"), f1: B("charged"), y: 21, size: 66 },
   { key: "coffin75", kind: "pill", text: "$75 COFFIN", sub: "1 year in prison", f0: S("year"), f1: B("year"), y: 21, size: 90 },
-  { key: "empty", kind: "pill", text: "EMPTY SARCOPHAGUS", f0: G("at an empty"), f1: B("empty"), y: 21, size: 72 },
+  { key: "empty", kind: "pill", text: "EMPTY SARCOPHAGUS", f0: S("empty"), f1: B("empty"), y: 21, size: 72 },
   { key: "robert", kind: "pill", text: "ROBERT TODD LINCOLN", sub: "son", f0: G("his son"), f1: B("robert"), y: 21, size: 72 },
   { key: "1901", kind: "pill", text: "SEPT. 26, 1901", sub: "last look", f0: S("opened"), f1: B("opened"), y: 21, size: 80 },
   { key: "lindley", kind: "pill", tail: true, tailPx: 100, text: "FLEETWOOD LINDLEY", f0: S("boy"), f1: G("whose father"), y: 21, size: 72 },
