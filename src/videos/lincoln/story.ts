@@ -240,15 +240,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const T = Rm(1.06, 1.12, SZ - 0.45), dir: V3 = [-0.941, -0.199, 0.274], bar = add(T, -0.6 * dir[0], -0.6 * dir[1], -0.6 * dir[2]), gh = add(bar, -0.35 * dir[0], -0.35 * dir[1], -0.35 * dir[2]), gh2 = add(bar, -0.1 * dir[0], -0.1 * dir[1], -0.1 * dir[2]);
     return { light: "cryptW", lidTilt: 0.1 + 0.06 * smooth(u), lampAt: add(lp, 0, 0.2, -0.3), dof: 0.03, focus: Rm(1.3, 1.1, SZ), cam,
       people: [P("hughes", Hu, "set", 0, { side: { phase: 0, mirror: true, stand: true, carry: gh, carry2: gh2 } }), P("mullen", Mu, "set", -0.4, { heading: PI, hw: [lp] })],
-      fg: [lantern(lp), { kind: "crowbar", p: bar, yaw: -2.86, tilt: -0.2 }, fgAt(cam, "bag", 4.3, 0.15, 0.4)],
+      fg: [lantern(lp), { kind: "crowbar", p: bar, yaw: -2.86, tilt: -0.2 }, { ...fgAt(cam, "bag", 4.3, 0.15, 0.4), s: 1.5 }],
       subjects: [["the sarcophagus", Rm(0.5, 1.1, SZ - 0.53), 0.3], ["the thief with the crowbar", head(Hu), 0.25]] }; },
   // ...and started pulling out the coffin.: the end panel off, a thief hauls the black coffin out of the open end by its
   // handles; the other holds the lantern
-  pull: (s, f) => { const u = smooth(u01(s, f)), xc = 0.9 + 0.2 * u, xe = xc + 0.975, Hu = Rm(xe + 0.38, 0, SZ - 0.05), Mu = Rm(0.75, 0, SZ + 0.95), lp = add(Mu, 0.3, 1.45, -0.2);
-    const cam = move({ pos: Rm(2.6, 3.5, SZ - 3.7), look: Rm(1.85, 1.35, SZ), fov: 58 }, { pos: Rm(2.55, 3.45, SZ - 3.5), look: Rm(1.85, 1.35, SZ), fov: 58 }, f, s.a, s.b);
+  pull: (s, f) => { const u = smooth(u01(s, f)), xc = 1.75 + 0.2 * u, xe = xc + 0.975, Hu = Rm(xe + 0.38, 0, SZ - 0.05), Mu = Rm(0.75, 0, SZ + 0.95), lp = add(Mu, 0.3, 1.45, -0.2);
+    const cam = move({ pos: Rm(4.7, 1.9, SZ - 5.0), look: Rm(1.95, 0.8, SZ), fov: 60 }, { pos: Rm(4.6, 1.9, SZ - 4.8), look: Rm(1.95, 0.8, SZ), fov: 60 }, f, s.a, s.b);
     return { light: "cryptN", lidAt: [-0.25, 0.62, 0.1], endOff: true, lampAt: add(lp, 0, 0.2, -0.3), dof: 0.03, focus: Rm(xc + 0.9, 0.8, SZ), cam,
       people: [P("hughes", Hu, "set", 0, { side: { phase: 0, mirror: true, stand: true, carry: Rm(xe + 0.04, 0.72, SZ - 0.12), carry2: Rm(xe + 0.04, 0.62, SZ + 0.1) } }), P("mullen", Mu, "set", 0.4, { heading: PI, hw: [lp] })],
-      fg: [{ kind: "coffin", w: 2, p: Rm(xc, SARC.base + 0.08, SZ) }, { kind: "crate", p: Rm(xe - 0.4, 0, SZ), s: 0.6 }, { kind: "trunk", p: Rm(1.75, 0, SZ - 1.25), yaw: 0.25, s: 1.1 }, { kind: "crowbar", p: Rm(0.45, 0.02, SZ - 1.5), yaw: 0.5 }, lantern(lp)],
+      fg: [{ kind: "coffin", w: 2, p: Rm(xc, SARC.base + 0.08, SZ) }, { kind: "crate", p: Rm(xe - 0.4, 0, SZ), s: 0.6 }, { kind: "trunk", p: Rm(2.0, 0, SZ - 2.0), yaw: 0.25, s: 1.4 }, { kind: "crowbar", p: Rm(0.6, 0.02, SZ - 2.2), yaw: 0.5 }, { ...fgAt(cam, "bag", 2.6, -0.5, 0.3), s: 1.5 }, lantern(lp)],
       subjects: [["the coffin", Rm(xc + 1.1, 0.75, SZ - 0.32), 0.2], ["the thief", head(Hu), 0.25]] }; },
   // Then a detective's pistol went off by accident,: in the dark by the passage door a Pinkerton man's raised pistol flashes;
   // he jumps, startled (pill ACCIDENTAL SHOT)

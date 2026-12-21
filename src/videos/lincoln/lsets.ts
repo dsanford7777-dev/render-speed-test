@@ -197,8 +197,7 @@ export function buildRoom(): RoomSet {
     b.add(B(x0, y0, zz0, x1, y0 + 0.08, zz1), dark); // the floor of the chest
     b.add(B(x0, y0, zz0, x1, y1, zz0 + t), mm); b.add(B(x0, y0, zz1 - t, x1, y1, zz1), mm); b.add(B(x0, y0, zz0, x0 + t, y1, zz1), mm);
     b.add(B(x0 + t, y0 + 0.08, zz0 + t, x1 - t, y1 - 0.02, zz0 + t + 0.01), dark); b.add(B(x0 + t, y0 + 0.08, zz1 - t - 0.01, x1 - t, y1 - 0.02, zz1 - t), dark);
-    // a carved band along the front
-    b.add(B(x0 + 0.15, y0 + 0.25, zz0 - 0.02, x1 - 0.15, y0 + 0.32, zz0), M("lnSarcBand", "#c8c0b0"));
+    // (round 3: the carved band along the front stuck out like a pale bar and is gone)
     b.build(sarc, true);
     sarcEnd = new THREE.Mesh(B(x1 - t, y0, zz0 + 0.004, x1 + 0.004, y1 - 0.002, zz1 - 0.004), mm); sarc.add(sarcEnd);
     sarcLid = new THREE.Mesh(B(-S.w / 2 - 0.06, 0, -S.d / 2 - 0.06, S.w / 2 + 0.06, S.lid, S.d / 2 + 0.06), mm); sarcLid.position.set(ox + S.x, y1, S.z); sarc.add(sarcLid); }

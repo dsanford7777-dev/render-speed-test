@@ -26,14 +26,11 @@ const rugTex = () => ctex("hbRug2", 512, 580, (g) => { g.fillStyle = "#33404e"; 
   g.fillStyle = "#a88a58"; for (let x = 40; x < 480; x += 26) { dia(x, 37, 6); dia(x, 543, 6); } for (let y = 64; y < 520; y += 26) { dia(37, y, 6); dia(475, y, 6); }
   for (let y = 100; y < 500; y += 66) for (let x = 108 + ((y / 66) % 2) * 33; x < 420; x += 66) { g.fillStyle = "#3a3a48"; dia(x, y, 20); g.fillStyle = "#a88a58"; dia(x, y, 8); }
   g.fillStyle = "rgba(30,14,12,0.22)"; for (let k = 0; k < 500; k++) g.fillRect((k * 97) % 512, (k * 61) % 580, 3, 3); });
-/** a carpet bag's tapestry (round 8: muted, no dots or bands): a worn brown field with soft olive and ochre leaf sprays in an
- * irregular repeat, a darker warp grain over it */
-const carpetTex = () => ctex("hbCarpetT2", 256, 256, (g) => { g.fillStyle = "#6a4c34"; g.fillRect(0, 0, 256, 256);
-  for (let k = 0; k < 22; k++) { const x = (k * 89 + 20) % 256, y = (k * 57 + 40) % 256, a = k * 0.9;
-    g.fillStyle = k % 2 ? "rgba(96,104,62,0.55)" : "rgba(146,112,64,0.5)";
-    for (let j = 0; j < 4; j++) { g.beginPath(); g.ellipse(x + Math.cos(a + j * 1.6) * 9, y + Math.sin(a + j * 1.6) * 9, 9, 4, a + j * 1.6, 0, 7); g.fill(); } }
-  g.fillStyle = "rgba(40,26,18,0.28)"; for (let x = 0; x < 256; x += 4) g.fillRect(x, 0, 1, 256);
-  g.fillStyle = "rgba(40,26,18,0.18)"; for (let k = 0; k < 400; k++) g.fillRect((k * 97) % 256, (k * 61) % 256, 2, 2); });
+/** a burglar's tool bag's cloth (round 3: no pattern at all, the gold crosses read as a designer monogram): plain dark charcoal-brown
+ * canvas with only a faint weave and a few scuffs */
+const carpetTex = () => ctex("hbCarpetT3", 128, 128, (g) => { g.fillStyle = "#3a3030"; g.fillRect(0, 0, 128, 128);
+  g.fillStyle = "rgba(10,8,8,0.28)"; for (let x = 0; x < 128; x += 4) g.fillRect(x, 0, 1, 128);
+  g.fillStyle = "rgba(90,76,70,0.16)"; for (let k = 0; k < 160; k++) g.fillRect((k * 97) % 128, (k * 61) % 128, 3, 1); });
 /** a travelling trunk's boards: dark stained wood in horizontal slats, darker seams and a little grain */
 const trunkWoodTex = () => ctex("hbTrunkWood", 256, 256, (g) => { g.fillStyle = "#4a3022"; g.fillRect(0, 0, 256, 256);
   g.fillStyle = "rgba(26,16,10,0.25)"; for (let k = 0; k < 90; k++) g.fillRect((k * 53) % 256, (k * 37) % 256, 40 + ((k * 17) % 50), 1);
@@ -143,7 +140,7 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
   if (kind === "bag") { // a carpet bag (round 8: the round red body with gold dots read as a Christmas bauble): flat-sided and wider
     // than tall, a soft body of muted brown tapestry that narrows to a squared mouth frame along the top, a dark leather base, two
     // leather handles; w wide, 0.3 high, 0.2 deep at the foot
-    const cp = lam("hbCarpet2", () => ({ map: rep(carpetTex(), 2, 1), color: "#ffffff" })), base = M("hbBagBase", "#3a2418"), hd = M("hbBagH2", "#4a2a18"), fr = M("hbBagF", "#3a3a3e");
+    const cp = lam("hbCarpet3", () => ({ map: rep(carpetTex(), 2, 1), color: "#ffffff" })), base = M("hbBagBase", "#3a2418"), hd = M("hbBagH2", "#4a2a18"), fr = M("hbBagF", "#3a3a3e");
     const h = 0.3, d = 0.2, body = new THREE.BoxGeometry(w, h, d, 10, 8, 4), pp = body.attributes.position as THREE.BufferAttribute;
     for (let k = 0; k < pp.count; k++) { const x = pp.getX(k), y = pp.getY(k), z = pp.getZ(k), v = (y + h / 2) / h, u = x / (w / 2);
       // the sides lean in to the mouth, and the faces bulge softly where it is packed
@@ -154,7 +151,12 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     // the mouth frame: a dark iron bar along the top, its ends turned down the sides a little
     b.add(B(-w * 0.46, h - 0.006, -0.028, w * 0.46, h + 0.016, 0.028), fr);
     for (const sx of [-1, 1]) b.add(B(sx * w * 0.46 - 0.01, h - 0.05, -0.026, sx * w * 0.46 + 0.01, h + 0.012, 0.026), fr);
-    for (const sz of [-0.035, 0.035]) b.add(new THREE.TorusGeometry(0.085, 0.013, 8, 16, Math.PI).translate(0, h + 0.02, sz), hd); }
+    for (const sz of [-0.035, 0.035]) b.add(new THREE.TorusGeometry(0.085, 0.013, 8, 16, Math.PI).translate(0, h + 0.02, sz), hd);
+    // tools stick out of the open mouth: a wooden hammer handle with a steel head, a steel chisel, a coil of rope on the lip
+    const wd = M("hbBagWood", "#9a6a3a"), steel = M("hbBagSteel", "#b4b8c0"), rope = M("hbBagRope", "#c8a870");
+    { const hg = cyl(0.016, 0.016, 0.42, 0, 0, 0, 8); hg.rotateZ(0.32); hg.translate(-0.07, h + 0.17, 0); b.add(hg, wd); b.add(B(-0.2, h + 0.33, -0.03, -0.07, h + 0.41, 0.03), steel); }
+    { const cg = cyl(0.012, 0.012, 0.36, 0, 0, 0, 8); cg.rotateZ(-0.36); cg.translate(0.06, h + 0.15, 0.01); b.add(cg, steel); }
+    b.add(new THREE.TorusGeometry(0.05, 0.016, 6, 14).rotateX(Math.PI / 2).translate(0.15, h + 0.04, 0), rope); }
   if (kind === "rug") { // a rug on the office floor, w wide and 1.13 w deep, a hair above the planks
     const d = w * 1.13; b.add(new THREE.PlaneGeometry(w, d).rotateX(-Math.PI / 2).translate(0, 0.012, 0), lam("hbRugM2", () => ({ map: rugTex() }))); }
   if (kind === "lamp") { // a street lamp: an iron post on a base, a glass globe
