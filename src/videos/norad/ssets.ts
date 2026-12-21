@@ -236,7 +236,7 @@ export function buildVillage(): VillageSet {
 }
 
 export type RoomKind = "home" | "office" | "ops" | "calls";
-export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; plain: THREE.Group; flag: THREE.Object3D; homePic: THREE.Object3D; officePic: THREE.Object3D; tray: THREE.Object3D; board: THREE.Object3D; boardS: THREE.Object3D; boardP: THREE.Object3D; desks: THREE.Object3D; lamp: THREE.PointLight; win: THREE.PointLight };
+export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; plain: THREE.Group; flag: THREE.Object3D; homePic: THREE.Object3D; officePic: THREE.Object3D; tray: THREE.Object3D; board: THREE.Object3D; boardS: THREE.Object3D; boardP: THREE.Object3D; boardB: THREE.Object3D; desks: THREE.Object3D; lamp: THREE.PointLight; win: THREE.PointLight };
 /** one room: plaster walls over a wood wainscot, a plank floor, a ceiling, tall windows on the +x wall (screen left), a
  *  panelled door on the -x wall (screen right); the church dressing covers the walls with logs */
 export function buildRoom(): RoomSet {
@@ -292,7 +292,7 @@ export function buildRoom(): RoomSet {
     homePic = new THREE.Group(); const pf2 = new Batch(); pf2.add(B(ox + 0.65, 1.55, ROOM.z1 - 0.05, ox + 1.95, 2.45, ROOM.z1 - 0.01), M("stPicF", "#3a2416")); pf2.build(homePic, true); homePic.add(pic); R.add(homePic); }
   // ---- CONAD's operations room, 1955: the big plexiglass plotting board of North America on the back wall (lit from its
   //      edges), the colonel's steel desk, two airmen's desks along the side walls ----
-  let board: THREE.Mesh, boardS: THREE.Mesh, boardP: THREE.Mesh; const desks = new THREE.Group();
+  let board: THREE.Mesh, boardS: THREE.Mesh, boardP: THREE.Mesh, boardB: THREE.Mesh; const desks = new THREE.Group();
   { const R = dress.ops, b = new Batch(), steel = M("ndSteel", "#7a8478");
     const bw = 5.8, bh = 2.9, by = 0.75, bz = ROOM.z1 - 0.18;
     b.add(B(ox - bw / 2 - 0.1, by - 0.1, bz - 0.04, ox + bw / 2 + 0.1, by + bh + 0.1, bz + 0.12), M("ndBoardF", "#3a3e42"));
@@ -301,6 +301,7 @@ export function buildRoom(): RoomSet {
     const mk = (sl: boolean) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), new THREE.MeshBasicMaterial({ map: boardTex(sl), toneMapped: false })); m.rotation.y = Math.PI; m.position.set(ox, by + bh / 2, bz - 0.05); R.add(m); return m; };
     board = mk(false); boardS = mk(true);
     { const pm = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), new THREE.MeshBasicMaterial({ map: boardTex(false, true), toneMapped: false })); pm.rotation.y = Math.PI; pm.position.set(ox, by + bh / 2, bz - 0.05); R.add(pm); boardP = pm; }
+    { const bm = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), new THREE.MeshBasicMaterial({ map: boardTex(false, false, true), toneMapped: false })); bm.rotation.y = Math.PI; bm.position.set(ox, by + bh / 2, bz - 0.05); R.add(bm); boardB = bm; }
     desk(desks, DESK.x, DESK.z, DESK.w, DESK.d, "#5e6a5e");
     desk(desks, 1.15, 2.95, 0.9, 0.6, "#5e6a5e"); desk(desks, -1.15, 2.95, 0.9, 0.6, "#5e6a5e"); R.add(desks);
     const tb = new Batch(); tb.add(B(ox + 0.55, DESK.y, 1.4, ox + 0.85, DESK.y + 0.06, 1.75), steel); tb.add(B(ox + 0.58, DESK.y + 0.06, 1.43, ox + 0.82, DESK.y + 0.08, 1.72), M("ndPaper", "#efe8d8")); tb.build(tray, true); R.add(tray); }
@@ -321,7 +322,7 @@ export function buildRoom(): RoomSet {
     const gar = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.4, (W - 0.4) * 160 / 1024), lam("stGarland", () => ({ map: garlandTex(), transparent: false, alphaTest: 0.4 }))); gar.rotation.y = Math.PI; gar.position.set(ox, h - 0.38, z1 - 0.02); R.add(gar); }
   const lamp = new THREE.PointLight("#ffe2b0", 4, 12, 1.4); lamp.position.set(ox, 3.2, 0.4); G.add(lamp);
   const win = new THREE.PointLight("#e8f0ff", 6, 14, 1.2); win.position.set(ox + W / 2 - 0.8, 2.2, -0.9); G.add(win);
-  noInk(G); return { group: G, dress, plain, flag: flag!, homePic: homePic!, officePic: officePic!, tray, board: board!, boardS: boardS!, boardP: boardP!, desks, lamp, win };
+  noInk(G); return { group: G, dress, plain, flag: flag!, homePic: homePic!, officePic: officePic!, tray, board: board!, boardS: boardS!, boardP: boardP!, boardB: boardB!, desks, lamp, win };
 }
 /** a 48-star flag (1912-1959) */
 const usFlag = () => { const c = document.createElement("canvas"); c.width = 380; c.height = 200; const g = c.getContext("2d")!;
