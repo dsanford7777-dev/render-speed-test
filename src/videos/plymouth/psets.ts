@@ -9,9 +9,9 @@ import { SET, ROOM, DESK, CANOPY, POLE, HALL, HOUSE, WATER_Y, shoreY } from "./p
 import { rep } from "./cpaint";
 import { NOISE, noInk, skyCyl, sheet, pines, lin, rr, addHouse, HOUSES, HouseSpec } from "./ssets";
 import { graniteTex } from "./lpaint";
-import { flagTex, hallSignTex } from "./ppaint";
+import { flagTex, hallSignTex, canopyStoneTex } from "./ppaint";
 
-const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
+const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0, bottom = false) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile, bottom);
 
 /** ground shaded per pixel: a base colour mottled by soft value noise in world space, `extra` GLSL may set `path` (0..1) */
 const groundMat = (key: string, a: string, b: string, pathCol: string, paths = "") => { const m = lam(key, () => ({ color: "#ffffff" }));
@@ -66,23 +66,32 @@ export function buildShore(): ShoreSet {
       groundMat("plyFar", "#6a7448", "#7e7a50", "#c8b896", `path = 1.0 - smoothstep(0.0, 4.0, vHbP.y - (${(WATER_Y - 1).toFixed(2)}));`));
     sh.position.z = oz; G.add(sh); }
   pines(G, Array.from({ length: 260 }, (_, i) => { const x = (rr(i) - 0.5) * 2600, z = 600 + rr(i + 3) * 120; return [ox + x, WATER_Y + 8 + 10 * rr(i + 5), oz + z, 1.4 + rr(i + 1) * 0.8] as [number, number, number, number]; }), "S");
-  // the canopy: four square granite piers on a low stone platform round the Rock, a deep cornice, a hipped stone roof
+  // the canopy: four square granite piers on a low stone platform round the Rock, a segmental stone arch (cut voussoirs, a keystone,
+  // impost blocks) on each of the four sides, a deep cornice with a stone soffit, a hipped stone roof
   const canopy = new THREE.Group(); G.add(canopy);
   { const rb = new Batch(), C = CANOPY, cx = ox + C.x, cz = oz + C.z, hw = C.w / 2, p = C.pier, y0 = shoreY(C.x, C.z - hw) - 0.2;
-    const gran = lam("plyCanG", () => ({ map: rep(graniteTex("cn", 2, 4, "#b8b2a6"), 1, 1) })), pale = M("plyCanP", "#c8c2b4");
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const x = cx + sx * (hw - p / 2), z = cz + sz * (hw - p / 2); rb.add(B(x - p / 2, y0, z - p / 2, x + p / 2, C.h, z + p / 2), gran);
+    const gran = lam("plyCanG2", () => ({ map: rep(canopyStoneTex(), 1 / 3.6, 1 / 3.6) })), pale = M("plyCanP", "#c8c2b4"), vA = M("plyCanVa", "#cfcabe"), vB = M("plyCanVb", "#b4afa2");
+    const SPR = C.h - 1.35, a = hw - p, rise = 0.85, wv = 0.3, NV = 11;
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const x = cx + sx * (hw - p / 2), z = cz + sz * (hw - p / 2); rb.add(B(x - p / 2, y0, z - p / 2, x + p / 2, C.h, z + p / 2, 3.6), gran);
       rb.add(B(x - p / 2 - 0.1, y0, z - p / 2 - 0.1, x + p / 2 + 0.1, y0 + 0.7, z + p / 2 + 0.1), pale); rb.add(B(x - p / 2 - 0.08, C.h - 0.3, z - p / 2 - 0.08, x + p / 2 + 0.08, C.h, z + p / 2 + 0.08), pale); }
-    // arches between the piers: a lintel band on each side with a shallow arch cut (drawn as a band and a curved soffit block)
+    // each side: a spandrel wall above a segmental arch opening (the curve bulges UP: spring line at SPR, crown at SPR + rise), a ring of cut
+    // wedge stones round the opening (alternating tone, thin gaps = joints, a taller keystone) and a pale impost block at each spring
     for (const [ax, az, along] of [[0, -1, "x"], [0, 1, "x"], [-1, 0, "z"], [1, 0, "z"]] as [number, number, string][]) {
-      const sh = new THREE.Shape(); sh.moveTo(-hw, 0); sh.lineTo(hw, 0); sh.lineTo(hw, 1.15); sh.lineTo(hw - p, 1.15); sh.absarc(0, 1.15, hw - p, 0, Math.PI, false); sh.lineTo(-hw, 1.15); sh.lineTo(-hw, 0);
-      // the arch band: an extruded face from C.h - 1.15 up to C.h, open below the curve
-      const ex = new THREE.Shape(); ex.moveTo(-hw, 0); ex.lineTo(hw, 0); ex.lineTo(hw, -1.0); ex.lineTo(hw - p, -1.0); ex.absarc(0, -1.0, hw - p, 0, Math.PI, true); ex.lineTo(-hw, -1.0); ex.lineTo(-hw, 0);
-      const g = new THREE.ExtrudeGeometry(ex, { depth: 0.5, bevelEnabled: false, curveSegments: 20 }); g.translate(0, 0, -0.25);
-      if (along === "z") g.rotateY(Math.PI / 2);
-      g.translate(cx + ax * (hw - 0.25), C.h, cz + az * (hw - 0.25)); rb.add(g, gran); void sh; }
-    rb.add(B(cx - hw - 0.3, C.h, cz - hw - 0.3, cx + hw + 0.3, C.h + 0.55, cz + hw + 0.3), pale);
+      const put = (g: THREE.BufferGeometry, m: THREE.Material) => { g.translate(0, 0, 0); if (along === "z") g.rotateY(Math.PI / 2); g.translate(cx + ax * (hw - 0.25), 0, cz + az * (hw - 0.25)); rb.add(g, m); };
+      const sp = new THREE.Shape(); sp.moveTo(-a, SPR); for (let i = 0; i <= 48; i++) { const t = Math.PI - (i / 48) * Math.PI; sp.lineTo(a * Math.cos(t), SPR + rise * Math.sin(t)); }
+      sp.lineTo(a, C.h); sp.lineTo(-a, C.h); sp.lineTo(-a, SPR);
+      const sg = new THREE.ExtrudeGeometry(sp, { depth: 0.5, bevelEnabled: false, curveSegments: 4 }); sg.translate(0, 0, -0.25);
+      { const uv = sg.attributes.uv as THREE.BufferAttribute, ps = sg.attributes.position as THREE.BufferAttribute; for (let i = 0; i < uv.count; i++) uv.setXY(i, ps.getX(i) + 1.3, ps.getY(i)); }
+      put(sg, gran);
+      for (let i = 0; i < NV; i++) { const key = i === (NV - 1) / 2, t0 = Math.PI - (i / NV) * Math.PI, t1 = Math.PI - ((i + 1) / NV) * Math.PI, ex = key ? 0.14 : 0;
+        const pts: [number, number][] = [[a * Math.cos(t0), SPR + rise * Math.sin(t0)], [a * Math.cos(t1), SPR + rise * Math.sin(t1)], [(a + wv + ex) * Math.cos(t1), SPR + (rise + wv + ex) * Math.sin(t1)], [(a + wv + ex) * Math.cos(t0), SPR + (rise + wv + ex) * Math.sin(t0)]];
+        const mx = pts.reduce((q, r) => q + r[0], 0) / 4, my = pts.reduce((q, r) => q + r[1], 0) / 4, sh = new THREE.Shape();
+        pts.forEach(([x, y], k) => { const dx = mx - x, dy = my - y, l = Math.hypot(dx, dy) || 1, X = x + (dx / l) * 0.014, Y = y + (dy / l) * 0.014; if (k) sh.lineTo(X, Y); else sh.moveTo(X, Y); });
+        const vg = new THREE.ExtrudeGeometry(sh, { depth: 0.56, bevelEnabled: false }); vg.translate(0, 0, -0.28); put(vg, key ? vA : i % 2 ? vB : vA); }
+      for (const sgn of [-1, 1]) { const ib = B(sgn * a - 0.14, SPR - 0.14, -0.3, sgn * a + 0.14, SPR + 0.08, 0.3); put(ib, pale); } }
+    rb.add(B(cx - hw - 0.3, C.h, cz - hw - 0.3, cx + hw + 0.3, C.h + 0.55, cz + hw + 0.3, 0, true), pale);
     { const r = new THREE.ConeGeometry((hw + 0.3) * Math.SQRT2, 2.4, 4, 1); r.rotateY(Math.PI / 4); r.translate(cx, C.h + 0.55 + 1.2, cz); rb.add(r, M("plyCanR", "#9a9488")); }
-    // the stone platform under it and a low iron rail between the piers on the land side and the sides
+    // the stone platform under it
     rb.add(B(cx - hw - 0.4, y0 - 0.3, cz - hw - 0.4, cx + hw + 0.4, y0 + 0.08, cz + hw + 0.4), M("plyCanF", "#a8a294"));
     rb.build(canopy, true); }
   noInk(G); return { group: G, canopy, water };
