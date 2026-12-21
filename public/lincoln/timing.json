@@ -1273,7 +1273,7 @@
    "key": "cage",
    "kind": "pill",
    "text": "STEEL CAGE",
-   "f0": 42,
+   "f0": 0,
    "f1": 82
   },
   {
@@ -1308,14 +1308,14 @@
    "key": "night",
    "kind": "pill",
    "text": "ELECTION NIGHT",
-   "f0": 578,
+   "f0": 567,
    "f1": 618
   },
   {
    "key": "ss",
    "kind": "pill",
    "text": "SECRET SERVICE",
-   "f0": 635,
+   "f0": 618,
    "f1": 672
   },
   {
@@ -1329,7 +1329,7 @@
    "key": "shot",
    "kind": "pill",
    "text": "ACCIDENTAL SHOT",
-   "f0": 849,
+   "f0": 823,
    "f1": 887
   },
   {

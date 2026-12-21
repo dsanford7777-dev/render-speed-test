@@ -242,9 +242,11 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     // the chute slopes down toward the lip along local -z (its far end higher), the stream is a fat lumpy column of wet grey concrete with a
     // heap where it lands
     const L = w0 || 3.0, wet = M("lnWetConc", "#6f737a"), wet2 = M("lnWetConc2", "#868a92");
-    b.add(cyl(0.17, 0.2, L, 0, -L / 2, 0, 14), wet);
-    for (let k = 0; k < 6; k++) { const y = -0.25 - k * (L - 0.6) / 6; const bl = new THREE.SphereGeometry(0.2 + (k % 2) * 0.03, 10, 8); bl.scale(1, 0.8, 1); bl.translate(((k % 3) - 1) * 0.03, y, 0.03); b.add(bl, wet2); }
-    const mound = new THREE.SphereGeometry(0.5, 14, 8); mound.scale(1, 0.32, 0.8); mound.translate(0, -L + 0.04, 0); b.add(mound, wet2);
+    // one smooth stream: narrow where it leaves the chute, sagging fatter as it falls, flaring into a wide flat pool where it lands
+    b.add(cyl(0.13, 0.22, L, 0, -L / 2, 0, 18), wet);
+    const sag = new THREE.SphereGeometry(0.3, 14, 10); sag.scale(1, 1.6, 1); sag.translate(0, -L * 0.62, 0); b.add(sag, wet);
+    b.add(cyl(0.2, 0.62, 0.45, 0, -L + 0.22, 0, 20), wet);
+    const pool = new THREE.SphereGeometry(1.0, 22, 8); pool.scale(0.95, 0.07, 0.62); pool.translate(0, -L + 0.03, 0); b.add(pool, wet2);
     const ch = new THREE.BoxGeometry(0.5, 0.07, 1.1); ch.translate(0, -0.04, -0.55); ch.rotateX(0.5); b.add(ch, oak);
     for (const sx of [-1, 1]) { const sd = new THREE.BoxGeometry(0.04, 0.2, 1.1); sd.translate(sx * 0.26, 0.04, -0.55); sd.rotateX(0.5); b.add(sd, dark); }
     const slab = new THREE.BoxGeometry(0.44, 0.05, 0.7); slab.translate(0, 0.03, -0.35); slab.rotateX(0.5); b.add(slab, wet); }
