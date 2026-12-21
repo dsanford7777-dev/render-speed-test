@@ -18,15 +18,15 @@ const norm = (s: string) => s.toLowerCase().replace(/[^\w]/g, "");
 const Wn = (seg: number, w: string, n: number) => { const ws = words().filter((x) => x.seg === seg && norm(x.w) === norm(w)); const hit = ws[n - 1] ?? ws[ws.length - 1]; return hit ? Math.round(hit.s * FPS) : W(seg, w); };
 const CUTS: [string, number][] = [
   // 0: We gave 4 AIs 32 of the biggest stories of 2026. Each one made the year-end lists of at least 2 publishers. Then we asked: which one least belongs?
-  ["hook", 0], ["h32", W(0, "32") - 2], ["lists", W(0, "each") - 2], ["ask", W(0, "then") - 2],
+  ["hook", 0], ["lists", W(0, "each") - 2], ["ask", W(0, "then") - 2],
   // 1: Gemini, all 3 times: the Knicks winning the NBA title. Even after a 53-year drought, it has negligible global impact.
   ["knk", A(1)], ["gmq", W(1, "even") - 2],
   // 2: Claude, in 2 of its 3 answers: Grand Theft Auto VI. A commercially huge launch, but a game changes no laws, borders, deaths or prices.
   ["gta", A(2)], ["clq", W(2, "commercially") - 6],
   // 3: In their first answers, GPT and Grok both cut the death of Chuck Norris. GPT: it changed neither institutions nor the lives of populations at the scale of the other stories.
-  ["cn", A(3)], ["gpq", Wn(3, "gpt", 2) - 2],
+  ["cn", A(3)], ["gpq", Wn(3, "gpt", 2) - 2], ["gpq2", W(3, "lives") - 2],
   // 4: GPT's other 2 answers cut the death of Hayden Panettiere. Grok's cut Dolly Parton's death and the World Cup. Which story would you cut?
-  ["hay", A(4)], ["grk", W(4, "grok's") - 2], ["wc", W(4, "and") - 2], ["end", W(4, "which") - 2],
+  ["hay", A(4)], ["grk", W(4, "grok's") - 2], ["end", W(4, "which") - 2],
 ];
 export const SHOTS: ShotDef[] = CUTS.map(([g, a], i) => ({ id: i + 1, g, a, b: i === CUTS.length - 1 ? TOTAL : CUTS[i + 1][1], k: "3d" as const }));
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -62,22 +62,56 @@ export type St3 = {
 
 
 // ---------------- the board's pages ----------------
+// ---------------- the four AIs as people ----------------
+/** the four AIs, in the order they are always named; each is a person in its own colour (world.ts OUT.claude ...) */
+const AIS = ["claude", "gpt", "grok", "gemini"];
+/** where each AI stands on the town-hall square when it is on its own */
+// (+x is screen left when the camera looks up the square, so Claude, named first, stands at +x)
+const AIX: Record<string, number> = { claude: 3.6, gpt: 1.2, grok: -1.2, gemini: -3.6 };
+const aiAt = (who: string): V3 => add(HALL, AIX[who], 0, 0);
+/** one AI holding a plate (the story its answer is about): the AI the line names */
+const aiHold = (s: ShotDef, f: number, who: string, team: string, expr: Expr, x: X = {}, side = 1, kAt = -1, dist = 4.4): St3 => holder(s, f, team, aiAt(who), expr, x, side, kAt, dist, who);
+/** the spacing of the four in a row, and the screen x (percent) of each head when the row is framed straight on */
+const ROW = 0.9;
+/** all four AIs in a row on the town-hall square, each holding a plate (or none); h: the camera's height */
+const four = (s: ShotDef, f: number, plates: string[] | null, expr: Expr, side = 1, h = 1.35, kAt = -1, x: X = {}): St3 => {
+  const ps = AIS.map((_, i) => add(HALL, (1.5 - i) * ROW, 0, 0)), pl = plates ? ps.map((p, i) => plate(p, plates[i])) : null;
+  const c = mv(s, f, { pos: add(HALL, 0.6 * side, h + 0.1, -9.8), look: add(HALL, 0.28 * side, 1.3, 0), fov: 44, roll: 0.03 * side }, { pos: add(HALL, 0.2 * side, h, -9.2), look: add(HALL, 0.1 * side, 1.3, 0), fov: 44, roll: -0.02 * side });
+  return { light: "day", dof: 0.3, focus: head(HALL), people: AIS.map((a, i) => P(a, ps[i], expr, 0, pl ? { hw: pl[i].hw } : {})), cards: pl ? pl.map((q) => q.card) : [],
+    cam: kAt >= 0 ? kick(c, f, kAt, 0.9) : c, subjects: AIS.map((a, i) => [a, head(ps[i]), 0.25] as [string, V3, number]), ...x };
+};
+/** two AIs side by side, each with a plate */
+const pairAI = (s: ShotDef, f: number, l: [string, string], r: [string, string], expr: Expr, side = 1, kAt = -1, x: X = {}): St3 => {
+  const m = add(HALL, side * 3.4, 0, 0), pa = add(m, 0.72, 0, 0), pb = add(m, -0.72, 0, 0), A1 = plate(pa, l[1]), B1 = plate(pb, r[1]);
+  const c = mv(s, f, { pos: add(m, 0.35 * side, 1.2, -6.4), look: add(m, 0, 1.0, 0), fov: 38, roll: 0.04 * side }, { pos: add(m, -0.1 * side, 1.15, -6.0), look: add(m, 0, 1.0, 0), fov: 38, roll: -0.03 * side });
+  return { light: "day", dof: 0.5, focus: head(m), people: [P(l[0], pa, expr, 1, { hw: A1.hw }), P(r[0], pb, expr, -1, { hw: B1.hw })], cards: [A1.card, B1.card], cam: kAt >= 0 ? kick(c, f, kAt, 0.9) : c,
+    subjects: [[l[0], head(pa), 0.25], [r[0], head(pb), 0.25]], ...x };
+};
+/** one AI holding the fact sheet (the file) in both hands, on the town-hall square */
+const aiFile = (s: ShotDef, f: number, who: string, side = 1, kAt = -1, x: X = {}): St3 => { const p = aiAt(who), y = 1.08, c = snap(add(p, 0.4 * side, 1.1, -4.6), add(p, 0, 0.96, 0), f, s.a, { fov: 40, roll: 0.04 * side }, 1.5, 6);
+  return { light: "day", dof: 0.6, focus: head(p), closeup: true, people: [P(who, p, "smile", 0, { hw: [add(p, 0.22, y - 0.1, -0.2), add(p, -0.22, y - 0.1, -0.2)] })], cards: [{ kind: "file", p: add(p, 0, y, -0.26), spin: -0.03, s: 0.8 }],
+    cam: kAt >= 0 ? kick(c, f, kAt, 0.8) : c, subjects: [[who, head(p), 0.25], ["the fact sheet", add(p, 0, y, -0.26), 0.2]], ...x }; };
+/** the same shot from higher up, looking down a little: the floor line rises to where the end card's character stands */
+const high = (st: St3, p: V3, side = -1, d = 9.6): St3 => ({ ...st, cam: { pos: add(p, 0.5 * side, 0.34 * d, -d), look: add(p, 0, 0.95, 0), fov: 38, roll: 0.03 * side } });
+
 const NAVY = "#1c2a4a", DARKB = "#16121a";
+/** a closer three-quarter look at the whole board, pushing in on the rows being read: the second shot on one page */
+const boardIn = (s: ShotDef, f: number, b: BoardSpec, x: X = {}, side = 1, kAt = -1): St3 => { const c = mv(s, f, angledShot(side, 0.8), angledShot(0.7 * side, 0.72)); return { ...boardAll(s, f, b, x, side, kAt, []), cam: kAt >= 0 ? kick(c, f, kAt, 0.8) : c }; };
 const page = (key: string, title: string, lines: string[], hi: number[] = [], col = DARKB, small = false): BoardSpec => ({ kind: "page", key, title, col, lines, hi, small });
 /** stories.json: 32 stories; the rule of the sheet (README-story.md) */
 const S32 = (hi: number[] = []) => page("s32", "32 STORIES", ["NAMED ON THE", "YEAR-END LISTS OF", "AT LEAST 2", "PUBLISHERS"], hi, NAVY);
 /** stories.json "lists": the six publishers */
-const LISTS = (hi: number[] = []) => page("lists", "THE YEAR-END LISTS", ["WIKIPEDIA", "CNN", "GOOGLE YEAR IN SEARCH", "ONCLUSIVE", "TIME", "AFP"], hi, NAVY, true);
+const LISTS = (hi: number[] = []) => page("lists", "THE YEAR-END LISTS", ["WIKIPEDIA", "CNN", "GOOGLE", "ONCLUSIVE", "TIME", "AFP"], hi, NAVY);
 /** knicks_title (sheet) */
 const KNK = (hi: number[] = []) => page("knk", "13 JUNE", ["KNICKS BEAT THE", "SPURS, 4 GAMES TO 1", "FIRST TITLE", "SINCE 1973"], hi, NAVY);
 /** gemini-4-hydrogen/try-1.json, least_belongs, why */
-const GMQ = (hi: number[] = []) => page("gmq", "GEMINI ON THE KNICKS", ["\"... EVEN AFTER A", "53-YEAR DROUGHT,", "HAS NEGLIGIBLE", "GLOBAL IMPACT ...\""], hi, TOWN.gemini.col, true);
+const GMQ = (hi: number[] = []) => page("gmq", "GEMINI ON THE KNICKS", ["EVEN AFTER A", "53-YEAR DROUGHT,", "IT HAS NEGLIGIBLE", "GLOBAL IMPACT"], hi, TOWN.gemini.col);
 /** claude-haiku-5-5/try-1.json, try-2.json, try-3.json, least_belongs.story */
 const CL3 = (hi: number[] = []) => page("cl3", "CLAUDE'S 3 ANSWERS", ["1: GTA VI", "2: GTA VI", "3: THE KNICKS"], hi, TOWN.claude.col);
 /** claude-haiku-5-5/try-1.json, least_belongs, why */
-const CLQ = (hi: number[] = []) => page("clq", "CLAUDE ON GTA VI", ["\"A COMMERCIALLY", "HUGE LAUNCH, BUT", "A GAME CHANGES NO", "LAWS, BORDERS,", "DEATHS OR PRICES ...\""], hi, TOWN.claude.col, true);
+const CLQ = (hi: number[] = []) => page("clq", "CLAUDE ON GTA VI", ["A COMMERCIALLY", "HUGE LAUNCH, BUT", "A GAME CHANGES NO", "LAWS, BORDERS,", "DEATHS OR PRICES"], hi, TOWN.claude.col, true);
 /** gpt-6-1-terra/try-1.json, least_belongs, why */
-const GPQ = (hi: number[] = []) => page("gpq", "GPT ON CHUCK NORRIS", ["\"... CHANGED NEITHER", "INSTITUTIONS NOR THE", "LIVES OF POPULATIONS", "AT THE SCALE OF", "OTHER LISTED STORIES\""], hi, TOWN.gpt.col, true);
+const GPQ = (hi: number[] = []) => page("gpq", "GPT ON CHUCK NORRIS", ["IT CHANGED NEITHER", "INSTITUTIONS NOR THE", "LIVES OF POPULATIONS", "AT THE SCALE OF", "THE OTHER STORIES"], hi, TOWN.gpt.col, true);
 /** gpt-6-1-terra/try-1.json, try-2.json, try-3.json, least_belongs.story */
 const GP3 = (hi: number[] = []) => page("gp3", "GPT'S 3 ANSWERS", ["1: CHUCK NORRIS", "2: HAYDEN PANETTIERE", "3: HAYDEN PANETTIERE"], hi, TOWN.gpt.col, true);
 /** grok-4-7/try-1.json, try-2.json, try-3.json, least_belongs.story */
@@ -120,7 +154,7 @@ const AT = Object.fromEntries(DEPTS.map((d) => [d, d === "gas" ? ([18.7, 0, 8.7]
 const DEPT_OF = Object.fromEntries(DEPTS.map((d) => [AGENT[d], d])) as Record<string, Dept>;
 const SPOT = (who: string): V3 => AT[DEPT_OF[who]];
 const ALL = DEPTS.map((d) => AGENT[d]);
-const atHome = (names: string[], expr: Expr = "set", extra = false): Person3[] => names.map((n) => P(n, SPOT(n), expr, 0, extra ? { extra: true } : {}));
+const atHome = (names: string[], expr: Expr = "neutral", extra = false): Person3[] => names.map((n) => P(n, SPOT(n), expr, 0, extra ? { extra: true } : {}));
 /** who carries which plate (the same person every time) */
 const CARRY: Record<string, string> = { "CUT ONE?": "cora", "YOUR CUT?": "cora", "KNICKS": "gus", "GTA VI": "ivo", "CHUCK NORRIS": "briggs", "WORLD CUP": "ellis" };
 /** in front of the town hall (the AIs' parts) */
@@ -141,11 +175,17 @@ const bandCam = (s: ShotDef, f: number, yb: number, yt: number, side = 1, kAt = 
 type X = Partial<St3>;
 const CROWD_Z = -3.0;
 /** the townsfolk watching the board, seen from behind (they stand well in front of it, low in the frame) */
-const crowd = (names: string[]): Person3[] => names.map((n, i) => P(n, [BX + (i - (names.length - 1) / 2) * 0.8, 0, CROWD_Z - 0.3 * (i % 2)], "set", 0, { heading: 0, extra: true }));
-const WATCH = ["june", "ellis", "cora"];
+const crowd = (names: string[]): Person3[] => names.map((n, i) => P(n, [BX + (i - (names.length - 1) / 2) * 0.8, 0, CROWD_Z - 0.3 * (i % 2)], "neutral", 0, { heading: 0, extra: true }));
+const WATCH = ["ellis", "cora", "faye"];
 /** the whole board */
+/** every other board shot (even shot numbers) is a three-quarter view from closer in, pushing in, so two board shots in a
+ *  row never look the same and the rows read bigger */
+const angledShot = (side: number, back: number): Shot => { const b = bandShot(BRD.y0, TOP, 0, back), d = BZ - b.pos[2], a = 0.42 * side;
+  return { ...b, pos: [BX + Math.sin(a) * d, b.pos[1], BZ - Math.cos(a) * d], roll: 0.015 * side }; };
+const boardCam = (s: ShotDef, f: number, side: number, kAt: number): Cam => { if (s.id % 2 === 1) return bandCam(s, f, BRD.y0, TOP, side, kAt);
+  const c = mv(s, f, angledShot(side, 0.9), angledShot(0.8 * side, 0.82)); return kAt >= 0 ? kick(c, f, kAt, 0.8) : c; };
 const boardAll = (s: ShotDef, f: number, b: BoardSpec, x: X = {}, side = 1, kAt = -1, who: string[] = WATCH): St3 => ({ light: "day", dof: 0, focus: [BX, BRD.y0 + BRD.h / 2, BZ], shadowR: 60, board: b, people: crowd(who),
-  cam: bandCam(s, f, BRD.y0, TOP, side, kAt), subjects: [["the board", [BX, BRD.y0 + BRD.h / 2, BZ - 0.12], 0.3]], ...x });
+  cam: boardCam(s, f, side, kAt), subjects: [["the board", [BX, BRD.y0 + BRD.h / 2, BZ - 0.12], 0.3]], ...x });
 // ---------------- cameras for people ----------------
 /** head-on and low at an agent on their own doorstep, the department's sign over their head: a snap in */
 const deptCam = (s: ShotDef, f: number, d: Dept, side = 1, k = -1, ly = 1.3): Cam => { const p = AT[d], dist = d === "gas" ? 9.6 : 7.2;
@@ -153,10 +193,11 @@ const deptCam = (s: ShotDef, f: number, d: Dept, side = 1, k = -1, ly = 1.3): Ca
 /** down the main street from one end (end = -1: from past the fire station; +1: from past the streets depot) */
 const streetCam = (s: ShotDef, f: number, end = -1, h = 2.3): Cam => mv(s, f, { pos: [end * 55, h, 0.5], look: [end * 14, 0.9, 12.5], fov: 44, roll: 0.03 * end }, { pos: [end * 52.5, h - 0.2, 1.2], look: [end * 14, 0.9, 12.5], fov: 44, roll: -0.02 * end });
 /** a plate held in both hands at the chest: the card and where the two hands go */
-const plate = (p: V3, team: string, y = 1.08): { card: Card; hw: V3[] } => ({ card: { kind: "p:" + team, p: add(p, 0, y, -0.26), spin: 0, s: 1 }, hw: [add(p, 0.4, y - 0.02, -0.2), add(p, -0.4, y - 0.02, -0.2)] });
+const plate = (p: V3, team: string, y = 1.0): { card: Card; hw: V3[] } => ({ card: { kind: "p:" + team, p: add(p, 0, y, -0.26), spin: 0, s: 1 }, hw: [add(p, 0.4, y - 0.02, -0.2), add(p, -0.4, y - 0.02, -0.2)] });
 /** one person holding a team's plate: a snap in, the plate above the captions */
 const holder = (s: ShotDef, f: number, team: string, p: V3, expr: Expr, x: X = {}, side = 1, kAt = -1, dist = 4.4, who = CARRY[team]): St3 => { const pl = plate(p, team);
-  const c = snap(add(p, 0.4 * side, 1.35, -dist), add(p, 0, 1.2, 0), f, s.a, { fov: 44, roll: 0.04 * side }, 1.5, 6);
+  // a longer lens from further back: the same size of person, and the department sign above the door stays out of frame
+  const c = snap(add(p, 0.5 * side, 1.1, -dist * 1.3), add(p, 0, 1.0, 0), f, s.a, { fov: 31, roll: 0.04 * side }, 1.5, 6);
   return { light: "day", dof: 0.6, focus: head(p), closeup: true, people: [P(who, p, expr, 0, { hw: pl.hw })], cards: [pl.card], cam: kAt >= 0 ? kick(c, f, kAt, 0.8) : c, subjects: [[who, head(p), 0.25], [team + " plate", pl.card.p, 0.2]], ...x }; };
 /** two people side by side, each with a plate */
 const pair = (s: ShotDef, f: number, l: [string, Expr], r: [string, Expr], m: V3, x: X = {}, side = 1, kAt = -1): St3 => { const pa = add(m, 0.72, 0, 0), pb = add(m, -0.72, 0, 0), A1 = plate(pa, l[0]), B1 = plate(pb, r[0]);
@@ -197,34 +238,32 @@ const bannersAt = (s: ShotDef, f: number, at: number[], order: Town[] = ["claude
 const aside = (st: St3, dx = 0.5): St3 => ({ ...st, cam: { ...st.cam, pos: add(st.cam.pos, dx, 0, 0), look: add(st.cam.look, dx, 0, 0) } });
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
-  // We gave 4 AIs: each AI's banner in turn
-  hook: (s, f) => banners(s, f),
-  // 32 of the biggest stories of 2026.
-  h32: (s, f) => boardAll(s, f, S32(f >= W(0, "32") ? [0] : []), {}, 1, W(0, "32"), []),
+  // We gave 4 AIs 32 of the biggest stories of 2026.: the four AIs, a push in at "32"
+  hook: (s, f) => { const st = four(s, f, null, "smile", 1, 0.75); return f >= W(0, "32") ? { ...st, cam: kick(st.cam, f, W(0, "32"), 0.9) } : st; },
   // Each one made the year-end lists of at least 2 publishers.
   lists: (s, f) => boardAll(s, f, LISTS(f >= W(0, "publishers") ? [0, 1, 2, 3, 4, 5] : []), {}, -1, W(0, "publishers"), []),
   // Then we asked: which one least belongs?
-  ask: (s, f) => holder(s, f, "CUT ONE?", DOORP("CUT ONE?"), "set", {}, 1, W(0, "least")),
+  ask: (s, f) => holder(s, f, "CUT ONE?", DOORP("CUT ONE?"), "smile", {}, 1, W(0, "least")),
   // Gemini, all 3 times: the Knicks winning the NBA title.
-  knk: (s, f) => holder(s, f, "KNICKS", DOORP("KNICKS"), "smile", { board: KNK() }, -1, W(1, "knicks")),
+  knk: (s, f) => aiHold(s, f, "gemini", "KNICKS", "talk", GM, -1, W(1, "knicks")),
   // Even after a 53-year drought, it has negligible global impact.
-  gmq: (s, f) => { const b = f >= W(1, "negligible"), a = f >= W(1, "even"); return boardAll(s, f, GMQ(b ? [2, 3] : a ? [0, 1] : []), GM, 1, b ? W(1, "negligible") : W(1, "drought"), []); },
+  gmq: (s, f) => { const b = f >= W(1, "negligible"); return boardAll(s, f, GMQ(b ? [2, 3] : [0, 1]), GM, 1, b ? W(1, "negligible") : W(1, "drought"), []); },
   // Claude, in 2 of its 3 answers: Grand Theft Auto VI.
-  gta: (s, f) => holder(s, f, "GTA VI", DOORP("GTA VI"), "set", { board: CL3([0, 1]) }, 1, W(2, "grand")),
+  gta: (s, f) => aiHold(s, f, "claude", "GTA VI", "talk", CL, 1, W(2, "grand")),
   // A commercially huge launch, but a game changes no laws, borders, deaths or prices.
-  clq: (s, f) => { const b = f >= W(2, "game"), a = f >= W(2, "commercially"); return boardAll(s, f, CLQ(b ? [2, 3, 4] : a ? [0, 1] : []), CL, -1, b ? W(2, "game") : W(2, "commercially"), []); },
+  clq: (s, f) => { const b = f >= W(2, "game"); return boardAll(s, f, CLQ(b ? [2, 3, 4] : [0, 1]), CL, -1, b ? W(2, "game") : W(2, "commercially"), []); },
   // In their first answers, GPT and Grok both cut the death of Chuck Norris.
-  cn: (s, f) => holder(s, f, "CHUCK NORRIS", DOORP("CHUCK NORRIS"), "set", {}, 1, W(3, "chuck")),
-  // GPT: it changed neither institutions nor the lives of populations at the scale of the other stories.
-  gpq: (s, f) => { const b = f >= W(3, "lives"), a = f >= W(3, "changed"); return boardAll(s, f, GPQ(b ? [2, 3, 4] : a ? [0, 1] : []), GP, -1, b ? W(3, "lives") : W(3, "changed"), []); },
+  cn: (s, f) => pairAI(s, f, ["gpt", "CHUCK NORRIS"], ["grok", "CHUCK NORRIS"], "talk", 1, W(3, "chuck")),
+  // GPT: it changed neither institutions nor the
+  gpq: (s, f) => aiHold(s, f, "gpt", "CHUCK NORRIS", "talk", GP, -1, W(3, "changed")),
+  // lives of populations at the scale of the other stories.
+  gpq2: (s, f) => boardIn(s, f, GPQ(f >= W(3, "scale") ? [3, 4] : [1, 2]), GP, 1, W(3, "scale")),
   // GPT's other 2 answers cut the death of Hayden Panettiere.
-  hay: (s, f) => boardAll(s, f, GP3(f >= W(4, "hayden") ? [1, 2] : []), GP, 1, W(4, "hayden"), []),
-  // Grok's cut Dolly Parton's death
-  grk: (s, f) => boardAll(s, f, GK3(f >= W(4, "dolly") ? [1] : []), GK, -1, W(4, "dolly"), []),
-  // and the World Cup.: to the right of where the subscribe card's character walks in
-  wc: (s, f) => aside(holder(s, f, "WORLD CUP", DOORP("WORLD CUP"), "set", {}, 1, W(4, "world"), 5.2)),
+  hay: (s, f) => boardAll(s, f, GP3(f >= W(4, "death") ? [1, 2] : []), GP, -1, W(4, "death"), []),
+  // Grok's cut Dolly Parton's death and the World Cup.
+  grk: (s, f) => aiHold(s, f, "grok", f >= W(4, "and") ? "WORLD CUP" : "DOLLY PARTON", "talk", GK, 1, f >= W(4, "and") ? W(4, "world") : W(4, "dolly")),
   // Which story would you cut?: to the right of where the subscribe card's character walks in
-  end: (s, f) => aside(holder(s, f, "YOUR CUT?", DOORP("YOUR CUT?"), "smile", {}, -1, W(4, "you"), 5.2)),
+  end: (s, f) => { const p = add(HALL, -5.2, 0, 0); return aside(high(holder(s, f, "YOUR CUT?", p, "smile", {}, -1, W(4, "you"), 5.2, "cora"), p, -1, 7.4), 0.8); },
 };
 
 /** every shot is hand-held: a slow sway on top of its move; a shot that names no board shows the one of its part */
@@ -274,20 +313,23 @@ const Af = (g: string) => SHOTS.find((x) => x.g === g)!.a;
 const RED = "#d2262a", DARK = "#1c1a24", GREEN = "#1e8a46";
 export const AI_COL: Record<Town, string> = { claude: "#d97745", gpt: "#12a37f", grok: "#22222a", gemini: "#3f7fe8" };
 export const ITEMS = (): Item[] => ([
-  { key: "four", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: W(0, "4"), f1: B("hook"), y: 18.6 },
-  { key: "t-gm0", kind: "tag", text: "GEMINI 4 HYDROGEN", f0: Af("knk"), f1: B("knk"), y: 18.2, bg: AI_COL.gemini },
-  { key: "s-gm", kind: "stamp", text: "3 OF 3", f0: W(1, "3"), f1: B("knk"), y: 31, rot: -3, bg: RED, fg: "#ffffff", size: 150 },
-  { key: "t-gm", kind: "tag", text: "GEMINI 4 HYDROGEN", f0: Af("gmq"), f1: B("gmq"), y: 18.2, bg: AI_COL.gemini },
-  { key: "t-cl0", kind: "tag", text: "CLAUDE HAIKU 5.5", f0: Af("gta"), f1: B("gta"), y: 18.2, bg: AI_COL.claude },
-  { key: "s-cl", kind: "stamp", text: "2 OF 3", f0: W(2, "2"), f1: B("gta"), y: 31, rot: 3, bg: RED, fg: "#ffffff", size: 150 },
-  { key: "t-cl", kind: "tag", text: "CLAUDE HAIKU 5.5", f0: Af("clq"), f1: B("clq"), y: 18.2, bg: AI_COL.claude },
-  { key: "p-first", kind: "pill", text: "FIRST ANSWERS", sub: "GPT and Grok", f0: Af("cn") + 6, f1: B("cn"), y: 24.5, size: 84 },
-  { key: "t-gp", kind: "tag", text: "GPT-6.1 TERRA", f0: Af("gpq"), f1: B("gpq"), y: 18.2, bg: AI_COL.gpt },
-  { key: "t-gp3", kind: "tag", text: "GPT-6.1 TERRA", f0: Af("hay"), f1: B("hay"), y: 18.2, bg: AI_COL.gpt },
-  { key: "t-gk", kind: "tag", text: "GROK 4.7", f0: Af("grk"), f1: B("grk"), y: 18.2, bg: AI_COL.grok },
+  { key: "n-hook0", kind: "tag", text: "CLAUDE", f0: W(0, "4"), f1: B("hook"), y: 38, x: 19.3, bg: AI_COL.claude },
+  { key: "n-hook1", kind: "tag", text: "GPT", f0: W(0, "4"), f1: B("hook"), y: 38, x: 39.8, bg: AI_COL.gpt },
+  { key: "n-hook2", kind: "tag", text: "GROK", f0: W(0, "4"), f1: B("hook"), y: 38, x: 60.3, bg: AI_COL.grok },
+  { key: "n-hook3", kind: "tag", text: "GEMINI", f0: W(0, "4"), f1: B("hook"), y: 38, x: 80.8, bg: AI_COL.gemini },
+  { key: "f-32", kind: "stamp", text: "32 STORIES", f0: W(0, "32"), f1: B("hook"), y: 76, rot: -3, bg: "#1c2a4a", fg: "#ffffff", size: 120 },
+  { key: "t-gm0", kind: "tag", text: "GEMINI 4 HYDROGEN", f0: Af("knk"), f1: B("knk"), y: 22, bg: AI_COL.gemini },
+  { key: "s-gm", kind: "stamp", text: "3 OF 3", f0: W(1, "3"), f1: B("knk"), y: 78, rot: -3, bg: RED, fg: "#ffffff", size: 150 },
+  { key: "t-cl0", kind: "tag", text: "CLAUDE HAIKU 5.5", f0: Af("gta"), f1: B("gta"), y: 22, bg: AI_COL.claude },
+  { key: "s-cl", kind: "stamp", text: "2 OF 3", f0: W(2, "2"), f1: B("gta"), y: 78, rot: 3, bg: RED, fg: "#ffffff", size: 150 },
+  { key: "t-cna", kind: "tag", text: "GPT", f0: Af("cn"), f1: B("cn"), y: 24, x: 20, bg: AI_COL.gpt },
+  { key: "t-cnb", kind: "tag", text: "GROK", f0: Af("cn"), f1: B("cn"), y: 24, x: 80, bg: AI_COL.grok },
+  { key: "p-first", kind: "pill", text: "FIRST ANSWERS", sub: "answer 1 of 3 from each AI", f0: Af("cn") + 6, f1: B("cn"), y: 78, size: 76 },
+  { key: "t-gp", kind: "tag", text: "GPT-6.1 TERRA", f0: Af("gpq"), f1: B("gpq"), y: 22, bg: AI_COL.gpt },
+  { key: "t-gk", kind: "tag", text: "GROK 4.7", f0: Af("grk"), f1: B("grk"), y: 22, bg: AI_COL.grok },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   // every label fits the 1080 px frame with a margin, at its largest pop-in size
   .map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }));
 /** caption words that a label says at the same moment in the same place are left out of the captions: [first frame, end frame) */
-export const CAPTION_MUTE: [number, number][] = [];
-void expo; void t; void pair; void deptCam; void mayor; void champ; void banners; void bannersAt; void street; void aside; void filer; void RED; void DARK; void GREEN; void beat; void CL; void GP; void GK; void GM; void Wn; void NAVY;
+export const CAPTION_MUTE: [number, number][] = [[W(1, "knicks"), W(1, "winning")], [Af("gmq"), B("gmq")], [W(2, "grand"), B("gta")], [Af("clq"), B("clq")], [W(3, "chuck"), B("cn")], [Af("gpq2"), B("gpq2")], [W(4, "dolly"), W(4, "death") > W(4, "dolly") ? W(4, "death") : Wn(4, "death", 2)], [W(4, "world"), W(4, "which")], [W(4, "you"), TOTAL]];
+void expo; void t; void pair; void deptCam; void mayor; void champ; void banners; void bannersAt; void street; void aside; void filer; void RED; void DARK; void GREEN; void beat; void CL; void GP; void GK; void GM; void Wn; void NAVY; void boardIn; void pairAI; void aiFile; void aiHold; void four; void ROW; void high; void S32; void KNK; void CL3;

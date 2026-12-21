@@ -24,7 +24,8 @@ export const SEG_TIMES: [number, number][] = [[0.0, 9.53], [10.1, 17.84], [18.2,
 // __END_SEG_TIMES__
 /** the voice's end; the film ends 8 frames after it */
 export const VOICE_END = Math.ceil((SEG_TIMES[SEG_TIMES.length - 1][1] + 0.35) * FPS);
-export const TOTAL = VOICE_END + 8;
+/** the subscribe card plays over the end shot after the voice, never over the payoff */
+export const TOTAL = VOICE_END + 8 + 66;
 
 /** caption words with times (seconds). Estimated: each segment's span shared by word length; align.py swaps in real ones */
 export type Word = { w: string; s: number; e: number; seg: number };

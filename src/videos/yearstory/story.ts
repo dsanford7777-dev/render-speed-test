@@ -20,9 +20,9 @@ const norm = (s: string) => s.toLowerCase().replace(/[^\w]/g, "");
 const Wn = (seg: number, w: string, n: number) => { const ws = words().filter((x) => x.seg === seg && norm(x.w) === norm(w)); const hit = ws[n - 1] ?? ws[ws.length - 1]; return hit ? Math.round(hit.s * FPS) : W(seg, w); };
 const CUTS: [string, number][] = [
   // 0: 4 AIs. 32 stories. One question: what was the biggest story of 2026? We asked each AI 3 times. 12 answers. All 12 picked the same number one.
-  ["hook", 0], ["h32", W(0, "32") - 2], ["hQ", W(0, "one") - 2], ["h12", W(0, "we") - 2], ["hSame", W(0, "all") - 2],
+  ["hook", 0], ["hQ", W(0, "one") - 2], ["h12", W(0, "we") - 2], ["hSame", W(0, "all") - 2],
   // 1: Every AI got the same fact sheet. 32 stories, each one named on the year-end lists of at least 2 different publishers. Every fact checked against its source. No favorite given. Each AI ranked its top 5, and named the story it hated to leave out.
-  ["sheet", A(1)], ["lists", W(1, "each") - 2], ["nofav", W(1, "no") - 2], ["ask", Wn(1, "each", 2) - 2],
+  ["sheet", A(1)], ["lists", W(1, "each") - 2], ["lists2", Wn(1, "every", 2) - 2], ["ask", Wn(1, "each", 2) - 2],
   // 2: We added up their first answers. 5 points for a number one, down to 1 point for a number 5. Just off the podium, a 3-way tie. The capture of Venezuela's president. The Democrats taking both houses of Congress. And AI itself. More on that one later.
   ["pts", A(2)], ["tie", W(2, "just") - 2], ["tieM", W(2, "democrats") - 2], ["later", W(2, "and") - 2],
   // (the sponsor's line plays here, in the pause before segment 3)
@@ -31,13 +31,13 @@ const CUTS: [string, number][] = [
   // 4: Second place: Iran crushing its own protests. More than 200 cities. All 31 provinces. Iran's government counted 3,117 deaths. One rights group estimated at least 43,000. Claude and Gemini both ranked it second.
   ["p2", A(4)], ["irn", W(4, "more") - 2], ["toll", W(4, "iran's") - 2], ["toll2", W(4, "one") - 2], ["r2", W(4, "claude") - 2],
   // 5: And number one, for all 4 AIs, in all 12 answers: the war on Iran. February 28th. The United States and Israel strike. Iran's supreme leader is killed. Iran blocks the Strait of Hormuz, which carried a quarter of the world's seaborne oil. Oil hits $126 a barrel. Grok: it disrupted global oil, killed a supreme leader, and reshaped power in the Middle East.
-  ["n1", A(5)], ["war", W(5, "the") - 2], ["feb", W(5, "february") - 2], ["hz", W(5, "blocks") - 8], ["hz2", Wn(5, "oil", 2) - 2], ["grq", W(5, "grok") - 2],
+  ["n1", A(5)], ["war", W(5, "the") - 2], ["feb", W(5, "united") - 2], ["hz", W(5, "blocks") - 8], ["hz2", Wn(5, "oil", 2) - 2], ["grq", W(5, "grok") - 2], ["grq2", Wn(5, "killed", 2) - 2],
   // 6: But each AI also had to argue against its own pick. Gemini: the war stayed largely regional, while Ebola or the AI revolution could claim more lives or change daily life more permanently. Claude: the protest crackdown may have killed far more people in a few days.
-  ["against", A(6)], ["gmq", W(6, "gemini") - 2], ["clq", W(6, "claude") - 2],
+  ["against", A(6)], ["gmq", W(6, "gemini") - 2], ["gmq2", W(6, "ebola") - 2], ["clq", W(6, "claude") - 2],
   // 7: The story they hated to cut? Claude and Gemini both named the midterms. Democrats won both houses of Congress, the first time both changed hands since 2006. Gemini called it a direct rebuke of the tariffs and the Iran war.
   ["cut", A(7)], ["mid", W(7, "democrats") - 2], ["gmid", Wn(7, "gemini", 2) - 2],
   // 8: Then we asked which story will matter most in 2036. In 10 of 12 answers, the AIs picked AI. Full disclosure: one of the judges is Claude. Its maker, Anthropic, is part of that story. And Claude wrote the fact sheet.
-  ["q36", A(8)], ["ai10", W(8, "10") - 2], ["disc", W(8, "full") - 2], ["sheet8", W(8, "and") - 2],
+  ["q36", A(8)], ["ai10", W(8, "10") - 2], ["disc", W(8, "full") - 2], ["sheet8", W(8, "its") - 2],
   // 9: So. 4 AIs. 12 answers. One number one. Did they get it right? What was the biggest story of your year?
   ["endAll", A(9)], ["end1", W(9, "12") - 2], ["end", W(9, "did") - 2],
 ];
@@ -75,9 +75,41 @@ export type St3 = {
 
 
 // ---------------- the board's pages ----------------
+// ---------------- the four AIs as people ----------------
+/** the four AIs, in the order they are always named; each is a person in its own colour (world.ts OUT.claude ...) */
+const AIS = ["claude", "gpt", "grok", "gemini"];
+/** where each AI stands on the town-hall square when it is on its own */
+// (+x is screen left when the camera looks up the square, so Claude, named first, stands at +x)
+const AIX: Record<string, number> = { claude: 3.6, gpt: 1.2, grok: -1.2, gemini: -3.6 };
+const aiAt = (who: string): V3 => add(HALL, AIX[who], 0, 0);
+/** one AI holding a plate (the story its answer is about): the AI the line names */
+const aiHold = (s: ShotDef, f: number, who: string, team: string, expr: Expr, x: X = {}, side = 1, kAt = -1, dist = 4.4): St3 => holder(s, f, team, aiAt(who), expr, x, side, kAt, dist, who);
+/** the spacing of the four in a row, and the screen x (percent) of each head when the row is framed straight on */
+const ROW = 0.9;
+/** all four AIs in a row on the town-hall square, each holding a plate (or none); h: the camera's height */
+const four = (s: ShotDef, f: number, plates: string[] | null, expr: Expr, side = 1, h = 1.35, kAt = -1, x: X = {}): St3 => {
+  const ps = AIS.map((_, i) => add(HALL, (1.5 - i) * ROW, 0, 0)), pl = plates ? ps.map((p, i) => plate(p, plates[i])) : null;
+  const c = mv(s, f, { pos: add(HALL, 0.6 * side, h + 0.1, -9.8), look: add(HALL, 0.28 * side, 1.3, 0), fov: 44, roll: 0.03 * side }, { pos: add(HALL, 0.2 * side, h, -9.2), look: add(HALL, 0.1 * side, 1.3, 0), fov: 44, roll: -0.02 * side });
+  return { light: "day", dof: 0.3, focus: head(HALL), people: AIS.map((a, i) => P(a, ps[i], expr, 0, pl ? { hw: pl[i].hw } : {})), cards: pl ? pl.map((q) => q.card) : [],
+    cam: kAt >= 0 ? kick(c, f, kAt, 0.9) : c, subjects: AIS.map((a, i) => [a, head(ps[i]), 0.25] as [string, V3, number]), ...x };
+};
+/** two AIs side by side, each with a plate */
+const pairAI = (s: ShotDef, f: number, l: [string, string], r: [string, string], expr: Expr, side = 1, kAt = -1, x: X = {}): St3 => {
+  const m = add(HALL, side * 3.4, 0, 0), pa = add(m, 0.72, 0, 0), pb = add(m, -0.72, 0, 0), A1 = plate(pa, l[1]), B1 = plate(pb, r[1]);
+  const c = mv(s, f, { pos: add(m, 0.35 * side, 1.2, -6.4), look: add(m, 0, 1.0, 0), fov: 38, roll: 0.04 * side }, { pos: add(m, -0.1 * side, 1.15, -6.0), look: add(m, 0, 1.0, 0), fov: 38, roll: -0.03 * side });
+  return { light: "day", dof: 0.5, focus: head(m), people: [P(l[0], pa, expr, 1, { hw: A1.hw }), P(r[0], pb, expr, -1, { hw: B1.hw })], cards: [A1.card, B1.card], cam: kAt >= 0 ? kick(c, f, kAt, 0.9) : c,
+    subjects: [[l[0], head(pa), 0.25], [r[0], head(pb), 0.25]], ...x };
+};
+/** one AI holding the fact sheet (the file) in both hands, on the town-hall square */
+const aiFile = (s: ShotDef, f: number, who: string, side = 1, kAt = -1, x: X = {}): St3 => { const p = aiAt(who), y = 1.08, c = snap(add(p, 0.4 * side, 1.1, -4.6), add(p, 0, 0.96, 0), f, s.a, { fov: 40, roll: 0.04 * side }, 1.5, 6);
+  return { light: "day", dof: 0.6, focus: head(p), closeup: true, people: [P(who, p, "smile", 0, { hw: [add(p, 0.22, y - 0.1, -0.2), add(p, -0.22, y - 0.1, -0.2)] })], cards: [{ kind: "file", p: add(p, 0, y, -0.26), spin: -0.03, s: 0.8 }],
+    cam: kAt >= 0 ? kick(c, f, kAt, 0.8) : c, subjects: [[who, head(p), 0.25], ["the fact sheet", add(p, 0, y, -0.26), 0.2]], ...x }; };
+/** the same shot from higher up, looking down a little: the floor line rises to where the end card's character stands */
+const high = (st: St3, p: V3, side = -1, d = 9.6): St3 => ({ ...st, cam: { pos: add(p, 0.5 * side, 0.34 * d, -d), look: add(p, 0, 0.95, 0), fov: 38, roll: 0.03 * side } });
+
 const NAVY = "#1c2a4a", DARKB = "#16121a", WAR = "#8a1c1c", HEALTH = "#1f7a72", POL = "#1f3a6b", SCI = "#3f7fe8";
-/** a closer look at the lower part of the board (the lines, not the title): the second shot on one page */
-const boardIn = (s: ShotDef, f: number, b: BoardSpec, x: X = {}, side = 1, kAt = -1): St3 => ({ ...boardAll(s, f, b, x, side, kAt, []), cam: bandCam(s, f, BRD.y0, BRD.y0 + BRD.h * 0.62, side, kAt) });
+/** a closer three-quarter look at the whole board, pushing in on the rows being read: the second shot on one page */
+const boardIn = (s: ShotDef, f: number, b: BoardSpec, x: X = {}, side = 1, kAt = -1): St3 => { const c = mv(s, f, angledShot(side, 0.8), angledShot(0.7 * side, 0.72)); return { ...boardAll(s, f, b, x, side, kAt, []), cam: kAt >= 0 ? kick(c, f, kAt, 0.8) : c }; };
 const page = (key: string, title: string, lines: string[], hi: number[] = [], col = DARKB, small = false): BoardSpec => ({ kind: "page", key, title, col, lines, hi, small });
 /** stories.json: 32 stories; the rule of the sheet (README-story.md) */
 const S32 = (hi: number[] = []) => page("s32", "32 STORIES", ["NAMED ON THE", "YEAR-END LISTS OF", "AT LEAST 2", "PUBLISHERS"], hi, NAVY);
@@ -86,17 +118,19 @@ const ANS12 = (hi: number[] = []) => page("ans12", "12 ANSWERS", ["CLAUDE: 3 TRI
 /** the hook: the number one is still to come */
 const NUM1Q = (hi: number[] = []) => page("num1q", "NUMBER ONE", ["CLAUDE: ?", "GPT: ?", "GROK: ?", "GEMINI: ?"], hi, DARKB);
 /** stories.json "lists": the six publishers */
-const LISTS = (hi: number[] = []) => page("lists", "THE YEAR-END LISTS", ["WIKIPEDIA", "CNN", "GOOGLE YEAR IN SEARCH", "ONCLUSIVE", "TIME", "AFP"], hi, NAVY, true);
+const LISTS = (hi: number[] = []) => page("lists", "THE YEAR-END LISTS", ["WIKIPEDIA", "CNN", "GOOGLE", "ONCLUSIVE", "TIME", "AFP"], hi, NAVY);
+/** stories.json: 90 facts; check_story.py finds each of the 199 source passages word for word in sources/ (README-story.md) */
+const CHECK = (hi: number[] = []) => page("check", "EVERY FACT CHECKED", ["90 FACTS", "199 SOURCE", "PASSAGES", "NO FAVORITE GIVEN"], hi, NAVY);
 /** prompt-story.md: top_five, hardest_to_leave_out */
-const ASK = (hi: number[] = []) => page("ask", "EACH AI'S BALLOT", ["1. ITS TOP 5", "2. THE ONE IT HATED", "TO LEAVE OUT"], hi, DARKB);
+const ASK = (hi: number[] = []) => page("ask", "EACH AI'S BALLOT", ["ITS TOP 5", "THE ONE IT HATED", "TO LEAVE OUT"], hi, DARKB);
 /** story_read.py tally: 5 points for a number one down to 1 */
-const PTS = (hi: number[] = []) => page("pts", "THE POINTS", ["NO. 1: 5 POINTS", "NO. 2: 4", "NO. 3: 3", "NO. 4: 2", "NO. 5: 1"], hi, DARKB, true);
+const PTS = (hi: number[] = []) => page("pts", "POINTS, FIRST ANSWERS", ["NO. 1: 5 POINTS", "NO. 2: 4", "NO. 3: 3", "NO. 4: 2", "NO. 5: 1"], hi, DARKB, true);
 /** tally of the first answers: maduro_capture 5, us_midterms 5, ai_year 5 */
-const TIE = (hi: number[] = []) => page("tie", "TIED: 5 POINTS EACH", ["MADURO CAPTURED", "MIDTERMS:", "DEMOCRATS WIN", "ARTIFICIAL", "INTELLIGENCE"], hi, POL, true);
+const TIE = (hi: number[] = []) => page("tie", "TIED: 5 POINTS EACH", ["MADURO CAPTURED", "MIDTERMS", "AI"], hi, POL);
 /** ebola: confirmed counts to 16 December (sheet, from Wikipedia) */
 const EBN = (hi: number[] = []) => page("ebn", "EBOLA, TO 16 DECEMBER", ["13,423 CONFIRMED", "CASES", "6,714 CONFIRMED", "DEATHS"], hi, HEALTH);
 /** gpt-6-1-terra/try-1.json, top_five rank 2, why */
-const GQ3 = (hi: number[] = []) => page("gq3", "GPT ON EBOLA", ["\"SPREAD ACROSS", "BORDERS ... A STRAIN", "LACKING EXISTING", "TREATMENTS AND", "VACCINES\""], hi, TOWN.gpt.col, true);
+const GQ3 = (hi: number[] = []) => page("gq3", "GPT ON EBOLA", ["A STRAIN WITH", "NO EXISTING", "VACCINES OR", "TREATMENTS"], hi, TOWN.gpt.col);
 /** iran_protests (sheet) */
 const IRN = (hi: number[] = []) => page("irn", "IRAN'S PROTESTS", ["MORE THAN", "200 CITIES", "ALL 31", "PROVINCES"], hi, WAR);
 /** iran_protests: the death counts differ (sheet) */
@@ -110,9 +144,9 @@ const FEB = (hi: number[] = []) => page("feb", "28 FEBRUARY", ["US AND ISRAELI",
 /** iran_war (sheet): Hormuz, IEA, oil price */
 const HZ = (hi: number[] = []) => page("hz", "THE STRAIT OF HORMUZ", ["BLOCKED BY IRAN", "ABOUT 25% OF THE", "WORLD'S SEABORNE OIL", "OIL PEAKS AT $126"], hi, WAR, true);
 /** grok-4-7/try-1.json, headline */
-const GRQ = (hi: number[] = []) => page("grq", "GROK ON THE WAR", ["\"DISRUPTED GLOBAL OIL,", "KILLED A SUPREME", "LEADER, AND RESHAPED", "POWER IN THE", "MIDDLE EAST\""], hi, TOWN.grok.col, true);
+const GRQ = (hi: number[] = []) => page("grq", "GROK ON THE WAR", ["KILLED A", "SUPREME LEADER,", "RESHAPED POWER IN", "THE MIDDLE EAST"], hi, TOWN.grok.col);
 /** gemini-4-hydrogen/try-1.json, case_against_number_one */
-const GMQ = (hi: number[] = []) => page("gmq", "GEMINI AGAINST ITS NO. 1", ["\"THE WAR REMAINED", "LARGELY REGIONAL ...", "EBOLA EPIDEMIC OR THE", "AI REVOLUTION COULD", "ULTIMATELY CLAIM", "MORE LIVES ...\""], hi, TOWN.gemini.col, true);
+const GMQ = (hi: number[] = []) => page("gmq", "GEMINI AGAINST ITS NO. 1", ["EBOLA OR THE", "AI REVOLUTION", "COULD CLAIM MORE", "LIVES OR CHANGE", "DAILY LIFE MORE", "PERMANENTLY"], hi, TOWN.gemini.col, true);
 /** claude-haiku-5-5/try-1.json, case_against_number_one */
 const CLQ = (hi: number[] = []) => page("clq", "CLAUDE AGAINST ITS NO. 1", ["\"THE PROTEST CRACKDOWN", "MAY HAVE KILLED FAR", "MORE PEOPLE IN", "A FEW DAYS\""], hi, TOWN.claude.col, true);
 /** hardest_to_leave_out, first answers */
@@ -124,7 +158,7 @@ const GMID = (hi: number[] = []) => page("gmid", "GEMINI ON THE MIDTERMS", ["\"D
 /** matters_most_in_2036 over all 12 answers */
 const A36 = (hi: number[] = []) => page("a36", "MATTERS MOST IN 2036", ["CLAUDE: AI, 3 OF 3", "GPT: AI, 3 OF 3", "GEMINI: AI, 3 OF 3", "GROK: AI, 1 OF 3"], hi, SCI, true);
 /** the disclosure (README-story.md) */
-const DISC = (hi: number[] = []) => page("disc", "FULL DISCLOSURE", ["CLAUDE IS ONE", "OF THE JUDGES", "ITS MAKER, ANTHROPIC,", "IS IN THE AI STORY", "CLAUDE WROTE", "THE FACT SHEET"], hi, DARKB, true);
+const DISC = (hi: number[] = []) => page("disc", "FULL DISCLOSURE", ["ONE OF THE", "JUDGES IS", "CLAUDE"], hi, DARKB);
 
 // ---------------- helpers (the house kit) ----------------
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -163,9 +197,9 @@ const AT = Object.fromEntries(DEPTS.map((d) => [d, d === "gas" ? ([18.7, 0, 8.7]
 const DEPT_OF = Object.fromEntries(DEPTS.map((d) => [AGENT[d], d])) as Record<string, Dept>;
 const SPOT = (who: string): V3 => AT[DEPT_OF[who]];
 const ALL = DEPTS.map((d) => AGENT[d]);
-const atHome = (names: string[], expr: Expr = "set", extra = false): Person3[] => names.map((n) => P(n, SPOT(n), expr, 0, extra ? { extra: true } : {}));
+const atHome = (names: string[], expr: Expr = "neutral", extra = false): Person3[] => names.map((n) => P(n, SPOT(n), expr, 0, extra ? { extra: true } : {}));
 /** who carries which plate (the same person every time) */
-const CARRY: Record<string, string> = { "BIGGEST STORY?": "cora", "YOUR PICK?": "cora", "EBOLA": "hana", "IRAN PROTESTS": "briggs", "IRAN WAR": "ash", "AI": "ivo", "2036?": "ivo", "MIDTERMS": "faye", "MADURO": "gus" };
+const CARRY: Record<string, string> = { "BIGGEST STORY?": "cora", "YOUR PICK?": "cora", "EBOLA": "hana", "IRAN PROTESTS": "briggs", "IRAN WAR": "ash", "AI": "ivo", "2036?": "ellis", "OIL: $126": "gus", "MIDTERMS": "june", "MADURO": "gus" };
 /** in front of the town hall (the AIs' parts) */
 const HALL: V3 = [26, 0, 10.0];
 
@@ -184,11 +218,17 @@ const bandCam = (s: ShotDef, f: number, yb: number, yt: number, side = 1, kAt = 
 type X = Partial<St3>;
 const CROWD_Z = -3.0;
 /** the townsfolk watching the board, seen from behind (they stand well in front of it, low in the frame) */
-const crowd = (names: string[]): Person3[] => names.map((n, i) => P(n, [BX + (i - (names.length - 1) / 2) * 0.8, 0, CROWD_Z - 0.3 * (i % 2)], "set", 0, { heading: 0, extra: true }));
-const WATCH = ["june", "ellis", "cora"];
+const crowd = (names: string[]): Person3[] => names.map((n, i) => P(n, [BX + (i - (names.length - 1) / 2) * 0.8, 0, CROWD_Z - 0.3 * (i % 2)], "neutral", 0, { heading: 0, extra: true }));
+const WATCH = ["ellis", "cora", "faye"];
 /** the whole board */
+/** every other board shot (even shot numbers) is a three-quarter view from closer in, pushing in, so two board shots in a
+ *  row never look the same and the rows read bigger */
+const angledShot = (side: number, back: number): Shot => { const b = bandShot(BRD.y0, TOP, 0, back), d = BZ - b.pos[2], a = 0.42 * side;
+  return { ...b, pos: [BX + Math.sin(a) * d, b.pos[1], BZ - Math.cos(a) * d], roll: 0.015 * side }; };
+const boardCam = (s: ShotDef, f: number, side: number, kAt: number): Cam => { if (s.id % 2 === 1) return bandCam(s, f, BRD.y0, TOP, side, kAt);
+  const c = mv(s, f, angledShot(side, 0.9), angledShot(0.8 * side, 0.82)); return kAt >= 0 ? kick(c, f, kAt, 0.8) : c; };
 const boardAll = (s: ShotDef, f: number, b: BoardSpec, x: X = {}, side = 1, kAt = -1, who: string[] = WATCH): St3 => ({ light: "day", dof: 0, focus: [BX, BRD.y0 + BRD.h / 2, BZ], shadowR: 60, board: b, people: crowd(who),
-  cam: bandCam(s, f, BRD.y0, TOP, side, kAt), subjects: [["the board", [BX, BRD.y0 + BRD.h / 2, BZ - 0.12], 0.3]], ...x });
+  cam: boardCam(s, f, side, kAt), subjects: [["the board", [BX, BRD.y0 + BRD.h / 2, BZ - 0.12], 0.3]], ...x });
 // ---------------- cameras for people ----------------
 /** head-on and low at an agent on their own doorstep, the department's sign over their head: a snap in */
 const deptCam = (s: ShotDef, f: number, d: Dept, side = 1, k = -1, ly = 1.3): Cam => { const p = AT[d], dist = d === "gas" ? 9.6 : 7.2;
@@ -196,10 +236,11 @@ const deptCam = (s: ShotDef, f: number, d: Dept, side = 1, k = -1, ly = 1.3): Ca
 /** down the main street from one end (end = -1: from past the fire station; +1: from past the streets depot) */
 const streetCam = (s: ShotDef, f: number, end = -1, h = 2.3): Cam => mv(s, f, { pos: [end * 55, h, 0.5], look: [end * 14, 0.9, 12.5], fov: 44, roll: 0.03 * end }, { pos: [end * 52.5, h - 0.2, 1.2], look: [end * 14, 0.9, 12.5], fov: 44, roll: -0.02 * end });
 /** a plate held in both hands at the chest: the card and where the two hands go */
-const plate = (p: V3, team: string, y = 1.08): { card: Card; hw: V3[] } => ({ card: { kind: "p:" + team, p: add(p, 0, y, -0.26), spin: 0, s: 1 }, hw: [add(p, 0.4, y - 0.02, -0.2), add(p, -0.4, y - 0.02, -0.2)] });
+const plate = (p: V3, team: string, y = 1.0): { card: Card; hw: V3[] } => ({ card: { kind: "p:" + team, p: add(p, 0, y, -0.26), spin: 0, s: 1 }, hw: [add(p, 0.4, y - 0.02, -0.2), add(p, -0.4, y - 0.02, -0.2)] });
 /** one person holding a team's plate: a snap in, the plate above the captions */
 const holder = (s: ShotDef, f: number, team: string, p: V3, expr: Expr, x: X = {}, side = 1, kAt = -1, dist = 4.4, who = CARRY[team]): St3 => { const pl = plate(p, team);
-  const c = snap(add(p, 0.4 * side, 1.35, -dist), add(p, 0, 1.2, 0), f, s.a, { fov: 44, roll: 0.04 * side }, 1.5, 6);
+  // a longer lens from further back: the same size of person, and the department sign above the door stays out of frame
+  const c = snap(add(p, 0.5 * side, 1.1, -dist * 1.3), add(p, 0, 1.0, 0), f, s.a, { fov: 31, roll: 0.04 * side }, 1.5, 6);
   return { light: "day", dof: 0.6, focus: head(p), closeup: true, people: [P(who, p, expr, 0, { hw: pl.hw })], cards: [pl.card], cam: kAt >= 0 ? kick(c, f, kAt, 0.8) : c, subjects: [[who, head(p), 0.25], [team + " plate", pl.card.p, 0.2]], ...x }; };
 /** two people side by side, each with a plate */
 const pair = (s: ShotDef, f: number, l: [string, Expr], r: [string, Expr], m: V3, x: X = {}, side = 1, kAt = -1): St3 => { const pa = add(m, 0.72, 0, 0), pb = add(m, -0.72, 0, 0), A1 = plate(pa, l[0]), B1 = plate(pb, r[0]);
@@ -242,23 +283,21 @@ const aside = (st: St3, dx = 0.5): St3 => ({ ...st, cam: { ...st.cam, pos: add(s
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ---------------- the hook ----------------
   // 4 AIs.: the town hall, each AI's banner in turn
-  hook: (s, f) => banners(s, f),
-  // 32 stories.
-  h32: (s, f) => boardAll(s, f, S32(f >= W(0, "32") ? [0, 1, 2, 3] : []), {}, 1, W(0, "32"), []),
+  hook: (s, f) => { const st = four(s, f, null, "smile", 1, 0.75); return f >= W(0, "32") ? { ...st, cam: kick(st.cam, f, W(0, "32"), 0.9) } : st; },
   // One question: what was the biggest story of 2026?
-  hQ: (s, f) => holder(s, f, "BIGGEST STORY?", DOORP("BIGGEST STORY?"), "set", {}, -1, W(0, "biggest")),
+  hQ: (s, f) => holder(s, f, "BIGGEST STORY?", DOORP("BIGGEST STORY?"), "smile", {}, -1, W(0, "biggest")),
   // We asked each AI 3 times. 12 answers.
-  h12: (s, f) => boardAll(s, f, ANS12(f >= W(0, "12") ? [0, 1, 2, 3] : []), {}, 1, W(0, "12")),
+  h12: (s, f) => boardAll(s, f, ANS12(f >= W(0, "12") ? [0, 1, 2, 3] : []), {}, 1, W(0, "12"), []),
   // All 12 picked the same number one.
-  hSame: (s, f) => boardAll(s, f, NUM1Q(f >= W(0, "same") ? [0, 1, 2, 3] : []), {}, -1, W(0, "same")),
+  hSame: (s, f) => four(s, f, ["?", "?", "?", "?"], "smile", -1, 0.8, W(0, "same")),
 
   // ---------------- the set-up ----------------
   // Every AI got the same fact sheet.: the librarian with the folder
   sheet: (s, f) => filer(s, f, 1, W(1, "sheet")),
-  // 32 stories, each one named on the year-end lists of at least 2 different publishers. Every fact checked against its source.
+  // 32 stories, each one named on the year-end lists of at least 2 different publishers.
   lists: (s, f) => boardAll(s, f, LISTS(f >= W(1, "publishers") ? [0, 1, 2, 3, 4, 5] : []), {}, -1, W(1, "publishers"), []),
-  // No favorite given.
-  nofav: (s, f) => street(s, f, -1, "set"),
+  // Every fact checked against its source. No favorite given.
+  lists2: (s, f) => { const b = f >= W(1, "no"), a = f >= W(1, "fact"); return boardIn(s, f, CHECK(b ? [3] : a ? [0, 1, 2] : []), {}, -1, b ? W(1, "favorite") : W(1, "source")); },
   // Each AI ranked its top 5, and named the story it hated to leave out.
   ask: (s, f) => { const b = f >= W(1, "hated"), a = f >= W(1, "top"); return boardAll(s, f, ASK(b ? [1, 2] : a ? [0] : []), {}, 1, b ? W(1, "hated") : W(1, "top"), []); },
 
@@ -266,25 +305,25 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // We added up their first answers. 5 points for a number one, down to 1 point for a number 5.
   pts: (s, f) => { const b = f >= W(2, "down"), a = f >= W(2, "5"); return boardAll(s, f, PTS(b ? [0, 1, 2, 3, 4] : a ? [0] : []), {}, -1, b ? W(2, "down") : W(2, "5"), []); },
   // Just off the podium, a 3-way tie. The capture of Venezuela's president.
-  tie: (s, f) => boardAll(s, f, TIE(f >= W(2, "capture") ? [0] : []), {}, 1, W(2, "capture")),
+  tie: (s, f) => boardAll(s, f, TIE(f >= W(2, "capture") ? [0] : []), {}, 1, W(2, "capture"), []),
   // The Democrats taking both houses of Congress.
-  tieM: (s, f) => holder(s, f, "MIDTERMS", DOORP("MIDTERMS"), "set", { board: TIE([0, 1, 2]) }, -1, W(2, "democrats")),
+  tieM: (s, f) => holder(s, f, "MIDTERMS", DOORP("MIDTERMS"), "firm", { board: TIE([0, 1]) }, -1, W(2, "democrats")),
   // And AI itself. More on that one later.
-  later: (s, f) => holder(s, f, "AI", DOORP("AI"), "smile", { board: TIE([0, 1, 2, 3, 4]) }, 1, W(2, "itself")),
+  later: (s, f) => holder(s, f, "AI", DOORP("AI"), "smile", { board: TIE([0, 1, 2]) }, 1, W(2, "itself")),
 
   // ---------------- third place: Ebola ----------------
   // Third place: the Ebola epidemic in central Africa.
-  p3: (s, f) => holder(s, f, "EBOLA", DOORP("EBOLA"), "set", { board: EBN() }, 1, W(3, "ebola")),
+  p3: (s, f) => holder(s, f, "EBOLA", DOORP("EBOLA"), "firm", { board: EBN() }, 1, W(3, "ebola")),
   // Over 13,000 confirmed cases and over 6,700 confirmed deaths by mid-December.
   ebn: (s, f) => { const b = f >= W(3, "6700"), a = f >= W(3, "13000"); return boardAll(s, f, EBN(b ? [2, 3] : a ? [0, 1] : []), {}, -1, b ? W(3, "6700") : W(3, "13000"), []); },
   // GPT ranked it second: it spread across borders,
-  gq3: (s, f) => boardAll(s, f, GQ3(f >= W(3, "spread") ? [0, 1] : []), GP, 1, W(3, "spread"), []),
+  gq3: (s, f) => aiHold(s, f, "gpt", "EBOLA", "talk", GP, 1, W(3, "second")),
   // and it's a strain with no existing vaccines or treatments.
-  gq3b: (s, f) => boardIn(s, f, GQ3([1, 2, 3, 4]), GP, -1, W(3, "existing")),
+  gq3b: (s, f) => boardAll(s, f, GQ3([0, 1, 2, 3]), GP, -1, W(3, "strain"), []),
 
   // ---------------- second place: Iran's protests ----------------
   // Second place: Iran crushing its own protests.
-  p2: (s, f) => holder(s, f, "IRAN PROTESTS", DOORP("IRAN PROTESTS"), "set", { board: IRN() }, -1, W(4, "protests")),
+  p2: (s, f) => holder(s, f, "IRAN PROTESTS", DOORP("IRAN PROTESTS"), "firm", { board: IRN() }, -1, W(4, "protests")),
   // More than 200 cities. All 31 provinces.
   irn: (s, f) => { const b = f >= W(4, "31"), a = f >= W(4, "200"); return boardAll(s, f, IRN(b ? [2, 3] : a ? [0, 1] : []), {}, 1, b ? W(4, "31") : W(4, "200"), []); },
   // Iran's government counted 3,117 deaths.
@@ -292,55 +331,58 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // One rights group estimated at least 43,000.
   toll2: (s, f) => boardIn(s, f, TOLL([2, 3]), {}, 1, W(4, "43000")),
   // Claude and Gemini both ranked it second.
-  r2: (s, f) => boardAll(s, f, R2(f >= W(4, "gemini") ? [0, 1] : f >= W(4, "claude") ? [0] : []), {}, 1, W(4, "gemini")),
+  r2: (s, f) => pairAI(s, f, ["claude", "NO. 2"], ["gemini", "NO. 2"], "smile", 1, W(4, "second")),
 
   // ---------------- number one: the Iran war ----------------
   // And number one, for all 4 AIs, in all 12 answers:
-  n1: (s, f) => boardAll(s, f, N1(f >= W(5, "12") ? [0, 1, 2, 3] : []), {}, -1, W(5, "12")),
+  n1: (s, f) => four(s, f, ["?", "?", "?", "?"], "firm", 1, 1.0, W(5, "12")),
   // the war on Iran.
-  war: (s, f) => holder(s, f, "IRAN WAR", DOORP("IRAN WAR"), "set", {}, 1, W(5, "war")),
+  war: (s, f) => holder(s, f, "IRAN WAR", DOORP("IRAN WAR"), "firm", {}, -1, W(5, "war")),
   // February 28th. The United States and Israel strike. Iran's supreme leader is killed.
   feb: (s, f) => { const b = f >= W(5, "supreme"), a = f >= W(5, "united"); return boardAll(s, f, FEB(b ? [2, 3] : a ? [0, 1] : []), {}, -1, b ? W(5, "supreme") : W(5, "united"), []); },
   // Iran blocks the Strait of Hormuz, which carried a quarter of the world's seaborne oil.
   hz: (s, f) => { const k = f >= W(5, "quarter") ? [1, 2] : f >= W(5, "blocks") ? [0] : []; return boardAll(s, f, HZ(k), {}, 1, f >= W(5, "quarter") ? W(5, "quarter") : W(5, "blocks"), []); },
   // Oil hits $126 a barrel.
-  hz2: (s, f) => boardIn(s, f, HZ([3]), {}, -1, W(5, "126")),
+  hz2: (s, f) => holder(s, f, "OIL: $126", DOORP("OIL: $126"), "firm", {}, 1, W(5, "126")),
   // Grok: it disrupted global oil, killed a supreme leader, and reshaped power in the Middle East.
-  grq: (s, f) => { const k = f >= W(5, "reshaped") ? [2, 3, 4] : f >= Wn(5, "killed", 2) ? [1, 2] : f >= W(5, "disrupted") ? [0] : []; return boardAll(s, f, GRQ(k), GK, -1, f >= W(5, "reshaped") ? W(5, "reshaped") : W(5, "disrupted"), []); },
+  grq: (s, f) => aiHold(s, f, "grok", "IRAN WAR", "talk", GK, -1, W(5, "disrupted")),
+  grq2: (s, f) => boardAll(s, f, GRQ(f >= W(5, "reshaped") ? [2, 3] : [0, 1]), GK, 1, W(5, "reshaped"), []),
 
   // ---------------- the case against ----------------
   // But each AI also had to argue against its own pick.
-  against: (s, f) => street(s, f, 1, "set"),
-  // Gemini: the war stayed largely regional, while Ebola or the AI revolution could claim more lives or change daily life more permanently.
-  gmq: (s, f) => { const b = f >= W(6, "ebola"), a = f >= Wn(6, "war", 1); return boardAll(s, f, GMQ(b ? [2, 3, 4, 5] : a ? [0, 1] : []), GM, 1, b ? W(6, "ebola") : W(6, "largely"), []); },
+  against: (s, f) => four(s, f, ["IRAN WAR", "IRAN WAR", "IRAN WAR", "IRAN WAR"], "nervous", -1, 1.6, W(6, "against")),
+  // Gemini: the war stayed largely regional, while
+  gmq: (s, f) => aiHold(s, f, "gemini", "IRAN WAR", "talk", GM, 1, W(6, "regional")),
+  // Ebola or the AI revolution could claim more lives or change daily life more permanently.
+  gmq2: (s, f) => boardIn(s, f, GMQ(f >= W(6, "change") ? [3, 4, 5] : [0, 1, 2]), GM, -1, W(6, "change")),
   // Claude: the protest crackdown may have killed far more people in a few days.
-  clq: (s, f) => boardAll(s, f, CLQ(f >= W(6, "crackdown") ? [0, 1, 2, 3] : []), CL, -1, W(6, "crackdown"), []),
+  clq: (s, f) => aiHold(s, f, "claude", "IRAN PROTESTS", "talk", CL, -1, W(6, "crackdown")),
 
   // ---------------- hardest to leave out ----------------
   // The story they hated to cut? Claude and Gemini both named the midterms.
-  cut: (s, f) => boardAll(s, f, CUT(f >= W(7, "midterms") ? [0, 1] : []), {}, 1, W(7, "midterms")),
+  cut: (s, f) => pairAI(s, f, ["claude", "MIDTERMS"], ["gemini", "MIDTERMS"], "smile", -1, W(7, "midterms")),
   // Democrats won both houses of Congress, the first time both changed hands since 2006.
   mid: (s, f) => { const b = f >= W(7, "first"), a = f >= W(7, "democrats"); return boardAll(s, f, MID(b ? [2, 3] : a ? [0, 1] : []), {}, -1, b ? W(7, "2006") : W(7, "won"), []); },
   // Gemini called it a direct rebuke of the tariffs and the Iran war.
-  gmid: (s, f) => boardAll(s, f, GMID(f >= W(7, "rebuke") ? [0, 1, 2, 3] : []), GM, 1, W(7, "rebuke"), []),
+  gmid: (s, f) => aiHold(s, f, "gemini", "MIDTERMS", "talk", GM, -1, W(7, "rebuke"), 3.9),
 
   // ---------------- 2036 ----------------
   // Then we asked which story will matter most in 2036.
-  q36: (s, f) => holder(s, f, "2036?", DOORP("2036?"), "set", { board: A36() }, -1, W(8, "2036")),
+  q36: (s, f) => holder(s, f, "2036?", DOORP("2036?"), "smile", {}, 1, W(8, "2036")),
   // In 10 of 12 answers, the AIs picked AI.
-  ai10: (s, f) => boardAll(s, f, A36(f >= W(8, "picked") ? [0, 1, 2, 3] : []), {}, 1, W(8, "picked")),
+  ai10: (s, f) => four(s, f, ["AI", "AI", "AI", "AI"], "smile", 1, 1.0, W(8, "picked")),
   // Full disclosure: one of the judges is Claude. Its maker, Anthropic, is part of that story.
-  disc: (s, f) => { const k = f >= W(8, "anthropic") ? [2, 3] : f >= W(8, "judges") ? [0, 1] : []; return boardAll(s, f, DISC(k), CL, -1, f >= W(8, "anthropic") ? W(8, "anthropic") : W(8, "judges"), []); },
+  disc: (s, f) => boardAll(s, f, DISC(f >= W(8, "claude") ? [2] : f >= W(8, "judges") ? [0, 1] : []), CL, -1, W(8, "claude"), []),
   // And Claude wrote the fact sheet.: the librarian with the folder
-  sheet8: (s, f) => filer(s, f, 1, W(8, "sheet")),
+  sheet8: (s, f) => aiFile(s, f, "claude", 1, W(8, "sheet")),
 
   // ---------------- the close ----------------
   // So. 4 AIs.: each AI's banner in turn
-  endAll: (s, f) => banners(s, f),
+  endAll: (s, f) => four(s, f, ["IRAN WAR", "IRAN WAR", "IRAN WAR", "IRAN WAR"], "smile", 1, 0.8, W(9, "4")),
   // 12 answers. One number one.
-  end1: (s, f) => holder(s, f, "IRAN WAR", DOORP("IRAN WAR"), "set", {}, -1, Wn(9, "one", 2)),
+  end1: (s, f) => holder(s, f, "IRAN WAR", DOORP("IRAN WAR"), "firm", {}, 1, Wn(9, "one", 2), 3.6),
   // Did they get it right? What was the biggest story of your year?: to the right of where the subscribe card's character walks in
-  end: (s, f) => aside(holder(s, f, "YOUR PICK?", DOORP("YOUR PICK?"), "smile", {}, -1, W(9, "your"), 5.2)),
+  end: (s, f) => { const p = add(HALL, -5.2, 0, 0); return aside(high(holder(s, f, "YOUR PICK?", p, "smile", {}, -1, W(9, "your"), 5.2, "cora"), p, -1, 7.4), 0.8); },
 };
 
 /** every shot is hand-held: a slow sway on top of its move; a shot that names no board shows the one of its part */
@@ -390,24 +432,50 @@ const Af = (g: string) => SHOTS.find((x) => x.g === g)!.a;
 const RED = "#d2262a", DARK = "#1c1a24", GREEN = "#1e8a46";
 export const AI_COL: Record<Town, string> = { claude: "#d97745", gpt: "#12a37f", grok: "#22222a", gemini: "#3f7fe8" };
 export const ITEMS = (): Item[] => ([
-  { key: "four", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: W(0, "4"), f1: B("hook"), y: 18.6 },
-  { key: "f-32", kind: "pill", text: "32 STORIES", sub: "one fact sheet for all 4", f0: W(1, "32"), f1: B("sheet"), y: 24.5, size: 92 },
-  { key: "x-first", kind: "pill", text: "FIRST ANSWERS", sub: "try 1 of each AI", f0: Af("pts") + 6, f1: B("pts"), y: 11.5, size: 84 },
+  { key: "n-hook0", kind: "tag", text: "CLAUDE", f0: W(0, "4"), f1: B("hook"), y: 38, x: 19.3, bg: AI_COL.claude },
+  { key: "n-hook1", kind: "tag", text: "GPT", f0: W(0, "4"), f1: B("hook"), y: 38, x: 39.8, bg: AI_COL.gpt },
+  { key: "n-hook2", kind: "tag", text: "GROK", f0: W(0, "4"), f1: B("hook"), y: 38, x: 60.3, bg: AI_COL.grok },
+  { key: "n-hook3", kind: "tag", text: "GEMINI", f0: W(0, "4"), f1: B("hook"), y: 38, x: 80.8, bg: AI_COL.gemini },
+  { key: "f-32", kind: "stamp", text: "32 STORIES", f0: W(0, "32"), f1: B("hook"), y: 76, rot: -3, bg: "#1c2a4a", fg: "#ffffff", size: 120 },
+  { key: "n-same0", kind: "tag", text: "CLAUDE", f0: Af("hSame"), f1: B("hSame"), y: 38, x: 19.3, bg: AI_COL.claude },
+  { key: "n-same1", kind: "tag", text: "GPT", f0: Af("hSame"), f1: B("hSame"), y: 38, x: 39.8, bg: AI_COL.gpt },
+  { key: "n-same2", kind: "tag", text: "GROK", f0: Af("hSame"), f1: B("hSame"), y: 38, x: 60.3, bg: AI_COL.grok },
+  { key: "n-same3", kind: "tag", text: "GEMINI", f0: Af("hSame"), f1: B("hSame"), y: 38, x: 80.8, bg: AI_COL.gemini },
+  { key: "f-32b", kind: "pill", text: "32 STORIES", sub: "one fact sheet for all 4", f0: W(1, "32"), f1: B("sheet"), y: 24.5, size: 92 },
   { key: "x3", kind: "pill", text: "3RD PLACE", sub: "9 points", f0: Af("p3") + 26, f1: B("p3"), y: 24.5, size: 84 },
+  { key: "t-gq", kind: "tag", text: "GPT-6.1 TERRA", f0: Af("gq3"), f1: B("gq3"), y: 22, bg: AI_COL.gpt },
   { key: "x2", kind: "pill", text: "2ND PLACE", sub: "11 points", f0: Af("p2") + 26, f1: B("p2"), y: 24.5, size: 84 },
-  { key: "x1", kind: "pill", text: "NUMBER 1", sub: "20 points", f0: Af("war"), f1: B("war"), y: 24.5, size: 84 },
+  { key: "t-r2a", kind: "tag", text: "CLAUDE", f0: Af("r2"), f1: B("r2"), y: 24, x: 20, bg: AI_COL.claude },
+  { key: "t-r2b", kind: "tag", text: "GEMINI", f0: Af("r2"), f1: B("r2"), y: 24, x: 80, bg: AI_COL.gemini },
+  { key: "n-n10", kind: "tag", text: "CLAUDE", f0: Af("n1"), f1: B("n1"), y: 38, x: 19.3, bg: AI_COL.claude },
+  { key: "n-n11", kind: "tag", text: "GPT", f0: Af("n1"), f1: B("n1"), y: 38, x: 39.8, bg: AI_COL.gpt },
+  { key: "n-n12", kind: "tag", text: "GROK", f0: Af("n1"), f1: B("n1"), y: 38, x: 60.3, bg: AI_COL.grok },
+  { key: "n-n13", kind: "tag", text: "GEMINI", f0: Af("n1"), f1: B("n1"), y: 38, x: 80.8, bg: AI_COL.gemini },
   { key: "s-12", kind: "stamp", text: "12 OF 12", f0: W(5, "12"), f1: B("n1"), y: 76, rot: -3, bg: RED, fg: "#ffffff", size: 150 },
-  // whose words are on the board
-  { key: "t-gq", kind: "tag", text: "GPT-6.1 TERRA", f0: Af("gq3"), f1: B("gq3"), y: 18.2, bg: AI_COL.gpt },
-  { key: "t-gr", kind: "tag", text: "GROK 4.7", f0: Af("grq"), f1: B("grq"), y: 18.2, bg: AI_COL.grok },
-  { key: "t-gm", kind: "tag", text: "GEMINI 4 HYDROGEN", f0: Af("gmq"), f1: B("gmq"), y: 18.2, bg: AI_COL.gemini },
-  { key: "t-cl", kind: "tag", text: "CLAUDE HAIKU 5.5", f0: Af("clq"), f1: B("clq"), y: 18.2, bg: AI_COL.claude },
-  { key: "t-gm2", kind: "tag", text: "GEMINI 4 HYDROGEN", f0: Af("gmid"), f1: B("gmid"), y: 18.2, bg: AI_COL.gemini },
+  { key: "x1", kind: "pill", text: "NUMBER 1", sub: "20 points", f0: Af("war"), f1: B("war"), y: 24.5, size: 84 },
+  { key: "t-gr", kind: "tag", text: "GROK 4.7", f0: Af("grq"), f1: B("grq"), y: 22, bg: AI_COL.grok },
+  { key: "n-ag0", kind: "tag", text: "CLAUDE", f0: Af("against"), f1: B("against"), y: 38, x: 19.3, bg: AI_COL.claude },
+  { key: "n-ag1", kind: "tag", text: "GPT", f0: Af("against"), f1: B("against"), y: 38, x: 39.8, bg: AI_COL.gpt },
+  { key: "n-ag2", kind: "tag", text: "GROK", f0: Af("against"), f1: B("against"), y: 38, x: 60.3, bg: AI_COL.grok },
+  { key: "n-ag3", kind: "tag", text: "GEMINI", f0: Af("against"), f1: B("against"), y: 38, x: 80.8, bg: AI_COL.gemini },
+  { key: "t-gm", kind: "tag", text: "GEMINI 4 HYDROGEN", f0: Af("gmq"), f1: B("gmq"), y: 22, bg: AI_COL.gemini },
+  { key: "t-cl", kind: "tag", text: "CLAUDE HAIKU 5.5", f0: Af("clq"), f1: B("clq"), y: 22, bg: AI_COL.claude },
+  { key: "t-cua", kind: "tag", text: "CLAUDE", f0: Af("cut"), f1: B("cut"), y: 24, x: 20, bg: AI_COL.claude },
+  { key: "t-cub", kind: "tag", text: "GEMINI", f0: Af("cut"), f1: B("cut"), y: 24, x: 80, bg: AI_COL.gemini },
+  { key: "t-gm2", kind: "tag", text: "GEMINI 4 HYDROGEN", f0: Af("gmid"), f1: B("gmid"), y: 22, bg: AI_COL.gemini },
+  { key: "n-a100", kind: "tag", text: "CLAUDE", f0: Af("ai10"), f1: B("ai10"), y: 38, x: 19.3, bg: AI_COL.claude },
+  { key: "n-a101", kind: "tag", text: "GPT", f0: Af("ai10"), f1: B("ai10"), y: 38, x: 39.8, bg: AI_COL.gpt },
+  { key: "n-a102", kind: "tag", text: "GROK", f0: Af("ai10"), f1: B("ai10"), y: 38, x: 60.3, bg: AI_COL.grok },
+  { key: "n-a103", kind: "tag", text: "GEMINI", f0: Af("ai10"), f1: B("ai10"), y: 38, x: 80.8, bg: AI_COL.gemini },
   { key: "s-10", kind: "stamp", text: "10 OF 12", f0: W(8, "picked"), f1: B("ai10"), y: 76, rot: -3, bg: RED, fg: "#ffffff", size: 150 },
-  { key: "e-four", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: Af("endAll") + 4, f1: B("endAll"), y: 18.6 },
+  { key: "t-cl8", kind: "tag", text: "CLAUDE HAIKU 5.5", f0: Af("sheet8"), f1: B("sheet8"), y: 22, bg: AI_COL.claude },
+  { key: "n-end0", kind: "tag", text: "CLAUDE", f0: Af("endAll"), f1: B("endAll"), y: 38, x: 19.3, bg: AI_COL.claude },
+  { key: "n-end1", kind: "tag", text: "GPT", f0: Af("endAll"), f1: B("endAll"), y: 38, x: 39.8, bg: AI_COL.gpt },
+  { key: "n-end2", kind: "tag", text: "GROK", f0: Af("endAll"), f1: B("endAll"), y: 38, x: 60.3, bg: AI_COL.grok },
+  { key: "n-end3", kind: "tag", text: "GEMINI", f0: Af("endAll"), f1: B("endAll"), y: 38, x: 80.8, bg: AI_COL.gemini },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   // every label fits the 1080 px frame with a margin, at its largest pop-in size
   .map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }));
 /** caption words that a label says at the same moment in the same place are left out of the captions: [first frame, end frame) */
-export const CAPTION_MUTE: [number, number][] = [];
-void expo; void t; void pair; void deptCam; void mayor; void champ; void banners; void bannersAt; void street; void aside; void DARK; void GREEN; void beat; void CL; void GP; void GK; void GM; void Wn; void NAVY; void HEALTH; void POL; void SCI; void boardIn;
+export const CAPTION_MUTE: [number, number][] = [[W(0, "biggest"), W(0, "of")], [W(2, "ai"), W(2, "itself")], [W(3, "ebola"), W(3, "epidemic")], [W(5, "war"), W(5, "february")], [W(8, "2036"), Wn(8, "in", 2)], [W(3, "strain"), B("gq3b")], [Wn(5, "killed", 2), B("grq2")], [W(6, "ebola"), B("gmq2")], [W(5, "126"), B("hz2")]];
+void expo; void t; void pair; void deptCam; void mayor; void champ; void banners; void bannersAt; void street; void aside; void DARK; void GREEN; void beat; void CL; void GP; void GK; void GM; void Wn; void NAVY; void HEALTH; void POL; void SCI; void boardIn; void N1; void S32; void filer; void aiFile; void pairAI; void aiHold; void four; void ROW; void high;

@@ -38,3 +38,8 @@ headline "killing thousands" (sheet: thousands of casualties).
 
 Sponsor spot before segment 3: Healthcare Ready (shared/SponsorSpot.tsx, line in public/sponsors/healthcareready/).
 The provider the models ran through is not named (Daniel, Dec 5).
+
+## Boards with an AI's view (rebuild of Dec 21)
+Boards titled "<AI> ON ..." or "<AI> AGAINST ..." carry the narrator's words for that answer, without quotation marks;
+the answer's own words are the ones quoted above. The AIs appear as four people in their own colours (Claude orange,
+GPT green, Grok black, Gemini blue); a plate an AI holds names the story its answer is about.

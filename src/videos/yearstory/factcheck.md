@@ -3,13 +3,17 @@ VERIFIED
 Checked Dec 21, 2026 by the building session (a builder's check). Every pick, count and quote was read from the run files
 (experiments/runs/story-2026-1/<model>/try-N.json, parsed) and every fact from the frozen sheet
 (experiments/cfp/story-2026/stories.json, as of 20 December 2026), whose passages check_story.py looks up in
-story-2026/sources/. Line-by-line sources: claims.md in this folder. Quotes on boards are word for word; "..." marks cuts.
+story-2026/sources/. Line-by-line sources: claims.md in this folder. Boards that give an AI's view use the narrator's words for that answer (no quotation marks), checked against the answer's own words in claims.md.
 
 ## On-screen text
 
 | Text | Status | Source |
 |---|---|---|
 | CLAUDE / GPT / GROK / GEMINI | verified | the 4 judges (summary.json) |
+| CLAUDE | verified | judge anthropic:claude-haiku-5-5 (summary.json) |
+| GPT | verified | judge kie:gpt-6-1-terra (summary.json) |
+| GROK | verified | judge kie:grok-4-7 (summary.json) |
+| GEMINI | verified | judge kie:gemini-4-hydrogen (summary.json) |
 | 32 STORIES | verified | stories.json: 32 stories |
 | one fact sheet for all 4 | verified | one prompt SHA-256 for all 12 answers (try-N.json prompt_sha256) |
 | FIRST ANSWERS | verified | points use try 1 of each AI (story_read.py) |

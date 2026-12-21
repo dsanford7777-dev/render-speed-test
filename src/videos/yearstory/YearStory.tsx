@@ -43,7 +43,7 @@ export const YearStory: React.FC = () => {
     <AbsoluteFill style={{ background: "#1a1416" }}>
       <SponsorBreak {...SP}><Body kit={kit} outer={outer} /></SponsorBreak>
       <OutsideSpot at={SP.at} len={SP.len}><Captions /></OutsideSpot>
-      <SubscribeTag total={YEARSTORY_FRAMES} name="AIRunsEverything" badge="AI" line="real AIs, real experiments" outfit={OUT.june.o} seed={OUT.june.seed} />
+      <SubscribeTag total={YEARSTORY_FRAMES} name="AIRunsEverything" badge="AI" line="real AIs, real experiments" outfit={OUT.host.o} seed={OUT.host.seed} top={27.5} cardScale={0.86} feet={62} scale={0.9} reach={280} hop solid />
       {voice ? <Audio src={staticFile("yearstory/mix.m4a")} /> : null}
     </AbsoluteFill>
   );

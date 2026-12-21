@@ -73,10 +73,17 @@ export const OUT: Record<string, Who> = {
   ivo: who(BASE("#8a5a3a", { pants: "#4a4238", shirt: "#f2ead8", tie: "#2f4d7a", hair: "#2a2220", skin: "#b07c54" }), 909, "ivo"),
   // June, town hall (the mayor): a plum suit, a gold sash at the waist
   june: who(BASE("#6a3a6a", { pants: "#6a3a6a", dress: "#6a3a6a", sash: "#d8b04a", shirt: "#f6f2e8", hair: "#c9a050", skin: "#f2d4b4" }), 910, "june"),
+  // the channel host on the subscribe card: nobody else in the town looks like this
+  host: who(BASE("#e0602a", { pants: "#2a2a34", hat: "cap", cap: "#16121a", hair: "#1a1414", skin: "#c68a5e", shirt: "#f6f2e8" }), 911, "host"),
+  // the four AIs as people, in their own colours (the same looks as the football set's AI hosts)
+  claude: who(BASE("#d97745", { shirt: "#f6f2e8", hair: "#5a3a24" }), 951, "claude"),
+  gpt: who(BASE("#12a37f", { shirt: "#f6f2e8", hair: "#1a1414", skin: "#c99a6c" }), 952, "gpt"),
+  grok: who(BASE("#22222a", { shirt: "#f6f2e8", hair: "#8a8480", glasses: true }), 953, "grok"),
+  gemini: who(BASE("#3f7fe8", { shirt: "#f6f2e8", hair: "#c9a050", skin: "#e2b48c" }), 954, "gemini"),
   man: who(BASE("#5a5a5a"), 999, "man"),
 };
 // nobody carries the "nervous" sweat drop; brows sit under every cap
-for (const w of Object.values(OUT)) { w.o.noDrop = true; if (w.o.hat === "cap" || w.o.hat === "visor") w.o.browLow = true; }
+for (const w of Object.values(OUT)) { w.o.noDrop = true; if (w.o.hat === "cap" || w.o.hat === "visor") w.o.browLow = true; if (w.o.hat && w.o.hat !== "hair") w.o.browUnderBrim = true; }
 
 const SUc = 0.00216;
 const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
@@ -223,7 +230,7 @@ export class SdWorld {
       act.mesh.rotation.set(0, Math.atan2(cam.position.x - q.p[0], cam.position.z - q.p[2]), q.tilt ?? 0);
       act.mesh.scale.set((mirror ? -1 : 1) * ks, ks, 1);
       act.mesh.castShadow = false; act.mesh.receiveShadow = false;
-      act.caster.visible = !q.air; act.caster.position.set(...q.p); act.caster.scale.copy(act.mesh.scale);
+      act.caster.visible = false; // no silhouette shadows (they read as grey ghosts); the contact shadows stay act.caster.position.set(...q.p); act.caster.scale.copy(act.mesh.scale);
       act.caster.rotation.set(0, Math.atan2(sunDir.x, sunDir.z), 0);
     }
     for (let i = ai; i < this.actors.length; i++) this.actors[i].mesh.visible = this.actors[i].caster.visible = false;

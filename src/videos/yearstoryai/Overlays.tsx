@@ -32,9 +32,9 @@ export const Overlays: React.FC<{ at?: number }> = ({ at }) => {
               return <div key={tx} style={{ transform: `scale(${s2}) rotate(${k % 2 ? 2 : -2}deg)`, background: (CHIP[tx] ?? INK), color: "#ffffff", border: `8px solid ${INK}`, borderRadius: 22, padding: "10px 18px 12px", fontSize: 46, lineHeight: 1, letterSpacing: 1, boxShadow: `0 8px 0 rgba(18,12,22,0.55)` }}>{tx}</div>; })}
           </div>
         );
-        // whose town is on screen: a small chip at the top left, there all through that AI's part
+        // whose answer is on screen: a chip under the caption, there all through that AI's part
         if (i.kind === "tag") return (
-          <div key={i.key} style={{ position: "absolute", left: "4.5%", top: `${i.y}%`, transform: `translateY(-50%) scale(${0.6 + 0.4 * u})`, transformOrigin: "0 50%", background: i.bg, color: "#ffffff", border: `7px solid ${INK}`, borderRadius: 18, padding: "8px 16px 10px", fontFamily, fontWeight: 900, fontSize: 36, lineHeight: 1, letterSpacing: 1, whiteSpace: "nowrap", boxShadow: `0 6px 0 rgba(18,12,22,0.55)` }}>{i.text}</div>
+          <div key={i.key} style={{ position: "absolute", left: `${i.x ?? 50}%`, top: `${i.y}%`, transform: `translate(-50%, -50%) scale(${0.6 + 0.4 * u})`, transformOrigin: "50% 50%", background: i.bg, color: "#ffffff", border: `7px solid ${INK}`, borderRadius: 20, padding: "10px 22px 12px", fontFamily, fontWeight: 900, fontSize: 44, lineHeight: 1, letterSpacing: 1, whiteSpace: "nowrap", boxShadow: `0 6px 0 rgba(18,12,22,0.55)` }}>{i.text}</div>
         );
         if (i.kind === "stamp") return (
           <div key={i.key} style={{ ...base, fontSize: fit, lineHeight: 1, color: i.fg, background: i.bg, padding: "18px 46px 22px", border: `14px solid ${INK}`, borderRadius: 26, letterSpacing: 4, boxShadow: `0 12px 0 rgba(18,12,22,0.55)` }}>{i.text}</div>

@@ -752,101 +752,199 @@
    "id": 1,
    "g": "hook",
    "a": 0,
-   "b": 120,
+   "b": 102,
    "whip": false
   },
   {
    "id": 2,
-   "g": "h10",
-   "a": 120,
-   "b": 246,
+   "g": "h36",
+   "a": 102,
+   "b": 174,
    "whip": true
   },
   {
    "id": 3,
+   "g": "h10",
+   "a": 174,
+   "b": 246,
+   "whip": true
+  },
+  {
+   "id": 4,
    "g": "hAI",
    "a": 246,
    "b": 301,
    "whip": true
   },
   {
-   "id": 4,
+   "id": 5,
    "g": "disc",
    "a": 301,
+   "b": 384,
+   "whip": true
+  },
+  {
+   "id": 6,
+   "g": "disc2",
+   "a": 384,
    "b": 470,
    "whip": true
   },
   {
-   "id": 5,
+   "id": 7,
    "g": "sheet",
    "a": 470,
    "b": 544,
    "whip": true
   },
   {
-   "id": 6,
+   "id": 8,
    "g": "apr",
    "a": 544,
-   "b": 735,
-   "whip": true
-  },
-  {
-   "id": 7,
-   "g": "may",
-   "a": 735,
-   "b": 905,
-   "whip": true
-  },
-  {
-   "id": 8,
-   "g": "nov",
-   "a": 905,
-   "b": 1148,
+   "b": 642,
    "whip": true
   },
   {
    "id": 9,
-   "g": "gm",
-   "a": 1148,
-   "b": 1308,
+   "g": "apr2",
+   "a": 642,
+   "b": 735,
    "whip": true
   },
   {
    "id": 10,
-   "g": "gp",
-   "a": 1308,
-   "b": 1467,
+   "g": "may",
+   "a": 735,
+   "b": 851,
    "whip": true
   },
   {
    "id": 11,
+   "g": "may2",
+   "a": 851,
+   "b": 905,
+   "whip": true
+  },
+  {
+   "id": 12,
+   "g": "nov",
+   "a": 905,
+   "b": 1053,
+   "whip": true
+  },
+  {
+   "id": 13,
+   "g": "nov2",
+   "a": 1053,
+   "b": 1148,
+   "whip": true
+  },
+  {
+   "id": 14,
+   "g": "gm",
+   "a": 1148,
+   "b": 1229,
+   "whip": true
+  },
+  {
+   "id": 15,
+   "g": "gm2",
+   "a": 1229,
+   "b": 1308,
+   "whip": true
+  },
+  {
+   "id": 16,
+   "g": "gp",
+   "a": 1308,
+   "b": 1397,
+   "whip": true
+  },
+  {
+   "id": 17,
+   "g": "gp2",
+   "a": 1397,
+   "b": 1467,
+   "whip": true
+  },
+  {
+   "id": 18,
    "g": "grok",
    "a": 1467,
    "b": 1537,
    "whip": true
   },
   {
-   "id": 12,
+   "id": 19,
    "g": "war",
    "a": 1537,
    "b": 1626,
    "whip": true
   },
   {
-   "id": 13,
+   "id": 20,
    "g": "end",
    "a": 1626,
-   "b": 1660,
+   "b": 1726,
    "whip": true
   }
  ],
  "labels": [
   {
-   "key": "four",
-   "kind": "chips",
-   "text": "CLAUDE|GPT|GROK|GEMINI",
+   "key": "n-hook0",
+   "kind": "tag",
+   "text": "CLAUDE",
    "f0": 13,
-   "f1": 120
+   "f1": 102
+  },
+  {
+   "key": "n-hook1",
+   "kind": "tag",
+   "text": "GPT",
+   "f0": 13,
+   "f1": 102
+  },
+  {
+   "key": "n-hook2",
+   "kind": "tag",
+   "text": "GROK",
+   "f0": 13,
+   "f1": 102
+  },
+  {
+   "key": "n-hook3",
+   "kind": "tag",
+   "text": "GEMINI",
+   "f0": 13,
+   "f1": 102
+  },
+  {
+   "key": "n-ai0",
+   "kind": "tag",
+   "text": "CLAUDE",
+   "f0": 246,
+   "f1": 301
+  },
+  {
+   "key": "n-ai1",
+   "kind": "tag",
+   "text": "GPT",
+   "f0": 246,
+   "f1": 301
+  },
+  {
+   "key": "n-ai2",
+   "kind": "tag",
+   "text": "GROK",
+   "f0": 246,
+   "f1": 301
+  },
+  {
+   "key": "n-ai3",
+   "kind": "tag",
+   "text": "GEMINI",
+   "f0": 246,
+   "f1": 301
   },
   {
    "key": "s-10",
@@ -856,32 +954,32 @@
    "f1": 301
   },
   {
-   "key": "p-sheet",
-   "kind": "pill",
-   "text": "ON THE FACT SHEET",
-   "f0": 550,
-   "f1": 735
+   "key": "t-cl",
+   "kind": "tag",
+   "text": "CLAUDE HAIKU 5.5",
+   "f0": 384,
+   "f1": 544
   },
   {
    "key": "t-gm",
    "kind": "tag",
    "text": "GEMINI 4 HYDROGEN",
    "f0": 1148,
-   "f1": 1308
+   "f1": 1229
   },
   {
    "key": "t-gp",
    "kind": "tag",
    "text": "GPT-6.1 TERRA",
    "f0": 1308,
-   "f1": 1467
+   "f1": 1397
   },
   {
    "key": "t-gk",
    "kind": "tag",
    "text": "GROK 4.7",
-   "f0": 1467,
-   "f1": 1537
+   "f0": 1537,
+   "f1": 1626
   }
  ]
 }
