@@ -154,7 +154,7 @@ export class HbWorld {
       this.woods.cabinsDay.forEach((g) => (g.visible = !n)); this.woods.cabinsLit.forEach((g) => (g.visible = n)); }
     if (set === "village") this.village.box.visible = light === "today";
     if (set === "room") { const kind = light as RoomKind; for (const [k, g] of Object.entries(this.room.dress)) g.visible = k === kind;
-      this.room.plain.visible = true; this.room.homePic.visible = !st.noPic; this.room.officePic.visible = !st.noPic; this.room.tray.visible = !st.noTray; this.room.flag.visible = kind === "office" && !st.noFlag;
+      this.room.plain.visible = true; this.room.homePic.visible = !st.noPic; this.room.homeSofa.visible = !st.noSofa; this.room.officePic.visible = !st.noPic; this.room.tray.visible = !st.noTray; this.room.flag.visible = kind === "office" && !st.noFlag;
       this.room.board.visible = kind === "ops" && !st.sleigh && !st.planes && !st.bare; this.room.boardS.visible = kind === "ops" && !!st.sleigh; this.room.boardP.visible = kind === "ops" && !!st.planes; this.room.boardB.visible = kind === "ops" && !!st.bare;
       this.room.desks.visible = !st.noDesk; if (st.noDesk) this.room.tray.visible = false;
       this.room.win.intensity = 6; this.room.lamp.intensity = 4; }
