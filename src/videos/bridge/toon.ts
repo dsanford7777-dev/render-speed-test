@@ -30,6 +30,7 @@ export type Outfit = {
   /** brows sit under the hat's edge even for a soft cap (default: only for brimmed hats) */ browLow?: boolean;
   /** hat "m1" or "visor": an officer's (captain's) two white bars on the front of the helmet or cap */ bars?: boolean;
   /** with bars on a "visor" cap: draw the bars in the side view too (Lake Mead fix 8) */ sideBars?: boolean;
+  /** hat "wisps": a few soft grey tufts inside the head outline at the ears, no dark band (flyer round 3) */ softWisps?: boolean;
   /** round wire spectacles */ glasses?: boolean;
   /** hat "hair": no parting stroke on the crown (at phone size it read as a stray black slash on the scalp) */ noParting?: boolean;
   /** the hat sits level, not tipped with the head (a tipped wide brim reads lopsided: one side flat, the other angled up to a point) */ hatLevel?: boolean;
@@ -567,6 +568,16 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     // (profile): a narrow band along the head's edge plus short tapering strands that stick out a little past it, no flat blobs
     const col = o.hair ?? "#8e8a86", dk = shade(col, 0.82), ang = (d: number, r: number, sg: number): P2 => [cx + sg * Math.cos(rad(d)) * r * H.a, hc + Math.sin(rad(d)) * r * H.b];
     const sides = side ? [-1] : [-1, 1];
+    if (o.softWisps) { // flyer round 3 g02: the band + strands read as a dark ring with scratches (a hood); instead a few soft mid-grey tufts INSIDE the head outline at the ears, no dark stroke
+      const hsc = hp.map(([x, y]) => [cx + (x - cx) * 0.975, hc + (y - hc) * 0.975] as P2);
+      for (const sg of sides) {
+        const d0 = side ? 150 : 152, d1 = side ? 232 : 212, n = 4, pts: P2[] = [];
+        for (let i = 0; i <= 8; i++) pts.push(ang(d0 + ((d1 - d0) * i) / 8, 1.08, sg)); // outer edge, clipped away by the head outline
+        for (let i = n; i >= 0; i--) { const d = d0 + ((d1 - d0) * i) / n; pts.push(ang(d, i % 2 ? 0.74 : 0.86, sg)); pts.push(ang(d + (i ? -1 : 1) * ((d1 - d0) / n) * 0.5, i % 2 ? 0.86 : 0.7, sg)); } // jagged inner edge: tufts
+        p.clip(hsc, () => { p.poly(pts, col, 0); });
+      }
+      return;
+    }
     for (const sg of sides) {
       const a0 = side ? 125 : 135, a1 = side ? 250 : 232; // degrees round the left edge (y down): below the ear to above the temple
       const band = (r: number) => { const q: P2[] = []; for (let i = 0; i <= 14; i++) q.push(ang(a0 + ((a1 - a0) * i) / 14, r, sg)); return q; };

@@ -404,10 +404,26 @@ export function buildVault(): VaultSet {
   noInk(G); return { group: G, flyerCrate };
 }
 
-export type RoomSet = { group: THREE.Group; flag: THREE.Object3D; prop: THREE.Object3D; lamp: THREE.PointLight; win: THREE.PointLight };
+export type RoomSet = { group: THREE.Group; flag: THREE.Object3D; prop: THREE.Object3D; castle: THREE.Object3D; desk: THREE.Object3D; lamp: THREE.PointLight; win: THREE.PointLight };
 /** one office: plaster walls over a wood wainscot, a plank floor, a ceiling, tall windows on the +x wall (screen left), a
  *  panelled door on the -x wall, a big desk, a framed picture; a 48-star flag (Washington) or a wooden propeller on the back
  *  wall (Orville's office in Dayton) */
+/** the Smithsonian castle wall (round 3 g02): a red-sandstone arched window with a pale sky and cross bars, a keystone and a sill, and under it a dark-green
+ *  plaque in gold capitals, SMITHSONIAN / INSTITUTION; transparent outside, so it sits on the room's wall (panel 1.5 m x 1.5 m) */
+const castleTex = () => ctex("fwCastle", 768, 768, (g) => { g.clearRect(0, 0, 768, 768);
+  const cx = 384, r = 190, top = 40, sill = 470; // window: arch centre y = top + r
+  const stone = "#a4523a", lite = "#d9b08a", dk = "#6a2e22";
+  const arch = (rad: number, y0: number, y1: number, col: string) => { g.fillStyle = col; g.beginPath(); g.moveTo(cx - rad, y1); g.lineTo(cx - rad, y0 + r); g.arc(cx, y0 + r, rad, Math.PI, 0); g.lineTo(cx + rad, y1); g.closePath(); g.fill(); };
+  arch(r + 48, top - 48, sill + 12, stone); arch(r + 48 - 14, top - 34, sill + 12, lite); arch(r + 14, top - 14, sill + 12, stone);
+  { const gr = g.createLinearGradient(0, top, 0, sill); gr.addColorStop(0, "#f0f6fa"); gr.addColorStop(1, "#a8bccc"); arch(r, top, sill, "#e8f0f6"); g.save(); g.beginPath(); g.moveTo(cx - r, sill); g.lineTo(cx - r, top + r); g.arc(cx, top + r, r, Math.PI, 0); g.lineTo(cx + r, sill); g.closePath(); g.clip(); g.fillStyle = gr; g.fillRect(cx - r, top, 2 * r, sill - top); g.restore(); }
+  g.fillStyle = "#f2eee4"; g.fillRect(cx - 7, top, 14, sill - top); g.fillRect(cx - r, top + r + 40, 2 * r, 14);
+  g.fillStyle = dk; g.fillRect(cx - r, sill - 4, 2 * r, 6);
+  g.fillStyle = lite; g.beginPath(); g.moveTo(cx - 34, top - 52); g.lineTo(cx + 34, top - 52); g.lineTo(cx + 26, top + 6); g.lineTo(cx - 26, top + 6); g.closePath(); g.fill(); // keystone
+  g.fillStyle = lite; g.fillRect(cx - r - 70, sill + 8, 2 * r + 140, 26); g.fillStyle = dk; g.fillRect(cx - r - 70, sill + 32, 2 * r + 140, 6); // sill
+  // plaque
+  const px0 = 24, px1 = 744, py0 = 560, py1 = 744; g.fillStyle = "#14382c"; g.fillRect(px0, py0, px1 - px0, py1 - py0); g.strokeStyle = "#c8a24a"; g.lineWidth = 10; g.strokeRect(px0 + 8, py0 + 8, px1 - px0 - 16, py1 - py0 - 16);
+  g.fillStyle = "#f2e6b8"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = `900 70px Impact, "Arial Narrow", "Arial Black", sans-serif`;
+  g.fillText("SMITHSONIAN", 384, 612); g.fillText("INSTITUTION", 384, 692); });
 export function buildRoom(): RoomSet {
   const G = new THREE.Group(), ox = SET.room[0], b = new Batch(), W = ROOM.w, z0 = ROOM.z0, z1 = ROOM.z1, h = ROOM.h;
   const plaster = M("hbPlaster", "#d8ccb0"), wain = lam("hbWain", () => ({ map: rep(planksHD(), 1, 0.4), color: "#7a5434" })), floorM = lam("hbFloor", () => ({ map: rep(planksHD(), 3, 3), color: "#9a7a58" }));
@@ -422,28 +438,33 @@ export function buildRoom(): RoomSet {
   { const dz = -1.4; b.add(B(ox - W / 2 + 0.02, 0, dz - 0.62, ox - W / 2 + 0.1, 2.35, dz + 0.62), M("hbDoorF", "#4a3424")); b.add(B(ox - W / 2 + 0.06, 0, dz - 0.5, ox - W / 2 + 0.12, 2.2, dz + 0.5), M("hbDoorL", "#6a4428"));
     for (const [y0, y1] of [[0.25, 1.0], [1.2, 2.0]]) b.add(B(ox - W / 2 + 0.12, y0, dz - 0.38, ox - W / 2 + 0.14, y1, dz + 0.38), M("hbDoorP", "#5a3820"));
     b.add(new THREE.SphereGeometry(0.045, 10, 8).translate(ox - W / 2 + 0.17, 1.05, dz + 0.38), M("hbKnob", "#d8b04a")); }
-  // the desk
+  // the desk (its own batch, so the Langley picture can hide it)
+  const db = new Batch();
   { const m = M("hbDesk", "#4a2e1c"), x = DESK.x, z = DESK.z, w = DESK.w, d = DESK.d, y = DESK.y;
-    b.add(B(ox + x - w / 2, y - 0.05, z - d / 2, ox + x + w / 2, y, z + d / 2), m);
-    for (const sx of [-1, 1]) b.add(B(ox + x + sx * (w / 2 - 0.3) - 0.28, 0, z - d / 2 + 0.04, ox + x + sx * (w / 2 - 0.3) + 0.28, y - 0.05, z + d / 2 - 0.04), m);
-    b.add(B(ox + x - 0.6, y, z + 0.15, ox + x - 0.3, y + 0.04, z + 0.35), M("fwBlotter", "#2e4a3a"));
+    db.add(B(ox + x - w / 2, y - 0.05, z - d / 2, ox + x + w / 2, y, z + d / 2), m);
+    for (const sx of [-1, 1]) db.add(B(ox + x + sx * (w / 2 - 0.3) - 0.28, 0, z - d / 2 + 0.04, ox + x + sx * (w / 2 - 0.3) + 0.28, y - 0.05, z + d / 2 - 0.04), m);
+    db.add(B(ox + x - 0.6, y, z + 0.15, ox + x - 0.3, y + 0.04, z + 0.35), M("fwBlotter", "#2e4a3a"));
     // drawer fronts with brass pulls on both pedestals, a centre drawer, a lighter top edge: the desk reads as a desk
     const fz = z - d / 2 + 0.04, dm = M("hbDrawer", "#6a4228"), km = M("hbPull", "#c8a040");
     for (const sx of [-1, 1]) { const cx = ox + x + sx * (w / 2 - 0.3);
-      for (const [y0, y1] of [[0.08, 0.3], [0.34, 0.5], [0.54, 0.7]] as [number, number][]) { b.add(B(cx - 0.24, y0, fz - 0.02, cx + 0.24, y1, fz), dm); b.add(B(cx - 0.06, (y0 + y1) / 2 - 0.012, fz - 0.035, cx + 0.06, (y0 + y1) / 2 + 0.012, fz - 0.02), km); } }
+      for (const [y0, y1] of [[0.08, 0.3], [0.34, 0.5], [0.54, 0.7]] as [number, number][]) { db.add(B(cx - 0.24, y0, fz - 0.02, cx + 0.24, y1, fz), dm); db.add(B(cx - 0.06, (y0 + y1) / 2 - 0.012, fz - 0.035, cx + 0.06, (y0 + y1) / 2 + 0.012, fz - 0.02), km); } }
     // a modesty panel closes the knee-hole (Dec 21 round 2 g06: a seated man's one leg showed under the desk as a black peg): a panelled front between the pedestals
     { const px0 = ox + x - (w / 2 - 0.58), px1 = ox + x + (w / 2 - 0.58), pz = z - d / 2 + 0.05;
-      b.add(B(px0, 0.0, pz, px1, y - 0.05, pz + 0.03), m); b.add(B(px0 + 0.07, 0.1, pz - 0.02, px1 - 0.07, y - 0.2, pz), dm);
-      b.add(B(px0, 0.0, pz - 0.02, px1, 0.08, pz + 0.03), M("hbDeskEdge", "#7a5034")); }
-    b.add(B(ox + x - 0.38, y - 0.17, z - d / 2 + 0.1, ox + x + 0.38, y - 0.05, z - d / 2 + 0.12), dm);
-    b.add(B(ox + x - 0.07, y - 0.123, z - d / 2 + 0.085, ox + x + 0.07, y - 0.097, z - d / 2 + 0.1), km);
-    b.add(B(ox + x - w / 2 - 0.02, y - 0.06, z - d / 2 - 0.02, ox + x + w / 2 + 0.02, y - 0.02, z - d / 2 + 0.01), M("hbDeskEdge", "#7a5034")); }
+      db.add(B(px0, 0.0, pz, px1, y - 0.05, pz + 0.03), m); db.add(B(px0 + 0.07, 0.1, pz - 0.02, px1 - 0.07, y - 0.2, pz), dm);
+      db.add(B(px0, 0.0, pz - 0.02, px1, 0.08, pz + 0.03), M("hbDeskEdge", "#7a5034")); }
+    db.add(B(ox + x - 0.38, y - 0.17, z - d / 2 + 0.1, ox + x + 0.38, y - 0.05, z - d / 2 + 0.12), dm);
+    db.add(B(ox + x - 0.07, y - 0.123, z - d / 2 + 0.085, ox + x + 0.07, y - 0.097, z - d / 2 + 0.1), km);
+    db.add(B(ox + x - w / 2 - 0.02, y - 0.06, z - d / 2 - 0.02, ox + x + w / 2 + 0.02, y - 0.02, z - d / 2 + 0.01), M("hbDeskEdge", "#7a5034")); }
   // a framed picture on the back wall (screen right)
   // (Dec 21 round 2 g07: the frame was cut by the right edge in seven shots, so it is off: whole or fully out)
-  b.build(G, true);
+  b.build(G, true); const deskG = new THREE.Group(); db.build(deskG, true); G.add(deskG);
   const flag = new THREE.Group(); { const fb = new Batch(); fb.add(new THREE.CylinderGeometry(0.03, 0.03, 2.9, 8).translate(ox + 2.4, 1.45, 3.3), M("hbFlagP", "#c8a040")); fb.add(new THREE.CylinderGeometry(0.25, 0.3, 0.1, 12).translate(ox + 2.4, 0.05, 3.3), M("hbFlagB", "#3a2a1e")); fb.build(flag, true);
     const f = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.7), lam("hbFlag", () => ({ map: usFlag(), side: THREE.DoubleSide }))); f.position.set(ox + 1.83, 2.5, 3.3); f.rotation.y = Math.PI; flag.add(f); }
   flag.position.x = -0.5; G.add(flag);
+  // the castle wall (window + plaque) on the back wall, shown only in the Langley picture (st.castle); screen right of him (world -x)
+  const castle = new THREE.Group(); { const pl = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.5), lam("fwCastleM", () => ({ map: castleTex(), transparent: true, alphaTest: 0.5, emissive: new THREE.Color("#3a3028") })));
+    pl.position.set(ox + 1.75, 1.9, z1 - 0.06); pl.rotation.y = Math.PI; castle.add(pl); }
+  castle.visible = false; G.add(castle);
   // Orville's office: a long wooden propeller mounted across the back wall over the desk
   const prop = new THREE.Group(); { const pb = new Batch(), wd = M("fwProp", "#9a6a3a");
     for (const s of [-1, 1]) { const g = new THREE.BoxGeometry(1.25, 0.16, 0.05); g.translate(s * 0.68, 0, 0); g.rotateZ(s * 0.04); pb.add(g, wd); }
@@ -451,7 +472,7 @@ export function buildRoom(): RoomSet {
   prop.position.set(ox + 0.9, 2.65, z1 - 0.08); G.add(prop);
   const lamp = new THREE.PointLight("#ffe2b0", 4, 12, 1.4); lamp.position.set(ox, 3.2, 0.4); G.add(lamp);
   const win = new THREE.PointLight("#e8f0ff", 6, 14, 1.2); win.position.set(ox + W / 2 - 0.8, 2.2, -0.9); G.add(win);
-  noInk(G); return { group: G, flag, prop, lamp, win };
+  noInk(G); return { group: G, flag, prop, castle, desk: deskG, lamp, win };
 }
 /** a 48-star flag (1912-1959) */
 const usFlag = () => ctex("fwUsFlag48", 380, 200, (g) => {

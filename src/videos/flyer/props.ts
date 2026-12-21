@@ -57,10 +57,10 @@ const orvilleBust = () => ctex("fwOrvilleBust", 360, 460, (g) => { const gr = g.
   g.fillStyle = "#8e8a86"; g.strokeStyle = "#120c16"; g.lineWidth = 7; g.beginPath(); g.moveTo(180, 222); g.quadraticCurveTo(120, 214, 110, 250); g.quadraticCurveTo(150, 246, 180, 238); g.quadraticCurveTo(210, 246, 250, 250); g.quadraticCurveTo(240, 214, 180, 222); g.closePath(); g.fill(); g.stroke();
   g.strokeStyle = "#120c16"; g.lineWidth = 7; g.beginPath(); g.moveTo(158, 266); g.quadraticCurveTo(180, 270, 202, 266); g.stroke(); });
 
-export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "ore" | "logs" | "lamp" | "boulders" | "viewer" | "rug" | "trunk" | "bag" | "sack" | "pile" | "tub" | "stack" | "picket" | "split" | "skiff" | "mallet" | "pointer" | "standEmpty" | "lantern" | "portrait" | "fedora" | "sheet";
+export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "ore" | "logs" | "lamp" | "boulders" | "viewer" | "rug" | "trunk" | "bag" | "sack" | "pile" | "tub" | "stack" | "picket" | "split" | "skiff" | "skiffRow" | "mallet" | "pointer" | "standEmpty" | "lantern" | "portrait" | "fedora" | "sheet";
 /** width (along local x) and height of each, for the framing measurements */
 export const FG_SIZE: Record<FgKind, [number, number]> = { bench: [1.6, 0.9], rail: [2.4, 1.0], barrel: [0.62, 0.9], crate: [0.62, 0.62], hydrant: [0.42, 0.78], hydrantOld: [0.4, 0.95],
-  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [1.3, 0.55], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45], rug: [3.0, 0.02], trunk: [0.7, 0.32], bag: [0.44, 0.38], sack: [0.6, 0.85], pile: [1.4, 0.5], tub: [0.62, 0.3], stack: [0.3, 0.12], picket: [2.4, 1.0], split: [3.0, 1.2], mallet: [0.5, 0.14], pointer: [0.4, 0.8], skiff: [1.5, 0.6], standEmpty: [1.5, 1.6], lantern: [0.25, 0.45], portrait: [0.62, 0.8], fedora: [0.36, 0.18], sheet: [2.2, 0.5] };
+  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [1.3, 0.55], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45], rug: [3.0, 0.02], trunk: [0.7, 0.32], bag: [0.44, 0.38], sack: [0.6, 0.85], pile: [1.4, 0.5], tub: [0.62, 0.3], stack: [0.3, 0.12], picket: [2.4, 1.0], split: [3.0, 1.2], mallet: [0.5, 0.14], pointer: [0.4, 0.8], skiff: [1.5, 0.6], skiffRow: [1.5, 0.6], standEmpty: [1.5, 1.6], lantern: [0.25, 0.45], portrait: [0.62, 0.8], fedora: [0.36, 0.18], sheet: [2.2, 0.5] };
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const cyl = (rt: number, rb: number, h: number, x: number, y: number, z: number, n = 16) => new THREE.CylinderGeometry(rt, rb, h, n).translate(x, y, z);
 
@@ -214,14 +214,20 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     for (const y of [0.35, 0.7, 1.02]) { const cg = new THREE.CylinderGeometry(0.065, 0.065, w, 7); cg.rotateZ(Math.PI / 2); cg.translate(0, y, 0); b.add(cg, wd); }
     { const cg = new THREE.CylinderGeometry(0.06, 0.06, w - 0.2, 7, 1, false, 0, Math.PI); cg.rotateZ(Math.PI / 2); cg.translate(0, 1.07, 0); b.add(cg, sn); }
     b.add(B(-w / 2 - 0.1, -0.02, -0.3, w / 2 + 0.1, 0.1, 0.3), sn); }
-  if (kind === "skiff") { // a plain rowing skiff afloat (w = its length, default 3.8 m): a painted hull, an inner floor, two thwarts, two oars shipped
+  if (kind === "skiff" || kind === "skiffRow") { // a plain rowing skiff afloat (w = its length, default 3.8 m): a painted hull, an inner floor, two thwarts, two oars shipped
     const L = w0 || 3.8, hw = 0.62, ph = M("fwSkiffHull", "#5a4a3c"), rim = M("fwSkiffRim", "#c9b890"), inn = M("fwSkiffIn", "#2e241c"), th = M("fwSkiffThwart", "#b49a6c"), oar = M("fwSkiffOar", "#9a7a50");
     const outline = (k: number) => { const s0 = new THREE.Shape(), a = L / 2 * k, c = hw * k; s0.moveTo(0, -a * 0.98); s0.bezierCurveTo(c * 0.9, -a * 0.8, c * 1.05, -a * 0.2, c, a * 0.45); s0.lineTo(c * 0.8, a); s0.lineTo(-c * 0.8, a); s0.lineTo(-c, a * 0.45); s0.bezierCurveTo(-c * 1.05, -a * 0.2, -c * 0.9, -a * 0.8, 0, -a * 0.98); return s0; };
     const hull = new THREE.ExtrudeGeometry(outline(1), { depth: 0.62, bevelEnabled: false, curveSegments: 14 }); hull.rotateX(-Math.PI / 2); hull.translate(0, -0.2, 0); b.add(hull, ph);
     const lip = new THREE.ExtrudeGeometry(outline(1), { depth: 0.05, bevelEnabled: false, curveSegments: 14 }); lip.rotateX(-Math.PI / 2); lip.translate(0, 0.42, 0); b.add(lip, rim);
     const floor = new THREE.ExtrudeGeometry(outline(0.86), { depth: 0.02, bevelEnabled: false, curveSegments: 14 }); floor.rotateX(-Math.PI / 2); floor.translate(0, 0.46, 0); b.add(floor, inn);
     for (const z of [-0.55, 0.45]) b.add(B(-hw * 0.9, 0.44, z - 0.14, hw * 0.9, 0.5, z + 0.14), th);
-    for (const sx of [-1, 1]) { const og = new THREE.BoxGeometry(0.05, 0.04, 2.6); og.rotateY(sx * 0.35); og.translate(sx * 0.95, 0.62, -0.05); b.add(og, oar); } }
+    if (kind === "skiffRow") { // being rowed (round 3 g02): the oars pivot in oarlocks on the gunwales, the handles cross in front of a rower seated on the aft thwart (hands at (+-0.13, 0.86, 0.05)), the blades dip out in the water
+      const bl = M("fwSkiffBlade", "#d8c49a"), lk = M("fwSkiffLock", "#2c2a2c");
+      for (const sx of [-1, 1]) { const A = new THREE.Vector3(sx * 0.13, 0.86, 0.05), P = new THREE.Vector3(sx * 0.62, 0.62, 0.42), D = P.clone().sub(A).normalize(), E = P.clone().addScaledVector(D, 1.5);
+        const seg = (a: THREE.Vector3, c: THREE.Vector3, r: number, m: THREE.Material) => { const len = a.distanceTo(c), g = new THREE.CylinderGeometry(r, r, len, 8); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), c.clone().sub(a).normalize())); const mid = a.clone().add(c).multiplyScalar(0.5); g.translate(mid.x, mid.y, mid.z); b.add(g, m); };
+        seg(A, E, 0.028, oar); const E2 = E.clone().addScaledVector(D, 0.6); E2.y = Math.min(E2.y, -0.02); seg(E, E2, 0.1, bl);
+        b.add(cyl(0.04, 0.04, 0.12, sx * 0.62, 0.58, 0.42), lk); }
+    } else for (const sx of [-1, 1]) { const og = new THREE.BoxGeometry(0.05, 0.04, 2.6); og.rotateY(sx * 0.35); og.translate(sx * 0.95, 0.62, -0.05); b.add(og, oar); } }
   if (kind === "sheet") { // a white dust sheet pulled off a display and dropped in a heap on the floor: soft humps, a corner trailing out
     const cl = M("fwSheetW", "#f0ece2"), cl2 = M("fwSheetS", "#d8d2c4"), k = w / 2.2;
     const hump = (x: number, z: number, rx: number, ry: number, rz: number, m: THREE.Material, rot = 0) => { const g2 = new THREE.SphereGeometry(1, 16, 10); g2.scale(rx * k, ry * k, rz * k); g2.rotateY(rot); g2.translate(x * k, 0, z * k); b.add(g2, m); };

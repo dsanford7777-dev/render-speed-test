@@ -78,6 +78,8 @@ export type St3 = {
   wholes?: [string, V3, V3][];
   /** the office without its flag (before 1912) */
   noFlag?: boolean;
+  /** the Smithsonian castle window + plaque on the office back wall (the Langley picture) */
+  castle?: boolean;
   /** the hall: no label board (1942 on), the opened crate beside the Flyer (London 1928) */
   noLabel?: boolean; crate?: boolean; /** London 1928: the Flyer is still in its crate (not yet on the plinth) */ noFlyer?: boolean;
   /** Kitty Hawk, Dec 17 1903 (the river set, far off): the Flyer on its rail on the sand */
@@ -151,7 +153,7 @@ const AER: V3 = Hl(PLINTH.x, PLINTH.h + 1.7, PLINTH.z);
 const BEHIND = (x = 0): V3 => Rm(DESK.x + x, 0, DESK.z + 0.85);
 /** the river: the Aerodrome on its catapult (nose toward -x), and where it went in */
 const TRACKP: V3 = Rv(-1.5, TRACK.y, 0);
-const SPLASH: V3 = Rv(-24, 0, 0.5);
+const SPLASH: V3 = Rv(-20.8, 0, 0.5);
 const AY = -PI / 2;
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
@@ -181,18 +183,21 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // a rival machine crashed into the Potomac.: it leaves the track and plunges nose first into the river, a crown of water;
   // then (It was the Aerodrome) the wreck lies broken in the water by the houseboat's end, foam spreading
   crash: (s, f) => { const t0 = s.a + 32, u = clamp01((f - s.a - 2) / 30), e = u * u, v = smooth((f - t0) / 30);
-    const p0: V3 = [TRACKP[0] - 4 - 16 * u, TRACKP[1] - (TRACKP[1] - 1.0) * e, 0.3 * u], p1: V3 = [SPLASH[0] + 4.5, -0.9, 0.6];
+    const p0: V3 = [TRACKP[0] - 4 - 16 * u, TRACKP[1] - (TRACKP[1] - 1.0) * e, 0.3 * u], p1: V3 = [SPLASH[0] + 2.3, -0.9, 0.6];
     const p = L3(p0, p1, v), pitch = 1.0 * e + (0.55 - 1.0) * v, roll = 0.35 * v, yaw = AY + 0.25 * v;
-    const cam = move({ pos: Rv(-44, 2.4, -31), look: Rv(-11, 5.6, 0), fov: 52 }, { pos: Rv(-42, 2.3, -29), look: Rv(-21, 4.0, 0), fov: 52 }, f, s.a, s.b);
+    // (Dec 21 round 3 g02: the houseboat was cut by the left edge once the camera panned right: it now stays whole at the left all the way, the pan is small)
+    // the rescue skiff, rowed: stern to the camera, a man seated on the aft thwart facing us, hands on the oar handles (round 3 g02)
+    const SK: V3 = Rv(-40.3, 0, -27.5), SKY = 0.8, skl = (x: number, y: number, z: number): V3 => [SK[0] + x * Math.cos(SKY) + z * Math.sin(SKY), SK[1] + y, SK[2] - x * Math.sin(SKY) + z * Math.cos(SKY)], RW = skl(0, 0.46, 0.4);
+    const cam = move({ pos: Rv(-46, 2.6, -33), look: Rv(-6, 5.0, 0), fov: 66 }, { pos: Rv(-45, 2.5, -32), look: Rv(-11.5, 4.2, 0), fov: 68 }, f, s.a, s.b);
     const k = clamp01((f - t0) / 18);
-    return { light: "river", dof: 0, focus: p, cam, aero: { p, yaw, pitch, roll }, splash: { p: SPLASH, t0 }, fg: [{ kind: "skiff", p: Rv(-36.4, 0, -22.4), yaw: 0.55, w: 4.2 }],
+    return { light: "river", dof: 0, focus: p, cam, aero: { p, yaw, pitch, roll }, splash: { p: SPLASH, t0 }, fg: [{ kind: "skiffRow", p: SK, yaw: SKY, w: 3.5 }], people: [P("man", RW, "resolve", 0, { mode: "sit", s: 1.0, heading: SKY + PI, air: true, hw: [skl(0.13, 0.86, 0.05), skl(-0.13, 0.86, 0.05)] })],
       crown: f >= t0 && f < t0 + 40 ? { p: SPLASH, r: 1.4 + 2.2 * k, h: Math.max(0.05, (0.4 + 2.6 * Math.sin(Math.min(1, k * 1.4) * PI * 0.8)) * (1 - clamp01((f - t0 - 22) / 18))) } : undefined,
       subjects: [["the Aerodrome", add(p, 0, 1.2, 0), 1.5]] }; },
   // built by Samuel Langley, head of the Smithsonian.: Langley (black frock coat) behind his desk with the telegram, weary
-  langley: (s, f) => { const L0 = Rm(2.3, 0, 2.1); const cam = std(s, f, L0, -0.2, 3.9, 0.3, 1.1); const h = held(cam, L0, "letter", HOLD);
+  langley: (s, f) => { const L0 = Rm(2.3, 0, 2.1); const cam = std(s, f, L0, -1.7, 5.4, 0.3, 1.62); const h = held(cam, L0, "letter", HOLD);
     // (Dec 21 round 2 g06: no desk here: the desk front filled the bottom 40 % and the seated man's leg showed under it) Langley stands by the wall, the telegram held up
-    return { light: "office", noFlag: true, dof: 0.04, focus: head(L0), cam, fg: [{ kind: "rug", p: add(L0, 0, 0, -0.9), yaw: 0, w: 2.6 }], people: [P("langley", L0, "firm", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
-      subjects: [["Langley", head(L0), 0.25], ["the telegram", h.card.p, 0.05]] }; },
+    return { light: "office", noFlag: true, castle: true, dof: 0.04, focus: head(L0), cam, fg: [{ kind: "rug", p: add(L0, 0, 0, -0.9), yaw: 0, w: 2.6 }], people: [P("langley", L0, "firm", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
+      subjects: [["Langley", head(L0), 0.25], ["the telegram", h.card.p, 0.05], ["the castle window", Rm(1.75, 2.1, 3.9), 0.3]] }; },
   // In 1914, the Smithsonian hired: in the Smithsonian office (flag), Walcott hands the contract across to Curtiss, both smiling
   y1914: (s, f) => { const Wa = Rm(0.75, 0, 0.55), Cu = Rm(-0.2, 0, 0.45);
     const cam = move({ pos: Rm(0.2, 1.55, -5.0), look: Rm(0.2, 1.05, 1.2) }, { pos: Rm(0.2, 1.55, -4.6), look: Rm(0.2, 1.05, 1.2) }, f, s.a, s.b);
