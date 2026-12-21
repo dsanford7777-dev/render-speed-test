@@ -231,9 +231,17 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.add(B(sx * (w / 2 - 0.06) - 0.03, 0, sz * 0.39 - 0.03, sx * (w / 2 - 0.06) + 0.03, 0.7, sz * 0.39 + 0.03), dark);
     b.add(B(-w / 2 + 0.04, 0.62, -0.42, w / 2 - 0.04, 0.7, -0.38), dark); // an apron under the top
     b.add(cyl(0.05, 0.06, 0.08, w / 2 - 0.1, 0.79, 0.3, 14), M("stWdeskInk", "#1e1a22")); }
-  if (kind === "quill") { // a pen in a writing hand: the tip at the origin, the shaft leaning back toward -x and up, a white feather on its end (in the x-y plane)
-    const shaft = cyl(0.007, 0.005, 0.3, 0, 0, 0, 6).rotateZ(0.62).translate(-0.085, 0.125, 0); b.add(shaft, M("stQuillShaft", "#d8cdb0"));
-    const fe = new THREE.ConeGeometry(0.05, 0.26, 8).scale(1, 1, 0.25).rotateZ(0.62).translate(-0.215, 0.315, 0); b.add(fe, M("stQuillFeather", "#fbf8ee")); }
+  if (kind === "quill") { // a quill pen in a writing hand (round 3): the dark nib at the origin (on the paper), a thin shaft leaning up and AWAY (toward +x, the paper side),
+    // a cream feather vane with a pointed tip well above the hand, so it reads as a pen with a feather and never points at the writer's face (in the x-y plane)
+    const th = -0.5, ux = -Math.sin(th), uy = Math.cos(th); // unit direction of the quill (th < 0 leans toward +x)
+    const at = (s: number, n = 0) => [ux * s + uy * n, uy * s - ux * n] as [number, number];
+    b.add(cyl(0.006, 0.005, 0.34, 0, 0, 0, 6).rotateZ(th).translate(ux * 0.17, uy * 0.17, 0), M("stQuillShaft", "#8a7450"));
+    b.add(cyl(0.008, 0.004, 0.035, 0, 0, 0, 6).rotateZ(th).translate(ux * 0.0175, uy * 0.0175, 0), M("stQuillNib", "#2a2018"));
+    const L0 = 0.12, L1 = 0.42, pts: [number, number][] = [];
+    for (let k = 0; k <= 10; k++) { const t = k / 10; pts.push(at(L0 + (L1 - L0) * t, 0.034 * Math.sin(Math.PI * Math.pow(t, 0.75)))); }
+    for (let k = 10; k >= 0; k--) { const t = k / 10; pts.push(at(L0 + (L1 - L0) * t, -0.034 * Math.sin(Math.PI * Math.pow(t, 0.75)))); }
+    const sh = new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y)));
+    b.add(new THREE.ExtrudeGeometry(sh, { depth: 0.012, bevelEnabled: false }).translate(0, 0, -0.006), M("stQuillFeather", "#f6efdc")); }
   b.build(g, true); g.traverse((o) => o.layers.set(NOINK));
   // the ore heap casts and takes no sun shadow (shadowed faces came out a pale lavender); its own soft shadow sits under it
   if (kind === "ore" || kind === "tub") g.traverse((o) => { o.castShadow = false; o.receiveShadow = false; });

@@ -103,7 +103,12 @@ export const garlandTex = () => ctex("stGarland", 1024, 160, (g) => {
   for (let s = 0; s < 4; s++) { const x0 = s * 256, x1 = x0 + 256;
     g.strokeStyle = "#2e6a3a"; g.lineWidth = 30; g.lineCap = "round"; g.beginPath(); g.moveTo(x0 + 10, 30); g.quadraticCurveTo((x0 + x1) / 2, 150, x1 - 10, 30); g.stroke();
     g.strokeStyle = "#3e8a4a"; g.lineWidth = 12; g.beginPath(); g.moveTo(x0 + 10, 26); g.quadraticCurveTo((x0 + x1) / 2, 140, x1 - 10, 26); g.stroke();
-    for (const t of [0.25, 0.5, 0.75]) { const x = x0 + 10 + t * 236, y = 30 + 4 * t * (1 - t) * 120 * 0.8 + 18; g.fillStyle = ["#d8322a", "#e0b030", "#d8322a"][Math.round(t * 4) % 3]; g.beginPath(); g.arc(x, y, 13, 0, 6.3); g.fill(); g.strokeStyle = "#120c16"; g.lineWidth = 3; g.stroke(); }
+    // baubles hang on short gold strings tied into the swag (round 3: they used to float below it with no string)
+    for (const t of [0.25, 0.5, 0.75]) { const x = x0 + 10 + t * 236, yc = 30 + 240 * t * (1 - t), yb = yc + 38;
+      if (Math.abs(x - 512) < 90) continue; // the two beside the cross would hang behind its backing board: a string with no ball
+      g.strokeStyle = "#e6c870"; g.lineWidth = 4.5; g.lineCap = "round"; g.beginPath(); g.moveTo(x, yc + 6); g.lineTo(x, yb - 8); g.stroke();
+      g.fillStyle = "#e6c870"; g.fillRect(x - 4, yb - 13, 8, 6);
+      g.fillStyle = ["#d8322a", "#e0b030", "#d8322a"][Math.round(t * 4) % 3]; g.beginPath(); g.arc(x, yb, 11, 0, 6.3); g.fill(); g.strokeStyle = "#120c16"; g.lineWidth = 3; g.stroke(); }
     g.fillStyle = "#c8222a"; g.beginPath(); g.moveTo(x0 + 10, 30); g.lineTo(x0 - 18, 10); g.lineTo(x0 - 18, 50); g.closePath(); g.fill(); g.beginPath(); g.moveTo(x0 + 10, 30); g.lineTo(x0 + 38, 10); g.lineTo(x0 + 38, 50); g.closePath(); g.fill(); }
 });
 /** a refused application: the handwritten letter with a big red NO stamp across its upper half */
