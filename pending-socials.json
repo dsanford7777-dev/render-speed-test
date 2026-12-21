@@ -208,5 +208,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "83yLajlvZTA",
+    "release": "RepickClaude-20261220-0554",
+    "asset": "RepickClaude.mp4",
+    "publishAt": "2026-12-30T01:00:00Z",
+    "title": "Claude Missed 2 of 4 Playoff Games. Then It Kept Every Pick. #ai #shorts",
+    "caption": "Claude Missed 2 of 4 Playoff Games. Then It Kept Every Pick. #ai\n\nClaude Haiku 5.5 picked every College Football Playoff game. In the first round it had Indiana (BYU won 31-21) and Tennessee (Iowa won 25-24). No other AI picked Indiana.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
