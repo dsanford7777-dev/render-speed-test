@@ -146,24 +146,24 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Abraham Lincoln's coffin sits in a steel cage,: looking straight down into the vault dug in the burial room's floor (1901):
   // the shut black coffin inside its steel cage at the bottom, the stone walls lit (pill STEEL CAGE / 10 feet down)
   hookA: (s, f) => {
-    const cam = move({ pos: Rm(0, 0.9, PZ - 0.4), look: Rm(0, -3.05, PZ + 0.02), roll: PI / 2 }, { pos: Rm(0, 0.6, PZ - 0.36), look: Rm(0, -3.05, PZ + 0.02), roll: PI / 2 }, f, s.a, s.b);
+    const cam = move({ pos: Rm(0.6, 0.9, PZ - 0.4), look: Rm(0.6, -3.05, PZ + 0.02), roll: PI / 2, fov: 62 }, { pos: Rm(0.6, 0.6, PZ - 0.36), look: Rm(0.6, -3.05, PZ + 0.02), roll: PI / 2, fov: 62 }, f, s.a, s.b);
     return { light: "crypt01", cageIn: true, fill: 0, lampAt: Rm(0, 2.6, PZ - 0.3), dof: 0.01, focus: Rm(0, -2.5, PZ), cam,
       subjects: [["the coffin in its cage", Rm(0, -2.3, PZ), 0.3]] }; },
   // ...sealed in two tons of concrete...: from the vault's corner, wet concrete pours down a wooden chute and rises over the cage
-  hookB: (s, f) => { const u = u01(s, f), fill = 0.1 + 0.85 * u;
+  hookB: (s, f) => { const u = u01(s, f), fill = 0.3 + 0.65 * u;
     const cam = move({ pos: Rm(1.36, 1.8, PZ), look: Rm(-0.5, -1.7, PZ), fov: 56 }, { pos: Rm(1.36, 1.6, PZ), look: Rm(-0.5, -1.7, PZ), fov: 56 }, f, s.a, s.b);
     return { light: "crypt01", cageIn: true, fill, lampAt: Rm(0, 2.6, PZ - 0.3), dof: 0.01, focus: Rm(0, -3.05 + fill, PZ), cam,
       fg: [{ kind: "pour", p: Rm(-0.6, -0.3, PZ), yaw: PI / 2, w: 2.75 - fill }],
       subjects: [["the concrete", Rm(0.2, -3.05 + fill, PZ - 0.2), 0.2]] }; },
-  // ...because somebody already tried to steal him.: 1876, night: two thieves creep along the tomb's granite front toward its
-  // lit grille door, one with a lantern
-  hookC: (s, f) => { const u = u01(s, f), M0 = TG(3.6 - 1.2 * u, 7.7), H0 = TG(7.0 - 1.2 * u, 6.3);
-    const cam = move({ pos: Tb(10.0, 1.5, 1.6), look: Tb(3.9, 1.25, 9.4) }, { pos: Tb(9.5, 1.5, 1.8), look: Tb(3.0, 1.25, 9.4) }, f, s.a, s.b);
-    const lp = add(M0, -0.34, 0.86, -0.05);
+  // ...because somebody already tried to steal him.: 1876, night: at the tomb's lit grille door one thief holds his lantern up and works the
+  // lock with his other hand while the second creeps along the granite front toward him
+  hookC: (s, f) => { const u = u01(s, f), M0 = Tb(1.6, 0.34, 9.35), H0 = TG(4.2 - 0.6 * u, 8.3), LK = Tb(0.2, 1.11, 10.46);
+    const cam = move({ pos: Tb(7.2, 1.5, 3.4), look: Tb(2.4, 2.0, 9.4) }, { pos: Tb(6.9, 1.5, 3.6), look: Tb(1.7, 2.0, 9.4) }, f, s.a, s.b);
+    const r = camRight(cam), lp = add(M0, r[0] * 0.3, 1.38, r[2] * 0.3);
     return { light: "tombN", flatSun: true, dof: 0.02, focus: head(M0), cam,
-      people: [P("mullen", M0, "set", 0, { side: { phase: ph(f, 0.05), mirror: true, carry: lp, stride: 0.6 } }), P("hughes", H0, "set", 0, { side: { phase: ph(f, 0.05, 0.4), mirror: true, stride: 0.6 } })],
-      fg: [lantern(lp)],
-      subjects: [["the first thief", head(M0), 0.25], ["the second thief", head(H0), 0.25], ["the door", Tb(0, 1.5, 10.2), 0.4]] }; },
+      people: [P("mullen", M0, "set", 0, { y0: 0.34, extra: true, side: { phase: 0, mirror: true, stand: true, carry: lp, carry2: add(LK, 0.03, 0.02, 0) } }), P("hughes", H0, "set", 0, { side: { phase: ph(f, 0.05, 0.4), mirror: true, stride: 0.6 } })],
+      fg: [lantern(lp), { kind: "pick", p: add(LK, 0.0, 0.0, -0.02), yaw: 0 }],
+      subjects: [["the first thief", head(M0, 1.5), 0.25], ["the second thief", head(H0), 0.25], ["the door", Tb(0, 1.5, 10.2), 0.4]] }; },
   // You see, by 1876, Chicago counterfeiters...: the saloon: the gang's boss behind a table of fake banknotes holds one up, his
   // two men either side (pill 1876 / chicago counterfeiters)
   gang: (s, f) => { const Bs = Rm(0, 0, 1.25), Mu = Rm(0.7, 0, 1.0), Hu = Rm(-0.6, 0, 1.05);
@@ -387,15 +387,15 @@ const S = (g: string) => SHOTS.find((x) => x.g === g)!.a;
 /** the sub line's size */
 export const SUB = 58;
 export const ITEMS = (): Item[] => ([
-  { key: "cage", kind: "pill", text: "STEEL CAGE", sub: "10 feet down", f0: G("in a steel"), f1: B("hookA"), y: 21, size: 90 },
+  { key: "cage", kind: "pill", text: "STEEL CAGE", sub: "10 feet down", f0: S("hookA"), f1: B("hookA"), y: 21, size: 90 },
   { key: "1876", kind: "pill", text: "1876", sub: "Chicago counterfeiters", f0: G("by 1876"), f1: B("gang"), y: 21, size: 90 },
   { key: "tomb", kind: "pill", text: "SPRINGFIELD, ILLINOIS", sub: "Lincoln's tomb", f0: S("springfield"), f1: B("springfield"), y: 21, size: 72 },
   { key: "price", kind: "pill", text: "$200,000", f0: G("$200000"), f1: B("price"), y: 21, size: 90 },
   { key: "freed", kind: "pill", text: "+ THE ENGRAVER FREED", f0: S("freed"), f1: B("freed"), y: 21, size: 72 },
-  { key: "night", kind: "pill", text: "ELECTION NIGHT", sub: "Nov. 7, 1876", f0: G("on election"), f1: B("election"), y: 21, size: 80 },
-  { key: "ss", kind: "pill", text: "SECRET SERVICE", sub: "informer", f0: G("a secret"), f1: B("informer"), y: 21, size: 80 },
+  { key: "night", kind: "pill", text: "ELECTION NIGHT", sub: "Nov. 7, 1876", f0: S("election"), f1: B("election"), y: 21, size: 80 },
+  { key: "ss", kind: "pill", text: "SECRET SERVICE", sub: "informer", f0: S("informer"), f1: B("informer"), y: 21, size: 80 },
   { key: "marble", kind: "pill", text: "MARBLE SARCOPHAGUS", f0: S("crack"), f1: B("crack"), y: 21, size: 72 },
-  { key: "shot", kind: "pill", text: "ACCIDENTAL SHOT", f0: G("pistol went"), f1: B("shot"), y: 21, size: 80 },
+  { key: "shot", kind: "pill", text: "ACCIDENTAL SHOT", f0: S("shot"), f1: B("shot"), y: 21, size: 80 },
   { key: "caught", kind: "pill", text: "CAUGHT", sub: "10 days later", f0: S("caught"), f1: B("caught"), y: 21, size: 90 },
   { key: "charged", kind: "pill", text: "NOT CHARGED FOR THE BODY", f0: S("charged"), f1: B("charged"), y: 21, size: 66 },
   { key: "coffin75", kind: "pill", text: "$75 COFFIN", sub: "1 year in prison", f0: S("year"), f1: B("year"), y: 21, size: 90 },
