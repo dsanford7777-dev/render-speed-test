@@ -68,8 +68,8 @@ export const OUT: Record<string, Who> = {
   // souvenir hunters: a man in a checked brown jacket and a brown broad hat; a woman in a blue dress and a straw bonnet
   hunter: who({ jacket: "#8a6040", pants: "#4a4038", boots: "#1e1812", hat: "broad", cap: "#5a3a22", hatLevel: true, browUnderBrim: true, skin: "#e8bc96", hair: "#3a2a1e", plaid: "#5a3a22", buttons: "#8a6040", sleeve: "#8a6040", shirt: "#e8e2d4" } as Outfit, 9115, "hunter"),
   lady: who(H({ jacket: "#4a6a9a", pants: "#4a6a9a", dress: "#4a6a9a", boots: "#1e1812", hat: "bonnet", cap: "#d8c08a", hair: "#6a4a2a", browCol: "#4a3018", skin: "#f2cca8", buttons: "#4a6a9a", shirt: "#efe8d8", sleeve: "#4a6a9a" }) as Outfit, 9116, "lady"),
-  // the Harlow house: a woman of the house in a dark red dress and a white apron, her hair up
-  harlow: who(H({ jacket: "#7a2a2a", pants: "#7a2a2a", dress: "#7a2a2a", boots: "#1e1812", hat: "hair", hair: "#4a2e1e", browCol: "#3a2414", skin: "#f2cca8", buttons: "#7a2a2a", shirt: "#f4f0e6", sleeve: "#7a2a2a" }) as Outfit, 9117, "harlow"),
+  // the Harlow house: a woman of the house in a dark red skirt, a white kerchief and white sleeves, a white cap
+  harlow: who(H({ jacket: "#efe8d8", pants: "#7a2a2a", dress: "#7a2a2a", boots: "#1e1812", hat: "bonnet", cap: "#efe8d8", hair: "#4a2e1e", browCol: "#3a2414", skin: "#f2cca8", buttons: "#efe8d8", shirt: "#f4f0e6", sleeve: "#efe8d8" }) as Outfit, 9117, "harlow"),
   // 1880: the stonecutter (shirtsleeves, braces, a grey cap) and a workman in a dark blue work jacket and a brown cap
   carver: who({ jacket: "#e8e0cc", pants: "#4a4a52", boots: "#1e1e22", hat: "cap", cap: "#6a6a66", skin: "#e8bc96", hair: "#5a3a24", moustache: "#5a3a24", braces: "#5a3a22", sleeve: "#e8e0cc", buttons: "#e8e0cc", shirt: "#e8e0cc" } as Outfit, 9118, "carver"),
   worker: who({ jacket: "#2e3e5a", pants: "#3a3630", boots: "#1e1812", hat: "cap", cap: "#6a4a2e", skin: "#f0caa4", hair: "#2a1e16", buttons: "#2e3e5a", sleeve: "#2e3e5a", shirt: "#d8d0c0" } as Outfit, 9119, "worker"),

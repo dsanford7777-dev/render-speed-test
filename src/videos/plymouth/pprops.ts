@@ -1,6 +1,7 @@
 // The Plymouth props: the Rock (whole, its two halves, the halves together with the carved "1620"), an ox pair under a yoke, a
 // heavy timber carriage on spoked wheels, Faunce's carrying chair, the tools (hammer, mallet and chisel, screw jack, lever), a
-// stack of squared timbers and surveyor's stakes, the desk things (open book, inkwell, quill, candle), the doorstep slab.
+// stack of squared timbers and surveyor's stakes, the desk things (open book, inkwell, quill, candle), the doorstep slab, the
+// granite doorstep (a chunk of the Rock) and the chips knocked off it.
 // Local origin on the ground under the middle, front toward local -z. Rules: no ink line, nothing floats, wheels have all spokes.
 import * as THREE from "three";
 import { Batch, boxGeo, V, lam } from "../bridge/build";
@@ -12,7 +13,7 @@ import { rep } from "../bridge/paint";
 import { ROCK } from "./place";
 import { bookTex, carveTex, flagTex } from "./ppaint";
 
-export const PKINDS = ["rock", "rockTop", "rockChunk", "rockBot", "rock1620", "oxen", "cart", "sedan", "hammer", "mallet", "chisel", "jack", "lever", "timbers", "stakes", "desktop", "quill", "slab", "cap", "gull", "pebbles", "bucket", "rod", "drum", "flagp"] as const;
+export const PKINDS = ["rock", "rockTop", "rockChunk", "rockBot", "rock1620", "oxen", "cart", "sedan", "hammer", "mallet", "chisel", "jack", "lever", "timbers", "stakes", "desktop", "quill", "slab", "cap", "gull", "pebbles", "bucket", "rod", "drum", "flagp", "rockStep", "chips"] as const;
 export type PKind = typeof PKINDS[number];
 export const isPKind = (k: string): k is PKind => (PKINDS as readonly string[]).includes(k);
 
@@ -123,6 +124,15 @@ export const buildPProp = (kind: PKind, w = 0): THREE.Group => {
     const n = Math.round(w || 4); if (n > 0) { const d = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.31), new THREE.MeshLambertMaterial({ map: carveTex(n), transparent: true, alphaTest: 0.3, polygonOffset: true, polygonOffsetFactor: -2 }));
       const bg = rockGeo("bot"), bp = bg.attributes.position as THREE.BufferAttribute; let zf = 0; for (let i = 0; i < bp.count; i++) if (Math.abs(bp.getX(i)) < 0.25 && Math.abs(bp.getY(i) - 0.5) < 0.1) zf = Math.min(zf, bp.getZ(i));
       d.position.set(0, 0.5, zf - 0.025); d.rotation.y = Math.PI; g.add(d); } }
+  if (kind === "rockStep") { // the doorstep: a rough block of the Rock's own granite (its top half, squashed to a step: flat worn top at 0.3 m, chipped edges,
+    // a pale fresh break low on its sides), same speckle as the Rock; origin on the ground under its middle, long side along x
+    const t = rockGeo("top"); t.scale(0.5, 0.85, 0.42); t.translate(0, -0.03, 0); rk(t); }
+  if (kind === "chips") { // fragments knocked off the Rock: w = 0 five lying on the ground around the origin (about 0.9 m across); w = 1 four in flight, a small
+    // fan rising from the origin (frozen mid-air, sparks off a hammer's strike)
+    const pts: [number, number, number, number][] = w ? [[-0.1, 0.06, 0.02, 0.026], [0.07, 0.15, -0.03, 0.03], [0.14, 0.26, 0.04, 0.022], [-0.04, 0.34, 0.0, 0.024]]
+      : [[-0.3, 0.02, 0.1, 0.05], [0.12, 0.02, -0.18, 0.038], [0.34, 0.02, 0.14, 0.045], [-0.12, 0.02, -0.3, 0.03], [0.02, 0.02, 0.22, 0.034]];
+    for (const [x, y, z, r] of pts) { const c = new THREE.IcosahedronGeometry(1, 0); c.scale(r * 1.4, r * 0.8, r); c.rotateY(x * 17 + z * 9); c.rotateZ(y * 11); c.translate(x, y, z);
+      const cp = c.attributes.position as THREE.BufferAttribute, col: number[] = []; for (let i = 0; i < cp.count; i++) col.push(0.62, 0.6, 0.56); c.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); rk(c); } }
   if (kind === "slab") { // the doorstep: a rough grey granite slab, its top worn flat, ragged ends
     const s = new THREE.BoxGeometry(1.25, 0.3, 0.62, 10, 3, 6), p = s.attributes.position as THREE.BufferAttribute;
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = y > 0.14 ? 0.01 : 0.05; p.setXYZ(i, x + (vn(x * 6, y * 6, z * 6) - 0.5) * k * 2, y + 0.15, z + (vn(x * 5 + 3, y * 5, z * 5) - 0.5) * k * 2); }

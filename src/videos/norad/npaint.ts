@@ -124,10 +124,12 @@ export const screenTex = () => ctex("ndScreen", 1600, 900, (g) => {
   g.fillStyle = "#fff4d0"; g.beginPath(); g.arc(x - 20, y - 40, 16, 0, 6.3); g.fill();
 });
 
-/** a rotary dial face: white ring, ten finger holes, a dark centre */
-export const dialTex = () => ctex("ndDial", 256, 256, (g) => {
-  g.fillStyle = "#1a1a1e"; g.fillRect(0, 0, 256, 256);
-  g.fillStyle = "#e8e4da"; g.beginPath(); g.arc(128, 128, 120, 0, 6.3); g.fill();
-  g.fillStyle = "#1a1a1e"; for (let k = 0; k < 10; k++) { const a = -2.4 + k * 0.52; g.beginPath(); g.arc(128 + Math.cos(a) * 82, 128 + Math.sin(a) * 82, 22, 0, 6.3); g.fill(); }
-  g.fillStyle = "#c8c0b0"; g.beginPath(); g.arc(128, 128, 44, 0, 6.3); g.fill();
+/** a rotary dial face (round 3: seen whole and tilted toward the camera): a pale metal rim, a dark plate, ten pale finger
+ *  holes in a ring (a gap at the finger stop), a pale centre cap with a dark dot */
+export const dialTex = () => ctex("ndDial3", 256, 256, (g) => {
+  g.fillStyle = "#e6e2d6"; g.beginPath(); g.arc(128, 128, 126, 0, 6.3); g.fill();
+  g.fillStyle = "#1c1c22"; g.beginPath(); g.arc(128, 128, 108, 0, 6.3); g.fill();
+  g.fillStyle = "#f0ecdc"; for (let k = 0; k < 10; k++) { const a = -2.2 + k * 0.5; g.beginPath(); g.arc(128 + Math.cos(a) * 76, 128 + Math.sin(a) * 76, 20, 0, 6.3); g.fill(); }
+  g.fillStyle = "#e6e2d6"; g.beginPath(); g.arc(128, 128, 36, 0, 6.3); g.fill();
+  g.fillStyle = "#1c1c22"; g.beginPath(); g.arc(128, 128, 9, 0, 6.3); g.fill();
 });

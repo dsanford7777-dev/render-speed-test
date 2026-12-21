@@ -69,6 +69,8 @@ export type St3 = {
   murk?: [number, number];
   /** switch the sun's shadow map off for this picture (no shadow-box wedges, no hard shadow slashes) */
   flatSun?: boolean;
+  /** a still sound: the coast's waves nearly flat, so the waterline stays where it is (no sand edge sliding under a figure's feet) */
+  calm?: boolean;
   /** the cockpit: hide the near (+x) wall (a cut-away: the pilot, seat, wheel and floor show whole) */
   cutNear?: boolean;
   cam: Cam; dof?: number; focus?: V3; closeup?: boolean; shadowR?: number; sun?: V3;
@@ -340,24 +342,27 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("howard", O, "sad", -0.3, { heading: -PI / 2 + 0.4, headTilt: 0.12, hw: [add(O, -0.1, 1.62, 0.1)] })],
       fg: [{ kind: "rug", p: Rm(1.4, 0, -0.9), w: 2.6 }, ],
       subjects: [["the official", head(O), 0.25]] }; },
-  // In 2004, a retired pilot's radiation detectors found unusual radiation in the sound.: Derek Duke standing in a small skiff
-  // on the sound holds his radiation detector out over the side; then closer on the detector's dial (pill DEREK DUKE / retired
-  // Air Force pilot)
-  duke: (s, f) => { const D = Co(8.2, 0.2, 30.2), cut = innerCuts("duke")[0], late = f >= cut, dp = add(D, 0.42, 1.0, -0.42);
-    const cam = late ? move({ pos: Co(8.0, 1.75, 26.5), look: Co(8.4, 1.2, 30.0) }, { pos: Co(8.0, 1.72, 26.8), look: Co(8.4, 1.2, 30.0) }, f, cut, s.b)
-      : move({ pos: Co(9.4, 2.3, 24.6), look: Co(8.3, 1.35, 30.4) }, { pos: Co(9.2, 2.25, 25.1), look: Co(8.3, 1.35, 30.4) }, f, s.a, cut);
-    return { light: "coastD", closeup: late, dof: 0.02, focus: late ? dp : head(D), cam,
-      people: [P("duke", D, late ? "firm" : "set", 0.3, { onBoard: true, heading: PI, hw: [add(dp, 0, 0.0, 0)] })],
-      fg: [{ kind: "skiff", p: Co(8.0, 0, 30.5), yaw: PI / 2 + 0.25 }, { kind: "detector", p: dp, yaw: PI }],
+  // In 2004, a retired pilot's radiation detectors found unusual radiation in the sound.: Derek Duke stands on the floorboards of a small
+  // skiff (seen from astern and a little to one side, so the water shows past the near gunwale) with a Geiger counter on his belly (dial to
+  // us) and its probe on a cord held out at arm's length over the water; then closer on the dial (pill DEREK DUKE / retired Air Force pilot)
+  duke: (s, f) => { const SK = Co(8.0, 0, 30.6), YAW = PI - 0.3, sk = (lx: number, lz: number, y: number): V3 => [SK[0] + lx * Math.cos(YAW) + lz * Math.sin(YAW), y, SK[2] + lz * Math.cos(YAW) - lx * Math.sin(YAW)];
+    const D = sk(-0.62, 0.0, 0.2), cut = innerCuts("duke")[0], late = f >= cut;
+    const cam = late ? move({ pos: Co(8.7, 1.9, 26.4), look: add(D, -0.05, 1.0, 0) }, { pos: Co(8.7, 1.88, 26.7), look: add(D, -0.05, 1.0, 0) }, f, cut, s.b)
+      : move({ pos: Co(8.2, 2.5, 24.2), look: add(D, -0.2, 1.1, 0) }, { pos: Co(8.2, 2.45, 24.6), look: add(D, -0.2, 1.1, 0) }, f, s.a, cut);
+    const r = camRight(cam), tc = Math.atan2(cam.pos[0] - cam.look[0], cam.pos[2] - cam.look[2]);
+    const GS = 1.3, bo = add(D, r[0] * 0.15, 1.08, r[2] * 0.15), hp = add(D, -r[0] * 0.62, 1.2, -r[2] * 0.62);
+    return { light: "coastD", closeup: late, dof: 0.02, focus: late ? bo : head(D), cam,
+      people: [P("duke", D, "firm", 0.3, { onBoard: true, heading: PI, hw: [add(bo, 0, 0.0, 0), hp] })],
+      fg: [{ kind: "skiff", p: SK, yaw: YAW }, { kind: "geiger", p: bo, yaw: tc, w: 0.59, s: GS }],
       crop: ["the skiff"],
-      subjects: [["Duke", head(D), 0.25], ["the detector", add(dp, 0, -0.14, 0), 0.1]] }; },
+      subjects: [["Duke", head(D), 0.25], ["the counter", add(bo, 0, -0.2, 0), 0.15]] }; },
   // The Air Force traced it to natural minerals.: on the beach a survey scientist in a lab coat holds up a jar of grey sand from
   // the sound's floor, the water behind him
   minerals: (s, f) => { const Sc = CG(-12, -6.5), jp = add(Sc, 0.02, 1.02, -0.3);
     const cam = std(s, f, Sc, 0.5, 3.2, 0.3, 1.2, 1.55);
-    return { light: "coastD", dof: 0.03, focus: head(Sc), cam,
+    return { light: "coastD", flatSun: true, dof: 0.03, focus: head(Sc), cam,
       people: [P("sci", Sc, "smile", 0, { heading: PI, hw: [add(jp, 0.065, 0.06, 0), add(jp, -0.065, 0.06, 0)] })],
-      fg: [{ kind: "jar", p: jp }],
+      fg: [{ kind: "jar", p: jp }, { kind: "oats", p: CG(-12 + 1.05, -6.5 + 1.1), w: 1.2 }, { kind: "crate", p: CG(-12 + 0.6, -6.5 + 0.1), s: 0.75 }, { kind: "jar", p: add(CG(-12 + 0.6, -6.5 + 0.1), 0.08, 0.47, 0), s: 1.4 }, { kind: "jar", p: add(CG(-12 + 0.6, -6.5 + 0.1), -0.1, 0.47, 0.04), s: 1.4 }, { kind: "boulders", p: CG(-12 - 0.42, -6.5 - 0.3), s: 0.1 }],
       subjects: [["the scientist", head(Sc), 0.25], ["the jar", add(jp, 0, 0.08, 0), 0.12]] }; },
   // Dud or not, it's still down there. Should they: a slow pull up from the water: the camera drifts upward under the sound's lit
   // surface, looking down through the murk at the Mark 15's dim outline on the floor far below
@@ -366,13 +371,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "bed", flatSun: true, murk: [2, 22], dof: 0.01, focus: Bd(0, BEDPOSE.y, 0), cam,
       fg: [{ kind: "mk15", p: Bd(BEDPOSE.x, BEDPOSE.y, BEDPOSE.z), yaw: BEDPOSE.yaw, pitch: BEDPOSE.pitch }],
       subjects: [["the bomb", Bd(0, BEDPOSE.y, 0), 0.9]] }; },
-  // ...dig it up, or leave it alone?: today on the beach a walker in a straw hat stands looking out at the sound (toward us),
-  // the dunes and sea oats behind (the end card: the mascot walks in at the left on the sand and smacks Subscribe)
-  end: (s, f) => { const O = CG(0.42, -1.2);
-    const cam = move({ pos: Co(0.06, 1.75, 3.7), look: Co(0.06, 1.45, -6) }, { pos: Co(0.06, 1.75, 3.2), look: Co(0.06, 1.45, -6) }, f, s.a, s.b);
-    return { light: "today", dof: 0.03, focus: head(O), cam,
-      people: [P("walker", O, "set", -0.2, { heading: 0 })],
-      subjects: [["the walker", head(O), 0.25]] }; },
+  // ...dig it up, or leave it alone?: today a Tybee local stands on the wet sand at the waterline, a shovel planted beside him (a heap of
+  // dug sand next to it) and Wassaw Sound with its far tree line behind him, smiling at us (the end card: the mascot walks in at the
+  // left and smacks Subscribe; the figure stands low and right so the SMACK! burst clears his head)
+  end: (s, f) => { const O = CG(0, -2.6), sx = 0.45, cx = O[0] + 0.62;
+    const cam = move({ pos: [cx, O[1] + 2.4, O[2] - 6.1], look: [cx, O[1] + 1.2, O[2] + 4] }, { pos: [cx, O[1] + 2.4, O[2] - 5.85], look: [cx, O[1] + 1.2, O[2] + 4] }, f, s.a, s.b);
+    const sp = add(O, sx, 0, 0.0), grip = add(sp, 0, 1.17, -0.03);
+    return { light: "today", flatSun: true, calm: true, dof: 0.03, focus: head(O), cam,
+      people: [P("local", O, "smile", 0, { heading: PI, hw: [grip] })],
+      fg: [{ kind: "shovel", p: sp, yaw: 0 }, { kind: "oats", p: add(O, 2.15, 0, -0.5), w: 0.7 }],
+      subjects: [["the local", head(O), 0.25]] }; },
 };
 
 /** framing trims from the local framing check: dx slides the camera sideways (metres, + = to its right), dy moves only its
