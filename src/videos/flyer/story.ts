@@ -63,7 +63,7 @@ export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?
   /** in profile: walking (phase) or standing (stand) or seated (sit); mirror = facing -x; carry = hands out to a point */
   side?: { phase: number; mirror: boolean; stride?: number; carry?: V3; carry2?: V3; stand?: boolean; point?: V3; sit?: boolean } };
 /** papers: a letter, a newspaper, the 1948 contract, the 1942 report, a dollar bill */
-export type CardKind = "letter" | "news" | "contract" | "report" | "dollar" | "board";
+export type CardKind = "letter" | "news" | "contract" | "report" | "dollar" | "board" | "boardX";
 export type Card = { kind: CardKind; p: V3; spin: number; s: number; flat?: boolean; wall?: boolean };
 export type St3 = {
   light: Light;
@@ -107,7 +107,7 @@ const add = (p: V3, x: number, y: number, z: number): V3 => [p[0] + x, p[1] + y,
 const head = (p: V3, y = 1.5): V3 => add(p, 0, y, 0);
 const PI = Math.PI;
 const camRight = (c: Cam): V3 => { const fx = c.look[0] - c.pos[0], fz = c.look[2] - c.pos[2], l = Math.hypot(fx, fz) || 1; return [-fz / l, 0, fx / l]; };
-export const CARD_W: Record<CardKind, number> = { letter: 0.216, news: 0.38, contract: 0.216, report: 0.18, dollar: 0.156, board: 0.6 };
+export const CARD_W: Record<CardKind, number> = { letter: 0.216, news: 0.38, contract: 0.216, report: 0.18, dollar: 0.156, board: 0.6, boardX: 0.6 };
 /** a paper held up in front of a standing figure at p: centred at y, 0.22 m toward the camera; both hands on its side edges */
 const held = (c: Cam, p: V3, kind: CardKind, y = 0.95, s = 1): { card: Card; hw: V3[]; grips: V3[] } => {
   const tx = c.pos[0] - p[0], tz = c.pos[2] - p[2], l = Math.hypot(tx, tz) || 1, cp = add(p, (tx / l) * 0.22, y, (tz / l) * 0.22), r = camRight(c), e = (CARD_W[kind] / 2 - 0.002) * s;
@@ -240,10 +240,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the crate", Hl(Cx, 0.9, Cz), 1.2], ["the porter", head(Pm), 0.25]] }; },
   // In the war, it hid underground with Britain's national treasures.: the stone tunnel, lamps on the wall, crates along it, the
   // Flyer's long crates on bearers; a Home Guard man beside them
-  vault: (s, f) => { const Gd = Vt(-2.0, 0, 0.6);
-    const cam = move({ pos: Vt(0.6, 1.7, -7.5), look: Vt(-1.6, 1.5, 3) }, { pos: Vt(0.5, 1.7, -6.6), look: Vt(-1.6, 1.5, 3) }, f, s.a, s.b);
-    return { light: "vault", dof: 0.02, focus: head(Gd), cam, people: [P("guard", Gd, "firm", 0.3, { heading: PI })],
-      subjects: [["the guard", head(Gd), 0.25], ["the crates", Vt(-1.2, 1.0, 4), 0.5]] }; },
+  vault: (s, f) => { const Gd = Vt(-1.05, 0, 0.1), c0 = full({ pos: Vt(0.9, 1.6, -6.6), look: Vt(-0.6, 0.8, 3), fov: 54 }), r = camRight(c0);
+    const cam = move({ pos: Vt(0.9, 1.6, -6.6), look: Vt(-0.6, 0.8, 3), fov: 54 }, { pos: Vt(0.8, 1.6, -5.9), look: Vt(-0.6, 0.8, 3), fov: 54 }, f, s.a, s.b), hand = add(Gd, -r[0] * 0.4, 0.78, -r[2] * 0.4);
+    return { light: "vault", dof: 0.02, focus: head(Gd), cam, fg: [{ kind: "lantern", p: hand, yaw: 0 }], people: [P("guard", Gd, "firm", 0.3, { heading: PI, hw: [hand] })],
+      subjects: [["the warden", head(Gd), 0.25], ["the crates", Vt(-1.2, 1.0, 4), 0.5]] }; },
   // Only in 1942 did the Smithsonian publish Curtiss's changes: Abbot in the Smithsonian office holds up the printed report
   y1942: (s, f) => { const A0 = Hl(-3.0, 0, RAIL - 1.3); const cam = move({ pos: Hl(-5.0, 1.05, RAIL - 5.6), look: Hl(-3.0, 1.45, RAIL - 1.3) }, { pos: Hl(-4.7, 1.05, RAIL - 5.2), look: Hl(-3.0, 1.45, RAIL - 1.3) }, f, s.a, s.b); const h = held(cam, A0, "report", HOLD);
     return { light: "smith", noLabel: true, dof: 0.04, focus: head(A0), cam, people: [P("abbot", A0, "smile", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
@@ -251,18 +251,19 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...and take back its claims.: in the hall the attendant has taken the label board down and holds it, the Aerodrome behind
   claims: (s, f) => { const K = Hl(1.6, 0, RAIL - 0.8);
     const cam = move({ pos: Hl(1.6, 1.5, RAIL - 4.8), look: Hl(1.4, 0.7, RAIL + 2) }, { pos: Hl(1.6, 1.5, RAIL - 4.5), look: Hl(1.4, 0.7, RAIL + 2) }, f, s.a, s.b);
-    const h = held(cam, K, "board", 1.05);
-    return { light: "smith", noLabel: true, dof: 0.02, focus: head(K), cam, people: [P("keeper", K, "firm", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
-      subjects: [["the attendant", head(K), 0.25], ["the board", h.card.p, 0.15]] }; },
+    const h = held(cam, K, "boardX", 1.03, 1.35);
+    return { light: "smith", noLabel: true, dof: 0.02, focus: head(K), cam, fg: [{ kind: "standEmpty", p: add(K, 0, 0, 0.35), yaw: 0 }], people: [P("keeper", K, "firm", 0, { heading: PI, hw: h.hw, s: 1.12 })], cards: [h.card], grips: h.grips,
+      subjects: [["the attendant", head(K, 1.65), 0.25], ["the board", h.card.p, 0.15]] }; },
   // Orville agreed to bring the Flyer home, but died: Orville, older, at his desk with the letter, smiling
   agree: (s, f) => { const O = Rm(2.4, 0, -2.4), LT = add(O, -0.3, 1.02, 0.0);
     const cam = move({ pos: Rm(-1.4, 1.5, 0.5), look: Rm(2.2, 1.25, -2.4) }, { pos: Rm(-1.2, 1.5, 0.3), look: Rm(2.2, 1.25, -2.4) }, f, s.a, s.b);
     return { light: "dayton", dof: 0.04, focus: head(O), cam, cards: [{ kind: "letter", p: add(LT, -0.05, 0.02, 0.1), spin: 0, s: 1 }],
       people: [P("orville", O, "smile", 0, { side: { phase: 0, mirror: true, stand: true, carry: LT } })], subjects: [["Orville", head(O), 0.25]] }; },
   // in January 1948, before it came back.: London, the Flyer still on its plinth, the museum man alone at the rail, sad
-  died: (s, f) => { const Pm = Hl(-1.0, 0, RAIL - 0.6);
-    const cam = move({ pos: Hl(-2.0, 1.45, RAIL - 5.2), look: Hl(-0.4, 0.6, PLINTH.z) }, { pos: Hl(-1.9, 1.45, RAIL - 4.9), look: Hl(-0.4, 0.6, PLINTH.z) }, f, s.a, s.b);
-    return { light: "london", dof: 0.02, focus: head(Pm), cam, people: [P("porter", Pm, "sad", 0.2, { heading: PI })], subjects: [["the porter", head(Pm), 0.25], ["the Flyer", FLY, 0.6]] }; },
+  died: (s, f) => { const Pt: V3 = Rm(-0.1, DESK.y, DESK.z + 0.1), Ht: V3 = Rm(0.5, DESK.y, DESK.z - 0.1);
+    const cam = move({ pos: Rm(0.0, 1.32, -2.3), look: Rm(-0.1, 1.25, 2.0), fov: 46 }, { pos: Rm(0.0, 1.3, -2.0), look: Rm(-0.1, 1.25, 2.0), fov: 46 }, f, s.a, s.b);
+    return { light: "dayton", dof: 0.02, focus: add(Pt, 0, 0.4, 0), cam, fg: [{ kind: "rug", p: Rm(0, 0, 0.3), w: 2.8 }, { kind: "chair", p: Rm(-0.75, 0, DESK.z + 0.85), yaw: 0.5, s: 1.35 }, { kind: "portrait", p: Pt, yaw: 0, s: 1.05 }, { kind: "fedora", p: Ht, yaw: 0.5, s: 1.2 }],
+      subjects: [["the portrait", add(Pt, 0, 0.5, 0), 0.4]] }; },
   // On December 17, 1948,: Washington, the Flyer on its plinth with bunting and the flag, two guests at the rail clapping
   unveilA: (s, f) => { const Ga = Hl(1.4, 0, RAIL - 0.7), Gb = Hl(2.4, 0, RAIL - 1.1);
     const cam = move({ pos: Hl(3.0, 1.55, RAIL - 6.4), look: Hl(0.2, 0.6, PLINTH.z) }, { pos: Hl(2.9, 1.55, RAIL - 6.0), look: Hl(0.2, 0.6, PLINTH.z) }, f, s.a, s.b);
@@ -348,6 +349,7 @@ export const ITEMS = (): Item[] => ([
   { key: "1928", kind: "stamp", text: "1928", f0: G("so in 1928"), f1: B("furious"), y: 24, bg: "#ffd84a", fg: "#120c16" },
   { key: "ug", kind: "stamp", text: "UNDERGROUND", f0: G("it hid underground"), f1: B("vault"), y: 24, bg: "#f2eee4", fg: "#120c16" },
   { key: "1942", kind: "stamp", text: "1942", f0: S("y1942"), f1: B("y1942"), y: 24, bg: "#ffd84a", fg: "#120c16" },
+  { key: "orv2", kind: "pill", text: "ORVILLE WRIGHT", sub: "1871-1948", f0: S("died"), f1: B("died"), y: 21, size: 80 },
   { key: "dec17", kind: "pill", text: "DEC. 17, 1948", sub: "washington, d.c.", f0: S("unveilA"), f1: B("unveilA"), y: 21, size: 80 },
   { key: "usd", kind: "stamp", text: "$1", f0: G("estate for"), f1: B("dollar"), y: 24, bg: "#8ad88a", fg: "#120c16", size: 170 },
   { key: "nov23", kind: "pill", text: "NOV. 23, 1948", sub: "contract", f0: S("contract"), f1: B("contract"), y: 21, size: 80 },

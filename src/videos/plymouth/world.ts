@@ -40,7 +40,7 @@ type Who = { o: Outfit; seed: number; key: string };
 const who = (o: Outfit, seed: number, key: string): Who => ({ o, seed, key });
 const H = (o: Partial<Outfit>) => ({ noParting: true, hairTop: 0.15, browY: 15, browLevel: true, ...o });
 const FED = (cap: string) => ({ hat: "fedora", cap, hatLevel: true, browUnderBrim: true });
-const TRI = (cap: string) => ({ hat: "tricorn", cap, hatLevel: true, browUnderBrim: true });
+const TRI = (cap: string) => ({ hat: "roundhat", cap, hatLevel: true, browUnderBrim: true });
 export const OUT: Record<string, Who> = {
   // a Pilgrim (1620, the legend): a dark doublet, a wide white falling collar, a capotain (a dark steeple-crowned hat with a flat brim and a buckle band), dark brown hair
   pilgrim: who({ jacket: "#2a2a30", pants: "#2e2c30", boots: "#141418", hat: "capotain", cap: "#1e1c20", band: "#16141a", buckle: "#d8b04a", hatLevel: true, browUnderBrim: true, fallingCollar: "#f4f0e6", skin: "#eec4a0", hair: "#4a3020", buttons: "#2a2a30", sleeve: "#2a2a30" } as Outfit, 9101, "pilgrim"),
@@ -76,6 +76,8 @@ export const OUT: Record<string, Who> = {
   // visitors of 1880: a man in a grey frock coat and a black top hat; a woman in a lilac dress and a black bonnet
   vman: who({ jacket: "#6a6a70", pants: "#3a3a40", boots: "#141418", hat: "tophat", cap: "#1e1a1e", hatLevel: true, browUnderBrim: true, skin: "#eec4a0", hair: "#5a3a24", moustache: "#5a3a24", buttons: "#6a6a70", sleeve: "#6a6a70", shirt: "#f4f0e6", tie: "#1e1e26" } as Outfit, 9120, "vman"),
   vwoman: who(H({ jacket: "#8a6a9a", pants: "#8a6a9a", dress: "#8a6a9a", boots: "#1e1812", hat: "bonnet", cap: "#1e1a1e", hair: "#3a2414", browCol: "#3a2414", skin: "#f2cca8", buttons: "#8a6a9a", shirt: "#efe8d8", sleeve: "#8a6a9a" }) as Outfit, 9121, "vwoman"),
+  // a fisherman strolling past the Rock in 1700s shirtsleeves, a wool waistcoat and a knitted cap
+  fisher: who({ jacket: "#8a7a5a", pants: "#4a4a52", boots: "#3a2a1e", hat: "cap", cap: "#4a5a6a", skin: "#e8bc96", hair: "#3a2a1e", braces: "#5a3a22", sleeve: "#e8e0cc", buttons: "#8a7a5a", shirt: "#e8e0cc" } as Outfit, 9122, "fisher"),
   man: who({ jacket: "#5a5a5a", pants: "#5a5a5a", boots: "#2a1e18", hat: "hair", hair: "#3a2a20" } as Outfit, 999, "man"),
 };
 for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.noseOut = true; if (w.o.hat === "cap" || w.o.hat === "visor" || w.o.hat === "sunvisor") { w.o.browLow = true; w.o.browUnderBrim = true; } }

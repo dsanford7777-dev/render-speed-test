@@ -228,10 +228,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Then Ripley's Believe It or Not put the little post office in newspapers nationwide.: a man in an overcoat and fedora reads
   // the newspaper on a snowy street in front of a house, grinning
   ripley: (s, f) => { const R0 = Vg(17.4, 0, 3.0);
-    const cam = std(s, f, R0, 0.2, 4.0, 0.5);
-    const h = held(cam, R0, "news", 1.06, 0.75);
+    const cam = move({ pos: add(R0, 0.2, 1.0, -3.1), look: add(R0, 0.05, 0.88, 0) }, { pos: add(R0, 0.2, 1.0, -2.7), look: add(R0, 0.05, 0.88, 0) }, f, s.a, s.b);
+    const h = held(cam, R0, "news", 1.03, 1.05);
     return { light: "village", dof: 0.04, focus: head(R0), cam,
-      people: [P("reader", R0, "grin", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
+      people: [P("reader", R0, "beam", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
+      fg: [{ ...fgAt(cam, "hydrant", 2.5, 0.42), s: 0.6 }, { ...fgAt(cam, "sack", 2.4, -0.4), s: 0.6 }],
       subjects: [["the reader", head(R0), 0.25], ["the newspaper", h.card.p, 0.05]] }; },
   // Letters poured in, plus cards sent just for the Santa Claus postmark.: the post office swamped, from a high angle on his right: heaps of
   // envelopes rising on the counter and on the floor, mail sacks in front, Martin behind it holding up a card, delighted (the pill SANTA CLAUS POSTMARK)
@@ -240,16 +241,20 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const h = held(cam, Mt, "env", HOLD);
     return { light: "po", dof: 0.04, focus: head(Mt), cam,
       people: [P("martin", Mt, "beam", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
-      fg: [{ kind: "pile", p: Rm(-0.7, 1.05, 1.15), w: 0.9 }, { kind: "pile", p: Rm(1.05, 1.05, 1.2), w: 0.7 }, { kind: "pile", p: Rm(-0.3, 0, 0.0), w: 1.2 }, { kind: "sack", p: Rm(-0.75, 0, 0.55), yaw: 0.6 }],
+      fg: [{ kind: "pile", p: Rm(-1.0, 1.05, 1.25), w: 1.3 }, { kind: "sackSpill", p: Rm(0.95, 1.05, 1.45), w: 1.0, yaw: 0.0 },
+        { kind: "pile", p: Rm(-0.1, 0, 0.1), w: 2.2 }, { kind: "sack", p: Rm(-0.85, 0, 0.8), yaw: 0.6 }, { kind: "sack", p: Rm(0.6, 0, 0.95), yaw: -0.4 }, { kind: "sackSpill", p: Rm(-0.1, 0, -0.5), w: 1.2, yaw: 0.2 }],
       subjects: [["Martin", head(Mt), 0.25], ["the card", h.card.p, 0.05]] }; },
   // In 1931, with mail piling up,: the Washington office with its flag: the Postmaster General behind his desk between heaps of
   // letters, weary
-  y1931: (s, f) => { const B0 = Rm(0, 0, 2.5);
-    const cam = std(s, f, B0, 0.3, 3.4);
-    return { light: "office", dof: 0.04, focus: head(B0), cam,
-      people: [P("brown", B0, "weary", 0, { heading: PI })],
-      fg: [{ kind: "pile", p: Rm(-0.55, 0.78, 1.55), w: 0.6 }, { kind: "pile", p: Rm(0.6, 0.78, 1.5), w: 0.5 }],
-      subjects: [["Brown", head(B0), 0.25]] }; },
+  y1931: (s, f) => { const M = Vg(3.0, PORCH, 6.5);
+    const cam = move({ pos: Vg(-3.6, 1.3, -1.2), look: Vg(0.3, 0.9, 5.4) }, { pos: Vg(-3.2, 1.3, -0.6), look: Vg(0.3, 0.9, 5.4) }, f, s.a, s.b);
+    const sk = (x: number, z: number, y0: number, yaw = 0, sc = 1.4): { kind: string; p: V3; yaw: number; s: number } => ({ kind: "sack", p: Vg(x, y0, z), yaw, s: sc });
+    return { light: "village", dof: 0.03, focus: Vg(0.2, 0.9, 5.0), cam,
+      people: [P("martin", M, "weary", 0.3, { y0: PORCH, heading: PI })],
+      fg: [sk(-1.0, 6.5, PORCH, 0.3), sk(-0.1, 6.7, PORCH, 1.0), sk(0.9, 6.4, PORCH, 0.2), sk(-0.55, 6.6, PORCH + 0.8, 0.7), sk(0.4, 6.6, PORCH + 0.8, 0.1), sk(-0.1, 6.7, PORCH + 1.5, 0.4),
+        sk(-0.9, 4.4, 0, 0.5), sk(0.2, 4.2, 0, 0.9), sk(1.3, 4.6, 0, 0.3), sk(-0.3, 4.4, 0.8, 0.6),
+        { kind: "pile", p: Vg(-0.9, 0, 2.2), w: 2.0 }, { kind: "pile", p: Vg(1.5, 0, 3.0), w: 1.6 }, { kind: "pile", p: Vg(-1.5, 0, 1.7), w: 1.5 }, { kind: "sackSpill", p: Vg(0.2, 0, 2.4), w: 1.4, yaw: 0.2 }],
+      subjects: [["the sacks", Vg(0.2, 1.2, 4.6), 0.3], ["the postmaster", head(M), 0.25]] }; },
   // ...the Postmaster General, Walter Brown, announced the name would change to something more commonplace.: Brown by the flag
   // holds up his announcement, stern; then a closer angle
   brown: (s, f) => { const B0 = Rm(-1.35, 0, 2.6), cut = innerCuts("brown")[0], late = f >= cut;
@@ -276,12 +281,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["Watson", head(Wt), 0.25], ["Brown", head(B0), 0.25], ["the paper", x.card.p, 0.05]] }; },
   // Protest letters piled up, and the Post Office backed down.: Brown behind his desk buried in heaps of letters, sacks and a heap
   // on the floor in front, weary
-  protest: (s, f) => { const B0 = Rm(0, 0, 2.5);
-    const cam = std(s, f, B0, 0.1, 3.7);
+  protest: (s, f) => { const B0 = Rm(0, 0, 2.25), N = Rm(0.0, 0.795, 1.62);
+    const cam = move({ pos: Rm(-1.5, 3.1, -2.5), look: Rm(0.0, 0.7, 2.0) }, { pos: Rm(-1.3, 3.0, -2.0), look: Rm(0.0, 0.7, 2.0) }, f, s.a, s.b);
+    const hw: V3[] = [add(N, -0.17, 0.03, 0.1), add(N, 0.17, 0.03, 0.1)];
     return { light: "office", dof: 0.04, focus: head(B0), cam,
-      people: [P("brown", B0, "weary", 0, { heading: PI })],
-      fg: [{ kind: "pile", p: Rm(-0.5, 0.78, 1.6), w: 0.9 }, { kind: "pile", p: Rm(0.55, 0.78, 1.65), w: 0.8 }, { kind: "sack", p: Rm(0.75, 0, 0.6) }, { kind: "sack", p: Rm(-0.7, 0, 0.5), yaw: -0.5 }, { kind: "pile", p: Rm(0.0, 0, 0.4), w: 1.1 }],
-      subjects: [["Brown", head(B0), 0.25]] }; },
+      people: [P("brown", B0, "weary", 0, { heading: PI, hw })], cards: [{ kind: "struck", p: N, spin: Math.PI + 0.3, s: 2.6, flat: true }], grips: hw,
+      fg: [{ kind: "pile", p: Rm(-1.0, 0.78, 1.55), w: 1.1 }, { kind: "pile", p: Rm(1.05, 0.78, 1.6), w: 1.0 }, { kind: "pile", p: Rm(-0.75, 0.78, 2.0), w: 0.8 }, { kind: "pile", p: Rm(0.8, 0.78, 2.0), w: 0.7 },
+        { kind: "sack", p: Rm(1.0, 0, 2.7), yaw: -0.4, s: 1.3 }, { kind: "sack", p: Rm(-1.0, 0, 2.7), yaw: 0.5, s: 1.3 },
+        { kind: "pile", p: Rm(-0.3, 0, 0.5), w: 2.2 }],
+      subjects: [["Brown", head(B0), 0.25], ["the notice", N, 0.05]] }; },
   // Santa Claus kept its name, and the letters never stopped.: the post office in the snow again, Martin on the porch beaming,
   // a townsman on the porch with him waving to us, the picket fence again in front (the pill NAME KEPT)
   kept: (s, f) => { const M = Vg(-1.1, PORCH, 6.7), R0 = Vg(1.9, PORCH, 6.6);
