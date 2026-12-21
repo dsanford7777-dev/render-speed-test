@@ -244,7 +244,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // three months before Christmas, with no name on it.: Papa in front of the mantel reads the morning's Sun, pleased; the camera
   // moves in on the page (the pills SEPT. 21, 1897 then NO BYLINE)
   ran: (s, f) => { const Pa = R(1.2, 0, 2.6);
-    const cam = std(s, f, Pa, 0.2, 3.5, 0.9);
+    const cam = std(s, f, Pa, 0.2, 3.5, 0.6);
     const h = heldT(cam, Pa, "news", HOLD, 0.65);
     return { light: "parlor", dof: 0.04, focus: h.card.p, cam,
       people: [P("papa", Pa, "smile", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
@@ -293,18 +293,24 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the editor", head(Ed), 0.25], ["the newspaper", h.card.p, 0.05]] }; },
   // Church was named only after his death, in 1906.: Church's own desk, empty: his bowler on the blotter, nobody in the room (the pill
   // 1906); never a living man on a death line
-  named: (s, f) => { const H = R(-0.6, 0.8, 1.8);
-    const cam = line(s, f, R(-0.2, 1.45, -1.0), R(-0.2, 0.75, 1.8), 0.3);
+  named: (s, f) => { const H = R(-0.4, 0.8, 2.05);
+    // round 3 group 3: the camera looks down on the desk top from above and close (the top fills the middle, the front edge runs into
+    // the bottom fifth, the desk runs past both side edges, the lamp and the paper stacks stay out of the frame); the bowler and a
+    // folded Sun lie on the blotter
+    const cam = move({ pos: R(-0.27, 1.7, 0.7), look: R(-0.27, 0.8, 2.05) }, { pos: R(-0.27, 1.66, 0.76), look: R(-0.27, 0.8, 2.05) }, f, s.a, s.b);
     return { light: "news", dof: 0.04, focus: H, cam,
-      fg: [{ kind: "hat", p: H, yaw: 0.4 }, { kind: "books", p: R(-0.1, 0, 0.35), yaw: 0.3 }],
+      cards: [{ kind: "news", p: R(-0.1, 0.797, 1.8), spin: PI + 0.3, s: 0.55, flat: true }, { kind: "letter", p: R(-0.3, 0.799, 1.58), spin: PI - 0.25, s: 0.9, flat: true }],
+      fg: [{ kind: "hat", p: H, yaw: 0.4 }],
       subjects: [["the hat", add(H, 0, 0.16, 0), 0.1]] }; },
-  // Virginia grew up to be a New York City teacher and principal.: the schoolroom: Virginia grown up (plum jacket) in front of
+  // Virginia grew up to be a New York City teacher and principal.: the schoolroom: Virginia grown up (green jacket) in front of
   // the blackboard, smiling; a pupil in yellow side-on at her desk, her hand up (the pill TEACHER / PRINCIPAL)
-  teacher: (s, f) => { const T = R(0.45, 0, 3.0), Pu = R(-0.55, 0, 2.0);
-    const cam = std(s, f, R(0.0, 0, 2.6), 0, 4.8, 0.35, 1.3);
+  teacher: (s, f) => { const T = R(0.5, 0, 2.9), Pu = R(-0.2, 0, 2.75);
+    const cam = std(s, f, R(0.15, 0, 2.85), 0, 4.2, 0.3, 1.25);
     const h = heldT(cam, T, "letter", HOLD);
+    // round 3 group 3: grown-up Virginia in her own green (jacket + trousers) with the TEACHER pill from the shot's start; the pupil
+    // stands facing her (face toward +x, screen left) with his hand up
     return { light: "school", dof: 0.04, focus: head(T), cam,
-      people: [P("teacher", T, "smile", 0.2, { heading: PI, hw: h.hw }), P("pupil", Pu, "smile", 0, { side: { phase: 0, mirror: true, stand: true, point: add(Pu, 0.35, 1.3, 0.3) } })], cards: [h.card], grips: h.grips,
+      people: [P("teacher", T, "smile", -0.3, { heading: PI, hw: h.hw }), P("pupil", Pu, "smile", 0, { side: { phase: 0, mirror: false, stand: true, point: add(Pu, 0.62, 1.1, 0) } })], cards: [h.card], grips: h.grips, fg: [fgAt(cam, "books", 3.3, -0.55, 0.4)],
       subjects: [["the teacher", head(T), 0.25], ["the pupil", head(Pu, 1.0), 0.2]] }; },
   // But the letter itself? Her family says The Sun sent it back.: at the front door the letter carrier hands Papa an envelope, Virginia
   // beside them beaming (seen from across the parlor toward the door; the pill SENT BACK)
@@ -387,7 +393,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
  *  aim up or down, z widens the lens */
 const TRIM: Record<string, { dx?: number; dy?: number; sy?: number; z?: number; like?: string[] }> = {
   paper: { dy: 0.12, z: 1.06 }, virg: { dy: 0.1 }, friends: { dx: 0.1, dy: 0.05, z: 1.48 }, papa: { dx: 0.15, z: 1.12 }, church: { z: 1.25 }, asking: { dx: 0.18 },
-  ran: { dy: 0.08 }, said: { dx: -0.1 }, reprint: { dy: 0.15 }, named: { dx: 0.35, dy: 0.1 }, teacher: { dx: 0.3 },
+  ran: { dy: 0.16 }, said: { dx: -0.1 }, reprint: { dy: 0.15 }, 
   scrap: { dy: 0.15 }, show: { dy: 0.12 }, huddle: { dx: 0.1, z: 1.25 }, sale: { dx: 0.1, dy: 0.15, z: 1.12 }
 };
 /** `sy`: slide the whole picture DOWN by this fraction of the screen's height (the aim goes up), so the feet sit near 82-86 %
@@ -427,7 +433,7 @@ export const ITEMS = (): Item[] => ([
   { key: "column", kind: "pill", text: "LAST COLUMN", f0: S("column"), f1: B("column"), y: 21, size: 90 },
   { key: "reprint", kind: "pill", text: "MOST REPRINTED", sub: "editorial", f0: S("reprint"), f1: B("reprint"), y: 21, size: 80 },
   { key: "1906", kind: "pill", text: "1906", f0: G("in 1906"), f1: B("named"), y: 21, size: 90 },
-  { key: "teacher", kind: "pill", text: "TEACHER", sub: "principal", f0: G("teacher and"), f1: B("teacher"), y: 21, size: 90 },
+  { key: "teacher", kind: "pill", text: "TEACHER", sub: "principal", f0: S("teacher"), f1: B("teacher"), y: 21, size: 90, tail: true, tailX: -190, tailPx: 120 },
   { key: "back", kind: "pill", text: "SENT BACK", f0: G("sent it back"), f1: B("back"), y: 21, size: 90 },
   { key: "scrap", kind: "pill", text: "SCRAPBOOK", f0: S("scrap"), f1: B("scrap"), y: 21, size: 90 },
   { key: "show", kind: "pill", text: "SHOW-AND-TELL", f0: S("show"), f1: B("show"), y: 21, size: 84 },

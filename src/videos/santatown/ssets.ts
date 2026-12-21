@@ -274,6 +274,7 @@ export function buildRoom(): RoomSet {
     if (front) b.add(B(ox + x - w / 2 + 0.03, 0, z - d / 2 - 0.02, ox + x + w / 2 - 0.03, y - 0.05, z - d / 2 + 0.04), M("hbDeskFront", "#9a6a42")); // a panelled front down to the floor
     if (front) for (const sx of [-1, 0, 1]) b.add(B(ox + x + sx * (w / 3) - w / 7, 0.14, z - d / 2 - 0.04, ox + x + sx * (w / 3) + w / 7, y - 0.2, z - d / 2 - 0.02), M("hbDeskInset", "#6a4426"));
     b.add(B(ox + x - w / 2, y - 0.05, z - d / 2, ox + x + w / 2, y, z + d / 2), m);
+    if (front) for (const sx of [-1, 1]) b.add(B(ox + x + sx * (w / 2 - 0.06), 0, z - d / 2 + 0.02, ox + x + sx * (w / 2 - 0.08), y - 0.05, z + d / 2 - 0.04), M("hbDeskFront", "#9a6a42")); // closed ends, so no knee space shows a foot from the side
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.add(B(ox + x + sx * (w / 2 - 0.08) - 0.05, 0, z + sz * (d / 2 - 0.1) - 0.05, ox + x + sx * (w / 2 - 0.08) + 0.05, y - 0.05, z + sz * (d / 2 - 0.1) + 0.05), m);
     b.add(B(ox + x - w / 2 + 0.05, 0.3, z + d / 2 - 0.08, ox + x + w / 2 - 0.05, y - 0.05, z + d / 2 - 0.04), m); b.build(R, true); };
   // ---- the post office: a panelled counter across the room, the pigeonhole case on the back wall, a stove-black safe ----
