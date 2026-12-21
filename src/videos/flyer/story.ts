@@ -329,10 +329,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = move({ pos: Hl(0.9, 1.3, RAIL - 5.4), look: Hl(0.6, 1.2, PLINTH.z) }, { pos: Hl(0.85, 1.3, RAIL - 5.0), look: Hl(0.6, 1.2, PLINTH.z) }, f, s.a, s.b);
     return { light: "wash", dof: 0.02, focus: head(Ex), cam, people: [P("executor", Ex, "firm", 0, { heading: PI, hw: [Hl(0.25, 0.88, RAIL - 0.02)] })], subjects: [["the executor", head(Ex), 0.25], ["the Flyer", FLY, 0.6]] }; },
   // That deal still stands.: the museum today, the Flyer on its plinth, a father and daughter at the rail, her pointing up
-  stands: (s, f) => { const Gi = Hl(0.25, 0, RAIL - 2.0), Da = Hl(1.0, 0, RAIL - 2.35);
+  stands: (s, f) => { const Gi = Hl(0.6, 0, RAIL - 2.0), Da = Hl(1.2, 0, RAIL - 2.35);
     const cam = move({ pos: Hl(0.85, 1.55, RAIL - 6.0), look: Hl(0.65, 0.2, PLINTH.z) }, { pos: Hl(0.8, 1.55, RAIL - 5.6), look: Hl(0.65, 0.2, PLINTH.z) }, f, s.a, s.b);
-    // the girl waves at the Flyer; her father points up at it (one arm raised toward it, his eyes on it)
-    return { light: "today", dof: 0.01, focus: head(Gi, 1.1), cam, people: [P("girl", Gi, "beam", -0.4, { heading: PI, wave: 1 }), P("dad", Da, "smile", -0.4, { heading: PI, hw: [add(Da, -0.55, 2.0, -0.1)] })],
+    // (Dec 21 round 3 g07: both stand with their backs to us, facing the Flyer they watch; the dad's raised arm is a normal 0.5 m arm
+    // pointing up at it (his hand at 1.55 m, not 2.0 m far off to the side), the girl waves up at it and stands left of the Like/Share column)
+    return { light: "today", dof: 0.01, focus: head(Gi, 1.1), cam, people: [P("girl", Gi, "beam", 0, { heading: 0, wave: 1 }), P("dad", Da, "smile", 0, { heading: 0, hw: [add(Da, -0.42, 1.55, 0)] })],
       subjects: [["the Flyer", FLY, 0.6], ["the girl", head(Gi, 1.1), 0.2]] }; },
   // Should a contract get to decide who flew first?: the father and daughter turn to us, the Flyer above them (the end card: the
   // mascot walks in at the left and smacks Subscribe; the pair right of middle)

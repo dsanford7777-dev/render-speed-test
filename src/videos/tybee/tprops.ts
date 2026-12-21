@@ -9,9 +9,9 @@ import { buildProp as lnProp, FgKind as LnKind } from "../lincoln/props";
 import { buildB47, buildF86, buildMk15, buildChute, buildWingOut, buildMask, buildLaunch, buildSkiff } from "./jets";
 import { dialTex, jarTex, boardTex, plaqueTex } from "./tpaint";
 
-export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "b47x" | "elights" | "b47dx" | "wingout" | "omask" | "debris" | "oats" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "boatwake" | "odesk" | "flag" | "typer" | "depth" | "plaque";
+export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "b47x" | "elights" | "b47dx" | "wingout" | "omask" | "debris" | "oats" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "geiger" | "shovel" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "boatwake" | "odesk" | "flag" | "typer" | "depth" | "plaque";
 export type FgKind = TyKind | LnKind;
-const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "b47x", "elights", "b47dx", "wingout", "omask", "debris", "oats", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "boatwake", "odesk", "flag", "typer", "depth", "plaque"]);
+const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "b47x", "elights", "b47dx", "wingout", "omask", "debris", "oats", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "geiger", "shovel", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "boatwake", "odesk", "flag", "typer", "depth", "plaque"]);
 
 const soft = (key: string, inner: string, outer: string) => ctex(key, 128, 128, (g) => { g.clearRect(0, 0, 128, 128); const gr = g.createRadialGradient(64, 64, 6, 64, 64, 64); gr.addColorStop(0, inner); gr.addColorStop(1, outer); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
 /** a foam ring: a soft broken white band (noise breaks, never dashes round the angle) */
@@ -62,6 +62,26 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
   if (kind === "detector") { // a radiation detector: a yellow box with a dial on its face and a handle (origin at the handle)
     b.add(new THREE.BoxGeometry(0.34, 0.2, 0.16).translate(0, -0.14, 0), M("tyDet", "#e8c02a")); b.add(new THREE.TorusGeometry(0.08, 0.018, 6, 12, Math.PI).translate(0, -0.04, 0), dk);
     b.add(new THREE.PlaneGeometry(0.15, 0.15).translate(0, -0.14, -0.081).rotateY(0), lam("tyDial", () => ({ map: dialTex(), emissive: new THREE.Color("#2a2a26") }))); }
+  if (kind === "geiger") { // a Geiger counter shown the way a viewer knows it (facing +z, +x to its right; origin at the top of the carry handle): a yellow meter box with a big dial and two knobs, and a probe on a cord. The probe's grip is held w0 m to the LEFT of the box (default 0.7), 0.1 m above the origin; the cord sags from the box's left port up to the top of the grip, the probe head hangs under the grip
+    const W = w0 || 0.7, px = -W, py = 0.1, yel = M("tyDet", "#e8c02a"), blk = M("tyGeigerK", "#26282c"), sil = M("tyGeigerS", "#b8bcc2");
+    b.add(new THREE.BoxGeometry(0.34, 0.22, 0.14).translate(0, -0.15, 0), yel); b.add(new THREE.TorusGeometry(0.085, 0.018, 6, 12, Math.PI).translate(0, -0.04, 0), dk);
+    b.add(new THREE.BoxGeometry(0.34, 0.028, 0.15).translate(0, -0.246, 0), blk);                                   // a dark base strip
+    for (const kx of [0.095, 0.145]) b.add(new THREE.CylinderGeometry(0.022, 0.022, 0.03, 10).rotateX(Math.PI / 2).translate(kx, -0.2, 0.085), blk); // two knobs on the front
+    b.add(new THREE.PlaneGeometry(0.19, 0.19).translate(-0.04, -0.125, 0.0715), lam("tyDial", () => ({ map: dialTex(), emissive: new THREE.Color("#2a2a26") })));
+    b.add(new THREE.CylinderGeometry(0.022, 0.022, 0.05, 10).rotateZ(Math.PI / 2).translate(-0.19, -0.14, 0), blk);   // the cable port on its left side
+    const cord = new THREE.CatmullRomCurve3([new THREE.Vector3(-0.2, -0.14, 0.02), new THREE.Vector3(-0.27, -0.34, 0.06), new THREE.Vector3(px * 0.55, -0.4, 0.08), new THREE.Vector3(px * 0.9, -0.12, 0.05), new THREE.Vector3(px, py + 0.12, 0.01)]);
+    b.add(new THREE.TubeGeometry(cord, 30, 0.011, 6), blk);
+    b.add(new THREE.CylinderGeometry(0.028, 0.028, 0.22, 10).translate(px, py, 0), blk);                           // the probe's grip, in the hand
+    b.add(new THREE.CylinderGeometry(0.035, 0.035, 0.05, 10).translate(px, py - 0.13, 0), sil);                      // its collar
+    b.add(new THREE.CylinderGeometry(0.07, 0.07, 0.09, 14).translate(px, py - 0.2, 0), yel);                         // the probe head hanging below
+    b.add(new THREE.TorusGeometry(0.07, 0.012, 6, 14).rotateX(Math.PI / 2).translate(px, py - 0.245, 0), sil); }
+  if (kind === "shovel") { // a long-handled digging shovel standing blade-down in the sand (origin where the blade enters the sand; handle 1.15 m up to a D grip, facing +z), with a small heap of dug sand beside it
+    const wd = M("tyShovW", "#a0764a"), st = M("tyShovS", "#8c9298", { side: THREE.DoubleSide });
+    b.add(new THREE.CylinderGeometry(0.022, 0.022, 1.1, 8).translate(0, 0.62, 0), wd);
+    b.add(new THREE.BoxGeometry(0.17, 0.03, 0.03).translate(0, 1.2, 0), wd); for (const s of [-1, 1]) b.add(new THREE.BoxGeometry(0.03, 0.12, 0.03).translate(s * 0.075, 1.15, 0), wd);
+    const bl = new THREE.Shape([new THREE.Vector2(-0.1, 0.0), new THREE.Vector2(0.1, 0.0), new THREE.Vector2(0.11, 0.26), new THREE.Vector2(0.0, 0.32), new THREE.Vector2(-0.11, 0.26)]);
+    b.add(new THREE.ShapeGeometry(bl).translate(0, 0.05, 0.0), st); b.add(new THREE.BoxGeometry(0.05, 0.1, 0.045).translate(0, 0.37, 0), st);
+    const mound = new THREE.SphereGeometry(0.42, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2); mound.scale(1, 0.62, 0.8); mound.translate(0.62, 0, -0.1); b.add(mound, M("tyShovMound", "#6a5632")); }
   if (kind === "jar") { // a sample jar of grey sand from the bottom (origin at its foot)
     b.add(new THREE.CylinderGeometry(0.06, 0.06, 0.16, 16).translate(0, 0.08, 0), lam("tyJarM", () => ({ map: jarTex() }))); b.add(new THREE.CylinderGeometry(0.064, 0.064, 0.03, 16).translate(0, 0.175, 0), M("tyLid", "#d8d4c8")); }
   if (kind === "medal") { // the Distinguished Flying Cross: a bronze cross on a blue-white-red striped ribbon (origin at the ribbon's top)

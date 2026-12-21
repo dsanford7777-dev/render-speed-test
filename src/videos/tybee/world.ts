@@ -67,6 +67,8 @@ export const OUT: Record<string, Who> = {
   sci: who(H({ jacket: "#eeeee8", pants: "#3a4050", boots: "#2a2a2e", hat: "hair", hair: "#2a1e16", browCol: "#2a1e16", skin: "#d8a882", buttons: "#d8d8d0", shirt: "#7a9ac8", tie: "#2a3a6a", sleeve: "#eeeee8", glasses: true }) as Outfit, 9110, "sci"),
   // today: a beach walker in a coral shirt and a straw hat
   walker: who({ jacket: "#e07a5a", pants: "#c8b48a", boots: "#6a4a2e", hat: "fedora", cap: "#e0c88a", hatLevel: true, browUnderBrim: true, skin: "#eec4a0", hair: "#6a4a2a", buttons: "#e07a5a", sleeve: "#e07a5a", shirt: "#e07a5a" } as Outfit, 9111, "walker"),
+  // the Tybee local at the end: a sun-tanned man in a blue shirt and khakis, bare brown hair (no hat for a label to touch), a shovel in hand
+  local: who(H({ jacket: "#4a86a8", pants: "#a89868", boots: "#4a3a2a", hat: "hair", hair: "#4a3020", browCol: "#4a3020", skin: "#d8a47a", buttons: "#3a6e8e", sleeve: "#4a86a8", shirt: "#4a86a8" }) as Outfit, 9113, "local"),
   walker2: who(H({ jacket: "#5aa88a", pants: "#3a4a5a", boots: "#6a4a2e", hat: "hair", hair: "#2a1e16", browCol: "#2a1e16", skin: "#c8946e", buttons: "#5aa88a", sleeve: "#5aa88a", shirt: "#5aa88a" }) as Outfit, 9112, "walker2"),
   man: who({ jacket: "#5a5a5a", pants: "#5a5a5a", boots: "#2a1e18", hat: "hair", hair: "#3a2a20" } as Outfit, 999, "man"),
 };
@@ -156,7 +158,7 @@ export class HbWorld {
     const t = f / FPS;
     if (set === "coast") { const n = light === "coastN" || light === "cockpit", C = this.coast;
       for (const o of C.day) o.visible = !n; for (const o of C.night) o.visible = n; for (const o of C.waterD) o.visible = !n; for (const o of C.waterNm) o.visible = n;
-      C.cockpit.visible = light === "cockpit"; { const wn = C.cockpit.getObjectByName("wallNear"); if (wn) wn.visible = !st.cutNear; } C.water.U.uTime.value = t; C.waterN.U.uTime.value = t;
+      C.cockpit.visible = light === "cockpit"; { const wn = C.cockpit.getObjectByName("wallNear"); if (wn) wn.visible = !st.cutNear; } C.water.U.uTime.value = t; C.waterN.U.uTime.value = t; C.water.U.uAmp.value = st.calm ? 0.03 : 0.35;
       C.water.U.uSun.value.set(...(st.sun ?? SUN)); C.waterN.U.uSun.value.set(0.6, 0.35, 0.75); }
     if (set === "base") { const n = light === "baseN"; for (const o of this.base.day) o.visible = !n; for (const o of this.base.night) o.visible = n; }
     if (set === "cut") { this.cut.time.value = t; this.cut.water.U.uTime.value = t; }

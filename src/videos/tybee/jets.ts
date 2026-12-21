@@ -219,11 +219,13 @@ export const buildSkiff = (): THREE.Group => {
   sh.holes.push(new THREE.Path([new THREE.Vector2(-0.87, -2.32), new THREE.Vector2(-0.92, 0.8), new THREE.Vector2(0, 2.42), new THREE.Vector2(0.92, 0.8), new THREE.Vector2(0.87, -2.32)]));
   const outer = new THREE.ExtrudeGeometry(sh, { depth: 0.75, bevelEnabled: false }); outer.rotateX(-Math.PI / 2); outer.scale(1, 1, -1); outer.translate(0, -0.3, 0); b.add(outer, wh);
   const bot = new THREE.ShapeGeometry(new THREE.Shape([new THREE.Vector2(-0.95, -2.4), new THREE.Vector2(0.95, -2.4), new THREE.Vector2(1.0, 0.8), new THREE.Vector2(0, 2.6), new THREE.Vector2(-1.0, 0.8)])); bot.rotateX(-Math.PI / 2); bot.scale(1, 1, -1); bot.translate(0, -0.29, 0); b.add(bot, wh);
-  b.add(new THREE.BoxGeometry(1.8, 0.03, 4.0).translate(0, 0.2, -0.3), M("tySkiffF", "#c8c4b4", DS));
-  b.add(new THREE.BoxGeometry(2.1, 0.1, 0.08).translate(0, 0.1, 0).scale(1, 1, 1), tr);
-  b.add(new THREE.BoxGeometry(1.9, 0.08, 0.36).translate(0, 0.5, 0.4), M("tySeat", "#8a6a48", DS));
+  { // the floorboards: a flat panel exactly the hull's inner outline (a box here stuck out through the narrowing bow); its shape y is -z so the bow lands at +z and the face looks up
+    const fl = new THREE.ShapeGeometry(new THREE.Shape([new THREE.Vector2(-0.87, 2.32), new THREE.Vector2(-0.92, -0.8), new THREE.Vector2(0, -2.42), new THREE.Vector2(0.92, -0.8), new THREE.Vector2(0.87, 2.32)])); fl.rotateX(-Math.PI / 2); fl.translate(0, 0.2, 0); b.add(fl, M("tySkiffF", "#c8c4b4", DS)); }
+  b.add(new THREE.TorusGeometry(0.2, 0.04, 6, 16).rotateX(Math.PI / 2).translate(0.05, 0.24, 1.1), M("tyRope", "#b89a5a", DS));                     // a coil of rope on the floor, forward
+  b.add(new THREE.BoxGeometry(0.34, 0.4, 0.17).translate(-0.5, 0.41, -1.6), M("tyFuel", "#b8302a", DS)); b.add(new THREE.BoxGeometry(0.1, 0.12, 0.1).translate(-0.4, 0.67, -1.6), M("tyFuelC", "#d8c84a", DS)); // a red fuel can aft
+  void tr;  // (no thwart: the standing room is clear)
   // the outboard on the transom
-  b.add(new THREE.BoxGeometry(0.4, 0.5, 0.55).translate(0, 0.75, -2.62), M("tyMotor", "#2e2e32", DS)); b.add(new THREE.BoxGeometry(0.12, 0.9, 0.14).translate(0, 0.1, -2.7), M("tyMotor", "#2e2e32", DS));
+  b.add(new THREE.BoxGeometry(0.4, 0.46, 0.5).translate(0, 0.7, -2.64), M("tyMotor", "#8a929a", DS)); b.add(new THREE.BoxGeometry(0.42, 0.08, 0.52).translate(0, 0.52, -2.64), M("tyMotorB", "#c8382a", DS)); b.add(new THREE.BoxGeometry(0.12, 0.9, 0.14).translate(0, 0.1, -2.72), M("tyMotorS", "#4a4e54", DS));
   b.build(G, true);
   // the hull's open top: hide the extrude's top cap by a darker inside floor already; ink is fine
   return G; };
