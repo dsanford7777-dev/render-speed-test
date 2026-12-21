@@ -66,6 +66,18 @@ export const flyer = () => {
   b.build(G, false); return G;
 };
 
+/** a crated section of the Flyer's wings (London, 1928): one bay, upper and lower wing 1.8 m apart with spruce struts and a propeller
+ *  leaning on it; origin under the middle of the lower wing, span along x */
+export const wingBay = () => {
+  const G = new THREE.Group(), b = new Batch(); const wingM = cloth("W", 38), edge = M("fwEdge", "#6a4a2e"), spruce = M("fwSpruce", "#8a6440"), wood = M("fwProp", "#9a6a3a");
+  const span = 3.0, chord = 1.98, yL = 0.1, yU = 1.9;
+  wing(b, wingM, edge, 0, yL, 0, span, chord); wing(b, wingM, edge, 0, yU, 0, span, chord);
+  for (let i = 0; i <= 3; i++) { const x = -span / 2 + 0.15 + (i * (span - 0.3)) / 3; for (const z of [chord / 2 - 0.12, -chord / 2 + 0.12]) rod(b, spruce, [x, yL + 0.04, z], [x, yU - 0.02, z], 0.05); }
+  b.build(G, false); return G; };
+/** a propeller standing on end (Flyer's, 2.6 m): origin at its foot */
+export const propStanding = () => { const G = new THREE.Group(), b = new Batch(), wood = M("fwProp", "#9a6a3a");
+  const g = new THREE.BoxGeometry(0.22, 2.6, 0.05); g.rotateY(0.3); g.translate(0, 1.3, 0); b.add(g, wood); b.build(G, false); return G; };
+
 /** Langley's Aerodrome A (origin under the middle of the frame at the launch-car level, nose toward +z); floats: the 1914 rebuild */
 export const aerodrome = (floats: boolean) => {
   const G = new THREE.Group(), b = new Batch();

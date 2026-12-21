@@ -203,26 +203,28 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // In 1856, the Post Office accepted it: Santa Claus.: the new plank sign SANTA CLAUS stands over the cabin's door; the settler
   // (pointing up at it) and his wife, in profile, beam up at it from a low camera
   y1856: (s, f) => { const S0 = WOODS(-11.55, 4.22), Wf = WOODS(-12.1, 3.68);
-    const cam = move({ pos: Wd(-8.6, 0.95, -0.2), look: Wd(-13.0, 1.8, 5.5) }, { pos: Wd(-8.9, 0.95, 0.2), look: Wd(-13.0, 1.8, 5.5) }, f, s.a, s.b);
+    const cam = move({ pos: Wd(-8.6, 0.95, -0.4), look: Wd(-13.0, 1.8, 5.5) }, { pos: Wd(-8.9, 0.95, 0.0), look: Wd(-13.0, 1.8, 5.5) }, f, s.a, s.b);
     return { light: "woods", flatSun: true, dof: 0.04, focus: head(S0), cam,
       people: [P("settler", S0, "beam", 0, { side: { phase: 0, mirror: false, stand: true, point: add(S0, -0.9, 2.2, 2.0) } }), P("wife", Wf, "beam", -0.4, { side: { phase: 0, mirror: false, stand: true } })],
       fg: [{ kind: "signboard", p: Wd(-13.04, 2.45, 6.1), yaw: 0.35 }],
       subjects: [["the settler", head(S0), 0.25], ["the wife", head(Wf), 0.25], ["the sign", Wd(-13.04, 2.66, 6.1), 0.3]] }; },
-  // Decades later, children's letters to Santa started arriving.: in the little post office a girl in a yellow coat hands her
-  // letter across the counter to the postmaster
-  letters: (s, f) => { const Mt = Rm(-0.3, 0, 1.9), Gl = Rm(0.45, 0, 0.62);
+  // Decades later, children's letters to Santa started arriving.: in the little post office a girl in a yellow coat stands close to
+  // the counter holding her letter up in front of her chest with both hands; the postmaster behind the counter smiles at it
+  letters: (s, f) => { const Mt = Rm(-0.3, 0, 1.9), Gl = Rm(0.35, 0, 0.45);
     const cam = move({ pos: Rm(0.15, 1.35, -3.3), look: Rm(0.1, 1.05, 1.3) }, { pos: Rm(0.15, 1.35, -3.0), look: Rm(0.1, 1.05, 1.3) }, f, s.a, s.b);
-    const x = swap(cam, Gl, Mt, "kid", 1.14, 0.85);
-    return { light: "po", dof: 0.04, focus: x.card.p, cam,
-      people: [P("martin", Mt, "smile", 0.3, { heading: PI, hw: [x.b] }), P("girl", Gl, "beam", -0.3, { heading: PI, hw: [x.a] })], cards: [x.card], grips: [x.a, x.b],
-      subjects: [["the postmaster", head(Mt), 0.25], ["the girl", head(Gl, 1.1), 0.2], ["the letter", x.card.p, 0.05]] }; },
-  // The postmaster, James Martin, started writing back.: Martin behind his counter holds up the reply he has written, smiling
-  martin: (s, f) => { const Mt = Rm(0, 0, 1.9);
-    const cam = std(s, f, Mt, 0.35, 3.2);
-    const h = held(cam, Mt, "letter", HOLD, 0.85);
-    return { light: "po", dof: 0.04, focus: head(Mt), cam,
-      people: [P("martin", Mt, "smile", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
-      subjects: [["Martin", head(Mt), 0.25], ["the reply", h.card.p, 0.05]] }; },
+    const h = held(cam, Gl, "kid", 0.66, 1.0);
+    return { light: "po", dof: 0.04, focus: h.card.p, cam,
+      people: [P("martin", Mt, "smile", 0.3, { heading: PI }), P("girl", Gl, "beam", -0.3, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
+      subjects: [["the postmaster", head(Mt), 0.25], ["the girl", head(Gl, 1.1), 0.2], ["the letter", h.card.p, 0.05]] }; },
+  // The postmaster, James Martin, started writing back.: seen from the side, Martin stands at a tall writing desk in the post office
+  // and writes a reply with a quill, a stack of the children's letters beside the sheet, heaps of letters on the floor in front
+  martin: (s, f) => { const M0 = Rm(0.0, 0, 0.0), D = Rm(0.55, 0, 0.62), top = 0.904, hand = add(D, -0.1, top + 0.03, -0.2);
+    const cam = move({ pos: Rm(0.0, 1.5, -5.0), look: Rm(0.25, 1.05, 0.0) }, { pos: Rm(0.0, 1.5, -4.6), look: Rm(0.25, 1.05, 0.0) }, f, s.a, s.b);
+    return { light: "po", dof: 0.04, focus: add(M0, 0, 1.5, 0), cam,
+      people: [P("martin", M0, "smile", 0, { side: { phase: 0, mirror: false, stand: true, carry: hand } })],
+      fg: [{ kind: "wdesk", p: D, s: 1.2 }, { kind: "quill", p: hand }, { kind: "stack", p: add(D, 0.26, top, -0.05), s: 1.2 }, { kind: "pile", p: Rm(0.45, 0, -1.0), w: 1.05 }, { kind: "pile", p: Rm(-0.55, 0, -0.8), w: 0.9 }],
+      cards: [{ kind: "letter", p: add(D, -0.1, top + 0.004, -0.2), spin: 0, s: 1, flat: true }],
+      subjects: [["Martin", add(M0, 0, 1.55, 0), 0.25]] }; },
   // Then Ripley's Believe It or Not put the little post office in newspapers nationwide.: a man in an overcoat and fedora reads
   // the newspaper on a snowy street in front of a house, grinning
   ripley: (s, f) => { const R0 = Vg(17.4, 0, 3.0);
@@ -231,14 +233,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "village", dof: 0.04, focus: head(R0), cam,
       people: [P("reader", R0, "grin", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
       subjects: [["the reader", head(R0), 0.25], ["the newspaper", h.card.p, 0.05]] }; },
-  // Letters poured in, plus cards sent just for the Santa Claus postmark.: the post office swamped: mail sacks on the floor, heaps
-  // of envelopes on the counter, Martin behind it holding up a card, astonished (the pill SANTA CLAUS POSTMARK)
+  // Letters poured in, plus cards sent just for the Santa Claus postmark.: the post office swamped, from a high angle on his right: heaps of
+  // envelopes rising on the counter and on the floor, mail sacks in front, Martin behind it holding up a card, delighted (the pill SANTA CLAUS POSTMARK)
   poured: (s, f) => { const Mt = Rm(0.2, 0, 1.9);
-    const cam = std(s, f, Mt, 0.0, 3.4);
+    const cam = move({ pos: Rm(-1.9, 1.95, -3.4), look: Rm(0.2, 0.95, 1.6) }, { pos: Rm(-1.7, 1.9, -3.0), look: Rm(0.2, 0.95, 1.6) }, f, s.a, s.b);
     const h = held(cam, Mt, "env", HOLD);
     return { light: "po", dof: 0.04, focus: head(Mt), cam,
-      people: [P("martin", Mt, "shock", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
-      fg: [{ kind: "pile", p: Rm(-0.75, 1.05, 1.15), w: 0.8 }, { kind: "pile", p: Rm(1.05, 1.05, 1.2), w: 0.6 }, { kind: "sack", p: Rm(0.75, 0, 0.2) }, { kind: "sack", p: Rm(-0.6, 0, 0.0), yaw: 0.6 }],
+      people: [P("martin", Mt, "beam", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
+      fg: [{ kind: "pile", p: Rm(-0.7, 1.05, 1.15), w: 0.9 }, { kind: "pile", p: Rm(1.05, 1.05, 1.2), w: 0.7 }, { kind: "pile", p: Rm(-0.3, 0, 0.0), w: 1.2 }, { kind: "sack", p: Rm(-0.75, 0, 0.55), yaw: 0.6 }],
       subjects: [["Martin", head(Mt), 0.25], ["the card", h.card.p, 0.05]] }; },
   // In 1931, with mail piling up,: the Washington office with its flag: the Postmaster General behind his desk between heaps of
   // letters, weary

@@ -11,7 +11,7 @@ import { mergeFacets, pineGeo } from "../bridge/scenery";
 import { SET, ROOM, DESK, BOAT, DECK_Y, FAR_Z, KITTY, SLIP, HALL, PLINTH, VAULT, lakeY } from "./place";
 import { rep, skyTex } from "./cpaint";
 import { roomInTex } from "./hpaint";
-import { flyer, aerodrome, crateBox } from "./planes";
+import { flyer, aerodrome, crateBox, wingBay } from "./planes";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const rr = (k: number) => { const s = Math.sin(k * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -206,6 +206,32 @@ export const labelTex = () => ctex("fwLabelBoard2", 1024, 640, (g) => { g.fillSt
   g.fillStyle = "#f2e6b8"; g.textAlign = "center"; g.textBaseline = "middle"; const lines = ["FIRST", "MAN-CARRYING", "AEROPLANE"];
   lines.forEach((t, i) => { let px = 150; g.font = `900 ${px}px Impact, "Arial Narrow", "Arial Black", sans-serif`; while (g.measureText(t).width > 900 && px > 60) { px -= 4; g.font = `900 ${px}px Impact, "Arial Narrow", "Arial Black", sans-serif`; } g.fillText(t, 512, 130 + i * 190); });
   });
+/** the same placard struck through with a red cross (the 1942 retraction) */
+export const labelTexX = () => ctex("fwLabelBoardX", 1024, 640, (g) => { g.fillStyle = "#1e1a16"; g.fillRect(0, 0, 1024, 640); g.strokeStyle = "#c8a24a"; g.lineWidth = 14; g.strokeRect(20, 20, 984, 600);
+  // the placard's words, 3 lines of big capitals (about 100 px type on the page): what the museum wrote under the Aerodrome
+  g.fillStyle = "#f2e6b8"; g.textAlign = "center"; g.textBaseline = "middle"; const lines = ["FIRST", "MAN-CARRYING", "AEROPLANE"];
+  lines.forEach((t, i) => { let px = 150; g.font = `900 ${px}px Impact, "Arial Narrow", "Arial Black", sans-serif`; while (g.measureText(t).width > 900 && px > 60) { px -= 4; g.font = `900 ${px}px Impact, "Arial Narrow", "Arial Black", sans-serif`; } g.fillText(t, 512, 130 + i * 190); });
+    // struck off: a big red cross over the words (the museum took the claim back)
+  g.strokeStyle = "rgba(208,42,36,0.92)"; g.lineWidth = 30; g.lineCap = "round"; g.beginPath(); g.moveTo(70, 60); g.lineTo(954, 580); g.moveTo(954, 60); g.lineTo(70, 580); g.stroke(); });
+
+/** the Union Jack (a plain version: blue field, white and red diagonals, white and red cross) */
+const jackTex = () => ctex("fwJack", 512, 256, (g) => { g.fillStyle = "#1c2f78"; g.fillRect(0, 0, 512, 256);
+  g.lineCap = "butt"; g.strokeStyle = "#f4f0e8"; g.lineWidth = 56; for (const [a, b, c, d] of [[0, 0, 512, 256], [512, 0, 0, 256]]) { g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); }
+  g.strokeStyle = "#c8202e"; g.lineWidth = 22; for (const [a, b, c, d] of [[0, 0, 512, 256], [512, 0, 0, 256]]) { g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); }
+  g.fillStyle = "#f4f0e8"; g.fillRect(0, 128 - 48, 512, 96); g.fillRect(256 - 48, 0, 96, 256); g.fillStyle = "#c8202e"; g.fillRect(0, 128 - 28, 512, 56); g.fillRect(256 - 28, 0, 56, 256); });
+/** Big Ben through a tall arched window: pale sky, the clock tower with its lit clock face and a gold spire, river-side houses below */
+const benTex = () => ctex("fwBigBen", 320, 640, (g) => { const gr = g.createLinearGradient(0, 0, 0, 640); gr.addColorStop(0, "#9ec0e0"); gr.addColorStop(1, "#f0e6c8"); g.fillStyle = gr; g.fillRect(0, 0, 320, 640);
+  g.fillStyle = "#e8e2d4"; g.beginPath(); g.ellipse(70, 120, 50, 18, 0, 0, 7); g.ellipse(250, 200, 40, 14, 0, 0, 7); g.fill();
+  g.fillStyle = "#a89870"; g.fillRect(118, 190, 84, 450); g.fillStyle = "#8c7c58"; for (const y of [300, 400, 500, 590]) g.fillRect(118, y, 84, 8); g.fillRect(118, 190, 8, 450);
+  g.fillStyle = "#a89870"; g.fillRect(108, 150, 104, 50); g.fillStyle = "#c8a24a"; g.beginPath(); g.moveTo(108, 150); g.lineTo(160, 40); g.lineTo(212, 150); g.fill(); g.fillRect(156, 10, 8, 36);
+  g.fillStyle = "#f6f0d0"; g.strokeStyle = "#2a2a2a"; g.lineWidth = 6; g.beginPath(); g.arc(160, 250, 34, 0, 7); g.fill(); g.stroke(); g.lineWidth = 5; g.beginPath(); g.moveTo(160, 250); g.lineTo(160, 226); g.moveTo(160, 250); g.lineTo(178, 258); g.stroke();
+  g.fillStyle = "#7a6a58"; g.fillRect(0, 520, 320, 120); g.fillStyle = "#5a4a3c"; for (let x = 10; x < 320; x += 46) g.fillRect(x, 500 - ((x * 7) % 30), 30, 140);
+  g.strokeStyle = "#3a2a1e"; g.lineWidth = 22; g.strokeRect(0, 0, 320, 640); });
+const signTex = () => ctex("fwSciSign", 1536, 275, (g) => { g.fillStyle = "#14382c"; g.fillRect(0, 0, 1536, 275); g.strokeStyle = "#c8a24a"; g.lineWidth = 12; g.strokeRect(12, 12, 1512, 251);
+  g.fillStyle = "#f2e6b8"; g.textAlign = "center"; g.textBaseline = "middle"; const t = "SCIENCE MUSEUM  LONDON"; let px = 200; g.font = `900 ${px}px Impact, "Arial Narrow", "Arial Black", sans-serif`;
+  while (g.measureText(t).width > 1420 && px > 60) { px -= 4; g.font = `900 ${px}px Impact, "Arial Narrow", "Arial Black", sans-serif`; } g.fillText(t, 768, 142); });
+/** plank boards for the crates: horizontal boards with joints and nail dots */
+const plankTex = () => ctex("fwCrateOT", 256, 256, (g) => { g.fillStyle = "#b8905a"; g.fillRect(0, 0, 256, 256); for (let y = 0; y < 256; y += 43) { g.fillStyle = "#6a4a2a"; g.fillRect(0, y, 256, 4); g.fillStyle = "rgba(80,56,30,0.25)"; for (let k = 0; k < 5; k++) g.fillRect((k * 71 + y * 3) % 256, y + 8 + k * 6, 60, 2); g.fillStyle = "#4a3420"; g.fillRect(8, y + 18, 5, 5); g.fillRect(243, y + 18, 5, 5); } });
 const panelTex = () => ctex("fwPanelToday", 768, 512, (g) => { g.fillStyle = "#26324a"; g.fillRect(0, 0, 768, 512); g.fillStyle = "#e8e4da"; g.fillRect(40, 60, 440, 36);
   for (let i = 0; i < 7; i++) g.fillRect(40, 140 + i * 40, i === 6 ? 260 : 420, 12); g.fillStyle = "#8aa0b8"; g.fillRect(520, 60, 200, 300); g.fillStyle = "#e8e4da"; g.fillRect(560, 160, 120, 10); g.fillRect(540, 190, 160, 10); });
 
@@ -230,10 +256,22 @@ export function buildHall(): HallSet {
   const plaster = (k: string, c: string) => M("fwHallW" + k, c);
   const shells: Record<HallKind, THREE.Group> = {
     smith: mkShell("smith", plaster("S", "#d6c8a8"), M("fwWainS", "#6a4a30"), lam("fwFloorS", () => ({ map: rep(floorTex("S", "#c8bca4", "#a89c86"), 8, 10) })), M("fwPilS", "#e4d8bc"), "#cfc4ae"),
-    london: mkShell("london", plaster("L", "#e2ddd0"), M("fwWainL", "#3e3a36"), lam("fwFloorL", () => ({ map: rep(floorTex("L", "#b8b0a2", "#958c80"), 8, 10) })), M("fwPilL", "#f0ece2"), "#dcd6ca"),
+    london: mkShell("london", plaster("L", "#e4e0cc"), M("fwWainL", "#2c4a3a"), lam("fwFloorL", () => ({ map: rep(floorTex("L", "#b8b0a2", "#958c80"), 8, 10) })), M("fwPilL", "#f0ece2"), "#dcd6ca"),
     wash: mkShell("wash", lam("fwBrickM", () => ({ map: rep(brickTex(), 10, 5), color: "#ffffff" })), M("fwWainW", "#4a3a30"), lam("fwFloorW", () => ({ map: rep(floorTex("W", "#c4b49a", "#a0907a"), 8, 10) })), M("fwPilW", "#d8cfbe"), "#cfc6b4"),
     today: mkShell("today", plaster("T", "#eeede9"), M("fwWainT", "#8a8e94"), lam("fwFloorT", () => ({ map: rep(floorTex("T", "#9a9a98", "#808080"), 8, 10) })), M("fwPilT", "#f6f5f2"), "#e6e5e1"),
   };
+  // London's hall: Union Jacks between the pilasters of the back wall, Big Ben through a tall window, a SCIENCE MUSEUM LONDON sign
+  // across the pilasters above them (it must read as London and not as Washington's brick hall)
+  { const ld = new THREE.Group(), zb = z1 - 0.04; const emis = new THREE.Color("#3a3830");
+    const wall = (mat: THREE.Material, w: number, hh: number, cx: number, cy: number, z = zb) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, hh), mat); m.position.set(ox + cx, cy, z); m.rotation.y = Math.PI; ld.add(m); return m; };
+    const jack = lam("fwJackM", () => ({ map: jackTex(), emissive: emis })), ben = lam("fwBenM", () => ({ map: benTex(), emissive: emis })), sign = lam("fwSciSignM", () => ({ map: signTex(), emissive: emis }));
+    const pb = new Batch(), brass = M("fwBrassL", "#c8a24a");
+    for (const cx of [-3, 2, 7]) { wall(jack, 3.2, 1.6, cx, 3.9); pb.add(B(ox + cx - 1.7, 4.78, zb - 0.1, ox + cx + 1.7, 4.86, zb - 0.02), brass); }
+    wall(ben, 3.0, 5.6, -8, 4.3); pb.add(B(ox - 8 - 1.6, 1.4, zb - 0.1, ox - 8 + 1.6, 1.52, zb - 0.02), brass); pb.add(B(ox - 8 - 1.6, 7.0, zb - 0.1, ox - 8 + 1.6, 7.12, zb - 0.02), brass);
+    // the sign: a slab across the pilasters, 6.6 m x 1.2 m
+    const slab = new THREE.Mesh(new THREE.BoxGeometry(5.6, 1.3, 0.14), M("fwSignE", "#14382c")); slab.position.set(ox - 1.5, 7.7, z1 - 0.58); ld.add(slab);
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(5.4, 1.1), sign); face.position.set(ox - 1.5, 7.7, z1 - 0.665); face.rotation.y = Math.PI; ld.add(face);
+    pb.build(ld, true); shells.london.add(ld); }
   // the plinth: a low platform with a dark edge and a felt top, a brass rail on posts round it
   const pb = new Batch(), P = PLINTH;
   pb.add(B(ox + P.x - P.w / 2, 0, P.z - P.d / 2, ox + P.x + P.w / 2, P.h - 0.05, P.z + P.d / 2), M("fwPlinth", "#2e2a28"));
@@ -262,8 +300,19 @@ export function buildHall(): HallSet {
     f.position.set(-0.94, 3.55, 0); f.rotation.y = Math.PI; f.scale.x = -1; flag.add(f); }
   flag.position.set(ox + P.x + P.w / 2 + 2.2, 0, P.z + 1.5); G.add(flag);
   const bunting = new THREE.Group(); { const b = new Batch(); const cols = ["#b22234", "#f2eee4", "#2e3a6e"]; for (let i = 0; i < 3; i++) b.add(B(ox + P.x - P.w / 2, P.h - 0.12 - i * 0.11, P.z - P.d / 2 - 0.02 - 0.001 * i, ox + P.x + P.w / 2, P.h - 0.01 - i * 0.11, P.z - P.d / 2 - 0.01), M("fwBunt" + i, cols[i])); b.build(bunting, true); } G.add(bunting);
-  // an opened shipping crate beside the plinth (London, 1928): lid leaning against it
-  const crate = crateBox(2.4, 1.2, 1.4, "H"); crate.position.set(ox + P.x - 4.5, 0, P.z - P.d / 2 - 2.9); crate.rotation.y = 0.2; G.add(crate);
+  // an opened shipping crate (London, 1928): an open plank box on the floor in front of the plinth, straw inside, a bay of the Flyer's wings
+  // standing out of it, a propeller leaning on it, the lid propped against its end. Origin at the crate's middle on the floor (x -1.5, z RAIL-0.85)
+  const crate = new THREE.Group(); { const cb = new Batch(), pl = lam("fwCrateOM", () => ({ map: plankTex(), color: "#ffffff" })), dk = M("fwCrateOB", "#7a5a36"), L = 3.6, D = 2.4, H = 1.1, t = 0.1;
+    cb.add(B(-L / 2, 0, -D / 2, L / 2, 0.12, D / 2), pl); cb.add(B(-L / 2, 0, -D / 2, L / 2, H, -D / 2 + t), pl); cb.add(B(-L / 2, 0, D / 2 - t, L / 2, H, D / 2), pl); cb.add(B(-L / 2, 0, -D / 2, -L / 2 + t, H, D / 2), pl); cb.add(B(L / 2 - t, 0, -D / 2, L / 2, H, D / 2), pl);
+    for (const x of [-L / 2 + 0.25, 0, L / 2 - 0.25]) { cb.add(B(x - 0.07, 0, -D / 2 - 0.02, x + 0.07, H, -D / 2 + 0.01), dk); cb.add(B(x - 0.07, 0, D / 2 - 0.01, x + 0.07, H, D / 2 + 0.02), dk); }
+    cb.add(B(-L / 2 + t, 0.12, -D / 2 + t, L / 2 - t, 0.5, D / 2 - t), M("fwStraw", "#d8c070"));
+    // the lid lying on the floor beside the crate, a crowbar across it
+    // the lid lying on the floor in front of the crate (askew), a crowbar across it
+    { const lid = new THREE.Group(), lb = new Batch(); lb.add(B(-1.1, 0, -0.65, 1.1, 0.1, 0.65), pl); lb.add(B(-0.75, 0.1, -0.65, -0.62, 0.17, 0.65), dk); lb.add(B(0.62, 0.1, -0.65, 0.75, 0.17, 0.65), dk); lb.add(B(-0.6, 0.17, -0.04, 0.8, 0.25, 0.04), M("fwBar", "#3a3a3e")); lb.build(lid, true); lid.position.set(0.3, 0, -D / 2 - 4.4); lid.rotation.y = 0.25; cb.build(crate, true); crate.add(lid); lid.traverse((c) => c.layers.set(0)); }
+    crate.traverse((c) => c.layers.set(0));
+    const wb = wingBay(); wb.position.set(0.25, 0.45, 0.0); wb.rotation.set(0, 0.0, 0.15); crate.add(wb); wb.traverse((c) => c.layers.set(0));
+  }
+  crate.position.set(ox - 1.5, 0, PLINTH.z - PLINTH.d / 2 - 0.9 - 0.85); G.add(crate);
   // today's information panel on a slanted lectern
   const panel = new THREE.Group(); { const b = new Batch(); b.add(B(-0.5, 0, -0.15, 0.5, 0.95, 0.15), M("fwLect", "#5a5e66")); b.build(panel, true);
     const pm = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.8), lam("fwPanelT", () => ({ map: panelTex(), emissive: new THREE.Color("#141820") }))); pm.rotation.set(-Math.PI / 2 + 0.6, Math.PI, 0); pm.position.set(0, 1.05, 0); panel.add(pm); }
@@ -272,6 +321,40 @@ export function buildHall(): HallSet {
   noInk(G); aero.traverse((c) => c.layers.set(0)); fl.traverse((c) => c.layers.set(0));
   return { group: G, shells, aero, flyer: fl, label, flag, crate, bunting, panel };
 }
+
+
+/** two paintings for the store's gilt frames: a landscape (sky, hills, a tree) and a dark oval portrait */
+const paintLand = () => ctex("fwPaintL", 256, 320, (g) => { const gr = g.createLinearGradient(0, 0, 0, 320); gr.addColorStop(0, "#8ab0d0"); gr.addColorStop(0.5, "#e8d8a8"); gr.addColorStop(0.5, "#6a8a4a"); gr.addColorStop(1, "#3e5a30"); g.fillStyle = gr; g.fillRect(0, 0, 256, 320);
+  g.fillStyle = "#4a6a3e"; g.beginPath(); g.moveTo(0, 170); g.quadraticCurveTo(80, 110, 160, 160); g.quadraticCurveTo(210, 130, 256, 170); g.lineTo(256, 320); g.lineTo(0, 320); g.fill();
+  g.fillStyle = "#5a3a22"; g.fillRect(176, 120, 12, 80); g.fillStyle = "#2e5a2a"; g.beginPath(); g.arc(182, 108, 38, 0, 7); g.fill(); g.fillStyle = "#f4f0e0"; g.beginPath(); g.ellipse(70, 60, 34, 12, 0, 0, 7); g.fill(); });
+const paintFace = () => ctex("fwPaintF", 256, 320, (g) => { g.fillStyle = "#3a2a1e"; g.fillRect(0, 0, 256, 320); g.fillStyle = "#2a2018"; g.beginPath(); g.ellipse(128, 160, 108, 140, 0, 0, 7); g.fill();
+  g.fillStyle = "#1e1c22"; g.beginPath(); g.moveTo(40, 320); g.quadraticCurveTo(50, 230, 128, 222); g.quadraticCurveTo(206, 230, 216, 320); g.fill(); g.fillStyle = "#e8c8a0"; g.beginPath(); g.ellipse(128, 140, 46, 56, 0, 0, 7); g.fill();
+  g.fillStyle = "#4a3a2a"; g.beginPath(); g.ellipse(128, 100, 50, 26, 0, Math.PI, 0); g.fill(); g.fillStyle = "#2a1e16"; for (const sx of [-1, 1]) { g.beginPath(); g.arc(128 + sx * 18, 140, 5, 0, 7); g.fill(); } g.fillRect(114, 174, 28, 4); });
+/** a stencil on a crate: big black capitals on the plank colour */
+const stencilTex = (lines: string[], key: string) => ctex("fwStencil" + key, 512, 128, (g) => { g.clearRect(0, 0, 512, 128); g.fillStyle = "#16120e"; g.textAlign = "center"; g.textBaseline = "middle";
+  lines.forEach((t, i) => { g.font = `900 100px Impact, "Arial Black", sans-serif`; let px = 100; while (g.measureText(t).width > 480 && px > 30) { px -= 4; g.font = `900 ${px}px Impact, "Arial Black", sans-serif`; } g.fillText(t, 256, (128 / (lines.length + 1)) * (i + 1)); }); });
+/** a gilt-framed painting standing on the floor leaning back a little (origin: the foot's middle; faces -z) */
+const framedArt = (w: number, h: number, which: 0 | 1) => { const G = new THREE.Group(), fb = new Batch(), gilt = M("fwGiltV", "#d4a838"), dk = M("fwGiltVD", "#8a6a20"), t = 0.11;
+  fb.add(B(-w / 2, 0, -0.04, w / 2, t, 0.02), gilt); fb.add(B(-w / 2, h - t, -0.04, w / 2, h, 0.02), gilt); fb.add(B(-w / 2, 0, -0.04, -w / 2 + t, h, 0.02), gilt); fb.add(B(w / 2 - t, 0, -0.04, w / 2, h, 0.02), gilt);
+  fb.add(B(-w / 2 + t, t, -0.01, w / 2 - t, t + 0.03, 0.0), dk); fb.add(B(-w / 2 + t, h - t - 0.03, -0.01, w / 2 - t, h - t, 0.0), dk); fb.build(G, true);
+  const pm = new THREE.Mesh(new THREE.PlaneGeometry(w - 2 * t, h - 2 * t), lam(which ? "fwPaintFM" : "fwPaintLM", () => ({ map: which ? paintFace() : paintLand(), emissive: new THREE.Color("#2a2418"), emissiveMap: which ? paintFace() : paintLand() })));
+  pm.rotation.y = Math.PI; pm.position.set(0, h / 2, -0.03); G.add(pm); G.rotation.x = 0.1; return G; };
+/** a robed marble statue on a plinth: a flared robe, shoulders, a head with a plain face, one arm raised with a torch (about 2.3 m) */
+const statue = () => { const G = new THREE.Group(), sb = new Batch(), mar = M("fwMarble", "#dcd6c8"), dim = M("fwMarbleD", "#b8b2a4");
+  sb.add(B(-0.5, 0, -0.5, 0.5, 0.9, 0.5), dim); sb.add(B(-0.56, 0.9, -0.56, 0.56, 1.0, 0.56), mar);
+  const robe = new THREE.LatheGeometry([new THREE.Vector2(0.4, 0), new THREE.Vector2(0.36, 0.3), new THREE.Vector2(0.28, 0.7), new THREE.Vector2(0.2, 1.0), new THREE.Vector2(0.22, 1.2), new THREE.Vector2(0.14, 1.32), new THREE.Vector2(0.05, 1.36)], 18); robe.translate(0, 1.0, 0); sb.add(robe, mar);
+  sb.add(new THREE.SphereGeometry(0.15, 14, 10).translate(0, 2.48, 0), mar);
+  const arm = new THREE.CylinderGeometry(0.05, 0.06, 0.55, 8); arm.rotateZ(0.5); arm.translate(-0.28, 2.22, 0); sb.add(arm, mar);
+  const torch = new THREE.CylinderGeometry(0.03, 0.04, 0.32, 8); torch.translate(-0.4, 2.62, 0); sb.add(torch, dim); sb.add(new THREE.ConeGeometry(0.07, 0.16, 8).translate(-0.4, 2.86, 0), M("fwTorchF", "#e8b040"));
+  sb.add(B(0.2, 2.0, -0.1, 0.38, 2.2, 0.1), mar); sb.build(G, true); return G; };
+/** a crown on a red velvet cushion on a pedestal (the royal regalia's stand) */
+const crownStand = (ped = true) => { const G = new THREE.Group(), cb = new Batch(), au = M("fwCrownAu", "#e8b830"), red = M("fwVelvet", "#8a1e2a"), wd = M("fwPedestal", "#4a3626"), jw = [M("fwJewR", "#d0202a"), M("fwJewB", "#2a4ad0"), M("fwJewG", "#20a050")];
+  if (ped) { cb.add(B(-0.34, 0, -0.34, 0.34, 0.85, 0.34), wd); cb.add(B(-0.4, 0.85, -0.4, 0.4, 0.92, 0.4), M("fwPedTop", "#d8c490")); }
+  cb.add(new THREE.CylinderGeometry(0.26, 0.3, 0.08, 18).translate(0, 0.96, 0), red);
+  cb.add(new THREE.CylinderGeometry(0.2, 0.22, 0.17, 18, 1, true).translate(0, 1.09, 0), au); cb.add(new THREE.SphereGeometry(0.19, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2).translate(0, 1.16, 0), red);
+  for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2, c = new THREE.ConeGeometry(0.04, 0.14, 6); c.translate(Math.cos(a) * 0.205, 1.24, Math.sin(a) * 0.205); cb.add(c, au); cb.add(new THREE.SphereGeometry(0.022, 8, 6).translate(Math.cos(a) * 0.205, 1.32, Math.sin(a) * 0.205), jw[k % 3]); }
+  for (const a of [0, Math.PI / 2]) { const arch = new THREE.TorusGeometry(0.2, 0.018, 6, 16, Math.PI); arch.rotateY(a); arch.translate(0, 1.17, 0); cb.add(arch, au); }
+  cb.add(new THREE.SphereGeometry(0.04, 10, 8).translate(0, 1.38, 0), au); cb.build(G, true); return G; };
 
 export type VaultSet = { group: THREE.Group; flyerCrate: THREE.Group };
 /** the underground store: a tunnel cut in pale limestone (rounded bosses, no ruled lines), a dusty floor, electric lamps on iron
@@ -306,7 +389,16 @@ export function buildVault(): VaultSet {
   // the Flyer's crates: one long crate (the wings) and a shorter one on timber bearers, screen right of the middle
   const flyerCrate = new THREE.Group(); { const c1 = crateBox(1.3, 1.1, 6.6, "F"); c1.position.set(0, 0.2, 0); flyerCrate.add(c1); const c2 = crateBox(1.1, 0.9, 3.0, "F"); c2.position.set(-1.4, 0.2, -1.2); flyerCrate.add(c2);
     const bb = new Batch(); for (const z of [-2.6, 0, 2.6]) bb.add(B(-2.1, 0, z - 0.12, 0.8, 0.2, z + 0.12), M("fwBearer", "#5a4430")); bb.build(flyerCrate, true); }
-  flyerCrate.position.set(ox - 1.2, 0, 4); G.add(flyerCrate);
+  flyerCrate.position.set(ox - 0.1, 0, 4); G.add(flyerCrate);
+  // the nation's treasures: gilt-framed paintings leaning in a row, a marble statue, the crown on its cushion; the Flyer's crate carries its name
+  { const art: [number, number, number, number, 0 | 1][] = [[1.0, 1.0, 1.1, 1.45, 0], [0.6, 2.3, 1.0, 1.3, 1]]; for (const [x, z, w, h, k] of art) { const f = framedArt(w, h, k); f.position.set(ox + x, 0, z); f.rotation.y = 0.12 * (x > 0 ? 1 : -1); G.add(f); }
+    const st = statue(); st.position.set(ox - 2.3, 0, 8.5); st.scale.setScalar(0.95); G.add(st);
+    
+    { const fc = crateBox(1.9, 0.42, 1.0, "V"); fc.position.set(ox + 0.1, 0, -3.4); fc.rotation.y = 0.06; G.add(fc); const cr = crownStand(false); cr.position.set(ox + 0.45, 0.42 - 0.92, -3.4); cr.rotation.y = 0.15; cr.scale.setScalar(0.85); G.add(cr); }
+    const sm = (lines: string[], key: string) => new THREE.MeshBasicMaterial({ map: stencilTex(lines, key), transparent: true, alphaTest: 0.4 });
+    const end = new THREE.Mesh(new THREE.PlaneGeometry(1.24, 0.31), sm(["WRIGHT FLYER"], "E")); end.rotation.y = Math.PI; end.position.set(0, 0.98, -3.37); flyerCrate.add(end);
+    const side = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.65), sm(["WRIGHT FLYER"], "S")); side.rotation.y = Math.PI / 2; side.position.set(0.67, 0.76, 0.2); flyerCrate.add(side); }
+
   const lamp = new THREE.PointLight("#ffe2b0", 3, 25, 1.4); lamp.position.set(ox + 1.5, 3, 2); G.add(lamp);
   noInk(G); return { group: G, flyerCrate };
 }

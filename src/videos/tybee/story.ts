@@ -3,7 +3,7 @@
 // cameras mostly sit on the -z side looking toward +z (world +x is screen LEFT). No explosion is ever shown: the bomb never
 // went off and nobody was hurt.
 import type { Expr } from "../bridge/toon";
-import { V3, FPS, Co, Ba, Cu, Rm, Bd, CK, BOMB, BEDPOSE, groundY, SetKey } from "./place";
+import { V3, FPS, Co, Ba, Cu, Rm, Bd, CK, BOMB, BEDPOSE, groundY, coastY, SET, SetKey } from "./place";
 import { TOTAL, words, wordAt } from "./timeline";
 import { groupWords } from "../shared/capgroup";
 import { SHAKE } from "../shared/shake";
@@ -171,30 +171,33 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the officer", head(O), 0.25]] }; },
   // You see, one winter night in 1958,: low over the sound, the B-47 crosses the big winter moon in side view, grey against the
   // glow, the dark water below (pill FEB. 5, 1958)
-  night: (s, f) => { const p = PB(f), pm = PB(midOf(s.a, s.b));
-    // the lens sits still but pans most of the way with the plane (so it stays whole in frame as it crosses the moon)
-    const c0 = move({ pos: add(pm, -114, -22, -120), look: add(pm, -3, 1, 0) }, { pos: add(pm, -112, -22, -118), look: add(pm, -4, 1, 0) }, f, s.a, s.b), cam = { ...c0, look: L3(c0.look, add(p, -3, 1, 0), 0.8) };
-    return { light: "coastN", flatSun: true, dof: 0.005, focus: p, cam, fg: [plane("b47", p)],
+  night: (s, f) => { const C = Co(30, 5.6, -52), az = (35 * PI) / 180, R = 120, dx = 18 - (36 * (f - s.a)) / Math.max(1, s.b - s.a);
+    const p = add(C, R * Math.sin(az) + dx, R * Math.tan(0.262), R * Math.cos(az)), el = 0.2, look = add(C, 100 * Math.sin(az) * Math.cos(el), 100 * Math.sin(el), 100 * Math.cos(az) * Math.cos(el));
+    const cam = { pos: add(C, 0, 0.05 * Math.sin(f * 0.04), 0), look, fov: 48, roll: 0 };
+    return { light: "coastN", flatSun: true, dof: 0.005, focus: p, cam, fg: [plane("b47", p), ...[[7, 1.5, 9], [10, -3, 9], [13, 4, 12]].map(([d, sd, w]) => { const q = fgAt(cam, "oats", d, sd, 0, w); return { ...q, p: [q.p[0], coastY(q.p[0] - SET.coast[0], q.p[2] - SET.coast[2]) - 0.05, q.p[2]] as V3 }; })],
       wholes: B47KEYS(p), likeOk: ["the bomber"],
       subjects: [["the bomber", add(p, 0, 1.4, 0), 6]] }; },
-  // ...a B-47 bomber on a practice mission carried a Mark 15.: low and ahead, the B-47 sweeps past against the stars (pill B-47 /
-  // bomber)
+  // ...a B-47 bomber on a practice mission carried a Mark 15.: a cut-away: from below and beside, the B-47's fuselage is a pale
+  // see-through shell and the Mark 15 lies on its rack inside it; the camera eases in on the bomb (pills B-47 / bomber, then
+  // MARK 15 / hydrogen bomb)
   b47: (s, f) => { const p = PB(f);
-    const cam = move({ pos: add(p, -76, -16, -62), look: add(p, 0, -5, 0) }, { pos: add(p, -52, -14, -92), look: add(p, 0, -5, 0) }, f, s.a, s.b);
-    return { light: "coastN", flatSun: true, dof: 0.005, focus: p, cam, fg: [plane("b47", p, WEST, 0, 0.04)],
-      wholes: B47KEYS(p), likeOk: ["the bomber"],
-      subjects: [["the bomber", add(p, 0, 1.4, 0), 6]] }; },
-  // A fighter jet on a training flight clipped its wing.: close beside the B-47's right wing from the side, level with it: the F-86
-  // slides in from behind (screen left) and clips the wing tip: a burst of sparks, the outer engine pod knocked crooked (pill
-  // F-86 / fighter)
-  f86: (s, f) => { const p = PB(f), hit = G("clipped"), k = smooth((f - s.a) / Math.max(1, hit - s.a));
-    const contact: V3 = [6.2, -2.6, -14.6], rel: V3 = f < hit ? L3([46, -3.5, -17.5], contact, k) : add(contact, -1.1 * (f - hit), -0.28 * (f - hit), -0.1 * (f - hit));
-    const fp = add(p, ...rel), sp = f >= hit && f < hit + 14;
-    const cam = { ...move({ pos: add(p, 22, 6.5, -47), look: add(p, 4, -1.4, -12) }, { pos: add(p, 17, 6.8, -45), look: add(p, 3, -1.4, -12) }, f, s.a, s.b), fov: 60 };
-    return { light: "coastN", flatSun: true, dof: 0.005, focus: add(p, 4, 0, -12), cam,
-      fg: [plane(f < hit ? "b47" : "b47dmg", p), plane("f86", fp, WEST, f < hit ? 0 : 0.12, f < hit ? -0.05 : 0.35), ...(sp ? [{ kind: "sparks", p: add(p, 5.0, 0.2, -13.6), s: 1.6 }] : [])],
+    const cam = move({ pos: add(p, 14, -4.5, -30), look: add(p, 0, -0.2, -1) }, { pos: add(p, 4.5, -3.0, -11.5), look: add(p, 1, -0.4, -1) }, f, s.a, s.b);
+    return { light: "coastN", flatSun: true, dof: 0.005, focus: add(p, 1, -0.85, 0), cam, fg: [plane("b47x", p, WEST, 0, 0)],
       crop: ["the bomber"],
-      subjects: [["the right wing", add(p, 4.6, 0.5, -13.6), 1.5]] }; },
+      subjects: [["the bomb", add(p, 1, -0.85, 0), 1.0]] }; },
+  // A fighter jet on a training flight clipped its wing.: from below and behind, outboard of the B-47's right wing: the F-86 closes
+  // from behind and below, its tall tail fin meets the wing beside the outer engine pod (a burst of sparks, torn metal flying), and
+  // the wing tip folds down; the F-86 big in the lower picture, the wing and pod above it (pill F-86 / fighter)
+  f86: (s, f) => { const p = PB(f), hit = G("clipped") - 12, k = smooth((f - s.a) / Math.max(1, hit - s.a)), after = Math.max(0, f - hit);
+    const contact: V3 = [0.9, -2.3, -14.6], rel: V3 = f < hit ? L3([26, -4.2, -15.6], contact, k) : add(contact, -1.0 * after, -0.14 * after, 0.12 * after);
+    const fp = add(p, ...rel), sp = f >= hit && f < hit + 16, deb = f >= hit && f < hit + 26;
+    const cam = { ...move({ pos: add(p, 9, -15, -34), look: add(p, 1, 4.5, -12) }, { pos: add(p, 8, -14.5, -32.5), look: add(p, 1, 4.5, -12) }, f, s.a, s.b), fov: 66 };
+    return { light: "coastN", flatSun: true, dof: 0.005, focus: add(p, 6.5, 0.8, -14.6), cam,
+      fg: [plane(f < hit ? "b47" : "b47dmg", p), plane("f86", fp, WEST, f < hit ? 0 : 0.1 * Math.min(1, after / 8), f < hit ? -0.04 * k : -0.04 - 0.012 * after),
+        ...(sp ? [{ kind: "sparks", p: add(p, 6.5, 0.9, -14.6), s: 1.8 }] : []),
+        ...(f >= hit ? [{ kind: "debris", p: add(p, 6.5 + 0.16 * after, 0.9 - 1.0 * after - 0.05 * after * after, -14.6 - 1.2 * after), s: 0.6 + 0.2 * after, yaw: 0.2 * after, pitch: 0.15 * after }] : []),
+        ...(deb ? [{ kind: "debris", p: add(p, 6.5 + 0.9 * after, 1.0 - 0.15 * after, -14.8 - 0.8 * after), s: 0.5 + 0.12 * after, yaw: 0.35 * after }] : [])],
+      subjects: [["the right wing", add(p, 6.0, 0.8, -14.6), 1.5]] }; },
   // The fighter pilot ejected and survived.: the fighter pilot hangs under his orange and white parachute in the night sky over
   // the dunes, both hands up on the risers
   chute: (s, f) => { const Hn = Co(-30, 60 - (1.6 * (f - s.a)) / 30, -40), Pp = add(Hn, 0, -1.45, 0);
@@ -230,7 +233,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   drop: (s, f) => { const p = PD(f), go = G("he let"), t = Math.max(0, (f - go) / 30), d = 15 * t * t;
     // from a little below and to the side, level with the sound's far shore: the bomber's belly overhead with the bay doors open,
     // the Mark 15 dropping out and away toward the dark water
-    const cam = { ...move({ pos: add(p, 14, -24, -56), look: add(p, -3, -9.8, 0) }, { pos: add(p, 10, -21, -50), look: add(p, -3, -9.0, 0) }, f, s.a, s.b), fov: 52 };
+    const cam = { ...move({ pos: add(p, 14, -24, -56), look: add(p, -3, 3, 0) }, { pos: add(p, 10, -21, -50), look: add(p, -3, 4, 0) }, f, s.a, s.b), fov: 58 };
     return { light: "coastN", flatSun: true, dof: 0.005, focus: add(p, 1, -2 - d * 0.5, 0), cam,
       fg: [{ ...plane("b47bay", p), w: f < go ? 0 : -1 }, ...(f >= go ? [{ kind: "mk15", p: add(p, 1.0 + t * 1.5, -0.85 - d, 0), yaw: WEST, pitch: 0.25 * t }] : [])],
       crop: ["the bomber"],
@@ -377,7 +380,8 @@ export const SUB = 58;
 export const ITEMS = (): Item[] => ([
   { key: "mk15", kind: "pill", text: "MARK 15", sub: "hydrogen bomb", f0: G("a hydrogen"), f1: B("hookA"), y: 21, size: 90 },
   { key: "feb", kind: "pill", text: "FEB. 5, 1958", f0: G("night in"), f1: B("night"), y: 21, size: 90 },
-  { key: "b47", kind: "pill", text: "B-47", sub: "bomber", f0: S("b47"), f1: B("b47"), y: 21, size: 90 },
+  { key: "b47", kind: "pill", text: "B-47", sub: "bomber", f0: S("b47"), f1: G("carried"), y: 21, size: 90 },
+  { key: "mk15b", kind: "pill", text: "MARK 15", sub: "hydrogen bomb", f0: G("carried"), f1: B("b47"), y: 21, size: 90 },
   { key: "f86", kind: "pill", text: "F-86", sub: "fighter", f0: S("f86"), f1: G("clipped"), y: 21, size: 90 },
   { key: "rich", kind: "pill", text: "HOWARD RICHARDSON", sub: "B-47 pilot", f0: S("cockpit"), f1: B("cockpit"), y: 21, size: 72 },
   { key: "wassaw", kind: "pill", text: "WASSAW SOUND", sub: "Tybee Island, GA", f0: G("wassaw"), f1: B("drop"), y: 21, size: 80 },
@@ -402,6 +406,7 @@ export const CAPTION_MUTE: [number, number][] = [
   muteGroups("a hydrogen", "a hydrogen"),
   muteGroups("night in", "night in"),
   muteGroups("a b-47", "a b-47"),
+  muteGroups("carried", "carried"),
   muteGroups("a fighter", "a fighter"),
   muteGroups("pilot howard", "pilot howard"),
   muteGroups("wassaw", "off tybee"),

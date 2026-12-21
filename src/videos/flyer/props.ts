@@ -40,10 +40,27 @@ const trunkWoodTex = () => ctex("hbTrunkWood", 256, 256, (g) => { g.fillStyle = 
 /** a soft round contact shadow (dark in the middle, fading out) */
 const softShadowTex = () => ctex("hbSoftShadow", 128, 128, (g) => { g.clearRect(0, 0, 128, 128); const gr = g.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, "rgba(52,32,18,0.5)"); gr.addColorStop(0.6, "rgba(52,32,18,0.28)"); gr.addColorStop(1, "rgba(52,32,18,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
 
-export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "ore" | "logs" | "lamp" | "boulders" | "viewer" | "rug" | "trunk" | "bag" | "sack" | "pile" | "tub" | "stack" | "picket" | "split" | "skiff" | "mallet" | "pointer";
+
+/** Orville's portrait: a cartoon bust in the Shorts' own drawing style (round outlined head, grey hair, grey moustache, a quiet mouth),
+ *  charcoal suit, high white collar, dark tie, on a warm sepia ground */
+const orvilleBust = () => ctex("fwOrvilleBust", 360, 460, (g) => { const gr = g.createLinearGradient(0, 0, 0, 460); gr.addColorStop(0, "#d8c49a"); gr.addColorStop(1, "#b89c70"); g.fillStyle = gr; g.fillRect(0, 0, 360, 460);
+  g.lineWidth = 9; g.strokeStyle = "#120c16"; g.lineJoin = "round";
+  g.fillStyle = "#3a3a40"; g.beginPath(); g.moveTo(30, 470); g.quadraticCurveTo(40, 340, 130, 318); g.lineTo(230, 318); g.quadraticCurveTo(320, 340, 330, 470); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = "#f4f0e6"; g.beginPath(); g.moveTo(140, 318); g.lineTo(180, 392); g.lineTo(220, 318); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = "#5a2a2a"; g.beginPath(); g.moveTo(172, 372); g.lineTo(188, 372); g.lineTo(194, 450); g.lineTo(180, 462); g.lineTo(166, 450); g.closePath(); g.fill();
+  g.fillStyle = "#f0caa4"; g.fillRect(152, 270, 56, 62); g.strokeRect(152, 270, 56, 62);
+  g.fillStyle = "#f0caa4"; g.beginPath(); g.ellipse(180, 190, 92, 108, 0, 0, 7); g.fill(); g.stroke();
+  g.fillStyle = "#8e8a86"; g.beginPath(); g.ellipse(180, 118, 94, 52, 0, Math.PI, 0); g.lineTo(272, 150); g.quadraticCurveTo(230, 112, 180, 112); g.quadraticCurveTo(130, 112, 88, 150); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = "#f0caa4"; for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(180 + sx * 94, 196, 14, 26, 0, 0, 7); g.fill(); g.stroke(); }
+  g.strokeStyle = "#6a6662"; g.lineWidth = 11; for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(180 + sx * 24, 160); g.lineTo(180 + sx * 62, 154); g.stroke(); }
+  g.fillStyle = "#120c16"; for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(180 + sx * 40, 184, 9, 12, 0, 0, 7); g.fill(); }
+  g.fillStyle = "#8e8a86"; g.strokeStyle = "#120c16"; g.lineWidth = 7; g.beginPath(); g.moveTo(180, 222); g.quadraticCurveTo(120, 214, 110, 250); g.quadraticCurveTo(150, 246, 180, 238); g.quadraticCurveTo(210, 246, 250, 250); g.quadraticCurveTo(240, 214, 180, 222); g.closePath(); g.fill(); g.stroke();
+  g.strokeStyle = "#120c16"; g.lineWidth = 7; g.beginPath(); g.moveTo(158, 266); g.quadraticCurveTo(180, 270, 202, 266); g.stroke(); });
+
+export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "ore" | "logs" | "lamp" | "boulders" | "viewer" | "rug" | "trunk" | "bag" | "sack" | "pile" | "tub" | "stack" | "picket" | "split" | "skiff" | "mallet" | "pointer" | "standEmpty" | "lantern" | "portrait" | "fedora";
 /** width (along local x) and height of each, for the framing measurements */
 export const FG_SIZE: Record<FgKind, [number, number]> = { bench: [1.6, 0.9], rail: [2.4, 1.0], barrel: [0.62, 0.9], crate: [0.62, 0.62], hydrant: [0.42, 0.78], hydrantOld: [0.4, 0.95],
-  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [1.3, 0.55], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45], rug: [3.0, 0.02], trunk: [0.7, 0.32], bag: [0.44, 0.38], sack: [0.6, 0.85], pile: [1.4, 0.5], tub: [0.62, 0.3], stack: [0.3, 0.12], picket: [2.4, 1.0], split: [3.0, 1.2], mallet: [0.5, 0.14], pointer: [0.4, 0.8], skiff: [1.5, 0.6] };
+  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [1.3, 0.55], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45], rug: [3.0, 0.02], trunk: [0.7, 0.32], bag: [0.44, 0.38], sack: [0.6, 0.85], pile: [1.4, 0.5], tub: [0.62, 0.3], stack: [0.3, 0.12], picket: [2.4, 1.0], split: [3.0, 1.2], mallet: [0.5, 0.14], pointer: [0.4, 0.8], skiff: [1.5, 0.6], standEmpty: [1.5, 1.6], lantern: [0.25, 0.45], portrait: [0.62, 0.8], fedora: [0.36, 0.18] };
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const cyl = (rt: number, rb: number, h: number, x: number, y: number, z: number, n = 16) => new THREE.CylinderGeometry(rt, rb, h, n).translate(x, y, z);
 
@@ -210,6 +227,27 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
   if (kind === "pointer") { // a museum pointer: a slim pale wooden rod held at its lower end (origin), rising 65 degrees toward +x, a white tip
     const L = 0.85, cp = Math.cos(1.13), sp = Math.sin(1.13), rg = new THREE.CylinderGeometry(0.014, 0.014, L, 8); rg.translate(0, L / 2, 0); rg.rotateZ(-(Math.PI / 2 - 1.13)); b.add(rg, M("fwPtr", "#d8c08a"));
     const tp = new THREE.CylinderGeometry(0.02, 0.014, 0.08, 8); tp.translate(0, L + 0.04, 0); tp.rotateZ(-(Math.PI / 2 - 1.13)); b.add(tp, M("fwPtrTip", "#f4f0e6")); void cp; void sp; }
+  if (kind === "standEmpty") { // the museum's label stand with no board on it: two brass posts on feet, a cradle bracket on each where the board sat
+    const br = M("fwStandBrass", "#d0a840"), dk2 = M("fwStandFoot", "#4a3a22");
+    for (const sx of [-1, 1]) { b.add(B(sx * 0.55 - 0.04, 0, -0.04, sx * 0.55 + 0.04, 1.6, 0.04), br); b.add(B(sx * 0.55 - 0.3, 0, -0.26, sx * 0.55 + 0.3, 0.05, 0.26), dk2); b.add(new THREE.SphereGeometry(0.07, 10, 8).translate(sx * 0.55, 1.64, 0), br);
+      b.add(B(sx * 0.55 - 0.03 - 0.1, 0.78, -0.07, sx * 0.55 + 0.03 + 0.1, 0.83, 0.07), br); b.add(B(sx * 0.55 - 0.03 - 0.1, 0.83, -0.07, sx * 0.55 + 0.03 + 0.1, 0.87, -0.04), br); } }
+  if (kind === "lantern") { // a hand lamp held at its handle (origin), hanging below it: a ring, a brass cap, a glowing glass chimney in a wire cage, a base
+    const gl = new THREE.MeshBasicMaterial({ color: "#ffe4a0" }), br = M("fwLanBrass", "#c8a040"), wire = M("fwLanWire", "#3a3228");
+    b.add(new THREE.TorusGeometry(0.07, 0.012, 6, 16, Math.PI).translate(0, 0.0, 0), wire); b.add(cyl(0.05, 0.09, 0.07, 0, -0.1, 0, 12), br);
+    b.add(cyl(0.075, 0.075, 0.22, 0, -0.245, 0, 14), gl); for (const k of [0, 1, 2, 3]) { const a = (k * Math.PI) / 2 + 0.4; b.add(cyl(0.007, 0.007, 0.23, Math.cos(a) * 0.082, -0.245, Math.sin(a) * 0.082, 5), wire); }
+    b.add(cyl(0.09, 0.09, 0.04, 0, -0.38, 0, 14), br); }
+  if (kind === "fedora") { // a man's grey felt hat lying on its crown: a low crown with a dark band and a pinched dent, a broad brim
+    const felt = M("fwFelt2", "#6a6a6e"), band = M("fwHatBand", "#22201e");
+    b.add(cyl(0.18, 0.18, 0.012, 0, 0.006, 0, 20).scale(1, 1, 0.86), felt); b.add(cyl(0.1, 0.12, 0.11, 0, 0.065, 0, 16).scale(1, 1, 0.9), felt); b.add(cyl(0.121, 0.121, 0.03, 0, 0.03, 0, 16).scale(1, 1, 0.9), band);
+    b.add(B(-0.09, 0.118, -0.02, 0.09, 0.126, 0.02), felt); }
+  if (kind === "portrait") { // Orville's framed portrait standing on a desk (origin: the foot's middle; faces -z): a gilt frame, a strut behind, a black mourning ribbon across the top right corner with a bow
+    const gilt = M("fwGilt", "#d4a838"), dark = M("fwGiltD", "#8a6a20"), blk = M("fwMourn", "#0e0c10"), w2 = 0.5, h2 = 0.66;
+    b.add(B(-w2 / 2 - 0.05, 0.02, -0.03, w2 / 2 + 0.05, 0.12 + h2 + 0.05, 0.0), gilt); b.add(B(-w2 / 2 - 0.02, 0.05, -0.02, w2 / 2 + 0.02, 0.08 + h2 + 0.02, 0.003), dark);
+    const pm = new THREE.Mesh(new THREE.PlaneGeometry(w2, h2), lam("fwBustM", () => ({ map: orvilleBust(), emissive: new THREE.Color("#241c12"), emissiveMap: orvilleBust() }))); pm.rotation.y = Math.PI; pm.position.set(0, 0.07 + h2 / 2 + 0.01, -0.032); g.add(pm);
+    b.add(B(-0.3, 0, -0.1, 0.3, 0.025, 0.15), dark); b.add(B(-0.03, 0.12, 0.0, 0.03, 0.62, 0.22), dark);
+    const rb = new THREE.BoxGeometry(0.34, 0.05, 0.012); rb.rotateZ(-0.78); rb.translate(w2 / 2 - 0.04, 0.12 + h2 - 0.06, -0.04); b.add(rb, blk);
+    for (const sx of [-1, 1]) { const lp = new THREE.BoxGeometry(0.09, 0.05, 0.012); lp.rotateZ(sx * 0.7); lp.translate(w2 / 2 - 0.09 + sx * 0.05, 0.12 + h2 - 0.03 - sx * 0.02, -0.046); b.add(lp, blk); } b.add(new THREE.SphereGeometry(0.025, 8, 6).translate(w2 / 2 - 0.09, 0.12 + h2 - 0.03, -0.05), blk);
+    for (const sx of [-1, 1]) { const tl = new THREE.BoxGeometry(0.035, 0.13, 0.01); tl.rotateZ(sx * 0.2); tl.translate(w2 / 2 - 0.09 + sx * 0.03, 0.12 + h2 - 0.12, -0.05); b.add(tl, blk); } }
   b.build(g, true); g.traverse((o) => o.layers.set(NOINK));
   // the ore heap casts and takes no sun shadow (shadowed faces came out a pale lavender); its own soft shadow sits under it
   if (kind === "ore" || kind === "tub") g.traverse((o) => { o.castShadow = false; o.receiveShadow = false; });

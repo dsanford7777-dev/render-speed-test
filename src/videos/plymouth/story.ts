@@ -160,9 +160,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...except not one Pilgrim ever wrote it down.: by candlelight William Bradford, side-on at the oak table, writing in his book
   hookB: (s, f) => { const Bd = Rm(0, 0.48, 2.7), wr = 0.03 * Math.sin((f - s.a) * 0.6);
     const cam = move({ pos: Rm(0.35, 1.45, -0.75), look: Rm(0.0, 1.05, 2.3) }, { pos: Rm(0.32, 1.44, -0.62), look: Rm(0.0, 1.05, 2.3) }, f, s.a, s.b);
+    // his right hand holds the quill up over the page (chest height, well above the caption band); the left rests on the page
+    const qh = Rm(-0.12, DESK.y + 0.27 + wr, 2.18);
     return { light: "study", lampAt: Rm(-0.6, 1.4, 1.6), dof: 0.03, focus: head(Bd, 1.1), cam,
-      people: [P("bradford", Bd, "set", 0, { heading: PI, mode: "sit", seated: true, headTilt: 0.12, hw: [Rm(-0.05 + wr, DESK.y + 0.03, 2.2), Rm(0.3, DESK.y + 0.03, 2.25)], y0: 0.48 })],
-      fg: [{ kind: "chair", p: Rm(0, 0, 2.8), yaw: 0 }, { kind: "desktop", p: Rm(DESK.x, DESK.y, DESK.z) }],
+      people: [P("bradford", Bd, "nervous", 0, { heading: PI, mode: "sit", seated: true, headTilt: 0.12, hw: [Rm(0.2, DESK.y + 0.03, 2.2), qh], y0: 0.48 })],
+      fg: [{ kind: "chair", p: Rm(0, 0, 2.8), yaw: 0 }, { kind: "desktop", p: Rm(DESK.x, DESK.y, DESK.z), w: 1 }, { kind: "quill", p: add(qh, 0, 0.0, 0.0), roll: 0.45 }],
       subjects: [["Bradford", head(Bd, 1.1), 0.25], ["the book", Rm(-0.1, DESK.y + 0.03, DESK.z + 0.05), 0.05]] }; },
   // You see, the two men who wrote about the landing,: Bradford and Winslow stand side by side in the study, Bradford with his
   // open book held up, Winslow with a written sheet
@@ -173,32 +175,38 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("bradford", Bd, "smile", -0.2, { heading: PI, hw: hb.hw }), P("winslow", Ws, "smile", 0.2, { heading: PI, hw: hw.hw })], cards: [hb.card, hw.card], grips: [...hb.grips, ...hw.grips],
       fg: [{ kind: "desktop", p: Rm(DESK.x + 0.4, DESK.y, DESK.z) }],
       subjects: [["Bradford", head(Bd), 0.25], ["Winslow", head(Ws), 0.25]] }; },
-  // William Bradford and Edward Winslow, never mention a rock.: closer from the window side: Winslow holds the open book out,
-  // Bradford beside him with a hand on its page, both shaking their heads (pills WILLIAM BRADFORD, EDWARD WINSLOW)
-  names: (s, f) => { const Bd = Rm(0.85, 0, 0.3), Ws = Rm(0.0, 0, 0.55);
-    const cam = move({ pos: Rm(1.55, 1.55, -2.6), look: Rm(0.4, 1.05, 0.5) }, { pos: Rm(1.45, 1.55, -2.35), look: Rm(0.4, 1.05, 0.5) }, f, s.a, s.b);
-    const sw2 = swap(cam, Bd, Ws, "book", 1.15);
+  // William Bradford and Edward Winslow, never mention a rock.: a new angle: from the window side, low and close, the two men
+  // side by side facing us across the room, each searching his own paper (Bradford his book, Winslow his sheet), puzzled, shaking
+  // their heads (pills WILLIAM BRADFORD, EDWARD WINSLOW)
+  names: (s, f) => { const Bd = Rm(0.2, 0, 0.9), Ws = Rm(0.2, 0, 0.14);
+    const cam = move({ pos: Rm(3.0, 0.9, 0.52), look: Rm(0.2, 1.15, 0.52) }, { pos: Rm(2.8, 0.9, 0.52), look: Rm(0.2, 1.15, 0.52) }, f, s.a, s.b);
+    const hb = held(cam, Bd, "book", 1.0), hw = held(cam, Ws, "letter", 1.0);
     const shake = Math.sin((f - s.a) * 0.35) * 0.08;
-    return { light: "study", lampAt: Rm(0.6, 2.4, -0.6), dof: 0.03, focus: head(Bd), cam,
-      people: [P("bradford", Bd, "smile", -0.3 + shake, { heading: PI + 0.4, hw: [sw2.a] }), P("winslow", Ws, "smile", 0.3 - shake, { heading: PI + 0.4, hw: [sw2.b] })], cards: [sw2.card], grips: [sw2.a, sw2.b],
-      subjects: [["Bradford", head(Bd), 0.25], ["Winslow", head(Ws), 0.25], ["the book", sw2.card.p, 0.05]] }; },
-  // For 121 years, it was just a stone.: low on the sand at the Rock's end, alone, gulls' feathers no: just the stone, the tide
-  // lapping behind it (pill 121 YEARS)
-  stone: (s, f) => {
-    const cam = move({ pos: Sh(-3.6, 0.55, 4.6), look: Sh(0.2, 0.45, 8.6) }, { pos: Sh(-3.2, 0.6, 5.0), look: Sh(0.2, 0.45, 8.6) }, f, s.a, s.b);
-    return { light: "shoreG", dof: 0.01, focus: R0, cam,
-      fg: [{ kind: "rock", p: R0 }], wholes: [rockBox()], crop: ["the Rock"], likeOk: ["the Rock"],
-      subjects: [["the Rock", add(R0, -0.8, 0.75, -0.6), 0.3]] }; },
+    return { light: "study", lampAt: Rm(1.4, 2.4, 0.5), dof: 0.03, focus: head(Bd), cam,
+      people: [P("bradford", Bd, "nervous", -0.3 + shake, { heading: PI / 2 - 0.3, hw: hb.hw }), P("winslow", Ws, "nervous", 0.3 - shake, { heading: PI / 2 + 0.3, hw: hw.hw })], cards: [hb.card, hw.card], grips: [...hb.grips, ...hw.grips],
+      subjects: [["Bradford", head(Bd), 0.25], ["Winslow", head(Ws), 0.25]] }; },
+  // For 121 years, it was just a stone.: the Rock on the sand, ignored: a fisherman strolls past with his rod, gulls on the sand, stones
+  // at our feet (pill 121 YEARS)
+  stone: (s, f) => { const u = u01(s, f), fx = -0.4 - 0.9 * u, Fi = SG(fx, 5.3), pf = ph(f, 0.05);
+    const cam = move({ pos: Sh(-2.4, 1.15, 1.6), look: Sh(0.1, 0.55, 8.3) }, { pos: Sh(-2.1, 1.15, 1.9), look: Sh(0.1, 0.55, 8.3) }, f, s.a, s.b);
+    // a fisherman strolls past the Rock with his fish bucket, not giving it a glance; gulls on the sand, stones at our feet
+    const bk = add(Fi, 0.12, 0.82, 0);
+    return { light: "shoreG", dof: 0.01, focus: R0, cam: { ...cam, fov: 60 },
+      people: [P("fisher", Fi, "smile", 0, { side: { phase: pf, mirror: true, stride: 0.6, carry: bk, carry2: bk } })],
+      fg: [{ kind: "rock", p: R0 }, { kind: "bucket", p: add(bk, 0, 0, 0) }, { kind: "pebbles", p: SG(-0.9, 2.7), w: 1 }, { kind: "pebbles", p: SG(1.2, 2.9), w: 2 },
+        { kind: "gull", p: SG(-1.65, 3.7), yaw: 1.2 }, { kind: "gull", p: SG(-1.0, 4.6), yaw: -0.8 }, { kind: "gull", p: add(R0, -0.9, 1.02, 0.1), yaw: 0.3 }],
+      wholes: [rockBox()], crop: ["the Rock"], likeOk: ["the Rock"],
+      subjects: [["the Rock", add(R0, -0.8, 0.75, -0.6), 0.3], ["the fisherman", head(Fi, 1.55), 0.25]] }; },
   // Then, in 1741, a wharf was planned right on top of it.: two townsmen beside the Rock, one holding up the wharf plan, the other
   // pointing at the Rock; survey stakes in the sand in front of it, squared timbers stacked near us (pill 1741 / wharf planned)
-  wharf: (s, f) => { const T1 = SG(2.35, 6.4), T2 = SG(3.2, 6.1);
-    const cam = move({ pos: Sh(5.2, 1.65, 1.3), look: Sh(1.4, 0.95, 7.2) }, { pos: Sh(4.95, 1.65, 1.6), look: Sh(1.4, 0.95, 7.2) }, f, s.a, s.b);
-    const h = held(cam, T2, "plan", 1.05);
-    return { light: "shore", dof: 0.01, focus: head(T1), cam,
-      people: [P("town1", T1, "smile", -0.4, { heading: PI - 0.5, side: { phase: 0, mirror: false, stand: true, point: add(R0, 1.2, 0.8, -0.5) } }), P("town2", T2, "smile", 0.3, { heading: PI - 0.5, hw: h.hw })], cards: [h.card], grips: h.grips,
-      fg: [{ kind: "rock", p: R0 }, { kind: "stakes", p: SG(0.2, 6.6), yaw: 0 }, { kind: "timbers", p: SG(4.4, 3.6), yaw: 0.4, w: 2.4 }],
+  wharf: (s, f) => { const T1 = SG(-1.25, 5.3), T2 = SG(0.6, 5.3);
+    const cam = move({ pos: Sh(-0.75, 1.3, 0.1), look: Sh(-0.75, 0.35, 8.2) }, { pos: Sh(-0.75, 1.3, 0.4), look: Sh(-0.75, 0.35, 8.2) }, f, s.a, s.b);
+    const h = held(cam, T2, "plan", 0.85);
+    return { light: "shore", dof: 0.01, focus: head(T1), cam: { ...cam, fov: 60 },
+      people: [P("town1", T1, "smile", 0.4, { heading: PI + 0.4, side: { phase: 0, mirror: true, stand: true, point: add(R0, 0.6, 0.9, -0.9) } }), P("town2", T2, "smile", -0.3, { heading: PI - 0.3, hw: h.hw })], cards: [h.card], grips: h.grips,
+      fg: [{ kind: "rock", p: R0 }, { kind: "stakes", p: SG(0.0, 6.6), yaw: 0 }, { kind: "timbers", p: SG(0.15, 3.9), yaw: 0.5, w: 1.6, s: 0.6 }, { kind: "pebbles", p: SG(-1.2, 2.5), w: 3 }],
       wholes: [rockBox()], crop: ["the Rock"],
-      subjects: [["the townsman", head(T1), 0.25], ["the plan", h.card.p, 0.05], ["the Rock", Sh(-0.3, 0.62, 7.8), 0.3]] }; },
+      subjects: [["the townsman", head(T1), 0.25], ["the plan", h.card.p, 0.05], ["the Rock", add(R0, 0, 0.7, -0.9), 0.3]] }; },
   // So a church elder in his nineties, Thomas Faunce,: close on old Elder Faunce in his carrying chair, held up on its poles
   // (pill THOMAS FAUNCE / church elder)
   elder: (s, f) => { const C = SG(6.0, 3.0), up = 0.22, Fc: V3 = add(C, 0, up + 0.56, -0.02);
@@ -265,11 +273,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       wholes: [rockBox(R0, ROCK.h + 0.4)], crop: ["the Rock"],
       subjects: [["the patriot", head(P1), 0.25], ["the break", add(R0, 0.9, ROCK.cut + 0.1, -0.7), 0.2]] }; },
   // The bottom half stayed on the shore;: under a grey sky, the bottom half alone in its bed at the water's edge, its pale broken top
-  bottom: (s, f) => {
-    const cam = move({ pos: Sh(1.8, 2.3, 4.4), look: Sh(-0.1, 0.0, 8.4) }, { pos: Sh(1.65, 2.25, 4.7), look: Sh(-0.1, 0.0, 8.4) }, f, s.a, s.b);
-    return { light: "shoreG", dof: 0.01, focus: R0, cam,
-      fg: [{ kind: "rockBot", p: R0 }], wholes: [rockBox(R0, ROCK.cut + 0.1)], crop: ["the Rock"], likeOk: ["the Rock"],
-      subjects: [["the bottom half", add(R0, 0.3, ROCK.cut, -0.2), 0.3]] }; },
+  bottom: (s, f) => { const u = u01(s, f), cx = 3.9 + 1.4 * u;
+    const cam = move({ pos: Sh(-7.5, 1.9, 5.2), look: Sh(2.1, 0.6, 7.6) }, { pos: Sh(-7.2, 1.9, 5.3), look: Sh(2.1, 0.6, 7.6) }, f, s.a, s.b);
+    // the bottom half stays put in its bed, its pale break facing the sky; up the beach the top half rides a carriage behind the oxen, pulling away
+    return { light: "shoreG", dof: 0.01, focus: R0, cam: { ...cam, fov: 58 },
+      fg: [{ kind: "rockBot", p: R0 }, { kind: "cart", p: SG(cx, 6.6), yaw: 0 }, { kind: "rockChunk", p: add(SG(cx, 6.6), 0, 0.77, 0), s: 0.9 }, { kind: "oxen", p: SG(cx + 4.2, 6.6), yaw: 0 }, { kind: "pebbles", p: SG(-4.6, 6.0), w: 4 }, { kind: "pebbles", p: SG(-4.2, 4.7), w: 5 }],
+      wholes: [rockBox(R0, ROCK.cut + 0.1)], crop: ["the bottom half"], likeOk: ["the bottom half"],
+      subjects: [["the bottom half", add(R0, 0.3, ROCK.cut, -0.2), 0.3], ["the carriage", add(SG(cx, 6.6), 0, 1.2, 0), 0.3]] }; },
   // ...half went to the square, under a liberty pole.: the town square: the top half at the foot of the tall liberty pole, its
   // striped flag high up; two townspeople at it (pill LIBERTY POLE)
   pole: (s, f) => { const Rt = Tn(POLE.x - 0.3, 0, POLE.z - 0.55), A = Tn(-0.6, 0, 7.9), Wm = Tn(1.0, 0, 8.1);
@@ -368,9 +378,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
 /** framing trims from the local framing check: dx slides the camera sideways (metres, + = to its right), dy moves only its
  *  aim up or down, z widens the lens */
 const TRIM: Record<string, { dx?: number; dy?: number; z?: number; like?: string[] }> = {
-  hookA: { dy: 0.12, z: 1.2 }, hookB: { dy: -0.05 }, twomen: { z: 1.15 }, names: { dy: 0.3, z: 1.25 }, wharf: { dx: -0.6, like: ["the Rock"] }, elder: { dy: 0.3 },
+  hookA: { dy: 0.12, z: 1.2 }, hookB: { dy: -0.05 }, twomen: { z: 1.15 }, wharf: { dx: -0.6, like: ["the Rock"] }, elder: { dy: 0.3 },
   bottom: { dy: 0.1 }, carried: { z: 1.4, dx: 0.45 }, fell: { z: 1.25, dx: 0.4 }, parade: { z: 1.2, dx: -0.4, like: ["Pilgrim Hall"] }, back: { z: 1.15, like: ["the canopy"] }, carve: { dy: -0.15, dx: 0.25 }, after: { dy: -1.0 }, chip: { like: ["the top half"] }, sign: { dy: -0.25, like: ["the Rock"] },
-  lift: { like: ["the Rock"] }, reunite: { like: ["the Rock"] }, pole: { dy: -1.45, like: ["the Rock's top half"] },
+  names: { z: 1.3 }, lift: { like: ["the Rock"] }, reunite: { like: ["the Rock"] }, pole: { dy: -1.45, like: ["the Rock's top half"] },
 };
 const trim = (st: St3, g: string): St3 => { const t = TRIM[g]; if (!t) return st; const c = st.cam, r = camRight(c), dx = t.dx ?? 0;
   const pos = add(c.pos, r[0] * dx, 0, r[2] * dx), look = add(c.look, r[0] * dx, t.dy ?? 0, r[2] * dx);
@@ -397,8 +407,8 @@ const S = (g: string) => SHOTS.find((x) => x.g === g)!.a;
 export const SUB = 58;
 export const ITEMS = (): Item[] => ([
   { key: "rock", kind: "pill", text: "PLYMOUTH ROCK", f0: 0, f1: B("hookA"), y: 21, size: 90 },
-  { key: "bradford", kind: "pill", text: "WILLIAM BRADFORD", x: 34, f0: G("william bradford"), f1: B("names"), y: 21, size: 56 },
-  { key: "winslow", kind: "pill", text: "EDWARD WINSLOW", x: 66, f0: G("and edward"), f1: B("names"), y: 29.5, size: 56 },
+  { key: "bradford", kind: "pill", text: "WILLIAM BRADFORD", x: 37, f0: G("william bradford"), f1: B("names"), y: 21, size: 50 },
+  { key: "winslow", kind: "pill", text: "EDWARD WINSLOW", x: 63, f0: G("and edward"), f1: B("names"), y: 29.5, size: 50 },
   { key: "121", kind: "pill", text: "121 YEARS", f0: G("for 121"), f1: B("stone"), y: 21, size: 90 },
   { key: "1741", kind: "pill", text: "1741", f0: G("in 1741"), f1: B("wharf"), y: 21, size: 90 },
   { key: "faunce", kind: "pill", text: "THOMAS FAUNCE", sub: "CHURCH ELDER", f0: S("elder"), f1: B("elder"), y: 21, size: 80 },

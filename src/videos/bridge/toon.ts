@@ -52,6 +52,7 @@ export type Outfit = {
    *  the one eye read as a second, squinting eye: a wink, Sinks review 6) */ noseOut?: boolean;
   /** front view: a sergeant's three chevrons (this colour) on both upper sleeves, drawn at the shoulders over the torso's
    *  edge (Clark review 1: "discharged as a sergeant" showed no rank on the figure) */ chevrons?: string;
+  /** front view: a colonel's silver eagles (this colour): a small spread-winged bird on a shoulder board over each shoulder (norad round 2) */ eagles?: string;
   // ---- sports looks (AIRunsEverything football episodes, Dec 10 2026; src/videos/shared/looks.ts builds these). New hats:
   // "sunvisor" (a coach's visor over the hair: colour = cap), "balding" (hair at the sides only: colour = hair), "helmet"
   // (a football helmet: shell = cap, centre stripe = band, face mask = mask). All letters are plain type: never a team's
@@ -517,6 +518,7 @@ const brimBottom = (o: Outfit, H: Blob, hc: number): number | undefined => {
   const W = 2 * H.a, HH = 2 * H.b, u = W / 100, yb = hc - H.b + 0.2 * HH, ow = 0.85 * 5 * u, tip = o.hatLevel ? 0 : 3 * u;
   if (o.hat === "fedora") return yb + 1 * u + 0.06 * HH + ow / 2 + tip;
   if (o.hat === "broad") return yb + 1 * u + 0.07 * HH + ow / 2 + tip;
+  if (o.hat === "roundhat") return yb + 1 * u + 0.055 * HH + ow / 2 + tip;
   if (o.hat === "capotain") return yb + 1 * u + 0.06 * HH + ow / 2 + tip;
   if (o.hat === "cowboy") return yb + 0.08 * HH + ow / 2 + tip;
   // a cap's visor: the half-ellipse under the cap's cut line (Crater review 1: brows were drawn on the visor)
@@ -666,6 +668,16 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.poly(body, null, ow);
     const [bx, by] = R([[hx, yb + 1 * u]])[0];
     p.ell(bx, by, 0.86 * W, 0.07 * HH, shade(col, 0.85), ow, 0, 360, (a * 180) / Math.PI);
+  } else if (o.hat === "roundhat") {
+    // a plain 1700s colonial round hat (Plymouth, Dec 20 2026): a low domed crown, a plain dark band, a narrow flat brim; no gold trim,
+    // no curl (a cocked or curled brim read as a cowboy hat). colour = o.cap, band = o.band
+    const hx = cx + 0.5 * H.asym * H.a, yb = crown + 0.2 * HH, ht = 0.4 * HH, wb = 0.4 * W, wt = 0.36 * W, col = o.cap ?? "#2a2622";
+    const body = R([...sag(yb, wb).map(([x, y]) => [x + hx - cx, y] as P2).reverse(), [hx - wt, yb - 0.7 * ht], [hx - 0.24 * W, yb - 0.94 * ht], [hx, yb - ht], [hx + 0.24 * W, yb - 0.94 * ht], [hx + wt, yb - 0.7 * ht]]);
+    p.shadedFill(body, col, mul(col, SH_FELT), light, wt, 0.4);
+    p.clip(body, () => p.band(R([[hx - wb - 4 * u, yb - 0.08 * HH], [hx + wb + 4 * u, yb - 0.08 * HH]]), o.band ?? shade(col, 0.6), 0.1 * HH, 0.8 * u));
+    p.poly(body, null, ow);
+    const [bx, by2] = R([[hx, yb + 1 * u]])[0];
+    p.ell(bx, by2, 0.62 * W, 0.055 * HH, shade(col, 0.85), ow, 0, 360, (a * 180) / Math.PI);
   } else if (o.hat === "capotain") {
     // the 1620s Pilgrim's capotain (Plymouth, Dec 20 2026): a tall crown tapering toward a flat top, a narrow flat brim, a dark band
     // with a square buckle (colour = o.cap, band = o.band, buckle = o.buckle). Not a top hat (straight, 1800s) and not a broad hat
@@ -1131,6 +1143,11 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     const cx = tcx + side * 0.62 * T.a, cy = chin + 0.28 * HH, hw = 13 * u;
     for (let k = 0; k < 3; k++) { const y = cy + k * 8 * u; const pts: P2[] = [[cx - hw, y - 7 * u], [cx, y + 3 * u], [cx + hw, y - 7 * u]];
       p.stroke(pts, 6.4 * u, INK); p.stroke(pts, 4.2 * u, o.chevrons); } } });
+  if (o.eagles && !back) p.clip(tp, () => { for (const side of [-1, 1]) { // a dark shoulder board with a spread-winged bird on it
+    const cx = tcx + side * 0.5 * T.a, cy = chin + 0.24 * HH;
+    p.poly([[cx - 17 * u, cy - 10 * u], [cx + 17 * u, cy - 10 * u], [cx + 17 * u, cy + 10 * u], [cx - 17 * u, cy + 10 * u]], mul(o.jacket, [0.55, 0.55, 0.6]), 1.6 * u);
+    p.poly([[cx - 15 * u, cy - 5 * u], [cx - 9 * u, cy - 8 * u], [cx - 3 * u, cy - 3 * u], [cx, cy - 7 * u], [cx + 3 * u, cy - 3 * u], [cx + 9 * u, cy - 8 * u], [cx + 15 * u, cy - 5 * u], [cx + 9 * u, cy + 1 * u], [cx + 3 * u, cy + 2 * u], [cx + 2.5 * u, cy + 8 * u], [cx - 2.5 * u, cy + 8 * u], [cx - 3 * u, cy + 2 * u], [cx - 9 * u, cy + 1 * u]], o.eagles, 1.3 * u); }
+    for (let k = 0; k < 3; k++) { const rx = tcx + 0.3 * T.a * facing + (k - 1) * 8 * u, ry = chin + 0.5 * HH; p.poly([[rx - 3.5 * u, ry - 3 * u], [rx + 3.5 * u, ry - 3 * u], [rx + 3.5 * u, ry + 3 * u], [rx - 3.5 * u, ry + 3 * u]], ["#c8262a", "#2e5aa8", "#e8d070"][k], 1.1 * u); } }); // three ribbon bars on the chest
   if (opts.harness) {
     // the chest band and the seat loop over the clothes; worn (not hanging): the two lines meet at a knot on the chest
     p.clip(tp, () => hRope([[tcx - 1.3 * T.a, chin + 0.36 * HH], [tcx + 1.3 * T.a, chin + 0.32 * HH]]));

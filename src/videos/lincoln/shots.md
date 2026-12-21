@@ -11,7 +11,7 @@
 | 7 | springfield | 366-455 | 0:12.2-0:15.2 | moves, whip | from his tomb in Springfield, Illinois, and hold it for ransom. |
 | 8 | price | 456-521 | 0:15.2-0:17.4 | moves | The price: $200,000, |
 | 9 | freed | 522-566 | 0:17.4-0:18.9 | moves | and the engraver set free. |
-| 10 | election | 567-617 | 0:18.9-0:20.6 | still, whip | They struck on election night. But one |
+| 10 | election | 567-617 | 0:18.9-0:20.6 | moves, whip | They struck on election night. But one |
 | 11 | informer | 618-671 | 0:20.6-0:22.4 | moves | gang member was a Secret Service informer, |
 | 12 | waiting | 672-724 | 0:22.4-0:24.2 | moves | and detectives were waiting in the dark. |
 | 13 | crack | 725-775 | 0:24.2-0:25.9 | moves | The thieves cracked open the marble sarcophagus |

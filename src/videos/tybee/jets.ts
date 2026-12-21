@@ -38,13 +38,15 @@ const pod = (b: Batch, x: number, y: number, z: number, L: number, r: number, wi
 
 export type B47 = { group: THREE.Group; bayL: THREE.Object3D; bayR: THREE.Object3D; bomb: THREE.Object3D; droop: THREE.Object3D; torn: THREE.Object3D; gear: THREE.Object3D;
   /** open the bomb bay doors (0..1), drop the bomb (metres below its rack; < 0 hides it), damage the right wing, gear down */
-  pose: (o: { bay?: number; drop?: number; bomb?: boolean; damaged?: boolean; gear?: boolean }) => void; keyPoints: () => THREE.Vector3[] };
+  pose: (o: { bay?: number; drop?: number; bomb?: boolean; damaged?: boolean; gear?: boolean; show?: boolean }) => void; keyPoints: () => THREE.Vector3[] };
 /** the B-47 (about 33 m long, 35 m span): a slim fuselage, the tandem canopy well forward, shoulder wings swept 35 degrees, a
  *  twin pod on a pylon under each inner wing and a single pod near each tip, a high swept tailplane on the fin */
-export const buildB47 = (): B47 => {
+export const buildB47 = (ghost = false): B47 => {
   const G = new THREE.Group(), b = new Batch();
   // fuselage: nose at +16.5, tail cone at -16.5
-  b.add(lathe([[16.6, 0.02], [16.3, 0.6], [15.4, 1.05], [13.8, 1.3], [10, 1.42], [-6, 1.42], [-12, 1.1], [-15.5, 0.62], [-16.6, 0.3]], 28, 1.08), metal());
+  const fuse = lathe([[16.6, 0.02], [16.3, 0.6], [15.4, 1.05], [13.8, 1.3], [10, 1.42], [-6, 1.42], [-12, 1.1], [-15.5, 0.62], [-16.6, 0.3]], 28, 1.08);
+  // ghost (a cut-away): the fuselage is a pale see-through shell so the bomb on its rack shows inside
+  if (ghost) { const gm = new THREE.MeshLambertMaterial({ color: "#d8e0ec", transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide }), gs = new THREE.Mesh(fuse, gm); gs.renderOrder = 4; G.add(gs); } else b.add(fuse, metal());
   // the tandem bubble canopy (two seats in line, the third crewman in the nose) on top of the fore fuselage
   { const c = new THREE.SphereGeometry(1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2); c.scale(0.78, 0.82, 3.4); c.translate(0, 1.25, 11.6); b.add(c, glass());
     for (const z of [10.0, 11.6, 13.2]) { const fr = new THREE.TorusGeometry(0.8, 0.05, 6, 20, Math.PI); fr.scale(0.98, 1.02, 1); fr.translate(0, 1.25, z); b.add(fr, metalD()); } }
@@ -52,12 +54,15 @@ export const buildB47 = (): B47 => {
   { const n = new THREE.SphereGeometry(0.62, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2); n.rotateX(Math.PI / 2); n.translate(0, 0.05, 15.75); b.add(n, glass()); }
   // wings (shoulder mounted): root at x = 1.2, chord 6.4 m, tip at x = 17.5, swept back
   const sweep = Math.tan((35 * Math.PI) / 180);
-  for (const s of [-1, 1]) { const x0 = 1.2, x1 = 17.5, zl0 = 4.0, zt0 = -2.4, zl1 = zl0 - (x1 - x0) * sweep, zt1 = zl1 - 2.3;
-    const w = wing(x0 * s, x1 * s, zl0, zt0, zl1, zt1, 0.32); w.translate(0, 0.95, 0); b.add(w, metal());
-    // inner twin pod on a pylon, outer single pod near the tip
+  const x0 = 1.2, x1 = 17.5, zl0 = 4.0, zt0 = -2.4, zl1 = zl0 - (x1 - x0) * sweep, zt1 = zl1 - 2.3, XB = 12.0;
+  const zlAt = (x: number) => zl0 - (x - x0) * sweep, ztAt = (x: number) => zt0 + (zt1 - zt0) * ((x - x0) / (x1 - x0));
+  for (const s of [-1, 1]) {
+    // the right wing (s = -1) is built in two parts: inboard of XB (always) and the outer tip with its pod (a whole tip, or the
+    // damaged tip that droops and is hinged at the break)
+    const xe = s < 0 ? XB : x1, w = wing(x0 * s, xe * s, zl0, zt0, zlAt(xe), ztAt(xe), 0.32); w.translate(0, 0.95, 0); b.add(w, metal());
     const xi = 6.6 * s, zi = zl0 - 6.6 * sweep + 0.5, xo = 13.6 * s, zo = zl0 - 13.6 * sweep + 0.9;
     b.add(new THREE.BoxGeometry(0.18, 1.0, 2.6).translate(xi, 0.4, zi - 0.4), metal()); pod(b, xi, -0.45, zi + 0.6, 5.2, 0.68, 1.55);
-    b.add(new THREE.BoxGeometry(0.16, 0.9, 2.0).translate(xo * 1, 0.45, zo - 0.3), metal()); pod(b, xo, -0.3, zo + 0.5, 4.2, 0.6, 1); }
+    if (s > 0) { b.add(new THREE.BoxGeometry(0.16, 0.9, 2.0).translate(xo * 1, 0.45, zo - 0.3), metal()); pod(b, xo, -0.3, zo + 0.5, 4.2, 0.6, 1); } }
   // a high tailplane on the fin and the tall swept fin
   { const t = sweep * 0.95; for (const s of [-1, 1]) { const w = wing(0.2 * s, 5.8 * s, -10.2, -13.4, -10.2 - 5.6 * t, -12.0 - 5.6 * t - 0.4, 0.2); w.translate(0, 1.25, 0); b.add(w, metal()); }
     const f2 = panel([[-10.0, 0], [-14.6, 5.6], [-16.6, 5.6], [-16.2, 0]], 0.26); f2.rotateY(-Math.PI / 2); f2.translate(0, 1.1, 0); b.add(f2, metal()); }
@@ -70,12 +75,24 @@ export const buildB47 = (): B47 => {
   const door = (s: number) => { const d = new THREE.Group(), m = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.06, 5.3), metal()); m.position.set(-s * 0.375, 0, 0); d.add(m); d.position.set(s * 0.75, -1.38, -1.0); bay.add(d); return d; };
   const bayL = door(1), bayR = door(-1);
   const bomb = buildMk15(); bomb.position.set(0, -0.85, -1.0); G.add(bomb);
-  // damage on the right (x < 0) wing: the outer pod hangs down at an angle and a torn panel stands up out of the wing
-  const droop = new THREE.Group(); { const db = new Batch(); pod(db, 0, -0.3, 0.5, 4.2, 0.6, 1); db.build(droop, true); }
-  const sw = Math.tan((35 * Math.PI) / 180), xo = -13.6, zo = 4.0 - 13.6 * sw + 0.9; droop.position.set(xo, 0.45, zo); droop.visible = false; G.add(droop);
-  const torn = new THREE.Group(); { const tb = new Batch(), sh = new THREE.Shape([new THREE.Vector2(-1.2, 0), new THREE.Vector2(-0.5, 0.9), new THREE.Vector2(0.1, 0.55), new THREE.Vector2(0.6, 1.1), new THREE.Vector2(1.3, 0)]);
+  // the right (x < 0) wing's outer part (from XB out, with its pod): whole, or the damaged tip: snapped at the break, drooping and
+  // twisted down, its ragged edge dark, the pod hanging from it; a torn flap stands up out of the skin at the break
+  const sw = sweep, xo = -13.6, zo = zl0 - 13.6 * sw + 0.9;
+  const tipParts = (bent: boolean) => { const g = new THREE.Group(), tb = new Batch(), zA = zlAt(XB), zB = ztAt(XB), pz = (zA + zB) / 2;
+    const w = wing(-XB, -x1, zA, zB, zl1, zt1, 0.32); w.translate(0, 0.95, 0); tb.add(w, metal());
+    tb.add(new THREE.BoxGeometry(0.16, 0.9, 2.0).translate(xo, 0.45, zo - 0.3), metal()); { const pb = new Batch(); pod(pb, xo, -0.3, zo + 0.5, 4.2, 0.6, 1); pb.build(g, true); }
+    if (bent) { // a ragged break edge: a dark jagged strip along the snapped end of the wing
+      const jag = new THREE.Shape([new THREE.Vector2(0, 0), new THREE.Vector2(0.5, 0.35), new THREE.Vector2(0.9, 0), new THREE.Vector2(1.5, 0.45), new THREE.Vector2(2.0, 0.05), new THREE.Vector2(2.6, 0.4), new THREE.Vector2(3.0, 0)]);
+      const jg = new THREE.ShapeGeometry(jag); jg.rotateY(Math.PI / 2); jg.translate(-XB, 0.95, zA - 0.2); tb.add(jg, M("tyGash", "#4a4e56", DS)); }
+    tb.build(g, true);
+    if (!bent) return g;
+    // hinge at the break (a point on the wing's mid-chord at XB); droop the tip down and twist it nose-down
+    const H = new THREE.Group(); H.position.set(-XB, 0.95, pz); g.position.set(XB, -0.95, -pz); H.add(g); H.rotation.set(-0.28, 0.12, 0.62); return H; };
+  const tipOk = tipParts(false), tipBad = tipParts(true); tipBad.visible = false; G.add(tipOk, tipBad);
+  const droop = new THREE.Group(); droop.visible = false;
+  const torn = new THREE.Group(); { const tb = new Batch(), sh = new THREE.Shape([new THREE.Vector2(-1.4, 0), new THREE.Vector2(-0.6, 1.5), new THREE.Vector2(0.1, 0.9), new THREE.Vector2(0.7, 1.7), new THREE.Vector2(1.5, 0)]);
     const g = new THREE.ShapeGeometry(sh); g.rotateX(-0.9); tb.add(g, M("tyTorn", "#d0d4da", DS)); tb.add(new THREE.PlaneGeometry(2.4, 1.6).rotateX(-Math.PI / 2).translate(0, -0.01, -0.6), M("tyGash", "#4a4e56", DS)); tb.build(torn, true); }
-  torn.position.set(-9.8, 1.13, 4.0 - 9.8 * sw - 1.1); torn.visible = false; G.add(torn);
+  torn.position.set(-XB + 1.3, 1.13, zlAt(XB - 1.3) - 1.1); torn.visible = false; G.add(torn);
   // the landing gear (tandem main gear under the fuselage, outriggers in the inner pods): wheels only
   const gear = new THREE.Group(); { const gb = new Batch(), tyre = M("tyTyre", "#26262a", DS);
     for (const z of [5.0, -5.5]) { gb.add(new THREE.BoxGeometry(0.2, 1.3, 0.2).translate(0, -1.9, z), metalD()); for (const x of [-0.4, 0.4]) gb.add(new THREE.CylinderGeometry(0.55, 0.55, 0.32, 16).rotateZ(Math.PI / 2).translate(x, -2.6, z), tyre); }
@@ -83,8 +100,8 @@ export const buildB47 = (): B47 => {
     gb.build(gear, true); }
   gear.visible = false; G.add(gear);
   const pose: B47["pose"] = (o) => { const k = o.bay ?? 0; bayL.rotation.z = -k * 1.35; bayR.rotation.z = k * 1.35; bay.visible = k > 0.01;
-    bomb.visible = o.bomb !== false && (o.drop ?? 0) >= 0 && (k > 0.01 || (o.drop ?? 0) > 0); bomb.position.y = -0.85 - (o.drop ?? 0);
-    droop.visible = !!o.damaged; droop.rotation.set(0.25, 0, 0.5); torn.visible = !!o.damaged; gear.visible = !!o.gear; };
+    bomb.visible = o.show === true || (o.bomb !== false && (o.drop ?? 0) >= 0 && (k > 0.01 || (o.drop ?? 0) > 0)); bomb.position.y = -0.85 - (o.drop ?? 0);
+    tipOk.visible = !o.damaged; tipBad.visible = !!o.damaged; torn.visible = !!o.damaged; gear.visible = !!o.gear; };
   pose({});
   const keyPoints = () => [new THREE.Vector3(0, 0, 16.6), new THREE.Vector3(0, 0, -16.6), new THREE.Vector3(17.5, 0.95, 4 - 16.3 * sweep - 2.3), new THREE.Vector3(-17.5, 0.95, 4 - 16.3 * sweep - 2.3), new THREE.Vector3(0, 6.7, -15.5)].map((v) => G.localToWorld(v));
   return { group: G, bayL, bayR, bomb, droop, torn, gear, pose, keyPoints };
