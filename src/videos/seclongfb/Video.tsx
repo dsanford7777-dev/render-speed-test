@@ -22,7 +22,8 @@ export const lengthOf = (v: VideoDef) => v.total + (v.sponsor?.len ?? 0);
 /** the 3D layer and the labels on the episode's own clock (inside SponsorBreak this is the episode clock, slowed during the spot) */
 const Scene: React.FC<{ v: VideoDef; feed: QaFeed }> = ({ v, feed }) => {
   const f = useCurrentFrame();
-  return (<><View3D story={v.story} feed={feed} f={f} /><Overlays items={v.items} /></>);
+  const bare = (getInputProps() as { bare?: boolean }).bare; // bare: the 3D view alone (thumbnail frames)
+  return (<><View3D story={v.story} feed={feed} f={f} />{bare ? null : <Overlays items={v.items} />}</>);
 };
 export const feedOf = (v: VideoDef): QaFeed => ({ labels: v.items().filter((i) => i.kind !== "chips" && i.kind !== "tag") as QaLabel[],
   words: v.words().map((w) => ({ w: w.w, f: Math.round(w.s * v.fps) })), muted: (f) => v.mute.some(([a, b]) => f >= a && f < b) });
@@ -30,7 +31,7 @@ export const feedOf = (v: VideoDef): QaFeed => ({ labels: v.items().filter((i) =
 export const SecLongVideo: React.FC<{ v: VideoDef }> = ({ v }) => {
   const f = useCurrentFrame(), ready = useReady();
   const feed = useMemo(() => feedOf(v), [v]);
-  const voice = (getInputProps() as { voice?: boolean }).voice;
+  const { voice, bare } = getInputProps() as { voice?: boolean; bare?: boolean };
   if (!ready) return null;
   QA_CLOCK.f = f; // the framing check names frames on the screen's clock
   const sp = v.sponsor;
@@ -38,8 +39,8 @@ export const SecLongVideo: React.FC<{ v: VideoDef }> = ({ v }) => {
   return (
     <AbsoluteFill style={{ background: "#1a1416" }}>
       {sp ? <SponsorBreak id={sp.id} at={sp.at} len={sp.len} tempo={sp.tempo} wide><Scene v={v} feed={feed} /></SponsorBreak> : <Scene v={v} feed={feed} />}
-      {sp ? <OutsideSpot at={sp.at} len={sp.len}>{caps}</OutsideSpot> : caps}
-      <SubscribeTag total={lengthOf(v)} len={v.card ?? 96} name="AIRunsEverything" badge="AI" line="real AIs, real experiments" outfit={OUT["ai:claude"].o} seed={OUT["ai:claude"].seed} />
+      {bare ? null : sp ? <OutsideSpot at={sp.at} len={sp.len}>{caps}</OutsideSpot> : caps}
+      {bare ? null : <SubscribeTag total={lengthOf(v)} len={v.card ?? 96} name="AIRunsEverything" badge="AI" line="real AIs, real experiments" outfit={OUT["ai:claude"].o} seed={OUT["ai:claude"].seed} />}
       {voice ? <Audio src={staticFile(v.audio)} /> : null}
     </AbsoluteFill>
   );
