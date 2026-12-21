@@ -94,11 +94,11 @@ const deskPeople = (expr: Partial<Record<string, Expr>> = {}, look: Partial<Reco
 /** all four at the desk */
 export const desk = (video: Vid) => (s: ShotDef, f: number, expr: Partial<Record<string, Expr>> = {}, side = 1, kAt = -1, x: X = {}): St3 => ({ ...base(video), dof: 0.002, shadowR: 40,
   focus: [D.x, 1.9, D.z], people: deskPeople(expr),
-  cam: kick(mv(s, f, { pos: [D.x + 0.4 * side, 2.0, D.z - 6.6], look: [D.x, 1.45, D.z], fov: 42, roll: 0.015 * side }, { pos: [D.x - 0.2 * side, 1.95, D.z - 6.2], look: [D.x, 1.45, D.z], fov: 42, roll: -0.01 * side }), f, kAt, 0.8), ...x });
+  cam: kick(mv(s, f, { pos: [D.x + 0.4 * side, 2.0, D.z - 7.6], look: [D.x, 1.45, D.z], fov: 42, roll: 0.015 * side }, { pos: [D.x - 0.2 * side, 1.95, D.z - 7.2], look: [D.x, 1.45, D.z], fov: 42, roll: -0.01 * side }), f, kAt, 0.8), ...x });
 /** one AI at the desk, a snap in; the others stay in their places (out of frame or soft) */
 export const host = (video: Vid) => (s: ShotDef, f: number, who: string, expr: Expr, side = 1, kAt = -1, look = 0, x: X = {}): St3 => {
   const i = HOSTS.indexOf(who), p = D.spots[i], c = snap(add(p, 0.35 * side, 1.45, -4.2), add(p, 0, 1.3, 0), f, s.a, { fov: 42, roll: 0.03 * side }, 1.5, 6);
-  return { ...base(video), dof: 0.5, focus: head(p), closeup: true, shadowR: 30, people: deskPeople({ [who]: expr }, { [who]: look }).map((q) => (q.who === who ? q : { ...q, extra: true })),
+  return { ...base(video), dof: 0.5, focus: head(p), closeup: true, shadowR: 30, people: deskPeople({ [who]: expr }, { [who]: look }).filter((q) => q.who === who), // 16:9: the neighbours would sit cut at the frame edges
     cam: panC(kick(c, f, kAt, 0.8)), subjects: [[who, head(p), 0.25]], ...x };
 };
 /** the four AIs one after the other, each a snap in at the desk (the shot split in four) */

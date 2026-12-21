@@ -327,7 +327,7 @@ const sh = (g: string) => STORY.SHOTS.find((x) => x.g === g)!;
 const B = (g: string) => sh(g).b, Af = (g: string) => sh(g).a;
 const RED = "#d2262a";
 // 16:9 layout (the bracket long-form's lessons): people shots are panned so the subject stands left; pills sit at the right
-// (x 73, y 40), stamps high (y 18), the AI tag top left (y 7), the chips at y 10; captions are at 78 %.
+// (x 73, y 40; y 20 over two-coach shots, where the right coach stands under x 73), stamps high (y 18), the AI tag top left (y 7), the chips at y 10; captions are at 78 %.
 const PX = 73, PY = 40;
 const pill = (key: string, text: string, sub: string | undefined, f0: number, f1: number, size = 96): Item => ({ key, kind: "pill", text, sub, f0, f1, y: PY, x: PX, size });
 const stamp = (key: string, text: string, f0: number, f1: number, size = 140): Item => ({ key, kind: "stamp", text, f0, f1, y: 18, x: 50, rot: -4, bg: RED, fg: "#ffffff", size });
@@ -344,7 +344,7 @@ export const ITEMS = (): Item[] => ([
   tag("t-grok1", "grok", "fGrok", "fGrokLow"),
   pill("p-bama2", "9-3", "the biggest winner", W(18, "alabama"), B("rAla"), 104),
   tag("t-gpt1", "gpt", "rGpt", "rGot"),
-  pill("p-boise", "PAC-12 CHAMPION", "Boise State, 11-2", W(19, "pac-12"), B("rClose"), 72),
+  { ...pill("p-boise", "PAC-12 CHAMPION", "Boise State, 11-2", W(19, "pac-12"), B("rClose"), 72), y: 20 },
   pill("p-tenn", "10-2", "Tennessee", Af("rTenn"), B("rTenn"), 104),
   tag("t-grok2", "grok", "rLike", "rLike"),
   tag("t-grok3", "grok", "rGrok", "rIn"),
@@ -360,7 +360,7 @@ export const ITEMS = (): Item[] => ([
   tag("t-cl2", "claude", "bCl", "bCl"),
   tag("t-grok6", "grok", "sGrok", "sGrok"),
   tag("t-cl3", "claude", "sCl", "sCl"),
-  pill("p-ga3", "12-1", "Georgia, SEC champion", Af("tr1"), B("tr1"), 104),
+  { ...pill("p-ga3", "12-1", "Georgia, SEC champion", Af("tr1"), B("tr1"), 104), y: 20 },
   tag("t-cl4", "claude", "az0", "azByu"),
   pill("p-ut3", "13-0", "Utah, real", Af("utSec0"), B("utSec0"), 104),
   tag("t-grok7", "grok", "texGrok", "texGrok"),
