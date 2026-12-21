@@ -200,21 +200,24 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["Langley", head(L0), 0.25], ["the telegram", h.card.p, 0.05], ["the castle window", Rm(1.75, 2.1, 3.9), 0.3]] }; },
   // In 1914, the Smithsonian hired: in the Smithsonian office (flag), Walcott hands the contract across to Curtiss, both smiling
   y1914: (s, f) => { const Wa = Rm(0.75, 0, 0.55), Cu = Rm(-0.2, 0, 0.45);
-    const cam = move({ pos: Rm(0.2, 1.55, -5.0), look: Rm(0.2, 1.05, 1.2) }, { pos: Rm(0.2, 1.55, -4.6), look: Rm(0.2, 1.05, 1.2) }, f, s.a, s.b);
-    const x = swap(cam, Wa, Cu, "contract", 1.15);
-    return { light: "office", dof: 0.03, focus: x.card.p, cam, people: [P("walcott", Wa, "smile", -0.3, { heading: PI, hw: [x.a] }), P("curtiss", Cu, "smile", 0.3, { heading: PI, hw: [x.b] })],
+    const cam = move({ pos: Rm(0.2, 1.55, -4.5), look: Rm(0.2, 1.5, 1.2) }, { pos: Rm(0.2, 1.55, -4.1), look: Rm(0.2, 1.5, 1.2) }, f, s.a, s.b); // (Dec 21 round 3 g03: aimed up + closer so the feet sit at 82-86 %, and a rug under them)
+    const x = swap(cam, Wa, Cu, "contract", 1.28);
+    return { light: "office", dof: 0.03, focus: x.card.p, cam, fg: [{ kind: "rug", p: Rm(0.2, 0, 0.0), yaw: 0, w: 3.6 }], people: [P("walcott", Wa, "smile", -0.3, { heading: PI, hw: [x.a] }), P("curtiss", Cu, "smile", 0.3, { heading: PI, hw: [x.b] })],
       cards: [x.card], grips: [x.a, x.b], subjects: [["Walcott", head(Wa), 0.25], ["Curtiss", head(Cu), 0.25]] }; },
   // Glenn Curtiss, the Wrights' patent rival, to rebuild it.: Curtiss alone by the window with the contract, a sly look
   curtiss: (s, f) => { const Cu = Rm(1.9, 0, -0.6);
     const cam = move({ pos: Rm(-0.6, 1.5, -3.6), look: Rm(1.7, 1.25, -0.6) }, { pos: Rm(-0.4, 1.5, -3.4), look: Rm(1.7, 1.25, -0.6) }, f, s.a, s.b);
-    const h = held(cam, Cu, "contract", HOLD);
-    return { light: "office", dof: 0.04, focus: head(Cu), cam, people: [P("curtiss", Cu, "sly", 0, { heading: PI - 0.5, hw: h.hw })], cards: [h.card], grips: h.grips,
-      subjects: [["Curtiss", head(Cu), 0.25]] }; },
+    // (Dec 21 round 3 g03: no paper held at the chest any more: Curtiss stands beside an aeroplane propeller on a stand, one hand on its blade)
+    const r = camRight(cam), PR: V3 = add(Cu, -r[0] * 0.58 - 0.35 * Math.sin(PI / 2 - 0.3), 0, -r[2] * 0.58 - 0.2), hand = add(PR, 0.1, 1.1, -0.1);
+    return { light: "office", dof: 0.04, focus: head(Cu), cam, fg: [{ kind: "propeller", p: PR, yaw: Math.atan2(cam.look[0] - cam.pos[0], cam.look[2] - cam.pos[2]), s: 1.0 }],
+      people: [P("curtiss", Cu, "sly", 0, { heading: PI - 0.5, hw: [hand] })],
+      subjects: [["Curtiss", head(Cu), 0.25], ["the propeller", add(PR, 0, 1.15, 0), 0.5]] }; },
   // Curtiss changed the wings and tail, added floats,: at Keuka Lake Curtiss on a crate at the Aerodrome's tail, a mallet in his hand
-  rebuild: (s, f) => { const A: V3 = Lk(0, -0.1, 14), Cu = Lk(0.0, 0.0, 4.15), hand: V3 = Lk(0.0, 1.45, 4.6);
-    const cam = move({ pos: Lk(-7.2, 3.6, -0.6), look: Lk(0.8, 1.5, 6.3) }, { pos: Lk(-6.9, 3.6, -0.3), look: Lk(0.8, 1.5, 6.3) }, f, s.a, s.b);
-    return { light: "lake", dof: 0.01, focus: add(Cu, 0, 1.5, 0), cam, fg: [{ kind: "mallet", p: hand, yaw: -PI / 2, s: 1.6 }], aero: { p: A, yaw: 0 },
-      people: [P("curtiss", Cu, "smile", 0, { onBoard: true, side: { phase: 0, mirror: true, stand: true, carry: hand } })],
+  rebuild: (s, f) => { const A: V3 = Lk(0, -0.1, 14), Cu = Lk(0.0, 0.0, 3.55), bk = 0.16 * (0.5 - 0.5 * Math.cos(((f - s.a) / 18) * Math.PI * 2)), h0: V3 = Lk(0.0, 1.0, 3.98 - bk), h1: V3 = Lk(0.0, 1.04, 4.34 - bk);
+    // (Dec 21 round 3 g03: the mallet was held at his eye like a telescope: now at chest height in both hands, the head swinging against the tail fin's front edge)
+    const cam = move({ pos: Lk(-7.2, 3.6, -0.6), look: Lk(0.8, 1.5, 5.9) }, { pos: Lk(-6.9, 3.6, -0.3), look: Lk(0.8, 1.5, 5.9) }, f, s.a, s.b);
+    return { light: "lake", dof: 0.01, focus: add(Cu, 0, 1.5, 0), cam, fg: [{ kind: "mallet", p: h0, yaw: -PI / 2, s: 1.8 }], aero: { p: A, yaw: 0 },
+      people: [P("curtiss", Cu, "smile", 0, { onBoard: true, side: { phase: 0, mirror: true, stand: true, carry: h0, carry2: h1 } })],
       subjects: [["Curtiss", head(Cu), 0.25], ["the tail", add(A, 0, 2.3, -8), 1.3]] }; },
   // and made brief hops off a New York lake.: the Aerodrome skims just over the lake, spray and a wake joined to its floats,
   // Curtiss at the wheel in its pilot's car, green hills
@@ -299,11 +302,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "office", noFlag: true, dof: 0.03, focus: x.card.p, cam, people: [P("official", Of, "smile", 0.3, { heading: PI, hw: [x.a] }), P("executor", Ex, "smile", -0.3, { heading: PI, hw: [x.b] })],
       cards: [x.card], grips: [x.a, x.b], subjects: [["the dollar", x.card.p, 0.05], ["the official", head(Of), 0.25]] }; },
   // And the contract has a catch:: the executor by the window, the contract held up, firm
-  contract: (s, f) => { const E = Rm(1.8, 0, -1.2);
-    const cam = move({ pos: Rm(-0.4, 1.55, -4.4), look: Rm(1.6, 1.25, -1.2) }, { pos: Rm(-0.25, 1.55, -4.1), look: Rm(1.6, 1.25, -1.2) }, f, s.a, s.b);
-    const h = held(cam, E, "contract", HOLD);
-    return { light: "office", dof: 0.04, focus: head(E), cam, people: [P("executor", E, "firm", 0, { heading: PI - 0.5, hw: h.hw })], cards: [h.card], grips: h.grips,
-      subjects: [["the executor", head(E), 0.25], ["the contract", h.card.p, 0.05]] }; },
+  contract: (s, f) => { const nib: V3 = Rm(0.2, 0.845, 1.9), hp: V3 = add(nib, 0.17, 0.25, 0), pg: V3 = Rm(-0.02, 0.85, 1.97), flat: V3 = Rm(-0.2, 0.88, 1.95);
+    // (Dec 21 round 3 g03: its own picture, no lone man holding a paper: two men at the desk from above, the executor signing the contract with a pen, the official's hand flat on its corner)
+    const cam = move({ pos: Rm(0.0, 3.0, -1.4), look: Rm(0.0, 0.85, 2.1), fov: 56 }, { pos: Rm(0.0, 2.9, -1.1), look: Rm(0.0, 0.85, 2.1), fov: 56 }, f, s.a, s.b);
+    return { light: "office", noFlag: true, dof: 0.03, focus: pg, cam, fg: [{ kind: "pen", p: nib, yaw: 0, s: 2.0 }, { kind: "rug", p: Rm(0, 0, 0.55), yaw: 0, w: 3.8 }], cards: [{ kind: "contract", p: pg, spin: 0, s: 2.1, flat: true }], grips: [],
+      people: [P("executor", Rm(0.68, 0, 2.3), "firm", 0, { heading: PI, hw: [hp] }), P("official", Rm(-0.72, 0, 2.3), "smile", 0, { heading: PI, hw: [flat] })],
+      subjects: [["the executor", head(Rm(0.68, 0, 2.3)), 0.25], ["the contract", pg, 0.2]] }; },
   // if the Smithsonian ever says an earlier machine could carry a man...: the Aerodrome on show, no label; the attendant looks up
   ifsays: (s, f) => { const cut = innerCuts("ifsays")[0] ?? s.b;
     if (f < cut) { const K = Hl(-2.0, 0, RAIL - 0.8);
