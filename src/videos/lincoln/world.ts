@@ -100,7 +100,7 @@ class CardPool {
 }
 
 /** a moving thing's pose: where (its ground point), its yaw (0 = front toward -z), shown or not */
-type Pose = { p: V3; yaw?: number };
+type Pose = { p: V3; yaw?: number; tilt?: number };
 const place = (o: THREE.Object3D, q: Pose | undefined) => { o.visible = !!q; if (!q) return; o.position.set(...q.p); o.rotation.set(0, q.yaw ?? 0, 0); o.updateMatrixWorld(true); };
 
 /** the Lincoln world */
@@ -174,6 +174,8 @@ export class HbWorld {
       R.ceilM.color.set(k === "cryptW" ? "#262631" : k === "cryptN" ? "#2c2c38" : "#c2b8a2");
       const lo = st.lidOpen ?? 0; R.sarcLid.position.z = 1.6 - 0.55 * lo; R.sarcLid.rotation.y = 0.18 * lo; R.sarcEnd.visible = !st.endOff;
       if (st.lidAt) { R.sarcLid.position.x = 12000 + st.lidAt[0]; R.sarcLid.position.z = 1.6 + st.lidAt[1]; R.sarcLid.rotation.y = st.lidAt[2]; } else R.sarcLid.position.x = 12000;
+      { const lt = st.lidTilt ?? 0, y1 = (R.sarcLid.userData.y1 ??= R.sarcLid.position.y) as number, hl = 1.26; // one end prised up (pivot at the far end's foot)
+        R.sarcLid.rotation.z = lt; R.sarcLid.position.y = y1 + hl * Math.sin(lt); R.sarcLid.position.x += hl * (Math.cos(lt) - 1); }
       R.win.intensity = k === "cryptN" || k === "cryptW" ? 0 : k === "cell" ? 4 : 6; R.lamp.intensity = k === "cryptN" ? 2.2 : k === "cryptW" ? 4 : 4;
       if (st.lampAt) R.lamp.position.set(...st.lampAt); else R.lamp.position.set(12000, 3.2, 0.4); }
 
@@ -183,7 +185,7 @@ export class HbWorld {
       for (const q of st.fg ?? []) { const key = `${q.kind}|${q.w ?? 0}`, n = used[key] ?? 0; used[key] = n + 1;
         let list = this.fgPool.get(key); if (!list) { list = []; this.fgPool.set(key, list); }
         while (list.length <= n) { const g = buildProp(q.kind as FgKind, q.w ?? 0); this.root.add(g); list.push(g); }
-        const g = list[n]; g.visible = true; g.position.set(...q.p); g.rotation.set(0, q.yaw ?? 0, 0); g.scale.setScalar(q.s ?? 1); } }
+        const g = list[n]; g.visible = true; g.position.set(...q.p); g.rotation.set(0, q.yaw ?? 0, (q as Pose).tilt ?? 0); g.scale.setScalar(q.s ?? 1); } }
     for (const p of Object.values(this.cards)) p.hide();
     const cn: Record<string, number> = {};
     for (const cd of st.cards ?? []) { const k = cn[cd.kind] ?? 0; cn[cd.kind] = k + 1; this.cards[cd.kind].put(k, cd.p, cam, cd.spin, cd.s, !!cd.flat, !!cd.wall); }
