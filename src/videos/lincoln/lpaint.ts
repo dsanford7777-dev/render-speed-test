@@ -104,3 +104,13 @@ export const grilleTex = (lit: boolean) => ctex("lnGrille" + (lit ? "L" : "D"), 
   g.fillStyle = "#6e6a62"; g.fillRect(0, 300, 256, 84); // the floor inside
   g.fillStyle = "#26262a"; for (let x = 16; x < 256; x += 30) g.fillRect(x, 0, 9, 384); for (const y of [40, 190, 350]) g.fillRect(0, y, 256, 12);
 });
+
+/** the courtroom's flag: thirteen red and white stripes, a blue canton of small white stars (no words) */
+export const flagTex = () => ctex("lnFlag", 380, 240, (g) => {
+  const W = 380, H = 240, sh = H / 13;
+  for (let k = 0; k < 13; k++) { g.fillStyle = k % 2 === 0 ? "#b82a2a" : "#f4f0e6"; g.fillRect(0, k * sh, W, sh + 1); }
+  g.fillStyle = "#26386e"; g.fillRect(0, 0, 160, sh * 7);
+  g.fillStyle = "#f4f0e6";
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 6; c++) { g.beginPath(); g.arc(14 + c * 26 + (r % 2) * 13, 14 + r * 26, 4, 0, 6.3); g.fill(); }
+  const gr = g.createLinearGradient(0, 0, W, 0); for (let k = 0; k <= 6; k++) gr.addColorStop(k / 6, k % 2 ? "rgba(0,0,0,0.14)" : "rgba(255,255,255,0.08)");
+  g.fillStyle = gr; g.fillRect(0, 0, W, H); });

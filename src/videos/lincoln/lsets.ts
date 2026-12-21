@@ -11,7 +11,7 @@ import { rep } from "./cpaint";
 import { roomInTex } from "./hpaint";
 import { nightSkyTex } from "./spaint";
 import { NOISE, noInk, skyCyl, sheet, pines, lin, rr, addHouse, HOUSES, HouseSpec } from "./ssets";
-import { graniteTex, marbleTex, backbarTex, grilleTex } from "./lpaint";
+import { graniteTex, marbleTex, backbarTex, grilleTex, flagTex } from "./lpaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 
@@ -112,13 +112,14 @@ export function buildVillage(): VillageSet {
 
 export type RoomKind = "saloon" | "cell" | "court" | "cryptN" | "crypt" | "crypt01" | "parlor";
 export type RoomSet = { group: THREE.Group; dress: Record<string, THREE.Group>; plain: THREE.Group; stone: THREE.Group; crypt: THREE.Group; sarc: THREE.Group; sarcLid: THREE.Object3D; sarcEnd: THREE.Object3D;
-  floorWhole: THREE.Object3D; floorPit: THREE.Object3D; pit: THREE.Group; fill: THREE.Mesh; cage: THREE.Group; lamp: THREE.PointLight; win: THREE.PointLight };
+  ceilM: THREE.MeshBasicMaterial; floorWhole: THREE.Object3D; floorPit: THREE.Object3D; pit: THREE.Group; fill: THREE.Mesh; cage: THREE.Group; lamp: THREE.PointLight; win: THREE.PointLight };
 /** one room: plaster walls over a wood wainscot (saloon, court, parlour), dressed granite (the cell, darker; the burial room,
  *  pale), each dressing's own furniture */
 export function buildRoom(): RoomSet {
   const G = new THREE.Group(), ox = SET.room[0], W = ROOM.w, z0 = ROOM.z0, z1 = ROOM.z1, h = ROOM.h;
+  const ceilM = new THREE.MeshBasicMaterial({ color: "#c2b8a2" });
   const plaster = M("hbPlaster", "#d8ccb0"), wain = lam("hbWain", () => ({ map: rep(planksHD(), 1, 0.4), color: "#7a5434" })), floorM = lam("hbFloor", () => ({ map: rep(planksHD(), 3, 3), color: "#9a7a58" }));
-  { const rb = new Batch(); rb.add(boxGeo(V(ox - W / 2, h, z0), V(ox + W / 2, h + 0.1, z1), 0, true), new THREE.MeshBasicMaterial({ color: "#c2b8a2" })); rb.build(G, true); }
+  { const rb = new Batch(); rb.add(boxGeo(V(ox - W / 2, h, z0), V(ox + W / 2, h + 0.1, z1), 0, true), ceilM); rb.build(G, true); }
   // the plaster shell with its plank floor
   const plain = new THREE.Group(); G.add(plain);
   { const b = new Batch();
@@ -218,7 +219,14 @@ export function buildRoom(): RoomSet {
     b.add(B(ox + K.x - K.w / 2, 0, K.z + K.d / 2, ox + K.x + K.w / 2, 0.45, K.z + K.d / 2 + 0.9), dark); // the dais behind it
     b.add(B(ox - W / 2, 0, z1 - 0.05, ox + W / 2, 2.6, z1 - 0.01), lam("lnPanel", () => ({ map: rep(planksHD(), 3, 1), color: "#6a4428" })));
     b.add(B(ox - W / 2, 2.6, z1 - 0.09, ox + W / 2, 2.72, z1 - 0.01), dark);
-    b.build(R, true); }
+    // the flag on the wall behind the bench (a gold rod above it), and the judge's gavel on a sounding block on the bench top
+    b.add(B(ox + K.x - 0.8, 2.5, z1 - 0.1, ox + K.x + 0.9, 2.56, z1 - 0.07), M("lnBrass", "#c89a40"));
+    const gx = ox + K.x - 0.3, gz = 2.0;
+    b.add(B(gx - 0.15, 1.31, gz - 0.1, gx + 0.15, 1.36, gz + 0.1), M("lnBenchD2", "#2c1a0e"));
+    b.add(B(gx - 0.14, 1.36, gz - 0.015, gx + 0.16, 1.395, gz + 0.015), M("lnGavelH", "#8a5a30"));
+    b.add(B(gx + 0.1, 1.36, gz - 0.09, gx + 0.22, 1.47, gz + 0.09), M("lnGavelH", "#8a5a30"));
+    b.build(R, true);
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.5 * 240 / 380), lam("lnFlagM", () => ({ map: flagTex(), side: THREE.DoubleSide }))); fl.rotation.y = Math.PI; fl.position.set(ox + K.x + 0.05, 1.86, z1 - 0.065); R.add(fl); }
   // ---- the parlour (1963): a rug, a wing chair, a side table and lamp, two framed pictures ----
   { const R = dress.parlor, b = new Batch();
     b.add(B(ox + 1.7, 0, 2.6, ox + 2.6, 0.45, 3.5), M("lnChair", "#5a6e5a")); b.add(B(ox + 1.7, 0.45, 3.3, ox + 2.6, 1.3, 3.6), M("lnChair", "#5a6e5a"));
@@ -230,7 +238,7 @@ export function buildRoom(): RoomSet {
     for (const [x, w] of [[-0.9, 0.8], [0.6, 0.6]] as [number, number][]) { const pic = new THREE.Mesh(new THREE.PlaneGeometry(w, 0.55), lam("stPic", () => ({ map: roomInTex() }))); pic.rotation.y = Math.PI; pic.position.set(ox + x, 2.025, z1 - 0.06); R.add(pic); } }
   const lamp = new THREE.PointLight("#ffe2b0", 4, 12, 1.4); lamp.position.set(ox, 3.2, 0.4); G.add(lamp);
   const win = new THREE.PointLight("#e8f0ff", 6, 14, 1.2); win.position.set(ox + W / 2 - 0.8, 2.2, -0.9); G.add(win);
-  noInk(G); return { group: G, dress, plain, stone, crypt, sarc, sarcLid: sarcLid!, sarcEnd: sarcEnd!, floorWhole, floorPit, pit, fill: fill!, cage, lamp, win };
+  noInk(G); return { group: G, ceilM, dress, plain, stone, crypt, sarc, sarcLid: sarcLid!, sarcEnd: sarcEnd!, floorWhole, floorPit, pit, fill: fill!, cage, lamp, win };
 }
 
 /** the coffin (local origin on the floor under its middle, long axis along x): a six-sided walnut case covered in black cloth,
