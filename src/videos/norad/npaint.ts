@@ -87,30 +87,44 @@ export const boardTex = (sleigh: boolean, planes = false, bare = false) => ctex(
   const X = (m: number) => 1024 - 353 * m, Y = (h: number) => 512 + 353 * (2.2 - h);
   if (planes) {
     // an aircraft blip: a small plane seen from above (white, dark edge) with its plotted track behind it: yellow dots and a dashed line
-    const plane = (x: number, y: number, a: number, sz = 120) => { const ux = Math.cos(a), uy = Math.sin(a);
-      g.strokeStyle = "#f2d040"; g.fillStyle = "#f2d040"; g.lineWidth = 9; g.setLineDash([26, 16]); g.beginPath(); g.moveTo(x - ux * sz * 2.6, y - uy * sz * 2.6); g.lineTo(x - ux * sz * 0.55, y - uy * sz * 0.55); g.stroke(); g.setLineDash([]);
-      for (let k = 1; k <= 3; k++) { g.beginPath(); g.arc(x - ux * sz * (0.9 + k * 0.55), y - uy * sz * (0.9 + k * 0.55), 11, 0, 6.3); g.fill(); }
+    const plane = (x: number, y: number, a: number, sz = 120, short = false) => { const ux = Math.cos(a), uy = Math.sin(a);
+      g.strokeStyle = "#f2d040"; g.fillStyle = "#f2d040"; g.lineWidth = 9; g.setLineDash([26, 16]); g.beginPath(); g.moveTo(x - ux * sz * (short ? 1.35 : 2.6), y - uy * sz * (short ? 1.35 : 2.6)); g.lineTo(x - ux * sz * 0.55, y - uy * sz * 0.55); g.stroke(); g.setLineDash([]);
+      if (!short) for (let k = 1; k <= 3; k++) { g.beginPath(); g.arc(x - ux * sz * (0.9 + k * 0.55), y - uy * sz * (0.9 + k * 0.55), 11, 0, 6.3); g.fill(); }
       g.save(); g.translate(x, y); g.rotate(a); g.lineWidth = 6; g.lineJoin = "round"; g.strokeStyle = "#0e2a36"; g.fillStyle = "#f6f0d8";
       g.beginPath(); g.ellipse(0, 0, sz * 0.52, sz * 0.1, 0, 0, 6.3); g.fill(); g.stroke();
       for (const sy of [-1, 1]) { g.beginPath(); g.moveTo(sz * 0.12, sy * sz * 0.06); g.lineTo(-sz * 0.22, sy * sz * 0.52); g.lineTo(-sz * 0.34, sy * sz * 0.52); g.lineTo(-sz * 0.14, sy * sz * 0.06); g.closePath(); g.fill(); g.stroke();
         g.beginPath(); g.moveTo(-sz * 0.4, sy * sz * 0.04); g.lineTo(-sz * 0.56, sy * sz * 0.2); g.lineTo(-sz * 0.6, sy * sz * 0.2); g.lineTo(-sz * 0.5, sy * sz * 0.03); g.closePath(); g.fill(); g.stroke(); }
       g.restore(); };
     // the two being plotted now (each man's marker is at the front of one track), then the rest
-    plane(X(0.42), Y(1.55), -0.35); plane(X(-0.42), Y(1.55), Math.PI + 0.35);
-    plane(X(1.6), Y(2.7), 0.25, 110); plane(X(-1.5), Y(2.6), Math.PI - 0.3, 110); plane(X(0.2), Y(2.55), 0.5, 100); plane(X(-0.1), Y(1.95), 2.6, 90);
-    plane(X(2.3), Y(1.8), 0.2, 90); plane(X(-2.3), Y(1.9), 2.9, 90); }
-  if (sleigh) { g.strokeStyle = "#e8342e"; g.lineCap = "round"; g.lineJoin = "round"; g.lineWidth = 17; g.fillStyle = "rgba(232,52,46,0.28)";
-    // the sleigh: curled runner, a body, a sack, and the red track behind it that the airman is drawing now (it ends at the marker)
-    g.beginPath(); g.moveTo(X(0.04), Y(1.42)); g.lineTo(X(0.66), Y(1.42)); g.quadraticCurveTo(X(0.8), Y(1.42), X(0.78), Y(1.56)); g.stroke();
-    g.beginPath(); g.moveTo(X(0.1), Y(1.44)); g.lineTo(X(0.07), Y(1.68)); g.lineTo(X(0.6), Y(1.68)); g.quadraticCurveTo(X(0.7), Y(1.58), X(0.64), Y(1.44)); g.closePath(); g.fill(); g.stroke();
-    g.beginPath(); g.arc(X(0.22), Y(1.78), 0.1 * 353, 0, 6.3); g.stroke();
-    g.beginPath(); g.moveTo(X(0.0), Y(1.52)); g.quadraticCurveTo(X(-0.14), Y(1.54), X(-0.24), Y(1.32)); g.stroke();
-    // one reindeer in front: body, neck, head, antlers, four legs, a rein to the sleigh
-    g.lineWidth = 15; g.beginPath(); g.moveTo(X(0.7), Y(1.58)); g.lineTo(X(0.9), Y(1.58)); g.stroke();
-    g.fillStyle = "rgba(232,52,46,0.28)"; g.beginPath(); g.ellipse(X(1.12), Y(1.58), 0.23 * 353, 0.1 * 353, 0, 0, 6.3); g.fill(); g.stroke();
-    g.beginPath(); g.moveTo(X(1.28), Y(1.62)); g.lineTo(X(1.38), Y(1.8)); g.stroke(); g.beginPath(); g.arc(X(1.42), Y(1.84), 0.05 * 353, 0, 6.3); g.stroke();
-    g.beginPath(); g.moveTo(X(1.4), Y(1.9)); g.lineTo(X(1.34), Y(2.07)); g.moveTo(X(1.37), Y(1.99)); g.lineTo(X(1.5), Y(2.04)); g.stroke();
-    for (const lx of [0.95, 1.03, 1.21, 1.29]) { g.beginPath(); g.moveTo(X(lx), Y(1.5)); g.lineTo(X(lx - 0.02), Y(1.3)); g.stroke(); } }
+    plane(X(0.3), Y(1.55), -0.35, 120, true); plane(X(-0.3), Y(1.55), Math.PI + 0.35, 120, true);
+    plane(X(1.0), Y(2.6), 0.25, 110, true); plane(X(-1.0), Y(2.55), Math.PI - 0.3, 110, true); plane(X(0.2), Y(2.55), 0.5, 100); plane(X(-0.1), Y(1.95), 2.6, 90);
+    }
+  if (sleigh) { g.strokeStyle = "#e8342e"; g.lineCap = "round"; g.lineJoin = "round"; g.lineWidth = 16; g.fillStyle = "rgba(232,52,46,0.28)";
+    // round 3: the sleigh drawn so it reads as a sleigh: two curled runners under the body (struts between), a high curled front,
+    // a lumpy toy sack on the seat; the red track behind it ends at the marker. u = metres from the sleigh's rear (+ = screen left)
+    const U = (u: number) => X(u * 0.92);
+    // the runner: rear tip up, long flat, the front curled up and over into a scroll
+    g.beginPath(); g.moveTo(U(0.0), Y(1.5)); g.quadraticCurveTo(U(0.01), Y(1.4), U(0.1), Y(1.4)); g.lineTo(U(0.72), Y(1.4)); g.bezierCurveTo(U(0.88), Y(1.4), U(0.94), Y(1.5), U(0.9), Y(1.58)); g.bezierCurveTo(U(0.87), Y(1.63), U(0.8), Y(1.6), U(0.82), Y(1.55)); g.stroke();
+    // two struts from the runner up to the body
+    g.lineWidth = 13; for (const u of [0.22, 0.6]) { g.beginPath(); g.moveTo(U(u), Y(1.4)); g.lineTo(U(u), Y(1.5)); g.stroke(); }
+    g.lineWidth = 16;
+    // the body: a flat floor, a low back, and a tall front that sweeps up and curls forward
+    g.beginPath(); g.moveTo(U(0.02), Y(1.72)); g.quadraticCurveTo(U(0.03), Y(1.56), U(0.1), Y(1.5)); g.lineTo(U(0.68), Y(1.5)); g.bezierCurveTo(U(0.84), Y(1.5), U(0.92), Y(1.7), U(0.86), Y(1.86));
+    g.bezierCurveTo(U(0.83), Y(1.95), U(0.73), Y(1.93), U(0.75), Y(1.85)); g.lineTo(U(0.73), Y(1.68)); g.closePath(); g.fill(); g.stroke();
+    // a wrapped present on the seat: a box with a ribbon across it and a bow
+    g.lineWidth = 13; g.fillStyle = "rgba(232,52,46,0.4)"; g.beginPath(); g.rect(U(0.42), Y(1.94), 0.3 * 353 * 0.92 * -1, 0.22 * 353); g.fill(); g.stroke();
+    g.lineWidth = 9; g.beginPath(); g.moveTo(U(0.27), Y(1.94)); g.lineTo(U(0.27), Y(1.72)); g.moveTo(U(0.42), Y(1.83)); g.lineTo(U(0.12), Y(1.83)); g.stroke();
+    g.beginPath(); g.ellipse(U(0.2), Y(2.0), 0.05 * 353, 0.035 * 353, -0.4, 0, 6.3); g.ellipse(U(0.34), Y(2.0), 0.05 * 353, 0.035 * 353, 0.4, 0, 6.3); g.stroke();
+    g.lineWidth = 16;
+    // the track behind the sleigh that the airman is drawing now (it ends at the marker)
+    g.beginPath(); g.moveTo(U(0.0), Y(1.5)); g.quadraticCurveTo(X(-0.1), Y(1.52), X(-0.15), Y(1.32)); g.stroke();
+    // one reindeer in front, smaller: body, neck, head, antlers, four legs, a rein to the sleigh
+    const RX = (m: number) => X(0.94 + (m - 0.89) * 0.72), RYv = (h: number) => Y(1.4 + (h - 1.3) * 0.72);
+    g.lineWidth = 12; g.beginPath(); g.moveTo(U(0.84), Y(1.62)); g.lineTo(RX(0.96), RYv(1.58)); g.stroke();
+    g.fillStyle = "rgba(232,52,46,0.28)"; g.beginPath(); g.ellipse(RX(1.12), RYv(1.58), 0.23 * 353 * 0.72, 0.1 * 353 * 0.72, 0, 0, 6.3); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(RX(1.28), RYv(1.62)); g.lineTo(RX(1.38), RYv(1.8)); g.stroke(); g.beginPath(); g.arc(RX(1.42), RYv(1.84), 0.05 * 353 * 0.8, 0, 6.3); g.stroke();
+    g.beginPath(); g.moveTo(RX(1.4), RYv(1.9)); g.lineTo(RX(1.34), RYv(2.07)); g.moveTo(RX(1.37), RYv(1.99)); g.lineTo(RX(1.5), RYv(2.04)); g.stroke();
+    for (const lx of [0.95, 1.03, 1.21, 1.29]) { g.beginPath(); g.moveTo(RX(lx), RYv(1.5)); g.lineTo(RX(lx - 0.02), RYv(1.3)); g.stroke(); } }
 });
 
 /** today's tracking screen: a night globe view of North America, a dotted path and a glowing sleigh icon */

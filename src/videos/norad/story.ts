@@ -279,16 +279,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["airman 1", head(a1), 0.25], ["airman 2", head(a2), 0.25]] }; },
   // At Christmas, someone drew a sleigh on the glass board: an airman in profile at the board, his hand on the red grease-pencil
   // sleigh he has drawn, eight reindeer running up over Canada
-  sleigh: (s, f) => { const A = Rm(-0.88, 0, 3.45), YW = 0.5, tip = Rm(-0.24, 1.32, 3.77), H = add(tip, -0.2 * Math.sin(YW), 0, -0.2 * Math.cos(YW));
-    const cam = move({ pos: Rm(0.2, 1.45, -1.5), look: Rm(0.2, 1.8, 3.8), fov: 58 }, { pos: Rm(0.2, 1.45, -1.3), look: Rm(0.2, 1.8, 3.8), fov: 58 }, f, s.a, s.b);
+  sleigh: (s, f) => { const A = Rm(-0.7, 0, 3.45), YW = 0.5, tip = Rm(-0.15, 1.32, 3.77), H = add(tip, -0.2 * Math.sin(YW), 0, -0.2 * Math.cos(YW));
+    const cam = move({ pos: Rm(-0.05, 1.45, -1.5), look: Rm(-0.05, 1.8, 3.8), fov: 58 }, { pos: Rm(-0.05, 1.45, -1.3), look: Rm(-0.05, 1.8, 3.8), fov: 58 }, f, s.a, s.b);
     return { light: "ops", sleigh: true, noDesk: true, dof: 0.03, focus: tip, cam,
-      people: [P("airman2", A, "grin", 0, { side: { phase: 0, mirror: false, stand: true, carry: H } })], fg: [{ kind: "marker", p: H, yaw: YW }, { kind: "rug", p: Rm(0.2, 0, 1.8), w: 3.6 }],
+      people: [P("airman2", A, "grin", 0, { side: { phase: 0, mirror: false, stand: true, carry: H } })], fg: [{ kind: "marker", p: H, yaw: YW }, { kind: "rug", p: Rm(-0.05, 0, 1.8), w: 3.6 }],
       subjects: [["the airman", head(A), 0.25], ["the sleigh", Rm(0.4, 1.5, 3.75), 0.1]] }; },
   // ...where CONAD tracked unknown aircraft.: wide on the board with plane blips and plotted tracks; an airman at each end of
   // it in profile, a grease pencil touching a blip, plotting it
   board: (s, f) => {
-    const cam = move({ pos: Rm(0.0, 1.75, -1.8), look: Rm(0.0, 1.8, 3.6), fov: 50 }, { pos: Rm(0.0, 1.75, -1.55), look: Rm(0.0, 1.8, 3.6), fov: 50 }, f, s.a, s.b);
-    const b1 = Rm(0.95, 0, 3.45), b2 = Rm(-0.95, 0, 3.45), YW = 0.5, t1 = Rm(0.42, 1.55, 3.77), t2 = Rm(-0.42, 1.55, 3.77);
+    const cam = move({ pos: Rm(0.0, 1.75, -1.8), look: Rm(0.0, 1.8, 3.6), fov: 60 }, { pos: Rm(0.0, 1.75, -1.6), look: Rm(0.0, 1.8, 3.6), fov: 60 }, f, s.a, s.b);
+    const b1 = Rm(0.8, 0, 3.45), b2 = Rm(-0.8, 0, 3.45), YW = 0.5, t1 = Rm(0.3, 1.55, 3.77), t2 = Rm(-0.3, 1.55, 3.77);
     const h1 = add(t1, 0.2 * Math.sin(YW), 0, -0.2 * Math.cos(YW)), h2 = add(t2, -0.2 * Math.sin(YW), 0, -0.2 * Math.cos(YW));
     return { light: "ops", planes: true, noDesk: true, dof: 0.02, focus: Rm(0.0, 1.8, 3.7), cam,
       people: [P("airman1", b1, "smile", 0, { side: { phase: 0, mirror: true, stand: true, carry: h1 } }), P("airman2", b2, "grin", 0, { side: { phase: 0, mirror: false, stand: true, carry: h2 } })],
@@ -296,11 +296,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["airman 1", head(b1), 0.25], ["airman 2", head(b2), 0.25], ["the board", Rm(0.0, 2.2, 3.7), 0.3]] }; },
   // Instead of erasing it, his command told reporters it would: a press officer behind a desk (flag behind) holds up a typed
   // release; two reporters in hats stand in profile either side in front, notepads up; then closer on him
-  press: (s, f) => { const R1 = Rm(0.75, 0, 0.95), R2 = Rm(-0.75, 0, 0.95), cut = innerCuts("press")[0], late = f >= cut;
+  press: (s, f) => { const R1 = Rm(0.5, 0, 0.95), R2 = Rm(-0.5, 0, 0.95), cut = innerCuts("press")[0], late = f >= cut;
     // the second half ("...track and guard Santa's sleigh"): the officer stands in the operations room in front of the glass board
     // with the red sleigh on it, the release held up at chest height (above the caption band), the sleigh beside him
-    if (late) { const PL = Rm(-0.45, 0, 3.0);
-      const cam = move({ pos: Rm(0.15, 1.3, -0.6), look: Rm(0.15, 1.3, 3.0), fov: 52 }, { pos: Rm(0.15, 1.3, -0.4), look: Rm(0.15, 1.3, 3.0), fov: 52 }, f, cut, s.b);
+    if (late) { const PL = Rm(-0.54, 0, 3.0);
+      const cam = move({ pos: Rm(0.02, 1.35, -2.0), look: Rm(0.02, 1.5, 3.0), fov: 52 }, { pos: Rm(0.02, 1.35, -1.85), look: Rm(0.02, 1.5, 3.0), fov: 52 }, f, cut, s.b);
       const h = held(cam, PL, "letter", 1.14, 0.85);
       return { light: "ops", sleigh: true, noDesk: true, dof: 0.03, focus: head(PL), cam,
         people: [P("press", PL, "talk", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips, fg: [{ kind: "rug", p: Rm(0.2, 0, 2.2), w: 3.0 }],
