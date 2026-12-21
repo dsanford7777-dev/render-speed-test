@@ -45,10 +45,19 @@ export const adTex = (variant: "" | "num" | "warn" = "") => ctex("ndAd2" + varia
   fit(g, "CALL ME DIRECT", 380, y0 + 520, 84, 620, "#120c16");
   g.fillStyle = "#120c16"; g.fillRect(x0 + 60, y0 + 580, w - 120, 6);
   if (variant === "num") {
-    // the misprint: a row of unreadable scribble marks (no digits are shown) with one mark ringed in red
-    const n = 7, gap = 82, xs = 380 - ((n - 1) * gap) / 2, cy = y0 + 676; g.strokeStyle = "#120c16"; g.lineWidth = 12; g.lineCap = "round"; g.lineJoin = "round";
-    for (let i = 0; i < n; i++) { const x = xs + i * gap; g.beginPath(); g.moveTo(x - 22, cy + 6); for (let k = 1; k <= 4; k++) g.lineTo(x - 22 + k * 11, cy + (k % 2 ? -30 : 34)); g.stroke(); }
-    g.strokeStyle = "#d8231f"; g.lineWidth = 11; g.beginPath(); g.ellipse(xs + 4 * gap, cy + 2, 40, 62, 0, 0, 6.3); g.stroke();
+    // the misprint (round 3 group 5): a printed telephone number as seven big seven-segment digits laid out like a number
+    // (three, a dash, four), each with one segment smudged pale so no real number is given, the fifth digit ringed in red
+    const SEG = [[1,1,1,0,1,1,1],[0,0,1,0,0,1,0],[1,0,1,1,1,0,1],[1,0,1,1,0,1,1],[0,1,1,1,0,1,0],[1,1,0,1,0,1,1],[1,1,0,1,1,1,1]];
+    const pick = [4, 6, 2, 3, 5, 0, 1], DW = 58, DH = 104, cy = y0 + 676, gx = 18;
+    const xs: number[] = []; let x = 380 - (3 * DW + 2 * gx + 96 + 4 * DW + 3 * gx) / 2;
+    for (let i = 0; i < 3; i++) { xs.push(x); x += DW + gx; } x += -gx + 96; for (let i = 0; i < 4; i++) { xs.push(x); x += DW + gx; }
+    g.lineCap = "round"; g.lineJoin = "round"; g.lineWidth = 13;
+    const segs = [[0, 0, 1, 0], [0, 0, 0, 0.5], [1, 0, 1, 0.5], [0, 0.5, 1, 0.5], [0, 0.5, 0, 1], [1, 0.5, 1, 1], [0, 1, 1, 1]];
+    xs.forEach((dx, i) => { g.save(); g.translate(dx + DW / 2, cy); g.rotate((r() - 0.5) * 0.12); g.translate(-DW / 2, -DH / 2);
+      SEG[pick[i]].forEach((on, k) => { if (!on) return; const [ax, ay, bx, by] = segs[k]; g.strokeStyle = (i + k) % 5 === 2 ? "rgba(18,12,22,0.32)" : "#120c16";
+        g.beginPath(); g.moveTo(ax * DW, ay * DH); g.lineTo(bx * DW, by * DH); g.stroke(); }); g.restore(); });
+    g.fillStyle = "#120c16"; g.fillRect(xs[2] + DW + gx + 22, cy - 6, 52, 13);
+    g.strokeStyle = "#d8231f"; g.lineWidth = 12; g.beginPath(); g.ellipse(xs[4] + DW / 2, cy, 54, 78, 0, 0, 6.3); g.stroke();
   } else {
     fit(g, "BE SURE AND DIAL", 380, y0 + 640, 66, 600, "#120c16");
     fit(g, "THE CORRECT NUMBER", 380, y0 + 712, 66, 600, "#120c16");

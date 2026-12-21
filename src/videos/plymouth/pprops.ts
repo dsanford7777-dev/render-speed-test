@@ -13,7 +13,7 @@ import { rep } from "../bridge/paint";
 import { ROCK } from "./place";
 import { bookTex, carveTex, flagTex } from "./ppaint";
 
-export const PKINDS = ["rock", "seam", "rockTop", "rockChunk", "rockBot", "rock1620", "oxen", "cart", "sedan", "hammer", "mallet", "chisel", "jack", "lever", "timbers", "stakes", "desktop", "quill", "slab", "cap", "gull", "pebbles", "bucket", "rod", "drum", "flagp", "rockStep", "chips"] as const;
+export const PKINDS = ["rock", "seam", "rockTop", "rockChunk", "rockBot", "rock1620", "oxen", "team", "cart", "sedan", "hammer", "mallet", "chisel", "jack", "lever", "timbers", "stakes", "desktop", "quill", "slab", "cap", "gull", "pebbles", "bucket", "rod", "drum", "flagp", "rockStep", "chips"] as const;
 export type PKind = typeof PKINDS[number];
 export const isPKind = (k: string): k is PKind => (PKINDS as readonly string[]).includes(k);
 
@@ -109,6 +109,15 @@ const wheel = (b: Batch, x: number, y: number, z: number, r: number) => { const 
   b.add(cyl(0.09, 0.09, 0.2, 0, 0, 0, 12).rotateX(Math.PI / 2).translate(x, y, z), w);
   for (let k = 0; k < 12; k++) { const s = cyl(0.022, 0.022, r - 0.08, 0, (r - 0.08) / 2, 0, 6); s.rotateZ((k / 12) * Math.PI * 2); s.translate(x, y, z); b.add(s, w); } };
 
+/** a hanging chain of oval iron links from a to b (local coords), sagging `sag` m in the middle; links alternate flat and edge-on so it reads as a chain,
+ *  dark steel against the hide and the sand */
+const chainRun = (b: Batch, a: [number, number, number], c: [number, number, number], sag: number) => { const iron = M("plyTrace", "#4a4d5a"), len = Math.hypot(c[0] - a[0], c[2] - a[2], c[1] - a[1]), n = Math.max(4, Math.round(len / 0.15));
+  const at = (t: number): [number, number, number] => [a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t - sag * 4 * t * (1 - t), a[2] + (c[2] - a[2]) * t];
+  for (let i = 0; i <= n; i++) { const t = i / n, p = at(t), q0 = at(Math.max(0, t - 0.02)), q1 = at(Math.min(1, t + 0.02)), dx = q1[0] - q0[0], dy = q1[1] - q0[1], dz = q1[2] - q0[2];
+    const lk = new THREE.TorusGeometry(0.062, 0.026, 6, 12); lk.scale(1.6, 1, 1); if (i % 2) lk.rotateX(Math.PI / 2);
+    lk.rotateZ(Math.atan2(dy, Math.hypot(dx, dz))); lk.rotateY(Math.atan2(-dz, dx)); lk.translate(p[0], p[1], p[2]); b.add(lk, iron); } };
+
+let chairWood: THREE.MeshLambertMaterial | null = null;
 let rkM: THREE.Material | null = null;
 const rockMatShared = () => (rkM ??= rockMat());
 
@@ -154,6 +163,14 @@ export const buildPProp = (kind: PKind, w = 0): THREE.Group => {
     b.add(new THREE.TorusGeometry(0.1, 0.025, 6, 12).translate(x0, y0 - 0.03, 0).rotateX(0), ironL);
     for (let i = 1; i <= n; i++) { const t = i / n, x = x0 - cl * t, y = y0 + (y1 - y0) * t - 0.16 * Math.sin(Math.PI * t), lk = new THREE.TorusGeometry(0.08, 0.026, 6, 10);
       if (i % 2) lk.rotateY(Math.PI / 2); lk.translate(x, y, 0); b.add(lk, ironL); } }
+  if (kind === "team") { // two ox pairs in a line, each under its own yoke, heading +x: the lead pair at the origin, the rear pair w m behind it (default 3.9); a trace chain
+    // runs down EACH side, from the lead yoke's end along the flank to the rear yoke's end and on back out of the picture toward the load (a heavy log chain: big dark links)
+    const sp = w || 3.9;
+    for (const px of [0, -sp]) { oxGroup(b, px, -0.55, "#7a4a2a", 1); oxGroup(b, px, 0.55, "#8a5a34", 2);
+      b.add(B(px + 1.02, 1.4, -0.95, px + 1.2, 1.54, 0.95), oak);
+      for (const sz of [-1, 1]) { const bw = new THREE.TorusGeometry(0.36, 0.03, 6, 16, Math.PI); bw.rotateZ(Math.PI); bw.rotateY(Math.PI / 2); bw.translate(px + 1.11, 1.44, sz * 0.55); b.add(bw, dark);
+        b.add(new THREE.TorusGeometry(0.075, 0.026, 6, 10).translate(px + 1.11, 1.4, sz * 0.98), M("plyTrace", "#4a4d5a")); } }
+    for (const sz of [-1, 1]) { chainRun(b, [1.11, 1.4, sz * 0.98], [1.11 - sp, 1.4, sz * 0.98], 0.62); chainRun(b, [1.11 - sp, 1.4, sz * 0.98], [1.11 - sp - 9, 0.85, sz * 0.9], 0.5); } }
   if (kind === "cart") { // a heavy low carriage: a plank bed on two axles, four spoked wheels, a tongue out to the front (+x); w tips it (rad)
     b.add(B(-1.25, 0.62, -0.72, 1.25, 0.76, 0.72), oak); for (const sz of [-1, 1]) b.add(B(-1.25, 0.76, sz * 0.72 - 0.05, 1.25, 0.92, sz * 0.72 + 0.05), dark);
     for (const x of [-0.85, 0.85]) b.add(cyl(0.05, 0.05, 1.8, 0, 0, 0, 8).rotateX(Math.PI / 2).translate(x, 0.52, 0), iron);
@@ -162,7 +179,9 @@ export const buildPProp = (kind: PKind, w = 0): THREE.Group => {
   if (kind === "sedan") { // Faunce's carrying chair, ONE wood (oak): a high-backed armchair (front toward local -z, arms on the +-x sides, rails
     // on posts, open underneath), a carrying pole along each side at x = +-0.38 UNDER the seat (y 0.32), held to the chair legs by solid
     // wooden brackets, well outside the sitter's body. w = 1: set down, the poles taken off
-    const wood = lam("plyChairWood", () => ({ map: planksHD(), color: "#86583a", emissive: new THREE.Color("#5a3216") }));
+    // shade lift 0 (twoTone's second argument): the shared lift is a pale lilac ADDED on every face turned from the sun, which turned the
+    // chair's far-side posts and rails into pale lilac-grey panels (Plymouth round 3); without it a shaded plank is just darker wood
+    const wood = (chairWood ??= twoTone(new THREE.MeshLambertMaterial({ map: planksHD(), color: "#86583a", emissive: new THREE.Color("#5a3216") }), 0));
     b.add(B(-0.28, 0.5, -0.26, 0.28, 0.56, 0.26), wood); for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.add(B(sx * 0.24 - 0.03, 0, sz * 0.22 - 0.03, sx * 0.24 + 0.03, 0.5, sz * 0.22 + 0.03), wood);
     b.add(B(-0.28, 0.56, 0.2, 0.28, 1.25, 0.26), wood);
     for (const sx of [-1, 1]) { b.add(B(sx * 0.27 - 0.03, 0.78, -0.26, sx * 0.27 + 0.03, 0.83, 0.26), wood); b.add(B(sx * 0.27 - 0.03, 0.56, -0.26, sx * 0.27 + 0.03, 0.78, -0.2), wood); b.add(B(sx * 0.27 - 0.03, 0.56, 0.2, sx * 0.27 + 0.03, 0.78, 0.26), wood); }

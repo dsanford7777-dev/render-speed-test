@@ -9,9 +9,9 @@ import { buildProp as lnProp, FgKind as LnKind } from "../lincoln/props";
 import { buildB47, buildF86, buildMk15, buildChute, buildWingOut, buildMask, buildLaunch, buildSkiff } from "./jets";
 import { dialTex, jarTex, boardTex, plaqueTex } from "./tpaint";
 
-export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "b47x" | "elights" | "b47dx" | "wingout" | "omask" | "debris" | "scrap" | "oats" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "geiger" | "shovel" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "boatwake" | "odesk" | "flag" | "typer" | "depth" | "plaque";
+export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "b47x" | "elights" | "b47dx" | "wingout" | "omask" | "debris" | "scrap" | "oats" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "geiger" | "shovel" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "inkwell" | "boatwake" | "odesk" | "flag" | "typer" | "depth" | "plaque";
 export type FgKind = TyKind | LnKind;
-const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "b47x", "elights", "b47dx", "wingout", "omask", "debris", "scrap", "oats", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "geiger", "shovel", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "boatwake", "odesk", "flag", "typer", "depth", "plaque"]);
+const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "b47x", "elights", "b47dx", "wingout", "omask", "debris", "scrap", "oats", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "geiger", "shovel", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "inkwell", "boatwake", "odesk", "flag", "typer", "depth", "plaque"]);
 
 const soft = (key: string, inner: string, outer: string) => ctex(key, 128, 128, (g) => { g.clearRect(0, 0, 128, 128); const gr = g.createRadialGradient(64, 64, 6, 64, 64, 64); gr.addColorStop(0, inner); gr.addColorStop(1, outer); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
 /** a foam ring: a soft broken white band (noise breaks, never dashes round the angle) */
@@ -165,6 +165,10 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     const tex = soft("tySmoke", "rgba(150,154,166,0.95)", "rgba(150,154,166,0)"), L = w0 || 20, N = Math.round(1.5 * (w0 || 20)); let r = 11; const rnd = () => { r = (r * 16807) % 2147483647; return r / 2147483647 - 0.5; };
     for (let k = 0; k < N; k++) { const u = k / (N - 1), s = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, opacity: 0.95 - 0.6 * u })); s.position.set(rnd() * u * 1.6, u * 0.6 + rnd() * u * 1.4, -u * L); s.scale.setScalar(1.5 + u * 4.2 + rnd() * 0.9); (s as unknown as { bill: boolean }).bill = true; g.add(s); }
     g.traverse((o) => o.layers.set(NOINK)); return g; }
-  if (kind === "pen") { b.add(new THREE.CylinderGeometry(0.008, 0.006, 0.14, 8).rotateZ(Math.PI / 2 - 0.5), dk); }
+  if (kind === "pen") { // a pen lying flat along local x (origin on the desk; w scales its 0.14 m): a dark barrel and a brass cap
+    const L = 0.14 * (w0 || 1); b.add(new THREE.CylinderGeometry(0.009, 0.007, L, 8).rotateZ(Math.PI / 2).translate(0, 0.009, 0), dk); b.add(new THREE.CylinderGeometry(0.0105, 0.0105, L * 0.3, 8).rotateZ(Math.PI / 2).translate(L * 0.36, 0.009, 0), M("tyPenG", "#d8b04a")); }
+  if (kind === "inkwell") { // a desk inkwell (origin on the desk): a squat blue glass pot with a short neck, a brass lid and a pen standing in it
+    b.add(new THREE.CylinderGeometry(0.045, 0.05, 0.05, 14).translate(0, 0.025, 0), M("tyInkG", "#243a78")); b.add(new THREE.CylinderGeometry(0.022, 0.03, 0.02, 12).translate(0, 0.06, 0), M("tyInkN", "#1a2a5a"));
+    b.add(new THREE.CylinderGeometry(0.026, 0.026, 0.01, 12).translate(0, 0.075, 0), M("tyPenG", "#d8b04a")); b.add(new THREE.CylinderGeometry(0.006, 0.004, 0.2, 8).rotateZ(0.25).translate(0.02, 0.15, 0), dk); }
   b.build(g, true); return g;
 };
