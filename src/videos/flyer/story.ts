@@ -165,8 +165,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const Pm2 = Hl(4.6, 0, RAIL - 3.4); // nearer the camera than the rail, so he fills the lower picture
     return { light: "london", dof: 0.01, focus: FLY, cam, people: [P("porter", Pm2, "smile", 0.4, { heading: PI, s: 1.5 })], subjects: [["the Flyer", FLY, 0.6]] }; },
   // ...and Orville Wright sent it there.: Orville in his Dayton office (a propeller on the wall behind), holding the letter, firm
-  hookC: (s, f) => { const c0 = full({ pos: Rm(-1.8, 1.5, -4.1), look: Rm(1.6, 1.1, -0.6) }), r = camRight(c0), O = Rm(1.95, 0, -0.95), CR: V3 = add(O, r[0] * 1.0, 0, r[2] * 1.0);
-    const cam = move({ pos: Rm(-1.8, 1.5, -4.1), look: Rm(1.6, 1.1, -0.6) }, { pos: Rm(-1.6, 1.5, -3.8), look: Rm(1.6, 1.1, -0.6) }, f, s.a, s.b);
+  hookC: (s, f) => { const c0 = full({ pos: Rm(-1.8, 1.5, -4.1), look: Rm(1.6, 1.42, -0.6) }), r = camRight(c0), O = Rm(1.95, 0, -0.95), CR: V3 = add(O, r[0] * 1.0, 0, r[2] * 1.0);
+    const cam = move({ pos: Rm(-1.8, 1.5, -4.1), look: Rm(1.6, 1.42, -0.6) }, { pos: Rm(-1.6, 1.5, -3.8), look: Rm(1.6, 1.42, -0.6) }, f, s.a, s.b);
     return { light: "dayton", dof: 0.04, focus: head(O), cam, fg: [{ kind: "crate", p: CR, yaw: Math.atan2(c0.look[0] - c0.pos[0], c0.look[2] - c0.pos[2]), s: 1.15 }],
       people: [P("orville", O, "firm", 0, { heading: PI, hw: [add(CR, -r[0] * 0.3, 0.78, -r[2] * 0.3)] })], subjects: [["Orville", head(O), 0.25], ["the crate", add(CR, 0, 0.35, 0), 0.4]] }; },
   // You see, nine days before the Wrights flew at Kitty Hawk,: the Potomac in December, Langley's houseboat with the Aerodrome on
@@ -258,7 +258,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the attendant", head(K, 1.65), 0.25], ["the board", h.card.p, 0.15]] }; },
   // Orville agreed to bring the Flyer home, but died: Orville, older, at his desk with the letter, smiling
   agree: (s, f) => { const O = Rm(2.4, 0, -2.4), LT = add(O, -0.3, 1.02, 0.0);
-    const cam = move({ pos: Rm(-1.4, 1.5, 0.5), look: Rm(2.2, 1.25, -2.4) }, { pos: Rm(-1.2, 1.5, 0.3), look: Rm(2.2, 1.25, -2.4) }, f, s.a, s.b);
+    const cam = move({ pos: Rm(-1.4, 1.5, 0.5), look: Rm(2.2, 1.42, -2.4) }, { pos: Rm(-1.2, 1.5, 0.3), look: Rm(2.2, 1.42, -2.4) }, f, s.a, s.b);
     return { light: "dayton", dof: 0.04, focus: head(O), cam, cards: [{ kind: "letter", p: add(LT, -0.05, 0.02, 0.1), spin: 0, s: 1 }],
       people: [P("orville", O, "smile", 0, { side: { phase: 0, mirror: true, stand: true, carry: LT } })], subjects: [["Orville", head(O), 0.25]] }; },
   // in January 1948, before it came back.: London, the Flyer still on its plinth, the museum man alone at the rail, sad
@@ -344,7 +344,7 @@ const WHIP = new Set(["hookC", "y1914", "hops", "vault", "y1942", "unveilA", "do
 const INNER: Record<string, () => number> = { potomac: () => G("the wrights flew"), hookA: () => G("years in exile"), label: () => G("of sustained"), unveilB: () => G("it was unveiled"), ifsays: () => G("a man under") };
 export const innerCuts = (g: string): number[] => { const k = INNER[g]; if (!k) return []; const f = k(); return f > 0 ? [f] : []; };
 export const whipAt = (s: ShotDef, f: number) => { const inner = innerCuts(s.g);
-  return Math.max(WHIP.has(s.g) ? Math.max(0, 1 - Math.abs(f - (s.a + 2)) / 4) : 0, ...inner.map((w) => Math.max(0, 1 - Math.abs(f - (w + 1)) / 3)), 0); };
+  return Math.max(WHIP.has(s.g) ? Math.max(0, 1 - Math.abs(f - (s.a + 2)) / 4) : 0, ...inner.map((w) => Math.max(0, 1 - Math.abs(f - (w + (s.g === "potomac" ? -2 : 1))) / 3)), 0); };
 
 // ---------------- name tags and stamps (Shorts: nothing important above y = 19.6 %) ----------------
 // Every label's words are listed as verified in factcheck.md's "On-screen text" table, exactly.
