@@ -199,7 +199,7 @@ const SPOT = (who: string): V3 => AT[DEPT_OF[who]];
 const ALL = DEPTS.map((d) => AGENT[d]);
 const atHome = (names: string[], expr: Expr = "neutral", extra = false): Person3[] => names.map((n) => P(n, SPOT(n), expr, 0, extra ? { extra: true } : {}));
 /** who carries which plate (the same person every time) */
-const CARRY: Record<string, string> = { "BIGGEST STORY?": "cora", "YOUR PICK?": "cora", "EBOLA": "hana", "IRAN PROTESTS": "briggs", "IRAN WAR": "ash", "AI": "ivo", "2036?": "ellis", "OIL: $126": "gus", "MIDTERMS": "june", "MADURO": "gus" };
+const CARRY: Record<string, string> = { "BIGGEST STORY?": "cora", "YOUR PICK?": "cora", "EBOLA": "hana", "IRAN PROTESTS": "briggs", "IRAN WAR": "ash", "AI": "ivo", "2036?": "dewey", "OIL: $126": "gus", "MIDTERMS": "ellis", "MADURO": "gus" };
 /** in front of the town hall (the AIs' parts) */
 const HALL: V3 = [26, 0, 10.0];
 
@@ -309,7 +309,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // The Democrats taking both houses of Congress.
   tieM: (s, f) => holder(s, f, "MIDTERMS", DOORP("MIDTERMS"), "firm", { board: TIE([0, 1]) }, -1, W(2, "democrats")),
   // And AI itself. More on that one later.
-  later: (s, f) => holder(s, f, "AI", DOORP("AI"), "smile", { board: TIE([0, 1, 2]) }, 1, W(2, "itself")),
+  later: (s, f) => f >= W(2, "more") - 2 ? boardAll(s, f, TIE([0, 1, 2]), {}, -1, W(2, "more") - 2, []) : holder(s, f, "AI", DOORP("AI"), "smile", { board: TIE([0, 1, 2]) }, 1, W(2, "itself")),
 
   // ---------------- third place: Ebola ----------------
   // Third place: the Ebola epidemic in central Africa.
