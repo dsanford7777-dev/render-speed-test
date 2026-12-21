@@ -135,11 +135,18 @@ export const buildPProp = (kind: PKind, w = 0): THREE.Group => {
     for (const x of [-0.85, 0.85]) b.add(cyl(0.05, 0.05, 1.8, 0, 0, 0, 8).rotateX(Math.PI / 2).translate(x, 0.52, 0), iron);
     for (const x of [-0.85, 0.85]) for (const sz of [-1, 1]) wheel(b, x, 0.52, sz * 0.88, 0.5);
     b.add(B(1.25, 0.6, -0.05, 2.9, 0.7, 0.05), dark); }
-  if (kind === "sedan") { // Faunce's carrying chair: a high-backed wooden armchair with a long carrying pole along each side (local x)
-    b.add(B(-0.28, 0.5, -0.26, 0.28, 0.56, 0.26), oak); for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.add(B(sx * 0.24 - 0.03, 0, sz * 0.22 - 0.03, sx * 0.24 + 0.03, 0.5, sz * 0.22 + 0.03), dark);
-    b.add(B(-0.28, 0.56, 0.2, 0.28, 1.25, 0.26), oak); for (const sx of [-1, 1]) b.add(B(sx * 0.27 - 0.03, 0.56, -0.24, sx * 0.27 + 0.03, 0.8, 0.26), dark);
-    for (const sx of [-1, 1]) b.add(cyl(0.035, 0.035, 3.4, 0, 0, 0, 8).rotateZ(Math.PI / 2).translate(0, 0.72, sx * 0.33), dark);
-    for (const sx of [-1, 1]) b.add(B(-0.26, 0.68, sx * 0.33 - 0.02, 0.26, 0.76, sx * 0.31 + 0.02), dark); }
+  if (kind === "sedan") { // Faunce's carrying chair, ONE wood (oak): a high-backed armchair (front toward local -z, arms on the +-x sides, rails
+    // on posts, open underneath), a carrying pole along each side at x = +-0.38 UNDER the seat (y 0.32), held to the chair legs by solid
+    // wooden brackets, well outside the sitter's body. w = 1: set down, the poles taken off
+    const wood = lam("plyChairWood", () => ({ map: planksHD(), color: "#86583a", emissive: new THREE.Color("#5a3216") }));
+    b.add(B(-0.28, 0.5, -0.26, 0.28, 0.56, 0.26), wood); for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.add(B(sx * 0.24 - 0.03, 0, sz * 0.22 - 0.03, sx * 0.24 + 0.03, 0.5, sz * 0.22 + 0.03), wood);
+    b.add(B(-0.28, 0.56, 0.2, 0.28, 1.25, 0.26), wood);
+    for (const sx of [-1, 1]) { b.add(B(sx * 0.27 - 0.03, 0.78, -0.26, sx * 0.27 + 0.03, 0.83, 0.26), wood); b.add(B(sx * 0.27 - 0.03, 0.56, -0.26, sx * 0.27 + 0.03, 0.78, -0.2), wood); b.add(B(sx * 0.27 - 0.03, 0.56, 0.2, sx * 0.27 + 0.03, 0.78, 0.26), wood); }
+    const L = 2.6;
+    if (!w) for (const sx of [-1, 1]) {
+      b.add(B(sx * 0.38 - 0.04, 0.28, -L / 2, sx * 0.38 + 0.04, 0.36, L / 2), wood);
+      for (const zc of [-0.22, 0.22]) b.add(B(sx * 0.24 - 0.03, 0.24, zc - 0.055, sx * 0.38 + 0.045, 0.4, zc + 0.055), wood);
+    } }
   if (kind === "hammer") { // a hand hammer (origin at the grip, handle along local x, head up at the +x end)
     b.add(cyl(0.018, 0.018, 0.34, 0, 0, 0, 8).rotateZ(Math.PI / 2).translate(0.12, 0, 0), oak); b.add(B(0.27, -0.03, -0.03, 0.33, 0.11, 0.03), iron); }
   if (kind === "mallet") { b.add(cyl(0.018, 0.018, 0.3, 0, 0, 0, 8).rotateZ(Math.PI / 2).translate(0.1, 0, 0), oak); b.add(cyl(0.06, 0.06, 0.14, 0, 0, 0, 12).translate(0.27, 0.02, 0), dark); }
@@ -182,6 +189,7 @@ export const buildPProp = (kind: PKind, w = 0): THREE.Group => {
     b.add(cyl(0.008, 0.018, 2.4, 0, 0, 0, 6).rotateZ(Math.PI / 2), M("plyRod", "#6a4a2a")); b.add(cyl(0.004, 0.004, 0.6, 1.2, -0.3, 0, 4), M("plyLine", "#d8d4c8")); }
   b.build(g, true);
   if (kind === "cart" && w) { const inner = new THREE.Group(); while (g.children.length) inner.add(g.children[0]); inner.rotation.x = w; g.add(inner); }
+  if (kind === "sedan") g.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).receiveShadow = false; }); // no self-shadow: it painted lilac ghost panels on the wood
   g.traverse((o) => o.layers.set(NOINK));
   return g;
 };

@@ -51,8 +51,8 @@ export const OUT: Record<string, Who> = {
   // townsmen of 1741: a brown coat and a black tricorn; a blue-grey coat and a brown tricorn
   town1: who({ jacket: "#6a4a2e", pants: "#4a3a2a", boots: "#1e1812", ...TRI("#1e1a1a"), skin: "#eec4a0", hair: "#8e8a86", buttons: "#c8a040", sleeve: "#6a4a2e", shirt: "#f0ece2" } as Outfit, 9104, "town1"),
   town2: who({ jacket: "#4a5a6a", pants: "#3a3e46", boots: "#1e1812", ...TRI("#3a2a1e"), skin: "#f0caa4", hair: "#4a3020", buttons: "#c8c8c8", sleeve: "#4a5a6a", shirt: "#f0ece2" } as Outfit, 9105, "town2"),
-  // Elder Thomas Faunce (in his nineties): a black coat, a white collar, a bald crown with grey hair at the sides
-  faunce: who(H({ jacket: "#22222a", pants: "#22222a", boots: "#141418", hat: "balding", hair: "#8e8a86", browCol: "#6a6662", skin: "#eec4a0", buttons: "#22222a", sleeve: "#22222a", shirt: "#f4f0e6" }) as Outfit, 9106, "faunce"),
+  // Elder Thomas Faunce (in his nineties): a black coat, a white collar, a bald crown with thin grey wisps at the sides
+  faunce: who(H({ jacket: "#22222a", pants: "#22222a", boots: "#141418", hat: "wisps", hair: "#8e8a86", browCol: "#6a6662", skin: "#eec4a0", buttons: "#22222a", sleeve: "#22222a", shirt: "#f4f0e6" }) as Outfit, 9106, "faunce"),
   // the two men who carry his chair: shirtsleeves, a waistcoat, a knitted cap; a tan coat, bare dark hair
   bearer1: who({ jacket: "#e8e0cc", pants: "#5a5048", boots: "#1e1812", hat: "cap", cap: "#5a6040", skin: "#e8bc96", hair: "#3a2a1e", braces: "#6a4a2e", sleeve: "#e8e0cc", buttons: "#e8e0cc", shirt: "#e8e0cc" } as Outfit, 9107, "bearer1"),
   bearer2: who(H({ jacket: "#a08a62", pants: "#4a4038", boots: "#1e1812", hat: "hair", hair: "#2a1e16", browCol: "#2a1e16", skin: "#f0caa4", buttons: "#a08a62", sleeve: "#a08a62", shirt: "#e8e2d4" }) as Outfit, 9108, "bearer2"),
