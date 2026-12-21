@@ -378,26 +378,29 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // carriage with the top half crossing the beach toward the right (the Rock's side), the sea behind; the driver walks beside the tongue between team and
     // carriage with his goad stick planted in his hand (clear of the yoke), big stones on the sand in the foreground
     const xc = X0 - 2.3, cam = move({ pos: Sh(xc + 4.2, 1.1, Z - 15.0), look: Sh(xc - 0.2, 0.8, Z) }, { pos: Sh(xc + 3.8, 1.1, Z - 14.6), look: Sh(xc - 0.6, 0.8, Z) }, f, s.a, s.b);
-    const hand: V3 = add(M1, -0.34, 1.02, 0), pb = (x: number, z: number, w: number, sc = 0.55): { kind: string; p: V3; w: number; s: number } => ({ kind: "pebbles", p: SG(x, z), w, s: sc });
+    const hand: V3 = add(M1, -0.48, 1.0, 0), pb = (x: number, z: number, w: number, sc = 0.55): { kind: string; p: V3; w: number; s: number } => ({ kind: "pebbles", p: SG(x, z), w, s: sc });
     return { light: "shore", dof: 0.01, focus: SG(X0 - 2.5, Z), cam: { ...cam, fov: 62 },
       people: [P("worker", M1, "set", 0, { side: { phase: p2, mirror: true, stride: 0.6, carry: hand, carry2: add(hand, 0, -0.04, 0) } })],
-      fg: [{ kind: "cart", p: SG(X0, Z), yaw: PI }, { kind: "rockChunk", p: add(SG(X0, Z), 0, 0.77, 0), s: 0.9 }, { kind: "oxen", p: SG(X0 - 3.9, Z), yaw: PI }, { kind: "goad", p: add(hand, 0, -1.04, 0) },
+      fg: [{ kind: "cart", p: SG(X0, Z), yaw: PI }, { kind: "rockChunk", p: add(SG(X0, Z), 0, 0.77, 0), s: 0.9 }, { kind: "oxen", p: SG(X0 - 3.9, Z), yaw: PI }, { kind: "goad", p: add(hand, 0, -1.02, 0) },
         pb(xc + 3.4, Z - 10.4, 3, 0.8), pb(xc + 0.2, Z - 11.2, 6, 0.9), pb(xc - 3.0, Z - 10.2, 9, 0.8), pb(xc - 1.3, Z - 11.9, 33, 0.9), pb(xc + 2.2, Z - 12.1, 36, 0.8), pb(xc - 4.0, Z - 11.4, 39, 0.8), pb(xc + 5.0, Z - 9.0, 12), pb(xc - 4.8, Z - 9.4, 15), pb(xc + 1.8, Z - 8.6, 18), pb(xc - 1.6, Z - 7.6, 21), pb(xc + 3.6, Z - 6.4, 24), pb(xc - 3.2, Z - 6.0, 27), pb(xc + 0.4, Z - 5.2, 30)],
       grips: [hand], likeOk: ["the carriage"],
       wholes: [["the carriage and team", SG(X0 - 5.85, Z - 1.05), add(SG(X0 + 1.5, Z + 1.05), 0, 2.2, 0)]],
       subjects: [["the carriage", add(SG(X0, Z), 0, 1.2, -0.8), 0.3], ["the workman", head(M1), 0.25], ["the team", add(SG(X0 - 4.4, Z), 0, 1.0, -0.8), 0.3]] }; },
   // ...and reunited with the bottom on the shore.: from the east side, low, through the arch: the top half is eased down onto the
   // bottom half with two levers, one from each side, whose iron tips are under its lip; the gap closes and a cement joint shows
-  reunite: (s, f) => { const k = smooth(u01(s, f)), g = 0.25 * (1 - k), yT = R0[1] + ROCK.cut + 0.02 + g * 0.5, WS = SG(0.45, R0[2] - 1.5), WN = SG(-0.45, R0[2] + 1.5);
+  reunite: (s, f) => { const k = smooth(u01(s, f)), g = 0.25 * (1 - k), yT = R0[1] + ROCK.cut + 0.02 + g * 0.5, WS = SG(0.45, R0[2] - 1.75), WN = SG(-0.45, R0[2] + 1.75);
     const cam = move({ pos: Sh(10.4, 1.3, R0[2] + 1.1), look: Sh(0.0, 0.5, R0[2] - 0.1) }, { pos: Sh(9.8, 1.3, R0[2] + 1.0), look: Sh(0.0, 0.5, R0[2] - 0.1) }, f, s.a, s.b);
-    const lv = (T: V3, H: V3) => { const d = [T[0] - H[0], T[1] - H[1], T[2] - H[2]], l = Math.hypot(d[0], d[1], d[2]), n = d.map((x) => x / l), c: V3 = [T[0] - n[0] * 1.2, T[1] - n[1] * 1.2, T[2] - n[2] * 1.2];
-      return { kind: "lever", p: c, yaw: Math.atan2(-n[2], n[0]), roll: Math.asin(n[1]) }; };
-    const out = 0, TS: V3 = [WS[0] + 0.1, yT, R0[2] - 0.62 - out], TN: V3 = [WN[0] + 0.1, yT, R0[2] + 0.62 + out];
-    const hand = (T: V3, W: V3, up: number): V3 => [W[0] + 0.1, W[1] + 0.98 + up * 0.5, W[2] - Math.sign(W[2] - T[2]) * 0.12 - Math.sign(W[2] - T[2]) * -0.0 + (up ? Math.sign(W[2] - T[2]) * 0.14 : 0)];
-    const H1 = hand(TS, WS, 0), H1b = hand(TS, WS, 0.3), H2 = hand(TN, WN, 0), H2b = hand(TN, WN, 0.3);
+    const RY = 0.7, out = 0, TS: V3 = [WS[0] + 0.1, yT, R0[2] - 0.62 - out], TN: V3 = [WN[0] + 0.1, yT, R0[2] + 0.62 + out];
+    // each man stands a step out from his lever's end with both hands on it: the upper hand (hb) is 0.45 m in front of him toward the Rock, the lower hand (ha) 0.3 m
+    // down the lever from it; the lever runs from its iron tip under the Rock's lip to just past the upper hand, so it never crosses his body
+    const hb = (T: V3, W: V3): V3 => [W[0] + 0.1, W[1] + 0.96, W[2] - Math.sign(W[2] - T[2]) * 0.5];
+    const ha = (T: V3, B: V3): V3 => { const d = [T[0] - B[0], T[1] - B[1], T[2] - B[2]], l = Math.hypot(d[0], d[1], d[2]); return [B[0] + d[0] / l * 0.3, B[1] + d[1] / l * 0.3, B[2] + d[2] / l * 0.3]; };
+    const lv = (T: V3, B: V3) => { const d = [T[0] - B[0], T[1] - B[1], T[2] - B[2]], l = Math.hypot(d[0], d[1], d[2]), n = d.map((x) => x / l), len = Math.ceil((l + 0.08) * 20) / 20, c: V3 = [T[0] - n[0] * len / 2, T[1] - n[1] * len / 2, T[2] - n[2] * len / 2];
+      return { kind: "lever", p: c, yaw: Math.atan2(-n[2], n[0]), roll: Math.asin(n[1]), w: len }; }; // w = the lever length (steps of 5 cm) about its middle, iron tip at +x (toward T)
+    const H1b = hb(TS, WS), H1 = ha(TS, H1b), H2b = hb(TN, WN), H2 = ha(TN, H2b);
     return { light: "shore", canopy: true, flatSun: true, dof: 0.01, focus: R0, cam: { ...cam, fov: 58 },
       people: [P("worker", WS, "angry", 0, { side: { phase: 0, mirror: true, stand: true, carry: H1, carry2: H1b } }), P("carver", WN, "pained", 0, { side: { phase: 0, mirror: false, stand: true, carry: H2, carry2: H2b } })],
-      fg: [{ kind: "rockBot", p: R0 }, { kind: "rockTop", p: add(R0, 0, ROCK.cut + 0.005 + g, 0) }, ...(k > 0.96 ? [{ kind: "seam", p: R0 }] : []), lv(TS, H1), lv(TN, H2),
+      fg: [{ kind: "rockBot", p: R0, w: 1, yaw: RY }, { kind: "rockTop", p: add(R0, 0, ROCK.cut + 0.005 + g, 0), w: 1, yaw: RY }, ...(k > 0.96 ? [{ kind: "seam", p: R0, yaw: RY }] : []), lv(TS, H1b), lv(TN, H2b),
         ...[[3.6, 1.0, 3], [4.6, -1.1, 6], [5.6, 0.2, 9], [6.6, 1.4, 12], [7.4, -0.9, 15], [4.0, 2.6, 18], [6.0, -2.4, 21], [3.4, -2.2, 24], [7.2, 2.2, 27]].map(([dx, dz, w]) => ({ kind: "pebbles", p: SG(dx, R0[2] + dz), w, s: 0.5 })),
         ...[[3.4, 0.2], [4.4, -0.6], [5.2, 1.2], [3.0, -1.4]].map(([dx, dz]) => ({ kind: "chips", p: SG(dx, R0[2] + dz) }))],
       grips: [H1, H1b, H2, H2b],
