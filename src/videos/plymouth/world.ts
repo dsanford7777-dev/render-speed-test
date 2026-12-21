@@ -57,7 +57,7 @@ export const OUT: Record<string, Who> = {
   bearer1: who({ jacket: "#e8e0cc", pants: "#5a5048", boots: "#1e1812", hat: "cap", cap: "#5a6040", skin: "#e8bc96", hair: "#3a2a1e", braces: "#6a4a2e", sleeve: "#e8e0cc", buttons: "#e8e0cc", shirt: "#e8e0cc" } as Outfit, 9107, "bearer1"),
   bearer2: who(H({ jacket: "#a08a62", pants: "#4a4038", boots: "#1e1812", hat: "hair", hair: "#2a1e16", browCol: "#2a1e16", skin: "#f0caa4", buttons: "#a08a62", sleeve: "#a08a62", shirt: "#e8e2d4" }) as Outfit, 9108, "bearer2"),
   // a townswoman listening (1741): a plum dress and a white cap
-  woman: who(H({ jacket: "#5a2e44", pants: "#5a2e44", dress: "#5a2e44", boots: "#1e1812", hat: "bonnet", cap: "#efe8d8", hair: "#4a2e1e", browCol: "#3a2414", skin: "#f2cca8", buttons: "#5a2e44", shirt: "#e8dcc0", sleeve: "#5a2e44" }) as Outfit, 9109, "woman"),
+  woman: who(H({ jacket: "#e8dcc0", pants: "#5a2e44", dress: "#5a2e44", boots: "#1e1812", hat: "bonnet", cap: "#efe8d8", hair: "#4a2e1e", browCol: "#3a2414", skin: "#f2cca8", buttons: "#c8bca0", shirt: "#e8dcc0", sleeve: "#e8dcc0" }) as Outfit, 9109, "woman"),
   // the patriots of 1774: a rust coat and a black tricorn; a buff coat and a dark tricorn; a worker in shirtsleeves and a cap
   pat1: who({ jacket: "#8a3a2a", pants: "#d8ccb0", boots: "#141418", ...TRI("#1e1a1a"), skin: "#eec4a0", hair: "#5a3a24", buttons: "#d8b04a", sleeve: "#8a3a2a", shirt: "#f0ece2" } as Outfit, 9110, "pat1"),
   pat2: who({ jacket: "#b09a6a", pants: "#6a5a44", boots: "#1e1812", ...TRI("#2a2a2e"), skin: "#f0caa4", hair: "#2a1e16", buttons: "#8a6a3a", sleeve: "#b09a6a", shirt: "#f0ece2" } as Outfit, 9111, "pat2"),
@@ -67,7 +67,7 @@ export const OUT: Record<string, Who> = {
   march2: who({ jacket: "#2e4a32", pants: "#5a5048", boots: "#141418", hat: "tophat", cap: "#7a7670", hatLevel: true, browUnderBrim: true, skin: "#f0caa4", hair: "#8a6a3a", buttons: "#2e4a32", sleeve: "#2e4a32", shirt: "#f4f0e6", tie: "#5a1e22" } as Outfit, 9114, "march2"),
   // souvenir hunters: a man in a checked brown jacket and a brown broad hat; a woman in a blue dress and a straw bonnet
   hunter: who({ jacket: "#8a6040", pants: "#4a4038", boots: "#1e1812", hat: "broad", cap: "#5a3a22", hatLevel: true, browUnderBrim: true, skin: "#e8bc96", hair: "#3a2a1e", plaid: "#5a3a22", buttons: "#8a6040", sleeve: "#8a6040", shirt: "#e8e2d4" } as Outfit, 9115, "hunter"),
-  lady: who(H({ jacket: "#4a6a9a", pants: "#4a6a9a", dress: "#4a6a9a", boots: "#1e1812", hat: "bonnet", cap: "#d8c08a", hair: "#6a4a2a", browCol: "#4a3018", skin: "#f2cca8", buttons: "#4a6a9a", shirt: "#efe8d8", sleeve: "#4a6a9a" }) as Outfit, 9116, "lady"),
+  lady: who(H({ jacket: "#efe8d8", pants: "#4a6a9a", dress: "#4a6a9a", boots: "#1e1812", hat: "bonnet", cap: "#d8c08a", hair: "#6a4a2a", browCol: "#4a3018", skin: "#f2cca8", buttons: "#c8bca0", shirt: "#efe8d8", sleeve: "#efe8d8" }) as Outfit, 9116, "lady"),
   // the Harlow house: a woman of the house in a dark red skirt, a white kerchief and white sleeves, a white cap
   harlow: who(H({ jacket: "#efe8d8", pants: "#7a2a2a", dress: "#7a2a2a", boots: "#1e1812", hat: "bonnet", cap: "#efe8d8", hair: "#4a2e1e", browCol: "#3a2414", skin: "#f2cca8", buttons: "#efe8d8", shirt: "#f4f0e6", sleeve: "#efe8d8" }) as Outfit, 9117, "harlow"),
   // 1880: the stonecutter (shirtsleeves, braces, a grey cap) and a workman in a dark blue work jacket and a brown cap
