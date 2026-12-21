@@ -149,7 +149,7 @@ const SH = Rm(0.25, 0, 2.45), PH = Rm(-0.45, 0.78, 1.85), A1 = Rm(0.75, 0, 3.45)
 // the living room: the hall table with the phone at the back wall (screen right), the boy beside it, his mother by the sofa
 const HP = Rm(-1.45, 0.72, 3.3), BOY = Rm(-0.95, 0, 2.9), MOM = Rm(0.45, 0, 2.55);
 // today's call room: the volunteers behind the long table, their phones in front of them
-const V1 = Rm(0.55, 0, 2.4), V2 = Rm(-0.52, 0, 2.4), Q1 = Rm(0.95, 0.78, 1.7), Q2 = Rm(-0.12, 0.78, 1.7);
+const V1 = Rm(0.55, 0, 2.4), V2 = Rm(-0.52, 0, 2.4), Q1 = Rm(0.5, 0.78, 1.7), Q2 = Rm(-0.45, 0.78, 1.7);
 /** the ear height of a standing adult / of the boy */
 const EAR = 1.5, KEAR = 1.02;
 /** the crying boy's tear lines start this far above/below his head centre (metres, tuned on the still) */
@@ -365,22 +365,24 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("boy", Rm(-0.95, 0, 3.4), "set", -0.5, { heading: PI, hw: [pt] })], cards: [card], grips: [pt],
       subjects: [["the warning", pt, 0.05]] }; },
   // Every Christmas Eve, volunteers at NORAD still answer that call,: today's call room: two volunteers behind the long table,
-  // handsets at their ears, laptops in front, the big tracking screen with the sleigh behind them; then closer on one
+  // handsets at their ears, phones on the table (solid panels to the floor), the big tracking screen with the sleigh behind them; then closer on one
   // (the pill 1-877-HI-NORAD)
   today: (s, f) => { const cut = innerCuts("today")[0], late = f >= cut;
     const cam = late ? std({ a: cut, b: s.b }, f, V1, 0.55, 3.0, 0.2, 1.22) : move({ pos: Rm(0.0, 1.75, -2.7), look: Rm(-0.05, 1.45, 2.5), fov: 46 }, { pos: Rm(0.0, 1.75, -2.4), look: Rm(-0.05, 1.45, 2.5), fov: 46 }, f, s.a, cut);
-    const h1 = hset(cam, V1, -1, Q1), h2 = hset(cam, V2, 1, Q2);
+    const h1 = hset(cam, V1, -1, Q1, EAR, 0.25), h2 = hset(cam, V2, 1, Q2, EAR, 0.25);
     return { light: "calls", closeup: late, dof: 0.03, focus: head(V1), cam,
       people: [P("vol1", V1, "beam", 0, { heading: PI, hw: [h1.hw] }), ...(late ? [] : [P("vol2", V2, "talk", 0, { heading: PI, hw: [h2.hw] })])],
       fg: [h1.fg, phone(Q1, true), ...(late ? [] : [h2.fg, phone(Q2, true)])], cords: late ? [h1.cord] : [h1.cord, h2.cord],
       subjects: [["the volunteer", head(V1), 0.25]] }; },
-  // So: misprint, or misdial? Which do you believe?: a third volunteer behind the table turns to us, smiling (the end card:
-  // the mascot walks in at the left and smacks Subscribe; she stands right of middle, face near 50 %, feet near the bottom fifth)
-  end: (s, f) => { const V3p = Rm(-0.15, 0, 2.3);
-    const cam = move({ pos: Rm(0.2, 1.65, -2.4), look: Rm(0.2, 1.58, 1.5), fov: 46 }, { pos: Rm(0.2, 1.65, -2.2), look: Rm(0.2, 1.58, 1.5), fov: 46 }, f, s.a, s.b);
-    return { light: "calls", dof: 0.03, focus: head(V3p), cam,
-      people: [P("vol3", V3p, "smile", 0.3, { heading: PI })],
-      subjects: [["the volunteer", head(V3p), 0.25]] }; },
+  // So: misprint, or misdial? Which do you believe?: back in the living room, the boy at the hall table with his finger in the
+  // phone's dial and the ad (its circled number) pinned on the wall beside it (the end card: the mascot walks in at the left
+  // and smacks Subscribe above; the boy's head sits near 55 % down, the ad and the phone below the card)
+  end: (s, f) => { const Bd = Rm(-0.85, 0, 3.1), AD = Rm(-1.55, 1.2, 3.95);
+    const cam = move({ pos: Rm(-0.8, 1.0, -0.4), look: Rm(-0.9, 1.22, 3.2), fov: 46 }, { pos: Rm(-0.85, 1.0, -0.2), look: Rm(-0.9, 1.22, 3.2), fov: 46 }, f, s.a, s.b);
+    const dial = add(HP, 0, 0.09, -0.11);
+    return { light: "home", noPic: true, dof: 0.03, focus: dial, cam,
+      people: [P("boy", Bd, "nervous", 0, { heading: -2.4, hw: [dial] })], fg: [{ ...phone(HP), s: 1.3 }], cards: [{ kind: "adn" as CardKind, p: AD, spin: 0, s: 1.15, wall: true }],
+      subjects: [["the boy", head(Bd, 1.0), 0.2], ["the dial", dial, 0.04]] }; },
 };
 
 /** framing trims from the local framing check: dx slides the camera sideways (metres, + = to its right), dy moves only its

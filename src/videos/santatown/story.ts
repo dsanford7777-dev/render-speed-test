@@ -172,13 +172,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the settler", head(S0), 0.25], ["the wife", head(Wf), 0.25]] }; },
   // ...asked for a post office named Santa Fe.: in front of the cabin the settler hands his letter marked SANTA FE to a mail rider
   // (blue coat, flat cap); the rider's horse stands behind him with its mail pouch; seen from the side, a low-ish camera
-  ask: (s, f) => { const S0 = WOODS(14.6, 9.9), Rd = WOODS(13.45, 9.9), Hs = WOODS(12.5, 11.5);
+  ask: (s, f) => { const S0 = WOODS(14.6, 9.9), Rd = WOODS(13.45, 9.9), Hs = WOODS(12.85, 11.5);
     const m = L3(S0, Rd, 0.5);
     const cam = move({ pos: Wd(m[0] + 1.45, 1.45, m[2] - 6.3), look: Wd(m[0] - 0.15, 1.5, m[2]) }, { pos: Wd(m[0] + 1.35, 1.45, m[2] - 5.9), look: Wd(m[0] - 0.15, 1.5, m[2]) }, f, s.a, s.b);
     const x = swap(cam, S0, Rd, "fe", HOLD - 0.02, 1.6);
     return { light: "woods", flatSun: true, dof: 0.04, focus: x.card.p, cam,
-      people: [P("settler", S0, "talk", 0, { heading: PI, hw: [x.a] }), P("rider", Rd, "smile", 0.2, { heading: PI, hw: [x.b] })], cards: [x.card], grips: [x.a, x.b],
-      fg: [{ kind: "horse", p: Hs, yaw: 0.5 }, { kind: "trunk", p: WOODS(14.3, 8.5), yaw: 0.25, s: 0.9 }],
+      people: [P("settler", S0, "smile", 0, { heading: PI, hw: [x.a] }), P("rider", Rd, "smile", 0.2, { heading: PI, hw: [x.b] })], cards: [x.card], grips: [x.a, x.b],
+      fg: [{ kind: "horse", p: Hs, yaw: 0.5 + PI }, { kind: "trunk", p: WOODS(14.3, 8.5), yaw: 0.25, s: 0.9 }],
       subjects: [["the settler", head(S0), 0.25], ["the rider", head(Rd), 0.25], ["the letter", x.card.p, 0.05]] }; },
   // The answer came back: Indiana already had a Santa Fe. Pick another name.: a low camera on the settler by the woodpile; he holds the reply
   // up big, opened, a big red NO stamped across it, firm; (the pill SANTA FE / name taken)
@@ -191,7 +191,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Legend says they chose the new one at a church meeting...: inside the log church on a winter night, candles lit: the elder (grey hair,
   // dark coat) stands whole beside his lectern, a hand on it, under a wooden cross; two townsmen in profile in the foreground turn to him
   // (night windows, firs and a garland round the cross); the camera is high and close so the people fill the frame
-  church: (s, f) => { const E = Rm(0.05, 0, 3.1), S0 = Rm(0.68, 0, 1.9), T = Rm(-0.62, 0, 2.0), LX = Rm(0.48, 0.97, 3.0);
+  church: (s, f) => { const E = Rm(0.05, 0, 3.1), S0 = Rm(0.82, 0, 2.0), T = Rm(-0.92, 0, 2.1), LX = Rm(-0.3, 0.99, 2.98);
     const cam = move({ pos: Rm(0.0, 1.95, -3.1), look: Rm(0.0, 1.12, 2.9), fov: 50 }, { pos: Rm(0.0, 1.9, -2.8), look: Rm(0.0, 1.12, 2.9), fov: 50 }, f, s.a, s.b);
     return { light: "church", flatSun: true, dof: 0.03, focus: head(E), cam,
       people: [P("elder", E, "talk", 0, { heading: PI, hw: [LX] }), P("settler", S0, "smile", 0, { side: { phase: 0, mirror: true, stand: true } }), P("towns", T, "smile", 0, { side: { phase: 0, mirror: false, stand: true } })],
