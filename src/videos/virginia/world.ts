@@ -12,7 +12,7 @@ import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { V3, FPS, SUN, groundY, SetKey } from "./place";
 import { buildRoom, RoomSet, RoomKind } from "./ssets";
-import { letterTex, kidLetterTex, newsTex, envTex, pageTex, bookTex } from "./spaint";
+import { letterTex, kidLetterTex, newsTex, envTex, envXTex, pageTex, bookTex } from "./spaint";
 import type { St3, CardKind, Person3, Light } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
@@ -60,14 +60,19 @@ export const OUT: Record<string, Who> = {
   pupil: who(H({ jacket: "#e0b032", pants: "#e0b032", dress: "#e0b032", boots: "#3a2a1e", hat: "hair", hair: "#a86a34", browCol: "#7a4a22", skin: "#f2cca8", build: "kid", buttons: "#f2eee4", shirt: "#f2eee4" }) as Outfit, 8109, "pupil"),
   // the family today: a mother in a teal sweater, a boy (show-and-tell) in an orange striped sweater, a grown son in a
   // burgundy sweater and glasses (the appraisal)
-  mom: who(H({ jacket: "#2e7a7a", pants: "#3a3a48", dress: "#3a3a48", boots: "#2a2a2e", hat: "hair", hair: "#8a5a34", browCol: "#6a4224", skin: "#f2cca8", buttons: "#2e7a7a", shirt: "#f2eee4", sleeve: "#2e7a7a" }) as Outfit, 8110, "mom"),
+  mom: who(H({ jacket: "#2e7a7a", pants: "#6a5a48", boots: "#2a2a2e", hat: "hair", hair: "#8a5a34", browCol: "#6a4224", skin: "#f2cca8", buttons: "#2e7a7a", shirt: "#f2eee4", sleeve: "#2e7a7a" }) as Outfit, 8110, "mom"),
   kid: who(H({ jacket: "#d8742a", pants: "#4a5a3a", boots: "#2a2a2e", hat: "hair", hair: "#6a4224", browCol: "#4a2e18", skin: "#eec4a0", build: "kid", buttons: "#d8742a", shirt: "#f2eee4", sleeve: "#d8742a", plaid: "#a8521a" }) as Outfit, 8111, "kid"),
   guest: who(H({ jacket: "#7a2a3a", pants: "#4a4038", boots: "#2a1e18", hat: "hair", hair: "#5a3a24", browCol: "#4a2e1c", skin: "#eec4a0", buttons: "#7a2a3a", shirt: "#f2eee4", sleeve: "#7a2a3a", glasses: true }) as Outfit, 8112, "guest"),
   // the appraisers: a woman in a black blazer with a pearl-white blouse; a grey-haired man in a tan jacket; a bald man in navy
   // with a bow tie (navy is darker than the mascot's blue jacket and has no red cap)
   apprA: who(H({ jacket: "#26262a", pants: "#26262a", dress: "#26262a", boots: "#1e1e22", hat: "hair", hair: "#c8a060", browCol: "#9a7440", skin: "#f2cca8", buttons: "#26262a", shirt: "#f4f0e6", sleeve: "#26262a" }) as Outfit, 8113, "apprA"),
   apprB: who(H({ jacket: "#b89a62", pants: "#5a4a3a", boots: "#2a1e18", hat: "hair", hair: "#9a968e", browCol: "#7a7670", skin: "#eec4a0", buttons: "#8a6a40", shirt: "#e8e2d4", tie: "#2e5a46" }) as Outfit, 8114, "apprB"),
-  apprC: who(H({ jacket: "#22283a", pants: "#22283a", boots: "#141418", hat: "balding", hair: "#4a3a2e", browCol: "#3a2a1e", skin: "#c89470", buttons: "#c8a040", shirt: "#f4f0e6", tie: "#c8962a" }) as Outfit, 8115, "apprC"),
+  apprC: who(H({ jacket: "#22283a", pants: "#22283a", boots: "#141418", hair: "#4a3a2e", browCol: "#3a2a1e", skin: "#c89470", buttons: "#c8a040", shirt: "#f4f0e6", tie: "#c8962a" }) as Outfit, 8115, "apprC"),
+  // two readers of The Sun (1897) who wrote in asking for the editorial: a woman in a mauve dress, a man in an olive coat and a brown fedora
+  readerW: who(H({ jacket: "#7a4a5a", pants: "#7a4a5a", dress: "#7a4a5a", boots: "#2a1e18", hat: "hair", hair: "#4a3020", browCol: "#3a2414", skin: "#f2cca8", buttons: "#f2eee4", shirt: "#f2eee4", sleeve: "#7a4a5a" }) as Outfit, 8116, "readerW"),
+  readerM: who(H({ ...FED("#5a4430"), jacket: "#5a6a3e", pants: "#4a4238", boots: "#2a1e18", hair: "#3a2a1e", browCol: "#2e2016", skin: "#eec4a0", buttons: "#5a6a3e", shirt: "#f4f0e6", sleeve: "#5a6a3e", tie: "#4a2a22" }) as Outfit, 8117, "readerM"),
+  // the letter carrier (1897): a grey-blue uniform with brass buttons, a flat grey-blue cap, a brown moustache
+  postman: who({ jacket: "#4a5a6e", pants: "#3e4858", boots: "#1e1e22", hat: "cap", cap: "#38485a", skin: "#eec4a0", hair: "#4a3424", moustache: "#5a3a24", buttons: "#d8b04a", sleeve: "#4a5a6e", shirt: "#e8e2d4", tie: "#2a2a30" } as Outfit, 8118, "postman"),
   man: who({ jacket: "#5a5a5a", pants: "#5a5a5a", boots: "#2a1e18", hat: "hair", hair: "#3a2a20" } as Outfit, 999, "man"),
 };
 for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.noseOut = true; if (w.o.hat === "cap" || w.o.hat === "visor" || w.o.hat === "sunvisor") { w.o.browLow = true; w.o.browUnderBrim = true; } }
@@ -76,7 +81,7 @@ const SUc = 0.00216;
 const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
 
 /** papers people hold: letters, a child's letter, the newspaper, an envelope */
-export const CARD_SIZE: Record<CardKind, [number, number]> = { letter: [0.216, 0.279], kid: [0.216, 0.279], news: [0.42, 0.56], page: [0.42, 0.532], env: [0.24, 0.15], book: [0.6, 0.4] };
+export const CARD_SIZE: Record<CardKind, [number, number]> = { letter: [0.216, 0.279], kid: [0.216, 0.279], news: [0.42, 0.56], page: [0.42, 0.65], env: [0.24, 0.15], envx: [0.24, 0.15], book: [0.6, 0.4] };
 class CardPool {
   list: THREE.Mesh[] = [];
   constructor(root: THREE.Object3D, tex: THREE.Texture, n: number, w: number, h: number, layer: number) {
@@ -118,7 +123,7 @@ export class HbWorld {
     this.room = buildRoom();
     R.add(this.room.group);
     { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 10; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
-    const tx: Record<CardKind, () => THREE.Texture> = { letter: letterTex, kid: kidLetterTex, news: newsTex, page: pageTex, env: () => envTex(0), book: bookTex };
+    const tx: Record<CardKind, () => THREE.Texture> = { letter: letterTex, kid: kidLetterTex, news: newsTex, page: pageTex, env: () => envTex(0), envx: envXTex, book: bookTex };
     this.cards = Object.fromEntries((Object.keys(tx) as CardKind[]).map((k) => [k, new CardPool(R, tx[k](), 2, CARD_SIZE[k][0], CARD_SIZE[k][1], NOINK)])) as Record<CardKind, CardPool>;
   }
 

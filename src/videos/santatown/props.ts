@@ -10,7 +10,7 @@ import { lam } from "../bridge/build";
 import { NOINK } from "../bridge/ink";
 import { ctex, rep } from "../bridge/paint";
 import { barkTex } from "./hpaint";
-import { envTex } from "./spaint";
+import { envTex, plankSignTex, sackTex } from "./spaint";
 
 /** the iron ore's rock (the held lump's colours): dark brown-red, darker mottling, grey patches, a few silver flecks */
 const oreRockTex = () => ctex("hbOreRock", 256, 256, (g) => { g.fillStyle = "#4a322e"; g.fillRect(0, 0, 256, 256);
@@ -40,10 +40,10 @@ const trunkWoodTex = () => ctex("hbTrunkWood", 256, 256, (g) => { g.fillStyle = 
 /** a soft round contact shadow (dark in the middle, fading out) */
 const softShadowTex = () => ctex("hbSoftShadow", 128, 128, (g) => { g.clearRect(0, 0, 128, 128); const gr = g.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, "rgba(52,32,18,0.5)"); gr.addColorStop(0.6, "rgba(52,32,18,0.28)"); gr.addColorStop(1, "rgba(52,32,18,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
 
-export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "ore" | "logs" | "lamp" | "boulders" | "viewer" | "rug" | "trunk" | "bag" | "sack" | "pile" | "tub" | "stack" | "picket" | "split";
+export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "ore" | "logs" | "lamp" | "boulders" | "viewer" | "rug" | "trunk" | "bag" | "sack" | "pile" | "tub" | "stack" | "picket" | "split" | "horse" | "signboard" | "wdesk" | "quill" | "sackSpill";
 /** width (along local x) and height of each, for the framing measurements */
 export const FG_SIZE: Record<FgKind, [number, number]> = { bench: [1.6, 0.9], rail: [2.4, 1.0], barrel: [0.62, 0.9], crate: [0.62, 0.62], hydrant: [0.42, 0.78], hydrantOld: [0.4, 0.95],
-  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [1.3, 0.55], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45], rug: [3.0, 0.02], trunk: [0.7, 0.32], bag: [0.44, 0.38], sack: [0.6, 0.85], pile: [1.4, 0.5], tub: [0.62, 0.3], stack: [0.3, 0.12], picket: [2.4, 1.0], split: [3.0, 1.2] };
+  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [1.3, 0.55], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45], rug: [3.0, 0.02], trunk: [0.7, 0.32], bag: [0.44, 0.38], sack: [0.6, 0.85], pile: [1.4, 0.5], tub: [0.62, 0.3], stack: [0.3, 0.12], picket: [2.4, 1.0], split: [3.0, 1.2], horse: [2.2, 1.6], signboard: [1.3, 0.42], wdesk: [0.7, 0.76], quill: [0.4, 0.5], sackSpill: [1.3, 0.4] };
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const cyl = (rt: number, rb: number, h: number, x: number, y: number, z: number, n = 16) => new THREE.CylinderGeometry(rt, rb, h, n).translate(x, y, z);
 
@@ -164,18 +164,28 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
       const p = geo.attributes.position as THREE.BufferAttribute; for (let k = 0; k < p.count; k++) { const X = p.getX(k), Y = p.getY(k), Z = p.getZ(k), f = 1 + 0.14 * Math.sin(X * 3.3 + i) * Math.sin(Y * 2.9 + i * 1.7) + 0.08 * Math.sin(Z * 5.1 + i); p.setXYZ(k, X * f, Y * f, Z * f); }
       geo.computeVertexNormals(); geo.scale(r * 1.15, r * 0.8, r); geo.translate(x, r * 0.45 + yk * 0.3, z);
       b.add(geo, lam("hbFgRock" + (i % 4), () => ({ color: cols[i % 4] }))); }); }
-  if (kind === "sack") { // a canvas mail sack standing on the floor: a soft grey-tan body, gathered at a tied neck, a dark stencil band
-    const cv = M("stSack", "#b8ac90"), band = M("stSackBand", "#3a4a6a"), h = 0.85, body = new THREE.CylinderGeometry(1, 1, 1, 18, 8), pp = body.attributes.position as THREE.BufferAttribute;
-    for (let k = 0; k < pp.count; k++) { const x = pp.getX(k), y = pp.getY(k) + 0.5, z = pp.getZ(k), r = (w / 2) * (y < 0.75 ? 0.82 + 0.18 * Math.sin(Math.PI * Math.min(1, y / 0.75) * 0.9) : 0.95 - (y - 0.75) * 3.2);
-      pp.setXYZ(k, x * r * (1 + 0.06 * Math.sin(k)), y * h * 0.9, z * r * 0.85); }
+  if (kind === "sack") { // a canvas mail sack standing on the floor: a squat tan body gathered to a tied neck with a floppy top, a stencilled U.S. MAIL patch
+    const cv = M("stSack", "#b8ac90"), h = 0.85, body = new THREE.CylinderGeometry(1, 1, 1, 18, 10), pp = body.attributes.position as THREE.BufferAttribute;
+    for (let k = 0; k < pp.count; k++) { const x = pp.getX(k), y = pp.getY(k) + 0.5, z = pp.getZ(k);
+      const f = y < 0.7 ? 0.88 + 0.12 * Math.sin((Math.PI * y) / 0.7) : y < 0.9 ? 0.88 - ((y - 0.7) / 0.2) * 0.42 : 0.46 - ((y - 0.9) / 0.1) * 0.08, r = (w / 2) * f;
+      pp.setXYZ(k, x * r * (1 + 0.06 * Math.sin(k)), y * h * 0.9, z * r * 0.9); }
     body.computeVertexNormals(); b.add(body, cv);
-    b.add(cyl(w * 0.47, w * 0.47, 0.1, 0, h * 0.38, 0, 18).scale(1, 1, 0.85), band);
-    b.add(cyl(0.05, 0.09, 0.14, 0, h * 0.94, 0, 10), cv); b.add(cyl(0.065, 0.065, 0.03, 0, h * 0.9, 0, 10), M("stSackTie", "#5a4030")); }
+    b.add(cyl(w * 0.24, w * 0.24, 0.045, 0, h * 0.82, 0, 12), M("stSackTie", "#3a2a1e"));
+    { const ear = new THREE.ConeGeometry(w * 0.2, 0.26, 8); ear.rotateZ(-0.7); ear.translate(w * 0.17, h * 0.9 + 0.08, 0); b.add(ear, cv); }
+    const dec = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.62, w * 0.62), new THREE.MeshLambertMaterial({ map: sackTex(), emissiveMap: sackTex(), emissive: new THREE.Color(0.3, 0.3, 0.3) })); dec.rotation.y = Math.PI; dec.position.set(0, h * 0.36, -(w / 2) * 0.9 * 1.0 - 0.012); g.add(dec); }
+  if (kind === "sackSpill") { // a mail sack lying on its side, mouth toward the cameras (-z), letters pouring out of it in a fan across whatever it lies on (w = the fan's reach, 0.6 to 2)
+    const cv = M("stSack", "#b8ac90"), body = new THREE.CylinderGeometry(0.22, 0.27, 0.62, 16, 4).rotateX(Math.PI / 2).translate(0, 0.27, 0.24); b.add(body, cv);
+    b.add(cyl(0.05, 0.08, 0.14, 0, 0, 0, 10).rotateX(Math.PI / 2).translate(0, 0.27, 0.58), cv);
+    b.add(new THREE.TorusGeometry(0.23, 0.035, 8, 18).translate(0, 0.27, -0.07), cv);
+    const n = Math.round(46 * w);
+    for (let k = 0; k < n; k++) { const s1 = Math.sin(k * 12.9898) * 43758.5453, r1 = s1 - Math.floor(s1), s2 = Math.sin(k * 78.233) * 43758.5453, r2 = s2 - Math.floor(s2), t = k / n;
+      const zz = -0.02 - t * w * 0.9, xx = (r1 - 0.5) * (0.35 + t * w * 0.9), yy = 0.04 + (1 - t) * 0.2 * r2 + (k % 3) * 0.012;
+      b.add(new THREE.BoxGeometry(0.24, 0.012, 0.15).rotateZ((r2 - 0.5) * 0.3).rotateY((r1 - 0.5) * 3).translate(xx, yy, zz), lam("stEnvM" + (k % 4), () => ({ map: envTex(k % 4) }))); } }
   if (kind === "pile" || kind === "stack") { // envelopes heaped up (pile: a mound w wide on the floor or a table; stack: a neat short stack)
     const n = kind === "pile" ? Math.round(60 * w) : 9;
     for (let k = 0; k < n; k++) { const s1 = Math.sin(k * 12.9898) * 43758.5453, r1 = s1 - Math.floor(s1), s2 = Math.sin(k * 78.233) * 43758.5453, r2 = s2 - Math.floor(s2);
       const x = kind === "pile" ? (r1 - 0.5) * w : (r1 - 0.5) * 0.03, z = kind === "pile" ? (r2 - 0.5) * w * 0.55 : (r2 - 0.5) * 0.03;
-      const top = kind === "pile" ? 0.5 * Math.max(0, 1 - (x * x) / (w * w / 4) - (z * z) / (w * w * 0.55 * 0.55 / 4)) : k * 0.013;
+      const top = kind === "pile" ? 0.5 * Math.max(1, w / 1.2) * Math.max(0, 1 - (x * x) / (w * w / 4) - (z * z) / (w * w * 0.55 * 0.55 / 4)) : k * 0.013;
       const y = kind === "pile" ? top * ((k % 7) / 7) + 0.01 : top + 0.006;
       b.add(new THREE.BoxGeometry(0.24, 0.012, 0.15).rotateZ(kind === "pile" ? (r2 - 0.5) * 0.5 : 0).rotateY((r1 - 0.5) * (kind === "pile" ? 3 : 0.3)).translate(x, y, z), lam("stEnvM" + (k % 4), () => ({ map: envTex(k % 4) }))); } }
   if (kind === "tub") { // a mail tub: a pale grey open plastic tray, a blue band, letters standing up in it
@@ -184,7 +194,7 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     for (const sz of [-1, 1]) b.add(B(-w / 2, 0, sz * d / 2 - 0.012, w / 2, h, sz * d / 2 + 0.012), pl);
     for (const sx of [-1, 1]) b.add(B(sx * w / 2 - 0.012, 0, -d / 2, sx * w / 2 + 0.012, h, d / 2), pl);
     b.add(B(-w / 2 - 0.002, h - 0.07, -d / 2 - 0.014, w / 2 + 0.002, h - 0.03, -d / 2 - 0.012), bl);
-    for (let k = 0; k < 14; k++) b.add(new THREE.BoxGeometry(0.008, 0.2, 0.24).rotateZ(((k % 3) - 1) * 0.08).translate(-w / 2 + 0.05 + k * (w - 0.1) / 13, 0.12, 0), lam("stEnvM" + (k % 4), () => ({ map: envTex(k % 4) }))); }
+    for (let k = 0; k < 14; k++) b.add(new THREE.BoxGeometry(0.008, 0.3, 0.24).rotateZ(((k % 3) - 1) * 0.08).translate(-w / 2 + 0.05 + k * (w - 0.1) / 13, 0.19, 0), lam("stEnvM" + (k % 4), () => ({ map: envTex(k % 4) }))); }
   if (kind === "picket") { // a white picket fence section along the street, snow along its rails and a cap of snow on each picket
     const wh = M("stPicket", "#ece8de"), sn = M("stSnowCap", "#f6f8fa"), n = Math.max(3, Math.round(w / 0.16));
     for (const y of [0.25, 0.7]) { b.add(B(-w / 2, y, 0.02, w / 2, y + 0.08, 0.06), wh); b.add(B(-w / 2, y + 0.08, 0.0, w / 2, y + 0.12, 0.07), sn); }
@@ -197,6 +207,32 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     for (const y of [0.35, 0.7, 1.02]) { const cg = new THREE.CylinderGeometry(0.065, 0.065, w, 7); cg.rotateZ(Math.PI / 2); cg.translate(0, y, 0); b.add(cg, wd); }
     { const cg = new THREE.CylinderGeometry(0.06, 0.06, w - 0.2, 7, 1, false, 0, Math.PI); cg.rotateZ(Math.PI / 2); cg.translate(0, 1.07, 0); b.add(cg, sn); }
     b.add(B(-w / 2 - 0.1, -0.02, -0.3, w / 2 + 0.1, 0.1, 0.3), sn); }
+  if (kind === "horse") { // a brown mail horse standing side-on (head toward +x), a saddle blanket and a leather mail pouch hanging on its near (-z) side
+    const hc = M("stHorse", "#7a4a2c"), hd = M("stHorseD", "#3a2416"), pouch = M("stPouch", "#5a3a22"), blank = M("stBlanket", "#3a4a6a"), sn = M("stSnowCap", "#f6f8fa");
+    const bodyG = new THREE.SphereGeometry(1, 16, 12).scale(0.8, 0.36, 0.3).translate(0, 1.02, 0); b.add(bodyG, hc);
+    for (const [x, z] of [[-0.5, -0.17], [-0.5, 0.17], [0.52, -0.16], [0.52, 0.16]]) { b.add(cyl(0.055, 0.045, 0.82, x, 0.5, z, 8), hc); b.add(cyl(0.06, 0.06, 0.1, x, 0.05, z, 8), hd); }
+    const neck = new THREE.CylinderGeometry(0.11, 0.17, 0.62, 10); neck.rotateZ(-0.7); neck.translate(0.82, 1.35, 0); b.add(neck, hc);
+    const hg = new THREE.BoxGeometry(0.42, 0.2, 0.17); hg.rotateZ(-0.35); hg.translate(1.2, 1.55, 0); b.add(hg, hc);
+    b.add(new THREE.SphereGeometry(0.075, 8, 6).translate(1.4, 1.46, 0), hd);
+    for (const z of [-0.05, 0.05]) { const ear = new THREE.ConeGeometry(0.035, 0.12, 6); ear.translate(1.03, 1.74, z); b.add(ear, hc); }
+    b.add(B(0.62, 1.4, -0.03, 1.0, 1.78, 0.03), hd);
+    const tail = new THREE.CylinderGeometry(0.03, 0.07, 0.55, 8); tail.rotateZ(0.35); tail.translate(-0.88, 0.95, 0); b.add(tail, hd);
+    b.add(B(-0.2, 1.3, -0.3, 0.3, 1.36, 0.3), blank);
+    b.add(B(-0.2, 0.9, -0.36, 0.22, 1.3, -0.28), pouch); b.add(B(-0.22, 1.18, -0.375, 0.24, 1.32, -0.27), hd);
+    b.add(new THREE.CylinderGeometry(0.01, 0.01, 0.36, 5).translate(0.02, 1.34, -0.3), hd);
+    b.add(B(-0.3, 1.36, -0.15, 0.3, 1.4, 0.15), sn); }
+  if (kind === "signboard") { // a painted plank sign nailed to a wall: dark edge board, the board's face toward -z
+    b.add(B(-w / 2 - 0.03, -0.03, -0.01, w / 2 + 0.03, 0.45, 0.05), M("stSignEdge", "#3a2416"));
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(w, 0.42), new THREE.MeshLambertMaterial({ map: plankSignTex("SANTA CLAUS"), emissiveMap: plankSignTex("SANTA CLAUS"), emissive: new THREE.Color(0.35, 0.35, 0.35) })); face.rotation.y = Math.PI; face.position.set(0, 0.21, -0.016); g.add(face); }
+  if (kind === "wdesk") { // a small writing table seen end-on (its depth along local x, 0.7 m; 0.9 m across): open legs, a plank top, a sheet being written on, an inkwell
+    const top = lam("stWdeskTop", () => ({ map: planksHD(), color: "#8a5e3a" }));
+    b.add(B(-w / 2, 0.7, -0.45, w / 2, 0.75, 0.45), top);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.add(B(sx * (w / 2 - 0.06) - 0.03, 0, sz * 0.39 - 0.03, sx * (w / 2 - 0.06) + 0.03, 0.7, sz * 0.39 + 0.03), dark);
+    b.add(B(-w / 2 + 0.04, 0.62, -0.42, w / 2 - 0.04, 0.7, -0.38), dark); // an apron under the top
+    b.add(cyl(0.05, 0.06, 0.08, w / 2 - 0.1, 0.79, 0.3, 14), M("stWdeskInk", "#1e1a22")); }
+  if (kind === "quill") { // a pen in a writing hand: the tip at the origin, the shaft leaning back toward -x and up, a white feather on its end (in the x-y plane)
+    const shaft = cyl(0.007, 0.005, 0.3, 0, 0, 0, 6).rotateZ(0.62).translate(-0.085, 0.125, 0); b.add(shaft, M("stQuillShaft", "#d8cdb0"));
+    const fe = new THREE.ConeGeometry(0.05, 0.26, 8).scale(1, 1, 0.25).rotateZ(0.62).translate(-0.215, 0.315, 0); b.add(fe, M("stQuillFeather", "#fbf8ee")); }
   b.build(g, true); g.traverse((o) => o.layers.set(NOINK));
   // the ore heap casts and takes no sun shadow (shadowed faces came out a pale lavender); its own soft shadow sits under it
   if (kind === "ore" || kind === "tub") g.traverse((o) => { o.castShadow = false; o.receiveShadow = false; });

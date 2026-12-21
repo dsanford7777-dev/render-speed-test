@@ -1273,7 +1273,7 @@
    "key": "cage",
    "kind": "pill",
    "text": "STEEL CAGE",
-   "f0": 42,
+   "f0": 0,
    "f1": 82
   },
   {
@@ -1308,28 +1308,28 @@
    "key": "night",
    "kind": "pill",
    "text": "ELECTION NIGHT",
-   "f0": 578,
+   "f0": 567,
    "f1": 618
   },
   {
    "key": "ss",
    "kind": "pill",
    "text": "SECRET SERVICE",
-   "f0": 635,
+   "f0": 618,
    "f1": 672
   },
   {
    "key": "marble",
    "kind": "pill",
    "text": "MARBLE SARCOPHAGUS",
-   "f0": 750,
+   "f0": 725,
    "f1": 776
   },
   {
    "key": "shot",
    "kind": "pill",
    "text": "ACCIDENTAL SHOT",
-   "f0": 849,
+   "f0": 823,
    "f1": 887
   },
   {
@@ -1357,7 +1357,7 @@
    "key": "empty",
    "kind": "pill",
    "text": "EMPTY SARCOPHAGUS",
-   "f0": 1266,
+   "f0": 1222,
    "f1": 1310
   },
   {
@@ -1378,7 +1378,7 @@
    "key": "lindley",
    "kind": "pill",
    "text": "FLEETWOOD LINDLEY",
-   "f0": 1597,
+   "f0": 1554,
    "f1": 1618
   },
   {

@@ -40,10 +40,10 @@ const trunkWoodTex = () => ctex("hbTrunkWood", 256, 256, (g) => { g.fillStyle = 
 /** a soft round contact shadow (dark in the middle, fading out) */
 const softShadowTex = () => ctex("hbSoftShadow", 128, 128, (g) => { g.clearRect(0, 0, 128, 128); const gr = g.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, "rgba(52,32,18,0.5)"); gr.addColorStop(0.6, "rgba(52,32,18,0.28)"); gr.addColorStop(1, "rgba(52,32,18,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
 
-export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "ore" | "logs" | "lamp" | "boulders" | "viewer" | "rug" | "trunk" | "bag" | "sack" | "pile" | "tub" | "stack" | "picket" | "split" | "hat";
+export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "ore" | "logs" | "lamp" | "boulders" | "viewer" | "rug" | "wtable" | "trunk" | "bag" | "sack" | "pile" | "tub" | "stack" | "picket" | "split" | "hat" | "books";
 /** width (along local x) and height of each, for the framing measurements */
 export const FG_SIZE: Record<FgKind, [number, number]> = { bench: [1.6, 0.9], rail: [2.4, 1.0], barrel: [0.62, 0.9], crate: [0.62, 0.62], hydrant: [0.42, 0.78], hydrantOld: [0.4, 0.95],
-  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [1.3, 0.55], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45], rug: [3.0, 0.02], trunk: [0.7, 0.32], bag: [0.44, 0.38], sack: [0.6, 0.85], pile: [1.4, 0.5], tub: [0.62, 0.3], stack: [0.3, 0.12], picket: [2.4, 1.0], split: [3.0, 1.2] , hat: [0.32, 0.14] };
+  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [1.3, 0.55], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45], rug: [3.0, 0.02], trunk: [0.7, 0.32], bag: [0.44, 0.38], sack: [0.6, 0.85], pile: [1.4, 0.5], tub: [0.62, 0.3], stack: [0.3, 0.12], picket: [2.4, 1.0], split: [3.0, 1.2] , hat: [0.32, 0.14], books: [0.3, 0.2], wtable: [0.9, 0.9] };
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const cyl = (rt: number, rb: number, h: number, x: number, y: number, z: number, n = 16) => new THREE.CylinderGeometry(rt, rb, h, n).translate(x, y, z);
 
@@ -64,6 +64,12 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     const felt = M("vgBowler", "#1e1c20"); b.add(new THREE.CylinderGeometry(0.16, 0.16, 0.012, 24).translate(0, 0.006, 0), felt);
     const cr = new THREE.SphereGeometry(0.105, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2); cr.scale(1, 1.15, 1.1); b.add(cr.translate(0, 0.012, 0), felt);
     b.add(new THREE.CylinderGeometry(0.108, 0.108, 0.025, 24).translate(0, 0.025, 0), M("vgBand", "#3a2a2a")); }
+  if (kind === "books") { // three cloth-bound books stacked on the floor, each a little askew, cream page edges on the long side
+    const cols = ["#7a2a2a", "#2e4a6a", "#4a5a2e"]; let y = 0;
+    for (let k = 0; k < 3; k++) { const hh = 0.05 + 0.012 * k, ww = 0.3 - 0.025 * k, dd = 0.21 - 0.012 * k, yaw = (k - 1) * 0.22;
+      b.add(new THREE.BoxGeometry(ww, hh, dd).rotateY(yaw).translate(0.01 * k, y + hh / 2, 0), M("vgBook" + k, cols[k]));
+      b.add(new THREE.BoxGeometry(ww - 0.02, hh - 0.012, 0.004).rotateY(yaw).translate(0.01 * k - Math.sin(yaw) * (dd / 2 + 0.001), y + hh / 2, -Math.cos(yaw) * (dd / 2 + 0.001)), M("vgPages", "#f0e8d2"));
+      y += hh; } }
   if (kind === "barrel") { // a wooden barrel: a bulged stave body, three iron hoops
     const pts = [0, 0.1, 0.25, 0.45, 0.65, 0.8, 0.9].map((y) => new THREE.Vector2(0.25 + 0.06 * Math.sin((y / 0.9) * Math.PI), y));
     b.add(new THREE.LatheGeometry(pts, 20), oak); b.add(new THREE.CircleGeometry(0.25, 20).rotateX(-Math.PI / 2).translate(0, 0.9, 0), dark);
@@ -201,6 +207,17 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     for (const y of [0.35, 0.7, 1.02]) { const cg = new THREE.CylinderGeometry(0.065, 0.065, w, 7); cg.rotateZ(Math.PI / 2); cg.translate(0, y, 0); b.add(cg, wd); }
     { const cg = new THREE.CylinderGeometry(0.06, 0.06, w - 0.2, 7, 1, false, 0, Math.PI); cg.rotateZ(Math.PI / 2); cg.translate(0, 1.07, 0); b.add(cg, sn); }
     b.add(B(-w / 2 - 0.1, -0.02, -0.3, w / 2 + 0.1, 0.1, 0.3), sn); }
+  if (kind === "wtable") { // Virginia's writing table: a small square oak table (top at 0.72 m, four legs to the floor, an apron under the
+    // top), an inkwell with a brass lid and a dip pen (dark red holder, gold band, steel nib) lying on the letter's spot; the pen's
+    // nib is at local (0.02, 0.735, -0.04) and its top end at (0.075, 0.8, 0.17), where the writer's hand goes
+    const top = lam("vgWtTop", () => ({ map: planksHD(), color: "#9a6c42" })), leg = lam("vgWtLeg", () => ({ map: planksHD(), color: "#5a3a24" }));
+    b.add(B(-0.36, 0.68, -0.26, 0.4, 0.72, 0.26), top);
+    b.add(B(-0.32, 0.6, -0.22, 0.36, 0.68, 0.22), leg);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.add(B(sx * 0.33 - 0.03 + 0.02, 0, sz * 0.21 - 0.03, sx * 0.33 + 0.03 + 0.02, 0.68, sz * 0.21 + 0.03), leg);
+    b.add(cyl(0.035, 0.04, 0.05, 0.33, 0.745, 0.12, 12), M("vgInkW", "#22202a")); b.add(cyl(0.022, 0.022, 0.012, 0.33, 0.775, 0.12, 12), brass);
+    const pen = (r: number, a: [number, number, number], c: [number, number, number], mat: THREE.Material, t0 = 0, t1 = 1) => { const A = V(...a), C = V(...c), d = C.clone().sub(A), l = d.length(), cg = new THREE.CylinderGeometry(r, r, l * (t1 - t0), 8);
+      cg.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), d.clone().normalize())); const m = A.clone().addScaledVector(d, (t0 + t1) / 2); cg.translate(m.x, m.y, m.z); b.add(cg, mat); };
+    pen(0.011, [0.02, 0.735, -0.04], [0.075, 0.8, 0.17], M("vgPenH", "#7a2a1a"), 0.18, 1); pen(0.0125, [0.02, 0.735, -0.04], [0.075, 0.8, 0.17], brass, 0.14, 0.2); pen(0.006, [0.02, 0.735, -0.04], [0.075, 0.8, 0.17], M("vgNib", "#c8ccd0"), 0, 0.15); }
   b.build(g, true); g.traverse((o) => o.layers.set(NOINK));
   // the ore heap casts and takes no sun shadow (shadowed faces came out a pale lavender); its own soft shadow sits under it
   if (kind === "ore" || kind === "tub") g.traverse((o) => { o.castShadow = false; o.receiveShadow = false; });

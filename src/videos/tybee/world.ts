@@ -1,8 +1,7 @@
-// The Lincoln world: three sets (lsets.ts), only the one in shot is switched on: Oak Ridge Cemetery with the tomb (night 1876 or
-// day), a 1963 street, and one room dressed seven ways (the saloon, a cell, the courtroom, the burial room by lantern, by day and
-// in 1901 with the vault, a 1963 parlour).
-// Look: character look B (bridge/toon.ts) and the background rules: sets carry no ink line, every light has a source.
-// People are flat cards with contact shadows only (no card shadows: seen edge-on they read as ruled lines or ghost figures).
+// The Tybee world: four sets (tsets.ts), only the one in shot is switched on: the coast (Tybee's beach on Wassaw Sound, by day or
+// night, with the cockpit high above it), Hunter AFB (runway and hangar), the cut-away of the sound's floor, and one office
+// dressed three ways. Look: character look B (bridge/toon.ts); sets carry no ink line, aircraft and boats keep theirs.
+// People are flat cards with contact shadows only.
 import * as THREE from "three";
 import { V, Kit } from "../bridge/build";
 import { Pen, bodyFront, bodySide, fxContact, Outfit, sideSitUp } from "../bridge/toon";
@@ -12,13 +11,13 @@ import { NOINK } from "../bridge/ink";
 import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { V3, FPS, SUN, groundY, SetKey } from "./place";
-import { buildTomb, buildVillage, buildRoom, TombSet, VillageSet, RoomSet } from "./lsets";
-import { sketchTex, noteTex, framedTex } from "./lpaint";
+import { buildCoast, buildBase, buildCut, buildBed, buildRoom, CoastSet, BaseSet, CutSet, BedSet, RoomSet, RoomKind } from "./tsets";
+import { receiptTex, letter66Tex, lostTex } from "./tpaint";
 import { letterTex } from "./spaint";
 import type { St3, CardKind, Person3, Light } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
-import { buildProp, FgKind } from "./props";
+import { buildProp, FgKind } from "./tprops";
 /** is this person seen from behind? Their `heading` (the way they face, a yaw: 0 = +z) points away from the camera */
 export const backTo = (q: Person3, cam: THREE.Camera) => { if (q.heading === undefined || q.side) return false;
   const dx = q.p[0] - cam.position.x, dz = q.p[2] - cam.position.z, d = Math.hypot(dx, dz) || 1; return (dx * Math.sin(q.heading) + dz * Math.cos(q.heading)) / d > 0.2; };
@@ -28,15 +27,15 @@ const ROOMP = (sky: string, lit: [number, number, number] = [1.1, 1.06, 0.98]): 
 const SNOW: LightPreset = { ...D, fogNear: 220, fogFar: 1400, lit: [1.24, 1.2, 1.14], shade: [0.56, 0.58, 0.66], lift: [0.07, 0.075, 0.09], charTint: [1.02, 0.99, 0.95], sideTint: [0.9, 0.9, 0.95], hemiI: 0.78, sunI: 2.0, sunCol: "#fff0dc", sky: "#b0c6da", ground: "#c8ccd4", fog: "#dfe4ea" };
 const NIGHT: LightPreset = { ...D, fogNear: 60, fogFar: 600, lit: [0.7, 0.78, 1.04], shade: [0.32, 0.36, 0.56], lift: [0.05, 0.055, 0.1], charTint: [0.92, 0.94, 1.04], sideTint: [0.86, 0.88, 1.0], hemiI: 0.62, sunI: 0.9, sunCol: "#b8c8ff", sky: "#4a5a8e", ground: "#4a5468", fog: "#1e2a4e", charShade: 0.84 };
 const AUTUMN: LightPreset = { ...SNOW, lit: [1.22, 1.16, 1.06], shade: [0.5, 0.5, 0.56], sky: "#a8bcd0", ground: "#7a7a5a", fog: "#d4dae0", hemiI: 0.72 };
+const NIGHTSEA: LightPreset = { ...NIGHT, fogNear: 300, fogFar: 2400, fog: "#18244a", sky: "#4a5a8e", ground: "#2a3450" };
 const LP: Record<Light, LightPreset> = {
-  tombN: NIGHT, tombD: AUTUMN, today: { ...AUTUMN, lit: [1.26, 1.2, 1.1] },
-  saloon: ROOMP("#e8c890", [1.12, 1.04, 0.92]), cell: ROOMP("#c8ccd4", [1.06, 1.06, 1.06]), court: ROOMP("#e0d8c4", [1.12, 1.08, 1.0]),
-  cryptN: { ...ROOMP("#8a94b8", [0.92, 0.9, 1.0]), shade: [0.3, 0.3, 0.38], lift: [0.05, 0.05, 0.07], charTint: [0.96, 0.94, 1.0] },
-  crypt: ROOMP("#e4e0d8", [1.14, 1.12, 1.08]), crypt01: ROOMP("#ecd8b0", [1.14, 1.08, 0.98]), parlor: ROOMP("#e8e0d0", [1.14, 1.1, 1.02]),
+  coastN: NIGHTSEA, coastD: { ...SNOW, fogNear: 300, fogFar: 2600, sky: "#b0c6da", ground: "#c8bea0", fog: "#cfdbe4" }, today: { ...SNOW, fogNear: 300, fogFar: 2600, lit: [1.28, 1.22, 1.12], sky: "#b0c6da", ground: "#c8bea0", fog: "#cfdbe4" },
+  baseN: { ...NIGHTSEA, fogFar: 1600 }, baseD: { ...AUTUMN, fogNear: 300, fogFar: 2000 }, cut: { ...SNOW, fogNear: 200, fogFar: 1600, sunI: 1.2, hemiI: 0.9 }, bed: { ...SNOW, fogNear: 3, fogFar: 30, sunI: 0.9, hemiI: 0.95, lit: [1.08, 1.16, 1.1], sunCol: "#d8fff0", sky: "#7ab8b0", ground: "#6a5a40", fog: "#1a443c" }, cockpit: { ...NIGHTSEA, lit: [0.86, 0.9, 1.08], hemiI: 0.8 },
+  af58: ROOMP("#e8e0cc", [1.12, 1.08, 1.0]), pent: ROOMP("#d8dce4", [1.1, 1.08, 1.06]), brief: ROOMP("#e8e0d0", [1.12, 1.08, 1.02]),
 };
 const LK: WorldLook = LOOK.day;
-const BG: Record<Light, string> = { tombN: "#1e2a4e", tombD: "#d4dae0", today: "#d4dae0", saloon: "#2a2420", cell: "#2a2420", court: "#2a2420", cryptN: "#1a1a22", crypt: "#2a2420", crypt01: "#2a2420", parlor: "#2a2420" };
-const SETOF: Record<Light, SetKey> = { tombN: "tomb", tombD: "tomb", today: "village", saloon: "room", cell: "room", court: "room", cryptN: "room", crypt: "room", crypt01: "room", parlor: "room" };
+const BG: Record<Light, string> = { coastN: "#18244a", coastD: "#cfdbe4", today: "#cfdbe4", baseN: "#18244a", baseD: "#d4dae0", cut: "#cfdbe4", bed: "#2f5650", cockpit: "#18244a", af58: "#2a2420", pent: "#2a2420", brief: "#2a2420" };
+const SETOF: Record<Light, SetKey> = { coastN: "coast", coastD: "coast", today: "coast", cockpit: "coast", baseN: "base", baseD: "base", cut: "cut", bed: "bed", af58: "room", pent: "room", brief: "room" };
 const LAMPLIT = (l: Light) => SETOF[l] === "room";
 
 // ---------------- cast ----------------
@@ -44,39 +43,31 @@ type Who = { o: Outfit; seed: number; key: string };
 const who = (o: Outfit, seed: number, key: string): Who => ({ o, seed, key });
 const H = (o: Partial<Outfit>) => ({ noParting: true, hairTop: 0.15, browY: 15, browLevel: true, ...o });
 const FED = (cap: string) => ({ hat: "fedora", cap, hatLevel: true, browUnderBrim: true });
+const AFB = "#3a4a6e"; // Air Force blue
+const VIS = (cap: string, band: string) => ({ hat: "visor", cap, band, hatLevel: true, browUnderBrim: true });
 export const OUT: Record<string, Who> = {
-  // the gang's boss (Chicago, 1876): a dark green frock coat, a dark brown hat, a black moustache
-  boss: who({ jacket: "#2e4a3a", pants: "#2a2a2e", boots: "#141418", ...FED("#3a2a1e"), skin: "#eec4a0", hair: "#1e1612", moustache: "#1e1612", buttons: "#c8a040", sleeve: "#2e4a3a", shirt: "#f0ece2", tie: "#5a1e1e" } as Outfit, 9001, "boss"),
-  // the two thieves: one in a brown jacket and a grey cap, clean-shaven; one in a rust coat and a black broad hat, a moustache
-  mullen: who({ jacket: "#6a4a2e", pants: "#3a3630", boots: "#1e1812", hat: "cap", cap: "#5a5650", skin: "#e8bc96", hair: "#3a2a1e", buttons: "#6a4a2e", sleeve: "#6a4a2e", shirt: "#d8d0c0" } as Outfit, 9002, "mullen"),
-  hughes: who({ jacket: "#8a4a2a", pants: "#3a3a40", boots: "#1e1812", hat: "broad", cap: "#1e1a1a", hatLevel: true, browUnderBrim: true, skin: "#f0caa4", hair: "#5a3a24", moustache: "#5a3a24", buttons: "#8a4a2a", sleeve: "#8a4a2a", shirt: "#e8e2d4" } as Outfit, 9003, "hughes"),
-  // the informer: a tan plaid coat, an olive cap, a fair moustache
-  informer: who({ jacket: "#b08a5a", pants: "#4a4038", boots: "#2a1e18", hat: "cap", cap: "#5a6040", skin: "#f0caa4", hair: "#a87a48", moustache: "#a87a48", plaid: "#6a4a2a", buttons: "#b08a5a", sleeve: "#b08a5a", shirt: "#b08a5a" } as Outfit, 9004, "informer"),
-  // the engraver in prison: prison grey, bare dark hair, wire spectacles
-  engraver: who(H({ jacket: "#8a8a86", pants: "#7a7a76", boots: "#2a2a2a", hat: "hair", hair: "#3a2a1e", browCol: "#3a2a1e", skin: "#eec4a0", buttons: "#6a6a66", shirt: "#8a8a86", sleeve: "#8a8a86", glasses: true }) as Outfit, 9005, "engraver"),
-  // prison grey for the two thieves in the cell (their own faces and hair)
-  mullenP: who({ jacket: "#8a8a86", pants: "#7a7a76", boots: "#2a2a2a", hat: "cap", cap: "#5a5650", skin: "#e8bc96", hair: "#3a2a1e", buttons: "#6a6a66", sleeve: "#8a8a86", shirt: "#8a8a86" } as Outfit, 9002, "mullenP"),
-  hughesP: who(H({ jacket: "#8a8a86", pants: "#7a7a76", boots: "#2a2a2a", hat: "hair", skin: "#f0caa4", hair: "#5a3a24", browCol: "#5a3a24", moustache: "#5a3a24", buttons: "#6a6a66", sleeve: "#8a8a86", shirt: "#8a8a86" }) as Outfit, 9003, "hughesP"),
-  // the Secret Service man: a black overcoat, a black hat, a dark moustache; a Pinkerton man: charcoal, a grey broad hat
-  tyrrell: who({ jacket: "#1e1e24", pants: "#26262c", boots: "#141418", ...FED("#141418"), skin: "#f0caa4", hair: "#2a1e16", moustache: "#2a1e16", buttons: "#1e1e24", sleeve: "#1e1e24", shirt: "#f0ece2", tie: "#1e1e24" } as Outfit, 9006, "tyrrell"),
-  pink: who({ jacket: "#4a4a4e", pants: "#3a3a3e", boots: "#141418", hat: "broad", cap: "#6e6a66", hatLevel: true, browUnderBrim: true, skin: "#e8bc96", hair: "#4a3424", buttons: "#4a4a4e", sleeve: "#4a4a4e", shirt: "#e8e2d4" } as Outfit, 9007, "pink"),
-  // the judge: a black robe, grey hair at the sides, white collar
-  judge: who(H({ jacket: "#1a1a1e", pants: "#1a1a1e", dress: "#1a1a1e", boots: "#141418", hat: "balding", hair: "#9a968e", browCol: "#7a7670", skin: "#f0caa4", buttons: "#1a1a1e", shirt: "#f4f0e6", sleeve: "#1a1a1e" }) as Outfit, 9008, "judge"),
-  // the tomb's custodian and a friend of Lincoln's (the hiding): a brown coat and grey moustache; a slate-green coat, dark hair
-  power: who(H({ jacket: "#5a4430", pants: "#3a3630", boots: "#1e1812", hat: "hair", hair: "#8e8a86", browCol: "#6a6662", moustache: "#8e8a86", skin: "#eec4a0", buttons: "#5a4430", sleeve: "#5a4430", shirt: "#e8e2d4" }) as Outfit, 9009, "power"),
-  friend: who(H({ jacket: "#3e4e46", pants: "#2e2e32", boots: "#141418", hat: "hair", hair: "#3a2a1e", browCol: "#3a2a1e", skin: "#f0caa4", buttons: "#3e4e46", sleeve: "#3e4e46", shirt: "#e8e2d4", tie: "#1e1e26" }) as Outfit, 9010, "friend"),
-  // visitors at the empty sarcophagus: a man in a brown suit (bare head), a woman in a plum dress and a black bonnet
-  visitor: who(H({ jacket: "#6a5040", pants: "#4a4038", boots: "#1e1812", hat: "hair", hair: "#6a4a2e", browCol: "#4a3018", skin: "#eec4a0", buttons: "#6a5040", sleeve: "#6a5040", shirt: "#e8e2d4", tie: "#2a1e1e" }) as Outfit, 9011, "visitor"),
-  widow: who(H({ jacket: "#5a2e44", pants: "#5a2e44", dress: "#5a2e44", boots: "#1e1812", hat: "bonnet", cap: "#1e1a1e", hair: "#4a2e1e", browCol: "#3a2414", skin: "#f2cca8", buttons: "#5a2e44", shirt: "#e8dcc0", sleeve: "#5a2e44" }) as Outfit, 9012, "widow"),
-  // Robert Todd Lincoln (1901): a dark grey frock coat, balding, a dark grey moustache (no beard: a beard band reads as a mask)
-  robert: who(H({ jacket: "#3a3a40", pants: "#2e2e34", boots: "#141418", hat: "balding", hair: "#6a625a", browCol: "#5a524a", moustache: "#5a524a", skin: "#f0caa4", buttons: "#3a3a40", shirt: "#f4f0e6", tie: "#1e1e26", sleeve: "#3a3a40" }) as Outfit, 9013, "robert"),
-  // 1901: the plumber in shirtsleeves, braces and a cap; Fleetwood's father in a black suit; an official in tan, glasses; the boy
-  plumber: who({ jacket: "#e8e0cc", pants: "#4a4a52", boots: "#1e1e22", hat: "cap", cap: "#4a3a2a", skin: "#e8bc96", hair: "#3a2a1e", braces: "#5a3a22", sleeve: "#e8e0cc", buttons: "#e8e0cc", shirt: "#e8e0cc" } as Outfit, 9014, "plumber"),
-  joseph: who(H({ jacket: "#22222a", pants: "#22222a", boots: "#141418", hat: "hair", hair: "#7a726a", browCol: "#5a544e", moustache: "#7a726a", skin: "#eec4a0", buttons: "#22222a", shirt: "#f4f0e6", tie: "#1e1e26", sleeve: "#22222a" }) as Outfit, 9015, "joseph"),
-  official: who(H({ jacket: "#a08a62", pants: "#6a5a44", boots: "#2a1e18", hat: "balding", hair: "#4a3a2a", browCol: "#4a3a2a", skin: "#f0caa4", buttons: "#a08a62", shirt: "#f4f0e6", tie: "#5a1e22", sleeve: "#a08a62", glasses: true }) as Outfit, 9016, "official"),
-  boy: who({ jacket: "#8a6a3a", pants: "#4a4038", boots: "#2a1e18", hat: "cap", cap: "#5a4430", skin: "#f2cca8", hair: "#6a4a2a", build: "kid", buttons: "#8a6a3a", sleeve: "#8a6a3a", shirt: "#e8e2d4" } as Outfit, 9017, "boy"),
-  // Fleetwood Lindley in 1963: white-grey hair, glasses, a grey cardigan over a white shirt
-  oldfleet: who(H({ jacket: "#7a7a74", pants: "#4a4a4e", boots: "#2a2a2a", hat: "hair", hair: "#b8b4ae", browCol: "#8e8a86", skin: "#eec4a0", buttons: "#5a5a56", shirt: "#f4f0e6", tie: "#5a2a22", sleeve: "#7a7a74", glasses: true }) as Outfit, 9018, "oldfleet"),
+  // Howard Richardson: a sage flight suit; in the cockpit a white flight helmet, elsewhere bare brown hair (same face)
+  rich: who(H({ jacket: "#7a7e5a", pants: "#7a7e5a", boots: "#2a2420", hat: "hair", hair: "#5a3e24", moustache: "#4a3018", browCol: "#4a3018", skin: "#eec4a0", buttons: "#5e6246", sleeve: "#7a7e5a", shirt: "#7a7e5a" }) as Outfit, 9101, "rich"),
+  richH: who({ jacket: "#7a7e5a", pants: "#7a7e5a", boots: "#2a2420", hat: "m1", cap: "#eeeee6", skin: "#eec4a0", hair: "#5a3e24", moustache: "#4a3018", buttons: "#5e6246", sleeve: "#7a7e5a", shirt: "#7a7e5a" } as Outfit, 9101, "richH"),
+  // the fighter pilot under his parachute: an orange-brown flight jacket, a grey helmet
+  stewart: who({ jacket: "#8a5a32", pants: "#6a6a52", boots: "#2a2420", hat: "m1", cap: "#a8acb2", skin: "#f0caa4", hair: "#3a2a1e", buttons: "#8a5a32", sleeve: "#8a5a32", shirt: "#8a5a32" } as Outfit, 9102, "stewart"),
+  // the Air Force officer (the service's voice): blue uniform, a blue peaked cap with a dark band, grey at the temples
+  afoff: who({ jacket: AFB, pants: AFB, boots: "#141418", ...VIS("#3a4a6e", "#1e2638"), skin: "#f0caa4", hair: "#7a726a", buttons: "#c8a040", sleeve: AFB, shirt: "#a8b8d0", tie: "#1e2638" } as Outfit, 9103, "afoff"),
+  // the general who pins the medal: blue, a peaked cap with a gold band, a grey moustache
+  general: who({ jacket: "#33415e", pants: "#33415e", boots: "#141418", ...VIS("#33415e", "#c8a040"), skin: "#eec4a0", hair: "#8e8a86", moustache: "#8e8a86", buttons: "#e0c060", sleeve: "#33415e", shirt: "#a8b8d0", tie: "#1e2638" } as Outfit, 9104, "general"),
+  // the Pentagon official (1966): a charcoal suit, balding, glasses
+  howard: who(H({ jacket: "#3e3e44", pants: "#34343a", boots: "#141418", hat: "balding", hair: "#5a4a3a", browCol: "#4a3a2a", skin: "#f0caa4", buttons: "#3e3e44", shirt: "#f4f0e6", tie: "#6a2a22", sleeve: "#3e3e44", glasses: true }) as Outfit, 9105, "howard"),
+  // Navy sailors (1958): blue dungaree shirts, white caps, each his own hair and face
+  sail1: who({ jacket: "#5a7aa8", pants: "#2e3a5a", boots: "#1e1e22", hat: "cap", cap: "#f4f4ee", skin: "#eec4a0", hair: "#3a2a1e", buttons: "#5a7aa8", sleeve: "#5a7aa8", shirt: "#5a7aa8" } as Outfit, 9106, "sail1"),
+  sail2: who({ jacket: "#6a88b4", pants: "#2e3a5a", boots: "#1e1e22", hat: "cap", cap: "#f4f4ee", skin: "#d8a882", hair: "#1e1612", buttons: "#6a88b4", sleeve: "#6a88b4", shirt: "#6a88b4" } as Outfit, 9107, "sail2"),
+  sail3: who({ jacket: "#56769e", pants: "#2e3a5a", boots: "#1e1e22", hat: "cap", cap: "#f4f4ee", skin: "#f2cca8", hair: "#8a5a2e", buttons: "#56769e", sleeve: "#56769e", shirt: "#56769e" } as Outfit, 9108, "sail3"),
+  // Derek Duke (2004): a retired pilot in a khaki fishing shirt and an olive cap, a grey moustache
+  duke: who({ jacket: "#b8a47a", pants: "#4a5060", boots: "#2a2420", hat: "cap", cap: "#5a6a4a", skin: "#eec4a0", hair: "#8e8a86", moustache: "#8e8a86", buttons: "#b8a47a", sleeve: "#b8a47a", shirt: "#b8a47a" } as Outfit, 9109, "duke"),
+  // the Air Force survey scientist (2004-05): a white lab coat over a blue shirt, dark hair, glasses
+  sci: who(H({ jacket: "#eeeee8", pants: "#3a4050", boots: "#2a2a2e", hat: "hair", hair: "#2a1e16", browCol: "#2a1e16", skin: "#d8a882", buttons: "#d8d8d0", shirt: "#7a9ac8", tie: "#2a3a6a", sleeve: "#eeeee8", glasses: true }) as Outfit, 9110, "sci"),
+  // today: a beach walker in a coral shirt and a straw hat
+  walker: who({ jacket: "#e07a5a", pants: "#c8b48a", boots: "#6a4a2e", hat: "fedora", cap: "#e0c88a", hatLevel: true, browUnderBrim: true, skin: "#eec4a0", hair: "#6a4a2a", buttons: "#e07a5a", sleeve: "#e07a5a", shirt: "#e07a5a" } as Outfit, 9111, "walker"),
+  walker2: who(H({ jacket: "#5aa88a", pants: "#3a4a5a", boots: "#6a4a2e", hat: "hair", hair: "#2a1e16", browCol: "#2a1e16", skin: "#c8946e", buttons: "#5aa88a", sleeve: "#5aa88a", shirt: "#5aa88a" }) as Outfit, 9112, "walker2"),
   man: who({ jacket: "#5a5a5a", pants: "#5a5a5a", boots: "#2a1e18", hat: "hair", hair: "#3a2a20" } as Outfit, 999, "man"),
 };
 for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.noseOut = true; if (w.o.hat === "cap" || w.o.hat === "visor" || w.o.hat === "sunvisor") { w.o.browLow = true; w.o.browUnderBrim = true; } }
@@ -85,7 +76,7 @@ const SUc = 0.00216;
 const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
 
 /** papers people hold: letters, a child's letter, the newspaper, an envelope */
-export const CARD_SIZE: Record<CardKind, [number, number]> = { letter: [0.216, 0.279], sketch: [0.216, 0.279], note: [0.216, 0.279], framed: [0.3, 0.39] };
+export const CARD_SIZE: Record<CardKind, [number, number]> = { receipt: [0.216, 0.279], letter66: [0.216, 0.279], lost: [0.216, 0.279], letter: [0.216, 0.279] };
 class CardPool {
   list: THREE.Mesh[] = [];
   constructor(root: THREE.Object3D, tex: THREE.Texture, n: number, w: number, h: number, layer: number) {
@@ -102,14 +93,14 @@ class CardPool {
 type Pose = { p: V3; yaw?: number };
 const place = (o: THREE.Object3D, q: Pose | undefined) => { o.visible = !!q; if (!q) return; o.position.set(...q.p); o.rotation.set(0, q.yaw ?? 0, 0); o.updateMatrixWorld(true); };
 
-/** the Lincoln world */
+/** the Tybee world */
 export class HbWorld {
   root = new THREE.Group();
   private pool = new Pool();
   private actors: Actor[] = []; private fxs: Fx[] = [];
   private hemi: THREE.HemisphereLight; private sun: THREE.DirectionalLight;
   private fog = new THREE.Fog("#2a2024", 80, 600); private bg = new THREE.Color();
-  private tomb: TombSet; private village: VillageSet; private room: RoomSet;
+  private coast: CoastSet; private base: BaseSet; private cut: CutSet; private bed: BedSet; private room: RoomSet;
   private cards: Record<CardKind, CardPool>;
   private grips: THREE.Mesh[] = [];
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
@@ -124,10 +115,10 @@ export class HbWorld {
     this.sun = new THREE.DirectionalLight("#fff0d6", 2.4);
     this.sun.castShadow = true; this.sun.shadow.mapSize.set(4096, 4096);
     R.add(this.hemi, this.sun, this.sun.target);
-    this.tomb = buildTomb(); this.village = buildVillage(); this.room = buildRoom();
-    R.add(this.tomb.group, this.village.group, this.room.group);
+    this.coast = buildCoast(); this.base = buildBase(); this.cut = buildCut(); this.bed = buildBed(); this.room = buildRoom();
+    R.add(this.coast.group, this.base.group, this.cut.group, this.bed.group, this.room.group);
     { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 10; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
-    const tx: Record<CardKind, () => THREE.Texture> = { letter: letterTex, sketch: sketchTex, note: noteTex, framed: framedTex };
+    const tx: Record<CardKind, () => THREE.Texture> = { receipt: receiptTex, letter66: letter66Tex, lost: lostTex, letter: letterTex };
     this.cards = Object.fromEntries((Object.keys(tx) as CardKind[]).map((k) => [k, new CardPool(R, tx[k](), 2, CARD_SIZE[k][0], CARD_SIZE[k][1], NOINK)])) as Record<CardKind, CardPool>;
   }
 
@@ -158,20 +149,22 @@ export class HbWorld {
     TONE.uLambert.value = L.lambert; TONE.uSideK.value = L.sideK; TONE.uTerm.value = L.term; TONE.uBounce.value.set(...LK.bounce); TONE.uSat.value = LK.sat;
     CHAR.uCharTint.value.set(...L.charTint); CHAR.uCharShade.value = L.charShade; CHAR.uGrad.value = L.charGrad;
     CHAR.uBodyGrad.value = L.bodyGrad; CHAR.uSideTint.value.set(...L.sideTint); CHAR.uLamp.value.x = LAMPLIT(light) ? 1 : 0;
-    untone(L.fog, this.fog.color); this.fog.near = L.fogNear; this.fog.far = L.fogFar; scene.fog = this.fog; scene.background = this.bg.set(BG[light]);
+    untone(L.fog, this.fog.color); this.fog.near = L.fogNear; this.fog.far = L.fogFar; if (st.murk) { this.fog.near = st.murk[0]; this.fog.far = st.murk[1]; } scene.fog = this.fog; scene.background = this.bg.set(BG[light]);
 
     // ---------------- the sets ----------------
-    this.tomb.group.visible = set === "tomb"; this.village.group.visible = set === "village"; this.room.group.visible = set === "room";
-    if (set === "tomb") { const n = light === "tombN"; this.tomb.skyDay.visible = !n; this.tomb.skyNight.visible = n; this.tomb.grilleLit.visible = n; this.tomb.grilleDay.visible = !n; }
-    if (set === "room") { const R = this.room, k = light as string, isCrypt = k.startsWith("crypt");
+    this.coast.group.visible = set === "coast"; this.base.group.visible = set === "base"; this.cut.group.visible = set === "cut"; this.bed.group.visible = set === "bed"; this.room.group.visible = set === "room";
+    const t = f / FPS;
+    if (set === "coast") { const n = light === "coastN" || light === "cockpit", C = this.coast;
+      for (const o of C.day) o.visible = !n; for (const o of C.night) o.visible = n; for (const o of C.waterD) o.visible = !n; for (const o of C.waterNm) o.visible = n;
+      C.cockpit.visible = light === "cockpit"; { const wn = C.cockpit.getObjectByName("wallNear"); if (wn) wn.visible = !st.cutNear; } C.water.U.uTime.value = t; C.waterN.U.uTime.value = t;
+      C.water.U.uSun.value.set(...(st.sun ?? SUN)); C.waterN.U.uSun.value.set(0.6, 0.35, 0.75); }
+    if (set === "base") { const n = light === "baseN"; for (const o of this.base.day) o.visible = !n; for (const o of this.base.night) o.visible = n; }
+    if (set === "cut") { this.cut.time.value = t; this.cut.water.U.uTime.value = t; }
+    if (set === "bed") this.bed.time.value = t;
+    if (set === "room") { const R = this.room, k = light as RoomKind;
       for (const [kk, g] of Object.entries(R.dress)) g.visible = kk === k;
-      R.plain.visible = k === "saloon" || k === "court" || k === "parlor"; R.stone.visible = k === "cell"; R.crypt.visible = isCrypt;
-      const dug = k === "crypt01"; R.floorWhole.visible = !dug; R.floorPit.visible = dug; R.pit.visible = dug; R.sarc.visible = !dug;
-      R.cage.visible = dug && !!st.cageIn; R.fill.visible = dug && (st.fill ?? 0) > 0.001;
-      const fh = Math.max(0.001, (st.fill ?? 0) * 1.0); R.fill.scale.y = fh; R.fill.position.y = -3.05 + fh / 2 + 0.0;
-      const lo = st.lidOpen ?? 0; R.sarcLid.position.z = 1.6 - 0.55 * lo; R.sarcLid.rotation.y = 0.18 * lo; R.sarcEnd.visible = !st.endOff;
-      R.win.intensity = k === "cryptN" ? 0 : k === "cell" ? 4 : 6; R.lamp.intensity = k === "cryptN" ? 2.2 : 4;
-      if (st.lampAt) R.lamp.position.set(...st.lampAt); else R.lamp.position.set(12000, 3.2, 0.4); }
+      R.lamp.intensity = 4; R.win.intensity = 6;
+      if (st.lampAt) R.lamp.position.set(...st.lampAt); else R.lamp.position.set(12000, 3.0, 0.4); }
 
     // ---------------- props ----------------
     for (const list of this.fgPool.values()) for (const g of list) g.visible = false;
@@ -179,7 +172,8 @@ export class HbWorld {
       for (const q of st.fg ?? []) { const key = `${q.kind}|${q.w ?? 0}`, n = used[key] ?? 0; used[key] = n + 1;
         let list = this.fgPool.get(key); if (!list) { list = []; this.fgPool.set(key, list); }
         while (list.length <= n) { const g = buildProp(q.kind as FgKind, q.w ?? 0); this.root.add(g); list.push(g); }
-        const g = list[n]; g.visible = true; g.position.set(...q.p); g.rotation.set(0, q.yaw ?? 0, 0); g.scale.setScalar(q.s ?? 1); } }
+        const g = list[n]; g.visible = true; g.position.set(...q.p); g.rotation.set(q.pitch ?? 0, q.yaw ?? 0, q.roll ?? 0, "YXZ"); g.scale.setScalar(q.s ?? 1);
+        g.traverse((o) => { if ((o as unknown as { bill?: boolean }).bill) o.quaternion.copy(g.quaternion.clone().invert().multiply(cam.quaternion)); }); } }
     for (const p of Object.values(this.cards)) p.hide();
     const cn: Record<string, number> = {};
     for (const cd of st.cards ?? []) { const k = cn[cd.kind] ?? 0; cn[cd.kind] = k + 1; this.cards[cd.kind].put(k, cd.p, cam, cd.spin, cd.s, !!cd.flat, !!cd.wall); }
@@ -229,7 +223,7 @@ export class HbWorld {
     }
     for (let i = ai; i < this.actors.length; i++) this.actors[i].mesh.visible = this.actors[i].caster.visible = false;
     // ---- contact shadows ----
-    const cc = set === "room" ? "#2a2420" : "#4a4440";
+    const cc = set === "room" ? "#2a2420" : "#6a6050";
     let fi = 0;
     for (const { q } of people) {
       if (q.low || q.air || q.seated || q.side?.sit) continue;

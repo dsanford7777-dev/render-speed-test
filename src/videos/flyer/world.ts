@@ -12,8 +12,8 @@ import { NOINK } from "../bridge/ink";
 import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { V3, FPS, SUN, groundY, SetKey } from "./place";
-import { buildRiver, buildLake, buildHall, buildVault, buildRoom, WaterSet, HallSet, VaultSet, RoomSet, HallKind, WATER, labelTex } from "./wsets";
-import { letterTex, newsTex, contractTex, reportTex, dollarTex } from "./spaint";
+import { buildRiver, buildLake, buildHall, buildVault, buildRoom, WaterSet, HallSet, VaultSet, RoomSet, HallKind, WATER, labelTex, labelTexX } from "./wsets";
+import { letterTex, newsTex, contractTex, clauseTex, reportTex, dollarTex } from "./spaint";
 import type { St3, CardKind, Person3, Light } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
@@ -47,30 +47,33 @@ const FED = (cap: string) => ({ hat: "fedora", cap, hatLevel: true, browUnderBri
 export const OUT: Record<string, Who> = {
   // Orville Wright: a charcoal three-piece suit, a high white collar, a dark tie, grey hair and a grey moustache, a bowler
   orville: who(H({ jacket: "#3a3a40", pants: "#34343a", boots: "#1a1a1e", hat: "hair", hair: "#8e8a86", browCol: "#6a6662", moustache: "#8e8a86", skin: "#f0caa4", buttons: "#3a3a40", shirt: "#f4f0e6", tie: "#5a2a2a" }) as Outfit, 9001, "orville"),
+  // Orville in a temper (Dec 20 round 2): the same man with dark, heavy brows that slant down to the nose (the shared H() levels them)
+  orvilleMad: who(H({ jacket: "#3a3a40", pants: "#34343a", boots: "#1a1a1e", hat: "hair", hair: "#8e8a86", browCol: "#2a2622", browLevel: false, browY: 17, moustache: "#8e8a86", skin: "#f0caa4", buttons: "#3a3a40", shirt: "#f4f0e6", tie: "#5a2a2a" }) as Outfit, 9001, "orvilleMad"),
   // Samuel Langley: a black frock coat, balding with grey sides, a grey moustache
-  langley: who(H({ jacket: "#1e1e24", pants: "#26262c", boots: "#141418", hat: "balding", hair: "#9a968e", browCol: "#7a7670", moustache: "#9a968e", skin: "#eec4a0", buttons: "#1e1e24", shirt: "#f4f0e6", tie: "#1e1e26" }) as Outfit, 9002, "langley"),
+  langley: who(H({ jacket: "#1e1e24", pants: "#26262c", boots: "#141418", hat: "wisps", softWisps: true, hair: "#8e8a86", browCol: "#7a7670", moustache: "#9a968e", skin: "#eec4a0", buttons: "#1e1e24", shirt: "#f4f0e6", tie: "#1e1e26" }) as Outfit, 9002, "langley"),
   // Charles Walcott, the Smithsonian's secretary in 1914: a brown suit, dark hair, a dark moustache, glasses
   walcott: who(H({ jacket: "#6a4a32", pants: "#5a4030", boots: "#2a1e18", hat: "hair", hair: "#4a3424", browCol: "#3a2a1e", moustache: "#4a3424", skin: "#f0caa4", buttons: "#c8a040", shirt: "#f4f0e6", tie: "#2a3a2a", glasses: true }) as Outfit, 9003, "walcott"),
   // Glenn Curtiss: a tan leather flying jacket, an olive flat cap, clean-shaven, dark hair
   curtiss: who({ jacket: "#a8784a", pants: "#4a4a40", boots: "#2a1e18", hat: "cap", cap: "#5a6040", skin: "#ecc29c", hair: "#2e2018", buttons: "#7a5432", sleeve: "#a8784a", shirt: "#e8e2d4" } as Outfit, 9004, "curtiss"),
-  // a museum attendant: a dark green uniform coat, a peaked cap in the same green
-  keeper: who({ jacket: "#2e4a3a", pants: "#2a3a30", boots: "#141418", hat: "cap", cap: "#2e4a3a", skin: "#e8bc96", hair: "#5a3a24", buttons: "#c8a040", sleeve: "#2e4a3a", shirt: "#f2eee4" } as Outfit, 9005, "keeper"),
+  // a museum attendant: a maroon uniform coat, a peaked cap in the same maroon
+  keeper: who({ jacket: "#7a2a34", pants: "#3a2a2e", boots: "#141418", hat: "cap", cap: "#7a2a34", skin: "#e8bc96", hair: "#5a3a24", buttons: "#c8a040", sleeve: "#7a2a34", shirt: "#f2eee4" } as Outfit, 9005, "keeper"),
   // a Science Museum man in London: a long white work coat over a waistcoat, dark hair
   porter: who(H({ jacket: "#ece8de", pants: "#4a4a52", boots: "#1e1e22", hat: "hair", hair: "#2a1e16", browCol: "#2a1e16", skin: "#f0caa4", buttons: "#ece8de", shirt: "#ece8de", sleeve: "#ece8de", tie: "#3a3a52" }) as Outfit, 9006, "porter"),
-  // a Home Guard man in the war: khaki battledress and a khaki side cap
-  guard: who({ jacket: "#8a7a52", pants: "#7a6a48", boots: "#2a1e18", hat: "cap", cap: "#6a5e3e", skin: "#eec4a0", hair: "#6a4a2e", buttons: "#5a4e34", sleeve: "#8a7a52", shirt: "#8a7a52" } as Outfit, 9007, "guard"),
+  // an air-raid warden minding the store in the war (Dec 20 round 2: no longer an olive man who reads as Curtiss): a slate-blue boiler suit,
+  // a black steel helmet, grey hair and a grey moustache
+  guard: who(H({ jacket: "#2e5a7e", pants: "#26405a", boots: "#1a1a1e", hat: "m1", cap: "#1c2028", skin: "#eec4a0", hair: "#8a8680", browCol: "#6a6662", moustache: "#8a8680", buttons: "#c8d0d8", sleeve: "#2e5a7e", shirt: "#d8d4c8" }) as Outfit, 9007, "guard"),
   // Charles Abbot, the Smithsonian's secretary in 1942: a dark green-grey suit, white-grey hair, glasses
-  abbot: who(H({ jacket: "#4a5248", pants: "#3e443c", boots: "#1a1a1e", hat: "balding", hair: "#a8a49c", browCol: "#8a8680", skin: "#f0caa4", buttons: "#4a5248", shirt: "#f4f0e6", tie: "#6a2a22", glasses: true }) as Outfit, 9008, "abbot"),
+  abbot: who(H({ jacket: "#4a5248", pants: "#3e443c", boots: "#1a1a1e", hat: "wisps", softWisps: true, hair: "#8e8a86", browCol: "#8a8680", skin: "#f0caa4", buttons: "#4a5248", shirt: "#f4f0e6", tie: "#6a2a22", glasses: true }) as Outfit, 9008, "abbot"),
   // the estate's executor (1948): a navy pinstripe-colour suit, a grey fedora, dark hair
   executor: who({ jacket: "#2a3450", pants: "#252e48", boots: "#141418", ...FED("#6a6a6e"), skin: "#e8bc96", hair: "#2a1e16", buttons: "#2a3450", sleeve: "#2a3450", shirt: "#f4f0e6", tie: "#8a2a2a" } as Outfit, 9009, "executor"),
   // the Smithsonian's man who pays the dollar (1948): a tan double-breasted suit, a brown moustache, bald crown
-  official: who(H({ jacket: "#b89a6a", pants: "#8a7450", boots: "#2a1e18", hat: "balding", hair: "#6a4a2e", browCol: "#5a3a24", moustache: "#6a4a2e", skin: "#f0caa4", buttons: "#7a5a34", shirt: "#f4f0e6", tie: "#2a3a5a" }) as Outfit, 9010, "official"),
-  // guests at the 1948 unveiling: a woman in a plum coat and hat, a man in a grey overcoat
+  official: who(H({ jacket: "#b89a6a", pants: "#8a7450", boots: "#2a1e18", hat: "wisps", softWisps: true, hair: "#8e8a86", browCol: "#5a3a24", moustache: "#6a4a2e", skin: "#f0caa4", buttons: "#7a5a34", shirt: "#f4f0e6", tie: "#2a3a5a" }) as Outfit, 9010, "official"),
+  // guests at the 1948 unveiling: a woman in a plum coat and hat, a bareheaded man in a grey overcoat (the one fedora man is the executor, in every shot)
   guestA: who(H({ jacket: "#6a2e4a", pants: "#6a2e4a", dress: "#6a2e4a", boots: "#2a1e18", hat: "bonnet", cap: "#3a1e2e", hair: "#5a3a24", browCol: "#4a2a18", skin: "#f2cca8", buttons: "#e8dcc0", shirt: "#e8dcc0", sleeve: "#6a2e4a" }) as Outfit, 9011, "guestA"),
-  guestB: who({ jacket: "#6e7074", pants: "#4a4c50", boots: "#1a1a1e", ...FED("#3a3a3e"), skin: "#e0b088", hair: "#3a2a1e", buttons: "#4a4c50", sleeve: "#6e7074", shirt: "#f4f0e6", tie: "#3a5a3a" } as Outfit, 9012, "guestB"),
-  // today's visitors: a girl in a yellow raincoat, her father in a green fleece (no blue jacket, no red cap: never the mascot)
+  guestB: who(H({ jacket: "#6e7074", pants: "#4a4c50", boots: "#1a1a1e", hat: "hair", skin: "#e0b088", hair: "#3a2a1e", browCol: "#2a1e16", buttons: "#4a4c50", sleeve: "#6e7074", shirt: "#f4f0e6", tie: "#3a5a3a" }) as Outfit, 9012, "guestB"),
+  // today's visitors: a girl in a yellow raincoat, her father in a rust-orange fleece (never green: the guard and Curtiss wore green) (no blue jacket, no red cap: never the mascot)
   girl: who(H({ jacket: "#e0b032", pants: "#3a4a6a", boots: "#3a2a1e", hat: "hair", hair: "#a86a34", browCol: "#7a4a22", skin: "#f2cca8", build: "kid", buttons: "#f2eee4", shirt: "#f2eee4" }) as Outfit, 9013, "girl"),
-  dad: who(H({ jacket: "#3e6a4a", pants: "#4a4a52", boots: "#2a2a2e", hat: "hair", hair: "#4a3020", browCol: "#3a2418", skin: "#c89470", buttons: "#3e6a4a", sleeve: "#3e6a4a", shirt: "#3e6a4a" }) as Outfit, 9014, "dad"),
+  dad: who(H({ jacket: "#c4622a", pants: "#4a4a52", boots: "#2a2a2e", hat: "hair", hair: "#4a3020", browCol: "#3a2418", skin: "#c89470", buttons: "#c4622a", sleeve: "#c4622a", shirt: "#c4622a" }) as Outfit, 9014, "dad"),
   man: who({ jacket: "#5a5a5a", pants: "#5a5a5a", boots: "#2a1e18", hat: "hair", hair: "#3a2a20" } as Outfit, 999, "man"),
 };
 for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.noseOut = true; if (w.o.hat === "cap" || w.o.hat === "visor" || w.o.hat === "sunvisor") { w.o.browLow = true; w.o.browUnderBrim = true; } }
@@ -79,7 +82,7 @@ const SUc = 0.00216;
 const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
 
 /** papers people hold: a letter, a newspaper, the 1948 contract, the 1942 report, a dollar bill */
-export const CARD_SIZE: Record<CardKind, [number, number]> = { letter: [0.216, 0.279], news: [0.38, 0.49], contract: [0.216, 0.3], report: [0.18, 0.25], dollar: [0.156, 0.066], board: [0.6, 0.4] };
+export const CARD_SIZE: Record<CardKind, [number, number]> = { letter: [0.216, 0.279], news: [0.38, 0.49], contract: [0.216, 0.3], report: [0.18, 0.25], dollar: [0.156, 0.066], board: [0.6, 0.4], boardX: [0.6, 0.4], clause: [0.216, 0.3] };
 class CardPool {
   list: THREE.Mesh[] = [];
   constructor(root: THREE.Object3D, tex: THREE.Texture, n: number, w: number, h: number, layer: number) {
@@ -88,8 +91,8 @@ class CardPool {
     for (let i = 0; i < n; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.visible = false; m.layers.set(layer); m.renderOrder = 2; root.add(m); this.list.push(m); }
   }
   hide() { for (const m of this.list) m.visible = false; }
-  put(k: number, p: V3, cam: THREE.Camera, spin: number, s: number, flat: boolean, wall = false) { const m = this.list[k]; if (!m) return; m.visible = true; m.position.set(...p);
-    if (flat) m.quaternion.setFromEuler(new THREE.Euler(-Math.PI / 2, 0, spin)); else if (wall) m.quaternion.setFromEuler(new THREE.Euler(0, Math.PI, spin)); else { m.quaternion.copy(cam.quaternion); m.rotateZ(spin); } m.scale.setScalar(s); }
+  put(k: number, p: V3, cam: THREE.Camera, spin: number, s: number, flat: boolean, wall = false, ry = 0) { const m = this.list[k]; if (!m) return; m.visible = true; m.position.set(...p);
+    if (flat) m.quaternion.setFromEuler(new THREE.Euler(-Math.PI / 2, 0, spin)); else if (wall) m.quaternion.setFromEuler(new THREE.Euler(0, Math.PI, spin)); else { m.quaternion.copy(cam.quaternion); m.rotateZ(spin); if (ry) m.rotateY(ry); } m.scale.setScalar(s); }
 }
 
 /** a moving thing's pose: where (its ground point), its yaw (0 = front toward -z), shown or not */
@@ -121,7 +124,7 @@ export class FwWorld {
     this.river = buildRiver(); this.lake = buildLake(); this.hall = buildHall(); this.vault = buildVault(); this.room = buildRoom();
     R.add(this.river.group, this.lake.group, this.hall.group, this.vault.group, this.room.group);
     { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 10; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
-    const tx: Record<CardKind, () => THREE.Texture> = { letter: letterTex, news: newsTex, contract: contractTex, report: reportTex, dollar: dollarTex, board: labelTex };
+    const tx: Record<CardKind, () => THREE.Texture> = { letter: letterTex, news: newsTex, contract: contractTex, report: reportTex, dollar: dollarTex, board: labelTex, boardX: labelTexX, clause: clauseTex };
     this.cards = Object.fromEntries((Object.keys(tx) as CardKind[]).map((k) => [k, new CardPool(R, tx[k](), 2, CARD_SIZE[k][0], CARD_SIZE[k][1], NOINK)])) as Record<CardKind, CardPool>;
   }
 
@@ -159,13 +162,14 @@ export class FwWorld {
     WATER.uT.value = f / FPS;
     const sp = st.splash; WATER.uSplash.value.set(sp ? sp.p[0] : 0, sp ? sp.p[2] : 0, sp ? sp.t0 / FPS : -99, sp ? sp.k ?? 1 : 0);
     for (const ws of [this.river, this.lake]) { if (!ws.group.visible) continue;
-      const a = st.aero; ws.aero.visible = !!a; if (a) { ws.aero.position.set(...a.p); ws.aero.rotation.set(a.pitch ?? 0, a.yaw ?? 0, a.roll ?? 0, "YXZ"); }
+      if (ws.kitty) ws.kitty.visible = !!st.kitty; const a = st.aero; ws.aero.visible = !!a; if (a) { ws.aero.position.set(...a.p); ws.aero.rotation.set(a.pitch ?? 0, a.yaw ?? 0, a.roll ?? 0, "YXZ"); }
+      if (ws.spray) { const sy = st.spray; ws.spray.visible = !!sy; if (sy) { ws.spray.position.set(sy.p[0], 0, sy.p[2]); ws.spray.rotation.set(0, sy.yaw, 0); ws.spray.scale.set(1, sy.k, 1); } }
       const c = st.crown; ws.crown.visible = !!c; if (c) { ws.crown.position.set(c.p[0], 0, c.p[2]); ws.crown.scale.set(c.r, c.h, c.r); } }
     if (set === "hall") { const k = light as HallKind; for (const [n, g] of Object.entries(this.hall.shells)) g.visible = n === k;
-      this.hall.aero.visible = k === "smith"; this.hall.flyer.visible = k !== "smith"; this.hall.label.visible = k === "smith" && !st.noLabel;
-      this.hall.flag.visible = k === "wash"; this.hall.bunting.visible = k === "wash"; this.hall.crate.visible = k === "london" && !!st.crate; this.hall.panel.visible = k === "today"; }
+      this.hall.aero.visible = k === "smith"; this.hall.flyer.visible = k !== "smith" && !st.noFlyer; this.hall.label.visible = k === "smith" && !st.noLabel;
+      this.hall.flag.visible = k === "wash"; this.hall.bunting.visible = k === "wash"; this.hall.crate.visible = k === "london" && !!st.crate; this.hall.londonEdge.visible = !st.crate; this.hall.panel.visible = k === "today"; }
     if (set === "vault") this.vault.flyerCrate.visible = true;
-    if (set === "room") { this.room.flag.visible = light === "office" && !st.noFlag; this.room.prop.visible = false; }
+    if (set === "room") { this.room.flag.visible = light === "office" && !st.noFlag; this.room.prop.visible = false; this.room.castle.visible = !!st.castle; this.room.desk.visible = !st.castle; }
 
     // ---------------- props ----------------
     for (const list of this.fgPool.values()) for (const g of list) g.visible = false;
@@ -176,7 +180,7 @@ export class FwWorld {
         const g = list[n]; g.visible = true; g.position.set(...q.p); g.rotation.set(0, q.yaw ?? 0, 0); g.scale.setScalar(q.s ?? 1); } }
     for (const p of Object.values(this.cards)) p.hide();
     const cn: Record<string, number> = {};
-    for (const cd of st.cards ?? []) { const k = cn[cd.kind] ?? 0; cn[cd.kind] = k + 1; this.cards[cd.kind].put(k, cd.p, cam, cd.spin, cd.s, !!cd.flat, !!cd.wall); }
+    for (const cd of st.cards ?? []) { const k = cn[cd.kind] ?? 0; cn[cd.kind] = k + 1; this.cards[cd.kind].put(k, cd.p, cam, cd.spin, cd.s, !!cd.flat, !!cd.wall, cd.ry ?? 0); }
     this.grips.forEach((m, i) => { const q = st.grips?.[i]; m.visible = !!q; if (!q) return; m.position.set(...q); m.quaternion.copy(cam.quaternion); m.translateZ(0.012); m.scale.setScalar(0.026); });
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
     // ---- cast ----

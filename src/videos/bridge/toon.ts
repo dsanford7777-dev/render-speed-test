@@ -24,12 +24,13 @@ export type Outfit = {
   sash?: string; sword?: boolean; /** hat "m1" (the WWII steel helmet): a medic's white disc with a red cross on it */ medic?: boolean; /** a spear held at the order instead of the rifle (medieval foot) */ spear?: boolean; /** a cross on the tunic (colour), e.g. Bologna's red cross on white */ cross?: string; moustache?: string; /** visor cap: the coloured band round it */ band?: string; /** a kerchief tied over the nose and mouth (colour) */ bandana?: string; /** a full beard (colour): cheeks and chin, the mouth drawn over it */ beard?: string; /** beard: no dark patch behind the mouth (the patch reads as an open mouth on a closed-mouth face) */ beardNoPatch?: boolean; /** beard: trimmed close, no long point under the chin */ beardShort?: boolean; skin?: string; head?: number; cap?: string; hair?: string; dress?: string;
   build?: Build;
   /** costume detail (front view): shirt front + lapels, tie, plaid lines, braces */
-  shirt?: string; tie?: string; plaid?: string; braces?: string;
+  shirt?: string; tie?: string; plaid?: string; braces?: string; /** capotain hat's buckle colour */ buckle?: string;
   /** no sweat drop beside a "nervous" face (it reads as a blue bead stuck on a helmet) */ noDrop?: boolean;
   /** arm colour (default: the jacket darkened toward the ink) */ sleeve?: string;
   /** brows sit under the hat's edge even for a soft cap (default: only for brimmed hats) */ browLow?: boolean;
   /** hat "m1" or "visor": an officer's (captain's) two white bars on the front of the helmet or cap */ bars?: boolean;
   /** with bars on a "visor" cap: draw the bars in the side view too (Lake Mead fix 8) */ sideBars?: boolean;
+  /** hat "wisps": a few soft grey tufts inside the head outline at the ears, no dark band (flyer round 3) */ softWisps?: boolean;
   /** round wire spectacles */ glasses?: boolean;
   /** hat "hair": no parting stroke on the crown (at phone size it read as a stray black slash on the scalp) */ noParting?: boolean;
   /** the hat sits level, not tipped with the head (a tipped wide brim reads lopsided: one side flat, the other angled up to a point) */ hatLevel?: boolean;
@@ -52,6 +53,7 @@ export type Outfit = {
    *  the one eye read as a second, squinting eye: a wink, Sinks review 6) */ noseOut?: boolean;
   /** front view: a sergeant's three chevrons (this colour) on both upper sleeves, drawn at the shoulders over the torso's
    *  edge (Clark review 1: "discharged as a sergeant" showed no rank on the figure) */ chevrons?: string;
+  /** front view: a colonel's silver eagles (this colour): a small spread-winged bird on a shoulder board over each shoulder (norad round 2) */ eagles?: string;
   // ---- sports looks (AIRunsEverything football episodes, Dec 10 2026; src/videos/shared/looks.ts builds these). New hats:
   // "sunvisor" (a coach's visor over the hair: colour = cap), "balding" (hair at the sides only: colour = hair), "helmet"
   // (a football helmet: shell = cap, centre stripe = band, face mask = mask). All letters are plain type: never a team's
@@ -303,12 +305,14 @@ const DEF_LIGHT = rad(-120);
 
 // ---------------- faces ----------------
 export type Expr = "neutral" | "stern" | "grin" | "laugh" | "whistle" | "nervous" | "shock" | "relief" | "relief_open" | "dazed"
-  | "pained" | "smile" | "smile_closed" | "lick" | "set" | "pray" | "resolve" | "firm" | "angry" | "beam" | "sly" | "weary" | "talk" | "sad";
-type EyeK = "dot" | "small" | "lid" | "slit" | "happy" | "dash" | "squeeze" | "shock" | "shockHalf" | "spiral";
+  | "pained" | "smile" | "smile_closed" | "lick" | "set" | "pray" | "resolve" | "firm" | "angry" | "beam" | "sly" | "weary" | "talk" | "sad" | "tender" | "weep";
+type EyeK = "dot" | "small" | "lid" | "slit" | "happy" | "dash" | "squeeze" | "shock" | "shockHalf" | "spiral" | "teary";
 type MouthK = "dash" | "frown" | "smirk" | "smile" | "smileWide" | "grin" | "laugh" | "o" | "O" | "wave" | "teeth" | "lick";
 /** eyes [back, front], brows [inner, outer] offsets in u (+ = down), mouth kind */
 const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: MouthK }> = {
   neutral: { eye: ["lid", "lid"], brow: [0, -1], mouth: "dash" },
+  // frail and gentle (Plymouth, Dec 20 2026: very old Elder Faunce): open eyes, brows lifted at the middle, a small soft smile
+  tender: { eye: ["dot", "dot"], brow: [-3, 2], mouth: "smile" },
   stern: { eye: ["lid", "lid"], brow: [3, -2], mouth: "frown" },
   grin: { eye: ["happy", "happy"], brow: [-3, -3], mouth: "grin" },
   laugh: { eye: ["squeeze", "squeeze"], brow: [-4, -4], mouth: "laugh" },
@@ -346,6 +350,8 @@ const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: Mou
   // grief (oldman round 5): eyes wide open, the brows' inner ends raised and the outer ends down, the mouth turned down. `weary`'s
   // half-shut lids read as bored (and slid to the side as an eye-roll); this one reads as sad
   sad: { eye: ["dot", "dot"], brow: [-4, 0.5], mouth: "frown" },
+  // weeping (Plymouth, Dec 20 2026): the `sad` face with a blue tear running from each eye
+  weep: { eye: ["teary", "teary"], brow: [-5, 1], mouth: "frown" },
 };
 const halfLid = (k: EyeK): EyeK => (k === "dot" || k === "small" ? "lid" : k === "lid" ? "slit" : k === "shock" ? "shockHalf" : k);
 const eyeKind = (k: EyeK, lid: number): EyeK =>
@@ -356,6 +362,7 @@ const eye = (p: Pen, kind: EyeK, x: number, ey: number, u: number, side: number,
   const lx = x + look * 3 * u, lw = 3.8 * u;
   switch (kind) {
     case "dot": p.ell(lx, ey, 3.8 * u, 5.5 * u, INK, 0); break;
+    case "teary": p.ell(lx, ey, 3.8 * u, 5.5 * u, INK, 0); p.ell(x + side * 1.5 * u, ey + 11 * u, 3.4 * u, 5.2 * u, "#8fd0f4", 1.2 * u); p.ell(x + side * 2.2 * u, ey + 19 * u, 2.8 * u, 4.2 * u, "#8fd0f4", 1.2 * u); break;
     case "small": p.ell(lx, ey, 3 * u, 4.4 * u, INK, 0); break;
     case "lid": p.ell(lx, ey - u, 7 * u, 6 * u, INK, 0, 0, 180); p.stroke([[x - 9 * u, ey - u], [x + 9 * u, ey - u]], lw); break;
     case "slit": p.ell(lx, ey, 7 * u, 2.6 * u, INK, 0, 0, 180); p.stroke([[x - 9 * u, ey], [x + 9 * u, ey]], lw); break;
@@ -517,10 +524,13 @@ const brimBottom = (o: Outfit, H: Blob, hc: number): number | undefined => {
   const W = 2 * H.a, HH = 2 * H.b, u = W / 100, yb = hc - H.b + 0.2 * HH, ow = 0.85 * 5 * u, tip = o.hatLevel ? 0 : 3 * u;
   if (o.hat === "fedora") return yb + 1 * u + 0.06 * HH + ow / 2 + tip;
   if (o.hat === "broad") return yb + 1 * u + 0.07 * HH + ow / 2 + tip;
+  if (o.hat === "roundhat") return yb + 1 * u + 0.055 * HH + ow / 2 + tip;
+  if (o.hat === "capotain") return yb + 1 * u + 0.06 * HH + ow / 2 + tip;
   if (o.hat === "cowboy") return yb + 0.08 * HH + ow / 2 + tip;
   // a cap's visor: the half-ellipse under the cap's cut line (Crater review 1: brows were drawn on the visor)
   if (o.hat === "cap") return hc - H.b + 0.3 * HH + 1.5 * u + 0.06 * HH + ow / 2 + tip;
   if (o.hat === "fire") return hc - H.b + 0.3 * HH + 1.5 * u + 0.07 * HH + ow / 2 + tip;
+  if (o.hat === "elf") return hc - H.b + 0.3 * HH + 0.09 * HH + ow / 2 + tip;
   // a work hard hat's brim (the ellipse 1.5u under the dome's cut line, half-height 0.055 HH; Old Man contact review 2: brows
   // were drawn on the hard hat above its brim)
   if (o.hat === "hardhat" || o.hat === "minerhat") return hc - H.b + (0.3 - (o.hatUp ?? 0)) * HH + 1.5 * u + 0.055 * HH + ow / 2 + tip;
@@ -551,6 +561,33 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
       if (side) p.ell(cx - 0.74 * H.a, hc + 0.06 * H.b, 0.52 * H.a, 0.44 * H.b, col, 1.6 * u);
       else for (const s of [-1, 1]) p.ell(cx + s * 1.02 * H.a, hc - 0.1 * H.b, 0.3 * H.a, 0.4 * H.b, col, 1.6 * u);
     });
+    return;
+  }
+  if (o.hat === "wisps") {
+    // very old man (Plymouth, Dec 20 2026): a bald crown, thin ragged wisps of hair hugging the head at the sides (front) or the back
+    // (profile): a narrow band along the head's edge plus short tapering strands that stick out a little past it, no flat blobs
+    const col = o.hair ?? "#8e8a86", dk = shade(col, 0.82), ang = (d: number, r: number, sg: number): P2 => [cx + sg * Math.cos(rad(d)) * r * H.a, hc + Math.sin(rad(d)) * r * H.b];
+    const sides = side ? [-1] : [-1, 1];
+    if (o.softWisps) { // flyer round 3 g02: the band + strands read as a dark ring with scratches (a hood); instead a few soft mid-grey tufts INSIDE the head outline at the ears, no dark stroke
+      const hsc = hp.map(([x, y]) => [cx + (x - cx) * 0.975, hc + (y - hc) * 0.975] as P2);
+      for (const sg of sides) {
+        const d0 = side ? 150 : 152, d1 = side ? 232 : 212, n = 4, pts: P2[] = [];
+        for (let i = 0; i <= 8; i++) pts.push(ang(d0 + ((d1 - d0) * i) / 8, 1.08, sg)); // outer edge, clipped away by the head outline
+        for (let i = n; i >= 0; i--) { const d = d0 + ((d1 - d0) * i) / n; pts.push(ang(d, i % 2 ? 0.74 : 0.86, sg)); pts.push(ang(d + (i ? -1 : 1) * ((d1 - d0) / n) * 0.5, i % 2 ? 0.86 : 0.7, sg)); } // jagged inner edge: tufts
+        p.clip(hsc, () => { p.poly(pts, col, 0); });
+      }
+      return;
+    }
+    for (const sg of sides) {
+      const a0 = side ? 125 : 135, a1 = side ? 250 : 232; // degrees round the left edge (y down): below the ear to above the temple
+      const band = (r: number) => { const q: P2[] = []; for (let i = 0; i <= 14; i++) q.push(ang(a0 + ((a1 - a0) * i) / 14, r, sg)); return q; };
+      p.clip(hp.map(([x, y]) => [cx + (x - cx) * 0.99, hc + (y - hc) * 0.99] as P2), () => { p.stroke(band(0.95), 0.042 * W, col); p.stroke(band(0.88), 0.022 * W, dk); });
+      const n = 5;
+      for (let k = 0; k < n; k++) { // tapering strands lifting off the head's edge, each leaning down and out
+        const t = k / (n - 1), d = a0 + 8 + (a1 - a0 - 16) * t, hs = rnd(seed + sg * 7, 40 + k), len = 0.07 + 0.07 * hs, lean = 20 + 12 * rnd(seed + sg * 7, 60 + k);
+        p.poly([ang(d - 3, 0.95, sg), ang(d + lean * 0.4, 1 + len * 0.5, sg), ang(d + lean, 1 + len, sg), ang(d + lean * 0.5, 1 + len * 0.35, sg), ang(d + 3, 0.95, sg)], col, 0);
+      }
+    }
     return;
   }
   if (o.hat === "helmet") {
@@ -665,6 +702,27 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.poly(body, null, ow);
     const [bx, by] = R([[hx, yb + 1 * u]])[0];
     p.ell(bx, by, 0.86 * W, 0.07 * HH, shade(col, 0.85), ow, 0, 360, (a * 180) / Math.PI);
+  } else if (o.hat === "roundhat") {
+    // a plain 1700s colonial round hat (Plymouth, Dec 20 2026): a low domed crown, a plain dark band, a narrow flat brim; no gold trim,
+    // no curl (a cocked or curled brim read as a cowboy hat). colour = o.cap, band = o.band
+    const hx = cx + 0.5 * H.asym * H.a, yb = crown + 0.2 * HH, ht = 0.4 * HH, wb = 0.4 * W, wt = 0.36 * W, col = o.cap ?? "#2a2622";
+    const body = R([...sag(yb, wb).map(([x, y]) => [x + hx - cx, y] as P2).reverse(), [hx - wt, yb - 0.7 * ht], [hx - 0.24 * W, yb - 0.94 * ht], [hx, yb - ht], [hx + 0.24 * W, yb - 0.94 * ht], [hx + wt, yb - 0.7 * ht]]);
+    p.shadedFill(body, col, mul(col, SH_FELT), light, wt, 0.4);
+    p.clip(body, () => p.band(R([[hx - wb - 4 * u, yb - 0.08 * HH], [hx + wb + 4 * u, yb - 0.08 * HH]]), o.band ?? shade(col, 0.6), 0.1 * HH, 0.8 * u));
+    p.poly(body, null, ow);
+    const [bx, by2] = R([[hx, yb + 1 * u]])[0];
+    p.ell(bx, by2, 0.62 * W, 0.055 * HH, shade(col, 0.85), ow, 0, 360, (a * 180) / Math.PI);
+  } else if (o.hat === "capotain") {
+    // the 1620s Pilgrim's capotain (Plymouth, Dec 20 2026): a tall crown tapering toward a flat top, a narrow flat brim, a dark band
+    // with a square buckle (colour = o.cap, band = o.band, buckle = o.buckle). Not a top hat (straight, 1800s) and not a broad hat
+    const hx = cx + 0.5 * H.asym * H.a, yb = crown + 0.2 * HH, ht = 0.66 * HH, wb = 0.36 * W, wt = 0.23 * W, col = o.cap ?? "#24222a", by = yb - 0.1 * HH;
+    const body = R([...sag(yb, wb).map(([x, y]) => [x + hx - cx, y] as P2).reverse(), [hx - wt, yb - ht], [hx + wt, yb - ht]]);
+    p.shadedFill(body, col, mul(col, SH_FELT), light, wt, 0.4);
+    p.clip(body, () => p.band(R([[hx - wb - 4 * u, by], [hx + wb + 4 * u, by]]), o.band ?? "#16141a", 0.1 * HH, 0.8 * u));
+    p.poly(body, null, ow);
+    p.poly(R([[hx - 0.07 * W, by - 0.065 * HH], [hx + 0.07 * W, by - 0.065 * HH], [hx + 0.07 * W, by + 0.065 * HH], [hx - 0.07 * W, by + 0.065 * HH]]), o.buckle ?? "#d8b04a", 1.2 * u);
+    const [bx, by2] = R([[hx, yb + 1 * u]])[0];
+    p.ell(bx, by2, 0.6 * W, 0.055 * HH, shade(col, 0.85), ow, 0, 360, (a * 180) / Math.PI);
   } else if (o.hat === "cowboy") {
     // a Western hat (Dubois, 1889): a tall crown pinched into two lobes, a band, a wide brim curled up at both sides (colour = o.cap)
     const hx = cx + 0.5 * H.asym * H.a, yb = crown + 0.2 * HH, ht = 0.5 * HH, wb = 0.415 * W, wt = 0.32 * W, col = o.cap ?? "#b08a5a";
@@ -823,6 +881,15 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     const body = R(pts);
     p.shadedFill(body, col, mul(col, SH_FELT), light, 0.6 * W, 0.4);
     p.poly(body, null, ow);
+  } else if (o.hat === "elf") {
+    // a pointed elf hat (santatown, Dec 2026): a cone in o.cap bent over to one side, a trim band round its base (o.band), a pom at the tip (o.markCol)
+    const hx = cx + 0.5 * H.asym * H.a, yb = crown + 0.3 * HH, wb = 0.52 * W, ht = 0.78 * HH, col = o.cap ?? "#2e7a4a";
+    const tip: P2 = [hx + 0.62 * wb, yb - ht];
+    const body = R([[hx - wb, yb + 1 * u], [hx - 0.86 * wb, yb - 0.34 * ht], [hx - 0.34 * wb, yb - 0.72 * ht], tip, [hx + 0.2 * wb, yb - 0.66 * ht], [hx + 0.66 * wb, yb - 0.3 * ht], [hx + wb, yb + 1 * u]]);
+    p.shadedFill(body, col, mul(col, SH_FELT), light, wb, 0.4);
+    p.poly(body, null, ow);
+    p.band(R([[hx - wb, yb - 0.02 * HH], [hx + wb, yb - 0.02 * HH]]), o.band ?? "#f6f2e8", 0.11 * HH, 1.4 * u, "round");
+    const [px, py] = R([tip])[0]; p.ell(px, py, 7.5 * u, 7.5 * u, o.markCol ?? "#f6f2e8", 1.6 * u);
   } else if (o.hat === "bonnet") {
     const [bx, by] = R([[cx + (side ? 6 * u : 0), crown + 0.16 * HH]])[0];
     p.arc(bx, by, 0.5 * W, 0.2 * HH, 200, 340, 7 * u, BONNET_BRIM);
@@ -1119,6 +1186,11 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     const cx = tcx + side * 0.62 * T.a, cy = chin + 0.28 * HH, hw = 13 * u;
     for (let k = 0; k < 3; k++) { const y = cy + k * 8 * u; const pts: P2[] = [[cx - hw, y - 7 * u], [cx, y + 3 * u], [cx + hw, y - 7 * u]];
       p.stroke(pts, 6.4 * u, INK); p.stroke(pts, 4.2 * u, o.chevrons); } } });
+  if (o.eagles && !back) p.clip(tp, () => { for (const side of [-1, 1]) { // a dark shoulder board with a spread-winged bird on it
+    const cx = tcx + side * 0.5 * T.a, cy = chin + 0.24 * HH;
+    p.poly([[cx - 17 * u, cy - 10 * u], [cx + 17 * u, cy - 10 * u], [cx + 17 * u, cy + 10 * u], [cx - 17 * u, cy + 10 * u]], mul(o.jacket, [0.55, 0.55, 0.6]), 1.6 * u);
+    p.poly([[cx - 15 * u, cy - 5 * u], [cx - 9 * u, cy - 8 * u], [cx - 3 * u, cy - 3 * u], [cx, cy - 7 * u], [cx + 3 * u, cy - 3 * u], [cx + 9 * u, cy - 8 * u], [cx + 15 * u, cy - 5 * u], [cx + 9 * u, cy + 1 * u], [cx + 3 * u, cy + 2 * u], [cx + 2.5 * u, cy + 8 * u], [cx - 2.5 * u, cy + 8 * u], [cx - 3 * u, cy + 2 * u], [cx - 9 * u, cy + 1 * u]], o.eagles, 1.3 * u); }
+    for (let k = 0; k < 3; k++) { const rx = tcx + 0.3 * T.a * facing + (k - 1) * 8 * u, ry = chin + 0.5 * HH; p.poly([[rx - 3.5 * u, ry - 3 * u], [rx + 3.5 * u, ry - 3 * u], [rx + 3.5 * u, ry + 3 * u], [rx - 3.5 * u, ry + 3 * u]], ["#c8262a", "#2e5aa8", "#e8d070"][k], 1.1 * u); } }); // three ribbon bars on the chest
   if (opts.harness) {
     // the chest band and the seat loop over the clothes; worn (not hanging): the two lines meet at a knot on the chest
     p.clip(tp, () => hRope([[tcx - 1.3 * T.a, chin + 0.36 * HH], [tcx + 1.3 * T.a, chin + 0.32 * HH]]));
@@ -1193,7 +1265,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     p.rot = null; return;
   }
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false, rad(Ah));
-  const brim = !!o.browLow || (!!o.hat && o.hat !== "hair" && o.hat !== "balding" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "visor");
+  const brim = !!o.browLow || (!!o.hat && o.hat !== "hair" && o.hat !== "balding" && o.hat !== "wisps" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "visor");
   faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", !o.noDrop, !!o.glasses, browRim(o, skin), o.browUnderBrim ? brimBottom(o, H, hc) : undefined, o.browY, !!o.browLevel);
   if (o.bandana) bandana(p, hp, 300, hc, W, o.bandana, facing);
   if (o.beard) { const uu = (W / 100) * LOOK.face; beard(p, hp, 300, hc, W, o.beard, facing, expr, 300 + 8 * uu * facing, hc + 20 * uu, false, o.moustache, o.beardNoPatch, o.beardShort); }
@@ -1418,7 +1490,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
   p.inkRing(hp, ow, thick);
   hatOn(p, o, hp, H, hx, hc, light, seed, 1, true, lean ? rad(lean) : 0);
-  const brim = !!o.browLow || (!!o.hat && o.hat !== "hair" && o.hat !== "balding" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "visor");
+  const brim = !!o.browLow || (!!o.hat && o.hat !== "hair" && o.hat !== "balding" && o.hat !== "wisps" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "visor");
   // (noseOut: the nose's middle just inside the face's outline at nose height, so the bump stands out past it)
   const noseY = hc + 6.5 * (W / 100), noseAt: P2 | undefined = o.noseOut ? [Math.max(...hp.filter(([, y]) => Math.abs(y - noseY) < 6 * (W / 100)).map(([x]) => x)) - 1.5 * (W / 100), noseY] : undefined;
   faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout", !o.noDrop, browRim(o, skin), o.browY, noseAt, !!o.browLevel);

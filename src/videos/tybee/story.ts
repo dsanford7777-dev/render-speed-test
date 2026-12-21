@@ -1,19 +1,21 @@
-// The plot to steal Lincoln's body: every shot's camera, cast and props, frame by frame. Cuts come from the narration
+// The lost bomb off Tybee Island: every shot's camera, cast and props, frame by frame. Cuts come from the narration
 // (timeline.ts) and sit on caption group starts, so re-timing the voice re-times the shots. Sets are in place.ts; in each,
-// cameras mostly sit on the -z side looking toward +z (world +x is screen LEFT). Lincoln is never shown: the coffin stays shut.
+// cameras mostly sit on the -z side looking toward +z (world +x is screen LEFT). No explosion is ever shown: the bomb never
+// went off and nobody was hurt.
 import type { Expr } from "../bridge/toon";
-import { V3, FPS, Tb, Vg, Rm, groundY, SetKey, TOMB, SARC, PIT } from "./place";
+import { V3, FPS, Co, Ba, Cu, Rm, Bd, CK, BOMB, BEDPOSE, groundY, coastY, SET, SetKey } from "./place";
 import { TOTAL, words, wordAt } from "./timeline";
 import { groupWords } from "../shared/capgroup";
 import { SHAKE } from "../shared/shake";
 export type { V3 };
 
 export type ShotDef = { id: number; g: string; a: number; b: number; k: "3d" };
-/** tombN / tombD: the cemetery by night (1876) or by day; today: the 1963 street; the rest are the room's dressings */
-export type Light = "tombN" | "tombD" | "today" | "saloon" | "cell" | "court" | "cryptN" | "crypt" | "crypt01" | "parlor";
+/** coastN / coastD / today: the coast by night (1958), by day (1958, 2004) or today; cockpit: the B-47's cockpit by night;
+ *  baseN / baseD: Hunter AFB; cut: the cut-away of the sound's floor; af58 / pent / brief: the office's three dressings */
+export type Light = "coastN" | "coastD" | "today" | "baseN" | "baseD" | "cut" | "bed" | "cockpit" | "af58" | "pent" | "brief";
 
 /** the captions' tidy grouping (shared/capgroup.ts) and the phrases it must never split */
-export const CAP_TIDY = { size: 55, width: 690, keep: ["abraham lincoln's", "steel cage", "two tons", "secret service", "marble sarcophagus", "empty sarcophagus", "fleetwood lindley", "springfield, illinois", "election night", "10 days later", "$75 coffin", "1 year", "lincoln's body", "robert"] };
+export const CAP_TIDY = { size: 55, width: 690, keep: ["hydrogen bomb", "georgia beach", "air force", "b-47 bomber", "a mark 15", "fighter jet", "training flight", "howard richardson", "crippled plane", "four tons", "wassaw sound", "tybee island", "distinguished flying cross", "navy men", "hand-held sonar", "10 weeks", "irretrievably lost", "15 feet", "strange part", "official papers", "nuclear capsule", "complete weapon", "pentagon official", "radiation detectors", "unusual radiation", "natural minerals", "retired pilot's", "in 1966", "in 2004", "in 1958", "dud or not", "practice mission"] };
 export const GROUPS = groupWords(words(), [], FPS, CAP_TIDY);
 export const GROUP_STARTS = GROUPS.map((g) => Math.ceil(g.s * FPS));
 const snap = (f: number) => (f === 0 ? 0 : GROUP_STARTS.reduce((b, g) => (Math.abs(g - f) < Math.abs(b - f) ? g : b), GROUP_STARTS[0]));
@@ -23,33 +25,29 @@ const G = (head: string) => { const h = head.toLowerCase(); const g = GROUPS.fin
 // every cut on a caption group's start (no shot under 45 frames)
 const W = (seg: number, w: string) => snap(wordAt(seg, w));
 const CUTS: [string, number][] = [
-  ["hookA", 0],                 // Abraham Lincoln's coffin sits in a steel cage,
-  ["hookB", W(0, "sealed")],    // sealed in two tons of concrete...
-  ["hookC", W(0, "because")],   // because somebody already tried to steal him.
-  ["gang", W(1, "You")],        // You see, by 1876, Chicago counterfeiters
-  ["engraver", W(1, "had")],    // had lost their engraver to prison.
-  ["plan", W(2, "Their")],      // Their plan: steal Lincoln's body
-  ["springfield", W(2, "from")],// from his tomb in Springfield, Illinois, and hold it for ransom.
-  ["price", W(3, "The")],       // The price: $200,000,
-  ["freed", W(3, "and")],       // and the engraver set free.
-  ["election", W(4, "They")],   // They struck on election night. But one
-  ["informer", W(5, "gang")],   // gang member was a Secret Service informer,
-  ["waiting", W(5, "and")],     // and detectives were waiting in the dark.
-  ["crack", W(6, "The")],       // The thieves cracked open the marble sarcophagus
-  ["pull", W(6, "and")],        // and started pulling out the coffin.
-  ["shot", W(7, "Then")],       // Then a detective's pistol went off by accident,
-  ["away", W(7, "the")],        // the lawmen fired at each other, and the thieves got away.
-  ["caught", W(8, "They")],     // They were caught 10 days later. But they weren't
-  ["charged", W(8, "charged")], // charged with stealing a body. They got 1 year
-  ["year", W(9, "for")],        // for trying to steal a $75 coffin.
-  ["hid", W(10, "Lincoln's")],  // Lincoln's friends then hid the coffin inside the tomb,
-  ["empty", W(10, "and")],      // and for years, visitors mourned at an empty sarcophagus.
-  ["robert", W(11, "In")],      // In 1901, his son Robert insisted on the cage.
-  ["opened", W(12, "But")],     // But first, they opened the coffin one last time, to be sure it was him.
-  ["face", W(13, "His")],       // His face was still recognizable.
-  ["boy", W(14, "Watching")],   // Watching was a teenage boy, Fleetwood Lindley, whose father guarded Lincoln's body.
-  ["old", W(15, "He")],         // He lived until 1963: the last person known to have seen Abraham Lincoln's face.
-  ["end", W(16, "Would")],      // Would you have wanted that last look? (the end card)
+  ["hookA", 0],                 // There's a hydrogen bomb in the mud off
+  ["hookB", G("a georgia")],    // a Georgia beach... and the Air Force chose to leave it.
+  ["night", W(1, "You")],       // You see, one winter night in 1958,
+  ["b47", W(1, "B-47")],        // a B-47 bomber on a practice mission carried a Mark 15.
+  ["f86", W(2, "A")],           // A fighter jet on a training flight clipped its wing.
+  ["chute", W(3, "The")],       // The fighter pilot ejected and survived.
+  ["cockpit", W(4, "Pilot")],   // Pilot Howard Richardson had a crippled plane
+  ["wing", W(4, "and")],        // and almost four tons of bomb.
+  ["feared", W(5, "He")],       // He feared it would tear through the plane on landing.
+  ["drop", W(6, "So")],         // So over Wassaw Sound, off Tybee Island, he let it go.
+  ["medal", W(7, "He")],        // He landed the bomber in Savannah and won the Distinguished Flying Cross.
+  ["search", W(8, "About")],    // About 100 Navy men searched with hand-held sonar for nearly 10 weeks.
+  ["lost", W(9, "The")],        // The bomb was declared irretrievably lost.
+  ["silt", W(10, "It's")],      // It's probably buried up to 15 feet in silt.
+  ["strange", W(11, "Here's")], // Here's the strange part: two official papers disagree on what's inside.
+  ["receipt", W(12, "The")],    // The pilot's receipt for the bomb has the word "simulated" written on it.
+  ["capsule", W(13, "The")],    // The Air Force says no nuclear capsule was on board, so it can't go nuclear.
+  ["pent", W(14, "But")],       // But in 1966, a Pentagon official wrote to Congress that it was a complete weapon, capsule and all.
+  ["mistaken", W(15, "He")],    // He reportedly later said he'd been mistaken.
+  ["duke", W(16, "In")],        // In 2004, a retired pilot's radiation detectors found unusual radiation in the sound.
+  ["minerals", W(17, "The")],   // The Air Force traced it to natural minerals.
+  ["still", W(18, "Dud")],      // Dud or not, it's still down there. Should they
+  ["end", W(19, "dig")],        // dig it up, or leave it alone? (the end card)
 ];
 export const SHOTS: ShotDef[] = CUTS.map(([g, a]) => [g, snap(a)] as [string, number]).map(([g, a], i, L) => ({ id: i + 1, g, a, b: i === L.length - 1 ? TOTAL : L[i + 1][1], k: "3d" as const }));
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -62,13 +60,17 @@ export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?
   heading?: number;
   /** in profile: walking (phase) or standing (stand) or seated (sit); mirror = facing -x; carry = hands out to a point */
   side?: { phase: number; mirror: boolean; stride?: number; carry?: V3; carry2?: V3; stand?: boolean; point?: V3; sit?: boolean } };
-/** papers: a letter (the judge's sentence), the sketch of the tomb, the ransom note, a framed drawing of the tomb */
-export type CardKind = "letter" | "sketch" | "note" | "framed";
+/** papers: the custody receipt (1958), the Pentagon's 1966 letter, the Air Force's "lost" report, a plain letter */
+export type CardKind = "receipt" | "letter66" | "lost" | "letter";
 export type Card = { kind: CardKind; p: V3; spin: number; s: number; flat?: boolean; wall?: boolean };
 export type St3 = {
   light: Light;
+  /** underwater murk for this picture: the fog's near and far distances (m) */
+  murk?: [number, number];
   /** switch the sun's shadow map off for this picture (no shadow-box wedges, no hard shadow slashes) */
   flatSun?: boolean;
+  /** the cockpit: hide the near (+x) wall (a cut-away: the pilot, seat, wheel and floor show whole) */
+  cutNear?: boolean;
   cam: Cam; dof?: number; focus?: V3; closeup?: boolean; shadowR?: number; sun?: V3;
   people?: Person3[]; subjects?: [string, V3, number][];
   cards?: Card[];
@@ -76,11 +78,9 @@ export type St3 = {
   grips?: V3[];
   /** things that must be whole in frame or fully out (name, min corner, max corner) */
   wholes?: [string, V3, V3][];
-  /** the burial room: the sarcophagus lid pushed aside (0..1), its +x end panel off; the 1901 vault: concrete depth (m), the cage in it */
-  lidOpen?: number; endOff?: boolean; fill?: number; cageIn?: boolean;
-  /** the room's lamp (a lantern's light) at this point */
+  /** the room's lamp at this point */
   lampAt?: V3;
-  fg?: { kind: string; p: V3; yaw?: number; w?: number; s?: number }[];
+  fg?: { kind: string; p: V3; yaw?: number; pitch?: number; roll?: number; w?: number; s?: number }[];
   likeOk?: string[];
   crop?: string[];
 };
@@ -99,7 +99,7 @@ const add = (p: V3, x: number, y: number, z: number): V3 => [p[0] + x, p[1] + y,
 const head = (p: V3, y = 1.5): V3 => add(p, 0, y, 0);
 const PI = Math.PI;
 const camRight = (c: Cam): V3 => { const fx = c.look[0] - c.pos[0], fz = c.look[2] - c.pos[2], l = Math.hypot(fx, fz) || 1; return [-fz / l, 0, fx / l]; };
-export const CARD_W: Record<CardKind, number> = { letter: 0.216, sketch: 0.216, note: 0.216, framed: 0.3 };
+export const CARD_W: Record<CardKind, number> = { receipt: 0.216, letter66: 0.216, lost: 0.216, letter: 0.216 };
 /** a paper held up in front of a standing figure at p: centred at y, 0.22 m toward the camera; both hands on its side edges */
 const held = (c: Cam, p: V3, kind: CardKind, y = 0.95, s = 1): { card: Card; hw: V3[]; grips: V3[] } => {
   const tx = c.pos[0] - p[0], tz = c.pos[2] - p[2], l = Math.hypot(tx, tz) || 1, cp = add(p, (tx / l) * 0.22, y, (tz / l) * 0.22), r = camRight(c), e = (CARD_W[kind] / 2 - 0.002) * s;
@@ -128,235 +128,246 @@ const ph = (f: number, rate = 0.06, o = 0) => (f * rate + o) % 1;
 
 // ---- places ----
 const HOLD = 1.12;
-const TG = (x: number, z: number): V3 => gnd("tomb", Tb(x, 0, z));
+/** a point on the coast's sand (ground height filled in) */
+const CG = (x: number, z: number): V3 => gnd("coast", Co(x, 0, z));
 /** the standard framing for a standing figure (or a pair's middle) at p: camera d m in front (-z), `side` m to screen left,
- *  1.5 m up, aimed so the feet land near 87 % (look 1.26 m above the feet at their distance); a push of `push` m in */
+ *  `up` m up, aimed `ly` m above the feet; a push of `push` m in */
 const std = (s: { a: number; b: number }, f: number, p: V3, side = 0, d = 4, push = 0.35, ly = 1.26, up = 1.5): Cam => {
   const a: Shot = { pos: add(p, side, up, -d), look: add(p, side * 0.25, ly, 0) };
   const b: Shot = { pos: add(a.pos, 0, 0, push), look: a.look };
   return move(a, b, f, s.a, s.b); };
 const yawTo = (p: V3, c: Cam) => Math.atan2(c.pos[0] - p[0], c.pos[2] - p[2]);
-/** a hand lantern held at a point (its bail's top) */
-const lantern = (p: V3) => ({ kind: "lantern", p });
-const SZ = SARC.z, PZ = PIT.z;
-void TOMB;
+void yawTo; void between; void swap; void orbit; void fgAt; void midOf; void ph;
+
+// ---- the night flight (Feb 5, 1958): the B-47 flies toward -x (screen right from the beach) over the sound ----
+const WEST = -PI / 2;
+/** the bomber's middle at frame f: one steady track through shots night .. wing (40 m/s, so it stays in frame) */
+const PB = (f: number): V3 => Co(100 - (40 * (f - 134)) / 30, 160, 250);
+/** the drop run over the sound */
+const PD = (f: number): V3 => Co(80 - (40 * (f - 588)) / 30, 140, 320);
+const plane = (kind: string, p: V3, yaw = WEST, pitch = 0, roll = 0) => ({ kind, p, yaw, pitch, roll });
+/** a B-47 flying toward -x: its box (nose to tail along x, wing tip to tip along z) */
+const B47BOX = (p: V3): [V3, V3] => [add(p, -16.8, -1.8, -17.6), add(p, 16.8, 6.9, 17.6)];
+void B47BOX;
+/** a B-47 flying toward -x: small boxes round its nose, tail, wing tips and fin top (whole in frame or fully out) */
+const B47KEYS = (p: V3, name = "the bomber"): [string, V3, V3][] => ([[-16.6, 0, 0], [16.6, 0, 0], [9.7, 0.95, 17.5], [9.7, 0.95, -17.5], [15.5, 6.7, 0]] as V3[])
+  .map((k) => [name, add(p, k[0] - 0.6, k[1] - 0.6, k[2] - 0.6), add(p, k[0] + 0.6, k[1] + 0.6, k[2] + 0.6)] as [string, V3, V3]);
+/** the cockpit's seat (hip) point and the wheel */
+const SEAT = add(CK, 0, 0.52, -0.1), WHEEL = add(CK, 0, 0.92, 0.32);
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
-  // Abraham Lincoln's coffin sits in a steel cage,: looking straight down into the vault dug in the burial room's floor (1901):
-  // the shut black coffin inside its steel cage at the bottom, the stone walls lit (pill STEEL CAGE / 10 feet down)
+  // There's a hydrogen bomb in the mud off...: on the sound's floor, a camera low in the murk: the Mark 15 lies in the silt, its
+  // blunt nose sunk in a mound with a soft shadow under it, its finned tail up; the mud runs away behind it to haze, ripples,
+  // shells and weed round it (pill MARK 15 / hydrogen bomb)
   hookA: (s, f) => {
-    const cam = move({ pos: Rm(0, 3.5, PZ - 0.95), look: Rm(0, -3.0, PZ + 0.12) }, { pos: Rm(0, 3.3, PZ - 0.9), look: Rm(0, -3.0, PZ + 0.12) }, f, s.a, s.b);
-    return { light: "crypt01", cageIn: true, fill: 0, lampAt: Rm(0, 2.6, PZ - 0.3), dof: 0.01, focus: Rm(0, -2.5, PZ), cam,
-      subjects: [["the coffin in its cage", Rm(0, -2.3, PZ), 0.3]] }; },
-  // ...sealed in two tons of concrete...: from the vault's corner, wet concrete pours down a wooden chute and rises over the cage
-  hookB: (s, f) => { const u = u01(s, f), fill = 0.2 + 0.75 * u;
-    const cam = move({ pos: Rm(1.55, 2.5, PZ - 1.2), look: Rm(-0.25, -2.5, PZ + 0.1) }, { pos: Rm(1.45, 2.4, PZ - 1.15), look: Rm(-0.25, -2.5, PZ + 0.1) }, f, s.a, s.b);
-    return { light: "crypt01", cageIn: true, fill, lampAt: Rm(0, 2.6, PZ - 0.3), dof: 0.01, focus: Rm(0, -3.05 + fill, PZ), cam,
-      fg: [{ kind: "pour", p: Rm(-0.85, 0.3, PZ + 0.45), yaw: PI, w: 3.35 - fill }],
-      subjects: [["the concrete", Rm(0.2, -3.0 + fill, PZ - 0.2), 0.2]] }; },
-  // ...because somebody already tried to steal him.: 1876, night: two thieves creep along the tomb's granite front toward its
-  // lit grille door, one with a lantern
-  hookC: (s, f) => { const u = u01(s, f), M0 = TG(3.9 - 1.2 * u, 7.5), H0 = TG(4.9 - 1.2 * u, 7.2);
-    const cam = move({ pos: Tb(7.4, 1.5, 2.4), look: Tb(2.4, 1.25, 9.4) }, { pos: Tb(7.1, 1.5, 2.6), look: Tb(2.2, 1.25, 9.4) }, f, s.a, s.b);
-    const lp = add(M0, -0.34, 0.86, -0.05);
-    return { light: "tombN", flatSun: true, dof: 0.02, focus: head(M0), cam,
-      people: [P("mullen", M0, "set", 0, { side: { phase: ph(f, 0.05), mirror: true, carry: lp, stride: 0.6 } }), P("hughes", H0, "set", 0, { side: { phase: ph(f, 0.05, 0.4), mirror: true, stride: 0.6 } })],
-      fg: [lantern(lp)],
-      subjects: [["the first thief", head(M0), 0.25], ["the second thief", head(H0), 0.25], ["the door", Tb(0, 1.5, 10.2), 0.4]] }; },
-  // You see, by 1876, Chicago counterfeiters...: the saloon: the gang's boss behind a table of fake banknotes holds one up, his
-  // two men either side (pill 1876 / chicago counterfeiters)
-  gang: (s, f) => { const Bs = Rm(0, 0, 1.25), Mu = Rm(0.7, 0, 1.0), Hu = Rm(-0.6, 0, 1.05);
-    const cam = std(s, f, Rm(-0.2, 0, 1.1), 0, 5.6, 0.3, 1.0);
-    const h = held(cam, Bs, "note", HOLD, 0.8);
-    return { light: "saloon", dof: 0.03, focus: head(Bs), cam,
-      people: [P("boss", Bs, "sly", 0, { heading: PI, hw: h.hw }), P("mullen", Mu, "grin", -0.4, { heading: PI }), P("hughes", Hu, "grin", 0.4, { heading: PI })], cards: [h.card], grips: h.grips,
-      fg: [{ kind: "table", p: Rm(0, 0, 0.35) }, { kind: "bills", p: Rm(0, 0.765, 0.3) }],
-      subjects: [["the boss", head(Bs), 0.25], ["the money", Rm(0, 0.8, 0.3), 0.05]] }; },
-  // ...had lost their engraver to prison.: the engraver in prison grey at his cell's barred door, one hand on a bar, weary
-  engraver: (s, f) => { const E = Rm(-2.45, 0, 0.15);
-    const cam = move({ pos: Rm(-0.7, 1.55, -3.2), look: Rm(-2.25, 1.25, 0.4) }, { pos: Rm(-0.8, 1.55, -2.95), look: Rm(-2.25, 1.25, 0.4) }, f, s.a, s.b);
-    return { light: "cell", dof: 0.03, focus: head(E), cam,
-      people: [P("engraver", E, "weary", -0.3, { heading: PI + 0.6, hw: [Rm(-3.08, 1.25, -0.06)] })],
-      subjects: [["the engraver", head(E), 0.25]] }; },
-  // Their plan: steal Lincoln's body: the boss holds up a pencil sketch of the tomb, talking; one of his men leans in to look
-  plan: (s, f) => { const Bs = Rm(0.35, 0, 1.3), Hu = Rm(-0.55, 0, 1.45);
-    const cam = std(s, f, L3(Bs, Hu, 0.5), -0.2, 3.8, 0.25);
-    const h = held(cam, Bs, "sketch", HOLD);
-    return { light: "saloon", dof: 0.04, focus: head(Bs), cam,
-      people: [P("boss", Bs, "talk", 0, { heading: PI, hw: h.hw }), P("hughes", Hu, "smile", 0.5, { heading: PI })], cards: [h.card], grips: h.grips,
-      subjects: [["the boss", head(Bs), 0.25], ["the sketch", h.card.p, 0.05]] }; },
-  // ...from his tomb in Springfield, Illinois, and hold it for ransom.: the whole tomb on its lawn in Oak Ridge Cemetery, the
-  // obelisk on its granite base, headstones near the lens (pill SPRINGFIELD, ILLINOIS / lincoln's tomb)
-  springfield: (s, f) => {
-    const cam = move({ pos: Tb(-7.5, 2.4, -52), look: Tb(0, 9.0, 14) }, { pos: Tb(-5.5, 3.2, -49), look: Tb(0, 9.0, 14) }, f, s.a, s.b);
-    return { light: "tombD", dof: 0.01, focus: Tb(0, 6, 14), cam, shadowR: 70,
-      fg: [{ kind: "headstone", p: TG(-10.8, -43.6), yaw: 0.2 }, { kind: "headstone", p: TG(-3.4, -44.8), yaw: -0.15 }],
-      wholes: [["the tomb", Tb(-8.3, 0, 9.7), Tb(8.3, 20.0, 26.3)]],
-      subjects: [["the tomb's door", Tb(0, 1.5, 10), 0.4], ["the obelisk", Tb(0, 13, 16.9), 0.6]] }; },
-  // The price: $200,000,: close on the boss with the ransom note held up, sly (pill $200,000)
-  price: (s, f) => { const Bs = Rm(-0.25, 0, 1.35);
-    const cam = std(s, f, Bs, 0.2, 3.0, 0.2, 1.3);
-    const h = held(cam, Bs, "note", HOLD);
-    return { light: "saloon", dof: 0.04, focus: head(Bs), cam,
-      people: [P("boss", Bs, "sly", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
-      subjects: [["the boss", head(Bs), 0.25], ["the note", h.card.p, 0.05]] }; },
-  // ...and the engraver set free.: in his cell the engraver stands under the barred window, looking up at the light, hopeful
-  // (pill + the engraver freed)
-  freed: (s, f) => { const E = Rm(0.25, 0, 2.95);
-    const cam = move({ pos: Rm(1.5, 1.25, -0.6), look: Rm(0.2, 1.75, 3.3) }, { pos: Rm(1.4, 1.25, -0.35), look: Rm(0.2, 1.75, 3.3) }, f, s.a, s.b);
-    return { light: "cell", dof: 0.03, focus: head(E), cam,
-      people: [P("engraver", E, "smile", -0.2, { heading: PI - 0.3, headTilt: -0.08 })],
-      subjects: [["the engraver", head(E), 0.25], ["the window", Rm(0, 2.68, 3.9), 0.3]] }; },
-  // They struck on election night.: night: the two thieves and the third man of the gang walk up to the tomb's door, a lantern
-  // lit (pill ELECTION NIGHT / nov. 7, 1876)
-  election: (s, f) => { const u = u01(s, f), M0 = TG(-2.6 + 0.5 * u, -30.0), H0 = TG(-3.3 + 0.5 * u, -30.3), I0 = TG(-4.0 + 0.5 * u, -30.6);
-    const cam = { ...move({ pos: Tb(-4.4, 1.6, -40.0), look: Tb(-1.0, 5.0, 6.0) }, { pos: Tb(-3.8, 1.6, -39.2), look: Tb(-1.0, 5.0, 6.0) }, f, s.a, s.b), fov: 50 };
-    const lp = add(M0, 0.34, 0.86, -0.05);
-    return { light: "tombN", flatSun: true, dof: 0.02, focus: head(H0), cam,
-      people: [P("mullen", M0, "set", 0, { side: { phase: ph(f, 0.05), mirror: false, carry: lp, stride: 0.6 } }), P("hughes", H0, "set", 0, { side: { phase: ph(f, 0.05, 0.3), mirror: false, stride: 0.6 } }), P("informer", I0, "set", 0, { side: { phase: ph(f, 0.05, 0.6), mirror: false, stride: 0.6 } })],
-      fg: [lantern(lp)], shadowR: 70,
-      wholes: [["the tomb", Tb(-8.3, 0, 9.7), Tb(8.3, 20.0, 26.3)]],
-      subjects: [["the thieves", head(H0), 0.25], ["the third man", head(I0), 0.25], ["the obelisk", Tb(0, 13, 16.9), 0.6]] }; },
-  // ...gang member was a Secret Service informer,: at the door the informer looks aside to us, uneasy, while a thief works the
-  // grille's lock behind him (pill SECRET SERVICE / informer)
-  informer: (s, f) => { const I0 = TG(1.2, 7.7), M0 = Tb(0.45, 0.34, 9.35);
-    const cam = std(s, f, I0, -0.6, 3.6, 0.2, 1.3, 1.35);
-    return { light: "tombN", flatSun: true, dof: 0.03, focus: head(I0), cam,
-      people: [P("informer", I0, "firm", 0.6, { heading: PI + 0.5 }), P("mullen", M0, "set", 0, { y0: 0.34, extra: true, side: { phase: 0, mirror: true, stand: true, carry: Tb(0.32, 1.42, 9.95) } })],
-      subjects: [["the informer", head(I0), 0.25]] }; },
-  // ...and detectives were waiting in the dark.: inside the dark burial room two lawmen crouch by the passage door, watching
-  waiting: (s, f) => { const T0 = Rm(-2.35, 0, -0.55), K0 = Rm(-2.6, 0, -1.75);
-    const cam = move({ pos: Rm(1.2, 1.3, -4.9), look: Rm(-2.0, 0.8, -1.4) }, { pos: Rm(1.0, 1.3, -4.6), look: Rm(-2.0, 0.8, -1.4) }, f, s.a, s.b);
-    return { light: "cryptN", lampAt: Rm(-2.6, 1.6, -1.6), dof: 0.03, focus: head(T0, 1.1), cam,
-      people: [P("tyrrell", T0, "set", -0.4, { heading: PI / 2 + 0.6, mode: "kneel" }), P("pink", K0, "set", -0.5, { heading: PI / 2 + 0.3, mode: "kneel" })],
-      subjects: [["the Secret Service man", head(T0, 1.1), 0.25], ["the Pinkerton man", head(K0, 1.1), 0.25]] }; },
-  // The thieves cracked open the marble sarcophagus: by lantern light one thief prises the marble lid aside with a crowbar, the
-  // other holds the lantern up (pill MARBLE SARCOPHAGUS)
-  crack: (s, f) => { const u = u01(s, f), Hu = Rm(1.15, 0, SZ - 0.4), Mu = Rm(-0.1, 0, SZ + 0.95), lp = add(Mu, 0.3, 1.45, -0.2);
-    const cam = move({ pos: Rm(0.6, 1.85, SZ - 5.0), look: Rm(0.5, 1.0, SZ) }, { pos: Rm(0.55, 1.85, SZ - 4.7), look: Rm(0.5, 1.0, SZ) }, f, s.a, s.b);
-    const bar = Rm(0.85, 1.16, SZ - 0.45);
-    return { light: "cryptN", lidOpen: 0.15 + 0.55 * smooth(u), lampAt: add(lp, 0, 0.2, -0.3), dof: 0.03, focus: Rm(0, 1.1, SZ), cam,
-      people: [P("hughes", Hu, "set", 0, { side: { phase: 0, mirror: true, stand: true, carry: add(bar, 0.25, 0, 0), carry2: add(bar, 0.1, 0, 0) } }), P("mullen", Mu, "set", -0.4, { heading: PI, hw: [lp] })],
-      fg: [lantern(lp), { kind: "crowbar", p: bar, yaw: 0 }],
-      subjects: [["the sarcophagus", Rm(0, 0.95, SZ - 0.53), 0.3], ["the thief with the crowbar", head(Hu), 0.25]] }; },
-  // ...and started pulling out the coffin.: the end panel off, a thief hauls the black coffin out of the open end by its
-  // handles; the other holds the lantern
-  pull: (s, f) => { const u = smooth(u01(s, f)), xc = 0.35 + 0.18 * u, Hu = Rm(xc + 1.25, 0, SZ - 0.05), Mu = Rm(-0.2, 0, SZ + 0.95), lp = add(Mu, 0.3, 1.45, -0.2);
-    const cam = move({ pos: Rm(3.3, 2.0, SZ - 4.2), look: Rm(0.75, 0.9, SZ + 0.2) }, { pos: Rm(3.25, 2.0, SZ - 4.15), look: Rm(0.75, 0.9, SZ + 0.2) }, f, s.a, s.b);
-    return { light: "cryptN", lidOpen: 1, endOff: true, lampAt: add(lp, 0, 0.2, -0.3), dof: 0.03, focus: Rm(xc + 0.9, 0.8, SZ), cam,
-      people: [P("hughes", Hu, "set", 0, { side: { phase: 0, mirror: true, stand: true, carry: Rm(xc + 1.0, 0.78, SZ - 0.1), carry2: Rm(xc + 1.0, 0.68, SZ + 0.1) } }), P("mullen", Mu, "set", 0.4, { heading: PI, hw: [lp] })],
-      fg: [{ kind: "coffin", p: Rm(xc, SARC.base + 0.08, SZ) }, lantern(lp)],
-      subjects: [["the coffin", Rm(xc + 1.1, 0.75, SZ - 0.32), 0.2], ["the thief", head(Hu), 0.25]] }; },
-  // Then a detective's pistol went off by accident,: in the dark by the passage door a Pinkerton man's raised pistol flashes;
-  // he jumps, startled (pill ACCIDENTAL SHOT)
-  shot: (s, f) => { const K0 = Rm(-2.05, 0, -1.55), gp = Rm(-1.72, 1.48, -1.72), fl = f >= G("pistol went") && f < G("pistol went") + 12;
-    const cam = std(s, f, K0, -0.5, 2.9, 0.2, 1.3);
-    return { light: "cryptN", lampAt: Rm(-2.6, 1.6, -1.6), dof: 0.03, focus: head(K0), cam,
-      people: [P("pink", K0, fl ? "shock" : "set", 0.2, { heading: PI + 0.4, hw: [gp] })],
-      fg: [{ kind: "pistol", p: gp, yaw: -0.5 }, ...(fl ? [{ kind: "flash", p: add(gp, 0.22, 0.12, -0.12), yaw: yawTo(gp, cam) }] : [])],
-      subjects: [["the Pinkerton man", head(K0), 0.25]] }; },
-  // ...the lawmen fired at each other, and the thieves got away.: outside, the two thieves run off across the lawn past the
-  // tomb's front, flashes in the doorway behind them
-  away: (s, f) => { const u = u01(s, f), M0 = TG(0.9 + 2.6 * u, 6.6), H0 = TG(0.2 + 2.6 * u, 6.9), mx = 0.55 + 2.6 * u;
-    const fl = [[0, 6], [16, 22], [30, 35]].some(([a, b]) => f - s.a >= a && f - s.a < b);
-    const cam: Cam = { pos: Tb(mx + 1.0, 0.45, -3.4), look: Tb(mx * 0.6, 2.6, 8.0), fov: 54, roll: 0 };
-    return { light: "tombN", flatSun: true, dof: 0.02, focus: head(M0), cam,
-      people: [P("mullen", M0, "set", 0, { side: { phase: ph(f, 0.1), mirror: false, stride: 1.1 } }), P("hughes", H0, "set", 0, { side: { phase: ph(f, 0.1, 0.5), mirror: false, stride: 1.1 } })],
-      fg: fl ? [{ kind: "flash", p: Tb(0.2, 1.5, 10.35), yaw: PI }] : [],
-      subjects: [["the first thief", head(M0), 0.25], ["the second thief", head(H0), 0.25]] }; },
-  // They were caught 10 days later.: back in the saloon the Secret Service man has a thief by the shoulder (pill CAUGHT / 10 days later)
-  caught: (s, f) => { const T0 = Rm(0.6, 0, 1.35), Mu = Rm(-0.3, 0, 1.25);
-    const cam = std(s, f, L3(T0, Mu, 0.5), 0, 3.4, 0.08, 1.22);
-    return { light: "saloon", dof: 0.03, focus: head(Mu), cam,
-      people: [P("tyrrell", T0, "firm", -0.4, { heading: PI - 0.3, hw: [Rm(0.0, 1.32, 1.2)] }), P("mullen", Mu, "nervous", 0.3, { heading: PI + 0.2 })],
-      subjects: [["the Secret Service man", head(T0), 0.25], ["the thief", head(Mu), 0.25]] }; },
-  // ...charged with stealing a body.: in court the judge stands at his high bench with the charge in his hands, firm (pill NOT
-  // CHARGED FOR THE BODY)
-  charged: (s, f) => { const J = Rm(0, 0.45, 3.15);
-    const cam = std(s, f, J, 0.2, 3.9, 0.3, 1.22);
-    const h = held(cam, J, "letter", HOLD + 0.02);
-    return { light: "court", dof: 0.03, focus: head(J), cam,
-      people: [P("judge", J, "firm", 0, { heading: PI, hw: h.hw, y0: 0.45 })], cards: [h.card], grips: h.grips,
-      subjects: [["the judge", head(J), 0.25], ["the charge", h.card.p, 0.05]] }; },
-  // ...for trying to steal a $75 coffin.: the two thieves in prison grey in their cell, weary (pill $75 COFFIN / 1 year in prison)
-  year: (s, f) => { const Mu = Rm(1.05, 0, 1.55), Hu = Rm(0.05, 0, 1.85);
-    const cam = move({ pos: Rm(2.1, 1.5, -2.0), look: Rm(0.4, 1.2, 1.7) }, { pos: Rm(2.0, 1.5, -1.75), look: Rm(0.4, 1.2, 1.7) }, f, s.a, s.b);
-    return { light: "cell", dof: 0.03, focus: head(Mu), cam,
-      people: [P("mullenP", Mu, "weary", -0.2, { heading: PI - 0.4 }), P("hughesP", Hu, "weary", 0.2, { heading: PI - 0.4 })],
-      subjects: [["the first thief", head(Mu), 0.25], ["the second thief", head(Hu), 0.25]] }; },
-  // Lincoln's friends then hid the coffin inside the tomb,: by lantern light the custodian and a friend carry the shut coffin
-  // across the dark burial room between them
-  hid: (s, f) => { const u = smooth(u01(s, f)), xc = 0.25 - 0.5 * u, z = -0.45, Pw = Rm(xc - 1.15, 0, z), Fr = Rm(xc + 1.15, 0, z);
-    const cam = { ...move({ pos: Rm(2.6, 1.85, -5.6), look: Rm(-0.05, 0.95, -0.4) }, { pos: Rm(2.3, 1.85, -5.4), look: Rm(-0.25, 0.95, -0.4) }, f, s.a, s.b), fov: 60 };
-    const ph2 = ph(f, 0.035);
-    return { light: "cryptN", lampAt: Rm(-0.6, 2.2, 0.6), dof: 0.03, focus: Rm(xc, 1.0, z), cam,
-      people: [P("power", Pw, "set", 0, { side: { phase: 1 - ph2, mirror: false, stride: 0.5, carry: Rm(xc - 0.9, 0.95, z - 0.05), carry2: Rm(xc - 0.9, 0.85, z + 0.12) } }), P("friend", Fr, "set", 0, { side: { phase: ph2, mirror: true, stride: 0.5, carry: Rm(xc + 0.9, 0.95, z - 0.05), carry2: Rm(xc + 0.9, 0.85, z + 0.12) } })],
-      fg: [{ kind: "coffin", p: Rm(xc, 0.42, z) }, lantern(Rm(-0.55, SARC.base + SARC.h + SARC.lid + 0.36, SZ - 0.1))],
-      subjects: [["the coffin", Rm(xc, 0.7, z - 0.34), 0.2], ["the custodian", head(Pw), 0.25], ["the friend", head(Fr), 0.25]] }; },
-  // ...and for years, visitors mourned at an empty sarcophagus.: daylight in the burial room: a man and a woman in mourning stand
-  // at the closed marble sarcophagus, heads bowed (seen from behind it) (pill EMPTY SARCOPHAGUS)
-  empty: (s, f) => { const Vm = Rm(0.32, 0, 0.45), Wd0 = Rm(-0.38, 0, 0.35);
-    const cam = move({ pos: Rm(0.25, 1.8, 3.65), look: Rm(0.0, 1.05, -1.2) }, { pos: Rm(0.15, 1.8, 3.55), look: Rm(0.0, 1.05, -1.2) }, f, s.a, s.b);
-    return { light: "crypt", lampAt: Rm(0, 3.2, -0.6), dof: 0.03, focus: head(Vm), cam,
-      people: [P("visitor", Vm, "sad", 0, { heading: 0, headTilt: 0.1, hw: [Rm(0.24, 0.98, 0.6), Rm(0.4, 0.98, 0.6)] }), P("widow", Wd0, "sad", 0, { heading: 0, headTilt: 0.1, hw: [Rm(-0.45, 0.98, 0.5), Rm(-0.31, 0.98, 0.5)] })],
-      subjects: [["the sarcophagus", Rm(0, 1.15, SZ), 0.3], ["the visitor", head(Vm), 0.25], ["the woman", head(Wd0), 0.25]] }; },
-  // In 1901, his son Robert insisted on the cage.: Robert Todd Lincoln at the vault's edge with his hand on the new steel cage,
-  // firm (pill ROBERT TODD LINCOLN / son)
-  robert: (s, f) => { const R0 = Rm(-1.3, 0, 0.05);
-    const cam = std(s, f, Rm(-0.85, 0, 0.0), 0.0, 5.0, 0, 0.95, 2.3);
-    return { light: "crypt01", lampAt: Rm(-0.5, 3.0, -1.0), dof: 0.03, focus: head(R0), cam,
-      people: [P("robert", R0, "firm", -0.3, { heading: PI - 0.4, hw: [Rm(-0.88, 0.8, -0.1)] })],
-      fg: [{ kind: "cage", p: Rm(-0.4, 0, -0.15), yaw: PI / 2, w: 1 }],
-      wholes: [["the cage", Rm(-0.85, 0, -1.3), Rm(0.05, 0.8, 1.0)]],
-      subjects: [["Robert", head(R0), 0.25], ["the cage", Rm(-0.4, 0.8, 0.9), 0.2]] }; },
-  // But first, they opened the coffin one last time, to be sure it was him.: 1901: the shut coffin on two trestles; the plumber at
-  // its end with his hands on the lid; Fleetwood's father and an official stand behind it, looking down (pill SEPT. 26, 1901 /
-  // last look). The coffin is never shown open.
-  opened: (s, f) => { const C = Rm(0, 0.7, -1.7), Pl = Rm(1.35, 0, -1.75), Jo = Rm(0.6, 0, -0.95), Of = Rm(-0.3, 0, -1.0);
-    const cam = orbit(s, f, Rm(0.45, 0, -1.4), 5.0, -6, 6, 1.95, 1.85, 54, 1.05);
-    return { light: "crypt01", lampAt: Rm(0, 3.0, -2.2), dof: 0.03, focus: head(Jo), cam,
-      people: [P("plumber", Pl, "set", 0, { side: { phase: 0, mirror: true, stand: true, carry: Rm(1.02, 1.28, -1.8), carry2: Rm(1.0, 1.18, -1.6) } }), P("joseph", Jo, "sad", 0.2, { heading: PI, headTilt: 0.12 }), P("official", Of, "sad", -0.2, { heading: PI, headTilt: 0.12 })],
-      fg: [{ kind: "trestle", p: Rm(0.6, 0, -1.7), yaw: PI / 2 }, { kind: "trestle", p: Rm(-0.6, 0, -1.7), yaw: PI / 2 }, { kind: "coffin", p: C }],
-      subjects: [["the coffin", add(C, 0, 0.35, -0.34), 0.2], ["the father", head(Jo), 0.25], ["the official", head(Of), 0.25], ["the plumber", head(Pl), 0.25]] }; },
-  // His face was still recognizable.: close on the two witnesses looking down into the coffin, solemn
-  face: (s, f) => { const Jo = Rm(0.3, 0, -0.95), Of = Rm(-0.32, 0, -1.0);
-    const cam = std(s, f, L3(Jo, Of, 0.5), 0, 3.6, 0.15, 1.42, 1.62);
-    return { light: "crypt01", lampAt: Rm(0, 3.0, -2.2), closeup: true, dof: 0.04, focus: head(Jo), cam,
-      people: [P("joseph", Jo, "sad", 0.25, { heading: PI, headTilt: 0.14 }), P("official", Of, "sad", -0.2, { heading: PI, headTilt: 0.14 })],
-      fg: [{ kind: "coffin", p: Rm(0, 0.7, -1.7) }, { kind: "trestle", p: Rm(0.6, 0, -1.7), yaw: PI / 2 }, { kind: "trestle", p: Rm(-0.6, 0, -1.7), yaw: PI / 2 }],
-      subjects: [["the father", head(Jo), 0.25], ["the official", head(Of), 0.25]] }; },
-  // Watching was a teenage boy, Fleetwood Lindley,: the boy beside his father at the coffin, the father's hand on his shoulder;
-  // then closer on the boy (pill FLEETWOOD LINDLEY over him)
-  boy: (s, f) => { const By = Rm(1.75, 0, -1.55), Jo = Rm(1.2, 0, -1.35), cut = innerCuts("boy")[0], late = f >= cut;
-    const cam = late ? std({ a: cut, b: s.b }, f, L3(By, Jo, 0.6), 0, 3.3, 0, 0.8, 1.15) : std({ a: s.a, b: cut }, f, L3(By, Jo, 0.5), -0.2, 3.6, 0.2, 1.3, 1.5);
-    return { light: "crypt01", lampAt: Rm(0, 3.0, -2.2), closeup: late, dof: 0.04, focus: head(By, 1.0), cam,
-      people: [P("boy", By, "sad", 0.3, { heading: PI, headTilt: 0.12 }), P("joseph", Jo, "sad", -0.3, { heading: PI, hw: [Rm(1.62, 1.02, -1.55)] })],
-      fg: [{ kind: "coffin", p: Rm(-0.25, 0.7, -1.1) }, { kind: "trestle", p: Rm(0.35, 0, -1.1), yaw: PI / 2 }, { kind: "trestle", p: Rm(-0.85, 0, -1.1), yaw: PI / 2 }],
-      subjects: [["the boy", head(By, 1.0), 0.2], ["the father", head(Jo), 0.25]] }; },
-  // He lived until 1963: Fleetwood Lindley as an old man in his parlour holds up a framed drawing of the tomb, a gentle smile
-  // (pill 1963); then closer
-  old: (s, f) => { const O = Rm(0.3, 0, 2.0), cut = innerCuts("old")[0], late = f >= cut;
-    const cam = late ? std({ a: cut, b: s.b }, f, O, -0.35, 2.4, 0.15, 1.3) : std({ a: s.a, b: cut }, f, O, 0.3, 3.5, 0.3, 1.2);
-    const h = held(cam, O, "framed", late ? HOLD + 0.12 : HOLD - 0.05);
-    return { light: "parlor", closeup: late, dof: 0.04, focus: head(O), cam,
-      people: [P("oldfleet", O, "smile", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
-      fg: [{ kind: "rug", p: Rm(0.3, 0, 0.9), w: 2.6 }],
-      subjects: [["Fleetwood Lindley", head(O), 0.25], ["the drawing", h.card.p, 0.05]] }; },
-  // Would you have wanted that last look?: the old man on the front walk of his house, smiling (the end card: the mascot walks in
-  // at the left and smacks Subscribe; he stands right of middle, face near 50 %, between two houses so none is cut)
-  end: (s, f) => { const O = Vg(8.4, 0, 3.0);
-    const cam = move({ pos: Vg(8.76, 1.75, -1.7), look: Vg(8.76, 1.5, 6) }, { pos: Vg(8.76, 1.75, -1.45), look: Vg(8.76, 1.5, 6) }, f, s.a, s.b);
+    const cam = move({ pos: Bd(-2.6, 0.72, -11.0), look: Bd(0.0, 0.5, 0) }, { pos: Bd(-2.1, 0.7, -10.2), look: Bd(0.0, 0.52, 0) }, f, s.a, s.b);
+    return { light: "bed", flatSun: true, dof: 0.01, focus: Bd(0, BEDPOSE.y, 0), cam,
+      fg: [{ kind: "mk15", p: Bd(BEDPOSE.x, BEDPOSE.y, BEDPOSE.z), yaw: BEDPOSE.yaw, pitch: BEDPOSE.pitch }],
+      subjects: [["the bomb", Bd(0, BEDPOSE.y, 0), 0.9]] }; },
+  // ...a Georgia beach... and the Air Force chose to leave it.: Tybee's beach by day; an Air Force officer stands at the water's
+  // edge in profile, pointing out at the sound
+  hookB: (s, f) => { const O = CG(0, -3.5);
+    const cam = move({ pos: Co(-3.9, 1.5, -6.9), look: Co(-0.39, 1.3, -3.19) }, { pos: Co(-3.6, 1.5, -6.6), look: Co(-0.39, 1.3, -3.19) }, f, s.a, s.b);
+    return { light: "coastD", dof: 0.02, focus: head(O), cam,
+      people: [P("afoff", O, "firm", 0, { side: { phase: 0, mirror: false, stand: true, point: Co(1.2, 1.9, 8) } })],
+      subjects: [["the officer", head(O), 0.25]] }; },
+  // You see, one winter night in 1958,: low over the sound, the B-47 crosses the big winter moon in side view, grey against the
+  // glow, the dark water below (pill FEB. 5, 1958)
+  night: (s, f) => { const C = Co(30, 5.6, -52), az = (35 * PI) / 180, R = 120, dx = 18 - (36 * (f - s.a)) / Math.max(1, s.b - s.a);
+    const p = add(C, R * Math.sin(az) + dx, R * Math.tan(0.262), R * Math.cos(az)), el = 0.2, look = add(C, 100 * Math.sin(az) * Math.cos(el), 100 * Math.sin(el), 100 * Math.cos(az) * Math.cos(el));
+    const cam = { pos: add(C, 0, 0.05 * Math.sin(f * 0.04), 0), look, fov: 48, roll: 0 };
+    return { light: "coastN", flatSun: true, dof: 0.005, focus: p, cam, fg: [plane("b47", p), ...[[7, 1.5, 9], [10, -3, 9], [13, 4, 12]].map(([d, sd, w]) => { const q = fgAt(cam, "oats", d, sd, 0, w); return { ...q, p: [q.p[0], coastY(q.p[0] - SET.coast[0], q.p[2] - SET.coast[2]) - 0.05, q.p[2]] as V3 }; })],
+      wholes: B47KEYS(p), likeOk: ["the bomber"],
+      subjects: [["the bomber", add(p, 0, 1.4, 0), 6]] }; },
+  // ...a B-47 bomber on a practice mission carried a Mark 15.: a cut-away: from below and beside, the B-47's fuselage is a pale
+  // see-through shell and the Mark 15 lies on its rack inside it; the camera eases in on the bomb (pills B-47 / bomber, then
+  // MARK 15 / hydrogen bomb)
+  b47: (s, f) => { const p = PB(f);
+    const cam = move({ pos: add(p, 14, -4.5, -30), look: add(p, 0, -0.2, -1) }, { pos: add(p, 4.5, -3.0, -11.5), look: add(p, 1, -0.4, -1) }, f, s.a, s.b);
+    return { light: "coastN", flatSun: true, dof: 0.005, focus: add(p, 1, -0.85, 0), cam, fg: [plane("b47x", p, WEST, 0, 0)],
+      crop: ["the bomber"],
+      subjects: [["the bomb", add(p, 1, -0.85, 0), 1.0]] }; },
+  // A fighter jet on a training flight clipped its wing.: from below and behind, outboard of the B-47's right wing: the F-86 closes
+  // from behind and below, its tall tail fin meets the wing beside the outer engine pod (a burst of sparks, torn metal flying), and
+  // the wing tip folds down; the F-86 big in the lower picture, the wing and pod above it (pill F-86 / fighter)
+  f86: (s, f) => { const p = PB(f), hit = G("clipped") - 12, k = smooth((f - s.a) / Math.max(1, hit - s.a)), after = Math.max(0, f - hit);
+    const contact: V3 = [0.9, -2.3, -14.6], rel: V3 = f < hit ? L3([26, -4.2, -15.6], contact, k) : add(contact, -1.0 * after, -0.14 * after, 0.12 * after);
+    const fp = add(p, ...rel), sp = f >= hit && f < hit + 16, deb = f >= hit && f < hit + 26;
+    const cam = { ...move({ pos: add(p, 9, -15, -34), look: add(p, 1, 4.5, -12) }, { pos: add(p, 8, -14.5, -32.5), look: add(p, 1, 4.5, -12) }, f, s.a, s.b), fov: 66 };
+    return { light: "coastN", flatSun: true, dof: 0.005, focus: add(p, 6.5, 0.8, -14.6), cam,
+      fg: [plane(f < hit ? "b47" : "b47dmg", p), plane("f86", fp, WEST, f < hit ? 0 : 0.1 * Math.min(1, after / 8), f < hit ? -0.04 * k : -0.04 - 0.012 * after),
+        ...(sp ? [{ kind: "sparks", p: add(p, 6.5, 0.9, -14.6), s: 1.8 }] : []),
+        ...(f >= hit ? [{ kind: "debris", p: add(p, 6.5 + 0.16 * after, 0.9 - 1.0 * after - 0.05 * after * after, -14.6 - 1.2 * after), s: 0.6 + 0.2 * after, yaw: 0.2 * after, pitch: 0.15 * after }] : []),
+        ...(deb ? [{ kind: "debris", p: add(p, 6.5 + 0.9 * after, 1.0 - 0.15 * after, -14.8 - 0.8 * after), s: 0.5 + 0.12 * after, yaw: 0.35 * after }] : [])],
+      subjects: [["the right wing", add(p, 6.0, 0.8, -14.6), 1.5]] }; },
+  // The fighter pilot ejected and survived.: close, level with the fighter pilot as he drifts down over the dunes under his orange
+  // and white parachute: the lines gather into two risers that end at the harness straps on his shoulders (never across his face),
+  // both hands up on the risers; sea oats on the dune in the bottom fifth
+  chute: (s, f) => { const Hn = Co(-30 + 0.15 * Math.sin(f * 0.05), 7.0 - (1.2 * (f - s.a)) / 30, -40), Pp = add(Hn, 0, -1.45, 0);
+    const cam = move({ pos: add(Hn, 1.5, 0.25, -8.3), look: add(Hn, 0, 0.25, 0) }, { pos: add(Hn, 1.4, 0.25, -7.9), look: add(Hn, 0, 0.25, 0) }, f, s.a, s.b);
+    const oats = [[9.5, -1.7, 7], [11.0, 1.9, 8], [12.5, -0.2, 9], [15, -2.8, 8], [17, 2.4, 9], [19, 0, 10]].map(([d, sd, w]) => { const q = fgAt(cam, "oats", d, sd, 0, w); return { ...q, p: [q.p[0], coastY(q.p[0] - SET.coast[0], q.p[2] - SET.coast[2]) - 0.05, q.p[2]] as V3 }; });
+    return { light: "coastN", flatSun: true, dof: 0.01, focus: head(Pp), cam,
+      people: [P("stewart", Pp, "relief", 0, { air: true, hw: [add(Hn, 0.54, 0.4, -0.07), add(Hn, -0.54, 0.4, -0.07)] })],
+      fg: [{ kind: "chute", p: Hn }, ...oats],
+      subjects: [["the fighter pilot", head(Pp), 0.25]] }; },
+  // Pilot Howard Richardson had a crippled plane: a cut-away of the B-47's cockpit, side-on: Richardson in his white helmet and oxygen
+  // mask (a hose to its regulator), both hands on the wheel; through the far window the damaged right wing, its pod smoking and
+  // its tip snapped and drooping (pill HOWARD RICHARDSON / B-47 pilot)
+  cockpit: (s, f) => {
+    const cam = move({ pos: add(CK, 2.95, 2.58, 0.87), look: add(CK, -0.58, 1.12, -0.29), fov: 56 }, { pos: add(CK, 2.8, 2.5, 0.8), look: add(CK, -0.58, 1.12, -0.29), fov: 56 }, f, s.a, s.b);
+    return { light: "cockpit", flatSun: true, cutNear: true, closeup: true, dof: 0.03, focus: add(SEAT, 0, 0.8, 0), cam,
+      people: [P("richH", SEAT, "firm", 0, { onBoard: true, extra: true, side: { phase: 0, mirror: true, sit: true, carry: add(WHEEL, 0, 0.36, 0.0), carry2: add(WHEEL, 0, 0.32, -0.03) } })],
+      fg: [{ kind: "wingout", p: add(CK, -26, -5.5, -12), s: 1.4 }, { kind: "smoke", p: add(CK, -31.9, -6.76, -15.2), w: 9, s: 2.4 }, { kind: "omask", p: add(SEAT, 0.12, 0.665, 0.212) }],
+      subjects: [["Richardson", add(SEAT, 0, 0.85, 0.05), 0.2]] }; },
+  // ...and almost four tons of bomb.: a cut-away from far below the whole bomber, big across the upper picture: its belly a pale
+  // see-through shell with the Mark 15 filling the bay inside, the damaged right wing drooping, a thick grey smoke plume streaming back
+  // from its crooked engine pod
+  wing: (s, f) => { const p = PB(f), pod = add(p, 4.6, -0.4, -13.6);
+    const cam = { ...move({ pos: add(p, -32.0, -30.9, -50.5), look: add(p, 6.6, -8.5, -4.8) }, { pos: add(p, -30.0, -30.2, -49.0), look: add(p, 6.6, -8.5, -4.8) }, f, s.a, s.b), fov: 52, roll: -0.65 };
+    return { light: "coastN", flatSun: true, dof: 0.005, focus: add(p, -1, -0.9, 0), cam, fg: [plane("b47dx", p, WEST, 0, 0), { kind: "smoke", p: add(pod, 2.0, 0.2, 0), yaw: WEST, w: 44 }],
+      crop: ["the bomber"],
+      subjects: [["the bomb bay", add(p, -1.0, -0.9, 0), 1.2], ["the damaged pod", pod, 1.0]] }; },
+  // He feared it would tear through the plane on landing.: what he pictured: from the runway looking straight up, the B-47 comes in
+  // low over the camera for touchdown, wheels down, nose up, and the Mark 15 has burst out through its belly, tilting nose down
+  // toward us in a spray of sparks and torn metal (sky only: no ground in the picture)
+  feared: (s, f) => { const k = f - s.a, p = Ba(0, 15, -4 + 0.4 * k), bp = add(p, -0.5, -2.0 - 0.012 * k, 0.5), belly = add(p, 0, -1.1, 0.5);
+    const cam = { ...move({ pos: add(p, -9, -14, -5), look: add(p, 0.2, -1.7, 2) }, { pos: add(p, -9, -14, -4), look: add(p, 0.2, -2.1, 1) }, f, s.a, s.b), fov: 78 };
+    return { light: "baseD", flatSun: true, dof: 0.005, focus: bp, cam,
+      fg: [plane("b47gear", p, 0, -0.07, 0), { kind: "mk15", p: bp, yaw: 0.5, pitch: 0.7, s: 1.6 }, { kind: "sparks", p: belly, s: 3.4 }, { kind: "sparks", p: add(bp, 0.5, 0.4, -1.8), s: 2.2 },
+        { kind: "debris", p: add(belly, -1.3, -0.9, 1.5), s: 1.5, yaw: 0.6, pitch: 0.4 }, { kind: "debris", p: add(belly, 1.1, -1.4, -1.2), s: 1.3, yaw: 2.0, pitch: 0.2 }, { kind: "debris", p: add(belly, -0.9, -2.2, -1.6), s: 1.0, yaw: 4.0, pitch: 0.9 }],
+      crop: ["the bomber"],
+      subjects: [["the bomb", bp, 1.2]] }; },
+  // So over Wassaw Sound, off Tybee Island, he let it go.: the whole bomber broadside from well below, level with the far shore: the
+  // bomb bay doors hang open under the belly with the Mark 15 on its rack; on "let it go" the bomb drops out of the bay, nose
+  // tipping down, and falls toward the dark sound that fills the lower picture (pill WASSAW SOUND / Tybee Island, GA)
+  drop: (s, f) => { const p = PD(f), go = G("he let"), t = Math.max(0, (f - go) / 30), d = 45 * t * t, bp = add(p, 1.0 + t * 1.2, -0.85 - d, 0);
+    const cam = { ...move({ pos: add(p, 4, -21, -58), look: add(p, -1, -4.2, 0) }, { pos: add(p, 2, -22, -56), look: add(p, -1, -7.0, 0) }, f, s.a, s.b), fov: 60 };
+    return { light: "coastN", flatSun: true, dof: 0.005, focus: add(p, 1, -2 - d * 0.5, 0), cam,
+      fg: [{ ...plane("b47bay", p), w: f < go ? 0 : -1 }, ...(f >= go ? [{ kind: "mk15", p: bp, yaw: WEST, pitch: 0.2 + 0.7 * t, s: 1.5 }] : [])],
+      wholes: B47KEYS(p), likeOk: ["the bomber"],
+      subjects: [] }; },
+  // He landed the bomber in Savannah and won the Distinguished Flying Cross.: morning on the flight line at Hunter AFB: a general
+  // pins a big bronze cross on the chest of Richardson (moustache, flight suit) with the B-47 parked on the apron behind them
+  // (pills HUNTER AFB / Savannah, then DISTINGUISHED FLYING CROSS)
+  medal: (s, f) => { const R = Ba(59.65, 0, -40), Gn = Ba(59.0, 0, -39.85), md = add(R, -0.1, 1.2, -0.14), PK = Ba(59.4, 1.85, 36);
+    const cam = { ...move({ pos: Ba(59.4, 1.2, -44.6), look: Ba(59.4, 1.4, -40) }, { pos: Ba(59.4, 1.2, -43.9), look: Ba(59.4, 1.4, -40) }, f, s.a, s.b), fov: 50 };
+    return { light: "baseD", dof: 0.02, focus: head(R), cam, shadowR: 40,
+      people: [P("rich", R, "smile", -0.3, { heading: PI - 0.4 }), P("general", Gn, "smile", 0.4, { heading: PI + 0.5, hw: [add(md, -0.03, -0.06, -0.01)] })],
+      fg: [{ kind: "medal", p: md, yaw: PI, s: 3.1 }, plane("b47gear", PK)],
+      wholes: B47KEYS(PK), likeOk: ["the bomber"],
+      subjects: [["Richardson", head(R), 0.25], ["the general", head(Gn), 0.25]] }; },
+  // About 100 Navy men searched with hand-held sonar for nearly 10 weeks.: by day on the sound, seen from behind and beside the
+  // stern of a grey Navy launch: three sailors in profile stand along its near rail, one behind the other, each leaning toward the
+  // water with both hands on a long hand-held sonar pole that goes down past the rail into the sound; more launches search behind
+  search: (s, f) => { const y = 0.84, Lx = -1.5, Lz = 46, zs = [42.2, 44.0, 45.8], sx = Lx - 1.38, px = Lx - 1.98, wh = ["sail1", "sail2", "sail3"];
+    const cam = { ...move({ pos: Co(-5.5, 2.3, 37.4), look: Co(-2.5, 1.45, 44.4) }, { pos: Co(-5.2, 2.3, 38.0), look: Co(-2.5, 1.45, 44.4) }, f, s.a, s.b), fov: 50 };
+    const bob = (i: number) => 0.02 * Math.sin(f * 0.11 + i * 1.7);
+    return { light: "coastD", dof: 0.02, focus: Co(sx, 1.8, zs[1]), cam,
+      people: zs.map((z, i) => P(wh[i], Co(sx, y + bob(i), z), "set", 0, { onBoard: true, side: { phase: 0, mirror: true, stand: true, carry: Co(px, y + 1.18, z), carry2: Co(px, y + 0.9, z) } })),
+      fg: [{ kind: "launch", p: Co(Lx, 0, Lz), yaw: 0 }, ...zs.map((z) => ({ kind: "sonar", p: Co(px, y + 1.4, z) })), { kind: "launch", p: Co(-30, 0, 120), yaw: 0.3 }, { kind: "launch", p: Co(36, 0, 170), yaw: -0.9 },
+        ...zs.map((z) => ({ kind: "ring", p: Co(px, 0, z), w: 0.75 }))],
+      crop: ["the launch"],
+      subjects: zs.map((z, i) => [`sailor ${i + 1}`, head(Co(sx, y, z), 1.55), 0.25] as [string, V3, number]) }; },
+  // The bomb was declared irretrievably lost.: in the Air Force office (1958), seen from above and close, an officer stands behind
+  // a kneehole desk holding up the report; the desk top with its papers and telephone fills the bottom of the picture, a U.S. flag
+  // on its staff beside him (pill APRIL 16, 1958 / irretrievably lost)
+  lost: (s, f) => { const O = Rm(-2.25, 0, 2.85);
+    const cam = { ...move({ pos: Rm(-2.0, 2.05, -0.2), look: Rm(-2.2, 1.02, 3.4) }, { pos: Rm(-2.0, 2.0, 0.1), look: Rm(-2.2, 1.02, 3.4) }, f, s.a, s.b), fov: 58 };
+    const h = held(cam, O, "lost", 1.0);
+    return { light: "af58", lampAt: Rm(-0.6, 3.0, 1.2), dof: 0.03, focus: head(O), cam,
+      people: [P("afoff", O, "firm", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
+      fg: [{ kind: "odesk", p: Rm(-2.2, 0, 2.12), w: 1.5 }, { kind: "flag", p: Rm(-1.4, 0, 3.4), w: -1 }],
+      wholes: [["the painting", Rm(-0.61, 1.65, 3.9), Rm(0.61, 2.49, 3.97)]],
+      subjects: [["the officer", head(O), 0.25], ["the report", h.card.p, 0.05]] }; },
+  // It's probably buried up to 15 feet in silt.: the cut-away again, low from the other side: the bomb's blunt nose half sunk in
+  // the silt, the water's rippling top far above (pill 5-15 FT / silt)
+  silt: (s, f) => {
+    const cam = move({ pos: Cu(4.4, -4.9, -11.4), look: Cu(0.5, -3.3, 0) }, { pos: Cu(4.1, -4.8, -10.9), look: Cu(0.5, -3.2, 0) }, f, s.a, s.b);
+    return { light: "cut", dof: 0.01, focus: Cu(0, BOMB.y, -0.5), cam,
+      fg: [{ kind: "mk15", p: Cu(BOMB.x, BOMB.y, -0.5), yaw: PI / 2 - 0.3, pitch: 0.3 }],
+      subjects: [["the bomb", Cu(0, BOMB.y, -0.5), 0.5]] }; },
+  // Here's the strange part: two official papers disagree on what's inside.: in a pale briefing room the Air Force officer and
+  // the Pentagon official stand side by side, each holding up his own paper, glancing at the other's
+  strange: (s, f) => { const A = Rm(0.62, 0, 1.6), Hw = Rm(-0.62, 0, 1.6);
+    const cam = std(s, f, L3(A, Hw, 0.5), -0.75, 4.7, 0.2, 1.25, 1.2);
+    const ha = held(cam, A, "receipt", 1.0), hh = held(cam, Hw, "letter66", 1.0);
+    return { light: "brief", lampAt: Rm(0, 3.0, 0.6), dof: 0.03, focus: head(A), cam,
+      people: [P("afoff", A, "firm", -0.5, { heading: PI, hw: ha.hw }), P("howard", Hw, "set", 0.5, { heading: PI, hw: hh.hw })], cards: [ha.card, hh.card], grips: [...ha.grips, ...hh.grips],
+      subjects: [["the officer", head(A), 0.25], ["the official", head(Hw), 0.25]] }; },
+  // The pilot's receipt for the bomb has the word "simulated" written on it.: by the hangar's doors Richardson (no helmet now)
+  // holds up his custody receipt; the camera eases in until the hand-written word fills the middle (pill CUSTODY RECEIPT / 1958)
+  receipt: (s, f) => { const R = Ba(86.2, 0, 31.5);
+    const cam = move({ pos: Ba(82.0, 1.3, 31.1), look: Ba(87, 1.17, 31.6) }, { pos: Ba(82.8, 1.3, 31.2), look: Ba(87, 1.17, 31.6) }, f, s.a, s.b);
+    const h = held(cam, R, "receipt", 1.0);
+    return { light: "baseD", dof: 0.03, focus: h.card.p, cam, closeup: true,
+      people: [P("rich", R, "set", 0, { heading: -PI / 2, hw: h.hw })], cards: [h.card], grips: h.grips,
+      subjects: [["Richardson", head(R), 0.25], ["the receipt", h.card.p, 0.05]] }; },
+  // The Air Force says no nuclear capsule was on board, so it can't go nuclear.: in the briefing room the officer, in profile,
+  // points at a board: the bomb drawn in outline, its empty capsule circle crossed out
+  capsule: (s, f) => { const O = Rm(0.9, 0, 2.3), bd = Rm(-0.45, 0, 2.85);
+    const cam = move({ pos: Rm(0.3, 1.6, -3.0), look: Rm(-0.05, 1.4, 2.7) }, { pos: Rm(0.25, 1.6, -2.7), look: Rm(-0.05, 1.4, 2.7) }, f, s.a, s.b);
+    return { light: "brief", lampAt: Rm(0.2, 3.0, 0.8), dof: 0.03, focus: head(O), cam,
+      people: [P("afoff", O, "firm", 0, { side: { phase: 0, mirror: true, stand: true, point: Rm(-0.3, 1.6, 2.83) } })],
+      fg: [{ kind: "board", p: bd, yaw: 0 }],
+      wholes: [["the board", Rm(-1.28, 0, 2.8), Rm(0.38, 2.1, 3.25)]], likeOk: ["the board"],
+      subjects: [["the officer", head(O), 0.25], ["the board", Rm(-0.45, 1.55, 2.84), 0.1]] }; },
+  // But in 1966, a Pentagon official wrote to Congress that it was a complete weapon, capsule and all.: the Pentagon office from the
+  // side: the official sits in profile at a typing table, both hands on a manual typewriter, the letter rolled up in it, the
+  // bookcase wall behind; then closer on his face, his hands and the typed page (pill COMPLETE WEAPON / 1966 Pentagon letter)
+  pent: (s, f) => { const cut = innerCuts("pent")[0], late = f >= cut, X = 0.15, H = Rm(X, 0.47, 1.75), T = Rm(X, 0, 2.36), ty = 0.015 * Math.sin(f * 0.55);
+    const cam = late ? move({ pos: Rm(3.02, 1.4, 0.6), look: Rm(X, 1.2, 1.9), fov: 52 }, { pos: Rm(2.8, 1.4, 0.7), look: Rm(X, 1.2, 1.9), fov: 50 }, f, cut, s.b)
+      : move({ pos: Rm(3.02, 1.2, 0.25), look: Rm(X, 0.95, 1.97), fov: 62 }, { pos: Rm(2.9, 1.2, 0.35), look: Rm(X, 0.95, 1.97), fov: 60 }, f, s.a, cut);
+    const pg: Card = { kind: "letter66", p: Rm(X, 1.22, 2.46), spin: 0, s: late ? 1.5 : 1.15 };
+    return { light: "pent", lampAt: Rm(0.3, 3.0, 1.0), closeup: late, dof: 0.03, focus: late ? pg.p : head(H, 0.85), cam,
+      people: [P("howard", H, "set", 0, { side: { phase: 0, mirror: true, sit: true, carry: Rm(X, 1.22 + ty, 2.21), carry2: Rm(X, 1.22 - ty, 2.25) } })],
+      cards: [pg],
+      fg: [{ kind: "rug", p: Rm(X + 0.1, 0, 1.4), w: 2.6 }, { kind: "chair", p: Rm(X, 0, 1.62), yaw: PI }, { kind: "typer", p: T }],
+      subjects: [["the official", head(H, 0.85), 0.2], ["the letter", pg.p, 0.05]] }; },
+  // He reportedly later said he'd been mistaken.: by the bookcase, seen from the side of the room, the official looks down,
+  // sheepish, one hand rubbing the back of his neck
+  mistaken: (s, f) => { const O = Rm(-1.35, 0, 2.55);
+    const cam = move({ pos: Rm(-2.55, 1.45, -0.2), look: Rm(-1.1, 1.3, 2.9) }, { pos: Rm(-2.45, 1.45, 0.05), look: Rm(-1.1, 1.3, 2.9) }, f, s.a, s.b);
+    return { light: "pent", lampAt: Rm(-1.0, 3.0, 1.2), dof: 0.03, focus: head(O), cam,
+      people: [P("howard", O, "sad", -0.3, { heading: PI + 0.5, headTilt: 0.12, hw: [add(O, 0.12, 1.62, 0.05)] })],
+      subjects: [["the official", head(O), 0.25]] }; },
+  // In 2004, a retired pilot's radiation detectors found unusual radiation in the sound.: Derek Duke standing in a small skiff
+  // on the sound holds his radiation detector out over the side; then closer on the detector's dial (pill DEREK DUKE / retired
+  // Air Force pilot)
+  duke: (s, f) => { const D = Co(8.2, 0.2, 30.2), cut = innerCuts("duke")[0], late = f >= cut, dp = add(D, 0.42, 1.0, -0.42);
+    const cam = late ? move({ pos: Co(8.0, 1.75, 26.5), look: Co(8.4, 1.2, 30.0) }, { pos: Co(8.0, 1.72, 26.8), look: Co(8.4, 1.2, 30.0) }, f, cut, s.b)
+      : move({ pos: Co(9.4, 2.3, 24.6), look: Co(8.3, 1.35, 30.4) }, { pos: Co(9.2, 2.25, 25.1), look: Co(8.3, 1.35, 30.4) }, f, s.a, cut);
+    return { light: "coastD", closeup: late, dof: 0.02, focus: late ? dp : head(D), cam,
+      people: [P("duke", D, late ? "firm" : "set", 0.3, { onBoard: true, heading: PI, hw: [add(dp, 0, 0.0, 0)] })],
+      fg: [{ kind: "skiff", p: Co(8.0, 0, 30.5), yaw: PI / 2 + 0.25 }, { kind: "detector", p: dp, yaw: PI }],
+      crop: ["the skiff"],
+      subjects: [["Duke", head(D), 0.25], ["the detector", add(dp, 0, -0.14, 0), 0.1]] }; },
+  // The Air Force traced it to natural minerals.: on the beach a survey scientist in a lab coat holds up a jar of grey sand from
+  // the sound's floor, the water behind him
+  minerals: (s, f) => { const Sc = CG(-12, -6.5), jp = add(Sc, 0.02, 1.02, -0.3);
+    const cam = std(s, f, Sc, 0.5, 3.2, 0.3, 1.2, 1.55);
+    return { light: "coastD", dof: 0.03, focus: head(Sc), cam,
+      people: [P("sci", Sc, "smile", 0, { heading: PI, hw: [add(jp, 0.065, 0.06, 0), add(jp, -0.065, 0.06, 0)] })],
+      fg: [{ kind: "jar", p: jp }],
+      subjects: [["the scientist", head(Sc), 0.25], ["the jar", add(jp, 0, 0.08, 0), 0.12]] }; },
+  // Dud or not, it's still down there. Should they: a slow pull up from the water: the camera drifts upward under the sound's lit
+  // surface, looking down through the murk at the Mark 15's dim outline on the floor far below
+  still: (s, f) => {
+    const cam = { ...move({ pos: Bd(2.2, 1.9, 8.8), look: Bd(-0.2, 0.0, 0) }, { pos: Bd(1.6, 3.9, 9.4), look: Bd(-0.2, -0.3, 0) }, f, s.a, s.b), fov: 58 };
+    return { light: "bed", flatSun: true, murk: [2, 22], dof: 0.01, focus: Bd(0, BEDPOSE.y, 0), cam,
+      fg: [{ kind: "mk15", p: Bd(BEDPOSE.x, BEDPOSE.y, BEDPOSE.z), yaw: BEDPOSE.yaw, pitch: BEDPOSE.pitch }],
+      subjects: [["the bomb", Bd(0, BEDPOSE.y, 0), 0.9]] }; },
+  // ...dig it up, or leave it alone?: today on the beach a walker in a straw hat stands looking out at the sound (toward us),
+  // the dunes and sea oats behind (the end card: the mascot walks in at the left on the sand and smacks Subscribe)
+  end: (s, f) => { const O = CG(0.42, -1.2);
+    const cam = move({ pos: Co(0.06, 1.75, 3.7), look: Co(0.06, 1.45, -6) }, { pos: Co(0.06, 1.75, 3.2), look: Co(0.06, 1.45, -6) }, f, s.a, s.b);
     return { light: "today", dof: 0.03, focus: head(O), cam,
-      people: [P("oldfleet", O, "smile", 0.3, { heading: PI })],
-      subjects: [["Fleetwood Lindley", head(O), 0.25]] }; },
+      people: [P("walker", O, "set", -0.2, { heading: 0 })],
+      subjects: [["the walker", head(O), 0.25]] }; },
 };
 
 /** framing trims from the local framing check: dx slides the camera sideways (metres, + = to its right), dy moves only its
  *  aim up or down, z widens the lens */
 const TRIM: Record<string, { dx?: number; dy?: number; z?: number; like?: string[] }> = {
-  hookB: { dy: -0.6 }, engraver: { dx: 0.3 }, plan: { z: 1.1, dx: 0.12 }, springfield: { dy: -5 }, price: { z: 1.08 }, freed: { dy: -0.35, z: 1.15 },
-  election: { z: 1.12 }, informer: { dx: 0.3 }, waiting: { dx: 0.4 }, caught: { z: 1.2, dx: 0.12 }, opened: { dx: 0.15 }, face: { dx: 0.08 },
-  hid: { z: 1.08 }, empty: { dy: -0.3, z: 1.15 },
 };
 const trim = (st: St3, g: string): St3 => { const t = TRIM[g]; if (!t) return st; const c = st.cam, r = camRight(c), dx = t.dx ?? 0;
   const pos = add(c.pos, r[0] * dx, 0, r[2] * dx), look = add(c.look, r[0] * dx, t.dy ?? 0, r[2] * dx);
@@ -367,9 +378,9 @@ export const specAt = (s: ShotDef, f: number): St3 => {
   return { ...st, focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
 };
 /** a sideways blur on the cuts that whip, and on the cuts inside a shot */
-const WHIP = new Set(["hookB", "gang", "springfield", "election", "caught", "hid", "robert"]);
+const WHIP = new Set(["hookB", "night", "f86", "drop", "medal", "strange", "duke", "end"]);
 /** cuts inside a shot (a new angle on the same moment), each on a caption group's start */
-const INNER: Record<string, () => number> = { boy: () => G("whose father"), old: () => G("person known") };
+const INNER: Record<string, () => number> = { pent: () => G("a complete"), duke: () => G("found unusual") };
 export const innerCuts = (g: string): number[] => { const k = INNER[g]; if (!k) return []; const f = k(); return f > 0 ? [f] : []; };
 export const whipAt = (s: ShotDef, f: number) => { const inner = innerCuts(s.g);
   return Math.max(WHIP.has(s.g) ? Math.max(0, 1 - Math.abs(f - (s.a + 2)) / 4) : 0, ...inner.map((w) => Math.max(0, 1 - Math.abs(f - (w + 1)) / 3)), 0); };
@@ -382,23 +393,20 @@ const S = (g: string) => SHOTS.find((x) => x.g === g)!.a;
 /** the sub line's size */
 export const SUB = 58;
 export const ITEMS = (): Item[] => ([
-  { key: "cage", kind: "pill", text: "STEEL CAGE", sub: "10 feet down", f0: G("in a steel"), f1: B("hookA"), y: 21, size: 90 },
-  { key: "1876", kind: "pill", text: "1876", sub: "Chicago counterfeiters", f0: G("by 1876"), f1: B("gang"), y: 21, size: 90 },
-  { key: "tomb", kind: "pill", text: "SPRINGFIELD, ILLINOIS", sub: "Lincoln's tomb", f0: S("springfield"), f1: B("springfield"), y: 21, size: 72 },
-  { key: "price", kind: "pill", text: "$200,000", f0: G("$200000"), f1: B("price"), y: 21, size: 90 },
-  { key: "freed", kind: "pill", text: "+ THE ENGRAVER FREED", f0: S("freed"), f1: B("freed"), y: 21, size: 72 },
-  { key: "night", kind: "pill", text: "ELECTION NIGHT", sub: "Nov. 7, 1876", f0: G("on election"), f1: B("election"), y: 21, size: 80 },
-  { key: "ss", kind: "pill", text: "SECRET SERVICE", sub: "informer", f0: G("a secret"), f1: B("informer"), y: 21, size: 80 },
-  { key: "marble", kind: "pill", text: "MARBLE SARCOPHAGUS", f0: G("the marble"), f1: B("crack"), y: 21, size: 72 },
-  { key: "shot", kind: "pill", text: "ACCIDENTAL SHOT", f0: G("pistol went"), f1: B("shot"), y: 21, size: 80 },
-  { key: "caught", kind: "pill", text: "CAUGHT", sub: "10 days later", f0: S("caught"), f1: B("caught"), y: 21, size: 90 },
-  { key: "charged", kind: "pill", text: "NOT CHARGED FOR THE BODY", f0: S("charged"), f1: B("charged"), y: 21, size: 66 },
-  { key: "coffin75", kind: "pill", text: "$75 COFFIN", sub: "1 year in prison", f0: S("year"), f1: B("year"), y: 21, size: 90 },
-  { key: "empty", kind: "pill", text: "EMPTY SARCOPHAGUS", f0: G("at an empty"), f1: B("empty"), y: 21, size: 72 },
-  { key: "robert", kind: "pill", text: "ROBERT TODD LINCOLN", sub: "son", f0: G("his son"), f1: B("robert"), y: 21, size: 72 },
-  { key: "1901", kind: "pill", text: "SEPT. 26, 1901", sub: "last look", f0: S("opened"), f1: B("opened"), y: 21, size: 80 },
-  { key: "lindley", kind: "pill", text: "FLEETWOOD LINDLEY", f0: G("fleetwood"), f1: G("whose father"), y: 21, size: 72 },
-  { key: "1963", kind: "pill", text: "1963", f0: G("until 1963"), f1: G("person known"), y: 21, size: 90 },
+  { key: "mk15", kind: "pill", text: "MARK 15", sub: "hydrogen bomb", f0: G("a hydrogen"), f1: B("hookA"), y: 21, size: 90 },
+  { key: "feb", kind: "pill", text: "FEB. 5, 1958", f0: G("night in"), f1: B("night"), y: 21, size: 90 },
+  { key: "b47", kind: "pill", text: "B-47", sub: "bomber", f0: S("b47"), f1: G("carried"), y: 21, size: 90 },
+  { key: "mk15b", kind: "pill", text: "MARK 15", sub: "hydrogen bomb", f0: G("carried"), f1: B("b47"), y: 21, size: 90 },
+  { key: "f86", kind: "pill", text: "F-86", sub: "fighter", f0: S("f86"), f1: G("clipped"), y: 21, size: 90 },
+  { key: "rich", kind: "pill", text: "HOWARD RICHARDSON", sub: "B-47 pilot", f0: S("cockpit"), f1: B("cockpit"), y: 21, size: 72 },
+  { key: "wassaw", kind: "pill", text: "WASSAW SOUND", sub: "Tybee Island, GA", f0: G("wassaw"), f1: B("drop"), y: 21, size: 80 },
+  { key: "hunter", kind: "pill", text: "HUNTER AFB", sub: "Savannah", f0: G("in savannah"), f1: G("the distinguished"), y: 21, size: 90 },
+  { key: "dfc", kind: "pill", text: "DISTINGUISHED FLYING CROSS", f0: G("the distinguished"), f1: B("medal"), y: 21, size: 64 },
+  { key: "lost", kind: "pill", text: "APRIL 16, 1958", sub: "irretrievably lost", f0: G("declared"), f1: B("lost"), y: 21, size: 80 },
+  { key: "silt", kind: "pill", text: "5-15 FT", sub: "silt", f0: G("to 15"), f1: B("silt"), y: 21, size: 90 },
+  { key: "receipt", kind: "pill", text: "CUSTODY RECEIPT", sub: "1958", f0: S("receipt"), f1: G("simulated"), y: 21, size: 80 },
+  { key: "complete", kind: "pill", text: "COMPLETE WEAPON", sub: "1966 Pentagon letter", f0: G("a complete"), f1: B("pent"), y: 21, size: 80 },
+  { key: "duke", kind: "pill", text: "DEREK DUKE", sub: "retired Air Force pilot", f0: G("a retired"), f1: G("found unusual"), y: 21, size: 80 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   .map((i) => ({ ...i, f0: Math.max(i.f0, shotAt(i.f1 - 1).a) })).map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }))
   .map((i) => { const n = Math.max(i.text.length, (i.sub ?? "").length * 0.85), fit = i.kind === "stamp" ? Math.min(i.size ?? 160, 700 / (n * 0.75)) : i.kind === "pill" ? Math.min(i.size ?? 66, 840 / (i.text.length * 0.68)) : Math.min(i.size ?? 130, 960 / (n * 0.7));
@@ -410,16 +418,18 @@ const grpEnd = (a: number) => { const i = GROUP_STARTS.indexOf(snap(a)); return 
 /** one frame early at both ends (a word starting in a frame's first half must not slip past the mute) */
 const muteGroups = (g0: string, g1: string): [number, number] => [grp(G(g0)) - 1, grpEnd(G(g1)) - 1];
 export const CAPTION_MUTE: [number, number][] = [
-  muteGroups("in a steel", "in a steel"),
-  muteGroups("by 1876", "by 1876"),
-  muteGroups("in springfield", "illinois"),
-  muteGroups("$200000", "$200000"),
-  muteGroups("on election", "on election"),
-  muteGroups("a secret", "informer"),
-  muteGroups("the marble", "the marble"),
-  muteGroups("10 days", "10 days"),
-  muteGroups("a $75", "a $75"),
-  muteGroups("at an empty", "at an empty"),
-  muteGroups("fleetwood", "fleetwood"),
-  muteGroups("until 1963", "until 1963"),
+  muteGroups("a hydrogen", "a hydrogen"),
+  muteGroups("night in", "night in"),
+  muteGroups("a b-47", "a b-47"),
+  muteGroups("carried", "carried"),
+  muteGroups("a fighter", "a fighter"),
+  muteGroups("pilot howard", "pilot howard"),
+  muteGroups("wassaw", "off tybee"),
+  muteGroups("in savannah", "in savannah"),
+  muteGroups("the distinguished", "the distinguished"),
+  muteGroups("declared", "declared"),
+  muteGroups("to 15", "in silt"),
+  muteGroups("the pilot's", "the pilot's"),
+  muteGroups("a complete", "a complete"),
+  muteGroups("a retired", "a retired"),
 ];

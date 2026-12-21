@@ -1,0 +1,206 @@
+// The Plymouth props: the Rock (whole, its two halves, the halves together with the carved "1620"), an ox pair under a yoke, a
+// heavy timber carriage on spoked wheels, Faunce's carrying chair, the tools (hammer, mallet and chisel, screw jack, lever), a
+// stack of squared timbers and surveyor's stakes, the desk things (open book, inkwell, quill, candle), the doorstep slab.
+// Local origin on the ground under the middle, front toward local -z. Rules: no ink line, nothing floats, wheels have all spokes.
+import * as THREE from "three";
+import { Batch, boxGeo, V, lam } from "../bridge/build";
+import { planksHD } from "../bridge/paint";
+import { M } from "../frozen/fsets";
+import { NOINK } from "../bridge/ink";
+import { twoTone } from "../bridge/shade";
+import { rep } from "../bridge/paint";
+import { ROCK } from "./place";
+import { bookTex, carveTex } from "./ppaint";
+
+export const PKINDS = ["rock", "rockTop", "rockChunk", "rockBot", "rock1620", "oxen", "cart", "sedan", "hammer", "mallet", "chisel", "jack", "lever", "timbers", "stakes", "desktop", "quill", "slab", "cap", "gull", "pebbles", "bucket", "rod"] as const;
+export type PKind = typeof PKINDS[number];
+export const isPKind = (k: string): k is PKind => (PKINDS as readonly string[]).includes(k);
+
+const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
+const cyl = (rt: number, rb: number, h: number, x: number, y: number, z: number, n = 16) => new THREE.CylinderGeometry(rt, rb, h, n).translate(x, y, z);
+const hsh = (x: number, y: number, z: number) => { const s = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return s - Math.floor(s); };
+const vn = (x: number, y: number, z: number) => { // smooth value noise in 3D
+  const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z), xf = x - xi, yf = y - yi, zf = z - zi, s = (t: number) => t * t * (3 - 2 * t), u = s(xf), v = s(yf), w = s(zf);
+  const c = (a: number, b: number, d: number) => hsh(xi + a, yi + b, zi + d), l = (a: number, b: number, t: number) => a + (b - a) * t;
+  return l(l(l(c(0, 0, 0), c(1, 0, 0), u), l(c(0, 1, 0), c(1, 1, 0), u), v), l(l(c(0, 0, 1), c(1, 0, 1), u), l(c(0, 1, 1), c(1, 1, 1), u), v), w); };
+
+/** the Rock: a granite boulder (about 3.1 m long, 1.7 m deep, 1.1 m tall above the sand): the intersection of an ellipsoid and a
+ *  dozen chiselled planes (a flat top to stand on, a flat front for the carved date, sloped shoulders), edges eased a little so
+ *  they read as chipped, flat shaded so every face is a facet; its foot is buried in the sand (no flat rim). `part` keeps only
+ *  what lies below or above the split: a rough, pale, freshly broken face, clamped to the true cross-section (no overhanging lip);
+ *  the top part's origin is on its split face, so it stands on its break when set on the ground */
+const RK = { cy: 0.5, a: 1.58, b: 0.82, c: 0.98, k: 48 };
+const unit = (n: number[]) => { const l = Math.hypot(n[0], n[1], n[2]); return [n[0] / l, n[1] / l, n[2] / l]; };
+const PLANES: { n: number[]; c: number }[] = ([
+  [[0.04, 1, 0.03], 0.625], [[0, 0.74, -0.67], 0.8], [[0.12, 0.7, 0.7], 0.8], [[0.82, 0.58, 0.08], 1.2], [[-0.86, 0.5, 0.1], 1.25],
+  [[0.03, 0.02, -1], 0.8], [[-0.06, 0.05, 1], 0.86], [[1, 0.04, 0.12], 1.4], [[-1, 0.06, -0.14], 1.36],
+  [[0.7, 0.1, -0.7], 1.12], [[-0.66, 0.12, 0.74], 1.12], [[-0.7, 0.05, -0.7], 1.06], [[0.62, 0.15, 0.77], 1.1], [[0, -0.5, -0.85], 0.8],
+] as [number[], number][]).map(([n, c]) => ({ n: unit(n), c }));
+/** the Rock's implicit field (metres, negative inside): a smooth max of the ellipsoid and the planes */
+const rkField = (x: number, y: number, z: number) => {
+  const dy = y - RK.cy, ex = x / RK.a, ey = dy / RK.b, ez = z / RK.c;
+  let s = Math.exp(RK.k * (Math.sqrt(ex * ex + ey * ey + ez * ez) - 1) * 0.75);
+  for (const p of PLANES) s += Math.exp(RK.k * (p.n[0] * x + p.n[1] * dy + p.n[2] * z - p.c));
+  return Math.log(s) / RK.k; };
+/** distance along a direction from a point inside, to the surface */
+const rkHit = (ox: number, oy: number, oz: number, dx: number, dy: number, dz: number) => { let lo = 0, hi = 4; for (let i = 0; i < 20; i++) { const m = (lo + hi) / 2; if (rkField(ox + dx * m, oy + dy * m, oz + dz * m) < 0) lo = m; else hi = m; } return (lo + hi) / 2; };
+const rockGeo = (part: "whole" | "top" | "bot") => {
+  const R = ROCK, g = new THREE.IcosahedronGeometry(1, 20), p = g.attributes.position as THREE.BufferAttribute, col: number[] = [];
+  const jag = (x: number, z: number) => 0.07 * Math.sin(x * 3.1 + 0.7) + 0.05 * Math.sin(z * 5.3 + x * 1.7) + 0.05 * (vn(x * 4, 0, z * 4) - 0.5) + 0.03 * (vn(x * 11 + 4, 0, z * 11) - 0.5);
+  const cutS = new Map<number, number>(); // the section's radius along an azimuth at the split (cached per azimuth bucket)
+  const sect = (px: number, pz: number) => { const az = Math.atan2(pz, px), key = Math.round(az * 400); let s = cutS.get(key); if (s === undefined) { s = rkHit(0, R.cut, 0, Math.cos(az), 0, Math.sin(az)); cutS.set(key, s); } return s; };
+  const base = new THREE.Color("#8c8880"), fresh = new THREE.Color("#8e867a"), c = new THREE.Color();
+  for (let i = 0; i < p.count; i++) { const ux = p.getX(i), uy = p.getY(i), uz = p.getZ(i), t = rkHit(0, RK.cy, 0, ux, uy, uz);
+    let x = ux * t, y = RK.cy + uy * t, z = uz * t, isCut = 0;
+    if (part !== "whole") { const cy = R.cut + jag(x, z), out = part === "top" ? y < cy : y > cy;
+      if (out) { y = cy; isCut = 1; const r = Math.hypot(x, z), s = sect(x, z) - 0.015; if (r > s) { x *= s / r; z *= s / r; } } }
+    // pale near the break: a fresh edge (a hand's width) and the whole broken face
+    const dcut = part === "whole" ? 9 : Math.abs(y - R.cut), pale = isCut ? 1 : Math.max(0, 1 - dcut / 0.08) * 0.55;
+    const n = vn(x * 3 + 5, y * 3, z * 3), wet = part === "top" ? 0 : Math.max(0, 1 - (y + 0.05) / 0.4);
+    c.copy(base).lerp(fresh, pale).multiplyScalar((0.92 + 0.16 * n) * (1 - 0.34 * wet));
+    col.push(c.r, c.g, c.b);
+    if (part === "top") y -= R.cut;
+    p.setXYZ(i, x, y, z); }
+  g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); return g; };
+/** speckled granite on facets: dark mica and pale feldspar flecks, soft blotches, a few hairline cracks (object-space noise, no uv) */
+const rockMat = () => { const m = twoTone(new THREE.MeshLambertMaterial({ color: "#ffffff", vertexColors: true, flatShading: true })), prev = m.onBeforeCompile;
+  m.onBeforeCompile = (sh, r) => { prev.call(m, sh, r);
+    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vRkP;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvRkP = position;");
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>
+varying vec3 vRkP;
+float rkH(vec3 p){ p = 50.0 * fract(p * 0.3183099 + vec3(0.71, 0.113, 0.419)); return -1.0 + 2.0 * fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float rkN(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(rkH(i), rkH(i + vec3(1,0,0)), f.x), mix(rkH(i + vec3(0,1,0)), rkH(i + vec3(1,1,0)), f.x), f.y), mix(mix(rkH(i + vec3(0,0,1)), rkH(i + vec3(1,0,1)), f.x), mix(rkH(i + vec3(0,1,1)), rkH(i + vec3(1,1,1)), f.x), f.y), f.z); }`)
+      .replace("#include <color_fragment>", `#include <color_fragment>
+  { vec3 q = vRkP; float fw = length(fwidth(q));
+    float k1 = 1.0 - smoothstep(0.4, 1.2, fw * 80.0), k2 = 1.0 - smoothstep(0.4, 1.2, fw * 30.0);
+    float fl = rkN(q * 80.0) * 0.5 + 0.5, fl2 = rkN(q * 30.0 + 9.0) * 0.5 + 0.5, bl = rkN(q * 6.0 + 3.0) * 0.5 + 0.5, bg = rkN(q * 1.6 + 5.0) * 0.5 + 0.5;
+    // each flat face (its object-space normal from the screen derivatives) gets its own value: tops pale, sides darker, a little jitter
+    vec3 fn = normalize(cross(dFdx(q), dFdy(q))); float up = fn.y, jit = rkH(floor(fn * 5.0) + 3.0);
+    float sh = (0.78 + 0.3 * smoothstep(-0.2, 0.95, up) + 0.12 * jit) * (1.0 + 0.2 * (bl - 0.5) + 0.12 * (bg - 0.5));
+    sh *= 1.0 - 0.34 * smoothstep(0.72, 0.8, fl) * k1;
+    sh *= 1.0 - 0.28 * smoothstep(0.7, 0.8, fl2) * k2;
+    sh *= 1.0 + 0.22 * smoothstep(0.72, 0.84, rkN(q * 36.0 + 21.0) * 0.5 + 0.5) * k2;
+    diffuseColor.rgb *= sh * mix(vec3(1.0), vec3(1.07, 0.98, 0.94), smoothstep(0.5, 0.8, bl)); }`); };
+  m.customProgramCacheKey = () => "plyRockG2"; return m; };
+
+/** the ox: a broad brown body (a stretched sphere), a deep chest, four legs to the ground with dark hooves, a heavy head low in
+ *  front with short curved horns, a tail; heading +x */
+const oxGroup = (b: Batch, ox: number, oz: number, hide: string, seed: number) => {
+  const hm = M("plyOx" + hide, hide), dk = M("plyOxD", "#3a2618"), horn = M("plyHorn", "#e8dcc0"), muz = M("plyMuz", "#c8a890");
+  const body = new THREE.SphereGeometry(1, 24, 16); body.scale(1.15, 0.5, 0.42); body.translate(ox, 1.18, oz); b.add(body, hm);
+  const chest = new THREE.SphereGeometry(1, 18, 12); chest.scale(0.45, 0.48, 0.4); chest.translate(ox + 0.78, 1.08, oz); b.add(chest, hm);
+  const hump = new THREE.SphereGeometry(1, 16, 10); hump.scale(0.4, 0.3, 0.34); hump.translate(ox + 0.7, 1.45, oz); b.add(hump, hm);
+  for (const [lx, lz] of [[0.75, -0.2], [0.75, 0.2], [-0.8, -0.2], [-0.8, 0.2]]) { b.add(cyl(0.085, 0.07, 0.9, ox + lx, 0.5, oz + lz, 10), hm); b.add(cyl(0.075, 0.085, 0.1, ox + lx, 0.05, oz + lz, 10), dk); }
+  const head = new THREE.SphereGeometry(1, 18, 12); head.scale(0.36, 0.26, 0.22); head.rotateZ(-0.5); head.translate(ox + 1.42, 1.18, oz); b.add(head, hm);
+  const m = new THREE.SphereGeometry(1, 14, 10); m.scale(0.15, 0.13, 0.15); m.translate(ox + 1.66, 0.98, oz); b.add(m, muz);
+  for (const sz of [-1, 1]) { const h = new THREE.TorusGeometry(0.16, 0.03, 6, 12, Math.PI * 0.6); h.rotateX(Math.PI / 2); h.rotateY(sz > 0 ? -0.3 : Math.PI + 0.3); h.translate(ox + 1.36, 1.42, oz + sz * 0.16); b.add(h, horn);
+    const ear = new THREE.SphereGeometry(1, 8, 6); ear.scale(0.1, 0.05, 0.08); ear.translate(ox + 1.3, 1.34, oz + sz * 0.22); b.add(ear, hm); }
+  const t = cyl(0.025, 0.02, 0.8, 0, -0.4, 0, 6); t.rotateZ(-0.15); t.translate(ox - 1.15, 1.32, oz); b.add(t, hm);
+  void seed; };
+
+/** a spoked wheel (radius r, in the local x-y plane), hub at (x, y, z) */
+const wheel = (b: Batch, x: number, y: number, z: number, r: number) => { const w = M("plyWheel", "#5a3e26"), ir = M("plyIron", "#2c2a2c");
+  const rim = new THREE.TorusGeometry(r, 0.045, 8, 32); rim.translate(x, y, z); b.add(rim, ir);
+  const rim2 = new THREE.TorusGeometry(r - 0.06, 0.04, 8, 32); rim2.translate(x, y, z); b.add(rim2, w);
+  b.add(cyl(0.09, 0.09, 0.2, 0, 0, 0, 12).rotateX(Math.PI / 2).translate(x, y, z), w);
+  for (let k = 0; k < 12; k++) { const s = cyl(0.022, 0.022, r - 0.08, 0, (r - 0.08) / 2, 0, 6); s.rotateZ((k / 12) * Math.PI * 2); s.translate(x, y, z); b.add(s, w); } };
+
+let rkM: THREE.Material | null = null;
+const rockMatShared = () => (rkM ??= rockMat());
+
+export const buildPProp = (kind: PKind, w = 0): THREE.Group => {
+  const g = new THREE.Group(), b = new Batch();
+  const oak = lam("plyPrOak", () => ({ map: planksHD(), color: "#7a5236" })), dark = lam("plyPrDark", () => ({ map: planksHD(), color: "#4e3424" })), iron = M("plyPrIron", "#2c2a2c");
+  // the rock keeps its own mesh: Batch drops vertex colours
+  const rk = (geo: THREE.BufferGeometry) => { const m = new THREE.Mesh(geo, rockMatShared()); m.castShadow = true; m.receiveShadow = true; g.add(m); };
+  if (kind === "rock") rk(rockGeo("whole"));
+  if (kind === "rockBot") rk(rockGeo("bot"));
+  if (kind === "rockTop") rk(rockGeo("top"));
+  if (kind === "rockChunk") { const t = rockGeo("top"); t.scale(1, 1.6, 1); t.translate(0, -0.1, 0); rk(t); } // the broken top half out in the town: a thick chunk, its fresh split face underneath
+  if (kind === "rock1620") { rk(rockGeo("bot")); const t = rockGeo("top"); t.translate(0, ROCK.cut + 0.005, 0); rk(t);
+    // the carved date on the front's smooth middle (w = digits cut so far, 0..4)
+    const n = Math.round(w || 4); if (n > 0) { const d = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.31), new THREE.MeshLambertMaterial({ map: carveTex(n), transparent: true, alphaTest: 0.3, polygonOffset: true, polygonOffsetFactor: -2 }));
+      const bg = rockGeo("bot"), bp = bg.attributes.position as THREE.BufferAttribute; let zf = 0; for (let i = 0; i < bp.count; i++) if (Math.abs(bp.getX(i)) < 0.25 && Math.abs(bp.getY(i) - 0.5) < 0.1) zf = Math.min(zf, bp.getZ(i));
+      d.position.set(0, 0.5, zf - 0.025); d.rotation.y = Math.PI; g.add(d); } }
+  if (kind === "slab") { // the doorstep: a rough grey granite slab, its top worn flat, ragged ends
+    const s = new THREE.BoxGeometry(1.25, 0.3, 0.62, 10, 3, 6), p = s.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = y > 0.14 ? 0.01 : 0.05; p.setXYZ(i, x + (vn(x * 6, y * 6, z * 6) - 0.5) * k * 2, y + 0.15, z + (vn(x * 5 + 3, y * 5, z * 5) - 0.5) * k * 2); }
+    s.computeVertexNormals(); b.add(s, M("plySlab", "#8a847a")); }
+  if (kind === "oxen") { // a pair under one yoke (along z), heading +x; the yoke beam lies ON the necks just ahead of the humps, a U-bow hanging round each
+    // neck, and a chain of iron links from the yoke's ring sagging back to the carriage's tongue (w = its length in m, default 2.6)
+    oxGroup(b, 0, -0.55, "#7a4a2a", 1); oxGroup(b, 0, 0.55, "#8a5a34", 2);
+    b.add(B(1.02, 1.4, -0.95, 1.2, 1.54, 0.95), oak); for (const sz of [-1, 1]) { const bw = new THREE.TorusGeometry(0.36, 0.03, 6, 16, Math.PI); bw.rotateZ(Math.PI); bw.rotateY(Math.PI / 2); bw.translate(1.11, 1.44, sz * 0.55); b.add(bw, dark); }
+    const ironL = M("plyChain", "#8a8a96"), cl = w || 2.6, n = Math.max(3, Math.round(cl / 0.15)), x0 = 1.11, y0 = 1.36, y1 = 0.7;
+    b.add(new THREE.TorusGeometry(0.1, 0.025, 6, 12).translate(x0, y0 - 0.03, 0).rotateX(0), ironL);
+    for (let i = 1; i <= n; i++) { const t = i / n, x = x0 - cl * t, y = y0 + (y1 - y0) * t - 0.16 * Math.sin(Math.PI * t), lk = new THREE.TorusGeometry(0.08, 0.026, 6, 10);
+      if (i % 2) lk.rotateY(Math.PI / 2); lk.translate(x, y, 0); b.add(lk, ironL); } }
+  if (kind === "cart") { // a heavy low carriage: a plank bed on two axles, four spoked wheels, a tongue out to the front (+x); w tips it (rad)
+    b.add(B(-1.25, 0.62, -0.72, 1.25, 0.76, 0.72), oak); for (const sz of [-1, 1]) b.add(B(-1.25, 0.76, sz * 0.72 - 0.05, 1.25, 0.92, sz * 0.72 + 0.05), dark);
+    for (const x of [-0.85, 0.85]) b.add(cyl(0.05, 0.05, 1.8, 0, 0, 0, 8).rotateX(Math.PI / 2).translate(x, 0.52, 0), iron);
+    for (const x of [-0.85, 0.85]) for (const sz of [-1, 1]) wheel(b, x, 0.52, sz * 0.88, 0.5);
+    b.add(B(1.25, 0.6, -0.05, 2.9, 0.7, 0.05), dark); }
+  if (kind === "sedan") { // Faunce's carrying chair, ONE wood (oak): a high-backed armchair (front toward local -z, arms on the +-x sides, rails
+    // on posts, open underneath), a carrying pole along each side at x = +-0.38 UNDER the seat (y 0.32), held to the chair legs by solid
+    // wooden brackets, well outside the sitter's body. w = 1: set down, the poles taken off
+    const wood = lam("plyChairWood", () => ({ map: planksHD(), color: "#86583a", emissive: new THREE.Color("#5a3216") }));
+    b.add(B(-0.28, 0.5, -0.26, 0.28, 0.56, 0.26), wood); for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.add(B(sx * 0.24 - 0.03, 0, sz * 0.22 - 0.03, sx * 0.24 + 0.03, 0.5, sz * 0.22 + 0.03), wood);
+    b.add(B(-0.28, 0.56, 0.2, 0.28, 1.25, 0.26), wood);
+    for (const sx of [-1, 1]) { b.add(B(sx * 0.27 - 0.03, 0.78, -0.26, sx * 0.27 + 0.03, 0.83, 0.26), wood); b.add(B(sx * 0.27 - 0.03, 0.56, -0.26, sx * 0.27 + 0.03, 0.78, -0.2), wood); b.add(B(sx * 0.27 - 0.03, 0.56, 0.2, sx * 0.27 + 0.03, 0.78, 0.26), wood); }
+    const L = 2.6;
+    if (!w) for (const sx of [-1, 1]) {
+      b.add(B(sx * 0.38 - 0.04, 0.28, -L / 2, sx * 0.38 + 0.04, 0.36, L / 2), wood);
+      for (const zc of [-0.22, 0.22]) b.add(B(sx * 0.24 - 0.03, 0.24, zc - 0.055, sx * 0.38 + 0.045, 0.4, zc + 0.055), wood);
+    } }
+  if (kind === "hammer") { // a hand hammer (origin at the grip, handle along local x, head up at the +x end)
+    b.add(cyl(0.018, 0.018, 0.34, 0, 0, 0, 8).rotateZ(Math.PI / 2).translate(0.12, 0, 0), oak); b.add(B(0.27, -0.03, -0.03, 0.33, 0.11, 0.03), iron); }
+  if (kind === "mallet") { b.add(cyl(0.018, 0.018, 0.3, 0, 0, 0, 8).rotateZ(Math.PI / 2).translate(0.1, 0, 0), oak); b.add(cyl(0.06, 0.06, 0.14, 0, 0, 0, 12).translate(0.27, 0.02, 0), dark); }
+  if (kind === "chisel") { b.add(cyl(0.012, 0.012, 0.2, 0, 0, 0, 6).rotateZ(Math.PI / 2).translate(0.1, 0, 0), iron); b.add(B(0.19, -0.012, -0.02, 0.24, 0.012, 0.02), iron); }
+  if (kind === "jack") { // a screw jack (origin on the ground at its middle; w = how far the screw is wound out, m): a timber base, a squat iron
+    // housing, a long bright threaded screw (thread rings), a crank bar through its head toward local +x, a timber pad on top
+    const hi = M("plyJackH", "#6e7078"), sc = M("plyJackS", "#b8bcc6"), th = M("plyJackT", "#dfe2e8"), bar = M("plyJackB", "#5a4632"), e = w || 0, yt = 0.64 + e;
+    b.add(B(-0.26, 0, -0.26, 0.26, 0.08, 0.26), oak); b.add(cyl(0.13, 0.17, 0.24, 0, 0.2, 0, 14), hi); b.add(cyl(0.155, 0.155, 0.04, 0, 0.34, 0, 14), hi);
+    b.add(cyl(0.05, 0.05, yt - 0.34, 0, 0.34 + (yt - 0.34) / 2, 0, 10), sc);
+    for (let y = 0.4; y < yt - 0.02; y += 0.05) b.add(new THREE.TorusGeometry(0.056, 0.011, 5, 12).rotateX(Math.PI / 2).translate(0, y, 0), th);
+    b.add(cyl(0.085, 0.085, 0.07, 0, yt - 0.05, 0, 12), hi);
+    b.add(cyl(0.022, 0.022, 1.12, 0, 0, 0, 7).rotateZ(Math.PI / 2).translate(0.38, yt - 0.05, 0), bar); b.add(new THREE.SphereGeometry(0.045, 8, 6).translate(0.94, yt - 0.05, 0), bar); b.add(new THREE.SphereGeometry(0.04, 8, 6).translate(-0.18, yt - 0.05, 0), bar);
+    b.add(cyl(0.14, 0.14, 0.04, 0, yt + 0.02, 0, 14), hi); b.add(B(-0.17, yt + 0.04, -0.17, 0.17, yt + 0.24, 0.17), oak); }
+  if (kind === "lever") b.add(cyl(0.035, 0.045, 2.4, 0, 0, 0, 8).rotateZ(Math.PI / 2), oak); // a long wooden lever along local x (origin at its middle)
+  if (kind === "timbers") { // squared timbers stacked in three layers on the sand, their ends toward the cameras' sides (along x)
+    const L = w || 3.2; for (const [z, y] of [[-0.42, 0], [-0.14, 0], [0.14, 0], [0.42, 0], [-0.28, 0.26], [0, 0.26], [0.28, 0.26], [-0.14, 0.52], [0.14, 0.52]] as [number, number][]) b.add(B(-L / 2 + (y > 0.3 ? 0.2 : 0), y, z - 0.12, L / 2 - (y > 0.3 ? 0.1 : 0), y + 0.25, z + 0.12, 1), lam("plyTimber", () => ({ map: rep(planksHD(), 1, 0.3), color: "#a07850" }))); }
+  if (kind === "stakes") { // three surveyor's stakes driven into the sand in a line along x, a white rag tied to each top
+    for (const x of [-1.2, 0, 1.2]) { b.add(B(x - 0.03, 0, -0.03, x + 0.03, 0.9, 0.03), oak); b.add(B(x - 0.06, 0.78, -0.045, x + 0.06, 0.86, 0.045), M("plyRag", "#efe8d8")); } }
+  if (kind === "desktop") { // on the table top (origin there): the open book lying flat, an inkwell with a quill in it, a lit candle
+    const bk = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.35), lam("plyBookM", () => ({ map: bookTex(), emissive: new THREE.Color(0.2, 0.18, 0.15), emissiveMap: bookTex() }))); bk.rotation.x = -Math.PI / 2; bk.position.set(-0.1, 0.012, -0.02); g.add(bk);
+    b.add(B(-0.36, 0, -0.2, 0.16, 0.012, 0.16), M("plyBookC", "#3a2216"));
+    b.add(cyl(0.035, 0.04, 0.06, 0.32, 0.03, 0.05, 12), M("plyInk", "#2a2a30")); if (!w) { const q = new THREE.ConeGeometry(0.018, 0.28, 6); q.rotateZ(-0.5); q.translate(0.38, 0.17, 0.05); b.add(q, M("plyQuill", "#f0ece2")); }
+    b.add(cyl(0.05, 0.06, 0.02, -0.55, 0.01, 0.15, 12), M("plyPew", "#8a8a90")); b.add(cyl(0.022, 0.022, 0.2, -0.55, 0.12, 0.15, 10), M("plyWax", "#efe4c8"));
+    const fl = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 8).scale(0.016, 0.04, 0.016), new THREE.MeshBasicMaterial({ color: "#ffd890" })); fl.position.set(-0.55, 0.26, 0.15); g.add(fl); }
+  if (kind === "quill") { // a quill held in a hand (origin at the grip): feather end up, the nib 0.1 m below the grip
+    const q = new THREE.ConeGeometry(0.02, 0.3, 6); q.rotateX(Math.PI); q.translate(0, 0.05, 0); b.add(q, M("plyQuill", "#f0ece2"));
+    const n = new THREE.ConeGeometry(0.006, 0.04, 5); n.rotateX(Math.PI); n.translate(0, -0.12, 0); b.add(n, M("plyInk", "#2a2a30")); }
+  if (kind === "cap") { // a liberty cap: a soft red cap hung at the pole's top (origin at its base)
+    const c = new THREE.SphereGeometry(1, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2); c.scale(0.22, 0.3, 0.2); b.add(c, M("plyCap", "#b02a26")); }
+  if (kind === "gull") { // a gull standing on the sand (origin under it, beak toward local -z): white body, grey folded wings, yellow beak and legs
+    const bd = new THREE.SphereGeometry(1, 12, 9); bd.scale(0.1, 0.1, 0.2); bd.translate(0, 0.25, 0); b.add(bd, M("plyGullW", "#f2f0ea"));
+    const wg = new THREE.SphereGeometry(1, 10, 8); wg.scale(0.105, 0.06, 0.17); wg.translate(0, 0.29, 0.04); b.add(wg, M("plyGullG", "#9aa0a8"));
+    const hd = new THREE.SphereGeometry(0.065, 10, 8); hd.translate(0, 0.37, -0.17); b.add(hd, M("plyGullW", "#f2f0ea"));
+    const bk = new THREE.ConeGeometry(0.02, 0.09, 6); bk.rotateX(-Math.PI / 2); bk.translate(0, 0.365, -0.265); b.add(bk, M("plyGullB", "#e8a424"));
+    for (const sx of [-1, 1]) b.add(cyl(0.008, 0.008, 0.17, sx * 0.04, 0.085, -0.02, 5), M("plyGullB", "#e8a424"));
+    const tl = new THREE.ConeGeometry(0.05, 0.14, 6); tl.rotateX(Math.PI / 2); tl.translate(0, 0.27, 0.26); b.add(tl, M("plyGullG", "#9aa0a8")); }
+  if (kind === "pebbles") { // wet-sand stones scattered over about 5 x 2 m (x, z), half buried; w = a seed
+    const sd = (w || 1) * 7.3;
+    for (let i = 0; i < 16; i++) { const x = (hsh(i, sd, 1) - 0.5) * 5, z = (hsh(i, sd, 2) - 0.5) * 2, r = 0.05 + hsh(i, sd, 3) * 0.14;
+      const g2 = new THREE.IcosahedronGeometry(1, 1); g2.scale(r * 1.3, r * 0.75, r); g2.rotateY(hsh(i, sd, 4) * 6); g2.translate(x, r * 0.3, z);
+      b.add(g2, M(i % 3 ? "plyPebA" : "plyPebB", i % 3 ? "#8e887e" : "#b0a898")); } }
+  if (kind === "bucket") { // a wooden fish bucket hung from the hand (origin at the handle's top, 0.34 m above the rim): two bands, a silver fish tail sticking out
+    b.add(cyl(0.15, 0.11, 0.3, 0, -0.5, 0, 12), lam("plyBuck", () => ({ map: planksHD(), color: "#8a6a44" }))); b.add(cyl(0.155, 0.155, 0.025, 0, -0.42, 0, 12), iron); b.add(cyl(0.12, 0.12, 0.025, 0, -0.6, 0, 12), iron);
+    const tl = new THREE.ConeGeometry(0.06, 0.2, 4); tl.rotateZ(0.3); tl.translate(0.03, -0.3, 0); b.add(tl, M("plyFish", "#b8c4cc")); b.add(cyl(0.008, 0.008, 0.2, 0, -0.2, 0, 5), iron); }
+  if (kind === "rod") { // a long thin fishing rod lying along local x (origin at its middle), a short line hanging off the tip
+    b.add(cyl(0.008, 0.018, 2.4, 0, 0, 0, 6).rotateZ(Math.PI / 2), M("plyRod", "#6a4a2a")); b.add(cyl(0.004, 0.004, 0.6, 1.2, -0.3, 0, 4), M("plyLine", "#d8d4c8")); }
+  b.build(g, true);
+  if (kind === "cart" && w) { const inner = new THREE.Group(); while (g.children.length) inner.add(g.children[0]); inner.rotation.x = w; g.add(inner); }
+  if (kind === "sedan") g.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).receiveShadow = false; }); // no self-shadow: it painted lilac ghost panels on the wood
+  g.traverse((o) => o.layers.set(NOINK));
+  return g;
+};

@@ -30,8 +30,11 @@ export const newsTex = (mast = true) => ctex("vgNews" + (mast ? "" : "0"), 480, 
 });
 /** the editorial page close up: three columns of type; in the last (screen right) a small drawing of a bicycle, then the
  *  piece's headline bar and its type, ringed in red pencil */
-export const pageTex = () => ctex("vgPage", 600, 760, (g, r) => {
-  g.fillStyle = "#ece4cc"; g.fillRect(0, 0, 600, 760); g.strokeStyle = "#120c16"; g.lineWidth = 8; g.strokeRect(4, 4, 592, 752);
+export const pageTex = () => ctex("vgPage3", 600, 928, (g, r) => {
+  g.fillStyle = "#ece4cc"; g.fillRect(0, 0, 600, 928); g.strokeStyle = "#120c16"; g.lineWidth = 8; g.strokeRect(4, 4, 592, 920);
+  // the masthead strip, then the page proper (drawn 168 px lower)
+  g.fillStyle = "#16120e"; g.font = `900 112px ${SERIF}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("THE SUN", 300, 82);
+  g.fillRect(30, 150, 540, 6); g.fillRect(30, 162, 540, 2); g.translate(0, 168);
   g.fillStyle = "#16120e"; g.fillRect(30, 30, 540, 6);
   const cw = 170, xs = [30, 215, 400];
   for (const [ci, x] of xs.entries()) { if (ci) { g.fillStyle = "rgba(60,50,40,0.6)"; g.fillRect(x - 9, 44, 3, 690); }
@@ -64,6 +67,17 @@ export const envTex = (k = 0) => ctex("vgEnv" + k, 320, 200, (g) => {
   g.strokeStyle = "#120c16"; g.lineWidth = 8; g.strokeRect(4, 4, 312, 192);
   g.fillStyle = ["#c83a32", "#2e6a3a", "#3a4a9a", "#c8962a"][k % 4]; g.fillRect(246, 18, 54, 62);
   g.fillStyle = "#3a3040"; for (const [y, w] of [[104, 150], [130, 170], [156, 120]] as [number, number][]) g.fillRect(90, y, w, 9);
+});
+/** the envelope Virginia did NOT send to Santa: "SANTA / NORTH POLE" written as the address, struck through with a red X, a small
+ *  Santa-hat doodle by the stamp */
+export const envXTex = () => ctex("vgEnvX", 320, 200, (g) => {
+  g.fillStyle = "#f4ecd4"; g.fillRect(0, 0, 320, 200);
+  g.strokeStyle = "#120c16"; g.lineWidth = 8; g.strokeRect(4, 4, 312, 192);
+  g.fillStyle = "#c83a32"; g.fillRect(250, 16, 50, 58);
+  g.fillStyle = "#f8f4ea"; g.beginPath(); g.moveTo(256, 62); g.lineTo(275, 26); g.lineTo(294, 62); g.closePath(); g.fill(); g.fillRect(254, 60, 42, 8);
+  g.fillStyle = "#2a2230"; g.font = `800 33px ${SERIF}`; g.textAlign = "left"; g.textBaseline = "alphabetic"; g.fillText("SANTA", 24, 112); g.fillText("NORTH POLE", 24, 162);
+  g.strokeStyle = "#d02a24"; g.lineWidth = 12; g.lineCap = "round";
+  g.beginPath(); g.moveTo(14, 84); g.lineTo(300, 176); g.moveTo(300, 84); g.lineTo(14, 176); g.stroke();
 });
 /** a hand-written answer: ruled ink lines, a flourish */
 export const letterTex = () => ctex("vgLetter", 432, 558, (g, r) => {
@@ -119,7 +133,10 @@ export const garlandTex = () => ctex("vgGarland", 1024, 160, (g) => {
   for (let s = 0; s < 4; s++) { const x0 = s * 256, x1 = x0 + 256;
     g.strokeStyle = "#2e6a3a"; g.lineWidth = 30; g.lineCap = "round"; g.beginPath(); g.moveTo(x0 + 10, 30); g.quadraticCurveTo((x0 + x1) / 2, 150, x1 - 10, 30); g.stroke();
     g.strokeStyle = "#3e8a4a"; g.lineWidth = 12; g.beginPath(); g.moveTo(x0 + 10, 26); g.quadraticCurveTo((x0 + x1) / 2, 140, x1 - 10, 26); g.stroke();
-    for (const t of [0.25, 0.5, 0.75]) { const x = x0 + 10 + t * 236, y = 30 + 4 * t * (1 - t) * 120 * 0.8 + 18; g.fillStyle = ["#d8322a", "#e0b030", "#d8322a"][Math.round(t * 4) % 3]; g.beginPath(); g.arc(x, y, 13, 0, 6.3); g.fill(); g.strokeStyle = "#120c16"; g.lineWidth = 3; g.stroke(); }
+    // baubles hang from the swag on short strings (round 2, group 5: they used to float 50 px under it)
+    for (const t of [0.25, 0.5, 0.75]) { const x = x0 + 10 + t * 236, yc = 30 + 240 * t * (1 - t), by = yc + 36;
+      g.strokeStyle = "#120c16"; g.lineWidth = 3; g.beginPath(); g.moveTo(x, yc + 8); g.lineTo(x, by - 10); g.stroke();
+      g.fillStyle = ["#d8322a", "#e0b030", "#d8322a"][Math.round(t * 4) % 3]; g.beginPath(); g.arc(x, by, 13, 0, 6.3); g.fill(); g.stroke(); }
     g.fillStyle = "#c8222a"; g.beginPath(); g.moveTo(x0 + 10, 30); g.lineTo(x0 - 18, 10); g.lineTo(x0 - 18, 50); g.closePath(); g.fill(); g.beginPath(); g.moveTo(x0 + 10, 30); g.lineTo(x0 + 38, 10); g.lineTo(x0 + 38, 50); g.closePath(); g.fill(); }
 });
 /** a framed picture's canvas: a soft landscape (hills, a sky) in oils */

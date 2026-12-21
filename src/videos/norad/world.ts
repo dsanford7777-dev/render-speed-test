@@ -43,13 +43,12 @@ const who = (o: Outfit, seed: number, key: string): Who => ({ o, seed, key });
 const H = (o: Partial<Outfit>) => ({ noParting: true, hairTop: 0.15, browY: 15, browLevel: true, ...o });
 const FED = (cap: string) => ({ hat: "fedora", cap, hatLevel: true, browUnderBrim: true });
 export const OUT: Record<string, Who> = {
-  // Col. Harry Shoup, 1955: the Air Force's slate blue-grey service coat (never the mascot's bright blue), pale blue shirt, dark
-  // tie, dark brown hair combed flat, no hat indoors
-  shoup: who(H({ jacket: "#4a5670", pants: "#434e66", boots: "#141418", hat: "hair", hair: "#3a2a1e", browCol: "#3a2a1e", skin: "#eec4a0", buttons: "#c8c0a0", shirt: "#c8d4e4", tie: "#1e2230" }) as Outfit, 9001, "shoup"),
-  // an airman on the phones: shirt-sleeve light blue-grey shirt, dark tie, sandy hair
-  airman1: who(H({ jacket: "#a8b4c4", pants: "#434e66", boots: "#141418", hat: "hair", hair: "#9a7240", browCol: "#7a5430", skin: "#f2cca8", buttons: "#a8b4c4", shirt: "#a8b4c4", sleeve: "#a8b4c4", tie: "#1e2230" }) as Outfit, 9002, "airman1"),
-  // a second airman: the tan summer uniform shirt, black hair
-  airman2: who(H({ jacket: "#b8a478", pants: "#8a7a58", boots: "#141418", hat: "hair", hair: "#1e1a18", browCol: "#3a3030", skin: "#d8a882", buttons: "#b8a478", shirt: "#b8a478", sleeve: "#b8a478", tie: "#3a3020" }) as Outfit, 9003, "airman2"),
+  // Col. Harry Shoup, 1955: Air Force blue service coat, silver eagles and ribbons, peaked cap (round 2: the grey suit read as civilian)
+  shoup: who(H({ jacket: "#4a6a9a", pants: "#3e5882", boots: "#141418", hat: "visor", cap: "#3e5882", band: "#1e2230", hair: "#3a2a1e", browCol: "#3a2a1e", skin: "#eec4a0", buttons: "#e8c45a", shirt: "#d4e0ee", tie: "#1e2230", eagles: "#e8eaf0", sleeve: "#4a6a9a" }) as Outfit, 9001, "shoup"),
+  // an airman on the phones: blue Air Force service coat, peaked cap, yellow sleeve stripes
+  airman1: who(H({ jacket: "#5a7aa6", pants: "#3e5882", boots: "#141418", hat: "visor", cap: "#3e5882", band: "#1e2230", hair: "#9a7240", browCol: "#7a5430", skin: "#f2cca8", buttons: "#e8c45a", shirt: "#d4e0ee", sleeve: "#5a7aa6", tie: "#1e2230", chevrons: "#e8d070" }) as Outfit, 9002, "airman1"),
+  // a second airman: the tan summer uniform, peaked cap, dark sleeve stripes
+  airman2: who(H({ jacket: "#a8946a", pants: "#6a5e44", boots: "#141418", hat: "visor", cap: "#8a7a54", band: "#3a3020", hair: "#1e1a18", browCol: "#3a3030", skin: "#d8a882", buttons: "#e8c45a", shirt: "#e8dcc0", sleeve: "#a8946a", tie: "#3a3020", chevrons: "#4a3a20" }) as Outfit, 9003, "airman2"),
   // the child on the phone, 1955: a green sweater, brown trousers, brown hair (no red cap, no blue: never the mascot)
   boy: who(H({ jacket: "#3e7a4a", pants: "#6a4a32", boots: "#3a2a1e", hat: "hair", hair: "#7a4a26", browCol: "#5a3418", skin: "#f2cca8", build: "kid", buttons: "#3e7a4a", shirt: "#f2eee4", sleeve: "#3e7a4a" }) as Outfit, 9004, "boy"),
   // his mother with the newspaper: a rose dress under a cream cardigan (one colour top to toe read as a robe), auburn hair
@@ -60,8 +59,8 @@ export const OUT: Record<string, Who> = {
   rep1: who({ jacket: "#b89a62", pants: "#5a4a3a", boots: "#2a1e18", ...FED("#5a3a22"), skin: "#e8bc96", hair: "#3a2a1e", buttons: "#8a6a40", sleeve: "#b89a62", shirt: "#e8e2d4", tie: "#6a2a22" } as Outfit, 9007, "rep1"),
   rep2: who({ jacket: "#4a4a50", pants: "#3a3a40", boots: "#1e1e22", ...FED("#8a8a8e"), skin: "#c89470", hair: "#1e1a18", buttons: "#4a4a50", sleeve: "#4a4a50", shirt: "#f0ece2", tie: "#2a4a6a" } as Outfit, 9008, "rep2"),
   // 1958: an American general (grey hair, slate coat, peaked cap) and a Canadian air officer (darker blue-grey, moustache)
-  usgen: who({ jacket: "#4a5670", pants: "#434e66", boots: "#141418", hat: "visor", cap: "#434e66", band: "#1e1e22", skin: "#f0caa4", hair: "#9a968e", buttons: "#d8b84a", sleeve: "#4a5670", shirt: "#c8d4e4", tie: "#1e2230" } as Outfit, 9009, "usgen"),
-  rcaf: who({ jacket: "#2e3a58", pants: "#2a3450", boots: "#141418", hat: "visor", cap: "#2e3a58", band: "#1e1e22", skin: "#eec4a0", hair: "#5a3a24", moustache: "#5a3a24", buttons: "#d8b84a", sleeve: "#2e3a58", shirt: "#e8ecf2", tie: "#1e1e26" } as Outfit, 9010, "rcaf"),
+  usgen: who({ jacket: "#3c4a6c", pants: "#363f5c", boots: "#141418", hat: "visor", cap: "#363f5c", band: "#1e1e22", skin: "#f0caa4", hair: "#9a968e", buttons: "#d8b84a", sleeve: "#3c4a6c", shirt: "#c8d4e4", tie: "#1e2230", eagles: "#e8eaf0" } as Outfit, 9009, "usgen"),
+  rcaf: who({ jacket: "#7e92a8", pants: "#6c8096", boots: "#141418", hat: "visor", cap: "#6c8096", band: "#2a3a52", skin: "#eec4a0", hair: "#5a3a24", moustache: "#5a3a24", buttons: "#d8b84a", sleeve: "#7e92a8", shirt: "#e8ecf2", tie: "#1e1e26" } as Outfit, 9010, "rcaf"),
   // today's volunteers: a green sweater; a red Christmas sweater with glasses and white hair
   vol1: who(H({ jacket: "#2e7a4a", pants: "#3a3a40", boots: "#2a2a2e", hat: "hair", hair: "#6a3a22", browCol: "#4a2a18", dress: "#2e7a4a", skin: "#f2cca8", buttons: "#2e7a4a", shirt: "#f2eee4", sleeve: "#2e7a4a" }) as Outfit, 9011, "vol1"),
   vol2: who(H({ jacket: "#b8322a", pants: "#4a4038", boots: "#2a1e18", hat: "hair", hair: "#d8d4cc", browCol: "#a8a49c", skin: "#eec4a0", buttons: "#b8322a", shirt: "#f2eee4", sleeve: "#b8322a", glasses: true }) as Outfit, 9012, "vol2"),
@@ -74,7 +73,7 @@ const SUc = 0.00216;
 const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
 
 /** papers people hold: letters, a child's letter, the newspaper, an envelope */
-export const CARD_SIZE: Record<CardKind, [number, number]> = { letter: [0.216, 0.279], kid: [0.216, 0.279], news: [0.38, 0.49], env: [0.24, 0.15] };
+export const CARD_SIZE: Record<CardKind, [number, number]> = { letter: [0.216, 0.279], kid: [0.216, 0.279], news: [0.38, 0.49], env: [0.24, 0.15], adn: [0.38, 0.49], adw: [0.38, 0.49] };
 class CardPool {
   list: THREE.Mesh[] = [];
   constructor(root: THREE.Object3D, tex: THREE.Texture, n: number, w: number, h: number, layer: number) {
@@ -116,7 +115,7 @@ export class HbWorld {
     this.woods = buildWoods(); this.village = buildVillage(); this.room = buildRoom();
     R.add(this.woods.group, this.village.group, this.room.group);
     { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 10; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
-    const tx: Record<CardKind, () => THREE.Texture> = { letter: letterTex, kid: kidLetterTex, news: adTex, env: () => envTex(0) };
+    const tx: Record<CardKind, () => THREE.Texture> = { letter: letterTex, kid: kidLetterTex, news: adTex, adn: () => adTex("num"), adw: () => adTex("warn"), env: () => envTex(0) };
     this.cards = Object.fromEntries((Object.keys(tx) as CardKind[]).map((k) => [k, new CardPool(R, tx[k](), 2, CARD_SIZE[k][0], CARD_SIZE[k][1], NOINK)])) as Record<CardKind, CardPool>;
   }
 
@@ -155,8 +154,9 @@ export class HbWorld {
       this.woods.cabinsDay.forEach((g) => (g.visible = !n)); this.woods.cabinsLit.forEach((g) => (g.visible = n)); }
     if (set === "village") this.village.box.visible = light === "today";
     if (set === "room") { const kind = light as RoomKind; for (const [k, g] of Object.entries(this.room.dress)) g.visible = k === kind;
-      this.room.plain.visible = true; this.room.flag.visible = kind === "office" && !st.noFlag;
-      this.room.board.visible = kind === "ops" && !st.sleigh; this.room.boardS.visible = kind === "ops" && !!st.sleigh;
+      this.room.plain.visible = true; this.room.homePic.visible = !st.noPic; this.room.officePic.visible = !st.noPic; this.room.tray.visible = !st.noTray; this.room.flag.visible = kind === "office" && !st.noFlag;
+      this.room.board.visible = kind === "ops" && !st.sleigh && !st.planes && !st.bare; this.room.boardS.visible = kind === "ops" && !!st.sleigh; this.room.boardP.visible = kind === "ops" && !!st.planes; this.room.boardB.visible = kind === "ops" && !!st.bare;
+      this.room.desks.visible = !st.noDesk; if (st.noDesk) this.room.tray.visible = false;
       this.room.win.intensity = 6; this.room.lamp.intensity = 4; }
 
     // ---------------- props ----------------

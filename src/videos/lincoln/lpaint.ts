@@ -26,7 +26,9 @@ export const marbleTex = (key = "m", base = "#ece8e0") => ctex("lnMarble" + key,
   g.fillStyle = base; g.fillRect(0, 0, 512, 512);
   for (let k = 0; k < 40; k++) { g.fillStyle = `rgba(200,194,184,${0.1 + r() * 0.12})`; g.beginPath(); g.ellipse(r() * 512, r() * 512, 40 + r() * 80, 20 + r() * 40, r() * 3, 0, 6.3); g.fill(); }
   g.lineCap = "round";
-  for (let k = 0; k < 7; k++) { g.strokeStyle = `rgba(140,136,130,${0.16 + r() * 0.12})`; g.lineWidth = 1.5 + r() * 2.5; g.beginPath(); let x = r() * 512, y = 0; g.moveTo(x, y);
+  // the sarcophagus (key s): heavier grey-brown veining and a few dark seams, so the marble reads as solid stone
+  const nv = key === "s" ? 13 : 7, vk = key === "s" ? 1.9 : 1;
+  for (let k = 0; k < nv; k++) { g.strokeStyle = key === "s" ? `rgba(96,90,84,${0.3 + r() * 0.2})` : `rgba(140,136,130,${0.16 + r() * 0.12})`; g.lineWidth = (1.5 + r() * 2.5) * vk; g.beginPath(); let x = r() * 512, y = 0; g.moveTo(x, y);
     while (y < 512) { const nx = x + (r() - 0.5) * 70, ny = y + 40 + r() * 50; g.quadraticCurveTo(x + (r() - 0.5) * 60, (y + ny) / 2, nx, ny); x = nx; y = ny; } g.stroke(); }
 });
 
@@ -76,6 +78,15 @@ export const billTex = () => ctex("lnBill", 320, 140, (g) => {
   g.fillStyle = "#6a9a72"; g.fillRect(70, 30, 40, 8); g.fillRect(210, 102, 40, 8);
 });
 
+/** a counterfeit banknote held up: green all over, a darker border and rosettes, a cream oval portrait frame left blank */
+export const bankTex = () => ctex("lnBank", 544, 240, (g) => {
+  g.fillStyle = "#4f9a5c"; g.fillRect(0, 0, 544, 240); g.strokeStyle = "#1f4a2e"; g.lineWidth = 14; g.strokeRect(7, 7, 530, 226);
+  g.strokeStyle = "#7cc088"; g.lineWidth = 5; for (let x = -240; x < 544; x += 26) { g.beginPath(); g.moveTo(x, 232); g.lineTo(x + 240, 8); g.stroke(); }
+  g.fillStyle = "#f0ead0"; g.beginPath(); g.ellipse(272, 120, 70, 84, 0, 0, 6.3); g.fill(); g.strokeStyle = "#1f4a2e"; g.lineWidth = 10; g.stroke();
+  g.fillStyle = "#1f4a2e"; for (const [x, y] of [[60, 60], [484, 60], [60, 180], [484, 180]]) { g.beginPath(); g.arc(x, y, 30, 0, 6.3); g.fill(); g.fillStyle = "#f0ead0"; g.beginPath(); g.arc(x, y, 14, 0, 6.3); g.fill(); g.fillStyle = "#1f4a2e"; }
+  g.fillRect(130, 190, 120, 14); g.fillRect(300, 190, 120, 14);
+});
+
 /** a framed drawing of the tomb (1963, held by the old man): a dark wood frame, a sepia picture of the obelisk tomb on a lawn */
 export const framedTex = () => ctex("lnFramed", 432, 558, (g) => {
   g.fillStyle = "#4a2e1a"; g.fillRect(0, 0, 432, 558); g.fillStyle = "#6a4428"; g.fillRect(18, 18, 396, 522); g.fillStyle = "#efe6d0"; g.fillRect(40, 40, 352, 478);
@@ -93,3 +104,13 @@ export const grilleTex = (lit: boolean) => ctex("lnGrille" + (lit ? "L" : "D"), 
   g.fillStyle = "#6e6a62"; g.fillRect(0, 300, 256, 84); // the floor inside
   g.fillStyle = "#26262a"; for (let x = 16; x < 256; x += 30) g.fillRect(x, 0, 9, 384); for (const y of [40, 190, 350]) g.fillRect(0, y, 256, 12);
 });
+
+/** the courtroom's flag: thirteen red and white stripes, a blue canton of small white stars (no words) */
+export const flagTex = () => ctex("lnFlag", 380, 240, (g) => {
+  const W = 380, H = 240, sh = H / 13;
+  for (let k = 0; k < 13; k++) { g.fillStyle = k % 2 === 0 ? "#b82a2a" : "#f4f0e6"; g.fillRect(0, k * sh, W, sh + 1); }
+  g.fillStyle = "#26386e"; g.fillRect(0, 0, 160, sh * 7);
+  g.fillStyle = "#f4f0e6";
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 6; c++) { g.beginPath(); g.arc(14 + c * 26 + (r % 2) * 13, 14 + r * 26, 4, 0, 6.3); g.fill(); }
+  const gr = g.createLinearGradient(0, 0, W, 0); for (let k = 0; k <= 6; k++) gr.addColorStop(k / 6, k % 2 ? "rgba(0,0,0,0.14)" : "rgba(255,255,255,0.08)");
+  g.fillStyle = gr; g.fillRect(0, 0, W, H); });
