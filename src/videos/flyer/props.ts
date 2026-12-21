@@ -52,7 +52,7 @@ const orvilleBust = () => ctex("fwOrvilleBust", 360, 460, (g) => { const gr = g.
   g.fillStyle = "#f0caa4"; g.beginPath(); g.ellipse(180, 190, 92, 108, 0, 0, 7); g.fill(); g.stroke();
   g.fillStyle = "#8e8a86"; g.beginPath(); g.ellipse(180, 118, 94, 52, 0, Math.PI, 0); g.lineTo(272, 150); g.quadraticCurveTo(230, 112, 180, 112); g.quadraticCurveTo(130, 112, 88, 150); g.closePath(); g.fill(); g.stroke();
   g.fillStyle = "#f0caa4"; for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(180 + sx * 94, 196, 14, 26, 0, 0, 7); g.fill(); g.stroke(); }
-  g.strokeStyle = "#6a6662"; g.lineWidth = 11; for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(180 + sx * 24, 160); g.lineTo(180 + sx * 62, 154); g.stroke(); }
+  g.strokeStyle = "#6a6662"; g.lineWidth = 11; for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(180 + sx * 24, 153); g.quadraticCurveTo(180 + sx * 46, 148, 180 + sx * 62, 160); g.stroke(); }
   g.fillStyle = "#120c16"; for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(180 + sx * 40, 184, 9, 12, 0, 0, 7); g.fill(); }
   g.fillStyle = "#8e8a86"; g.strokeStyle = "#120c16"; g.lineWidth = 7; g.beginPath(); g.moveTo(180, 222); g.quadraticCurveTo(120, 214, 110, 250); g.quadraticCurveTo(150, 246, 180, 238); g.quadraticCurveTo(210, 246, 250, 250); g.quadraticCurveTo(240, 214, 180, 222); g.closePath(); g.fill(); g.stroke();
   g.strokeStyle = "#120c16"; g.lineWidth = 7; g.beginPath(); g.moveTo(158, 266); g.quadraticCurveTo(180, 270, 202, 266); g.stroke(); });
@@ -279,13 +279,17 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     const rb = new THREE.BoxGeometry(0.34, 0.05, 0.012); rb.rotateZ(-0.78); rb.translate(w2 / 2 - 0.04, 0.12 + h2 - 0.06, -0.04); b.add(rb, blk);
     for (const sx of [-1, 1]) { const lp = new THREE.BoxGeometry(0.09, 0.05, 0.012); lp.rotateZ(sx * 0.7); lp.translate(w2 / 2 - 0.09 + sx * 0.05, 0.12 + h2 - 0.03 - sx * 0.02, -0.046); b.add(lp, blk); } b.add(new THREE.SphereGeometry(0.025, 8, 6).translate(w2 / 2 - 0.09, 0.12 + h2 - 0.03, -0.05), blk);
     for (const sx of [-1, 1]) { const tl = new THREE.BoxGeometry(0.035, 0.13, 0.01); tl.rotateZ(sx * 0.2); tl.translate(w2 / 2 - 0.09 + sx * 0.03, 0.12 + h2 - 0.12, -0.05); b.add(tl, blk); } }
-  if (kind === "propeller") { // a two-blade wooden aeroplane propeller standing on a post and a foot (round 3 g03): paddle blades, brass tips, an iron hub, the blades up and down, flat to the camera (-z)
-    const wd = lam("fwPropW", () => ({ map: planksHD(), color: "#a8743c" })), tip = M("fwPropTip", "#d8aa48"), hubM = M("fwPropHub", "#2c2a2c"), Hy = 1.05;
+  if (kind === "propeller") { // a two-blade wooden aeroplane propeller standing on a post and a foot (round 3 g03; Dec 21 quick fix: smooth varnished blades, laminations running along their length, a metal hub with a brass flange and bolts)
+    const wd = M("fwPropV", "#b87c3e"), lamin = M("fwPropL", "#8a5426"), tip = M("fwPropTip", "#d8aa48"), hubM = M("fwPropHub", "#3a3836"), Hy = 1.05;
     const sh = new THREE.Shape(); sh.moveTo(-0.045, 0.06); sh.lineTo(-0.085, 0.3); sh.lineTo(-0.115, 0.55); sh.lineTo(-0.075, 0.74); sh.lineTo(0.075, 0.74); sh.lineTo(0.115, 0.55); sh.lineTo(0.085, 0.3); sh.lineTo(0.045, 0.06); sh.closePath();
     const blade = () => new THREE.ExtrudeGeometry(sh, { depth: 0.04, bevelEnabled: false }).translate(0, 0, -0.02);
-    b.add(blade().rotateY(0.35).translate(0, Hy, 0), wd); b.add(blade().rotateZ(Math.PI).rotateY(0.35).translate(0, Hy, 0), wd);
-    for (const sy of [-1, 1]) b.add(B(-0.085, Hy + sy * 0.74 - 0.045, -0.03, 0.085, Hy + sy * 0.74 + 0.045, 0.03), tip);
-    b.add(new THREE.CylinderGeometry(0.1, 0.1, 0.14, 18).rotateX(Math.PI / 2).translate(0, Hy, 0), hubM); b.add(new THREE.ConeGeometry(0.075, 0.12, 14).rotateX(-Math.PI / 2).translate(0, Hy, -0.13), tip);
+    for (const k of [0, 1]) { const fin = (g: THREE.BufferGeometry) => { if (k) g.rotateZ(Math.PI); return g.rotateY(0.35).translate(0, Hy, 0); };
+      b.add(fin(blade()), wd);
+      for (const sx of [-0.05, -0.017, 0.017, 0.05]) b.add(fin(new THREE.BoxGeometry(0.007, 0.56, 0.044).translate(sx * (1 + 0.0), 0.4, 0)), lamin);
+      b.add(fin(new THREE.BoxGeometry(0.11, 0.035, 0.05).translate(0, 0.72, 0)), tip); }
+    b.add(new THREE.CylinderGeometry(0.075, 0.075, 0.1, 18).rotateX(Math.PI / 2).translate(0, Hy, 0), hubM);
+    for (const z of [-0.07, 0.07]) b.add(new THREE.CylinderGeometry(0.125, 0.125, 0.025, 20).rotateX(Math.PI / 2).translate(0, Hy, z), M("fwPropFl", "#8e9096"));
+    for (let i = 0; i < 6; i++) { const an = (i / 6) * Math.PI * 2; b.add(new THREE.SphereGeometry(0.014, 6, 5).translate(Math.cos(an) * 0.095, Hy + Math.sin(an) * 0.095, -0.088), hubM); }
     b.add(B(-0.05, 0, 0.04, 0.05, Hy - 0.08, 0.14), dark); b.add(B(-0.34, 0, -0.22, 0.34, 0.07, 0.22), oak); for (const sx of [-1, 1]) b.add(B(sx * 0.3 - 0.03, 0.07, -0.18, sx * 0.3 + 0.03, 0.12, 0.18), dark); }
   if (kind === "pen") { // a pen held at the nib (origin): a slim dark barrel rising toward +x and up at 55 degrees, a gold band, a pointed nib
     const rg = new THREE.CylinderGeometry(0.011, 0.014, 0.2, 8); rg.translate(0, 0.145, 0); rg.rotateZ(-(Math.PI / 2 - 0.96)); b.add(rg, M("fwPenB", "#c8302a"));

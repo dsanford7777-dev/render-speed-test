@@ -274,6 +274,7 @@ export function buildRoom(): RoomSet {
     if (front) b.add(B(ox + x - w / 2 + 0.03, 0, z - d / 2 - 0.02, ox + x + w / 2 - 0.03, y - 0.05, z - d / 2 + 0.04), M("hbDeskFront", "#9a6a42")); // a panelled front down to the floor
     if (front) for (const sx of [-1, 0, 1]) b.add(B(ox + x + sx * (w / 3) - w / 7, 0.14, z - d / 2 - 0.04, ox + x + sx * (w / 3) + w / 7, y - 0.2, z - d / 2 - 0.02), M("hbDeskInset", "#6a4426"));
     b.add(B(ox + x - w / 2, y - 0.05, z - d / 2, ox + x + w / 2, y, z + d / 2), m);
+    if (front) for (const sx of [-1, 1]) b.add(B(ox + x + sx * (w / 2 - 0.06), 0, z - d / 2 + 0.02, ox + x + sx * (w / 2 - 0.08), y - 0.05, z + d / 2 - 0.04), M("hbDeskFront", "#9a6a42")); // closed ends, so no knee space shows a foot from the side
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.add(B(ox + x + sx * (w / 2 - 0.08) - 0.05, 0, z + sz * (d / 2 - 0.1) - 0.05, ox + x + sx * (w / 2 - 0.08) + 0.05, y - 0.05, z + sz * (d / 2 - 0.1) + 0.05), m);
     b.add(B(ox + x - w / 2 + 0.05, 0.3, z + d / 2 - 0.08, ox + x + w / 2 - 0.05, y - 0.05, z + d / 2 - 0.04), m); b.build(R, true); };
   // ---- the post office: a panelled counter across the room, the pigeonhole case on the back wall, a stove-black safe ----
@@ -331,9 +332,17 @@ export function buildRoom(): RoomSet {
     for (const sx of [-1, 1]) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), new THREE.MeshBasicMaterial({ color: "#ffe090" })); m.scale.set(1, 1.7, 1); m.position.set(ox + sx * 0.3, 2.1, z1 - 0.1); R.add(m);
       const gl = new THREE.Mesh(new THREE.CircleGeometry(0.22, 20), new THREE.MeshBasicMaterial({ color: "#ffb860", transparent: true, opacity: 0.3, depthWrite: false })); gl.rotation.y = Math.PI; gl.position.set(ox + sx * 0.3, 2.1, z1 - 0.06); R.add(gl); } }
   // ---- today's elves' room: one long table with letters lying flat along it, a small decorated tree ----
-  { const R = dress.elves; desk(R, 0, 1.4, 5.6, 0.9, "#c8b090", DESK.y, true);
+  { const R = dress.elves; desk(R, 0, 1.15, 5.6, 1.65, "#c8b090", DESK.y, true); // a deep table (front edge z 0.32, back edge z 1.98) so a high camera sees tabletop, not its front, in the bottom third
     const b = new Batch();
-    for (const [x, z, n, yw] of [[-2.2, 1.25, 5, 0.2], [-1.45, 1.6, 3, -0.3], [-0.45, 1.15, 6, 0.15], [0.55, 1.55, 4, -0.2], [1.5, 1.2, 5, 0.35], [2.25, 1.6, 3, -0.1], [-1.0, 1.35, 2, 0.5], [0.0, 1.5, 2, -0.4], [1.0, 1.4, 2, 0.3]] as [number, number, number, number][]) for (let k = 0; k < n; k++) b.add(new THREE.BoxGeometry(0.24, 0.012, 0.15).rotateY(yw + (rr(k + x * 3) - 0.5) * 0.5).translate(ox + x, DESK.y + 0.006 + k * 0.013, z), lam("stEnvM" + (k % 4), () => ({ map: envTex(k % 4) })));
+    for (const [x, z, n, yw] of [[-1.05, 0.55, 4, 0.2], [-0.55, 0.78, 6, -0.3], [0.0, 0.55, 5, 0.15], [0.55, 0.8, 4, -0.2], [1.05, 0.6, 5, 0.35], [0.0, 1.02, 3, -0.4], [-1.0, 1.05, 3, 0.3], [1.0, 1.08, 3, -0.1], [-0.3, 1.2, 2, 0.5], [0.3, 1.16, 2, -0.3], [-1.9, 1.3, 5, 0.1], [1.9, 1.2, 4, -0.2], [-2.2, 0.6, 3, 0.3], [2.2, 0.7, 3, -0.3]] as [number, number, number, number][]) for (let k = 0; k < n; k++) b.add(new THREE.BoxGeometry(0.24, 0.012, 0.15).rotateY(yw + (rr(k + x * 3) - 0.5) * 0.5).translate(ox + x, DESK.y + 0.006 + k * 0.013, z), lam("stEnvM" + (k % 4), () => ({ map: envTex(k % 4) })));
+    // the back wall: a cork board of pinned children's letters under a pine garland with red bows (so the wall above the table is never bare)
+    { const zb = ROOM.z1 - 0.06, bx = ox + 0.15, by = 2.0;
+      b.add(B(bx - 1.45, by - 0.5, zb, bx + 1.45, by + 0.5, zb + 0.03), M("stCorkFrame", "#5a3a22")); b.add(B(bx - 1.4, by - 0.45, zb - 0.012, bx + 1.4, by + 0.45, zb + 0.032), M("stCork", "#c49a62"));
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 7; c++) { const k = r * 7 + c, jx = (rr(k * 1.7) - 0.5) * 0.06, jy = (rr(k * 2.9) - 0.5) * 0.05;
+        b.add(new THREE.BoxGeometry(0.3, 0.19, 0.012).rotateZ((rr(k + 5) - 0.5) * 0.22).translate(bx - 1.2 + c * 0.4 + jx, by - 0.28 + r * 0.28 + jy, zb - 0.02), lam("stEnvM" + (k % 4), () => ({ map: envTex(k % 4) })));
+        b.add(new THREE.SphereGeometry(0.018, 6, 5).translate(bx - 1.2 + c * 0.4 + jx, by - 0.28 + r * 0.28 + jy + 0.07, zb - 0.032), M("stPin" + (k % 3), ["#d8322a", "#2a4a8a", "#e0b030"][k % 3])); }
+      const gr = M("stTree", "#2e6a3a"); for (let k = 0; k < 15; k++) { const x = bx - 1.45 + k * 0.207; b.add(new THREE.SphereGeometry(0.1, 8, 6).scale(1.2, 0.8, 0.7).translate(x, by + 0.62 - Math.sin((k / 14) * Math.PI) * -0.0 + 0.04 * Math.sin(k * 1.9), zb - 0.02), gr); }
+      for (const k of [0, 7, 14]) { const x = bx - 1.45 + k * 0.207; b.add(new THREE.SphereGeometry(0.075, 8, 6).translate(x, by + 0.6, zb - 0.07), M("stBall0", "#d8322a")); } }
     // the tree: three stacked cones on a trunk in a red pot, baubles
     const tg = M("stTree", "#2e6a3a"); for (const [y, r, hh] of [[0.55, 0.55, 0.8], [0.95, 0.42, 0.7], [1.3, 0.28, 0.55]] as [number, number, number][]) b.add(new THREE.ConeGeometry(r, hh, 12).translate(ox - 2.4, y + hh / 2 - 0.1, 3.2), tg);
     b.add(new THREE.CylinderGeometry(0.2, 0.16, 0.3, 12).translate(ox - 2.4, 0.15, 3.2), M("stPot", "#b8322a"));

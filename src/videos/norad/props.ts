@@ -61,7 +61,7 @@ const caFlagTex = () => ctex("ndFlagCA", 380, 200, (g) => {
 export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "ore" | "logs" | "lamp" | "boulders" | "viewer" | "rug" | "trunk" | "bag" | "sack" | "pile" | "tub" | "stack" | "picket" | "split" | "phone" | "phoneOff" | "handset" | "phoneR" | "phoneROff" | "handsetR" | "notepad" | "ring" | "tear" | "blotter" | "deskx" | "calA" | "calB" | "marker" | "flagUS" | "flagCA";
 /** width (along local x) and height of each, for the framing measurements */
 export const FG_SIZE: Record<FgKind, [number, number]> = { bench: [1.6, 0.9], rail: [2.4, 1.0], barrel: [0.62, 0.9], crate: [0.62, 0.62], hydrant: [0.42, 0.78], hydrantOld: [0.4, 0.95],
-  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [1.3, 0.55], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45], rug: [3.0, 0.02], trunk: [0.7, 0.32], bag: [0.44, 0.38], sack: [0.6, 0.85], pile: [1.4, 0.5], tub: [0.62, 0.3], stack: [0.3, 0.12], picket: [2.4, 1.0], split: [3.0, 1.2], phone: [0.24, 0.16], phoneOff: [0.24, 0.12], phoneR: [0.24, 0.16], phoneROff: [0.24, 0.12], handsetR: [0.08, 0.22], handset: [0.08, 0.22], notepad: [0.12, 0.17], calA: [0.3, 0.36], calB: [0.3, 0.36], ring: [0.6, 0.3], tear: [0.03, 0.06], blotter: [0.5, 0.1], deskx: [2.0, 0.78], marker: [0.04, 0.04], flagUS: [1.0, 2.3], flagCA: [1.0, 2.3] };
+  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [1.3, 0.55], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45], rug: [3.0, 0.02], trunk: [0.7, 0.32], bag: [0.44, 0.38], sack: [0.6, 0.85], pile: [1.4, 0.5], tub: [0.62, 0.3], stack: [0.3, 0.12], picket: [2.4, 1.0], split: [3.0, 1.2], phone: [0.26, 0.18], phoneOff: [0.26, 0.12], phoneR: [0.26, 0.18], phoneROff: [0.26, 0.12], handsetR: [0.08, 0.22], handset: [0.08, 0.22], notepad: [0.12, 0.17], calA: [0.3, 0.36], calB: [0.3, 0.36], ring: [0.6, 0.3], tear: [0.03, 0.06], blotter: [0.5, 0.1], deskx: [2.0, 0.78], marker: [0.04, 0.04], flagUS: [1.0, 2.3], flagCA: [1.0, 2.3] };
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const cyl = (rt: number, rb: number, h: number, x: number, y: number, z: number, n = 16) => new THREE.CylinderGeometry(rt, rb, h, n).translate(x, y, z);
 
@@ -219,25 +219,24 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     const red = kind.endsWith("R") || kind === "phoneROff", base = kind.replace("R", "").replace("Off", "") + (kind.endsWith("Off") ? "Off" : ""); // a 1950s rotary desk telephone (origin on the desk top under
     // its middle, the dial facing local -z): a tapered body with a sloped front carrying the dial, the arched handset on its cradle
     // across the top; "handset" alone stands along local y (earpiece up)
-    const blk = red ? M("ndPhoneRed", "#c8222a") : M("ndPhone", "#34343c"), pale = M("ndPhoneP", "#9a9a9e");
+    const blk = red ? M("ndPhoneRed", "#c8222a") : M("ndPhone", "#2e2e36"), hsm = red ? M("ndHsRed", "#e43c40") : M("ndHsBlk", "#4c4c58"), pale = M("ndPhoneP", "#9a9a9e");
     const hsOld = (gg: Batch, m: THREE.Matrix4) => {
-      const bar = new THREE.CylinderGeometry(0.018, 0.018, 0.16, 10); bar.applyMatrix4(m); gg.add(bar, blk);
-      for (const sy of [-1, 1]) { const cup = new THREE.CylinderGeometry(0.03, 0.026, 0.05, 14); cup.rotateX(Math.PI / 2); cup.translate(0, sy * 0.085, -0.022); cup.applyMatrix4(m); gg.add(cup, blk); } };
+      const bar = new THREE.CylinderGeometry(0.019, 0.019, 0.16, 10); bar.applyMatrix4(m); gg.add(bar, hsm);
+      for (const sy of [-1, 1]) { const cup = new THREE.CylinderGeometry(0.03, 0.026, 0.05, 14); cup.rotateX(Math.PI / 2); cup.translate(0, sy * 0.085, -0.022); cup.applyMatrix4(m); gg.add(cup, hsm); } };
     if (base === "handset") hsOld(b, new THREE.Matrix4());
     else {
-      // body: a side profile (u = toward the front, y up) extruded across the width, softly bevelled
-      const sh = new THREE.Shape(); [[0.125, 0], [-0.125, 0], [-0.122, 0.05], [-0.09, 0.088], [0.0, 0.092], [0.045, 0.088], [0.115, 0.04]].forEach(([u, y], i) => (i ? sh.lineTo(u, y) : sh.moveTo(u, y)));
-      const bg = new THREE.ExtrudeGeometry(sh, { depth: 0.19, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.01, bevelSegments: 2, steps: 1 });
-      bg.translate(0, 0, -0.095); bg.rotateY(Math.PI / 2); b.add(bg, blk);
-      // the dial on the front slope, tipped up toward the viewer
-      const dial = new THREE.Mesh(new THREE.CircleGeometry(0.056, 28), new THREE.MeshLambertMaterial({ map: dialTex() }));
-      dial.position.set(0, 0.07, -0.085); dial.lookAt(0, 0.07 + 0.78, -0.085 - 0.62); g.add(dial);
-      b.add(B(-0.07, 0.0, -0.125, 0.07, 0.014, -0.115), pale); // a pale plate along the front foot (the card holder)
-      if (base === "phone") { // the handset lying across the top, arched, a cup at each end; the cradle's two pale posts
-        for (const sx of [-1, 1]) { b.add(cyl(0.032, 0.036, 0.05, sx * 0.095, 0.118, 0.03, 18), blk); b.add(B(sx * 0.095 - 0.02, 0.098, 0.0, sx * 0.095 + 0.02, 0.112, 0.06), pale); }
-        const arch = new THREE.CatmullRomCurve3([new THREE.Vector3(-0.095, 0.14, 0.03), new THREE.Vector3(-0.06, 0.168, 0.03), new THREE.Vector3(0, 0.178, 0.03), new THREE.Vector3(0.06, 0.168, 0.03), new THREE.Vector3(0.095, 0.14, 0.03)]);
-        b.add(new THREE.TubeGeometry(arch, 16, 0.013, 8, false), blk); }
-      else for (const sx of [-1, 1]) b.add(B(sx * 0.07 - 0.012, 0.094, 0.0, sx * 0.07 + 0.012, 0.128, 0.04), pale); } // the empty cradle: two pale prongs
+      // round 3: body = a side profile (u = toward the front, y up) extruded across the width, softly bevelled; the front slope is
+      // steep (about 45 degrees) and long enough for the whole dial, so the dial reads as a round dial from above and from the side
+      const sh = new THREE.Shape(); [[0.125, 0], [-0.125, 0], [-0.12, 0.055], [-0.08, 0.092], [-0.01, 0.1], [0.03, 0.098], [0.125, 0.012]].forEach(([u, y], i) => (i ? sh.lineTo(u, y) : sh.moveTo(u, y)));
+      const bg = new THREE.ExtrudeGeometry(sh, { depth: 0.26, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.008, bevelSegments: 2, steps: 1 });
+      bg.translate(0, 0, -0.13); bg.rotateY(Math.PI / 2); b.add(bg, blk);
+      // the dial whole on the front slope: a pale rim, a dark plate, a ring of pale finger holes (no slot line, no card holder)
+      const dial = new THREE.Mesh(new THREE.CircleGeometry(0.05, 32), new THREE.MeshLambertMaterial({ map: dialTex(), emissiveMap: dialTex(), emissive: new THREE.Color(0.3, 0.3, 0.3) }));
+      dial.position.set(0, 0.063, -0.085); dial.lookAt(0, 0.063 + 0.741, -0.085 - 0.671); g.add(dial);
+      if (base === "phone") { // the handset lying across the top like a dumbbell: a straight bar, a flared cup at each end (the ear and mouth cups)
+        for (const sx of [-1, 1]) b.add(cyl(0.034, 0.043, 0.06, sx * 0.088, 0.14, 0.0, 20), hsm);
+        b.add(cyl(0.019, 0.019, 0.176, 0, 0, 0, 12).rotateZ(Math.PI / 2).translate(0, 0.152, 0.0), hsm); }
+      else for (const sx of [-1, 1]) b.add(B(sx * 0.07 - 0.012, 0.094, -0.02, sx * 0.07 + 0.012, 0.128, 0.02), pale); } // the empty cradle: two pale prongs
   }
   if (kind === "ring") { // ring lines: three yellow arcs either side, a cartoon ring (the phone's centre at the origin, facing local -z)
     const y = M("ndRing", "#ffd23a");

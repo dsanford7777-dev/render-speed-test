@@ -1,6 +1,7 @@
 // The Plymouth props: the Rock (whole, its two halves, the halves together with the carved "1620"), an ox pair under a yoke, a
 // heavy timber carriage on spoked wheels, Faunce's carrying chair, the tools (hammer, mallet and chisel, screw jack, lever), a
-// stack of squared timbers and surveyor's stakes, the desk things (open book, inkwell, quill, candle), the doorstep slab.
+// stack of squared timbers and surveyor's stakes, the desk things (open book, inkwell, quill, candle), the doorstep slab, the
+// granite doorstep (a chunk of the Rock) and the chips knocked off it.
 // Local origin on the ground under the middle, front toward local -z. Rules: no ink line, nothing floats, wheels have all spokes.
 import * as THREE from "three";
 import { Batch, boxGeo, V, lam } from "../bridge/build";
@@ -12,7 +13,7 @@ import { rep } from "../bridge/paint";
 import { ROCK } from "./place";
 import { bookTex, carveTex, flagTex } from "./ppaint";
 
-export const PKINDS = ["rock", "rockTop", "rockChunk", "rockBot", "rock1620", "oxen", "cart", "sedan", "hammer", "mallet", "chisel", "jack", "lever", "timbers", "stakes", "desktop", "quill", "slab", "cap", "gull", "pebbles", "bucket", "rod", "drum", "flagp"] as const;
+export const PKINDS = ["rock", "seam", "rockTop", "rockChunk", "rockBot", "rock1620", "oxen", "cart", "sedan", "hammer", "mallet", "chisel", "jack", "lever", "timbers", "stakes", "desktop", "quill", "slab", "cap", "gull", "pebbles", "bucket", "rod", "drum", "flagp", "rockStep", "chips"] as const;
 export type PKind = typeof PKINDS[number];
 export const isPKind = (k: string): k is PKind => (PKINDS as readonly string[]).includes(k);
 
@@ -44,9 +45,11 @@ const rkField = (x: number, y: number, z: number) => {
   return Math.log(s) / RK.k; };
 /** distance along a direction from a point inside, to the surface */
 const rkHit = (ox: number, oy: number, oz: number, dx: number, dy: number, dz: number) => { let lo = 0, hi = 4; for (let i = 0; i < 20; i++) { const m = (lo + hi) / 2; if (rkField(ox + dx * m, oy + dy * m, oz + dz * m) < 0) lo = m; else hi = m; } return (lo + hi) / 2; };
+/** the broken face's roughness (metres): the same on the bottom half's top and the top half's underside, so they mate */
+const jagAt = (x: number, z: number) => 0.07 * Math.sin(x * 3.1 + 0.7) + 0.05 * Math.sin(z * 5.3 + x * 1.7) + 0.05 * (vn(x * 4, 0, z * 4) - 0.5) + 0.03 * (vn(x * 11 + 4, 0, z * 11) - 0.5);
 const rockGeo = (part: "whole" | "top" | "bot") => {
   const R = ROCK, g = new THREE.IcosahedronGeometry(1, 20), p = g.attributes.position as THREE.BufferAttribute, col: number[] = [];
-  const jag = (x: number, z: number) => 0.07 * Math.sin(x * 3.1 + 0.7) + 0.05 * Math.sin(z * 5.3 + x * 1.7) + 0.05 * (vn(x * 4, 0, z * 4) - 0.5) + 0.03 * (vn(x * 11 + 4, 0, z * 11) - 0.5);
+  const jag = jagAt;
   const cutS = new Map<number, number>(); // the section's radius along an azimuth at the split (cached per azimuth bucket)
   const sect = (px: number, pz: number) => { const az = Math.atan2(pz, px), key = Math.round(az * 400); let s = cutS.get(key); if (s === undefined) { s = rkHit(0, R.cut, 0, Math.cos(az), 0, Math.sin(az)); cutS.set(key, s); } return s; };
   const base = new THREE.Color("#8c8880"), fresh = new THREE.Color("#8e867a"), c = new THREE.Color();
@@ -118,11 +121,27 @@ export const buildPProp = (kind: PKind, w = 0): THREE.Group => {
   if (kind === "rockBot") rk(rockGeo("bot"));
   if (kind === "rockTop") rk(rockGeo("top"));
   if (kind === "rockChunk") { const t = rockGeo("top"); t.scale(1, 1.6, 1); t.translate(0, -0.1, 0); rk(t); } // the broken top half out in the town: a thick chunk, its fresh split face underneath
-  if (kind === "rock1620") { rk(rockGeo("bot")); const t = rockGeo("top"); t.translate(0, ROCK.cut + 0.005, 0); rk(t);
-    // the carved date on the front's smooth middle (w = digits cut so far, 0..4)
-    const n = Math.round(w || 4); if (n > 0) { const d = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.31), new THREE.MeshLambertMaterial({ map: carveTex(n), transparent: true, alphaTest: 0.3, polygonOffset: true, polygonOffsetFactor: -2 }));
-      const bg = rockGeo("bot"), bp = bg.attributes.position as THREE.BufferAttribute; let zf = 0; for (let i = 0; i < bp.count; i++) if (Math.abs(bp.getX(i)) < 0.25 && Math.abs(bp.getY(i) - 0.5) < 0.1) zf = Math.min(zf, bp.getZ(i));
-      d.position.set(0, 0.5, zf - 0.025); d.rotation.y = Math.PI; g.add(d); } }
+  if (kind === "seam") { // the 1880 cement joint: a pale bead round the Rock where the two halves meet, with a thin dark shadow line under it
+    // (origin as the Rock's; it follows the break's own roughness), so the line between the halves reads from every side
+    const pts: THREE.Vector3[] = [], low: THREE.Vector3[] = [];
+    for (let i = 0; i < 90; i++) { const az = (i / 90) * Math.PI * 2, r = rkHit(0, ROCK.cut, 0, Math.cos(az), 0, Math.sin(az)) - 0.012, x = r * Math.cos(az), z = r * Math.sin(az), y = ROCK.cut + jagAt(x, z) + 0.005;
+      pts.push(new THREE.Vector3(x, y, z)); low.push(new THREE.Vector3(x * 1.004, y - 0.045, z * 1.004)); }
+    const tube = (P: THREE.Vector3[], r: number, col: string) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P, true), 270, r, 6, true), M(col, col)); g.add(m); };
+    tube(pts, 0.016, "#34312c"); tube(low, 0.017, "#cdc7b7"); }
+  if (kind === "rock1620") { rk(rockGeo("bot")); const t = rockGeo("top"); t.translate(0, ROCK.cut + 0.005, 0); rk(t); g.add(buildPProp("seam", 0));
+    // the carved date on the front's flat middle, UNDER the joint (w = digits cut so far, 0..4): a decal with a recess look (ppaint.carveTex)
+    const n = Math.round(w || 4); if (n > 0) { const d = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 0.226), new THREE.MeshLambertMaterial({ map: carveTex(n), transparent: true, alphaTest: 0.3, polygonOffset: true, polygonOffsetFactor: -2 }));
+      const bg = rockGeo("bot"), bp = bg.attributes.position as THREE.BufferAttribute; let zf = 0; for (let i = 0; i < bp.count; i++) if (Math.abs(bp.getX(i)) < 0.3 && Math.abs(bp.getY(i) - 0.4) < 0.1) zf = Math.min(zf, bp.getZ(i));
+      d.position.set(0, 0.4, zf - 0.008); d.rotation.y = Math.PI; g.add(d); } }
+  if (kind === "rockStep") { // the doorstep: a rough block of the Rock's own granite (its top half, squashed to a step: flat worn top at 0.3 m, chipped edges,
+    // a pale fresh break low on its sides), same speckle as the Rock; origin on the ground under its middle, long side along x
+    const t = rockGeo("top"); t.scale(0.5, 0.85, 0.42); t.translate(0, -0.03, 0); rk(t); }
+  if (kind === "chips") { // fragments knocked off the Rock: w = 0 five lying on the ground around the origin (about 0.9 m across); w = 1 four in flight, a small
+    // fan rising from the origin (frozen mid-air, sparks off a hammer's strike)
+    const pts: [number, number, number, number][] = w ? [[-0.1, 0.06, 0.02, 0.026], [0.07, 0.15, -0.03, 0.03], [0.14, 0.26, 0.04, 0.022], [-0.04, 0.34, 0.0, 0.024]]
+      : [[-0.3, 0.02, 0.1, 0.05], [0.12, 0.02, -0.18, 0.038], [0.34, 0.02, 0.14, 0.045], [-0.12, 0.02, -0.3, 0.03], [0.02, 0.02, 0.22, 0.034]];
+    for (const [x, y, z, r] of pts) { const c = new THREE.IcosahedronGeometry(1, 0); c.scale(r * 1.4, r * 0.8, r); c.rotateY(x * 17 + z * 9); c.rotateZ(y * 11); c.translate(x, y, z);
+      const cp = c.attributes.position as THREE.BufferAttribute, col: number[] = []; for (let i = 0; i < cp.count; i++) col.push(0.5, 0.48, 0.45); c.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); rk(c); } }
   if (kind === "slab") { // the doorstep: a rough grey granite slab, its top worn flat, ragged ends
     const s = new THREE.BoxGeometry(1.25, 0.3, 0.62, 10, 3, 6), p = s.attributes.position as THREE.BufferAttribute;
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = y > 0.14 ? 0.01 : 0.05; p.setXYZ(i, x + (vn(x * 6, y * 6, z * 6) - 0.5) * k * 2, y + 0.15, z + (vn(x * 5 + 3, y * 5, z * 5) - 0.5) * k * 2); }
@@ -154,8 +173,12 @@ export const buildPProp = (kind: PKind, w = 0): THREE.Group => {
     } }
   if (kind === "hammer") { // a hand hammer (origin at the grip, handle along local x, head up at the +x end)
     b.add(cyl(0.018, 0.018, 0.34, 0, 0, 0, 8).rotateZ(Math.PI / 2).translate(0.12, 0, 0), oak); b.add(B(0.27, -0.03, -0.03, 0.33, 0.11, 0.03), iron); }
-  if (kind === "mallet") { b.add(cyl(0.018, 0.018, 0.3, 0, 0, 0, 8).rotateZ(Math.PI / 2).translate(0.1, 0, 0), oak); b.add(cyl(0.06, 0.06, 0.14, 0, 0, 0, 12).translate(0.27, 0.02, 0), dark); }
-  if (kind === "chisel") { b.add(cyl(0.012, 0.012, 0.2, 0, 0, 0, 6).rotateZ(Math.PI / 2).translate(0.1, 0, 0), iron); b.add(B(0.19, -0.012, -0.02, 0.24, 0.012, 0.02), iron); }
+  if (kind === "mallet") { // a stonecutter's mallet (origin at the grip, handle along local x, a big round wooden head standing on the +x end, two iron hoops)
+    b.add(cyl(0.022, 0.022, 0.36, 0, 0, 0, 8).rotateZ(Math.PI / 2).translate(0.15, 0, 0), oak);
+    b.add(cyl(0.085, 0.085, 0.22, 0, 0, 0, 14).translate(0.36, 0, 0), lam("plyMalletH", () => ({ map: planksHD(), color: "#b27a44" }))); for (const y of [-0.085, 0.085]) b.add(cyl(0.09, 0.09, 0.022, 0, 0, 0, 14).translate(0.36, y, 0), iron); }
+  if (kind === "chisel") { // a stone chisel (origin at the butt end, along local x, the cutting edge at +x): a bright steel shaft, a flared striking head, a flat wedge blade
+    const st = M("plyChisel", "#c4c8d0"); b.add(cyl(0.016, 0.016, 0.3, 0, 0, 0, 8).rotateZ(Math.PI / 2).translate(0.17, 0, 0), st); b.add(cyl(0.032, 0.02, 0.05, 0, 0, 0, 10).rotateZ(Math.PI / 2).translate(0.01, 0, 0), iron);
+    const bl = new THREE.BoxGeometry(0.1, 0.06, 0.012); bl.translate(0.37, 0, 0); b.add(bl, st); const tp = new THREE.ConeGeometry(0.03, 0.06, 4); tp.rotateZ(-Math.PI / 2); tp.scale(1, 1, 0.3); tp.translate(0.45, 0, 0); b.add(tp, M("plyChiselE", "#e8ecf2")); }
   if (kind === "jack") { // a screw jack (origin on the ground at its middle; w = how far the screw is wound out, m): a timber base, a squat iron
     // housing, a long bright threaded screw (thread rings), a crank bar through its head toward local +x, a timber pad on top
     const hi = M("plyJackH", "#6e7078"), sc = M("plyJackS", "#b8bcc6"), th = M("plyJackT", "#dfe2e8"), bar = M("plyJackB", "#5a4632"), e = w || 0, yt = 0.64 + e;
@@ -165,7 +188,7 @@ export const buildPProp = (kind: PKind, w = 0): THREE.Group => {
     b.add(cyl(0.085, 0.085, 0.07, 0, yt - 0.05, 0, 12), hi);
     b.add(cyl(0.022, 0.022, 1.12, 0, 0, 0, 7).rotateZ(Math.PI / 2).translate(0.38, yt - 0.05, 0), bar); b.add(new THREE.SphereGeometry(0.045, 8, 6).translate(0.94, yt - 0.05, 0), bar); b.add(new THREE.SphereGeometry(0.04, 8, 6).translate(-0.18, yt - 0.05, 0), bar);
     b.add(cyl(0.14, 0.14, 0.04, 0, yt + 0.02, 0, 14), hi); b.add(B(-0.17, yt + 0.04, -0.17, 0.17, yt + 0.24, 0.17), oak); }
-  if (kind === "lever") b.add(cyl(0.035, 0.045, 2.4, 0, 0, 0, 8).rotateZ(Math.PI / 2), oak); // a long wooden lever along local x (origin at its middle)
+  if (kind === "lever") { b.add(cyl(0.05, 0.062, 2.4, 0, 0, 0, 10).rotateZ(Math.PI / 2), oak); b.add(cyl(0.07, 0.055, 0.26, 0, 0, 0, 10).rotateZ(-Math.PI / 2).translate(1.2, 0, 0), iron); } // a long wooden lever along local x (origin at its middle), an iron-shod tip at +x
   if (kind === "timbers") { // squared timbers stacked in three layers on the sand, their ends toward the cameras' sides (along x)
     const L = w || 3.2; for (const [z, y] of [[-0.42, 0], [-0.14, 0], [0.14, 0], [0.42, 0], [-0.28, 0.26], [0, 0.26], [0.28, 0.26], [-0.14, 0.52], [0.14, 0.52]] as [number, number][]) b.add(B(-L / 2 + (y > 0.3 ? 0.2 : 0), y, z - 0.12, L / 2 - (y > 0.3 ? 0.1 : 0), y + 0.25, z + 0.12, 1), lam("plyTimber", () => ({ map: rep(planksHD(), 1, 0.3), color: "#a07850" }))); }
   if (kind === "stakes") { // three surveyor's stakes driven into the sand in a line along x, a white rag tied to each top

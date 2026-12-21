@@ -46,7 +46,23 @@ export const buildB47 = (ghost = false, bright = false): B47 => {
   // fuselage: nose at +16.5, tail cone at -16.5
   const fuse = lathe([[16.6, 0.02], [16.3, 0.6], [15.4, 1.05], [13.8, 1.3], [10, 1.42], [-6, 1.42], [-12, 1.1], [-15.5, 0.62], [-16.6, 0.3]], 28, 1.08);
   // ghost (a cut-away): the fuselage is a pale see-through shell so the bomb on its rack shows inside
-  if (ghost) { const gm = bright ? new THREE.MeshBasicMaterial({ color: "#a8c4e4", transparent: true, opacity: 0.34, depthWrite: false, side: THREE.DoubleSide }) : new THREE.MeshLambertMaterial({ color: "#d8e0ec", transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide }), gs = new THREE.Mesh(fuse, gm); gs.renderOrder = 4; G.add(gs); } else b.add(fuse, metal());
+  // (the plain ghost, used by the practice-mission picture: a clear blue tint, and below it the bay drawn as a lit outline box with a darker inside, the bomb in it)
+  if (ghost) { const gm = bright ? new THREE.MeshBasicMaterial({ color: "#a8c4e4", transparent: true, opacity: 0.34, depthWrite: false, side: THREE.DoubleSide }) : new THREE.MeshBasicMaterial({ color: "#86b0ea", transparent: true, opacity: 0.26, depthWrite: false, side: THREE.DoubleSide }), gs = new THREE.Mesh(fuse, gm); gs.renderOrder = 4; G.add(gs);
+    if (!bright) { // the bay: a box 1.4 wide, 0.95 tall, 5.4 long round the bomb on its rack; twelve amber edge bars and a darker, translucent inside
+      const hx = 0.7, y0 = -1.3, y1 = -0.35, z0 = -3.7, z1 = 1.7, bar = new THREE.MeshBasicMaterial({ color: "#ffd25a" }), ob = new THREE.Group(), r = 0.075;
+      const rod = (a: THREE.Vector3, z: THREE.Vector3) => { const d = z.clone().sub(a), l = d.length(), cy = new THREE.CylinderGeometry(r, r, l, 6); cy.translate(0, l / 2, 0); cy.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())); cy.translate(a.x, a.y, a.z); const m = new THREE.Mesh(cy, bar); m.layers.set(NOINK); ob.add(m); };
+      const C = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+      for (const x of [-hx, hx]) for (const y of [y0, y1]) rod(C(x, y, z0), C(x, y, z1));
+      for (const z of [z0, z1]) { rod(C(-hx, y0, z), C(hx, y0, z)); rod(C(-hx, y1, z), C(hx, y1, z)); rod(C(-hx, y0, z), C(-hx, y1, z)); rod(C(hx, y0, z), C(hx, y1, z)); }
+      const vol = new THREE.Mesh(new THREE.BoxGeometry(2 * hx, y1 - y0, z1 - z0).translate(0, (y0 + y1) / 2, (z0 + z1) / 2), new THREE.MeshBasicMaterial({ color: "#2e4272", transparent: true, opacity: 0.2, depthWrite: false, side: THREE.DoubleSide })); vol.renderOrder = 3; vol.layers.set(NOINK); ob.add(vol);
+      // the fuselage as a lit cage: a hoop every 1.6 m and eight long rails along the shell, so the whole body reads at night
+      { const ST: [number, number][] = [[16.6, 0.02], [16.3, 0.6], [15.4, 1.05], [13.8, 1.3], [10, 1.42], [-6, 1.42], [-12, 1.1], [-15.5, 0.62], [-16.6, 0.3]];
+        const rAt = (z: number) => { for (let i = 0; i < ST.length - 1; i++) { const [za, ra] = ST[i], [zb, rb] = ST[i + 1]; if (z <= za && z >= zb) return ra + (rb - ra) * ((za - z) / (za - zb)); } return 0.3; };
+        const cage = new THREE.MeshBasicMaterial({ color: "#d4e6ff" }), cr = 0.05;
+        for (let z = 15.0; z >= -15.2; z -= 1.6) { const h = new THREE.TorusGeometry(rAt(z), cr, 5, 28); h.scale(1, 1.08, 1); h.translate(0, 0, z); const m = new THREE.Mesh(h, cage); m.layers.set(NOINK); ob.add(m); }
+        for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2 + Math.PI / 8, pts: THREE.Vector3[] = []; for (let z = 16.2; z >= -16.2; z -= 1.35) { const rr = rAt(z); pts.push(new THREE.Vector3(Math.cos(a) * rr, Math.sin(a) * rr * 1.08, z)); }
+          const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, cr, 5), cage); m.layers.set(NOINK); ob.add(m); } }
+      G.add(ob); } } else b.add(fuse, metal());
   // the tandem bubble canopy (two seats in line, the third crewman in the nose) on top of the fore fuselage
   { const c = new THREE.SphereGeometry(1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2); c.scale(0.78, 0.82, 3.4); c.translate(0, 1.25, 11.6); b.add(c, glass());
     for (const z of [10.0, 11.6, 13.2]) { const fr = new THREE.TorusGeometry(0.8, 0.05, 6, 20, Math.PI); fr.scale(0.98, 1.02, 1); fr.translate(0, 1.25, z); b.add(fr, metalD()); } }
@@ -110,7 +126,7 @@ export const buildB47 = (ghost = false, bright = false): B47 => {
 /** the F-86 Sabre (about 11.4 m long, 11.3 m span): a round nose intake, a bubble canopy, low swept wings, a swept fin and
  *  tailplane; bare metal with yellow bands round the fin (a squadron's, no insignia) */
 export const buildF86 = (): { group: THREE.Group; keyPoints: () => THREE.Vector3[] } => {
-  const G = new THREE.Group(), b = new Batch();
+  const G = new THREE.Group(), b = new Batch(), metal = () => M("tyF86", "#56627a", DS); // a darker slate than the B-47's pale skin, so the fighter reads as its own aircraft
   b.add(lathe([[5.7, 0.62], [5.4, 0.72], [3.5, 0.78], [0, 0.8], [-3.6, 0.62], [-5.7, 0.42]], 24, 1.12), metal());
   { const lip = new THREE.TorusGeometry(0.6, 0.08, 8, 20); lip.translate(0, 0, 5.72); b.add(lip, M("tyLip", "#5a6068", DS)); const ins = new THREE.CircleGeometry(0.56, 20); ins.translate(0, 0, 5.6); b.add(ins, M("tyIntake", "#3a4048", DS)); }
   { const c = new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2); c.scale(0.5, 0.55, 1.25); c.translate(0, 0.78, 2.3); b.add(c, glass()); }
@@ -171,11 +187,11 @@ export const buildWingOut = (): THREE.Group => {
   const tip = new THREE.Group(), tb = new Batch(), zA = zlAt(xb), zB = ztAt(xb), hz = (zA + zB) / 2;
   tb.add(wing(xb, x1, zA, zB, zlAt(x1), ztAt(x1), 0.32), metal());
   { const ox = -10.6, oz = zlAt(ox) + 0.8; tb.add(new THREE.BoxGeometry(0.16, 0.8, 2.0).translate(ox, -0.4, oz - 0.6), metal()); pod(tb, ox, -0.9, oz, 4.0, 0.56, 1); }
-  { const jag = new THREE.Shape([new THREE.Vector2(0, 0), new THREE.Vector2(0.5, 0.5), new THREE.Vector2(0.9, 0), new THREE.Vector2(1.5, 0.6), new THREE.Vector2(2.0, 0.05), new THREE.Vector2(2.6, 0.55), new THREE.Vector2(3.0, 0), new THREE.Vector2(3.6, 0.4), new THREE.Vector2(5.2, 0)]);
+  { const jag = new THREE.Shape([new THREE.Vector2(0, 0), new THREE.Vector2(0.3, 1.4), new THREE.Vector2(0.6, 0.3), new THREE.Vector2(1.4, 0.7), new THREE.Vector2(1.55, 0.02), new THREE.Vector2(2.6, 1.9), new THREE.Vector2(2.8, 0.45), new THREE.Vector2(3.9, 0.9), new THREE.Vector2(4.25, 0.1), new THREE.Vector2(5.3, 0)]); // one ragged break edge: uneven bites of different widths and heights
     const jg = new THREE.ShapeGeometry(jag); jg.rotateY(Math.PI / 2); jg.translate(xb, 0.18, zB - 0.2); tb.add(jg, M("tyGash", "#4a4e56", DS)); }
   tb.build(tip, true);
-  const H = new THREE.Group(); H.position.set(xb, 0, hz); tip.position.set(-xb, 0, -hz); H.add(tip); H.rotation.set(-0.2, 0.1, 0.5); G.add(H);
-  const torn = new THREE.Group(), tr = new Batch(), sh = new THREE.Shape([new THREE.Vector2(-1.4, 0), new THREE.Vector2(-0.6, 1.4), new THREE.Vector2(0.1, 0.8), new THREE.Vector2(0.7, 1.6), new THREE.Vector2(1.5, 0)]);
+  const H = new THREE.Group(); H.position.set(xb, 0, hz); tip.position.set(-xb, 0, -hz); H.add(tip); H.rotation.set(-0.3, 0.12, 0.78); G.add(H);
+  const torn = new THREE.Group(), tr = new Batch(), sh = new THREE.Shape([new THREE.Vector2(-1.3, 0), new THREE.Vector2(-1.0, 0.95), new THREE.Vector2(-0.1, 1.25), new THREE.Vector2(0.9, 0.85), new THREE.Vector2(1.25, 0)]); // one bent panel peeled up
   { const g = new THREE.ShapeGeometry(sh); g.rotateX(-0.9); tr.add(g, M("tyTorn", "#d0d4da", DS)); tr.build(torn, true); torn.position.set(xb + 1.5, 0.2, zlAt(xb + 1.5) - 1.1); G.add(torn); }
   return G; };
 
@@ -219,11 +235,13 @@ export const buildSkiff = (): THREE.Group => {
   sh.holes.push(new THREE.Path([new THREE.Vector2(-0.87, -2.32), new THREE.Vector2(-0.92, 0.8), new THREE.Vector2(0, 2.42), new THREE.Vector2(0.92, 0.8), new THREE.Vector2(0.87, -2.32)]));
   const outer = new THREE.ExtrudeGeometry(sh, { depth: 0.75, bevelEnabled: false }); outer.rotateX(-Math.PI / 2); outer.scale(1, 1, -1); outer.translate(0, -0.3, 0); b.add(outer, wh);
   const bot = new THREE.ShapeGeometry(new THREE.Shape([new THREE.Vector2(-0.95, -2.4), new THREE.Vector2(0.95, -2.4), new THREE.Vector2(1.0, 0.8), new THREE.Vector2(0, 2.6), new THREE.Vector2(-1.0, 0.8)])); bot.rotateX(-Math.PI / 2); bot.scale(1, 1, -1); bot.translate(0, -0.29, 0); b.add(bot, wh);
-  b.add(new THREE.BoxGeometry(1.8, 0.03, 4.0).translate(0, 0.2, -0.3), M("tySkiffF", "#c8c4b4", DS));
-  b.add(new THREE.BoxGeometry(2.1, 0.1, 0.08).translate(0, 0.1, 0).scale(1, 1, 1), tr);
-  b.add(new THREE.BoxGeometry(1.9, 0.08, 0.36).translate(0, 0.5, 0.4), M("tySeat", "#8a6a48", DS));
+  { // the floorboards: a flat panel exactly the hull's inner outline (a box here stuck out through the narrowing bow); its shape y is -z so the bow lands at +z and the face looks up
+    const fl = new THREE.ShapeGeometry(new THREE.Shape([new THREE.Vector2(-0.87, 2.32), new THREE.Vector2(-0.92, -0.8), new THREE.Vector2(0, -2.42), new THREE.Vector2(0.92, -0.8), new THREE.Vector2(0.87, 2.32)])); fl.rotateX(-Math.PI / 2); fl.translate(0, 0.2, 0); b.add(fl, M("tySkiffF", "#c8c4b4", DS)); }
+  b.add(new THREE.TorusGeometry(0.2, 0.04, 6, 16).rotateX(Math.PI / 2).translate(0.05, 0.24, 1.1), M("tyRope", "#b89a5a", DS));                     // a coil of rope on the floor, forward
+  b.add(new THREE.BoxGeometry(0.34, 0.4, 0.17).translate(-0.5, 0.41, -1.6), M("tyFuel", "#b8302a", DS)); b.add(new THREE.BoxGeometry(0.1, 0.12, 0.1).translate(-0.4, 0.67, -1.6), M("tyFuelC", "#d8c84a", DS)); // a red fuel can aft
+  void tr;  // (no thwart: the standing room is clear)
   // the outboard on the transom
-  b.add(new THREE.BoxGeometry(0.4, 0.5, 0.55).translate(0, 0.75, -2.62), M("tyMotor", "#2e2e32", DS)); b.add(new THREE.BoxGeometry(0.12, 0.9, 0.14).translate(0, 0.1, -2.7), M("tyMotor", "#2e2e32", DS));
+  b.add(new THREE.BoxGeometry(0.4, 0.46, 0.5).translate(0, 0.7, -2.64), M("tyMotor", "#8a929a", DS)); b.add(new THREE.BoxGeometry(0.42, 0.08, 0.52).translate(0, 0.52, -2.64), M("tyMotorB", "#c8382a", DS)); b.add(new THREE.BoxGeometry(0.12, 0.9, 0.14).translate(0, 0.1, -2.72), M("tyMotorS", "#4a4e54", DS));
   b.build(G, true);
   // the hull's open top: hide the extrude's top cap by a darker inside floor already; ink is fine
   return G; };

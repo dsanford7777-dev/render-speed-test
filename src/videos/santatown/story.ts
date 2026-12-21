@@ -2,7 +2,7 @@
 // caption group starts, so re-timing the voice re-times the shots. Sets are in place.ts; in each, cameras mostly sit on the -z
 // side looking toward +z (world +x is screen LEFT).
 import type { Expr } from "../bridge/toon";
-import { V3, FPS, Wd, Vg, Rm, groundY, SetKey } from "./place";
+import { V3, FPS, Wd, Vg, Rm, SET, groundY, SetKey } from "./place";
 import { TOTAL, words, wordAt } from "./timeline";
 import { groupWords } from "../shared/capgroup";
 import { SHAKE } from "../shared/shake";
@@ -224,7 +224,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = move({ pos: Rm(0.0, 1.5, -5.0), look: Rm(0.25, 1.05, 0.0) }, { pos: Rm(0.0, 1.5, -4.6), look: Rm(0.25, 1.05, 0.0) }, f, s.a, s.b);
     return { light: "po", dof: 0.04, focus: add(M0, 0, 1.5, 0), cam,
       people: [P("martin", M0, "smile", 0, { side: { phase: 0, mirror: false, stand: true, carry: hand } })],
-      fg: [{ kind: "wdesk", p: D, s: 1.2 }, { kind: "quill", p: hand }, { kind: "stack", p: add(D, 0.26, top, -0.05), s: 1.2 }, { kind: "pile", p: Rm(0.45, 0, -1.0), w: 1.05 }, { kind: "pile", p: Rm(-0.55, 0, -0.8), w: 0.9 }],
+      fg: [{ kind: "wdesk", p: D, s: 1.2 }, { kind: "quill", p: add(D, -0.112, top + 0.006, -0.2) }, { kind: "stack", p: add(D, 0.26, top, -0.05), s: 1.2 }, { kind: "pile", p: Rm(0.45, 0, -1.0), w: 1.05 }, { kind: "pile", p: Rm(-0.55, 0, -0.8), w: 0.9 }],
       cards: [{ kind: "letter", p: add(D, -0.1, top + 0.004, -0.2), spin: 0, s: 1, flat: true }],
       subjects: [["Martin", add(M0, 0, 1.55, 0), 0.25]] }; },
   // Then Ripley's Believe It or Not put the little post office in newspapers nationwide.: a man in an overcoat and fedora reads
@@ -234,7 +234,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const h = held(cam, R0, "news", 1.03, 1.05);
     return { light: "village", dof: 0.04, focus: head(R0), cam,
       people: [P("reader", R0, "beam", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
-      fg: [{ ...fgAt(cam, "hydrant", 2.5, 0.42), s: 0.6 }, { ...fgAt(cam, "sack", 2.4, -0.4), s: 0.6 }],
+      fg: [{ ...fgAt(cam, "hydrant", 2.5, 0.42), s: 0.6 }, { ...fgAt(cam, "sack", 2.4, -0.25), s: 0.6 }],
       subjects: [["the reader", head(R0), 0.25], ["the newspaper", h.card.p, 0.05]] }; },
   // Letters poured in, plus cards sent just for the Santa Claus postmark.: the post office swamped, from a high angle on his right: heaps of
   // envelopes rising on the counter and on the floor, mail sacks in front, Martin behind it holding up a card, delighted (the pill SANTA CLAUS POSTMARK)
@@ -244,26 +244,26 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "po", dof: 0.04, focus: head(Mt), cam,
       people: [P("martin", Mt, "beam", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
       fg: [{ kind: "pile", p: Rm(-1.0, 1.05, 1.25), w: 1.3 }, { kind: "sackSpill", p: Rm(0.95, 1.05, 1.45), w: 1.0, yaw: 0.0 },
-        { kind: "pile", p: Rm(-0.1, 0, 0.1), w: 2.2 }, { kind: "sack", p: Rm(-0.85, 0, 0.8), yaw: 0.6 }, { kind: "sack", p: Rm(0.6, 0, 0.95), yaw: -0.4 }, { kind: "sackSpill", p: Rm(-0.1, 0, -0.5), w: 1.2, yaw: 0.2 }],
+        { kind: "pile", p: Rm(-0.45, 0, 0.05), w: 1.7 }, { kind: "sack", p: Rm(-0.85, 0, 0.8), yaw: 0.6 }, { kind: "sack", p: Rm(0.65, 0, 1.0), yaw: -0.4 }, { kind: "sackSpill", p: Rm(0.35, 0, -0.3), w: 1.2, yaw: 0.2 }],
       subjects: [["Martin", head(Mt), 0.25], ["the card", h.card.p, 0.05]] }; },
   // In 1931, with mail piling up,: the Washington office with its flag: the Postmaster General behind his desk between heaps of
   // letters, weary
-  y1931: (s, f) => { const M = Vg(3.0, PORCH, 6.5);
-    const cam = move({ pos: Vg(-3.6, 1.3, -1.2), look: Vg(0.3, 0.9, 5.4) }, { pos: Vg(-3.2, 1.3, -0.6), look: Vg(0.3, 0.9, 5.4) }, f, s.a, s.b);
-    const sk = (x: number, z: number, y0: number, yaw = 0, sc = 1.4): { kind: string; p: V3; yaw: number; s: number } => ({ kind: "sack", p: Vg(x, y0, z), yaw, s: sc });
-    return { light: "village", dof: 0.03, focus: Vg(0.2, 0.9, 5.0), cam,
-      people: [P("martin", M, "weary", 0.3, { y0: PORCH, heading: PI })],
-      fg: [sk(-1.0, 6.5, PORCH, 0.3), sk(-0.1, 6.7, PORCH, 1.0), sk(0.9, 6.4, PORCH, 0.2), sk(-0.55, 6.6, PORCH + 0.8, 0.7), sk(0.4, 6.6, PORCH + 0.8, 0.1), sk(-0.1, 6.7, PORCH + 1.5, 0.4),
-        sk(-0.9, 4.4, 0, 0.5), sk(0.2, 4.2, 0, 0.9), sk(1.3, 4.6, 0, 0.3), sk(-0.3, 4.4, 0.8, 0.6),
-        { kind: "pile", p: Vg(-0.9, 0, 2.2), w: 2.0 }, { kind: "pile", p: Vg(1.5, 0, 3.0), w: 1.6 }, { kind: "pile", p: Vg(-1.5, 0, 1.7), w: 1.5 }, { kind: "sackSpill", p: Vg(0.2, 0, 2.4), w: 1.4, yaw: 0.2 }],
-      subjects: [["the sacks", Vg(0.2, 1.2, 4.6), 0.3], ["the postmaster", head(M), 0.25]] }; },
+  y1931: (s, f) => { const M = Vg(-0.1, 0, 2.5);
+    const cam = move({ pos: Vg(0.2, 1.0, -3.7), look: Vg(0.0, 2.45, 8) }, { pos: Vg(0.15, 1.0, -3.2), look: Vg(0.0, 2.45, 8) }, f, s.a, s.b);
+    const sk = (x: number, z: number, yaw = 0, sc = 1.15): { kind: string; p: V3; yaw: number; s: number } => ({ kind: "sack", p: Vg(x, 0, z), yaw, s: sc });
+    return { light: "village", dof: 0.03, focus: head(M), cam,
+      people: [P("martin", M, "weary", 0.3, { heading: PI })],
+      fg: [sk(0.95, 3.6, 0.15), sk(1.2, 4.3, -0.2), sk(0.75, 4.9, 0.3), sk(-0.95, 3.6, -0.15), sk(-1.2, 4.3, 0.2), sk(-0.75, 4.9, -0.3),
+        { kind: "pile", p: Vg(0.7, 0, 0.9), w: 1.0 }, { kind: "pile", p: Vg(-0.8, 0, 1.0), w: 1.0 }, { kind: "sackSpill", p: Vg(0.5, 0, 2.0), w: 0.9, yaw: 0.2 }, { kind: "sackSpill", p: Vg(-0.8, 0, 2.1), w: 0.8, yaw: -0.3 }, { kind: "pile", p: Vg(0.0, 0, 0.2), w: 1.1 }],
+      wholes: [["the board", Vg(-1.6, 2.98, 5.3), Vg(1.6, 3.5, 5.4)]],
+      subjects: [["the sacks", Vg(1.9, 0.6, 4.6), 0.3], ["the postmaster", head(M), 0.25]] }; },
   // ...the Postmaster General, Walter Brown, announced the name would change to something more commonplace.: Brown by the flag
   // holds up his announcement, stern; then a closer angle
   brown: (s, f) => { const B0 = Rm(0.1, 0, 2.6), cut = innerCuts("brown")[0], late = f >= cut;
-    const cam = late ? std({ a: cut, b: s.b }, f, B0, 0.3, 3.0, 0.2, 1.3) : std({ a: s.a, b: cut }, f, B0, 0.5, 3.8);
-    const h = held(cam, B0, "letter", HOLD - 0.1);
-    return { light: "office", noPic: late, closeup: late, dof: 0.04, focus: head(B0), cam,
-      people: [P("brown", B0, "firm", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
+    const cam = late ? orbit({ a: cut, b: s.b }, f, B0, 4.2, -38, -32, 1.15, 1.2, 46, 1.05) : orbit({ a: s.a, b: cut }, f, B0, 3.6, -16, -22, 1.9, 1.8, 46, 1.13);
+    const h = held(cam, B0, "letter", 1.02);
+    return { light: "office", noPic: true, closeup: late, dof: 0.04, focus: head(B0), cam,
+      people: [P("brown", B0, "firm", 0, { heading: PI - (((late ? -35 : -19) * PI) / 180), hw: h.hw })], cards: [h.card], grips: h.grips,
       subjects: [["Brown", head(B0), 0.25], ["the announcement", h.card.p, 0.05]] }; },
   // Indiana fought back. Its senator, James Watson, the Senate majority leader, went straight to him.: Watson (light grey suit)
   // strides in from screen left toward Brown behind his desk; Brown looks up, nervous (the pill JAMES WATSON / senate majority leader)
@@ -281,7 +281,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "office", dof: 0.04, focus: x.card.p, cam,
       people: [P("watson", Wt, "firm", -0.3, { heading: PI, hw: [x.a] }), P("brown", B0, "nervous", 0.3, { heading: PI, hw: [x.b] })], cards: [x.card], grips: [x.a, x.b],
       subjects: [["Watson", head(Wt), 0.25], ["Brown", head(B0), 0.25], ["the paper", x.card.p, 0.05]] }; },
-  // Protest letters piled up, and the Post Office backed down.: Brown behind his desk buried in heaps of letters, sacks and a heap
+  // Protest letters piled up, and the Post Office backed down.: Brown behind his desk buried in heaps of letters and a heap
   // on the floor in front, weary
   protest: (s, f) => { const B0 = Rm(0, 0, 2.25), N = Rm(0.0, 0.795, 1.62);
     const cam = move({ pos: Rm(-1.5, 3.1, -2.5), look: Rm(0.0, 0.7, 2.0) }, { pos: Rm(-1.3, 3.0, -2.0), look: Rm(0.0, 0.7, 2.0) }, f, s.a, s.b);
@@ -289,44 +289,53 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "office", dof: 0.04, focus: head(B0), cam,
       people: [P("brown", B0, "weary", 0, { heading: PI, hw })], cards: [{ kind: "struck", p: N, spin: Math.PI + 0.3, s: 2.6, flat: true }], grips: hw,
       fg: [{ kind: "pile", p: Rm(-1.0, 0.78, 1.55), w: 1.1 }, { kind: "pile", p: Rm(1.05, 0.78, 1.6), w: 1.0 }, { kind: "pile", p: Rm(-0.75, 0.78, 2.0), w: 0.8 }, { kind: "pile", p: Rm(0.8, 0.78, 2.0), w: 0.7 },
-        { kind: "sack", p: Rm(1.0, 0, 2.7), yaw: -0.4, s: 1.3 }, { kind: "sack", p: Rm(-1.0, 0, 2.7), yaw: 0.5, s: 1.3 },
         { kind: "pile", p: Rm(-0.3, 0, 0.5), w: 2.2 }],
       subjects: [["Brown", head(B0), 0.25], ["the notice", N, 0.05]] }; },
   // Santa Claus kept its name, and the letters never stopped.: seen from the street's left side, close, in profile on the post office
   // porch: Martin in the doorway hands a stack of letters to the mail carrier; mail sacks and spilled letters in the foreground (the pill NAME KEPT)
-  kept: (s, f) => { const M = Vg(-0.62, PORCH, 7.3), C = Vg(0.38, PORCH, 7.3), mid = add(L3(M, C, 0.5), 0, 0.98, 0);
-    const cam = move({ pos: Vg(0.6, 1.3, 3.2), look: Vg(-0.12, 1.4, 7.3) }, { pos: Vg(0.5, 1.3, 3.5), look: Vg(-0.12, 1.4, 7.3) }, f, s.a, s.b);
+  kept: (s, f) => { const M = Vg(-0.55, PORCH, 7.3), C = Vg(0.36, PORCH, 7.3), mid = add(L3(M, C, 0.5), 0, 0.98, 0);
+    const cam = move({ pos: Vg(0.6, 1.3, 3.2), look: Vg(-0.12, 1.52, 7.3) }, { pos: Vg(0.5, 1.3, 3.5), look: Vg(-0.12, 1.52, 7.3) }, f, s.a, s.b);
     return { light: "village", dof: 0.03, focus: mid, cam,
       people: [P("martin", M, "beam", 0, { y0: PORCH, side: { phase: 0, mirror: false, stand: true, carry: mid } }), P("carrier", C, "smile", 0, { y0: PORCH, side: { phase: 0, mirror: true, stand: true, carry: mid } })],
-      fg: [{ kind: "stack", p: mid, s: 1.6 }, { kind: "sack", p: Vg(0.5, PORCH, 6.55), yaw: 0.5, s: 0.62 }, { kind: "sackSpill", p: Vg(-0.1, PORCH, 6.3), w: 0.8, yaw: 0.2 }, { kind: "sack", p: Vg(-0.55, PORCH, 6.6), yaw: 0.9, s: 0.62 }],
+      fg: [{ kind: "stack", p: mid, s: 1.6 }, { kind: "sack", p: Vg(0.36, PORCH, 6.55), yaw: 0.3, s: 0.75 }, { kind: "sackSpill", p: Vg(-0.1, PORCH, 6.3), w: 0.8, yaw: 0.2 }, { kind: "sack", p: Vg(-0.4, PORCH, 6.7), yaw: 0.0, s: 0.75 }],
       subjects: [["the postmaster", head(M), 0.25], ["the carrier", head(C), 0.25], ["the letters", mid, 0.1]] }; },
   // Today, volunteer elves answer every letter that reaches the town, more than 20,000 a year.: today's letter room: two volunteers
   // at tables of letters, one reading a child's letter, one holding up an envelope; then closer on the reader
   // (the pill 20,000+ / letters a year)
-  elves: (s, f) => { const E0 = Rm(1.15, 0, 2.3), E1 = Rm(0.0, 0, 2.3), E2 = Rm(-1.15, 0, 2.3), cut = innerCuts("elves")[0], late = f >= cut, mid = L3(E1, E2, 0.5);
-    const cam = late ? std({ a: cut, b: s.b }, f, mid, 0.0, 4.4, 0.25, 1.2)
-      : move({ pos: Rm(0.0, 1.6, -4.2), look: Rm(0.0, 1.2, 2.3) }, { pos: Rm(0.0, 1.6, -3.9), look: Rm(0.0, 1.2, 2.3) }, f, s.a, cut);
-    const h0 = held(cam, E0, "env", HOLD), h1 = held(cam, E1, "kid", HOLD - 0.06), h2 = held(cam, E2, "kid", HOLD - 0.06);
-    const hs = late ? [h1, h2] : [h0, h1, h2];
-    return { light: "elves", dof: 0.04, focus: head(E1), cam,
-      people: [...(late ? [] : [P("elf3", E0, "beam", -0.2, { heading: PI, hw: h0.hw })]), P("elf1", E1, "smile", 0, { heading: PI, hw: h1.hw }), P("elf2", E2, "beam", 0.2, { heading: PI, hw: h2.hw })],
-      cards: hs.map((h) => h.card), grips: hs.flatMap((h) => h.grips),
-      subjects: [["the volunteer", head(E1), 0.25], ["the volunteer", head(E2), 0.25], ["the child's letter", h1.card.p, 0.05]] }; },
+  elves: (s, f) => { const cut = innerCuts("elves")[0], late = f >= cut, TB = 0.78;
+    // round 3: a high camera looking down on the long table (letters and envelopes fill the bottom of the frame); each volunteer writes a
+    // reply (pen in hand, a reply sheet in front, a finished stack beside it); the table is deep so its front edge is out of frame
+    const E1 = Rm(0.32, 0, 2.06), E2 = Rm(-0.32, 0, 2.06);
+    const cam = late ? move({ pos: Rm(-0.32, 2.5, -0.95), look: Rm(-0.32, 1.5, 2.06) }, { pos: Rm(-0.32, 2.45, -0.8), look: Rm(-0.32, 1.5, 2.06) }, f, cut, s.b)
+      : move({ pos: Rm(-0.08, 2.5, -1.4), look: Rm(-0.08, 1.3, 2.06) }, { pos: Rm(-0.08, 2.45, -1.2), look: Rm(-0.08, 1.3, 2.06) }, f, s.a, cut);
+    const writer = (E: V3, outer: number) => { const S = add(E, 0, TB + 0.012, -0.38), N = add(S, -0.03, 0.007, -0.02), W = add(N, 0, 0.185, 0.118), K = add(E, outer * 0.34, TB, -0.34);
+      return { S, N, hw: [W, add(K, 0, 0.2, 0)] as V3[], K }; };
+    const w1 = writer(E1, 1), w2 = writer(E2, 1);
+    // the closer angle (after "that reaches") holds only the glasses volunteer, centred, so nobody is cut by the edge and the hats clear the pill
+    const two = !late;
+    return { light: "elves", dof: 0.04, focus: head(E2), cam,
+      people: [...(two ? [P("elf1", E1, "smile", 0, { heading: PI, hw: w1.hw })] : []), P("elf2", E2, "beam", 0.2, { heading: PI, hw: w2.hw })],
+      cards: [...(two ? [{ kind: "letter" as const, p: w1.S, spin: 0.12, s: 1.5, flat: true }] : []), { kind: "letter", p: w2.S, spin: -0.1, s: 1.5, flat: true }],
+      fg: [...(two ? [{ kind: "pen", p: w1.N, s: 1 }, { kind: "stack", p: w1.K, s: 1.3 }] : []), { kind: "pen", p: w2.N, s: 1 }, { kind: "stack", p: w2.K, s: 1.3 },
+        { kind: "pile", p: Rm(0.6, TB, 0.75), w: 1.0 }, { kind: "pile", p: Rm(-0.65, TB, 0.7), w: 0.9 }],
+      subjects: [...(two ? [["the volunteer", head(E1), 0.25] as [string, V3, number]] : []), ["the volunteer", head(E2), 0.25]] }; },
   // So the Post Office made this town pick a new name, nearly took it away...: today's mail carrier walks along the snowy street
   // with a tub of letters toward the post office; ...and still delivers Santa's mail there.: at the post office's walk he turns
   // to us with the tub, smiling
-  still: (s, f) => { const cut = innerCuts("still")[0], late = f >= cut;
-    if (!late) { const u = u01({ a: s.a, b: cut }, f), C = Vg(-1.5 + 1.3 * u, 0, 2.2), tub = add(C, 0.4, 0.92, -0.05);
-      const cam = move({ pos: Vg(0.0, 1.5, -1.8), look: Vg(0.0, 1.26, 2.2) }, { pos: Vg(0.0, 1.5, -1.6), look: Vg(0.0, 1.26, 2.2) }, f, s.a, cut);
+  still: (s, f) => { const cut = innerCuts("still")[0], late = f >= cut, SS = 1.1;
+    // round 3: a canvas mail sack slung over his shoulder (hanging behind him, its tied neck held in his hands at the shoulder), no tub;
+    // a wider lens that half-follows him along the street, so the whole bag stays in frame and the U.S. MAIL board is never cut
+    if (!late) { const u = u01({ a: s.a, b: cut }, f), C = Vg(-1.15 + 1.05 * u, 0, 2.2), K = add(C, -0.33, 0.72, 0.4), nk = add(K, 0, 0.7 * SS * 0.62, 0), cx = 0.5 * (C[0] - SET.village[0]) + 0.05;
+      const cam = move({ pos: Vg(cx, 1.5, -1.8), look: Vg(cx, 1.5, 2.2), fov: 58 }, { pos: Vg(cx, 1.5, -1.6), look: Vg(cx, 1.5, 2.2), fov: 58 }, f, s.a, cut);
       return { light: "today", dof: 0.03, focus: head(C), cam,
-        people: [P("carrier", C, "smile", 0, { side: { phase: ph(f), mirror: false, carry: add(tub, 0.18, 0.2, -0.17), carry2: add(tub, -0.18, 0.2, -0.17) } })],
-        fg: [{ kind: "tub", p: tub }],
+        people: [P("carrier", C, "smile", 0, { side: { phase: ph(f), mirror: false, carry: nk } })],
+        fg: [{ kind: "sackSling", p: K, s: SS }],
         subjects: [["the carrier", head(C), 0.25]] }; }
-    const C = Vg(-2.8, 0, 4.4), cam = std({ a: cut, b: s.b }, f, C, 0, 3.8, 0.3);
-    const tz = add(C, 0, 0.88, -0.3);
+    const C = Vg(-2.8, 0, 4.4), cam = std({ a: cut, b: s.b }, f, C, 0, 3.8, 0.3, 1.2);
+    const K = add(C, -0.36, 0.72, 0.42), nk = add(K, 0, 0.7 * SS * 0.62, 0);
     return { light: "today", dof: 0.03, focus: head(C), cam,
-      people: [P("carrier", C, "beam", 0, { heading: PI, hw: [add(tz, 0.31, 0.2, 0), add(tz, -0.31, 0.2, 0)] })], grips: [add(tz, 0.31, 0.2, -0.17), add(tz, -0.31, 0.2, -0.17)],
-      fg: [{ kind: "tub", p: tz }],
+      people: [P("carrier", C, "beam", 0, { heading: PI, hw: [nk, add(C, 0.24, 0.82, 0)] })],
+      fg: [{ kind: "sackSling", p: K, s: SS }],
       subjects: [["the carrier", head(C), 0.25]] }; },
   // Did you ever write a letter to Santa?: the carrier on the street turns to us, smiling (the end card:
   // the mascot walks in at the left and smacks Subscribe; the carrier right of middle in front of a house down the street (no
@@ -340,7 +349,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
 
 /** framing trims from the local framing check: dx slides the camera sideways (metres, + = to its right), dy moves only its
  *  aim up or down, z widens the lens */
-const TRIM: Record<string, { dx?: number; dy?: number; z?: number; like?: string[] }> = {};
+const TRIM: Record<string, { dx?: number; dy?: number; z?: number; like?: string[] }> = { kept: { dx: 0.12 } };
 const trim = (st: St3, g: string): St3 => { const t = TRIM[g]; if (!t) return st; const c = st.cam, r = camRight(c), dx = t.dx ?? 0;
   const pos = add(c.pos, r[0] * dx, 0, r[2] * dx), look = add(c.look, r[0] * dx, t.dy ?? 0, r[2] * dx);
   return { ...st, cam: { ...c, pos, look, fov: c.fov * (t.z ?? 1) }, likeOk: [...(st.likeOk ?? []), ...(t.like ?? [])] }; };

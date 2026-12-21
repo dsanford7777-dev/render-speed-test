@@ -24,4 +24,4 @@
 | 20 | duke | 1505-1639 | 0:50.2-0:54.7 | moves, whip | In 2004, a retired pilot's radiation detectors found unusual radiation in the sound. |
 | 21 | minerals | 1640-1698 | 0:54.7-0:56.6 | moves | The Air Force traced it to natural minerals. |
 | 22 | still | 1699-1755 | 0:56.6-0:58.5 | moves | Dud or not, it's still down there. Should they |
-| 23 | end | 1756-1900 | 0:58.5-1:03.4 | moves, whip | dig it up, or leave it alone? |
+| 23 | end | 1756-1900 | 0:58.5-1:03.4 | still, whip | dig it up, or leave it alone? |

@@ -16,7 +16,7 @@ const noInk = <O extends THREE.Object3D>(o: O) => { o.traverse((c) => c.layers.s
 
 export type RoomKind = "parlor" | "news" | "school" | "home" | "hall" | "back";
 export const ROOM_KINDS: RoomKind[] = ["parlor", "news", "school", "home", "hall", "back"];
-export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; plain: THREE.Group; lamp: THREE.PointLight; win: THREE.PointLight };
+export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; plain: THREE.Group; lamp: THREE.PointLight; win: THREE.PointLight; garland: THREE.Mesh; hallTable: THREE.Group };
 
 /** one room: plaster walls over a wood wainscot, a plank floor, a ceiling, tall windows on the +x wall (screen left), a
  *  panelled door on the -x wall (screen right); the hall and backstage dressings hang drapes over the walls */
@@ -106,6 +106,8 @@ export function buildRoom(): RoomSet {
       b.add(B(ox + px - 0.3, 0.38, pz - 0.6, ox + px + 0.3, 0.42, pz - 0.36), pw); for (const sx of [-1, 1]) b.add(B(ox + px + sx * 0.26 - 0.02, 0, pz - 0.58, ox + px + sx * 0.26 + 0.02, 0.38, pz - 0.38), pi); }
     b.build(R, true); }
   // ---- the family's living room at Christmas: a sofa, a decorated tree, a garland, a side lamp, a rug ----
+  let garland!: THREE.Mesh;
+  const hallTable = new THREE.Group();
   { const R = dress.home, b = new Batch();
     const sofa = M("vgSofa", "#4a6a8a"), cush = M("vgCush", "#5a7a9a");
     b.add(B(ox - 2.4, 0.08, z1 - 1.0, ox + 0.4, 0.45, z1 - 0.15), sofa); b.add(B(ox - 2.4, 0.45, z1 - 0.4, ox + 0.4, 1.05, z1 - 0.15), sofa);
@@ -124,11 +126,21 @@ export function buildRoom(): RoomSet {
     frame(R, b, -1.0, 2.2, 0.9, 0.65);
     rug(b, 0, 1.0, 3.4, 3.2, "#8a6a4a", "#4a3424");
     b.build(R, true);
-    const gar = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.4, (W - 0.4) * 160 / 1024), lam("vgGarlandM", () => ({ map: garlandTex(), transparent: false, alphaTest: 0.4 }))); gar.rotation.y = Math.PI; gar.position.set(ox, h - 0.45, z1 - 0.03); R.add(gar); }
+    const gar = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.4, (W - 0.4) * 160 / 1024), lam("vgGarlandM", () => ({ map: garlandTex(), transparent: false, alphaTest: 0.4 }))); gar.rotation.y = Math.PI; gar.position.set(ox, h - 0.45, z1 - 0.03); R.add(gar); garland = gar; }
   // ---- the appraisal hall (1997): royal blue drapes on every wall, an appraisal table with a white cloth, two light stands ----
   { const R = dress.hall, b = new Batch();
     wallPlane(R, lam("vgDrapeBlue", () => ({ map: rep(drapeTex("#2a4a8a"), 3, 1) })), 0.2, 0, h);
-    b.add(B(ox - 0.95, 0, 1.25, ox + 0.95, 0.78, 1.95), M("vgTableCloth", "#f2eee4")); b.add(B(ox - 0.97, 0.76, 1.23, ox + 0.97, 0.8, 1.97), M("vgTableTop", "#f6f4ee"));
+    // the appraisal table is its own group (hallTable) so a close shot can leave it out (St3.noTable)
+    // round 3 group 5: was a featureless white box. Now a table you can read: four wooden legs, a cream cloth over the top that hangs
+    // front and sides to a red hem band (the legs show below it), vertical fold strips down the front, a darker wooden edge under the top
+    { const tb = new Batch(), x0 = ox - 0.95, x1 = ox + 0.95, za = 1.25, zb = 1.95, wood = M("vgTblWood", "#5a3a22"), cl = M("vgTblCloth", "#e9e1cd"), fold = M("vgTblFold", "#cdc3aa"), hem = M("vgTblHem", "#a82c2c"), edge = M("vgTblEdge", "#7a5030");
+      for (const lx of [x0 + 0.07, x1 - 0.07]) for (const lz of [za + 0.07, zb - 0.07]) tb.add(B(lx - 0.045, 0, lz - 0.045, lx + 0.045, 0.74, lz + 0.045), wood);
+      tb.add(B(x0 - 0.02, 0.72, za - 0.02, x1 + 0.02, 0.77, zb + 0.02), edge);
+      tb.add(B(x0 - 0.04, 0.77, za - 0.04, x1 + 0.04, 0.795, zb + 0.04), cl);
+      tb.add(B(x0 - 0.04, 0.4, za - 0.06, x1 + 0.04, 0.795, za - 0.035), cl); tb.add(B(x0 - 0.06, 0.4, za - 0.06, x0 - 0.035, 0.795, zb + 0.04), cl); tb.add(B(x1 + 0.035, 0.4, za - 0.06, x1 + 0.06, 0.795, zb + 0.04), cl);
+      tb.add(B(x0 - 0.04, 0.4, za - 0.066, x1 + 0.04, 0.47, za - 0.06), hem); tb.add(B(x0 - 0.066, 0.4, za - 0.066, x0 - 0.06, 0.47, zb + 0.04), hem); tb.add(B(x1 + 0.06, 0.4, za - 0.066, x1 + 0.066, 0.47, zb + 0.04), hem);
+      for (let k = 1; k < 10; k++) { const fx = x0 + (k * (x1 - x0)) / 10; tb.add(B(fx - 0.014, 0.47, za - 0.066, fx + 0.014, 0.78, za - 0.06), fold); }
+      tb.build(hallTable, true); R.add(hallTable); }
     for (const sx of [-2.4, 2.4]) { b.add(new THREE.CylinderGeometry(0.025, 0.025, 2.3, 8).translate(ox + sx, 1.15, 3.0), M("vgStand", "#2a2a2e"));
       for (let k = 0; k < 3; k++) { const a = (k * Math.PI * 2) / 3; b.add(new THREE.BoxGeometry(0.03, 0.03, 0.55).rotateX(-0.6).rotateY(a).translate(ox + sx + Math.sin(a) * 0.15, 0.18, 3.0 + Math.cos(a) * 0.15), M("vgStand", "#2a2a2e")); }
       b.add(B(ox + sx - 0.22, 2.25, 2.85, ox + sx + 0.22, 2.6, 3.15), M("vgLampBox", "#2a2a2e")); b.add(B(ox + sx - 0.18, 2.29, 2.84, ox + sx + 0.18, 2.56, 2.85), new THREE.MeshBasicMaterial({ color: "#fff4d8" })); }
@@ -144,6 +156,6 @@ export function buildRoom(): RoomSet {
     b.build(R, true); }
   const lamp = new THREE.PointLight("#ffe2b0", 4, 12, 1.4); lamp.position.set(ox, 3.2, 0.4); G.add(lamp);
   const win = new THREE.PointLight("#e8f0ff", 6, 14, 1.2); win.position.set(ox + W / 2 - 0.8, 2.2, -0.9); G.add(win);
-  noInk(G); return { group: G, dress, plain, lamp, win };
+  noInk(G); return { group: G, dress, plain, lamp, win, garland, hallTable };
 }
 export type { V3 };
