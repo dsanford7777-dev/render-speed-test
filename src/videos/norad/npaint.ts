@@ -59,7 +59,7 @@ const poly = (g: CanvasRenderingContext2D, pts: [number, number][], sx: number, 
 /** CONAD's plotting board: blue-green plexiglass, a pale grid, North America drawn in white lines, yellow grease-pencil plots
  *  (small arrows with track lines) off the coasts; with `sleigh`, a red sleigh and eight reindeer drawn coming down from the
  *  top over Canada */
-export const boardTex = (sleigh: boolean) => ctex("ndBoard" + (sleigh ? "S" : ""), 2048, 1024, (g, r) => {
+export const boardTex = (sleigh: boolean, planes = false) => ctex("ndBoard" + (sleigh ? "S" : "") + (planes ? "P" : ""), 2048, 1024, (g, r) => {
   const gr = g.createLinearGradient(0, 0, 0, 1024); gr.addColorStop(0, "#1e4a5a"); gr.addColorStop(1, "#163a48"); g.fillStyle = gr; g.fillRect(0, 0, 2048, 1024);
   g.strokeStyle = "rgba(170,220,230,0.22)"; g.lineWidth = 2; for (let x = 0; x <= 2048; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 1024); g.stroke(); } for (let y = 0; y <= 1024; y += 64) { g.beginPath(); g.moveTo(0, y); g.lineTo(2048, y); g.stroke(); }
   g.fillStyle = "rgba(120,180,170,0.18)"; g.strokeStyle = "#e8f4f0"; g.lineWidth = 7;
@@ -68,24 +68,40 @@ export const boardTex = (sleigh: boolean) => ctex("ndBoard" + (sleigh ? "S" : ""
   const plot = (x: number, y: number, a: number, col = "#f2d040") => { g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 8; g.setLineDash([22, 14]);
     g.beginPath(); g.moveTo(x - Math.cos(a) * 170, y - Math.sin(a) * 170); g.lineTo(x, y); g.stroke(); g.setLineDash([]);
     g.beginPath(); g.moveTo(x + Math.cos(a) * 30, y + Math.sin(a) * 30); g.lineTo(x + Math.cos(a + 2.5) * 30, y + Math.sin(a + 2.5) * 30); g.lineTo(x + Math.cos(a - 2.5) * 30, y + Math.sin(a - 2.5) * 30); g.closePath(); g.fill(); };
-  plot(1700, 640, 2.6); plot(300, 820, -0.5); plot(1560, 260, 2.2); plot(560, 160, 0.9);
+  if (!sleigh && !planes) { plot(1700, 640, 2.6); plot(300, 820, -0.5); plot(1560, 260, 2.2); plot(560, 160, 0.9); }
   void r;
   // a Soviet raid (not on the sleigh board): three red plots coming in over the pole from the top edge, long tracks down to the heads
-  if (!sleigh) for (const [x, y0, y1] of [[640, 0, 420], [900, 0, 470], [1160, 0, 400]] as [number, number, number][]) { g.strokeStyle = g.fillStyle = "#e0332e"; g.lineWidth = 10; g.setLineDash([26, 16]);
+  if (!sleigh && !planes) for (const [x, y0, y1] of [[640, 0, 420], [900, 0, 470], [1160, 0, 400]] as [number, number, number][]) { g.strokeStyle = g.fillStyle = "#e0332e"; g.lineWidth = 10; g.setLineDash([26, 16]);
     g.beginPath(); g.moveTo(x, y0); g.lineTo(x, y1 - 30); g.stroke(); g.setLineDash([]);
     g.beginPath(); g.moveTo(x, y1 + 20); g.lineTo(x - 34, y1 - 34); g.lineTo(x + 34, y1 - 34); g.closePath(); g.fill(); }
-  if (sleigh) { const sx = 1040, sy = 600; g.strokeStyle = "#e8342e"; g.lineWidth = 12; g.lineCap = "round"; g.lineJoin = "round";
-    // the sleigh: a curled runner, the body, a sack
-    g.beginPath(); g.moveTo(sx - 120, sy + 70); g.lineTo(sx + 90, sy + 70); g.quadraticCurveTo(sx + 140, sy + 70, sx + 130, sy + 20); g.stroke();
-    g.beginPath(); g.moveTo(sx - 100, sy + 50); g.lineTo(sx - 110, sy - 20); g.lineTo(sx + 60, sy - 20); g.quadraticCurveTo(sx + 90, sy + 20, sx + 60, sy + 50); g.closePath(); g.stroke();
-    g.beginPath(); g.arc(sx - 70, sy - 50, 34, 0, 6.3); g.stroke();
-    // eight reindeer in pairs, leading up and to the left, a rein line to the sleigh
-    g.lineWidth = 9; g.beginPath(); g.moveTo(sx - 110, sy); g.lineTo(sx - 400, sy - 260); g.stroke();
-    for (let k = 0; k < 4; k++) for (let j = 0; j < 2; j++) { const cx = sx - 190 - k * 62 + j * 18, cy = sy - 50 - k * 68 - j * 30;
-      g.beginPath(); g.ellipse(cx, cy, 40, 16, -0.4, 0, 6.3); g.stroke();
-      g.beginPath(); g.moveTo(cx - 34, cy - 4); g.lineTo(cx - 52, cy - 38); g.stroke(); g.beginPath(); g.arc(cx - 56, cy - 44, 9, 0, 6.3); g.stroke();
-      g.beginPath(); g.moveTo(cx - 58, cy - 52); g.lineTo(cx - 70, cy - 80); g.moveTo(cx - 62, cy - 68); g.lineTo(cx - 82, cy - 70); g.stroke();
-      g.beginPath(); g.moveTo(cx - 20, cy + 10); g.lineTo(cx - 30, cy + 40); g.moveTo(cx + 22, cy + 4); g.lineTo(cx + 32, cy + 36); g.stroke(); } }
+  // the board is 5.8 x 2.9 m: 353 px a metre; X/Y turn metres from the board's middle (+ = screen left) and room height into pixels
+  const X = (m: number) => 1024 - 353 * m, Y = (h: number) => 512 + 353 * (2.2 - h);
+  if (planes) {
+    // an aircraft blip: a small plane seen from above (white, dark edge) with its plotted track behind it: yellow dots and a dashed line
+    const plane = (x: number, y: number, a: number, sz = 120) => { const ux = Math.cos(a), uy = Math.sin(a);
+      g.strokeStyle = "#f2d040"; g.fillStyle = "#f2d040"; g.lineWidth = 9; g.setLineDash([26, 16]); g.beginPath(); g.moveTo(x - ux * sz * 2.6, y - uy * sz * 2.6); g.lineTo(x - ux * sz * 0.55, y - uy * sz * 0.55); g.stroke(); g.setLineDash([]);
+      for (let k = 1; k <= 3; k++) { g.beginPath(); g.arc(x - ux * sz * (0.9 + k * 0.55), y - uy * sz * (0.9 + k * 0.55), 11, 0, 6.3); g.fill(); }
+      g.save(); g.translate(x, y); g.rotate(a); g.lineWidth = 6; g.lineJoin = "round"; g.strokeStyle = "#0e2a36"; g.fillStyle = "#f6f0d8";
+      g.beginPath(); g.ellipse(0, 0, sz * 0.52, sz * 0.1, 0, 0, 6.3); g.fill(); g.stroke();
+      for (const sy of [-1, 1]) { g.beginPath(); g.moveTo(sz * 0.12, sy * sz * 0.06); g.lineTo(-sz * 0.22, sy * sz * 0.52); g.lineTo(-sz * 0.34, sy * sz * 0.52); g.lineTo(-sz * 0.14, sy * sz * 0.06); g.closePath(); g.fill(); g.stroke();
+        g.beginPath(); g.moveTo(-sz * 0.4, sy * sz * 0.04); g.lineTo(-sz * 0.56, sy * sz * 0.2); g.lineTo(-sz * 0.6, sy * sz * 0.2); g.lineTo(-sz * 0.5, sy * sz * 0.03); g.closePath(); g.fill(); g.stroke(); }
+      g.restore(); };
+    // the two being plotted now (each man's marker is at the front of one track), then the rest
+    plane(X(0.42), Y(1.55), -0.35); plane(X(-0.42), Y(1.55), Math.PI + 0.35);
+    plane(X(1.6), Y(2.7), 0.25, 110); plane(X(-1.5), Y(2.6), Math.PI - 0.3, 110); plane(X(0.2), Y(2.55), 0.5, 100); plane(X(-0.1), Y(1.95), 2.6, 90);
+    plane(X(2.3), Y(1.8), 0.2, 90); plane(X(-2.3), Y(1.9), 2.9, 90); }
+  if (sleigh) { g.strokeStyle = "#e8342e"; g.lineCap = "round"; g.lineJoin = "round"; g.lineWidth = 17; g.fillStyle = "rgba(232,52,46,0.28)";
+    // the sleigh: curled runner, a body, a sack, and the red track behind it that the airman is drawing now (it ends at the marker)
+    g.beginPath(); g.moveTo(X(0.04), Y(1.42)); g.lineTo(X(0.66), Y(1.42)); g.quadraticCurveTo(X(0.8), Y(1.42), X(0.78), Y(1.56)); g.stroke();
+    g.beginPath(); g.moveTo(X(0.1), Y(1.44)); g.lineTo(X(0.07), Y(1.68)); g.lineTo(X(0.6), Y(1.68)); g.quadraticCurveTo(X(0.7), Y(1.58), X(0.64), Y(1.44)); g.closePath(); g.fill(); g.stroke();
+    g.beginPath(); g.arc(X(0.22), Y(1.78), 0.1 * 353, 0, 6.3); g.stroke();
+    g.beginPath(); g.moveTo(X(0.0), Y(1.52)); g.quadraticCurveTo(X(-0.14), Y(1.54), X(-0.24), Y(1.32)); g.stroke();
+    // one reindeer in front: body, neck, head, antlers, four legs, a rein to the sleigh
+    g.lineWidth = 15; g.beginPath(); g.moveTo(X(0.7), Y(1.58)); g.lineTo(X(0.9), Y(1.58)); g.stroke();
+    g.fillStyle = "rgba(232,52,46,0.28)"; g.beginPath(); g.ellipse(X(1.12), Y(1.58), 0.23 * 353, 0.1 * 353, 0, 0, 6.3); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(X(1.28), Y(1.62)); g.lineTo(X(1.38), Y(1.8)); g.stroke(); g.beginPath(); g.arc(X(1.42), Y(1.84), 0.05 * 353, 0, 6.3); g.stroke();
+    g.beginPath(); g.moveTo(X(1.4), Y(1.9)); g.lineTo(X(1.34), Y(2.07)); g.moveTo(X(1.37), Y(1.99)); g.lineTo(X(1.5), Y(2.04)); g.stroke();
+    for (const lx of [0.95, 1.03, 1.21, 1.29]) { g.beginPath(); g.moveTo(X(lx), Y(1.5)); g.lineTo(X(lx - 0.02), Y(1.3)); g.stroke(); } }
 });
 
 /** today's tracking screen: a night globe view of North America, a dotted path and a glowing sleigh icon */

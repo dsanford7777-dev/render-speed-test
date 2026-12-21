@@ -82,6 +82,9 @@ export function buildTomb(): TombSet {
   const mk = (lit: boolean) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(T.doorW, T.doorH), lam("lnGrille" + lit, () => ({ map: grilleTex(lit), emissive: new THREE.Color(lit ? "#6a4a28" : "#2a2824"), emissiveMap: grilleTex(lit) })));
     m.rotation.y = Math.PI; m.position.set(ox, T.doorH / 2, z0 + 0.58); G.add(m); return m; };
   const grilleLit = mk(true), grilleDay = mk(false); grilleLit.visible = false;
+  // the grille's lock: an iron lock box on the bars' latch side (world x +0.2 from the door's middle, 1.1 m up), a brass keyhole plate
+  { const lb = new THREE.Mesh(B(-0.32, -0.54, 0.0, -0.08, -0.26, 0.07), M("lnLockBox", "#34343a")); grilleLit.add(lb);
+    grilleLit.add(new THREE.Mesh(B(-0.23, -0.43, 0.065, -0.17, -0.37, 0.08), M("lnLockBrass", "#c89a40"))); }
   // pines: well back, with a clear gap behind the tomb so nothing sits on the obelisk
   { const spots: [number, number, number, number][] = [];
     for (let i = 0; i < 420; i++) { const a = rr(i) * Math.PI * 2, r = 55 + rr(i + 7) * 260, x = Math.sin(a) * r, z = 18 + Math.cos(a) * r;
@@ -196,7 +199,7 @@ export function buildRoom(): RoomSet {
     // a carved band along the front
     b.add(B(x0 + 0.15, y0 + 0.25, zz0 - 0.02, x1 - 0.15, y0 + 0.32, zz0), M("lnSarcBand", "#c8c0b0"));
     b.build(sarc, true);
-    sarcEnd = new THREE.Mesh(B(x1 - t, y0, zz0, x1, y1, zz1), mm); sarc.add(sarcEnd);
+    sarcEnd = new THREE.Mesh(B(x1 - t, y0, zz0 + 0.004, x1 + 0.004, y1 - 0.002, zz1 - 0.004), mm); sarc.add(sarcEnd);
     sarcLid = new THREE.Mesh(B(-S.w / 2 - 0.06, 0, -S.d / 2 - 0.06, S.w / 2 + 0.06, S.lid, S.d / 2 + 0.06), mm); sarcLid.position.set(ox + S.x, y1, S.z); sarc.add(sarcLid); }
   const dress: Record<string, THREE.Group> = { saloon: new THREE.Group(), court: new THREE.Group(), parlor: new THREE.Group() };
   for (const g of Object.values(dress)) G.add(g);

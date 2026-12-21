@@ -518,6 +518,7 @@ const brimBottom = (o: Outfit, H: Blob, hc: number): number | undefined => {
   const W = 2 * H.a, HH = 2 * H.b, u = W / 100, yb = hc - H.b + 0.2 * HH, ow = 0.85 * 5 * u, tip = o.hatLevel ? 0 : 3 * u;
   if (o.hat === "fedora") return yb + 1 * u + 0.06 * HH + ow / 2 + tip;
   if (o.hat === "broad") return yb + 1 * u + 0.07 * HH + ow / 2 + tip;
+  if (o.hat === "roundhat") return yb + 1 * u + 0.055 * HH + ow / 2 + tip;
   if (o.hat === "capotain") return yb + 1 * u + 0.06 * HH + ow / 2 + tip;
   if (o.hat === "cowboy") return yb + 0.08 * HH + ow / 2 + tip;
   // a cap's visor: the half-ellipse under the cap's cut line (Crater review 1: brows were drawn on the visor)
@@ -667,6 +668,16 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.poly(body, null, ow);
     const [bx, by] = R([[hx, yb + 1 * u]])[0];
     p.ell(bx, by, 0.86 * W, 0.07 * HH, shade(col, 0.85), ow, 0, 360, (a * 180) / Math.PI);
+  } else if (o.hat === "roundhat") {
+    // a plain 1700s colonial round hat (Plymouth, Dec 20 2026): a low domed crown, a plain dark band, a narrow flat brim; no gold trim,
+    // no curl (a cocked or curled brim read as a cowboy hat). colour = o.cap, band = o.band
+    const hx = cx + 0.5 * H.asym * H.a, yb = crown + 0.2 * HH, ht = 0.4 * HH, wb = 0.4 * W, wt = 0.36 * W, col = o.cap ?? "#2a2622";
+    const body = R([...sag(yb, wb).map(([x, y]) => [x + hx - cx, y] as P2).reverse(), [hx - wt, yb - 0.7 * ht], [hx - 0.24 * W, yb - 0.94 * ht], [hx, yb - ht], [hx + 0.24 * W, yb - 0.94 * ht], [hx + wt, yb - 0.7 * ht]]);
+    p.shadedFill(body, col, mul(col, SH_FELT), light, wt, 0.4);
+    p.clip(body, () => p.band(R([[hx - wb - 4 * u, yb - 0.08 * HH], [hx + wb + 4 * u, yb - 0.08 * HH]]), o.band ?? shade(col, 0.6), 0.1 * HH, 0.8 * u));
+    p.poly(body, null, ow);
+    const [bx, by2] = R([[hx, yb + 1 * u]])[0];
+    p.ell(bx, by2, 0.62 * W, 0.055 * HH, shade(col, 0.85), ow, 0, 360, (a * 180) / Math.PI);
   } else if (o.hat === "capotain") {
     // the 1620s Pilgrim's capotain (Plymouth, Dec 20 2026): a tall crown tapering toward a flat top, a narrow flat brim, a dark band
     // with a square buckle (colour = o.cap, band = o.band, buckle = o.buckle). Not a top hat (straight, 1800s) and not a broad hat

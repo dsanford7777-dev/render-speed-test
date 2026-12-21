@@ -26,7 +26,9 @@ export const marbleTex = (key = "m", base = "#ece8e0") => ctex("lnMarble" + key,
   g.fillStyle = base; g.fillRect(0, 0, 512, 512);
   for (let k = 0; k < 40; k++) { g.fillStyle = `rgba(200,194,184,${0.1 + r() * 0.12})`; g.beginPath(); g.ellipse(r() * 512, r() * 512, 40 + r() * 80, 20 + r() * 40, r() * 3, 0, 6.3); g.fill(); }
   g.lineCap = "round";
-  for (let k = 0; k < 7; k++) { g.strokeStyle = `rgba(140,136,130,${0.16 + r() * 0.12})`; g.lineWidth = 1.5 + r() * 2.5; g.beginPath(); let x = r() * 512, y = 0; g.moveTo(x, y);
+  // the sarcophagus (key s): heavier grey-brown veining and a few dark seams, so the marble reads as solid stone
+  const nv = key === "s" ? 13 : 7, vk = key === "s" ? 1.9 : 1;
+  for (let k = 0; k < nv; k++) { g.strokeStyle = key === "s" ? `rgba(96,90,84,${0.3 + r() * 0.2})` : `rgba(140,136,130,${0.16 + r() * 0.12})`; g.lineWidth = (1.5 + r() * 2.5) * vk; g.beginPath(); let x = r() * 512, y = 0; g.moveTo(x, y);
     while (y < 512) { const nx = x + (r() - 0.5) * 70, ny = y + 40 + r() * 50; g.quadraticCurveTo(x + (r() - 0.5) * 60, (y + ny) / 2, nx, ny); x = nx; y = ny; } g.stroke(); }
 });
 

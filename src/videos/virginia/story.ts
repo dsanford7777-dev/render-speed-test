@@ -98,7 +98,7 @@ const head = (p: V3, y = 1.5): V3 => add(p, 0, y, 0);
 const PI = Math.PI;
 const camRight = (c: Cam): V3 => { const fx = c.look[0] - c.pos[0], fz = c.look[2] - c.pos[2], l = Math.hypot(fx, fz) || 1; return [-fz / l, 0, fx / l]; };
 export const CARD_W: Record<CardKind, number> = { letter: 0.216, kid: 0.216, news: 0.42, page: 0.42, env: 0.24, envx: 0.24, book: 0.6 };
-export const CARD_H: Record<CardKind, number> = { letter: 0.279, kid: 0.279, news: 0.56, page: 0.532, env: 0.15, envx: 0.15, book: 0.4 };
+export const CARD_H: Record<CardKind, number> = { letter: 0.279, kid: 0.279, news: 0.56, page: 0.65, env: 0.15, envx: 0.15, book: 0.4 };
 /** a paper held with its TOP EDGE at y (the chin), so it never covers the mouth */
 const heldT = (c: Cam, p: V3, kind: CardKind, top: number, s = 1) => held(c, p, kind, top - (CARD_H[kind] * s) / 2, s);
 /** a paper held up in front of a standing figure at p: centred at y, 0.22 m toward the camera; both hands on its side edges */
@@ -249,19 +249,20 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["Papa", head(Pa), 0.25], ["the newspaper", h.card.p, 0.05]] }; },
   // It said it was answering "at once and thus prominently"...: Virginia in the armchair's corner holds the paper open,
   // reading, Papa behind her shoulder
-  said: (s, f) => { const V0 = R(-1.5, 0, 1.6), Pa = R(-0.8, 0, 2.1);
-    const cam = line(s, f, R(-1.6, 1.45, -2.3), R(-1.0, 0.68, 1.8), 0.3);
+  said: (s, f) => { const V0 = R(-0.3, 0, 1.6), Pa = R(0.45, 0, 2.1);
+    const cam = line(s, f, R(-0.5, 1.45, -2.3), R(0.0, 0.68, 1.8), 0.3);
     const h = heldT(cam, V0, "news", KHOLD, 0.55);
     return { light: "parlor", dof: 0.04, focus: head(V0, 1.0), cam,
-      people: [P("papa", Pa, "smile", 0.3, { heading: toCam(cam, Pa) }), P("virginia", V0, "nervous", 0, { heading: toCam(cam, V0), hw: h.hw })], cards: [h.card], grips: h.grips,
+      people: [P("papa", Pa, "smile", 0.3, { heading: toCam(cam, Pa) }), P("virginia", V0, "nervous", 0, { heading: toCam(cam, V0), hw: h.hw })], cards: [h.card], grips: h.grips, fg: [fgAt(cam, "books", 2.7, -0.15, 0.5)],
       subjects: [["Virginia", head(V0, 1.0), 0.2], ["Papa", head(Pa), 0.25], ["the newspaper", h.card.p, 0.05]] }; },
-  // from the last column, under a piece about bicycles.: close on the editorial page laid flat on the parlor's round table:
-  // three columns, the bicycle drawing over the last column's piece, ringed in red pencil (the pill LAST COLUMN)
-  column: (s, f) => { const T = R(-2.3, 0.785, 0.9);
-    const cam = line(s, f, add(T, 0, 0.75, -0.62), add(T, 0, 0, 0.06), 0.08, 46);
-    return { light: "parlor", closeup: true, dof: 0.02, focus: T, cam,
-      cards: [{ kind: "page", p: T, spin: PI, s: 1, flat: true }],
-      subjects: [["the page", add(T, 0, 0.01, 0), 0.05]] }; },
+  // from the last column, under a piece about bicycles.: Papa holds the open editorial page up in both hands, THE SUN masthead at
+  // the top, the bicycle drawing and the red-ringed last column on it, seen from the side (the pill LAST COLUMN)
+  column: (s, f) => { const Pa = R(-0.6, 0, 2.2);
+    const cam = orbit(s, f, Pa, 2.6, 28, 18, 1.42, 1.4, 44, 1.39);
+    const h = heldT(cam, Pa, "page", 1.31, 1.2);
+    return { light: "parlor", closeup: true, dof: 0.04, focus: h.card.p, cam,
+      people: [P("papa", Pa, "smile", 0, { heading: toCam(cam, Pa), hw: h.hw })], cards: [h.card], grips: h.grips,
+      subjects: [["Papa", head(Pa), 0.25], ["the page", h.card.p, 0.05]] }; },
   // Yes, Virginia, there is a Santa Claus.: a close single of Virginia beaming over the paper held up in both hands, seen from
   // her right side, the camera arcing round
   yes: (s, f) => { const V0 = R(0.1, 0, 1.2);
@@ -381,13 +382,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
  *  aim up or down, z widens the lens */
 const TRIM: Record<string, { dx?: number; dy?: number; sy?: number; z?: number; like?: string[] }> = {
   paper: { dy: 0.12, z: 1.06 }, virg: { dy: 0.1 }, friends: { dx: 0.1, dy: 0.05, z: 1.48 }, papa: { dx: 0.15, z: 1.12 }, church: { z: 1.25 }, asking: { dx: 0.18 },
-  ran: { dy: 0.08 }, said: { dx: 0.3 }, reprint: { dy: 0.15 }, named: { dx: 0.35, dy: 0.1 }, teacher: { dx: 0.3 },
+  ran: { dy: 0.08 }, said: { dx: -0.1 }, reprint: { dy: 0.15 }, named: { dx: 0.35, dy: 0.1 }, teacher: { dx: 0.3 },
   scrap: { dy: 0.15 }, show: { dy: 0.12 }, huddle: { dx: 0.1, z: 1.25 }, sale: { dx: 0.1, dy: 0.15, z: 1.12 }, end: { dx: 0.6 },
 };
 /** `sy`: slide the whole picture DOWN by this fraction of the screen's height (the aim goes up), so the feet sit near 82-86 %
  *  and the bottom fifth is not bare floor (round 2, group 1). Added to the trims above. */
 const SY: Record<string, { sy: number; z?: number }> = { hookA: { sy: 0.05 }, hookB: { sy: 0.06 }, virg: { sy: 0.08 }, friends: { sy: 0.12, z: 0.95 }, papa: { sy: 0.05 },
-  checked: { sy: 0.12 }, church: { sy: 0.07 }, yes: { sy: 0.1 }, back: { sy: 0.04 }, huddle: { sy: 0.06 }, end: { sy: 0.12, z: 0.8 } };
+  checked: { sy: 0.12 }, said: { sy: 0.1 }, church: { sy: 0.07 }, yes: { sy: 0.1 }, back: { sy: 0.04 }, huddle: { sy: 0.06 }, end: { sy: 0.12, z: 0.8 } };
 const trim = (st: St3, g: string): St3 => { const t = TRIM[g] ?? {}, y = SY[g]; if (!TRIM[g] && !y) return st; const c = st.cam, r = camRight(c), dx = t.dx ?? 0;
   const fov = c.fov * (t.z ?? 1) * (y?.z ?? 1), d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]);
   const pos = add(c.pos, r[0] * dx, 0, r[2] * dx), look = add(c.look, r[0] * dx, (t.dy ?? 0) + (y ? y.sy * 2 * d * Math.tan((fov * PI) / 360) : 0), r[2] * dx);
@@ -449,4 +450,9 @@ export const CAPTION_MUTE: [number, number][] = [
   muteGroups("20000", "20000"),
   muteGroups("up to 50000", "up to 50000"),
   muteGroups("not for sale", "not for sale"),
+  // round 2, group 4: the labels LAST COLUMN, MOST REPRINTED / EDITORIAL, SENT BACK and SCRAPBOOK say these words
+  muteGroups("from the last", "column"),
+  muteGroups("reprinted", "editorial"),
+  muteGroups("sent it back", "sent it back"),
+  muteGroups("scrapbook", "scrapbook"),
 ];
