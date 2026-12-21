@@ -458,7 +458,6 @@ export const CAPTION_MUTE: [number, number][] = [
   muteGroups("to 15", "in silt"),
   muteGroups("the pilot's", "the pilot's"),
   muteGroups("simulated", "simulated"),
-  muteGroups("a pentagon", "a pentagon"),
   muteGroups("a complete", "a complete"),
   muteGroups("a retired", "a retired"),
 ];

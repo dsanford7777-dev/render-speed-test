@@ -66,9 +66,9 @@ export const OUT: Record<string, Who> = {
   guest: who(H({ jacket: "#7a2a3a", pants: "#4a4038", boots: "#2a1e18", hat: "hair", hair: "#5a3a24", browCol: "#4a2e1c", skin: "#eec4a0", buttons: "#7a2a3a", shirt: "#f2eee4", sleeve: "#7a2a3a", glasses: true }) as Outfit, 8112, "guest"),
   // the appraisers: a woman in a black blazer with a pearl-white blouse; a grey-haired man in a tan jacket; a bald man in navy
   // with a bow tie (navy is darker than the mascot's blue jacket and has no red cap)
-  apprA: who(H({ jacket: "#26262a", pants: "#26262a", dress: "#26262a", boots: "#1e1e22", hat: "hair", hair: "#c8a060", browCol: "#9a7440", skin: "#f2cca8", buttons: "#26262a", shirt: "#f4f0e6", sleeve: "#26262a" }) as Outfit, 8113, "apprA"),
+  apprA: who(H({ jacket: "#7a8590", pants: "#6a737d", dress: "#7a8590", boots: "#1e1e22", hat: "hair", hair: "#c8a060", browCol: "#9a7440", skin: "#f2cca8", buttons: "#4a525a", shirt: "#f4f0e6", sleeve: "#7a8590" }) as Outfit, 8113, "apprA"),
   apprB: who(H({ jacket: "#b89a62", pants: "#5a4a3a", boots: "#2a1e18", hat: "hair", hair: "#9a968e", browCol: "#7a7670", skin: "#eec4a0", buttons: "#8a6a40", shirt: "#e8e2d4", tie: "#2e5a46" }) as Outfit, 8114, "apprB"),
-  apprC: who(H({ jacket: "#22283a", pants: "#22283a", boots: "#141418", hair: "#4a3a2e", browCol: "#3a2a1e", skin: "#c89470", buttons: "#c8a040", shirt: "#f4f0e6", tie: "#c8962a" }) as Outfit, 8115, "apprC"),
+  apprC: who(H({ jacket: "#5a7a68", pants: "#4a5a50", boots: "#141418", hair: "#4a3a2e", browCol: "#3a2a1e", skin: "#c89470", buttons: "#c8a040", shirt: "#f4f0e6", tie: "#c8962a" }) as Outfit, 8115, "apprC"),
   // two readers of The Sun (1897) who wrote in asking for the editorial: a woman in a mauve dress, a man in an olive coat and a brown fedora
   readerW: who(H({ jacket: "#7a4a5a", pants: "#7a4a5a", dress: "#7a4a5a", boots: "#2a1e18", hat: "hair", hair: "#4a3020", browCol: "#3a2414", skin: "#f2cca8", buttons: "#f2eee4", shirt: "#f2eee4", sleeve: "#7a4a5a" }) as Outfit, 8116, "readerW"),
   readerM: who(H({ ...FED("#5a4430"), jacket: "#5a6a3e", pants: "#4a4238", boots: "#2a1e18", hair: "#3a2a1e", browCol: "#2e2016", skin: "#eec4a0", buttons: "#5a6a3e", shirt: "#f4f0e6", sleeve: "#5a6a3e", tie: "#4a2a22" }) as Outfit, 8117, "readerM"),
