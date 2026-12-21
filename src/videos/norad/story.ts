@@ -60,7 +60,7 @@ export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?
   /** in profile: walking (phase) or standing (stand) or seated (sit); mirror = facing -x; carry = hands out to a point */
   side?: { phase: number; mirror: boolean; stride?: number; carry?: V3; carry2?: V3; stand?: boolean; point?: V3; sit?: boolean } };
 /** papers: a handwritten letter (the application, the replies, the senator's message), a child's letter, a newspaper, an envelope */
-export type CardKind = "letter" | "kid" | "news" | "env";
+export type CardKind = "letter" | "kid" | "news" | "env" | "adn" | "adw";
 export type Card = { kind: CardKind; p: V3; spin: number; s: number; flat?: boolean; wall?: boolean };
 export type St3 = {
   light: Light;
@@ -108,7 +108,7 @@ const add = (p: V3, x: number, y: number, z: number): V3 => [p[0] + x, p[1] + y,
 const head = (p: V3, y = 1.5): V3 => add(p, 0, y, 0);
 const PI = Math.PI;
 const camRight = (c: Cam): V3 => { const fx = c.look[0] - c.pos[0], fz = c.look[2] - c.pos[2], l = Math.hypot(fx, fz) || 1; return [-fz / l, 0, fx / l]; };
-export const CARD_W: Record<CardKind, number> = { letter: 0.216, kid: 0.216, news: 0.38, env: 0.24 };
+export const CARD_W: Record<CardKind, number> = { letter: 0.216, kid: 0.216, news: 0.38, env: 0.24, adn: 0.38, adw: 0.38 };
 /** a paper held up in front of a standing figure at p: centred at y, 0.22 m toward the camera; both hands on its side edges */
 const held = (c: Cam, p: V3, kind: CardKind, y = 0.95, s = 1): { card: Card; hw: V3[]; grips: V3[] } => {
   const tx = c.pos[0] - p[0], tz = c.pos[2] - p[2], l = Math.hypot(tx, tz) || 1, cp = add(p, (tx / l) * 0.22, y, (tz / l) * 0.22), r = camRight(c), e = (CARD_W[kind] / 2 - 0.002) * s;
@@ -328,16 +328,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Some accounts say the paper misprinted the number.: the mother holds the page out and frowns at it; Others say one child simply
   // misdialed.: the boy at the corner of the hall table, his finger in the dial (the pill MISPRINT? / misdial?)
   accounts: (s, f) => { const cut = innerCuts("accounts")[0], late = f >= cut;
-    if (!late) { const cam = std({ a: s.a, b: cut }, f, MOM, -0.7, 3.0, 0.25, 1.32);
-      const h = held(cam, MOM, "news", HOLD + 0.06, 0.85);
-      return { light: "home", dof: 0.03, focus: head(MOM), cam,
-        people: [P("mom", MOM, "firm", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips, fg: [{ kind: "rug", p: Rm(0.1, 0, 1.6) }],
+    if (!late) { const cam = std({ a: s.a, b: cut }, f, MOM, -0.3, 2.8, 0.12, 0.6, 1.0);
+      const h = held(cam, MOM, "adn", 0.78, 0.95);
+      return { light: "home", noPic: true, dof: 0.03, focus: h.card.p, cam,
+        people: [P("mom", MOM, "nervous", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips, fg: [{ kind: "rug", p: Rm(0.1, 0, 1.6) }],
         subjects: [["the mother", head(MOM), 0.25], ["the ad", h.card.p, 0.05]] }; }
-    const Bd = Rm(-1.08, 0, 2.98);
-    const cam = move({ pos: Rm(-0.3, 1.5, 0.55), look: Rm(-1.22, 0.9, 3.05), fov: 44 }, { pos: Rm(-0.33, 1.5, 0.72), look: Rm(-1.22, 0.9, 3.05), fov: 44 }, f, cut, s.b);
-    const dial = add(HP, 0, 0.07, -0.09);
-    return { light: "home", dof: 0.03, focus: dial, cam,
-      people: [P("boy", Bd, "set", -0.6, { heading: PI, hw: [dial] })], fg: [phone(HP)],
+    const Bd = Rm(-0.85, 0, 3.1);
+    const cam = move({ pos: Rm(-0.8, 1.0, 0.5), look: Rm(-1.15, 0.95, 3.2), fov: 46 }, { pos: Rm(-0.85, 1.0, 0.65), look: Rm(-1.15, 0.95, 3.2), fov: 46 }, f, cut, s.b);
+    const dial = add(HP, 0, 0.09, -0.11);
+    return { light: "home", noPic: true, dof: 0.03, focus: dial, cam,
+      people: [P("boy", Bd, "nervous", 0, { heading: -2.4, hw: [dial] })], fg: [{ ...phone(HP), s: 1.3 }],
       subjects: [["the boy", head(Bd, 1.0), 0.2], ["the dial", dial, 0.04]] }; },
   // Even the date is disputed: November 30th, or Christmas Eve.: high in the corner of the operations room: the colonel on the
   // phone at his desk, the airmen at the board (the pill NOV. 30? / dec. 24?)
@@ -353,17 +353,17 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
 
   // And here's the twist: the ad itself warned kids,: the mother and the boy with the page again, she points out the bottom line;
   // "Be sure and dial the correct number.": close on the ad's warning in her hands
-  twist: (s, f) => { const cut = innerCuts("twist")[0], late = f >= cut, B0 = Rm(1.2, 0, 2.4);
-    if (!late) { const cam = std({ a: s.a, b: cut }, f, L3(MOM, B0, 0.5), -0.45, 3.6, 0.3, 1.02);
-      const h = held(cam, MOM, "news", HOLD + 0.04, 0.9);
-      return { light: "home", dof: 0.03, focus: h.card.p, cam,
-        people: [P("mom", MOM, "smile", -0.4, { heading: PI, hw: h.hw }), P("boy", B0, "beam", -0.6, { heading: PI })], cards: [h.card], grips: h.grips, fg: [{ kind: "rug", p: Rm(0.6, 0, 1.6) }],
-        subjects: [["the mother", head(MOM), 0.25], ["the boy", head(B0, 1.0), 0.2], ["the ad", h.card.p, 0.05]] }; }
-    const cam = move({ pos: add(MOM, 0.7, 1.8, -2.5), look: add(MOM, 0.05, 1.04, 0), fov: 44 }, { pos: add(MOM, 0.66, 1.78, -2.35), look: add(MOM, 0.05, 1.04, 0), fov: 44 }, f, cut, s.b);
-    const h = held(cam, MOM, "news", HOLD + 0.03, 0.85);
-    return { light: "home", closeup: true, dof: 0.02, focus: h.card.p, cam,
-      people: [P("mom", MOM, "smile", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
-      subjects: [["the warning", add(h.card.p, 0, -0.12, 0), 0.05]] }; },
+  twist: (s, f) => { const cut = innerCuts("twist")[0], late = f >= cut, Bt = Rm(-0.8, 0, 3.4), AD = Rm(-0.15, 1.15, 3.95), AS = 1.5;
+    // the ad pinned to the wall; the line at 0.9 m is the warning; the boy points a finger under it
+    const pt = Rm(-0.25, 0.8, 3.88), card = { kind: "adw" as CardKind, p: AD, spin: 0, s: AS, wall: true };
+    if (!late) { const cam = std({ a: s.a, b: cut }, f, Rm(-0.5, 0, 3.4), 0, 2.6, 0.2, 0.7, 0.95);
+      return { light: "home", noPic: true, dof: 0.03, focus: AD, cam,
+        people: [P("boy", Bt, "shock", -0.5, { heading: PI, hw: [pt] })], cards: [card], fg: [{ kind: "rug", p: Rm(0.6, 0, 1.6) }],
+        subjects: [["the boy", head(Bt, 1.0), 0.2], ["the ad", AD, 0.05]] }; }
+    const cam = move({ pos: Rm(-0.15, 0.9, 2.3), look: Rm(-0.15, 0.87, 3.95), fov: 46 }, { pos: Rm(-0.15, 0.9, 2.4), look: Rm(-0.15, 0.87, 3.95), fov: 46 }, f, cut, s.b);
+    return { light: "home", noPic: true, closeup: true, dof: 0.02, focus: AD, cam,
+      people: [P("boy", Rm(-0.95, 0, 3.4), "set", -0.5, { heading: PI, hw: [pt] })], cards: [card], grips: [pt],
+      subjects: [["the warning", pt, 0.05]] }; },
   // Every Christmas Eve, volunteers at NORAD still answer that call,: today's call room: two volunteers behind the long table,
   // handsets at their ears, laptops in front, the big tracking screen with the sleigh behind them; then closer on one
   // (the pill 1-877-HI-NORAD)

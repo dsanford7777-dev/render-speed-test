@@ -371,10 +371,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Merry Christmas. What's the one thing your family would never sell?: the living room, the tree at screen left; the mother
   // and her son shoulder to shoulder right of middle, smiling at us (the end card: the mascot walks in at the left and smacks
   // Subscribe over the tree's side)
-  end: (s, f) => { const Mo = R(-0.25, 0, 1.9), G0 = R(0.22, 0, 2.15);
-    const cam = move({ pos: R(0.8, 1.7, -5.4), look: R(0.8, 1.05, 3) }, { pos: R(0.8, 1.7, -5.0), look: R(0.8, 1.05, 3) }, f, s.a, s.b);
+  end: (s, f) => { const Mo = R(-0.25, 0, 0.05), G0 = R(0.22, 0, 0.3);
+    // round 2 group 6: a high camera looking down (about 25 deg) so the floor runs up to the wall's foot at about 57 % (the
+    // mascot's feet) and the people stand clear of the wall, heads under the card
+    const cam = move({ pos: R(-0.3, 3.6, -5.2), look: R(-0.3, 0.45, 3), fov: 36.8 }, { pos: R(-0.3, 3.5, -4.9), look: R(-0.3, 0.45, 3), fov: 36.8 }, f, s.a, s.b);
     return { light: "home", dof: 0.03, focus: head(Mo), cam,
       people: [P("guest", G0, "smile", 0.2, { heading: toCam(cam, G0) }), P("mom", Mo, "smile", 0.2, { heading: toCam(cam, Mo) })],
+      fg: [{ kind: "books", p: R(-0.85, 0, -0.35), yaw: 0.4 }, { kind: "books", p: R(0.55, 0, -0.45), yaw: -0.3 }],
       subjects: [["the mother", head(Mo), 0.25], ["the guest", head(G0), 0.25]] }; },
 };
 
@@ -383,12 +386,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
 const TRIM: Record<string, { dx?: number; dy?: number; sy?: number; z?: number; like?: string[] }> = {
   paper: { dy: 0.12, z: 1.06 }, virg: { dy: 0.1 }, friends: { dx: 0.1, dy: 0.05, z: 1.48 }, papa: { dx: 0.15, z: 1.12 }, church: { z: 1.25 }, asking: { dx: 0.18 },
   ran: { dy: 0.08 }, said: { dx: -0.1 }, reprint: { dy: 0.15 }, named: { dx: 0.35, dy: 0.1 }, teacher: { dx: 0.3 },
-  scrap: { dy: 0.15 }, show: { dy: 0.12 }, huddle: { dx: 0.1, z: 1.25 }, sale: { dx: 0.1, dy: 0.15, z: 1.12 }, end: { dx: 0.6 },
+  scrap: { dy: 0.15 }, show: { dy: 0.12 }, huddle: { dx: 0.1, z: 1.25 }, sale: { dx: 0.1, dy: 0.15, z: 1.12 }
 };
 /** `sy`: slide the whole picture DOWN by this fraction of the screen's height (the aim goes up), so the feet sit near 82-86 %
  *  and the bottom fifth is not bare floor (round 2, group 1). Added to the trims above. */
 const SY: Record<string, { sy: number; z?: number }> = { hookA: { sy: 0.05 }, hookB: { sy: 0.06 }, virg: { sy: 0.08 }, friends: { sy: 0.12, z: 0.95 }, papa: { sy: 0.05 },
-  checked: { sy: 0.12 }, scrap: { sy: -0.06 }, said: { sy: 0.1 }, church: { sy: 0.07 }, yes: { sy: 0.1 }, back: { sy: 0.04 }, huddle: { sy: 0.06 }, end: { sy: 0.12, z: 0.8 } };
+  checked: { sy: 0.12 }, scrap: { sy: -0.06 }, said: { sy: 0.1 }, church: { sy: 0.07 }, yes: { sy: 0.1 }, back: { sy: 0.04 }, huddle: { sy: 0.06 } };
 const trim = (st: St3, g: string): St3 => { const t = TRIM[g] ?? {}, y = SY[g]; if (!TRIM[g] && !y) return st; const c = st.cam, r = camRight(c), dx = t.dx ?? 0;
   const fov = c.fov * (t.z ?? 1) * (y?.z ?? 1), d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]);
   const pos = add(c.pos, r[0] * dx, 0, r[2] * dx), look = add(c.look, r[0] * dx, (t.dy ?? 0) + (y ? y.sy * 2 * d * Math.tan((fov * PI) / 360) : 0), r[2] * dx);

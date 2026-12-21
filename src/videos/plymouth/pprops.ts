@@ -127,9 +127,14 @@ export const buildPProp = (kind: PKind, w = 0): THREE.Group => {
     const s = new THREE.BoxGeometry(1.25, 0.3, 0.62, 10, 3, 6), p = s.attributes.position as THREE.BufferAttribute;
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = y > 0.14 ? 0.01 : 0.05; p.setXYZ(i, x + (vn(x * 6, y * 6, z * 6) - 0.5) * k * 2, y + 0.15, z + (vn(x * 5 + 3, y * 5, z * 5) - 0.5) * k * 2); }
     s.computeVertexNormals(); b.add(s, M("plySlab", "#8a847a")); }
-  if (kind === "oxen") { // a pair under one yoke (along z), heading +x; the yoke beam across their necks, bows under it, a chain back
+  if (kind === "oxen") { // a pair under one yoke (along z), heading +x; the yoke beam lies ON the necks just ahead of the humps, a U-bow hanging round each
+    // neck, and a chain of iron links from the yoke's ring sagging back to the carriage's tongue (w = its length in m, default 2.6)
     oxGroup(b, 0, -0.55, "#7a4a2a", 1); oxGroup(b, 0, 0.55, "#8a5a34", 2);
-    b.add(B(1.02, 1.5, -0.95, 1.18, 1.64, 0.95), oak); for (const sz of [-1, 1]) { const bw = new THREE.TorusGeometry(0.26, 0.025, 6, 14, Math.PI); bw.rotateZ(Math.PI); bw.rotateY(Math.PI / 2); bw.translate(1.1, 1.52, sz * 0.55); b.add(bw, dark); } }
+    b.add(B(1.02, 1.4, -0.95, 1.2, 1.54, 0.95), oak); for (const sz of [-1, 1]) { const bw = new THREE.TorusGeometry(0.36, 0.03, 6, 16, Math.PI); bw.rotateZ(Math.PI); bw.rotateY(Math.PI / 2); bw.translate(1.11, 1.44, sz * 0.55); b.add(bw, dark); }
+    const ironL = M("plyChain", "#8a8a96"), cl = w || 2.6, n = Math.max(3, Math.round(cl / 0.15)), x0 = 1.11, y0 = 1.36, y1 = 0.7;
+    b.add(new THREE.TorusGeometry(0.1, 0.025, 6, 12).translate(x0, y0 - 0.03, 0).rotateX(0), ironL);
+    for (let i = 1; i <= n; i++) { const t = i / n, x = x0 - cl * t, y = y0 + (y1 - y0) * t - 0.16 * Math.sin(Math.PI * t), lk = new THREE.TorusGeometry(0.08, 0.026, 6, 10);
+      if (i % 2) lk.rotateY(Math.PI / 2); lk.translate(x, y, 0); b.add(lk, ironL); } }
   if (kind === "cart") { // a heavy low carriage: a plank bed on two axles, four spoked wheels, a tongue out to the front (+x); w tips it (rad)
     b.add(B(-1.25, 0.62, -0.72, 1.25, 0.76, 0.72), oak); for (const sz of [-1, 1]) b.add(B(-1.25, 0.76, sz * 0.72 - 0.05, 1.25, 0.92, sz * 0.72 + 0.05), dark);
     for (const x of [-0.85, 0.85]) b.add(cyl(0.05, 0.05, 1.8, 0, 0, 0, 8).rotateX(Math.PI / 2).translate(x, 0.52, 0), iron);
@@ -151,9 +156,15 @@ export const buildPProp = (kind: PKind, w = 0): THREE.Group => {
     b.add(cyl(0.018, 0.018, 0.34, 0, 0, 0, 8).rotateZ(Math.PI / 2).translate(0.12, 0, 0), oak); b.add(B(0.27, -0.03, -0.03, 0.33, 0.11, 0.03), iron); }
   if (kind === "mallet") { b.add(cyl(0.018, 0.018, 0.3, 0, 0, 0, 8).rotateZ(Math.PI / 2).translate(0.1, 0, 0), oak); b.add(cyl(0.06, 0.06, 0.14, 0, 0, 0, 12).translate(0.27, 0.02, 0), dark); }
   if (kind === "chisel") { b.add(cyl(0.012, 0.012, 0.2, 0, 0, 0, 6).rotateZ(Math.PI / 2).translate(0.1, 0, 0), iron); b.add(B(0.19, -0.012, -0.02, 0.24, 0.012, 0.02), iron); }
-  if (kind === "jack") { // a screw jack: a squat iron barrel, the screw, a top plate, a T bar through the screw
-    b.add(cyl(0.12, 0.16, 0.36, 0, 0.18, 0, 14), iron); b.add(cyl(0.04, 0.04, 0.2, 0, 0.46, 0, 10), M("plyScrew", "#5a5a60")); b.add(cyl(0.11, 0.11, 0.04, 0, 0.58, 0, 14), iron);
-    b.add(cyl(0.015, 0.015, 0.6, 0, 0, 0, 6).rotateZ(Math.PI / 2).translate(0, 0.5, 0), iron); }
+  if (kind === "jack") { // a screw jack (origin on the ground at its middle; w = how far the screw is wound out, m): a timber base, a squat iron
+    // housing, a long bright threaded screw (thread rings), a crank bar through its head toward local +x, a timber pad on top
+    const hi = M("plyJackH", "#6e7078"), sc = M("plyJackS", "#b8bcc6"), th = M("plyJackT", "#dfe2e8"), bar = M("plyJackB", "#5a4632"), e = w || 0, yt = 0.64 + e;
+    b.add(B(-0.26, 0, -0.26, 0.26, 0.08, 0.26), oak); b.add(cyl(0.13, 0.17, 0.24, 0, 0.2, 0, 14), hi); b.add(cyl(0.155, 0.155, 0.04, 0, 0.34, 0, 14), hi);
+    b.add(cyl(0.05, 0.05, yt - 0.34, 0, 0.34 + (yt - 0.34) / 2, 0, 10), sc);
+    for (let y = 0.4; y < yt - 0.02; y += 0.05) b.add(new THREE.TorusGeometry(0.056, 0.011, 5, 12).rotateX(Math.PI / 2).translate(0, y, 0), th);
+    b.add(cyl(0.085, 0.085, 0.07, 0, yt - 0.05, 0, 12), hi);
+    b.add(cyl(0.022, 0.022, 1.12, 0, 0, 0, 7).rotateZ(Math.PI / 2).translate(0.38, yt - 0.05, 0), bar); b.add(new THREE.SphereGeometry(0.045, 8, 6).translate(0.94, yt - 0.05, 0), bar); b.add(new THREE.SphereGeometry(0.04, 8, 6).translate(-0.18, yt - 0.05, 0), bar);
+    b.add(cyl(0.14, 0.14, 0.04, 0, yt + 0.02, 0, 14), hi); b.add(B(-0.17, yt + 0.04, -0.17, 0.17, yt + 0.24, 0.17), oak); }
   if (kind === "lever") b.add(cyl(0.035, 0.045, 2.4, 0, 0, 0, 8).rotateZ(Math.PI / 2), oak); // a long wooden lever along local x (origin at its middle)
   if (kind === "timbers") { // squared timbers stacked in three layers on the sand, their ends toward the cameras' sides (along x)
     const L = w || 3.2; for (const [z, y] of [[-0.42, 0], [-0.14, 0], [0.14, 0], [0.42, 0], [-0.28, 0.26], [0, 0.26], [0.28, 0.26], [-0.14, 0.52], [0.14, 0.52]] as [number, number][]) b.add(B(-L / 2 + (y > 0.3 ? 0.2 : 0), y, z - 0.12, L / 2 - (y > 0.3 ? 0.1 : 0), y + 0.25, z + 0.12, 1), lam("plyTimber", () => ({ map: rep(planksHD(), 1, 0.3), color: "#a07850" }))); }

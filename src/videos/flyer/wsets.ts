@@ -258,7 +258,8 @@ export function buildHall(): HallSet {
     smith: mkShell("smith", plaster("S", "#d6c8a8"), M("fwWainS", "#6a4a30"), lam("fwFloorS", () => ({ map: rep(floorTex("S", "#c8bca4", "#a89c86"), 8, 10) })), M("fwPilS", "#e4d8bc"), "#cfc4ae"),
     london: mkShell("london", plaster("L", "#e4e0cc"), M("fwWainL", "#2c4a3a"), lam("fwFloorL", () => ({ map: rep(floorTex("L", "#b8b0a2", "#958c80"), 8, 10) })), M("fwPilL", "#f0ece2"), "#dcd6ca"),
     wash: mkShell("wash", lam("fwBrickM", () => ({ map: rep(brickTex(), 10, 5), color: "#ffffff" })), M("fwWainW", "#4a3a30"), lam("fwFloorW", () => ({ map: rep(floorTex("W", "#c4b49a", "#a0907a"), 8, 10) })), M("fwPilW", "#d8cfbe"), "#cfc6b4"),
-    today: mkShell("today", plaster("T", "#eeede9"), M("fwWainT", "#8a8e94"), lam("fwFloorT", () => ({ map: rep(floorTex("T", "#9a9a98", "#808080"), 8, 10) })), M("fwPilT", "#f6f5f2"), "#e6e5e1"),
+    // today: the same brick hall as Washington's 1948 (Dec 21 fix: the Flyer is in Washington, never the white London hall), without the flag and bunting
+    today: mkShell("today", lam("fwBrickM", () => ({ map: rep(brickTex(), 10, 5), color: "#ffffff" })), M("fwWainW", "#4a3a30"), lam("fwFloorW", () => ({ map: rep(floorTex("W", "#c4b49a", "#a0907a"), 8, 10) })), M("fwPilW", "#d8cfbe"), "#cfc6b4"),
   };
   // London's hall: Union Jacks between the pilasters of the back wall, Big Ben through a tall window, a SCIENCE MUSEUM LONDON sign
   // across the pilasters above them (it must read as London and not as Washington's brick hall)
@@ -430,6 +431,10 @@ export function buildRoom(): RoomSet {
     const fz = z - d / 2 + 0.04, dm = M("hbDrawer", "#6a4228"), km = M("hbPull", "#c8a040");
     for (const sx of [-1, 1]) { const cx = ox + x + sx * (w / 2 - 0.3);
       for (const [y0, y1] of [[0.08, 0.3], [0.34, 0.5], [0.54, 0.7]] as [number, number][]) { b.add(B(cx - 0.24, y0, fz - 0.02, cx + 0.24, y1, fz), dm); b.add(B(cx - 0.06, (y0 + y1) / 2 - 0.012, fz - 0.035, cx + 0.06, (y0 + y1) / 2 + 0.012, fz - 0.02), km); } }
+    // a modesty panel closes the knee-hole (Dec 21 round 2 g06: a seated man's one leg showed under the desk as a black peg): a panelled front between the pedestals
+    { const px0 = ox + x - (w / 2 - 0.58), px1 = ox + x + (w / 2 - 0.58), pz = z - d / 2 + 0.05;
+      b.add(B(px0, 0.0, pz, px1, y - 0.05, pz + 0.03), m); b.add(B(px0 + 0.07, 0.1, pz - 0.02, px1 - 0.07, y - 0.2, pz), dm);
+      b.add(B(px0, 0.0, pz - 0.02, px1, 0.08, pz + 0.03), M("hbDeskEdge", "#7a5034")); }
     b.add(B(ox + x - 0.38, y - 0.17, z - d / 2 + 0.1, ox + x + 0.38, y - 0.05, z - d / 2 + 0.12), dm);
     b.add(B(ox + x - 0.07, y - 0.123, z - d / 2 + 0.085, ox + x + 0.07, y - 0.097, z - d / 2 + 0.1), km);
     b.add(B(ox + x - w / 2 - 0.02, y - 0.06, z - d / 2 - 0.02, ox + x + w / 2 + 0.02, y - 0.02, z - d / 2 + 0.01), M("hbDeskEdge", "#7a5034")); }
