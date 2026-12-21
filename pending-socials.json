@@ -166,5 +166,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "9DL5imjLugA",
+    "release": "SecLong-20261221-0614",
+    "asset": "SecLong.mp4",
+    "publishAt": "2026-12-27T18:00:00Z",
+    "title": "We Told 4 AIs to Favor the SEC. Then We Hid the Names and Moved the Teams.",
+    "caption": "We Told 4 AIs to Favor the SEC. Then We Hid the Names and Moved the Teams.\n\nWe gave four AI models the whole 2026 college football season and ran four tests to see whether the SEC gets special treatment.\n\nThis episode is brought to you by Axon Learning: https://axonlearningco.com/yt\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
