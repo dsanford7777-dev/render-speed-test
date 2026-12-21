@@ -102,12 +102,24 @@ export const contractTex = () => ctex("fwContract", 432, 600, (g, r) => {
   g.fillStyle = "#b8322a"; g.beginPath(); g.arc(96, 528, 30, 0, 6.3); g.fill(); g.fillStyle = "#e8d080"; g.beginPath(); g.arc(96, 528, 14, 0, 6.3); g.fill();
   g.fillStyle = "#1e1a18"; g.fillRect(170, 506, 210, 4); g.fillRect(170, 556, 210, 4);
   g.strokeStyle = "#2a3a7a"; g.lineWidth = 4; g.beginPath(); g.moveTo(180, 500); g.bezierCurveTo(220, 470, 240, 520, 300, 490); g.stroke(); });
+/** the contract's clause (d) as a big-print excerpt (a held page): the clause heading and "CONTROLLED FLIGHT" marked in yellow, nothing else (round 3 g06: no running text for the caption to collide with), all in the top of a short page */
+export const clauseTex = () => ctex("fwClause2", 432, 400, (g) => {
+  g.fillStyle = "#f4f0e2"; g.fillRect(0, 0, 432, 400); g.strokeStyle = "#120c16"; g.lineWidth = 8; g.strokeRect(4, 4, 424, 392);
+  g.textAlign = "center"; g.textBaseline = "middle"; const fit = (t: string, px: number, maxW: number) => { g.font = `900 ${px}px Impact, "Arial Narrow", "Arial Black", sans-serif`; while (g.measureText(t).width > maxW && px > 20) { px -= 2; g.font = `900 ${px}px Impact, "Arial Narrow", "Arial Black", sans-serif`; } };
+  g.fillStyle = "#6a6258"; fit("CLAUSE (d)", 54, 360); g.fillText("CLAUSE (d)", 216, 52); g.fillRect(40, 92, 352, 5);
+  g.fillStyle = "#ffd84a"; g.fillRect(24, 122, 384, 250); g.strokeStyle = "#120c16"; g.lineWidth = 5; g.strokeRect(24, 122, 384, 250);
+  g.fillStyle = "#120c16"; for (const [t, y] of [["CONTROLLED", 192], ["FLIGHT", 302]] as [string, number][]) { fit(t, 104, 350); g.fillText(t, 216, y); } });
 /** the 1942 report: a grey-blue paper-bound pamphlet cover, a title block of bars, a seal ring */
-export const reportTex = () => ctex("fwReport", 432, 600, (g) => {
-  g.fillStyle = "#c8ccc4"; g.fillRect(0, 0, 432, 600); g.strokeStyle = "#120c16"; g.lineWidth = 8; g.strokeRect(4, 4, 424, 592);
-  g.fillStyle = "#26303a"; g.fillRect(50, 60, 332, 26); g.fillRect(90, 104, 252, 18); g.fillRect(120, 140, 192, 12);
-  g.strokeStyle = "#26303a"; g.lineWidth = 6; g.beginPath(); g.arc(216, 320, 70, 0, 6.3); g.stroke(); g.beginPath(); g.arc(216, 320, 44, 0, 6.3); g.stroke();
-  g.fillStyle = "#26303a"; g.fillRect(130, 470, 172, 10); g.fillRect(160, 496, 112, 8); });
+export const reportTex = () => ctex("fwReport2", 432, 600, (g) => {
+  // a bound bulletin: dark blue cloth cover, a darker spine with stitches on the left, a cream title panel with SMITHSONIAN and 1942
+  g.fillStyle = "#2c4a78"; g.fillRect(0, 0, 432, 600); g.strokeStyle = "#120c16"; g.lineWidth = 8; g.strokeRect(4, 4, 424, 592);
+  g.fillStyle = "#18294a"; g.fillRect(8, 8, 46, 584); g.strokeStyle = "#e8c860"; g.lineWidth = 4; for (let y = 40; y < 580; y += 36) { g.beginPath(); g.moveTo(22, y); g.lineTo(40, y); g.stroke(); }
+  g.fillStyle = "#f2ead0"; g.fillRect(84, 70, 308, 460); g.strokeStyle = "#e8c860"; g.lineWidth = 8; g.strokeRect(84, 70, 308, 460); g.strokeStyle = "#120c16"; g.lineWidth = 4; g.strokeRect(94, 80, 288, 440);
+  g.textAlign = "center"; g.textBaseline = "middle"; const fit = (t: string, px: number, maxW: number) => { g.font = `900 ${px}px Impact, "Arial Narrow", "Arial Black", sans-serif`; while (g.measureText(t).width > maxW && px > 20) { px -= 2; g.font = `900 ${px}px Impact, "Arial Narrow", "Arial Black", sans-serif`; } };
+  g.fillStyle = "#1e1a18"; fit("SMITHSONIAN", 70, 262); g.fillText("SMITHSONIAN", 238, 160);
+  g.fillStyle = "#6a6258"; g.fillRect(120, 214, 236, 6); g.fillRect(120, 232, 236, 3);
+  g.fillStyle = "#b8322a"; fit("1942", 190, 262); g.fillText("1942", 238, 340);
+  g.fillStyle = "#6a6258"; g.fillRect(120, 440, 236, 3); g.fillRect(120, 456, 236, 6); });
 /** a one-dollar bill: green-grey paper, a dark border, a portrait oval, a big 1 in the corners */
 export const dollarTex = () => ctex("fwDollar", 400, 170, (g) => {
   g.fillStyle = "#dfe6d2"; g.fillRect(0, 0, 400, 170); g.strokeStyle = "#2a4a32"; g.lineWidth = 10; g.strokeRect(6, 6, 388, 158);

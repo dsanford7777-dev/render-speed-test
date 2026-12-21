@@ -1,6 +1,6 @@
 // "Yes, Virginia": where things stand. One room, dressed seven ways (only the dressing in shot is switched on).
 // Cameras usually sit on the -z side looking toward +z, so world +x is screen LEFT.
-//   parlor  the O'Hanlons' parlor, New York, 1897: wallpaper, a mantel, an armchair, a round table, a rug
+//   parlor  the O'Hanlons' parlor, New York, 1897: wallpaper, a mantel, a rug
 //   news    The Sun's editorial room, 1897: two desks heaped with papers, a pigeonhole case, a hat stand
 //   school  a New York schoolroom: a blackboard, the teacher's desk, small pupils' desks
 //   home    the family's living room today, at Christmas: a sofa, a decorated tree, a garland

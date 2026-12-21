@@ -41,10 +41,27 @@ const trunkWoodTex = () => ctex("hbTrunkWood", 256, 256, (g) => { g.fillStyle = 
 /** a soft round contact shadow (dark in the middle, fading out) */
 const softShadowTex = () => ctex("hbSoftShadow", 128, 128, (g) => { g.clearRect(0, 0, 128, 128); const gr = g.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, "rgba(52,32,18,0.5)"); gr.addColorStop(0.6, "rgba(52,32,18,0.28)"); gr.addColorStop(1, "rgba(52,32,18,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
 
-export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "ore" | "logs" | "lamp" | "boulders" | "viewer" | "rug" | "trunk" | "bag" | "sack" | "pile" | "tub" | "stack" | "picket" | "split" | "phone" | "phoneOff" | "handset" | "notepad";
+/** a 48-star U.S. flag (1912-1959) */
+const usFlagTex = () => ctex("ndFlagUS", 380, 200, (g) => {
+  for (let i = 0; i < 13; i++) { g.fillStyle = i % 2 ? "#f4f0e6" : "#b22234"; g.fillRect(0, (i * 200) / 13, 380, 200 / 13 + 1); }
+  g.fillStyle = "#3c3b6e"; g.fillRect(0, 0, 152, 108); g.fillStyle = "#f4f0e6"; for (let r = 0; r < 6; r++) for (let k = 0; k < 8; k++) { g.beginPath(); g.arc(10 + k * 19, 9 + r * 18, 3.2, 0, 6.3); g.fill(); } });
+/** Canada's flag in 1958, the Red Ensign: a red field, the Union Jack in the canton, the shield with a red maple leaf on the fly */
+const caFlagTex = () => ctex("ndFlagCA", 380, 200, (g) => {
+  g.fillStyle = "#c8202c"; g.fillRect(0, 0, 380, 200);
+  // the Union Jack canton (190 x 100): blue field, white diagonals, red diagonals, white cross, red cross
+  g.save(); g.beginPath(); g.rect(0, 0, 190, 100); g.clip(); g.fillStyle = "#1c2f6e"; g.fillRect(0, 0, 190, 100);
+  g.strokeStyle = "#f4f0e6"; g.lineWidth = 20; g.beginPath(); g.moveTo(0, 0); g.lineTo(190, 100); g.moveTo(190, 0); g.lineTo(0, 100); g.stroke();
+  g.strokeStyle = "#c8202c"; g.lineWidth = 8; g.beginPath(); g.moveTo(0, 0); g.lineTo(190, 100); g.moveTo(190, 0); g.lineTo(0, 100); g.stroke();
+  g.fillStyle = "#f4f0e6"; g.fillRect(0, 36, 190, 28); g.fillRect(81, 0, 28, 100); g.fillStyle = "#c8202c"; g.fillRect(0, 43, 190, 14); g.fillRect(88, 0, 14, 100); g.restore();
+  // the shield on the fly: a cream shield with a big red maple leaf
+  g.fillStyle = "#f4f0e6"; g.beginPath(); g.moveTo(250, 52); g.lineTo(350, 52); g.lineTo(350, 128); g.quadraticCurveTo(350, 170, 300, 186); g.quadraticCurveTo(250, 170, 250, 128); g.closePath(); g.fill();
+  const leaf: [number, number][] = [[0, -1], [0.18, -0.6], [0.4, -0.72], [0.34, -0.3], [0.8, -0.45], [0.62, -0.05], [0.9, 0.02], [0.45, 0.45], [0.5, 0.7], [0.1, 0.58], [0.06, 1], [-0.06, 1], [-0.1, 0.58], [-0.5, 0.7], [-0.45, 0.45], [-0.9, 0.02], [-0.62, -0.05], [-0.8, -0.45], [-0.34, -0.3], [-0.4, -0.72], [-0.18, -0.6]];
+  g.fillStyle = "#c8202c"; g.beginPath(); leaf.forEach(([x, y], i) => (i ? g.lineTo(300 + x * 34, 108 + y * 40) : g.moveTo(300 + x * 34, 108 + y * 40))); g.closePath(); g.fill(); });
+
+export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "ore" | "logs" | "lamp" | "boulders" | "viewer" | "rug" | "trunk" | "bag" | "sack" | "pile" | "tub" | "stack" | "picket" | "split" | "phone" | "phoneOff" | "handset" | "phoneR" | "phoneROff" | "handsetR" | "notepad" | "ring" | "tear" | "blotter" | "deskx" | "calA" | "calB" | "marker" | "flagUS" | "flagCA";
 /** width (along local x) and height of each, for the framing measurements */
 export const FG_SIZE: Record<FgKind, [number, number]> = { bench: [1.6, 0.9], rail: [2.4, 1.0], barrel: [0.62, 0.9], crate: [0.62, 0.62], hydrant: [0.42, 0.78], hydrantOld: [0.4, 0.95],
-  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [1.3, 0.55], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45], rug: [3.0, 0.02], trunk: [0.7, 0.32], bag: [0.44, 0.38], sack: [0.6, 0.85], pile: [1.4, 0.5], tub: [0.62, 0.3], stack: [0.3, 0.12], picket: [2.4, 1.0], split: [3.0, 1.2], phone: [0.24, 0.16], phoneOff: [0.24, 0.12], handset: [0.08, 0.22], notepad: [0.12, 0.17] };
+  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [1.3, 0.55], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45], rug: [3.0, 0.02], trunk: [0.7, 0.32], bag: [0.44, 0.38], sack: [0.6, 0.85], pile: [1.4, 0.5], tub: [0.62, 0.3], stack: [0.3, 0.12], picket: [2.4, 1.0], split: [3.0, 1.2], phone: [0.26, 0.18], phoneOff: [0.26, 0.12], phoneR: [0.26, 0.18], phoneROff: [0.26, 0.12], handsetR: [0.08, 0.22], handset: [0.08, 0.22], notepad: [0.12, 0.17], calA: [0.3, 0.36], calB: [0.3, 0.36], ring: [0.6, 0.3], tear: [0.03, 0.06], blotter: [0.5, 0.1], deskx: [2.0, 0.78], marker: [0.04, 0.04], flagUS: [1.0, 2.3], flagCA: [1.0, 2.3] };
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const cyl = (rt: number, rb: number, h: number, x: number, y: number, z: number, n = 16) => new THREE.CylinderGeometry(rt, rb, h, n).translate(x, y, z);
 
@@ -198,21 +215,64 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     for (const y of [0.35, 0.7, 1.02]) { const cg = new THREE.CylinderGeometry(0.065, 0.065, w, 7); cg.rotateZ(Math.PI / 2); cg.translate(0, y, 0); b.add(cg, wd); }
     { const cg = new THREE.CylinderGeometry(0.06, 0.06, w - 0.2, 7, 1, false, 0, Math.PI); cg.rotateZ(Math.PI / 2); cg.translate(0, 1.07, 0); b.add(cg, sn); }
     b.add(B(-w / 2 - 0.1, -0.02, -0.3, w / 2 + 0.1, 0.1, 0.3), sn); }
-  if (kind === "phone" || kind === "phoneOff" || kind === "handset") { // a 1950s black desk telephone (origin on the desk top under
-    // its middle, the dial facing local -z), its handset lying across the cradle; "handset" alone stands along local y (earpiece up)
-    const blk = M("ndPhone", "#1c1c20"), hs = (gg: Batch, m: THREE.Matrix4) => {
-      const bar = new THREE.CylinderGeometry(0.018, 0.018, 0.16, 10); bar.applyMatrix4(m); gg.add(bar, blk);
-      for (const sy of [-1, 1]) { const cup = new THREE.CylinderGeometry(0.03, 0.026, 0.05, 14); cup.rotateX(Math.PI / 2); cup.translate(0, sy * 0.085, -0.022); cup.applyMatrix4(m); gg.add(cup, blk); } };
-    if (kind === "handset") hs(b, new THREE.Matrix4());
-    else { b.add(new THREE.CylinderGeometry(0.1, 0.12, 0.09, 20).scale(1.1, 1, 0.9).translate(0, 0.045, 0), blk);
-      const dial = new THREE.Mesh(new THREE.CircleGeometry(0.052, 24), new THREE.MeshLambertMaterial({ map: dialTex() }));
-      dial.position.set(0, 0.06, -0.085); dial.lookAt(0, 0.06 + 0.6, -0.085 - 1); g.add(dial);
-      for (const sx of [-1, 1]) b.add(B(sx * 0.075 - 0.012, 0.08, -0.02, sx * 0.075 + 0.012, 0.125, 0.02), blk);
-      if (kind === "phone") hs(b, new THREE.Matrix4().makeRotationZ(Math.PI / 2).premultiply(new THREE.Matrix4().makeRotationY(0)).setPosition(0, 0.135, 0)); }
+  if (kind === "phone" || kind === "phoneOff" || kind === "handset" || kind === "phoneR" || kind === "phoneROff" || kind === "handsetR") {
+    const red = kind.endsWith("R") || kind === "phoneROff", base = kind.replace("R", "").replace("Off", "") + (kind.endsWith("Off") ? "Off" : ""); // a 1950s rotary desk telephone (origin on the desk top under
+    // its middle, the dial facing local -z): a tapered body with a sloped front carrying the dial, the arched handset on its cradle
+    // across the top; "handset" alone stands along local y (earpiece up)
+    const blk = red ? M("ndPhoneRed", "#c8222a") : M("ndPhone", "#2e2e36"), hsm = red ? M("ndHsRed", "#e43c40") : M("ndHsBlk", "#4c4c58"), pale = M("ndPhoneP", "#9a9a9e");
+    const hsOld = (gg: Batch, m: THREE.Matrix4) => {
+      const bar = new THREE.CylinderGeometry(0.019, 0.019, 0.16, 10); bar.applyMatrix4(m); gg.add(bar, hsm);
+      for (const sy of [-1, 1]) { const cup = new THREE.CylinderGeometry(0.03, 0.026, 0.05, 14); cup.rotateX(Math.PI / 2); cup.translate(0, sy * 0.085, -0.022); cup.applyMatrix4(m); gg.add(cup, hsm); } };
+    if (base === "handset") hsOld(b, new THREE.Matrix4());
+    else {
+      // round 3: body = a side profile (u = toward the front, y up) extruded across the width, softly bevelled; the front slope is
+      // steep (about 45 degrees) and long enough for the whole dial, so the dial reads as a round dial from above and from the side
+      const sh = new THREE.Shape(); [[0.125, 0], [-0.125, 0], [-0.12, 0.055], [-0.08, 0.092], [-0.01, 0.1], [0.03, 0.098], [0.125, 0.012]].forEach(([u, y], i) => (i ? sh.lineTo(u, y) : sh.moveTo(u, y)));
+      const bg = new THREE.ExtrudeGeometry(sh, { depth: 0.26, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.008, bevelSegments: 2, steps: 1 });
+      bg.translate(0, 0, -0.13); bg.rotateY(Math.PI / 2); b.add(bg, blk);
+      // the dial whole on the front slope: a pale rim, a dark plate, a ring of pale finger holes (no slot line, no card holder)
+      const dial = new THREE.Mesh(new THREE.CircleGeometry(0.05, 32), new THREE.MeshLambertMaterial({ map: dialTex(), emissiveMap: dialTex(), emissive: new THREE.Color(0.3, 0.3, 0.3) }));
+      dial.position.set(0, 0.063, -0.085); dial.lookAt(0, 0.063 + 0.741, -0.085 - 0.671); g.add(dial);
+      if (base === "phone") { // the handset lying across the top like a dumbbell: a straight bar, a flared cup at each end (the ear and mouth cups)
+        for (const sx of [-1, 1]) b.add(cyl(0.034, 0.043, 0.06, sx * 0.088, 0.14, 0.0, 20), hsm);
+        b.add(cyl(0.019, 0.019, 0.176, 0, 0, 0, 12).rotateZ(Math.PI / 2).translate(0, 0.152, 0.0), hsm); }
+      else for (const sx of [-1, 1]) b.add(B(sx * 0.07 - 0.012, 0.094, -0.02, sx * 0.07 + 0.012, 0.128, 0.02), pale); } // the empty cradle: two pale prongs
   }
+  if (kind === "ring") { // ring lines: three yellow arcs either side, a cartoon ring (the phone's centre at the origin, facing local -z)
+    const y = M("ndRing", "#ffd23a");
+    for (const [r, k] of [[0.17, 0], [0.23, 1], [0.29, 2]]) for (const sx of [0, 1]) { const arc = 1.0 - k * 0.1, t = new THREE.TorusGeometry(r, 0.0075 + k * 0.0005, 6, 22, arc); t.rotateZ(-arc / 2 + sx * Math.PI); b.add(t, y); } }
+  if (kind === "tear") { // a tear: a blue drop with a short wet streak above it (origin at the drop's middle, facing the camera at local -z)
+    const t = M("ndTear", "#7cc4ff"); b.add(new THREE.SphereGeometry(0.014, 12, 10).scale(1, 1.35, 0.6), t); b.add(B(-0.004, 0.012, -0.004, 0.004, 0.05, 0.004), t); }
+  if (kind === "blotter") { // a desk blotter (dark green pad on leather corners), two sheets of paper, a pencil, a pencil cup (origin on the desk top)
+    b.add(B(-0.25, 0.0, -0.16, 0.25, 0.012, 0.16), M("ndBlot", "#2e4a3a")); b.add(B(-0.2, 0.012, -0.12, 0.1, 0.016, 0.08), M("ndPaper", "#efe8d8")); b.add(B(-0.17, 0.016, -0.09, 0.13, 0.019, 0.1), M("ndPaper2", "#e2dac4"));
+    b.add(B(0.12, 0.012, -0.05, 0.3, 0.02, -0.035), M("ndPencil", "#d8a030")); b.add(cyl(0.035, 0.032, 0.09, 0.2, 0.05, 0.1, 14), M("ndCup", "#8a8e92")); for (const dx of [-0.01, 0.012]) b.add(cyl(0.004, 0.004, 0.09, 0.2 + dx, 0.12, 0.1, 5), M("ndPencil", "#d8a030"));
+    b.add(cyl(0.04, 0.036, 0.09, -0.27, 0.045, 0.1, 16), M("ndMug", "#ece6d8")); b.add(cyl(0.034, 0.034, 0.006, -0.27, 0.088, 0.1, 16), M("ndCoffee", "#4a2c1a")); b.add(new THREE.TorusGeometry(0.026, 0.007, 6, 12, Math.PI).rotateZ(-Math.PI / 2).translate(-0.31, 0.05, 0.1), M("ndMug", "#ece6d8"));
+    b.add(B(-0.6, 0.0, -0.1, -0.45, 0.008, 0.08), M("ndPaper", "#efe8d8")); b.add(B(0.32, 0.0, -0.12, 0.5, 0.008, 0.06), M("ndPaper2", "#e2dac4")); }
+  if (kind === "deskx") { // the steel desk's near end: a grey-green top a pace deep with its two front legs (origin on the floor under the middle of its far edge)
+    const m = M("hbDesk#5e6a5e", "#5e6a5e"); b.add(B(-w / 2, 0.73, -0.3, w / 2, 0.78, 0.0), m);
+    for (const sx of [-1, 1]) b.add(B(sx * (w / 2 - 0.08) - 0.05, 0, -0.28, sx * (w / 2 - 0.08) + 0.05, 0.73, -0.18), m); }
+  if (kind === "marker") { // a red grease pencil, 0.2 m long, pointing along local +z (the hand end at the origin, a dark point at the tip)
+    b.add(B(-0.011, -0.011, 0.0, 0.011, 0.011, 0.17), M("ndMarkR", "#d8322a")); b.add(B(-0.007, -0.007, 0.17, 0.007, 0.007, 0.2), M("ndMarkT", "#2a1a1a")); b.add(B(-0.0115, -0.0115, 0.02, 0.0115, 0.0115, 0.04), M("ndMarkW", "#f2eee0")); }
   if (kind === "notepad") { // a reporter's notepad: a card back and a white page, held upright (origin at its middle)
     b.add(B(-0.06, -0.085, 0.004, 0.06, 0.085, 0.012), M("ndPadB", "#7a5a3a")); b.add(B(-0.056, -0.08, -0.002, 0.056, 0.08, 0.004), M("ndPadW", "#f6f2e6"));
     for (let k = 0; k < 6; k++) b.add(B(-0.045, 0.05 - k * 0.022, -0.004, 0.03 - (k % 2) * 0.02, 0.054 - k * 0.022, -0.002), M("ndInk", "#2a2a4a")); }
+  if (kind === "calA" || kind === "calB") { // a tear-off calendar page, held up (origin at its middle, facing local -z): a coloured header with a leaf (A, Nov 30)
+    // or a little fir tree (B, Dec 24), a grid of day cells, the last-but-few cell ringed in red; no digits, no words
+    const A = kind === "calA", pg = M("ndCalPg", "#f6f1e2"), hd = M(A ? "ndCalHa" : "ndCalHb", A ? "#d9822b" : "#c8262a"), gy = M("ndCalCell", "#b9b2a0"), rd = M("ndCalRing", "#d82a2a");
+    b.add(B(-0.15, -0.18, 0.0, 0.15, 0.18, 0.012), pg); b.add(B(-0.15, 0.09, -0.004, 0.15, 0.18, 0.0), hd);
+    if (A) { // a maple leaf (the flag's outline) in dark red-brown on the header, with a stem, flat on the page face
+      const lp: [number, number][] = [[0, -1], [0.18, -0.6], [0.4, -0.72], [0.34, -0.3], [0.8, -0.45], [0.62, -0.05], [0.9, 0.02], [0.45, 0.45], [0.5, 0.7], [0.1, 0.58], [0.06, 1], [-0.06, 1], [-0.1, 0.58], [-0.5, 0.7], [-0.45, 0.45], [-0.9, 0.02], [-0.62, -0.05], [-0.8, -0.45], [-0.34, -0.3], [-0.4, -0.72], [-0.18, -0.6]];
+      const sh = new THREE.Shape(); lp.forEach(([x, y], i) => (i ? sh.lineTo(x * 0.04, -y * 0.036) : sh.moveTo(x * 0.04, -y * 0.036))); sh.closePath();
+      b.add(new THREE.ShapeGeometry(sh).rotateY(Math.PI).translate(0, 0.137, -0.006), M("ndCalLeaf", "#7a2410")); }
+    else { b.add(new THREE.ConeGeometry(0.045, 0.08, 10).rotateX(-Math.PI / 2).rotateX(Math.PI / 2).translate(0, 0.14, -0.015), M("ndCalTree", "#2e7a3a")); b.add(B(-0.006, 0.09, -0.012, 0.006, 0.1, -0.004), M("ndCalTrunk", "#5a3a22")); }
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) { if (r === 4 && c > 4) continue; b.add(B(-0.125 + c * 0.0375, 0.05 - r * 0.045, -0.004, -0.098 + c * 0.0375, 0.075 - r * 0.045, 0.0), gy); }
+    const rc = A ? [0, 4] : [0, 2]; b.add(new THREE.TorusGeometry(0.024, 0.0045, 6, 18).translate(-0.1115 + rc[1] * 0.0375, 0.0625 - rc[0] * 0.045 - 0.002, -0.006), rd); }
+  if (kind === "flagUS" || kind === "flagCA") { // a flag on a gold pole (origin on the floor under the pole): the cloth hangs from the pole's top, flying
+    // toward -x (the U.S. flag: screen right when the prop's yaw is 0) or +x (Canada's Red Ensign), its face toward the cameras (-z)
+    const us = kind === "flagUS", gold = M("ndFlagP", "#c8a040");
+    b.add(cyl(0.022, 0.022, 2.45, 0, 1.225, 0, 8), gold); b.add(cyl(0.2, 0.24, 0.06, 0, 0.03, 0, 14), M("ndFlagB", "#8a6a34")); b.add(new THREE.SphereGeometry(0.045, 10, 8).translate(0, 2.48, 0), gold);
+    const cloth = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.474).rotateY(Math.PI), lam(us ? "ndFlagUSm" : "ndFlagCAm", () => ({ map: us ? usFlagTex() : caFlagTex(), side: THREE.DoubleSide })));
+    cloth.position.set(us ? -0.45 : 0.45, 2.1, 0); if (!us) cloth.scale.x = -1; g.add(cloth); }
   b.build(g, true); g.traverse((o) => o.layers.set(NOINK));
   // the ore heap casts and takes no sun shadow (shadowed faces came out a pale lavender); its own soft shadow sits under it
   if (kind === "ore" || kind === "tub") g.traverse((o) => { o.castShadow = false; o.receiveShadow = false; });

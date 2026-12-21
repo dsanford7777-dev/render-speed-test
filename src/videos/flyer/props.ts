@@ -40,12 +40,38 @@ const trunkWoodTex = () => ctex("hbTrunkWood", 256, 256, (g) => { g.fillStyle = 
 /** a soft round contact shadow (dark in the middle, fading out) */
 const softShadowTex = () => ctex("hbSoftShadow", 128, 128, (g) => { g.clearRect(0, 0, 128, 128); const gr = g.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, "rgba(52,32,18,0.5)"); gr.addColorStop(0.6, "rgba(52,32,18,0.28)"); gr.addColorStop(1, "rgba(52,32,18,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
 
-export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "ore" | "logs" | "lamp" | "boulders" | "viewer" | "rug" | "trunk" | "bag" | "sack" | "pile" | "tub" | "stack" | "picket" | "split";
+
+/** Orville's portrait: a cartoon bust in the Shorts' own drawing style (round outlined head, grey hair, grey moustache, a quiet mouth),
+ *  charcoal suit, high white collar, dark tie, on a warm sepia ground */
+const orvilleBust = () => ctex("fwOrvilleBust", 360, 460, (g) => { const gr = g.createLinearGradient(0, 0, 0, 460); gr.addColorStop(0, "#d8c49a"); gr.addColorStop(1, "#b89c70"); g.fillStyle = gr; g.fillRect(0, 0, 360, 460);
+  g.lineWidth = 9; g.strokeStyle = "#120c16"; g.lineJoin = "round";
+  g.fillStyle = "#3a3a40"; g.beginPath(); g.moveTo(30, 470); g.quadraticCurveTo(40, 340, 130, 318); g.lineTo(230, 318); g.quadraticCurveTo(320, 340, 330, 470); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = "#f4f0e6"; g.beginPath(); g.moveTo(140, 318); g.lineTo(180, 392); g.lineTo(220, 318); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = "#5a2a2a"; g.beginPath(); g.moveTo(172, 372); g.lineTo(188, 372); g.lineTo(194, 450); g.lineTo(180, 462); g.lineTo(166, 450); g.closePath(); g.fill();
+  g.fillStyle = "#f0caa4"; g.fillRect(152, 270, 56, 62); g.strokeRect(152, 270, 56, 62);
+  g.fillStyle = "#f0caa4"; g.beginPath(); g.ellipse(180, 190, 92, 108, 0, 0, 7); g.fill(); g.stroke();
+  g.fillStyle = "#8e8a86"; g.beginPath(); g.ellipse(180, 118, 94, 52, 0, Math.PI, 0); g.lineTo(272, 150); g.quadraticCurveTo(230, 112, 180, 112); g.quadraticCurveTo(130, 112, 88, 150); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = "#f0caa4"; for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(180 + sx * 94, 196, 14, 26, 0, 0, 7); g.fill(); g.stroke(); }
+  g.strokeStyle = "#6a6662"; g.lineWidth = 11; for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(180 + sx * 24, 153); g.quadraticCurveTo(180 + sx * 46, 148, 180 + sx * 62, 160); g.stroke(); }
+  g.fillStyle = "#120c16"; for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(180 + sx * 40, 184, 9, 12, 0, 0, 7); g.fill(); }
+  g.fillStyle = "#8e8a86"; g.strokeStyle = "#120c16"; g.lineWidth = 7; g.beginPath(); g.moveTo(180, 222); g.quadraticCurveTo(120, 214, 110, 250); g.quadraticCurveTo(150, 246, 180, 238); g.quadraticCurveTo(210, 246, 250, 250); g.quadraticCurveTo(240, 214, 180, 222); g.closePath(); g.fill(); g.stroke();
+  g.strokeStyle = "#120c16"; g.lineWidth = 7; g.beginPath(); g.moveTo(158, 266); g.quadraticCurveTo(180, 270, 202, 266); g.stroke(); });
+
+export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "ore" | "logs" | "lamp" | "boulders" | "viewer" | "rug" | "trunk" | "bag" | "sack" | "pile" | "tub" | "stack" | "picket" | "split" | "skiff" | "skiffRow" | "mallet" | "pointer" | "standEmpty" | "lantern" | "portrait" | "fedora" | "sheet" | "drape" | "propeller" | "pen";
 /** width (along local x) and height of each, for the framing measurements */
 export const FG_SIZE: Record<FgKind, [number, number]> = { bench: [1.6, 0.9], rail: [2.4, 1.0], barrel: [0.62, 0.9], crate: [0.62, 0.62], hydrant: [0.42, 0.78], hydrantOld: [0.4, 0.95],
-  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [1.3, 0.55], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45], rug: [3.0, 0.02], trunk: [0.7, 0.32], bag: [0.44, 0.38], sack: [0.6, 0.85], pile: [1.4, 0.5], tub: [0.62, 0.3], stack: [0.3, 0.12], picket: [2.4, 1.0], split: [3.0, 1.2] };
+  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [1.3, 0.55], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45], rug: [3.0, 0.02], trunk: [0.7, 0.32], bag: [0.44, 0.38], sack: [0.6, 0.85], pile: [1.4, 0.5], tub: [0.62, 0.3], stack: [0.3, 0.12], picket: [2.4, 1.0], split: [3.0, 1.2], mallet: [0.5, 0.14], pointer: [0.4, 0.8], skiff: [1.5, 0.6], skiffRow: [1.5, 0.6], standEmpty: [1.5, 1.6], lantern: [0.25, 0.45], portrait: [0.62, 0.8], fedora: [0.36, 0.18], sheet: [2.2, 0.5], drape: [3.5, 1.9], propeller: [1.0, 1.75], pen: [0.2, 0.1] };
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const cyl = (rt: number, rb: number, h: number, x: number, y: number, z: number, n = 16) => new THREE.CylinderGeometry(rt, rb, h, n).translate(x, y, z);
+
+/** a cloth: a grid over (u, v) in the given ranges, each point placed by f; `lift` pushes it out along its normal (a hem laid on the cloth) */
+const clothGeo = (f: (u: number, v: number) => [number, number, number], u0: number, u1: number, v0: number, v1: number, nx: number, ny: number, lift = 0): THREE.BufferGeometry => {
+  const pos: number[] = [], idx: number[] = [];
+  for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) pos.push(...f(u0 + ((u1 - u0) * i) / nx, v0 + ((v1 - v0) * j) / ny));
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i, c = a + 1, d = a + nx + 1, e = d + 1; idx.push(a, d, c, c, d, e); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  if (lift) { const p = g.attributes.position as THREE.BufferAttribute, n = g.attributes.normal as THREE.BufferAttribute; for (let q = 0; q < p.count; q++) p.setXYZ(q, p.getX(q) + n.getX(q) * lift, p.getY(q) + n.getY(q) * lift, p.getZ(q) + n.getZ(q) * lift); }
+  return g; };
 
 export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
   const g = new THREE.Group(), b = new Batch();
@@ -197,6 +223,77 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     for (const y of [0.35, 0.7, 1.02]) { const cg = new THREE.CylinderGeometry(0.065, 0.065, w, 7); cg.rotateZ(Math.PI / 2); cg.translate(0, y, 0); b.add(cg, wd); }
     { const cg = new THREE.CylinderGeometry(0.06, 0.06, w - 0.2, 7, 1, false, 0, Math.PI); cg.rotateZ(Math.PI / 2); cg.translate(0, 1.07, 0); b.add(cg, sn); }
     b.add(B(-w / 2 - 0.1, -0.02, -0.3, w / 2 + 0.1, 0.1, 0.3), sn); }
+  if (kind === "skiff" || kind === "skiffRow") { // a plain rowing skiff afloat (w = its length, default 3.8 m): a painted hull, an inner floor, two thwarts, two oars shipped
+    const L = w0 || 3.8, hw = 0.62, ph = M("fwSkiffHull", "#5a4a3c"), rim = M("fwSkiffRim", "#c9b890"), inn = M("fwSkiffIn", "#2e241c"), th = M("fwSkiffThwart", "#b49a6c"), oar = M("fwSkiffOar", "#9a7a50");
+    const outline = (k: number) => { const s0 = new THREE.Shape(), a = L / 2 * k, c = hw * k; s0.moveTo(0, -a * 0.98); s0.bezierCurveTo(c * 0.9, -a * 0.8, c * 1.05, -a * 0.2, c, a * 0.45); s0.lineTo(c * 0.8, a); s0.lineTo(-c * 0.8, a); s0.lineTo(-c, a * 0.45); s0.bezierCurveTo(-c * 1.05, -a * 0.2, -c * 0.9, -a * 0.8, 0, -a * 0.98); return s0; };
+    const hull = new THREE.ExtrudeGeometry(outline(1), { depth: 0.62, bevelEnabled: false, curveSegments: 14 }); hull.rotateX(-Math.PI / 2); hull.translate(0, -0.2, 0); b.add(hull, ph);
+    const lip = new THREE.ExtrudeGeometry(outline(1), { depth: 0.05, bevelEnabled: false, curveSegments: 14 }); lip.rotateX(-Math.PI / 2); lip.translate(0, 0.42, 0); b.add(lip, rim);
+    const floor = new THREE.ExtrudeGeometry(outline(0.86), { depth: 0.02, bevelEnabled: false, curveSegments: 14 }); floor.rotateX(-Math.PI / 2); floor.translate(0, 0.46, 0); b.add(floor, inn);
+    for (const z of [-0.55, 0.45]) b.add(B(-hw * 0.9, 0.44, z - 0.14, hw * 0.9, 0.5, z + 0.14), th);
+    if (kind === "skiffRow") { // being rowed (round 3 g02): the oars pivot in oarlocks on the gunwales, the handles cross in front of a rower seated on the aft thwart (hands at (+-0.13, 0.86, 0.05)), the blades dip out in the water
+      const bl = M("fwSkiffBlade", "#d8c49a"), lk = M("fwSkiffLock", "#2c2a2c");
+      for (const sx of [-1, 1]) { const A = new THREE.Vector3(sx * 0.13, 0.86, 0.05), P = new THREE.Vector3(sx * 0.62, 0.62, 0.42), D = P.clone().sub(A).normalize(), E = P.clone().addScaledVector(D, 1.5);
+        const seg = (a: THREE.Vector3, c: THREE.Vector3, r: number, m: THREE.Material) => { const len = a.distanceTo(c), g = new THREE.CylinderGeometry(r, r, len, 8); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), c.clone().sub(a).normalize())); const mid = a.clone().add(c).multiplyScalar(0.5); g.translate(mid.x, mid.y, mid.z); b.add(g, m); };
+        seg(A, E, 0.028, oar); const E2 = E.clone().addScaledVector(D, 0.6); E2.y = Math.min(E2.y, -0.02); seg(E, E2, 0.1, bl);
+        b.add(cyl(0.04, 0.04, 0.12, sx * 0.62, 0.58, 0.42), lk); }
+    } else for (const sx of [-1, 1]) { const og = new THREE.BoxGeometry(0.05, 0.04, 2.6); og.rotateY(sx * 0.35); og.translate(sx * 0.95, 0.62, -0.05); b.add(og, oar); } }
+  if (kind === "sheet") { // the unveiling's dust sheet dropped on the floor (round 3 g06): one cloth with pleats and ridges, a navy hem all round, a corner trailing out
+    const k = w / 2.2, W = 2.5 * k, D = 1.7 * k;
+    const f = (u: number, v: number): [number, number, number] => { const a0 = (u - 0.5) * 2, c0 = (v - 0.5) * 2, a = a0 * (1 - 0.1 * Math.sin(4 * c0 + 1)), c = c0 * (1 - 0.14 * Math.sin(3 * a0 + 0.5)), r = Math.pow(Math.pow(Math.abs(a0), 2.4) + Math.pow(Math.abs(c0), 2.4), 1 / 2.4), env = Math.pow(Math.max(0, 1 - r * r), 0.5);
+      const h = env * k * (0.24 + 0.13 * Math.sin(5.2 * a0 + 1.1) + 0.1 * Math.sin(8.5 * c0 + 3 * a0) + 0.06 * Math.sin(13 * a0 - 2 * c0 + 0.7));
+      return [a * W / 2, 0.03 + h, c * D / 2]; };
+    for (const [u0, u1, v0, v1] of [[0, 1, 0, 1], [0, 0.045, 0, 1], [0.955, 1, 0, 1], [0.045, 0.955, 0, 0.06], [0.045, 0.955, 0.94, 1]]) {
+      const hem = !(u0 === 0 && u1 === 1), alongV = u1 - u0 < 0.1;
+      b.add(clothGeo(f, u0, u1, v0, v1, hem ? (alongV ? 2 : 44) : 44, hem ? (alongV ? 44 : 2) : 30, hem ? 0.016 : 0), hem ? M("fwSheetHem", "#2e3d5e") : M("fwSheetW", "#d6dee9")); } }
+  if (kind === "drape") { // the unveiling's dust sheet hanging off the Flyer's upper wing, seen from the leading edge (origin: the wing's middle on the ground; local x along the span, z toward the nose): the cloth over the wing top and down the front in pleats, a navy hem
+    const x0 = -5.7, x1 = -2.2, topY = 2.64, front = 1.04, wt = (z: number) => 2.625 + 0.06 * (1 - (z / 0.99) * (z / 0.99)) + 0.03;
+    const top = (u: number, v: number): [number, number, number] => { const x = x0 + u * (x1 - x0), z = -1.0 + v * (front + 1.0); return [x, wt(Math.min(z, 0.99)) + 0.02 * Math.sin(4 * x + 2 * z), z]; };
+    const hang = (u: number, v: number): [number, number, number] => { const x = x0 + u * (x1 - x0), len = 1.25 + 0.6 * Math.pow(1 - u, 1.4) + 0.07 * Math.sin(5.3 * x), y = topY - v * len;
+      const fold = 0.2 * Math.sin(3.4 * x + 0.5) * (0.3 + 0.7 * v) + 0.08 * Math.sin(8.2 * x + 2) * v; return [x, y, front + 0.02 + fold + 0.1 * v]; };
+    const sheetM = M("fwSheetW", "#d6dee9"), hemM = M("fwSheetHem", "#2e3d5e");
+    b.add(clothGeo(top, 0, 1, 0, 1, 30, 8, 0), sheetM); b.add(clothGeo(hang, 0, 1, 0, 0.9, 44, 14, 0), sheetM); b.add(clothGeo(hang, 0, 1, 0.9, 0.955, 44, 3, 0), sheetM);
+    b.add(clothGeo(hang, 0, 1, 0.955, 1, 44, 3, 0.012), hemM); b.add(clothGeo(hang, 0, 0.012, 0, 1, 2, 14, 0.01), hemM); }
+  if (kind === "mallet") { // a wooden mallet held at the handle's end (origin), head out along +x: a flat handle, an iron-banded head
+    b.add(B(-0.04, -0.015, -0.015, 0.4, 0.015, 0.015), M("fwMalH", "#9a6a3a")); b.add(B(0.36, -0.075, -0.055, 0.52, 0.075, 0.055), M("fwMalHead", "#6a4a2e")); for (const x of [0.375, 0.505]) b.add(B(x - 0.01, -0.08, -0.06, x + 0.01, 0.08, 0.06), iron); }
+  if (kind === "pointer") { // a museum pointer: a slim pale wooden rod held at its lower end (origin), rising 65 degrees toward +x, a white tip
+    const L = 0.85, cp = Math.cos(1.13), sp = Math.sin(1.13), rg = new THREE.CylinderGeometry(0.014, 0.014, L, 8); rg.translate(0, L / 2, 0); rg.rotateZ(-(Math.PI / 2 - 1.13)); b.add(rg, M("fwPtr", "#d8c08a"));
+    const tp = new THREE.CylinderGeometry(0.02, 0.014, 0.08, 8); tp.translate(0, L + 0.04, 0); tp.rotateZ(-(Math.PI / 2 - 1.13)); b.add(tp, M("fwPtrTip", "#f4f0e6")); void cp; void sp; }
+  if (kind === "standEmpty") { // the museum's label stand with no board on it: two brass posts on feet, a cradle bracket on each where the board sat
+    const br = M("fwStandBrass", "#d0a840"), dk2 = M("fwStandFoot", "#4a3a22");
+    for (const sx of [-1, 1]) { b.add(B(sx * 0.55 - 0.04, 0, -0.04, sx * 0.55 + 0.04, 1.6, 0.04), br); b.add(B(sx * 0.55 - 0.3, 0, -0.26, sx * 0.55 + 0.3, 0.05, 0.26), dk2); b.add(new THREE.SphereGeometry(0.07, 10, 8).translate(sx * 0.55, 1.64, 0), br);
+      b.add(B(sx * 0.55 - 0.03 - 0.1, 0.78, -0.07, sx * 0.55 + 0.03 + 0.1, 0.83, 0.07), br); b.add(B(sx * 0.55 - 0.03 - 0.1, 0.83, -0.07, sx * 0.55 + 0.03 + 0.1, 0.87, -0.04), br); } }
+  if (kind === "lantern") { // a hand lamp held at its handle (origin), hanging below it: a ring, a brass cap, a glowing glass chimney in a wire cage, a base
+    const gl = new THREE.MeshBasicMaterial({ color: "#ffe4a0" }), br = M("fwLanBrass", "#c8a040"), wire = M("fwLanWire", "#3a3228");
+    b.add(new THREE.TorusGeometry(0.07, 0.012, 6, 16, Math.PI).translate(0, 0.0, 0), wire); b.add(cyl(0.05, 0.09, 0.07, 0, -0.1, 0, 12), br);
+    b.add(cyl(0.075, 0.075, 0.22, 0, -0.245, 0, 14), gl); for (const k of [0, 1, 2, 3]) { const a = (k * Math.PI) / 2 + 0.4; b.add(cyl(0.007, 0.007, 0.23, Math.cos(a) * 0.082, -0.245, Math.sin(a) * 0.082, 5), wire); }
+    b.add(cyl(0.09, 0.09, 0.04, 0, -0.38, 0, 14), br); }
+  if (kind === "fedora") { // a man's grey felt hat lying on its crown: a low crown with a dark band and a pinched dent, a broad brim
+    const felt = M("fwFelt2", "#6a6a6e"), band = M("fwHatBand", "#22201e");
+    b.add(cyl(0.18, 0.18, 0.012, 0, 0.006, 0, 20).scale(1, 1, 0.86), felt); b.add(cyl(0.1, 0.12, 0.11, 0, 0.065, 0, 16).scale(1, 1, 0.9), felt); b.add(cyl(0.121, 0.121, 0.03, 0, 0.03, 0, 16).scale(1, 1, 0.9), band);
+    b.add(B(-0.09, 0.118, -0.02, 0.09, 0.126, 0.02), felt); }
+  if (kind === "portrait") { // Orville's framed portrait standing on a desk (origin: the foot's middle; faces -z): a gilt frame, a strut behind, a black mourning ribbon across the top right corner with a bow
+    const gilt = M("fwGilt", "#d4a838"), dark = M("fwGiltD", "#8a6a20"), blk = M("fwMourn", "#0e0c10"), w2 = 0.5, h2 = 0.66;
+    b.add(B(-w2 / 2 - 0.05, 0.02, -0.03, w2 / 2 + 0.05, 0.12 + h2 + 0.05, 0.0), gilt); b.add(B(-w2 / 2 - 0.02, 0.05, -0.02, w2 / 2 + 0.02, 0.08 + h2 + 0.02, 0.003), dark);
+    const pm = new THREE.Mesh(new THREE.PlaneGeometry(w2, h2), lam("fwBustM", () => ({ map: orvilleBust(), emissive: new THREE.Color("#241c12"), emissiveMap: orvilleBust() }))); pm.rotation.y = Math.PI; pm.position.set(0, 0.07 + h2 / 2 + 0.01, -0.032); g.add(pm);
+    b.add(B(-0.3, 0, -0.1, 0.3, 0.025, 0.15), dark); b.add(B(-0.03, 0.12, 0.0, 0.03, 0.62, 0.22), dark);
+    const rb = new THREE.BoxGeometry(0.34, 0.05, 0.012); rb.rotateZ(-0.78); rb.translate(w2 / 2 - 0.04, 0.12 + h2 - 0.06, -0.04); b.add(rb, blk);
+    for (const sx of [-1, 1]) { const lp = new THREE.BoxGeometry(0.09, 0.05, 0.012); lp.rotateZ(sx * 0.7); lp.translate(w2 / 2 - 0.09 + sx * 0.05, 0.12 + h2 - 0.03 - sx * 0.02, -0.046); b.add(lp, blk); } b.add(new THREE.SphereGeometry(0.025, 8, 6).translate(w2 / 2 - 0.09, 0.12 + h2 - 0.03, -0.05), blk);
+    for (const sx of [-1, 1]) { const tl = new THREE.BoxGeometry(0.035, 0.13, 0.01); tl.rotateZ(sx * 0.2); tl.translate(w2 / 2 - 0.09 + sx * 0.03, 0.12 + h2 - 0.12, -0.05); b.add(tl, blk); } }
+  if (kind === "propeller") { // a two-blade wooden aeroplane propeller standing on a post and a foot (round 3 g03; Dec 21 quick fix: smooth varnished blades, laminations running along their length, a metal hub with a brass flange and bolts)
+    const wd = M("fwPropV", "#b87c3e"), lamin = M("fwPropL", "#8a5426"), tip = M("fwPropTip", "#d8aa48"), hubM = M("fwPropHub", "#3a3836"), Hy = 1.05;
+    const sh = new THREE.Shape(); sh.moveTo(-0.045, 0.06); sh.lineTo(-0.085, 0.3); sh.lineTo(-0.115, 0.55); sh.lineTo(-0.075, 0.74); sh.lineTo(0.075, 0.74); sh.lineTo(0.115, 0.55); sh.lineTo(0.085, 0.3); sh.lineTo(0.045, 0.06); sh.closePath();
+    const blade = () => new THREE.ExtrudeGeometry(sh, { depth: 0.04, bevelEnabled: false }).translate(0, 0, -0.02);
+    for (const k of [0, 1]) { const fin = (g: THREE.BufferGeometry) => { if (k) g.rotateZ(Math.PI); return g.rotateY(0.35).translate(0, Hy, 0); };
+      b.add(fin(blade()), wd);
+      for (const sx of [-0.05, -0.017, 0.017, 0.05]) b.add(fin(new THREE.BoxGeometry(0.007, 0.56, 0.044).translate(sx * (1 + 0.0), 0.4, 0)), lamin);
+      b.add(fin(new THREE.BoxGeometry(0.11, 0.035, 0.05).translate(0, 0.72, 0)), tip); }
+    b.add(new THREE.CylinderGeometry(0.075, 0.075, 0.1, 18).rotateX(Math.PI / 2).translate(0, Hy, 0), hubM);
+    for (const z of [-0.07, 0.07]) b.add(new THREE.CylinderGeometry(0.125, 0.125, 0.025, 20).rotateX(Math.PI / 2).translate(0, Hy, z), M("fwPropFl", "#8e9096"));
+    for (let i = 0; i < 6; i++) { const an = (i / 6) * Math.PI * 2; b.add(new THREE.SphereGeometry(0.014, 6, 5).translate(Math.cos(an) * 0.095, Hy + Math.sin(an) * 0.095, -0.088), hubM); }
+    b.add(B(-0.05, 0, 0.04, 0.05, Hy - 0.08, 0.14), dark); b.add(B(-0.34, 0, -0.22, 0.34, 0.07, 0.22), oak); for (const sx of [-1, 1]) b.add(B(sx * 0.3 - 0.03, 0.07, -0.18, sx * 0.3 + 0.03, 0.12, 0.18), dark); }
+  if (kind === "pen") { // a pen held at the nib (origin): a slim dark barrel rising toward +x and up at 55 degrees, a gold band, a pointed nib
+    const rg = new THREE.CylinderGeometry(0.011, 0.014, 0.2, 8); rg.translate(0, 0.145, 0); rg.rotateZ(-(Math.PI / 2 - 0.96)); b.add(rg, M("fwPenB", "#c8302a"));
+    const nb = new THREE.ConeGeometry(0.011, 0.045, 8); nb.rotateZ(Math.PI); nb.translate(0, 0.0225, 0); nb.rotateZ(-(Math.PI / 2 - 0.96)); b.add(nb, brass); }
   b.build(g, true); g.traverse((o) => o.layers.set(NOINK));
   // the ore heap casts and takes no sun shadow (shadowed faces came out a pale lavender); its own soft shadow sits under it
   if (kind === "ore" || kind === "tub") g.traverse((o) => { o.castShadow = false; o.receiveShadow = false; });

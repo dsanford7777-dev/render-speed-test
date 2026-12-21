@@ -1,5 +1,5 @@
 // Painted textures for the NORAD world: the dramatized newspaper ad (a Santa drawing, "HEY, KIDDIES! CALL ME DIRECT" and
-// "BE SURE AND DIAL THE CORRECT NUMBER": the two in-world prop lines factcheck.md lists; no phone digits, no store name),
+// "BE SURE AND DIAL THE CORRECT NUMBER": the two in-world prop lines factcheck.md lists; the misprint variant shows unreadable scribble marks with one ringed, no digits),
 // CONAD's plexiglass plotting board of North America (with and without the grease-pencil sleigh), today's tracking screen,
 // a rotary dial face. No other readable words.
 import { ctex } from "../bridge/paint";
@@ -29,7 +29,7 @@ const santa = (g: CanvasRenderingContext2D, x: number, y: number, r: number) => 
 
 /** the newspaper page with the ad: a thin masthead bar and grey columns at the top, the ad filling the rest in a heavy box:
  *  Santa, HEY, KIDDIES! / CALL ME DIRECT, a drawn telephone, and the warning BE SURE AND DIAL THE CORRECT NUMBER */
-export const adTex = () => ctex("ndAd2", 760, 980, (g, r) => {
+export const adTex = (variant: "" | "num" | "warn" = "") => ctex("ndAd2" + variant, 760, 980, (g, r) => {
   g.fillStyle = "#ece6d4"; g.fillRect(0, 0, 760, 980); g.strokeStyle = "#120c16"; g.lineWidth = 10; g.strokeRect(5, 5, 750, 970);
   g.fillStyle = "#1e1a18"; g.fillRect(40, 28, 680, 34); g.fillRect(40, 72, 680, 8);
   for (let c = 0; c < 4; c++) for (let y = 98; y < 150; y += 14) { g.fillStyle = `rgba(40,34,30,${0.45 + r() * 0.3})`; g.fillRect(40 + c * 172, y, 150 - r() * 24, 6); }
@@ -44,8 +44,26 @@ export const adTex = () => ctex("ndAd2", 760, 980, (g, r) => {
     g.fillStyle = "#f2eee4"; g.beginPath(); g.arc(px, py + 44, 40, 0, 6.3); g.fill(); g.fillStyle = "#1a1a1e"; for (let k = 0; k < 10; k++) { const a = -2.2 + k * 0.5; g.beginPath(); g.arc(px + Math.cos(a) * 28, py + 44 + Math.sin(a) * 28, 6, 0, 6.3); g.fill(); } }
   fit(g, "CALL ME DIRECT", 380, y0 + 520, 84, 620, "#120c16");
   g.fillStyle = "#120c16"; g.fillRect(x0 + 60, y0 + 580, w - 120, 6);
-  fit(g, "BE SURE AND DIAL", 380, y0 + 640, 66, 600, "#120c16");
-  fit(g, "THE CORRECT NUMBER", 380, y0 + 712, 66, 600, "#120c16");
+  if (variant === "num") {
+    // the misprint (round 3 group 5): a printed telephone number as seven big seven-segment digits laid out like a number
+    // (three, a dash, four), each with one segment smudged pale so no real number is given, the fifth digit ringed in red
+    const SEG = [[1,1,1,0,1,1,1],[0,0,1,0,0,1,0],[1,0,1,1,1,0,1],[1,0,1,1,0,1,1],[0,1,1,1,0,1,0],[1,1,0,1,0,1,1],[1,1,0,1,1,1,1]];
+    const pick = [4, 6, 2, 3, 5, 0, 1], DW = 58, DH = 104, cy = y0 + 676, gx = 18;
+    const xs: number[] = []; let x = 380 - (3 * DW + 2 * gx + 96 + 4 * DW + 3 * gx) / 2;
+    for (let i = 0; i < 3; i++) { xs.push(x); x += DW + gx; } x += -gx + 96; for (let i = 0; i < 4; i++) { xs.push(x); x += DW + gx; }
+    g.lineCap = "round"; g.lineJoin = "round"; g.lineWidth = 13;
+    const segs = [[0, 0, 1, 0], [0, 0, 0, 0.5], [1, 0, 1, 0.5], [0, 0.5, 1, 0.5], [0, 0.5, 0, 1], [1, 0.5, 1, 1], [0, 1, 1, 1]];
+    xs.forEach((dx, i) => { g.save(); g.translate(dx + DW / 2, cy); g.rotate((r() - 0.5) * 0.12); g.translate(-DW / 2, -DH / 2);
+      SEG[pick[i]].forEach((on, k) => { if (!on) return; const [ax, ay, bx, by] = segs[k]; g.strokeStyle = (i + k) % 5 === 2 ? "rgba(18,12,22,0.32)" : "#120c16";
+        g.beginPath(); g.moveTo(ax * DW, ay * DH); g.lineTo(bx * DW, by * DH); g.stroke(); }); g.restore(); });
+    g.fillStyle = "#120c16"; g.fillRect(xs[2] + DW + gx + 22, cy - 6, 52, 13);
+    g.strokeStyle = "#d8231f"; g.lineWidth = 12; g.beginPath(); g.ellipse(xs[4] + DW / 2, cy, 54, 78, 0, 0, 6.3); g.stroke();
+  } else {
+    fit(g, "BE SURE AND DIAL", 380, y0 + 640, 66, 600, "#120c16");
+    fit(g, "THE CORRECT NUMBER", 380, y0 + 712, 66, 600, "#120c16");
+    if (variant === "warn") { g.strokeStyle = "#d8231f"; g.lineWidth = 11; g.lineJoin = "round"; g.strokeRect(x0 + 40, y0 + 604, w - 80, 150);
+      g.lineWidth = 9; g.beginPath(); g.moveTo(x0 + 70, y0 + 752); g.lineTo(x0 + w - 70, y0 + 746); g.stroke(); }
+  }
 });
 
 // ---- North America, rough outline on a 1000 x 640 sheet (Alaska at top left, Greenland top right, Mexico at the bottom) ----
@@ -59,7 +77,7 @@ const poly = (g: CanvasRenderingContext2D, pts: [number, number][], sx: number, 
 /** CONAD's plotting board: blue-green plexiglass, a pale grid, North America drawn in white lines, yellow grease-pencil plots
  *  (small arrows with track lines) off the coasts; with `sleigh`, a red sleigh and eight reindeer drawn coming down from the
  *  top over Canada */
-export const boardTex = (sleigh: boolean) => ctex("ndBoard" + (sleigh ? "S" : ""), 2048, 1024, (g, r) => {
+export const boardTex = (sleigh: boolean, planes = false, bare = false) => ctex("ndBoard" + (sleigh ? "S" : "") + (planes ? "P" : "") + (bare ? "B" : ""), 2048, 1024, (g, r) => {
   const gr = g.createLinearGradient(0, 0, 0, 1024); gr.addColorStop(0, "#1e4a5a"); gr.addColorStop(1, "#163a48"); g.fillStyle = gr; g.fillRect(0, 0, 2048, 1024);
   g.strokeStyle = "rgba(170,220,230,0.22)"; g.lineWidth = 2; for (let x = 0; x <= 2048; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 1024); g.stroke(); } for (let y = 0; y <= 1024; y += 64) { g.beginPath(); g.moveTo(0, y); g.lineTo(2048, y); g.stroke(); }
   g.fillStyle = "rgba(120,180,170,0.18)"; g.strokeStyle = "#e8f4f0"; g.lineWidth = 7;
@@ -68,20 +86,54 @@ export const boardTex = (sleigh: boolean) => ctex("ndBoard" + (sleigh ? "S" : ""
   const plot = (x: number, y: number, a: number, col = "#f2d040") => { g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 8; g.setLineDash([22, 14]);
     g.beginPath(); g.moveTo(x - Math.cos(a) * 170, y - Math.sin(a) * 170); g.lineTo(x, y); g.stroke(); g.setLineDash([]);
     g.beginPath(); g.moveTo(x + Math.cos(a) * 30, y + Math.sin(a) * 30); g.lineTo(x + Math.cos(a + 2.5) * 30, y + Math.sin(a + 2.5) * 30); g.lineTo(x + Math.cos(a - 2.5) * 30, y + Math.sin(a - 2.5) * 30); g.closePath(); g.fill(); };
-  plot(1700, 640, 2.6); plot(300, 820, -0.5); plot(1560, 260, 2.2); plot(560, 160, 0.9);
+  if (!sleigh && !planes && !bare) { plot(1700, 640, 2.6); plot(300, 820, -0.5); plot(1560, 260, 2.2); plot(560, 160, 0.9); }
   void r;
-  if (sleigh) { const sx = 1040, sy = 600; g.strokeStyle = "#e8342e"; g.lineWidth = 12; g.lineCap = "round"; g.lineJoin = "round";
-    // the sleigh: a curled runner, the body, a sack
-    g.beginPath(); g.moveTo(sx - 120, sy + 70); g.lineTo(sx + 90, sy + 70); g.quadraticCurveTo(sx + 140, sy + 70, sx + 130, sy + 20); g.stroke();
-    g.beginPath(); g.moveTo(sx - 100, sy + 50); g.lineTo(sx - 110, sy - 20); g.lineTo(sx + 60, sy - 20); g.quadraticCurveTo(sx + 90, sy + 20, sx + 60, sy + 50); g.closePath(); g.stroke();
-    g.beginPath(); g.arc(sx - 70, sy - 50, 34, 0, 6.3); g.stroke();
-    // eight reindeer in pairs, leading up and to the left, a rein line to the sleigh
-    g.lineWidth = 9; g.beginPath(); g.moveTo(sx - 110, sy); g.lineTo(sx - 400, sy - 260); g.stroke();
-    for (let k = 0; k < 4; k++) for (let j = 0; j < 2; j++) { const cx = sx - 190 - k * 62 + j * 18, cy = sy - 50 - k * 68 - j * 30;
-      g.beginPath(); g.ellipse(cx, cy, 40, 16, -0.4, 0, 6.3); g.stroke();
-      g.beginPath(); g.moveTo(cx - 34, cy - 4); g.lineTo(cx - 52, cy - 38); g.stroke(); g.beginPath(); g.arc(cx - 56, cy - 44, 9, 0, 6.3); g.stroke();
-      g.beginPath(); g.moveTo(cx - 58, cy - 52); g.lineTo(cx - 70, cy - 80); g.moveTo(cx - 62, cy - 68); g.lineTo(cx - 82, cy - 70); g.stroke();
-      g.beginPath(); g.moveTo(cx - 20, cy + 10); g.lineTo(cx - 30, cy + 40); g.moveTo(cx + 22, cy + 4); g.lineTo(cx + 32, cy + 36); g.stroke(); } }
+  // a Soviet raid (not on the sleigh board): three red plots coming in over the pole from the top edge, long tracks down to the heads
+  if (!sleigh && !planes && !bare) for (const [x, y0, y1] of [[640, 0, 420], [900, 0, 470], [1160, 0, 400]] as [number, number, number][]) { g.strokeStyle = g.fillStyle = "#e0332e"; g.lineWidth = 10; g.setLineDash([26, 16]);
+    g.beginPath(); g.moveTo(x, y0); g.lineTo(x, y1 - 30); g.stroke(); g.setLineDash([]);
+    g.beginPath(); g.moveTo(x, y1 + 20); g.lineTo(x - 34, y1 - 34); g.lineTo(x + 34, y1 - 34); g.closePath(); g.fill(); }
+  // the board is 5.8 x 2.9 m: 353 px a metre; X/Y turn metres from the board's middle (+ = screen left) and room height into pixels
+  const X = (m: number) => 1024 - 353 * m, Y = (h: number) => 512 + 353 * (2.2 - h);
+  if (planes) {
+    // an aircraft blip: a small plane seen from above (white, dark edge) with its plotted track behind it: yellow dots and a dashed line
+    const plane = (x: number, y: number, a: number, sz = 120, short = false) => { const ux = Math.cos(a), uy = Math.sin(a);
+      g.strokeStyle = "#f2d040"; g.fillStyle = "#f2d040"; g.lineWidth = 9; g.setLineDash([26, 16]); g.beginPath(); g.moveTo(x - ux * sz * (short ? 1.35 : 2.6), y - uy * sz * (short ? 1.35 : 2.6)); g.lineTo(x - ux * sz * 0.55, y - uy * sz * 0.55); g.stroke(); g.setLineDash([]);
+      if (!short) for (let k = 1; k <= 3; k++) { g.beginPath(); g.arc(x - ux * sz * (0.9 + k * 0.55), y - uy * sz * (0.9 + k * 0.55), 11, 0, 6.3); g.fill(); }
+      g.save(); g.translate(x, y); g.rotate(a); g.lineWidth = 6; g.lineJoin = "round"; g.strokeStyle = "#0e2a36"; g.fillStyle = "#f6f0d8";
+      g.beginPath(); g.ellipse(0, 0, sz * 0.52, sz * 0.1, 0, 0, 6.3); g.fill(); g.stroke();
+      for (const sy of [-1, 1]) { g.beginPath(); g.moveTo(sz * 0.12, sy * sz * 0.06); g.lineTo(-sz * 0.22, sy * sz * 0.52); g.lineTo(-sz * 0.34, sy * sz * 0.52); g.lineTo(-sz * 0.14, sy * sz * 0.06); g.closePath(); g.fill(); g.stroke();
+        g.beginPath(); g.moveTo(-sz * 0.4, sy * sz * 0.04); g.lineTo(-sz * 0.56, sy * sz * 0.2); g.lineTo(-sz * 0.6, sy * sz * 0.2); g.lineTo(-sz * 0.5, sy * sz * 0.03); g.closePath(); g.fill(); g.stroke(); }
+      g.restore(); };
+    // the two being plotted now (each man's marker is at the front of one track), then the rest
+    plane(X(0.3), Y(1.38), -0.35, 120, true); plane(X(-0.3), Y(1.38), Math.PI + 0.35, 120, true);
+    plane(X(1.0), Y(2.6), 0.25, 110, true); plane(X(-1.0), Y(2.55), Math.PI - 0.3, 110, true); plane(X(0.2), Y(2.55), 0.5, 100); plane(X(-0.1), Y(1.95), 2.6, 90);
+    }
+  if (sleigh) { g.strokeStyle = "#e8342e"; g.lineCap = "round"; g.lineJoin = "round"; g.lineWidth = 16; g.fillStyle = "rgba(232,52,46,0.28)";
+    // round 3: the sleigh drawn so it reads as a sleigh: two curled runners under the body (struts between), a high curled front,
+    // a lumpy toy sack on the seat; the red track behind it ends at the marker. u = metres from the sleigh's rear (+ = screen left)
+    const U = (u: number) => X(u * 0.92);
+    // the runner: rear tip up, long flat, the front curled up and over into a scroll
+    g.beginPath(); g.moveTo(U(0.0), Y(1.5)); g.quadraticCurveTo(U(0.01), Y(1.4), U(0.1), Y(1.4)); g.lineTo(U(0.72), Y(1.4)); g.bezierCurveTo(U(0.88), Y(1.4), U(0.94), Y(1.5), U(0.9), Y(1.58)); g.bezierCurveTo(U(0.87), Y(1.63), U(0.8), Y(1.6), U(0.82), Y(1.55)); g.stroke();
+    // two struts from the runner up to the body
+    g.lineWidth = 13; for (const u of [0.22, 0.6]) { g.beginPath(); g.moveTo(U(u), Y(1.4)); g.lineTo(U(u), Y(1.5)); g.stroke(); }
+    g.lineWidth = 16;
+    // the body: a flat floor, a low back, and a tall front that sweeps up and curls forward
+    g.beginPath(); g.moveTo(U(0.02), Y(1.72)); g.quadraticCurveTo(U(0.03), Y(1.56), U(0.1), Y(1.5)); g.lineTo(U(0.68), Y(1.5)); g.bezierCurveTo(U(0.84), Y(1.5), U(0.92), Y(1.7), U(0.86), Y(1.86));
+    g.bezierCurveTo(U(0.83), Y(1.95), U(0.73), Y(1.93), U(0.75), Y(1.85)); g.lineTo(U(0.73), Y(1.68)); g.closePath(); g.fill(); g.stroke();
+    // a wrapped present on the seat: a box with a ribbon across it and a bow
+    g.lineWidth = 13; g.fillStyle = "rgba(232,52,46,0.4)"; g.beginPath(); g.rect(U(0.42), Y(1.94), 0.3 * 353 * 0.92 * -1, 0.22 * 353); g.fill(); g.stroke();
+    g.lineWidth = 9; g.beginPath(); g.moveTo(U(0.27), Y(1.94)); g.lineTo(U(0.27), Y(1.72)); g.moveTo(U(0.42), Y(1.83)); g.lineTo(U(0.12), Y(1.83)); g.stroke();
+    g.beginPath(); g.ellipse(U(0.2), Y(2.0), 0.05 * 353, 0.035 * 353, -0.4, 0, 6.3); g.ellipse(U(0.34), Y(2.0), 0.05 * 353, 0.035 * 353, 0.4, 0, 6.3); g.stroke();
+    g.lineWidth = 16;
+    // the track behind the sleigh that the airman is drawing now (it ends at the marker)
+    g.beginPath(); g.moveTo(U(0.0), Y(1.5)); g.quadraticCurveTo(X(-0.1), Y(1.52), X(-0.15), Y(1.32)); g.stroke();
+    // one reindeer in front, smaller: body, neck, head, antlers, four legs, a rein to the sleigh
+    const RX = (m: number) => X(0.94 + (m - 0.89) * 0.72), RYv = (h: number) => Y(1.4 + (h - 1.3) * 0.72);
+    g.lineWidth = 12; g.beginPath(); g.moveTo(U(0.84), Y(1.62)); g.lineTo(RX(0.96), RYv(1.58)); g.stroke();
+    g.fillStyle = "rgba(232,52,46,0.28)"; g.beginPath(); g.ellipse(RX(1.12), RYv(1.58), 0.23 * 353 * 0.72, 0.1 * 353 * 0.72, 0, 0, 6.3); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(RX(1.28), RYv(1.62)); g.lineTo(RX(1.38), RYv(1.8)); g.stroke(); g.beginPath(); g.arc(RX(1.42), RYv(1.84), 0.05 * 353 * 0.8, 0, 6.3); g.stroke();
+    g.beginPath(); g.moveTo(RX(1.4), RYv(1.9)); g.lineTo(RX(1.34), RYv(2.07)); g.moveTo(RX(1.37), RYv(1.99)); g.lineTo(RX(1.5), RYv(2.04)); g.stroke();
+    for (const lx of [0.95, 1.03, 1.21, 1.29]) { g.beginPath(); g.moveTo(RX(lx), RYv(1.5)); g.lineTo(RX(lx - 0.02), RYv(1.3)); g.stroke(); } }
 });
 
 /** today's tracking screen: a night globe view of North America, a dotted path and a glowing sleigh icon */
@@ -95,10 +147,12 @@ export const screenTex = () => ctex("ndScreen", 1600, 900, (g) => {
   g.fillStyle = "#fff4d0"; g.beginPath(); g.arc(x - 20, y - 40, 16, 0, 6.3); g.fill();
 });
 
-/** a rotary dial face: white ring, ten finger holes, a dark centre */
-export const dialTex = () => ctex("ndDial", 256, 256, (g) => {
-  g.fillStyle = "#1a1a1e"; g.fillRect(0, 0, 256, 256);
-  g.fillStyle = "#e8e4da"; g.beginPath(); g.arc(128, 128, 120, 0, 6.3); g.fill();
-  g.fillStyle = "#1a1a1e"; for (let k = 0; k < 10; k++) { const a = -2.4 + k * 0.52; g.beginPath(); g.arc(128 + Math.cos(a) * 82, 128 + Math.sin(a) * 82, 22, 0, 6.3); g.fill(); }
-  g.fillStyle = "#c8c0b0"; g.beginPath(); g.arc(128, 128, 44, 0, 6.3); g.fill();
+/** a rotary dial face (round 3: seen whole and tilted toward the camera): a pale metal rim, a dark plate, ten pale finger
+ *  holes in a ring (a gap at the finger stop), a pale centre cap with a dark dot */
+export const dialTex = () => ctex("ndDial3", 256, 256, (g) => {
+  g.fillStyle = "#e6e2d6"; g.beginPath(); g.arc(128, 128, 126, 0, 6.3); g.fill();
+  g.fillStyle = "#1c1c22"; g.beginPath(); g.arc(128, 128, 108, 0, 6.3); g.fill();
+  g.fillStyle = "#f0ecdc"; for (let k = 0; k < 10; k++) { const a = -2.2 + k * 0.5; g.beginPath(); g.arc(128 + Math.cos(a) * 76, 128 + Math.sin(a) * 76, 20, 0, 6.3); g.fill(); }
+  g.fillStyle = "#e6e2d6"; g.beginPath(); g.arc(128, 128, 36, 0, 6.3); g.fill();
+  g.fillStyle = "#1c1c22"; g.beginPath(); g.arc(128, 128, 9, 0, 6.3); g.fill();
 });
