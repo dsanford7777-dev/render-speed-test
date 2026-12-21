@@ -22,6 +22,6 @@
 | 18 | pent | 1303-1443 | 0:43.4-0:48.1 | moves | But in 1966, a Pentagon official wrote to Congress that it was a complete weapon, capsule and all. |
 | 19 | mistaken | 1444-1504 | 0:48.1-0:50.2 | moves | He reportedly later said he'd been mistaken. |
 | 20 | duke | 1505-1639 | 0:50.2-0:54.7 | moves, whip | In 2004, a retired pilot's radiation detectors found unusual radiation in the sound. |
-| 21 | minerals | 1640-1698 | 0:54.7-0:56.6 | moves | The Air Force traced it to natural minerals. |
+| 21 | minerals | 1640-1698 | 0:54.7-0:56.6 | still | The Air Force traced it to natural minerals. |
 | 22 | still | 1699-1755 | 0:56.6-0:58.5 | moves | Dud or not, it's still down there. Should they |
 | 23 | end | 1756-1900 | 0:58.5-1:03.4 | still, whip | dig it up, or leave it alone? |

@@ -10,7 +10,7 @@ import { rep } from "./cpaint";
 import { nightSkyTex } from "./spaint";
 import { NOISE, noInk, skyCyl, sheet, pines, lin, rr } from "./ssets";
 import { pWater } from "../peigneur/psets";
-import { b47PicTex, panelTex, farShoreTex } from "./tpaint";
+import { b47PicTex, panelTex, farShoreTex, fuselageTex } from "./tpaint";
 import { ctex } from "../bridge/paint";
 import { NOINK } from "../bridge/ink";
 
@@ -88,7 +88,9 @@ const buildCockpit = (): THREE.Group => {
   b.add(B(cx - 0.65, cy - 0.05, cz - 1.6, cx + 0.65, cy, cz + 1.8), dk); // floor
   // side walls up to the sills; the near (+x) wall is its own group so a cut-away shot can hide it (name "wallNear")
   b.add(B(cx - 0.62, cy, cz - 1.6, cx - 0.68, cy + 0.95, cz + 1.8), md); b.add(B(cx - 0.58, cy + 0.9, cz - 1.6, cx - 0.72, cy + 0.98, cz + 1.8), M("tySill", "#7a8088"));
-  { const wn = new Batch(), W = new THREE.Group(); W.name = "wallNear"; wn.add(B(cx + 0.62, cy, cz - 1.6, cx + 0.68, cy + 0.95, cz + 1.8), md); wn.add(B(cx + 0.58, cy + 0.9, cz - 1.6, cx + 0.72, cy + 0.98, cz + 1.8), M("tySill", "#7a8088")); wn.build(W, true); G.add(W); }
+  { const wn = new Batch(), W = new THREE.Group(); W.name = "wallNear"; wn.add(B(cx + 0.62, cy, cz - 1.6, cx + 0.68, cy + 0.95, cz + 1.8), md); wn.add(B(cx + 0.58, cy + 0.9, cz - 1.6, cx + 0.72, cy + 0.98, cz + 1.8), M("tySill", "#7a8088")); // the fuselage's outer skin over the wall and the belly below it: one pale metal side with panel lines and a star-and-bar roundel
+    { const sk = new THREE.PlaneGeometry(3.4, 2.46); sk.rotateY(Math.PI / 2); sk.translate(cx + 0.69, cy - 0.27, cz + 0.1); wn.add(sk, lam("tyFuselageM", () => ({ map: fuselageTex(), emissive: new THREE.Color("#2a2c30") }))); }
+    wn.build(W, true); G.add(W); }
   // the seat: cushion, back, post, foot plate
   b.add(B(cx - 0.28, cy + 0.42, cz - 0.35, cx + 0.28, cy + 0.52, cz + 0.15), seat); b.add(B(cx - 0.28, cy + 0.52, cz - 0.45, cx + 0.28, cy + 1.25, cz - 0.33), seat);
   b.add(B(cx - 0.06, cy, cz - 0.2, cx + 0.06, cy + 0.42, cz - 0.05), dk); b.add(B(cx - 0.3, cy, cz + 0.05, cx + 0.3, cy + 0.17, cz + 0.8), dk);
@@ -99,14 +101,13 @@ const buildCockpit = (): THREE.Group => {
   b.add(B(cx - 0.04, cy, cz + 0.28, cx + 0.04, cy + 0.82, cz + 0.36), md);
   { const w = new THREE.TorusGeometry(0.16, 0.025, 6, 18, Math.PI); w.rotateZ(Math.PI); w.translate(cx, cy + 0.92, cz + 0.32); b.add(w, dk); b.add(B(cx - 0.17, cy + 0.9, cz + 0.3, cx + 0.17, cy + 0.94, cz + 0.34), dk); }
   // the canopy frame: arcs over the seat, a sill rail, and a bulkhead behind
-  for (const z of [0.8, 1.6]) { const a = new THREE.TorusGeometry(0.7, 0.03, 6, 24, Math.PI); a.scale(1, 0.85, 1); a.translate(cx, cy + 0.95, cz + z); b.add(a, md); }
+  // (no canopy arcs: seen from the side they stood up out of the console like a cane or a hook)
   // his legs (the seated card has none): thighs forward from the seat either side of the control column, shins down to boots on the foot plate
   { const suit = M("tySuitL", "#7a7e5a"), boot = M("tyBootL", "#2a2420");
     for (const sx of [-1, 1]) { const x0 = sx > 0 ? cx + 0.04 : cx - 0.2, x1 = sx > 0 ? cx + 0.2 : cx - 0.04;
       b.add(B(x0, cy + 0.52, cz - 0.2, x1, cy + 0.7, cz + 0.44), suit); b.add(B(x0, cy + 0.2, cz + 0.28, x1, cy + 0.7, cz + 0.46), suit); b.add(B(x0 - 0.01, cy + 0.17, cz + 0.28, x1 + 0.01, cy + 0.3, cz + 0.7), boot); } }
   // the hull under the floor: a dark belly with rib lines, so the cut-away stands on the aircraft and not in empty sky
-  { const hull = M("tyHullL", "#2c3036"), rib = M("tyHullR", "#464c54"); b.add(B(cx - 0.65, cy - 1.5, cz - 1.6, cx + 0.65, cy - 0.05, cz + 1.8), hull);
-    for (let z = -1.4; z <= 1.7; z += 0.55) b.add(B(cx - 0.66, cy - 1.5, cz + z, cx + 0.66, cy - 0.05, cz + z + 0.06), rib); }
+  { const hull = M("tyHullL", "#454b54"); b.add(B(cx - 0.65, cy - 1.5, cz - 1.6, cx + 0.65, cy - 0.05, cz + 1.8), hull); }
   b.add(B(cx - 0.62, cy, cz - 1.62, cx + 0.62, cy + 1.45, cz - 1.55), M("tyBulk", "#2a2e34"));
   b.build(G, true); G.visible = false; return noInk(G); };
 

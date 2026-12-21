@@ -104,3 +104,18 @@ export const farShoreTex = () => ctex("tyFarShore", 1024, 256, (g, r) => {
 export const plaqueTex = (word: string) => ctex("tyPlaque" + word, 512, 128, (g) => {
   g.fillStyle = "#3a2a14"; g.fillRect(0, 0, 512, 128); g.fillStyle = "#c9a24e"; g.fillRect(8, 8, 496, 112); g.strokeStyle = "#7a5a1c"; g.lineWidth = 4; g.strokeRect(16, 16, 480, 96);
   g.fillStyle = "#2a1c08"; g.font = "900 78px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(word, 256, 68, 450); });
+
+/** the B-47's fuselage side seen from outside (cockpit set, near wall): a pale metal skin with thin panel lines and a star-and-bar roundel
+ *  (blue disc, white star, white bars with a red edge); 3.4 m long x 2.45 m high, no lettering */
+export const fuselageTex = () => ctex("tyFuselage", 1024, 740, (g) => {
+  const W = 1024, H = 740; const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#c4cad2"); gr.addColorStop(1, "#9aa2ac"); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  g.strokeStyle = "rgba(60,66,76,0.55)"; g.lineWidth = 3; for (const y of [210, 520]) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  g.lineWidth = 2.5; for (const x of [150, 420, 700, 930]) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+  // the roundel, middle-lower on the skin
+  const cx = 540, cy = 270, R = 100;
+  g.fillStyle = "#f4f2ea"; g.fillRect(cx - R * 2.05, cy - R * 0.36, R * 1.1, R * 0.72); g.fillRect(cx + R * 0.95, cy - R * 0.36, R * 1.1, R * 0.72);
+  g.fillStyle = "#c8282a"; g.fillRect(cx - R * 2.05, cy - R * 0.36, R * 1.1, R * 0.1); g.fillRect(cx - R * 2.05, cy + R * 0.26, R * 1.1, R * 0.1); g.fillRect(cx + R * 0.95, cy - R * 0.36, R * 1.1, R * 0.1); g.fillRect(cx + R * 0.95, cy + R * 0.26, R * 1.1, R * 0.1);
+  g.fillStyle = "#26356a"; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fill();
+  g.fillStyle = "#f4f2ea"; g.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + (k * Math.PI) / 5, r = k % 2 ? R * 0.36 : R * 0.82; g.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); } g.closePath(); g.fill();
+  g.strokeStyle = "#1a2040"; g.lineWidth = 6; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.stroke();
+});
