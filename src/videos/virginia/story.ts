@@ -163,7 +163,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = line(s, f, R(-1.0, 1.3, -0.3), R(2.4, 0.68, 0.55), 0.25);
     const h = heldT(cam, V0, "envx", KHOLD, 1.75);
     return { light: "parlor", dof: 0.04, focus: head(V0, 1.0), cam,
-      people: [P("virginia", V0, "nervous", 0, { heading: toCam(cam, V0), hw: h.hw })], cards: [h.card], grips: h.grips,
+      people: [P("virginia", V0, "sad", 0, { heading: toCam(cam, V0), hw: h.hw })], cards: [h.card], grips: h.grips,
       subjects: [["Virginia", head(V0, 1.0), 0.2], ["the envelope", h.card.p, 0.05]] }; },
   // It went to a newspaper.: The Sun's editorial room: the mail clerk (shirtsleeves, visor) behind the heaped desk holds up her
   // envelope, curious (the pill THE SUN / NEW YORK)
@@ -174,28 +174,30 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("clerk", C, "smile", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
       subjects: [["the clerk", head(C), 0.25], ["the envelope", h.card.p, 0.05]] }; },
   // in 1897, 8-year-old Virginia O'Hanlon's: Virginia close on the rug by the armchair, smiling (the pill VIRGINIA O'HANLON / AGE 8)
-  virg: (s, f) => { const V0 = R(-1.0, 0, 1.5);
+  virg: (s, f) => { const V0 = R(-1.55, 0, 1.5);
     const cam = stdK(s, f, V0, -0.3, 3.4, 0.2);
     return { light: "parlor", dof: 0.04, focus: head(V0, 1.0), cam,
       people: [P("virginia", V0, "smile", 0, { heading: toCam(cam, V0) })],
+      fg: [{ kind: "books", p: R(-1.95, 0, 0.98), yaw: 0.4 }],
       subjects: [["Virginia", head(V0, 1.0), 0.2]] }; },
   // little friends said there was no Santa Claus.: two friends (a boy in a cap, a girl in plum) grin at her, sly; Virginia
   // between them, worried (seen from the mantel's side, a wider lens)
   friends: (s, f) => { const V0 = R(0.15, 0, 1.0), B0 = R(-0.5, 0, 1.05), F0 = R(0.84, 0, 1.05);
     const cam = line(s, f, R(-0.1, 1.3, -2.4), R(0.15, 0.7, 1.2), 0.3);
-    // the two friends stand in profile, each turned toward Virginia: the girl points at her and talks, the boy scowls
+    // the two friends stand in profile, each turned toward Virginia: the girl points at her and talks, the boy smiles and points (both face Virginia)
     return { light: "parlor", dof: 0.03, focus: head(V0, 1.0), cam,
-      people: [P("boy", B0, "stern", 0, { side: { phase: 0, mirror: false, stand: true } }), P("virginia", V0, "nervous", 0, { heading: toCam(cam, V0) }),
-        P("friend", F0, "talk", 0, { side: { phase: 0, mirror: false, stand: true, point: add(V0, 0.12, 0.85, -0.05) } })],
+      people: [P("boy", B0, "smile", 0, { side: { phase: 0, mirror: false, stand: true, point: add(V0, -0.12, 0.85, -0.05) } }), P("virginia", V0, "sad", 0, { heading: toCam(cam, V0) }),
+        P("friend", F0, "talk", 0, { side: { phase: 0, mirror: true, stand: true, point: add(V0, 0.12, 0.85, -0.05) } })],
       fg: [{ kind: "books", p: R(0.45, 0, 0.2), yaw: 0.3 }],
       subjects: [["Virginia", head(V0, 1.0), 0.2], ["the boy", head(B0, 1.0), 0.2], ["the girl", head(F0, 1.0), 0.2]] }; },
   // Her papa said: if you see it in The Sun,: her papa by the armchair holds up his copy of The Sun, smiling; Virginia beside
   // him looks up at it
-  papa: (s, f) => { const Pa = R(-1.25, 0, 2.0), V0 = R(-0.35, 0, 1.75);
-    const cam = std(s, f, L3(Pa, V0, 0.5), -0.05, 3.7, 0.3, 1.05);
-    const h = heldT(cam, Pa, "news", HOLD, 0.65);
+  papa: (s, f) => { const Pa = R(-1.8, 0, 2.0), V0 = R(-0.9, 0, 1.75);
+    const cam = std(s, f, L3(Pa, V0, 0.5), -0.05, 3.7, 0.3, 0.93);
+    const h = heldT(cam, Pa, "news", HOLD, 0.8);
     return { light: "parlor", dof: 0.04, focus: head(Pa), cam,
       people: [P("papa", Pa, "smile", -0.2, { heading: toCam(cam, Pa), hw: h.hw }), P("virginia", V0, "smile", 0.5, { heading: toCam(cam, V0) })], cards: [h.card], grips: h.grips,
+      fg: [{ kind: "books", p: R(-2.1, 0, 1.2), yaw: -0.3 }],
       subjects: [["Papa", head(Pa), 0.25], ["Virginia", head(V0, 1.0), 0.2], ["the newspaper", h.card.p, 0.05]] }; },
   // it's so. So she wrote to The Sun,: Virginia at a small writing table writes her letter with a dip pen, seen from above and the side
   wrote: (s, f) => { const V0 = R(0.55, 0, 2.0), T0 = R(0.55, 0, 1.65);
@@ -212,7 +214,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = line(s, f, R(-0.3, 1.3, -3.2), R(2.25, 0.6, -0.75), 0.25);
     const h = heldT(cam, V0, "news", KHOLD, 0.8);
     return { light: "parlor", dof: 0.04, focus: head(V0, 1.0), cam,
-      people: [P("virginia", V0, "nervous", 0, { heading: toCam(cam, V0), hw: h.hw })], cards: [h.card], grips: h.grips,
+      people: [P("virginia", V0, "sad", 0, { heading: toCam(cam, V0), hw: h.hw })], cards: [h.card], grips: h.grips,
       subjects: [["Virginia", head(V0, 1.0), 0.2], ["the newspaper", h.card.p, 0.05]] }; },
   // Her letter was reportedly misplaced for a while.: at the far desk heaped with envelopes, the clerk holds up one envelope,
   // puzzled; mail sacks on the floor in front
@@ -220,7 +222,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = std(s, f, C, 0.25, 3.7, 0.3, 0.86);
     const h = heldT(cam, C, "env", HOLD);
     return { light: "news", dof: 0.04, focus: head(C), cam,
-      people: [P("clerk", C, "nervous", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
+      people: [P("clerk", C, "sad", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
       fg: [{ kind: "pile", p: R(1.9, 0, 2.2), w: 1.0 }],
       subjects: [["the clerk", head(C), 0.25], ["the envelope", h.card.p, 0.05]] }; },
   // Then the writer Francis Church grumbled at the job...: in front of the case the editor (brown suit, glasses) hands Church
@@ -250,10 +252,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // It said it was answering "at once and thus prominently"...: Virginia in the armchair's corner holds the paper open,
   // reading, Papa behind her shoulder
   said: (s, f) => { const V0 = R(-0.3, 0, 1.6), Pa = R(0.45, 0, 2.1);
-    const cam = line(s, f, R(-0.5, 1.45, -2.3), R(0.0, 0.68, 1.8), 0.3);
-    const h = heldT(cam, V0, "news", KHOLD, 0.55);
+    const cam = line(s, f, R(-0.5, 1.45, -2.3), R(0.0, 0.4, 1.8), 0.3);
+    const h = heldT(cam, V0, "news", KHOLD, 0.8);
     return { light: "parlor", dof: 0.04, focus: head(V0, 1.0), cam,
-      people: [P("papa", Pa, "smile", 0.3, { heading: toCam(cam, Pa) }), P("virginia", V0, "nervous", 0, { heading: toCam(cam, V0), hw: h.hw })], cards: [h.card], grips: h.grips, fg: [fgAt(cam, "books", 2.7, -0.15, 0.5)],
+      people: [P("papa", Pa, "smile", 0.3, { heading: toCam(cam, Pa) }), P("virginia", V0, "sad", 0, { heading: toCam(cam, V0), hw: h.hw })], cards: [h.card], grips: h.grips, fg: [fgAt(cam, "books", 2.7, -0.15, 0.5)],
       subjects: [["Virginia", head(V0, 1.0), 0.2], ["Papa", head(Pa), 0.25], ["the newspaper", h.card.p, 0.05]] }; },
   // from the last column, under a piece about bicycles.: Papa holds the open editorial page up in both hands, THE SUN masthead at
   // the top, the bicycle drawing and the red-ringed last column on it, seen from the side (the pill LAST COLUMN)
@@ -266,8 +268,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Yes, Virginia, there is a Santa Claus.: a close single of Virginia beaming over the paper held up in both hands, seen from
   // her right side, the camera arcing round
   yes: (s, f) => { const V0 = R(0.1, 0, 1.2);
-    const cam = orbit(s, f, V0, 3.3, -40, -24, 1.3, 1.25, 42, 0.62);
-    const h = heldT(cam, V0, "news", KHOLD, 0.45);
+    const cam = orbit(s, f, V0, 3.3, -40, -24, 1.3, 1.25, 42, 0.44);
+    const h = heldT(cam, V0, "news", KHOLD, 0.8);
     return { light: "parlor", dof: 0.04, focus: head(V0, 1.0), cam,
       people: [P("virginia", V0, "beam", 0.3, { heading: toCam(cam, V0), hw: h.hw })], cards: [h.card], grips: h.grips, fg: [{ kind: "books", p: R(-0.6, 0, 0.8), yaw: 0.5 }],
       subjects: [["Virginia", head(V0, 1.0), 0.2], ["the newspaper", h.card.p, 0.05]] }; },

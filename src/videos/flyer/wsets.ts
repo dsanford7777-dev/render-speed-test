@@ -12,6 +12,7 @@ import { SET, ROOM, DESK, BOAT, DECK_Y, FAR_Z, KITTY, SLIP, HALL, PLINTH, VAULT,
 import { rep, skyTex } from "./cpaint";
 import { roomInTex } from "./hpaint";
 import { flyer, aerodrome, crateBox, wingBay } from "./planes";
+import { buildProp } from "./props";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const rr = (k: number) => { const s = Math.sin(k * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -190,7 +191,7 @@ export function buildLake(): WaterSet {
 }
 
 export type HallKind = "smith" | "london" | "wash" | "today";
-export type HallSet = { group: THREE.Group; shells: Record<HallKind, THREE.Group>; aero: THREE.Group; flyer: THREE.Group; label: THREE.Group; flag: THREE.Group; crate: THREE.Group; bunting: THREE.Group; panel: THREE.Group; londonEdge: THREE.Group };
+export type HallSet = { group: THREE.Group; shells: Record<HallKind, THREE.Group>; aero: THREE.Group; flyer: THREE.Group; drape: THREE.Group; label: THREE.Group; flag: THREE.Group; crate: THREE.Group; bunting: THREE.Group; panel: THREE.Group; londonEdge: THREE.Group };
 /** a tall window: a painted pane (pale sky at the top, darker below, a glare streak) with white sash bars and a frame */
 const winTex = () => ctex("fwHallWin", 256, 512, (g) => { const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, "#e8f0f6"); gr.addColorStop(1, "#9ab0c0"); g.fillStyle = gr; g.fillRect(0, 0, 256, 512);
   g.fillStyle = "rgba(255,255,255,0.35)"; g.beginPath(); g.moveTo(40, 0); g.lineTo(110, 0); g.lineTo(30, 512); g.lineTo(0, 512); g.fill();
@@ -292,6 +293,8 @@ export function buildHall(): HallSet {
   const aero = aerodrome(false); aero.position.set(ox + P.x, P.h + 0.25, P.z); aero.rotation.y = -Math.PI / 2 - 0.75; aero.scale.setScalar(0.8); G.add(aero);
   { const tb = new Batch(), t = M("fwTrestle", "#4a3a2e"); for (const z of [-1.2, 1.6]) tb.add(B(-0.5, -P.h - 0.25 + P.h, z - 0.15, 0.5, 0.15, z + 0.15), t); tb.build(aero, true); }
   const fl = flyer(); fl.position.set(ox + P.x, P.h, P.z); fl.rotation.y = -Math.PI / 2 - 0.8; G.add(fl);
+  // the unveiling's dust sheet still hanging off the near wing (shown by St3.sheet)
+  const drape = buildProp("drape"); drape.visible = false; fl.add(drape);
   // the label board on a stand at the plinth's front corner (lettering drawn as lines: the caption says the words)
   const label = new THREE.Group(); { const b = new Batch(), st = M("fwStand", "#2a2420");
     // a big placard on two posts with feet (board 2.0 x 1.25 m, its middle 2.5 m up)
@@ -327,7 +330,7 @@ export function buildHall(): HallSet {
   panel.position.set(ox + P.x - 5.5, 0, P.z - P.d / 2 - 1.6); G.add(panel);
   const lamp = new THREE.PointLight("#fff0d8", 3, 40, 1.2); lamp.position.set(ox, 8, -4); G.add(lamp);
   noInk(G); aero.traverse((c) => c.layers.set(0)); fl.traverse((c) => c.layers.set(0));
-  return { group: G, shells, aero, flyer: fl, label, flag, crate, bunting, panel, londonEdge };
+  return { group: G, shells, aero, flyer: fl, drape, label, flag, crate, bunting, panel, londonEdge };
 }
 
 
