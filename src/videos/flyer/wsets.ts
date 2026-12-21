@@ -82,12 +82,10 @@ const groundMat = (key: string, a: string, b: string, sand: string) => { const m
   return m; };
 
 /** a splash crown: an uneven ring of thrown water (white, with a pale blue shadow side), scaled per frame */
-export const splashCrown = () => { const g = new THREE.Group(), n = 26, pos: number[] = [];
-  for (let i = 0; i < n; i++) { const a0 = (i / n) * Math.PI * 2, a1 = ((i + 0.8) / n) * Math.PI * 2, h = 0.7 + rr(i) * 0.9, lean = 0.35 + rr(i + 9) * 0.3, am = (a0 + a1) / 2;
-    const p0: [number, number, number] = [Math.cos(a0), 0, Math.sin(a0)], p1: [number, number, number] = [Math.cos(a1), 0, Math.sin(a1)], top: [number, number, number] = [Math.cos(am) * (1 + lean), h, Math.sin(am) * (1 + lean)];
-    pos.push(...p0, ...p1, ...top); }
-  const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.computeVertexNormals();
-  const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: "#eef3f6", side: THREE.DoubleSide })); m.layers.set(NOINK); g.add(m);
+export const splashCrown = () => { const g = new THREE.Group(), n = 22, white = new THREE.MeshBasicMaterial({ color: "#eef3f6", side: THREE.DoubleSide });
+  // (Dec 21 quick fix: rounded domes of spray round the ring, no triangle spikes: the spikes read as ice shards)
+  for (let i = 0; i < n; i++) { const am = ((i + 0.4) / n) * Math.PI * 2, h = 0.6 + rr(i) * 0.7, lean = 0.1 + rr(i + 9) * 0.25, w = 0.2 + rr(i + 3) * 0.06;
+    const d = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), white); d.scale.set(w, h, 0.17); d.position.set(Math.cos(am) * (1 + lean), 0, Math.sin(am) * (1 + lean)); d.rotation.y = -am - Math.PI / 2; d.layers.set(NOINK); g.add(d); }
   const inner = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.15, 0.35, 24, 1, true), new THREE.MeshBasicMaterial({ color: "#d4e2ea", side: THREE.DoubleSide })); inner.position.y = 0.15; inner.layers.set(NOINK); g.add(inner);
   g.visible = false; return g; };
 
@@ -271,7 +269,7 @@ export function buildHall(): HallSet {
     const pb = new Batch(), brass = M("fwBrassL", "#c8a24a");
     // the outer flag (x 7) and the Big Ben window (x -8) sit in londonEdge: hidden in the crate shot, where the frame edges would cut them
     const eb = new Batch();
-    for (const cx of [-3, 2]) { wall(jack, 3.2, 1.6, cx, 3.9); pb.add(B(ox + cx - 1.7, 4.78, zb - 0.1, ox + cx + 1.7, 4.86, zb - 0.02), brass); }
+    for (const cx of [-3, 2]) { const m = wall(jack, 3.2, 1.6, cx, 3.9); (cx === 2 ? eb : pb).add(B(ox + cx - 1.7, 4.78, zb - 0.1, ox + cx + 1.7, 4.86, zb - 0.02), brass); if (cx === 2) { ld.remove(m); edge.add(m); } } // (quick fix: the flag at x 2 joins the edge group, hidden in the high view that would cut it)
     { const m = wall(jack, 3.2, 1.6, 7, 3.9); ld.remove(m); edge.add(m); eb.add(B(ox + 7 - 1.7, 4.78, zb - 0.1, ox + 7 + 1.7, 4.86, zb - 0.02), brass); }
     { const m = wall(ben, 3.0, 5.6, -8, 4.3); ld.remove(m); edge.add(m); eb.add(B(ox - 8 - 1.6, 1.4, zb - 0.1, ox - 8 + 1.6, 1.52, zb - 0.02), brass); eb.add(B(ox - 8 - 1.6, 7.0, zb - 0.1, ox - 8 + 1.6, 7.12, zb - 0.02), brass); }
     eb.build(edge, true);

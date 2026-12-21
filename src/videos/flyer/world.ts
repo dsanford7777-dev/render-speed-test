@@ -76,6 +76,9 @@ export const OUT: Record<string, Who> = {
   // today's visitors: a girl in a yellow raincoat, her father in a rust-orange fleece (never green: the guard and Curtiss wore green) (no blue jacket, no red cap: never the mascot)
   girl: who(H({ jacket: "#e0b032", pants: "#3a4a6a", boots: "#3a2a1e", hat: "hair", hair: "#a86a34", browCol: "#7a4a22", skin: "#f2cca8", build: "kid", buttons: "#f2eee4", shirt: "#f2eee4" }) as Outfit, 9013, "girl"),
   dad: who(H({ jacket: "#c4622a", pants: "#4a4a52", boots: "#2a2a2e", hat: "hair", hair: "#4a3020", browCol: "#3a2418", skin: "#c89470", buttons: "#c4622a", sleeve: "#c4622a", shirt: "#c4622a" }) as Outfit, 9014, "dad"),
+  // the brothers at Kitty Hawk, Dec 1903 (quick fix): both in dark wool suits and flat caps, high collars; Orville with his moustache, Wilbur long-faced and clean-shaven
+  orvilleY: who({ jacket: "#4a3a30", pants: "#3a3430", boots: "#1e1a18", hat: "cap", cap: "#5a5448", skin: "#f0caa4", hair: "#3a2a1e", moustache: "#3a2a1e", buttons: "#2a2018", sleeve: "#4a3a30", shirt: "#f4f0e6", tie: "#3a2a22" } as Outfit, 9015, "orvilleY"),
+  wilbur: who({ jacket: "#3e4048", pants: "#34363e", boots: "#1e1a18", hat: "cap", cap: "#6a6a68", skin: "#eec4a0", hair: "#4a3a2a", buttons: "#2a2a30", sleeve: "#3e4048", shirt: "#f4f0e6", tie: "#2a2a34" } as Outfit, 9016, "wilbur"),
   man: who({ jacket: "#5a5a5a", pants: "#5a5a5a", boots: "#2a1e18", hat: "hair", hair: "#3a2a20" } as Outfit, 999, "man"),
 };
 for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.noseOut = true; if (w.o.hat === "cap" || w.o.hat === "visor" || w.o.hat === "sunvisor") { w.o.browLow = true; w.o.browUnderBrim = true; } }
@@ -169,7 +172,7 @@ export class FwWorld {
       const c = st.crown; ws.crown.visible = !!c; if (c) { ws.crown.position.set(c.p[0], 0, c.p[2]); ws.crown.scale.set(c.r, c.h, c.r); } }
     if (set === "hall") { const k = light as HallKind; for (const [n, g] of Object.entries(this.hall.shells)) g.visible = n === k;
       this.hall.aero.visible = k === "smith"; this.hall.flyer.visible = k !== "smith" && !st.noFlyer; this.hall.label.visible = k === "smith" && !st.noLabel; this.hall.drape.visible = !!st.sheet;
-      this.hall.flag.visible = k === "wash"; this.hall.bunting.visible = k === "wash"; this.hall.crate.visible = k === "london" && !!st.crate; this.hall.londonEdge.visible = !st.crate; this.hall.panel.visible = k === "today"; }
+      this.hall.flag.visible = k === "wash"; this.hall.bunting.visible = k === "wash"; this.hall.crate.visible = k === "london" && !!st.crate; this.hall.londonEdge.visible = !st.crate && !st.noEdge; this.hall.panel.visible = k === "today"; }
     if (set === "vault") this.vault.flyerCrate.visible = true;
     if (set === "room") { this.room.flag.visible = light === "office" && !st.noFlag; this.room.prop.visible = false; this.room.castle.visible = !!st.castle; this.room.desk.visible = !st.castle; }
 
