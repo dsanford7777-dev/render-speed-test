@@ -151,19 +151,19 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Pilgrim (capotain hat, white falling collar) steps up onto it, walking toward us; low camera so the rock's foot, the wet sand
   // and the shallows fill the bottom fifth (pill PLYMOUTH ROCK)
   hookA: (s, f) => { const u = u01(s, f), Pg: V3 = [R0[0] + 0.2, RTOP - 0.02, R0[2] + 0.25 - 0.35 * u];
-    const cam = move({ pos: Sh(1.8, 0.8, 3.0), look: Sh(0.1, 1.48, 8.4) }, { pos: Sh(1.7, 0.8, 3.4), look: Sh(0.1, 1.48, 8.4) }, f, s.a, s.b);
-    return { light: "shore", dof: 0.01, focus: R0, cam, waterUp: 0.17,
+    const cam = move({ pos: Sh(2.4, 2.4, 1.4), look: Sh(0.1, 1.05, 8.4) }, { pos: Sh(2.3, 2.4, 1.8), look: Sh(0.1, 1.05, 8.4) }, f, s.a, s.b);
+    return { light: "shore", dof: 0.01, focus: R0, cam, waterUp: 0.2,
       people: [P("pilgrim", Pg, "smile", 0.2, { heading: PI, march: ph(f, 0.04), y0: Pg[1] - groundY("shore", Pg[0], Pg[2]) })],
-      fg: [{ kind: "rock", p: R0 }],
+      fg: [{ kind: "rock", p: R0 }, { kind: "pebbles", p: SG(-0.3, 3.5), w: 3, s: 1.1 }, { kind: "pebbles", p: SG(1.0, 4.5), w: 4, s: 1.1 }, { kind: "pebbles", p: SG(-1.2, 5.3), w: 5, s: 1.1 }],
       wholes: [rockBox()], crop: ["the Rock"], likeOk: ["the Rock"],
-      subjects: [["the Rock", add(R0, 0.5, 1.0, 0.05), 0.3], ["the Pilgrim", head(Pg), 0.25]] }; },
+      subjects: [["the Rock", add(R0, 0.7, 1.14, -0.5), 0.3], ["the Pilgrim", head(Pg), 0.25]] }; },
   // ...except not one Pilgrim ever wrote it down.: by candlelight William Bradford, side-on at the oak table, writing in his book
   hookB: (s, f) => { const Bd = Rm(0, 0.48, 2.7), wr = 0.03 * Math.sin((f - s.a) * 0.6);
-    const cam = move({ pos: Rm(0.35, 1.45, -0.75), look: Rm(0.0, 1.05, 2.3) }, { pos: Rm(0.32, 1.44, -0.62), look: Rm(0.0, 1.05, 2.3) }, f, s.a, s.b);
+    const cam = move({ pos: Rm(0.35, 1.45, -0.75), look: Rm(0.0, 0.88, 2.3) }, { pos: Rm(0.32, 1.44, -0.62), look: Rm(0.0, 0.88, 2.3) }, f, s.a, s.b);
     // his right hand holds the quill up over the page (chest height, well above the caption band); the left rests on the page
-    const qh = Rm(-0.12, DESK.y + 0.27 + wr, 2.18);
+    const qh = Rm(-0.12, DESK.y + 0.27 + wr, 2.18), lh = Rm(0.1, DESK.y + 0.04, 2.1);
     return { light: "study", lampAt: Rm(-0.6, 1.4, 1.6), dof: 0.03, focus: head(Bd, 1.1), cam,
-      people: [P("bradford", Bd, "nervous", 0, { heading: PI, mode: "sit", seated: true, headTilt: 0.12, hw: [Rm(0.2, DESK.y + 0.03, 2.2), qh], y0: 0.48 })],
+      people: [P("bradford", Bd, "nervous", 0, { heading: PI, mode: "sit", seated: true, headTilt: 0.12, hw: [lh, qh], y0: 0.48 })], grips: [lh, qh],
       fg: [{ kind: "chair", p: Rm(0, 0, 2.8), yaw: 0 }, { kind: "desktop", p: Rm(DESK.x, DESK.y, DESK.z), w: 1 }, { kind: "quill", p: add(qh, 0, 0.0, 0.0), roll: 0.45 }],
       subjects: [["Bradford", head(Bd, 1.1), 0.25], ["the book", Rm(-0.1, DESK.y + 0.03, DESK.z + 0.05), 0.05]] }; },
   // You see, the two men who wrote about the landing,: Bradford and Winslow stand side by side in the study, Bradford with his
@@ -175,15 +175,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("bradford", Bd, "smile", -0.2, { heading: PI, hw: hb.hw }), P("winslow", Ws, "smile", 0.2, { heading: PI, hw: hw.hw })], cards: [hb.card, hw.card], grips: [...hb.grips, ...hw.grips],
       fg: [{ kind: "desktop", p: Rm(DESK.x + 0.4, DESK.y, DESK.z) }],
       subjects: [["Bradford", head(Bd), 0.25], ["Winslow", head(Ws), 0.25]] }; },
-  // William Bradford and Edward Winslow, never mention a rock.: a new angle: from the window side, low and close, the two men
-  // side by side facing us across the room, each searching his own paper (Bradford his book, Winslow his sheet), puzzled, shaking
-  // their heads (pills WILLIAM BRADFORD, EDWARD WINSLOW)
-  names: (s, f) => { const Bd = Rm(0.2, 0, 0.9), Ws = Rm(0.2, 0, 0.14);
-    const cam = move({ pos: Rm(3.0, 0.9, 0.52), look: Rm(0.2, 1.15, 0.52) }, { pos: Rm(2.8, 0.9, 0.52), look: Rm(0.2, 1.15, 0.52) }, f, s.a, s.b);
+  // William Bradford and Edward Winslow, never mention a rock.: a different picture from the two-shot before it: the camera on the
+  // far side of the room looking at the leaded window, the two men standing in front of its bright panes at different depths
+  // (Bradford near on the left, Winslow farther on the right), each searching his own paper and shaking his head (pills
+  // WILLIAM BRADFORD, EDWARD WINSLOW)
+  names: (s, f) => { const Bd = Rm(1.3, 0, 0.0), Ws = Rm(2.25, 0, 0.72);
+    const cam = move({ pos: Rm(-2.1, 0.95, 0.3), look: Rm(1.8, 1.2, 0.3) }, { pos: Rm(-1.9, 0.95, 0.3), look: Rm(1.8, 1.2, 0.3) }, f, s.a, s.b);
     const hb = held(cam, Bd, "book", 1.0), hw = held(cam, Ws, "letter", 1.0);
     const shake = Math.sin((f - s.a) * 0.35) * 0.08;
-    return { light: "study", lampAt: Rm(1.4, 2.4, 0.5), dof: 0.03, focus: head(Bd), cam,
-      people: [P("bradford", Bd, "nervous", -0.3 + shake, { heading: PI / 2 - 0.3, hw: hb.hw }), P("winslow", Ws, "nervous", 0.3 - shake, { heading: PI / 2 + 0.3, hw: hw.hw })], cards: [hb.card, hw.card], grips: [...hb.grips, ...hw.grips],
+    return { light: "study", lampAt: Rm(-1.4, 2.4, 0.5), dof: 0.03, focus: head(Bd), cam,
+      people: [P("bradford", Bd, "nervous", -0.3 + shake, { heading: -PI / 2 + 0.3, hw: hb.hw }), P("winslow", Ws, "nervous", 0.3 - shake, { heading: -PI / 2 - 0.3, hw: hw.hw })], cards: [hb.card, hw.card], grips: [...hb.grips, ...hw.grips],
       subjects: [["Bradford", head(Bd), 0.25], ["Winslow", head(Ws), 0.25]] }; },
   // For 121 years, it was just a stone.: the Rock on the sand, ignored: a fisherman strolls past with his rod, gulls on the sand, stones
   // at our feet (pill 121 YEARS)
@@ -428,7 +429,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
 const TRIM: Record<string, { dx?: number; dy?: number; z?: number; like?: string[] }> = {
   hookA: { dy: 0.12, z: 1.2 }, hookB: { dy: -0.05 }, twomen: { z: 1.15 }, wharf: { dx: -0.6, like: ["the Rock"] }, elder: { dy: 0.3 },
   bottom: { dy: 0.1 }, fell: { z: 1.25, dx: 0.4 }, parade: { like: ["Pilgrim Hall", "the carriage"] }, chip: { like: ["the top half"] }, sign: { like: ["the Rock"] },
-  names: { z: 1.3 }, lift: { like: ["the Rock"] }, reunite: { like: ["the Rock"] }, pole: { like: ["the Rock's top half"] }, end: { dy: 0.12 },
+  names: { z: 1.2 }, lift: { like: ["the Rock"] }, reunite: { like: ["the Rock"] }, pole: { like: ["the Rock's top half"] }, end: { dy: 0.12 },
 };
 const trim = (st: St3, g: string): St3 => { const t = TRIM[g]; if (!t) return st; const c = st.cam, r = camRight(c), dx = t.dx ?? 0;
   const pos = add(c.pos, r[0] * dx, 0, r[2] * dx), look = add(c.look, r[0] * dx, t.dy ?? 0, r[2] * dx);
