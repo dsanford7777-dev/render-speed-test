@@ -371,12 +371,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the appraiser", head(A0), 0.25], ["the scrapbook", h.card.p, 0.05]] }; },
   // and said $20,000 to $30,000.: at the table the appraiser tells the guest across it, the scrapbook open on the cloth between
   // them; the guest astonished (the pill $20,000-$30,000)
-  said2: (s, f) => { const A0 = R(0.35, 0, 2.35), G0 = R(-0.6, 0, 1.0);
-    const cam = line(s, f, R(-0.4, 1.6, -2.9), R(-0.35, 1.0, 1.7), 0.3);
+  said2: (s, f) => { const A0 = R(0.5, 0, 2.35), G0 = R(-0.18, 0, 1.12);
+    // round 3 group 5: the table was a white box cut by the edge. Now a closer, higher camera looking down on the table: the cloth top
+    // fills the middle and runs past both edges, the scrapbook lies open on it facing up (flat, big), the guest in front, the appraiser behind
+    const cam = line(s, f, R(-0.02, 3.1, -1.7), R(-0.02, 1.0, 1.7), 0.3, 62);
     return { light: "hall", dof: 0.04, focus: head(G0), cam,
       people: [P("apprA", A0, "talk", -0.3, { heading: toCam(cam, A0) }), P("guest", G0, "shock", 0.3, { heading: toCam(cam, G0) })],
-      cards: [{ kind: "book", p: R(-0.25, 0.81, 1.6), spin: PI, s: 0.8, flat: true }],
-      subjects: [["the guest", head(G0), 0.25], ["the appraiser", head(A0), 0.25], ["the scrapbook", R(-0.25, 0.82, 1.6), 0.05]] }; },
+      fg: [fgAt(cam, "books", 2.3, -0.45, 0.3), fgAt(cam, "books", 2.2, 0.5, -0.4)],
+      cards: [{ kind: "book", p: R(0.4, 0.81, 1.55), spin: PI, s: 1.0, flat: true }],
+      subjects: [["the guest", head(G0), 0.25], ["the appraiser", head(A0), 0.25], ["the scrapbook", R(0.4, 0.82, 1.55), 0.05]] }; },
   // Later, up to $50,000. The family: the guest beaming with the scrapbook at his chest, seen a little from his side, the camera arcing round (round 3 group 4:
   // the pill sat on his hair; now the crown is a clear gap under it and the feet stay in frame)
   later: (s, f) => { const G0 = R(0.0, 0, 1.0);
@@ -397,7 +400,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Merry Christmas. What's the one thing your family would never sell?: the living room, the tree at screen left; the mother
   // and her son shoulder to shoulder right of middle, smiling at us (the end card: the mascot walks in at the left and smacks
   // Subscribe over the tree's side)
-  end: (s, f) => { const Mo = R(-0.25, 0, 0.05), G0 = R(0.22, 0, 0.3);
+  end: (s, f) => { const Mo = R(-0.6, 0, 0.05), G0 = R(-0.13, 0, 0.3);
     // round 2 group 6: a high camera looking down (about 25 deg) so the floor runs up to the wall's foot at about 57 % (the
     // mascot's feet) and the people stand clear of the wall, heads under the card
     const cam = move({ pos: R(-0.3, 3.6, -5.2), look: R(-0.3, 0.45, 3), fov: 36.8 }, { pos: R(-0.3, 3.5, -4.9), look: R(-0.3, 0.45, 3), fov: 36.8 }, f, s.a, s.b);
@@ -476,7 +479,8 @@ export const CAPTION_MUTE: [number, number][] = [
   muteGroups("teacher and", "teacher and"),
   muteGroups("for show-and-tell", "for show-and-tell"),
   muteGroups("to antiques roadshow", "to antiques roadshow"),
-  muteGroups("20000", "20000"),
+  // round 3 group 5: the old key "20000" matched no caption group (the group starts "and said"), so the pill's numbers were still captioned over the scrapbook
+  muteGroups("and said", "to 30000"),
   muteGroups("up to 50000", "up to 50000"),
   muteGroups("not for sale", "not for sale"),
   // round 2, group 4: the labels LAST COLUMN, MOST REPRINTED / EDITORIAL, SENT BACK and SCRAPBOOK say these words

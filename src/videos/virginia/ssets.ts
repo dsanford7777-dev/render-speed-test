@@ -131,7 +131,16 @@ export function buildRoom(): RoomSet {
   { const R = dress.hall, b = new Batch();
     wallPlane(R, lam("vgDrapeBlue", () => ({ map: rep(drapeTex("#2a4a8a"), 3, 1) })), 0.2, 0, h);
     // the appraisal table is its own group (hallTable) so a close shot can leave it out (St3.noTable)
-    { const tb = new Batch(); tb.add(B(ox - 0.95, 0, 1.25, ox + 0.95, 0.78, 1.95), M("vgTableCloth", "#f2eee4")); tb.add(B(ox - 0.97, 0.76, 1.23, ox + 0.97, 0.8, 1.97), M("vgTableTop", "#f6f4ee")); tb.build(hallTable, true); R.add(hallTable); }
+    // round 3 group 5: was a featureless white box. Now a table you can read: four wooden legs, a cream cloth over the top that hangs
+    // front and sides to a red hem band (the legs show below it), vertical fold strips down the front, a darker wooden edge under the top
+    { const tb = new Batch(), x0 = ox - 0.95, x1 = ox + 0.95, za = 1.25, zb = 1.95, wood = M("vgTblWood", "#5a3a22"), cl = M("vgTblCloth", "#e9e1cd"), fold = M("vgTblFold", "#cdc3aa"), hem = M("vgTblHem", "#a82c2c"), edge = M("vgTblEdge", "#7a5030");
+      for (const lx of [x0 + 0.07, x1 - 0.07]) for (const lz of [za + 0.07, zb - 0.07]) tb.add(B(lx - 0.045, 0, lz - 0.045, lx + 0.045, 0.74, lz + 0.045), wood);
+      tb.add(B(x0 - 0.02, 0.72, za - 0.02, x1 + 0.02, 0.77, zb + 0.02), edge);
+      tb.add(B(x0 - 0.04, 0.77, za - 0.04, x1 + 0.04, 0.795, zb + 0.04), cl);
+      tb.add(B(x0 - 0.04, 0.4, za - 0.06, x1 + 0.04, 0.795, za - 0.035), cl); tb.add(B(x0 - 0.06, 0.4, za - 0.06, x0 - 0.035, 0.795, zb + 0.04), cl); tb.add(B(x1 + 0.035, 0.4, za - 0.06, x1 + 0.06, 0.795, zb + 0.04), cl);
+      tb.add(B(x0 - 0.04, 0.4, za - 0.066, x1 + 0.04, 0.47, za - 0.06), hem); tb.add(B(x0 - 0.066, 0.4, za - 0.066, x0 - 0.06, 0.47, zb + 0.04), hem); tb.add(B(x1 + 0.06, 0.4, za - 0.066, x1 + 0.066, 0.47, zb + 0.04), hem);
+      for (let k = 1; k < 10; k++) { const fx = x0 + (k * (x1 - x0)) / 10; tb.add(B(fx - 0.014, 0.47, za - 0.066, fx + 0.014, 0.78, za - 0.06), fold); }
+      tb.build(hallTable, true); R.add(hallTable); }
     for (const sx of [-2.4, 2.4]) { b.add(new THREE.CylinderGeometry(0.025, 0.025, 2.3, 8).translate(ox + sx, 1.15, 3.0), M("vgStand", "#2a2a2e"));
       for (let k = 0; k < 3; k++) { const a = (k * Math.PI * 2) / 3; b.add(new THREE.BoxGeometry(0.03, 0.03, 0.55).rotateX(-0.6).rotateY(a).translate(ox + sx + Math.sin(a) * 0.15, 0.18, 3.0 + Math.cos(a) * 0.15), M("vgStand", "#2a2a2e")); }
       b.add(B(ox + sx - 0.22, 2.25, 2.85, ox + sx + 0.22, 2.6, 3.15), M("vgLampBox", "#2a2a2e")); b.add(B(ox + sx - 0.18, 2.29, 2.84, ox + sx + 0.18, 2.56, 2.85), new THREE.MeshBasicMaterial({ color: "#fff4d8" })); }
