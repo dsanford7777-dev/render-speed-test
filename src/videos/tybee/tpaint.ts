@@ -9,7 +9,7 @@ const lines = (g: CanvasRenderingContext2D, r: () => number, x0: number, y0: num
 
 /** the pilot's custody receipt (Feb 1958): a buff printed form, a heavy title band, boxed rows, and in one box the word
  *  "simulated" written by hand in blue ink, big enough to read (its caption group is muted while it is on screen) */
-export const receiptTex = () => ctex("tyReceipt", 432, 558, (g, r) => {
+export const receiptTex = (circled = false) => ctex(circled ? "tyReceiptC" : "tyReceipt", 432, 558, (g, r) => {
   g.fillStyle = "#efe6c8"; g.fillRect(0, 0, 432, 558); g.strokeStyle = INK; g.lineWidth = 8; g.strokeRect(4, 4, 424, 550);
   g.fillStyle = "#2a2a30"; g.fillRect(40, 34, 352, 26); g.fillRect(90, 70, 252, 12);
   g.strokeStyle = "#4a4a52"; g.lineWidth = 3;
@@ -18,6 +18,7 @@ export const receiptTex = () => ctex("tyReceipt", 432, 558, (g, r) => {
   // row C: the hand-written word
   g.fillStyle = "#1e3a9a"; g.font = "italic 900 58px serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("simulated", 255, 110 + 3 * 46 + 20, 270);
   g.fillStyle = "#2a2a30"; g.font = "900 30px sans-serif"; g.fillText("C", 72, 110 + 3 * 46 + 21);
+  if (circled) { g.strokeStyle = "#d02a2a"; g.lineWidth = 9; g.lineCap = "round"; g.beginPath(); g.ellipse(255, 110 + 3 * 46 + 21, 148, 33, -0.04, 0.35, Math.PI * 2 + 0.2); g.stroke(); }
   // the signature
   g.strokeStyle = "#1e3a9a"; g.lineWidth = 5; g.beginPath(); g.moveTo(200, 488); g.bezierCurveTo(230, 450, 260, 520, 290, 476); g.bezierCurveTo(310, 456, 340, 500, 380, 480); g.stroke();
   g.strokeStyle = "#4a4a52"; g.lineWidth = 3; g.beginPath(); g.moveTo(190, 505); g.lineTo(396, 505); g.stroke();
@@ -96,3 +97,8 @@ export const farShoreTex = () => ctex("tyFarShore", 1024, 256, (g, r) => {
   g.fillStyle = "#e2d4b0"; g.fillRect(0, 214, 1024, 42);
   g.fillStyle = "#4a6a46"; g.beginPath(); g.moveTo(0, 220); for (let x = 0; x <= 1024; x += 16) g.lineTo(x, 196 - 22 * r() - 12 * Math.sin(x * 0.01)); g.lineTo(1024, 220); g.closePath(); g.fill();
 });
+
+/** a brass wall plaque with one word in dark capitals (a room sign: PENTAGON; its caption group is muted while it is on screen) */
+export const plaqueTex = (word: string) => ctex("tyPlaque" + word, 512, 128, (g) => {
+  g.fillStyle = "#3a2a14"; g.fillRect(0, 0, 512, 128); g.fillStyle = "#c9a24e"; g.fillRect(8, 8, 496, 112); g.strokeStyle = "#7a5a1c"; g.lineWidth = 4; g.strokeRect(16, 16, 480, 96);
+  g.fillStyle = "#2a1c08"; g.font = "900 78px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(word, 256, 68, 450); });
