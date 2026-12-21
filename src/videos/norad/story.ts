@@ -357,14 +357,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the boy", head(Bd, 1.0), 0.2], ["the dial", dial, 0.04]] }; },
   // Even the date is disputed: November 30th, or Christmas Eve.: high in the corner of the operations room: the colonel on the
   // phone at his desk, the airmen at the board (the pill NOV. 30? / dec. 24?)
-  date: (s, f) => { const D1 = Rm(0.5, 0, 0.9), D2 = Rm(-0.5, 0, 0.9), mid = L3(D1, D2, 0.5);
-    const cam = std(s, f, mid, 0, 3.6, 0.3, 1.3);
-    const r = camRight(cam), pg = (D: V3, kind: string) => { const tx = cam.pos[0] - D[0], tz = cam.pos[2] - D[2], l = Math.hypot(tx, tz) || 1, c0 = add(D, (tx / l) * 0.2, 0.9, (tz / l) * 0.2), e = 0.17 * 1.35 * 0.5;
-      return { fg: { kind, p: c0, yaw: Math.atan2(-tx, -tz), s: 1.35 }, hw: [add(c0, -r[0] * e, -0.2, -r[2] * e), add(c0, r[0] * e, -0.2, r[2] * e)] }; };
+  date: (s, f) => { const D1 = Rm(0.38, 0, 0.9), D2 = Rm(-0.38, 0, 0.9), mid = L3(D1, D2, 0.5);
+    const cam = std(s, f, mid, 0, 4.3, 0.3, 1.3);
+    // round 3 group 5: each page is held at upper-chest height (top edge under the chin, so the ringed cell sits above 58 %), a hand on
+    // each side edge (grips), the ringed cell in the top row of the grid
+    const r = camRight(cam), PS = 1.0, pg = (D: V3, kind: string) => { const tx = cam.pos[0] - D[0], tz = cam.pos[2] - D[2], l = Math.hypot(tx, tz) || 1, c0 = add(D, (tx / l) * 0.2, 1.06, (tz / l) * 0.2), e = 0.15 * PS - 0.004;
+      return { fg: { kind, p: c0, yaw: Math.atan2(-tx, -tz), s: PS }, hw: [add(c0, -r[0] * e, -0.04, -r[2] * e), add(c0, r[0] * e, -0.04, r[2] * e)] }; };
     const c1 = pg(D1, "calA"), c2 = pg(D2, "calB");
     return { light: "ops", dof: 0.02, focus: mid, cam,
       people: [P("airman1", D1, "talk", -0.5, { heading: PI, hw: c1.hw }), P("airman2", D2, "firm", 0.5, { heading: PI, hw: c2.hw })],
-      fg: [c1.fg, c2.fg],
+      fg: [c1.fg, c2.fg], grips: [...c1.hw, ...c2.hw],
       subjects: [["airman 1", head(D1), 0.25], ["airman 2", head(D2), 0.25], ["page 1", c1.fg.p, 0.1], ["page 2", c2.fg.p, 0.1]] }; },
 
   // And here's the twist: the ad itself warned kids,: the mother and the boy with the page again, she points out the bottom line;
@@ -376,10 +378,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       return { light: "home", noPic: true, dof: 0.03, focus: AD, cam,
         people: [P("boy", Bt, "shock", -0.5, { heading: PI, hw: [pt] })], cards: [card], fg: [{ kind: "rug", p: Rm(0.6, 0, 1.6) }],
         subjects: [["the boy", head(Bt, 1.0), 0.2], ["the ad", AD, 0.05]] }; }
-    const cam = move({ pos: Rm(-0.15, 0.9, 2.3), look: Rm(-0.15, 0.87, 3.95), fov: 46 }, { pos: Rm(-0.15, 0.9, 2.4), look: Rm(-0.15, 0.87, 3.95), fov: 46 }, f, cut, s.b);
-    return { light: "home", noPic: true, closeup: true, dof: 0.02, focus: AD, cam,
-      people: [P("boy", Rm(-0.95, 0, 3.4), "set", -0.5, { heading: PI, hw: [pt] })], cards: [card], grips: [pt],
-      subjects: [["the warning", pt, 0.05]] }; },
+    // round 3 group 5: the camera is farther back and aimed low, so the ad sits in the upper half (its foot above 58 %), the boy
+    // stands beside it with his whole arm reaching from his shoulder to the warning line, and the rug fills the bottom fifth
+    const LAD = Rm(-0.42, 1.2, 3.95), LAS = 1.9, lcard = { kind: "adw" as CardKind, p: LAD, spin: 0, s: LAS, wall: true }, LB = Rm(-1.02, 0, 3.55), lpt = Rm(-0.6, 0.72, 3.88);
+    const cam = move({ pos: Rm(-0.8, 0.95, 0.6), look: Rm(-0.8, 0.85, 3.95), fov: 48 }, { pos: Rm(-0.8, 0.95, 0.68), look: Rm(-0.8, 0.85, 3.95), fov: 48 }, f, cut, s.b);
+    return { light: "home", noPic: true, dof: 0.02, focus: LAD, cam,
+      people: [P("boy", LB, "set", -0.5, { heading: PI, hw: [lpt] })], cards: [lcard], grips: [lpt], fg: [{ kind: "rug", p: Rm(-0.4, 0, 2.2), w: 3.4 }],
+      subjects: [["the warning", lpt, 0.05], ["the boy", head(LB, 1.0), 0.2]] }; },
   // Every Christmas Eve, volunteers at NORAD still answer that call,: today's call room: two volunteers behind the long table,
   // handsets at their ears, phones on the table (solid panels to the floor), the big tracking screen with the sleigh behind them; then closer on one
   // (the pill 1-877-HI-NORAD)
