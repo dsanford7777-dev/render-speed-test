@@ -276,7 +276,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     fg.push({ kind: "jack", p: J1, w: e, s: JS }, { kind: "jack", p: J2, yaw: Math.PI, w: e, s: JS }, { kind: "pebbles", p: SG(-0.3, 4.6), w: 3 }, { kind: "pebbles", p: SG(1.9, 3.8), w: 6 }, { kind: "pebbles", p: SG(-2.2, 4.0), w: 9 }, { kind: "pebbles", p: SG(0.2, 5.6), w: 12 });
     const h1: V3[] = [add(J1, 0.66 * JS, by, 0), add(J1, 0.9 * JS, by, 0)], h2: V3[] = [add(J2, -0.66 * JS, by, 0), add(J2, -0.9 * JS, by, 0)];
     return { light: "shore", dof: 0.01, focus: R0, cam, crop: ["the Rock"], likeOk: ["the Rock"],
-      people: [P("pat1", M1, sp ? "shock" : "set", 0.3, { mode: "kneel", hw: sp ? undefined : h1 }), P("pat3", M2, sp ? "shock" : "set", -0.3, { mode: "kneel", hw: sp ? undefined : h2 })],
+      people: [P("pat1", M1, sp ? "shock" : "angry", 0.3, { mode: "kneel", hw: sp ? undefined : h1 }), P("pat3", M2, sp ? "shock" : "pained", -0.3, { mode: "kneel", hw: sp ? undefined : h2 })],
       grips: sp ? undefined : [...h1, ...h2],
       fg, wholes: [rockBox(R0, 2.3)],
       subjects: [["the Rock", add(R0, 0, 0.6, -0.85), 0.3], ["the first patriot", head(M1, 0.9), 0.25], ["the second patriot", head(M2, 0.9), 0.25]] }; },
@@ -285,20 +285,24 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   sign: (s, f) => { const P1 = SG(0.8, 4.4), P2 = SG(-0.8, 4.4);
     const cam = move({ pos: Sh(0.0, 2.4, -1.4), look: Sh(0.0, 0.9, 7.0) }, { pos: Sh(0.0, 2.35, -1.3), look: Sh(0.0, 0.95, 7.0) }, f, s.a, s.b);
     const br = add(R0, 0, ROCK.cut + 0.3, -0.9);
-    return { light: "shore", dof: 0.01, focus: R0, cam: { ...cam, fov: 55 },
+    return { light: "shore", flatSun: true, dof: 0.01, focus: R0, cam: { ...cam, fov: 55 },
       people: [P("pat1", P1, "grin", 0, { side: { phase: 0, mirror: true, stand: true, point: add(br, 0.35, 0, 0) } }), P("pat2", P2, "beam", 0, { side: { phase: 0, mirror: false, stand: true, point: add(br, -0.35, 0, 0) } })],
       fg: [{ kind: "rockBot", p: R0 }, { kind: "rockTop", p: add(R0, -0.35, ROCK.cut + 0.5, 0.05), roll: 0.3, tilt: -0.08 }, { kind: "jack", p: SG(1.1, 7.25), yaw: PI / 2, w: 0.28 }, { kind: "jack", p: SG(-1.45, 7.25), yaw: PI / 2, w: 0.28 },
         { kind: "pebbles", p: SG(0.0, 2.2), w: 5 }, { kind: "pebbles", p: SG(-1.8, 3.0), w: 2 }, { kind: "pebbles", p: SG(1.9, 2.7), w: 10 }],
       wholes: [rockBox(R0, ROCK.h + 0.8)], crop: ["the Rock"],
       subjects: [["the left patriot", head(P1), 0.25], ["the right patriot", head(P2), 0.25], ["the break", add(R0, 0, ROCK.cut + 0.3, -0.8), 0.3]] }; },
-  // The bottom half stayed on the shore;: under a grey sky, the bottom half alone in its bed at the water's edge, its pale broken top
-  bottom: (s, f) => { const u = u01(s, f), cx = 3.9 + 1.4 * u;
-    const cam = move({ pos: Sh(-7.5, 1.9, 5.2), look: Sh(2.1, 0.6, 7.6) }, { pos: Sh(-7.2, 1.9, 5.3), look: Sh(2.1, 0.6, 7.6) }, f, s.a, s.b);
-    // the bottom half stays put in its bed, its pale break facing the sky; up the beach the top half rides a carriage behind the oxen, pulling away
-    return { light: "shoreG", dof: 0.01, focus: R0, cam: { ...cam, fov: 58 },
-      fg: [{ kind: "rockBot", p: R0 }, { kind: "cart", p: SG(cx, 6.6), yaw: 0 }, { kind: "rockChunk", p: add(SG(cx, 6.6), 0, 0.77, 0), s: 0.9 }, { kind: "oxen", p: SG(cx + 4.2, 6.6), yaw: 0 }, { kind: "pebbles", p: SG(-4.6, 6.0), w: 4 }, { kind: "pebbles", p: SG(-4.2, 4.7), w: 5 }],
+  // The bottom half stayed on the shore;: under a grey sky, low from the beach's east end looking west: the bottom half in its bed at the left, its pale
+  // broken top toward us (left of 84 % and above 58 %), the carriage with the top half and the team in profile pulling away up the beach
+  bottom: (s, f) => { const u = u01(s, f), sc = 0.62, d: [number, number] = [-0.83, -0.557], yw = Math.atan2(-d[1], d[0]), pb = (x: number, z: number, w: number, k = 1.2): { kind: string; p: V3; w: number; s: number } => ({ kind: "pebbles", p: SG(x, z), w, s: k });
+    // from the beach's east end at a low eye height, looking west along the shore: the bottom half in its bed at the left (its broken top toward us), and up the beach
+    // the carriage with the top half on it, side-on, the team in profile pulling away along the sand toward the right (the Rock's side stays behind)
+    const cam = move({ pos: Sh(10.83, 1.9, -4.74), look: Sh(0.3, -0.3, 4.5), fov: 54 }, { pos: Sh(10.7, 1.9, -4.6), look: Sh(0.3, -0.3, 4.5), fov: 54 }, f, s.a, s.b);
+    const C = SG(-2.7 + d[0] * 0.5 * u, 6.45 + d[1] * 0.5 * u), O = SG(-2.7 + d[0] * (0.5 * u + 4.2 * sc), 6.45 + d[1] * (0.5 * u + 4.2 * sc));
+    return { light: "shoreG", dof: 0.01, focus: R0, cam,
+      fg: [{ kind: "rockBot", p: R0 }, { kind: "cart", p: C, yaw: yw, s: sc }, { kind: "rockChunk", p: add(C, 0, 0.77 * sc, 0), s: 0.9 * sc, yaw: yw }, { kind: "oxen", p: O, yaw: yw, s: sc },
+        pb(8.6, -3.0, 4), pb(7.2, -1.6, 5), pb(5.8, -0.2, 7), pb(9.0, -1.2, 9), pb(6.5, -2.8, 11), pb(4.8, 1.6, 13), pb(7.6, -3.6, 15)],
       wholes: [rockBox(R0, ROCK.cut + 0.1)], crop: ["the bottom half"], likeOk: ["the bottom half"],
-      subjects: [["the bottom half", add(R0, 0.3, ROCK.cut, -0.2), 0.3], ["the carriage", add(SG(cx, 6.6), 0, 1.2, 0), 0.3]] }; },
+      subjects: [["the bottom half", add(R0, 0.3, ROCK.cut, -0.2), 0.3], ["the carriage", add(C, 0, 1.2, 0), 0.3]] }; },
   // ...half went to the square, under a liberty pole.: the town square: the whole pole with its crosstree, striped flag and red liberty
   // cap in frame, the top half at its foot; a townsman points at the Rock, a woman sets her hands on it (pill LIBERTY POLE)
   pole: (s, f) => { const Rt = Tn(POLE.x - 0.3, 0, POLE.z - 0.55), A = Tn(2.15, 0, 9.4), Wm = Tn(-1.45, 0, 10.5), u = u01(s, f);
@@ -343,7 +347,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const O = late ? SG(0, 8.2) : Tn(HALL.x, 0, HALL.z - 4.5), topY = late ? SC * ROCK.cut + 0.03 : 0.82 * SC * 0.8, gp = (p: V3): V3 => (late ? gnd("shore", p) : p);
     const cam: Cam = late ? move({ pos: add(O, -0.12, 0.9, -7.2), look: add(O, -0.12, 0.85, 0) }, { pos: add(O, -0.12, 0.9, -6.9), look: add(O, -0.12, 0.85, 0) }, f, cut, s.b)
       : move({ pos: add(O, -0.12, 0.9, -7.2), look: add(O, -0.12, 0.85, 0) }, { pos: add(O, -0.12, 0.9, -6.9), look: add(O, -0.12, 0.85, 0) }, f, s.a, cut);
-    const Ps: { who: string; x: number; face: Expr; ph: number; sg: number }[] = [{ who: "hunter", x: 0.72, face: "set", ph: 0, sg: 1 }, { who: "lady", x: -0.72, face: "set", ph: 0.5, sg: -1 }];
+    const Ps: { who: string; x: number; face: Expr; ph: number; sg: number }[] = [{ who: "hunter", x: 0.72, face: "beam", ph: 0, sg: 1 }, { who: "lady", x: -0.72, face: "grin", ph: 0.5, sg: -1 }];
     const people: Person3[] = [], fg: NonNullable<St3["fg"]> = [], gr: V3[] = [];
     for (const q of Ps) { const Kp = gp(add(O, q.x, 0, -0.35)), C = add(O, q.x * 0.42, topY, -0.35), h = lift(q.ph), G = add(C, 0, 0.3 + h, -0.12);
       people.push(P(q.who, Kp, q.face, 0, { mode: "kneel", hw: [G] }));
@@ -388,7 +392,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const hand = (T: V3, W: V3, up: number): V3 => [W[0] + 0.1, W[1] + 0.98 + up * 0.5, W[2] - Math.sign(W[2] - T[2]) * 0.12 - Math.sign(W[2] - T[2]) * -0.0 + (up ? Math.sign(W[2] - T[2]) * 0.14 : 0)];
     const H1 = hand(TS, WS, 0), H1b = hand(TS, WS, 0.3), H2 = hand(TN, WN, 0), H2b = hand(TN, WN, 0.3);
     return { light: "shore", canopy: true, flatSun: true, dof: 0.01, focus: R0, cam: { ...cam, fov: 58 },
-      people: [P("worker", WS, "set", 0, { side: { phase: 0, mirror: true, stand: true, carry: H1, carry2: H1b } }), P("carver", WN, "set", 0, { side: { phase: 0, mirror: false, stand: true, carry: H2, carry2: H2b } })],
+      people: [P("worker", WS, "angry", 0, { side: { phase: 0, mirror: true, stand: true, carry: H1, carry2: H1b } }), P("carver", WN, "pained", 0, { side: { phase: 0, mirror: false, stand: true, carry: H2, carry2: H2b } })],
       fg: [{ kind: "rockBot", p: R0 }, { kind: "rockTop", p: add(R0, 0, ROCK.cut + 0.005 + g, 0) }, ...(k > 0.96 ? [{ kind: "seam", p: R0 }] : []), lv(TS, H1), lv(TN, H2),
         ...[[3.6, 1.0, 3], [4.6, -1.1, 6], [5.6, 0.2, 9], [6.6, 1.4, 12], [7.4, -0.9, 15], [4.0, 2.6, 18], [6.0, -2.4, 21], [3.4, -2.2, 24], [7.2, 2.2, 27]].map(([dx, dz, w]) => ({ kind: "pebbles", p: SG(dx, R0[2] + dz), w, s: 0.5 })),
         ...[[3.4, 0.2], [4.4, -0.6], [5.2, 1.2], [3.0, -1.4]].map(([dx, dz]) => ({ kind: "chips", p: SG(dx, R0[2] + dz) }))],
