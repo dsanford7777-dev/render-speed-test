@@ -304,12 +304,14 @@ const DEF_LIGHT = rad(-120);
 
 // ---------------- faces ----------------
 export type Expr = "neutral" | "stern" | "grin" | "laugh" | "whistle" | "nervous" | "shock" | "relief" | "relief_open" | "dazed"
-  | "pained" | "smile" | "smile_closed" | "lick" | "set" | "pray" | "resolve" | "firm" | "angry" | "beam" | "sly" | "weary" | "talk" | "sad";
+  | "pained" | "smile" | "smile_closed" | "lick" | "set" | "pray" | "resolve" | "firm" | "angry" | "beam" | "sly" | "weary" | "talk" | "sad" | "tender";
 type EyeK = "dot" | "small" | "lid" | "slit" | "happy" | "dash" | "squeeze" | "shock" | "shockHalf" | "spiral";
 type MouthK = "dash" | "frown" | "smirk" | "smile" | "smileWide" | "grin" | "laugh" | "o" | "O" | "wave" | "teeth" | "lick";
 /** eyes [back, front], brows [inner, outer] offsets in u (+ = down), mouth kind */
 const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: MouthK }> = {
   neutral: { eye: ["lid", "lid"], brow: [0, -1], mouth: "dash" },
+  // frail and gentle (Plymouth, Dec 20 2026: very old Elder Faunce): open eyes, brows lifted at the middle, a small soft smile
+  tender: { eye: ["dot", "dot"], brow: [-3, 2], mouth: "smile" },
   stern: { eye: ["lid", "lid"], brow: [3, -2], mouth: "frown" },
   grin: { eye: ["happy", "happy"], brow: [-3, -3], mouth: "grin" },
   laugh: { eye: ["squeeze", "squeeze"], brow: [-4, -4], mouth: "laugh" },
@@ -554,6 +556,23 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
       if (side) p.ell(cx - 0.74 * H.a, hc + 0.06 * H.b, 0.52 * H.a, 0.44 * H.b, col, 1.6 * u);
       else for (const s of [-1, 1]) p.ell(cx + s * 1.02 * H.a, hc - 0.1 * H.b, 0.3 * H.a, 0.4 * H.b, col, 1.6 * u);
     });
+    return;
+  }
+  if (o.hat === "wisps") {
+    // very old man (Plymouth, Dec 20 2026): a bald crown, thin ragged wisps of hair hugging the head at the sides (front) or the back
+    // (profile): a narrow band along the head's edge plus short tapering strands that stick out a little past it, no flat blobs
+    const col = o.hair ?? "#8e8a86", dk = shade(col, 0.82), ang = (d: number, r: number, sg: number): P2 => [cx + sg * Math.cos(rad(d)) * r * H.a, hc + Math.sin(rad(d)) * r * H.b];
+    const sides = side ? [-1] : [-1, 1];
+    for (const sg of sides) {
+      const a0 = side ? 125 : 135, a1 = side ? 250 : 232; // degrees round the left edge (y down): below the ear to above the temple
+      const band = (r: number) => { const q: P2[] = []; for (let i = 0; i <= 14; i++) q.push(ang(a0 + ((a1 - a0) * i) / 14, r, sg)); return q; };
+      p.clip(hp.map(([x, y]) => [cx + (x - cx) * 0.99, hc + (y - hc) * 0.99] as P2), () => { p.stroke(band(0.95), 0.042 * W, col); p.stroke(band(0.88), 0.022 * W, dk); });
+      const n = 5;
+      for (let k = 0; k < n; k++) { // tapering strands lifting off the head's edge, each leaning down and out
+        const t = k / (n - 1), d = a0 + 8 + (a1 - a0 - 16) * t, hs = rnd(seed + sg * 7, 40 + k), len = 0.07 + 0.07 * hs, lean = 20 + 12 * rnd(seed + sg * 7, 60 + k);
+        p.poly([ang(d - 3, 0.95, sg), ang(d + lean * 0.4, 1 + len * 0.5, sg), ang(d + lean, 1 + len, sg), ang(d + lean * 0.5, 1 + len * 0.35, sg), ang(d + 3, 0.95, sg)], col, 0);
+      }
+    }
     return;
   }
   if (o.hat === "helmet") {
@@ -1222,7 +1241,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     p.rot = null; return;
   }
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false, rad(Ah));
-  const brim = !!o.browLow || (!!o.hat && o.hat !== "hair" && o.hat !== "balding" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "visor");
+  const brim = !!o.browLow || (!!o.hat && o.hat !== "hair" && o.hat !== "balding" && o.hat !== "wisps" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "visor");
   faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", !o.noDrop, !!o.glasses, browRim(o, skin), o.browUnderBrim ? brimBottom(o, H, hc) : undefined, o.browY, !!o.browLevel);
   if (o.bandana) bandana(p, hp, 300, hc, W, o.bandana, facing);
   if (o.beard) { const uu = (W / 100) * LOOK.face; beard(p, hp, 300, hc, W, o.beard, facing, expr, 300 + 8 * uu * facing, hc + 20 * uu, false, o.moustache, o.beardNoPatch, o.beardShort); }
@@ -1447,7 +1466,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
   p.inkRing(hp, ow, thick);
   hatOn(p, o, hp, H, hx, hc, light, seed, 1, true, lean ? rad(lean) : 0);
-  const brim = !!o.browLow || (!!o.hat && o.hat !== "hair" && o.hat !== "balding" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "visor");
+  const brim = !!o.browLow || (!!o.hat && o.hat !== "hair" && o.hat !== "balding" && o.hat !== "wisps" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "visor");
   // (noseOut: the nose's middle just inside the face's outline at nose height, so the bump stands out past it)
   const noseY = hc + 6.5 * (W / 100), noseAt: P2 | undefined = o.noseOut ? [Math.max(...hp.filter(([, y]) => Math.abs(y - noseY) < 6 * (W / 100)).map(([x]) => x)) - 1.5 * (W / 100), noseY] : undefined;
   faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout", !o.noDrop, browRim(o, skin), o.browY, noseAt, !!o.browLevel);
