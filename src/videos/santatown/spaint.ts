@@ -33,7 +33,13 @@ export const logTex = (key: string, wm: number, hm: number, o: { door?: number; 
       g.fillStyle = "#3a2414"; g.fillRect(x - 10, y - 10, dw + 20, dh + 10);
       for (let k = 0; k < 5; k++) { g.fillStyle = shade("#8a6440", (k % 2 ? -0.1 : 0.05)); g.fillRect(x + (k * dw) / 5, y, dw / 5 - 2, dh); }
       g.fillStyle = "#5a3a20"; g.fillRect(x, y + dh * 0.22, dw, 10); g.fillRect(x, y + dh * 0.72, dw, 10);
-      g.fillStyle = "#2a2a2e"; g.beginPath(); g.arc(x + dw * 0.82, y + dh * 0.5, 6, 0, 6.3); g.fill(); }
+      // an iron latch bar across the plank edge, a brass knob with a rim and a bright highlight on a pale iron plate (never a dark disc)
+      { const kx = x + dw * 0.8, ky = y + dh * 0.5;
+        g.fillStyle = "#8a7a62"; g.fillRect(kx - 34, ky - 5, 56, 9); g.fillStyle = "#c8b898"; g.fillRect(kx - 34, ky - 5, 56, 3);
+        g.fillStyle = "#a89878"; g.beginPath(); g.arc(kx, ky, 14, 0, 6.3); g.fill();
+        g.fillStyle = "#8a5a18"; g.beginPath(); g.arc(kx, ky, 9, 0, 6.3); g.fill();
+        g.fillStyle = "#e6b84a"; g.beginPath(); g.arc(kx - 0.5, ky - 0.5, 7.5, 0, 6.3); g.fill();
+        g.fillStyle = "#fff4c8"; g.beginPath(); g.arc(kx - 2.5, ky - 3, 2.8, 0, 6.3); g.fill(); } }
   }); };
 
 /** the post office's pigeonhole case: a dark wood grid of cubbies, letters standing in most of them */

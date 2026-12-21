@@ -30,6 +30,7 @@ export type Outfit = {
   /** brows sit under the hat's edge even for a soft cap (default: only for brimmed hats) */ browLow?: boolean;
   /** hat "m1" or "visor": an officer's (captain's) two white bars on the front of the helmet or cap */ bars?: boolean;
   /** with bars on a "visor" cap: draw the bars in the side view too (Lake Mead fix 8) */ sideBars?: boolean;
+  /** hat "wisps": a few soft grey tufts inside the head outline at the ears, no dark band (flyer round 3) */ softWisps?: boolean;
   /** round wire spectacles */ glasses?: boolean;
   /** hat "hair": no parting stroke on the crown (at phone size it read as a stray black slash on the scalp) */ noParting?: boolean;
   /** the hat sits level, not tipped with the head (a tipped wide brim reads lopsided: one side flat, the other angled up to a point) */ hatLevel?: boolean;
@@ -304,8 +305,8 @@ const DEF_LIGHT = rad(-120);
 
 // ---------------- faces ----------------
 export type Expr = "neutral" | "stern" | "grin" | "laugh" | "whistle" | "nervous" | "shock" | "relief" | "relief_open" | "dazed"
-  | "pained" | "smile" | "smile_closed" | "lick" | "set" | "pray" | "resolve" | "firm" | "angry" | "beam" | "sly" | "weary" | "talk" | "sad" | "tender";
-type EyeK = "dot" | "small" | "lid" | "slit" | "happy" | "dash" | "squeeze" | "shock" | "shockHalf" | "spiral";
+  | "pained" | "smile" | "smile_closed" | "lick" | "set" | "pray" | "resolve" | "firm" | "angry" | "beam" | "sly" | "weary" | "talk" | "sad" | "tender" | "weep";
+type EyeK = "dot" | "small" | "lid" | "slit" | "happy" | "dash" | "squeeze" | "shock" | "shockHalf" | "spiral" | "teary";
 type MouthK = "dash" | "frown" | "smirk" | "smile" | "smileWide" | "grin" | "laugh" | "o" | "O" | "wave" | "teeth" | "lick";
 /** eyes [back, front], brows [inner, outer] offsets in u (+ = down), mouth kind */
 const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: MouthK }> = {
@@ -349,6 +350,8 @@ const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: Mou
   // grief (oldman round 5): eyes wide open, the brows' inner ends raised and the outer ends down, the mouth turned down. `weary`'s
   // half-shut lids read as bored (and slid to the side as an eye-roll); this one reads as sad
   sad: { eye: ["dot", "dot"], brow: [-4, 0.5], mouth: "frown" },
+  // weeping (Plymouth, Dec 20 2026): the `sad` face with a blue tear running from each eye
+  weep: { eye: ["teary", "teary"], brow: [-5, 1], mouth: "frown" },
 };
 const halfLid = (k: EyeK): EyeK => (k === "dot" || k === "small" ? "lid" : k === "lid" ? "slit" : k === "shock" ? "shockHalf" : k);
 const eyeKind = (k: EyeK, lid: number): EyeK =>
@@ -359,6 +362,7 @@ const eye = (p: Pen, kind: EyeK, x: number, ey: number, u: number, side: number,
   const lx = x + look * 3 * u, lw = 3.8 * u;
   switch (kind) {
     case "dot": p.ell(lx, ey, 3.8 * u, 5.5 * u, INK, 0); break;
+    case "teary": p.ell(lx, ey, 3.8 * u, 5.5 * u, INK, 0); p.ell(x + side * 1.5 * u, ey + 11 * u, 3.4 * u, 5.2 * u, "#8fd0f4", 1.2 * u); p.ell(x + side * 2.2 * u, ey + 19 * u, 2.8 * u, 4.2 * u, "#8fd0f4", 1.2 * u); break;
     case "small": p.ell(lx, ey, 3 * u, 4.4 * u, INK, 0); break;
     case "lid": p.ell(lx, ey - u, 7 * u, 6 * u, INK, 0, 0, 180); p.stroke([[x - 9 * u, ey - u], [x + 9 * u, ey - u]], lw); break;
     case "slit": p.ell(lx, ey, 7 * u, 2.6 * u, INK, 0, 0, 180); p.stroke([[x - 9 * u, ey], [x + 9 * u, ey]], lw); break;
@@ -564,6 +568,16 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     // (profile): a narrow band along the head's edge plus short tapering strands that stick out a little past it, no flat blobs
     const col = o.hair ?? "#8e8a86", dk = shade(col, 0.82), ang = (d: number, r: number, sg: number): P2 => [cx + sg * Math.cos(rad(d)) * r * H.a, hc + Math.sin(rad(d)) * r * H.b];
     const sides = side ? [-1] : [-1, 1];
+    if (o.softWisps) { // flyer round 3 g02: the band + strands read as a dark ring with scratches (a hood); instead a few soft mid-grey tufts INSIDE the head outline at the ears, no dark stroke
+      const hsc = hp.map(([x, y]) => [cx + (x - cx) * 0.975, hc + (y - hc) * 0.975] as P2);
+      for (const sg of sides) {
+        const d0 = side ? 150 : 152, d1 = side ? 232 : 212, n = 4, pts: P2[] = [];
+        for (let i = 0; i <= 8; i++) pts.push(ang(d0 + ((d1 - d0) * i) / 8, 1.08, sg)); // outer edge, clipped away by the head outline
+        for (let i = n; i >= 0; i--) { const d = d0 + ((d1 - d0) * i) / n; pts.push(ang(d, i % 2 ? 0.74 : 0.86, sg)); pts.push(ang(d + (i ? -1 : 1) * ((d1 - d0) / n) * 0.5, i % 2 ? 0.86 : 0.7, sg)); } // jagged inner edge: tufts
+        p.clip(hsc, () => { p.poly(pts, col, 0); });
+      }
+      return;
+    }
     for (const sg of sides) {
       const a0 = side ? 125 : 135, a1 = side ? 250 : 232; // degrees round the left edge (y down): below the ear to above the temple
       const band = (r: number) => { const q: P2[] = []; for (let i = 0; i <= 14; i++) q.push(ang(a0 + ((a1 - a0) * i) / 14, r, sg)); return q; };

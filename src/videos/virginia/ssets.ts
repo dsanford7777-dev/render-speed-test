@@ -76,14 +76,8 @@ export function buildRoom(): RoomSet {
     for (const sx of [-1, 1]) b.add(B(ox + mx + sx * 0.9 - 0.02, 0, z1 - 0.72, ox + mx + sx * 0.9 + 0.02, 0.12, z1 - 0.4), brass);
     b.add(new THREE.CylinderGeometry(0.06, 0.08, 0.3, 12).translate(ox + mx - 0.6, 1.38, z1 - 0.25), brass); b.add(new THREE.CylinderGeometry(0.06, 0.08, 0.3, 12).translate(ox + mx + 0.6, 1.38, z1 - 0.25), brass);
     frame(R, b, mx, 2.25, 1.1, 0.8);
-    // the armchair (screen right): a dark red buttoned seat, back and arms on short legs
-    { const cx = -1.9, cz = 2.6, red = M("vgPlush", "#7a2a2a"), wood = M("vgChairW", "#4a2a1a");
-      for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.add(B(ox + cx + sx * 0.36 - 0.04, 0, cz + sz * 0.32 - 0.04, ox + cx + sx * 0.36 + 0.04, 0.2, cz + sz * 0.32 + 0.04), wood);
-      b.add(B(ox + cx - 0.42, 0.2, cz - 0.38, ox + cx + 0.42, 0.46, cz + 0.38), red); b.add(B(ox + cx - 0.42, 0.46, cz + 0.22, ox + cx + 0.42, 1.12, cz + 0.4), red);
-      for (const sx of [-1, 1]) b.add(B(ox + cx + sx * 0.42 - 0.1, 0.46, cz - 0.36, ox + cx + sx * 0.42 + 0.04 * sx, 0.68, cz + 0.36), red); }
-    // the round table with a fringed cloth (a cylinder skirt) and an oil lamp with a glass shade
-    { const tx = -2.3, tz = 0.9; b.add(new THREE.CylinderGeometry(0.45, 0.52, 0.74, 24).translate(ox + tx, 0.37, tz), M("vgCloth", "#e8dcc4")); b.add(new THREE.CylinderGeometry(0.47, 0.47, 0.03, 24).translate(ox + tx, 0.755, tz), M("vgCloth2", "#f0e8d4"));
-      }
+    // (no armchair: round 3 turned the chair out; a red block cut by the frame edge read as a slab)
+    // (no round table either: its white cylinder was cut by the frame edge in shots at the right side)
     rug(b, 0, 0.8, 3.2, 3.0, "#6c302a", "#33404e");
     b.build(R, true); }
   // ---- The Sun's editorial room (1897): two desks heaped with papers and letters, the pigeonhole case, a hat stand ----

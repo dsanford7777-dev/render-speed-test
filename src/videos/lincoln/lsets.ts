@@ -197,8 +197,7 @@ export function buildRoom(): RoomSet {
     b.add(B(x0, y0, zz0, x1, y0 + 0.08, zz1), dark); // the floor of the chest
     b.add(B(x0, y0, zz0, x1, y1, zz0 + t), mm); b.add(B(x0, y0, zz1 - t, x1, y1, zz1), mm); b.add(B(x0, y0, zz0, x0 + t, y1, zz1), mm);
     b.add(B(x0 + t, y0 + 0.08, zz0 + t, x1 - t, y1 - 0.02, zz0 + t + 0.01), dark); b.add(B(x0 + t, y0 + 0.08, zz1 - t - 0.01, x1 - t, y1 - 0.02, zz1 - t), dark);
-    // a carved band along the front
-    b.add(B(x0 + 0.15, y0 + 0.25, zz0 - 0.02, x1 - 0.15, y0 + 0.32, zz0), M("lnSarcBand", "#c8c0b0"));
+    // (round 3: the carved band along the front stuck out like a pale bar and is gone)
     b.build(sarc, true);
     sarcEnd = new THREE.Mesh(B(x1 - t, y0, zz0 + 0.004, x1 + 0.004, y1 - 0.002, zz1 - 0.004), mm); sarc.add(sarcEnd);
     sarcLid = new THREE.Mesh(B(-S.w / 2 - 0.06, 0, -S.d / 2 - 0.06, S.w / 2 + 0.06, S.lid, S.d / 2 + 0.06), mm); sarcLid.position.set(ox + S.x, y1, S.z); sarc.add(sarcLid); }
@@ -233,9 +232,9 @@ export function buildRoom(): RoomSet {
     for (const sx of [1.7, 2.5]) b.add(B(ox + sx, 0.45, 2.7, ox + sx + 0.1, 0.75, 3.5), M("lnChair", "#4e604e"));
     b.add(B(ox - 2.5, 0, 3.0, ox - 1.9, 0.7, 3.6), M("lnSideT", "#5a3a22")); b.add(new THREE.CylinderGeometry(0.06, 0.1, 0.4, 12).translate(ox - 2.2, 0.9, 3.3), M("lnLampB", "#c89a40"));
     b.add(new THREE.CylinderGeometry(0.16, 0.24, 0.26, 16, 1, true).translate(ox - 2.2, 1.22, 3.3), lam("lnShade", () => ({ color: "#efe2c2", emissive: new THREE.Color("#4a3a20"), side: THREE.DoubleSide })));
-    for (const [x, w] of [[-0.9, 0.8], [0.6, 0.6]] as [number, number][]) b.add(B(ox + x - w / 2 - 0.05, 1.7, z1 - 0.05, ox + x + w / 2 + 0.05, 2.35, z1 - 0.01), M("stPicF", "#3a2416"));
+    for (const [x, w] of [[-0.78, 0.55], [0.95, 0.6]] as [number, number][]) b.add(B(ox + x - w / 2 - 0.05, 1.9, z1 - 0.05, ox + x + w / 2 + 0.05, 2.55, z1 - 0.01), M("stPicF", "#3a2416"));
     b.build(R, true);
-    for (const [x, w] of [[-0.9, 0.8], [0.6, 0.6]] as [number, number][]) { const pic = new THREE.Mesh(new THREE.PlaneGeometry(w, 0.55), lam("stPic", () => ({ map: roomInTex() }))); pic.rotation.y = Math.PI; pic.position.set(ox + x, 2.025, z1 - 0.06); R.add(pic); } }
+    for (const [x, w] of [[-0.78, 0.55], [0.95, 0.6]] as [number, number][]) { const pic = new THREE.Mesh(new THREE.PlaneGeometry(w, 0.55), lam("stPic", () => ({ map: roomInTex() }))); pic.rotation.y = Math.PI; pic.position.set(ox + x, 2.225, z1 - 0.06); R.add(pic); } }
   const lamp = new THREE.PointLight("#ffe2b0", 4, 12, 1.4); lamp.position.set(ox, 3.2, 0.4); G.add(lamp);
   const win = new THREE.PointLight("#e8f0ff", 6, 14, 1.2); win.position.set(ox + W / 2 - 0.8, 2.2, -0.9); G.add(win);
   noInk(G); return { group: G, ceilM, dress, plain, stone, crypt, sarc, sarcLid: sarcLid!, sarcEnd: sarcEnd!, floorWhole, floorPit, pit, fill: fill!, cage, lamp, win };
@@ -243,12 +242,17 @@ export function buildRoom(): RoomSet {
 
 /** the coffin (local origin on the floor under its middle, long axis along x): a six-sided walnut case covered in black cloth,
  *  a lid with a raised panel, silver handles along both sides and a silver plate-less edge band. Always closed. */
-export const coffinGroup = (bright = false) => { const g = new THREE.Group(), L = 1.95, H = 0.5, wH = 0.33, wF = 0.6, wT = 0.44;
+export const coffinGroup = (bright = false, open = false) => { const g = new THREE.Group(), L = 1.95, H = 0.5, wH = 0.33, wF = 0.6, wT = 0.44;
   const sh = new THREE.Shape([new THREE.Vector2(-L / 2, -wT / 2), new THREE.Vector2(L * 0.18, -wH), new THREE.Vector2(L / 2, -wF / 2 + 0.06), new THREE.Vector2(L / 2, wF / 2 - 0.06), new THREE.Vector2(L * 0.18, wH), new THREE.Vector2(-L / 2, wT / 2)]);
   const body = new THREE.ExtrudeGeometry(sh, { depth: H, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 1 }); body.rotateX(-Math.PI / 2); body.translate(0, 0.02, 0);
   const cloth = M(bright ? "lnCoffinB" : "lnCoffin", bright ? "#4a3a30" : "#2a2226"), silver = M("lnSilver", "#c8ccd0");
   g.add(new THREE.Mesh(body, cloth));
+  if (open) { // lid off: a pale satin lining shows inside a dark rim (no body)
+    const lin = new THREE.ExtrudeGeometry(sh, { depth: 0.02, bevelEnabled: false }); lin.rotateX(-Math.PI / 2); lin.scale(0.9, 1, 0.8); lin.translate(0.0, H + 0.04, 0); g.add(new THREE.Mesh(lin, new THREE.MeshBasicMaterial({ color: "#f2ead8" })));
+    const pil = new THREE.ExtrudeGeometry(sh, { depth: 0.06, bevelEnabled: false }); pil.rotateX(-Math.PI / 2); pil.scale(0.2, 1, 0.34); pil.translate(-L * 0.34, H + 0.05, 0); g.add(new THREE.Mesh(pil, new THREE.MeshBasicMaterial({ color: "#fffaf0" })));
+  } else {
   const lid = new THREE.ExtrudeGeometry(sh, { depth: 0.05, bevelEnabled: false }); lid.rotateX(-Math.PI / 2); lid.scale(0.92, 1, 0.84); lid.translate(0.0, H + 0.04, 0); g.add(new THREE.Mesh(lid, M(bright ? "lnCoffinLidB" : "lnCoffinLid", bright ? "#6a5648" : "#3e3236")));
+  }
   const band = new THREE.ExtrudeGeometry(sh, { depth: 0.03, bevelEnabled: false }); band.rotateX(-Math.PI / 2); band.scale(1.02, 1, 1.04); band.translate(0, H * 0.72, 0); g.add(new THREE.Mesh(band, silver));
   // dark iron bar handles flat on the case's sides (the case's half-width at x from its outline), a small loop standing 2.5 cm out
   const halfW = (x: number) => { const a = [[-L / 2, wT / 2], [L * 0.18, wH], [L / 2, wF / 2 - 0.06]]; for (let i = 0; i < 2; i++) if (x <= a[i + 1][0]) return a[i][1] + (a[i + 1][1] - a[i][1]) * (x - a[i][0]) / (a[i + 1][0] - a[i][0]); return a[2][1]; };

@@ -26,5 +26,5 @@
 | 22 | contract | 1546-1605 | 0:51.5-0:53.5 | moves | And the contract has a catch: if the Smithsonian |
 | 23 | ifsays | 1606-1724 | 0:53.5-0:57.5 | moves | ever says an earlier machine could carry a man under its own power in controlled flight, |
 | 24 | goback | 1725-1780 | 0:57.5-0:59.4 | moves | the Flyer can go back to the Wright estate. |
-| 25 | stands | 1781-1840 | 0:59.4-1:01.4 | moves | That deal still stands. Should a contract |
-| 26 | end | 1841-1987 | 1:01.4-1:06.3 | still | get to decide who flew first? |
+| 25 | stands | 1781-1840 | 0:59.4-1:01.4 | still | That deal still stands. Should a contract |
+| 26 | end | 1841-1987 | 1:01.4-1:06.3 | moves | get to decide who flew first? |

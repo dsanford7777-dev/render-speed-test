@@ -1,5 +1,5 @@
 // Painted textures for the NORAD world: the dramatized newspaper ad (a Santa drawing, "HEY, KIDDIES! CALL ME DIRECT" and
-// "BE SURE AND DIAL THE CORRECT NUMBER": the two in-world prop lines factcheck.md lists; no phone digits, no store name),
+// "BE SURE AND DIAL THE CORRECT NUMBER": the two in-world prop lines factcheck.md lists; the misprint variant shows unreadable scribble marks with one ringed, no digits),
 // CONAD's plexiglass plotting board of North America (with and without the grease-pencil sleigh), today's tracking screen,
 // a rotary dial face. No other readable words.
 import { ctex } from "../bridge/paint";
@@ -29,7 +29,7 @@ const santa = (g: CanvasRenderingContext2D, x: number, y: number, r: number) => 
 
 /** the newspaper page with the ad: a thin masthead bar and grey columns at the top, the ad filling the rest in a heavy box:
  *  Santa, HEY, KIDDIES! / CALL ME DIRECT, a drawn telephone, and the warning BE SURE AND DIAL THE CORRECT NUMBER */
-export const adTex = () => ctex("ndAd2", 760, 980, (g, r) => {
+export const adTex = (variant: "" | "num" | "warn" = "") => ctex("ndAd2" + variant, 760, 980, (g, r) => {
   g.fillStyle = "#ece6d4"; g.fillRect(0, 0, 760, 980); g.strokeStyle = "#120c16"; g.lineWidth = 10; g.strokeRect(5, 5, 750, 970);
   g.fillStyle = "#1e1a18"; g.fillRect(40, 28, 680, 34); g.fillRect(40, 72, 680, 8);
   for (let c = 0; c < 4; c++) for (let y = 98; y < 150; y += 14) { g.fillStyle = `rgba(40,34,30,${0.45 + r() * 0.3})`; g.fillRect(40 + c * 172, y, 150 - r() * 24, 6); }
@@ -44,8 +44,17 @@ export const adTex = () => ctex("ndAd2", 760, 980, (g, r) => {
     g.fillStyle = "#f2eee4"; g.beginPath(); g.arc(px, py + 44, 40, 0, 6.3); g.fill(); g.fillStyle = "#1a1a1e"; for (let k = 0; k < 10; k++) { const a = -2.2 + k * 0.5; g.beginPath(); g.arc(px + Math.cos(a) * 28, py + 44 + Math.sin(a) * 28, 6, 0, 6.3); g.fill(); } }
   fit(g, "CALL ME DIRECT", 380, y0 + 520, 84, 620, "#120c16");
   g.fillStyle = "#120c16"; g.fillRect(x0 + 60, y0 + 580, w - 120, 6);
-  fit(g, "BE SURE AND DIAL", 380, y0 + 640, 66, 600, "#120c16");
-  fit(g, "THE CORRECT NUMBER", 380, y0 + 712, 66, 600, "#120c16");
+  if (variant === "num") {
+    // the misprint: a row of unreadable scribble marks (no digits are shown) with one mark ringed in red
+    const n = 7, gap = 82, xs = 380 - ((n - 1) * gap) / 2, cy = y0 + 676; g.strokeStyle = "#120c16"; g.lineWidth = 12; g.lineCap = "round"; g.lineJoin = "round";
+    for (let i = 0; i < n; i++) { const x = xs + i * gap; g.beginPath(); g.moveTo(x - 22, cy + 6); for (let k = 1; k <= 4; k++) g.lineTo(x - 22 + k * 11, cy + (k % 2 ? -30 : 34)); g.stroke(); }
+    g.strokeStyle = "#d8231f"; g.lineWidth = 11; g.beginPath(); g.ellipse(xs + 4 * gap, cy + 2, 40, 62, 0, 0, 6.3); g.stroke();
+  } else {
+    fit(g, "BE SURE AND DIAL", 380, y0 + 640, 66, 600, "#120c16");
+    fit(g, "THE CORRECT NUMBER", 380, y0 + 712, 66, 600, "#120c16");
+    if (variant === "warn") { g.strokeStyle = "#d8231f"; g.lineWidth = 11; g.lineJoin = "round"; g.strokeRect(x0 + 40, y0 + 604, w - 80, 150);
+      g.lineWidth = 9; g.beginPath(); g.moveTo(x0 + 70, y0 + 752); g.lineTo(x0 + w - 70, y0 + 746); g.stroke(); }
+  }
 });
 
 // ---- North America, rough outline on a 1000 x 640 sheet (Alaska at top left, Greenland top right, Mexico at the bottom) ----
