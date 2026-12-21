@@ -164,23 +164,33 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
       const p = geo.attributes.position as THREE.BufferAttribute; for (let k = 0; k < p.count; k++) { const X = p.getX(k), Y = p.getY(k), Z = p.getZ(k), f = 1 + 0.14 * Math.sin(X * 3.3 + i) * Math.sin(Y * 2.9 + i * 1.7) + 0.08 * Math.sin(Z * 5.1 + i); p.setXYZ(k, X * f, Y * f, Z * f); }
       geo.computeVertexNormals(); geo.scale(r * 1.15, r * 0.8, r); geo.translate(x, r * 0.45 + yk * 0.3, z);
       b.add(geo, lam("hbFgRock" + (i % 4), () => ({ color: cols[i % 4] }))); }); }
-  if (kind === "sack") { // a canvas mail sack standing on the floor: a squat tan body gathered to a tied neck with a floppy top, a stencilled U.S. MAIL patch
-    const cv = M("stSack", "#b8ac90"), h = 0.85, body = new THREE.CylinderGeometry(1, 1, 1, 18, 10), pp = body.attributes.position as THREE.BufferAttribute;
-    for (let k = 0; k < pp.count; k++) { const x = pp.getX(k), y = pp.getY(k) + 0.5, z = pp.getZ(k);
-      const f = y < 0.7 ? 0.88 + 0.12 * Math.sin((Math.PI * y) / 0.7) : y < 0.9 ? 0.88 - ((y - 0.7) / 0.2) * 0.42 : 0.46 - ((y - 0.9) / 0.1) * 0.08, r = (w / 2) * f;
-      pp.setXYZ(k, x * r * (1 + 0.06 * Math.sin(k)), y * h * 0.9, z * r * 0.9); }
+  if (kind === "sack") { // a slumped canvas mail sack standing on the floor: a soft sagging belly, a gathered neck tied with cord, a floppy rounded top folded to one side, a U.S. MAIL patch curved round the belly
+    const cv = M("stSack", "#b8ac90"), H = 0.62, R = (t: number) => { // body radius (as a fraction of w / 2) at height t (0 base .. 1 neck)
+      if (t < 0.08) return 0.74 + 0.26 * Math.sin((t / 0.08) * Math.PI / 2); if (t < 0.4) return 1.0 + 0.04 * Math.sin(((t - 0.08) / 0.32) * Math.PI); if (t < 0.78) { const u = (t - 0.4) / 0.38; return 1.04 - 0.84 * (u * u * (3 - 2 * u)); } return 0.2; };
+    const lean = (t: number) => 0.09 * w * t * t; // the sack slumps toward +x
+    const body = new THREE.CylinderGeometry(1, 1, 1, 22, 14), pp = body.attributes.position as THREE.BufferAttribute;
+    for (let k = 0; k < pp.count; k++) { const x = pp.getX(k), t = pp.getY(k) + 0.5, z = pp.getZ(k), r = (w / 2) * R(Math.min(t, 0.82)) * (1 + 0.03 * Math.sin(k * 1.7));
+      pp.setXYZ(k, x * r + lean(t) * 2, t * H * 0.82, z * r * 0.92); }
     body.computeVertexNormals(); b.add(body, cv);
-    b.add(cyl(w * 0.24, w * 0.24, 0.045, 0, h * 0.82, 0, 12), M("stSackTie", "#3a2a1e"));
-    { const ear = new THREE.ConeGeometry(w * 0.2, 0.26, 8); ear.rotateZ(-0.7); ear.translate(w * 0.17, h * 0.9 + 0.08, 0); b.add(ear, cv); }
-    const dec = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.62, w * 0.62), new THREE.MeshLambertMaterial({ map: sackTex(), emissiveMap: sackTex(), emissive: new THREE.Color(0.3, 0.3, 0.3) })); dec.rotation.y = Math.PI; dec.position.set(0, h * 0.36, -(w / 2) * 0.9 * 1.0 - 0.012); g.add(dec); }
-  if (kind === "sackSpill") { // a mail sack lying on its side, mouth toward the cameras (-z), letters pouring out of it in a fan across whatever it lies on (w = the fan's reach, 0.6 to 2)
-    const cv = M("stSack", "#b8ac90"), body = new THREE.CylinderGeometry(0.22, 0.27, 0.62, 16, 4).rotateX(Math.PI / 2).translate(0, 0.27, 0.24); b.add(body, cv);
-    b.add(cyl(0.05, 0.08, 0.14, 0, 0, 0, 10).rotateX(Math.PI / 2).translate(0, 0.27, 0.58), cv);
-    b.add(new THREE.TorusGeometry(0.23, 0.035, 8, 18).translate(0, 0.27, -0.07), cv);
+    const nx = lean(0.8) * 2;
+    b.add(cyl(w * 0.115, w * 0.115, 0.05, nx, H * 0.7, 0, 12), M("stSackTie", "#4a3626")); // the cord round the gathered neck
+    { const f1 = new THREE.SphereGeometry(1, 12, 8); f1.scale(w * 0.2, 0.075, w * 0.16); f1.rotateZ(-0.75); f1.translate(nx + w * 0.17, H * 0.82 + 0.02, 0); b.add(f1, cv); }
+    { const f2 = new THREE.SphereGeometry(1, 12, 8); f2.scale(w * 0.17, 0.065, w * 0.14); f2.rotateZ(0.35); f2.translate(nx - w * 0.03, H * 0.82 + 0.05, 0); b.add(f2, cv); }
+    const rr = (w / 2) * 1.04 * 0.92 + 0.006, dec = new THREE.Mesh(new THREE.CylinderGeometry(rr, rr, 0.3, 14, 1, true, Math.PI - 0.5, 1.0), new THREE.MeshLambertMaterial({ map: sackTex(), emissiveMap: sackTex(), emissive: new THREE.Color(0.3, 0.3, 0.3) }));
+    dec.position.set(lean(0.22) * 2, H * 0.28, 0); g.add(dec); }
+  if (kind === "sackSpill") { // a mail sack lying slumped and flat on whatever it rests on, its mouth toward the cameras (-z) open, letters pouring out of it in a fan (w = the fan's reach, 0.6 to 2)
+    const cv = M("stSack", "#b8ac90"), inn = M("stSackIn", "#8c8064");
+    const bag = new THREE.SphereGeometry(1, 20, 12), qq = bag.attributes.position as THREE.BufferAttribute;
+    for (let k = 0; k < qq.count; k++) { const x = qq.getX(k), y = qq.getY(k), z = qq.getZ(k), wr = 1 + 0.08 * Math.sin(x * 5 + z * 4) * (y > 0 ? 1 : 0); qq.setXYZ(k, x * 0.3, Math.max(y, -0.2) * 0.085 * wr, z * 0.34); }
+    bag.computeVertexNormals(); bag.translate(0, 0.085, 0.3); b.add(bag, cv);
+    b.add(new THREE.CylinderGeometry(0.17, 0.2, 0.05, 16).scale(1, 1, 0.9).translate(0, 0.045, 0.0), inn); // the inside of the open mouth: a low rim of darker canvas
+    b.add(new THREE.TorusGeometry(0.19, 0.03, 6, 16).rotateX(Math.PI / 2).scale(1, 1, 0.9).translate(0, 0.07, 0.0), cv);
     const n = Math.round(46 * w);
     for (let k = 0; k < n; k++) { const s1 = Math.sin(k * 12.9898) * 43758.5453, r1 = s1 - Math.floor(s1), s2 = Math.sin(k * 78.233) * 43758.5453, r2 = s2 - Math.floor(s2), t = k / n;
       const zz = -0.02 - t * w * 0.9, xx = (r1 - 0.5) * (0.35 + t * w * 0.9), yy = 0.04 + (1 - t) * 0.2 * r2 + (k % 3) * 0.012;
-      b.add(new THREE.BoxGeometry(0.24, 0.012, 0.15).rotateZ((r2 - 0.5) * 0.3).rotateY((r1 - 0.5) * 3).translate(xx, yy, zz), lam("stEnvM" + (k % 4), () => ({ map: envTex(k % 4) }))); } }
+      b.add(new THREE.BoxGeometry(0.24, 0.012, 0.15).rotateZ((r2 - 0.5) * 0.3).rotateY((r1 - 0.5) * 3).translate(xx, yy, zz), lam("stEnvM" + (k % 4), () => ({ map: envTex(k % 4) }))); }
+    const patch = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.3), new THREE.MeshLambertMaterial({ map: sackTex(), emissiveMap: sackTex(), emissive: new THREE.Color(0.3, 0.3, 0.3) }));
+    patch.rotation.x = -Math.PI / 2; patch.rotation.z = Math.PI; patch.position.set(0, 0.178, 0.4); g.add(patch); }
   if (kind === "pile" || kind === "stack") { // envelopes heaped up (pile: a mound w wide on the floor or a table; stack: a neat short stack)
     const n = kind === "pile" ? Math.round(60 * w) : 9;
     for (let k = 0; k < n; k++) { const s1 = Math.sin(k * 12.9898) * 43758.5453, r1 = s1 - Math.floor(s1), s2 = Math.sin(k * 78.233) * 43758.5453, r2 = s2 - Math.floor(s2);
