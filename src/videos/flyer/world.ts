@@ -91,8 +91,8 @@ class CardPool {
     for (let i = 0; i < n; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.visible = false; m.layers.set(layer); m.renderOrder = 2; root.add(m); this.list.push(m); }
   }
   hide() { for (const m of this.list) m.visible = false; }
-  put(k: number, p: V3, cam: THREE.Camera, spin: number, s: number, flat: boolean, wall = false) { const m = this.list[k]; if (!m) return; m.visible = true; m.position.set(...p);
-    if (flat) m.quaternion.setFromEuler(new THREE.Euler(-Math.PI / 2, 0, spin)); else if (wall) m.quaternion.setFromEuler(new THREE.Euler(0, Math.PI, spin)); else { m.quaternion.copy(cam.quaternion); m.rotateZ(spin); } m.scale.setScalar(s); }
+  put(k: number, p: V3, cam: THREE.Camera, spin: number, s: number, flat: boolean, wall = false, ry = 0) { const m = this.list[k]; if (!m) return; m.visible = true; m.position.set(...p);
+    if (flat) m.quaternion.setFromEuler(new THREE.Euler(-Math.PI / 2, 0, spin)); else if (wall) m.quaternion.setFromEuler(new THREE.Euler(0, Math.PI, spin)); else { m.quaternion.copy(cam.quaternion); m.rotateZ(spin); if (ry) m.rotateY(ry); } m.scale.setScalar(s); }
 }
 
 /** a moving thing's pose: where (its ground point), its yaw (0 = front toward -z), shown or not */
@@ -180,7 +180,7 @@ export class FwWorld {
         const g = list[n]; g.visible = true; g.position.set(...q.p); g.rotation.set(0, q.yaw ?? 0, 0); g.scale.setScalar(q.s ?? 1); } }
     for (const p of Object.values(this.cards)) p.hide();
     const cn: Record<string, number> = {};
-    for (const cd of st.cards ?? []) { const k = cn[cd.kind] ?? 0; cn[cd.kind] = k + 1; this.cards[cd.kind].put(k, cd.p, cam, cd.spin, cd.s, !!cd.flat, !!cd.wall); }
+    for (const cd of st.cards ?? []) { const k = cn[cd.kind] ?? 0; cn[cd.kind] = k + 1; this.cards[cd.kind].put(k, cd.p, cam, cd.spin, cd.s, !!cd.flat, !!cd.wall, cd.ry ?? 0); }
     this.grips.forEach((m, i) => { const q = st.grips?.[i]; m.visible = !!q; if (!q) return; m.position.set(...q); m.quaternion.copy(cam.quaternion); m.translateZ(0.012); m.scale.setScalar(0.026); });
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
     // ---- cast ----

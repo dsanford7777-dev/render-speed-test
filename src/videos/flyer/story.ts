@@ -64,7 +64,7 @@ export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?
   side?: { phase: number; mirror: boolean; stride?: number; carry?: V3; carry2?: V3; stand?: boolean; point?: V3; sit?: boolean } };
 /** papers: a letter, a newspaper, the 1948 contract, the 1942 report, a dollar bill */
 export type CardKind = "letter" | "news" | "contract" | "report" | "dollar" | "board" | "boardX" | "clause";
-export type Card = { kind: CardKind; p: V3; spin: number; s: number; flat?: boolean; wall?: boolean };
+export type Card = { kind: CardKind; p: V3; spin: number; s: number; flat?: boolean; wall?: boolean; ry?: number };
 export type St3 = {
   light: Light;
   /** switch the sun's shadow map off for this picture (no shadow-box wedges, no hard shadow slashes) */
@@ -255,9 +255,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "vault", dof: 0.02, focus: head(Gd), cam, fg: [{ kind: "lantern", p: hand, yaw: 0 }], people: [P("guard", Gd, "firm", 0.3, { heading: PI, hw: [hand] })],
       subjects: [["the warden", head(Gd), 0.25], ["the crates", Vt(-1.2, 1.0, 4), 0.5]] }; },
   // Only in 1942 did the Smithsonian publish Curtiss's changes: Abbot in the Smithsonian office holds up the printed report
-  y1942: (s, f) => { const A0 = Hl(-3.0, 0, RAIL - 1.3); const cam = move({ pos: Hl(-5.0, 1.05, RAIL - 5.6), look: Hl(-3.0, 1.45, RAIL - 1.3) }, { pos: Hl(-4.7, 1.05, RAIL - 5.2), look: Hl(-3.0, 1.45, RAIL - 1.3) }, f, s.a, s.b); const h = held(cam, A0, "report", HOLD);
-    return { light: "smith", noLabel: true, dof: 0.04, focus: head(A0), cam, people: [P("abbot", A0, "smile", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
-      subjects: [["Abbot", head(A0), 0.25], ["the report", h.card.p, 0.05]] }; },
+  // (Dec 21 round 3 g05: the bound bulletin, SMITHSONIAN 1942 on its cover, held up beside his face in one hand, whole above the caption band)
+  y1942: (s, f) => { const A0 = Hl(-3.0, 0, RAIL - 1.3), LK = Hl(-2.6, 1.45, RAIL - 1.3); const cam = move({ pos: Hl(-5.0, 1.05, RAIL - 5.6), look: LK }, { pos: Hl(-4.7, 1.05, RAIL - 5.2), look: LK }, f, s.a, s.b);
+    const r = camRight(cam), tx = cam.pos[0] - A0[0], tz = cam.pos[2] - A0[2], l = Math.hypot(tx, tz) || 1, cp = add(A0, (tx / l) * 0.22 - r[0] * 0.44, 1.62, (tz / l) * 0.22 - r[2] * 0.44), hand = add(cp, 0, -0.3, 0);
+    return { light: "smith", noLabel: true, dof: 0.04, focus: head(A0), cam, people: [P("abbot", A0, "smile", 0, { heading: PI, hw: [hand] })], cards: [{ kind: "report", p: cp, spin: 0, s: 2.4 }], grips: [hand],
+      subjects: [["Abbot", head(A0), 0.25], ["the report", cp, 0.05]] }; },
   // ...and take back its claims.: in the hall the attendant has taken the label board down and holds it, the Aerodrome behind
   claims: (s, f) => { const K = Hl(1.6, 0, RAIL - 0.8);
     const cam = move({ pos: Hl(1.6, 1.5, RAIL - 4.8), look: Hl(1.4, 0.7, RAIL + 2) }, { pos: Hl(1.6, 1.5, RAIL - 4.5), look: Hl(1.4, 0.7, RAIL + 2) }, f, s.a, s.b);
@@ -265,15 +267,18 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "smith", noLabel: true, dof: 0.02, focus: head(K), cam, fg: [{ kind: "standEmpty", p: add(K, 0, 0, 0.35), yaw: 0 }], people: [P("keeper", K, "firm", 0, { heading: PI, hw: h.hw, s: 1.12 })], cards: [h.card], grips: h.grips,
       subjects: [["the attendant", head(K, 1.65), 0.25], ["the board", h.card.p, 0.15]] }; },
   // Orville agreed to bring the Flyer home, but died: Orville, older, at his desk with the letter, smiling
-  agree: (s, f) => { const O = Rm(2.4, 0, -2.4), LT = add(O, -0.3, 1.02, 0.0);
+  // (Dec 21 round 3 g05: the letter held out in front of him in both hands, turned about 50 degrees to the lens like a page seen from the side, his eyes on it)
+  agree: (s, f) => { const O = Rm(2.4, 0, -2.4);
     const cam = move({ pos: Rm(-1.4, 1.5, 0.5), look: Rm(2.2, 1.42, -2.4) }, { pos: Rm(-1.2, 1.5, 0.3), look: Rm(2.2, 1.42, -2.4) }, f, s.a, s.b);
-    return { light: "dayton", dof: 0.04, focus: head(O), cam, cards: [{ kind: "letter", p: add(LT, -0.05, 0.02, 0.1), spin: 0, s: 1 }],
-      people: [P("orville", O, "smile", 0, { side: { phase: 0, mirror: true, stand: true, carry: LT } })], subjects: [["Orville", head(O), 0.25]] }; },
+    const r = camRight(cam), LT = add(O, -r[0] * 0.5, 1.47, -r[2] * 0.5), s1 = 2.2, hv = 0.5 * CARD_W.letter * s1 * 0.62, h1 = add(LT, r[0] * hv * 0.8, -0.2, r[2] * hv * 0.8), h2 = add(LT, -r[0] * hv * 0.8, -0.2, -r[2] * hv * 0.8);
+    return { light: "dayton", dof: 0.04, focus: head(O), cam, cards: [{ kind: "letter", p: LT, spin: 0, s: s1, ry: 0.9 }],
+      people: [P("orville", O, "smile", 0, { headTilt: 0.12, side: { phase: 0, mirror: true, stand: true, carry: h1, carry2: h2 } })], subjects: [["Orville", head(O), 0.25]] }; },
   // in January 1948, before it came back.: London, the Flyer still on its plinth, the museum man alone at the rail, sad
-  died: (s, f) => { const Pt: V3 = Rm(-0.1, DESK.y, DESK.z + 0.1), Ht: V3 = Rm(0.5, DESK.y, DESK.z - 0.1);
-    const cam = move({ pos: Rm(0.0, 1.32, -2.3), look: Rm(-0.1, 1.25, 2.0), fov: 46 }, { pos: Rm(0.0, 1.3, -2.0), look: Rm(-0.1, 1.25, 2.0), fov: 46 }, f, s.a, s.b);
+  // (Dec 21 round 3 g05: a high camera looking down onto the desk top, the portrait, the hat and a letter filling the frame, the desk's front edge at about 85 %)
+  died: (s, f) => { const Pt: V3 = Rm(-0.12, DESK.y, DESK.z + 0.1), Ht: V3 = Rm(0.36, DESK.y, DESK.z - 0.02), Lt: V3 = Rm(-0.02, DESK.y + 0.012, DESK.z - 0.3);
+    const cam = move({ pos: Rm(0.0, 3.0, -0.3), look: Rm(0.0, 0.8, 1.95), fov: 50 }, { pos: Rm(0.0, 2.9, -0.1), look: Rm(0.0, 0.8, 1.95), fov: 50 }, f, s.a, s.b);
     return { light: "dayton", dof: 0.02, focus: add(Pt, 0, 0.4, 0), cam, fg: [{ kind: "rug", p: Rm(0, 0, 0.3), w: 2.8 }, { kind: "chair", p: Rm(-0.75, 0, DESK.z + 0.85), yaw: 0.5, s: 1.35 }, { kind: "portrait", p: Pt, yaw: 0, s: 1.05 }, { kind: "fedora", p: Ht, yaw: 0.5, s: 1.2 }],
-      subjects: [["the portrait", add(Pt, 0, 0.5, 0), 0.4]] }; },
+      cards: [{ kind: "letter", p: Lt, spin: 0.25, s: 1.9, flat: true }], subjects: [["the portrait", add(Pt, 0, 0.5, 0), 0.4]] }; },
   // On December 17, 1948,: Washington, the Flyer on its plinth with bunting and the flag, two guests at the rail clapping
   unveilA: (s, f) => { const Ga = Hl(1.4, 0, RAIL - 0.7), Gb = Hl(2.4, 0, RAIL - 1.1);
     const cam = move({ pos: Hl(3.0, 1.55, RAIL - 6.4), look: Hl(0.2, 1.05, PLINTH.z) }, { pos: Hl(2.9, 1.55, RAIL - 6.0), look: Hl(0.2, 1.05, PLINTH.z) }, f, s.a, s.b);
