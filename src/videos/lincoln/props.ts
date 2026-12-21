@@ -26,14 +26,11 @@ const rugTex = () => ctex("hbRug2", 512, 580, (g) => { g.fillStyle = "#33404e"; 
   g.fillStyle = "#a88a58"; for (let x = 40; x < 480; x += 26) { dia(x, 37, 6); dia(x, 543, 6); } for (let y = 64; y < 520; y += 26) { dia(37, y, 6); dia(475, y, 6); }
   for (let y = 100; y < 500; y += 66) for (let x = 108 + ((y / 66) % 2) * 33; x < 420; x += 66) { g.fillStyle = "#3a3a48"; dia(x, y, 20); g.fillStyle = "#a88a58"; dia(x, y, 8); }
   g.fillStyle = "rgba(30,14,12,0.22)"; for (let k = 0; k < 500; k++) g.fillRect((k * 97) % 512, (k * 61) % 580, 3, 3); });
-/** a carpet bag's tapestry (round 8: muted, no dots or bands): a worn brown field with soft olive and ochre leaf sprays in an
- * irregular repeat, a darker warp grain over it */
-const carpetTex = () => ctex("hbCarpetT2", 256, 256, (g) => { g.fillStyle = "#6a4c34"; g.fillRect(0, 0, 256, 256);
-  for (let k = 0; k < 22; k++) { const x = (k * 89 + 20) % 256, y = (k * 57 + 40) % 256, a = k * 0.9;
-    g.fillStyle = k % 2 ? "rgba(96,104,62,0.55)" : "rgba(146,112,64,0.5)";
-    for (let j = 0; j < 4; j++) { g.beginPath(); g.ellipse(x + Math.cos(a + j * 1.6) * 9, y + Math.sin(a + j * 1.6) * 9, 9, 4, a + j * 1.6, 0, 7); g.fill(); } }
-  g.fillStyle = "rgba(40,26,18,0.28)"; for (let x = 0; x < 256; x += 4) g.fillRect(x, 0, 1, 256);
-  g.fillStyle = "rgba(40,26,18,0.18)"; for (let k = 0; k < 400; k++) g.fillRect((k * 97) % 256, (k * 61) % 256, 2, 2); });
+/** a burglar's tool bag's cloth (round 3: no pattern at all, the gold crosses read as a designer monogram): plain dark charcoal-brown
+ * canvas with only a faint weave and a few scuffs */
+const carpetTex = () => ctex("hbCarpetT3", 128, 128, (g) => { g.fillStyle = "#3a3030"; g.fillRect(0, 0, 128, 128);
+  g.fillStyle = "rgba(10,8,8,0.28)"; for (let x = 0; x < 128; x += 4) g.fillRect(x, 0, 1, 128);
+  g.fillStyle = "rgba(90,76,70,0.16)"; for (let k = 0; k < 160; k++) g.fillRect((k * 97) % 128, (k * 61) % 128, 3, 1); });
 /** a travelling trunk's boards: dark stained wood in horizontal slats, darker seams and a little grain */
 const trunkWoodTex = () => ctex("hbTrunkWood", 256, 256, (g) => { g.fillStyle = "#4a3022"; g.fillRect(0, 0, 256, 256);
   g.fillStyle = "rgba(26,16,10,0.25)"; for (let k = 0; k < 90; k++) g.fillRect((k * 53) % 256, (k * 37) % 256, 40 + ((k * 17) % 50), 1);
@@ -45,7 +42,7 @@ const softShadowTex = () => ctex("hbSoftShadow", 128, 128, (g) => { g.clearRect(
 export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "ore" | "logs" | "lamp" | "boulders" | "viewer" | "rug" | "trunk" | "bag" | "sack" | "pile" | "tub" | "stack" | "picket" | "split" | "coffin" | "cage" | "lantern" | "trestle" | "table" | "bills" | "crowbar" | "pistol" | "flash" | "plates" | "stool" | "headstone" | "pour" | "pick";
 /** width (along local x) and height of each, for the framing measurements */
 export const FG_SIZE: Record<FgKind, [number, number]> = { bench: [1.6, 0.9], rail: [2.4, 1.0], barrel: [0.62, 0.9], crate: [0.62, 0.62], hydrant: [0.42, 0.78], hydrantOld: [0.4, 0.95],
-  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [1.3, 0.55], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45], rug: [3.0, 0.02], trunk: [0.7, 0.32], bag: [0.44, 0.38], sack: [0.6, 0.85], pile: [1.4, 0.5], tub: [0.62, 0.3], stack: [0.3, 0.12], picket: [2.4, 1.0], split: [3.0, 1.2], coffin: [2.0, 0.6], cage: [2.3, 0.8], lantern: [0.2, 0.36], trestle: [0.8, 0.7], table: [1.1, 0.76], bills: [0.3, 0.06], crowbar: [0.9, 0.05], pistol: [0.25, 0.1], flash: [0.5, 0.5], plates: [0.3, 0.03], stool: [0.4, 0.7], headstone: [0.8, 1.1], pour: [0.4, 3.0], pick: [0.3, 0.05] };
+  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [1.3, 0.55], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45], rug: [3.0, 0.02], trunk: [0.7, 0.32], bag: [0.44, 0.38], sack: [0.6, 0.85], pile: [1.4, 0.5], tub: [0.62, 0.3], stack: [0.3, 0.12], picket: [2.4, 1.0], split: [3.0, 1.2], coffin: [2.0, 0.6], cage: [2.3, 0.8], lantern: [0.2, 0.36], trestle: [0.8, 0.7], table: [1.1, 0.76], bills: [0.3, 0.06], crowbar: [1.0, 0.05], pistol: [0.25, 0.1], flash: [0.5, 0.5], plates: [0.3, 0.03], stool: [0.4, 0.7], headstone: [0.8, 1.1], pour: [0.4, 3.0], pick: [0.3, 0.05] };
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const cyl = (rt: number, rb: number, h: number, x: number, y: number, z: number, n = 16) => new THREE.CylinderGeometry(rt, rb, h, n).translate(x, y, z);
 
@@ -143,7 +140,7 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
   if (kind === "bag") { // a carpet bag (round 8: the round red body with gold dots read as a Christmas bauble): flat-sided and wider
     // than tall, a soft body of muted brown tapestry that narrows to a squared mouth frame along the top, a dark leather base, two
     // leather handles; w wide, 0.3 high, 0.2 deep at the foot
-    const cp = lam("hbCarpet2", () => ({ map: rep(carpetTex(), 2, 1), color: "#ffffff" })), base = M("hbBagBase", "#3a2418"), hd = M("hbBagH2", "#4a2a18"), fr = M("hbBagF", "#3a3a3e");
+    const cp = lam("hbCarpet3", () => ({ map: rep(carpetTex(), 2, 1), color: "#ffffff" })), base = M("hbBagBase", "#3a2418"), hd = M("hbBagH2", "#4a2a18"), fr = M("hbBagF", "#3a3a3e");
     const h = 0.3, d = 0.2, body = new THREE.BoxGeometry(w, h, d, 10, 8, 4), pp = body.attributes.position as THREE.BufferAttribute;
     for (let k = 0; k < pp.count; k++) { const x = pp.getX(k), y = pp.getY(k), z = pp.getZ(k), v = (y + h / 2) / h, u = x / (w / 2);
       // the sides lean in to the mouth, and the faces bulge softly where it is packed
@@ -154,7 +151,12 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     // the mouth frame: a dark iron bar along the top, its ends turned down the sides a little
     b.add(B(-w * 0.46, h - 0.006, -0.028, w * 0.46, h + 0.016, 0.028), fr);
     for (const sx of [-1, 1]) b.add(B(sx * w * 0.46 - 0.01, h - 0.05, -0.026, sx * w * 0.46 + 0.01, h + 0.012, 0.026), fr);
-    for (const sz of [-0.035, 0.035]) b.add(new THREE.TorusGeometry(0.085, 0.013, 8, 16, Math.PI).translate(0, h + 0.02, sz), hd); }
+    for (const sz of [-0.035, 0.035]) b.add(new THREE.TorusGeometry(0.085, 0.013, 8, 16, Math.PI).translate(0, h + 0.02, sz), hd);
+    // tools stick out of the open mouth: a wooden hammer handle with a steel head, a steel chisel, a coil of rope on the lip
+    const wd = M("hbBagWood", "#9a6a3a"), steel = M("hbBagSteel", "#b4b8c0");
+    { const hg = cyl(0.016, 0.016, 0.42, 0, 0, 0, 8); hg.rotateZ(0.32); hg.translate(-0.07, h + 0.17, 0); b.add(hg, wd); b.add(B(-0.2, h + 0.33, -0.03, -0.07, h + 0.41, 0.03), steel); }
+    { const cg = cyl(0.012, 0.012, 0.36, 0, 0, 0, 8); cg.rotateZ(-0.36); cg.translate(0.06, h + 0.15, 0.01); b.add(cg, steel); }
+    }
   if (kind === "rug") { // a rug on the office floor, w wide and 1.13 w deep, a hair above the planks
     const d = w * 1.13; b.add(new THREE.PlaneGeometry(w, d).rotateX(-Math.PI / 2).translate(0, 0.012, 0), lam("hbRugM2", () => ({ map: rugTex() }))); }
   if (kind === "lamp") { // a street lamp: an iron post on a base, a glass globe
@@ -199,16 +201,17 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     for (const y of [0.35, 0.7, 1.02]) { const cg = new THREE.CylinderGeometry(0.065, 0.065, w, 7); cg.rotateZ(Math.PI / 2); cg.translate(0, y, 0); b.add(cg, wd); }
     { const cg = new THREE.CylinderGeometry(0.06, 0.06, w - 0.2, 7, 1, false, 0, Math.PI); cg.rotateZ(Math.PI / 2); cg.translate(0, 1.07, 0); b.add(cg, sn); }
     b.add(B(-w / 2 - 0.1, -0.02, -0.3, w / 2 + 0.1, 0.1, 0.3), sn); }
-  if (kind === "coffin") { const c = coffinGroup(w0 === 2); g.add(c); }
+  if (kind === "coffin") { const c = coffinGroup(w0 === 2 || w0 === 3, w0 === 3); g.add(c); }
   if (kind === "cage") { const c = cageGroup(w0 !== 1); g.add(c); }
   if (kind === "lantern") { // a hand lantern (origin at its bail's top, where the hand holds it): a wire bail, a tin cap, a lit glass globe, a tin base
     const tin = M("lnTin", "#4a4a4e"); const bail = new THREE.TorusGeometry(0.06, 0.006, 6, 16, Math.PI); bail.translate(0, -0.06, 0); b.add(bail, tin);
     b.add(cyl(0.05, 0.07, 0.06, 0, -0.1, 0, 12), tin); b.add(cyl(0.075, 0.075, 0.03, 0, -0.33, 0, 12), tin);
     for (const a of [0, 2.1, 4.2]) b.add(cyl(0.006, 0.006, 0.2, Math.sin(a) * 0.072, -0.22, Math.cos(a) * 0.072, 4), tin);
     const glass = new THREE.Mesh(new THREE.SphereGeometry(0.065, 14, 10).scale(1, 1.4, 1).translate(0, -0.22, 0), new THREE.MeshBasicMaterial({ color: "#ffd890" })); g.add(glass); }
-  if (kind === "trestle") { // a sawhorse: a plank top on splayed legs
-    b.add(B(-w / 2, 0.66, -0.06, w / 2, 0.72, 0.06), oak);
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const lg = new THREE.BoxGeometry(0.05, 0.72, 0.05); lg.rotateX(sz * 0.18); lg.translate(sx * (w / 2 - 0.1), 0.35, sz * 0.07); b.add(lg, dark); } }
+  if (kind === "trestle") { // a sawhorse: a thick plank top on four straight square legs with a cross rail (round 4: no splayed/V legs)
+    b.add(B(-w / 2, 0.64, -0.1, w / 2, 0.72, 0.1), oak);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.add(B(sx * (w / 2 - 0.1) - 0.035, 0, sz * 0.07 - 0.035, sx * (w / 2 - 0.1) + 0.035, 0.64, sz * 0.07 + 0.035), dark);
+    for (const sx of [-1, 1]) b.add(B(sx * (w / 2 - 0.1) - 0.02, 0.3, -0.09, sx * (w / 2 - 0.1) + 0.02, 0.36, 0.09), dark); }
   if (kind === "table") { // a round saloon table on a pedestal: a dark top, a turned post, a cross foot
     b.add(cyl(0.55, 0.55, 0.05, 0, 0.74, 0, 24), dark); b.add(cyl(0.06, 0.08, 0.7, 0, 0.37, 0, 10), dark);
     for (const a of [0, Math.PI / 2]) { const f = new THREE.BoxGeometry(0.9, 0.06, 0.08); f.rotateY(a); f.translate(0, 0.03, 0); b.add(f, dark); } }
@@ -217,8 +220,9 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     for (let k = 0; k < 3; k++) { const x = -0.2 + k * 0.17, n = 5 + k * 2; for (let j = 0; j < n; j++) b.add(new THREE.BoxGeometry(0.16, 0.006, 0.07).rotateY((k - 1) * 0.3 + j * 0.02).translate(x, 0.003 + j * 0.006, (k % 2) * 0.06), bill); }
     b.add(B(0.18, 0, -0.12, 0.32, 0.012, -0.03), brass); b.add(B(0.2, 0, 0.0, 0.34, 0.012, 0.09), brass); }
   if (kind === "plates") { b.add(B(-0.08, 0, -0.05, 0.08, 0.012, 0.05), brass); }
-  if (kind === "crowbar") { // an iron crowbar (origin at its middle, along local x): a straight bar, a bent claw end
-    b.add(cyl(0.014, 0.014, 0.8, 0, 0, 0, 6).rotateZ(Math.PI / 2), iron); const cl = cyl(0.014, 0.012, 0.14, 0, 0, 0, 6); cl.rotateZ(Math.PI / 2 + 0.9); cl.translate(0.43, 0.05, 0); b.add(cl, iron); }
+  if (kind === "crowbar") { const bar = M("lnBarSteel", "#aab3bd"); // an iron pry bar (origin at its middle, along local x): a thick bar with a bent, flattened chisel end at +x
+    b.add(cyl(0.03, 0.03, 1.0, 0, 0, 0, 8).rotateZ(Math.PI / 2), bar); const cl = cyl(0.032, 0.02, 0.2, 0, 0, 0, 8); cl.rotateZ(Math.PI / 2 - 0.7); cl.translate(0.55, -0.07, 0); b.add(cl, bar);
+    b.add(B(0.62, -0.165, -0.03, 0.68, -0.14, 0.03), bar); }
   if (kind === "pick") { // a lock pick (origin at its middle, along local x): a thin iron rod, a bent tip, a ring grip
     b.add(cyl(0.006, 0.006, 0.26, 0, 0, 0, 6).rotateZ(Math.PI / 2), iron); const tp = cyl(0.006, 0.005, 0.06, 0, 0, 0, 6); tp.rotateZ(Math.PI / 2 + 0.8); tp.translate(0.15, 0.02, 0); b.add(tp, iron);
     const rg = new THREE.TorusGeometry(0.03, 0.007, 6, 14); rg.translate(-0.15, 0, 0); b.add(rg, iron); }
@@ -242,9 +246,17 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     // the chute slopes down toward the lip along local -z (its far end higher), the stream is a fat lumpy column of wet grey concrete with a
     // heap where it lands
     const L = w0 || 3.0, wet = M("lnWetConc", "#6f737a"), wet2 = M("lnWetConc2", "#868a92");
-    b.add(cyl(0.17, 0.2, L, 0, -L / 2, 0, 14), wet);
-    for (let k = 0; k < 6; k++) { const y = -0.25 - k * (L - 0.6) / 6; const bl = new THREE.SphereGeometry(0.2 + (k % 2) * 0.03, 10, 8); bl.scale(1, 0.8, 1); bl.translate(((k % 3) - 1) * 0.03, y, 0.03); b.add(bl, wet2); }
-    const mound = new THREE.SphereGeometry(0.5, 14, 8); mound.scale(1, 0.32, 0.8); mound.translate(0, -L + 0.04, 0); b.add(mound, wet2);
+    // round 4: a thin stream that arcs out of the chute and breaks into a wide, lumpy, rippled grey puddle (glossy wet tint)
+    const wet3 = M("lnWetConc3", "#a4aab2"), zAt = (t: number) => 0.32 * Math.sin(t * Math.PI / 2);
+    { const pts: THREE.Vector3[] = []; for (let i = 0; i <= 12; i++) { const t = i / 12; pts.push(new THREE.Vector3(0.035 * Math.sin(t * 9), -t * L, zAt(t))); }
+      b.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.1, 12, false), wet3); }
+    const zL = zAt(1), pool = new THREE.SphereGeometry(1.0, 24, 8); pool.scale(1.5, 0.08, 1.05); pool.translate(0, -L + 0.05, zL); b.add(pool, wet2);
+    for (const [dx, dz, sx, sz, hy] of [[-0.9, 0.6, 0.7, 0.55, 0.07], [0.95, -0.3, 0.8, 0.55, 0.06], [-0.3, -0.7, 0.6, 0.45, 0.06], [1.2, 0.7, 0.5, 0.4, 0.06]]) {
+      const lb = new THREE.SphereGeometry(1.0, 16, 8); lb.scale(sx, hy, sz); lb.translate(dx, -L + 0.07, zL + dz); b.add(lb, wet); }
+    // the slurry heaps up over the coffin's foot (toward +z) and slumps in lumps
+    for (const [dx, dz, sx, sz, hy] of [[0, 1.15, 0.95, 0.7, 0.5], [-0.35, 1.6, 0.6, 0.45, 0.4], [0.4, 1.7, 0.55, 0.4, 0.35], [0, 0.45, 0.5, 0.4, 0.3]]) {
+      const lb = new THREE.SphereGeometry(1.0, 18, 10); lb.scale(sx, hy, sz); lb.translate(dx, -L + 0.05, zL + dz); b.add(lb, wet2); }
+    const mound = new THREE.SphereGeometry(0.4, 14, 8); mound.scale(1, 0.4, 1); mound.translate(0, -L + 0.1, zL); b.add(mound, wet3);
     const ch = new THREE.BoxGeometry(0.5, 0.07, 1.1); ch.translate(0, -0.04, -0.55); ch.rotateX(0.5); b.add(ch, oak);
     for (const sx of [-1, 1]) { const sd = new THREE.BoxGeometry(0.04, 0.2, 1.1); sd.translate(sx * 0.26, 0.04, -0.55); sd.rotateX(0.5); b.add(sd, dark); }
     const slab = new THREE.BoxGeometry(0.44, 0.05, 0.7); slab.translate(0, 0.03, -0.35); slab.rotateX(0.5); b.add(slab, wet); }

@@ -73,7 +73,7 @@ const SUc = 0.00216;
 const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
 
 /** papers people hold: letters, a child's letter, the newspaper, an envelope */
-export const CARD_SIZE: Record<CardKind, [number, number]> = { letter: [0.216, 0.279], kid: [0.216, 0.279], news: [0.38, 0.49], env: [0.24, 0.15] };
+export const CARD_SIZE: Record<CardKind, [number, number]> = { letter: [0.216, 0.279], kid: [0.216, 0.279], news: [0.38, 0.49], env: [0.24, 0.15], adn: [0.38, 0.49], adw: [0.38, 0.49] };
 class CardPool {
   list: THREE.Mesh[] = [];
   constructor(root: THREE.Object3D, tex: THREE.Texture, n: number, w: number, h: number, layer: number) {
@@ -115,7 +115,7 @@ export class HbWorld {
     this.woods = buildWoods(); this.village = buildVillage(); this.room = buildRoom();
     R.add(this.woods.group, this.village.group, this.room.group);
     { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 10; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
-    const tx: Record<CardKind, () => THREE.Texture> = { letter: letterTex, kid: kidLetterTex, news: adTex, env: () => envTex(0) };
+    const tx: Record<CardKind, () => THREE.Texture> = { letter: letterTex, kid: kidLetterTex, news: adTex, adn: () => adTex("num"), adw: () => adTex("warn"), env: () => envTex(0) };
     this.cards = Object.fromEntries((Object.keys(tx) as CardKind[]).map((k) => [k, new CardPool(R, tx[k](), 2, CARD_SIZE[k][0], CARD_SIZE[k][1], NOINK)])) as Record<CardKind, CardPool>;
   }
 
@@ -170,7 +170,10 @@ export class HbWorld {
     for (const m of this.cords) m.visible = false;
     (st.cords ?? []).forEach(([a, b2, sag], i) => { while (this.cords.length <= i) { const m = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshLambertMaterial({ color: "#1c1c20" })); m.layers.set(NOINK); this.root.add(m); this.cords.push(m); }
       const m = this.cords[i], A = V(...a), Bv = V(...b2), mid = A.clone().lerp(Bv, 0.5); mid.y -= sag ?? 0.12;
-      const curve = new THREE.QuadraticBezierCurve3(A, mid, Bv); m.geometry.dispose(); m.geometry = new THREE.TubeGeometry(curve, 24, 0.008, 6, false); m.visible = true; });
+      const bez = new THREE.QuadraticBezierCurve3(A, mid, Bv), dir = Bv.clone().sub(A).normalize(), nx = new THREE.Vector3().crossVectors(dir, new THREE.Vector3(0, 1, 0)), ny = new THREE.Vector3().crossVectors(dir, nx);
+      if (nx.lengthSq() < 1e-4) nx.set(1, 0, 0); nx.normalize(); ny.normalize(); const pts: THREE.Vector3[] = [], N = 120, TURNS = 16; // a coiled cord: a helix round the sagging line
+      for (let i = 0; i <= N; i++) { const t = i / N, a2 = t * TURNS * Math.PI * 2, e = Math.min(1, t * 12, (1 - t) * 12) * 0.016; pts.push(bez.getPoint(t).add(nx.clone().multiplyScalar(Math.cos(a2) * e)).add(ny.clone().multiplyScalar(Math.sin(a2) * e))); }
+      m.geometry.dispose(); m.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 240, 0.006, 5, false); m.visible = true; });
     for (const p of Object.values(this.cards)) p.hide();
     const cn: Record<string, number> = {};
     for (const cd of st.cards ?? []) { const k = cn[cd.kind] ?? 0; cn[cd.kind] = k + 1; this.cards[cd.kind].put(k, cd.p, cam, cd.spin, cd.s, !!cd.flat, !!cd.wall); }

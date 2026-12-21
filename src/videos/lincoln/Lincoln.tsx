@@ -36,7 +36,7 @@ const Overlays: React.FC = () => {
           <div key={i.key} style={{ ...base, background: "#ffffff", border: `10px solid ${INK}`, borderRadius: 60, padding: "14px 44px 16px", boxShadow: `0 10px 0 rgba(18,12,22,0.55)` }}>
             <div style={{ fontSize: fit, lineHeight: 1.05, color: INK, letterSpacing: 1 }}>{i.text}</div>
             {i.sub ? <div style={{ fontSize: Math.min(SUB, 860 / (i.sub.length * 0.74)), lineHeight: 1.1, color: "#e0332e", textTransform: "uppercase", letterSpacing: 3 }}>{i.sub}</div> : null}
-            {i.tail ? <div style={{ position: "absolute", left: "50%", bottom: -6 - (i.tailPx ?? 38), transform: "translateX(-50%)", width: 0, height: 0, borderLeft: "30px solid transparent", borderRight: "30px solid transparent", borderTop: `${i.tailPx ?? 38}px solid ${INK}` }} /> : null}
+            {i.tail ? <div style={{ position: "absolute", left: `calc(50% + ${i.tailX ?? 0}px)`, bottom: -6 - (i.tailPx ?? 38), transform: "translateX(-50%)", width: 0, height: 0, borderLeft: "30px solid transparent", borderRight: "30px solid transparent", borderTop: `${i.tailPx ?? 38}px solid ${INK}` }} /> : null}
           </div>
         );
         return (
@@ -56,7 +56,7 @@ export const Lincoln: React.FC = () => {
       <View3D kit={kit} shot={shotAt(f)} f={f} visible />
       <Overlays />
       <Captions />
-      <SubscribeTag total={TOTAL} top={34} cardScale={0.86} feet={49.5} scale={0.9} tail={0} len={100} hold reach={280} mascotX={11} hop solid />
+      <SubscribeTag total={TOTAL} top={34} cardScale={0.86} feet={49.5} scale={0.9} tail={0} len={100} hold reach={280} mascotX={11} hop solid ripple={false} />
       {voice ? <Audio src={staticFile("lincoln/voice.mp3")} /> : null}
     </AbsoluteFill>
   );

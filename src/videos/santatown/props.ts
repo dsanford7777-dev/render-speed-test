@@ -194,7 +194,7 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     for (const sz of [-1, 1]) b.add(B(-w / 2, 0, sz * d / 2 - 0.012, w / 2, h, sz * d / 2 + 0.012), pl);
     for (const sx of [-1, 1]) b.add(B(sx * w / 2 - 0.012, 0, -d / 2, sx * w / 2 + 0.012, h, d / 2), pl);
     b.add(B(-w / 2 - 0.002, h - 0.07, -d / 2 - 0.014, w / 2 + 0.002, h - 0.03, -d / 2 - 0.012), bl);
-    for (let k = 0; k < 14; k++) b.add(new THREE.BoxGeometry(0.008, 0.2, 0.24).rotateZ(((k % 3) - 1) * 0.08).translate(-w / 2 + 0.05 + k * (w - 0.1) / 13, 0.12, 0), lam("stEnvM" + (k % 4), () => ({ map: envTex(k % 4) }))); }
+    for (let k = 0; k < 14; k++) b.add(new THREE.BoxGeometry(0.008, 0.3, 0.24).rotateZ(((k % 3) - 1) * 0.08).translate(-w / 2 + 0.05 + k * (w - 0.1) / 13, 0.19, 0), lam("stEnvM" + (k % 4), () => ({ map: envTex(k % 4) }))); }
   if (kind === "picket") { // a white picket fence section along the street, snow along its rails and a cap of snow on each picket
     const wh = M("stPicket", "#ece8de"), sn = M("stSnowCap", "#f6f8fa"), n = Math.max(3, Math.round(w / 0.16));
     for (const y of [0.25, 0.7]) { b.add(B(-w / 2, y, 0.02, w / 2, y + 0.08, 0.06), wh); b.add(B(-w / 2, y + 0.08, 0.0, w / 2, y + 0.12, 0.07), sn); }
@@ -219,6 +219,7 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     const tail = new THREE.CylinderGeometry(0.03, 0.07, 0.55, 8); tail.rotateZ(0.35); tail.translate(-0.88, 0.95, 0); b.add(tail, hd);
     b.add(B(-0.2, 1.3, -0.3, 0.3, 1.36, 0.3), blank);
     b.add(B(-0.2, 0.9, -0.36, 0.22, 1.3, -0.28), pouch); b.add(B(-0.22, 1.18, -0.375, 0.24, 1.32, -0.27), hd);
+    b.add(B(-0.2, 0.9, 0.28, 0.22, 1.3, 0.36), pouch); b.add(B(-0.22, 1.18, 0.27, 0.24, 1.32, 0.375), hd); // the same pouch on the far side, so it shows from either side
     b.add(new THREE.CylinderGeometry(0.01, 0.01, 0.36, 5).translate(0.02, 1.34, -0.3), hd);
     b.add(B(-0.3, 1.36, -0.15, 0.3, 1.4, 0.15), sn); }
   if (kind === "signboard") { // a painted plank sign nailed to a wall: dark edge board, the board's face toward -z

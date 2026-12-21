@@ -317,7 +317,7 @@ export function buildRoom(): RoomSet {
     b.add(B(ox - 0.5, 1.45, z1 - 0.07, ox + 0.5, 3.35, z1 - 0.03), M("stCrossBack", "#2e1c0e"));
     b.add(B(ox - 0.09, 1.55, z1 - 0.11, ox + 0.09, 3.3, z1 - 0.07), M("stCrossW", "#e4c88a")); b.add(B(ox - 0.4, 2.55, z1 - 0.11, ox + 0.4, 2.73, z1 - 0.07), M("stCrossW", "#e4c88a"));
     // the lectern: a slanted top on a tapered stand with a pale open book
-    const LX = 0.62; b.add(B(ox + LX - 0.24, 0, 2.86, ox + LX + 0.24, 0.9, 3.14), M("stLectern", "#8a5c38")); b.add(new THREE.BoxGeometry(0.62, 0.05, 0.46).rotateX(-0.35).translate(ox + LX, 0.95, 2.96), M("stLecternT", "#6a4428"));
+    const LX = -0.38; b.add(B(ox + LX - 0.24, 0, 2.86, ox + LX + 0.24, 0.9, 3.14), M("stLectern", "#8a5c38")); b.add(new THREE.BoxGeometry(0.62, 0.05, 0.46).rotateX(-0.35).translate(ox + LX, 0.95, 2.96), M("stLecternT", "#6a4428"));
     b.add(new THREE.BoxGeometry(0.4, 0.03, 0.28).rotateX(-0.35).translate(ox + LX, 0.99, 2.94), M("stBook", "#f2ead6"));
     // the altar: a plank table below the cross with three candles
     desk(R, 0, 3.62, 1.5, 0.5, "#6a4428", 0.9);
@@ -330,16 +330,16 @@ export function buildRoom(): RoomSet {
     const fl = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 6), new THREE.MeshBasicMaterial({ color: "#ffd070" })); for (const cx of [-0.5, 0, 0.5]) { const m = fl.clone(); m.scale.set(1, 1.7, 1); m.position.set(ox + cx, 1.25, 3.62); R.add(m); }
     for (const sx of [-1, 1]) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), new THREE.MeshBasicMaterial({ color: "#ffe090" })); m.scale.set(1, 1.7, 1); m.position.set(ox + sx * 0.3, 2.1, z1 - 0.1); R.add(m);
       const gl = new THREE.Mesh(new THREE.CircleGeometry(0.22, 20), new THREE.MeshBasicMaterial({ color: "#ffb860", transparent: true, opacity: 0.3, depthWrite: false })); gl.rotation.y = Math.PI; gl.position.set(ox + sx * 0.3, 2.1, z1 - 0.06); R.add(gl); } }
-  // ---- today's elves' room: two tables with stacks of letters, a small decorated tree, a garland along the back wall ----
-  { const R = dress.elves; desk(R, -0.6, 1.2, 2.4, 0.9, "#c8b090"); desk(R, 1.9, 2.6, 1.6, 0.8, "#c8b090");
+  // ---- today's elves' room: one long table with letters lying flat along it, a small decorated tree ----
+  { const R = dress.elves; desk(R, 0, 1.4, 5.6, 0.9, "#c8b090", DESK.y, true);
     const b = new Batch();
-    for (const [x, z, n] of [[-1.4, 1.35, 5], [-0.9, 1.05, 3], [1.6, 2.7, 6], [2.2, 2.5, 4]] as [number, number, number][]) for (let k = 0; k < n; k++) b.add(new THREE.BoxGeometry(0.24, 0.012, 0.15).rotateY((rr(k + x * 3) - 0.5) * 0.6).translate(ox + x, DESK.y + 0.006 + k * 0.013, z), lam("stEnvM" + (k % 4), () => ({ map: envTex(k % 4) })));
+    for (const [x, z, n, yw] of [[-2.2, 1.25, 5, 0.2], [-1.45, 1.6, 3, -0.3], [-0.45, 1.15, 6, 0.15], [0.55, 1.55, 4, -0.2], [1.5, 1.2, 5, 0.35], [2.25, 1.6, 3, -0.1], [-1.0, 1.35, 2, 0.5], [0.0, 1.5, 2, -0.4], [1.0, 1.4, 2, 0.3]] as [number, number, number, number][]) for (let k = 0; k < n; k++) b.add(new THREE.BoxGeometry(0.24, 0.012, 0.15).rotateY(yw + (rr(k + x * 3) - 0.5) * 0.5).translate(ox + x, DESK.y + 0.006 + k * 0.013, z), lam("stEnvM" + (k % 4), () => ({ map: envTex(k % 4) })));
     // the tree: three stacked cones on a trunk in a red pot, baubles
     const tg = M("stTree", "#2e6a3a"); for (const [y, r, hh] of [[0.55, 0.55, 0.8], [0.95, 0.42, 0.7], [1.3, 0.28, 0.55]] as [number, number, number][]) b.add(new THREE.ConeGeometry(r, hh, 12).translate(ox - 2.4, y + hh / 2 - 0.1, 3.2), tg);
     b.add(new THREE.CylinderGeometry(0.2, 0.16, 0.3, 12).translate(ox - 2.4, 0.15, 3.2), M("stPot", "#b8322a"));
     for (let k = 0; k < 10; k++) { const a = k * 2.1, y = 0.6 + (k % 5) * 0.2, r = 0.5 - (k % 5) * 0.08; b.add(new THREE.SphereGeometry(0.05, 8, 6).translate(ox - 2.4 + Math.sin(a) * r * 0.9, y, 3.2 - Math.abs(Math.cos(a)) * r * 0.9), M("stBall" + (k % 3), ["#d8322a", "#e0b030", "#e8e8f0"][k % 3])); }
     b.build(R, true);
-    const gar = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.4, (W - 0.4) * 160 / 1024), lam("stGarland", () => ({ map: garlandTex(), transparent: false, alphaTest: 0.4 }))); gar.rotation.y = Math.PI; gar.position.set(ox, h - 0.6, z1 - 0.02); R.add(gar); }
+    }
   const lamp = new THREE.PointLight("#ffe2b0", 4, 12, 1.4); lamp.position.set(ox, 3.2, 0.4); G.add(lamp);
   const win = new THREE.PointLight("#e8f0ff", 6, 14, 1.2); win.position.set(ox + W / 2 - 0.8, 2.2, -0.9); G.add(win);
   noInk(G); return { group: G, dress, plain, flag: flag!, deskG, picG, lamp, win };

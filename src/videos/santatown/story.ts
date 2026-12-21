@@ -172,13 +172,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the settler", head(S0), 0.25], ["the wife", head(Wf), 0.25]] }; },
   // ...asked for a post office named Santa Fe.: in front of the cabin the settler hands his letter marked SANTA FE to a mail rider
   // (blue coat, flat cap); the rider's horse stands behind him with its mail pouch; seen from the side, a low-ish camera
-  ask: (s, f) => { const S0 = WOODS(14.6, 9.9), Rd = WOODS(13.45, 9.9), Hs = WOODS(12.5, 11.5);
+  ask: (s, f) => { const S0 = WOODS(14.6, 9.9), Rd = WOODS(13.45, 9.9), Hs = WOODS(12.85, 11.5);
     const m = L3(S0, Rd, 0.5);
     const cam = move({ pos: Wd(m[0] + 1.45, 1.45, m[2] - 6.3), look: Wd(m[0] - 0.15, 1.5, m[2]) }, { pos: Wd(m[0] + 1.35, 1.45, m[2] - 5.9), look: Wd(m[0] - 0.15, 1.5, m[2]) }, f, s.a, s.b);
     const x = swap(cam, S0, Rd, "fe", HOLD - 0.02, 1.6);
     return { light: "woods", flatSun: true, dof: 0.04, focus: x.card.p, cam,
-      people: [P("settler", S0, "talk", 0, { heading: PI, hw: [x.a] }), P("rider", Rd, "smile", 0.2, { heading: PI, hw: [x.b] })], cards: [x.card], grips: [x.a, x.b],
-      fg: [{ kind: "horse", p: Hs, yaw: 0.5 }, { kind: "trunk", p: WOODS(14.3, 8.5), yaw: 0.25, s: 0.9 }],
+      people: [P("settler", S0, "smile", 0, { heading: PI, hw: [x.a] }), P("rider", Rd, "smile", 0.2, { heading: PI, hw: [x.b] })], cards: [x.card], grips: [x.a, x.b],
+      fg: [{ kind: "horse", p: Hs, yaw: 0.5 + PI }, { kind: "trunk", p: WOODS(14.3, 8.5), yaw: 0.25, s: 0.9 }],
       subjects: [["the settler", head(S0), 0.25], ["the rider", head(Rd), 0.25], ["the letter", x.card.p, 0.05]] }; },
   // The answer came back: Indiana already had a Santa Fe. Pick another name.: a low camera on the settler by the woodpile; he holds the reply
   // up big, opened, a big red NO stamped across it, firm; (the pill SANTA FE / name taken)
@@ -191,7 +191,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Legend says they chose the new one at a church meeting...: inside the log church on a winter night, candles lit: the elder (grey hair,
   // dark coat) stands whole beside his lectern, a hand on it, under a wooden cross; two townsmen in profile in the foreground turn to him
   // (night windows, firs and a garland round the cross); the camera is high and close so the people fill the frame
-  church: (s, f) => { const E = Rm(0.05, 0, 3.1), S0 = Rm(0.68, 0, 1.9), T = Rm(-0.62, 0, 2.0), LX = Rm(0.48, 0.97, 3.0);
+  church: (s, f) => { const E = Rm(0.05, 0, 3.1), S0 = Rm(0.82, 0, 2.0), T = Rm(-0.92, 0, 2.1), LX = Rm(-0.3, 0.99, 2.98);
     const cam = move({ pos: Rm(0.0, 1.95, -3.1), look: Rm(0.0, 1.12, 2.9), fov: 50 }, { pos: Rm(0.0, 1.9, -2.8), look: Rm(0.0, 1.12, 2.9), fov: 50 }, f, s.a, s.b);
     return { light: "church", flatSun: true, dof: 0.03, focus: head(E), cam,
       people: [P("elder", E, "talk", 0, { heading: PI, hw: [LX] }), P("settler", S0, "smile", 0, { side: { phase: 0, mirror: true, stand: true } }), P("towns", T, "smile", 0, { side: { phase: 0, mirror: false, stand: true } })],
@@ -303,22 +303,23 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Today, volunteer elves answer every letter that reaches the town, more than 20,000 a year.: today's letter room: two volunteers
   // at tables of letters, one reading a child's letter, one holding up an envelope; then closer on the reader
   // (the pill 20,000+ / letters a year)
-  elves: (s, f) => { const E1 = Rm(0.0, 0, 1.95), E2 = Rm(1.3, 0, 3.35), cut = innerCuts("elves")[0], late = f >= cut;
-    const cam = late ? std({ a: cut, b: s.b }, f, E1, 0.15, 3.0, 0.25)
-      : move({ pos: Rm(0.35, 1.5, -2.8), look: Rm(0.35, 1.1, 2.4) }, { pos: Rm(0.35, 1.5, -2.5), look: Rm(0.35, 1.1, 2.4) }, f, s.a, cut);
-    const h1 = held(cam, E1, "kid", HOLD - 0.06), h2 = held(cam, E2, "env", HOLD);
+  elves: (s, f) => { const E0 = Rm(1.15, 0, 2.3), E1 = Rm(0.0, 0, 2.3), E2 = Rm(-1.15, 0, 2.3), cut = innerCuts("elves")[0], late = f >= cut, mid = L3(E1, E2, 0.5);
+    const cam = late ? std({ a: cut, b: s.b }, f, mid, 0.0, 4.4, 0.25, 1.2)
+      : move({ pos: Rm(0.0, 1.6, -4.2), look: Rm(0.0, 1.2, 2.3) }, { pos: Rm(0.0, 1.6, -3.9), look: Rm(0.0, 1.2, 2.3) }, f, s.a, cut);
+    const h0 = held(cam, E0, "env", HOLD), h1 = held(cam, E1, "kid", HOLD - 0.06), h2 = held(cam, E2, "kid", HOLD - 0.06);
+    const hs = late ? [h1, h2] : [h0, h1, h2];
     return { light: "elves", dof: 0.04, focus: head(E1), cam,
-      people: [P("elf1", E1, "smile", 0, { heading: PI, hw: h1.hw }), ...(late ? [] : [P("elf2", E2, "beam", -0.2, { heading: PI, hw: h2.hw })])], cards: late ? [h1.card] : [h1.card, h2.card], grips: late ? h1.grips : [...h1.grips, ...h2.grips],
-      fg: [{ kind: "pile", p: Rm(-0.45, 0.78, 1.15), w: 0.5 }, { kind: "stack", p: Rm(0.4, 0.78, 1.1) }],
-      subjects: [["the volunteer", head(E1), 0.25], ["the child's letter", h1.card.p, 0.05]] }; },
+      people: [...(late ? [] : [P("elf3", E0, "beam", -0.2, { heading: PI, hw: h0.hw })]), P("elf1", E1, "smile", 0, { heading: PI, hw: h1.hw }), P("elf2", E2, "beam", 0.2, { heading: PI, hw: h2.hw })],
+      cards: hs.map((h) => h.card), grips: hs.flatMap((h) => h.grips),
+      subjects: [["the volunteer", head(E1), 0.25], ["the volunteer", head(E2), 0.25], ["the child's letter", h1.card.p, 0.05]] }; },
   // So the Post Office made this town pick a new name, nearly took it away...: today's mail carrier walks along the snowy street
   // with a tub of letters toward the post office; ...and still delivers Santa's mail there.: at the post office's walk he turns
   // to us with the tub, smiling
   still: (s, f) => { const cut = innerCuts("still")[0], late = f >= cut;
-    if (!late) { const u = u01({ a: s.a, b: cut }, f), C = Vg(-0.3 + 0.85 * u, 0, 2.2), tub = add(C, 0.42, 0.95, -0.08);
+    if (!late) { const u = u01({ a: s.a, b: cut }, f), C = Vg(-1.5 + 1.3 * u, 0, 2.2), tub = add(C, 0.4, 0.92, -0.05);
       const cam = move({ pos: Vg(0.0, 1.5, -1.8), look: Vg(0.0, 1.26, 2.2) }, { pos: Vg(0.0, 1.5, -1.6), look: Vg(0.0, 1.26, 2.2) }, f, s.a, cut);
       return { light: "today", dof: 0.03, focus: head(C), cam,
-        people: [P("carrier", C, "smile", 0, { side: { phase: ph(f), mirror: false, carry: add(tub, 0, 0.2, 0) } })],
+        people: [P("carrier", C, "smile", 0, { side: { phase: ph(f), mirror: false, carry: add(tub, 0.18, 0.2, -0.17), carry2: add(tub, -0.18, 0.2, -0.17) } })],
         fg: [{ kind: "tub", p: tub }],
         subjects: [["the carrier", head(C), 0.25]] }; }
     const C = Vg(-2.8, 0, 4.4), cam = std({ a: cut, b: s.b }, f, C, 0, 3.8, 0.3);
@@ -374,7 +375,7 @@ export const ITEMS = (): Item[] => ([
   { key: "brown", kind: "pill", text: "WALTER BROWN", sub: "postmaster general", f0: S("brown"), f1: B("brown"), y: 21, size: 80 },
   { key: "watson", kind: "pill", text: "JAMES WATSON", sub: "senate majority leader", f0: G("its senator"), f1: B("watson"), y: 21, size: 80 },
   { key: "kept", kind: "pill", text: "NAME KEPT", f0: G("kept its"), f1: B("kept"), y: 21, size: 90 },
-  { key: "20000", kind: "pill", text: "20,000+", sub: "letters a year", f0: G("more than"), f1: B("elves"), y: 21, size: 90 },
+  { key: "20000", kind: "pill", text: "20,000+", sub: "letters a year", f0: G("more than"), f1: B("elves"), y: 17, size: 90 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   .map((i) => ({ ...i, f0: Math.max(i.f0, shotAt(i.f1 - 1).a) })).map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }))
   .map((i) => { const n = Math.max(i.text.length, (i.sub ?? "").length * 0.85), fit = i.kind === "stamp" ? Math.min(i.size ?? 160, 700 / (n * 0.75)) : i.kind === "pill" ? Math.min(i.size ?? 66, 840 / (i.text.length * 0.68)) : Math.min(i.size ?? 130, 960 / (n * 0.7));
