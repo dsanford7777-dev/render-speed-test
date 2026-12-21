@@ -61,7 +61,7 @@ export const OUT: Record<string, Who> = {
   // Walter Brown, Postmaster General: a navy three-piece suit, balding with grey sides, round glasses
   brown: who(H({ jacket: "#26304a", pants: "#222a40", boots: "#141418", hat: "balding", hair: "#9a968e", browCol: "#7a7670", skin: "#f0caa4", buttons: "#c8a040", shirt: "#f4f0e6", tie: "#7a1e22", glasses: true }) as Outfit, 8009, "brown"),
   // Senator James Watson: a light grey suit, mid-grey hair, a dark bow tie, a full face
-  watson: who(H({ jacket: "#8a8a8e", pants: "#6e6e72", boots: "#1e1e22", hat: "hair", hair: "#8e8a86", browCol: "#6a6662", skin: "#eec4a0", buttons: "#4a4a4e", shirt: "#f4f0e6", tie: "#1e1e26" }) as Outfit, 8010, "watson"),
+  watson: who(H({ jacket: "#8a8a8e", pants: "#6e6e72", boots: "#1e1e22", hat: "hair", hair: "#a6a29c", browCol: "#7a7670", hairTop: 0.07, browY: 14, skin: "#eec4a0", buttons: "#4a4a4e", shirt: "#f4f0e6", tie: "#1e1e26" }) as Outfit, 8010, "watson"),
   // today's volunteer elves: a green sweater with a red scarf colour (shirt), a red sweater (no blue jacket: never the mascot)
   elf1: who(H({ jacket: "#2e7a4a", pants: "#3a3a40", boots: "#2a2a2e", hat: "hair", hair: "#6a3a22", browCol: "#4a2a18", dress: "#2e7a4a", skin: "#f2cca8", buttons: "#2e7a4a", shirt: "#f2eee4", sleeve: "#2e7a4a" }) as Outfit, 8011, "elf1"),
   elf2: who(H({ jacket: "#b8322a", pants: "#4a4038", boots: "#2a1e18", hat: "hair", hair: "#d8d4cc", browCol: "#a8a49c", skin: "#eec4a0", buttons: "#b8322a", shirt: "#f2eee4", sleeve: "#b8322a", glasses: true }) as Outfit, 8012, "elf2"),
@@ -158,7 +158,7 @@ export class HbWorld {
       this.woods.cabinsDay.forEach((g) => (g.visible = !n)); this.woods.cabinsLit.forEach((g) => (g.visible = n)); }
     if (set === "village") this.village.box.visible = light === "today";
     if (set === "room") { const kind = light as RoomKind; for (const [k, g] of Object.entries(this.room.dress)) g.visible = k === kind;
-      this.room.plain.visible = kind !== "church"; this.room.flag.visible = kind === "office" && !st.noFlag; this.room.deskG.visible = !st.noDesk;
+      this.room.plain.visible = kind !== "church"; this.room.flag.visible = kind === "office" && !st.noFlag; this.room.deskG.visible = !st.noDesk; this.room.picG.visible = !st.noPic;
       this.room.win.intensity = kind === "church" ? 0 : 6; this.room.lamp.intensity = kind === "church" ? 7 : 4; }
 
     // ---------------- props ----------------

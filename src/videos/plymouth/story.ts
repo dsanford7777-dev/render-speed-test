@@ -211,19 +211,19 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // (pill THOMAS FAUNCE / church elder)
   elder: (s, f) => { const C = SG(6.0, 3.0), up = 0.22, Fc: V3 = add(C, 0, up + 0.56, -0.02);
     const cam = std(s, f, add(C, 0, up, 0), 0.15, 3.0, 0.2, 1.05, 1.45);
-    return { light: "shore", dof: 0.02, focus: head(Fc, 1.1), cam,
-      people: [P("faunce", Fc, "set", 0, { heading: PI, mode: "sit", seated: true, hw: [add(C, 0.25, up + 0.8, -0.22), add(C, -0.25, up + 0.8, -0.22)], y0: up + 0.56 })],
+    return { light: "shore", dof: 0, focus: head(Fc, 1.1), cam,
+      people: [P("faunce", Fc, "tender", 0, { heading: PI, mode: "sit", seated: true, hw: [add(C, 0.25, up + 0.8, -0.22), add(C, -0.25, up + 0.8, -0.22)], y0: up + 0.56 })],
       fg: [{ kind: "sedan", p: add(C, 0, up, 0) }],
       subjects: [["Faunce", head(Fc, 1.1), 0.25]] }; },
   // ...was carried down in a chair.: side-on down the beach, two men carry him in the chair by its poles toward the water
-  carried: (s, f) => { const u = u01(s, f), x = 6.6 - 1.4 * u, z = 4.4, C = SG(x, z), up = 0.25, Fc: V3 = add(C, 0.05, up + 0.5, 0), p2 = ph(f, 0.05);
-    const F0 = SG(x - 1.85, z), B0 = SG(x + 1.85, z);
-    const cam = { ...move({ pos: Sh(x - 4.6, 1.8, z - 5.4), look: Sh(x + 0.1, 0.95, z) }, { pos: Sh(x - 4.4, 1.8, z - 5.1), look: Sh(x - 0.1, 0.95, z) }, f, s.a, s.b) };
+  carried: (s, f) => { const u = u01(s, f), x = 6.6 - 1.4 * u, z = 4.4, C = SG(x, z), up = 0.6, Fc: V3 = add(C, 0.05, up + 0.5, 0), p2 = ph(f, 0.05), hy = up + 0.32; // hy: the poles' height
+    const F0 = SG(x - 1.58, z), B0 = SG(x + 1.58, z); // each bearer stands between the poles beyond its end, a hand on each (poles at z +-0.38, ends at x -+1.3)
+    const cam = { ...move({ pos: Sh(x - 0.3, 1.0, z - 8.8), look: Sh(x, 1.0, z) }, { pos: Sh(x - 0.2, 1.0, z - 8.2), look: Sh(x, 1.0, z) }, f, s.a, s.b) };
     return { light: "shore", dof: 0.01, focus: head(Fc), cam,
-      people: [P("faunce", Fc, "firm", 0, { side: { phase: 0, mirror: true, sit: true } }),
-        P("bearer1", F0, "set", 0, { side: { phase: p2, mirror: true, stride: 0.6, carry: add(F0, 0.3, 0.97, -0.33), carry2: add(F0, 0.3, 0.97, 0.33) } }),
-        P("bearer2", B0, "set", 0, { side: { phase: (p2 + 0.5) % 1, mirror: true, stride: 0.6, carry: add(B0, -0.3, 0.97, -0.33), carry2: add(B0, -0.3, 0.97, 0.33) } })],
-      fg: [{ kind: "sedan", p: add(C, 0, up, 0) }],
+      people: [P("faunce", Fc, "tender", 0, { side: { phase: 0, mirror: true, sit: true } }),
+        P("bearer1", F0, "set", 0, { side: { phase: p2, mirror: true, stride: 0.6, carry: add(F0, 0.3, hy, -0.38), carry2: add(F0, 0.3, hy, 0.38) } }),
+        P("bearer2", B0, "set", 0, { side: { phase: (p2 + 0.5) % 1, mirror: true, stride: 0.6, carry: add(B0, -0.3, hy, -0.38), carry2: add(B0, -0.3, hy, 0.38) } })],
+      fg: [{ kind: "sedan", p: add(C, 0, up, 0), yaw: PI / 2 }, { kind: "pebbles", p: SG(x - 0.5, z - 5.2), w: 4 }, { kind: "pebbles", p: SG(x + 1.0, z - 6.4), w: 7 }],
       subjects: [["Faunce", head(Fc), 0.25], ["the front bearer", head(F0), 0.25], ["the back bearer", head(B0), 0.25]] }; },
   // He said his father had told him this was the Pilgrims' landing rock. Then he wept over it.: the chair set down at the Rock's
   // end; Faunce points at it as he tells them, a townsman and a woman listening; the camera arcs in to him as he weeps, a hand
@@ -233,7 +233,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const hand: V3 = wept ? Sh(1.62, R0[1] + 0.82, 7.45) : Sh(1.45, R0[1] + 1.05, 7.2);
     return { light: "shore", dof: 0.02, focus: head(Fc, 1.1), cam,
       people: [P("faunce", Fc, wept ? "sad" : "talk", -0.4, { heading: PI - 0.6, mode: "sit", seated: true, hw: [hand], y0: 0.56, headTilt: wept ? 0.12 : 0 })],
-      fg: [{ kind: "rock", p: R0 }, { kind: "sedan", p: C, yaw: 0.6 }],
+      fg: [{ kind: "rock", p: R0 }, { kind: "sedan", p: C, yaw: 0.6, w: 1 }],
       subjects: [["Faunce", head(Fc, 1.1), 0.25]] }; },
   // In 1774, patriots brought teams of oxen to haul it to the town square.: patriots set screw jacks and a lever under the Rock
   // (pill 1774); then a whip to the yoked oxen, two pairs in a line, chained to the timber carriage waiting beside the Rock
@@ -379,7 +379,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
  *  aim up or down, z widens the lens */
 const TRIM: Record<string, { dx?: number; dy?: number; z?: number; like?: string[] }> = {
   hookA: { dy: 0.12, z: 1.2 }, hookB: { dy: -0.05 }, twomen: { z: 1.15 }, wharf: { dx: -0.6, like: ["the Rock"] }, elder: { dy: 0.3 },
-  bottom: { dy: 0.1 }, carried: { z: 1.4, dx: 0.45 }, fell: { z: 1.25, dx: 0.4 }, parade: { z: 1.2, dx: -0.4, like: ["Pilgrim Hall"] }, back: { z: 1.15, like: ["the canopy"] }, carve: { dy: -0.15, dx: 0.25 }, after: { dy: -1.0 }, chip: { like: ["the top half"] }, sign: { dy: -0.25, like: ["the Rock"] },
+  bottom: { dy: 0.1 }, fell: { z: 1.25, dx: 0.4 }, parade: { z: 1.2, dx: -0.4, like: ["Pilgrim Hall"] }, back: { z: 1.15, like: ["the canopy"] }, carve: { dy: -0.15, dx: 0.25 }, after: { dy: -1.0 }, chip: { like: ["the top half"] }, sign: { dy: -0.25, like: ["the Rock"] },
   names: { z: 1.3 }, lift: { like: ["the Rock"] }, reunite: { like: ["the Rock"] }, pole: { dy: -1.45, like: ["the Rock's top half"] },
 };
 const trim = (st: St3, g: string): St3 => { const t = TRIM[g]; if (!t) return st; const c = st.cam, r = camRight(c), dx = t.dx ?? 0;

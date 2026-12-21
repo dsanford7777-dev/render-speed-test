@@ -247,7 +247,7 @@ export function buildVillage(): VillageSet {
 }
 
 export type RoomKind = "po" | "office" | "church" | "elves";
-export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; plain: THREE.Group; flag: THREE.Object3D; deskG: THREE.Group; lamp: THREE.PointLight; win: THREE.PointLight };
+export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; plain: THREE.Group; flag: THREE.Object3D; deskG: THREE.Group; picG: THREE.Group; lamp: THREE.PointLight; win: THREE.PointLight };
 /** one room: plaster walls over a wood wainscot, a plank floor, a ceiling, tall windows on the +x wall (screen left), a
  *  panelled door on the -x wall (screen right); the church dressing covers the walls with logs */
 export function buildRoom(): RoomSet {
@@ -289,7 +289,7 @@ export function buildRoom(): RoomSet {
     b.add(B(ox - 1.6, 0, ROOM.z1 - 0.5, ox + 1.6, 1.0, ROOM.z1 - 0.02), M("stCaseLow", "#5a3a22"));
     b.build(R, true); }
   // ---- the Washington office: a big desk, a 48-star flag on its pole, a framed picture ----
-  let flag: THREE.Object3D; const deskG = new THREE.Group(); dress.office.add(deskG);
+  let flag: THREE.Object3D; const deskG = new THREE.Group(), picG = new THREE.Group(); dress.office.add(deskG, picG);
   { const R = dress.office; desk(deskG, DESK.x, DESK.z, DESK.w, DESK.d, "#8a5a38", DESK.y, true);
     { const wb = new Batch(); // light painted panelling over the dark wainscot, so a dark-edged figure stands out against it
       wb.add(B(ox - W / 2 + 0.04, 0, z1 - 0.075, ox + W / 2 - 0.04, 1.0, z1 - 0.04), M("hbWainLt", "#efe4c6"));
@@ -305,8 +305,8 @@ export function buildRoom(): RoomSet {
     const fb = new Batch(); fb.add(new THREE.CylinderGeometry(0.03, 0.03, 2.9, 8).translate(ox - 2.4, 1.45, 3.3), M("hbFlagP", "#c8a040")); fb.add(new THREE.CylinderGeometry(0.25, 0.3, 0.1, 12).translate(ox - 2.4, 0.05, 3.3), M("hbFlagB", "#a8884e"));
     fb.build(R, true); flag = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.7), lam("hbFlag", () => ({ map: usFlag(), side: THREE.DoubleSide }))); flag.position.set(ox - 1.83, 2.5, 3.3); flag.rotation.y = Math.PI; flag.scale.x = -1; R.add(flag); // flying toward screen left, the canton at the pole
     // a framed portrait (a man in a dark coat) in a gilt frame: it reads as a picture of a person, not a blank panel
-    const pf = new Batch(); pf.add(B(ox + 0.55, 1.7, ROOM.z1 - 0.05, ox + 0.95, 2.22, ROOM.z1 - 0.01), M("stPicF", "#a8842e")); pf.add(B(ox + 0.59, 1.74, ROOM.z1 - 0.055, ox + 0.91, 2.18, ROOM.z1 - 0.045), M("stPicF2", "#3a2416")); pf.build(R, true);
-    const pic = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.416), lam("stPic", () => { const t = portraitTex(); return { map: t, emissiveMap: t, emissive: new THREE.Color(0.4, 0.4, 0.4) }; })); pic.rotation.y = Math.PI; pic.position.set(ox + 0.75, 1.96, ROOM.z1 - 0.062); R.add(pic); }
+    const pf = new Batch(); pf.add(B(ox + 0.55, 1.7, ROOM.z1 - 0.05, ox + 0.95, 2.22, ROOM.z1 - 0.01), M("stPicF", "#a8842e")); pf.add(B(ox + 0.59, 1.74, ROOM.z1 - 0.055, ox + 0.91, 2.18, ROOM.z1 - 0.045), M("stPicF2", "#3a2416")); pf.build(picG, true);
+    const pic = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.416), lam("stPic", () => { const t = portraitTex(); return { map: t, emissiveMap: t, emissive: new THREE.Color(0.4, 0.4, 0.4) }; })); pic.rotation.y = Math.PI; pic.position.set(ox + 0.75, 1.96, ROOM.z1 - 0.062); picG.add(pic); }
   // ---- the log church at night: log walls with two night windows, a wooden cross over a plank altar with candles, small fir trees, a
   // pine garland, a slanted lectern, a runner down the aisle (the shot stands the people in the aisle; no pews in frame) ----
   { const R = dress.church, b = new Batch();
@@ -342,7 +342,7 @@ export function buildRoom(): RoomSet {
     const gar = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.4, (W - 0.4) * 160 / 1024), lam("stGarland", () => ({ map: garlandTex(), transparent: false, alphaTest: 0.4 }))); gar.rotation.y = Math.PI; gar.position.set(ox, h - 0.6, z1 - 0.02); R.add(gar); }
   const lamp = new THREE.PointLight("#ffe2b0", 4, 12, 1.4); lamp.position.set(ox, 3.2, 0.4); G.add(lamp);
   const win = new THREE.PointLight("#e8f0ff", 6, 14, 1.2); win.position.set(ox + W / 2 - 0.8, 2.2, -0.9); G.add(win);
-  noInk(G); return { group: G, dress, plain, flag: flag!, deskG, lamp, win };
+  noInk(G); return { group: G, dress, plain, flag: flag!, deskG, picG, lamp, win };
 }
 /** a 48-star flag (1912-1959) */
 const usFlag = () => { const c = document.createElement("canvas"); c.width = 380; c.height = 200; const g = c.getContext("2d")!;

@@ -86,6 +86,8 @@ export type St3 = {
   sleigh?: boolean;
   /** the plotting board with plane blips and tracks (no sleigh) */
   planes?: boolean;
+  /** the plotting board with only the map and its grid (no plots, no planes, no sleigh) */
+  bare?: boolean;
   /** the operations room without its desks (a shot whose near ground would be bare desks) */
   noDesk?: boolean;
   likeOk?: string[];
@@ -289,30 +291,40 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["airman 1", head(b1), 0.25], ["airman 2", head(b2), 0.25], ["the board", Rm(0.0, 2.2, 3.7), 0.3]] }; },
   // Instead of erasing it, his command told reporters it would: a press officer behind a desk (flag behind) holds up a typed
   // release; two reporters in hats stand in profile either side in front, notepads up; then closer on him
-  press: (s, f) => { const P0 = Rm(0.0, 0, 2.45), R1 = Rm(0.75, 0, 0.95), R2 = Rm(-0.75, 0, 0.95), cut = innerCuts("press")[0], late = f >= cut;
-    const cam = late ? std({ a: cut, b: s.b }, f, P0, -0.35, 2.7, 0.2, 1.22) : move({ pos: Rm(0.0, 1.55, -3.3), look: Rm(0.0, 1.25, 2.0), fov: 58 }, { pos: Rm(0.0, 1.55, -3.0), look: Rm(0.0, 1.25, 2.0), fov: 58 }, f, s.a, cut);
+  press: (s, f) => { const R1 = Rm(0.75, 0, 0.95), R2 = Rm(-0.75, 0, 0.95), cut = innerCuts("press")[0], late = f >= cut;
+    // the second half ("...track and guard Santa's sleigh"): the officer stands in the operations room in front of the glass board
+    // with the red sleigh on it, the release held up at chest height (above the caption band), the sleigh beside him
+    if (late) { const PL = Rm(-0.45, 0, 3.0);
+      const cam = move({ pos: Rm(0.15, 1.3, -0.6), look: Rm(0.15, 1.3, 3.0), fov: 52 }, { pos: Rm(0.15, 1.3, -0.4), look: Rm(0.15, 1.3, 3.0), fov: 52 }, f, cut, s.b);
+      const h = held(cam, PL, "letter", 1.14, 0.85);
+      return { light: "ops", sleigh: true, noDesk: true, dof: 0.03, focus: head(PL), cam,
+        people: [P("press", PL, "talk", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips, fg: [{ kind: "rug", p: Rm(0.2, 0, 2.2), w: 3.0 }],
+        subjects: [["the press officer", head(PL), 0.25], ["the release", h.card.p, 0.05], ["the sleigh", Rm(0.4, 1.5, 3.75), 0.1]] }; }
+    const P0 = Rm(0.0, 0, 2.45), cam = move({ pos: Rm(0.0, 1.55, -3.3), look: Rm(0.0, 1.25, 2.0), fov: 58 }, { pos: Rm(0.0, 1.55, -3.0), look: Rm(0.0, 1.25, 2.0), fov: 58 }, f, s.a, cut);
     const h = held(cam, P0, "letter", HOLD - 0.05, 0.9);
     // each reporter in profile, facing the official, his notepad up in front of his chest and a pencil in the hand at its edge
     const n1 = add(R1, -0.3, 1.1, -0.02), n2 = add(R2, 0.3, 1.1, -0.02);
-    return { light: "office", noFlag: true, noPic: late, closeup: late, dof: 0.03, focus: head(P0), cam,
-      people: [P("press", P0, "talk", 0, { heading: PI, hw: h.hw }), ...(late ? [] : [P("rep1", R1, "firm", 0, { side: { phase: 0, mirror: true, stand: true, carry: n1 } }), P("rep2", R2, "smile", 0, { side: { phase: 0, mirror: false, stand: true, carry: n2 } })])],
-      cards: [h.card], grips: h.grips, fg: late ? [] : [{ kind: "notepad", p: n1, yaw: 0, s: 1.5 }, { kind: "notepad", p: n2, yaw: 0, s: 1.5 }, { kind: "rug", p: Rm(0.0, 0, 0.8), w: 3.6 }, { kind: "marker", p: add(n1, 0.15, -0.04, -0.03), yaw: -PI / 2 + 0.2, s: 0.8 }, { kind: "marker", p: add(n2, -0.15, -0.04, -0.03), yaw: PI / 2 - 0.2, s: 0.8 }],
+    return { light: "office", noFlag: true, dof: 0.03, focus: head(P0), cam,
+      people: [P("press", P0, "talk", 0, { heading: PI, hw: h.hw }), P("rep1", R1, "firm", 0, { side: { phase: 0, mirror: true, stand: true, carry: n1 } }), P("rep2", R2, "smile", 0, { side: { phase: 0, mirror: false, stand: true, carry: n2 } })],
+      cards: [h.card], grips: h.grips, fg: [{ kind: "notepad", p: n1, yaw: 0, s: 1.5 }, { kind: "notepad", p: n2, yaw: 0, s: 1.5 }, { kind: "rug", p: Rm(0.0, 0, 0.8), w: 3.6 }, { kind: "marker", p: add(n1, 0.15, -0.04, -0.03), yaw: -PI / 2 + 0.2, s: 0.8 }, { kind: "marker", p: add(n2, -0.15, -0.04, -0.03), yaw: PI / 2 - 0.2, s: 0.8 }],
       subjects: [["the press officer", head(P0), 0.25], ["the release", h.card.p, 0.05]] }; },
   // In 1958, a new American and Canadian command: in front of the board an American general and a Canadian air officer, in
   // profile, shake hands; then lower and from the other side (the pill NORAD / 1958)
-  norad: (s, f) => { const U = Rm(0.42, 0, 0.9), C = Rm(-0.42, 0, 0.9), hand = Rm(0, 1.0, 0.85), cut = innerCuts("norad")[0], late = f >= cut;
-    const cam = late ? move({ pos: Rm(-0.3, 0.85, -2.7), look: Rm(-0.12, 1.55, 0.9), fov: 50 }, { pos: Rm(-0.28, 0.85, -2.5), look: Rm(-0.12, 1.55, 0.9), fov: 50 }, f, cut, s.b)
-      : move({ pos: Rm(0.05, 1.6, -3.4), look: Rm(-0.15, 1.5, 1.2), fov: 46 }, { pos: Rm(0.03, 1.6, -3.1), look: Rm(-0.15, 1.5, 1.2), fov: 46 }, f, s.a, cut);
-    return { light: "ops", dof: 0.03, focus: hand, cam,
+  norad: (s, f) => { const U = Rm(0.42, 0, 0.9), C = Rm(-0.42, 0, 0.9), cut = innerCuts("norad")[0], late = f >= cut, hand = Rm(0, late ? 1.15 : 1.0, 0.85);
+    const cam = late ? move({ pos: Rm(0.95, 0.8, -3.0), look: Rm(-0.1, 1.4, 0.9), fov: 50 }, { pos: Rm(0.9, 0.8, -2.85), look: Rm(-0.1, 1.4, 0.9), fov: 50 }, f, cut, s.b)
+      : move({ pos: Rm(0.05, 1.4, -3.7), look: Rm(-0.15, 1.22, 1.2), fov: 46 }, { pos: Rm(0.03, 1.4, -3.4), look: Rm(-0.15, 1.22, 1.2), fov: 46 }, f, s.a, cut);
+    return { light: "ops", bare: true, noDesk: true, dof: 0.03, focus: hand, cam,
       people: [P("usgen", U, "smile", 0, { side: { phase: 0, mirror: true, stand: true, carry: hand } }), P("rcaf", C, "smile", 0, { side: { phase: 0, mirror: false, stand: true, carry: hand } })],
+      // the U.S. flag behind the American (screen left), Canada's flag behind the Canadian (screen right)
+      fg: [{ kind: "flagUS", p: Rm(0.85, 0, 1.7) }, { kind: "flagCA", p: Rm(-0.85, 0, 1.7) }, { kind: "rug", p: Rm(0.0, 0, 0.6), w: 3.8 }],
       subjects: [["the general", head(U), 0.25], ["the Canadian", head(C), 0.25]] }; },
   // But nobody agrees how that first call happened.: the living room from screen left: the mother and the boy at the hall table
   // looking at the telephone, puzzled
-  nobody: (s, f) => { const Mo = Rm(-0.3, 0, 2.75);
-    const cam = move({ pos: Rm(1.6, 1.6, -0.6), look: Rm(-0.85, 1.0, 3.0), fov: 44 }, { pos: Rm(1.45, 1.6, -0.4), look: Rm(-0.85, 1.0, 3.0), fov: 44 }, f, s.a, s.b);
-    return { light: "home", dof: 0.03, focus: head(Mo), cam,
-      people: [P("mom", Mo, "talk", -0.6, { heading: PI, headTilt: 0.08 }), P("boy", BOY, "talk", -0.5, { heading: PI })], fg: [phone(HP), { kind: "rug", p: Rm(0.1, 0, 1.6) }],
-      subjects: [["the mother", head(Mo), 0.25], ["the boy", head(BOY, 1.0), 0.2], ["the phone", add(HP, 0, 0.06, -0.12), 0.05]] }; },
+  nobody: (s, f) => { const Mo = Rm(-0.45, 0, 2.7), Bn = Rm(0.05, 0, 2.8);
+    const cam = move({ pos: Rm(1.4, 1.5, -0.6), look: Rm(-0.6, 0.95, 3.0), fov: 52 }, { pos: Rm(1.3, 1.5, -0.45), look: Rm(-0.6, 0.95, 3.0), fov: 52 }, f, s.a, s.b);
+    return { light: "home", noPic: true, dof: 0.03, focus: head(Mo), cam,
+      people: [P("mom", Mo, "talk", -0.6, { heading: PI, headTilt: 0.08 }), P("boy", Bn, "talk", -0.5, { heading: PI })], fg: [{ ...phone(HP), s: 1.5 }, { kind: "rug", p: Rm(0.1, 0, 1.6) }],
+      subjects: [["the mother", head(Mo), 0.25], ["the boy", head(Bn, 1.0), 0.2], ["the phone", add(HP, 0, 0.1, -0.12), 0.06]] }; },
   // Some accounts say the paper misprinted the number.: the mother holds the page out and frowns at it; Others say one child simply
   // misdialed.: the boy at the corner of the hall table, his finger in the dial (the pill MISPRINT? / misdial?)
   accounts: (s, f) => { const cut = innerCuts("accounts")[0], late = f >= cut;

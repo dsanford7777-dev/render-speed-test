@@ -319,7 +319,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = std(s, f, Mo, -0.15, 3.1, 0.3);
     const h = heldT(cam, Mo, "book", HOLD, 0.8);
     return { light: "home", dof: 0.04, focus: h.card.p, cam,
-      people: [P("mom", Mo, "smile", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
+      people: [P("mom", Mo, "smile", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips, fg: [fgAt(cam, "books", 2.85, -0.45, 0.4)],
       subjects: [["the mother", head(Mo), 0.25], ["the scrapbook", h.card.p, 0.05]] }; },
   // and went to school for show-and-tell.: a boy (orange sweater) in front of the blackboard holds the scrapbook up to the class
   show: (s, f) => { const K = R(0.0, 0, 2.7);
@@ -342,7 +342,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   huddle: (s, f) => { const A0 = R(0.0, 0, 2.0), B0 = R(-0.5, 0, 1.75), C0 = R(0.5, 0, 1.75);
     const cam = std(s, f, A0, 0.0, 3.9, 0.3);
     const h = heldT(cam, A0, "book", HOLD, 0.8);
-    return { light: "back", dof: 0.04, focus: h.card.p, cam,
+    return { light: "back", dof: 0.04, focus: h.card.p, cam, fg: [fgAt(cam, "books", 3.2, -0.4, 0.3), fgAt(cam, "books", 3.1, 0.8, -0.5)],
       people: [P("apprA", A0, "talk", 0, { heading: PI, hw: h.hw }), P("apprB", B0, "smile", 0, { side: { phase: 0, mirror: false, stand: true, point: add(h.card.p, -0.12, 0, 0) } }), P("apprC", C0, "smile", 0, { side: { phase: 0, mirror: true, stand: true, point: add(h.card.p, 0.12, 0, 0) } })], cards: [h.card], grips: h.grips,
       subjects: [["the appraiser", head(A0), 0.25], ["the scrapbook", h.card.p, 0.05]] }; },
   // and said $20,000 to $30,000.: at the table the appraiser tells the guest across it, the scrapbook open on the cloth between
@@ -388,7 +388,7 @@ const TRIM: Record<string, { dx?: number; dy?: number; sy?: number; z?: number; 
 /** `sy`: slide the whole picture DOWN by this fraction of the screen's height (the aim goes up), so the feet sit near 82-86 %
  *  and the bottom fifth is not bare floor (round 2, group 1). Added to the trims above. */
 const SY: Record<string, { sy: number; z?: number }> = { hookA: { sy: 0.05 }, hookB: { sy: 0.06 }, virg: { sy: 0.08 }, friends: { sy: 0.12, z: 0.95 }, papa: { sy: 0.05 },
-  checked: { sy: 0.12 }, said: { sy: 0.1 }, church: { sy: 0.07 }, yes: { sy: 0.1 }, back: { sy: 0.04 }, huddle: { sy: 0.06 }, end: { sy: 0.12, z: 0.8 } };
+  checked: { sy: 0.12 }, scrap: { sy: -0.06 }, said: { sy: 0.1 }, church: { sy: 0.07 }, yes: { sy: 0.1 }, back: { sy: 0.04 }, huddle: { sy: 0.06 }, end: { sy: 0.12, z: 0.8 } };
 const trim = (st: St3, g: string): St3 => { const t = TRIM[g] ?? {}, y = SY[g]; if (!TRIM[g] && !y) return st; const c = st.cam, r = camRight(c), dx = t.dx ?? 0;
   const fov = c.fov * (t.z ?? 1) * (y?.z ?? 1), d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]);
   const pos = add(c.pos, r[0] * dx, 0, r[2] * dx), look = add(c.look, r[0] * dx, (t.dy ?? 0) + (y ? y.sy * 2 * d * Math.tan((fov * PI) / 360) : 0), r[2] * dx);
