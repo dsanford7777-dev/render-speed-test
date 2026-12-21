@@ -13,7 +13,7 @@ import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { V3, FPS, SUN, groundY, SetKey } from "./place";
 import { buildRiver, buildLake, buildHall, buildVault, buildRoom, WaterSet, HallSet, VaultSet, RoomSet, HallKind, WATER, labelTex, labelTexX } from "./wsets";
-import { letterTex, newsTex, contractTex, reportTex, dollarTex } from "./spaint";
+import { letterTex, newsTex, contractTex, clauseTex, reportTex, dollarTex } from "./spaint";
 import type { St3, CardKind, Person3, Light } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
@@ -82,7 +82,7 @@ const SUc = 0.00216;
 const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
 
 /** papers people hold: a letter, a newspaper, the 1948 contract, the 1942 report, a dollar bill */
-export const CARD_SIZE: Record<CardKind, [number, number]> = { letter: [0.216, 0.279], news: [0.38, 0.49], contract: [0.216, 0.3], report: [0.18, 0.25], dollar: [0.156, 0.066], board: [0.6, 0.4], boardX: [0.6, 0.4] };
+export const CARD_SIZE: Record<CardKind, [number, number]> = { letter: [0.216, 0.279], news: [0.38, 0.49], contract: [0.216, 0.3], report: [0.18, 0.25], dollar: [0.156, 0.066], board: [0.6, 0.4], boardX: [0.6, 0.4], clause: [0.216, 0.3] };
 class CardPool {
   list: THREE.Mesh[] = [];
   constructor(root: THREE.Object3D, tex: THREE.Texture, n: number, w: number, h: number, layer: number) {
@@ -124,7 +124,7 @@ export class FwWorld {
     this.river = buildRiver(); this.lake = buildLake(); this.hall = buildHall(); this.vault = buildVault(); this.room = buildRoom();
     R.add(this.river.group, this.lake.group, this.hall.group, this.vault.group, this.room.group);
     { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 10; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
-    const tx: Record<CardKind, () => THREE.Texture> = { letter: letterTex, news: newsTex, contract: contractTex, report: reportTex, dollar: dollarTex, board: labelTex, boardX: labelTexX };
+    const tx: Record<CardKind, () => THREE.Texture> = { letter: letterTex, news: newsTex, contract: contractTex, report: reportTex, dollar: dollarTex, board: labelTex, boardX: labelTexX, clause: clauseTex };
     this.cards = Object.fromEntries((Object.keys(tx) as CardKind[]).map((k) => [k, new CardPool(R, tx[k](), 2, CARD_SIZE[k][0], CARD_SIZE[k][1], NOINK)])) as Record<CardKind, CardPool>;
   }
 

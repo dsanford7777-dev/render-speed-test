@@ -59,7 +59,7 @@ const poly = (g: CanvasRenderingContext2D, pts: [number, number][], sx: number, 
 /** CONAD's plotting board: blue-green plexiglass, a pale grid, North America drawn in white lines, yellow grease-pencil plots
  *  (small arrows with track lines) off the coasts; with `sleigh`, a red sleigh and eight reindeer drawn coming down from the
  *  top over Canada */
-export const boardTex = (sleigh: boolean, planes = false) => ctex("ndBoard" + (sleigh ? "S" : "") + (planes ? "P" : ""), 2048, 1024, (g, r) => {
+export const boardTex = (sleigh: boolean, planes = false, bare = false) => ctex("ndBoard" + (sleigh ? "S" : "") + (planes ? "P" : "") + (bare ? "B" : ""), 2048, 1024, (g, r) => {
   const gr = g.createLinearGradient(0, 0, 0, 1024); gr.addColorStop(0, "#1e4a5a"); gr.addColorStop(1, "#163a48"); g.fillStyle = gr; g.fillRect(0, 0, 2048, 1024);
   g.strokeStyle = "rgba(170,220,230,0.22)"; g.lineWidth = 2; for (let x = 0; x <= 2048; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 1024); g.stroke(); } for (let y = 0; y <= 1024; y += 64) { g.beginPath(); g.moveTo(0, y); g.lineTo(2048, y); g.stroke(); }
   g.fillStyle = "rgba(120,180,170,0.18)"; g.strokeStyle = "#e8f4f0"; g.lineWidth = 7;
@@ -68,10 +68,10 @@ export const boardTex = (sleigh: boolean, planes = false) => ctex("ndBoard" + (s
   const plot = (x: number, y: number, a: number, col = "#f2d040") => { g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 8; g.setLineDash([22, 14]);
     g.beginPath(); g.moveTo(x - Math.cos(a) * 170, y - Math.sin(a) * 170); g.lineTo(x, y); g.stroke(); g.setLineDash([]);
     g.beginPath(); g.moveTo(x + Math.cos(a) * 30, y + Math.sin(a) * 30); g.lineTo(x + Math.cos(a + 2.5) * 30, y + Math.sin(a + 2.5) * 30); g.lineTo(x + Math.cos(a - 2.5) * 30, y + Math.sin(a - 2.5) * 30); g.closePath(); g.fill(); };
-  if (!sleigh && !planes) { plot(1700, 640, 2.6); plot(300, 820, -0.5); plot(1560, 260, 2.2); plot(560, 160, 0.9); }
+  if (!sleigh && !planes && !bare) { plot(1700, 640, 2.6); plot(300, 820, -0.5); plot(1560, 260, 2.2); plot(560, 160, 0.9); }
   void r;
   // a Soviet raid (not on the sleigh board): three red plots coming in over the pole from the top edge, long tracks down to the heads
-  if (!sleigh && !planes) for (const [x, y0, y1] of [[640, 0, 420], [900, 0, 470], [1160, 0, 400]] as [number, number, number][]) { g.strokeStyle = g.fillStyle = "#e0332e"; g.lineWidth = 10; g.setLineDash([26, 16]);
+  if (!sleigh && !planes && !bare) for (const [x, y0, y1] of [[640, 0, 420], [900, 0, 470], [1160, 0, 400]] as [number, number, number][]) { g.strokeStyle = g.fillStyle = "#e0332e"; g.lineWidth = 10; g.setLineDash([26, 16]);
     g.beginPath(); g.moveTo(x, y0); g.lineTo(x, y1 - 30); g.stroke(); g.setLineDash([]);
     g.beginPath(); g.moveTo(x, y1 + 20); g.lineTo(x - 34, y1 - 34); g.lineTo(x + 34, y1 - 34); g.closePath(); g.fill(); }
   // the board is 5.8 x 2.9 m: 353 px a metre; X/Y turn metres from the board's middle (+ = screen left) and room height into pixels

@@ -59,8 +59,8 @@ export const OUT: Record<string, Who> = {
   rep1: who({ jacket: "#b89a62", pants: "#5a4a3a", boots: "#2a1e18", ...FED("#5a3a22"), skin: "#e8bc96", hair: "#3a2a1e", buttons: "#8a6a40", sleeve: "#b89a62", shirt: "#e8e2d4", tie: "#6a2a22" } as Outfit, 9007, "rep1"),
   rep2: who({ jacket: "#4a4a50", pants: "#3a3a40", boots: "#1e1e22", ...FED("#8a8a8e"), skin: "#c89470", hair: "#1e1a18", buttons: "#4a4a50", sleeve: "#4a4a50", shirt: "#f0ece2", tie: "#2a4a6a" } as Outfit, 9008, "rep2"),
   // 1958: an American general (grey hair, slate coat, peaked cap) and a Canadian air officer (darker blue-grey, moustache)
-  usgen: who({ jacket: "#4a5670", pants: "#434e66", boots: "#141418", hat: "visor", cap: "#434e66", band: "#1e1e22", skin: "#f0caa4", hair: "#9a968e", buttons: "#d8b84a", sleeve: "#4a5670", shirt: "#c8d4e4", tie: "#1e2230" } as Outfit, 9009, "usgen"),
-  rcaf: who({ jacket: "#2e3a58", pants: "#2a3450", boots: "#141418", hat: "visor", cap: "#2e3a58", band: "#1e1e22", skin: "#eec4a0", hair: "#5a3a24", moustache: "#5a3a24", buttons: "#d8b84a", sleeve: "#2e3a58", shirt: "#e8ecf2", tie: "#1e1e26" } as Outfit, 9010, "rcaf"),
+  usgen: who({ jacket: "#3c4a6c", pants: "#363f5c", boots: "#141418", hat: "visor", cap: "#363f5c", band: "#1e1e22", skin: "#f0caa4", hair: "#9a968e", buttons: "#d8b84a", sleeve: "#3c4a6c", shirt: "#c8d4e4", tie: "#1e2230", eagles: "#e8eaf0" } as Outfit, 9009, "usgen"),
+  rcaf: who({ jacket: "#7e92a8", pants: "#6c8096", boots: "#141418", hat: "visor", cap: "#6c8096", band: "#2a3a52", skin: "#eec4a0", hair: "#5a3a24", moustache: "#5a3a24", buttons: "#d8b84a", sleeve: "#7e92a8", shirt: "#e8ecf2", tie: "#1e1e26" } as Outfit, 9010, "rcaf"),
   // today's volunteers: a green sweater; a red Christmas sweater with glasses and white hair
   vol1: who(H({ jacket: "#2e7a4a", pants: "#3a3a40", boots: "#2a2a2e", hat: "hair", hair: "#6a3a22", browCol: "#4a2a18", dress: "#2e7a4a", skin: "#f2cca8", buttons: "#2e7a4a", shirt: "#f2eee4", sleeve: "#2e7a4a" }) as Outfit, 9011, "vol1"),
   vol2: who(H({ jacket: "#b8322a", pants: "#4a4038", boots: "#2a1e18", hat: "hair", hair: "#d8d4cc", browCol: "#a8a49c", skin: "#eec4a0", buttons: "#b8322a", shirt: "#f2eee4", sleeve: "#b8322a", glasses: true }) as Outfit, 9012, "vol2"),
@@ -155,7 +155,7 @@ export class HbWorld {
     if (set === "village") this.village.box.visible = light === "today";
     if (set === "room") { const kind = light as RoomKind; for (const [k, g] of Object.entries(this.room.dress)) g.visible = k === kind;
       this.room.plain.visible = true; this.room.homePic.visible = !st.noPic; this.room.officePic.visible = !st.noPic; this.room.tray.visible = !st.noTray; this.room.flag.visible = kind === "office" && !st.noFlag;
-      this.room.board.visible = kind === "ops" && !st.sleigh && !st.planes; this.room.boardS.visible = kind === "ops" && !!st.sleigh; this.room.boardP.visible = kind === "ops" && !!st.planes;
+      this.room.board.visible = kind === "ops" && !st.sleigh && !st.planes && !st.bare; this.room.boardS.visible = kind === "ops" && !!st.sleigh; this.room.boardP.visible = kind === "ops" && !!st.planes; this.room.boardB.visible = kind === "ops" && !!st.bare;
       this.room.desks.visible = !st.noDesk; if (st.noDesk) this.room.tray.visible = false;
       this.room.win.intensity = 6; this.room.lamp.intensity = 4; }
 
