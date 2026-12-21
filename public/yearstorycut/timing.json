@@ -652,191 +652,254 @@
    "id": 1,
    "g": "hook",
    "a": 0,
-   "b": 135,
+   "b": 41,
    "whip": false
   },
   {
    "id": 2,
+   "g": "hook2",
+   "a": 41,
+   "b": 135,
+   "whip": true
+  },
+  {
+   "id": 3,
    "g": "lists",
    "a": 135,
    "b": 235,
    "whip": true
   },
   {
-   "id": 3,
+   "id": 4,
    "g": "ask",
    "a": 235,
    "b": 326,
    "whip": true
   },
   {
-   "id": 4,
+   "id": 5,
    "g": "knk",
    "a": 326,
    "b": 456,
    "whip": true
   },
   {
-   "id": 5,
+   "id": 6,
    "g": "gmq",
    "a": 456,
    "b": 594,
-   "whip": true
+   "whip": false
   },
   {
-   "id": 6,
+   "id": 7,
    "g": "gta",
    "a": 594,
    "b": 700,
    "whip": true
   },
   {
-   "id": 7,
+   "id": 8,
    "g": "clq",
    "a": 700,
    "b": 873,
-   "whip": true
+   "whip": false
   },
   {
-   "id": 8,
+   "id": 9,
    "g": "cn",
    "a": 873,
    "b": 1019,
    "whip": true
   },
   {
-   "id": 9,
+   "id": 10,
    "g": "gpq",
    "a": 1019,
    "b": 1111,
-   "whip": true
-  },
-  {
-   "id": 10,
-   "g": "gpq2",
-   "a": 1111,
-   "b": 1205,
-   "whip": true
+   "whip": false
   },
   {
    "id": 11,
-   "g": "hay",
-   "a": 1205,
-   "b": 1308,
-   "whip": true
+   "g": "gpq2",
+   "a": 1111,
+   "b": 1205,
+   "whip": false
   },
   {
    "id": 12,
+   "g": "hay",
+   "a": 1205,
+   "b": 1308,
+   "whip": false
+  },
+  {
+   "id": 13,
    "g": "grk",
    "a": 1308,
    "b": 1398,
    "whip": true
   },
   {
-   "id": 13,
+   "id": 14,
    "g": "end",
    "a": 1398,
    "b": 1517,
-   "whip": true
+   "whip": false
   }
  ],
  "labels": [
   {
-   "key": "n-hook0",
+   "key": "n-hook-claude",
    "kind": "tag",
    "text": "CLAUDE",
    "f0": 10,
-   "f1": 135
+   "f1": 41
   },
   {
-   "key": "n-hook1",
+   "key": "n-hook-gpt",
    "kind": "tag",
    "text": "GPT",
    "f0": 10,
-   "f1": 135
+   "f1": 41
   },
   {
-   "key": "n-hook2",
+   "key": "n-hook-grok",
    "kind": "tag",
    "text": "GROK",
    "f0": 10,
-   "f1": 135
+   "f1": 41
   },
   {
-   "key": "n-hook3",
+   "key": "n-hook-gemini",
    "kind": "tag",
    "text": "GEMINI",
    "f0": 10,
-   "f1": 135
+   "f1": 41
   },
   {
-   "key": "f-32",
+   "key": "s-32",
    "kind": "stamp",
    "text": "32 STORIES",
    "f0": 43,
    "f1": 135
   },
   {
-   "key": "t-gm0",
+   "key": "p-lists",
+   "kind": "pill",
+   "text": "6 YEAR-END LISTS",
+   "f0": 172,
+   "f1": 235
+  },
+  {
+   "key": "n-ask-claude",
    "kind": "tag",
-   "text": "GEMINI 4 HYDROGEN",
-   "f0": 326,
+   "text": "CLAUDE",
+   "f0": 243,
+   "f1": 326
+  },
+  {
+   "key": "n-ask-gpt",
+   "kind": "tag",
+   "text": "GPT",
+   "f0": 243,
+   "f1": 326
+  },
+  {
+   "key": "n-ask-grok",
+   "kind": "tag",
+   "text": "GROK",
+   "f0": 243,
+   "f1": 326
+  },
+  {
+   "key": "n-ask-gemini",
+   "kind": "tag",
+   "text": "GEMINI",
+   "f0": 243,
+   "f1": 326
+  },
+  {
+   "key": "n-knk-gemini",
+   "kind": "tag",
+   "text": "GEMINI",
+   "f0": 334,
    "f1": 456
   },
   {
-   "key": "s-gm",
+   "key": "s-33",
    "kind": "stamp",
    "text": "3 OF 3",
    "f0": 353,
    "f1": 456
   },
   {
-   "key": "t-cl0",
+   "key": "n-gmq-gemini",
    "kind": "tag",
-   "text": "CLAUDE HAIKU 5.5",
-   "f0": 594,
+   "text": "GEMINI",
+   "f0": 464,
+   "f1": 594
+  },
+  {
+   "key": "n-gta-claude",
+   "kind": "tag",
+   "text": "CLAUDE",
+   "f0": 602,
    "f1": 700
   },
   {
-   "key": "s-cl",
+   "key": "s-23",
    "kind": "stamp",
    "text": "2 OF 3",
    "f0": 610,
    "f1": 700
   },
   {
-   "key": "t-cna",
+   "key": "n-clq-claude",
+   "kind": "tag",
+   "text": "CLAUDE",
+   "f0": 708,
+   "f1": 873
+  },
+  {
+   "key": "n-cn-gpt",
    "kind": "tag",
    "text": "GPT",
-   "f0": 873,
+   "f0": 881,
    "f1": 1019
   },
   {
-   "key": "t-cnb",
+   "key": "n-cn-grok",
    "kind": "tag",
    "text": "GROK",
-   "f0": 873,
+   "f0": 881,
    "f1": 1019
   },
   {
-   "key": "p-first",
-   "kind": "pill",
-   "text": "FIRST ANSWERS",
-   "f0": 879,
-   "f1": 1019
-  },
-  {
-   "key": "t-gp",
+   "key": "n-gpq-gpt",
    "kind": "tag",
-   "text": "GPT-6.1 TERRA",
-   "f0": 1019,
+   "text": "GPT",
+   "f0": 1027,
    "f1": 1111
   },
   {
-   "key": "t-gk",
+   "key": "n-gpq2-gpt",
    "kind": "tag",
-   "text": "GROK 4.7",
-   "f0": 1308,
+   "text": "GPT",
+   "f0": 1119,
+   "f1": 1205
+  },
+  {
+   "key": "n-hay-gpt",
+   "kind": "tag",
+   "text": "GPT",
+   "f0": 1213,
+   "f1": 1308
+  },
+  {
+   "key": "n-grk-grok",
+   "kind": "tag",
+   "text": "GROK",
+   "f0": 1316,
    "f1": 1398
   }
  ]

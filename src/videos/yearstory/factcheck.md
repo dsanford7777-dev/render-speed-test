@@ -30,3 +30,28 @@ story-2026/sources/. Line-by-line sources: claims.md in this folder. Boards that
 | GEMINI 4 HYDROGEN | verified | model name |
 | CLAUDE HAIKU 5.5 | verified | model name |
 | 10 OF 12 | verified | matters_most_in_2036 = ai_year in 10 of 12 |
+| 12 ANSWERS | verified | summary.json: 4 models x 3 tries, 12 valid |
+| 6 YEAR-END LISTS | verified | stories.json "lists": Wikipedia, CNN, Google, Onclusive, AFP, TIME (Wikipedia's two articles count as one publisher) |
+| each story on 2+ | verified | the sheet's rule: every story named by at least 2 publishers (README-story.md) |
+| 90 FACTS | verified | stories.json: 90 facts |
+| 199 source passages | verified | check_story.py: 199 passages found word for word in sources/ |
+| 5-4-3-2-1 | verified | story_read.py tally: 5 points for a number one down to 1 for a number 5 |
+| points, no. 1 to no. 5 | verified | story_read.py tally |
+| 5 POINTS EACH | verified | tally of first answers: maduro_capture 5, us_midterms 5, ai_year 5 |
+| first answers | verified | points use try 1 of each AI (story_read.py) |
+| 13,423 CASES | verified | stories.json ebola: "13,423 confirmed cases" by December 16 |
+| 6,714 DEATHS | verified | stories.json ebola: "6,714 confirmed deaths" |
+| 200+ CITIES | verified | stories.json iran_protests: "more than 200 cities" |
+| 31 OF 31 PROVINCES | verified | stories.json iran_protests: "in all 31 provinces" |
+| 3,117 | verified | stories.json iran_protests: "Iran's government reported 3,117 deaths" |
+| the government's count | verified | same |
+| 43,000+ | verified | stories.json iran_protests: a rights group's estimate of at least 43,000 (claims.md) |
+| a rights group's estimate | verified | same |
+| 28 FEBRUARY | verified | stories.json iran_war: "On February 28 the United States and Israel began hundreds of air strikes on Iran" |
+| U.S. and Israeli strikes | verified | same |
+| ABOUT 25% | verified | stories.json iran_war: Hormuz "had carried about 25% of the world's seaborne oil" |
+| of seaborne oil | verified | same |
+| 3 NOVEMBER | verified | stories.json us_midterms: "the elections of November 3" |
+| House and Senate | verified | stories.json us_midterms: Democrats won majorities in both the House and the Senate |
+| FULL DISCLOSURE | verified | README-story.md: Claude is one of the four judges |
+| Claude is a judge | verified | summary.json: anthropic:claude-haiku-5-5 is a judge |

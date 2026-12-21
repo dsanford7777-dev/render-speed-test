@@ -18,7 +18,7 @@ import { puffTex } from "../frozen/paint";
 import { V3, FPS, SUN as SUN_DAY, FZ, DEPTS, BLD, JAIL, RACK } from "./place";
 import { buildTown, TownSet, groundY } from "./ssets";
 import { mealTex, noteTex, priceTex, welcomeTex, noticeTex, bannerTex, boardTex, plateTex, bidTex, fileTex, cupTex, Town } from "./spaint";
-import type { St3, Person3 } from "./story";
+import type { St3, Person3, Card } from "./story";
 import { ITEMS, CAPTION_MUTE, NOTICES } from "./story";
 import { words } from "./timeline";
 type Light = St3["light"];
@@ -54,7 +54,7 @@ const who = (o: Outfit, seed: number, key: string): Who => ({ o, seed, key });
 const BASE = (jacket: string, extra: Partial<Outfit> = {}): Outfit => ({ jacket, pants: "#3a3f52", boots: "#2a2420", hat: "hair", hair: "#3a2a20", buttons: jacket, skin: "#f0d2b0", ...extra });
 export const OUT: Record<string, Who> = {
   // Ash, fire: a red turnout coat, a yellow helmet
-  ash: who(BASE("#c8342c", { pants: "#2c2c34", hat: "hardhat", cap: "#f0c02a", buttons: "#f0c02a", skin: "#e8c4a0" }), 901, "ash"),
+  ash: who(BASE("#c8342c", { pants: "#2c2c34", hat: "hardhat", cap: "#b8231c", buttons: "#f0c02a", skin: "#e8c4a0" }), 901, "ash"),
   // Briggs, police: dark blue, a peaked cap, brass buttons
   briggs: who(BASE("#27355c", { pants: "#1f2a48", hat: "visor", cap: "#1f2a48", band: "#27355c", buttons: "#d8b04a", skin: "#b8805a", moustache: "#2a1e18" }), 902, "briggs"),
   // Cora, streets and sanitation: a hi-vis jacket, a cap
@@ -62,7 +62,7 @@ export const OUT: Record<string, Who> = {
   // Dewey, library: a green cardigan, spectacles, grey hair
   dewey: who(BASE("#3f6a4a", { pants: "#5a4a3a", hair: "#b8b2a8", glasses: true, shirt: "#f2ead8", skin: "#f2d4b4" }), 904, "dewey"),
   // Ellis, the grocer: a green shop coat over a white shirt
-  ellis: who(BASE("#2f8a52", { pants: "#3a3a44", shirt: "#f6f2e8", hair: "#5a3a24", skin: "#f0d2b0", build: "stout" }), 905, "ellis"),
+  ellis: who(BASE("#9a2a2a", { pants: "#3a3a44", shirt: "#f6f2e8", hair: "#5a3a24", skin: "#f0d2b0", build: "stout" }), 905, "ellis"),
   // Faye, courthouse: a judge's black robe, a white collar
   faye: who(BASE("#1c1c22", { pants: "#1c1c22", dress: "#1c1c22", shirt: "#f6f2e8", hair: "#8a8480", skin: "#eec6a2" }), 906, "faye"),
   // Gus, gas station: blue coveralls, a red cap
@@ -74,16 +74,18 @@ export const OUT: Record<string, Who> = {
   // June, town hall (the mayor): a plum suit, a gold sash at the waist
   june: who(BASE("#6a3a6a", { pants: "#6a3a6a", dress: "#6a3a6a", sash: "#d8b04a", shirt: "#f6f2e8", hair: "#c9a050", skin: "#f2d4b4" }), 910, "june"),
   // the channel host on the subscribe card: nobody else in the town looks like this
-  host: who(BASE("#e0602a", { pants: "#2a2a34", hat: "cap", cap: "#16121a", hair: "#1a1414", skin: "#c68a5e", shirt: "#f6f2e8" }), 911, "host"),
+  host: who(BASE("#5b3fd0", { pants: "#2a2a34", hat: "cap", cap: "#16121a", hair: "#1a1414", skin: "#c68a5e", shirt: "#f6f2e8" }), 911, "host"),
   // the four AIs as people, in their own colours (the same looks as the football set's AI hosts)
   claude: who(BASE("#d97745", { shirt: "#f6f2e8", hair: "#5a3a24" }), 951, "claude"),
   gpt: who(BASE("#12a37f", { shirt: "#f6f2e8", hair: "#1a1414", skin: "#c99a6c" }), 952, "gpt"),
-  grok: who(BASE("#22222a", { shirt: "#f6f2e8", hair: "#8a8480", glasses: true }), 953, "grok"),
+  grok: who(BASE("#22222a", { shirt: "#f6f2e8", hair: "#ece8e0" }), 953, "grok"),
   gemini: who(BASE("#3f7fe8", { shirt: "#f6f2e8", hair: "#c9a050", skin: "#e2b48c" }), 954, "gemini"),
   man: who(BASE("#5a5a5a"), 999, "man"),
 };
 // nobody carries the "nervous" sweat drop; brows sit under every cap
-for (const w of Object.values(OUT)) { w.o.noDrop = true; if (w.o.hat === "cap" || w.o.hat === "visor") w.o.browLow = true; if (w.o.hat && w.o.hat !== "hair") w.o.browUnderBrim = true; }
+for (const w of Object.values(OUT)) { w.o.noDrop = true; if (w.o.hat === "cap" || w.o.hat === "visor") w.o.browLow = true; if (w.o.hat && w.o.hat !== "hair") w.o.browUnderBrim = true;
+  // a hairline above the brows, never brows painted on the fringe (Sixth Sinks; contact review round 3)
+  if (w.o.hat === "hair") { w.o.hairTop = 0.3; w.o.noParting = true; w.o.browY = 17; } }
 
 const SUc = 0.00216;
 const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
@@ -119,7 +121,7 @@ export class SdWorld {
   private hemi: THREE.HemisphereLight; private sun: THREE.DirectionalLight;
   private fog = new THREE.Fog("#2a2024", 80, 600); private bg = new THREE.Color();
   private town: TownSet; private grass: Grass;
-  private cards: Record<string, CardPool> = {}; private bars: BarPool;
+  private cards: Record<string, CardPool> = {}; private bars: BarPool; private grips: THREE.Mesh[] = [];
   private puffs: THREE.Sprite[] = [];
   private labels = ITEMS().filter((i) => i.kind !== "chips" && i.kind !== "tag") as QaLabel[]; private echoes = labelEchoes(ITEMS().filter((i) => i.kind !== "chips" && i.kind !== "tag") as QaLabel[], words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
@@ -200,7 +202,16 @@ export class SdWorld {
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
     const lightA = Math.round(Math.atan2(-sunDir.y, sunDir.dot(right)) / (Math.PI / 4)) * (Math.PI / 4);
     const blink = (seed: number) => { const n2 = Math.floor((t + seed * 0.37) / 2.3), ph = (t + seed * 0.37) - n2 * 2.3; return ph < 0.13 ? 1 : 0; };
-    const people = (st.people ?? []).map((q0) => { const w = OUT[q0.who] ?? OUT.man; return { q: w.o.moustache && q0.expr === "shock" ? { ...q0, expr: "nervous" as const } : q0, w }; });
+    // hands on the held card's two side edges as this camera sees it (cards always face the lens), so the arms end on the card
+    const camR = new THREE.Vector3(1, 0, 0).applyQuaternion(cam.quaternion);
+    const CW = (k: string) => k.startsWith("p:") ? 0.84 : k === "bid" ? 0.5 : k === "file" ? 0.42 : k === "cup" ? 0.4 : k === "meal" ? 0.34 : 0.36;
+    const grip = (q0: Person3): Person3 => { if (!q0.hw?.length || !st.cards?.length) return q0;
+      const mx = q0.hw.reduce((a, h) => a + h[0], 0) / q0.hw.length, my = q0.hw.reduce((a, h) => a + h[1], 0) / q0.hw.length, mz = q0.hw.reduce((a, h) => a + h[2], 0) / q0.hw.length;
+      let best: Card | null = null, bd = 0.9; for (const c of st.cards) { const d = Math.hypot(c.p[0] - mx, c.p[1] - my, c.p[2] - mz); if (d < bd) { bd = d; best = c; } }
+      if (!best) return q0; const e = (CW(best.kind) / 2 - 0.01) * best.s, cp = best.p;
+      const at = (sg: number): V3 => [cp[0] + camR.x * e * sg, cp[1] - 0.03 * best!.s, cp[2] + camR.z * e * sg];
+      return { ...q0, hw: [at(1), at(-1)] }; };
+    const people = (st.people ?? []).map((q0) => { const w = OUT[q0.who] ?? OUT.man, q1 = grip(q0); return { q: w.o.moustache && q1.expr === "shock" ? { ...q1, expr: "nervous" as const } : q1, w }; });
     this.lastPeople = people.map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: q.p, low: !!q.low, extra: !!q.extra || !!q.side, s: q.s ?? 1, mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry }));
     let ai = 0;
     for (const { q, w } of people) {
@@ -234,6 +245,11 @@ export class SdWorld {
       act.caster.rotation.set(0, Math.atan2(sunDir.x, sunDir.z), 0);
     }
     for (let i = ai; i < this.actors.length; i++) this.actors[i].mesh.visible = this.actors[i].caster.visible = false;
+    // ---- grips: an ink dot on each edge of a held card, in front of it, where the arm ends (Crater review 1: a held paper
+    // gets hands you can see; the arms drawn behind the card alone read as no hands) ----
+    { if (!this.grips.length) { const gm = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 16; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm); m.visible = false; m.layers.set(NOINK); m.renderOrder = 7; this.root.add(m); this.grips.push(m); } }
+      const gp: V3[] = []; for (const { q } of people) if (q.hw?.length) gp.push(...q.hw);
+      this.grips.forEach((m, i) => { const q = gp[i]; m.visible = !!q; if (!q) return; m.position.set(...q); m.quaternion.copy(cam.quaternion); m.translateZ(0.03); m.scale.setScalar(0.034); }); }
     // ---- contact shadows ----
     const cc = "#4a4436";
     let fi = 0;

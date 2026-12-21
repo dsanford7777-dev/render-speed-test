@@ -2027,291 +2027,312 @@
    "id": 1,
    "g": "hook",
    "a": 0,
-   "b": 87,
+   "b": 46,
    "whip": false
   },
   {
    "id": 2,
+   "g": "hook2",
+   "a": 46,
+   "b": 87,
+   "whip": true
+  },
+  {
+   "id": 3,
    "g": "hQ",
    "a": 87,
    "b": 195,
    "whip": true
   },
   {
-   "id": 3,
+   "id": 4,
    "g": "h12",
    "a": 195,
    "b": 295,
    "whip": true
   },
   {
-   "id": 4,
+   "id": 5,
    "g": "hSame",
    "a": 295,
    "b": 361,
-   "whip": true
-  },
-  {
-   "id": 5,
-   "g": "sheet",
-   "a": 361,
-   "b": 459,
-   "whip": true
+   "whip": false
   },
   {
    "id": 6,
+   "g": "sheet",
+   "a": 361,
+   "b": 459,
+   "whip": false
+  },
+  {
+   "id": 7,
    "g": "lists",
    "a": 459,
    "b": 566,
    "whip": true
   },
   {
-   "id": 7,
+   "id": 8,
    "g": "lists2",
    "a": 566,
    "b": 662,
-   "whip": true
+   "whip": false
   },
   {
-   "id": 8,
+   "id": 9,
    "g": "ask",
    "a": 662,
    "b": 783,
    "whip": true
   },
   {
-   "id": 9,
+   "id": 10,
    "g": "pts",
    "a": 783,
    "b": 942,
    "whip": true
   },
   {
-   "id": 10,
+   "id": 11,
    "g": "tie",
    "a": 942,
+   "b": 1011,
+   "whip": true
+  },
+  {
+   "id": 12,
+   "g": "tieV",
+   "a": 1011,
    "b": 1072,
    "whip": true
   },
   {
-   "id": 11,
+   "id": 13,
    "g": "tieM",
    "a": 1072,
    "b": 1143,
    "whip": true
   },
   {
-   "id": 12,
+   "id": 14,
    "g": "later",
    "a": 1143,
+   "b": 1190,
+   "whip": true
+  },
+  {
+   "id": 15,
+   "g": "hallW",
+   "a": 1190,
    "b": 1231,
    "whip": true
   },
   {
-   "id": 13,
+   "id": 16,
    "g": "p3",
    "a": 1231,
    "b": 1316,
    "whip": false
   },
   {
-   "id": 14,
+   "id": 17,
    "g": "ebn",
    "a": 1316,
    "b": 1479,
-   "whip": true
+   "whip": false
   },
   {
-   "id": 15,
+   "id": 18,
    "g": "gq3",
    "a": 1479,
    "b": 1575,
    "whip": true
   },
   {
-   "id": 16,
+   "id": 19,
    "g": "gq3b",
    "a": 1575,
    "b": 1661,
-   "whip": true
+   "whip": false
   },
   {
-   "id": 17,
+   "id": 20,
    "g": "p2",
    "a": 1661,
    "b": 1745,
    "whip": false
   },
   {
-   "id": 18,
+   "id": 21,
    "g": "irn",
    "a": 1745,
    "b": 1839,
    "whip": true
   },
   {
-   "id": 19,
+   "id": 22,
    "g": "toll",
    "a": 1839,
    "b": 1940,
    "whip": true
   },
   {
-   "id": 20,
+   "id": 23,
    "g": "toll2",
    "a": 1940,
    "b": 2034,
    "whip": true
   },
   {
-   "id": 21,
+   "id": 24,
    "g": "r2",
    "a": 2034,
    "b": 2104,
    "whip": true
   },
   {
-   "id": 22,
+   "id": 25,
    "g": "n1",
    "a": 2104,
    "b": 2214,
    "whip": false
   },
   {
-   "id": 23,
+   "id": 26,
    "g": "war",
    "a": 2214,
-   "b": 2294,
-   "whip": true
+   "b": 2258,
+   "whip": false
   },
   {
-   "id": 24,
+   "id": 27,
    "g": "feb",
-   "a": 2294,
+   "a": 2258,
    "b": 2411,
    "whip": true
   },
   {
-   "id": 25,
+   "id": 28,
    "g": "hz",
    "a": 2411,
    "b": 2537,
    "whip": true
   },
   {
-   "id": 26,
+   "id": 29,
    "g": "hz2",
    "a": 2537,
    "b": 2616,
-   "whip": true
+   "whip": false
   },
   {
-   "id": 27,
+   "id": 30,
    "g": "grq",
    "a": 2616,
    "b": 2672,
    "whip": true
   },
   {
-   "id": 28,
+   "id": 31,
    "g": "grq2",
    "a": 2672,
    "b": 2763,
-   "whip": true
+   "whip": false
   },
   {
-   "id": 29,
+   "id": 32,
    "g": "against",
    "a": 2763,
    "b": 2861,
    "whip": true
   },
   {
-   "id": 30,
+   "id": 33,
    "g": "gmq",
    "a": 2861,
    "b": 2935,
    "whip": true
   },
   {
-   "id": 31,
+   "id": 34,
    "g": "gmq2",
    "a": 2935,
    "b": 3101,
-   "whip": true
+   "whip": false
   },
   {
-   "id": 32,
+   "id": 35,
    "g": "clq",
    "a": 3101,
    "b": 3210,
    "whip": true
   },
   {
-   "id": 33,
+   "id": 36,
    "g": "cut",
    "a": 3210,
    "b": 3353,
    "whip": false
   },
   {
-   "id": 34,
+   "id": 37,
    "g": "mid",
    "a": 3353,
    "b": 3491,
    "whip": true
   },
   {
-   "id": 35,
+   "id": 38,
    "g": "gmid",
    "a": 3491,
    "b": 3596,
    "whip": true
   },
   {
-   "id": 36,
+   "id": 39,
    "g": "q36",
    "a": 3596,
    "b": 3701,
    "whip": false
   },
   {
-   "id": 37,
+   "id": 40,
    "g": "ai10",
    "a": 3701,
    "b": 3800,
    "whip": true
   },
   {
-   "id": 38,
+   "id": 41,
    "g": "disc",
    "a": 3800,
    "b": 3872,
    "whip": true
   },
   {
-   "id": 39,
-   "g": "sheet8",
+   "id": 42,
+   "g": "disc2",
    "a": 3872,
-   "b": 3987,
-   "whip": true
+   "b": 3946,
+   "whip": false
   },
   {
-   "id": 40,
+   "id": 43,
+   "g": "sheet8",
+   "a": 3946,
+   "b": 3987,
+   "whip": false
+  },
+  {
+   "id": 44,
    "g": "endAll",
    "a": 3987,
-   "b": 4045,
-   "whip": true
-  },
-  {
-   "id": 41,
-   "g": "end1",
-   "a": 4045,
    "b": 4104,
    "whip": true
   },
   {
-   "id": 42,
+   "id": 45,
    "g": "end",
    "a": 4104,
    "b": 4212,
@@ -2320,74 +2341,151 @@
  ],
  "labels": [
   {
-   "key": "n-hook0",
+   "key": "n-hook-claude",
    "kind": "tag",
    "text": "CLAUDE",
    "f0": 0,
-   "f1": 87
+   "f1": 46
   },
   {
-   "key": "n-hook1",
+   "key": "n-hook-gpt",
    "kind": "tag",
    "text": "GPT",
    "f0": 0,
-   "f1": 87
+   "f1": 46
   },
   {
-   "key": "n-hook2",
+   "key": "n-hook-grok",
    "kind": "tag",
    "text": "GROK",
    "f0": 0,
-   "f1": 87
+   "f1": 46
   },
   {
-   "key": "n-hook3",
+   "key": "n-hook-gemini",
    "kind": "tag",
    "text": "GEMINI",
    "f0": 0,
-   "f1": 87
+   "f1": 46
   },
   {
-   "key": "f-32",
+   "key": "s-32",
    "kind": "stamp",
    "text": "32 STORIES",
    "f0": 48,
    "f1": 87
   },
   {
-   "key": "n-same0",
+   "key": "n-hook2-claude",
    "kind": "tag",
    "text": "CLAUDE",
-   "f0": 295,
+   "f0": 54,
+   "f1": 87
+  },
+  {
+   "key": "s-12a",
+   "kind": "stamp",
+   "text": "12 ANSWERS",
+   "f0": 268,
+   "f1": 295
+  },
+  {
+   "key": "n-hSame-claude",
+   "kind": "tag",
+   "text": "CLAUDE",
+   "f0": 303,
    "f1": 361
   },
   {
-   "key": "n-same1",
+   "key": "n-hSame-gpt",
    "kind": "tag",
    "text": "GPT",
-   "f0": 295,
+   "f0": 303,
    "f1": 361
   },
   {
-   "key": "n-same2",
+   "key": "n-hSame-grok",
    "kind": "tag",
    "text": "GROK",
-   "f0": 295,
+   "f0": 303,
    "f1": 361
   },
   {
-   "key": "n-same3",
+   "key": "n-hSame-gemini",
    "kind": "tag",
    "text": "GEMINI",
-   "f0": 295,
+   "f0": 303,
    "f1": 361
   },
   {
-   "key": "f-32b",
-   "kind": "pill",
-   "text": "32 STORIES",
-   "f0": 428,
+   "key": "n-sheet-claude",
+   "kind": "tag",
+   "text": "CLAUDE",
+   "f0": 369,
    "f1": 459
+  },
+  {
+   "key": "n-sheet-gpt",
+   "kind": "tag",
+   "text": "GPT",
+   "f0": 369,
+   "f1": 459
+  },
+  {
+   "key": "n-sheet-grok",
+   "kind": "tag",
+   "text": "GROK",
+   "f0": 369,
+   "f1": 459
+  },
+  {
+   "key": "n-sheet-gemini",
+   "kind": "tag",
+   "text": "GEMINI",
+   "f0": 369,
+   "f1": 459
+  },
+  {
+   "key": "p-lists",
+   "kind": "pill",
+   "text": "6 YEAR-END LISTS",
+   "f0": 501,
+   "f1": 566
+  },
+  {
+   "key": "p-facts",
+   "kind": "pill",
+   "text": "90 FACTS",
+   "f0": 574,
+   "f1": 662
+  },
+  {
+   "key": "n-ask-gpt",
+   "kind": "tag",
+   "text": "GPT",
+   "f0": 670,
+   "f1": 783
+  },
+  {
+   "key": "n-ask-grok",
+   "kind": "tag",
+   "text": "GROK",
+   "f0": 670,
+   "f1": 783
+  },
+  {
+   "key": "p-pts",
+   "kind": "pill",
+   "text": "5-4-3-2-1",
+   "f0": 827,
+   "f1": 942
+  },
+  {
+   "key": "p-tie",
+   "kind": "pill",
+   "text": "5 POINTS EACH",
+   "f0": 992,
+   "f1": 1011
   },
   {
    "key": "x3",
@@ -2397,11 +2495,32 @@
    "f1": 1316
   },
   {
-   "key": "t-gq",
+   "key": "s-cases",
+   "kind": "stamp",
+   "text": "13,423 CASES",
+   "f0": 1322,
+   "f1": 1391
+  },
+  {
+   "key": "s-deaths",
+   "kind": "stamp",
+   "text": "6,714 DEATHS",
+   "f0": 1391,
+   "f1": 1479
+  },
+  {
+   "key": "n-gq3-gpt",
    "kind": "tag",
-   "text": "GPT-6.1 TERRA",
-   "f0": 1479,
+   "text": "GPT",
+   "f0": 1487,
    "f1": 1575
+  },
+  {
+   "key": "n-gq3b-gpt",
+   "kind": "tag",
+   "text": "GPT",
+   "f0": 1583,
+   "f1": 1661
   },
   {
    "key": "x2",
@@ -2411,46 +2530,46 @@
    "f1": 1745
   },
   {
-   "key": "t-r2a",
+   "key": "s-200",
+   "kind": "stamp",
+   "text": "200+ CITIES",
+   "f0": 1754,
+   "f1": 1798
+  },
+  {
+   "key": "s-31",
+   "kind": "stamp",
+   "text": "31 OF 31 PROVINCES",
+   "f0": 1798,
+   "f1": 1839
+  },
+  {
+   "key": "p-gov",
+   "kind": "pill",
+   "text": "3,117",
+   "f0": 1870,
+   "f1": 1940
+  },
+  {
+   "key": "p-ngo",
+   "kind": "pill",
+   "text": "43,000+",
+   "f0": 1993,
+   "f1": 2034
+  },
+  {
+   "key": "n-r2-claude",
    "kind": "tag",
    "text": "CLAUDE",
-   "f0": 2034,
+   "f0": 2042,
    "f1": 2104
   },
   {
-   "key": "t-r2b",
+   "key": "n-r2-gemini",
    "kind": "tag",
    "text": "GEMINI",
-   "f0": 2034,
+   "f0": 2042,
    "f1": 2104
-  },
-  {
-   "key": "n-n10",
-   "kind": "tag",
-   "text": "CLAUDE",
-   "f0": 2104,
-   "f1": 2214
-  },
-  {
-   "key": "n-n11",
-   "kind": "tag",
-   "text": "GPT",
-   "f0": 2104,
-   "f1": 2214
-  },
-  {
-   "key": "n-n12",
-   "kind": "tag",
-   "text": "GROK",
-   "f0": 2104,
-   "f1": 2214
-  },
-  {
-   "key": "n-n13",
-   "kind": "tag",
-   "text": "GEMINI",
-   "f0": 2104,
-   "f1": 2214
   },
   {
    "key": "s-12",
@@ -2463,148 +2582,169 @@
    "key": "x1",
    "kind": "pill",
    "text": "NUMBER 1",
-   "f0": 2214,
-   "f1": 2294
+   "f0": 2222,
+   "f1": 2258
   },
   {
-   "key": "t-gr",
+   "key": "p-feb",
+   "kind": "pill",
+   "text": "28 FEBRUARY",
+   "f0": 2264,
+   "f1": 2411
+  },
+  {
+   "key": "p-hz",
+   "kind": "pill",
+   "text": "ABOUT 25%",
+   "f0": 2482,
+   "f1": 2537
+  },
+  {
+   "key": "n-grq-grok",
    "kind": "tag",
-   "text": "GROK 4.7",
-   "f0": 2616,
+   "text": "GROK",
+   "f0": 2624,
    "f1": 2672
   },
   {
-   "key": "n-ag0",
-   "kind": "tag",
-   "text": "CLAUDE",
-   "f0": 2763,
-   "f1": 2861
-  },
-  {
-   "key": "n-ag1",
-   "kind": "tag",
-   "text": "GPT",
-   "f0": 2763,
-   "f1": 2861
-  },
-  {
-   "key": "n-ag2",
+   "key": "n-grq2-grok",
    "kind": "tag",
    "text": "GROK",
-   "f0": 2763,
+   "f0": 2680,
+   "f1": 2763
+  },
+  {
+   "key": "n-against-claude",
+   "kind": "tag",
+   "text": "CLAUDE",
+   "f0": 2771,
    "f1": 2861
   },
   {
-   "key": "n-ag3",
+   "key": "n-against-gpt",
+   "kind": "tag",
+   "text": "GPT",
+   "f0": 2771,
+   "f1": 2861
+  },
+  {
+   "key": "n-against-grok",
+   "kind": "tag",
+   "text": "GROK",
+   "f0": 2771,
+   "f1": 2861
+  },
+  {
+   "key": "n-against-gemini",
    "kind": "tag",
    "text": "GEMINI",
-   "f0": 2763,
+   "f0": 2771,
    "f1": 2861
   },
   {
-   "key": "t-gm",
+   "key": "n-gmq-gemini",
    "kind": "tag",
-   "text": "GEMINI 4 HYDROGEN",
-   "f0": 2861,
+   "text": "GEMINI",
+   "f0": 2869,
    "f1": 2935
   },
   {
-   "key": "t-cl",
+   "key": "n-gmq2-gemini",
    "kind": "tag",
-   "text": "CLAUDE HAIKU 5.5",
-   "f0": 3101,
+   "text": "GEMINI",
+   "f0": 2943,
+   "f1": 3101
+  },
+  {
+   "key": "n-clq-claude",
+   "kind": "tag",
+   "text": "CLAUDE",
+   "f0": 3109,
    "f1": 3210
   },
   {
-   "key": "t-cua",
+   "key": "n-cut-claude",
    "kind": "tag",
    "text": "CLAUDE",
-   "f0": 3210,
+   "f0": 3218,
    "f1": 3353
   },
   {
-   "key": "t-cub",
+   "key": "n-cut-gemini",
    "kind": "tag",
    "text": "GEMINI",
-   "f0": 3210,
+   "f0": 3218,
    "f1": 3353
   },
   {
-   "key": "t-gm2",
+   "key": "p-mid",
+   "kind": "pill",
+   "text": "3 NOVEMBER",
+   "f0": 3359,
+   "f1": 3491
+  },
+  {
+   "key": "n-gmid-gemini",
    "kind": "tag",
-   "text": "GEMINI 4 HYDROGEN",
-   "f0": 3491,
+   "text": "GEMINI",
+   "f0": 3499,
    "f1": 3596
-  },
-  {
-   "key": "n-a100",
-   "kind": "tag",
-   "text": "CLAUDE",
-   "f0": 3701,
-   "f1": 3800
-  },
-  {
-   "key": "n-a101",
-   "kind": "tag",
-   "text": "GPT",
-   "f0": 3701,
-   "f1": 3800
-  },
-  {
-   "key": "n-a102",
-   "kind": "tag",
-   "text": "GROK",
-   "f0": 3701,
-   "f1": 3800
-  },
-  {
-   "key": "n-a103",
-   "kind": "tag",
-   "text": "GEMINI",
-   "f0": 3701,
-   "f1": 3800
   },
   {
    "key": "s-10",
    "kind": "stamp",
    "text": "10 OF 12",
-   "f0": 3766,
+   "f0": 3703,
    "f1": 3800
   },
   {
-   "key": "t-cl8",
+   "key": "p-disc",
+   "kind": "pill",
+   "text": "FULL DISCLOSURE",
+   "f0": 3802,
+   "f1": 3872
+  },
+  {
+   "key": "n-disc2-claude",
    "kind": "tag",
-   "text": "CLAUDE HAIKU 5.5",
-   "f0": 3872,
+   "text": "CLAUDE",
+   "f0": 3880,
+   "f1": 3946
+  },
+  {
+   "key": "n-sheet8-claude",
+   "kind": "tag",
+   "text": "CLAUDE",
+   "f0": 3954,
    "f1": 3987
   },
   {
-   "key": "n-end0",
+   "key": "n-endAll-claude",
    "kind": "tag",
    "text": "CLAUDE",
-   "f0": 3987,
-   "f1": 4045
+   "f0": 3995,
+   "f1": 4104
   },
   {
-   "key": "n-end1",
+   "key": "n-endAll-gpt",
    "kind": "tag",
    "text": "GPT",
-   "f0": 3987,
-   "f1": 4045
+   "f0": 3995,
+   "f1": 4104
   },
   {
-   "key": "n-end2",
+   "key": "n-endAll-grok",
    "kind": "tag",
    "text": "GROK",
-   "f0": 3987,
-   "f1": 4045
+   "f0": 3995,
+   "f1": 4104
   },
   {
-   "key": "n-end3",
+   "key": "n-endAll-gemini",
    "kind": "tag",
    "text": "GEMINI",
-   "f0": 3987,
-   "f1": 4045
+   "f0": 3995,
+   "f1": 4104
   }
  ]
 }

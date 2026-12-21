@@ -9,6 +9,8 @@ story-2026/sources/. Line-by-line sources: claims.md in this folder. Boards that
 
 | Text | Status | Source |
 |---|---|---|
+| 6 YEAR-END LISTS | verified | stories.json "lists": Wikipedia, CNN, Google, Onclusive, AFP, TIME (Wikipedia's two articles count as one publisher) |
+| each story on 2+ | verified | the sheet's rule: every story named by at least 2 publishers (README-story.md) |
 | CLAUDE | verified | judge anthropic:claude-haiku-5-5 (summary.json) |
 | GPT | verified | judge kie:gpt-6-1-terra (summary.json) |
 | GROK | verified | judge kie:grok-4-7 (summary.json) |
