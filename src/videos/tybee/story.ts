@@ -256,24 +256,27 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       fg: [{ kind: "medal", p: md, yaw: PI, s: 3.1 }, plane("b47gear", PK)],
       wholes: B47KEYS(PK), likeOk: ["the bomber"],
       subjects: [["Richardson", head(R), 0.25], ["the general", head(Gn), 0.25]] }; },
-  // About 100 Navy men searched with hand-held sonar for nearly 10 weeks.: by day on the sound, three sailors at the rail of a
-  // grey Navy launch hold long sonar poles down into the water; more launches search behind
-  search: (s, f) => { const y = 0.84, z = 44.05, xs = [-3.6, -2.2, -0.8], wh = ["sail1", "sail2", "sail3"];
-    const tops = xs.map((x) => Co(x + 0.1, y + 1.05, z - 0.95));
-    const cam = move({ pos: Co(-0.2, 3.6, 35.0), look: Co(-2.5, 1.35, 44.2) }, { pos: Co(-0.4, 3.55, 35.3), look: Co(-2.5, 1.35, 44.2) }, f, s.a, s.b);
-    return { light: "coastD", dof: 0.02, focus: Co(-2.2, 1.8, z), cam,
-      people: xs.map((x, i) => P(wh[i], Co(x, y, z), "set", i === 1 ? 0 : 0.2 * (i - 1), { onBoard: true, headTilt: 0.12, hw: [tops[i], add(tops[i], 0, -0.26, 0)] })),
-      fg: [{ kind: "launch", p: Co(-1.2, 0, 45.6), yaw: PI / 2 }, ...tops.map((t) => ({ kind: "sonar", p: t })), { kind: "launch", p: Co(-38, 0, 150), yaw: 0.5 }, { kind: "launch", p: Co(42, 0, 205), yaw: -1.1 },
-        { kind: "ring", p: Co(-3.5, 0, 43.0), w: 0.9 }, { kind: "ring", p: Co(-0.7, 0, 43.0), w: 0.8 }],
+  // About 100 Navy men searched with hand-held sonar for nearly 10 weeks.: by day on the sound, seen from behind and beside the
+  // stern of a grey Navy launch: three sailors in profile stand along its near rail, one behind the other, each leaning toward the
+  // water with both hands on a long hand-held sonar pole that goes down past the rail into the sound; more launches search behind
+  search: (s, f) => { const y = 0.84, Lx = -1.5, Lz = 46, zs = [42.2, 44.0, 45.8], sx = Lx - 1.38, px = Lx - 1.98, wh = ["sail1", "sail2", "sail3"];
+    const cam = { ...move({ pos: Co(-5.5, 2.3, 37.4), look: Co(-2.5, 1.45, 44.4) }, { pos: Co(-5.2, 2.3, 38.0), look: Co(-2.5, 1.45, 44.4) }, f, s.a, s.b), fov: 50 };
+    const bob = (i: number) => 0.02 * Math.sin(f * 0.11 + i * 1.7);
+    return { light: "coastD", dof: 0.02, focus: Co(sx, 1.8, zs[1]), cam,
+      people: zs.map((z, i) => P(wh[i], Co(sx, y + bob(i), z), "set", 0, { onBoard: true, side: { phase: 0, mirror: true, stand: true, carry: Co(px, y + 1.18, z), carry2: Co(px, y + 0.9, z) } })),
+      fg: [{ kind: "launch", p: Co(Lx, 0, Lz), yaw: 0 }, ...zs.map((z) => ({ kind: "sonar", p: Co(px, y + 1.4, z) })), { kind: "launch", p: Co(-30, 0, 120), yaw: 0.3 }, { kind: "launch", p: Co(36, 0, 170), yaw: -0.9 },
+        ...zs.map((z) => ({ kind: "ring", p: Co(px, 0, z), w: 0.75 }))],
       crop: ["the launch"],
-      subjects: xs.map((x, i) => [`sailor ${i + 1}`, head(Co(x, y, z)), 0.25] as [string, V3, number]) }; },
-  // The bomb was declared irretrievably lost.: in the Air Force office (1958) an officer behind his desk holds up the report (pill APRIL 16, 1958 / irretrievably lost)
-  lost: (s, f) => { const O = Rm(-2.25, 0, 2.75);
-    const cam = { ...move({ pos: Rm(-2.2, 1.45, -0.75), look: Rm(-2.2, 1.12, 4) }, { pos: Rm(-2.2, 1.45, -0.5), look: Rm(-2.2, 1.12, 4) }, f, s.a, s.b), fov: 50 };
+      subjects: zs.map((z, i) => [`sailor ${i + 1}`, head(Co(sx, y, z), 1.55), 0.25] as [string, V3, number]) }; },
+  // The bomb was declared irretrievably lost.: in the Air Force office (1958), seen from above and close, an officer stands behind
+  // a kneehole desk holding up the report; the desk top with its papers and telephone fills the bottom of the picture, a U.S. flag
+  // on its staff beside him (pill APRIL 16, 1958 / irretrievably lost)
+  lost: (s, f) => { const O = Rm(-2.25, 0, 2.85);
+    const cam = { ...move({ pos: Rm(-2.0, 2.05, -0.2), look: Rm(-2.2, 1.02, 3.4) }, { pos: Rm(-2.0, 2.0, 0.1), look: Rm(-2.2, 1.02, 3.4) }, f, s.a, s.b), fov: 58 };
     const h = held(cam, O, "lost", 1.0);
     return { light: "af58", lampAt: Rm(-0.6, 3.0, 1.2), dof: 0.03, focus: head(O), cam,
       people: [P("afoff", O, "firm", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
-      fg: [{ kind: "desk", p: Rm(-2.2, 0, 2.05), w: 1.6 }],
+      fg: [{ kind: "odesk", p: Rm(-2.2, 0, 2.12), w: 1.5 }, { kind: "flag", p: Rm(-1.4, 0, 3.4), w: -1 }],
       wholes: [["the painting", Rm(-0.61, 1.65, 3.9), Rm(0.61, 2.49, 3.97)]],
       subjects: [["the officer", head(O), 0.25], ["the report", h.card.p, 0.05]] }; },
   // It's probably buried up to 15 feet in silt.: the cut-away again, low from the other side: the bomb's blunt nose half sunk in
@@ -308,15 +311,18 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       fg: [{ kind: "board", p: bd, yaw: 0 }],
       wholes: [["the board", Rm(-1.28, 0, 2.8), Rm(0.38, 2.1, 3.25)]], likeOk: ["the board"],
       subjects: [["the officer", head(O), 0.25], ["the board", Rm(-0.45, 1.55, 2.84), 0.1]] }; },
-  // But in 1966, a Pentagon official wrote to Congress that it was a complete weapon, capsule and all.: the Pentagon office:
-  // the official behind his desk holds up his letter; then closer on him and the letter (pill COMPLETE WEAPON / 1966 Pentagon letter)
-  pent: (s, f) => { const O = Rm(0.35, 0, 2.75), cut = innerCuts("pent")[0], late = f >= cut;
-    const cam = late ? std({ a: cut, b: s.b }, f, O, -0.25, 3.2, 0.15, 1.24, 1.45) : std({ a: s.a, b: cut }, f, O, 0.35, 3.5, 0.3, 1.05, 1.45);
-    const h = held(cam, O, "letter66", late ? 1.02 : 0.95);
-    return { light: "pent", lampAt: Rm(0.3, 3.0, 1.0), closeup: late, dof: 0.03, focus: head(O), cam,
-      people: [P("howard", O, "set", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
-      fg: [{ kind: "desk", p: Rm(0.35, 0, 2.05), w: 1.6 }],
-      subjects: [["the official", head(O), 0.25], ["the letter", h.card.p, 0.05]] }; },
+  // But in 1966, a Pentagon official wrote to Congress that it was a complete weapon, capsule and all.: the Pentagon office from the
+  // side: the official sits in profile at a typing table, both hands on a manual typewriter, the letter rolled up in it, the
+  // bookcase wall behind; then closer on his face, his hands and the typed page (pill COMPLETE WEAPON / 1966 Pentagon letter)
+  pent: (s, f) => { const cut = innerCuts("pent")[0], late = f >= cut, X = 0.15, H = Rm(X, 0.47, 1.75), T = Rm(X, 0, 2.36), ty = 0.015 * Math.sin(f * 0.55);
+    const cam = late ? move({ pos: Rm(3.02, 1.4, 0.6), look: Rm(X, 1.2, 1.9), fov: 52 }, { pos: Rm(2.8, 1.4, 0.7), look: Rm(X, 1.2, 1.9), fov: 50 }, f, cut, s.b)
+      : move({ pos: Rm(3.02, 1.2, 0.25), look: Rm(X, 0.95, 1.97), fov: 62 }, { pos: Rm(2.9, 1.2, 0.35), look: Rm(X, 0.95, 1.97), fov: 60 }, f, s.a, cut);
+    const pg: Card = { kind: "letter66", p: Rm(X, 1.22, 2.46), spin: 0, s: late ? 1.5 : 1.15 };
+    return { light: "pent", lampAt: Rm(0.3, 3.0, 1.0), closeup: late, dof: 0.03, focus: late ? pg.p : head(H, 0.85), cam,
+      people: [P("howard", H, "set", 0, { side: { phase: 0, mirror: true, sit: true, carry: Rm(X, 1.22 + ty, 2.21), carry2: Rm(X, 1.22 - ty, 2.25) } })],
+      cards: [pg],
+      fg: [{ kind: "rug", p: Rm(X + 0.1, 0, 1.4), w: 2.6 }, { kind: "chair", p: Rm(X, 0, 1.62), yaw: PI }, { kind: "typer", p: T }],
+      subjects: [["the official", head(H, 0.85), 0.2], ["the letter", pg.p, 0.05]] }; },
   // He reportedly later said he'd been mistaken.: by the bookcase, seen from the side of the room, the official looks down,
   // sheepish, one hand rubbing the back of his neck
   mistaken: (s, f) => { const O = Rm(-1.35, 0, 2.55);
