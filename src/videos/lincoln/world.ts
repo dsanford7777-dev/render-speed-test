@@ -32,11 +32,12 @@ const LP: Record<Light, LightPreset> = {
   tombN: NIGHT, tombD: AUTUMN, today: { ...AUTUMN, lit: [1.26, 1.2, 1.1] },
   saloon: ROOMP("#e8c890", [1.12, 1.04, 0.92]), cell: ROOMP("#c8ccd4", [1.06, 1.06, 1.06]), court: ROOMP("#e0d8c4", [1.12, 1.08, 1.0]),
   cryptN: { ...ROOMP("#8a94b8", [0.92, 0.9, 1.0]), shade: [0.3, 0.3, 0.38], lift: [0.05, 0.05, 0.07], charTint: [0.96, 0.94, 1.0] },
+  cryptW: { ...ROOMP("#2a2a36", [0.2, 0.19, 0.24]), shade: [0.08, 0.08, 0.12], lift: [0.015, 0.015, 0.03], charTint: [0.95, 0.93, 1.0], hemiI: 0.14 },
   crypt: ROOMP("#e4e0d8", [1.14, 1.12, 1.08]), crypt01: ROOMP("#ecd8b0", [1.14, 1.08, 0.98]), parlor: ROOMP("#e8e0d0", [1.14, 1.1, 1.02]),
 };
 const LK: WorldLook = LOOK.day;
-const BG: Record<Light, string> = { tombN: "#1e2a4e", tombD: "#d4dae0", today: "#d4dae0", saloon: "#2a2420", cell: "#2a2420", court: "#2a2420", cryptN: "#1a1a22", crypt: "#2a2420", crypt01: "#2a2420", parlor: "#2a2420" };
-const SETOF: Record<Light, SetKey> = { tombN: "tomb", tombD: "tomb", today: "village", saloon: "room", cell: "room", court: "room", cryptN: "room", crypt: "room", crypt01: "room", parlor: "room" };
+const BG: Record<Light, string> = { tombN: "#1e2a4e", tombD: "#d4dae0", today: "#d4dae0", saloon: "#2a2420", cell: "#2a2420", court: "#2a2420", cryptN: "#1a1a22", cryptW: "#0e0e14", crypt: "#2a2420", crypt01: "#2a2420", parlor: "#2a2420" };
+const SETOF: Record<Light, SetKey> = { tombN: "tomb", tombD: "tomb", today: "village", saloon: "room", cell: "room", court: "room", cryptN: "room", cryptW: "room", crypt: "room", crypt01: "room", parlor: "room" };
 const LAMPLIT = (l: Light) => SETOF[l] === "room";
 
 // ---------------- cast ----------------
@@ -169,8 +170,9 @@ export class HbWorld {
       const dug = k === "crypt01"; R.floorWhole.visible = !dug; R.floorPit.visible = dug; R.pit.visible = dug; R.sarc.visible = !dug;
       R.cage.visible = dug && !!st.cageIn; R.fill.visible = dug && (st.fill ?? 0) > 0.001;
       const fh = Math.max(0.001, (st.fill ?? 0) * 1.0); R.fill.scale.y = fh; R.fill.position.y = -3.05 + fh / 2 + 0.0;
+      { const fk = k === "cryptW" ? 0.38 : 1; R.floorWhole.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshLambertMaterial | undefined; if (m?.color) m.color.setScalar(fk); }); }
       const lo = st.lidOpen ?? 0; R.sarcLid.position.z = 1.6 - 0.55 * lo; R.sarcLid.rotation.y = 0.18 * lo; R.sarcEnd.visible = !st.endOff;
-      R.win.intensity = k === "cryptN" ? 0 : k === "cell" ? 4 : 6; R.lamp.intensity = k === "cryptN" ? 2.2 : 4;
+      R.win.intensity = k === "cryptN" || k === "cryptW" ? 0 : k === "cell" ? 4 : 6; R.lamp.intensity = k === "cryptN" ? 2.2 : k === "cryptW" ? 4 : 4;
       if (st.lampAt) R.lamp.position.set(...st.lampAt); else R.lamp.position.set(12000, 3.2, 0.4); }
 
     // ---------------- props ----------------
@@ -206,7 +208,7 @@ export class HbWorld {
         const ph = Math.round(q.side.phase * 16) / 16, cw3 = q.side.carry, cy = cw3 ? onCard(V(...cw3)) : null, carry = cy ? [300 + (mirror ? -cy[0] : cy[0]) / SUc, 975 - cy[1] / SUc] as [number, number] : undefined;
         const c23 = q.side.carry2, cy2 = c23 ? onCard(V(...c23)) : null, carry2 = cy2 ? [300 + (mirror ? -cy2[0] : cy2[0]) / SUc, 975 - cy2[1] / SUc] as [number, number] : undefined;
         const pt3 = q.side.point, py = pt3 ? onCard(V(...pt3)) : null, point = py ? [300 + (mirror ? -py[0] : py[0]) / SUc, 975 - py[1] / SUc] as [number, number] : undefined;
-        const mode = q.side.sit ? "sit" : q.side.stand ? "stand" : "march";
+        const mode = q.side.sit ? "sit" : q.side.kneel ? "kneel" : q.side.stand ? "stand" : "march";
         const kkey = `S|${w.key}|${q.expr}|${ph}|${bl}|${lt.toFixed(2)}|${carry ? carry.map((x) => Math.round(x / 12)).join(",") : ""}|${point ? point.map((x) => Math.round(x / 12)).join(",") : ""}|${carry2 ? carry2.map((x) => Math.round(x / 12)).join(",") : ""}|${q.side.stride ?? 0.8}|${mode}`;
         act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodySide(p, w.o, { mode, phase: ph, expr: q.expr, blink: bl, stride: q.side!.stride ?? 0.8, stomp: 0.4, light: lt, seed: w.seed, carry, carry2, point }));
       } else {
