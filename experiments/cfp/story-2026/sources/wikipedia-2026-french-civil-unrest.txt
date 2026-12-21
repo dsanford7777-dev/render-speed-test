@@ -9,7 +9,7 @@ methods = Arson, demonstrations, occupations, vandalism, riots, looting, interne
 status = Ongoing; Resurgence of the Yellow vests movement
 side1 = Protesters
 side2 = Government of France
-lead_figures1 = Ryad Rani (USL) Jean-Luc Mélenchon Louis Boyard Bally Bagayoko Manuel Bompard Mathilde Panot Marie Mesmeur Fabien Roussel Sophie Binet
+lead_figures1 = Ryad Rani (USL) Jean-Luc Mélenchon Louis Boyard Bally Bagayoko Manuel Bompard Mathilde Panot Marie Mesmeur Fabien Roussel Bastien Bonnargent Sophie Binet
 lead_figures2 = Emmanuel Macron Sébastien Lecornu Gérald Darmanin Édouard Geffray Laurent Nuñez Catherine Vautrin Fabien Mandon Jacques Langlade de Montgros Louis Laugier
 notes = As of 22 October 2026: 2,700 people have been arrested across France, more than 1,000 have appeared in court, and 217 have been jailed after being convicted in fast-track trials, according to the French Minister of Justice, Gérald Darmanin.
 

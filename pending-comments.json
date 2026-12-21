@@ -22,48 +22,6 @@
   },
   {
     "channel": "ai",
-    "videoId": "2E5G29lUAnw",
-    "release": "Draft-20261212-2302",
-    "publishAt": "2026-12-21T16:00:00Z",
-    "comment": "Which team would you have drafted first?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "aIHD4672-Cw",
-    "release": "DraftGrok-20261212-2240",
-    "publishAt": "2026-12-21T22:00:00Z",
-    "comment": "Would you have waited on defense?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "31Me1TU1JXY",
-    "release": "DraftPunt-20261212-2243",
-    "publishAt": "2026-12-22T01:00:00Z",
-    "comment": "Punt, or go for it?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "SUQY_5wWmpc",
-    "release": "Dream-20261212-2336",
-    "publishAt": "2026-12-22T16:00:00Z",
-    "comment": "Which college team should play which NFL team next?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "wCS6p_loeQQ",
-    "release": "DreamLead-20261212-2321",
-    "publishAt": "2026-12-22T22:00:00Z",
-    "comment": "Should Gemini have kept running?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "XgvaIjxsKMQ",
-    "release": "DreamWall-20261212-2321",
-    "publishAt": "2026-12-23T01:00:00Z",
-    "comment": "Was running the right call?"
-  },
-  {
-    "channel": "ai",
     "videoId": "qDC09M7c4xU",
     "release": "Crossing-20261213-0933",
     "publishAt": "2026-12-25T16:00:00Z",
@@ -105,13 +63,6 @@
     "comment": "Loophole or broken rule?"
   },
   {
-    "channel": "shorts",
-    "videoId": "0CDO34VJRQE",
-    "release": "Hibbing-20261217-1751",
-    "publishAt": "2026-12-20T16:00:00Z",
-    "comment": "Would you have moved?"
-  },
-  {
     "channel": "ai",
     "videoId": "bGJwA_SPL5k",
     "release": "Hunger-20261214-0946",
@@ -134,16 +85,51 @@
   },
   {
     "channel": "ai",
-    "videoId": "sPXxTt-M9KQ",
-    "release": "XmasTree-20261220-0000-mix",
-    "publishAt": "2026-12-20T01:00:00Z",
-    "comment": "Real difference, or a loophole?"
+    "videoId": "GiklenyQN08",
+    "release": "Draft-20261220-0021-mix",
+    "publishAt": "2026-12-21T16:00:00Z",
+    "comment": "Which team would you have drafted first?"
   },
   {
     "channel": "ai",
-    "videoId": "_a03ZvGT4ec",
-    "release": "XmasSun-20261220-0004-mix",
-    "publishAt": "2026-12-20T02:30:00Z",
-    "comment": "Does it come down to what's in your heart?"
+    "videoId": "1A2v6n0o7pk",
+    "release": "DraftGrok-20261220-0022-mix",
+    "publishAt": "2026-12-21T22:00:00Z",
+    "comment": "Would you have waited on defense?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "BjyxDj6XMMg",
+    "release": "DraftPunt-20261220-0021-mix",
+    "publishAt": "2026-12-22T01:00:00Z",
+    "comment": "Punt, or go for it?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "eiDMf2s1JrI",
+    "release": "Dream-20261220-0852-mix",
+    "publishAt": "2026-12-22T16:00:00Z",
+    "comment": "Which college team should play which NFL team next?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "wdVxyYqY-HY",
+    "release": "DreamLead-20261220-0852-mix",
+    "publishAt": "2026-12-22T22:00:00Z",
+    "comment": "Should Gemini have kept running?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "wCB3KfVVino",
+    "release": "DreamWall-20261220-0852-mix",
+    "publishAt": "2026-12-23T01:00:00Z",
+    "comment": "Was running the right call?"
+  },
+  {
+    "channel": "shorts",
+    "videoId": "r55TgyQsiTY",
+    "release": "Lincoln-20261221-0617",
+    "publishAt": "2026-12-21T16:00:00Z",
+    "comment": "Would you have wanted that last look at Lincoln's face?"
   }
 ]

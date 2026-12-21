@@ -1,5 +1,5 @@
 {
- "downloaded": "2026-12-10, about 13:05 to 13:21 UTC, by the repo's fetch-files workflow on a GitHub runner",
+ "downloaded": "2026-12-20, about 14:02 to 14:08 UTC, by the repo's fetch-files workflow on a GitHub runner",
  "files": {
   "wikipedia-2026-united-states-intervention-in-venezuela.txt": {
    "kind": "wikipedia",
@@ -236,6 +236,21 @@
    "download": "wikipedia-2026-in-the-united-states.txt",
    "sections": []
   },
+  "wikipedia-2026-israeli-legislative-election.txt": {
+   "kind": "wikipedia",
+   "download": "wikipedia-2026-israeli-legislative-election.txt",
+   "sections": []
+  },
+  "wikipedia-gadi-eisenkot.txt": {
+   "kind": "wikipedia",
+   "download": "wikipedia-gadi-eisenkot.txt",
+   "sections": []
+  },
+  "wikipedia-jensen-huang-scandal.txt": {
+   "kind": "wikipedia",
+   "download": "wikipedia-jensen-huang-scandal.txt",
+   "sections": []
+  },
   "wikipedia-2026.txt": {
    "kind": "wikipedia",
    "download": "wikipedia-2026.txt",
@@ -256,7 +271,9 @@
    "to": "November 1 - The New York City Marathon",
    "only": [
     "2026 In Review Fast Facts",
-    "Updated Dec 1, 2026",
+    "Updated Dec 18, 2026",
+    "December 10 - Israeli Prime Minister Benjamin Netanyahu is ousted",
+    "November 12 - Nvidia CEO Jensen Huang",
     "January 3 - President Donald Trump announces",
     "January 7 - A 10-year veteran officer",
     "January 24 - Federal immigration agents",
@@ -341,6 +358,41 @@
    "only": [
     "TODAY exclusively revealed Dec. 10",
     "Martin Schoeller for TIME @martinschoeller Now Claude"
+   ]
+  },
+  "afp-ten-events-that-defined-2026.txt": {
+   "kind": "page",
+   "download": "afp-ten-events-that-defined-2026.html",
+   "from": "By",
+   "to": "Read Also",
+   "only": [
+    "PARIS: War in the Middle East",
+    "US captures Maduro",
+    "Three days into the new year",
+    "Middle East war",
+    "The year opened in the Middle East",
+    "As 2026 drew to a close, Israeli Prime Minister",
+    "Artemis II",
+    "Four NASA astronauts blasted off",
+    "Ebola",
+    "By November the outbreak passed",
+    "World Cup",
+    "The men’s football World Cup came",
+    "Heatwaves and wildfires",
+    "The European summer brought",
+    "Nepal-Tibet floods",
+    "On August 26 a high-altitude",
+    "AI out of control?",
+    "The artificial intelligence revolution gathered pace",
+    "The sector suffered a fresh blow",
+    "Gen Z protests",
+    "In France, mass protests nationwide",
+    "There was unrest on a smaller scale",
+    "Reversals for the right",
+    "American voters battered",
+    "Democrats took control of Congress",
+    "Hungary’s Viktor Orban",
+    "And in Brazil, leftist President"
    ]
   }
  }
