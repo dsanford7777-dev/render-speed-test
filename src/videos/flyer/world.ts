@@ -65,8 +65,10 @@ export const OUT: Record<string, Who> = {
   // Charles Abbot, the Smithsonian's secretary in 1942: a dark green-grey suit, white-grey hair, glasses
   abbot: who(H({ jacket: "#4a5248", pants: "#3e443c", boots: "#1a1a1e", hat: "wisps", softWisps: true, hair: "#8e8a86", browCol: "#8a8680", skin: "#f0caa4", buttons: "#4a5248", shirt: "#f4f0e6", tie: "#6a2a22", glasses: true }) as Outfit, 9008, "abbot"),
   // the estate's executor (1948): a navy pinstripe-colour suit, a grey fedora, dark hair
-  executor: who({ jacket: "#2a3450", pants: "#252e48", boots: "#141418", ...FED("#6a6a6e"), skin: "#e8bc96", hair: "#2a1e16", buttons: "#2a3450", sleeve: "#2a3450", shirt: "#f4f0e6", tie: "#8a2a2a" } as Outfit, 9009, "executor"),
+  executor: who({ jacket: "#2a3450", pants: "#252e48", boots: "#141418", ...FED("#7e7e84"), skin: "#e8bc96", hair: "#2a1e16", buttons: "#2a3450", sleeve: "#2a3450", shirt: "#f4f0e6", tie: "#8a2a2a" } as Outfit, 9009, "executor"),
   // the Smithsonian's man who pays the dollar (1948): a tan double-breasted suit, a brown moustache, bald crown
+  // the same man in the brick hall (a darker light shades the sprite down to near-black): a lighter felt so the hat reads one mid grey in both rooms
+  executorH: who({ jacket: "#2a3450", pants: "#252e48", boots: "#141418", ...FED("#b6b6bc"), skin: "#e8bc96", hair: "#2a1e16", buttons: "#2a3450", sleeve: "#2a3450", shirt: "#f4f0e6", tie: "#8a2a2a" } as Outfit, 9009, "executorH"),
   official: who(H({ jacket: "#b89a6a", pants: "#8a7450", boots: "#2a1e18", hat: "wisps", softWisps: true, hair: "#8e8a86", browCol: "#5a3a24", moustache: "#6a4a2e", skin: "#f0caa4", buttons: "#7a5a34", shirt: "#f4f0e6", tie: "#2a3a5a" }) as Outfit, 9010, "official"),
   // guests at the 1948 unveiling: a woman in a plum coat and hat, a bareheaded man in a grey overcoat (the one fedora man is the executor, in every shot)
   guestA: who(H({ jacket: "#6a2e4a", pants: "#6a2e4a", dress: "#6a2e4a", boots: "#2a1e18", hat: "bonnet", cap: "#3a1e2e", hair: "#5a3a24", browCol: "#4a2a18", skin: "#f2cca8", buttons: "#e8dcc0", shirt: "#e8dcc0", sleeve: "#6a2e4a" }) as Outfit, 9011, "guestA"),
@@ -82,7 +84,7 @@ const SUc = 0.00216;
 const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
 
 /** papers people hold: a letter, a newspaper, the 1948 contract, the 1942 report, a dollar bill */
-export const CARD_SIZE: Record<CardKind, [number, number]> = { letter: [0.216, 0.279], news: [0.38, 0.49], contract: [0.216, 0.3], report: [0.18, 0.25], dollar: [0.156, 0.066], board: [0.6, 0.4], boardX: [0.6, 0.4], clause: [0.216, 0.3] };
+export const CARD_SIZE: Record<CardKind, [number, number]> = { letter: [0.216, 0.279], news: [0.38, 0.49], contract: [0.216, 0.3], report: [0.18, 0.25], dollar: [0.156, 0.066], board: [0.6, 0.4], boardX: [0.6, 0.4], clause: [0.216, 0.2] };
 class CardPool {
   list: THREE.Mesh[] = [];
   constructor(root: THREE.Object3D, tex: THREE.Texture, n: number, w: number, h: number, layer: number) {
@@ -166,7 +168,7 @@ export class FwWorld {
       if (ws.spray) { const sy = st.spray; ws.spray.visible = !!sy; if (sy) { ws.spray.position.set(sy.p[0], 0, sy.p[2]); ws.spray.rotation.set(0, sy.yaw, 0); ws.spray.scale.set(1, sy.k, 1); } }
       const c = st.crown; ws.crown.visible = !!c; if (c) { ws.crown.position.set(c.p[0], 0, c.p[2]); ws.crown.scale.set(c.r, c.h, c.r); } }
     if (set === "hall") { const k = light as HallKind; for (const [n, g] of Object.entries(this.hall.shells)) g.visible = n === k;
-      this.hall.aero.visible = k === "smith"; this.hall.flyer.visible = k !== "smith" && !st.noFlyer; this.hall.label.visible = k === "smith" && !st.noLabel;
+      this.hall.aero.visible = k === "smith"; this.hall.flyer.visible = k !== "smith" && !st.noFlyer; this.hall.label.visible = k === "smith" && !st.noLabel; this.hall.drape.visible = !!st.sheet;
       this.hall.flag.visible = k === "wash"; this.hall.bunting.visible = k === "wash"; this.hall.crate.visible = k === "london" && !!st.crate; this.hall.londonEdge.visible = !st.crate; this.hall.panel.visible = k === "today"; }
     if (set === "vault") this.vault.flyerCrate.visible = true;
     if (set === "room") { this.room.flag.visible = light === "office" && !st.noFlag; this.room.prop.visible = false; this.room.castle.visible = !!st.castle; this.room.desk.visible = !st.castle; }
@@ -186,7 +188,7 @@ export class FwWorld {
     // ---- cast ----
     this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     const lightA = Math.round(Math.atan2(-sunDir.y, sunDir.dot(right)) / (Math.PI / 4)) * (Math.PI / 4);
-    const people = (st.people ?? []).map((q0) => { const w = OUT[q0.who] ?? OUT.man; return { q: q0, w }; });
+    const people = (st.people ?? []).map((q0) => { const w = OUT[q0.who === "executor" && SETOF[st.light] === "hall" ? "executorH" : q0.who] ?? OUT.man; return { q: q0, w }; });
     this.lastPeople = people.map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.side?.sit ? [q.p[0], q.p[1] - sideSitUp((OUT[q.who] ?? OUT.man).o) * SUc, q.p[2]] : q.mode === "sit" ? [q.p[0], q.p[1] - 0.52, q.p[2]] : q.mode === "kneel" || q.mode === "kneel2" ? [q.p[0], q.p[1] - (q.mode === "kneel2" ? 0.48 : 0.4), q.p[2]] : q.p) as V3, low: !!q.low, extra: !!q.extra || !!q.side, s: q.s ?? 1, mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry }));
     let ai = 0;
     for (const { q, w } of people) {

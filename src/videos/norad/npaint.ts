@@ -1,5 +1,5 @@
 // Painted textures for the NORAD world: the dramatized newspaper ad (a Santa drawing, "HEY, KIDDIES! CALL ME DIRECT" and
-// "BE SURE AND DIAL THE CORRECT NUMBER": the two in-world prop lines factcheck.md lists; the misprint variant shows a made-up number ME 4-7391 with one digit ringed, no store name),
+// "BE SURE AND DIAL THE CORRECT NUMBER": the two in-world prop lines factcheck.md lists; the misprint variant shows unreadable scribble marks with one ringed, no digits),
 // CONAD's plexiglass plotting board of North America (with and without the grease-pencil sleigh), today's tracking screen,
 // a rotary dial face. No other readable words.
 import { ctex } from "../bridge/paint";
@@ -45,10 +45,10 @@ export const adTex = (variant: "" | "num" | "warn" = "") => ctex("ndAd2" + varia
   fit(g, "CALL ME DIRECT", 380, y0 + 520, 84, 620, "#120c16");
   g.fillStyle = "#120c16"; g.fillRect(x0 + 60, y0 + 580, w - 120, 6);
   if (variant === "num") {
-    // the misprint: a made-up exchange and number (not the real one) with one digit ringed in red
-    const t = "ME 4-7391", pre = "ME 4-"; let sz = 128; g.font = `900 ${sz}px ${FONT}`; while (g.measureText(t).width > 640) { sz -= 2; g.font = `900 ${sz}px ${FONT}`; } g.font = `900 ${sz}px ${FONT}`; const tw = g.measureText(t).width, x1 = 380 - tw / 2, pw = g.measureText(pre).width, dw = g.measureText("7").width;
-    g.fillStyle = "#120c16"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(t, x1, y0 + 676);
-    g.strokeStyle = "#d8231f"; g.lineWidth = 11; g.beginPath(); g.ellipse(x1 + pw + dw * 0.95, y0 + 664, dw * 0.8, sz * 0.62, 0, 0, 6.3); g.stroke();
+    // the misprint: a row of unreadable scribble marks (no digits are shown) with one mark ringed in red
+    const n = 7, gap = 82, xs = 380 - ((n - 1) * gap) / 2, cy = y0 + 676; g.strokeStyle = "#120c16"; g.lineWidth = 12; g.lineCap = "round"; g.lineJoin = "round";
+    for (let i = 0; i < n; i++) { const x = xs + i * gap; g.beginPath(); g.moveTo(x - 22, cy + 6); for (let k = 1; k <= 4; k++) g.lineTo(x - 22 + k * 11, cy + (k % 2 ? -30 : 34)); g.stroke(); }
+    g.strokeStyle = "#d8231f"; g.lineWidth = 11; g.beginPath(); g.ellipse(xs + 4 * gap, cy + 2, 40, 62, 0, 0, 6.3); g.stroke();
   } else {
     fit(g, "BE SURE AND DIAL", 380, y0 + 640, 66, 600, "#120c16");
     fit(g, "THE CORRECT NUMBER", 380, y0 + 712, 66, 600, "#120c16");

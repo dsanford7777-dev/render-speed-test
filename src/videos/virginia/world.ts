@@ -44,7 +44,7 @@ export const OUT: Record<string, Who> = {
   // Virginia O'Hanlon at 8 (1897): a dark green dress with a white collar, brown hair (never the mascot's red or blue)
   virginia: who(H({ jacket: "#2e5a46", pants: "#2e5a46", dress: "#2e5a46", boots: "#2a1e18", hat: "hair", hair: "#7a4a2a", browCol: "#5a3418", skin: "#f2cca8", build: "kid", buttons: "#f2eee4", shirt: "#f2eee4" }) as Outfit, 8101, "virginia"),
   // her little friends: a boy in a brown jacket and flat cap, a girl in a plum dress with fair hair
-  boy: who({ jacket: "#7a5a3a", pants: "#4a4038", boots: "#2a1e18", hat: "cap", cap: "#5a4a3a", skin: "#eec4a0", hair: "#3a2a1e", build: "kid", buttons: "#7a5a3a", sleeve: "#7a5a3a", shirt: "#e8e2d4" } as Outfit, 8102, "boy"),
+  boy: who({ jacket: "#7a5a3a", pants: "#4a4038", boots: "#2a1e18", hat: "cap", cap: "#5a4a3a", skin: "#eec4a0", hair: "#3a2a1e", build: "kid", buttons: "#7a5a3a", sleeve: "#7a5a3a", shirt: "#e8e2d4", browY: 10 } as Outfit, 8102, "boy"),
   friend: who(H({ jacket: "#6a3a5a", pants: "#6a3a5a", dress: "#6a3a5a", boots: "#2a1e18", hat: "hair", hair: "#c8a060", browCol: "#9a7440", skin: "#f2cca8", build: "kid", buttons: "#f2eee4", shirt: "#f2eee4" }) as Outfit, 8103, "friend"),
   // her papa (1897): a charcoal suit, a brown moustache, brown hair
   papa: who(H({ jacket: "#3a3a42", pants: "#32323a", boots: "#1e1e22", hat: "hair", hair: "#5a3a24", browCol: "#4a2e1c", skin: "#f0caa4", moustache: "#5a3a24", buttons: "#3a3a42", shirt: "#f4f0e6", tie: "#6a2a22" }) as Outfit, 8104, "papa"),

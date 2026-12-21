@@ -69,7 +69,7 @@ export const OUT: Record<string, Who> = {
   // today's letter carrier: the postal blue-grey shirt and navy trousers, a navy cap
   carrier: who({ jacket: "#8aa0b8", pants: "#26304a", boots: "#141418", hat: "cap", cap: "#26304a", browY: 9, skin: "#c89470", hair: "#2a1e16", buttons: "#8aa0b8", sleeve: "#8aa0b8", shirt: "#8aa0b8" } as Outfit, 8013, "carrier"),
   // the 1850s mail rider: a dark blue riding coat, a flat cap, buff trousers, a grey moustache-free face
-  rider: who({ jacket: "#34506e", pants: "#8a7a5a", boots: "#2a1e18", hat: "cap", cap: "#2a2a34", skin: "#e8bc96", hair: "#4a3424", buttons: "#c8a040", sleeve: "#34506e", shirt: "#e8e2d4", tie: "#7a1e22" } as Outfit, 8014, "rider"),
+  rider: who({ jacket: "#6a7a4a", pants: "#5a4a3a", boots: "#2a1e18", hat: "cap", cap: "#d8c48a", skin: "#e8bc96", hair: "#4a3424", buttons: "#e0b840", sleeve: "#6a7a4a", shirt: "#e8e2d4", tie: "#e8e2d4" } as Outfit, 8014, "rider"),
   man: who({ jacket: "#5a5a5a", pants: "#5a5a5a", boots: "#2a1e18", hat: "hair", hair: "#3a2a20" } as Outfit, 999, "man"),
 };
 for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.noseOut = true; if (w.o.hat === "cap" || w.o.hat === "visor" || w.o.hat === "sunvisor") { w.o.browLow = true; w.o.browUnderBrim = true; } }

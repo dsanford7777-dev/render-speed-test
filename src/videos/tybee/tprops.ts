@@ -7,11 +7,11 @@ import { ctex } from "../bridge/paint";
 import { NOINK } from "../bridge/ink";
 import { buildProp as lnProp, FgKind as LnKind } from "../lincoln/props";
 import { buildB47, buildF86, buildMk15, buildChute, buildWingOut, buildMask, buildLaunch, buildSkiff } from "./jets";
-import { dialTex, jarTex, boardTex } from "./tpaint";
+import { dialTex, jarTex, boardTex, plaqueTex } from "./tpaint";
 
-export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "b47x" | "elights" | "b47dx" | "wingout" | "omask" | "debris" | "oats" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "boatwake" | "odesk" | "flag" | "typer";
+export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "b47x" | "elights" | "b47dx" | "wingout" | "omask" | "debris" | "oats" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "boatwake" | "odesk" | "flag" | "typer" | "depth" | "plaque";
 export type FgKind = TyKind | LnKind;
-const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "b47x", "elights", "b47dx", "wingout", "omask", "debris", "oats", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "boatwake", "odesk", "flag", "typer"]);
+const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "b47x", "elights", "b47dx", "wingout", "omask", "debris", "oats", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "boatwake", "odesk", "flag", "typer", "depth", "plaque"]);
 
 const soft = (key: string, inner: string, outer: string) => ctex(key, 128, 128, (g) => { g.clearRect(0, 0, 128, 128); const gr = g.createRadialGradient(64, 64, 6, 64, 64, 64); gr.addColorStop(0, inner); gr.addColorStop(1, outer); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
 /** a foam ring: a soft broken white band (noise breaks, never dashes round the angle) */
@@ -99,6 +99,15 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     const fl = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.4, 8, 3), lam("tyFlagM", () => ({ map: flagTex(), side: THREE.DoubleSide })));
     const pa = fl.geometry.attributes.position as THREE.BufferAttribute; for (let k = 0; k < pa.count; k++) pa.setZ(k, 0.025 * Math.sin((pa.getX(k) + 0.31) * 8));
     fl.geometry.scale(dir, 1, 1); fl.position.set(0.32 * dir, 2.16, 0); g.add(fl); b.build(g, true); return g; }
+  if (kind === "depth") { // a depth bracket hung from the sea-floor line (origin on that line, w = feet shown, default 15): a post going down with a tick every foot, longer at 5 / 10 / 15, the 5-15 ft stretch in orange beside it, cream end bars at 5 and 15 ft, facing -z
+    const FT = 0.3048, N = Math.round(w0 || 15), post = M("tyDpPost", "#2a2622"), cream = M("tyDpCream", "#f2ecd8"), org = M("tyDpOrg", "#e8742a");
+    b.add(new THREE.BoxGeometry(0.1, N * FT, 0.06).translate(0, -N * FT / 2, 0), post);
+    b.add(new THREE.BoxGeometry(0.22, (N - 5) * FT, 0.07).translate(0.16, -(5 + N) * FT / 2, -0.01), org);
+    b.add(new THREE.BoxGeometry(0.5, 0.07, 0.07).translate(0, 0, -0.01), cream);                        // the sea-floor mark: a bar level with the floor line
+    for (let k = 1; k <= N; k++) { const long = k % 5 === 0; b.add(new THREE.BoxGeometry(long ? 0.78 : 0.3, long ? 0.075 : 0.045, 0.07).translate(long ? 0 : -0.1, -k * FT, -0.02), long ? cream : cream); } }
+  if (kind === "plaque") { // a brass wall plaque with the word PENTAGON (w wide, 4:1, middle at the origin) in a dark wood frame, facing -z
+    const W = w0 || 2, hh = W / 4; b.add(new THREE.BoxGeometry(W + 0.1, hh + 0.1, 0.03).translate(0, 0, 0.02), M("tyPlaqF", "#4a3424"));
+    const pl = new THREE.Mesh(new THREE.PlaneGeometry(W, hh), lam("tyPlaqueM", () => ({ map: plaqueTex("PENTAGON"), emissive: new THREE.Color("#201808") }))); pl.rotation.y = Math.PI; pl.position.z = 0.002; g.add(pl); b.build(g, true); return g; }
   if (kind === "typer") { // a typing table (1.0 x 0.64) with a manual typewriter: keyboard toward local -z, carriage and platen toward +z; the table top is 0.74 high
     const tb = M("tyTypT", "#7a5030"), lg = M("tyTypL", "#3a2616"), body = M("tyTyper", "#3e4a48"), key = M("tyTyperK", "#d8d4c0"), met = M("tyTyperM", "#a8acb0");
     b.add(new THREE.BoxGeometry(1.0, 0.04, 0.64).translate(0, 0.72, 0), tb);

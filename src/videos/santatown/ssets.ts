@@ -317,7 +317,7 @@ export function buildRoom(): RoomSet {
     b.add(B(ox - 0.5, 1.45, z1 - 0.07, ox + 0.5, 3.35, z1 - 0.03), M("stCrossBack", "#2e1c0e"));
     b.add(B(ox - 0.09, 1.55, z1 - 0.11, ox + 0.09, 3.3, z1 - 0.07), M("stCrossW", "#e4c88a")); b.add(B(ox - 0.4, 2.55, z1 - 0.11, ox + 0.4, 2.73, z1 - 0.07), M("stCrossW", "#e4c88a"));
     // the lectern: a slanted top on a tapered stand with a pale open book
-    const LX = 0.62; b.add(B(ox + LX - 0.24, 0, 2.86, ox + LX + 0.24, 0.9, 3.14), M("stLectern", "#8a5c38")); b.add(new THREE.BoxGeometry(0.62, 0.05, 0.46).rotateX(-0.35).translate(ox + LX, 0.95, 2.96), M("stLecternT", "#6a4428"));
+    const LX = -0.38; b.add(B(ox + LX - 0.24, 0, 2.86, ox + LX + 0.24, 0.9, 3.14), M("stLectern", "#8a5c38")); b.add(new THREE.BoxGeometry(0.62, 0.05, 0.46).rotateX(-0.35).translate(ox + LX, 0.95, 2.96), M("stLecternT", "#6a4428"));
     b.add(new THREE.BoxGeometry(0.4, 0.03, 0.28).rotateX(-0.35).translate(ox + LX, 0.99, 2.94), M("stBook", "#f2ead6"));
     // the altar: a plank table below the cross with three candles
     desk(R, 0, 3.62, 1.5, 0.5, "#6a4428", 0.9);
