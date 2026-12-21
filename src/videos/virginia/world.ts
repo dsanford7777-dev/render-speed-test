@@ -54,8 +54,9 @@ export const OUT: Record<string, Who> = {
   editor: who(H({ jacket: "#6a4a32", pants: "#4a3a2e", boots: "#1e1e22", hair: "#5a4634", browCol: "#4a3a2a", skin: "#f0caa4", buttons: "#c8a040", shirt: "#f4f0e6", tie: "#2a3a5a", glasses: true }) as Outfit, 8106, "editor"),
   // The Sun's mail clerk: white shirtsleeves, grey braces, a black visor cap, dark hair
   clerk: who({ jacket: "#ece6d8", pants: "#3a3a40", boots: "#1e1e22", hat: "sunvisor", cap: "#2a2a2e", skin: "#e8bc96", hair: "#2a1e16", braces: "#5a5a62", sleeve: "#ece6d8", buttons: "#ece6d8", shirt: "#ece6d8", tie: "#3a2a1e" } as Outfit, 8107, "clerk"),
-  // Virginia grown up, a teacher: a plum jacket over a white blouse, a grey skirt, dark hair up
-  teacher: who(H({ jacket: "#5a2e4a", pants: "#5a5a62", dress: "#5a5a62", boots: "#2a1e18", hat: "hair", hair: "#5a3a24", browCol: "#4a2e1c", skin: "#f2cca8", buttons: "#5a2e4a", shirt: "#f4f0e6", sleeve: "#5a2e4a" }) as Outfit, 8108, "teacher"),
+  // Virginia grown up, a teacher (round 3 group 3): a green jacket (Virginia's own dark green) over a white blouse and dark green
+  // trousers, her brown hair; never the long dress (it read as a robe)
+  teacher: who(H({ jacket: "#2e5a46", pants: "#25392f", boots: "#2a1e18", hat: "hair", hair: "#7a4a2a", browCol: "#5a3418", skin: "#f2cca8", buttons: "#f2eee4", shirt: "#f4f0e6", sleeve: "#2e5a46" }) as Outfit, 8108, "teacher"),
   // a pupil: a yellow dress, red-brown hair
   pupil: who(H({ jacket: "#e0b032", pants: "#e0b032", dress: "#e0b032", boots: "#3a2a1e", hat: "hair", hair: "#a86a34", browCol: "#7a4a22", skin: "#f2cca8", build: "kid", buttons: "#f2eee4", shirt: "#f2eee4" }) as Outfit, 8109, "pupil"),
   // the family today: a mother in a teal sweater, a boy (show-and-tell) in an orange striped sweater, a grown son in a
