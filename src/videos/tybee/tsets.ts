@@ -151,12 +151,19 @@ export function buildCut(): CutSet {
     vertexShader: "varying vec3 vP; void main(){ vP = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(vP, 1.0); }",
     fragmentShader: `uniform float uTime; varying vec3 vP;\n${NOISE}\nvoid main(){ vec3 c = vec3(1.0); float a = 1.0; ${glsl} gl_FragColor = vec4(c, a); }` });
     m.toneMapped = true; (m as unknown as { key: string }).key = key; return m; };
-  // the silt face
+  // the silt face: strata (wavy bands in three tones, thin darker seams), a bright sea-floor line at y 0, darker and finer with depth
   { const g = new THREE.PlaneGeometry(40, 12); g.translate(ox, -6, oz); G.add(new THREE.Mesh(g, faceMat("silt", `
-      vec2 p = vP.xy * vec2(0.9, 1.2); float n = hbF(p * 0.6), n2 = hbN(p * 4.0), d = clamp(-vP.y / 9.0, 0.0, 1.0);
-      c = mix(vec3(0.42, 0.37, 0.28), vec3(0.24, 0.21, 0.17), d) * (0.86 + 0.24 * n) * (0.95 + 0.08 * n2);
-      float fl = step(0.985, hbH(floor(vP.xy * 9.0))); c = mix(c, vec3(0.78, 0.74, 0.66), fl * 0.6 * (1.0 - d));
-      c = mix(c, vec3(0.5, 0.45, 0.34), smoothstep(-0.35, 0.0, vP.y) * 0.6);
+      vec2 p = vP.xy * vec2(0.9, 1.2); float n = hbF(p * 0.6), n2 = hbN(p * 4.0), d = clamp(-vP.y / 10.0, 0.0, 1.0);
+      float w = vP.y + 0.18 * sin(vP.x * 0.9 + 1.0) + 0.1 * sin(vP.x * 2.3) + 0.35 * (n - 0.5);
+      float band = floor(w * 0.85); float bk = mod(band + 40.0, 3.0);
+      vec3 t0 = vec3(0.56, 0.47, 0.32), t1 = vec3(0.44, 0.38, 0.30), t2 = vec3(0.34, 0.29, 0.23);
+      c = bk < 0.5 ? t0 : (bk < 1.5 ? t1 : t2); c = mix(c, c * vec3(0.62, 0.6, 0.58), d);
+      c *= (0.9 + 0.2 * n) * (0.96 + 0.06 * n2);
+      float seam = smoothstep(0.07, 0.0, abs(fract(w * 0.85) - 0.0)) + smoothstep(0.07, 0.0, abs(fract(w * 0.85) - 1.0)); c *= 1.0 - 0.28 * clamp(seam, 0.0, 1.0);
+      float fl = step(0.985, hbH(floor(vP.xy * 9.0))); c = mix(c, vec3(0.78, 0.74, 0.66), fl * 0.5 * (1.0 - d));
+      float fy = vP.y + 0.05 * sin(vP.x * 1.7) + 0.03 * sin(vP.x * 5.0);
+      c = mix(c, vec3(0.86, 0.78, 0.58), smoothstep(-0.16, -0.06, fy) * step(fy, 0.0));
+      c = mix(c, vec3(0.12, 0.09, 0.06), smoothstep(0.035, 0.0, abs(fy + 0.17)) * 0.9);
       c = pow(c, vec3(2.2));`))); }
   // the water face: blue-green, lighter toward the top, soft moving light bands, its top edge a moving ripple line
   { const g = new THREE.PlaneGeometry(40, WATER + 0.4, 80, 4); g.translate(ox, (WATER + 0.4) / 2, oz - 0.001); G.add(new THREE.Mesh(g, faceMat("water", `
@@ -269,10 +276,17 @@ export function buildRoom(): RoomSet {
     b.add(B(ox + 2.3, 0, z1 - 0.7, ox + 2.9, 1.35, z1 - 0.05), M("tyCab", "#7a8288")); for (let k = 0; k < 3; k++) b.add(B(ox + 2.36, 0.15 + k * 0.42, z1 - 0.72, ox + 2.84, 0.5 + k * 0.42, z1 - 0.7), M("tyCabD", "#6a7278"));
     b.build(R, true);
     const pic = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.77), lam("tyB47Pic", () => ({ map: b47PicTex() }))); pic.rotation.y = Math.PI; pic.position.set(ox, 2.07, z1 - 0.065); R.add(pic); }
-  // the Pentagon office: blue-grey panelling to the crown, a tall bookcase of dark books in the -x corner
+  // the Pentagon office: smooth blue-grey plaster over the wainscot with a chair rail, a brass PENTAGON plaque, a tall bookcase of
+  // dark books in the -x corner, a grey filing cabinet beside it
   { const R = dress.pent, b = new Batch();
-    b.add(B(ox - W / 2, 0, z1 - 0.05, ox + W / 2, h - 0.16, z1 - 0.02), lam("tyPentW", () => ({ map: rep(planksHD(), 3, 1), color: "#7a8a98" })));
+    b.add(B(ox - W / 2, 1.0, z1 - 0.05, ox + W / 2, h - 0.16, z1 - 0.02), M("tyPentW", "#a4b2be"));
+    b.add(B(ox - W / 2, 0.98, z1 - 0.07, ox + W / 2, 1.06, z1 - 0.02), M("tyPentRail", "#e8e2d2"));
+    { const pw = M("tyPentWain", "#5a4234"), pr = M("tyPentWainR", "#463326");   // smooth dark panelling over the plank wainscot on the other walls, so no wall reads as boards
+      b.add(B(ox + W / 2 - 0.07, 0, z0, ox + W / 2 - 0.045, 1.0, z1), pw); b.add(B(ox - W / 2 + 0.045, 0, z0, ox - W / 2 + 0.07, 1.0, z1), pw);
+      for (const yy of [0.1, 0.92]) { b.add(B(ox + W / 2 - 0.08, yy, z0, ox + W / 2 - 0.06, yy + 0.04, z1), pr); b.add(B(ox - W / 2 + 0.06, yy, z0, ox - W / 2 + 0.08, yy + 0.04, z1), pr); }
+      for (let x = -3.0; x <= 3.0; x += 0.75) for (const zz of [z1 - 0.07]) b.add(B(ox + x, 0.1, zz, ox + x + 0.04, 0.96, zz + 0.04), pr); }
     b.add(B(ox - 2.95, 0, z1 - 0.5, ox - 1.75, 2.3, z1 - 0.05), M("tyCase", "#4a3424"));
+    b.add(B(ox + 1.7, 0, z1 - 0.7, ox + 2.3, 1.35, z1 - 0.05), M("tyCab2", "#7a8288")); for (let k = 0; k < 3; k++) { b.add(B(ox + 1.76, 0.15 + k * 0.42, z1 - 0.72, ox + 2.24, 0.5 + k * 0.42, z1 - 0.7), M("tyCabD2", "#6a7278")); b.add(B(ox + 1.9, 0.3 + k * 0.42, z1 - 0.74, ox + 2.1, 0.34 + k * 0.42, z1 - 0.72), M("tyCabH2", "#d8b04a")); }
     for (let k = 0; k < 4; k++) { b.add(B(ox - 2.9, 0.3 + k * 0.52, z1 - 0.48, ox - 1.8, 0.34 + k * 0.52, z1 - 0.06), M("tyShelf", "#5a3e28"));
       for (let j = 0; j < 9; j++) { const x = ox - 2.86 + j * 0.115, hh = 0.32 + rr(k * 9 + j) * 0.1; b.add(B(x, 0.34 + k * 0.52, z1 - 0.4, x + 0.1, 0.34 + k * 0.52 + hh, z1 - 0.1), M("tyBook" + ((k + j) % 3), ["#6a2a22", "#2a3a5a", "#3a4a2a"][(k + j) % 3])); } }
     b.build(R, true); }
