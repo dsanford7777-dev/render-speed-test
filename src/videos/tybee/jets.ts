@@ -46,7 +46,23 @@ export const buildB47 = (ghost = false, bright = false): B47 => {
   // fuselage: nose at +16.5, tail cone at -16.5
   const fuse = lathe([[16.6, 0.02], [16.3, 0.6], [15.4, 1.05], [13.8, 1.3], [10, 1.42], [-6, 1.42], [-12, 1.1], [-15.5, 0.62], [-16.6, 0.3]], 28, 1.08);
   // ghost (a cut-away): the fuselage is a pale see-through shell so the bomb on its rack shows inside
-  if (ghost) { const gm = bright ? new THREE.MeshBasicMaterial({ color: "#a8c4e4", transparent: true, opacity: 0.34, depthWrite: false, side: THREE.DoubleSide }) : new THREE.MeshLambertMaterial({ color: "#d8e0ec", transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide }), gs = new THREE.Mesh(fuse, gm); gs.renderOrder = 4; G.add(gs); } else b.add(fuse, metal());
+  // (the plain ghost, used by the practice-mission picture: a clear blue tint, and below it the bay drawn as a lit outline box with a darker inside, the bomb in it)
+  if (ghost) { const gm = bright ? new THREE.MeshBasicMaterial({ color: "#a8c4e4", transparent: true, opacity: 0.34, depthWrite: false, side: THREE.DoubleSide }) : new THREE.MeshBasicMaterial({ color: "#86b0ea", transparent: true, opacity: 0.26, depthWrite: false, side: THREE.DoubleSide }), gs = new THREE.Mesh(fuse, gm); gs.renderOrder = 4; G.add(gs);
+    if (!bright) { // the bay: a box 1.4 wide, 0.95 tall, 5.4 long round the bomb on its rack; twelve amber edge bars and a darker, translucent inside
+      const hx = 0.7, y0 = -1.3, y1 = -0.35, z0 = -3.7, z1 = 1.7, bar = new THREE.MeshBasicMaterial({ color: "#ffd25a" }), ob = new THREE.Group(), r = 0.075;
+      const rod = (a: THREE.Vector3, z: THREE.Vector3) => { const d = z.clone().sub(a), l = d.length(), cy = new THREE.CylinderGeometry(r, r, l, 6); cy.translate(0, l / 2, 0); cy.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())); cy.translate(a.x, a.y, a.z); const m = new THREE.Mesh(cy, bar); m.layers.set(NOINK); ob.add(m); };
+      const C = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+      for (const x of [-hx, hx]) for (const y of [y0, y1]) rod(C(x, y, z0), C(x, y, z1));
+      for (const z of [z0, z1]) { rod(C(-hx, y0, z), C(hx, y0, z)); rod(C(-hx, y1, z), C(hx, y1, z)); rod(C(-hx, y0, z), C(-hx, y1, z)); rod(C(hx, y0, z), C(hx, y1, z)); }
+      const vol = new THREE.Mesh(new THREE.BoxGeometry(2 * hx, y1 - y0, z1 - z0).translate(0, (y0 + y1) / 2, (z0 + z1) / 2), new THREE.MeshBasicMaterial({ color: "#2e4272", transparent: true, opacity: 0.2, depthWrite: false, side: THREE.DoubleSide })); vol.renderOrder = 3; vol.layers.set(NOINK); ob.add(vol);
+      // the fuselage as a lit cage: a hoop every 1.6 m and eight long rails along the shell, so the whole body reads at night
+      { const ST: [number, number][] = [[16.6, 0.02], [16.3, 0.6], [15.4, 1.05], [13.8, 1.3], [10, 1.42], [-6, 1.42], [-12, 1.1], [-15.5, 0.62], [-16.6, 0.3]];
+        const rAt = (z: number) => { for (let i = 0; i < ST.length - 1; i++) { const [za, ra] = ST[i], [zb, rb] = ST[i + 1]; if (z <= za && z >= zb) return ra + (rb - ra) * ((za - z) / (za - zb)); } return 0.3; };
+        const cage = new THREE.MeshBasicMaterial({ color: "#d4e6ff" }), cr = 0.05;
+        for (let z = 15.0; z >= -15.2; z -= 1.6) { const h = new THREE.TorusGeometry(rAt(z), cr, 5, 28); h.scale(1, 1.08, 1); h.translate(0, 0, z); const m = new THREE.Mesh(h, cage); m.layers.set(NOINK); ob.add(m); }
+        for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2 + Math.PI / 8, pts: THREE.Vector3[] = []; for (let z = 16.2; z >= -16.2; z -= 1.35) { const rr = rAt(z); pts.push(new THREE.Vector3(Math.cos(a) * rr, Math.sin(a) * rr * 1.08, z)); }
+          const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, cr, 5), cage); m.layers.set(NOINK); ob.add(m); } }
+      G.add(ob); } } else b.add(fuse, metal());
   // the tandem bubble canopy (two seats in line, the third crewman in the nose) on top of the fore fuselage
   { const c = new THREE.SphereGeometry(1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2); c.scale(0.78, 0.82, 3.4); c.translate(0, 1.25, 11.6); b.add(c, glass());
     for (const z of [10.0, 11.6, 13.2]) { const fr = new THREE.TorusGeometry(0.8, 0.05, 6, 20, Math.PI); fr.scale(0.98, 1.02, 1); fr.translate(0, 1.25, z); b.add(fr, metalD()); } }
@@ -110,7 +126,7 @@ export const buildB47 = (ghost = false, bright = false): B47 => {
 /** the F-86 Sabre (about 11.4 m long, 11.3 m span): a round nose intake, a bubble canopy, low swept wings, a swept fin and
  *  tailplane; bare metal with yellow bands round the fin (a squadron's, no insignia) */
 export const buildF86 = (): { group: THREE.Group; keyPoints: () => THREE.Vector3[] } => {
-  const G = new THREE.Group(), b = new Batch();
+  const G = new THREE.Group(), b = new Batch(), metal = () => M("tyF86", "#56627a", DS); // a darker slate than the B-47's pale skin, so the fighter reads as its own aircraft
   b.add(lathe([[5.7, 0.62], [5.4, 0.72], [3.5, 0.78], [0, 0.8], [-3.6, 0.62], [-5.7, 0.42]], 24, 1.12), metal());
   { const lip = new THREE.TorusGeometry(0.6, 0.08, 8, 20); lip.translate(0, 0, 5.72); b.add(lip, M("tyLip", "#5a6068", DS)); const ins = new THREE.CircleGeometry(0.56, 20); ins.translate(0, 0, 5.6); b.add(ins, M("tyIntake", "#3a4048", DS)); }
   { const c = new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2); c.scale(0.5, 0.55, 1.25); c.translate(0, 0.78, 2.3); b.add(c, glass()); }
