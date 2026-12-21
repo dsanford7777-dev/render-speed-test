@@ -20,7 +20,7 @@
 | 16 | fell | 1247-1308 | 0:41.6-0:43.6 | moves | and the story goes it fell off the cart. |
 | 17 | chip | 1309-1381 | 0:43.6-0:46.1 | moves | Souvenir hunters chipped at both halves with hammers. |
 | 18 | doorstep | 1382-1450 | 0:46.1-0:48.4 | moves, whip | One 400-pound chunk became a doorstep. |
-| 19 | back | 1451-1508 | 0:48.4-0:50.3 | still, whip | In 1880, the top half was hauled back |
+| 19 | back | 1451-1508 | 0:48.4-0:50.3 | moves, whip | In 1880, the top half was hauled back |
 | 20 | reunite | 1509-1567 | 0:50.3-0:52.3 | moves | and reunited with the bottom on the shore. |
 | 21 | carve | 1568-1643 | 0:52.3-0:54.8 | moves | And they carved a date into it: 1620. |
 | 22 | after | 1644-1708 | 0:54.8-0:57.0 | moves | 260 years after the landing. |
