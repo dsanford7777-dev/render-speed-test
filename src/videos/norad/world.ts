@@ -73,7 +73,7 @@ const SUc = 0.00216;
 const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
 
 /** papers people hold: letters, a child's letter, the newspaper, an envelope */
-export const CARD_SIZE: Record<CardKind, [number, number]> = { letter: [0.216, 0.279], kid: [0.216, 0.279], news: [0.38, 0.49], env: [0.24, 0.15] };
+export const CARD_SIZE: Record<CardKind, [number, number]> = { letter: [0.216, 0.279], kid: [0.216, 0.279], news: [0.38, 0.49], env: [0.24, 0.15], adn: [0.38, 0.49], adw: [0.38, 0.49] };
 class CardPool {
   list: THREE.Mesh[] = [];
   constructor(root: THREE.Object3D, tex: THREE.Texture, n: number, w: number, h: number, layer: number) {
@@ -115,7 +115,7 @@ export class HbWorld {
     this.woods = buildWoods(); this.village = buildVillage(); this.room = buildRoom();
     R.add(this.woods.group, this.village.group, this.room.group);
     { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 10; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
-    const tx: Record<CardKind, () => THREE.Texture> = { letter: letterTex, kid: kidLetterTex, news: adTex, env: () => envTex(0) };
+    const tx: Record<CardKind, () => THREE.Texture> = { letter: letterTex, kid: kidLetterTex, news: adTex, adn: () => adTex("num"), adw: () => adTex("warn"), env: () => envTex(0) };
     this.cards = Object.fromEntries((Object.keys(tx) as CardKind[]).map((k) => [k, new CardPool(R, tx[k](), 2, CARD_SIZE[k][0], CARD_SIZE[k][1], NOINK)])) as Record<CardKind, CardPool>;
   }
 

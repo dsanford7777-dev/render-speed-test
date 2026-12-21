@@ -188,8 +188,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       crown: f >= t0 && f < t0 + 40 ? { p: SPLASH, r: 1.4 + 2.2 * k, h: Math.max(0.05, (0.4 + 2.6 * Math.sin(Math.min(1, k * 1.4) * PI * 0.8)) * (1 - clamp01((f - t0 - 22) / 18))) } : undefined,
       subjects: [["the Aerodrome", add(p, 0, 1.2, 0), 1.5]] }; },
   // built by Samuel Langley, head of the Smithsonian.: Langley (black frock coat) behind his desk with the telegram, weary
-  langley: (s, f) => { const L0 = BEHIND(-0.3); const cam = std(s, f, L0, -0.35); const h = held(cam, L0, "letter", HOLD);
-    return { light: "office", noFlag: true, dof: 0.04, focus: head(L0), cam, people: [P("langley", L0, "firm", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
+  langley: (s, f) => { const L0 = Rm(2.3, 0, 2.1); const cam = std(s, f, L0, -0.2, 3.9, 0.3, 1.1); const h = held(cam, L0, "letter", HOLD);
+    // (Dec 21 round 2 g06: no desk here: the desk front filled the bottom 40 % and the seated man's leg showed under it) Langley stands by the wall, the telegram held up
+    return { light: "office", noFlag: true, dof: 0.04, focus: head(L0), cam, fg: [{ kind: "rug", p: add(L0, 0, 0, -0.9), yaw: 0, w: 2.6 }], people: [P("langley", L0, "firm", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
       subjects: [["Langley", head(L0), 0.25], ["the telegram", h.card.p, 0.05]] }; },
   // In 1914, the Smithsonian hired: in the Smithsonian office (flag), Walcott hands the contract across to Curtiss, both smiling
   y1914: (s, f) => { const Wa = Rm(0.75, 0, 0.55), Cu = Rm(-0.2, 0, 0.45);
@@ -229,7 +230,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "smith", dof: 0.01, focus: AER, cam, subjects: [["the Aerodrome", AER, 1.2], ["the label", Hl(-3.5, 2.45, RAIL - 0.7), 0.2]] }; },
   // Orville was furious. So in 1928,: Orville in Dayton with the newspaper, angry
   furious: (s, f) => { const O = Rm(1.35, 0, 1.15), pp = Rm(0.5, 0.83, 1.55);
-    const cam = move({ pos: Rm(3.0, 1.55, -2.6), look: Rm(0.6, 1.05, 1.5) }, { pos: Rm(2.8, 1.55, -2.4), look: Rm(0.6, 1.05, 1.5) }, f, s.a, s.b);
+    const cam = move({ pos: Rm(3.0, 1.55, -2.6), look: Rm(0.6, 1.3, 1.5) }, { pos: Rm(2.8, 1.55, -2.4), look: Rm(0.6, 1.3, 1.5) }, f, s.a, s.b);
     return { light: "dayton", dof: 0.04, focus: head(O), cam, cards: [{ kind: "news", p: pp, spin: 0.3, s: 1, flat: true }],
       people: [P("orvilleMad", O, "angry", 0, { side: { phase: 0, mirror: false, stand: true, point: add(pp, 0, 0.06, 0) } })], subjects: [["Orville", head(O), 0.25]] }; },
   // he shipped his Flyer to the Science Museum in London.: London under the SCIENCE MUSEUM sign: the Flyer's crate opened on the floor,
@@ -310,16 +311,19 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = move({ pos: Hl(0.9, 1.3, RAIL - 5.4), look: Hl(0.6, 1.2, PLINTH.z) }, { pos: Hl(0.85, 1.3, RAIL - 5.0), look: Hl(0.6, 1.2, PLINTH.z) }, f, s.a, s.b);
     return { light: "wash", dof: 0.02, focus: head(Ex), cam, people: [P("executor", Ex, "firm", 0, { heading: PI, hw: [Hl(0.25, 0.88, RAIL - 0.02)] })], subjects: [["the executor", head(Ex), 0.25], ["the Flyer", FLY, 0.6]] }; },
   // That deal still stands.: the museum today, the Flyer on its plinth, a father and daughter at the rail, her pointing up
-  stands: (s, f) => { const Gi = Hl(2.0, 0, RAIL - 2.2), Da = Hl(1.3, 0, RAIL - 2.5);
-    const cam = move({ pos: Hl(3.6, 2.4, RAIL - 8.5), look: Hl(-0.2, -0.5, PLINTH.z - 1.5) }, { pos: Hl(3.3, 2.4, RAIL - 8.0), look: Hl(-0.2, -0.5, PLINTH.z - 1.5) }, f, s.a, s.b);
-    return { light: "today", dof: 0.01, focus: FLY, cam, people: [P("girl", Gi, "beam", 0.3, { heading: PI, wave: 1 }), P("dad", Da, "smile", 0.3, { heading: PI })],
+  stands: (s, f) => { const Gi = Hl(0.25, 0, RAIL - 2.0), Da = Hl(1.0, 0, RAIL - 2.35);
+    const cam = move({ pos: Hl(0.85, 1.55, RAIL - 6.0), look: Hl(0.65, 0.2, PLINTH.z) }, { pos: Hl(0.8, 1.55, RAIL - 5.6), look: Hl(0.65, 0.2, PLINTH.z) }, f, s.a, s.b);
+    // the girl waves at the Flyer; her father points up at it (one arm raised toward it, his eyes on it)
+    return { light: "today", dof: 0.01, focus: head(Gi, 1.1), cam, people: [P("girl", Gi, "beam", -0.4, { heading: PI, wave: 1 }), P("dad", Da, "smile", -0.4, { heading: PI, hw: [add(Da, -0.55, 2.0, -0.1)] })],
       subjects: [["the Flyer", FLY, 0.6], ["the girl", head(Gi, 1.1), 0.2]] }; },
   // Should a contract get to decide who flew first?: the father and daughter turn to us, the Flyer above them (the end card: the
   // mascot walks in at the left and smacks Subscribe; the pair right of middle)
-  end: (s, f) => { const Gi = Hl(6.05, 0, RAIL - 0.6), Da = Hl(5.65, 0, RAIL - 0.9);
-    const cam = move({ pos: Hl(7.4, 1.45, RAIL - 5.4), look: Hl(5.2, 1.5, RAIL + 2) }, { pos: Hl(7.4, 1.45, RAIL - 5.2), look: Hl(5.2, 1.5, RAIL + 2) }, f, s.a, s.b);
-    return { light: "today", dof: 0.02, focus: head(Da), cam, people: [P("girl", Gi, "beam", 0), P("dad", Da, "smile", 0)],
-      subjects: [["the dad", head(Da), 0.25]] }; },
+  end: (s, f) => { const C: V3 = Hl(-11, 1.22, -9), psi = (2 * PI) / 180, d = (k: number, ang = psi): V3 => [C[0] + Math.cos(ang) * k, 0, C[2] + Math.sin(ang) * k];
+    // the camera looks flat along the hall's floor to the brick side wall 24 m off, so its foot (the floor line) sits at about 57 % under the walking-in mascot
+    const at2 = (k: number, lat: number): V3 => { const q = d(k); return [q[0] - Math.sin(psi) * lat, 0, q[2] + Math.cos(psi) * lat]; }, Gi = at2(4.7, 0.55), Da = at2(4.9, -0.15), tgt = (k: number): V3 => [C[0] + Math.cos(psi) * k, C[1], C[2] + Math.sin(psi) * k];
+    const cam = move({ pos: C, look: tgt(10) }, { pos: add(C, Math.cos(psi) * 0.3, 0, Math.sin(psi) * 0.3), look: tgt(10) }, f, s.a, s.b);
+    return { light: "today", dof: 0.02, focus: head(Da), cam, fg: [{ kind: "rug", p: at2(4.4, 0.1), yaw: PI / 2 - psi, w: 3.6 }], people: [P("girl", Gi, "beam", 0, { heading: -PI / 2 }), P("dad", Da, "smile", 0, { heading: -PI / 2, s: 0.88 })],
+      subjects: [["the dad", head(Da, 1.5), 0.25]] }; },
 };
 
 /** framing trims from the local framing check: dx slides the camera sideways (metres, + = to its right), dy moves only its

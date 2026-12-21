@@ -529,6 +529,7 @@ const brimBottom = (o: Outfit, H: Blob, hc: number): number | undefined => {
   // a cap's visor: the half-ellipse under the cap's cut line (Crater review 1: brows were drawn on the visor)
   if (o.hat === "cap") return hc - H.b + 0.3 * HH + 1.5 * u + 0.06 * HH + ow / 2 + tip;
   if (o.hat === "fire") return hc - H.b + 0.3 * HH + 1.5 * u + 0.07 * HH + ow / 2 + tip;
+  if (o.hat === "elf") return hc - H.b + 0.3 * HH + 0.09 * HH + ow / 2 + tip;
   // a work hard hat's brim (the ellipse 1.5u under the dome's cut line, half-height 0.055 HH; Old Man contact review 2: brows
   // were drawn on the hard hat above its brim)
   if (o.hat === "hardhat" || o.hat === "minerhat") return hc - H.b + (0.3 - (o.hatUp ?? 0)) * HH + 1.5 * u + 0.055 * HH + ow / 2 + tip;
@@ -869,6 +870,15 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     const body = R(pts);
     p.shadedFill(body, col, mul(col, SH_FELT), light, 0.6 * W, 0.4);
     p.poly(body, null, ow);
+  } else if (o.hat === "elf") {
+    // a pointed elf hat (santatown, Dec 2026): a cone in o.cap bent over to one side, a trim band round its base (o.band), a pom at the tip (o.markCol)
+    const hx = cx + 0.5 * H.asym * H.a, yb = crown + 0.3 * HH, wb = 0.52 * W, ht = 0.78 * HH, col = o.cap ?? "#2e7a4a";
+    const tip: P2 = [hx + 0.62 * wb, yb - ht];
+    const body = R([[hx - wb, yb + 1 * u], [hx - 0.86 * wb, yb - 0.34 * ht], [hx - 0.34 * wb, yb - 0.72 * ht], tip, [hx + 0.2 * wb, yb - 0.66 * ht], [hx + 0.66 * wb, yb - 0.3 * ht], [hx + wb, yb + 1 * u]]);
+    p.shadedFill(body, col, mul(col, SH_FELT), light, wb, 0.4);
+    p.poly(body, null, ow);
+    p.band(R([[hx - wb, yb - 0.02 * HH], [hx + wb, yb - 0.02 * HH]]), o.band ?? "#f6f2e8", 0.11 * HH, 1.4 * u, "round");
+    const [px, py] = R([tip])[0]; p.ell(px, py, 7.5 * u, 7.5 * u, o.markCol ?? "#f6f2e8", 1.6 * u);
   } else if (o.hat === "bonnet") {
     const [bx, by] = R([[cx + (side ? 6 * u : 0), crown + 0.16 * HH]])[0];
     p.arc(bx, by, 0.5 * W, 0.2 * HH, 200, 340, 7 * u, BONNET_BRIM);
