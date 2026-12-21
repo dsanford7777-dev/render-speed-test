@@ -73,6 +73,9 @@ import { OldMan, OLDMAN_FRAMES } from "./videos/oldman/OldMan";
 import { Cfp, CFP_FRAMES } from "./videos/cfp/Cfp";
 import { LooksSheet, LOOKS_SHEET_FRAMES } from "./videos/looks/LooksSheet";
 import { FootballPreview, FOOTBALL_PREVIEW_FRAMES } from "./videos/football/FootballPreview";
+import { YearStory, YEARSTORY_FRAMES } from "./videos/yearstory/YearStory";
+import { YearStoryAi, YEARSTORYAI_FRAMES } from "./videos/yearstoryai/YearStoryAi";
+import { YearStoryCut, YEARSTORYCUT_FRAMES } from "./videos/yearstorycut/YearStoryCut";
 import { CrossingPreview, CROSSING_PREVIEW_FRAMES } from "./videos/crossing/Preview";
 import { Crossing, CROSSING_FRAMES, CrossGrok, CROSSGROK_FRAMES, CrossClaude, CROSSCLAUDE_FRAMES } from "./videos/crossing/Crossing";
 import { Dream, DREAM_FRAMES } from "./videos/dream/Dream";
@@ -196,6 +199,9 @@ const BlimpPadded = padded(Blimp);
 const OldManPadded = padded(OldMan);
 const CfpPadded = padded(Cfp);
 const FootballPreviewPadded = padded(FootballPreview);
+const YearStoryPadded = padded(YearStory);
+const YearStoryAiPadded = padded(YearStoryAi);
+const YearStoryCutPadded = padded(YearStoryCut);
 const CrossingPreviewPadded = padded(CrossingPreview);
 const CrossingPadded = padded(Crossing);
 const CrossGrokPadded = padded(CrossGrok);
@@ -499,4 +505,10 @@ export const Root: React.FC = () => (<>
   <Composition id="CtyGrokPadded" component={CtyGrokPadded} durationInFrames={CTYGROK_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="CtyGem" component={CtyGem} durationInFrames={CTYGEM_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="CtyGemPadded" component={CtyGemPadded} durationInFrames={CTYGEM_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="YearStory" component={YearStory} durationInFrames={YEARSTORY_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="YearStoryPadded" component={YearStoryPadded} durationInFrames={YEARSTORY_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="YearStoryAi" component={YearStoryAi} durationInFrames={YEARSTORYAI_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="YearStoryAiPadded" component={YearStoryAiPadded} durationInFrames={YEARSTORYAI_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="YearStoryCut" component={YearStoryCut} durationInFrames={YEARSTORYCUT_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="YearStoryCutPadded" component={YearStoryCutPadded} durationInFrames={YEARSTORYCUT_FRAMES + PAD} fps={30} width={1080} height={1920} />
 </>);
