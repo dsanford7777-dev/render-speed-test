@@ -138,5 +138,12 @@
     "release": "Repick-20261220-0622",
     "publishAt": "2026-12-29T16:00:00Z",
     "comment": "Would you have changed your picks?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "32jughVnp2Y",
+    "release": "RepickGpt-20261220-0555",
+    "publishAt": "2026-12-29T22:00:00Z",
+    "comment": "Was GPT right to switch?"
   }
 ]

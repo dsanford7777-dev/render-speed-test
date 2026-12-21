@@ -194,5 +194,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "32jughVnp2Y",
+    "release": "RepickGpt-20261220-0555",
+    "asset": "RepickGpt.mp4",
+    "publishAt": "2026-12-29T22:00:00Z",
+    "title": "Texas Won by 26. Then GPT Dropped Texas. #ai #shorts",
+    "caption": "Texas Won by 26. Then GPT Dropped Texas. #ai\n\nBefore the playoff, four AI models picked the Rose Bowl, Wake Forest vs. the winner of Texas and Boise State. Claude, Grok and Gemini took Wake Forest. GPT-6.1 Terra took Texas.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
