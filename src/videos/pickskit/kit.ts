@@ -50,8 +50,8 @@ export const head = (p: V3, y = 1.5): V3 => add(p, 0, y, 0);
 type X = Partial<St3>;
 /** the set's two teams when a shot names none (a shot passes { teams: [home, away] } in x to dress the stadium for a game) */
 const TEAMS: [string, string] = ["Georgia", "Utah"];
-/** every shot: the two teams on the set, this video's brand spots */
-const base = (video: string): Pick<St3, "light" | "teams" | "brandsFor" | "desk"> => ({ light: "day", teams: TEAMS, brandsFor: video, desk: DESK_PLATE });
+/** every shot: the two teams on the set. No brand posters (Daniel, Dec 21 2026: none in new videos) */
+const base = (_video: string): Pick<St3, "light" | "teams" | "brandsFor" | "desk"> => ({ light: "day", teams: TEAMS, brandsFor: undefined, desk: DESK_PLATE });
 
 // ---------------- the places ----------------
 const BD = FB.board, T23 = Math.tan((23 * Math.PI) / 180);
