@@ -1,7 +1,7 @@
 FACT SHEET: STORIES OF 2026
 
 32 stories, in the order they began. The order says nothing about how big a story is.
-Facts are as they stood on 10 December 2026. Every story has a code in square brackets: use the code in your answer.
+Facts are as they stood on 20 December 2026. Every story has a code in square brackets: use the code in your answer.
 Where two sources give different numbers, both are printed with the source of each.
 
 [iran_protests] Iran's government crushes nationwide protests
@@ -16,7 +16,7 @@ When: January 3. Where: Venezuela.
 - On January 3 US forces bombed targets across northern Venezuela, captured President Nicolás Maduro and his wife, Cilia Flores, and took them to New York, where both pleaded not guilty to drug and weapons charges on January 5.
 - About 80 people died, Venezuelan and Cuban military and civilians, and seven American soldiers were wounded.
 - The Trump administration called it a law-enforcement action with military support. Officials of the United Nations and other countries, and experts in international law, said the raid violated the UN Charter and Venezuela's sovereignty.
-- Venezuela's government stayed in place under an acting president, Delcy Rodríguez, sworn in on January 5. Since then, Wikipedia says, the US State Department has exercised control over core parts of Venezuela's governance, including its finances and natural resources. A US blockade of Venezuelan oil exports contributed to a crisis in Cuba.
+- Venezuela's government stayed in place under an acting president, Delcy Rodríguez, sworn in on January 5. Since then, Wikipedia says, the US State Department has exercised control over core parts of Venezuela's governance, including its finances and natural resources.
 
 [minneapolis_shutdown] Federal agents kill two Americans in Minneapolis, and the longest US government shutdown follows
 When: January 7 to April 30. Where: United States.
@@ -46,7 +46,7 @@ When: February 6 to 22. Where: Italy.
 When: February 20. Where: United States.
 - On February 20 the US Supreme Court ruled, 6 to 3, that the emergency-powers law President Trump had used does not let a president set tariffs on his own. The ruling cancelled many of the tariffs of his second term.
 - Since the ruling, businesses that had paid those tariffs have been getting refunds, and Trump has imposed other tariffs under different laws.
-- The average US tariff rate had risen from 2.5% to an estimated 27% between January and April 2025, the highest in over a century. After the ruling and other changes it stood at 12.1% on July 21, 2026.
+- The average US tariff rate had risen from 2.5% to an estimated 27% between January and April 2025, the highest in over a century. After the ruling and other changes it stood at 11% in December 2026.
 
 [iran_war] The United States and Israel go to war with Iran
 When: from February 28; still going on. Where: Iran, Israel, the Persian Gulf, Lebanon.
@@ -66,11 +66,6 @@ When: April 1 to 10. Where: space; launched from Florida.
 - The crew were Reid Wiseman, Victor Glover, Christina Koch and the Canadian Jeremy Hansen: among them the first woman, the first person of color and the first non-American to travel around the Moon.
 - On April 6 they reached 252,756 miles from Earth, the farthest any humans have been; the old record, 248,655 miles, was Apollo 13's. They splashed down in the Pacific on April 10.
 - It was a test flight for a later mission that is meant to put humans back on the Moon's surface.
-
-[hantavirus_ship] A hantavirus outbreak on a cruise ship
-When: April to July 2. Where: South Atlantic; the Dutch ship MV Hondius.
-- In April an outbreak of hantavirus (the Andes virus) was found on the Dutch cruise ship MV Hondius, which had left Ushuaia, Argentina, on April 1 for Antarctica. Three people died. Wikipedia's summary counts 12 confirmed cases.
-- The Andes virus is the only hantavirus known to spread between people. The World Health Organization said the risk of an epidemic was low, and declared the outbreak over on July 2.
 
 [hungary_orban] Hungary votes out Viktor Orbán after 16 years
 When: April 12. Where: Hungary.
@@ -93,13 +88,8 @@ When: May 7 to July 20. Where: United Kingdom.
 [ebola] An Ebola epidemic in central Africa
 When: from May 14; still going on. Where: Democratic Republic of the Congo, Uganda, Kenya.
 - The first cases were reported on May 14 in Ituri Province in the east of the Democratic Republic of the Congo. On May 16 the World Health Organization declared a public health emergency of international concern.
-- By the first week of December there were 12,789 confirmed cases and 6,336 confirmed deaths: 6,332 in the Congo, 2 in Uganda and 2 in Kenya. Wikipedia says the true scale is likely larger. By early August it was the fastest-growing Ebola outbreak on record and the second largest.
+- By December 16 there were 13,423 confirmed cases and 6,714 confirmed deaths: 6,710 in the Congo, 2 in Uganda and 2 in Kenya. Wikipedia says the true scale is likely larger. By early August it was the fastest-growing Ebola outbreak on record and the second largest.
 - It is caused by the Bundibugyo strain of the virus; existing treatments and vaccines are for a different strain. It has spread to seven more provinces of the Congo, with isolated cases in Uganda, Kenya, Nigeria and France.
-
-[china_mine] A coal mine explosion in China
-When: May 22. Where: Shanxi, China.
-- On May 22 a gas explosion at the Liushenyu coal mine in Shanxi province killed 82 people. 247 workers were underground at the time.
-- State media reported the next day that executives of the company that runs the mine had been detained.
 
 [mindanao_quake] A magnitude 7.8 earthquake in the Philippines
 When: June 8. Where: Mindanao, Philippines.
@@ -149,7 +139,7 @@ When: August 25. Where: United States.
 [nepal_tibet_floods] Floods on the Nepal-China border
 When: August 26. Where: Nepal and Tibet (China).
 - On the morning of August 26 flash floods and flows of debris destroyed the Gyirong border crossing between China and Nepal and struck dozens of settlements along 45 miles of the Trishuli River in Nepal.
-- The death counts differ. Wikipedia: at least 5,366 dead and 1,370 missing in Nepal, and 43 dead and 519 missing in Tibet. CNN's list: more than 1,300 killed.
+- The death counts differ. Wikipedia: at least 5,366 dead and 1,370 missing in Nepal, and 43 dead and 519 missing in Tibet. CNN's list: more than 1,300 killed. AFP's list: more than 1,400 killed and over 5,500 missing.
 - Experts say the cause was a large avalanche of rock and ice high in the Himalayas, first reported as the collapse of a glacier.
 
 [french_unrest] Riots in France and protests across Europe over the cost of living
@@ -169,10 +159,23 @@ When: October 25. Where: Serbia.
 - In an early election on October 25, a list of candidates that grew out of mass student protests, the Student List, won 53.69% of the vote and 140 of the 250 seats in Serbia's parliament.
 - It defeated the Serbian Progressive Party of Aleksandar Vučić, in power since 2012. Vučić conceded on election night.
 
+[israel_election] Netanyahu loses power in Israel's election
+When: October 27 to December 10. Where: Israel.
+- In a parliamentary election on October 27, Prime Minister Benjamin Netanyahu lost his majority. CNN's list says his bloc of right-wing and ultra-Orthodox parties won only 53 of the 120 seats. His Likud party still won the most seats, 27.
+- Turnout was 77.98%, which Wikipedia calls exceptionally high, especially in Arab communities; Arab parties gained nine seats.
+- On December 10 a government led by Gadi Eisenkot, a former chief of staff of Israel's army, won a confidence vote in parliament and replaced Netanyahu's. Wikipedia says Eisenkot is the first Israeli prime minister of Mizrahi origin.
+- AFP's list calls it a pivotal election, seen as a referendum on a term dominated by war.
+
+[jensen_huang] Nvidia's chief executive resigns over an affair, then returns
+When: October 29 to November 23. Where: United States.
+- On October 29 The New York Times reported that US officials suspected Alice Huang, a Chinese businesswoman with whom Jensen Huang, the co-founder and chief executive of the chip maker Nvidia, had had an affair, of having been recruited as a spy by China's Ministry of State Security. Other officials disputed that, and no evidence or charges have come forward.
+- On November 11 the Times reported that he had also had a relationship with an executive who reported to him. Nvidia's board accepted his resignation that day and announced it on November 12. AFP's list says the news sent stocks tumbling.
+- On November 23 Nvidia's board reinstated him. President Trump said he had convinced the board, and lawmakers of both parties criticized the decision.
+
 [us_midterms] Democrats win both houses of the US Congress
 When: November 3. Where: United States.
 - In the elections of November 3, halfway through President Trump's term, the Democratic Party won majorities in both the House of Representatives and the Senate. It was the first election since 2006 in which both chambers changed hands.
-- In the House, Democrats will hold at least 260 of the 435 seats, the largest majority for either party since 1990, and won the national vote by more than 14 points. In the Senate they hold 56 of 100 seats after taking nine from Republicans, among them Alaska, Kansas, Mississippi, South Carolina and Texas.
+- In the House, Democrats won 260 of the 435 seats, the largest majority for either party since 1990, and won the national vote by 14.2 points. In the Senate they hold 56 of 100 seats after taking nine from Republicans, among them Alaska, Kansas, Mississippi, South Carolina, Ohio and Texas.
 - Wikipedia says the campaign was marked by a surge in prices, made worse by the administration's tariffs and by the Strait of Hormuz crisis, and that the result was called a rebuke of Trump, the tariffs and the Iran war. It describes the result as the biggest "blue wave" in 52 years.
 
 [tech_outages] A week of technology failures in the United States

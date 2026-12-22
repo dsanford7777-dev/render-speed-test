@@ -1,7 +1,7 @@
 {
  "what": "The fact sheet of the story-of-2026 experiment: stories of 2026 that at least two published year-end lists name, each with facts checked against the files in sources/. See README-story.md.",
- "as_of": "2026-12-10",
- "as_of_words": "10 December 2026",
+ "as_of": "2026-12-20",
+ "as_of_words": "20 December 2026",
  "lists": [
   {
    "id": "wikipedia",
@@ -18,7 +18,7 @@
   {
    "id": "cnn",
    "publisher": "CNN",
-   "name": "CNN Editorial Research, \"2026 In Review Fast Facts\" (updated 1 December 2026)",
+   "name": "CNN Editorial Research, \"2026 In Review Fast Facts\" (updated 18 December 2026)",
    "file": "cnn-2026-in-review.txt"
   },
   {
@@ -34,6 +34,12 @@
    "file": "onclusive-top-news-stories-2026.txt"
   },
   {
+   "id": "afp",
+   "publisher": "AFP",
+   "name": "AFP, \"Ten events that defined 2026\" (26 November 2026), as published by Business Recorder",
+   "file": "afp-ten-events-that-defined-2026.txt"
+  },
+  {
    "id": "time",
    "publisher": "TIME",
    "name": "TIME, \"Why Dario Amodei Is TIME's 2026 Person of the Year\" (10 December 2026)",
@@ -47,6 +53,10 @@
    "when": "from December 28, 2025; deadliest days January 8-9, 2026",
    "where": "Iran",
    "named_by": [
+    {
+     "list": "afp",
+     "find": "a crackdown on anti-government protesters in Iran"
+    },
     {
      "list": "wikipedia",
      "find": "in response to authorities cracking down on protests"
@@ -122,6 +132,10 @@
    "where": "Venezuela",
    "named_by": [
     {
+     "list": "afp",
+     "find": "US captures Maduro"
+    },
+    {
      "list": "wikipedia",
      "find": "the United States launched a military operation in Venezuela that captured its sitting president Nicolás Maduro"
     },
@@ -171,7 +185,7 @@
      ]
     },
     {
-     "text": "Venezuela's government stayed in place under an acting president, Delcy Rodríguez, sworn in on January 5. Since then, Wikipedia says, the US State Department has exercised control over core parts of Venezuela's governance, including its finances and natural resources. A US blockade of Venezuelan oil exports contributed to a crisis in Cuba.",
+     "text": "Venezuela's government stayed in place under an acting president, Delcy Rodríguez, sworn in on January 5. Since then, Wikipedia says, the US State Department has exercised control over core parts of Venezuela's governance, including its finances and natural resources.",
      "checks": [
       {
        "file": "wikipedia-2026-united-states-intervention-in-venezuela.txt",
@@ -180,10 +194,6 @@
       {
        "file": "wikipedia-2026-united-states-intervention-in-venezuela.txt",
        "find": "the US State Department under Marco Rubio has exercised control over core aspects of Venezuela's governance, including its domestic finances, government appointments, revenues, foreign policy, and the distribution of its natural resources."
-      },
-      {
-       "file": "wikipedia-2026.txt",
-       "find": "leading to a blockade of Venezuelan oil exports that contributed to a crisis in Cuba"
       }
      ]
     }
@@ -214,7 +224,7 @@
       },
       {
        "file": "wikipedia-killing-of-alex-pretti.txt",
-       "find": "On January 24, 2026, Alex Jeffrey Pretti, a 37-year-old American intensive care nurse for the United States Department of Veterans Affairs, was shot multiple times and killed by two United States Customs and Border Protection officers in Minneapolis, Minnesota."
+       "find": "On January 24, 2026, Alex Jeffrey Pretti, a 37-year-old American intensive care nurse for the United States Department of Veterans Affairs, was shot and killed by two United States Customs and Border Protection officers in Minneapolis, Minnesota."
       }
      ]
     },
@@ -269,10 +279,6 @@
    "when": "January 30",
    "where": "United States, Britain, Norway",
    "named_by": [
-    {
-     "list": "wikipedia",
-     "find": "The continued release of the Epstein files"
-    },
     {
      "list": "cnn",
      "find": "February 19 - Andrew Mountbatten-Windsor, the younger brother of Britain’s King Charles III, is arrested following revelations about the former prince’s relationship with the late sex offender Jeffrey Epstein."
@@ -348,7 +354,7 @@
      "checks": [
       {
        "file": "wikipedia-disappearance-of-nancy-guthrie.txt",
-       "find": "On February 1, 2026, Nancy Guthrie (), the 84‑year‑old mother of NBC News journalist and Today co-anchor Savannah Guthrie, was kidnapped from her home in Catalina Foothills, a suburb of Tucson, Arizona"
+       "find": "was kidnapped from her home in Catalina Foothills, a suburb of Tucson, Arizona, on February 1, 2026."
       },
       {
        "file": "cnn-2026-in-review.txt",
@@ -475,11 +481,11 @@
      ]
     },
     {
-     "text": "The average US tariff rate had risen from 2.5% to an estimated 27% between January and April 2025, the highest in over a century. After the ruling and other changes it stood at 12.1% on July 21, 2026.",
+     "text": "The average US tariff rate had risen from 2.5% to an estimated 27% between January and April 2025, the highest in over a century. After the ruling and other changes it stood at 11% in December 2026.",
      "checks": [
       {
        "file": "wikipedia-tariffs-in-the-second-trump-administration.txt",
-       "find": "From January to April 2025, the overall average effective US tariff rate rose from 2.5% to an estimated 27%—the highest level in over a century. After changes, negotiations, and the invalidation of certain tariffs by the Supreme Court of the United States, the overall average effective tariff rate was 12.1% as of July 21, 2026."
+       "find": "From January to April 2025, the overall average effective US tariff rate rose from 2.5% to an estimated 27%—the highest level in over a century. After changes, negotiations, and the invalidation of certain tariffs by the Supreme Court of the United States, the overall average effective tariff rate was 11% as of December 2026."
       }
      ]
     }
@@ -491,6 +497,10 @@
    "when": "from February 28; still going on",
    "where": "Iran, Israel, the Persian Gulf, Lebanon",
    "named_by": [
+    {
+     "list": "afp",
+     "find": "Middle East war"
+    },
     {
      "list": "wikipedia",
      "find": "the United States and Israel began a war in late February with the assassination of Supreme Leader Ali Khamenei"
@@ -577,7 +587,7 @@
       },
       {
        "file": "wikipedia-2026-iran-war.txt",
-       "find": "On 8 July, the ceasefire collapsed after Iran initiated attacks on commercial vessels in the Strait of Hormuz. In September, Iran's Houthi allies launched an offensive, escalating the Yemeni civil war and launching a wave of drone and missile attacks on Saudi Arabia in October."
+       "find": "On 8 July, the ceasefire collapsed after Iran initiated attacks on commercial vessels in the Strait of Hormuz. Iran's Houthi allies launched an offensive on the Bab al-Mandab Strait – escalating the Yemeni civil war – in September, as well as a wave of drone and missile attacks on Saudi Arabia in October."
       }
      ]
     },
@@ -586,7 +596,7 @@
      "checks": [
       {
        "file": "wikipedia-2026-iran-war.txt",
-       "find": "The war has resulted in thousands of civilian and military casualties. The US Department of Defense estimated that the war has cost the US $48.3 billion in military spending As of 2026-11"
+       "find": "The war has resulted in thousands of civilian and military casualties. The US Department of Defense estimated that the war has cost the US$48.3 billion in military spending As of 2026-11"
       }
      ],
      "no_number_check": [
@@ -634,8 +644,12 @@
    "where": "space; launched from Florida",
    "named_by": [
     {
+     "list": "afp",
+     "find": "Four NASA astronauts blasted off from Kennedy Space Center"
+    },
+    {
      "list": "wikipedia",
-     "find": "the dominant headline has been NASA's Artemis II flyby of the Moon"
+     "find": "NASA's Artemis II performed a flyby of the Moon"
     },
     {
      "list": "cnn",
@@ -678,7 +692,7 @@
       },
       {
        "file": "wikipedia-2026-events.txt",
-       "find": "April 10 ** 2026 Djiboutian presidential election: incumbent president Ismaïl Omar Guelleh is re-elected for a sixth term. ** The crew of Artemis II successfully returns to Earth, splashing down safely in the Pacific Ocean"
+       "find": "April 10 ** 2026 Djiboutian presidential election: Incumbent president Ismaïl Omar Guelleh is re-elected for a sixth term. ** The crew of Artemis II successfully returns to Earth, splashing down safely in the Pacific Ocean"
       }
      ]
     },
@@ -694,67 +708,15 @@
    ]
   },
   {
-   "code": "hantavirus_ship",
-   "title": "A hantavirus outbreak on a cruise ship",
-   "when": "April to July 2",
-   "where": "South Atlantic; the Dutch ship MV Hondius",
-   "named_by": [
-    {
-     "list": "wikipedia",
-     "find": "a hantavirus outbreak on the cruise ship MV Hondius"
-    },
-    {
-     "list": "google",
-     "find": "7. Hantavirus"
-    }
-   ],
-   "facts": [
-    {
-     "text": "In April an outbreak of hantavirus (the Andes virus) was found on the Dutch cruise ship MV Hondius, which had left Ushuaia, Argentina, on April 1 for Antarctica. Three people died. Wikipedia's summary counts 12 confirmed cases.",
-     "checks": [
-      {
-       "file": "wikipedia-mv-hondius-hantavirus-outbreak.txt",
-       "find": "In April 2026, an outbreak of hantavirus infection caused by the Andes virus was identified on the Dutch cruise ship MV Hondius."
-      },
-      {
-       "file": "wikipedia-mv-hondius-hantavirus-outbreak.txt",
-       "find": "The ship departed from Ushuaia, Argentina, on 1 April"
-      },
-      {
-       "file": "wikipedia-mv-hondius-hantavirus-outbreak.txt",
-       "find": "deaths = 3"
-      },
-      {
-       "file": "wikipedia-mv-hondius-hantavirus-outbreak.txt",
-       "find": "confirmed_cases = 12"
-      }
-     ]
-    },
-    {
-     "text": "The Andes virus is the only hantavirus known to spread between people. The World Health Organization said the risk of an epidemic was low, and declared the outbreak over on July 2.",
-     "checks": [
-      {
-       "file": "wikipedia-mv-hondius-hantavirus-outbreak.txt",
-       "find": "The Andes virus is the only known hantavirus to spread between humans."
-      },
-      {
-       "file": "wikipedia-mv-hondius-hantavirus-outbreak.txt",
-       "find": "The World Health Organization has emphasized that the risk of an epidemic is low"
-      },
-      {
-       "file": "wikipedia-mv-hondius-hantavirus-outbreak.txt",
-       "find": "On 2 July 2026, the World Health Organization officially declared the outbreak to be over"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "code": "hungary_orban",
    "title": "Hungary votes out Viktor Orbán after 16 years",
    "when": "April 12",
    "where": "Hungary",
    "named_by": [
+    {
+     "list": "afp",
+     "find": "Hungary’s Viktor Orban suffered a landslide defeat in April"
+    },
     {
      "list": "wikipedia",
      "find": "Celebration in Budapest following Péter Magyar's TISZA victory in the Hungarian parliamentary election, marking the end of Viktor Orbán's 16-year premiership"
@@ -804,8 +766,12 @@
    "where": "United States and worldwide",
    "named_by": [
     {
+     "list": "afp",
+     "find": "AI out of control?"
+    },
+    {
      "list": "wikipedia",
-     "find": "Artificial intelligence has continued to advance, with increasing focus on scaling models, infrastructure, and commercial applications."
+     "find": "Artificial intelligence has continued to advance rapidly, including its mathematical use for multiple proofs of the Riemann hypothesis and dozens of other unsolved mathematical problems."
     },
     {
      "list": "time",
@@ -892,7 +858,7 @@
    "named_by": [
     {
      "list": "wikipedia",
-     "find": "Right-wing parties in Europe continued to gain ground in Spain, the United Kingdom"
+     "find": "European right-wing parties continued to gain ground in Spain and the United Kingdom"
     },
     {
      "list": "cnn",
@@ -943,8 +909,8 @@
    "where": "Democratic Republic of the Congo, Uganda, Kenya",
    "named_by": [
     {
-     "list": "wikipedia",
-     "find": "an epidemic of Ebola in the Democratic Republic of the Congo and Uganda has been declared a Public Health Emergency of International Concern"
+     "list": "afp",
+     "find": "Ebola"
     },
     {
      "list": "cnn",
@@ -966,19 +932,19 @@
      ]
     },
     {
-     "text": "By the first week of December there were 12,789 confirmed cases and 6,336 confirmed deaths: 6,332 in the Congo, 2 in Uganda and 2 in Kenya. Wikipedia says the true scale is likely larger. By early August it was the fastest-growing Ebola outbreak on record and the second largest.",
+     "text": "By December 16 there were 13,423 confirmed cases and 6,714 confirmed deaths: 6,710 in the Congo, 2 in Uganda and 2 in Kenya. Wikipedia says the true scale is likely larger. By early August it was the fastest-growing Ebola outbreak on record and the second largest.",
      "checks": [
       {
        "file": "wikipedia-2026-ebola-epidemic.txt",
-       "find": "confirmed_cases = 12,789"
+       "find": "confirmed_cases = 13,423"
       },
       {
        "file": "wikipedia-2026-ebola-epidemic.txt",
-       "find": "deaths = 6,336"
+       "find": "deaths = 6,714"
       },
       {
        "file": "wikipedia-2026-ebola-epidemic.txt",
-       "find": "There have been 6,332 confirmed deaths in the DRC, 2 in Uganda and 2 in Kenya, as of the first week of December."
+       "find": "There have been 6,710 confirmed deaths in the DRC, 2 in Uganda and 2 in Kenya, As of 2026-12-16."
       },
       {
        "file": "wikipedia-2026-ebola-epidemic.txt",
@@ -1006,46 +972,6 @@
    ]
   },
   {
-   "code": "china_mine",
-   "title": "A coal mine explosion in China",
-   "when": "May 22",
-   "where": "Shanxi, China",
-   "named_by": [
-    {
-     "list": "wikipedia",
-     "find": "an explosion at a coal mine in China"
-    },
-    {
-     "list": "cnn",
-     "find": "May 23 - A gas explosion at a coal mine in northern China kills at least 82 people"
-    }
-   ],
-   "facts": [
-    {
-     "text": "On May 22 a gas explosion at the Liushenyu coal mine in Shanxi province killed 82 people. 247 workers were underground at the time.",
-     "checks": [
-      {
-       "file": "wikipedia-2026-liushenyu-coal-mine-explosion.txt",
-       "find": "On 22 May 2026, a gas explosion occurred at the Liushenyu Coal Mine in Qinyuan County, Shanxi, China, killing 82 people."
-      },
-      {
-       "file": "wikipedia-2026-liushenyu-coal-mine-explosion.txt",
-       "find": "At the time of the explosion, 247 workers were on duty underground."
-      }
-     ]
-    },
-    {
-     "text": "State media reported the next day that executives of the company that runs the mine had been detained.",
-     "checks": [
-      {
-       "file": "wikipedia-2026-liushenyu-coal-mine-explosion.txt",
-       "find": "Xinhua reported on 23 May that executives of the Shanxi Tongzhou Group Liushenyu Coal Industry, which operates the Liushenyu mine, had been detained."
-      }
-     ]
-    }
-   ]
-  },
-  {
    "code": "mindanao_quake",
    "title": "A magnitude 7.8 earthquake in the Philippines",
    "when": "June 8",
@@ -1053,7 +979,7 @@
    "named_by": [
     {
      "list": "wikipedia",
-     "find": "earthquakes in the Philippines, Venezuela, Colombia and Indonesia caused high death tolls and widespread destruction"
+     "find": "earthquakes in the Philippines, Venezuela, Colombia, Indonesia and China causing high death tolls and widespread destruction"
     },
     {
      "list": "cnn",
@@ -1100,6 +1026,10 @@
    "where": "United States, Mexico, Canada",
    "named_by": [
     {
+     "list": "afp",
+     "find": "The men’s football World Cup came to the United States, Mexico and Canada"
+    },
+    {
      "list": "wikipedia",
      "find": "The 2026 FIFA World Cup is held in Canada, Mexico and the United States and is won by Spain"
     },
@@ -1144,7 +1074,7 @@
      "checks": [
       {
        "file": "wikipedia-2026.txt",
-       "find": "in addition to setting the record for the highest attendance in World Cup history; a short time later, a crisis in FIFA erupted following a proposal of creation of a commercial subsidiary, largely rejected by confederations."
+       "find": "in addition to setting the record for the highest attendance in World Cup history; a short time later, a crisis at FIFA erupted following a proposal of creation of a commercial subsidiary, largely rejected by confederations."
       }
      ]
     }
@@ -1357,7 +1287,7 @@
    "named_by": [
     {
      "list": "wikipedia",
-     "find": "earthquakes in the Philippines, Venezuela, Colombia and Indonesia caused high death tolls and widespread destruction"
+     "find": "earthquakes in the Philippines, Venezuela, Colombia, Indonesia and China causing high death tolls and widespread destruction"
     },
     {
      "list": "cnn",
@@ -1471,6 +1401,10 @@
    "where": "Nepal and Tibet (China)",
    "named_by": [
     {
+     "list": "afp",
+     "find": "Nepal-Tibet floods"
+    },
+    {
      "list": "wikipedia",
      "find": "Gyirong Port is completely destroyed by floods which killed around 5,400 people in Nepal and Tibet"
     },
@@ -1494,7 +1428,7 @@
      ]
     },
     {
-     "text": "The death counts differ. Wikipedia: at least 5,366 dead and 1,370 missing in Nepal, and 43 dead and 519 missing in Tibet. CNN's list: more than 1,300 killed.",
+     "text": "The death counts differ. Wikipedia: at least 5,366 dead and 1,370 missing in Nepal, and 43 dead and 519 missing in Tibet. CNN's list: more than 1,300 killed. AFP's list: more than 1,400 killed and over 5,500 missing.",
      "checks": [
       {
        "file": "wikipedia-2026-nepal-tibet-floods.txt",
@@ -1503,6 +1437,10 @@
       {
        "file": "cnn-2026-in-review.txt",
        "find": "August 26 - A landslide strikes the Nepal-China border triggering catastrophic flash flooding. More than 1,300 people are killed."
+      },
+      {
+       "file": "afp-ten-events-that-defined-2026.txt",
+       "find": "On August 26 a high-altitude mountain glacier collapse on the Nepal-China border triggered a tsunami-like flood of water, ice, rock and debris that killed more than 1,400 people and left over 5,500 missing."
       }
      ]
     },
@@ -1527,6 +1465,10 @@
    "when": "from September; peak October 17-18",
    "where": "France and other European countries",
    "named_by": [
+    {
+     "list": "afp",
+     "find": "In France, mass protests nationwide in October"
+    },
     {
      "list": "wikipedia",
      "find": "Protestors atop the Monument à la République during a French unrest, one of many that have occurred across Europe"
@@ -1602,8 +1544,12 @@
    "where": "Brazil",
    "named_by": [
     {
+     "list": "afp",
+     "find": "And in Brazil, leftist President Luiz Inacio Lula da Silva pulled off a dramatic comeback to win re-election"
+    },
+    {
      "list": "wikipedia",
-     "find": "a conservative wave spread through Latin America, with right-wing victories in Colombia, Costa Rica and Peru, with the exception of Brazil"
+     "find": "a conservative wave spread through Latin America, winning in Colombia, Costa Rica and Peru, with the exception of Brazil"
     },
     {
      "list": "cnn",
@@ -1620,7 +1566,7 @@
      "checks": [
       {
        "file": "wikipedia-2026-events.txt",
-       "find": "incumbent president Luiz Inácio Lula da Silva defeats senator Flávio Bolsonaro in the second round in an upset victory, becoming the first president in Brazilian history to be re-elected to a fourth term and the first to win a second round after losing a first round. Right-leaning parties win majorities in the Chamber of Deputies and the Federal Senate."
+       "find": "Incumbent president Luiz Inácio Lula da Silva defeats senator Flávio Bolsonaro in the second round in an upset victory, becoming the first president in Brazilian history to be re-elected to a fourth term and the first to win a second round after losing a first round. Right-leaning parties win majorities in the Chamber of Deputies and the Federal Senate."
       },
       {
        "file": "wikipedia-2026-events.txt",
@@ -1633,7 +1579,7 @@
      "checks": [
       {
        "file": "wikipedia-2026.txt",
-       "find": "a conservative wave spread through Latin America, with right-wing victories in Colombia, Costa Rica and Peru, with the exception of Brazil"
+       "find": "a conservative wave spread through Latin America, winning in Colombia, Costa Rica and Peru, with the exception of Brazil"
       }
      ],
      "no_number_check": [
@@ -1649,8 +1595,12 @@
    "where": "Serbia",
    "named_by": [
     {
+     "list": "afp",
+     "find": "in Serbia, a long-running student protest movement culminated in the ousting of the nationalist government"
+    },
+    {
      "list": "wikipedia",
-     "find": "with the exceptions of Hungary, Serbia and Portugal"
+     "find": "excepting in Hungary, Serbia and Portugal"
     },
     {
      "list": "onclusive",
@@ -1671,7 +1621,7 @@
       },
       {
        "file": "wikipedia-2026-events.txt",
-       "find": "following mass student protests, the Student List wins a majority in the National Assembly"
+       "find": "Following mass student protests, the Student List wins a majority in the National Assembly"
       }
      ]
     },
@@ -1691,11 +1641,166 @@
    ]
   },
   {
+   "code": "israel_election",
+   "title": "Netanyahu loses power in Israel's election",
+   "when": "October 27 to December 10",
+   "where": "Israel",
+   "named_by": [
+    {
+     "list": "wikipedia",
+     "find": "In Israel, a centrist shift occurred, and Gadi Eisenkot replaced Benjamin Netanyahu as Israel's prime minister."
+    },
+    {
+     "list": "cnn",
+     "find": "December 10 - Israeli Prime Minister Benjamin Netanyahu is ousted from power"
+    },
+    {
+     "list": "afp",
+     "find": "Israeli Prime Minister Benjamin Netanyahu lost his governing majority in a pivotal election"
+    }
+   ],
+   "facts": [
+    {
+     "text": "In a parliamentary election on October 27, Prime Minister Benjamin Netanyahu lost his majority. CNN's list says his bloc of right-wing and ultra-Orthodox parties won only 53 of the 120 seats. His Likud party still won the most seats, 27.",
+     "checks": [
+      {
+       "file": "cnn-2026-in-review.txt",
+       "find": "Netanyahu lost his parliamentary majority in the October 27 election , in which his bloc of right-wing and ultra-Orthodox parties won only 53 seats."
+      },
+      {
+       "file": "wikipedia-2026-israeli-legislative-election.txt",
+       "find": "seats_for_election = All 120 seats in the Knesset"
+      },
+      {
+       "file": "wikipedia-2026-israeli-legislative-election.txt",
+       "find": "party1 = Likud leader1 = Benjamin Netanyahu percentage1 = 20.51 seats1 = 27"
+      }
+     ]
+    },
+    {
+     "text": "Turnout was 77.98%, which Wikipedia calls exceptionally high, especially in Arab communities; Arab parties gained nine seats.",
+     "checks": [
+      {
+       "file": "wikipedia-2026-israeli-legislative-election.txt",
+       "find": "turnout = 77.98%"
+      },
+      {
+       "file": "wikipedia-2026-israeli-legislative-election.txt",
+       "find": "The day of the election saw an exceptionally high voter turnout especially among Arab communities"
+      },
+      {
+       "file": "wikipedia-2026-israeli-legislative-election.txt",
+       "find": "Arab parties gaining nine seats"
+      }
+     ]
+    },
+    {
+     "text": "On December 10 a government led by Gadi Eisenkot, a former chief of staff of Israel's army, won a confidence vote in parliament and replaced Netanyahu's. Wikipedia says Eisenkot is the first Israeli prime minister of Mizrahi origin.",
+     "checks": [
+      {
+       "file": "cnn-2026-in-review.txt",
+       "find": "December 10 - Israeli Prime Minister Benjamin Netanyahu is ousted from power as his rival, former military chief of staff Gadi Eisenkot, wins a critical vote of confidence in Israel’s parliament."
+      },
+      {
+       "file": "wikipedia-gadi-eisenkot.txt",
+       "find": "He is the first Israeli prime minister of Mizrahi origin"
+      }
+     ]
+    },
+    {
+     "text": "AFP's list calls it a pivotal election, seen as a referendum on a term dominated by war.",
+     "checks": [
+      {
+       "file": "afp-ten-events-that-defined-2026.txt",
+       "find": "As 2026 drew to a close, Israeli Prime Minister Benjamin Netanyahu lost his governing majority in a pivotal election seen as a referendum on a term dominated by war."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "jensen_huang",
+   "title": "Nvidia's chief executive resigns over an affair, then returns",
+   "when": "October 29 to November 23",
+   "where": "United States",
+   "named_by": [
+    {
+     "list": "cnn",
+     "find": "November 12 - Nvidia CEO Jensen Huang resigns"
+    },
+    {
+     "list": "afp",
+     "find": "chip giant Nvidia’s boss Jensen Huang admitted an affair"
+    }
+   ],
+   "facts": [
+    {
+     "text": "On October 29 The New York Times reported that US officials suspected Alice Huang, a Chinese businesswoman with whom Jensen Huang, the co-founder and chief executive of the chip maker Nvidia, had had an affair, of having been recruited as a spy by China's Ministry of State Security. Other officials disputed that, and no evidence or charges have come forward.",
+     "checks": [
+      {
+       "file": "wikipedia-jensen-huang-scandal.txt",
+       "find": "Jensen Huang, the co-founder and CEO of Nvidia, had an extramarital affair with Alice Huang, a Chinese national"
+      },
+      {
+       "file": "wikipedia-jensen-huang-scandal.txt",
+       "find": "U.S. officials reportedly suspected that she had been recruited by China's Ministry of State Security as a spy, although other officials dispute the characterization and no evidence or charges have yet come forward."
+      },
+      {
+       "file": "wikipedia-jensen-huang-scandal.txt",
+       "find": "The New York Times made the suspicion public on October 29, 2026"
+      }
+     ]
+    },
+    {
+     "text": "On November 11 the Times reported that he had also had a relationship with an executive who reported to him. Nvidia's board accepted his resignation that day and announced it on November 12. AFP's list says the news sent stocks tumbling.",
+     "checks": [
+      {
+       "file": "wikipedia-jensen-huang-scandal.txt",
+       "find": "On November 11, the Times reported, citing five Nvidia employees, that Jensen Huang had also had an extramarital relationship with Kimberly Powell, an executive who reported to him"
+      },
+      {
+       "file": "wikipedia-jensen-huang-scandal.txt",
+       "find": "Nvidia's board accepted his resignation on November 11, and the company announced it the following day."
+      },
+      {
+       "file": "cnn-2026-in-review.txt",
+       "find": "November 12 - Nvidia CEO Jensen Huang resigns"
+      },
+      {
+       "file": "afp-ten-events-that-defined-2026.txt",
+       "find": "The sector suffered a fresh blow in November when chip giant Nvidia’s boss Jensen Huang admitted an affair with an alleged Chinese spy, sending stocks tumbling."
+      }
+     ]
+    },
+    {
+     "text": "On November 23 Nvidia's board reinstated him. President Trump said he had convinced the board, and lawmakers of both parties criticized the decision.",
+     "checks": [
+      {
+       "file": "wikipedia-jensen-huang-scandal.txt",
+       "find": "on November 23 Nvidia announced that the board had done so"
+      },
+      {
+       "file": "wikipedia-jensen-huang-scandal.txt",
+       "find": "Trump said he had convinced the board"
+      },
+      {
+       "file": "wikipedia-jensen-huang-scandal.txt",
+       "find": "Lawmakers of both parties criticized the decision to reinstate Huang."
+      }
+     ]
+    }
+   ]
+  },
+  {
    "code": "us_midterms",
    "title": "Democrats win both houses of the US Congress",
    "when": "November 3",
    "where": "United States",
    "named_by": [
+    {
+     "list": "afp",
+     "find": "delivered a midterm drubbing to his Republican party in November"
+    },
     {
      "list": "wikipedia",
      "find": "In the United States, the Democratic Party made their biggest gains since 1974."
@@ -1728,11 +1833,11 @@
      ]
     },
     {
-     "text": "In the House, Democrats will hold at least 260 of the 435 seats, the largest majority for either party since 1990, and won the national vote by more than 14 points. In the Senate they hold 56 of 100 seats after taking nine from Republicans, among them Alaska, Kansas, Mississippi, South Carolina and Texas.",
+     "text": "In the House, Democrats won 260 of the 435 seats, the largest majority for either party since 1990, and won the national vote by 14.2 points. In the Senate they hold 56 of 100 seats after taking nine from Republicans, among them Alaska, Kansas, Mississippi, South Carolina, Ohio and Texas.",
      "checks": [
       {
        "file": "wikipedia-2026-united-states-house-of-representatives-elections.txt",
-       "find": "they will win at least 260 seats, the largest majority for either party since 1990. They won the national popular vote by more than 14 points"
+       "find": "Democrats won 260 seats, the largest majority for either party since 1990. They won the national popular vote by 14.2 points"
       },
       {
        "file": "wikipedia-2026-united-states-house-of-representatives-elections.txt",
@@ -1748,7 +1853,7 @@
       },
       {
        "file": "wikipedia-2026-united-states-elections.txt",
-       "find": "Democrats flipped nine Senate seats, including in traditional Republican strongholds such as Alaska, Kansas, Mississippi, South Carolina, and Texas."
+       "find": "Democrats flipped nine Senate seats, including in traditional Republican strongholds such as Alaska, Kansas, Mississippi, South Carolina, Ohio and Texas."
       }
      ]
     },
@@ -1779,7 +1884,7 @@
    "named_by": [
     {
      "list": "wikipedia",
-     "find": "the November outages (including Microsoft, the FAA, JPMorgan Chase, the NSA, Apple"
+     "find": "A series of high-profile technological incidents, such as the Canvas data breach, cyberattacks by rogue OpenAI agents, European cold chain and Binance hacks, PHP2Shell, and November outages disrupted critical services."
     },
     {
      "list": "cnn",

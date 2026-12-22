@@ -61,11 +61,21 @@ import { Clark, CLARK_FRAMES } from "./videos/clark/Clark";
 import { Yerkes, YERKES_FRAMES } from "./videos/yerkes/Yerkes";
 import { Fdny, FDNY_FRAMES } from "./videos/fdny/Fdny";
 import { Hibbing, HIBBING_FRAMES } from "./videos/hibbing/Hibbing";
+import { Santatown, SANTATOWN_FRAMES } from "./videos/santatown/Santatown";
+import { Flyer, FLYER_FRAMES } from "./videos/flyer/Flyer";
+import { Lincoln, LINCOLN_FRAMES } from "./videos/lincoln/Lincoln";
+import { Plymouth, PLYMOUTH_FRAMES } from "./videos/plymouth/Plymouth";
+import { Virginia, VIRGINIA_FRAMES } from "./videos/virginia/Virginia";
+import { Norad, NORAD_FRAMES } from "./videos/norad/Norad";
+import { Tybee, TYBEE_FRAMES } from "./videos/tybee/Tybee";
 import { Blimp, BLIMP_FRAMES } from "./videos/blimp/Blimp";
 import { OldMan, OLDMAN_FRAMES } from "./videos/oldman/OldMan";
 import { Cfp, CFP_FRAMES } from "./videos/cfp/Cfp";
 import { LooksSheet, LOOKS_SHEET_FRAMES } from "./videos/looks/LooksSheet";
 import { FootballPreview, FOOTBALL_PREVIEW_FRAMES } from "./videos/football/FootballPreview";
+import { YearStory, YEARSTORY_FRAMES } from "./videos/yearstory/YearStory";
+import { YearStoryAi, YEARSTORYAI_FRAMES } from "./videos/yearstoryai/YearStoryAi";
+import { YearStoryCut, YEARSTORYCUT_FRAMES } from "./videos/yearstorycut/YearStoryCut";
 import { CrossingPreview, CROSSING_PREVIEW_FRAMES } from "./videos/crossing/Preview";
 import { Crossing, CROSSING_FRAMES, CrossGrok, CROSSGROK_FRAMES, CrossClaude, CROSSCLAUDE_FRAMES } from "./videos/crossing/Crossing";
 import { Dream, DREAM_FRAMES } from "./videos/dream/Dream";
@@ -75,6 +85,7 @@ import { Fiesta, FIESTA_FRAMES } from "./videos/fiesta/Fiesta";
 import { FiestaGrok, FIESTAGROK_FRAMES } from "./videos/fiestagrok/FiestaGrok";
 import { FiestaGem, FIESTAGEM_FRAMES } from "./videos/fiestagem/FiestaGem";
 import { BracketLong, BRACKETLONG_FRAMES } from "./videos/bracketlong/BracketLong";
+import { SecLong, SECLONG_FRAMES } from "./videos/seclong/SecLong";
 import { BomberLong, BomberThumb, BOMBERLONG_FRAMES } from "./videos/bomberlong/BomberLong";
 import { Dutchman, DUTCHMAN_FRAMES } from "./videos/dutchman/Dutchman";
 import { DutchmanLong, DutchmanThumb, DUTCHMANLONG_FRAMES } from "./videos/dutchmanlong/DutchmanLong";
@@ -180,10 +191,20 @@ const ClarkPadded = padded(Clark);
 const YerkesPadded = padded(Yerkes);
 const FdnyPadded = padded(Fdny);
 const HibbingPadded = padded(Hibbing);
+const SantatownPadded = padded(Santatown);
+const FlyerPadded = padded(Flyer);
+const LincolnPadded = padded(Lincoln);
+const PlymouthPadded = padded(Plymouth);
+const VirginiaPadded = padded(Virginia);
+const NoradPadded = padded(Norad);
+const TybeePadded = padded(Tybee);
 const BlimpPadded = padded(Blimp);
 const OldManPadded = padded(OldMan);
 const CfpPadded = padded(Cfp);
 const FootballPreviewPadded = padded(FootballPreview);
+const YearStoryPadded = padded(YearStory);
+const YearStoryAiPadded = padded(YearStoryAi);
+const YearStoryCutPadded = padded(YearStoryCut);
 const CrossingPreviewPadded = padded(CrossingPreview);
 const CrossingPadded = padded(Crossing);
 const CrossGrokPadded = padded(CrossGrok);
@@ -195,6 +216,7 @@ const FiestaPadded = padded(Fiesta);
 const FiestaGrokPadded = padded(FiestaGrok);
 const FiestaGemPadded = padded(FiestaGem);
 const BracketLongPadded = padded(BracketLong);
+const SecLongPadded = padded(SecLong);
 const BomberLongPadded = padded(BomberLong);
 const BomberThumbPadded = padded(BomberThumb);
 const DutchmanPadded = padded(Dutchman);
@@ -356,6 +378,20 @@ export const Root: React.FC = () => (<>
   <Composition id="FdnyPadded" component={FdnyPadded} durationInFrames={FDNY_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Hibbing" component={Hibbing} durationInFrames={HIBBING_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="HibbingPadded" component={HibbingPadded} durationInFrames={HIBBING_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Santatown" component={Santatown} durationInFrames={SANTATOWN_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="SantatownPadded" component={SantatownPadded} durationInFrames={SANTATOWN_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Flyer" component={Flyer} durationInFrames={FLYER_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="FlyerPadded" component={FlyerPadded} durationInFrames={FLYER_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Lincoln" component={Lincoln} durationInFrames={LINCOLN_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="LincolnPadded" component={LincolnPadded} durationInFrames={LINCOLN_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Plymouth" component={Plymouth} durationInFrames={PLYMOUTH_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="PlymouthPadded" component={PlymouthPadded} durationInFrames={PLYMOUTH_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Virginia" component={Virginia} durationInFrames={VIRGINIA_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="VirginiaPadded" component={VirginiaPadded} durationInFrames={VIRGINIA_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Norad" component={Norad} durationInFrames={NORAD_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="NoradPadded" component={NoradPadded} durationInFrames={NORAD_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Tybee" component={Tybee} durationInFrames={TYBEE_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="TybeePadded" component={TybeePadded} durationInFrames={TYBEE_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Blimp" component={Blimp} durationInFrames={BLIMP_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="BlimpPadded" component={BlimpPadded} durationInFrames={BLIMP_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="OldMan" component={OldMan} durationInFrames={OLDMAN_FRAMES} fps={30} width={1080} height={1920} />
@@ -388,6 +424,8 @@ export const Root: React.FC = () => (<>
   <Composition id="CfpPadded" component={CfpPadded} durationInFrames={CFP_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="BracketLong" component={BracketLong} durationInFrames={BRACKETLONG_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="BracketLongPadded" component={BracketLongPadded} durationInFrames={BRACKETLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="SecLong" component={SecLong} durationInFrames={SECLONG_FRAMES} fps={30} width={1920} height={1080} />
+  <Composition id="SecLongPadded" component={SecLongPadded} durationInFrames={SECLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="Bomber" component={Bomber} durationInFrames={BOMBER_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="BomberPadded" component={BomberPadded} durationInFrames={BOMBER_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="BomberLong" component={BomberLong} durationInFrames={BOMBERLONG_FRAMES} fps={30} width={1920} height={1080} />
@@ -479,4 +517,10 @@ export const Root: React.FC = () => (<>
   <Composition id="CtyGrokPadded" component={CtyGrokPadded} durationInFrames={CTYGROK_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="CtyGem" component={CtyGem} durationInFrames={CTYGEM_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="CtyGemPadded" component={CtyGemPadded} durationInFrames={CTYGEM_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="YearStory" component={YearStory} durationInFrames={YEARSTORY_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="YearStoryPadded" component={YearStoryPadded} durationInFrames={YEARSTORY_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="YearStoryAi" component={YearStoryAi} durationInFrames={YEARSTORYAI_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="YearStoryAiPadded" component={YearStoryAiPadded} durationInFrames={YEARSTORYAI_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="YearStoryCut" component={YearStoryCut} durationInFrames={YEARSTORYCUT_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="YearStoryCutPadded" component={YearStoryCutPadded} durationInFrames={YEARSTORYCUT_FRAMES + PAD} fps={30} width={1080} height={1920} />
 </>);

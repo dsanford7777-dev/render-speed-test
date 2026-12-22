@@ -71,13 +71,6 @@
    "col": "#3f7fe8",
    "fg": "#ffffff"
   },
-  "hantavirus_ship": {
-   "label": "HANTAVIRUS SHIP",
-   "say": "the hantavirus cruise ship",
-   "kind": "health",
-   "col": "#1f7a72",
-   "fg": "#ffffff"
-  },
   "hungary_orban": {
    "label": "ORBAN VOTED OUT",
    "say": "Hungary's election",
@@ -104,13 +97,6 @@
    "say": "the Ebola epidemic",
    "kind": "health",
    "col": "#1f7a72",
-   "fg": "#ffffff"
-  },
-  "china_mine": {
-   "label": "CHINA MINE BLAST",
-   "say": "the China mine explosion",
-   "kind": "disaster",
-   "col": "#9a5a12",
    "fg": "#ffffff"
   },
   "mindanao_quake": {
@@ -202,6 +188,20 @@
    "say": "Serbia's election",
    "kind": "politics",
    "col": "#1f3a6b",
+   "fg": "#ffffff"
+  },
+  "israel_election": {
+   "label": "NETANYAHU OUSTED",
+   "say": "Israel's election",
+   "kind": "politics",
+   "col": "#1f3a6b",
+   "fg": "#ffffff"
+  },
+  "jensen_huang": {
+   "label": "NVIDIA CEO SCANDAL",
+   "say": "the Nvidia boss scandal",
+   "kind": "business",
+   "col": "#2f6b3a",
    "fg": "#ffffff"
   },
   "us_midterms": {

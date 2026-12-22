@@ -31,6 +31,9 @@ Reads manage.json: a list of actions, run in order:
   {"channel": ..., "action": "list_unanswered"}
       no videoId: goes through every public video on the channel and prints, in full, each top-level comment
       the channel has not replied to (comment id, time, likes, author, text); "sinceHours": 24 limits it to recent ones.
+  {"channel": ..., "action": "stats"}  (optional "videoIds": [...])
+      read-only: every public upload (or the listed ones) with publish time, length, views, likes and comments, newest
+      first. Data API numbers only (no watch time or subscribers: those need the Analytics API). Costs ~1 quota unit per 50.
   {"channel": ..., "action": "list_pending"}
       read-only: every upload that is not public yet, with its privacy status and publishAt.
       "followUps": true also prints each comment the channel did reply under where the newest reply is a viewer's
@@ -172,6 +175,30 @@ def main():
     for it in json.load(open("manage.json", encoding="utf-8")):
         ch, vid, act = it["channel"], it.get("videoId"), it["action"]
         yt = client(ch)
+        if act == "stats":
+            ids = it.get("videoIds")
+            if not ids:
+                me = my_channel(yt, ch)
+                ups = yt.channels().list(part="contentDetails", id=me).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+                ids, page = [], None
+                while True:
+                    res = yt.playlistItems().list(part="contentDetails", playlistId=ups, maxResults=50, pageToken=page).execute()
+                    ids += [x["contentDetails"]["videoId"] for x in res.get("items", [])]
+                    page = res.get("nextPageToken")
+                    if not page:
+                        break
+            vids = []
+            for i in range(0, len(ids), 50):
+                vids += yt.videos().list(part="snippet,status,statistics,contentDetails", id=",".join(ids[i:i + 50])).execute().get("items", [])
+            vids = [v for v in vids if it.get("videoIds") or v["status"].get("privacyStatus") == "public"]
+            vids.sort(key=lambda v: v["snippet"].get("publishedAt", ""), reverse=True)
+            say(f"stats ({ch}): {len(vids)} videos")
+            say("| id | published (UTC) | length | views | likes | comments | title |")
+            say("|---|---|---|---|---|---|---|")
+            for v in vids:
+                sn, stt = v["snippet"], v.get("statistics", {})
+                say(f"| {v['id']} | {sn.get('publishedAt', '')[:16]} | {v['contentDetails'].get('duration', '')} | {stt.get('viewCount', '?')} | {stt.get('likeCount', '?')} | {stt.get('commentCount', '?')} | {sn['title'][:70]} |")
+            continue
         if act == "list_pending":
             # read-only: every upload that is not public yet (private/unlisted, with its publishAt if scheduled)
             me = my_channel(yt, ch)
