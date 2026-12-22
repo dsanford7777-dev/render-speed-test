@@ -43,6 +43,9 @@ and do not list "weak spots" separately from faults: a weak spot is a fault.
 
 ## Recheck review (Daniel, Dec 11, 2026)
 
+**Superseded on Dec 14, 2026** by "Split fix rounds, capped" below: the review after a fix round is a full review by a
+new reviewer, at most 3 failed ones per Short. Kept for history; use a recheck only if Daniel asks for one.
+
 After a Short has had a full review that FAILED and a fix round, the next review is a **recheck**, not a fresh full
 review (Daniel chose this on Dec 11 after Lake Mead and Crater each failed four full reviews: every fix round cleared
 nearly all listed faults, but each fresh full review found 30 to 60 new ones, so the count never reached zero).
@@ -72,7 +75,7 @@ On a recheck `FAIL`, the next round fixes what it lists and the following rechec
   Without waiting to be asked, the builder fixes every numbered fault, renders again (the changed shots with
   `splice.json` / `restitch.json`, or the whole Short with `render.json` when the faults are spread through it), and
   starts a **new** reviewer on the new release, who also rechecks the shots either side of each change. Repeat
-  until a review says `PASS`.
+  until a review says `PASS` or the cap below is reached.
 - **Split fix rounds, capped (Daniel, Dec 14, 2026).** After every `FAIL`, split the review's numbered faults (the
   not-fixed ones and the new ones) into groups of about three, and give each group to its own **fresh** fixer agent
   (9 faults = 3 agents x 3). Each fixer fixes only its group, checks the stills of the shots it touched, commits and
@@ -101,5 +104,6 @@ apply, with these inputs and outputs:
 - **You write:** `reviews/<folder>-contact.md`, first line `PASS` or `FAIL`, then numbered faults by shot number (what is
   wrong, the digest rule or "new"), then the one-line table of every shot.
 - **The builder** fixes every fault, re-runs `scripts/plancheck.mjs` and the stills of the changed shots, and starts a **new**
-  reviewer, until `PASS`; then renders without asking. Fix rounds are split into groups of about three faults, one
-  fresh fixer agent per group, as above, and repeat until `PASS` (no three-FAIL stop since Dec 14, 2026). This gate does not replace the review of the rendered MP4.
+  reviewer, until `PASS` or the cap; then renders without asking on a `PASS`. Fix rounds are split into groups of about three faults, one
+  fresh fixer agent per group, as above. The cap in "Rules for the builder" applies here too: 3 failed full reviews per Short,
+  contact sheet and MP4 together, then stop and give Daniel the latest inputs. This gate does not replace the review of the rendered MP4.
