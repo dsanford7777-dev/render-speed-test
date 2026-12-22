@@ -59,7 +59,7 @@ const CUTS: [string, number][] = [
   ["fCup", A(15)],
   // 16: Test 2. Same file, 1 new rule. A loss by an SEC team counts as only 60% of a loss.
   ["t2", A(16)], ["rRule", W(16, "a") - 2],
-  // (sponsor spot before 17) 17: 35 spots became 43.
+  // 17: 35 spots became 43.
   ["r43", A(17)],
   // 18: The biggest winner was Alabama. 9-3, but its 3 losses now counted as 1.8. 1 bracket before. Now, 10 of 12.
   ["rAla", A(18)], ["rLoss", W(18, "but") - 2], ["rTen", W(18, "1") - 2],
