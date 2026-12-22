@@ -1,8 +1,8 @@
 # AIRunsEverything: how an episode gets made
 
 Read this first for anything on the AIRunsEverything channel. `PRODUCTION.md` is the Paradox Town history-Short handbook:
-use its code notes, football set, looks kit, covers, sponsor and upload sections, but not its script style or its
-review loop. Written Dec 21, 2026 from YouTube Studio numbers (last 28 days) and the finished scripts.
+use its code notes, football set, looks kit, covers and upload sections, but not its script style, its review loop or
+its sponsor section. Written Dec 21, 2026 from YouTube Studio numbers (last 28 days) and the finished scripts.
 
 ## What the numbers say (Dec 21, 2026)
 
@@ -34,17 +34,32 @@ everything except the sponsor finding as a lead to test, not a law.
    | Hires | 38% | 27% | lost 2 |
    | Picks | 39% | 27% | lost 3 |
 
-   In the 10-minute long-form the spot cost about 3 points and the line recovered. Spots suit the long-form, not a
-   2-minute vertical video. Whether short episodes keep a spoken spot is Daniel's decision: check the newest rule in
-   project memory (`sponsor-spots.md`).
+   In the 10-minute long-form the spot cost about 3 points and the line recovered.
 2. **The first 30 seconds are decided by the hook's verdict.** Openings that end on a verdict about a team or a person
    fans argue about held 82 to 87 % to 0:30 ("None of them picked Alabama", "It isn't Georgia"). Openings that announce
    a big list ("every bowl game, all thirty-six") or our own process ("an AI needs everything") held 52 to 64 %.
 3. **Holding viewers is not enough; the topic has to be an argument people already have.** Coach of the year held 68 %
    and still got 2.2k views. The three biggest are all "was the committee right?".
 4. **Swipe-away is about the same for hits and misses** (65 to 76 % stay), so covers and first frames are not the bottleneck.
-5. **The same-day spin-off shorts bring 11 % of the views** (35 of them, median about 1,150, none over 10k).
+5. **The same-day spin-off shorts bring 11 % of the views** (35 of them, median about 1,150, none over 10k). See
+   "Extra shorts" for the rule that came from this.
 6. Tested and NOT supported: "fewer numbers in the script". Numbers per 100 words are the same in hits and misses.
+
+## No sponsors (Daniel, Dec 21, 2026: "take aall of the sponsors out from all videos and shorts")
+
+- No sponsor spot in any new video: episode, short or long-form. No `sponsorBreak`, no `sponsor_mix.py`, no flyer, no
+  "brought to you by" line. `scriptcheck.py` fails a folder that still has a spot.
+- This replaces every older sponsor rule, including the "Sponsor spots" section of `PRODUCTION.md`.
+- No sponsor link in a description, comment or Facebook/Instagram caption either. The upload, comment and posting
+  scripts drop a sponsor paragraph if one is left in.
+- Background brand posters: none in new videos. In videos already made they stay (Daniel, Dec 21), so keep
+  `paidPromotion` ticked on any video that still shows one.
+- Public videos: the spot is trimmed out in YouTube Studio's editor, which keeps the views, comments and link.
+
+## Extra shorts (Daniel, Dec 21, 2026)
+
+One extra short a day at most, and only when it has its own argument: something a viewer would argue about without having
+seen the episode. If there is none, make none. This applies to episodes not built yet; shorts already scheduled stay.
 
 ## Picking a topic
 
@@ -85,7 +100,7 @@ For AIRunsEverything:
 1. **One full review**, by a fresh reviewer, of the contact sheet before the render. Every point goes into one of two lists.
    - **Blocker:** something a phone viewer would notice or be misled by. A wrong fact, name, number, colour or logo; the
      picture contradicts the line; unreadable or covered text that matters; a face or the subject cut off or hidden;
-     broken, blank or flickering picture; something playful over a death; a rule of Daniel's broken (sponsor ownership,
+     broken, blank or flickering picture; something playful over a death; a rule of Daniel's broken (a sponsor spot,
      provider, likeness, camera shake).
    - **Style note:** everything else (framing variety, empty wall, repeated pose, prop detail). Fix the cheap ones once.
      A style note never fails a review.
