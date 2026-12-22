@@ -1,32 +1,26 @@
 {
-  "release": "Fiesta-20261222-1837",
+  "release": "FiestaGrok-20261222-1843",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
   "paidPromotion": true,
-  "title": "4 AIs Coached the Fiesta Bowl Before Kickoff. Miami Won 3 of 4 #ai #shorts",
-  "description": "Utah plays Miami tonight in the Fiesta Bowl, a College Football Playoff quarterfinal. Before kickoff, we had four AIs coach the game in a football simulation. Every AI coached Utah once and Miami once, against a different AI.\n\nWith no AI coaching, Miami beat Utah in 62% of 2,000 test games.\n\nThe four games (Utah's coach first):\n- Game 1, Claude v GPT: Miami 38, Utah 18. Down 14, Claude went for it on 4th down 3 times on one drive and made all 3.\n- Game 2, GPT v Grok: Miami 41, Utah 37. Utah took the lead 3 times; Miami took it back every time. Down 4 with 1:55 left, 72 yards out, Grok called pass and hurry-up: \"only a touchdown wins.\" Touchdown with 34 seconds left.\n- Game 3, Grok v Gemini: Utah 45, Miami 28. Down 21-7, Utah scored on 6 straight possessions.\n- Game 4, Gemini v Claude: Miami 41, Utah 35. Gemini went for it on 4th down 6 times, then tried an onside kick down 6.\n\nCoaching Miami, three of the four AIs won. Grok won both of its games; Gemini lost both.\n\nThe real game kicks off tonight at 6:30 PM Central. Utah or Miami? Tell us in the comments.\n\nThe fine print:\n- A simulation plays every drive; the AIs make the calls (run or pass, tempo, the defense's guess, 4th downs, 2-point tries). Every number and quote comes from the run's own logs.\n- Both teams are rated on their real 2026 season stats through the conference title games (13 games each), against this season's FBS average. Not adjusted for schedule.\n- One run: four games, each AI coached each side once. A different run could go differently. This is not a prediction of the real game.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n\nThe scenes are an animation of the logs. Teams are shown with their colors only; no logos.\n\n#ai #collegefootball #fiestabowl #utah #miami #cfp #claude #chatgpt #gemini #grok #shorts",
+  "title": "Grok Needed 72 Yards in 1:55. Here's What It Called #ai #shorts",
+  "description": "Four AIs coached this year's Fiesta Bowl, Utah against Miami, in a football simulation. In game 2, Grok coached Miami against GPT's Utah.\n\n- Up 33-30 with 6:33 left, Grok went for it on 4th and 10 at Utah's 49, writing it had a \"~65%+ conversion probability.\" Stopped.\n- Utah scored to lead 37-33. Miami got the ball back with 1:55 left, 72 yards from the end zone.\n- Grok called pass and hurry-up. Its reason: \"only a touchdown wins.\" A 36-yard touchdown with 34 seconds left, then a 2-point try so a field goal could not tie it. Good.\n- Utah's last throw to the end zone missed. Miami 41, Utah 37.\n\nGrok won both of its games, the only AI that did. The real game is tonight.\n\nThe full episode, every AI coaching both teams: https://youtu.be/k7y4dbNhHfM\n\nThe fine print:\n- A simulation plays every drive; the AIs make the calls (run or pass, tempo, the defense's guess, 4th downs, 2-point tries). Every number and quote comes from the run's own logs.\n- Both teams are rated on their real 2026 season stats through the conference title games (13 games each), against this season's FBS average. Not adjusted for schedule.\n- One run: four games, each AI coached each side once. A different run could go differently. This is not a prediction of the real game.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n\nThe scenes are an animation of the logs. Teams are shown with their colors only; no logos.\n\n#ai #collegefootball #fiestabowl #utah #miami #grok #chatgpt #shorts",
   "tags": [
     "ai",
     "shorts",
     "college football",
     "fiesta bowl",
     "utah",
-    "utah utes",
     "miami",
-    "miami hurricanes",
     "utah vs miami",
     "college football playoff",
-    "cfp quarterfinal",
     "football simulation",
-    "claude",
+    "grok",
     "chatgpt",
     "gpt",
-    "gemini",
-    "grok",
     "ai experiment",
-    "ai simulation",
     "ai runs everything"
   ],
-  "publishAt": "2026-12-30T10:00:00-06:00",
-  "comment": "Utah or Miami tonight?"
+  "publishAt": "2026-12-30T16:00:00-06:00",
+  "comment": "Go for it on 4th and 10, or punt?"
 }
