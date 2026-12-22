@@ -9,6 +9,24 @@ had to pull (Desmond Doss, 12 bad frames) or re-render (Wind River, uploaded wit
 
 Your job is to find faults, not to confirm the video is fine.
 
+## What blocks a Short and what does not (Daniel, Dec 21, 2026; wins over any older line in this file or `PRODUCTION.md`)
+
+Daniel chose "Block only faults viewers would notice", from the build of Sunday, Dec 27, 2026 on. Sort every fault into one of two lists.
+
+**Blocking** (any one is a `FAIL`): a person watching once, on a phone, at normal speed, would notice it, or it is wrong:
+- a factual error in the narration, a label or a picture; a shot that shows the wrong thing for its line;
+- the subject or a person's face cut off, hidden, or covered by a label or caption; text that must be read and can't be;
+- something broken: a missing or near-black picture, a body, hand or prop visibly detached, floating or passing through something, a jump or flicker;
+- a hurt or dead person shown hurt, or anything playful over a death;
+- voice, music or captions out of step, or music hard to hear the voice over;
+- the first 15 seconds: the picture does not show what lines 1 to 4 say.
+
+**Note** (never a `FAIL`): real, but only seen by pausing, zooming in or comparing frames, or a digest rule broken with no effect a
+viewer would notice. When you can't decide, ask: would a viewer notice it on one viewing? If no, it is a note.
+
+Notes are not fixed for this Short and are not sent to Daniel one by one. The builder copies them to the run's
+`notes-for-next-build.md`, and a kind of note that keeps coming back is fixed in the shared code.
+
 ## What you are given (and nothing else)
 
 - The contact sheets of the **rendered MP4**, every 10th frame, with frame, shot and time on every tile.
@@ -36,13 +54,14 @@ picture needs an explanation to read correctly, that is a fault.
 A file `reviews/<release tag>.md` (the release tag as it will appear in `upload.json`, for example
 `reviews/Buses-20261206-0729.md`) with:
 
-- **Verdict** on the first line: `FAIL` or `PASS`. Nothing in between. One fault is a `FAIL`.
-- **Faults**, numbered: frame number, shot number, what is wrong in plain words, and the digest rule it breaks
+- **Verdict** on the first line: `FAIL` or `PASS`. Nothing in between. One blocking fault is a `FAIL`; notes alone are a `PASS`.
+- **Blocking faults**, numbered: frame number, shot number, what is wrong in plain words, and the digest rule it breaks
   (or "new" if none does).
+- **Notes (not blocking)**: a short bulleted list, frame and what is off. No fixes asked for.
 - **Shot table**: the one-line description of every shot from step 1, so Daniel can see each shot was looked at.
 
-"Clean", "looks good" and "minor" are not findings. Do not grade severity, do not suggest that a fault can ship,
-and do not list "weak spots" separately from faults: a weak spot is a fault.
+"Clean", "looks good" and "minor" are not findings. The only grading is blocking or note, by the test above. Do not move a
+blocking fault to the notes because it is hard to fix.
 
 ## Recheck review (Daniel, Dec 11, 2026)
 
@@ -75,7 +94,7 @@ On a recheck `FAIL`, the next round fixes what it lists and the following rechec
 - The builder does not edit the reviewer's file, and does not overrule a fault. If the builder thinks a fault is
   wrong, it goes to Daniel with the frame; Daniel decides.
 - **A `FAIL` means the video is redone, not parked** (Daniel, Dec 6: "it needs to redo the video if it blocks it").
-  Without waiting to be asked, the builder fixes every numbered fault, renders again (the changed shots with
+  Without waiting to be asked, the builder fixes every numbered blocking fault, renders again (the changed shots with
   `splice.json` / `restitch.json`, or the whole Short with `render.json` when the faults are spread through it), and
   starts a **new** reviewer on the new release, who also rechecks the shots either side of each change. Repeat
   until a review says `PASS` or the cap below is reached.
@@ -90,7 +109,7 @@ On a recheck `FAIL`, the next round fixes what it lists and the following rechec
 - `upload.json` is not pushed until the review file for that exact release says `PASS`. The file is committed
   before the upload request. `upload.yml` enforces this for the `shorts` channel: it stops when
   `reviews/<release tag>.md` is missing or its first line does not say `PASS`.
-- Every fault marked "new" becomes a rule in the digest, and goes into shared code or the framing check where it
+- Every blocking fault marked "new" becomes a rule in the digest, and goes into shared code or the framing check where it
   can be measured.
 
 ## Contact sheet review (before the render; Dec 9, 2026)
@@ -104,9 +123,9 @@ apply, with these inputs and outputs:
 - **You check:** everything in "How to review" above, plus: every artifact is a prop in the world (held, framed, posted or
   on a screen), never the whole picture; it is at a believable size next to the people (a newspaper about the size of a
   torso, a photo the size of a hand); the same angle is not used twice in a row; every label matches the line it sits on.
-- **You write:** `reviews/<folder>-contact.md`, first line `PASS` or `FAIL`, then numbered faults by shot number (what is
-  wrong, the digest rule or "new"), then the one-line table of every shot.
-- **The builder** fixes every fault, re-runs `scripts/plancheck.mjs` and the stills of the changed shots, and starts a **new**
+- **You write:** `reviews/<folder>-contact.md`, first line `PASS` or `FAIL`, then numbered blocking faults by shot number (what is
+  wrong, the digest rule or "new"), then the notes, then the one-line table of every shot.
+- **The builder** fixes every blocking fault, re-runs `scripts/plancheck.mjs` and the stills of the changed shots, and starts a **new**
   reviewer, until `PASS` or the cap; then renders without asking on a `PASS`. Fix rounds are split into groups of about three faults, one
   fresh fixer agent per group, as above. The cap in "Rules for the builder" applies here too: 3 failed full reviews per Short,
   contact sheet and MP4 together, then stop and give Daniel the latest inputs. This gate does not replace the review of the rendered MP4.

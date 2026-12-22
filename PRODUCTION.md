@@ -19,6 +19,9 @@ Lifetime Studio numbers for 42 Shorts. The per-Short table is `/mnt/project-file
 - **Topic:** a familiar everyday thing or a big physical object or event at the centre. Judge a topic by line 1 plus line 2, not by how good the full story is.
 - **Log every Short** once it has been public 48 hours: add its row to the results table, and compare the 0:30 number with the opening that was used.
 
+## What the review can block (Daniel, Dec 21, 2026)
+Only a factual error or a fault a viewer would notice watching once on a phone blocks a Short. Everything smaller is a note: logged in the run's `notes-for-next-build.md`, not fixed for this Short. The test and the list are in `REVIEW.md`. Wherever a section below says "weak spot", "every fault" or "do not upload with a list of weak spots", it means **blocking** faults. The digest is still the builder's guide while building.
+
 ## Workflow stages added Dec 9, 2026 (Daniel adopted them from a 12-stage workflow; these come first)
 Order for every new Short: **idea -> script -> fact check -> artifacts -> voice + align -> plan check -> contact sheet gate -> music -> render -> final pass -> independent review -> upload.** Everything below this section still applies. **Align with `public/<folder>/norender` in place**, so the Align workflow does not start the render before the plan check, the contact sheet gate and the music are done.
 - **Ideas:** when pitching, score each idea out of 10 on hook strength, visual fit (can our characters show it in our world), artifact availability (real public-domain photos or documents to use as props) and crowding (the overlap check). Recommend only ideas at 8 or more on all four, each with a one-line cold-open hook.
