@@ -2,6 +2,7 @@
 
 > **AIRunsEverything episodes do not use this file.** Their review is in `AI-CHANNEL.md`, "Review: two passes, then done".
 > This brief is for Paradox Town Shorts.
+> **Paradox Town long-forms (back since Dec 22, 2026) use it too**, with the same blocking test; read "Short" as "video". For a long-form, "the first 15 seconds" means the cold open up to the first subscribe ask, and review it in chunks of about a minute against the narration so no stretch is skimmed.
 
 You are reviewing a Paradox Town Short before it is uploaded. You did not build it and you have not seen the
 session that did. That is the point: the builder's own by-eye pass has called videos "clean" that Daniel then
