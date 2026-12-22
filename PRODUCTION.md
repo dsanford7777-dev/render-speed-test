@@ -1,12 +1,35 @@
 # Paradox Town: how a short gets made (and checked)
 
+> **Working on AIRunsEverything? Read `AI-CHANNEL.md` first.** It says which parts of this file apply there.
+
 This file and the Claude project doc `claude/production-checklist.md` hold the same checklist (synced Dec 4, 2026).
 
-## Long-forms are paused: Shorts only (Daniel, Dec 3, 2026)
-- **Do not script, voice, render or upload a history long-form** until Daniel says to resume. Every "Short + long-form" and "long-form" step below is on hold; the notes stay for when they come back.
-- The `explained` channel (`UCx1xmhy5MastJ1ug1-KqygA`) was renamed **AIRunsEverything** and is now for AI-experiment videos. Its 20 history long-forms are unlisted. In `upload.json` that channel is now `"channel": "ai"`; `upload.yml` no longer accepts `"explained"`. It still uses the secret named `YT_REFRESH_EXPLAINED` (same channel, same token).
-- Short descriptions carry **no long-form link** (the "full story" lines were removed from the 16 Shorts that had one).
-- Why: the long-forms had a median of about 5 views each against about 1,475 for a Short, at four to five times the voice credits.
+## Long-forms are back, on Paradox Town, made before the Short (Daniel, Dec 22, 2026)
+Daniel, Dec 22, 2026: "For the videos that can be longforms we need to make it and then the shorts from it." On where they go: the main Paradox Town channel. On how many: "Just do it the way it needs to be done. Still 1 short and however many longforms. If there is a big break then we can go back to other shorts that have enough for a longform." This replaces the Dec 3 pause.
+- **Still one Short a day** at 10:00 AM Central. Long-forms are extra: as many as the week's stories can carry, never a Short day skipped for one.
+- **Which stories get one:** decide at the topic step. A story gets a long-form when it has at least **6 minutes of verified material that is not padding**: several distinct beats past the Short's hook, people with reasons for what they did, a turn or twist the Short has no room for, and real sources for each. Write that call and its reason under the topic in `topic-backlog.md`. A thin story is a Short only; never stretch one.
+- **Order:** research and fact check the whole story once (`FACTCHECK.md` covers the long-form script; the Short's script is checked against the same file), then **build the long-form first** (16:9, 1920 x 1080): its world, sets, characters and props. **Then make the Short on those sets.** The Short is **re-shot in 9:16** on the long-form's world with its own cameras, not cropped out of the 16:9 frames.
+- **The Short is written for itself,** with its own hook and voice line. It is not a 60-second slice of the long-form narration: a slice opens mid-story, and our Shorts lose viewers between 0:04 and 0:15 when lines 2 to 4 are weak (see "What the numbers say"). All Short rules below still apply to it unchanged.
+- **Length of a long-form:** as long as the material holds, usually 6 to 10 minutes. Two subscribe asks (see the subscribe section). Chapters as before.
+- **Upload:** both on `"channel": "shorts"` (Paradox Town). The long-form goes up first so its id exists; it publishes at **12:00 PM Central**, on or before the day of its Short. Its title does **not** carry `#shorts`. The Short's description then links it ("Full story:" + link), as the Nov 14 rule says; a Short with no long-form has no link. Each upload still needs its `"comment"`.
+- **Review:** the long-form goes through the same plan check, contact sheet gate and independent review as a Short (`REVIEW.md`); `upload.yml` refuses any `shorts`-channel release without a `PASS` (or Daniel's override). The 3-failed-review cap counts per video, so the long-form and its Short each have their own.
+- **Gaps:** when the schedule has a big break and no new story, go back to an already-posted Short whose story has enough for a long-form (Bomber Mountain, School Buses and Crater are the strongest so far) and make that long-form.
+- **Credits:** a long-form voice is about 5,200 to 7,300 ElevenLabs credits against about 1,300 for a Short. Check the balance before the long-form voice; if it would not leave enough for the week's Shorts, the Shorts come first.
+- **Measure it:** log each long-form's views and average view duration 7 days after it goes public (`/mnt/project-files/results/longform-results.csv`). The 20 old long-forms (on the channel now called AIRunsEverything, median about 5 views) had no audience behind them; these go to Paradox Town's. If the first four still sit near zero, tell Daniel with the numbers.
+- The `explained` key stays retired: `upload.json` takes `"shorts"` (Paradox Town) or `"ai"` (AIRunsEverything, AI-experiment videos only). The 20 old history long-forms stay unlisted there.
+- Older long-form lessons further down (16:9 boards on 1920, subscribe card on the right, captions, chapter tags, tracking shots) apply again. Where they speak of a long-form re-using a Short's shots (`R()`), the order is now the other way round: the Short re-uses the long-form's world.
+
+## What the numbers say: read before picking a topic or writing a script (Studio, Dec 21, 2026)
+Lifetime Studio numbers for 42 Shorts. The per-Short table is `/mnt/project-files/results/shorts-results.csv` (project files, not this public repo). Small sample: treat the causes below as things to test.
+- **The bar: stayed to watch 80% or more AND average percentage viewed 80% or more.** Only three Shorts cleared both (School Buses, Bomber, Crater), and they are our three most-watched. A good hook alone is not enough: seven Shorts had 78 to 85% stayed to watch but under 80% viewed, and none passed 1,600 views.
+- **The viewers who stay past the first swipe leave between about second 4 and second 15.** In all eight retention curves checked, the steep drop is there and the line is nearly flat afterwards until the end card. Still watching at 0:30: Bomber 94%, Buses 92%, Crater 84%, Old Man 75%, Lake Mead 62%, Lost City 60%, Blimp 49%, Clark 49%.
+- **So lines 2 to 4 get the same care as the hook (hypothesis, test it).** They keep showing the strange thing from line 1 and make it stranger. They do not restart the story with a biography or an itinerary. Weak: Clark ("His name was John J. Clark. Born in Canada in 1844, he enlisted..."), Blimp ("That morning in August 1942, the L-8 had lifted off from Treasure Island..."). Strong: Buses ("Kids rode to school in farm trucks, in buses of every color... in horse-drawn wheat wagons").
+- **Script check before the fact check:** read only the lines spoken before 0:15. Each one must add a new surprise, problem or picture about the thing in line 1. Move birthplaces, ranks, full dates, second names and place names later, or cut them. At most one proper name and one date before 0:15 unless the name is the subject.
+- **Topic:** a familiar everyday thing or a big physical object or event at the centre. Judge a topic by line 1 plus line 2, not by how good the full story is.
+- **Log every Short** once it has been public 48 hours: add its row to the results table, and compare the 0:30 number with the opening that was used.
+
+## What the review can block (Daniel, Dec 21, 2026)
+Only a factual error or a fault a viewer would notice watching once on a phone blocks a Short. Everything smaller is a note: logged in the run's `notes-for-next-build.md`, not fixed for this Short. The test and the list are in `REVIEW.md`. Wherever a section below says "weak spot", "every fault" or "do not upload with a list of weak spots", it means **blocking** faults. The digest is still the builder's guide while building.
 
 ## Workflow stages added Dec 9, 2026 (Daniel adopted them from a 12-stage workflow; these come first)
 Order for every new Short: **idea -> script -> fact check -> artifacts -> voice + align -> plan check -> contact sheet gate -> music -> render -> final pass -> independent review -> upload.** Everything below this section still applies. **Align with `public/<folder>/norender` in place**, so the Align workflow does not start the render before the plan check, the contact sheet gate and the music are done.
@@ -568,7 +591,7 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 5. **Render**: only after `scripts/plancheck.mjs` passes, the contact sheet review says `PASS` and `mix.m4a` is committed (see "Workflow stages added Dec 9, 2026"). Push `render.json`. Output is a GitHub release with the MP4 (voice muxed in) and a report.
 6. **Final pass on the rendered MP4**: contact sheet every 10 frames before sending. Run the "No known weak spots" list again on these sheets. If anything on it shows, patch the shots (see "Fixing a video") and look again. **Do not upload with a list of weak spots.**
    **Independent review (Dec 6, 2026; a gate, not a note)**: the final pass above is done by the session that built the video, and it has passed videos Daniel then had to stop (Doss) or have redone (Wind River). So before any upload request, a fresh agent that has not seen the build reviews the rendered MP4 against the narration and the digest, following `REVIEW.md`, and writes `reviews/<release tag>.md` with `PASS` or `FAIL` on the first line. The builder does not edit that file or overrule a fault; a disputed fault goes to Daniel. **On `FAIL` the video is redone without being asked**: fix every fault, render again, new reviewer, until `PASS` or the cap (Dec 14, 2026: each fix round splits the faults into groups of about three, one fresh fixer agent per group on Sonnet, then a fresh full review on Opus; at most 3 failed full reviews per Short, then Daniel watches the latest inputs himself; see `REVIEW.md`). **`upload.yml` refuses a Short whose release has no `reviews/<release tag>.md` starting with `PASS`.**
-7. **Upload**: push `upload.json`. Default publish times (Daniel, Nov 16): **Shorts 10:00 AM Central, long-forms 12:00 PM Central.** If a Short links a long-form, upload the long-form first to get its id (or upload the Short with `LONGFORM_LINK_PENDING` and fix it with `manage.json` `replace_text` afterwards). If the upload job sits in `actions/checkout` for more than a few minutes, cancel and rerun it (Nov 16: hung 20 min, rerun took 1.5 min). **Scheduling (Daniel, Nov 20):** once a story's Short and long-form are both made, they go on the next day with nothing scheduled yet, at those times.
+7. **Upload**: push `upload.json`. Default publish times (Daniel, Nov 16): **Shorts 10:00 AM Central, long-forms 12:00 PM Central.** If a Short links a long-form (since Dec 22, 2026 every story with a long-form), upload the long-form first to get its id (or upload the Short with `LONGFORM_LINK_PENDING` and fix it with `manage.json` `replace_text` afterwards). If the upload job sits in `actions/checkout` for more than a few minutes, cancel and rerun it (Nov 16: hung 20 min, rerun took 1.5 min). **Scheduling (Daniel, Nov 20):** once a story's Short and long-form are both made, they go on the next day with nothing scheduled yet, at those times.
 
 ## No known weak spots (Daniel, Nov 17, after the Great Stink Short: "make sure you don't make those mistakes from now on")
 The Great Stink Short was uploaded with seven weak spots that were seen, written down and shipped anyway. That is the mistake. A weak spot that has been noticed is a defect to fix, not a note for the report. Every video from now on passes this list at step 4 and again at step 6.
@@ -963,7 +986,12 @@ Standing rules for every new video, Shorts and long-form. The look comes from th
   3. Back in the Explorer, with the long-lived token, run `me/accounts`: each Page's `access_token` there does not expire. Save it as the brand's `META_PAGE_TOKEN_*` and its `id` as `META_PAGE_ID_*`.
 - Not yet proven with a real post (first run will tell): Instagram resumable upload with this app (falls back to the public release URL, DreadLore's method), `is_ai_generated` on Instagram (falls back to no label, with a note), Facebook fetching the release URL for long videos (falls back to sending the file).
 
-## Sponsor spots (AIRunsEverything main episodes, Daniel, Dec 9 2026)
+## Sponsor spots: STOPPED (Daniel, Dec 21 2026)
+
+**Do not add a sponsor spot, brand poster or sponsor link to any new video.** Daniel, Dec 21 2026: "take aall of the
+sponsors out from all videos and shorts". The current rule is in `AI-CHANNEL.md`, "No sponsors". The text below is kept
+only to explain the code in videos made before that date.
+
 
 Every new **main episode** gets one sponsor line, read by the narrator as part of the episode (about 7-8 s at
 episode speed). Shorts don't. The sponsors are Daniel's own businesses (self-promotion, not paid): Axon Learning Co,
@@ -1082,7 +1110,8 @@ frame could differ; a kit that copied `football/world.ts` before then should tak
 them must stay under about 0.7 high above their floor; the cameras sit on the -z side, so +x is screen LEFT; a
 portrait frame is only about 0.2 x distance wide each side of centre, so four people need the camera about 11 back.
 
-**Brand spots** (`src/videos/shared/brands.ts`): `billboard()`, `poster()`, `adBoard()` (also works as a shop sign) and
+**Brand spots: not in new videos** (Daniel, Dec 21 2026, see `AI-CHANNEL.md`, "No sponsors"): leave `brandsFor` out of
+every shot. How they worked (`src/videos/shared/brands.ts`): `billboard()`, `poster()`, `adBoard()` (also works as a shop sign) and
 `van()` each return a `BrandSpot` with `show(id | null)`. Call `await loadBrands()` under `delayRender` before building
 the world. The football set has six spots (`BRAND_SLOTS`: three wall boards, a billboard, a van, a war-room poster);
 `brandsFor: "<video name>"` in a shot dresses 3 of them, picked by the video's name so the same video always gets the
