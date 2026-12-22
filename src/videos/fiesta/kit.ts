@@ -50,8 +50,8 @@ export const P = (who: string, p: V3, expr: Expr, look = 0, extra: Partial<Perso
 export const head = (p: V3, y = 1.5): V3 => add(p, 0, y, 0);
 type X = Partial<St3>;
 const TEAMS: [string, string] = ["Utah", "Miami"];
-/** every shot: the two teams on the set, no brand posters (Daniel, Dec 21-22 2026: no sponsors) */
-const base = (_video: string): Pick<St3, "light" | "teams" | "desk"> => ({ light: "day", teams: TEAMS, desk: DESK_PLATE });
+/** every shot: the two teams on the set, this video's brand spots */
+const base = (video: string): Pick<St3, "light" | "teams" | "brandsFor" | "desk"> => ({ light: "day", teams: TEAMS, brandsFor: video, desk: DESK_PLATE });
 
 // ---------------- the places ----------------
 const BD = FB.board, T23 = Math.tan((23 * Math.PI) / 180);
