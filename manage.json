@@ -1,1 +1,13 @@
-[{"channel": "ai", "action": "strip_sponsors"}]
+[
+  {
+    "channel": "shorts",
+    "videoId": "Tq3zs_Cm8MU",
+    "action": "list_comments"
+  },
+  {
+    "channel": "shorts",
+    "videoId": "0CDO34VJRQE",
+    "action": "delete",
+    "title": "The Minnesota Town That Was Moved Two Miles #history #shorts"
+  }
+]

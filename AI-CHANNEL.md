@@ -50,8 +50,11 @@ everything except the sponsor finding as a lead to test, not a law.
 - No sponsor spot in any new video: episode, short or long-form. No `sponsorBreak`, no `sponsor_mix.py`, no flyer, no
   "brought to you by" line. `scriptcheck.py` fails a folder that still has a spot.
 - This replaces every older sponsor rule, including the "Sponsor spots" section of `PRODUCTION.md`.
-- Being asked, not settled yet: background brand posters, sponsor links in descriptions and comments, and videos that
-  are already public. Do not change those on existing videos until Daniel answers, and put none in a new video.
+- No sponsor link in a description, comment or Facebook/Instagram caption either. The upload, comment and posting
+  scripts drop a sponsor paragraph if one is left in.
+- Background brand posters: none in new videos. In videos already made they stay (Daniel, Dec 21), so keep
+  `paidPromotion` ticked on any video that still shows one.
+- Public videos: the spot is trimmed out in YouTube Studio's editor, which keeps the views, comments and link.
 
 ## Extra shorts (Daniel, Dec 21, 2026)
 
