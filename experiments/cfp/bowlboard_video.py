@@ -206,7 +206,7 @@ def episode(f):
         f'bd(s, f, {RULES}([0, 1]), 1, K)', "README-bowls.md: ties by confidence points, 36 for the first pick in the AI's list down to 1", cue="also")
     S.p("And we score one more player: just take the team with the better record.", "And we score one more player: just take the team with the better record.",
         f'bd(s, f, {RULES}([0, 1, 2]), -1, K)', "README-bowls.md: baseline 'better record' (tie: season points margin), not an AI")
-    # 2: the games that fooled all four (the sponsor spot sits before this segment)
+    # 2: the games that fooled all four
     S.seg()
     if fo:
         S.p("First, the games nobody saw coming.", "First, the games nobody saw coming.", f'bd(s, f, {FOOL}(), 1, K)', "same list", cue="nobody")
