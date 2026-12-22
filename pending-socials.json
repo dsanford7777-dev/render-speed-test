@@ -292,5 +292,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "k7y4dbNhHfM",
+    "release": "Fiesta-20261222-1837",
+    "asset": "Fiesta.mp4",
+    "publishAt": "2026-12-30T16:00:00Z",
+    "title": "4 AIs Coached the Fiesta Bowl Before Kickoff. Miami Won 3 of 4 #ai #shorts",
+    "caption": "4 AIs Coached the Fiesta Bowl Before Kickoff. Miami Won 3 of 4 #ai\n\nUtah plays Miami tonight in the Fiesta Bowl, a College Football Playoff quarterfinal. Before kickoff, we had four AIs coach the game in a football simulation. Every AI coached Utah once and Miami once, against a different AI.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
