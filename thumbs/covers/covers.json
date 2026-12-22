@@ -766,8 +766,8 @@
       0.5,
       0.53
     ],
-    "strip_y": 1660,
-    "strip_h": 150
+    "strip_y": 1680,
+    "strip_h": 215
   },
   "YearStoryAi": {
     "theme": "town",
@@ -785,8 +785,15 @@
     "strip": "10 OF 12 ANSWERS AGREED",
     "focus": [
       0.5,
-      0.45
-    ]
+      0.21
+    ],
+    "zoom": 1.02,
+    "at": [
+      0.5,
+      0.53
+    ],
+    "strip_y": 1680,
+    "strip_h": 215
   },
   "YearStoryCut": {
     "theme": "town",
@@ -805,6 +812,13 @@
     "focus": [
       0.5,
       0.45
-    ]
+    ],
+    "zoom": 1.02,
+    "at": [
+      0.5,
+      0.53
+    ],
+    "strip_y": 1680,
+    "strip_h": 215
   }
 }
