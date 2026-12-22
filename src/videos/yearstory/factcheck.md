@@ -45,8 +45,8 @@ story-2026/sources/. Line-by-line sources: claims.md in this folder. Boards that
 | 31 OF 31 PROVINCES | verified | stories.json iran_protests: "in all 31 provinces" |
 | 3,117 | verified | stories.json iran_protests: "Iran's government reported 3,117 deaths" |
 | the government's count | verified | same |
-| 43,000+ | verified | stories.json iran_protests: a rights group's estimate of at least 43,000 (claims.md) |
-| a rights group's estimate | verified | same |
+| 43,000+ | verified | stories.json iran_protests: rights group estimate of at least 43,000 (claims.md) |
+| rights group estimate | verified | same |
 | 28 FEBRUARY | verified | stories.json iran_war: "On February 28 the United States and Israel began hundreds of air strikes on Iran" |
 | U.S. and Israeli strikes | verified | same |
 | ABOUT 25% | verified | stories.json iran_war: Hormuz "had carried about 25% of the world's seaborne oil" |
