@@ -77,9 +77,9 @@ const held = (p: V3, team: string): { card: Card; hw: V3[] } => team === "FILE"
 /** one person holding a card at a spot, the camera from one side; dist sets how much of them shows (knees up at about 4) */
 const holdAt = (s: ShotDef, f: number, who: string, team: string, p: V3, expr: Expr, side = 1, kAt = -1, dist = 4.2, x: X = {}): St3 => {
   // how the lens sees them (MODES, per shot): plain, close, from the side, from above, from below
-  const [an, d, cy, ly] = ({ cu: [0.18, 4.0, 1.1, 0.98], side: [0.78, dist * 1.25, 1.2, 1.12], hi: [0.45, dist * 1.25, 3.1, 1.08], low: [0.4, dist * 1.25, 0.4, 1.14] } as Record<string, number[]>)[MODES[s.g] ?? ""] ?? [0.32, dist * 1.3, 1.15, 1.12];
+  const [an, d, cy, ly] = ({ cu: [0.18, 4.2, 1.1, 1.03], side: [0.78, dist * 1.25, 1.2, 1.17], hi: [0.45, dist * 1.25, 3.1, 1.13], low: [0.4, dist * 1.25, 0.4, 1.19] } as Record<string, number[]>)[MODES[s.g] ?? ""] ?? [0.32, dist * 1.3, 1.15, 1.17];
   const h = held(p, team), a = an * side;
-  const c = snap(add(p, Math.sin(a) * d, cy, -Math.cos(a) * d), add(p, -0.05 * side, ly, 0), f, s.a, { fov: 31, roll: 0.03 * side }, 1.5, 6);
+  const c = snap(add(p, Math.sin(a) * d, cy, -Math.cos(a) * d), add(p, -0.05 * side, ly, 0), f, s.a, { fov: 31, roll: 0.03 * side }, 1.5, 6, 0.0004);
   return { light: "day", dof: 0.6, focus: head(p), closeup: true, people: [P(who, p, expr, 0, { hw: h.hw })], cards: [h.card], cam: kAt >= 0 ? kick(c, f, kAt, 0.8) : c,
     subjects: [[who, head(p), 0.25], [team, h.card.p, 0.2]], ...x };
 };
@@ -159,10 +159,10 @@ const move = (a: Shot, b: Shot, f: number, f0: number, f1: number, ease: (u: num
   const k = 1 - Math.exp(-creep * Math.max(0, f - f1));
   return { ...c, pos: L3(c.pos, c.look, k) };
 };
-const snap = (pos: V3, look: V3, f: number, f0: number, rest: Partial<Cam> = {}, back = 1.5, n = 5): Cam => {
+const snap = (pos: V3, look: V3, f: number, f0: number, rest: Partial<Cam> = {}, back = 1.5, n = 5, creep = 0.0015): Cam => {
   const far: V3 = [look[0] + (pos[0] - look[0]) * back, look[1] + (pos[1] - look[1]) * back, look[2] + (pos[2] - look[2]) * back];
   const fov = rest.fov ?? 46;
-  return move({ pos: far, look, ...rest, fov: fov * 1.2 }, { pos, look, ...rest, fov }, f, f0, f0 + n, expo, 0.0015);
+  return move({ pos: far, look, ...rest, fov: fov * 1.2 }, { pos, look, ...rest, fov }, f, f0, f0 + n, expo, creep);
 };
 const kick = (c: Cam, f: number, f0: number, k = 1): Cam => {
   if (f < f0 || f >= f0 + 7) return c;
@@ -348,15 +348,15 @@ export const ITEMS = (): Item[] => ([
   { key: "n-hook-gpt", kind: "tag", text: "GPT", who: "gpt", up: 1.8, f0: W(0, "4"), f1: B("hook"), y: 0, bg: AI_COL.gpt },
   { key: "n-hook-grok", kind: "tag", text: "GROK", who: "grok", up: 1.8, f0: W(0, "4"), f1: B("hook"), y: 0, bg: AI_COL.grok },
   { key: "n-hook-gemini", kind: "tag", text: "GEMINI", who: "gemini", up: 2.15, f0: W(0, "4"), f1: B("hook"), y: 0, bg: AI_COL.gemini },
-  { key: "s-32", kind: "stamp", text: "32 STORIES", f0: W(0, "32"), f1: B("hook2"), y: 24, rot: -3, bg: "#1c2a4a", fg: "#ffffff", size: 120 },
-  { key: "p-lists", kind: "pill", text: "6 YEAR-END LISTS", sub: "each story on 2+", f0: W(0, "lists"), f1: B("lists"), y: 23.5, size: 80 },
+  { key: "s-32", kind: "stamp", text: "32 STORIES", f0: W(0, "32"), f1: B("hook2"), y: 22.5, rot: -3, bg: "#1c2a4a", fg: "#ffffff", size: 120 },
+  { key: "p-lists", kind: "pill", text: "6 YEAR-END LISTS", sub: "each story on 2+", f0: W(0, "lists"), f1: B("lists"), y: 22.5, size: 80 },
   { key: "n-ask-claude", kind: "tag", text: "CLAUDE", who: "claude", up: 1.8, f0: Af("ask") + 8, f1: B("ask"), y: 0, bg: AI_COL.claude },
   { key: "n-ask-gpt", kind: "tag", text: "GPT", who: "gpt", up: 1.8, f0: Af("ask") + 8, f1: B("ask"), y: 0, bg: AI_COL.gpt },
   { key: "n-ask-grok", kind: "tag", text: "GROK", who: "grok", up: 1.8, f0: Af("ask") + 8, f1: B("ask"), y: 0, bg: AI_COL.grok },
   { key: "n-ask-gemini", kind: "tag", text: "GEMINI", who: "gemini", up: 1.8, f0: Af("ask") + 8, f1: B("ask"), y: 0, bg: AI_COL.gemini },
-  { key: "s-33", kind: "stamp", text: "3 OF 3", f0: W(1, "3"), f1: B("knk"), y: 24, rot: -3, bg: RED, fg: "#ffffff", size: 140 },
+  { key: "s-33", kind: "stamp", text: "3 OF 3", f0: W(1, "3"), f1: B("knk"), y: 22.5, rot: -3, bg: RED, fg: "#ffffff", size: 140 },
   { key: "n-gmq-gemini", kind: "tag", text: "GEMINI", who: "gemini", up: 1.7, f0: Af("gmq") + 8, f1: B("gmq"), y: 0, bg: AI_COL.gemini },
-  { key: "s-23", kind: "stamp", text: "2 OF 3", f0: W(2, "2"), f1: B("gta"), y: 24, rot: -3, bg: RED, fg: "#ffffff", size: 140 },
+  { key: "s-23", kind: "stamp", text: "2 OF 3", f0: W(2, "2"), f1: B("gta"), y: 22.5, rot: -3, bg: RED, fg: "#ffffff", size: 140 },
   { key: "n-clq-claude", kind: "tag", text: "CLAUDE", who: "claude", up: 1.7, f0: Af("clq") + 8, f1: B("clq"), y: 0, bg: AI_COL.claude },
   { key: "n-cn-gpt", kind: "tag", text: "GPT", who: "gpt", up: 1.8, f0: Af("cn") + 8, f1: B("cn"), y: 0, bg: AI_COL.gpt },
   { key: "n-cn-grok", kind: "tag", text: "GROK", who: "grok", up: 1.8, f0: Af("cn") + 8, f1: B("cn"), y: 0, bg: AI_COL.grok },
