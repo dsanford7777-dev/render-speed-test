@@ -55,5 +55,5 @@ Real first-round results: `experiments/cfp/picks-2026.json` "results" (PR 287; t
 | 66 | no fair, rule or blind bracket had the committee's 12 (36 answers, best overlap 11) | overlap check (gen/) |
 | 67 | quarterfinals Dec 30 (Wednesday) and Jan 1 | season-2026 data-pack line 72 |
 
-Sponsor: Axon Learning (v3 spot, pre-recorded line) before segment 17.
+Sponsor: none (spot taken out Dec 21, Daniel).
 Pictures: coaches in team colours stand for the teams named (shared/people.ts looks); boards repeat the numbers above.
