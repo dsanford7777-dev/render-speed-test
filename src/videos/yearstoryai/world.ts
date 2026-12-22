@@ -78,7 +78,7 @@ export const OUT: Record<string, Who> = {
   // the four AIs as people, in their own colours (the same looks as the football set's AI hosts)
   claude: who(BASE("#d97745", { shirt: "#f6f2e8", hair: "#5a3a24" }), 951, "claude"),
   gpt: who(BASE("#12a37f", { shirt: "#f6f2e8", hair: "#1a1414", skin: "#c99a6c" }), 952, "gpt"),
-  grok: who(BASE("#22222a", { shirt: "#f6f2e8", hair: "#ece8e0" }), 953, "grok"),
+  grok: who(BASE("#22222a", { shirt: "#f6f2e8", hair: "#b9bdc8" }), 953, "grok"),
   gemini: who(BASE("#3f7fe8", { shirt: "#f6f2e8", hair: "#c9a050", skin: "#e2b48c" }), 954, "gemini"),
   man: who(BASE("#5a5a5a"), 999, "man"),
 };
@@ -145,7 +145,7 @@ export class SdWorld {
   /** the things people hold, made the first time one is needed: a team's plate ("p:Texas"), the golden ticket, the file, the cup */
   private card(kind: string): CardPool { const R = this.root; let c = this.cards[kind];
     if (!c) c = this.cards[kind] = kind.startsWith("p:") ? new CardPool(R, plateTex(kind.slice(2)), 4, 0.84, 0.29, NOINK) : kind === "bid" ? new CardPool(R, bidTex(), 3, 0.5, 0.254, NOINK)
-      : kind === "file" ? new CardPool(R, fileTex(), 3, 0.42, 0.52, NOINK) : kind === "cup" ? new CardPool(R, cupTex(), 3, 0.4, 0.56, NOINK, true) : kind === "meal" ? new CardPool(R, mealTex(), 8, 0.34, 0.27, NOINK) : new CardPool(R, noteTex("C"), 6, 0.36, 0.21, NOINK);
+      : kind === "file" ? new CardPool(R, fileTex(), 4, 0.42, 0.52, NOINK) : kind === "cup" ? new CardPool(R, cupTex(), 3, 0.4, 0.56, NOINK, true) : kind === "meal" ? new CardPool(R, mealTex(), 8, 0.34, 0.27, NOINK) : new CardPool(R, noteTex("C"), 6, 0.36, 0.21, NOINK);
     return c; }
   private actor(i: number) { while (this.actors.length <= i) this.actors.push(new Actor(this.root)); return this.actors[i]; }
   private fx(i: number) { while (this.fxs.length <= i) this.fxs.push(new Fx(this.root)); return this.fxs[i]; }

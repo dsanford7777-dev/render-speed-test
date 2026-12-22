@@ -72,12 +72,14 @@ const AISPOT = (who: string): V3 => who === "claude" ? by("court", 1.9) : who ==
 /** a plate (a story's short name), or the fact sheet ("FILE"), held at the chest; world.ts puts both hands on its two side
  *  edges as the camera sees it, with an ink dot on each */
 const held = (p: V3, team: string): { card: Card; hw: V3[] } => team === "FILE"
-  ? { card: { kind: "file", p: add(p, 0, 1.06, -0.26), spin: -0.02, s: 0.8 }, hw: [add(p, 0.17, 1.0, -0.26), add(p, -0.17, 1.0, -0.26)] }
+  ? { card: { kind: "file", p: add(p, 0, 0.98, -0.26), spin: -0.02, s: 0.72 }, hw: [add(p, 0.17, 1.0, -0.26), add(p, -0.17, 1.0, -0.26)] }
   : plate(p, team);
 /** one person holding a card at a spot, the camera from one side; dist sets how much of them shows (knees up at about 4) */
 const holdAt = (s: ShotDef, f: number, who: string, team: string, p: V3, expr: Expr, side = 1, kAt = -1, dist = 4.2, x: X = {}): St3 => {
-  const h = held(p, team), a = 0.32 * side, d = dist * 1.3;
-  const c = snap(add(p, Math.sin(a) * d, 1.15, -Math.cos(a) * d), add(p, -0.05 * side, 1.12, 0), f, s.a, { fov: 31, roll: 0.03 * side }, 1.5, 6);
+  // how the lens sees them (MODES, per shot): plain, close, from the side, from above, from below
+  const [an, d, cy, ly] = ({ cu: [0.18, 4.0, 1.1, 0.98], side: [0.78, dist * 1.25, 1.2, 1.12], hi: [0.45, dist * 1.25, 3.1, 1.08], low: [0.4, dist * 1.25, 0.4, 1.14] } as Record<string, number[]>)[MODES[s.g] ?? ""] ?? [0.32, dist * 1.3, 1.15, 1.12];
+  const h = held(p, team), a = an * side;
+  const c = snap(add(p, Math.sin(a) * d, cy, -Math.cos(a) * d), add(p, -0.05 * side, ly, 0), f, s.a, { fov: 31, roll: 0.03 * side }, 1.5, 6);
   return { light: "day", dof: 0.6, focus: head(p), closeup: true, people: [P(who, p, expr, 0, { hw: h.hw })], cards: [h.card], cam: kAt >= 0 ? kick(c, f, kAt, 0.8) : c,
     subjects: [[who, head(p), 0.25], [team, h.card.p, 0.2]], ...x };
 };
@@ -100,6 +102,14 @@ const SETUPS: Record<string, Setup> = {
   wide: { sx: 0.9, sz: 0.7, pos: [2.0, 2.8, -6.0], look: [-1.35, 0.4, 1.2], fov: 42 },
 };
 const groupAt = (k: string): V3[] => { const u = SETUPS[k]; const G = G0(); const m = u.m ?? 1; return AIS.map((_, i) => add(G, -i * u.sx * m, 0, i * u.sz)); };
+/** two in front, two behind, seen from above: every face and every card is clear. side 1: by the hall's right window, -1: its left */
+const grid = (s: ShotDef, f: number, plates: string[], expr: Expr | Expr[], side = 1, kAt = -1): St3 => {
+  const m = add(HALL, -2.7 * side, 0, -2.3), ps = [add(m, 0.75, 0, 0), add(m, -0.75, 0, 0), add(m, 0.75, 0, 3.0), add(m, -0.75, 0, 3.0)], hs = ps.map((p, i) => held(p, plates[i]));
+  const at = (d: number, x: number, roll: number): Shot => ({ pos: add(m, x * side, 5.6, -d), look: add(m, x * 0.2 * side, 5.6 - 8 * Math.tan(37 * Math.PI / 180), 8 - d), fov: 42, roll });
+  const c = mv(s, f, at(6.15, 0.9, 0.02 * side), at(5.95, 0.6, -0.01 * side));
+  return { light: "day", dof: 0.1, focus: head(ps[0]), people: AIS.map((w, i) => P(w, ps[i], Array.isArray(expr) ? expr[i] : expr, 0, { hw: hs[i].hw })), cards: hs.map((q) => q.card),
+    cam: kAt >= 0 ? kick(c, f, kAt, 0.7) : c, subjects: AIS.map((w, i) => [w, head(ps[i]), 0.25] as [string, V3, number]) };
+};
 const four = (s: ShotDef, f: number, plates: string[] | null, expr: Expr | Expr[], k = "eye", kAt = -1, x: X = {}): St3 => {
   const u = SETUPS[k], G = G0(), ps = groupAt(k), hs = plates ? ps.map((p, i) => held(p, plates[i])) : null;
   const m = u.m ?? 1;
@@ -112,7 +122,7 @@ const four = (s: ShotDef, f: number, plates: string[] | null, expr: Expr | Expr[
 /** two people side by side, each with a card, at a spot (default: in front of the town hall's wing) */
 const two = (s: ShotDef, f: number, l: [string, string], r: [string, string], expr: Expr, side = 1, kAt = -1, m: V3 = add(HALL, side * 3.0, 0, -1.0), x: X = {}): St3 => {
   const pa = add(m, 0.62, 0, 0), pb = add(m, -0.62, 0, 0), A1 = held(pa, l[1]), B1 = held(pb, r[1]);
-  const c = mv(s, f, { pos: add(m, 0.5 * side, 1.25, -8.0), look: add(m, 0, 1.1, 0), fov: 34, roll: 0.03 * side }, { pos: add(m, 0.15 * side, 1.2, -7.6), look: add(m, 0, 1.1, 0), fov: 34, roll: -0.02 * side });
+  const c = mv(s, f, { pos: add(m, 0.5 * side, 1.25, -8.0), look: add(m, 0, 1.1, 0), fov: 31, roll: 0.03 * side }, { pos: add(m, 0.15 * side, 1.2, -7.6), look: add(m, 0, 1.1, 0), fov: 31, roll: -0.02 * side });
   return { light: "day", dof: 0.5, focus: head(m), people: [P(l[0], pa, expr, 1, { hw: A1.hw }), P(r[0], pb, expr, -1, { hw: B1.hw })], cards: [A1.card, B1.card], cam: kAt >= 0 ? kick(c, f, kAt, 0.9) : c,
     subjects: [[l[0], head(pa), 0.25], [r[0], head(pb), 0.25]], ...x };
 };
@@ -123,13 +133,14 @@ const three = (s: ShotDef, f: number, who: [string, string, string], cards: [str
   return { light: "day", dof: 0.4, focus: head(m), people: who.map((w, i) => P(w, ps[i], expr, 0, { hw: hs[i].hw })), cards: hs.map((q) => q.card), cam: kAt >= 0 ? kick(c, f, kAt, 0.9) : c,
     subjects: who.map((w, i) => [w, head(ps[i]), 0.25] as [string, V3, number]), ...x };
 };
-/** the town hall from across the road, high: the building, its clock and banner, nobody's face in the upper half */
-const hallWide = (s: ShotDef, f: number, x: X = {}): St3 => { const h = home("hall");
-  return { light: "day", dof: 0, focus: [h[0], 3, FZ], people: [],
-    cam: mv(s, f, { pos: [h[0] + 0.8, 2.2, FZ - 17], look: [h[0], 3.6, FZ], fov: 46, roll: 0.02 }, { pos: [h[0] + 0.3, 2.6, FZ - 15.8], look: [h[0], 3.9, FZ], fov: 46, roll: -0.01 }), subjects: [["the town hall", [h[0], 3.5, FZ], 3]], ...x }; };
+/** the town hall from across the road, someone with a card on the pavement low in the frame (under the captions and the flyer) */
+const hallWide = (s: ShotDef, f: number, who = "ivo", team = "AI"): St3 => { const h = home("hall"), p: V3 = [h[0], 0, 6], q = held(p, team);
+  return { light: "day", dof: 0, focus: [h[0], 3, FZ], people: [P(who, p, "beam", 0, { hw: q.hw })], cards: [q.card],
+    cam: mv(s, f, { pos: [h[0] + 0.6, 3.4, -5], look: [h[0], 4.2, FZ], fov: 46, roll: 0.015 }, { pos: [h[0] + 0.3, 3.4, -4.7], look: [h[0], 4.2, FZ], fov: 46, roll: -0.01 }), subjects: [["the town hall", [h[0], 3.5, FZ], 3]] }; };
 /** the same shot from higher up, looking down a little: the floor line rises to where the end card's character stands */
 const high = (st: St3, p: V3, side = -1, d = 9.6): St3 => ({ ...st, cam: { pos: add(p, 0.5 * side, 0.34 * d, -d), look: add(p, 0, 0.95, 0), fov: 38, roll: 0.03 * side } });
 
+const MODES: Record<string, string> = { gmq: "cu", clq: "cu", gpq2: "cu", grk: "cu", hook2: "side", gta: "side", hay: "side", lists: "hi", gpq: "hi" };
 const DARKB = "#16121a";
 const page = (key: string, title: string, lines: string[], hi: number[] = [], col = DARKB, small = false): BoardSpec => ({ kind: "page", key, title, col, lines, hi, small });
 /** the board on the lawn is no longer filmed; this page is what it holds if a travel passes it */
@@ -257,31 +268,31 @@ const aside = (st: St3, dx = 0.5): St3 => ({ ...st, cam: { ...st.cam, pos: add(s
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // We gave 4 AIs: the four on the town-hall square, each with the year on a card
-  hook: (s, f) => four(s, f, ["2026", "2026", "2026", "2026"], "smile", "eye", W(0, "ais")),
+  hook: (s, f) => four(s, f, null, "beam", "eye", W(0, "ais")),
   // 32 of the biggest stories of 2026.: Claude with the fact sheet
   hook2: (s, f) => aiHold(s, f, "claude", "FILE", "smile", 1, W(0, "32"), 4.6),
   // Each one made the year-end lists of at least 2 publishers.: the librarian with the sheet
   lists: (s, f) => deptHold(s, f, "dewey", "library", "FILE", "smile", -1, W(0, "publishers")),
   // Then we asked: which one least belongs?
-  ask: (s, f) => four(s, f, ["CUT ONE?", "CUT ONE?", "CUT ONE?", "CUT ONE?"], "resolve", "high", W(0, "least")),
+  ask: (s, f) => grid(s, f, ["CUT ONE?", "CUT ONE?", "CUT ONE?", "CUT ONE?"], "nervous", 1, W(0, "least")),
   // Gemini, all 3 times: the Knicks winning the NBA title.
   knk: (s, f) => aiHold(s, f, "gemini", "KNICKS", "smile_closed", 1, W(1, "knicks")),
   // Even after a 53-year drought, it has negligible global impact.
-  gmq: (s, f) => aiHold(s, f, "gemini", "KNICKS", "resolve", -1, W(1, "negligible"), 4.4),
+  gmq: (s, f) => aiHold(s, f, "gemini", "KNICKS", "sly", -1, W(1, "negligible"), 4.4),
   // Claude, in 2 of its 3 answers: Grand Theft Auto VI.
   gta: (s, f) => aiHold(s, f, "claude", "GTA VI", "smile_closed", 1, W(2, "grand")),
   // A commercially huge launch, but a game changes no laws, borders, deaths or prices.
-  clq: (s, f) => aiHold(s, f, "claude", "GTA VI", "resolve", -1, W(2, "laws"), 4.4),
+  clq: (s, f) => aiHold(s, f, "claude", "GTA VI", "firm", -1, W(2, "laws"), 4.4),
   // In their first answers, GPT and Grok both cut the death of Chuck Norris.
-  cn: (s, f) => two(s, f, ["gpt", "CHUCK NORRIS"], ["grok", "CHUCK NORRIS"], "resolve", 1, W(3, "chuck")),
+  cn: (s, f) => two(s, f, ["gpt", "CHUCK NORRIS"], ["grok", "CHUCK NORRIS"], "firm", 1, W(3, "chuck")),
   // GPT: it changed neither institutions
-  gpq: (s, f) => aiHold(s, f, "gpt", "CHUCK NORRIS", "resolve", 1, W(3, "institutions")),
+  gpq: (s, f) => aiHold(s, f, "gpt", "CHUCK NORRIS", "firm", 1, W(3, "institutions")),
   // nor the lives of populations at the scale of the other stories.
-  gpq2: (s, f) => aiHold(s, f, "gpt", "CHUCK NORRIS", "resolve", -1, W(3, "scale"), 4.4),
+  gpq2: (s, f) => aiHold(s, f, "gpt", "CHUCK NORRIS", "firm", -1, W(3, "scale"), 4.4),
   // GPT's other 2 answers cut the death of Hayden Panettiere.
-  hay: (s, f) => aiHold(s, f, "gpt", "HAYDEN PANETTIERE", "resolve", 1, W(4, "hayden"), 4.8),
+  hay: (s, f) => aiHold(s, f, "gpt", "HAYDEN PANETTIERE", "firm", 1, W(4, "hayden"), 4.8),
   // Grok's cut Dolly Parton's death and the World Cup.
-  grk: (s, f) => aiHold(s, f, "grok", f >= W(4, "world") ? "WORLD CUP" : "DOLLY PARTON", "resolve", -1, f >= W(4, "world") ? W(4, "world") : W(4, "dolly")),
+  grk: (s, f) => aiHold(s, f, "grok", f >= W(4, "world") ? "WORLD CUP" : "DOLLY PARTON", "firm", -1, f >= W(4, "world") ? W(4, "world") : W(4, "dolly")),
   // Which story would you cut?: Gemini, right of where the subscribe card's character walks in
   end: (s, f) => { const p = add(HALL, -5.2, 0, 0); return aside(high(holdAt(s, f, "gemini", "YOUR CUT?", p, "smile", -1, W(4, "you"), 5.2), p, -1, 7.4), 0.8); },
 };
@@ -342,17 +353,17 @@ export const ITEMS = (): Item[] => ([
   { key: "n-ask-claude", kind: "tag", text: "CLAUDE", who: "claude", up: 1.8, f0: Af("ask") + 8, f1: B("ask"), y: 0, bg: AI_COL.claude },
   { key: "n-ask-gpt", kind: "tag", text: "GPT", who: "gpt", up: 1.8, f0: Af("ask") + 8, f1: B("ask"), y: 0, bg: AI_COL.gpt },
   { key: "n-ask-grok", kind: "tag", text: "GROK", who: "grok", up: 1.8, f0: Af("ask") + 8, f1: B("ask"), y: 0, bg: AI_COL.grok },
-  { key: "n-ask-gemini", kind: "tag", text: "GEMINI", who: "gemini", up: 2.15, f0: Af("ask") + 8, f1: B("ask"), y: 0, bg: AI_COL.gemini },
+  { key: "n-ask-gemini", kind: "tag", text: "GEMINI", who: "gemini", up: 1.8, f0: Af("ask") + 8, f1: B("ask"), y: 0, bg: AI_COL.gemini },
   { key: "s-33", kind: "stamp", text: "3 OF 3", f0: W(1, "3"), f1: B("knk"), y: 24, rot: -3, bg: RED, fg: "#ffffff", size: 140 },
-  { key: "n-gmq-gemini", kind: "tag", text: "GEMINI", who: "gemini", up: 1.6, f0: Af("gmq") + 8, f1: B("gmq"), y: 0, bg: AI_COL.gemini },
+  { key: "n-gmq-gemini", kind: "tag", text: "GEMINI", who: "gemini", up: 1.7, f0: Af("gmq") + 8, f1: B("gmq"), y: 0, bg: AI_COL.gemini },
   { key: "s-23", kind: "stamp", text: "2 OF 3", f0: W(2, "2"), f1: B("gta"), y: 24, rot: -3, bg: RED, fg: "#ffffff", size: 140 },
-  { key: "n-clq-claude", kind: "tag", text: "CLAUDE", who: "claude", up: 1.6, f0: Af("clq") + 8, f1: B("clq"), y: 0, bg: AI_COL.claude },
+  { key: "n-clq-claude", kind: "tag", text: "CLAUDE", who: "claude", up: 1.7, f0: Af("clq") + 8, f1: B("clq"), y: 0, bg: AI_COL.claude },
   { key: "n-cn-gpt", kind: "tag", text: "GPT", who: "gpt", up: 1.8, f0: Af("cn") + 8, f1: B("cn"), y: 0, bg: AI_COL.gpt },
   { key: "n-cn-grok", kind: "tag", text: "GROK", who: "grok", up: 1.8, f0: Af("cn") + 8, f1: B("cn"), y: 0, bg: AI_COL.grok },
-  { key: "n-gpq-gpt", kind: "tag", text: "GPT", who: "gpt", up: 1.6, f0: Af("gpq") + 8, f1: B("gpq"), y: 0, bg: AI_COL.gpt },
-  { key: "n-gpq2-gpt", kind: "tag", text: "GPT", who: "gpt", up: 1.6, f0: Af("gpq2") + 8, f1: B("gpq2"), y: 0, bg: AI_COL.gpt },
-  { key: "n-hay-gpt", kind: "tag", text: "GPT", who: "gpt", up: 1.6, f0: Af("hay") + 8, f1: B("hay"), y: 0, bg: AI_COL.gpt },
-  { key: "n-grk-grok", kind: "tag", text: "GROK", who: "grok", up: 1.6, f0: Af("grk") + 8, f1: B("grk"), y: 0, bg: AI_COL.grok },
+  { key: "n-gpq-gpt", kind: "tag", text: "GPT", who: "gpt", up: 1.7, f0: Af("gpq") + 8, f1: B("gpq"), y: 0, bg: AI_COL.gpt },
+  { key: "n-gpq2-gpt", kind: "tag", text: "GPT", who: "gpt", up: 1.7, f0: Af("gpq2") + 8, f1: B("gpq2"), y: 0, bg: AI_COL.gpt },
+  { key: "n-hay-gpt", kind: "tag", text: "GPT", who: "gpt", up: 1.7, f0: Af("hay") + 8, f1: B("hay"), y: 0, bg: AI_COL.gpt },
+  { key: "n-grk-grok", kind: "tag", text: "GROK", who: "grok", up: 1.7, f0: Af("grk") + 8, f1: B("grk"), y: 0, bg: AI_COL.grok },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   // every label fits the 1080 px frame with a margin, at its largest pop-in size
   .map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }));

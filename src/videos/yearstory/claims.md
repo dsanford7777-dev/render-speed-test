@@ -36,7 +36,7 @@ Slips in the answers that the video does not use: Grok "biggest blue wave since 
 for the first time since 2006), Claude "UN Charter was judged violated" (sheet: officials and experts said), Gemini
 headline "killing thousands" (sheet: thousands of casualties).
 
-Sponsor spot before segment 3: Healthcare Ready (shared/SponsorSpot.tsx, line in public/sponsors/healthcareready/).
+No sponsor spot (Daniel, Dec 21).
 The provider the models ran through is not named (Daniel, Dec 5).
 
 ## Boards with an AI's view (rebuild of Dec 21)

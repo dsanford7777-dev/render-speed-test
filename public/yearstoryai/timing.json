@@ -1017,13 +1017,6 @@
    "f1": 851
   },
   {
-   "key": "n-may2-gpt",
-   "kind": "tag",
-   "text": "GPT",
-   "f0": 859,
-   "f1": 905
-  },
-  {
    "key": "p-nov",
    "kind": "pill",
    "text": "NOVEMBER",
@@ -1057,6 +1050,13 @@
    "text": "GPT",
    "f0": 1405,
    "f1": 1467
+  },
+  {
+   "key": "n-grok-claude",
+   "kind": "tag",
+   "text": "CLAUDE",
+   "f0": 1475,
+   "f1": 1518
   },
   {
    "key": "n-grok-grok",

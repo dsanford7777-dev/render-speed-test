@@ -5,6 +5,7 @@
 // department's CLOSED board and windows, the town-hall banner, the welcome sign.
 import * as THREE from "three";
 import { Batch, boxGeo, V, lam } from "../bridge/build";
+import { ctex } from "../bridge/paint";
 import { mergeFacets, pineGeo, bushGeo } from "../bridge/scenery";
 import { M, noInk, shadowAll, sheet } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
@@ -63,7 +64,11 @@ export function buildTown(): TownSet {
     b.add(B(-50, -0.6, PAVE_Z, 50, 0, FZ + DEPTH + 0.6, 2.4), lam("sdPave", () => ({ map: paveTex() })));
     b.add(B(-50, -0.6, PAVE_Z - 0.18, 50, 0.0, PAVE_Z), M("sdCurb", "#a8a296")); }
   // ---- the ten departments ----
-  const glassLit = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.25, 1.12, 0.74) }), glassDark = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.1, 0.12, 0.16) });
+  const glassLit = new THREE.MeshBasicMaterial({ map: ctex("ysGlass", 384, 332, (g) => { // blue panes, a glint, side curtains and glazing bars: plain lit glass read as a blank board
+    const q = g.createLinearGradient(0, 0, 0, 332); q.addColorStop(0, "#4f7f9e"); q.addColorStop(1, "#86b0c4"); g.fillStyle = q; g.fillRect(0, 0, 384, 332);
+    g.fillStyle = "rgba(255,255,255,0.22)"; g.beginPath(); g.moveTo(110, 332); g.lineTo(250, 0); g.lineTo(310, 0); g.lineTo(170, 332); g.fill();
+    g.fillStyle = "#d9c9a4"; for (const m of [0, 1]) { g.beginPath(); g.moveTo(m * 384, 0); g.lineTo(m ? 290 : 94, 0); g.quadraticCurveTo(m ? 310 : 74, 190, m ? 346 : 38, 332); g.lineTo(m * 384, 332); g.fill(); }
+    g.fillStyle = "#f2ece0"; g.fillRect(185, 0, 14, 332); g.fillRect(0, 159, 384, 14); }) }), glassDark = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.1, 0.12, 0.16) });
   const doorM = M("sdDoor", "#3b2c22"), closedM = pic(closedTex()), plank = M("sdPlank", "#8a6a48");
   for (const d of DEPTS) {
     const { x, w, h } = BLD[d], L = LOOKS[d], x0 = x - w / 2, x1 = x + w / 2, wall = lam("sdWall_" + d, () => ({ map: wallTex(L.wall) })), trim = M("sdTrim_" + d, L.trim);
