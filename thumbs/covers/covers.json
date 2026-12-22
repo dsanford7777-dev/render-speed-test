@@ -685,5 +685,62 @@
       0.5,
       0.47
     ]
+  },
+  "Fiesta": {
+    "theme": "football",
+    "kicker": "FIESTA BOWL · 4 AIs",
+    "lines": [
+      [
+        "4 AIs COACHED",
+        "w"
+      ],
+      [
+        "UTAH vs MIAMI",
+        "y"
+      ]
+    ],
+    "strip": "MIAMI WON 3 OF 4",
+    "focus": [
+      0.5,
+      0.45
+    ]
+  },
+  "FiestaGrok": {
+    "theme": "football",
+    "kicker": "FIESTA BOWL · GROK",
+    "lines": [
+      [
+        "GROK NEEDED",
+        "w"
+      ],
+      [
+        "72 YARDS",
+        "y"
+      ]
+    ],
+    "strip": "WITH 1:55 LEFT",
+    "focus": [
+      0.5,
+      0.45
+    ]
+  },
+  "FiestaGem": {
+    "theme": "football",
+    "kicker": "FIESTA BOWL · GEMINI",
+    "lines": [
+      [
+        "4TH DOWN",
+        "w"
+      ],
+      [
+        "6 TIMES",
+        "y"
+      ]
+    ],
+    "strip": "THEN AN ONSIDE KICK",
+    "focus": [
+      0.5,
+      0.45
+    ]
   }
 }

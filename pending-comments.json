@@ -85,13 +85,6 @@
   },
   {
     "channel": "ai",
-    "videoId": "GiklenyQN08",
-    "release": "Draft-20261220-0021-mix",
-    "publishAt": "2026-12-21T16:00:00Z",
-    "comment": "Which team would you have drafted first?"
-  },
-  {
-    "channel": "ai",
     "videoId": "1A2v6n0o7pk",
     "release": "DraftGrok-20261220-0022-mix",
     "publishAt": "2026-12-21T22:00:00Z",
@@ -127,13 +120,6 @@
   },
   {
     "channel": "shorts",
-    "videoId": "r55TgyQsiTY",
-    "release": "Lincoln-20261221-0617",
-    "publishAt": "2026-12-21T16:00:00Z",
-    "comment": "Would you have wanted that last look at Lincoln's face?"
-  },
-  {
-    "channel": "shorts",
     "videoId": "z7pr-zcdnyM",
     "release": "Flyer-20261221-0922",
     "publishAt": "2026-12-22T16:00:00Z",
@@ -145,5 +131,61 @@
     "release": "SecLong-20261221-0614",
     "publishAt": "2026-12-27T18:00:00Z",
     "comment": "So who's right: the 3 AIs that say it's the teams, or Claude, who says it's the schedule?"
+  },
+  {
+    "channel": "shorts",
+    "videoId": "tHR9Q76t3lI",
+    "release": "Santatown-20261221-1048",
+    "publishAt": "2026-12-23T16:00:00Z",
+    "comment": "Did you ever write a letter to Santa? Where did you send it?"
+  },
+  {
+    "channel": "shorts",
+    "videoId": "Scfj52aGYa8",
+    "release": "Virginia-20261221-1152",
+    "publishAt": "2026-12-25T16:00:00Z",
+    "comment": "Merry Christmas! What's the one thing your family would never sell?"
+  },
+  {
+    "channel": "shorts",
+    "videoId": "AW65__HxPxg",
+    "release": "Norad-20261221-1318",
+    "publishAt": "2026-12-24T16:00:00Z",
+    "comment": "Misprint or misdial: which do you believe? And did you ever call to ask where Santa was?"
+  },
+  {
+    "channel": "shorts",
+    "videoId": "fG66T1yVKMk",
+    "release": "Plymouth-20261221-1526",
+    "publishAt": "2026-12-26T16:00:00Z",
+    "comment": "So did a Pilgrim ever really step on it? What do you think?"
+  },
+  {
+    "channel": "shorts",
+    "videoId": "-5xHChlNVjY",
+    "release": "Tybee-20261221-1410",
+    "publishAt": "2026-12-27T16:00:00Z",
+    "comment": "Should they dig it up, or leave it alone?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "r4KvF31rLNQ",
+    "release": "Fiesta-20261220-0824",
+    "publishAt": "2026-12-30T16:00:00Z",
+    "comment": "Utah or Miami tonight?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "nt3_6kiP0Fs",
+    "release": "FiestaGrok-20261220-0804",
+    "publishAt": "2026-12-30T22:00:00Z",
+    "comment": "Go for it on 4th and 10, or punt?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "n5huzXZpHnk",
+    "release": "FiestaGem-20261220-0808",
+    "publishAt": "2026-12-31T01:00:00Z",
+    "comment": "Onside kick or kick it deep?"
   }
 ]

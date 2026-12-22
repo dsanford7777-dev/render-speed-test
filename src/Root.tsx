@@ -73,11 +73,17 @@ import { OldMan, OLDMAN_FRAMES } from "./videos/oldman/OldMan";
 import { Cfp, CFP_FRAMES } from "./videos/cfp/Cfp";
 import { LooksSheet, LOOKS_SHEET_FRAMES } from "./videos/looks/LooksSheet";
 import { FootballPreview, FOOTBALL_PREVIEW_FRAMES } from "./videos/football/FootballPreview";
+import { YearStory, YEARSTORY_FRAMES } from "./videos/yearstory/YearStory";
+import { YearStoryAi, YEARSTORYAI_FRAMES } from "./videos/yearstoryai/YearStoryAi";
+import { YearStoryCut, YEARSTORYCUT_FRAMES } from "./videos/yearstorycut/YearStoryCut";
 import { CrossingPreview, CROSSING_PREVIEW_FRAMES } from "./videos/crossing/Preview";
 import { Crossing, CROSSING_FRAMES, CrossGrok, CROSSGROK_FRAMES, CrossClaude, CROSSCLAUDE_FRAMES } from "./videos/crossing/Crossing";
 import { Dream, DREAM_FRAMES } from "./videos/dream/Dream";
 import { DreamLead, DREAMLEAD_FRAMES } from "./videos/dreamlead/DreamLead";
 import { DreamWall, DREAMWALL_FRAMES } from "./videos/dreamwall/DreamWall";
+import { Fiesta, FIESTA_FRAMES } from "./videos/fiesta/Fiesta";
+import { FiestaGrok, FIESTAGROK_FRAMES } from "./videos/fiestagrok/FiestaGrok";
+import { FiestaGem, FIESTAGEM_FRAMES } from "./videos/fiestagem/FiestaGem";
 import { BracketLong, BRACKETLONG_FRAMES } from "./videos/bracketlong/BracketLong";
 import { SecLong, SECLONG_FRAMES } from "./videos/seclong/SecLong";
 import { BomberLong, BomberThumb, BOMBERLONG_FRAMES } from "./videos/bomberlong/BomberLong";
@@ -196,6 +202,9 @@ const BlimpPadded = padded(Blimp);
 const OldManPadded = padded(OldMan);
 const CfpPadded = padded(Cfp);
 const FootballPreviewPadded = padded(FootballPreview);
+const YearStoryPadded = padded(YearStory);
+const YearStoryAiPadded = padded(YearStoryAi);
+const YearStoryCutPadded = padded(YearStoryCut);
 const CrossingPreviewPadded = padded(CrossingPreview);
 const CrossingPadded = padded(Crossing);
 const CrossGrokPadded = padded(CrossGrok);
@@ -203,6 +212,9 @@ const CrossClaudePadded = padded(CrossClaude);
 const DreamPadded = padded(Dream);
 const DreamLeadPadded = padded(DreamLead);
 const DreamWallPadded = padded(DreamWall);
+const FiestaPadded = padded(Fiesta);
+const FiestaGrokPadded = padded(FiestaGrok);
+const FiestaGemPadded = padded(FiestaGem);
 const BracketLongPadded = padded(BracketLong);
 const SecLongPadded = padded(SecLong);
 const BomberLongPadded = padded(BomberLong);
@@ -400,6 +412,12 @@ export const Root: React.FC = () => (<>
       <Composition id="DreamLeadPadded" component={DreamLeadPadded} durationInFrames={DREAMLEAD_FRAMES + PAD} fps={30} width={1080} height={1920} />
       <Composition id="DreamWall" component={DreamWall} durationInFrames={DREAMWALL_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="DreamWallPadded" component={DreamWallPadded} durationInFrames={DREAMWALL_FRAMES + PAD} fps={30} width={1080} height={1920} />
+      <Composition id="Fiesta" component={Fiesta} durationInFrames={FIESTA_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="FiestaPadded" component={FiestaPadded} durationInFrames={FIESTA_FRAMES + PAD} fps={30} width={1080} height={1920} />
+      <Composition id="FiestaGrok" component={FiestaGrok} durationInFrames={FIESTAGROK_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="FiestaGrokPadded" component={FiestaGrokPadded} durationInFrames={FIESTAGROK_FRAMES + PAD} fps={30} width={1080} height={1920} />
+      <Composition id="FiestaGem" component={FiestaGem} durationInFrames={FIESTAGEM_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="FiestaGemPadded" component={FiestaGemPadded} durationInFrames={FIESTAGEM_FRAMES + PAD} fps={30} width={1080} height={1920} />
       <Composition id="LooksSheet" component={LooksSheet} durationInFrames={LOOKS_SHEET_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="LooksSheetPadded" component={LooksSheet} durationInFrames={LOOKS_SHEET_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Cfp" component={Cfp} durationInFrames={CFP_FRAMES} fps={30} width={1080} height={1920} />
@@ -499,4 +517,10 @@ export const Root: React.FC = () => (<>
   <Composition id="CtyGrokPadded" component={CtyGrokPadded} durationInFrames={CTYGROK_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="CtyGem" component={CtyGem} durationInFrames={CTYGEM_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="CtyGemPadded" component={CtyGemPadded} durationInFrames={CTYGEM_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="YearStory" component={YearStory} durationInFrames={YEARSTORY_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="YearStoryPadded" component={YearStoryPadded} durationInFrames={YEARSTORY_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="YearStoryAi" component={YearStoryAi} durationInFrames={YEARSTORYAI_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="YearStoryAiPadded" component={YearStoryAiPadded} durationInFrames={YEARSTORYAI_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="YearStoryCut" component={YearStoryCut} durationInFrames={YEARSTORYCUT_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="YearStoryCutPadded" component={YearStoryCutPadded} durationInFrames={YEARSTORYCUT_FRAMES + PAD} fps={30} width={1080} height={1920} />
 </>);
