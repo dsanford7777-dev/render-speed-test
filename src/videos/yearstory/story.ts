@@ -132,17 +132,17 @@ const four = (s: ShotDef, f: number, plates: string[] | null, expr: Expr | Expr[
     cam: kAt >= 0 ? kick(c, f, kAt, 0.9) : c, subjects: AIS.map((w, i) => [w, head(ps[i]), 0.25] as [string, V3, number]), ...x };
 };
 /** two people side by side, each with a card, at a spot (default: in front of the town hall's wing) */
-const two = (s: ShotDef, f: number, l: [string, string], r: [string, string], expr: Expr, side = 1, kAt = -1, m: V3 = add(HALL, side * 3.0, 0, -1.0), x: X = {}): St3 => {
+const two = (s: ShotDef, f: number, l: [string, string], r: [string, string], expr: Expr | Expr[], side = 1, kAt = -1, m: V3 = add(HALL, side * 3.0, 0, -1.0), x: X = {}): St3 => {
   const pa = add(m, 0.62, 0, 0), pb = add(m, -0.62, 0, 0), A1 = held(pa, l[1]), B1 = held(pb, r[1]);
   const c = mv(s, f, { pos: add(m, 0.5 * side, 1.25, -8.0), look: add(m, 0, 1.1, 0), fov: 31, roll: 0.03 * side }, { pos: add(m, 0.15 * side, 1.2, -7.6), look: add(m, 0, 1.1, 0), fov: 31, roll: -0.02 * side });
-  return { light: "day", dof: 0.5, focus: head(m), people: [P(l[0], pa, expr, 1, { hw: A1.hw }), P(r[0], pb, expr, -1, { hw: B1.hw })], cards: [A1.card, B1.card], cam: kAt >= 0 ? kick(c, f, kAt, 0.9) : c,
+  return { light: "day", dof: 0.5, focus: head(m), people: [P(l[0], pa, Array.isArray(expr) ? expr[0] : expr, 1, { hw: A1.hw }), P(r[0], pb, Array.isArray(expr) ? expr[1] : expr, -1, { hw: B1.hw })], cards: [A1.card, B1.card], cam: kAt >= 0 ? kick(c, f, kAt, 0.9) : c,
     subjects: [[l[0], head(pa), 0.25], [r[0], head(pb), 0.25]], ...x };
 };
 /** three townsfolk in a loose row, each with a card (a rally, a tie): the middle one a step back */
-const three = (s: ShotDef, f: number, who: [string, string, string], cards: [string, string, string], expr: Expr, m: V3, side = 1, kAt = -1, x: X = {}): St3 => {
+const three = (s: ShotDef, f: number, who: [string, string, string], cards: [string, string, string], expr: Expr | Expr[], m: V3, side = 1, kAt = -1, x: X = {}): St3 => {
   const ps = [add(m, 0.82, 0, 0), add(m, 0, 0, 0.6), add(m, -0.82, 0, 0)], hs = ps.map((p, i) => held(p, cards[i]));
   const c = mv(s, f, { pos: add(m, 0.5 * side, 1.3, -7.6), look: add(m, 0, 1.15, 0), fov: 36, roll: 0.03 * side }, { pos: add(m, 0.15 * side, 1.25, -7.2), look: add(m, 0, 1.15, 0), fov: 36, roll: -0.02 * side });
-  return { light: "day", dof: 0.4, focus: head(m), people: who.map((w, i) => P(w, ps[i], expr, 0, { hw: hs[i].hw })), cards: hs.map((q) => q.card), cam: kAt >= 0 ? kick(c, f, kAt, 0.9) : c,
+  return { light: "day", dof: 0.4, focus: head(m), people: who.map((w, i) => P(w, ps[i], Array.isArray(expr) ? expr[i] : expr, 0, { hw: hs[i].hw })), cards: hs.map((q) => q.card), cam: kAt >= 0 ? kick(c, f, kAt, 0.9) : c,
     subjects: who.map((w, i) => [w, head(ps[i]), 0.25] as [string, V3, number]), ...x };
 };
 /** the town hall from across the road, someone with a card on the pavement low in the frame (under the captions and the flyer) */
@@ -305,7 +305,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // We added up their first answers. 5 points for a number one, down to 1 point for a number 5.
   pts: (s, f) => deptHold(s, f, "ivo", "school", "POINTS", "beam", -1, W(2, "5")),
   // Just off the podium, a 3-way tie.
-  tie: (s, f) => three(s, f, ["gus", "ellis", "ivo"], ["MADURO", "MIDTERMS", "AI"], "smile_closed", add(home("market"), -2.2, 0, -0.6), 1, W(2, "tie")),
+  tie: (s, f) => three(s, f, ["gus", "ellis", "ivo"], ["MADURO", "MIDTERMS", "AI"], ["firm", "smile", "smile"], add(home("market"), -2.2, 0, -0.6), 1, W(2, "tie")),
   // The capture of Venezuela's president.
   tieV: (s, f) => holdAt(s, f, "gus", "MADURO", PUMPS(), "firm", -1, W(2, "capture"), 4.2),
   // The Democrats taking both houses of Congress.
@@ -357,7 +357,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // But each AI also had to argue against its own pick.
   against: (s, f) => grid(s, f, ["IRAN WAR", "IRAN WAR", "IRAN WAR", "IRAN WAR"], "nervous", -1, W(6, "against")),
   // Gemini: the war stayed largely regional, while
-  gmq: (s, f) => aiHold(s, f, "gemini", "IRAN WAR", "smile", 1, W(6, "regional")),
+  gmq: (s, f) => aiHold(s, f, "gemini", "IRAN WAR", "firm", 1, W(6, "regional")),
   // Ebola or the AI revolution could claim more lives or change daily life more permanently.
   gmq2: (s, f) => { const b = f >= W(6, "ai"); return aiHold(s, f, "gemini", b ? "AI" : "EBOLA", "firm", -1, b ? W(6, "ai") : W(6, "ebola"), 4.4); },
   // Claude: the protest crackdown may have killed far more people in a few days.
@@ -375,7 +375,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Then we asked which story will matter most in 2036.
   q36: (s, f) => deptHold(s, f, "dewey", "library", "2036?", "smile", 1, W(8, "2036")),
   // In 10 of 12 answers, the AIs picked AI.: Grok's cards said the war in 2 of its 3 answers
-  ai10: (s, f) => grid(s, f, ["AI", "AI", "IRAN WAR", "AI"], "smile", 1, W(8, "picked")),
+  ai10: (s, f) => grid(s, f, ["AI", "AI", "IRAN WAR", "AI"], ["smile", "smile", "firm", "smile"], 1, W(8, "picked")),
   // Full disclosure: one of the judges is Claude.
   disc: (s, f) => aiHold(s, f, "claude", "JUDGE", "smile", 1, W(8, "claude")),
   // Its maker, Anthropic, is part of that story.
@@ -385,7 +385,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
 
   // ---------------- the close ----------------
   // So. 4 AIs. 12 answers. One number one.
-  endAll: (s, f) => grid(s, f, ["IRAN WAR", "IRAN WAR", "IRAN WAR", "IRAN WAR"], "smile", -1, Wn(9, "one", 2)),
+  endAll: (s, f) => grid(s, f, ["IRAN WAR", "IRAN WAR", "IRAN WAR", "IRAN WAR"], "firm", -1, Wn(9, "one", 2)),
   // Did they get it right? What was the biggest story of your year?: GPT, right of where the subscribe card's character walks in
   end: (s, f) => { const p = add(HALL, -5.2, 0, 0); return aside(high(holdAt(s, f, "gpt", "YOUR PICK?", p, "smile", -1, W(9, "your"), 5.2), p, -1, 7.4), 0.8); },
 };

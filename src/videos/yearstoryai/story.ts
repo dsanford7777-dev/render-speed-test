@@ -120,17 +120,17 @@ const four = (s: ShotDef, f: number, plates: string[] | null, expr: Expr | Expr[
     cam: kAt >= 0 ? kick(c, f, kAt, 0.9) : c, subjects: AIS.map((w, i) => [w, head(ps[i]), 0.25] as [string, V3, number]), ...x };
 };
 /** two people side by side, each with a card, at a spot (default: in front of the town hall's wing) */
-const two = (s: ShotDef, f: number, l: [string, string], r: [string, string], expr: Expr, side = 1, kAt = -1, m: V3 = add(HALL, side * 3.0, 0, -1.0), x: X = {}): St3 => {
+const two = (s: ShotDef, f: number, l: [string, string], r: [string, string], expr: Expr | Expr[], side = 1, kAt = -1, m: V3 = add(HALL, side * 3.0, 0, -1.0), x: X = {}): St3 => {
   const pa = add(m, 0.62, 0, 0), pb = add(m, -0.62, 0, 0), A1 = held(pa, l[1]), B1 = held(pb, r[1]);
   const c = mv(s, f, { pos: add(m, 0.5 * side, 1.25, -8.0), look: add(m, 0, 1.1, 0), fov: 31, roll: 0.03 * side }, { pos: add(m, 0.15 * side, 1.2, -7.6), look: add(m, 0, 1.1, 0), fov: 31, roll: -0.02 * side });
-  return { light: "day", dof: 0.5, focus: head(m), people: [P(l[0], pa, expr, 1, { hw: A1.hw }), P(r[0], pb, expr, -1, { hw: B1.hw })], cards: [A1.card, B1.card], cam: kAt >= 0 ? kick(c, f, kAt, 0.9) : c,
+  return { light: "day", dof: 0.5, focus: head(m), people: [P(l[0], pa, Array.isArray(expr) ? expr[0] : expr, 1, { hw: A1.hw }), P(r[0], pb, Array.isArray(expr) ? expr[1] : expr, -1, { hw: B1.hw })], cards: [A1.card, B1.card], cam: kAt >= 0 ? kick(c, f, kAt, 0.9) : c,
     subjects: [[l[0], head(pa), 0.25], [r[0], head(pb), 0.25]], ...x };
 };
 /** three townsfolk in a loose row, each with a card (a rally, a tie): the middle one a step back */
-const three = (s: ShotDef, f: number, who: [string, string, string], cards: [string, string, string], expr: Expr, m: V3, side = 1, kAt = -1, x: X = {}): St3 => {
+const three = (s: ShotDef, f: number, who: [string, string, string], cards: [string, string, string], expr: Expr | Expr[], m: V3, side = 1, kAt = -1, x: X = {}): St3 => {
   const ps = [add(m, 0.82, 0, 0), add(m, 0, 0, 0.6), add(m, -0.82, 0, 0)], hs = ps.map((p, i) => held(p, cards[i]));
   const c = mv(s, f, { pos: add(m, 0.5 * side, 1.3, -7.6), look: add(m, 0, 1.15, 0), fov: 36, roll: 0.03 * side }, { pos: add(m, 0.15 * side, 1.25, -7.2), look: add(m, 0, 1.15, 0), fov: 36, roll: -0.02 * side });
-  return { light: "day", dof: 0.4, focus: head(m), people: who.map((w, i) => P(w, ps[i], expr, 0, { hw: hs[i].hw })), cards: hs.map((q) => q.card), cam: kAt >= 0 ? kick(c, f, kAt, 0.9) : c,
+  return { light: "day", dof: 0.4, focus: head(m), people: who.map((w, i) => P(w, ps[i], Array.isArray(expr) ? expr[i] : expr, 0, { hw: hs[i].hw })), cards: hs.map((q) => q.card), cam: kAt >= 0 ? kick(c, f, kAt, 0.9) : c,
     subjects: who.map((w, i) => [w, head(ps[i]), 0.25] as [string, V3, number]), ...x };
 };
 /** the town hall from across the road, someone with a card on the pavement low in the frame (under the captions and the flyer) */
@@ -274,9 +274,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // matter most in 2036.: the librarian
   h36: (s, f) => deptHold(s, f, "dewey", "library", "2036?", "smile", -1, W(0, "2036")),
   // In 10 of 12 answers, they picked the: Grok's card says the war, its pick in 2 of its 3 answers
-  h10: (s, f) => grid(s, f, ["AI", "AI", "IRAN WAR", "AI"], "smile", 1, W(0, "10")),
+  h10: (s, f) => grid(s, f, ["AI", "AI", "IRAN WAR", "AI"], ["smile", "smile", "firm", "smile"], 1, W(0, "10")),
   // same one. AI.
-  hAI: (s, f) => grid(s, f, ["AI", "AI", "IRAN WAR", "AI"], "beam", -1, Wn(0, "ai", 1)),
+  hAI: (s, f) => grid(s, f, ["AI", "AI", "IRAN WAR", "AI"], ["beam", "beam", "firm", "beam"], -1, Wn(0, "ai", 1)),
   // Full disclosure: one of the judges is Claude.
   disc: (s, f) => aiHold(s, f, "claude", "JUDGE", "smile", 1, W(1, "claude")),
   // Its maker, Anthropic, is part of that story.
@@ -304,7 +304,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // warfare and governance for a decade.
   gp2: (s, f) => aiHold(s, f, "gpt", "AI", "smile_closed", -1, W(3, "governance"), 4.4),
   // The holdout was Grok.
-  grok: (s, f) => two(s, f, ["claude", "AI"], ["grok", "IRAN WAR"], "smile", 1, W(4, "grok")),
+  grok: (s, f) => two(s, f, ["claude", "AI"], ["grok", "IRAN WAR"], ["smile", "firm"], 1, W(4, "grok")),
   // In 2 of its 3 answers, it picked the Iran war instead.
   war: (s, f) => aiHold(s, f, "grok", "IRAN WAR", "firm", -1, W(4, "war"), 4.4),
   // Who's right?: Grok, right of where the subscribe card's character walks in
