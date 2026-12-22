@@ -974,7 +974,12 @@ Standing rules for every new video, Shorts and long-form. The look comes from th
   3. Back in the Explorer, with the long-lived token, run `me/accounts`: each Page's `access_token` there does not expire. Save it as the brand's `META_PAGE_TOKEN_*` and its `id` as `META_PAGE_ID_*`.
 - Not yet proven with a real post (first run will tell): Instagram resumable upload with this app (falls back to the public release URL, DreadLore's method), `is_ai_generated` on Instagram (falls back to no label, with a note), Facebook fetching the release URL for long videos (falls back to sending the file).
 
-## Sponsor spots (AIRunsEverything main episodes, Daniel, Dec 9 2026)
+## Sponsor spots: STOPPED (Daniel, Dec 21 2026)
+
+**Do not add a sponsor spot, brand poster or sponsor link to any new video.** Daniel, Dec 21 2026: "take aall of the
+sponsors out from all videos and shorts". The current rule is in `AI-CHANNEL.md`, "No sponsors". The text below is kept
+only to explain the code in videos made before that date.
+
 
 Every new **main episode** gets one sponsor line, read by the narrator as part of the episode (about 7-8 s at
 episode speed). Shorts don't. The sponsors are Daniel's own businesses (self-promotion, not paid): Axon Learning Co,
@@ -1093,7 +1098,8 @@ frame could differ; a kit that copied `football/world.ts` before then should tak
 them must stay under about 0.7 high above their floor; the cameras sit on the -z side, so +x is screen LEFT; a
 portrait frame is only about 0.2 x distance wide each side of centre, so four people need the camera about 11 back.
 
-**Brand spots** (`src/videos/shared/brands.ts`): `billboard()`, `poster()`, `adBoard()` (also works as a shop sign) and
+**Brand spots: not in new videos** (Daniel, Dec 21 2026, see `AI-CHANNEL.md`, "No sponsors"): leave `brandsFor` out of
+every shot. How they worked (`src/videos/shared/brands.ts`): `billboard()`, `poster()`, `adBoard()` (also works as a shop sign) and
 `van()` each return a `BrandSpot` with `show(id | null)`. Call `await loadBrands()` under `delayRender` before building
 the world. The football set has six spots (`BRAND_SLOTS`: three wall boards, a billboard, a van, a war-room poster);
 `brandsFor: "<video name>"` in a shot dresses 3 of them, picked by the video's name so the same video always gets the

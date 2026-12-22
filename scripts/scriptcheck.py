@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 STR = r'"((?:[^"\\]|\\.)*)"'
 PROVIDER = re.compile(r"\bkie(\.ai)?\b|third[- ]party (model |api )?provider|api reseller", re.I)
+SPONSOR = re.compile(r"brought to you by|axon learning|healthcare ready|four pines", re.I)
 YEAR_FIRST = re.compile(r"^(in )?((19|20)\d\d|(nineteen|twenty) \w+)\b", re.I)
 LONG_WORDS = 900  # above this it is a long-form: the length rules for short episodes do not apply
 
@@ -26,6 +27,12 @@ def segments(text):
     return out
 
 
+def sponsor_files(folder):
+    """Files of the video that still place a sponsor spot or brand poster (AI-CHANNEL.md, "No sponsors")."""
+    return [f.name for f in sorted(folder.glob("*.ts*"))
+            if re.search(r"^(?!\s*//).*(\bsponsorBreak\(|\bbrandsFor:|\bbrandPicks\()", f.read_text(), re.M)]
+
+
 def check(segs):
     fails, warns = [], []
     for i, (say, show) in enumerate(segs):
@@ -33,6 +40,8 @@ def check(segs):
             fails.append(f'line {i}: "AI" in `say` must be written "A.I." or the voice misreads it')
         if PROVIDER.search(say) or PROVIDER.search(show):
             fails.append(f"line {i}: mentions a third-party model provider")
+        if SPONSOR.search(show):
+            fails.append(f"line {i}: names a sponsor")
     words = sum(len(show.split()) for _, show in segs)
     if words <= LONG_WORDS:
         hook = segs[0][1]
@@ -62,6 +71,7 @@ def main(folders):
             bad = True
             continue
         fails, warns, words = check(segs)
+        fails += [f"{f}: still has a sponsor spot or brand poster" for f in sponsor_files(p.parent)]
         bad |= bool(fails)
         print(f"{d}: {'FAIL' if fails else 'PASS'}  {len(segs)} lines, {words} words")
         for x in fails:
