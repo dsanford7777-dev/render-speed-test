@@ -26,10 +26,10 @@
     "ai runs everything"
   ],
   "paidPromotion": true,
-  "release": "RepickClaude-20261220-0554",
-  "title": "Claude Missed 2 of 4 Playoff Games. Then It Kept Every Pick. #ai #shorts",
-  "description": "Claude Haiku 5.5 picked every College Football Playoff game. In the first round it had Indiana (BYU won 31-21) and Tennessee (Iowa won 25-24). No other AI picked Indiana.\n\nWe showed it the real results and its own picks and let it pick the seven games left again. It kept all seven winners, in all three tries. Its title game moved by one point: Georgia over Utah, 27-24 (was 28-24). \"I changed nothing, because the four results did not alter the strength evidence behind my original picks.\"\n\nOn the scorecard Claude has 2, GPT, Grok and Gemini 3 each.\n\nThe full episode: https://youtu.be/87BoK_aGQPE\n\n#ai #collegefootball #cfp #claude #shorts",
-  "publishAt": "2026-12-29T19:00:00-06:00",
-  "comment": "Stubborn or smart?",
-  "thumbnail": "thumbs/covers/RepickClaude.jpg"
+  "release": "Repick-20261222-0103",
+  "title": "4 AIs Got a Second Chance at Their Playoff Picks. None Changed Its Champion. #ai #shorts",
+  "description": "On December 16, four AI models picked every game of the College Football Playoff. Then the first round was played. We showed each AI the four real results and its own first picks, and let it pick the seven games left again: keep any pick or change any of them.\n\nRound one: BYU 31, Indiana 21. Iowa 25, Tennessee 24 (at Tennessee). Texas 44, Boise State 18. Miami 35, Texas Tech 33 (double overtime).\nTheir first picks: every AI had Tennessee, and Claude also had Indiana. GPT, Grok and Gemini went 3 for 4, Claude 2 for 4.\n\nThe second chance (each AI's first try):\n- Claude Haiku 5.5: kept all 7 winners. Title game Georgia over Utah, 27-24 (was 28-24). \"I changed nothing, because the four results did not alter the strength evidence behind my original picks.\"\n- Grok 4.7: kept all 7. Champion still Utah, 27-24 over Georgia.\n- Gemini 4 Hydrogen: kept all 7. Champion still Georgia, over Notre Dame.\n- GPT-6.1 Terra: switched 2. Rose Bowl from Texas to Wake Forest, 34-31 (52 out of 100 sure, its least sure pick), and Sugar Bowl from Notre Dame to Utah. Champion still Georgia, now over Utah.\nEach AI was asked three times. Champions changed in 0 of 12 tries.\n\nNext: the Fiesta Bowl, Utah vs. Miami, December 30. All four AIs have Utah.\n\nThe fine print:\n- Only the first picks (December 16) are scored. The second-chance picks are not.\n- Every score for a game not yet played is an AI's pick, not a result.\n- The first episode, every pick: https://youtu.be/KK5HSwX7fYk\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n\nThe scenes are an animation of the answers.\n\n#ai #collegefootball #cfp #claude #chatgpt #gemini #grok #shorts",
+  "publishAt": "2026-12-29T10:00:00-06:00",
+  "comment": "Would you have changed your picks?",
+  "thumbnail": "thumbs/covers/Repick.jpg"
 }
