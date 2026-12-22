@@ -1,13 +1,34 @@
 [
   {
-    "channel": "shorts",
-    "videoId": "Tq3zs_Cm8MU",
-    "action": "list_comments"
+    "channel": "ai",
+    "videoId": "r4KvF31rLNQ",
+    "action": "schedule",
+    "title": "4 AIs Coached the Fiesta Bowl Before Kickoff. Miami Won 3 of 4 #ai #shorts",
+    "publishAt": null
   },
   {
-    "channel": "shorts",
-    "videoId": "0CDO34VJRQE",
-    "action": "delete",
-    "title": "The Minnesota Town That Was Moved Two Miles #history #shorts"
+    "channel": "ai",
+    "videoId": "dS6b7hcbzqI",
+    "action": "thumbnail",
+    "title": "4 AIs Coached the Fiesta Bowl Before Kickoff. Miami Won 3 of 4 #ai #shorts",
+    "file": "thumbs/covers/Fiesta.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "nt3_6kiP0Fs",
+    "action": "replace_text",
+    "find": "https://youtu.be/r4KvF31rLNQ",
+    "replace": "https://youtu.be/dS6b7hcbzqI"
+  },
+  {
+    "channel": "ai",
+    "videoId": "n5huzXZpHnk",
+    "action": "replace_text",
+    "find": "https://youtu.be/r4KvF31rLNQ",
+    "replace": "https://youtu.be/dS6b7hcbzqI"
+  },
+  {
+    "channel": "ai",
+    "action": "list_pending"
   }
 ]
