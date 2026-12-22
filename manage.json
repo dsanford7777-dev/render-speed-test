@@ -1,13 +1,22 @@
 [
   {
-    "channel": "shorts",
-    "videoId": "Tq3zs_Cm8MU",
-    "action": "list_comments"
+    "channel": "ai",
+    "videoId": "wdVxyYqY-HY",
+    "action": "replace_text",
+    "find": "youtu.be/eiDMf2s1JrI",
+    "replace": "youtu.be/GhNr5GvzRlU"
   },
   {
-    "channel": "shorts",
-    "videoId": "0CDO34VJRQE",
+    "channel": "ai",
+    "videoId": "wCB3KfVVino",
+    "action": "replace_text",
+    "find": "youtu.be/eiDMf2s1JrI",
+    "replace": "youtu.be/GhNr5GvzRlU"
+  },
+  {
+    "channel": "ai",
+    "videoId": "eiDMf2s1JrI",
     "action": "delete",
-    "title": "The Minnesota Town That Was Moved Two Miles #history #shorts"
+    "title": "4 AIs Coached 2017 Alabama Against the 0-16 Browns. Alabama Went 0-4 #ai #shorts"
   }
 ]
