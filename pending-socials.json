@@ -320,5 +320,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "I3WamzbDDB4",
+    "release": "FiestaGem-20261222-1828",
+    "asset": "FiestaGem.mp4",
+    "publishAt": "2026-12-31T01:00:00Z",
+    "title": "Gemini Went for It on 4th Down 6 Times. Then an Onside Kick #ai #shorts",
+    "caption": "Gemini Went for It on 4th Down 6 Times. Then an Onside Kick #ai\n\nFour AIs coached this year's Fiesta Bowl, Utah against Miami, in a football simulation. In game 4, Gemini coached Utah against Claude's Miami.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
