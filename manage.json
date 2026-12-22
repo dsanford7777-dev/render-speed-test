@@ -1,8 +1,27 @@
 [
   {
     "channel": "ai",
-    "videoId": "EsN6Dgzqn_Y",
-    "action": "delete",
-    "title": "A Pope Caught Christians Bowing to the Sun. 4 AIs Ruled on It #ai #shorts"
+    "videoId": "r4KvF31rLNQ",
+    "action": "thumbnail",
+    "title": "4 AIs Coached the Fiesta Bowl Before Kickoff. Miami Won 3 of 4 #ai #shorts",
+    "file": "thumbs/covers/Fiesta.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "nt3_6kiP0Fs",
+    "action": "thumbnail",
+    "title": "Grok Needed 72 Yards in 1:55. Here's What It Called #ai #shorts",
+    "file": "thumbs/covers/FiestaGrok.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "n5huzXZpHnk",
+    "action": "thumbnail",
+    "title": "Gemini Went for It on 4th Down 6 Times. Then an Onside Kick #ai #shorts",
+    "file": "thumbs/covers/FiestaGem.jpg"
+  },
+  {
+    "channel": "ai",
+    "action": "list_pending"
   }
 ]
