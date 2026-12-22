@@ -145,5 +145,47 @@
     "release": "Virginia-20261221-1152",
     "publishAt": "2026-12-25T16:00:00Z",
     "comment": "Merry Christmas! What's the one thing your family would never sell?"
+  },
+  {
+    "channel": "shorts",
+    "videoId": "AW65__HxPxg",
+    "release": "Norad-20261221-1318",
+    "publishAt": "2026-12-24T16:00:00Z",
+    "comment": "Misprint or misdial: which do you believe? And did you ever call to ask where Santa was?"
+  },
+  {
+    "channel": "shorts",
+    "videoId": "fG66T1yVKMk",
+    "release": "Plymouth-20261221-1526",
+    "publishAt": "2026-12-26T16:00:00Z",
+    "comment": "So did a Pilgrim ever really step on it? What do you think?"
+  },
+  {
+    "channel": "shorts",
+    "videoId": "-5xHChlNVjY",
+    "release": "Tybee-20261221-1410",
+    "publishAt": "2026-12-27T16:00:00Z",
+    "comment": "Should they dig it up, or leave it alone?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "r4KvF31rLNQ",
+    "release": "Fiesta-20261220-0824",
+    "publishAt": "2026-12-30T16:00:00Z",
+    "comment": "Utah or Miami tonight?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "nt3_6kiP0Fs",
+    "release": "FiestaGrok-20261220-0804",
+    "publishAt": "2026-12-30T22:00:00Z",
+    "comment": "Go for it on 4th and 10, or punt?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "n5huzXZpHnk",
+    "release": "FiestaGem-20261220-0808",
+    "publishAt": "2026-12-31T01:00:00Z",
+    "comment": "Onside kick or kick it deep?"
   }
 ]
