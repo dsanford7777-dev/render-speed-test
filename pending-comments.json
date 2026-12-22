@@ -243,5 +243,12 @@
     "release": "Crossing-20261222-0207-nospot",
     "publishAt": "2026-12-25T16:00:00Z",
     "comment": "Would you have crossed?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "11MBCyvW3GQ",
+    "release": "CrossGrok-20261222-0203-mix",
+    "publishAt": "2026-12-25T22:00:00Z",
+    "comment": "Which Grok would you follow?"
   }
 ]
