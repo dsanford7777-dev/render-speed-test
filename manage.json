@@ -1,1 +1,26 @@
-[{"channel":"ai","action":"stats","videoIds":["INGMaIOh28k","ZB5jxGSCjXk","3osXNucW7Ao","GiklenyQN08","XY5u8OnoUG0","sKekbCgavf0","BSExd5avhas","o6obLQIcgXs","nb1DEXRgi1A","lbNpH5VuUuw","nvLG0cmJsic"]}]
+[
+ {
+  "channel": "ai",
+  "videoId": "nvLG0cmJsic",
+  "action": "replace_text",
+  "find": "6:19 Claude, round 2\n6:48 GPT, round 2\n7:11 Gemini, round 2\n7:37 Grok, round 2\n8:30 Side by side\n9:38 Which",
+  "replace": "6:10 Claude, round 2\n6:39 GPT, round 2\n7:02 Gemini, round 2\n7:28 Grok, round 2\n8:21 Side by side\n9:29 Which"
+ },
+ {
+  "channel": "ai",
+  "action": "stats",
+  "videoIds": [
+   "INGMaIOh28k",
+   "ZB5jxGSCjXk",
+   "3osXNucW7Ao",
+   "GiklenyQN08",
+   "XY5u8OnoUG0",
+   "sKekbCgavf0",
+   "BSExd5avhas",
+   "o6obLQIcgXs",
+   "nb1DEXRgi1A",
+   "lbNpH5VuUuw",
+   "nvLG0cmJsic"
+  ]
+ }
+]
