@@ -17,16 +17,16 @@
 | 13 | tieM | 1072-1142 | 0:35.7-0:38.1 | moves, whip | The Democrats taking both houses of Congress. |
 | 14 | later | 1143-1189 | 0:38.1-0:39.7 | moves, whip | And AI itself. |
 | 15 | hallW | 1190-1230 | 0:39.7-0:41.0 | moves, whip | More on that one later. |
-| 16 | p3 | 1231-1315 | 0:41.0-0:43.9 | moves | Third place: the Ebola epidemic in central Africa. |
+| 16 | p3 | 1231-1315 | 0:41.0-0:43.9 | moves, whip | Third place: the Ebola epidemic in central Africa. |
 | 17 | ebn | 1316-1478 | 0:43.9-0:49.3 | moves | Over 13,000 confirmed cases and over 6,700 confirmed deaths by mid-December. |
 | 18 | gq3 | 1479-1574 | 0:49.3-0:52.5 | moves, whip | GPT ranked it second: it spread across borders, and it's |
 | 19 | gq3b | 1575-1660 | 0:52.5-0:55.4 | moves | a strain with no existing vaccines or treatments. |
-| 20 | p2 | 1661-1744 | 0:55.4-0:58.2 | moves | Second place: Iran crushing its own protests. |
+| 20 | p2 | 1661-1744 | 0:55.4-0:58.2 | moves, whip | Second place: Iran crushing its own protests. |
 | 21 | irn | 1745-1838 | 0:58.2-1:01.3 | moves, whip | More than 200 cities. All 31 provinces. |
 | 22 | toll | 1839-1939 | 1:01.3-1:04.7 | moves, whip | Iran's government counted 3,117 deaths. |
 | 23 | toll2 | 1940-2033 | 1:04.7-1:07.8 | moves, whip | One rights group estimated at least 43,000. |
 | 24 | r2 | 2034-2103 | 1:07.8-1:10.1 | moves, whip | Claude and Gemini both ranked it second. |
-| 25 | n1 | 2104-2213 | 1:10.1-1:13.8 | moves | And number one, for all 4 AIs, in all 12 answers: |
+| 25 | n1 | 2104-2213 | 1:10.1-1:13.8 | moves, whip | And number one, for all 4 AIs, in all 12 answers: |
 | 26 | war | 2214-2257 | 1:13.8-1:15.3 | moves | the war on Iran. |
 | 27 | feb | 2258-2410 | 1:15.3-1:20.4 | moves, whip | February 28th. The United States and Israel strike. Iran's supreme leader is killed. |
 | 28 | hz | 2411-2536 | 1:20.4-1:24.6 | moves, whip | Iran blocks the Strait of Hormuz, which carried a quarter of the world's seaborne oil. |
@@ -37,10 +37,10 @@
 | 33 | gmq | 2861-2934 | 1:35.4-1:37.8 | moves, whip | Gemini: the war stayed largely regional, while |
 | 34 | gmq2 | 2935-3100 | 1:37.8-1:43.4 | moves | Ebola or the AI revolution could claim more lives or change daily life more permanently. |
 | 35 | clq | 3101-3209 | 1:43.4-1:47.0 | moves, whip | Claude: the protest crackdown may have killed far more people in a few days. |
-| 36 | cut | 3210-3352 | 1:47.0-1:51.8 | moves | The story they hated to cut? Claude and Gemini both named the midterms. |
+| 36 | cut | 3210-3352 | 1:47.0-1:51.8 | moves, whip | The story they hated to cut? Claude and Gemini both named the midterms. |
 | 37 | mid | 3353-3490 | 1:51.8-1:56.4 | moves, whip | Democrats won both houses of Congress, the first time both changed hands since 2006. |
 | 38 | gmid | 3491-3595 | 1:56.4-1:59.9 | moves, whip | Gemini called it a direct rebuke of the tariffs and the Iran war. |
-| 39 | q36 | 3596-3700 | 1:59.9-2:03.4 | moves | Then we asked which story will matter most in 2036. |
+| 39 | q36 | 3596-3700 | 1:59.9-2:03.4 | moves, whip | Then we asked which story will matter most in 2036. |
 | 40 | ai10 | 3701-3799 | 2:03.4-2:06.7 | moves, whip | In 10 of 12 answers, the AIs picked AI. |
 | 41 | disc | 3800-3871 | 2:06.7-2:09.1 | moves, whip | Full disclosure: one of the judges is Claude. |
 | 42 | disc2 | 3872-3945 | 2:09.1-2:11.5 | moves | Its maker, Anthropic, is part of that story. |

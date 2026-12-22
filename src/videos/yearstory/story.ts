@@ -401,7 +401,7 @@ const swayed = (s: ShotDef, f: number): St3 => {
 // the shot before it ended to this shot's own move. Each exhibit's part opens with a dive: from high over the lawn, looking
 // at the board (the list of exhibits, this one marked), down into the part's first shot.
 const TRAVEL = 9, DIVE = 30;
-const SECTION = new Set<string>(["p3", "p2", "n1", "cut", "q36"]);
+const SECTION = new Set<string>([]);
 /** shots that open on a hard cut: the first frame of the video */
 const HARD = new Set(["hook", "hSame", "sheet", "lists2", "ebn", "gq3b", "war", "hz2", "grq2", "gmq2", "disc2", "sheet8"]);
 const AERIAL: Cam = { pos: [BX - 8, 15, BZ - 46], look: [BX, 4.4, BZ], fov: 40, roll: 0.04 };
