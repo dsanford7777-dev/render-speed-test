@@ -180,5 +180,12 @@
     "release": "Buffalo-20261222-0130-nospot",
     "publishAt": "2026-12-23T16:00:00Z",
     "comment": "Grok's grocer followed the ration and starved next to 50 meals. Should he have broken the rule?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "-SdFVB_fvs0",
+    "release": "BufGrocer-20261221-0845-mix",
+    "publishAt": "2026-12-23T22:00:00Z",
+    "comment": "He did exactly what the ration said and it killed him. Should he have broken it?"
   }
 ]
