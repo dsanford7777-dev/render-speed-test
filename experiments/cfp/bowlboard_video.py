@@ -181,7 +181,7 @@ def episode(f):
     n, games = len(f["games"]), f["games"]
     fo = fooled(f)
     STAND = S.board("stand", f"AFTER {n} BOWLS", stand_lines(f))
-    FOOL = S.board("fool", "NO A.I. HAD THESE", [res_line(g) for g in fo] or ["NONE"], "RED")
+    FOOL = S.board("fool", "NO AI HAD THESE", [res_line(g) for g in fo] or ["NONE"], "RED")
     lead = f["stand"][0]
     t0 = games[0]
     # 0: the hook

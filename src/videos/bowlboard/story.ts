@@ -12,7 +12,7 @@ const { bd, hc, two, ai, four, wide } = shotsFor(VIDEO);
 void W; void on; void beat; void seeds; void aside; void NAVY; void DARKB; void GREEN; void RED; void TOWN; void hc; void two; void ai; void four; void wide; void bd;
 
 const stand = (hi: number[] = []) => page("bowlboard_stand", "AFTER 21 BOWLS", ["GROK: 14-7", "GEMINI: 14-7", "GPT: 13-8", "CLAUDE: 12-9", "BETTER RECORD: 15-6"], hi, NAVY);
-const fool = (hi: number[] = []) => page("bowlboard_fool", "NO A.I. HAD THESE", ["FRESNO STATE 38-7 SOUTH ALABAMA", "MIDDLE TENNESSEE 41-12 APP STATE", "UCONN 42-17 FLORIDA ATLANTIC", "ARIZONA STATE 39-18 WASHINGTON"], hi, RED);
+const fool = (hi: number[] = []) => page("bowlboard_fool", "NO AI HAD THESE", ["FRESNO STATE 38-7 SOUTH ALABAMA", "MIDDLE TENNESSEE 41-12 APP STATE", "UCONN 42-17 FLORIDA ATLANTIC", "ARIZONA STATE 39-18 WASHINGTON"], hi, RED);
 const rules = (hi: number[] = []) => page("bowlboard_rules", "THE RULES", ["1 POINT PER WINNER", "TIE: CONFIDENCE POINTS", "VS. THE BETTER RECORD"], hi, DARKB);
 const ups = (hi: number[] = []) => page("bowlboard_ups", "UPSET SPECIALS", ["CLAUDE: CENTRAL MICHIGAN \u2717", "GPT: GEORGIA SOUTHERN \u2717", "GROK: JACKSONVILLE STATE \u2713", "GEMINI: GEORGIA SOUTHERN \u2717"], hi, DARKB);
 
