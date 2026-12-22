@@ -18,3 +18,11 @@ Other trigger files (`render.json`, `qa.json`, `stills.json` and the like) start
 are fine to merge under this permission.
 
 Use the merge method (`merge_method=merge`). Never force-push `main` or merge someone else's pull request.
+
+## AIRunsEverything episodes
+
+Read `AI-CHANNEL.md` before choosing a topic, writing a script, reviewing or scheduling. It holds what the YouTube
+numbers say, the script rules and the review steps for that channel. `PRODUCTION.md` and `REVIEW.md` are written for
+Paradox Town.
+
+Before paying for narration, run `python3 scripts/scriptcheck.py <folder>`.

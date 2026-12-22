@@ -1,5 +1,7 @@
 # Paradox Town: how a short gets made (and checked)
 
+> **Working on AIRunsEverything? Read `AI-CHANNEL.md` first.** It says which parts of this file apply there.
+
 This file and the Claude project doc `claude/production-checklist.md` hold the same checklist (synced Dec 4, 2026).
 
 ## Long-forms are paused: Shorts only (Daniel, Dec 3, 2026)
