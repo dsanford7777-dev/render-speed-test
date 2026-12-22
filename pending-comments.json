@@ -145,5 +145,12 @@
     "release": "FiestaGrok-20261220-0804",
     "publishAt": "2026-12-30T22:00:00Z",
     "comment": "Go for it on 4th and 10, or punt?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "n5huzXZpHnk",
+    "release": "FiestaGem-20261220-0808",
+    "publishAt": "2026-12-31T01:00:00Z",
+    "comment": "Onside kick or kick it deep?"
   }
 ]
