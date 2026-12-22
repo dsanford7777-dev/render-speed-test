@@ -1,12 +1,1 @@
-[
-  {
-    "channel": "ai",
-    "action": "strip_sponsors",
-    "dryRun": true
-  },
-  {
-    "channel": "shorts",
-    "action": "strip_sponsors",
-    "dryRun": true
-  }
-]
+[{"channel": "ai", "action": "strip_sponsors"}]
