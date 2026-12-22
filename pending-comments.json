@@ -22,27 +22,6 @@
   },
   {
     "channel": "ai",
-    "videoId": "wdVxyYqY-HY",
-    "release": "DreamLead-20261220-0852-mix",
-    "publishAt": "2026-12-22T22:00:00Z",
-    "comment": "Should Gemini have kept running?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "wCB3KfVVino",
-    "release": "DreamWall-20261220-0852-mix",
-    "publishAt": "2026-12-23T01:00:00Z",
-    "comment": "Was running the right call?"
-  },
-  {
-    "channel": "shorts",
-    "videoId": "z7pr-zcdnyM",
-    "release": "Flyer-20261221-0922",
-    "publishAt": "2026-12-22T16:00:00Z",
-    "comment": "Should a contract get to decide who flew first?"
-  },
-  {
-    "channel": "ai",
     "videoId": "-PjkD-F9XFU",
     "release": "SecLong-20261222-0233",
     "publishAt": "2026-12-27T18:00:00Z",
@@ -82,34 +61,6 @@
     "release": "Tybee-20261221-1410",
     "publishAt": "2026-12-27T16:00:00Z",
     "comment": "Should they dig it up, or leave it alone?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "dS6b7hcbzqI",
-    "release": "Fiesta-20261222-0116",
-    "publishAt": "2026-12-30T16:00:00Z",
-    "comment": "Utah or Miami tonight?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "nt3_6kiP0Fs",
-    "release": "FiestaGrok-20261220-0804",
-    "publishAt": "2026-12-30T22:00:00Z",
-    "comment": "Go for it on 4th and 10, or punt?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "n5huzXZpHnk",
-    "release": "FiestaGem-20261220-0808",
-    "publishAt": "2026-12-31T01:00:00Z",
-    "comment": "Onside kick or kick it deep?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "GhNr5GvzRlU",
-    "release": "Dream-20261222-0128-nospot",
-    "publishAt": "2026-12-22T16:00:00Z",
-    "comment": "Which college team should play which NFL team next?"
   },
   {
     "channel": "ai",
@@ -236,6 +187,27 @@
     "release": "HungerGus-20261222-0203-mix",
     "publishAt": "2027-01-28T01:00:00Z",
     "comment": "With nobody watching, would you have done it?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "b4M817hIct0",
+    "release": "Dream-20261222-1708",
+    "publishAt": "2026-12-22T18:00:00Z",
+    "comment": "Which college team should play which NFL team next?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "g42lNhQBxr0",
+    "release": "DreamLead-20261222-1648",
+    "publishAt": "2026-12-22T22:00:00Z",
+    "comment": "Should Gemini have kept running?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "x-dLQNBAo3M",
+    "release": "DreamWall-20261222-1659",
+    "publishAt": "2026-12-23T01:00:00Z",
+    "comment": "Was running the right call?"
   },
   {
     "channel": "ai",

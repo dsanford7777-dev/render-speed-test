@@ -1,24 +1,14 @@
 [
- {
-  "channel": "ai",
-  "videoId": "dS6b7hcbzqI",
-  "action": "delete",
-  "title": "4 AIs Coached the Fiesta Bowl Before Kickoff. Miami Won 3 of 4 #ai #shorts"
- },
- {
-  "channel": "ai",
-  "videoId": "nt3_6kiP0Fs",
-  "action": "delete",
-  "title": "Grok Needed 72 Yards in 1:55. Here's What It Called #ai #shorts"
- },
- {
-  "channel": "ai",
-  "videoId": "n5huzXZpHnk",
-  "action": "delete",
-  "title": "Gemini Went for It on 4th Down 6 Times. Then an Onside Kick #ai #shorts"
- },
- {
-  "channel": "ai",
-  "action": "list_pending"
- }
+  {
+    "channel": "ai",
+    "videoId": "wdVxyYqY-HY",
+    "action": "delete",
+    "title": "The 2017 National Champs Led the 0-16 Browns. Here's How #ai #shorts"
+  },
+  {
+    "channel": "ai",
+    "videoId": "wCB3KfVVino",
+    "action": "delete",
+    "title": "Claude Coached the 2017 Champs Against the 0-16 Browns. It Scored 3 Points #ai #shorts"
+  }
 ]
