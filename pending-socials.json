@@ -166,5 +166,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "nt3_6kiP0Fs",
+    "release": "FiestaGrok-20261220-0804",
+    "asset": "FiestaGrok.mp4",
+    "publishAt": "2026-12-30T22:00:00Z",
+    "title": "Grok Needed 72 Yards in 1:55. Here's What It Called #ai #shorts",
+    "caption": "Grok Needed 72 Yards in 1:55. Here's What It Called #ai\n\nFour AIs coached this year's Fiesta Bowl, Utah against Miami, in a football simulation. In game 2, Grok coached Miami against GPT's Utah.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
