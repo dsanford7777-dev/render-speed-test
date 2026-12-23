@@ -50,3 +50,17 @@ export const GROKQ = (hi: number[]) => page("grokq", "GROK'S REASON", ["\"SEVEN 
 /** Oklahoma's wins (season-2026/games.csv) */
 export const OUW = (n: number) => page("ouw" + n, "OKLAHOMA BEAT", ["TEXAS 27-24", "FLORIDA 23-7", "OLE MISS 24-17"].map((l, i) => (i < n ? l : "")), [], "#841617");
 export const HALF = (both: boolean) => page("half" + (both ? 2 : 1), "UTAH, NOW", ["1 SEED:", "0 OF 12", "IN THE FIELD:", both ? "12 OF 12" : ""], both ? [3] : [1], RED);
+
+// ---------------- the 4 PM Short (../easybyu) ----------------
+/** Notre Dame's 11 wins; kept: Wisconsin, Stanford, Miami, SMU (data-pack.md section 3) */
+const NDW: Win[] = [["Wisconsin", "41-13", true], ["Rice", "52-0", false], ["Michigan State", "27-10", false], ["Purdue", "49-10", false], ["North Carolina", "37-26", false], ["Stanford", "58-7", true], ["Navy", "35-13", false],
+  ["Miami", "31-24", true], ["Boston College", "41-7", false], ["SMU", "24-3", true], ["Syracuse", "52-17", false]];
+export const NDWINS = (cut: number, mark = false): BoardSpec => ({ kind: "wins", key: "nd", title: "NOTRE DAME'S 11 WINS", col: "#0c2340", wins: NDW, cut, mark: mark ? ["Wisconsin", "Stanford", "Miami", "SMU"] : [] });
+export const SCORE = page("score", "OCTOBER 17", ["BYU: 28", "NOTRE DAME: 24"], [0], NAVY);
+/** both teams' places over the 12 answers of one run */
+export const BOTH = (key: string, title: string, byu: string, nd: string, n: number, hi: number[]) => page("both" + key + n, title, ["BYU:", n > 0 ? byu : "", "NOTRE DAME:", n > 1 ? nd : ""], hi, NAVY);
+/** Grok, cfp-norank-1 try 3, on BYU: "10-2 with the field's best signature win, beating Notre Dame." */
+export const GROKB = page("grokb", "GROK ON BYU", ["\"THE FIELD'S", "BEST SIGNATURE", "WIN, BEATING", "NOTRE DAME\""], [1], TOWN.grok.col, true);
+/** GPT, cfp-easywins-1 try 3, on Notre Dame: "the BYU loss is the lone blemish" */
+export const GPTB = page("gptb", "GPT ON NOTRE DAME", ["\"THE BYU LOSS", "IS THE LONE", "BLEMISH\""], [2], TOWN.gpt.col, true);
+export const RULES = (loss: boolean) => page("rules" + (loss ? 2 : 1), "THE RULE", ["NO WINNING RECORD?", "WIN ERASED", loss ? "EVERY LOSS STAYS" : ""], loss ? [2] : [1], RED);
