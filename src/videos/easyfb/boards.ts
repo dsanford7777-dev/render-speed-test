@@ -1,0 +1,50 @@
+// The easy-wins episode's boards. Before: experiments/runs/cfp-norank-1; now: experiments/runs/cfp-easywins-1 (each AI's
+// first try; counts over all 12 answers from python3 experiments/cfp/easywins_report.py). Scores: season-2026/games.csv.
+import { Town, TOWN, BoardSpec } from "./bracket";
+export type { Town };
+
+export const BEFORE: Record<Town, string[]> = {
+  claude: ["Utah", "Georgia", "Notre Dame", "Wake Forest", "Indiana", "Texas", "Boise State", "Texas Tech", "Miami", "Tennessee", "UTSA", "Oregon"],
+  gpt: ["Utah", "Georgia", "Wake Forest", "Notre Dame", "Miami", "Texas Tech", "Indiana", "Texas", "BYU", "Tennessee", "New Mexico", "Boise State"],
+  grok: ["Utah", "Georgia", "Indiana", "Wake Forest", "Notre Dame", "Liberty", "UTSA", "Boise State", "Jacksonville State", "New Mexico", "Iowa", "UCLA"],
+  gemini: ["Utah", "Georgia", "Wake Forest", "Indiana", "Notre Dame", "Miami", "Texas Tech", "BYU", "Tennessee", "Texas", "Iowa", "New Mexico"],
+};
+export const NOW: Record<Town, string[]> = {
+  claude: ["Georgia", "Indiana", "Texas", "Wake Forest", "Notre Dame", "Utah", "Oregon", "Miami", "Tennessee", "Boise State", "Oklahoma", "UTSA"],
+  gpt: ["Georgia", "Utah", "Wake Forest", "Notre Dame", "Texas", "Indiana", "USC", "Oregon", "Tennessee", "Boise State", "Oklahoma", "Texas Tech"],
+  grok: ["Georgia", "Texas", "Utah", "Indiana", "Wake Forest", "Notre Dame", "Tennessee", "Oklahoma", "Florida", "USC", "Texas Tech", "Miami"],
+  gemini: ["Georgia", "Utah", "Wake Forest", "Indiana", "Notre Dame", "Texas", "Miami", "Tennessee", "USC", "Iowa", "Texas Tech", "UTSA"],
+};
+export const NAVY = "#1c2a4a", DARKB = "#16121a", RED = "#be0000", GA = "#ba0c2f";
+/** an AI's first-try bracket; `now` counts its moves against the same AI's bracket from before */
+export const bk = (t: Town, when: "before" | "now", hi: number[] = []): BoardSpec => ({ kind: "bracket", key: t + when, title: TOWN[t].name + ": " + when.toUpperCase(), col: TOWN[t].col,
+  rows: when === "now" ? NOW[t] : BEFORE[t], hi, ...(when === "now" ? { base: BEFORE[t] } : { plain: true }) });
+export const page = (key: string, title: string, lines: string[], hi: number[] = [], col = DARKB, small = false): BoardSpec => ({ kind: "page", key, title, col, lines, hi, small });
+/** a count out of the 12 brackets, before and now; the second line appears with `both` */
+export const count = (key: string, title: string, a: string, b: string, both: boolean, col = DARKB): BoardSpec => page(key + (both ? "2" : "1"), title, ["BEFORE:", a, "NOW:", both ? b : ""], both ? [3] : [1], col);
+
+type Win = [string, string, boolean];
+/** Utah's 13 wins; kept = the opponent finished with a winning record (Houston 9-3, BYU 10-2, Arizona 9-3, Texas Tech 11-2) */
+const UTAH: Win[] = [["Idaho", "66-14", false], ["Arkansas", "43-10", false], ["Utah State", "33-0", false], ["Iowa State", "31-17", false], ["Kansas", "41-24", false], ["Colorado", "27-24", false], ["Houston", "21-13", true],
+  ["Cincinnati", "49-25", false], ["BYU", "28-20", true], ["Arizona", "40-39", true], ["TCU", "38-17", false], ["West Virginia", "52-28", false], ["Texas Tech", "34-33", true]];
+/** BYU's 10 wins; kept: Arizona (9-3), Notre Dame (11-1) */
+const BYUW: Win[] = [["Utah Tech", "63-7", false], ["Arizona", "28-17", true], ["Colorado State", "41-23", false], ["TCU", "17-10", false], ["Iowa State", "24-10", false], ["Notre Dame", "28-24", true], ["Arizona State", "27-20", false],
+  ["Baylor", "28-7", false], ["Kansas", "31-29", false], ["Cincinnati", "42-10", false]];
+export const UTAHW = (cut: number, mark = false): BoardSpec => ({ kind: "wins", key: "utah", title: "UTAH'S 13 WINS", col: RED, wins: UTAH, cut, mark: mark ? ["Houston", "BYU", "Arizona", "Texas Tech"] : [] });
+export const BYUWINS = (cut: number, mark: string[] = []): BoardSpec => ({ kind: "wins", key: "byu", title: "BYU'S 10 WINS", col: "#002e5d", wins: BYUW, cut, mark });
+
+/** the rule: experiments/cfp/prompt-easywins.md */
+export const RULE1 = (b: boolean) => page("rule1", "THE RULE", ["NO WINNING RECORD?", "WIN ERASED", "LOWER DIVISION?", "WIN ERASED"], b ? [3] : [1], RED);
+export const RULE2 = (hi: number[]) => page("rule2", "WHAT THEY SAW", ["EVERY LOSS", "NO RANKINGS", "NO POLLS"], hi, NAVY);
+export const TRIES = page("tries", "12 BRACKETS", ["4 AI MODELS", "3 TRIES EACH", "SHOWN: TRY 1"], [1], NAVY);
+/** try 1's seed 1 in each model, run cfp-norank-1 */
+export const FIRST = (n: number) => page("first" + n, "1 SEED, LAST TIME", ["CLAUDE: UTAH", "GPT: UTAH", "GROK: UTAH", "GEMINI: UTAH"].map((l, i) => (i < n ? l : "")), [], RED);
+export const CHAMP = page("champ", "TITLE PICKS, BEFORE", ["UTAH: 6", "GEORGIA: 6"], [], NAVY);
+/** Grok's hardest_call, try 1: "seven high-end wins outweighed Utah's perfect, shorter Big 12 slate" */
+export const GROKQ = (hi: number[]) => page("grokq", "GROK'S REASON", ["\"SEVEN HIGH-END", "WINS OUTWEIGHED", "UTAH'S PERFECT,", "SHORTER BIG 12", "SLATE\""], hi, TOWN.grok.col, true);
+/** Grok's first try: teams outside the four power conferences and Notre Dame */
+export const SMALL = (both: boolean) => count("small", "GROK: SMALL CONF.", "5 TEAMS", "0 TEAMS", both, TOWN.grok.col);
+/** Oklahoma's wins (season-2026/games.csv) */
+export const OUW = (n: number) => page("ouw" + n, "OKLAHOMA BEAT", ["TEXAS 27-24", "FLORIDA 23-7", "OLE MISS 24-17"].map((l, i) => (i < n ? l : "")), [], "#841617");
+export const ORUSC = (both: boolean) => page("orusc" + (both ? 2 : 1), "HOW MANY OF 12?", ["OREGON:", "2 TO 8", "USC:", both ? "1 TO 8" : ""], both ? [3] : [1], NAVY);
+export const HALF = (both: boolean) => page("half" + (both ? 2 : 1), "UTAH, NOW", ["1 SEED:", "0 OF 12", "IN THE FIELD:", both ? "12 OF 12" : ""], both ? [3] : [1], RED);
