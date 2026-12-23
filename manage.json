@@ -1,1 +1,32 @@
-[{"channel":"ai","action":"list_pending"}]
+[
+  {
+    "channel": "ai",
+    "videoId": "gbk5ztVfKoU",
+    "action": "replace_text",
+    "find": "jOzjM1KHFdg",
+    "replace": "TKy6hVBH_EU"
+  },
+  {
+    "channel": "ai",
+    "videoId": "dSDAlR9KXkg",
+    "action": "replace_text",
+    "find": "jOzjM1KHFdg",
+    "replace": "TKy6hVBH_EU"
+  },
+  {
+    "channel": "ai",
+    "videoId": "jOzjM1KHFdg",
+    "action": "delete",
+    "title": "We Put 4 AIs in the Trenches of Christmas 1914. One Never Lost a Man #ai #shorts"
+  },
+  {
+    "channel": "ai",
+    "videoId": "32jughVnp2Y",
+    "action": "delete",
+    "title": "Texas Won by 26. Then GPT Dropped Texas. #ai #shorts"
+  },
+  {
+    "channel": "ai",
+    "action": "list_pending"
+  }
+]
