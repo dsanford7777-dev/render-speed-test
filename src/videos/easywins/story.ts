@@ -4,7 +4,7 @@ import { FPS, SEG_TIMES, TOTAL, wordAt, words } from "./timeline";
 import { makeStory, cuesFor, bracket, rows, desk, host, coach, coaches, screen, hostsInTurn, Item, Spec, Vid } from "../easyfb/kit";
 import { asBoard as SB } from "../easyfb/bracket";
 import { AI_COL } from "../easyfb/paint";
-import { bk, count, UTAHW, BYUWINS, LIBW, RULE1, RULE2, TRIES, FIRST, CHAMP, GROKQ, SMALL, OUW, HALF, RED, GA } from "../easyfb/boards";
+import { bk, count, UTAHW, BYUWINS, LIBW, RULE1, RULE2, TRIES, FIRST, CHAMP, GROKQ, OUW, HALF, RED, GA } from "../easyfb/boards";
 
 const VID: Vid = { name: "EasyWins", teams: ["Utah", "Georgia"] };
 const { A, W, Wn } = cuesFor(SEG_TIMES, FPS, wordAt, words);
@@ -29,8 +29,8 @@ const CUTS: [string, number][] = [
   ["claude", A(5)], ["cRows", W(5, "on") - 2], ["cBye", W(5, "no") - 2],
   // 6: But the biggest loser is BYU. 10 and 2 becomes 2 and 2. It was in 9 of 12 brackets. Now, zero. And one of the 2 wins it kept was over Notre Dame, who made all 12.
   ["byu", A(6)], ["bIn", W(6, "it") - 2], ["bWins", W(6, "one") - 6], ["bNd", W(6, "who") - 2],
-  // 7: The small conferences got hit too. Grok's old bracket had 5 of their teams in a row, seeds 6 through 10. Liberty was the 6 seed, at 11 and 2. Take out the easy wins, and Liberty is 1 and 2. Grok cut all 5.
-  ["small", A(7)], ["sRow", W(7, "had") - 2], ["sLib", W(7, "liberty") - 2], ["sErase", W(7, "take") - 2], ["sOne", Wn(7, "liberty", 2) - 2], ["sCut", W(7, "cut") - 8],
+  // 7: Liberty was the 6 seed, at 11 and 2. Take out the easy wins, and Liberty is 1 and 2.
+  ["sRow", A(7)], ["sLib", W(7, "at") - 4], ["sErase", W(7, "take") - 2], ["sOne", Wn(7, "liberty", 2) - 2],
   // 8: So who got in? Oklahoma. 4 losses, and not one bracket before. Now, 7 of 12. It still had wins over Texas, Florida and Ole Miss.
   ["okla", A(8)], ["oIn", W(8, "not") - 2], ["oWins", W(8, "it") - 2],
   // 9: Oregon has 4 losses too. It went from 2 brackets to 8. USC went from 1 to 8.
@@ -81,12 +81,10 @@ const SPECS: Record<string, Spec> = {
   bWins: (s, f) => BR(s, f, BYUWINS(8, f >= W(6, "notre") ? ["Notre Dame"] : []), -1, W(6, "notre")),
   bNd: (s, f) => COACH(s, f, FREEMAN, -6, "grin", -1, W(6, "all")),
 
-  small: (s, f) => HOST(s, f, "ai:grok", "set", -1, W(7, "hit")),
-  sRow: (s, f) => ROWS(s, f, bk("grok", "before", [6, 7, 8, 9, 10]), 6, 10, 1, W(7, "seeds")),
+  sRow: (s, f) => ROWS(s, f, bk("grok", "before", [6]), 4, 8, 1, W(7, "6")),
   sLib: (s, f) => COACH(s, f, CHADWELL, 6, "smile", 1, W(7, "11")),
   sErase: (s, f) => BR(s, f, LIBW(cut(f, W(7, "take") + 4, 10, 2)), -1, W(7, "easy")),
   sOne: (s, f) => COACH(s, f, CHADWELL, 6, "dazed", -1, W(7, "1")),
-  sCut: (s, f) => SCREEN(s, f, SB(SMALL(f >= W(7, "cut"))), W(7, "cut")),
 
   okla: (s, f) => COACH(s, f, OU, -6, "grin", -1, W(8, "oklahoma")),
   oIn: (s, f) => BR(s, f, count("oin", "OKLAHOMA, IN FIELD", "0 OF 12", "7 OF 12", f >= W(8, "7"), "#841617"), 1, W(8, "7")),
@@ -122,15 +120,14 @@ export const ITEMS = (): Item[] => ([
   ...rec("u", "utah", "Utah", "13-0", "4-0", W(2, "utah"), W(2, "becomes")),
   ...rec("g", "ga", "Georgia", "12-1", "6-1", W(3, "georgia"), W(3, "becomes")),
   { key: "g-all", kind: "pill", text: "12 OF 12", sub: "Georgia wins it all", f0: W(3, "every"), f1: B("gAll"), y: 29.5, size: 96 },
-  { key: "t-grok", kind: "tag", text: "GROK 4.7", f0: Af("grok"), f1: B("kWhy"), y: 18.2, bg: AI_COL.grok },
+  { key: "t-grok", kind: "tag", text: "GROK 4.7, TRY 1", f0: Af("grok"), f1: B("kWhy"), y: 18.2, bg: AI_COL.grok },
   { key: "k-rec", kind: "pill", text: "10-3 OR 13-0", sub: "Texas or Utah", f0: W(4, "utah"), f1: B("kTwo"), y: 25.5, size: 84 },
-  { key: "t-claude", kind: "tag", text: "CLAUDE HAIKU 5.5", f0: Af("claude"), f1: B("cBye"), y: 18.2, bg: AI_COL.claude },
+  { key: "t-claude", kind: "tag", text: "CLAUDE HAIKU 5.5, TRY 1", f0: Af("claude"), f1: B("cBye"), y: 18.2, bg: AI_COL.claude },
   { key: "c-bye", kind: "stamp", text: "NO BYE", f0: W(5, "week"), f1: B("cBye"), y: 26, rot: -4, bg: "#d2262a", fg: "#ffffff", size: 150 },
   ...rec("b", "byu", "BYU", "10-2", "2-2", W(6, "byu"), W(6, "becomes")),
   { key: "b-nd", kind: "pill", text: "12 OF 12", sub: "Notre Dame, in the field", f0: Af("bNd") + 2, f1: B("bNd"), y: 24.5, size: 96 },
-  { key: "t-grok2", kind: "tag", text: "GROK 4.7", f0: Af("small"), f1: B("small"), y: 18.2, bg: AI_COL.grok },
   { key: "l-a", kind: "pill", text: "11-2", sub: "Liberty", f0: Af("sLib") + 2, f1: B("sLib"), y: 24.5, size: 104 },
-  { key: "l-b", kind: "pill", text: "1-2", sub: "easy wins erased", f0: Af("sOne") + 2, f1: B("sOne"), y: 24.5, size: 104 },
+  { key: "l-b", kind: "pill", text: "1-2", sub: "out of all 12 brackets", f0: Af("sOne") + 2, f1: B("sOne"), y: 24.5, size: 104 },
   { key: "o-rec", kind: "pill", text: "8-4", sub: "Oklahoma", f0: W(8, "oklahoma"), f1: B("okla"), y: 24.5, size: 104 },
   { key: "or-rec", kind: "pill", text: "8-4", sub: "Oregon", f0: W(9, "oregon"), f1: B("ore"), y: 24.5, size: 104 },
   { key: "sc-n", kind: "pill", text: "1 TO 8", sub: "USC, of 12 brackets", f0: W(9, "usc"), f1: B("usc"), y: 24.5, size: 96 },

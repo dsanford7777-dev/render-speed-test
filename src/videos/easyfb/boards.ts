@@ -47,8 +47,6 @@ export const FIRST = (n: number) => page("first" + n, "1 SEED, LAST TIME", ["CLA
 export const CHAMP = page("champ", "TITLE PICKS, BEFORE", ["UTAH: 6", "GEORGIA: 6"], [], NAVY);
 /** Grok's hardest_call, try 1: "seven high-end wins outweighed Utah's perfect, shorter Big 12 slate" */
 export const GROKQ = (hi: number[]) => page("grokq", "GROK'S REASON", ["\"SEVEN HIGH-END", "WINS OUTWEIGHED", "UTAH'S PERFECT,", "SHORTER BIG 12", "SLATE\""], hi, TOWN.grok.col, true);
-/** Grok's first try: teams outside the four power conferences and Notre Dame */
-export const SMALL = (both: boolean) => count("small", "GROK: SMALL CONF.", "5 TEAMS", "0 TEAMS", both, TOWN.grok.col);
 /** Oklahoma's wins (season-2026/games.csv) */
 export const OUW = (n: number) => page("ouw" + n, "OKLAHOMA BEAT", ["TEXAS 27-24", "FLORIDA 23-7", "OLE MISS 24-17"].map((l, i) => (i < n ? l : "")), [], "#841617");
 export const HALF = (both: boolean) => page("half" + (both ? 2 : 1), "UTAH, NOW", ["1 SEED:", "0 OF 12", "IN THE FIELD:", both ? "12 OF 12" : ""], both ? [3] : [1], RED);
