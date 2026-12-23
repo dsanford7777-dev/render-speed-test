@@ -58,7 +58,7 @@ const B = (g: string) => sh(g).b, Af = (g: string) => sh(g).a;
 const pill = (key: string, shot: string, text: string, sub: string, size = 104): Item => ({ key, kind: "pill", text, sub, f0: Af(shot) + 2, f1: B(shot), y: 24.5, size });
 export const ITEMS = (): Item[] => ([
   { key: "h-v", kind: "pill", text: "BYU BEAT ND", sub: "28 to 24", f0: 4, f1: B("hook"), y: 25, size: 80 },
-  pill("h-nd", "hNd", "12 OF 12", "Notre Dame, in the field", 96),
+  pill("h-nd", "hNd", "12 OF 12", "easy wins erased", 96),
   { key: "h-out", kind: "stamp", text: "0 OF 12", f0: Af("hOut") + 6, f1: B("hOut"), y: 26, rot: -4, bg: "#d2262a", fg: "#ffffff", size: 128 },
   { key: "four", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: Af("four"), f1: B("four"), y: 33.5 },
   pill("b1", "byu", "10-2", "BYU"), pill("b2", "byuR", "2-2", "easy wins erased"),
