@@ -41,6 +41,11 @@ if os.path.isfile(os.path.join(folder, "hires.json")):     # the coaching hires 
     import hires
     hires.write_pack(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "mascots.json")):     # the dumbest-mascot experiment: its lists are printed by mascots.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import mascots
+    mascots.write_pack(folder)
+    sys.exit(0)
 if os.path.isfile(os.path.join(folder, "stories.json")):     # the story-of-2026 experiment: its fact sheet is built by story.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import story
