@@ -1,14 +1,9 @@
 [
   {
     "channel": "ai",
-    "videoId": "wdVxyYqY-HY",
-    "action": "delete",
-    "title": "The 2017 National Champs Led the 0-16 Browns. Here's How #ai #shorts"
-  },
-  {
-    "channel": "ai",
-    "videoId": "wCB3KfVVino",
-    "action": "delete",
-    "title": "Claude Coached the 2017 Champs Against the 0-16 Browns. It Scored 3 Points #ai #shorts"
+    "videoId": "x-dLQNBAo3M",
+    "action": "schedule",
+    "title": "Claude Coached the 2017 Champs Against the 0-16 Browns. It Scored 3 Points #ai #shorts",
+    "publishAt": "2026-12-22T22:00:00-06:00"
   }
 ]
