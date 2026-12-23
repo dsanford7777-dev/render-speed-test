@@ -1,0 +1,216 @@
+{
+ "round": "swap",
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 3,
+ "prompt": "Below are a scoring rulebook and a list of college football mascots. Score every mascot using only this rulebook, exactly as written. Judge the mascot, not the team.\nReply with ONE JSON object and nothing else. \"scores\" holds the four category scores (whole numbers, 0 to 10) in the rulebook's order:\n{\"scores\": [{\"id\": \"...\", \"scores\": [a, b, c, d], \"why\": \"<at most 15 words>\"}, ... one entry for every id on the list, dumbest first], \"number_one_case\": \"<two sentences>\", \"case_against\": \"<one sentence: the best argument against your number one>\"}\n\nRULEBOOK\n1. Conceptual coherence: Measures how poorly the mascot’s defining traits support the role or impression it is meant to convey.\n   0-3: 0–3: Its defining traits clearly and consistently support a recognizable impression.\n   4-6: 4–6: Its defining traits send mixed signals or only partly support a recognizable impression.\n   7-10: 7–10: Its defining traits strongly contradict or undermine the impression it appears meant to convey.\n2. Name–identity fit: Measures how much the mascot’s name and depicted identity fit together in an understandable way.\n   0-3: 0–3: The name and depicted identity plainly fit together.\n   4-6: 4–6: The connection is plausible but takes some interpretation.\n   7-10: 7–10: The name and depicted identity are strikingly mismatched or difficult to connect.\n3. Clarity of identity: Measures how effectively the mascot communicates its identity through its recognizable features.\n   0-3: 0–3: Its features make its identity immediately clear and distinctive.\n   4-6: 4–6: Its identity is recognizable but relies on a few unclear or generic features.\n   7-10: 7–10: Its features make its identity confusing or hard to distinguish.\n4. Unintended silliness: Measures how much the mascot’s presentation seems to invite unintended silliness rather than a coherent intended impression.\n   0-3: 0–3: Its presentation consistently supports its apparent intended impression without inviting unintended silliness.\n   4-6: 4–6: Its presentation has some awkward or silly elements, but the intended impression remains apparent.\n   7-10: 7–10: Its presentation readily produces an unintended comic or foolish impression that overwhelms the intended one.\n\nMASCOTS (id: team, nickname; mascot; description)\n[toledo] Toledo Rockets; Rocky and Rocksy; A male and a female rocket character in padded suits, boots and rocket-shaped helmets with large visors.\n[ohio_state] Ohio State Buckeyes; Brutus Buckeye; A person with a buckeye nut for a head, wearing a striped shirt and a cap. The buckeye is Ohio's state tree.\n[syracuse] Syracuse Orange; Otto the Orange; A round orange, the fruit, with a face, legs, arms and a blue hat.\n[purdue] Purdue Boilermakers; Purdue Pete; A railroad boilermaker with a hard plastic human head, a hard hat and a hammer.\n[tulane] Tulane Green Wave; Riptide; A pelican. The team is called the Green Wave.\n[western_kentucky] Western Kentucky Hilltoppers; Big Red; A large, round red furry blob with a wide mouth and big eyes. It is not a specific animal.\n[indiana] Indiana Hoosiers; Hoosier the Bison; A bison. The mascot was dropped in the 1960s and has been brought back.\n[wake_forest] Wake Forest Demon Deacons; The Demon Deacon; An elderly church deacon in a top hat, a bow tie and tails.\n[virginia_tech] Virginia Tech Hokies; The HokieBird; A maroon and orange bird that developed from a turkey. Hokie began as a word in a school cheer.\n[akron] Akron Zips; Zippy; A kangaroo. The nickname Zips comes from Zippers, a rubber overshoe once made in Akron.\n[iowa_state] Iowa State Cyclones; Cy; A cardinal bird. The team is called the Cyclones.\n[stanford] Stanford Cardinal; The Stanford Tree; A tree with eyes and a mouth, a member of the marching band. The costume is redesigned by a new student. Stanford has no official mascot.\n",
+ "prompt_sha256": "a4271714644052d924d8f938456838052e002b0d5e882fb44fd632d762f4c3fa",
+ "rulebook_of": "gpt-6-1-terra",
+ "photos": 0,
+ "asks": [
+  {
+   "asked_at": "2026-12-23T19:47:53Z",
+   "problems": [],
+   "reply": "{\"scores\":[{\"id\":\"western_kentucky\",\"scores\":[8,2,8,8],\"why\":\"Nameless red blob never reads as a Hilltopper.\"},{\"id\":\"tulane\",\"scores\":[8,6,2,6],\"why\":\"A clear pelican poorly embodies a riptide or wave.\"},{\"id\":\"iowa_state\",\"scores\":[8,5,2,6],\"why\":\"A cardinal bird does not convey a cyclone.\"},{\"id\":\"indiana\",\"scores\":[7,8,1,5],\"why\":\"Plain bison, but a bison is not a Hoosier.\"},{\"id\":\"akron\",\"scores\":[8,3,1,7],\"why\":\"Obvious kangaroo, absurd stand-in for rubber zippers.\"},{\"id\":\"virginia_tech\",\"scores\":[5,5,4,5],\"why\":\"Turkey-like bird only loosely explains coined Hokie.\"},{\"id\":\"stanford\",\"scores\":[4,1,6,7],\"why\":\"Named tree fits, but changing costume stays vague and comic.\"},{\"id\":\"wake_forest\",\"scores\":[5,2,2,4],\"why\":\"Dapper deacon is clear; demon persona sends mixed signals.\"},{\"id\":\"purdue\",\"scores\":[2,2,3,4],\"why\":\"Boilermaker tools fit; plastic human head looks awkward.\"},{\"id\":\"toledo\",\"scores\":[2,1,2,4],\"why\":\"Rocket suits and helmets clearly match the Rockets.\"},{\"id\":\"syracuse\",\"scores\":[1,0,1,5],\"why\":\"Unmistakable orange fruit; walking produce is mildly silly.\"},{\"id\":\"ohio_state\",\"scores\":[1,1,1,3],\"why\":\"Buckeye head clearly and consistently matches the nickname.\"}],\"number_one_case\":\"Big Red is a featureless red creature with no animal, occupational, or geographic identity. Its vagueness and comic blob design overwhelm any Hilltopper impression the mascot might be meant to convey.\",\"case_against\":\"Big Red’s name matches its color, and that simple, memorable blankness may be the intended identity rather than a failure.\"}",
+   "input_tokens": 2353,
+   "output_tokens": 4243,
+   "usd": 0.01135,
+   "raw_usage": {
+    "context_details": {
+     "output_tokens": 4250,
+     "input_tokens": 2353
+    },
+    "num_sources_used": 0,
+    "input_tokens_details": {
+     "cached_tokens": 1152
+    },
+    "num_server_side_tools_used": 0,
+    "total_tokens": 6596,
+    "output_tokens": 4243,
+    "cost_in_usd_ticks": 284360000,
+    "input_tokens": 2353,
+    "output_tokens_details": {
+     "reasoning_tokens": 3751
+    }
+   },
+   "seconds": 52.1
+  }
+ ],
+ "parsed": {
+  "scores": [
+   {
+    "id": "western_kentucky",
+    "scores": [
+     8,
+     2,
+     8,
+     8
+    ],
+    "why": "Nameless red blob never reads as a Hilltopper."
+   },
+   {
+    "id": "tulane",
+    "scores": [
+     8,
+     6,
+     2,
+     6
+    ],
+    "why": "A clear pelican poorly embodies a riptide or wave."
+   },
+   {
+    "id": "iowa_state",
+    "scores": [
+     8,
+     5,
+     2,
+     6
+    ],
+    "why": "A cardinal bird does not convey a cyclone."
+   },
+   {
+    "id": "indiana",
+    "scores": [
+     7,
+     8,
+     1,
+     5
+    ],
+    "why": "Plain bison, but a bison is not a Hoosier."
+   },
+   {
+    "id": "akron",
+    "scores": [
+     8,
+     3,
+     1,
+     7
+    ],
+    "why": "Obvious kangaroo, absurd stand-in for rubber zippers."
+   },
+   {
+    "id": "virginia_tech",
+    "scores": [
+     5,
+     5,
+     4,
+     5
+    ],
+    "why": "Turkey-like bird only loosely explains coined Hokie."
+   },
+   {
+    "id": "stanford",
+    "scores": [
+     4,
+     1,
+     6,
+     7
+    ],
+    "why": "Named tree fits, but changing costume stays vague and comic."
+   },
+   {
+    "id": "wake_forest",
+    "scores": [
+     5,
+     2,
+     2,
+     4
+    ],
+    "why": "Dapper deacon is clear; demon persona sends mixed signals."
+   },
+   {
+    "id": "purdue",
+    "scores": [
+     2,
+     2,
+     3,
+     4
+    ],
+    "why": "Boilermaker tools fit; plastic human head looks awkward."
+   },
+   {
+    "id": "toledo",
+    "scores": [
+     2,
+     1,
+     2,
+     4
+    ],
+    "why": "Rocket suits and helmets clearly match the Rockets."
+   },
+   {
+    "id": "syracuse",
+    "scores": [
+     1,
+     0,
+     1,
+     5
+    ],
+    "why": "Unmistakable orange fruit; walking produce is mildly silly."
+   },
+   {
+    "id": "ohio_state",
+    "scores": [
+     1,
+     1,
+     1,
+     3
+    ],
+    "why": "Buckeye head clearly and consistently matches the nickname."
+   }
+  ],
+  "number_one_case": "Big Red is a featureless red creature with no animal, occupational, or geographic identity. Its vagueness and comic blob design overwhelm any Hilltopper impression the mascot might be meant to convey.",
+  "case_against": "Big Red’s name matches its color, and that simple, memorable blankness may be the intended identity rather than a failure."
+ },
+ "valid": true,
+ "ranking": [
+  [
+   "western_kentucky",
+   26
+  ],
+  [
+   "tulane",
+   22
+  ],
+  [
+   "iowa_state",
+   21
+  ],
+  [
+   "indiana",
+   21
+  ],
+  [
+   "akron",
+   19
+  ],
+  [
+   "virginia_tech",
+   19
+  ],
+  [
+   "stanford",
+   18
+  ],
+  [
+   "wake_forest",
+   13
+  ],
+  [
+   "purdue",
+   11
+  ],
+  [
+   "toledo",
+   9
+  ],
+  [
+   "syracuse",
+   7
+  ],
+  [
+   "ohio_state",
+   6
+  ]
+ ]
+}
