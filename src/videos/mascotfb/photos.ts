@@ -15,7 +15,7 @@ export const PHOTOS: Record<string, Photo> = {
   ohio_state: { src: "mascots/college/ohio_state.jpg", w: 816, h: 639, crop: [0, 0, 1, 1], credit: "Photo: Michelle Eberhart, United States Army, public domain" },
   virginia_tech: { src: "https://www.archive.vtmag.vt.edu/fall18/img/RS122178_2016189807.jpg", w: 850, h: 566, crop: [0.2, 0.05, 0.75, 1], credit: "Photo: Virginia Tech" },
   nfl_arizona: { src: "mascots/nfl/arizona.jpg", w: 912, h: 1523, crop: [0, 0, 1, 1], credit: "Photo: Deborah Marie Gibson, U.S. Army, public domain" },
-  nfl_atlanta: { src: "mascots/nfl/atlanta.jpg", w: 960, h: 638, crop: [0, 0, 1, 1], credit: "Photo: Pete Sheffield, CC BY-SA 2.0" },
+  nfl_atlanta: { src: "mascots/nfl/atlanta.jpg", w: 960, h: 638, crop: [0.31, 0.03, 0.71, 0.66], credit: "Photo: Pete Sheffield, CC BY-SA 2.0" },
   nfl_baltimore: { src: "mascots/nfl/baltimore.jpg", w: 864, h: 1281, crop: [0, 0, 1, 1], credit: "Photo: Aberdeen Proving Ground, CC BY 2.0" },
   nfl_buffalo: { src: "mascots/nfl/buffalo.jpg", w: 883, h: 640, crop: [0, 0, 1, 1], credit: "Photo: All-Pro Reels, CC BY-SA 2.0" },
   nfl_carolina: { src: "mascots/nfl/carolina.jpg", w: 701, h: 1178, crop: [0, 0, 1, 1], credit: "Photo: HugoTHornet, CC BY-SA 4.0" },

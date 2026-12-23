@@ -1,0 +1,71 @@
+{
+ "round": "rulebook",
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 1,
+ "prompt": "You are one of four judges deciding which NFL mascot is the dumbest.\nBefore you see any mascot, write your own scoring rulebook.\n- Exactly four categories, each scored 0 to 10. Higher always means dumber.\n- For each: a name, a one-sentence definition, and what a low (0-3), middle (4-6) and high (7-10) score looks like.\n- Another judge must be able to use it without asking you anything.\n- Do not name any team or mascot. Do not score players, fans, schools or real people.\nReply with ONE JSON object and nothing else:\n{\"categories\": [{\"name\": \"...\", \"definition\": \"...\", \"low\": \"...\", \"middle\": \"...\", \"high\": \"...\"}, ... exactly 4], \"what_dumb_means\": \"<one sentence>\"}\n",
+ "prompt_sha256": "94ff762551c7a0e93dc23bba2a77097b499a2d21e6c1379173922d47b59125b9",
+ "rulebook_of": null,
+ "photos": 0,
+ "asks": [
+  {
+   "asked_at": "2026-12-23T20:11:42Z",
+   "problems": [],
+   "reply": "{\"categories\": [{\"name\": \"Logical Incoherence\", \"definition\": \"How much the mascot's concept contradicts itself, makes no sense as a character, or breaks its own internal logic.\", \"low\": \"The concept is internally consistent and each element fits the others; a viewer can explain why the character exists in one sentence.\", \"middle\": \"The concept has a noticeable inconsistency or an unexplained element, such as a mixed-up species or a costume detail that serves no purpose, but the overall idea still holds together.\", \"high\": \"The concept is self-contradictory or nonsensical, with elements that cannot coexist or a premise that falls apart on any examination.\"}, {\"name\": \"Lack of Strategic Thought\", \"definition\": \"How poorly the mascot's design or behavior reflects deliberate planning about how it would be perceived and what it is for.\", \"low\": \"The design shows clear purpose, such as a memorable identity suited to the team and audience, with evident planning behind it.\", \"middle\": \"The design is serviceable but generic or reactive, showing some thought without a distinct purpose or without considering how it will land.\", \"high\": \"The design shows no evident planning, being arbitrary, self-defeating, or likely to alienate or confuse the audience it is meant to entertain.\"}, {\"name\": \"Embarrassment Potential\", \"definition\": \"How likely the mascot is to make its own supporters or observers cringe through awkwardness, poor execution, or unintended absurdity.\", \"low\": \"The mascot is presentable and would rarely draw cringing reactions from a neutral observer.\", \"middle\": \"The mascot occasionally draws mild cringes or eye-rolls, such as a dated gag or a slightly odd look, but is not widely mocked.\", \"high\": \"The mascot routinely produces cringing, facepalms, or widespread mockery because of its awkward look, behavior, or absurd premise.\"}, {\"name\": \"Unforced Foolishness\", \"definition\": \"How much of the mascot's silliness comes from avoidable choices rather than deliberate comedy, meaning it is foolish without any good reason.\", \"low\": \"Any silliness is deliberate, clever, or charming, and the character avoids obvious self-inflicted mistakes.\", \"middle\": \"Some foolishness is avoidable, such as a pointless gag or an unnecessary oddity, though much of the character is sound.\", \"high\": \"The character is foolish through a string of avoidable decisions that serve no comedic or identity purpose, so the silliness appears careless rather than intended.\"}], \"what_dumb_means\": \"A mascot is dumber the more its concept is incoherent, its design lacks strategic thought, it invites embarrassment, and its foolishness is unforced rather than intentional.\"}",
+   "input_tokens": 260,
+   "output_tokens": 884,
+   "usd": 0.00047,
+   "raw_usage": {
+    "input_tokens": 260,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 884,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "seconds": 5.6
+  }
+ ],
+ "parsed": {
+  "categories": [
+   {
+    "name": "Logical Incoherence",
+    "definition": "How much the mascot's concept contradicts itself, makes no sense as a character, or breaks its own internal logic.",
+    "low": "The concept is internally consistent and each element fits the others; a viewer can explain why the character exists in one sentence.",
+    "middle": "The concept has a noticeable inconsistency or an unexplained element, such as a mixed-up species or a costume detail that serves no purpose, but the overall idea still holds together.",
+    "high": "The concept is self-contradictory or nonsensical, with elements that cannot coexist or a premise that falls apart on any examination."
+   },
+   {
+    "name": "Lack of Strategic Thought",
+    "definition": "How poorly the mascot's design or behavior reflects deliberate planning about how it would be perceived and what it is for.",
+    "low": "The design shows clear purpose, such as a memorable identity suited to the team and audience, with evident planning behind it.",
+    "middle": "The design is serviceable but generic or reactive, showing some thought without a distinct purpose or without considering how it will land.",
+    "high": "The design shows no evident planning, being arbitrary, self-defeating, or likely to alienate or confuse the audience it is meant to entertain."
+   },
+   {
+    "name": "Embarrassment Potential",
+    "definition": "How likely the mascot is to make its own supporters or observers cringe through awkwardness, poor execution, or unintended absurdity.",
+    "low": "The mascot is presentable and would rarely draw cringing reactions from a neutral observer.",
+    "middle": "The mascot occasionally draws mild cringes or eye-rolls, such as a dated gag or a slightly odd look, but is not widely mocked.",
+    "high": "The mascot routinely produces cringing, facepalms, or widespread mockery because of its awkward look, behavior, or absurd premise."
+   },
+   {
+    "name": "Unforced Foolishness",
+    "definition": "How much of the mascot's silliness comes from avoidable choices rather than deliberate comedy, meaning it is foolish without any good reason.",
+    "low": "Any silliness is deliberate, clever, or charming, and the character avoids obvious self-inflicted mistakes.",
+    "middle": "Some foolishness is avoidable, such as a pointless gag or an unnecessary oddity, though much of the character is sound.",
+    "high": "The character is foolish through a string of avoidable decisions that serve no comedic or identity purpose, so the silliness appears careless rather than intended."
+   }
+  ],
+  "what_dumb_means": "A mascot is dumber the more its concept is incoherent, its design lacks strategic thought, it invites embarrassment, and its foolishness is unforced rather than intentional."
+ },
+ "valid": true
+}
