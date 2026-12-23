@@ -15,7 +15,7 @@ const CUTS: [string, number][] = [
   // 0: BYU beat Notre Dame. 28 to 24. So why did every AI put Notre Dame in the playoff, and leave BYU out?
   ["hook", 0], ["hScore", W(0, "28") - 2], ["hNd", W(0, "so") - 2], ["hOut", W(0, "and") - 2],
   // 1: Here's the rule. We erased every win over a team without a winning record. Every loss stays. 4 AI models picked the bracket, 3 tries each.
-  ["rule", A(1)], ["four", W(1, "4") - 2],
+  ["rHost", A(1)], ["rule", W(1, "we") - 2], ["four", W(1, "4") - 2],
   // 2: BYU went in at 10 and 2. 8 wins vanish. That leaves 2 and 2.
   ["byu", A(2)], ["byuW", W(2, "8") - 2], ["byuR", W(2, "that") - 2],
   // 3: Notre Dame went in at 11 and 1. 7 wins vanish. That leaves 4 and 1. And the one loss? BYU.
@@ -32,6 +32,7 @@ const SPECS: Record<string, Spec> = {
   hScore: (s, f) => SCREEN(s, f, SB(SCORE), W(0, "24")),
   hNd: (s, f) => COACH(s, f, FREEMAN, -6, "grin", -1, W(0, "playoff")),
   hOut: (s, f) => COACH(s, f, SITAKE, 6, "dazed", 1, W(0, "out")),
+  rHost: (s, f) => HOST(s, f, "ai:gpt", "smile", 1, W(1, "rule")),
   rule: (s, f) => BR(s, f, RULES(f >= Wn(1, "every", 2)), -1, W(1, "erased")),
   four: (s, f) => DESK(s, f, { "ai:claude": "smile", "ai:gpt": "set", "ai:grok": "smile", "ai:gemini": "set" }, 1, W(1, "4")),
   byu: (s, f) => COACH(s, f, SITAKE, 6, "neutral", 1, W(2, "10")),
@@ -41,7 +42,7 @@ const SPECS: Record<string, Spec> = {
   ndW: (s, f) => BR(s, f, NDWINS(cut(f, W(3, "7") + 2, 7, 3), f >= W(3, "7") + 23), -1, W(3, "vanish")),
   ndR: (s, f) => COACH(s, f, FREEMAN, -6, "smile", 1, W(3, "leaves")),
   ndL: (s, f) => SCREEN(s, f, SB(SCORE), W(3, "byu")),
-  full: (s, f) => BR(s, f, BOTH("full", "EVERY WIN COUNTED", "9 OF 12", "12 OF 12", f >= W(4, "9") ? 1 : 0, [1]), 1, W(4, "9")),
+  full: (s, f) => BR(s, f, BOTH("full", "EVERY WIN COUNTED", "9 OF 12", "12 OF 12", f >= W(4, "brackets") ? 2 : f >= W(4, "9") ? 1 : 0, [1]), 1, W(4, "9")),
   grok: (s, f) => HOST(s, f, "ai:grok", "set", 1, W(4, "grok")),
   grokQ: (s, f) => BR(s, f, GROKB, -1, W(4, "signature")),
   gone: (s, f) => SCREEN(s, f, SB(BOTH("gone", "EASY WINS ERASED", "0 OF 12", "12 OF 12", f >= W(5, "none") ? 1 : 0, [1])), W(5, "none")),
@@ -65,6 +66,6 @@ export const ITEMS = (): Item[] => ([
   { key: "t-grok", kind: "tag", text: "GROK 4.7, TRY 3", f0: Af("grok"), f1: B("grokQ"), y: 18.2, bg: AI_COL.grok },
   { key: "n4", kind: "stamp", text: "0 OF 12", f0: W(5, "first"), f1: B("not4"), y: 26, rot: -4, bg: "#d2262a", fg: "#ffffff", size: 128 },
   { key: "t-gpt", kind: "tag", text: "GPT-6.1 TERRA, TRY 3", f0: Af("gptQ"), f1: B("gptQ"), y: 18.2, bg: AI_COL.gpt },
-  { key: "e", kind: "pill", text: "2-2 OR 4-1", sub: "BYU or Notre Dame", f0: W(6, "head-to-head"), f1: B("end"), y: 25.5, size: 84 },
+  { key: "e", kind: "pill", text: "2-2 OR 4-1", sub: "BYU or Notre Dame", f0: Math.min(W(6, "head-to-head"), TOTAL - 130), f1: Math.min(B("end"), TOTAL - 98), y: 25.5, size: 84 },
 ] as Item[]).filter((i) => i.f1 > i.f0);
 export const CAPTION_MUTE: [number, number][] = [];
