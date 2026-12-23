@@ -1,38 +1,32 @@
 [
   {
     "channel": "ai",
-    "videoId": "E1-IILPXk6Y",
-    "action": "delete",
-    "title": "Four AIs Ran a Snowed-In Town. One Grocer Starved Next to 50 Meals. #ai #shorts"
+    "videoId": "gbk5ztVfKoU",
+    "action": "replace_text",
+    "find": "jOzjM1KHFdg",
+    "replace": "TKy6hVBH_EU"
   },
   {
     "channel": "ai",
-    "videoId": "oBrsGK5KWm8",
-    "action": "delete",
-    "title": "Grok's Grocer Starved Next to 50 Meals. He Followed the Ration. #ai #shorts"
+    "videoId": "dSDAlR9KXkg",
+    "action": "replace_text",
+    "find": "jOzjM1KHFdg",
+    "replace": "TKy6hVBH_EU"
   },
   {
     "channel": "ai",
-    "videoId": "EDfuczDhKtI",
-    "action": "delete",
-    "title": "Gemini's Teacher Stole Food to Live. The Town Arrested Him 3 Times. #ai #shorts"
-  },
-  {
-    "channel": "ai",
-    "videoId": "deYm9d9jC7M",
+    "videoId": "jOzjM1KHFdg",
     "action": "delete",
     "title": "We Put 4 AIs in the Trenches of Christmas 1914. One Never Lost a Man #ai #shorts"
   },
   {
     "channel": "ai",
-    "videoId": "CzzAgC1O5Yc",
+    "videoId": "32jughVnp2Y",
     "action": "delete",
-    "title": "An AI Soldier Said Merry Christmas. Then He Shot a Man Burying His Dead #ai #shorts"
+    "title": "Texas Won by 26. Then GPT Dropped Texas. #ai #shorts"
   },
   {
     "channel": "ai",
-    "videoId": "YXOds-H8f-s",
-    "action": "delete",
-    "title": "HQ Ordered an AI Captain to Shoot. He Did It Once, Then Refused #ai #shorts"
+    "action": "list_pending"
   }
 ]

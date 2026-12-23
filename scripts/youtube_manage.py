@@ -7,6 +7,8 @@ Reads manage.json: a list of actions, run in order:
       deletes the video, only if its current title matches exactly (guards against a wrong id)
   {"channel": ..., "videoId": "...", "action": "publish", "title": "<exact current title>"}
       makes a private or scheduled video public now (drops publishAt), only if its title matches exactly
+  {"channel": ..., "videoId": "...", "action": "private", "title": "<exact current title>"}
+      makes a video private now (public or scheduled), only if its title matches exactly
   {"channel": ..., "videoId": "...", "action": "schedule", "title": "<exact current title>", "publishAt": "2026-12-06T10:00:00-06:00"}
       moves a private (scheduled) video to a new publish time, only if its title matches exactly
   {"channel": ..., "videoId": "...", "action": "thumbnail", "title": "<exact current title>", "file": "thumbs/covers/<Name>.jpg"}
@@ -338,6 +340,18 @@ def main():
             yt.videos().update(part="status", body={"id": vid, "status": st}).execute()
             now = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
             say(f"- {vid} ({ch}): privacy now {now.get('privacyStatus')}, publish at {now.get('publishAt', 'none')}")
+        elif act == "private":
+            # takes a video private now (Daniel, Dec 22 2026: hide the public Dream episode until its fixed copy is up)
+            if sn["title"] != it.get("title"):
+                say(f"- {vid}: NOT made private, title is {sn['title']!r}, manage.json says {it.get('title')!r}"); failed = True; continue
+            cur = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
+            st = {k: cur[k] for k in ("license", "embeddable", "publicStatsViewable", "selfDeclaredMadeForKids", "containsSyntheticMedia") if k in cur}
+            if "selfDeclaredMadeForKids" not in st:
+                st["selfDeclaredMadeForKids"] = cur.get("madeForKids", False)
+            st["privacyStatus"] = "private"
+            yt.videos().update(part="status", body={"id": vid, "status": st}).execute()
+            now = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
+            say(f"- {vid} ({ch}): privacy was {cur.get('privacyStatus')}, now {now.get('privacyStatus')}")
         elif act == "schedule":
             # move a private (scheduled) video to a new publish time; never touches a public video
             # (the read-back right after the update can still show the old time: run it again to see the new one)

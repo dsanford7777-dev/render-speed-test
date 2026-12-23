@@ -35,12 +35,18 @@ export const score = (utah: { ai: string; pts: number | null }, miami: { ai: str
     rows.forEach(([tm, label, r], i) => { const t = teamKit(tm), y = 215 + i * 345;
       if (i === hi) { g.fillStyle = HI; g.fillRect(22, y - 14, 836, 330); }
       g.fillStyle = t.col; g.fillRect(40, y, 800, 300); g.fillStyle = t.alt === t.col ? t.fg : t.alt; g.fillRect(40, y + 272, 800, 28);
-      g.fillStyle = t.fg; g.textAlign = "left"; g.textBaseline = "middle"; fit(g, label, 76, 560); g.fillText(label, 70, y + 80);
-      // the coach: the AI's name on its own colour
-      const ai = AI_NAME[r.ai] ?? r.ai.toUpperCase(); g.font = `900 52px ${SANS}`; const w = g.measureText(ai).width;
-      g.fillStyle = AI_COL[r.ai] ?? INK; g.fillRect(70, y + 150, w + 210, 84); g.strokeStyle = "#ffffff"; g.lineWidth = 5; g.strokeRect(70, y + 150, w + 210, 84);
-      g.fillStyle = "#ffffff"; g.font = `700 34px ${SANS}`; g.fillText("COACH", 88, y + 193); g.font = `900 52px ${SANS}`; g.fillText(ai, 88 + 120, y + 193);
-      if (r.pts !== null) { g.fillStyle = t.fg; g.textAlign = "right"; g.font = `900 190px ${SANS}`; g.fillText(String(r.pts), 815, y + 150); } });
+      // the score first, so the team's name is fitted to the room left of it (Dec 22: "2017 ALABAMA" ran under "15")
+      let scoreW = 0;
+      if (r.pts !== null) { g.font = `900 170px ${SANS}`; scoreW = g.measureText(String(r.pts)).width;
+        g.fillStyle = t.fg; g.textAlign = "right"; g.textBaseline = "middle"; g.fillText(String(r.pts), 815, y + 150); }
+      g.fillStyle = t.fg; g.textAlign = "left"; g.textBaseline = "middle"; fit(g, label, 76, scoreW ? 815 - scoreW - 40 - 70 : 740); g.fillText(label, 70, y + 80);
+      // the coach: "COACH" then the AI's name on its own colour, each placed by its measured width (Dec 22: they ran together)
+      const ai = AI_NAME[r.ai] ?? r.ai.toUpperCase(), roomW = (scoreW ? 815 - scoreW - 40 : 800) - 70;
+      g.font = `700 34px ${SANS}`; const cw = g.measureText("COACH").width;
+      const az = fit(g, ai, 52, Math.max(80, roomW - cw - 18 - 18 - 24)), w = g.measureText(ai).width, boxW = 18 + cw + 18 + w + 24;
+      g.fillStyle = AI_COL[r.ai] ?? INK; g.fillRect(70, y + 150, boxW, 84); g.strokeStyle = "#ffffff"; g.lineWidth = 5; g.strokeRect(70, y + 150, boxW, 84);
+      g.fillStyle = "#ffffff"; g.textAlign = "left"; g.font = `700 34px ${SANS}`; g.fillText("COACH", 88, y + 193);
+      g.font = `900 ${az}px ${SANS}`; g.fillText(ai, 88 + cw + 18, y + 193); });
     g.fillStyle = INK; g.textAlign = "center"; g.textBaseline = "middle"; fit(g, note, 96, 780); g.fillText(note, 440, 1000); }) };
 };
 
@@ -51,7 +57,7 @@ export const tally = (key: string, title: string, rows: [string, string, string]
     rows.forEach(([l, v, c], i) => { const y = y0 + i * dy, h = dy - 26;
       if (hi.includes(i)) { g.fillStyle = HI; g.fillRect(24, y + 2, 832, h + 22); }
       g.fillStyle = c; g.fillRect(44, y + 13, 330, h); g.fillStyle = "#ffffff"; g.textAlign = "center"; g.textBaseline = "middle"; fit(g, l, Math.min(84, h * 0.62), 300); g.fillText(l, 209, y + 13 + h / 2 + 3);
-      g.fillStyle = INK; fit(g, v, Math.min(104, h * 0.8), 450); g.fillText(v, 615, y + 13 + h / 2 + 3); }); }) });
+      g.fillStyle = INK; fit(g, v, Math.min(104, h * 0.8), 410); g.fillText(v, 622, y + 13 + h / 2 + 3); }); }) });
 
 /** the analyst desk's front plate: plain (its own words would sit right under the captions) */
 export const DESK_PLATE: Board = { key: "deskplain", tex: () => ctex("fiestaDeskPlate", 1024, 144, (g) => { g.fillStyle = INK; g.fillRect(0, 0, 1024, 144); g.fillStyle = "#be0000"; g.fillRect(0, 118, 1024, 26); }) };
