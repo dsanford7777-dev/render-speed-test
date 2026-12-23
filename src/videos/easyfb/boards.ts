@@ -33,6 +33,11 @@ const BYUW: Win[] = [["Utah Tech", "63-7", false], ["Arizona", "28-17", true], [
 export const UTAHW = (cut: number, mark = false): BoardSpec => ({ kind: "wins", key: "utah", title: "UTAH'S 13 WINS", col: RED, wins: UTAH, cut, mark: mark ? ["Houston", "BYU", "Arizona", "Texas Tech"] : [] });
 export const BYUWINS = (cut: number, mark: string[] = []): BoardSpec => ({ kind: "wins", key: "byu", title: "BYU'S 10 WINS", col: "#002e5d", wins: BYUW, cut, mark });
 
+/** Liberty's 11 wins; kept: Middle Tennessee (7-5) */
+const LIB: Win[] = [["Gardner-Webb", "24-23", false], ["Ball State", "51-15", false], ["Coastal Carolina", "34-17", false], ["Delaware", "30-14", false], ["Sam Houston", "35-3", false], ["Kennesaw State", "34-6", false],
+  ["Florida International", "49-10", false], ["New Mexico State", "30-14", false], ["Middle Tennessee", "28-23", true], ["Western Kentucky", "45-14", false], ["Missouri State", "52-29", false]];
+export const LIBW = (cut: number): BoardSpec => ({ kind: "wins", key: "lib", title: "LIBERTY'S 11 WINS", col: "#0a254e", wins: LIB, cut, mark: cut >= 10 ? ["Middle Tennessee"] : [] });
+
 /** the rule: experiments/cfp/prompt-easywins.md */
 export const RULE1 = (b: boolean) => page("rule1", "THE RULE", ["NO WINNING RECORD?", "WIN ERASED", "LOWER DIVISION?", "WIN ERASED"], b ? [3] : [1], RED);
 export const RULE2 = (hi: number[]) => page("rule2", "WHAT THEY SAW", ["EVERY LOSS", "NO RANKINGS", "NO POLLS"], hi, NAVY);
@@ -46,5 +51,4 @@ export const GROKQ = (hi: number[]) => page("grokq", "GROK'S REASON", ["\"SEVEN 
 export const SMALL = (both: boolean) => count("small", "GROK: SMALL CONF.", "5 TEAMS", "0 TEAMS", both, TOWN.grok.col);
 /** Oklahoma's wins (season-2026/games.csv) */
 export const OUW = (n: number) => page("ouw" + n, "OKLAHOMA BEAT", ["TEXAS 27-24", "FLORIDA 23-7", "OLE MISS 24-17"].map((l, i) => (i < n ? l : "")), [], "#841617");
-export const ORUSC = (both: boolean) => page("orusc" + (both ? 2 : 1), "HOW MANY OF 12?", ["OREGON:", "2 TO 8", "USC:", both ? "1 TO 8" : ""], both ? [3] : [1], NAVY);
 export const HALF = (both: boolean) => page("half" + (both ? 2 : 1), "UTAH, NOW", ["1 SEED:", "0 OF 12", "IN THE FIELD:", both ? "12 OF 12" : ""], both ? [3] : [1], RED);

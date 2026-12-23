@@ -4,7 +4,7 @@ import { FPS, SEG_TIMES, TOTAL, wordAt, words } from "./timeline";
 import { makeStory, cuesFor, bracket, rows, desk, host, coach, coaches, screen, hostsInTurn, Item, Spec, Vid } from "../easyfb/kit";
 import { asBoard as SB } from "../easyfb/bracket";
 import { AI_COL } from "../easyfb/paint";
-import { bk, count, UTAHW, BYUWINS, RULE1, RULE2, TRIES, FIRST, CHAMP, GROKQ, SMALL, OUW, ORUSC, HALF, RED, GA } from "../easyfb/boards";
+import { bk, count, UTAHW, BYUWINS, LIBW, RULE1, RULE2, TRIES, FIRST, CHAMP, GROKQ, SMALL, OUW, HALF, RED, GA } from "../easyfb/boards";
 
 const VID: Vid = { name: "EasyWins", teams: ["Utah", "Georgia"] };
 const { A, W, Wn } = cuesFor(SEG_TIMES, FPS, wordAt, words);
@@ -18,7 +18,7 @@ const CUTS: [string, number][] = [
   // 0: Fans keep telling us that winning doesn't count if you play terrible teams. So we erased every easy win, and asked 4 AI models to pick the playoff again. Last time, all 4 had unbeaten Utah first. This time, none of them did.
   ["hook", 0], ["hErase", W(0, "so") - 2], ["hFour", W(0, "asked") - 2], ["hLast", W(0, "last") - 2], ["hNone", W(0, "this") - 2],
   // 1: Here's the rule. Beat a team without a winning record, or a team from a lower division, and that win is gone. Every loss stays. No rankings. No polls. Claude, GPT, Grok and Gemini got 3 tries each, the same as in our no-rankings bracket.
-  ["rule", A(1)], ["rSaw", W(1, "every") - 2], ["rFour", W(1, "claude") - 2], ["rTries", W(1, "3") - 2],
+  ["rHost", A(1)], ["rule", W(1, "beat") - 2], ["rSaw", W(1, "every") - 2], ["rFour", W(1, "claude") - 2], ["rTries", W(1, "3") - 2],
   // 2: So, Utah. 13 and 0 becomes 4 and 0. 9 wins, gone. Before, Utah was the 1 seed in all 12 brackets. Now, in none.
   ["utah", A(2)], ["uWins", W(2, "9") - 2], ["uSeed", W(2, "before") - 2],
   // 3: Georgia moved up. 12 and 1 becomes 6 and 1, and that was good for the top seed in 11 of 12. And the title? Before, Utah and Georgia split it, 6 and 6. Now, every AI picks Georgia, every time.
@@ -30,7 +30,7 @@ const CUTS: [string, number][] = [
   // 6: But the biggest loser is BYU. 10 and 2 becomes 2 and 2. It was in 9 of 12 brackets. Now, zero. And one of the 2 wins it kept was over Notre Dame, who made all 12.
   ["byu", A(6)], ["bIn", W(6, "it") - 2], ["bWins", W(6, "one") - 6], ["bNd", W(6, "who") - 2],
   // 7: The small conferences got hit too. Grok's old bracket had 5 of their teams in a row, seeds 6 through 10. Liberty was the 6 seed, at 11 and 2. Take out the easy wins, and Liberty is 1 and 2. Grok cut all 5.
-  ["small", A(7)], ["sRow", W(7, "had") - 2], ["sLib", W(7, "liberty") - 2], ["sCut", W(7, "cut") - 8],
+  ["small", A(7)], ["sRow", W(7, "had") - 2], ["sLib", W(7, "liberty") - 2], ["sErase", W(7, "take") - 2], ["sOne", Wn(7, "liberty", 2) - 2], ["sCut", W(7, "cut") - 8],
   // 8: So who got in? Oklahoma. 4 losses, and not one bracket before. Now, 7 of 12. It still had wins over Texas, Florida and Ole Miss.
   ["okla", A(8)], ["oIn", W(8, "not") - 2], ["oWins", W(8, "it") - 2],
   // 9: Oregon has 4 losses too. It went from 2 brackets to 8. USC went from 1 to 8.
@@ -52,6 +52,7 @@ const SPECS: Record<string, Spec> = {
   hLast: (s, f) => SCREEN(s, f, SB(FIRST(cut(f, W(0, "all"), 4, 6))), W(0, "utah")),
   hNone: (s, f) => COACH(s, f, SCALLEY, -6, "dazed", 1, W(0, "none")),
 
+  rHost: (s, f) => HOST(s, f, "ai:gpt", "smile", 1, W(1, "rule")),
   rule: (s, f) => BR(s, f, RULE1(f >= W(1, "lower")), -1, W(1, "gone")),
   rSaw: (s, f) => SCREEN(s, f, SB(RULE2(f >= W(1, "polls") ? [2] : f >= W(1, "rankings") ? [1] : [0])), W(1, "loss")),
   rFour: (s, f) => DESK(s, f, { "ai:claude": "smile", "ai:gpt": "set", "ai:grok": "smile", "ai:gemini": "set" }, 1, W(1, "claude")),
@@ -69,7 +70,7 @@ const SPECS: Record<string, Spec> = {
   grok: (s, f) => HOST(s, f, "ai:grok", "stern", 1, W(4, "closest")),
   kTwo: (s, f) => COACHES(s, f, [SARK, "set"], [SCALLEY, "set"], 1, W(4, "utah")),
   kSeed: (s, f) => ROWS(s, f, bk("grok", "now", f >= W(4, "texas") ? [2] : []), 1, 4, -1, W(4, "2")),
-  kWhy: (s, f) => BR(s, f, GROKQ([]), 1, W(4, "outweighed")),
+  kWhy: (s, f) => BR(s, f, GROKQ(f >= W(4, "shorter") ? [3, 4] : f >= W(4, "utah's") ? [2] : [0, 1]), 1, W(4, "outweighed")),
 
   claude: (s, f) => HOST(s, f, "ai:claude", "set", -1, W(5, "further")),
   cRows: (s, f) => ROWS(s, f, bk("claude", "now", f >= W(5, "behind") ? [5, 6] : f >= W(5, "utah") ? [6] : []), 1, 6, 1, W(5, "sixth")),
@@ -82,7 +83,9 @@ const SPECS: Record<string, Spec> = {
 
   small: (s, f) => HOST(s, f, "ai:grok", "set", -1, W(7, "hit")),
   sRow: (s, f) => ROWS(s, f, bk("grok", "before", [6, 7, 8, 9, 10]), 6, 10, 1, W(7, "seeds")),
-  sLib: (s, f) => COACH(s, f, CHADWELL, 6, f >= Wn(7, "liberty", 2) ? "dazed" : "smile", 1, Wn(7, "liberty", 2)),
+  sLib: (s, f) => COACH(s, f, CHADWELL, 6, "smile", 1, W(7, "11")),
+  sErase: (s, f) => BR(s, f, LIBW(cut(f, W(7, "take") + 4, 10, 2)), -1, W(7, "easy")),
+  sOne: (s, f) => COACH(s, f, CHADWELL, 6, "dazed", -1, W(7, "1")),
   sCut: (s, f) => SCREEN(s, f, SB(SMALL(f >= W(7, "cut"))), W(7, "cut")),
 
   okla: (s, f) => COACH(s, f, OU, -6, "grin", -1, W(8, "oklahoma")),
@@ -90,7 +93,7 @@ const SPECS: Record<string, Spec> = {
   oWins: (s, f) => SCREEN(s, f, SB(OUW(f >= W(8, "ole") ? 3 : f >= W(8, "florida") ? 2 : f >= W(8, "texas") ? 1 : 0)), W(8, "texas")),
 
   ore: (s, f) => COACH(s, f, ORE, 6, "smile", 1, W(9, "4")),
-  orNum: (s, f) => BR(s, f, ORUSC(false), -1, W(9, "8")),
+  orNum: (s, f) => BR(s, f, count("orin", "OREGON, IN FIELD", "2 OF 12", "8 OF 12", f >= W(9, "8"), "#154733"), -1, W(9, "8")),
   usc: (s, f) => COACH(s, f, RILEY, -6, "grin", -1, Wn(9, "8", 2)),
 
   bama: (s, f) => COACH(s, f, DEBOER, 6, f >= W(10, "becomes") ? "dazed" : "neutral", 1, W(10, "becomes")),
@@ -115,23 +118,24 @@ export const ITEMS = (): Item[] => ([
   { key: "h-13", kind: "pill", text: "13-0", sub: "Utah", f0: 6, f1: B("hook"), y: 24.5, size: 104 },
   { key: "h-four", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: Af("hFour"), f1: B("hFour"), y: 18.6 },
   { key: "h-none", kind: "stamp", text: "0 OF 4", f0: W(0, "none"), f1: B("hNone"), y: 25, rot: -4, bg: "#d2262a", fg: "#ffffff", size: 150 },
-  { key: "r-four", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: Af("rFour"), f1: B("rFour"), y: 18.6 },
+  { key: "r-four", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: Af("rFour"), f1: B("rFour"), y: 33.5 },
   ...rec("u", "utah", "Utah", "13-0", "4-0", W(2, "utah"), W(2, "becomes")),
   ...rec("g", "ga", "Georgia", "12-1", "6-1", W(3, "georgia"), W(3, "becomes")),
-  { key: "g-all", kind: "pill", text: "12 OF 12", sub: "Georgia wins it all", f0: W(3, "every"), f1: B("gAll"), y: 22, size: 96 },
+  { key: "g-all", kind: "pill", text: "12 OF 12", sub: "Georgia wins it all", f0: W(3, "every"), f1: B("gAll"), y: 29.5, size: 96 },
   { key: "t-grok", kind: "tag", text: "GROK 4.7", f0: Af("grok"), f1: B("kWhy"), y: 18.2, bg: AI_COL.grok },
   { key: "k-rec", kind: "pill", text: "10-3 OR 13-0", sub: "Texas or Utah", f0: W(4, "utah"), f1: B("kTwo"), y: 25.5, size: 84 },
   { key: "t-claude", kind: "tag", text: "CLAUDE HAIKU 5.5", f0: Af("claude"), f1: B("cBye"), y: 18.2, bg: AI_COL.claude },
   { key: "c-bye", kind: "stamp", text: "NO BYE", f0: W(5, "week"), f1: B("cBye"), y: 26, rot: -4, bg: "#d2262a", fg: "#ffffff", size: 150 },
   ...rec("b", "byu", "BYU", "10-2", "2-2", W(6, "byu"), W(6, "becomes")),
   { key: "b-nd", kind: "pill", text: "12 OF 12", sub: "Notre Dame, in the field", f0: Af("bNd") + 2, f1: B("bNd"), y: 24.5, size: 96 },
-  { key: "t-grok2", kind: "tag", text: "GROK 4.7", f0: Af("small"), f1: B("sRow"), y: 18.2, bg: AI_COL.grok },
-  ...rec("l", "sLib", "Liberty", "11-2", "1-2", Af("sLib") + 2, Wn(7, "liberty", 2)),
+  { key: "t-grok2", kind: "tag", text: "GROK 4.7", f0: Af("small"), f1: B("small"), y: 18.2, bg: AI_COL.grok },
+  { key: "l-a", kind: "pill", text: "11-2", sub: "Liberty", f0: Af("sLib") + 2, f1: B("sLib"), y: 24.5, size: 104 },
+  { key: "l-b", kind: "pill", text: "1-2", sub: "easy wins erased", f0: Af("sOne") + 2, f1: B("sOne"), y: 24.5, size: 104 },
   { key: "o-rec", kind: "pill", text: "8-4", sub: "Oklahoma", f0: W(8, "oklahoma"), f1: B("okla"), y: 24.5, size: 104 },
   { key: "or-rec", kind: "pill", text: "8-4", sub: "Oregon", f0: W(9, "oregon"), f1: B("ore"), y: 24.5, size: 104 },
   { key: "sc-n", kind: "pill", text: "1 TO 8", sub: "USC, of 12 brackets", f0: W(9, "usc"), f1: B("usc"), y: 24.5, size: 96 },
   ...rec("a", "bama", "Alabama", "9-3", "3-3", W(10, "alabama"), W(10, "becomes")),
-  { key: "f-half", kind: "stamp", text: "HALF RIGHT", f0: W(11, "half"), f1: B("fans"), y: 23, rot: -4, bg: "#e0a020", fg: "#120c16", size: 110 },
+  { key: "f-half", kind: "stamp", text: "HALF RIGHT", f0: W(11, "half"), f1: B("fans"), y: 29, rot: -4, bg: "#e0a020", fg: "#120c16", size: 110 },
   { key: "w-rec", kind: "pill", text: "UTAH OR GEORGIA", sub: "who earned the 1 seed?", f0: W(12, "1"), f1: B("who"), y: 25.5, size: 72 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   .map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.size }));
