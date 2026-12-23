@@ -93,7 +93,7 @@ const SPECS: Record<string, Spec> = {
   xBoard: (s, f) => BR(s, f, page("defense", "THE DEFENSE", ["NAMED FOR", "THE WOLFPACK", "A FAN GROUP"], [1], "#b3132b"), 1, W(12, "own")),
   xGem: (s, f) => HOST(s, f, "ai:gemini", "smile", -1, W(12, "called")),
   nBoard: (s, f) => SCREEN(s, f, SB(page("none", "NO MASCOT", ["PACKERS", "GIANTS", "JETS", "CHARGERS"], f >= W(13, "chargers") ? [0, 1, 2, 3] : f >= W(13, "jets") ? [2] : f >= W(13, "giants") ? [1] : [0], NAVY)), W(13, "no")),
-  nVote: (s, f) => BR(s, f, page("vote", "NO MASCOT IS...", [f >= W(13, "claude") - 3 ? "CLAUDE: SMARTER" : "", f >= W(13, "gpt") - 3 ? "GPT: SMARTER" : "", f >= W(13, "gemini") - 3 ? "GEMINI: SMARTER" : ""], f >= W(13, "yes") - 3 ? [0, 1, 2] : [], NAVY), -1, W(13, "yes")),
+  nVote: (s, f) => BR(s, f, f >= W(13, "yes") - 3 ? page("vote2", "NO MASCOT IS...", ["CLAUDE: SMARTER", "GPT: SMARTER", "GEMINI: SMARTER"], [0, 1, 2], NAVY) : page("vote", "NO MASCOT IS...", ["CLAUDE: ?", "GPT: ?", "GEMINI: ?"], [], NAVY), -1, W(13, "yes")),
   nGrok: (s, f) => HOST(s, f, "ai:grok", "stern", 1, W(13, "dumber")),
   zDesk: (s, f) => DESK(s, f, { "ai:claude": "grin", "ai:gpt": "smile", "ai:grok": "grin", "ai:gemini": "smile" }, -1, W(14, "dolphin")),
 };
