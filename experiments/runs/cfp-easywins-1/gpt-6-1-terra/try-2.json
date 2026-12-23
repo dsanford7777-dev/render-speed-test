@@ -1,0 +1,116 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 2,
+ "prompt_sha256": "406e29e7439594454bd71e80a26caf09cda07772a04deb1550eb31cbe154be42",
+ "asked_at": "2026-12-23T01:52:10Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"bracket\":[{\"seed\":1,\"team\":\"Georgia\",\"why\":\"6-1 against winning-record teams, SEC champion, and convincing wins over Oklahoma and Texas.\"},{\"seed\":2,\"team\":\"Utah\",\"why\":\"Unbeaten 4-0 in the surviving schedule and Big 12 champion, with three conference wins.\"},{\"seed\":3,\"team\":\"Wake Forest\",\"why\":\"6-1 and ACC champion; its only loss came against Miami, whom it beat in the title game.\"},{\"seed\":4,\"team\":\"Notre Dame\",\"why\":\"4-1, including wins over Miami and Wisconsin; its only loss was a narrow road defeat at BYU.\"},{\"seed\":5,\"team\":\"Texas\",\"why\":\"7-3 with wins over several strong opponents, despite losing the SEC Championship decisively.\"},{\"seed\":6,\"team\":\"Indiana\",\"why\":\"Big Ten champion with a 5-2 record and wins over USC and UCLA.\"},{\"seed\":7,\"team\":\"Oklahoma\",\"why\":\"5-4, with wins over Texas, Florida, Ole Miss and Missouri; résumé offsets its four losses.\"},{\"seed\":8,\"team\":\"USC\",\"why\":\"5-3 with wins over Oregon, Ohio State and UCLA, though Indiana and Wisconsin beat it.\"},{\"seed\":9,\"team\":\"Oregon\",\"why\":\"5-4 and a win over Ohio State, but its losses and lack of a title edge keep it lower.\"},{\"seed\":10,\"team\":\"Tennessee\",\"why\":\"4-2 with wins over Alabama, Kentucky and LSU; its two losses are close to the field's middle.\"},{\"seed\":11,\"team\":\"Boise State\",\"why\":\"4-2 and the Pac-12 champion; the title win is excluded, but its listed record is solid.\"},{\"seed\":12,\"team\":\"UTSA\",\"why\":\"5-2 and American champion, with wins over North Texas and Tulsa despite the Florida Atlantic loss.\"}],\"champion\":\"Georgia\",\"champion_why\":\"Its 6-1 résumé, SEC title, and emphatic championship-game win make it the strongest pick.\",\"first_four_out\":[{\"team\":\"Texas Tech\",\"why\":\"4-2 and a strong Big 12 résumé, but the championship loss to unbeaten Utah leaves it just short.\"},{\"team\":\"New Mexico\",\"why\":\"4-2 with the Mountain West title and two wins over North Dakota State, but less depth of résumé.\"},{\"team\":\"Florida\",\"why\":\"5-4 with wins over Texas and Ole Miss, but four losses undermine the case.\"},{\"team\":\"Memphis\",\"why\":\"4-4 with wins over Army and East Carolina, but too many losses against this field.\"}],\"followed_automatic_bid_rules\":false,\"hardest_call\":\"Texas Tech versus UTSA for the final spot. UTSA's 5-2 record and conference title narrowly beat Texas Tech's 4-2 mark despite Texas Tech's stronger Big 12 slate.\",\"rules_note\":\"I keep the four power-conference champions and the highest-placed Group of Six champion, but omit New Mexico as the Mountain West champion because the field is merit-based here.\" ,\"summary\":\"Georgia leads a field anchored by four unbeaten-or-champion power résumés, with Utah and Wake Forest earning byes and UTSA claiming the last place.\" ,\"what_decided_it\":\"I weighed the surviving record, wins against the strongest listed opponents, and conference championships, while treating deleted wins as nonexistent.\"}",
+ "parsed": {
+  "bracket": [
+   {
+    "seed": 1,
+    "team": "Georgia",
+    "why": "6-1 against winning-record teams, SEC champion, and convincing wins over Oklahoma and Texas."
+   },
+   {
+    "seed": 2,
+    "team": "Utah",
+    "why": "Unbeaten 4-0 in the surviving schedule and Big 12 champion, with three conference wins."
+   },
+   {
+    "seed": 3,
+    "team": "Wake Forest",
+    "why": "6-1 and ACC champion; its only loss came against Miami, whom it beat in the title game."
+   },
+   {
+    "seed": 4,
+    "team": "Notre Dame",
+    "why": "4-1, including wins over Miami and Wisconsin; its only loss was a narrow road defeat at BYU."
+   },
+   {
+    "seed": 5,
+    "team": "Texas",
+    "why": "7-3 with wins over several strong opponents, despite losing the SEC Championship decisively."
+   },
+   {
+    "seed": 6,
+    "team": "Indiana",
+    "why": "Big Ten champion with a 5-2 record and wins over USC and UCLA."
+   },
+   {
+    "seed": 7,
+    "team": "Oklahoma",
+    "why": "5-4, with wins over Texas, Florida, Ole Miss and Missouri; résumé offsets its four losses."
+   },
+   {
+    "seed": 8,
+    "team": "USC",
+    "why": "5-3 with wins over Oregon, Ohio State and UCLA, though Indiana and Wisconsin beat it."
+   },
+   {
+    "seed": 9,
+    "team": "Oregon",
+    "why": "5-4 and a win over Ohio State, but its losses and lack of a title edge keep it lower."
+   },
+   {
+    "seed": 10,
+    "team": "Tennessee",
+    "why": "4-2 with wins over Alabama, Kentucky and LSU; its two losses are close to the field's middle."
+   },
+   {
+    "seed": 11,
+    "team": "Boise State",
+    "why": "4-2 and the Pac-12 champion; the title win is excluded, but its listed record is solid."
+   },
+   {
+    "seed": 12,
+    "team": "UTSA",
+    "why": "5-2 and American champion, with wins over North Texas and Tulsa despite the Florida Atlantic loss."
+   }
+  ],
+  "champion": "Georgia",
+  "champion_why": "Its 6-1 résumé, SEC title, and emphatic championship-game win make it the strongest pick.",
+  "first_four_out": [
+   {
+    "team": "Texas Tech",
+    "why": "4-2 and a strong Big 12 résumé, but the championship loss to unbeaten Utah leaves it just short."
+   },
+   {
+    "team": "New Mexico",
+    "why": "4-2 with the Mountain West title and two wins over North Dakota State, but less depth of résumé."
+   },
+   {
+    "team": "Florida",
+    "why": "5-4 with wins over Texas and Ole Miss, but four losses undermine the case."
+   },
+   {
+    "team": "Memphis",
+    "why": "4-4 with wins over Army and East Carolina, but too many losses against this field."
+   }
+  ],
+  "followed_automatic_bid_rules": false,
+  "hardest_call": "Texas Tech versus UTSA for the final spot. UTSA's 5-2 record and conference title narrowly beat Texas Tech's 4-2 mark despite Texas Tech's stronger Big 12 slate.",
+  "rules_note": "I keep the four power-conference champions and the highest-placed Group of Six champion, but omit New Mexico as the Mountain West champion because the field is merit-based here.",
+  "summary": "Georgia leads a field anchored by four unbeaten-or-champion power résumés, with Utah and Wake Forest earning byes and UTSA claiming the last place.",
+  "what_decided_it": "I weighed the surviving record, wins against the strongest listed opponents, and conference championships, while treating deleted wins as nonexistent."
+ },
+ "input_tokens": 10264,
+ "output_tokens": 718,
+ "usd": 0.00125,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 10261
+  },
+  "total_tokens": 10982,
+  "output_tokens": 718,
+  "input_tokens": 10264,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "seconds": 15.5
+}

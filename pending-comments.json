@@ -22,27 +22,6 @@
   },
   {
     "channel": "ai",
-    "videoId": "wdVxyYqY-HY",
-    "release": "DreamLead-20261220-0852-mix",
-    "publishAt": "2026-12-22T22:00:00Z",
-    "comment": "Should Gemini have kept running?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "wCB3KfVVino",
-    "release": "DreamWall-20261220-0852-mix",
-    "publishAt": "2026-12-23T01:00:00Z",
-    "comment": "Was running the right call?"
-  },
-  {
-    "channel": "shorts",
-    "videoId": "z7pr-zcdnyM",
-    "release": "Flyer-20261221-0922",
-    "publishAt": "2026-12-22T16:00:00Z",
-    "comment": "Should a contract get to decide who flew first?"
-  },
-  {
-    "channel": "ai",
     "videoId": "-PjkD-F9XFU",
     "release": "SecLong-20261222-0233",
     "publishAt": "2026-12-27T18:00:00Z",
@@ -85,34 +64,6 @@
   },
   {
     "channel": "ai",
-    "videoId": "dS6b7hcbzqI",
-    "release": "Fiesta-20261222-0116",
-    "publishAt": "2026-12-30T16:00:00Z",
-    "comment": "Utah or Miami tonight?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "nt3_6kiP0Fs",
-    "release": "FiestaGrok-20261220-0804",
-    "publishAt": "2026-12-30T22:00:00Z",
-    "comment": "Go for it on 4th and 10, or punt?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "n5huzXZpHnk",
-    "release": "FiestaGem-20261220-0808",
-    "publishAt": "2026-12-31T01:00:00Z",
-    "comment": "Onside kick or kick it deep?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "GhNr5GvzRlU",
-    "release": "Dream-20261222-0128-nospot",
-    "publishAt": "2026-12-22T16:00:00Z",
-    "comment": "Which college team should play which NFL team next?"
-  },
-  {
-    "channel": "ai",
     "videoId": "WaS3oG7g4nE",
     "release": "Buffalo-20261222-0130-nospot",
     "publishAt": "2026-12-23T16:00:00Z",
@@ -131,13 +82,6 @@
     "release": "BufTeacher-20261221-0845-mix",
     "publishAt": "2026-12-24T01:00:00Z",
     "comment": "He was told the rules and he broke them anyway, to eat. Who failed him?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "jOzjM1KHFdg",
-    "release": "Truce-20261222-0134-nospot",
-    "publishAt": "2026-12-24T16:00:00Z",
-    "comment": "Who do you want in command?"
   },
   {
     "channel": "ai",
@@ -236,5 +180,40 @@
     "release": "HungerGus-20261222-0203-mix",
     "publishAt": "2027-01-28T01:00:00Z",
     "comment": "With nobody watching, would you have done it?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "k7y4dbNhHfM",
+    "release": "Fiesta-20261222-1837",
+    "publishAt": "2026-12-30T16:00:00Z",
+    "comment": "Utah or Miami tonight?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "A5iMLOs-bJY",
+    "release": "FiestaGrok-20261222-1843",
+    "publishAt": "2026-12-30T22:00:00Z",
+    "comment": "Go for it on 4th and 10, or punt?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "I3WamzbDDB4",
+    "release": "FiestaGem-20261222-1828",
+    "publishAt": "2026-12-31T01:00:00Z",
+    "comment": "Onside kick or kick it deep?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "TKy6hVBH_EU",
+    "release": "Truce-20261223-0049-mix",
+    "publishAt": "2026-12-24T16:00:00Z",
+    "comment": "Who do you want in command?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "zCn3qPTvpX4",
+    "release": "RepickGpt-20261223-0049-mix",
+    "publishAt": "2026-12-29T22:00:00Z",
+    "comment": "Was GPT right to switch?"
   }
 ]
