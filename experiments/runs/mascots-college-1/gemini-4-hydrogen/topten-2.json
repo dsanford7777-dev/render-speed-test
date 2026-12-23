@@ -1,0 +1,181 @@
+{
+ "round": "topten",
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 2,
+ "prompt": "Below are your rulebook and a list of college football mascots with short descriptions. No photos are supplied.\nUsing your rulebook, pick the ten dumbest mascots. Judge the mascot, not the team.\nReply with ONE JSON object and nothing else. \"scores\" holds your four category scores (whole numbers, 0 to 10) in the rulebook's order:\n{\"top_ten\": [{\"id\": \"...\", \"scores\": [a, b, c, d], \"why\": \"<at most 25 words>\"}, ... exactly 10, dumbest first], \"number_one_case\": \"<two sentences>\", \"hardest_to_leave_out\": {\"id\": \"<an id not in your ten>\", \"why\": \"<one sentence>\"}}\n\nRULEBOOK\n1. Intimidation Failure: This measures how poorly the mascot's core concept inspires fear, respect, or competitive intensity.\n   0-3: 0-3: Clearly fierce, powerful, or imposing in a way that naturally fits an athletic rivalry.\n   4-6: 4-6: Mildly awkward or only intimidating in very specific, unlikely contexts.\n   7-10: 7-10: Completely harmless, silly, or actively pathetic as a symbol of athletic dominance.\n2. Conceptual Absurdity: This evaluates how nonsensical, arbitrary, or bizarre the mascot's premise is.\n   0-3: 0-3: A straightforward, logical, and easily understood creature, object, or figure.\n   4-6: 4-6: Slightly odd or requiring a brief explanation to understand why it exists.\n   7-10: 7-10: Utterly baffling, contradictory, or seemingly chosen at random with no coherent logic.\n3. Costume Ridiculousness: This assesses how foolish, awkward, or unintentionally comical the mascot looks in its visual form.\n   0-3: 0-3: Sleek, well-proportioned, and visually cohesive without looking goofy.\n   4-6: 4-6: Somewhat clunky, dated, or mildly comical in its proportions or facial expression.\n   7-10: 7-10: Grotesquely disproportionate, poorly constructed, or hilariously inept in appearance.\n4. Action Incompetence: This scores how useless or counterproductive the mascot would be if it actually tried to play football.\n   0-3: 0-3: Physically capable, agile, or strong enough to plausibly contribute on the field.\n   4-6: 4-6: Limited by its anatomy or nature, able to perform only basic athletic tasks poorly.\n   7-10: 7-10: Completely immobile, fragile, or lacking any physical traits useful for sport.\n\nMASCOTS (id: team, nickname; mascot; description)\n[eastern_michigan] Eastern Michigan Eagles; Swoop; A green and white eagle.\n[rutgers] Rutgers Scarlet Knights; The Scarlet Knight; A knight in armor and scarlet. A rider in armor has also appeared on a live horse.\n[nevada] Nevada Wolf Pack; Alphie, Wolfie Jr. and Luna; A family of wolves.\n[arizona] Arizona Wildcats; Wilbur and Wilma; A pair of married wildcats. Wilbur wears western clothing.\n[vanderbilt] Vanderbilt Commodores; Mr. C; A naval officer in a gold-trimmed uniform with a hat and large sideburns.\n[liberty] Liberty Flames; Sparky; A red, white and blue eagle. The team is called the Flames.\n[north_carolina] North Carolina Tar Heels; Rameses; A ram in costume. A live ram with painted blue horns also attends games. The team is called the Tar Heels.\n[washington_state] Washington State Cougars; Butch T. Cougar; A cougar in crimson and gray.\n[mississippi_state] Mississippi State Bulldogs; Bully; A bulldog in costume. A live bulldog also attends games.\n[north_texas] North Texas Mean Green; Scrappy; A green and white eagle. The team is called the Mean Green.\n[arkansas_state] Arkansas State Red Wolves; Howl and Scarlet; A pair of red wolves. The school changed its nickname to Red Wolves in 2008.\n[duke] Duke Blue Devils; The Blue Devil; A blue devil with horns, a cape and a trident. The name comes from a French military unit of World War I.\n[california] California Golden Bears; Oski; A bear in a yellow cardigan, with a fixed smile and oversized white gloves.\n[san_jose_state] San José State Spartans; Sammy Spartan; A Spartan warrior with a helmet and a large head.\n[tulsa] Tulsa Golden Hurricane; Captain Cane; A superhero-style character with a storm theme, for the Golden Hurricane nickname.\n[uab] UAB Blazers; Blaze; A green and gold dragon.\n[kennesaw_state] Kennesaw State Owls; Scrappy; An owl in black and gold.\n[arkansas] Arkansas Razorbacks; Big Red; A red razorback hog. A live hog named Tusk also attends home games.\n[oregon_state] Oregon State Beavers; Benny Beaver; A beaver in orange and black.\n[iowa_state] Iowa State Cyclones; Cy; A cardinal bird. The team is called the Cyclones.\n[app_state] App State Mountaineers; Yosef; A bearded mountain man in overalls and a hat.\n[minnesota] Minnesota Golden Gophers; Goldy Gopher; A gopher in maroon and gold. The early cartoon was drawn with a chipmunk's stripes.\n[georgia_southern] Georgia Southern Eagles; Gus; An eagle in blue and gold. GUS are also letters from Georgia Southern's own name.\n[marshall] Marshall Thundering Herd; Marco; A bison. The name is also linked with the school's namesake, Marshall.\n[florida_atlantic] Florida Atlantic Owls; Owlsley; An owl. The campus is a burrowing owl sanctuary.\n[memphis] Memphis Tigers; Pouncer; A blue and gray tiger in costume.\n[pittsburgh] Pittsburgh Panthers; Roc; A panther in blue and gold.\n[texas_state] Texas State Bobcats; Boko; A maroon and gold bobcat.\n[fresno_state] Fresno State Bulldogs; TimeOut; A bulldog in a red jersey.\n[penn_state] Penn State Nittany Lions; The Nittany Lion; A mountain lion in a plain tan suit with a striped scarf. It is named after nearby Mount Nittany.\n[colorado] Colorado Buffaloes; Chip; A buffalo in costume. A live buffalo named Ralphie also runs across the field at home games.\n[ucf] UCF Knights; Knightro; A knight in black and gold armor with a square jaw.\n[miami] Miami Hurricanes; Sebastian the Ibis; A white ibis, a wading bird, in a sailor-style hat. The team is called the Hurricanes.\n[texas_am] Texas A&M Aggies; Reveille; A live rough collie cared for by the Corps of Cadets. She holds the highest rank in the Corps.\n[south_carolina] South Carolina Gamecocks; Cocky; A garnet gamecock, a fighting rooster, that makes its entrance out of a box before games.\n[ohio] Ohio Bobcats; Rufus; A bobcat in a jersey.\n[charlotte] Charlotte 49ers; Norm the Niner; A gold prospector with a mustache, a hat and a pickaxe.\n[troy] Troy Trojans; T-Roy; A Trojan warrior with a helmet and a large head.\n[houston] Houston Cougars; Shasta and Sasha; A pair of cougars.\n[northwestern] Northwestern Wildcats; Willie the Wildcat; A purple-clad wildcat in a football jersey.\n[jacksonville_state] Jacksonville State Gamecocks; Cocky; A red gamecock, a fighting rooster.\n[georgia] Georgia Bulldogs; Hairy Dawg; A muscular bulldog in a jersey. A live bulldog named Uga also attends home games.\n[alabama] Alabama Crimson Tide; Big Al; An elephant. The team is called the Crimson Tide.\n[east_carolina] East Carolina Pirates; PeeDee the Pirate; A pirate with a large hat and a mustache.\n[ohio_state] Ohio State Buckeyes; Brutus Buckeye; A person with a buckeye nut for a head, wearing a striped shirt and a cap. The buckeye is Ohio's state tree.\n[tennessee] Tennessee Volunteers; Smokey; A bluetick coonhound in costume. A live hound with the same name runs out ahead of the team.\n[colorado_state] Colorado State Rams; CAM the Ram; A ram in costume. A live ram with the same name also attends home football games. The name comes from Colorado A&M, the school's old name.\n[ucla] UCLA Bruins; Joe and Josephine Bruin; A pair of brown bears.\n[south_florida] South Florida Bulls; Rocky D. Bull; A green and gold bull with horns.\n[usc] USC Trojans; Traveler; A live white horse ridden around the field by a person dressed as a Trojan warrior.\n[boise_state] Boise State Broncos; Buster Bronco; A bronco horse that stands upright and wears a football jersey.\n[maryland] Maryland Terrapins; Testudo; A diamondback terrapin, a turtle with a shell on its back.\n[wisconsin] Wisconsin Badgers; Bucky Badger; A badger in a red and white striped sweater. The student inside does push-ups after Wisconsin scores.\n[navy] Navy Midshipmen; Bill the Goat; A goat in costume. Live goats with the same name also attend football games.\n[delaware] Delaware Fightin' Blue Hens; YoUDee; A blue hen with a yellow beak. The blue hen is Delaware's state bird.\n[old_dominion] Old Dominion Monarchs; Big Blue; A blue lion with a crown.\n[virginia] Virginia Cavaliers; Cav Man; A cavalier swordsman with a plumed hat and a large head. A rider on a horse also appears at football games.\n[army] Army Black Knights; Black Jack; A mule in costume. Live mules also attend football games. The team is called the Black Knights.\n[louisville] Louisville Cardinals; Louie; A red cardinal bird with a yellow beak that shows teeth.\n[florida] Florida Gators; Albert and Alberta; A pair of alligators. Alberta wears a skirt and a hair bow.\n[syracuse] Syracuse Orange; Otto the Orange; A round orange, the fruit, with a face, legs, arms and a blue hat.\n[utep] UTEP Miners; Paydirt Pete; A miner with a mustache, a hat and a large head.\n[indiana] Indiana Hoosiers; Hoosier the Bison; A bison. The mascot was dropped in the 1960s and has been brought back.\n[virginia_tech] Virginia Tech Hokies; The HokieBird; A maroon and orange bird that developed from a turkey. Hokie began as a word in a school cheer.\n[sam_houston] Sam Houston Bearkats; Sammy and Samantha Bearkat; A pair of Bearkats, a cat-like animal spelled with a K, in orange and white.\n[clemson] Clemson Tigers; The Tiger; An orange tiger. The student inside does push-ups to match the score after Clemson scores.\n[ball_state] Ball State Cardinals; Charlie Cardinal; A red cardinal, the state bird of Indiana.\n[florida_international] Florida International Panthers; Roary; A blue and gold panther.\n[buffalo] Buffalo Bulls; Victor E. Bull; A blue bull. The name is read as victory bull.\n[michigan_state] Michigan State Spartans; Sparty; A muscular Spartan warrior with a large foam head, a helmet and a chin that juts out.\n[tulane] Tulane Green Wave; Riptide; A pelican. The team is called the Green Wave.\n[west_virginia] West Virginia Mountaineers; The Mountaineer; A student in buckskins and a coonskin cap who carries a rifle. There is no mask or foam head.\n[utah_state] Utah State Aggies; Big Blue; A blue bull.\n[oklahoma] Oklahoma Sooners; Boomer and Sooner; A pair of ponies in costume, based on the live ponies that pull the Sooner Schooner wagon.\n[massachusetts] Massachusetts Minutemen; Sam the Minuteman; A Revolutionary War militiaman in a three-cornered hat.\n[nc_state] NC State Wolfpack; Mr. and Ms. Wuf; A pair of wolves. They held a wedding ceremony at a basketball game in 1981.\n[miami_oh] Miami (OH) RedHawks; Swoop; A red hawk.\n[lsu] LSU Tigers; Mike the Tiger; A tiger in costume. A live tiger with the same name lives in a habitat on campus.\n[western_kentucky] Western Kentucky Hilltoppers; Big Red; A large, round red furry blob with a wide mouth and big eyes. It is not a specific animal.\n[northern_illinois] Northern Illinois Huskies; Victor E. Huskie; A husky dog. The name is read as victory huskie.\n[kent_state] Kent State Golden Flashes; Flash; A golden eagle. The team is called the Golden Flashes.\n[arizona_state] Arizona State Sun Devils; Sparky; A yellow and maroon devil with horns, a tail and a pitchfork.\n[missouri] Missouri Tigers; Truman the Tiger; A tiger named after Harry S. Truman, the U.S. president from Missouri.\n[nebraska] Nebraska Cornhuskers; Herbie Husker; A farmer in a red cowboy hat and overalls, with a large head.\n[south_alabama] South Alabama Jaguars; SouthPaw and Miss Pawla; A pair of jaguars.\n[ole_miss] Ole Miss Rebels; Tony the Landshark; A shark that stands upright. The name comes from a defensive celebration. The team is called the Rebels.\n[texas] Texas Longhorns; Hook 'Em; A longhorn steer in western clothing. A live longhorn named Bevo also attends games.\n[missouri_state] Missouri State Bears; Boomer; A maroon and gray bear.\n[toledo] Toledo Rockets; Rocky and Rocksy; A pair of rockets with faces, arms and legs.\n[akron] Akron Zips; Zippy; A kangaroo. The nickname Zips comes from Zippers, a rubber overshoe once made in Akron.\n[baylor] Baylor Bears; Bruiser and Marigold; A pair of bears. Live black bears also live on campus.\n[ul_monroe] UL Monroe Warhawks; Ace the Warhawk; A hawk with an aviator theme. The nickname honors the P-40 Warhawk fighter plane.\n[bowling_green] Bowling Green Falcons; Freddie and Frieda Falcon; A pair of falcons. The students inside have their identities revealed late in the school year.\n[sacramento_state] Sacramento State Hornets; Herky; A green and gold hornet with wings.\n[boston_college] Boston College Eagles; Baldwin; A bald eagle. The name joins the words bald and win.\n[purdue] Purdue Boilermakers; Purdue Pete; A railroad boilermaker with a hard plastic human head, a hard hat and a hammer.\n[cincinnati] Cincinnati Bearcats; The Bearcat; A bearcat, black and red with a cat's face. Bearcat is also a common name for the binturong.\n[louisiana_tech] Louisiana Tech Bulldogs; Champ; A bulldog in costume. A live bulldog named Tech also represents the school.\n[wake_forest] Wake Forest Demon Deacons; The Demon Deacon; An elderly church deacon in a top hat, a bow tie and tails.\n[kentucky] Kentucky Wildcats; The Wildcat and Scratch; A pair of wildcats. Scratch is the child-friendly one and wears a hat to the side.\n[kansas_state] Kansas State Wildcats; Willie the Wildcat; A person in a football uniform wearing a large gray wildcat head.\n[southern_miss] Southern Miss Golden Eagles; Seymour d'Campus; A golden eagle. The name is read as see more of the campus.\n[coastal_carolina] Coastal Carolina Chanticleers; Chauncey; A teal rooster. A chanticleer is the proud rooster of Chaucer's Canterbury Tales.\n[uconn] UConn Huskies; Jonathan the Husky; A husky dog in costume. A live husky with the same name also attends games.\n[new_mexico] New Mexico Lobos; Lobo Louie and Lobo Lucy; A pair of wolves. Lobo is Spanish for wolf.\n[tcu] TCU Horned Frogs; SuperFrog; A purple and gray horned frog, which is a lizard. The horned lizard is the state reptile of Texas.\n[james_madison] James Madison Dukes; Duke Dog; A gray bulldog that wears a crown and a purple cape.\n[temple] Temple Owls; Hooter the Owl; A cherry and white owl.\n[smu] SMU Mustangs; Peruna; A mustang in costume. A live black pony with the same name also runs on the field. Peruna was a patent medicine.\n[texas_tech] Texas Tech Red Raiders; Raider Red; A cowboy with a huge hat, a large orange mustache and two toy pistols. A live rider on a horse also leads the team out.\n[western_michigan] Western Michigan Broncos; Buster Bronco; A brown bronco horse in a jersey.\n[rice] Rice Owls; Sammy the Owl; A gray and blue owl.\n[kansas] Kansas Jayhawks; Big Jay and Baby Jay; A pair of Jayhawks, invented birds with a blue body, a red head, a yellow beak and boots.\n[georgia_state] Georgia State Panthers; Pounce; A blue panther.\n[iowa] Iowa Hawkeyes; Herky the Hawk; A hawk with a large yellow and black head, wearing a football uniform. It began as a cartoon.\n[air_force] Air Force Falcons; The Bird; A falcon in costume. Live falcons also fly at home football games.\n[utsa] UTSA Roadrunners; Rowdy; A blue and orange roadrunner.\n[washington] Washington Huskies; Harry the Husky; A husky dog in costume. A live Alaskan malamute named Dubs also attends games.\n[oregon] Oregon Ducks; The Oregon Duck; A duck in a green and yellow sailor-style hat and shirt. It resembles Donald Duck, under an agreement with Disney.\n[notre_dame] Notre Dame Fighting Irish; The Leprechaun; A student dressed as a leprechaun, with a green suit, a hat and a shillelagh. There is no mask or foam head.\n[georgia_tech] Georgia Tech Yellow Jackets; Buzz; A yellow jacket, a kind of wasp, with a stinger, wings and white gloves.\n[byu] BYU Cougars; Cosmo; A cougar known for dance routines and stunts.\n[auburn] Auburn Tigers; Aubie; A tiger that began as a cartoon on football program covers.\n[stanford] Stanford Cardinal; The Stanford Tree; A tree with eyes and a mouth, a member of the marching band. The costume is redesigned by a new student. Stanford has no official mascot.\n[middle_tennessee] Middle Tennessee Blue Raiders; Lightning; A blue winged horse. The team is called the Blue Raiders.\n[north_dakota_state] North Dakota State Bison; Thundar; A brown bison.\n[utah] Utah Utes; Swoop; A red-tailed hawk in a red jersey. The team is called the Utes.\n",
+ "prompt_sha256": "1e198880558de1a5b71df7f9a51ad52f3869d6b01a2d87189f0a22e73b93f079",
+ "rulebook_of": "gemini-4-hydrogen",
+ "photos": 0,
+ "asks": [
+  {
+   "asked_at": "2026-12-23T08:26:53Z",
+   "problems": [],
+   "reply": "{\"top_ten\": [{\"id\": \"stanford\", \"scores\": [10, 9, 10, 10], \"why\": \"A homemade, unofficially-recognized tree with eyes and a mouth is completely immobile, visually absurd, and utterly non-threatening.\"}, {\"id\": \"syracuse\", \"scores\": [10, 9, 9, 9], \"why\": \"A giant, round piece of fruit wearing a blue hat inspires zero fear and would be useless on a football field.\"}, {\"id\": \"western_kentucky\", \"scores\": [9, 10, 9, 8], \"why\": \"An amorphous red furry blob that is not even a specific animal makes no conceptual sense for the Hilltoppers.\"}, {\"id\": \"ohio_state\", \"scores\": [9, 8, 9, 7], \"why\": \"A person with a giant buckeye nut for a head looks comical and lacks any intimidating or athletic qualities.\"}, {\"id\": \"california\", \"scores\": [9, 7, 9, 7], \"why\": \"A bear wearing a yellow cardigan, oversized white gloves, and a fixed smile is far too polite and goofy for football.\"}, {\"id\": \"toledo\", \"scores\": [7, 9, 8, 7], \"why\": \"Putting cartoon faces, arms, and legs on cylindrical rockets creates an awkward, silly-looking mascot.\"}, {\"id\": \"wake_forest\", \"scores\": [9, 8, 6, 8], \"why\": \"An elderly church deacon in a top hat and tails is neither demonic nor physically capable of playing football.\"}, {\"id\": \"miami\", \"scores\": [8, 9, 7, 7], \"why\": \"A wading bird in a sailor hat is a bizarre, harmless choice for a team named the Hurricanes.\"}, {\"id\": \"maryland\", \"scores\": [9, 6, 7, 9], \"why\": \"A slow-moving turtle with a heavy shell is the exact opposite of speed, agility, and athletic intimidation.\"}, {\"id\": \"delaware\", \"scores\": [9, 7, 7, 8], \"why\": \"A blue hen is a harmless farm bird that brings no intimidation or physical prowess to the gridiron.\"}], \"number_one_case\": \"The Stanford Tree tops the list because an immobile, homemade tree with a face is the ultimate symbol of athletic uselessness. Its annual student redesigns only add to the visual absurdity of a mascot that isn't even officially recognized by the school.\", \"hardest_to_leave_out\": {\"id\": \"tulane\", \"why\": \"A pelican named Riptide for a team called the Green Wave is nearly as baffling and non-threatening as a wading bird for the Hurricanes.\"}}",
+   "input_tokens": 4358,
+   "output_tokens": 2495,
+   "usd": 0.0101,
+   "raw_usage": {
+    "completion_tokens": 2495,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1893
+    },
+    "prompt_tokens": 4358,
+    "total_tokens": 6853
+   },
+   "seconds": 12.9
+  }
+ ],
+ "parsed": {
+  "top_ten": [
+   {
+    "id": "stanford",
+    "scores": [
+     10,
+     9,
+     10,
+     10
+    ],
+    "why": "A homemade, unofficially-recognized tree with eyes and a mouth is completely immobile, visually absurd, and utterly non-threatening."
+   },
+   {
+    "id": "syracuse",
+    "scores": [
+     10,
+     9,
+     9,
+     9
+    ],
+    "why": "A giant, round piece of fruit wearing a blue hat inspires zero fear and would be useless on a football field."
+   },
+   {
+    "id": "western_kentucky",
+    "scores": [
+     9,
+     10,
+     9,
+     8
+    ],
+    "why": "An amorphous red furry blob that is not even a specific animal makes no conceptual sense for the Hilltoppers."
+   },
+   {
+    "id": "ohio_state",
+    "scores": [
+     9,
+     8,
+     9,
+     7
+    ],
+    "why": "A person with a giant buckeye nut for a head looks comical and lacks any intimidating or athletic qualities."
+   },
+   {
+    "id": "california",
+    "scores": [
+     9,
+     7,
+     9,
+     7
+    ],
+    "why": "A bear wearing a yellow cardigan, oversized white gloves, and a fixed smile is far too polite and goofy for football."
+   },
+   {
+    "id": "toledo",
+    "scores": [
+     7,
+     9,
+     8,
+     7
+    ],
+    "why": "Putting cartoon faces, arms, and legs on cylindrical rockets creates an awkward, silly-looking mascot."
+   },
+   {
+    "id": "wake_forest",
+    "scores": [
+     9,
+     8,
+     6,
+     8
+    ],
+    "why": "An elderly church deacon in a top hat and tails is neither demonic nor physically capable of playing football."
+   },
+   {
+    "id": "miami",
+    "scores": [
+     8,
+     9,
+     7,
+     7
+    ],
+    "why": "A wading bird in a sailor hat is a bizarre, harmless choice for a team named the Hurricanes."
+   },
+   {
+    "id": "maryland",
+    "scores": [
+     9,
+     6,
+     7,
+     9
+    ],
+    "why": "A slow-moving turtle with a heavy shell is the exact opposite of speed, agility, and athletic intimidation."
+   },
+   {
+    "id": "delaware",
+    "scores": [
+     9,
+     7,
+     7,
+     8
+    ],
+    "why": "A blue hen is a harmless farm bird that brings no intimidation or physical prowess to the gridiron."
+   }
+  ],
+  "number_one_case": "The Stanford Tree tops the list because an immobile, homemade tree with a face is the ultimate symbol of athletic uselessness. Its annual student redesigns only add to the visual absurdity of a mascot that isn't even officially recognized by the school.",
+  "hardest_to_leave_out": {
+   "id": "tulane",
+   "why": "A pelican named Riptide for a team called the Green Wave is nearly as baffling and non-threatening as a wading bird for the Hurricanes."
+  }
+ },
+ "valid": true,
+ "ranking": [
+  [
+   "stanford",
+   39
+  ],
+  [
+   "syracuse",
+   37
+  ],
+  [
+   "western_kentucky",
+   36
+  ],
+  [
+   "ohio_state",
+   33
+  ],
+  [
+   "california",
+   32
+  ],
+  [
+   "toledo",
+   31
+  ],
+  [
+   "wake_forest",
+   31
+  ],
+  [
+   "miami",
+   31
+  ],
+  [
+   "maryland",
+   31
+  ],
+  [
+   "delaware",
+   31
+  ]
+ ]
+}
