@@ -16,7 +16,7 @@ const CUTS: [string, number][] = [
   // 1: Claude, GPT, Grok and Gemini each wrote their own rulebook for dumb. 40 points, no pictures. Grok scored how stale the joke is. Gemini scored intimidation failure. Then they read about all 28 team mascots.
   ["rFour", A(1)], ["rRules", W(1, "40") - 2], ["rGrok", Wn(1, "grok", 2) - 2], ["rGem", Wn(1, "gemini", 2) - 2], ["p_rAll", W(1, "then") - 2],
   // 2: Claude put Miami's dolphin first. He's 7 feet tall, with legs. Claude called him "a self-contradictory species." The other 3 all had him second. On points, that made him the dumbest.
-  ["mClaude", A(2)], ["p_mTD", W(2, "miamis") - 2], ["p_mLegs", Wn(2, "claude", 2) - 2], ["mBoard", W(2, "other") - 4], ["p_mTop", W(2, "on") - 2],
+  ["mClaude", A(2)], ["p_mTD", W(2, "dolphin") - 4], ["p_mLegs", Wn(2, "claude", 2) - 2], ["mBoard", W(2, "other") - 4], ["p_mTop", W(2, "points") - 8],
   // 3: GPT went with Pittsburgh's Steely McBeam, a steelworker with a giant chin. Fans sent in about 70,000 names, and that one won.
   ["sGpt", A(3)], ["p_sSteely", W(3, "pittsburghs") - 2], ["p_sChin", W(3, "giant") - 4],
   // 4: Grok and Gemini both picked Raider Rusher, who came from a kids' cartoon. Gemini called him "a clumsy, manufactured gimmick."
@@ -26,9 +26,9 @@ const CUTS: [string, number][] = [
   // 6: Then came the photos. Claude and Gemini both moved the Chiefs' wolf to first. Gemini said he looks like "someone's uncle wandering into a tailgate in his pajamas."
   ["wDesk", A(6)], ["p_wWolf", W(6, "chiefs") - 2], ["wGem", Wn(6, "gemini", 2) - 2], ["p_wUncle", W(6, "uncle") - 2],
   // 7: Grok had the wolf 26th on paper. With the photo, 3rd. Its reason: "The hips and party pants overwhelm any wolf or Chiefs idea." That put the wolf on top.
-  ["kGrok", A(7)], ["kBoard", W(7, "26th") - 6], ["p_kHips", W(7, "hips") - 4], ["kTop", W(7, "that") - 2],
+  ["kGrok", A(7)], ["kBoard", W(7, "26th") + 4], ["p_kHips", W(7, "hips") - 4], ["kTop", W(7, "that") - 2],
   // 8: Grok's new number 1 was Washington's pig in a helmet. It said "a livestock pep rally somehow joined the military." GPT jumped to Atlanta's falcon, for looking "bewildered" and "shaggy."
-  ["p_pTuddy", A(8)], ["pGrok", W(8, "it") - 2], ["p_pRally", W(8, "livestock") - 2], ["pGpt", W(8, "gpt") - 2], ["p_pFalcon", W(8, "atlantas") - 2],
+  ["p_pTuddy", A(8)], ["pGrok", W(8, "it") - 2], ["p_pRally", W(8, "pep") - 2], ["pGpt", W(8, "gpt") - 2], ["p_pFalcon", W(8, "atlantas") - 2],
   // 9: Tennessee's raccoon got this from Gemini: "Nothing says 'mythological Titan' quite like a giant, vacant-eyed raccoon." And the dolphin's legs? "A biological crime."
   ["p_cRac", A(9)], ["cGem", W(9, "gemini") - 2], ["p_cEyes", W(9, "quite") - 2], ["p_cCrime", W(9, "dolphins") - 4],
   // 10: Is the wolf a lock? No. We asked everyone twice more, and across every valid answer, the wolf and the dolphin finished almost even.
@@ -40,7 +40,7 @@ const CUTS: [string, number][] = [
   // 13: And the Packers, Giants, Jets and Chargers have no mascot at all. Is that smarter? Claude, GPT and Gemini said yes. Grok said dumber.
   ["nBoard", A(13)], ["nVote", W(13, "is") - 2], ["nGrok", W(13, "grok") - 2],
   // 14: So who's dumber: the wolf in party pants, or the dolphin with legs?
-  ["p_zPair", A(14)], ["zDesk", W(14, "legs") + 10],
+  ["p_zPair", A(14)], ["zDesk", W(14, "or") - 2],
 ];
 
 type PH = Omit<PhotoShot, "key" | "f0" | "f1">;
@@ -95,7 +95,7 @@ const SPECS: Record<string, Spec> = {
   nBoard: (s, f) => SCREEN(s, f, SB(page("none", "NO MASCOT", ["PACKERS", "GIANTS", "JETS", "CHARGERS"], f >= W(13, "chargers") ? [0, 1, 2, 3] : f >= W(13, "jets") ? [2] : f >= W(13, "giants") ? [1] : [0], NAVY)), W(13, "no")),
   nVote: (s, f) => BR(s, f, page("vote", "NO MASCOT IS...", [f >= W(13, "claude") - 3 ? "CLAUDE: SMARTER" : "", f >= W(13, "gpt") - 3 ? "GPT: SMARTER" : "", f >= W(13, "gemini") - 3 ? "GEMINI: SMARTER" : ""], f >= W(13, "yes") - 3 ? [0, 1, 2] : [], NAVY), -1, W(13, "yes")),
   nGrok: (s, f) => HOST(s, f, "ai:grok", "stern", 1, W(13, "dumber")),
-  zDesk: (s, f) => DESK(s, f, { "ai:claude": "grin", "ai:gpt": "smile", "ai:grok": "grin", "ai:gemini": "smile" }, -1, W(14, "legs") + 20),
+  zDesk: (s, f) => DESK(s, f, { "ai:claude": "grin", "ai:gpt": "smile", "ai:grok": "grin", "ai:gemini": "smile" }, -1, W(14, "dolphin")),
 };
 
 export const STORY = makeStory(CUTS, TOTAL, SPECS, CUTS.map(([k]) => k).filter((k, i) => k.startsWith("p_") || CUTS[i - 1]?.[0].startsWith("p_")));
@@ -115,7 +115,7 @@ export const ITEMS = (): Item[] => ([
   score("r-all", "p_rAll", "28 MASCOTS", "12 of them here", W(1, "28") - 4),
   score("m-1", "p_mTD", "27 OF 40", "Claude, no photos"),
   stamp("m-l", "p_mLegs", "WITH LEGS", W(2, "self") > 0 ? Af("p_mLegs") + 6 : Af("p_mLegs") + 6, "#00737a"),
-  stamp("m-t", "p_mTop", "DUMBEST ON PAPER", W(2, "dumbest") - 8, RED, 76),
+  stamp("m-t", "p_mTop", "DUMBEST ON PAPER", W(2, "that") , RED, 76),
   score("s-1", "p_sSteely", "35 OF 40", "GPT, no photos"),
   score("s-2", "p_sChin", "70,000 NAMES", "sent in by fans", W(3, "70000") - 4),
   score("v-1", "p_vRusher", "FIRST FOR 2", "Grok and Gemini, no photos"),
