@@ -1,0 +1,214 @@
+{
+ "round": "swap",
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 1,
+ "prompt": "Below are a scoring rulebook and a list of college football mascots. Score every mascot using only this rulebook, exactly as written. Judge the mascot, not the team.\nReply with ONE JSON object and nothing else. \"scores\" holds the four category scores (whole numbers, 0 to 10) in the rulebook's order:\n{\"scores\": [{\"id\": \"...\", \"scores\": [a, b, c, d], \"why\": \"<at most 15 words>\"}, ... one entry for every id on the list, dumbest first], \"number_one_case\": \"<two sentences>\", \"case_against\": \"<one sentence: the best argument against your number one>\"}\n\nRULEBOOK\n1. Intimidation Failure: This measures how poorly the mascot's core concept inspires fear, respect, or competitive intensity.\n   0-3: 0-3: Clearly fierce, powerful, or imposing in a way that naturally fits an athletic rivalry.\n   4-6: 4-6: Mildly awkward or only intimidating in very specific, unlikely contexts.\n   7-10: 7-10: Completely harmless, silly, or actively pathetic as a symbol of athletic dominance.\n2. Conceptual Absurdity: This evaluates how nonsensical, arbitrary, or bizarre the mascot's premise is.\n   0-3: 0-3: A straightforward, logical, and easily understood creature, object, or figure.\n   4-6: 4-6: Slightly odd or requiring a brief explanation to understand why it exists.\n   7-10: 7-10: Utterly baffling, contradictory, or seemingly chosen at random with no coherent logic.\n3. Costume Ridiculousness: This assesses how foolish, awkward, or unintentionally comical the mascot looks in its visual form.\n   0-3: 0-3: Sleek, well-proportioned, and visually cohesive without looking goofy.\n   4-6: 4-6: Somewhat clunky, dated, or mildly comical in its proportions or facial expression.\n   7-10: 7-10: Grotesquely disproportionate, poorly constructed, or hilariously inept in appearance.\n4. Action Incompetence: This scores how useless or counterproductive the mascot would be if it actually tried to play football.\n   0-3: 0-3: Physically capable, agile, or strong enough to plausibly contribute on the field.\n   4-6: 4-6: Limited by its anatomy or nature, able to perform only basic athletic tasks poorly.\n   7-10: 7-10: Completely immobile, fragile, or lacking any physical traits useful for sport.\n\nMASCOTS (id: team, nickname; mascot; description)\n[akron] Akron Zips; Zippy; A kangaroo. The nickname Zips comes from Zippers, a rubber overshoe once made in Akron.\n[indiana] Indiana Hoosiers; Hoosier the Bison; A bison. The mascot was dropped in the 1960s and has been brought back.\n[iowa_state] Iowa State Cyclones; Cy; A cardinal bird. The team is called the Cyclones.\n[ohio_state] Ohio State Buckeyes; Brutus Buckeye; A person with a buckeye nut for a head, wearing a striped shirt and a cap. The buckeye is Ohio's state tree.\n[purdue] Purdue Boilermakers; Purdue Pete; A railroad boilermaker with a hard plastic human head, a hard hat and a hammer.\n[stanford] Stanford Cardinal; The Stanford Tree; A tree with eyes and a mouth, a member of the marching band. The costume is redesigned by a new student. Stanford has no official mascot.\n[syracuse] Syracuse Orange; Otto the Orange; A round orange, the fruit, with a face, legs, arms and a blue hat.\n[toledo] Toledo Rockets; Rocky and Rocksy; A male and a female rocket character in padded suits, boots and rocket-shaped helmets with large visors.\n[tulane] Tulane Green Wave; Riptide; A pelican. The team is called the Green Wave.\n[virginia_tech] Virginia Tech Hokies; The HokieBird; A maroon and orange bird that developed from a turkey. Hokie began as a word in a school cheer.\n[wake_forest] Wake Forest Demon Deacons; The Demon Deacon; An elderly church deacon in a top hat, a bow tie and tails.\n[western_kentucky] Western Kentucky Hilltoppers; Big Red; A large, round red furry blob with a wide mouth and big eyes. It is not a specific animal.\n",
+ "prompt_sha256": "a4a4758c6cafe33902af111ee05a9adcc8cba86b28b83eec7f88f38221abd4a5",
+ "rulebook_of": "gemini-4-hydrogen",
+ "photos": 0,
+ "asks": [
+  {
+   "asked_at": "2026-12-23T19:47:29Z",
+   "problems": [],
+   "reply": "{\"scores\": [{\"id\": \"wake_forest\", \"scores\": [9, 7, 7, 9], \"why\": \"Frail elderly deacon in tails is a pathetic symbol of athletic dominance.\"}, {\"id\": \"western_kentucky\", \"scores\": [6, 9, 7, 9], \"why\": \"Unspecified red blob with no animal identity, and it cannot play football.\"}, {\"id\": \"stanford\", \"scores\": [8, 8, 7, 8], \"why\": \"A tree marching with the band, with no official mascot, is harmless and immobile.\"}, {\"id\": \"iowa_state\", \"scores\": [7, 7, 4, 8], \"why\": \"A cardinal for the Cyclones is weak, random, and fragile.\"}, {\"id\": \"ohio_state\", \"scores\": [6, 7, 8, 5], \"why\": \"Buckeye-nut head on a striped-shirt person is bizarre and visually grotesque.\"}, {\"id\": \"syracuse\", \"scores\": [7, 5, 6, 6], \"why\": \"A round orange with limbs is silly, and rolling is its only useful trait.\"}, {\"id\": \"virginia_tech\", \"scores\": [6, 8, 5, 5], \"why\": \"A turkey-derived bird born from a cheer word is an odd, unconvincing symbol.\"}, {\"id\": \"purdue\", \"scores\": [4, 6, 6, 3], \"why\": \"Plastic-headed railroad worker with a hammer is uncanny but a workable figure.\"}, {\"id\": \"tulane\", \"scores\": [6, 6, 3, 4], \"why\": \"A pelican for the Green Wave is an odd, mildly harmless bird symbol.\"}, {\"id\": \"toledo\", \"scores\": [3, 4, 6, 5], \"why\": \"Rocket characters are fairly clear, though bulky padding and visors hamper movement.\"}, {\"id\": \"akron\", \"scores\": [4, 5, 2, 4], \"why\": \"Kangaroo is a clear animal, though the Zippers link needs explaining; jumping helps.\"}, {\"id\": \"indiana\", \"scores\": [2, 5, 3, 1], \"why\": \"A bison is fierce and strong, though its return from the 1960s needs context.\"}], \"number_one_case\": \"Wake Forest's Demon Deacon is the most absurd and least intimidating mascot: an elderly church deacon in tails is a pathetic symbol of dominance who could never play. The premise contradicts itself, since a demon is mashed together with a churchgoing deacon in formal dress.\", \"case_against\": \"Western Kentucky's Big Red is a featureless blob with no identity at all, which is arguably more baffling and more useless on the field than an elderly deacon.\"}",
+   "input_tokens": 1552,
+   "output_tokens": 2458,
+   "usd": 0.00138,
+   "raw_usage": {
+    "input_tokens": 1552,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2458,
+    "output_tokens_details": {
+     "thinking_tokens": 1579
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "seconds": 10.7
+  }
+ ],
+ "parsed": {
+  "scores": [
+   {
+    "id": "wake_forest",
+    "scores": [
+     9,
+     7,
+     7,
+     9
+    ],
+    "why": "Frail elderly deacon in tails is a pathetic symbol of athletic dominance."
+   },
+   {
+    "id": "western_kentucky",
+    "scores": [
+     6,
+     9,
+     7,
+     9
+    ],
+    "why": "Unspecified red blob with no animal identity, and it cannot play football."
+   },
+   {
+    "id": "stanford",
+    "scores": [
+     8,
+     8,
+     7,
+     8
+    ],
+    "why": "A tree marching with the band, with no official mascot, is harmless and immobile."
+   },
+   {
+    "id": "iowa_state",
+    "scores": [
+     7,
+     7,
+     4,
+     8
+    ],
+    "why": "A cardinal for the Cyclones is weak, random, and fragile."
+   },
+   {
+    "id": "ohio_state",
+    "scores": [
+     6,
+     7,
+     8,
+     5
+    ],
+    "why": "Buckeye-nut head on a striped-shirt person is bizarre and visually grotesque."
+   },
+   {
+    "id": "syracuse",
+    "scores": [
+     7,
+     5,
+     6,
+     6
+    ],
+    "why": "A round orange with limbs is silly, and rolling is its only useful trait."
+   },
+   {
+    "id": "virginia_tech",
+    "scores": [
+     6,
+     8,
+     5,
+     5
+    ],
+    "why": "A turkey-derived bird born from a cheer word is an odd, unconvincing symbol."
+   },
+   {
+    "id": "purdue",
+    "scores": [
+     4,
+     6,
+     6,
+     3
+    ],
+    "why": "Plastic-headed railroad worker with a hammer is uncanny but a workable figure."
+   },
+   {
+    "id": "tulane",
+    "scores": [
+     6,
+     6,
+     3,
+     4
+    ],
+    "why": "A pelican for the Green Wave is an odd, mildly harmless bird symbol."
+   },
+   {
+    "id": "toledo",
+    "scores": [
+     3,
+     4,
+     6,
+     5
+    ],
+    "why": "Rocket characters are fairly clear, though bulky padding and visors hamper movement."
+   },
+   {
+    "id": "akron",
+    "scores": [
+     4,
+     5,
+     2,
+     4
+    ],
+    "why": "Kangaroo is a clear animal, though the Zippers link needs explaining; jumping helps."
+   },
+   {
+    "id": "indiana",
+    "scores": [
+     2,
+     5,
+     3,
+     1
+    ],
+    "why": "A bison is fierce and strong, though its return from the 1960s needs context."
+   }
+  ],
+  "number_one_case": "Wake Forest's Demon Deacon is the most absurd and least intimidating mascot: an elderly church deacon in tails is a pathetic symbol of dominance who could never play. The premise contradicts itself, since a demon is mashed together with a churchgoing deacon in formal dress.",
+  "case_against": "Western Kentucky's Big Red is a featureless blob with no identity at all, which is arguably more baffling and more useless on the field than an elderly deacon."
+ },
+ "valid": true,
+ "ranking": [
+  [
+   "wake_forest",
+   32
+  ],
+  [
+   "western_kentucky",
+   31
+  ],
+  [
+   "stanford",
+   31
+  ],
+  [
+   "iowa_state",
+   26
+  ],
+  [
+   "ohio_state",
+   26
+  ],
+  [
+   "syracuse",
+   24
+  ],
+  [
+   "virginia_tech",
+   24
+  ],
+  [
+   "purdue",
+   19
+  ],
+  [
+   "tulane",
+   19
+  ],
+  [
+   "toledo",
+   18
+  ],
+  [
+   "akron",
+   15
+  ],
+  [
+   "indiana",
+   11
+  ]
+ ]
+}
