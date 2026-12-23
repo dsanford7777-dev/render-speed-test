@@ -22,3 +22,12 @@ Louisiana Tech, Colorado State, Oklahoma) were settled one by one. Descriptions 
 
 Photos: `photos.json`. Only freely licensed pictures are stored in this public repository (`public/mascots/`). Others
 are read from the team's own page at run time; the run saves their address and hash, never the picture.
+
+## Corrections between college part 1 and part 2 (December 23, 2026)
+
+`mascots-college-final/` holds the 12 finalists. Before any scoring, the finalists were checked again:
+- **Ole Miss is out.** The list rule is a costumed character at football games. Tony the Landshark has been kept off the
+  sidelines since 2021 (athletics director Keith Carter, November 2021; Wikipedia, November 2026: no sideline appearance
+  since May 2021). Only Grok had it in its top five, so Grok's next pick, Purdue Pete, takes the place.
+- **Toledo's description was wrong.** They are not rockets with faces; they wear rocket-shaped helmets with visors.
+  Corrected for all scoring. The other ten descriptions are unchanged.
