@@ -229,5 +229,12 @@
     "release": "Truce-20261223-0049-mix",
     "publishAt": "2026-12-24T16:00:00Z",
     "comment": "Who do you want in command?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "zCn3qPTvpX4",
+    "release": "RepickGpt-20261223-0049-mix",
+    "publishAt": "2026-12-29T22:00:00Z",
+    "comment": "Was GPT right to switch?"
   }
 ]
