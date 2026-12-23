@@ -61,6 +61,9 @@ each AI coaching each side once, on the football draft's engine and coaching cod
 Another, "draft" (folder draft-2026), is a game: four AIs snake-draft units from the 44 teams of the 2004 to 2025 title
 games and coach them through a seeded drive-by-drive tournament (see draft.py and README-draft.md). "tries" must be 1.
 
+"mascots" (folders mascots-*): which mascot is the dumbest, by a rulebook each AI writes itself; the only format that sends
+photos (see mascots.py and README-mascots.md).
+
 And "bowls" (folder bowls-2026): pick the winner of each of the 36 bowl games from both teams' season results;
 the picks are saved to be scored as the games are played (see bowls.py, bowls_score.py and README-bowls.md).
 
@@ -126,7 +129,7 @@ SCHEMA_SEC = {"type": "object", "additionalProperties": False, "required": SCHEM
 SCHEMA_FULL = {"type": "object", "additionalProperties": False, "required": SCHEMA_NR["required"] + ["stats_effect", "history_effect", "awards_effect"],
                "properties": {**SCHEMA_NR["properties"], "stats_effect": {"type": "string"}, "history_effect": {"type": "string"}, "awards_effect": {"type": "string"}}}
 NR_FORMATS = {"cfp12nr": "prompt-norank.md", "cfp12sec": "prompt-secbias.md", "cfp12blind": "prompt-blind.md"}
-FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp12easy", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks", "cfprepicks", "dream", "bowls", "fiesta", "crossing")
+FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp12easy", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks", "cfprepicks", "dream", "bowls", "fiesta", "crossing", "mascots")
 
 
 SCHEMA24 = {"type": "object", "additionalProperties": False,
@@ -158,9 +161,14 @@ def post(url, headers, body, timeout=600):
         return json.load(r)
 
 
-def call_anthropic(model, prompt, key, max_tokens=MAX_TOKENS):
-    """Returns (text, input_tokens, output_tokens, usd, raw usage)."""
-    body = {"model": model, "max_tokens": max_tokens, "messages": [{"role": "user", "content": prompt}]}
+def call_anthropic(model, prompt, key, max_tokens=MAX_TOKENS, images=None):
+    """Returns (text, input_tokens, output_tokens, usd, raw usage). images: [(label, media type, base64, url or None)], shown after the prompt."""
+    content = prompt
+    if images:
+        content = [{"type": "text", "text": prompt}]
+        for label, media, b64, _ in images:
+            content += [{"type": "text", "text": label}, {"type": "image", "source": {"type": "base64", "media_type": media, "data": b64}}]
+    body = {"model": model, "max_tokens": max_tokens, "messages": [{"role": "user", "content": content}]}
     last = ""
     for attempt in range(7):
         try:
@@ -182,8 +190,8 @@ def call_anthropic(model, prompt, key, max_tokens=MAX_TOKENS):
     raise ProviderError(f"Anthropic kept failing for {model}: {last}")
 
 
-def call_kie(model, prompt, key, wait_minutes, max_tokens=MAX_TOKENS, schema=SCHEMA):
-    """Returns (text, input_tokens, output_tokens, usd, raw usage). Same wire handling as town_v3.py: one user
+def call_kie(model, prompt, key, wait_minutes, max_tokens=MAX_TOKENS, schema=SCHEMA, images=None):
+    """images: as in call_anthropic; sent as the url when it has one, else as a data URI. Returns (text, input_tokens, output_tokens, usd, raw usage). Same wire handling as town_v3.py: one user
     message, reasoning at its lowest documented level. Kie.ai reports many errors inside an HTTP 200 body."""
     fmt, path = KIE_MODELS[model]
     if fmt == "anthropic":
@@ -196,6 +204,14 @@ def call_kie(model, prompt, key, wait_minutes, max_tokens=MAX_TOKENS, schema=SCH
     else:
         body = {"stream": False, "reasoning_effort": "low",
                 "messages": [{"role": "user", "content": [{"type": "text", "text": prompt}]}]}
+    if images:
+        if fmt == "anthropic":
+            raise ProviderError("photos to a Claude model go straight to Anthropic, not here")
+        parts = body["input"][0]["content"] if fmt == "responses" else body["messages"][0]["content"]
+        for label, media, b64, url in images:
+            src = url or f"data:{media};base64,{b64}"
+            parts += ([{"type": "input_text", "text": label}, {"type": "input_image", "image_url": src}] if fmt == "responses"
+                      else [{"type": "text", "text": label}, {"type": "image_url", "image_url": {"url": src}}])
     give_up, attempt, last = time.time() + 60 * wait_minutes, 0, ""
     while attempt < 8 or time.time() < give_up:
         attempt += 1
@@ -510,6 +526,10 @@ def main():
         sys.path.insert(0, HERE)
         import crossing
         return crossing.run(a, sys.modules[__name__])
+    if a.format == "mascots":
+        sys.path.insert(0, HERE)
+        import mascots
+        return mascots.run(a, sys.modules[__name__])
     big = a.format == "cfp24"
     max_tokens, schema, checker, faker, listkey = (MAX_TOKENS_24, SCHEMA24, check24, fake_reply24, "field") if big else (MAX_TOKENS, SCHEMA, check, fake_reply, "bracket")
 
