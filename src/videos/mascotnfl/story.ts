@@ -46,22 +46,22 @@ const CUTS: [string, number][] = [
 type PH = Omit<PhotoShot, "key" | "f0" | "f1">;
 const KC = "nfl_kansas_city", MIA = "nfl_miami", PIT = "nfl_pittsburgh", LV = "nfl_las_vegas", WSH = "nfl_washington", ATL = "nfl_atlanta", TEN = "nfl_tennessee";
 const ph = (id: string, name: string, col: string) => (at: [number, number], zoom: [number, number]): PH => ({ ids: [id], names: [name], at, zoom, col });
-const wolf = ph(KC, "K.C. WOLF", "#b3132b"), td = ph(MIA, "T.D., MIAMI", "#00737a"), steely = ph(PIT, "STEELY McBEAM", "#16121a"), rusher = ph(LV, "RAIDER RUSHER", "#16121a"),
+const wolf = ph(KC, "K.C. WOLF", "#b3132b"), td = ph(MIA, "T.D., MIAMI", "#00737a"), tdf = ph("nfl_miami_face", "T.D., MIAMI", "#00737a"), steely = ph(PIT, "STEELY McBEAM", "#16121a"), rusher = ph(LV, "RAIDER RUSHER", "#16121a"),
   tuddy = ph(WSH, "MAJOR TUDDY", "#5a1414"), falcon = ph(ATL, "FREDDIE FALCON", "#a71930"), rac = ph(TEN, "T-RAC", "#0c2340"), gumbo = ph("nfl_new_orleans", "GUMBO", "#16121a"), roary = ph("nfl_detroit", "ROARY", "#0070a8");
 const ALL = ["kansas_city", "miami", "pittsburgh", "las_vegas", "washington", "atlanta", "tennessee", "new_orleans", "indianapolis", "dallas", "detroit", "cleveland"].map((k) => "nfl_" + k);
-const PAIR: PH = { ids: [KC, MIA], names: ["K.C. WOLF", "T.D."], ats: [[0.5, 0.5], [0.5, 0.45]], zoom: [1.02, 1.12], col: NAVY };
+const PAIR: PH = { ids: [KC, MIA], names: ["K.C. WOLF", "T.D."], ats: [[0.5, 0.5], [0.62, 0.45]], zoom: [1.02, 1.12], col: NAVY };
 const PH: Record<string, PH> = {
   p_hTuddy: tuddy([0.5, 0.25], [1.05, 1.15]), p_hSteely: steely([0.5, 0.4], [1.02, 1.14]), p_hFalcon: falcon([0.5, 0.45], [1.02, 1.12]),
-  p_hDolphin: td([0.5, 0.45], [1.02, 1.14]), p_hWolf: wolf([0.55, 0.42], [1, 1.1]), p_hHips: wolf([0.55, 0.72], [1.35, 1.5]),
+  p_hDolphin: tdf([0.42, 0.4], [1, 1.1]), p_hWolf: wolf([0.55, 0.42], [1, 1.1]), p_hHips: wolf([0.55, 0.72], [1.35, 1.5]),
   p_rAll: { ids: ALL, grid: 4, ats: [[0.5, 0.36], [0.5, 0.35], [0.5, 0.4], [0.5, 0.25], [0.5, 0.2], [0.5, 0.45], [0.5, 0.15], [0.6, 0.15], [0.5, 0.15], [0.55, 0.22], [0.5, 0.25], [0.5, 0.2]] },
-  p_mTD: td([0.5, 0.5], [1, 1.12]), p_mLegs: td([0.5, 0.6], [1.25, 1.4]), p_mTop: td([0.5, 0.4], [1.12, 1]),
+  p_mTD: tdf([0.42, 0.45], [1, 1.1]), p_mLegs: td([0.62, 0.55], [1.05, 1.2]), p_mTop: tdf([0.42, 0.35], [1.25, 1.12]),
   p_sSteely: steely([0.5, 0.45], [1, 1.12]), p_sChin: steely([0.52, 0.62], [1.45, 1.65]),
-  p_vRusher: rusher([0.5, 0.35], [1.02, 1.12]), p_vGim: rusher([0.5, 0.2], [1.4, 1.55]),
-  p_tTD: td([0.5, 0.35], [1.2, 1.3]), p_tGumbo: gumbo([0.62, 0.2], [1.02, 1.15]),
-  p_wWolf: wolf([0.55, 0.5], [1, 1.12]), p_wUncle: wolf([0.55, 0.6], [1.12, 1.25]), p_kHips: wolf([0.55, 0.78], [1.4, 1.55]),
+  p_vRusher: rusher([0.5, 0.35], [1.02, 1.12]), p_vGim: rusher([0.36, 0.42], [1.25, 1.4]),
+  p_tTD: tdf([0.42, 0.38], [1.1, 1.22]), p_tGumbo: gumbo([0.62, 0.2], [1.02, 1.15]),
+  p_wWolf: wolf([0.55, 0.5], [1, 1.12]), p_wUncle: wolf([0.55, 0.44], [1.04, 1.16]), p_kHips: wolf([0.55, 0.78], [1.4, 1.55]),
   p_pTuddy: tuddy([0.5, 0.22], [1.02, 1.14]), p_pRally: tuddy([0.5, 0.18], [1.3, 1.45]), p_pFalcon: falcon([0.5, 0.45], [1, 1.12]),
-  p_cRac: rac([0.55, 0.25], [1, 1.1]), p_cEyes: rac([0.5, 0.17], [1.4, 1.6]), p_cCrime: td([0.5, 0.6], [1.15, 1.3]),
-  p_lPair: PAIR, p_dRoary: roary([0.5, 0.3], [1.02, 1.14]), p_xWolf: wolf([0.5, 0.36], [1.2, 1.32]), p_zPair: PAIR,
+  p_cRac: rac([0.55, 0.25], [1, 1.1]), p_cEyes: rac([0.5, 0.17], [1.4, 1.6]), p_cCrime: td([0.62, 0.55], [1, 1.14]),
+  p_lPair: PAIR, p_dRoary: roary([0.5, 0.32], [1.25, 1.36]), p_xWolf: wolf([0.5, 0.36], [1.2, 1.32]), p_zPair: PAIR,
 };
 /** what stands behind a photo (never seen): the empty desk */
 const BACK: Spec = (s, f) => ({ ...DESK(s, f), people: [], subjects: [] });
@@ -90,7 +90,7 @@ const SPECS: Record<string, Spec> = {
   cGem: (s, f) => HOST(s, f, "ai:gemini", "grin", 1, W(9, "mythological")),
   lDesk: (s, f) => DESK(s, f, { "ai:claude": "set", "ai:gpt": "smile", "ai:grok": "smile", "ai:gemini": "set" }, -1, W(10, "no")),
   dGrok: (s, f) => DESK(s, f, { "ai:claude": "smile", "ai:gpt": "smile", "ai:grok": "smile", "ai:gemini": "smile" }, 1, W(11, "least")),
-  xBoard: (s, f) => BR(s, f, page("defense", "THE DEFENSE", ["NAMED FOR", "THE WOLFPACK,", "CHIEFS FANS"], [1], "#b3132b"), 1, W(12, "own")),
+  xBoard: (s, f) => BR(s, f, page("defense", "THE DEFENSE", ["NAMED FOR", "THE WOLFPACK", "A FAN GROUP"], [1], "#b3132b"), 1, W(12, "own")),
   xGem: (s, f) => HOST(s, f, "ai:gemini", "smile", -1, W(12, "called")),
   nBoard: (s, f) => SCREEN(s, f, SB(page("none", "NO MASCOT", ["PACKERS", "GIANTS", "JETS", "CHARGERS"], f >= W(13, "chargers") ? [0, 1, 2, 3] : f >= W(13, "jets") ? [2] : f >= W(13, "giants") ? [1] : [0], NAVY)), W(13, "no")),
   nVote: (s, f) => BR(s, f, page("vote", "NO MASCOT IS...", [f >= W(13, "claude") - 3 ? "CLAUDE: SMARTER" : "", f >= W(13, "gpt") - 3 ? "GPT: SMARTER" : "", f >= W(13, "gemini") - 3 ? "GEMINI: SMARTER" : ""], f >= W(13, "yes") - 3 ? [0, 1, 2] : [], NAVY), -1, W(13, "yes")),
@@ -114,11 +114,11 @@ export const ITEMS = (): Item[] => ([
   { key: "r-gem", kind: "pill", text: "INTIMIDATION FAILURE", sub: "Gemini's category", f0: W(1, "intimidation"), f1: B("rGem"), y: 20, size: 60 },
   score("r-all", "p_rAll", "28 MASCOTS", "12 of them here", W(1, "28") - 4),
   score("m-1", "p_mTD", "27 OF 40", "Claude, no photos"),
-  stamp("m-l", "p_mLegs", "WITH LEGS", W(2, "self") > 0 ? Af("p_mLegs") + 6 : Af("p_mLegs") + 6, "#00737a"),
+  stamp("m-l", "p_mLegs", "SELF-CONTRADICTORY", W(2, "self") - 2, "#00737a", 72),
   stamp("m-t", "p_mTop", "DUMBEST ON PAPER", W(2, "that") , RED, 76),
   score("s-1", "p_sSteely", "35 OF 40", "GPT, no photos"),
   score("s-2", "p_sChin", "70,000 NAMES", "sent in by fans", W(3, "70000") - 4),
-  score("v-1", "p_vRusher", "FIRST FOR 2", "Grok and Gemini, no photos"),
+  score("v-1", "p_vRusher", "FIRST FOR 2", "Grok (a tie) and Gemini, no photos"),
   score("t-1", "p_tTD", "FIRST FOR 2", "Claude and GPT, traded rules"),
   score("t-2", "p_tGumbo", "1ST OF 28", "Gemini, Grok's rulebook"),
   score("w-1", "p_wWolf", "FIRST FOR 2", "Claude and Gemini, with photos"),
@@ -128,8 +128,8 @@ export const ITEMS = (): Item[] => ([
   score("p-3", "p_pFalcon", "23 OF 40", "GPT, level with the wolf"),
   score("c-1", "p_cRac", "2ND OF 28", "Gemini, with photos"),
   stamp("c-2", "p_cCrime", "BIOLOGICAL CRIME", W(9, "biological") - 2, RED, 78),
-  { key: "l-l", kind: "pill", text: "25.7", sub: "of 28, average", f0: W(10, "wolf") > Af("p_lPair") ? W(10, "wolf") : Wn(10, "wolf", 2) - 4, f1: B("p_lPair"), y: 15.8, x: 26, size: 70 },
-  { key: "l-r", kind: "pill", text: "25.6", sub: "of 28, average", f0: W(10, "dolphin") - 4, f1: B("p_lPair"), y: 15.8, x: 72, size: 70 },
+  { key: "l-l", kind: "pill", text: "25.7", sub: "avg points", f0: W(10, "wolf") > Af("p_lPair") ? W(10, "wolf") : Wn(10, "wolf", 2) - 4, f1: B("p_lPair"), y: 15.8, x: 26, size: 70 },
+  { key: "l-r", kind: "pill", text: "25.6", sub: "avg points", f0: W(10, "dolphin") - 4, f1: B("p_lPair"), y: 15.8, x: 72, size: 70 },
   stamp("d-l", "p_dRoary", "LEAST DUMB", W(11, "detroits") + 4, GREEN),
   stamp("z-d", "p_zPair", "WHO'S DUMBER?", Af("p_zPair") + 4, RED, 88),
 ] as Item[]).filter((i) => i.f1 > i.f0);

@@ -41,5 +41,7 @@ export const PHOTOS: Record<string, Photo> = {
   nfl_las_vegas: { src: "https://static.clubs.nfl.com/image/private/t_new_photo_album/f_auto/raiders/oafjxhirxnkgkevr37ya", w: 1280, h: 720, crop: [0.62, 0.17, 0.9, 1], credit: "Photo: Las Vegas Raiders" },
   nfl_detroit: { src: "https://static.clubs.nfl.com/image/upload/t_new_photo_album/f_auto/lions/vjrngrdujzpz3eceqspg", w: 1280, h: 720, crop: [0.27, 0, 0.55, 0.95], credit: "Photo: Detroit Lions" },
   nfl_miami: { src: "https://static.clubs.nfl.com/image/private/f_auto/dolphins/t1onfozuqcsrzkmr0pfj", w: 2650, h: 900, crop: [0.1, 0, 0.66, 1], credit: "Photo: Miami Dolphins" },
+  // a second team photo with the face in clear view, for the rounds without photos; the AIs were shown nfl_miami
+  nfl_miami_face: { src: "https://static.clubs.nfl.com/image/private/f_auto/dolphins/aoi99j0hb2yc3jhto5it", w: 1280, h: 720, crop: [0.5, 0, 1, 1], credit: "Photo: Miami Dolphins" },
   nfl_new_england: { src: "https://static.clubs.nfl.com/image/upload/t_new_photo_album/f_auto/patriots/mithwckfycwjwbi7rr21", w: 1280, h: 720, crop: [0.3, 0.02, 0.8, 0.95], credit: "Photo: New England Patriots" },
 };
