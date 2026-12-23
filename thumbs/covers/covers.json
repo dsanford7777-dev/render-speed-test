@@ -742,5 +742,43 @@
       0.5,
       0.45
     ]
+  },
+  "EasyWins": {
+    "theme": "football",
+    "kicker": "CFP BRACKET · 4 AIs",
+    "lines": [
+      [
+        "NO EASY",
+        "w"
+      ],
+      [
+        "WINS",
+        "y"
+      ]
+    ],
+    "strip": "UTAH LOST THE 1 SEED",
+    "focus": [
+      0.5,
+      0.45
+    ]
+  },
+  "EasyByu": {
+    "theme": "football",
+    "kicker": "CFP · EASY WINS ERASED",
+    "lines": [
+      [
+        "BYU BEAT",
+        "w"
+      ],
+      [
+        "NOTRE DAME",
+        "y"
+      ]
+    ],
+    "strip": "BYU STILL LEFT OUT",
+    "focus": [
+      0.5,
+      0.45
+    ]
   }
 }
