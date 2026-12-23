@@ -10,6 +10,8 @@ By hand:   python3 experiments/cfp/bracket.py --dry-run --out /tmp/x          (n
 A "format" "cfp12nr" (season folder season-2026-norank, prompt-norank.md) is the 12-team question again with every
 ranking taken out of the data: see "The no-rankings question" in README.md.
 
+"cfp12easy" (season-2026-easywins, prompt-easywins.md, README-easywins.md) is the no-rankings bracket with every win over
+a team without a winning record deleted from the season; every loss stays.
 "cfp12full" (season-2026-full, prompt-full.md, README-full.md) is the no-rankings bracket asked from a much fuller
 pack: points by quarter, team statistics, head-to-head, awards and the ten seasons before, after a viewer's comment.
 Two more for the SEC bias episode (README-secbias.md), both with no rankings: "cfp12sec" (season-2026-norank,
@@ -124,7 +126,7 @@ SCHEMA_SEC = {"type": "object", "additionalProperties": False, "required": SCHEM
 SCHEMA_FULL = {"type": "object", "additionalProperties": False, "required": SCHEMA_NR["required"] + ["stats_effect", "history_effect", "awards_effect"],
                "properties": {**SCHEMA_NR["properties"], "stats_effect": {"type": "string"}, "history_effect": {"type": "string"}, "awards_effect": {"type": "string"}}}
 NR_FORMATS = {"cfp12nr": "prompt-norank.md", "cfp12sec": "prompt-secbias.md", "cfp12blind": "prompt-blind.md"}
-FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks", "cfprepicks", "dream", "bowls", "fiesta", "crossing")
+FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp12easy", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks", "cfprepicks", "dream", "bowls", "fiesta", "crossing")
 
 
 SCHEMA24 = {"type": "object", "additionalProperties": False,
@@ -515,6 +517,9 @@ def main():
     full = os.path.isfile(os.path.join(folder, "full.json"))
     if full != (a.format == "cfp12full"):
         sys.exit('"format": "cfp12full" goes with the full-data season folder (one that holds full.json), and only with one')
+    easy = os.path.isfile(os.path.join(folder, "easywins.json"))
+    if easy != (a.format == "cfp12easy"):
+        sys.exit('"format": "cfp12easy" goes with the easy-wins season folder (one that holds easywins.json), and only with one')
     norank = os.path.isfile(os.path.join(folder, "norank.json"))
     if norank != (a.format in NR_FORMATS):
         sys.exit('"format": "cfp12nr", "cfp12sec" or "cfp12blind" goes with a no-rankings season folder (one that holds norank.json), and only with one')
@@ -522,10 +527,12 @@ def main():
     if blind != (a.format == "cfp12blind"):
         sys.exit('"format": "cfp12blind" goes with a blind season folder (season-2026-blind), and only with one')
     real = None     # blind runs: code -> real team name (never part of the prompt)
-    if norank or full:      # the pack was built without the rankings file; this run never opens it either
+    if norank or full or easy:      # the pack was built without the rankings file; this run never opens it either
         max_tokens, schema = MAX_TOKENS_24, (SCHEMA_FULL if full else SCHEMA_SEC if a.format == "cfp12sec" else SCHEMA_NR)
-        source = os.path.join(HERE, json.load(open(os.path.join(folder, "full.json" if full else "norank.json"), encoding="utf-8"))["source"])
+        source = os.path.join(HERE, json.load(open(os.path.join(folder, "full.json" if full else "easywins.json" if easy else "norank.json"), encoding="utf-8"))["source"])
         rows = list(csv.DictReader(open(os.path.join(source, "teams.csv"), encoding="utf-8")))
+        if easy:            # only the teams the pack lists can be picked
+            rows = [t for t in rows if int(t["wins"]) > int(t["losses"])]
         teams = [t["team"] for t in rows]
         ranked = [t["team"] for t in sorted(rows, key=lambda t: (-int(t["wins"]), int(t["losses"]), t["team"]))]   # --dry-run only
         if blind:
@@ -535,7 +542,7 @@ def main():
     else:
         teams = [t["team"] for t in csv.DictReader(open(os.path.join(folder, "teams.csv"), encoding="utf-8"))]
         ranked = [t["team"] for t in json.load(open(os.path.join(folder, "rankings.json"), encoding="utf-8"))["cfp_top25"]["teams"]]
-    prompt = open(os.path.join(HERE, "prompt-full.md" if full else NR_FORMATS[a.format] if norank else "prompt-24.md" if big else "prompt.md"), encoding="utf-8").read() + open(os.path.join(folder, "data-pack.md"), encoding="utf-8").read()
+    prompt = open(os.path.join(HERE, "prompt-full.md" if full else "prompt-easywins.md" if easy else NR_FORMATS[a.format] if norank else "prompt-24.md" if big else "prompt.md"), encoding="utf-8").read() + open(os.path.join(folder, "data-pack.md"), encoding="utf-8").read()
     if full and "(to be added when they are announced)" in prompt and not a.dry_run:
         sys.exit("the full-data pack has no awards section yet (awards.json): not asking any model")
     sha = hashlib.sha256(prompt.encode()).hexdigest()
