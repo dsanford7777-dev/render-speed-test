@@ -114,7 +114,7 @@ const SPECS: Record<string, Spec> = {
   pNum: (s, f) => BR(s, f, B.PASS(f >= W(11, "nebraska") && f >= Wn(11, "nebraska", 2) ? 2 : 1), 1, W(11, "152")),
 
   zLsu: (s, f) => ONEL(s, f, LSU, -6, "grin", 1, W(12, "lsu")),
-  zNeb: (s, f) => aside(ONE(s, f, NEB, 6, "stern", -1, W(12, "nebraska")), 0.55),
+  zNeb: (s, f) => aside(ONE(s, f, NEB, 6, "stern", -1, W(12, "nebraska")), 0.42),
 };
 
 export const STORY = makeStory(CUTS, TOTAL, SPECS);
