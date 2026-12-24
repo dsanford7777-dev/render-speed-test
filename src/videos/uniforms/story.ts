@@ -24,7 +24,7 @@ const CUTS: [string, number][] = [
   // 5: Grok slipped on Notre Dame too. By name, it had the Irish first, for a "simple green jersey." Their standard home jersey has been navy since 1984. Shown the photo, Grok wrote down navy, and moved them to second.
   ["p_nNd", A(5)], ["nGrok", W(5, "by") - 2], ["p_nNavy", W(5, "their") - 2], ["nBoard", W(5, "shown") - 2],
   // 6: So is Michigan really that good? Gemini called the winged helmet one of the most recognizable designs in all of sports. Claude praised the block M on the helmet. There is no M on that helmet. From the photos, only Grok held out, with Michigan 6th: "solid and straightforward."
-  ["p_mMich", A(6)], ["mGem", W(6, "gemini") - 2], ["p_mWing", W(6, "winged") - 2], ["mClaude", W(6, "claude") - 2], ["p_mNoM", W(6, "there") - 2], ["mBoard", W(6, "from") - 2], ["mGrok", W(6, "solid") - 2],
+  ["p_mMich", A(6)], ["mGem", W(6, "gemini") - 2], ["p_mWing", W(6, "one") - 2], ["mClaude", W(6, "claude") - 2], ["p_mNoM", W(6, "there") - 2], ["mBoard", W(6, "from") - 2], ["mGrok", W(6, "solid") - 2],
   // 7: We asked for the photo list 3 times. Grok changed its number one every time, and once had Michigan last. One of Claude's lists had Oklahoma first. But Michigan still topped 9 of the 12 photo lists.
   ["tDesk", A(7)], ["tGrok", W(7, "grok") - 2], ["p_tOu", Wn(7, "one", 2) - 2], ["tBoard", W(7, "but") - 2],
   // 8: At the bottom, Tennessee finished last both times. GPT called the orange memorable, but the layout plain. Nebraska slid from 7th to 10th, and Gemini had it last both times.
@@ -47,7 +47,7 @@ const PH: Record<string, PH> = {
   p_fTwo: { ids: ["r_georgia", "r_oklahoma"], names: ["GEORGIA", "OKLAHOMA"], ats: mid(2, 0.35), zoom: [1, 1.05], col: COL.oklahoma },
   p_aBama: real("alabama"), p_aBold: real("alabama", [0.4, 0.2], [1.2, 1.32]), p_aFame: real("alabama", [0.5, 0.5], [1.15, 1.05]),
   p_sPsu: real("penn_state", [0.5, 0.35]), p_sGen: real("penn_state", [0.5, 0.25], [1.25, 1.35]), p_sPure: { ...real("penn_state", [0.5, 0.4], [1, 1.06]), ...wide },
-  p_lLsu: real("lsu"), p_lWhite: real("lsu", [0.5, 0.4], [1.12, 1.22]), p_lHome: { ...real("lsu", [0.5, 0.45], [1, 1.08]), ...wide }, p_lBusy: real("lsu", [0.6, 0.6], [1.3, 1.4]),
+  p_lLsu: real("lsu"), p_lWhite: real("lsu", [0.5, 0.4], [1.12, 1.22]), p_lHome: { ...real("lsu", [0.5, 0.45], [1, 1.08]), ...wide }, p_lBusy: real("lsu", [0.55, 0.4], [1.08, 1.18]),
   p_nNd: real("notre_dame"), p_nNavy: real("notre_dame", [0.5, 0.45], [1.12, 1.22]),
   p_mMich: real("michigan"), p_mWing: real("michigan", [0.42, 0.18], [1.9, 2.1]), p_mNoM: real("michigan", [0.42, 0.18], [2.2, 2.4]),
   p_tOu: real("oklahoma", [0.6, 0.2]), p_bTenn: real("tennessee"), p_bNeb: real("nebraska", [0.5, 0.4]),
@@ -71,7 +71,7 @@ const SPECS: Record<string, Spec> = {
   lOne: (s, f) => HOST(s, f, "ai:grok", "shock", -1, W(4, "problem")),
   lClaude: (s, f) => HOST(s, f, "ai:claude", "stern", 1, W(4, "too")),
   nGrok: (s, f) => HOST(s, f, "ai:grok", "grin", 1, W(5, "green")),
-  nBoard: (s, f) => SCREEN(s, f, SB(aiPage("grok", "nd", "NOTRE DAME", ["BY NAME: GREEN, 1ST", "BY PHOTO: NAVY, 2ND"], f >= W(5, "navy") - 3 ? [1] : [0])), W(5, "second")),
+  nBoard: (s, f) => SCREEN(s, f, SB(aiPage("grok", "nd", "NOTRE DAME", ["NAME: GREEN", "PHOTO: NAVY", "1ST TO 2ND"], f >= W(5, "second") - 3 ? [2] : [1])), W(5, "second")),
   mGem: (s, f) => HOST(s, f, "ai:gemini", "grin", -1, W(6, "called")),
   mClaude: (s, f) => HOST(s, f, "ai:claude", "smile", 1, W(6, "block")),
   mBoard: (s, f) => BR(s, f, page("mich", "MICHIGAN, BY PHOTO", T4("1ST", "1ST", "6TH", "1ST"), f >= W(6, "grok") - 3 ? [2] : [0, 1, 3], COL.michigan), 1, W(6, "6th")),
@@ -98,7 +98,7 @@ export const ITEMS = (): Item[] => ([
   stamp("h-a", "p_hBama", "OVERRATED?", W(0, "overrated") - 3),
   pill("f-g", "p_fGrid", "THE 12", "most wins ever"),
   { key: "f-four", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: Af("fFour"), f1: B("fFour"), y: 26 },
-  pill("a-3", "p_aBama", "3RD OF 12", "all 4 AIs, both rounds", W(2, "third") - 3),
+  pill("a-3", "p_aBama", "3RD OF 12", "combined, both rounds", W(2, "third") - 3),
   pill("a-g", "aGrok", "1ST OF 12", "Alabama, by photo", W(2, "tide") - 3),
   stamp("a-b", "p_aBold", "BOLD AND TIMELESS", W(2, "bold"), GREEN, 16, 80),
   stamp("a-f", "p_aFame", "FAME, NOT DESIGN?", W(2, "reputation"), RED, 16, 80),
@@ -116,7 +116,7 @@ export const ITEMS = (): Item[] => ([
   stamp("m-n", "p_mNoM", "NO M HERE", Wn(6, "no", 1), NAVY, 16, 100),
   pill("t-o", "p_tOu", "1ST OF 12", "Claude, third list", W(7, "oklahoma") - 3),
   pill("b-t", "p_bTenn", "LAST AND LAST", "by name, by photo", W(8, "last") - 3, 72),
-  pill("b-n", "p_bNeb", "7TH TO 10TH", "all 4 AIs", W(8, "7th") - 3),
+  pill("b-n", "p_bNeb", "7TH TO 10TH", "all 4 lists combined", W(8, "7th") - 3),
   pill("b-g", "bGem", "12TH OF 12", "Nebraska, both rounds", Wn(8, "last", 2) - 3),
   pill("e-l", "p_eLsu", "11TH", "both rounds", W(9, "lsu") - 3),
   pill("e-t", "p_eTenn", "12TH", "both rounds"),
