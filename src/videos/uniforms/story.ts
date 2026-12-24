@@ -27,7 +27,7 @@ const CUTS: [string, number][] = [
   // 6: But were they really judging blind? We asked them to name each school from the covered photos. Gemini got all 12. The other 3 missed one each. GPT and Grok took Nebraska for Wisconsin. Claude took Oklahoma for Arkansas. So they mostly knew, and they still changed their lists.
   ["qDesk", A(6)], ["p_qCov", W(6, "we") - 2], ["qBoard", W(6, "gemini") - 2], ["p_qNeb", W(6, "gpt") - 2], ["p_qOu", W(6, "claude") - 2], ["qKnew", W(6, "so") - 2],
   // 7: Now the part that gave GPT away. Same covered photos, but we told them the schools. Gemini's top 3 didn't move. GPT tore up its list. LSU fell from first to 10th. Notre Dame jumped from 9th to second. Penn State climbed from last to 5th.
-  ["gGpt", A(7)], ["p_gPair", W(7, "same") - 2], ["gGem", W(7, "geminis") - 2], ["gTear", W(7, "tore") - 6], ["p_gLsu", W(7, "lsu") - 2], ["p_gNd", W(7, "notre") - 2], ["p_gPsu", W(7, "penn") - 2],
+  ["gGpt", A(7)], ["p_gPair", W(7, "same") - 2], ["gGem", W(7, "geminis") - 2], ["gTear", Wn(7, "gpt", 2) - 2], ["p_gLsu", W(7, "lsu") - 2], ["p_gNd", W(7, "notre") - 2], ["p_gPsu", W(7, "penn") - 2],
   // 8: That's close to the list GPT made before it saw a single uniform. We ran it all twice more, and GPT did it again both times. Tell it the school, and the school wins. Gemini stuck closer to the picture every time.
   ["bNow", A(8)], ["bOld", W(8, "before") - 2], ["bTry", W(8, "we") - 2], ["bGpt", W(8, "tell") - 2], ["bGem", W(8, "gemini") - 2],
   // 9: Penn State fans will say plain is the whole point. And GPT agrees, once it has the name. From the photo alone, that uniform was "comparatively generic." With the name attached, the same photo was "unusually pure and memorable."

@@ -22,6 +22,7 @@ What was done to them:
 
 - the player was cut out and put on plain gray; faces blurred;
 - team logos, words, names, numbers, conference patches and maker marks were painted over in the color next to them;
+  two tiny maker marks were missed (LSU's helmet front, USC's glove), and a faint trace of one number shows on Nebraska's jersey;
 - kept, because they are the look and not a logo: Michigan's helmet wings, stripes, and the award stickers on Ohio State's and
   Michigan's helmets. Alabama's helmet number is a number, so it is covered;
 - Notre Dame only: the photographer's edit had turned the gold pants neon yellow and the navy jersey purple, so those two colors were
