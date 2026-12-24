@@ -348,5 +348,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "rpQxMjrBgtg",
+    "release": "EasyWins-20261223-0313",
+    "asset": "EasyWins.mp4",
+    "publishAt": "2027-01-01T16:00:00Z",
+    "title": "We Erased Every Easy Win. 4 AIs Picked the Playoff Again and Utah Lost the 1 Seed #ai #shorts",
+    "caption": "We Erased Every Easy Win. 4 AIs Picked the Playoff Again and Utah Lost the 1 Seed #ai\n\nAfter our no-rankings bracket, a lot of you said winning doesn't count if you play terrible teams. So we erased every easy win and asked the same four AIs to pick the 12-team playoff again, three times each.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
