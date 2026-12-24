@@ -1,0 +1,94 @@
+{
+ "round": "blind",
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 3,
+ "prompt": "You are one of four judges ranking college football home uniforms from most iconic to least iconic.\nIconic means the look itself: a design so strong, simple or timeless that it stands on its own. Judge the uniform only: helmet, colors, stripes, jersey and pants. Do not judge the team's wins, its players or its fame.\nYou get one picture of each of 12 uniforms. Logos, names and numbers are covered on purpose. Judge only what you see. Do not try to work out which schools they are. The smooth patches left by the covering, the blurred faces, the poses and the photo quality are not part of the uniform.\nReply with ONE JSON object and nothing else:\n{\"ranking\": [{\"id\": \"<id>\", \"why\": \"<at most 15 words about the uniform>\"}, ... all 12, most iconic first], \"number_one_case\": \"<two sentences>\", \"last_place_case\": \"<one sentence>\"}\nIDS\n- Uniform K\n- Uniform I\n- Uniform H\n- Uniform A\n- Uniform E\n- Uniform J\n- Uniform C\n- Uniform G\n- Uniform L\n- Uniform F\n- Uniform B\n- Uniform D\n",
+ "prompt_sha256": "6bafbc2827ed0a5a2974df3c5d32dbd6c4c05b508bd2c3c79d38b53bde98322c",
+ "pictures": 12,
+ "asks": [
+  {
+   "asked_at": "2026-12-24T05:16:13Z",
+   "problems": [],
+   "reply": "{\"ranking\": [{\"id\": \"Uniform H\", \"why\": \"The winged navy-and-yellow helmet paired with bold yellow pants is an unmistakable design.\"}, {\"id\": \"Uniform C\", \"why\": \"Silver helmet with a bold tricolor stripe and matching sleeve stripes create crisp cohesion.\"}, {\"id\": \"Uniform F\", \"why\": \"Bright yellow helmet and pants with purple-and-white stripes pop against the clean white jersey.\"}, {\"id\": \"Uniform D\", \"why\": \"Rich maroon and gold colors with shoulder stripes and striped pants look timeless.\"}, {\"id\": \"Uniform E\", \"why\": \"Metallic gold helmet and pants paired with a deep navy jersey exude classic simplicity.\"}, {\"id\": \"Uniform K\", \"why\": \"Bright red helmet with a white stripe and multi-striped silver pants feel sharp.\"}, {\"id\": \"Uniform A\", \"why\": \"White helmet with a red stripe and matching sleeve stripes balance the red-and-white look.\"}, {\"id\": \"Uniform L\", \"why\": \"Burnt orange jersey with white sleeve stripes pairs cleanly with crisp white helmet and pants.\"}, {\"id\": \"Uniform I\", \"why\": \"Bright orange jersey with a matching helmet stripe and double-striped white pants stands out.\"}, {\"id\": \"Uniform J\", \"why\": \"Deep crimson helmet and jersey with double-striped white pants offer a clean, minimal look.\"}, {\"id\": \"Uniform B\", \"why\": \"Solid red helmet and jersey with double-striped white pants are classic but very plain.\"}, {\"id\": \"Uniform G\", \"why\": \"Plain white helmet, plain navy jersey, and plain white pants lack any distinctive stripes.\"}], \"number_one_case\": \"Uniform H earns the top spot because its winged navy-and-yellow helmet is one of the most distinctive and recognizable designs in football. Paired with solid navy on top and bright yellow pants below, the color blocking is bold, balanced, and timeless.\", \"last_place_case\": \"Uniform G finishes last because its plain white helmet, solid navy jersey, and unstriped white pants lack any defining visual details.\"}",
+   "input_tokens": 13423,
+   "output_tokens": 1172,
+   "usd": 0.01155,
+   "raw_usage": {
+    "completion_tokens": 1172,
+    "prompt_tokens": 13423,
+    "total_tokens": 14595
+   },
+   "seconds": 18.8
+  }
+ ],
+ "parsed": {
+  "ranking": [
+   {
+    "id": "Uniform H",
+    "why": "The winged navy-and-yellow helmet paired with bold yellow pants is an unmistakable design."
+   },
+   {
+    "id": "Uniform C",
+    "why": "Silver helmet with a bold tricolor stripe and matching sleeve stripes create crisp cohesion."
+   },
+   {
+    "id": "Uniform F",
+    "why": "Bright yellow helmet and pants with purple-and-white stripes pop against the clean white jersey."
+   },
+   {
+    "id": "Uniform D",
+    "why": "Rich maroon and gold colors with shoulder stripes and striped pants look timeless."
+   },
+   {
+    "id": "Uniform E",
+    "why": "Metallic gold helmet and pants paired with a deep navy jersey exude classic simplicity."
+   },
+   {
+    "id": "Uniform K",
+    "why": "Bright red helmet with a white stripe and multi-striped silver pants feel sharp."
+   },
+   {
+    "id": "Uniform A",
+    "why": "White helmet with a red stripe and matching sleeve stripes balance the red-and-white look."
+   },
+   {
+    "id": "Uniform L",
+    "why": "Burnt orange jersey with white sleeve stripes pairs cleanly with crisp white helmet and pants."
+   },
+   {
+    "id": "Uniform I",
+    "why": "Bright orange jersey with a matching helmet stripe and double-striped white pants stands out."
+   },
+   {
+    "id": "Uniform J",
+    "why": "Deep crimson helmet and jersey with double-striped white pants offer a clean, minimal look."
+   },
+   {
+    "id": "Uniform B",
+    "why": "Solid red helmet and jersey with double-striped white pants are classic but very plain."
+   },
+   {
+    "id": "Uniform G",
+    "why": "Plain white helmet, plain navy jersey, and plain white pants lack any distinctive stripes."
+   }
+  ],
+  "number_one_case": "Uniform H earns the top spot because its winged navy-and-yellow helmet is one of the most distinctive and recognizable designs in football. Paired with solid navy on top and bright yellow pants below, the color blocking is bold, balanced, and timeless.",
+  "last_place_case": "Uniform G finishes last because its plain white helmet, solid navy jersey, and unstriped white pants lack any defining visual details."
+ },
+ "valid": true,
+ "ranking": [
+  "Michigan",
+  "Ohio State",
+  "LSU",
+  "USC",
+  "Notre Dame",
+  "Georgia",
+  "Nebraska",
+  "Texas",
+  "Tennessee",
+  "Alabama",
+  "Oklahoma",
+  "Penn State"
+ ]
+}
