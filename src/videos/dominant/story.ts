@@ -1,5 +1,5 @@
 // "4 AIs rank college football's most dominant seasons" (AIRunsEverything): the shots. Each season being argued about is
-// shown by plain players in that team's colors on the football set (no logos, no real person); the four AIs sit at the
+// shown by plain players in that team's colors (jersey numbers picked so none is a star of that season) on the football set (no logos, no real person); the four AIs sit at the
 // desk; the boards hold their saved answers. Sources: claims.md.
 import { FPS, SEG_TIMES, TOTAL, wordAt, words } from "./timeline";
 import { makeStory, cuesFor, bracket, desk, host, screen, stadium, mv, kick, snap, add, head, P, Item, Spec, Vid, V3, Expr } from "../mascotfb/kit";
@@ -14,14 +14,14 @@ const NEB = "#e31937", ARMY = "#16121a", OU = "#990000", FSU = "#782f40", LSU = 
 
 /** players of one team on the far sideline: `nums`, bare-headed or in helmets; the set is dressed in the team's colors */
 const SIDE: V3 = [0, 0, FB.coach.far[2]];
-const trio = (team: string, nums: number[], expr: Expr = "stern", helmet = false, side = 1, kAt = -1): Spec => (s, f) => {
+const trio = (team: string, nums: (number | string)[], expr: Expr = "stern", helmet = false, side = 1, kAt = -1): Spec => (s, f) => {
   const xs = [0, 1.05, -1.05], people = nums.map((n, i) => P(`player@${team}:${n}${helmet && i ? ":helmet" : ""}`, add(SIDE, xs[i], 0, i ? 0.5 : 0), expr, 0));
   return { light: "day", teams: [team, team], dof: 0.3, focus: head(SIDE), shadowR: 30, people,
     cam: kick(mv(s, f, { pos: add(SIDE, 0.4 * side, 1.4, -7.4), look: add(SIDE, 0, 1.12, 0), fov: 44, roll: 0.02 * side }, { pos: add(SIDE, -0.15 * side, 1.35, -6.6), look: add(SIDE, 0, 1.12, 0), fov: 44, roll: -0.015 * side }), f, kAt, 0.8),
     subjects: [[people[0].who, head(SIDE), 0.25]] };
 };
 /** one player, a snap in */
-const one = (team: string, num: number, expr: Expr = "stern", helmet = false, side = 1, kAt = -1): Spec => (s, f) => {
+const one = (team: string, num: number | string, expr: Expr = "stern", helmet = false, side = 1, kAt = -1): Spec => (s, f) => {
   const who = `player@${team}:${num}${helmet ? ":helmet" : ""}`;
   return { light: "day", teams: [team, team], dof: 0.5, focus: head(SIDE), closeup: true, shadowR: 30, people: [P(who, SIDE, expr, 0)],
     cam: kick(snap(add(SIDE, 0.4 * side, 1.5, -4.6), add(SIDE, 0, 1.3, 0), f, s.a, { fov: 40, roll: 0.03 * side }, 1.5, 6), f, kAt, 0.8), subjects: [[who, head(SIDE), 0.25]] };
@@ -43,7 +43,7 @@ const CUTS: [string, number][] = [
   // 6: Now, LSU fans. The 2019 team scored the most points of all 26. It also gave up the most, so its average margin was the smallest. With names hidden, no AI had it in the top 10. With names, only Gemini did. 10th.
   ["lOne", A(6)], ["lTrio", W(6, "2019") - 2], ["lDef", W(6, "it") - 2], ["lBoard", W(6, "with") - 2], ["lGem", Wn(6, "with", 2) - 2], ["lTen", W(6, "10th") - 2],
   // 7: Grok didn't blink at the names. Same 10 teams, same order, sorted by average margin. So 1989 Houston, which lost twice, sits 3rd, ahead of Florida State's perfect season. And 2001 Miami misses the cut.
-  ["gHost", A(7)], ["gBoard", W(7, "same") - 2], ["gHou", W(7, "1989") - 4], ["gRank", W(7, "ahead") - 2], ["gMia", W(7, "2001") - 4],
+  ["gHost", A(7)], ["gBoard", W(7, "same") - 2], ["gHou", W(7, "1989") - 4], ["gRank", W(7, "ahead") - 2], ["gMia", Wn(7, "and", 1) - 2],
   // 8: Want to know what one bowl game is worth? 1987 Oklahoma lost the Orange Bowl. Leave that game out, and all 4 had Oklahoma in the top 10. Put it back, and only Claude did.
   ["bDesk", A(8)], ["bOkla", W(8, "1987") - 2], ["bBoard", W(8, "leave") - 2], ["bClaude", W(8, "only") - 4],
   // 9: So we added up the 4 final ballots. 10 points for 1st, 9 for 2nd. Army wins, with 35. Nebraska is right behind, with 33. Florida State and 1956 Oklahoma tie for 3rd.
@@ -57,55 +57,55 @@ const faces = (...e: Expr[]) => Object.fromEntries(ALL.map((k, i) => [k, e[i]]))
 const G5 = ["1. ARMY 1944", "2. OKLAHOMA 1956", "3. HOUSTON 1989", "4. FLA. STATE 2013", "5. NEBRASKA 1995"];
 
 const SPECS: Record<string, Spec> = {
-  hNeb: trio("Nebraska", [32, 58, 7], "stern", false, 1, W(0, "dominant")),
+  hNeb: trio("Nebraska", ["43:brown", 61, "38:dark"], "stern", false, 1, W(0, "dominant")),
   hHid: (s, f) => BR(s, f, page("hidden", "WHICH IS BEST?", ["9-0, +52.1", "14-0, +39.5", "12-0, +38.7", "15-0, +26.5"], [], NAVY), 1, W(0, "hidden")),
   hNobody: (s, f) => SCREEN(s, f, SB(page("zero", "NAMES HIDDEN", ["1995 NEBRASKA", "FIRST: 0 OF 4"], [1], NEB)), W(0, "first")),
   hDesk: (s, f) => DESK(s, f, faces("neutral", "shock", "neutral", "shock"), 1, W(0, "names")),
-  hOne: one("Nebraska", 32, "smile", false, 1, W(0, "1")),
+  hOne: one("Nebraska", "43:brown", "smile", false, 1, W(0, "1")),
   rFour: (s, f) => DESK(s, f, faces("smile", "smile", "set", "grin"), -1, W(1, "gemini")),
   rList: (s, f) => BR(s, f, page("list", "THE LIST", ["26 SEASONS", "SINCE 1936", "PICK A TOP 10"], f >= W(1, "picked") ? [2] : f >= W(1, "1936") - 4 ? [1] : [0], NAVY), 1, W(1, "26")),
   rStad: (s, f) => STAD(s, f),
   rBowl: (s, f) => BR(s, f, page("bowls", "OLD BOWL GAMES", ["NCAA STATS: OUT", "OUR LIST: IN"], f >= W(1, "2002") - 6 ? [1] : [0], NAVY), -1, W(1, "left")),
-  nTrio: trio("Nebraska", [7, 32, 58], "smile", true, -1, W(2, "39")),
+  nTrio: trio("Nebraska", ["38:dark", "43:brown", 61], "smile", true, -1, W(2, "39")),
   nBoard: (s, f) => BR(s, f, page("nhid", "NEBRASKA, NO NAME", ["GEMINI: 2ND", f >= W(2, "4th") - 14 ? "GPT: 4TH" : ""], f >= W(2, "4th") - 14 ? [1] : [0], NAVY), 1, W(2, "2nd")),
   nNamed: (s, f) => BR(s, f, page("nshow", "NEBRASKA, NAMED", ["GEMINI: 1ST", "GPT: 1ST"], [0, 1], NEB), -0.6, W(2, "1st")),
   nGpt: (s, f) => HOST(s, f, "ai:gpt", "grin", -1, W(2, "called")),
-  nOne: one("Nebraska", 58, "grin", false, -1, W(2, "overwhelming")),
+  nOne: one("Nebraska", 61, "grin", false, -1, W(2, "overwhelming")),
   qDesk: (s, f) => DESK(s, f, faces("set", "dazed", "set", "dazed"), 1, W(3, "twice")),
   qTally: (s, f) => BR(s, f, page("tally", "NEBRASKA FIRST", ["HIDDEN: 0 OF 12", f >= Wn(3, "names", 2) ? "SHOWN: 4 OF 12" : ""], f >= Wn(3, "names", 2) ? [1] : [0], NEB), 1, W(3, "0")),
   qKnew: (s, f) => SCREEN(s, f, SB(page("knew", "KNEW NEBRASKA?", ["GPT: YES", "GROK: YES", "GEMINI: YES", "CLAUDE: NO"], [0, 1, 2], NAVY)), W(3, "recognize")),
   qClaude: (s, f) => HOST(s, f, "ai:claude", "dazed", 1, W(3, "claude")),
   aGpt: (s, f) => HOST(s, f, "ai:gpt", "stern", 1, W(4, "dropped")),
-  aTrio: trio("Army", [35, 41, 20], "stern", false, 1, W(4, "504")),
+  aTrio: trio("Army", [48, 61, 36], "stern", false, 1, W(4, "504")),
   aClaude: (s, f) => HOST(s, f, "ai:claude", "set", -1, W(4, "year")),
-  aOne: one("Army", 41, "stern", false, -1, W(4, "wartime")),
+  aOne: one("Army", 61, "stern", false, -1, W(4, "wartime")),
   aBoard: (s, f) => BR(s, f, aiPage("claude", "top", "TOP 3", ["1. OKLAHOMA 1956", "2. ARMY 1944", "3. FLA. STATE 2013"], [0]), 1, W(4, "1")),
-  aOkla: one("Oklahoma", 45, "smile", false, 1, W(4, "1956")),
-  fTrio: trio("Florida State", [5, 80, 26], "grin", true, 1, W(5, "+553")),
+  aOkla: one("Oklahoma", 48, "smile", false, 1, W(4, "1956")),
+  fTrio: trio("Florida State", ["46:brown", 61, "38:dark"], "grin", true, 1, W(5, "+553")),
   fGem: (s, f) => HOST(s, f, "ai:gemini", "smile", 1, W(5, "first")),
   fBoard: (s, f) => BR(s, f, aiPage("gemini", "top", "TOP 3", ["1. NEBRASKA 1995", "2. ARMY 1944", "3. FLA. STATE 2013"], [2]), -1, W(5, "3rd")),
-  lOne: one("LSU", 9, "grin", false, 1, W(6, "lsu")),
-  lTrio: trio("LSU", [9, 1, 22], "smile", true, 1, W(6, "most")),
-  lDef: trio("LSU", [24, 7, 8], "set", true, -1, W(6, "gave")),
+  lOne: one("LSU", "46:dark", "grin", false, 1, W(6, "lsu")),
+  lTrio: trio("LSU", ["46:dark", 61, "38:brown"], "smile", true, 1, W(6, "most")),
+  lDef: trio("LSU", ["38:brown", "46:dark", 61], "set", true, -1, W(6, "gave")),
   lBoard: (s, f) => BR(s, f, page("lsu", "LSU IN THE TOP 10?", ["CLAUDE: NO", "GPT: NO", "GROK: NO", "GEMINI: NO"], [], LSU), 1, W(6, "no")),
   lGem: (s, f) => HOST(s, f, "ai:gemini", "smile", -1, W(6, "gemini")),
-  lTen: one("LSU", 1, "dazed", false, -1, W(6, "10th")),
+  lTen: one("LSU", 61, "dazed", false, -1, W(6, "10th")),
   gHost: (s, f) => HOST(s, f, "ai:grok", "set", 1, W(7, "blink")),
   gBoard: (s, f) => BR(s, f, aiPage("grok", "five", "TOP 5", G5, []), 1, W(7, "order")),
-  gHou: trio("Houston", [11, 4, 81], "grin", true, -1, W(7, "3rd")),
+  gHou: trio("Houston", ["48:brown", 61, "36:dark"], "grin", true, -1, W(7, "3rd")),
   gRank: (s, f) => BR(s, f, aiPage("grok", "five2", "TOP 5", G5, [2]), -1, W(7, "ahead")),
-  gMia: trio("Miami", [26, 52, 11], "shock", false, 1, W(7, "misses")),
+  gMia: trio("Miami", ["48:dark", 61, "37:brown"], "shock", false, 1, W(7, "misses")),
   bDesk: (s, f) => DESK(s, f, faces("smile", "set", "smile", "set"), -1, W(8, "worth")),
-  bOkla: trio("Oklahoma", [6, 44, 79], "dazed", true, 1, W(8, "lost")),
+  bOkla: trio("Oklahoma", ["46:brown", 61, "38:dark"], "dazed", true, 1, W(8, "lost")),
   bBoard: (s, f) => BR(s, f, page("ou", "1987 OKLAHOMA", ["IN THE TOP 10:", "NO BOWL: 4 OF 4", f >= W(8, "put") ? "WITH BOWL: 1 OF 4" : ""], f >= W(8, "put") ? [2] : [1], OU), 1, W(8, "4")),
   bClaude: (s, f) => HOST(s, f, "ai:claude", "smile", 1, W(8, "claude")),
   tDesk: (s, f) => DESK(s, f, faces("smile", "grin", "set", "smile"), 1, W(9, "added")),
   tRule: (s, f) => SCREEN(s, f, SB(page("rule", "THE POINTS", ["1ST PLACE: 10", "2ND PLACE: 9", "10TH PLACE: 1"], f >= W(9, "9") - 3 ? [1] : [0], NAVY)), W(9, "9")),
-  tArmy: trio("Army", [35, 41, 20], "smile", false, -1, W(9, "wins")),
-  tNeb: trio("Nebraska", [32, 58, 7], "stern", true, 1, W(9, "33")),
+  tArmy: trio("Army", [48, 61, 36], "smile", false, -1, W(9, "wins")),
+  tNeb: trio("Nebraska", ["43:brown", 61, "38:dark"], "stern", true, 1, W(9, "33")),
   tBoard: (s, f) => BR(s, f, page("final", "ALL 4 BALLOTS", ["ARMY 1944: 35", "NEBRASKA 1995: 33", "FLA. STATE 2013: 32", "OKLAHOMA 1956: 32", "TEXAS 2005: 16"], f >= W(9, "tie") - 4 ? [2, 3] : [2], NAVY), 1, W(9, "tie")),
-  zArmy: one("Army", 35, "stern", false, 1, W(10, "dominant")),
-  zWar: trio("Army", [41, 35, 20], "stern", false, -1, W(10, "asterisk")),
+  zArmy: one("Army", 48, "stern", false, 1, W(10, "dominant")),
+  zWar: trio("Army", [61, 48, 36], "stern", false, -1, W(10, "asterisk")),
   next: (s, f) => DESK(s, f, faces("grin", "smile", "grin", "smile"), -1, W(10, "playoff")),
 };
 
