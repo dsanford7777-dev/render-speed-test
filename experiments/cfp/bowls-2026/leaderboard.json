@@ -1,56 +1,76 @@
 {
- "bowls_played": 5,
+ "bowls_played": 14,
  "board": [
   {
-   "who": "gemini-4-hydrogen",
-   "right": 3,
-   "wrong": 2,
-   "confidence_points": 85,
+   "who": "gpt-6-1-terra",
+   "right": 9,
+   "wrong": 5,
+   "confidence_points": 222,
    "missed": [
     "B03",
-    "B04"
+    "B04",
+    "B11",
+    "B12",
+    "B13"
    ]
   },
   {
-   "who": "gpt-6-1-terra",
-   "right": 3,
-   "wrong": 2,
-   "confidence_points": 77,
+   "who": "gemini-4-hydrogen",
+   "right": 9,
+   "wrong": 5,
+   "confidence_points": 193,
    "missed": [
     "B03",
-    "B04"
+    "B04",
+    "B11",
+    "B12",
+    "B13"
    ]
   },
   {
    "who": "claude-haiku-5-5",
-   "right": 3,
-   "wrong": 2,
-   "confidence_points": 70,
+   "right": 9,
+   "wrong": 5,
+   "confidence_points": 174,
    "missed": [
     "B03",
-    "B04"
-   ]
-  },
-  {
-   "who": "grok-4-7",
-   "right": 2,
-   "wrong": 3,
-   "confidence_points": 61,
-   "missed": [
-    "B02",
-    "B03",
-    "B04"
+    "B04",
+    "B09",
+    "B11",
+    "B13"
    ]
   },
   {
    "who": "better record (baseline, not an AI)",
-   "right": 2,
-   "wrong": 3,
+   "right": 6,
+   "wrong": 8,
    "confidence_points": null,
    "missed": [
     "B02",
     "B03",
-    "B04"
+    "B04",
+    "B07",
+    "B09",
+    "B11",
+    "B12",
+    "B13"
+   ]
+  },
+  {
+   "who": "grok-4-7",
+   "right": 5,
+   "wrong": 9,
+   "confidence_points": 131,
+   "missed": [
+    "B02",
+    "B03",
+    "B04",
+    "B07",
+    "B09",
+    "B11",
+    "B12",
+    "B13",
+    "B14"
    ]
   }
  ]

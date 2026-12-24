@@ -1,7 +1,58 @@
 {
- "B01": {"winner": "Tulsa", "score": "29-23"},
- "B02": {"winner": "North Texas", "score": "44-35"},
- "B03": {"winner": "Fresno State", "score": "38-7"},
- "B04": {"winner": "UConn", "score": "42-17"},
- "B05": {"winner": "Alabama", "score": "37-27"}
+ "B01": {
+  "winner": "Tulsa",
+  "score": "29-23"
+ },
+ "B02": {
+  "winner": "North Texas",
+  "score": "44-35"
+ },
+ "B03": {
+  "winner": "Fresno State",
+  "score": "38-7"
+ },
+ "B04": {
+  "winner": "UConn",
+  "score": "42-17"
+ },
+ "B05": {
+  "winner": "Alabama",
+  "score": "37-27"
+ },
+ "B06": {
+  "winner": "App State",
+  "score": "45-10"
+ },
+ "B07": {
+  "winner": "Texas State",
+  "score": "65-17"
+ },
+ "B08": {
+  "winner": "Miami (OH)",
+  "score": "28-9"
+ },
+ "B09": {
+  "winner": "Georgia Southern",
+  "score": "21-13"
+ },
+ "B10": {
+  "winner": "Washington",
+  "score": "41-23"
+ },
+ "B11": {
+  "winner": "Louisiana",
+  "score": "31-25"
+ },
+ "B12": {
+  "winner": "Air Force",
+  "score": "31-7"
+ },
+ "B13": {
+  "winner": "Stanford",
+  "score": "50-35"
+ },
+ "B14": {
+  "winner": "New Mexico",
+  "score": "34-20"
+ }
 }
