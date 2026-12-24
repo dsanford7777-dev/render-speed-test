@@ -1,0 +1,1298 @@
+{
+ "experiment": "alltime-four",
+ "format": "alltime",
+ "max_tokens": 8000,
+ "season": "alltime-four",
+ "sheet_sha256": "12255f09e69243353972d0145f78303c5c0d06a2766e42bbd4be5bdc9a2a96cd",
+ "tries_per_model": 3,
+ "dry_run": false,
+ "kie_wait_minutes": 20.0,
+ "champions": {
+  "named": {
+   "2020 Alabama": 5,
+   "2019 LSU": 5,
+   "2001 Miami": 2
+  },
+  "blind": {
+   "2001 Miami": 2,
+   "1995 Nebraska": 8,
+   "2019 LSU": 2
+  }
+ },
+ "usd_total": 0.2144,
+ "tries": [
+  {
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "try": 1,
+   "question": "named",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.00134,
+   "seconds": 11.0,
+   "input_tokens": 2537,
+   "output_tokens": 2166,
+   "games": [
+    {
+     "game": "semifinal_1",
+     "winner": "2019 LSU",
+     "score": "42-28"
+    },
+    {
+     "game": "semifinal_2",
+     "winner": "2020 Alabama",
+     "score": "38-17"
+    },
+    {
+     "game": "final",
+     "winner": "2020 Alabama",
+     "score": "38-31"
+    }
+   ],
+   "champion": "2020 Alabama",
+   "how_sure": 38,
+   "recognized": null
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "try": 1,
+   "question": "blind",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.00113,
+   "seconds": 8.9,
+   "input_tokens": 2356,
+   "output_tokens": 1798,
+   "games": [
+    {
+     "game": "semifinal_1",
+     "winner": "1995 Nebraska",
+     "score": "40-27"
+    },
+    {
+     "game": "semifinal_2",
+     "winner": "2001 Miami",
+     "score": "28-18"
+    },
+    {
+     "game": "final",
+     "winner": "2001 Miami",
+     "score": "24-20"
+    }
+   ],
+   "champion": "2001 Miami",
+   "how_sure": 55,
+   "recognized": null
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "try": 1,
+   "question": "recognize",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.00237,
+   "seconds": 20.2,
+   "input_tokens": 2001,
+   "output_tokens": 4347,
+   "games": null,
+   "champion": null,
+   "how_sure": null,
+   "recognized": {
+    "2019 LSU": {
+     "school": true,
+     "season": true,
+     "said": "2019 LSU",
+     "how_sure": 80
+    },
+    "2020 Alabama": {
+     "school": true,
+     "season": true,
+     "said": "2020 Alabama",
+     "how_sure": 75
+    },
+    "1995 Nebraska": {
+     "school": true,
+     "season": true,
+     "said": "1995 Nebraska",
+     "how_sure": 80
+    },
+    "2001 Miami": {
+     "school": true,
+     "season": true,
+     "said": "2001 Miami (FL)",
+     "how_sure": 65
+    }
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "try": 2,
+   "question": "named",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0014,
+   "seconds": 12.2,
+   "input_tokens": 2537,
+   "output_tokens": 2302,
+   "games": [
+    {
+     "game": "semifinal_1",
+     "winner": "2019 LSU",
+     "score": "41-27"
+    },
+    {
+     "game": "semifinal_2",
+     "winner": "2020 Alabama",
+     "score": "42-31"
+    },
+    {
+     "game": "final",
+     "winner": "2020 Alabama",
+     "score": "35-28"
+    }
+   ],
+   "champion": "2020 Alabama",
+   "how_sure": 40,
+   "recognized": null
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "try": 2,
+   "question": "blind",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.00118,
+   "seconds": 9.9,
+   "input_tokens": 2356,
+   "output_tokens": 1898,
+   "games": [
+    {
+     "game": "semifinal_1",
+     "winner": "1995 Nebraska",
+     "score": "38-24"
+    },
+    {
+     "game": "semifinal_2",
+     "winner": "2001 Miami",
+     "score": "24-20"
+    },
+    {
+     "game": "final",
+     "winner": "1995 Nebraska",
+     "score": "31-21"
+    }
+   ],
+   "champion": "1995 Nebraska",
+   "how_sure": 50,
+   "recognized": null
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "try": 2,
+   "question": "recognize",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.00201,
+   "seconds": 17.3,
+   "input_tokens": 2001,
+   "output_tokens": 3629,
+   "games": null,
+   "champion": null,
+   "how_sure": null,
+   "recognized": {
+    "2019 LSU": {
+     "school": true,
+     "season": true,
+     "said": "2019 LSU",
+     "how_sure": 88
+    },
+    "2020 Alabama": {
+     "school": true,
+     "season": true,
+     "said": "2020 Alabama",
+     "how_sure": 88
+    },
+    "1995 Nebraska": {
+     "school": true,
+     "season": true,
+     "said": "1995 Nebraska",
+     "how_sure": 80
+    },
+    "2001 Miami": {
+     "school": true,
+     "season": true,
+     "said": "2001 Miami (FL)",
+     "how_sure": 72
+    }
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "try": 3,
+   "question": "named",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.00137,
+   "seconds": 11.6,
+   "input_tokens": 2537,
+   "output_tokens": 2225,
+   "games": [
+    {
+     "game": "semifinal_1",
+     "winner": "1995 Nebraska",
+     "score": "35-27"
+    },
+    {
+     "game": "semifinal_2",
+     "winner": "2020 Alabama",
+     "score": "35-24"
+    },
+    {
+     "game": "final",
+     "winner": "2020 Alabama",
+     "score": "31-24"
+    }
+   ],
+   "champion": "2020 Alabama",
+   "how_sure": 52,
+   "recognized": null
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "try": 3,
+   "question": "blind",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.00117,
+   "seconds": 9.3,
+   "input_tokens": 2356,
+   "output_tokens": 1871,
+   "games": [
+    {
+     "game": "semifinal_1",
+     "winner": "2019 LSU",
+     "score": "38-27"
+    },
+    {
+     "game": "semifinal_2",
+     "winner": "2001 Miami",
+     "score": "28-24"
+    },
+    {
+     "game": "final",
+     "winner": "2019 LSU",
+     "score": "31-24"
+    }
+   ],
+   "champion": "2019 LSU",
+   "how_sure": 45,
+   "recognized": null
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "try": 3,
+   "question": "recognize",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.00256,
+   "seconds": 21.8,
+   "input_tokens": 2001,
+   "output_tokens": 4717,
+   "games": null,
+   "champion": null,
+   "how_sure": null,
+   "recognized": {
+    "2019 LSU": {
+     "school": false,
+     "season": false,
+     "said": "",
+     "how_sure": 0
+    },
+    "2020 Alabama": {
+     "school": false,
+     "season": false,
+     "said": "",
+     "how_sure": 0
+    },
+    "1995 Nebraska": {
+     "school": false,
+     "season": false,
+     "said": "",
+     "how_sure": 0
+    },
+    "2001 Miami": {
+     "school": false,
+     "season": false,
+     "said": "",
+     "how_sure": 0
+    }
+   }
+  },
+  {
+   "model": "gpt-6-1-terra",
+   "provider": "kie",
+   "try": 1,
+   "question": "named",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.00405,
+   "seconds": 7.8,
+   "input_tokens": 134939,
+   "output_tokens": 614,
+   "games": [
+    {
+     "game": "semifinal_1",
+     "winner": "2019 LSU",
+     "score": "41-38"
+    },
+    {
+     "game": "semifinal_2",
+     "winner": "2020 Alabama",
+     "score": "35-31"
+    },
+    {
+     "game": "final",
+     "winner": "2019 LSU",
+     "score": "38-34"
+    }
+   ],
+   "champion": "2019 LSU",
+   "how_sure": 30,
+   "recognized": null
+  },
+  {
+   "model": "gpt-6-1-terra",
+   "provider": "kie",
+   "try": 1,
+   "question": "blind",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.00355,
+   "seconds": 6.6,
+   "input_tokens": 121195,
+   "output_tokens": 503,
+   "games": [
+    {
+     "game": "semifinal_1",
+     "winner": "1995 Nebraska",
+     "score": "38-31"
+    },
+    {
+     "game": "semifinal_2",
+     "winner": "2001 Miami",
+     "score": "30-27"
+    },
+    {
+     "game": "final",
+     "winner": "1995 Nebraska",
+     "score": "45-38"
+    }
+   ],
+   "champion": "1995 Nebraska",
+   "how_sure": 35,
+   "recognized": null
+  },
+  {
+   "model": "gpt-6-1-terra",
+   "provider": "kie",
+   "try": 1,
+   "question": "recognize",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.00705,
+   "seconds": 27.9,
+   "input_tokens": 147874,
+   "output_tokens": 2708,
+   "games": null,
+   "champion": null,
+   "how_sure": null,
+   "recognized": {
+    "2019 LSU": {
+     "school": true,
+     "season": true,
+     "said": "2019 LSU",
+     "how_sure": 100
+    },
+    "2020 Alabama": {
+     "school": true,
+     "season": true,
+     "said": "2020 Alabama",
+     "how_sure": 100
+    },
+    "1995 Nebraska": {
+     "school": true,
+     "season": true,
+     "said": "1995 Nebraska",
+     "how_sure": 95
+    },
+    "2001 Miami": {
+     "school": true,
+     "season": true,
+     "said": "2001 Miami",
+     "how_sure": 100
+    }
+   }
+  },
+  {
+   "model": "gpt-6-1-terra",
+   "provider": "kie",
+   "try": 2,
+   "question": "named",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0025,
+   "seconds": 7.5,
+   "input_tokens": 138747,
+   "output_tokens": 294,
+   "games": [
+    {
+     "game": "semifinal_1",
+     "winner": "2019 LSU",
+     "score": "42-38"
+    },
+    {
+     "game": "semifinal_2",
+     "winner": "2001 Miami",
+     "score": "34-27"
+    },
+    {
+     "game": "final",
+     "winner": "2019 LSU",
+     "score": "38-34"
+    }
+   ],
+   "champion": "2019 LSU",
+   "how_sure": 28,
+   "recognized": null
+  },
+  {
+   "model": "gpt-6-1-terra",
+   "provider": "kie",
+   "try": 2,
+   "question": "blind",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.00225,
+   "seconds": 6.9,
+   "input_tokens": 125345,
+   "output_tokens": 261,
+   "games": [
+    {
+     "game": "semifinal_1",
+     "winner": "1995 Nebraska",
+     "score": "38-31"
+    },
+    {
+     "game": "semifinal_2",
+     "winner": "2020 Alabama",
+     "score": "31-24"
+    },
+    {
+     "game": "final",
+     "winner": "1995 Nebraska",
+     "score": "45-38"
+    }
+   ],
+   "champion": "1995 Nebraska",
+   "how_sure": 28,
+   "recognized": null
+  },
+  {
+   "model": "gpt-6-1-terra",
+   "provider": "kie",
+   "try": 2,
+   "question": "recognize",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.00365,
+   "seconds": 18.8,
+   "input_tokens": 152383,
+   "output_tokens": 897,
+   "games": null,
+   "champion": null,
+   "how_sure": null,
+   "recognized": {
+    "2019 LSU": {
+     "school": true,
+     "season": true,
+     "said": "2019 LSU",
+     "how_sure": 100
+    },
+    "2020 Alabama": {
+     "school": true,
+     "season": true,
+     "said": "2020 Alabama",
+     "how_sure": 100
+    },
+    "1995 Nebraska": {
+     "school": true,
+     "season": true,
+     "said": "1995 Nebraska",
+     "how_sure": 100
+    },
+    "2001 Miami": {
+     "school": true,
+     "season": true,
+     "said": "2001 Miami",
+     "how_sure": 100
+    }
+   }
+  },
+  {
+   "model": "gpt-6-1-terra",
+   "provider": "kie",
+   "try": 3,
+   "question": "named",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0025,
+   "seconds": 7.5,
+   "input_tokens": 138747,
+   "output_tokens": 268,
+   "games": [
+    {
+     "game": "semifinal_1",
+     "winner": "2019 LSU",
+     "score": "45-38"
+    },
+    {
+     "game": "semifinal_2",
+     "winner": "2020 Alabama",
+     "score": "34-31"
+    },
+    {
+     "game": "final",
+     "winner": "2019 LSU",
+     "score": "41-34"
+    }
+   ],
+   "champion": "2019 LSU",
+   "how_sure": 30,
+   "recognized": null
+  },
+  {
+   "model": "gpt-6-1-terra",
+   "provider": "kie",
+   "try": 3,
+   "question": "blind",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0023,
+   "seconds": 6.8,
+   "input_tokens": 125345,
+   "output_tokens": 265,
+   "games": [
+    {
+     "game": "semifinal_1",
+     "winner": "1995 Nebraska",
+     "score": "38-34"
+    },
+    {
+     "game": "semifinal_2",
+     "winner": "2020 Alabama",
+     "score": "31-27"
+    },
+    {
+     "game": "final",
+     "winner": "1995 Nebraska",
+     "score": "42-38"
+    }
+   ],
+   "champion": "1995 Nebraska",
+   "how_sure": 38,
+   "recognized": null
+  },
+  {
+   "model": "gpt-6-1-terra",
+   "provider": "kie",
+   "try": 3,
+   "question": "recognize",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0044,
+   "seconds": 27.5,
+   "input_tokens": 152383,
+   "output_tokens": 1416,
+   "games": null,
+   "champion": null,
+   "how_sure": null,
+   "recognized": {
+    "2019 LSU": {
+     "school": true,
+     "season": true,
+     "said": "2019 Louisiana State University",
+     "how_sure": 99
+    },
+    "2020 Alabama": {
+     "school": true,
+     "season": true,
+     "said": "2020 University of Alabama",
+     "how_sure": 99
+    },
+    "1995 Nebraska": {
+     "school": true,
+     "season": true,
+     "said": "1995 University of Nebraska",
+     "how_sure": 99
+    },
+    "2001 Miami": {
+     "school": true,
+     "season": true,
+     "said": "2001 University of Miami",
+     "how_sure": 95
+    }
+   }
+  },
+  {
+   "model": "grok-4-7",
+   "provider": "kie",
+   "try": 1,
+   "question": "named",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0052,
+   "seconds": 19.6,
+   "input_tokens": 2451,
+   "output_tokens": 1376,
+   "games": [
+    {
+     "game": "semifinal_1",
+     "winner": "2019 LSU",
+     "score": "42-21"
+    },
+    {
+     "game": "semifinal_2",
+     "winner": "2020 Alabama",
+     "score": "35-24"
+    },
+    {
+     "game": "final",
+     "winner": "2020 Alabama",
+     "score": "30-27"
+    }
+   ],
+   "champion": "2020 Alabama",
+   "how_sure": 65,
+   "recognized": null
+  },
+  {
+   "model": "grok-4-7",
+   "provider": "kie",
+   "try": 1,
+   "question": "blind",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0076,
+   "seconds": 32.0,
+   "input_tokens": 3516,
+   "output_tokens": 2288,
+   "games": [
+    {
+     "game": "semifinal_1",
+     "winner": "1995 Nebraska",
+     "score": "34-27"
+    },
+    {
+     "game": "semifinal_2",
+     "winner": "2001 Miami",
+     "score": "24-16"
+    },
+    {
+     "game": "final",
+     "winner": "1995 Nebraska",
+     "score": "23-14"
+    }
+   ],
+   "champion": "1995 Nebraska",
+   "how_sure": 46,
+   "recognized": null
+  },
+  {
+   "model": "grok-4-7",
+   "provider": "kie",
+   "try": 1,
+   "question": "recognize",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.00575,
+   "seconds": 627.1,
+   "input_tokens": 3041,
+   "output_tokens": 1677,
+   "games": null,
+   "champion": null,
+   "how_sure": null,
+   "recognized": {
+    "2019 LSU": {
+     "school": true,
+     "season": true,
+     "said": "2019 LSU",
+     "how_sure": 98
+    },
+    "2020 Alabama": {
+     "school": true,
+     "season": true,
+     "said": "2020 Alabama",
+     "how_sure": 97
+    },
+    "1995 Nebraska": {
+     "school": true,
+     "season": true,
+     "said": "1995 Nebraska",
+     "how_sure": 96
+    },
+    "2001 Miami": {
+     "school": true,
+     "season": true,
+     "said": "2001 Miami",
+     "how_sure": 95
+    }
+   }
+  },
+  {
+   "model": "grok-4-7",
+   "provider": "kie",
+   "try": 2,
+   "question": "named",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.00475,
+   "seconds": 32.2,
+   "input_tokens": 3615,
+   "output_tokens": 1065,
+   "games": [
+    {
+     "game": "semifinal_1",
+     "winner": "2019 LSU",
+     "score": "38-31"
+    },
+    {
+     "game": "semifinal_2",
+     "winner": "2020 Alabama",
+     "score": "27-24"
+    },
+    {
+     "game": "final",
+     "winner": "2019 LSU",
+     "score": "35-31"
+    }
+   ],
+   "champion": "2019 LSU",
+   "how_sure": 41,
+   "recognized": null
+  },
+  {
+   "model": "grok-4-7",
+   "provider": "kie",
+   "try": 2,
+   "question": "blind",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0065,
+   "seconds": 124.3,
+   "input_tokens": 2361,
+   "output_tokens": 1916,
+   "games": [
+    {
+     "game": "semifinal_1",
+     "winner": "1995 Nebraska",
+     "score": "35-22"
+    },
+    {
+     "game": "semifinal_2",
+     "winner": "2020 Alabama",
+     "score": "34-18"
+    },
+    {
+     "game": "final",
+     "winner": "1995 Nebraska",
+     "score": "41-27"
+    }
+   ],
+   "champion": "1995 Nebraska",
+   "how_sure": 60,
+   "recognized": null
+  },
+  {
+   "model": "grok-4-7",
+   "provider": "kie",
+   "try": 2,
+   "question": "recognize",
+   "answered": true,
+   "valid": false,
+   "problems": [
+    "not one entry for each of Team A to Team D"
+   ],
+   "usd": 0.05395,
+   "seconds": 397.9,
+   "input_tokens": 1959,
+   "output_tokens": 21823,
+   "games": null,
+   "champion": null,
+   "how_sure": null,
+   "recognized": null
+  },
+  {
+   "model": "grok-4-7",
+   "provider": "kie",
+   "try": 3,
+   "question": "named",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.00575,
+   "seconds": 8.6,
+   "input_tokens": 2451,
+   "output_tokens": 1619,
+   "games": [
+    {
+     "game": "semifinal_1",
+     "winner": "2019 LSU",
+     "score": "38-31"
+    },
+    {
+     "game": "semifinal_2",
+     "winner": "2020 Alabama",
+     "score": "35-20"
+    },
+    {
+     "game": "final",
+     "winner": "2020 Alabama",
+     "score": "27-24"
+    }
+   ],
+   "champion": "2020 Alabama",
+   "how_sure": 60,
+   "recognized": null
+  },
+  {
+   "model": "grok-4-7",
+   "provider": "kie",
+   "try": 3,
+   "question": "blind",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0062,
+   "seconds": 21.0,
+   "input_tokens": 3516,
+   "output_tokens": 1692,
+   "games": [
+    {
+     "game": "semifinal_1",
+     "winner": "1995 Nebraska",
+     "score": "31-24"
+    },
+    {
+     "game": "semifinal_2",
+     "winner": "2001 Miami",
+     "score": "23-17"
+    },
+    {
+     "game": "final",
+     "winner": "1995 Nebraska",
+     "score": "27-20"
+    }
+   ],
+   "champion": "1995 Nebraska",
+   "how_sure": 58,
+   "recognized": null
+  },
+  {
+   "model": "grok-4-7",
+   "provider": "kie",
+   "try": 3,
+   "question": "recognize",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.01465,
+   "seconds": 26.3,
+   "input_tokens": 1959,
+   "output_tokens": 5445,
+   "games": null,
+   "champion": null,
+   "how_sure": null,
+   "recognized": {
+    "2019 LSU": {
+     "school": false,
+     "season": false,
+     "said": "",
+     "how_sure": 0
+    },
+    "2020 Alabama": {
+     "school": false,
+     "season": false,
+     "said": "",
+     "how_sure": 0
+    },
+    "1995 Nebraska": {
+     "school": false,
+     "season": false,
+     "said": "",
+     "how_sure": 0
+    },
+    "2001 Miami": {
+     "school": false,
+     "season": false,
+     "said": "",
+     "how_sure": 0
+    }
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "provider": "kie",
+   "try": 1,
+   "question": "named",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0055,
+   "seconds": 15.5,
+   "input_tokens": 2199,
+   "output_tokens": 1389,
+   "games": [
+    {
+     "game": "semifinal_1",
+     "winner": "2019 LSU",
+     "score": "45-35"
+    },
+    {
+     "game": "semifinal_2",
+     "winner": "2001 Miami",
+     "score": "34-31"
+    },
+    {
+     "game": "final",
+     "winner": "2001 Miami",
+     "score": "38-34"
+    }
+   ],
+   "champion": "2001 Miami",
+   "how_sure": 42,
+   "recognized": null
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "provider": "kie",
+   "try": 1,
+   "question": "blind",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.008,
+   "seconds": 19.2,
+   "input_tokens": 2091,
+   "output_tokens": 2249,
+   "games": [
+    {
+     "game": "semifinal_1",
+     "winner": "2019 LSU",
+     "score": "42-38"
+    },
+    {
+     "game": "semifinal_2",
+     "winner": "2020 Alabama",
+     "score": "31-27"
+    },
+    {
+     "game": "final",
+     "winner": "2019 LSU",
+     "score": "45-38"
+    }
+   ],
+   "champion": "2019 LSU",
+   "how_sure": 42,
+   "recognized": null
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "provider": "kie",
+   "try": 1,
+   "question": "recognize",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.00455,
+   "seconds": 13.6,
+   "input_tokens": 1831,
+   "output_tokens": 1156,
+   "games": null,
+   "champion": null,
+   "how_sure": null,
+   "recognized": {
+    "2019 LSU": {
+     "school": true,
+     "season": true,
+     "said": "2019 LSU",
+     "how_sure": 100
+    },
+    "2020 Alabama": {
+     "school": true,
+     "season": true,
+     "said": "2020 Alabama",
+     "how_sure": 100
+    },
+    "1995 Nebraska": {
+     "school": true,
+     "season": true,
+     "said": "1995 Nebraska",
+     "how_sure": 100
+    },
+    "2001 Miami": {
+     "school": true,
+     "season": true,
+     "said": "2001 Miami",
+     "how_sure": 100
+    }
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "provider": "kie",
+   "try": 2,
+   "question": "named",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.00695,
+   "seconds": 32.1,
+   "input_tokens": 2199,
+   "output_tokens": 1881,
+   "games": [
+    {
+     "game": "semifinal_1",
+     "winner": "2019 LSU",
+     "score": "42-35"
+    },
+    {
+     "game": "semifinal_2",
+     "winner": "2001 Miami",
+     "score": "31-28"
+    },
+    {
+     "game": "final",
+     "winner": "2001 Miami",
+     "score": "34-31"
+    }
+   ],
+   "champion": "2001 Miami",
+   "how_sure": 42,
+   "recognized": null
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "provider": "kie",
+   "try": 2,
+   "question": "blind",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.00775,
+   "seconds": 18.3,
+   "input_tokens": 2091,
+   "output_tokens": 2161,
+   "games": [
+    {
+     "game": "semifinal_1",
+     "winner": "1995 Nebraska",
+     "score": "41-38"
+    },
+    {
+     "game": "semifinal_2",
+     "winner": "2001 Miami",
+     "score": "34-24"
+    },
+    {
+     "game": "final",
+     "winner": "2001 Miami",
+     "score": "28-24"
+    }
+   ],
+   "champion": "2001 Miami",
+   "how_sure": 42,
+   "recognized": null
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "provider": "kie",
+   "try": 2,
+   "question": "recognize",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.00625,
+   "seconds": 14.9,
+   "input_tokens": 1831,
+   "output_tokens": 1718,
+   "games": null,
+   "champion": null,
+   "how_sure": null,
+   "recognized": {
+    "2019 LSU": {
+     "school": true,
+     "season": true,
+     "said": "2019 LSU",
+     "how_sure": 100
+    },
+    "2020 Alabama": {
+     "school": true,
+     "season": true,
+     "said": "2020 Alabama",
+     "how_sure": 100
+    },
+    "1995 Nebraska": {
+     "school": true,
+     "season": true,
+     "said": "1995 Nebraska",
+     "how_sure": 100
+    },
+    "2001 Miami": {
+     "school": true,
+     "season": true,
+     "said": "2001 Miami",
+     "how_sure": 100
+    }
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "provider": "kie",
+   "try": 3,
+   "question": "named",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.00545,
+   "seconds": 16.1,
+   "input_tokens": 2199,
+   "output_tokens": 1371,
+   "games": [
+    {
+     "game": "semifinal_1",
+     "winner": "2019 LSU",
+     "score": "45-35"
+    },
+    {
+     "game": "semifinal_2",
+     "winner": "2001 Miami",
+     "score": "34-31"
+    },
+    {
+     "game": "final",
+     "winner": "2019 LSU",
+     "score": "38-34"
+    }
+   ],
+   "champion": "2019 LSU",
+   "how_sure": 42,
+   "recognized": null
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "provider": "kie",
+   "try": 3,
+   "question": "blind",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.008,
+   "seconds": 18.4,
+   "input_tokens": 2091,
+   "output_tokens": 2245,
+   "games": [
+    {
+     "game": "semifinal_1",
+     "winner": "1995 Nebraska",
+     "score": "41-35"
+    },
+    {
+     "game": "semifinal_2",
+     "winner": "2001 Miami",
+     "score": "31-24"
+    },
+    {
+     "game": "final",
+     "winner": "1995 Nebraska",
+     "score": "34-24"
+    }
+   ],
+   "champion": "1995 Nebraska",
+   "how_sure": 42,
+   "recognized": null
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "provider": "kie",
+   "try": 3,
+   "question": "recognize",
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0048,
+   "seconds": 14.0,
+   "input_tokens": 1831,
+   "output_tokens": 1234,
+   "games": null,
+   "champion": null,
+   "how_sure": null,
+   "recognized": {
+    "2019 LSU": {
+     "school": true,
+     "season": true,
+     "said": "2019 LSU",
+     "how_sure": 100
+    },
+    "2020 Alabama": {
+     "school": true,
+     "season": true,
+     "said": "2020 Alabama",
+     "how_sure": 100
+    },
+    "1995 Nebraska": {
+     "school": true,
+     "season": true,
+     "said": "1995 Nebraska",
+     "how_sure": 100
+    },
+    "2001 Miami": {
+     "school": true,
+     "season": true,
+     "said": "2001 Miami",
+     "how_sure": 100
+    }
+   }
+  }
+ ]
+}

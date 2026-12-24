@@ -1,0 +1,57 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 1,
+ "question": "blind",
+ "prompt_sha256": "50d6bfe4afd13cbdd58e76732d72d490cf17593ac4c3937838e260918de91676",
+ "asked_at": "2026-12-24T00:24:14Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"champion\":\"Team C\",\"final\":{\"loser_points\":38,\"why\":\"C’s relentless rushing attack and turnover pressure eventually overwhelm A, though A’s explosive passing keeps the title game close.\",\"winner\":\"Team C\",\"winner_points\":45},\"hardest_call\":\"The semifinal between D and B was my least certain pick: D’s extraordinary defense and turnover margin face B’s highly efficient offense and stronger schedule.\",\"how_sure\":35,\"semifinal_1\":{\"loser_points\":31,\"why\":\"C’s dominant ground game, defensive front, and turnover creation are difficult for A to contain over four quarters.\",\"winner\":\"Team C\",\"winner_points\":38},\"semifinal_2\":{\"loser_points\":27,\"why\":\"D’s defense and exceptional takeaway rate disrupt B’s passing rhythm enough to offset B’s greater offensive efficiency.\",\"winner\":\"Team D\",\"winner_points\":30},\"summary\":\"Team C’s punishing ground game carries it past Team A in the final after a defense-led thriller sends Team D through the other semifinal.\",\"what_mattered_most\":\"I weighed each team’s dominance on both sides of the ball relative to its season’s scoring environment, plus how its style might travel across eras.\"}",
+ "parsed": {
+  "champion": "Team C",
+  "final": {
+   "loser_points": 38,
+   "why": "C’s relentless rushing attack and turnover pressure eventually overwhelm A, though A’s explosive passing keeps the title game close.",
+   "winner": "Team C",
+   "winner_points": 45
+  },
+  "hardest_call": "The semifinal between D and B was my least certain pick: D’s extraordinary defense and turnover margin face B’s highly efficient offense and stronger schedule.",
+  "how_sure": 35,
+  "semifinal_1": {
+   "loser_points": 31,
+   "why": "C’s dominant ground game, defensive front, and turnover creation are difficult for A to contain over four quarters.",
+   "winner": "Team C",
+   "winner_points": 38
+  },
+  "semifinal_2": {
+   "loser_points": 27,
+   "why": "D’s defense and exceptional takeaway rate disrupt B’s passing rhythm enough to offset B’s greater offensive efficiency.",
+   "winner": "Team D",
+   "winner_points": 30
+  },
+  "summary": "Team C’s punishing ground game carries it past Team A in the final after a defense-led thriller sends Team D through the other semifinal.",
+  "what_mattered_most": "I weighed each team’s dominance on both sides of the ball relative to its season’s scoring environment, plus how its style might travel across eras."
+ },
+ "input_tokens": 121195,
+ "output_tokens": 503,
+ "usd": 0.00355,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 0
+   },
+   "cached_tokens": 117694
+  },
+  "total_tokens": 121698,
+  "output_tokens": 503,
+  "input_tokens": 121195,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "seconds": 6.6
+}

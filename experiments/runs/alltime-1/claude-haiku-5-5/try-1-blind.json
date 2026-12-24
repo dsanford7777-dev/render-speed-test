@@ -1,0 +1,57 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 1,
+ "question": "blind",
+ "prompt_sha256": "50d6bfe4afd13cbdd58e76732d72d490cf17593ac4c3937838e260918de91676",
+ "asked_at": "2026-12-24T00:24:18Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"semifinal_1\": {\"winner\": \"Team C\", \"winner_points\": 40, \"loser_points\": 27, \"why\": \"Team C's rushing attack (410 yards per game) should control the clock and wear down Team A, whose defense allowed well under the national average but faces a far bigger offensive edge than it gives.\"}, \"semifinal_2\": {\"winner\": \"Team D\", \"winner_points\": 28, \"loser_points\": 18, \"why\": \"Team D's elite defense (9.8 points allowed, 4.0 takeaways per game) should cap Team B, which scored well but turned the ball over and faces a unit that forces mistakes.\"}, \"final\": {\"winner\": \"Team D\", \"winner_points\": 24, \"loser_points\": 20, \"why\": \"Team D's defense should hold Team C's offense well below its usual output, and Team D's own offense is solid enough to win a close game despite Team C's strong rushing attack.\"}, \"champion\": \"Team D\", \"how_sure\": 55, \"hardest_call\": \"The final is close: Team C has the best overall margin, but Team D's defense matches up better against Team C's offense, so I picked the defense even though the schedules are hard to compare.\", \"what_mattered_most\": \"Scoring and allowing points relative to each season's national average, adjusted for the defensive matchup, weighted more than raw yardage or schedule strength.\", \"summary\": \"Team D's historic defense outlasts Team C's juggernaut ground attack in a tight title game after the four-team bracket plays out.\"}",
+ "parsed": {
+  "semifinal_1": {
+   "winner": "Team C",
+   "winner_points": 40,
+   "loser_points": 27,
+   "why": "Team C's rushing attack (410 yards per game) should control the clock and wear down Team A, whose defense allowed well under the national average but faces a far bigger offensive edge than it gives."
+  },
+  "semifinal_2": {
+   "winner": "Team D",
+   "winner_points": 28,
+   "loser_points": 18,
+   "why": "Team D's elite defense (9.8 points allowed, 4.0 takeaways per game) should cap Team B, which scored well but turned the ball over and faces a unit that forces mistakes."
+  },
+  "final": {
+   "winner": "Team D",
+   "winner_points": 24,
+   "loser_points": 20,
+   "why": "Team D's defense should hold Team C's offense well below its usual output, and Team D's own offense is solid enough to win a close game despite Team C's strong rushing attack."
+  },
+  "champion": "Team D",
+  "how_sure": 55,
+  "hardest_call": "The final is close: Team C has the best overall margin, but Team D's defense matches up better against Team C's offense, so I picked the defense even though the schedules are hard to compare.",
+  "what_mattered_most": "Scoring and allowing points relative to each season's national average, adjusted for the defensive matchup, weighted more than raw yardage or schedule strength.",
+  "summary": "Team D's historic defense outlasts Team C's juggernaut ground attack in a tight title game after the four-team bracket plays out."
+ },
+ "input_tokens": 2356,
+ "output_tokens": 1798,
+ "usd": 0.00113,
+ "raw_usage": {
+  "input_tokens": 2356,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1798,
+  "output_tokens_details": {
+   "thinking_tokens": 1308
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "seconds": 8.9
+}
