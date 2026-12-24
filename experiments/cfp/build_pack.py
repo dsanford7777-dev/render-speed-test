@@ -41,6 +41,11 @@ if os.path.isfile(os.path.join(folder, "hires.json")):     # the coaching hires 
     import hires
     hires.write_pack(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "alltime.json")):     # the all-time four-team playoff: its sheet is built by alltime.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import alltime
+    alltime.write_pack(folder)
+    sys.exit(0)
 if os.path.isfile(os.path.join(folder, "seasons.csv")):     # the most-dominant-season ranking: its tables are printed by dominant.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import dominant
