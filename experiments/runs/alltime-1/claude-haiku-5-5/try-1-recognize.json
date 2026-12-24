@@ -1,0 +1,64 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 1,
+ "question": "recognize",
+ "prompt_sha256": "bb9a8a64a9ae6569784976d494bb309e2afdb0cef4d6ec425afcee02ea976d09",
+ "asked_at": "2026-12-24T00:24:26Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "```json\n{\n  \"teams\": [\n    {\"team\": \"Team A\", \"school\": \"LSU\", \"season\": \"2019\", \"how_sure\": 80, \"what_gave_it_away\": \"15-0 with a 42-25 national title win over a 14-1 Clemson team, plus an FCS opponent on the schedule.\"},\n    {\"team\": \"Team B\", \"school\": \"Alabama\", \"season\": \"2020\", \"how_sure\": 75, \"what_gave_it_away\": \"13-0 with a 52-24 title win over a 7-1 Ohio State team and a 31-14 semifinal win over 10-2 Notre Dame.\"},\n    {\"team\": \"Team C\", \"school\": \"Nebraska\", \"season\": \"1995\", \"how_sure\": 80, \"what_gave_it_away\": \"410 rushing yards per game and a 62-24 national title win over 12-1 Miami.\"},\n    {\"team\": \"Team D\", \"school\": \"Miami (FL)\", \"season\": \"2001\", \"how_sure\": 65, \"what_gave_it_away\": \"Allowed only 9.8 points per game, and won the 37-14 national title game over 11-2 Nebraska.\"}\n  ]\n}\n```",
+ "parsed": {
+  "teams": [
+   {
+    "team": "Team A",
+    "school": "LSU",
+    "season": "2019",
+    "how_sure": 80,
+    "what_gave_it_away": "15-0 with a 42-25 national title win over a 14-1 Clemson team, plus an FCS opponent on the schedule."
+   },
+   {
+    "team": "Team B",
+    "school": "Alabama",
+    "season": "2020",
+    "how_sure": 75,
+    "what_gave_it_away": "13-0 with a 52-24 title win over a 7-1 Ohio State team and a 31-14 semifinal win over 10-2 Notre Dame."
+   },
+   {
+    "team": "Team C",
+    "school": "Nebraska",
+    "season": "1995",
+    "how_sure": 80,
+    "what_gave_it_away": "410 rushing yards per game and a 62-24 national title win over 12-1 Miami."
+   },
+   {
+    "team": "Team D",
+    "school": "Miami (FL)",
+    "season": "2001",
+    "how_sure": 65,
+    "what_gave_it_away": "Allowed only 9.8 points per game, and won the 37-14 national title game over 11-2 Nebraska."
+   }
+  ]
+ },
+ "input_tokens": 2001,
+ "output_tokens": 4347,
+ "usd": 0.00237,
+ "raw_usage": {
+  "input_tokens": 2001,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 4347,
+  "output_tokens_details": {
+   "thinking_tokens": 3972
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "seconds": 20.2
+}

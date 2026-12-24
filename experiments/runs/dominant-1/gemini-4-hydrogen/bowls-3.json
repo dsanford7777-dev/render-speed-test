@@ -1,0 +1,88 @@
+{
+ "round": "bowls",
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 3,
+ "prompt": "Each row of the table below is one team's season in major college football. Which of these seasons were the most dominant?\n\nPick the ten most dominant and rank them, most dominant first. What \"dominant\" means is your call. Use the table and anything you know.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"what_dominant_means\": \"<one sentence: how you judged it>\",\n \"top_ten\": [{\"id\": \"<the row's id>\", \"why\": \"<at most 20 words>\"}, ... exactly 10, most dominant first],\n \"number_one_case\": \"<two sentences: why your number one is number one>\",\n \"hardest_to_leave_out\": {\"id\": \"<an id not in your ten>\", \"why\": \"<one sentence>\"}}\n\nTHE TABLE\nid | record | games | points scored | points allowed | point difference | average margin per game\nS21 | 11-2 | 13 | 582 | 154 | +428 | +32.9\nS24 | 14-0 | 14 | 723 | 170 | +553 | +39.5\nS17 | 11-2 | 13 | 610 | 197 | +413 | +31.8\nS18 | 12-1 | 13 | 586 | 166 | +420 | +32.3\nS07 | 13-0 | 13 | 607 | 214 | +393 | +30.2\nS06 | 9-2 | 11 | 589 | 150 | +439 | +39.9\nS23 | 14-1 | 15 | 659 | 203 | +456 | +30.4\nS26 | 13-1 | 14 | 611 | 181 | +430 | +30.7\nS14 | 12-0 | 12 | 512 | 117 | +395 | +32.9\nS05 | 12-1 | 13 | 536 | 129 | +407 | +31.3\nS16 | 15-0 | 15 | 616 | 214 | +402 | +26.8\nS09 | 11-1 | 12 | 493 | 102 | +391 | +32.6\nS19 | 9-0 | 9 | 504 | 35 | +469 | +52.1\nS15 | 13-0 | 13 | 652 | 213 | +439 | +33.8\nS20 | 13-0 | 13 | 507 | 104 | +403 | +31.0\nS12 | 14-1 | 15 | 579 | 153 | +426 | +28.4\nS22 | 15-0 | 15 | 726 | 328 | +398 | +26.5\nS04 | 13-1 | 14 | 656 | 192 | +464 | +33.1\nS01 | 9-2-1 | 12 | 501 | 97 | +404 | +33.7\nS08 | 14-1 | 15 | 684 | 271 | +413 | +27.5\nS10 | 10-0 | 10 | 466 | 51 | +415 | +41.5\nS02 | 15-0 | 15 | 664 | 197 | +467 | +31.1\nS03 | 12-1 | 13 | 654 | 217 | +437 | +33.6\nS11 | 11-1 | 12 | 508 | 81 | +427 | +35.6\nS13 | 12-0 | 12 | 638 | 174 | +464 | +38.7\nS25 | 16-0 | 16 | 666 | 187 | +479 | +29.9\n",
+ "prompt_sha256": "4ccab7cb39700d2a29c20e6a9db535d77ed488bc25e2ebb9ade2fd6b9a94d3e3",
+ "asks": [
+  {
+   "asked_at": "2026-12-24T00:19:44Z",
+   "problems": [],
+   "reply": "{\n  \"what_dominant_means\": \"Dominance means going undefeated while consistently overwhelming opponents by massive scoring margins on both sides of the ball.\",\n  \"top_ten\": [\n    {\"id\": \"S24\", \"why\": \"Undefeated 14-0 with the table's highest total point differential (+553) and a +39.5 average margin.\"},\n    {\"id\": \"S19\", \"why\": \"Unbeaten 9-0 with a staggering +52.1 average margin and only 35 points allowed all season.\"},\n    {\"id\": \"S13\", \"why\": \"Perfect 12-0 record with a +38.7 average margin and +464 total point differential.\"},\n    {\"id\": \"S10\", \"why\": \"Undefeated 10-0 with a +41.5 average margin while allowing just 5.1 points per game.\"},\n    {\"id\": \"S25\", \"why\": \"Sustained perfection at 16-0 with the second-highest total point differential (+479) and +29.9 margin.\"},\n    {\"id\": \"S02\", \"why\": \"Flawless 15-0 season featuring +467 total point differential and a +31.1 average margin.\"},\n    {\"id\": \"S15\", \"why\": \"Undefeated 13-0 with a +33.8 average margin and 652 points scored.\"},\n    {\"id\": \"S20\", \"why\": \"Unbeaten 13-0 with a +31.0 average margin and a stifling 8.0 points allowed per game.\"},\n    {\"id\": \"S14\", \"why\": \"Perfect 12-0 record with a +32.9 average margin and only 117 points allowed.\"},\n    {\"id\": \"S07\", \"why\": \"Undefeated 13-0 season with a +30.2 average margin and +393 total differential.\"}\n  ],\n  \"number_one_case\": \"S24 combines an undefeated 14-0 record with the highest total point differential (+553) in the entire table. Maintaining a +39.5 average margin of victory over a full 14-game slate makes it the most complete display of dominance.\",\n  \"hardest_to_leave_out\": {\n    \"id\": \"S11\",\n    \"why\": \"Its +35.6 average margin and 81 points allowed in 12 games rival the top undefeated teams, held back only by a single loss.\"\n  }\n}",
+   "input_tokens": 1138,
+   "output_tokens": 2055,
+   "usd": 0.00685,
+   "raw_usage": {
+    "completion_tokens": 2055,
+    "prompt_tokens": 1138,
+    "total_tokens": 3193
+   },
+   "seconds": 16.9
+  }
+ ],
+ "parsed": {
+  "what_dominant_means": "Dominance means going undefeated while consistently overwhelming opponents by massive scoring margins on both sides of the ball.",
+  "top_ten": [
+   {
+    "id": "S24",
+    "why": "Undefeated 14-0 with the table's highest total point differential (+553) and a +39.5 average margin."
+   },
+   {
+    "id": "S19",
+    "why": "Unbeaten 9-0 with a staggering +52.1 average margin and only 35 points allowed all season."
+   },
+   {
+    "id": "S13",
+    "why": "Perfect 12-0 record with a +38.7 average margin and +464 total point differential."
+   },
+   {
+    "id": "S10",
+    "why": "Undefeated 10-0 with a +41.5 average margin while allowing just 5.1 points per game."
+   },
+   {
+    "id": "S25",
+    "why": "Sustained perfection at 16-0 with the second-highest total point differential (+479) and +29.9 margin."
+   },
+   {
+    "id": "S02",
+    "why": "Flawless 15-0 season featuring +467 total point differential and a +31.1 average margin."
+   },
+   {
+    "id": "S15",
+    "why": "Undefeated 13-0 with a +33.8 average margin and 652 points scored."
+   },
+   {
+    "id": "S20",
+    "why": "Unbeaten 13-0 with a +31.0 average margin and a stifling 8.0 points allowed per game."
+   },
+   {
+    "id": "S14",
+    "why": "Perfect 12-0 record with a +32.9 average margin and only 117 points allowed."
+   },
+   {
+    "id": "S07",
+    "why": "Undefeated 13-0 season with a +30.2 average margin and +393 total differential."
+   }
+  ],
+  "number_one_case": "S24 combines an undefeated 14-0 record with the highest total point differential (+553) in the entire table. Maintaining a +39.5 average margin of victory over a full 14-game slate makes it the most complete display of dominance.",
+  "hardest_to_leave_out": {
+   "id": "S11",
+   "why": "Its +35.6 average margin and 81 points allowed in 12 games rival the top undefeated teams, held back only by a single loss."
+  }
+ },
+ "valid": true,
+ "ranking": [
+  "2013 Florida State",
+  "1944 Army",
+  "1995 Nebraska",
+  "1956 Oklahoma",
+  "2025 Indiana",
+  "2018 Clemson",
+  "2005 Texas",
+  "1971 Nebraska",
+  "2001 Miami",
+  "1997 Nebraska"
+ ],
+ "left_out": "1986 Oklahoma"
+}

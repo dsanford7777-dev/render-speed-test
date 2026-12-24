@@ -1,0 +1,60 @@
+{
+ "round": "rulebook",
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 1,
+ "prompt": "You are one of four judges deciding which NFL mascot is the dumbest.\nBefore you see any mascot, write your own scoring rulebook.\n- Exactly four categories, each scored 0 to 10. Higher always means dumber.\n- For each: a name, a one-sentence definition, and what a low (0-3), middle (4-6) and high (7-10) score looks like.\n- Another judge must be able to use it without asking you anything.\n- Do not name any team or mascot. Do not score players, fans, schools or real people.\nReply with ONE JSON object and nothing else:\n{\"categories\": [{\"name\": \"...\", \"definition\": \"...\", \"low\": \"...\", \"middle\": \"...\", \"high\": \"...\"}, ... exactly 4], \"what_dumb_means\": \"<one sentence>\"}\n",
+ "prompt_sha256": "94ff762551c7a0e93dc23bba2a77097b499a2d21e6c1379173922d47b59125b9",
+ "rulebook_of": null,
+ "photos": 0,
+ "asks": [
+  {
+   "asked_at": "2026-12-23T20:11:42Z",
+   "problems": [],
+   "reply": "{\"categories\":[{\"name\":\"Conceptual Absurdity\",\"definition\":\"Measures how nonsensical, contradictory, or disconnected from football and its own stated theme the mascot's core premise is.\",\"low\":\"0-3: The character is a straightforward, recognizable representation of a coherent theme with clear, intuitive logic.\",\"middle\":\"4-6: The character relies on a mildly awkward premise, a forced pun, or a tenuous thematic link that requires explanation.\",\"high\":\"7-10: The character is a baffling non sequitur, a random object with eyes slapped on it, or a chaotic mashup of unrelated ideas that makes no sense.\"},{\"name\":\"Costume & Proportions\",\"definition\":\"Measures how awkward, cheap, unsettling, or physically ridiculous the mascot's suit design and proportions look on the sideline.\",\"low\":\"0-3: Proportions are balanced, facial features look intentional, and the suit appears well-crafted and natural to move in.\",\"middle\":\"4-6: Minor proportion quirks, oversized extremities, or stiff materials give the suit a goofy, clumsy, or visibly dated look.\",\"high\":\"7-10: Grotesquely oversized heads, dead-eyed stares, flopping limbs, or cheap textures make the character look like a walking optical illusion or a fever dream.\"},{\"name\":\"Intimidation Failure\",\"definition\":\"Measures how completely a character fails to project dignity, athleticism, or its intended tone—especially when trying to look tough or heroic.\",\"low\":\"0-3: The character carries itself with believable energy, presence, or charm that fits its intended tone without undermining itself.\",\"middle\":\"4-6: Attempts at toughness, coolness, or grandeur come across as corny, try-hard, or mildly embarrassing rather than impressive.\",\"high\":\"7-10: Every attempt to look menacing, cool, or heroic instantly collapses into slapstick comedy, helplessness, or pure secondhand embarrassment.\"},{\"name\":\"Gimmick & Antics Overload\",\"definition\":\"Measures how heavily the mascot relies on desperate sideline stunts, baffling props, or repetitive attention-seeking bits.\",\"low\":\"0-3: Sideline behavior is clean, classic, and entertaining without needing constant props or frantic attention-seeking.\",\"middle\":\"4-6: The character leans on predictable pantomimes, cheesy accessories, or repetitive bits that wear thin over the course of a game.\",\"high\":\"7-10: The character is an exhausting parade of desperate stunts, nonsensical props, and forced gimmicks that actively distract from the game.\"}],\"what_dumb_means\":\"Dumbness is the degree to which a mascot's core concept, visual design, and sideline persona combine to make it unintentionally laughable, baffling, or embarrassingly out of place at a professional football game.\"}",
+   "input_tokens": 185,
+   "output_tokens": 619,
+   "usd": 0.00195,
+   "raw_usage": {
+    "completion_tokens": 619,
+    "prompt_tokens": 185,
+    "total_tokens": 804
+   },
+   "seconds": 26.5
+  }
+ ],
+ "parsed": {
+  "categories": [
+   {
+    "name": "Conceptual Absurdity",
+    "definition": "Measures how nonsensical, contradictory, or disconnected from football and its own stated theme the mascot's core premise is.",
+    "low": "0-3: The character is a straightforward, recognizable representation of a coherent theme with clear, intuitive logic.",
+    "middle": "4-6: The character relies on a mildly awkward premise, a forced pun, or a tenuous thematic link that requires explanation.",
+    "high": "7-10: The character is a baffling non sequitur, a random object with eyes slapped on it, or a chaotic mashup of unrelated ideas that makes no sense."
+   },
+   {
+    "name": "Costume & Proportions",
+    "definition": "Measures how awkward, cheap, unsettling, or physically ridiculous the mascot's suit design and proportions look on the sideline.",
+    "low": "0-3: Proportions are balanced, facial features look intentional, and the suit appears well-crafted and natural to move in.",
+    "middle": "4-6: Minor proportion quirks, oversized extremities, or stiff materials give the suit a goofy, clumsy, or visibly dated look.",
+    "high": "7-10: Grotesquely oversized heads, dead-eyed stares, flopping limbs, or cheap textures make the character look like a walking optical illusion or a fever dream."
+   },
+   {
+    "name": "Intimidation Failure",
+    "definition": "Measures how completely a character fails to project dignity, athleticism, or its intended tone—especially when trying to look tough or heroic.",
+    "low": "0-3: The character carries itself with believable energy, presence, or charm that fits its intended tone without undermining itself.",
+    "middle": "4-6: Attempts at toughness, coolness, or grandeur come across as corny, try-hard, or mildly embarrassing rather than impressive.",
+    "high": "7-10: Every attempt to look menacing, cool, or heroic instantly collapses into slapstick comedy, helplessness, or pure secondhand embarrassment."
+   },
+   {
+    "name": "Gimmick & Antics Overload",
+    "definition": "Measures how heavily the mascot relies on desperate sideline stunts, baffling props, or repetitive attention-seeking bits.",
+    "low": "0-3: Sideline behavior is clean, classic, and entertaining without needing constant props or frantic attention-seeking.",
+    "middle": "4-6: The character leans on predictable pantomimes, cheesy accessories, or repetitive bits that wear thin over the course of a game.",
+    "high": "7-10: The character is an exhausting parade of desperate stunts, nonsensical props, and forced gimmicks that actively distract from the game."
+   }
+  ],
+  "what_dumb_means": "Dumbness is the degree to which a mascot's core concept, visual design, and sideline persona combine to make it unintentionally laughable, baffling, or embarrassingly out of place at a professional football game."
+ },
+ "valid": true
+}

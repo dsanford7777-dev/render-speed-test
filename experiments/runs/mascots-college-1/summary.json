@@ -1,0 +1,765 @@
+{
+ "experiment": "dumbest-mascot",
+ "format": "mascots",
+ "season": "mascots-college",
+ "rounds": [
+  "phototest",
+  "rulebook",
+  "topten"
+ ],
+ "rulebooks_from": null,
+ "judges": [
+  "claude-haiku-5-5",
+  "gpt-6-1-terra",
+  "grok-4-7",
+  "gemini-4-hydrogen"
+ ],
+ "mascots": 127,
+ "tries": 3,
+ "dry_run": false,
+ "usd_total": 0.1041,
+ "swap": {
+  "gpt-6-1-terra": "claude-haiku-5-5",
+  "claude-haiku-5-5": "gemini-4-hydrogen",
+  "gemini-4-hydrogen": "grok-4-7",
+  "grok-4-7": "gpt-6-1-terra"
+ },
+ "answers": [
+  {
+   "round": "phototest",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0001,
+   "rulebook_of": null,
+   "ranking": null
+  },
+  {
+   "round": "phototest",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.00025,
+   "rulebook_of": null,
+   "ranking": null
+  },
+  {
+   "round": "phototest",
+   "model": "grok-4-7",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0041,
+   "rulebook_of": null,
+   "ranking": null
+  },
+  {
+   "round": "phototest",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.00155,
+   "rulebook_of": null,
+   "ranking": null
+  },
+  {
+   "round": "phototest-url",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.00055,
+   "rulebook_of": null,
+   "ranking": null
+  },
+  {
+   "round": "phototest-url",
+   "model": "grok-4-7",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0039,
+   "rulebook_of": null,
+   "ranking": null
+  },
+  {
+   "round": "phototest-url",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.00235,
+   "rulebook_of": null,
+   "ranking": null
+  },
+  {
+   "round": "rulebook",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.00047,
+   "rulebook_of": null,
+   "ranking": null
+  },
+  {
+   "round": "rulebook",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.00065,
+   "rulebook_of": null,
+   "ranking": null
+  },
+  {
+   "round": "rulebook",
+   "model": "grok-4-7",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.00505,
+   "rulebook_of": null,
+   "ranking": null
+  },
+  {
+   "round": "rulebook",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0036,
+   "rulebook_of": null,
+   "ranking": null
+  },
+  {
+   "round": "topten",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.00214,
+   "rulebook_of": "claude-haiku-5-5",
+   "ranking": [
+    [
+     "western_kentucky",
+     33
+    ],
+    [
+     "stanford",
+     31
+    ],
+    [
+     "syracuse",
+     29
+    ],
+    [
+     "wake_forest",
+     27
+    ],
+    [
+     "toledo",
+     25
+    ],
+    [
+     "ole_miss",
+     24
+    ],
+    [
+     "washington_state",
+     24
+    ],
+    [
+     "purdue",
+     24
+    ],
+    [
+     "tcu",
+     21
+    ],
+    [
+     "tulsa",
+     19
+    ]
+   ]
+  },
+  {
+   "round": "topten",
+   "model": "claude-haiku-5-5",
+   "try": 2,
+   "valid": true,
+   "asks": 2,
+   "usd": 0.00446,
+   "rulebook_of": "claude-haiku-5-5",
+   "ranking": [
+    [
+     "western_kentucky",
+     29
+    ],
+    [
+     "stanford",
+     28
+    ],
+    [
+     "syracuse",
+     27
+    ],
+    [
+     "toledo",
+     24
+    ],
+    [
+     "wake_forest",
+     24
+    ],
+    [
+     "ole_miss",
+     23
+    ],
+    [
+     "akron",
+     23
+    ],
+    [
+     "purdue",
+     23
+    ],
+    [
+     "tcu",
+     21
+    ],
+    [
+     "louisville",
+     20
+    ]
+   ]
+  },
+  {
+   "round": "topten",
+   "model": "claude-haiku-5-5",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.00228,
+   "rulebook_of": "claude-haiku-5-5",
+   "ranking": [
+    [
+     "toledo",
+     31
+    ],
+    [
+     "ole_miss",
+     29
+    ],
+    [
+     "western_kentucky",
+     28
+    ],
+    [
+     "stanford",
+     28
+    ],
+    [
+     "smu",
+     25
+    ],
+    [
+     "california",
+     25
+    ],
+    [
+     "kansas",
+     24
+    ],
+    [
+     "purdue",
+     24
+    ],
+    [
+     "wake_forest",
+     24
+    ],
+    [
+     "syracuse",
+     24
+    ]
+   ]
+  },
+  {
+   "round": "topten",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0084,
+   "rulebook_of": "gpt-6-1-terra",
+   "ranking": [
+    [
+     "iowa_state",
+     30
+    ],
+    [
+     "western_kentucky",
+     30
+    ],
+    [
+     "tulane",
+     27
+    ],
+    [
+     "indiana",
+     27
+    ],
+    [
+     "akron",
+     25
+    ],
+    [
+     "kent_state",
+     25
+    ],
+    [
+     "liberty",
+     25
+    ],
+    [
+     "north_texas",
+     25
+    ],
+    [
+     "utah",
+     24
+    ],
+    [
+     "ohio_state",
+     19
+    ]
+   ]
+  },
+  {
+   "round": "topten",
+   "model": "gpt-6-1-terra",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.00425,
+   "rulebook_of": "gpt-6-1-terra",
+   "ranking": [
+    [
+     "western_kentucky",
+     39
+    ],
+    [
+     "iowa_state",
+     35
+    ],
+    [
+     "north_texas",
+     33
+    ],
+    [
+     "tulane",
+     33
+    ],
+    [
+     "kent_state",
+     31
+    ],
+    [
+     "indiana",
+     31
+    ],
+    [
+     "utah",
+     31
+    ],
+    [
+     "alabama",
+     30
+    ],
+    [
+     "liberty",
+     30
+    ],
+    [
+     "ohio_state",
+     27
+    ]
+   ]
+  },
+  {
+   "round": "topten",
+   "model": "gpt-6-1-terra",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0043,
+   "rulebook_of": "gpt-6-1-terra",
+   "ranking": [
+    [
+     "indiana",
+     37
+    ],
+    [
+     "iowa_state",
+     36
+    ],
+    [
+     "stanford",
+     35
+    ],
+    [
+     "liberty",
+     33
+    ],
+    [
+     "middle_tennessee",
+     33
+    ],
+    [
+     "tulane",
+     30
+    ],
+    [
+     "syracuse",
+     29
+    ],
+    [
+     "north_texas",
+     29
+    ],
+    [
+     "alabama",
+     29
+    ],
+    [
+     "akron",
+     29
+    ]
+   ]
+  },
+  {
+   "round": "topten",
+   "model": "grok-4-7",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0109,
+   "rulebook_of": "grok-4-7",
+   "ranking": [
+    [
+     "stanford",
+     33
+    ],
+    [
+     "western_kentucky",
+     32
+    ],
+    [
+     "akron",
+     30
+    ],
+    [
+     "ole_miss",
+     29
+    ],
+    [
+     "virginia_tech",
+     29
+    ],
+    [
+     "purdue",
+     27
+    ],
+    [
+     "indiana",
+     26
+    ],
+    [
+     "iowa_state",
+     26
+    ],
+    [
+     "toledo",
+     26
+    ],
+    [
+     "middle_tennessee",
+     26
+    ]
+   ]
+  },
+  {
+   "round": "topten",
+   "model": "grok-4-7",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0094,
+   "rulebook_of": "grok-4-7",
+   "ranking": [
+    [
+     "western_kentucky",
+     36
+    ],
+    [
+     "stanford",
+     34
+    ],
+    [
+     "ole_miss",
+     33
+    ],
+    [
+     "syracuse",
+     31
+    ],
+    [
+     "akron",
+     30
+    ],
+    [
+     "virginia_tech",
+     30
+    ],
+    [
+     "toledo",
+     29
+    ],
+    [
+     "army",
+     28
+    ],
+    [
+     "iowa_state",
+     27
+    ],
+    [
+     "alabama",
+     27
+    ]
+   ]
+  },
+  {
+   "round": "topten",
+   "model": "grok-4-7",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0077,
+   "rulebook_of": "grok-4-7",
+   "ranking": [
+    [
+     "stanford",
+     33
+    ],
+    [
+     "syracuse",
+     30
+    ],
+    [
+     "akron",
+     29
+    ],
+    [
+     "ole_miss",
+     29
+    ],
+    [
+     "western_kentucky",
+     29
+    ],
+    [
+     "iowa_state",
+     27
+    ],
+    [
+     "virginia_tech",
+     27
+    ],
+    [
+     "alabama",
+     26
+    ],
+    [
+     "kent_state",
+     25
+    ],
+    [
+     "liberty",
+     25
+    ]
+   ]
+  },
+  {
+   "round": "topten",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0081,
+   "rulebook_of": "gemini-4-hydrogen",
+   "ranking": [
+    [
+     "stanford",
+     39
+    ],
+    [
+     "syracuse",
+     35
+    ],
+    [
+     "western_kentucky",
+     35
+    ],
+    [
+     "ohio_state",
+     31
+    ],
+    [
+     "wake_forest",
+     29
+    ],
+    [
+     "miami",
+     29
+    ],
+    [
+     "tulane",
+     29
+    ],
+    [
+     "virginia_tech",
+     29
+    ],
+    [
+     "toledo",
+     29
+    ],
+    [
+     "akron",
+     27
+    ]
+   ]
+  },
+  {
+   "round": "topten",
+   "model": "gemini-4-hydrogen",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0101,
+   "rulebook_of": "gemini-4-hydrogen",
+   "ranking": [
+    [
+     "stanford",
+     39
+    ],
+    [
+     "syracuse",
+     37
+    ],
+    [
+     "western_kentucky",
+     36
+    ],
+    [
+     "ohio_state",
+     33
+    ],
+    [
+     "california",
+     32
+    ],
+    [
+     "toledo",
+     31
+    ],
+    [
+     "wake_forest",
+     31
+    ],
+    [
+     "miami",
+     31
+    ],
+    [
+     "maryland",
+     31
+    ],
+    [
+     "delaware",
+     31
+    ]
+   ]
+  },
+  {
+   "round": "topten",
+   "model": "gemini-4-hydrogen",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0095,
+   "rulebook_of": "gemini-4-hydrogen",
+   "ranking": [
+    [
+     "stanford",
+     39
+    ],
+    [
+     "western_kentucky",
+     37
+    ],
+    [
+     "syracuse",
+     36
+    ],
+    [
+     "ohio_state",
+     33
+    ],
+    [
+     "toledo",
+     31
+    ],
+    [
+     "california",
+     30
+    ],
+    [
+     "tulane",
+     30
+    ],
+    [
+     "wake_forest",
+     30
+    ],
+    [
+     "delaware",
+     30
+    ],
+    [
+     "ole_miss",
+     29
+    ]
+   ]
+  }
+ ],
+ "shortlist": [
+  "western_kentucky",
+  "stanford",
+  "syracuse",
+  "wake_forest",
+  "toledo",
+  "iowa_state",
+  "tulane",
+  "indiana",
+  "akron",
+  "ole_miss",
+  "virginia_tech",
+  "ohio_state"
+ ]
+}

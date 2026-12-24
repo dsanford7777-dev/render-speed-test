@@ -1,0 +1,53 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 3,
+ "question": "blind",
+ "prompt_sha256": "50d6bfe4afd13cbdd58e76732d72d490cf17593ac4c3937838e260918de91676",
+ "asked_at": "2026-12-24T00:25:30Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"champion\":\"Team C\",\"final\":{\"loser_points\":38,\"why\":\"Team A’s passing volume could stress C, but C’s dominant rushing attack, defensive disruption, and championship-game explosiveness tip a close matchup.\",\"winner\":\"Team C\",\"winner_points\":42},\"hardest_call\":\"Team A over Team D was the least certain pick: D’s extraordinary defense and turnover production could punish A’s aggressive passing, but A faced a deeper slate.\",\"how_sure\":38,\"semifinal_1\":{\"loser_points\":34,\"why\":\"C’s elite rushing offense and ball-hawking defense outweigh A’s superior passing numbers and stronger schedule, though A keeps it close.\",\"winner\":\"Team C\",\"winner_points\":38},\"semifinal_2\":{\"loser_points\":27,\"why\":\"D’s exceptional defensive efficiency and four takeaways per game are a difficult stylistic matchup, but B’s sustained, balanced scoring wins narrowly.\",\"winner\":\"Team B\",\"winner_points\":31},\"summary\":\"Team C’s relentless ground game and disruptive defense carry it through a high-scoring final to claim the playoff title.\",\"what_mattered_most\":\"I weighed adjusted scoring and defensive dominance alongside opponent quality, while treating the season-to-season statistical environment as a major uncertainty.\"}",
+ "parsed": {
+  "champion": "Team C",
+  "final": {
+   "loser_points": 38,
+   "why": "Team A’s passing volume could stress C, but C’s dominant rushing attack, defensive disruption, and championship-game explosiveness tip a close matchup.",
+   "winner": "Team C",
+   "winner_points": 42
+  },
+  "hardest_call": "Team A over Team D was the least certain pick: D’s extraordinary defense and turnover production could punish A’s aggressive passing, but A faced a deeper slate.",
+  "how_sure": 38,
+  "semifinal_1": {
+   "loser_points": 34,
+   "why": "C’s elite rushing offense and ball-hawking defense outweigh A’s superior passing numbers and stronger schedule, though A keeps it close.",
+   "winner": "Team C",
+   "winner_points": 38
+  },
+  "semifinal_2": {
+   "loser_points": 27,
+   "why": "D’s exceptional defensive efficiency and four takeaways per game are a difficult stylistic matchup, but B’s sustained, balanced scoring wins narrowly.",
+   "winner": "Team B",
+   "winner_points": 31
+  },
+  "summary": "Team C’s relentless ground game and disruptive defense carry it through a high-scoring final to claim the playoff title.",
+  "what_mattered_most": "I weighed adjusted scoring and defensive dominance alongside opponent quality, while treating the season-to-season statistical environment as a major uncertainty."
+ },
+ "input_tokens": 125345,
+ "output_tokens": 265,
+ "usd": 0.0023,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 125342
+  },
+  "total_tokens": 125610,
+  "output_tokens": 265,
+  "input_tokens": 125345,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "seconds": 6.8
+}

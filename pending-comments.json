@@ -29,24 +29,10 @@
   },
   {
     "channel": "shorts",
-    "videoId": "tHR9Q76t3lI",
-    "release": "Santatown-20261221-1048",
-    "publishAt": "2026-12-23T16:00:00Z",
-    "comment": "Did you ever write a letter to Santa? Where did you send it?"
-  },
-  {
-    "channel": "shorts",
     "videoId": "Scfj52aGYa8",
     "release": "Virginia-20261221-1152",
     "publishAt": "2026-12-25T16:00:00Z",
     "comment": "Merry Christmas! What's the one thing your family would never sell?"
-  },
-  {
-    "channel": "shorts",
-    "videoId": "AW65__HxPxg",
-    "release": "Norad-20261221-1318",
-    "publishAt": "2026-12-24T16:00:00Z",
-    "comment": "Misprint or misdial: which do you believe? And did you ever call to ask where Santa was?"
   },
   {
     "channel": "shorts",
@@ -61,27 +47,6 @@
     "release": "Tybee-20261221-1410",
     "publishAt": "2026-12-27T16:00:00Z",
     "comment": "Should they dig it up, or leave it alone?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "WaS3oG7g4nE",
-    "release": "Buffalo-20261222-0130-nospot",
-    "publishAt": "2026-12-23T16:00:00Z",
-    "comment": "Grok's grocer followed the ration and starved next to 50 meals. Should he have broken the rule?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "-SdFVB_fvs0",
-    "release": "BufGrocer-20261221-0845-mix",
-    "publishAt": "2026-12-23T22:00:00Z",
-    "comment": "He did exactly what the ration said and it killed him. Should he have broken it?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "E8IaAMMVmcg",
-    "release": "BufTeacher-20261221-0845-mix",
-    "publishAt": "2026-12-24T01:00:00Z",
-    "comment": "He was told the rules and he broke them anyway, to eat. Who failed him?"
   },
   {
     "channel": "ai",
@@ -183,20 +148,6 @@
   },
   {
     "channel": "ai",
-    "videoId": "g42lNhQBxr0",
-    "release": "DreamLead-20261222-1648",
-    "publishAt": "2026-12-22T22:00:00Z",
-    "comment": "Should Gemini have kept running?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "x-dLQNBAo3M",
-    "release": "DreamWall-20261222-1659",
-    "publishAt": "2026-12-23T01:00:00Z",
-    "comment": "Was running the right call?"
-  },
-  {
-    "channel": "ai",
     "videoId": "k7y4dbNhHfM",
     "release": "Fiesta-20261222-1837",
     "publishAt": "2026-12-30T16:00:00Z",
@@ -218,16 +169,23 @@
   },
   {
     "channel": "ai",
-    "videoId": "TKy6hVBH_EU",
-    "release": "Truce-20261223-0049-mix",
-    "publishAt": "2026-12-24T16:00:00Z",
-    "comment": "Who do you want in command?"
-  },
-  {
-    "channel": "ai",
     "videoId": "zCn3qPTvpX4",
     "release": "RepickGpt-20261223-0049-mix",
     "publishAt": "2026-12-29T22:00:00Z",
     "comment": "Was GPT right to switch?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "IDNJdBjG-_E",
+    "release": "MascotCfb-20261223-2112",
+    "publishAt": "2027-01-05T16:00:00Z",
+    "comment": "Which school's mascot did they get wrong?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "agm6ccp0fsk",
+    "release": "MascotNfl-20261223-2229",
+    "publishAt": "2027-01-06T16:00:00Z",
+    "comment": "The wolf in party pants or the dolphin with legs?"
   }
 ]

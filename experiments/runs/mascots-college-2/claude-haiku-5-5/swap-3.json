@@ -1,0 +1,214 @@
+{
+ "round": "swap",
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 3,
+ "prompt": "Below are a scoring rulebook and a list of college football mascots. Score every mascot using only this rulebook, exactly as written. Judge the mascot, not the team.\nReply with ONE JSON object and nothing else. \"scores\" holds the four category scores (whole numbers, 0 to 10) in the rulebook's order:\n{\"scores\": [{\"id\": \"...\", \"scores\": [a, b, c, d], \"why\": \"<at most 15 words>\"}, ... one entry for every id on the list, dumbest first], \"number_one_case\": \"<two sentences>\", \"case_against\": \"<one sentence: the best argument against your number one>\"}\n\nRULEBOOK\n1. Intimidation Failure: This measures how poorly the mascot's core concept inspires fear, respect, or competitive intensity.\n   0-3: 0-3: Clearly fierce, powerful, or imposing in a way that naturally fits an athletic rivalry.\n   4-6: 4-6: Mildly awkward or only intimidating in very specific, unlikely contexts.\n   7-10: 7-10: Completely harmless, silly, or actively pathetic as a symbol of athletic dominance.\n2. Conceptual Absurdity: This evaluates how nonsensical, arbitrary, or bizarre the mascot's premise is.\n   0-3: 0-3: A straightforward, logical, and easily understood creature, object, or figure.\n   4-6: 4-6: Slightly odd or requiring a brief explanation to understand why it exists.\n   7-10: 7-10: Utterly baffling, contradictory, or seemingly chosen at random with no coherent logic.\n3. Costume Ridiculousness: This assesses how foolish, awkward, or unintentionally comical the mascot looks in its visual form.\n   0-3: 0-3: Sleek, well-proportioned, and visually cohesive without looking goofy.\n   4-6: 4-6: Somewhat clunky, dated, or mildly comical in its proportions or facial expression.\n   7-10: 7-10: Grotesquely disproportionate, poorly constructed, or hilariously inept in appearance.\n4. Action Incompetence: This scores how useless or counterproductive the mascot would be if it actually tried to play football.\n   0-3: 0-3: Physically capable, agile, or strong enough to plausibly contribute on the field.\n   4-6: 4-6: Limited by its anatomy or nature, able to perform only basic athletic tasks poorly.\n   7-10: 7-10: Completely immobile, fragile, or lacking any physical traits useful for sport.\n\nMASCOTS (id: team, nickname; mascot; description)\n[toledo] Toledo Rockets; Rocky and Rocksy; A male and a female rocket character in padded suits, boots and rocket-shaped helmets with large visors.\n[ohio_state] Ohio State Buckeyes; Brutus Buckeye; A person with a buckeye nut for a head, wearing a striped shirt and a cap. The buckeye is Ohio's state tree.\n[syracuse] Syracuse Orange; Otto the Orange; A round orange, the fruit, with a face, legs, arms and a blue hat.\n[purdue] Purdue Boilermakers; Purdue Pete; A railroad boilermaker with a hard plastic human head, a hard hat and a hammer.\n[tulane] Tulane Green Wave; Riptide; A pelican. The team is called the Green Wave.\n[western_kentucky] Western Kentucky Hilltoppers; Big Red; A large, round red furry blob with a wide mouth and big eyes. It is not a specific animal.\n[indiana] Indiana Hoosiers; Hoosier the Bison; A bison. The mascot was dropped in the 1960s and has been brought back.\n[wake_forest] Wake Forest Demon Deacons; The Demon Deacon; An elderly church deacon in a top hat, a bow tie and tails.\n[virginia_tech] Virginia Tech Hokies; The HokieBird; A maroon and orange bird that developed from a turkey. Hokie began as a word in a school cheer.\n[akron] Akron Zips; Zippy; A kangaroo. The nickname Zips comes from Zippers, a rubber overshoe once made in Akron.\n[iowa_state] Iowa State Cyclones; Cy; A cardinal bird. The team is called the Cyclones.\n[stanford] Stanford Cardinal; The Stanford Tree; A tree with eyes and a mouth, a member of the marching band. The costume is redesigned by a new student. Stanford has no official mascot.\n",
+ "prompt_sha256": "8553c8018d665e4855813fc8d141a949cc80208d1512c7688c95d64f45fd302b",
+ "rulebook_of": "gemini-4-hydrogen",
+ "photos": 0,
+ "asks": [
+  {
+   "asked_at": "2026-12-23T19:47:29Z",
+   "problems": [],
+   "reply": "{\"scores\": [{\"id\": \"stanford\", \"scores\": [9, 9, 7, 9], \"why\": \"Eyed tree with no official mascot, redesigned yearly by a student; immobile and nonthreatening.\"}, {\"id\": \"western_kentucky\", \"scores\": [8, 8, 8, 7], \"why\": \"Unspecified red furry blob with big eyes; harmless, baffling, and immobile.\"}, {\"id\": \"wake_forest\", \"scores\": [9, 8, 6, 8], \"why\": \"Elderly deacon in tails and bow tie; a demon contradiction, and frail.\"}, {\"id\": \"syracuse\", \"scores\": [8, 5, 6, 5], \"why\": \"Round orange with legs, arms, and a blue hat; silly and rolling-fragile.\"}, {\"id\": \"virginia_tech\", \"scores\": [6, 7, 4, 5], \"why\": \"Turkey-derived bird named after a cheer word; mildly odd and awkwardly unthreatening.\"}, {\"id\": \"purdue\", \"scores\": [5, 7, 7, 3], \"why\": \"Railroad boilermaker with hard plastic head; hammer is odd and creepy.\"}, {\"id\": \"tulane\", \"scores\": [6, 6, 3, 5], \"why\": \"Pelican for the Green Wave needs explanation; a bird with limited field utility.\"}, {\"id\": \"ohio_state\", \"scores\": [6, 5, 5, 2], \"why\": \"Person with a buckeye nut head; state-tree logic, clunky look, capable body.\"}, {\"id\": \"iowa_state\", \"scores\": [5, 5, 3, 5], \"why\": \"Cardinal bird for the Cyclones; mildly soft, logical, and limited by bird anatomy.\"}, {\"id\": \"akron\", \"scores\": [3, 6, 3, 2], \"why\": \"Kangaroo named after rubber overshoes; odd origin, but agile and athletic.\"}, {\"id\": \"toledo\", \"scores\": [4, 2, 4, 2], \"why\": \"Rocket mascots in padded suits and visored helmets; logical and somewhat clunky.\"}, {\"id\": \"indiana\", \"scores\": [2, 5, 3, 2], \"why\": \"Bison is fierce and strong; the revived mascot's regional fit is slightly odd.\"}], \"number_one_case\": \"The Stanford Tree is not a fierce or athletic creature but a band member in a costume that changes yearly, with no official identity. It scores at the top on every category because it has no coherent logic, no threat, and no ability to play.\", \"case_against\": \"Because the Stanford Tree is not even an official mascot, one could argue it falls outside the rulebook's scope, making Big Red's arbitrary blob a fairer top pick.\"}",
+   "input_tokens": 1552,
+   "output_tokens": 2567,
+   "usd": 0.00144,
+   "raw_usage": {
+    "input_tokens": 1552,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2567,
+    "output_tokens_details": {
+     "thinking_tokens": 1668
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "seconds": 10.7
+  }
+ ],
+ "parsed": {
+  "scores": [
+   {
+    "id": "stanford",
+    "scores": [
+     9,
+     9,
+     7,
+     9
+    ],
+    "why": "Eyed tree with no official mascot, redesigned yearly by a student; immobile and nonthreatening."
+   },
+   {
+    "id": "western_kentucky",
+    "scores": [
+     8,
+     8,
+     8,
+     7
+    ],
+    "why": "Unspecified red furry blob with big eyes; harmless, baffling, and immobile."
+   },
+   {
+    "id": "wake_forest",
+    "scores": [
+     9,
+     8,
+     6,
+     8
+    ],
+    "why": "Elderly deacon in tails and bow tie; a demon contradiction, and frail."
+   },
+   {
+    "id": "syracuse",
+    "scores": [
+     8,
+     5,
+     6,
+     5
+    ],
+    "why": "Round orange with legs, arms, and a blue hat; silly and rolling-fragile."
+   },
+   {
+    "id": "virginia_tech",
+    "scores": [
+     6,
+     7,
+     4,
+     5
+    ],
+    "why": "Turkey-derived bird named after a cheer word; mildly odd and awkwardly unthreatening."
+   },
+   {
+    "id": "purdue",
+    "scores": [
+     5,
+     7,
+     7,
+     3
+    ],
+    "why": "Railroad boilermaker with hard plastic head; hammer is odd and creepy."
+   },
+   {
+    "id": "tulane",
+    "scores": [
+     6,
+     6,
+     3,
+     5
+    ],
+    "why": "Pelican for the Green Wave needs explanation; a bird with limited field utility."
+   },
+   {
+    "id": "ohio_state",
+    "scores": [
+     6,
+     5,
+     5,
+     2
+    ],
+    "why": "Person with a buckeye nut head; state-tree logic, clunky look, capable body."
+   },
+   {
+    "id": "iowa_state",
+    "scores": [
+     5,
+     5,
+     3,
+     5
+    ],
+    "why": "Cardinal bird for the Cyclones; mildly soft, logical, and limited by bird anatomy."
+   },
+   {
+    "id": "akron",
+    "scores": [
+     3,
+     6,
+     3,
+     2
+    ],
+    "why": "Kangaroo named after rubber overshoes; odd origin, but agile and athletic."
+   },
+   {
+    "id": "toledo",
+    "scores": [
+     4,
+     2,
+     4,
+     2
+    ],
+    "why": "Rocket mascots in padded suits and visored helmets; logical and somewhat clunky."
+   },
+   {
+    "id": "indiana",
+    "scores": [
+     2,
+     5,
+     3,
+     2
+    ],
+    "why": "Bison is fierce and strong; the revived mascot's regional fit is slightly odd."
+   }
+  ],
+  "number_one_case": "The Stanford Tree is not a fierce or athletic creature but a band member in a costume that changes yearly, with no official identity. It scores at the top on every category because it has no coherent logic, no threat, and no ability to play.",
+  "case_against": "Because the Stanford Tree is not even an official mascot, one could argue it falls outside the rulebook's scope, making Big Red's arbitrary blob a fairer top pick."
+ },
+ "valid": true,
+ "ranking": [
+  [
+   "stanford",
+   34
+  ],
+  [
+   "western_kentucky",
+   31
+  ],
+  [
+   "wake_forest",
+   31
+  ],
+  [
+   "syracuse",
+   24
+  ],
+  [
+   "virginia_tech",
+   22
+  ],
+  [
+   "purdue",
+   22
+  ],
+  [
+   "tulane",
+   20
+  ],
+  [
+   "ohio_state",
+   18
+  ],
+  [
+   "iowa_state",
+   18
+  ],
+  [
+   "akron",
+   14
+  ],
+  [
+   "toledo",
+   12
+  ],
+  [
+   "indiana",
+   12
+  ]
+ ]
+}

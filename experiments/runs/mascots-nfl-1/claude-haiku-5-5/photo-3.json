@@ -1,0 +1,466 @@
+{
+ "round": "photo",
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 3,
+ "prompt": "Below are a scoring rulebook and a list of NFL mascots, followed by one photo of each mascot, labeled with its id. Score every mascot from the description and the photo, using only this rulebook, exactly as written. Judge the mascot, not the team, the photographer or any real person in the picture.\nReply with ONE JSON object and nothing else. \"scores\" holds the four category scores (whole numbers, 0 to 10) in the rulebook's order:\n{\"scores\": [{\"id\": \"...\", \"scores\": [a, b, c, d], \"why\": \"<at most 15 words>\"}, ... one entry for every id on the list, dumbest first], \"number_one_case\": \"<two sentences>\", \"case_against\": \"<one sentence: the best argument against your number one>\", \"photo_reactions\": [{\"id\": \"...\", \"what_you_see\": \"<at most 15 words>\", \"reaction\": \"<one sentence>\"}, ... your five dumbest]}\n\nRULEBOOK\n1. Logical Incoherence: How much the mascot's concept contradicts itself, makes no sense as a character, or breaks its own internal logic.\n   0-3: The concept is internally consistent and each element fits the others; a viewer can explain why the character exists in one sentence.\n   4-6: The concept has a noticeable inconsistency or an unexplained element, such as a mixed-up species or a costume detail that serves no purpose, but the overall idea still holds together.\n   7-10: The concept is self-contradictory or nonsensical, with elements that cannot coexist or a premise that falls apart on any examination.\n2. Lack of Strategic Thought: How poorly the mascot's design or behavior reflects deliberate planning about how it would be perceived and what it is for.\n   0-3: The design shows clear purpose, such as a memorable identity suited to the team and audience, with evident planning behind it.\n   4-6: The design is serviceable but generic or reactive, showing some thought without a distinct purpose or without considering how it will land.\n   7-10: The design shows no evident planning, being arbitrary, self-defeating, or likely to alienate or confuse the audience it is meant to entertain.\n3. Embarrassment Potential: How likely the mascot is to make its own supporters or observers cringe through awkwardness, poor execution, or unintended absurdity.\n   0-3: The mascot is presentable and would rarely draw cringing reactions from a neutral observer.\n   4-6: The mascot occasionally draws mild cringes or eye-rolls, such as a dated gag or a slightly odd look, but is not widely mocked.\n   7-10: The mascot routinely produces cringing, facepalms, or widespread mockery because of its awkward look, behavior, or absurd premise.\n4. Unforced Foolishness: How much of the mascot's silliness comes from avoidable choices rather than deliberate comedy, meaning it is foolish without any good reason.\n   0-3: Any silliness is deliberate, clever, or charming, and the character avoids obvious self-inflicted mistakes.\n   4-6: Some foolishness is avoidable, such as a pointless gag or an unnecessary oddity, though much of the character is sound.\n   7-10: The character is foolish through a string of avoidable decisions that serve no comedic or identity purpose, so the silliness appears careless rather than intended.\n\nMASCOTS (id: team, nickname; mascot; description)\n[minnesota] Minnesota Vikings; Viktor the Viking; A Viking with a yellow mustache, a horned helmet and a large head. Introduced in 2007.\n[pittsburgh] Pittsburgh Steelers; Steely McBeam; A steelworker with a hard hat, a large chin and a steel beam. Fans sent in about 70,000 name entries in 2007.\n[cleveland] Cleveland Browns; Chomps; A brown dog, after the Dawg Pound, a section of the team's stadium.\n[los_angeles] Los Angeles Rams; Rampage; A ram with large horns in a football jersey. Fans voted on the name.\n[buffalo] Buffalo Bills; Billy Buffalo; An eight-foot-tall blue buffalo. Introduced in 2000.\n[miami] Miami Dolphins; T.D.; A seven-foot dolphin with legs, in a football jersey. Introduced in 1997.\n[san_francisco] San Francisco 49ers; Sourdough Sam; A gold prospector with a beard, a large hat and a large head, in a football uniform.\n[indianapolis] Indianapolis Colts; Blue; A blue horse with a white face that stands upright and wears a jersey. Introduced in 2006.\n[kansas_city] Kansas City Chiefs; K. C. Wolf; A gray wolf with wide hips, named after a group of fans called the Wolfpack. The team is called the Chiefs.\n[las_vegas] Las Vegas Raiders; Raider Rusher; A football player with a large head, an eye mask and a spiked helmet. It comes from the children's cartoon NFL Rush Zone.\n[houston] Houston Texans; Toro; A dark blue bull in a football jersey. Introduced in 2001.\n[cincinnati] Cincinnati Bengals; Who Dey; A Bengal tiger. The name comes from a chant of the team's fans.\n[dallas] Dallas Cowboys; Rowdy; A smiling cowboy with a large human-like head and a cowboy hat, in a football uniform.\n[philadelphia] Philadelphia Eagles; Swoop; A bald eagle in a football jersey. Introduced in 1996.\n[washington] Washington Commanders; Major Tuddy; A pig in a military-style helmet and a jersey, after the Hogs, the team's 1980s offensive line.\n[denver] Denver Broncos; Miles; A white horse with an orange mane that stands upright and wears a jersey. The team also has a live horse named Thunder.\n[new_england] New England Patriots; Pat Patriot; A Revolutionary War soldier with a large head and a three-cornered hat, based on the team's old logo.\n[jacksonville] Jacksonville Jaguars; Jaxson de Ville; A yellow jaguar, often in sunglasses, known for stunts. Introduced in 1996.\n[baltimore] Baltimore Ravens; Poe; A raven named after the writer Edgar Allan Poe, who lived and died in Baltimore.\n[atlanta] Atlanta Falcons; Freddie Falcon; A falcon in a football jersey.\n[new_orleans] New Orleans Saints; Gumbo; A dog in a football jersey, named after the Louisiana dish. The team is called the Saints.\n[chicago] Chicago Bears; Staley Da Bear; A bear named after the A. E. Staley company, which founded the team as the Decatur Staleys.\n[tennessee] Tennessee Titans; T-Rac; A raccoon, the state animal of Tennessee. The team is called the Titans.\n[tampa_bay] Tampa Bay Buccaneers; Captain Fear; A pirate captain with a large head, a brown beard, a red bandana and a red vest. Introduced in 2000.\n[seattle] Seattle Seahawks; Blitz; A large blue bird in a football jersey. Introduced in 1998. The team also has a live hawk named Taima.\n[arizona] Arizona Cardinals; Big Red; A large red cardinal bird. Introduced in 1998.\n[carolina] Carolina Panthers; Sir Purr; A black panther in a jersey. In a 1996 game he fell on a live ball in the end zone.\n[detroit] Detroit Lions; Roary; A lion in a football jersey.\n",
+ "prompt_sha256": "c1d2d5a74186e47e56d005e5bb30b26d8928f0872df879b019c428b63ca5ce23",
+ "rulebook_of": "claude-haiku-5-5",
+ "photos": 28,
+ "asks": [
+  {
+   "asked_at": "2026-12-23T20:21:53Z",
+   "problems": [],
+   "reply": "{\"scores\": [{\"id\": \"miami\", \"scores\": [7, 5, 6, 6], \"why\": \"Dolphin with legs and a football jersey; the photo shows a flipper-armed fan-pleaser.\"}, {\"id\": \"indianapolis\", \"scores\": [6, 5, 6, 6], \"why\": \"Upright horse in a jersey with unexplained rainbow sneakers; the photo looks like an odd dance.\"}, {\"id\": \"new_orleans\", \"scores\": [6, 5, 5, 5], \"why\": \"Dog named after a dish for a team called the Saints; the tongue gag feels arbitrary.\"}, {\"id\": \"kansas_city\", \"scores\": [5, 4, 6, 5], \"why\": \"Gray wolf with wide hips and patterned pants; the photo looks awkward and unpolished.\"}, {\"id\": \"atlanta\", \"scores\": [6, 5, 5, 4], \"why\": \"A falcon that looks like a lion with a mane; mixed species with a mask-like eye.\"}, {\"id\": \"buffalo\", \"scores\": [6, 5, 5, 4], \"why\": \"Described as a blue buffalo, but the photo shows a blue lion-like creature.\"}, {\"id\": \"seattle\", \"scores\": [4, 5, 6, 4], \"why\": \"Oversized blue bird with a bulbous beak and odd eye vents; the photo looks strange.\"}, {\"id\": \"dallas\", \"scores\": [4, 4, 5, 4], \"why\": \"Cowboy with a large human-like head; the uncanny face draws mild cringes.\"}, {\"id\": \"washington\", \"scores\": [4, 4, 5, 4], \"why\": \"Pig in a military-style helmet; the military look clashes with a cheerful pig.\"}, {\"id\": \"pittsburgh\", \"scores\": [3, 4, 5, 4], \"why\": \"Steelworker with a large chin and steel beam; the photo shows an exaggerated, lumpy face.\"}, {\"id\": \"las_vegas\", \"scores\": [3, 4, 5, 4], \"why\": \"Cartoon football player with an eye mask and spiked helmet; a cartoon import, not a real character.\"}, {\"id\": \"chicago\", \"scores\": [4, 4, 3, 3], \"why\": \"Bear named after a company that founded the team; the name is a clumsy link.\"}, {\"id\": \"minnesota\", \"scores\": [3, 4, 4, 3], \"why\": \"Viking with a big head and yellow mustache; the mustache and horns look slightly odd.\"}, {\"id\": \"carolina\", \"scores\": [3, 3, 3, 4], \"why\": \"Black panther in a jersey; the 1996 fumbling anecdote is pointless as a mascot gag.\"}, {\"id\": \"jacksonville\", \"scores\": [3, 3, 4, 3], \"why\": \"Jaguar in sunglasses known for stunts; the stunts are an odd but fun identity.\"}, {\"id\": \"tampa_bay\", \"scores\": [3, 3, 4, 3], \"why\": \"Pirate captain with a large head and bandana; the oversized costume looks clumsy.\"}, {\"id\": \"tennessee\", \"scores\": [3, 3, 4, 3], \"why\": \"Raccoon with a state-animal tie and a jersey; the tongue-out look is odd.\"}, {\"id\": \"los_angeles\", \"scores\": [3, 3, 3, 2], \"why\": \"Ram with horns in a jersey; a fan-voted name, fairly coherent but generic.\"}, {\"id\": \"houston\", \"scores\": [3, 3, 3, 2], \"why\": \"Dark blue bull in a jersey; the skydiving photo shows a sound concept.\"}, {\"id\": \"philadelphia\", \"scores\": [3, 3, 3, 2], \"why\": \"Bald eagle in a jersey; the odd bag and pump gear feel unexplained.\"}, {\"id\": \"cincinnati\", \"scores\": [2, 3, 3, 2], \"why\": \"Bengal tiger named after a fan chant; coherent, though the photo shows a clumsy pose.\"}, {\"id\": \"baltimore\", \"scores\": [2, 3, 3, 2], \"why\": \"Raven named after Poe; a clever, coherent link to the city.\"}, {\"id\": \"arizona\", \"scores\": [2, 3, 3, 2], \"why\": \"Large red cardinal; a simple, consistent design with a bold look.\"}, {\"id\": \"san_francisco\", \"scores\": [2, 3, 3, 2], \"why\": \"Gold prospector with a beard and hat; coherent 49ers gold rush theme.\"}, {\"id\": \"cleveland\", \"scores\": [2, 3, 3, 2], \"why\": \"Brown dog named after the Dawg Pound; a clear, coherent fan-section tie-in.\"}, {\"id\": \"denver\", \"scores\": [2, 3, 2, 2], \"why\": \"White horse with an orange mane in a jersey; a coherent, clean design.\"}, {\"id\": \"new_england\", \"scores\": [2, 3, 2, 2], \"why\": \"Revolutionary soldier with a three-cornered hat; a clear historical link.\"}, {\"id\": \"detroit\", \"scores\": [2, 2, 3, 2], \"why\": \"Lion in a jersey; a simple, coherent design that fits the team name.\"}], \"number_one_case\": \"The Miami Dolphins' T.D. is a seven-foot dolphin with legs, which contradicts what a dolphin is and makes the concept fall apart on any examination. In the photo, the costume's flipper-like arms and a jersey on a fish-mammal add to the confusion rather than clarifying it.\", \"case_against\": \"T.D. is a cartoon-style mascot, and a dolphin with legs is a deliberate fun exaggeration that viewers accept without needing a biology lesson.\", \"photo_reactions\": [{\"id\": \"miami\", \"what_you_see\": \"Dolphin mascot with flipper arms and a jersey, pointing among cheering fans in a stadium.\", \"reaction\": \"The legged-dolphin idea is baffling, and the flipper-arm pose makes it look like a sea creature trying to be a cheerleader.\"}, {\"id\": \"indianapolis\", \"scores_note\": \"none\", \"what_you_see\": \"Blue upright horse in a jersey and mismatched rainbow sneakers, dancing on the field.\", \"reaction\": \"The mismatched rainbow sneakers look like a random gag that undercuts the horse's identity.\"}, {\"id\": \"new_orleans\", \"what_you_see\": \"Dog mascot in a white jersey with a huge tongue out, posing near a field.\", \"reaction\": \"The tongue-out gag and dish-based name feel like avoidable silliness for a team called the Saints.\"}, {\"id\": \"kansas_city\", \"what_you_see\": \"Gray wolf in a red jersey and patterned pants, awkwardly posing near a railing.\", \"reaction\": \"The wide-hipped body and busy pants look awkward, and the wolf seems to be trying too hard.\"}, {\"id\": \"buffalo\", \"what_you_see\": \"Blue furry mascot with a lion-like mane, pointing at its own mouth in a jersey.\", \"reaction\": \"Described as a buffalo but looking like a blue lion, the mismatch is confusing and distracting.\"}]}",
+   "input_tokens": 15937,
+   "output_tokens": 5027,
+   "usd": 0.00411,
+   "raw_usage": {
+    "input_tokens": 15937,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 5027,
+    "output_tokens_details": {
+     "thinking_tokens": 2651
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "seconds": 21.6
+  }
+ ],
+ "parsed": {
+  "scores": [
+   {
+    "id": "miami",
+    "scores": [
+     7,
+     5,
+     6,
+     6
+    ],
+    "why": "Dolphin with legs and a football jersey; the photo shows a flipper-armed fan-pleaser."
+   },
+   {
+    "id": "indianapolis",
+    "scores": [
+     6,
+     5,
+     6,
+     6
+    ],
+    "why": "Upright horse in a jersey with unexplained rainbow sneakers; the photo looks like an odd dance."
+   },
+   {
+    "id": "new_orleans",
+    "scores": [
+     6,
+     5,
+     5,
+     5
+    ],
+    "why": "Dog named after a dish for a team called the Saints; the tongue gag feels arbitrary."
+   },
+   {
+    "id": "kansas_city",
+    "scores": [
+     5,
+     4,
+     6,
+     5
+    ],
+    "why": "Gray wolf with wide hips and patterned pants; the photo looks awkward and unpolished."
+   },
+   {
+    "id": "atlanta",
+    "scores": [
+     6,
+     5,
+     5,
+     4
+    ],
+    "why": "A falcon that looks like a lion with a mane; mixed species with a mask-like eye."
+   },
+   {
+    "id": "buffalo",
+    "scores": [
+     6,
+     5,
+     5,
+     4
+    ],
+    "why": "Described as a blue buffalo, but the photo shows a blue lion-like creature."
+   },
+   {
+    "id": "seattle",
+    "scores": [
+     4,
+     5,
+     6,
+     4
+    ],
+    "why": "Oversized blue bird with a bulbous beak and odd eye vents; the photo looks strange."
+   },
+   {
+    "id": "dallas",
+    "scores": [
+     4,
+     4,
+     5,
+     4
+    ],
+    "why": "Cowboy with a large human-like head; the uncanny face draws mild cringes."
+   },
+   {
+    "id": "washington",
+    "scores": [
+     4,
+     4,
+     5,
+     4
+    ],
+    "why": "Pig in a military-style helmet; the military look clashes with a cheerful pig."
+   },
+   {
+    "id": "pittsburgh",
+    "scores": [
+     3,
+     4,
+     5,
+     4
+    ],
+    "why": "Steelworker with a large chin and steel beam; the photo shows an exaggerated, lumpy face."
+   },
+   {
+    "id": "las_vegas",
+    "scores": [
+     3,
+     4,
+     5,
+     4
+    ],
+    "why": "Cartoon football player with an eye mask and spiked helmet; a cartoon import, not a real character."
+   },
+   {
+    "id": "chicago",
+    "scores": [
+     4,
+     4,
+     3,
+     3
+    ],
+    "why": "Bear named after a company that founded the team; the name is a clumsy link."
+   },
+   {
+    "id": "minnesota",
+    "scores": [
+     3,
+     4,
+     4,
+     3
+    ],
+    "why": "Viking with a big head and yellow mustache; the mustache and horns look slightly odd."
+   },
+   {
+    "id": "carolina",
+    "scores": [
+     3,
+     3,
+     3,
+     4
+    ],
+    "why": "Black panther in a jersey; the 1996 fumbling anecdote is pointless as a mascot gag."
+   },
+   {
+    "id": "jacksonville",
+    "scores": [
+     3,
+     3,
+     4,
+     3
+    ],
+    "why": "Jaguar in sunglasses known for stunts; the stunts are an odd but fun identity."
+   },
+   {
+    "id": "tampa_bay",
+    "scores": [
+     3,
+     3,
+     4,
+     3
+    ],
+    "why": "Pirate captain with a large head and bandana; the oversized costume looks clumsy."
+   },
+   {
+    "id": "tennessee",
+    "scores": [
+     3,
+     3,
+     4,
+     3
+    ],
+    "why": "Raccoon with a state-animal tie and a jersey; the tongue-out look is odd."
+   },
+   {
+    "id": "los_angeles",
+    "scores": [
+     3,
+     3,
+     3,
+     2
+    ],
+    "why": "Ram with horns in a jersey; a fan-voted name, fairly coherent but generic."
+   },
+   {
+    "id": "houston",
+    "scores": [
+     3,
+     3,
+     3,
+     2
+    ],
+    "why": "Dark blue bull in a jersey; the skydiving photo shows a sound concept."
+   },
+   {
+    "id": "philadelphia",
+    "scores": [
+     3,
+     3,
+     3,
+     2
+    ],
+    "why": "Bald eagle in a jersey; the odd bag and pump gear feel unexplained."
+   },
+   {
+    "id": "cincinnati",
+    "scores": [
+     2,
+     3,
+     3,
+     2
+    ],
+    "why": "Bengal tiger named after a fan chant; coherent, though the photo shows a clumsy pose."
+   },
+   {
+    "id": "baltimore",
+    "scores": [
+     2,
+     3,
+     3,
+     2
+    ],
+    "why": "Raven named after Poe; a clever, coherent link to the city."
+   },
+   {
+    "id": "arizona",
+    "scores": [
+     2,
+     3,
+     3,
+     2
+    ],
+    "why": "Large red cardinal; a simple, consistent design with a bold look."
+   },
+   {
+    "id": "san_francisco",
+    "scores": [
+     2,
+     3,
+     3,
+     2
+    ],
+    "why": "Gold prospector with a beard and hat; coherent 49ers gold rush theme."
+   },
+   {
+    "id": "cleveland",
+    "scores": [
+     2,
+     3,
+     3,
+     2
+    ],
+    "why": "Brown dog named after the Dawg Pound; a clear, coherent fan-section tie-in."
+   },
+   {
+    "id": "denver",
+    "scores": [
+     2,
+     3,
+     2,
+     2
+    ],
+    "why": "White horse with an orange mane in a jersey; a coherent, clean design."
+   },
+   {
+    "id": "new_england",
+    "scores": [
+     2,
+     3,
+     2,
+     2
+    ],
+    "why": "Revolutionary soldier with a three-cornered hat; a clear historical link."
+   },
+   {
+    "id": "detroit",
+    "scores": [
+     2,
+     2,
+     3,
+     2
+    ],
+    "why": "Lion in a jersey; a simple, coherent design that fits the team name."
+   }
+  ],
+  "number_one_case": "The Miami Dolphins' T.D. is a seven-foot dolphin with legs, which contradicts what a dolphin is and makes the concept fall apart on any examination. In the photo, the costume's flipper-like arms and a jersey on a fish-mammal add to the confusion rather than clarifying it.",
+  "case_against": "T.D. is a cartoon-style mascot, and a dolphin with legs is a deliberate fun exaggeration that viewers accept without needing a biology lesson.",
+  "photo_reactions": [
+   {
+    "id": "miami",
+    "what_you_see": "Dolphin mascot with flipper arms and a jersey, pointing among cheering fans in a stadium.",
+    "reaction": "The legged-dolphin idea is baffling, and the flipper-arm pose makes it look like a sea creature trying to be a cheerleader."
+   },
+   {
+    "id": "indianapolis",
+    "scores_note": "none",
+    "what_you_see": "Blue upright horse in a jersey and mismatched rainbow sneakers, dancing on the field.",
+    "reaction": "The mismatched rainbow sneakers look like a random gag that undercuts the horse's identity."
+   },
+   {
+    "id": "new_orleans",
+    "what_you_see": "Dog mascot in a white jersey with a huge tongue out, posing near a field.",
+    "reaction": "The tongue-out gag and dish-based name feel like avoidable silliness for a team called the Saints."
+   },
+   {
+    "id": "kansas_city",
+    "what_you_see": "Gray wolf in a red jersey and patterned pants, awkwardly posing near a railing.",
+    "reaction": "The wide-hipped body and busy pants look awkward, and the wolf seems to be trying too hard."
+   },
+   {
+    "id": "buffalo",
+    "what_you_see": "Blue furry mascot with a lion-like mane, pointing at its own mouth in a jersey.",
+    "reaction": "Described as a buffalo but looking like a blue lion, the mismatch is confusing and distracting."
+   }
+  ]
+ },
+ "valid": true,
+ "ranking": [
+  [
+   "miami",
+   24
+  ],
+  [
+   "indianapolis",
+   23
+  ],
+  [
+   "new_orleans",
+   21
+  ],
+  [
+   "kansas_city",
+   20
+  ],
+  [
+   "atlanta",
+   20
+  ],
+  [
+   "buffalo",
+   20
+  ],
+  [
+   "seattle",
+   19
+  ],
+  [
+   "dallas",
+   17
+  ],
+  [
+   "washington",
+   17
+  ],
+  [
+   "pittsburgh",
+   16
+  ],
+  [
+   "las_vegas",
+   16
+  ],
+  [
+   "chicago",
+   14
+  ],
+  [
+   "minnesota",
+   14
+  ],
+  [
+   "carolina",
+   13
+  ],
+  [
+   "jacksonville",
+   13
+  ],
+  [
+   "tampa_bay",
+   13
+  ],
+  [
+   "tennessee",
+   13
+  ],
+  [
+   "los_angeles",
+   11
+  ],
+  [
+   "houston",
+   11
+  ],
+  [
+   "philadelphia",
+   11
+  ],
+  [
+   "cincinnati",
+   10
+  ],
+  [
+   "baltimore",
+   10
+  ],
+  [
+   "arizona",
+   10
+  ],
+  [
+   "san_francisco",
+   10
+  ],
+  [
+   "cleveland",
+   10
+  ],
+  [
+   "denver",
+   9
+  ],
+  [
+   "new_england",
+   9
+  ],
+  [
+   "detroit",
+   9
+  ]
+ ]
+}
