@@ -87,6 +87,7 @@ import { FiestaGem, FIESTAGEM_FRAMES } from "./videos/fiestagem/FiestaGem";
 import { BracketLong, BRACKETLONG_FRAMES } from "./videos/bracketlong/BracketLong";
 import { MascotCfb, MASCOTCFB_FRAMES } from "./videos/mascotcfb/MascotCfb";
 import { MascotNfl, MASCOTNFL_FRAMES } from "./videos/mascotnfl/MascotNfl";
+import { Dominant, DOMINANT_FRAMES } from "./videos/dominant/Dominant";
 import { SecLong, SECLONG_FRAMES } from "./videos/seclong/SecLong";
 import { BomberLong, BomberThumb, BOMBERLONG_FRAMES } from "./videos/bomberlong/BomberLong";
 import { Dutchman, DUTCHMAN_FRAMES } from "./videos/dutchman/Dutchman";
@@ -220,6 +221,7 @@ const FiestaGemPadded = padded(FiestaGem);
 const BracketLongPadded = padded(BracketLong);
 const MascotCfbPadded = padded(MascotCfb);
 const MascotNflPadded = padded(MascotNfl);
+const DominantPadded = padded(Dominant);
 const SecLongPadded = padded(SecLong);
 const BomberLongPadded = padded(BomberLong);
 const BomberThumbPadded = padded(BomberThumb);
@@ -430,8 +432,10 @@ export const Root: React.FC = () => (<>
   <Composition id="BracketLongPadded" component={BracketLongPadded} durationInFrames={BRACKETLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="MascotCfb" component={MascotCfb} durationInFrames={MASCOTCFB_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="MascotNfl" component={MascotNfl} durationInFrames={MASCOTNFL_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Dominant" component={Dominant} durationInFrames={DOMINANT_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="MascotCfbPadded" component={MascotCfbPadded} durationInFrames={MASCOTCFB_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="MascotNflPadded" component={MascotNflPadded} durationInFrames={MASCOTNFL_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="DominantPadded" component={DominantPadded} durationInFrames={DOMINANT_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="SecLong" component={SecLong} durationInFrames={SECLONG_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="SecLongPadded" component={SecLongPadded} durationInFrames={SECLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="Bomber" component={Bomber} durationInFrames={BOMBER_FRAMES} fps={30} width={1080} height={1920} />
