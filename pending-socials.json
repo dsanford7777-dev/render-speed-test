@@ -362,5 +362,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "r7hlrfzHMVQ",
+    "release": "EasyByu-20261223-0311",
+    "asset": "EasyByu.mp4",
+    "publishAt": "2027-01-01T22:00:00Z",
+    "title": "BYU Beat Notre Dame. Every AI Still Picked Notre Dame #ai #shorts",
+    "caption": "BYU Beat Notre Dame. Every AI Still Picked Notre Dame #ai\n\nBYU beat Notre Dame 28-24 on October 17. Then we erased every easy win and asked four AIs to pick the 12-team playoff, three times each. Notre Dame made all 12 brackets. BYU made none.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]

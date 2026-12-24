@@ -208,5 +208,12 @@
     "release": "EasyWins-20261223-0313",
     "publishAt": "2027-01-01T16:00:00Z",
     "comment": "Should a win over a losing team count at all?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "r7hlrfzHMVQ",
+    "release": "EasyByu-20261223-0311",
+    "publishAt": "2027-01-01T22:00:00Z",
+    "comment": "BYU or Notre Dame?"
   }
 ]
