@@ -128,7 +128,6 @@ export const ITEMS = (): Item[] => ([
   pill("g-p", "p_gPsu", "12TH TO 5TH", "GPT, told the school"),
   stamp("z-g", "p_zCov", "GENERIC", W(9, "comparatively"), RED),
   stamp("z-p", "p_zName", "PURE", W(9, "pure"), GREEN),
-  { key: "nx", kind: "pill", text: "BEST NFL RECEIVERS?", sub: "which college", f0: W(10, "college") - 3, f1: B("next"), y: 29, size: 60 },
   stamp("e-q", "p_eBoth", "ICONIC OR PLAIN?", W(10, "iconic"), NAVY, 16, 80),
 ] as Item[]).map((i, _, a) => { const nx = a.find((j) => j !== i && j.f1 === i.f1 && j.y > 14 && i.y < 17 && j.y < 17 && j.f0 > i.f0); return nx ? { ...i, f1: nx.f0 } : i; }).filter((i) => i.f1 > i.f0);
 export const CAPTION_MUTE: [number, number][] = [];
