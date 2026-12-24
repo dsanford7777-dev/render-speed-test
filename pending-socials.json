@@ -334,5 +334,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "W4Cq4hJ9Oog",
+    "release": "AllTime-20261224-0249",
+    "asset": "AllTime.mp4",
+    "publishAt": "2027-01-14T16:00:00Z",
+    "title": "4 AIs Ran the All-Time College Football Playoff. Then We Hid the Names #ai #shorts",
+    "caption": "4 AIs Ran the All-Time College Football Playoff. Then We Hid the Names #ai\n\n1995 Nebraska, 2001 Miami, 2019 LSU and 2020 Alabama in one playoff. Four AI models picked the winner, first with the team names on, then with names and years hidden. With names on, nobody crowned Nebraska. With names hidden, Nebraska won 8 of 12.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
