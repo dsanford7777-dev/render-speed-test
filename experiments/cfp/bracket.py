@@ -68,6 +68,7 @@ photos (see mascots.py and README-mascots.md).
 
 "alltime" (folder alltime-four): four undefeated champions of different seasons in a four-team playoff, with and without
 their names (see alltime.py and README-alltime.md).
+"relegation" (folder relegation-2026): losing NFL teams with and without relegation (see relegation.py and README-relegation.md).
 
 "dominant" (folder dominant-26): rank the most dominant of 26 college football seasons, with the names hidden, with the
 bowls added and with the names shown (see dominant.py and README-dominant.md).
@@ -140,7 +141,7 @@ SCHEMA_SEC = {"type": "object", "additionalProperties": False, "required": SCHEM
 SCHEMA_FULL = {"type": "object", "additionalProperties": False, "required": SCHEMA_NR["required"] + ["stats_effect", "history_effect", "awards_effect"],
                "properties": {**SCHEMA_NR["properties"], "stats_effect": {"type": "string"}, "history_effect": {"type": "string"}, "awards_effect": {"type": "string"}}}
 NR_FORMATS = {"cfp12nr": "prompt-norank.md", "cfp12sec": "prompt-secbias.md", "cfp12blind": "prompt-blind.md"}
-FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp12easy", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks", "cfprepicks", "dream", "bowls", "fiesta", "crossing", "mascots", "alltime", "dominant", "uniforms", "qbtiers")
+FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp12easy", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks", "cfprepicks", "dream", "bowls", "fiesta", "crossing", "mascots", "alltime", "dominant", "uniforms", "qbtiers", "relegation")
 
 
 SCHEMA24 = {"type": "object", "additionalProperties": False,
@@ -537,6 +538,10 @@ def main():
         sys.path.insert(0, HERE)
         import crossing
         return crossing.run(a, sys.modules[__name__])
+    if a.format == "relegation":
+        sys.path.insert(0, HERE)
+        import relegation
+        return relegation.run(a, sys.modules[__name__])
     if a.format == "uniforms":
         sys.path.insert(0, HERE)
         import uniforms
