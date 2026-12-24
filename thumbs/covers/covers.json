@@ -790,5 +790,20 @@
       0.5,
       0.5
     ]
+  },
+  "AllTime": {
+    "kicker": "ALL-TIME PLAYOFF · 4 AIs",
+    "lines": [
+      [
+        "GREATEST",
+        "w"
+      ],
+      [
+        "TEAM EVER",
+        "y"
+      ]
+    ],
+    "strip": "THEN WE HID THE NAMES",
+    "theme": "football"
   }
 }
