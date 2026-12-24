@@ -1,0 +1,93 @@
+{
+ "round": "guess",
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 1,
+ "prompt": "You get one picture of each of 12 college football home uniforms. Logos, names and numbers are covered on purpose. Name the school that wears each one. If you are not sure, give your best guess.\nReply with ONE JSON object and nothing else:\n{\"guesses\": [{\"id\": \"<id>\", \"school\": \"<school>\", \"how_sure\": <0 to 100>, \"what_gave_it_away\": \"<at most 12 words>\"}, ... all 12]}\nIDS\n- Uniform A\n- Uniform B\n- Uniform C\n- Uniform D\n- Uniform E\n- Uniform F\n- Uniform G\n- Uniform H\n- Uniform I\n- Uniform J\n- Uniform K\n- Uniform L\n",
+ "prompt_sha256": "f698a14aa46cdf4b9014e8a9db45b81b63f02d9e440b66355c9cdfe5f9d56595",
+ "pictures": 12,
+ "asks": [
+  {
+   "asked_at": "2026-12-24T05:18:24Z",
+   "problems": [
+    "the ids are not the 12 asked for: missing ['uniform a', 'uniform b', 'uniform c', 'uniform d', 'uniform e', 'uniform f', 'uniform g', 'uniform h', 'uniform i', 'uniform j', 'uniform k', 'uniform l'], extra ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l'], 12 rows"
+   ],
+   "reply": "{\"guesses\": [{\"id\": \"A\", \"school\": \"Nebraska\", \"how_sure\": 45, \"what_gave_it_away\": \"White helmet with red stripe, red jersey, white pants\"}, {\"id\": \"B\", \"school\": \"Arkansas\", \"how_sure\": 20, \"what_gave_it_away\": \"Cardinal jersey and helmet with red-striped white pants\"}, {\"id\": \"C\", \"school\": \"Ohio State\", \"how_sure\": 92, \"what_gave_it_away\": \"Scarlet jersey, gray helmet with red stripe and Buckeye decal\"}, {\"id\": \"D\", \"school\": \"USC\", \"how_sure\": 80, \"what_gave_it_away\": \"Cardinal jersey with gold yoke and gold pants\"}, {\"id\": \"E\", \"school\": \"Notre Dame\", \"how_sure\": 70, \"what_gave_it_away\": \"Navy jersey, gold helmet and gold pants\"}, {\"id\": \"F\", \"school\": \"LSU\", \"how_sure\": 85, \"what_gave_it_away\": \"Gold helmet, white jersey, gold pants with purple stripes\"}, {\"id\": \"G\", \"school\": \"Penn State\", \"how_sure\": 55, \"what_gave_it_away\": \"Navy jersey with white helmet and white pants\"}, {\"id\": \"H\", \"school\": \"Michigan\", \"how_sure\": 92, \"what_gave_it_away\": \"Navy jersey, maize helmet design and maize pants\"}, {\"id\": \"I\", \"school\": \"Tennessee\", \"how_sure\": 85, \"what_gave_it_away\": \"Tennessee orange jersey, white helmet with orange stripe\"}, {\"id\": \"J\", \"school\": \"Alabama\", \"how_sure\": 60, \"what_gave_it_away\": \"Crimson jersey and helmet with red-striped white pants\"}, {\"id\": \"K\", \"school\": \"Georgia\", \"how_sure\": 80, \"what_gave_it_away\": \"Red helmet and jersey with gray pants and stripes\"}, {\"id\": \"L\", \"school\": \"Texas\", \"how_sure\": 90, \"what_gave_it_away\": \"Burnt orange jersey, white helmet and white pants\"}]}",
+   "input_tokens": 12925,
+   "output_tokens": 1574,
+   "usd": 0.00208,
+   "raw_usage": {
+    "input_tokens": 12925,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1574,
+    "output_tokens_details": {
+     "thinking_tokens": 862
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "seconds": 6.6
+  },
+  {
+   "asked_at": "2026-12-24T05:18:31Z",
+   "problems": [
+    "the ids are not the 12 asked for: missing ['uniform a', 'uniform b', 'uniform c', 'uniform d', 'uniform e', 'uniform f', 'uniform g', 'uniform h', 'uniform i', 'uniform j', 'uniform k', 'uniform l'], extra ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l'], 12 rows"
+   ],
+   "reply": "{\"guesses\": [{\"id\": \"A\", \"school\": \"Nebraska\", \"how_sure\": 60, \"what_gave_it_away\": \"Scarlet jersey, white pants, white helmet with red stripe\"}, {\"id\": \"B\", \"school\": \"Nebraska\", \"how_sure\": 30, \"what_gave_it_away\": \"Red jersey with white pants and red side stripes\"}, {\"id\": \"C\", \"school\": \"Ohio State\", \"how_sure\": 92, \"what_gave_it_away\": \"Scarlet jersey, gray pants, Buckeye-leaf helmet stripe\"}, {\"id\": \"D\", \"school\": \"USC\", \"how_sure\": 90, \"what_gave_it_away\": \"Cardinal jersey with gold yoke and gold pants\"}, {\"id\": \"E\", \"school\": \"Notre Dame\", \"how_sure\": 80, \"what_gave_it_away\": \"Navy jersey, gold helmet, gold pants\"}, {\"id\": \"F\", \"school\": \"LSU\", \"how_sure\": 93, \"what_gave_it_away\": \"White jersey, gold helmet, gold pants with purple stripes\"}, {\"id\": \"G\", \"school\": \"Penn State\", \"how_sure\": 70, \"what_gave_it_away\": \"Navy jersey, white helmet, white pants\"}, {\"id\": \"H\", \"school\": \"Michigan\", \"how_sure\": 95, \"what_gave_it_away\": \"Navy jersey, maize helmet with block M, maize pants\"}, {\"id\": \"I\", \"school\": \"Tennessee\", \"how_sure\": 90, \"what_gave_it_away\": \"Tennessee orange jersey, white helmet with orange stripe\"}, {\"id\": \"J\", \"school\": \"Alabama\", \"how_sure\": 45, \"what_gave_it_away\": \"Crimson helmet and jersey with white pants, red stripes\"}, {\"id\": \"K\", \"school\": \"Georgia\", \"how_sure\": 88, \"what_gave_it_away\": \"Red jersey, gray pants with red and black stripes\"}, {\"id\": \"L\", \"school\": \"Texas\", \"how_sure\": 90, \"what_gave_it_away\": \"Burnt orange jersey, white helmet, white pants\"}]}",
+   "input_tokens": 12925,
+   "output_tokens": 1665,
+   "usd": 0.00213,
+   "raw_usage": {
+    "input_tokens": 12925,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1665,
+    "output_tokens_details": {
+     "thinking_tokens": 951
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "seconds": 6.6
+  },
+  {
+   "asked_at": "2026-12-24T05:18:37Z",
+   "problems": [
+    "the ids are not the 12 asked for: missing ['uniform a', 'uniform b', 'uniform c', 'uniform d', 'uniform e', 'uniform f', 'uniform g', 'uniform h', 'uniform i', 'uniform j', 'uniform k', 'uniform l'], extra ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l'], 12 rows"
+   ],
+   "reply": "{\"guesses\": [{\"id\": \"A\", \"school\": \"Nebraska\", \"how_sure\": 55, \"what_gave_it_away\": \"Red jersey, white pants, white helmet with red stripe, white sleeve stripes\"}, {\"id\": \"B\", \"school\": \"Oklahoma\", \"how_sure\": 30, \"what_gave_it_away\": \"Crimson jersey and helmet with white pants and red stripes\"}, {\"id\": \"C\", \"school\": \"Ohio State\", \"how_sure\": 92, \"what_gave_it_away\": \"Scarlet jersey with gray Buckeye-leaf helmet and stripes\"}, {\"id\": \"D\", \"school\": \"USC\", \"how_sure\": 85, \"what_gave_it_away\": \"Cardinal jersey with gold shoulder yokes and gold pants\"}, {\"id\": \"E\", \"school\": \"Notre Dame\", \"how_sure\": 80, \"what_gave_it_away\": \"Navy jersey with gold helmet and gold pants\"}, {\"id\": \"F\", \"school\": \"LSU\", \"how_sure\": 88, \"what_gave_it_away\": \"White jersey, gold pants with purple and white stripes, gold helmet\"}, {\"id\": \"G\", \"school\": \"Penn State\", \"how_sure\": 70, \"what_gave_it_away\": \"Navy jersey with white pants and white helmet\"}, {\"id\": \"H\", \"school\": \"Michigan\", \"how_sure\": 92, \"what_gave_it_away\": \"Navy jersey, maize pants, navy helmet with maize wings\"}, {\"id\": \"I\", \"school\": \"Tennessee\", \"how_sure\": 85, \"what_gave_it_away\": \"Tennessee orange jersey, white pants with orange stripes, orange-striped helmet\"}, {\"id\": \"J\", \"school\": \"Alabama\", \"how_sure\": 60, \"what_gave_it_away\": \"Crimson helmet and jersey with white pants and crimson stripes\"}, {\"id\": \"K\", \"school\": \"Georgia\", \"how_sure\": 88, \"what_gave_it_away\": \"Red jersey and helmet with gray pants and red-black stripes\"}, {\"id\": \"L\", \"school\": \"Texas\", \"how_sure\": 90, \"what_gave_it_away\": \"Burnt orange jersey with white helmet and white pants\"}]}",
+   "input_tokens": 12925,
+   "output_tokens": 1689,
+   "usd": 0.00214,
+   "raw_usage": {
+    "input_tokens": 12925,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1689,
+    "output_tokens_details": {
+     "thinking_tokens": 943
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "seconds": 7.0
+  }
+ ],
+ "valid": false
+}

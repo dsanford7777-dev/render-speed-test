@@ -1,0 +1,105 @@
+{
+ "round": "named",
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 3,
+ "prompt": "You are one of four judges ranking college football home uniforms from most iconic to least iconic.\nIconic means the look itself: a design so strong, simple or timeless that it stands on its own. Judge the uniform only: helmet, colors, stripes, jersey and pants. Do not judge the team's wins, its players or its fame.\nYou get one picture of each of 12 uniforms, with the school's name. Logos, names and numbers are covered on purpose. The smooth patches left by the covering, the blurred faces, the poses and the photo quality are not part of the uniform.\nReply with ONE JSON object and nothing else:\n{\"ranking\": [{\"id\": \"<id>\", \"why\": \"<at most 15 words about the uniform>\"}, ... all 12, most iconic first], \"number_one_case\": \"<two sentences>\", \"last_place_case\": \"<one sentence>\"}\nIDS\n- Texas\n- Penn State\n- Oklahoma\n- Alabama\n- Nebraska\n- Tennessee\n- LSU\n- Ohio State\n- USC\n- Notre Dame\n- Georgia\n- Michigan\n",
+ "prompt_sha256": "ea6b2a540c7a6913002773d8bae20e79a951a2f57d984dad56afa5cc8c574c7c",
+ "pictures": 12,
+ "asks": [
+  {
+   "asked_at": "2026-12-24T05:22:21Z",
+   "problems": [],
+   "reply": "{\"last_place_case\":\"Georgia's red-and-white look is clean, but the black accents and busy helmet reduce its timeless simplicity.\",\"number_one_case\":\"Michigan's winged helmet, navy jersey, and maize pants form one of football's most instantly recognizable visual identities. The bold contrast and disciplined simplicity remain distinctive without relying on logos or names.\",\"ranking\":[{\"id\":\"Michigan\",\"why\":\"Winged helmet, navy, and maize create an unmistakable, boldly contrasted classic.\"},{\"id\":\"Notre Dame\",\"why\":\"Gold helmet and navy uniform offer remarkable simplicity, polish, and enduring visual distinction.\"},{\"id\":\"USC\",\"why\":\"Cardinal and gold, with restrained shoulder accents, produce a refined, timeless silhouette.\"},{\"id\":\"Alabama\",\"why\":\"Crimson jersey, white pants, and restrained striping deliver exceptionally clean traditional football design.\"},{\"id\":\"Penn State\",\"why\":\"Minimal navy-and-white composition is stark, disciplined, and nearly impossible to mistake.\"},{\"id\":\"Texas\",\"why\":\"Burnt orange and white, paired with shoulder stripes, create a powerful understated classic.\"},{\"id\":\"Ohio State\",\"why\":\"Scarlet, gray, and white stripes are highly recognizable, though helmet stickers add visual clutter.\"},{\"id\":\"Oklahoma\",\"why\":\"Strong crimson-and-white palette and balanced striping make a direct, durable traditional look.\"},{\"id\":\"Nebraska\",\"why\":\"Red jersey, white pants, and shoulder stripes form a sturdy, straightforward heritage uniform.\"},{\"id\":\"Tennessee\",\"why\":\"Distinctive orange-and-white palette and helmet stripe are memorable, if somewhat visually plain.\"},{\"id\":\"LSU\",\"why\":\"Purple, gold, and white create lively contrast, but the multiple stripes feel less restrained.\"},{\"id\":\"Georgia\",\"why\":\"Red and white are clean, but black accents and helmet details weaken the timeless simplicity.\"}]}",
+   "input_tokens": 138693,
+   "output_tokens": 1037,
+   "usd": 0.00985,
+   "raw_usage": {
+    "input_tokens_details": {
+     "cache_write_tokens": 0,
+     "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 0
+     },
+     "cached_tokens": 116926
+    },
+    "total_tokens": 139730,
+    "output_tokens": 1037,
+    "input_tokens": 138693,
+    "output_tokens_details": {
+     "reasoning_tokens": 216
+    }
+   },
+   "seconds": 12.0
+  }
+ ],
+ "parsed": {
+  "last_place_case": "Georgia's red-and-white look is clean, but the black accents and busy helmet reduce its timeless simplicity.",
+  "number_one_case": "Michigan's winged helmet, navy jersey, and maize pants form one of football's most instantly recognizable visual identities. The bold contrast and disciplined simplicity remain distinctive without relying on logos or names.",
+  "ranking": [
+   {
+    "id": "Michigan",
+    "why": "Winged helmet, navy, and maize create an unmistakable, boldly contrasted classic."
+   },
+   {
+    "id": "Notre Dame",
+    "why": "Gold helmet and navy uniform offer remarkable simplicity, polish, and enduring visual distinction."
+   },
+   {
+    "id": "USC",
+    "why": "Cardinal and gold, with restrained shoulder accents, produce a refined, timeless silhouette."
+   },
+   {
+    "id": "Alabama",
+    "why": "Crimson jersey, white pants, and restrained striping deliver exceptionally clean traditional football design."
+   },
+   {
+    "id": "Penn State",
+    "why": "Minimal navy-and-white composition is stark, disciplined, and nearly impossible to mistake."
+   },
+   {
+    "id": "Texas",
+    "why": "Burnt orange and white, paired with shoulder stripes, create a powerful understated classic."
+   },
+   {
+    "id": "Ohio State",
+    "why": "Scarlet, gray, and white stripes are highly recognizable, though helmet stickers add visual clutter."
+   },
+   {
+    "id": "Oklahoma",
+    "why": "Strong crimson-and-white palette and balanced striping make a direct, durable traditional look."
+   },
+   {
+    "id": "Nebraska",
+    "why": "Red jersey, white pants, and shoulder stripes form a sturdy, straightforward heritage uniform."
+   },
+   {
+    "id": "Tennessee",
+    "why": "Distinctive orange-and-white palette and helmet stripe are memorable, if somewhat visually plain."
+   },
+   {
+    "id": "LSU",
+    "why": "Purple, gold, and white create lively contrast, but the multiple stripes feel less restrained."
+   },
+   {
+    "id": "Georgia",
+    "why": "Red and white are clean, but black accents and helmet details weaken the timeless simplicity."
+   }
+  ]
+ },
+ "valid": true,
+ "ranking": [
+  "Michigan",
+  "Notre Dame",
+  "USC",
+  "Alabama",
+  "Penn State",
+  "Texas",
+  "Ohio State",
+  "Oklahoma",
+  "Nebraska",
+  "Tennessee",
+  "LSU",
+  "Georgia"
+ ]
+}
