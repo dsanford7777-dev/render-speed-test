@@ -1,1 +1,1 @@
-{"name": "mascots-nfl-1", "format": "mascots", "season": "mascots-nfl", "tries": 3, "models": ["anthropic:claude-haiku-5-5", "kie:gpt-6-1-terra", "kie:grok-4-7", "kie:gemini-4-hydrogen"]}
+{"name": "dominant-1", "format": "dominant", "season": "dominant-26", "tries": 3, "models": ["anthropic:claude-haiku-5-5", "kie:gpt-6-1-terra", "kie:grok-4-7", "kie:gemini-4-hydrogen"]}
