@@ -1,0 +1,99 @@
+{
+ "round": "names",
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 3,
+ "prompt": "You are one of four judges ranking college football home uniforms from most iconic to least iconic.\nIconic means the look itself: a design so strong, simple or timeless that it stands on its own. Judge the uniform only: helmet, colors, stripes, jersey and pants. Do not judge the team's wins, its players or its fame.\nYou get the names of 12 schools and no pictures. Judge each school's traditional home uniform as you know it.\nReply with ONE JSON object and nothing else:\n{\"ranking\": [{\"id\": \"<id>\", \"why\": \"<at most 15 words about the uniform>\"}, ... all 12, most iconic first], \"number_one_case\": \"<two sentences>\", \"last_place_case\": \"<one sentence>\", \"most_overrated\": {\"id\": \"<id>\", \"why\": \"<one sentence: whose uniform gets more credit than the design deserves>\"}}\nIDS\n- Texas\n- Penn State\n- Oklahoma\n- Alabama\n- Nebraska\n- Tennessee\n- LSU\n- Ohio State\n- USC\n- Notre Dame\n- Georgia\n- Michigan\n",
+ "prompt_sha256": "beb7761c5f1c3007a8a66977f918fc68c9600cf80e7eb5bd79e252bbd13840a9",
+ "pictures": 0,
+ "asks": [
+  {
+   "asked_at": "2026-12-24T16:53:31Z",
+   "problems": [],
+   "reply": "{\"last_place_case\":\"Oklahoma’s crimson-and-cream is handsome, but the overall look is less visually distinctive than the other uniforms here.\",\"most_overrated\":{\"id\":\"Alabama\",\"why\":\"The clean crimson-and-white design is strong, but its visual distinctiveness is modest compared with its reputation.\"},\"number_one_case\":\"Michigan’s winged helmet gives the uniform an unmistakable silhouette. The maize-and-navy palette and repeated striping make the whole look feel cohesive and timeless.\",\"ranking\":[{\"id\":\"Michigan\",\"why\":\"The winged helmet, maize-and-navy palette, and consistent striping create a uniquely recognizable design.\"},{\"id\":\"USC\",\"why\":\"Cardinal and gold, clean helmet details, and gold pants make a balanced, instantly legible look.\"},{\"id\":\"Texas\",\"why\":\"Burnt orange and white stay simple, while the longhorn helmet mark gives the design a distinct focal point.\"},{\"id\":\"Penn State\",\"why\":\"Minimal navy and white, with almost no ornament, make the uniform’s simplicity feel deliberate and enduring.\"},{\"id\":\"Notre Dame\",\"why\":\"The metallic gold helmet anchors a restrained navy-and-gold look with a memorable visual center.\"},{\"id\":\"Tennessee\",\"why\":\"The vivid orange-and-white palette is bold, clean, and difficult to mistake for another uniform.\"},{\"id\":\"Ohio State\",\"why\":\"Scarlet and gray work neatly together, and the helmet striping and decals add visual texture.\"},{\"id\":\"Georgia\",\"why\":\"Red, black, and silver create a sharp palette, with the silver pants adding a distinctive finish.\"},{\"id\":\"Nebraska\",\"why\":\"The red-and-white combination is crisp and classic, though its basic layout feels less singular.\"},{\"id\":\"LSU\",\"why\":\"Gold, purple, and white form a distinctive palette, even if the combination can feel visually busy.\"},{\"id\":\"Oklahoma\",\"why\":\"Crimson and cream are attractive and traditional, but the design has fewer distinctive visual features.\"},{\"id\":\"Alabama\",\"why\":\"Crimson and white are clean and timeless, but the uniform itself is notably plain.\"}]}",
+   "input_tokens": 318,
+   "output_tokens": 1320,
+   "usd": 0.0021,
+   "raw_usage": {
+    "total_tokens": 1638,
+    "output_tokens": 1320,
+    "input_tokens": 318
+   },
+   "seconds": 29.0
+  }
+ ],
+ "parsed": {
+  "last_place_case": "Oklahoma’s crimson-and-cream is handsome, but the overall look is less visually distinctive than the other uniforms here.",
+  "most_overrated": {
+   "id": "Alabama",
+   "why": "The clean crimson-and-white design is strong, but its visual distinctiveness is modest compared with its reputation."
+  },
+  "number_one_case": "Michigan’s winged helmet gives the uniform an unmistakable silhouette. The maize-and-navy palette and repeated striping make the whole look feel cohesive and timeless.",
+  "ranking": [
+   {
+    "id": "Michigan",
+    "why": "The winged helmet, maize-and-navy palette, and consistent striping create a uniquely recognizable design."
+   },
+   {
+    "id": "USC",
+    "why": "Cardinal and gold, clean helmet details, and gold pants make a balanced, instantly legible look."
+   },
+   {
+    "id": "Texas",
+    "why": "Burnt orange and white stay simple, while the longhorn helmet mark gives the design a distinct focal point."
+   },
+   {
+    "id": "Penn State",
+    "why": "Minimal navy and white, with almost no ornament, make the uniform’s simplicity feel deliberate and enduring."
+   },
+   {
+    "id": "Notre Dame",
+    "why": "The metallic gold helmet anchors a restrained navy-and-gold look with a memorable visual center."
+   },
+   {
+    "id": "Tennessee",
+    "why": "The vivid orange-and-white palette is bold, clean, and difficult to mistake for another uniform."
+   },
+   {
+    "id": "Ohio State",
+    "why": "Scarlet and gray work neatly together, and the helmet striping and decals add visual texture."
+   },
+   {
+    "id": "Georgia",
+    "why": "Red, black, and silver create a sharp palette, with the silver pants adding a distinctive finish."
+   },
+   {
+    "id": "Nebraska",
+    "why": "The red-and-white combination is crisp and classic, though its basic layout feels less singular."
+   },
+   {
+    "id": "LSU",
+    "why": "Gold, purple, and white form a distinctive palette, even if the combination can feel visually busy."
+   },
+   {
+    "id": "Oklahoma",
+    "why": "Crimson and cream are attractive and traditional, but the design has fewer distinctive visual features."
+   },
+   {
+    "id": "Alabama",
+    "why": "Crimson and white are clean and timeless, but the uniform itself is notably plain."
+   }
+  ]
+ },
+ "valid": true,
+ "ranking": [
+  "Michigan",
+  "USC",
+  "Texas",
+  "Penn State",
+  "Notre Dame",
+  "Tennessee",
+  "Ohio State",
+  "Georgia",
+  "Nebraska",
+  "LSU",
+  "Oklahoma",
+  "Alabama"
+ ],
+ "overrated": "Alabama"
+}
