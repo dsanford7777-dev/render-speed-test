@@ -2,15 +2,15 @@
 // helmets and team colours stand for the four teams (grey ones once the names are hidden); the boards hold the AIs' saved
 // answers and the sheet's numbers (./boards.ts). Sources: claims.md.
 import { FPS, SEG_TIMES, TOTAL, wordAt, words } from "./timeline";
-import { makeStory, cuesFor, bracket, desk, host, hostsInTurn, coach, coaches, screen, Item, Spec, Vid } from "../mascotfb/kit";
+import { makeStory, cuesFor, aside, bracket, desk, host, hostsInTurn, coach, coaches, screen, Item, Spec, Vid } from "../mascotfb/kit";
 import { asBoard as SB } from "../mascotfb/bracket";
 import { AI_COL } from "../mascotfb/paint";
 import * as B from "./boards";
 
-const VID: Vid = { name: "AllTime", teams: ["Nebraska", "LSU"] }, VID2: Vid = { name: "AllTime", teams: ["Miami", "Alabama"] };
+const VID: Vid = { name: "AllTime", teams: ["Nebraska", "LSU"] }, VID2: Vid = { name: "AllTime", teams: ["Miami", "Alabama"] }, VID3: Vid = { name: "AllTime", teams: ["Team C", "Team A"] };
 const { A, W, Wn } = cuesFor(SEG_TIMES, FPS, wordAt, words);
-const BR = bracket(VID), DESK = desk(VID), HOST = host(VID), TURN = hostsInTurn(VID), ONE = coach(VID), ONE2 = coach(VID2), TWO = coaches(VID), TWO2 = coaches(VID2), SCREEN = screen(VID);
-const NEB = "player@Nebraska:15:helmet", MIA = "player@Miami:11:helmet", LSU = "player@LSU:9:helmet", BAMA = "player@Alabama:6:helmet";
+const BR = bracket(VID), DESK = desk(VID), HOST = host(VID), TURN = hostsInTurn(VID), ONE = coach(VID), ONE2 = coach(VID2), ONE3 = coach(VID3), TWO3 = coaches(VID3), TWO = coaches(VID), TWO2 = coaches(VID2), SCREEN = screen(VID);
+const NEB = "player:Frazier:helmet", MIA = "player:Reed:helmet", LSU = "player@LSU:9:helmet", BAMA = "player@Alabama:10:helmet";
 /** how many of these frames have passed */
 const n = (f: number, ...at: number[]) => at.filter((x) => f >= x).length;
 
@@ -18,7 +18,7 @@ const CUTS: [string, number][] = [
   // 0: We put 4 of the best college football teams ever in one playoff, and asked 4 AI models who wins. Not one picked Nebraska. Then we hid the team names. The winner, 8 times out of 12? Nebraska.
   ["hNeb", 0], ["hTwo", W(0, "college") - 2], ["hFour", W(0, "asked") - 2], ["hNot", W(0, "not") - 2], ["hHid", W(0, "then") - 2], ["hEight", W(0, "winner") - 4], ["hWin", Wn(0, "nebraska", 2) - 2],
   // 1: The field: 1995 Nebraska, 2001 Miami, 2019 LSU and 2020 Alabama. All undefeated. All national champions. Claude, GPT, Grok and Gemini read the same season stats and scores, and got 3 tries each. Today's rules, neutral field. We seeded it by average winning margin, so Nebraska is the 1 seed, against LSU.
-  ["fBoard", A(1)], ["fUnd", W(1, "undefeated") - 6], ["fMia", Wn(1, "all", 2) - 2], ["fAis", W(1, "claude") - 2], ["fRules", W(1, "same") - 2], ["fSeeds", W(1, "seeded") - 4], ["fGame", W(1, "against") - 4],
+  ["fN", A(1)], ["fM", W(1, "2001") - 2], ["fL", W(1, "2019") - 2], ["fB", W(1, "2020") - 3], ["fUnd", W(1, "undefeated") - 6], ["fMia", Wn(1, "all", 2) - 2], ["fAis", W(1, "claude") - 2], ["fRules", W(1, "same") - 2], ["fSeeds", W(1, "seeded") - 4], ["fGame", W(1, "against") - 4],
   // 2: On the first try, with the names on, all 4 sent Nebraska home in the first round. Grok had LSU by 3 touchdowns, 42-21. Its reason: "modern athleticism and SEC strength."
   ["rNeb", A(2)], ["rBoard", W(2, "all") - 2], ["rGrok", W(2, "grok") - 2], ["r42", W(2, "3") - 2], ["rLsu", W(2, "its") - 2], ["rWhy", W(2, "modern") - 2],
   // 3: The title? They split. GPT took LSU and Joe Burrow. Gemini took Miami, for a secondary led by Ed Reed and Sean Taylor. Claude and Grok took Alabama.
@@ -40,7 +40,7 @@ const CUTS: [string, number][] = [
   // 11: The case against Nebraska came from Gemini. Today's rules favor the pass. LSU threw for 400 yards a game. Nebraska threw for 152.
   ["pHost", A(11)], ["pLsu", W(11, "pass") - 8], ["pNum", W(11, "threw") - 2],
   // 12: So who wins it: Burrow and LSU, or the Nebraska team that no AI picked by name?
-  ["zLsu", A(12)], ["zNeb", W(12, "or") - 2], ["zTwo", W(12, "no") - 2],
+  ["zLsu", A(12)], ["zNeb", W(12, "or") - 2],
 ];
 
 const SPECS: Record<string, Spec> = {
@@ -52,7 +52,10 @@ const SPECS: Record<string, Spec> = {
   hEight: (s, f) => BR(s, f, B.NEBT(f >= W(0, "8")), 1, W(0, "8")),
   hWin: (s, f) => ONE(s, f, NEB, 6, "grin", 1, Wn(0, "nebraska", 2) + 2),
 
-  fBoard: (s, f) => BR(s, f, B.FIELD(n(f, A(1), W(1, "2001"), W(1, "2019"), W(1, "2020"))), 1, W(1, "2020")),
+  fN: (s, f) => ONE(s, f, NEB, 6, "set", 1, W(1, "nebraska")),
+  fM: (s, f) => ONE2(s, f, MIA, 6, "set", -1, W(1, "miami")),
+  fL: (s, f) => ONE(s, f, LSU, -6, "set", 1, W(1, "lsu")),
+  fB: (s, f) => ONE2(s, f, BAMA, 6, "set", -1, W(1, "alabama")),
   fUnd: (s, f) => TWO(s, f, [NEB, "grin"], [LSU, "grin"], 1, W(1, "undefeated")),
   fMia: (s, f) => TWO2(s, f, [MIA, "grin"], [BAMA, "grin"], -1, W(1, "champions")),
   fAis: (s, f) => DESK(s, f, { "ai:claude": "smile", "ai:gpt": "set", "ai:grok": "smile", "ai:gemini": "set" }, 1, W(1, "gemini")),
@@ -70,7 +73,7 @@ const SPECS: Record<string, Spec> = {
   tDesk: (s, f) => DESK(s, f, { "ai:claude": "set", "ai:gpt": "smile", "ai:grok": "set", "ai:gemini": "smile" }, -1, W(3, "split")),
   tLsu: (s, f) => ONE(s, f, LSU, -6, "smile", 1, W(3, "burrow")),
   tMia: (s, f) => ONE2(s, f, MIA, 6, "stern", -1, W(3, "miami")),
-  tMia2: (s, f) => TWO2(s, f, ["player@Miami:20:helmet", "stern"], ["player@Miami:26:helmet", "stern"], 1, W(3, "sean")),
+  tMia2: (s, f) => SCREEN(s, f, SB(B.SECOND(f >= W(3, "sean") ? 2 : 1)), W(3, "sean")),
   tBama: (s, f) => BR(s, f, B.TITLES([2, 3]), 1, W(3, "alabama")),
 
   cHost: (s, f) => HOST(s, f, "ai:claude", "smile", 1, W(4, "reason")),
@@ -80,7 +83,7 @@ const SPECS: Record<string, Spec> = {
   cBoard: (s, f) => SCREEN(s, f, SB(B.LSU20(1 + n(f, W(4, "left"), W(4, "finished")))), W(4, "5")),
 
   oBoard: (s, f) => BR(s, f, B.LETTERS(f >= W(5, "off") + 2), 1, W(5, "off") + 2),
-  oGrey: (s, f) => TWO(s, f, ["player@Team C:C:helmet", "set"], ["player@Team A:A:helmet", "set"], 1, W(5, "scores")),
+  oGrey: (s, f) => TWO3(s, f, ["player@Team C:C:helmet", "set"], ["player@Team A:A:helmet", "set"], 1, W(5, "scores")),
   oDesk: (s, f) => DESK(s, f, { "ai:claude": "set", "ai:gpt": "set", "ai:grok": "set", "ai:gemini": "set" }, -1, W(5, "numbers")),
 
   vOn: (s, f) => ONE(s, f, LSU, -6, "grin", 1, W(6, "11")),
@@ -100,7 +103,7 @@ const SPECS: Record<string, Spec> = {
   bNum: (s, f) => SCREEN(s, f, SB(B.BAMAT(f >= W(9, "0") - 4)), W(9, "0")),
   bSmo: (s, f) => TWO2(s, f, [MIA, "grin"], [BAMA, "dazed"], 1, W(9, "smother")),
 
-  wGrey: (s, f) => ONE(s, f, "player@Team C:C:helmet", 6, "neutral", 1, W(10, "names")),
+  wGrey: (s, f) => ONE3(s, f, "player@Team C:C:helmet", 6, "neutral", 1, W(10, "names")),
   wNo: (s, f) => DESK(s, f, { "ai:claude": "grin", "ai:gpt": "smile", "ai:grok": "grin", "ai:gemini": "smile" }, 1, W(10, "no")),
   wBoard: (s, f) => BR(s, f, B.WHO(Math.min(4, Math.floor(Math.max(0, f - W(10, "every") + 8) / 7))), 1, W(10, "right")),
   wTell: (s, f) => HOST(s, f, "ai:gemini", "grin", -1, W(10, "tell")),
@@ -111,8 +114,7 @@ const SPECS: Record<string, Spec> = {
   pNum: (s, f) => BR(s, f, B.PASS(f >= W(11, "nebraska") && f >= Wn(11, "nebraska", 2) ? 2 : 1), 1, W(11, "152")),
 
   zLsu: (s, f) => ONE(s, f, LSU, -6, "grin", 1, W(12, "lsu")),
-  zNeb: (s, f) => ONE(s, f, NEB, 6, "stern", -1, W(12, "nebraska")),
-  zTwo: (s, f) => TWO(s, f, [NEB, "set"], [LSU, "set"], 1, W(12, "name")),
+  zNeb: (s, f) => aside(ONE(s, f, NEB, 6, "stern", -1, W(12, "nebraska")), 0.55),
 };
 
 export const STORY = makeStory(CUTS, TOTAL, SPECS);
@@ -126,12 +128,13 @@ export const ITEMS = (): Item[] => ([
   { key: "h-four", kind: "chips", text: FOUR, f0: S("hFour"), f1: E("hFour"), y: 18.6 },
   stamp("hNot", "0 OF 12", W(0, "picked")),
   stamp("hWin", "8 OF 12", Wn(0, "nebraska", 2), "#1d7a46"),
+  pill("fN", "1995", "Nebraska", W(1, "1995"), 104), pill("fM", "2001", "Miami", S("fM") + 2, 104), pill("fL", "2019", "LSU", S("fL") + 2, 104), pill("fB", "2020", "Alabama", S("fB") + 2, 104),
   pill("fUnd", "12-0 AND 15-0", "Nebraska and LSU", S("fUnd") + 2, 84), pill("fMia", "12-0 AND 13-0", "Miami and Alabama", S("fMia") + 2, 84),
   { key: "f-four", kind: "chips", text: FOUR, f0: S("fAis"), f1: E("fAis"), y: 33.5 },
   pill("fGame", "1 V 4", "Nebraska against LSU"),
   pill("rNeb", "NAMES ON", "first try"), pill("rLsu", "LSU, 42-21", "Grok's round one"),
   { key: "t-grok", kind: "tag", text: "GROK 4.7, TRY 1", f0: S("rGrok"), f1: E("rGrok"), y: 18.2, bg: AI_COL.grok },
-  pill("tLsu", "LSU", "GPT's champion"), pill("tMia", "MIAMI", "Gemini's champion"), pill("tMia2", "ED REED, SEAN TAYLOR", "Miami's secondary", S("tMia2") + 2, 60),
+  pill("tLsu", "LSU", "GPT's champion"), pill("tMia", "MIAMI", "Gemini's champion"),
   { key: "t-claude", kind: "tag", text: "CLAUDE HAIKU 5.5, TRY 1", f0: S("cHost"), f1: E("cWhy"), y: 18.2, bg: AI_COL.claude },
   stamp("cTrue", "TRUE", S("cTrue") + 2, "#1d7a46"), stamp("cNext", "WRONG LSU", W(4, "next")),
   pill("oGrey", "SAME STATS", "no names, no years"),
@@ -142,6 +145,6 @@ export const ITEMS = (): Item[] => ([
   pill("bSmo", "\"SMOTHER\"", "Grok, names off", W(9, "smother") - 2),
   pill("wGrey", "TEAM C?", "names off"), stamp("wNo", "NOPE", W(10, "no"), "#d2262a", 29),
   pill("pLsu", "TODAY'S RULES", "favor the pass", S("pLsu") + 2, 84),
-  pill("zLsu", "2019 LSU", "15-0"), pill("zNeb", "1995 NEBRASKA", "12-0", S("zNeb") + 2, 84), pill("zTwo", "WHO WINS IT?", "you pick", S("zTwo") + 2, 84),
+  pill("zLsu", "2019 LSU", "15-0"),
 ] as Item[]).filter((i) => i.f1 > i.f0).map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.size }));
 export const CAPTION_MUTE: [number, number][] = [];

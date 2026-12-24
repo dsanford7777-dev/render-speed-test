@@ -3,7 +3,6 @@
 import { page, aiPage, NAVY, DARKB } from "../mascotfb/boards";
 export const NEB = "#e31937", LSU = "#461d76", BAMA = "#9e1b32", MIA = "#005030", GREY = "#5a5a62";
 const upTo = (ls: string[], n: number) => ls.map((l, i) => (i < n ? l : ""));
-export const FIELD = (n: number) => page("field" + n, "THE FIELD", upTo(["1995 NEBRASKA", "2001 MIAMI", "2019 LSU", "2020 ALABAMA"], n), [], NAVY);
 /** average winning margin over the full season */
 export const SEEDS = (hi: number[]) => page("seeds", "WON BY, PER GAME", ["1 NEBRASKA 38.7", "2 MIAMI 32.9", "3 ALABAMA 29.1", "4 LSU 26.5"], hi, NAVY);
 export const RULES = (hi: number[]) => page("rules", "THE SETUP", ["SAME STATS", "3 TRIES EACH", "TODAY'S RULES", "NEUTRAL FIELD"], hi, NAVY);
@@ -24,3 +23,4 @@ export const NEBT = (both: boolean) => count("nebt", "NEBRASKA TITLES", "0 OF 12
 export const BAMAT = (both: boolean) => count("bamat", "ALABAMA TITLES", "5 OF 12", "0 OF 12", both, BAMA);
 export const WHO = (n: number) => page("who" + n, "WHO ARE THEY?", upTo(["CLAUDE: 4 OF 4", "GPT: 4 OF 4", "GROK: 4 OF 4", "GEMINI: 4 OF 4"], n), [], GREY);
 export const PASS = (n: number) => page("pass" + n, "PASSING, PER GAME", upTo(["LSU: 402 YDS", "NEBRASKA: 152 YDS"], n), [n - 1], NAVY);
+export const SECOND = (n: number) => page("second" + n, "MIAMI'S SECONDARY", upTo(["ED REED", "SEAN TAYLOR"], n), [], MIA);
