@@ -52,7 +52,7 @@ export const PHOTOS: Record<string, Photo> = {
   c_alabama: { src: "uniforms/J.jpg", w: 800, h: 1000, crop: [0, 0, 1, 1], credit: "Photo: SC National Guard, public domain, edited" },
   r_alabama: { src: "uniforms/alabama.jpg", w: 1153, h: 1200, crop: [0, 0, 1, 1], credit: "Photo: SC National Guard, public domain" },
   c_notre_dame: { src: "uniforms/E.jpg", w: 800, h: 1000, crop: [0, 0, 1, 1], credit: "Photo: TigerNet.com, CC BY-SA 2.0, edited" },
-  r_notre_dame: { src: "uniforms/notre_dame.jpg", w: 999, h: 1178, crop: [0, 0, 1, 1], credit: "Photo: TigerNet.com, CC BY-SA 2.0" },
+  r_notre_dame: { src: "uniforms/notre_dame.jpg", w: 999, h: 1178, crop: [0, 0, 1, 1], credit: "Photo: TigerNet.com, CC BY-SA 2.0, colors edited" },
   c_texas: { src: "uniforms/L.jpg", w: 800, h: 1000, crop: [0, 0, 1, 1], credit: "Photo: Johntex, CC BY-SA 4.0, edited" },
   r_texas: { src: "uniforms/texas.jpg", w: 1024, h: 1200, crop: [0, 0, 1, 1], credit: "Photo: Johntex, CC BY-SA 4.0" },
   c_oklahoma: { src: "uniforms/B.jpg", w: 800, h: 1000, crop: [0, 0, 1, 1], credit: "Photo: Reece Heck, OK National Guard, public domain, edited" },

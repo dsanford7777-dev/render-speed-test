@@ -29,7 +29,7 @@ const CUTS: [string, number][] = [
   // 7: Now the part that gave GPT away. Same covered photos, but we told them the schools. Gemini's top 3 didn't move. GPT tore up its list. LSU fell from first to 10th. Notre Dame jumped from 9th to second. Penn State climbed from last to 5th.
   ["gGpt", A(7)], ["p_gPair", W(7, "same") - 2], ["gGem", W(7, "geminis") - 2], ["gTear", W(7, "tore") - 6], ["p_gLsu", W(7, "lsu") - 2], ["p_gNd", W(7, "notre") - 2], ["p_gPsu", W(7, "penn") - 2],
   // 8: That's close to the list GPT made before it saw a single uniform. We ran it all twice more, and GPT did it again both times. Tell it the school, and the school wins. Gemini stuck closer to the picture every time.
-  ["bNow", A(8)], ["bOld", W(8, "list") - 2], ["bTry", W(8, "we") - 2], ["bGpt", W(8, "tell") - 2], ["bGem", W(8, "gemini") - 2],
+  ["bNow", A(8)], ["bOld", W(8, "before") - 2], ["bTry", W(8, "we") - 2], ["bGpt", W(8, "tell") - 2], ["bGem", W(8, "gemini") - 2],
   // 9: Penn State fans will say plain is the whole point. And GPT agrees, once it has the name. From the photo alone, that uniform was "comparatively generic." With the name attached, the same photo was "unusually pure and memorable."
   ["p_zPsu", A(9)], ["zGpt", W(9, "and") - 2], ["p_zCov", W(9, "from") - 2], ["p_zName", W(9, "with") - 2],
   // 10: If nobody told you the school, is that uniform iconic, or just plain? Next, we ask which college has the best NFL receivers.
@@ -83,8 +83,8 @@ const SPECS: Record<string, Spec> = {
   gGem: (s, f) => BR(s, f, aiPage("gemini", "same3", "SAME TOP 3", ["1. MICHIGAN", "2. OHIO STATE", "3. NOTRE DAME"], [0, 1, 2]), 1, W(7, "move")),
   gTear: (s, f) => HOST(s, f, "ai:gpt", "shock", -1, W(7, "tore")),
   bNow: (s, f) => SCREEN(s, f, SB(aiPage("gpt", "now", "PHOTO AND NAME", ["1. MICHIGAN", "2. NOTRE DAME", "3. ALABAMA", "4. USC", "5. PENN STATE"], [])), W(8, "close")),
-  bOld: (s, f) => SCREEN(s, f, SB(aiPage("gpt", "old", "NAME ONLY", ["1. MICHIGAN", "2. ALABAMA", "3. NOTRE DAME", "4. PENN STATE", "5. USC"], [])), W(8, "before")),
-  bTry: (s, f) => BR(s, f, page("tries", "WHAT DID THEY FOLLOW?", ["GPT: THE NAME, 3 OF 3", "GEMINI: THE PHOTO, 3 OF 3"], [0], NAVY), 1, W(8, "again")),
+  bOld: (s, f) => SCREEN(s, f, SB(aiPage("gpt", "old", "NAME ONLY", ["1. MICHIGAN", "2. ALABAMA", "3. NOTRE DAME", "4. PENN STATE", "5. USC"], [])), W(8, "single")),
+  bTry: (s, f) => BR(s, f, page("tries", "ALL 3 TRIES", ["GPT", "FOLLOWED THE NAME", "GEMINI", "FOLLOWED THE PHOTO"], [0, 1], NAVY), 1, W(8, "again")),
   bGpt: (s, f) => HOST(s, f, "ai:gpt", "set", 1, W(8, "wins")),
   bGem: (s, f) => HOST(s, f, "ai:gemini", "grin", -1, W(8, "closer")),
   zGpt: (s, f) => HOST(s, f, "ai:gpt", "smile", 1, W(9, "agrees")),
@@ -103,6 +103,7 @@ export const ITEMS = (): Item[] => ([
   pill("h-5", "p_hPsu", "5TH OF 12", "by name", W(0, "5th") - 4),
   stamp("h-c", "p_hCov", "LOGOS COVERED", W(0, "covered"), NAVY, 16, 88),
   stamp("h-l", "p_hLast", "DEAD LAST", W(0, "last") - 3),
+  pill("h-g", "hGpt", "CAUGHT", "ranking the school", W(0, "caught") - 3),
   pill("f-g", "p_fGrid", "THE 12", "most wins ever"),
   { key: "f-four", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: Af("fFour"), f1: B("fFour"), y: 26 },
   pill("f-c", "p_fCov", "ROUND 2", "covered photos"),
@@ -127,6 +128,7 @@ export const ITEMS = (): Item[] => ([
   pill("g-p", "p_gPsu", "12TH TO 5TH", "GPT, told the school"),
   stamp("z-g", "p_zCov", "GENERIC", W(9, "comparatively"), RED),
   stamp("z-p", "p_zName", "PURE", W(9, "pure"), GREEN),
+  { key: "nx", kind: "pill", text: "BEST NFL RECEIVERS?", sub: "which college", f0: W(10, "college") - 3, f1: B("next"), y: 29, size: 60 },
   stamp("e-q", "p_eBoth", "ICONIC OR PLAIN?", W(10, "iconic"), NAVY, 16, 80),
 ] as Item[]).map((i, _, a) => { const nx = a.find((j) => j !== i && j.f1 === i.f1 && j.y > 14 && i.y < 17 && j.y < 17 && j.f0 > i.f0); return nx ? { ...i, f1: nx.f0 } : i; }).filter((i) => i.f1 > i.f0);
 export const CAPTION_MUTE: [number, number][] = [];
