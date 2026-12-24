@@ -15,7 +15,7 @@ export const PHOTOS: Record<string, Photo> = {
   ohio_state: { src: "mascots/college/ohio_state.jpg", w: 816, h: 639, crop: [0, 0, 1, 1], credit: "Photo: Michelle Eberhart, United States Army, public domain" },
   virginia_tech: { src: "https://www.archive.vtmag.vt.edu/fall18/img/RS122178_2016189807.jpg", w: 850, h: 566, crop: [0.2, 0.05, 0.75, 1], credit: "Photo: Virginia Tech" },
   nfl_arizona: { src: "mascots/nfl/arizona.jpg", w: 912, h: 1523, crop: [0, 0, 1, 1], credit: "Photo: Deborah Marie Gibson, U.S. Army, public domain" },
-  nfl_atlanta: { src: "mascots/nfl/atlanta.jpg", w: 960, h: 638, crop: [0, 0, 1, 1], credit: "Photo: Pete Sheffield, CC BY-SA 2.0" },
+  nfl_atlanta: { src: "mascots/nfl/atlanta.jpg", w: 960, h: 638, crop: [0.31, 0.03, 0.71, 0.66], credit: "Photo: Pete Sheffield, CC BY-SA 2.0" },
   nfl_baltimore: { src: "mascots/nfl/baltimore.jpg", w: 864, h: 1281, crop: [0, 0, 1, 1], credit: "Photo: Aberdeen Proving Ground, CC BY 2.0" },
   nfl_buffalo: { src: "mascots/nfl/buffalo.jpg", w: 883, h: 640, crop: [0, 0, 1, 1], credit: "Photo: All-Pro Reels, CC BY-SA 2.0" },
   nfl_carolina: { src: "mascots/nfl/carolina.jpg", w: 701, h: 1178, crop: [0, 0, 1, 1], credit: "Photo: HugoTHornet, CC BY-SA 4.0" },
@@ -41,5 +41,7 @@ export const PHOTOS: Record<string, Photo> = {
   nfl_las_vegas: { src: "https://static.clubs.nfl.com/image/private/t_new_photo_album/f_auto/raiders/oafjxhirxnkgkevr37ya", w: 1280, h: 720, crop: [0.62, 0.17, 0.9, 1], credit: "Photo: Las Vegas Raiders" },
   nfl_detroit: { src: "https://static.clubs.nfl.com/image/upload/t_new_photo_album/f_auto/lions/vjrngrdujzpz3eceqspg", w: 1280, h: 720, crop: [0.27, 0, 0.55, 0.95], credit: "Photo: Detroit Lions" },
   nfl_miami: { src: "https://static.clubs.nfl.com/image/private/f_auto/dolphins/t1onfozuqcsrzkmr0pfj", w: 2650, h: 900, crop: [0.1, 0, 0.66, 1], credit: "Photo: Miami Dolphins" },
+  // a second team photo with the face in clear view, for the rounds without photos; the AIs were shown nfl_miami
+  nfl_miami_face: { src: "https://static.clubs.nfl.com/image/private/f_auto/dolphins/aoi99j0hb2yc3jhto5it", w: 1280, h: 720, crop: [0.5, 0, 1, 1], credit: "Photo: Miami Dolphins" },
   nfl_new_england: { src: "https://static.clubs.nfl.com/image/upload/t_new_photo_album/f_auto/patriots/mithwckfycwjwbi7rr21", w: 1280, h: 720, crop: [0.3, 0.02, 0.8, 0.95], credit: "Photo: New England Patriots" },
 };
