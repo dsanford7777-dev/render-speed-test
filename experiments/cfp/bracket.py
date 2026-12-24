@@ -64,6 +64,9 @@ games and coach them through a seeded drive-by-drive tournament (see draft.py an
 "mascots" (folders mascots-*): which mascot is the dumbest, by a rulebook each AI writes itself; the only format that sends
 photos (see mascots.py and README-mascots.md).
 
+"alltime" (folder alltime-four): four undefeated champions of different seasons in a four-team playoff, with and without
+their names (see alltime.py and README-alltime.md).
+
 And "bowls" (folder bowls-2026): pick the winner of each of the 36 bowl games from both teams' season results;
 the picks are saved to be scored as the games are played (see bowls.py, bowls_score.py and README-bowls.md).
 
@@ -129,7 +132,7 @@ SCHEMA_SEC = {"type": "object", "additionalProperties": False, "required": SCHEM
 SCHEMA_FULL = {"type": "object", "additionalProperties": False, "required": SCHEMA_NR["required"] + ["stats_effect", "history_effect", "awards_effect"],
                "properties": {**SCHEMA_NR["properties"], "stats_effect": {"type": "string"}, "history_effect": {"type": "string"}, "awards_effect": {"type": "string"}}}
 NR_FORMATS = {"cfp12nr": "prompt-norank.md", "cfp12sec": "prompt-secbias.md", "cfp12blind": "prompt-blind.md"}
-FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp12easy", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks", "cfprepicks", "dream", "bowls", "fiesta", "crossing", "mascots")
+FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp12easy", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks", "cfprepicks", "dream", "bowls", "fiesta", "crossing", "mascots", "alltime")
 
 
 SCHEMA24 = {"type": "object", "additionalProperties": False,
@@ -526,6 +529,10 @@ def main():
         sys.path.insert(0, HERE)
         import crossing
         return crossing.run(a, sys.modules[__name__])
+    if a.format == "alltime":
+        sys.path.insert(0, HERE)
+        import alltime
+        return alltime.run(a, sys.modules[__name__])
     if a.format == "mascots":
         sys.path.insert(0, HERE)
         import mascots
