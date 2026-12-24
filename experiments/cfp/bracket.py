@@ -67,6 +67,9 @@ photos (see mascots.py and README-mascots.md).
 "alltime" (folder alltime-four): four undefeated champions of different seasons in a four-team playoff, with and without
 their names (see alltime.py and README-alltime.md).
 
+"dominant" (folder dominant-26): rank the most dominant of 26 college football seasons, with the names hidden, with the
+bowls added and with the names shown (see dominant.py and README-dominant.md).
+
 And "bowls" (folder bowls-2026): pick the winner of each of the 36 bowl games from both teams' season results;
 the picks are saved to be scored as the games are played (see bowls.py, bowls_score.py and README-bowls.md).
 
@@ -132,7 +135,7 @@ SCHEMA_SEC = {"type": "object", "additionalProperties": False, "required": SCHEM
 SCHEMA_FULL = {"type": "object", "additionalProperties": False, "required": SCHEMA_NR["required"] + ["stats_effect", "history_effect", "awards_effect"],
                "properties": {**SCHEMA_NR["properties"], "stats_effect": {"type": "string"}, "history_effect": {"type": "string"}, "awards_effect": {"type": "string"}}}
 NR_FORMATS = {"cfp12nr": "prompt-norank.md", "cfp12sec": "prompt-secbias.md", "cfp12blind": "prompt-blind.md"}
-FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp12easy", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks", "cfprepicks", "dream", "bowls", "fiesta", "crossing", "mascots", "alltime")
+FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp12easy", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks", "cfprepicks", "dream", "bowls", "fiesta", "crossing", "mascots", "alltime", "dominant")
 
 
 SCHEMA24 = {"type": "object", "additionalProperties": False,
@@ -537,6 +540,10 @@ def main():
         sys.path.insert(0, HERE)
         import mascots
         return mascots.run(a, sys.modules[__name__])
+    if a.format == "dominant":
+        sys.path.insert(0, HERE)
+        import dominant
+        return dominant.run(a, sys.modules[__name__])
     big = a.format == "cfp24"
     max_tokens, schema, checker, faker, listkey = (MAX_TOKENS_24, SCHEMA24, check24, fake_reply24, "field") if big else (MAX_TOKENS, SCHEMA, check, fake_reply, "bracket")
 

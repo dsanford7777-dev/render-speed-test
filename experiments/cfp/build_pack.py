@@ -46,6 +46,11 @@ if os.path.isfile(os.path.join(folder, "alltime.json")):     # the all-time four
     import alltime
     alltime.write_pack(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "seasons.csv")):     # the most-dominant-season ranking: its tables are printed by dominant.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import dominant
+    dominant.write_pack(folder)
+    sys.exit(0)
 if os.path.isfile(os.path.join(folder, "mascots.json")):     # the dumbest-mascot experiment: its lists are printed by mascots.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import mascots
