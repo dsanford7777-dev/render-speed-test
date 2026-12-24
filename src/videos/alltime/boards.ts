@@ -10,8 +10,8 @@ export const RULES = (hi: number[]) => page("rules", "THE SETUP", ["SAME STATS",
 export const ROUND1 = (n: number) => page("r1" + n, "NEBRASKA V LSU", upTo(["CLAUDE: LSU", "GPT: LSU", "GROK: LSU", "GEMINI: LSU"], n), [], LSU);
 export const GROK42 = aiPage("grok", "42", "ROUND 1", ["LSU: 42", "NEBRASKA: 21"], [0]);
 export const GROKQ = aiPage("grok", "q", "WHY LSU", ["\"MODERN", "ATHLETICISM", "AND SEC", "STRENGTH\""], [], true);
-export const TITLES = (hi: number[]) => page("titles", "TITLE, NAMES ON", ["GPT: LSU", "GEMINI: MIAMI", "CLAUDE: ALABAMA", "GROK: ALABAMA"], hi, NAVY);
-export const HIDDEN = (n: number, hi: number[]) => page("hidden" + n, "TITLE, NAMES OFF", upTo(["GPT: NEBRASKA", "GROK: NEBRASKA", "CLAUDE: MIAMI", "GEMINI: LSU"], n), hi, GREY);
+export const TITLES = (hi: number[]) => page("titles", "NAMES ON, TRY 1", ["GPT: LSU", "GEMINI: MIAMI", "CLAUDE: ALABAMA", "GROK: ALABAMA"], hi, NAVY);
+export const HIDDEN = (n: number, hi: number[]) => page("hidden" + n, "NAMES OFF, TRY 1", upTo(["GPT: NEBRASKA", "GROK: NEBRASKA", "CLAUDE: MIAMI", "GEMINI: LSU"], n), hi, GREY);
 export const CLAUDEQ = aiPage("claude", "q", "WHY ALABAMA", ["\"ALABAMA BEAT", "LSU 55-17", "THAT SEASON\""], [1]);
 export const LSU20 = (n: number) => page("lsu20" + n, "WHICH LSU?", upTo(["2019 LSU: 15-0", "NO, THE NEXT ONE", "2020 LSU: 5-5"], n), n > 2 ? [2] : [], LSU);
 /** the sheet's own letters: A = LSU, B = Alabama, C = Nebraska, D = Miami */
@@ -21,6 +21,8 @@ export const NEBN = (n: number) => page("nebn" + n, "NEBRASKA, PER GAME", upTo([
 const count = (key: string, title: string, a: string, b: string, both: boolean, col: string) => page(key + (both ? 1 : 0), title, ["NAMES ON:", a, "NAMES OFF:", both ? b : ""], both ? [3] : [1], col);
 export const NEBT = (both: boolean) => count("nebt", "NEBRASKA TITLES", "0 OF 12", "8 OF 12", both, NEB);
 export const BAMAT = (both: boolean) => count("bamat", "ALABAMA TITLES", "5 OF 12", "0 OF 12", both, BAMA);
-export const WHO = (n: number) => page("who" + n, "WHO ARE THEY?", upTo(["CLAUDE: 4 OF 4", "GPT: 4 OF 4", "GROK: 4 OF 4", "GEMINI: 4 OF 4"], n), [], GREY);
+export const WHO = (n: number) => page("who" + n, "WHO ARE THEY? TRY 1", ["CLAUDE", "GPT", "GROK", "GEMINI"].map((l, i) => l + (i < n ? ": 4 OF 4" : ": ?")), [], GREY);
+/** Nebraska's 8 hidden-name titles, by AI, over the three tries each */
+export const SPLIT = page("split", "NEBRASKA, NAMES OFF", ["GPT: 3 OF 3", "GROK: 3 OF 3", "CLAUDE: 1 OF 3", "GEMINI: 1 OF 3"], [], NEB);
 export const PASS = (n: number) => page("pass" + n, "PASSING, PER GAME", upTo(["LSU: 402 YDS", "NEBRASKA: 152 YDS"], n), [n - 1], NAVY);
 export const SECOND = (n: number) => page("second" + n, "MIAMI'S SECONDARY", upTo(["ED REED", "SEAN TAYLOR"], n), [], MIA);

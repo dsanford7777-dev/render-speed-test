@@ -9,7 +9,7 @@ import * as B from "./boards";
 
 const VID: Vid = { name: "AllTime", teams: ["Nebraska", "LSU"] }, VID2: Vid = { name: "AllTime", teams: ["Miami", "Alabama"] }, VID3: Vid = { name: "AllTime", teams: ["Team C", "Team A"] };
 const { A, W, Wn } = cuesFor(SEG_TIMES, FPS, wordAt, words);
-const BR = bracket(VID), DESK = desk(VID), HOST = host(VID), TURN = hostsInTurn(VID), ONE = coach(VID), ONE2 = coach(VID2), ONE3 = coach(VID3), TWO3 = coaches(VID3), TWO = coaches(VID), TWO2 = coaches(VID2), SCREEN = screen(VID);
+const BR = bracket(VID), DESK = desk(VID), HOST = host(VID), TURN = hostsInTurn(VID), ONE = coach(VID), ONE2 = coach(VID2), ONE3 = coach(VID3), ONEL = coach({ name: "AllTime", teams: ["LSU", "Nebraska"] }), ONEA = coach({ name: "AllTime", teams: ["Alabama", "Miami"] }), TWO3 = coaches(VID3), TWO = coaches(VID), TWO2 = coaches(VID2), SCREEN = screen(VID);
 const NEB = "player:Frazier:helmet", MIA = "player:Reed:helmet", LSU = "player@LSU:9:helmet", BAMA = "player@Alabama:10:helmet";
 /** how many of these frames have passed */
 const n = (f: number, ...at: number[]) => at.filter((x) => f >= x).length;
@@ -54,8 +54,8 @@ const SPECS: Record<string, Spec> = {
 
   fN: (s, f) => ONE(s, f, NEB, 6, "set", 1, W(1, "nebraska")),
   fM: (s, f) => ONE2(s, f, MIA, 6, "set", -1, W(1, "miami")),
-  fL: (s, f) => ONE(s, f, LSU, -6, "set", 1, W(1, "lsu")),
-  fB: (s, f) => ONE2(s, f, BAMA, 6, "set", -1, W(1, "alabama")),
+  fL: (s, f) => ONEL(s, f, LSU, -6, "set", 1, W(1, "lsu")),
+  fB: (s, f) => ONEA(s, f, BAMA, 6, "set", -1, W(1, "alabama")),
   fUnd: (s, f) => TWO(s, f, [NEB, "grin"], [LSU, "grin"], 1, W(1, "undefeated")),
   fMia: (s, f) => TWO2(s, f, [MIA, "grin"], [BAMA, "grin"], -1, W(1, "champions")),
   fAis: (s, f) => DESK(s, f, { "ai:claude": "smile", "ai:gpt": "set", "ai:grok": "smile", "ai:gemini": "set" }, 1, W(1, "gemini")),
@@ -67,26 +67,26 @@ const SPECS: Record<string, Spec> = {
   rBoard: (s, f) => BR(s, f, B.ROUND1(Math.min(4, 1 + Math.floor(Math.max(0, f - W(2, "all")) / 8))), 1, W(2, "home")),
   rGrok: (s, f) => HOST(s, f, "ai:grok", "grin", 1, W(2, "lsu")),
   r42: (s, f) => SCREEN(s, f, SB(B.GROK42), W(2, "42-21")),
-  rLsu: (s, f) => ONE(s, f, LSU, -6, "grin", -1, W(2, "reason")),
+  rLsu: (s, f) => ONEL(s, f, LSU, -6, "grin", -1, W(2, "reason")),
   rWhy: (s, f) => BR(s, f, B.GROKQ, -1, W(2, "strength")),
 
   tDesk: (s, f) => DESK(s, f, { "ai:claude": "set", "ai:gpt": "smile", "ai:grok": "set", "ai:gemini": "smile" }, -1, W(3, "split")),
-  tLsu: (s, f) => ONE(s, f, LSU, -6, "smile", 1, W(3, "burrow")),
+  tLsu: (s, f) => ONEL(s, f, LSU, -6, "smile", 1, W(3, "burrow")),
   tMia: (s, f) => ONE2(s, f, MIA, 6, "stern", -1, W(3, "miami")),
   tMia2: (s, f) => SCREEN(s, f, SB(B.SECOND(f >= W(3, "sean") ? 2 : 1)), W(3, "sean")),
   tBama: (s, f) => BR(s, f, B.TITLES([2, 3]), 1, W(3, "alabama")),
 
   cHost: (s, f) => HOST(s, f, "ai:claude", "smile", 1, W(4, "reason")),
   cWhy: (s, f) => BR(s, f, B.CLAUDEQ, -1, W(4, "55-17")),
-  cTrue: (s, f) => ONE2(s, f, BAMA, 6, "grin", 1, W(4, "true")),
-  cNext: (s, f) => ONE(s, f, "player@LSU:3:helmet", -6, "dazed", -1, W(4, "next")),
+  cTrue: (s, f) => ONEA(s, f, BAMA, 6, "grin", 1, W(4, "true")),
+  cNext: (s, f) => ONEL(s, f, "player@LSU:3:helmet", -6, "dazed", -1, W(4, "next")),
   cBoard: (s, f) => SCREEN(s, f, SB(B.LSU20(1 + n(f, W(4, "left"), W(4, "finished")))), W(4, "5")),
 
   oBoard: (s, f) => BR(s, f, B.LETTERS(f >= W(5, "off") + 2), 1, W(5, "off") + 2),
   oGrey: (s, f) => TWO3(s, f, ["player@Team C:C:helmet", "set"], ["player@Team A:A:helmet", "set"], 1, W(5, "scores")),
   oDesk: (s, f) => DESK(s, f, { "ai:claude": "set", "ai:gpt": "set", "ai:grok": "set", "ai:gemini": "set" }, -1, W(5, "numbers")),
 
-  vOn: (s, f) => ONE(s, f, LSU, -6, "grin", 1, W(6, "11")),
+  vOn: (s, f) => ONEL(s, f, LSU, -6, "grin", 1, W(6, "11")),
   vOff: (s, f) => BR(s, f, B.H2H(f >= W(6, "10") - 8), -1, W(6, "10")),
 
   sGpt: (s, f) => HOST(s, f, "ai:gpt", "smile", -1, W(7, "gpt")),
@@ -99,7 +99,7 @@ const SPECS: Record<string, Spec> = {
   nMia: (s, f) => ONE2(s, f, MIA, 6, "grin", 1, W(8, "10")),
   nGem: (s, f) => BR(s, f, B.HIDDEN(4, [3]), -1, W(8, "lsu")),
 
-  bBama: (s, f) => ONE2(s, f, BAMA, 6, "neutral", -1, W(9, "alabama")),
+  bBama: (s, f) => ONEA(s, f, BAMA, 6, "neutral", -1, W(9, "alabama")),
   bNum: (s, f) => SCREEN(s, f, SB(B.BAMAT(f >= W(9, "0") - 4)), W(9, "0")),
   bSmo: (s, f) => TWO2(s, f, [MIA, "grin"], [BAMA, "dazed"], 1, W(9, "smother")),
 
@@ -107,13 +107,13 @@ const SPECS: Record<string, Spec> = {
   wNo: (s, f) => DESK(s, f, { "ai:claude": "grin", "ai:gpt": "smile", "ai:grok": "grin", "ai:gemini": "smile" }, 1, W(10, "no")),
   wBoard: (s, f) => BR(s, f, B.WHO(Math.min(4, Math.floor(Math.max(0, f - W(10, "every") + 8) / 7))), 1, W(10, "right")),
   wTell: (s, f) => HOST(s, f, "ai:gemini", "grin", -1, W(10, "tell")),
-  wTold: (s, f) => BR(s, f, B.NEBT(f >= W(10, "picked")), -1, W(10, "differently")),
+  wTold: (s, f) => BR(s, f, B.SPLIT, -1, W(10, "differently")),
 
   pHost: (s, f) => HOST(s, f, "ai:gemini", "stern", 1, W(11, "gemini")),
-  pLsu: (s, f) => ONE(s, f, LSU, -6, "smile", -1, W(11, "pass")),
+  pLsu: (s, f) => ONEL(s, f, LSU, -6, "smile", -1, W(11, "pass")),
   pNum: (s, f) => BR(s, f, B.PASS(f >= W(11, "nebraska") && f >= Wn(11, "nebraska", 2) ? 2 : 1), 1, W(11, "152")),
 
-  zLsu: (s, f) => ONE(s, f, LSU, -6, "grin", 1, W(12, "lsu")),
+  zLsu: (s, f) => ONEL(s, f, LSU, -6, "grin", 1, W(12, "lsu")),
   zNeb: (s, f) => aside(ONE(s, f, NEB, 6, "stern", -1, W(12, "nebraska")), 0.55),
 };
 

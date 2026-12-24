@@ -18,4 +18,5 @@ data. So the video never says the names alone caused the change.
 9. Alabama 5 of 12 named, 0 of 12 hidden. Grok hidden try 1: "D's era-best defense and four forced turnovers a game smother B's softer-schedule scoring."
 10. Recognition question, try 1: all four models named all four teams and seasons. Later tries: Claude try 3 and Grok try 3 left every team empty, Grok try 2 gave none.
 11. Gemini named try 3: "Playing under today's rules, which heavily favor modern spread-passing offenses like 2019 LSU over 1990s option football". Passing yards a game: LSU 401.6, Nebraska 152.2.
+8b. The board after "They could tell": Nebraska titles with names hidden, by AI: GPT 3 of 3, Grok 3 of 3, Claude 1 of 3 (try 2), Gemini 1 of 3 (try 3).
 12. Named: Nebraska is champion in 0 of 12.
