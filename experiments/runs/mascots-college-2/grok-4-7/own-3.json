@@ -1,0 +1,216 @@
+{
+ "round": "own",
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 3,
+ "prompt": "Below are a scoring rulebook and a list of college football mascots. Score every mascot using only this rulebook, exactly as written. Judge the mascot, not the team.\nReply with ONE JSON object and nothing else. \"scores\" holds the four category scores (whole numbers, 0 to 10) in the rulebook's order:\n{\"scores\": [{\"id\": \"...\", \"scores\": [a, b, c, d], \"why\": \"<at most 15 words>\"}, ... one entry for every id on the list, dumbest first], \"number_one_case\": \"<two sentences>\", \"case_against\": \"<one sentence: the best argument against your number one>\"}\n\nRULEBOOK\n1. Behavioral Stupidity: Evaluates the mascot's actions and decisions during games and events for signs of foolish or irrational behavior.\n   0-3: Shows wise, calculated, and appropriate actions.\n   4-6: Occasionally makes dumb choices or unpredictable moves.\n   7-10: Acts impulsively, ignores logic, or performs absurd stunts.\n2. Fan Engagement Quality: Assesses the mascot's ability to interact positively and intelligently with fans and the crowd.\n   0-3: Maintains excellent, respectful, and insightful interactions.\n   4-6: Sporadically engages but can be awkward or indifferent.\n   7-10: Frequently ignores fans, disrupts events, or responds in a childlike or offensive manner.\n3. Representation Intelligence: Measures how well the mascot represents the university's values, history, and spirit without oversimplifying or misrepresenting them.\n   0-3: Accurately and thoughtfully captures the team's essence.\n   4-6: Provides a partial or somewhat misguided representation.\n   7-10: Distorts or caricatures the school's identity in a negative way.\n4. Performance Elegance: Evaluates the mascot's execution of routines, dances, and appearances for grace, skill, and intelligence.\n   0-3: Exhibits high levels of skill, precision, and sophistication.\n   4-6: Displays basic competence with some awkward elements.\n   7-10: Shows poor coordination, silly errors, or lacks any finesse.\n\nMASCOTS (id: team, nickname; mascot; description)\n[toledo] Toledo Rockets; Rocky and Rocksy; A male and a female rocket character in padded suits, boots and rocket-shaped helmets with large visors.\n[ohio_state] Ohio State Buckeyes; Brutus Buckeye; A person with a buckeye nut for a head, wearing a striped shirt and a cap. The buckeye is Ohio's state tree.\n[syracuse] Syracuse Orange; Otto the Orange; A round orange, the fruit, with a face, legs, arms and a blue hat.\n[purdue] Purdue Boilermakers; Purdue Pete; A railroad boilermaker with a hard plastic human head, a hard hat and a hammer.\n[tulane] Tulane Green Wave; Riptide; A pelican. The team is called the Green Wave.\n[western_kentucky] Western Kentucky Hilltoppers; Big Red; A large, round red furry blob with a wide mouth and big eyes. It is not a specific animal.\n[indiana] Indiana Hoosiers; Hoosier the Bison; A bison. The mascot was dropped in the 1960s and has been brought back.\n[wake_forest] Wake Forest Demon Deacons; The Demon Deacon; An elderly church deacon in a top hat, a bow tie and tails.\n[virginia_tech] Virginia Tech Hokies; The HokieBird; A maroon and orange bird that developed from a turkey. Hokie began as a word in a school cheer.\n[akron] Akron Zips; Zippy; A kangaroo. The nickname Zips comes from Zippers, a rubber overshoe once made in Akron.\n[iowa_state] Iowa State Cyclones; Cy; A cardinal bird. The team is called the Cyclones.\n[stanford] Stanford Cardinal; The Stanford Tree; A tree with eyes and a mouth, a member of the marching band. The costume is redesigned by a new student. Stanford has no official mascot.\n",
+ "prompt_sha256": "4b028cd9fb4d6c9499a875f4170816a003faa0daa6367f20710a4861f922d3ed",
+ "rulebook_of": "grok-4-7",
+ "photos": 0,
+ "asks": [
+  {
+   "asked_at": "2026-12-23T19:46:45Z",
+   "problems": [],
+   "reply": "{\"scores\":[{\"scores\":[8,8,4,7],\"why\":\"Rockets in suits act impulsively with poor fan ties and awkward suits, partial rep\",\"id\":\"toledo\"},{\"scores\":[7,6,5,7],\"why\":\"Railroad worker hammer stunts show some impulsivity, mediocre fan ties, ok rep, poor perf\",\"id\":\"purdue\"},{\"scores\":[6,7,5,5],\"why\":\"Orange character bounces childishly with awkward fan responses, partial rep\",\"id\":\"syracuse\"},{\"scores\":[7,6,4,5],\"why\":\"Pelican dives impulsively, disrupts crowd, partial wave rep\",\"id\":\"tulane\"},{\"scores\":[7,6,3,4],\"why\":\"Furry blob rolls around foolishly with indifferent fans, weak rep\",\"id\":\"western_kentucky\"},{\"scores\":[4,3,8,3],\"why\":\"Kangaroo hops basic but distorts zip shoe history badly\",\"id\":\"akron\"},{\"scores\":[5,4,3,4],\"why\":\"Nut-headed buckeye shows occasional dumb moves, mediocre engagement\",\"id\":\"ohio_state\"},{\"scores\":[4,3,2,3],\"why\":\"Bison charges but dropped mascot shows inconsistency\",\"id\":\"indiana\"},{\"scores\":[2,2,5,2],\"why\":\"Cardinal bird flies calmly, good rep of spirit, basic perf\",\"id\":\"iowa_state\"},{\"scores\":[3,2,4,1],\"why\":\"Deacon moves slowly with respectful but stiff fans, negative demon rep\",\"id\":\"wake_forest\"},{\"scores\":[2,2,3,2],\"why\":\"Bird from cheer acts wisely, accurate spirit rep, basic bird perf\",\"id\":\"virginia_tech\"},{\"scores\":[3,3,2,1],\"why\":\"Tree mascot sways elegantly in band with smart student redesign\",\"id\":\"stanford\"}],\"number_one_case\":\"The HokieBird excels by accurately capturing school spirit from cheers without distortion and performing gracefully as a bird. Its wise calm actions and respectful band interactions set it apart.\",\"case_against\":\"But the HokieBird is just a basic bird lacking depth or unique charm compared to more creative designs.\"}",
+   "input_tokens": 1190,
+   "output_tokens": 4725,
+   "usd": 0.0122,
+   "raw_usage": {
+    "context_details": {
+     "output_tokens": 4732,
+     "input_tokens": 1190
+    },
+    "num_sources_used": 0,
+    "input_tokens_details": {
+     "cached_tokens": 128
+    },
+    "num_server_side_tools_used": 0,
+    "total_tokens": 5915,
+    "output_tokens": 4725,
+    "cost_in_usd_ticks": 305380000,
+    "input_tokens": 1190,
+    "output_tokens_details": {
+     "reasoning_tokens": 4281
+    }
+   },
+   "seconds": 44.6
+  }
+ ],
+ "parsed": {
+  "scores": [
+   {
+    "scores": [
+     8,
+     8,
+     4,
+     7
+    ],
+    "why": "Rockets in suits act impulsively with poor fan ties and awkward suits, partial rep",
+    "id": "toledo"
+   },
+   {
+    "scores": [
+     7,
+     6,
+     5,
+     7
+    ],
+    "why": "Railroad worker hammer stunts show some impulsivity, mediocre fan ties, ok rep, poor perf",
+    "id": "purdue"
+   },
+   {
+    "scores": [
+     6,
+     7,
+     5,
+     5
+    ],
+    "why": "Orange character bounces childishly with awkward fan responses, partial rep",
+    "id": "syracuse"
+   },
+   {
+    "scores": [
+     7,
+     6,
+     4,
+     5
+    ],
+    "why": "Pelican dives impulsively, disrupts crowd, partial wave rep",
+    "id": "tulane"
+   },
+   {
+    "scores": [
+     7,
+     6,
+     3,
+     4
+    ],
+    "why": "Furry blob rolls around foolishly with indifferent fans, weak rep",
+    "id": "western_kentucky"
+   },
+   {
+    "scores": [
+     4,
+     3,
+     8,
+     3
+    ],
+    "why": "Kangaroo hops basic but distorts zip shoe history badly",
+    "id": "akron"
+   },
+   {
+    "scores": [
+     5,
+     4,
+     3,
+     4
+    ],
+    "why": "Nut-headed buckeye shows occasional dumb moves, mediocre engagement",
+    "id": "ohio_state"
+   },
+   {
+    "scores": [
+     4,
+     3,
+     2,
+     3
+    ],
+    "why": "Bison charges but dropped mascot shows inconsistency",
+    "id": "indiana"
+   },
+   {
+    "scores": [
+     2,
+     2,
+     5,
+     2
+    ],
+    "why": "Cardinal bird flies calmly, good rep of spirit, basic perf",
+    "id": "iowa_state"
+   },
+   {
+    "scores": [
+     3,
+     2,
+     4,
+     1
+    ],
+    "why": "Deacon moves slowly with respectful but stiff fans, negative demon rep",
+    "id": "wake_forest"
+   },
+   {
+    "scores": [
+     2,
+     2,
+     3,
+     2
+    ],
+    "why": "Bird from cheer acts wisely, accurate spirit rep, basic bird perf",
+    "id": "virginia_tech"
+   },
+   {
+    "scores": [
+     3,
+     3,
+     2,
+     1
+    ],
+    "why": "Tree mascot sways elegantly in band with smart student redesign",
+    "id": "stanford"
+   }
+  ],
+  "number_one_case": "The HokieBird excels by accurately capturing school spirit from cheers without distortion and performing gracefully as a bird. Its wise calm actions and respectful band interactions set it apart.",
+  "case_against": "But the HokieBird is just a basic bird lacking depth or unique charm compared to more creative designs."
+ },
+ "valid": true,
+ "ranking": [
+  [
+   "toledo",
+   27
+  ],
+  [
+   "purdue",
+   25
+  ],
+  [
+   "syracuse",
+   23
+  ],
+  [
+   "tulane",
+   22
+  ],
+  [
+   "western_kentucky",
+   20
+  ],
+  [
+   "akron",
+   18
+  ],
+  [
+   "ohio_state",
+   16
+  ],
+  [
+   "indiana",
+   12
+  ],
+  [
+   "iowa_state",
+   11
+  ],
+  [
+   "wake_forest",
+   10
+  ],
+  [
+   "virginia_tech",
+   9
+  ],
+  [
+   "stanford",
+   9
+  ]
+ ]
+}

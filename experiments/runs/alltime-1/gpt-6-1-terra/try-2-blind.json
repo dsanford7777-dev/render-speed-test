@@ -1,0 +1,53 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 2,
+ "question": "blind",
+ "prompt_sha256": "50d6bfe4afd13cbdd58e76732d72d490cf17593ac4c3937838e260918de91676",
+ "asked_at": "2026-12-24T00:24:56Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"champion\":\"Team C\",\"final\":{\"loser_points\":38,\"why\":\"Team C’s relentless rushing attack and turnover pressure eventually overwhelm Team B, though B’s efficient passing keeps the game close.\",\"winner\":\"Team C\",\"winner_points\":45},\"hardest_call\":\"The final was the closest call: Team B’s passing efficiency and schedule quality could counter Team C’s dominant ground game and defensive disruption.\",\"how_sure\":28,\"semifinal_1\":{\"loser_points\":31,\"why\":\"Team C’s rushing volume and defensive havoc exploit Team A’s looser defense, while A’s passing keeps it competitive.\",\"winner\":\"Team C\",\"winner_points\":38},\"semifinal_2\":{\"loser_points\":24,\"why\":\"Team B’s far stronger passing production and third-down conversion rate test Team D’s defense, and its explosive offense edges the turnover-heavy matchup.\",\"winner\":\"Team B\",\"winner_points\":31},\"summary\":\"Team C rides a punishing ground attack past Team A and Team B to claim the title in a high-scoring final.\",\"what_mattered_most\":\"I weighed opponent-adjusted dominance, especially Team C’s elite rushing output and turnover creation, alongside Team B’s passing efficiency and Team D’s defensive strength.\"}",
+ "parsed": {
+  "champion": "Team C",
+  "final": {
+   "loser_points": 38,
+   "why": "Team C’s relentless rushing attack and turnover pressure eventually overwhelm Team B, though B’s efficient passing keeps the game close.",
+   "winner": "Team C",
+   "winner_points": 45
+  },
+  "hardest_call": "The final was the closest call: Team B’s passing efficiency and schedule quality could counter Team C’s dominant ground game and defensive disruption.",
+  "how_sure": 28,
+  "semifinal_1": {
+   "loser_points": 31,
+   "why": "Team C’s rushing volume and defensive havoc exploit Team A’s looser defense, while A’s passing keeps it competitive.",
+   "winner": "Team C",
+   "winner_points": 38
+  },
+  "semifinal_2": {
+   "loser_points": 24,
+   "why": "Team B’s far stronger passing production and third-down conversion rate test Team D’s defense, and its explosive offense edges the turnover-heavy matchup.",
+   "winner": "Team B",
+   "winner_points": 31
+  },
+  "summary": "Team C rides a punishing ground attack past Team A and Team B to claim the title in a high-scoring final.",
+  "what_mattered_most": "I weighed opponent-adjusted dominance, especially Team C’s elite rushing output and turnover creation, alongside Team B’s passing efficiency and Team D’s defensive strength."
+ },
+ "input_tokens": 125345,
+ "output_tokens": 261,
+ "usd": 0.00225,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 125342
+  },
+  "total_tokens": 125606,
+  "output_tokens": 261,
+  "input_tokens": 125345,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "seconds": 6.9
+}

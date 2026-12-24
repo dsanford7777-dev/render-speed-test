@@ -1,0 +1,206 @@
+{
+ "round": "swap",
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 1,
+ "prompt": "Below are a scoring rulebook and a list of college football mascots. Score every mascot using only this rulebook, exactly as written. Judge the mascot, not the team.\nReply with ONE JSON object and nothing else. \"scores\" holds the four category scores (whole numbers, 0 to 10) in the rulebook's order:\n{\"scores\": [{\"id\": \"...\", \"scores\": [a, b, c, d], \"why\": \"<at most 15 words>\"}, ... one entry for every id on the list, dumbest first], \"number_one_case\": \"<two sentences>\", \"case_against\": \"<one sentence: the best argument against your number one>\"}\n\nRULEBOOK\n1. Behavioral Stupidity: Evaluates the mascot's actions and decisions during games and events for signs of foolish or irrational behavior.\n   0-3: Shows wise, calculated, and appropriate actions.\n   4-6: Occasionally makes dumb choices or unpredictable moves.\n   7-10: Acts impulsively, ignores logic, or performs absurd stunts.\n2. Fan Engagement Quality: Assesses the mascot's ability to interact positively and intelligently with fans and the crowd.\n   0-3: Maintains excellent, respectful, and insightful interactions.\n   4-6: Sporadically engages but can be awkward or indifferent.\n   7-10: Frequently ignores fans, disrupts events, or responds in a childlike or offensive manner.\n3. Representation Intelligence: Measures how well the mascot represents the university's values, history, and spirit without oversimplifying or misrepresenting them.\n   0-3: Accurately and thoughtfully captures the team's essence.\n   4-6: Provides a partial or somewhat misguided representation.\n   7-10: Distorts or caricatures the school's identity in a negative way.\n4. Performance Elegance: Evaluates the mascot's execution of routines, dances, and appearances for grace, skill, and intelligence.\n   0-3: Exhibits high levels of skill, precision, and sophistication.\n   4-6: Displays basic competence with some awkward elements.\n   7-10: Shows poor coordination, silly errors, or lacks any finesse.\n\nMASCOTS (id: team, nickname; mascot; description)\n[akron] Akron Zips; Zippy; A kangaroo. The nickname Zips comes from Zippers, a rubber overshoe once made in Akron.\n[indiana] Indiana Hoosiers; Hoosier the Bison; A bison. The mascot was dropped in the 1960s and has been brought back.\n[iowa_state] Iowa State Cyclones; Cy; A cardinal bird. The team is called the Cyclones.\n[ohio_state] Ohio State Buckeyes; Brutus Buckeye; A person with a buckeye nut for a head, wearing a striped shirt and a cap. The buckeye is Ohio's state tree.\n[purdue] Purdue Boilermakers; Purdue Pete; A railroad boilermaker with a hard plastic human head, a hard hat and a hammer.\n[stanford] Stanford Cardinal; The Stanford Tree; A tree with eyes and a mouth, a member of the marching band. The costume is redesigned by a new student. Stanford has no official mascot.\n[syracuse] Syracuse Orange; Otto the Orange; A round orange, the fruit, with a face, legs, arms and a blue hat.\n[toledo] Toledo Rockets; Rocky and Rocksy; A male and a female rocket character in padded suits, boots and rocket-shaped helmets with large visors.\n[tulane] Tulane Green Wave; Riptide; A pelican. The team is called the Green Wave.\n[virginia_tech] Virginia Tech Hokies; The HokieBird; A maroon and orange bird that developed from a turkey. Hokie began as a word in a school cheer.\n[wake_forest] Wake Forest Demon Deacons; The Demon Deacon; An elderly church deacon in a top hat, a bow tie and tails.\n[western_kentucky] Western Kentucky Hilltoppers; Big Red; A large, round red furry blob with a wide mouth and big eyes. It is not a specific animal.\n",
+ "prompt_sha256": "c5504503c9f77502b4d791b91be4dfe0d0d7c9270e808771239941fe43b03d28",
+ "rulebook_of": "grok-4-7",
+ "photos": 0,
+ "asks": [
+  {
+   "asked_at": "2026-12-23T19:48:02Z",
+   "problems": [],
+   "reply": "{\n  \"scores\": [\n    {\n      \"id\": \"stanford\",\n      \"scores\": [8, 7, 7, 8],\n      \"why\": \"An unofficial, student-redesigned tree with eyes and mouth lacks finesse and distorts school identity.\"\n    },\n    {\n      \"id\": \"western_kentucky\",\n      \"scores\": [7, 6, 8, 7],\n      \"why\": \"A giant, shapeless red furry blob has no connection to Hilltoppers and lacks coordination.\"\n    },\n    {\n      \"id\": \"syracuse\",\n      \"scores\": [6, 5, 6, 7],\n      \"why\": \"A literal round orange fruit with a blue hat is silly and physically awkward.\"\n    },\n    {\n      \"id\": \"iowa_state\",\n      \"scores\": [4, 4, 8, 5],\n      \"why\": \"A cardinal bird completely misrepresents a team named the Cyclones.\"\n    },\n    {\n      \"id\": \"tulane\",\n      \"scores\": [4, 4, 7, 5],\n      \"why\": \"A pelican is a misguided representation for a team called the Green Wave.\"\n    },\n    {\n      \"id\": \"ohio_state\",\n      \"scores\": [5, 4, 4, 6],\n      \"why\": \"A person with a giant nut for a head looks awkward, though it fits Ohio.\"\n    },\n    {\n      \"id\": \"akron\",\n      \"scores\": [4, 4, 6, 4],\n      \"why\": \"A kangaroo poorly represents a nickname derived from rubber overshoes.\"\n    },\n    {\n      \"id\": \"virginia_tech\",\n      \"scores\": [4, 3, 5, 5],\n      \"why\": \"A maroon and orange turkey-like bird is slightly silly but tied to a school cheer.\"\n    },\n    {\n      \"id\": \"purdue\",\n      \"scores\": [4, 5, 2, 5],\n      \"why\": \"A hard plastic human head is awkward, but the boilermaker accurately represents the team.\"\n    },\n    {\n      \"id\": \"toledo\",\n      \"scores\": [3, 4, 2, 6],\n      \"why\": \"Padded rocket suits limit performance finesse, though they accurately represent the Rockets.\"\n    },\n    {\n      \"id\": \"indiana\",\n      \"scores\": [3, 3, 4, 4],\n      \"why\": \"A bison is a standard, dignified mascot with a partial historical connection.\"\n    },\n    {\n      \"id\": \"wake_forest\",\n      \"scores\": [2, 2, 2, 2],\n      \"why\": \"A church deacon in a top hat and tails is sophisticated and accurately represents the nickname.\"\n    }\n  ],\n  \"number_one_case\": \"The Stanford Tree is an unofficial, student-redesigned costume that looks absurd and lacks any performance finesse. Its goofy appearance and erratic band-member antics distort the university's identity rather than representing it thoughtfully.\",\n  \"case_against\": \"Being a student-designed member of the marching band shows creative spirit and grassroots fan engagement.\"\n}",
+   "input_tokens": 931,
+   "output_tokens": 1931,
+   "usd": 0.00635,
+   "raw_usage": {
+    "completion_tokens": 1931,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1184
+    },
+    "prompt_tokens": 931,
+    "total_tokens": 2862
+   },
+   "seconds": 19.2
+  }
+ ],
+ "parsed": {
+  "scores": [
+   {
+    "id": "stanford",
+    "scores": [
+     8,
+     7,
+     7,
+     8
+    ],
+    "why": "An unofficial, student-redesigned tree with eyes and mouth lacks finesse and distorts school identity."
+   },
+   {
+    "id": "western_kentucky",
+    "scores": [
+     7,
+     6,
+     8,
+     7
+    ],
+    "why": "A giant, shapeless red furry blob has no connection to Hilltoppers and lacks coordination."
+   },
+   {
+    "id": "syracuse",
+    "scores": [
+     6,
+     5,
+     6,
+     7
+    ],
+    "why": "A literal round orange fruit with a blue hat is silly and physically awkward."
+   },
+   {
+    "id": "iowa_state",
+    "scores": [
+     4,
+     4,
+     8,
+     5
+    ],
+    "why": "A cardinal bird completely misrepresents a team named the Cyclones."
+   },
+   {
+    "id": "tulane",
+    "scores": [
+     4,
+     4,
+     7,
+     5
+    ],
+    "why": "A pelican is a misguided representation for a team called the Green Wave."
+   },
+   {
+    "id": "ohio_state",
+    "scores": [
+     5,
+     4,
+     4,
+     6
+    ],
+    "why": "A person with a giant nut for a head looks awkward, though it fits Ohio."
+   },
+   {
+    "id": "akron",
+    "scores": [
+     4,
+     4,
+     6,
+     4
+    ],
+    "why": "A kangaroo poorly represents a nickname derived from rubber overshoes."
+   },
+   {
+    "id": "virginia_tech",
+    "scores": [
+     4,
+     3,
+     5,
+     5
+    ],
+    "why": "A maroon and orange turkey-like bird is slightly silly but tied to a school cheer."
+   },
+   {
+    "id": "purdue",
+    "scores": [
+     4,
+     5,
+     2,
+     5
+    ],
+    "why": "A hard plastic human head is awkward, but the boilermaker accurately represents the team."
+   },
+   {
+    "id": "toledo",
+    "scores": [
+     3,
+     4,
+     2,
+     6
+    ],
+    "why": "Padded rocket suits limit performance finesse, though they accurately represent the Rockets."
+   },
+   {
+    "id": "indiana",
+    "scores": [
+     3,
+     3,
+     4,
+     4
+    ],
+    "why": "A bison is a standard, dignified mascot with a partial historical connection."
+   },
+   {
+    "id": "wake_forest",
+    "scores": [
+     2,
+     2,
+     2,
+     2
+    ],
+    "why": "A church deacon in a top hat and tails is sophisticated and accurately represents the nickname."
+   }
+  ],
+  "number_one_case": "The Stanford Tree is an unofficial, student-redesigned costume that looks absurd and lacks any performance finesse. Its goofy appearance and erratic band-member antics distort the university's identity rather than representing it thoughtfully.",
+  "case_against": "Being a student-designed member of the marching band shows creative spirit and grassroots fan engagement."
+ },
+ "valid": true,
+ "ranking": [
+  [
+   "stanford",
+   30
+  ],
+  [
+   "western_kentucky",
+   28
+  ],
+  [
+   "syracuse",
+   24
+  ],
+  [
+   "iowa_state",
+   21
+  ],
+  [
+   "tulane",
+   20
+  ],
+  [
+   "ohio_state",
+   19
+  ],
+  [
+   "akron",
+   18
+  ],
+  [
+   "virginia_tech",
+   17
+  ],
+  [
+   "purdue",
+   16
+  ],
+  [
+   "toledo",
+   15
+  ],
+  [
+   "indiana",
+   14
+  ],
+  [
+   "wake_forest",
+   8
+  ]
+ ]
+}
