@@ -36,3 +36,12 @@ LSU is in white because white is its home jersey.
 No new question is asked once $2.90 is spent.
 
 The covered pictures and crops in `public/uniforms/` are changed versions of those photos and stay under each photo's own license.
+
+## Counting the answers of uniforms-1
+Claude answered the two rounds without names with bare letters ("C" for "Uniform C"). The run's checker turned that down three times
+in a row, so `summary.json` has 42 of 48 answers. `--rescore` counts them from the saved replies, without a model call: an answer the
+run accepted stands; where it accepted none, the first saved reply that passes counts. The result is `summary-rescored.json` (48 of 48).
+Grok's reruns are the weakest data: some replies used made-up ids, and in try 3 some reasons fit another letter's picture. The video
+uses only its try 1, whose reasons fit the pictures.
+"Blind" was not blind: on try 1 every AI named at least 11 of the 12 schools from the covered pictures. Each AI's `named` answer is a
+separate fresh question, so it never saw its own earlier list.

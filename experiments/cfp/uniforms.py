@@ -9,6 +9,7 @@ Four judges rank the home uniforms of the 12 top-division programs with the most
 Started by bracket.py ("format": "uniforms").
 
   python3 experiments/cfp/uniforms.py experiments/cfp/<folder>      (re)writes data-pack.md, no model call
+  python3 experiments/cfp/uniforms.py --rescore experiments/cfp/<folder> experiments/runs/<run>      reads the saved replies again
 """
 import base64, hashlib, json, os, random, sys, time
 
@@ -89,7 +90,9 @@ GUESS = _obj({"guesses": {"type": "array", "items": _obj({"id": _s, "school": _s
 
 
 def key(x):
-    return str(x).strip().strip("[]").strip().lower()
+    """An id as compared: "Uniform C", "uniform c" and "C" are the same uniform."""
+    s = str(x).strip().strip("[]").strip().lower()
+    return s[8:].strip() if s.startswith("uniform ") else s
 
 
 def check(kind, d, teams):
@@ -148,7 +151,6 @@ def run(a, B):
         (provider, model), kind, n = job
         text_in = prompt(teams, kind, n)
         images = None if kind == "names" else [(f"Picture of {tag(x, kind)}", "image/jpeg", shots[x["school"]], None) for x in ordered(teams, kind, n)]
-        back = {key(tag(x, kind)): x for x in teams}
         row = {"round": kind, "model": model, "provider": provider, "try": n, "prompt": text_in,
                "prompt_sha256": hashlib.sha256(text_in.encode()).hexdigest(), "pictures": len(images or []), "asks": []}
         for _ in range(ASKS):
@@ -179,12 +181,10 @@ def run(a, B):
                 break
         row["valid"] = "parsed" in row
         said = "; ".join(row["asks"][-1]["problems"])[:300]
+        read(row, kind, teams)
         if row["valid"] and kind == "guess":
-            row["recognized"] = {back[key(g["id"])]["school"]: {"said": g["school"], "right": right(g["school"], back[key(g["id"])]), "how_sure": g.get("how_sure")}
-                                 for g in row["parsed"]["guesses"]}
             said = f"{sum(v['right'] for v in row['recognized'].values())} of 12 right; wrong: " + ", ".join(f"{k} -> {v['said']}" for k, v in row["recognized"].items() if not v["right"])
         elif row["valid"]:
-            row["ranking"] = [back[key(r["id"])]["school"] for r in row["parsed"]["ranking"]]
             said = " > ".join(row["ranking"])
         os.makedirs(os.path.join(a.out, model), exist_ok=True)
         json.dump(row, open(os.path.join(a.out, model, f"{kind}-{n}.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
@@ -195,23 +195,61 @@ def run(a, B):
     for kind in ROUNDS:
         with ThreadPoolExecutor(max_workers=len(specs)) as pool:
             results += pool.map(ask, [(s, kind, n) for n in range(1, a.tries + 1) for s in specs])
-    summary = {"experiment": "iconic-uniforms", "format": "uniforms", "season": a.season, "judges": [m for _, m in specs], "tries": a.tries,
-               "dry_run": a.dry_run, "usd_total": round(spent[0], 4),
-               "answers": [{"round": r["round"], "model": r["model"], "try": r["try"], "valid": r["valid"], "asks": len(r["asks"]),
+    finish(a.out, results, teams, [m for _, m in specs], {"season": a.season, "tries": a.tries, "dry_run": a.dry_run, "usd_total": round(spent[0], 4)})
+
+
+def rescore(folder, out):
+    """For a finished run: an answer the run accepted stands. Where it accepted none, the first saved reply that passes
+    today's check() counts (it takes "C" for "Uniform C"). No model call."""
+    teams, old, rows = load(folder)["teams"], json.load(open(os.path.join(out, "summary.json"), encoding="utf-8")), []
+    for kind in ROUNDS:
+        for n in range(1, old["tries"] + 1):
+            for m in old["judges"]:
+                r = json.load(open(os.path.join(out, m, f"{kind}-{n}.json"), encoding="utf-8"))
+                r.pop("parsed", None), r.pop("ranking", None), r.pop("recognized", None)
+                r["counted_ask"] = None
+                accepted = any(not o["problems"] for o in r["asks"])
+                for i, o in enumerate(r["asks"]):
+                    if accepted and o["problems"]:
+                        continue
+                    try:
+                        p = json.loads(o["reply"][o["reply"].index("{"):o["reply"].rindex("}") + 1])
+                    except (KeyError, ValueError):
+                        continue
+                    if not check(kind, p, teams):
+                        r["parsed"], r["counted_ask"] = p, i + 1
+                        break
+                r["valid"] = "parsed" in r
+                read(r, kind, teams)
+                rows.append(r)
+    finish(out, rows, teams, old["judges"], {k: old[k] for k in ("season", "tries", "dry_run", "usd_total")}, "summary-rescored.json")
+
+
+def read(row, kind, teams):
+    back = {key(tag(x, kind)): x for x in teams}
+    if row["valid"] and kind == "guess":
+        row["recognized"] = {back[key(g["id"])]["school"]: {"said": g["school"], "right": right(g["school"], back[key(g["id"])]), "how_sure": g.get("how_sure")} for g in row["parsed"]["guesses"]}
+    elif row["valid"]:
+        row["ranking"] = [back[key(r["id"])]["school"] for r in row["parsed"]["ranking"]]
+
+
+def finish(out, results, teams, judges, about, name="summary.json"):
+    summary = {"experiment": "iconic-uniforms", "format": "uniforms", "judges": judges, **about,
+               "answers": [{"round": r["round"], "model": r["model"], "try": r["try"], "valid": r["valid"], "asks": len(r["asks"]), **({"counted_ask": r["counted_ask"]} if "counted_ask" in r else {}),
                             "ranking": r.get("ranking"), "recognized": r.get("recognized")} for r in results]}
     for kind in ("names", "blind", "named"):
         first = [r["ranking"] for r in results if r["round"] == kind and r["try"] == 1 and r["valid"]]
         every = [r["ranking"] for r in results if r["round"] == kind and r["valid"]]
-        if len(first) == len(specs):
+        if len(first) == len(judges):
             summary[f"points_{kind}"] = points([[(i, 0) for i in r] for r in first])
             print(f"points, {kind}, try 1:", ", ".join(f"{p['id']} {p['points']}" for p in summary[f"points_{kind}"]))
         if every:
             summary[f"average_place_{kind}"] = {x["school"]: round(sum(r.index(x["school"]) + 1 for r in every) / len(every), 2) for x in teams}
-    json.dump(summary, open(os.path.join(a.out, "summary.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    json.dump(summary, open(os.path.join(out, name), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     good = sum(r["valid"] for r in results)
     print(f"{good} of {len(results)} answers are valid; total ${summary['usd_total']:.2f}")
     sys.exit(0 if good == len(results) else 1)
 
 
 if __name__ == "__main__":
-    write_pack(sys.argv[1])
+    rescore(sys.argv[2], sys.argv[3]) if sys.argv[1] == "--rescore" else write_pack(sys.argv[1])
