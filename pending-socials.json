@@ -292,5 +292,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "IDNJdBjG-_E",
+    "release": "MascotCfb-20261223-2112",
+    "asset": "MascotCfb.mp4",
+    "publishAt": "2027-01-05T16:00:00Z",
+    "title": "4 AIs Picked College Football's Dumbest Mascot. The Photos Changed Everything #ai #shorts",
+    "caption": "4 AIs Picked College Football's Dumbest Mascot. The Photos Changed Everything #ai\n\nWe asked four AI models to invent their own rulebook for \"dumb\" and rank college football's mascots. Without photos they split 2-2. With photos, all four picked the Stanford Tree.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]

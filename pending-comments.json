@@ -194,5 +194,12 @@
     "release": "RepickGpt-20261223-0049-mix",
     "publishAt": "2026-12-29T22:00:00Z",
     "comment": "Was GPT right to switch?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "IDNJdBjG-_E",
+    "release": "MascotCfb-20261223-2112",
+    "publishAt": "2027-01-05T16:00:00Z",
+    "comment": "Which school's mascot did they get wrong?"
   }
 ]
