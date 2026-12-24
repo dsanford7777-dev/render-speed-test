@@ -13,7 +13,7 @@ const BR = bracket(VID), DESK = desk(VID), HOST = host(VID), SCREEN = screen(VID
 
 const CUTS: [string, number][] = [
   // 0: We asked 4 AI models to rank college football's most iconic uniforms. By name, Penn State finished 5th. Then we covered the logos and showed them the pictures. Penn State finished last. And GPT got caught ranking the school, not the uniform.
-  ["p_hMich", 0], ["p_hLsu", W(0, "rank") - 2], ["p_hTex", W(0, "most") - 2], ["p_hPsu", W(0, "by") - 2], ["p_hCov", W(0, "then") - 2], ["p_hLast", Wn(0, "penn", 2) - 2], ["hGpt", W(0, "and", 0.75) > W(0, "last") ? W(0, "and") - 2 : W(0, "gpt") - 4],
+  ["p_hMich", 0], ["p_hLsu", W(0, "rank") - 2], ["p_hTex", W(0, "most") - 2], ["p_hPsu", W(0, "by") - 2], ["p_hCov", W(0, "then") - 2], ["p_hLast", Wn(0, "penn", 2) - 2], ["hGpt", Wn(0, "and", 2) - 2],
   // 1: The field is the 12 programs with the most wins ever. Claude, GPT, Grok and Gemini ranked them 3 ways. First, by name only. Then from real photos, with the logos, names and numbers covered. Then the same photos, with the school names back.
   ["p_fGrid", A(1)], ["fFour", W(1, "claude") - 2], ["fName", W(1, "first") - 2], ["p_fCov", W(1, "then") - 2], ["p_fNamed", Wn(1, "then", 2) - 2],
   // 2: Start with Penn State. By name, Gemini had it second, and called it "minimalist perfection." Shown the picture, Gemini put it last. Its reason? "Overly bare." Claude and GPT had it last too. Grok had it 11th.
