@@ -34,3 +34,5 @@ LSU is in white because white is its home jersey.
 ## Run
 `bracket.json`: `{"name": "uniforms-1", "format": "uniforms", "season": "uniforms-12", "tries": 3, "models": [...]}`.
 No new question is asked once $2.90 is spent.
+
+The covered pictures and crops in `public/uniforms/` are changed versions of those photos and stay under each photo's own license.
