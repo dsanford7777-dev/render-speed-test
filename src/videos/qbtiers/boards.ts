@@ -9,20 +9,20 @@ import type { Board } from "../mascotfb/paint";
 const SANS = "'DejaVu Sans', 'Liberation Sans', Arial, sans-serif", INK = "#16121a";
 export type Tier = "S" | "A" | "B" | "C" | "D";
 const TIERS: [Tier, string][] = [["S", "#e8483f"], ["A", "#f0903a"], ["B", "#f2c230"], ["C", "#5fb35a"], ["D", "#4a86d0"]];
-/** the five tiers with only these names in them (one or two on a line, big); `hi`: names on yellow */
+/** the five tiers with only these names in them (one on a line, big); `hi`: names on yellow */
 export const grid = (key: string, title: string, rows: Partial<Record<Tier, string[]>>, hi: string[] = [], col = INK): Board => ({ key: "qbg" + key + hi.join("."),
   tex: () => ctex("qbGrid_" + key + "_" + hi.join("."), 880, 1100, (g) => {
     g.fillStyle = "#fdf6e0"; g.fillRect(0, 0, 880, 1100); g.fillStyle = col; g.fillRect(0, 0, 880, 132);
     fitText(g, title, 440, 70, 84, 810, "#ffffff", SANS, "700");
     // a row with more than two names is made tall so they stay readable
-    const tall = TIERS.some(([t]) => (rows[t] ?? []).length > 2), unit = tall ? 955 / 7.4 : 191; let top = 140;
-    TIERS.forEach(([t, c]) => { const ns = rows[t] ?? [], y = top, full = ns.length > 2 ? unit * 3.4 : unit, h = full - 8; top += full;
+    const tall = TIERS.some(([t]) => (rows[t] ?? []).length > 2), unit = tall ? 955 / 8.4 : 191; let top = 140;
+    TIERS.forEach(([t, c]) => { const ns = rows[t] ?? [], y = top, full = ns.length > 2 ? unit * 4.4 : unit, h = full - 8; top += full;
       g.fillStyle = "#e9dfc4"; g.fillRect(8, y, 864, h); g.fillStyle = c; g.fillRect(8, y, 150, h);
       fitText(g, t, 83, y + h / 2 + 4, Math.min(120, h * 0.7), 130, INK, SANS, "900");
-      const two = ns.length > 2, cols = ns.length === 1 ? 1 : 2, w = 700 / cols, rh = two ? h / 2 : h;
-      ns.forEach((n, k) => { const x = 166 + (k % cols) * w, yy = y + Math.floor(k / 2) * rh;
-        g.fillStyle = hi.includes(n) ? "#ffd84a" : "#fffdf4"; g.fillRect(x + 5, yy + 6, w - 10, rh - 12);
-        fitText(g, n, x + w / 2, yy + rh / 2 + 3, ns.length === 1 ? 104 : 76, w - 24, INK, SANS, "700"); }); });
+      const rh = h / Math.max(1, ns.length);
+      ns.forEach((n, k) => { const yy = y + k * rh;
+        g.fillStyle = hi.includes(n) ? "#ffd84a" : "#fffdf4"; g.fillRect(171, yy + 4, 690, rh - 8);
+        fitText(g, n, 516, yy + rh / 2 + 3, Math.min(104, rh * 0.72), 660, INK, SANS, "700"); }); });
   }) });
 const P = (...a: Parameters<typeof page>) => asBoard(page(...a));
 const upTo = (ls: string[], n: number) => ls.map((l, i) => (i < n ? l : ""));
