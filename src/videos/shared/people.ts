@@ -91,4 +91,8 @@ export const PEOPLE: Record<string, Person> = {
     words: "Miami quarterback, number 10, short dark hair.", seen: SEEN },
   Smith: { full: "Jeremiah Smith", role: "player", team: "Ohio State", num: "4", look: { skin: "dark", hair: "short", hairCol: "black", wears: "none" },
     words: "Ohio State receiver, number 4, short dark hair.", seen: SEEN },
+  Frazier: { full: "Tommie Frazier", role: "player", team: "Nebraska", num: "15", look: { skin: "dark", hair: "short", hairCol: "black", wears: "none" },
+    words: "Nebraska quarterback of 1995, number 15.", seen: "Wikimedia Commons, File:Tommie Frazier photo.jpg, Dec 24 2026" },
+  Reed: { full: "Ed Reed", role: "player", team: "Miami", num: "20", look: { skin: "dark", hair: "short", hairCol: "black", wears: "none" },
+    words: "Miami safety of 2001, number 20.", seen: "Wikimedia Commons, File:Ed Reed 2008-08-13.jpg, Dec 24 2026" },
 };
