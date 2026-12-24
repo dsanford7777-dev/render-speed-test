@@ -88,6 +88,7 @@ import { BracketLong, BRACKETLONG_FRAMES } from "./videos/bracketlong/BracketLon
 import { EasyWins, EASYWINS_FRAMES } from "./videos/easywins/EasyWins";
 import { EasyByu, EASYBYU_FRAMES } from "./videos/easybyu/EasyByu";
 import { MascotCfb, MASCOTCFB_FRAMES } from "./videos/mascotcfb/MascotCfb";
+import { AllTime, ALLTIME_FRAMES } from "./videos/alltime/AllTime";
 import { MascotNfl, MASCOTNFL_FRAMES } from "./videos/mascotnfl/MascotNfl";
 import { Dominant, DOMINANT_FRAMES } from "./videos/dominant/Dominant";
 import { SecLong, SECLONG_FRAMES } from "./videos/seclong/SecLong";
@@ -224,6 +225,7 @@ const BracketLongPadded = padded(BracketLong);
 const EasyWinsPadded = padded(EasyWins);
 const EasyByuPadded = padded(EasyByu);
 const MascotCfbPadded = padded(MascotCfb);
+const AllTimePadded = padded(AllTime);
 const MascotNflPadded = padded(MascotNfl);
 const DominantPadded = padded(Dominant);
 const SecLongPadded = padded(SecLong);
@@ -439,9 +441,11 @@ export const Root: React.FC = () => (<>
   <Composition id="EasyByu" component={EasyByu} durationInFrames={EASYBYU_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="EasyByuPadded" component={EasyByuPadded} durationInFrames={EASYBYU_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="MascotCfb" component={MascotCfb} durationInFrames={MASCOTCFB_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="AllTime" component={AllTime} durationInFrames={ALLTIME_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="MascotNfl" component={MascotNfl} durationInFrames={MASCOTNFL_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Dominant" component={Dominant} durationInFrames={DOMINANT_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="MascotCfbPadded" component={MascotCfbPadded} durationInFrames={MASCOTCFB_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="AllTimePadded" component={AllTimePadded} durationInFrames={ALLTIME_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="MascotNflPadded" component={MascotNflPadded} durationInFrames={MASCOTNFL_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="DominantPadded" component={DominantPadded} durationInFrames={DOMINANT_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="SecLong" component={SecLong} durationInFrames={SECLONG_FRAMES} fps={30} width={1920} height={1080} />
