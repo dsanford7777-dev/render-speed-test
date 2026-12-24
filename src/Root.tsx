@@ -85,6 +85,8 @@ import { Fiesta, FIESTA_FRAMES } from "./videos/fiesta/Fiesta";
 import { FiestaGrok, FIESTAGROK_FRAMES } from "./videos/fiestagrok/FiestaGrok";
 import { FiestaGem, FIESTAGEM_FRAMES } from "./videos/fiestagem/FiestaGem";
 import { BracketLong, BRACKETLONG_FRAMES } from "./videos/bracketlong/BracketLong";
+import { EasyWins, EASYWINS_FRAMES } from "./videos/easywins/EasyWins";
+import { EasyByu, EASYBYU_FRAMES } from "./videos/easybyu/EasyByu";
 import { MascotCfb, MASCOTCFB_FRAMES } from "./videos/mascotcfb/MascotCfb";
 import { MascotNfl, MASCOTNFL_FRAMES } from "./videos/mascotnfl/MascotNfl";
 import { Dominant, DOMINANT_FRAMES } from "./videos/dominant/Dominant";
@@ -219,6 +221,8 @@ const FiestaPadded = padded(Fiesta);
 const FiestaGrokPadded = padded(FiestaGrok);
 const FiestaGemPadded = padded(FiestaGem);
 const BracketLongPadded = padded(BracketLong);
+const EasyWinsPadded = padded(EasyWins);
+const EasyByuPadded = padded(EasyByu);
 const MascotCfbPadded = padded(MascotCfb);
 const MascotNflPadded = padded(MascotNfl);
 const DominantPadded = padded(Dominant);
@@ -430,6 +434,10 @@ export const Root: React.FC = () => (<>
   <Composition id="CfpPadded" component={CfpPadded} durationInFrames={CFP_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="BracketLong" component={BracketLong} durationInFrames={BRACKETLONG_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="BracketLongPadded" component={BracketLongPadded} durationInFrames={BRACKETLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="EasyWins" component={EasyWins} durationInFrames={EASYWINS_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="EasyWinsPadded" component={EasyWinsPadded} durationInFrames={EASYWINS_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="EasyByu" component={EasyByu} durationInFrames={EASYBYU_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="EasyByuPadded" component={EasyByuPadded} durationInFrames={EASYBYU_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="MascotCfb" component={MascotCfb} durationInFrames={MASCOTCFB_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="MascotNfl" component={MascotNfl} durationInFrames={MASCOTNFL_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Dominant" component={Dominant} durationInFrames={DOMINANT_FRAMES} fps={30} width={1080} height={1920} />
