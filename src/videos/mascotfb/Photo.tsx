@@ -9,7 +9,7 @@ const { fontFamily } = loadFont("normal", { weights: ["900"], subsets: ["latin"]
 const INK = "#120c16";
 /** a photo shot: one id, or two for a pair; `name`: the plate on each card; `at`: the point of the picture held in the middle (shares of the crop), `ats`: one per photo;
  *  `zoom`: from and to; `grid`: many small photos, `extra`: a last tile with words (for a mascot without a free photo) */
-export type PhotoShot = { key: string; ids: string[]; names?: string[]; f0: number; f1: number; at?: [number, number]; ats?: [number, number][]; grid?: number; extra?: string; zoom?: [number, number]; col?: string; /** narrowest card (px), 720 unless given: smaller for a tall picture shown whole */ minW?: number };
+export type PhotoShot = { key: string; ids: string[]; names?: string[]; f0: number; f1: number; at?: [number, number]; ats?: [number, number][]; grid?: number; extra?: string; zoom?: [number, number]; col?: string };
 const url = (s: string) => (s.startsWith("http") ? s : staticFile(s));
 
 /** the photo's crop filling a box of W x H, with the point `at` as near the middle as the picture allows, scaled by z */
@@ -45,7 +45,7 @@ export const PhotoLayer: React.FC<{ shots: () => PhotoShot[] }> = ({ shots }) =>
   const f = useCurrentFrame(), all = useMemo(shots, [shots]), s = all.find((x) => f >= x.f0 && f < x.f1);
   if (!s) return null;
   const d = f - s.f0, n = s.f1 - s.f0, at = s.at ?? [0.5, 0.3], zoom = s.zoom ?? [1.02, 1.12], two = s.ids.length > 1, col = s.col ?? "#be1e2d";
-  const p = PHOTOS[s.ids[0]], a = (p.w * (p.crop[2] - p.crop[0])) / (p.h * (p.crop[3] - p.crop[1])), W = two ? 480 : Math.min(940, Math.max(s.minW ?? 720, HH * a));
+  const p = PHOTOS[s.ids[0]], a = (p.w * (p.crop[2] - p.crop[0])) / (p.h * (p.crop[3] - p.crop[1])), W = two ? 480 : Math.min(940, Math.max(720, HH * a));
   return (
     <AbsoluteFill style={{ background: "#2a2230" }}>
       <AbsoluteFill style={{ filter: "blur(38px) brightness(0.62) saturate(1.15)", transform: "scale(1.12)" }}><Fill id={s.ids[0]} W={1080} H={1920} at={at} z={1.05} /></AbsoluteFill>

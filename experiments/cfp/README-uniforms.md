@@ -46,3 +46,14 @@ Grok's reruns are the weakest data: some replies used made-up ids, and in try 3 
 uses only its try 1, whose reasons fit the pictures.
 "Blind" was not blind: on try 1 every AI named at least 11 of the 12 schools from the covered pictures. Each AI's `named` answer is a
 separate fresh question, so it never saw its own earlier list.
+
+## Second version: nothing covered (uniforms-12-real, run uniforms-2)
+Daniel, Dec 24, 2026: nothing covered, for the AIs or the viewers. The episode uses only this version; uniforms-1 is not used in it.
+
+1. `names`: the 12 school names, no pictures.
+2. `photos`: one real photo per school with the name, faces, logos and numbers showing (`public/uniforms/<school>.jpg`, cropped; only Notre
+   Dame's colors are toned back from the photographer's edit, as above).
+
+Fixed before the run: 3 tries per round, try 1 is the official one, same order rule and points as above. Each answer also names the most
+overrated uniform. In the photos round each AI writes the jersey color it sees; if fewer than 11 of 12 fit the photo, the answer does not
+count and the question is asked again (at most 3 asks), because in uniforms-1 Grok sometimes described uniforms that were not in the pictures.
