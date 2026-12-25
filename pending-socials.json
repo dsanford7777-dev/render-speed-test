@@ -376,5 +376,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "XpWa6mpmB44",
+    "release": "Uniforms-20261224-1752",
+    "asset": "Uniforms.mp4",
+    "publishAt": "2027-01-12T16:00:00Z",
+    "title": "4 AIs Ranked College Football's Most Iconic Uniforms. Ohio State Fans Won't Like It #ai #shorts",
+    "caption": "4 AIs Ranked College Football's Most Iconic Uniforms. Ohio State Fans Won't Like It #ai\n\nFour AI models ranked 12 college football uniforms, first by school name only, then from real game photos. Michigan finished 1st both times. Ohio State finished 4th both times.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
