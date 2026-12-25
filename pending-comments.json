@@ -36,13 +36,6 @@
   },
   {
     "channel": "shorts",
-    "videoId": "AW65__HxPxg",
-    "release": "Norad-20261221-1318",
-    "publishAt": "2026-12-24T16:00:00Z",
-    "comment": "Misprint or misdial: which do you believe? And did you ever call to ask where Santa was?"
-  },
-  {
-    "channel": "shorts",
     "videoId": "fG66T1yVKMk",
     "release": "Plymouth-20261221-1526",
     "publishAt": "2026-12-26T16:00:00Z",
@@ -54,20 +47,6 @@
     "release": "Tybee-20261221-1410",
     "publishAt": "2026-12-27T16:00:00Z",
     "comment": "Should they dig it up, or leave it alone?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "gbk5ztVfKoU",
-    "release": "TruceWebb-20261222-0128-mix",
-    "publishAt": "2026-12-24T22:00:00Z",
-    "comment": "Which one was wrong?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "dSDAlR9KXkg",
-    "release": "TruceHale-20261222-0129-mix",
-    "publishAt": "2026-12-25T01:00:00Z",
-    "comment": "Which time was he right?"
   },
   {
     "channel": "ai",
@@ -176,13 +155,6 @@
   },
   {
     "channel": "ai",
-    "videoId": "TKy6hVBH_EU",
-    "release": "Truce-20261223-0049-mix",
-    "publishAt": "2026-12-24T16:00:00Z",
-    "comment": "Who do you want in command?"
-  },
-  {
-    "channel": "ai",
     "videoId": "zCn3qPTvpX4",
     "release": "RepickGpt-20261223-0049-mix",
     "publishAt": "2026-12-29T22:00:00Z",
@@ -201,5 +173,33 @@
     "release": "MascotNfl-20261223-2229",
     "publishAt": "2027-01-06T16:00:00Z",
     "comment": "The wolf in party pants or the dolphin with legs?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "lRhOGoLFLEk",
+    "release": "Dominant-20261224-0131",
+    "publishAt": "2027-01-08T16:00:00Z",
+    "comment": "1944 Army: most dominant ever, or does the war put an asterisk on it?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "W4Cq4hJ9Oog",
+    "release": "AllTime-20261224-0249",
+    "publishAt": "2027-01-14T16:00:00Z",
+    "comment": "1995 Nebraska or 2019 LSU. Who wins that game?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "rpQxMjrBgtg",
+    "release": "EasyWins-20261223-0313",
+    "publishAt": "2027-01-01T16:00:00Z",
+    "comment": "Should a win over a losing team count at all?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "r7hlrfzHMVQ",
+    "release": "EasyByu-20261223-0311",
+    "publishAt": "2027-01-01T22:00:00Z",
+    "comment": "BYU or Notre Dame?"
   }
 ]

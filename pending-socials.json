@@ -320,5 +320,61 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "lRhOGoLFLEk",
+    "release": "Dominant-20261224-0131",
+    "asset": "Dominant.mp4",
+    "publishAt": "2027-01-08T16:00:00Z",
+    "title": "4 AIs Ranked College Football's Most Dominant Seasons. Then They Saw the Names #ai #shorts",
+    "caption": "4 AIs Ranked College Football's Most Dominant Seasons. Then They Saw the Names #ai\n\nWe gave four AI models the 26 biggest season point differentials in college football since 1936 and asked each for a top ten. First with team names and years hidden, then with them shown.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "W4Cq4hJ9Oog",
+    "release": "AllTime-20261224-0249",
+    "asset": "AllTime.mp4",
+    "publishAt": "2027-01-14T16:00:00Z",
+    "title": "4 AIs Ran the All-Time College Football Playoff. Then We Hid the Names #ai #shorts",
+    "caption": "4 AIs Ran the All-Time College Football Playoff. Then We Hid the Names #ai\n\n1995 Nebraska, 2001 Miami, 2019 LSU and 2020 Alabama in one playoff. Four AI models picked the winner, first with the team names on, then with names and years hidden. With names on, nobody crowned Nebraska. With names hidden, Nebraska won 8 of 12.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "rpQxMjrBgtg",
+    "release": "EasyWins-20261223-0313",
+    "asset": "EasyWins.mp4",
+    "publishAt": "2027-01-01T16:00:00Z",
+    "title": "We Erased Every Easy Win. 4 AIs Picked the Playoff Again and Utah Lost the 1 Seed #ai #shorts",
+    "caption": "We Erased Every Easy Win. 4 AIs Picked the Playoff Again and Utah Lost the 1 Seed #ai\n\nAfter our no-rankings bracket, a lot of you said winning doesn't count if you play terrible teams. So we erased every easy win and asked the same four AIs to pick the 12-team playoff again, three times each.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "r7hlrfzHMVQ",
+    "release": "EasyByu-20261223-0311",
+    "asset": "EasyByu.mp4",
+    "publishAt": "2027-01-01T22:00:00Z",
+    "title": "BYU Beat Notre Dame. Every AI Still Picked Notre Dame #ai #shorts",
+    "caption": "BYU Beat Notre Dame. Every AI Still Picked Notre Dame #ai\n\nBYU beat Notre Dame 28-24 on October 17. Then we erased every easy win and asked four AIs to pick the 12-team playoff, three times each. Notre Dame made all 12 brackets. BYU made none.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]

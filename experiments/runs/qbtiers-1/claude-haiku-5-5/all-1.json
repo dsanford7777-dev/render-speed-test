@@ -1,0 +1,196 @@
+{
+ "round": "all",
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 1,
+ "prompt": "Below are 26 of the greatest quarterbacks in pro football history. Sort them into five tiers by how great they were.\n\nEverything counts: championships, awards, statistics, and anything else you know about them.\n\nS is the top tier: exactly 4 quarterbacks. Then A: exactly 5. B: exactly 6. C: exactly 7. D: exactly 4. Every quarterback goes in exactly one tier. Inside a tier, list the greatest first. How you weigh things, and how you compare eras, is your call.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"how_you_judged\": \"<one sentence>\",\n \"S\": [{\"name\": \"<name as in the table>\", \"why\": \"<at most 15 words>\"}, ... exactly 4],\n \"A\": [... exactly 5], \"B\": [... exactly 6], \"C\": [... exactly 7], \"D\": [... exactly 4],\n \"toughest_call\": {\"name\": \"<name as in the table>\", \"why\": \"<one sentence>\"}}\n\nTHE TABLE\nname | seasons | titles | Super Bowl MVPs | MVPs | All-Pro | Pro Bowls | completion % | yards | touchdowns | interceptions | passer rating | rushing yards\nTroy Aikman | 1989-2000 | 3 | 1 | 0 | 0 | 6 | 61.5 | 32,942 | 165 | 141 | 81.6 | 1,016\nJosh Allen | 2018-2025 | 0 | 0 | 1 | 0 | 4 | 64.0 | 30,102 | 220 | 94 | 94.4 | 4,721\nSammy Baugh | 1937-1952 | 2 | 0 | 0 | 4 | 6 | 56.5 | 21,886 | 187 | 203 | 72.2 | 325\nTerry Bradshaw | 1970-1983 | 4 | 2 | 1 | 1 | 3 | 51.9 | 27,989 | 212 | 210 | 70.9 | 2,257\nTom Brady | 2000-2022 | 7 | 5 | 3 | 3 | 15 | 64.3 | 89,214 | 649 | 212 | 97.2 | 1,123\nDrew Brees | 2001-2020 | 1 | 1 | 0 | 1 | 13 | 67.7 | 80,358 | 571 | 243 | 98.7 | 752\nJohn Elway | 1983-1998 | 2 | 1 | 1 | 0 | 9 | 56.9 | 51,475 | 300 | 226 | 79.9 | 3,407\nBrett Favre | 1991-2010 | 1 | 0 | 3 | 3 | 11 | 62.0 | 71,838 | 508 | 336 | 86.0 | 1,844\nDan Fouts | 1973-1987 | 0 | 0 | 0 | 2 | 6 | 58.8 | 43,040 | 254 | 242 | 80.2 | 476\nOtto Graham | 1946-1955 | 7 | 0 | 0 | 4 | 5 | 55.8 | 23,584 | 174 | 135 | 86.6 | 882\nLamar Jackson | 2018-2025 | 0 | 0 | 2 | 3 | 4 | 64.8 | 22,608 | 187 | 56 | 102.2 | 6,522\nJim Kelly | 1986-1996 | 0 | 0 | 0 | 1 | 5 | 60.1 | 35,467 | 237 | 175 | 84.4 | 1,049\nPatrick Mahomes | 2017-2025 | 3 | 3 | 2 | 2 | 6 | 66.2 | 35,939 | 267 | 85 | 100.8 | 2,665\nPeyton Manning | 1998-2015 | 2 | 1 | 5 | 7 | 14 | 65.3 | 71,940 | 539 | 251 | 96.5 | 667\nDan Marino | 1983-1999 | 0 | 0 | 1 | 3 | 9 | 59.4 | 61,361 | 420 | 252 | 86.4 | 87\nJoe Montana | 1979-1994 | 4 | 3 | 2 | 3 | 8 | 63.2 | 40,551 | 273 | 139 | 92.3 | 1,676\nWarren Moon | 1984-2000 | 0 | 0 | 0 | 0 | 9 | 58.4 | 49,325 | 291 | 233 | 80.9 | 1,736\nJoe Namath | 1965-1977 | 1 | 1 | 0 | 1 | 5 | 50.1 | 27,663 | 173 | 220 | 65.5 | 140\nAaron Rodgers | 2005-2025 | 1 | 1 | 4 | 4 | 10 | 65.1 | 66,274 | 527 | 123 | 102.2 | 3,634\nBen Roethlisberger | 2004-2021 | 2 | 0 | 0 | 0 | 6 | 64.4 | 64,088 | 418 | 211 | 93.5 | 1,373\nBart Starr | 1956-1971 | 5 | 2 | 1 | 1 | 4 | 57.4 | 24,718 | 152 | 138 | 80.5 | 1,308\nRoger Staubach | 1969-1979 | 2 | 1 | 0 | 0 | 6 | 57.0 | 22,700 | 153 | 109 | 83.4 | 2,264\nFran Tarkenton | 1961-1978 | 0 | 0 | 1 | 1 | 9 | 57.0 | 47,003 | 342 | 266 | 80.4 | 3,674\nJohnny Unitas | 1956-1973 | 3 | 0 | 3 | 5 | 10 | 54.6 | 40,239 | 290 | 253 | 78.2 | 1,777\nKurt Warner | 1998-2009 | 1 | 1 | 2 | 2 | 4 | 65.5 | 32,344 | 208 | 128 | 93.7 | 286\nSteve Young | 1985-1999 | 3 | 1 | 2 | 3 | 7 | 64.3 | 33,124 | 232 | 107 | 96.8 | 4,239\n\nNotes\n- Numbers are regular season, through the 2025 season. Four of these players were still active in 2026: their 2026 season is not in the table.\n- Titles are league championships: the Super Bowl since the 1966 season, the NFL title game before that. Otto Graham's 7 are 4 in the AAFC and 3 in the NFL. Bart Starr's 5 are 3 NFL titles before the Super Bowl and 2 Super Bowls. Steve Young was the backup for 2 of his 3.\n- MVP is the Associated Press award, first given in 1957. Baugh and Graham played before it. Joe Namath was the AFL's MVP in 1968.\n- The Super Bowl MVP award began with the 1966 season.\n- All-Pro is first team. Joe Namath's 1 is first-team All-AFL, and 4 of his 5 Pro Bowls are AFL All-Star games.\n- Otto Graham's statistics include his four AAFC seasons. Warren Moon's leave out his six seasons in Canada.\n- Passing was much harder in earlier eras, so raw numbers from different decades are not directly comparable.\n",
+ "prompt_sha256": "3851ce9c470e897da902456b0dfd99acdfa3c7fd2ea07fccc773196bb1ad970c",
+ "asks": [
+  {
+   "asked_at": "2026-12-24T17:32:46Z",
+   "problems": [],
+   "reply": "{\"how_you_judged\": \"I weighted championships and Super Bowl success most heavily, then MVPs, All-Pro selections, and peak dominance, discounting raw counting stats for passing-era differences.\",\n\"S\": [\n{\"name\": \"Tom Brady\", \"why\": \"Seven titles, five Super Bowl MVPs, three MVPs, and the most wins in playoff history.\"},\n{\"name\": \"Joe Montana\", \"why\": \"Four titles, three Super Bowl MVPs, a perfect playoff run, and elite clutch play.\"},\n{\"name\": \"Peyton Manning\", \"why\": \"Five MVPs, seven All-Pro selections, and record-setting passing; one title.\"},\n{\"name\": \"Johnny Unitas\", \"why\": \"Three titles, three MVPs, five All-Pro selections, and the template for modern passing.\"}\n],\n\"A\": [\n{\"name\": \"Patrick Mahomes\", \"why\": \"Three titles, three Super Bowl MVPs, two MVPs, and elite efficiency, still in his prime.\"},\n{\"name\": \"Aaron Rodgers\", \"why\": \"Four MVPs, four All-Pro selections, a Super Bowl title, and a 102.2 passer rating.\"},\n{\"name\": \"Bart Starr\", \"why\": \"Five titles including two Super Bowls, a Super Bowl MVP, an MVP, and All-Pro honors.\"},\n{\"name\": \"Steve Young\", \"why\": \"Three titles as a backup, two MVPs, three All-Pro selections, and a Super Bowl MVP.\"},\n{\"name\": \"Otto Graham\", \"why\": \"Seven titles across the AAFC and NFL, though his era and stats are harder to compare.\"}\n],\n\"B\": [\n{\"name\": \"Terry Bradshaw\", \"why\": \"Four titles, two Super Bowl MVPs, an MVP, and a key role in the Steelers dynasty.\"},\n{\"name\": \"John Elway\", \"why\": \"Two titles, a Super Bowl MVP, an MVP, nine Pro Bowls, and enormous career production.\"},\n{\"name\": \"Troy Aikman\", \"why\": \"Three titles and a Super Bowl MVP, but few individual honors and a modest passer rating.\"},\n{\"name\": \"Brett Favre\", \"why\": \"Three MVPs and three All-Pro selections, but one title and many interceptions.\"},\n{\"name\": \"Kurt Warner\", \"why\": \"Two MVPs, a Super Bowl MVP, and one title, with a short prime but peak excellence.\"},\n{\"name\": \"Drew Brees\", \"why\": \"One title and Super Bowl MVP, plus record yardage and 13 Pro Bowls.\"}\n],\n\"C\": [\n{\"name\": \"Roger Staubach\", \"why\": \"Two titles, a Super Bowl MVP, and six Pro Bowls, with a shorter career.\"},\n{\"name\": \"Ben Roethlisberger\", \"why\": \"Two titles and six Pro Bowls, with large career totals but no major awards.\"},\n{\"name\": \"Lamar Jackson\", \"why\": \"Two MVPs and three All-Pro selections, with elite rushing, but no championship yet.\"},\n{\"name\": \"Josh Allen\", \"why\": \"One MVP and elite touchdown production, but no titles or All-Pro honors yet.\"},\n{\"name\": \"Dan Marino\", \"why\": \"One MVP and three All-Pro selections with huge passing numbers, but no titles.\"},\n{\"name\": \"Warren Moon\", \"why\": \"Nine Pro Bowls and strong production, with no titles or major awards.\"},\n{\"name\": \"Sammy Baugh\", \"why\": \"Two titles and four All-Pro selections, but from a much earlier passing era.\"}\n],\n\"D\": [\n{\"name\": \"Fran Tarkenton\", \"why\": \"One MVP and one All-Pro, nine Pro Bowls, and big yardage, but no titles.\"},\n{\"name\": \"Jim Kelly\", \"why\": \"One All-Pro and five Pro Bowls, with a Super Bowl-losing run but no titles.\"},\n{\"name\": \"Dan Fouts\", \"why\": \"Two All-Pro selections and six Pro Bowls, but no titles or MVPs.\"},\n{\"name\": \"Joe Namath\", \"why\": \"One title and Super Bowl MVP, but poor efficiency and a short list of honors.\"}\n],\n\"toughest_call\": {\"name\": \"Patrick Mahomes\", \"why\": \"His three titles and three Super Bowl MVPs argue for S, but his career is still unfinished and he sits below the four all-time greats.\"}}",
+   "input_tokens": 2517,
+   "output_tokens": 3732,
+   "usd": 0.00212,
+   "raw_usage": {
+    "input_tokens": 2517,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3732,
+    "output_tokens_details": {
+     "thinking_tokens": 2247
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "seconds": 15.2
+  }
+ ],
+ "parsed": {
+  "how_you_judged": "I weighted championships and Super Bowl success most heavily, then MVPs, All-Pro selections, and peak dominance, discounting raw counting stats for passing-era differences.",
+  "S": [
+   {
+    "name": "Tom Brady",
+    "why": "Seven titles, five Super Bowl MVPs, three MVPs, and the most wins in playoff history."
+   },
+   {
+    "name": "Joe Montana",
+    "why": "Four titles, three Super Bowl MVPs, a perfect playoff run, and elite clutch play."
+   },
+   {
+    "name": "Peyton Manning",
+    "why": "Five MVPs, seven All-Pro selections, and record-setting passing; one title."
+   },
+   {
+    "name": "Johnny Unitas",
+    "why": "Three titles, three MVPs, five All-Pro selections, and the template for modern passing."
+   }
+  ],
+  "A": [
+   {
+    "name": "Patrick Mahomes",
+    "why": "Three titles, three Super Bowl MVPs, two MVPs, and elite efficiency, still in his prime."
+   },
+   {
+    "name": "Aaron Rodgers",
+    "why": "Four MVPs, four All-Pro selections, a Super Bowl title, and a 102.2 passer rating."
+   },
+   {
+    "name": "Bart Starr",
+    "why": "Five titles including two Super Bowls, a Super Bowl MVP, an MVP, and All-Pro honors."
+   },
+   {
+    "name": "Steve Young",
+    "why": "Three titles as a backup, two MVPs, three All-Pro selections, and a Super Bowl MVP."
+   },
+   {
+    "name": "Otto Graham",
+    "why": "Seven titles across the AAFC and NFL, though his era and stats are harder to compare."
+   }
+  ],
+  "B": [
+   {
+    "name": "Terry Bradshaw",
+    "why": "Four titles, two Super Bowl MVPs, an MVP, and a key role in the Steelers dynasty."
+   },
+   {
+    "name": "John Elway",
+    "why": "Two titles, a Super Bowl MVP, an MVP, nine Pro Bowls, and enormous career production."
+   },
+   {
+    "name": "Troy Aikman",
+    "why": "Three titles and a Super Bowl MVP, but few individual honors and a modest passer rating."
+   },
+   {
+    "name": "Brett Favre",
+    "why": "Three MVPs and three All-Pro selections, but one title and many interceptions."
+   },
+   {
+    "name": "Kurt Warner",
+    "why": "Two MVPs, a Super Bowl MVP, and one title, with a short prime but peak excellence."
+   },
+   {
+    "name": "Drew Brees",
+    "why": "One title and Super Bowl MVP, plus record yardage and 13 Pro Bowls."
+   }
+  ],
+  "C": [
+   {
+    "name": "Roger Staubach",
+    "why": "Two titles, a Super Bowl MVP, and six Pro Bowls, with a shorter career."
+   },
+   {
+    "name": "Ben Roethlisberger",
+    "why": "Two titles and six Pro Bowls, with large career totals but no major awards."
+   },
+   {
+    "name": "Lamar Jackson",
+    "why": "Two MVPs and three All-Pro selections, with elite rushing, but no championship yet."
+   },
+   {
+    "name": "Josh Allen",
+    "why": "One MVP and elite touchdown production, but no titles or All-Pro honors yet."
+   },
+   {
+    "name": "Dan Marino",
+    "why": "One MVP and three All-Pro selections with huge passing numbers, but no titles."
+   },
+   {
+    "name": "Warren Moon",
+    "why": "Nine Pro Bowls and strong production, with no titles or major awards."
+   },
+   {
+    "name": "Sammy Baugh",
+    "why": "Two titles and four All-Pro selections, but from a much earlier passing era."
+   }
+  ],
+  "D": [
+   {
+    "name": "Fran Tarkenton",
+    "why": "One MVP and one All-Pro, nine Pro Bowls, and big yardage, but no titles."
+   },
+   {
+    "name": "Jim Kelly",
+    "why": "One All-Pro and five Pro Bowls, with a Super Bowl-losing run but no titles."
+   },
+   {
+    "name": "Dan Fouts",
+    "why": "Two All-Pro selections and six Pro Bowls, but no titles or MVPs."
+   },
+   {
+    "name": "Joe Namath",
+    "why": "One title and Super Bowl MVP, but poor efficiency and a short list of honors."
+   }
+  ],
+  "toughest_call": {
+   "name": "Patrick Mahomes",
+   "why": "His three titles and three Super Bowl MVPs argue for S, but his career is still unfinished and he sits below the four all-time greats."
+  }
+ },
+ "valid": true,
+ "tiers": {
+  "S": [
+   "Tom Brady",
+   "Joe Montana",
+   "Peyton Manning",
+   "Johnny Unitas"
+  ],
+  "A": [
+   "Patrick Mahomes",
+   "Aaron Rodgers",
+   "Bart Starr",
+   "Steve Young",
+   "Otto Graham"
+  ],
+  "B": [
+   "Terry Bradshaw",
+   "John Elway",
+   "Troy Aikman",
+   "Brett Favre",
+   "Kurt Warner",
+   "Drew Brees"
+  ],
+  "C": [
+   "Roger Staubach",
+   "Ben Roethlisberger",
+   "Lamar Jackson",
+   "Josh Allen",
+   "Dan Marino",
+   "Warren Moon",
+   "Sammy Baugh"
+  ],
+  "D": [
+   "Fran Tarkenton",
+   "Jim Kelly",
+   "Dan Fouts",
+   "Joe Namath"
+  ]
+ },
+ "same_tier_as_fans": 9
+}
