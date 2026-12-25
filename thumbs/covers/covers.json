@@ -907,5 +907,83 @@
       0.5
     ],
     "strip_y": 1640
+  },
+  "YearStory": {
+    "theme": "town",
+    "kicker": "2026 · 4 AIs",
+    "lines": [
+      [
+        "BIGGEST STORY",
+        "w"
+      ],
+      [
+        "OF 2026",
+        "y"
+      ]
+    ],
+    "strip": "ALL 12 ANSWERS AGREED",
+    "focus": [
+      0.5,
+      0.21
+    ],
+    "zoom": 1.02,
+    "at": [
+      0.5,
+      0.53
+    ],
+    "strip_y": 1680,
+    "strip_h": 215
+  },
+  "YearStoryAi": {
+    "theme": "town",
+    "kicker": "2026 · 4 AIs",
+    "lines": [
+      [
+        "WHAT MATTERS",
+        "w"
+      ],
+      [
+        "IN 2036?",
+        "y"
+      ]
+    ],
+    "strip": "10 OF 12 ANSWERS AGREED",
+    "focus": [
+      0.5,
+      0.21
+    ],
+    "zoom": 1.02,
+    "at": [
+      0.5,
+      0.53
+    ],
+    "strip_y": 1680,
+    "strip_h": 215
+  },
+  "YearStoryCut": {
+    "theme": "town",
+    "kicker": "2026 · 4 AIs",
+    "lines": [
+      [
+        "WHICH STORY",
+        "w"
+      ],
+      [
+        "DOESN'T FIT?",
+        "y"
+      ]
+    ],
+    "strip": "SORRY, KNICKS FANS",
+    "focus": [
+      0.5,
+      0.241
+    ],
+    "zoom": 1.02,
+    "at": [
+      0.5,
+      0.53
+    ],
+    "strip_y": 1680,
+    "strip_h": 215
   }
 }

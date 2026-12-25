@@ -22,7 +22,7 @@ export const YearStoryAi: React.FC = () => {
       <View3D kit={kit} shot={shotAt(f)} f={f} visible />
       <Overlays />
       <Captions />
-      <SubscribeTag total={YEARSTORYAI_FRAMES} name="AIRunsEverything" badge="AI" line="real AIs, real experiments" outfit={OUT.june.o} seed={OUT.june.seed} />
+      <SubscribeTag total={YEARSTORYAI_FRAMES} name="AIRunsEverything" badge="AI" line="real AIs, real experiments" outfit={OUT.host.o} seed={OUT.host.seed} top={27.5} cardScale={0.86} feet={62} scale={0.9} reach={280} hop solid />
       {voice ? <Audio src={staticFile("yearstoryai/voice.mp3")} /> : null}
     </AbsoluteFill>
   );

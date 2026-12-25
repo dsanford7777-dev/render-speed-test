@@ -13,3 +13,8 @@ Run `story-2026-1` (`experiments/runs/story-2026-1/<model>/try-N.json`, `parsed.
 - 3: Gemini try 1 "... will reshape global security, science, and economies for decades"; GPT try 1 "... could transform
   work, knowledge, warfare and governance for a decade". Boards word for word.
 - 4: Grok tries 2 and 3: iran_war.
+
+## Boards with an AI's view (rebuild of Dec 21)
+Boards titled "<AI> ON ..." or "<AI> AGAINST ..." carry the narrator's words for that answer, without quotation marks;
+the answer's own words are the ones quoted above. The AIs appear as four people in their own colours (Claude orange,
+GPT green, Grok black, Gemini blue); a plate an AI holds names the story its answer is about.
