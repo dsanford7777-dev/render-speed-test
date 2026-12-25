@@ -1,0 +1,107 @@
+{
+ "round": "names",
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 2,
+ "prompt": "You are one of four judges ranking college football home uniforms from most iconic to least iconic.\nIconic means the look itself: a design so strong, simple or timeless that it stands on its own. Judge the uniform only: helmet, colors, stripes, jersey and pants. Do not judge the team's wins, its players or its fame.\nYou get the names of 12 schools and no pictures. Judge each school's traditional home uniform as you know it.\nReply with ONE JSON object and nothing else:\n{\"ranking\": [{\"id\": \"<id>\", \"why\": \"<at most 15 words about the uniform>\"}, ... all 12, most iconic first], \"number_one_case\": \"<two sentences>\", \"last_place_case\": \"<one sentence>\"}\nIDS\n- LSU\n- USC\n- Penn State\n- Ohio State\n- Tennessee\n- Alabama\n- Michigan\n- Notre Dame\n- Nebraska\n- Oklahoma\n- Texas\n- Georgia\n",
+ "prompt_sha256": "f298be5942370f4926df3ac4c3b9e8aec272fe069ba88bec77cbc0f16357db65",
+ "pictures": 0,
+ "asks": [
+  {
+   "asked_at": "2026-12-24T05:14:38Z",
+   "problems": [],
+   "reply": "{\n  \"last_place_case\": \"The USC uniform, despite its classic elements, is outranked due to less simplicity and boldness compared to the top designs.\",\n  \"number_one_case\": \"The Notre Dame uniform is the most iconic with its navy blue pants, white jersey with green stripes, and green helmet. Its design is timeless and instantly recognizable.\",\n  \"ranking\": [\n    {\n      \"why\": \"Timeless navy stripes define it\",\n      \"id\": \"Notre Dame\"\n    },\n    {\n      \"why\": \"Simple crimson is perfect\",\n      \"id\": \"Alabama\"\n    },\n    {\n      \"why\": \"Striped helmet and block letters\",\n      \"id\": \"Michigan\"\n    },\n    {\n      \"why\": \"Scarlet helmet stripes classic\",\n      \"id\": \"Ohio State\"\n    },\n    {\n      \"why\": \"White stripes on navy jersey\",\n      \"id\": \"Penn State\"\n    },\n    {\n      \"why\": \"Purple helmet and gold stripes\",\n      \"id\": \"LSU\"\n    },\n    {\n      \"why\": \"Orange helmet with stripes\",\n      \"id\": \"Tennessee\"\n    },\n    {\n      \"why\": \"Crimson and cream bold look\",\n      \"id\": \"Oklahoma\"\n    },\n    {\n      \"why\": \"Scarlet and cream simple\",\n      \"id\": \"Nebraska\"\n    },\n    {\n      \"why\": \"Orange helmet classic\",\n      \"id\": \"Texas\"\n    },\n    {\n      \"why\": \"Red and black bold\",\n      \"id\": \"Georgia\"\n    },\n    {\n      \"why\": \"Cardinal helmet with stripes\",\n      \"id\": \"USC\"\n    }\n  ]\n}",
+   "input_tokens": 505,
+   "output_tokens": 1884,
+   "usd": 0.00485,
+   "raw_usage": {
+    "context_details": {
+     "output_tokens": 1891,
+     "input_tokens": 505
+    },
+    "num_sources_used": 0,
+    "input_tokens_details": {
+     "cached_tokens": 128
+    },
+    "num_server_side_tools_used": 0,
+    "total_tokens": 2389,
+    "output_tokens": 1884,
+    "cost_in_usd_ticks": 121220000,
+    "input_tokens": 505,
+    "output_tokens_details": {
+     "reasoning_tokens": 1534
+    }
+   },
+   "seconds": 19.9
+  }
+ ],
+ "parsed": {
+  "last_place_case": "The USC uniform, despite its classic elements, is outranked due to less simplicity and boldness compared to the top designs.",
+  "number_one_case": "The Notre Dame uniform is the most iconic with its navy blue pants, white jersey with green stripes, and green helmet. Its design is timeless and instantly recognizable.",
+  "ranking": [
+   {
+    "why": "Timeless navy stripes define it",
+    "id": "Notre Dame"
+   },
+   {
+    "why": "Simple crimson is perfect",
+    "id": "Alabama"
+   },
+   {
+    "why": "Striped helmet and block letters",
+    "id": "Michigan"
+   },
+   {
+    "why": "Scarlet helmet stripes classic",
+    "id": "Ohio State"
+   },
+   {
+    "why": "White stripes on navy jersey",
+    "id": "Penn State"
+   },
+   {
+    "why": "Purple helmet and gold stripes",
+    "id": "LSU"
+   },
+   {
+    "why": "Orange helmet with stripes",
+    "id": "Tennessee"
+   },
+   {
+    "why": "Crimson and cream bold look",
+    "id": "Oklahoma"
+   },
+   {
+    "why": "Scarlet and cream simple",
+    "id": "Nebraska"
+   },
+   {
+    "why": "Orange helmet classic",
+    "id": "Texas"
+   },
+   {
+    "why": "Red and black bold",
+    "id": "Georgia"
+   },
+   {
+    "why": "Cardinal helmet with stripes",
+    "id": "USC"
+   }
+  ]
+ },
+ "valid": true,
+ "ranking": [
+  "Notre Dame",
+  "Alabama",
+  "Michigan",
+  "Ohio State",
+  "Penn State",
+  "LSU",
+  "Tennessee",
+  "Oklahoma",
+  "Nebraska",
+  "Texas",
+  "Georgia",
+  "USC"
+ ]
+}

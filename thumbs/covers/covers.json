@@ -743,6 +743,156 @@
       0.45
     ]
   },
+  "MascotCfb": {
+    "kicker": "COLLEGE FOOTBALL · 4 AIs",
+    "lines": [
+      [
+        "DUMBEST",
+        "w"
+      ],
+      [
+        "MASCOT",
+        "y"
+      ]
+    ],
+    "strip": "ALL 4 PICKED THE SAME ONE",
+    "theme": "football",
+    "zoom": 1,
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "at": [
+      0.5,
+      0.5
+    ]
+  },
+  "MascotNfl": {
+    "kicker": "NFL · 4 AIs",
+    "lines": [
+      [
+        "DUMBEST",
+        "w"
+      ],
+      [
+        "MASCOT",
+        "y"
+      ]
+    ],
+    "strip": "THEN THEY SAW THE PHOTOS",
+    "theme": "football",
+    "zoom": 1,
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "at": [
+      0.5,
+      0.5
+    ]
+  },
+  "AllTime": {
+    "kicker": "ALL-TIME PLAYOFF · 4 AIs",
+    "lines": [
+      [
+        "GREATEST",
+        "w"
+      ],
+      [
+        "TEAM EVER",
+        "y"
+      ]
+    ],
+    "strip": "THEN WE HID THE NAMES",
+    "theme": "football"
+  },
+  "Dominant": {
+    "kicker": "COLLEGE FOOTBALL · 4 AIs",
+    "lines": [
+      [
+        "MOST",
+        "w"
+      ],
+      [
+        "DOMINANT",
+        "y"
+      ]
+    ],
+    "strip": "THEN THEY SAW THE NAMES",
+    "theme": "football",
+    "zoom": 1.12,
+    "focus": [
+      0.5,
+      0.49
+    ],
+    "at": [
+      0.5,
+      0.53
+    ]
+  },
+  "EasyWins": {
+    "theme": "football",
+    "kicker": "CFP BRACKET · 4 AIs",
+    "lines": [
+      [
+        "NO EASY",
+        "w"
+      ],
+      [
+        "WINS",
+        "y"
+      ]
+    ],
+    "strip": "UTAH LOST THE 1 SEED",
+    "focus": [
+      0.5,
+      0.45
+    ]
+  },
+  "EasyByu": {
+    "theme": "football",
+    "kicker": "CFP · EASY WINS ERASED",
+    "lines": [
+      [
+        "BYU BEAT",
+        "w"
+      ],
+      [
+        "NOTRE DAME",
+        "y"
+      ]
+    ],
+    "strip": "BYU STILL LEFT OUT",
+    "focus": [
+      0.5,
+      0.45
+    ]
+  },
+  "Uniforms": {
+    "kicker": "COLLEGE FOOTBALL · 4 AIs",
+    "lines": [
+      [
+        "MOST ICONIC",
+        "w"
+      ],
+      [
+        "UNIFORMS",
+        "y"
+      ]
+    ],
+    "strip": "OHIO STATE FINISHED 4TH",
+    "theme": "football",
+    "zoom": 1,
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "at": [
+      0.5,
+      0.5
+    ],
+    "strip_y": 1640
+  },
   "YearStory": {
     "theme": "town",
     "kicker": "2026 · 4 AIs",

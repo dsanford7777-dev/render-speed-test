@@ -6,6 +6,7 @@ Playoff bracket. No winner is declared; the video shows what each one chose. Ide
 ## Files
 - `prompt.md`: the instructions every model gets, word for word.
 - `prompt-24.md`: the instructions for the 24-team question (see the last section).
+- `prompt-easywins.md`, `build_pack_easywins.py`, `season-2026-easywins/`: the bracket with every easy win erased (README-easywins.md).
 - `prompt-norank.md`, `build_pack_norank.py`, `check_pack_norank.py`, `season-2026-norank/`: the bracket asked again
   with every ranking taken out of the data (see "The no-rankings question").
 - `check_video.py`: re-checks the brackets and counts shown in the first video against the answer files.

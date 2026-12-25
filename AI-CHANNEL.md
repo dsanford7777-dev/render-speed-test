@@ -50,8 +50,11 @@ everything except the sponsor finding as a lead to test, not a law.
 - No sponsor spot in any new video: episode, short or long-form. No `sponsorBreak`, no `sponsor_mix.py`, no flyer, no
   "brought to you by" line. `scriptcheck.py` fails a folder that still has a spot.
 - This replaces every older sponsor rule, including the "Sponsor spots" section of `PRODUCTION.md`.
-- Being asked, not settled yet: background brand posters, sponsor links in descriptions and comments, and videos that
-  are already public. Do not change those on existing videos until Daniel answers, and put none in a new video.
+- No sponsor link in a description, comment or Facebook/Instagram caption either. The upload, comment and posting
+  scripts drop a sponsor paragraph if one is left in.
+- Background brand posters: none in new videos. In videos already made they stay (Daniel, Dec 21), so keep
+  `paidPromotion` ticked on any video that still shows one.
+- Public videos: the spot is trimmed out in YouTube Studio's editor, which keeps the views, comments and link.
 
 ## Extra shorts (Daniel, Dec 21, 2026)
 
@@ -60,23 +63,35 @@ seen the episode. If there is none, make none. This applies to episodes not buil
 
 ## Picking a topic
 
-Say yes only if all four are true:
+Football stays the main subject until the season ends (Daniel, Dec 22, 2026). The test of this format on another
+subject waits until then. Non-football episodes already planned stay.
+
+Say yes only if these are true:
 - Fans already argue about it, today (a ranking, a snub, a rule, a rivalry). Name the fan base that will be annoyed.
-- One rule is changed or one thing is hidden, and it fits in one sentence ("we deleted the rankings").
+- There is a twist wherever one fits: one rule changed or one thing hidden, said in one sentence ("we deleted the
+  rankings"). The three biggest are the first bracket, which had none, and two with a twist. So the argument is
+  required and the twist is strongly preferred.
 - The result can be said as one verdict with a name in it.
 - It is not a list of many small results (every game, every hire, every grade). Make the one surprising result the
   episode and leave the list to the description.
 
+**At least one episode a week answers a top viewer comment** (Daniel, Dec 22, 2026). Pick an objection with many likes or
+replies, test it with a new run, and say in the setup that viewers raised it. Do not name or show the commenter.
 A follow-up that a commenter asked for has worked (no-rankings was one). So has re-asking a hit question with one thing changed.
 
 ## Script
+
+The ending and topic rules dated Dec 22 are for new episodes. Videos already built or scheduled stay as they are.
 
 - Hook, 45 words or fewer: the setup in one sentence, then the verdict with a name. No year first, no "in this video".
 - Setup straight after it: one short paragraph. Which AIs, what they saw, what they had to decide. Caveats about broken
   answers or limits go where they matter, or in the description if the result does not depend on them. Never hide one
   that changes the result.
 - Then one result per paragraph, the most argued-about team first, each with the AI's own reason.
-- End on the question the viewer already wants to answer. Nothing after it: both hits lose their last viewers there.
+- End on the question the viewer already wants to answer, then one short closing line that names the next experiment
+  ("Next, we hide the team names."), 12 words or fewer (Daniel, Dec 22, 2026). It gives viewers a reason to subscribe.
+  Only name an episode we really plan to make. If none is settled, leave the line out. Nothing comes after it except the
+  Subscribe card, because both hits lose their last viewers at the end.
 - 380 to 450 words. The hits are 426 and 448.
 - Every claim comes from the run files. Never mention a third-party model provider. "A.I." in `say`, "AI" in `show`.
 - Before narration run `python3 scripts/scriptcheck.py <folder>` (free, a second). It fails on the wording rules above

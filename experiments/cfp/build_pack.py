@@ -26,6 +26,11 @@ if os.path.isfile(os.path.join(folder, "full.json")):     # the full-data pack (
     import build_pack_full
     build_pack_full.write(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "easywins.json")):     # the season with every easy win erased: build_pack_easywins.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import build_pack_easywins
+    build_pack_easywins.write(folder)
+    sys.exit(0)
 if os.path.isfile(os.path.join(folder, "norank.json")):     # the no-rankings pack: build_pack_norank.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import build_pack_norank
@@ -35,6 +40,36 @@ if os.path.isfile(os.path.join(folder, "hires.json")):     # the coaching hires 
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import hires
     hires.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "relegation.json")):  # NFL relegation: its questions are printed by relegation.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import relegation
+    relegation.write_pack(folder)
+    sys.exit()
+if os.path.isfile(os.path.join(folder, "uniforms.json")):    # the iconic-uniform experiment: its questions are printed by uniforms.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import uniforms
+    uniforms.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "alltime.json")):     # the all-time four-team playoff: its sheet is built by alltime.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import alltime
+    alltime.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "quarterbacks.csv")):     # the quarterback tier list: its table is printed by qbtiers.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import qbtiers
+    qbtiers.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "seasons.csv")):     # the most-dominant-season ranking: its tables are printed by dominant.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import dominant
+    dominant.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "mascots.json")):     # the dumbest-mascot experiment: its lists are printed by mascots.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import mascots
+    mascots.write_pack(folder)
     sys.exit(0)
 if os.path.isfile(os.path.join(folder, "stories.json")):     # the story-of-2026 experiment: its fact sheet is built by story.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

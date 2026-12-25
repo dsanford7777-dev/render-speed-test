@@ -1,0 +1,71 @@
+{
+ "round": "rulebook",
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 1,
+ "prompt": "You are one of four judges deciding which NFL mascot is the dumbest.\nBefore you see any mascot, write your own scoring rulebook.\n- Exactly four categories, each scored 0 to 10. Higher always means dumber.\n- For each: a name, a one-sentence definition, and what a low (0-3), middle (4-6) and high (7-10) score looks like.\n- Another judge must be able to use it without asking you anything.\n- Do not name any team or mascot. Do not score players, fans, schools or real people.\nReply with ONE JSON object and nothing else:\n{\"categories\": [{\"name\": \"...\", \"definition\": \"...\", \"low\": \"...\", \"middle\": \"...\", \"high\": \"...\"}, ... exactly 4], \"what_dumb_means\": \"<one sentence>\"}\n",
+ "prompt_sha256": "94ff762551c7a0e93dc23bba2a77097b499a2d21e6c1379173922d47b59125b9",
+ "rulebook_of": null,
+ "photos": 0,
+ "asks": [
+  {
+   "asked_at": "2026-12-23T20:11:42Z",
+   "problems": [],
+   "reply": "{\"categories\":[{\"definition\":\"Measures how poorly the mascot's visual design communicates a coherent, recognizable, and suitable character or idea.\",\"high\":\"The design is confusing, cluttered, or unintentionally nonsensical, making the character difficult to identify or understand.\",\"low\":\"The design is clear, coherent, and immediately communicates a recognizable character or idea.\",\"middle\":\"The design is understandable but includes some awkward, inconsistent, or distracting choices.\" ,\"name\":\"Design Coherence\"},{\"definition\":\"Measures how well the mascot's behavior, personality, and actions fit its depicted character.\",\"high\":\"The mascot routinely behaves in ways that contradict its identity or make its supposed traits seem absurd.\",\"low\":\"The mascot's behavior consistently and sensibly matches its depicted character.\",\"middle\":\"The behavior usually fits but has occasional contradictions, forced mannerisms, or unexplained choices.\" ,\"name\":\"Character Consistency\"},{\"definition\":\"Measures how effectively the mascot creates an engaging, memorable, and appropriate presence during appearances.\",\"high\":\"The mascot is dull, irritating, awkward, or forgettable, with antics that fail to entertain or connect.\",\"low\":\"The mascot is entertaining, memorable, and well suited to its appearances without becoming distracting.\",\"middle\":\"The mascot has some engaging qualities but is uneven, generic, or only intermittently effective.\",\"name\":\"Performance Effectiveness\"},{\"definition\":\"Measures how sensible and defensible the mascot concept is given its apparent symbolism, traits, and practical presentation.\",\"high\":\"The concept relies on glaringly illogical symbolism, impractical features, or choices that invite obvious ridicule.\",\"low\":\"The concept is sensible, purposeful, and easy to justify on its own terms.\",\"middle\":\"The concept has a plausible basis but contains noticeable oddities, weak symbolism, or practical compromises.\",\"name\":\"Conceptual Plausibility\"}],\"what_dumb_means\":\"A dumb mascot is one whose design, character, performance, or underlying concept combines avoidable confusion and poor judgment in ways that make it seem unintentionally ridiculous.\"}",
+   "input_tokens": 258,
+   "output_tokens": 445,
+   "usd": 0.00075,
+   "raw_usage": {
+    "input_tokens_details": {
+     "cache_write_tokens": 0,
+     "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 0
+     },
+     "cached_tokens": 0
+    },
+    "total_tokens": 703,
+    "output_tokens": 445,
+    "input_tokens": 258,
+    "output_tokens_details": {
+     "reasoning_tokens": 39
+    }
+   },
+   "seconds": 11.1
+  }
+ ],
+ "parsed": {
+  "categories": [
+   {
+    "definition": "Measures how poorly the mascot's visual design communicates a coherent, recognizable, and suitable character or idea.",
+    "high": "The design is confusing, cluttered, or unintentionally nonsensical, making the character difficult to identify or understand.",
+    "low": "The design is clear, coherent, and immediately communicates a recognizable character or idea.",
+    "middle": "The design is understandable but includes some awkward, inconsistent, or distracting choices.",
+    "name": "Design Coherence"
+   },
+   {
+    "definition": "Measures how well the mascot's behavior, personality, and actions fit its depicted character.",
+    "high": "The mascot routinely behaves in ways that contradict its identity or make its supposed traits seem absurd.",
+    "low": "The mascot's behavior consistently and sensibly matches its depicted character.",
+    "middle": "The behavior usually fits but has occasional contradictions, forced mannerisms, or unexplained choices.",
+    "name": "Character Consistency"
+   },
+   {
+    "definition": "Measures how effectively the mascot creates an engaging, memorable, and appropriate presence during appearances.",
+    "high": "The mascot is dull, irritating, awkward, or forgettable, with antics that fail to entertain or connect.",
+    "low": "The mascot is entertaining, memorable, and well suited to its appearances without becoming distracting.",
+    "middle": "The mascot has some engaging qualities but is uneven, generic, or only intermittently effective.",
+    "name": "Performance Effectiveness"
+   },
+   {
+    "definition": "Measures how sensible and defensible the mascot concept is given its apparent symbolism, traits, and practical presentation.",
+    "high": "The concept relies on glaringly illogical symbolism, impractical features, or choices that invite obvious ridicule.",
+    "low": "The concept is sensible, purposeful, and easy to justify on its own terms.",
+    "middle": "The concept has a plausible basis but contains noticeable oddities, weak symbolism, or practical compromises.",
+    "name": "Conceptual Plausibility"
+   }
+  ],
+  "what_dumb_means": "A dumb mascot is one whose design, character, performance, or underlying concept combines avoidable confusion and poor judgment in ways that make it seem unintentionally ridiculous."
+ },
+ "valid": true
+}

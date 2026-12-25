@@ -1,0 +1,43 @@
+{
+ "round": "phototest-url",
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 1,
+ "prompt": "This is a technical test. One photo follows.\nReply with ONE JSON object and nothing else: {\"what_you_see\": \"<at most 25 words: the character, its colors, and what it wears>\"}\n",
+ "prompt_sha256": "df7ae4bdac97e047a76c400b95173c18041bf4f0ac8c000ab079536c26e16f23",
+ "rulebook_of": null,
+ "photos": 1,
+ "asks": [
+  {
+   "asked_at": "2026-12-23T08:25:10Z",
+   "problems": [],
+   "reply": "{\"what_you_see\": \"Mascot with black helmet, beige face, black shirt with white OO, black gloves, white pants\"}",
+   "input_tokens": 950,
+   "output_tokens": 1343,
+   "usd": 0.0039,
+   "raw_usage": {
+    "context_details": {
+     "output_tokens": 1350,
+     "input_tokens": 950
+    },
+    "num_sources_used": 0,
+    "input_tokens_details": {
+     "cached_tokens": 128
+    },
+    "num_server_side_tools_used": 0,
+    "total_tokens": 2293,
+    "output_tokens": 1343,
+    "cost_in_usd_ticks": 97660000,
+    "input_tokens": 950,
+    "output_tokens_details": {
+     "reasoning_tokens": 1314
+    }
+   },
+   "seconds": 19.7
+  }
+ ],
+ "parsed": {
+  "what_you_see": "Mascot with black helmet, beige face, black shirt with white OO, black gloves, white pants"
+ },
+ "valid": true
+}

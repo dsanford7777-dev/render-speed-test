@@ -1,0 +1,469 @@
+{
+ "round": "own",
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 2,
+ "prompt": "Below are a scoring rulebook and a list of NFL mascots. Score every mascot using only this rulebook, exactly as written. Judge the mascot, not the team.\nReply with ONE JSON object and nothing else. \"scores\" holds the four category scores (whole numbers, 0 to 10) in the rulebook's order:\n{\"scores\": [{\"id\": \"...\", \"scores\": [a, b, c, d], \"why\": \"<at most 15 words>\"}, ... one entry for every id on the list, dumbest first], \"number_one_case\": \"<two sentences>\", \"case_against\": \"<one sentence: the best argument against your number one>\"}\n\nRULEBOOK\n1. Costume Logic: How little the costume's body, face, and outfit make visual sense as one character.\n   0-3: The costume reads instantly as one coherent character with consistent proportions and a clear theme.\n   4-6: The costume mostly works but has one or two odd mismatches in size, face, or clothing.\n   7-10: The costume looks assembled at random, with clashing features that fight each other.\n2. Name Fit: How poorly the mascot's name matches what the costume actually looks like.\n   0-3: The name and appearance clearly describe the same idea.\n   4-6: The name and appearance overlap only partly, so the link needs a little explaining.\n   7-10: The name and appearance have almost no visible connection.\n3. On-Field Clarity: How hard it is to tell what the mascot is doing or representing during a typical sideline appearance.\n   0-3: Gestures, props, and costume make the bit obvious from the stands.\n   4-6: The bit is understandable after a moment or a closer look.\n   7-10: Even a careful look leaves the action and the character unclear.\n4. Joke Freshness: How worn-out, generic, or one-note the mascot's central gag is.\n   0-3: The gag feels specific and still has more than one way to land.\n   4-6: The gag is familiar but not completely exhausted.\n   7-10: The gag is a single stale visual that has nothing new left in it.\n\nMASCOTS (id: team, nickname; mascot; description)\n[buffalo] Buffalo Bills; Billy Buffalo; An eight-foot-tall blue buffalo. Introduced in 2000.\n[philadelphia] Philadelphia Eagles; Swoop; A bald eagle in a football jersey. Introduced in 1996.\n[atlanta] Atlanta Falcons; Freddie Falcon; A falcon in a football jersey.\n[carolina] Carolina Panthers; Sir Purr; A black panther in a jersey. In a 1996 game he fell on a live ball in the end zone.\n[cincinnati] Cincinnati Bengals; Who Dey; A Bengal tiger. The name comes from a chant of the team's fans.\n[cleveland] Cleveland Browns; Chomps; A brown dog, after the Dawg Pound, a section of the team's stadium.\n[houston] Houston Texans; Toro; A dark blue bull in a football jersey. Introduced in 2001.\n[new_orleans] New Orleans Saints; Gumbo; A dog in a football jersey, named after the Louisiana dish. The team is called the Saints.\n[washington] Washington Commanders; Major Tuddy; A pig in a military-style helmet and a jersey, after the Hogs, the team's 1980s offensive line.\n[jacksonville] Jacksonville Jaguars; Jaxson de Ville; A yellow jaguar, often in sunglasses, known for stunts. Introduced in 1996.\n[chicago] Chicago Bears; Staley Da Bear; A bear named after the A. E. Staley company, which founded the team as the Decatur Staleys.\n[tennessee] Tennessee Titans; T-Rac; A raccoon, the state animal of Tennessee. The team is called the Titans.\n[indianapolis] Indianapolis Colts; Blue; A blue horse with a white face that stands upright and wears a jersey. Introduced in 2006.\n[los_angeles] Los Angeles Rams; Rampage; A ram with large horns in a football jersey. Fans voted on the name.\n[las_vegas] Las Vegas Raiders; Raider Rusher; A football player with a large head, an eye mask and a spiked helmet. It comes from the children's cartoon NFL Rush Zone.\n[detroit] Detroit Lions; Roary; A lion in a football jersey.\n[pittsburgh] Pittsburgh Steelers; Steely McBeam; A steelworker with a hard hat, a large chin and a steel beam. Fans sent in about 70,000 name entries in 2007.\n[denver] Denver Broncos; Miles; A white horse with an orange mane that stands upright and wears a jersey. The team also has a live horse named Thunder.\n[arizona] Arizona Cardinals; Big Red; A large red cardinal bird. Introduced in 1998.\n[tampa_bay] Tampa Bay Buccaneers; Captain Fear; A pirate captain with a large head, a brown beard, a red bandana and a red vest. Introduced in 2000.\n[new_england] New England Patriots; Pat Patriot; A Revolutionary War soldier with a large head and a three-cornered hat, based on the team's old logo.\n[minnesota] Minnesota Vikings; Viktor the Viking; A Viking with a yellow mustache, a horned helmet and a large head. Introduced in 2007.\n[dallas] Dallas Cowboys; Rowdy; A smiling cowboy with a large human-like head and a cowboy hat, in a football uniform.\n[seattle] Seattle Seahawks; Blitz; A large blue bird in a football jersey. Introduced in 1998. The team also has a live hawk named Taima.\n[baltimore] Baltimore Ravens; Poe; A raven named after the writer Edgar Allan Poe, who lived and died in Baltimore.\n[san_francisco] San Francisco 49ers; Sourdough Sam; A gold prospector with a beard, a large hat and a large head, in a football uniform.\n[kansas_city] Kansas City Chiefs; K. C. Wolf; A gray wolf with wide hips, named after a group of fans called the Wolfpack. The team is called the Chiefs.\n[miami] Miami Dolphins; T.D.; A seven-foot dolphin with legs, in a football jersey. Introduced in 1997.\n",
+ "prompt_sha256": "a6a9befb12a0f5da2f76f214b17938c16ec60b21c7a1b94003dbeba5b8ca6543",
+ "rulebook_of": "grok-4-7",
+ "photos": 0,
+ "asks": [
+  {
+   "asked_at": "2026-12-23T20:12:45Z",
+   "problems": [
+    "not scored: ['houston']"
+   ],
+   "reply": "{\n  \"scores\": [\n    {\n      \"scores\": [2, 2, 2, 4],\n      \"why\": \"Coherent bear mascot, name fits perfectly, obvious action, generic gag\",\n      \"id\": \"chicago\"\n    },\n    {\n      \"scores\": [2, 2, 3, 4],\n      \"why\": \"Coherent tiger, name chant mismatch, clear animal, basic gag\",\n      \"id\": \"cincinnati\"\n    },\n    {\n      \"scores\": [3, 2, 3, 4],\n      \"why\": \"Coherent blue buffalo, name matches, clear, specific animal gag\",\n      \"id\": \"buffalo\"\n    },\n    {\n      \"scores\": [3, 2, 3, 4],\n      \"why\": \"Coherent ram, name fits, clear, simple ram gag\",\n      \"id\": \"los_angeles\"\n    },\n    {\n      \"scores\": [3, 2, 3, 4],\n      \"why\": \"Coherent lion, name fits, obvious, basic lion gag\",\n      \"id\": \"detroit\"\n    },\n    {\n      \"scores\": [3, 2, 3, 4],\n      \"why\": \"Coherent red cardinal, name fits, clear, generic bird gag\",\n      \"id\": \"arizona\"\n    },\n    {\n      \"scores\": [3, 2, 3, 4],\n      \"why\": \"Coherent raven, name fits, clear, bird gag\",\n      \"id\": \"baltimore\"\n    },\n    {\n      \"scores\": [3, 4, 3, 4],\n      \"why\": \"Coherent brown dog, name somewhat fits, obvious, basic chew gag\",\n      \"id\": \"cleveland\"\n    },\n    {\n      \"scores\": [3, 2, 4, 5],\n      \"why\": \"Coherent raccoon, name fits, understandable, familiar animal gag\",\n      \"id\": \"tennessee\"\n    },\n    {\n      \"scores\": [3, 3, 4, 5],\n      \"why\": \"Coherent wolf, name fits fans, clear, fan themed gag\",\n      \"id\": \"kansas_city\"\n    },\n    {\n      \"scores\": [3, 3, 4, 6],\n      \"why\": \"Coherent panther, name Sir Purr ok, understandable, purring gag\",\n      \"id\": \"carolina\"\n    },\n    {\n      \"scores\": [4, 3, 4, 5],\n      \"why\": \"Mostly coherent horse, name fits, understandable, horse basic gag\",\n      \"id\": \"denver\"\n    },\n    {\n      \"scores\": [4, 3, 4, 6],\n      \"why\": \"Odd upright horse, name ok, understandable, horse gag\",\n      \"id\": \"indianapolis\"\n    },\n    {\n      \"scores\": [4, 3, 5, 5],\n      \"why\": \"Large head cowboy, name fits, understandable, cowboy generic\",\n      \"id\": \"dallas\"\n    },\n    {\n      \"scores\": [4, 2, 6, 6],\n      \"why\": \"Mostly coherent Viking, name fits, unclear action, stale gag\",\n      \"id\": \"minnesota\"\n    },\n    {\n      \"scores\": [4, 3, 5, 7],\n      \"why\": \"Large head soldier, name fits, understandable, revolutionary generic\",\n      \"id\": \"new_england\"\n    },\n    {\n      \"scores\": [3, 6, 4, 7],\n      \"why\": \"Coherent dog, name mismatch food, understandable, dog generic\",\n      \"id\": \"new_orleans\"\n    },\n    {\n      \"scores\": [4, 4, 5, 5],\n      \"why\": \"Mostly coherent bird, name fits, understandable, bird basic\",\n      \"id\": \"seattle\"\n    },\n    {\n      \"scores\": [5, 3, 6, 7],\n      \"why\": \"Odd prospector uniform, name partial, unclear, generic gag\",\n      \"id\": \"san_francisco\"\n    },\n    {\n      \"scores\": [5, 4, 6, 6],\n      \"why\": \"Odd pirate uniform, name fits, understandable, pirate generic\",\n      \"id\": \"tampa_bay\"\n    },\n    {\n      \"scores\": [5, 5, 6, 7],\n      \"why\": \"Odd sunglasses jaguar, name partial, unclear stunts, generic\",\n      \"id\": \"jacksonville\"\n    },\n    {\n      \"scores\": [6, 4, 7, 7],\n      \"why\": \"Clashing steelworker, name fits, unclear, generic worker\",\n      \"id\": \"pittsburgh\"\n    },\n    {\n      \"scores\": [5, 7, 7, 5],\n      \"why\": \"Mismatches eagle jersey, name poor, unclear, bird generic\",\n      \"id\": \"philadelphia\"\n    },\n    {\n      \"scores\": [4, 4, 5, 6],\n      \"why\": \"Odd pig helmet, name partial, understandable, hog generic\",\n      \"id\": \"washington\"\n    },\n    {\n      \"scores\": [7, 7, 8, 7],\n      \"why\": \"Clashing player head, name poor, very unclear, cartoon generic\",\n      \"id\": \"las_vegas\"\n    },\n    {\n      \"scores\": [6, 2, 5, 6],\n      \"why\": \"Legs on dolphin, name ?, understandable, dolphin basic\",\n      \"id\": \"miami\"\n    },\n    {\n      \"scores\": [4, 5, 5, 4],\n      \"why\": \"Mostly works falcon, name partial, understandable, familiar gag\",\n      \"id\": \"atlanta\"\n    }\n  ],\n  \"number_one_case\": \"The Las Vegas Raiders' Raider Rusher is the worst mascot due to its complete lack of coherence and unclear actions on the field. Its generic origin from a children's cartoon makes the entire gag feel utterly stale and pointless.\",\n  \"case_against\": \"However, Raider Rusher brings high energy and a fun spiked helmet look that energizes the crowd.\"\n}",
+   "input_tokens": 1665,
+   "output_tokens": 6469,
+   "usd": 0.0168,
+   "raw_usage": {
+    "context_details": {
+     "output_tokens": 6476,
+     "input_tokens": 1665
+    },
+    "num_sources_used": 0,
+    "input_tokens_details": {
+     "cached_tokens": 128
+    },
+    "num_server_side_tools_used": 0,
+    "total_tokens": 8134,
+    "output_tokens": 6469,
+    "cost_in_usd_ticks": 419520000,
+    "input_tokens": 1665,
+    "output_tokens_details": {
+     "reasoning_tokens": 5120
+    }
+   },
+   "seconds": 138.3
+  },
+  {
+   "asked_at": "2026-12-23T20:15:03Z",
+   "problems": [],
+   "reply": "{\"scores\":[{\"id\":\"miami\",\"scores\":[8,7,5,7],\"why\":\"Legged dolphin, cryptic name, one stale visual.\"},{\"id\":\"new_orleans\",\"scores\":[2,9,7,7],\"why\":\"Ordinary dog named for a stew.\"},{\"id\":\"cincinnati\",\"scores\":[2,8,5,6],\"why\":\"Tiger is clear; chant name is not.\"},{\"id\":\"kansas_city\",\"scores\":[6,2,7,5],\"why\":\"Wide hips and wolf ignore Chiefs.\"},{\"id\":\"washington\",\"scores\":[5,6,5,4],\"why\":\"Pig plus helmet feels randomly assembled.\"},{\"id\":\"chicago\",\"scores\":[1,8,5,6],\"why\":\"Plain bear; company name shows nothing.\"},{\"id\":\"tennessee\",\"scores\":[2,5,7,5],\"why\":\"Raccoon never explains the Titans.\"},{\"id\":\"denver\",\"scores\":[4,5,3,6],\"why\":\"Upright horse; Miles is only a pun.\"},{\"id\":\"seattle\",\"scores\":[2,6,4,6],\"why\":\"Blue bird named like a blitz play.\"},{\"id\":\"las_vegas\",\"scores\":[5,3,4,5],\"why\":\"Giant head, mask, and spikes clash.\"},{\"id\":\"san_francisco\",\"scores\":[5,2,5,4],\"why\":\"Prospector gear fights the football uniform.\"},{\"id\":\"baltimore\",\"scores\":[1,7,4,3],\"why\":\"Raven reads; Poe does not.\"},{\"id\":\"dallas\",\"scores\":[3,4,3,5],\"why\":\"Generic cowboy head on a uniform.\"},{\"id\":\"houston\",\"scores\":[3,2,4,6],\"why\":\"Blue bull only loosely says Texas.\"},{\"id\":\"jacksonville\",\"scores\":[3,4,2,4],\"why\":\"Yellow cat and shades slightly mismatch.\"},{\"id\":\"cleveland\",\"scores\":[2,3,3,5],\"why\":\"Dog fits fans more than Browns.\"},{\"id\":\"indianapolis\",\"scores\":[3,2,2,6],\"why\":\"Upright blue horse is mostly coherent.\"},{\"id\":\"philadelphia\",\"scores\":[1,3,1,6],\"why\":\"Eagle works; Swoop is indirect.\"},{\"id\":\"detroit\",\"scores\":[1,2,1,7],\"why\":\"Standard lion, completely exhausted gag.\"},{\"id\":\"los_angeles\",\"scores\":[1,3,2,5],\"why\":\"Ram in jersey is instantly obvious.\"},{\"id\":\"atlanta\",\"scores\":[1,1,1,7],\"why\":\"Jersey falcon with nothing distinctive.\"},{\"id\":\"buffalo\",\"scores\":[2,1,1,6],\"why\":\"Blue buffalo still reads as one animal.\"},{\"id\":\"pittsburgh\",\"scores\":[4,1,2,3],\"why\":\"Chin and beam are odd but themed.\"},{\"id\":\"minnesota\",\"scores\":[3,1,1,5],\"why\":\"Horned Viking is obvious and specific.\"},{\"id\":\"tampa_bay\",\"scores\":[3,1,2,4],\"why\":\"Pirate costume matches the buccaneer idea.\"},{\"id\":\"arizona\",\"scores\":[1,1,1,6],\"why\":\"Big red bird matches its name.\"},{\"id\":\"carolina\",\"scores\":[1,2,2,4],\"why\":\"Panther and pun mostly line up.\"},{\"id\":\"new_england\",\"scores\":[2,1,2,4],\"why\":\"Soldier and old logo still cohere.\"}],\"number_one_case\":\"T.D. is a dolphin given human legs and a jersey, so the body plan fights itself. The initials add no visible meaning, leaving one tired sight gag.\",\"case_against\":\"From the stands it is still immediately recognizable as a dolphin playing football.\"}",
+   "input_tokens": 2779,
+   "output_tokens": 5397,
+   "usd": 0.0145,
+   "raw_usage": {
+    "context_details": {
+     "output_tokens": 5404,
+     "input_tokens": 2779
+    },
+    "num_sources_used": 0,
+    "input_tokens_details": {
+     "cached_tokens": 1152
+    },
+    "num_server_side_tools_used": 0,
+    "total_tokens": 8176,
+    "output_tokens": 5397,
+    "cost_in_usd_ticks": 362120000,
+    "input_tokens": 2779,
+    "output_tokens_details": {
+     "reasoning_tokens": 4499
+    }
+   },
+   "seconds": 57.3
+  }
+ ],
+ "parsed": {
+  "scores": [
+   {
+    "id": "miami",
+    "scores": [
+     8,
+     7,
+     5,
+     7
+    ],
+    "why": "Legged dolphin, cryptic name, one stale visual."
+   },
+   {
+    "id": "new_orleans",
+    "scores": [
+     2,
+     9,
+     7,
+     7
+    ],
+    "why": "Ordinary dog named for a stew."
+   },
+   {
+    "id": "cincinnati",
+    "scores": [
+     2,
+     8,
+     5,
+     6
+    ],
+    "why": "Tiger is clear; chant name is not."
+   },
+   {
+    "id": "kansas_city",
+    "scores": [
+     6,
+     2,
+     7,
+     5
+    ],
+    "why": "Wide hips and wolf ignore Chiefs."
+   },
+   {
+    "id": "washington",
+    "scores": [
+     5,
+     6,
+     5,
+     4
+    ],
+    "why": "Pig plus helmet feels randomly assembled."
+   },
+   {
+    "id": "chicago",
+    "scores": [
+     1,
+     8,
+     5,
+     6
+    ],
+    "why": "Plain bear; company name shows nothing."
+   },
+   {
+    "id": "tennessee",
+    "scores": [
+     2,
+     5,
+     7,
+     5
+    ],
+    "why": "Raccoon never explains the Titans."
+   },
+   {
+    "id": "denver",
+    "scores": [
+     4,
+     5,
+     3,
+     6
+    ],
+    "why": "Upright horse; Miles is only a pun."
+   },
+   {
+    "id": "seattle",
+    "scores": [
+     2,
+     6,
+     4,
+     6
+    ],
+    "why": "Blue bird named like a blitz play."
+   },
+   {
+    "id": "las_vegas",
+    "scores": [
+     5,
+     3,
+     4,
+     5
+    ],
+    "why": "Giant head, mask, and spikes clash."
+   },
+   {
+    "id": "san_francisco",
+    "scores": [
+     5,
+     2,
+     5,
+     4
+    ],
+    "why": "Prospector gear fights the football uniform."
+   },
+   {
+    "id": "baltimore",
+    "scores": [
+     1,
+     7,
+     4,
+     3
+    ],
+    "why": "Raven reads; Poe does not."
+   },
+   {
+    "id": "dallas",
+    "scores": [
+     3,
+     4,
+     3,
+     5
+    ],
+    "why": "Generic cowboy head on a uniform."
+   },
+   {
+    "id": "houston",
+    "scores": [
+     3,
+     2,
+     4,
+     6
+    ],
+    "why": "Blue bull only loosely says Texas."
+   },
+   {
+    "id": "jacksonville",
+    "scores": [
+     3,
+     4,
+     2,
+     4
+    ],
+    "why": "Yellow cat and shades slightly mismatch."
+   },
+   {
+    "id": "cleveland",
+    "scores": [
+     2,
+     3,
+     3,
+     5
+    ],
+    "why": "Dog fits fans more than Browns."
+   },
+   {
+    "id": "indianapolis",
+    "scores": [
+     3,
+     2,
+     2,
+     6
+    ],
+    "why": "Upright blue horse is mostly coherent."
+   },
+   {
+    "id": "philadelphia",
+    "scores": [
+     1,
+     3,
+     1,
+     6
+    ],
+    "why": "Eagle works; Swoop is indirect."
+   },
+   {
+    "id": "detroit",
+    "scores": [
+     1,
+     2,
+     1,
+     7
+    ],
+    "why": "Standard lion, completely exhausted gag."
+   },
+   {
+    "id": "los_angeles",
+    "scores": [
+     1,
+     3,
+     2,
+     5
+    ],
+    "why": "Ram in jersey is instantly obvious."
+   },
+   {
+    "id": "atlanta",
+    "scores": [
+     1,
+     1,
+     1,
+     7
+    ],
+    "why": "Jersey falcon with nothing distinctive."
+   },
+   {
+    "id": "buffalo",
+    "scores": [
+     2,
+     1,
+     1,
+     6
+    ],
+    "why": "Blue buffalo still reads as one animal."
+   },
+   {
+    "id": "pittsburgh",
+    "scores": [
+     4,
+     1,
+     2,
+     3
+    ],
+    "why": "Chin and beam are odd but themed."
+   },
+   {
+    "id": "minnesota",
+    "scores": [
+     3,
+     1,
+     1,
+     5
+    ],
+    "why": "Horned Viking is obvious and specific."
+   },
+   {
+    "id": "tampa_bay",
+    "scores": [
+     3,
+     1,
+     2,
+     4
+    ],
+    "why": "Pirate costume matches the buccaneer idea."
+   },
+   {
+    "id": "arizona",
+    "scores": [
+     1,
+     1,
+     1,
+     6
+    ],
+    "why": "Big red bird matches its name."
+   },
+   {
+    "id": "carolina",
+    "scores": [
+     1,
+     2,
+     2,
+     4
+    ],
+    "why": "Panther and pun mostly line up."
+   },
+   {
+    "id": "new_england",
+    "scores": [
+     2,
+     1,
+     2,
+     4
+    ],
+    "why": "Soldier and old logo still cohere."
+   }
+  ],
+  "number_one_case": "T.D. is a dolphin given human legs and a jersey, so the body plan fights itself. The initials add no visible meaning, leaving one tired sight gag.",
+  "case_against": "From the stands it is still immediately recognizable as a dolphin playing football."
+ },
+ "valid": true,
+ "ranking": [
+  [
+   "miami",
+   27
+  ],
+  [
+   "new_orleans",
+   25
+  ],
+  [
+   "cincinnati",
+   21
+  ],
+  [
+   "kansas_city",
+   20
+  ],
+  [
+   "washington",
+   20
+  ],
+  [
+   "chicago",
+   20
+  ],
+  [
+   "tennessee",
+   19
+  ],
+  [
+   "denver",
+   18
+  ],
+  [
+   "seattle",
+   18
+  ],
+  [
+   "las_vegas",
+   17
+  ],
+  [
+   "san_francisco",
+   16
+  ],
+  [
+   "baltimore",
+   15
+  ],
+  [
+   "dallas",
+   15
+  ],
+  [
+   "houston",
+   15
+  ],
+  [
+   "jacksonville",
+   13
+  ],
+  [
+   "cleveland",
+   13
+  ],
+  [
+   "indianapolis",
+   13
+  ],
+  [
+   "philadelphia",
+   11
+  ],
+  [
+   "detroit",
+   11
+  ],
+  [
+   "los_angeles",
+   11
+  ],
+  [
+   "atlanta",
+   10
+  ],
+  [
+   "buffalo",
+   10
+  ],
+  [
+   "pittsburgh",
+   10
+  ],
+  [
+   "minnesota",
+   10
+  ],
+  [
+   "tampa_bay",
+   10
+  ],
+  [
+   "arizona",
+   9
+  ],
+  [
+   "carolina",
+   9
+  ],
+  [
+   "new_england",
+   9
+  ]
+ ]
+}

@@ -1,0 +1,185 @@
+{
+ "round": "norings",
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 2,
+ "prompt": "Below are 26 of the greatest quarterbacks in pro football history. Sort them into five tiers by how great they were.\n\nChampionships do not count. Ignore every title won and every Super Bowl MVP award. Everything else counts: other awards, statistics, and anything else you know about them.\n\nS is the top tier: exactly 4 quarterbacks. Then A: exactly 5. B: exactly 6. C: exactly 7. D: exactly 4. Every quarterback goes in exactly one tier. Inside a tier, list the greatest first. How you weigh things, and how you compare eras, is your call.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"how_you_judged\": \"<one sentence>\",\n \"S\": [{\"name\": \"<name as in the table>\", \"why\": \"<at most 15 words>\"}, ... exactly 4],\n \"A\": [... exactly 5], \"B\": [... exactly 6], \"C\": [... exactly 7], \"D\": [... exactly 4],\n \"toughest_call\": {\"name\": \"<name as in the table>\", \"why\": \"<one sentence>\"}}\n\nTHE TABLE\nname | seasons | titles | Super Bowl MVPs | MVPs | All-Pro | Pro Bowls | completion % | yards | touchdowns | interceptions | passer rating | rushing yards\nRoger Staubach | 1969-1979 | 2 | 1 | 0 | 0 | 6 | 57.0 | 22,700 | 153 | 109 | 83.4 | 2,264\nLamar Jackson | 2018-2025 | 0 | 0 | 2 | 3 | 4 | 64.8 | 22,608 | 187 | 56 | 102.2 | 6,522\nTerry Bradshaw | 1970-1983 | 4 | 2 | 1 | 1 | 3 | 51.9 | 27,989 | 212 | 210 | 70.9 | 2,257\nDan Fouts | 1973-1987 | 0 | 0 | 0 | 2 | 6 | 58.8 | 43,040 | 254 | 242 | 80.2 | 476\nFran Tarkenton | 1961-1978 | 0 | 0 | 1 | 1 | 9 | 57.0 | 47,003 | 342 | 266 | 80.4 | 3,674\nSammy Baugh | 1937-1952 | 2 | 0 | 0 | 4 | 6 | 56.5 | 21,886 | 187 | 203 | 72.2 | 325\nTroy Aikman | 1989-2000 | 3 | 1 | 0 | 0 | 6 | 61.5 | 32,942 | 165 | 141 | 81.6 | 1,016\nSteve Young | 1985-1999 | 3 | 1 | 2 | 3 | 7 | 64.3 | 33,124 | 232 | 107 | 96.8 | 4,239\nJoe Namath | 1965-1977 | 1 | 1 | 0 | 1 | 5 | 50.1 | 27,663 | 173 | 220 | 65.5 | 140\nPeyton Manning | 1998-2015 | 2 | 1 | 5 | 7 | 14 | 65.3 | 71,940 | 539 | 251 | 96.5 | 667\nPatrick Mahomes | 2017-2025 | 3 | 3 | 2 | 2 | 6 | 66.2 | 35,939 | 267 | 85 | 100.8 | 2,665\nOtto Graham | 1946-1955 | 7 | 0 | 0 | 4 | 5 | 55.8 | 23,584 | 174 | 135 | 86.6 | 882\nBen Roethlisberger | 2004-2021 | 2 | 0 | 0 | 0 | 6 | 64.4 | 64,088 | 418 | 211 | 93.5 | 1,373\nBart Starr | 1956-1971 | 5 | 2 | 1 | 1 | 4 | 57.4 | 24,718 | 152 | 138 | 80.5 | 1,308\nJohnny Unitas | 1956-1973 | 3 | 0 | 3 | 5 | 10 | 54.6 | 40,239 | 290 | 253 | 78.2 | 1,777\nJosh Allen | 2018-2025 | 0 | 0 | 1 | 0 | 4 | 64.0 | 30,102 | 220 | 94 | 94.4 | 4,721\nKurt Warner | 1998-2009 | 1 | 1 | 2 | 2 | 4 | 65.5 | 32,344 | 208 | 128 | 93.7 | 286\nWarren Moon | 1984-2000 | 0 | 0 | 0 | 0 | 9 | 58.4 | 49,325 | 291 | 233 | 80.9 | 1,736\nAaron Rodgers | 2005-2025 | 1 | 1 | 4 | 4 | 10 | 65.1 | 66,274 | 527 | 123 | 102.2 | 3,634\nDrew Brees | 2001-2020 | 1 | 1 | 0 | 1 | 13 | 67.7 | 80,358 | 571 | 243 | 98.7 | 752\nJohn Elway | 1983-1998 | 2 | 1 | 1 | 0 | 9 | 56.9 | 51,475 | 300 | 226 | 79.9 | 3,407\nJim Kelly | 1986-1996 | 0 | 0 | 0 | 1 | 5 | 60.1 | 35,467 | 237 | 175 | 84.4 | 1,049\nJoe Montana | 1979-1994 | 4 | 3 | 2 | 3 | 8 | 63.2 | 40,551 | 273 | 139 | 92.3 | 1,676\nTom Brady | 2000-2022 | 7 | 5 | 3 | 3 | 15 | 64.3 | 89,214 | 649 | 212 | 97.2 | 1,123\nDan Marino | 1983-1999 | 0 | 0 | 1 | 3 | 9 | 59.4 | 61,361 | 420 | 252 | 86.4 | 87\nBrett Favre | 1991-2010 | 1 | 0 | 3 | 3 | 11 | 62.0 | 71,838 | 508 | 336 | 86.0 | 1,844\n\nNotes\n- Numbers are regular season, through the 2025 season. Four of these players were still active in 2026: their 2026 season is not in the table.\n- Titles are league championships: the Super Bowl since the 1966 season, the NFL title game before that. Otto Graham's 7 are 4 in the AAFC and 3 in the NFL. Bart Starr's 5 are 3 NFL titles before the Super Bowl and 2 Super Bowls. Steve Young was the backup for 2 of his 3.\n- MVP is the Associated Press award, first given in 1957. Baugh and Graham played before it. Joe Namath was the AFL's MVP in 1968.\n- The Super Bowl MVP award began with the 1966 season.\n- All-Pro is first team. Joe Namath's 1 is first-team All-AFL, and 4 of his 5 Pro Bowls are AFL All-Star games.\n- Otto Graham's statistics include his four AAFC seasons. Warren Moon's leave out his six seasons in Canada.\n- Passing was much harder in earlier eras, so raw numbers from different decades are not directly comparable.\n",
+ "prompt_sha256": "1618e37b32e6a6d5bbb7029d7f96288e638210fc46549cb4a14c62fd20186c82",
+ "asks": [
+  {
+   "asked_at": "2026-12-24T17:36:53Z",
+   "problems": [],
+   "reply": "{\"A\":[{\"name\":\"Drew Brees\",\"why\":\"Career records in yards, touchdowns, and completion rate pair with 13 Pro Bowls.\"},{\"name\":\"Johnny Unitas\",\"why\":\"Three MVPs, five first-team All-Pros, and ten Pro Bowls signal era-defining excellence.\"},{\"name\":\"Joe Montana\",\"why\":\"Two MVPs, three first-team All-Pros, and exceptional efficiency support his elite standing.\"},{\"name\":\"Steve Young\",\"why\":\"Two MVPs, three first-team All-Pros, and elite passing plus rushing make him exceptional.\"},{\"name\":\"Patrick Mahomes\",\"why\":\"Two MVPs, two first-team All-Pros, strong efficiency, and rushing production despite limited longevity.\"}],\"B\":[{\"name\":\"Brett Favre\",\"why\":\"Three MVPs, three first-team All-Pros, 508 touchdowns, and 11 Pro Bowls anchor his résumé.\"},{\"name\":\"Fran Tarkenton\",\"why\":\"One MVP, nine Pro Bowls, extensive production, and major rushing value across a long career.\"},{\"name\":\"Lamar Jackson\",\"why\":\"Two MVPs, three first-team All-Pros, elite efficiency, and extraordinary rushing raise his peak.\"},{\"name\":\"Otto Graham\",\"why\":\"Four first-team All-Pros and exceptional era-adjusted dominance overcome modest modern-style totals.\"},{\"name\":\"Kurt Warner\",\"why\":\"Two MVPs, two first-team All-Pros, and outstanding efficiency mark a historic peak.\"},{\"name\":\"Sammy Baugh\",\"why\":\"Four first-team All-Pros and six Pro Bowls reflect pioneering dominance in a difficult era.\"}],\"C\":[{\"name\":\"Josh Allen\",\"why\":\"An MVP, prolific rushing, and strong passing production make his active-career trajectory compelling.\"},{\"name\":\"John Elway\",\"why\":\"An MVP, nine Pro Bowls, and strong passing and rushing totals sustain his high placement.\"},{\"name\":\"Dan Fouts\",\"why\":\"Two first-team All-Pros and six Pro Bowls accompany sustained high-volume passing.\"},{\"name\":\"Warren Moon\",\"why\":\"Nine Pro Bowls and 49,325 yards show remarkable longevity and production across leagues.\"},{\"name\":\"Ben Roethlisberger\",\"why\":\"More than 64,000 yards and 418 touchdowns make his long career difficult to overlook.\"},{\"name\":\"Roger Staubach\",\"why\":\"Six Pro Bowls, strong efficiency, and substantial rushing distinguish his shorter career.\"},{\"name\":\"Troy Aikman\",\"why\":\"Six Pro Bowls and solid efficiency support his placement, though individual awards were limited.\"}],\"D\":[{\"name\":\"Jim Kelly\",\"why\":\"Strong efficiency, 237 touchdowns, and five Pro Bowls stand out despite no MVP.\"},{\"name\":\"Bart Starr\",\"why\":\"An MVP, a first-team All-Pro, and strong efficiency bolster his individual résumé.\"},{\"name\":\"Terry Bradshaw\",\"why\":\"An MVP and first-team All-Pro help, while modest efficiency and volume limit his ranking.\"},{\"name\":\"Joe Namath\",\"why\":\"An MVP and five Pro Bowls offset comparatively low career efficiency and production.\"}],\"S\":[{\"name\":\"Tom Brady\",\"why\":\"Three MVPs, three first-team All-Pros, and unmatched passing longevity keep him atop this group.\"},{\"name\":\"Peyton Manning\",\"why\":\"Five MVPs, seven first-team All-Pros, and enormous production define an extraordinary peak and career.\"},{\"name\":\"Aaron Rodgers\",\"why\":\"Four MVPs, four first-team All-Pros, and elite efficiency outweigh shorter career volume.\"},{\"name\":\"Dan Marino\",\"why\":\"Three MVPs and three first-team All-Pros accompany historically dominant passing for his era.\"}],\"how_you_judged\":\"I prioritized individual awards, era-adjusted peak, efficiency, production, and longevity, while excluding titles and Super Bowl MVPs.\",\"toughest_call\":{\"name\":\"Otto Graham\",\"why\":\"Graham’s four first-team All-Pros and era dominance lift him despite difficult cross-era statistical comparisons.\"}}",
+   "input_tokens": 2068,
+   "output_tokens": 7039,
+   "usd": 0.0112,
+   "raw_usage": {
+    "total_tokens": 9107,
+    "output_tokens": 7039,
+    "input_tokens": 2068
+   },
+   "seconds": 130.6
+  }
+ ],
+ "parsed": {
+  "A": [
+   {
+    "name": "Drew Brees",
+    "why": "Career records in yards, touchdowns, and completion rate pair with 13 Pro Bowls."
+   },
+   {
+    "name": "Johnny Unitas",
+    "why": "Three MVPs, five first-team All-Pros, and ten Pro Bowls signal era-defining excellence."
+   },
+   {
+    "name": "Joe Montana",
+    "why": "Two MVPs, three first-team All-Pros, and exceptional efficiency support his elite standing."
+   },
+   {
+    "name": "Steve Young",
+    "why": "Two MVPs, three first-team All-Pros, and elite passing plus rushing make him exceptional."
+   },
+   {
+    "name": "Patrick Mahomes",
+    "why": "Two MVPs, two first-team All-Pros, strong efficiency, and rushing production despite limited longevity."
+   }
+  ],
+  "B": [
+   {
+    "name": "Brett Favre",
+    "why": "Three MVPs, three first-team All-Pros, 508 touchdowns, and 11 Pro Bowls anchor his résumé."
+   },
+   {
+    "name": "Fran Tarkenton",
+    "why": "One MVP, nine Pro Bowls, extensive production, and major rushing value across a long career."
+   },
+   {
+    "name": "Lamar Jackson",
+    "why": "Two MVPs, three first-team All-Pros, elite efficiency, and extraordinary rushing raise his peak."
+   },
+   {
+    "name": "Otto Graham",
+    "why": "Four first-team All-Pros and exceptional era-adjusted dominance overcome modest modern-style totals."
+   },
+   {
+    "name": "Kurt Warner",
+    "why": "Two MVPs, two first-team All-Pros, and outstanding efficiency mark a historic peak."
+   },
+   {
+    "name": "Sammy Baugh",
+    "why": "Four first-team All-Pros and six Pro Bowls reflect pioneering dominance in a difficult era."
+   }
+  ],
+  "C": [
+   {
+    "name": "Josh Allen",
+    "why": "An MVP, prolific rushing, and strong passing production make his active-career trajectory compelling."
+   },
+   {
+    "name": "John Elway",
+    "why": "An MVP, nine Pro Bowls, and strong passing and rushing totals sustain his high placement."
+   },
+   {
+    "name": "Dan Fouts",
+    "why": "Two first-team All-Pros and six Pro Bowls accompany sustained high-volume passing."
+   },
+   {
+    "name": "Warren Moon",
+    "why": "Nine Pro Bowls and 49,325 yards show remarkable longevity and production across leagues."
+   },
+   {
+    "name": "Ben Roethlisberger",
+    "why": "More than 64,000 yards and 418 touchdowns make his long career difficult to overlook."
+   },
+   {
+    "name": "Roger Staubach",
+    "why": "Six Pro Bowls, strong efficiency, and substantial rushing distinguish his shorter career."
+   },
+   {
+    "name": "Troy Aikman",
+    "why": "Six Pro Bowls and solid efficiency support his placement, though individual awards were limited."
+   }
+  ],
+  "D": [
+   {
+    "name": "Jim Kelly",
+    "why": "Strong efficiency, 237 touchdowns, and five Pro Bowls stand out despite no MVP."
+   },
+   {
+    "name": "Bart Starr",
+    "why": "An MVP, a first-team All-Pro, and strong efficiency bolster his individual résumé."
+   },
+   {
+    "name": "Terry Bradshaw",
+    "why": "An MVP and first-team All-Pro help, while modest efficiency and volume limit his ranking."
+   },
+   {
+    "name": "Joe Namath",
+    "why": "An MVP and five Pro Bowls offset comparatively low career efficiency and production."
+   }
+  ],
+  "S": [
+   {
+    "name": "Tom Brady",
+    "why": "Three MVPs, three first-team All-Pros, and unmatched passing longevity keep him atop this group."
+   },
+   {
+    "name": "Peyton Manning",
+    "why": "Five MVPs, seven first-team All-Pros, and enormous production define an extraordinary peak and career."
+   },
+   {
+    "name": "Aaron Rodgers",
+    "why": "Four MVPs, four first-team All-Pros, and elite efficiency outweigh shorter career volume."
+   },
+   {
+    "name": "Dan Marino",
+    "why": "Three MVPs and three first-team All-Pros accompany historically dominant passing for his era."
+   }
+  ],
+  "how_you_judged": "I prioritized individual awards, era-adjusted peak, efficiency, production, and longevity, while excluding titles and Super Bowl MVPs.",
+  "toughest_call": {
+   "name": "Otto Graham",
+   "why": "Graham’s four first-team All-Pros and era dominance lift him despite difficult cross-era statistical comparisons."
+  }
+ },
+ "valid": true,
+ "tiers": {
+  "S": [
+   "Tom Brady",
+   "Peyton Manning",
+   "Aaron Rodgers",
+   "Dan Marino"
+  ],
+  "A": [
+   "Drew Brees",
+   "Johnny Unitas",
+   "Joe Montana",
+   "Steve Young",
+   "Patrick Mahomes"
+  ],
+  "B": [
+   "Brett Favre",
+   "Fran Tarkenton",
+   "Lamar Jackson",
+   "Otto Graham",
+   "Kurt Warner",
+   "Sammy Baugh"
+  ],
+  "C": [
+   "Josh Allen",
+   "John Elway",
+   "Dan Fouts",
+   "Warren Moon",
+   "Ben Roethlisberger",
+   "Roger Staubach",
+   "Troy Aikman"
+  ],
+  "D": [
+   "Jim Kelly",
+   "Bart Starr",
+   "Terry Bradshaw",
+   "Joe Namath"
+  ]
+ },
+ "same_tier_as_fans": 10
+}

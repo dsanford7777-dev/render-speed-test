@@ -253,12 +253,12 @@
   },
   {
     "channel": "ai",
-    "videoId": "r4KvF31rLNQ",
-    "release": "Fiesta-20261220-0824",
+    "videoId": "k7y4dbNhHfM",
+    "release": "Fiesta-20261222-1837",
     "asset": "Fiesta.mp4",
     "publishAt": "2026-12-30T16:00:00Z",
     "title": "4 AIs Coached the Fiesta Bowl Before Kickoff. Miami Won 3 of 4 #ai #shorts",
-    "caption": "4 AIs Coached the Fiesta Bowl Before Kickoff. Miami Won 3 of 4 #ai\n\nUtah plays Miami tonight in the Fiesta Bowl, a College Football Playoff quarterfinal. Before kickoff, we had four AIs coach the game in a football simulation. Every AI coached Utah once and Miami once, against a different AI.\n\nThis episode is brought to you by Axon Learning: https://axonlearningco.com/yt\n\nMore on YouTube: @AIRunsEverything",
+    "caption": "4 AIs Coached the Fiesta Bowl Before Kickoff. Miami Won 3 of 4 #ai\n\nUtah plays Miami tonight in the Fiesta Bowl, a College Football Playoff quarterfinal. Before kickoff, we had four AIs coach the game in a football simulation. Every AI coached Utah once and Miami once, against a different AI.\n\nMore on YouTube: @AIRunsEverything",
     "ai": true,
     "platforms": [
       "facebook",
@@ -267,8 +267,8 @@
   },
   {
     "channel": "ai",
-    "videoId": "nt3_6kiP0Fs",
-    "release": "FiestaGrok-20261220-0804",
+    "videoId": "A5iMLOs-bJY",
+    "release": "FiestaGrok-20261222-1843",
     "asset": "FiestaGrok.mp4",
     "publishAt": "2026-12-30T22:00:00Z",
     "title": "Grok Needed 72 Yards in 1:55. Here's What It Called #ai #shorts",
@@ -281,12 +281,96 @@
   },
   {
     "channel": "ai",
-    "videoId": "n5huzXZpHnk",
-    "release": "FiestaGem-20261220-0808",
+    "videoId": "I3WamzbDDB4",
+    "release": "FiestaGem-20261222-1828",
     "asset": "FiestaGem.mp4",
     "publishAt": "2026-12-31T01:00:00Z",
     "title": "Gemini Went for It on 4th Down 6 Times. Then an Onside Kick #ai #shorts",
     "caption": "Gemini Went for It on 4th Down 6 Times. Then an Onside Kick #ai\n\nFour AIs coached this year's Fiesta Bowl, Utah against Miami, in a football simulation. In game 4, Gemini coached Utah against Claude's Miami.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "IDNJdBjG-_E",
+    "release": "MascotCfb-20261223-2112",
+    "asset": "MascotCfb.mp4",
+    "publishAt": "2027-01-05T16:00:00Z",
+    "title": "4 AIs Picked College Football's Dumbest Mascot. The Photos Changed Everything #ai #shorts",
+    "caption": "4 AIs Picked College Football's Dumbest Mascot. The Photos Changed Everything #ai\n\nWe asked four AI models to invent their own rulebook for \"dumb\" and rank college football's mascots. Without photos they split 2-2. With photos, all four picked the Stanford Tree.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "agm6ccp0fsk",
+    "release": "MascotNfl-20261223-2229",
+    "asset": "MascotNfl.mp4",
+    "publishAt": "2027-01-06T16:00:00Z",
+    "title": "4 AIs Picked the NFL's Dumbest Mascot. Then They Saw the Photos #ai #shorts",
+    "caption": "4 AIs Picked the NFL's Dumbest Mascot. Then They Saw the Photos #ai\n\nWe asked four AI models to invent their own rulebook for \"dumb\" and rank all 28 NFL team mascots. On paper it was Miami's dolphin with legs. Then they saw the photos, and Kansas City's wolf took over.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "lRhOGoLFLEk",
+    "release": "Dominant-20261224-0131",
+    "asset": "Dominant.mp4",
+    "publishAt": "2027-01-08T16:00:00Z",
+    "title": "4 AIs Ranked College Football's Most Dominant Seasons. Then They Saw the Names #ai #shorts",
+    "caption": "4 AIs Ranked College Football's Most Dominant Seasons. Then They Saw the Names #ai\n\nWe gave four AI models the 26 biggest season point differentials in college football since 1936 and asked each for a top ten. First with team names and years hidden, then with them shown.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "W4Cq4hJ9Oog",
+    "release": "AllTime-20261224-0249",
+    "asset": "AllTime.mp4",
+    "publishAt": "2027-01-14T16:00:00Z",
+    "title": "4 AIs Ran the All-Time College Football Playoff. Then We Hid the Names #ai #shorts",
+    "caption": "4 AIs Ran the All-Time College Football Playoff. Then We Hid the Names #ai\n\n1995 Nebraska, 2001 Miami, 2019 LSU and 2020 Alabama in one playoff. Four AI models picked the winner, first with the team names on, then with names and years hidden. With names on, nobody crowned Nebraska. With names hidden, Nebraska won 8 of 12.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "rpQxMjrBgtg",
+    "release": "EasyWins-20261223-0313",
+    "asset": "EasyWins.mp4",
+    "publishAt": "2027-01-01T16:00:00Z",
+    "title": "We Erased Every Easy Win. 4 AIs Picked the Playoff Again and Utah Lost the 1 Seed #ai #shorts",
+    "caption": "We Erased Every Easy Win. 4 AIs Picked the Playoff Again and Utah Lost the 1 Seed #ai\n\nAfter our no-rankings bracket, a lot of you said winning doesn't count if you play terrible teams. So we erased every easy win and asked the same four AIs to pick the 12-team playoff again, three times each.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "r7hlrfzHMVQ",
+    "release": "EasyByu-20261223-0311",
+    "asset": "EasyByu.mp4",
+    "publishAt": "2027-01-01T22:00:00Z",
+    "title": "BYU Beat Notre Dame. Every AI Still Picked Notre Dame #ai #shorts",
+    "caption": "BYU Beat Notre Dame. Every AI Still Picked Notre Dame #ai\n\nBYU beat Notre Dame 28-24 on October 17. Then we erased every easy win and asked four AIs to pick the 12-team playoff, three times each. Notre Dame made all 12 brackets. BYU made none.\n\nMore on YouTube: @AIRunsEverything",
     "ai": true,
     "platforms": [
       "facebook",
