@@ -41,6 +41,11 @@ if os.path.isfile(os.path.join(folder, "hires.json")):     # the coaching hires 
     import hires
     hires.write_pack(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "relegation.json")):  # NFL relegation: its questions are printed by relegation.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import relegation
+    relegation.write_pack(folder)
+    sys.exit()
 if os.path.isfile(os.path.join(folder, "uniforms.json")):    # the iconic-uniform experiment: its questions are printed by uniforms.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import uniforms
@@ -50,6 +55,11 @@ if os.path.isfile(os.path.join(folder, "alltime.json")):     # the all-time four
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import alltime
     alltime.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "quarterbacks.csv")):     # the quarterback tier list: its table is printed by qbtiers.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import qbtiers
+    qbtiers.write_pack(folder)
     sys.exit(0)
 if os.path.isfile(os.path.join(folder, "seasons.csv")):     # the most-dominant-season ranking: its tables are printed by dominant.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
