@@ -806,6 +806,21 @@
     "strip": "THEN WE HID THE NAMES",
     "theme": "football"
   },
+  "QbTiers": {
+    "kicker": "NFL · 4 AIs",
+    "lines": [
+      [
+        "GREATEST",
+        "w"
+      ],
+      [
+        "QB EVER",
+        "y"
+      ]
+    ],
+    "strip": "THEN RINGS DIDN'T COUNT",
+    "theme": "football"
+  },
   "Dominant": {
     "kicker": "COLLEGE FOOTBALL · 4 AIs",
     "lines": [
