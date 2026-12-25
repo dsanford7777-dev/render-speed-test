@@ -882,5 +882,30 @@
       0.5,
       0.45
     ]
+  },
+  "Uniforms": {
+    "kicker": "COLLEGE FOOTBALL · 4 AIs",
+    "lines": [
+      [
+        "MOST ICONIC",
+        "w"
+      ],
+      [
+        "UNIFORMS",
+        "y"
+      ]
+    ],
+    "strip": "OHIO STATE FINISHED 4TH",
+    "theme": "football",
+    "zoom": 1,
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "at": [
+      0.5,
+      0.5
+    ],
+    "strip_y": 1640
   }
 }
