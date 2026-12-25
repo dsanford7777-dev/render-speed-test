@@ -404,5 +404,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "oo42YPHELdw",
+    "release": "QbTiers-20261224-1914",
+    "asset": "QbTiers.mp4",
+    "publishAt": "2027-01-15T16:00:00Z",
+    "title": "4 AIs Ranked the 26 Greatest QBs. Then Championships Didn't Count #ai #nfl #shorts",
+    "caption": "4 AIs Ranked the 26 Greatest QBs. Then Championships Didn't Count #ai #nfl\n\nFour AI models sorted 26 of the greatest NFL quarterbacks into tiers. Then they did it again with championships not counting. Aaron Rodgers went to the top tier all 12 times. Joe Montana stayed there once.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
