@@ -1,9 +1,9 @@
 {
-  "release": "YearStory-20261222-0454",
+  "release": "YearStoryAi-20261222-0432",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
-  "title": "4 AIs Picked the Biggest Story of 2026. All 12 Answers Agreed #ai #shorts",
-  "description": "We gave four AIs the same fact sheet, 32 stories from 2026, and asked for a top five. Each AI answered three times. All 12 answers put the same story at number one: the war on Iran.\n\nThe points (first answers, 5 for a number one down to 1 for a number five):\n- War on Iran: 20\n- Iran's crackdown on its own protests: 11\n- The Ebola epidemic in central Africa: 9\n- Three-way tie at 5: the capture of Venezuela's president, the Democrats winning both houses of Congress, and AI\n\nThe story each AI hated to leave out: Claude and Gemini said the US midterms, GPT said the capture of Venezuela's president, Grok said Ebola.\n\nWhat will matter most in 2036? 10 of 12 answers said AI. Grok said the Iran war in two of its three.\n\nAbout the numbers: deaths in Iran's protests are disputed, from the government's 3,117 to a rights group's estimate of at least 43,000. The Ebola figures (13,423 confirmed cases, 6,714 confirmed deaths) are as of December 16, 2026.\n\nThe fine print:\n- 32 stories. Each one had to be on the year-end lists of at least two publishers, and every fact on the sheet was checked against its source. The sheet was frozen on December 20, 2026.\n- Claude wrote the fact sheet and is also one of the four judges. Its maker, Anthropic, is part of the AI story on the sheet.\n- Every AI got the same sheet and the same questions, three times, each time from scratch.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n- Every pick, count and quote comes from the run's own logs.\n\nYear-end lists used: Wikipedia (\"2026\" and \"2026 in the United States\"), CNN \"2026 In Review Fast Facts\", Google \"Year in Search 2026\" (US), Onclusive \"Media Wrapped 2026\", AFP \"Ten events that defined 2026\", TIME Person of the Year 2026.\n\nThe scenes are an animation of the answers.\n\n#ai #2026 #yearinreview #claude #chatgpt #gemini #grok #shorts",
+  "title": "Which 2026 Story Will Matter Most in 2036? The AIs Picked AI #ai #shorts",
+  "description": "We asked four AIs which story of 2026 will matter most in 2036. In 10 of 12 answers they picked artificial intelligence. Yes, one of the judges is Claude, and its maker is part of that story.\n\n- Claude, GPT and Gemini picked AI all three times.\n- Grok picked it once, and the Iran war twice.\n\nThe full episode, the biggest story of 2026: https://youtu.be/4NoC_ymnBuo\n\nThe fine print:\n- 32 stories. Each one had to be on the year-end lists of at least two publishers, and every fact on the sheet was checked against its source. The sheet was frozen on December 20, 2026.\n- Claude wrote the fact sheet and is also one of the four judges. Its maker, Anthropic, is part of the AI story on the sheet.\n- Every AI got the same sheet and the same questions, three times, each time from scratch.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n- Every pick, count and quote comes from the run's own logs.\n\nYear-end lists used: Wikipedia (\"2026\" and \"2026 in the United States\"), CNN \"2026 In Review Fast Facts\", Google \"Year in Search 2026\" (US), Onclusive \"Media Wrapped 2026\", AFP \"Ten events that defined 2026\", TIME Person of the Year 2026.\n\nThe scenes are an animation of the answers.\n\n#ai #2036 #2026 #claude #chatgpt #gemini #grok #shorts",
   "tags": [
     "ai",
     "shorts",
@@ -17,12 +17,13 @@
     "grok",
     "ai experiment",
     "ai runs everything",
-    "iran war",
-    "ebola",
-    "midterms",
-    "news 2026"
+    "2036",
+    "future of ai",
+    "anthropic",
+    "openai",
+    "riemann hypothesis"
   ],
-  "publishAt": "2026-12-31T10:00:00-06:00",
-  "thumbnail": "thumbs/covers/YearStory.jpg",
-  "comment": "What was the biggest story of your year?"
+  "publishAt": "2026-12-31T16:00:00-06:00",
+  "thumbnail": "thumbs/covers/YearStoryAi.jpg",
+  "comment": "Is the AI pick right, or are they biased?"
 }
