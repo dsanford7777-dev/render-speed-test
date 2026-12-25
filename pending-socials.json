@@ -418,5 +418,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "UYe-AMG8lzA",
+    "release": "YearStoryAi-20261222-0432",
+    "asset": "YearStoryAi.mp4",
+    "publishAt": "2026-12-31T22:00:00Z",
+    "title": "Which 2026 Story Will Matter Most in 2036? The AIs Picked AI #ai #shorts",
+    "caption": "Which 2026 Story Will Matter Most in 2036? The AIs Picked AI #ai\n\nWe asked four AIs which story of 2026 will matter most in 2036. In 10 of 12 answers they picked artificial intelligence. Yes, one of the judges is Claude, and its maker is part of that story.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
