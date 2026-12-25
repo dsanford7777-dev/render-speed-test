@@ -390,5 +390,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "4NoC_ymnBuo",
+    "release": "YearStory-20261222-0454",
+    "asset": "YearStory.mp4",
+    "publishAt": "2026-12-31T16:00:00Z",
+    "title": "4 AIs Picked the Biggest Story of 2026. All 12 Answers Agreed #ai #shorts",
+    "caption": "4 AIs Picked the Biggest Story of 2026. All 12 Answers Agreed #ai\n\nWe gave four AIs the same fact sheet, 32 stories from 2026, and asked for a top five. Each AI answered three times. All 12 answers put the same story at number one: the war on Iran.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
