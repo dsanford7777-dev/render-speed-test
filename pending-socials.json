@@ -432,5 +432,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "Rtq70qzq4RU",
+    "release": "YearStoryCut-20261222-0433",
+    "asset": "YearStoryCut.mp4",
+    "publishAt": "2027-01-01T01:00:00Z",
+    "title": "We Asked 4 AIs Which 2026 Story Doesn't Belong. Sorry, Knicks Fans #ai #shorts",
+    "caption": "We Asked 4 AIs Which 2026 Story Doesn't Belong. Sorry, Knicks Fans #ai\n\nEvery story on this list made the year-end lists of at least two publishers. Then we asked four AIs which one least belongs. Each AI answered three times.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]

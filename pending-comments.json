@@ -215,5 +215,12 @@
     "release": "YearStoryAi-20261222-0432",
     "publishAt": "2026-12-31T22:00:00Z",
     "comment": "Is the AI pick right, or are they biased?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "Rtq70qzq4RU",
+    "release": "YearStoryCut-20261222-0433",
+    "publishAt": "2027-01-01T01:00:00Z",
+    "comment": "Which story would you cut?"
   }
 ]
