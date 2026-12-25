@@ -29,13 +29,6 @@
   },
   {
     "channel": "shorts",
-    "videoId": "Scfj52aGYa8",
-    "release": "Virginia-20261221-1152",
-    "publishAt": "2026-12-25T16:00:00Z",
-    "comment": "Merry Christmas! What's the one thing your family would never sell?"
-  },
-  {
-    "channel": "shorts",
     "videoId": "fG66T1yVKMk",
     "release": "Plymouth-20261221-1526",
     "publishAt": "2026-12-26T16:00:00Z",
@@ -47,20 +40,6 @@
     "release": "Tybee-20261221-1410",
     "publishAt": "2026-12-27T16:00:00Z",
     "comment": "Should they dig it up, or leave it alone?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "gbk5ztVfKoU",
-    "release": "TruceWebb-20261222-0128-mix",
-    "publishAt": "2026-12-24T22:00:00Z",
-    "comment": "Which one was wrong?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "dSDAlR9KXkg",
-    "release": "TruceHale-20261222-0129-mix",
-    "publishAt": "2026-12-25T01:00:00Z",
-    "comment": "Which time was he right?"
   },
   {
     "channel": "ai",
@@ -82,13 +61,6 @@
     "release": "MtlMayor-20261222-0203-mix",
     "publishAt": "2026-12-27T01:00:00Z",
     "comment": "Dedication or bad planning?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "Va9oEpr0XqQ",
-    "release": "Crossing-20261222-0207-nospot",
-    "publishAt": "2026-12-25T16:00:00Z",
-    "comment": "Would you have crossed?"
   },
   {
     "channel": "ai",
