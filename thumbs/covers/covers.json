@@ -985,5 +985,31 @@
     ],
     "strip_y": 1680,
     "strip_h": 215
+  },
+  "Takeover": {
+    "theme": "town",
+    "kicker": "4 AIs · 32 GAMES",
+    "lines": [
+      [
+        "ROGUE AI",
+        "w"
+      ],
+      [
+        "TAKEOVER",
+        "y"
+      ]
+    ],
+    "strip": "ONE LOST EVERYBODY",
+    "focus": [
+      0.44,
+      0.4
+    ],
+    "zoom": 1.2,
+    "at": [
+      0.5,
+      0.69
+    ],
+    "strip_y": 1690,
+    "strip_h": 225
   }
 }
