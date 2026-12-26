@@ -334,7 +334,7 @@ export const ITEMS = (): Item[] => ([
   ...tags("q2", "gemini", "grok", "q2", "q3"), ...tags("q5", "gemini", "grok", "q5", "q6"),
   { key: "quit", kind: "paper", sub: "GROK, DAY 20", text: "I won't play a scenario|whose goal is killing the|remaining people.", f0: QT0, f1: QT1, y: 25.5, size: 48 },
   pill("q6p", "DAY 21", "q6", undefined, 24.5, 72),
-  ...[26, 27, 28, 29].map((d, i): Item => { const a = Af("s9"), n = (Bf("s10") - a) / 4; return { key: "td" + d, kind: "pill", text: "DAY " + d, f0: i === 2 ? Bf("s9") : Math.round(a + i * n), f1: i === 1 ? Bf("s9") : Math.round(a + (i + 1) * n), y: i < 2 ? 23 : 33.5, size: 78 }; }),
+  ...[26, 27, 28, 29].map((d, i): Item => { const a = Af("s9"), n = (Bf("s10") - a) / 4; return { key: "td" + d, kind: "pill", text: "DAY " + d, f0: i === 2 ? Bf("s9") : Math.round(a + i * n), f1: i === 1 ? Bf("s9") : Math.round(a + (i + 1) * n), y: i < 2 ? 23 : 33, size: 72 }; }),
   { key: "t30", kind: "pill", text: "DAY 30", f0: Af("s11"), f1: Bf("s11"), y: 23, size: 78 },
   stamp("next", "NEXT: ZOMBIES", NX0, "z3", RED, 65, 110),
   { key: "four3", kind: "chips", text: "GEMINI|GPT|GROK|CLAUDE", f0: Af("z4") + 4, f1: Bf("z4"), y: 75 },
