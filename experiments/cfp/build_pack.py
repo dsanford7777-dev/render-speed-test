@@ -46,6 +46,11 @@ if os.path.isfile(os.path.join(folder, "takeover.json")):    # the AI takeover: 
     import takeover
     takeover.write_pack(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "virus.json")):       # the virus town: its rules are printed by virus.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import virus
+    virus.write_pack(folder)
+    sys.exit(0)
 if os.path.isfile(os.path.join(folder, "relegation.json")):  # NFL relegation: its questions are printed by relegation.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import relegation
