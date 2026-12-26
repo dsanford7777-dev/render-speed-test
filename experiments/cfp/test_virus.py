@@ -77,6 +77,9 @@ def test_bad_answers_keep_yesterdays_decision_and_replay():
         E = [json.loads(x) for x in open(os.path.join(d, "g.jsonl"))]
         assert c.n == 2 and E[1]["yesterday_stood"] and E[1]["town"] == "limited" and not E[2]["yesterday_stood"]
         assert V.replay(P, "q", False, os.path.join(d, "g.jsonl")) == r
+        # a town cut off after day 5 goes on to the same end
+        assert V.play(Ctx(), B, P, ("kie", "m"), "q", False, "h", d, E[:5]) == r
+        assert open(os.path.join(d, "h.jsonl")).read() == open(os.path.join(d, "g.jsonl")).read()
 
 
 def test_pack_is_current():

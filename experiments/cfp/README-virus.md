@@ -11,6 +11,8 @@ Round 2 plays the same three outbreaks with lockdowns banned. 4 AIs x 3 outbreak
   anything was played on them and were not used for tuning.
 - `virus-2027/virus.json`: the town's numbers, seeds and cost limit. `data-pack.md`: exactly what a mayor reads.
 - An unusable answer is asked for once more, then yesterday's decisions stand and the day is marked `yesterday_stood`.
+- A run that is cut off can go on: add `"resume_from": "virus-1"` to `virus.json` and use a new run name. Saved days are replayed without a
+  call and the money already spent counts toward the same limit.
 
 ## The gate before the paid run (fixed first, Dec 26 2026)
 

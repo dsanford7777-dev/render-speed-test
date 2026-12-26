@@ -269,13 +269,20 @@ def first_morning(P):
 
 # ------------------------------------------------------------------ the run
 
-def play(ctx, B, P, spec, seed, ban, name, out):
+def play(ctx, B, P, spec, seed, ban, name, out, done=()):
     """One mayor, one outbreak. An answer that can't be used is asked for once more; after that yesterday's decisions
-    stand (open, trucks in, no testing on day 1) and the day is marked."""
+    stand (open, trucks in, no testing on day 1) and the day is marked. done: this town's saved days from a run that was
+    cut off; they are played again as they were, without a call, and the town goes on from there."""
     t, note, last = Town(P, seed, ban), "", M()
     static = rules(P, ban)
     rng = random.Random(f"fake:{name}:{seed}")
     with open(os.path.join(out, name + ".jsonl"), "w", encoding="utf-8") as f:
+        for e in done:
+            t.begin()
+            if any(e[k] != v for k, v in t.step(e["move"]).items()):
+                raise SystemExit(f"{name}: the saved days do not replay")
+            f.write(json.dumps(e, ensure_ascii=False) + "\n")
+            note, last = e["note"], e["move"]
         while t.begin():
             prompt = static + "\n\n" + report(t, note)
             move = problem = d = None
@@ -350,9 +357,20 @@ def run(a, B):
         summ.update({"usd_total": round(ctx.usd, 4), "model_calls": ctx.calls, "unusable_answers": dict(ctx.unusable)})
         json.dump(summ, open(os.path.join(a.out, "summary.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 
+    old = os.path.join(HERE, "..", "runs", cfg["resume_from"]) if cfg.get("resume_from") and not a.dry_run else None
+    if old:                                      # go on with a run that was cut off: same rules, same cost limit for both parts
+        prev = json.load(open(os.path.join(old, "summary.json"), encoding="utf-8"))
+        if prev["completed"] or prev["rules_sha256"] != summ["rules_sha256"] or prev["town"] != P or prev["seeds"] != seeds:
+            sys.exit("resume_from names a run that finished or had other rules")
+        ctx.usd, summ["resumed_from"] = prev["usd_total"], cfg["resume_from"]
+
+    def saved(g):
+        p = old and os.path.join(old, key(g) + ".jsonl")
+        return [json.loads(x) for x in open(p, encoding="utf-8")] if p and os.path.isfile(p) else ()
+
     def one(g):
         try:
-            return play(ctx, B, P, g[0], g[2], g[3], key(g), a.out)
+            return play(ctx, B, P, g[0], g[2], g[3], key(g), a.out, saved(g))
         except B.ProviderError as e:
             return {"stopped": str(e)[:400]}
 
