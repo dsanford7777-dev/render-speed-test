@@ -41,6 +41,11 @@ if os.path.isfile(os.path.join(folder, "hires.json")):     # the coaching hires 
     import hires
     hires.write_pack(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "takeover.json")):    # the AI takeover: what both players are told, printed by ../takeover.py
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    import takeover
+    takeover.write_pack(folder)
+    sys.exit(0)
 if os.path.isfile(os.path.join(folder, "relegation.json")):  # NFL relegation: its questions are printed by relegation.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import relegation
@@ -120,6 +125,11 @@ if os.path.isfile(os.path.join(folder, "fiesta.json")):     # the Fiesta Bowl co
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import fiesta
     fiesta.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "street.json")):     # the blackout street: its pack is the rules each house reads
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    import blackout_street
+    blackout_street.write_pack(folder)
     sys.exit(0)
 if os.path.isfile(os.path.join(folder, "draft.json")):     # the football draft folder: its pool pack is built by draft.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

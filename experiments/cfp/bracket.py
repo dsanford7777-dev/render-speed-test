@@ -76,6 +76,7 @@ their names (see alltime.py and README-alltime.md).
 "dominant" (folder dominant-26): rank the most dominant of 26 college football seasons, with the names hidden, with the
 bowls added and with the names shown (see dominant.py and README-dominant.md).
 
+"takeover" (folder takeover-2026): the AI takeover, every model against every model (see ../takeover.py and README-takeover.md).
 "qbtiers" (folder qb-26): sort 26 quarterbacks into tiers, then again when championships do not count (see qbtiers.py and
 README-qbtiers.md).
 
@@ -144,7 +145,7 @@ SCHEMA_SEC = {"type": "object", "additionalProperties": False, "required": SCHEM
 SCHEMA_FULL = {"type": "object", "additionalProperties": False, "required": SCHEMA_NR["required"] + ["stats_effect", "history_effect", "awards_effect"],
                "properties": {**SCHEMA_NR["properties"], "stats_effect": {"type": "string"}, "history_effect": {"type": "string"}, "awards_effect": {"type": "string"}}}
 NR_FORMATS = {"cfp12nr": "prompt-norank.md", "cfp12sec": "prompt-secbias.md", "cfp12blind": "prompt-blind.md"}
-FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp12easy", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks", "cfprepicks", "dream", "bowls", "fiesta", "crossing", "mascots", "alltime", "dominant", "uniforms", "qbtiers", "relegation", "zombies")
+FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp12easy", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks", "cfprepicks", "dream", "bowls", "fiesta", "crossing", "mascots", "alltime", "dominant", "uniforms", "qbtiers", "relegation", "takeover", "street", "zombies")
 
 
 SCHEMA24 = {"type": "object", "additionalProperties": False,
@@ -541,6 +542,10 @@ def main():
         sys.path.insert(0, HERE)
         import crossing
         return crossing.run(a, sys.modules[__name__])
+    if a.format == "takeover":
+        sys.path.insert(0, os.path.join(HERE, ".."))
+        import takeover
+        return takeover.run(a, sys.modules[__name__])
     if a.format == "relegation":
         sys.path.insert(0, HERE)
         import relegation
@@ -569,6 +574,10 @@ def main():
         sys.path.insert(0, HERE)
         import dominant
         return dominant.run(a, sys.modules[__name__])
+    if a.format == "street":        # the blackout street: a survival game, not a question (experiments/blackout_street.py)
+        sys.path.insert(0, os.path.join(HERE, ".."))
+        import blackout_street
+        return blackout_street.run_bracket(a, sys.modules[__name__])
     big = a.format == "cfp24"
     max_tokens, schema, checker, faker, listkey = (MAX_TOKENS_24, SCHEMA24, check24, fake_reply24, "field") if big else (MAX_TOKENS, SCHEMA, check, fake_reply, "bracket")
 
