@@ -73,6 +73,7 @@ import { OldMan, OLDMAN_FRAMES } from "./videos/oldman/OldMan";
 import { Cfp, CFP_FRAMES } from "./videos/cfp/Cfp";
 import { LooksSheet, LOOKS_SHEET_FRAMES } from "./videos/looks/LooksSheet";
 import { FootballPreview, FOOTBALL_PREVIEW_FRAMES } from "./videos/football/FootballPreview";
+import { Zombies, ZOMBIES_FRAMES } from "./videos/zombies/Zombies";
 import { YearStory, YEARSTORY_FRAMES } from "./videos/yearstory/YearStory";
 import { YearStoryAi, YEARSTORYAI_FRAMES } from "./videos/yearstoryai/YearStoryAi";
 import { YearStoryCut, YEARSTORYCUT_FRAMES } from "./videos/yearstorycut/YearStoryCut";
@@ -210,6 +211,7 @@ const BlimpPadded = padded(Blimp);
 const OldManPadded = padded(OldMan);
 const CfpPadded = padded(Cfp);
 const FootballPreviewPadded = padded(FootballPreview);
+const ZombiesPadded = padded(Zombies);
 const YearStoryPadded = padded(YearStory);
 const YearStoryAiPadded = padded(YearStoryAi);
 const YearStoryCutPadded = padded(YearStoryCut);
@@ -549,6 +551,8 @@ export const Root: React.FC = () => (<>
   <Composition id="CtyGrokPadded" component={CtyGrokPadded} durationInFrames={CTYGROK_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="CtyGem" component={CtyGem} durationInFrames={CTYGEM_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="CtyGemPadded" component={CtyGemPadded} durationInFrames={CTYGEM_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Zombies" component={Zombies} durationInFrames={ZOMBIES_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ZombiesPadded" component={ZombiesPadded} durationInFrames={ZOMBIES_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="YearStory" component={YearStory} durationInFrames={YEARSTORY_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="YearStoryPadded" component={YearStoryPadded} durationInFrames={YEARSTORY_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="YearStoryAi" component={YearStoryAi} durationInFrames={YEARSTORYAI_FRAMES} fps={30} width={1080} height={1920} />
