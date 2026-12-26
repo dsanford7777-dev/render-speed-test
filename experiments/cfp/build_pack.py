@@ -41,6 +41,11 @@ if os.path.isfile(os.path.join(folder, "hires.json")):     # the coaching hires 
     import hires
     hires.write_pack(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "takeover.json")):    # the AI takeover: what both players are told, printed by ../takeover.py
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    import takeover
+    takeover.write_pack(folder)
+    sys.exit(0)
 if os.path.isfile(os.path.join(folder, "relegation.json")):  # NFL relegation: its questions are printed by relegation.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import relegation
