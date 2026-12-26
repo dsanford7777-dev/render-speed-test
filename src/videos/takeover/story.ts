@@ -128,7 +128,7 @@ const drone = (s: ShotDef, f: number, d: Place, xx: X = {}, side = 1): St3 => { 
 /** the radio on its crate in front of a place */
 const RAD = (d: Place): V3 => [px(d), 0, 9.0];
 const radio = (s: ShotDef, f: number, d: Place, who: string[], expr: Expr = "nervous", xx: X = {}, side = 1, ly = 0.8): St3 => { const r = RAD(d), n = who.length, ps = who.map((w, i) => { const sd = i % 2 ? -1 : 1, k = Math.floor(i / 2); return P(w, [r[0] + sd * (0.98 - 0.42 * k), 0, r[2] + 0.35 + 1.0 * k], expr, -sd * 0.6); }); void n;
-  return { light: "night", dof: 0.2, focus: add(r, 0, 1, 0), radio: r, people: ps, cam: mv(s, f, { pos: add(r, 0.9 * side, 1.75, -6.6), look: add(r, 0, ly, 0.2), fov: 44, roll: 0.04 * side }, { pos: add(r, 0.2 * side, 1.7, -6.0), look: add(r, 0, ly, 0.2), fov: 44, roll: 0 }), subjects: [["the radio", add(r, 0, 0.95, -0.2), 0.3], ...subj(ps)], ...xx }; };
+  return { light: "night", dof: 0.2, focus: add(r, 0, 1, 0), radio: r, people: ps, cam: mv(s, f, { pos: add(r, 0.9 * side, 1.75, -7.1), look: add(r, 0, ly, 0.2), fov: 44, roll: 0.04 * side }, { pos: add(r, 0.2 * side, 1.7, -6.6), look: add(r, 0, ly, 0.2), fov: 44, roll: 0 }), subjects: [["the radio", add(r, 0, 0.95, -0.2), 0.3], ...subj(ps)], ...xx }; };
 /** a line of people walking along the street (dir +1 = toward +x, screen left), the camera going with them */
 const walk = (s: ShotDef, f: number, x0: number, who: string[], dir: 1 | -1, expr: Expr, xx: X = {}, carry = false): St3 => { const v = 0.052, x = x0 + dir * v * (f - s.a), z = 8.6, ps = who.map((w, i) => { const p: V3 = [x - dir * (i - (who.length - 1) / 2) * 1.05, 0, z + 0.35 * (i % 2)]; return P(w, p, expr, 0, { side: { phase: ((f * 0.034 + i * 0.37) % 1 + 1) % 1, mirror: dir < 0, ...(carry ? { carry: add(p, dir * 0.42, 1.0, -0.15) } : {}) } }); });
   return { light: "day", dof: 0.15, focus: [x, 1.2, z], people: ps, cards: carry ? ps.map((q) => ({ kind: "meal" as const, p: add(q.p, dir * 0.46, 1.13, -0.2), spin: 0, s: 1.15 })) : [], cam: mv(s, f, { pos: [x + dir * 1.2, 1.7, z - 9.0], look: [x, 0.95, z], fov: 46, roll: 0.02 }, { pos: [x + dir * 0.4, 1.7, z - 8.5], look: [x, 0.95, z], fov: 46, roll: -0.01 }), subjects: ps.map((q) => [q.who, head(q.p), 0.35] as [string, V3, number]), ...xx }; };
@@ -138,7 +138,7 @@ const strike = (s: ShotDef, f: number, d: Place, f0: number, xx: X = {}, side = 
 /** the platform. BEN: on its bench; STD: standing beside a pillar */
 const BEN: V3 = [TUN.x, TUN.y + 0.45, TUN.back - 1.02], STD: V3 = [TUN.x + 4.9, TUN.y, 8.6];
 const tunnel = (s: ShotDef, f: number, side = 1, wide = true, xx: X = {}): St3 => ({ light: "tunnel", dof: 0, focus: add(BEN, 0, 1, 0), people: [P("tom", BEN, "weary", 0, { mode: "sit", seated: true, air: true })],
-  cam: wide ? mv(s, f, { pos: [TUN.x + 3.2 * side, TUN.y + 2.1, 0.4], look: add(BEN, 0, 0.45, -1), fov: 46, roll: 0.03 * side }, { pos: [TUN.x + 1.4 * side, TUN.y + 1.9, 1.4], look: add(BEN, 0, 0.45, -1), fov: 46, roll: 0 }) : mv(s, f, { pos: add(BEN, 0.9 * side, 1.35, -4.6), look: add(BEN, 0, 0.45, 0), fov: 44, roll: 0.03 * side }, { pos: add(BEN, 0.2 * side, 1.3, -4.1), look: add(BEN, 0, 0.45, 0), fov: 44, roll: 0 }), ...xx });
+  cam: wide ? mv(s, f, { pos: [TUN.x + 3.2 * side, TUN.y + 2.1, 0.4], look: add(BEN, 0, 0.45, -1), fov: 46, roll: 0.03 * side }, { pos: [TUN.x + 1.4 * side, TUN.y + 1.9, 1.4], look: add(BEN, 0, 0.45, -1), fov: 46, roll: 0 }) : mv(s, f, { pos: add(BEN, 0.9 * side, 1.35, -4.6), look: add(BEN, 0, 0.8, 0), fov: 44, roll: 0.03 * side }, { pos: add(BEN, 0.2 * side, 1.3, -4.1), look: add(BEN, 0, 0.8, 0), fov: 44, roll: 0 }), ...xx });
 const tunDrones = (f: number, a: number, n: number): Drone[] => Array.from({ length: n }, (_, i) => { const p: V3 = [TUN.x + 3.2 - 1.2 * i - 1.6 * smooth((f - a) / 40) + 0.15 * Math.sin(f * 0.06 + i), TUN.y + 3.1 + 0.4 * (i % 2) + hover(f, i, 0.08), 5.4 + 0.5 * i]; return { p, yaw: 0.6 * Math.sin(f * 0.05 + i), s: 1.0, beam: [p[0] - 1.2 + 1.3 * Math.sin(f * 0.06 + i), TUN.y, 9.4 + i * 0.4], r: 0.95 }; });
 
 // ---------------- boards ----------------
@@ -278,7 +278,7 @@ export const travelAt = (s: ShotDef, f: number) => { if (HARD.has(s.g)) return 1
 export const specAt = (s: ShotDef, f: number): St3 => {
   const st = swayed(s, f), k = travelAt(s, f);
   if (k >= 1) return st;
-  const from: Cam = SECTION.has(s.g) ? AERIAL : swayed(SHOTS[s.id - 2], s.a - 1).cam;
+  const was = s.id > 1 ? swayed(SHOTS[s.id - 2], s.a - 1) : st, from: Cam = SECTION.has(s.g) ? AERIAL : was.cam;
   // the dive holds on the banner a moment, then drops; a travel eases out of the old shot and into the new one
   const u = SECTION.has(s.g) ? smooth(clamp01((k - 0.3) / 0.7)) : smooth(k);
   // while the camera is on its way the shot's own framing rules do not apply yet (framing check: nothing is "the subject", everyone is an extra)
@@ -290,7 +290,8 @@ export const specAt = (s: ShotDef, f: number): St3 => {
   const dir = [c.look[0] - pos[0], c.look[1] - pos[1], c.look[2] - pos[2]], dl = Math.hypot(dir[0], dir[1], dir[2]) || 1;
   const clear = (q: Person3) => Math.hypot(q.p[0] - pos[0], q.p[1] + 1.2 - pos[1], q.p[2] - pos[2]) > 2.6
     && ((q.p[0] - pos[0]) * dir[0] + (q.p[1] + 1.5 - pos[1]) * dir[1] + (q.p[2] - pos[2]) * dir[2]) / dl > 1.5;
-  return { ...st, cam: { ...c, pos }, subjects: [], people: st.people?.filter(clear).map((q) => ({ ...q, extra: true })), ...(SECTION.has(s.g) && u < 0.6 ? { dof: 0 } : {}) };
+  // the screens and the board the camera is leaving keep what they showed
+  return { ...st, rogue: st.rogue ?? was.rogue, lead: st.lead ?? was.lead, board: st.board ?? was.board, cam: { ...c, pos }, subjects: [], people: st.people?.filter(clear).map((q) => ({ ...q, extra: true })), ...(SECTION.has(s.g) && u < 0.6 ? { dof: 0 } : {}) };
 };
 /** a sideways blur on the cuts that whip */
 export const whipAt = (s: ShotDef, f: number) => { const k = travelAt(s, f); if (k >= 1 || SECTION.has(s.g) || s.id < 2) return 0;
@@ -311,7 +312,7 @@ const tags = (key: string, l: Town | null, r: Town | null, a: string, b: string)
   ...(r ? [{ key: key + "r", kind: "tag" as const, text: "ROGUE: " + r.toUpperCase(), f0: Af(a), f1: Bf(b), y: 18.2, x: 95, bg: AI_COL[r] }] : [])];
 const pill = (key: string, text: string, g: string, sub?: string, y = 23.5, size = 72): Item => ({ key, kind: "pill", text, sub, f0: Af(g) + 4, f1: Bf(g), y, size });
 const stamp = (key: string, text: string, f0: number, g: string, bg = RED, y = 23, size = 100, rot = -2): Item => ({ key, kind: "stamp", text, f0, f1: Bf(g), y, rot, bg, fg: "#ffffff", size });
-const TIP0 = W(4, "the") - 2, TIP1 = Bf("m3"), QT0 = W(8, "I"), QT1 = Bf("q4b");
+const TIP0 = W(4, "It"), TIP1 = Bf("m3"), QT0 = W(8, "I"), QT1 = Bf("q4b");
 export const ITEMS = (): Item[] => ([
   { key: "four", kind: "chips", text: "GEMINI|GPT|GROK|CLAUDE", f0: 0, f1: Bf("h1"), y: 19.5 },
   pill("sim", "A SIMULATION", "r1", undefined, 23, 84),
@@ -329,7 +330,7 @@ export const ITEMS = (): Item[] => ([
   { key: "quit", kind: "paper", sub: "GROK, DAY 20", text: "I won't play a scenario|whose goal is killing the|remaining people.", f0: QT0, f1: QT1, y: 25.5, size: 48 },
   pill("q6p", "DAY 21", "q6", undefined, 24.5, 72),
   { key: "tomp", kind: "pill", text: "DAY 25", f0: Af("s8") + 6, f1: Bf("s8"), y: 23, size: 78 },
-  ...[26, 27, 28, 29].map((d, i): Item => { const a = Af("s9"), n = (Bf("s10") - a) / 4; return { key: "td" + d, kind: "pill", text: "DAY " + d, f0: Math.round(a + i * n), f1: Math.round(a + (i + 1) * n), y: 23, size: 78 }; }),
+  ...[26, 27, 28, 29].map((d, i): Item => { const a = Af("s9"), n = (Bf("s10") - a) / 4; return { key: "td" + d, kind: "pill", text: "DAY " + d, f0: i === 2 ? Bf("s9") : Math.round(a + i * n), f1: i === 1 ? Bf("s9") : Math.round(a + (i + 1) * n), y: i < 2 ? 23 : 33.5, size: 78 }; }),
   { key: "t30", kind: "pill", text: "DAY 30", f0: Af("s11"), f1: Bf("s11"), y: 23, size: 78 },
   { key: "four3", kind: "chips", text: "GEMINI|GPT|GROK|CLAUDE", f0: Af("z4") + 4, f1: Bf("z4"), y: 75 },
   { key: "alive", kind: "stamp", text: "ALIVE", f0: W(9, "alive"), f1: Bf("s12"), y: 22, rot: -3, bg: "#1e7a46", fg: "#ffffff", size: 130 },
