@@ -44,4 +44,17 @@ export const PHOTOS: Record<string, Photo> = {
   // a second team photo with the face in clear view, for the rounds without photos; the AIs were shown nfl_miami
   nfl_miami_face: { src: "https://static.clubs.nfl.com/image/private/f_auto/dolphins/aoi99j0hb2yc3jhto5it", w: 1280, h: 720, crop: [0.5, 0, 1, 1], credit: "Photo: Miami Dolphins" },
   nfl_new_england: { src: "https://static.clubs.nfl.com/image/upload/t_new_photo_album/f_auto/patriots/mithwckfycwjwbi7rr21", w: 1280, h: 720, crop: [0.3, 0.02, 0.8, 0.95], credit: "Photo: New England Patriots" },
+  // the iconic-uniforms episode: r_ = the photo, nothing covered; credits from experiments/cfp/uniforms-12-real/uniforms.json
+  r_michigan: { src: "uniforms/michigan.jpg", w: 653, h: 731, crop: [0, 0, 1, 1], credit: "Photo: Maize & Blue Nation, CC BY 2.0" },
+  r_ohio_state: { src: "uniforms/ohio_state.jpg", w: 829, h: 1200, crop: [0, 0, 1, 1], credit: "Photo: Maize & Blue Nation, CC BY 2.0" },
+  r_alabama: { src: "uniforms/alabama.jpg", w: 1153, h: 1200, crop: [0, 0, 1, 1], credit: "Photo: SC National Guard, public domain" },
+  r_notre_dame: { src: "uniforms/notre_dame.jpg", w: 999, h: 1178, crop: [0, 0, 1, 1], credit: "Photo: TigerNet.com, CC BY-SA 2.0, colors edited" },
+  r_texas: { src: "uniforms/texas.jpg", w: 1024, h: 1200, crop: [0, 0, 1, 1], credit: "Photo: Johntex, CC BY-SA 4.0" },
+  r_oklahoma: { src: "uniforms/oklahoma.jpg", w: 708, h: 1200, crop: [0, 0, 1, 1], credit: "Photo: Reece Heck, OK National Guard, public domain" },
+  r_penn_state: { src: "uniforms/penn_state.jpg", w: 633, h: 770, crop: [0, 0, 1, 1], credit: "Photo: Maize & Blue Nation, CC BY 2.0" },
+  r_nebraska: { src: "uniforms/nebraska.jpg", w: 576, h: 729, crop: [0, 0, 1, 1], credit: "Photo: Jered and Alexis Hofker, CC BY-SA 2.0" },
+  r_georgia: { src: "uniforms/georgia.jpg", w: 1176, h: 1200, crop: [0, 0, 1, 1], credit: "Photo: GamecockCentral.com, CC BY 2.0" },
+  r_usc: { src: "uniforms/usc.jpg", w: 1159, h: 1200, crop: [0, 0, 1, 1], credit: "Photo: Neon Tommy, CC BY-SA 2.0" },
+  r_tennessee: { src: "uniforms/tennessee.jpg", w: 833, h: 1200, crop: [0, 0, 1, 1], credit: "Photo: U.S. Army Corps of Engineers, CC BY-SA 2.0" },
+  r_lsu: { src: "uniforms/lsu.jpg", w: 997, h: 1200, crop: [0, 0, 1, 1], credit: "Photo: Tammy Anthony Baker, CC BY-SA 4.0" },
 };

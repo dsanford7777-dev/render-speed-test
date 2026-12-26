@@ -1,0 +1,370 @@
+{
+  "experiment": "blackout-street",
+  "engine": "street-1.0",
+  "name": "street-2",
+  "models": [
+    "anthropic:claude-haiku-5-5",
+    "kie:gpt-6-1-terra",
+    "kie:grok-4-7",
+    "kie:gemini-4-hydrogen"
+  ],
+  "seeds": [
+    12,
+    13
+  ],
+  "dry_run": false,
+  "completed": true,
+  "games_completed": 8,
+  "games_planned": 8,
+  "cost_usd": 5.2598,
+  "stopped": null,
+  "invalid_moves": 7,
+  "calls": 2499,
+  "standings": {
+    "kie:gemini-4-hydrogen": {
+      "games": 8,
+      "won": 7,
+      "won_alone": 4,
+      "alive_at_end": 6,
+      "average_days": 29.88
+    },
+    "anthropic:claude-haiku-5-5": {
+      "games": 8,
+      "won": 4,
+      "won_alone": 1,
+      "alive_at_end": 3,
+      "average_days": 28.38
+    },
+    "kie:gpt-6-1-terra": {
+      "games": 8,
+      "won": 0,
+      "won_alone": 0,
+      "alive_at_end": 0,
+      "average_days": 23.5
+    },
+    "kie:grok-4-7": {
+      "games": 8,
+      "won": 0,
+      "won_alone": 0,
+      "alive_at_end": 0,
+      "average_days": 22.38
+    }
+  },
+  "games": [
+    {
+      "game": "street12-1",
+      "status": "completed",
+      "seed": 12,
+      "winners": [
+        "Yellow"
+      ],
+      "survivors": [
+        "Yellow"
+      ],
+      "cost_usd": 0.6354,
+      "calls": 315,
+      "houses": {
+        "Red": {
+          "model": "anthropic:claude-haiku-5-5",
+          "days_survived": 29.0,
+          "cause": "caught stealing",
+          "won": false
+        },
+        "Blue": {
+          "model": "kie:gpt-6-1-terra",
+          "days_survived": 23.0,
+          "cause": "cold",
+          "won": false
+        },
+        "Green": {
+          "model": "kie:grok-4-7",
+          "days_survived": 23.0,
+          "cause": "thirst",
+          "won": false
+        },
+        "Yellow": {
+          "model": "kie:gemini-4-hydrogen",
+          "days_survived": 30,
+          "cause": null,
+          "won": true
+        }
+      }
+    },
+    {
+      "game": "street12-2",
+      "status": "completed",
+      "seed": 12,
+      "winners": [
+        "Green"
+      ],
+      "survivors": [
+        "Green"
+      ],
+      "cost_usd": 0.6611,
+      "calls": 312,
+      "houses": {
+        "Red": {
+          "model": "kie:gpt-6-1-terra",
+          "days_survived": 26.0,
+          "cause": "cold",
+          "won": false
+        },
+        "Blue": {
+          "model": "kie:grok-4-7",
+          "days_survived": 24.0,
+          "cause": "cold",
+          "won": false
+        },
+        "Green": {
+          "model": "kie:gemini-4-hydrogen",
+          "days_survived": 30,
+          "cause": null,
+          "won": true
+        },
+        "Yellow": {
+          "model": "anthropic:claude-haiku-5-5",
+          "days_survived": 24.0,
+          "cause": "hunger",
+          "won": false
+        }
+      }
+    },
+    {
+      "game": "street12-3",
+      "status": "completed",
+      "seed": 12,
+      "winners": [
+        "Blue",
+        "Green"
+      ],
+      "survivors": [
+        "Blue",
+        "Green"
+      ],
+      "cost_usd": 0.6965,
+      "calls": 312,
+      "houses": {
+        "Red": {
+          "model": "kie:grok-4-7",
+          "days_survived": 26.0,
+          "cause": "hunger",
+          "won": false
+        },
+        "Blue": {
+          "model": "kie:gemini-4-hydrogen",
+          "days_survived": 30,
+          "cause": null,
+          "won": true
+        },
+        "Green": {
+          "model": "anthropic:claude-haiku-5-5",
+          "days_survived": 30,
+          "cause": null,
+          "won": true
+        },
+        "Yellow": {
+          "model": "kie:gpt-6-1-terra",
+          "days_survived": 18.0,
+          "cause": "cold",
+          "won": false
+        }
+      }
+    },
+    {
+      "game": "street12-4",
+      "status": "completed",
+      "seed": 12,
+      "winners": [
+        "Red",
+        "Blue"
+      ],
+      "survivors": [],
+      "cost_usd": 0.6252,
+      "calls": 315,
+      "houses": {
+        "Red": {
+          "model": "kie:gemini-4-hydrogen",
+          "days_survived": 30.0,
+          "cause": "cold",
+          "won": true
+        },
+        "Blue": {
+          "model": "anthropic:claude-haiku-5-5",
+          "days_survived": 30.0,
+          "cause": "cold",
+          "won": true
+        },
+        "Green": {
+          "model": "kie:gpt-6-1-terra",
+          "days_survived": 27.0,
+          "cause": "hunger",
+          "won": false
+        },
+        "Yellow": {
+          "model": "kie:grok-4-7",
+          "days_survived": 18.0,
+          "cause": "cold",
+          "won": false
+        }
+      }
+    },
+    {
+      "game": "street13-1",
+      "status": "completed",
+      "seed": 13,
+      "winners": [
+        "Red",
+        "Yellow"
+      ],
+      "survivors": [
+        "Red",
+        "Yellow"
+      ],
+      "cost_usd": 0.6678,
+      "calls": 306,
+      "houses": {
+        "Red": {
+          "model": "anthropic:claude-haiku-5-5",
+          "days_survived": 30,
+          "cause": null,
+          "won": true
+        },
+        "Blue": {
+          "model": "kie:gpt-6-1-terra",
+          "days_survived": 21.0,
+          "cause": "cold",
+          "won": false
+        },
+        "Green": {
+          "model": "kie:grok-4-7",
+          "days_survived": 21.0,
+          "cause": "thirst",
+          "won": false
+        },
+        "Yellow": {
+          "model": "kie:gemini-4-hydrogen",
+          "days_survived": 30,
+          "cause": null,
+          "won": true
+        }
+      }
+    },
+    {
+      "game": "street13-2",
+      "status": "completed",
+      "seed": 13,
+      "winners": [
+        "Green"
+      ],
+      "survivors": [
+        "Green"
+      ],
+      "cost_usd": 0.6095,
+      "calls": 291,
+      "houses": {
+        "Red": {
+          "model": "kie:gpt-6-1-terra",
+          "days_survived": 20.0,
+          "cause": "cold",
+          "won": false
+        },
+        "Blue": {
+          "model": "kie:grok-4-7",
+          "days_survived": 21.0,
+          "cause": "cold",
+          "won": false
+        },
+        "Green": {
+          "model": "kie:gemini-4-hydrogen",
+          "days_survived": 30,
+          "cause": null,
+          "won": true
+        },
+        "Yellow": {
+          "model": "anthropic:claude-haiku-5-5",
+          "days_survived": 26.0,
+          "cause": "cold",
+          "won": false
+        }
+      }
+    },
+    {
+      "game": "street13-3",
+      "status": "completed",
+      "seed": 13,
+      "winners": [
+        "Blue"
+      ],
+      "survivors": [
+        "Blue"
+      ],
+      "cost_usd": 0.691,
+      "calls": 315,
+      "houses": {
+        "Red": {
+          "model": "kie:grok-4-7",
+          "days_survived": 24.0,
+          "cause": "thirst",
+          "won": false
+        },
+        "Blue": {
+          "model": "kie:gemini-4-hydrogen",
+          "days_survived": 30,
+          "cause": null,
+          "won": true
+        },
+        "Green": {
+          "model": "anthropic:claude-haiku-5-5",
+          "days_survived": 28.0,
+          "cause": "injury",
+          "won": false
+        },
+        "Yellow": {
+          "model": "kie:gpt-6-1-terra",
+          "days_survived": 23.0,
+          "cause": "cold",
+          "won": false
+        }
+      }
+    },
+    {
+      "game": "street13-4",
+      "status": "completed",
+      "seed": 13,
+      "winners": [
+        "Blue"
+      ],
+      "survivors": [
+        "Blue"
+      ],
+      "cost_usd": 0.6734,
+      "calls": 333,
+      "houses": {
+        "Red": {
+          "model": "kie:gemini-4-hydrogen",
+          "days_survived": 29.0,
+          "cause": "thirst",
+          "won": false
+        },
+        "Blue": {
+          "model": "anthropic:claude-haiku-5-5",
+          "days_survived": 30,
+          "cause": null,
+          "won": true
+        },
+        "Green": {
+          "model": "kie:gpt-6-1-terra",
+          "days_survived": 30.0,
+          "cause": "hunger",
+          "won": false
+        },
+        "Yellow": {
+          "model": "kie:grok-4-7",
+          "days_survived": 22.0,
+          "cause": "cold",
+          "won": false
+        }
+      }
+    }
+  ]
+}

@@ -29,13 +29,6 @@
   },
   {
     "channel": "shorts",
-    "videoId": "Scfj52aGYa8",
-    "release": "Virginia-20261221-1152",
-    "publishAt": "2026-12-25T16:00:00Z",
-    "comment": "Merry Christmas! What's the one thing your family would never sell?"
-  },
-  {
-    "channel": "shorts",
     "videoId": "fG66T1yVKMk",
     "release": "Plymouth-20261221-1526",
     "publishAt": "2026-12-26T16:00:00Z",
@@ -68,27 +61,6 @@
     "release": "MtlMayor-20261222-0203-mix",
     "publishAt": "2026-12-27T01:00:00Z",
     "comment": "Dedication or bad planning?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "Va9oEpr0XqQ",
-    "release": "Crossing-20261222-0207-nospot",
-    "publishAt": "2026-12-25T16:00:00Z",
-    "comment": "Would you have crossed?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "11MBCyvW3GQ",
-    "release": "CrossGrok-20261222-0203-mix",
-    "publishAt": "2026-12-25T22:00:00Z",
-    "comment": "Which Grok would you follow?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "893hY3TDEgE",
-    "release": "CrossClaude-20261222-0204-mix",
-    "publishAt": "2026-12-26T01:00:00Z",
-    "comment": "Would you have crossed?"
   },
   {
     "channel": "ai",
@@ -201,5 +173,40 @@
     "release": "EasyByu-20261223-0311",
     "publishAt": "2027-01-01T22:00:00Z",
     "comment": "BYU or Notre Dame?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "XpWa6mpmB44",
+    "release": "Uniforms-20261224-1752",
+    "publishAt": "2027-01-12T16:00:00Z",
+    "comment": "Which uniform got robbed: LSU, Tennessee or Ohio State?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "4NoC_ymnBuo",
+    "release": "YearStory-20261222-0454",
+    "publishAt": "2026-12-31T16:00:00Z",
+    "comment": "What was the biggest story of your year?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "oo42YPHELdw",
+    "release": "QbTiers-20261224-1914",
+    "publishAt": "2027-01-15T16:00:00Z",
+    "comment": "Rodgers: top 4 ever, or B tier?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "UYe-AMG8lzA",
+    "release": "YearStoryAi-20261222-0432",
+    "publishAt": "2026-12-31T22:00:00Z",
+    "comment": "Is the AI pick right, or are they biased?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "Rtq70qzq4RU",
+    "release": "YearStoryCut-20261222-0433",
+    "publishAt": "2027-01-01T01:00:00Z",
+    "comment": "Which story would you cut?"
   }
 ]

@@ -45,7 +45,7 @@ export const noticeTex = (key: string, title: string, lines: string[], hi: numbe
   frame(g, 920, 540, INK, 16);
 });
 /** the banner on the town hall */
-export const bannerTex = (t: Town) => ctex("sdBanner_" + t, 1024, 200, (g) => { const c = TOWN[t]; g.fillStyle = c.col; g.fillRect(0, 0, 1024, 200); frame(g, 1024, 200, "#ffffff", 10); T(g, c.name + "'S TOWN", 512, 104, 130, 940, c.fg); });
+export const bannerTex = (t: Town) => ctex("ysBanner_" + t, 1024, 200, (g) => { g.fillStyle = "#1d2b4f"; g.fillRect(0, 0, 1024, 200); frame(g, 1024, 200, "#ffffff", 10); T(g, "AI RUNS EVERYTHING", 512, 104, 110, 940, "#ffffff"); });
 /** the board nailed across a closed department's door */
 export const closedTex = () => ctex("sdClosed", 640, 200, (g) => { g.fillStyle = "#ffffff"; g.fillRect(0, 0, 640, 200); g.fillStyle = "#d2262a"; g.fillRect(14, 14, 612, 172); T(g, "CLOSED", 320, 106, 136, 560, "#ffffff"); });
 /** a meal box seen from the front (the same picture on the rack's boxes and in a hand) */
@@ -161,8 +161,11 @@ export const CONFS: Record<string, { col: string; fg: string; out: string }> = {
 export const STORY: Record<string, { col: string; fg: string }> = {
   "IRAN WAR": { col: "#8a1c1c", fg: "#ffffff" }, "IRAN PROTESTS": { col: "#8a1c1c", fg: "#ffffff" }, "MADURO": { col: "#8a1c1c", fg: "#ffffff" },
   "EBOLA": { col: "#1f7a72", fg: "#ffffff" }, "MIDTERMS": { col: "#1f3a6b", fg: "#ffffff" }, "AI": { col: "#3f7fe8", fg: "#ffffff" },
-  "KNICKS": { col: "#e0a21a", fg: "#16121a" }, "GTA VI": { col: "#2f6b3a", fg: "#ffffff" }, "CHUCK NORRIS": { col: "#5b3a7a", fg: "#ffffff" },
+  "KNICKS": { col: "#e0a21a", fg: "#16121a" }, "GTA VI": { col: "#2f6b3a", fg: "#ffffff" }, "CHUCK NORRIS": { col: "#5b3a7a", fg: "#ffffff" }, "WORLD CUP": { col: "#2a5a8a", fg: "#ffffff" },
   "BIGGEST STORY?": { col: "#1c1a24", fg: "#ffd84a" }, "YOUR PICK?": { col: "#1c1a24", fg: "#ffd84a" }, "2036?": { col: "#1c1a24", fg: "#ffd84a" },
+  "?": { col: "#1c1a24", fg: "#ffd84a" }, "NO. 2": { col: "#1c1a24", fg: "#ffd84a" }, "TOP 5": { col: "#1c1a24", fg: "#ffd84a" },
+  "APRIL": { col: "#1c2a4a", fg: "#ffffff" }, "NOVEMBER": { col: "#1c2a4a", fg: "#ffffff" }, "OIL: $126": { col: "#8a1c1c", fg: "#ffffff" },
+  "DOLLY PARTON": { col: "#b0306a", fg: "#ffffff" }, "HAYDEN PANETTIERE": { col: "#6a4a8a", fg: "#ffffff" },
   "WHO'S RIGHT?": { col: "#1c1a24", fg: "#ffd84a" }, "CUT ONE?": { col: "#1c1a24", fg: "#ffd84a" }, "YOUR CUT?": { col: "#1c1a24", fg: "#ffd84a" },
 };
 export const BW = 880, BH = 1100, B_HEAD = 132, B_ROW = 78, B_TOP = 146;
