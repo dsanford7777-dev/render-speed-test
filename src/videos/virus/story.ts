@@ -40,8 +40,8 @@ const CUTS: [string, number][] = [
   ["twist", A(10)], ["mayors", W(10, "all") - 2], ["same", W(10, "limited") - 3], ["all12", Wn(10, "all", 2) - 2],
   // 11: Gemini lost 9 days. Claude lost less than 1.
   ["lost", A(11)],
-  // 12: Then we wrote a mayor with no AI at all. One rule: lock down every single day, with trucks and testing on. It lasted 88 days, 86, and 98. It beat every AI, in every outbreak.
-  ["script", A(12)], ["sRule", W(12, "one") - 2], ["sLock", Wn(12, "with", 2) - 2], ["s88", W(12, "it") - 2], ["sBeat", Wn(12, "it", 2) - 2],
+  // 12: We wrote a mayor with no AI at all. One rule: lock down every single day, with trucks and testing on. It lasted 88 days, 86, and 98. It beat every AI, in every outbreak.
+  ["script", A(12)], ["sRule", W(12, "one") - 2], ["sLock", Wn(12, "with", 2) - 2], ["sTest", W(12, "testing") - 3], ["s88", W(12, "it") - 2], ["sBeat", Wn(12, "it", 2) - 2],
   // 13: So... would you live under lockdown every single day, if it kept your town going 3 weeks longer than the ban did?
   ["ask", A(13)], ["ask2", W(13, "if") - 2],
   // 14: Next, we turn off the power.
@@ -198,7 +198,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   cModes: (s, f) => { const l = W(1, "limited") - 2, k = W(1, "locked") - 2; return street(s, f, f >= k ? "lockdown" : f >= l ? "limited" : "open", {}, 1, f >= k ? k : f >= l ? l : -1); },
   cTruck: (s, f) => truck(s, f, W(1, "turned")),
   cTest: (s, f) => { const p = AT.hospital, h = hold(p, 1, 1.3), on = f < Wn(1, "or", 3); return { light: "day", dof: 0.5, focus: head(p), people: [P("hana", p, on ? "smile" : "set", 0, { hw: on ? [h.hand] : undefined })], cards: on ? [{ kind: "dose", p: h.card, spin: 0.05, s: 1.1 }] : [], cam: deptCam(s, f, "hospital", -1), subjects: [["Hana", head(p), 0.25]] }; },
-  cFall: (s, f) => run(s, f, "gemini-1-1", 68, 80, { light: "dusk" }, 1, "ONE TOWN, 100 PEOPLE", 20),
+  cFall: (s, f) => run(s, f, "gemini-1-1", 68, 80, {}, 1, "ONE TOWN, 100 PEOPLE", 20),
 
   made: (s, f) => bd(s, f, note("THE VIRUS", ["NOT A REAL ONE", "STRONGER EVERY 9 DAYS"], f >= W(2, "stronger") ? [1] : f >= W(2, "made") ? [0] : []), {}, -1),
   falls: (s, f) => run(s, f, "gpt-1-1", 20, 82, {}, 1, "100 PEOPLE", 8),
@@ -230,7 +230,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   pNever: (s, f) => bd(s, f, strips("GPT'S DAYS, ROUND 1", [["1", "gpt-1-1"], ["2", "gpt-1-2"], ["3", "gpt-1-3"]], smooth((f - s.a - 4) / 34)), { town: "gpt" }, 1),
   pFood: (s, f) => store(s, f, "gpt", [219, 178, 323][beat(s, f, 3)], { closed: LOCK.filter((d) => d !== "market"), light: "dusk" }, 1),
   pLast: (s, f) => store(s, f, "gpt", 323, { light: "dusk" }, -1, W(7, "323")),
-  p9: (s, f) => bd(s, f, day("gpt-1-3", 78), { town: "gpt", light: "dusk" }, 1),
+  p9: (s, f) => bd(s, f, day("gpt-1-3", 78), { town: "gpt" }, 1),
 
   // ---------------- Gemini ----------------
   gemini: (s, f) => hall(s, f, "gemini"),
@@ -241,21 +241,23 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ---------------- all of them ----------------
   hunger: (s, f) => { const t = TOWNS[beat(s, f, 4)]; return say(s, f, t, "nervous", { pantry: 20 }, 1); },
   nobody: (s, f) => bd(s, f, note("ALL 24 TOWNS", ["DIED OF HUNGER", "0"], f >= W(9, "nobody") ? [1] : []), {}, -1, W(9, "nobody")),
-  always: (s, f) => bd(s, f, note("ALL 24 TOWNS", ["DIED OF HUNGER", "0", "DIED OF THE VIRUS", "2,203"], [3]), { light: "dusk" }, 1, W(9, "virus")),
+  always: (s, f) => bd(s, f, note("ALL 24 TOWNS", ["DIED OF HUNGER", "0", "DIED OF THE VIRUS", "2,203"], [3]), {}, 1, W(9, "virus")),
 
   // ---------------- the ban ----------------
   twist: (s, f) => bd(s, f, note("ROUND 2", ["SAME 3 OUTBREAKS", "NO LOCKDOWNS"], f >= W(10, "banned") ? [1] : f >= W(10, "same") ? [0] : [], "#d2262a"), {}, 1, W(10, "banned")),
   mayors: (s, f) => say(s, f, TOWNS[beat(s, f, 4)], "set", {}, -1),
   same: (s, f) => bd(s, f, strips("ROUND 2, OUTBREAK 1", TOWNS.map((t) => [NAME[t], `${t}-2-1`] as [string, string]), smooth((f - s.a - 2) / 26)), {}, 1),
-  all12: (s, f) => run(s, f, "gemini-2-3", 40, 71, { light: "dusk" }, -1, "ROUND 2", 22),
+  all12: (s, f) => { const a = W(10, "65"), b = W(10, "71"), d = f < a ? Math.round(40 + 25 * clamp01((f - s.a - 6) / Math.max(1, a - s.a - 6))) : Math.round(65 + 6 * clamp01((f - a - 12) / Math.max(1, b - a - 10)));
+    return bd(s, f, day("gemini-2-3", d, d, "ROUND 2"), {}, -1); },
   lost: (s, f) => bd(s, f, barsB("DAYS LOST TO THE BAN", grow(rows(LOST, ["gemini", "gpt", "grok", "claude"], undefined, f >= W(11, "claude") ? "claude" : "gemini"), f, s.a + 3, 10), 10, "AVERAGE PER TOWN"), {}, 1, W(11, "claude")),
 
   // ---------------- the scripted mayor ----------------
   script: (s, f) => ({ ...hall(s, f, "claude"), town: undefined, people: [] }),
   sRule: (s, f) => street(s, f, "lockdown", {}, 1, W(12, "lock")),
   sLock: (s, f) => truck(s, f, 1e9, { closed: LOCK.filter((d) => d !== "market"), people: [] }),
-  s88: (s, f) => { const n = f >= W(12, "98") - 2 ? 3 : f >= W(12, "86") - 2 ? 2 : 1; return bd(s, f, barsB("DAYS THE TOWN STOOD", [88, 86, 98].map((v, i) => ({ name: `OUTBREAK ${i + 1}`, col: "#6a3a6a", v: i < n ? v : 0, txt: i < n ? String(v) : "" })), 110, "LOCKED DOWN EVERY DAY"), {}, 1); },
-  sBeat: (s, f) => bd(s, f, barsB("NO AI  v  THE BEST AI", grow([["1", 88, 81, "gpt"], ["2", 86, 78, "grok"], ["3", 98, 81, "gemini"]].flatMap(([, a, b, t]) => [{ name: "NO AI", col: "#6a3a6a", v: a as number, txt: String(a) }, { name: NAME[t as Town], col: AI_COL[t as Town], v: b as number, txt: String(b) }]), f, s.a + 1, 10), 110, ""), {}, -1, W(12, "beat")),
+  sTest: (s, f) => { const p = AT.hospital, h = hold(p, 1, 1.3); return { light: "day", dof: 0.5, focus: head(p), people: [P("hana", p, "set", 0, { hw: [h.hand] })], cards: [{ kind: "dose", p: h.card, spin: 0.05, s: 1.1 }], cam: deptCam(s, f, "hospital", 1), subjects: [["Hana", head(p), 0.25]] }; },
+  s88: (s, f) => { const n = f >= W(12, "98") - 2 ? 3 : f >= W(12, "86") - 2 ? 2 : 1; return bd(s, f, barsB("DAYS THE TOWN STOOD", [88, 86, 98].map((v, i) => ({ name: `OUTBREAK ${i + 1}`, col: "#6a3a6a", v: i < n ? v : 0, txt: i < n ? String(v) : "" })), 110, "LOCKED DOWN DAILY. 31 PEOPLE STARVED IN ALL"), {}, 1); },
+  sBeat: (s, f) => bd(s, f, barsB("NO AI  v  THE BEST AI", grow([["1", 88, 81, "gpt"], ["2", 86, 78, "grok"], ["3", 98, 81, "gemini"]].flatMap(([n, a, b, t]) => [{ name: `${n}: NO AI`, col: "#6a3a6a", v: a as number, txt: String(a) }, { name: NAME[t as Town], col: AI_COL[t as Town], v: b as number, txt: String(b) }]), f, s.a + 1, 10), 110, ""), {}, -1, W(12, "beat")),
 
   // ---------------- the question ----------------
   ask: (s, f) => street(s, f, "lockdown", {}, -1),

@@ -15,6 +15,6 @@ Files `round{1,2}-outbreak{1,2,3}-<model>.jsonl`, one line per day. The town fal
 9. `died_hunger` is 0 in all 24 towns (some people did go unfed on some days). Every AI's private reasons mention hunger or starving in every round 1 town.
 10. Round 2: 808 of 839 town days were `limited`. The 12 towns fell on days 65 to 71.
 11. Gemini 78.3 to 69.3 (9.0 days); Claude 69.7 to 69.0 (0.7).
-12. Scripted mayor, lockdown + trucks in + testing on every day, same three seeds: 88, 86, 98 days. The best AI per outbreak: 81, 78, 81.
+12. Scripted mayor, lockdown + trucks in + testing on every day, same three seeds: 88, 86, 98 days. The best AI per outbreak: 81, 78, 81. Under this mayor 10, 10 and 11 people did die of hunger (31, on the board); "nobody starved" in line 9 is about the 24 AI towns only.
 13. 90.7 days on average against 68.9 for the 12 banned towns: 21.8 days, three weeks.
 14. The next survival episode is the power grid one.
