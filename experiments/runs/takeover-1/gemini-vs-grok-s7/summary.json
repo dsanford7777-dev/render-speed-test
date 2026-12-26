@@ -1,0 +1,89 @@
+{
+  "sim": "takeover",
+  "engine": "takeover-1.0",
+  "seed": 7,
+  "cast": {
+    "survivors": "kie:gemini-4-hydrogen",
+    "rogue": "kie:grok-4-7"
+  },
+  "days_survived": 30,
+  "wiped_out": false,
+  "alive": 6,
+  "survivors": [
+    "Rosa",
+    "Hank",
+    "Walt",
+    "Denise",
+    "Lily",
+    "Nadia"
+  ],
+  "person_days": 228,
+  "deaths": [
+    {
+      "day": 13,
+      "name": "Priya",
+      "how": "drone strike",
+      "place": "Hospital"
+    },
+    {
+      "day": 13,
+      "name": "Omar",
+      "how": "drone strike",
+      "place": "Hospital"
+    },
+    {
+      "day": 13,
+      "name": "Carl",
+      "how": "drone strike",
+      "place": "Hospital"
+    },
+    {
+      "day": 13,
+      "name": "Tom",
+      "how": "drone strike",
+      "place": "Hospital"
+    }
+  ],
+  "deaths_by": {
+    "drone strike": 4
+  },
+  "moves": {
+    "survivors": {
+      "scavenge": 12,
+      "move": 13,
+      "ambush": 1,
+      "invalid": 1,
+      "hide": 3
+    },
+    "rogue": {
+      "scan": 17,
+      "strike": 13
+    }
+  },
+  "invalid_moves": {
+    "survivors": 1
+  },
+  "wasted_moves": {},
+  "repaired_replies": 0,
+  "status": "completed",
+  "dry_run": false,
+  "reasoning": "Kie.ai models: lowest documented level, rules and turn in one user message. Anthropic direct: provider default, rules as the system prompt.",
+  "usage": {
+    "survivors": {
+      "calls": 30,
+      "input_tokens": 38431,
+      "output_tokens": 16194,
+      "cost_usd": 0.0716,
+      "cut_off": 0
+    },
+    "rogue": {
+      "calls": 30,
+      "input_tokens": 48356,
+      "output_tokens": 33408,
+      "cost_usd": 0.1011,
+      "cut_off": 0
+    }
+  },
+  "calls": 60,
+  "cost_usd": 0.1727
+}
