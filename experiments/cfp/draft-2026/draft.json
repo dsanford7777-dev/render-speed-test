@@ -1,7 +1,0 @@
-{
- "seed": "1221",
- "max_usd": 5,
- "max_minutes": 100,
- "rules_version": "1",
- "engine_sha256": "161609d49934770b3dcd1128e1ab9367fd5861280ab54e7408609c3549fe0da6"
-}

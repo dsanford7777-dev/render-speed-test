@@ -1,1 +1,0 @@
-{"name": "street-2", "format": "street", "season": "street-2021b", "tries": 1, "kie_wait_minutes": 10, "models": ["anthropic:claude-haiku-5-5", "kie:gpt-6-1-terra", "kie:grok-4-7", "kie:gemini-4-hydrogen"]}
