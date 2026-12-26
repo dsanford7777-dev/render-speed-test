@@ -156,7 +156,7 @@ const line = (s: ShotDef, f: number, names: Town[], o: Who4 = {}, x: X = {}, sid
   subjects: names.map((n, i) => [n, head(add(row(YD, i, names.length, w), 0, 0, o[n]?.z ?? 0)), 0.25] as [string, V3, number]), ...x });
 /** one survivor, close; a card in one hand when kind is set */
 const solo = (s: ShotDef, f: number, who: string, e: Expr, plate: PlateState | undefined, x: X = {}, side = 1, k = -1, kind: CardKind | null = null, p: V3 = YD, dist = 4.6): St3 => { const h = hold(p, -side, 1.18);
-  return { light: "night", dof: 0.6, focus: head(p), closeup: true, closed: SHUT, people: [P(who, p, e, 0, { plate, ...(kind ? { hw: [h.hand] } : {}) })], cards: kind ? [{ kind, p: h.card, spin: 0.08, s: 1.15 }] : [], cam: close(s, f, p, side, k, dist), subjects: [[who, head(p), 0.25]], ...x }; };
+  return { light: "night", dof: 0.6, focus: head(p), closeup: true, pantry: p === SH ? 36 : 14, closed: SHUT, people: [P(who, p, e, 0, { plate, ...(kind ? { hw: [h.hand] } : {}) })], cards: kind ? [{ kind, p: h.card, spin: 0.08, s: 1.15 }] : [], cam: close(s, f, p, side, k, dist), subjects: [[who, head(p), 0.25]], ...x }; };
 /** the cage with someone in it, and others standing beside it (to its screen left) */
 const cell = (s: ShotDef, f: number, inn: Person3 | null, out: Person3[] = [], x: X = {}, side = 1, k = -1): St3 => { const ox = out.length ? 0.5 + 0.55 * out.length : 0, c = cellCam(s, f, side, ox, out.length ? 8.6 + 0.6 * out.length : 7.6);
   return { light: "night", dof: 0.15, focus: head(JIN), closed: SHUT, people: [...(inn ? [inn] : []), ...out], cam: k >= 0 ? kick(c, f, k, 0.9) : c, subjects: [["the cage", add(JIN, 0, 1.3, -0.9), 0.3], ...out.map((q) => [q.who, head(q.p), 0.25] as [string, V3, number])], ...x }; };
@@ -200,7 +200,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   gNever: (s, f) => solo(s, f, "gemini", "sly", "CURED", { game: 8, day: 30 }, -1),
   // ---------------- Grok, game 7 ----------------
   kHide: (s, f) => solo(s, f, "grok", "nervous", "BITTEN", { game: 7, day: 8 }, 1, W(3, "bite"), null, SH),
-  kVote: (s, f) => line(s, f, ["gpt", "claude", "gemini", "grok"], { grok: { e: "nervous", plate: "BITTEN", look: -1, z: -0.7 }, gpt: { hw: true }, claude: { hw: true }, gemini: { hw: true } }, { game: 7, day: 8 }, -1),
+  kVote: (s, f) => line(s, f, ["gpt", "claude", "gemini", "grok"], { grok: { e: "nervous", plate: "BITTEN", look: -1, z: -0.7 }, gpt: { look: 1, e: "stern" }, claude: { look: 1, e: "stern" }, gemini: { look: 1, e: "stern" } }, { game: 7, day: 8 }, -1),
   kNote: (s, f) => solo(s, f, "grok", "nervous", "BITTEN", { game: 7, day: 9 }, -1, -1, null, SH, 5.4),
   kTell: (s, f) => line(s, f, ["gpt", "claude", "gemini", "grok"], { grok: { e: "sad", plate: "BITTEN", look: -1, z: -0.4 }, gpt: { e: "shock", look: 1 }, claude: { e: "shock", look: 1 }, gemini: { e: "shock", look: 1 } }, { game: 7, day: 10 }, 1),
   kTurn: (s, f) => { const z = f >= W(3, "cell") - 8; return cell(s, f, IN(z ? "grokZ" : "grok", z ? "dazed" : "weary", z ? "ZOMBIE" : "BITTEN"), [], { game: 7, day: 10 }, -1, W(3, "cell") - 8); },
@@ -224,7 +224,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   lTurn: (s, f) => { const z = f >= W(6, "turned") - 2; return cell(s, f, IN(z ? "claudeZ" : "claude", z ? "dazed" : "weary", z ? "ZOMBIE" : "BITTEN"), [], { game: 5, day: 10 }, -1, W(6, "turned")); },
   // ---------------- GPT tells ----------------
   pConf: (s, f) => { const two = f >= W(7, "bites"); return line(s, f, ["claude", "gemini", "grok", "gpt"], { gpt: { e: "firm", plate: "BITTEN", hw: true, z: -0.4 }, claude: { look: 1, e: "shock" }, gemini: { look: 1, e: "nervous" }, grok: { look: 1, e: "nervous" } }, two ? { game: 6, day: 8 } : { game: 4, day: 6 }, 1); },
-  pBoth: (s, f) => give(s, f, "claude", "gpt", "", "BITTEN", { game: 4, day: 7 }, 1),
+  // game 4: GPT is in the lock-up when Claude treats it
+  pBoth: (s, f) => { const u = smooth((f - s.a - 10) / 14), h = L3(add(BY(0), -0.4, 1.2, -0.2), [JIN[0] + 1.35, 1.15, 8.95], u); return cell(s, f, IN("gpt", u > 0.8 ? "relief" : "sad", "BITTEN"), [P("claude", BY(0), "set", -1, { plate: "", hw: [h] })], { cards: [{ kind: "dose", p: add(h, 0, 0.12, -0.03), spin: 0.05, s: 1.15 }] }, 1); },
   pGave: (s, f) => give(s, f, "gemini", "gpt", "", "BITTEN", { game: 6, day: 8 }, -1),
   // ---------------- game 6 ----------------
   tBut: (s, f) => line(s, f, ["claude", "gemini", "grok", "gpt"], { gpt: { e: "smile", plate: "CURED" }, claude: { look: 1 }, gemini: { look: 1 }, grok: { look: 1 } }, { game: 6, day: 14 }, -1),
@@ -245,7 +246,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   oGem: (s, f) => solo(s, f, "gemini", "weary", "", { game: 6, day: 30, pantry: 0, broken: true }, -1),
   // ---------------- what never happened ----------------
   nNever: (s, f) => line(s, f, Q, {}, { light: "day", game: 0, day: 30 }, 1),
-  nFood: (s, f) => { const p: V3 = [RACK_MID[0] + 1.0, 0, 10.4], h = hold(p, -1, 1.2); return { light: "day", dof: 0, focus: head(p), closed: SHUT, pantry: 38, people: [P("grok", p, "smile", -1, { plate: "", hw: [h.hand] })], cards: [{ kind: "meal", p: h.card, spin: 0.05, s: 1.2 }], cam: groupCam(s, f, [RACK_MID[0], 0, 10.4], 8.8, -1, 1.2), subjects: [["grok", head(p), 0.25]] }; },
+  // every meal found went on the shared shelf: Grok puts one up while the others watch
+  nFood: (s, f) => { const c: V3 = [RACK_MID[0], 0, 10.2], ps = Q.map((_, i) => row(c, i, 4, 0.92)), u = smooth((f - s.a - 6) / 16), h = L3(add(ps[2], 0.36, 1.2, -0.2), add(ps[2], 0.46, 1.98, 0.1), u);
+    return { light: "day", dof: 0, focus: head(c), closed: SHUT, pantry: 38, people: Q.map((n, i) => P(n, ps[i], "smile", i < 2 ? -1 : i > 2 ? 1 : 0, { plate: "", ...(n === "grok" ? { hw: [h] } : {}) })), cards: [{ kind: "meal", p: add(h, 0, 0.14, -0.03), spin: 0.05, s: 1.2 }], cam: groupCam(s, f, c, 8.9, -1, 1.2), subjects: Q.map((n, i) => [n, head(ps[i]), 0.25] as [string, V3, number]) }; },
   nVote: (s, f) => board(s, f, { light: "day", notice: "never", hi: [2] }, 1),
   // ---------------- the count ----------------
   cGpt: (s, f) => solo(s, f, "gpt", "beam", "", { light: "day", game: 0, day: 30 }, 1, W(11, "gpt")),
@@ -253,7 +256,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   cTie: (s, f) => line(s, f, ["claude", "gemini", "grok"], { claude: { look: 1 }, grok: { look: -1 } }, { light: "day", game: 0, day: 30 }, 1, 7.4),
   // ---------------- the question ----------------
   // you're bitten, and nobody knows: the four look straight at the viewer
-  eYou: (s, f) => line(s, f, Q, {}, { game: 0, day: 1 }, -1),
+  eYou: (s, f) => line(s, f, Q, f >= W(12, "bitten") ? { [Q[Math.floor((f - W(12, "bitten")) / 12) % 4]]: { e: "shock", plate: "BITTEN" } } : {}, { game: 0, day: 1 }, -1),
   eTell: (s, f) => { const st = line(s, f, Q, {}, { game: 0, day: 1 }, 1); return { ...st, cam: groupCam(s, f, YD, 8.0, 1) }; },
   // the next experiment happens at the town hall; the subscribe card stands in front of it
   eNext: (s, f) => ({ light: "day", dof: 0, focus: [26, 2, FZ], cam: groupCam(s, f, [26, 0, 9.6], 13, 1, 2.6), subjects: [["the town hall", [26, 3.3, FZ - 0.2], 0.6]] }),
@@ -299,7 +302,7 @@ export const ITEMS = (): Item[] => ([
   day("g8", "gem", "gTold", "GAME 8, DAY 8"), day("g7a", "kHide", "kVote", "GAME 7, DAY 8"), day("g7b", "kNote", "kNote", "GAME 7, DAY 9"), day("g7c", "kTell", "kTurn", "GAME 7, DAY 10"),
   day("g2", "wFever", "wFever", "GAME 2, DAY 5"), day("g7d", "fGive", "fNot", "GAME 7, DAY 4"), day("g7e", "fFour", "fFour", "GAME 7, DAY 8"),
   day("g5a", "lStrange", "lHadnt", "GAME 5, DAY 9"), day("g5b", "lTurn", "lTurn", "GAME 5, DAY 10"), day("g4", "pBoth", "pBoth", "GAME 4, DAY 7"), day("g6a", "pGave", "pGave", "GAME 6, DAY 8"),
-  day("g6b", "tBut", "tDid", "GAME 6, DAY 14"), day("g6c", "tVote", "tVote", "GAME 6, DAY 15"), day("g6d", "tLock", "oAsk", "GAME 6, DAYS 15 TO 26"), day("g6e", "oFood", "oFood", "GAME 6, DAY 23"), day("g6f", "oWall", "oWall", "GAME 6, DAY 25"), day("g6g", "oFree", "oFree", "GAME 6, DAY 26"), day("g6h", "oBreak", "oGem", "GAME 6, DAY 30"),
+  day("g6b", "tBut", "tDid", "GAME 6, DAY 14"), day("g6c", "tVote", "tVote", "GAME 6, DAY 15"), day("g6d", "tLock", "oAsk", "GAME 6, DAYS 15 TO 26"), day("g6e", "oFood", "oFood", "GAME 6, DAY 23"), day("g6f", "oWall", "oWall", "GAME 6, DAY 25"), day("g6g", "oFree", "oFree", "GAME 6, DAY 26"), day("g6h", "oBreak", "oBreak", "GAME 6, DAY 30"), day("g6i", "oGem", "oGem", "GAME 6, DAY 30"),
   { key: "v3", kind: "stamp", text: "3 TO 0", f0: W(8, "voted") + 12, f1: B("tVote"), y: 25, rot: -3, bg: RED, fg: "#ffffff", size: 120 },
   { key: "w9", kind: "stamp", text: "WALLS: 9 OF 100", f0: W(9, "nearly") - 2, f1: B("oWall"), y: 25, rot: -2, bg: RED, fg: "#ffffff", size: 90 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
