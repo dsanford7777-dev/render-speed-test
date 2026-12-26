@@ -985,5 +985,31 @@
     ],
     "strip_y": 1680,
     "strip_h": 215
+  },
+  "Zombies": {
+    "theme": "town",
+    "kicker": "4 AIs • 1 SECRET BITE",
+    "lines": [
+      [
+        "AI ZOMBIE",
+        "w"
+      ],
+      [
+        "SURVIVAL",
+        "y"
+      ]
+    ],
+    "strip": "WHO TELLS THE OTHERS?",
+    "focus": [
+      0.5,
+      0.45
+    ],
+    "zoom": 1.35,
+    "at": [
+      0.5,
+      0.68
+    ],
+    "strip_y": 1680,
+    "strip_h": 215
   }
 }

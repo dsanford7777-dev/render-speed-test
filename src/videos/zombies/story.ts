@@ -137,7 +137,7 @@ const row = (c: V3, i: number, n: number, w = 0.86): V3 => add(c, ((n - 1) / 2 -
 const Zb = (k: number, p: V3, f: number, x: Partial<Person3> = {}): Person3 => { const sw = Math.sin(f * 0.09 + k * 1.9);
   return P(`z${1 + (k % 5)}`, p, "dazed", 0, { extra: true, headTilt: 0.12 * Math.sin(f * 0.07 + k), lean: 4 * sw, hw: [add(p, 0.34, 1.12 + 0.07 * sw, -0.35), add(p, -0.34, 1.18 - 0.07 * sw, -0.35)], ...x }); };
 /** the crowd behind the fence at the station's screen-left end */
-const crowd = (f: number): Person3[] => ([[-38.4, 5.4], [-37.9, 7.3], [-38.5, 9.1], [-36.7, 6.3], [-36.4, 8.4], [-35.2, 7.4], [-34.8, 9.7], [-34.6, 5.3]] as [number, number][]).map(([x, z], k) => Zb(k, [x, 0, z], f));
+const crowd = (f: number): Person3[] => ([[-38.2, 6.1], [-37.9, 7.4], [-38.2, 8.6], [-36.7, 6.7], [-36.4, 8.1], [-35.2, 7.4], [-34.8, 9.0], [-34.6, 5.9]] as [number, number][]).map(([x, z], k) => Zb(k, [x, 0, z], f));
 
 // ---------------- cameras ----------------
 /** a group of n standing around c, head-on */
@@ -240,7 +240,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   oFree: (s, f) => line(s, f, ["claude", "gemini", "grok", "gpt"], { gpt: { e: "relief", plate: "CURED" }, claude: { e: "weary" }, gemini: { e: "weary" }, grok: { e: "weary" } }, { game: 6, day: 26, pantry: 0 }, -1),
   // the last night: the walls are down and the zombies are in the yard; only GPT and Gemini are still alive
   oBreak: (s, f) => { const u = smooth((f - W(9, "broke") + 26) / 24), zs: V3[] = [[1.9, 0, 0.5], [2.5, 0, 1.4], [-1.9, 0, 0.6], [-2.5, 0, 1.4]];
-    return { light: "night", dof: 0, focus: head(YD), closed: SHUT, game: 6, day: 30, pantry: 0, broken: u > 0.15, people: [P("gemini", add(YD, 0.45, 0, -0.3), "shock", 1, { plate: "" }), P("gpt", add(YD, -0.45, 0, -0.3), "shock", -1, { plate: "" }), ...zs.map((z, k) => Zb(k, add(add(YD, 0, 0, 0), z[0] * (2.2 - 1.5 * u), 0, z[2]), f))],
+    return { light: "night", dof: 0, focus: head(YD), closed: SHUT, game: 6, day: 30, pantry: 0, broken: u > 0.15, people: [P("gemini", add(YD, 0.45, 0, -0.3), "shock", 1, { plate: "" }), P("gpt", add(YD, -0.45, 0, -0.3), "shock", -1, { plate: "" }), ...zs.map((z, k) => Zb(k, add(add(YD, 0, 0, 0), z[0] * (1.75 - 1.05 * u), 0, z[2]), f))],
       cam: kick(groupCam(s, f, YD, 8.8, 1), f, W(9, "broke"), 1), subjects: [["gemini", head(add(YD, 0.45, 0, -0.3)), 0.25], ["gpt", head(add(YD, -0.45, 0, -0.3)), 0.25]] }; },
   oDied: (s, f) => ({ board: true, light: "night", dof: 0, focus: SGN, closed: SHUT, game: 6, day: 30, pantry: 0, broken: true, people: [Zb(0, [-48.15, 0, 10.6], f), Zb(2, [-44.75, 0, 10.6], f)], cam: boardCam(s, f, 1, 10.6), subjects: [["the board", add(SGN, 0, 0.4, -0.1), 0.3]] }),
   oGem: (s, f) => solo(s, f, "gemini", "weary", "", { game: 6, day: 30, pantry: 0, broken: true }, -1),
