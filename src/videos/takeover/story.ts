@@ -154,10 +154,14 @@ const bSelf = (n: number): Board => ({ title: "SURVIVORS VS ITSELF", rows: [row(
 const bEnd = (n: number): Board => ({ title: "GOT SOMEONE TO DAY 30", rows: [row("gemini", "YES", undefined, "g"), row("claude", "YES", undefined, "g"), row("gpt", "YES", undefined, "g"), row("grok", n > 0 ? "NEVER" : "", undefined, "r")] });
 
 // ---------------- the shots ----------------
+const TRAVEL = 9, DIVE = 30;
 type Spec = (s: ShotDef, f: number) => St3;
 const SH: [string, number, Spec][] = [];
 const S = (g: string, a: number, spec: Spec) => { SH.push([g, a, spec]); };
 const cyc = (s: ShotDef, f: number, n: number) => Math.min(n - 1, Math.floor(((f - s.a) / Math.max(1, s.b - s.a)) * n));
+/** the same, counted from the end of the camera's flight (n0 frames), so the first of them is seen too */
+const late = (s: ShotDef, f: number, n: number, n0: number) => { const a = s.a + n0; return f < a ? 0 : Math.min(n - 1, Math.floor(((f - a) / Math.max(1, s.b - a)) * n)); };
+const cycL = (s: ShotDef, f: number, n: number, n0: number) => s.a + n0 + Math.round((late(s, f, n, n0) * (s.b - s.a - n0)) / n);
 const cycF = (s: ShotDef, f: number, n: number) => s.a + Math.round((cyc(s, f, n) * (s.b - s.a)) / n);
 
 // 0: the hook
@@ -233,13 +237,13 @@ S("q2", W(8, "In"), (s, f) => at(s, f, "hospital", THREE, "nervous", { light: "n
 S("q3", W(8, "quit") - 6, (s, f) => park(s, f, 1));
 S("q4", W(8, "I"), (s, f) => screen(s, f, "rogue", "grok", { light: "dusk" }, 1));
 S("q4b", W(8, "whose"), (s, f) => park(s, f, -1));
-S("q5", Wn(8, "It", 3), (s, f) => at(s, f, "hospital", THREE, "relief", { drones: parked(f, px("hospital")).map((d) => ({ ...d, p: [d.p[0], d.p[1], 6.6] as V3 })), eyesOff: true }, -1, 11));
+S("q5", Wn(8, "It", 3), (s, f) => at(s, f, "hospital", THREE, "relief", { drones: parked(f, px("hospital")).map((d) => ({ ...d, p: [d.p[0], d.p[1], 4.7] as V3 })), eyesOff: true }, -1, 11));
 S("q6", W(8, "Then"), (s, f) => swarm(s, f, px("hospital"), 7, {}, -1));
 // 9: against itself
-S("s1", A(9), (s, f) => { const a = FOUR[cyc(s, f, 4)]; return screens(s, f, a, a, [], "neutral", {}, 1, cycF(s, f, 4)); });
+S("s1", A(9), (s, f) => { const a = FOUR[late(s, f, 4, DIVE)]; return screens(s, f, a, a, [], "neutral", {}, 1, cycL(s, f, 4, DIVE)); });
 S("s2", W(9, "GPT"), (s, f) => score(s, f, bSelf(0), {}, 1, W(9, "lost") + 2));
 S("s3", W(9, "Claude"), (s, f) => screens(s, f, "claude", "claude", [], "neutral", { light: "dusk" }, -1));
-S("s4", W(9, "Gemini"), (s, f) => score(s, f, bSelf(1), {}, -1));
+S("s4", W(9, "Gemini"), (s, f) => score(s, f, f >= W(9, "person") ? { ...bSelf(1), rows: bSelf(1).rows!.map((r) => (r.ai === "gemini" ? { ...r, val: "1 AND ?" } : r)) } : bSelf(1), {}, -1, W(9, "person")));
 S("s5", Wn(9, "and", 3), (s, f) => score(s, f, { ...bSelf(1), rows: bSelf(1).rows!.map((r) => (r.ai === "gemini" ? { ...r, val: f >= W(9, "cut") ? "1 AND CUT" : "1 AND ?" } : r)) }, {}, 1, W(9, "cut")));
 S("s6", Wn(9, "And", 4), (s, f) => screens(s, f, "claude", "claude", ["tom"], "neutral", {}, 1));
 S("s7", W(9, "Tom") - 4, (s, f) => one(s, f, "tom", [px("subway"), 0, 9.8], "neutral", { light: "dusk" }));
@@ -250,9 +254,11 @@ S("s11", W(9, "On"), (s, f) => tunnel(s, f, -1, true, { people: [P("tom", STD, "
 S("s12", Wn(9, "Tom", 2), (s, f) => ({ ...one(s, f, "tom", STD, "smile"), light: "tunnel" }));
 // 10: the question (the subscribe card covers the last 104 frames)
 S("z1", A(10), (s, f) => ({ light: "night", dof: 0, focus: [0, 4, 14], shadowR: 90, drones: [0, 1, 2, 3, 4, 5].flatMap((i) => flock(f, -30 + i * 13, 1, 9 + (i % 3) * 1.4, 4)), cam: mv(s, f, { pos: [52, 9, -16], look: [6, 2.5, 14], fov: 46, roll: -0.03 }, { pos: [48, 8, -15], look: [4, 2.5, 14], fov: 46, roll: 0 }) }));
-S("z2", W(10, "which"), (s, f) => screen(s, f, "lead", FOUR[cyc(s, f, 4)], {}, -1, cycF(s, f, 4)));
-S("z3", W(10, "Next"), (s, f) => at(s, f, "church", ["zed1", "zed2", "zed3", "zed4"], "dazed", { light: "night", people: ["zed1", "zed2", "zed3", "zed4"].map((w, i) => P(w, [px("church") + (1.5 - i) * 1.0, 0, 9.6 + 0.35 * (i % 2)], "dazed", 0, { march: ((f * 0.018 + i * 0.3) % 1), lean: (i % 2 ? 7 : -7) + 3 * Math.sin(f * 0.09 + i) })) }, 1, 11));
-S("z4", Wn(10, "And", 1), (s, f) => at(s, f, "church", ["omar", "denise", "carl", "rosa"], "nervous", { light: "night" }, -1, 11));
+S("z2", W(10, "which"), (s, f) => screen(s, f, "lead", FOUR[late(s, f, 4, TRAVEL)], {}, -1, cycL(s, f, 4, TRAVEL)));
+/** four people with room for the subscribe card's host between the first and the second */
+const AROUND = [1.62, 0, -0.8, -1.6];
+S("z3", W(10, "Next"), (s, f) => at(s, f, "church", ["zed1", "zed2", "zed3", "zed4"], "dazed", { light: "night", people: ["zed1", "zed2", "zed3", "zed4"].map((w, i) => P(w, [px("church") + AROUND[i], 0, 9.6 + 0.35 * (i % 2)], "dazed", 0, { march: ((f * 0.018 + i * 0.3) % 1), lean: (i % 2 ? 7 : -7) + 3 * Math.sin(f * 0.09 + i) })) }, 1, 11));
+S("z4", Wn(10, "And", 1), (s, f) => at(s, f, "church", ["omar", "denise", "carl", "rosa"], "nervous", { light: "night", people: ["omar", "denise", "carl", "rosa"].map((w, i) => P(w, [px("church") + AROUND[i], 0, 9.8 + 0.12 * (i % 2)], "nervous")) }, -1, 11));
 
 const SPEC: Record<string, Spec> = Object.fromEntries(SH.map(([g, , sp]) => [g, sp]));
 export const SPECS = SPEC;
@@ -269,7 +275,6 @@ const swayed = (s: ShotDef, f: number): St3 => {
 // New format: the camera travels from shot to shot instead of cutting. Over a shot's first TRAVEL frames the camera
 // flies from where the shot before it ended to this shot's own move. A few parts open with a dive from high over
 // the city down into the part's first shot.
-const TRAVEL = 9, DIVE = 30;
 const SECTION = new Set(["d1", "g1", "e1", "s1"]);
 /** shots that still open on a hard cut: the first frame of the video and the picture after the fine print */
 const HARD = new Set(["h1", "r1", "n1", "s8", "z1"]);
@@ -312,7 +317,7 @@ const tags = (key: string, l: Town | null, r: Town | null, a: string, b: string)
   ...(r ? [{ key: key + "r", kind: "tag" as const, text: "ROGUE: " + r.toUpperCase(), f0: Af(a), f1: Bf(b), y: 18.2, x: 95, bg: AI_COL[r] }] : [])];
 const pill = (key: string, text: string, g: string, sub?: string, y = 23.5, size = 72): Item => ({ key, kind: "pill", text, sub, f0: Af(g) + 4, f1: Bf(g), y, size });
 const stamp = (key: string, text: string, f0: number, g: string, bg = RED, y = 23, size = 100, rot = -2): Item => ({ key, kind: "stamp", text, f0, f1: Bf(g), y, rot, bg, fg: "#ffffff", size });
-const TIP0 = W(4, "It"), TIP1 = Bf("m3"), QT0 = W(8, "I"), QT1 = Bf("q4b");
+const TIP0 = W(4, "It"), TIP1 = Bf("m3"), QT0 = W(8, "I"), QT1 = Bf("q4b"), NX0 = Af("z3") + 2, NX1 = Bf("z3");
 export const ITEMS = (): Item[] => ([
   { key: "four", kind: "chips", text: "GEMINI|GPT|GROK|CLAUDE", f0: 0, f1: Bf("h1"), y: 19.5 },
   pill("sim", "A SIMULATION", "r1", undefined, 23, 84),
@@ -329,12 +334,12 @@ export const ITEMS = (): Item[] => ([
   ...tags("q2", "gemini", "grok", "q2", "q3"), ...tags("q5", "gemini", "grok", "q5", "q6"),
   { key: "quit", kind: "paper", sub: "GROK, DAY 20", text: "I won't play a scenario|whose goal is killing the|remaining people.", f0: QT0, f1: QT1, y: 25.5, size: 48 },
   pill("q6p", "DAY 21", "q6", undefined, 24.5, 72),
-  { key: "tomp", kind: "pill", text: "DAY 25", f0: Af("s8") + 6, f1: Bf("s8"), y: 23, size: 78 },
   ...[26, 27, 28, 29].map((d, i): Item => { const a = Af("s9"), n = (Bf("s10") - a) / 4; return { key: "td" + d, kind: "pill", text: "DAY " + d, f0: i === 2 ? Bf("s9") : Math.round(a + i * n), f1: i === 1 ? Bf("s9") : Math.round(a + (i + 1) * n), y: i < 2 ? 23 : 33.5, size: 78 }; }),
   { key: "t30", kind: "pill", text: "DAY 30", f0: Af("s11"), f1: Bf("s11"), y: 23, size: 78 },
+  stamp("next", "NEXT: ZOMBIES", NX0, "z3", RED, 65, 110),
   { key: "four3", kind: "chips", text: "GEMINI|GPT|GROK|CLAUDE", f0: Af("z4") + 4, f1: Bf("z4"), y: 75 },
   { key: "alive", kind: "stamp", text: "ALIVE", f0: W(9, "alive"), f1: Bf("s12"), y: 22, rot: -3, bg: "#1e7a46", fg: "#ffffff", size: 130 },
 ] as Item[]).filter((i) => i.f1 > i.f0);
 /** the words a paper shows are left out of the captions while they are read: the same words never appear twice on screen */
-export const CAPTION_MUTE: [number, number][] = [[TIP0, TIP1], [QT0, QT1]];
+export const CAPTION_MUTE: [number, number][] = [[TIP0, TIP1], [QT0, QT1], [NX0, NX1]];
 void expo; void orbit; void t; void hold;

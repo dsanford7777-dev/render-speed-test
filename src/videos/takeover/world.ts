@@ -101,7 +101,7 @@ export class SdWorld {
     this.city = buildCity(); R.add(this.city.group);
     this.grass = new Grass(this.city.group, this.city.turf, 0.4);
     this.cards = { meal: new CardPool(R, mealTex(), 12, 0.34, 0.27, NOINK) };
-    const rotor = new THREE.MeshBasicMaterial({ color: "#c8d0dc", transparent: true, opacity: 0.3, depthWrite: false }), bm = new THREE.MeshBasicMaterial({ color: "#ffe9a8", transparent: true, opacity: 0.085, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, fog: false });
+    const rotor = new THREE.MeshBasicMaterial({ color: "#c8d0dc", transparent: true, opacity: 0.3, depthWrite: false }), bm = new THREE.MeshBasicMaterial({ color: "#ffe9a8", transparent: true, opacity: 0.055, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, fog: false });
     for (let i = 0; i < 12; i++) { const g = buildDrone(this.eye, rotor), beam = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 1, 1, 28, 1, true).translate(0, -0.5, 0), bm); g.visible = beam.visible = false; beam.layers.set(AFTERINK); beam.renderOrder = 7; R.add(g, beam); this.drones.push({ g, beam }); }
     { const g = this.radio, box = (w: number, h: number, d: number, y: number, c: string) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color: c })); m.position.y = y; m.castShadow = m.receiveShadow = true; g.add(m); return m; };
       box(1.1, 0.62, 0.7, 0.31, "#a8804e"); for (const y of [0.12, 0.31, 0.5]) box(1.13, 0.05, 0.73, y, "#7a5a34"); box(0.86, 0.56, 0.3, 0.91, "#8a4a2c"); const f0 = new THREE.Mesh(new THREE.PlaneGeometry(0.84, 0.54), new THREE.MeshLambertMaterial({ map: radioTex() })); f0.rotation.y = Math.PI; f0.position.set(0, 0.91, -0.155); g.add(f0);

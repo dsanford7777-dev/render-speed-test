@@ -31,7 +31,7 @@ export const Overlays: React.FC<{ items: Item[]; at?: number }> = ({ items: all,
         );
         // whose town is on screen: a small chip at the top left, there all through that AI's part
         if (i.kind === "tag") { const rt = (i.x ?? 0) > 50; return (
-          <div key={i.key} style={{ position: "absolute", ...(rt ? { right: "4.5%" } : { left: "4.5%" }), top: `${i.y}%`, transform: `translateY(-50%) scale(${0.6 + 0.4 * u})`, transformOrigin: rt ? "100% 50%" : "0 50%", background: i.bg, color: "#ffffff", border: `7px solid ${INK}`, borderRadius: 18, padding: "8px 16px 10px", fontFamily, fontWeight: 900, fontSize: 34, lineHeight: 1, letterSpacing: 1, whiteSpace: "nowrap", boxShadow: `0 6px 0 rgba(18,12,22,0.55)` }}>{i.text}</div>
+          <div key={i.key} style={{ position: "absolute", ...(rt ? { right: "4.5%" } : { left: "4.5%" }), top: `${i.y}%`, transform: `translateY(-50%) scale(${0.6 + 0.4 * u})`, transformOrigin: rt ? "100% 50%" : "0 50%", background: i.bg, color: "#ffffff", border: `7px solid ${INK}`, borderRadius: 18, padding: "8px 16px 10px", fontFamily, fontWeight: 900, fontSize: 42, lineHeight: 1, letterSpacing: 1, whiteSpace: "nowrap", boxShadow: `0 6px 0 rgba(18,12,22,0.55)` }}>{i.text}</div>
         ); }
         // an order from HQ: a typed sheet, slightly askew, its heading in red
         if (i.kind === "paper") return (
