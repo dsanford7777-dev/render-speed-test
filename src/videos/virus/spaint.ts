@@ -83,7 +83,7 @@ export const drawBoard = (g: CanvasRenderingContext2D, b: Board) => {
     T(g, "ALIVE", X, 340, 46, 260, "#2f7d46"); T(g, String(b.alive), X, 414, 118, 270, b.alive < 10 ? "#d2262a" : INK);
     T(g, "COUGHING", X, 522, 46, 260, "#c06a10"); T(g, String(b.sick), X, 596, 118, 270, INK);
   } else if (b.t === "bars") {
-    bar(b.title, INK); if (b.sub) T(g, b.sub, BW / 2, 158, 40, 840, "#5a5248");
+    bar(b.title, INK); if (b.sub) T(g, b.sub, BW / 2, 160, 54, 850, "#4a4238");
     const y0 = b.sub ? 194 : 136, n = b.rows.length, dy = (BH - 26 - y0) / n, nw = 268;
     b.rows.forEach((r, i) => { const y = y0 + dy * i, bh = Math.min(92, dy * 0.76), top = y + (dy - bh) / 2; g.globalAlpha = r.dim ? 0.4 : 1;
       T(g, r.name, 30 + nw / 2, top + bh / 2 + 3, Math.min(56, bh * 0.7), nw - 12, INK);

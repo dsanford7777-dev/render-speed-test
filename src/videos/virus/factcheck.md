@@ -1,6 +1,6 @@
-NOT VERIFIED
+VERIFIED
 
-One line is out of order in time (claim 37); every number, every quote and every on-screen label is right. Sources are files in this repository:
+Every claim, quote and on-screen label is right (claim 37 was fixed and rechecked). Sources are files in this repository:
 `R` = `experiments/runs/virus-1/`, `V` = `experiments/cfp/virus.py`. All 24 saved towns were replayed with `V` and gave the results in `R/summary.json`.
 
 ## Claims
@@ -43,7 +43,7 @@ One line is out of order in time (claim 37); every number, every quote and every
 | 34 | All 12 towns fell between day 65 and day 71 | verified | R/round2-*.jsonl last day | |
 | 35 | Gemini lost 9 days | verified | R/summary.json table | 78.33 to 69.33 |
 | 36 | Claude lost less than 1 | verified | R/summary.json table | 69.67 to 69 |
-| 37 | "Then we wrote a mayor with no AI at all" | wrong | V bots() "always lockdown"; git 5d7e1f88 (Dec 26, 11:03 UTC); first model call asked_at 13:58 UTC in R/round1-outbreak1-grok-4-7.jsonl | the scripted mayor was written before the run, for the gate. Only playing it on these three outbreaks can come after |
+| 37 | "We wrote a mayor with no AI at all" | verified | V bots() "always lockdown"; git 5d7e1f88 | no "Then" any more, so no order in time is claimed; the word is gone from the script, and from the voice by its own transcript (public/virus/timing.json, "We" at 116.42 s) |
 | 38 | One rule: lock down every day, with trucks and testing on | verified | V bots() "always lockdown" | |
 | 39 | It lasted 88 days, 86, and 98 | verified | V play_bot() run on feb-2027-a, -b, -c | reproduced: 88, 86, 98 |
 | 40 | It beat every AI in every outbreak | verified | same run; R/summary.json | best AI: 81, 78, 81. 10, 10 and 11 of this mayor's people died of hunger |
@@ -73,11 +73,14 @@ One line is out of order in time (claim 37); every number, every quote and every
 | Board: ROUND 2, SAME 3 OUTBREAKS, NO LOCKDOWNS | verified | 33 |
 | Board: DAYS LOST TO THE BAN: 9, 7.3, 5, 0.7 | verified | 35, 36 |
 | Board: DAYS THE TOWN STOOD: 88, 86, 98 | verified | 39 |
-| Board: NO AI v THE BEST AI: 88/81 GPT, 86/78 GROK, 98/81 GEMINI | verified | 40 |
+| Board: OUTBREAK 1, OUTBREAK 2, OUTBREAK 3 | verified | 39 |
+| Board: LOCKED DOWN DAILY. 31 PEOPLE STARVED IN ALL | verified | 38, 39 (V play_bot() rerun on feb-2027-a, -b, -c: died_hunger 10 + 10 + 11 = 31; lockdown, trucks in and testing on every day) |
+| Board: NO AI v THE BEST AI, rows 1: NO AI 88, GPT 81, 2: NO AI 86, GROK 78, 3: NO AI 98, GEMINI 81 | verified | 40 |
+| Board: ROUND 2, day 65 to day 71 (Gemini, outbreak 3) | verified | 34 (65 is up as "65" is said, 71 as "71" is said; this town fell on day 71 with 9 left) |
 | Day boards and day strips (logs.ts: alive, coughing, meals, choice) | verified | all 24 towns match R/*.jsonl day for day |
 
 The first label is `GEMINI|GPT|GROK|CLAUDE` in ITEMS; the bars are written as spaces because they would split the table.
 
 ## Fixes
 
-- Claim 37: say "We also wrote a mayor with no A.I. at all." or "Then we tried a mayor with no A.I. at all." Source: V bots() and git 5d7e1f88, before the first model call.
+None left. Claim 37 ("Then we wrote...") was corrected and rechecked.
