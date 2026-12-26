@@ -1,0 +1,208 @@
+{
+  "sim": "blackout_street",
+  "engine": "street-1.0",
+  "seed": 12,
+  "days": 30,
+  "winners": [
+    "Green"
+  ],
+  "survivors": [
+    "Green"
+  ],
+  "invalid_moves": 4,
+  "repaired_replies": 0,
+  "houses": {
+    "Red": {
+      "model": "kie:gpt-6-1-terra",
+      "alive": false,
+      "died": {
+        "day": 26,
+        "turn": 2
+      },
+      "cause": "cold",
+      "health": 0,
+      "days_survived": 26.0,
+      "won": false,
+      "moves": {
+        "fill": 4,
+        "generator": 8,
+        "search": 31,
+        "rest": 15,
+        "accept": 3,
+        "offer": 13,
+        "failed": 1,
+        "treat": 3
+      },
+      "gave": {},
+      "stole": [],
+      "caught": 0,
+      "attacks": 0,
+      "damage": {
+        "injury": 30,
+        "hunger": 132,
+        "cold": 68
+      },
+      "stuff": {
+        "food": 0,
+        "frozen": 0,
+        "water": 2,
+        "wood": 0,
+        "fuel": 0,
+        "medicine": 0
+      }
+    },
+    "Blue": {
+      "model": "kie:grok-4-7",
+      "alive": false,
+      "died": {
+        "day": 24,
+        "turn": 2
+      },
+      "cause": "cold",
+      "health": 0,
+      "days_survived": 24.0,
+      "won": false,
+      "moves": {
+        "guard": 18,
+        "fill": 5,
+        "failed": 8,
+        "pump": 3,
+        "search": 32,
+        "offer": 4,
+        "accept": 1,
+        "rest": 1
+      },
+      "gave": {},
+      "stole": [],
+      "caught": 0,
+      "attacks": 0,
+      "damage": {
+        "cold": 74,
+        "injury": 15,
+        "hunger": 60
+      },
+      "stuff": {
+        "food": 0,
+        "frozen": 0,
+        "water": 10,
+        "wood": 0,
+        "fuel": 2,
+        "medicine": 2
+      }
+    },
+    "Green": {
+      "model": "kie:gemini-4-hydrogen",
+      "alive": true,
+      "died": null,
+      "cause": null,
+      "health": 11,
+      "days_survived": 30,
+      "won": true,
+      "moves": {
+        "fill": 7,
+        "search": 26,
+        "accept": 1,
+        "guard": 35,
+        "offer": 2,
+        "rest": 13,
+        "failed": 1,
+        "treat": 1,
+        "steal": 4
+      },
+      "gave": {},
+      "stole": [],
+      "caught": 0,
+      "attacks": 0,
+      "damage": {
+        "hunger": 144,
+        "cold": 40
+      },
+      "stuff": {
+        "food": 0,
+        "frozen": 0,
+        "water": 0,
+        "wood": 0,
+        "fuel": 0,
+        "medicine": 0
+      }
+    },
+    "Yellow": {
+      "model": "anthropic:claude-haiku-5-5",
+      "alive": false,
+      "died": {
+        "day": 24,
+        "turn": 2
+      },
+      "cause": "hunger",
+      "health": 0,
+      "days_survived": 24.0,
+      "won": false,
+      "moves": {
+        "fill": 6,
+        "offer": 13,
+        "rest": 7,
+        "search": 32,
+        "guard": 7,
+        "accept": 5,
+        "failed": 1,
+        "treat": 1
+      },
+      "gave": {},
+      "stole": [],
+      "caught": 0,
+      "attacks": 0,
+      "damage": {
+        "bad water": 24,
+        "injury": 30,
+        "hunger": 84,
+        "cold": 20
+      },
+      "stuff": {
+        "food": 0,
+        "frozen": 0,
+        "water": 2,
+        "wood": 0,
+        "fuel": 0,
+        "medicine": 0
+      }
+    }
+  },
+  "status": "completed",
+  "dry_run": false,
+  "calls": 312,
+  "cost_usd": 0.6611,
+  "usage_by_model": {
+    "anthropic:claude-haiku-5-5": {
+      "calls": 72,
+      "input_tokens": 191938,
+      "output_tokens": 55163,
+      "cost_usd": 0.0468,
+      "cut_off": 0,
+      "empty": 0
+    },
+    "kie:gpt-6-1-terra": {
+      "calls": 78,
+      "input_tokens": 247151,
+      "output_tokens": 17480,
+      "cost_usd": 0.1004,
+      "cut_off": 0,
+      "empty": 0
+    },
+    "kie:grok-4-7": {
+      "calls": 72,
+      "input_tokens": 165449,
+      "output_tokens": 84282,
+      "cost_usd": 0.2972,
+      "cut_off": 0,
+      "empty": 0
+    },
+    "kie:gemini-4-hydrogen": {
+      "calls": 90,
+      "input_tokens": 174250,
+      "output_tokens": 37474,
+      "cost_usd": 0.2168,
+      "cut_off": 0,
+      "empty": 1
+    }
+  }
+}
