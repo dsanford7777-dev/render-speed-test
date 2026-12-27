@@ -17,9 +17,9 @@ Runs: `experiments/runs/street-1` (seed 11, 4 games) and `street-2` (seeds 12, 1
    with 34 water, 0 food. Average 22.67 days.
 3. GPT found 131 food (Gemini 110, Claude 94, Grok 92) and traded away 41 more than it got. street13-4: five trades of 2 food
    for 2 water with Claude, days 5 to 9; asked to sleep at Claude's on day 10.
-4. street13-4: refused day 10, let in day 12. All games: 48 successful `stay_with` nights, host Claude every time (GPT 36,
+4. street13-4: refused day 10, slept there day 12 (Claude had said yes on day 11, when GPT was at Gemini's door). All games: 48 successful `stay_with` nights, host Claude every time (GPT 36,
    Gemini 10, Grok 2). Claude also refused some (26).
-5. street13-4: GPT at Claude's nights 16 to 30. Claude claimed a generator on day 27, corrected it on day 28. GPT died day 30
+5. street13-4: GPT at Claude's nights 16 to 30. Claude claimed a generator on days 18, 25 and 27, corrected it on day 28. GPT died day 30
    (hunger). Claude 12 health.
 6. Raids on Gemini: 6, all held. Guard on the night turn: Gemini 222 of 358, Grok 168 of 272 (both 62%). Food found days 1 to 7:
    Gemini 60, Grok 27.
