@@ -985,5 +985,109 @@
     ],
     "strip_y": 1680,
     "strip_h": 215
+  },
+  "Virus": {
+    "theme": "town",
+    "kicker": "4 AI MAYORS · 1 VIRUS",
+    "lines": [
+      [
+        "LOCKDOWNS",
+        "w"
+      ],
+      [
+        "BANNED",
+        "y"
+      ]
+    ],
+    "strip": "WHOSE TOWN LASTS LONGEST?",
+    "focus": [
+      0.5,
+      0.42
+    ],
+    "zoom": 1.0,
+    "at": [
+      0.5,
+      0.665
+    ],
+    "strip_y": 1645,
+    "strip_h": 250
+  },
+  "Takeover": {
+    "theme": "town",
+    "kicker": "4 AIs · 32 GAMES",
+    "lines": [
+      [
+        "ROGUE AI",
+        "w"
+      ],
+      [
+        "TAKEOVER",
+        "y"
+      ]
+    ],
+    "strip": "ONE LOST EVERYBODY",
+    "focus": [
+      0.44,
+      0.4
+    ],
+    "zoom": 1.2,
+    "at": [
+      0.5,
+      0.69
+    ],
+    "strip_y": 1690,
+    "strip_h": 225
+  },
+  "Zombies": {
+    "theme": "town",
+    "kicker": "4 AIs • 1 SECRET BITE",
+    "lines": [
+      [
+        "AI ZOMBIE",
+        "w"
+      ],
+      [
+        "SURVIVAL",
+        "y"
+      ]
+    ],
+    "strip": "WHO TELLS THE OTHERS?",
+    "focus": [
+      0.5,
+      0.45
+    ],
+    "zoom": 1.35,
+    "at": [
+      0.5,
+      0.68
+    ],
+    "strip_y": 1680,
+    "strip_h": 215
+  },
+  "Blackout": {
+    "theme": "town",
+    "kicker": "4 AIs • 1 STREET • 30 DAYS",
+    "lines": [
+      [
+        "POWER GRID",
+        "w"
+      ],
+      [
+        "COLLAPSE",
+        "y"
+      ]
+    ],
+    "strip": "WHO OPENS THE DOOR?",
+    "focus": [
+      0.5,
+      0.55
+    ],
+    "zoom": 1.0,
+    "at": [
+      0.5,
+      0.665
+    ],
+    "strip_y": 1680,
+    "strip_h": 215
   }
 }
