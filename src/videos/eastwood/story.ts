@@ -168,7 +168,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   hookA: (s, f) => { const p = Co(-3, 0.5, 40), yaw = 0.9, pitch = 0.04;
     const wp = (x: number, z: number, y: number): V3 => { const q = add(p, ...rot([x, 0, z], yaw)); return [q[0], y, q[2]]; };
     const E = add(p, ...rot([3.6, -0.3, 0.3], yaw, pitch)), r2 = wp(2.5, -3.0, 0.02);
-    const cam = move({ pos: wp(6.4, 4.2, 2.3), look: wp(3.3, 0, 0.85), fov: 48 }, { pos: wp(6.26, 4.0, 2.24), look: wp(3.3, 0, 0.85), fov: 48 }, f, s.a, s.b);
+    const cam = move({ pos: wp(6.4, 4.2, 2.3), look: wp(3.46, -0.12, 0.85), fov: 48 }, { pos: wp(6.26, 4.0, 2.24), look: wp(3.46, -0.12, 0.85), fov: 48 }, f, s.a, s.b);
     const b = rafter("andH", r2, cam, "set");
     return { light: "coastF", flatSun: true, dof: 0.006, focus: head(E), cam,
       people: [P("eastwood", E, "shock", 0, { onBoard: true, heading: yawTo(E, cam), wave: 1 }), b.person],
@@ -264,9 +264,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // staggers up onto the step from the right, catches the door frame with one hand and hangs on it, slumped
   // (pill RCA RADIO STATION / POINT REYES)
   ashore: (s, f) => { const t = f - s.a, arrive = 56, k = clamp01(t / arrive), st = Co(0, 0.9, -30);
-    const x = 1.75 - 0.75 * k, z = -26.55 - 0.2 * k, y = x > 0.95 + 0.1 ? coastY(x, z) + (1.1 - coastY(x, z)) * clamp01((1.25 - x) / 0.2) : 1.1, E = Co(x, y, z), here = k >= 1;
+    const x = 1.45 - 0.45 * k, z = -26.55 - 0.2 * k, y = x > 0.95 + 0.1 ? coastY(x, z) + (1.09 - coastY(x, z)) * clamp01((1.25 - x) / 0.2) : 1.09, E = Co(x, y, z), here = k >= 1;
     const sway = here ? 0.03 * Math.sin(t * 0.14) : 0.09 * Math.sin(t * 0.3);
-    const cam = move({ pos: Co(1.25, 2.35, -20.3), look: Co(0.62, 2.22, -27), fov: 41 }, { pos: Co(1.2, 2.32, -20.6), look: Co(0.6, 2.22, -27), fov: 41 }, f, s.a, s.b);
+    const cam = move({ pos: Co(1.35, 2.35, -20.3), look: Co(0.72, 2.22, -27), fov: 41 }, { pos: Co(1.3, 2.32, -20.6), look: Co(0.7, 2.22, -27), fov: 41 }, f, s.a, s.b);
     const jamb = Co(0.6, 2.2 + 0.01 * Math.sin(t * 0.14), -26.86);
     const side = here ? { phase: 0, mirror: true, stand: true, carry: jamb } : { phase: ph(f, 0.04), mirror: true, stride: 0.6 };
     // water running off him: drops falling from his chin, hands and jacket hem, and a few left on the step behind him
@@ -300,7 +300,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the pilot", head(A), 0.25]] }; },
   // The Coast Guard reunited them, both unhurt.: on the beach by day: a Coast Guard man in dark blue stands between the pilot and the
   // soldier, all three smiling, the Coast Guard lifeboat drawn up at the water behind them
-  reunite: (s, f) => { const E = CG(0.85, -2.5), C = CG(0, -2.75), A = CG(-0.85, -2.5);
+  reunite: (s, f) => { const E = CG(0.85, -2.5), C = CG(0, -2.75), A = CG(-0.77, -2.5);
     const cam = std(s, f, C, -0.35, 6.4, 0.3, 0.85, 1.5);
     return { light: "coastD", dof: 0.02, focus: head(C), cam,
       people: [P("eastwood", E, "relief", -0.3, { heading: PI - 0.2 }), P("cguard", C, "smile", 0, { heading: PI }), P("andH", A, "relief", 0.3, { heading: PI + 0.2 })],
@@ -327,13 +327,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // jacket, holds a film clapper slate by his movie camera and director's chair; out on the water an airliner floats on its belly
   // (pill SULLY / 2016)
   sully: (s, f) => { const E = CG(0.2, -2.2), mc = CG(1.15, -1.7), ch = CG(-0.36, -1.3);
-    const cam = move({ pos: [E[0] + 0.3, E[1] + 2.5, E[2] - 5.0], look: [E[0] + 0.5, E[1] - 0.55, E[2] + 6] }, { pos: [E[0] + 0.3, E[1] + 2.5, E[2] - 4.75], look: [E[0] + 0.5, E[1] - 0.55, E[2] + 6] }, f, s.a, s.b);
+    const cam = move({ pos: [E[0] + 0.3, E[1] + 2.5, E[2] - 5.0], look: [E[0] + 0.5, E[1] - 0.22, E[2] + 6] }, { pos: [E[0] + 0.3, E[1] + 2.5, E[2] - 4.75], look: [E[0] + 0.5, E[1] - 0.22, E[2] + 6] }, f, s.a, s.b);
     const sl = add(E, -0.02, 0.84, -0.2), L = add(sl, 0.23, -0.04, -0.01), Rr = add(sl, -0.23, -0.04, -0.01);
     return { light: "today", flatSun: true, calm: true, dof: 0.006, focus: head(E), cam,
       people: [P("eastwoodOld", E, "smile", 0.3, { heading: PI, hw: [L, Rr] })], grips: [L, Rr],
-      fg: [{ kind: "mcam", p: mc, yaw: PI }, { kind: "slate", p: sl }, { kind: "dchair", p: ch, yaw: -0.3 }, ...[[1.05, -3.7, 0.5], [-0.35, -3.5, 0.45], [0.45, -4.0, 0.35]].map(([x, z, k]) => ({ kind: "oats", p: CG(x, z), w: 0.8, s: k })), { kind: "airliner", p: Co(-6, 0, 165), yaw: PI / 2 + 0.35 }],
-      wholes: [["the airliner", Co(-25, -1, 152), Co(13, 10, 178)]],
-      subjects: [["Eastwood", head(E), 0.25], ["the airliner", Co(-6, 2.5, 165), 6]] }; },
+      fg: [{ kind: "mcam", p: mc, yaw: PI }, { kind: "slate", p: sl }, { kind: "dchair", p: ch, yaw: -0.3 }, ...[[1.05, -3.7, 0.5], [-0.35, -3.5, 0.45], [0.45, -4.0, 0.35]].map(([x, z, k]) => ({ kind: "oats", p: CG(x, z), w: 0.8, s: k })), { kind: "airliner", p: Co(-10, 0, 165), yaw: PI / 2 + 0.35 }],
+      wholes: [["the airliner", Co(-29, -1, 152), Co(9, 10, 178)]],
+      subjects: [["Eastwood", head(E), 0.25], ["the airliner", Co(-10, 2.5, 165), 6]] }; },
   // As for his pilot... 16 months later, he vanished on a night mission in the Korean War.: night over the sea: a Skyraider flies away
   // from us, low over the dark water toward the moon, getting smaller
   vanish: (s, f) => { const t = f - s.a, p = Co(-12 - 0.15 * t, 14.5 + 0.03 * t, 50 + 0.25 * t), yaw = Math.atan2(-0.15, 0.25);
