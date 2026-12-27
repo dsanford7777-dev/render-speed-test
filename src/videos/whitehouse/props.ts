@@ -60,12 +60,25 @@ export const buildWProp = (kind: string, w = 0): THREE.Group => {
   if (kind === "post") { // a timber shore: from the floor to height w/10, braced
     const h = (w || 30) / 10; b.add(B(-0.09, 0.08, -0.09, 0.09, h - 0.14, 0.09), oak); b.add(B(-0.24, 0, -0.14, 0.24, 0.08, 0.14), dk); b.add(B(-0.34, h - 0.14, -0.14, 0.34, h, 0.14), dk); for (const s of [-1, 1]) b.add(rod(V(0, h - 0.6, 0), V(s * 0.28, h - 0.16, 0), 0.035), oak); }
   if (kind === "ceilbeam") { const L = (w || 50) / 10; b.add(B(-L / 2, 0, -0.14, L / 2, 0.24, 0.14), dk); }
-  if (kind === "joist") { // a big old floor beam (origin at its middle), notched out for two upright pipes, bored for wires
-    const wd = M("whBeam", "#a87444"), end = M("whBeamE", "#e6c088"), pipe = M("whPipe", "#5f8aa6"), cut = M("whHole", "#3a2418");
-    b.add(B(-2.4, -0.3, -0.16, 2.4, 0.3, 0.16), wd); for (const y of [-0.17, 0.05, 0.19]) b.add(B(-2.4, y, -0.163, 2.4, y + 0.012, -0.16), M("whGrain", "#8a5a32"));
-    for (const x of [-0.56, 0.56]) { b.add(B(x - 0.15, -0.04, -0.166, x + 0.15, 0.3, -0.16), end); b.add(B(x - 0.11, -0.01, -0.172, x + 0.11, 0.3, -0.166), cut); b.add(cyl(0.055, 0.055, 1.3, x, -0.12, -0.2, 16), pipe); for (const y of [-0.46, 0.42]) b.add(cyl(0.075, 0.075, 0.07, x, y, -0.2, 16), iron); }
-    for (const [x, c] of [[-0.2, "#c8362c"], [0.14, "#26262c"]] as [number, string][]) { b.add(new THREE.CircleGeometry(0.07, 16).rotateY(Math.PI).translate(x, -0.05, -0.17), cut); const wm = M("whW" + c, c); b.add(rod(V(x, -0.05, -0.18), V(x + 0.06, -0.3, -0.24), 0.016), wm); b.add(rod(V(x + 0.06, -0.3, -0.24), V(x + 0.4, -0.42, -0.24), 0.016), wm); b.add(rod(V(x + 0.4, -0.42, -0.24), V(x + 2.2, -0.36, -0.24), 0.016), wm); }
-    for (let k = 0; k < 16; k++) b.add(chunk(0.012 + 0.014 * rr(k), (rr(k + 2) - 0.5) * 0.9, -0.33, -0.2), end); }
+  if (kind === "joist") { // a big old floor beam running wall to wall (origin at its middle): a saw notch in its top, a hole cut
+    // through it for an upright pipe, small holes bored for two wires
+    const wd = M("whBeam", "#a87444"), grain = M("whGrain", "#8a5a32"), end = M("whBeamE", "#e6c088"), pipe = M("whPipe", "#5f8aa6"), cut = M("whHole", "#3a2418");
+    const n0 = 0.17, n1 = 0.47; // the notch
+    const px = 0.72, h = 0.12; // the pipe's hole, right through the beam
+    b.add(B(-2.6, -0.2, -0.14, px - h, 0.04, 0.14), wd); b.add(B(-2.6, 0.04, -0.14, n0, 0.2, 0.14), wd); b.add(B(n1, 0.04, -0.14, px - h, 0.2, 0.14), wd);
+    b.add(B(px + h, -0.2, -0.14, 2.6, 0.2, 0.14), wd); b.add(B(px - h, -0.2, -0.14, px + h, -0.12, 0.14), wd); b.add(B(px - h, 0.14, -0.14, px + h, 0.2, 0.14), wd);
+    b.add(B(n0, 0.04, -0.142, n1, 0.065, 0.14), end); for (const x of [n0, n1]) b.add(B(x - 0.02, 0.04, -0.146, x + 0.02, 0.2, 0.14), end);
+    for (const [y, x0, x1] of [[-0.12, -2.6, 0.56], [-0.12, 0.88, 2.6], [0.1, -2.6, n0 - 0.05], [0.12, 0.9, 2.6]]) b.add(B(x0, y, -0.143, x1, y + 0.012, -0.14), grain);
+    // the pipe, floor to ceiling, up through the hole: dark inside, pale sawn edges round it
+    b.add(B(px - h, -0.12, 0.12, px + h, 0.14, 0.135), cut); for (const x of [px - h - 0.03, px + h]) b.add(B(x, -0.15, -0.146, x + 0.03, 0.17, -0.14), end); for (const y of [-0.15, 0.14]) b.add(B(px - h, y, -0.146, px + h, y + 0.03, -0.14), end);
+    b.add(cyl(0.065, 0.065, 5.6, px, 2.05, 0, 16), pipe); for (const y of [-0.42, 0.42, 1.7]) b.add(cyl(0.085, 0.085, 0.08, px, y, 0, 16), iron); b.add(cyl(0.13, 0.15, 0.05, px, -0.725, 0, 20), iron);
+    // a timber prop under the joist while he works on it
+    b.add(B(0.3, -0.69, -0.08, 0.44, -0.24, 0.08), grain); b.add(B(0.22, -0.75, -0.14, 0.52, -0.69, 0.14), grain); b.add(B(0.22, -0.26, -0.14, 0.52, -0.2, 0.14), grain);
+    // wires: out of two bored holes and along the face of the beam
+    for (const [x, y, c] of [[-0.12, -0.06, "#c8362c"], [0.14, -0.1, "#26262c"]] as [number, number, string][]) { b.add(new THREE.CircleGeometry(0.05, 16).rotateY(Math.PI).translate(x, y, -0.147), cut); const wm = M("whW" + c, c);
+      b.add(rod(V(x, y, -0.15), V(x - 0.14, y - 0.09, -0.17), 0.016), wm); b.add(rod(V(x - 0.14, y - 0.09, -0.17), V(-2.6, y - 0.09, -0.17), 0.016), wm); } }
+  if (kind === "offcut") { // the piece sawn out, lying on the floor
+    b.add(B(-0.19, 0, -0.1, 0.19, 0.16, 0.1), M("whBeam", "#a87444")); for (const x of [-0.19, 0.19]) b.add(B(x - 0.012, 0.01, -0.09, x + 0.012, 0.15, 0.09), M("whBeamE", "#e6c088")); }
   if (kind === "saw") { b.add(B(-0.28, -0.05, -0.006, 0.2, 0.05, 0.006), grey); for (let x = -0.28; x < 0.2; x += 0.05) b.add(new THREE.ConeGeometry(0.022, 0.035, 3).rotateX(Math.PI).translate(x + 0.025, -0.065, 0), grey); b.add(B(0.2, -0.07, -0.02, 0.32, 0.08, 0.02), dk); }
   if (kind === "suitcase") { const c = M("whCase", "#8a4a2a"); b.add(B(-0.22, 0, -0.07, 0.22, 0.28, 0.07), c); for (const x of [-0.13, 0.13]) b.add(B(x - 0.02, -0.002, -0.075, x + 0.02, 0.282, 0.075), dk); for (const x of [-0.06, 0.06]) b.add(B(x - 0.012, 0.28, -0.012, x + 0.012, 0.33, 0.012), dk); b.add(B(-0.07, 0.32, -0.012, 0.07, 0.345, 0.012), dk); }
   if (kind === "trowel") { b.add(B(-0.1, -0.02, -0.01, 0.1, 0.1, 0.01), grey); b.add(rod(V(0, -0.03, 0), V(0, -0.12, 0), 0.022), dk); }
