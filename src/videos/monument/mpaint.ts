@@ -19,11 +19,15 @@ export const streakTex = () => ctex("mnStreak", 512, 512, (g, r) => {
     for (const [w, al] of [[64, 0.1], [34, 0.14], [12, 0.24]]) { g.strokeStyle = `rgba(128,82,44,${al})`; g.lineWidth = w * (0.6 + 0.7 * ((k * 3) % 5) / 4); g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); } }
   for (const [w, al] of [[34, 0.1], [14, 0.18]]) { g.strokeStyle = `rgba(80,70,58,${al})`; g.lineWidth = w; g.strokeRect(0, 0, 512, 512); }
 });
-/** a veined marble block face with a carved border */
-export const veinTex = () => ctex("mnVein", 512, 320, (g, r) => {
-  g.fillStyle = "#ece7dc"; g.fillRect(0, 0, 512, 320);
-  for (let k = 0; k < 16; k++) { g.strokeStyle = `rgba(110,104,110,${0.2 + r() * 0.3})`; g.lineWidth = 1 + r() * 4; g.beginPath(); let x = r() * 512, y = r() * 320; g.moveTo(x, y); for (let i = 0; i < 5; i++) { x += 20 + r() * 60; y += (r() - 0.5) * 70; g.lineTo(x, y); } g.stroke(); }
-  g.strokeStyle = "#8a8074"; g.lineWidth = 12; g.strokeRect(34, 30, 444, 260); g.strokeStyle = "#ffffff"; g.lineWidth = 4; g.strokeRect(44, 40, 424, 240);
+/** the Pope's marble: white with speckles and a few soft grey veins (no border or thin lines: a framed, scribbled face read as
+ *  a whiteboard, contact review 1) */
+export const veinTex = () => ctex("mnVein2", 512, 512, (g, r) => {
+  g.fillStyle = "#f4f1ea"; g.fillRect(0, 0, 512, 512);
+  for (let k = 0; k < 900; k++) { g.fillStyle = `rgba(${r() < 0.6 ? "130,124,126" : "255,255,255"},${0.08 + r() * 0.2})`; g.beginPath(); g.arc(r() * 512, r() * 512, 2 + r() * 7, 0, 7); g.fill(); }
+  g.lineCap = "round"; g.lineJoin = "round";
+  for (let k = 0; k < 3; k++) { const pts: [number, number][] = [[60 + k * 170 + r() * 50, -20]];
+    for (let i = 1; i <= 8; i++) pts.push([pts[i - 1][0] - 26 + (r() - 0.5) * 50, -20 + i * 70]);
+    for (const [w, al] of [[54, 0.1], [24, 0.18]]) { g.strokeStyle = `rgba(104,100,116,${al})`; g.lineWidth = w; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); } }
 });
 /** the newspaper page of 1862: the cartoon's title, a drawing of the stump with cattle round it, columns of type */
 export const beefTex = () => ctex("mnBeef", 640, 820, (g, r) => {

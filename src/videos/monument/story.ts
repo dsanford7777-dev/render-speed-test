@@ -190,26 +190,28 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       fg: [{ kind: "mtable", p: Rm(0, 0, 0.0), w: 14 }, { kind: "box", p: box, w: 1, s: 1.3 }],
       subjects: [["the clerk", head(Cl), 0.25], ["the empty box", add(box, 0, 0.15, 0), 0.1]] }; },
   // That year, men said to be Know-Nothings, a secret anti-Catholic party: at night, three men close in on the block by its lantern
-  men: (s, f) => { const u = u01(s, f), Z = -70, A: V3 = [0.8, 0, Z + 7], Bp: V3 = [-0.02, 0, Z + 8.2], C: V3 = [-0.62, 0, Z + 7.1], blk: V3 = [0, 0.42, Z + 6.4];
+  men: (s, f) => { const u = u01(s, f), Z = -70, A: V3 = [0.8, 0, Z + 7], Bp: V3 = [-0.02, 0, Z + 8.2], C: V3 = [-0.62, 0, Z + 7.1], blk: V3 = [0, 0.705, Z + 6.4];
     const cam = hz([0, 1.75, Z + 0.8 + 0.4 * u], 0, 0, 0.365, 46);
-    return { light: "night", set: "mall", dof: 0.006, focus: head(Bp), cam,
+    return { light: "night", set: "mall", flatSun: true, dof: 0.006, focus: head(Bp), cam,
       people: [P("kn1", A, "set", -0.6, { heading: PI + 0.5 }), P("kn2", Bp, "sly", 0, { heading: PI }), P("kn3", C, "set", 0.6, { heading: PI - 0.5 })],
-      fg: [mon(STUMP), { kind: "popeBlock", p: blk }, { kind: "trestle", p: [blk[0], 0, blk[2]], s: 0.6 }, { kind: "lantern2", p: [0.72, 0, Z + 6.2] }], crop: ["the stump"],
-      subjects: [["a man", head(Bp), 0.25], ["the block", add(blk, 0, 0.35, 0), 0.3]] }; },
+      fg: [mon(STUMP), { kind: "popeBlock", p: blk, yaw: 0.35 }, { kind: "popeBarrow", p: [blk[0], 0.68, blk[2]] }, { kind: "crib", p: [blk[0], 0, blk[2]], w: 66 }, { kind: "lantern2", p: [0.72, 0, Z + 6.2] }], crop: ["the stump"],
+      subjects: [["a man", head(Bp), 0.25], ["the block", add(blk, 0, 0.25, 0), 0.3]] }; },
   // stole a marble block sent by the Pope: two of them lug it off between them in the dark
-  carry: (s, f) => { const u = u01(s, f), Z = -70, x = 0.18 - 0.36 * u, blk: V3 = [x, 0.55, Z + 6.6], A: V3 = [x + 0.68, 0, Z + 6.7], Bq: V3 = [x - 0.62, 0, Z + 6.7];
+  carry: (s, f) => { const u = u01(s, f), Z = -70, x = 0.18 - 0.24 * u, blk: V3 = [x, 0.745, Z + 6.6], A: V3 = [x + 0.68, 0, Z + 6.7], Bq: V3 = [x - 0.68, 0, Z + 6.7];
+    // carried low on a hand-barrow: each man grips the front pole with both hands, one each side of him
+    const bar: V3 = [x, 0.72, Z + 6.6], gA = [0.5, 0.86].map((d) => add(bar, d, 0, -0.17)), gB = [0.5, 0.86].map((d) => add(bar, -d, 0, -0.17));
     const cam = hz([0, 1.65, Z + 0.45], 0, 0, 0.405, 46);
-    return { light: "night", set: "mall", dof: 0.006, focus: blk, cam,
-      people: [P("kn1", A, "set", -0.5, { heading: PI + 0.7, hw: [add(blk, 0.43, 0.14, -0.12)] }), P("kn3", Bq, "set", 0.5, { heading: PI - 0.7, hw: [add(blk, -0.43, 0.14, -0.12)] })],
-      grips: [add(blk, 0.43, 0.14, -0.12), add(blk, -0.43, 0.14, -0.12)],
-      fg: [mon(STUMP), { kind: "popeBlock", p: blk, s: 1 }], crop: ["the stump"],
-      subjects: [["the block", add(blk, 0, 0.35, 0), 0.3]] }; },
+    return { light: "night", set: "mall", flatSun: true, dof: 0.006, focus: blk, cam,
+      people: [P("kn1", A, "set", -0.5, { heading: PI + 0.7, hw: gA, skinHands: true }), P("kn3", Bq, "set", 0.5, { heading: PI - 0.7, hw: gB, skinHands: true })],
+      
+      fg: [mon(STUMP), { kind: "popeBlock", p: blk, yaw: 0.35 }, { kind: "popeBarrow", p: bar, w: 94 }], crop: ["the stump"],
+      subjects: [["the block", add(blk, 0, 0.25, 0), 0.3]] }; },
   // and reportedly dumped it in the Potomac: the block tips off the end of a wharf and hits the river
-  dump: (s, f) => { const d = f - s.a, fall = clamp01((d - 6) / 18), blk = Rv(0.05, 0.55 - 1.75 * fall * fall, 2.2 + 1.3 * fall), A = Rv(0.76, 0.5, 1.2), Bq = Rv(-0.56, 0.5, 1.3);
+  dump: (s, f) => { const d = f - s.a, fall = clamp01((d - 6) / 18), blk = Rv(0.05, 0.5 - 1.7 * fall * fall, 1.68 + 1.85 * fall), A = Rv(0.76, 0.5, 1.2), Bq = Rv(-0.56, 0.5, 1.3);
     const cam = move({ pos: Rv(0, 3.15, -4.0), look: Rv(0, 0.5, 2.6) }, { pos: Rv(0, 3.1, -3.8), look: Rv(0, 0.55, 2.6) }, f, s.a, s.b);
     return { light: "night", set: "river", dof: 0.006, focus: blk, cam: { ...cam, fov: 48 },
       people: [P("kn2", A, "sly", -0.6, { heading: PI + 0.8, y0: 0.5 }), P("kn1", Bq, "set", 0.6, { heading: PI - 0.8, y0: 0.5 })],
-      fg: [{ kind: "popeBlock", p: blk, tilt: 0.9 * fall }, ...(d >= 22 ? [{ kind: "splash", p: Rv(0.05, -0.38, 3.55), w: Math.min(10, Math.floor((d - 22) / 2.2)) } as Fg[number]] : [])],
+      fg: [{ kind: "popeBlock", p: blk, tilt: 0.9 * fall, yaw: 0.35 }, ...(d >= 22 ? [{ kind: "splash", p: Rv(0.05, -0.38, 3.55), w: Math.min(10, Math.floor((d - 22) / 2.2)) } as Fg[number]] : [])],
       subjects: [["a man", head(A), 0.25], ["the splash", Rv(0.05, 0.0, 3.5), 0.5]] }; },
   // Men aligned with that party won control of the society running it: the new man takes the chair's place; his two friends close round
   takeover: (s, f) => { const Bs = Rm(0, 0, 0.6), A = Rm(0.74, 0, 0.95), Bq = Rm(-0.74, 0, 0.95), gv = add(Bs, -0.3, 0.93, -0.35);
