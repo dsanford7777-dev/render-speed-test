@@ -9,7 +9,7 @@ const upTo = (lines: string[], n: number) => lines.map((l, i) => (i < n ? l : ""
 
 export const SWAP = (n: number) => page("swap" + n, "THE 12 SEED", upTo(["OUT:", "BOISE STATE", "IN:", "USC"], n), n > 2 ? [3] : [1], n > 2 ? USC : BOISE);
 export const ONCE = page("once", "USC WINS", ["12 BRACKETS", "0 WINS"], [1], USC);
-export const RANK = (key: string, hi: number) => page("rank" + key, "FINAL RANKING", ["NO. 12: USC", "NO. 13: ALABAMA"], [hi], hi ? BAMA : USC);
+export const RANK = (key: string, hi: number) => page("rank" + key, "COMMITTEE RANKING", ["NO. 12: USC", "NO. 13: ALABAMA"], [hi], hi ? BAMA : USC);
 export const RULE = page("rule", "THE SAVED PLACE", ["TOP TEAM FROM", "THE SMALLER", "CONFERENCES"], [0]);
 export const KEPT = (n: number) => page("kept" + n, "THE TEST", upTo(["1 TEAM CHANGED", "11 TEAMS KEPT"], n), [n - 1]);
 export const SAW = page("saw", "WHAT THEY SAW", ["138 TEAMS", "EVERY GAME", "THROUGH DEC. 5"], [1]);
@@ -25,5 +25,5 @@ export const SURE = (n: number) => page("sure" + n, "GPT: TEXAS WINS", upTo(["V 
 export const BEAT = (n: number) => page("beat" + n, "BEAT TEXAS", upTo(["USC: 0 OF 12", "ALABAMA: 3 OF 12"], n), [n - 1], BAMA);
 export const POINTS = (n: number) => page("pts" + n, "POINTS SCORED", upTo(["ALABAMA: 428", "USC: 385"], n), n ? [n - 1] : [], n > 1 ? USC : BAMA);
 export const TITLES = page("titles", "WINS IT ALL", ["GEORGIA", "11 OF 12"], [1], GA);
-export const SPOT = page("spot", "FINAL RANKING", ["USC: NO. 12", "BOISE STATE:", "NOT RANKED"], [0], USC);
+export const SPOT = page("spot", "COMMITTEE RANKING", ["USC: NO. 12", "BOISE STATE:", "NOT RANKED"], [0], USC);
 export const NOTHING = page("nothing", "USC", ["GAMES WON:", "0 OF 12"], [1], USC);

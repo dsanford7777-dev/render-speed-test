@@ -99,10 +99,10 @@ const SPECS: Record<string, Spec> = {
   who: (s, f) => COACHES(s, f, [RILEY, "set"], [DEBOER, "set"], -1, W(10, "usc")),
   // the Subscribe card is up from here to the end, on the left: the figure stands right of it
   who2: (s, f) => aside(COACH(s, f, DANIELSON, -6, "smile", -1, W(10, "boise")), 0.5),
-  next: (s, f) => aside(HOST(s, f, "ai:gpt", "grin", 1, W(10, "kick")), 0.5),
+  next: (s, f) => aside(COACH(s, f, RILEY, -6, "set", 1, W(10, "kick")), 0.5),
 };
 
-export const STORY = makeStory(CUTS, TOTAL, SPECS);
+export const STORY = makeStory(CUTS, TOTAL, SPECS, ["fans", "oBoth", "better", "bBoth", "pUsc", "rWake", "rGa", "rUtah", "took", "who2", "next"]);
 const sh = (g: string) => STORY.SHOTS.find((x) => x.g === g)!;
 const B = (g: string) => sh(g).b, Af = (g: string) => sh(g).a;
 export const ITEMS = (): Item[] => ([
@@ -115,7 +115,7 @@ export const ITEMS = (): Item[] => ([
   { key: "g-0", kind: "stamp", text: "0 FOR 12", f0: W(2, "12"), f1: B("gLose"), y: 25, rot: -4, bg: "#d2262a", fg: "#ffffff", size: 130 },
   { key: "c-l", kind: "pill", text: "OREGON, WISCONSIN", sub: "what Claude brought up", f0: W(3, "oregon"), f1: B("claude"), y: 24.5, size: 66 },
   { key: "p-l", kind: "pill", text: "INDIANA, WISCONSIN", sub: "what GPT brought up", f0: W(3, "indiana"), f1: B("gpt"), y: 24.5, size: 66 },
-  { key: "o-g", kind: "pill", text: "TEXAS 24-23", sub: "over Ohio State", f0: W(4, "beating"), f1: B("oGem"), y: 24.5, size: 84 },
+  { key: "o-g", kind: "pill", text: "TEXAS 24-23", sub: "over Ohio State", f0: W(4, "credit"), f1: B("oGem"), y: 24.5, size: 84 },
   { key: "o-u", kind: "pill", text: "USC 30-18", sub: "over Ohio State", f0: W(4, "beat"), f1: B("oBoth"), y: 25.5, size: 92 },
   { key: "o-n", kind: "stamp", text: "0 OF 4", f0: W(4, "none"), f1: B("oNone"), y: 33.5, rot: -4, bg: "#d2262a", fg: "#ffffff", size: 120 },
   { key: "b-y", kind: "stamp", text: "YES", f0: W(5, "yes"), f1: B("better"), y: 25, rot: -4, bg: "#1f8a4c", fg: "#ffffff", size: 140 },
