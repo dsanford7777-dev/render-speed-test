@@ -13,9 +13,9 @@
 | 9 | donor | 575-626 | 0:19.2-0:20.9 | moves, whip | You see, private donors were paying for it, |
 | 10 | empty | 627-692 | 0:20.9-0:23.1 | moves | and in 1854, the money ran out. |
 | 11 | men | 693-784 | 0:23.1-0:26.2 | still, whip | That year, men said to be Know-Nothings, a secret anti-Catholic party, |
-| 12 | carry | 785-837 | 0:26.2-0:27.9 | still | stole a marble block sent by the Pope, |
-| 13 | dump | 838-899 | 0:27.9-0:30.0 | still | and reportedly dumped it in the Potomac. Men aligned |
-| 14 | takeover | 900-947 | 0:30.0-0:31.6 | moves, whip | with that party won control of the society |
+| 12 | carry | 785-832 | 0:26.2-0:27.8 | still | stole a marble block sent by the Pope, |
+| 13 | dump | 833-878 | 0:27.8-0:29.3 | still | and reportedly dumped it in the Potomac. |
+| 14 | takeover | 879-947 | 0:29.3-0:31.6 | moves, whip | Men aligned with that party won control of the society |
 | 15 | leave | 948-1007 | 0:31.6-0:33.6 | still | running it, and donors walked away. |
 | 16 | congress | 1008-1060 | 0:33.6-0:35.4 | still, whip | In 1876, Congress took over, |
 | 17 | casey | 1061-1139 | 0:35.4-0:38.0 | still | and Army engineer Thomas Casey shored up the foundation. |

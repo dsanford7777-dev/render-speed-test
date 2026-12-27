@@ -70,7 +70,9 @@ export function buildRiver(): RiverSet {
   for (let k = -12; k <= 12; k++) b.add(B(ox + k * 0.34 - 0.16, 0.38, -14, ox + k * 0.34 + 0.16, 0.5, 2), wood);
   for (const x of [-4.1, -2.0, 2.0, 4.1]) for (const z of [1.9, -1.5]) b.add(B(ox + x - 0.14, -1, z - 0.14, ox + x + 0.14, z > 0 ? 1.05 : 0.5, z + 0.14), post);
   b.add(B(ox - 300, -0.5, 95, ox + 300, 1.2, 110), M("mnBank", "#3a4634"));
+  b.add(B(ox - 300, -0.5, -110, ox + 300, 0.45, -13.5), M("mnBank", "#3a4634"));
   b.build(G, true);
+  pines(G, Array.from({ length: 90 }, (_, i) => [ox + (rr(i + 7) - 0.5) * 110, 0.45, -30 - rr(i + 11) * 45, 0.45 + rr(i + 5) * 0.35] as [number, number, number, number]), "RvN");
   pines(G, Array.from({ length: 200 }, (_, i) => [ox + (rr(i) - 0.5) * 500, 1, 100 + rr(i + 3) * 60, 0.6 + rr(i + 1) * 0.5] as [number, number, number, number]), "Rv");
   const moon = new THREE.Mesh(new THREE.CircleGeometry(9, 32), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.4, 1.45, 1.5), fog: false })); moon.position.set(ox - 70, 95, 480); moon.rotation.y = Math.PI; G.add(moon);
   noInk(G); return { group: G, water };
