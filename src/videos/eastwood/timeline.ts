@@ -7,9 +7,9 @@ export const FPS = 30;
 export type Segment = { say: string; show: string };
 export const SEGMENTS: Segment[] = [
   { say: "A Navy bomber ran out of fuel over the Pacific... and crammed in the back was a hitchhiker: Clint Eastwood.", show: "A Navy bomber ran out of fuel over the Pacific... and crammed in the back was a hitchhiker: Clint Eastwood." },
-  { say: "The radios went out. His oxygen had run out.", show: "The radios went out. His oxygen had run out." },
+  { say: "The radios went out. He was getting woozy from lack of oxygen.", show: "The radios went out. He was getting woozy from lack of oxygen." },
   { say: "With fog rolling in over rough water, the pilot put the plane down on the open sea.", show: "With fog rolling in over rough water, the pilot put the plane down on the open sea." },
-  { say: "You see, in nineteen fifty-one, a soldier in uniform could ride military planes for free.", show: "You see, in 1951, a soldier in uniform could ride military planes for free." },
+  { say: "You see, he was hitching a ride home on a Navy plane.", show: "You see, he was hitching a ride home on a Navy plane." },
   { say: "Eastwood, a twenty-one-year-old Army private, was heading back to Fort Ord from Seattle.", show: "Eastwood, a 21-year-old Army private, was heading back to Fort Ord from Seattle." },
   { say: "The plane came down off Point Ray-ess, north of San Francisco, right side up.", show: "The plane came down off Point Reyes, north of San Francisco, right side up." },
   { say: "Both men got out of the sinking plane and inflated rubber life rafts.", show: "Both men got out of the sinking plane and inflated rubber life rafts." },
@@ -19,10 +19,10 @@ export const SEGMENTS: Segment[] = [
   { say: "He dragged himself ashore and stumbled into an RCA radio station.", show: "He dragged himself ashore and stumbled into an RCA radio station." },
   { say: "The operator said the soaked soldier was dazed and could hardly speak.", show: "The operator said the soaked soldier was dazed and could hardly speak." },
   { say: "The pilot's raft reached a ranch up the coast. The Coast Guard reunited them, both unhurt.", show: "The pilot's raft reached a ranch up the coast. The Coast Guard reunited them, both unhurt." },
-  { say: "The next day, it was front-page news.", show: "The next day, it was front-page news." },
+  { say: "The next day, it was in the newspapers.", show: "The next day, it was in the newspapers." },
   { say: "And the strange part? The soldier who nearly drowned was a swimming instructor.", show: "And the strange part? The soldier who nearly drowned was a swimming instructor." },
   { say: "Sixty-five years later, he directed a film about a pilot landing a jet on a river.", show: "65 years later, he directed a film about a pilot landing a jet on a river." },
-  { say: "As for his pilot... sixteen months later, he vanished on a night mission over North Korea.", show: "As for his pilot... 16 months later, he vanished on a night mission over North Korea." },
+  { say: "As for his pilot... sixteen months later, he vanished on a night mission in the Korean War.", show: "As for his pilot... 16 months later, he vanished on a night mission in the Korean War." },
   { say: "Would you have hitched that ride?", show: "Would you have hitched that ride?" },
 ];
 // Word count (say): 234
