@@ -27,8 +27,8 @@ const CUTS: [string, number][] = [
   ["hookA", 0],                  // A Navy bomber ran out of fuel over the Pacific...
   ["hookB", W(0, "and")],        // and crammed in the back was a hitchhiker: Clint Eastwood. The radios went out. He was getting woozy from lack of oxygen.
   ["fog", W(2, "With")],         // With fog rolling in over rough water, the pilot put the plane down on the open sea.
-  ["ord", W(3, "Eastwood")],     // Eastwood, a 21-year-old Army private, was heading back to Fort Ord from Seattle.
-  ["reyes", W(4, "The")],        // The plane came down off Point Reyes, north of San Francisco, right side up.
+  ["reyes", W(3, "The")],        // The plane came down off Point Reyes, north of San Francisco, right side up.
+  ["ord", W(4, "Eastwood")],     // Eastwood, a 21-year-old Army private, was heading back to Fort Ord from Seattle.
   ["rafts", W(5, "Both")],       // Both men got out of the sinking plane and inflated rubber life rafts.
   ["split", W(6, "They")],       // They paddled together toward shore, until the breakers split them up.
   ["throw", W(7, "The")],        // The surf threw Eastwood out of his raft.
@@ -271,13 +271,17 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       fg: [{ kind: "station", p: st, yaw: PI }, ...drops, { kind: "spill", p: Co(0, 0, -26.1), w: 3.4 }, { kind: "oats", p: Co(1.5, coastY(1.5, -24.3) - 0.05, -24.3), w: 0.5, s: 0.45 }, { kind: "oats", p: Co(0.05, coastY(0.05, -24.3) - 0.05, -24.3), w: 0.6, s: 0.5 }],
       subjects: [["Eastwood", head(E), 0.25], ["the door", add(st, 0, 1.1, 3.0), 0.4]] }; },
   // The operator said the soaked soldier was dazed and could hardly speak.: inside the station by lamplight: the operator in his
-  // cardigan stands at his radio set, one hand on it, looking at the soaked young soldier, who stands heavy-eyed by the desk
+  // cardigan stands at his radio set, one hand on it, looking at the soaked young soldier, who stands heavy-eyed by the desk, his
+  // uniform dark with seawater, capless, dripping into a puddle at his feet
   // (pill EARL FOSTER / RADIO OPERATOR)
-  operator: (s, f) => { const O = Rm(-2.45, 0, 2.85), E = Rm(-1.05, 0, 1.55);
+  operator: (s, f) => { const O = Rm(-2.45, 0, 2.85), E = Rm(-1.05, 0, 1.55), t = f - s.a;
+    // seawater running off his chin, cuffs and jacket hem
+    const drops = Array.from({ length: 9 }, (_, i) => { const c = (t * (0.04 + 0.004 * (i % 4)) + i * 0.618) % 1, top = 1.45 - 0.7 * ((i * 0.37) % 1), ox = (i % 2 ? 1 : -1) * (0.19 + 0.09 * ((i * 0.53) % 1));
+      return { kind: "drop", p: add(E, ox, Math.max(0.04, top * (1 - c * c)), -0.2), s: 0.8 }; });
     const cam = { ...move({ pos: Rm(-1.75, 1.72, -2.9), look: Rm(-1.75, 1.15, 2.3) }, { pos: Rm(-1.75, 1.7, -2.6), look: Rm(-1.75, 1.15, 2.3) }, f, s.a, s.b), fov: 54 };
     return { light: "af58", lampAt: Rm(-0.6, 3.0, 1.2), dof: 0.03, focus: head(E), cam,
-      people: [P("foster", O, "firm", 0.4, { heading: PI + 0.35, hw: [Rm(-2.3, 1.33, 2.2)] }), P("eastwood", E, "weary", -0.3, { heading: PI - 0.4 })],
-      fg: [{ kind: "odesk", p: Rm(-2.2, 0, 2.12), w: 1.5 }, { kind: "radio", p: Rm(-2.0, 0.76, 2.05), yaw: 0 }],
+      people: [P("foster", O, "firm", 0.4, { heading: PI + 0.35, hw: [Rm(-2.3, 1.33, 2.2)] }), P("eastwoodW", E, "weary", -0.3, { heading: PI - 0.4 })],
+      fg: [{ kind: "odesk", p: Rm(-2.2, 0, 2.12), w: 1.5 }, { kind: "radio", p: Rm(-2.0, 0.76, 2.05), yaw: 0 }, { kind: "puddle", p: add(E, -0.02, 0, -0.08), w: 0.92 }, ...drops],
       subjects: [["the operator", head(O), 0.25], ["Eastwood", head(E), 0.25]] }; },
   // The pilot's raft reached a ranch up the coast.: from the surf looking inland: the pilot in his white helmet hauls his raft up the
   // sand toward a ranch fence and a white ranch house on the rise (pill F. C. ANDERSON / NAVY PILOT)

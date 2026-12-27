@@ -4,9 +4,9 @@
 |---|---|---|---|---|---|
 | 1 | hookA | 0-61 | 0:00.0-0:02.1 | moves | A Navy bomber ran out of fuel over the Pacific... |
 | 2 | hookB | 62-261 | 0:02.1-0:08.7 | moves | and crammed in the back was a hitchhiker: Clint Eastwood. The radios went out. He was getting woozy from lack of oxygen. |
-| 3 | fog | 262-386 | 0:08.7-0:12.9 | moves | With fog rolling in over rough water, the pilot put the plane down on the open sea. |
-| 4 | ord | 387-507 | 0:12.9-0:16.9 | moves, whip | Eastwood, a 21-year-old Army private, was heading back to Fort Ord from Seattle. |
-| 5 | reyes | 508-614 | 0:16.9-0:20.5 | still | The plane came down off Point Reyes, north of San Francisco, right side up. |
+| 3 | fog | 262-387 | 0:08.7-0:12.9 | moves | With fog rolling in over rough water, the pilot put the plane down on the open sea. |
+| 4 | reyes | 388-495 | 0:12.9-0:16.5 | still | The plane came down off Point Reyes, north of San Francisco, right side up. |
+| 5 | ord | 496-614 | 0:16.5-0:20.5 | moves, whip | Eastwood, a 21-year-old Army private, was heading back to Fort Ord from Seattle. |
 | 6 | rafts | 615-707 | 0:20.5-0:23.6 | still, whip | Both men got out of the sinking plane and inflated rubber life rafts. |
 | 7 | split | 708-799 | 0:23.6-0:26.7 | moves | They paddled together toward shore, until the breakers split them up. |
 | 8 | throw | 800-860 | 0:26.7-0:28.7 | moves | The surf threw Eastwood out of his raft. |

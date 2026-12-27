@@ -9,9 +9,9 @@ import { buildProp as lnProp, FgKind as LnKind } from "../lincoln/props";
 import { buildB47, buildF86, buildMk15, buildChute, buildWingOut, buildMask, buildLaunch, buildSkiff, buildSkyraider, buildCarrier, buildRaft, buildAirliner } from "./jets";
 import { dialTex, jarTex, boardTex, plaqueTex } from "./tpaint";
 
-export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "b47x" | "elights" | "b47dx" | "wingout" | "omask" | "debris" | "scrap" | "oats" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "geiger" | "shovel" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "inkwell" | "boatwake" | "odesk" | "flag" | "typer" | "depth" | "plaque" | "adfly" | "adstop" | "adpark" | "adrun" | "carrier" | "raft" | "elevator" | "farm" | "courts" | "mcam" | "dchair" | "wreath" | "blanket" | "paddle" | "wands" | "adbent" | "airliner" | "station" | "radio" | "pool" | "o2mask" | "lifeboat" | "rocks" | "breaker" | "spray" | "drop" | "slate" | "beach" | "spill";
+export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "b47x" | "elights" | "b47dx" | "wingout" | "omask" | "debris" | "scrap" | "oats" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "geiger" | "shovel" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "inkwell" | "boatwake" | "odesk" | "flag" | "typer" | "depth" | "plaque" | "adfly" | "adstop" | "adpark" | "adrun" | "carrier" | "raft" | "elevator" | "farm" | "courts" | "mcam" | "dchair" | "wreath" | "blanket" | "paddle" | "wands" | "adbent" | "airliner" | "station" | "radio" | "pool" | "o2mask" | "lifeboat" | "rocks" | "breaker" | "spray" | "drop" | "slate" | "beach" | "spill" | "puddle";
 export type FgKind = TyKind | LnKind;
-const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "b47x", "elights", "b47dx", "wingout", "omask", "debris", "scrap", "oats", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "geiger", "shovel", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "inkwell", "boatwake", "odesk", "flag", "typer", "depth", "plaque", "adfly", "adstop", "adpark", "adrun", "carrier", "raft", "elevator", "farm", "courts", "mcam", "dchair", "wreath", "blanket", "paddle", "wands", "adbent", "airliner", "station", "radio", "pool", "o2mask", "lifeboat", "rocks", "breaker", "spray", "drop", "slate", "beach", "spill"]);
+const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "b47x", "elights", "b47dx", "wingout", "omask", "debris", "scrap", "oats", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "geiger", "shovel", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "inkwell", "boatwake", "odesk", "flag", "typer", "depth", "plaque", "adfly", "adstop", "adpark", "adrun", "carrier", "raft", "elevator", "farm", "courts", "mcam", "dchair", "wreath", "blanket", "paddle", "wands", "adbent", "airliner", "station", "radio", "pool", "o2mask", "lifeboat", "rocks", "breaker", "spray", "drop", "slate", "beach", "spill", "puddle"]);
 
 const soft = (key: string, inner: string, outer: string) => ctex(key, 128, 128, (g) => { g.clearRect(0, 0, 128, 128); const gr = g.createRadialGradient(64, 64, 6, 64, 64, 64); gr.addColorStop(0, inner); gr.addColorStop(1, outer); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
 /** a foam ring: a soft broken white band (noise breaks, never dashes round the angle) */
@@ -316,5 +316,13 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     const low = face(stripes, 0.46, 0.06); low.position.set(0, 0.182, 0); g.add(low);
     const top = new THREE.Group(); const tm = face(stripes, 0.46, 0.06); tm.position.set(-0.23, 0.03, 0); top.add(tm); top.position.set(0.23, 0.215, 0); top.rotation.z = -0.3; g.add(top);
     return g; }
+  if (kind === "puddle") { // a small pool of water on a floor (origin at its middle; w = its width): a ragged see-through blue-grey
+    // sheet with a pale rim and a few glints, so it reads as water and never as a hole
+    const W = w0 || 0.8, sheet = (k: number, col: string, op: number, lift: number) => { const sh = new THREE.Shape();
+      for (let i = 0; i <= 48; i++) { const a = (i / 48) * Math.PI * 2, rr = (W / 2) * k * (1 + 0.16 * Math.sin(3 * a + 1) + 0.09 * Math.sin(5 * a)), x = Math.cos(a) * rr, y = Math.sin(a) * rr * 0.72; if (i) sh.lineTo(x, y); else sh.moveTo(x, y); }
+      const m = new THREE.Mesh(new THREE.ShapeGeometry(sh).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: op, depthWrite: false })); m.position.y = lift; g.add(m); };
+    sheet(1, "#d4ecf6", 0.75, 0.006); sheet(0.86, "#6f93a8", 0.7, 0.009);
+    for (const [x, z, l] of [[-0.2, 0.08, 0.2], [0.14, -0.1, 0.14], [0.22, 0.12, 0.08]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(l * W, 0.025 * W).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#f2fbff" })); m.position.set(x * W, 0.012, z * W); g.add(m); }
+    g.traverse((o) => o.layers.set(NOINK)); return g; }
   b.build(g, true); return g;
 };
