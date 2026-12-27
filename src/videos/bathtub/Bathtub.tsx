@@ -71,7 +71,7 @@ export const Bathtub: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#1a1416" }}>
       <View3D kit={kit} shot={shotAt(f)} f={f} visible />
-      {shotAt(f).g === "feared" ? <Dream /> : null}
+      
       <Overlays />
       <Captions />
       <SubscribeTag total={TOTAL} top={34} cardScale={0.86} feet={49.5} scale={0.9} tail={0} len={100} hold reach={280} mascotX={11} hop solid />

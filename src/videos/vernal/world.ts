@@ -1,5 +1,6 @@
-// The Plymouth world: three sets (psets.ts), only the one in shot is switched on: the shore with the Rock (and the 1867 canopy
-// round it from 1880), the town (square and liberty pole, Pilgrim Hall, the Harlow house's doorstep), and one plain room.
+// The Vernal world: three sets (psets.ts), only the one in shot is switched on: the Uinta Basin's sagebrush and its dirt road, Vernal's
+// Main Street with the bank (1916, and today), and one plain room dressed per shot (brickyard shed, bank office, post office,
+// an office in Washington, the museum).
 // Look: character look B (bridge/toon.ts) and the background rules: sets carry no ink line, every light has a source.
 // People are flat cards with contact shadows only (no card shadows: seen edge-on they read as ruled lines or ghost figures).
 import * as THREE from "three";
@@ -10,11 +11,11 @@ import { TONE, CHAR, untone } from "../bridge/shade";
 import { NOINK } from "../bridge/ink";
 import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
-import { V3, FPS, SUN, groundY, SetKey, WATER_Y } from "./place";
-import { buildShore, buildTown, buildRoom, ShoreSet, TownSet, RoomSet, WATERU } from "./psets";
+import { V3, FPS, SUN, groundY, SetKey } from "./place";
+import { buildBasin, buildTown, buildRoom, BasinSet, TownSet, RoomSet } from "./psets";
+import { buildVProp, isVKind } from "./vprops";
 import { bookTex, planTex } from "./ppaint";
 import { letterTex } from "./spaint";
-import { buildPProp, isPKind } from "./pprops";
 import type { St3, CardKind, Person3, Light } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
@@ -28,11 +29,12 @@ const ROOMP = (sky: string, lit: [number, number, number] = [1.1, 1.06, 0.98]): 
 const SNOW: LightPreset = { ...D, fogNear: 220, fogFar: 1400, lit: [1.24, 1.2, 1.14], shade: [0.56, 0.58, 0.66], lift: [0.07, 0.075, 0.09], charTint: [1.02, 0.99, 0.95], sideTint: [0.9, 0.9, 0.95], hemiI: 0.78, sunI: 2.0, sunCol: "#fff0dc", sky: "#b0c6da", ground: "#c8ccd4", fog: "#dfe4ea" };
 const GREY: LightPreset = { ...SNOW, lit: [1.18, 1.14, 1.08], shade: [0.52, 0.53, 0.58], sky: "#a8bccc", ground: "#9a8a6a", fog: "#d0d8de", hemiI: 0.76, sunI: 1.8 };
 const LP: Record<Light, LightPreset> = {
-  shore: { ...SNOW, ground: "#b8a47e", fog: "#d8e0e6", fogNear: 300, fogFar: 2600 }, shoreG: { ...GREY, fogNear: 300, fogFar: 2600 }, town: { ...SNOW, ground: "#8a8458" }, study: ROOMP("#e8dcc0", [1.12, 1.06, 0.96]),
+  basin: { ...SNOW, ground: "#b8a684", fog: "#dfe4e8", fogNear: 400, fogFar: 2600, sky: "#b4c8dc" }, town: { ...SNOW, ground: "#a8986e", fogNear: 300, fogFar: 2200 }, today: { ...SNOW, ground: "#a8986e", fogNear: 300, fogFar: 2200, sky: "#a8c4e0" },
+  room: ROOMP("#e8dcc0", [1.12, 1.07, 0.98]),
 };
 const LK: WorldLook = LOOK.day;
-const BG: Record<Light, string> = { shore: "#d8e0e6", shoreG: "#d0d8de", town: "#dfe4ea", study: "#2a2420" };
-const SETOF: Record<Light, SetKey> = { shore: "shore", shoreG: "shore", town: "town", study: "room" };
+const BG: Record<Light, string> = { basin: "#dfe4e8", town: "#dfe4ea", today: "#dfe6ee", room: "#2a2420" };
+const SETOF: Record<Light, SetKey> = { basin: "basin", town: "town", today: "town", room: "room" };
 const LAMPLIT = (l: Light) => SETOF[l] === "room";
 
 // ---------------- cast ----------------
@@ -42,42 +44,28 @@ const H = (o: Partial<Outfit>) => ({ noParting: true, hairTop: 0.15, browY: 15, 
 const FED = (cap: string) => ({ hat: "fedora", cap, hatLevel: true, browUnderBrim: true });
 const TRI = (cap: string) => ({ hat: "roundhat", cap, hatLevel: true, browUnderBrim: true });
 export const OUT: Record<string, Who> = {
-  // a Pilgrim (1620, the legend): a dark doublet, a wide white falling collar, a capotain (a dark steeple-crowned hat with a flat brim and a buckle band), dark brown hair
-  pilgrim: who({ jacket: "#2a2a30", pants: "#2e2c30", boots: "#141418", hat: "capotain", cap: "#1e1c20", band: "#16141a", buckle: "#d8b04a", hatLevel: true, browUnderBrim: true, fallingCollar: "#f4f0e6", skin: "#eec4a0", hair: "#4a3020", buttons: "#2a2a30", sleeve: "#2a2a30" } as Outfit, 9101, "pilgrim"),
-  // William Bradford at his desk: a dark brown doublet, a white collar, bare dark hair, a brown moustache
-  bradford: who(H({ jacket: "#4a3424", pants: "#3a2a1e", boots: "#1e1812", hat: "hair", hair: "#3a2618", browCol: "#3a2618", moustache: "#3a2618", skin: "#eec4a0", buttons: "#4a3424", sleeve: "#4a3424", shirt: "#f4f0e6" }) as Outfit, 9102, "bradford"),
-  // Edward Winslow: a slate-green doublet, a white collar, bare chestnut hair, clean-shaven
-  winslow: who(H({ jacket: "#3e4e46", pants: "#2e3430", boots: "#141418", hat: "hair", hair: "#7a4a2a", browCol: "#5a3418", skin: "#f2cca8", buttons: "#3e4e46", sleeve: "#3e4e46", shirt: "#f4f0e6" }) as Outfit, 9103, "winslow"),
-  // townsmen of 1741: a brown coat and a black tricorn; a blue-grey coat and a brown tricorn
-  town1: who({ jacket: "#6a4a2e", pants: "#4a3a2a", boots: "#1e1812", ...TRI("#1e1a1a"), skin: "#eec4a0", hair: "#8e8a86", buttons: "#c8a040", sleeve: "#6a4a2e", shirt: "#f0ece2" } as Outfit, 9104, "town1"),
-  town2: who({ jacket: "#4a5a6a", pants: "#3a3e46", boots: "#1e1812", ...TRI("#3a2a1e"), skin: "#f0caa4", hair: "#4a3020", buttons: "#c8c8c8", sleeve: "#4a5a6a", shirt: "#f0ece2" } as Outfit, 9105, "town2"),
-  // Elder Thomas Faunce (in his nineties): a black coat, a white collar, a bald crown with thin grey wisps at the sides
-  faunce: who(H({ jacket: "#22222a", pants: "#22222a", boots: "#141418", hat: "wisps", hair: "#8e8a86", browCol: "#6a6662", skin: "#eec4a0", buttons: "#22222a", sleeve: "#22222a", shirt: "#f4f0e6" }) as Outfit, 9106, "faunce"),
-  // the two men who carry his chair: shirtsleeves, a waistcoat, a knitted cap; a tan coat, bare dark hair
-  bearer1: who({ jacket: "#e8e0cc", pants: "#5a5048", boots: "#1e1812", hat: "cap", cap: "#5a6040", skin: "#e8bc96", hair: "#3a2a1e", braces: "#6a4a2e", sleeve: "#e8e0cc", buttons: "#e8e0cc", shirt: "#e8e0cc" } as Outfit, 9107, "bearer1"),
-  bearer2: who(H({ jacket: "#a08a62", pants: "#4a4038", boots: "#1e1812", hat: "hair", hair: "#2a1e16", browCol: "#2a1e16", skin: "#f0caa4", buttons: "#a08a62", sleeve: "#a08a62", shirt: "#e8e2d4" }) as Outfit, 9108, "bearer2"),
-  // a townswoman listening (1741): a plum dress and a white cap
-  woman: who(H({ jacket: "#e8dcc0", pants: "#5a2e44", dress: "#5a2e44", boots: "#1e1812", hat: "bonnet", cap: "#efe8d8", hair: "#4a2e1e", browCol: "#3a2414", skin: "#f2cca8", buttons: "#c8bca0", shirt: "#e8dcc0", sleeve: "#e8dcc0" }) as Outfit, 9109, "woman"),
-  // the patriots of 1774: a rust coat and a black tricorn; a buff coat and a dark tricorn; a worker in shirtsleeves and a cap
-  pat1: who({ jacket: "#8a3a2a", pants: "#d8ccb0", boots: "#141418", ...TRI("#1e1a1a"), skin: "#eec4a0", hair: "#5a3a24", buttons: "#d8b04a", sleeve: "#8a3a2a", shirt: "#f0ece2" } as Outfit, 9110, "pat1"),
-  pat2: who({ jacket: "#b09a6a", pants: "#6a5a44", boots: "#1e1812", ...TRI("#2a2a2e"), skin: "#f0caa4", hair: "#2a1e16", buttons: "#8a6a3a", sleeve: "#b09a6a", shirt: "#f0ece2" } as Outfit, 9111, "pat2"),
-  pat3: who({ jacket: "#d8d0c0", pants: "#4a4038", boots: "#1e1812", hat: "cap", cap: "#4a3a5a", skin: "#e8bc96", hair: "#6a4a2a", braces: "#3a2a1e", sleeve: "#d8d0c0", buttons: "#d8d0c0", shirt: "#d8d0c0" } as Outfit, 9112, "pat3"),
-  // 1834: marchers in the procession: a navy coat and a black top hat; a bottle-green coat and a grey top hat
-  march1: who({ jacket: "#2e3a5a", pants: "#c8bea8", boots: "#141418", hat: "tophat", cap: "#1e1a1e", hatLevel: true, browUnderBrim: true, skin: "#eec4a0", hair: "#4a3020", buttons: "#d8b04a", sleeve: "#2e3a5a", shirt: "#f4f0e6", tie: "#1e1e26" } as Outfit, 9113, "march1"),
-  march2: who({ jacket: "#2e4a32", pants: "#5a5048", boots: "#141418", hat: "tophat", cap: "#7a7670", hatLevel: true, browUnderBrim: true, skin: "#f0caa4", hair: "#8a6a3a", buttons: "#2e4a32", sleeve: "#2e4a32", shirt: "#f4f0e6", tie: "#5a1e22" } as Outfit, 9114, "march2"),
-  // souvenir hunters: a man in a checked brown jacket and a brown broad hat; a woman in a blue dress and a straw bonnet
-  hunter: who({ jacket: "#8a6040", pants: "#4a4038", boots: "#1e1812", hat: "broad", cap: "#5a3a22", hatLevel: true, browUnderBrim: true, skin: "#e8bc96", hair: "#3a2a1e", plaid: "#5a3a22", buttons: "#8a6040", sleeve: "#8a6040", shirt: "#e8e2d4" } as Outfit, 9115, "hunter"),
-  lady: who(H({ jacket: "#efe8d8", pants: "#4a6a9a", dress: "#4a6a9a", boots: "#1e1812", hat: "bonnet", cap: "#d8c08a", hair: "#6a4a2a", browCol: "#4a3018", skin: "#f2cca8", buttons: "#c8bca0", shirt: "#efe8d8", sleeve: "#efe8d8" }) as Outfit, 9116, "lady"),
-  // the Harlow house: a woman of the house in a dark red skirt, a white kerchief and white sleeves, a white cap
-  harlow: who(H({ jacket: "#efe8d8", pants: "#7a2a2a", dress: "#7a2a2a", boots: "#1e1812", hat: "bonnet", cap: "#efe8d8", hair: "#4a2e1e", browCol: "#3a2414", skin: "#f2cca8", buttons: "#efe8d8", shirt: "#f4f0e6", sleeve: "#efe8d8" }) as Outfit, 9117, "harlow"),
-  // 1880: the stonecutter (shirtsleeves, braces, a grey cap) and a workman in a dark blue work jacket and a brown cap
-  carver: who({ jacket: "#e8e0cc", pants: "#4a4a52", boots: "#1e1e22", hat: "cap", cap: "#6a6a66", skin: "#e8bc96", hair: "#5a3a24", moustache: "#5a3a24", braces: "#5a3a22", sleeve: "#e8e0cc", buttons: "#e8e0cc", shirt: "#e8e0cc" } as Outfit, 9118, "carver"),
-  worker: who({ jacket: "#2e3e5a", pants: "#3a3630", boots: "#1e1812", hat: "cap", cap: "#6a4a2e", skin: "#f0caa4", hair: "#2a1e16", buttons: "#2e3e5a", sleeve: "#2e3e5a", shirt: "#d8d0c0" } as Outfit, 9119, "worker"),
-  // visitors of 1880: a man in a grey frock coat and a black top hat; a woman in a lilac dress and a black bonnet
-  vman: who({ jacket: "#6a6a70", pants: "#3a3a40", boots: "#141418", hat: "tophat", cap: "#1e1a1e", hatLevel: true, browUnderBrim: true, skin: "#eec4a0", hair: "#5a3a24", moustache: "#5a3a24", buttons: "#6a6a70", sleeve: "#6a6a70", shirt: "#f4f0e6", tie: "#1e1e26" } as Outfit, 9120, "vman"),
-  vwoman: who(H({ jacket: "#e8dcc0", pants: "#5a3a7a", dress: "#5a3a7a", boots: "#1e1812", hat: "bonnet", cap: "#1e1a1e", hair: "#3a2414", browCol: "#3a2414", skin: "#f2cca8", buttons: "#e8dcc0", shirt: "#efe8d8", sleeve: "#e8dcc0" }) as Outfit, 9121, "vwoman"),
-  // a fisherman strolling past the Rock in 1700s shirtsleeves, a wool waistcoat and a knitted cap
-  fisher: who({ jacket: "#8a7a5a", pants: "#4a4a52", boots: "#3a2a1e", hat: "cap", cap: "#4a5a6a", skin: "#e8bc96", hair: "#3a2a1e", braces: "#5a3a22", sleeve: "#e8e0cc", buttons: "#8a7a5a", shirt: "#e8e0cc" } as Outfit, 9122, "fisher"),
+  // a 1916 mail carrier: a grey-blue uniform coat and trousers, a visored cap, brass buttons
+  postman: who({ jacket: "#5a6a7a", pants: "#4a5664", boots: "#1e1812", hat: "visor", cap: "#3a4654", skin: "#eec4a0", hair: "#4a3020", buttons: "#d8b04a", sleeve: "#5a6a7a", shirt: "#e8e4dc", tie: "#1e1e26" } as Outfit, 9201, "postman"),
+  // the brickyard's packers: shirtsleeves, braces and a soft cap; a tan work coat and bare dark hair
+  packer: who({ jacket: "#e8e0cc", pants: "#4a4a52", boots: "#1e1812", hat: "cap", cap: "#6a5a40", skin: "#e8bc96", hair: "#3a2a1e", braces: "#6a3a22", sleeve: "#e8e0cc", buttons: "#e8e0cc", shirt: "#e8e0cc" } as Outfit, 9202, "packer"),
+  packer2: who(H({ jacket: "#a08a62", pants: "#4a4038", boots: "#1e1812", hat: "hair", hair: "#6a4a2a", browCol: "#4a3018", skin: "#f0caa4", buttons: "#a08a62", sleeve: "#a08a62", shirt: "#e8e2d4" }) as Outfit, 9203, "packer2"),
+  // W. H. Coltharp, the bank director: a dark navy three-piece suit, a red tie, dark hair, a brown moustache
+  coltharp: who(H({ jacket: "#26304a", pants: "#26304a", boots: "#141418", hat: "hair", hair: "#3a2618", browCol: "#3a2618", moustache: "#4a3020", skin: "#eec4a0", buttons: "#26304a", sleeve: "#26304a", shirt: "#f4f0e6", tie: "#9a2a26" }) as Outfit, 9204, "coltharp"),
+  // a freight hauler: a long tan duster and a wide brown hat
+  hauler: who({ jacket: "#b09a6a", pants: "#5a4a3a", boots: "#2a1e18", hat: "broad", cap: "#5a3a22", hatLevel: true, browUnderBrim: true, skin: "#e0b088", hair: "#2a1e16", moustache: "#2a1e16", buttons: "#8a6a3a", sleeve: "#b09a6a", shirt: "#d8d0c0" } as Outfit, 9205, "hauler"),
+  // Vernal's post office clerk: white shirtsleeves, a black waistcoat (braces), a green eyeshade (sunvisor), fair-brown hair
+  clerk: who({ jacket: "#f0ece2", pants: "#3a3a40", boots: "#1e1812", hat: "sunvisor", cap: "#3a6a4a", skin: "#f0caa4", hair: "#8a6a3a", braces: "#1e1e26", sleeve: "#f0ece2", buttons: "#f0ece2", shirt: "#f0ece2", tie: "#2a2a3a" } as Outfit, 9206, "clerk"),
+  // the official in Washington: a grey suit, round spectacles, a grey moustache, balding
+  official: who({ jacket: "#6a6a70", pants: "#5a5a60", boots: "#141418", hat: "balding", hair: "#8e8a86", moustache: "#8e8a86", glasses: true, skin: "#eec4a0", buttons: "#6a6a70", sleeve: "#6a6a70", shirt: "#f4f0e6", tie: "#2e3a5a" } as Outfit, 9207, "official"),
+  // the bricklayer: blue bib overalls over a grey shirt, a cap
+  mason: who({ jacket: "#4a6a9a", pants: "#4a6a9a", boots: "#2a1e18", hat: "cap", cap: "#7a6a52", skin: "#e8bc96", hair: "#5a3a24", braces: "#3a5a8a", sleeve: "#a8a8a0", buttons: "#4a6a9a", shirt: "#a8a8a0" } as Outfit, 9208, "mason"),
+  // a townsman of 1916: a brown suit and a bowler-ish round hat
+  townsman: who({ jacket: "#6a4a2e", pants: "#4a3a2a", boots: "#1e1812", hat: "roundhat", cap: "#2a2420", hatLevel: true, browUnderBrim: true, skin: "#f0caa4", hair: "#4a3020", buttons: "#6a4a2e", sleeve: "#6a4a2e", shirt: "#f0ece2", tie: "#3a5a3a" } as Outfit, 9209, "townsman"),
+  // the truck's driver: a dark brown jacket, a flat cap
+  driver: who({ jacket: "#4a3a2e", pants: "#3a3630", boots: "#1e1812", hat: "cap", cap: "#3a3a3e", skin: "#e8bc96", hair: "#2a1e16", buttons: "#4a3a2e", sleeve: "#4a3a2e", shirt: "#d8d0c0" } as Outfit, 9210, "driver"),
+  // today: a woman in a teal jacket and jeans, a man in an orange shirt and a straw hat (unlike the mascot's red cap, blue jacket)
+  visitor: who(H({ jacket: "#2a8a8a", pants: "#3a4a6a", boots: "#e8e4dc", hat: "hair", hair: "#6a3a22", browCol: "#4a2a18", skin: "#d8a888", buttons: "#2a8a8a", sleeve: "#2a8a8a", shirt: "#f0ece2" }) as Outfit, 9211, "visitor"),
+  tourist: who({ jacket: "#e0782a", pants: "#c8b48a", boots: "#5a4a3a", hat: "broad", cap: "#e0c88a", hatLevel: true, browUnderBrim: true, skin: "#eec4a0", hair: "#4a3020", buttons: "#e0782a", sleeve: "#e0782a", shirt: "#e0782a" } as Outfit, 9212, "tourist"),
   man: who({ jacket: "#5a5a5a", pants: "#5a5a5a", boots: "#2a1e18", hat: "hair", hair: "#3a2a20" } as Outfit, 999, "man"),
 };
 for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.noseOut = true; if (w.o.hat === "cap" || w.o.hat === "visor" || w.o.hat === "sunvisor") { w.o.browLow = true; w.o.browUnderBrim = true; } }
@@ -103,14 +91,14 @@ class CardPool {
 type Pose = { p: V3; yaw?: number };
 const place = (o: THREE.Object3D, q: Pose | undefined) => { o.visible = !!q; if (!q) return; o.position.set(...q.p); o.rotation.set(0, q.yaw ?? 0, 0); o.updateMatrixWorld(true); };
 
-/** the Plymouth world */
+/** the Vernal world */
 export class HbWorld {
   root = new THREE.Group();
   private pool = new Pool();
   private actors: Actor[] = []; private fxs: Fx[] = [];
   private hemi: THREE.HemisphereLight; private sun: THREE.DirectionalLight;
   private fog = new THREE.Fog("#2a2024", 80, 600); private bg = new THREE.Color();
-  private shore: ShoreSet; private town: TownSet; private room: RoomSet;
+  private basin: BasinSet; private town: TownSet; private room: RoomSet;
   private cards: Record<CardKind, CardPool>;
   private grips: THREE.Mesh[] = [];
   /** skin-coloured hands (ink ring + disc) drawn at the end of a seated figure's reaching arm: a dark dot on a dark sleeve reads as an arm that ends in the air */
@@ -127,8 +115,8 @@ export class HbWorld {
     this.sun = new THREE.DirectionalLight("#fff0d6", 2.4);
     this.sun.castShadow = true; this.sun.shadow.mapSize.set(4096, 4096);
     R.add(this.hemi, this.sun, this.sun.target);
-    this.shore = buildShore(); this.town = buildTown(); this.room = buildRoom();
-    R.add(this.shore.group, this.town.group, this.room.group);
+    this.basin = buildBasin(); this.town = buildTown(); this.room = buildRoom();
+    R.add(this.basin.group, this.town.group, this.room.group);
     { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 10; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
     { const rm = new THREE.MeshBasicMaterial({ color: "#120c16", depthTest: false }), dm = new THREE.MeshBasicMaterial({ color: "#f0c8a2", depthTest: false });
       for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 24), rm), d = new THREE.Mesh(new THREE.CircleGeometry(0.74, 24), dm); d.position.z = 0.01; d.renderOrder = 6; d.layers.set(NOINK); m.add(d); m.visible = false; m.layers.set(NOINK); m.renderOrder = 5; R.add(m); this.skin.push(m); } }
@@ -166,9 +154,8 @@ export class HbWorld {
     untone(L.fog, this.fog.color); this.fog.near = L.fogNear; this.fog.far = L.fogFar; scene.fog = this.fog; scene.background = this.bg.set(BG[light]);
 
     // ---------------- the sets ----------------
-    this.shore.group.visible = set === "shore"; this.town.group.visible = set === "town"; this.room.group.visible = set === "room";
-    WATERU.uT.value = f / FPS; { const dw = st.waterUp ?? 0; this.shore.water.position.y = dw; WATERU.uWY.value = WATER_Y + dw; }
-    this.shore.canopy.visible = !!st.canopy;
+    this.basin.group.visible = set === "basin"; this.town.group.visible = set === "town"; this.room.group.visible = set === "room";
+    if (set === "room") { this.room.plaster.color.set(st.walls?.[0] ?? "#d8ccb0"); this.room.wain.color.set(st.walls?.[1] ?? "#6a4a30"); }
     if (set === "room") { this.room.win.intensity = 5; this.room.lamp.intensity = 3; if (st.lampAt) this.room.lamp.position.set(...st.lampAt); }
 
     // ---------------- props ----------------
@@ -176,7 +163,7 @@ export class HbWorld {
     { const used: Record<string, number> = {};
       for (const q of st.fg ?? []) { const key = `${q.kind}|${q.w ?? 0}`, n = used[key] ?? 0; used[key] = n + 1;
         let list = this.fgPool.get(key); if (!list) { list = []; this.fgPool.set(key, list); }
-        while (list.length <= n) { const g = isPKind(q.kind) ? buildPProp(q.kind, q.w ?? 0) : buildProp(q.kind as FgKind, q.w ?? 0); this.root.add(g); list.push(g); }
+        while (list.length <= n) { const g = isVKind(q.kind) ? buildVProp(q.kind, q.w ?? 0) : buildProp(q.kind as FgKind, q.w ?? 0); this.root.add(g); list.push(g); }
         const g = list[n]; g.visible = true; g.position.set(...q.p); g.rotation.set(q.tilt ?? 0, q.yaw ?? 0, q.roll ?? 0, "YXZ"); g.scale.setScalar(q.s ?? 1); } }
     for (const p of Object.values(this.cards)) p.hide();
     const cn: Record<string, number> = {};

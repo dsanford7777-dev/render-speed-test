@@ -1,20 +1,19 @@
-// Plymouth Rock: every shot's camera, cast and props, frame by frame. Cuts come from the narration (timeline.ts) and sit on
-// caption group starts, so re-timing the voice re-times the shots. Sets are in place.ts; in each, cameras mostly sit on the -z
-// side looking toward +z (world +x is screen LEFT). The 400-pound doorstep piece was cut off by the 1867 canopy's builders: no
-// souvenir hunter is ever shown taking it.
+// The Parcel Post Bank (Vernal, Utah, 1916): every shot's camera, cast and props, frame by frame. Cuts come from the narration
+// (timeline.ts) and sit on caption group starts, so re-timing the voice re-times the shots. Sets are in place.ts; in each, cameras
+// mostly sit on the -z side looking toward +z (world +x is screen LEFT).
 import type { Expr } from "../bridge/toon";
-import { V3, FPS, Sh, Tn, Rm, groundY, SetKey, ROCK, CANOPY, POLE, HALL, HOUSE, DESK, rockY } from "./place";
+import { V3, FPS, Bs, Tn, Rm, groundY, SetKey, BANK, PO, CRATE, BRICK, roadX } from "./place";
 import { TOTAL, words, wordAt } from "./timeline";
 import { groupWords } from "../shared/capgroup";
 import { SHAKE } from "../shared/shake";
 export type { V3 };
 
 export type ShotDef = { id: number; g: string; a: number; b: number; k: "3d" };
-/** shore / shoreG: the beach in sun or under a grey sky; town: the square, the road and Pilgrim Hall; study: the room */
-export type Light = "shore" | "shoreG" | "town" | "study";
+/** basin: the Uinta Basin's sagebrush; town: Main Street in 1916; today: Main Street now; room: the one room, dressed per shot */
+export type Light = "basin" | "town" | "today" | "room";
 
 /** the captions' tidy grouping (shared/capgroup.ts) and the phrases it must never split */
-export const CAP_TIDY = { size: 55, width: 690, keep: ["plymouth rock", "william bradford", "edward winslow", "121 years", "thomas faunce", "church elder", "liberty pole", "pilgrim hall", "400-pound chunk", "town square", "60 years later", "260 years", "teams of oxen", "split in two"] };
+export const CAP_TIDY = { size: 55, width: 690, keep: ["15,000 bricks", "1,500 crates", "37 tons", "400 miles", "vernal, utah", "salt lake city", "freight haulers", "william coltharp", "parcel post", "3 years", "50 pounds", "narrow-gauge railroad", "2 tons", "200 pounds", "one sender", "one person", "main street", "parcel post bank", "two-story building", "pressed bricks"] };
 export const GROUPS = groupWords(words(), [], FPS, CAP_TIDY);
 export const GROUP_STARTS = GROUPS.map((g) => Math.ceil(g.s * FPS));
 const snap = (f: number) => (f === 0 ? 0 : GROUP_STARTS.reduce((b, g) => (Math.abs(g - f) < Math.abs(b - f) ? g : b), GROUP_STARTS[0]));
@@ -24,29 +23,33 @@ const G = (head: string) => { const h = head.toLowerCase(); const g = GROUPS.fin
 // every cut on a caption group's start (no shot under 45 frames)
 const W = (seg: number, w: string) => snap(wordAt(seg, w));
 const CUTS: [string, number][] = [
-  ["hookA", 0],                   // Plymouth Rock, where the Pilgrims supposedly stepped ashore...
-  ["hookB", W(0, "except")],      // except not one Pilgrim ever wrote it down.
-  ["twomen", W(1, "You")],        // You see, the two men who wrote about the landing,
-  ["names", W(1, "William")],     // William Bradford and Edward Winslow, never mention a rock.
-  ["stone", W(2, "For")],         // For 121 years, it was just a stone.
-  ["wharf", W(3, "Then")],        // Then, in 1741, a wharf was planned right on top of it.
-  ["elder", W(4, "So")],          // So a church elder in his nineties, Thomas Faunce,
-  ["carried", W(4, "was")],       // was carried down in a chair.
-  ["said", W(5, "He")],           // He said his father had told him this was the Pilgrims' landing rock. Then he wept over it.
-  ["oxen", W(7, "In")],           // In 1774, patriots brought teams of oxen to haul it to the town square.
-  ["lift", W(8, "But")],          // But as they lifted it, the rock split in two.
-  ["sign", W(9, "Some")],         // Some took it as a sign: the colonies would split from Britain too.
-  ["bottom", W(10, "The")],       // The bottom half stayed on the shore; the top
-  ["pole", G("half went")],    // half went to the square, under a liberty pole.
-  ["parade", W(11, "60")],        // 60 years later, the top half was paraded to Pilgrim Hall,
-  ["fell", W(11, "and")],         // and the story goes it fell off the cart.
-  ["chip", W(12, "Souvenir")],    // Souvenir hunters chipped at both halves with hammers.
-  ["doorstep", W(13, "One")],     // One 400-pound chunk became a doorstep.
-  ["back", W(14, "In")],          // In 1880, the top half was hauled back
-  ["reunite", W(14, "and")],      // and reunited with the bottom on the shore.
-  ["carve", W(15, "And")],        // And they carved a date into it: 1620.
-  ["after", W(16, "260")],        // 260 years after the landing.
-  ["end", W(17, "So")],           // So did a Pilgrim ever really step on it? What do you think? (the end card)
+  ["hook", 0],                     // This bank's brick front came through the mail.
+  ["wrap", W(1, "About")],         // About 15,000 bricks, each one wrapped in paper,
+  ["crate10", W(1, "packed")],     // packed 10 to a wooden crate.
+  ["crates", W(2, "About")],       // About 1,500 crates.
+  ["tons", G("about 37")],         // About 37 tons of bricks, sent as parcels.
+  ["road", W(3, "And")],           // And they went the long way around: nearly 400 miles.
+  ["vernal", W(4, "You")],         // You see, in 1916, Vernal, Utah,
+  ["far", W(4, "sat")],            // sat far from any railroad.
+  ["director", W(5, "A")],         // A bank director wanted fancy pressed bricks for its new two-story building.
+  ["yard", W(6, "The")],           // The nearest were made in Salt Lake City, and freight haulers charged a fortune.
+  ["coltharp", W(7, "So")],        // So the director, William Coltharp, turned to the mail.
+  ["parcel", W(8, "Parcel")],      // Parcel post was only 3 years old,
+  ["cheaper", W(8, "and")],        // and mailing cost less than half the freight price.
+  ["limit", W(9, "The")],          // The catch: no parcel over 50 pounds.
+  ["ten", W(9, "So")],             // So, 10 bricks to a crate.
+  ["mapA", W(10, "The")],          // The crates rode a train into Colorado,
+  ["mapB", W(10, "then")],         // then a little narrow-gauge railroad, then trucks.
+  ["po", W(11, "Vernal's")],       // Vernal's post office was already taking in about 2 tons of mail a day.
+  ["arrive", W(12, "Now")],        // Now a bank's front was arriving, 50 pounds at a time.
+  ["noticed", W(13, "Then")],      // Then Washington noticed. The Post Office ruled:
+  ["rule", W(14, "over")],         // over 200 pounds a day, from one sender to one person,
+  ["sayso", W(14, "needed")],      // needed Washington's say-so first.
+  ["late", W(15, "Too")],          // Too late. The bricks had already made it to Vernal.
+  ["stands", W(16, "That")],       // That bank still stands on Vernal's Main Street,
+  ["known", W(16, "known")],       // known as the Parcel Post Bank.
+  ["museum", W(17, "And")],        // And one of its mailed bricks now sits in the Smithsonian.
+  ["end", W(18, "What's")],        // What's the strangest thing you'd ever send through the mail? (the end card)
 ];
 export const SHOTS: ShotDef[] = CUTS.map(([g, a]) => [g, snap(a)] as [string, number]).map(([g, a], i, L) => ({ id: i + 1, g, a, b: i === L.length - 1 ? TOTAL : L[i + 1][1], k: "3d" as const }));
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -61,15 +64,15 @@ export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?
   heading?: number;
   /** in profile: walking (phase) or standing (stand) or seated (sit); mirror = facing -x; carry = hands out to a point */
   side?: { phase: number; mirror: boolean; stride?: number; carry?: V3; carry2?: V3; stand?: boolean; point?: V3; sit?: boolean; kneel?: boolean } };
-/** papers: a letter, the open book (Bradford's history), the wharf plan */
+/** papers: a letter (the order, the ruling notice), the open book, a sheet (the freight bill) */
 export type CardKind = "letter" | "book" | "plan";
 export type Card = { kind: CardKind; p: V3; spin: number; s: number; flat?: boolean; wall?: boolean };
 export type St3 = {
   light: Light;
   /** switch the sun's shadow map off for this picture (no shadow-box wedges, no hard shadow slashes) */
   flatSun?: boolean;
-  /** raise the harbour by this many metres for this picture (the shallows lap the Rock) */
-  waterUp?: number;
+  /** the room's walls for this picture: plaster above, the wainscot below */
+  walls?: [string, string];
   cam: Cam; dof?: number; focus?: V3; closeup?: boolean; shadowR?: number; sun?: V3;
   people?: Person3[]; subjects?: [string, V3, number][];
   cards?: Card[];
@@ -77,8 +80,6 @@ export type St3 = {
   grips?: V3[];
   /** things that must be whole in frame or fully out (name, min corner, max corner) */
   wholes?: [string, V3, V3][];
-  /** the 1867 canopy round the Rock is standing (1880 on) */
-  canopy?: boolean;
   /** the room's lamp (the candle's light) at this point */
   lampAt?: V3;
   fg?: { kind: string; p: V3; yaw?: number; w?: number; s?: number; tilt?: number; roll?: number }[];
@@ -128,337 +129,248 @@ const ph = (f: number, rate = 0.06, o = 0) => (f * rate + o) % 1;
 
 
 // ---- places ----
-const HOLD = 1.12;
-const SG = (x: number, z: number): V3 => gnd("shore", Sh(x, 0, z));
-/** the standard framing for a standing figure (or a pair's middle) at p: camera d m in front (-z), `side` m to screen left,
- *  `up` m up, aimed so the feet land near 87 %; a push of `push` m in */
+/** the sidewalk's top (the bank's side of Main Street) */
+const SW = 0.14;
+const TW = (x: number, z: number): V3 => Tn(x, z > BANK.z - 2.6 && z < BANK.z ? SW : 0, z);
+const BG = (x: number, z: number): V3 => gnd("basin", Bs(x, 0, z));
+/** the standard framing for a standing figure at p: camera d m in front (-z), `side` m to screen left, `up` m up; a push in */
 const std = (s: { a: number; b: number }, f: number, p: V3, side = 0, d = 4, push = 0.35, ly = 1.26, up = 1.5): Cam => {
   const a: Shot = { pos: add(p, side, up, -d), look: add(p, side * 0.25, ly, 0) };
   const b: Shot = { pos: add(a.pos, 0, 0, push), look: a.look };
   return move(a, b, f, s.a, s.b); };
-const yawTo = (p: V3, c: Cam) => Math.atan2(c.pos[0] - p[0], c.pos[2] - p[2]);
-void yawTo; void HOLD;
-/** the Rock in its bed on the shore (the point under its middle) and its top */
-const R0: V3 = Sh(ROCK.x, rockY(), ROCK.z);
-const RTOP = R0[1] + 1.12; // the Rock's flat top (pprops.ts)
-/** the Rock's whole box (for "whole or out") */
-const rockBox = (p: V3 = R0, h = ROCK.h): [string, V3, V3] => ["the Rock", add(p, -ROCK.l / 2 - 0.1, 0, -ROCK.d / 2 - 0.1), add(p, ROCK.l / 2 + 0.1, h, ROCK.d / 2 + 0.1)];
-const TOPH = ROCK.h - ROCK.cut;
-const canopyBox: [string, V3, V3] = ["the canopy", Sh(CANOPY.x - CANOPY.w / 2 - 0.3, -0.6, CANOPY.z - CANOPY.w / 2 - 0.3), Sh(CANOPY.x + CANOPY.w / 2 + 0.3, CANOPY.h + 2.95, CANOPY.z + CANOPY.w / 2 + 0.3)];
-const hallBox: [string, V3, V3] = ["Pilgrim Hall", Tn(HALL.x - HALL.w / 2 - 0.3, 0, HALL.z - 0.6), Tn(HALL.x + HALL.w / 2 + 0.3, HALL.h + 0.3, HALL.z + HALL.d)];
-void canopyBox; void hallBox; void POLE; void HOUSE; void DESK; void TOPH;
+/** the room's walls per place: plaster above, wainscot below */
+const SHED: [string, string] = ["#cbb89a", "#5a4a3a"], OFFICE: [string, string] = ["#d8c8a0", "#5a3a28"], POST: [string, string] = ["#e2d6b6", "#3e5a46"],
+  WASH: [string, string] = ["#c4cabc", "#3a3a40"], MUSEUM: [string, string] = ["#e8e4dc", "#3a3e48"];
+const bankBox: [string, V3, V3] = ["the bank", Tn(BANK.x - BANK.w / 2 - 0.2, 0, BANK.z - 0.4), Tn(BANK.x + BANK.w / 2 + 0.2, BANK.h + 0.5, BANK.z + 0.5)];
+/** a crate carried in front of a walker in profile at p (facing -x when mirror): the crate and the two hands under its ends */
+const carried = (p: V3, mirror: boolean, kind = "crateC") => { const d = mirror ? -1 : 1, c = add(p, d * 0.4, 0.8, 0);
+  return { fg: { kind, p: c, yaw: 0 }, h1: add(c, -d * 0.24, 0.05, 0), h2: add(c, d * 0.24, 0.05, 0), top: add(c, 0, CRATE.h, 0) }; };
+/** a wrapped brick's middle when it lies flat on a surface at height y */
+const onTop = (p: V3) => add(p, 0, BRICK.h / 2 + 0.006, 0);
+void PO; void midOf; void between; void swap; void orbit; void fgAt; void L3;
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
-  // Plymouth Rock, where the Pilgrims supposedly stepped ashore...: the Rock at the waterline with the shallows lapping it; a
-  // Pilgrim (capotain hat, white falling collar) steps up onto it, walking toward us; low camera so the rock's foot, the wet sand
-  // and the shallows fill the bottom fifth (pill PLYMOUTH ROCK)
-  hookA: (s, f) => { const u = u01(s, f), Pg: V3 = [R0[0] + 0.2, RTOP - 0.02, R0[2] + 0.25 - 0.35 * u];
-    const cam = move({ pos: Sh(2.4, 2.4, 1.4), look: Sh(0.1, 1.05, 8.4) }, { pos: Sh(2.3, 2.4, 1.8), look: Sh(0.1, 1.05, 8.4) }, f, s.a, s.b);
-    return { light: "shore", dof: 0.01, focus: R0, cam, waterUp: 0.2,
-      people: [P("pilgrim", Pg, "smile", 0.2, { heading: PI, march: ph(f, 0.04), y0: Pg[1] - groundY("shore", Pg[0], Pg[2]) })],
-      fg: [{ kind: "rock", p: R0 }, { kind: "pebbles", p: SG(-0.3, 3.5), w: 3, s: 1.1 }, { kind: "pebbles", p: SG(1.0, 4.5), w: 4, s: 1.1 }, { kind: "pebbles", p: SG(-1.2, 5.3), w: 5, s: 1.1 }],
-      wholes: [rockBox()], crop: ["the Rock"], likeOk: ["the Rock"],
-      subjects: [["the Rock", add(R0, 0.7, 1.14, -0.5), 0.3], ["the Pilgrim", head(Pg), 0.25]] }; },
-  // ...except not one Pilgrim ever wrote it down.: by candlelight William Bradford, side-on at the oak table, writing in his book
-  hookB: (s, f) => { const Bd = Rm(0, 0.48, 2.7), wr = 0.03 * Math.sin((f - s.a) * 0.6);
-    // a low, close camera over the table's front so the desk fills the bottom of the picture (no bare floor); both hands are in Bradford's own plane (z 2.69), so each
-    // drawn sleeve ends exactly at its dot: the right hand holds the quill up at his chest, the left rests on the table's far edge
-    const cam = move({ pos: Rm(0.3, 1.3, -0.3), look: Rm(0.0, 1.0, 2.5) }, { pos: Rm(0.28, 1.28, -0.15), look: Rm(0.0, 1.0, 2.5) }, f, s.a, s.b);
-    const qh = Rm(-0.24, 1.0 + wr, 2.69), lh = Rm(0.3, 0.8, 2.69);
-    return { light: "study", lampAt: Rm(-0.6, 1.4, 1.6), dof: 0.03, focus: head(Bd, 1.1), cam,
-      people: [P("bradford", Bd, "nervous", 0, { heading: PI, mode: "sit", seated: true, headTilt: 0.12, hw: [lh, qh], y0: 0.48 })], grips: [lh, qh],
-      fg: [{ kind: "rug", p: Rm(0, 0, 1.2), w: 2.6 }, { kind: "chair", p: Rm(0, 0, 2.8), yaw: 0 }, { kind: "desktop", p: Rm(DESK.x, DESK.y, DESK.z), w: 1 }, { kind: "quill", p: add(qh, 0, 0.0, 0.0), roll: 0.45 }],
-      subjects: [["Bradford", head(Bd, 1.1), 0.25], ["the book", Rm(-0.1, DESK.y + 0.03, DESK.z + 0.05), 0.05]] }; },
-  // You see, the two men who wrote about the landing,: Bradford and Winslow stand side by side in the study, Bradford with his
-  // open book held up, Winslow with a written sheet
-  twomen: (s, f) => { const Bd = Rm(1.0, 0.44, 1.85), Ws = Rm(1.1, 0, 2.7), wr = 0.03 * Math.sin((f - s.a) * 0.5);
-    // both in profile facing the table, from the room's corner: Bradford seated at the oak table's end, writing; Winslow standing close behind him with a quill over the page
-    // (hands at the page); two different depths, a high camera, the rug under the table filling the bottom
-    const cam = move({ pos: Rm(-1.3, 1.65, -1.7), look: Rm(0.55, 0.95, 2.2) }, { pos: Rm(-1.2, 1.65, -1.4), look: Rm(0.55, 0.95, 2.2) }, f, s.a, s.b);
-    const b1 = Rm(0.5, 0.9 + wr, 1.85), b2 = Rm(0.38, 0.88, 1.9), w1 = Rm(0.62, 1.08 - wr, 2.7), w2 = Rm(0.56, 1.04, 2.7);
-    return { light: "study", lampAt: Rm(0, 2.4, -0.5), dof: 0.03, focus: head(Bd, 1.1), cam,
-      people: [P("bradford", Bd, "smile", 0, { side: { phase: 0, mirror: true, sit: true, carry: b1, carry2: b2 } }), P("winslow", Ws, "smile", 0, { side: { phase: 0, mirror: true, stand: true, carry: w1, carry2: w2 } })],
-      fg: [{ kind: "rug", p: Rm(0.2, 0, 0.3), w: 2.8 }, { kind: "chair", p: Rm(1.03, 0, 1.85), yaw: PI / 2 }, { kind: "desktop", p: Rm(DESK.x, DESK.y, DESK.z), w: 1 }, { kind: "quill", p: add(b1, 0, 0, 0), roll: 0.3 }, { kind: "quill", p: add(w1, 0, 0, 0), roll: 0.3 }],
-      subjects: [["Bradford", head(Bd, 1.1), 0.25], ["Winslow", head(Ws, 1.58), 0.25]] }; },
-  // William Bradford and Edward Winslow, never mention a rock.: a different picture from the two-shot before it: the camera on the
-  // far side of the room looking at the leaded window, the two men standing in front of its bright panes at different depths
-  // (Bradford near on the left, Winslow farther on the right), each searching his own paper and shaking his head (pills
-  // WILLIAM BRADFORD, EDWARD WINSLOW)
-  names: (s, f) => { const Bd = Rm(1.3, 0, 0.0), Ws = Rm(2.25, 0, 0.72);
-    const cam = move({ pos: Rm(-2.1, 0.95, 0.3), look: Rm(1.8, 1.2, 0.3) }, { pos: Rm(-1.9, 0.95, 0.3), look: Rm(1.8, 1.2, 0.3) }, f, s.a, s.b);
-    const hb = held(cam, Bd, "book", 1.0), hw = held(cam, Ws, "letter", 1.0);
-    const shake = Math.sin((f - s.a) * 0.35) * 0.08;
-    return { light: "study", lampAt: Rm(-1.4, 2.4, 0.5), dof: 0.03, focus: head(Bd), cam,
-      people: [P("bradford", Bd, "nervous", -0.3 + shake, { heading: -PI / 2 + 0.3, hw: hb.hw }), P("winslow", Ws, "nervous", 0.3 - shake, { heading: -PI / 2 - 0.3, hw: hw.hw })], cards: [hb.card, hw.card], grips: [...hb.grips, ...hw.grips],
-      subjects: [["Bradford", head(Bd), 0.25], ["Winslow", head(Ws), 0.25]] }; },
-  // For 121 years, it was just a stone.: the Rock on the sand, ignored: a fisherman strolls past with his rod, gulls on the sand, stones
-  // at our feet (pill 121 YEARS)
-  stone: (s, f) => { const u = u01(s, f), fx = -0.4 - 0.9 * u, Fi = SG(fx, 5.3), pf = ph(f, 0.05);
-    const cam = move({ pos: Sh(-2.4, 1.15, 1.6), look: Sh(0.1, 0.55, 8.3) }, { pos: Sh(-2.1, 1.15, 1.9), look: Sh(0.1, 0.55, 8.3) }, f, s.a, s.b);
-    // a fisherman strolls past the Rock with his fish bucket, not giving it a glance; gulls on the sand, stones at our feet
-    const bk = add(Fi, 0.12, 0.82, 0);
-    return { light: "shoreG", dof: 0.01, focus: R0, cam: { ...cam, fov: 60 },
-      people: [P("fisher", Fi, "smile", 0, { side: { phase: pf, mirror: true, stride: 0.6, carry: bk, carry2: bk } })],
-      fg: [{ kind: "rock", p: R0 }, { kind: "bucket", p: add(bk, 0, 0, 0) }, { kind: "pebbles", p: SG(-0.9, 2.7), w: 1 }, { kind: "pebbles", p: SG(1.2, 2.9), w: 2 },
-        { kind: "gull", p: SG(-1.65, 3.7), yaw: 1.2 }, { kind: "gull", p: SG(-1.0, 4.6), yaw: -0.8 }, { kind: "gull", p: add(R0, -0.9, 1.02, 0.1), yaw: 0.3 }],
-      wholes: [rockBox()], crop: ["the Rock"], likeOk: ["the Rock"],
-      subjects: [["the Rock", add(R0, -0.8, 0.75, -0.6), 0.3], ["the fisherman", head(Fi, 1.55), 0.25]] }; },
-  // Then, in 1741, a wharf was planned right on top of it.: two townsmen beside the Rock, one holding up the wharf plan, the other
-  // pointing at the Rock; survey stakes in the sand in front of it, squared timbers stacked near us (pill 1741 / wharf planned)
-  wharf: (s, f) => { const T1 = SG(-1.25, 5.3), T2 = SG(0.6, 5.3);
-    const cam = move({ pos: Sh(-0.75, 1.3, 0.1), look: Sh(-0.75, 0.35, 8.2) }, { pos: Sh(-0.75, 1.3, 0.4), look: Sh(-0.75, 0.35, 8.2) }, f, s.a, s.b);
-    const h = held(cam, T2, "plan", 0.85);
-    return { light: "shore", flatSun: true, dof: 0.01, focus: head(T1), cam: { ...cam, fov: 60 },
-      people: [P("town1", T1, "smile", 0.4, { heading: PI + 0.4, side: { phase: 0, mirror: false, stand: true, point: add(R0, 0.6, 0.9, -0.9) } }), P("town2", T2, "smile", -0.3, { heading: PI - 0.3, hw: h.hw })], cards: [h.card], grips: h.grips,
-      fg: [{ kind: "rock", p: R0 }, { kind: "stakes", p: SG(0.0, 6.6), yaw: 0 }, { kind: "stakes", p: SG(-0.2, 3.3), yaw: 0.2, s: 0.8 }, { kind: "timbers", p: SG(0.35, 2.7), yaw: 0.45, w: 1.9, s: 0.7 }, { kind: "pebbles", p: SG(-1.2, 2.2), w: 3 }, { kind: "pebbles", p: SG(-0.3, 1.6), w: 6, s: 1.2 }, { kind: "pebbles", p: SG(1.1, 2.0), w: 9, s: 1.1 }],
-      wholes: [rockBox()], crop: ["the Rock"],
-      subjects: [["the townsman", head(T1), 0.25], ["the plan", h.card.p, 0.05], ["the Rock", add(R0, -0.5, 0.7, -0.9), 0.3]] }; },
-  // So a church elder in his nineties, Thomas Faunce,: close on old Elder Faunce in his carrying chair, held up on its poles
-  // (pill THOMAS FAUNCE / church elder)
-  elder: (s, f) => { const C = SG(6.0, 3.0), up = 0.22, Fc: V3 = add(C, 0, up + 0.56, -0.02);
-    const cam = std(s, f, add(C, 0, up, 0), 0.15, 3.0, 0.2, 1.05, 1.45);
-    return { light: "shore", flatSun: true, dof: 0, focus: head(Fc, 1.1), cam,
-      people: [P("faunce", Fc, "tender", 0, { heading: PI, mode: "sit", seated: true, hw: [add(C, 0.25, up + 0.8, -0.22), add(C, -0.25, up + 0.8, -0.22)], y0: up + 0.56 })],
-      fg: [{ kind: "sedan", p: add(C, 0, up, 0) }],
-      subjects: [["Faunce", head(Fc, 1.1), 0.25]] }; },
-  // ...was carried down in a chair.: side-on down the beach, two men carry him in the chair by its poles toward the water
-  carried: (s, f) => { const u = u01(s, f), x = 6.6 - 1.4 * u, z = 4.4, C = SG(x, z), up = 0.6, Fc: V3 = add(C, 0.05, up + 0.5, 0), p2 = ph(f, 0.05), hy = up + 0.32; // hy: the poles' height
-    const F0 = SG(x - 1.58, z), B0 = SG(x + 1.58, z); // each bearer stands between the poles beyond its end, a hand on each (poles at z +-0.38, ends at x -+1.3)
-    const cam = { ...move({ pos: Sh(x - 0.75, 1.0, z - 10.6), look: Sh(x - 0.45, 1.0, z) }, { pos: Sh(x - 0.65, 1.0, z - 10.0), look: Sh(x - 0.45, 1.0, z) }, f, s.a, s.b) };
-    return { light: "shore", flatSun: true, dof: 0.01, focus: head(Fc), cam,
-      people: [P("faunce", Fc, "tender", 0, { side: { phase: 0, mirror: true, sit: true } }),
-        P("bearer1", F0, "set", 0, { side: { phase: p2, mirror: true, stride: 0.6, carry: add(F0, 0.3, hy, -0.38), carry2: add(F0, 0.3, hy, 0.38) } }),
-        P("bearer2", B0, "set", 0, { side: { phase: (p2 + 0.5) % 1, mirror: true, stride: 0.6, carry: add(B0, -0.3, hy, -0.38), carry2: add(B0, -0.3, hy, 0.38) } })],
-      fg: [{ kind: "sedan", p: add(C, 0, up, 0), yaw: PI / 2 }, { kind: "pebbles", p: SG(x - 0.5, z - 5.2), w: 4 }, { kind: "pebbles", p: SG(x + 1.0, z - 6.4), w: 7 }, { kind: "pebbles", p: SG(x - 0.4, z - 7.7), w: 13, s: 1.2 }],
-      subjects: [["Faunce", head(Fc), 0.25], ["the front bearer", head(F0), 0.25], ["the back bearer", head(B0), 0.25]] }; },
-  // He said his father had told him this was the Pilgrims' landing rock. Then he wept over it.: the chair set down at the Rock's
-  // end; Faunce points at it as he tells them, a townsman and a woman listening; the camera arcs in to him as he weeps, a hand
-  // on the stone
-  said: (s, f) => { const C = SG(0.7, 3.9), Fc: V3 = add(C, 0, 0.56, -0.24), wept = f >= G("then he"); // the card sits 0.22 m in front of the chair so the chair's back stays behind his arm
-    // Faunce's chair set down in the foreground, the Rock whole behind him across the shore; he turns to it and points at it as he
-    // tells them, then, weeping, lays his hand on his heart
-    const cam = { ...move({ pos: Sh(0.4, 1.15, 0.3), look: Sh(-0.3, 0.95, 8) }, { pos: Sh(0.7, 1.1, 0.75), look: Sh(-0.3, 0.95, 8) }, f, s.a, s.b), fov: 60 };
-    const hand: V3 = wept ? add(Fc, -0.07, 0.4, -0.22) : add(Fc, -0.58, 0.42, 0);
-    return { light: "shore", flatSun: true, dof: 0.01, focus: head(Fc, 1.1), cam, crop: ["the Rock"], likeOk: ["the Rock"],
-      people: [P("faunce", Fc, wept ? "weep" : "talk", -0.9, { heading: PI + 0.5, mode: "sit", seated: true, hw: [hand], skinHands: true, y0: 0.56, headTilt: wept ? 0.12 : 0 })],
-      fg: [{ kind: "rock", p: R0 }, { kind: "sedan", p: C, yaw: -0.5, w: 1 }, { kind: "pebbles", p: SG(0.8, 1.9), w: 3 }, { kind: "pebbles", p: SG(-1.8, 2.5), w: 6 }, { kind: "pebbles", p: SG(2.3, 3.1), w: 5 }, { kind: "pebbles", p: SG(-0.6, 4.6), w: 7 }],
-      wholes: [rockBox()],
-      subjects: [["Faunce", head(Fc, 1.1), 0.25], ["the Rock", add(R0, -0.7, 0.8, -0.85), 0.3]] }; },
-  // In 1774, patriots brought teams of oxen to haul it to the town square.: patriots set screw jacks and a lever under the Rock
-  // (pill 1774); then a whip to the yoked oxen, two pairs in a line, chained to the timber carriage waiting beside the Rock
-  oxen: (s, f) => { const cut = innerCuts("oxen")[0], late = f >= cut;
-    if (!late) { const u = u01({ a: s.a, b: cut }, f), X = 2.5 - 0.3 * u, Z = 4.4, p2 = ph(f, 0.05), D = SG(X - 0.8, Z - 1.75), hand = add(D, -0.45, 1.0, 0);
-      // 1774: a patriot driver walks beside a yoked pair (its chain running back out of the picture to the carriage), side-on from a middle height, the Rock behind them
-      const cam = move({ pos: Sh(1.9, 1.2, -5.4), look: Sh(1.5, 0.95, 6.0) }, { pos: Sh(1.85, 1.2, -5.1), look: Sh(1.45, 0.95, 6.0) }, f, s.a, cut);
-      return { light: "shore", flatSun: true, dof: 0.01, focus: SG(X, Z), cam: { ...cam, fov: 60 }, crop: ["the Rock"], likeOk: ["the Rock"],
-        people: [P("pat1", D, "smile", 0, { side: { phase: p2, mirror: true, stride: 0.6, carry: hand, carry2: add(hand, 0, -0.04, 0) } })],
-        fg: [{ kind: "rock", p: R0 }, { kind: "oxen", p: SG(X, Z), yaw: PI, w: 9 }, { kind: "goad", p: add(hand, 0, -1.02, 0) },
-          { kind: "pebbles", p: SG(2.4, -1.2), w: 3, s: 1.3 }, { kind: "pebbles", p: SG(-0.2, -0.9), w: 5, s: 1.3 }, { kind: "pebbles", p: SG(3.6, -0.6), w: 8, s: 1.2 }, { kind: "pebbles", p: SG(0.9, 0.3), w: 11, s: 1.1 }, { kind: "pebbles", p: SG(1.6, -1.8), w: 14, s: 1.4 }, { kind: "pebbles", p: SG(-1.2, 0.0), w: 17, s: 1.0 }, { kind: "pebbles", p: SG(2.9, 1.2), w: 20, s: 1.0 }],
-        grips: [hand],
-        wholes: [rockBox(), ["the team", SG(X - 2.1, Z - 1.1), add(SG(X + 1.5, Z + 1.1), 0, 2.0, 0)]],
-        subjects: [["the driver", head(D, 1.55), 0.25], ["the team", add(SG(X - 0.4, Z), 0, 1.0, -0.8), 0.3], ["the Rock", add(R0, 0.4, 0.8, -0.7), 0.3]] }; }
-    // late ("teams of oxen"): two yoked pairs in a line seen from in front and above (camera 2.8 m up), the lead pair near and large, the rear pair behind
-    // it to the left, a heavy trace chain down each flank from yoke to yoke and on back out of the picture toward the load; pebbles and gulls on the sand
-    // fill the foreground under them
-    const X = -9, Z = 5.5;
-    const cam = { ...move({ pos: Sh(-16.6, 2.8, 0.9), look: Sh(-7.4, 0.7, 6.5) }, { pos: Sh(-16.2, 2.7, 1.2), look: Sh(-7.5, 0.7, 6.5) }, f, cut, s.b), fov: 58 };
-    return { light: "shore", dof: 0.01, focus: SG(X - 1.1, Z), cam,
-      fg: [{ kind: "team", p: SG(X, Z), yaw: PI },
-        { kind: "pebbles", p: SG(-12.6, 3.0), w: 4, s: 1.1 }, { kind: "pebbles", p: SG(-13.4, 3.6), w: 5, s: 1.1 }, { kind: "pebbles", p: SG(-12.0, 2.4), w: 7, s: 1.1 }, { kind: "pebbles", p: SG(-14.2, 3.2), w: 9, s: 1.1 }, { kind: "pebbles", p: SG(-11.4, 3.7), w: 11 },
-        { kind: "gull", p: SG(-13.0, 3.3), yaw: 2.4 }, { kind: "gull", p: SG(-12.1, 3.0), yaw: 3.6 }],
-      subjects: [["the lead ox", SG(X - 1.5, Z).map((v, i) => i === 1 ? v + 1.2 : v) as V3, 0.4], ["the lead yoke", SG(X - 1.1, Z).map((v, i) => i === 1 ? v + 1.45 : v) as V3, 0.3],
-        ["the near chain", SG(X + 0.8, Z - 0.98).map((v, i) => i === 1 ? v + 0.95 : v) as V3, 0.2], ["the rear pair", SG(X + 2.45, Z - 0.65).map((v, i) => i === 1 ? v + 1.15 : v) as V3, 0.3]] }; },
-  // But as they lifted it, the rock split in two.: the jacks raise the Rock off its bed; on "split" it breaks: the bottom drops
-  // back into its bed, the top hangs on the jacks, tipped, a pale fresh break between; the patriots start back
-  lift: (s, f) => { const SPL = G("split in"), sp = f >= SPL, k = smooth(clamp01((f - s.a) / Math.max(1, SPL - s.a))), th = 0.42 + 0.06 * k, Y = 0.43 + 0.2 * th, e = 0.043 + 0.135 * k, JS = 0.52;
-    // the Rock is pried up out of its bed on its back edge, its front lip tipped up 0.5 m: two short screw jacks stand under that lip with their timber pads
-    // pressed up against it (a jack's pad top = (0.88 + wind-out) x scale above the sand; the Rock's underside at the pad is 0.5 m up); a man kneels by the end of
-    // each crank bar with both hands on it. On "split" the break opens: the top half tips further on its back edge, a pale wedge showing at the front
-    const g = sp ? 0.1 * smooth(clamp01((f - SPL) / 8)) : 0, dl = sp ? 0.17 * smooth(clamp01((f - SPL) / 8)) : 0, cu = Math.cos(th), si = Math.sin(th);
-    const J1 = gnd("shore", [R0[0] + 0.38, 0, R0[2] - 0.5]), J2 = gnd("shore", [R0[0] - 0.38, 0, R0[2] - 0.5]), by = (0.59 + e) * JS, M1 = gnd("shore", [J1[0] + 0.62, 0, J1[2] - 0.15]), M2 = gnd("shore", [J2[0] - 0.62, 0, J2[2] - 0.15]);
-    const cam = { ...move({ pos: Sh(-0.2, 1.3, 1.0), look: Sh(0.0, 0.4, 8) }, { pos: Sh(-0.1, 1.25, 1.6), look: Sh(0.0, 0.4, 8) }, f, s.a, s.b), fov: 60 };
-    const fg: St3["fg"] = sp ? [{ kind: "rockBot", p: add(R0, 0, Y, 0), tilt: th }, { kind: "rockTop", p: add(R0, 0, Y + (ROCK.cut + g) * cu, (ROCK.cut + g) * si), tilt: th + dl }] : [{ kind: "rock", p: add(R0, 0, Y, 0), tilt: th }];
-    fg.push({ kind: "jack", p: J1, w: e, s: JS }, { kind: "jack", p: J2, yaw: Math.PI, w: e, s: JS }, { kind: "pebbles", p: SG(-0.3, 4.6), w: 3 }, { kind: "pebbles", p: SG(1.9, 3.8), w: 6 }, { kind: "pebbles", p: SG(-2.2, 4.0), w: 9 }, { kind: "pebbles", p: SG(0.2, 5.6), w: 12 });
-    const h1: V3[] = [add(J1, 0.66 * JS, by, 0), add(J1, 0.9 * JS, by, 0)], h2: V3[] = [add(J2, -0.66 * JS, by, 0), add(J2, -0.9 * JS, by, 0)];
-    return { light: "shore", dof: 0.01, focus: R0, cam, crop: ["the Rock"], likeOk: ["the Rock"],
-      people: [P("pat1", M1, sp ? "shock" : "angry", 0.3, { mode: "kneel", hw: sp ? undefined : h1 }), P("pat3", M2, sp ? "shock" : "pained", -0.3, { mode: "kneel", hw: sp ? undefined : h2 })],
-      grips: sp ? undefined : [...h1, ...h2],
-      fg, wholes: [rockBox(R0, 2.3)],
-      subjects: [["the Rock", add(R0, 0, 0.6, -0.85), 0.3], ["the first patriot", head(M1, 0.9), 0.25], ["the second patriot", head(M2, 0.9), 0.25]] }; },
-  // Some took it as a sign: the colonies would split from Britain too.: eye level, a patriot at each side in front with a gap between them,
-  // both pointing at the Rock behind: split open, its top half jacked up and tilted off the bottom half with a dark wedge between
-  sign: (s, f) => { const P1 = SG(0.8, 4.4), P2 = SG(-0.8, 4.4);
-    const cam = move({ pos: Sh(0.0, 2.4, -1.4), look: Sh(0.0, 0.9, 7.0) }, { pos: Sh(0.0, 2.35, -1.3), look: Sh(0.0, 0.95, 7.0) }, f, s.a, s.b);
-    const br = add(R0, 0, ROCK.cut + 0.3, -0.9);
-    return { light: "shore", flatSun: true, dof: 0.01, focus: R0, cam: { ...cam, fov: 55 },
-      people: [P("pat1", P1, "grin", 0, { side: { phase: 0, mirror: true, stand: true, point: add(br, 0.35, 0, 0) } }), P("pat2", P2, "beam", 0, { side: { phase: 0, mirror: false, stand: true, point: add(br, -0.35, 0, 0) } })],
-      fg: [{ kind: "rockBot", p: R0 }, { kind: "rockTop", p: add(R0, -0.35, ROCK.cut + 0.5, 0.05), roll: 0.3, tilt: -0.08 }, { kind: "jack", p: SG(1.1, 7.25), yaw: PI / 2, w: 0.28 }, { kind: "jack", p: SG(-1.45, 7.25), yaw: PI / 2, w: 0.28 },
-        { kind: "pebbles", p: SG(0.0, 2.2), w: 5 }, { kind: "pebbles", p: SG(-1.8, 3.0), w: 2 }, { kind: "pebbles", p: SG(1.9, 2.7), w: 10 }],
-      wholes: [rockBox(R0, ROCK.h + 0.8)], crop: ["the Rock"],
-      subjects: [["the left patriot", head(P1), 0.25], ["the right patriot", head(P2), 0.25], ["the break", add(R0, 0, ROCK.cut + 0.3, -0.8), 0.3]] }; },
-  // The bottom half stayed on the shore;: under a grey sky, low from the beach's east end looking west: the bottom half in its bed at the left, its pale
-  // broken top toward us (left of 84 % and above 58 %), the carriage with the top half and the team in profile pulling away up the beach
-  bottom: (s, f) => { const u = u01(s, f), sc = 0.7, pb = (x: number, z: number, w: number, k = 1.0): { kind: string; p: V3; w: number; s: number } => ({ kind: "pebbles", p: SG(x, z), w, s: k });
-    // close from the beach's east end, looking along the Rock's length: the bottom half in its bed fills the middle (its pale broken top toward us), and far beyond it,
-    // small, the carriage with the top half and the team in profile leaving along the shore toward the west
-    const cam = move({ pos: Sh(5.1, 1.95, 7.4), look: Sh(0.0, 0.1, 8.25), fov: 62 }, { pos: Sh(5.0, 1.95, 7.5), look: Sh(0.0, 0.1, 8.25), fov: 62 }, f, s.a, s.b);
-    const C = SG(-9.0 - 1.0 * u, 7.2), O = SG(-9.0 - 1.0 * u - 4.2 * sc, 7.2);
-    return { light: "shoreG", flatSun: true, dof: 0.01, focus: R0, cam,
-      fg: [{ kind: "rockBot", p: R0 }, { kind: "cart", p: C, yaw: PI, s: sc }, { kind: "rockChunk", p: add(C, 0, 0.77 * sc, 0), s: 0.9 * sc, yaw: PI }, { kind: "oxen", p: O, yaw: PI, s: sc },
-        pb(3.6, 5.8, 4), pb(2.4, 6.6, 5), pb(3.0, 7.3, 7), pb(4.2, 6.8, 9), pb(1.9, 5.6, 11), pb(3.4, 9.0, 13), pb(2.0, 7.4, 15), pb(4.0, 5.2, 17)],
-      wholes: [rockBox(R0, ROCK.cut + 0.1)], crop: ["the bottom half"], likeOk: ["the bottom half"],
-      subjects: [["the bottom half", add(R0, 0.3, ROCK.cut, -0.2), 0.3], ["the carriage", add(C, 0, 1.2, 0), 0.3]] }; },
-  // ...half went to the square, under a liberty pole.: the town square: the whole pole with its crosstree, striped flag and red liberty
-  // cap in frame, the top half at its foot; a townsman points at the Rock, a woman sets her hands on it (pill LIBERTY POLE)
-  pole: (s, f) => { const Rt = Tn(POLE.x - 0.3, 0, POLE.z - 0.55), A = Tn(2.15, 0, 9.4), Wm = Tn(-1.25, 0, 10.5), u = u01(s, f);
-    const cam = move({ pos: Tn(0.1, 1.7, 1.0), look: Tn(0.0, 1.25, 10) }, { pos: Tn(0.0, 1.7, 1.5), look: Tn(0.0, 1.25, 10) }, f, s.a, s.b);
-    const hw: V3[] = [add(Rt, -0.5, 0.6, 0.62), add(Rt, -0.8, 0.55, 0.55)];
-    return { light: "town", flatSun: true, dof: 0.01, focus: Rt, cam: { ...cam, fov: 62 },
-      people: [P("pat2", A, "smile", 0, { side: { phase: 0, mirror: true, stand: true, point: add(Rt, 1.0, 0.92, -0.45) } }), P("woman", Wm, "smile", 0, { heading: PI, hw })],
-      fg: [{ kind: "rockChunk", p: Rt }, { kind: "cap", p: Tn(POLE.x, POLE.h + 0.22, POLE.z), s: 1.9 },
-        { kind: "pebbles", p: Tn(0.6, 0, 4.0), w: 3 }, { kind: "pebbles", p: Tn(-1.4, 0, 5.2), w: 8 }],
-      grips: hw,
-      wholes: [["the Rock's top half", add(Rt, -1.8, 0, -1.0), add(Rt, 1.8, TOPH + 0.5, 1.0)], ["the pole", Tn(POLE.x - 0.4, 0, POLE.z - 0.3), Tn(POLE.x + 2.1, POLE.h + 0.9, POLE.z + 0.3)]], crop: ["the Rock's top half"],
-      subjects: [["the top half", add(Rt, 0, TOPH, -0.3), 0.3], ["the townsman", head(A), 0.25], ["the woman", head(Wm), 0.25]] }; },
-  // 60 years later, the top half was paraded to Pilgrim Hall,: July 4, 1834: from the road's side, an ox team draws the carriage with the
-  // top half on it toward Pilgrim Hall (whole, far ahead); a drummer and a flag-bearer in top hats march behind it (pill PILGRIM HALL / 1834)
-  parade: (s, f) => { const u = u01(s, f), cx = -34.8 - 1.2 * u, Z = 1.2, p2 = ph(f, 0.05), D = Tn(cx + 2.6, 0, Z - 0.9), F = Tn(cx + 2.9, 0, Z + 0.9);
-    const cam = move({ pos: Tn(-26, 1.4, -7), look: Tn(-48.34, 0.3, 13.0) }, { pos: Tn(-26.8, 1.4, -6.6), look: Tn(-49.53, 0.3, 12.97) }, f, s.a, s.b);
-    const drum: V3 = add(D, -0.3, 0.86, -0.1), dh: V3[] = [add(drum, -0.12, 0.3, 0.0), add(drum, 0.04, 0.3, 0.0)], fp: V3 = add(F, -0.36, 0, -0.1);
-    return { light: "town", dof: 0.01, focus: head(D), cam: { ...cam, fov: 64 },
-      people: [P("march1", D, "smile", 0, { side: { phase: p2, mirror: true, stride: 0.6, carry: dh[0], carry2: dh[1] } }), P("march2", F, "smile", 0, { side: { phase: (p2 + 0.5) % 1, mirror: true, stride: 0.6, carry: add(fp, 0, 1.02, 0), carry2: add(fp, 0, 1.42, 0) } })],
-      fg: [{ kind: "cart", p: Tn(cx, 0, Z), yaw: PI }, { kind: "rockChunk", p: Tn(cx, 0.77, Z), s: 1.08 }, { kind: "oxen", p: Tn(cx - 3.9, 0, Z), yaw: PI },
-        { kind: "drum", p: drum }, { kind: "flagp", p: fp }, { kind: "pebbles", p: Tn(cx + 2.4, 0, -2.6), w: 4 }, { kind: "pebbles", p: Tn(cx - 1.6, 0, -2.4), w: 9 }, { kind: "pebbles", p: Tn(cx - 5.2, 0, -2.5), w: 6 }, { kind: "pebbles", p: Tn(-28.6, 0, -4.4), w: 7 }, { kind: "pebbles", p: Tn(-30.2, 0, -3.5), w: 12 }, { kind: "pebbles", p: Tn(-27.0, 0, -5.4), w: 14 }],
-      grips: [...dh, add(fp, 0, 1.02, 0), add(fp, 0, 1.42, 0)],
-      wholes: [hallBox, ["the carriage", Tn(cx - 5.8, 0, Z - 1.3), Tn(cx + 1.6, 2.3, Z + 1.3)]], crop: ["Pilgrim Hall"],
-      subjects: [["the carriage", Tn(cx, 1.2, Z - 0.8), 0.3], ["the drummer", head(D), 0.25], ["the flag-bearer", head(F), 0.25], ["Pilgrim Hall", Tn(HALL.x + HALL.w / 2 - 2, 4.5, HALL.z - HALL.d / 2), 1.0]] }; },
-  // ...and the story goes it fell off the cart.: out on the open road (no building in view): the carriage stands stopped and tipped
-  // (seen from behind, tongue away from us), the top half lying on the road beside it, one marcher pointing at it, the other with his
-  // hands up; nobody stands in the chunk or in line with the tongue
-  fell: (s, f) => { const cx = -96, Cz = 1.0, Rk = Tn(cx + 0.1, 0, Cz - 0.8), M1 = Tn(cx + 1.15, 0, Cz - 1.1), M2 = Tn(cx - 1.0, 0, Cz - 0.6);
-    const cam = move({ pos: Tn(cx + 0.5, 1.0, Cz - 6.0), look: Tn(cx + 0.35, 0.2, Cz) }, { pos: Tn(cx + 0.45, 1.0, Cz - 5.7), look: Tn(cx + 0.35, 0.2, Cz) }, f, s.a, s.b);
-    const hs: V3[] = [add(M2, 0.26, 1.28 + 0.04 * Math.sin((f - s.a) * 0.5), -0.05), add(M2, -0.26, 1.3 - 0.04 * Math.sin((f - s.a) * 0.5), -0.05)];
-    return { light: "town", dof: 0.01, focus: head(M1), cam: { ...cam, fov: 56 },
-      people: [P("march1", M1, "shock", 0.4, { side: { phase: 0, mirror: false, stand: true, point: add(Rk, 0.3, 0.5, -0.2) } }), P("march2", M2, "shock", -0.3, { heading: PI + 0.2, hw: hs })],
-      fg: [{ kind: "cart", p: Tn(cx + 0.5, 0, Cz + 1.5), yaw: -1.3, w: 0.1 }, { kind: "rockChunk", p: Rk, s: 0.7, yaw: 1.0, roll: 0.22, tilt: 0.06 },
-        { kind: "chips", p: add(Rk, 0.9, 0, -0.5) }, { kind: "pebbles", p: Tn(cx + 0.4, 0, Cz - 4.2), w: 3, s: 0.45 }, { kind: "pebbles", p: Tn(cx - 1.2, 0, Cz - 3.3), w: 6, s: 0.45 }, { kind: "pebbles", p: Tn(cx + 1.4, 0, Cz - 3.0), w: 9, s: 0.45 }, { kind: "pebbles", p: Tn(cx - 0.3, 0, Cz - 2.2), w: 12, s: 0.45 }, { kind: "chips", p: Tn(cx + 0.4, 0, Cz - 3.3) },
-        { kind: "pebbles", p: Tn(cx - 1.0, 0, Cz - 4.9), w: 15, s: 0.8 }, { kind: "pebbles", p: Tn(cx + 0.9, 0, Cz - 5.0), w: 18, s: 0.8 }, { kind: "pebbles", p: Tn(cx - 0.1, 0, Cz - 4.2), w: 21, s: 0.7 }],
-      grips: hs,
-      wholes: [["the top half", add(Rk, -1.4, 0, -1.0), add(Rk, 1.4, 0.8, 1.0)], ["the carriage", Tn(cx - 0.6, 0, Cz + 0.2), Tn(cx + 1.6, 1.2, Cz + 3.1)]], crop: ["the top half", "the carriage"], likeOk: ["the top half", "the carriage"],
-      subjects: [["the top half", add(Rk, 0, 0.5, -0.2), 0.7], ["the marcher", head(M1), 0.25], ["the marcher", head(M2), 0.25], ["the carriage", Tn(cx + 0.5, 1.0, Cz + 1.5), 0.3]] }; },
-  // Souvenir hunters chipped at both halves with hammers.: first the top half on Pilgrim Hall's lawn (two hunters kneel at its ends,
-  // hammer heads on its top, chips flying), then, on the inner cut ("chipped at both halves"), the bottom half in its bed on the shore, the same two
-  chip: (s, f) => { const cut = innerCuts("chip")[0] ?? s.b, late = f >= cut, k = f - (late ? cut : s.a), SC = late ? 0.55 : 0.5;
-    const hit = (ph: number) => Math.abs(Math.sin(k * 0.2756 + ph)), lift = (ph: number) => 0.34 * Math.pow(hit(ph), 2.2);
-    const O = late ? SG(0, 8.2) : Tn(HALL.x, 0, HALL.z - 4.5), topY = late ? SC * ROCK.cut + 0.03 : 0.82 * SC * 0.8, gp = (p: V3): V3 => (late ? gnd("shore", p) : p);
-    const cam: Cam = late ? move({ pos: add(O, 4.3, 2.2, -4.2), look: add(O, -0.3, 0.3, -0.5) }, { pos: add(O, 4.1, 2.2, -4.0), look: add(O, -0.3, 0.3, -0.5) }, f, cut, s.b)
-      : move({ pos: add(O, -0.12, 0.9, -7.2), look: add(O, -0.12, 0.25, 0) }, { pos: add(O, -0.12, 0.9, -6.9), look: add(O, -0.12, 0.25, 0) }, f, s.a, cut);
-    const Ps: { who: string; x: number; face: Expr; ph: number; sg: number }[] = late ? [{ who: "hunter", x: -0.72, face: "beam", ph: 0, sg: -1 }, { who: "lady", x: 0.72, face: "grin", ph: 0.5, sg: 1 }] : [{ who: "hunter", x: 0.72, face: "beam", ph: 0, sg: 1 }, { who: "lady", x: -0.72, face: "grin", ph: 0.5, sg: -1 }];
-    const people: Person3[] = [], fg: NonNullable<St3["fg"]> = [], gr: V3[] = [];
-    for (const q of Ps) { const Kp = gp(add(O, q.x, 0, -0.35)), C = add(O, q.x * 0.42, topY, -0.35), h = lift(q.ph), G = add(C, 0, 0.3 + h, -0.12);
-      people.push(P(q.who, Kp, q.face, 0, { mode: "kneel", hw: [G] }));
-      fg.push({ kind: "hammer", p: G, roll: q.sg > 0 ? -1.79 : -1.35 }); gr.push(G);
-      if (hit(q.ph) < 0.4) fg.push({ kind: "chips", p: add(C, 0, 0.05, -0.1), w: 1 }); }
-    fg.push(late ? { kind: "rockBot", p: O, s: SC } : { kind: "rockChunk", p: O, s: SC });
-    if (late) for (const [dx, dz, w, k] of [[2.3, -1.9, 3, 1.3], [3.2, -2.7, 6, 1.4], [1.5, -3.0, 9, 1.2], [3.6, -1.1, 12, 1.1], [2.4, -3.6, 15, 1.5], [0.8, -2.2, 18, 0.9]]) fg.push({ kind: "pebbles", p: gp(add(O, dx, 0, dz)), w, s: k });
-    fg.push({ kind: "chips", p: gp(add(O, 0.5, 0, -1.1)) }, { kind: "chips", p: gp(add(O, -0.7, 0, -0.9)) }, { kind: "chips", p: gp(add(O, 0.1, 0, -2.6)) },
-      { kind: "pebbles", p: gp(add(O, 0.2, 0, -4.0)), w: 4, s: 0.5 }, { kind: "pebbles", p: gp(add(O, -1.4, 0, -3.1)), w: 7, s: 0.5 }, { kind: "pebbles", p: gp(add(O, 1.6, 0, -2.9)), w: 10, s: 0.5 }, { kind: "pebbles", p: gp(add(O, -0.6, 0, -2.0)), w: 13, s: 0.45 }, { kind: "pebbles", p: gp(add(O, 1.2, 0, -4.2)), w: 16, s: 0.5 },
-      { kind: "pebbles", p: gp(add(O, -0.9, 0, -5.4)), w: 19, s: 0.8 }, { kind: "pebbles", p: gp(add(O, 0.7, 0, -5.6)), w: 22, s: 0.8 }, { kind: "pebbles", p: gp(add(O, -0.1, 0, -6.2)), w: 25, s: 0.8 }, { kind: "pebbles", p: gp(add(O, 1.5, 0, -6.0)), w: 28, s: 0.7 });
-    return { light: late ? "shoreG" : "town", flatSun: true, dof: 0.01, focus: add(O, 0, 0.4, -0.3), cam: { ...cam, fov: 42 }, people, fg, grips: gr,
-      wholes: [["the rock", add(O, -0.9, 0, -0.8), add(O, 0.9, 0.8, 0.8)]], crop: ["the rock"], likeOk: ["the rock"],
-      subjects: [["the hunter", head(people[0].p, 1.0), 0.25], ["the lady", head(people[1].p, 1.0), 0.25], ["the rock", add(O, 0, topY, -0.35), 0.5]] }; },
-  // One 400-pound chunk became a doorstep.: close and low on the Harlow house's front door: the doorstep is a rough block of the Rock's
-  // own granite; the woman of the house stands on it in the doorway (pill 400 POUNDS); a worn path and a few chips lead to it
-  doorstep: (s, f) => { const D = Tn(HOUSE.x, 0, HOUSE.z - 0.5), Hw: V3 = add(D, 0.0, 0.46, -0.08);
-    // closer on the front door: the granite step is a broad block (1.6 x wide) at the foot of the door with the woman standing on it; plain dirt path, no loose stones
-    const cam = move({ pos: Tn(HOUSE.x - 0.5, 0.85, HOUSE.z - 5.6), look: Tn(HOUSE.x, 0.92, HOUSE.z) }, { pos: Tn(HOUSE.x - 0.45, 0.85, HOUSE.z - 5.3), look: Tn(HOUSE.x, 0.92, HOUSE.z) }, f, s.a, s.b);
-    return { light: "town", flatSun: true, dof: 0.02, focus: D, cam: { ...cam, fov: 59 },
-      people: [P("harlow", Hw, "smile", 0, { heading: PI, y0: 0.46, s: 0.88 })],
-      fg: [{ kind: "rockStep", p: D, w: 1.7 }, { kind: "chips", p: Tn(HOUSE.x - 1.0, 0, HOUSE.z - 1.6) }, { kind: "chips", p: Tn(HOUSE.x + 1.0, 0, HOUSE.z - 2.2) },
-        { kind: "pebbles", p: Tn(HOUSE.x - 1.3, 0, HOUSE.z - 4.4), w: 17, s: 0.9 }, { kind: "pebbles", p: Tn(HOUSE.x + 1.1, 0, HOUSE.z - 4.7), w: 20, s: 1.0 }, { kind: "pebbles", p: Tn(HOUSE.x - 0.2, 0, HOUSE.z - 3.4), w: 23, s: 0.7 }, { kind: "pebbles", p: Tn(HOUSE.x + 1.7, 0, HOUSE.z - 3.0), w: 26, s: 0.8 }],
-      subjects: [["the doorstep", add(D, 0, 0.43, -0.12), 0.3], ["the woman", head(Hw), 0.25]] }; },
-  // In 1880, the top half was hauled back: a team of oxen draws the heavy carriage (the top half on it) along the beach toward us; a
-  // workman leads them with a hand on the yoke, a second pushes at the tail; the water behind (pill 1880). The canopy is out of frame
-  back: (s, f) => { const u = u01(s, f), p2 = ph(f, 0.06), hd: V3 = [-0.552, 0, -0.834], O: V3 = add(SG(-5.0, 5.0), hd[0] * 0.8 * u, 0, hd[2] * 0.8 * u);
-    // a front quarter, low: the team (one pair) plods toward us and a little toward the right with the heavy carriage and the top half behind it; the driver walks beside the near ox,
-    // outside the trace chain, goad planted in his hand; big stones fill the sand in front
-    const ca = Math.atan2(hd[2], hd[0]) + 0.45, cam0: Cam = { pos: [O[0] + Math.cos(ca) * 8.6, 1.1, O[2] + Math.sin(ca) * 8.6], look: add(O, -hd[0] * 0.4, 0.85, -hd[2] * 0.4), fov: 68, roll: 0 };
-    const yw = Math.atan2(-hd[2], hd[0]), lat: V3 = [-hd[2], 0, hd[0]], cr0 = camRight(cam0), sg = lat[0] * cr0[0] + lat[2] * cr0[2] > 0 ? 1 : -1;
-    const cam: Cam = { ...cam0, look: add(cam0.look, lat[0] * sg * 0.6, 0, lat[2] * sg * 0.6) }, cr = camRight(cam);
-    const C = add(O, -hd[0] * 3.9, 0, -hd[2] * 3.9), D = gnd("shore", add(O, hd[0] * 0.8 + lat[0] * sg * 2.0, 0, hd[2] * 0.8 + lat[2] * sg * 2.0)), hand: V3 = add(D, cr[0] * 0.38, 0.95, cr[2] * 0.38);
-    const pb = (x: number, z: number, w: number, sc = 0.7): { kind: string; p: V3; w: number; s: number } => ({ kind: "pebbles", p: SG(x, z), w, s: sc });
-    return { light: "shore", flatSun: true, dof: 0.01, focus: O, cam,
-      people: [P("worker", D, "set", 0, { march: p2, hw: [hand] })],
-      fg: [{ kind: "cart", p: gnd("shore", C), yaw: yw }, { kind: "rockChunk", p: add(gnd("shore", C), 0, 0.77, 0), s: 0.9, yaw: yw }, { kind: "oxen", p: gnd("shore", O), yaw: yw }, { kind: "goad", p: add(hand, 0, -0.95 - 0.06, 0) },
-        pb(-5.2, -2.0, 3, 0.9), pb(-3.6, -1.2, 6, 0.8), pb(-6.4, -1.4, 9, 0.9), pb(-4.4, -3.2, 12, 0.8), pb(-2.8, -2.4, 15, 0.7), pb(-6.8, -3.0, 18, 0.8), pb(-5.0, -0.2, 21, 0.9), pb(-3.0, -0.8, 24, 0.8)],
-      grips: [hand], likeOk: ["the carriage"],
-      wholes: [["the team", add(O, -1.8, 0, -1.8), add(O, 1.8, 2.0, 1.8)]],
-      subjects: [["the team", add(O, hd[0] * 1.4, 1.25, hd[2] * 1.4), 0.3], ["the workman", head(D, 1.5), 0.25]] }; },
-  // ...and reunited with the bottom on the shore.: from the east side, low, through the arch: the top half is eased down onto the
-  // bottom half with two levers, one from each side, whose iron tips are under its lip; the gap closes and a cement joint shows
-  reunite: (s, f) => { const k = smooth(u01(s, f)), g = 0.08 * (1 - k), yT = R0[1] + ROCK.cut + 0.02 + g * 0.5, WS = SG(0.45, R0[2] - 1.2), WN = SG(-0.45, R0[2] + 1.2);
-    const cam = move({ pos: Sh(7.6, 2.0, R0[2] + 0.9), look: Sh(0.0, 0.45, R0[2] - 0.3) }, { pos: Sh(7.1, 2.0, R0[2] + 0.8), look: Sh(0.0, 0.45, R0[2] - 0.3) }, f, s.a, s.b);
-    const RY = 0.7, out = 0, TS: V3 = [WS[0] + 0.1, yT, R0[2] - 0.62 - out], TN: V3 = [WN[0] + 0.1, yT, R0[2] + 0.62 + out];
-    // each man stands a step out from his lever's end with both hands on it: the upper hand (hb) is 0.45 m in front of him toward the Rock, the lower hand (ha) 0.3 m
-    // down the lever from it; the lever runs from its iron tip under the Rock's lip to just past the upper hand, so it never crosses his body
-    const hb = (T: V3, W: V3): V3 => [W[0] + 0.1, W[1] + 0.96, W[2] - Math.sign(W[2] - T[2]) * 0.5];
-    const ha = (T: V3, B: V3): V3 => { const d = [T[0] - B[0], T[1] - B[1], T[2] - B[2]], l = Math.hypot(d[0], d[1], d[2]); return [B[0] + d[0] / l * 0.3, B[1] + d[1] / l * 0.3, B[2] + d[2] / l * 0.3]; };
-    const lv = (T: V3, B: V3) => { const d = [T[0] - B[0], T[1] - B[1], T[2] - B[2]], l = Math.hypot(d[0], d[1], d[2]), n = d.map((x) => x / l), len = Math.ceil((l + 0.08) * 20) / 20, c: V3 = [T[0] - n[0] * len / 2, T[1] - n[1] * len / 2, T[2] - n[2] * len / 2];
-      return { kind: "lever", p: c, yaw: Math.atan2(-n[2], n[0]), roll: Math.asin(n[1]), w: len }; }; // w = the lever length (steps of 5 cm) about its middle, iron tip at +x (toward T)
-    const H1b = hb(TS, WS), H1 = ha(TS, H1b), H2b = hb(TN, WN), H2 = ha(TN, H2b);
-    return { light: "shore", canopy: true, flatSun: true, dof: 0.01, focus: R0, cam: { ...cam, fov: 58 },
-      people: [P("worker", WS, "angry", 0, { side: { phase: 0, mirror: true, stand: true, carry: H1, carry2: H1b } }), P("carver", WN, "pained", 0, { side: { phase: 0, mirror: false, stand: true, carry: H2, carry2: H2b } })],
-      fg: [{ kind: "rockBot", p: R0, yaw: RY }, { kind: "rockTop", p: add(R0, 0, ROCK.cut + 0.005 + g, 0), yaw: RY }, ...(k > 0.96 ? [{ kind: "seam", p: R0, yaw: RY }] : []), lv(TS, H1b), lv(TN, H2b),
-        ...[[3.6, 1.0, 3], [4.6, -1.1, 6], [5.6, 0.2, 9], [6.6, 1.4, 12], [7.4, -0.9, 15], [4.0, 2.6, 18], [6.0, -2.4, 21], [3.4, -2.2, 24], [7.2, 2.2, 27]].map(([dx, dz, w]) => ({ kind: "pebbles", p: SG(dx, R0[2] + dz), w, s: dx > 5 ? 1.3 : 0.8 })),
-        ...[[3.4, 0.2], [4.4, -0.6], [5.2, 1.2], [3.0, -1.4]].map(([dx, dz]) => ({ kind: "chips", p: SG(dx, R0[2] + dz) }))],
-      grips: [H1, H1b, H2, H2b],
-      wholes: [rockBox(R0, ROCK.h + 0.3)], crop: ["the canopy"], likeOk: ["the canopy"],
-      subjects: [["the Rock", add(R0, 1.2, 0.7, 0), 0.3], ["the workman", head(WS), 0.25], ["the stonecutter", head(WN), 0.25]] }; },
-  // And they carved a date into it: 1620.: close and low, just outside the front arch: the stonecutter kneels at the Rock's face, a
-  // chisel on the stone in one hand and a mallet in the other; the digits are cut one by one (pill CARVED IN 1880)
-  carve: (s, f) => { const n = 1 + Math.min(3, Math.floor(3 * clamp01((f - s.a) / Math.max(1, G("1620") - s.a)))), tap = Math.abs(Math.sin((f - s.a) * 0.5));
-    // the digits sit on the bottom half's flat front, one pitch (0.12 m) apart, the first at world +x (screen left); the chisel's blade is on the digit being
-    // cut, its butt up and back toward the carver (kneeling just right of it on screen), the mallet raised over the butt
-    const pp = 3 * clamp01((f - s.a) / Math.max(1, G("1620") - s.a)), fl = Math.floor(Math.min(pp, 2.999)), dxs = 0.18 - 0.12 * (fl + smooth(clamp01((pp - fl - 0.75) / 0.25)) * (pp >= 3 ? 0 : 1)), dx = pp >= 3 ? 0.18 - 0.36 : dxs, dir: V3 = [0.85, -0.25, 0.45], dl = Math.hypot(...dir), dn: V3 = [dir[0] / dl, dir[1] / dl, dir[2] / dl];
-    const T: V3 = [R0[0] + dx, R0[1] + 0.4, R0[2] - 0.82], B: V3 = [T[0] - dn[0] * 0.43, T[1] - dn[1] * 0.43, T[2] - dn[2] * 0.43], C1 = SG(B[0] - 0.42, B[2] - 0.35);
-    const hd: V3 = add(B, 0.0, 0.1 + 0.12 * tap, -0.06), ml: V3 = add(hd, -0.36 * Math.cos(0.8), -0.36 * Math.sin(0.8), 0), hg: V3 = add(B, -dn[0] * -0.1, -dn[1] * -0.1, -dn[2] * -0.1);
-    const cx = (dx - 0.18) * 0.55 - 0.3, cam = move({ pos: Sh(-0.9 + cx, 0.45, R0[2] - 5.3), look: Sh(0.0 + cx, 0.32, R0[2] - 0.4) }, { pos: Sh(-0.8 + cx, 0.45, R0[2] - 4.9), look: Sh(0.0 + cx, 0.32, R0[2] - 0.4) }, f, s.a, s.b);
-    const px = (x: number, z: number, w: number): { kind: string; p: V3; w: number; s: number } => ({ kind: "pebbles", p: SG(x, z), w, s: 0.5 }), ck = (x: number, z: number): { kind: string; p: V3 } => ({ kind: "chips", p: SG(x, z) });
-    return { light: "shore", canopy: true, flatSun: true, dof: 0.02, focus: R0, cam: { ...cam, fov: 54 },
-      people: [P("carver", C1, "set", 0, { side: { phase: 0, mirror: false, kneel: true, carry: hg, carry2: ml } })],
-      fg: [{ kind: "rock1620", p: R0, w: n }, { kind: "chisel", p: B, yaw: Math.atan2(-dn[2], dn[0]), roll: Math.asin(dn[1]) }, { kind: "mallet", p: ml, yaw: 0, roll: 0.8 }, { kind: "chips", p: add(T, 0.02, 0.05, -0.16), w: 1 },
-        ck(0.1, R0[2] - 1.2), ck(0.7, R0[2] - 1.7), ck(-0.5, R0[2] - 2.0), ck(0.3, R0[2] - 2.6), ck(-0.8, R0[2] - 3.1), ck(1.0, R0[2] - 3.4),
-        px(0.4, R0[2] - 1.5, 3), px(-1.4, R0[2] - 2.2, 6), px(1.5, R0[2] - 2.4, 9), px(-0.2, R0[2] - 3.2, 12), px(0.9, R0[2] - 4.0, 15), px(-1.6, R0[2] - 3.9, 18)],
-      grips: [hg, ml],
-      wholes: [rockBox()], crop: ["the Rock", "the canopy"], likeOk: ["the Rock"],
-      subjects: [["the date", add(R0, 0, 0.4, -0.95), 0.2], ["the stonecutter", head(C1, 1.0), 0.25]] }; },
-  // 260 years after the landing.: the whole 1867 canopy from the road, a little off the front axis and above the visitors: the Rock with its
-  // date under the front arch, a couple of 1880 visitors in front of it, turned toward it, smiling (the canopy is whole: no edge cuts it)
-  after: (s, f) => { const px = (x: number, z: number, w: number): { kind: string; p: V3; w: number; s: number } => ({ kind: "pebbles", p: SG(x, z), w, s: 0.5 });
-    const Vm = SG(1.2, R0[2] - 6.4), Vw = SG(-1.05, R0[2] - 6.4);
-    const cam = move({ pos: Sh(0.1, 1.4, R0[2] - 14.4), look: Sh(0.1, 1.45, R0[2]) }, { pos: Sh(0.1, 1.4, R0[2] - 13.6), look: Sh(0.1, 1.45, R0[2]) }, f, s.a, s.b);
-    return { light: "shore", canopy: true, flatSun: true, dof: 0.01, focus: R0, cam: { ...cam, fov: 62 },
-      people: [P("vman", Vm, "smile", 0.4, { heading: PI + 0.45 }), P("vwoman", Vw, "smile", 0.4, { heading: PI - 0.45 })],
-      fg: [{ kind: "rock1620", p: R0, w: 4 }, px(0.6, -2.6, 3), px(-0.6, -1.4, 6), px(1.0, -0.2, 9), px(-1.2, 0.8, 12), px(0.4, 1.8, 15), px(1.6, -3.4, 18), px(-1.8, -2.8, 21), px(-0.2, 3.2, 24)],
-      wholes: [canopyBox], crop: [], likeOk: ["the canopy", "the Rock"],
-      subjects: [["the dated Rock", add(R0, 0, 0.4, -0.95), 0.3], ["the visitor", head(Vm), 0.25]] }; },
-  // So did a Pilgrim ever really step on it? What do you think?: back to the Pilgrim beside the Rock on the open shore, friendly,
-  // right of centre; the mascot walks in on the sand at the left and smacks Subscribe (the end card)
-  end: (s, f) => { const Pg = SG(-0.4, 5.9), px = (x: number, z: number, w: number): { kind: string; p: V3; w: number; s: number } => ({ kind: "pebbles", p: SG(x, z), w, s: 0.5 });
-    const cam = move({ pos: Sh(-0.8, 4.0, 0.7), look: Sh(-0.2, 0.13, 8.2) }, { pos: Sh(-0.8, 4.0, 1.4), look: Sh(-0.2, 0.13, 8.2) }, f, s.a, s.b);
-    return { light: "shore", flatSun: true, dof: 0.01, focus: head(Pg), cam, likeOk: ["the Rock"],
-      people: [P("pilgrim", Pg, "smile", 0.3, { heading: PI })],
-      fg: [{ kind: "rock", p: R0 }, px(0.3, 4.8, 3), px(2.4, 4.6, 6), px(-1.8, 4.9, 9), px(1.4, 5.5, 12), px(-0.6, 5.6, 15), px(3.0, 5.2, 18)],
-      wholes: [["the Rock", add(R0, -1.45, 0, -0.5), add(R0, 1.45, ROCK.h, 0.5)]],
-      subjects: [["the Pilgrim", head(Pg), 0.25], ["the Rock", add(R0, -0.4, 0.95, -0.3), 0.3]] }; },
+  // This bank's brick front came through the mail.: Main Street, 1916: a mail carrier walks along the plank sidewalk past the bank's
+  // red pressed-brick front with a nailed crate in his arms (its parcel label toward us); crates already stacked at the kerb
+  hook: (s, f) => { const u = u01(s, f), Pm = Tn(1.0 - 0.9 * u, 0, 3.4), c = carried(Pm, true);
+    const cam = move({ pos: Tn(0.1, 1.45, -1.0), look: Tn(0.1, 3.0, 9) }, { pos: Tn(0.1, 1.45, -0.6), look: Tn(0.1, 3.0, 9) }, f, s.a, s.b);
+    return { light: "town", dof: 0.01, focus: head(Pm), cam: { ...cam, fov: 52 },
+      people: [P("postman", Pm, "smile", 0, { side: { phase: ph(f, 0.05), mirror: true, stride: 0.6, carry: c.h1, carry2: c.h2 } })],
+      fg: [c.fg, { kind: "crateC", p: Tn(-1.1, 0, 4.6), yaw: 0.1 }, { kind: "crateC", p: Tn(-1.15, CRATE.h + 0.016, 4.6), yaw: -0.05 }, { kind: "crateC", p: Tn(-1.7, 0, 4.4), yaw: 0.25 }],
+      grips: [c.h1, c.h2], likeOk: ["the bank"], wholes: [bankBox],
+      subjects: [["the mail carrier", head(Pm), 0.25], ["the crate", c.top, 0.15]] }; },
+  // About 15,000 bricks, each one wrapped in paper,: the Salt Lake brickyard's packing shed: a packer at the work table folds paper
+  // round a pressed brick; bare bricks stacked beside him, an open crate on the table (pill ABOUT 15,000 BRICKS)
+  wrap: (s, f) => { const Pk = Rm(0.15, 0, 2.15), Bc = onTop(Rm(0.05, 0.86, 1.6)), wr = 0.015 * Math.sin((f - s.a) * 0.5);
+    const hl = add(Bc, 0.13, 0.02 + wr, 0), hr = add(Bc, -0.13, 0.02 - wr, 0);
+    const cam = move({ pos: Rm(0.15, 2.2, -1.0), look: Rm(0.05, 1.05, 1.8) }, { pos: Rm(0.15, 2.15, -0.7), look: Rm(0.05, 1.05, 1.8) }, f, s.a, s.b);
+    return { light: "room", walls: SHED, lampAt: Rm(-0.8, 2.6, 0.4), dof: 0.03, focus: head(Pk), cam,
+      people: [P("packer", Pk, "smile", 0, { heading: PI, hw: [hl, hr] })], grips: [hl, hr],
+      fg: [{ kind: "wtable", p: Rm(0, 0, 1.55) }, { kind: "wbrick", p: Bc }, { kind: "crate", p: Rm(-0.5, 0.86, 1.5), w: 6 }, { kind: "brickpile", p: Rm(1.5, 0, 2.5), w: 14 }, { kind: "brickpile", p: Rm(-1.6, 0, 2.9), w: 9 }],
+      subjects: [["the packer", head(Pk), 0.25], ["the brick", add(Bc, 0, 0.045, 0), 0.05]] }; },
+  // ...packed 10 to a wooden crate.: from above the table: the tenth wrapped brick goes into the crate's top layer (pill 10 PER CRATE)
+  crate10: (s, f) => { const C = Rm(0, 0.86, 1.55), k = smooth(clamp01(u01(s, f) * 1.7)), x = -0.19 + 4 * 0.096, land = add(C, x, 0.017 + BRICK.h + 0.008 + BRICK.h / 2, 0), Bc = add(land, 0, 0.22 * (1 - k), 0), Pk = Rm(0.0, 0, 2.15);
+    const done = k >= 1, hl = add(Bc, 0, 0.03, -0.1), hr = add(Bc, 0, 0.03, 0.1);
+    const cam = move({ pos: Rm(0.05, 2.8, 0.1), look: Rm(0.0, 1.05, 1.8) }, { pos: Rm(0.05, 2.75, 0.25), look: Rm(0.0, 1.05, 1.8) }, f, s.a, s.b);
+    return { light: "room", walls: SHED, lampAt: Rm(-0.6, 2.6, 0.8), dof: 0.03, focus: C, cam: { ...cam, fov: 52 },
+      people: [P("packer", Pk, "smile", 0, { heading: PI, hw: done ? undefined : [hl, hr] })], grips: done ? undefined : [hl, hr],
+      fg: [{ kind: "wtable", p: Rm(0, 0, 1.55) }, { kind: "crate", p: C, w: done ? 10 : 9 }, ...(done ? [] : [{ kind: "wbrick", p: Bc, yaw: PI / 2 }])],
+      subjects: [["the crate", add(C, 0, CRATE.h, 0), 0.15], ["the packer", head(Pk), 0.25]] }; },
+  // About 1,500 crates.: the shed's floor stacked high with nailed crates; a packer carries one more across (pill ABOUT 1,500 CRATES)
+  crates: (s, f) => { const u = u01(s, f), Pk = Rm(-0.3 + 1.1 * u, 0, 1.3), c = carried(Pk, false);
+    const cam = move({ pos: Rm(0, 1.45, -2.4), look: Rm(0, 1.0, 2.2) }, { pos: Rm(0, 1.45, -2.0), look: Rm(0, 1.0, 2.2) }, f, s.a, s.b);
+    return { light: "room", walls: SHED, lampAt: Rm(0, 2.8, -0.5), dof: 0.02, focus: head(Pk), cam: { ...cam, fov: 54 },
+      people: [P("packer2", Pk, "smile", 0, { side: { phase: ph(f, 0.05), mirror: false, stride: 0.55, carry: c.h1, carry2: c.h2 } })], grips: [c.h1, c.h2],
+      fg: [c.fg, { kind: "crates", p: Rm(1.55, 0, 3.2), w: 5 }, { kind: "crates", p: Rm(-1.6, 0, 3.2), w: 5 }, { kind: "crates", p: Rm(2.6, 0, 0.9), yaw: -0.4, w: 2 }, { kind: "crates", p: Rm(-2.5, 0, 0.6), yaw: 0.4, w: 2 }],
+      subjects: [["the packer", head(Pk), 0.25], ["the stacks", Rm(0.6, 0.8, 2.9), 0.4]] }; },
+  // About 37 tons of bricks, sent as parcels.: a 1916 truck stacked with crates on the basin road; the mail carrier beside it with one
+  // more crate (pill ABOUT 37 TONS)
+  tons: (s, f) => { const z = 12, T = BG(roadX(z), z), Pm = BG(roadX(7.4) + 0.75, 7.4);
+    const cam = move({ pos: add(BG(roadX(2.5) - 0.4, 2.5), 0, 1.7, 0), look: add(T, 0.3, 1.0, 0) }, { pos: add(BG(roadX(3.0) - 0.4, 3.0), 0, 1.7, 0), look: add(T, 0.3, 1.0, 0) }, f, s.a, s.b);
+    const c = { p: add(Pm, -0.05, 0.75, -0.25) }, h1 = add(c.p, 0.24, 0.05, 0), h2 = add(c.p, -0.24, 0.05, 0);
+    return { light: "basin", dof: 0.01, focus: head(Pm), cam: { ...cam, fov: 56 },
+      people: [P("postman", Pm, "grin", 0.3, { heading: PI + 0.4, hw: [h1, h2] })], grips: [h1, h2],
+      fg: [{ kind: "truck", p: T, yaw: -PI / 2, w: 1 }, { kind: "crateC", p: c.p, yaw: 0 }],
+      wholes: [["the truck", add(T, -1.2, 0, -2.8), add(T, 1.2, 2.4, 2.8)]],
+      subjects: [["the truck", add(T, 0, 1.6, -2.85), 0.6], ["the mail carrier", head(Pm), 0.25]] }; },
+  // And they went the long way around: nearly 400 miles.: high over the basin: the loaded truck, small, crawls along the long dirt
+  // road through the sagebrush toward the far bluffs (pill ABOUT 400 MILES)
+  road: (s, f) => { const u = u01(s, f), z = 22 + 6 * u, T = BG(roadX(z), z);
+    const cam = move({ pos: Bs(roadX(0) - 5, 9, 0), look: Bs(roadX(40), 0, 40) }, { pos: Bs(roadX(2) - 5, 9.4, 2), look: Bs(roadX(42), 0, 42) }, f, s.a, s.b);
+    return { light: "basin", dof: 0, focus: T, cam: { ...cam, fov: 50 },
+      fg: [{ kind: "truck", p: T, yaw: -PI / 2 - 0.05, w: 1 }], likeOk: ["the truck"],
+      subjects: [["the truck", add(T, 0, 1.4, -2.85), 0.8]] }; },
+  // You see, in 1916, Vernal, Utah,: Main Street, 1916, wide: the dirt street, the bank between the frame stores, a townsman crossing
+  // (pill VERNAL, UTAH / 1916)
+  vernal: (s, f) => { const u = u01(s, f), Tm = Tn(-2.0 + 1.6 * u, 0, 1.0);
+    const cam = move({ pos: Tn(-7, 1.9, -9.5), look: Tn(-1, 3.2, 9) }, { pos: Tn(-6.4, 1.9, -9.0), look: Tn(-1, 3.2, 9) }, f, s.a, s.b);
+    return { light: "town", dof: 0.01, focus: head(Tm), cam: { ...cam, fov: 54 },
+      people: [P("townsman", Tm, "smile", 0, { side: { phase: ph(f, 0.05), mirror: false, stride: 0.6 } })],
+      fg: [{ kind: "crateC", p: Tn(-3.4, 0, -5.2), yaw: 0.3 }],
+      wholes: [bankBox], likeOk: ["the bank"],
+      subjects: [["the bank", Tn(BANK.x, 5.0, BANK.z), 1.5], ["the townsman", head(Tm), 0.25]] }; },
+  // ...sat far from any railroad.: the empty basin: no rails, only the dirt road running off through the sagebrush to the bluffs;
+  // a freight hauler stands at the roadside looking down it
+  far: (s, f) => { const H = BG(roadX(7) + 1.3, 7);
+    const cam = move({ pos: Bs(roadX(0) + 1.0, 1.4, 0), look: Bs(roadX(60), 1.8, 60) }, { pos: Bs(roadX(0.5) + 1.0, 1.4, 0.5), look: Bs(roadX(60), 1.8, 60) }, f, s.a, s.b);
+    return { light: "basin", dof: 0.01, focus: head(H), cam: { ...cam, fov: 52 },
+      people: [P("hauler", H, "weary", 0.5, { heading: PI + 0.7 })],
+      subjects: [["the hauler", head(H), 0.25]] }; },
+  // A bank director wanted fancy pressed bricks for its new two-story building.: the director in his office holds up a red pressed
+  // brick, admiring it
+  director: (s, f) => { const Cp = Rm(0.4, 0, 1.6), Bc = add(Cp, -0.02, 1.22, -0.3), hl = add(Bc, 0.11, -0.01, 0), hr = add(Bc, -0.11, -0.01, 0);
+    const cam = std(s, f, Cp, 0.2, 2.6, 0.3, 1.2, 1.5);
+    return { light: "room", walls: OFFICE, lampAt: Rm(-0.6, 2.6, 0.3), dof: 0.03, focus: head(Cp), cam,
+      people: [P("coltharp", Cp, "beam", 0, { heading: PI, hw: [hl, hr] })], grips: [hl, hr],
+      fg: [{ kind: "brick", p: Bc }, { kind: "odesk", p: Rm(-1.2, 0, 2.6) }, { kind: "chairO", p: Rm(-1.2, 0, 3.2), yaw: PI }],
+      subjects: [["the director", head(Cp), 0.25], ["the brick", Bc, 0.06]] }; },
+  // The nearest were made in Salt Lake City, and freight haulers charged a fortune.: the Salt Lake brickyard: brick stacks and crates;
+  // a freight hauler holds up his long bill, grinning (pill SALT LAKE CITY)
+  yard: (s, f) => { const H = Rm(0.3, 0, 1.4), cam0 = std(s, f, H, 0.3, 3.1, 0.3, 1.2, 1.45), h = held(cam0, H, "letter", 1.05, 1.4);
+    return { light: "room", walls: SHED, lampAt: Rm(0.5, 2.6, -0.5), dof: 0.03, focus: head(H), cam: cam0,
+      people: [P("hauler", H, f >= G("and freight") ? "grin" : "smile", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
+      fg: [{ kind: "brickpile", p: Rm(1.6, 0, 2.6), w: 14 }, { kind: "brickpile", p: Rm(-1.3, 0, 2.9), w: 12 }, { kind: "crates", p: Rm(-2.3, 0, 2.2), w: 2, yaw: 0.5 }],
+      subjects: [["the hauler", head(H), 0.25], ["the bill", h.card.p, 0.08]] }; },
+  // So the director, William Coltharp, turned to the mail.: Coltharp at his desk holds up his written order, ready for the post
+  // (pill W.H. COLTHARP / BANK DIRECTOR)
+  coltharp: (s, f) => { const Cp = Rm(-0.2, 0, 1.8), cam = std(s, f, Cp, -0.25, 2.7, 0.3, 1.2, 1.5), h = held(cam, Cp, "letter", 1.11);
+    return { light: "room", walls: OFFICE, lampAt: Rm(0.3, 2.6, 0.2), dof: 0.03, focus: head(Cp), cam,
+      people: [P("coltharp", Cp, "smile", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
+      fg: [{ kind: "odesk", p: Rm(0.9, 0, 2.7) }, { kind: "chairO", p: Rm(0.9, 0, 3.25), yaw: PI }],
+      subjects: [["Coltharp", head(Cp), 0.25], ["the order", h.card.p, 0.06]] }; },
+  // Parcel post was only 3 years old,: Vernal's post office: the clerk behind the counter's brass grille takes in a labelled crate
+  // (pill PARCEL POST / SINCE 1913)
+  parcel: (s, f) => { const Ck = Rm(-0.95, 0, 2.1), Cr = Rm(-0.95, 1.05, 1.45), h1 = add(Cr, 0.2, 0.12, 0.12), h2 = add(Cr, -0.2, 0.12, 0.12);
+    const cam = move({ pos: Rm(-0.6, 1.6, -1.3), look: Rm(-0.7, 1.3, 2.0) }, { pos: Rm(-0.6, 1.58, -1.0), look: Rm(-0.7, 1.3, 2.0) }, f, s.a, s.b);
+    return { light: "room", walls: POST, lampAt: Rm(-0.5, 2.8, 0.4), dof: 0.03, focus: head(Ck), cam,
+      people: [P("clerk", Ck, "smile", -0.3, { heading: PI, hw: [h1, h2] })], grips: [h1, h2],
+      fg: [{ kind: "counter", p: Rm(0, 0, 1.5), w: 3.2 }, { kind: "crateC", p: Cr, yaw: 0 }, { kind: "pigeon", p: Rm(0.4, 0, 3.95), w: 3.2 }],
+      subjects: [["the clerk", head(Ck), 0.25], ["the crate", add(Cr, 0, 0.1, 0), 0.15]] }; },
+  // ...and mailing cost less than half the freight price.: at the counter, Coltharp pays the clerk, both pleased (pill LESS THAN
+  // HALF / THE FREIGHT PRICE)
+  cheaper: (s, f) => { const Ck = Rm(-0.75, 0, 2.1), Cp = Rm(0.15, 0, 0.9);
+    const cam = move({ pos: Rm(-0.3, 1.6, -3.6), look: Rm(-0.3, 1.3, 1.6) }, { pos: Rm(-0.3, 1.6, -3.3), look: Rm(-0.3, 1.3, 1.6) }, f, s.a, s.b);
+    return { light: "room", walls: POST, lampAt: Rm(0, 2.8, 0), dof: 0.03, focus: head(Cp), cam,
+      people: [P("clerk", Ck, "smile", 0.5, { heading: PI }), P("coltharp", Cp, "grin", -0.5, { heading: PI + 0.9 })],
+      fg: [{ kind: "counter", p: Rm(0, 0, 1.5), w: 3.2 }, { kind: "crateC", p: Rm(-0.5, 1.05, 1.45), yaw: 0 }, { kind: "pigeon", p: Rm(0.4, 0, 3.95), w: 3.2 }],
+      subjects: [["Coltharp", head(Cp), 0.25], ["the clerk", head(Ck), 0.25]] }; },
+  // The catch: no parcel over 50 pounds.: a crate on the post office's platform scale; the needle swings up near the top as the clerk
+  // watches (pill 50 LB LIMIT)
+  limit: (s, f) => { const Sc = Rm(0.2, 0, 1.6), Ck = Rm(-0.55, 0, 2.6), k = smooth(clamp01(u01(s, f) * 1.6));
+    const cam = move({ pos: Rm(-0.1, 1.45, -1.4), look: Rm(-0.15, 1.05, 1.8) }, { pos: Rm(-0.1, 1.45, -1.15), look: Rm(-0.15, 1.05, 1.8) }, f, s.a, s.b);
+    return { light: "room", walls: POST, lampAt: Rm(0.6, 2.4, 0.2), dof: 0.03, focus: add(Sc, 0, 1.2, 0), cam: { ...cam, fov: 50 },
+      people: [P("clerk", Ck, k > 0.8 ? "nervous" : "smile", 0.6, { heading: PI + 0.5 })],
+      fg: [{ kind: "scale", p: Sc, w: 0.92 * k }, { kind: "crateC", p: add(Sc, 0, 0.14, -0.05), yaw: 0 }],
+      subjects: [["the scale's dial", add(Sc, 0, 1.2, 0.16), 0.2], ["the clerk", head(Ck), 0.25]] }; },
+  // So, 10 bricks to a crate.: straight down into a crate of ten wrapped bricks as its lid is set on
+  ten: (s, f) => { const C = Rm(0, 0.86, 1.55), k = smooth(clamp01((u01(s, f) - 0.45) * 2.2)), lid = add(C, 0, CRATE.h + 0.25 * (1 - k), 0), Pk = Rm(0, 0, 2.2);
+    const hl = add(lid, 0.27, 0.01, 0), hr = add(lid, -0.27, 0.01, 0);
+    const cam = move({ pos: Rm(0.0, 2.8, 0.1), look: Rm(0.0, 1.05, 1.8) }, { pos: Rm(0.0, 2.75, 0.25), look: Rm(0.0, 1.05, 1.8) }, f, s.a, s.b);
+    return { light: "room", walls: SHED, lampAt: Rm(-0.5, 2.6, 0.9), dof: 0.03, focus: C, cam: { ...cam, fov: 52 },
+      people: [P("packer", Pk, "smile", 0, { heading: PI, hw: [hl, hr] })], grips: [hl, hr],
+      fg: [{ kind: "wtable", p: Rm(0, 0, 1.55) }, { kind: "crate", p: C, w: 10 }, { kind: "lid", p: lid }],
+      subjects: [["the crate", add(C, 0, CRATE.h, 0), 0.15], ["the packer", head(Pk), 0.25]] }; },
+  // The crates rode a train into Colorado,: the route map on its easel in Coltharp's office; he points along the first leg, the rail
+  // line from Salt Lake City into Colorado (pill VIA COLORADO)
+  mapA: (s, f) => { const Mp = Rm(-0.3, 0, 2.6), Cp = Rm(0.62, 0, 2.4), pt = add(Mp, 0.3 - 0.35 * u01(s, f), 1.6, -0.1);
+    const cam = move({ pos: Rm(0.15, 1.55, -2.6), look: Rm(0.15, 1.3, 2.5) }, { pos: Rm(0.15, 1.55, -2.3), look: Rm(0.15, 1.3, 2.5) }, f, s.a, s.b);
+    return { light: "room", walls: OFFICE, lampAt: Rm(0.2, 2.6, 0.5), dof: 0.03, focus: add(Mp, 0, 1.5, 0), cam: { ...cam, fov: 54 },
+      people: [P("coltharp", Cp, "talk", -0.6, { side: { phase: 0, mirror: true, stand: true, point: pt } })],
+      fg: [{ kind: "mapb", p: Mp, w: 1 }],
+      wholes: [["the map", add(Mp, -0.85, 0.85, -0.1), add(Mp, 0.85, 2.1, 0.1)]],
+      subjects: [["the map", add(Mp, 0, 1.5, 0), 0.4], ["Coltharp", head(Cp), 0.25]] }; },
+  // ...then a little narrow-gauge railroad, then trucks.: closer on the map as the second leg (the dashed narrow-gauge line) and then
+  // the red truck road to Vernal are drawn in
+  mapB: (s, f) => { const Mp = Rm(-0.4, 0, 2.6), leg = f >= G("then trucks") ? 3 : 2;
+    const cam = move({ pos: Rm(-0.45, 1.5, -0.55), look: Rm(-0.4, 1.5, 2.6) }, { pos: Rm(-0.45, 1.5, -0.35), look: Rm(-0.4, 1.5, 2.6) }, f, s.a, s.b);
+    return { light: "room", walls: OFFICE, lampAt: Rm(-0.4, 2.4, 1.2), dof: 0.02, focus: add(Mp, 0, 1.5, 0), cam: { ...cam, fov: 54 },
+      fg: [{ kind: "mapb", p: Mp, w: leg }], likeOk: ["the map"],
+      subjects: [["the map", add(Mp, 0, 1.5, 0), 0.4]] }; },
+  // Vernal's post office was already taking in about 2 tons of mail a day.: the post office's back room heaped with mail sacks; the
+  // clerk drags one more in (pill 2 TONS OF MAIL A DAY)
+  po: (s, f) => { const u = u01(s, f), Ck = Rm(-0.4 + 0.7 * u, 0, 1.4), sk = add(Ck, 0.45, 0, 0), hs = add(Ck, 0.32, 0.75, 0);
+    const sacks: NonNullable<St3["fg"]> = [[1.3, 2.4, 0.2], [1.9, 2.6, -0.4], [1.6, 3.2, 0.6], [2.4, 3.0, 1.1], [0.8, 3.1, -0.3], [-1.6, 2.9, 0.4], [-2.2, 2.5, -0.6], [-1.1, 3.3, 0.9], [-2.5, 3.3, 0.2], [2.7, 1.9, 0.3]].map(([x, z, y]) => ({ kind: "sack", p: Rm(x, 0, z), yaw: y, w: 0.62 }));
+    const cam = move({ pos: Rm(0.0, 1.6, -2.2), look: Rm(0.0, 1.0, 2.4) }, { pos: Rm(0.0, 1.6, -1.8), look: Rm(0.0, 1.0, 2.4) }, f, s.a, s.b);
+    return { light: "room", walls: POST, lampAt: Rm(0, 2.8, 0.0), dof: 0.02, focus: head(Ck), cam: { ...cam, fov: 54 },
+      people: [P("clerk", Ck, "nervous", 0, { side: { phase: ph(f, 0.04), mirror: true, stride: 0.45, carry: hs, carry2: add(hs, 0, -0.04, 0) } })], grips: [hs],
+      fg: [...sacks, { kind: "sack", p: sk, yaw: 0.2, w: 0.62 }, { kind: "pigeon", p: Rm(0, 0, 3.95), w: 2.4 }],
+      subjects: [["the clerk", head(Ck), 0.25], ["the sacks", Rm(0.9, 0.62, 2.6), 0.4]] }; },
+  // Now a bank's front was arriving, 50 pounds at a time.: on Main Street the mail carrier sets another crate on the stack growing by
+  // the bank's door
+  arrive: (s, f) => { const u = u01(s, f), Pm = Tn(0.0 + 0.8 * u, 0, 4.6), c = carried(Pm, false);
+    const cam = move({ pos: Tn(0.2, 1.45, 0.3), look: Tn(0.4, 2.2, 9) }, { pos: Tn(0.2, 1.45, 0.7), look: Tn(0.4, 2.2, 9) }, f, s.a, s.b);
+    return { light: "town", dof: 0.01, focus: head(Pm), cam: { ...cam, fov: 54 },
+      people: [P("postman", Pm, "smile", 0, { side: { phase: ph(f, 0.05), mirror: false, stride: 0.55, carry: c.h1, carry2: c.h2 } })], grips: [c.h1, c.h2],
+      fg: [c.fg, { kind: "crates", p: Tn(1.6, SW, BANK.z - 0.6), w: 2 }, { kind: "crates", p: Tn(-1.6, SW, BANK.z - 0.6), w: 2 }],
+      likeOk: ["the bank"],
+      subjects: [["the mail carrier", head(Pm), 0.25], ["the stack", Tn(1.6, 1.5, BANK.z - 0.6), 0.4]] }; },
+  // Then Washington noticed. The Post Office ruled:: an office in Washington: an official reads a report at his desk and looks up,
+  // shocked
+  noticed: (s, f) => { const Of = Rm(0.0, 0, 2.3), sh = f >= G("noticed") + 6, cam0 = std(s, f, Of, 0.1, 2.5, 0.3, 1.2, 1.45), h = held(cam0, Of, "letter", 1.0);
+    return { light: "room", walls: WASH, lampAt: Rm(-0.4, 2.6, 0.8), dof: 0.03, focus: head(Of), cam: cam0,
+      people: [P("official", Of, sh ? "shock" : "neutral", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
+      fg: [{ kind: "odesk", p: Rm(0.0, 0, 1.6), yaw: PI }, { kind: "pigeon", p: Rm(-1.6, 0, 3.95), w: 1.6 }],
+      subjects: [["the official", head(Of), 0.25]] }; },
+  // ...over 200 pounds a day, from one sender to one person,: the official holds up the new rule (pill 200 LB A DAY / ONE SENDER,
+  // ONE RECIPIENT)
+  rule: (s, f) => { const Of = Rm(0.5, 0, 1.2), cam = std(s, f, Of, 0.3, 2.6, 0.3, 1.2, 1.5), h = held(cam, Of, "letter", 1.15, 1.3);
+    return { light: "room", walls: WASH, lampAt: Rm(0.3, 2.6, -0.2), dof: 0.03, focus: head(Of), cam,
+      people: [P("official", Of, "stern", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
+      fg: [{ kind: "odesk", p: Rm(-1.3, 0, 2.4), yaw: 0.3 }],
+      subjects: [["the official", head(Of), 0.25], ["the rule", h.card.p, 0.08]] }; },
+  // ...needed Washington's say-so first.: back in Vernal, the clerk at his counter reads the notice, worried
+  sayso: (s, f) => { const Ck = Rm(-0.95, 0, 2.1), cam = move({ pos: Rm(-0.85, 1.65, -0.7), look: Rm(-0.9, 1.4, 2.1) }, { pos: Rm(-0.85, 1.65, -0.45), look: Rm(-0.9, 1.4, 2.1) }, f, s.a, s.b), h = held(cam, Ck, "letter", 1.15);
+    return { light: "room", walls: POST, lampAt: Rm(-0.5, 2.8, 0.4), dof: 0.03, focus: head(Ck), cam,
+      people: [P("clerk", Ck, "nervous", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips,
+      fg: [{ kind: "counter", p: Rm(0, 0, 1.5), w: 3.2 }, { kind: "crateC", p: Rm(-1.35, 1.05, 1.4), yaw: 0.1 }, { kind: "pigeon", p: Rm(0.4, 0, 3.95), w: 3.2 }],
+      subjects: [["the clerk", head(Ck), 0.25]] }; },
+  // Too late. The bricks had already made it to Vernal.: the bank's red front finished on Main Street; the bricklayer, trowel in
+  // hand, stands proudly by a pile of empty crates
+  late: (s, f) => { const Ms = Tn(0.9, 0, 2.0), hd = add(Ms, -0.3, 0.95, -0.1);
+    const cam = move({ pos: Tn(0.0, 1.15, -3.2), look: Tn(0.0, 2.2, 9) }, { pos: Tn(0.0, 1.15, -2.9), look: Tn(0.0, 2.2, 9) }, f, s.a, s.b);
+    return { light: "town", dof: 0.01, focus: head(Ms), cam: { ...cam, fov: 54 },
+      people: [P("mason", Ms, "beam", 0, { heading: PI - 0.3, hw: [hd] })], grips: [hd],
+      fg: [{ kind: "trowel", p: hd, yaw: 0.5 }, { kind: "crate", p: Tn(-0.6, 0, 2.3), yaw: 0.3 }, { kind: "crate", p: Tn(-0.65, CRATE.h + 0.02, 2.35), yaw: -0.2 }, { kind: "crate", p: Tn(-1.2, 0, 2.7), yaw: 0.8 }, { kind: "crate", p: Tn(-0.3, 0, 1.6), yaw: 1.4 }],
+      wholes: [bankBox], likeOk: ["the bank"],
+      subjects: [["the bank", Tn(BANK.x, 5.0, BANK.z), 1.5], ["the bricklayer", head(Ms), 0.25]] }; },
+  // That bank still stands on Vernal's Main Street,: today: the same red front in today's light; two visitors walk past on the
+  // sidewalk
+  stands: (s, f) => { const u = u01(s, f), V1 = Tn(0.4 + 0.8 * u, 0, 2.0), V2 = Tn(-0.4 + 0.8 * u, 0, 2.6);
+    const cam = move({ pos: Tn(0.3, 1.15, -3.2), look: Tn(0.0, 2.2, 9) }, { pos: Tn(0.2, 1.15, -2.9), look: Tn(0.0, 2.2, 9) }, f, s.a, s.b);
+    return { light: "today", dof: 0.01, focus: head(V1), cam: { ...cam, fov: 54 },
+      people: [P("visitor", V1, "smile", 0, { side: { phase: ph(f, 0.05), mirror: false, stride: 0.55 } }), P("tourist", V2, "smile", 0, { side: { phase: ph(f, 0.05, 0.5), mirror: false, stride: 0.55 } })],
+      wholes: [bankBox], likeOk: ["the bank"],
+      subjects: [["the bank", Tn(BANK.x, 5.0, BANK.z), 1.5], ["the visitor", head(V1), 0.25]] }; },
+  // ...known as the Parcel Post Bank.: closer on the bank's front today, the tourist looking up at it (pill PARCEL POST BANK)
+  known: (s, f) => { const Vt = Tn(0.4, 0, 3.0);
+    const cam = move({ pos: Tn(-0.2, 1.0, -0.6), look: Tn(0.2, 2.2, 9) }, { pos: Tn(-0.2, 1.0, -0.3), look: Tn(0.2, 2.3, 9) }, f, s.a, s.b);
+    return { light: "today", dof: 0.01, focus: head(Vt), cam: { ...cam, fov: 58 },
+      people: [P("tourist", Vt, "beam", 0, { heading: PI - 0.6, headTilt: 0.1 })],
+      likeOk: ["the bank"],
+      subjects: [["the bank's front", Tn(BANK.x, 4.3, BANK.z), 1.5], ["the tourist", head(Vt), 0.25]] }; },
+  // And one of its mailed bricks now sits in the Smithsonian.: a museum gallery: one pressed brick in a glass case; a visitor leans
+  // to look (pill SMITHSONIAN / NATIONAL POSTAL MUSEUM)
+  museum: (s, f) => { const Cs = Rm(0.0, 0, 1.9), Bc = add(Cs, -0.05, 1.02 + BRICK.h / 2, 0.02), Vt = Rm(0.45, 0, 1.5);
+    const cam = move({ pos: Rm(0.3, 1.5, -2.0), look: Rm(0.3, 1.2, 1.6) }, { pos: Rm(0.3, 1.5, -1.7), look: Rm(0.3, 1.2, 1.6) }, f, s.a, s.b);
+    return { light: "room", walls: MUSEUM, lampAt: Rm(-0.3, 2.7, 1.0), dof: 0.03, focus: Bc, cam,
+      people: [P("visitor", Vt, "beam", -0.6, { heading: PI - 0.6 })],
+      fg: [{ kind: "case", p: Cs }, { kind: "brick", p: Bc, yaw: 0.2 }],
+      wholes: [["the case", add(Cs, -0.35, 0, -0.3), add(Cs, 0.35, 1.45, 0.3)]],
+      subjects: [["the brick", Bc, 0.06], ["the visitor", head(Vt), 0.25]] }; },
+  // What's the strangest thing you'd ever send through the mail?: back to 1916: Coltharp, right of centre, in front of his finished
+  // bank, pleased; the mascot walks in on the sidewalk at the left and smacks Subscribe (the end card)
+  end: (s, f) => { const Cp = Tn(-0.25, 0, 4.5);
+    const cam = move({ pos: Tn(0.3, 1.6, -0.5), look: Tn(0.2, 1.8, 9) }, { pos: Tn(0.3, 1.6, -0.1), look: Tn(0.2, 1.8, 9) }, f, s.a, s.b);
+    return { light: "town", dof: 0.01, focus: head(Cp), cam: { ...cam, fov: 54 }, likeOk: ["the bank"],
+      people: [P("coltharp", Cp, "smile", 0.3, { heading: PI })],
+      fg: [{ kind: "crate", p: Tn(-0.75, 0, 6.2), yaw: 0.2 }],
+      subjects: [["Coltharp", head(Cp), 0.25]] }; },
 };
 
 /** framing trims from the local framing check: dx slides the camera sideways (metres, + = to its right), dy moves only its
  *  aim up or down, z widens the lens */
 const TRIM: Record<string, { dx?: number; dy?: number; z?: number; like?: string[] }> = {
-  hookA: { dy: 0.12, z: 1.2 }, hookB: { dy: -0.05 }, twomen: { z: 1.15 }, wharf: { dx: -0.3, like: ["the Rock"] }, elder: { dy: 0.3 },
-  bottom: { dy: 0.1 }, fell: { z: 1.25, dx: 0.4 }, parade: { like: ["Pilgrim Hall", "the carriage"] }, chip: { like: ["the top half"] }, sign: { like: ["the Rock"] },
-  names: { z: 1.2 }, lift: { like: ["the Rock"] }, reunite: { like: ["the Rock"] }, pole: { like: ["the Rock's top half"] }, end: { dy: 0.12, z: 1.1 },
+  hook: { dy: -1.6, z: 1.1 }, wrap: { dy: 0.1, z: 1.3 }, crate10: { dy: 0.1, z: 1.3 }, ten: { dy: 0.1, z: 1.3 }, parcel: { dx: 0.2 }, noticed: { z: 1.15 }, rule: { dy: 0.12, z: 1.2 }, sayso: { z: 1.25 }, road: { dy: -4 }, coltharp: { dy: 0.05, z: 1.35 }, mapA: { z: 1.2, dx: 0.3 }, late: { z: 1.1 }, stands: { z: 1.1 }, museum: { dx: 0.2 },
 };
 const trim = (st: St3, g: string): St3 => { const t = TRIM[g]; if (!t) return st; const c = st.cam, r = camRight(c), dx = t.dx ?? 0;
   const pos = add(c.pos, r[0] * dx, 0, r[2] * dx), look = add(c.look, r[0] * dx, t.dy ?? 0, r[2] * dx);
@@ -469,9 +381,9 @@ export const specAt = (s: ShotDef, f: number): St3 => {
   return { ...st, focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
 };
 /** a sideways blur on the cuts that whip, and on the cuts inside a shot */
-const WHIP = new Set(["hookB", "stone", "wharf", "oxen", "pole", "parade", "doorstep", "back", "end"]);
+const WHIP = new Set(["wrap", "tons", "vernal", "director", "coltharp", "limit", "mapA", "po", "noticed", "late", "museum", "end"]);
 /** cuts inside a shot (a new angle on the same moment), each on a caption group's start */
-const INNER: Record<string, () => number> = { oxen: () => G("teams of"), chip: () => G("chipped at") };
+const INNER: Record<string, () => number> = {};
 export const innerCuts = (g: string): number[] => { const k = INNER[g]; if (!k) return []; const f = k(); return f > 0 ? [f] : []; };
 export const whipAt = (s: ShotDef, f: number) => { const inner = innerCuts(s.g);
   return Math.max(WHIP.has(s.g) ? Math.max(0, 1 - Math.abs(f - (s.a + 2)) / 4) : 0, ...inner.map((w) => Math.max(0, 1 - Math.abs(f - (w + 1)) / 3)), 0); };
@@ -484,18 +396,22 @@ const S = (g: string) => SHOTS.find((x) => x.g === g)!.a;
 /** the sub line's size */
 export const SUB = 58;
 export const ITEMS = (): Item[] => ([
-  { key: "rock", kind: "pill", text: "PLYMOUTH ROCK", f0: 0, f1: B("hookA"), y: 21, size: 90 },
-  { key: "bradford", kind: "pill", text: "WILLIAM BRADFORD", x: 37, f0: G("william bradford"), f1: B("names"), y: 21, size: 50 },
-  { key: "winslow", kind: "pill", text: "EDWARD WINSLOW", x: 63, f0: G("and edward"), f1: B("names"), y: 29.5, size: 50 },
-  { key: "121", kind: "pill", text: "121 YEARS", f0: G("for 121"), f1: B("stone"), y: 21, size: 90 },
-  { key: "1741", kind: "pill", text: "1741", f0: G("in 1741"), f1: B("wharf"), y: 21, size: 90 },
-  { key: "faunce", kind: "pill", text: "THOMAS FAUNCE", sub: "CHURCH ELDER", f0: S("elder"), f1: B("elder"), y: 21, size: 80 },
-  { key: "1774", kind: "pill", text: "1774", f0: G("in 1774"), f1: G("teams of"), y: 21, size: 90 },
-  { key: "pole", kind: "pill", text: "LIBERTY POLE", x: 77, f0: G("under a liberty"), f1: B("pole"), y: 21, size: 44 },
-  { key: "hall", kind: "pill", text: "PILGRIM HALL", sub: "1834", f0: S("parade"), f1: B("parade"), y: 12, size: 80 },
-  { key: "400", kind: "pill", text: "400 POUNDS", f0: G("one 400-pound"), f1: B("doorstep"), y: 21, size: 90 },
-  { key: "1880", kind: "pill", text: "1880", f0: S("back"), f1: B("back"), y: 21, size: 90 },
-  { key: "carved", kind: "pill", text: "CARVED IN 1880", f0: S("carve"), f1: B("carve"), y: 21, size: 80 },
+  { key: "15000", kind: "pill", text: "ABOUT 15,000 BRICKS", f0: S("wrap"), f1: B("wrap"), y: 21, size: 70 },
+  { key: "ten", kind: "pill", text: "10 PER CRATE", f0: S("crate10"), f1: B("crate10"), y: 21, size: 80 },
+  { key: "1500", kind: "pill", text: "ABOUT 1,500 CRATES", f0: S("crates"), f1: B("crates"), y: 21, size: 70 },
+  { key: "37", kind: "pill", text: "ABOUT 37 TONS", f0: S("tons"), f1: B("tons"), y: 21, size: 80 },
+  { key: "400", kind: "pill", text: "ABOUT 400 MILES", f0: G("nearly 400"), f1: B("road"), y: 21, size: 80 },
+  { key: "vernal", kind: "pill", text: "VERNAL, UTAH", sub: "1916", f0: S("vernal"), f1: B("vernal"), y: 21, size: 80 },
+  { key: "slc", kind: "pill", text: "SALT LAKE CITY", f0: S("yard"), f1: B("yard"), y: 21, size: 80 },
+  { key: "coltharp", kind: "pill", text: "W.H. COLTHARP", sub: "BANK DIRECTOR", f0: G("william coltharp"), f1: B("coltharp"), y: 21, size: 80 },
+  { key: "pp", kind: "pill", text: "PARCEL POST", sub: "SINCE 1913", f0: S("parcel"), f1: B("parcel"), y: 21, size: 80 },
+  { key: "half", kind: "pill", text: "LESS THAN HALF", sub: "THE FREIGHT PRICE", f0: S("cheaper"), f1: B("cheaper"), y: 21, size: 80 },
+  { key: "50", kind: "pill", text: "50 LB LIMIT", f0: S("limit"), f1: B("limit"), y: 21, size: 80 },
+  { key: "colo", kind: "pill", text: "VIA COLORADO", f0: S("mapA"), f1: B("mapA"), y: 21, size: 80 },
+  { key: "2tons", kind: "pill", text: "2 TONS OF MAIL A DAY", f0: G("in about 2"), f1: B("po"), y: 21, size: 66 },
+  { key: "200", kind: "pill", text: "200 LB A DAY", sub: "ONE SENDER, ONE RECIPIENT", f0: S("rule"), f1: B("rule"), y: 21, size: 80 },
+  { key: "ppb", kind: "pill", text: "PARCEL POST BANK", f0: S("known"), f1: B("known"), y: 21, size: 80 },
+  { key: "smith", kind: "pill", text: "SMITHSONIAN", sub: "NATIONAL POSTAL MUSEUM", f0: G("in the smithsonian"), f1: B("museum"), y: 21, size: 80 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   .map((i) => ({ ...i, f0: Math.max(i.f0, shotAt(i.f1 - 1).a) })).map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }))
   .map((i) => { const n = Math.max(i.text.length, (i.sub ?? "").length * 0.85), fit = i.kind === "stamp" ? Math.min(i.size ?? 160, 700 / (n * 0.75)) : i.kind === "pill" ? Math.min(i.size ?? 66, 840 / (i.text.length * 0.68)) : Math.min(i.size ?? 130, 960 / (n * 0.7));
@@ -507,17 +423,17 @@ const grpEnd = (a: number) => { const i = GROUP_STARTS.indexOf(snap(a)); return 
 /** one frame early at both ends (a word starting in a frame's first half must not slip past the mute) */
 const muteGroups = (g0: string, g1: string): [number, number] => [grp(G(g0)) - 1, grpEnd(G(g1)) - 1];
 export const CAPTION_MUTE: [number, number][] = [
-  muteGroups("plymouth rock", "plymouth rock"),
-  muteGroups("william bradford", "and edward"),
-  muteGroups("for 121", "for 121"),
-  muteGroups("in 1741", "in 1741"),
-  muteGroups("so a church", "so a church"),
-  muteGroups("thomas faunce", "thomas faunce"),
-  muteGroups("in 1774", "in 1774"),
-  muteGroups("under a liberty", "under a liberty"),
-  muteGroups("to pilgrim", "to pilgrim"),
-  muteGroups("one 400-pound", "one 400-pound"),
-  muteGroups("in 1880", "in 1880"),
-  muteGroups("and they carved", "and they carved"),
-  muteGroups("1620", "1620"),
+  muteGroups("about", "15,000 bricks"),
+  muteGroups("about 1,500", "about 1,500"),
+  muteGroups("about 37", "about 37"),
+  muteGroups("nearly 400", "nearly 400"),
+  muteGroups("in 1916", "utah"),
+  muteGroups("in salt lake", "in salt lake"),
+  muteGroups("william coltharp", "william coltharp"),
+  muteGroups("less than half", "the freight price"),
+  muteGroups("over 50 pounds", "over 50 pounds"),
+  muteGroups("in about 2", "of mail a day"),
+  muteGroups("over 200", "to one person"),
+  muteGroups("as the parcel", "as the parcel"),
+  muteGroups("in the smithsonian", "in the smithsonian"),
 ];
