@@ -13,7 +13,7 @@ import { BELL } from "./place";
 import { bellTex } from "./bpaint";
 import { PROFILE } from "./bshape";
 
-export const BKINDS = ["bell", "bellW", "stand", "frame", "rope", "brace", "crate", "furnace", "mould", "ladle", "pour", "barrier", "hands", "straw", "rmallet", "bellC", "dock", "shards"] as const;
+export const BKINDS = ["bell", "bellW", "stand", "frame", "rope", "brace", "crate", "furnace", "mould", "ladle", "pour", "barrier", "hands", "straw", "rmallet", "bellC", "dock", "shards", "bay"] as const;
 export type BKind = typeof BKINDS[number];
 export const isBKind = (k: string): k is BKind => (BKINDS as readonly string[]).includes(k);
 
@@ -150,8 +150,19 @@ export const buildBProp = (kind: BKind, w = 0): THREE.Group => {
     const mh = new THREE.BoxGeometry(0.06, 0.95, 0.03); mh.translate(0, 0.4, 0); mh.rotateZ(-mA); mh.translate(0, 0, -0.04); b.add(mh, blk);
     const hh = new THREE.BoxGeometry(0.09, 0.6, 0.03); hh.translate(0, 0.25, 0); hh.rotateZ(-hA); hh.translate(0, 0, -0.07); b.add(hh, blk);
     b.add(cyl(0.07, 0.07, 0.05, 0, 0, 0, 12).rotateX(Math.PI / 2).translate(0, 0, -0.09), blk); }
-  if (kind === "rmallet") { // a rubber mallet (origin at the grip, handle along local x, a dark rubber barrel head across its +x end)
-    b.add(cyl(0.016, 0.016, 0.3, 0, 0, 0, 8).rotateZ(Math.PI / 2).translate(0.13, 0, 0), oak); b.add(cyl(0.045, 0.045, 0.13, 0.3, 0, 0, 14), M("lbRubber", "#2a2624")); }
+  if (kind === "rmallet") { // a wooden mallet (origin at the grip, handle up +y, a big barrel head across it along x, iron-banded)
+    const pale = M("lbMalletW", "#e0ae66"), band = M("lbMalletB", "#4a3424");
+    b.add(cyl(0.024, 0.024, 0.42, 0, 0.14, 0, 10), pale);
+    b.add(cyl(0.078, 0.078, 0.2, 0, 0, 0, 18).rotateZ(Math.PI / 2).translate(0, 0.34, 0), pale);
+    for (const x of [-0.072, 0.072]) b.add(cyl(0.083, 0.083, 0.022, 0, 0, 0, 18).rotateZ(Math.PI / 2).translate(x, 0.34, 0), band); }
+  if (kind === "bay") { // an open belfry bay on the State House tower's front (origin at the wall, the bay's middle): a warm timber back,
+    // white posts, sill, header and a small roof standing out from the brick; the bell hangs in it (story.ts)
+    const white = M("lbTrimW", "#f2eee4"), back = M("lbBayBack", "#8a6238"), slat = M("lbBaySlat", "#a87c4a");
+    b.add(B(-1.6, -1.75, -0.08, 1.6, 1.75, 0), back); for (let x = -1.35; x <= 1.4; x += 0.45) b.add(B(x - 0.03, -1.75, -0.11, x + 0.03, 1.75, -0.08), slat);
+    for (const sx of [-1, 1]) b.add(B(sx * 1.6 - 0.14, -1.75, -1.7, sx * 1.6 + 0.14, 1.75, 0), white);
+    b.add(B(-1.9, -2.0, -1.8, 1.9, -1.75, 0), white); b.add(B(-1.85, 1.75, -1.8, 1.85, 2.05, 0), white);
+    const r = new THREE.ConeGeometry(2.1, 0.8, 4); r.rotateY(Math.PI / 4); r.scale(1.2, 1, 0.55); r.translate(0, 2.45, -0.85); b.add(r, M("lbSpire", "#3e4a46"));
+    b.add(B(-1.6, 1.12, -1.18, 1.6, 1.4, -0.88), M("lbBayBeam", "#4a3424")); }
   b.build(g, true);
   g.traverse((o) => o.layers.set(NOINK));
   return g;

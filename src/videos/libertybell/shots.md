@@ -13,7 +13,7 @@
 | 9 | city | 616-728 | 0:20.5-0:24.3 | moves, whip | So in 1846, the city wanted it ringing again for Washington's birthday. |
 | 10 | drillB | 729-779 | 0:24.3-0:26.0 | still | Metal workers drilled along the crack, |
 | 11 | widen | 780-836 | 0:26.0-0:27.9 | moves | widening it so the two edges couldn't touch. |
-| 12 | holiday | 837-914 | 0:27.9-0:30.5 | still, whip | On the holiday, the bell rang out, loud and clear. |
+| 12 | holiday | 837-914 | 0:27.9-0:30.5 | moves, whip | On the holiday, the bell rang out, loud and clear. |
 | 13 | noon | 915-977 | 0:30.5-0:32.6 | moves | Until noon. Then a brand-new crack |
 | 14 | zig | 978-1024 | 0:32.6-0:34.2 | moves | zigzagged up through its side. |
 | 15 | runs | 1025-1127 | 0:34.2-0:37.6 | moves | It runs from the bell's short spelling of Philadelphia up through the word Liberty. |
