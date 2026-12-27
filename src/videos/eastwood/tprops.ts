@@ -6,12 +6,13 @@ import { M } from "../frozen/fsets";
 import { ctex } from "../bridge/paint";
 import { NOINK } from "../bridge/ink";
 import { buildProp as lnProp, FgKind as LnKind } from "../lincoln/props";
-import { buildB47, buildF86, buildMk15, buildChute, buildWingOut, buildMask, buildLaunch, buildSkiff } from "./jets";
+import { buildB47, buildF86, buildMk15, buildChute, buildWingOut, buildMask, buildLaunch, buildSkiff, buildSkyraider, buildCarrier, buildRaft, buildAirliner } from "./jets";
+import { buildBreaker, buildMist } from "./sea";
 import { dialTex, jarTex, boardTex, plaqueTex } from "./tpaint";
 
-export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "b47x" | "elights" | "b47dx" | "wingout" | "omask" | "debris" | "scrap" | "oats" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "geiger" | "shovel" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "inkwell" | "boatwake" | "odesk" | "flag" | "typer" | "depth" | "plaque";
+export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "b47x" | "elights" | "b47dx" | "wingout" | "omask" | "debris" | "scrap" | "oats" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "geiger" | "shovel" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "inkwell" | "boatwake" | "odesk" | "flag" | "typer" | "depth" | "plaque" | "adfly" | "adstop" | "adpark" | "adrun" | "carrier" | "raft" | "elevator" | "farm" | "courts" | "mcam" | "dchair" | "wreath" | "blanket" | "paddle" | "wands" | "adbent" | "airliner" | "station" | "radio" | "pool" | "o2mask" | "lifeboat" | "rocks" | "breaker" | "spray" | "drop" | "slate" | "beach" | "spill" | "puddle" | "rpanel";
 export type FgKind = TyKind | LnKind;
-const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "b47x", "elights", "b47dx", "wingout", "omask", "debris", "scrap", "oats", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "geiger", "shovel", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "inkwell", "boatwake", "odesk", "flag", "typer", "depth", "plaque"]);
+const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "b47x", "elights", "b47dx", "wingout", "omask", "debris", "scrap", "oats", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "geiger", "shovel", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "inkwell", "boatwake", "odesk", "flag", "typer", "depth", "plaque", "adfly", "adstop", "adpark", "adrun", "carrier", "raft", "elevator", "farm", "courts", "mcam", "dchair", "wreath", "blanket", "paddle", "wands", "adbent", "airliner", "station", "radio", "pool", "o2mask", "lifeboat", "rocks", "breaker", "spray", "drop", "slate", "beach", "spill", "puddle", "rpanel"]);
 
 const soft = (key: string, inner: string, outer: string) => ctex(key, 128, 128, (g) => { g.clearRect(0, 0, 128, 128); const gr = g.createRadialGradient(64, 64, 6, 64, 64, 64); gr.addColorStop(0, inner); gr.addColorStop(1, outer); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
 /** a foam ring: a soft broken white band (noise breaks, never dashes round the angle) */
@@ -170,5 +171,173 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
   if (kind === "inkwell") { // a desk inkwell (origin on the desk): a squat blue glass pot with a short neck, a brass lid and a pen standing in it
     b.add(new THREE.CylinderGeometry(0.045, 0.05, 0.05, 14).translate(0, 0.025, 0), M("tyInkG", "#243a78")); b.add(new THREE.CylinderGeometry(0.022, 0.03, 0.02, 12).translate(0, 0.06, 0), M("tyInkN", "#1a2a5a"));
     b.add(new THREE.CylinderGeometry(0.026, 0.026, 0.01, 12).translate(0, 0.075, 0), M("tyPenG", "#d8b04a")); b.add(new THREE.CylinderGeometry(0.006, 0.004, 0.2, 8).rotateZ(0.25).translate(0.02, 0.15, 0), dk); }
+
+  // ---- the anderson Short ----
+  if (kind === "adfly" || kind === "adstop" || kind === "adpark" || kind === "adrun" || kind === "adbent") { const a = buildSkyraider(kind === "adfly" || kind === "adrun" ? "spin" : kind === "adbent" ? "bent" : "stop", kind === "adpark" || kind === "adrun"); g.add(a.group); (g as unknown as { ad: typeof a }).ad = a; return g; }
+  if (kind === "carrier") { g.add(buildCarrier()); return g; }
+  if (kind === "raft") { g.add(buildRaft()); return g; }
+  if (kind === "elevator") { // a prairie grain elevator: a tall pale timber house with a gabled head house on top, a lean-to at its foot
+    const wall = M("adElev", "#c8c0ae"), roof = M("adElevR", "#6a6a6e"), trim = M("adElevT", "#8a3a2e");
+    b.add(new THREE.BoxGeometry(7, 20, 7).translate(0, 10, 0), wall); b.add(new THREE.BoxGeometry(4, 5, 4).translate(0, 22.5, 0), wall);
+    const gab = (w: number, d: number, y: number) => { const sh = new THREE.Shape([new THREE.Vector2(-w / 2 - 0.3, 0), new THREE.Vector2(w / 2 + 0.3, 0), new THREE.Vector2(0, w * 0.45)]); const ge = new THREE.ExtrudeGeometry(sh, { depth: d + 0.6, bevelEnabled: false }); ge.translate(0, y, -d / 2 - 0.3); return ge; };
+    b.add(gab(4, 4, 25), roof); b.add(new THREE.BoxGeometry(7.2, 0.5, 7.2).translate(0, 20.1, 0), trim);
+    b.add(new THREE.BoxGeometry(5, 5, 6).translate(-6, 2.5, 0), wall); b.add(gab(5, 6, 5).rotateY(0).translate(-6, 0, 0), roof);
+    b.add(new THREE.BoxGeometry(2.4, 3.2, 0.1).translate(0, 1.6, -3.55), M("adElevD", "#6e5a44")); }
+  if (kind === "farm") { // a small white prairie farmhouse: walls, a pitched dark roof, a porch, windows with sashes (w = 1 lights the windows at dusk)
+    const wall = M("adFarm", "#ece6d8"), roof = M("adFarmR", "#4a4440"), win = w0 === 1 ? new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.7, 0.9) }) : M("adFarmW", "#6e8aa2");
+    b.add(new THREE.BoxGeometry(8, 4.6, 6).translate(0, 2.3, 0), wall);
+    { const sh = new THREE.Shape([new THREE.Vector2(-4.4, 0), new THREE.Vector2(4.4, 0), new THREE.Vector2(0, 3.0)]); const ge = new THREE.ExtrudeGeometry(sh, { depth: 6.8, bevelEnabled: false }); ge.translate(0, 4.6, -3.4); b.add(ge, roof); }
+    for (const x of [-2.4, 2.4]) { b.add(new THREE.BoxGeometry(1.1, 1.5, 0.08).translate(x, 2.6, -3.03), win); b.add(new THREE.BoxGeometry(1.25, 0.1, 0.1).translate(x, 2.6, -3.06), M("adSash", "#f8f6f0")); b.add(new THREE.BoxGeometry(0.1, 1.6, 0.1).translate(x, 2.6, -3.06), M("adSash", "#f8f6f0")); }
+    b.add(new THREE.BoxGeometry(1.0, 2.2, 0.08).translate(0, 1.1, -3.03), M("adDoor", "#7a4a2e")); b.add(new THREE.SphereGeometry(0.05, 8, 6).translate(0.35, 1.05, -3.1), M("adKnob", "#d8b04a"));
+    b.add(new THREE.BoxGeometry(8.4, 0.2, 2.2).translate(0, 0.3, -4.1), M("adPorch", "#a89a80")); b.add(new THREE.BoxGeometry(8.6, 0.15, 2.4).translate(0, 2.9, -4.2), roof);
+    for (const x of [-4.0, -1.2, 1.2, 4.0]) b.add(new THREE.CylinderGeometry(0.08, 0.08, 2.6, 8).translate(x, 1.6, -5.1), wall); }
+  if (kind === "courts") { // the Courts of the Missing: a long pale marble wall (w = its length) of panels carved with rows of names (fine grey lines,
+    // too small to read), a darker granite base and coping, a lawn strip in front
+    const L = w0 || 14, tex = ctex("adCourts", 1024, 256, (c) => { c.fillStyle = "#ece8e0"; c.fillRect(0, 0, 1024, 256); for (let k = 0; k <= 8; k++) { c.fillStyle = "#c8c2b8"; c.fillRect(k * 128, 0, 3, 256); }
+      let r = 5; const rnd = () => { r = (r * 16807) % 2147483647; return r / 2147483647; };
+      for (let k = 0; k < 8; k++) for (let y = 20; y < 240; y += 9) { const x0 = k * 128 + 12, w = 60 + rnd() * 44; c.fillStyle = "rgba(90,86,80,0.55)"; c.fillRect(x0, y, w, 3); } });
+    b.add(new THREE.BoxGeometry(L, 3.2, 0.5).translate(0, 1.6 + 0.4, 0), lam("adCourtsM", () => ({ map: tex, emissive: new THREE.Color("#3a3834") })));
+    b.add(new THREE.BoxGeometry(L + 0.4, 0.4, 0.8).translate(0, 0.2, 0), M("adGranite", "#6e6a66")); b.add(new THREE.BoxGeometry(L + 0.4, 0.3, 0.8).translate(0, 3.75, 0), M("adGranite", "#6e6a66")); }
+  if (kind === "mcam") { // a 1950s studio movie camera on a wooden tripod: a dark box body, two round film magazines on top, a lens toward local -z
+    const blk = M("adCamB", "#26262a"), wood = M("adTripod", "#8a6a44");
+    for (let k = 0; k < 3; k++) { const a = (k / 3) * Math.PI * 2 + 0.5, leg = new THREE.CylinderGeometry(0.03, 0.03, 1.45, 6); leg.translate(0, -0.72, 0); leg.rotateX(0.32); leg.rotateY(a); leg.translate(0, 1.38, 0); b.add(leg, wood); }
+    b.add(new THREE.BoxGeometry(0.34, 0.32, 0.5).translate(0, 1.56, 0), blk);
+    for (const z of [0.12, -0.18]) b.add(new THREE.CylinderGeometry(0.17, 0.17, 0.1, 18).rotateZ(Math.PI / 2).translate(0, 1.86, z), blk);
+    b.add(new THREE.CylinderGeometry(0.07, 0.08, 0.2, 14).rotateX(Math.PI / 2).translate(0, 1.56, -0.34), M("adLens", "#3a3a40")); b.add(new THREE.CircleGeometry(0.06, 14).rotateY(Math.PI).translate(0, 1.56, -0.445), M("adGlassL", "#6a8aa8")); }
+  if (kind === "dchair") { // a director's chair: a dark wooden X frame, canvas seat and back (plain, no lettering)
+    const wood = M("adDCw", "#4a3424"), cv = M("adDCc", "#2e3a5a", { side: THREE.DoubleSide });
+    for (const x of [-0.26, 0.26]) { b.add(new THREE.BoxGeometry(0.04, 0.95, 0.04).translate(x, 0.47, 0.22).rotateX(0), wood); b.add(new THREE.BoxGeometry(0.04, 1.05, 0.04).translate(x, 0.52, -0.2), wood); b.add(new THREE.BoxGeometry(0.04, 0.04, 0.46).translate(x, 0.66, 0), wood); }
+    b.add(new THREE.PlaneGeometry(0.52, 0.4).rotateX(-Math.PI / 2).translate(0, 0.46, 0), cv); b.add(new THREE.PlaneGeometry(0.52, 0.24).translate(0, 0.9, 0.21), cv); }
+  if (kind === "wreath") { // a floating memorial wreath: a ring of dark green leaves with red and white flowers round it
+    const leaf = M("adWreathG", "#2e5a32"), red = M("adWreathR", "#c8283a"), wh = M("adWreathW", "#f4f2ea");
+    b.add(new THREE.TorusGeometry(0.55, 0.13, 8, 28).rotateX(Math.PI / 2).translate(0, 0.08, 0), leaf);
+    for (let k = 0; k < 14; k++) { const a = (k / 14) * Math.PI * 2; b.add(new THREE.SphereGeometry(0.075, 8, 6).translate(Math.cos(a) * 0.55, 0.2, Math.sin(a) * 0.55), k % 2 ? red : wh); } }
+  if (kind === "blanket") { // a grey wool blanket round a seated man's shoulders: a draped cone (origin at his seat; w = 1 for a smaller one)
+    const sc = w0 === 1 ? 0.9 : 1; b.add(new THREE.CylinderGeometry(0.2 * sc, 0.38 * sc, 0.6 * sc, 14, 1, true).translate(0, 0.62 * sc, 0), M("adBlanket", "#7a7470", { side: THREE.DoubleSide })); }
+  if (kind === "paddle") { // a short raft paddle along local x: a pale shaft and a yellow blade
+    b.add(new THREE.CylinderGeometry(0.02, 0.02, 1.1, 6).rotateZ(Math.PI / 2), M("adPaddleS", "#c8b48a")); b.add(new THREE.BoxGeometry(0.26, 0.02, 0.15).translate(0.62, 0, 0), M("adPaddleB", "#e8b228")); }
+  if (kind === "wands") { // a deck crewman's two signal flags (the launch signal): small green flags on short sticks, held up
+    for (const x of [-0.25, 0.25]) { b.add(new THREE.CylinderGeometry(0.012, 0.012, 0.5, 6).translate(x, 0.25, 0), dk); b.add(new THREE.PlaneGeometry(0.3, 0.22).translate(x + 0.15 * Math.sign(x), 0.4, 0), M("adFlagG", "#2ea84a", { side: THREE.DoubleSide })); } }
+
+  // ---- the eastwood Short ----
+  if (kind === "airliner") { g.add(buildAirliner()); return g; }
+  if (kind === "lifeboat") { g.add(buildLaunch()); return g; }
+  if (kind === "station") { // the RCA radio station at Point Reyes by night: a long low pale building with a flat roof, a lit door in a frame
+    // with a step and a lamp over it, two lit windows with sashes, and two tall lattice-less antenna masts with cross arms behind
+    const wall = M("ewStation", "#d8d2c4"), roof = M("ewStationR", "#5a5650"), lit = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.0, 1.6, 0.9) }), trim = M("ewTrim", "#f4f2ea"), mast = M("ewMast", "#6a6e74");
+    b.add(new THREE.BoxGeometry(12, 3.4, 6).translate(0, 1.7, 0), wall); b.add(new THREE.BoxGeometry(12.6, 0.35, 6.6).translate(0, 3.55, 0), roof);
+    b.add(new THREE.BoxGeometry(1.1, 2.2, 0.08).translate(0, 1.1, -3.03), lit);
+    b.add(new THREE.BoxGeometry(1.4, 0.14, 0.16).translate(0, 2.27, -3.06), trim); for (const x of [-0.62, 0.62]) b.add(new THREE.BoxGeometry(0.14, 2.3, 0.16).translate(x, 1.15, -3.06), trim);
+    b.add(new THREE.BoxGeometry(1.8, 0.2, 0.9).translate(0, 0.1, -3.45), M("ewStep", "#9a948a"));
+    b.add(new THREE.SphereGeometry(0.14, 10, 8).translate(0, 2.65, -3.15), lit); b.add(new THREE.BoxGeometry(0.06, 0.06, 0.2).translate(0, 2.65, -3.05), mast);
+    for (const x of [-3.8, 3.8]) { b.add(new THREE.BoxGeometry(1.4, 1.1, 0.08).translate(x, 1.9, -3.03), lit); b.add(new THREE.BoxGeometry(1.55, 0.1, 0.12).translate(x, 1.9, -3.07), trim); b.add(new THREE.BoxGeometry(0.1, 1.2, 0.12).translate(x, 1.9, -3.07), trim); }
+    for (const x of [-9, 9]) { b.add(new THREE.CylinderGeometry(0.12, 0.2, 26, 8).translate(x, 13, 10), mast); b.add(new THREE.BoxGeometry(4, 0.15, 0.15).translate(x, 24, 10), mast); b.add(new THREE.BoxGeometry(2.6, 0.15, 0.15).translate(x, 19, 10), mast);
+      b.add(new THREE.SphereGeometry(0.3, 10, 8).translate(x, 26.2, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 0.3, 0.25) })); }
+    b.add(new THREE.CylinderGeometry(0.02, 0.02, 18.2, 4).rotateZ(Math.PI / 2).translate(0, 24, 10), mast); }
+  if (kind === "radio") { // a 1950s radio operator's set on a desk (origin on the desk top): a grey steel cabinet with dials, knobs, a
+    // telegraph key and a microphone on a stand in front, headphones lying beside
+    const st = M("ewRadio", "#6a7078"), dk2 = M("ewRadioD", "#2a2e34"), dial = M("ewDial", "#f0ead8");
+    b.add(new THREE.BoxGeometry(0.9, 0.55, 0.4).translate(0, 0.275, 0.1), st);
+    for (const [x, y] of [[-0.25, 0.38], [0.05, 0.38], [0.3, 0.38]]) { b.add(new THREE.CircleGeometry(0.075, 16).rotateY(Math.PI).translate(x, y, -0.101), dial); b.add(new THREE.BoxGeometry(0.012, 0.06, 0.01).translate(x, y + 0.02, -0.105), dk2); }
+    for (const x of [-0.3, -0.12, 0.06, 0.24]) b.add(new THREE.CylinderGeometry(0.03, 0.03, 0.04, 10).rotateX(Math.PI / 2).translate(x, 0.15, -0.12), dk2);
+    b.add(new THREE.BoxGeometry(0.16, 0.03, 0.22).translate(0.25, 0.015, -0.32), dk2); b.add(new THREE.BoxGeometry(0.02, 0.03, 0.14).translate(0.25, 0.045, -0.34), st);
+    b.add(new THREE.CylinderGeometry(0.01, 0.01, 0.28, 6).translate(-0.3, 0.14, -0.3), dk2); b.add(new THREE.CylinderGeometry(0.05, 0.06, 0.02, 12).translate(-0.3, 0.01, -0.3), dk2); b.add(new THREE.SphereGeometry(0.045, 10, 8).translate(-0.3, 0.3, -0.3), dk2);
+    b.add(new THREE.TorusGeometry(0.09, 0.012, 6, 16, Math.PI).rotateX(-Math.PI / 2).translate(0.6, 0.012, -0.15), dk2); }
+  if (kind === "pool") { // the Fort Ord pool (origin on the ground at its middle; w = length along z): a raised white concrete deck round
+    // a pale blue pool with lane lines (rows of floats), a darker blue floor seen through it and a ladder at the near end
+    const L = w0 || 25, W = 12, deck = M("ewDeck", "#e8e4da"), water = lam("ewPoolW", () => ({ color: "#5aa8d0", emissive: new THREE.Color("#0a2a3a") }));
+    b.add(new THREE.BoxGeometry(W + 3, 0.3, 1.5).translate(0, 0.15, -L / 2 - 0.75), deck); b.add(new THREE.BoxGeometry(W + 3, 0.3, 1.5).translate(0, 0.15, L / 2 + 0.75), deck);
+    b.add(new THREE.BoxGeometry(1.5, 0.3, L).translate(-W / 2 - 0.75, 0.15, 0), deck); b.add(new THREE.BoxGeometry(1.5, 0.3, L).translate(W / 2 + 0.75, 0.15, 0), deck);
+    b.add(new THREE.PlaneGeometry(W, L).rotateX(-Math.PI / 2).translate(0, 0.2, 0), water);
+    for (let k = 1; k < 4; k++) { const x = -W / 2 + (k * W) / 4; for (let z = -L / 2 + 0.4; z < L / 2; z += 0.5) b.add(new THREE.SphereGeometry(0.07, 8, 6).scale(1, 0.6, 1.4).translate(x, 0.22, z), M(k % 2 ? "ewFloatR" : "ewFloatW", k % 2 ? "#d83a3a" : "#f4f2ea")); }
+    for (const x of [-0.35, 0.35]) b.add(new THREE.TorusGeometry(0.35, 0.03, 6, 12, Math.PI).rotateY(Math.PI / 2).translate(x + 3, 0.3, -L / 2 + 0.05), M("ewLadder", "#c8ccd2")); }
+  if (kind === "o2mask") { // a rubber oxygen mask (origin at the mask, facing local -z): a rounded-triangle face piece, narrow over the
+    // nose and wide at the chin, a paler seal round it, strap buckles at its sides, a metal valve, and a ribbed hose looping down
+    // from the valve and up to its socket at local (0.13, 0.17, 0)
+    const tri = (k: number, depth: number, z: number) => { const sh = new THREE.Shape(); sh.moveTo(0, 0.095 * k); sh.bezierCurveTo(0.04 * k, 0.095 * k, 0.045 * k, 0.02 * k, 0.072 * k, -0.035 * k); sh.bezierCurveTo(0.09 * k, -0.085 * k, 0.04 * k, -0.092 * k, 0, -0.092 * k);
+      sh.bezierCurveTo(-0.04 * k, -0.092 * k, -0.09 * k, -0.085 * k, -0.072 * k, -0.035 * k); sh.bezierCurveTo(-0.045 * k, 0.02 * k, -0.04 * k, 0.095 * k, 0, 0.095 * k);
+      const ge = new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.006, bevelSegments: 2 }); ge.translate(0, 0, z); return ge; };
+    b.add(tri(1.18, 0.012, 0.012), M("ewSeal", "#b8b49a")); b.add(tri(1.0, 0.04, -0.035), M("ewMask", "#4a5440")); b.add(tri(0.55, 0.012, -0.055), M("ewMaskN", "#38402f"));
+    for (const x of [-0.092, 0.092]) b.add(new THREE.BoxGeometry(0.03, 0.022, 0.015).translate(x, -0.015, 0), M("ewFit", "#9aa0a8"));
+    b.add(new THREE.CylinderGeometry(0.027, 0.027, 0.03, 14).rotateX(Math.PI / 2).translate(0, -0.052, -0.07), M("ewFit", "#9aa0a8"));
+    const cv = new THREE.CatmullRomCurve3([new THREE.Vector3(0, -0.07, -0.05), new THREE.Vector3(0.015, -0.17, -0.03), new THREE.Vector3(0.09, -0.17, 0), new THREE.Vector3(0.13, -0.04, 0), new THREE.Vector3(0.13, 0.17, 0)]);
+    b.add(new THREE.TubeGeometry(cv, 32, 0.018, 8, false), M("ewHose", "#2e3430"));
+    for (let k = 1; k < 22; k++) { const u = k / 22, p = cv.getPointAt(u), tg = cv.getTangentAt(u); const ring = new THREE.TorusGeometry(0.02, 0.006, 6, 12); ring.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), tg)); ring.translate(p.x, p.y, p.z); b.add(ring, M("ewHoseR", "#596058")); }
+    b.add(new THREE.BoxGeometry(0.06, 0.06, 0.04).translate(0.13, 0.18, 0), M("ewFit", "#9aa0a8")); }
+  if (kind === "rpanel") { // the radio set (origin at the foot of the panel, facing local +x): two sets in a rack with round dials,
+    // a tuning window, lamps and knobs, a headset on its coiled cord; w = 1 lit, w = 2 dead (dials dark, needles down, lamps out)
+    const on = w0 === 1;
+    const face = ctex(on ? "ewRadioOn" : "ewRadioOff", 600, 960, (c) => {
+      c.fillStyle = "#3b434c"; c.fillRect(0, 0, 600, 960); c.strokeStyle = "#171b20"; c.lineWidth = 14; c.strokeRect(7, 7, 586, 946); c.fillStyle = "#171b20"; c.fillRect(0, 468, 600, 18);
+      for (const [x, y] of [[30, 30], [570, 30], [30, 440], [570, 440], [30, 516], [570, 516], [30, 930], [570, 930]]) { c.beginPath(); c.arc(x, y, 9, 0, 7); c.fillStyle = "#b8bec6"; c.fill(); }
+      const dial = (x: number, y: number, r: number, a: number) => { c.beginPath(); c.arc(x, y, r + 14, 0, 7); c.fillStyle = "#15181c"; c.fill();
+        c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = on ? "#ffd76a" : "#2a2a28"; c.fill(); c.strokeStyle = on ? "#3a2a08" : "#55534c"; c.lineWidth = 6;
+        for (let k = 0; k <= 8; k++) { const q = Math.PI * (0.85 + (1.3 * k) / 8); c.beginPath(); c.moveTo(x + Math.cos(q) * r * 0.72, y + Math.sin(q) * r * 0.72); c.lineTo(x + Math.cos(q) * r * 0.9, y + Math.sin(q) * r * 0.9); c.stroke(); }
+        const q = on ? a : Math.PI * 0.85; c.strokeStyle = on ? "#b8241c" : "#8a857a"; c.lineWidth = 11; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(q) * r * 0.78, y + Math.sin(q) * r * 0.78); c.stroke(); c.beginPath(); c.arc(x, y, 14, 0, 7); c.fillStyle = "#15181c"; c.fill(); };
+      dial(165, 180, 105, Math.PI * 1.55); dial(435, 180, 105, Math.PI * 1.35);
+      c.fillStyle = "#15181c"; c.fillRect(70, 530, 460, 140); c.fillStyle = on ? "#ffe9a8" : "#2a2a28"; c.fillRect(86, 546, 428, 108);
+      c.fillStyle = on ? "#3a2a08" : "#55534c"; for (let k = 0; k <= 24; k++) c.fillRect(104 + k * 16.3, 560, 5, k % 4 ? 30 : 52); c.fillStyle = on ? "#c8241c" : "#6a665e"; c.fillRect(on ? 350 : 100, 552, 10, 96);
+      for (const [x, col] of [[190, "#5cff7a"], [300, "#ff5040"], [410, "#5cff7a"]] as [number, string][]) { if (on) { const g = c.createRadialGradient(x, 380, 6, x, 380, 52); g.addColorStop(0, col); g.addColorStop(1, "rgba(59,67,76,0)"); c.fillStyle = g; c.fillRect(x - 52, 328, 104, 104); }
+        c.beginPath(); c.arc(x, 380, 27, 0, 7); c.fillStyle = on ? col : "#1c2024"; c.fill(); c.strokeStyle = "#b8bec6"; c.lineWidth = 6; c.stroke(); }
+      c.strokeStyle = "#15181c"; c.lineWidth = 12; for (let k = 0; k < 6; k++) { c.beginPath(); c.moveTo(330, 730 + k * 32); c.lineTo(540, 730 + k * 32); c.stroke(); }
+    });
+    b.add(new THREE.BoxGeometry(0.16, 1.0, 0.66).translate(-0.085, 0.5, 0), M("ewRadioBox", "#2c323a"));
+    { const pl = new THREE.PlaneGeometry(0.6, 0.96); pl.rotateY(Math.PI / 2); pl.translate(0.002, 0.5, 0); g.add(new THREE.Mesh(pl, new THREE.MeshBasicMaterial({ map: face }))); }
+    // knobs on the lower set (screen left is local +z), each with a white pointer
+    for (const [z, y] of [[0.19, 0.24], [0.06, 0.24], [0.19, 0.11], [0.06, 0.11]]) { b.add(new THREE.CylinderGeometry(0.042, 0.048, 0.05, 18).rotateZ(Math.PI / 2).translate(0.027, y, z), M("ewRadioKnob", "#14161a")); b.add(new THREE.BoxGeometry(0.008, 0.038, 0.01).translate(0.056, y + 0.018, z), M("ewRadioPtr", "#f0ede0")); } }
+  if (kind === "rocks") { // a heap of wet shore boulders (origin at the waterline under the biggest): smooth rounded lumps, lit
+    // from above and dark where wet; no ink line (its strokes hung below the waterline like legs)
+    let r = 41 + 13 * (w0 || 1); const rnd = () => { r = (r * 16807) % 2147483647; return r / 2147483647; };
+    const spots: [number, number, number][] = [[0, 0, 0.75], [-0.95, 0.25, 0.5], [0.85, -0.2, 0.55], [0.3, 0.75, 0.38], [-0.45, -0.6, 0.34], [1.5, 0.35, 0.3]];
+    const top = new THREE.Color("#8a8074"), wet = new THREE.Color("#2c2a28"), c = new THREE.Color();
+    spots.forEach(([x, z, sz]) => { const geo = new THREE.SphereGeometry(sz, 40, 28), pos = geo.attributes.position, col = new Float32Array(pos.count * 3), a = rnd() * 6, k = rnd() * 6;
+      for (let j = 0; j < pos.count; j++) { const vx = pos.getX(j) / sz, vy = pos.getY(j) / sz, vz = pos.getZ(j) / sz;
+        const m = 1 + 0.17 * Math.sin(2.7 * vx + a) * Math.sin(2.3 * vz + k) + 0.13 * Math.sin(3.4 * vy + 1.9 * vx + k) + 0.05 * Math.sin(7.3 * vz + 5.9 * vx + a);
+        pos.setXYZ(j, vx * sz * m * 1.1, vy * sz * m * 0.8, vz * sz * m); }
+      geo.computeVertexNormals(); const nm = geo.attributes.normal;
+      for (let j = 0; j < pos.count; j++) { const lit = Math.max(0, nm.getY(j) * 0.75 - nm.getZ(j) * 0.3 - nm.getX(j) * 0.2 + 0.25), dry = Math.max(0, Math.min(1, (pos.getY(j) + sz * 0.3) / sz));
+        c.copy(wet).lerp(top, Math.min(1, lit * (0.35 + 0.65 * dry))); col.set([c.r, c.g, c.b], j * 3); }
+      geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+      const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true })); mesh.position.set(x, sz * 0.3, z); g.add(mesh); });
+    g.traverse((o) => o.layers.set(NOINK)); return g; }
+  if (kind === "breaker") return buildBreaker(w0 || 3);
+  if (kind === "spray") { // blown spray (w = its width): two torn sheets of see-through mist rising from the origin
+    const W = w0 || 1.4; const a = buildMist(W * 1.5, W * 0.75, 2.3 + W, 0.85), b2 = buildMist(W, W * 0.55, 8.1 + W, 0.7); b2.position.set(W * 0.2, 0, 0.1); g.add(a, b2);
+    return g; }
+  if (kind === "drop") { // one falling water drop (origin at its middle): a pale blue teardrop streak
+    const m = new THREE.MeshBasicMaterial({ color: "#a8d8ff" }); const s = new THREE.SphereGeometry(0.022, 8, 8).scale(1, 2.3, 1), t = new THREE.ConeGeometry(0.016, 0.07, 8).translate(0, 0.07, 0);
+    b.add(s, m); b.add(t, m); b.build(g, false); g.traverse((o) => o.layers.set(NOINK)); return g; }
+  if (kind === "beach") { // the pale sand beach over the coast's own ground (origin on the waterline, z = 0), a white surf line along its edge
+    const edge = (x: number) => 0.45 * Math.sin(x * 0.7) + 0.25 * Math.sin(x * 1.9);
+    const strip = (z0: (x: number) => number, z1: (x: number) => number, lift: number, mat: THREE.Material) => { const N = 200, Mz = 14, pos: number[] = [], idx: number[] = [];
+      for (let i = 0; i <= N; i++) { const x = -50 + i * 0.5; for (let j = 0; j <= Mz; j++) { const z = z0(x) + ((z1(x) - z0(x)) * j) / Mz; pos.push(x, Math.max(0.01, -z * 0.035) + lift, z); } }
+      for (let i = 0; i < N; i++) for (let j = 0; j < Mz; j++) { const a = i * (Mz + 1) + j, d = a + Mz + 1; idx.push(a, a + 1, d, a + 1, d + 1, d); }
+      const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx);
+      const m = new THREE.Mesh(geo, mat); m.layers.set(NOINK); g.add(m); };
+    const flat = (col: string) => new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide });
+    strip((x) => edge(x), () => -28, 0.02, flat("#b7a883")); strip((x) => edge(x), (x) => edge(x) - 1.1, 0.04, flat("#8d7d5e")); strip((x) => edge(x) + 0.45, (x) => edge(x) - 0.12, 0.06, flat("#f4f8f8"));
+    g.traverse((o) => o.layers.set(NOINK)); return g; }
+  if (kind === "spill") { // warm lamplight spilling from an open door onto the ground (origin at the door's foot; w = its reach toward +z)
+    const L = w0 || 3, tex = soft("ewSpill", "rgba(255,214,140,0.75)", "rgba(255,214,140,0)");
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(L * 0.9, L * 1.8), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2 + 0.035; m.position.set(0, 1.02, L * 0.55); g.add(m);
+    g.traverse((o) => o.layers.set(NOINK)); return g; }
+  if (kind === "slate") { // a film clapper slate (origin at its middle, facing -z): a black board with chalk rules (no lettering), a
+    // white frame and the striped clapper stick hinged open along the top
+    const board = ctex("ewSlate", 256, 176, (c) => { c.fillStyle = "#2c323c"; c.fillRect(0, 0, 256, 176); c.strokeStyle = "#f4f2ea"; c.lineWidth = 7; c.strokeRect(6, 6, 244, 164); c.lineWidth = 4;
+      for (const y of [62, 116]) { c.beginPath(); c.moveTo(6, y); c.lineTo(250, y); c.stroke(); } c.beginPath(); c.moveTo(128, 116); c.lineTo(128, 170); c.stroke(); });
+    const stripes = ctex("ewClap", 256, 40, (c) => { c.fillStyle = "#f4f2ea"; c.fillRect(0, 0, 256, 40); c.fillStyle = "#1e2026"; for (let x = -40; x < 256; x += 52) { c.beginPath(); c.moveTo(x, 40); c.lineTo(x + 26, 40); c.lineTo(x + 52, 0); c.lineTo(x + 26, 0); c.fill(); } });
+    const face = (t: THREE.Texture, w: number, h: number) => new THREE.Mesh(new THREE.PlaneGeometry(w, h).rotateY(Math.PI), new THREE.MeshBasicMaterial({ map: t }));
+    const bd = face(board, 0.46, 0.3); g.add(bd);
+    const low = face(stripes, 0.46, 0.06); low.position.set(0, 0.182, 0); g.add(low);
+    const top = new THREE.Group(); const tm = face(stripes, 0.46, 0.06); tm.position.set(-0.23, 0.03, 0); top.add(tm); top.position.set(0.23, 0.215, 0); top.rotation.z = -0.3; g.add(top);
+    return g; }
+  if (kind === "puddle") { // a small pool of water on a floor (origin at its middle; w = its width): a ragged see-through blue-grey
+    // sheet with a pale rim and a few glints, so it reads as water and never as a hole
+    const W = w0 || 0.8, sheet = (k: number, col: string, op: number, lift: number) => { const sh = new THREE.Shape();
+      for (let i = 0; i <= 48; i++) { const a = (i / 48) * Math.PI * 2, rr = (W / 2) * k * (1 + 0.16 * Math.sin(3 * a + 1) + 0.09 * Math.sin(5 * a)), x = Math.cos(a) * rr, y = Math.sin(a) * rr * 0.72; if (i) sh.lineTo(x, y); else sh.moveTo(x, y); }
+      const m = new THREE.Mesh(new THREE.ShapeGeometry(sh).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: op, depthWrite: false })); m.position.y = lift; g.add(m); };
+    sheet(1, "#d4ecf6", 0.75, 0.006); sheet(0.86, "#6f93a8", 0.7, 0.009);
+    for (const [x, z, l] of [[-0.2, 0.08, 0.2], [0.14, -0.1, 0.14], [0.22, 0.12, 0.08]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(l * W, 0.025 * W).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#f2fbff" })); m.position.set(x * W, 0.012, z * W); g.add(m); }
+    g.traverse((o) => o.layers.set(NOINK)); return g; }
   b.build(g, true); return g;
 };

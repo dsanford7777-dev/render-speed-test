@@ -30,29 +30,29 @@ const CUTS: [string, number][] = [
   ["hookA", 0],                  // This Navy pilot went into the ocean twice and lived both times...
   ["hookB", W(0, "then")],       // then one night, he vanished.
   ["hitch", W(1, "The")],        // The first time, his passenger was a hitchhiking soldier: Clint Eastwood.
-  ["cat1", W(2, "The")],         // The second time, a catapult failed
-  ["cat2", W(2, "as")],          // as his plane left an aircraft carrier, and it went into the sea.
-  ["name", W(3, "You")],         // You see, his name was Francis Coleman Anderson,
-  ["sd", W(3, "a")],             // a Navy pilot from South Dakota.
-  ["fuel", W(4, "In")],          // In September 1951, his plane ran out of fuel off California, with Eastwood aboard.
-  ["ditch", W(5, "He")],         // He set it down on the sea, and both men made for shore in life rafts.
-  ["surf", W(6, "Waves")],       // Waves pulled them apart, but both reached land unhurt.
-  ["holly", W(7, "Eastwood")],   // Eastwood went on to Hollywood. Anderson went to war.
-  ["kear1", W(8, "A")],          // A year later, he was flying Skyraiders
-  ["kear2", W(8, "off")],        // off the aircraft carrier Kearsarge, near Korea.
-  ["fail1", W(9, "That's")],     // That's where the catapult failed. Rescuers
-  ["fail2", W(9, "pulled")],     // pulled him and his crewman out unharmed.
-  ["night", W(10, "Then")],      // Then, on January 28, 1953,
-  ["schmid", W(10, "he")],       // he and his crewman, John Schmid,
-  ["launch", W(10, "a")],        // (took off) on a night attack over North Korea.
-  ["back", W(11, "Their")],      // Their Skyraider never made it back to the ship.
-  ["search", W(12, "Searchers")],// Searchers found no wreck, and no trace of either man.
-  ["home1", W(13, "Eastwood")],  // Eastwood lived to 96.
-  ["home2", W(13, "Anderson")],  // Anderson never came home.
-  ["courts", W(14, "the")],      // (His name is on) the Courts of the Missing in Hawaii,
-  ["dpaa", W(14, "still")],      // (and the Defense Department) still lists both men as unaccounted for.
-  ["sea", W(15, "The")],         // The pilot who beat the sea twice has never been found.
-  ["end", W(16, "Do")],          // Do you think he ever will be? (the end card)
+  ["ditch", W(2, "Out")],        // Out of fuel off California, he set the plane down on the sea, and both men made for shore in life rafts.
+  ["cat1", W(3, "The")],         // The second time, a catapult failed
+  ["cat2", W(3, "as")],          // as his plane left an aircraft carrier, and it went into the sea.
+  ["name", W(4, "You")],         // You see, his name was Francis Coleman Anderson,
+  ["sd", W(4, "a")],             // a Navy pilot from South Dakota.
+  ["sept", W(5, "That")],        // That first crash was in September 1951.
+  ["surf", W(5, "Waves")],       // Waves pulled the two rafts apart, but both men reached land unhurt.
+  ["holly", W(6, "Eastwood")],   // Eastwood went on to Hollywood. Anderson went to war.
+  ["kear1", W(7, "A")],          // A year later, he was flying Skyraiders
+  ["kear2", W(7, "off")],        // off the aircraft carrier Kearsarge, near Korea.
+  ["fail1", W(8, "When")],       // When the catapult failed there,
+  ["fail2", W(8, "pulled")],     // (rescuers) pulled him and his crewman out unharmed.
+  ["night", W(9, "Then")],       // Then, on January 28, 1953,
+  ["schmid", W(9, "he")],        // he and his crewman, John Schmid,
+  ["launch", W(9, "night")],     // (took off) on a night attack over North Korea.
+  ["back", W(10, "Their")],      // Their Skyraider never made it back to the ship.
+  ["search", W(11, "Searchers")],// Searchers found no wreck, and no trace of either man.
+  ["home1", W(12, "Eastwood")],  // Eastwood lived to 96.
+  ["home2", W(12, "Anderson")],  // Anderson never came home.
+  ["courts", W(13, "the")],      // (His name is on) the Courts of the Missing in Hawaii,
+  ["dpaa", W(13, "still")],      // (and the Defense Department) still lists both men as unaccounted for.
+  ["sea", W(14, "The")],         // The pilot who beat the sea twice has never been found.
+  ["end", W(15, "Do")],          // Do you think he ever will be? (the end card)
 ];
 export const SHOTS: ShotDef[] = CUTS.map(([g, a]) => [g, snap(a)] as [string, number]).map(([g, a], i, L) => ({ id: i + 1, g, a, b: i === L.length - 1 ? TOTAL : L[i + 1][1], k: "3d" as const }));
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -78,6 +78,9 @@ export type St3 = {
   calm?: boolean; /** show the cockpit set by day (it is otherwise shown only with the night "cockpit" light) */ ckDay?: boolean;
   /** the cockpit: hide the near (+x) wall (a cut-away: the pilot, seat, wheel and floor show whole) */
   cutNear?: boolean;
+  /** open sea: wave height (the water shader's amplitude; overrides calm) and, with fineSea, a finely divided water sheet
+   *  round the camera so the waves have real shape */
+  amp?: number; fineSea?: boolean;
   cam: Cam; dof?: number; focus?: V3; closeup?: boolean; shadowR?: number; sun?: V3;
   people?: Person3[]; subjects?: [string, V3, number][];
   cards?: Card[];
@@ -93,6 +96,8 @@ export type St3 = {
 };
 
 // ---------------- helpers ----------------
+/** the water shader's wave height at world (x, z), time t seconds, per unit amplitude (peigneur/psets.ts pWater) */
+const seaAt = (x: number, z: number, t: number) => 0.11 * Math.sin(x * 0.9 + t * 1.3) + 0.07 * Math.sin(z * 1.3 - t * 1.7 + x * 0.4) + 0.04 * Math.sin((x + z) * 2.6 + t * 2.4) + 0.025 * Math.sin(x * 5.1 - z * 3.7 + t * 3.1);
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const smooth = (x: number) => { const u = clamp01(x); return u * u * (3 - 2 * u); };
 const L3 = (a: V3, b: V3, k: number): V3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
@@ -173,15 +178,20 @@ const rafter = (who: string, r: V3, c: Cam, expr: Expr = "set") => { const tx = 
     paddle: { kind: "paddle", p: cp, yaw: Math.atan2(-rr[2], rr[0]) } }; };
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
-  // This Navy pilot went into the ocean twice and lived both times...: a grey sea off the coast by day: the Skyraider floats
-  // upright, nose a little down, its prop stopped; the pilot sits in a yellow life raft beside its wing, a foam ring round the plane
-  hookA: (s, f) => { const p = Co(-4.6, 0.62, 41), yaw = 0.9, r = Co(0.3, 0, 30.0);
-    const cam = move({ pos: Co(0.9, 1.5, 24.9), look: Co(-1.4, 0.55, 34) }, { pos: Co(0.85, 1.5, 25.3), look: Co(-1.4, 0.55, 34) }, f, s.a, s.b);
-    return { light: "coastD", flatSun: true, dof: 0.01, focus: r, cam,
-      people: [P("andH", add(r, 0, 0.12, 0), "set", 0, { onBoard: true, side: { phase: 0, mirror: true, sit: true, carry: add(r, -0.45, 0.42, 0), carry2: add(r, -0.4, 0.38, 0.1) } })],
-      fg: [plane("adstop", p, yaw, 0.06, 0.03), { kind: "raft", p: r, yaw: 0.3 }, { kind: "ring", p: add(p, 0, -0.6, 0), w: 7 }],
-      crop: ["the Skyraider"],
-      subjects: [["the Skyraider", p, 1.5], ["the pilot", add(r, 0, 1.0, 0), 0.2]] }; },
+  // This Navy pilot went into the ocean twice and lived both times...: frame 0 is the strangest picture: the Navy pilot (white
+  // helmet) and the young soldier (Army olive) side by side in two yellow rafts, the whole Skyraider settling nose-down behind
+  // them, seen from a low front quarter, its stopped blades bent back to stubs
+  hookA: (s, f) => { const p = Co(-0.55, 0.55, 33), yaw = PI + 0.95, pitch = 0.1, roll = -0.03;
+    const r1 = Co(0.92, 0, 14.2), r2 = Co(-0.5, 0, 12.3);
+    const cam = move({ pos: Co(0, 2.25, 6.6), look: Co(0, 1.12, 13), fov: 47 }, { pos: Co(0, 2.24, 6.9), look: Co(0, 1.12, 13), fov: 47 }, f, s.a, s.b);
+    const a = rafter("andH", r1, cam), b = rafter("eastwood", r2, cam, "shock");
+    return { light: "coastD", flatSun: true, dof: 0.004, focus: r2, cam,
+      people: [a.person, b.person],
+      fg: [plane("adbent", p, yaw, pitch, roll), { kind: "raft", p: r1, yaw: 0.12 }, { kind: "raft", p: r2, yaw: -0.12 }, a.paddle, b.paddle,
+        { kind: "ring", p: Co(0, -0.02, 28), w: 7 }, { kind: "boatwake", p: add(r1, 0.2, 0, -1.4), yaw: PI / 2, w: 1.6 }, { kind: "boatwake", p: add(r2, -0.2, 0, -1.3), yaw: PI / 2, w: 1.6 },
+        { kind: "boatwake", p: Co(0.5, 0, 10.2), yaw: PI / 2, w: 1.5 }, { kind: "boatwake", p: Co(-0.3, 0, 9.4), yaw: PI / 2 + 0.2, w: 1.2 }],
+      wholes: ADKEYS(p, yaw, pitch, roll),
+      subjects: [["the pilot", add(r1, 0, 1.0, 0), 0.2], ["Eastwood", add(r2, 0, 1.0, 0), 0.2], ["the Skyraider", p, 3]] }; },
   // ...then one night, he vanished.: night over the sea: the Skyraider flies away from us, low over the dark water toward the
   // moon, getting smaller
   hookB: (s, f) => { const t = f - s.a, p = Co(-10 - 0.3 * t, 14 + 0.08 * t, 48 + 0.5 * t), yaw = Math.atan2(-0.3, 0.5);
@@ -190,14 +200,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       wholes: ADKEYS(p, yaw, -0.04, 0.12), likeOk: ["the Skyraider"],
       subjects: [["the Skyraider", p, 3]] }; },
   // The first time, his passenger was a hitchhiking soldier: Clint Eastwood.: the Navy air station's apron by day: Eastwood, a
-  // young Army private with his kit bag, stands beside the pilot, who points him to the parked Skyraider behind them
+  // young Army private, his duffel bag on the ground beside him, stands beside the pilot, who points him to the parked Skyraider behind them
   // (pill CLINT EASTWOOD / ARMY PRIVATE)
-  hitch: (s, f) => { const E = Ba(30.5, 0, -40), A = Ba(29.75, 0, -39.7), pp = Ba(27.5, AD_PARK_Y, -22), yaw = PI - 0.7;
-    const cam = move({ pos: Ba(30.15, 1.3, -44.4), look: Ba(30.15, 1.25, -38) }, { pos: Ba(30.15, 1.3, -44.0), look: Ba(30.15, 1.25, -38) }, f, s.a, s.b);
+  hitch: (s, f) => { const E = Ba(30.5, 0, -40), A = Ba(29.75, 0, -39.7), pp = Ba(29.7, AD_PARK_Y, -1), yaw = PI - 0.75;
+    const cam = move({ pos: Ba(30.15, 2.2, -45.5), look: Ba(30.1, 1.54, -39.6) }, { pos: Ba(30.15, 2.2, -45.3), look: Ba(30.1, 1.54, -39.6) }, f, s.a, s.b);
     return { light: "baseD", dof: 0.02, focus: head(E), cam, shadowR: 40,
-      people: [P("eastwood", E, "smile", -0.2, { heading: PI, hw: [add(E, 0.3, 0.62, -0.08)] }), P("and", A, "smile", 0, { side: { phase: 0, mirror: true, stand: true, point: add(A, -0.45, 1.25, 0.2) } })],
-      fg: [plane("adpark", pp, yaw, AD_PARK_PITCH), { kind: "bag", p: add(E, 0.34, 0, -0.1), yaw: 0 }],
-      crop: ["the Skyraider"],
+      people: [P("eastwood", E, "smile", -0.2, { heading: PI }), P("and", A, "smile", 0, { side: { phase: 0, mirror: true, stand: true, point: add(A, -0.45, 1.25, 0.2) } })],
+      fg: [plane("adpark", pp, yaw, AD_PARK_PITCH), { kind: "duffel", p: add(E, 0.4, 0, -0.1), yaw: 0.2 }],
+      wholes: ADKEYS(pp, yaw, AD_PARK_PITCH),
       subjects: [["Eastwood", head(E), 0.25], ["the pilot", head(A), 0.25]] }; },
   // The second time, a catapult failed...: on the carrier's flight deck by day, from behind and beside: the Skyraider sits on the
   // catapult at the bow, its prop a blur; a deck officer in a yellow jersey holds the launch flags up beside it
@@ -208,14 +218,20 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       fg: [{ kind: "carrier", p: CV, yaw: CYAW }, plane("adrun", p, BOW, AD_PARK_PITCH), { kind: "wands", p: add(O, 0, 1.45, 0), yaw: yawTo(O, cam) }],
       crop: ["the Skyraider", "the carrier"],
       subjects: [["the Skyraider", add(p, 0, 0.6, 0), 1.5], ["the deck officer", head(O), 0.25]] }; },
-  // ...as his plane left an aircraft carrier, and it went into the sea.: from the water beside the bow: the Skyraider
-  // rolls off the bow too slow, sags, and drops into the sea ahead of the ship, a white splash where it hits
-  cat2: (s, f) => { const t = f - s.a, tH = 34, tt = Math.min(t, tH), lz = 120 + 1.15 * Math.min(tt, 5) + 0.55 * Math.max(0, tt - 5) + 0.02 * Math.max(0, t - tH), y = Math.max(0.6 - DECK_Y, AD_PARK_Y - 0.0155 * tt * tt);
-    const p = DK(-5, lz, y), pitch = Math.min(0.42, 0.012 * tt);
-    const cam = move({ pos: Co(-150, 5, 225), look: Co(-143, 7, 296), fov: 58 }, { pos: Co(-150, 5, 226.5), look: Co(-143, 6.5, 296), fov: 58 }, f, s.a, s.b);
-    return { light: "coastD", flatSun: true, dof: 0.005, focus: p, cam,
-      fg: [{ kind: "carrier", p: CV, yaw: CYAW }, plane(t < tH ? "adrun" : "adstop", p, BOW, pitch), ...(t >= tH ? [{ kind: "splash", p: [p[0], 0, p[2]] as V3, w: Math.max(1.5, 6 - 0.15 * (t - tH)) }] : [])],
-      crop: ["the carrier"], wholes: ADKEYS(p, BOW, pitch),
+  // ...as his plane left an aircraft carrier, and it went into the sea.: from high off the port bow: the whole carrier (pointed
+  // bow, flight deck with parked planes, island) runs up the frame; the Skyraider rolls off the deck's edge near the bow too slow, sags, and
+  // drops into the sea beside the bow, a foam ring where it hits
+  cat2: (s, f) => { const t = f - s.a, tH = 52, k = Math.min(1, t / tH), drop = Math.max(0, Math.min(t, tH) - 34) / (tH - 34);
+    const lx = -4 + 30.5 * Math.min(1, t / 37), lz = 66 + 28 * k + 0.02 * Math.max(0, t - tH), y = AD_PARK_Y + (1.0 - DECK_Y - AD_PARK_Y) * drop * drop;
+    const p = DK(lx, lz, y), pitch = 0.3 * drop, yaw = BOW + 0.55 * k;
+    const cam = move({ pos: DK(36, 230, 48), look: DK(8, 70, -24), fov: 48 }, { pos: DK(35.5, 227, 47.5), look: DK(8, 70, -24), fov: 48 }, f, s.a, s.b);
+    const parked = [[-7, 20], [7, -30], [-7, -55], [6, -80]].map(([x, z]) => plane("adpark", DK(x, z, AD_PARK_Y), BOW, AD_PARK_PITCH));
+    return { light: "coastD", flatSun: true, dof: 0.002, focus: p, cam,
+      fg: [{ kind: "carrier", p: CV, yaw: CYAW }, ...parked, { ...plane(t < tH ? "adrun" : "adstop", p, yaw, pitch), s: 1.5 },
+        // a plane-guard boat in the near water, heading for the splash
+        { kind: "launch", p: DK(19 + 0.02 * t, 160 - 0.08 * t, -DECK_Y), yaw: BOW + PI - 0.5 },
+        ...(t >= tH ? [{ kind: "ring", p: [p[0], 0, p[2]] as V3, w: Math.min(12.5, 9 + 0.2 * (t - tH)) }] : [])],
+      crop: ["the carrier"],
       subjects: [["the Skyraider", p, 2]] }; },
   // You see, his name was Francis Coleman Anderson,: on the apron, close: Anderson in his leather flight jacket, smiling, his
   // Skyraider parked behind him (pill FRANCIS C. ANDERSON / NAVY PILOT)
@@ -234,47 +250,56 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       fg: [{ kind: "farm", p: FARM, yaw: 0 }, { kind: "elevator", p: add(FARM, -14, 0, 60), yaw: 0.4 }],
       wholes: [["the farmhouse", add(FARM, -4.4, 0, -5.4), add(FARM, 4.4, 7.6, 3.4)]],
       subjects: [["Anderson", head(A), 0.25]] }; },
-  // In September 1951, his plane ran out of fuel off California,: off the coast by day, grey and hazy: the Skyraider glides down
-  // over the sea with its prop stopped (pill SEPT. 30, 1951 / OFF POINT REYES, CALIF.); then, with Eastwood aboard, a cut-away of
-  // the plane's insides from the side: the pilot at the stick, the soldier crammed in behind him
-  fuel: (s, f) => { const cut = innerCuts("fuel")[0], late = f >= cut;
-    if (late) { const E = add(CK, 0, 0.52, -1.05);
-      const cam = move({ pos: add(CK, 3.6, 1.55, -0.5), look: add(CK, -0.4, 0.95, -0.75), fov: 58 }, { pos: add(CK, 3.45, 1.52, -0.5), look: add(CK, -0.4, 0.95, -0.75), fov: 58 }, f, cut, s.b);
-      return { light: "coastD", ckDay: true, flatSun: true, closeup: true, dof: 0.03, focus: add(SEAT, 0, 0.8, 0), cam,
-        people: [P("andH", SEAT, "set", 0, { onBoard: true, extra: true, side: { phase: 0, mirror: true, sit: true, carry: add(CK, 0, 0.98, 0.32), carry2: add(CK, 0, 0.94, 0.3) } }),
-          P("eastwood", E, "nervous", 0, { onBoard: true, extra: true, side: { phase: 0, mirror: true, sit: true, carry: add(E, 0, 0.6, 0.35) } })],
-        subjects: [["the pilot", add(SEAT, 0, 0.85, 0.05), 0.2], ["Eastwood", add(E, 0, 0.85, 0.05), 0.2]] }; }
-    const t = f - s.a, p = Co(30 - 0.6 * t, 24 - 0.08 * t, 118), yaw = -PI / 2;
-    const cam = { pos: Co(22, 21, 78), look: add(p, 0, -1.5, 0), fov: 46, roll: 0 };
-    return { light: "coastD", flatSun: true, dof: 0.005, focus: p, cam, fg: [plane("adstop", p, yaw, 0.08, 0)],
-      wholes: ADKEYS(p, yaw, 0.08), likeOk: ["the Skyraider"],
-      subjects: [["the Skyraider", p, 3]] }; },
-  // He set it down on the sea,: the Skyraider touches down on the grey sea, upright, a long white spray behind it; then both men
+  // Out of fuel off California, he set the plane down on the sea,: the Skyraider comes in with its prop stopped and touches down,
+  // upright, a long white spray behind it; then (and both men) both men
   // paddle for shore in two yellow life rafts, the plane settling into the water behind them
   ditch: (s, f) => { const cut = innerCuts("ditch")[0], late = f >= cut;
     if (late) { const t = f - cut, cam = move({ pos: Co(0.1, 1.5, 23.6), look: Co(0.1, 0.65, 31) }, { pos: Co(0.1, 1.5, 24.0), look: Co(0.1, 0.65, 31) }, f, cut, s.b);
-      const r1 = Co(-0.2, 0, 28.4 - 0.01 * t), r2 = Co(1.0, 0, 32.5 - 0.01 * t), a = rafter("andH", r1, cam), b = rafter("eastwood", r2, cam, "nervous");
+      const r1 = Co(0.08, 0, 28.6 - 0.01 * t), r2 = Co(1.0, 0, 32.5 - 0.01 * t), a = rafter("andH", r1, cam), b = rafter("eastwood", r2, cam, "nervous");
       return { light: "coastD", flatSun: true, dof: 0.02, focus: r1, cam,
         people: [a.person, b.person], fg: [{ kind: "raft", p: r1, yaw: 0 }, { kind: "raft", p: r2, yaw: 0.2 }, a.paddle, b.paddle, plane("adstop", Co(-6, 0.35, 52), 0.6, 0.22, 0.05)],
         crop: ["the Skyraider"],
         subjects: [["the pilot", add(r1, 0, 1.0, 0), 0.2], ["Eastwood", add(r2, 0, 1.0, 0), 0.2]] }; }
     const t = f - s.a, y = Math.max(0.62, 4.5 - 0.12 * t), p = Co(22 - 0.5 * t, y, 52), yaw = -PI / 2, down = y <= 0.62;
-    const cam = { pos: Co(6, 2.4, 23), look: add(p, 0, -1.4, 0), fov: 46, roll: 0 };
+    const cam = { pos: Co(6, 2.4, 23), look: add(p, -0.45, -1.4, 0), fov: 51, roll: 0 };
     return { light: "coastD", flatSun: true, dof: 0.005, focus: p, cam,
-      fg: [plane("adstop", p, yaw, -0.08), ...(down ? [{ kind: "splash", p: [p[0] + 3, 0, p[2]] as V3, w: 2.6 }, { kind: "boatwake", p: [p[0] + 8, 0, p[2]] as V3, yaw: PI / 2, w: 4 }] : [])],
+      fg: [plane("adstop", p, yaw, -0.08), ...[[6, 31.5], [5.5, 30]].map(([x, z]) => ({ kind: "boatwake", p: Co(x, 0, z), yaw: PI / 2, w: 2.2 })), ...(down ? [{ kind: "ring", p: [p[0] + 1, 0, p[2]] as V3, w: 6 }, { kind: "boatwake", p: [p[0] + 8, 0, p[2]] as V3, yaw: PI / 2, w: 4 }] : [])],
       wholes: ADKEYS(p, yaw, -0.08),
       subjects: [["the Skyraider", p, 2]] }; },
-  // Waves pulled them apart, but both reached land unhurt.: from the beach: the breakers roll in, the two rafts far apart in them,
-  // one to each side, each man paddling for the sand
-  surf: (s, f) => { const t = f - s.a, cam = move({ pos: Co(0, 1.5, 0.2), look: Co(0, 0.5, 12) }, { pos: Co(0, 1.5, 0.5), look: Co(0, 0.5, 12) }, f, s.a, s.b);
-    const r1 = Co(-0.4, 0, 7.0 - 0.008 * t), r2 = Co(1.5, 0, 9.6 - 0.02 * t), a = rafter("andH", r1, cam), b = rafter("eastwood", r2, cam, "nervous");
-    return { light: "coastD", dof: 0.02, focus: r1, cam,
-      people: [a.person, b.person], fg: [{ kind: "raft", p: r1, yaw: 0.3 }, { kind: "raft", p: r2, yaw: -0.4 }, a.paddle, b.paddle,
-        ...[[-4, 5.5], [0.5, 7], [4, 6], [-2, 10.5], [3.5, 9.5]].map(([x, z]) => ({ kind: "boatwake", p: Co(x, 0, z), yaw: PI / 2, w: 3.2 }))],
+  // That first crash was in September 1951.: from out on the water, looking back at the California hills: the Skyraider settles
+  // tail-up in the sea off the shore (pill SEPT. 30, 1951 / OFF POINT REYES, CALIF.)
+  sept: (s, f) => { const p = Co(0, 0.5, 46), yaw = 1.15, pitch = 0.2;
+    const cam = move({ pos: Co(3, 6.5, 80), look: Co(0, 0.6, 46) }, { pos: Co(2.8, 6.4, 79), look: Co(0.4, 0.6, 46) }, f, s.a, s.b);
+    return { light: "coastD", flatSun: true, dof: 0.003, focus: p, cam,
+      fg: [plane("adbent", p, yaw, pitch, 0.04), { kind: "ring", p: [p[0], 0, p[2]], w: 8 },
+        ...[[2.6, 68, 4.5], [1, 62, 5.5]].map(([x, z, w]) => ({ kind: "boatwake", p: Co(x, 0, z), yaw: PI / 2, w }))],
+      wholes: ADKEYS(p, yaw, pitch, 0.04),
+      subjects: [["the Skyraider", p, 3]] }; },
+  // Waves pulled them apart,: from the shore: a breaker heaves up between the two rafts and pushes them apart; then (but both
+  // men reached land) each man walks up the beach towing his raft behind him
+  surf: (s, f) => { const cut = innerCuts("surf")[0];
+    if (f >= cut) { const t = f - cut, dz = -0.005 * t, z0 = -1.9;
+      // the camera looks along the shore: the sea is at the left, the men walk up the sand to the right, one nearer, one farther
+      const g0 = CG(-1.2, z0), cam = move({ pos: add(Co(7.2, 0, z0), 0, 4.6, 0), look: [g0[0], 0.86, g0[2]], fov: 49 }, { pos: add(Co(7.05, 0, z0), 0, 4.55, 0), look: [g0[0], 0.86, g0[2]], fov: 49 }, f, cut, s.b);
+      const men = ([["andH", 0.8, -2.4, -0.95, 0], ["eastwood", -3.2, -2.35, -0.3, 0.5]] as [string, number, number, number, number][]).map(([who, x, z, rz, o]) => { const A = CG(x, z + dz), r = CG(x, rz + dz);
+        const hand = add(A, 0.03, 0.8, 0.36), end = add(r, 0, 0.3, -0.78), v: V3 = [end[0] - hand[0], end[1] - hand[1], end[2] - hand[2]], len = Math.hypot(...v);
+        return { person: P(who, A, "firm", 0, { side: { phase: ph(f, 0.045, o), mirror: false, stride: 0.8, carry: hand } }), head: head(A),
+          props: [{ kind: "raft", p: r, yaw: 0, s: 0.85 }, { kind: "towline", p: hand, yaw: Math.atan2(v[0], v[2]), pitch: -Math.asin(v[1] / len), w: Math.round(len * 100) / 100 }] }; });
+      return { light: "coastD", flatSun: true, calm: true, dof: 0.004, focus: men[0].head, cam,
+        people: men.map((m) => m.person),
+        fg: [...men.flatMap((m) => m.props), { kind: "boatwake", p: Co(1.5, 0.03, 0.2), yaw: 0, w: 2.2 }, { kind: "boatwake", p: CG(2.7, -2.9), yaw: 0.3, w: 1.3 }, { kind: "boatwake", p: CG(3.3, -3.9), yaw: -0.2, w: 0.9 }, { kind: "boatwake", p: Co(-3, 0.03, 0.2), yaw: 0, w: 2.2 },
+        ],
+        subjects: [["the pilot", men[0].head, 0.25], ["Eastwood", men[1].head, 0.25]] }; }
+    const t = f - s.a, k = smooth(t / (cut - s.a)), cam = move({ pos: Co(0, 2.3, -0.8), look: Co(0, 0.35, 9), fov: 52 }, { pos: Co(0, 2.3, -0.6), look: Co(0, 0.35, 9), fov: 52 }, f, s.a, cut);
+    const r1 = Co(0.9 + 0.4 * k, 0.05, 8.6 - 0.5 * k), r2 = Co(-0.95 - 0.45 * k, 0.05, 9.8 + 0.6 * k), a = rafter("andH", r1, cam, "firm"), b = rafter("eastwood", r2, cam, "firm");
+    return { light: "coastD", dof: 0.01, focus: r1, cam,
+      people: [a.person, b.person], fg: [{ kind: "raft", p: r1, yaw: 0.3 + 0.3 * k }, { kind: "raft", p: r2, yaw: -0.3 - 0.3 * k }, a.paddle, b.paddle,
+        { kind: "breaker", p: Co(0, -0.1, 9.0), w: 2.6, s: 1.1 + 0.3 * k }, { kind: "breaker", p: Co(-0.5, -0.1, 4.6), w: 9, s: 0.6 }, { kind: "breaker", p: Co(2, -0.1, 16), w: 22 },
+        ...[r1, r2].map((r) => ({ kind: "boatwake", p: [r[0], 0.06, r[2] - 0.7] as V3, yaw: PI / 2, w: 1.5 }))],
       subjects: [["the pilot", add(r1, 0, 1.0, 0), 0.2], ["Eastwood", add(r2, 0, 1.0, 0), 0.2]] }; },
   // Eastwood went on to Hollywood. Anderson went to war.: one sideways track along the apron: Eastwood in shirt sleeves beside a
   // movie camera on its tripod and a director's chair; then on to Anderson in flight gear by his Skyraider
-  holly: (s, f) => { const E = Ba(33.9, 0, -40.5), A = Ba(31.8, 0, -34), pp = Ba(27, AD_PARK_Y, -22), yaw = PI + 0.6, fa = W(7, "Anderson");
+  holly: (s, f) => { const E = Ba(33.9, 0, -40.5), A = Ba(31.8, 0, -34), pp = Ba(27, AD_PARK_Y, -22), yaw = PI + 0.6, fa = W(6, "Anderson");
     const late = f >= fa - 4, cam = move({ pos: Ba(33.2, 1.45, -46.5), look: Ba(33.0, 1.2, -36), fov: 54 }, { pos: Ba(32.9, 1.45, -46.0), look: Ba(32.6, 1.2, -36), fov: 54 }, f, s.a, s.b);
     return { light: "baseD", dof: 0.02, focus: late ? head(A) : head(E), cam, shadowR: 40,
       people: [P("eastwoodS", E, "smile", -0.3, { heading: PI + 0.25 }), P("andH", A, "set", 0, { heading: PI - 0.2 })],
@@ -301,16 +326,18 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       fg: [{ kind: "carrier", p: CV, yaw: CYAW }, plane("adstop", p, BOW + 0.9, 0.3, 0.06), { kind: "ring", p: [p[0], 0, p[2]], w: 7 }],
       crop: ["the Skyraider"],
       subjects: [["the Skyraider", add(p, 0, 0.5, 0), 2]] }; },
-  // Rescuers pulled him and his crewman out unharmed.: aboard a grey Navy boat, seen from above its stern: the pilot and his
-  // crewman sit on the after deck wrapped in blankets, a sailor standing over them with a hand on the pilot's shoulder
-  fail2: (s, f) => { const L = Co(-40, 0, 150), y = 0.84, A = Co(-40.45, y, 146.6), C = Co(-39.5, y, 146.6), Sl = Co(-39.9, y, 147.6);
-    const cam = move({ pos: Co(-40.0, 2.9, 142.0), look: Co(-40.0, 0.95, 147.0) }, { pos: Co(-40.0, 2.88, 142.15), look: Co(-40.0, 0.95, 147.0) }, f, s.a, s.b);
-    return { light: "coastD", dof: 0.02, focus: head(A, 1.0), cam,
-      people: [P("and", A, "smile", 0.2, { mode: "sit", seated: true, onBoard: true, heading: PI }), P("schmid", C, "smile", -0.2, { mode: "sit", seated: true, onBoard: true, heading: PI }),
-        P("sail1", Sl, "smile", 0, { onBoard: true, mode: "kneel", heading: PI, hw: [add(A, 0.1, 0.85, 0.05)] })],
-      fg: [{ kind: "launch", p: L, yaw: 0 }, { kind: "blanket", p: add(A, 0, -0.42, 0), w: 1 }, { kind: "blanket", p: add(C, 0, -0.42, 0), w: 1 }],
-      crop: ["the launch"],
-      subjects: [["the pilot", head(A, 1.0), 0.2], ["the crewman", head(C, 1.0), 0.2]] }; },
+  // Rescuers pulled him and his crewman out unharmed.: from the water, beside a grey Navy boat: a sailor kneeling at the deck's
+  // edge hauls the crewman up out of the sea by the hand; Anderson already sits aboard wrapped in a wool blanket
+  fail2: (s, f) => { const O = Co(-40, 0, 150), k = smooth(u01(s, f)), deck = 0.62;
+    const cam = move({ pos: add(O, -0.12, 2.2, -6.7), look: add(O, -0.12, 0.55, 0) }, { pos: add(O, -0.12, 2.18, -6.5), look: add(O, -0.12, 0.55, 0) }, f, s.a, s.b);
+    const A = add(O, 0.82, deck, 0.25), Sl = add(O, 0.0, deck, 0.05), C = add(O, -0.8, -0.95 + 0.2 * k, -0.55), grip = add(O, -0.42, 0.72 + 0.18 * k, -0.45);
+    return { light: "coastD", flatSun: true, dof: 0.01, focus: head(Sl, 1.0), cam,
+      people: [P("and", A, "smile", 0.2, { mode: "sit", seated: true, onBoard: true, heading: PI }),
+        P("sail1", Sl, "firm", -0.4, { onBoard: true, mode: "kneel", heading: PI, hw: [grip] }),
+        P("crew52", C, "firm", 0.4, { onBoard: true, low: true, heading: PI, hw: [grip, add(O, -1.1, 0.12, -0.6)] })],
+      fg: [{ kind: "boatside", p: O }, { kind: "blanket", p: add(A, 0, 0, -0.14) },
+        { kind: "ring", p: [C[0], 0.04, C[2]], w: 0.75 }, ...[[1.2, -2.2], [-1.4, -1.8], [0.2, -3.2]].map(([x, z]) => ({ kind: "boatwake", p: add(O, x, 0.02, z), yaw: PI / 2, w: 1.1 }))],
+      subjects: [["the pilot", head(A, 1.0), 0.2], ["the crewman", head(C), 0.2]] }; },
   // Then, on January 28, 1953,: night on the flight deck: Anderson in his helmet walks across the deck to his Skyraider
   // (pill JAN. 28, 1953 / NORTH KOREA)
   night: (s, f) => { const t = f - s.a, pp = DK(3, 52, AD_PARK_Y), A = DK(-7.6 + 0.02 * t, 57.0 - 0.03 * t);
@@ -321,10 +348,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       crop: ["the Skyraider"],
       subjects: [["Anderson", head(A), 0.25]] }; },
   // ...he and his crewman, John Schmid,: close on Schmid at the plane's side in his flight gear (pill JOHN R. SCHMID / CREWMAN)
-  schmid: (s, f) => { const C = DK(-6.5, 54);
-    const cam = move({ pos: DK(-10.4, 54.6, 1.6), look: DK(-6.5, 54, 1.35) }, { pos: DK(-10.1, 54.55, 1.6), look: DK(-6.5, 54, 1.35) }, f, s.a, s.b);
+  // (he stands where the main wheels are out of frame and the tail wheel is hidden behind his body: no black disc beside him)
+  schmid: (s, f) => { const C = DK(-6.5, 48.05);
+    const cam = move({ pos: DK(-10.4, 48.65, 1.25), look: DK(-6.5, 48.05, 1.3) }, { pos: DK(-10.1, 48.6, 1.25), look: DK(-6.5, 48.05, 1.3) }, f, s.a, s.b);
     return { light: "coastN", flatSun: true, dof: 0.02, focus: head(C), cam,
-      people: [P("schmidH", C, "set", 0, { onBoard: true, heading: -PI / 2 })],
+      people: [P("schmidH", C, "firm", 0, { onBoard: true, heading: -PI / 2 })],
       fg: [{ kind: "carrier", p: CV, yaw: CYAW }, plane("adpark", DK(3, 52, AD_PARK_Y), BOW, AD_PARK_PITCH)],
       crop: ["the Skyraider"],
       subjects: [["Schmid", head(C), 0.25]] }; },
@@ -345,11 +373,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       fg: [{ kind: "carrier", p: CV, yaw: CYAW }],
       subjects: [["the crewman", head(A), 0.25]] }; },
   // Searchers found no wreck, and no trace of either man.: a search plane flies low and banked over the empty grey sea
-  search: (s, f) => { const t = f - s.a, p = Co(40 - 1.0 * t, 24, 210), yaw = -PI / 2;
-    const cam = { pos: Co(6, 36, 168), look: add(p, -4, -5, 0), fov: 50, roll: 0 };
-    return { light: "coastD", flatSun: true, dof: 0.005, focus: p, cam, fg: [plane("adfly", p, yaw, 0, 0.35)],
-      wholes: ADKEYS(p, yaw, 0, 0.35), likeOk: ["the Skyraider"],
-      subjects: [["the Skyraider", p, 2]] }; },
+  search: (s, f) => { const D = Co(0, 0.62, 300), S = add(D, 0.0, 0, -0.34), eye = add(S, -0.12, 1.43, 0.33);
+    const cam = move({ pos: add(D, -5.6, 2.25, 0), look: add(D, 0, 0.72, 0), fov: 46 }, { pos: add(D, -5.35, 2.2, 0.05), look: add(D, 0, 0.72, 0.03), fov: 46 }, f, s.a, s.b);
+    return { light: "coastD", flatSun: true, amp: 0.8, fineSea: true, dof: 0.006, focus: head(S), cam,
+      people: [P("sail1", S, "set", 0, { onBoard: true, side: { phase: 0, mirror: false, stand: true, carry: add(eye, 0, -0.085, -0.02), carry2: add(eye, 0, -0.085, 0.07) } })],
+      fg: [{ kind: "shipside", p: Co(0, 0, 300), yaw: PI / 2 }, { kind: "binocs", p: eye, yaw: 0 },
+        // a Navy destroyer searching the empty water farther out
+        { kind: "destroyer", p: Co(92 - 0.02 * (f - s.a), 0, 299.5), yaw: PI / 2 - 0.3 },
+        { kind: "flecks", p: Co(-1.6, 0.14, 301.3), yaw: PI / 2, w: 1.8 }, { kind: "flecks", p: Co(-2.1, 0.14, 298.9), yaw: PI / 2 + 0.3, w: 1.4 }],
+      crop: ["the ship"],
+      subjects: [["the sailor", head(S), 0.25]] }; },
   // Eastwood lived to 96.: the studio apron: the director's chair beside the movie camera in the sun, nobody in it
   home1: (s, f) => { const ch = Ba(34.9, 0, -41.6);
     const cam = move({ pos: Ba(35.5, 1.4, -47.2), look: Ba(35.5, 0.95, -40.8) }, { pos: Ba(35.5, 1.4, -46.8), look: Ba(35.5, 0.95, -40.8) }, f, s.a, s.b);
@@ -382,21 +415,27 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       fg: [{ kind: "odesk", p: Rm(-2.2, 0, 2.12), w: 1.5 }, { kind: "flag", p: Rm(-1.4, 0, 3.4), w: -1 }],
       wholes: [["the painting", Rm(-0.61, 1.65, 3.9), Rm(0.61, 2.49, 3.97)]],
       subjects: [["the analyst", head(O), 0.25], ["the file", h.card.p, 0.05]] }; },
-  // The pilot who beat the sea twice has never been found.: low over the calm sea, a memorial wreath of red and white flowers
-  // floats on the water, the empty horizon behind it
-  sea: (s, f) => { const w = Co(1.0, 0.02, 16);
-    const cam = move({ pos: Co(1.2, 1.4, 12.2), look: Co(1.0, -0.35, 16) }, { pos: Co(1.2, 1.35, 12.6), look: Co(1.0, -0.35, 16) }, f, s.a, s.b);
-    return { light: "coastD", flatSun: true, calm: true, dof: 0.02, focus: w, cam,
-      fg: [{ kind: "wreath", p: w, yaw: 0.3 }],
-      subjects: [["the wreath", add(w, 0, 0.15, 0), 0.4]] }; },
-  // Do you think he ever will be?: today on the beach a man in a brown shirt stands at the waterline looking at us, the sea behind
-  // him (the end card: the mascot walks in at the left and smacks Subscribe)
-  end: (s, f) => { const O = CG(0, -2.6), cx = O[0] + 0.62;
-    const cam = move({ pos: [cx, O[1] + 2.4, O[2] - 6.1], look: [cx, O[1] + 1.2, O[2] + 4] }, { pos: [cx, O[1] + 2.4, O[2] - 5.85], look: [cx, O[1] + 1.2, O[2] + 4] }, f, s.a, s.b);
-    return { light: "today", flatSun: true, calm: true, dof: 0.03, focus: head(O), cam,
-      people: [P("local", O, "set", 0, { heading: PI })],
-      fg: [{ kind: "oats", p: add(O, 2.15, 0, -0.5), w: 0.7 }],
-      subjects: [["the local", head(O), 0.25]] }; },
+  // The pilot who beat the sea twice has never been found.: low over the open sea, a plain laurel wreath rides the waves in a
+  // thin ring of foam; an empty horizon behind it
+  sea: (s, f) => { const w0 = Co(0, 0, 300), t = f / FPS, amp = 1.2;
+    const w = add(w0, 0, seaAt(w0[0], w0[2], t) * amp - 0.02, 0);
+    const cam = move({ pos: add(w0, -5.7, 1.55, 0), look: add(w0, 0, -0.22, 0), fov: 46 }, { pos: add(w0, -5.35, 1.45, 0), look: add(w0, 0, -0.2, 0), fov: 46 }, f, s.a, s.b);
+    return { light: "coastD", flatSun: true, amp, fineSea: true, dof: 0.001, focus: w, cam,
+      fg: [{ kind: "wreath", p: w, yaw: PI / 2 },
+        ...([[-2.6, -0.9, 0.6], [-2.0, 1.1, 0.8], [-1.0, -1.3, 0.7], [1.6, 1.7, 1.1], [3.5, -1.5, 1.0], [6.5, 1.8, 1.3], [12, -0.6, 2.0], [19, 3.4, 2.4], [30, -5, 3.5]] as [number, number, number][])
+          .map(([x, z, r]) => ({ kind: "flecks", p: add(w0, x, seaAt(w0[0] + x, w0[2] + z, t) * amp + 0.02, z), yaw: PI / 2, w: r }))],
+      subjects: [["the wreath", add(w, 0, 0.15, 0), 0.8]] }; },
+  // Do you think he ever will be?: today on the shore, nobody there and nothing on the water: the empty sand and the open sea
+  // (the end card: the mascot walks in at the left and smacks Subscribe; the sand reaches up past his feet)
+  end: (s, f) => { const cam = move({ pos: Co(0, 5.1, -24), look: Co(0, 0.35, 0), fov: 46 }, { pos: Co(0, 5.04, -23.4), look: Co(0, 0.35, 0), fov: 46 }, f, s.a, s.b);
+    return { light: "today", flatSun: true, calm: true, dof: 0.001, focus: Co(0, 0.1, -6), cam,
+      fg: [
+        // the waterline's foam and a low wave turning over just off it
+        ...([[-7, 0.1, 2.6], [-3.6, -0.25, 2.2], [-0.6, 0.15, 2.8], [2.9, -0.2, 2.4], [6.4, 0.1, 2.7]] as [number, number, number][]).map(([x, z, r]) => ({ kind: "flecks", p: Co(x, 0.05, z), yaw: 0, w: r })),
+        { kind: "breaker", p: Co(1.0, 0, 7.5), yaw: 0, w: 16 },
+        { kind: "shells", p: CG(-1.2, -12.5), w: 4.5 }, { kind: "shells", p: CG(2.6, -9.5), w: 3.5 }, { kind: "shells", p: CG(0.6, -15), w: 3 },
+        { kind: "oats", p: add(CG(2.7, -12.5), 0, -0.2, 0), w: 0.9 }, { kind: "oats", p: add(CG(-2.9, -10), 0, -0.2, 0), w: 0.8 }],
+      subjects: [["the shore", Co(0, 0.05, 0), 0.5]] }; },
 };
 
 /** framing trims from the local framing check: dx slides the camera sideways (metres, + = to its right), dy moves only its
@@ -412,9 +451,11 @@ export const specAt = (s: ShotDef, f: number): St3 => {
   return { ...st, focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
 };
 /** a sideways blur on the cuts that whip, and on the cuts inside a shot */
-const WHIP = new Set(["hookB", "hitch", "cat1", "name", "fuel", "holly", "kear1", "fail1", "night", "search", "courts", "end"]);
+const WHIP = new Set(["hookB", "hitch", "cat1", "name", "holly", "kear1", "fail1", "night", "search", "courts", "end"]);
 /** cuts inside a shot (a new angle on the same moment), each on a caption group's start */
-const INNER: Record<string, () => number> = { fuel: () => W(4, "off"), ditch: () => W(5, "made") };
+const INNER: Record<string, () => number> = { ditch: () => W(2, "and"),
+  // 45 frames into the shot (just after "but"): neither picture is shorter than that
+  surf: () => SHOTS.find((x) => x.g === "surf")!.a + 45 };
 export const innerCuts = (g: string): number[] => { const k = INNER[g]; if (!k) return []; const f = k(); return f > 0 ? [f] : []; };
 export const whipAt = (s: ShotDef, f: number) => { const inner = innerCuts(s.g);
   return Math.max(WHIP.has(s.g) ? Math.max(0, 1 - Math.abs(f - (s.a + 2)) / 4) : 0, ...inner.map((w) => Math.max(0, 1 - Math.abs(f - (w + 1)) / 3)), 0); };
@@ -430,7 +471,7 @@ export const ITEMS = (): Item[] => ([
   { key: "eastwood", kind: "pill", text: "CLINT EASTWOOD", sub: "ARMY PRIVATE", f0: G("clint"), f1: B("hitch"), y: 21, size: 80 },
   { key: "anderson", kind: "pill", text: "FRANCIS C. ANDERSON", sub: "NAVY PILOT", f0: S("name"), f1: B("name"), y: 21, size: 72 },
   { key: "sd", kind: "pill", text: "SOUTH DAKOTA", f0: S("sd"), f1: B("sd"), y: 21, size: 90 },
-  { key: "sept", kind: "pill", text: "SEPT. 30, 1951", sub: "OFF POINT REYES, CALIF.", f0: S("fuel"), f1: innerCuts("fuel")[0] ?? B("fuel"), y: 21, size: 86 },
+  { key: "sept", kind: "pill", text: "SEPT. 30, 1951", sub: "OFF POINT REYES, CALIF.", f0: S("sept"), f1: B("sept"), y: 21, size: 86 },
   { key: "kear", kind: "pill", text: "USS KEARSARGE", sub: "OFF KOREA", f0: S("kear2"), f1: B("kear2"), y: 21, size: 86 },
   { key: "oct", kind: "pill", text: "OCT. 5, 1952", sub: "CATAPULT FAILURE", f0: S("fail1"), f1: B("fail1"), y: 21, size: 90 },
   { key: "jan", kind: "pill", text: "JAN. 28, 1953", sub: "NORTH KOREA", f0: S("night"), f1: B("night"), y: 21, size: 90 },

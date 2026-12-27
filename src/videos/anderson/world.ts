@@ -49,12 +49,14 @@ export const OUT: Record<string, Who> = {
   // Lt. Francis C. Anderson: a brown leather flight jacket over khakis, bare brown hair; in flight gear a white flight helmet (same face)
   and: who(H({ jacket: "#6a4428", pants: "#b8a47a", boots: "#2a2420", hat: "hair", hair: "#5a3e24", browCol: "#4a3018", skin: "#eec4a0", buttons: "#5a3a22", sleeve: "#6a4428", shirt: "#b8a47a" }) as Outfit, 9201, "and"),
   andH: who({ jacket: "#6a4428", pants: "#b8a47a", boots: "#2a2420", hat: "m1", cap: "#eeeee6", skin: "#eec4a0", hair: "#5a3e24", buttons: "#5a3a22", sleeve: "#6a4428", shirt: "#b8a47a" } as Outfit, 9201, "andH"),
-  // Clint Eastwood, 21, an Army private: olive drab uniform and an olive garrison-style cap; later in Hollywood a white shirt and khakis
-  eastwood: who({ jacket: "#5e6240", pants: "#5e6240", boots: "#3a2a1e", hat: "cap", cap: "#5e6240", skin: "#efc6a2", hair: "#8a6a42", buttons: "#4e5232", sleeve: "#5e6240", shirt: "#5e6240" } as Outfit, 9202, "eastwood"),
+  // Clint Eastwood, 21, an Army private: olive drab uniform and an olive peaked service cap with brass buttons; later in Hollywood a white shirt and khakis
+  eastwood: who({ jacket: "#5e6240", pants: "#5e6240", boots: "#3a2a1e", ...VIS("#5e6240", "#3a2a1e"), skin: "#efc6a2", hair: "#8a6a42", buttons: "#c8a040", sleeve: "#5e6240", shirt: "#b8a47a", tie: "#4a4a30" } as Outfit, 9202, "eastwood"),
   eastwoodS: who(H({ jacket: "#f2f0e8", pants: "#b8a47a", boots: "#4a3a2a", hat: "hair", hair: "#8a6a42", browCol: "#6a4e30", skin: "#efc6a2", buttons: "#e0ded6", sleeve: "#f2f0e8", shirt: "#f2f0e8" }) as Outfit, 9202, "eastwoodS"),
-  // John R. Schmid, the crewman: a sage flight suit; at the plane a white flight helmet, rescued bare dark hair (same face)
-  schmid: who(H({ jacket: "#7a7e5a", pants: "#7a7e5a", boots: "#2a2420", hat: "hair", hair: "#2a1e16", browCol: "#2a1e16", skin: "#e8bc96", buttons: "#5e6246", sleeve: "#7a7e5a", shirt: "#7a7e5a" }) as Outfit, 9203, "schmid"),
-  schmidH: who({ jacket: "#7a7e5a", pants: "#7a7e5a", boots: "#2a2420", hat: "m1", cap: "#eeeee6", skin: "#e8bc96", hair: "#2a1e16", buttons: "#5e6246", sleeve: "#7a7e5a", shirt: "#7a7e5a" } as Outfit, 9203, "schmidH"),
+  // John R. Schmid, the crewman: a teal flight suit (nobody else wears it); a white flight helmet
+  schmid: who(H({ jacket: "#2f7470", pants: "#2f7470", boots: "#2a2420", hat: "hair", hair: "#2a1e16", browCol: "#2a1e16", skin: "#e8bc96", buttons: "#20504e", sleeve: "#2f7470", shirt: "#2f7470" }) as Outfit, 9203, "schmid"),
+  schmidH: who({ jacket: "#2f7470", pants: "#2f7470", boots: "#2a2420", hat: "m1", cap: "#eeeee6", skin: "#e8bc96", hair: "#2a1e16", buttons: "#20504e", sleeve: "#2f7470", shirt: "#2f7470" } as Outfit, 9203, "schmidH"),
+  // the crewman of the 1952 launch (not named): a sand-khaki flight suit and a brown cloth flying helmet
+  crew52: who({ jacket: "#d0b25e", pants: "#d0b25e", boots: "#2a2420", hat: "m1", cap: "#7a5a38", skin: "#dca47c", hair: "#1e1612", buttons: "#9a8244", sleeve: "#d0b25e", shirt: "#d0b25e" } as Outfit, 9207, "crew52"),
   // the flight-deck officer: a yellow jersey and a yellow cap
   ydeck: who({ jacket: "#e8c23a", pants: "#3a4050", boots: "#1e1e22", hat: "cap", cap: "#e8c23a", skin: "#d8a882", hair: "#2a1e16", buttons: "#e8c23a", sleeve: "#e8c23a", shirt: "#e8c23a" } as Outfit, 9204, "ydeck"),
   // Navy sailors (1950s): blue dungaree shirts, white caps, each his own hair and face
@@ -154,7 +156,8 @@ export class HbWorld {
     const t = f / FPS;
     if (set === "coast") { const n = light === "coastN" || light === "cockpit", C = this.coast;
       for (const o of C.day) o.visible = !n; for (const o of C.night) o.visible = n; for (const o of C.waterD) o.visible = !n; for (const o of C.waterNm) o.visible = n;
-      C.cockpit.visible = light === "cockpit" || !!st.ckDay; { const wn = C.cockpit.getObjectByName("wallNear"); if (wn) wn.visible = !st.cutNear; } C.water.U.uTime.value = t; C.waterN.U.uTime.value = t; C.water.U.uAmp.value = st.calm ? 0.03 : 0.35;
+      C.cockpit.visible = light === "cockpit" || !!st.ckDay; { const wn = C.cockpit.getObjectByName("wallNear"); if (wn) wn.visible = !st.cutNear; } C.water.U.uTime.value = t; C.waterN.U.uTime.value = t; C.water.U.uAmp.value = st.amp ?? (st.calm ? 0.03 : 0.35);
+      C.fine.visible = !!st.fineSea && !n; if (C.fine.visible) C.waterD[0].visible = false;
       C.water.U.uSun.value.set(...(st.sun ?? SUN)); C.waterN.U.uSun.value.set(0.6, 0.35, 0.75); }
     if (set === "base") { const n = light === "baseN"; for (const o of this.base.day) o.visible = !n; for (const o of this.base.night) o.visible = n; }
     if (set === "cut") { this.cut.time.value = t; this.cut.water.U.uTime.value = t; }

@@ -56,7 +56,8 @@ export const Anderson: React.FC = () => {
       <View3D kit={kit} shot={shotAt(f)} f={f} visible />
       <Overlays />
       <Captions />
-      <SubscribeTag total={TOTAL} top={34} cardScale={0.86} feet={49.5} scale={0.9} tail={0} len={100} hold reach={280} mascotX={11} hop solid />
+      {/* the normal end card on every Short (Daniel, Dec 13): the mascot walks in and smacks Subscribe */}
+      <SubscribeTag total={TOTAL} top={34} cardScale={0.86} feet={57} scale={0.9} tail={0} len={100} hold reach={280} mascotX={11} hop solid />
       {voice ? <Audio src={staticFile("anderson/voice.mp3")} /> : null}
     </AbsoluteFill>
   );

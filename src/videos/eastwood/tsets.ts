@@ -10,7 +10,8 @@ import { rep } from "./cpaint";
 import { nightSkyTex } from "./spaint";
 import { NOISE, noInk, skyCyl, sheet, pines, lin, rr } from "./ssets";
 import { pWater } from "../peigneur/psets";
-import { b47PicTex, panelTex, farShoreTex, fuselageTex } from "./tpaint";
+import { SEA_T, seaUniforms, seaMat, buildMist } from "./sea";
+import { b47PicTex, farShoreTex } from "./tpaint";
 import { ctex } from "../bridge/paint";
 import { NOINK } from "../bridge/ink";
 
@@ -37,7 +38,7 @@ const nightSky = (G: THREE.Object3D, ox: number, oz: number, y0: number) => {
   G.add(m); return [m, moon] as THREE.Object3D[]; };
 
 export type CoastSet = { group: THREE.Group; day: THREE.Object3D[]; night: THREE.Object3D[]; water: ReturnType<typeof pWater>; waterN: ReturnType<typeof pWater>; waterD: THREE.Object3D[]; waterNm: THREE.Object3D[];
-  cockpit: THREE.Group; tufts: THREE.Object3D };
+  cockpit: THREE.Group; tufts: THREE.Object3D; storm: Storm };
 /** the beach and the sound: sand from the waterline up to low dunes with sea-oat tufts, pines behind; the sound's water out to
  *  Wassaw Island's tree line; a day sky and a night sky; the cockpit set high above */
 export function buildCoast(): CoastSet {
@@ -77,38 +78,97 @@ export function buildCoast(): CoastSet {
     b.build(tufts, true); } G.add(tufts);
   const cockpit = buildCockpit(); G.add(cockpit);
   noInk(G);
-  return { group: G, day: [sky], night, water, waterN, waterD, waterNm, cockpit, tufts };
+  const storm = buildStorm(ox, oz); G.add(storm.group);
+  return { group: G, day: [sky], night, water, waterN, waterD, waterNm, cockpit, tufts, storm };
 }
 
-/** the B-47's front cockpit (at CK): a tub with sills either side, a seat (back, post, foot plate), the raked instrument panel
- *  with a second row of gauges and a glare shield, a control column with its wheel, the canopy's frame arcs overhead, a dark
- *  bulkhead behind the seat. Faces +z. */
+export type SeaOpts = { hull?: [number, number, number]; yaw?: number; spray?: number; amp?: number; shore?: number; calm?: [number, number, number][]; bores?: [number, number, number, number][] };
+export type Storm = { group: THREE.Group; pose: (t: number, o: SeaOpts, cam: THREE.Camera) => void };
+/** the storm sea for the ditching (eastwood): a grey overcast sky, smooth rolling swells with foam streaks (sea.ts),
+ *  fog banks closing the horizon and the spray of the touchdown. Its own sky and water replace the calm ones */
+const buildStorm = (ox: number, oz: number): Storm => {
+  const G = new THREE.Group();
+  const skyT = ctex("ewStormSky", 1024, 1024, (g, r) => { const gr = g.createLinearGradient(0, 0, 0, 880); gr.addColorStop(0, "#454e59"); gr.addColorStop(0.55, "#66707a"); gr.addColorStop(0.86, "#8a949c"); gr.addColorStop(1, "#9ca6ad"); g.fillStyle = gr; g.fillRect(0, 0, 1024, 1024);
+    for (let i = 0; i < 150; i++) { const x = r() * 1024, y = 260 + r() * 520, w = 30 + r() * 90, h = 8 + r() * 22, c = i % 3 ? "60,68,78" : "170,178,186"; for (const dx of [-1024, 0, 1024]) { const rg = g.createRadialGradient(0, 0, 0, 0, 0, 1); rg.addColorStop(0, `rgba(${c},0.5)`); rg.addColorStop(1, `rgba(${c},0)`); g.save(); g.translate(x + dx, y); g.scale(w, h); g.fillStyle = rg; g.beginPath(); g.arc(0, 0, 1, 0, 7); g.fill(); g.restore(); } } });
+  skyT.wrapS = THREE.RepeatWrapping; skyT.repeat.set(5, 1);
+  const sky = new THREE.Mesh(new THREE.CylinderGeometry(600, 600, 700, 64, 1, true), new THREE.MeshBasicMaterial({ map: skyT, side: THREE.BackSide, fog: false, depthWrite: false }));
+  sky.position.set(ox, 250, oz); sky.renderOrder = -6; G.add(sky);
+  const lid = new THREE.Mesh(new THREE.CircleGeometry(600, 48), new THREE.MeshBasicMaterial({ color: "#454e59", fog: false, side: THREE.DoubleSide })); lid.rotation.x = Math.PI / 2; lid.position.set(ox, 598, oz); G.add(lid);
+  const X = 70, Z0 = -6, Z1 = 230, C = 0.45;
+  const geo = new THREE.PlaneGeometry(2 * X, Z1 - Z0, Math.round((2 * X) / C), Math.round((Z1 - Z0) / C)); geo.rotateX(-Math.PI / 2); geo.translate(0, 0, (Z0 + Z1) / 2);
+  const U = seaUniforms(); U.uOrg.value.set(ox, oz);
+  const sea = new THREE.Mesh(geo, seaMat(U)); sea.position.set(ox, 0, oz); sea.frustumCulled = false; G.add(sea);
+  const smooth = (a: number, b: number, v: number) => { const u = Math.max(0, Math.min(1, (v - a) / (b - a))); return u * u * (3 - 2 * u); };
+  // soft round puffs for the fog banks and the spray
+  const puffT = ctex("ewPuff", 128, 128, (g) => { const gr = g.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.55, "rgba(255,255,255,0.6)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
+  const puff = (color: string, opacity: number, fog: boolean) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: puffT, color, transparent: true, opacity, depthWrite: false, fog })); m.renderOrder = 3; G.add(m); return m; };
+  for (let i = 0; i < 70; i++) { const m = puff(i % 2 ? "#a6b0b6" : "#98a2a9", 0.75, false); m.position.set(ox - 130 + rr(i + 900) * 260, 1 + rr(i + 901) * 4, oz + 140 + rr(i + 902) * 60); m.scale.set(30 + rr(i + 903) * 30, 7 + rr(i + 904) * 8, 1); m.rotation.y = Math.PI; }
+  // the touchdown: one soft plume thrown up behind and round the hull (overlapping sheets of mist)
+  const plume = Array.from({ length: 9 }, (_, i) => { const m = buildMist(6.0, 3.6, 3.7 * i + 1, 1.0); G.add(m); return m; });
+  for (let i = 0; i < 26; i++) { const m = puff("#a2abb1", 0.5, false); m.position.set(ox - 60 + rr(i + 950) * 120, 1.5 + rr(i + 951) * 2.5, oz + 80 + rr(i + 952) * 40); m.scale.set(18 + rr(i + 953) * 20, 4 + rr(i + 954) * 4, 1); m.rotation.y = Math.PI; }
+  G.traverse((q) => q.layers.set(NOINK));
+  return { group: G, pose: (t, o, cam) => {
+    SEA_T.value = t;
+    const h = o.hull, yaw = o.yaw ?? 0, cs = Math.cos(yaw), sn = Math.sin(yaw);
+    U.uAmp.value = o.amp ?? 1; U.uShore.value = o.shore ?? 14;
+    U.uHullOn.value = h ? 1 : 0; if (h) U.uHull.value.set(h[0] - ox, h[2] - oz, sn, cs);
+    U.uCalm.value.forEach((v, i) => { const c = o.calm?.[i]; if (c) v.set(c[0] - ox, c[1] - oz, c[2]); else v.set(0, -999, 1); });
+    U.uBore.value.forEach((v, i) => { const c = o.bores?.[i]; if (c) v.set(c[0] - ox, c[1] - oz, c[2], c[3]); else v.set(0, -999, 1, 0.1); });
+    // the spray: a plume that shoots up as the hull hits, then settles to a low wash along it
+    const age = o.spray, far = cs > 0 ? 1 : -1;
+    plume.forEach((m, i) => { m.visible = !!h && age !== undefined && age >= 0; if (!m.visible || !h) return;
+      const along = -7 + (i % 5) * 2.6 + (i > 4 ? 1.3 : 0), side = far * (1.5 + (i % 3) * 0.5);
+      const up = smooth(0, 9, age! - (i % 3)) * (1 - 0.5 * smooth(16, 45, age!));
+      m.position.set(h[0] + along * sn + side * cs, 0, h[2] + along * cs - side * sn);
+      m.scale.set(0.75 + 0.35 * up, Math.max(0.05, up * (along < -3 ? 1.3 : i % 2 ? 0.75 : 0.95)), 1);
+      m.quaternion.copy(cam.quaternion); });
+  } }; };
+
+/** the Skyraider's rear compartment (at CK; eastwood): a cramped metal tube behind the pilot seen from inside across it. The
+ *  far wall (-x) is pale blue-grey with ribs and rivet rows, a round window in a thick frame showing the grey sea and fog
+ *  outside, a cable run; the ceiling is low and curves down into the wall; a parachute pack on the floor against the far wall is
+ *  the seat; the end bulkheads close it front and back. The near wall (+x, name "wallNear") can be hidden. */
 const buildCockpit = (): THREE.Group => {
-  const G = new THREE.Group(), b = new Batch(), [cx, cy, cz] = CK, dk = M("tyCkD", "#3a3e44"), md = M("tyCkM", "#5a6068"), seat = M("tySeatC", "#4a4a3e");
-  b.add(B(cx - 0.65, cy - 0.05, cz - 1.6, cx + 0.65, cy, cz + 1.8), dk); // floor
-  // side walls up to the sills; the near (+x) wall is its own group so a cut-away shot can hide it (name "wallNear")
-  b.add(B(cx - 0.62, cy, cz - 1.6, cx - 0.68, cy + 0.95, cz + 1.8), md); b.add(B(cx - 0.58, cy + 0.9, cz - 1.6, cx - 0.72, cy + 0.98, cz + 1.8), M("tySill", "#7a8088"));
-  { const wn = new Batch(), W = new THREE.Group(); W.name = "wallNear"; wn.add(B(cx + 0.62, cy, cz - 1.6, cx + 0.68, cy + 0.95, cz + 1.8), md); wn.add(B(cx + 0.58, cy + 0.9, cz - 1.6, cx + 0.72, cy + 0.98, cz + 1.8), M("tySill", "#7a8088")); // the fuselage's outer skin over the wall and the belly below it: one pale metal side with panel lines and a star-and-bar roundel
-    { const sk = new THREE.PlaneGeometry(3.4, 2.46); sk.rotateY(Math.PI / 2); sk.translate(cx + 0.69, cy - 0.27, cz + 0.1); wn.add(sk, lam("tyFuselageM", () => ({ map: fuselageTex(), emissive: new THREE.Color("#2a2c30") }))); }
-    wn.build(W, true); G.add(W); }
-  // the seat: cushion, back, post, foot plate
-  b.add(B(cx - 0.28, cy + 0.42, cz - 0.35, cx + 0.28, cy + 0.52, cz + 0.15), seat); b.add(B(cx - 0.28, cy + 0.52, cz - 0.45, cx + 0.28, cy + 1.25, cz - 0.33), seat);
-  b.add(B(cx - 0.06, cy, cz - 0.2, cx + 0.06, cy + 0.42, cz - 0.05), dk); b.add(B(cx - 0.3, cy, cz + 0.05, cx + 0.3, cy + 0.17, cz + 0.8), dk);
-  // the panel: raked back toward the pilot, painted dials, a glare shield over it
-  { const pg = new THREE.PlaneGeometry(1.2, 0.6); pg.rotateX(-0.45); pg.rotateY(Math.PI); pg.translate(cx, cy + 0.98, cz + 1.25); b.add(pg, lam("tyPanelM", () => ({ map: panelTex(), emissive: new THREE.Color("#141618") })));
-    b.add(B(cx - 0.62, cy + 1.22, cz + 1.05, cx + 0.62, cy + 1.3, cz + 1.5), dk); b.add(B(cx - 0.62, cy, cz + 1.3, cx + 0.62, cy + 0.72, cz + 1.8), dk); }
-  // the control column and wheel
-  b.add(B(cx - 0.04, cy, cz + 0.28, cx + 0.04, cy + 0.82, cz + 0.36), md);
-  { const w = new THREE.TorusGeometry(0.16, 0.025, 6, 18, Math.PI); w.rotateZ(Math.PI); w.translate(cx, cy + 0.92, cz + 0.32); b.add(w, dk); b.add(B(cx - 0.17, cy + 0.9, cz + 0.3, cx + 0.17, cy + 0.94, cz + 0.34), dk); }
-  // the canopy frame: arcs over the seat, a sill rail, and a bulkhead behind
-  // (no canopy arcs: seen from the side they stood up out of the console like a cane or a hook)
-  // his legs (the seated card has none): thighs forward from the seat either side of the control column, shins down to boots on the foot plate
-  { const suit = M("tySuitL", "#7a7e5a"), boot = M("tyBootL", "#2a2420");
-    for (const sx of [-1, 1]) { const x0 = sx > 0 ? cx + 0.04 : cx - 0.2, x1 = sx > 0 ? cx + 0.2 : cx - 0.04;
-      b.add(B(x0, cy + 0.52, cz - 0.2, x1, cy + 0.7, cz + 0.44), suit); b.add(B(x0, cy + 0.2, cz + 0.28, x1, cy + 0.7, cz + 0.46), suit); b.add(B(x0 - 0.01, cy + 0.17, cz + 0.28, x1 + 0.01, cy + 0.3, cz + 0.7), boot); } }
-  // the hull under the floor: a dark belly with rib lines, so the cut-away stands on the aircraft and not in empty sky
-  { const hull = M("tyHullL", "#454b54"); b.add(B(cx - 0.65, cy - 1.5, cz - 1.6, cx + 0.65, cy - 0.05, cz + 1.8), hull); }
-  b.add(B(cx - 0.62, cy, cz - 1.62, cx + 0.62, cy + 1.45, cz - 1.55), M("tyBulk", "#2a2e34"));
+  const G = new THREE.Group(), b = new Batch(), [cx, cy, cz] = CK, dk = M("ewCkFloor", "#3e434a"), rib = M("ewCkRib", "#5a6a7e"), pack = M("ewPack", "#6a6e48");
+  const wallTex = ctex("ewCkWall", 512, 256, (g) => { g.fillStyle = "#8a9aae"; g.fillRect(0, 0, 512, 256); g.fillStyle = "rgba(40,50,60,0.35)"; for (let y = 40; y < 256; y += 70) for (let x = 6; x < 512; x += 14) { g.beginPath(); g.arc(x, y, 2, 0, 7); g.fill(); }
+    g.fillStyle = "rgba(255,255,255,0.08)"; g.fillRect(0, 0, 512, 30); });
+  const wall = lam("ewCkWallM", () => ({ map: wallTex, emissive: new THREE.Color("#1e242c") }));
+  const L0 = cz - 1.7, L1 = cz + 1.7, X0 = cx - 0.8, X1 = cx + 1.3, H = 1.5;
+  b.add(B(X0, cy - 0.05, L0, X1, cy, L1), dk); // floor
+  { const fw = new THREE.PlaneGeometry(L1 - L0, 1.2); fw.rotateY(Math.PI / 2); fw.translate(X0, cy + 0.6, cz); b.add(fw, wall); }
+  // the curve from the wall into the ceiling, and the ceiling
+  { const cu = new THREE.CylinderGeometry(0.45, 0.45, L1 - L0, 12, 1, true, Math.PI, Math.PI / 2); cu.rotateX(Math.PI / 2); cu.translate(X0 + 0.45, cy + 1.2, cz); b.add(cu, M("ewCkCeil", "#7a8a9e", { side: THREE.DoubleSide }));
+    b.add(B(X0 + 0.45, cy + H + 0.15, L0, X1, cy + H + 0.2, L1), M("ewCkCeil", "#7a8a9e", { side: THREE.DoubleSide })); }
+  // ribs up the wall and over the ceiling, every 0.55 m
+  for (let z = L0 + 0.25; z < L1; z += 0.55) { b.add(B(X0, cy, z - 0.035, X0 + 0.07, cy + 1.2, z + 0.035), rib);
+    const r = new THREE.TorusGeometry(0.42, 0.035, 6, 10, Math.PI / 2); r.rotateZ(Math.PI / 2); r.translate(X0 + 0.45, cy + 1.2, z); b.add(r, rib); b.add(B(X0 + 0.45, cy + H + 0.1, z - 0.035, X1, cy + H + 0.15, z + 0.035), rib); }
+  // the round window in its frame, showing the sea and the fog outside (a tilted horizon: the plane is banking)
+  { const wt = ctex("ewCkWin", 256, 256, (g) => { const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, "#c8d6e2"); gr.addColorStop(0.5, "#e6ecf0"); gr.addColorStop(0.56, "#7e8c98"); gr.addColorStop(1, "#4a5866"); g.fillStyle = gr; g.save(); g.translate(128, 128); g.rotate(-0.18); g.translate(-128, -128); g.fillRect(-60, -60, 380, 380); g.restore();
+      g.fillStyle = "rgba(255,255,255,0.5)"; for (const [x, y, w] of [[60, 150, 70], [150, 170, 50], [90, 190, 90]]) { g.beginPath(); g.ellipse(x, y, w / 2, 4, -0.18, 0, 7); g.fill(); } });
+    const wz = cz + 0.75, wy = cy + 0.95; const wg = new THREE.CircleGeometry(0.24, 24); wg.rotateY(Math.PI / 2); wg.translate(X0 + 0.01, wy, wz); b.add(wg, new THREE.MeshBasicMaterial({ map: wt }));
+    const fr = new THREE.TorusGeometry(0.26, 0.05, 8, 24); fr.rotateY(Math.PI / 2); fr.translate(X0 + 0.02, wy, wz); b.add(fr, M("ewCkFrame", "#4a5260")); }
+  // a cable run along the wall under the window, and the parachute pack he sits on
+  b.add(new THREE.CylinderGeometry(0.025, 0.025, L1 - L0, 6).rotateX(Math.PI / 2).translate(X0 + 0.05, cy + 1.1, cz), M("ewCable", "#2a2e34"));
+  b.add(B(X0, cy, cz - 0.4, X0 + 0.5, cy + 0.32, cz + 0.4), pack); b.add(B(X0 + 0.02, cy + 0.32, cz - 0.38, X0 + 0.48, cy + 0.36, cz + 0.38), M("ewPackT", "#7a7e56"));
+  // the end bulkheads (dark), front one with a small dark-framed hatch toward the pilot
+  b.add(B(X0, cy, L0 - 0.06, X1, cy + H + 0.2, L0), M("ewBulk", "#5a6474")); b.add(B(X0, cy, L1, X1, cy + H + 0.2, L1 + 0.06), M("ewBulk", "#5a6474"));
+  { const wn = new Batch(), W = new THREE.Group(); W.name = "wallNear"; wn.add(B(X1, cy, L0, X1 + 0.06, cy + H + 0.2, L1), M("ewCkNear", "#7a8a9e")); wn.build(W, true); G.add(W); }
+  // crammed in (eastwood round 2): radar and radio gear racks press in on both sides of him, and an equipment box hangs overhead
+  { const box = M("ewRack", "#3c454e"), face = M("ewRackF", "#565f68"), dial = M("ewRackD", "#e8e4cc"), ink = M("ewRackK", "#171b20"), red = M("ewRackR", "#c8503a");
+    for (const [z0, z1] of [[0.25, 0.8], [-0.95, -0.39]]) { const x0 = cx - 0.55, x1 = cx - 0.1, mz = cz + (z0 + z1) / 2, iz = cz + (z0 > 0 ? z0 + 0.1 : z1 - 0.1);
+      b.add(B(x0, cy, cz + z0, x1, cy + 1.62, cz + z1), box);
+      for (let k = 0; k < 4; k++) { const y = cy + 0.2 + k * 0.37;
+        b.add(B(x1, y, cz + z0 + 0.03, x1 + 0.02, y + 0.31, cz + z1 - 0.03), face);
+        const sc = new THREE.CircleGeometry(0.07, 18).rotateY(Math.PI / 2).translate(x1 + 0.024, y + 0.17, iz); b.add(sc, k === 2 ? M("ewScope", "#4a9a6a") : dial);
+        b.add(B(x1 + 0.025, y + 0.16, iz - 0.006, x1 + 0.03, y + 0.23, iz + 0.006), ink);
+        for (const dz of [-0.04, 0.05]) b.add(new THREE.CylinderGeometry(0.022, 0.022, 0.04, 10).rotateZ(Math.PI / 2).translate(x1 + 0.04, y + 0.06, iz + dz), ink);
+        b.add(new THREE.SphereGeometry(0.014, 8, 6).translate(x1 + 0.025, y + 0.27, iz + (z0 > 0 ? 0.09 : -0.09)), red); }
+      // the rack's inner side: louvred panels and a cable, not a bare slab
+      const zi = cz + (z0 > 0 ? z0 - 0.012 : z1 + 0.012);
+      for (let k = 0; k < 4; k++) { const y = cy + 0.22 + k * 0.37; b.add(B(x0 + 0.05, y, zi - 0.008, x1 - 0.04, y + 0.27, zi + 0.008), face);
+        for (let j = 0; j < 3; j++) b.add(B(x0 + 0.1, y + 0.06 + j * 0.07, zi - 0.014, x1 - 0.09, y + 0.085 + j * 0.07, zi + 0.014), ink); }
+      void mz; }
+    b.add(B(cx - 0.62, cy + 1.6, cz - 0.95, cx - 0.12, cy + 1.95, cz + 0.8), box); b.add(B(cx - 0.12, cy + 1.66, cz - 0.9, cx - 0.1, cy + 1.9, cz + 0.75), face); }
   b.build(G, true); G.visible = false; return noInk(G); };
 
 export type BaseSet = { group: THREE.Group; day: THREE.Object3D[]; night: THREE.Object3D[]; lights: THREE.Object3D };
