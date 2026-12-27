@@ -43,6 +43,7 @@ export function buildSets() {
     // the fort on its point, far off: a low wall with lit embrasures
     b.add(B(-9, 0, 30, 9, 1.8, 34), M("sfFarFort", "#6a4a4a")); b.add(B(-4, 1.8, 31, 4, 3.0, 33), M("sfFarFort", "#6a4a4a"));
     for (let x = -8; x <= 8; x += 2) b.add(B(x - 0.25, 0.8, 29.9, x + 0.25, 1.3, 30), new THREE.MeshBasicMaterial({ color: "#f8b050" }));
+    b.add(new THREE.CylinderGeometry(0.07, 0.1, 2.6, 8).translate(6.05, 4.2, 30.4), M("sfPole", "#e8e2d4"));
     b.build(g, true); }
   { const g = sets.grave, b = new Batch();
     g.add(plane(160, 90, flat(skyTex("Grey", [[0, "#8a9ab0"], [0.7, "#c4c8cc"], [1, "#dcd8cc"]], "rgba(240,240,240,0.6)")), [0, 26, 60]));
@@ -64,7 +65,7 @@ export function buildSets() {
   return { group: G, sets };
 }
 /** furniture and things placed per shot, built once per use; origin on the floor under its middle */
-export type PropKind = "table" | "desk" | "coffin" | "drawer" | "basket" | "books" | "rail" | "mound" | "fold";
+export type PropKind = "table" | "desk" | "coffin" | "drawer" | "basket" | "books" | "rail" | "mound" | "deck";
 export const buildProp = (k: PropKind): THREE.Group => {
   const g = new THREE.Group(), b = new Batch(), wood = M("sfWood", "#6a4428"), dark = M("sfWoodD", "#4a2e1c"), brass = M("sfBrass", "#c89a40");
   if (k === "table" || k === "desk") { const w = k === "desk" ? 1.5 : 1.1; b.add(B(-w / 2, 0.72, -0.34, w / 2, 0.78, 0.34), wood); for (const x of [-1, 1]) for (const z of [-1, 1]) b.add(B(x * (w / 2 - 0.09) - 0.035, 0, z * 0.26 - 0.035, x * (w / 2 - 0.09) + 0.035, 0.72, z * 0.26 + 0.035), dark); b.add(B(-w / 2 + 0.1, 0.6, -0.3, w / 2 - 0.1, 0.72, -0.27), dark); }
@@ -77,6 +78,7 @@ export const buildProp = (k: PropKind): THREE.Group => {
   if (k === "books") { let y = 0; for (const [i, c] of ["#7a2a2a", "#2e4a6a", "#4a5a2e"].entries()) { b.add(new THREE.BoxGeometry(0.36 - i * 0.03, 0.07, 0.25).rotateY((i - 1) * 0.25).translate(0, y + 0.035, 0), M("sfBk" + c, c)); y += 0.07; } }
   if (k === "rail") { b.add(B(-2.2, 0.9, -0.06, 2.2, 0.99, 0.06), wood); b.add(B(-2.2, 0, -0.05, 2.2, 0.09, 0.05), dark); for (let x = -2.1; x <= 2.1; x += 0.24) b.add(new THREE.CylinderGeometry(0.028, 0.035, 0.84, 8).translate(x, 0.5, 0), dark); }
   if (k === "mound") { b.add(new THREE.SphereGeometry(1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2).scale(0.45, 0.2, 0.9).translate(0, 0, 0), M("sfSoil", "#6a5238")); }
+  if (k === "deck") { for (let i = -8; i < 8; i++) b.add(B(i * 0.3, 0.002, -2.4, i * 0.3 + 0.28, 0.05, 1.4), M("sfDeck" + (i & 1), i & 1 ? "#8a6844" : "#7a5a3a")); for (let x = -2.3; x <= 2.3; x += 0.38) b.add(B(x - 0.03, 0.05, 0.6, x + 0.03, 0.82, 0.66), dark); b.add(B(-2.4, 0.82, 0.57, 2.4, 0.9, 0.69), wood); }
   b.build(g, true); g.traverse((o) => o.layers.set(NOINK)); return g;
 };
 export { lam };
