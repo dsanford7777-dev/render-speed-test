@@ -11,7 +11,7 @@ export const SWAP = (n: number) => page("swap" + n, "THE 12 SEED", upTo(["OUT:",
 export const HOOKR = (n: number) => page("hookr" + n, "ALABAMA AT TEXAS", upTo(["CLAUDE: LOSES", "GROK: LOSES", "GEMINI: LOSES", "GPT: WINS"], n), n > 3 ? [3] : [], BAMA);
 export const TRIES = page("tries", "THE TEST", ["4 AI MODELS", "11 GAMES", "3 TRIES EACH"], [2]);
 export const SAW = page("saw", "WHAT THEY SAW", ["138 TEAMS", "EVERY GAME", "THROUGH DEC. 5"], [1]);
-export const R1 = (n: number) => page("r1" + n, "TEXAS WINS", upTo(["VS BOISE STATE:", "12 OF 12", "VS ALABAMA:", "9 OF 12"], n), n > 2 ? [3] : [1], TEX);
+export const R1 = (n: number) => page("r1" + n, "TEXAS WINS", upTo(["VS BOISE STATE:", "12 OF 12", "VS ALABAMA:", "9 OF 12"], n), n > 3 ? [3] : n === 2 ? [1] : [], TEX);
 /** Alabama's three losses (season-2026/games.csv) */
 export const LOSSES = (n: number) => page("loss" + n, "ALABAMA'S LOSSES", upTo(["GEORGIA 20-17", "TENNESSEE 26-10", "AUBURN 30-23"], n), n ? [n - 1] : [], BAMA);
 /** Gemini, try 1, on the Texas game: "...at home against an Alabama team that stumbled late." */
@@ -27,6 +27,5 @@ export const ROSE = (n: number) => page("rose" + n, "WAKE FOREST WINS", upTo(["T
 export const SEMIS = page("semis", "ALABAMA", ["IN A SEMIFINAL:", "0 OF 12"], [1], BAMA);
 export const MARGIN = (n: number) => page("margin" + n, "TEXAS WINS BY", upTo(["BOISE STATE: 13", "ALABAMA: 7", "(AI AVERAGE)"], n === 1 ? 1 : 3), [n - 1], TEX);
 export const REAL = page("real", "THE REAL GAME", ["TEXAS: 44", "BOISE STATE: 18"], [0], TEX);
-export const CHAMP = page("champ", "CHAMPION", ["GEORGIA:", "12 OF 12"], [1], GA);
 export const OCT = page("oct", "OCTOBER 10", ["GEORGIA: 20", "ALABAMA: 17"], [0], GA);
 export const RANK = (hi: number) => page("rank", "FINAL RANKING", ["NO. 12: USC", "NO. 13: ALABAMA"], [hi], USC);

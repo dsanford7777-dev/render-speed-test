@@ -4,7 +4,7 @@ import { FPS, SEG_TIMES, TOTAL, wordAt, words } from "./timeline";
 import { makeStory, cuesFor, bracket, desk, host, coach, coaches, screen, hostsInTurn, Item, Spec, Vid } from "../easyfb/kit";
 import { asBoard as SB } from "../easyfb/bracket";
 import { AI_COL } from "../easyfb/paint";
-import { SWAP, HOOKR, TRIES, SAW, R1, LOSSES, GEMQ, GROKQ, GPTW, GPTQ, RECS, SURE, ROSE, SEMIS, MARGIN, REAL, CHAMP, OCT, RANK } from "./boards";
+import { SWAP, HOOKR, TRIES, SAW, R1, LOSSES, GEMQ, GROKQ, GPTW, GPTQ, RECS, SURE, ROSE, SEMIS, MARGIN, REAL, OCT, RANK } from "./boards";
 
 const VID: Vid = { name: "BamaIn", teams: ["Texas", "Alabama"] };
 const { A, W, Wn } = cuesFor(SEG_TIMES, FPS, wordAt, words);
@@ -20,7 +20,7 @@ const CUTS: [string, number][] = [
   // 1: Here's the setup. Boise State got in automatically, as the top team from the smaller conferences. We gave that 12 seed to Alabama and kept the other 11 teams. Claude, GPT, Grok and Gemini saw every game ... picked all 11 playoff games. 3 tries each.
   ["sBoise", A(1)], ["sSwap", W(1, "we") - 2], ["sDesk", W(1, "claude") - 2], ["sSaw", W(1, "saw") - 2], ["sTries", W(1, "picked") - 2],
   // 2: First game: Alabama at Texas. With Boise State in that spot, Texas won in all 12 brackets. With Alabama, Texas still won 9.
-  ["gBoth", A(2)], ["gCount", W(2, "with") - 2],
+  ["gBoth", A(2)], ["gCount", W(2, "with") - 2], ["gNow", Wn(2, "with", 2) - 2],
   // 3: Claude took Texas every time. It kept bringing up who beat Alabama: Georgia, Tennessee and Auburn.
   ["claude", A(3)], ["cLoss", W(3, "it") - 2],
   // 4: Gemini took Texas every time too. On its first try, it called Alabama a team that "stumbled late." Alabama lost its last game to Auburn, 30 to 23.
@@ -30,15 +30,15 @@ const CUTS: [string, number][] = [
   // 6: GPT is the one that believed. Alabama 27, Texas 24. It picked that exact score 3 times in a row. On its first try, it pointed to Alabama's scoring, and to Texas having 3 losses. Alabama has 3 losses too.
   ["gpt", A(6)], ["pBama", W(6, "alabama") - 2], ["pScore", W(6, "it") - 2], ["pQuote", W(6, "on") - 2], ["pRecs", Wn(6, "alabama", 2) - 2],
   // 7: But how sure was it? 54 percent. Then 53. Then 52. That's a coin flip.
-  ["sure", A(7)], ["flip", W(7, "that's") - 2],
+  ["how", A(7)], ["sure", W(7, "54") - 2], ["flip", W(7, "that's") - 2],
   // 8: So GPT sends Alabama to the Rose Bowl, against Wake Forest. And that's where it ends. Wake Forest by 3. x3
   ["rBoth", A(8)], ["rEnds", W(8, "and") - 2], ["rScore", Wn(8, "wake", 2) - 2],
   // 9: 12 brackets, and Alabama never makes a semifinal.
   ["semi", A(9)],
   // 10: It does make a closer game, though. When these AI models had Texas beating Boise State, it was by 13 points on average. Beating Alabama, about 7. In the real game, Texas beat Boise State by 26.
-  ["closer", A(10)], ["margin", W(10, "when") - 2], ["real", W(10, "in") - 2],
+  ["closer", A(10)], ["mDesk", W(10, "when") - 2], ["margin", Wn(10, "it", 2) - 2], ["real", W(10, "in") - 2],
   // 11: And the champion? Georgia, in all 12. The same Georgia that already beat Alabama in October.
-  ["smart", A(11)], ["champ", W(11, "in") - 4], ["oct", W(11, "same") - 4],
+  ["smart", A(11)], ["oct", W(11, "same") - 4],
   // 12: So, did Boise State take Alabama's spot? Not exactly. USC was ranked 1 place higher, so Alabama wasn't even next in line.
   ["spot", A(12)], ["usc", W(12, "usc") - 2], ["rank", W(12, "ranked") - 2],
   // 13: Who would you rather see in that game: Alabama, or Boise State? Next, we give the spot to USC.
@@ -59,7 +59,8 @@ const SPECS: Record<string, Spec> = {
   sTries: (s, f) => BR(s, f, TRIES, 1, Wn(1, "3", 1)),
 
   gBoth: (s, f) => COACHES(s, f, [DEBOER, "set"], [SARK, "set"], 1, W(2, "texas")),
-  gCount: (s, f) => BR(s, f, R1(f >= W(2, "9") ? 4 : f >= Wn(2, "with", 2) ? 3 : 2), -1, W(2, "9")),
+  gCount: (s, f) => BR(s, f, R1(f >= W(2, "12") ? 2 : 1), -1, W(2, "12")),
+  gNow: (s, f) => SCREEN(s, f, SB(R1(f >= W(2, "9") ? 4 : 3)), W(2, "9")),
 
   claude: (s, f) => HOST(s, f, "ai:claude", "set", -1, W(3, "every")),
   cLoss: (s, f) => BR(s, f, LOSSES(n(f, W(3, "georgia"), W(3, "tennessee"), W(3, "auburn"))), 1, W(3, "georgia")),
@@ -78,6 +79,7 @@ const SPECS: Record<string, Spec> = {
   pQuote: (s, f) => SCREEN(s, f, SB(GPTQ), W(6, "scoring")),
   pRecs: (s, f) => BR(s, f, RECS, -1, W(6, "too")),
 
+  how: (s, f) => HOST(s, f, "ai:gpt", "set", 1, W(7, "sure")),
   sure: (s, f) => BR(s, f, SURE(n(f, W(7, "54"), W(7, "53"), W(7, "52"))), 1, W(7, "54")),
   flip: (s, f) => HOST(s, f, "ai:gpt", "dazed", -1, W(7, "coin")),
 
@@ -88,11 +90,11 @@ const SPECS: Record<string, Spec> = {
   semi: (s, f) => SCREEN(s, f, SB(SEMIS), W(9, "never")),
 
   closer: (s, f) => COACH(s, f, SARK, -6, "stern", 1, W(10, "closer")),
+  mDesk: (s, f) => DESK(s, f, { "ai:claude": "smile", "ai:gpt": "set", "ai:grok": "set", "ai:gemini": "smile" }, -1, W(10, "ai")),
   margin: (s, f) => BR(s, f, MARGIN(f >= W(10, "7") ? 2 : 1), -1, W(10, "7")),
   real: (s, f) => SCREEN(s, f, SB(REAL), W(10, "26")),
 
   smart: (s, f) => COACH(s, f, SMART, 6, "grin", 1, W(11, "georgia")),
-  champ: (s, f) => BR(s, f, CHAMP, 1, W(11, "12")),
   oct: (s, f) => SCREEN(s, f, SB(OCT), W(11, "beat")),
 
   spot: (s, f) => COACHES(s, f, [DEBOER, "stern"], [DANIELSON, "stern"], 1, W(12, "not")),
@@ -122,7 +124,7 @@ export const ITEMS = (): Item[] => ([
   { key: "p-sc", kind: "pill", text: "27-24", sub: "Alabama, says GPT", f0: W(6, "27"), f1: B("pBama"), y: 24.5, size: 104 },
   { key: "f-flip", kind: "stamp", text: "COIN FLIP", f0: W(7, "coin"), f1: B("flip"), y: 25, rot: -4, bg: "#e0a020", fg: "#120c16", size: 120 },
   { key: "r-game", kind: "pill", text: "ROSE BOWL", sub: "GPT's bracket", f0: W(8, "rose"), f1: B("rBoth"), y: 25.5, size: 84 },
-  { key: "sm-ga", kind: "pill", text: "GEORGIA", sub: "every AI's champion", f0: W(11, "georgia"), f1: B("smart"), y: 24.5, size: 96 },
+  { key: "sm-ga", kind: "pill", text: "12 OF 12", sub: "Georgia wins it all", f0: W(11, "georgia"), f1: B("smart"), y: 24.5, size: 96 },
   { key: "sp-no", kind: "stamp", text: "NOT EXACTLY", f0: W(12, "not"), f1: B("spot"), y: 25, rot: -4, bg: "#e0a020", fg: "#120c16", size: 110 },
   { key: "w-q", kind: "pill", text: "ALABAMA OR BOISE?", sub: "who should get the game?", f0: W(13, "alabama"), f1: B("who"), y: 25.5, size: 72 },
   { key: "n-usc", kind: "pill", text: "USC", sub: "next", f0: W(13, "usc"), f1: B("next"), y: 24.5, size: 104 },
