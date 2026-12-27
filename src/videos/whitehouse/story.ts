@@ -62,6 +62,7 @@ export type St3 = {
   light: Light; set: SetKey; flatSun?: boolean; cam: Cam; dof?: number; focus?: V3; closeup?: boolean; shadowR?: number; sun?: V3;
   people?: Person3[]; subjects?: [string, V3, number][]; house?: House; grips?: V3[]; wholes?: [string, V3, V3][]; lampAt?: V3;
   fg?: Fg[]; likeOk?: string[]; crop?: string[];
+  /** the shell without its front wall and portico (the camera stands back there) */ noFront?: boolean;
 };
 
 // ---------------- helpers ----------------
@@ -186,24 +187,30 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("worker3", Dr, "grin", 0, { side: { phase: 0, mirror: true, stand: true }, air: true })],
       fg: [{ kind: "dozer", p: add(D, 0, 0.01 * Math.sin(f * 1.7), 0) }, { kind: "rubble", w: 1, p: add(D, -1.75, 0, -0.1), s: 0.8 }, ...[0, 1, 2].map((k) => ({ kind: "smoke", p: add(D, -0.45 + 0.1 * k + 0.02 * ((f + k * 9) % 27), 1.65 + 0.022 * ((f + k * 9) % 27), -0.2), s: 0.09 + 0.004 * ((f + k * 9) % 27) }) as Fg)],
       subjects: [["the bulldozer", add(D, 0, 0.8, -0.6), 1.2], ["the driver", head(Dr), 0.4]] }); },
-  // To avoid cutting a bigger door, they took it apart: the blade goes in through an ordinary doorway
-  door: (s, f) => { const u = u01(s, f), z = 4.9 + 0.5 * smooth(u), A = Sh(0.66, 0, z), C = Sh(-0.66, 0, z), bl = Sh(0, 0.92, z - 0.14);
-    return shell({ focus: bl, cam: sc([0, 2.0, 0.6], [0, 1.2, 6], 60),
-      people: [P("worker", A, "set", -0.5, { heading: PI, hw: [add(bl, 0.5, 0, 0)], skinHands: true }), P("worker2", C, "set", 0.5, { heading: PI, hw: [add(bl, -0.5, 0, 0)], skinHands: true })],
-      fg: [{ kind: "blade", p: bl }, { kind: "doorwall", p: Sh(0, 0, 6.2) }],
-      subjects: [["the blade", bl, 0.5], ["the doorway", Sh(0, 1.9, 6.2), 0.6]] }); },
+  // To avoid cutting a bigger door, they took it apart: the dozer lies in pieces (body, tracks) by an ordinary doorway, far
+  // wider than it; a workman backs the blade through the opening
+  door: (s, f) => { const u = u01(s, f), z = 5.5 + 0.55 * smooth(u), dx = -0.62, A = Sh(dx, 0, z), bl = Sh(dx, 0.93, z - 0.24);
+    return shell({ noFront: true, focus: bl, cam: mv(sc([0, 3.2, -1.5], [0, 0.95, 5.3], 54), sc([0, 3.1, -1.2], [0, 0.95, 5.35], 54), u),
+      people: [P("worker", A, "set", 0, { heading: PI, hw: [add(bl, 0.42, 0.3, 0.02), add(bl, -0.42, 0.3, 0.02)] })],
+      fg: [{ kind: "doorwall", p: Sh(dx, 0, 6.2) }, { kind: "dzblade", p: bl }, { kind: "dzbody", p: Sh(0.78, 0, 5.2), yaw: 0.14 },
+        { kind: "dztrack", p: Sh(0.45, 0, 3.8), yaw: -0.12, s: 0.82 }, { kind: "dztrack", p: Sh(-0.55, 0, 3.0), yaw: 0.3, s: 0.72 },
+        { kind: "wrench", p: Sh(0.3, 0.05, 2.35), tilt: -1.57, roll: 1.1, s: 1.5 }, { kind: "wrench", p: Sh(-0.05, 0.05, 2.15), tilt: -1.57, roll: -0.7, s: 1.2 }],
+      subjects: [["the blade", bl, 0.5], ["the doorway", Sh(dx, 1.8, 6.2), 0.6], ["the dozer's body", Sh(0.78, 0.6, 5.2), 0.9]] }); },
   // and rebuilt it indoors: the blade is bolted back on, inside
   build: (s, f) => { const u = u01(s, f), D = Sh(0.25, 0, 6.6), off = 0.5 * (1 - smooth(u * 1.6)), bl = add(D, -1.3 - off, 0.42, 0), A = Sh(0.25 - 0.55, 0, 7.45), C = Sh(0.25 + 1.35, 0, 6.3), wr = add(C, -0.42, 0.95 + 0.05 * Math.sin(f * 0.6), -0.2);
     return shell({ focus: add(D, -0.3, 0.9, 0), cam: mv(sc([-3.0, 3.9, 0.7], [0.2, 0.8, 6.8], 54), sc([-2.8, 3.7, 1.1], [0.2, 0.8, 6.8], 54), u),
       people: [P("worker", A, "set", 0.4, { heading: PI }), P("worker2", C, "smile", -0.6, { heading: PI + 0.4, hw: [wr], skinHands: true })],
       fg: [{ kind: "dozerpart", p: D }, { kind: "blade", p: bl, yaw: PI / 2, s: 1.4 }, { kind: "wrench", p: wr, roll: 1.3 + 0.3 * Math.sin(f * 0.6) }],
       subjects: [["the half-built bulldozer", add(D, -0.4, 0.8, -0.6), 1.2], ["the fitter", head(C), 0.4]] }); },
-  // They dug new basements and raised a skeleton of steel: men down in the pit; red columns and beams climb behind them
-  dig: (s, f) => { const u = u01(s, f), A = Sh(0.6, 0, 6.3), C = Sh(-0.6, 0, 6.5), j = Math.sin((f - s.a) * 0.4), ha = add(A, -0.2, 1.05 + 0.18 * j, -0.3), hb = add(C, 0.2, 1.05 - 0.18 * j, -0.3);
-    const go = wordAt(15, "raised") - 6, w = f < go ? 0 : 10 * Math.round(clamp01((f - go) / 34) * 10);
-    return shell({ focus: head(A), cam: mv(sc([0, 3.2, 0.9], [0, 1.35, 6.6], 54), sc([0.3, 3.1, 0.7], [0, 1.55, 6.6], 56), u),
+  // They dug new basements and raised a skeleton of steel: men down in the pit; three storeys of red-oxide I-beams climb
+  // behind them, above the old walls (seen from where the front wall was, so the whole frame fits under the label)
+  dig: (s, f) => { const u = u01(s, f), A = Sh(0.7, 0, 1.7), C = Sh(-0.7, 0, 1.9), j = Math.sin((f - s.a) * 0.4), ha = add(A, -0.2, 1.05 + 0.18 * j, -0.3), hb = add(C, 0.2, 1.05 - 0.18 * j, -0.3);
+    const go = wordAt(15, "raised") - 14, w = f < go ? 0 : 10 * Math.round(clamp01((f - go) / 24) * 10);
+    return shell({ noFront: true, focus: head(A), cam: mv(sc([0, 1.0, -5.6], [0, 3.05, 7], 66), sc([0.3, 1.0, -5.3], [0, 3.05, 7], 66), u),
       people: [P("worker", A, "set", -0.5, { heading: PI + 0.3, hw: [ha], skinHands: true }), P("worker2", C, "set", 0.5, { heading: PI - 0.3, hw: [hb], skinHands: true })],
-      fg: [{ kind: "pit", p: Sh(0, 0, 6.0) }, { kind: "shovel", p: add(ha, 0, -0.04, -0.05), roll: 0.45 + 0.2 * j }, { kind: "shovel", p: add(hb, 0, -0.04, -0.05), roll: -0.45 + 0.2 * j }, ...(w ? [{ kind: "frame", w, p: Sh(0, 0, 8.0), s: 0.7 }] : [])],
+      fg: [{ kind: "pit", p: Sh(0, 0, 1.4) }, { kind: "shovel", p: add(ha, 0, -0.04, -0.05), roll: 0.45 + 0.2 * j }, { kind: "shovel", p: add(hb, 0, -0.04, -0.05), roll: -0.45 + 0.2 * j },
+        { kind: "heap", w: 1, p: Sh(-0.95, 0, -0.5), s: 0.8 }, { kind: "heap", w: 2, p: Sh(0.8, 0, -1.3), s: 0.7 },
+        ...(w ? [{ kind: "frame", w, p: Sh(0, 0, 6.9), s: 1.2 }] : [])],
       subjects: [["the diggers", head(A), 0.4], ["the other digger", head(C), 0.4]] }); },
   // Old scraps of the house were offered to the public: a worker hands a woman a brick
   souvenir: (s, f) => { const u = u01(s, f), A = Rm(100 + 0.47, 0, 0.75), C = Rm(100 - 0.45, 0, 0.75), br = Rm(100 + 0.2 - 0.38 * smooth(u * 1.5), 1.14, 0.4);
