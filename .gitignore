@@ -2,3 +2,6 @@ node_modules/
 out/
 .scratch/
 .sync/
+
+# Python bytecode from local runs of the experiment scripts
+experiments/**/__pycache__/

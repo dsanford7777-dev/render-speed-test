@@ -1,0 +1,48 @@
+{
+ "teams": [
+  {
+   "name": "2026 Utah",
+   "offense": {
+    "label": "2026 Utah offense",
+    "rating": 11.1,
+    "run_share": 0.559
+   },
+   "defense": {
+    "label": "2026 Utah defense",
+    "rating": 7.3
+   },
+   "special": {
+    "label": "2026 Utah special teams",
+    "rating": 0.3
+   },
+   "staff": {
+    "label": "2026 Utah staff (Morgan Scalley)",
+    "rating": 11.5,
+    "run_share": 0.559,
+    "plays_per_game": 71.7
+   }
+  },
+  {
+   "name": "2026 Miami",
+   "offense": {
+    "label": "2026 Miami offense",
+    "rating": 14.3,
+    "run_share": 0.503
+   },
+   "defense": {
+    "label": "2026 Miami defense",
+    "rating": 7.4
+   },
+   "special": {
+    "label": "2026 Miami special teams",
+    "rating": 1.6
+   },
+   "staff": {
+    "label": "2026 Miami staff (Mario Cristobal)",
+    "rating": 13.2,
+    "run_share": 0.503,
+    "plays_per_game": 71.2
+   }
+  }
+ ]
+}

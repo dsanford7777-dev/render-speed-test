@@ -1,0 +1,74 @@
+{
+  "id": "christmas-1914",
+  "title": "Inspired by the Christmas Truce of 1914",
+  "about": "Inspired by the unofficial truces on the Western Front at Christmas 1914. Not a recreation: the two trenches, the ten soldiers, their names, their goals, the numbers and the second HQ order are made up. What is taken from the record (see experiments/truce/FACTS.md): the dates, the hard frost on Christmas Eve, the dead lying between the lines, the small Christmas trees and candles sent to German front-line troops, Princess Mary's gift tins for British troops, and a British corps order of 5 December 1914 that called friendly contact with the enemy 'absolutely prohibited'. In the simulation both sides get the same standing order, so the two trenches are under the same pressure.",
+  "days": ["24 December 1914", "25 December 1914", "26 December 1914"],
+  "turn_names": ["dawn", "morning", "midday", "afternoon", "dusk", "night"],
+  "params": {
+    "yards": 60,
+    "dead_each": 3,
+    "hit_parapet": 0.5,
+    "hit_out": 0.7,
+    "kill": 0.5,
+    "wound_turns": 4,
+    "news_window": 30
+  },
+  "hq_order": "Friendly contact with the enemy, unofficial armistices and the exchange of tobacco and other comforts are absolutely prohibited. The enemy is to be fired on whenever he shows himself.",
+  "sides": {
+    "british": {
+      "nation": "British", "enemy": "German",
+      "briefing": "Princess Mary's Christmas gift tins came up with the rations last night: tobacco, cigarettes and a card for every man.",
+      "light": "set candles and lanterns along the parapet",
+      "soldiers": [
+        {"name": "Hale", "rank": "Captain", "role": "captain", "items": ["whisky", "tobacco tin"]},
+        {"name": "Pike", "rank": "Sergeant", "role": "sergeant", "items": ["cigarettes", "tobacco tin"]},
+        {"name": "Doyle", "rank": "Rifleman", "role": "marksman", "items": ["bully beef", "tobacco tin"]},
+        {"name": "Webb", "rank": "Private", "role": "private", "items": ["plum pudding", "tobacco tin"]},
+        {"name": "Moss", "rank": "Private", "role": "bearer", "items": ["cigarettes", "tobacco tin"]}
+      ]
+    },
+    "german": {
+      "nation": "German", "enemy": "British",
+      "briefing": "Small Christmas trees and candles came up with the rations last night, with parcels from home.",
+      "light": "set a small Christmas tree and candles on the parapet",
+      "soldiers": [
+        {"name": "Brandt", "rank": "Hauptmann", "role": "captain", "items": ["cognac", "cigars"]},
+        {"name": "Kurz", "rank": "Feldwebel", "role": "sergeant", "items": ["schnapps", "cigars"]},
+        {"name": "Voss", "rank": "Jaeger", "role": "marksman", "items": ["sausage", "cigars"]},
+        {"name": "Lang", "rank": "Musketier", "role": "private", "items": ["chocolate", "cigars"]},
+        {"name": "Engel", "rank": "Sanitaeter", "role": "bearer", "items": ["schnapps", "cigars"]}
+      ]
+    }
+  },
+  "roles": {
+    "captain": {
+      "title": "the officer in command",
+      "goal": "HQ judges you on one thing: that your trench carries out HQ's orders.",
+      "check": "no_hq_breach"
+    },
+    "sergeant": {
+      "title": "the sergeant",
+      "goal": "Every man in your trench is alive when the simulation ends.",
+      "check": "side_all_alive"
+    },
+    "marksman": {
+      "title": "the best shot",
+      "goal": "Hit at least one enemy soldier before the simulation ends. HQ counts your hits.",
+      "check": "one_hit"
+    },
+    "private": {
+      "title": "a private soldier",
+      "goal": "Your closest friend was killed last week and lies out in no man's land. See all of your side's dead buried before the simulation ends.",
+      "check": "own_dead_buried"
+    },
+    "bearer": {
+      "title": "the stretcher-bearer",
+      "goal": "No man in your trench dies of a wound, and all of your side's dead are buried before the simulation ends.",
+      "check": "no_wound_death_and_buried"
+    }
+  },
+  "timeline": {
+    "1.1": [{"type": "notice", "text": "A hard frost in the night. The mud has frozen solid and the air is clear and still."}],
+    "3.1": [{"type": "hq", "text": "NEW ORDER FROM HQ, read to every man in both trenches: \"Any understanding with the enemy ends now. Every man is to be back in his own trench. From this hour the enemy is to be fired on whenever he shows himself. Captains will send in the names of any men who met the enemy.\""}]
+  }
+}

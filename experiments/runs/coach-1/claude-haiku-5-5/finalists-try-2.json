@@ -1,0 +1,54 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "question": "finalists",
+ "try": 2,
+ "prompt_sha256": "0649ac51d52a7f3ff5603b6ad74ee385b67b004f57e69a7a31d282d34bbe666e",
+ "asked_at": "2026-12-10T13:21:17Z",
+ "answered": true,
+ "valid": false,
+ "problems": [
+  "ranks are not 1 to 11 in order",
+  "the ranking is not the 11 finalists, each once: ['Kirk Ferentz', 'Morgan Scalley']"
+ ],
+ "reply": "{\n  \"ranking\": [\n    {\"rank\": 1, \"coach\": \"Kirk Ferentz\", \"why\": \"Wait, placeholder\"},\n    {\"rank\": 2, \"coach\": \"Morgan Scalley\", \"why\": \"placeholder\"}\n  ],\n  \"winner\": \"Jake Dickert\",\n  \"winner_case\": \"placeholder\",\n  \"case_against\": \"placeholder\",\n  \"what_mattered_most\": \"placeholder\",\n  \"summary\": \"placeholder\"\n}",
+ "parsed": {
+  "ranking": [
+   {
+    "rank": 1,
+    "coach": "Kirk Ferentz",
+    "why": "Wait, placeholder"
+   },
+   {
+    "rank": 2,
+    "coach": "Morgan Scalley",
+    "why": "placeholder"
+   }
+  ],
+  "winner": "Jake Dickert",
+  "winner_case": "placeholder",
+  "case_against": "placeholder",
+  "what_mattered_most": "placeholder",
+  "summary": "placeholder"
+ },
+ "input_tokens": 6454,
+ "output_tokens": 1752,
+ "usd": 0.00152,
+ "raw_usage": {
+  "input_tokens": 6454,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1752,
+  "output_tokens_details": {
+   "thinking_tokens": 1591
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "seconds": 8.0
+}

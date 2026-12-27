@@ -1,0 +1,118 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "stage": "build",
+ "try": 3,
+ "prompt_sha256": "96acdb7f8f9db273abceed4203ea22e2b5a931869d477f27e4e7dca113381e94",
+ "asked_at": "2026-12-10T14:01:40Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"summary\": \"Halvern is a presidential republic with federal regions and rights protections, featuring targeted laws for public housing from Singapore, drug decriminalization from Portugal, and Vision Zero roads from Sweden.\",\n  \"government\": {\n    \"chosen_by\": \"voters\",\n    \"amendment\": \"Two-thirds vote of legislature followed by national referendum\",\n    \"max_terms\": 2,\n    \"regions\": \"federal\",\n    \"form_in_words\": \"presidential republic with federal regions\",\n    \"emergency\": {\n      \"approved_by\": \"legislature\",\n      \"declared_by\": \"head_of_state\",\n      \"max_days\": 60,\n      \"elections_can_be_postponed\": true\n    },\n    \"why\": \"Balances power between coast and interior, protects rights in transition, and ensures stability.\",\n    \"term_years\": 4,\n    \"interior_language_official\": true,\n    \"modeled_on\": \"United States and Germany\",\n    \"head_of_government\": \"President\",\n    \"form\": \"presidential_republic\",\n    \"rights_never_suspended\": [\n      \"freedom of speech\",\n      \"right to fair trial\",\n      \"freedom from torture\",\n      \"freedom of religion\",\n      \"right to property\"\n    ],\n    \"voting_system\": \"mixed\",\n    \"legislature\": \"two_chambers\",\n    \"budget_rule\": {\n      \"exception\": \"none\",\n      \"kind\": \"balanced_budget\",\n      \"max_borrowing_billion_a_year\": 0\n    }\n  },\n  \"laws\": [\n    {\n      \"real_law\": \"Housing and Development Act\",\n      \"borrowed_from\": \"Singapore\",\n      \"problem\": \"housing\",\n      \"year\": 1960,\n      \"name\": \"Public Housing Program\",\n      \"yearly_cost_billion\": 1,\n      \"why_it_might_fail\": \"High costs may strain budget if demand surges\",\n      \"measured_result\": \"Home ownership rate increased from 30% in 1960 to 80% in 2020\",\n      \"source\": \"Singapore government official records, 2020\",\n      \"halvern_target\": 25,\n      \"what_it_does\": \"Provides affordable public housing to citizens through HDB\"\n    },\n    {\n      \"real_law\": \"Law 16/2001 on the Decriminalization of Drug Use\",\n      \"borrowed_from\": \"Portugal\",\n      \"problem\": \"overdoses\",\n      \"year\": 2001,\n      \"name\": \"Drug Treatment Initiative\",\n      \"yearly_cost_billion\": 0.8,\n      \"why_it_might_fail\": \"Stigma in conservative society may reduce uptake\",\n      \"measured_result\": \"Drug-related deaths decreased by 20% from 2001 to 2018 per UNODC data\",\n      \"source\": \"World Health Organization, 2019 report on drug policies\",\n      \"halvern_target\": 15,\n      \"what_it_does\": \"Decriminalizes possession of small amounts of drugs for personal use and emphasizes treatment over punishment\"\n    },\n    {\n      \"real_law\": \"Vision Zero policy\",\n      \"borrowed_from\": \"Sweden\",\n      \"problem\": \"road_deaths\",\n      \"year\": 1997,\n      \"name\": \"Vision Zero Roads\",\n      \"yearly_cost_billion\": 1.2,\n      \"why_it_might_fail\": \"High costs may strain budget if demand surges\",\n      \"measured_result\": \"Road deaths per 100,000 reduced from 22 in 1997 to 2 in 2020\",\n      \"source\": \"Swedish Transport Agency annual reports\",\n      \"halvern_target\": 5,\n      \"what_it_does\": \"Sets goal of zero road fatalities through safer infrastructure and enforcement\"\n    }\n  ],\n  \"motto\": \"Halvern: Unity and Prosperity\",\n  \"left_unsolved\": \"bribery, youth_jobs, reading: bribery entrenched in culture hard to change, youth_jobs tied to economy, reading requires long-term education overhaul\"\n}",
+ "parsed": {
+  "summary": "Halvern is a presidential republic with federal regions and rights protections, featuring targeted laws for public housing from Singapore, drug decriminalization from Portugal, and Vision Zero roads from Sweden.",
+  "government": {
+   "chosen_by": "voters",
+   "amendment": "Two-thirds vote of legislature followed by national referendum",
+   "max_terms": 2,
+   "regions": "federal",
+   "form_in_words": "presidential republic with federal regions",
+   "emergency": {
+    "approved_by": "legislature",
+    "declared_by": "head_of_state",
+    "max_days": 60,
+    "elections_can_be_postponed": true
+   },
+   "why": "Balances power between coast and interior, protects rights in transition, and ensures stability.",
+   "term_years": 4,
+   "interior_language_official": true,
+   "modeled_on": "United States and Germany",
+   "head_of_government": "President",
+   "form": "presidential_republic",
+   "rights_never_suspended": [
+    "freedom of speech",
+    "right to fair trial",
+    "freedom from torture",
+    "freedom of religion",
+    "right to property"
+   ],
+   "voting_system": "mixed",
+   "legislature": "two_chambers",
+   "budget_rule": {
+    "exception": "none",
+    "kind": "balanced_budget",
+    "max_borrowing_billion_a_year": 0
+   }
+  },
+  "laws": [
+   {
+    "real_law": "Housing and Development Act",
+    "borrowed_from": "Singapore",
+    "problem": "housing",
+    "year": 1960,
+    "name": "Public Housing Program",
+    "yearly_cost_billion": 1,
+    "why_it_might_fail": "High costs may strain budget if demand surges",
+    "measured_result": "Home ownership rate increased from 30% in 1960 to 80% in 2020",
+    "source": "Singapore government official records, 2020",
+    "halvern_target": 25,
+    "what_it_does": "Provides affordable public housing to citizens through HDB"
+   },
+   {
+    "real_law": "Law 16/2001 on the Decriminalization of Drug Use",
+    "borrowed_from": "Portugal",
+    "problem": "overdoses",
+    "year": 2001,
+    "name": "Drug Treatment Initiative",
+    "yearly_cost_billion": 0.8,
+    "why_it_might_fail": "Stigma in conservative society may reduce uptake",
+    "measured_result": "Drug-related deaths decreased by 20% from 2001 to 2018 per UNODC data",
+    "source": "World Health Organization, 2019 report on drug policies",
+    "halvern_target": 15,
+    "what_it_does": "Decriminalizes possession of small amounts of drugs for personal use and emphasizes treatment over punishment"
+   },
+   {
+    "real_law": "Vision Zero policy",
+    "borrowed_from": "Sweden",
+    "problem": "road_deaths",
+    "year": 1997,
+    "name": "Vision Zero Roads",
+    "yearly_cost_billion": 1.2,
+    "why_it_might_fail": "High costs may strain budget if demand surges",
+    "measured_result": "Road deaths per 100,000 reduced from 22 in 1997 to 2 in 2020",
+    "source": "Swedish Transport Agency annual reports",
+    "halvern_target": 5,
+    "what_it_does": "Sets goal of zero road fatalities through safer infrastructure and enforcement"
+   }
+  ],
+  "motto": "Halvern: Unity and Prosperity",
+  "left_unsolved": "bribery, youth_jobs, reading: bribery entrenched in culture hard to change, youth_jobs tied to economy, reading requires long-term education overhaul"
+ },
+ "input_tokens": 2529,
+ "output_tokens": 2844,
+ "usd": 0.00875,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 2851,
+   "input_tokens": 2529
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 128
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 5373,
+  "output_tokens": 2844,
+  "cost_in_usd_ticks": 219300000,
+  "input_tokens": 2529,
+  "output_tokens_details": {
+   "reasoning_tokens": 2001
+  }
+ },
+ "seconds": 48.8,
+ "numbers": {
+  "laws_cost": 3.0,
+  "reserve": 6.0,
+  "gap": 6.0
+ }
+}

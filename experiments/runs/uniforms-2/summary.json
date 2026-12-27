@@ -1,0 +1,888 @@
+{
+ "experiment": "iconic-uniforms",
+ "format": "uniforms",
+ "judges": [
+  "claude-haiku-5-5",
+  "gpt-6-1-terra",
+  "grok-4-7",
+  "gemini-4-hydrogen"
+ ],
+ "season": "uniforms-12-real",
+ "tries": 3,
+ "dry_run": false,
+ "usd_total": 0.1681,
+ "answers": [
+  {
+   "round": "names",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "ranking": [
+    "Michigan",
+    "Notre Dame",
+    "Nebraska",
+    "Ohio State",
+    "Oklahoma",
+    "Alabama",
+    "USC",
+    "Texas",
+    "Georgia",
+    "LSU",
+    "Penn State",
+    "Tennessee"
+   ],
+   "recognized": null,
+   "overrated": "Alabama"
+  },
+  {
+   "round": "names",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "ranking": [
+    "Michigan",
+    "Alabama",
+    "Texas",
+    "USC",
+    "Penn State",
+    "Nebraska",
+    "Tennessee",
+    "Oklahoma",
+    "Ohio State",
+    "Georgia",
+    "Notre Dame",
+    "LSU"
+   ],
+   "recognized": null,
+   "overrated": "Notre Dame"
+  },
+  {
+   "round": "names",
+   "model": "grok-4-7",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "ranking": [
+    "Notre Dame",
+    "Michigan",
+    "Ohio State",
+    "Alabama",
+    "Georgia",
+    "LSU",
+    "Penn State",
+    "Nebraska",
+    "Oklahoma",
+    "Texas",
+    "Tennessee",
+    "USC"
+   ],
+   "recognized": null,
+   "overrated": "USC"
+  },
+  {
+   "round": "names",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "ranking": [
+    "Michigan",
+    "Notre Dame",
+    "Texas",
+    "USC",
+    "Ohio State",
+    "LSU",
+    "Georgia",
+    "Alabama",
+    "Tennessee",
+    "Penn State",
+    "Oklahoma",
+    "Nebraska"
+   ],
+   "recognized": null,
+   "overrated": "Penn State"
+  },
+  {
+   "round": "names",
+   "model": "claude-haiku-5-5",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "ranking": [
+    "Michigan",
+    "Notre Dame",
+    "Ohio State",
+    "Alabama",
+    "Nebraska",
+    "Texas",
+    "Georgia",
+    "USC",
+    "Tennessee",
+    "Penn State",
+    "Oklahoma",
+    "LSU"
+   ],
+   "recognized": null,
+   "overrated": "Alabama"
+  },
+  {
+   "round": "names",
+   "model": "gpt-6-1-terra",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "ranking": [
+    "Michigan",
+    "USC",
+    "Alabama",
+    "Penn State",
+    "Notre Dame",
+    "Texas",
+    "Ohio State",
+    "LSU",
+    "Nebraska",
+    "Oklahoma",
+    "Tennessee",
+    "Georgia"
+   ],
+   "recognized": null,
+   "overrated": "Oklahoma"
+  },
+  {
+   "round": "names",
+   "model": "grok-4-7",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "ranking": [
+    "Notre Dame",
+    "Alabama",
+    "Michigan",
+    "Penn State",
+    "Ohio State",
+    "LSU",
+    "Tennessee",
+    "Nebraska",
+    "Oklahoma",
+    "Georgia",
+    "Texas",
+    "USC"
+   ],
+   "recognized": null,
+   "overrated": "USC"
+  },
+  {
+   "round": "names",
+   "model": "gemini-4-hydrogen",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "ranking": [
+    "Michigan",
+    "Notre Dame",
+    "Penn State",
+    "Ohio State",
+    "USC",
+    "Alabama",
+    "Texas",
+    "LSU",
+    "Georgia",
+    "Tennessee",
+    "Oklahoma",
+    "Nebraska"
+   ],
+   "recognized": null,
+   "overrated": "Alabama"
+  },
+  {
+   "round": "names",
+   "model": "claude-haiku-5-5",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "ranking": [
+    "Michigan",
+    "Notre Dame",
+    "Texas",
+    "Ohio State",
+    "Alabama",
+    "Nebraska",
+    "USC",
+    "Oklahoma",
+    "Penn State",
+    "Georgia",
+    "LSU",
+    "Tennessee"
+   ],
+   "recognized": null,
+   "overrated": "Alabama"
+  },
+  {
+   "round": "names",
+   "model": "gpt-6-1-terra",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "ranking": [
+    "Michigan",
+    "USC",
+    "Texas",
+    "Penn State",
+    "Notre Dame",
+    "Tennessee",
+    "Ohio State",
+    "Georgia",
+    "Nebraska",
+    "LSU",
+    "Oklahoma",
+    "Alabama"
+   ],
+   "recognized": null,
+   "overrated": "Alabama"
+  },
+  {
+   "round": "names",
+   "model": "grok-4-7",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "ranking": [
+    "Notre Dame",
+    "Penn State",
+    "Texas",
+    "Oklahoma",
+    "Alabama",
+    "Michigan",
+    "Georgia",
+    "Ohio State",
+    "LSU",
+    "Tennessee",
+    "USC",
+    "Nebraska"
+   ],
+   "recognized": null,
+   "overrated": "USC"
+  },
+  {
+   "round": "names",
+   "model": "gemini-4-hydrogen",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "ranking": [
+    "Michigan",
+    "Penn State",
+    "Notre Dame",
+    "USC",
+    "Ohio State",
+    "Texas",
+    "LSU",
+    "Georgia",
+    "Tennessee",
+    "Alabama",
+    "Nebraska",
+    "Oklahoma"
+   ],
+   "recognized": null,
+   "overrated": "Alabama"
+  },
+  {
+   "round": "photos",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "ranking": [
+    "Michigan",
+    "Notre Dame",
+    "Ohio State",
+    "Alabama",
+    "Penn State",
+    "Nebraska",
+    "Oklahoma",
+    "Texas",
+    "Georgia",
+    "USC",
+    "Tennessee",
+    "LSU"
+   ],
+   "recognized": null,
+   "overrated": "Alabama"
+  },
+  {
+   "round": "photos",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "ranking": [
+    "Michigan",
+    "USC",
+    "Alabama",
+    "Texas",
+    "Notre Dame",
+    "Ohio State",
+    "Oklahoma",
+    "LSU",
+    "Nebraska",
+    "Penn State",
+    "Georgia",
+    "Tennessee"
+   ],
+   "recognized": null,
+   "overrated": "Georgia"
+  },
+  {
+   "round": "photos",
+   "model": "grok-4-7",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "ranking": [
+    "Alabama",
+    "Notre Dame",
+    "Penn State",
+    "Ohio State",
+    "USC",
+    "Michigan",
+    "Georgia",
+    "Texas",
+    "Tennessee",
+    "Nebraska",
+    "Oklahoma",
+    "LSU"
+   ],
+   "recognized": null,
+   "overrated": "Oklahoma"
+  },
+  {
+   "round": "photos",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "ranking": [
+    "Michigan",
+    "Notre Dame",
+    "Ohio State",
+    "USC",
+    "Penn State",
+    "Texas",
+    "Alabama",
+    "LSU",
+    "Georgia",
+    "Oklahoma",
+    "Tennessee",
+    "Nebraska"
+   ],
+   "recognized": null,
+   "overrated": "Alabama"
+  },
+  {
+   "round": "photos",
+   "model": "claude-haiku-5-5",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "ranking": [
+    "Michigan",
+    "Ohio State",
+    "Notre Dame",
+    "Alabama",
+    "Texas",
+    "USC",
+    "Nebraska",
+    "Penn State",
+    "Tennessee",
+    "Oklahoma",
+    "Georgia",
+    "LSU"
+   ],
+   "recognized": null,
+   "overrated": "Notre Dame"
+  },
+  {
+   "round": "photos",
+   "model": "gpt-6-1-terra",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "ranking": [
+    "Michigan",
+    "USC",
+    "Notre Dame",
+    "Penn State",
+    "Alabama",
+    "Texas",
+    "Ohio State",
+    "LSU",
+    "Oklahoma",
+    "Georgia",
+    "Nebraska",
+    "Tennessee"
+   ],
+   "recognized": null,
+   "overrated": "Georgia"
+  },
+  {
+   "round": "photos",
+   "model": "grok-4-7",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "ranking": [
+    "Michigan",
+    "Texas",
+    "USC",
+    "Ohio State",
+    "Notre Dame",
+    "LSU",
+    "Penn State",
+    "Tennessee",
+    "Alabama",
+    "Oklahoma",
+    "Georgia",
+    "Nebraska"
+   ],
+   "recognized": null,
+   "overrated": "Alabama"
+  },
+  {
+   "round": "photos",
+   "model": "gemini-4-hydrogen",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "ranking": [
+    "Michigan",
+    "Notre Dame",
+    "USC",
+    "LSU",
+    "Texas",
+    "Ohio State",
+    "Alabama",
+    "Penn State",
+    "Georgia",
+    "Tennessee",
+    "Oklahoma",
+    "Nebraska"
+   ],
+   "recognized": null,
+   "overrated": "Penn State"
+  },
+  {
+   "round": "photos",
+   "model": "claude-haiku-5-5",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "ranking": [
+    "Oklahoma",
+    "Alabama",
+    "Michigan",
+    "Ohio State",
+    "Texas",
+    "Tennessee",
+    "Notre Dame",
+    "USC",
+    "Penn State",
+    "Georgia",
+    "Nebraska",
+    "LSU"
+   ],
+   "recognized": null,
+   "overrated": "Notre Dame"
+  },
+  {
+   "round": "photos",
+   "model": "gpt-6-1-terra",
+   "try": 3,
+   "valid": true,
+   "asks": 2,
+   "ranking": [
+    "Michigan",
+    "USC",
+    "Alabama",
+    "Texas",
+    "Notre Dame",
+    "Ohio State",
+    "Penn State",
+    "Oklahoma",
+    "Georgia",
+    "LSU",
+    "Tennessee",
+    "Nebraska"
+   ],
+   "recognized": null,
+   "overrated": "Penn State"
+  },
+  {
+   "round": "photos",
+   "model": "grok-4-7",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "ranking": [
+    "Notre Dame",
+    "Ohio State",
+    "Alabama",
+    "USC",
+    "LSU",
+    "Texas",
+    "Oklahoma",
+    "Penn State",
+    "Nebraska",
+    "Georgia",
+    "Tennessee",
+    "Michigan"
+   ],
+   "recognized": null,
+   "overrated": "Michigan"
+  },
+  {
+   "round": "photos",
+   "model": "gemini-4-hydrogen",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "ranking": [
+    "Michigan",
+    "Ohio State",
+    "Texas",
+    "Notre Dame",
+    "USC",
+    "LSU",
+    "Georgia",
+    "Penn State",
+    "Alabama",
+    "Oklahoma",
+    "Tennessee",
+    "Nebraska"
+   ],
+   "recognized": null,
+   "overrated": "Alabama"
+  }
+ ],
+ "points_names": [
+  {
+   "id": "Michigan",
+   "points": 47,
+   "firsts": 3,
+   "median": 1.0,
+   "places": [
+    1,
+    1,
+    2,
+    1
+   ]
+  },
+  {
+   "id": "Notre Dame",
+   "points": 36,
+   "firsts": 1,
+   "median": 2.0,
+   "places": [
+    2,
+    11,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "Alabama",
+   "points": 32,
+   "firsts": 0,
+   "median": 5.0,
+   "places": [
+    6,
+    2,
+    4,
+    8
+   ]
+  },
+  {
+   "id": "Ohio State",
+   "points": 31,
+   "firsts": 0,
+   "median": 4.5,
+   "places": [
+    4,
+    9,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "Texas",
+   "points": 28,
+   "firsts": 0,
+   "median": 5.5,
+   "places": [
+    8,
+    3,
+    10,
+    3
+   ]
+  },
+  {
+   "id": "USC",
+   "points": 25,
+   "firsts": 0,
+   "median": 5.5,
+   "places": [
+    7,
+    4,
+    12,
+    4
+   ]
+  },
+  {
+   "id": "Nebraska",
+   "points": 23,
+   "firsts": 0,
+   "median": 7.0,
+   "places": [
+    3,
+    6,
+    8,
+    12
+   ]
+  },
+  {
+   "id": "Georgia",
+   "points": 21,
+   "firsts": 0,
+   "median": 8.0,
+   "places": [
+    9,
+    10,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "Oklahoma",
+   "points": 19,
+   "firsts": 0,
+   "median": 8.5,
+   "places": [
+    5,
+    8,
+    9,
+    11
+   ]
+  },
+  {
+   "id": "Penn State",
+   "points": 19,
+   "firsts": 0,
+   "median": 8.5,
+   "places": [
+    11,
+    5,
+    7,
+    10
+   ]
+  },
+  {
+   "id": "LSU",
+   "points": 18,
+   "firsts": 0,
+   "median": 8.0,
+   "places": [
+    10,
+    12,
+    6,
+    6
+   ]
+  },
+  {
+   "id": "Tennessee",
+   "points": 13,
+   "firsts": 0,
+   "median": 10.0,
+   "places": [
+    12,
+    7,
+    11,
+    9
+   ]
+  }
+ ],
+ "average_place_names": {
+  "Michigan": 1.67,
+  "Ohio State": 5.33,
+  "Alabama": 5.58,
+  "Notre Dame": 3.08,
+  "Texas": 5.75,
+  "Oklahoma": 9.08,
+  "Penn State": 5.92,
+  "Nebraska": 8.42,
+  "Georgia": 8.5,
+  "USC": 6.5,
+  "Tennessee": 9.42,
+  "LSU": 8.75
+ },
+ "points_photos": [
+  {
+   "id": "Michigan",
+   "points": 43,
+   "firsts": 3,
+   "median": 1.0,
+   "places": [
+    1,
+    1,
+    6,
+    1
+   ]
+  },
+  {
+   "id": "Notre Dame",
+   "points": 41,
+   "firsts": 0,
+   "median": 2.0,
+   "places": [
+    2,
+    5,
+    2,
+    2
+   ]
+  },
+  {
+   "id": "Alabama",
+   "points": 37,
+   "firsts": 1,
+   "median": 3.5,
+   "places": [
+    4,
+    3,
+    1,
+    7
+   ]
+  },
+  {
+   "id": "Ohio State",
+   "points": 36,
+   "firsts": 0,
+   "median": 3.5,
+   "places": [
+    3,
+    6,
+    4,
+    3
+   ]
+  },
+  {
+   "id": "USC",
+   "points": 31,
+   "firsts": 0,
+   "median": 4.5,
+   "places": [
+    10,
+    2,
+    5,
+    4
+   ]
+  },
+  {
+   "id": "Penn State",
+   "points": 29,
+   "firsts": 0,
+   "median": 5.0,
+   "places": [
+    5,
+    10,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "Texas",
+   "points": 26,
+   "firsts": 0,
+   "median": 7.0,
+   "places": [
+    8,
+    4,
+    8,
+    6
+   ]
+  },
+  {
+   "id": "Oklahoma",
+   "points": 17,
+   "firsts": 0,
+   "median": 8.5,
+   "places": [
+    7,
+    7,
+    11,
+    10
+   ]
+  },
+  {
+   "id": "Georgia",
+   "points": 16,
+   "firsts": 0,
+   "median": 9.0,
+   "places": [
+    9,
+    11,
+    7,
+    9
+   ]
+  },
+  {
+   "id": "Nebraska",
+   "points": 15,
+   "firsts": 0,
+   "median": 9.5,
+   "places": [
+    6,
+    9,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "LSU",
+   "points": 12,
+   "firsts": 0,
+   "median": 10.0,
+   "places": [
+    12,
+    8,
+    12,
+    8
+   ]
+  },
+  {
+   "id": "Tennessee",
+   "points": 9,
+   "firsts": 0,
+   "median": 11.0,
+   "places": [
+    11,
+    12,
+    9,
+    11
+   ]
+  }
+ ],
+ "average_place_photos": {
+  "Michigan": 2.5,
+  "Ohio State": 4.08,
+  "Alabama": 4.75,
+  "Notre Dame": 3.42,
+  "Texas": 5.17,
+  "Oklahoma": 8.42,
+  "Penn State": 6.83,
+  "Nebraska": 10.25,
+  "Georgia": 9.42,
+  "USC": 4.5,
+  "Tennessee": 10.08,
+  "LSU": 8.58
+ }
+}

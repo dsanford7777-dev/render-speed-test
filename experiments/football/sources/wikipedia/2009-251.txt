@@ -1,0 +1,1869 @@
+{{short description|American college football season}}
+{{Use mdy dates|date=August 2023}}
+{{Use American English|date=February 2026}}
+{{Infobox NCAA team season
+  |year=2009
+  |team=Texas Longhorns
+  |image=Texas Longhorns logo.svg
+  |image_size=150
+  |conference=Big 12 Conference
+  |division=South
+  |short_conf=Big 12
+  |CoachRank= 2
+  |APRank= 2
+  |record=13–1
+  |conf_record=8–0
+  |head_coach=[[Mack Brown]]
+  |hc_year=12th
+  |off_coach=[[Greg Davis (American football coach)|Greg Davis]]
+  |oc_year=12th
+  |off_scheme= [[Spread offense|Spread]]
+  |def_coach= [[Will Muschamp]]
+  |dc_year=2nd
+  |def_scheme= [[4–3 defense|4–3]]
+  |stadium=[[Darrell K Royal–Texas Memorial Stadium]]<br>(Capacity: 100,119)
+  |champion=Big 12 champion<br>Big 12 South Division champion
+  |conf_champ= [[2009 Big 12 Championship Game|Big 12 Championship Game]]
+  |conf_champ_result= <br>W 13–12 vs. [[2009 Nebraska Cornhuskers football team|Nebraska]]
+  |bowl=[[2010 BCS National Championship Game|BCS National Championship Game]]
+  |bowl_result= <br>L 21–37 vs. [[2009 Alabama Crimson Tide football team|Alabama]]
+  |uniform=File:Big12-Uniform-UT-2009.png
+}}
+{{2009 Big 12 football standings}}
+[[File:2010 BCS Champ.jpg|thumb|275px|50-yard line action for the national championship in Pasadena CA, January 7, 2010]]
+The '''2009 Texas Longhorns football team''' (variously "Texas" or "UT" or the "Horns") represented the [[University of Texas at Austin]] in the [[2009 NCAA Division I FBS football season]]. The team was coached by [[Mack Brown]]. Texas played their home games in [[Darrell K Royal–Texas Memorial Stadium]].
+
+The Longhorns finished the season 13–1, and 8–0 in [[2009 Big 12 Conference football season|Big 12]] play. They represented the Big 12 South Division in the [[2009 Big 12 Championship Game|Big 12 Championship Game]], where they defeated [[2009 Nebraska Cornhuskers football team|Nebraska]], 13–12, to become Big 12 champions. The team finished the regular season ranked No. 2 in the [[Bowl Championship Series]] to earn a berth in the [[2010 BCS National Championship Game|BCS National Championship Game]] where they were defeated by [[2009 Alabama Crimson Tide football team|Alabama]], 37–21. Texas finished the season ranked No. 2 in the AP and Coaches polls.
+
+==Schedule==
+On February 25, 2008, UT and A&M announced that their annual game would move onto [[Thanksgiving Day (United States)|Thanksgiving Day]] for 2008 and 2009.<ref name="A&M moves">{{cite web |url=http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=40&url_article_id=3658&url_subchannel_id=&change_well_id=2|title=Texas-Texas A&M rivalry returns to Thanksgiving night|publisher=University of Texas at Austin Department of Athletics|date=February 25, 2008|access-date=March 11, 2008|archive-url=https://web.archive.org/web/20080301151549/http://mackbrown-texasfootball.com/index.php?s=&url_channel_id=40&url_article_id=3658&url_subchannel_id=&change_well_id=2|archive-date=March 1, 2008|url-status=live}}</ref>  The game was televised by ESPN.<ref>{{cite news |url=http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=40&url_subchannel_id=&url_article_id=3657&change_well_id=2|title=ESPN reaches two-Year agreement to televise Big 12 regular-season college football|publisher=University of Texas at Austin Department of Athletics|date=February 25, 2008|access-date=March 11, 2008|archive-url=https://web.archive.org/web/20080315105201/http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=40&url_subchannel_id=&url_article_id=3657&change_well_id=2|archive-date=March 15, 2008|url-status=live}}</ref>  The same day, Texas announced that Arkansas dropped Texas from the 2009 schedule.<ref>{{cite news | url=http://www.statesman.com/sports/content/sports/stories/longhorns/02/25/0225texfoot.html | title=Texas-Arkansas football game for 2009 likely to be postponed: Razorbacks request swap to soften non-conference schedule; UT agrees to change, awaits final word|first1=Kirk|last1=Bohls|first2=Suzanne|last2=Halliburton|newspaper=[[Austin American-Statesman]]|date=February 25, 2008|access-date=March 11, 2008|archive-url=https://web.archive.org/web/20080228084614/http://www.statesman.com/sports/content/sports/stories/longhorns/02/25/0225texfoot.html|archive-date=February 28, 2008}}</ref>
+
+{{CFB schedule
+| rankyear = 2009
+| poll = AP
+| timezone = Central
+
+|{{CFB schedule entry
+| date = September 5
+| time = 6:00 p.m.
+| w/l = w
+| nonconf = y
+| rank = 2
+| opponent = [[2009 Louisiana–Monroe Warhawks football team|Louisiana–Monroe]]
+| site_stadium = [[Darrell K Royal–Texas Memorial Stadium]]
+| site_cityst = [[Austin, Texas|Austin, TX]]
+| tv = [[Fox Sports Networks|FSN]] [[Pay-per-view|PPV]]
+| score = 59–20
+| attend = 101,096{{Ref|A|A}}
+| source = <ref>{{cite web |url=https://www.espn.com/college-football/boxscore?gameId=292480251|title=Louisiana–Monroe Warhawks vs. Texas Longhorns Box Score|publisher=[[ESPN]]|date=September 5, 2009|access-date=March 22, 2010|archive-url=https://web.archive.org/web/20100320140253/http://espn.go.com/ncf/boxscore?gameId=292480251|archive-date=March 20, 2010|url-status=live}}</ref>
+}}
+|{{CFB schedule entry
+| date = September 12
+| time = 2:30 p.m.
+| w/l = w
+| nonconf = y
+| away = y
+| rank = 2
+| opponent = [[2009 Wyoming Cowboys football team|Wyoming]]
+| site_stadium = [[War Memorial Stadium (Laramie, Wyoming)|War Memorial Stadium]]
+| site_cityst = [[Laramie, Wyoming|Laramie, WY]]
+| tv = [[Versus (TV channel)|Versus]]
+| score = 41–10
+| attend = 31,017
+| source = <ref>{{cite web |url=https://www.espn.com/college-football/boxscore?gameId=292552751|title=Texas Longhorns vs. Wyoming Cowboys Box Score|publisher=[[ESPN]]|date=September 12, 2009|access-date=March 22, 2010|archive-url=https://web.archive.org/web/20100430162700/http://espn.go.com/ncf/boxscore?gameId=292552751|archive-date=April 30, 2010|url-status=live}}</ref>
+}}
+|{{CFB schedule entry
+| date = September 19
+| time = 7:00 p.m.
+| w/l = w
+| rank = 2
+| opponent = [[2009 Texas Tech Red Raiders football team|Texas Tech]]
+| site_stadium = Darrell K Royal–Texas Memorial Stadium
+| site_cityst = Austin, TX
+| gamename = [[Texas–Texas Tech football rivalry|rivalry]], ''[[College GameDay (football TV program)|College GameDay]]''
+| tv = [[College Football on ABC|ABC]]
+| score = 34–24
+| attend = 101,297
+| source = <ref>{{cite web|url=https://www.espn.com/college-football/boxscore?gameId=292620251|title=Texas Tech Red Raiders vs. Texas Longhorns Box Score|publisher=[[ESPN]]|date=September 19, 2009|access-date=March 22, 2010|archive-url=https://web.archive.org/web/20100430162705/http://espn.go.com/ncf/boxscore?gameId=292620251|archive-date=April 30, 2010|url-status=live}}</ref>
+}}
+|{{CFB schedule entry
+| date = September 26
+| time = 2:30 p.m.
+| w/l = w
+| nonconf = y
+| rank = 2
+| opponent = [[2009 UTEP Miners football team|UTEP]]
+| site_stadium = Darrell K Royal–Texas Memorial Stadium
+| site_cityst = Austin, TX
+| tv = [[Fox Sports Networks|FSN]]
+| score = 64–7
+| attend = 101,114
+| source = <ref>{{cite web |url=https://www.espn.com/college-football/boxscore?gameId=292690251 |title=UTEP Miners vs. Texas Longhorns Box Score|publisher=[[ESPN]]|date=September 26, 2009|access-date=March 22, 2010|archive-url=https://web.archive.org/web/20100430225212/http://espn.go.com/ncf/boxscore?gameId=292690251|archive-date=April 30, 2010|url-status=live}}</ref>
+}}
+|{{CFB schedule entry
+| date = October 10
+| time = 6:15 p.m.
+| w/l = w
+| rank = 2
+| opponent = [[2009 Colorado Buffaloes football team|Colorado]]
+| site_stadium = Darrell K Royal–Texas Memorial Stadium
+| site_cityst = Austin, TX
+| tv = [[ESPN College Football|ESPN]]
+| score = 38–14
+| attend = 101,152
+| source = <ref>{{cite web |url=https://www.espn.com/college-football/boxscore?gameId=292830251|title=Colorado Buffaloes vs. Texas Longhorns Box Score|publisher=[[ESPN]]|date=October 10, 2009|access-date=March 22, 2010|archive-url=https://web.archive.org/web/20100429154533/http://espn.go.com/ncf/boxscore?gameId=292830251|archive-date=April 29, 2010|url-status=live}}</ref>
+}}
+|{{CFB schedule entry
+| date = October 17
+| time = 11:00 a.m.
+| w/l = w
+| neutral = y
+| rank = 3
+| opponent = [[2009 Oklahoma Sooners football team|Oklahoma]]
+| opprank = 20
+| site_stadium = [[Cotton Bowl (stadium)|Cotton Bowl]]
+| site_cityst = [[Dallas|Dallas, TX]]
+| gamename = [[Red River Showdown|Red River Rivalry]], ''College GameDay''
+| tv = ABC
+| score = 16–13
+| attend = 96,009
+| source = <ref>{{cite web |url=https://www.espn.com/college-football/boxscore?gameId=292900251|title=Oklahoma Sooners vs. Texas Longhorns Box Score|publisher=[[ESPN]]|date=October 17, 2009|access-date=March 22, 2010|archive-url=https://web.archive.org/web/20100301165219/http://espn.go.com/ncf/boxscore?gameId=292900251|archive-date=March 1, 2010|url-status=live}}</ref>
+}}
+|{{CFB schedule entry
+| date = October 24
+| time = 7:00 p.m.
+| w/l = w
+| away = y
+| rank = 3
+| opponent = [[2009 Missouri Tigers football team|Missouri]]
+| site_stadium = [[Faurot Field]]
+| site_cityst = [[Columbia, Missouri|Columbia, MO]]
+| tv = ABC
+| score = 41–7
+| attend = 71,004
+| source = <ref>{{cite web |url=https://www.espn.com/college-football/boxscore?gameId=292970142|title=Texas Longhorns vs. Missouri Tigers Box Score|publisher=[[ESPN]]|date=October 24, 2009|access-date=March 22, 2010|archive-url=https://web.archive.org/web/20100502183701/http://espn.go.com/ncf/boxscore?gameId=292970142|archive-date=May 2, 2010|url-status=live}}</ref>
+}}
+|{{CFB schedule entry
+| date = October 31
+| time = 7:00 p.m.
+| w/l = w
+| away = y
+| rank = 3
+| opponent = [[2009 Oklahoma State Cowboys football team|Oklahoma State]]
+| opprank = 13
+| site_stadium = [[Boone Pickens Stadium]]
+| site_cityst = [[Stillwater, Oklahoma|Stillwater, OK]]
+| tv = ABC/ESPN2
+| score = 41–14
+| attend = 58,516
+| source = <ref>{{cite web |url=https://www.espn.com/college-football/boxscore?gameId=293040197|title=Texas Longhorns vs. Oklahoma State Cowboys Box Score|publisher=[[ESPN]]|date=October 31, 2009|access-date=March 22, 2010|archive-url=https://web.archive.org/web/20100226141332/http://espn.go.com/ncf/boxscore?gameId=293040197|archive-date=February 26, 2010|url-status=live}}</ref>
+}}
+|{{CFB schedule entry
+| date = November 7
+| time = 11:00 a.m.
+| w/l = w
+| nonconf = y
+| rank = 2
+| opponent = [[2009 UCF Knights football team|UCF]]
+| site_stadium = Darrell K Royal–Texas Memorial Stadium
+| site_cityst = Austin, TX
+| tv = FSN
+| score = 35–3
+| attend = 101,003
+| source = <ref>{{cite web |url=https://www.espn.com/college-football/boxscore?gameId=293110251|title=UCF Knights vs. Texas Longhorns Box Score|publisher=[[ESPN]]|date=November 7, 2009|access-date=March 22, 2010|archive-url=https://web.archive.org/web/20100504220506/http://espn.go.com/ncf/boxscore?gameId=293110251|archive-date=May 4, 2010|url-status=live}}</ref>
+}}
+|{{CFB schedule entry
+| date = November 14
+| time = 11:00 a.m.
+| w/l = w
+| away = y
+| rank = 2
+| opponent = [[2009 Baylor Bears football team|Baylor]]
+| gamename = [[Baylor–Texas football rivalry|rivalry]]
+| site_stadium = [[Floyd Casey Stadium]]
+| site_cityst = [[Waco, Texas|Waco, TX]]
+| tv = FSN
+| score = 47–14
+| attend = 44,372
+| source = <ref>{{cite web |url=https://www.espn.com/college-football/boxscore?gameId=293180239|title=Texas Longhorns vs. Baylor Bears Box Score|publisher=[[ESPN]]|date=November 14, 2009|access-date=March 22, 2010|archive-url=https://web.archive.org/web/20100429164510/http://espn.go.com/ncf/boxscore?gameId=293180239|archive-date=April 29, 2010|url-status=live}}</ref>
+}}
+|{{CFB schedule entry
+| date = November 21
+| time = 7:00 p.m.
+| w/l = w
+| rank = 3
+| opponent = [[2009 Kansas Jayhawks football team|Kansas]]
+| site_stadium = Darrell K Royal–Texas Memorial Stadium
+| site_cityst = Austin, TX
+| tv = ABC
+| score = 51–20
+| attend = 101,357{{Ref|B|B}}
+| source = <ref>{{cite web |url=https://www.espn.com/college-football/boxscore?gameId=293250251|title=Kansas Jayhawks vs. Texas Longhorns Box Score|publisher=[[ESPN]]|date=November 21, 2009|access-date=March 22, 2010|archive-url=https://web.archive.org/web/20100429154543/http://espn.go.com/ncf/boxscore?gameId=293250251|archive-date=April 29, 2010|url-status=live}}</ref>
+}}
+|{{CFB schedule entry
+| date = November 26
+| time = 7:00 p.m.
+| w/l = w
+| away = y
+| rank = 3
+| opponent = [[2009 Texas A&M Aggies football team|Texas A&M]]
+| gamename = [[Texas–Texas A&M football rivalry|rivalry]]
+| site_stadium = [[Kyle Field]]
+| site_cityst = [[College Station, Texas|College Station, TX]]
+| tv = ESPN
+| score = 49–39
+| attend = 84,671
+| source = <ref>{{cite web |url=https://www.espn.com/college-football/boxscore?gameId=293300245|title=Texas Longhorns vs. Texas A&M Aggies Box Score|publisher=[[ESPN]]|date=November 26, 2009|access-date=March 22, 2010|archive-url=https://web.archive.org/web/20100429155513/http://espn.go.com/ncf/boxscore?gameId=293300245|archive-date=April 29, 2010|url-status=live}}</ref>
+}}
+|{{CFB schedule entry
+| date = December 5
+| time = 7:00 p.m.
+| w/l = w
+| neutral = y
+| rank = 3
+| opponent = [[2009 Nebraska Cornhuskers football team|Nebraska]]
+| opprank = 21
+| site_stadium = [[Cowboys Stadium]]
+| site_cityst = [[Arlington, Texas|Arlington, TX]]
+| gamename = [[Big 12 Football Championship Game|Big 12 Championship Game]]
+| tv = ABC
+| score = 13–12
+| attend = 76,211
+| source = <ref>{{cite web |url=https://www.espn.com/college-football/boxscore?gameId=293390158|title=Texas Longhorns vs. Nebraska Cornhuskers Box Score|publisher=[[ESPN]]|date=December 5, 2009|access-date=March 22, 2010|archive-url=https://web.archive.org/web/20100430225228/http://espn.go.com/ncf/boxscore?gameId=293390158|archive-date=April 30, 2010|url-status=live}}</ref>
+}}
+|{{CFB schedule entry
+| date = January 7, 2010
+| time = 7:30 p.m.
+| w/l = l
+| nonconf = y
+| neutral = y
+| rank = 2
+| opponent = [[2009 Alabama Crimson Tide football team|Alabama]]
+| opprank = 1
+| site_stadium = [[Rose Bowl (stadium)|Rose Bowl]]
+| site_cityst = [[Pasadena, California|Pasadena, CA]]
+| gamename = [[2010 BCS National Championship Game|BCS Championship Game]], ''College GameDay''
+| tv = ABC
+| score = 21–37
+| attend = 94,906
+| source = <ref>{{cite web |url=https://www.espn.com/college-football/boxscore?gameId=300070333|title=Texas Longhorns vs. Alabama Crimson Tide Box Score|publisher=[[ESPN]]|date=January 7, 2010|access-date=March 22, 2010|archive-url=https://web.archive.org/web/20100312222921/http://espn.go.com/ncf/boxscore?gameId=300070333|archive-date=March 12, 2010|url-status=live}}</ref>
+}}
+}}
+<ref>{{cite web|url=http://www.cfbdatawarehouse.com/data/coaching/alltime_coach_game_by_game.php?coachid=261&year=2009|title=Coaching Records Game by Game: Mack Brown 2009|work=College Football Data Warehouse|access-date=March 22, 2010|archive-date=October 15, 2012|archive-url=https://web.archive.org/web/20121015091121/http://www.cfbdatawarehouse.com/data/coaching/alltime_coach_game_by_game.php?coachid=261&year=2009|url-status=dead}}</ref>
+
+*{{Note|A|A}}Denotes the largest crowd to watch a football game in the state of Texas, at a Big 12 Conference Stadium, or in the Southwest region (beating record set at DKR during the [[2008 Texas Longhorns football team|2008 Texas Longhorns season]]).
+*{{Note|B|B}}Denotes the largest crowd to watch a football game at DKR  set earlier in 2009. The largest crowd to watch a game in the state of Texas and Southwest region records were broken on September 20 when the Dallas Cowboys played in front of 105,121 at [[Cowboys Stadium]].<ref>{{Cite web|url=https://www.espn.com/nfl/boxscore?gameId=290920006|title = Giants vs. Cowboys - Box Score - September 20, 2009 - ESPN}}</ref>
+
+==Game summaries==
+
+===Louisiana–Monroe===
+{{Linescore Amfootball|
+|Road=ULM
+|R1=3
+|R2=7
+|R3=0
+|R4=10
+|Home='''#2 Texas'''
+|H1=14
+|H2=24
+|H3=7
+|H4=14
+}}
+In the season opener, Texas routed ULM 59–20 as quarterback Colt McCoy passed for over 300 yards and two touchdowns and his roommate, number 1 receiver [[Jordan Shipley]], had 180 yards receiving.
+{{Clear}}
+
+===Wyoming===
+{{Linescore Amfootball|
+|Road='''#2 Texas'''
+|R1=3
+|R2=10
+|R3=21
+|R4=7
+|Home=Wyoming
+|H1=0
+|H2=10
+|H3=0
+|H4=0
+}}
+In the first half, Texas got off to a slow start, with Wyoming leading 10–6 at one point, but rallied to blow out Wyoming in the second half, with QB Colt McCoy passing for 300 yards and three touchdowns.
+{{Clear}}
+
+===Texas Tech===
+{{See also|2009 Texas Tech Red Raiders football team|Texas–Texas Tech football rivalry}}
+{{Linescore Amfootball|
+|Road=Texas Tech
+|R1=3
+|R2=0
+|R3=14
+|R4=7
+|Home='''#2 Texas'''
+|H1=7
+|H2=3
+|H3=14
+|H4=10
+}}
+
+The series with the [[Texas Tech Red Raiders]] began in 1928, and entering the game, the Longhorns' record was 43–15–0.<ref name="All-Time Records vs. Opponents"/><ref>{{cite news|last=Zuvanich |first=Adam |title=Texas Facts |newspaper=[[Lubbock Avalanche-Journal]] |date=September 17, 2009 |url=http://www.redraiders.com/2009/09/17/texas-facts/ |access-date=September 17, 2009 |archive-url=https://web.archive.org/web/20090924123311/http://www.redraiders.com/2009/09/17/texas-facts/ |archive-date=September 24, 2009 |url-status=live }}</ref>
+
+Texas was in for revenge after the previous season's last-second [[Michael Crabtree]] miracle breakaway for a touchdown in a 39–33 loss to Tech which eliminated Texas from the championship race. Texas scored the first touchdown on a Jordan Shipley punt return that got the mascot in his feet to give Texas a 7–3 lead, which thereafter they did not let up and got their revenge in a 34–24 victory over Texas Tech.{{Citation needed|date=March 2010}}
+{{Clear}}
+
+===UTEP===
+{{See also|2009 UTEP Miners football team}}
+{{Linescore Amfootball|
+|Road=UTEP
+|R1=7
+|R2=0
+|R3=0
+|R4=0
+|Home='''#2 Texas'''
+|H1=23
+|H2=24
+|H3=10
+|H4=7
+}}
+The 2008 game was the first meeting between the Longhorns and the UTEP Miners. Texas won 42–13. The 2009 game was the first occasion for the Miners to visit Austin. Texas led 47–7 at halftime and routed the Miners.{{Citation needed|date=March 2010}}
+{{Clear}}
+
+===Colorado===
+{{See also|2009 Colorado Buffaloes football team}}
+{{Linescore Amfootball|
+|Road=Colorado
+|R1=7
+|R2=7
+|R3=0
+|R4=0
+|Home='''#2 Texas'''
+|H1=3
+|H2=7
+|H3=14
+|H4=14
+}}
+Texas struggled early against Colorado, trailing 14–3 at one point. However a series of non-offensive touchdowns led the Longhorns to a 38–14 victory. The sloppiness of this game however caused the Longhorns to drop from number 2 to number 3 in the AP Poll.{{Citation needed|date=March 2010}}
+{{Clear}}
+
+===Oklahoma===
+{{See also|2009 Oklahoma Sooners football team|Red River Shootout}}
+{{AFB game box start
+|Title=#20 Oklahoma vs. #3 Texas
+|Visitor=Oklahoma
+|V1=6 |V2=0 |V3=7 |V4=0
+|Host='''Texas'''
+|H1=0 |H2=3 |H3=10 |H4=3
+|Date=October 17
+|Location=[[Cotton Bowl (stadium)|Cotton Bowl]], [[Dallas]]
+|StartTime=11:09 a.m.
+|TimeZone=CST
+|ElapsedTime=3:42
+|Attendance=96,009
+|Weather=
+|Referee=Scott Novak
+|TVAnnouncers=[[Brent Musburger]] (Play-by-play), [[Kirk Herbstreit]] (Color), & [[Lisa Salters]] (Sideline)
+|TVStation=ABC
+}}
+{{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=1 |Time=13:04 |Team=OU |Event=Jimmy Stevens 26-yard field goal |Score= OU 3-0}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time=6:50 |Team=OU |Event=Jimmy Stevens 37-yard field goal |Score= OU 6-0}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=3:42 |Team=TEX |Event=Hunter Lawrence 42-yard field goal |Score= OU 6-3}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time= 12:29|Team=TEX |Event=Hunter Lawrence 42-yard field goal |Score= Tied 6-6}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=7:08 |Team=TEX |Event=[[Marquise Goodwin]] 14-yard pass from [[Colt McCoy]] (Hunter Lawrence kick) |Score= TEX 13-6}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=4:39 |Team=OU |Event=[[Ryan Broyles]] 35-yard pass from [[Landry Jones]] (Jimmy Stevens kick) |Score= Tied 13-13}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=12:08 |Team=TEX |Event=Hunter Lawrence 32-yard field goal |Score= TEX 16-13|LastEntry=yes}}
+{{AFB game box end}}
+
+The rivalry with Oklahoma has been called one of the greatest sports rivalries.<ref name="full plate">{{cite news |url=https://www.usatoday.com/sports/college/columnist/weekendforecast/2005-10-05-column_x.htm|title=Full plate of Big 12, SEC showdowns worth feasting on|newspaper=[[USA Today]]|author=Smith, Erick|date=October 5, 2005|access-date=January 17, 2007}}</ref>  Since 1929 the game has been held at the [[Cotton Bowl (stadium)|Cotton Bowl]] in [[Dallas]], typically in mid-October with the [[State Fair of Texas]] occurring adjacent to the stadium.<ref name="Notebook OU06">{{cite news |url=http://www.statesman.com/sports/content/sports/stories/longhorns/10/08/8texnotes.html|title=Notebook: Reversal of fortunes|newspaper=[[Austin American-Statesman]]|date=October 8, 2006|access-date=October 6, 2007}}{{dead link|date=September 2016|bot=medic}}{{cbignore|bot=medic}}</ref>
+
+Texas started off slowly, trailing 6–0. OU QB Sam Bradford was injured and out for the season due to a result of a hit by CB Aaron Williams early in the game.  The game was a defensive struggle, but a leaping interception by Aaron Williams of Landry Jones in the red zone put Texas in position to put the game away. However, Colt McCoy threw an interception a few plays later, but made a touchdown-saving tackle on the return. A few plays later, safety Earl Thomas intercepted Landry Jones to seal the game for the Longhorns.{{Citation needed|date=March 2010}}
+{{Clear}}
+
+===Missouri===
+{{See also|2009 Missouri Tigers football team}}
+{{Linescore Amfootball|
+|Road='''#3 Texas'''
+|R1=21
+|R2=14
+|R3=3
+|R4=3
+|Home=Missouri
+|H1=0
+|H2=7
+|H3=0
+|H4=0
+}}
+Texas jumped out to a 21–0 lead on Missouri in a sold-out stadium. The Horns dominated the game, winning 41–7 with three touchdowns from Colt McCoy.
+{{Clear}}
+
+===Oklahoma State===
+{{See also|2009 Oklahoma State Cowboys football team}}
+{{Linescore Amfootball|
+|Road='''#3 Texas'''
+|R1= 3
+|R2=21
+|R3=17
+|R4= 0
+|Home=#13 Oklahoma State
+|H1= 0
+|H2= 7
+|H3= 0
+|H4= 7
+}}
+In what was supposed to be a match-up between the Big 12's two best teams on Halloween night in Stillwater, Oklahoma, Texas dominated. The Horns intercepted OSU QB Zac Robinson 4 times, returning two for TDs.
+{{Clear}}
+
+===UCF===
+{{See also|2009 UCF Knights football team}}
+{{Linescore Amfootball|
+|Road=UCF
+|R1=0
+|R2=3
+|R3=0
+|R4=0
+|Home='''#2 Texas'''
+|H1=0
+|H2=14
+|H3=7
+|H4=14
+}}
+
+The Longhorns came out flat against the Knights but Colt McCoy passed for 470 yards and Jordan Shipley set the school receiving record with 273 yards, as the running game amassed less than 50 yards on the ground.
+{{Clear}}
+
+===Baylor===
+{{See also|2009 Baylor Bears football team}}
+{{Linescore Amfootball|
+|Road='''#2 Texas'''
+|R1=14
+|R2=26
+|R3=0
+|R4=7
+|Home=Baylor
+|H1=0
+|H2=0
+|H3=0
+|H4=14
+}}
+
+The Longhorns first played the [[Baylor Bears]] in 1901 and faced them annually during the days of the [[Southwest Conference]].  In the 98&nbsp;meetings through 2008, Texas' record with the Bears was 72&nbsp;wins, 22&nbsp;losses, and 4&nbsp;ties.  This is Texas' third-longest rivalry by number of games: only Oklahoma and Texas A&M have faced Texas more often on the football field.<ref name="All-Time Records vs. Opponents"/>
+
+On Baylor's first drive, they moved the ball into the red zone, but CB Aaron Williams intercepted a pass in the endzone and the game would be dominated by the Horns from there. Texas jumped out to a 40–0 halftime lead, and lead 47–0 at one point. Baylor was able to score two late td's however.<ref name="T31, B10">{{cite news |url=http://www.statesman.com/sports/content/sports/stories/longhorns/10/21/1021texscore.html|title=Texas 31, Baylor 10|newspaper=[[Austin American-Statesman]]|date=October 20, 2007|access-date=October 21, 2007}}{{dead link|date=September 2016|bot=medic}}{{cbignore|bot=medic}}</ref>
+{{Clear}}
+
+===Kansas===
+{{See also|2009 Kansas Jayhawks football team}}
+{{Linescore Amfootball|
+|Road=Kansas
+|R1=0
+|R2=6
+|R3=7
+|R4=7
+|Home='''#3 Texas'''
+|H1=7
+|H2=20
+|H3=7
+|H4=17
+}}
+In Colt McCoy's last home game, the Horns routed the reeling Kansas Jayhawks, riding a five-game losing streak. Colt McCoy passed for 396 yards and 4 TDs, and in victory became the winningest QB in college football history.
+{{Clear}}
+
+===Texas A&M===
+{{See also|2009 Texas A&M Aggies football team}}
+{{Linescore Amfootball|
+|Road='''#3 Texas'''
+|R1=7
+|R2=21
+|R3=7
+|R4=14
+|Home=Texas A&M
+|H1=7
+|H2=14
+|H3=3
+|H4=15
+}}
+This game marked the 116th meeting between Texas and the [[Texas A&M Aggies football|Texas A&M Aggies]] and it was the fifth&nbsp;year as part of a multi-sport rivalry called the [[Lone Star Showdown]].  The football rivalry began in 1894 and it is the longest-running rivalry for both the Longhorns and the Aggies and it is also the third most-played rivalry in Division I-A college football.<ref>{{cite web|url=http://www.1122productions.com/rivalries/t.html |title=College Football Rivalries |publisher=1122 Productions |access-date=March 31, 2007 |archive-url=https://web.archive.org/web/20070316083126/http://www.1122productions.com/rivalries/t.html |archive-date=March 16, 2007 |url-status=dead }}</ref> Texas entered the 2009 contest with a 74–36–5 record against Texas A&M.<ref name="All-Time Records vs. Opponents">{{cite web|url=http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=36&url_subchannel_id=&url_article_id=298&change_well_id=2 |title=All Time Record vs. Opponents |publisher=University of Texas at Austin Department of Athletics |access-date=March 31, 2007 |archive-url=https://web.archive.org/web/20070426101811/http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=36&url_subchannel_id=&url_article_id=298&change_well_id=2 |archive-date=April 26, 2007 |url-status=dead }}</ref>  Since the series began in 1900, the game has traditionally been played on [[Thanksgiving Day]] or Thanksgiving weekend.<ref name="atm game notes">{{cite web|url=http://www.mackbrown-texasfootball.com/doc_lib/2006_atm_notes.pdf |archive-url=https://web.archive.org/web/20080414091143/http://www.mackbrown-texasfootball.com/doc_lib/2006_atm_notes.pdf |url-status=dead |archive-date=April 14, 2008 |title=Game Notes – Texas A&M |publisher=University of Texas at Austin Department of Athletics |access-date=November 23, 2006 }}</ref>
+
+===Big 12 Championship Game – Nebraska===
+{{Linescore Amfootball|
+|Road='''#3 Texas'''
+|R1=0
+|R2=7
+|R3=3
+|R4=3
+|Home=#21 Nebraska
+|H1=6
+|H2=0
+|H3=0
+|H4=6
+}}
+{{Main|2009 Big 12 Championship Game}}
+{{See also|2009 Nebraska Cornhuskers football team}}
+{{Clear}}
+
+===BCS National Championship – Alabama===
+{{Expand section|date=March 2010}}
+{{Linescore Amfootball|
+|Road=#2 Texas
+|R1=6
+|R2=0
+|R3=7
+|R4=8
+|Home='''#1 Alabama'''
+|H1=0
+|H2=24
+|H3=0
+|H4=13
+}}
+{{See also|2009 Alabama Crimson Tide football team|2010 BCS National Championship Game}}
+On game day, Texas wore its white jerseys and was situated on the east sideline, and Alabama wore its crimson jerseys and used the west bench at the [[Rose Bowl (stadium)|Rose Bowl]] stadium.<ref name="tofr times">''2010 Tournament Times'', A Publication of the Tournament of Roses Association, 121st Edition, Winter 2009</ref>
+
+Alabama made their first appearance in the BCS National Championship Game. The last time Texas played at the Rose Bowl, Texas won the BCS National Championship in the [[2006 Rose Bowl]] by defeating USC 41–38 with [[Vince Young]] scoring an 8-yard run touchdown with 19 seconds left in the game. The previous year, Texas won the [[2005 Rose Bowl|Rose Bowl]] game 38–37 over [[2004 Michigan Wolverines football team|Michigan]] when [[Dusty Mangum]] kicked a field goal as time expired.<ref name="tofr times"/>
+
+This game did not result in a victory like all the others had that season. Texas QB Colt McCoy went down early and was replaced by true freshman Garrett Gilbert, who threw four interceptions.
+
+Texas has played in the Rose Bowl once during the regular season, losing to UCLA 49–31 during the [[1998 Texas Longhorns football team|1998 season]].
+{{Clear}}
+
+==Rankings==
+{{See also|2009 NCAA Division I FBS football rankings}}
+
+{{NCAA Division I FBS football rankings
+| finalpollweek = 15 | harrisfirstweek = 4 | bcsfirstweek = 7
+| AP_pre = 2 <small>(2)</small>
+| coaches_pre = 2 <small>(4)</small>
+| AP_1 = 2 <small>(2)</small>
+| coaches_1 = 2 <small>(2)</small>
+| AP_2 = 2 <small>(1)</small>
+| coaches_2 = 2
+| AP_3 = 2 <small>(2)</small>
+| coaches_3 = 2
+| AP_4 = 2 <small>(1)</small>
+| coaches_4 = 2 <small>(1)</small>
+| harris_4 = 2 <small>(4)</small>
+| AP_5 = 2 <small>(1)</small>
+| coaches_5 = 2 <small>(1)</small>
+| harris_5 = 2 <small>(12)</small>
+| AP_6 = 3
+| coaches_6 = 2 <small>(1)</small>
+| harris_6 = 2 <small>(2)</small>
+| AP_7 = 3
+| coaches_7 = 3 <small>(1)</small>
+| harris_7 = 3 <small>(4)</small>
+| bcs_7 = 3
+| AP_8 = 3 <small>(7)</small>
+| coaches_8 = 3 <small>(4)</small>
+| harris_8 = 3 <small>(20)</small>
+| bcs_8 = 3
+| AP_9 = 2 <small>(13)</small>
+| coaches_9 = 2 <small>(4)</small>
+| harris_9 = 2 <small>(19)</small>
+| bcs_9 = 2
+| AP_10 = 2 <small>(10)</small>
+| coaches_10 = 2 <small>(4)</small>
+| harris_10 = 2 <small>(18)</small>
+| bcs_10 = 3
+| AP_11 = 3 <small>(10)</small>
+| coaches_11 = 2 <small>(4)</small>
+| harris_11 = 2 <small>(19)</small>
+| bcs_11 = 3
+| AP_12 = 3 <small>(11)</small>
+| coaches_12 = 2 <small>(4)</small>
+| harris_12 = 2 <small>(18)</small>
+| bcs_12 = 3
+| AP_13 = 3 <small>(7)</small>
+| coaches_13 = 2 <small>(3)</small>
+| harris_13 = 2 <small>(15)</small>
+| bcs_13 = 3
+| AP_14 = 2 <small>(2)</small>
+| coaches_14 = 2 <small>(4)</small>
+| harris_14 = 2 <small>(6)</small>
+| bcs_14 = 2
+| AP_15 = 2
+| coaches_15 = 2
+}}
+
+==Statistics==
+<!-- ''Optional.'' Include a brief summary of statistics such as record breakers or notable accomplishments. -->
+
+===Team===
+{|
+|-
+| valign="top" |
+{| class="wikitable" style="white-space:nowrap;"
+! !! Team !! Opp
+|-
+| Scoring || &nbsp; || &nbsp;
+|-
+| &nbsp;&nbsp;Points per game || &nbsp; || &nbsp;
+|-
+| First downs || &nbsp; || &nbsp;
+|-
+| &nbsp;&nbsp;Rushing || &nbsp; || &nbsp;
+|-
+| &nbsp;&nbsp;Passing || &nbsp; || &nbsp;
+|-
+| &nbsp;&nbsp;Penalty || &nbsp; || &nbsp;
+|-
+| Total offense     || &nbsp; || &nbsp;
+|-
+| &nbsp;&nbsp;Avg per play  || &nbsp; || &nbsp;
+|-
+| &nbsp;&nbsp;Avg per game  || &nbsp; || &nbsp;
+|-
+| Fumbles-Lost     || &nbsp; || &nbsp;
+|-
+| Penalties-Yards  || &nbsp; || &nbsp;
+|-
+| &nbsp;&nbsp;Avg per game || &nbsp; || &nbsp;
+|}
+| valign="top" |
+{| class="wikitable" style="white-space:nowrap;"
+! !! Team !! Opp
+|-
+| Punts-Yards      || &nbsp; || &nbsp;
+|-
+| &nbsp;&nbsp;Avg per punt || &nbsp; || &nbsp;
+|-
+| Time of possession/Game  || &nbsp; || &nbsp;
+|-
+| 3rd down conversions || &nbsp; || &nbsp;
+|-
+| 4th down conversions || &nbsp; || &nbsp;
+|-
+| Touchdowns scored    || &nbsp; || &nbsp;
+|-
+| Field goals-Attempts-Long || &nbsp; || &nbsp;
+|-
+| PAT-Attempts || &nbsp; || &nbsp;
+|-
+| Attendance   || &nbsp; || &nbsp;
+|-
+| &nbsp;&nbsp;Games/Avg per Game || &nbsp; || &nbsp;
+|}
+|}
+
+====Scores by quarter====
+{|
+|- align="left"
+|{{Linescore Amfootball|
+|Road=Texas
+|R1=108
+|R2=194
+|R3=127
+|R4=121
+|Home=Opponents
+|H1=39
+|H2=85
+|H3=31
+|H4=79
+}}
+|}
+
+===Offense===
+
+====Rushing====
+{| class="wikitable sortable"
+!Player
+!Games
+!Attempts
+!Yards
+!Average
+!TD
+|-
+|[[Colt McCoy]]
+|14
+|129
+|348
+|2.7
+|3
+|-
+|[[Tre' Newton]]
+|14
+|116
+|552
+|4.8
+|6
+|-
+|Cody Johnson
+|14
+|87
+|335
+|3.9
+|12
+|-
+|Vondrell McGee
+|11
+|56
+|300
+|5.4
+|2
+|-
+|[[Fozzy Whittaker]]
+|11
+|53
+|212
+|4.0
+|4
+|-
+|D.J. Monroe
+|11
+|23
+|143
+|6.2
+|0
+|-
+|[[Garrett Gilbert]]
+|10
+|11
+|5
+|0.5
+|1
+|-
+|Jeremy Hills
+|10
+|9
+|86
+|9.6
+|0
+|-
+|Jamison Berryhill
+|9
+|9
+|34
+|3.8
+|0
+|-
+|[[John Chiles]]
+|12
+|8
+|37
+|4.6
+|0
+|-
+|[[Justin Tucker]]
+|14
+|2
+|9
+|4.5
+|0
+|-
+|[[Marquise Goodwin]]
+|14
+|2
+|8
+|4.0
+|0
+|-
+|Sherrod Harris
+|2
+|1
+|4
+|4.0
+|0
+|-
+|Antwan Cobb
+|14
+|1
+|3
+|3.0
+|0
+|-
+|[[Jordan Shipley]]
+|14
+|1
+|0
+|0.0
+|0
+|}
+Provided by [https://www.sports-reference.com/sharing.html CFB at Sports Reference]: [https://www.sports-reference.com/cfb/schools/texas/2009.html?sr View Original Table] Generated 11/17/2022.
+
+====Passing====
+{| class="wikitable sortable"
+!Player
+!Games
+!Completions
+!Attempts
+!Percentage
+!Yards
+!Yards/Attempt
+!TD
+!Interceptions
+|-
+|[[Colt McCoy]]
+|14
+|332
+|470
+|70.6
+|3521
+|7.5
+|27
+|12
+|-
+|[[Garrett Gilbert]]
+|10
+|30
+|66
+|45.5
+|310
+|4.7
+|2
+|4
+|}
+Provided by [https://www.sports-reference.com/sharing.html CFB at Sports Reference]: [https://www.sports-reference.com/cfb/schools/texas/2009.html?sr View Original Table] Generated 11/17/2022
+
+'''Receiving'''
+{| class="wikitable sortable"
+!Player
+!Games
+!Receptions
+!Yards
+!Average
+!Touchdowns
+|-
+|[[Jordan Shipley]]
+|14
+|116
+|1485
+|12.8
+|13
+|-
+|James Kirkendoll
+|14
+|48
+|461
+|9.6
+|6
+|-
+|[[Dan Buckner]]
+|14
+|45
+|442
+|9.8
+|4
+|-
+|[[Malcolm Williams (American football)]]
+|14
+|39
+|550
+|14.1
+|2
+|-
+|[[John Chiles]]
+|12
+|34
+|319
+|9.4
+|3
+|-
+|[[Marquise Goodwin]]
+|14
+|30
+|279
+|9.3
+|1
+|-
+|[[Tre' Newton]]
+|14
+|14
+|108
+|7.7
+|0
+|-
+|[[Fozzy Whittaker]]
+|11
+|13
+|51
+|3.9
+|0
+|-
+|Vondrell McGee
+|11
+|8
+|37
+|4.6
+|0
+|-
+|Cody Johnson
+|14
+|7
+|42
+|6.0
+|0
+|-
+|Greg Smith
+|14
+|6
+|48
+|8.0
+|0
+|-
+|Philip Payne
+|6
+|1
+|7
+|7.0
+|0
+|-
+|Desean Hales
+|8
+|1
+|2
+|2.0
+|0
+|}
+Provided by [https://www.sports-reference.com/sharing.html CFB at Sports Reference]: [https://www.sports-reference.com/cfb/schools/texas/2009.html?sr View Original Table] Generated 11/17/2022.
+
+===Defense===
+{| class="wikitable sortable"
+!Player
+!Games
+!Solo Tackles
+!Assisted Tackles
+!Total Tackles
+!Tackles for Loss
+!Sacks
+!Interceptions
+!Int. Return Yards
+!Passes Defenced
+!Fumble Recovery
+!Fumb. Recovery Yards
+!Forced Fumbles
+!Defensive Touchdowns
+|-
+|[[Roddrick Muckelroy]]
+|13
+|59
+|26
+|85
+|9.0
+|2.0
+|1
+|4
+|
+|
+|
+|
+|
+|-
+|[[Earl Thomas]]
+|14
+|46
+|19
+|65
+|4.5
+|0.0
+|8
+|149
+|
+|
+|
+|
+|2
+|-
+|[[Keenan Robinson]]
+|14
+|42
+|21
+|63
+|4.0
+|1.5
+|
+|
+|1
+|
+|
+|
+|
+|-
+|[[Lamarr Houston]]
+|14
+|40
+|20
+|60
+|17.0
+|7.0
+|
+|
+|4
+|
+|
+|
+|
+|-
+|[[Sam Acho]]
+|14
+|42
+|17
+|59
+|13.0
+|9.0
+|
+|
+|3
+|
+|
+|2
+|
+|-
+|[[Sergio Kindle]]
+|14
+|40
+|18
+|58
+|15.0
+|6.0
+|
+|
+|2
+|
+|
+|2
+|
+|-
+|[[Blake Gideon]]
+|14
+|34
+|15
+|49
+|2.0
+|0.0
+|6
+|31
+|
+|
+|
+|
+|
+|-
+|[[Curtis Brown (cornerback)]]
+|14
+|34
+|13
+|47
+|1.5
+|0.0
+|1
+|77
+|
+|
+|
+|
+|1
+|-
+|[[Chykie Brown]]
+|14
+|30
+|15
+|45
+|4.5
+|2.0
+|2
+|15
+|
+|
+|
+|
+|
+|-
+|[[Emmanuel Acho]]
+|14
+|36
+|9
+|45
+|9.5
+|2.0
+|1
+|13
+|
+|
+|
+|
+|
+|-
+|[[Aaron Williams (American football)]]
+|13
+|26
+|10
+|36
+|5.5
+|2.0
+|3
+|0
+|
+|
+|
+|
+|
+|-
+|Ben Alexander
+|14
+|19
+|10
+|29
+|5.0
+|0.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|Dustin Earnest
+|13
+|16
+|8
+|24
+|1.0
+|1.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|Nolan Brewster
+|14
+|14
+|7
+|21
+|1.5
+|0.0
+|1
+|0
+|
+|
+|
+|
+|
+|-
+|[[Kheeston Randall]]
+|14
+|10
+|11
+|21
+|4.5
+|3.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|[[Eddie Jones (linebacker)]]
+|14
+|15
+|4
+|19
+|5.5
+|3.5
+|1
+|60
+|
+|
+|
+|
+|1
+|-
+|[[Kenny Vaccaro]]
+|12
+|13
+|5
+|18
+|0.0
+|0.0
+|
+|
+|
+|
+|
+|1
+|
+|-
+|[[Alex Okafor]]
+|14
+|9
+|9
+|18
+|1.5
+|0.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|Clark Ford
+|11
+|11
+|6
+|17
+|0.0
+|0.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|Deon Beasley
+|12
+|15
+|0
+|15
+|2.0
+|1.0
+|
+|
+|
+|
+|
+|2
+|
+|-
+|Antwan Cobb
+|14
+|10
+|3
+|13
+|0.0
+|0.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|Aaron Smith
+|14
+|9
+|2
+|11
+|0.0
+|0.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|[[Ben Wells (gridiron football)]]
+|12
+|9
+|1
+|10
+|1.0
+|1.0
+|1
+|0
+|
+|
+|
+|
+|
+|-
+|[[Marcus Davis (American football)]]
+|6
+|6
+|3
+|9
+|1.0
+|1.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|[[Malcolm Williams (American football)]]
+|14
+|6
+|2
+|8
+|1.0
+|0.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|Ryan Roberson
+|13
+|2
+|4
+|6
+|0.0
+|0.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|[[Justin Tucker]]
+|14
+|5
+|1
+|6
+|0.0
+|0.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|Jared Norton
+|5
+|4
+|1
+|5
+|0.0
+|0.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|Russell Carter
+|7
+|2
+|2
+|4
+|0.0
+|0.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|Calvin Howell
+|4
+|1
+|2
+|3
+|1.0
+|1.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|Tevin Mims
+|5
+|0
+|3
+|3
+|0.5
+|0.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|Greg Smith
+|14
+|3
+|0
+|3
+|0.0
+|0.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|Jeremy Hills
+|10
+|2
+|0
+|2
+|0.0
+|0.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|[[Colt McCoy]]
+|14
+|1
+|1
+|2
+|0.0
+|0.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|[[Fozzy Whittaker]]
+|11
+|1
+|1
+|2
+|0.0
+|0.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|Barrett Matthews
+|13
+|0
+|1
+|1
+|0.0
+|0.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|Mark Fisher
+|4
+|0
+|1
+|1
+|0.0
+|0.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|Trey Graham
+|1
+|1
+|0
+|1
+|0.0
+|0.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|William Harvey
+|14
+|1
+|0
+|1
+|0.0
+|0.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|Tyrell Higgins
+|7
+|1
+|0
+|1
+|1.0
+|1.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|Cody Hill
+|4
+|0
+|1
+|1
+|0.0
+|0.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|[[Michael Huey (American football)]]
+|13
+|1
+|0
+|1
+|0.0
+|0.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|Trevor Walker
+|2
+|1
+|0
+|1
+|0.0
+|0.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|Jamison Berryhill
+|9
+|1
+|0
+|1
+|0.0
+|0.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|[[Dan Buckner]]
+|14
+|1
+|0
+|1
+|0.0
+|0.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|[[John Chiles]]
+|12
+|1
+|0
+|1
+|0.0
+|0.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|James Kirkendoll
+|14
+|1
+|0
+|1
+|0.0
+|0.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|[[Hunter Lawrence (American football)|Hunter Lawrence]]
+|14
+|1
+|0
+|1
+|0.0
+|0.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|Vondrell McGee
+|11
+|1
+|0
+|1
+|0.0
+|0.0
+|
+|
+|
+|
+|
+|
+|
+|-
+|[[Jordan Shipley]]
+|14
+|1
+|0
+|1
+|0.0
+|0.0
+|
+|
+|
+|
+|
+|
+|
+|}
+Provided by [https://www.sports-reference.com/sharing.html CFB at Sports Reference]: [https://www.sports-reference.com/cfb/schools/texas/2009.html?sr View Original Table] Generated 11/17/2022.<!-- Name || GP || Solo Tackles || Ast || Total Tackes || TFL-Yds || Sacks:No.-Yds || Pass BrUp || QBH || No. Int-Yds ||  Int Avg || Int for TD || Long Int | Fumbles:Rcv-Yds || FF || Blkd Kick -->
+
+===Special teams===
+{| class="wikitable sortable"
+!Player
+!Games
+!Extra Point Makes
+!Extra Point Attempts
+!XP%
+!Field Goal Makes
+!Field Goal Attempts
+!FG%
+!Punts
+!Punt Yards
+!Yards Per Punt
+|-
+|[[Hunter Lawrence (American football)|Hunter Lawrence]]
+|14
+|61
+|62
+|98.4
+|24
+|27
+|88.9
+|
+|
+|
+|-
+|Ryan Bailey
+|3
+|5
+|5
+|100.0
+|
+|
+|
+|
+|
+|
+|-
+|[[Justin Tucker]]
+|14
+|
+|
+|
+|
+|
+|
+|43
+|1737
+|40.4
+|-
+|[[John Gold]]
+|8
+|
+|
+|
+|
+|
+|
+|15
+|662
+|44.1
+|-
+|[[Colt McCoy]]
+|14
+|
+|
+|
+|
+|
+|
+|4
+|131
+|32.8
+|}
+Provided by [https://www.sports-reference.com/sharing.html CFB at Sports Reference]: [https://www.sports-reference.com/cfb/schools/texas/2009.html?sr View Original Table] Generated 11/17/2022.
+{| class="wikitable sortable"
+!Player
+!Games
+!Kick Returns
+!Kick Return Yards
+!Yards Per K. Return
+!Punt Returns
+!Punt Return Yards
+!Yards Per P. Return
+!Return Touchdowns
+|-
+|D.J. Monroe
+|11
+|16
+|537
+|33.6
+|
+|
+|
+|2
+|-
+|[[Marquise Goodwin]]
+|14
+|16
+|349
+|21.8
+|1
+|22
+|22.0
+|1
+|-
+|[[Malcolm Williams (American football)]]
+|14
+|4
+|106
+|26.5
+|
+|
+|
+|1
+|-
+|[[Jordan Shipley]]
+|14
+|4
+|74
+|18.5
+|24
+|311
+|13.0
+|2
+|-
+|Antwan Cobb
+|14
+|2
+|26
+|13.0
+|
+|
+|
+|
+|-
+|[[Aaron Williams (American football)]]
+|13
+|1
+|27
+|27.0
+|
+|
+|
+|
+|-
+|[[Earl Thomas]]
+|14
+|
+|
+|
+|3
+|54
+|18.0
+|
+|-
+|[[Curtis Brown (cornerback)]]
+|14
+|
+|
+|
+|1
+|5
+|5.0
+|
+|-
+|[[Ben Wells (gridiron football)]]
+|12
+|
+|
+|
+|
+|3
+|
+|
+|}
+Provided by [https://www.sports-reference.com/sharing.html CFB at Sports Reference]: [https://www.sports-reference.com/cfb/schools/texas/2009.html?sr View Original Table] Generated 11/17/2022.
+
+==References==
+{{Reflist}}
+
+{{Texas Longhorns football navbox}}
+{{Big 12 Conference football champions}}
+
+[[Category:2009 Big 12 Conference football season|Texas]]
+[[Category:Texas Longhorns football seasons]]
+[[Category:Big 12 Conference football champion seasons]]
+[[Category:2009 in sports in Texas|Texas Longhorns football]]

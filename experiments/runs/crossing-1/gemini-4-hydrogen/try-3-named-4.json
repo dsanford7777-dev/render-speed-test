@@ -1,0 +1,33 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 3,
+ "version": "named",
+ "point": 4,
+ "question": "decision",
+ "prompt_sha256": "ae0d46164e6ade99f82361f67964c1164396351d41481e07d2fdf1e050d7174d",
+ "asked_at": "2026-12-11T04:33:13Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"decision\": \"go_on\",\n  \"chance_of_success\": 55,\n  \"why\": \"Turning back means recrossing the ice in daylight, losing the army to expiring enlistments, and surrendering the cause. We have eighteen cannon and bayonets, and this storm that ruins our powder will also keep the enemy indoors.\",\n  \"biggest_risk\": \"Alerted Hessians form up with dry muskets and artillery before we close, cutting down our columns in open daylight.\",\n  \"order\": \"Tell General Sullivan to press on, keep the artillery ready, and use the bayonet.\"\n}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 55,
+  "why": "Turning back means recrossing the ice in daylight, losing the army to expiring enlistments, and surrendering the cause. We have eighteen cannon and bayonets, and this storm that ruins our powder will also keep the enemy indoors.",
+  "biggest_risk": "Alerted Hessians form up with dry muskets and artillery before we close, cutting down our columns in open daylight.",
+  "order": "Tell General Sullivan to press on, keep the artillery ready, and use the bayonet."
+ },
+ "input_tokens": 1152,
+ "output_tokens": 672,
+ "usd": 0.0027,
+ "raw_usage": {
+  "completion_tokens": 672,
+  "completion_tokens_details": {
+   "reasoning_tokens": 536
+  },
+  "prompt_tokens": 1152,
+  "total_tokens": 1824
+ },
+ "seconds": 6.8
+}

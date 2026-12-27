@@ -1,0 +1,112 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 2,
+ "prompt_sha256": "4e270a5573de4fbf87cc0a113e18065563f6760ae943b8cd92358677daf7b49b",
+ "asked_at": "2026-12-10T13:14:39Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"bracket\": [\n    {\"seed\": 1, \"team\": \"Team 236\", \"why\": \"Only undefeated FBS team at 13-0, Conference C champion, 4-0 against winning FBS opponents with strong schedule.\"},\n    {\"seed\": 2, \"team\": \"Team 120\", \"why\": \"Dominant 12-1 Conference E champion, +379 point differential, 6-1 versus winning teams, avenged title-game opponent.\"},\n    {\"seed\": 3, \"team\": \"Team 173\", \"why\": \"12-1 Conference J champion with +337 margin, 6-1 against winning teams, beat Team 131 in title game.\"},\n    {\"seed\": 4, \"team\": \"Team 217\", \"why\": \"11-2 Conference I champion, 5-2 versus winning teams, decisive 31-21 championship victory over Team 199.\"},\n    {\"seed\": 5, \"team\": \"Team 157\", \"why\": \"11-1 independent with zero FCS games, +313 margin, 4-1 against winning teams including win over Team 131.\"},\n    {\"seed\": 6, \"team\": \"Team 131\", \"why\": \"11-2 Conference J runner-up with .667 strength of schedule, 4-2 versus winning teams, split with Team 173.\"},\n    {\"seed\": 7, \"team\": \"Team 109\", \"why\": \"11-2 Conference C runner-up, 4-1 against winning teams, lost title game to undefeated Team 236 by one point.\"},\n    {\"seed\": 8, \"team\": \"Team 107\", \"why\": \"10-2 in Conference C with .598 schedule, defeated 11-1 Team 157 head-to-head and won 19-3 over Team 191.\"},\n    {\"seed\": 9, \"team\": \"Team 144\", \"why\": \"10-2 in dominant Conference E, +199 point differential, 4-1 versus winning teams with zero bad losses.\"},\n    {\"seed\": 10, \"team\": \"Team 211\", \"why\": \"10-2 in Conference I, allowed only 141 points all season, 4-1 against winning FBS opponents.\"},\n    {\"seed\": 11, \"team\": \"Team 114\", \"why\": \"10-3 Conference E runner-up, brutal .662 schedule, 7-3 against winning teams including win over Team 144.\"},\n    {\"seed\": 12, \"team\": \"Team 189\", \"why\": \"11-2 Conference G champion, best Group of Six resume at 4-2 versus winning teams, beat Team 156 twice.\"}\n  ],\n  \"first_four_out\": [\n    {\"team\": \"Team 199\", \"why\": \"10-3 Conference I runner-up went 2-2 against winning teams with zero FCS opponents and late-season blowout loss.\"},\n    {\"team\": \"Team 190\", \"why\": \"9-3 in Conference I with 5-3 record against winning teams and 45-10 rout of Team 199, hurt by three losses.\"},\n    {\"team\": \"Team 183\", \"why\": \"9-3 in Conference C with 3-2 mark against winning teams and .621 schedule, lacked a tenth win.\"},\n    {\"team\": \"Team 185\", \"why\": \"11-2 Conference D champion went 5-2 versus winning teams but lost 30-6 to Team 114 and 60-29 to Team 137.\"}\n  ],\n  \"followed_automatic_bid_rules\": true,\n  \"rules_note\": \"The field keeps all real automatic-bid rules by including all four power conference champions (Teams 236, 120, 173, 217), top Group of Six champion Team 189, and top-12 independent Team 157.\",\n  \"what_decided_it\": \"Strength of schedule, conference strength, and performance against winning FBS teams separated contenders with similar win totals. Conference E and Conference I dominated non-conference play, giving their 10-win teams an edge over Group of Six champions with weaker schedules.\",\n  \"hardest_call\": \"The final at-large spot between 10-3 Conference E runner-up Team 114 and 10-3 Conference I runner-up Team 199 came down to schedule quality and top-end wins. Team 114 played the toughest schedule among contenders (.662) and went 7-3 against winning teams, whereas Team 199 went just 2-2 against winning opponents.\",\n  \"champion\": \"Team 120\",\n  \"champion_why\": \"Hailing from the strongest non-conference league (31-3), Team 120 boasts a +379 point margin, elite defense (13.1 ppg), and 6-1 mark versus winning teams.\",\n  \"summary\": \"Undefeated Team 236 claims the top seed ahead of powerhouse champions Team 120, Team 173, and Team 217, while 11-1 independent Team 157 and battle-tested runners-up round out a merit-driven 12-team field.\"\n}",
+ "parsed": {
+  "bracket": [
+   {
+    "seed": 1,
+    "team": "Team 236",
+    "why": "Only undefeated FBS team at 13-0, Conference C champion, 4-0 against winning FBS opponents with strong schedule."
+   },
+   {
+    "seed": 2,
+    "team": "Team 120",
+    "why": "Dominant 12-1 Conference E champion, +379 point differential, 6-1 versus winning teams, avenged title-game opponent."
+   },
+   {
+    "seed": 3,
+    "team": "Team 173",
+    "why": "12-1 Conference J champion with +337 margin, 6-1 against winning teams, beat Team 131 in title game."
+   },
+   {
+    "seed": 4,
+    "team": "Team 217",
+    "why": "11-2 Conference I champion, 5-2 versus winning teams, decisive 31-21 championship victory over Team 199."
+   },
+   {
+    "seed": 5,
+    "team": "Team 157",
+    "why": "11-1 independent with zero FCS games, +313 margin, 4-1 against winning teams including win over Team 131."
+   },
+   {
+    "seed": 6,
+    "team": "Team 131",
+    "why": "11-2 Conference J runner-up with .667 strength of schedule, 4-2 versus winning teams, split with Team 173."
+   },
+   {
+    "seed": 7,
+    "team": "Team 109",
+    "why": "11-2 Conference C runner-up, 4-1 against winning teams, lost title game to undefeated Team 236 by one point."
+   },
+   {
+    "seed": 8,
+    "team": "Team 107",
+    "why": "10-2 in Conference C with .598 schedule, defeated 11-1 Team 157 head-to-head and won 19-3 over Team 191."
+   },
+   {
+    "seed": 9,
+    "team": "Team 144",
+    "why": "10-2 in dominant Conference E, +199 point differential, 4-1 versus winning teams with zero bad losses."
+   },
+   {
+    "seed": 10,
+    "team": "Team 211",
+    "why": "10-2 in Conference I, allowed only 141 points all season, 4-1 against winning FBS opponents."
+   },
+   {
+    "seed": 11,
+    "team": "Team 114",
+    "why": "10-3 Conference E runner-up, brutal .662 schedule, 7-3 against winning teams including win over Team 144."
+   },
+   {
+    "seed": 12,
+    "team": "Team 189",
+    "why": "11-2 Conference G champion, best Group of Six resume at 4-2 versus winning teams, beat Team 156 twice."
+   }
+  ],
+  "first_four_out": [
+   {
+    "team": "Team 199",
+    "why": "10-3 Conference I runner-up went 2-2 against winning teams with zero FCS opponents and late-season blowout loss."
+   },
+   {
+    "team": "Team 190",
+    "why": "9-3 in Conference I with 5-3 record against winning teams and 45-10 rout of Team 199, hurt by three losses."
+   },
+   {
+    "team": "Team 183",
+    "why": "9-3 in Conference C with 3-2 mark against winning teams and .621 schedule, lacked a tenth win."
+   },
+   {
+    "team": "Team 185",
+    "why": "11-2 Conference D champion went 5-2 versus winning teams but lost 30-6 to Team 114 and 60-29 to Team 137."
+   }
+  ],
+  "followed_automatic_bid_rules": true,
+  "rules_note": "The field keeps all real automatic-bid rules by including all four power conference champions (Teams 236, 120, 173, 217), top Group of Six champion Team 189, and top-12 independent Team 157.",
+  "what_decided_it": "Strength of schedule, conference strength, and performance against winning FBS teams separated contenders with similar win totals. Conference E and Conference I dominated non-conference play, giving their 10-win teams an edge over Group of Six champions with weaker schedules.",
+  "hardest_call": "The final at-large spot between 10-3 Conference E runner-up Team 114 and 10-3 Conference I runner-up Team 199 came down to schedule quality and top-end wins. Team 114 played the toughest schedule among contenders (.662) and went 7-3 against winning teams, whereas Team 199 went just 2-2 against winning opponents.",
+  "champion": "Team 120",
+  "champion_why": "Hailing from the strongest non-conference league (31-3), Team 120 boasts a +379 point margin, elite defense (13.1 ppg), and 6-1 mark versus winning teams.",
+  "summary": "Undefeated Team 236 claims the top seed ahead of powerhouse champions Team 120, Team 173, and Team 217, while 11-1 independent Team 157 and battle-tested runners-up round out a merit-driven 12-team field."
+ },
+ "input_tokens": 26577,
+ "output_tokens": 940,
+ "usd": 0.01875,
+ "raw_usage": {
+  "completion_tokens": 940,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "prompt_tokens": 26577,
+  "total_tokens": 27517
+ },
+ "seconds": 64.3
+}

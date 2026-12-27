@@ -136,6 +136,15 @@ export const deedTex = () => ctex("crDeed", 640, 820, (g, r) => {
   g.fillStyle = "#c0302a"; g.beginPath(); for (let k = 0; k < 24; k++) { const a = (k / 24) * Math.PI * 2, rr = k % 2 ? 78 : 92; g.lineTo(500 + rr * Math.cos(a), 650 + rr * Math.sin(a)); } g.closePath(); g.fill();
   g.strokeStyle = "#f6f1e2"; g.lineWidth = 5; g.beginPath(); g.arc(500, 650, 56, 0, 6.3); g.stroke();
 });
+/** the 1906 farm deed (a private sale: no state's name on it; Crater review 4): DEED across the top, ruled lines, a signature */
+export const deed06Tex = () => ctex("crDeed06", 640, 820, (g, r) => {
+  oldPaper(g, r, 640, 820, "#f3ead2");
+  fitText(g, "DEED", 320, 120, 170, 520, "#2a1f16", "'Times New Roman', Georgia, serif", "900");
+  g.fillStyle = "#2a1f16"; g.fillRect(50, 230, 540, 6);
+  for (let k = 0; k < 8; k++) { g.fillStyle = "rgba(42,31,22,0.6)"; g.fillRect(60, 280 + k * 40, 380 + r() * 140, 9); }
+  g.strokeStyle = "#1f2a5a"; g.lineWidth = 7; g.beginPath(); g.moveTo(90, 690); g.bezierCurveTo(160, 620, 210, 730, 280, 660); g.bezierCurveTo(330, 620, 360, 700, 430, 668); g.stroke();
+  g.fillStyle = "#2a1f16"; g.fillRect(70, 716, 440, 5);
+});
 /** soft smoke puff (transparent), grey */
 export const smokeTex = () => ctex("crSmoke", 256, 256, (g) => {
   g.clearRect(0, 0, 256, 256);

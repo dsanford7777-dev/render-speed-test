@@ -1,0 +1,35 @@
+INFOBOX
+location = Shajareh Tayyebeh Elementary School Minab, Hormozgan province, Iran
+date = 2026-02-28
+part_of = the 2026 Iran war
+border = infobox
+perrow = 1/2
+footer = From top, left to right: Bystanders and Humanitarian aid#Aid workers, rescue workers search through the rubble, Mourners gather for the #Mass funeral and burial, mass funeral and burial, Remains of a classroom after the strike }}
+time_zone = UTC+03:30
+time = First strike: ~11:22 a.m. IRST Second strike: ~2:30 p.m. IRST
+frame = yes
+plain = yes
+frame-align = center
+frame-height = 300
+type = point
+marker = school
+name = Shajareh Tayyebeh Elementary School
+type2 = shape-inverse
+id2 = Q794
+stroke-opacity2 = 0
+fill2 = #000000
+fill-opacity2 = 0.1
+frame-lat = SWITCH:27.108,32.5
+frame-long = SWITCH:57.085,53.5
+zoom = SWITCH:15,4
+switch = Minab school,relative to Iran }}
+type = Double-tap missile strike
+weapons = RGM/UGM-109 Tomahawk Land Attack Missile (TLAM)
+deaths = 156 total:; 120 children (73 boy students, 47 girl students); 35 adults (26 woman teachers, 7 parents, 1 school bus driver, 1 clinic worker); 1 fetus
+injuries = 95
+victims = Primarily schoolchildren
+
+LEAD
+On 28 February 2026, the first day of the 2026 Iran war, the United States (US) Armed Forces struck the Shajareh Tayyebeh Elementary School in Minab, Hormozgan province in southern Iran with a Tomahawk missile, before following up with others in close proximity, directly killing 156 civilians, including 120 schoolchildren and 35 adults, based on old intelligence that an Iranian base was located there. As of 2026-September-22, the attack was the deadliest strike in terms of civilian casualties in the ongoing war; it was also the deadliest US attack on civilians in the 21st century, being the deadliest since the Amiriyah shelter bombing in 1991. 
+Independent investigations, satellite-based analyses, and witness accounts concluded that the school was hit by a US military strike. Sources involved with the US military's internal investigation corroborated that the strike was perpetrated by the US — being aware within hours of the strike — despite the probe not being concluded. 
+The attack was condemned by the Iranian government, the UN Educational, Scientific and Cultural Organization (UNESCO), the UN Secretary-General (UNSG), some of the US Congress, and other international human rights organizations and activists as a violation of international humanitarian law (IHL). A UN fact-finding mission concluded that there was reasonable grounds to believe the US committed war crimes. US congresspersons and international media outlets condemned the use of AI warfare against Iran, including the Department of Defense's (DoD) Project Maven — a target tagging system integrating elements of Palantir's Maven Smart System and Anthropic's Claude large language model.

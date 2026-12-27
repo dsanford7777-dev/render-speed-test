@@ -1,0 +1,1128 @@
+{
+ "experiment": "conference-swap",
+ "format": "swap",
+ "max_tokens": 16000,
+ "season": "swap-2026",
+ "prompt_sha256": "315207f1de03de189cfbb1621d2b0e1a3fc112edaed8ccec652327df7a7cd9c7",
+ "prompt_characters": 115825,
+ "tries_per_model": 3,
+ "dry_run": false,
+ "kie_wait_minutes": 20.0,
+ "trades": [
+  [
+   "Utah",
+   "Georgia"
+  ],
+  [
+   "Indiana",
+   "Texas"
+  ],
+  [
+   "Boise State",
+   "Alabama"
+  ]
+ ],
+ "usd_total": 0.3091,
+ "tries": [
+  {
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "try": 1,
+   "answered": true,
+   "valid": false,
+   "problems": [
+    "the reply holds no JSON object"
+   ],
+   "usd": 0.01444,
+   "seconds": 64.5,
+   "input_tokens": 64415,
+   "output_tokens": 16000,
+   "digest": null
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "try": 2,
+   "answered": true,
+   "valid": false,
+   "problems": [
+    "the reply holds no JSON object"
+   ],
+   "usd": 0.01444,
+   "seconds": 63.7,
+   "input_tokens": 64415,
+   "output_tokens": 16000,
+   "digest": null
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "try": 3,
+   "answered": true,
+   "valid": false,
+   "problems": [
+    "the reply holds no JSON object"
+   ],
+   "usd": 0.01444,
+   "seconds": 67.2,
+   "input_tokens": 64415,
+   "output_tokens": 16000,
+   "digest": null
+  },
+  {
+   "model": "gpt-6-1-terra",
+   "provider": "kie",
+   "try": 1,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0191,
+   "seconds": 47.9,
+   "input_tokens": 51553,
+   "output_tokens": 2423,
+   "digest": {
+    "as_played": [
+     "Georgia",
+     "Utah",
+     "Wake Forest",
+     "Notre Dame",
+     "Miami",
+     "Indiana",
+     "Texas",
+     "Tennessee",
+     "BYU",
+     "Texas Tech",
+     "Iowa",
+     "Alabama"
+    ],
+    "trades": [
+     {
+      "after": [
+       "Georgia",
+       "Wake Forest",
+       "Notre Dame",
+       "Miami",
+       "Indiana",
+       "Texas",
+       "Tennessee",
+       "BYU",
+       "Texas Tech",
+       "Utah",
+       "Iowa",
+       "Alabama"
+      ],
+      "teams": {
+       "Utah": {
+        "record": "10-2",
+        "lost_to": [
+         "Alabama",
+         "South Carolina"
+        ],
+        "title_game": "not in it",
+        "seed_as_played": 2,
+        "seed_after": 10
+       },
+       "Georgia": {
+        "record": "12-0",
+        "lost_to": [],
+        "title_game": "wins it",
+        "seed_as_played": 1,
+        "seed_after": 1
+       }
+      }
+     },
+     {
+      "after": [
+       "Georgia",
+       "Utah",
+       "Texas",
+       "Wake Forest",
+       "Notre Dame",
+       "Miami",
+       "Tennessee",
+       "BYU",
+       "Texas Tech",
+       "Iowa",
+       "Alabama",
+       "USC"
+      ],
+      "teams": {
+       "Indiana": {
+        "record": "8-4",
+        "lost_to": [
+         "Ohio State",
+         "Tennessee",
+         "Florida",
+         "LSU"
+        ],
+        "title_game": "not in it",
+        "seed_as_played": 6,
+        "seed_after": null
+       },
+       "Texas": {
+        "record": "12-0",
+        "lost_to": [],
+        "title_game": "wins it",
+        "seed_as_played": 7,
+        "seed_after": 3
+       }
+      }
+     },
+     {
+      "after": [
+       "Georgia",
+       "Utah",
+       "Alabama",
+       "Wake Forest",
+       "Notre Dame",
+       "Miami",
+       "Indiana",
+       "Texas",
+       "Tennessee",
+       "BYU",
+       "Texas Tech",
+       "Iowa"
+      ],
+      "teams": {
+       "Boise State": {
+        "record": "6-6",
+        "lost_to": [
+         "Kentucky",
+         "South Carolina",
+         "Georgia",
+         "Tennessee",
+         "LSU",
+         "Auburn"
+        ],
+        "title_game": "not in it",
+        "seed_as_played": null,
+        "seed_after": null
+       },
+       "Alabama": {
+        "record": "12-0",
+        "lost_to": [],
+        "title_game": "wins it",
+        "seed_as_played": 12,
+        "seed_after": 3
+       }
+      }
+     }
+    ],
+    "own_trade": [
+     "Georgia",
+     "Sam Houston"
+    ],
+    "helped_most": "Alabama",
+    "hurt_most": "Indiana"
+   }
+  },
+  {
+   "model": "gpt-6-1-terra",
+   "provider": "kie",
+   "try": 2,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.00295,
+   "seconds": 29.3,
+   "input_tokens": 51553,
+   "output_tokens": 1424,
+   "digest": {
+    "as_played": [
+     "Georgia",
+     "Utah",
+     "Notre Dame",
+     "Wake Forest",
+     "Miami",
+     "Indiana",
+     "Texas",
+     "Tennessee",
+     "Texas Tech",
+     "BYU",
+     "Iowa",
+     "Alabama"
+    ],
+    "trades": [
+     {
+      "after": [
+       "Georgia",
+       "Notre Dame",
+       "Wake Forest",
+       "Miami",
+       "Indiana",
+       "Texas",
+       "Tennessee",
+       "Texas Tech",
+       "BYU",
+       "Iowa",
+       "Utah",
+       "Alabama"
+      ],
+      "teams": {
+       "Utah": {
+        "record": "10-2",
+        "lost_to": [
+         "Alabama",
+         "Ole Miss"
+        ],
+        "title_game": "not in it",
+        "seed_as_played": 2,
+        "seed_after": 11
+       },
+       "Georgia": {
+        "record": "12-0",
+        "lost_to": [],
+        "title_game": "wins it",
+        "seed_as_played": 1,
+        "seed_after": 1
+       }
+      }
+     },
+     {
+      "after": [
+       "Georgia",
+       "Utah",
+       "Notre Dame",
+       "Wake Forest",
+       "Texas",
+       "Miami",
+       "Tennessee",
+       "Texas Tech",
+       "BYU",
+       "Iowa",
+       "Alabama",
+       "Indiana"
+      ],
+      "teams": {
+       "Indiana": {
+        "record": "9-3",
+        "lost_to": [
+         "Ohio State",
+         "Tennessee",
+         "LSU"
+        ],
+        "title_game": "not in it",
+        "seed_as_played": 6,
+        "seed_after": 12
+       },
+       "Texas": {
+        "record": "11-1",
+        "lost_to": [
+         "Washington"
+        ],
+        "title_game": "wins it",
+        "seed_as_played": 7,
+        "seed_after": 5
+       }
+      }
+     },
+     {
+      "after": [
+       "Georgia",
+       "Utah",
+       "Notre Dame",
+       "Alabama",
+       "Wake Forest",
+       "Miami",
+       "Indiana",
+       "Texas",
+       "Tennessee",
+       "Texas Tech",
+       "BYU",
+       "Iowa"
+      ],
+      "teams": {
+       "Boise State": {
+        "record": "7-5",
+        "lost_to": [
+         "Kentucky",
+         "Georgia",
+         "Tennessee",
+         "LSU",
+         "Auburn"
+        ],
+        "title_game": "not in it",
+        "seed_as_played": null,
+        "seed_after": null
+       },
+       "Alabama": {
+        "record": "12-0",
+        "lost_to": [],
+        "title_game": "wins it",
+        "seed_as_played": 12,
+        "seed_after": 4
+       }
+      }
+     }
+    ],
+    "own_trade": [
+     "Georgia",
+     "Sam Houston"
+    ],
+    "helped_most": "Alabama",
+    "hurt_most": "Boise State"
+   }
+  },
+  {
+   "model": "gpt-6-1-terra",
+   "provider": "kie",
+   "try": 3,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0039,
+   "seconds": 41.0,
+   "input_tokens": 51553,
+   "output_tokens": 2073,
+   "digest": {
+    "as_played": [
+     "Georgia",
+     "Utah",
+     "Wake Forest",
+     "Notre Dame",
+     "Miami",
+     "Indiana",
+     "Tennessee",
+     "Texas",
+     "Texas Tech",
+     "BYU",
+     "Iowa",
+     "Alabama"
+    ],
+    "trades": [
+     {
+      "after": [
+       "Georgia",
+       "Wake Forest",
+       "Notre Dame",
+       "Miami",
+       "Indiana",
+       "Tennessee",
+       "Texas",
+       "Utah",
+       "BYU",
+       "Iowa",
+       "Texas Tech",
+       "Alabama"
+      ],
+      "teams": {
+       "Utah": {
+        "record": "11-1",
+        "lost_to": [
+         "Alabama"
+        ],
+        "title_game": "loses it",
+        "seed_as_played": 2,
+        "seed_after": 8
+       },
+       "Georgia": {
+        "record": "12-0",
+        "lost_to": [],
+        "title_game": "wins it",
+        "seed_as_played": 1,
+        "seed_after": 1
+       }
+      }
+     },
+     {
+      "after": [
+       "Georgia",
+       "Utah",
+       "Texas",
+       "Wake Forest",
+       "Notre Dame",
+       "Miami",
+       "Tennessee",
+       "Texas Tech",
+       "BYU",
+       "Iowa",
+       "Alabama",
+       "USC"
+      ],
+      "teams": {
+       "Indiana": {
+        "record": "8-4",
+        "lost_to": [
+         "Ohio State",
+         "Tennessee",
+         "Oklahoma",
+         "LSU"
+        ],
+        "title_game": "not in it",
+        "seed_as_played": 6,
+        "seed_after": null
+       },
+       "Texas": {
+        "record": "12-0",
+        "lost_to": [],
+        "title_game": "wins it",
+        "seed_as_played": 8,
+        "seed_after": 3
+       }
+      }
+     },
+     {
+      "after": [
+       "Georgia",
+       "Utah",
+       "Alabama",
+       "Wake Forest",
+       "Notre Dame",
+       "Miami",
+       "Indiana",
+       "Tennessee",
+       "Texas",
+       "Texas Tech",
+       "BYU",
+       "Iowa"
+      ],
+      "teams": {
+       "Boise State": {
+        "record": "7-5",
+        "lost_to": [
+         "Kentucky",
+         "Georgia",
+         "Tennessee",
+         "LSU",
+         "Auburn"
+        ],
+        "title_game": "not in it",
+        "seed_as_played": null,
+        "seed_after": null
+       },
+       "Alabama": {
+        "record": "12-0",
+        "lost_to": [],
+        "title_game": "wins it",
+        "seed_as_played": 12,
+        "seed_after": 3
+       }
+      }
+     }
+    ],
+    "own_trade": [
+     "Utah",
+     "Sam Houston"
+    ],
+    "helped_most": "Alabama",
+    "hurt_most": "Indiana"
+   }
+  },
+  {
+   "model": "grok-4-7",
+   "provider": "kie",
+   "try": 1,
+   "answered": true,
+   "valid": false,
+   "problems": [
+    "trade 3, Boise State: the games are not Alabama's 12 regular-season opponents in order",
+    "trade 3, Alabama: the games are not Boise State's 12 regular-season opponents in order",
+    "own_trade: it is one of the trades already given"
+   ],
+   "usd": 0.0472,
+   "seconds": 65.5,
+   "input_tokens": 47300,
+   "output_tokens": 3926,
+   "digest": null
+  },
+  {
+   "model": "grok-4-7",
+   "provider": "kie",
+   "try": 2,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0538,
+   "seconds": 110.4,
+   "input_tokens": 48616,
+   "output_tokens": 6202,
+   "digest": {
+    "as_played": [
+     "Utah",
+     "Georgia",
+     "Wake Forest",
+     "Indiana",
+     "Notre Dame",
+     "Miami",
+     "Texas",
+     "Texas Tech",
+     "Tennessee",
+     "BYU",
+     "Iowa",
+     "UCLA"
+    ],
+    "trades": [
+     {
+      "after": [
+       "Georgia",
+       "Utah",
+       "Wake Forest",
+       "Indiana",
+       "Notre Dame",
+       "Miami",
+       "Texas",
+       "Texas Tech",
+       "Tennessee",
+       "BYU",
+       "Iowa",
+       "UCLA"
+      ],
+      "teams": {
+       "Utah": {
+        "record": "11-1",
+        "lost_to": [
+         "Auburn"
+        ],
+        "title_game": "wins it",
+        "seed_as_played": 1,
+        "seed_after": 2
+       },
+       "Georgia": {
+        "record": "12-0",
+        "lost_to": [],
+        "title_game": "wins it",
+        "seed_as_played": 2,
+        "seed_after": 1
+       }
+      }
+     },
+     {
+      "after": [
+       "Texas",
+       "Utah",
+       "Georgia",
+       "Wake Forest",
+       "Notre Dame",
+       "Miami",
+       "Texas Tech",
+       "Tennessee",
+       "BYU",
+       "Iowa",
+       "UCLA",
+       "USC"
+      ],
+      "teams": {
+       "Indiana": {
+        "record": "9-3",
+        "lost_to": [
+         "Ohio State",
+         "Oklahoma",
+         "Florida"
+        ],
+        "title_game": "loses it",
+        "seed_as_played": 4,
+        "seed_after": null
+       },
+       "Texas": {
+        "record": "12-0",
+        "lost_to": [],
+        "title_game": "wins it",
+        "seed_as_played": 7,
+        "seed_after": 1
+       }
+      }
+     },
+     {
+      "after": [
+       "Utah",
+       "Georgia",
+       "Wake Forest",
+       "Indiana",
+       "Notre Dame",
+       "Miami",
+       "Texas",
+       "Alabama",
+       "Texas Tech",
+       "Tennessee",
+       "BYU",
+       "Iowa"
+      ],
+      "teams": {
+       "Boise State": {
+        "record": "7-5",
+        "lost_to": [
+         "Kentucky",
+         "Georgia",
+         "Tennessee",
+         "LSU",
+         "Auburn"
+        ],
+        "title_game": "not in it",
+        "seed_as_played": null,
+        "seed_after": null
+       },
+       "Alabama": {
+        "record": "12-0",
+        "lost_to": [],
+        "title_game": "wins it",
+        "seed_as_played": null,
+        "seed_after": 8
+       }
+      }
+     }
+    ],
+    "own_trade": [
+     "Georgia",
+     "Toledo"
+    ],
+    "helped_most": "Texas",
+    "hurt_most": "Indiana"
+   }
+  },
+  {
+   "model": "grok-4-7",
+   "provider": "kie",
+   "try": 3,
+   "answered": true,
+   "valid": false,
+   "problems": [
+    "own_trade: the two teams are in the same conference"
+   ],
+   "usd": 0.0491,
+   "seconds": 214.6,
+   "input_tokens": 47300,
+   "output_tokens": 4718,
+   "digest": null
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "provider": "kie",
+   "try": 1,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0496,
+   "seconds": 25.6,
+   "input_tokens": 55576,
+   "output_tokens": 5418,
+   "digest": {
+    "as_played": [
+     "Utah",
+     "Georgia",
+     "Wake Forest",
+     "Indiana",
+     "Notre Dame",
+     "Texas Tech",
+     "Miami",
+     "Tennessee",
+     "BYU",
+     "Texas",
+     "Iowa",
+     "Boise State"
+    ],
+    "trades": [
+     {
+      "after": [
+       "Georgia",
+       "Wake Forest",
+       "Indiana",
+       "Notre Dame",
+       "Texas Tech",
+       "Miami",
+       "Tennessee",
+       "BYU",
+       "Texas",
+       "Utah",
+       "Iowa",
+       "Boise State"
+      ],
+      "teams": {
+       "Utah": {
+        "record": "10-2",
+        "lost_to": [
+         "Alabama",
+         "Ole Miss"
+        ],
+        "title_game": "not in it",
+        "seed_as_played": 1,
+        "seed_after": 10
+       },
+       "Georgia": {
+        "record": "12-0",
+        "lost_to": [],
+        "title_game": "wins it",
+        "seed_as_played": 2,
+        "seed_after": 1
+       }
+      }
+     },
+     {
+      "after": [
+       "Utah",
+       "Georgia",
+       "Wake Forest",
+       "Texas",
+       "Notre Dame",
+       "Texas Tech",
+       "Miami",
+       "Tennessee",
+       "BYU",
+       "Iowa",
+       "Boise State",
+       "Alabama"
+      ],
+      "teams": {
+       "Indiana": {
+        "record": "9-3",
+        "lost_to": [
+         "Ohio State",
+         "Tennessee",
+         "Oklahoma"
+        ],
+        "title_game": "not in it",
+        "seed_as_played": 4,
+        "seed_after": null
+       },
+       "Texas": {
+        "record": "11-1",
+        "lost_to": [
+         "Washington"
+        ],
+        "title_game": "wins it",
+        "seed_as_played": 10,
+        "seed_after": 4
+       }
+      }
+     },
+     {
+      "after": [
+       "Utah",
+       "Georgia",
+       "Wake Forest",
+       "Indiana",
+       "Alabama",
+       "Notre Dame",
+       "Texas Tech",
+       "Miami",
+       "Tennessee",
+       "BYU",
+       "Texas",
+       "Iowa"
+      ],
+      "teams": {
+       "Boise State": {
+        "record": "7-5",
+        "lost_to": [
+         "Kentucky",
+         "Georgia",
+         "Tennessee",
+         "LSU",
+         "Auburn"
+        ],
+        "title_game": "not in it",
+        "seed_as_played": 12,
+        "seed_after": null
+       },
+       "Alabama": {
+        "record": "11-1",
+        "lost_to": [
+         "Oregon"
+        ],
+        "title_game": "wins it",
+        "seed_as_played": null,
+        "seed_after": 5
+       }
+      }
+     }
+    ],
+    "own_trade": [
+     "Alabama",
+     "Liberty"
+    ],
+    "helped_most": "Alabama",
+    "hurt_most": "Boise State"
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "provider": "kie",
+   "try": 2,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0194,
+   "seconds": 33.5,
+   "input_tokens": 55576,
+   "output_tokens": 5526,
+   "digest": {
+    "as_played": [
+     "Utah",
+     "Georgia",
+     "Wake Forest",
+     "Indiana",
+     "Notre Dame",
+     "Miami",
+     "Texas Tech",
+     "BYU",
+     "Tennessee",
+     "Iowa",
+     "Texas",
+     "Boise State"
+    ],
+    "trades": [
+     {
+      "after": [
+       "Georgia",
+       "Utah",
+       "Wake Forest",
+       "Indiana",
+       "Notre Dame",
+       "Miami",
+       "Texas Tech",
+       "BYU",
+       "Tennessee",
+       "Iowa",
+       "Texas",
+       "Boise State"
+      ],
+      "teams": {
+       "Utah": {
+        "record": "11-1",
+        "lost_to": [
+         "Alabama"
+        ],
+        "title_game": "wins it",
+        "seed_as_played": 1,
+        "seed_after": 2
+       },
+       "Georgia": {
+        "record": "12-0",
+        "lost_to": [],
+        "title_game": "wins it",
+        "seed_as_played": 2,
+        "seed_after": 1
+       }
+      }
+     },
+     {
+      "after": [
+       "Utah",
+       "Georgia",
+       "Texas",
+       "Wake Forest",
+       "Notre Dame",
+       "Miami",
+       "Texas Tech",
+       "BYU",
+       "Tennessee",
+       "Iowa",
+       "Indiana",
+       "Boise State"
+      ],
+      "teams": {
+       "Indiana": {
+        "record": "10-2",
+        "lost_to": [
+         "Ohio State",
+         "Tennessee"
+        ],
+        "title_game": "loses it",
+        "seed_as_played": 4,
+        "seed_after": 11
+       },
+       "Texas": {
+        "record": "12-0",
+        "lost_to": [],
+        "title_game": "wins it",
+        "seed_as_played": 11,
+        "seed_after": 3
+       }
+      }
+     },
+     {
+      "after": [
+       "Utah",
+       "Georgia",
+       "Wake Forest",
+       "Indiana",
+       "Alabama",
+       "Notre Dame",
+       "Miami",
+       "Texas Tech",
+       "BYU",
+       "Tennessee",
+       "Iowa",
+       "New Mexico"
+      ],
+      "teams": {
+       "Boise State": {
+        "record": "7-5",
+        "lost_to": [
+         "Kentucky",
+         "Georgia",
+         "Tennessee",
+         "LSU",
+         "Auburn"
+        ],
+        "title_game": "not in it",
+        "seed_as_played": 12,
+        "seed_after": null
+       },
+       "Alabama": {
+        "record": "11-1",
+        "lost_to": [
+         "Oregon"
+        ],
+        "title_game": "wins it",
+        "seed_as_played": null,
+        "seed_after": 5
+       }
+      }
+     }
+    ],
+    "own_trade": [
+     "Georgia",
+     "New Mexico"
+    ],
+    "helped_most": "Alabama",
+    "hurt_most": "Boise State"
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "provider": "kie",
+   "try": 3,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.02075,
+   "seconds": 36.3,
+   "input_tokens": 55576,
+   "output_tokens": 5967,
+   "digest": {
+    "as_played": [
+     "Utah",
+     "Georgia",
+     "Wake Forest",
+     "Indiana",
+     "Notre Dame",
+     "Miami",
+     "Texas Tech",
+     "Tennessee",
+     "BYU",
+     "Texas",
+     "Iowa",
+     "Boise State"
+    ],
+    "trades": [
+     {
+      "after": [
+       "Georgia",
+       "Utah",
+       "Wake Forest",
+       "Indiana",
+       "Notre Dame",
+       "Miami",
+       "Texas Tech",
+       "Tennessee",
+       "BYU",
+       "Texas",
+       "Iowa",
+       "Boise State"
+      ],
+      "teams": {
+       "Utah": {
+        "record": "11-1",
+        "lost_to": [
+         "Alabama"
+        ],
+        "title_game": "wins it",
+        "seed_as_played": 1,
+        "seed_after": 2
+       },
+       "Georgia": {
+        "record": "12-0",
+        "lost_to": [],
+        "title_game": "wins it",
+        "seed_as_played": 2,
+        "seed_after": 1
+       }
+      }
+     },
+     {
+      "after": [
+       "Utah",
+       "Texas",
+       "Georgia",
+       "Wake Forest",
+       "Notre Dame",
+       "Miami",
+       "Texas Tech",
+       "Tennessee",
+       "BYU",
+       "Iowa",
+       "Boise State",
+       "UCLA"
+      ],
+      "teams": {
+       "Indiana": {
+        "record": "9-3",
+        "lost_to": [
+         "Ohio State",
+         "Tennessee",
+         "Oklahoma"
+        ],
+        "title_game": "not in it",
+        "seed_as_played": 4,
+        "seed_after": null
+       },
+       "Texas": {
+        "record": "12-0",
+        "lost_to": [],
+        "title_game": "wins it",
+        "seed_as_played": 10,
+        "seed_after": 2
+       }
+      }
+     },
+     {
+      "after": [
+       "Utah",
+       "Georgia",
+       "Wake Forest",
+       "Indiana",
+       "Alabama",
+       "Notre Dame",
+       "Miami",
+       "Texas Tech",
+       "Tennessee",
+       "BYU",
+       "Texas",
+       "Iowa"
+      ],
+      "teams": {
+       "Boise State": {
+        "record": "7-5",
+        "lost_to": [
+         "Kentucky",
+         "Georgia",
+         "Tennessee",
+         "LSU",
+         "Auburn"
+        ],
+        "title_game": "not in it",
+        "seed_as_played": 12,
+        "seed_after": null
+       },
+       "Alabama": {
+        "record": "11-1",
+        "lost_to": [
+         "Oregon"
+        ],
+        "title_game": "wins it",
+        "seed_as_played": null,
+        "seed_after": 5
+       }
+      }
+     }
+    ],
+    "own_trade": [
+     "Georgia",
+     "Liberty"
+    ],
+    "helped_most": "Alabama",
+    "hurt_most": "Boise State"
+   }
+  }
+ ]
+}

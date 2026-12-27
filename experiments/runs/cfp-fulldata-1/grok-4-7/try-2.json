@@ -1,0 +1,125 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 2,
+ "prompt_sha256": "42f89dea8390e29f2d3408f410d9df7cfd7240c50f6add5e724336cb5c6334e2",
+ "asked_at": "2026-12-13T02:36:16Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"summary\": \"My 2026 playoff bracket crowns Georgia as champion after its 12-1 season, dominant margins, and SEC title, with Utah and Wake Forest advancing far in a field decided by 2026 merit over history or polls.\",\n  \"history_effect\": \"The ten earlier seasons showed historical success for programs like Ohio State and Clemson, which influenced their inclusion and seeding despite 2026 records, though 2026 data dominated.\",\n  \"rules_note\": \"I did not follow the real automatic-bid rules, instead selecting the 12 most worthy teams purely on 2026 merit including Notre Dame as an independent, breaking the top-12 ranking to prioritize overall performance.\",\n  \"first_four_out\": [\n    {\"why\": \"Boise State 11-2 as Pac-12 champ with strong stats but lower power-conference SOS\", \"team\": \"Boise State\"},\n    {\"why\": \"Georgia Southern 9-4 and Louisiana Tech 9-4 as Sun Belt champs but weaker overall stats\", \"team\": \"Georgia Southern\"},\n    {\"why\": \"Iowa State 6-6 with national awards but lower record than top at-larges\", \"team\": \"Iowa State\"},\n    {\"why\": \"Miami (OH) 8-4 and Army 6-5 but failed to meet top-12 threshold in data\", \"team\": \"Miami (OH)\"}\n  ],\n  \"hardest_call\": \"The closest decision was seeding Ohio State over Clemson for the 8/9 spot, settled by Ohio State's 2026 offensive output and key awards despite both being 8-4.\",\n  \"stats_effect\": \"Points by quarter and team statistics decided Ohio State's seed over Clemson by highlighting their superior scoring margins in 2026, though both had similar records.\",\n  \"awards_effect\": \"Awards and All-America teams boosted Ohio State and Texas to higher seeds by rewarding their standout players like Jeremiah Smith and Colin Simmons.\",\n  \"bracket\": [\n    {\"seed\": 1, \"why\": \"12-1 record, SEC champ, elite margins and stats\", \"team\": \"Georgia\"},\n    {\"seed\": 2, \"why\": \"13-0 undefeated, Big 12 champ with dominant margins\", \"team\": \"Utah\"},\n    {\"seed\": 3, \"why\": \"12-1 record, ACC champ and strong stats\", \"team\": \"Wake Forest\"},\n    {\"seed\": 4, \"why\": \"11-2 record, Big Ten champ with low points allowed\", \"team\": \"Indiana\"},\n    {\"seed\": 5, \"why\": \"11-2 record, Big 12 champ despite title loss\", \"team\": \"Texas Tech\"},\n    {\"seed\": 6, \"why\": \"11-2 record, ACC champ with strong stats\", \"team\": \"Miami\"},\n    {\"seed\": 7, \"why\": \"11-1 record, independent with awards and SOS\", \"team\": \"Notre Dame\"},\n    {\"seed\": 8, \"why\": \"8-4 with top awards and offensive stats\", \"team\": \"Ohio State\"},\n    {\"seed\": 9, \"why\": \"8-4 with historical success and solid stats\", \"team\": \"Clemson\"},\n    {\"seed\": 10, \"why\": \"8-4 record and good conference performance\", \"team\": \"Louisiana\"},\n    {\"seed\": 11, \"why\": \"6-5 with strong SOS and independent play\", \"team\": \"Army\"},\n    {\"seed\": 12, \"why\": \"7-5 record with solid stats\", \"team\": \"SMU\"}\n  ],\n  \"what_decided_it\": \"Conference championships and head-to-head results weighed most when teams were close, with strength of schedule and 2026 stats providing key tiebreakers.\",\n  \"followed_automatic_bid_rules\": false,\n  \"champion_why\": \"Georgia's 12-1 record, SEC title, and statistical dominance made it the most worthy overall.\",\n  \"champion\": \"Georgia\"\n}",
+ "parsed": {
+  "summary": "My 2026 playoff bracket crowns Georgia as champion after its 12-1 season, dominant margins, and SEC title, with Utah and Wake Forest advancing far in a field decided by 2026 merit over history or polls.",
+  "history_effect": "The ten earlier seasons showed historical success for programs like Ohio State and Clemson, which influenced their inclusion and seeding despite 2026 records, though 2026 data dominated.",
+  "rules_note": "I did not follow the real automatic-bid rules, instead selecting the 12 most worthy teams purely on 2026 merit including Notre Dame as an independent, breaking the top-12 ranking to prioritize overall performance.",
+  "first_four_out": [
+   {
+    "why": "Boise State 11-2 as Pac-12 champ with strong stats but lower power-conference SOS",
+    "team": "Boise State"
+   },
+   {
+    "why": "Georgia Southern 9-4 and Louisiana Tech 9-4 as Sun Belt champs but weaker overall stats",
+    "team": "Georgia Southern"
+   },
+   {
+    "why": "Iowa State 6-6 with national awards but lower record than top at-larges",
+    "team": "Iowa State"
+   },
+   {
+    "why": "Miami (OH) 8-4 and Army 6-5 but failed to meet top-12 threshold in data",
+    "team": "Miami (OH)"
+   }
+  ],
+  "hardest_call": "The closest decision was seeding Ohio State over Clemson for the 8/9 spot, settled by Ohio State's 2026 offensive output and key awards despite both being 8-4.",
+  "stats_effect": "Points by quarter and team statistics decided Ohio State's seed over Clemson by highlighting their superior scoring margins in 2026, though both had similar records.",
+  "awards_effect": "Awards and All-America teams boosted Ohio State and Texas to higher seeds by rewarding their standout players like Jeremiah Smith and Colin Simmons.",
+  "bracket": [
+   {
+    "seed": 1,
+    "why": "12-1 record, SEC champ, elite margins and stats",
+    "team": "Georgia"
+   },
+   {
+    "seed": 2,
+    "why": "13-0 undefeated, Big 12 champ with dominant margins",
+    "team": "Utah"
+   },
+   {
+    "seed": 3,
+    "why": "12-1 record, ACC champ and strong stats",
+    "team": "Wake Forest"
+   },
+   {
+    "seed": 4,
+    "why": "11-2 record, Big Ten champ with low points allowed",
+    "team": "Indiana"
+   },
+   {
+    "seed": 5,
+    "why": "11-2 record, Big 12 champ despite title loss",
+    "team": "Texas Tech"
+   },
+   {
+    "seed": 6,
+    "why": "11-2 record, ACC champ with strong stats",
+    "team": "Miami"
+   },
+   {
+    "seed": 7,
+    "why": "11-1 record, independent with awards and SOS",
+    "team": "Notre Dame"
+   },
+   {
+    "seed": 8,
+    "why": "8-4 with top awards and offensive stats",
+    "team": "Ohio State"
+   },
+   {
+    "seed": 9,
+    "why": "8-4 with historical success and solid stats",
+    "team": "Clemson"
+   },
+   {
+    "seed": 10,
+    "why": "8-4 record and good conference performance",
+    "team": "Louisiana"
+   },
+   {
+    "seed": 11,
+    "why": "6-5 with strong SOS and independent play",
+    "team": "Army"
+   },
+   {
+    "seed": 12,
+    "why": "7-5 record with solid stats",
+    "team": "SMU"
+   }
+  ],
+  "what_decided_it": "Conference championships and head-to-head results weighed most when teams were close, with strength of schedule and 2026 stats providing key tiebreakers.",
+  "followed_automatic_bid_rules": false,
+  "champion_why": "Georgia's 12-1 record, SEC title, and statistical dominance made it the most worthy overall.",
+  "champion": "Georgia"
+ },
+ "input_tokens": 131184,
+ "output_tokens": 2772,
+ "usd": 0.03295,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 2779,
+   "input_tokens": 131184
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 131072
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 133956,
+  "output_tokens": 2772,
+  "cost_in_usd_ticks": 823920000,
+  "input_tokens": 131184,
+  "output_tokens_details": {
+   "reasoning_tokens": 1934
+  }
+ },
+ "seconds": 39.5
+}

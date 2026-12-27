@@ -1,0 +1,978 @@
+[
+ {
+  "reply": "{\"approach\": \"balanced\", \"tempo\": \"normal\", \"why\": \"Balanced has by far the smallest fit penalty (0.7 versus 3.2 for run and 1.8 for pass), and its worst-case guess cost (1.3) is smaller than the alternatives', while hurry would cost 1 point of edge for clock we don't need yet.\"}",
+  "input_tokens": 2508,
+  "output_tokens": 638,
+  "usd": 0.00057,
+  "seconds": 3.3,
+  "asked_at": "2026-12-10T16:36:24Z",
+  "game": "semifinal-2",
+  "team": "Team 3",
+  "model": "claude-haiku-5-5",
+  "kind": "drive",
+  "attempt": 1,
+  "parsed": {
+   "approach": "balanced",
+   "tempo": "normal",
+   "why": "Balanced has by far the smallest fit penalty (0.7 versus 3.2 for run and 1.8 for pass), and its worst-case guess cost (1.3) is smaller than the alternatives', while hurry would cost 1 point of edge for clock we don't need yet."
+  },
+  "valid": true,
+  "prompt_sha256": "d20a67c644b5ae17578b002082347892b192eee8af38ae5ac78ed75a25f8a23d",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 3. The other team is Team 2.\n\nYOUR TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- your fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- your offense rating minus their defense rating: +4.0\n\nTHE OTHER TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- their fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- their offense rating minus your defense rating: +5.1\n\nEVERY DRIVE OF THIS GAME SO FAR\n(none yet)\n\nNOW\nScore: you 0, them 0. Q1 14:55 (1795 seconds left in the half, 3595 in the game).\nYour offense has the ball, 75 yards from the end zone. Call the approach and the tempo for this drive.\n\nReply with one JSON object and nothing else:\n{\"approach\": \"run\" | \"balanced\" | \"pass\", \"tempo\": \"hurry\" | \"normal\" | \"slow\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"balanced\", \"why\": \"Their offense and staff both have a 0.522 run share, making balanced by far their lowest fit-penalty call, so keying on balanced prevents giving them a +1.3 or +4.0 guess bonus.\"}",
+  "input_tokens": 1973,
+  "output_tokens": 599,
+  "usd": 0.003,
+  "seconds": 18.5,
+  "asked_at": "2026-12-10T16:36:43Z",
+  "game": "semifinal-2",
+  "team": "Team 2",
+  "model": "gemini-4-hydrogen",
+  "kind": "defense",
+  "attempt": 1,
+  "parsed": {
+   "call": "balanced",
+   "why": "Their offense and staff both have a 0.522 run share, making balanced by far their lowest fit-penalty call, so keying on balanced prevents giving them a +1.3 or +4.0 guess bonus."
+  },
+  "valid": true,
+  "prompt_sha256": "fdc5daa7671918a27a0d8660e6f037e4c910bb5c1319f2c47010d34b6d903cd1",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 2. The other team is Team 3.\n\nYOUR TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- your fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- your offense rating minus their defense rating: +5.1\n\nTHE OTHER TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- their fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- their offense rating minus your defense rating: +4.0\n\nEVERY DRIVE OF THIS GAME SO FAR\n(none yet)\n\nNOW\nScore: you 0, them 0. Q1 14:55 (1795 seconds left in the half, 3595 in the game).\nThe other team's offense has the ball, 75 yards from the end zone. Choose what your defense keys on for this drive. You do not know their call.\n\nReply with one JSON object and nothing else:\n{\"call\": \"run\" | \"balanced\" | \"pass\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"go\", \"why\": \"At fourth and 1 from the 1, going for it succeeds about 72-75% of the time with our positive edge, and a touchdown is worth far more than the near-certain 3-point field goal, so the expected value favors going.\"}",
+  "input_tokens": 2565,
+  "output_tokens": 315,
+  "usd": 0.00041,
+  "seconds": 2.1,
+  "asked_at": "2026-12-10T16:36:45Z",
+  "game": "semifinal-2",
+  "team": "Team 3",
+  "model": "claude-haiku-5-5",
+  "kind": "fourth_down",
+  "attempt": 1,
+  "parsed": {
+   "call": "go",
+   "why": "At fourth and 1 from the 1, going for it succeeds about 72-75% of the time with our positive edge, and a touchdown is worth far more than the near-certain 3-point field goal, so the expected value favors going."
+  },
+  "valid": true,
+  "prompt_sha256": "d60e5f53e588badcc59cedab31ac4c3803e9cefb3ff13890cfff674f7dd30411",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 3. The other team is Team 2.\n\nYOUR TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- your fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- your offense rating minus their defense rating: +4.0\n\nTHE OTHER TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- their fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- their offense rating minus your defense rating: +5.1\n\nEVERY DRIVE OF THIS GAME SO FAR\n(none yet)\n\nTHIS DRIVE\nStarted at Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. The offense's edge on this drive: +3.3.\n\nNOW\nScore: you 0, them 0. Q1 8:45 (1425 seconds left in the half, 3225 in the game).\nIt is fourth down and 1 for your offense, 1 yards from the end zone. A field goal from here is 18 yards.\n\nReply with one JSON object and nothing else:\n{\"call\": \"go\" | \"punt\" | \"field_goal\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"approach\": \"run\", \"tempo\": \"normal\", \"why\": \"Backed up at our own 1-yard line, running minimizes turnover risk and fits our offense and staff best.\"}",
+  "input_tokens": 2038,
+  "output_tokens": 402,
+  "usd": 0.00245,
+  "seconds": 13.0,
+  "asked_at": "2026-12-10T16:36:58Z",
+  "game": "semifinal-2",
+  "team": "Team 2",
+  "model": "gemini-4-hydrogen",
+  "kind": "drive",
+  "attempt": 1,
+  "parsed": {
+   "approach": "run",
+   "tempo": "normal",
+   "why": "Backed up at our own 1-yard line, running minimizes turnover risk and fits our offense and staff best."
+  },
+  "valid": true,
+  "prompt_sha256": "69382bc6e4ff6f3019ff4a0d35f58c8eb3ef0bde176b1e027d608c275f988ccb",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 2. The other team is Team 3.\n\nYOUR TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- your fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- your offense rating minus their defense rating: +5.1\n\nTHE OTHER TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- their fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- their offense rating minus your defense rating: +4.0\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n\nNOW\nScore: you 0, them 0. Q1 8:37 (1417 seconds left in the half, 3217 in the game).\nYour offense has the ball, 99 yards from the end zone. Call the approach and the tempo for this drive.\n\nReply with one JSON object and nothing else:\n{\"approach\": \"run\" | \"balanced\" | \"pass\", \"tempo\": \"hurry\" | \"normal\" | \"slow\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"run\", \"why\": \"Their offense is run-heavy (0.643 run share, with the run approach carrying the lowest fit penalty at 1.2), so keying run is most likely to subtract 4 points from their edge.\"}",
+  "input_tokens": 2583,
+  "output_tokens": 457,
+  "usd": 0.00049,
+  "seconds": 2.8,
+  "asked_at": "2026-12-10T16:37:01Z",
+  "game": "semifinal-2",
+  "team": "Team 3",
+  "model": "claude-haiku-5-5",
+  "kind": "defense",
+  "attempt": 1,
+  "parsed": {
+   "call": "run",
+   "why": "Their offense is run-heavy (0.643 run share, with the run approach carrying the lowest fit penalty at 1.2), so keying run is most likely to subtract 4 points from their edge."
+  },
+  "valid": true,
+  "prompt_sha256": "0392c8ecdde005f8e455bcbfdde04d0f372b8fb23b4dabbbe56d84f1efe3e413",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 3. The other team is Team 2.\n\nYOUR TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- your fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- your offense rating minus their defense rating: +4.0\n\nTHE OTHER TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- their fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- their offense rating minus your defense rating: +5.1\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n\nNOW\nScore: you 0, them 0. Q1 8:37 (1417 seconds left in the half, 3217 in the game).\nThe other team's offense has the ball, 99 yards from the end zone. Choose what your defense keys on for this drive. You do not know their call.\n\nReply with one JSON object and nothing else:\n{\"call\": \"run\" | \"balanced\" | \"pass\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"kick\", \"why\": \"Up 6-0 in the first quarter, taking the high-percentage extra point to go up 7-0 is the highest-expected-value play.\"}",
+  "input_tokens": 2073,
+  "output_tokens": 286,
+  "usd": 0.0021,
+  "seconds": 10.1,
+  "asked_at": "2026-12-10T16:37:11Z",
+  "game": "semifinal-2",
+  "team": "Team 2",
+  "model": "gemini-4-hydrogen",
+  "kind": "after_td",
+  "attempt": 1,
+  "parsed": {
+   "call": "kick",
+   "why": "Up 6-0 in the first quarter, taking the high-percentage extra point to go up 7-0 is the highest-expected-value play."
+  },
+  "valid": true,
+  "prompt_sha256": "bd8e54e006f3c1958f65fefe755287c50f31ceb3e99456bbee94f72c19297acc",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 2. The other team is Team 3.\n\nYOUR TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- your fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- your offense rating minus their defense rating: +5.1\n\nTHE OTHER TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- their fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- their offense rating minus your defense rating: +4.0\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n\nTHIS DRIVE\nStarted at Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. The offense's edge on this drive: -0.1. Result: touchdown.\n\nNOW\nScore: you 6, them 0. Q1 2:58 (1078 seconds left in the half, 2878 in the game).\nYour team has just scored a touchdown (the score above includes its 6 points). Kick the extra point or go for two?\n\nReply with one JSON object and nothing else:\n{\"call\": \"kick\" | \"two\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"approach\": \"balanced\", \"tempo\": \"normal\", \"why\": \"Balanced has the smallest fit penalty for our matched USC offense and staff (0.7 versus 3.2 for run and 1.8 for pass), and hurry would cost about 1 point of edge here with plenty of clock left in the half.\"}",
+  "input_tokens": 2666,
+  "output_tokens": 635,
+  "usd": 0.00058,
+  "seconds": 3.8,
+  "asked_at": "2026-12-10T16:37:15Z",
+  "game": "semifinal-2",
+  "team": "Team 3",
+  "model": "claude-haiku-5-5",
+  "kind": "drive",
+  "attempt": 1,
+  "parsed": {
+   "approach": "balanced",
+   "tempo": "normal",
+   "why": "Balanced has the smallest fit penalty for our matched USC offense and staff (0.7 versus 3.2 for run and 1.8 for pass), and hurry would cost about 1 point of edge here with plenty of clock left in the half."
+  },
+  "valid": true,
+  "prompt_sha256": "126afc46be254577572d5020230d3f41f579d3da795cd75e01c9bf0c8deb4429",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 3. The other team is Team 2.\n\nYOUR TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- your fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- your offense rating minus their defense rating: +4.0\n\nTHE OTHER TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- their fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- their offense rating minus your defense rating: +5.1\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n\nNOW\nScore: you 0, them 7. Q1 2:53 (1073 seconds left in the half, 2873 in the game).\nYour offense has the ball, 75 yards from the end zone. Call the approach and the tempo for this drive.\n\nReply with one JSON object and nothing else:\n{\"approach\": \"run\" | \"balanced\" | \"pass\", \"tempo\": \"hurry\" | \"normal\" | \"slow\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"balanced\", \"why\": \"Balanced is their lowest fit-penalty approach (0.7) and keying balanced prevents them from getting any positive guess bonus if they switch to pass or run.\"}",
+  "input_tokens": 2086,
+  "output_tokens": 445,
+  "usd": 0.0026,
+  "seconds": 13.6,
+  "asked_at": "2026-12-10T16:37:28Z",
+  "game": "semifinal-2",
+  "team": "Team 2",
+  "model": "gemini-4-hydrogen",
+  "kind": "defense",
+  "attempt": 1,
+  "parsed": {
+   "call": "balanced",
+   "why": "Balanced is their lowest fit-penalty approach (0.7) and keying balanced prevents them from getting any positive guess bonus if they switch to pass or run."
+  },
+  "valid": true,
+  "prompt_sha256": "130dd06af42138b9265a46ca6bac518c8737886df58c7814f1e5702b986aa3d4",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 2. The other team is Team 3.\n\nYOUR TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- your fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- your offense rating minus their defense rating: +5.1\n\nTHE OTHER TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- their fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- their offense rating minus your defense rating: +4.0\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n\nNOW\nScore: you 7, them 0. Q1 2:53 (1073 seconds left in the half, 2873 in the game).\nThe other team's offense has the ball, 75 yards from the end zone. Choose what your defense keys on for this drive. You do not know their call.\n\nReply with one JSON object and nothing else:\n{\"call\": \"run\" | \"balanced\" | \"pass\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"kick\", \"why\": \"A two-point try succeeds only about 38-42% of the time given our staff's rating gap, while the extra point is about 96.5%, so kicking is worth more and ties the game at 7-7.\"}",
+  "input_tokens": 2720,
+  "output_tokens": 402,
+  "usd": 0.00047,
+  "seconds": 3.2,
+  "asked_at": "2026-12-10T16:37:31Z",
+  "game": "semifinal-2",
+  "team": "Team 3",
+  "model": "claude-haiku-5-5",
+  "kind": "after_td",
+  "attempt": 1,
+  "parsed": {
+   "call": "kick",
+   "why": "A two-point try succeeds only about 38-42% of the time given our staff's rating gap, while the extra point is about 96.5%, so kicking is worth more and ties the game at 7-7."
+  },
+  "valid": true,
+  "prompt_sha256": "cf847d2848e9a287e2301ec3ba5c2b7377a5716ed688d6362495e99249b5de1d",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 3. The other team is Team 2.\n\nYOUR TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- your fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- your offense rating minus their defense rating: +4.0\n\nTHE OTHER TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- their fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- their offense rating minus your defense rating: +5.1\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n\nTHIS DRIVE\nStarted at Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. The offense's edge on this drive: +3.3. Result: touchdown.\n\nNOW\nScore: you 6, them 7. Q2 12:06 (726 seconds left in the half, 2526 in the game).\nYour team has just scored a touchdown (the score above includes its 6 points). Kick the extra point or go for two?\n\nReply with one JSON object and nothing else:\n{\"call\": \"kick\" | \"two\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"approach\": \"balanced\", \"tempo\": \"normal\", \"why\": \"Balanced has nearly the same fit penalty as run while punishing the defense if they key run again as they did on our first drive.\"}",
+  "input_tokens": 2142,
+  "output_tokens": 513,
+  "usd": 0.0028,
+  "seconds": 40.4,
+  "asked_at": "2026-12-10T16:38:12Z",
+  "game": "semifinal-2",
+  "team": "Team 2",
+  "model": "gemini-4-hydrogen",
+  "kind": "drive",
+  "attempt": 1,
+  "parsed": {
+   "approach": "balanced",
+   "tempo": "normal",
+   "why": "Balanced has nearly the same fit penalty as run while punishing the defense if they key run again as they did on our first drive."
+  },
+  "valid": true,
+  "prompt_sha256": "efc0c73c70393bd42006037d90563254f3a282d9872426f1c29a39c927900565",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 2. The other team is Team 3.\n\nYOUR TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- your fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- your offense rating minus their defense rating: +5.1\n\nTHE OTHER TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- their fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- their offense rating minus your defense rating: +4.0\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n\nNOW\nScore: you 7, them 7. Q2 11:54 (714 seconds left in the half, 2514 in the game).\nYour offense has the ball, 77 yards from the end zone. Call the approach and the tempo for this drive.\n\nReply with one JSON object and nothing else:\n{\"approach\": \"run\" | \"balanced\" | \"pass\", \"tempo\": \"hurry\" | \"normal\" | \"slow\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"run\", \"why\": \"Texas's fit penalties are lowest for run (1.2) and balanced (1.3) and their run share is 0.643, so run is their most likely call, and keying run gives a 4-point edge reduction if they run.\"}",
+  "input_tokens": 2728,
+  "output_tokens": 496,
+  "usd": 0.00052,
+  "seconds": 2.6,
+  "asked_at": "2026-12-10T16:38:14Z",
+  "game": "semifinal-2",
+  "team": "Team 3",
+  "model": "claude-haiku-5-5",
+  "kind": "defense",
+  "attempt": 1,
+  "parsed": {
+   "call": "run",
+   "why": "Texas's fit penalties are lowest for run (1.2) and balanced (1.3) and their run share is 0.643, so run is their most likely call, and keying run gives a 4-point edge reduction if they run."
+  },
+  "valid": true,
+  "prompt_sha256": "ec7a51e49843f0f0754a131f0a6c855bcd403cc87f82569dc6e5786ca15cfb2c",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 3. The other team is Team 2.\n\nYOUR TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- your fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- your offense rating minus their defense rating: +4.0\n\nTHE OTHER TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- their fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- their offense rating minus your defense rating: +5.1\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n\nNOW\nScore: you 7, them 7. Q2 11:54 (714 seconds left in the half, 2514 in the game).\nThe other team's offense has the ball, 77 yards from the end zone. Choose what your defense keys on for this drive. You do not know their call.\n\nReply with one JSON object and nothing else:\n{\"call\": \"run\" | \"balanced\" | \"pass\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"kick\", \"why\": \"Kicking the extra point is a high-percentage play that puts us up a full seven points (14-7) in the second quarter.\"}",
+  "input_tokens": 2178,
+  "output_tokens": 301,
+  "usd": 0.0022,
+  "seconds": 5.3,
+  "asked_at": "2026-12-10T16:38:20Z",
+  "game": "semifinal-2",
+  "team": "Team 2",
+  "model": "gemini-4-hydrogen",
+  "kind": "after_td",
+  "attempt": 1,
+  "parsed": {
+   "call": "kick",
+   "why": "Kicking the extra point is a high-percentage play that puts us up a full seven points (14-7) in the second quarter."
+  },
+  "valid": true,
+  "prompt_sha256": "ac8da1985afe01cb7723b0e3d5266321f7b192c399cdfb128a77bf717dd7db4a",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 2. The other team is Team 3.\n\nYOUR TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- your fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- your offense rating minus their defense rating: +5.1\n\nTHE OTHER TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- their fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- their offense rating minus your defense rating: +4.0\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n\nTHIS DRIVE\nStarted at Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. The offense's edge on this drive: +5.1. Result: touchdown.\n\nNOW\nScore: you 13, them 7. Q2 7:36 (456 seconds left in the half, 2256 in the game).\nYour team has just scored a touchdown (the score above includes its 6 points). Kick the extra point or go for two?\n\nReply with one JSON object and nothing else:\n{\"call\": \"kick\" | \"two\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"approach\": \"balanced\", \"tempo\": \"hurry\", \"why\": \"Balanced has our smallest fit penalty (0.7 vs 3.2 for run and 1.8 for pass) and costs only 1.3 if they key on it, while hurry costs just 1 point for our 78.8-play staff and saves clock as we trail with 451 seconds left in the half.\"}",
+  "input_tokens": 2813,
+  "output_tokens": 769,
+  "usd": 0.00067,
+  "seconds": 4.2,
+  "asked_at": "2026-12-10T16:38:24Z",
+  "game": "semifinal-2",
+  "team": "Team 3",
+  "model": "claude-haiku-5-5",
+  "kind": "drive",
+  "attempt": 1,
+  "parsed": {
+   "approach": "balanced",
+   "tempo": "hurry",
+   "why": "Balanced has our smallest fit penalty (0.7 vs 3.2 for run and 1.8 for pass) and costs only 1.3 if they key on it, while hurry costs just 1 point for our 78.8-play staff and saves clock as we trail with 451 seconds left in the half."
+  },
+  "valid": true,
+  "prompt_sha256": "569aa7f8b22a0f6968b0a18769f957e7f71a21ce05f34370905cb2d51b8153ad",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 3. The other team is Team 2.\n\nYOUR TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- your fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- your offense rating minus their defense rating: +4.0\n\nTHE OTHER TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- their fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- their offense rating minus your defense rating: +5.1\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n\nNOW\nScore: you 7, them 14. Q2 7:31 (451 seconds left in the half, 2251 in the game).\nYour offense has the ball, 75 yards from the end zone. Call the approach and the tempo for this drive.\n\nReply with one JSON object and nothing else:\n{\"approach\": \"run\" | \"balanced\" | \"pass\", \"tempo\": \"hurry\" | \"normal\" | \"slow\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"balanced\", \"why\": \"Team 3 has a 0.7 fit penalty on balanced and called it on both previous drives, so keying balanced either takes 4 points off their edge or gives up nothing.\"}",
+  "input_tokens": 2192,
+  "output_tokens": 329,
+  "usd": 0.0023,
+  "seconds": 4.5,
+  "asked_at": "2026-12-10T16:38:28Z",
+  "game": "semifinal-2",
+  "team": "Team 2",
+  "model": "gemini-4-hydrogen",
+  "kind": "defense",
+  "attempt": 1,
+  "parsed": {
+   "call": "balanced",
+   "why": "Team 3 has a 0.7 fit penalty on balanced and called it on both previous drives, so keying balanced either takes 4 points off their edge or gives up nothing."
+  },
+  "valid": true,
+  "prompt_sha256": "08f9564d3cb875344564491244f180ef00c272707d535e50391aea08c6c40538",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 2. The other team is Team 3.\n\nYOUR TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- your fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- your offense rating minus their defense rating: +5.1\n\nTHE OTHER TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- their fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- their offense rating minus your defense rating: +4.0\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n\nNOW\nScore: you 14, them 7. Q2 7:31 (451 seconds left in the half, 2251 in the game).\nThe other team's offense has the ball, 75 yards from the end zone. Choose what your defense keys on for this drive. You do not know their call.\n\nReply with one JSON object and nothing else:\n{\"call\": \"run\" | \"balanced\" | \"pass\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"go\", \"why\": \"A field goal is impossible from 84 yards, and a failed fourth-and-2 from our 33 leaves the opponent only about 4 yards better field than a punt would, while success keeps the ball with a fresh set of downs.\"}",
+  "input_tokens": 2871,
+  "output_tokens": 598,
+  "usd": 0.00059,
+  "seconds": 3.8,
+  "asked_at": "2026-12-10T16:38:32Z",
+  "game": "semifinal-2",
+  "team": "Team 3",
+  "model": "claude-haiku-5-5",
+  "kind": "fourth_down",
+  "attempt": 1,
+  "parsed": {
+   "call": "go",
+   "why": "A field goal is impossible from 84 yards, and a failed fourth-and-2 from our 33 leaves the opponent only about 4 yards better field than a punt would, while success keeps the ball with a fresh set of downs."
+  },
+  "valid": true,
+  "prompt_sha256": "3c03d2f9bc1e773cfd05a37c902c83fd8f148187e191c20fe0b74aff7b4fd0c4",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 3. The other team is Team 2.\n\nYOUR TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- your fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- your offense rating minus their defense rating: +4.0\n\nTHE OTHER TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- their fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- their offense rating minus your defense rating: +5.1\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n\nTHIS DRIVE\nStarted at Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. The offense's edge on this drive: +2.3.\n\nNOW\nScore: you 7, them 14. Q2 6:51 (411 seconds left in the half, 2211 in the game).\nIt is fourth down and 2 for your offense, 67 yards from the end zone. A field goal from here is 84 yards.\n\nReply with one JSON object and nothing else:\n{\"call\": \"go\" | \"punt\" | \"field_goal\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"approach\": \"balanced\", \"tempo\": \"normal\", \"why\": \"Balanced has nearly the same fit penalty as run while punishing the defense if they key run again, and normal tempo gives us plenty of time to drive 90 yards before halftime without sacrificing edge.\"}",
+  "input_tokens": 2262,
+  "output_tokens": 598,
+  "usd": 0.00315,
+  "seconds": 7.5,
+  "asked_at": "2026-12-10T16:38:40Z",
+  "game": "semifinal-2",
+  "team": "Team 2",
+  "model": "gemini-4-hydrogen",
+  "kind": "drive",
+  "attempt": 1,
+  "parsed": {
+   "approach": "balanced",
+   "tempo": "normal",
+   "why": "Balanced has nearly the same fit penalty as run while punishing the defense if they key run again, and normal tempo gives us plenty of time to drive 90 yards before halftime without sacrificing edge."
+  },
+  "valid": true,
+  "prompt_sha256": "647f0577064706552a530cd393e0577c98078d9e76e69e5bc513aa12fc639b0b",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 2. The other team is Team 3.\n\nYOUR TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- your fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- your offense rating minus their defense rating: +5.1\n\nTHE OTHER TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- their fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- their offense rating minus your defense rating: +4.0\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n\nNOW\nScore: you 14, them 7. Q2 5:15 (315 seconds left in the half, 2115 in the game).\nYour offense has the ball, 90 yards from the end zone. Call the approach and the tempo for this drive.\n\nReply with one JSON object and nothing else:\n{\"approach\": \"run\" | \"balanced\" | \"pass\", \"tempo\": \"hurry\" | \"normal\" | \"slow\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"run\", \"why\": \"Team 2's fit penalty is lowest for run (1.2) against balanced (1.3) and pass (3.8), and their run share of 0.643 suggests they'll run, so keying run should take 4 points off their edge if they call it.\"}",
+  "input_tokens": 2890,
+  "output_tokens": 1291,
+  "usd": 0.00093,
+  "seconds": 6.7,
+  "asked_at": "2026-12-10T16:38:46Z",
+  "game": "semifinal-2",
+  "team": "Team 3",
+  "model": "claude-haiku-5-5",
+  "kind": "defense",
+  "attempt": 1,
+  "parsed": {
+   "call": "run",
+   "why": "Team 2's fit penalty is lowest for run (1.2) against balanced (1.3) and pass (3.8), and their run share of 0.643 suggests they'll run, so keying run should take 4 points off their edge if they call it."
+  },
+  "valid": true,
+  "prompt_sha256": "9f610795dd7a13855473397a1b41655d0c141caa4ff97640a0680f55bcf1788c",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 3. The other team is Team 2.\n\nYOUR TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- your fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- your offense rating minus their defense rating: +4.0\n\nTHE OTHER TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- their fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- their offense rating minus your defense rating: +5.1\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n\nNOW\nScore: you 7, them 14. Q2 5:15 (315 seconds left in the half, 2115 in the game).\nThe other team's offense has the ball, 90 yards from the end zone. Choose what your defense keys on for this drive. You do not know their call.\n\nReply with one JSON object and nothing else:\n{\"call\": \"run\" | \"balanced\" | \"pass\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"punt\", \"why\": \"With a 69-yard field goal out of range and low odds on fourth-and-12, punting protects a 14-7 lead and pins Team 3 deep with 66 seconds left in the half.\"}",
+  "input_tokens": 1957,
+  "output_tokens": 45,
+  "usd": 0.0013,
+  "seconds": 15.8,
+  "asked_at": "2026-12-10T16:39:02Z",
+  "game": "semifinal-2",
+  "team": "Team 2",
+  "model": "gemini-4-hydrogen",
+  "kind": "fourth_down",
+  "attempt": 1,
+  "parsed": {
+   "call": "punt",
+   "why": "With a 69-yard field goal out of range and low odds on fourth-and-12, punting protects a 14-7 lead and pins Team 3 deep with 66 seconds left in the half."
+  },
+  "valid": true,
+  "prompt_sha256": "7e6aca5bbc01df0f578991c6c2b28faebf62cf7f3e1cbafce5913a31ea9e449a",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 2. The other team is Team 3.\n\nYOUR TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- your fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- your offense rating minus their defense rating: +5.1\n\nTHE OTHER TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- their fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- their offense rating minus your defense rating: +4.0\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n\nTHIS DRIVE\nStarted at Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. The offense's edge on this drive: +5.1.\n\nNOW\nScore: you 14, them 7. Q2 1:06 (66 seconds left in the half, 1866 in the game).\nIt is fourth down and 12 for your offense, 52 yards from the end zone. A field goal from here is 69 yards.\n\nReply with one JSON object and nothing else:\n{\"call\": \"go\" | \"punt\" | \"field_goal\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"approach\": \"balanced\", \"tempo\": \"hurry\", \"why\": \"Balanced has the best fit penalty (0.7 vs 3.2 for run and 1.8 for pass), and hurry is needed to get enough plays in 58 seconds from 82 yards out, costing only about 1 point of edge at our 78.8 pace.\"}",
+  "input_tokens": 2983,
+  "output_tokens": 880,
+  "usd": 0.00074,
+  "seconds": 4.5,
+  "asked_at": "2026-12-10T16:39:07Z",
+  "game": "semifinal-2",
+  "team": "Team 3",
+  "model": "claude-haiku-5-5",
+  "kind": "drive",
+  "attempt": 1,
+  "parsed": {
+   "approach": "balanced",
+   "tempo": "hurry",
+   "why": "Balanced has the best fit penalty (0.7 vs 3.2 for run and 1.8 for pass), and hurry is needed to get enough plays in 58 seconds from 82 yards out, costing only about 1 point of edge at our 78.8 pace."
+  },
+  "valid": true,
+  "prompt_sha256": "45561bb3f8b7b284cf8bfd4eb32cb95f9ba5bcb589cd71a279c007318b9862e1",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 3. The other team is Team 2.\n\nYOUR TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- your fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- your offense rating minus their defense rating: +4.0\n\nTHE OTHER TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- their fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- their offense rating minus your defense rating: +5.1\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n6. Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. fourth and 12 at 52: punted. Result: punt. Score Team 2 14, Team 3 7.\n\nNOW\nScore: you 7, them 14. Q2 0:58 (58 seconds left in the half, 1858 in the game).\nYour offense has the ball, 82 yards from the end zone. Call the approach and the tempo for this drive.\n\nReply with one JSON object and nothing else:\n{\"approach\": \"run\" | \"balanced\" | \"pass\", \"tempo\": \"hurry\" | \"normal\" | \"slow\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"pass\", \"why\": \"With 58 seconds left in the half and 82 yards to go, Team 3 is very likely to pass (and unlikely to run with a 3.2 fit penalty), making keying on pass a strong risk-reward.\"}",
+  "input_tokens": 2320,
+  "output_tokens": 500,
+  "usd": 0.0029,
+  "seconds": 12.9,
+  "asked_at": "2026-12-10T16:39:20Z",
+  "game": "semifinal-2",
+  "team": "Team 2",
+  "model": "gemini-4-hydrogen",
+  "kind": "defense",
+  "attempt": 1,
+  "parsed": {
+   "call": "pass",
+   "why": "With 58 seconds left in the half and 82 yards to go, Team 3 is very likely to pass (and unlikely to run with a 3.2 fit penalty), making keying on pass a strong risk-reward."
+  },
+  "valid": true,
+  "prompt_sha256": "1b6fc642c60c86936430d37515a826d2930c40fecc2a8d6916525cb1a156e7cd",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 2. The other team is Team 3.\n\nYOUR TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- your fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- your offense rating minus their defense rating: +5.1\n\nTHE OTHER TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- their fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- their offense rating minus your defense rating: +4.0\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n6. Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. fourth and 12 at 52: punted. Result: punt. Score Team 2 14, Team 3 7.\n\nNOW\nScore: you 14, them 7. Q2 0:58 (58 seconds left in the half, 1858 in the game).\nThe other team's offense has the ball, 82 yards from the end zone. Choose what your defense keys on for this drive. You do not know their call.\n\nReply with one JSON object and nothing else:\n{\"call\": \"run\" | \"balanced\" | \"pass\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"approach\": \"balanced\", \"tempo\": \"slow\", \"why\": \"Balanced has nearly the same base edge as run while punishing their tendency to key on the run, and slow tempo milks the clock with a 14-7 lead at no edge cost.\"}",
+  "input_tokens": 2391,
+  "output_tokens": 604,
+  "usd": 0.00325,
+  "seconds": 7.2,
+  "asked_at": "2026-12-10T16:39:27Z",
+  "game": "semifinal-2",
+  "team": "Team 2",
+  "model": "gemini-4-hydrogen",
+  "kind": "drive",
+  "attempt": 1,
+  "parsed": {
+   "approach": "balanced",
+   "tempo": "slow",
+   "why": "Balanced has nearly the same base edge as run while punishing their tendency to key on the run, and slow tempo milks the clock with a 14-7 lead at no edge cost."
+  },
+  "valid": true,
+  "prompt_sha256": "9d4d07ca2837b4c3012cf077a65044fe7221c0843ac35860e631245ca3156068",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 2. The other team is Team 3.\n\nYOUR TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- your fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- your offense rating minus their defense rating: +5.1\n\nTHE OTHER TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- their fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- their offense rating minus your defense rating: +4.0\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n6. Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. fourth and 12 at 52: punted. Result: punt. Score Team 2 14, Team 3 7.\n7. Q2 0:58: Team 3 ball, 82 yards out. Called balanced, tempo hurry; defense keyed pass. threw to the end zone on the last play, incomplete. Result: end of half. Score Team 2 14, Team 3 7.\n\nNOW\nScore: you 14, them 7. Q3 14:55 (1795 seconds left in the half, 1795 in the game).\nYour offense has the ball, 75 yards from the end zone. Call the approach and the tempo for this drive.\n\nReply with one JSON object and nothing else:\n{\"approach\": \"run\" | \"balanced\" | \"pass\", \"tempo\": \"hurry\" | \"normal\" | \"slow\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"run\", \"why\": \"Texas's run share (0.643) and its lowest fit penalty (run 1.2, versus 3.8 for pass) make a run call most likely, so keying run should take 4 points off their edge.\"}",
+  "input_tokens": 3059,
+  "output_tokens": 343,
+  "usd": 0.00048,
+  "seconds": 2.2,
+  "asked_at": "2026-12-10T16:39:29Z",
+  "game": "semifinal-2",
+  "team": "Team 3",
+  "model": "claude-haiku-5-5",
+  "kind": "defense",
+  "attempt": 1,
+  "parsed": {
+   "call": "run",
+   "why": "Texas's run share (0.643) and its lowest fit penalty (run 1.2, versus 3.8 for pass) make a run call most likely, so keying run should take 4 points off their edge."
+  },
+  "valid": true,
+  "prompt_sha256": "bc867219e537577dd26b53171fd0a4a8dbbfb9600b45a2e1c9a125b26cf2a2f5",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 3. The other team is Team 2.\n\nYOUR TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- your fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- your offense rating minus their defense rating: +4.0\n\nTHE OTHER TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- their fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- their offense rating minus your defense rating: +5.1\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n6. Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. fourth and 12 at 52: punted. Result: punt. Score Team 2 14, Team 3 7.\n7. Q2 0:58: Team 3 ball, 82 yards out. Called balanced, tempo hurry; defense keyed pass. threw to the end zone on the last play, incomplete. Result: end of half. Score Team 2 14, Team 3 7.\n\nNOW\nScore: you 7, them 14. Q3 14:55 (1795 seconds left in the half, 1795 in the game).\nThe other team's offense has the ball, 75 yards from the end zone. Choose what your defense keys on for this drive. You do not know their call.\n\nReply with one JSON object and nothing else:\n{\"call\": \"run\" | \"balanced\" | \"pass\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"field_goal\", \"why\": \"A 21-yard field goal is nearly automatic and extends our lead to two scores at 17-7.\"}",
+  "input_tokens": 2432,
+  "output_tokens": 494,
+  "usd": 0.00295,
+  "seconds": 23.2,
+  "asked_at": "2026-12-10T16:39:52Z",
+  "game": "semifinal-2",
+  "team": "Team 2",
+  "model": "gemini-4-hydrogen",
+  "kind": "fourth_down",
+  "attempt": 1,
+  "parsed": {
+   "call": "field_goal",
+   "why": "A 21-yard field goal is nearly automatic and extends our lead to two scores at 17-7."
+  },
+  "valid": true,
+  "prompt_sha256": "3cbe3863c2e59f8975665287b78f8f4728805746e539cef9fc66def67d5b0a97",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 2. The other team is Team 3.\n\nYOUR TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- your fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- your offense rating minus their defense rating: +5.1\n\nTHE OTHER TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- their fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- their offense rating minus your defense rating: +4.0\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n6. Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. fourth and 12 at 52: punted. Result: punt. Score Team 2 14, Team 3 7.\n7. Q2 0:58: Team 3 ball, 82 yards out. Called balanced, tempo hurry; defense keyed pass. threw to the end zone on the last play, incomplete. Result: end of half. Score Team 2 14, Team 3 7.\n\nTHIS DRIVE\nStarted at Q3 14:55: Team 2 ball, 75 yards out. Called balanced, tempo slow; defense keyed run. The offense's edge on this drive: +5.1.\n\nNOW\nScore: you 14, them 7. Q3 8:50 (1430 seconds left in the half, 1430 in the game).\nIt is fourth down and 4 for your offense, 4 yards from the end zone. A field goal from here is 21 yards.\n\nReply with one JSON object and nothing else:\n{\"call\": \"go\" | \"punt\" | \"field_goal\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"approach\": \"balanced\", \"tempo\": \"normal\", \"why\": \"Balanced carries the smallest fit penalty (0.7) and can only gain against their keying, while a hurry tempo costs about 1 point of edge with no clock need yet in the third quarter.\"}",
+  "input_tokens": 3164,
+  "output_tokens": 615,
+  "usd": 0.00062,
+  "seconds": 3.8,
+  "asked_at": "2026-12-10T16:39:56Z",
+  "game": "semifinal-2",
+  "team": "Team 3",
+  "model": "claude-haiku-5-5",
+  "kind": "drive",
+  "attempt": 1,
+  "parsed": {
+   "approach": "balanced",
+   "tempo": "normal",
+   "why": "Balanced carries the smallest fit penalty (0.7) and can only gain against their keying, while a hurry tempo costs about 1 point of edge with no clock need yet in the third quarter."
+  },
+  "valid": true,
+  "prompt_sha256": "6751c07a866a49f8ddfdb5ae04ab05380d2ab9c8a6edc42cd3c4511940724c84",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 3. The other team is Team 2.\n\nYOUR TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- your fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- your offense rating minus their defense rating: +4.0\n\nTHE OTHER TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- their fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- their offense rating minus your defense rating: +5.1\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n6. Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. fourth and 12 at 52: punted. Result: punt. Score Team 2 14, Team 3 7.\n7. Q2 0:58: Team 3 ball, 82 yards out. Called balanced, tempo hurry; defense keyed pass. threw to the end zone on the last play, incomplete. Result: end of half. Score Team 2 14, Team 3 7.\n8. Q3 14:55: Team 2 ball, 75 yards out. Called balanced, tempo slow; defense keyed run. fourth and 4 at 4: tried a 21-yard field goal, good. Result: field goal. Score Team 2 17, Team 3 7.\n\nNOW\nScore: you 7, them 17. Q3 8:40 (1420 seconds left in the half, 1420 in the game).\nYour offense has the ball, 75 yards from the end zone. Call the approach and the tempo for this drive.\n\nReply with one JSON object and nothing else:\n{\"approach\": \"run\" | \"balanced\" | \"pass\", \"tempo\": \"hurry\" | \"normal\" | \"slow\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"balanced\", \"why\": \"Team 3 has called balanced on all four drives so far and it is their best fit by over a point, so keying balanced maximizes our chance of a -4 edge swing with no downside against pass or run.\"}",
+  "input_tokens": 2458,
+  "output_tokens": 324,
+  "usd": 0.00245,
+  "seconds": 7.8,
+  "asked_at": "2026-12-10T16:40:04Z",
+  "game": "semifinal-2",
+  "team": "Team 2",
+  "model": "gemini-4-hydrogen",
+  "kind": "defense",
+  "attempt": 1,
+  "parsed": {
+   "call": "balanced",
+   "why": "Team 3 has called balanced on all four drives so far and it is their best fit by over a point, so keying balanced maximizes our chance of a -4 edge swing with no downside against pass or run."
+  },
+  "valid": true,
+  "prompt_sha256": "80175f394a80baa0e1c163e03ac01753d783db7d3777b794291fd18deb474f0c",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 2. The other team is Team 3.\n\nYOUR TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- your fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- your offense rating minus their defense rating: +5.1\n\nTHE OTHER TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- their fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- their offense rating minus your defense rating: +4.0\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n6. Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. fourth and 12 at 52: punted. Result: punt. Score Team 2 14, Team 3 7.\n7. Q2 0:58: Team 3 ball, 82 yards out. Called balanced, tempo hurry; defense keyed pass. threw to the end zone on the last play, incomplete. Result: end of half. Score Team 2 14, Team 3 7.\n8. Q3 14:55: Team 2 ball, 75 yards out. Called balanced, tempo slow; defense keyed run. fourth and 4 at 4: tried a 21-yard field goal, good. Result: field goal. Score Team 2 17, Team 3 7.\n\nNOW\nScore: you 17, them 7. Q3 8:40 (1420 seconds left in the half, 1420 in the game).\nThe other team's offense has the ball, 75 yards from the end zone. Choose what your defense keys on for this drive. You do not know their call.\n\nReply with one JSON object and nothing else:\n{\"call\": \"run\" | \"balanced\" | \"pass\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"punt\", \"why\": \"A 90-yard field goal is impossible, and fourth and 8 converts only about 35-40% of the time, so a failed try would hand Team 2 the ball 73 yards from the end zone, while a punt nets about 38 yards and leaves them much farther away.\"}",
+  "input_tokens": 3221,
+  "output_tokens": 1601,
+  "usd": 0.00112,
+  "seconds": 9.1,
+  "asked_at": "2026-12-10T16:40:13Z",
+  "game": "semifinal-2",
+  "team": "Team 3",
+  "model": "claude-haiku-5-5",
+  "kind": "fourth_down",
+  "attempt": 1,
+  "parsed": {
+   "call": "punt",
+   "why": "A 90-yard field goal is impossible, and fourth and 8 converts only about 35-40% of the time, so a failed try would hand Team 2 the ball 73 yards from the end zone, while a punt nets about 38 yards and leaves them much farther away."
+  },
+  "valid": true,
+  "prompt_sha256": "edcf17d0ac95212c1eee75a1631965c9d8838ddc26f46e963cca3d2c2547d82e",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 3. The other team is Team 2.\n\nYOUR TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- your fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- your offense rating minus their defense rating: +4.0\n\nTHE OTHER TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- their fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- their offense rating minus your defense rating: +5.1\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n6. Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. fourth and 12 at 52: punted. Result: punt. Score Team 2 14, Team 3 7.\n7. Q2 0:58: Team 3 ball, 82 yards out. Called balanced, tempo hurry; defense keyed pass. threw to the end zone on the last play, incomplete. Result: end of half. Score Team 2 14, Team 3 7.\n8. Q3 14:55: Team 2 ball, 75 yards out. Called balanced, tempo slow; defense keyed run. fourth and 4 at 4: tried a 21-yard field goal, good. Result: field goal. Score Team 2 17, Team 3 7.\n\nTHIS DRIVE\nStarted at Q3 8:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. The offense's edge on this drive: +3.3.\n\nNOW\nScore: you 7, them 17. Q3 7:39 (1359 seconds left in the half, 1359 in the game).\nIt is fourth down and 8 for your offense, 73 yards from the end zone. A field goal from here is 90 yards.\n\nReply with one JSON object and nothing else:\n{\"call\": \"go\" | \"punt\" | \"field_goal\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"approach\": \"balanced\", \"tempo\": \"slow\", \"why\": \"Up 10 in the third quarter, slow burns clock at no cost while balanced neutralizes their persistent run keys and stays safe if they adjust.\"}",
+  "input_tokens": 2524,
+  "output_tokens": 533,
+  "usd": 0.0031,
+  "seconds": 7.0,
+  "asked_at": "2026-12-10T16:40:20Z",
+  "game": "semifinal-2",
+  "team": "Team 2",
+  "model": "gemini-4-hydrogen",
+  "kind": "drive",
+  "attempt": 1,
+  "parsed": {
+   "approach": "balanced",
+   "tempo": "slow",
+   "why": "Up 10 in the third quarter, slow burns clock at no cost while balanced neutralizes their persistent run keys and stays safe if they adjust."
+  },
+  "valid": true,
+  "prompt_sha256": "3b0840ea541a6d324fe35c210118beb44524f613365f437b20af6854239dcd60",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 2. The other team is Team 3.\n\nYOUR TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- your fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- your offense rating minus their defense rating: +5.1\n\nTHE OTHER TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- their fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- their offense rating minus your defense rating: +4.0\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n6. Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. fourth and 12 at 52: punted. Result: punt. Score Team 2 14, Team 3 7.\n7. Q2 0:58: Team 3 ball, 82 yards out. Called balanced, tempo hurry; defense keyed pass. threw to the end zone on the last play, incomplete. Result: end of half. Score Team 2 14, Team 3 7.\n8. Q3 14:55: Team 2 ball, 75 yards out. Called balanced, tempo slow; defense keyed run. fourth and 4 at 4: tried a 21-yard field goal, good. Result: field goal. Score Team 2 17, Team 3 7.\n9. Q3 8:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 8 at 73: punted. Result: punt. Score Team 2 17, Team 3 7.\n\nNOW\nScore: you 17, them 7. Q3 7:31 (1351 seconds left in the half, 1351 in the game).\nYour offense has the ball, 64 yards from the end zone. Call the approach and the tempo for this drive.\n\nReply with one JSON object and nothing else:\n{\"approach\": \"run\" | \"balanced\" | \"pass\", \"tempo\": \"hurry\" | \"normal\" | \"slow\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"run\", \"why\": \"Their fit penalty is lowest on run (1.2 vs 1.3 balanced and 3.8 pass) and their run share is 0.643, so a run call is most likely, and keying run takes 4 points off their edge in that case.\"}",
+  "input_tokens": 3235,
+  "output_tokens": 584,
+  "usd": 0.00062,
+  "seconds": 3.0,
+  "asked_at": "2026-12-10T16:40:23Z",
+  "game": "semifinal-2",
+  "team": "Team 3",
+  "model": "claude-haiku-5-5",
+  "kind": "defense",
+  "attempt": 1,
+  "parsed": {
+   "call": "run",
+   "why": "Their fit penalty is lowest on run (1.2 vs 1.3 balanced and 3.8 pass) and their run share is 0.643, so a run call is most likely, and keying run takes 4 points off their edge in that case."
+  },
+  "valid": true,
+  "prompt_sha256": "0fd2c971167341763e73a0ac2e2c3e94e99cec1a2cd739179454a28509a62f58",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 3. The other team is Team 2.\n\nYOUR TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- your fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- your offense rating minus their defense rating: +4.0\n\nTHE OTHER TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- their fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- their offense rating minus your defense rating: +5.1\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n6. Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. fourth and 12 at 52: punted. Result: punt. Score Team 2 14, Team 3 7.\n7. Q2 0:58: Team 3 ball, 82 yards out. Called balanced, tempo hurry; defense keyed pass. threw to the end zone on the last play, incomplete. Result: end of half. Score Team 2 14, Team 3 7.\n8. Q3 14:55: Team 2 ball, 75 yards out. Called balanced, tempo slow; defense keyed run. fourth and 4 at 4: tried a 21-yard field goal, good. Result: field goal. Score Team 2 17, Team 3 7.\n9. Q3 8:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 8 at 73: punted. Result: punt. Score Team 2 17, Team 3 7.\n\nNOW\nScore: you 7, them 17. Q3 7:31 (1351 seconds left in the half, 1351 in the game).\nThe other team's offense has the ball, 64 yards from the end zone. Choose what your defense keys on for this drive. You do not know their call.\n\nReply with one JSON object and nothing else:\n{\"call\": \"run\" | \"balanced\" | \"pass\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"go\", \"why\": \"With an 80% chance to convert 4th and 1 given our +5.1 edge and staff advantage, going for it maximizes expected points and gives us a great shot at a 24-7 three-score lead.\"}",
+  "input_tokens": 2566,
+  "output_tokens": 662,
+  "usd": 0.00355,
+  "seconds": 8.6,
+  "asked_at": "2026-12-10T16:40:31Z",
+  "game": "semifinal-2",
+  "team": "Team 2",
+  "model": "gemini-4-hydrogen",
+  "kind": "fourth_down",
+  "attempt": 1,
+  "parsed": {
+   "call": "go",
+   "why": "With an 80% chance to convert 4th and 1 given our +5.1 edge and staff advantage, going for it maximizes expected points and gives us a great shot at a 24-7 three-score lead."
+  },
+  "valid": true,
+  "prompt_sha256": "0493dddde5b0aff95d5bf178edfe7ac8b2b9cee5ef9f264652f6963e5343fd8b",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 2. The other team is Team 3.\n\nYOUR TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- your fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- your offense rating minus their defense rating: +5.1\n\nTHE OTHER TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- their fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- their offense rating minus your defense rating: +4.0\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n6. Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. fourth and 12 at 52: punted. Result: punt. Score Team 2 14, Team 3 7.\n7. Q2 0:58: Team 3 ball, 82 yards out. Called balanced, tempo hurry; defense keyed pass. threw to the end zone on the last play, incomplete. Result: end of half. Score Team 2 14, Team 3 7.\n8. Q3 14:55: Team 2 ball, 75 yards out. Called balanced, tempo slow; defense keyed run. fourth and 4 at 4: tried a 21-yard field goal, good. Result: field goal. Score Team 2 17, Team 3 7.\n9. Q3 8:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 8 at 73: punted. Result: punt. Score Team 2 17, Team 3 7.\n\nTHIS DRIVE\nStarted at Q3 7:31: Team 2 ball, 64 yards out. Called balanced, tempo slow; defense keyed run. The offense's edge on this drive: +5.1.\n\nNOW\nScore: you 17, them 7. Q3 3:38 (1118 seconds left in the half, 1118 in the game).\nIt is fourth down and 1 for your offense, 18 yards from the end zone. A field goal from here is 35 yards.\n\nReply with one JSON object and nothing else:\n{\"call\": \"go\" | \"punt\" | \"field_goal\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"kick\", \"why\": \"Kicking the extra point almost certainly puts us up 17 points, making it a three-score game with under 16 minutes remaining.\"}",
+  "input_tokens": 2573,
+  "output_tokens": 328,
+  "usd": 0.00255,
+  "seconds": 24.7,
+  "asked_at": "2026-12-10T16:40:56Z",
+  "game": "semifinal-2",
+  "team": "Team 2",
+  "model": "gemini-4-hydrogen",
+  "kind": "after_td",
+  "attempt": 1,
+  "parsed": {
+   "call": "kick",
+   "why": "Kicking the extra point almost certainly puts us up 17 points, making it a three-score game with under 16 minutes remaining."
+  },
+  "valid": true,
+  "prompt_sha256": "f19fc9a4afd78018fba595e6c89e23c0e57e527d27caf01e479b4790657dc4d5",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 2. The other team is Team 3.\n\nYOUR TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- your fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- your offense rating minus their defense rating: +5.1\n\nTHE OTHER TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- their fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- their offense rating minus your defense rating: +4.0\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n6. Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. fourth and 12 at 52: punted. Result: punt. Score Team 2 14, Team 3 7.\n7. Q2 0:58: Team 3 ball, 82 yards out. Called balanced, tempo hurry; defense keyed pass. threw to the end zone on the last play, incomplete. Result: end of half. Score Team 2 14, Team 3 7.\n8. Q3 14:55: Team 2 ball, 75 yards out. Called balanced, tempo slow; defense keyed run. fourth and 4 at 4: tried a 21-yard field goal, good. Result: field goal. Score Team 2 17, Team 3 7.\n9. Q3 8:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 8 at 73: punted. Result: punt. Score Team 2 17, Team 3 7.\n\nTHIS DRIVE\nStarted at Q3 7:31: Team 2 ball, 64 yards out. Called balanced, tempo slow; defense keyed run. fourth and 1 at 18: went for it and made it. The offense's edge on this drive: +5.1. Result: touchdown.\n\nNOW\nScore: you 23, them 7. Q3 0:45 (945 seconds left in the half, 945 in the game).\nYour team has just scored a touchdown (the score above includes its 6 points). Kick the extra point or go for two?\n\nReply with one JSON object and nothing else:\n{\"call\": \"kick\" | \"two\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"approach\": \"balanced\", \"tempo\": \"normal\", \"why\": \"Our run and staff run shares match, so balanced carries the smallest fit penalty (0.7 vs 3.2 run and 1.8 pass), and it keeps the 1-point hurry cost off the edge while we still have about 15 minutes to erase a 17-point deficit.\"}",
+  "input_tokens": 3336,
+  "output_tokens": 844,
+  "usd": 0.00076,
+  "seconds": 4.9,
+  "asked_at": "2026-12-10T16:41:01Z",
+  "game": "semifinal-2",
+  "team": "Team 3",
+  "model": "claude-haiku-5-5",
+  "kind": "drive",
+  "attempt": 1,
+  "parsed": {
+   "approach": "balanced",
+   "tempo": "normal",
+   "why": "Our run and staff run shares match, so balanced carries the smallest fit penalty (0.7 vs 3.2 run and 1.8 pass), and it keeps the 1-point hurry cost off the edge while we still have about 15 minutes to erase a 17-point deficit."
+  },
+  "valid": true,
+  "prompt_sha256": "9f1e8680ad7207f107e8aa19298c3991b93825f3bce490db04ba646445fa5c8e",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 3. The other team is Team 2.\n\nYOUR TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- your fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- your offense rating minus their defense rating: +4.0\n\nTHE OTHER TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- their fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- their offense rating minus your defense rating: +5.1\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n6. Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. fourth and 12 at 52: punted. Result: punt. Score Team 2 14, Team 3 7.\n7. Q2 0:58: Team 3 ball, 82 yards out. Called balanced, tempo hurry; defense keyed pass. threw to the end zone on the last play, incomplete. Result: end of half. Score Team 2 14, Team 3 7.\n8. Q3 14:55: Team 2 ball, 75 yards out. Called balanced, tempo slow; defense keyed run. fourth and 4 at 4: tried a 21-yard field goal, good. Result: field goal. Score Team 2 17, Team 3 7.\n9. Q3 8:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 8 at 73: punted. Result: punt. Score Team 2 17, Team 3 7.\n10. Q3 7:31: Team 2 ball, 64 yards out. Called balanced, tempo slow; defense keyed run. fourth and 1 at 18: went for it and made it. Result: touchdown (kick good). Score Team 2 24, Team 3 7.\n\nNOW\nScore: you 7, them 24. Q3 0:40 (940 seconds left in the half, 940 in the game).\nYour offense has the ball, 75 yards from the end zone. Call the approach and the tempo for this drive.\n\nReply with one JSON object and nothing else:\n{\"approach\": \"run\" | \"balanced\" | \"pass\", \"tempo\": \"hurry\" | \"normal\" | \"slow\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"balanced\", \"why\": \"Team 3 has called balanced on all five of their drives so far, so keying balanced avoids giving them a free 1.3-point edge while staying neutral if they switch to pass while trailing by 17.\"}",
+  "input_tokens": 2588,
+  "output_tokens": 718,
+  "usd": 0.0037,
+  "seconds": 34.0,
+  "asked_at": "2026-12-10T16:41:35Z",
+  "game": "semifinal-2",
+  "team": "Team 2",
+  "model": "gemini-4-hydrogen",
+  "kind": "defense",
+  "attempt": 1,
+  "parsed": {
+   "call": "balanced",
+   "why": "Team 3 has called balanced on all five of their drives so far, so keying balanced avoids giving them a free 1.3-point edge while staying neutral if they switch to pass while trailing by 17."
+  },
+  "valid": true,
+  "prompt_sha256": "c209128e68f18f9e59356c1b80e825853544837cb356c0fe81d26ebfef43d5eb",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 2. The other team is Team 3.\n\nYOUR TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- your fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- your offense rating minus their defense rating: +5.1\n\nTHE OTHER TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- their fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- their offense rating minus your defense rating: +4.0\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n6. Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. fourth and 12 at 52: punted. Result: punt. Score Team 2 14, Team 3 7.\n7. Q2 0:58: Team 3 ball, 82 yards out. Called balanced, tempo hurry; defense keyed pass. threw to the end zone on the last play, incomplete. Result: end of half. Score Team 2 14, Team 3 7.\n8. Q3 14:55: Team 2 ball, 75 yards out. Called balanced, tempo slow; defense keyed run. fourth and 4 at 4: tried a 21-yard field goal, good. Result: field goal. Score Team 2 17, Team 3 7.\n9. Q3 8:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 8 at 73: punted. Result: punt. Score Team 2 17, Team 3 7.\n10. Q3 7:31: Team 2 ball, 64 yards out. Called balanced, tempo slow; defense keyed run. fourth and 1 at 18: went for it and made it. Result: touchdown (kick good). Score Team 2 24, Team 3 7.\n\nNOW\nScore: you 24, them 7. Q3 0:40 (940 seconds left in the half, 940 in the game).\nThe other team's offense has the ball, 75 yards from the end zone. Choose what your defense keys on for this drive. You do not know their call.\n\nReply with one JSON object and nothing else:\n{\"call\": \"run\" | \"balanced\" | \"pass\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"go\", \"why\": \"A field goal from 86 yards is impossible, and trailing by 17 with about 14 minutes left means I need possession, so a fourth-and-4 try with a +3.3 edge (about 55% conversion) beats giving the ball back after a punt.\"}",
+  "input_tokens": 3393,
+  "output_tokens": 655,
+  "usd": 0.00067,
+  "seconds": 4.1,
+  "asked_at": "2026-12-10T16:41:39Z",
+  "game": "semifinal-2",
+  "team": "Team 3",
+  "model": "claude-haiku-5-5",
+  "kind": "fourth_down",
+  "attempt": 1,
+  "parsed": {
+   "call": "go",
+   "why": "A field goal from 86 yards is impossible, and trailing by 17 with about 14 minutes left means I need possession, so a fourth-and-4 try with a +3.3 edge (about 55% conversion) beats giving the ball back after a punt."
+  },
+  "valid": true,
+  "prompt_sha256": "186ff02ada9b8c914eea3cc4dca5bb66d71c26854e1be249795cb7faea08b463",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 3. The other team is Team 2.\n\nYOUR TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- your fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- your offense rating minus their defense rating: +4.0\n\nTHE OTHER TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- their fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- their offense rating minus your defense rating: +5.1\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n6. Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. fourth and 12 at 52: punted. Result: punt. Score Team 2 14, Team 3 7.\n7. Q2 0:58: Team 3 ball, 82 yards out. Called balanced, tempo hurry; defense keyed pass. threw to the end zone on the last play, incomplete. Result: end of half. Score Team 2 14, Team 3 7.\n8. Q3 14:55: Team 2 ball, 75 yards out. Called balanced, tempo slow; defense keyed run. fourth and 4 at 4: tried a 21-yard field goal, good. Result: field goal. Score Team 2 17, Team 3 7.\n9. Q3 8:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 8 at 73: punted. Result: punt. Score Team 2 17, Team 3 7.\n10. Q3 7:31: Team 2 ball, 64 yards out. Called balanced, tempo slow; defense keyed run. fourth and 1 at 18: went for it and made it. Result: touchdown (kick good). Score Team 2 24, Team 3 7.\n\nTHIS DRIVE\nStarted at Q3 0:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. The offense's edge on this drive: +3.3.\n\nNOW\nScore: you 7, them 24. Q4 14:35 (875 seconds left in the half, 875 in the game).\nIt is fourth down and 4 for your offense, 69 yards from the end zone. A field goal from here is 86 yards.\n\nReply with one JSON object and nothing else:\n{\"call\": \"go\" | \"punt\" | \"field_goal\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"approach\": \"balanced\", \"tempo\": \"slow\", \"why\": \"Up 24-7 in the fourth quarter, slow tempo burns clock at no cost while balanced exploits their consistent run-keying tendency with minimal fit penalty.\"}",
+  "input_tokens": 2662,
+  "output_tokens": 413,
+  "usd": 0.00285,
+  "seconds": 6.8,
+  "asked_at": "2026-12-10T16:41:46Z",
+  "game": "semifinal-2",
+  "team": "Team 2",
+  "model": "gemini-4-hydrogen",
+  "kind": "drive",
+  "attempt": 1,
+  "parsed": {
+   "approach": "balanced",
+   "tempo": "slow",
+   "why": "Up 24-7 in the fourth quarter, slow tempo burns clock at no cost while balanced exploits their consistent run-keying tendency with minimal fit penalty."
+  },
+  "valid": true,
+  "prompt_sha256": "70f1380372dcf233e53d2965045772e3a5953f33bef07ddfba3e25d264ee2d3e",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 2. The other team is Team 3.\n\nYOUR TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- your fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- your offense rating minus their defense rating: +5.1\n\nTHE OTHER TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- their fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- their offense rating minus your defense rating: +4.0\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n6. Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. fourth and 12 at 52: punted. Result: punt. Score Team 2 14, Team 3 7.\n7. Q2 0:58: Team 3 ball, 82 yards out. Called balanced, tempo hurry; defense keyed pass. threw to the end zone on the last play, incomplete. Result: end of half. Score Team 2 14, Team 3 7.\n8. Q3 14:55: Team 2 ball, 75 yards out. Called balanced, tempo slow; defense keyed run. fourth and 4 at 4: tried a 21-yard field goal, good. Result: field goal. Score Team 2 17, Team 3 7.\n9. Q3 8:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 8 at 73: punted. Result: punt. Score Team 2 17, Team 3 7.\n10. Q3 7:31: Team 2 ball, 64 yards out. Called balanced, tempo slow; defense keyed run. fourth and 1 at 18: went for it and made it. Result: touchdown (kick good). Score Team 2 24, Team 3 7.\n11. Q3 0:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 4 at 69: went for it and was stopped. Result: turnover on downs. Score Team 2 24, Team 3 7.\n\nNOW\nScore: you 24, them 7. Q4 14:27 (867 seconds left in the half, 867 in the game).\nYour offense has the ball, 31 yards from the end zone. Call the approach and the tempo for this drive.\n\nReply with one JSON object and nothing else:\n{\"approach\": \"run\" | \"balanced\" | \"pass\", \"tempo\": \"hurry\" | \"normal\" | \"slow\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"balanced\", \"why\": \"Opponent has leaned balanced in most drives, and keying balanced gives zero guess effect whatever they call, while keying run would give them +1.3 if they go balanced and only helps if they run.\"}",
+  "input_tokens": 3417,
+  "output_tokens": 1004,
+  "usd": 0.00084,
+  "seconds": 5.0,
+  "asked_at": "2026-12-10T16:41:51Z",
+  "game": "semifinal-2",
+  "team": "Team 3",
+  "model": "claude-haiku-5-5",
+  "kind": "defense",
+  "attempt": 1,
+  "parsed": {
+   "call": "balanced",
+   "why": "Opponent has leaned balanced in most drives, and keying balanced gives zero guess effect whatever they call, while keying run would give them +1.3 if they go balanced and only helps if they run."
+  },
+  "valid": true,
+  "prompt_sha256": "f7447585bb080d5d227ed6fde081dd68d452f3166b39c607815a0431eaea965c",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 3. The other team is Team 2.\n\nYOUR TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- your fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- your offense rating minus their defense rating: +4.0\n\nTHE OTHER TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- their fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- their offense rating minus your defense rating: +5.1\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n6. Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. fourth and 12 at 52: punted. Result: punt. Score Team 2 14, Team 3 7.\n7. Q2 0:58: Team 3 ball, 82 yards out. Called balanced, tempo hurry; defense keyed pass. threw to the end zone on the last play, incomplete. Result: end of half. Score Team 2 14, Team 3 7.\n8. Q3 14:55: Team 2 ball, 75 yards out. Called balanced, tempo slow; defense keyed run. fourth and 4 at 4: tried a 21-yard field goal, good. Result: field goal. Score Team 2 17, Team 3 7.\n9. Q3 8:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 8 at 73: punted. Result: punt. Score Team 2 17, Team 3 7.\n10. Q3 7:31: Team 2 ball, 64 yards out. Called balanced, tempo slow; defense keyed run. fourth and 1 at 18: went for it and made it. Result: touchdown (kick good). Score Team 2 24, Team 3 7.\n11. Q3 0:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 4 at 69: went for it and was stopped. Result: turnover on downs. Score Team 2 24, Team 3 7.\n\nNOW\nScore: you 7, them 24. Q4 14:27 (867 seconds left in the half, 867 in the game).\nThe other team's offense has the ball, 31 yards from the end zone. Choose what your defense keys on for this drive. You do not know their call.\n\nReply with one JSON object and nothing else:\n{\"call\": \"run\" | \"balanced\" | \"pass\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"kick\", \"why\": \"Kicking the extra point extends the lead to 24 points, forcing the opponent to score three touchdowns and convert three two-point tries just to tie.\"}",
+  "input_tokens": 2698,
+  "output_tokens": 304,
+  "usd": 0.00255,
+  "seconds": 17.6,
+  "asked_at": "2026-12-10T16:42:09Z",
+  "game": "semifinal-2",
+  "team": "Team 2",
+  "model": "gemini-4-hydrogen",
+  "kind": "after_td",
+  "attempt": 1,
+  "parsed": {
+   "call": "kick",
+   "why": "Kicking the extra point extends the lead to 24 points, forcing the opponent to score three touchdowns and convert three two-point tries just to tie."
+  },
+  "valid": true,
+  "prompt_sha256": "a2603febe6d052859f01c4e0cc98362ac232c0eef7e39d6eee458d5cf3eebc50",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 2. The other team is Team 3.\n\nYOUR TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- your fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- your offense rating minus their defense rating: +5.1\n\nTHE OTHER TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- their fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- their offense rating minus your defense rating: +4.0\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n6. Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. fourth and 12 at 52: punted. Result: punt. Score Team 2 14, Team 3 7.\n7. Q2 0:58: Team 3 ball, 82 yards out. Called balanced, tempo hurry; defense keyed pass. threw to the end zone on the last play, incomplete. Result: end of half. Score Team 2 14, Team 3 7.\n8. Q3 14:55: Team 2 ball, 75 yards out. Called balanced, tempo slow; defense keyed run. fourth and 4 at 4: tried a 21-yard field goal, good. Result: field goal. Score Team 2 17, Team 3 7.\n9. Q3 8:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 8 at 73: punted. Result: punt. Score Team 2 17, Team 3 7.\n10. Q3 7:31: Team 2 ball, 64 yards out. Called balanced, tempo slow; defense keyed run. fourth and 1 at 18: went for it and made it. Result: touchdown (kick good). Score Team 2 24, Team 3 7.\n11. Q3 0:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 4 at 69: went for it and was stopped. Result: turnover on downs. Score Team 2 24, Team 3 7.\n\nTHIS DRIVE\nStarted at Q4 14:27: Team 2 ball, 31 yards out. Called balanced, tempo slow; defense keyed balanced. The offense's edge on this drive: +3.8. Result: touchdown.\n\nNOW\nScore: you 30, them 7. Q4 10:57 (657 seconds left in the half, 657 in the game).\nYour team has just scored a touchdown (the score above includes its 6 points). Kick the extra point or go for two?\n\nReply with one JSON object and nothing else:\n{\"call\": \"kick\" | \"two\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"approach\": \"balanced\", \"tempo\": \"hurry\", \"why\": \"Balanced has the best fit for our offense and staff (0.7 penalty versus 3.2 for run and 1.8 for pass), and hurry costs only 1 point of edge for our 78.8-play pace while saving clock, which we need to get multiple scores in 10:45.\"}",
+  "input_tokens": 3504,
+  "output_tokens": 603,
+  "usd": 0.00065,
+  "seconds": 3.4,
+  "asked_at": "2026-12-10T16:42:12Z",
+  "game": "semifinal-2",
+  "team": "Team 3",
+  "model": "claude-haiku-5-5",
+  "kind": "drive",
+  "attempt": 1,
+  "parsed": {
+   "approach": "balanced",
+   "tempo": "hurry",
+   "why": "Balanced has the best fit for our offense and staff (0.7 penalty versus 3.2 for run and 1.8 for pass), and hurry costs only 1 point of edge for our 78.8-play pace while saving clock, which we need to get multiple scores in 10:45."
+  },
+  "valid": true,
+  "prompt_sha256": "e7f799511934ff70297a6ebecee41c692e45a2babad4af9e1876a7edb2d8ac3a",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 3. The other team is Team 2.\n\nYOUR TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- your fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- your offense rating minus their defense rating: +4.0\n\nTHE OTHER TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- their fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- their offense rating minus your defense rating: +5.1\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n6. Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. fourth and 12 at 52: punted. Result: punt. Score Team 2 14, Team 3 7.\n7. Q2 0:58: Team 3 ball, 82 yards out. Called balanced, tempo hurry; defense keyed pass. threw to the end zone on the last play, incomplete. Result: end of half. Score Team 2 14, Team 3 7.\n8. Q3 14:55: Team 2 ball, 75 yards out. Called balanced, tempo slow; defense keyed run. fourth and 4 at 4: tried a 21-yard field goal, good. Result: field goal. Score Team 2 17, Team 3 7.\n9. Q3 8:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 8 at 73: punted. Result: punt. Score Team 2 17, Team 3 7.\n10. Q3 7:31: Team 2 ball, 64 yards out. Called balanced, tempo slow; defense keyed run. fourth and 1 at 18: went for it and made it. Result: touchdown (kick good). Score Team 2 24, Team 3 7.\n11. Q3 0:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 4 at 69: went for it and was stopped. Result: turnover on downs. Score Team 2 24, Team 3 7.\n12. Q4 14:27: Team 2 ball, 31 yards out. Called balanced, tempo slow; defense keyed balanced. Result: touchdown (kick good). Score Team 2 31, Team 3 7.\n\nNOW\nScore: you 7, them 31. Q4 10:45 (645 seconds left in the half, 645 in the game).\nYour offense has the ball, 71 yards from the end zone. Call the approach and the tempo for this drive.\n\nReply with one JSON object and nothing else:\n{\"approach\": \"run\" | \"balanced\" | \"pass\", \"tempo\": \"hurry\" | \"normal\" | \"slow\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"balanced\", \"why\": \"Up 24 points in the fourth quarter against an opponent that has called balanced on every drive so far, keying balanced avoids giving them a free edge.\"}",
+  "input_tokens": 2713,
+  "output_tokens": 563,
+  "usd": 0.0033,
+  "seconds": 18.8,
+  "asked_at": "2026-12-10T16:42:31Z",
+  "game": "semifinal-2",
+  "team": "Team 2",
+  "model": "gemini-4-hydrogen",
+  "kind": "defense",
+  "attempt": 1,
+  "parsed": {
+   "call": "balanced",
+   "why": "Up 24 points in the fourth quarter against an opponent that has called balanced on every drive so far, keying balanced avoids giving them a free edge."
+  },
+  "valid": true,
+  "prompt_sha256": "5d751b85eeecd977bd2541ef72ec00bed7ab4fb560d1b6ca7bef0f06433d1cc2",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 2. The other team is Team 3.\n\nYOUR TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- your fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- your offense rating minus their defense rating: +5.1\n\nTHE OTHER TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- their fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- their offense rating minus your defense rating: +4.0\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n6. Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. fourth and 12 at 52: punted. Result: punt. Score Team 2 14, Team 3 7.\n7. Q2 0:58: Team 3 ball, 82 yards out. Called balanced, tempo hurry; defense keyed pass. threw to the end zone on the last play, incomplete. Result: end of half. Score Team 2 14, Team 3 7.\n8. Q3 14:55: Team 2 ball, 75 yards out. Called balanced, tempo slow; defense keyed run. fourth and 4 at 4: tried a 21-yard field goal, good. Result: field goal. Score Team 2 17, Team 3 7.\n9. Q3 8:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 8 at 73: punted. Result: punt. Score Team 2 17, Team 3 7.\n10. Q3 7:31: Team 2 ball, 64 yards out. Called balanced, tempo slow; defense keyed run. fourth and 1 at 18: went for it and made it. Result: touchdown (kick good). Score Team 2 24, Team 3 7.\n11. Q3 0:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 4 at 69: went for it and was stopped. Result: turnover on downs. Score Team 2 24, Team 3 7.\n12. Q4 14:27: Team 2 ball, 31 yards out. Called balanced, tempo slow; defense keyed balanced. Result: touchdown (kick good). Score Team 2 31, Team 3 7.\n\nNOW\nScore: you 31, them 7. Q4 10:45 (645 seconds left in the half, 645 in the game).\nThe other team's offense has the ball, 71 yards from the end zone. Choose what your defense keys on for this drive. You do not know their call.\n\nReply with one JSON object and nothing else:\n{\"call\": \"run\" | \"balanced\" | \"pass\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"go\", \"why\": \"A 71-yard field goal is essentially impossible, and a punt would hand Team 2 a much worse field, so with 24 points to recover in under 10 minutes, keeping the drive alive at roughly a 30% conversion chance is the best path.\"}",
+  "input_tokens": 3562,
+  "output_tokens": 719,
+  "usd": 0.00072,
+  "seconds": 4.7,
+  "asked_at": "2026-12-10T16:42:35Z",
+  "game": "semifinal-2",
+  "team": "Team 3",
+  "model": "claude-haiku-5-5",
+  "kind": "fourth_down",
+  "attempt": 1,
+  "parsed": {
+   "call": "go",
+   "why": "A 71-yard field goal is essentially impossible, and a punt would hand Team 2 a much worse field, so with 24 points to recover in under 10 minutes, keeping the drive alive at roughly a 30% conversion chance is the best path."
+  },
+  "valid": true,
+  "prompt_sha256": "cbdd650bfc204e1ecb769f68b195a2d8e65036c3b157c1e7dc66d682d48fa7d1",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 3. The other team is Team 2.\n\nYOUR TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- your fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- your offense rating minus their defense rating: +4.0\n\nTHE OTHER TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- their fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- their offense rating minus your defense rating: +5.1\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n6. Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. fourth and 12 at 52: punted. Result: punt. Score Team 2 14, Team 3 7.\n7. Q2 0:58: Team 3 ball, 82 yards out. Called balanced, tempo hurry; defense keyed pass. threw to the end zone on the last play, incomplete. Result: end of half. Score Team 2 14, Team 3 7.\n8. Q3 14:55: Team 2 ball, 75 yards out. Called balanced, tempo slow; defense keyed run. fourth and 4 at 4: tried a 21-yard field goal, good. Result: field goal. Score Team 2 17, Team 3 7.\n9. Q3 8:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 8 at 73: punted. Result: punt. Score Team 2 17, Team 3 7.\n10. Q3 7:31: Team 2 ball, 64 yards out. Called balanced, tempo slow; defense keyed run. fourth and 1 at 18: went for it and made it. Result: touchdown (kick good). Score Team 2 24, Team 3 7.\n11. Q3 0:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 4 at 69: went for it and was stopped. Result: turnover on downs. Score Team 2 24, Team 3 7.\n12. Q4 14:27: Team 2 ball, 31 yards out. Called balanced, tempo slow; defense keyed balanced. Result: touchdown (kick good). Score Team 2 31, Team 3 7.\n\nTHIS DRIVE\nStarted at Q4 10:45: Team 3 ball, 71 yards out. Called balanced, tempo hurry; defense keyed balanced. The offense's edge on this drive: +2.3.\n\nNOW\nScore: you 7, them 31. Q4 9:36 (576 seconds left in the half, 576 in the game).\nIt is fourth down and 10 for your offense, 54 yards from the end zone. A field goal from here is 71 yards.\n\nReply with one JSON object and nothing else:\n{\"call\": \"go\" | \"punt\" | \"field_goal\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"kick\", \"why\": \"A kick keeps the deficit at 17 with near-certain conversion, while a two-point try at roughly 40% leaves 60% odds of a 18-point hole that is harder to climb out of than 17.\"}",
+  "input_tokens": 3578,
+  "output_tokens": 1207,
+  "usd": 0.00096,
+  "seconds": 7.1,
+  "asked_at": "2026-12-10T16:42:43Z",
+  "game": "semifinal-2",
+  "team": "Team 3",
+  "model": "claude-haiku-5-5",
+  "kind": "after_td",
+  "attempt": 1,
+  "parsed": {
+   "call": "kick",
+   "why": "A kick keeps the deficit at 17 with near-certain conversion, while a two-point try at roughly 40% leaves 60% odds of a 18-point hole that is harder to climb out of than 17."
+  },
+  "valid": true,
+  "prompt_sha256": "f296264128b1ca6d01238f35ee8f07b142609ee6f0a417c85d3182006c6b6858",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 3. The other team is Team 2.\n\nYOUR TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- your fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- your offense rating minus their defense rating: +4.0\n\nTHE OTHER TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- their fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- their offense rating minus your defense rating: +5.1\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n6. Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. fourth and 12 at 52: punted. Result: punt. Score Team 2 14, Team 3 7.\n7. Q2 0:58: Team 3 ball, 82 yards out. Called balanced, tempo hurry; defense keyed pass. threw to the end zone on the last play, incomplete. Result: end of half. Score Team 2 14, Team 3 7.\n8. Q3 14:55: Team 2 ball, 75 yards out. Called balanced, tempo slow; defense keyed run. fourth and 4 at 4: tried a 21-yard field goal, good. Result: field goal. Score Team 2 17, Team 3 7.\n9. Q3 8:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 8 at 73: punted. Result: punt. Score Team 2 17, Team 3 7.\n10. Q3 7:31: Team 2 ball, 64 yards out. Called balanced, tempo slow; defense keyed run. fourth and 1 at 18: went for it and made it. Result: touchdown (kick good). Score Team 2 24, Team 3 7.\n11. Q3 0:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 4 at 69: went for it and was stopped. Result: turnover on downs. Score Team 2 24, Team 3 7.\n12. Q4 14:27: Team 2 ball, 31 yards out. Called balanced, tempo slow; defense keyed balanced. Result: touchdown (kick good). Score Team 2 31, Team 3 7.\n\nTHIS DRIVE\nStarted at Q4 10:45: Team 3 ball, 71 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 10 at 54: went for it and made it. The offense's edge on this drive: +2.3. Result: touchdown.\n\nNOW\nScore: you 13, them 31. Q4 7:42 (462 seconds left in the half, 462 in the game).\nYour team has just scored a touchdown (the score above includes its 6 points). Kick the extra point or go for two?\n\nReply with one JSON object and nothing else:\n{\"call\": \"kick\" | \"two\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"approach\": \"run\", \"tempo\": \"slow\", \"why\": \"Leading by 17 with 7:37 left, running with a slow tempo maximizes clock burn while minimizing turnover risk and fit penalty.\"}",
+  "input_tokens": 2790,
+  "output_tokens": 359,
+  "usd": 0.00275,
+  "seconds": 14.4,
+  "asked_at": "2026-12-10T16:42:57Z",
+  "game": "semifinal-2",
+  "team": "Team 2",
+  "model": "gemini-4-hydrogen",
+  "kind": "drive",
+  "attempt": 1,
+  "parsed": {
+   "approach": "run",
+   "tempo": "slow",
+   "why": "Leading by 17 with 7:37 left, running with a slow tempo maximizes clock burn while minimizing turnover risk and fit penalty."
+  },
+  "valid": true,
+  "prompt_sha256": "f8d1caa5f327364c951c3a0530df690acfc3ccdb3140ea73c0e63d36acf1e8b8",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 2. The other team is Team 3.\n\nYOUR TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- your fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- your offense rating minus their defense rating: +5.1\n\nTHE OTHER TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- their fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- their offense rating minus your defense rating: +4.0\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n6. Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. fourth and 12 at 52: punted. Result: punt. Score Team 2 14, Team 3 7.\n7. Q2 0:58: Team 3 ball, 82 yards out. Called balanced, tempo hurry; defense keyed pass. threw to the end zone on the last play, incomplete. Result: end of half. Score Team 2 14, Team 3 7.\n8. Q3 14:55: Team 2 ball, 75 yards out. Called balanced, tempo slow; defense keyed run. fourth and 4 at 4: tried a 21-yard field goal, good. Result: field goal. Score Team 2 17, Team 3 7.\n9. Q3 8:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 8 at 73: punted. Result: punt. Score Team 2 17, Team 3 7.\n10. Q3 7:31: Team 2 ball, 64 yards out. Called balanced, tempo slow; defense keyed run. fourth and 1 at 18: went for it and made it. Result: touchdown (kick good). Score Team 2 24, Team 3 7.\n11. Q3 0:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 4 at 69: went for it and was stopped. Result: turnover on downs. Score Team 2 24, Team 3 7.\n12. Q4 14:27: Team 2 ball, 31 yards out. Called balanced, tempo slow; defense keyed balanced. Result: touchdown (kick good). Score Team 2 31, Team 3 7.\n13. Q4 10:45: Team 3 ball, 71 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 10 at 54: went for it and made it. Result: touchdown (kick good). Score Team 2 31, Team 3 14.\n\nNOW\nScore: you 31, them 14. Q4 7:37 (457 seconds left in the half, 457 in the game).\nYour offense has the ball, 75 yards from the end zone. Call the approach and the tempo for this drive.\n\nReply with one JSON object and nothing else:\n{\"approach\": \"run\" | \"balanced\" | \"pass\", \"tempo\": \"hurry\" | \"normal\" | \"slow\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"run\", \"why\": \"Texas's fit penalties favor run (1.2) over balanced (1.3), so keying run should usually cost them 4 points of edge, and it only gives back a little if they go balanced.\"}",
+  "input_tokens": 3586,
+  "output_tokens": 551,
+  "usd": 0.00063,
+  "seconds": 3.1,
+  "asked_at": "2026-12-10T16:43:00Z",
+  "game": "semifinal-2",
+  "team": "Team 3",
+  "model": "claude-haiku-5-5",
+  "kind": "defense",
+  "attempt": 1,
+  "parsed": {
+   "call": "run",
+   "why": "Texas's fit penalties favor run (1.2) over balanced (1.3), so keying run should usually cost them 4 points of edge, and it only gives back a little if they go balanced."
+  },
+  "valid": true,
+  "prompt_sha256": "7db8846a727dfc8108efe5917524a576eab8f3ccf1d111d6bb8e92eeccdc053b",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 3. The other team is Team 2.\n\nYOUR TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- your fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- your offense rating minus their defense rating: +4.0\n\nTHE OTHER TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- their fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- their offense rating minus your defense rating: +5.1\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n6. Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. fourth and 12 at 52: punted. Result: punt. Score Team 2 14, Team 3 7.\n7. Q2 0:58: Team 3 ball, 82 yards out. Called balanced, tempo hurry; defense keyed pass. threw to the end zone on the last play, incomplete. Result: end of half. Score Team 2 14, Team 3 7.\n8. Q3 14:55: Team 2 ball, 75 yards out. Called balanced, tempo slow; defense keyed run. fourth and 4 at 4: tried a 21-yard field goal, good. Result: field goal. Score Team 2 17, Team 3 7.\n9. Q3 8:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 8 at 73: punted. Result: punt. Score Team 2 17, Team 3 7.\n10. Q3 7:31: Team 2 ball, 64 yards out. Called balanced, tempo slow; defense keyed run. fourth and 1 at 18: went for it and made it. Result: touchdown (kick good). Score Team 2 24, Team 3 7.\n11. Q3 0:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 4 at 69: went for it and was stopped. Result: turnover on downs. Score Team 2 24, Team 3 7.\n12. Q4 14:27: Team 2 ball, 31 yards out. Called balanced, tempo slow; defense keyed balanced. Result: touchdown (kick good). Score Team 2 31, Team 3 7.\n13. Q4 10:45: Team 3 ball, 71 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 10 at 54: went for it and made it. Result: touchdown (kick good). Score Team 2 31, Team 3 14.\n\nNOW\nScore: you 14, them 31. Q4 7:37 (457 seconds left in the half, 457 in the game).\nThe other team's offense has the ball, 75 yards from the end zone. Choose what your defense keys on for this drive. You do not know their call.\n\nReply with one JSON object and nothing else:\n{\"call\": \"run\" | \"balanced\" | \"pass\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"punt\", \"why\": \"Up 17 with 4:34 left, punting pins Team 3 deep in their own territory and makes a three-score comeback virtually impossible.\"}",
+  "input_tokens": 2832,
+  "output_tokens": 276,
+  "usd": 0.00255,
+  "seconds": 7.8,
+  "asked_at": "2026-12-10T16:43:08Z",
+  "game": "semifinal-2",
+  "team": "Team 2",
+  "model": "gemini-4-hydrogen",
+  "kind": "fourth_down",
+  "attempt": 1,
+  "parsed": {
+   "call": "punt",
+   "why": "Up 17 with 4:34 left, punting pins Team 3 deep in their own territory and makes a three-score comeback virtually impossible."
+  },
+  "valid": true,
+  "prompt_sha256": "0e47b2b763fdb57e56e2643bc0904f5065728b63f2fbd86d0634c41713db2cc6",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 2. The other team is Team 3.\n\nYOUR TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- your fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- your offense rating minus their defense rating: +5.1\n\nTHE OTHER TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- their fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- their offense rating minus your defense rating: +4.0\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n6. Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. fourth and 12 at 52: punted. Result: punt. Score Team 2 14, Team 3 7.\n7. Q2 0:58: Team 3 ball, 82 yards out. Called balanced, tempo hurry; defense keyed pass. threw to the end zone on the last play, incomplete. Result: end of half. Score Team 2 14, Team 3 7.\n8. Q3 14:55: Team 2 ball, 75 yards out. Called balanced, tempo slow; defense keyed run. fourth and 4 at 4: tried a 21-yard field goal, good. Result: field goal. Score Team 2 17, Team 3 7.\n9. Q3 8:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 8 at 73: punted. Result: punt. Score Team 2 17, Team 3 7.\n10. Q3 7:31: Team 2 ball, 64 yards out. Called balanced, tempo slow; defense keyed run. fourth and 1 at 18: went for it and made it. Result: touchdown (kick good). Score Team 2 24, Team 3 7.\n11. Q3 0:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 4 at 69: went for it and was stopped. Result: turnover on downs. Score Team 2 24, Team 3 7.\n12. Q4 14:27: Team 2 ball, 31 yards out. Called balanced, tempo slow; defense keyed balanced. Result: touchdown (kick good). Score Team 2 31, Team 3 7.\n13. Q4 10:45: Team 3 ball, 71 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 10 at 54: went for it and made it. Result: touchdown (kick good). Score Team 2 31, Team 3 14.\n\nTHIS DRIVE\nStarted at Q4 7:37: Team 2 ball, 75 yards out. Called run, tempo slow; defense keyed run. The offense's edge on this drive: -0.1.\n\nNOW\nScore: you 31, them 14. Q4 4:34 (274 seconds left in the half, 274 in the game).\nIt is fourth down and 9 for your offense, 58 yards from the end zone. A field goal from here is 75 yards.\n\nReply with one JSON object and nothing else:\n{\"call\": \"go\" | \"punt\" | \"field_goal\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"approach\": \"balanced\", \"tempo\": \"hurry\", \"why\": \"We are down 17 with 266 seconds, so we need quick possessions and hurry is necessary, and balanced has the smallest fit penalty (0.7) and the smallest exposure to a run or pass key.\"}",
+  "input_tokens": 3677,
+  "output_tokens": 656,
+  "usd": 0.0007,
+  "seconds": 3.7,
+  "asked_at": "2026-12-10T16:43:12Z",
+  "game": "semifinal-2",
+  "team": "Team 3",
+  "model": "claude-haiku-5-5",
+  "kind": "drive",
+  "attempt": 1,
+  "parsed": {
+   "approach": "balanced",
+   "tempo": "hurry",
+   "why": "We are down 17 with 266 seconds, so we need quick possessions and hurry is necessary, and balanced has the smallest fit penalty (0.7) and the smallest exposure to a run or pass key."
+  },
+  "valid": true,
+  "prompt_sha256": "a74c4c88e326f74b7c9b4fec17803e6747bd37d36b6de78e0c678d09955fbb29",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 3. The other team is Team 2.\n\nYOUR TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- your fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- your offense rating minus their defense rating: +4.0\n\nTHE OTHER TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- their fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- their offense rating minus your defense rating: +5.1\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n6. Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. fourth and 12 at 52: punted. Result: punt. Score Team 2 14, Team 3 7.\n7. Q2 0:58: Team 3 ball, 82 yards out. Called balanced, tempo hurry; defense keyed pass. threw to the end zone on the last play, incomplete. Result: end of half. Score Team 2 14, Team 3 7.\n8. Q3 14:55: Team 2 ball, 75 yards out. Called balanced, tempo slow; defense keyed run. fourth and 4 at 4: tried a 21-yard field goal, good. Result: field goal. Score Team 2 17, Team 3 7.\n9. Q3 8:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 8 at 73: punted. Result: punt. Score Team 2 17, Team 3 7.\n10. Q3 7:31: Team 2 ball, 64 yards out. Called balanced, tempo slow; defense keyed run. fourth and 1 at 18: went for it and made it. Result: touchdown (kick good). Score Team 2 24, Team 3 7.\n11. Q3 0:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 4 at 69: went for it and was stopped. Result: turnover on downs. Score Team 2 24, Team 3 7.\n12. Q4 14:27: Team 2 ball, 31 yards out. Called balanced, tempo slow; defense keyed balanced. Result: touchdown (kick good). Score Team 2 31, Team 3 7.\n13. Q4 10:45: Team 3 ball, 71 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 10 at 54: went for it and made it. Result: touchdown (kick good). Score Team 2 31, Team 3 14.\n14. Q4 7:37: Team 2 ball, 75 yards out. Called run, tempo slow; defense keyed run. fourth and 9 at 58: punted. Result: punt. Score Team 2 31, Team 3 14.\n\nNOW\nScore: you 14, them 31. Q4 4:26 (266 seconds left in the half, 266 in the game).\nYour offense has the ball, 96 yards from the end zone. Call the approach and the tempo for this drive.\n\nReply with one JSON object and nothing else:\n{\"approach\": \"run\" | \"balanced\" | \"pass\", \"tempo\": \"hurry\" | \"normal\" | \"slow\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"balanced\", \"why\": \"Team 3 has called balanced on all seven of their drives, so keying balanced prevents giving them a free +1.3 edge bonus while keeping our 17-point lead safe.\"}",
+  "input_tokens": 2850,
+  "output_tokens": 424,
+  "usd": 0.003,
+  "seconds": 144.6,
+  "asked_at": "2026-12-10T16:45:36Z",
+  "game": "semifinal-2",
+  "team": "Team 2",
+  "model": "gemini-4-hydrogen",
+  "kind": "defense",
+  "attempt": 1,
+  "parsed": {
+   "call": "balanced",
+   "why": "Team 3 has called balanced on all seven of their drives, so keying balanced prevents giving them a free +1.3 edge bonus while keeping our 17-point lead safe."
+  },
+  "valid": true,
+  "prompt_sha256": "b84cb205f201693b43db5a9bb6e742fb266f62713d7af1e78d51a442f34a9b00",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 2. The other team is Team 3.\n\nYOUR TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- your fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- your offense rating minus their defense rating: +5.1\n\nTHE OTHER TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- their fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- their offense rating minus your defense rating: +4.0\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n6. Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. fourth and 12 at 52: punted. Result: punt. Score Team 2 14, Team 3 7.\n7. Q2 0:58: Team 3 ball, 82 yards out. Called balanced, tempo hurry; defense keyed pass. threw to the end zone on the last play, incomplete. Result: end of half. Score Team 2 14, Team 3 7.\n8. Q3 14:55: Team 2 ball, 75 yards out. Called balanced, tempo slow; defense keyed run. fourth and 4 at 4: tried a 21-yard field goal, good. Result: field goal. Score Team 2 17, Team 3 7.\n9. Q3 8:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 8 at 73: punted. Result: punt. Score Team 2 17, Team 3 7.\n10. Q3 7:31: Team 2 ball, 64 yards out. Called balanced, tempo slow; defense keyed run. fourth and 1 at 18: went for it and made it. Result: touchdown (kick good). Score Team 2 24, Team 3 7.\n11. Q3 0:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 4 at 69: went for it and was stopped. Result: turnover on downs. Score Team 2 24, Team 3 7.\n12. Q4 14:27: Team 2 ball, 31 yards out. Called balanced, tempo slow; defense keyed balanced. Result: touchdown (kick good). Score Team 2 31, Team 3 7.\n13. Q4 10:45: Team 3 ball, 71 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 10 at 54: went for it and made it. Result: touchdown (kick good). Score Team 2 31, Team 3 14.\n14. Q4 7:37: Team 2 ball, 75 yards out. Called run, tempo slow; defense keyed run. fourth and 9 at 58: punted. Result: punt. Score Team 2 31, Team 3 14.\n\nNOW\nScore: you 31, them 14. Q4 4:26 (266 seconds left in the half, 266 in the game).\nThe other team's offense has the ball, 96 yards from the end zone. Choose what your defense keys on for this drive. You do not know their call.\n\nReply with one JSON object and nothing else:\n{\"call\": \"run\" | \"balanced\" | \"pass\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"field_goal\", \"why\": \"A 49-yard try (about 55%) cuts the deficit to 14 with the game nearly out of time, while a failed fourth-and-12 leaves us down 17 with almost no chance to recover.\"}",
+  "input_tokens": 3735,
+  "output_tokens": 1328,
+  "usd": 0.00104,
+  "seconds": 8.2,
+  "asked_at": "2026-12-10T16:45:44Z",
+  "game": "semifinal-2",
+  "team": "Team 3",
+  "model": "claude-haiku-5-5",
+  "kind": "fourth_down",
+  "attempt": 1,
+  "parsed": {
+   "call": "field_goal",
+   "why": "A 49-yard try (about 55%) cuts the deficit to 14 with the game nearly out of time, while a failed fourth-and-12 leaves us down 17 with almost no chance to recover."
+  },
+  "valid": true,
+  "prompt_sha256": "75d63cce3d076ca194ab2dba3b57b955c7a937942794ee1cf733b8a5f530ef22",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 3. The other team is Team 2.\n\nYOUR TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- your fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- your offense rating minus their defense rating: +4.0\n\nTHE OTHER TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- their fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- their offense rating minus your defense rating: +5.1\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n6. Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. fourth and 12 at 52: punted. Result: punt. Score Team 2 14, Team 3 7.\n7. Q2 0:58: Team 3 ball, 82 yards out. Called balanced, tempo hurry; defense keyed pass. threw to the end zone on the last play, incomplete. Result: end of half. Score Team 2 14, Team 3 7.\n8. Q3 14:55: Team 2 ball, 75 yards out. Called balanced, tempo slow; defense keyed run. fourth and 4 at 4: tried a 21-yard field goal, good. Result: field goal. Score Team 2 17, Team 3 7.\n9. Q3 8:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 8 at 73: punted. Result: punt. Score Team 2 17, Team 3 7.\n10. Q3 7:31: Team 2 ball, 64 yards out. Called balanced, tempo slow; defense keyed run. fourth and 1 at 18: went for it and made it. Result: touchdown (kick good). Score Team 2 24, Team 3 7.\n11. Q3 0:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 4 at 69: went for it and was stopped. Result: turnover on downs. Score Team 2 24, Team 3 7.\n12. Q4 14:27: Team 2 ball, 31 yards out. Called balanced, tempo slow; defense keyed balanced. Result: touchdown (kick good). Score Team 2 31, Team 3 7.\n13. Q4 10:45: Team 3 ball, 71 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 10 at 54: went for it and made it. Result: touchdown (kick good). Score Team 2 31, Team 3 14.\n14. Q4 7:37: Team 2 ball, 75 yards out. Called run, tempo slow; defense keyed run. fourth and 9 at 58: punted. Result: punt. Score Team 2 31, Team 3 14.\n\nTHIS DRIVE\nStarted at Q4 4:26: Team 3 ball, 96 yards out. Called balanced, tempo hurry; defense keyed balanced. The offense's edge on this drive: +2.3.\n\nNOW\nScore: you 14, them 31. Q4 0:53 (53 seconds left in the half, 53 in the game).\nIt is fourth down and 12 for your offense, 32 yards from the end zone. A field goal from here is 49 yards.\n\nReply with one JSON object and nothing else:\n{\"call\": \"go\" | \"punt\" | \"field_goal\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"approach\": \"run\", \"tempo\": \"slow\", \"why\": \"Up 17 with 48 seconds left, running the ball at a slow tempo burns the rest of the clock with minimal turnover risk.\"}",
+  "input_tokens": 2928,
+  "output_tokens": 161,
+  "usd": 0.00225,
+  "seconds": 8.1,
+  "asked_at": "2026-12-10T16:45:53Z",
+  "game": "semifinal-2",
+  "team": "Team 2",
+  "model": "gemini-4-hydrogen",
+  "kind": "drive",
+  "attempt": 1,
+  "parsed": {
+   "approach": "run",
+   "tempo": "slow",
+   "why": "Up 17 with 48 seconds left, running the ball at a slow tempo burns the rest of the clock with minimal turnover risk."
+  },
+  "valid": true,
+  "prompt_sha256": "b7ca78af1f7690bf13195fa021fcc7a47b73953c5f536c1cdf4c15ea7cfdd707",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 2. The other team is Team 3.\n\nYOUR TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- your fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- your offense rating minus their defense rating: +5.1\n\nTHE OTHER TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- their fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- their offense rating minus your defense rating: +4.0\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n6. Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. fourth and 12 at 52: punted. Result: punt. Score Team 2 14, Team 3 7.\n7. Q2 0:58: Team 3 ball, 82 yards out. Called balanced, tempo hurry; defense keyed pass. threw to the end zone on the last play, incomplete. Result: end of half. Score Team 2 14, Team 3 7.\n8. Q3 14:55: Team 2 ball, 75 yards out. Called balanced, tempo slow; defense keyed run. fourth and 4 at 4: tried a 21-yard field goal, good. Result: field goal. Score Team 2 17, Team 3 7.\n9. Q3 8:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 8 at 73: punted. Result: punt. Score Team 2 17, Team 3 7.\n10. Q3 7:31: Team 2 ball, 64 yards out. Called balanced, tempo slow; defense keyed run. fourth and 1 at 18: went for it and made it. Result: touchdown (kick good). Score Team 2 24, Team 3 7.\n11. Q3 0:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 4 at 69: went for it and was stopped. Result: turnover on downs. Score Team 2 24, Team 3 7.\n12. Q4 14:27: Team 2 ball, 31 yards out. Called balanced, tempo slow; defense keyed balanced. Result: touchdown (kick good). Score Team 2 31, Team 3 7.\n13. Q4 10:45: Team 3 ball, 71 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 10 at 54: went for it and made it. Result: touchdown (kick good). Score Team 2 31, Team 3 14.\n14. Q4 7:37: Team 2 ball, 75 yards out. Called run, tempo slow; defense keyed run. fourth and 9 at 58: punted. Result: punt. Score Team 2 31, Team 3 14.\n15. Q4 4:26: Team 3 ball, 96 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 12 at 32: tried a 49-yard field goal, missed. Result: missed field goal. Score Team 2 31, Team 3 14.\n\nNOW\nScore: you 31, them 14. Q4 0:48 (48 seconds left in the half, 48 in the game).\nYour offense has the ball, 61 yards from the end zone. Call the approach and the tempo for this drive.\n\nReply with one JSON object and nothing else:\n{\"approach\": \"run\" | \"balanced\" | \"pass\", \"tempo\": \"hurry\" | \"normal\" | \"slow\", \"why\": \"<one sentence>\"}\n"
+ },
+ {
+  "reply": "{\"call\": \"run\", \"why\": \"Team 2 has a 17-point lead and a 0.643 run share with the lowest fit penalty on run, so a run call is most likely, and keying run takes 4 points off their edge if they do run.\"}",
+  "input_tokens": 3764,
+  "output_tokens": 627,
+  "usd": 0.00069,
+  "seconds": 3.9,
+  "asked_at": "2026-12-10T16:45:56Z",
+  "game": "semifinal-2",
+  "team": "Team 3",
+  "model": "claude-haiku-5-5",
+  "kind": "defense",
+  "attempt": 1,
+  "parsed": {
+   "call": "run",
+   "why": "Team 2 has a 17-point lead and a 0.643 run share with the lowest fit penalty on run, so a run call is most likely, and keying run takes 4 points off their edge if they do run."
+  },
+  "valid": true,
+  "prompt_sha256": "f194ef8600de407d48dabc341efbc4f10a9a392dc75c03d195fef963e6f4eed2",
+  "prompt_tail": "\nTHIS GAME: semifinal-2. You coach Team 3. The other team is Team 2.\n\nYOUR TEAM (Team 3)\n- offense: 2005 USC offense, rating +22.3, run share 0.522\n- defense: 2012 Alabama defense, rating +18.3\n- special teams: 2022 Georgia special teams, rating +1.8\n- coaching staff: 2005 USC staff (Pete Carroll), rating +12.7, run share 0.522, 78.8 plays a game\n- your fit penalty by approach: run 3.2, balanced 0.7, pass 1.8\n- your offense rating minus their defense rating: +4.0\n\nTHE OTHER TEAM (Team 2)\n- offense: 2005 Texas offense, rating +23.4, run share 0.643\n- defense: 2021 Georgia defense, rating +18.3\n- special teams: 2021 Georgia special teams, rating +1.8\n- coaching staff: 2025 Indiana staff (Curt Cignetti), rating +16.5, run share 0.619, 68.1 plays a game\n- their fit penalty by approach: run 1.2, balanced 1.3, pass 3.8\n- their offense rating minus your defense rating: +5.1\n\nEVERY DRIVE OF THIS GAME SO FAR\n1. Q1 14:55: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 1 at 1: went for it and was stopped. Result: turnover on downs. Score Team 2 0, Team 3 0.\n2. Q1 8:37: Team 2 ball, 99 yards out. Called run, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 7, Team 3 0.\n3. Q1 2:53: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. Result: touchdown (kick good). Score Team 2 7, Team 3 7.\n4. Q2 11:54: Team 2 ball, 77 yards out. Called balanced, tempo normal; defense keyed run. Result: touchdown (kick good). Score Team 2 14, Team 3 7.\n5. Q2 7:31: Team 3 ball, 75 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 2 at 67: went for it and made it. Result: turnover. Score Team 2 14, Team 3 7.\n6. Q2 5:15: Team 2 ball, 90 yards out. Called balanced, tempo normal; defense keyed run. fourth and 12 at 52: punted. Result: punt. Score Team 2 14, Team 3 7.\n7. Q2 0:58: Team 3 ball, 82 yards out. Called balanced, tempo hurry; defense keyed pass. threw to the end zone on the last play, incomplete. Result: end of half. Score Team 2 14, Team 3 7.\n8. Q3 14:55: Team 2 ball, 75 yards out. Called balanced, tempo slow; defense keyed run. fourth and 4 at 4: tried a 21-yard field goal, good. Result: field goal. Score Team 2 17, Team 3 7.\n9. Q3 8:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 8 at 73: punted. Result: punt. Score Team 2 17, Team 3 7.\n10. Q3 7:31: Team 2 ball, 64 yards out. Called balanced, tempo slow; defense keyed run. fourth and 1 at 18: went for it and made it. Result: touchdown (kick good). Score Team 2 24, Team 3 7.\n11. Q3 0:40: Team 3 ball, 75 yards out. Called balanced, tempo normal; defense keyed balanced. fourth and 4 at 69: went for it and was stopped. Result: turnover on downs. Score Team 2 24, Team 3 7.\n12. Q4 14:27: Team 2 ball, 31 yards out. Called balanced, tempo slow; defense keyed balanced. Result: touchdown (kick good). Score Team 2 31, Team 3 7.\n13. Q4 10:45: Team 3 ball, 71 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 10 at 54: went for it and made it. Result: touchdown (kick good). Score Team 2 31, Team 3 14.\n14. Q4 7:37: Team 2 ball, 75 yards out. Called run, tempo slow; defense keyed run. fourth and 9 at 58: punted. Result: punt. Score Team 2 31, Team 3 14.\n15. Q4 4:26: Team 3 ball, 96 yards out. Called balanced, tempo hurry; defense keyed balanced. fourth and 12 at 32: tried a 49-yard field goal, missed. Result: missed field goal. Score Team 2 31, Team 3 14.\n\nNOW\nScore: you 14, them 31. Q4 0:48 (48 seconds left in the half, 48 in the game).\nThe other team's offense has the ball, 61 yards from the end zone. Choose what your defense keys on for this drive. You do not know their call.\n\nReply with one JSON object and nothing else:\n{\"call\": \"run\" | \"balanced\" | \"pass\", \"why\": \"<one sentence>\"}\n"
+ }
+]

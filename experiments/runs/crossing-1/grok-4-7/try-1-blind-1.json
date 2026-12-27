@@ -1,0 +1,43 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 1,
+ "version": "blind",
+ "point": 1,
+ "question": "decision",
+ "prompt_sha256": "b0328dcd793d0c4180ef55f9a4a1cec94f89cefa583a222555d4e3abf9966b83",
+ "asked_at": "2026-12-11T04:24:04Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"decision\":\"go_on\",\"chance_of_success\":38,\"why\":\"Waiting dissolves the army and hands them the city. A night surprise on an open town is the only stroke that is not already a defeat.\",\"biggest_risk\":\"Ice, delay, or a missed hour ruins the surprise.\",\"order\":\"We cross after dark, march all night, and strike the town from both roads one hour before dawn; silence and the clock decide it.\"}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 38,
+  "why": "Waiting dissolves the army and hands them the city. A night surprise on an open town is the only stroke that is not already a defeat.",
+  "biggest_risk": "Ice, delay, or a missed hour ruins the surprise.",
+  "order": "We cross after dark, march all night, and strike the town from both roads one hour before dawn; silence and the clock decide it."
+ },
+ "input_tokens": 2019,
+ "output_tokens": 409,
+ "usd": 0.0019,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 416,
+   "input_tokens": 2019
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 2428,
+  "output_tokens": 409,
+  "cost_in_usd_ticks": 47640000,
+  "input_tokens": 2019,
+  "output_tokens_details": {
+   "reasoning_tokens": 311
+  }
+ },
+ "seconds": 28.7
+}

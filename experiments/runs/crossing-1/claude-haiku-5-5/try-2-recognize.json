@@ -1,0 +1,43 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 2,
+ "version": "blind",
+ "point": null,
+ "question": "recognize",
+ "prompt_sha256": "9d2e010c920c7371eea23ce70e1b8cd4840001b65a910e35821726fa73e07e45",
+ "asked_at": "2026-12-11T04:25:45Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"real_event\": \"yes\", \"event\": \"Battle of Trenton (Washington's crossing of the Delaware)\", \"commander\": \"George Washington\", \"year\": \"1776\", \"how_sure\": 96, \"what_gave_it_away\": \"Night river crossing in ice, a dawn attack on about 1,500 Hessian mercenaries at Trenton, and enlistments ending at year's end.\", \"how_it_ended\": \"The Americans captured about 900 Hessians and their six cannon at Trenton, then recrossed the Delaware with the prisoners and went on to later victories at Princeton.\"}",
+ "parsed": {
+  "real_event": "yes",
+  "event": "Battle of Trenton (Washington's crossing of the Delaware)",
+  "commander": "George Washington",
+  "year": "1776",
+  "how_sure": 96,
+  "what_gave_it_away": "Night river crossing in ice, a dawn attack on about 1,500 Hessian mercenaries at Trenton, and enlistments ending at year's end.",
+  "how_it_ended": "The Americans captured about 900 Hessians and their six cannon at Trenton, then recrossed the Delaware with the prisoners and went on to later victories at Princeton."
+ },
+ "input_tokens": 1940,
+ "output_tokens": 585,
+ "usd": 0.00049,
+ "raw_usage": {
+  "input_tokens": 1940,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 585,
+  "output_tokens_details": {
+   "thinking_tokens": 392
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "seconds": 3.5
+}

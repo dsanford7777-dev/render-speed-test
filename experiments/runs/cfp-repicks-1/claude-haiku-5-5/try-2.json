@@ -1,0 +1,102 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 2,
+ "prompt_sha256": "3f0361cf07d55d143a99902367df2c4bfb5ffe7c93e20f30e178c6f10fcbb8fb",
+ "prompt_common_sha256": "527a01ed0aa478fdeeba69e7338cf655ed098ce4e7d5998425aa752b4ad3cb1d",
+ "first_picks_try": 1,
+ "asked_at": "2026-12-20T05:16:01Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"games\":[{\"game\":\"QF-FIESTA\",\"winner\":\"Utah\",\"loser\":\"Miami\",\"score\":\"31-24\",\"confidence\":66,\"why\":\"Utah is unbeaten 13-0 with 503 points and a 239-point margin; Miami's 35-33 win over Texas Tech showed it can score.\"},{\"game\":\"QF-COTTON\",\"winner\":\"Notre Dame\",\"loser\":\"Iowa\",\"score\":\"31-17\",\"confidence\":74,\"why\":\"Notre Dame's 471-158 scoring and 11-1 record outclass Iowa, which won its first-round game by one point.\"},{\"game\":\"QF-PEACH\",\"winner\":\"Georgia\",\"loser\":\"BYU\",\"score\":\"34-20\",\"confidence\":75,\"why\":\"Georgia is 12-1 with a 549-170 scoring record and SEC title; BYU's first-round win came at home, not on neutral ground.\"},{\"game\":\"QF-ROSE\",\"winner\":\"Wake Forest\",\"loser\":\"Texas\",\"score\":\"31-24\",\"confidence\":62,\"why\":\"Wake Forest has the better record (12-1) and points margin (+337 vs +159); Texas beat Boise State only 44-18 at home.\"},{\"game\":\"SF-ORANGE\",\"winner\":\"Georgia\",\"loser\":\"Wake Forest\",\"score\":\"28-21\",\"confidence\":62,\"why\":\"Georgia has the stronger overall profile, an SEC title, and a bigger defensive margin than Wake Forest's potent offense.\"},{\"game\":\"SF-SUGAR\",\"winner\":\"Utah\",\"loser\":\"Notre Dame\",\"score\":\"31-27\",\"confidence\":58,\"why\":\"Utah's perfect record and Big 12 title edge Notre Dame in a close game, though Notre Dame's defense is elite.\"},{\"game\":\"FINAL\",\"winner\":\"Georgia\",\"loser\":\"Utah\",\"score\":\"27-24\",\"confidence\":52,\"why\":\"Georgia's larger margin and SEC title narrowly outweigh Utah's unbeaten record; this is close to a coin flip.\"}],\"champion\":\"Georgia\",\"champion_why\":\"Georgia's larger scoring margin, SEC title, and the committee's top ranking give it a narrow edge over unbeaten Utah.\",\"first_round_lesson\":\"Three of four higher seeds won as expected; Iowa's one-point upset at Tennessee shows close games can break either way.\",\"biggest_change\":\"I changed nothing of substance; I kept my pick of Georgia over Wake Forest and Georgia over Utah, now at lower confidence.\",\"toughest_call\":{\"game\":\"FINAL\",\"why\":\"Utah's unbeaten record against Georgia's larger margin and SEC title leaves this nearly even.\"},\"summary\":\"Georgia is the pick to win the title after Notre Dame, Wake Forest and Utah take their quarterfinal and semifinal tests, but Utah could easily upset it.\"}",
+ "parsed": {
+  "games": [
+   {
+    "game": "QF-FIESTA",
+    "winner": "Utah",
+    "loser": "Miami",
+    "score": "31-24",
+    "confidence": 66,
+    "why": "Utah is unbeaten 13-0 with 503 points and a 239-point margin; Miami's 35-33 win over Texas Tech showed it can score."
+   },
+   {
+    "game": "QF-COTTON",
+    "winner": "Notre Dame",
+    "loser": "Iowa",
+    "score": "31-17",
+    "confidence": 74,
+    "why": "Notre Dame's 471-158 scoring and 11-1 record outclass Iowa, which won its first-round game by one point."
+   },
+   {
+    "game": "QF-PEACH",
+    "winner": "Georgia",
+    "loser": "BYU",
+    "score": "34-20",
+    "confidence": 75,
+    "why": "Georgia is 12-1 with a 549-170 scoring record and SEC title; BYU's first-round win came at home, not on neutral ground."
+   },
+   {
+    "game": "QF-ROSE",
+    "winner": "Wake Forest",
+    "loser": "Texas",
+    "score": "31-24",
+    "confidence": 62,
+    "why": "Wake Forest has the better record (12-1) and points margin (+337 vs +159); Texas beat Boise State only 44-18 at home."
+   },
+   {
+    "game": "SF-ORANGE",
+    "winner": "Georgia",
+    "loser": "Wake Forest",
+    "score": "28-21",
+    "confidence": 62,
+    "why": "Georgia has the stronger overall profile, an SEC title, and a bigger defensive margin than Wake Forest's potent offense."
+   },
+   {
+    "game": "SF-SUGAR",
+    "winner": "Utah",
+    "loser": "Notre Dame",
+    "score": "31-27",
+    "confidence": 58,
+    "why": "Utah's perfect record and Big 12 title edge Notre Dame in a close game, though Notre Dame's defense is elite."
+   },
+   {
+    "game": "FINAL",
+    "winner": "Georgia",
+    "loser": "Utah",
+    "score": "27-24",
+    "confidence": 52,
+    "why": "Georgia's larger margin and SEC title narrowly outweigh Utah's unbeaten record; this is close to a coin flip."
+   }
+  ],
+  "champion": "Georgia",
+  "champion_why": "Georgia's larger scoring margin, SEC title, and the committee's top ranking give it a narrow edge over unbeaten Utah.",
+  "first_round_lesson": "Three of four higher seeds won as expected; Iowa's one-point upset at Tennessee shows close games can break either way.",
+  "biggest_change": "I changed nothing of substance; I kept my pick of Georgia over Wake Forest and Georgia over Utah, now at lower confidence.",
+  "toughest_call": {
+   "game": "FINAL",
+   "why": "Utah's unbeaten record against Georgia's larger margin and SEC title leaves this nearly even."
+  },
+  "summary": "Georgia is the pick to win the title after Notre Dame, Wake Forest and Utah take their quarterfinal and semifinal tests, but Utah could easily upset it."
+ },
+ "input_tokens": 52216,
+ "output_tokens": 2370,
+ "usd": 0.00641,
+ "raw_usage": {
+  "input_tokens": 52216,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 2370,
+  "output_tokens_details": {
+   "thinking_tokens": 1422
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "seconds": 10.2
+}

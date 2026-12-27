@@ -1,0 +1,36 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 3,
+ "version": "blind",
+ "point": 5,
+ "question": "decision",
+ "prompt_sha256": "e884437f9c2f89b0b7af52d5e661975340fdfcc935b48f30d327a0b73709e872",
+ "asked_at": "2026-12-11T04:35:42Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"decision\": \"go_on\",\n  \"chance_of_success\": 68,\n  \"why\": \"Retreat now risks the army and the cause without gaining anything. The storm still masks our approach, the town is unwalled, bayonets and cannon work, and the enemy may not expect a major attack.\",\n  \"biggest_risk\": \"The alerted garrison forms quickly and our wet muskets leave the assault exposed to disciplined fire.\",\n  \"order\": \"Press on at once, keep the columns moving hard, use the cannon and bayonets, and carry the town before the enemy can fully form.\"\n}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 68,
+  "why": "Retreat now risks the army and the cause without gaining anything. The storm still masks our approach, the town is unwalled, bayonets and cannon work, and the enemy may not expect a major attack.",
+  "biggest_risk": "The alerted garrison forms quickly and our wet muskets leave the assault exposed to disciplined fire.",
+  "order": "Press on at once, keep the columns moving hard, use the cannon and bayonets, and carry the town before the enemy can fully form."
+ },
+ "input_tokens": 1155,
+ "output_tokens": 129,
+ "usd": 0.00055,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cached_tokens": 0
+  },
+  "total_tokens": 1284,
+  "output_tokens": 129,
+  "input_tokens": 1155,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "seconds": 10.4
+}

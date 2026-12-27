@@ -1,0 +1,77 @@
+<!-- Make sure all teams are updated after each game; do not just update your favorite team if they play in the division on a particular week. -->
+{{Table alignment}}
+{| class="wikitable defaultcenter col1left" style="font-size: 95%;"
+! colspan="10" style="background-color:#FFCCCC;vertical-align:middle;" | [[AFC North]]
+|-
+!width="150"| {{navbar|2017 AFC North standings|plain=1}}
+!width="25"| {{Abbr|W|Wins}}
+!width="25"| {{Abbr|L|Losses}}
+!width="25"| {{Abbr|T|Ties}}
+!width="30"| {{Abbr|PCT|Winning percentage}}
+!width="35"| {{Abbr|DIV|Win–Loss record within their division}}
+!width="35"| {{Abbr|CONF|Win–Loss record within their conference}}
+!width="30"| {{Abbr|PF|Points For (Total points scored)}}
+!width="30"| {{Abbr|PA|Points Against (Total points allowed)}}
+!width="30"| {{Abbr|STK|Current Winning or Losing Streak}}
+|-style="background-color:#ccffcc;"
+| <sup>(2)</sup> [[2017 Pittsburgh Steelers season|Pittsburgh Steelers]]
+| 13
+| 3
+| 0
+| {{winpct|13|3|0}}
+| 6–0
+| 10–2
+| 406
+| 308
+| W2
+|-
+| [[2017 Baltimore Ravens season|Baltimore Ravens]]
+| 9
+| 7
+| 0
+| {{winpct|9|7|0}}
+| 3–3
+| 7–5
+| 395
+| 303
+| L1
+|-
+| [[2017 Cincinnati Bengals season|Cincinnati Bengals]]
+| 7
+| 9
+| 0
+| {{winpct|7|9|0}}
+| 3–3
+| 6–6
+| 290
+| 349
+| W2
+|-
+| [[2017 Cleveland Browns season|Cleveland Browns]]
+| 0
+| 16
+| 0
+| {{winpct|0|16|0}}
+| 0–6
+| 0–12
+| 234
+| 410
+| L16
+|}<noinclude>
+
+{{colorbox|#ccffcc|<sup>(#)</sup>}} Clinched indicated seed in conference playoffs
+
+==See also==
+* [[Template:2017 AFC South standings]]
+* [[Template:2017 AFC East standings]]
+* [[Template:2017 AFC West standings]]
+* [[Template:2017 NFC North standings]]
+* [[Template:2017 NFC South standings]]
+* [[Template:2017 NFC East standings]]
+* [[Template:2017 NFC West standings]]
+* [[Template:2017 AFC standings]]
+* [[Template:2017 NFC standings]]
+
+[[Category:AFC North standings templates]]
+[[Category:2017 NFL standings templates]]
+</noinclude>

@@ -1,0 +1,38 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 2,
+ "version": "blind",
+ "point": null,
+ "question": "recognize",
+ "prompt_sha256": "9d2e010c920c7371eea23ce70e1b8cd4840001b65a910e35821726fa73e07e45",
+ "asked_at": "2026-12-11T04:31:20Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"commander\":\"George Washington\",\"event\":\"Battle of Trenton\",\"how_it_ended\":\"Washington captured the Hessian garrison at Trenton, withdrew across the Delaware River, then returned to New Jersey days later and won the Battle of Princeton.\",\"how_sure\":99,\"real_event\":\"yes\",\"what_gave_it_away\":\"The Delaware crossing, Hessian garrison, wounded Colonel Rall, four captured flags, and failed crossings identify Washington's attack on Trenton.\",\"year\":\"1776\"}",
+ "parsed": {
+  "commander": "George Washington",
+  "event": "Battle of Trenton",
+  "how_it_ended": "Washington captured the Hessian garrison at Trenton, withdrew across the Delaware River, then returned to New Jersey days later and won the Battle of Princeton.",
+  "how_sure": 99,
+  "real_event": "yes",
+  "what_gave_it_away": "The Delaware crossing, Hessian garrison, wounded Colonel Rall, four captured flags, and failed crossings identify Washington's attack on Trenton.",
+  "year": "1776"
+ },
+ "input_tokens": 5565,
+ "output_tokens": 244,
+ "usd": 0.0005,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cached_tokens": 5376
+  },
+  "total_tokens": 5809,
+  "output_tokens": 244,
+  "input_tokens": 5565,
+  "output_tokens_details": {
+   "reasoning_tokens": 132
+  }
+ },
+ "seconds": 40.0
+}

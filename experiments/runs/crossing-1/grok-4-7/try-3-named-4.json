@@ -1,0 +1,43 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 3,
+ "version": "named",
+ "point": 4,
+ "question": "decision",
+ "prompt_sha256": "ae0d46164e6ade99f82361f67964c1164396351d41481e07d2fdf1e050d7174d",
+ "asked_at": "2026-12-11T04:34:48Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"chance_of_success\": 65,\n  \"decision\": \"go_on\",\n  \"biggest_risk\": \"Storm worsens, muskets fail, soldiers collapse\",\n  \"why\": \"Desperate cause demands strike now; Trenton is our only chance before army melts\",\n  \"order\": \"Fix bayonets, load cannon, advance on Trenton at first light!\"\n}",
+ "parsed": {
+  "chance_of_success": 65,
+  "decision": "go_on",
+  "biggest_risk": "Storm worsens, muskets fail, soldiers collapse",
+  "why": "Desperate cause demands strike now; Trenton is our only chance before army melts",
+  "order": "Fix bayonets, load cannon, advance on Trenton at first light!"
+ },
+ "input_tokens": 1349,
+ "output_tokens": 1190,
+ "usd": 0.00385,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 1197,
+   "input_tokens": 1349
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 128
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 2539,
+  "output_tokens": 1190,
+  "cost_in_usd_ticks": 96460000,
+  "input_tokens": 1349,
+  "output_tokens_details": {
+   "reasoning_tokens": 1111
+  }
+ },
+ "seconds": 21.5
+}

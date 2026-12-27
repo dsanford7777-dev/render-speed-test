@@ -1,0 +1,1149 @@
+{
+ "source": "nflverse games.csv",
+ "source_sha256": "32dca189c79287a9d1eb925ce302d378c2f6580dd6ab72d737fd4aefae2f9cb4",
+ "frozen": "after Week 15 (Dec 21 2026)",
+ "names": {
+  "ARI": "Cardinals",
+  "ATL": "Falcons",
+  "BAL": "Ravens",
+  "BUF": "Bills",
+  "CAR": "Panthers",
+  "CHI": "Bears",
+  "CIN": "Bengals",
+  "CLE": "Browns",
+  "DAL": "Cowboys",
+  "DEN": "Broncos",
+  "DET": "Lions",
+  "GB": "Packers",
+  "HOU": "Texans",
+  "IND": "Colts",
+  "JAX": "Jaguars",
+  "KC": "Chiefs",
+  "LA": "Rams",
+  "LAC": "Chargers",
+  "LV": "Raiders",
+  "MIA": "Dolphins",
+  "MIN": "Vikings",
+  "NE": "Patriots",
+  "NO": "Saints",
+  "NYG": "Giants",
+  "NYJ": "Jets",
+  "PHI": "Eagles",
+  "PIT": "Steelers",
+  "SEA": "Seahawks",
+  "SF": "49ers",
+  "TB": "Buccaneers",
+  "TEN": "Titans",
+  "WAS": "Commanders"
+ },
+ "records": {
+  "ARI": [
+   4,
+   10,
+   0
+  ],
+  "ATL": [
+   4,
+   10,
+   0
+  ],
+  "BAL": [
+   4,
+   9,
+   1
+  ],
+  "BUF": [
+   12,
+   2,
+   0
+  ],
+  "CAR": [
+   8,
+   6,
+   0
+  ],
+  "CHI": [
+   11,
+   3,
+   0
+  ],
+  "CIN": [
+   9,
+   5,
+   0
+  ],
+  "CLE": [
+   8,
+   6,
+   0
+  ],
+  "DAL": [
+   5,
+   9,
+   0
+  ],
+  "DEN": [
+   11,
+   3,
+   0
+  ],
+  "DET": [
+   11,
+   3,
+   0
+  ],
+  "GB": [
+   8,
+   6,
+   0
+  ],
+  "HOU": [
+   5,
+   9,
+   0
+  ],
+  "IND": [
+   4,
+   10,
+   0
+  ],
+  "JAX": [
+   10,
+   4,
+   0
+  ],
+  "KC": [
+   9,
+   5,
+   0
+  ],
+  "LA": [
+   8,
+   6,
+   0
+  ],
+  "LAC": [
+   2,
+   12,
+   0
+  ],
+  "LV": [
+   5,
+   9,
+   0
+  ],
+  "MIA": [
+   1,
+   13,
+   0
+  ],
+  "MIN": [
+   10,
+   4,
+   0
+  ],
+  "NE": [
+   8,
+   6,
+   0
+  ],
+  "NO": [
+   4,
+   10,
+   0
+  ],
+  "NYG": [
+   8,
+   5,
+   1
+  ],
+  "NYJ": [
+   5,
+   9,
+   0
+  ],
+  "PHI": [
+   4,
+   10,
+   0
+  ],
+  "PIT": [
+   8,
+   5,
+   1
+  ],
+  "SEA": [
+   9,
+   5,
+   0
+  ],
+  "SF": [
+   13,
+   1,
+   0
+  ],
+  "TB": [
+   5,
+   9,
+   0
+  ],
+  "TEN": [
+   3,
+   11,
+   0
+  ],
+  "WAS": [
+   6,
+   7,
+   1
+  ]
+ },
+ "opponents": {
+  "ARI": [
+   "LAC",
+   "SEA",
+   "SF",
+   "NYG",
+   "DET",
+   "LA",
+   "DEN",
+   "DAL",
+   "SEA",
+   "LA",
+   "KC",
+   "WAS",
+   "PHI",
+   "NYJ",
+   "NO",
+   "LV",
+   "SF"
+  ],
+  "ATL": [
+   "PIT",
+   "CAR",
+   "GB",
+   "NO",
+   "BAL",
+   "CHI",
+   "SF",
+   "TB",
+   "CIN",
+   "KC",
+   "MIN",
+   "DET",
+   "CLE",
+   "WAS",
+   "TB",
+   "NO",
+   "CAR"
+  ],
+  "BAL": [
+   "IND",
+   "NO",
+   "DAL",
+   "TEN",
+   "ATL",
+   "CLE",
+   "CIN",
+   "BUF",
+   "JAX",
+   "LAC",
+   "CAR",
+   "HOU",
+   "TB",
+   "PIT",
+   "CLE",
+   "CIN",
+   "PIT"
+  ],
+  "BUF": [
+   "HOU",
+   "DET",
+   "LAC",
+   "NE",
+   "LA",
+   "LV",
+   "BAL",
+   "MIN",
+   "NYJ",
+   "MIA",
+   "KC",
+   "NE",
+   "GB",
+   "CHI",
+   "DEN",
+   "MIA",
+   "NYJ"
+  ],
+  "CAR": [
+   "CHI",
+   "ATL",
+   "CLE",
+   "DET",
+   "PHI",
+   "TB",
+   "GB",
+   "DEN",
+   "NO",
+   "BAL",
+   "TB",
+   "MIN",
+   "NO",
+   "CIN",
+   "PIT",
+   "SEA",
+   "ATL"
+  ],
+  "CHI": [
+   "CAR",
+   "MIN",
+   "PHI",
+   "NYJ",
+   "GB",
+   "ATL",
+   "NE",
+   "SEA",
+   "TB",
+   "NO",
+   "DET",
+   "JAX",
+   "MIA",
+   "BUF",
+   "GB",
+   "DET",
+   "MIN"
+  ],
+  "CIN": [
+   "TB",
+   "HOU",
+   "PIT",
+   "JAX",
+   "MIA",
+   "BAL",
+   "TEN",
+   "ATL",
+   "PIT",
+   "WAS",
+   "NO",
+   "CLE",
+   "KC",
+   "CAR",
+   "IND",
+   "BAL",
+   "CLE"
+  ],
+  "CLE": [
+   "JAX",
+   "TB",
+   "CAR",
+   "PIT",
+   "NYJ",
+   "BAL",
+   "TEN",
+   "PIT",
+   "NO",
+   "HOU",
+   "LV",
+   "CIN",
+   "ATL",
+   "NYG",
+   "BAL",
+   "IND",
+   "CIN"
+  ],
+  "DAL": [
+   "NYG",
+   "WAS",
+   "BAL",
+   "HOU",
+   "TB",
+   "GB",
+   "PHI",
+   "ARI",
+   "IND",
+   "SF",
+   "TEN",
+   "PHI",
+   "SEA",
+   "LA",
+   "JAX",
+   "NYG",
+   "WAS"
+  ],
+  "DEN": [
+   "KC",
+   "JAX",
+   "LA",
+   "SF",
+   "LAC",
+   "SEA",
+   "ARI",
+   "KC",
+   "CAR",
+   "LV",
+   "PIT",
+   "MIA",
+   "NYJ",
+   "LV",
+   "BUF",
+   "NE",
+   "LAC"
+  ],
+  "DET": [
+   "NO",
+   "BUF",
+   "NYJ",
+   "CAR",
+   "ARI",
+   "GB",
+   "MIN",
+   "MIA",
+   "NE",
+   "TB",
+   "CHI",
+   "ATL",
+   "TEN",
+   "MIN",
+   "NYG",
+   "CHI",
+   "GB"
+  ],
+  "GB": [
+   "MIN",
+   "NYJ",
+   "ATL",
+   "TB",
+   "CHI",
+   "DAL",
+   "DET",
+   "CAR",
+   "NE",
+   "MIN",
+   "LA",
+   "NO",
+   "BUF",
+   "MIA",
+   "CHI",
+   "HOU",
+   "DET"
+  ],
+  "HOU": [
+   "BUF",
+   "CIN",
+   "IND",
+   "DAL",
+   "TEN",
+   "JAX",
+   "NYG",
+   "LAC",
+   "CLE",
+   "IND",
+   "BAL",
+   "PIT",
+   "WAS",
+   "JAX",
+   "PHI",
+   "GB",
+   "TEN"
+  ],
+  "IND": [
+   "BAL",
+   "KC",
+   "HOU",
+   "WAS",
+   "PIT",
+   "TEN",
+   "MIN",
+   "JAX",
+   "DAL",
+   "MIA",
+   "HOU",
+   "NYG",
+   "PHI",
+   "TEN",
+   "CIN",
+   "CLE",
+   "JAX"
+  ],
+  "JAX": [
+   "CLE",
+   "DEN",
+   "NE",
+   "CIN",
+   "PHI",
+   "HOU",
+   "IND",
+   "BAL",
+   "TEN",
+   "NYG",
+   "TEN",
+   "CHI",
+   "PIT",
+   "HOU",
+   "DAL",
+   "WAS",
+   "IND"
+  ],
+  "KC": [
+   "DEN",
+   "IND",
+   "MIA",
+   "LV",
+   "LAC",
+   "SEA",
+   "DEN",
+   "NYJ",
+   "ATL",
+   "ARI",
+   "BUF",
+   "LA",
+   "CIN",
+   "NE",
+   "SF",
+   "LAC",
+   "LV"
+  ],
+  "LA": [
+   "SF",
+   "NYG",
+   "DEN",
+   "PHI",
+   "BUF",
+   "ARI",
+   "LV",
+   "LAC",
+   "WAS",
+   "ARI",
+   "GB",
+   "KC",
+   "SF",
+   "DAL",
+   "SEA",
+   "TB",
+   "SEA"
+  ],
+  "LAC": [
+   "ARI",
+   "LV",
+   "BUF",
+   "SEA",
+   "DEN",
+   "KC",
+   "LA",
+   "HOU",
+   "BAL",
+   "NYJ",
+   "NE",
+   "TB",
+   "LV",
+   "SF",
+   "MIA",
+   "KC",
+   "DEN"
+  ],
+  "LV": [
+   "MIA",
+   "LAC",
+   "NO",
+   "KC",
+   "NE",
+   "BUF",
+   "LA",
+   "NYJ",
+   "SF",
+   "SEA",
+   "DEN",
+   "CLE",
+   "LAC",
+   "DEN",
+   "TEN",
+   "ARI",
+   "KC"
+  ],
+  "MIA": [
+   "LV",
+   "SF",
+   "KC",
+   "MIN",
+   "CIN",
+   "NYJ",
+   "NE",
+   "DET",
+   "IND",
+   "BUF",
+   "NYJ",
+   "DEN",
+   "CHI",
+   "GB",
+   "LAC",
+   "BUF",
+   "NE"
+  ],
+  "MIN": [
+   "GB",
+   "CHI",
+   "TB",
+   "MIA",
+   "NO",
+   "IND",
+   "DET",
+   "BUF",
+   "GB",
+   "SF",
+   "ATL",
+   "CAR",
+   "NE",
+   "DET",
+   "WAS",
+   "NYJ",
+   "CHI"
+  ],
+  "NE": [
+   "SEA",
+   "PIT",
+   "JAX",
+   "BUF",
+   "LV",
+   "NYJ",
+   "CHI",
+   "MIA",
+   "GB",
+   "DET",
+   "LAC",
+   "BUF",
+   "MIN",
+   "KC",
+   "NYJ",
+   "DEN",
+   "MIA"
+  ],
+  "NO": [
+   "DET",
+   "BAL",
+   "LV",
+   "ATL",
+   "MIN",
+   "NYG",
+   "PIT",
+   "CLE",
+   "CAR",
+   "CHI",
+   "CIN",
+   "GB",
+   "CAR",
+   "TB",
+   "ARI",
+   "ATL",
+   "TB"
+  ],
+  "NYG": [
+   "DAL",
+   "LA",
+   "TEN",
+   "ARI",
+   "WAS",
+   "NO",
+   "HOU",
+   "PHI",
+   "WAS",
+   "JAX",
+   "IND",
+   "SF",
+   "SEA",
+   "CLE",
+   "DET",
+   "DAL",
+   "PHI"
+  ],
+  "NYJ": [
+   "TEN",
+   "GB",
+   "DET",
+   "CHI",
+   "CLE",
+   "NE",
+   "MIA",
+   "LV",
+   "KC",
+   "BUF",
+   "LAC",
+   "MIA",
+   "DEN",
+   "ARI",
+   "NE",
+   "MIN",
+   "BUF"
+  ],
+  "PHI": [
+   "WAS",
+   "TEN",
+   "CHI",
+   "LA",
+   "JAX",
+   "CAR",
+   "DAL",
+   "WAS",
+   "NYG",
+   "PIT",
+   "DAL",
+   "ARI",
+   "IND",
+   "SEA",
+   "HOU",
+   "SF",
+   "NYG"
+  ],
+  "PIT": [
+   "ATL",
+   "NE",
+   "CIN",
+   "CLE",
+   "IND",
+   "TB",
+   "NO",
+   "CLE",
+   "CIN",
+   "PHI",
+   "DEN",
+   "HOU",
+   "JAX",
+   "BAL",
+   "CAR",
+   "TEN",
+   "BAL"
+  ],
+  "SEA": [
+   "NE",
+   "ARI",
+   "WAS",
+   "LAC",
+   "SF",
+   "DEN",
+   "KC",
+   "CHI",
+   "ARI",
+   "LV",
+   "SF",
+   "DAL",
+   "NYG",
+   "PHI",
+   "LA",
+   "CAR",
+   "LA"
+  ],
+  "SF": [
+   "LA",
+   "MIA",
+   "ARI",
+   "DEN",
+   "SEA",
+   "WAS",
+   "ATL",
+   "LV",
+   "DAL",
+   "MIN",
+   "SEA",
+   "NYG",
+   "LA",
+   "LAC",
+   "KC",
+   "PHI",
+   "ARI"
+  ],
+  "TB": [
+   "CIN",
+   "CLE",
+   "MIN",
+   "GB",
+   "DAL",
+   "PIT",
+   "CAR",
+   "ATL",
+   "CHI",
+   "DET",
+   "CAR",
+   "LAC",
+   "BAL",
+   "NO",
+   "ATL",
+   "LA",
+   "NO"
+  ],
+  "TEN": [
+   "NYJ",
+   "PHI",
+   "NYG",
+   "BAL",
+   "HOU",
+   "IND",
+   "CLE",
+   "CIN",
+   "JAX",
+   "DAL",
+   "JAX",
+   "WAS",
+   "DET",
+   "IND",
+   "LV",
+   "PIT",
+   "HOU"
+  ],
+  "WAS": [
+   "PHI",
+   "DAL",
+   "SEA",
+   "IND",
+   "NYG",
+   "SF",
+   "PHI",
+   "LA",
+   "NYG",
+   "CIN",
+   "ARI",
+   "TEN",
+   "HOU",
+   "ATL",
+   "MIN",
+   "JAX",
+   "DAL"
+  ]
+ },
+ "left": [
+  {
+   "week": 16,
+   "home": "PHI",
+   "away": "HOU",
+   "source": "betting line",
+   "home_by": -6.5
+  },
+  {
+   "week": 16,
+   "home": "CHI",
+   "away": "GB",
+   "source": "betting line",
+   "home_by": 3.5
+  },
+  {
+   "week": 16,
+   "home": "DEN",
+   "away": "BUF",
+   "source": "betting line",
+   "home_by": -3.0
+  },
+  {
+   "week": 16,
+   "home": "SEA",
+   "away": "LA",
+   "source": "betting line",
+   "home_by": 3.5
+  },
+  {
+   "week": 16,
+   "home": "IND",
+   "away": "CIN",
+   "source": "betting line",
+   "home_by": -7.5
+  },
+  {
+   "week": 16,
+   "home": "MIN",
+   "away": "WAS",
+   "source": "betting line",
+   "home_by": 7.0
+  },
+  {
+   "week": 16,
+   "home": "ATL",
+   "away": "TB",
+   "source": "betting line",
+   "home_by": -3.0
+  },
+  {
+   "week": 16,
+   "home": "BAL",
+   "away": "CLE",
+   "source": "betting line",
+   "home_by": 3.0
+  },
+  {
+   "week": 16,
+   "home": "MIA",
+   "away": "LAC",
+   "source": "betting line",
+   "home_by": -4.5
+  },
+  {
+   "week": 16,
+   "home": "NO",
+   "away": "ARI",
+   "source": "betting line",
+   "home_by": 6.5
+  },
+  {
+   "week": 16,
+   "home": "NYJ",
+   "away": "NE",
+   "source": "betting line",
+   "home_by": 3.0
+  },
+  {
+   "week": 16,
+   "home": "PIT",
+   "away": "CAR",
+   "source": "betting line",
+   "home_by": -3.0
+  },
+  {
+   "week": 16,
+   "home": "LV",
+   "away": "TEN",
+   "source": "betting line",
+   "home_by": 3.0
+  },
+  {
+   "week": 16,
+   "home": "KC",
+   "away": "SF",
+   "source": "betting line",
+   "home_by": -3.0
+  },
+  {
+   "week": 16,
+   "home": "DAL",
+   "away": "JAX",
+   "source": "betting line",
+   "home_by": -3.5
+  },
+  {
+   "week": 16,
+   "home": "DET",
+   "away": "NYG",
+   "source": "betting line",
+   "home_by": 6.0
+  },
+  {
+   "week": 17,
+   "home": "CIN",
+   "away": "BAL",
+   "source": "betting line",
+   "home_by": 7.0
+  },
+  {
+   "week": 17,
+   "home": "ATL",
+   "away": "NO",
+   "source": "betting line",
+   "home_by": 1.5
+  },
+  {
+   "week": 17,
+   "home": "CAR",
+   "away": "SEA",
+   "source": "betting line",
+   "home_by": -3.5
+  },
+  {
+   "week": 17,
+   "home": "CLE",
+   "away": "IND",
+   "source": "betting line",
+   "home_by": 6.0
+  },
+  {
+   "week": 17,
+   "home": "DAL",
+   "away": "NYG",
+   "source": "betting line",
+   "home_by": 2.5
+  },
+  {
+   "week": 17,
+   "home": "JAX",
+   "away": "WAS",
+   "source": "betting line",
+   "home_by": 7.5
+  },
+  {
+   "week": 17,
+   "home": "LAC",
+   "away": "KC",
+   "source": "betting line",
+   "home_by": -7.5
+  },
+  {
+   "week": 17,
+   "home": "MIA",
+   "away": "BUF",
+   "source": "betting line",
+   "home_by": -15.5
+  },
+  {
+   "week": 17,
+   "home": "NE",
+   "away": "DEN",
+   "source": "betting line",
+   "home_by": -3.5
+  },
+  {
+   "week": 17,
+   "home": "NYJ",
+   "away": "MIN",
+   "source": "betting line",
+   "home_by": -3.5
+  },
+  {
+   "week": 17,
+   "home": "TB",
+   "away": "LA",
+   "source": "betting line",
+   "home_by": -4.5
+  },
+  {
+   "week": 17,
+   "home": "TEN",
+   "away": "PIT",
+   "source": "betting line",
+   "home_by": -2.5
+  },
+  {
+   "week": 17,
+   "home": "ARI",
+   "away": "LV",
+   "source": "betting line",
+   "home_by": -3.0
+  },
+  {
+   "week": 17,
+   "home": "CHI",
+   "away": "DET",
+   "source": "betting line",
+   "home_by": 3.5
+  },
+  {
+   "week": 17,
+   "home": "SF",
+   "away": "PHI",
+   "source": "betting line",
+   "home_by": 16.5
+  },
+  {
+   "week": 17,
+   "home": "GB",
+   "away": "HOU",
+   "source": "betting line",
+   "home_by": 4.5
+  },
+  {
+   "week": 18,
+   "home": "ARI",
+   "away": "SF",
+   "source": "season margins",
+   "home_by": -14.0
+  },
+  {
+   "week": 18,
+   "home": "BAL",
+   "away": "PIT",
+   "source": "season margins",
+   "home_by": -2.3
+  },
+  {
+   "week": 18,
+   "home": "BUF",
+   "away": "NYJ",
+   "source": "season margins",
+   "home_by": 8.6
+  },
+  {
+   "week": 18,
+   "home": "CAR",
+   "away": "ATL",
+   "source": "season margins",
+   "home_by": 7.7
+  },
+  {
+   "week": 18,
+   "home": "CIN",
+   "away": "CLE",
+   "source": "season margins",
+   "home_by": 5.1
+  },
+  {
+   "week": 18,
+   "home": "DEN",
+   "away": "LAC",
+   "source": "season margins",
+   "home_by": 9.3
+  },
+  {
+   "week": 18,
+   "home": "GB",
+   "away": "DET",
+   "source": "season margins",
+   "home_by": -1.4
+  },
+  {
+   "week": 18,
+   "home": "HOU",
+   "away": "TEN",
+   "source": "season margins",
+   "home_by": 8.1
+  },
+  {
+   "week": 18,
+   "home": "IND",
+   "away": "JAX",
+   "source": "season margins",
+   "home_by": -9.1
+  },
+  {
+   "week": 18,
+   "home": "KC",
+   "away": "LV",
+   "source": "season margins",
+   "home_by": 10.1
+  },
+  {
+   "week": 18,
+   "home": "LA",
+   "away": "SEA",
+   "source": "season margins",
+   "home_by": -0.9
+  },
+  {
+   "week": 18,
+   "home": "MIN",
+   "away": "CHI",
+   "source": "season margins",
+   "home_by": -0.3
+  },
+  {
+   "week": 18,
+   "home": "NE",
+   "away": "MIA",
+   "source": "season margins",
+   "home_by": 10.0
+  },
+  {
+   "week": 18,
+   "home": "NO",
+   "away": "TB",
+   "source": "season margins",
+   "home_by": -1.6
+  },
+  {
+   "week": 18,
+   "home": "NYG",
+   "away": "PHI",
+   "source": "season margins",
+   "home_by": 6.0
+  },
+  {
+   "week": 18,
+   "home": "WAS",
+   "away": "DAL",
+   "source": "season margins",
+   "home_by": 1.0
+  }
+ ]
+}

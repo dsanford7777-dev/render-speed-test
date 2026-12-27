@@ -1,0 +1,57 @@
+INFOBOX
+country = Serbia
+previous_election = 2023
+next_election = Next
+election_date = 25 October 2026
+seats_for_election = All 250 seats in the National Assembly
+majority_seats = 126
+opinion_polls = Opinion polling for the 2026 Serbian parliamentary election
+turnout = 68.89% ( 10.12pp)
+time_zone = CET
+ongoing = no
+party_title = Electoral list
+party1 = SL
+leader1 = None
+percentage1 = 53.69
+seats1 = 140
+last_election1 = new
+party2 = AV–US
+leader2 = Aleksandar Vučić
+percentage2 = 39.48
+seats2 = 103
+last_election2 = 129
+heading3 = Minority lists
+party3 = VMSZ
+leader3 = Bálint Pásztor
+percentage3 = 0.81
+seats3 = 2
+last_election3 = 6
+party4 = KShLP
+leader4 = None
+percentage4 = 0.62
+seats4 = 2
+last_election4 = 1
+party5 = Ljudski
+leader5 = Rasim Ljajić
+percentage5 = 0.46
+last_election5 = new
+seats5 = 1
+party6 = SDAS
+leader6 = None
+percentage6 = 0.28
+last_election6 = 2
+seats6 = 1
+party7 = SPP
+leader7 = Usame Zukorlić
+percentage7 = 0.28
+last_election7 = 2
+seats7 = 1
+title = Prime Minister
+before_election = Đuro Macut
+before_party = Independent
+after_election = TBD
+
+LEAD
+Early parliamentary elections were held in Serbia on 25 October 2026 to elect members of the National Assembly. The elections were originally due by December 2027; Aleksandar Vučić, then the president of Serbia, dissolved the National Assembly and called the elections on 9 September 2026, on the proposal of the government. The Student List (SL) won the election with an absolute majority of seats, defeating the Serbian Progressive Party (SNS), which had been in power since 2012. According to the final results announced by the Republic Electoral Commission (RIK) on 5 November, after voting had been repeated at 53 polling stations on 1 November, the Student List won 53.69% of the vote and 140 of the 250 seats, while the SNS-led "Aleksandar Vučić – United Serbia" list won 39.48% and 103 seats; apart from five national minority lists, which are exempt from the electoral threshold, no other list won seats. Turnout was 68.89%, about ten percentage points higher than in 2023. Vučić conceded defeat on election night. The election was followed by resignations at the public broadcasters and by arrests of officials and businesspeople linked to the SNS. The 15th National Assembly was constituted on 17 November, and on 19 November it elected Aleksandar Čupić of the Student List as its president; he thereby became acting president of Serbia.
+The SNS came to power in 2012 after forming a government with the Socialist Party of Serbia (SPS). In the 2023 parliamentary election, SNS regained its parliamentary majority. Protests were briefly organised after the elections due to alleged electoral fraud. Miloš Vučević became the prime minister of Serbia in May 2024. In the aftermath of the Novi Sad railway station canopy collapse in November 2024, the student-led anti-corruption protests began, while Vučević announced his resignation from office in January 2025. He was succeeded by Đuro Macut in April. In 2026, changes to several election laws were adopted by the National Assembly.
+The SNS nominated Vučić as its candidate for prime minister and the head of its electoral list, "Aleksandar Vučić – United Serbia"; he resigned as president on 27 September, with Ana Brnabić, the president of the National Assembly, becoming acting president. The students contested the elections as the Student List, headed by Ilija Srdanović, which was endorsed by several parliamentary and extra-parliamentary parties, several of which withdrew their own lists in its favour. Opposition parties that did not withdraw, including the pro-European "European Serbia" coalition and the nationalist "Authentic Right", faced accusations of being a "false opposition" (lažna opozicija), acting as spoilers in favour of SNS. The campaign ended with the start of the election silence on 23 October, while the presidential election triggered by Vučić's resignation was called for 27 December 2026.

@@ -1,0 +1,99 @@
+{
+ "round": "names",
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 2,
+ "prompt": "You are one of four judges ranking college football home uniforms from most iconic to least iconic.\nIconic means the look itself: a design so strong, simple or timeless that it stands on its own. Judge the uniform only: helmet, colors, stripes, jersey and pants. Do not judge the team's wins, its players or its fame.\nYou get the names of 12 schools and no pictures. Judge each school's traditional home uniform as you know it.\nReply with ONE JSON object and nothing else:\n{\"ranking\": [{\"id\": \"<id>\", \"why\": \"<at most 15 words about the uniform>\"}, ... all 12, most iconic first], \"number_one_case\": \"<two sentences>\", \"last_place_case\": \"<one sentence>\", \"most_overrated\": {\"id\": \"<id>\", \"why\": \"<one sentence: whose uniform gets more credit than the design deserves>\"}}\nIDS\n- LSU\n- USC\n- Penn State\n- Ohio State\n- Tennessee\n- Alabama\n- Michigan\n- Notre Dame\n- Nebraska\n- Oklahoma\n- Texas\n- Georgia\n",
+ "prompt_sha256": "939e1c3421517cac715cb95f88473dd8f3b3bf3c71e467ba6f9509717e32e089",
+ "pictures": 0,
+ "asks": [
+  {
+   "asked_at": "2026-12-24T16:53:11Z",
+   "problems": [],
+   "reply": "{\"last_place_case\":\"Georgia's red, black and white combination is solid, but its traditional design lacks a uniquely defining visual feature.\",\"most_overrated\":{\"id\":\"Oklahoma\",\"why\":\"Oklahoma's crimson-and-cream uniform is handsome and historic, but its basic design receives more credit than its distinctiveness deserves.\"},\"number_one_case\":\"Michigan's winged helmet, maize-and-blue palette, and bold block styling create an instantly recognizable uniform. Every element reinforces the same powerful visual identity without unnecessary decoration.\",\"ranking\":[{\"id\":\"Michigan\",\"why\":\"The winged helmet and maize-and-blue palette create one of college football's most recognizable, cohesive looks.\"},{\"id\":\"USC\",\"why\":\"Cardinal, gold, and clean striping produce a remarkably balanced uniform with enduring visual clarity.\"},{\"id\":\"Alabama\",\"why\":\"Crimson jerseys, white pants, and the white helmet form an exceptionally crisp, restrained classic.\"},{\"id\":\"Penn State\",\"why\":\"The plain navy-and-white design is austere, consistent, and instantly identifiable through disciplined simplicity.\"},{\"id\":\"Notre Dame\",\"why\":\"The gold helmet, navy jersey, and gold accents create a distinctive, elegant combination.\"},{\"id\":\"Texas\",\"why\":\"Burnt orange, white, and the Longhorn helmet logo make a clean, highly individual uniform.\"},{\"id\":\"Ohio State\",\"why\":\"Scarlet, gray, and silver create a traditional uniform whose helmet and stripe details remain distinctive.\"},{\"id\":\"LSU\",\"why\":\"Purple, gold, and white deliver a vivid, unusually memorable palette with strong helmet-and-jersey cohesion.\"},{\"id\":\"Nebraska\",\"why\":\"Scarlet and white, anchored by the bold helmet logo, make a direct and durable classic.\"},{\"id\":\"Oklahoma\",\"why\":\"Crimson and cream are refined and traditional, though the overall design is relatively understated.\"},{\"id\":\"Tennessee\",\"why\":\"The bright orange-and-white palette is unmistakable, but the design offers fewer compelling details.\"},{\"id\":\"Georgia\",\"why\":\"Red, black, and white look polished, yet the traditional uniform lacks a uniquely defining visual feature.\"}]}",
+   "input_tokens": 318,
+   "output_tokens": 955,
+   "usd": 0.00155,
+   "raw_usage": {
+    "total_tokens": 1273,
+    "output_tokens": 955,
+    "input_tokens": 318
+   },
+   "seconds": 22.2
+  }
+ ],
+ "parsed": {
+  "last_place_case": "Georgia's red, black and white combination is solid, but its traditional design lacks a uniquely defining visual feature.",
+  "most_overrated": {
+   "id": "Oklahoma",
+   "why": "Oklahoma's crimson-and-cream uniform is handsome and historic, but its basic design receives more credit than its distinctiveness deserves."
+  },
+  "number_one_case": "Michigan's winged helmet, maize-and-blue palette, and bold block styling create an instantly recognizable uniform. Every element reinforces the same powerful visual identity without unnecessary decoration.",
+  "ranking": [
+   {
+    "id": "Michigan",
+    "why": "The winged helmet and maize-and-blue palette create one of college football's most recognizable, cohesive looks."
+   },
+   {
+    "id": "USC",
+    "why": "Cardinal, gold, and clean striping produce a remarkably balanced uniform with enduring visual clarity."
+   },
+   {
+    "id": "Alabama",
+    "why": "Crimson jerseys, white pants, and the white helmet form an exceptionally crisp, restrained classic."
+   },
+   {
+    "id": "Penn State",
+    "why": "The plain navy-and-white design is austere, consistent, and instantly identifiable through disciplined simplicity."
+   },
+   {
+    "id": "Notre Dame",
+    "why": "The gold helmet, navy jersey, and gold accents create a distinctive, elegant combination."
+   },
+   {
+    "id": "Texas",
+    "why": "Burnt orange, white, and the Longhorn helmet logo make a clean, highly individual uniform."
+   },
+   {
+    "id": "Ohio State",
+    "why": "Scarlet, gray, and silver create a traditional uniform whose helmet and stripe details remain distinctive."
+   },
+   {
+    "id": "LSU",
+    "why": "Purple, gold, and white deliver a vivid, unusually memorable palette with strong helmet-and-jersey cohesion."
+   },
+   {
+    "id": "Nebraska",
+    "why": "Scarlet and white, anchored by the bold helmet logo, make a direct and durable classic."
+   },
+   {
+    "id": "Oklahoma",
+    "why": "Crimson and cream are refined and traditional, though the overall design is relatively understated."
+   },
+   {
+    "id": "Tennessee",
+    "why": "The bright orange-and-white palette is unmistakable, but the design offers fewer compelling details."
+   },
+   {
+    "id": "Georgia",
+    "why": "Red, black, and white look polished, yet the traditional uniform lacks a uniquely defining visual feature."
+   }
+  ]
+ },
+ "valid": true,
+ "ranking": [
+  "Michigan",
+  "USC",
+  "Alabama",
+  "Penn State",
+  "Notre Dame",
+  "Texas",
+  "Ohio State",
+  "LSU",
+  "Nebraska",
+  "Oklahoma",
+  "Tennessee",
+  "Georgia"
+ ],
+ "overrated": "Oklahoma"
+}

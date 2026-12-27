@@ -31,3 +31,27 @@ entry 403) independently describes both signs at the site and the 1949 memorial.
 | 19 | Today the park road runs right past the spot | verified | HMdb 32812 (on Valley of Fire Highway, photos looking east and west along it) ; SUVCW CWM 403 ("about 150 feet south of State Highway 169") | |
 | 20 | a memorial stands beside it | verified | SUVCW CWM 403 (brick column topped by a concrete cross, erected June 1949 by citizens of Overton) ; jacobbarlow | |
 | 21 | The park's marker reads: In Memory of Sergeant John J. Clark | verified | HMdb 32812 (title "In Memory of Sergeant John J. Clark", erected by Valley of Fire State Park) ; Waymarking WMF9F7 | |
+
+## On-screen text
+
+| Text | Status | Claim # |
+|---|---|---|
+| JOHN J. CLARK | verified | 5 |
+| civil war veteran | verified | 1, 7, 8 |
+| CANADA, 1844 | verified | 6 |
+| 1862 | verified | 7 |
+| 1863 | verified | 8 |
+| 1915 | verified | 9 |
+| ARROWHEAD TRAIL | verified | 12 |
+| l.a. to salt lake city | verified | 12 (HMdb 78741 / SHPO marker 168: the Arrowhead Trail ran Los Angeles to Salt Lake City) |
+| 100°F+ | verified | 13 |
+| VALLEY OF FIRE | verified | 14 |
+| nevada | verified | 11, 18 |
+| JUNE 30, 1915 | verified | 17 |
+| ENLISTMENT / NEW YORK VOLUNTEERS (in-world paper; no name, number or date beyond the claim) | verified | 7 |
+| U.S. ARMY HOSPITAL (in-world room sign for the typhoid beat; generic) | verified | 2 |
+| FEVER (the chart at the cot) | verified | 2 |
+| DISCHARGE / SGT. JOHN J. CLARK (in-world paper) | verified | 5, 8 |
+| BAKERSFIELD / SALT LAKE CITY (the route map) | verified | 9 |
+| IN MEMORY OF / SERGEANT JOHN J. CLARK (the park marker, today) | verified | 21 |
+| VALLEY OF FIRE / STATE PARK (the entrance sign, today) | verified | 18 |

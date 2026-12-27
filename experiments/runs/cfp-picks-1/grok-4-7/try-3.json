@@ -1,0 +1,133 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 3,
+ "prompt_sha256": "6772c47d78d7b2cd440d86c47c142ff46c7a7a693e1f4b8b2a5d1063c255e7cc",
+ "asked_at": "2026-12-10T13:46:04Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"summary\": \"Georgia defeats Utah in the final to claim the 2026-27 College Football Playoff championship.\",\n  \"toughest_call\": {\n    \"game\": \"FINAL\",\n    \"why\": \"Georgia and Utah both elite with similar 12-1/13-0 records; committee ranking vs. perfect season tipped call.\"\n  },\n  \"biggest_upset\": \"None\",\n  \"games\": [\n    {\n      \"score\": \"28-25\",\n      \"game\": \"R1-8v9\",\n      \"winner\": \"BYU\",\n      \"confidence\": 68,\n      \"why\": \"Higher seed and committee rank despite Indiana's 11-2 record.\",\n      \"loser\": \"Indiana\"\n    },\n    {\n      \"score\": \"27-24\",\n      \"game\": \"R1-6v11\",\n      \"winner\": \"Tennessee\",\n      \"confidence\": 72,\n      \"why\": \"Higher seed and committee rank over Iowa in rematch of close SEC matchup.\",\n      \"loser\": \"Iowa\"\n    },\n    {\n      \"score\": \"31-28\",\n      \"game\": \"R1-5v12\",\n      \"winner\": \"Texas\",\n      \"confidence\": 75,\n      \"why\": \"Superior committee seed and 10-3 record over 11-2 Boise State.\",\n      \"loser\": \"Boise State\"\n    },\n    {\n      \"score\": \"30-27\",\n      \"game\": \"R1-7v10\",\n      \"winner\": \"Miami\",\n      \"confidence\": 70,\n      \"why\": \"Higher seed and committee rank over Texas Tech in ACC/Big 12 battle.\",\n      \"loser\": \"Texas Tech\"\n    },\n    {\n      \"score\": \"35-24\",\n      \"game\": \"QF-FIESTA\",\n      \"winner\": \"Utah\",\n      \"confidence\": 85,\n      \"why\": \"13-0 record dominates 11-2 Miami in Fiesta Bowl.\",\n      \"loser\": \"Miami\"\n    },\n    {\n      \"score\": \"34-27\",\n      \"game\": \"QF-COTTON\",\n      \"winner\": \"Notre Dame\",\n      \"confidence\": 80,\n      \"why\": \"11-1 independent edges 10-2 Tennessee in Cotton Bowl.\",\n      \"loser\": \"Tennessee\"\n    },\n    {\n      \"score\": \"42-24\",\n      \"game\": \"QF-PEACH\",\n      \"winner\": \"Georgia\",\n      \"confidence\": 88,\n      \"why\": \"12-1 committee #1 crushes 10-2 BYU in Peach Bowl.\",\n      \"loser\": \"BYU\"\n    },\n    {\n      \"score\": \"35-28\",\n      \"game\": \"QF-ROSE\",\n      \"winner\": \"Wake Forest\",\n      \"confidence\": 78,\n      \"why\": \"12-1 ACC champ overpowers 10-3 Texas in Rose Bowl.\",\n      \"loser\": \"Texas\"\n    },\n    {\n      \"score\": \"37-34\",\n      \"game\": \"SF-ORANGE\",\n      \"winner\": \"Georgia\",\n      \"confidence\": 82,\n      \"why\": \"Georgia's 12-1 edge over Wake Forest 12-1 in Orange Bowl.\",\n      \"loser\": \"Wake Forest\"\n    },\n    {\n      \"score\": \"38-31\",\n      \"game\": \"SF-SUGAR\",\n      \"winner\": \"Utah\",\n      \"confidence\": 80,\n      \"why\": \"13-0 Utah defeats 11-1 Notre Dame in Sugar Bowl.\",\n      \"loser\": \"Notre Dame\"\n    },\n    {\n      \"score\": \"31-28\",\n      \"game\": \"FINAL\",\n      \"winner\": \"Georgia\",\n      \"confidence\": 75,\n      \"why\": \"Georgia's higher committee ranking and 549-170 points prevail over Utah.\",\n      \"loser\": \"Utah\"\n    }\n  ],\n  \"champion_why\": \"Georgia's superior committee ranking, strength of schedule, and head-to-head results over Utah in final.\",\n  \"champion\": \"Georgia\"\n}",
+ "parsed": {
+  "summary": "Georgia defeats Utah in the final to claim the 2026-27 College Football Playoff championship.",
+  "toughest_call": {
+   "game": "FINAL",
+   "why": "Georgia and Utah both elite with similar 12-1/13-0 records; committee ranking vs. perfect season tipped call."
+  },
+  "biggest_upset": "None",
+  "games": [
+   {
+    "score": "28-25",
+    "game": "R1-8v9",
+    "winner": "BYU",
+    "confidence": 68,
+    "why": "Higher seed and committee rank despite Indiana's 11-2 record.",
+    "loser": "Indiana"
+   },
+   {
+    "score": "27-24",
+    "game": "R1-6v11",
+    "winner": "Tennessee",
+    "confidence": 72,
+    "why": "Higher seed and committee rank over Iowa in rematch of close SEC matchup.",
+    "loser": "Iowa"
+   },
+   {
+    "score": "31-28",
+    "game": "R1-5v12",
+    "winner": "Texas",
+    "confidence": 75,
+    "why": "Superior committee seed and 10-3 record over 11-2 Boise State.",
+    "loser": "Boise State"
+   },
+   {
+    "score": "30-27",
+    "game": "R1-7v10",
+    "winner": "Miami",
+    "confidence": 70,
+    "why": "Higher seed and committee rank over Texas Tech in ACC/Big 12 battle.",
+    "loser": "Texas Tech"
+   },
+   {
+    "score": "35-24",
+    "game": "QF-FIESTA",
+    "winner": "Utah",
+    "confidence": 85,
+    "why": "13-0 record dominates 11-2 Miami in Fiesta Bowl.",
+    "loser": "Miami"
+   },
+   {
+    "score": "34-27",
+    "game": "QF-COTTON",
+    "winner": "Notre Dame",
+    "confidence": 80,
+    "why": "11-1 independent edges 10-2 Tennessee in Cotton Bowl.",
+    "loser": "Tennessee"
+   },
+   {
+    "score": "42-24",
+    "game": "QF-PEACH",
+    "winner": "Georgia",
+    "confidence": 88,
+    "why": "12-1 committee #1 crushes 10-2 BYU in Peach Bowl.",
+    "loser": "BYU"
+   },
+   {
+    "score": "35-28",
+    "game": "QF-ROSE",
+    "winner": "Wake Forest",
+    "confidence": 78,
+    "why": "12-1 ACC champ overpowers 10-3 Texas in Rose Bowl.",
+    "loser": "Texas"
+   },
+   {
+    "score": "37-34",
+    "game": "SF-ORANGE",
+    "winner": "Georgia",
+    "confidence": 82,
+    "why": "Georgia's 12-1 edge over Wake Forest 12-1 in Orange Bowl.",
+    "loser": "Wake Forest"
+   },
+   {
+    "score": "38-31",
+    "game": "SF-SUGAR",
+    "winner": "Utah",
+    "confidence": 80,
+    "why": "13-0 Utah defeats 11-1 Notre Dame in Sugar Bowl.",
+    "loser": "Notre Dame"
+   },
+   {
+    "score": "31-28",
+    "game": "FINAL",
+    "winner": "Georgia",
+    "confidence": 75,
+    "why": "Georgia's higher committee ranking and 549-170 points prevail over Utah.",
+    "loser": "Utah"
+   }
+  ],
+  "champion_why": "Georgia's superior committee ranking, strength of schedule, and head-to-head results over Utah in final.",
+  "champion": "Georgia"
+ },
+ "input_tokens": 37694,
+ "output_tokens": 3430,
+ "usd": 0.0383,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 3437,
+   "input_tokens": 37694
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 128
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 41124,
+  "output_tokens": 3430,
+  "cost_in_usd_ticks": 957760000,
+  "input_tokens": 37694,
+  "output_tokens_details": {
+   "reasoning_tokens": 2562
+  }
+ },
+ "seconds": 50.7
+}

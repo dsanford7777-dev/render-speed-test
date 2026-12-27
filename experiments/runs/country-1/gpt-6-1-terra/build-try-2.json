@@ -1,0 +1,111 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "stage": "build",
+ "try": 2,
+ "prompt_sha256": "96acdb7f8f9db273abceed4203ea22e2b5a931869d477f27e4e7dca113381e94",
+ "asked_at": "2026-12-10T13:56:18Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"government\": {\n    \"form\": \"parliamentary_republic\",\n    \"form_in_words\": \"Parliamentary republic with protected Interior autonomy and proportional elections\",\n    \"modeled_on\": \"Finland\",\n    \"head_of_government\": \"Prime Minister\",\n    \"chosen_by\": \"legislature\",\n    \"term_years\": 4,\n    \"max_terms\": 0,\n    \"legislature\": \"one_chamber\",\n    \"voting_system\": \"proportional\",\n    \"regions\": \"interior_autonomy\",\n    \"interior_language_official\": true,\n    \"emergency\": {\n      \"declared_by\": \"head_of_government\",\n      \"approved_by\": \"both\",\n      \"max_days\": 30,\n      \"elections_can_be_postponed\": false\n    },\n    \"budget_rule\": {\n      \"kind\": \"borrowing_limit\",\n      \"max_borrowing_billion_a_year\": 2,\n      \"exception\": \"Three-fifths legislature plus Constitutional Court approval during war, severe recession, or declared national disaster.\"\n    },\n    \"rights_never_suspended\": [\n      \"freedom from torture and slavery\",\n      \"habeas corpus and judicial review\",\n      \"freedom of conscience and religion\",\n      \"equal protection regardless of region\",\n      \"Interior language and political rights\"\n    ],\n    \"amendment\": \"Two-thirds of parliament, followed by approval in a referendum; Interior autonomy or language rights also require an Interior majority.\",\n    \"why\": \"After one-party rule, parliament disperses executive power. Proportional voting prevents Coast dominance from becoming permanent exclusion, while entrenched Interior autonomy reduces separatist incentives. Short emergency renewals, judicial review and a borrowing ceiling constrain future strongmen.\"\n  },\n  \"motto\": \"No region rules another\",\n  \"laws\": [\n    {\n      \"name\": \"Health Before Prison Act\",\n      \"problem\": \"overdoses\",\n      \"borrowed_from\": \"Portugal\",\n      \"real_law\": \"Law 30/2000\",\n      \"year\": 2001,\n      \"what_it_does\": \"Ends criminal penalties for possession of small personal-use quantities and directs users toward administrative commissions, treatment, harm reduction and social support.\",\n      \"source\": \"Hughes and Stevens, British Journal of Criminology, 'What Can We Learn From The Portuguese Decriminalization of Illicit Drugs?', 2010\",\n      \"measured_result\": \"Drug-related deaths recorded by Portugal's National Institute of Statistics fell from 369 in 1999 to 152 in 2003.\",\n      \"yearly_cost_billion\": 0.8,\n      \"halvern_target\": 18,\n      \"why_it_might_fail\": \"Decriminalization without enough treatment capacity, naloxone and trusted health services could reduce imprisonment without reducing fatal overdoses.\"\n    },\n    {\n      \"name\": \"Clean Public Service Act\",\n      \"problem\": \"bribery\",\n      \"borrowed_from\": \"Georgia\",\n      \"real_law\": \"Georgia's post-Rose Revolution public-sector anti-corruption reforms\",\n      \"year\": 2004,\n      \"what_it_does\": \"Rebuilds corrupt service agencies, simplifies permits, digitizes payments, raises key salaries, dismisses compromised staff and creates transparent one-stop public-service offices.\",\n      \"source\": \"World Bank, 'Fighting Corruption in Public Services: Chronicling Georgia's Reforms', 2012\",\n      \"measured_result\": \"The World Bank reported only 2% of Georgians surveyed in 2010 said they had paid a bribe during the previous year.\",\n      \"yearly_cost_billion\": 0.5,\n      \"halvern_target\": 8,\n      \"why_it_might_fail\": \"Mass dismissals can become partisan purges unless recruitment, courts, procurement and anti-corruption investigations remain independent and appealable.\"\n    },\n    {\n      \"name\": \"Zero Death Roads Act\",\n      \"problem\": \"road_deaths\",\n      \"borrowed_from\": \"Sweden\",\n      \"real_law\": \"Vision Zero\",\n      \"year\": 1997,\n      \"what_it_does\": \"Redesigns roads around human error using median barriers, safer junctions, speed management, pedestrian protection and systematic responsibility for dangerous infrastructure.\",\n      \"source\": \"OECD International Transport Forum, 'Zero Road Deaths and Serious Injuries: Leading a Paradigm Shift to a Safe System', 2016\",\n      \"measured_result\": \"Sweden's road fatalities fell from 541 deaths in 1997 to 270 in 2014.\",\n      \"yearly_cost_billion\": 1.2,\n      \"halvern_target\": 12,\n      \"why_it_might_fail\": \"Halvern's single Interior corridor may be costly to rebuild, and weak enforcement or poor maintenance could erase infrastructure gains.\"\n    }\n  ],\n  \"left_unsolved\": \"Housing, youth unemployment and reading wait; preserving $3.5 billion yearly reserves gives Halvern fiscal room for recession, disaster and later evidence-based expansion.\",\n  \"summary\": \"Halvern becomes a restrained parliamentary republic that protects its Interior, spends $2.5 billion yearly on proven health, anti-bribery and road reforms, and saves the rest.\"\n}",
+ "parsed": {
+  "government": {
+   "form": "parliamentary_republic",
+   "form_in_words": "Parliamentary republic with protected Interior autonomy and proportional elections",
+   "modeled_on": "Finland",
+   "head_of_government": "Prime Minister",
+   "chosen_by": "legislature",
+   "term_years": 4,
+   "max_terms": 0,
+   "legislature": "one_chamber",
+   "voting_system": "proportional",
+   "regions": "interior_autonomy",
+   "interior_language_official": true,
+   "emergency": {
+    "declared_by": "head_of_government",
+    "approved_by": "both",
+    "max_days": 30,
+    "elections_can_be_postponed": false
+   },
+   "budget_rule": {
+    "kind": "borrowing_limit",
+    "max_borrowing_billion_a_year": 2,
+    "exception": "Three-fifths legislature plus Constitutional Court approval during war, severe recession, or declared national disaster."
+   },
+   "rights_never_suspended": [
+    "freedom from torture and slavery",
+    "habeas corpus and judicial review",
+    "freedom of conscience and religion",
+    "equal protection regardless of region",
+    "Interior language and political rights"
+   ],
+   "amendment": "Two-thirds of parliament, followed by approval in a referendum; Interior autonomy or language rights also require an Interior majority.",
+   "why": "After one-party rule, parliament disperses executive power. Proportional voting prevents Coast dominance from becoming permanent exclusion, while entrenched Interior autonomy reduces separatist incentives. Short emergency renewals, judicial review and a borrowing ceiling constrain future strongmen."
+  },
+  "motto": "No region rules another",
+  "laws": [
+   {
+    "name": "Health Before Prison Act",
+    "problem": "overdoses",
+    "borrowed_from": "Portugal",
+    "real_law": "Law 30/2000",
+    "year": 2001,
+    "what_it_does": "Ends criminal penalties for possession of small personal-use quantities and directs users toward administrative commissions, treatment, harm reduction and social support.",
+    "source": "Hughes and Stevens, British Journal of Criminology, 'What Can We Learn From The Portuguese Decriminalization of Illicit Drugs?', 2010",
+    "measured_result": "Drug-related deaths recorded by Portugal's National Institute of Statistics fell from 369 in 1999 to 152 in 2003.",
+    "yearly_cost_billion": 0.8,
+    "halvern_target": 18,
+    "why_it_might_fail": "Decriminalization without enough treatment capacity, naloxone and trusted health services could reduce imprisonment without reducing fatal overdoses."
+   },
+   {
+    "name": "Clean Public Service Act",
+    "problem": "bribery",
+    "borrowed_from": "Georgia",
+    "real_law": "Georgia's post-Rose Revolution public-sector anti-corruption reforms",
+    "year": 2004,
+    "what_it_does": "Rebuilds corrupt service agencies, simplifies permits, digitizes payments, raises key salaries, dismisses compromised staff and creates transparent one-stop public-service offices.",
+    "source": "World Bank, 'Fighting Corruption in Public Services: Chronicling Georgia's Reforms', 2012",
+    "measured_result": "The World Bank reported only 2% of Georgians surveyed in 2010 said they had paid a bribe during the previous year.",
+    "yearly_cost_billion": 0.5,
+    "halvern_target": 8,
+    "why_it_might_fail": "Mass dismissals can become partisan purges unless recruitment, courts, procurement and anti-corruption investigations remain independent and appealable."
+   },
+   {
+    "name": "Zero Death Roads Act",
+    "problem": "road_deaths",
+    "borrowed_from": "Sweden",
+    "real_law": "Vision Zero",
+    "year": 1997,
+    "what_it_does": "Redesigns roads around human error using median barriers, safer junctions, speed management, pedestrian protection and systematic responsibility for dangerous infrastructure.",
+    "source": "OECD International Transport Forum, 'Zero Road Deaths and Serious Injuries: Leading a Paradigm Shift to a Safe System', 2016",
+    "measured_result": "Sweden's road fatalities fell from 541 deaths in 1997 to 270 in 2014.",
+    "yearly_cost_billion": 1.2,
+    "halvern_target": 12,
+    "why_it_might_fail": "Halvern's single Interior corridor may be costly to rebuild, and weak enforcement or poor maintenance could erase infrastructure gains."
+   }
+  ],
+  "left_unsolved": "Housing, youth unemployment and reading wait; preserving $3.5 billion yearly reserves gives Halvern fiscal room for recession, disaster and later evidence-based expansion.",
+  "summary": "Halvern becomes a restrained parliamentary republic that protects its Interior, spends $2.5 billion yearly on proven health, anti-bribery and road reforms, and saves the rest."
+ },
+ "input_tokens": 1813,
+ "output_tokens": 1105,
+ "usd": 0.0022,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cached_tokens": 0
+  },
+  "total_tokens": 2918,
+  "output_tokens": 1105,
+  "input_tokens": 1813,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "seconds": 24.2,
+ "numbers": {
+  "laws_cost": 2.5,
+  "reserve": 7.0,
+  "gap": 5.5
+ }
+}

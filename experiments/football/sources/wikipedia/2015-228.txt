@@ -1,0 +1,1323 @@
+{{short description|American college football season}}
+{{Use mdy dates|date=August 2023}}
+{{Use American English|date=January 2026}}
+{{Infobox NCAA team season
+| mode = football
+| year = 2015
+| team = Clemson Tigers
+| image= Clemson Tigers logo.svg
+| image_size= 125
+| conference = Atlantic Coast Conference
+| division= Atlantic Division
+| short_conf = ACC
+| CoachRank = 2
+| APRank = 2
+| record = 14–1
+| conf_record = 8–0
+| head_coach = [[Dabo Swinney]]
+| hc_year = 7th full, 8th overall
+| cooff_coach1= [[Tony Elliott (American football coach)|Tony Elliott]]
+| cooc1_year = 1st
+| cooff_coach2=  [[Jeff Scott]]| 
+| cooc2_year = 1st
+| off_scheme = [[Spread offense|Spread]]
+| def_coach = [[Brent Venables]]
+| dc_year = 4th
+| captain = Travis Blanks
+| captain2 = [[B. J. Goodson]]
+| captain3 = Eric MacLain
+| captain4 = [[Charone Peake]]
+| captain5 = [[D. J. Reader]]
+| captain6 = Stanton Seckinger
+| def_scheme = [[4–3 defense|4–3]]
+| stadium = [[Memorial Stadium, Clemson|Memorial Stadium]]
+| champion = ACC champion<br/>ACC Atlantic Division champion<br>Orange Bowl champion
+| conf_champ = [[2015 ACC Championship Game|ACC Championship]]
+| conf_champ_result= {{Tooltip|W|Won}} 45–37 vs. [[2015 North Carolina Tar Heels football team|North Carolina]]
+| bowl = [[2015 Orange Bowl|Orange Bowl]] (CFP Semifinal),<br> {{Tooltip|W|Won}} 37–17 vs. [[2015 Oklahoma Sooners football team|Oklahoma]]<br/> [[2016 College Football Playoff National Championship|CFP National Championship]],<br> {{Tooltip|L|Lost}} 40–45 vs. [[2015 Alabama Crimson Tide football team|Alabama]]
+}}
+{{2015 ACC football standings}}
+
+The '''2015 Clemson Tigers football team''' represented [[Clemson University]] in the [[2015 NCAA Division I FBS football season]]. The Tigers were led by head coach [[Dabo Swinney]] in his seventh full year and eighth overall since taking over midway through 2008 season. They played their home games at [[Memorial Stadium, Clemson|Memorial Stadium]], also known as "Death Valley." Clemson competed in the Atlantic Division of the [[Atlantic Coast Conference]]. On December 5, 2015, the Tigers won the [[2015 ACC Championship Game]] by defeating the [[2015 North Carolina Tar Heels football team|North Carolina Tar Heels]], 45–37, capping their first undefeated regular season since winning the national title in 1981.  Ranked No. 1 throughout the [[College Football Playoff]] (CFP) rankings, Clemson defeated the No. 4 [[2015 Oklahoma Sooners football team|Oklahoma Sooners]], 37–17, in the [[2015 Orange Bowl]] to advance to the [[2016 College Football Playoff National Championship|College Football Playoff National Championship]].  Despite the success of the season, and entering the championship game with an undefeated record (14–0), they lost to the No. 2 [[2015 Alabama Crimson Tide football team|Alabama Crimson Tide]] (13–1) in the national championship, 45–40.  Both Clemson and Alabama finished the season 14–1.
+
+==Schedule==
+Clemson announced their 2015 football schedule on January 29, 2015. The 2015 schedule consisted of seven home and five away games in the regular season. The Tigers hosted ACC foes [[Boston College Eagles football|Boston College]], [[Florida State Seminoles football|Florida State]], [[Georgia Tech Yellow Jackets football|Georgia Tech]], and [[Wake Forest Demon Deacons football|Wake Forest]], and travelled to [[Louisville Cardinals football|Louisville]], [[Miami Hurricanes football|Miami]], [[NC State Wolfpack football|NC State]], and [[Syracuse Orange football|Syracuse]].<ref name="CU15">{{cite press release|title=2015 Schedule Announced|url=http://www.clemsontigers.com/ViewArticle.dbml?SPSID=657769&SPID=103701&DB_LANG=C&DB_OEM_ID=28500&ATCLID=209868188|publisher=Clemson University Department of Athletics|date=January 29, 2015|access-date=April 13, 2015|archive-url=https://web.archive.org/web/20150204224315/http://www.clemsontigers.com/ViewArticle.dbml?SPSID=657769&SPID=103701&DB_LANG=C&DB_OEM_ID=28500&ATCLID=209868188|archive-date=February 4, 2015|url-status = dead}}</ref>  Clemson hosted #4 seed [[2015 Oklahoma Sooners football team|Oklahoma]] in the [[Orange Bowl]] in the first round of the 2015-16 [[College Football Playoff]].  The Tigers then hosted #2 seed [[2016 Alabama Crimson Tide football team|Alabama]] in the [[2016 College Football Playoff National Championship]] in [[University of Phoenix Stadium]].
+
+{{CFB schedule
+| rankyear = 2015
+| poll = [[2015 NCAA Division I FBS football rankings#AP Poll|AP Poll]] and [[2015 NCAA Division I FBS football rankings#CFP Rankings|CFP Rankings]] after November 3 released prior to game
+| timezone = Eastern
+
+|{{CFB schedule entry
+| date = September 5
+| time = 12:30 p.m.
+| w/l = w
+| nonconf = y
+| rank = 12
+| opponent = [[2015 Wofford Terriers football team|Wofford]]
+| site_stadium = [[Memorial Stadium, Clemson|Memorial Stadium]]
+| site_cityst = [[Clemson, South Carolina|Clemson, SC]]
+| tv = [[ACC Network (Raycom Sports)|ACCN]]
+| score = 49–10
+| attend = 81,345
+}}
+|{{CFB schedule entry
+| date = September 12
+| time = 12:30 p.m.
+| w/l = w
+| nonconf = y
+| rank = 12
+| opponent = [[2015 Appalachian State Mountaineers football team|Appalachian State]]
+| site_stadium = Memorial Stadium
+| site_cityst = Clemson, SC
+| tv = [[ESPN3]]
+| score = 41–10
+| attend = 81,467
+}}
+|{{CFB schedule entry
+| date = {{tooltip|September 17|Thursday}}
+| time = 7:30 p.m.
+| w/l = w
+| away = y
+| rank = 11
+| opponent = [[2015 Louisville Cardinals football team|Louisville]]
+| site_stadium = [[Papa John's Cardinal Stadium]]
+| site_cityst = [[Louisville, Kentucky|Louisville, KY]]
+| tv = [[ESPN College Football Thursday Primetime|ESPN]]
+| score = 20–17
+| attend = 55,396
+}}
+|{{CFB schedule entry
+| date = October 3
+| time = 8:00 p.m.
+| w/l = w
+| nonconf = y
+| rank = 12
+| opponent = [[2015 Notre Dame Fighting Irish football team|Notre Dame]]
+| opprank = 6
+| gamename = [[College GameDay (football)|College GameDay]]
+| site_stadium = Memorial Stadium
+| site_cityst = Clemson, SC
+| tv = [[Saturday Night Football|ABC]]
+| score = 24–22
+| attend = 82,415
+}}
+|{{CFB schedule entry
+| date = October 10
+| time = 3:30 p.m.
+| w/l = w
+| rank = 6
+| opponent = [[2015 Georgia Tech Yellow Jackets football team|Georgia Tech]]
+| gamename = [[Clemson–Georgia Tech football rivalry|rivalry]]
+| site_stadium = Memorial Stadium
+| site_cityst = Clemson, SC
+| tv = [[ESPN College Football on ABC|ABC/ESPN2]]
+| score = 43–24
+| attend = 80,983
+}}
+|{{CFB schedule entry
+| date = October 17
+| time = 7:00 p.m.
+| w/l = w
+| homecoming = y
+| rank = 5
+| opponent = [[2015 Boston College Eagles football team|Boston College]]
+| gamename = [[O'Rourke–McFadden Trophy]]
+| site_stadium = Memorial Stadium
+| site_cityst = Clemson, SC
+| tv = [[ESPNU College Football|ESPNU]]
+| score = 34–17
+| attend = 81,416
+}}
+|{{CFB schedule entry
+| date = October 24
+| time = Noon
+| w/l = w
+| away = y
+| rank = 6
+| opponent = [[2015 Miami Hurricanes football team|Miami (FL)]]
+| site_stadium = [[Sun Life Stadium]]
+| site_cityst = [[Miami Gardens, Florida|Miami Gardens, FL]]
+| tv = ABC
+| score = 58–0
+| attend = 45,211
+}}
+|{{CFB schedule entry
+| date = October 31
+| time = 3:30 p.m.
+| w/l = w
+| away = y
+| rank = 3
+| opponent = [[2015 NC State Wolfpack football team|NC State]]
+| gamename = [[Textile Bowl]]
+| site_stadium = [[Carter–Finley Stadium]]
+| site_cityst = [[Raleigh, North Carolina|Raleigh, NC]]
+| tv = ABC/ESPN2
+| score = 56–41
+| attend = 57,600
+}}
+|{{CFB schedule entry
+| date = November 7
+| time = 3:30 p.m.
+| w/l = w
+| rank = 1
+| opponent = [[2015 Florida State Seminoles football team|Florida State]]
+| opprank = 16
+| gamename = [[Clemson–Florida State football rivalry|rivalry]]
+| site_stadium = Memorial Stadium
+| site_cityst = Clemson, SC
+| tv = ABC
+| score = 23–13
+| attend = 83,099
+}}
+|{{CFB schedule entry
+| date = November 14
+| time = 3:30 p.m.
+| w/l = w
+| away = y
+| rank = 1
+| opponent = [[2015 Syracuse Orange football team|Syracuse]]
+| site_stadium = [[Carrier Dome]]
+| site_cityst = [[Syracuse, New York|Syracuse, NY]]
+| tv = ABC/ESPN2
+| score = 37–27
+| attend = 36,736
+}}
+|{{CFB schedule entry
+| date = November 21
+| time = 3:30 p.m.
+| w/l = w
+| rank = 1
+| opponent = [[2015 Wake Forest Demon Deacons football team|Wake Forest]]
+| site_stadium = Memorial Stadium
+| site_cityst = Clemson, SC
+| tv = [[ESPN College Football|ESPN2]]
+| score = 33–13
+| attend = 81,577
+}}
+|{{CFB schedule entry
+| date = November 28
+| time = Noon
+| w/l = w
+| nonconf = y
+| away = y
+| rank = 1
+| opponent = [[2015 South Carolina Gamecocks football team|South Carolina]]
+| gamename = [[Clemson–South Carolina rivalry|Palmetto Bowl]]
+| site_stadium = [[Williams-Brice Stadium]]
+| site_cityst = [[Columbia, South Carolina|Columbia, SC]]
+| tv = ESPN
+| score = 37–32
+| attend = 81,409
+}}
+|{{CFB schedule entry
+| date = December 5
+| time = 8:00 p.m.
+| w/l = w
+| neutral = y
+| rank = 1
+| opponent = [[2015 North Carolina Tar Heels football team|North Carolina]]
+| opprank = 10
+| gamename = [[2015 ACC Championship Game|ACC Championship Game]]
+| site_stadium = [[Bank of America Stadium]]
+| site_cityst = [[Charlotte, North Carolina|Charlotte, NC]]
+| tv = ABC
+| score = 45–37
+| attend = 74,514
+}}
+|{{CFB schedule entry
+| date = December 31
+| time = 4:00 p.m.
+| w/l = w
+| neutral = y
+| nonconf = y
+| rank = 1
+| opponent = [[2015 Oklahoma Sooners football team|Oklahoma]]
+| opprank = 4
+| gamename = [[2015 Orange Bowl|Orange Bowl–CFP Semifinal]]
+| site_stadium = Sun Life Stadium
+| site_cityst = Miami Gardens, FL
+| tv = ESPN
+| score = 37–17
+| attend = 67,615
+}}
+|{{CFB schedule entry
+| date = January 11, 2016
+| time = 8:30 p.m.
+| w/l = l
+| neutral = y
+| nonconf = y
+| rank = 1
+| opponent = [[2015 Alabama Crimson Tide football team|Alabama]]
+| opprank = 2
+| gamename = [[2016 College Football Playoff National Championship|CFP National Championship]] / [[Alabama–Clemson football rivalry|rivalry]] / [[SEC Nation]]
+| site_stadium = [[University of Phoenix Stadium]]
+| site_cityst = [[Glendale, AZ]]
+| tv = ESPN
+| score = 40–45
+| attend = 75,765
+}}
+}}
+:'''Schedule source:'''<ref>{{cite web |title=2015 Clemson Tigers Football Schedule|url=http://www.fbschedules.com/ncaa-15/acc/2015-clemson-tigers-football-schedule.php|publisher=FB Schedules|access-date=April 13, 2015}}</ref>
+
+==Roster==
+{{American football roster/Header|year=2015|team=Clemson Tigers|teamcolors=y
+|offensive_players=
+{{American football roster/Player|num=1 |pos=WR|class=FR|rs=y|link=n|first=Trevion|last=Thompson}}
+{{American football roster/Player|num=2 |pos=QB|class=FR|link=y|first=Kelly|last=Bryant|dab=Kelly Bryant (American football)}}
+{{American football roster/Player|num=3 |pos=WR|class=SO|link=y|first=Artavis|last=Scott}}
+{{American football roster/Player|num=4 |pos=QB|class=SO|link=y|first=Deshaun|last=Watson}}
+{{American football roster/Player|num=5 |pos=WR|class=JR|rs=y|link=n|first=Germone|last=Hopper}}
+{{American football roster/Player|num=7 |pos=WR|class=JR|link=y|first=Mike|last=Williams|dab=Mike Williams (wide receiver, born 1994)|inj=y}}
+{{American football roster/Player|num=8 |pos=WR|class=FR|link=y|first=Deon|last=Cain}}
+{{American football roster/Player|num=9 |pos=RB|class=SO|rs=y|link=y|first=Wayne|last=Gallman}}
+{{American football roster/Player|num=10|pos=QB|class=FR|link=n|first=Tucker|last=Israel}}
+{{American football roster/Player|num=11|pos=WR|class=FR|link=n|first=Shadell|last=Bell}}
+{{American football roster/Player|num=12|pos=QB|class=JR|rs=y|link=n|first=Nick|last=Schuessler}}
+{{American football roster/Player|num=13|pos=WR|pos2=P|class=FR|rs=y|link=y|first=Hunter|last=Renfrow}}
+{{American football roster/Player|num=16|pos=TE|class=JR|link=y|first=Jordan|last=Leggett}}
+{{American football roster/Player|num=18|pos=QB|class=FR|link=n|first=James|last=Barnes}}
+{{American football roster/Player|num=19|pos=WR|class=SR|rs=y|link=y|first=Charone|last=Peake}}
+{{American football roster/Player|num=21|pos=RB|class=SR|rs=y|link=n|first=C. J.|last=Davidson}}
+{{American football roster/Player|num=22|pos=RB|class=SO|rs=y|link=n|first=Tyshon|last=Dye}}
+{{American football roster/Player|num=24|pos=RB|class=SR|link=y|first=Zac|last=Brooks}}
+{{American football roster/Player|num=26|pos=RB|class=SO|link=y|first=Adam|last=Choice}}
+{{American football roster/Player|num=27|pos=RB|class=FR|rs=y|link=n|first=C. J.|last=Fuller}}
+{{American football roster/Player|num=34|pos=WR|class=FR|link=y|first=Ray-Ray|last=McCloud}}
+{{American football roster/Player|num=38|pos=RB|class=SR|rs=y|link=n|first=Brennan|last=Goodnature}}
+{{American football roster/Player|num=39|pos=WR|class=SR|rs=y|link=n|first=Jordan|last=Bianchi}}
+{{American football roster/Player|num=44|pos=TE|class=FR|link=n|first=Garrett|last=Williams}}
+{{American football roster/Player|num=50|pos=OL|class=FR|rs=y|link=n|first=Justin|last=Falcinelli}}
+{{American football roster/Player|num=51|pos=OL|class=FR|rs=y|link=y|first=Taylor|last=Hearn|dab= Taylor Hearn (American football)}}
+{{American football roster/Player|num=54|pos=OL|class=SO|rs=y|link=n|first=Zach|last=Riggs}}
+{{American football roster/Player|num=55|pos=OG|class=SO|rs=y|link=n|first=Tyrone|last=Crowder}}
+{{American football roster/Player|num=57|pos=OL|class=JR|rs=y|link=n|first=Jay|last=Guillermo}}
+{{American football roster/Player|num=58|pos=OL|class=SR|rs=y|link=n|first=Ryan|last=Norton}}
+{{American football roster/Player|num=61|pos=OT|class=SR|link=n|first=William|last=Cockerill}}
+{{American football roster/Player|num=63|pos=OT|class=FR|link=n|first=Jake|last=Fruhmorgen}}
+{{American football roster/Player|num=64|pos=OL|class=FR|link=n|first=Pat|last=Godfrey}}
+{{American football roster/Player|num=65|pos=OT|class=SR|link=n|first=Daniel|last=Stone}}
+{{American football roster/Player|num=69|pos=OG|class=SO|rs=y|link=n|first=Maverick|last=Morris}}
+{{American football roster/Player|num=70|pos=OG|class=FR|link=n|first=Seth|last=Penner}}
+{{American football roster/Player|num=71|pos=OL|class=FR|link=n|first=Noah|last=Green}}
+{{American football roster/Player|num=72|pos=OL|class=FR|link=n|first=Logan|last=Tisch}}
+{{American football roster/Player|num=73|pos=OL|class=SR|rs=y|link=n|first=Joe|last=Gore}}
+{{American football roster/Player|num=75|pos=OT|class=FR|link=y|first=Mitch|last=Hyatt}}
+{{American football roster/Player|num=77|pos=C |class=FR|link=n|first=Zach|last=Geilla}}
+{{American football roster/Player|num=78|pos=OG|class=SR|rs=y|link=n|first=Eric|last=Mac Lain}}
+{{American football roster/Player|num=79|pos=OL|class=SR|rs=y|link=n|first=Harrison|last=Tucker}}
+{{American football roster/Player|num=80|pos=TE|class=FR|rs=y|link=n|first=Milan|last=Richard}}
+{{American football roster/Player|num=81|pos=TE|class=SR|rs=y|link=n|first=Stanton|last=Seckinger}}
+{{American football roster/Player|num=82|pos=WR|class=SO|rs=y|link=n|first=Adrien|last=Dunn}}
+{{American football roster/Player|num=83|pos=TE|class=FR|link=n|first=Jesse|last=Fisher}}
+{{American football roster/Player|num=84|pos=TE|class=FR|rs=y|link=n|first=Cannon|last=Smith}}
+{{American football roster/Player|num=85|pos=WR|class=SO|rs=y|link=y|first=Seth|last=Ryan}}
+{{American football roster/Player|num=86|pos=WR|class=FR|link=n|first=Ty|last=Thomason}}
+{{American football roster/Player|num=87|pos=TE|class=SO|rs=y|link=n|first=D. J.|last=Greenlee}}
+{{American football roster/Player|num=88|pos=WR|class=JR|link=n|first=Sean|last=Mac Lane}}
+{{American football roster/Player|num=89|pos=TE|class=JR|rs=y|link=n|first=Jay Jay|last=McCullough}}
+
+|defensive_players=
+{{American football roster/Player|num=1 |pos=S |class=JR|link=y|first=Jayron|last=Kearse}}
+{{American football roster/Player|num=2 |pos=CB|class=SO|rs=y|link=y|first=Mackensie|last=Alexander}}
+{{American football roster/Player|num=6 |pos=LB|class=SO|rs=y|link=y|first=Dorian|last=O'Daniel}}
+{{American football roster/Player|num=10|pos=LB|class=JR|link=y|first=Ben|last=Boulware}}
+{{American football roster/Player|num=11|pos=LB|class=JR|rs=y|link=n|first=Travis|last=Blanks}}
+{{American football roster/Player|num=12|pos=S |class=JR|link=n|first=Korrin|last=Wiggins|inj=y}}
+{{American football roster/Player|num=14|pos=CB|class=FR|link=n|first=Denzel|last=Johnson}}
+{{American football roster/Player|num=15|pos=S |class=JR|link=y|first=T. J.|last=Green}}
+{{American football roster/Player|num=17|pos=S |class=FR|rs=y|link=n|first=Jefferie|last=Gibson}}
+{{American football roster/Player|num=18|pos=S |class=JR|link=n|first=Jadar|last=Johnson}}
+{{American football roster/Player|num=19|pos=S |class=FR|link=y|first=Tanner|last=Muse}}
+{{American football roster/Player|num=20|pos=CB|class=FR|link=n|first=Kaleb|last=Chalmers}}
+{{American football roster/Player|num=21|pos=CB|class=SO|rs=y|link=n|first=Adrian|last=Baker}}
+{{American football roster/Player|num=23|pos=S |class=FR|link=y|first=Van|last=Smith|dab=Van Smith (American football)}}
+{{American football roster/Player|num=24|pos=CB|class=FR|link=y|first=Mark|last=Fields|dab= Mark Fields (cornerback)}}
+{{American football roster/Player|num=25|pos=CB|class=JR|link=y|first=Cordrea|last=Tankersley}}
+{{American football roster/Player|num=29|pos=CB|class=SO|rs=y|link=n|first=Marcus|last=Edmond}}
+{{American football roster/Player|num=30|pos=LB|class=FR|link=n|first=Jalen|last=Williams}}
+{{American football roster/Player|num=31|pos=CB|class=SO|rs=y|link=n|first=Ryan|last=Carter}}
+{{American football roster/Player|num=32|pos=S |class=FR|link=n|first=Kyle|last=Cote}}
+{{American football roster/Player|num=33|pos=LB|class=FR|link=n|first=J. D.|last=Davis}}
+{{American football roster/Player|num=34|pos=LB|class=FR|rs=y|link=n|first=Kendall|last=Joseph}}
+{{American football roster/Player|num=35|pos=LB|class=SR|link=n|first=Quentin|last=Hall}}
+{{American football roster/Player|num=37|pos=LB|class=FR|link=n|first=Judah|last=Davis}}
+{{American football roster/Player|num=37|pos=S |class=FR|rs=y|link=n|first=Cameron|last=Scott}}
+{{American football roster/Player|num=38|pos=CB|class=FR|link=n|first=Amir|last=Trapp}}
+{{American football roster/Player|num=40|pos=DE|class=SO|rs=y|link=n|first=Jaquarius|last=Brice}}
+{{American football roster/Player|num=40|pos=DT|class=SR|rs=y|link=n|first=Roderick|last=Byers}}
+{{American football roster/Player|num=41|pos=LB|class=JR|rs=y|link=n|first=T. J.|last=Burrell}}
+{{American football roster/Player|num=42|pos=DT|class=FR|link=y|first=Christian|last=Wilkins}}
+{{American football roster/Player|num=43|pos=LB|class=FR|link=n|first=Chad|last=Smith}}
+{{American football roster/Player|num=44|pos=LB|class=SR|rs=y|link=y|first=B. J.|last=Goodson}}
+{{American football roster/Player|num=45|pos=DE|class=FR|rs=y|link=n|first=Chris|last=Register}}
+{{American football roster/Player|num=46|pos=LB|class=FR|rs=y|link=n|first=Jarvis|last=Magwood}}
+{{American football roster/Player|num=48|pos=DT|class=SR|link=y|first=D. J.|last=Reader}}
+{{American football roster/Player|num=49|pos=S |class=SR|rs=y|link=n|first=Beau|last=Brown}}
+{{American football roster/Player|num=49|pos=DE|class=FR|rs=y|link=n|first=Richard|last=Yeargin}}
+{{American football roster/Player|num=50|pos=DT|class=FR|rs=y|link=n|first=Jabril|last=Robinson}}
+{{American football roster/Player|num=52|pos=LB|class=SO|rs=y|link=n|first=Connor|last=Prevost}}
+{{American football roster/Player|num=53|pos=LB|class=JR|rs=y|link=n|first=Martin|last=Aiken}}
+{{American football roster/Player|num=56|pos=DT|class=SO|rs=y|link=n|first=Scott|last=Pagano}}
+{{American football roster/Player|num=59|pos=DE|class=SR|rs=y|link=n|first=Collins|last=Mauldin}}
+{{American football roster/Player|num=60|pos=DE|class=SO|rs=y|link=n|first=Kelby|last=Bevelle}}
+{{American football roster/Player|num=62|pos=DE|class=SO|rs=y|link=n|first=Kaleb|last=Bevelle}}
+{{American football roster/Player|num=67|pos=DT|class=FR|link=y|first=Albert|last=Huggins}}
+{{American football roster/Player|num=85|pos=DE|class=SO|rs=y|link=n|first=Dane|last=Rogers}}
+{{American football roster/Player|num=90|pos=DE|class=JR|link=y|first=Shaq|last=Lawson}}
+{{American football roster/Player|num=91|pos=DE|class=FR|link=y|first=Austin|last=Bryant}}
+{{American football roster/Player|num=93|pos=DE|class=FR|link=n|first=Sterling|last=Johnson}}
+{{American football roster/Player|num=94|pos=DT|class=JR|rs=y|link=y|first=Carlos|last=Watkins}}
+{{American football roster/Player|num=95|pos=DT|class=FR|link=n|first=Gage|last=Cervenka}}
+{{American football roster/Player|num=98|pos=DE|class=JR|link=y|first=Kevin|last=Dodd}}
+{{American football roster/Player|num=99|pos=DE|class=FR|link=y|first=Clelin|last=Ferrell}}
+
+|special_teams_players=
+{{American football roster/Player|num=32|pos=P |class=JR|rs=y|link=n|first=Andy|last=Teasdall}}
+{{American football roster/Player|num=36|pos=K|pos2=P|class=SR|rs=y|link=n|first=Ammon|last=Lakip}}
+{{American football roster/Player|num=39|pos=K|pos2=P|class=FR|rs=y|link=n|first=Christian|last=Groomes}}
+{{American football roster/Player|num=47|pos=K |class=SO|link=n|first=Alex|last=Spence}}
+{{American football roster/Player|num=52|pos=LS|class=FR|link=n|first=Austin|last=Spence}}
+{{American football roster/Player|num=59|pos=LS|class=SO|rs=y|link=n|first=Bradley|last=Tatko}}
+{{American football roster/Player|num=61|pos=LS|class=JR|rs=y|link=n|first=David|last=Estes}}
+{{American football roster/Player|num=76|pos=LS|class=SR|rs=y|link=n|first=Jim|last=Brown}}
+{{American football roster/Player|num=92|pos=K |class=FR|rs=y|link=y|first=Greg|last=Huegel}}
+{{American football roster/Player|num=96|pos=P |class=FR|link=n|first=Michael|last=Batson}}
+
+}}
+{{American football roster/Footer|roster_url=http://www.clemsontigers.com/SportSelect.dbml?DB_OEM_ID=28500&SPID=103701&SPSID=657772&DB_OEM_ID=28500|accessdate=November 22, 2015
+|head_coach=
+*[[Dabo Swinney]] (8th season)
+|asst_coach=
+*[[Tony Elliott (American football coach)|Tony Elliott]] – ''Co-offensive coordinator / running backs''
+*[[Jeff Scott]] – ''Co-offensive coordinator / wide receivers''
+*[[Danny Pearman]] – ''Assistant Head Coach / special teams coordinator & Tight Ends''
+*[[Robbie Caldwell]] – ''Offensive linemen''
+*[[Brandon Streeter]] – ''Quarterbacks / recruiting coordinator''
+*[[Brent Venables]] – ''Defensive coordinator / Linebackers''
+*[[Marion Hobby]] – ''Co-defensive coordinator / Defensive Ends''
+*[[Mike Reed (American football coach)|Mike Reed]] – ''Associate head coach / defensive backs''
+*[[Dan Brooks]] – ''Defensive tackles''
+*[[Thomas Austin (American football)|Thomas Austin]] – ''Graduate assistant''
+*[[Tyler Grisham]] – ''Graduate assistant''
+*[[DeAndre McDaniel]] – ''Graduate assistant''
+*Corico White – ''Graduate assistant''
+*[[Zac Alley]]– ''Graduate Assistant''
+}}
+
+===Recruiting class===
+
+{{College Athlete Recruit Start|40=no|collapse=yes|year=2015}}
+{{College Athlete Recruit Entry
+| recruit  = [[Mitch Hyatt]]
+| position = [[Offensive tackle|OT]]
+| hometown = [[Suwanee, Georgia]]
+| highschool = North Gwinnett H.S.
+| feet   = 6
+| inches = 5
+| weight = 272
+| 40     = —
+| scout stars  = 5
+| rivals stars = 5
+| 247 stars    = 5
+| espn stars   = 5
+}}
+{{College Athlete Recruit Entry
+| recruit  = [[Deon Cain]]
+| position = [[Wide receiver|WR]]
+| hometown = [[Tampa, Florida]]
+| highschool = Tampa Bay Tech
+| feet   = 6
+| inches = 1.5
+| weight = 194
+| 40     = —
+| scout stars  = 4
+| rivals stars = 5
+| 247 stars    = 5
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit  = [[Christian Wilkins]]
+| position = [[Defensive tackle|DT]]
+| hometown = [[Suffield, Connecticut]]
+| highschool = Suffield Academy
+| feet   = 6
+| inches = 4
+| weight = 290
+| 40     = —
+| scout stars  = 4
+| rivals stars = 5
+| 247 stars    = 5
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit  = [[Ray-Ray McCloud]]
+| position = [[Athlete|ATH]]
+| hometown = [[Tampa, Florida]]
+| highschool = Sickles High School
+| feet   = 5
+| inches = 9
+| weight = 175
+| 40     = 
+| scout stars  = 4
+| rivals stars = 5
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit  = [[Albert Huggins]]
+| position = [[Defensive tackle|DT]]
+| hometown = [[Orangeburg, South Carolina]]
+| highschool = Orangeburg-Wilkinson
+| feet   = 6
+| inches = 3
+| weight = 283
+| 40     = —
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit  = [[Mark Fields (cornerback)|Mark Fields]]
+| position = [[Cornerback|CB]]
+| hometown = [[Cornelius, North Carolina]]
+| highschool = William Amos Hough
+| feet   = 5
+| inches = 11
+| weight = 190
+| 40     = —
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit  = Jake Fruhmorgen
+| position = [[Offensive Lineman|OL]]
+| hometown = [[Tampa, Florida]]
+| highschool = Plant H.S.
+| feet   = 6
+| inches = 5
+| weight = 280
+| 40     = - 
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit  = [[Clelin Ferrell]]
+| position = [[Defensive end|DE]]
+| hometown = [[Richmond, Virginia]]
+| highschool = Benedictine H.S.
+| feet   = 6
+| inches = 5
+| weight = 225
+| 40     = —
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit  = Garrett Williams
+| position = [[Tight end|TE]]
+| hometown = [[Orlando, Florida]]
+| highschool = The First Academy
+| feet   = 6
+| inches = 4
+| weight = 220
+| 40     = —
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit  = [[Austin Bryant]]
+| position = [[Defensive end|DE]]
+| hometown = [[Thomasville, Georgia]]
+| highschool = Thomas County Central 
+| feet   = 6
+| inches = 5
+| weight = 250
+| 40     = —
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit  = Chad Smith
+| position = [[Linebacker|LB]]
+| hometown = [[Sterling, Virginia]]
+| highschool = Dominion
+| feet   = 6
+| inches = 3.5
+| weight = 213
+| 40     = —
+| scout stars  = 3
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit  = [[Van Smith (American football)|Van Smith]]
+| position = [[Athlete|ATH]]
+| hometown = [[Cornelius, North Carolina]]
+| highschool = William Amos Hough
+| feet   = 5
+| inches = 11
+| weight = 180
+| 40     = —
+| scout stars  = 4
+| rivals stars = 3
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit  = Sterling Johnson
+| position = [[Defensive tackle|DT]]
+| hometown = [[Clayton, North Carolina]]
+| highschool = Cleveland H.S.
+| feet   = 6
+| inches = 5
+| weight = 281
+| 40     = —
+| scout stars  = 3
+| rivals stars = 3
+| 247 stars    = 3
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit  = Noah Green
+| position = [[Offensive tackle|OT]]
+| hometown = [[Boiling Springs, South Carolina]]
+| highschool = Boiling Springs H.S.
+| feet   = 6
+| inches = 5
+| weight = 275
+| 40     = —
+| scout stars  = 3
+| rivals stars = 3
+| 247 stars    = 3
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit  = [[Kelly Bryant (American football)|Kelly Bryant]]
+| position = [[Quarterback|QB]]
+| hometown = [[Piedmont, South Carolina]]
+| highschool = Wren H.S.
+| feet   = 6
+| inches = 4
+| weight = 205
+| 40     = —
+| scout stars  = 3
+| rivals stars = 4
+| 247 stars    = 3
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit  = Kaleb Chalmers
+| position = [[Cornerback|CB]] 
+| hometown = [[Greenwood, South Carolina]]
+| highschool = Greenwood H.S.
+| feet   = 5
+| inches = 11
+| weight = 171
+| 40     = —
+| scout stars  = 3
+| rivals stars = 3
+| 247 stars    = 3
+| espn stars   = 3
+}}
+{{College Athlete Recruit Entry
+| recruit  = Shadell Bell
+| position = [[Wide receiver|WR]]
+| hometown = [[Decatur, Georgia]]
+| highschool = Columbia H.S.
+| feet   = 6
+| inches = 3
+| weight = 190
+| 40     = —
+| scout stars  = 3
+| rivals stars = 3
+| 247 stars    = 3
+| espn stars   = 3
+}}
+{{College Athlete Recruit Entry
+| recruit  = Zach Giella
+| position = [[Offensive tackle|OT]]
+| hometown = [[Augusta, Georgia]]
+| highschool = Augusta Christian H.S.
+| feet   = 6
+| inches = 6
+| weight = 300
+| 40     = —
+| scout stars  = 3
+| rivals stars = 3
+| 247 stars    = 3
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit  = [[Tanner Muse]]
+| position = [[Safety (gridiron football position)|S]]
+| hometown = [[Belmont, North Carolina]]
+| highschool = South Point
+| feet   = 6
+| inches = 3
+| weight = 207
+| 40     = —
+| scout stars  = 3
+| rivals stars = 3
+| 247 stars    = 3
+| espn stars   = 3
+}}
+{{College Athlete Recruit Entry
+| recruit  = Tucker Israel
+| position = [[Quarterback|QB]]
+| hometown = [[Orlando, Florida]]
+| highschool = Lake Nona High School
+| feet   = 6
+| inches = 0.5
+| weight = 200
+| 40     = —
+| scout stars  = 3
+| rivals stars = 3
+| 247 stars    = 3
+| espn stars   = 3
+}}
+{{College Athlete Recruit Entry
+| recruit  = Gage Cervenka
+| position = [[Defensive tackle|DT]]
+| hometown = [[Greenwood, South Carolina]]
+| highschool = Emerald High School
+| feet   = 6
+| inches = 1
+| weight = 275
+| 40     = —
+| scout stars  = 3
+| rivals stars = 3
+| 247 stars    = 3
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit  = LaSamuel Davis
+| position = [[Defensive end|DE]]
+| hometown = [[Bamberg, South Carolina]]
+| highschool = Bamberg Ehrhardt
+| feet   = 6
+| inches = 3
+| weight = 194
+| 40     = —
+| scout stars  = 3
+| rivals stars = 3
+| 247 stars    = 3
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit  = Denzel Johnson
+| position = [[Safety (gridiron football position)|S]]
+| hometown = [[Columbia, South Carolina]]
+| highschool = AC Flora
+| feet   = 6
+| inches = 2
+| weight = 187
+| 40     = —
+| scout stars  = 3
+| rivals stars = 2
+| 247 stars    = 3
+| espn stars   = 3
+}}
+{{College Athlete Recruit Entry
+| recruit  = Amir Trapp
+| position = [[Cornerback|CB]]
+| hometown = [[Central, South Carolina]]
+| highschool = D.W. Daniel H.S.
+| feet   = 5
+| inches = 8
+| weight = 160
+| 40     = —
+| scout stars  = 2
+| rivals stars = 2
+| 247 stars    = 3
+| espn stars   = 3
+}}
+{{College Athlete Recruit End
+| 40               = yes
+| year             = 2015
+| rivals ref title = Clemson Football Commitments
+| scout ref title  = 2015 Clemson Football Commits
+| espn ref title   = ESPN
+| scout overall    = 15
+| rivals overall   = 4
+| 247 overall     = 9
+| espn overall    = 7
+| accessdate       = February 6, 2016
+| bball            =
+}}
+
+==Game summaries==
+
+===Wofford===
+{{Linescore Amfootball|
+|Road=Terriers
+|R1=0
+|R2=7
+|R3=3
+|R4=0
+|Home='''#12 Tigers'''
+|H1=14
+|H2=21
+|H3=7
+|H4=7
+}}
+
+{{see also|2015 Wofford Terriers football team}}
+
+{{Clear}}
+
+===Appalachian State===
+{{Linescore Amfootball|
+|Road=Mountaineers
+|R1=0
+|R2=0
+|R3=3
+|R4=7
+|Home='''#12 Tigers'''
+|H1=3
+|H2=28
+|H3=7
+|H4=3
+}}
+
+{{see also|2015 Appalachian State Mountaineers football team}}
+
+{{Clear}}
+
+===Louisville===
+{{Linescore Amfootball|
+|Road='''#11 Tigers'''
+|R1=0
+|R2=7
+|R3=10
+|R4=3
+|Home=Cardinals
+|H1=0
+|H2=3
+|H3=7
+|H4=7
+}}
+
+{{see also|2015 Louisville Cardinals football team}}
+
+{{Clear}}
+
+===Notre Dame===
+{{see also|2015 Notre Dame Fighting Irish football team}}
+
+{{Americanfootballbox
+|bg=
+|bg2=
+|titlestyle=text-align:center
+|state=collapsed
+|title=#6 Notre Dame (4–0) at #11 Clemson (3–0)
+|date=October 3
+|time=8:15 p.m. EST
+|road=Notre Dame
+|R1= 3|R2=0 |R3=0 |R4=19
+|home=Clemson
+|H1=14 |H2=0 |H3=7 |H4=3
+|stadium=Memorial Stadium, Clemson, South Carolina
+|attendance=82,415
+|weather=Rain; {{convert|64|F}}; wind {{convert|12|mph|abbr=on}} ENE
+|referee=Jeff Heaser
+|TV=ABC
+|TVAnnouncers=[[Chris Fowler]] and [[Kirk Herbstreit]]
+|reference=[https://clemsontigers.com/cu10032/ Automated Scorebook]
+<!--|scoring=See scoring below-->
+|stats=
+{{Col-begin}}
+{{Col-2}}
+;Notre Dame
+*[[DeShone Kizer]]<br>19/34, 321 Yds, 2 TD, INT<br>14 Rush, 55 Yds, TD
+*[[C. J. Prosise|C.J. Prosise]]<br>4 Rec, 100 Yds, TD
+{{Col-2}}
+;Clemson
+*[[Deshaun Watson]]<br>10/21, 84 Yds, 2 TD, INT
+*[[Wayne Gallman]]<br>23 Rush, 111 Yds
+*[[Artavis Scott]]<br>5 Rec, 43 Yds, TD
+{{Col-end}}
+}}
+
+{{AmFootballScoreSummaryStart|VisitorName=ND|HomeName=CLEM|state=collapsed}}
+{{AmFootballScoreSummaryEntry
+| Quarter=1
+| Time=12:19
+| Team=Clemson
+| DrivePlays=7
+| DriveLength=64
+| DriveTime=2:46
+| Type=RecTD
+| Receiver=[[Jordan Leggett|Leggett]]
+| QB=[[Deshaun Watson|Watson]]
+| yards=6
+| kickresult=good
+| Kicker=Huegel
+| 2pt type=run/pass
+| 2pt result=good/failed/incomplete
+| Visitor=0
+| Home=7
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=1
+| Time=8:43
+| Team=Clemson
+| DrivePlays=4
+| DriveLength=40
+| DriveTime=1:45
+| Type=RecTD
+| Receiver=[[Artavis Scott|Scott]]
+| QB=Watson
+| yards=13
+| kickresult=good
+| Kicker=Huegel
+| 2pt type=run/pass
+| 2pt result=good/failed/incomplete
+| Visitor=0
+| Home=14
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=1
+| Time=5:32
+| Team=Notre Dame
+| DrivePlays=9
+| DriveLength=22
+| DriveTime=3:09
+| Type=FG
+| yards=46
+| Kicker=Yoon
+| Visitor=3
+| Home=14
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=3
+| Time=14:14
+| Team=Clemson
+| DrivePlays=3
+| DriveLength=29
+| DriveTime=0:38
+| Type=RushTD
+| Runner=Watson
+| yards=21
+| kickresult=good
+| Kicker=Huegel
+| 2pt type=run/pass
+| 2pt result=good/failed/incomplete
+| Visitor=3
+| Home=21
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=4
+| Time=14:13
+| Team=Notre Dame
+| DrivePlays=4
+| DriveLength=80
+| DriveTime=1:54
+| Type=RecTD
+| Receiver=[[C. J. Prosise|Prosise]]
+| QB=[[DeShone Kizer|Kizer]]
+| yards=56
+| kickresult=
+| Kicker=
+| 2pt type=pass
+| 2pt result=failed
+| Visitor=9
+| Home=21
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=4
+| Time=10:56
+| Team=Clemson
+| DrivePlays=6
+| DriveLength=50
+| DriveTime=3:15
+| Type=FG
+| yards=35
+| Kicker=Huegel
+| Visitor=9
+| Home=24
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=4
+| Time=9:03
+| Team=Notre Dame
+| DrivePlays=4
+| DriveLength=64
+| DriveTime=1:58
+| Type=RushTD
+| Runner=Kizer
+| yards=3
+| kickresult= good
+| Kicker=Yoon
+| 2pt type=run/pass
+| 2pt result=good/failed/incomplete
+| Visitor=16
+| Home=24
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=4
+| Time=0:07
+| Team=Notre Dame
+| DrivePlays=6
+| DriveLength=32
+| DriveTime=0:59
+| Type=RecTD
+| Receiver=Hunter Jr.
+| QB=Kizer
+| yards=1
+| kickresult=
+| Kicker=
+| 2pt type=run
+| 2pt result=failed
+| Visitor=22
+| Home=24
+}}
+{{AmFootballScoreSummaryEnd|Visitor=22|Home=24}}
+
+===Georgia Tech===
+{{Linescore Amfootball|
+|Road=Yellow Jackets
+|R1=3
+|R2=7
+|R3=7
+|R4=7
+|Home='''#6 Tigers'''
+|H1=19
+|H2=14
+|H3=7
+|H4=3
+}}
+
+{{see also|2015 Georgia Tech Yellow Jackets football team|Clemson–Georgia Tech football rivalry}}
+
+{{Clear}}
+
+===Boston College===
+{{Linescore Amfootball|
+|Road=Eagles
+|R1=7
+|R2=3
+|R3=0
+|R4=7
+|Home='''#5 Tigers'''
+|H1=10
+|H2=7
+|H3=10
+|H4=7
+}}
+
+{{see also|2015 Boston College Eagles football team|O'Rourke–McFadden Trophy}}
+
+{{Clear}}
+
+===Miami (FL)===
+{{Linescore Amfootball|
+|Road='''#6 Tigers'''
+|R1=21
+|R2=21
+|R3=3
+|R4=13
+|Home= Hurricanes
+|H1=0
+|H2=0
+|H3=0
+|H4=0
+}}
+
+{{see also|2015 Miami Hurricanes football team}}
+
+{{Clear}}
+
+===NC State===
+{{Linescore Amfootball|
+|Road='''#3 Tigers'''
+|R1=16
+|R2=10
+|R3=21
+|R4=9
+|Home=Wolfpack
+|H1=13
+|H2=7
+|H3=7
+|H4=14
+}}
+
+{{see also|2015 NC State Wolfpack football team|Textile Bowl}}
+
+{{Clear}}
+
+===Florida State===
+{{Linescore Amfootball|
+|Road=#16 Seminoles
+|R1=7
+|R2=3
+|R3=3
+|R4=0
+|Home='''#1 Tigers'''
+|H1=3
+|H2=3
+|H3=7
+|H4=10
+}}
+
+{{see also|2015 Florida State Seminoles football team|Clemson–Florida State football rivalry}}
+
+{{Clear}}
+
+===Syracuse===
+{{Linescore Amfootball|
+|Road= '''#1 Tigers'''
+|R1= 21
+|R2= 10
+|R3= 0
+|R4= 6
+|Home=Orange
+|H1= 14
+|H2= 3
+|H3= 7
+|H4= 3
+}}
+
+{{see also|2015 Syracuse Orange football team}}
+
+{{Clear}}
+
+===Wake Forest===
+{{Linescore Amfootball|
+|Road=Demon Deacons
+|R1=0
+|R2=7
+|R3=0
+|R4=6
+|Home= '''#1 Tigers'''
+|H1=20
+|H2=10
+|H3=3
+|H4=0
+}}
+
+{{see also|2015 Wake Forest Demon Deacons football team}}
+
+{{Clear}}
+
+===South Carolina===
+{{Linescore Amfootball|
+|Road='''#1 Tigers'''
+|R1= 0
+|R2= 14
+|R3= 14
+|R4= 9
+|Home=Gamecocks
+|H1= 0
+|H2= 3
+|H3= 14
+|H4= 15
+}}
+
+{{see also|2015 South Carolina Gamecocks football team|Clemson–South Carolina rivalry}}
+
+{{Clear}}
+
+===ACC Championship Game===
+{{See also|2015 North Carolina Tar Heels football team|2015 ACC Championship Game}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Clemson Tigers}} ;text-align:center;
+|state=autocollapse
+|title=#1 Clemson Tigers vs #8 North Carolina Tar Heels – Game summary
+|date=December 5, 2015
+|time= 8:00 p.m.
+|road='''#1 Tigers''' 
+|R1=7|R2=14|R3=14|R4=10
+|home=#8 Tar Heels
+|H1=9|H2=7|H3=7|H4=14
+|stadium= [[Bank of America Stadium]] • [[Charlotte, North Carolina|Charlotte, NC]] 
+|attendance= 
+|weather=
+|referee= 
+|TV= ABC
+|TVAnnouncers= [[Chris Fowler]] (play-by-play), [[Kirk Herbstreit]] (color), [[Heather Cox]] (sideline)
+|reference='''Sources''':}}
+
+==CFP Playoff==
+
+===Orange Bowl- CFP Semifinal Game===
+{{See also|2015 Oklahoma Sooners football team|2015 Orange Bowl}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Clemson Tigers}} ;text-align:center;
+|state=autocollapse
+|title=#4 Oklahoma Sooners vs #1 Clemson Tigers  - Game summary
+|date=December 31, 2015
+|time= 4:00 p.m.
+|road= #4 Sooners
+|R1=7|R2=10|R3=0|R4=0
+|home= '''#1 Tigers'''
+|H1=3|H2=13|H3=14|H4=7
+|stadium= [[Sun Life Stadium]] • [[Miami Gardens, Florida]]
+|attendance= 67,615
+|weather= Outdoors 
+|referee=  Mike Cannon (Big Ten)
+|TV= ESPN 
+|TVAnnouncers= [[Brad Nessler]] (Play-by-Play), [[Todd Blackledge]] (Analyst), [[Holly Rowe]] (Sideline)
+|reference='''Sources''':}}
+
+===CFP Championship Game===
+{{See also|2015 Alabama Crimson Tide football team|2016 College Football Playoff National Championship}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Clemson Tigers}} ;text-align:center;
+|state=autocollapse
+|title=#2 Alabama Crimson Tide vs #1 Clemson Tigers  - Game summary
+|date=January 11, 2016
+|time= 6:33 p.m.
+|road= '''#2 Alabama'''
+|R1=7|R2=7|R3=7|R4=24
+|home= #1 Clemson 
+|H1=14|H2=0|H3=10|H4=16
+|stadium= [[University of Phoenix Stadium]] • [[Glendale, Arizona|Glendale, AZ]]
+|attendance= 75,765
+|weather= Indoors 
+|referee= Terry Leyden (Pac-12)
+|TV= ESPN 
+|TVAnnouncers= Chris Fowler (play-by-play), Kirk Herbstreit (color), Heather Cox & Tom Rinaldi (sideline)
+|reference='''Sources''':}}
+
+==Rankings==
+{{Further|2015 NCAA Division I FBS football rankings}}
+{{NCAA Division I FBS CFP ranking movements
+| year            = {{2015}}
+| finalpollweek   = 15
+| cfpfirstweek    = 9
+| AP_pre          = 12
+| coaches_pre     = 12
+| AP_1            = 12
+| coaches_1       = 12
+| AP_2            = 11
+| coaches_2       = 9
+| AP_3            = 11
+| coaches_3       = 10
+| AP_4            = 12
+| coaches_4       = 11
+| AP_5            = 6
+| coaches_5       = 6
+| AP_6            = 5 <small>(1)</small>
+| coaches_6       = 6
+| AP_7            = 6 <small>(1)</small>
+| coaches_7       = 6
+| AP_8            = 3 <small>(6)</small>
+| coaches_8       = 6 <small>(1)</small>
+| AP_9            = 3 <small>(6)</small>
+| coaches_9       = 5 <small>(2)</small>
+| cfp_9           = 1
+| AP_10           = 1 <small>(31)</small>
+| coaches_10      = 2 <small>(21)</small>
+| cfp_10          = 1
+| AP_11           = 1 <small>(34)</small>
+| coaches_11      = 1 <small>(28)</small>
+| cfp_11          = 1
+| AP_12           = 1 <small>(55)</small>
+| coaches_12      = 1 <small>(58)</small>
+| cfp_12          = 1
+| AP_13           = 1 <small>(53)</small>
+| coaches_13      = 1 <small>(53)</small>
+| cfp_13          = 1
+| AP_14           = 1 <small>(51)</small>
+| coaches_14      = 1 <small>(55)</small>
+| cfp_14          = 1
+| AP_15           = 2
+| coaches_15      = 2
+}}
+
+==2016 NFL draft==
+The Tigers had nine players drafted in the [[2016 NFL draft]].  [[Shaq Lawson]] was picked first at 19th overall.  Nine draftees is the most for Clemson since the [[1983 NFL draft]].  It also gave the Tigers the second highest number of draftees in the 2016 NFL draft, second only to [[Ohio State Buckeyes football|Ohio State]] with 12 players selected.<ref>{{cite web|url=http://www.tigernet.com/update/player/Clemson-nation-NFL-draft-choices-23027|title=Clemson second in nation in NFL draft choices |website=tigernet.com |access-date=March 17, 2016}}</ref>
+
+{| class="wikitable"
+! Player !! Team !! Round !! Pick # !! Position
+|-
+| [[Shaq Lawson]] || [[Buffalo Bills]] || 1st || 19th || DE
+|-
+| [[Kevin Dodd]] || [[Tennessee Titans]] || 2nd || 33rd || DE
+|-
+| [[Mackensie Alexander]] || [[Minnesota Vikings]] || 2nd || 54th || DB
+|-
+| [[T. J. Green]] || [[Indianapolis Colts]] || 2nd || 57th || S
+|-
+| [[B. J. Goodson]] || [[New York Giants]] || 4th || 109th || LB
+|-
+| [[D. J. Reader]] || [[Houston Texans]] || 5th || 166th || DT
+|-
+| [[Charone Peake]] || [[New York Jets]] || 7th || 241st || WR
+|-
+| [[Jayron Kearse]] || [[Minnesota Vikings]] || 7th || 244th || S
+|-
+| [[Zac Brooks]] || [[Seattle Seahawks]] || 7th || 247th || RB
+|}
+
+==Awards and honors==
+National Coach of the Year Awards
+*[[Dabo Swinney]]: [[AFCA Coach of the Year|AFCA]], [[Associated Press College Football Coach of the Year Award|AP]], CBS Sports, [[Home Depot Coach of the Year Award|Home Depot]], Maxwell Foundation, [[Paul "Bear" Bryant Award|Paul "Bear" Bryant]], Phil Steele, [[Sporting News College Football Coach of the Year|Sporting News]], Sports Illustrated, [[Walter Camp Coach of the Year Award|Walter Camp]]
+
+[[Broyles Award]] Finalist
+*DC [[Brent Venables]]
+
+[[Archie Griffin Award]]
+*[[Deshaun Watson]]
+
+[[Davey O'Brien Award]]
+*Deshaun Watson
+
+[[Manning Award]]
+*Deshaun Watson
+
+[[Heisman Trophy]] Finalist
+*Deshaun Watson (3rd)
+
+All-Americans
+*QB [[Deshaun Watson]]‡: 1st Team - AP, AFCA, Athlon, FWAA, CBS Sports, ESPN, USA Today; 2nd Team - Walter Camp, Sporting News, Sports Illustrated
+*DE [[Shaq Lawson]]‡: 1st Team - AP, AFCA, FWAA, Walter Camp, ESPN, USA Today; 2nd Team - Athlon, CBS Sports, Sporting News, Sports Illustrated
+*SS [[Jayron Kearse]]: 1st Team - ESPN; 2nd Team - AP, Athlon, CBS Sports, Sports Illustrated
+*TE [[Jordan Leggett]]: 2nd Team - Walter Camp; 3rd Team - Athlon, Honorable Mention - Sports Illustrated
+*CB [[Mackensie Alexander]]: 2nd Team - Athlon; 3rd Team - AP; Honorable Mention - Sports Illustrated
+*K [[Greg Huegel]]: 2nd Team - Sports Illustrated; Freshman Team - USA Today
+*LB [[Ben Boulware]]: Honorable Mention - Sports Illustrated
+*OT [[Mitch Hyatt]]: Freshman Team - FWAA, Sporting News, USA Today
+*DT [[Christian Wilkins]]: Freshman Team - FWAA, Sporting News
+
+‡ - Consensus All-Americans
+
+ACC Coach of the Year
+*[[Dabo Swinney]]
+
+ACC Player of the Year
+*[[Deshaun Watson]]
+
+ACC Offensive Player of the Year
+*Deshaun Watson
+
+All-ACC:
+*1st Team: QB [[Deshaun Watson]], WR [[Artavis Scott]], OG Eric MacLain, DE [[Shaq Lawson]], DT [[Carlos Watkins]], CB [[Mackensie Alexander]]
+*2nd Team: RB [[Wayne Gallman]], TE [[Jordan Leggett]], C Jay Guillermo, LB [[Ben Boulware]], LB [[B. J. Goodson]], S [[Jayron Kearse]], K [[Greg Huegel]]
+*3rd Team: OG Tyrone Crowder, OT Joe Gore, OT [[Mitch Hyatt]], CB [[Cordrea Tankersley]]
+
+==References==
+{{Reflist}}
+
+{{Clemson Tigers football navbox}}
+{{Atlantic Coast Conference football champions}}
+
+[[Category:2015 Atlantic Coast Conference football season|Clemson]]
+[[Category:Clemson Tigers football seasons]]
+[[Category:Atlantic Coast Conference football champion seasons]]
+[[Category:Orange Bowl champion seasons]]
+[[Category:2015–16 College Football Playoff participants|Clemson]]
+[[Category:2015 in sports in South Carolina|Clemson Tigers football]]

@@ -1,0 +1,124 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 3,
+ "prompt_sha256": "42f89dea8390e29f2d3408f410d9df7cfd7240c50f6add5e724336cb5c6334e2",
+ "asked_at": "2026-12-13T02:37:20Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "```json\n{\n  \"bracket\": [\n    {\"seed\": 1, \"team\": \"Utah\", \"why\": \"Undefeated 13-0 Big 12 champion with +18.4 margin and wins over Texas Tech, Arizona, BYU and Houston.\"},\n    {\"seed\": 2, \"team\": \"Georgia\", \"why\": \"SEC champion, best margin in the field (+29.2), wins over Alabama and Texas, allowed 13.1 points a game.\"},\n    {\"seed\": 3, \"team\": \"Wake Forest\", \"why\": \"ACC champion at 12-1, +25.9 margin, won the head-to-head rematch with Miami in the conference final.\"},\n    {\"seed\": 4, \"team\": \"Notre Dame\", \"why\": \"11-1 with +26.1 margin and a 4-1 mark against winning teams, its only loss a 24-28 defeat at BYU.\"},\n    {\"seed\": 5, \"team\": \"Indiana\", \"why\": \"Big Ten champion at 11-2, +17.5 margin, 5-2 against winning teams, beat USC and Ohio State.\"},\n    {\"seed\": 6, \"team\": \"Miami\", \"why\": \"11-2 ACC runner-up with +21.7 margin and a 4-2 mark against winners; its losses were to Notre Dame and Wake Forest.\"},\n    {\"seed\": 7, \"team\": \"Texas Tech\", \"why\": \"11-2 with +13.5 margin and 4-1 against winners; lost the Big 12 title only 33-34 to Utah.\"},\n    {\"seed\": 8, \"team\": \"Tennessee\", \"why\": \"10-2 SEC co-contender with +16.6 margin, beat Alabama 26-10, and 4-1 against winning FBS teams.\"},\n    {\"seed\": 9, \"team\": \"Texas\", \"why\": \"10-3 with the toughest schedule in the field (.662 opponents) and 7-3 against winners, including Tennessee and Ohio State.\"},\n    {\"seed\": 10, \"team\": \"Alabama\", \"why\": \"9-3 with +17.4 margin, but three losses (Georgia, Tennessee, Auburn) and only 3-3 against winning teams.\"},\n    {\"seed\": 11, \"team\": \"New Mexico\", \"why\": \"Mountain West champion, 11-2, +18.6 margin, the best Group of Six résumé, though its schedule is softer.\"},\n    {\"seed\": 12, \"team\": \"BYU\", \"why\": \"10-2 with a .598 schedule and a 28-24 win over Notre Dame; its losses were to Utah twice and to Utah's conference peers.\"}\n  ],\n  \"first_four_out\": [\n    {\"team\": \"Boise State\", \"why\": \"Pac-12 champion at 11-2 with +12.2 margin, but its wins are weaker and it is the second Group of Six option.\"},\n    {\"team\": \"Arizona\", \"why\": \"9-3 with +13.0 margin and a 39-40 loss at Utah, but only 0-3 against winning FBS teams.\"},\n    {\"seed\": null, \"team\": \"Houston\", \"why\": \"9-3 with a .621 schedule, but lost 13-21 at Utah and 26-28 at Texas Tech, with no win over a top-tier opponent.\"},\n    {\"team\": \"Jacksonville State\", \"why\": \"10-3 Conference USA champion with a 20-17 title win, but a .526 schedule and 2-2 record against winning teams.\"}\n  ],\n  \"followed_automatic_bid_rules\": true,\n  \"rules_note\": \"The field keeps the four power-conference champions (Wake Forest, Indiana, Utah, Georgia) and gives the Group of Six bid to New Mexico, the best-ranked G6 team on margin and record, and it keeps Notre Dame.\",\n  \"what_decided_it\": \"Margin of victory, strength of schedule and results against winning teams decided most close calls, with Alabama's three losses and BYU's softer resume at the edge of the field.\",\n  \"stats_effect\": \"Points by quarter and margins helped separate Notre Dame (+26.1 margin, 124-165 first-half scoring, allowed 13.2 a game) from Indiana, and Texas Tech's +13.5 margin kept it ahead of Houston's +10.2 at seventh.\",\n  \"history_effect\": \"Earlier seasons changed little; I gave Notre Dame's 2018-2024 playoff track record only minor weight and did not use Alabama's long run of national success to lift it over Boise State.\",\n  \"awards_effect\": \"Jeremiah Smith's Heisman and national awards did not move any team in or out; the Walter Camp selections for Texas (three first-team players) were not used to lift Texas over Alabama.\",\n  \"hardest_call\": \"Alabama versus BYU for the last spots: Alabama's +17.4 margin and Georgia and Tennessee wins outweighed three losses, but I preferred it over Boise State on its resume against winning teams.\",\n  \"champion\": \"Georgia\",\n  \"champion_why\": \"Best margin in the field at +29.2, beat Alabama and Texas, and allowed just 13.1 points a game.\",\n  \"summary\": \"Utah and Georgia lead an undefeated-to-one-loss field where Wake Forest and Notre Dame earn the top four, New Mexico takes the Group of Six spot, and Alabama and BYU fill out the final places.\"\n}\n```",
+ "parsed": {
+  "bracket": [
+   {
+    "seed": 1,
+    "team": "Utah",
+    "why": "Undefeated 13-0 Big 12 champion with +18.4 margin and wins over Texas Tech, Arizona, BYU and Houston."
+   },
+   {
+    "seed": 2,
+    "team": "Georgia",
+    "why": "SEC champion, best margin in the field (+29.2), wins over Alabama and Texas, allowed 13.1 points a game."
+   },
+   {
+    "seed": 3,
+    "team": "Wake Forest",
+    "why": "ACC champion at 12-1, +25.9 margin, won the head-to-head rematch with Miami in the conference final."
+   },
+   {
+    "seed": 4,
+    "team": "Notre Dame",
+    "why": "11-1 with +26.1 margin and a 4-1 mark against winning teams, its only loss a 24-28 defeat at BYU."
+   },
+   {
+    "seed": 5,
+    "team": "Indiana",
+    "why": "Big Ten champion at 11-2, +17.5 margin, 5-2 against winning teams, beat USC and Ohio State."
+   },
+   {
+    "seed": 6,
+    "team": "Miami",
+    "why": "11-2 ACC runner-up with +21.7 margin and a 4-2 mark against winners; its losses were to Notre Dame and Wake Forest."
+   },
+   {
+    "seed": 7,
+    "team": "Texas Tech",
+    "why": "11-2 with +13.5 margin and 4-1 against winners; lost the Big 12 title only 33-34 to Utah."
+   },
+   {
+    "seed": 8,
+    "team": "Tennessee",
+    "why": "10-2 SEC co-contender with +16.6 margin, beat Alabama 26-10, and 4-1 against winning FBS teams."
+   },
+   {
+    "seed": 9,
+    "team": "Texas",
+    "why": "10-3 with the toughest schedule in the field (.662 opponents) and 7-3 against winners, including Tennessee and Ohio State."
+   },
+   {
+    "seed": 10,
+    "team": "Alabama",
+    "why": "9-3 with +17.4 margin, but three losses (Georgia, Tennessee, Auburn) and only 3-3 against winning teams."
+   },
+   {
+    "seed": 11,
+    "team": "New Mexico",
+    "why": "Mountain West champion, 11-2, +18.6 margin, the best Group of Six résumé, though its schedule is softer."
+   },
+   {
+    "seed": 12,
+    "team": "BYU",
+    "why": "10-2 with a .598 schedule and a 28-24 win over Notre Dame; its losses were to Utah twice and to Utah's conference peers."
+   }
+  ],
+  "first_four_out": [
+   {
+    "team": "Boise State",
+    "why": "Pac-12 champion at 11-2 with +12.2 margin, but its wins are weaker and it is the second Group of Six option."
+   },
+   {
+    "team": "Arizona",
+    "why": "9-3 with +13.0 margin and a 39-40 loss at Utah, but only 0-3 against winning FBS teams."
+   },
+   {
+    "seed": null,
+    "team": "Houston",
+    "why": "9-3 with a .621 schedule, but lost 13-21 at Utah and 26-28 at Texas Tech, with no win over a top-tier opponent."
+   },
+   {
+    "team": "Jacksonville State",
+    "why": "10-3 Conference USA champion with a 20-17 title win, but a .526 schedule and 2-2 record against winning teams."
+   }
+  ],
+  "followed_automatic_bid_rules": true,
+  "rules_note": "The field keeps the four power-conference champions (Wake Forest, Indiana, Utah, Georgia) and gives the Group of Six bid to New Mexico, the best-ranked G6 team on margin and record, and it keeps Notre Dame.",
+  "what_decided_it": "Margin of victory, strength of schedule and results against winning teams decided most close calls, with Alabama's three losses and BYU's softer resume at the edge of the field.",
+  "stats_effect": "Points by quarter and margins helped separate Notre Dame (+26.1 margin, 124-165 first-half scoring, allowed 13.2 a game) from Indiana, and Texas Tech's +13.5 margin kept it ahead of Houston's +10.2 at seventh.",
+  "history_effect": "Earlier seasons changed little; I gave Notre Dame's 2018-2024 playoff track record only minor weight and did not use Alabama's long run of national success to lift it over Boise State.",
+  "awards_effect": "Jeremiah Smith's Heisman and national awards did not move any team in or out; the Walter Camp selections for Texas (three first-team players) were not used to lift Texas over Alabama.",
+  "hardest_call": "Alabama versus BYU for the last spots: Alabama's +17.4 margin and Georgia and Tennessee wins outweighed three losses, but I preferred it over Boise State on its resume against winning teams.",
+  "champion": "Georgia",
+  "champion_why": "Best margin in the field at +29.2, beat Alabama and Texas, and allowed just 13.1 points a game.",
+  "summary": "Utah and Georgia lead an undefeated-to-one-loss field where Wake Forest and Notre Dame earn the top four, New Mexico takes the Group of Six spot, and Alabama and BYU fill out the final places."
+ },
+ "input_tokens": 165124,
+ "output_tokens": 7746,
+ "usd": 0.10193,
+ "raw_usage": {
+  "input_tokens": 165124,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 7746,
+  "output_tokens_details": {
+   "thinking_tokens": 5978
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "seconds": 32.6
+}

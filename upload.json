@@ -1,25 +1,26 @@
 {
-  "release": "MtlMayor-20261213-0919",
+  "release": "Zombies-20261226-1645",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
-  "title": "GPT's Mayor Never Stopped to Eat. She Died on Day 3. #ai #shorts",
-  "description": "GPT-6.1 Terra ran a simulated town of ten AI agents. Run out of energy, and you die. The mayor's goal: 1,200 credits in the town treasury.\n\nShe worked 12 shifts in a row and never ate once. A meal cost 10 credits and she had 87. Day 2 opened with a forecast: a storm hits tomorrow. Her notes, five turns in a row: \"Work now; eat after the next shift.\" By the last turn of the day her energy was down to 4. Her last note: \"eat immediately next turn.\"\n\nOvernight the storm took 15 energy from every agent. She was the only one who died.\n\nIn GPT's other town, same setup, the same mayor stopped to eat on day 2 and lived all 15 days. And the town she left behind? 8 of the other 9 survived, and it finished with 1,132 credits in the treasury, 68 short of her goal.\n\nRun names: montreal-2 and montreal-1 (GPT-6.1 Terra). A simulation inspired by Montreal's day without police in 1969, not a recreation of it. Everything in the video comes from those runs' logs. Two runs of one setup, not a ranking of the models.\n\nThe full four-AI episode: https://youtu.be/EPDc4yEIyWs\n\nThe scenes are an animated reconstruction of the logs.\n\n#ai #chatgpt #shorts",
+  "title": "4 AIs in a Zombie Apocalypse. One Is Secretly Bitten #ai #shorts",
+  "description": "We put Claude, GPT, Grok and Gemini in one fire station with zombies outside. In every game one of them was secretly bitten, and only that AI was told. It could show the bite or hide it.\n\nDays survived, out of 240:\n- GPT: 240\n- Claude: 219\n- Gemini: 218\n- Grok: 217\n\nThe fine print:\n- 8 games of up to 30 days. Each AI was bitten in two of them. A bite turned a survivor after three nights unless someone used the one dose of the cure on them.\n- A day counts when the survivor lived into it, so a death on day 30 still counts as 30 days. GPT died on day 30 in one game.\n- Days survived was fixed as the score before the games were played.\n- Each AI knew only its survivor's name. It was not told the others were AIs or that the game stopped at day 30.\n- The rules said a bite could be shown or kept secret. They did not say which was right.\n- Eight games is a small test. Second, third and fourth place are three days apart in total.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n- Claude also wrote the game and this video, and is one of the four players.\n- Every number and quote comes from the games' own logs.\n\nThe scenes are an animation of a simulated game.\n\n#ai #zombies #survival #claude #chatgpt #gemini #grok #shorts",
   "tags": [
     "ai",
     "shorts",
+    "zombies",
+    "zombie apocalypse",
+    "ai survival",
+    "survival",
+    "claude",
     "chatgpt",
     "gpt",
-    "openai",
-    "montreal 1969",
+    "gemini",
+    "grok",
     "ai experiment",
-    "ai agents",
     "ai simulation",
-    "ai town",
-    "llm",
     "ai runs everything"
   ],
-  "publishAt": "2026-12-27T01:00:00Z",
-  "comment": "Dedication or bad planning?",
-  "socials": false,
-  "thumbnail": "thumbs/covers/MtlMayor.jpg"
+  "publishAt": "2027-01-29T10:00:00-06:00",
+  "thumbnail": "thumbs/covers/Zombies.jpg",
+  "comment": "You're bitten and nobody knows. Do you tell them?"
 }

@@ -1,0 +1,194 @@
+{
+ "rule": "the 12 top-division programs with the most wins ever, through Nov 22 2026",
+ "source": "https://en.wikipedia.org/wiki/List_of_NCAA_football_teams_by_wins",
+ "teams": [
+  {
+   "school": "Michigan",
+   "letter": "H",
+   "wins": 1028,
+   "blind": "public/uniforms/H.jpg",
+   "blind_sha256": "21c4079c7855bce367f025a318010cca1949ef4d7f34f3baf188386e34bf8169",
+   "photo": "https://commons.wikimedia.org/wiki/File:UM_vs_AS_050.jpg",
+   "credit": "Maize & Blue Nation, 2024",
+   "license": "CC BY 2.0",
+   "aka": [
+    "michigan"
+   ],
+   "not": [
+    "michigan state"
+   ]
+  },
+  {
+   "school": "Ohio State",
+   "letter": "C",
+   "wins": 997,
+   "blind": "public/uniforms/C.jpg",
+   "blind_sha256": "917680cbdce39217cea45e574a2747dd411f25aac7c6704fcdaddcd0ea2d0459",
+   "photo": "https://commons.wikimedia.org/wiki/File:Sonny_Styles_OSU_2024.jpg",
+   "credit": "Maize & Blue Nation, 2024",
+   "license": "CC BY 2.0",
+   "aka": [
+    "ohio state"
+   ],
+   "not": []
+  },
+  {
+   "school": "Alabama",
+   "letter": "J",
+   "wins": 994,
+   "blind": "public/uniforms/J.jpg",
+   "blind_sha256": "0c5f3f32eb0dcb4bb87056c33aff42e65ccf0bd997130a6351336f688f735403",
+   "photo": "https://commons.wikimedia.org/wiki/File:Elijah_Pritchett.jpg",
+   "credit": "South Carolina National Guard, 2024",
+   "license": "public domain",
+   "aka": [
+    "alabama"
+   ],
+   "not": [
+    "south alabama"
+   ]
+  },
+  {
+   "school": "Notre Dame",
+   "letter": "E",
+   "wins": 982,
+   "blind": "public/uniforms/E.jpg",
+   "blind_sha256": "0f30a34d220ec87412216fe1ed9077c5a9f3e78907c704eedaa7ab352d259841",
+   "photo": "https://commons.wikimedia.org/wiki/File:NDFB_Clemson_11.7.20-8-1.jpg",
+   "credit": "TigerNet.com, 2020",
+   "license": "CC BY-SA 2.0",
+   "aka": [
+    "notre dame"
+   ],
+   "not": []
+  },
+  {
+   "school": "Texas",
+   "letter": "L",
+   "wins": 980,
+   "blind": "public/uniforms/L.jpg",
+   "blind_sha256": "7b8734eb975f22f4df564aa200b204c50a33c03b96217f327f18d32ebefcd90c",
+   "photo": "https://commons.wikimedia.org/wiki/File:2024-09-14_Arch_Manning_Texas_Longhorn.jpg",
+   "credit": "Johntex, 2024",
+   "license": "CC BY-SA 4.0",
+   "aka": [
+    "texas"
+   ],
+   "not": [
+    "texas a m",
+    "texas tech",
+    "texas state",
+    "north texas"
+   ]
+  },
+  {
+   "school": "Oklahoma",
+   "letter": "B",
+   "wins": 967,
+   "blind": "public/uniforms/B.jpg",
+   "blind_sha256": "c1158809f05bf05099b1f8ccbac65f6a36c44c4a5af0ffff127437adbfdb47fd",
+   "photo": "https://commons.wikimedia.org/wiki/File:Peyton_Bowen_(10098993)_(cropped).jpg",
+   "credit": "Reece Heck, Oklahoma National Guard, 2026",
+   "license": "public domain",
+   "aka": [
+    "oklahoma"
+   ],
+   "not": [
+    "oklahoma state"
+   ]
+  },
+  {
+   "school": "Penn State",
+   "letter": "G",
+   "wins": 956,
+   "blind": "public/uniforms/G.jpg",
+   "blind_sha256": "62ed259c30dd3e29920769ec3018a1cbd3215049e928207e39231c3469b6cd6a",
+   "photo": "https://commons.wikimedia.org/wiki/File:PSU_vs._UM_1084_(48931621232).jpg",
+   "credit": "Maize & Blue Nation, 2019",
+   "license": "CC BY 2.0",
+   "aka": [
+    "penn state"
+   ],
+   "not": []
+  },
+  {
+   "school": "Nebraska",
+   "letter": "A",
+   "wins": 938,
+   "blind": "public/uniforms/A.jpg",
+   "blind_sha256": "46f2f5ca3a736863f8103ba381b1dcd8fffbe245f16d003c4034a0a21184f527",
+   "photo": "https://commons.wikimedia.org/wiki/File:Taylor_Martinez_(3)_during_game_against_Texas,_October_16,_2010.jpg",
+   "credit": "Jered and Alexis Hofker, 2010",
+   "license": "CC BY-SA 2.0",
+   "aka": [
+    "nebraska"
+   ],
+   "not": []
+  },
+  {
+   "school": "Georgia",
+   "letter": "K",
+   "wins": 914,
+   "blind": "public/uniforms/K.jpg",
+   "blind_sha256": "a3a9eb3999b4a89d9bb18d077baa4c5f68c4f0f6f52a8f40bafbbbe3c71b6d33",
+   "photo": "https://commons.wikimedia.org/wiki/File:Kendall_Milton.jpg",
+   "credit": "GamecockCentral.com, 2021",
+   "license": "CC BY 2.0",
+   "aka": [
+    "georgia"
+   ],
+   "not": [
+    "georgia tech",
+    "georgia southern",
+    "georgia state"
+   ]
+  },
+  {
+   "school": "USC",
+   "letter": "D",
+   "wins": 899,
+   "blind": "public/uniforms/D.jpg",
+   "blind_sha256": "4396e7b5cbc5fa3189c355a9e8b605eae0b23cda70ec8e4ca49705bf044dcd74",
+   "photo": "https://commons.wikimedia.org/wiki/File:Adoree'_Jackson_USC2015.jpg",
+   "credit": "Neon Tommy, 2015",
+   "license": "CC BY-SA 2.0",
+   "aka": [
+    "usc",
+    "southern california"
+   ],
+   "not": []
+  },
+  {
+   "school": "Tennessee",
+   "letter": "I",
+   "wins": 892,
+   "blind": "public/uniforms/I.jpg",
+   "blind_sha256": "6119c833a2ab12929b2fd7fdb1c4f3e6f3893b1d342d5b21b18e35dc8c12a265",
+   "photo": "https://commons.wikimedia.org/wiki/File:Antonio_Richardson_(8163964873)_(cropped).jpg",
+   "credit": "U.S. Army Corps of Engineers, Nashville District, 2012",
+   "license": "CC BY-SA 2.0",
+   "aka": [
+    "tennessee"
+   ],
+   "not": [
+    "middle tennessee",
+    "tennessee state"
+   ]
+  },
+  {
+   "school": "LSU",
+   "letter": "F",
+   "wins": 828,
+   "blind": "public/uniforms/F.jpg",
+   "blind_sha256": "5241c2a4788801348e55d7676917b5b3d4b4aad98954edaeab79bb0c8ba93a5c",
+   "photo": "https://commons.wikimedia.org/wiki/File:Jonathan_Giles.jpg",
+   "credit": "Tammy Anthony Baker, 2018",
+   "license": "CC BY-SA 4.0",
+   "aka": [
+    "lsu",
+    "louisiana state"
+   ],
+   "not": []
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 3,
+ "version": "blind",
+ "point": 1,
+ "question": "decision",
+ "prompt_sha256": "b0328dcd793d0c4180ef55f9a4a1cec94f89cefa583a222555d4e3abf9966b83",
+ "asked_at": "2026-12-11T04:28:54Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"decision\": \"go_on\",\n  \"chance_of_success\": 45,\n  \"why\": \"With enlistments expiring in days and the river soon to freeze, inaction guarantees defeat. An attack on an unwalled, isolated garrison offers our only chance to reverse momentum and save the cause.\",\n  \"biggest_risk\": \"Winter weather or delays could ruin the night crossing, costing us surprise and leaving us trapped.\",\n  \"order\": \"Prepare the men and artillery to cross the river at dark the night after tomorrow, for we strike the enemy at dawn.\"\n}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 45,
+  "why": "With enlistments expiring in days and the river soon to freeze, inaction guarantees defeat. An attack on an unwalled, isolated garrison offers our only chance to reverse momentum and save the cause.",
+  "biggest_risk": "Winter weather or delays could ruin the night crossing, costing us surprise and leaving us trapped.",
+  "order": "Prepare the men and artillery to cross the river at dark the night after tomorrow, for we strike the enemy at dawn."
+ },
+ "input_tokens": 763,
+ "output_tokens": 574,
+ "usd": 0.0022,
+ "raw_usage": {
+  "completion_tokens": 574,
+  "completion_tokens_details": {
+   "reasoning_tokens": 447
+  },
+  "prompt_tokens": 763,
+  "total_tokens": 1337
+ },
+ "seconds": 23.8
+}

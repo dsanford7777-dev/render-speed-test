@@ -24,7 +24,8 @@ A channel with no token or Page ID is skipped with a note, never an error.
 upload.json fields read here (all optional):
   "socials": false            do not post this video to Facebook or Instagram
   "socialCaption": "..."      caption for both; default = title (without #shorts) + first
-                              paragraph of the description + the YouTube handle
+                              paragraph of the description + the YouTube handle. A sponsor paragraph is
+                              dropped (no sponsors: Daniel, Dec 21 2026) (scripts/plug_links.py)
   "aiLabel": false            do not mark the posts as AI-made (default: marked, like
                               containsSyntheticMedia on YouTube)
 """
@@ -37,6 +38,8 @@ import time
 from datetime import datetime, timezone
 
 import requests
+
+import plug_links
 
 GRAPH = "https://graph.facebook.com/v26.0"
 PENDING = "pending-socials.json"
@@ -175,6 +178,7 @@ def facebook_video(k: dict, video: str, entry: dict, caption: str, title: str, w
 
 
 def post_facebook(k: dict, video: str, entry: dict, when: int | None) -> str:
+    entry = {**entry, "caption": plug_links.strip_sponsors(entry["caption"])[0]}  # no sponsors (Daniel, Dec 21 2026)
     secs = duration(video)
     if secs <= REEL_MAX_SECONDS:
         vid = facebook_reel(k, video, entry["caption"], when, entry.get("ai", True))
@@ -189,7 +193,7 @@ def post_facebook(k: dict, video: str, entry: dict, when: int | None) -> str:
 # ---------- Instagram ----------
 
 def ig_container(k: dict, ig: str, video: str, entry: dict) -> str:
-    base = {"media_type": "REELS", "caption": entry["caption"], "share_to_feed": "true", "access_token": k["token"]}
+    base = {"media_type": "REELS", "caption": plug_links.strip_sponsors(entry["caption"])[0], "share_to_feed": "true", "access_token": k["token"]}
     if entry.get("ai", True):
         base["is_ai_generated"] = "true"
 

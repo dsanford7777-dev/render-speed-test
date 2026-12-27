@@ -16,20 +16,130 @@ if os.path.isfile(os.path.join(folder, "players.csv")):     # a Heisman season f
     import heisman
     heisman.write_packs(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "coaches.csv")):     # the coach-of-the-year folder: its two packs are built by coach.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import coach
+    coach.write_packs(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "full.json")):     # the full-data pack (no rankings, more data): build_pack_full.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import build_pack_full
+    build_pack_full.write(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "easywins.json")):     # the season with every easy win erased: build_pack_easywins.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import build_pack_easywins
+    build_pack_easywins.write(folder)
+    sys.exit(0)
 if os.path.isfile(os.path.join(folder, "norank.json")):     # the no-rankings pack: build_pack_norank.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import build_pack_norank
     build_pack_norank.write(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "hires.json")):     # the coaching hires experiment: its sheet is built by hires.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import hires
+    hires.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "takeover.json")):    # the AI takeover: what both players are told, printed by ../takeover.py
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    import takeover
+    takeover.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "virus.json")):       # the virus town: its rules are printed by virus.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import virus
+    virus.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "relegation.json")):  # NFL relegation: its questions are printed by relegation.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import relegation
+    relegation.write_pack(folder)
+    sys.exit()
+if os.path.isfile(os.path.join(folder, "zombies.json")):     # the zombie game: its rules sheet is printed by zombies.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import zombies
+    zombies.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "uniforms.json")):    # the iconic-uniform experiment: its questions are printed by uniforms.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import uniforms
+    uniforms.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "alltime.json")):     # the all-time four-team playoff: its sheet is built by alltime.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import alltime
+    alltime.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "quarterbacks.csv")):     # the quarterback tier list: its table is printed by qbtiers.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import qbtiers
+    qbtiers.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "seasons.csv")):     # the most-dominant-season ranking: its tables are printed by dominant.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import dominant
+    dominant.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "mascots.json")):     # the dumbest-mascot experiment: its lists are printed by mascots.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import mascots
+    mascots.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "stories.json")):     # the story-of-2026 experiment: its fact sheet is built by story.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import story
+    story.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "crossing.json")):     # the Washington's Crossing experiment: its question sheet is built by crossing.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import crossing
+    crossing.write_pack(folder)
     sys.exit(0)
 if os.path.isfile(os.path.join(folder, "evidence.json")):     # the Christmas experiment: its evidence sheet is built by christmas.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import christmas
     christmas.write_pack(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "country.json")):     # the country-building experiment: the country is written out by country.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import country
+    country.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "swap.json")):     # the conference-swap folder: its pack is built by swap.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import swap
+    swap.write_pack(folder)
+    sys.exit(0)
 if os.path.isfile(os.path.join(folder, "conference.json")):     # the toughest-conference folder: its pack is built by conference.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import conference
     conference.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "bowls.json")):     # the bowl-picks folder: its pack is built by bowls.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import bowls
+    bowls.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "dream.json")):     # the college v NFL dream matchup: its pack is built by dream.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import dream
+    dream.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "fiesta.json")):     # the Fiesta Bowl coached by AIs: its pack is built by fiesta.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import fiesta
+    fiesta.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "street.json")):     # the blackout street: its pack is the rules each house reads
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    import blackout_street
+    blackout_street.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "draft.json")):     # the football draft folder: its pool pack is built by draft.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import draft
+    draft.write_pack(folder)
     sys.exit(0)
 games = list(csv.DictReader(open(os.path.join(folder, "games.csv"), encoding="utf-8")))
 teams = {t["espn_id"]: t for t in csv.DictReader(open(os.path.join(folder, "teams.csv"), encoding="utf-8"))}

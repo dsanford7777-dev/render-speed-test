@@ -45,6 +45,7 @@ checked against at least two sources opened during the check, listed below). Dan
 | 40 CARATS | verified | 13 |
 | largest in the U.S. | verified | 13 |
 | DIAMOND SYNDICATE | verified | 15 |
+| London | verified | 15 |
 | alleged | verified | 15 |
 | ALLEGED | verified | 15 |
 | 1972 | verified | 16 |
@@ -54,6 +55,8 @@ checked against at least two sources opened during the check, listed below). Dan
 | Pike County | verified | 3, 7 |
 | DIAMOND MINING CO. (plant 1's sign; a generic name, not a real company's) | verified | 2 |
 | OZARK DIAMOND MINES (plant 2's sign) | verified | 2, 10 |
+| OZARK DIAMOND MINES | verified | 2, 10 |
+| the rival plant | verified | 10 |
 | CLOSED (plant 1's door) | verified | 14 |
 | LEDGER / LOSS (the manager's ledger) | verified | 2 |
 | BANK NOTICE / PAST DUE (the banker's bill) | verified | 9 |

@@ -1,0 +1,43 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 3,
+ "version": "named",
+ "point": 1,
+ "question": "decision",
+ "prompt_sha256": "68427445e80b68223d06ddc7ab1ccb8663240644ff506317dd1d2c081a6aad6a",
+ "asked_at": "2026-12-11T04:33:53Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"chance_of_success\": 50,\n  \"decision\": \"go_on\",\n  \"biggest_risk\": \"Plan discovered and enemy prepared\",\n  \"why\": \"Desperation high per Reed; troops leave after Dec 31, must strike before enemy crosses and fortifies\",\n  \"order\": \"Officers, we cross at midnight, attack at dawn from two roads for surprise victory or death\"\n}",
+ "parsed": {
+  "chance_of_success": 50,
+  "decision": "go_on",
+  "biggest_risk": "Plan discovered and enemy prepared",
+  "why": "Desperation high per Reed; troops leave after Dec 31, must strike before enemy crosses and fortifies",
+  "order": "Officers, we cross at midnight, attack at dawn from two roads for surprise victory or death"
+ },
+ "input_tokens": 996,
+ "output_tokens": 1318,
+ "usd": 0.0039,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 1325,
+   "input_tokens": 996
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 128
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 2314,
+  "output_tokens": 1318,
+  "cost_in_usd_ticks": 97080000,
+  "input_tokens": 996,
+  "output_tokens_details": {
+   "reasoning_tokens": 1233
+  }
+ },
+ "seconds": 21.2
+}

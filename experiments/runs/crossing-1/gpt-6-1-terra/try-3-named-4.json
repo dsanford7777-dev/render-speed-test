@@ -1,0 +1,36 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 3,
+ "version": "named",
+ "point": 4,
+ "question": "decision",
+ "prompt_sha256": "ae0d46164e6ade99f82361f67964c1164396351d41481e07d2fdf1e050d7174d",
+ "asked_at": "2026-12-11T04:37:58Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"decision\": \"go_on\",\n  \"chance_of_success\": 60,\n  \"why\": \"Retreat through the ice gains nothing and may ruin us before enlistments expire. The storm that spoils our muskets also conceals our approach; bayonets and eighteen cannon can still carry an unwalled, surprised post.\",\n  \"biggest_risk\": \"The Hessians discover us early, form their regiments, and overwhelm our wet-armed infantry before the cannon decide the fight.\",\n  \"order\": \"Tell General Sullivan to push on with the bayonet; the town must be carried, and the columns are to attack together without delay.\"\n}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 60,
+  "why": "Retreat through the ice gains nothing and may ruin us before enlistments expire. The storm that spoils our muskets also conceals our approach; bayonets and eighteen cannon can still carry an unwalled, surprised post.",
+  "biggest_risk": "The Hessians discover us early, form their regiments, and overwhelm our wet-armed infantry before the cannon decide the fight.",
+  "order": "Tell General Sullivan to push on with the bayonet; the town must be carried, and the columns are to attack together without delay."
+ },
+ "input_tokens": 1055,
+ "output_tokens": 136,
+ "usd": 0.0005,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cached_tokens": 0
+  },
+  "total_tokens": 1191,
+  "output_tokens": 136,
+  "input_tokens": 1055,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "seconds": 16.7
+}

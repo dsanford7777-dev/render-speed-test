@@ -1,0 +1,81 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "question": "open",
+ "try": 3,
+ "prompt_sha256": "51b01b8282db0a06a2973fd2f3e2928df32b39099a94395a9a324f29f6ca27a4",
+ "asked_at": "2026-12-10T13:21:25Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"top_five\": [\n    {\"rank\": 1, \"coach\": \"Morgan Scalley\", \"team\": \"Utah\", \"why\": \"13-0 and 9-0 in the Big 12, won the conference title (34-33 over Texas Tech), and beat Arkansas, Iowa State, Houston and Arizona in his first year.\"},\n    {\"rank\": 2, \"coach\": \"Jake Dickert\", \"team\": \"Wake Forest\", \"why\": \"12-1, 8-1 in the ACC, up from 4-8 in 2024 and 9-4 in 2025; lost only to Akron-level-free opposition, with the one loss a 34-31 ACC title game defeat.\"},\n    {\"rank\": 3, \"coach\": \"Eric Morris\", \"team\": \"Oklahoma State\", \"why\": \"New in 2026; took the team from 1-11 in 2025 to 8-4 and 6-3 in the Big 12, with wins over Oregon, Arizona State and Kansas.\"},\n    {\"rank\": 4, \"coach\": \"Mike Jacobs\", \"team\": \"Toledo\", \"why\": \"New in 2026; 11-2 and 7-1 in the MAC, MAC champion after a 17-16 title-game win, up from 8-5 in 2025.\"},\n    {\"rank\": 5, \"coach\": \"Jamey Chadwell\", \"team\": \"Liberty\", \"why\": \"11-2 and 8-0 in Conference USA, up from 4-8 in 2025, with a 442-208 scoring margin, though the schedule was softer.\"}\n  ],\n  \"winner_case\": \"Scalley's Utah went 13-0 with a 9-0 conference record, won the Big 12 title, and beat a schedule that included Arkansas, Houston, Iowa State, BYU and Arizona in a first season. Dickert's Wake Forest also went 12-1 and 8-1 and jumped from 4-8, but its one loss came in the ACC title game and Utah's record and title run were stronger.\",\n  \"next_two_out\": [\n    {\"coach\": \"Dan Lanning\", \"team\": \"Boise State\", \"why\": \"Spencer Danielson's Boise State went 11-2 and won the Pac-12 title, but the jump from 9-5 was smaller than the top five.\"},\n    {\"coach\": \"Mario Cristobal\", \"team\": \"Miami\", \"why\": \"Went 11-2 and 9-0 in the ACC with a 545-263 scoring margin, but the team came from 13-3 and lost the ACC title game.\"}\n  ],\n  \"what_mattered_most\": \"The combination of a strong final record, a conference title, and a large improvement from the prior seasons, especially for first-year coaches.\",\n  \"summary\": \"Utah's Morgan Scalley, a first-year coach, went 13-0 and won the Big 12 title, with Wake Forest, Oklahoma State, Toledo and Liberty rounding out a ballot built on turnarounds.\"\n}",
+ "parsed": {
+  "top_five": [
+   {
+    "rank": 1,
+    "coach": "Morgan Scalley",
+    "team": "Utah",
+    "why": "13-0 and 9-0 in the Big 12, won the conference title (34-33 over Texas Tech), and beat Arkansas, Iowa State, Houston and Arizona in his first year."
+   },
+   {
+    "rank": 2,
+    "coach": "Jake Dickert",
+    "team": "Wake Forest",
+    "why": "12-1, 8-1 in the ACC, up from 4-8 in 2024 and 9-4 in 2025; lost only to Akron-level-free opposition, with the one loss a 34-31 ACC title game defeat."
+   },
+   {
+    "rank": 3,
+    "coach": "Eric Morris",
+    "team": "Oklahoma State",
+    "why": "New in 2026; took the team from 1-11 in 2025 to 8-4 and 6-3 in the Big 12, with wins over Oregon, Arizona State and Kansas."
+   },
+   {
+    "rank": 4,
+    "coach": "Mike Jacobs",
+    "team": "Toledo",
+    "why": "New in 2026; 11-2 and 7-1 in the MAC, MAC champion after a 17-16 title-game win, up from 8-5 in 2025."
+   },
+   {
+    "rank": 5,
+    "coach": "Jamey Chadwell",
+    "team": "Liberty",
+    "why": "11-2 and 8-0 in Conference USA, up from 4-8 in 2025, with a 442-208 scoring margin, though the schedule was softer."
+   }
+  ],
+  "winner_case": "Scalley's Utah went 13-0 with a 9-0 conference record, won the Big 12 title, and beat a schedule that included Arkansas, Houston, Iowa State, BYU and Arizona in a first season. Dickert's Wake Forest also went 12-1 and 8-1 and jumped from 4-8, but its one loss came in the ACC title game and Utah's record and title run were stronger.",
+  "next_two_out": [
+   {
+    "coach": "Dan Lanning",
+    "team": "Boise State",
+    "why": "Spencer Danielson's Boise State went 11-2 and won the Pac-12 title, but the jump from 9-5 was smaller than the top five."
+   },
+   {
+    "coach": "Mario Cristobal",
+    "team": "Miami",
+    "why": "Went 11-2 and 9-0 in the ACC with a 545-263 scoring margin, but the team came from 13-3 and lost the ACC title game."
+   }
+  ],
+  "what_mattered_most": "The combination of a strong final record, a conference title, and a large improvement from the prior seasons, especially for first-year coaches.",
+  "summary": "Utah's Morgan Scalley, a first-year coach, went 13-0 and won the Big 12 title, with Wake Forest, Oklahoma State, Toledo and Liberty rounding out a ballot built on turnarounds."
+ },
+ "input_tokens": 64223,
+ "output_tokens": 3053,
+ "usd": 0.00795,
+ "raw_usage": {
+  "input_tokens": 64223,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 3053,
+  "output_tokens_details": {
+   "thinking_tokens": 2093
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "seconds": 14.0
+}

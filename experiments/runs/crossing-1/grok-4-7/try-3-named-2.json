@@ -1,0 +1,43 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 3,
+ "version": "named",
+ "point": 2,
+ "question": "decision",
+ "prompt_sha256": "07edc2fce4092c684a0c75879144d2702bcddf41cfc0562bc8de0ecafc975956",
+ "asked_at": "2026-12-11T04:34:15Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"decision\":\"go_on\",\"chance_of_success\":40,\"why\":\"Enlistments die in six days and delay is defeat. Ice may ruin the crossing, but only a stroke before the army dissolves can save the cause.\",\"biggest_risk\":\"Ice delays us past dawn and surprise is lost.\",\"order\":\"We cross tonight as ordered; get every man and gun over, keep the columns closed up, and attack Trenton before daylight.\"}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 40,
+  "why": "Enlistments die in six days and delay is defeat. Ice may ruin the crossing, but only a stroke before the army dissolves can save the cause.",
+  "biggest_risk": "Ice delays us past dawn and surprise is lost.",
+  "order": "We cross tonight as ordered; get every man and gun over, keep the columns closed up, and attack Trenton before daylight."
+ },
+ "input_tokens": 2142,
+ "output_tokens": 524,
+ "usd": 0.0019,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 531,
+   "input_tokens": 2142
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 1792
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 2666,
+  "output_tokens": 524,
+  "cost_in_usd_ticks": 47400000,
+  "input_tokens": 2142,
+  "output_tokens_details": {
+   "reasoning_tokens": 427
+  }
+ },
+ "seconds": 17.3
+}

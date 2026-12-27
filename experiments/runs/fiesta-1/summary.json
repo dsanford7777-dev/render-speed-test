@@ -1,0 +1,145 @@
+{
+ "experiment": "fiesta-bowl",
+ "format": "fiesta",
+ "season": "fiesta-2026",
+ "seed": "1230",
+ "max_usd": 5.0,
+ "dry_run": false,
+ "rules_version": "1",
+ "engine_sha256": "161609d49934770b3dcd1128e1ab9367fd5861280ab54e7408609c3549fe0da6",
+ "teams_sha256": "a8b42930fc7cb54a289d411bf20a093bf4b583a6c74d12049392e38581bf3b9b",
+ "prompt_sha256": "1c4625242b714dd83f049a734f8809a4614f68740da047e43b9a428a44e8b6ce",
+ "kie_wait_minutes": 5.0,
+ "teams": [
+  "2026 Utah",
+  "2026 Miami"
+ ],
+ "ratings_cutoff": {
+  "fetched": "2026-12-11T03:59Z",
+  "games_through": "2026-12-05",
+  "text": "every game through the conference championship games of December 5 2026; no playoff or bowl game"
+ },
+ "baseline_chart_coaches": {
+  "what": "Chart coaches on both sides, no AI. Built by fiesta.py.",
+  "games": 2000,
+  "teams": [
+   "2026 Utah",
+   "2026 Miami"
+  ],
+  "wins": [
+   766,
+   1234
+  ],
+  "average_score": [
+   29.4,
+   33.8
+  ]
+ },
+ "coaches": {
+  "game-1": {
+   "2026 Utah": "claude-haiku-5-5",
+   "2026 Miami": "gpt-6-1-terra"
+  },
+  "game-2": {
+   "2026 Utah": "gpt-6-1-terra",
+   "2026 Miami": "grok-4-7"
+  },
+  "game-3": {
+   "2026 Utah": "grok-4-7",
+   "2026 Miami": "gemini-4-hydrogen"
+  },
+  "game-4": {
+   "2026 Utah": "gemini-4-hydrogen",
+   "2026 Miami": "claude-haiku-5-5"
+  }
+ },
+ "completed": true,
+ "usd_total": 0.8515,
+ "model_calls": 258,
+ "max_tokens": 6000,
+ "unusable_answers": {},
+ "games": {
+  "game-1": {
+   "coaches": {
+    "2026 Utah": "claude-haiku-5-5",
+    "2026 Miami": "gpt-6-1-terra"
+   },
+   "score": {
+    "2026 Utah": 18,
+    "2026 Miami": 38
+   },
+   "winner": "2026 Miami",
+   "winner_coach": "gpt-6-1-terra",
+   "overtimes": 0,
+   "decisions": 61,
+   "chart_coach_calls": 0
+  },
+  "game-2": {
+   "coaches": {
+    "2026 Utah": "gpt-6-1-terra",
+    "2026 Miami": "grok-4-7"
+   },
+   "score": {
+    "2026 Utah": 37,
+    "2026 Miami": 41
+   },
+   "winner": "2026 Miami",
+   "winner_coach": "grok-4-7",
+   "overtimes": 0,
+   "decisions": 75,
+   "chart_coach_calls": 0
+  },
+  "game-3": {
+   "coaches": {
+    "2026 Utah": "grok-4-7",
+    "2026 Miami": "gemini-4-hydrogen"
+   },
+   "score": {
+    "2026 Utah": 45,
+    "2026 Miami": 28
+   },
+   "winner": "2026 Utah",
+   "winner_coach": "grok-4-7",
+   "overtimes": 0,
+   "decisions": 57,
+   "chart_coach_calls": 0
+  },
+  "game-4": {
+   "coaches": {
+    "2026 Utah": "gemini-4-hydrogen",
+    "2026 Miami": "claude-haiku-5-5"
+   },
+   "score": {
+    "2026 Utah": 35,
+    "2026 Miami": 41
+   },
+   "winner": "2026 Miami",
+   "winner_coach": "claude-haiku-5-5",
+   "overtimes": 0,
+   "decisions": 65,
+   "chart_coach_calls": 0
+  }
+ },
+ "by_model": {
+  "claude-haiku-5-5": {
+   "2026 Utah": "18-38 (lost)",
+   "2026 Miami": "41-35 (won)"
+  },
+  "gpt-6-1-terra": {
+   "2026 Miami": "38-18 (won)",
+   "2026 Utah": "37-41 (lost)"
+  },
+  "grok-4-7": {
+   "2026 Miami": "41-37 (won)",
+   "2026 Utah": "45-28 (won)"
+  },
+  "gemini-4-hydrogen": {
+   "2026 Miami": "28-45 (lost)",
+   "2026 Utah": "35-41 (lost)"
+  }
+ },
+ "wins": {
+  "2026 Utah": 1,
+  "2026 Miami": 3
+ }
+}

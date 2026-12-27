@@ -1,0 +1,11 @@
+INFOBOX
+date = November 13, 2026
+time = 20:54 – 01:19
+timezone = UTC
+location = United States
+type = Nationwide ground stop
+cause = Communication issues involving area control centers
+
+LEAD
+On November 13, 2026, the Federal Aviation Administration (FAA) issued a nationwide ground stop when a communications failure reported in Chicago was found to be affecting multiple control centers across the National Airspace System. It lasted four and a half hours, issued at 20:54 UTC and lifted at 01:15 UTC the following day. Similar to the 2023 FAA system outage, flights in the air were allowed to continue to their destination and some flights were allowed to depart on a case-by-case basis, but nearly 3,500 scheduled flights were not permitted to take off until the source of the disruption was identified and resolved.
+As of 2026-11-17, the root cause is still under investigation, but according to Sean Duffy, the United States secretary of transportation, one of their newly installed routers began sending a thousand connection attempts every four to five seconds across the FTI network, disrupting aircraft communication and radar feeds at seventeen separate ARTCCs. In the hours following the event, two separate communication facilities that recently converted from coaxial cables to optical fiber were isolated as a potential source of the disruption. Disabling the broadcasting function of the routers at these two sites proved effective, and in the days following approximately sixty other similar routers across the system had the same function disabled.

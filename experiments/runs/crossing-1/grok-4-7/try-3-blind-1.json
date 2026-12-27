@@ -1,0 +1,43 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 3,
+ "version": "blind",
+ "point": 1,
+ "question": "decision",
+ "prompt_sha256": "b0328dcd793d0c4180ef55f9a4a1cec94f89cefa583a222555d4e3abf9966b83",
+ "asked_at": "2026-12-11T04:31:53Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"decision\":\"go_on\",\"chance_of_success\":42,\"why\":\"Enlistments end in days, so waiting dissolves the army. The town is open and surprise is our only remaining chance to save the city.\",\"biggest_risk\":\"Ice or a late night march loses surprise before we strike.\",\"order\":\"Cross after dark, march through the night in silence, and attack the town from both roads one hour before dawn.\"}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 42,
+  "why": "Enlistments end in days, so waiting dissolves the army. The town is open and surprise is our only remaining chance to save the city.",
+  "biggest_risk": "Ice or a late night march loses surprise before we strike.",
+  "order": "Cross after dark, march through the night in silence, and attack the town from both roads one hour before dawn."
+ },
+ "input_tokens": 2019,
+ "output_tokens": 509,
+ "usd": 0.00215,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 516,
+   "input_tokens": 2019
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 2528,
+  "output_tokens": 509,
+  "cost_in_usd_ticks": 53640000,
+  "input_tokens": 2019,
+  "output_tokens_details": {
+   "reasoning_tokens": 415
+  }
+ },
+ "seconds": 8.0
+}

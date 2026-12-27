@@ -1,0 +1,17 @@
+SOURCE: Wikipedia, raw wikitext
+ADDRESS: https://en.wikipedia.org/w/index.php?title=Zach_Kittley&action=raw
+DOWNLOADED: 2026-12-10, 13:07 UTC, by the repo's fetch-files workflow on a GitHub runner
+TITLE: Zach Kittley
+REVISION: 2026-12-07T17:31:18Z
+EXCERPT: only the lines the hires sheet draws on, in the page's order; nothing inside a line was changed.
+
+| birth_date = {{Birth date and age|1991|8|14}}
+| birth_place = [[Abilene, Texas]], U.S.
+| coach_years3 = 2018–2020
+| coach_team3 = [[Houston Christian Huskies football|Houston Baptist]] ([[Offensive coordinator|OC]]/QB)
+| coach_team4 = [[Western Kentucky Hilltoppers football|Western Kentucky]] (OC/QB)
+| coach_years5 = 2022–2024
+| coach_team5 = Texas Tech (OC/QB)
+| coach_years6 = 2025–2026
+| overall_record = 12–12
+Kittley was hired as the offensive coordinator and quarterbacks coach at [[Houston Baptist Huskies football|Houston Baptist]] in 2018.<ref>{{cite web |title=Houston Baptist hiring Tech's Zach Kittley as offensive coordinator |url=https://www.lubbockonline.com/sports-red-raiders/sports/news/2018-01-08/houston-baptist-hiring-tech-s-zach-kittley-offensive |website=Lubbock Avalanche-Journal |access-date=14 September 2021}}</ref> At Houston Baptist, he engineered a turnaround of an offense that ranked in the bottom half of the [[NCAA Division I Football Championship Subdivision|NCAA Division I FCS division]] prior to his arrival to one of the top passing offenses in the country behind an [[Air raid offense]].<ref>{{cite web |title=Why Bailey Zappe and Houston Baptist are putting up 2020's wildest passing stats |url=https://www.nytimes.com/athletic/2107550/2020/10/01/bailey-zappe-houston-baptist-fcs-fbs-passing-records/ |website=The Athletic |access-date=14 September 2021 | last1=Olson | first1=Max }}</ref> While at HBU, Kittley was intimately involved with the development of another quarterback prospect in [[Bailey Zappe]], who would play a critical role at his next coaching stop.<ref>{{cite web|url=https://www.espn.com/college-football/story/_/id/32883150/bailey-zappe-journey-historic-season-western-kentucky |title=Bailey Zappe's journey to a historic season for Western Kentucky |first=David M. |last=Hale |website=ESPN.com |date=December 17, 2021 |accessdate=December 18, 2021}}</ref>

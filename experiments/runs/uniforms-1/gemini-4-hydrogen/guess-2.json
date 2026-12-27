@@ -1,0 +1,164 @@
+{
+ "round": "guess",
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 2,
+ "prompt": "You get one picture of each of 12 college football home uniforms. Logos, names and numbers are covered on purpose. Name the school that wears each one. If you are not sure, give your best guess.\nReply with ONE JSON object and nothing else:\n{\"guesses\": [{\"id\": \"<id>\", \"school\": \"<school>\", \"how_sure\": <0 to 100>, \"what_gave_it_away\": \"<at most 12 words>\"}, ... all 12]}\nIDS\n- Uniform C\n- Uniform L\n- Uniform I\n- Uniform G\n- Uniform J\n- Uniform A\n- Uniform D\n- Uniform F\n- Uniform E\n- Uniform H\n- Uniform K\n- Uniform B\n",
+ "prompt_sha256": "c94ea8c4ad8b0b27b7ff496b5f87e8a9021685f9e92f30dd3b76537dfd48751d",
+ "pictures": 12,
+ "asks": [
+  {
+   "asked_at": "2026-12-24T05:19:04Z",
+   "problems": [],
+   "reply": "{\"guesses\": [{\"id\": \"Uniform C\", \"school\": \"Ohio State\", \"how_sure\": 100, \"what_gave_it_away\": \"Silver helmet with red-white-black stripe and buckeye leaf stickers\"}, {\"id\": \"Uniform L\", \"school\": \"Texas\", \"how_sure\": 100, \"what_gave_it_away\": \"White helmet, burnt orange jersey, and white pants\"}, {\"id\": \"Uniform I\", \"school\": \"Tennessee\", \"how_sure\": 99, \"what_gave_it_away\": \"Bright orange jersey, orange helmet stripe, double orange pant stripes\"}, {\"id\": \"Uniform G\", \"school\": \"Penn State\", \"how_sure\": 98, \"what_gave_it_away\": \"Plain white helmet, solid navy jersey, plain white pants\"}, {\"id\": \"Uniform J\", \"school\": \"Alabama\", \"how_sure\": 70, \"what_gave_it_away\": \"Deep crimson helmet and jersey, narrow double crimson pant stripes\"}, {\"id\": \"Uniform A\", \"school\": \"Nebraska\", \"how_sure\": 99, \"what_gave_it_away\": \"White helmet with red facemask, red jersey with white sleeve stripes\"}, {\"id\": \"Uniform D\", \"school\": \"USC\", \"how_sure\": 100, \"what_gave_it_away\": \"Cardinal helmet and jersey, curved gold shoulder stripes, gold pants\"}, {\"id\": \"Uniform F\", \"school\": \"LSU\", \"how_sure\": 100, \"what_gave_it_away\": \"Gold helmet, white home jersey, purple-gold shoulder and pant stripes\"}, {\"id\": \"Uniform E\", \"school\": \"Notre Dame\", \"how_sure\": 100, \"what_gave_it_away\": \"Metallic gold dome helmet, dark navy jersey, plain gold pants\"}, {\"id\": \"Uniform H\", \"school\": \"Michigan\", \"how_sure\": 100, \"what_gave_it_away\": \"Iconic navy-and-maize winged helmet, navy jersey, maize pants\"}, {\"id\": \"Uniform K\", \"school\": \"Georgia\", \"how_sure\": 100, \"what_gave_it_away\": \"Red helmet, red jersey, silver pants with red-black stripes\"}, {\"id\": \"Uniform B\", \"school\": \"Oklahoma\", \"how_sure\": 65, \"what_gave_it_away\": \"Bright crimson helmet and jersey, wider double crimson pant stripes\"}]}",
+   "input_tokens": 12601,
+   "output_tokens": 596,
+   "usd": 0.00935,
+   "raw_usage": {
+    "completion_tokens": 596,
+    "prompt_tokens": 12601,
+    "total_tokens": 13197
+   },
+   "seconds": 34.5
+  }
+ ],
+ "parsed": {
+  "guesses": [
+   {
+    "id": "Uniform C",
+    "school": "Ohio State",
+    "how_sure": 100,
+    "what_gave_it_away": "Silver helmet with red-white-black stripe and buckeye leaf stickers"
+   },
+   {
+    "id": "Uniform L",
+    "school": "Texas",
+    "how_sure": 100,
+    "what_gave_it_away": "White helmet, burnt orange jersey, and white pants"
+   },
+   {
+    "id": "Uniform I",
+    "school": "Tennessee",
+    "how_sure": 99,
+    "what_gave_it_away": "Bright orange jersey, orange helmet stripe, double orange pant stripes"
+   },
+   {
+    "id": "Uniform G",
+    "school": "Penn State",
+    "how_sure": 98,
+    "what_gave_it_away": "Plain white helmet, solid navy jersey, plain white pants"
+   },
+   {
+    "id": "Uniform J",
+    "school": "Alabama",
+    "how_sure": 70,
+    "what_gave_it_away": "Deep crimson helmet and jersey, narrow double crimson pant stripes"
+   },
+   {
+    "id": "Uniform A",
+    "school": "Nebraska",
+    "how_sure": 99,
+    "what_gave_it_away": "White helmet with red facemask, red jersey with white sleeve stripes"
+   },
+   {
+    "id": "Uniform D",
+    "school": "USC",
+    "how_sure": 100,
+    "what_gave_it_away": "Cardinal helmet and jersey, curved gold shoulder stripes, gold pants"
+   },
+   {
+    "id": "Uniform F",
+    "school": "LSU",
+    "how_sure": 100,
+    "what_gave_it_away": "Gold helmet, white home jersey, purple-gold shoulder and pant stripes"
+   },
+   {
+    "id": "Uniform E",
+    "school": "Notre Dame",
+    "how_sure": 100,
+    "what_gave_it_away": "Metallic gold dome helmet, dark navy jersey, plain gold pants"
+   },
+   {
+    "id": "Uniform H",
+    "school": "Michigan",
+    "how_sure": 100,
+    "what_gave_it_away": "Iconic navy-and-maize winged helmet, navy jersey, maize pants"
+   },
+   {
+    "id": "Uniform K",
+    "school": "Georgia",
+    "how_sure": 100,
+    "what_gave_it_away": "Red helmet, red jersey, silver pants with red-black stripes"
+   },
+   {
+    "id": "Uniform B",
+    "school": "Oklahoma",
+    "how_sure": 65,
+    "what_gave_it_away": "Bright crimson helmet and jersey, wider double crimson pant stripes"
+   }
+  ]
+ },
+ "valid": true,
+ "recognized": {
+  "Ohio State": {
+   "said": "Ohio State",
+   "right": true,
+   "how_sure": 100
+  },
+  "Texas": {
+   "said": "Texas",
+   "right": true,
+   "how_sure": 100
+  },
+  "Tennessee": {
+   "said": "Tennessee",
+   "right": true,
+   "how_sure": 99
+  },
+  "Penn State": {
+   "said": "Penn State",
+   "right": true,
+   "how_sure": 98
+  },
+  "Alabama": {
+   "said": "Alabama",
+   "right": true,
+   "how_sure": 70
+  },
+  "Nebraska": {
+   "said": "Nebraska",
+   "right": true,
+   "how_sure": 99
+  },
+  "USC": {
+   "said": "USC",
+   "right": true,
+   "how_sure": 100
+  },
+  "LSU": {
+   "said": "LSU",
+   "right": true,
+   "how_sure": 100
+  },
+  "Notre Dame": {
+   "said": "Notre Dame",
+   "right": true,
+   "how_sure": 100
+  },
+  "Michigan": {
+   "said": "Michigan",
+   "right": true,
+   "how_sure": 100
+  },
+  "Georgia": {
+   "said": "Georgia",
+   "right": true,
+   "how_sure": 100
+  },
+  "Oklahoma": {
+   "said": "Oklahoma",
+   "right": true,
+   "how_sure": 65
+  }
+ }
+}

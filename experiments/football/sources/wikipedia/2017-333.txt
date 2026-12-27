@@ -1,0 +1,2676 @@
+{{short description|American college football season}}
+{{Use American English|date=January 2018}}
+{{Use mdy dates|date=February 2024}}
+{{Infobox NCAA team season
+|year = 2017
+|team = Alabama Crimson Tide
+|sport=football
+|logo = Alabama Crimson Tide logo.svg
+|logo_size = 130px
+|logo_alt = Alabama Crimson
+|record = 13–1
+|conf_record = 7–1
+|conference = Southeastern Conference
+|division = Western Division
+|short_conf = SEC
+|CoachRank = 1
+|APRank = 1
+|head_coach = [[Nick Saban]]
+|hc_year= 11th
+|off_coach = [[Brian Daboll]]
+|oc_year=  1st
+|cooff_coach1 = [[Mike Locksley]]
+|cooc1_year = 1st
+|def_coach = [[Jeremy Pruitt]]
+|dc_year= 2nd
+|codef_coach1 = [[Tosh Lupoi]]
+|codc1_year = 1st
+|off_scheme = [[Multiple offense|Multiple]]
+|def_scheme = [[3–4 defense|3–4]]
+|captain = [[Minkah Fitzpatrick]]
+|captain2 = [[Rashaan Evans]]
+|captain3 = [[Shaun Dion Hamilton]]
+|captain4 = [[Bradley Bozeman]]
+|stadium = [[Bryant–Denny Stadium]]
+|champion= Consensus national champion<br>SEC Western Division co-champion<br>Sugar Bowl champion
+|bowl = [[2018 Sugar Bowl|Sugar Bowl]] (CFP Semifinal)
+|bowl_result = <br>{{Tooltip|W|Won}} 24–6 vs. [[2017 Clemson Tigers football team|Clemson]]<br>[[2018 College Football Playoff National Championship|CFP National Championship]]<br/> {{Tooltip|W|Won}} 26–23 <sup>{{Abbr|OT|Overtime}}</sup> vs. [[2017 Georgia Bulldogs football team|Georgia]]
+| uniform = [[File:Alabama_crimson_football_uniform.png|200px]]
+}}
+{{2017 SEC football standings}}
+The '''2017 Alabama Crimson Tide football team''' represented the [[University of Alabama]] during the [[2017 NCAA Division I FBS football season]]. This season marked the Crimson Tide's 123rd overall season, its 84th as a member of the [[Southeastern Conference]] (SEC) and its 26th within the SEC [[Southeastern Conference#Current members|Western Division]]. They played their home games at [[Bryant–Denny Stadium]] in [[Tuscaloosa, Alabama]] and were led by eleventh-year head coach [[Nick Saban]].
+
+Alabama ended the season as [[College football national championships in NCAA Division I FBS|national champions]] by winning their second [[College Football Playoff]] national championship. This was their 17th claimed national title in school history and fifth under head coach Nick Saban.
+
+Alabama, coming off a national title game loss to [[2016 Clemson Tigers football team|Clemson]] in [[2016 Alabama Crimson Tide football team|2016]], began the year ranked first in the [[AP Poll]]. The team opened the year with a victory over then-No. 3 [[2017 Florida State Seminoles football team|Florida State]] in the [[Chick-fil-A Kickoff Game]], which was the highest ranked season-opening match-up in the history of the AP Poll.<ref>{{cite web|url=https://www.washingtonpost.com/news/early-lead/wp/2017/08/31/college-football-week-1-theres-no-better-kickoff-than-alabama-florida-state/|title=College football Week 1 TV schedule: Alabama vs. Florida State is a pretty, pretty good kickoff|date=September 2, 2017|first=Matt|last=Bonesteel|newspaper=Washington Post}}</ref> Alabama won their first 11 games convincingly, but fell on the road to rival [[2017 Auburn Tigers football team|Auburn]] in the regular season finale, and since the two teams were tied atop the SEC West Division at 7–1, Auburn advanced to the [[2017 SEC Championship Game]] on the head-to-head tiebreaker. Alabama fell to number six in the rankings leading up to conference championship weekend. In the final [[2017 NCAA Division I FBS football rankings|College Football Playoff rankings]] of the year, 11–1 Alabama rose to number four after sitting idle, ahead of 12–1 [[2017 Wisconsin Badgers football team|Wisconsin]], 11–2 [[Big Ten Conference]] champion [[2017 Ohio State Buckeyes football team|Ohio State]] and 12–0 [[American Athletic Conference]] champion [[2017 UCF Knights football team|UCF]]. This earned Alabama a place in the national semi-final to be played at the [[2018 Sugar Bowl|Sugar Bowl]] against first-seeded [[2017 Clemson Tigers football team|Clemson]], the third consecutive playoff meeting between the two schools. Alabama won by a score of 24–6 and advanced to the [[2018 College Football Playoff National Championship]] against SEC champion [[2017 Georgia Bulldogs football team|Georgia]]. The Crimson Tide pulled off an overtime victory to win the game 26–23 and the national title.
+
+Alabama's offense was led by sophomore quarterback [[Jalen Hurts]], who finished with 2,081 passing yards, 17 passing touchdowns and just one interception. He added 855 rushing yards and 8 rushing touchdowns on the ground. Freshman quarterback [[Tua Tagovailoa]] served as the backup and was named game MVP of the national championship game after Hurts was benched at halftime. Running back [[Damien Harris]] led the rushing attack with exactly 1,000 rushing yards and 11 touchdowns on the year. Wide receiver [[Calvin Ridley]] and offensive tackle [[Jonah Williams (offensive lineman)|Jonah Williams]] were named [[2017 All-SEC football team|first-team All-SEC]]. The Crimson Tide defense, which led the country in scoring and yards allowed, was led by [[2017 College Football All-America Team|consensus first-team All-American]] and [[Chuck Bednarik Award]]-winning safety [[Minkah Fitzpatrick]]. He was joined on the All-SEC team by defensive tackles [[Daron Payne]] and [[Raekwon Davis]], linebacker [[Rashaan Evans]], and safety [[Ronnie Harrison]].
+
+==Offseason==
+===Departures===
+The Crimson Tide lost twenty-three senior football players to graduation, another four players to the NFL Draft, and four more players from the 2016 team due to various other reasons.{{citation needed|date=June 2019}}
+
+{| class="wikitable sortable collapsible collapsed"
+! colspan="8" |Offseason departures
+|-
+! Name !! Number !! Pos. !! Height !! Weight !! Year !! Hometown !! class="unsortable" | Notes
+|-
+| [[Jonathan Allen]] || #93 || DE || 6'3 || 291  || Senior || [[Leesburg, Virginia|Leesburg, VA]] || Graduated
+|-
+| [[Ryan Anderson (linebacker)|Ryan Anderson]] || #22 || LB || 6'2 || 253 || RS Senior  || [[Daphne, Alabama|Daphne, AL]] || Graduated
+|-
+| [[O. J. Howard]] || #88 || TE || 6'6 || 251 || Senior || [[Prattville, Alabama|Prattville, AL]] || Graduated
+|-
+| Truett Harris || #86 || TE || 6'3 || 235 || Senior || [[Brentwood, Tennessee|Brentwood, TN]] || Graduated
+|-
+| Brandon Moore || #17 || OL || 6'0 || 248 || Senior || [[Cincinnati, Ohio|Cincinnati, OH]] || Graduated
+|-
+| Will Davis || #62 || OL || 6'5 || 315 || Senior || [[Letohatchee, Alabama|Letohatchee, AL]] || Graduated
+|-
+| [[Tim Williams (American football)|Tim Williams]] || #56 || LB || 6'4 || 252 || Senior || [[Baton Rouge, Louisiana|Baton Rouge, LA]] || Graduated
+|-
+| Jake Long || #51 || OL || 5'9 || 228 || Senior || [[Vestavia Hills, Alabama|Vestavia Hills, AL]] || Graduated
+|-
+| Derrick Garnett || #46 || LB || 6'1 || 240 || Senior || [[Tuscaloosa, Alabama|Tuscaloosa, AL]] || Graduated
+|-
+| Bo Grant || #45 || DB || 6'2 || 195 || Senior || [[Valley, Alabama|Valley, AL]] || Graduated
+|-
+| Blaine Anderson || #41 || DB || 5'10 || 187 || Senior || [[Charlotte, North Carolina|Charlotte, NC]] || Graduated
+|-
+| Nate Staskelunas || #34 || DB || 6'3 || 207 || Senior || [[Greenville, North Carolina|Greenville, NC]] || Graduated
+|-
+| [[Gehrig Dieter]] || #19 || WR || 6'3 || 207 || GS Senior || [[South Bend, Indiana|South Bend, IN]] || Graduated
+|-
+| [[Reuben Foster]] || #10 || LB || 6'1 || 240 || Senior || [[Auburn, Alabama|Auburn, AL]] || Graduated
+|-
+| [[Eddie Jackson (safety)|Eddie Jackson]] || #4 || DB || 6'0  || 194 || Senior || [[Lauderdale Lakes, Florida|Lauderdale Lakes, FL]] || Graduated
+|-
+| [[Blake Barnett]] || #8 || QB || 6'5 || 211 || RS Freshman || [[Corona, California|Corona, CA]] || Transferred to [[Arizona State Sun Devils football|Arizona State]]
+|-
+| [[Cole Mazza]] || #55 || LS || 6'2 || 235 || Senior || [[Bakersfield, California|Bakersfield, CA]] || Graduated
+|-
+| Dakota Ball || #44 || DL || 6'3 || 268 || RS Senior || [[Lindale, Georgia|Lindale, GA]] || Graduated
+|-
+| Alphonse Taylor || #50 || OL || 6'5 || 307 || RS Senior || [[Mobile, Alabama|Mobile, AL]] || Graduated
+|-
+| [[Dalvin Tomlinson]] || #54 || DL || 6'3 || 305 || RS Senior || [[McDonough, Georgia|McDonough, GA]] || Graduated
+|-
+| Korren Kirven || #78 || OL || 6'4 || 311 || RS Senior || [[Lynchburg, Virginia|Lynchburg, VA]] || Graduated
+|-
+| [[Brandon Greene]] || #89 || TE || 6'5 || 295 || RS Senior || [[Ellenwood, Georgia|Ellenwood, GA]] || Graduated
+|-
+| [[Adam Griffith (American football)|Adam Griffith]] || #99 || PK || 5'10 || 191 || RS Senior || [[Calhoun, Georgia|Calhoun, GA]] || Graduated
+|-
+| [[ArDarius Stewart]] || #13 || WR || 6'1 || 204 || RS Junior || [[Fultondale, Alabama|Fultondale, AL]] || Declared for the [[2017 NFL draft]]
+|-
+| [[Marlon Humphrey]] || #26 || DB || 6'1 || 196 || RS Sophomore || [[Hoover, Alabama|Hoover, AL]] || Declared for the [[2017 NFL draft]]
+|-
+| Cooper Bateman || #18 || QB || 6'3 || 220 || RS Junior || [[Murray, Utah|Murray, UT]] ||  Transferred to [[Utah Utes football|Utah]]
+|-
+| David Cornwell || #12 || QB || 6'5 || 228 || RS Sophomore || [[Norman, Oklahoma|Norman, OK]] || Transferred to [[Nevada Wolf Pack football|Nevada]]
+|-
+| [[Derrick Gore]] || #27 || RB || 5'11 || 210 || RS Sophomore || [[Syracuse, New York|Syracuse, NY]] || Transferred to [[Louisiana–Monroe Warhawks football|Louisiana-Monroe]]
+|-
+| [[Cam Robinson]] || #74 || OL || 6'6 || 310 || Junior || [[Monroe, Louisiana|Monroe, LA]] || Declared for the [[2017 NFL draft]]
+|-
+| Josh Palet || #11 || QB || 6'5 || 215 || Senior || [[Chula Vista, California|Chula Vista, CA]] || Graduated
+|}
+
+==Preseason==
+{{see also|American football positions|Glossary of American football|Recruiting (college athletics)}}
+
+===2017 recruiting class===
+Alabama signed 29 recruits in its 2017 recruiting class. The class was highlighted by 19 players from the "[[ESPN]] 300". Alabama signed the No.&nbsp;1 recruiting class according to ''[[Rivals.com]]'',<ref>{{cite web|url=https://sports.yahoo.com/ncaa/football/recruiting/teamrank/2017/all/all |title=Yahoo Sports: Rivals.com 2017 Team Recruiting Rankings |publisher=Sports.yahoo.com |access-date=December 4, 2015}}</ref> ''[[Scout.com]]'',<ref>{{cite web|url=http://www.scout.com/a.z?s=73&p=9&c=14&yr=2016 |title = Scout.com College Football Team Recruiting Rankings|access-date = February 4, 2016|website= Scout}}</ref> ''[[247Sports.com]]'',<ref>{{cite web|url=https://247sports.com/Season/2017-Football/CompositeTeamRankings |title=2017 Football Recruiting Team Rankings |publisher=247sports.com |access-date=December 4, 2015}}</ref> and ''ESPN''.<ref>{{cite web|url=https://insider.espn.com/college-sports/football/recruiting/classrankings?class=2017 |title=Football Class Rankings – ESPN |publisher=[[ESPN]] |access-date=December 4, 2015}}</ref>
+
+{{College Athlete Recruit Start|40=yes|collapse=yes|year=2017}}
+{{College Athlete Recruit Entry
+| recruit    = [[Christopher Allen (American football)|Christopher Allen]]
+| position   = #4 ILB
+| hometown   = [[Baton Rouge, Louisiana|Baton Rouge, LA]]
+| highschool = [[Southern University System|Southern University Lab School]]
+| feet   = 6
+| inches = 4
+| weight = 234
+| 40     = –
+| commitdate   = November 27, 2016
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit = Elliot Baker
+| position = #1 OT (JC)
+| hometown = [[San Francisco, California|San Francisco, CA]]
+| highschool = [[City College of San Francisco]]
+| feet = 6
+| inches = 7
+| weight = 295
+| 40     = –
+| commitdate = June 6, 2016
+| scout stars = 4
+| rivals stars = 5
+| 247 stars = 4
+| espn stars = 4
+| grayshirt =
+}}
+{{College Athlete Recruit Entry
+| recruit    = Markail Benton
+| position   = #7 OLB
+| hometown   = [[Phenix City, Alabama|Phenix City, AL]]
+| highschool = Central High School
+| feet   = 6
+| inches = 2
+| weight = 237
+| 40     = –
+| commitdate   = June 10, 2016
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = Hunter Brannon
+| position   = #12 OC
+| hometown   = [[Cullman, Alabama|Cullman, AL]]
+| highschool = [[Cullman High School|Cullman HS]]
+| feet   = 6
+| inches = 4
+| weight = 290
+| 40     = 5.86
+| commitdate   = July 23, 2016
+| scout stars  = 3
+| rivals stars = 3
+| 247 stars    = 3
+| espn stars   = 3
+}}
+{{College Athlete Recruit Entry
+| recruit = [[Isaiah Buggs]]
+| position = #1 SDE (JC)
+| hometown = [[Gilbert, Louisiana|Gilbert, LA]]
+| highschool = [[Mississippi Gulf Coast Community College|Mississippi Gulf Coast CC]]
+| feet = 6
+| inches = 4
+| weight = 280
+| 40     = –
+| commitdate = December 13, 2016
+| scout stars = 4
+| rivals stars = 5
+| 247 stars = 4
+| espn stars = 4
+| grayshirt =
+}}
+{{College Athlete Recruit Entry
+| recruit    =  [[Joseph Bulovas]]
+| position   = #6 K
+| hometown   = [[Mandeville, Louisiana|Mandeville, LA]]
+| highschool = [[Mandeville High School|Mandeville HS]] 
+| feet   = 6
+| inches = 0
+| weight = 205
+| 40     = –
+| commitdate   = January 25, 2017
+| scout stars  = 3
+| rivals stars = 3
+| 247 stars    = 3
+| espn stars   = 3
+}}
+{{College Athlete Recruit Entry
+| recruit    = VanDarius Cowan
+| position   = #4 OLB
+| hometown =  [[Palm Beach Gardens, Florida|Palm Beach Gardens, FL]]
+| highschool = [[Palm Beach Gardens Community High School|Palm Beach Gardens HS]]
+| feet   = 6
+| inches = 4
+| weight = 226
+| 40     = 4.65
+| commitdate   = April 9, 2016
+| scout stars  = 5
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit = [[Thomas Fletcher (American football)|Thomas Fletcher]]
+| position = #3 LS
+| hometown = Bradenton, FL
+| highschool = IMG Academy
+| feet = 6
+| inches = 4
+| weight = 220
+| 40     = –
+| commitdate = June 23, 2016
+| scout stars = 2
+| rivals stars = 2
+| 247 stars = 2
+| espn stars = 2
+| grayshirt =
+}}
+{{College Athlete Recruit Entry
+| recruit = [[Najee Harris]]
+| position = #1 RB
+| hometown = [[Antioch, California|Antioch, CA]]
+| highschool = [[Antioch High School|Antioch HS]]
+| feet = 6
+| inches = 3
+| weight = 226
+| 40     = –
+| commitdate = April 18, 2015
+| scout stars = 5
+| rivals stars = 5
+| 247 stars = 5
+| espn stars = 5
+| grayshirt =
+}}
+{{College Athlete Recruit Entry
+| recruit    = Kedrick James
+| position   = #12 TE
+| hometown   = [[Waco, Texas|Waco, TX]]
+| highschool =  [[La Vega High School|La Vega HS]]
+| feet   = 6
+| inches = 5
+| weight = 245
+| 40     = 5.13
+| commitdate   = February 3, 2016
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit = [[Jerry Jeudy]]
+| position = #3 WR
+| hometown = [[Deerfield Beach, Florida|Deerfield Beach, FL]]
+| highschool = [[Deerfield Beach High School|Deerfield Beach HS]]
+| feet = 6
+| inches = 1
+| weight = 180
+| 40     = –
+| commitdate = July 28, 2016
+| scout stars = 4
+| rivals stars = 5
+| 247 stars = 4
+| espn stars = 4
+| grayshirt =
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Mac Jones]]
+| position   = #18 QB-PRO
+| hometown   = [[Jacksonville, Florida|Jacksonville, FL]]
+| highschool = [[The Bolles School]]
+| feet   = 6
+| inches =3
+| weight = 180
+| 40     = 4.91
+| commitdate   = June 7, 2016
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit = [[Alex Leatherwood]] 
+| position = #1 OT
+| hometown = [[Pensacola, Florida|Pensacola, FL]]
+| highschool = [[Booker T. Washington High School (Pensacola, Florida)|Booker T. Washington HS]]
+| feet = 6
+| inches = 6
+| weight = 327
+| 40     = –
+| commitdate = June 2, 2015
+| scout stars = 5
+| rivals stars = 5
+| 247 stars = 5
+| espn stars = 5
+| grayshirt =
+}}
+{{College Athlete Recruit Entry
+| recruit    =  [[Phidarian Mathis]]
+| position   = #7 DT
+| hometown   = [[Monroe, Louisiana|Monroe, LA]]
+| highschool = [[Neville High School|Neville HS]] 
+| feet   = 6
+| inches = 4
+| weight = 287
+| 40     = –
+| commitdate   = February 1, 2017
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit = Kyriq McDonald 
+| position = #45 CB
+| hometown = [[Madison, Alabama|Madison, AL]]
+| highschool = [[James Clemens High School|James Clemens HS]]
+| feet = 5
+| inches = 10
+| weight = 190
+| 40     = –
+| commitdate = July 31, 2016
+| scout stars = 3
+| rivals stars = 4
+| 247 stars = 3
+| espn stars = 3
+| grayshirt =
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Xavier McKinney]]
+| position   = #6 S
+| hometown   = [[Roswell, Georgia|Roswell, GA]]
+| highschool = [[Roswell High School (Georgia)|Roswell HS]]
+| feet   = 6
+| inches =1
+| weight = 196
+| 40     = 4.59
+| commitdate   = January 1, 2017
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit =  [[Dylan Moses]]
+| position = #2 OLB
+| hometown = [[Bradenton, Florida|Bradenton, FL]]
+| highschool = [[IMG Academy]]
+| feet = 6
+| inches = 2
+| weight = 235
+| 40     = –
+| commitdate = October 2, 2016
+| scout stars = 5
+| rivals stars = 5
+| 247 stars = 5
+| espn stars = 5
+| grayshirt =
+}}
+{{College Athlete Recruit Entry
+| recruit    = Kendall Randolph 
+| position   = #12 OG
+| hometown   = Madison, AL
+| highschool = [[Bob Jones High School|Bob Jones HS]]
+| feet   = 6
+| inches = 5
+| weight = 285
+| 40     = –
+| commitdate   = July 31, 2016
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[LaBryan Ray]]
+| position   = #2 SDE
+| hometown   = Madison, AL
+| highschool = James Clemens HS
+| feet   = 6
+| inches = 5
+| weight = 270
+| 40     = –
+| commitdate   = February 1, 2017
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 5
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Brian Robinson Jr.]]
+| position   = #8 RB
+| hometown   = [[Tuscaloosa, Alabama|Tuscaloosa, AL]]
+| highschool = [[Hillcrest High School (Tuscaloosa, Alabama)|Hillcrest HS]]
+| feet   = 6
+| inches = 2
+| weight = 216
+| 40     = 4.62
+| commitdate   = November 9, 2015
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    =  [[Henry Ruggs]]
+| position   = #11 WR
+| hometown   = [[Montgomery, Alabama|Montgomery, AL]]
+| highschool = [[Robert E. Lee High School (Montgomery, Alabama)|Robert E. Lee HS]] 
+| feet   = 6
+| inches = 0
+| weight = 175
+| 40     = –
+| commitdate   = February 1, 2017
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit = [[Tyrell Shavers]]
+| position = #12 WR
+| hometown = [[Lewisville, Texas|Lewisville, TX]]
+| highschool = [[Lewisville High School|Lewisville HS]]
+| feet = 6
+| inches = 4
+| weight = 220
+| 40     = –
+| commitdate = June 13, 2016
+| scout stars = 4
+| rivals stars = 4
+| 247 stars = 4
+| espn stars = 4
+| grayshirt =
+}}
+{{College Athlete Recruit Entry
+| recruit    =  [[DeVonta Smith]] 
+| position   = #9 WR
+| hometown   = [[Amite, Louisiana|Amite, LA]]
+| highschool = [[Amite High School|Amite HS]] 
+| feet   = 6
+| inches = 1
+| weight = 157
+| 40     = –
+| commitdate   = February 1, 2017
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit = [[Tua Tagovailoa]]
+| position = #1 QB-DUAL
+| hometown = [[Honolulu, Hawaii|Honolulu, HI]]
+| highschool = [[St. Louis School]]
+| feet = 6
+| inches = 1
+| weight = 215
+| 40     = –
+| commitdate = May 2, 2016
+| scout stars = 4
+| rivals stars = 4
+| 247 stars = 5
+| espn stars = 4
+| grayshirt =
+}}
+{{College Athlete Recruit Entry
+| recruit = Major Tennison
+| position = #9 TE
+| hometown = [[Bullard, Texas|Bullard, TX]]
+| highschool = [[Bullard High School (Bullard, Texas)|Bullard HS]]
+| feet = 6
+| inches = 5
+| weight = 245
+| 40     = –
+| commitdate = October 23, 2016
+| scout stars = 4
+| rivals stars = 4
+| 247 stars = 4
+| espn stars = 4
+| grayshirt =
+}}
+{{College Athlete Recruit Entry
+| recruit = Chadarius Townsend 
+| position = #5 ATH
+| hometown = [[Tanner, Alabama|Tanner, AL]]
+| highschool = [[Tanner High School|Tanner HS]]
+| feet = 6
+| inches = 0
+| weight = 180
+| 40     = –
+| commitdate = July 29, 2015
+| scout stars = 4
+| rivals stars = 4
+| 247 stars = 4
+| espn stars = 4
+| grayshirt =
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Jedrick Wills]]
+| position   = #7 OT
+| hometown   = [[Lexington, Kentucky|Lexington, KY]]
+| highschool = [[Lafayette High School (Lexington, Kentucky)|Lafayette HS]]
+| feet   = 6
+| inches = 5
+| weight = 315
+| 40     = 5.19
+| commitdate   = November 15, 2016
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = Daniel Wright
+| position   = #16 S
+| hometown   = [[Fort Lauderdale, Florida|Fort Lauderdale, FL]]
+| highschool = [[Boyd Anderson High School|Boyd Anderson HS]]
+| feet   = 6
+| inches = 0
+| weight = 168
+| 40     = 4.71
+| commitdate   = December 9, 2016
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit End
+| 40 = 
+| year = 2017
+| rivals ref title = 2017 Alabama Football Commitment List
+| scout ref title = 2017 Alabama Commits
+| espn ref title = 2017 Players Commitments – Alabama
+| rivals school    = alabama
+| scout s          = 73
+| 247 school      = alabama
+| espn schoolid    = 333
+| scout overall = 1
+| rivals overall = 1
+| 247 overall = 1
+| espn overall = 1
+| accessdate = February 1, 2017
+| collapse = collapsible
+}}
+
+===Returning starters===
+Alabama returned six starters on offense, six on defense, and one on special teams from the 2016 team.<ref>{{cite web|url=https://rolltide.com/documents/2017/7/19/2017_Football_Media_Guide.pdf|title=2017 Football Media Guide|publisher=University of Alabama Athletics|pages=9–13}}</ref>
+
+{{Col-begin}}
+{{Col-3}}
+
+====Offense====
+{| class="wikitable"
+|-
+! Player
+! Class
+! Position
+|-
+| [[Jalen Hurts]]
+| Sophomore
+| Quarterback 
+|-
+| [[Damien Harris]]
+| Junior
+| Running back
+|-
+| [[Calvin Ridley]]
+| Junior
+| Wide receiver 
+|-
+| [[Ross Pierschbacher]]
+| R-Junior 
+| Guard
+|-
+| [[Bradley Bozeman]]
+| R-Senior
+| Center
+|-
+| [[Jonah Williams (offensive lineman)|Jonah Williams]]
+| Sophomore
+| Tackle
+|}
+{{Col-3}}
+
+====Defense====
+{| class="wikitable"
+|-;
+! Player
+! Class
+! Position 
+|-
+| [[Tony Brown (defensive back, born 1995)|Tony Brown]]
+| Senior
+| Cornerback
+|-
+| [[Anthony Averett]]
+| R-Senior
+| Cornerback
+|-
+| [[Minkah Fitzpatrick]]
+| Junior
+| Safety 
+|-
+| [[Shaun Dion Hamilton]]
+| Senior
+| Linebacker
+|-
+| [[Ronnie Harrison]]
+| Junior
+| Safety
+|-
+| [[Daron Payne]]
+| Junior
+| Defensive tackle
+|}
+{{Col-3}}
+
+====Special teams====
+{| class="wikitable"
+|-;
+! Player
+! Class
+! Position
+|-
+| [[J. K. Scott]]
+| Senior
+| Punter
+|}
+{{Col-3}}
+{{Col-end}}
+
+===Spring game===
+{{AFB game box start
+|Title= 2017 A-Day Spring Game
+|Visitor= White
+|V1= 14
+|V2= 7
+|V3= 0
+|V4= 3
+|Host= Crimson
+|H1= 7
+|H2= 10
+|H3= 0
+|H4= 10
+|Location= Tuscaloosa, Alabama
+|StartTime= 
+|TimeZone= Central
+|ElapsedTime= 
+|Attendance= 
+|Weather= 
+|Referee= 
+|TVAnnouncers= 
+|TVStation= ESPN
+}}
+{{AFB game box end}}
+Alabama's annual A-Day spring game was held on April 22, 2017. Kicker [[J. K. Scott]] kicked a field goal as time expired to win the game for the [[Jalen Hurts]]-led Crimson team over the [[Tua Tagovailoa]]-led White team.<ref>{{cite web|url=https://bleacherreport.com/articles/2705179-crimson-outlast-white-27-24-in-2017-alabama-spring-game-as-tide-look-to-reload|title=Crimson Outlasts White 27-24 in 2017 Alabama Spring Game as Tide Look to Reload|date=April 22, 2017|website=Bleacher Report|first=Tim|last=Daniels}}</ref>
+{{clear}}
+
+==Schedule==
+{{CFB schedule
+| rankyear = 2017
+| poll = [[2017 NCAA Division I FBS football rankings#AP Poll|AP Poll]] and [[2017 NCAA Division I FBS football rankings#CFP Rankings|CFP Rankings]] after October 31 released prior to game
+| timezone = Central
+
+|{{CFB schedule entry
+| date = September 2
+| time = 7:00 p.m.
+| w/l = w
+| nonconf = y
+| neutral = y
+| rank = 1
+| opponent = [[2017 Florida State Seminoles football team|Florida State]]
+| opprank = 3
+| site_stadium = [[Mercedes-Benz Stadium]]
+| site_cityst = [[Atlanta|Atlanta, GA]]
+| gamename = [[Aflac Kickoff Game|Chick-fil-A Kickoff Game]], ''[[College GameDay (football TV program)|College GameDay]]''
+| tv = [[Saturday Night Football|ABC]]
+| score = 24–7
+| attend = 76,330
+}}
+|{{CFB schedule entry
+| date = September 9
+| time = 2:30 p.m.
+| w/l = w
+| nonconf = y
+| rank = 1
+| opponent = [[2017 Fresno State Bulldogs football team|Fresno State]]
+| site_stadium = [[Bryant–Denny Stadium]]
+| site_cityst = [[Tuscaloosa, Alabama|Tuscaloosa, AL]]
+| tv = [[ESPN College Football|ESPN2]]
+| score = 41–10
+| attend = 101,127
+}}
+|{{CFB schedule entry
+| date = September 16
+| time = 6:00 p.m.
+| w/l = w
+| nonconf = y
+| rank = 1
+| opponent = [[2017 Colorado State Rams football team|Colorado State]]
+| site_stadium = Bryant–Denny Stadium
+| site_cityst = Tuscaloosa, AL
+| tv = [[ESPN2 College Football Saturday Primetime|ESPN2]]
+| score = 41–23
+| attend = 101,821
+}}
+|{{CFB schedule entry
+| date = September 23
+| time = 2:30 p.m.
+| w/l = w
+| away = y
+| rank = 1
+| opponent = [[2017 Vanderbilt Commodores football team|Vanderbilt]]
+| site_stadium = [[FirstBank Stadium|Vanderbilt Stadium]]
+| site_cityst = [[Nashville, Tennessee|Nashville, TN]]
+| tv = [[College Football on CBS Sports|CBS]]
+| gamename = ''[[SEC Nation]]''
+| score = 59–0
+| attend = 40,350
+}}
+|{{CFB schedule entry
+| date = September 30
+| time = 8:00 p.m.
+| w/l = w
+| rank = 1
+| opponent = [[2017 Ole Miss Rebels football team|Ole Miss]]
+| site_stadium = Bryant–Denny Stadium
+| site_cityst = Tuscaloosa, AL
+| gamename = [[Alabama–Ole Miss football rivalry|rivalry]]
+| tv = [[ESPN College Football|ESPN]]
+| score = 66–3
+| attend = 101,821
+}}
+|{{CFB schedule entry
+| date = October 7
+| time = 6:15 p.m.
+| w/l = w
+| away = y
+| rank = 1
+| opponent = [[2017 Texas A&M Aggies football team|Texas A&M]]
+| site_stadium = [[Kyle Field]]
+| site_cityst = [[College Station, Texas|College Station, TX]]
+| tv = ESPN
+| score = 27–19
+| attend = 101,058
+}}
+|{{CFB schedule entry
+| date = October 14
+| time = 6:15 p.m.
+| w/l = w
+| homecoming = y
+| rank = 1
+| opponent = [[2017 Arkansas Razorbacks football team|Arkansas]]
+| site_stadium = Bryant–Denny Stadium
+| site_cityst = Tuscaloosa, AL
+| tv = ESPN
+| score = 41–9
+| attend = 101,821
+}}
+|{{CFB schedule entry
+| date = October 21
+| time = 2:30 p.m.
+| w/l = w
+| rank = 1
+| opponent = [[2017 Tennessee Volunteers football team|Tennessee]]
+| site_stadium = Bryant–Denny Stadium
+| site_cityst = Tuscaloosa, AL
+| gamename = [[Third Saturday in October]], ''SEC Nation''
+| tv = CBS
+| score = 45–7
+| attend = 101,821
+}}
+|{{CFB schedule entry
+| date = November 4
+| time = 7:00 p.m.
+| w/l = w
+| rank = 2
+| opponent = [[2017 LSU Tigers football team|LSU]]
+| opprank = 19
+| site_stadium = Bryant–Denny Stadium
+| site_cityst = Tuscaloosa, AL
+| gamename = [[Alabama–LSU football rivalry|rivalry]], ''SEC Nation''
+| tv = CBS
+| score = 24–10
+| attend = 101,821
+}}
+|{{CFB schedule entry
+| date = November 11
+| time = 6:00 p.m.
+| w/l = w
+| away = y
+| rank = 2
+| opponent = [[2017 Mississippi State Bulldogs football team|Mississippi State]]
+| opprank = 16
+| site_stadium = [[Davis Wade Stadium]]
+| site_cityst = [[Starkville, Mississippi|Starkville, MS]]
+| gamename = [[Alabama–Mississippi State football rivalry|rivalry]]
+| tv = ESPN
+| score = 31–24
+| attend = 61,344
+}}
+|{{CFB schedule entry
+| date = November 18
+| time = 11:00 a.m.
+| w/l = w
+| nonconf = y
+| rank = 1
+| opponent = [[2017 Mercer Bears football team|Mercer]]
+| site_stadium = Bryant–Denny Stadium
+| site_cityst = Tuscaloosa, AL
+| tv = [[SEC Network|SECN]]
+| score = 56–0
+| attend = 101,821
+}}
+|{{CFB schedule entry
+| date = November 25
+| time = 2:30 p.m.
+| w/l = l
+| away = y
+| rank = 1
+| opponent = [[2017 Auburn Tigers football team|Auburn]]
+| opprank = 6
+| site_stadium = [[Jordan-Hare Stadium]]
+| site_cityst = [[Auburn, Alabama|Auburn, AL]]
+| gamename = [[Iron Bowl]], ''College GameDay''
+| tv = CBS
+| score = 14–26
+| attend = 87,451
+}}
+|{{CFB schedule entry
+| date = January 1, 2018
+| time = 7:45 p.m.
+| w/l = w
+| nonconf = y
+| neutral = y
+| rank = 4
+| opponent = [[2017 Clemson Tigers football team|Clemson]]
+| opprank = 1
+| site_stadium = [[Caesars Superdome|Mercedes-Benz Superdome]]
+| site_cityst = [[New Orleans|New Orleans, LA]]
+| gamename = [[2018 Sugar Bowl|Sugar Bowl–CFP Semifinal]], [[Alabama–Clemson football rivalry|rivalry]], ''SEC Nation''
+| tv = ESPN
+| score = 24–6
+| attend = 72,360
+}}
+|{{CFB schedule entry
+| date = January 8, 2018
+| time = 7:30 p.m.
+| w/l = w
+| neutral = y
+| rank = 4
+| opponent = [[2017 Georgia Bulldogs football team|Georgia]]
+| opprank = 3
+| site_stadium = Mercedes-Benz Stadium
+| site_cityst = Atlanta, GA
+| gamename = [[2018 College Football Playoff National Championship|CFP National Championship]], [[Alabama–Georgia football rivalry|rivalry]], ''College GameDay'', ''SEC Nation''
+| tv = ESPN
+| score = 26–23
+| overtime = OT
+| attend = 77,430
+}}
+}}
+<ref>{{cite web |title=Alabama Football Announces 2017 Schedule|url=http://www.rolltide.com/news/2016/9/13/alabama-football-announces-2017-schedule.aspx|publisher=Alabama Athletics|access-date=January 18, 2017}}</ref><ref>{{cite web |title=Alabama Football 2017 Schedule|url=http://www.rolltide.com/schedule.aspx?schedule=443|publisher=Alabama Athletics|access-date=January 18, 2017}}</ref>
+
+==Game summaries==
+
+=== vs. Florida State ===
+{{See also|2017 Florida State Seminoles football team}}
+{{AFB game box start
+| Title = [[Chick-fil-A Kickoff Game|Chick-fil-A Kickoff]]
+| Visitor = No. 3 Florida State
+| Host = '''No. 1 Alabama'''
+| V1 =0| V2 =7 | V3 =0| V4 =0 
+| H1 =3| H2 =7| H3 =11| H4 =3 
+| Location = [[Atlanta, Georgia|Atlanta, GA]]
+| Date = September 2 
+| StartTime = 8:16 p.m.
+| Attendance = 76,330
+| Weather = Indoors 
+| Referee = Michael Cannon 
+| TVAnnouncers= [[Chris Fowler]] (play-by-play), [[Kirk Herbstreit]] (color), [[Maria Taylor Hyatt|Maria Taylor]] (sidelines), [[Tom Rinaldi]] (sideline)
+| TVStation= [[American Broadcasting Company|ABC]]
+}}
+'''Sources:'''
+{{AFB Game Box Scoring Entry|FirstEntry=yes|Quarter=Q1|Time=4:30|Team=ALA|Event=Andy Pappanastos 35-yard field goal|Score=ALA 3–0}}
+{{AFB Game Box Scoring Entry |Quarter=Q2|Time=13:41|Team=FSU|Event=[[Auden Tate]] 3-yard pass from Deondre Francois (Ricky Aguayo kick)|Score=FSU 7–3}}
+{{AFB Game Box Scoring Entry |Quarter=Q2 |Time=11:28 |Team=ALA|Event=Calvin Ridley 53-yard pass from Jalen Hurts (Andy Pappanastos kick)|Score=ALA 10–7}}
+{{AFB Game Box Scoring Entry |Quarter=Q3 |Time=1:54 |Team=ALA|Event=Andy Pappanastos 25-yard field goal|Score=ALA 13–7}}
+{{AFB Game Box Scoring Entry |Quarter=Q3 |Time=1:41 |Team=ALA|Event=Damien Harris 11-yard run (Jalen Hurts pass to Calvin Ridley for two point conversion)|Score=ALA 21–7}}
+{{AFB Game Box Scoring Entry |LastEntry=yes |Quarter=Q4 |Time=6:25 |Team=ALA|Event=Andy Pappanastos 25-yard field goal|Score=ALA 24–7}}
+{{AFB game box end}}
+ 
+The Tide opened the season in the brand new [[Mercedes-Benz Stadium]] in [[Atlanta, Georgia]] against No. 3-ranked Florida State. Alabama came into the game with the mantra "Don't waste a failure",<ref>{{Cite web |date=2017-07-12 |title=Alabama's offseason goal: Don't waste a failure |url=https://www.espn.com/college-football/story?id=19974650&src=desktop |access-date=2025-01-12 |website=ESPN.com |language=en |agency=Associated Press}}</ref> a reference to the disappointing loss to Clemson in the previous season's 2017 CFP National Championship game. Although having a competitive first half, the game was considered by some to fall short of preseason expectations.<ref>{{cite web|url=https://www.cbssports.com/college-football/news/alabama-florida-state-a-dud-as-only-one-team-showed-glimmer-of-a-title-contender/|title=Alabama-Florida State a dud as only one team showed glimmer of a title contender|date=September 3, 2017|first=Dennis|last=Dodd|website=CBS Sports}}</ref> Furthermore, Florida State would post a disappointing 7–6 record on the year, due in part to a season ending injury to starting QB [[Deondre Francois]] in the fourth quarter, failing to deliver on much of the game's promised impact. The game for Alabama would also prove somewhat of a [[pyrrhic victory]] as linebackers Terrell Lewis and Christian Miller would be out with significant injuries, a theme that would continue to haunt the Alabama defense for the entirety of the regular season.
+
+The first half was characterized largely as a defensive struggle for both teams. After a turnover on downs stop by the Alabama defense on fourth and 2, the offense would march down the field for a 36-yard Andy Pappanastos field goal (ALA 3 FSU 0) late in the first quarter. FSU would respond with a drive of their own culminating in a 3-yard pass to Auden Tate (ALA 3 FSU 7) which was matched by a 53-yard bomb from Alabama's Jalen Hurts to Calvin Ridley for a touchdown on Alabama's next drive (ALA 10 FSU 3). Both teams would hold the other's offense to minimal production for the rest of the half including a blocked FG attempt by FSU from Alabama's Minkah Fitzpatrick.
+
+Florida State would open the second half with a promising drive that stalled at midfield after an Alabama sack. After a few possession exchanges, Alabama would find itself in prime position to score after a punt attempt by Florida State was blocked and recovered by Alabama deep in FSU territory. This would culminate in an Andy Pappanastos FG for 25 yards (ALA 13 FSU 7). On the ensuing kick return, Alabama's Dylan Moses would force a fumble recovered by Alabama, and on the first play of Alabama's drive, Damien Harris would score on a rushing touchdown from 11 yards out. Alabama would come away with a successful two-point conversion attempt after the touchdown to go up by two touchdowns (ALA 21 FSU 7). For the rest of the game, the Alabama defense would dominate FSU including picking off two passes by Deondre Francois. Alabama would kick one more field goal late in the game from 33 yards out (ALA 24 FSU 7) to seal the Alabama victory. The Alabama defense held the Seminoles to 40 yards rushing. Bama quarterback [[Jalen Hurts]] completed 10 of 17 passes for 96 yards and one touchdown while [[Damien Harris]] ran for 73 yards and a touchdown.<ref>{{Cite web|url=https://www.espn.com/college-football/recap?gameId=400933827|title=Florida State vs. Alabama – Game Recap – September 2, 2017 – ESPN|website=ESPN.com|access-date=September 5, 2017}}</ref>
+
+'''Statistics'''
+{| class="wikitable"
+!Statistic
+!Florida State
+!Alabama
+|-
+|-
+|Total yards
+|250
+|269
+|-
+|Passing yards
+|210
+|96
+|-
+|Rushing yards
+|40
+|173
+|-
+|Penalties
+|4–30
+|5–30
+|-
+|Turnovers
+|3
+|0
+|-
+|Time of Possession
+|27:13
+|32:47
+|}
+{{clear}}
+
+=== Fresno State ===
+{{See also|2017 Fresno State Bulldogs football team}}
+{{AFB game box start
+| Visitor = Fresno State
+| Host ='''No. 1 Alabama'''
+| V1 =3 | V2 = 0 | V3 =0| V4 =7 
+| H1 =14 |H2 =14| H3 =3 | H4 = 10
+| Location = [[Tuscaloosa, Alabama|Tuscaloosa, AL]]
+| Date = September 9
+| StartTime = 2:35 p.m.
+| Attendance = 101,127
+| Weather =79°, Wind ENE 9 mph, Clear, Sunny
+| Referee = Marc Curles
+| TVAnnouncers= Adam Amin (play-by-play), [[Anthony Becht]] (color), [[Rocky Boiman]] (sideline)
+| TVStation= [[ESPN2]]
+}}
+*'''Sources:'''
+{{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=Q1 |Time=14:21 |Team=ALA |Event=Jalen Hurts 55-yard run (Andy Pappanastos kick) |Score=ALA 7–0}}
+{{AFB Game Box Scoring Entry |Quarter=Q1 |Time=08:24 |Team=ALA |Event=Hale Hentges 23-yard pass from Jalen Hurts (Andy Pappanastos kick)|Score=ALA 14–0}}
+{{AFB Game Box Scoring Entry |Quarter=Q1 |Time=04:03 |Team=FSU |Event=Jimmy Camacho 27-yard field goal |Score=ALA 14–3}}
+{{AFB Game Box Scoring Entry |Quarter=Q2 |Time=14:25 |Team=ALA |Event=Jalen Hurts 3-yard run (Andy Pappanastos kick)|Score=ALA 14–3}}
+{{AFB Game Box Scoring Entry |Quarter=Q2 |Time=01:15 |Team=ALA |Event=Damien Harris 5-yard run (Andy Pappanastos kick)|Score=ALA 21–3}}
+{{AFB Game Box Scoring Entry |Quarter=Q3 |Time=02:03 |Team=ALA |Event=Andy Pappanastos 24-yard field goal |Score=ALA 31–3}}
+{{AFB Game Box Scoring Entry |Quarter=Q4 |Time=07:08 |Team=ALA |Event=Andy Pappanastos 22-yard field goal |Score=ALA 34–3}}
+{{AFB Game Box Scoring Entry |Quarter=Q4 |Time=06:06 |Team=FSU |Event=Derrion Grim 26-yard pass from Chason Virgil (Jimmy Camacho kick)|Score=ALA 34–10}}
+{{AFB Game Box Scoring Entry |Quarter=Q4 |Time=02:41|Team=ALA |Event=Henry Ruggs III 16-yard pass from Tua Tagovailoa (Andy Pappanastos kick) |Score=ALA 41–10|LastEntry=yes}}
+{{AFB game box end}}
+
+The Tide welcomed Fresno State to Bryant-Denny Stadium for their first home game of the season in what would be a predictable blowout of the talented Bulldogs, a team that would go on to play in the [[2017 Mountain West Conference Football Championship Game|Mountain West Championship Game]].
+
+Alabama would start the game on offense to begin the first quarter. On the second play of Alabama's opening drive, QB Jalen Hurts would run for a 55-yard touchdown. Alabama would also score a touchdown on their next possession in a 23-yard Jalen Hurts pass to Hale Hentges, and again on the drive after that in a 4-yard Bo Scarbrough run as time expired on the first quarter. During this time, Fresno State would put together a respectable 70-yard drive for a field goal. (ALA 21 FRESNO 3). In the second quarter, Alabama would  see a Damien Harris touchdown run from five yards out late in the second quarter while Fresno State would stall on their last possession of the half (ALA 28 FRESNO 3).
+
+In the second half, Alabama would put together a drive which culminated in an Andy Pappanastos FG from 24 yards out in the third quarter before pulling starting QB Jalen Hurts for the backup QB and future CFP National Championship game offensive MVP Tua Tagovailoa. (ALA 31 FRESNO 3). In the fourth quarter, Tua would engineer a field goal and touchdown drive in a 16-yard pass to Henry Ruggs III for Alabama while Fresno State would find the endzone after a 63-yard punt return and 26-yard touchdown pass from QB Chason Virgil to Derrion Grim. (ALA 41 FRESNO 10). The Alabama defense held the Bulldogs to 58 yards rushing while the Tide amassed 305 yards on the ground.
+
+'''Statistics'''
+{| class="wikitable"
+!Statistic
+!Fresno State
+!Alabama
+|-
+|Total yards
+| 274
+| 497
+|-
+|Passing yards
+| 216
+| 192
+|-
+|Rushing yards
+| 58
+| 305
+|-
+|Penalties
+| 1–6
+| 4–30
+|-
+|Turnovers
+| 1
+| 0
+|-
+|Time of Possession
+| 29:18
+| 30:42
+|}
+
+=== Colorado State ===
+{{See also|2017 Colorado State Rams football team}}
+{{AFB game box start
+| Visitor = Colorado State
+| Host = '''No. 1  Alabama'''
+| V1 =0 | V2 =10| V3 =0| V4 =13
+| H1 =17 |H2 =7 |H3 =14| H4 =3
+| Location = Tuscaloosa, AL
+| Date = September 16
+| StartTime = 6:05 p.m.
+| Attendance = 101,821
+| Weather = 83°, Partly cloudy, Wind E @ 1mph
+| Referee = Matt Loeffler
+| TVAnnouncers= [[Mark Jones (sportscaster)|Mark Jones]] (play-by-play), [[Rod Gilmore]] (color), [[Quint Kessenich]] (sideline)
+| TVStation= ESPN2
+}}
+*'''Sources:'''
+ 
+{{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=Q1 |Time=12:43 |Team=ALA |Event=Jalen Hurts 27-yard run (Andy Pappanastos kick) |Score=ALA 7–0}}
+{{AFB Game Box Scoring Entry |Quarter=Q1 |Time=08:56 |Team=ALA |Event=Calvin Ridley 78-yard pass from Jalen Hurts (Andy Pappanastos kick)|Score=ALA 14–0}}
+{{AFB Game Box Scoring Entry |Quarter=Q1 |Time=05:13 |Team=ALA |Event=Andy Pappanastos 46-yard field goal |Score=ALA 17–0}}
+{{AFB Game Box Scoring Entry |Quarter=Q2 |Time=10:34 |Team=CSU |Event=Wyatt Bryan 27-yard field goal |Score=ALA 17–3}}
+{{AFB Game Box Scoring Entry |Quarter=Q2 |Time=02:18 |Team=CSU |Event=Warren Jackson 4-yard pass from Nick Stevens (Wyatt Bryan kick)|Score=ALA 17–10}}
+{{AFB Game Box Scoring Entry |Quarter=Q2 |Time=01:00 |Team=ALA |Event=[[Robert Foster (American football)|Robert Foster]] 52-yard pass from Jalen Hurts (Andy Pappanastos kick)|Score=ALA 24–10}}
+{{AFB Game Box Scoring Entry |Quarter=Q3 |Time=07:19 |Team=ALA |Event=Miller Forristall 12-yard pass from Jalen Hurts (Andy Pappanastos kick) |Score=ALA 31–10}}
+{{AFB Game Box Scoring Entry |Quarter=Q3 |Time=05:18 |Team=ALA |Event=Damien Harris 5-yard run (Andy Pappanastos kick)|Score=ALA 38–10}}
+{{AFB Game Box Scoring Entry |Quarter=Q4 |Time=14:51 |Team=ALA |Event=Andy Pappanastos 43-yard field goal|Score=ALA 41–10}}
+{{AFB Game Box Scoring Entry |Quarter=Q4 |Time=09:53 |Team=CSU |Event=Nick Stevens 5-yard run (Wyatt Bryan kick)|Score=ALA 41–17}}
+{{AFB Game Box Scoring Entry |Quarter=Q4 |Time=01:46 |Team=CSU |Event=Warren Jackson 3-yard pass from Nick Stevens (two-point conversion failed) |Score=ALA 41–23|LastEntry=yes}}
+{{AFB game box end}}
+
+Alabama welcomed the (2–1) Colorado State Rams for the second home game of the season who were led by third year head coach [[Mike Bobo]]. Although Alabama would win convincingly, this game was marked by several momentum shifts which benefited Colorado State against the Alabama defense (lacking several key starters due to injury) early in the game and at the end of the game during [[garbage time]]. Offensively, Alabama would post a strong 487 yards, including passing and rushing touchdowns from Alabama QB Jalen Hurts. Colorado State would go on to post a winning 7–6 Record on the year and finish second in their division within the Mountain West Conference.
+
+Alabama received the ball to start the game and would score on this drive and its next two drives. The first culminated in a Jalen Hurts 27-yard run, the second with a 78-yard touchdown pass to Calvin Ridley, and the third an Andy Pappanastos field goal from 46 yards out (ALA 17 CSU 0). Although the Alabama defense would hold CSU to no points in the first quarter, CSU would engineer two lengthy drives comprising a field goal and touchdown off strong passing proficiency from CSU QB Nick Stevens (ALA 17 CSU 10). The Alabama offense would rally though late in the second quarter wherein Jalen Hurts would find [[Robert Foster (American football)|Robert Foster]] for a 52 passing touchdown. (ALA 24 CSU 10) to effectively end the first half.
+
+In the second half, Nick Stevens would be picked off two times in the third quarter which Alabama would capitalize on in both situations for touchdowns, one in a Bo Scarbrough run for 9 yards for a TD and another in a Damien Harris run for 5 yards for a TD, virtually guaranteeing the Alabama win (ALA 38 CSU 10). In the fourth quarter, the Alabama defense would give up two touchdown drives while the Alabama offense, under the control of backup QB Tua Tagovailoa, would post a field goal to end the game. (ALA 41 CSU 23).
+
+'''Statistics'''
+{| class="wikitable"
+!Statistic
+!Colorado State
+!Alabama
+|-
+|Total yards
+| 391
+| 487
+|-
+|Passing yards
+| 247
+| 248
+|-
+|Rushing yards
+| 144
+| 239
+|-
+|Penalties
+| 3–14
+| 4–45
+|-
+|Turnovers
+| 2
+| 0
+|-
+|Time of Possession
+| 33:53
+| 26:07
+|}
+
+=== at Vanderbilt ===
+{{See also|2017 Vanderbilt Commodores football team}}
+{{AFB game box start
+| Title = 
+| Visitor = '''No. 1 Alabama'''
+| Host = Vanderbilt
+| V1 =21 |V2 =10 | V3 =21 |V4 =7
+| H1 =0| H2 =0| H3 =0| H4 =0 
+| Location = [[Nashville, Tennessee|Nashville, TN]]
+| Date = September 23
+| StartTime = 2:39 p.m.
+| Attendance = 40,350
+| Weather = 88°, Partly Cloudy, Wind NE @ 3 mph
+| Referee = Ken Williamson
+| TVAnnouncers= [[Brad Nessler]] (play-by-play), [[Gary Danielson]] (color), [[Allie LaForce]] (sideline)
+| TVStation= CBS 
+}}
+*'''Sources:'''
+{{AFB Game Box Scoring Entry|FirstEntry=yes|Quarter=Q1|Time=06:16|Team=ALA|Event=Bo Scarbrough 6-yard run (Andy Pappanastos kick)|Score=ALA 7–0}}
+{{AFB Game Box Scoring Entry |Quarter=Q1|Time=03:32|Team=ALA|Event=Damien Harris 61-yard run (Andy Pappanastos kick)|Score=ALA 14–0}}
+{{AFB Game Box Scoring Entry |Quarter=Q1 |Time=00:42 |Team=ALA|Event=Damien Harris 2-yard run (Andy Pappanastos kick)|Score=ALA 21–0}}
+{{AFB Game Box Scoring Entry |Quarter=Q2 |Time=09:09 |Team=ALA|Event=Bo Scarbrough 2-yard run (Andy Pappanastos kick)|Score=ALA 28–0}}
+{{AFB Game Box Scoring Entry |Quarter=Q2 |Time=01:18 |Team=ALA|Event=Andy Pappanastos 22-yard Field Goal |Score=ALA 31–0}}
+{{AFB Game Box Scoring Entry |Quarter=Q3 |Time=12:07 |Team=ALA|Event=Damien Harris 2-yard run (Andy Pappanastos kick) |Score=ALA 38–0}}
+{{AFB Game Box Scoring Entry |Quarter=Q3 |Time=09:02 |Team=ALA|Event=Jerry Jeudy 34-yard pass from Tua Tagovailoa (Andy Pappanastos kick)|Score=ALA 45–0}}
+{{AFB Game Box Scoring Entry |Quarter=Q3 |Time=05:45 |Team=ALA|Event=DeVonta Smith 27-yard pass from Tua Tagovailoa (Andy Pappanastos kick)|Score=ALA 52–0}}
+{{AFB Game Box Scoring Entry |LastEntry=yes |Quarter=Q4 |Time=13:26 |Team=ALA|Event=Brian Robinson Jr. 17-yard run (Andy Pappanastos kick)|Score=ALA 59–0}}
+{{AFB game box end}}
+
+Alabama opened up its SEC schedule with a road game (though 75% of the stadium were Alabama fans<ref>{{cite web|url=https://www.tennessean.com/story/sports/college/vanderbilt/2017/09/23/alabama-football-taking-over-vanderbilt-stands-among-best-worst-crushing-loss-nick-saban/691684001/|title=Alabama taking over Vanderbilt stands among best, worst of crushing loss|date=September 23, 2017|website=Tennessean|first=Adam|last=Sparks}}</ref>) against a (3–0) Vanderbilt Commodores team led by 4th season head coach, [[Derek Mason]]. Vanderbilt came into the game off a ranked win over then AP ranked number 17 [[2017 Kansas State Wildcats football team|Kansas State]] of the [[Big 12 conference]], the first time since 1946 that Vanderbilt beat an AP ranked non-SEC opponent. In addition, Vanderbilt posted a then top 20 defense and had a team return 16 starters from last season. At the end of the Kansas State game, Vanderbilt stadium erupted in chants of “We want Bama!”, a running gag of sorts within college football at the time.<ref>{{cite web|url=https://www.sbnation.com/college-football/2017/10/25/16516318/we-want-bama-signs-meme-meaning|title=WE WANT BAMA: A complete history of college football's favorite overly confident meme|first=Richard|last=Johnson|date=December 2, 2017|website=SB Nation}}</ref> Vanderbilt defensive lineman Nifae Lealao was also interviewed after the Kansas State game, stating “When you come to our house, we show you how to play some SEC ball. It don’t matter where you from...Alabama, you’re next” which was republished throughout the week by various outlets in the lead up to the game.<ref>{{cite web|url=https://www.al.com/alabamafootball/index.ssf/2017/09/vanderbilt_defensive_lineman_a.html|title=Vanderbilt defensive lineman: 'Alabama, you're next'|first=Matt|last=Zenitz|date=September 17, 2017|website=AL.com}}</ref><ref name="v080">{{cite web | last=McClure | first=Cody | title=WATCH: Vanderbilt's Nifae Lealao calls out the Tide: 'Alabama, you're next' | website=Saturday Down South | date=2017-09-17 | url=https://www.saturdaydownsouth.com/alabama-football/watch-vanderbilts-nifae-lealao-calls-tide-alabama-youre-next/ | access-date=2024-11-22}}</ref><ref>{{cite web|url=https://sports.yahoo.com/vanderbilt-dl-kansas-state-win-alabama-youre-next-182617082.html|title=Vanderbilt DL after Kansas State win: 'Alabama, you're next'|first=Sam|last=Cooper|date=September 17, 2017|website=Yahoo Sports}}</ref> Alabama would win the game 59–0, post a school record 38 first downs and a school record margin of [[total offense]] of 599 yards (677 yards Alabama to Vanderbilt's 78).
+
+Vanderbilt had the first possession of the game which was intercepted four plays into the drive by Alabama's Ronnie Harrison. Although Alabama would not capitalize on this turnover, on their next four possessions afterwards they would find the endzone for four rushing touchdowns. The first came off a run by Bo Scarbrough from 6 yards out, the second a 61-yard Damien Harris run, the third (off a fumble recovery forced by Anfernee Jennings) a methodical rushing drive culminating in a 2-yard Damien Harris touchdown, and the fourth another rushing drive which ended with a 2-yard rushing touchdown for Bo Scarbrough. (ALA 28 VANDY 0). Alabama would tack on one more field goal in the second quarter and Vanderbilt would be held to very minimal offensive production (ALA 31 VANDY 0).
+
+Alabama opened the second half with a drive consisting largely of the run ending in a 2-yard rushing touchdown for Damien Harris. This drive was the last for starting QB Jalen Hurts who was 9/17 for 78 yards through the air and 48 yards on the ground. After a Vanderbilt 3 and out, Alabama backup QB Tua Tagovailoa would play for the remainder of the game, accounting for two passing touchdowns, one to Jerry Jeudy from 34 yards out and one to DeVonta Smith from 27 yards out. Alabama would tack on one more touchdown with the help of a long passing play to set up a 17-yard run from [[Brian Robinson Jr.]] (ALA 59 VANDY 0).
+
+The shift between Hurts and Tagovailoa was marked by a dramatic shift in playcalling and offensive scheme which was representative of the strengths of each quarterback. Drives orchestrated by Hurts tended to use an offensive scheme developed by former OC [[Lane Kiffin]]: a hybrid between an option offense for running schemes and a west-coast offense characterized by running veers and horizontal passing attacks. However, the offensive scheme under Tagovailoa resembled a traditional pro-style offense, a scheme that then OC Brian Daboll favored, which emphasize pocket presence, multiple downfield reads, play-action, vertical passing, and between-the-tackles-running. This difference in playcalling would arise down the line as a major factor in Alabama's come from behind win against Georgia in the 2018 CFP National Championship Game (see Georgia below).
+
+'''Statistics'''
+{| class="wikitable"
+!Statistic
+!Alabama
+!Vanderbilt
+|-
+|Total yards
+| 677
+|78
+|-
+|Passing yards
+| 181
+| 38
+|-
+|Rushing yards
+| 496
+| 40
+|-
+|Penalties
+| 6–40
+| 5–20
+|-
+|Turnovers
+| 0
+| 2
+|-
+|Time of Possession
+| 42:55
+| 17:05
+|}
+
+=== Ole Miss ===
+{{See also|2017 Ole Miss Rebels football team}}
+{{AFB game box start
+| Title = 
+| Visitor = Ole Miss
+| Host = '''No. 1 Alabama'''
+| V1 =3| V2 =0| V3 =0| V4 =0 
+| H1 =21| H2 =14| H3 =24| H4 =7 
+| Location = Tuscaloosa, AL
+| Date = September 30
+| StartTime = 8:10 p.m.
+| Attendance = 101,821
+| Weather = 77°, Clear skies, Wind NNE @ 10mph
+| Referee = John McDaid
+| TVAnnouncers= [[Joe Tessitore]] (play-by-play), [[Todd Blackledge]] (color), [[Holly Rowe]] (sideline)
+| TVStation= ESPN 
+}}
+*'''Sources:'''
+{{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=Q1 |Time=10:04 |Team=ALA |Event=Bo Scarbrough 6 yard run (Andy Pappanastos kick)|Score=ALA 7–0 }}
+{{AFB Game Box Scoring Entry |Quarter=Q1 |Time=9:20 |Team=ALA |Event=Levi Wallace 35 yard interception return (Andy Pappanstos kick) |Score=ALA 14–0}}
+{{AFB Game Box Scoring Entry |Quarter=Q1 |Time=5:13 |Team=ALA |Event=Hale Hentges 3 yard pass from Jalen Hurts (Andy Pappanastos kick) |Score=ALA 21–0 }}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q1 |Time=2:42 |Team=MISS |Event=26 yard field goal by Gary Wunderlich |Score=ALA 21–3 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q2 |Time=12:53 |Team=ALA |Event=Josh Jacobs 18 yard pass from Jalen Hurts (Andy Pappanastos kick) |Score=ALA 28–3 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q2 |Time=3:42 |Team=ALA |Event=Jalen Hurts 10 yard run (Andy Pappanastos kick) |Score=ALA 35–3 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q3 |Time=12:37 |Team=ALA |Event=J. K. Scott 48 yard field goal |Score=ALA 38–3 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q3 |Time=9:07 |Team=ALA |Event=Najee Harris 4 yard run (Andy Pappanastos kick) |Score=ALA 45–3 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q3 |Time=6:05 |Team=ALA |Event=Tua Tagovailoa 2 yard run (Andy Pappanastos kick) |Score=ALA 52–3 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q3 |Time=2:36 |Team=ALA |Event=Henry Ruggs III 8 yard pass from Tua Tagovailoa (Andy Pappanastos kick) |Score=ALA 59–3 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q4 |Time=6:51 |Team=ALA |Event=Ronnie Clark 9 yard run (Andy Pappanastos kick) |Score=ALA 66–3 |LastEntry=yes}}
+{{AFB game box end}}
+
+Alabama welcomed the Ole Miss Rebels to Tuscaloosa for Alabama's first intradivisional match-up. Although Alabama was heavily favored going into this game, the recent history of this meeting was a tumultuous  one for Alabama, having lost to Ole Miss in 2014 and 2015 and narrowly avoiding losing to them in 2016 (Alabama at one point trailed 24 to 3 and required a come from behind victory in the fourth quarter). However 2017 Ole Miss was coached by interim coach Matt Luke and not previous head-coach [[Hugh Freeze]] (who coached Ole Miss from 2012 through the 2016 Ole Miss seasons). This was a result of a sudden departure of Hugh Freeze during the off-season who was all but forced to resign when it came to light that, during Ole Miss' more public legal dispute between itself and former Ole Miss Head Coach Houston Nutt, a "concerning pattern" of behavior came to light wherein Ole Miss was made aware of several call logs between Hugh Freeze and a female escort service.<ref>{{cite web|url=https://www.si.com/college-football/2017/07/20/hugh-freeze-ole-miss-resigns-matt-luke-interim-head-coach|title=Ole Miss Head Coach Hugh Freeze Resigns|date=July 20, 2017|first=Jeremy|last=Woo|website=Sports Illustrated}}</ref> As such, Ole Miss was in less of a position (due to off-the-field distractions) to cause Alabama trouble as it had in the past, resulting in an obliterating 66–3 Score.
+
+In the first quarter, Alabama would find the endzone three times. Two of these scores were on offense the first being the result of favorable starting position that culminated in a 6-yard Bo Scarbrough rushing touchdown (ALA 7, MISS 0) and the second a long 85-yard drive comprising a spectacular 60-yard reception from [[Cam Sims]] that culminated in a 3-yard Hale Hentges reception. These two scores bookended an interception for a touchdown from Levi Wallace (ALA 21–3). Ole Miss would find the score board off a field goal late in the first from 26-yards out by kicker Gary Wunderlich. (ALA 21 MISS 3). The second quarter, more quiet than the first, included a Jalen Hurts pass to Josh Jacobs from 18-yards out (ALA 28 MISS 3) and another drive off a short field in two back-to-back Jalen Hurts rushes (ALA 35 MISS 3).
+
+As Ole Miss started the game with possession, Alabama would receive the ball to start the second half which would culminate in a beautiful 48-yard kick from J. K. Scott (ALA 38 MISS 3). By this point, Ole Miss could not generate any form of offense or defense, allowing Alabama to simply pile on drive after drive, including a 4-yard Najee Harris run for a touchdown (ALA 45 MISS 3), then (after a QB exchange and off the back of a 45-yard Josh Jacobs rush) a 3-yard rush from back-up QB Tua Tagovailoa (ALA 52 MISS 3), then (off another Levi Wallace interception) an 8-yard pass from Tagovailoa to Henry Ruggs III (ALA 59 MISS 3), and finally a 91-yard drive lasting over 8 in-game minutes that culminated in a Ronnie Clark 9-yard run (ALA 66 MISS 3). This was Alabama's largest margin-of-victory since 1979. However, in line with the rest of the season, Alabama linebacker Da'Shawn Hand would be injured in the third quarter, further depleting Alabama's already sparse defensive backfield.
+
+'''Statistics''' 
+{| class="wikitable"
+!Statistic
+!Ole Miss
+!Alabama
+|-
+|Total yards
+| 253
+| 613
+|-
+|Passing yards
+| 165
+| 248
+|-
+|Rushing yards
+| 88
+| 365
+|-
+|Penalties
+| 3–30
+| 7–60
+|-
+|Turnovers
+| 2
+| 0
+|-
+|Time of Possession
+| 23:23
+| 36:37
+|}
+
+=== at Texas A&M ===
+{{See also|2017 Texas A&M Aggies football team}}
+{{AFB game box start
+| Title = 
+| Visitor = '''No. 1 Alabama'''
+| Host = Texas A&M
+| V1 =7 | V2 =10| V3 =7| V4 = 3
+| H1 =3| H2 =0| H3 =7| H4 =9
+| Location = [[College Station, Texas|College Station, TX]]
+| Date = October 7
+| StartTime = 6:20 p.m.
+| Attendance = 101.058
+| Weather = 89°, Sunny, Wind N @ 6 mph
+| Referee = Matt Austin
+| TVAnnouncers= Joe Tessitore (play-by-play), Todd Blackledge (color), Holly Rowe (sideline)
+| TVStation= ESPN
+}}
+*'''Sources:'''
+{{AFB game box scoring entry |FirstEntry=yes |Quarter=Q1 |Time=9:59 |Team=TA&M |Event=Daniel LaCamera 52 yard field goal |Score=TA&M 3–0 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q1 |Time=9:46 |Team=ALA |Event=Damien Harris 75 yard run (Andy Pappanastos kick) |Score=ALA 7–3 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q2 |Time=5:41 |Team=ALA |Event=Andy Pappanastos 34 yard field goal |Score=ALA 10–3 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q2 |Time=3:16 |Team=ALA |Event=Jalen Hurts 1 yard run (Andy Pappanastos kick) |Score=ALA 17–3 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q3 |Time=11:01 |Team=ALA |Event=Henry Ruggs III 8 yard pass from Jalen Hurts (Andy Pappanastos kick) |Score=ALA 24–3 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q3 |Time=1:39 |Team=TA&M |Event=Christian Kirk 2 yard pass from Kellen Mond |Score=ALA 24–10 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q4 |Time=10:18 |Team=TA&M |Event=Cullen Gillaspia blocks punt for safety |Score=ALA 24–12 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q4 |Time=2:09 |Team=ALA |Event=Andy Pappanastos 44 yard field goal |Score=ALA 27–12 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q4 |Time=0:17 |Team=TA&M |Event=Kellen Mond 1 yard run (Daniel LaCamera kick) |Score=ALA 27–19 |LastEntry=yes}}
+{{AFB game box end}}
+Alabama next traveled to SEC West foe [[2017 Texas A&M Aggies football team|Texas A&M]] (4–1, 2–0 SEC), and were 26.5-point favorites in the game. The game ended up being closer than expected, as Alabama pulled out a 27–19 victory.<ref name="am recap">{{cite web|url=https://www.espn.com/college-football/recap?gameId=400933884|title=Harris helps No. 1 Alabama outlasts Texas A&M 27–19|date=October 7, 2017|website=ESPN.com|agency=Associated Press}}</ref>
+
+Texas A&M took an early lead with a 52-yard field goal by Daniel LaCamera in the first quarter. On the very next offensive play for Alabama, running back [[Damien Harris]] broke off a 75-yard touchdown run. The Crimson Tide added a field goal by Andy Pappanastos and a one-yard touchdown run by [[Jalen Hurts]] in the second quarter to make the score 17–3 at the half.
+
+Alabama's opening drive of the second half was a nine-play, 75-yard drive that ended with an eight-yard touchdown pass from Hurts to Henry Ruggs III. On their next drive, Alabama's Robert Foster fumbled the ball, which the Aggies recovered on the Alabama 36 yard line. Texas A&M took advantage of the opportunity and scored via a two-yard touchdown pass from [[Kellen Mond]] to [[Christian Kirk]]. Texas A&M's next drive ended with an interception by [[Minkah Fitzpatrick]] near Alabama's goal line. Four plays later, Alabama was forced to punt out of their own end zone, and the kick was blocked for a safety, after which the score was 24–12 Alabama. Alabama kicked a 44-yard field goal with 2:09 left to play, and then Texas A&M led a touchdown drive in the final minutes that ended with a one-yard Kellen Mond touchdown run to make the score 27–19 with 17 seconds remaining. The Aggies failed to convert an onside kick and Alabama ran out the clock to end the game. Damien Harris finished with 124 yards and a touchdown in the game.<ref name="am recap" />
+{{clear}}
+'''Statistics'''
+{| class="wikitable"
+!Statistic
+!Alabama
+!Texas A&M
+|-
+|Total yards
+| 355
+| 308
+|-
+|Passing yards
+| 123
+| 237
+|-
+|Rushing yards
+| 232
+| 71
+|-
+|Penalties
+| 6–50
+| 6–45
+|-
+|Turnovers
+| 1
+| 3
+|-
+|Time of Possession
+| 27:32
+| 32:28
+|}
+
+=== Arkansas ===
+{{See also|2017 Arkansas Razorbacks football team}}
+{{AFB game box start
+| Title = 
+| Visitor = Arkansas
+| Host = '''No. 1 Alabama'''
+| V1 =0| V2 =0| V3 =3| V4 =6 
+| H1 =17| H2 =7| H3 =7| H4 =10 
+| Location = Tuscaloosa, AL
+| Date = October 14 
+| StartTime = 6:20 p.m.
+| Attendance = 101,821
+| Weather = 76°, Cloudy, Wind E @ 5 mph
+| Referee = Ken Williamson
+| TVAnnouncers= Chris Fowler (play-by-play), Kirk Herbstreit (color), Maria Taylor (sideline)
+| TVStation= ESPN
+}}
+*'''Sources:'''
+{{AFB game box scoring entry |FirstEntry=yes |Quarter=Q1 |Time=14:45 |Team=ALA |Event=Damien Harris 75 yard run (Andy Pappanastos kick) |Score=ALA 7–0 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q1 |Time=11:36 |Team=ALA |Event=Andy Pappanastos 39 yard field goal |Score=ALA 10–0 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q1 |Time=7:24 |Team=ALA |Event=Damien Harris 4 yard run (Andy Pappanastos kick) |Score=ALA 17–0 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter= |Time= |Team= |Event= |Score= |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q2 |Time=1:20 |Team=ALA |Event=Jalen Hurts 11 yard run (Andy Pappanastos kick) |Score=ALA 24–0 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q3 |Time=4:16 |Team=ARK |Event=Connor Limpert 30 yard field goal |Score=ALA 24–3 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q3 |Time=1:25 |Team=ALA |Event=Henry Ruggs III 20 yard pass from Jalen Hurts (Andy Pappanastos kick) |Score=ALA 31–3 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q4 |Time=12:29 |Team=ALA |Event=Najee Harris 4 yard run (Andy Pappanastos kick) |Score=ALA 38–3 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q4 |Time=8:55 |Team=ALA |Event=Andy Pappanastos 21 yard field goal |Score=ALA 41–3 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q4 |Time=3:03 |Team=ARK |Event=Jordan Jones 3 yard pass from [[Cole Kelley]] (Connor Limpert PAT missed) |Score=ALA 41–9 |LastEntry=yes}}
+{{AFB game box end}}
+Alabama next hosted SEC West foe [[2017 Arkansas Razorbacks football team|Arkansas]], who was 2–3 (0–2 SEC) at the time of the game. The Crimson Tide won in a blowout, 41–9.<ref name="arkansas recap">{{cite web|url=https://www.espn.com/college-football/recap?gameId=400933886|title=Damien Harris, No. 1 Alabama beat Arkansas 41–9|website=ESPN.com|agency=Associated Press}}</ref>
+
+On the very first offensive play of the game, Alabama's [[Damien Harris]] ran for a 75-yard touchdown. Arkansas's first drive resulted in a three-and-out followed by a fumbled snap by the punter, resulting in a turnover on downs at the Arkansas 25. Alabama answered with a 39-yard field goal. After another Arkansas three-and-out, Alabama completed a 65-yard drive that ended with a four-yard score by Damien Harris, after which the score was 17–0 midway through the first quarter. Alabama struggled to move the ball for their next few drives, but scored again in the final two minutes of the half via an 11-yard touchdown run by [[Jalen Hurts]], and the score was 24–0 at halftime.
+
+Alabama's first drive in the second half ended with a Jalen Hurts interception to Arkansas's Kevin Richardson II, after which Arkansas scored their first points of the day via a 30-yard field goal. Hurts responded with a 20-yard touchdown pass to Henry Ruggs III on the next drive. Alabama's first drive of the fourth quarter ended with a four-yard touchdown run by freshman [[Najee Harris]]. Arkansas's first touchdown came with 3:03 left to go via a three-yard touchdown pass from Cole Kelley to Jordan Jones, after which Alabama ran out with the clock with a final score of 41–9. Damien Harris finished with 125 yards and two touchdowns on just nine carries in the game.<ref name="arkansas recap" />
+
+'''Statistics'''
+{| class="wikitable"
+!Statistic
+!Arkansas
+!Alabama
+|-
+|Total yards
+| 227
+| 496
+|-
+|Passing yards
+| 200
+| 188
+|-
+|Rushing yards
+| 27
+| 308
+|-
+|Penalties
+| 5–25
+| 6–66
+|-
+|Turnovers
+| 1
+| 2
+|-
+|Time of Possession
+| 29:33
+| 30:27
+|}
+
+=== Tennessee ===
+{{See also|2017 Tennessee Volunteers football team|Third Saturday in October}}
+{{AFB game box start
+| Title = Third Saturday of October
+| Visitor = Tennessee
+| Host = '''No. 1 Alabama'''
+| V1 =0| V2 =0| V3 =7| V4 =0 
+| H1 =7| H2 =14| H3 =10| H4 =14
+| Location = Tuscaloosa, AL
+| Date = October 21
+| StartTime = 2:39 p.m.
+| Attendance = 101,821
+| Weather = 81°, Mostly Sunny, Wind SE @ 11 mph
+| Referee = Marc Curles
+| TVAnnouncers= Brad Nessler (play-by-play), Gary Danielson (color), Allie LaForce (sideline)
+| TVStation= CBS
+}}
+*'''Sources:'''
+{{AFB game box scoring entry |FirstEntry=yes |Quarter=Q1 |Time=8:21 |Team=ALA |Event=Bo Scarbrough 1 yard run (Andy Pappanastos kick) |Score=ALA 7–0 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q2 |Time=4:48 |Team=ALA |Event=Bo Scarbrough 1 yard run (Andy Pappanastos kick) |Score=ALA 14–0 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q2 |Time=1:18 |Team=ALA |Event=Damien Harris 11 yard run (Andy Pappanastos kick) |Score=ALA 21–0 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q3 |Time=12:39 |Team=ALA |Event=Irv Smith Jr. 14 yard pass from Jalen Hurts |Score=ALA 28–0 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q3 |Time=6:03 |Team=TENN |Event=Daniel Bituli 97 yard interception return (Brent Cimaglia kick) |Score=ALA 28–7 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q3 |Time=3:13 |Team=ALA |Event=Andy Pappanastos 25 yard field goal |Score=ALA 31–7 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q4 |Time=12:59 |Team=ALA |Event=Tua Tagovailoa 23 yard run (Andy Pappanastos kick) |Score=ALA 38–7 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q4 |Time=4:49 |Team=ALA |Event=Henry Ruggs III 60 yard pass from Tua Tagovailoa (Andy Pappanastos kick) |Score=ALA 45–7 |LastEntry=yes}}
+{{AFB game box end}}
+Alabama next hosted its protected East Division rival [[2017 Tennessee Volunteers football team|Tennessee]]. Alabama won in a blowout, 45–7, their 11th straight win in the series.<ref name="tennessee recap">{{cite web|url=https://www.espn.com/college-football/recap?gameId=400933893|title=No. 1 Alabama routs struggling rival Tennessee, 45–7|website=ESPN.com|agency=Associated Press|date=October 21, 2017}}</ref>
+
+Tennessee received the opening kickoff but was forced to punt after three plays. Alabama's first drive was a 12-play, 63-yard drive that ended in a one-yard touchdown run by [[Bo Scarbrough]]. In the second quarter, an 85-yard drive ended in another one-yard score by Scarbrough, and with 1:18 remaining in the half, [[Damien Harris]] capped a 77-yard drive with an 11-yard touchdown run. The score was 21–0 at halftime.
+
+Alabama's opening drive of the second half ended with a 14-yard touchdown pass from [[Jalen Hurts]] to [[Irv Smith Jr.]] [[Tua Tagovailoa]] came in at quarterback and led a drive down to the Tennessee 5 yard line, but Tennessee's Daniel Bituli intercepted a pass and returned it for a 97-yard score for Tennessee's only points on the day. Tagovailoa added a 23-yard rushing touchdown and a 60-yard passing touchdown to Henry Ruggs III before the end of the game to make the score 45–7 at the final horn. Alabama out-gained Tennessee 604 to 108 in total yards on the day.<ref name="tennessee recap" />
+
+'''Statistics'''
+{| class="wikitable"
+!Statistic
+!Tennessee
+!Alabama
+|-
+|Total yards
+| 108
+| 604
+|-
+|Passing yards
+| 44
+| 332
+|-
+|Rushing yards
+| 64
+| 272
+|-
+|Penalties
+| 9–81
+| 7–56
+|-
+|Turnovers
+| 2
+| 1
+|-
+|Time of Possession
+| 25:09
+| 34:51
+|}
+
+=== LSU ===
+{{See also|2017 LSU Tigers football team}}
+{{AFB game box start
+| Title = 
+| Visitor = No. 18 LSU
+| Host = '''No. 1 Alabama'''
+| V1 =0| V2 =3| V3 =7| V4 =0 
+| H1 =7| H2 =7| H3 =7| H4 =3 
+| Location = Tuscaloosa, AL
+| Date = November 4
+| StartTime = 7:10 p.m.
+| Attendance = 101,821
+| Weather = 69°, Partly Cloudy, Wind S @ 1 mph
+| Referee = John McDaid
+| TVAnnouncers= Brad Nessler (play-by-play), Gary Danielson (color), Allie LaForce (sideline)
+| TVStation= CBS
+}}
+*'''Sources:'''
+{{AFB game box scoring entry |FirstEntry=yes |Quarter=Q1 |Time=6:08 |Team=ALA |Event=Irv Smith Jr. 4 yard pass from Jalen Hurts (Andy Pappanastos kick) |Score=ALA 7–0 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q2 |Time=14:17 |Team=ALA |Event=Bo Scarbrough 9 yard run (Andy Pappanastos kick) |Score=ALA 14–0 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q2 |Time=8:38 |Team=LSU |Event=Connor Culp 21 yard field goal |Score=ALA 14–3 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q3 |Time=2:55 |Team=ALA |Event=Jalen Hurts 3 yard run (Andy Pappanastos kick) |Score=ALA 21–3 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q3 |Time=1:48 |Team=LSU |Event=Darrel Williams 2 yard run (Connor Culp kick) |Score=ALA 21–10 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q4 |Time=13:25 |Team=ALA |Event=Andy Pappanastos 40 yard field goal |Score=ALA 24–10 |LastEntry=yes}}
+{{AFB game box end}}
+Alabama next faced their second ranked opponent of the year in a home game against SEC West foe No. 18 [[2017 LSU Tigers football team|LSU]]. In a low-scoring game for the Tide, Alabama led by two scores for most of the game and won by a score of 24–10.<ref name="lsu recap">{{cite web|url=https://www.espn.com/college-football/recap?gameId=400933904|title=Hurts, No. 1 Alabama hold off No. 19 LSU, 24–10|date=November 5, 2017|website=ESPN.com|agency=Associated Press}}</ref>
+
+Alabama got on the board first after a 90-yard drive ended with a four-yard touchdown pass from [[Jalen Hurts]] to [[Irv Smith Jr.]] Late in the first quarter, Alabama safety [[Ronnie Harrison]] intercepted a pass from LSU's [[Danny Etling]] at the LSU 37, after which [[Bo Scarbrough]] ran for a nine-yard touchdown run to make the score 14–0. LSU's next drive moved the ball to the Alabama 4 yard line but the Tigers settled for a 21-yard field goal. The score was 14–3 at halftime.
+
+The teams struggled to move the ball at the start of the second half, until Jalen Hurts capped a 56-yard drive with a three-yard touchdown run late in the third quarter. LSU responded with their own touchdown drive, in which [[Darrel Williams]] ran for a 54-yard run to the Alabama 2 yard line and ran in for the score two plays later. Alabama's Andy Pappanastos kicked a 40-yard field goal to make the score 24–10 with 13:25 left to play. The Alabama defense was the story for the rest of the game, as LSU accumulated only 24 yards on three drives in the final 13 minutes, while the Alabama offense did not score.<ref name="lsu recap" />
+
+'''Statistics'''
+{| class="wikitable"
+!Statistic
+!LSU
+!Alabama
+|-
+|Total yards
+| 306
+| 299
+|-
+|Passing yards
+| 155
+| 183
+|-
+|Rushing yards
+| 151
+| 116
+|-
+|Penalties
+| 5–30
+| 1–11
+|-
+|Turnovers
+| 1
+| 0
+|-
+|Time of Possession
+| 34:07
+| 25:53
+|}
+
+=== at Mississippi State ===
+{{See also|2017 Mississippi State Bulldogs football team}}
+{{AFB game box start
+| Title = 
+| Visitor = '''No. 1 Alabama'''
+| Host =No. 19 Mississippi State
+| V1 =7| V2 =7| V3 =3| V4 =14
+| H1 =7| H2 =7| H3 =7| H4 =3
+| Location = [[Starkville, Mississippi|Starkville, MS]]
+| Date = November 11
+| StartTime = 6:01 p.m.
+| Attendance = 61,344
+| Weather = 54°, Clear Skies, Wind ESE @ 2 mph
+| Referee = Ken Williamson
+| TVAnnouncers= [[Dave Pasch]] (play-by-play), [[Greg McElroy]] (color), [[Tom Luginbill]] (sideline)
+| TVStation= ESPN
+}}
+*'''Sources:'''
+{{AFB game box scoring entry |FirstEntry=yes |Quarter=Q1 |Time=3:37 |Team=MSST |Event=Aeris Williams 11 yard run (Jace Christmann kick) |Score=MSST 7–0 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q1 |Time=1:43 |Team=ALA |Event=Jalen Hurts 1 yard run (Andy Pappanastos kick) |Score=TIED 7–7 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q2 |Time=10:39 |Team=MSST |Event=Aeris Williams 5 yard run (Jace Christmann kick) |Score=MSST 14–7 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q2 |Time=9:26 |Team=ALA |Event=Josh Jacobs 1 yard run (Andy Pappanastos kick) |Score=TIED 14–14 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q3 |Time=12:41 |Team=ALA |Event=Andy Pappanastos 30 yard field goal |Score=ALA 17–14 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q3 |Time=6:03 |Team=MSST |Event=Nick Fitzgerald 2 yard run (Jace Christmann kick) |Score=MSST 21–17 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q4 |Time=14:13 |Team=MSST |Event=Jace Christmann 25 yard field goal |Score=MSST 24–17 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q4 |Time=9:49 |Team=ALA |Event=Damien Harris 14 yard run (Andy Pappanastos kick) |Score=TIED 24–24 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q4 |Time=0:25 |Team=ALA |Event=DeVonta Smith 26 yard pass from Jalen Hurts (Andy Pappanastos kick) |Score=ALA 31–24 |LastEntry=yes}}
+{{AFB game box end}}
+After defeating LSU, Alabama traveled to play No. 19 [[2017 Mississippi State Bulldogs football team|Mississippi State]]. Alabama pulled ahead late to secure a 31–24 victory.<ref name="miss state recap">{{cite web|url=https://www.espn.com/college-football/recap?gameId=400933916|title=Late TD lifts Alabama over Mississippi State|date=November 11, 2017|website=ESPN.com|agency=Associated Press}}</ref>
+
+Mississippi State opened the scoring with an 11-yard touchdown run from Aeris Williams on their second drive. Alabama responded with a 65-yard drive that included a 63-yard pass from [[Jalen Hurts]] to [[Calvin Ridley]] and ended with a one-yard touchdown run from Hurts. Mississippi State's next drive again ended with an Aeris Williams touchdown run, this time from five yards out. Once again, Alabama responded with a touchdown drive, as Hurts connected with Ridley again for a 61-yard pass and [[Josh Jacobs]] ended the drive with a one-yard run. Both teams failed to score for the last nine minutes of the half, and the 14–14 score carried into halftime.
+
+Alabama received the second half kickoff and advanced to the Mississippi State 12 yard line but settled for a 30-yard field goal from Andy Pappanastos. The Bulldogs then went on a 13-play, 69-yard drive that ended with a two-yard touchdown run by quarterback [[Nick Fitzgerald (American football)|Nick Fitzgerald]] to take the lead. The Bulldogs extended their lead to seven points early in the fourth quarter with a 25-yard field goal. Alabama tied the game with a 14-yard touchdown run by [[Damien Harris]] with 9:49 left to go. A would-be go-ahead 41-yard field goal from Alabama missed with 2:03 left to go, but Alabama forced a Mississippi State three-and-out and got the ball back with 1:01 left on the clock. Jalen Hurts marched the team down the field and scored the go-ahead touchdown via a 26-yard pass to DeVonta Smith with 25 seconds left. Mississippi State attempted a Hail Mary pass as time expired, but the pass sailed out of the endzone and the game ended at 31–24 Alabama.<ref name="miss state recap" />
+
+'''Statistics'''
+{| class="wikitable"
+!Statistic
+!Alabama
+!Mississippi State
+|-
+|Total yards
+| 444
+| 330
+|-
+|Passing yards
+| 242
+| 158
+|-
+|Rushing yards
+| 202
+| 172
+|-
+|Penalties
+| 5–60
+| 4–30
+|-
+|Turnovers
+| 0
+| 0
+|-
+|Time of Possession
+| 21:04
+| 38:56
+|}
+
+=== Mercer ===
+{{See also|2017 Mercer Bears football team}}
+{{AFB game box start
+| Title = 
+| Visitor = Mercer
+| Host = '''No. 1 Alabama'''
+| V1 =0| V2 =0| V3 =0| V4 =0
+| H1 =14| H2 =21| H3 =14| H4 =7
+| Location = Tuscaloosa, AL
+| Date = November 18
+| StartTime = 11:01 a.m.
+| Attendance = 101,821
+| Weather = 71°, Cloudy skies, Wind S @ 11 mph
+| Referee = Lee Hedrick
+| TVAnnouncers= [[Tom Hart (sportscaster)|Tom Hart]] (play-by-play), [[Jordan Rodgers]] (color), [[Cole Cubelic]] (sideline)
+| TVStation= SEC Network 
+}}
+*'''Sources:'''
+{{AFB game box scoring entry |FirstEntry=yes |Quarter=Q1 |Time=11:27 |Team=ALA |Event=Irv Smith Jr. 8 yard pass from Jalen Hurts (J. K. Scott kick) |Score=ALA 7–0 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q1 |Time=6:35 |Team=ALA |Event=Najee Harris 3 yard run (J. K. Scott kick) |Score=ALA 14–0 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q2 |Time=14:49 |Team=ALA |Event=Calvin Ridley 66 yard pass from Jalen Hurts (J. K. Scott) |Score=ALA 21–0 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q2 |Time=13:26 |Team=ALA |Event=Josh Jacobs 7 yard pass from Jalen Hurts (J. K. Scott kick) |Score=ALA 28–0 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q2 |Time=10:39 |Team=ALA |Event=Hale Hentges 4 yard pass from Tua Tagovailoa (J. K. Scott kick) |Score=ALA 35–0 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q3 |Time=4:18 |Team=ALA |Event=Cam Sims 8 yard pass from Tua Tagovailoa (J. K. Scott kick) |Score=ALA 42–0 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q3 |Time=3:06 |Team=ALA |Event=Brian Robinson 6 yard run (J. K. Scott kick) |Score=ALA 49–0 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q4 |Time=14:55 |Team=ALA |Event=Derek Kief 13 yard pass from Tua Tagovailoa (J. K. Scott kick) |Score=ALA 56–0 |LastEntry=yes}}
+{{AFB game box end}} 
+Alabama next returned home for their final non-conference game against [[Football Championship Subdivision|FCS]] opponent [[2017 Mercer Bears football team|Mercer]]. Alabama won in a predictable blowout, 56–0.<ref name="mercer recap">{{cite web|url=https://www.espn.com/college-football/recap?gameId=400933921|title=No. 1 Alabama blasts Mercer 56–0, moves on to Iron Bowl|date=November 18, 2017|website=ESPN.com|agency=Associated Press}}</ref>
+
+Alabama's first five possessions of the first half all ended with touchdowns. The first came from an eight-yard pass from [[Jalen Hurts]] to [[Irv Smith Jr.]], followed by a three-yard score by [[Najee Harris]]. Hurts threw two more touchdown passes in the first half via a 66-yard pass to [[Calvin Ridley]] and a seven-yard pass to [[Josh Jacobs]]. [[Tua Tagovailoa]] threw a four-yard touchdown pass to Hale Hentges in the second quarter. In the second half, Alabama was forced to punt once before rattling off three more touchdown drives with mostly backups on the field to bring the score to 56–0.<ref name="mercer recap" />
+
+'''Statistics'''
+{| class="wikitable"
+!Statistic
+!Mercer
+!Alabama
+|-
+|Total yards
+| 161
+| 530
+|-
+|Passing yards
+| 54
+| 265
+|-
+|Rushing yards
+| 107
+| 265
+|-
+|Penalties
+| 2–10
+| 1–5
+|-
+|Turnovers
+| 3
+| 2
+|-
+|Time of Possession
+| 34:48
+| 25:12
+|}
+
+=== at Auburn ===
+{{See also|2017 Auburn Tigers football team|Iron Bowl}}
+{{AFB game box start
+| Title = Iron Bowl
+| Visitor = No. 1 Alabama
+| Host = '''No. 6 Auburn'''
+| V1 =0| V2 =7| V3 =7| V4 =0
+| H1 =7| H2 =3| H3 =10| H4 =6
+| Location =  [[Auburn, Alabama|Auburn, AL]]
+| Date = November 25
+| StartTime = 2:41 p.m.
+| Attendance = 87,451
+| Weather = 63°, Mostly Cloudy, Wind W @ 6 mph
+| Referee = Matt Loeffler
+| TVAnnouncers= Brad Nessler (play-by-play), Gary Danielson (color), Allie LaForce (sideline)
+| TVStation= CBS 
+}}
+*'''Sources:'''
+{{AFB game box scoring entry |FirstEntry=yes |Quarter=Q1 |Time=4:38 |Team=AUB |Event=Nate Craig-Myers 3 yard pass from Kerryon Johnson (Daniel Carlson kick) |Score=AUB 7–0 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q2 |Time=8:31 |Team=ALA |Event=Jerry Jeudy 36 yard pass from Jalen Hurts (Andy Pappanastos kick) |Score=TIED 7–7 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=2Q |Time=0:00 |Team=AUB |Event=Daniel Carlson 33 yard field goal |Score=AUB 10–7 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=3Q |Time=13:22 |Team=ALA |Event=Bo Scarbrough 21 yard run (Andy Pappanastos kick) |Score=ALA 14–10 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q3 |Time=10:12 |Team=AUB |Event=Daniel Carlson 44 yard field goal |Score=ALA 14–13 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q3 |Time=3:02 |Team=AUB |Event=Kerryon Johnson 1 yard run (Daniel Carlson kick) |Score=AUB 20–14 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q4 |Time=12:49 |Team=AUB |Event=Jarrett Stidham 16 yard run (two point conversion failed) |Score=AUB 26–14 |LastEntry=yes}}
+{{AFB game box end}}
+In the final game of the regular season, Alabama traveled to play in-state rival No. 6 [[2017 Auburn Tigers football team|Auburn]] in the 82nd [[Iron Bowl]]. Two weeks earlier, Auburn had defeated then-No. 2 [[2017 Georgia Bulldogs football team|Georgia]] at home, and could claim the West Division title with another home win against the top-ranked Crimson Tide. Auburn did just that, pulling off the 26–14 victory. It was Auburn's first win in the rivalry since upsetting top-ranked Alabama in 2013 in a game known as the [[Kick Six]].<ref name="auburn recap">{{cite web|url=https://www.espn.com/college-football/recap?gameId=400933932|title=No. 6 Auburn tops No. 1 Alabama 26–14, earns SEC title shot|date=November 25, 2017|website=ESPN.com|agency=Associated Press}}</ref>
+
+In Auburn's second drive of the game, the Tigers led a 12-play, 95-yard drive that ended with a three-yard touchdown pass from running back [[Kerryon Johnson]] to Nate Craig-Myers. Alabama's next drive ended with a fumble by [[Jalen Hurts]]. Auburn got as far as the Alabama 4 yard line but quarterback [[Jarrett Stidham]] fumbled the ball as well. Two drives later, Alabama tied the game with a 36-yard pass from Jalen Hurts to [[Jerry Jeudy]]. Auburn kicked a 33-yard field goal as time expired in the second quarter to make the score 10–7 Auburn at halftime.
+
+Alabama received the second half kickoff and took the lead with a 21-yard touchdown run by [[Bo Scarbrough]]. Auburn was able to score on its next two drives via a 44-yard field goal and then a one-yard touchdown run by Kerryon Johnson, making the score 20–14 Auburn. Alabama's next drive ended with a botched field goal snap and a turnover on downs. Auburn then extended their lead early in the fourth quarter with a 16-yard touchdown run by Jarrett Stidham. Auburn failed on the two-point attempt, and the score was 26–14. Alabama's next two drives were both lengthy but ended with failed fourth down attempts and turnovers on downs. Auburn got the ball with 2:21 left to go and was able to wind down the clock to win the game.<ref name="auburn recap" />
+
+'''Statistics'''
+{| class="wikitable"
+!Statistic
+!Alabama
+!Auburn
+|-
+|Total yards
+| 314
+| 408
+|-
+|Passing yards
+| 103
+| 240
+|-
+|Rushing yards
+| 211
+| 168
+|-
+|Penalties
+| 9–65
+| 4–40
+|-
+|Turnovers
+| 1
+| 1
+|-
+|Time of Possession
+| 23:58
+| 36:02
+|}
+
+=== vs. Clemson (Sugar Bowl) ===
+{{See also|2017 Clemson Tigers football team|2018 Sugar Bowl}}
+{{AFB game box start
+| Title     = Allstate Sugar Bowl- CFP Semifinal
+| Visitor   = '''No. 4 Alabama'''
+| Host      = No. 1 Clemson 
+| V1 =10 | V2 =0 | V3 =14 | V4= 0
+| H1 =0 | H2 =3 | H3 =3 | H4 = 0
+| Location  = [[New Orleans, LA]]
+| Date      = January 1, 2018
+| StartTime = 8:01 p.m.
+| Attendance = 72,360
+| Weather    = Indoors 
+| Referee    = Land Clark
+| TVAnnouncers = Joe Tessitore (play-by-play), Todd Blackledge (color), Holly Rowe (sideline) and [[Laura Rutledge]] (Sideline)
+| TVStation    = ESPN 
+}}
+*'''Sources:'''
+{{AFB game box scoring entry |FirstEntry=yes |Quarter=Q1 |Time=5:23 |Team=ALA |Event=Andy Pappanastos 24 yard field goal |Score=ALA 3–0 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q1 |Time=0:12 |Team=ALA |Event=Calvin Ridley 12 yard pass from Jalen Hurts (Andy Pappanastos kick) |Score=ALA 10–0 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q2 |Time=10:00 |Team=CLEM |Event=Alex Spence 44 yard field goal |Score=ALA 10–3 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q3 |Time=12:45 |Team=CLEM |Event=Alex Spence 42 yard field goal |Score=ALA 10–6 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q3 |Time=5:40 |Team=ALA |Event=Daron Payne 1 yard pass from Jalen Hurts (Andy Pappanastos kick) |Score=ALA 17–6 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q3 |Time=5:27 |Team=ALA |Event=Mack Wilson 18 yard interception return (Andy Pappanastos kick) |Score=ALA 24–6 |LastEntry=yes}}
+{{AFB game box end}}
+
+During the Final Selection Day by the College Football Playoff committee held on December 3, 2017, Alabama was selected over the only other serious contenders, the [[2017 Ohio State Buckeyes football team|Ohio State Buckeyes]] and the [[2017 Wisconsin Badgers football team|Wisconsin Badgers]], for inclusion in the CFP at number 4. This decision was controversial for some media outlets and commentators. Wisconsin was 12-0 heading into the Big Ten Championship and had a Playoff spot locked up if they were to win, but they lost 27–21 to Ohio State, who was 10–2. Neither the Buckeyes nor the Badgers would receive the 4th Playoff spot, as Ohio State had 2 losses (including a 55-24 drubbing by Iowa) and Wisconsin had a weak strength of schedule compared to other Playoff contenders.<ref>{{cite web|url=https://www.usatoday.com/story/sports/college/columnist/dan-wolken/2017/12/03/college-football-playoff-committee-got-wrong-alabama-brand-loyalty-only/917333001/|title=The College Football Playoff committee got it wrong: Alabama is in on brand loyalty only|date=December 3, 2017|first=Dan|last=Wolken|website=USA Today}}</ref><ref>{{cite web|url=http://thebiglead.com/2017/12/03/alabama-in-the-playoff-over-ohio-state-the-day-college-football-died/|title=Alabama in the Playoff Over Ohio State: The Day College Football Died|date=December 3, 2017|website=TheBigLead.com|access-date=January 10, 2018}}</ref><ref>{{cite web|url=https://www.seccountry.com/alabama/skip-bayless-ohio-state-time-robbed-alabama-winning-spot-college-football-playoff|title=Skip Bayless: Ohio State was 'all-time robbed' with Alabama winning spot in College Football Playoff|date=December 4, 2017|website=SECCountry.com|access-date=January 10, 2018}}</ref>
+
+Going into the game Alabama was looking to avenge losing on the last play of the game during the [[2017 College Football Playoff National Championship|2016 College Football National Championship Game]] against Clemson and to prove they belonged in the CFP after their controversial inclusion. At the beginning of the game, Alabama won the coin toss and elected to defer their choice to the second half. The game was marked throughout the game by strong defensive performances by both Clemson and a healthy, rejuvenated Alabama defense. During the middle of the first quarter, Alabama had an opportunity in the red zone stalled and settled for a 24-yard field goal from kicker Andy Pappanastos (AL 3 – CLEM 0). After another 3 and out by Clemson, Alabama would, with great field position, drive down the field which culminated in a 12-yard pass from QB Jalen Hurts to Calvin Ridley (AL 10 – CLEM 0). Clemson, however would respond in the second quarter with a drive which ended with a 44-yard FG from Clemson kicker Alex Spence(AL 10 – CLEM 3). Defensive performances by both teams would keep this score the same going into the half.
+
+In the second half, Alabama would receive the ball but uncharacteristically fumbled deep in their own territory on a muffed handoff between QB Jalen Hurts and RB Damien Harris. A strong Alabama defensive response would limit this turnover to a 42-yard Alex Spence FG (AL 10 – CLEM 6). After an Alabama three and out, a promising Clemson drive would be cut short when Clemson QB Kelly Bryant was tackled as he threw the ball causing it to wobble into the arms of Alabama defensive tackle [[Daron Payne]] for an interception. Alabama would capitalize on this momentum with a drive into the Clemson redzone, where, on second and goal, Alabama would bring in their goal line set which includes Payne as a downhill blocker fullback. However, instead of running Payne up the middle, he would roll out for a 1-yard reception from Jalen Hurts (AL 17- CLEM 6) in what is affectionately known as a "big man touchdown".  On the first play of Clemson's next drive, Kelly Bryant's intended pass to [[Deon Cain]] was deflected by Alabama's Levi Wallace into the arms of Mack Wilson for an interception returned for a touchdown (ALA 24 CLEM 6). The Alabama defense would control Clemson for the remainder of the 3rd and 4th quarter, ending the game (ALA 24 CLEM 6).
+
+'''Statistics'''
+{| class="wikitable"
+!Statistic
+!Alabama
+!Clemson
+|-
+|Total yards
+| 261
+| 188
+|-
+|Passing yards
+| 120
+| 124
+|-
+|Rushing yards
+| 141
+| 64
+|-
+|Penalties
+| 2–10
+| 4–29
+|-
+|Turnovers
+| 1
+| 2
+|-
+|Time of Possession
+| 32:11
+| 27:49
+|}
+
+=== vs. Georgia (CFP National Championship) ===
+{{See also|2017 Georgia Bulldogs football team|2018 College Football Playoff National Championship}}
+{{AFB game box start
+| Title     = CFP National Championship
+| Visitor   = '''No. 4 Alabama'''
+| Host      = No. 3 Georgia 
+| V1 =0 | V2 =0 | V3 =10 | V4= 10 | VOT= 6 
+| H1 =0 | H2 =13 | H3 =7 | H4 = 0 | HOT= 3
+| Location  = Atlanta, GA
+| Date      = January 8, 2018
+| StartTime = 8:19 p.m.
+| Attendance = 77,430
+| Weather    = Indoors 
+| Referee    = Dan Capron
+| TVAnnouncers = Chris Fowler (play-by-play), Kirk Herbstreit (color), Maria Taylor & Tom Rinaldi (sideline)
+| TVStation    = ESPN 
+}}
+*'''Sources:'''
+{{AFB game box scoring entry |FirstEntry=yes |Quarter=2Q |Time=14:14 |Team=UGA |Event=Rodrigo Blankenship 41 yard field goal |Score=UGA 3–0 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=2Q |Time=7:33 |Team=UGA |Event=Rodrigo Blankenship 27 yard field goal |Score=UGA 6–0 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=2Q |Time=0:07 |Team=UGA |Event=[[Mecole Hardman]] 1 yard run (Rodrigo Blankenship kick) |Score=UGA 13–0 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q3 |Time=8:52 |Team=ALA |Event=Henry Ruggs III 6 yard pass from Tua Tagovailoa (Andy Pappanastos kick) |Score=UGA 13–7 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q3 |Time=6:52 |Team=UGA |Event=Mecole Hardman 80 yard pass from Jake Fromm (Rodrigo Blankenship kick) |Score=UGA 20–7 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q3 |Time=5:15 |Team=ALA |Event=Andy Pappanastos 43 yard field goal |Score=UGA 20–10 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q4 |Time=9:24 |Team=ALA |Event=Andy Pappanastos 30 yard field goal |Score=UGA 20–13 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=Q4 |Time=3:49 |Team=ALA |Event=Calvin Ridley 7 yard pass from Tua Tagovailoa (Andy Pappanastos kick) |Score=TIED 20–20 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=OT |Time= |Team=UGA |Event=Rodrigo Blankenship 51 yard field goal |Score=UGA 23–20 |LastEntry=}}
+{{AFB game box scoring entry |FirstEntry= |Quarter=OT |Time= |Team=ALA |Event=DeVonta Smith 41 yard pass from Tua Tagovailoa |Score=ALA 26–23 |LastEntry=yes}}
+{{AFB game box end}}
+
+After Alabama's win in the CFP Semi-final in the Sugar Bowl over Clemson and Georgia's overtime win over Oklahoma in the Rose Bowl, Alabama and Georgia, who did not play during SEC play, were slated to play on January 8, 2018, in the Mercedes-Benz Dome in Atlanta, Georgia for the [[2018 College Football Playoff National Championship|2018 College Football National Championship Game]]. This game marked the first time ex-Defensive Coordinator for Alabama [[Kirby Smart]], head coach of Georgia faced off against his mentor Nick Saban.
+
+Alabama won the coin toss and elected to defer. On Georgia's opening drive, Alabama's Tony Brown intercepted a pass intended for Georgia's [[Riley Ridley]], the younger brother of Alabama's Calvin Ridley. Alabama used this momentum to get Andy Pappanastos in a position for a 40-yard field goal, which he shanked badly to the left. This was Alabama's only meaningful offensive production for the entire half. On the Georgia side, Georgia QB [[Jake Fromm]] utilized a very effective balanced offensive to stress an increasingly exhausted Alabama defense (due to a combination of abysmal offensive production by Alabama and excellent, preternatural play from the Georgia offense). During the middle of the first quarter, on third and 20, the Alabama defense were gashed by Georgia's [[Sony Michel]] for 26 yards to get within field goal range. The Alabama defense tightened up and held Georgia to a completed 41-yard field goal from Georgia's [[Rodrigo Blankenship]] (AL 0 GA 3). After another Alabama three and out, Georgia again marched down the field to the Alabama red zone.  Again, Alabama held Georgia to a field goal, this time from 27 yards (AL 0 GA 6). Alabama and Georgia traded minimal drives until Georgia gained possession of the ball with 1:12 left in the half. On this drive, which included a strong QB run from Jake Fromm, Georgia ultimately capitalized on a tired and frustrated Alabama defense with a 1-yard touchdown run by Georgia Mecole Hardman (AL 0 GA 13). Alabama took a knee to end the half.
+
+Alabama received the ball to start the half, with one significant modification of personnel: benching two-year starting QB Jalen Hurts for true freshman Hawaiian phenom Tua Tagovailoa. Though Alabama did not see an immediate benefit—their first drive going for a three and out—Tua almost single-handedly resurrected a rudderless Alabama offense.
+
+After holding Georgia to a three and out, a reinvigorated Alabama offense faced a third down and 7 near midfield.  Tua eluded four unblocked defenders in the backfield and ran for an Alabama first down. Capturing the momentum, Alabama sealed the drive with a 6-yard strike from Tua to Henry Ruggs III (AL 7 GA 13). Four plays into Georgia's next drive, on third and long, Fromm threw an 80-yard pass to Mecole Hardman for a touchdown (AL 7 GA 20), negating Alabama's gain. Worse yet for Alabama, on its next possession, Tua was picked off deep in Alabama territory on an ill-advised pass.  At the brink of collapse, Alabama received a godsend on the very next play in a deflected Jake Fromm pass for an Alabama interception by Raekwon Davis. Using this sudden turnover, Alabama drove into field goal range with a 43-yard Andy Pappanastos field goal (AL 10 GA 20). Alabama and Georgia traded minimal drives to end the third quarter. On Georgia's first drive of the fourth quarter, the beleaguered Alabama defense once more stood tall and allowed Alabama to get the ball back. During Alabama's first drive of the fourth quarter, another freshman phenom, RB Najee Harris, put the Alabama offense in position for another completed FG, this time from 30 yards (AL 13 GA 20). After stopping Georgia on its next possession, Alabama again drove down the field.  On fourth down and 4, deep in Georgia territory, Alabama elected to go for the touchdown instead of kicking another field goal. Tua's pass was completed into triple coverage to Calvin Ridley for a 7-yard touchdown (AL 20 GA 20). The exhausted Alabama defense proved once again their mettle and held Georgia to a three and out. In prime position with 2:50 left in the game, Alabama drove down the field and set up a potentially game-winning field goal with three seconds left on the clock. However, reminiscent of his first kick of the game, Andy Pappanastos, missed wide left from 36 yards out, sending the game into overtime.
+[[File:Alabama Crimson Tide at White House 2018.jpg|thumb|2017 Alabama Crimson Tide with [[Donald Trump]] at the [[White House]] in 2018.]]
+In overtime, Alabama again won the coin toss and elected to play defense. For the last time, the Alabama defense stood tall with a Terrell Lewis sack of Jake Fromm for a 13-yard loss. Despite the distance, a stellar 51-yard kick for from Rodrigo Blankenship put Georgia up. (AL 20 GA 23). On Alabama's first play of their drive, Tua, showing his inexperience, attempted to outmaneuver two unblocked defenders in the backfield instead of throwing the ball away, putting Alabama back 16 yards. With everything on the line, instead of trying to get some of the yards back, Alabama elected to run what it calls "Seattle,"<ref>{{cite web|url=https://www.seattletimes.com/sports/uw-husky-football/alabama-won-the-national-championship-over-georgia-on-a-play-called-seattle/|title=Alabama won the national championship over Georgia on a play called ... "Seattle"?|date=January 9, 2018|website=SeattleTimes.com|access-date=January 10, 2018}}</ref> a play designed for long passes. Tua, recognizing [[Zone defense in American football#Cover 2|Cover 2]] in the back, shifted the safety as far to the middle of the field as he could with his eyes,<ref>{{cite web|url=https://www.saturdaydownsouth.com/alabama-football/tua-tagovailoa-describes-saw-final-play-means-national-champion/|title=Tua Tagovailoa describes what he saw on final play, what it means to be a national champion|date=January 9, 2018|website=SaturdayDownSouth.com|access-date=January 10, 2018}}</ref> and then immediately threw a pass to freshman DeVonta Smith for 41 yards and the game-winning touchdown (AL 26 – GA 23). This was Alabama's 17th claimed national championship, 11th AP National Championship, and fifth in nine years for Head Coach Nick Saban.
+
+'''Statistics'''
+{| class="wikitable"
+!Statistic
+!Alabama
+!Georgia
+|-
+|Total yards
+| 371
+| 365
+|-
+|Passing yards
+| 187
+| 232
+|-
+|Rushing yards
+| 184
+| 133
+|-
+|Penalties
+|6–41
+| 6–65
+|-
+|Turnovers
+| 1
+| 2
+|-
+|Time of possession
+| 26:17
+| 33:43
+|}
+
+==Rankings==
+{{Further|2017 NCAA Division I FBS football rankings}}
+{{NCAA Division I FBS CFP ranking movements
+| year            = {{2017}}
+| finalpollweek   = 
+| cfpfirstweek    = 9
+| AP_pre          = 1 <small> (52) </small>
+| coaches_pre     = 1 <small> (49) </small>
+| AP_1            = 1 <small> (60) </small>
+| coaches_1       = 1 <small> (60) </small>
+| AP_2            = 1 <small> (58) </small>
+| coaches_2       = 1 <small> (58) </small>
+| AP_3            = 1 <small> (45) </small>
+| coaches_3       = 1 <small> (59) </small>
+| AP_4            = 1 <small> (52) </small>
+| coaches_4       = 1 <small> (59) </small>
+| AP_5            = 1 <small> (44) </small>
+| coaches_5       = 1 <small> (59) </small>
+| AP_6            = 1 <small> (43) </small>
+| coaches_6       = 1 <small> (57) </small>
+| AP_7            = 1 <small> (61) </small>
+| coaches_7       = 1 <small> (63) </small>
+| AP_8            = 1 <small> (61) </small>
+| coaches_8       = 1 <small> (64) </small>
+| AP_9            = 1 <small> (59) </small>
+| coaches_9       = 1 <small> (65) </small>
+| cfp_9           = 2
+| AP_10           = 1 <small> (56) </small>
+| coaches_10      = 1 <small> (64) </small>
+| cfp_10          = 2
+| AP_11           = 1 <small> (57) </small>
+| coaches_11      = 1 <small> (63) </small>
+| cfp_11          = 1
+| AP_12           = 1 <small> (58) </small>
+| coaches_12      = 1 <small> (63) </small>
+| cfp_12          = 1
+| AP_13           = 5
+| coaches_13      = 5
+| cfp_13          = 5
+| AP_14           = 4
+| coaches_14      = 4
+| cfp_14          = 4
+| AP_15           = 1 <small> (57) </small>
+| coaches_15      = 1 <small> (62) </small>
+}}
+
+==Coaching staff==
+
+{| class="wikitable"
+{{CollegePrimaryHeader|team=Alabama Crimson Tide|Name|Position|Consecutive season at<br>Alabama in current position}}
+|-
+| [[Nick Saban]] || [[Head coach]] ||align=center| 11th
+|-
+| [[Burton Burns]] || Associate head coach and [[running backs coach]] ||align=center| 11th
+|-
+| [[Tosh Lupoi]]|| Co-defensive coordinator and outside linebackers coach ||align=center| (1st as DC) 3rd
+|-
+| [[Jeremy Pruitt]] || [[Defensive coordinator]] and inside [[linebackers]] coach ||align=center| 2nd
+|-
+| [[Mike Locksley]] || Co-offensive coordinator and [[wide receiver]]s coach ||align=center| (1st as OC) 2nd
+|-
+| [[Brian Daboll]] || [[Offensive coordinator]] and [[quarterbacks coach]]  ||align=center| 1st
+|-
+| [[Joe Pannunzio]] || [[Tight end]] coach and [[special teams]] coordinator ||align=center |1st
+|-
+| [[Derrick Ansley]] || [[Defensive back]]s ||align=center| 2nd
+|-
+| [[Karl Dunbar]] || [[Defensive line coach]] ||align=center| 2nd
+|-
+| [[Brent Key]]|| [[Offensive line]]||align=center| 2nd
+|-
+| [[Scott Cochran]] || Strength and conditioning ||align=center| 10th
+|-
+| colspan="4"  style="font-size:8pt; text-align:center;"|'''Reference:'''<ref name=a2>''2016 Alabama Crimson Tide Football Media Guide'', p. 2</ref>
+|}
+
+;Graduate Assistant<ref name="247sports.com">{{Cite web |last=Potter |first=Charlie |date=February 20, 2019 |title=Tracking Alabama's off-field staff changes |url=https://247sports.com/college/alabama/Article/Tracking-Alabama-Footballs-off-the-field-staff-changes-128028255/ |access-date=April 22, 2020 |website=BamaOnLine |language=en-US}}</ref>
+*[[Mike Miller (American football coach, born 1991)|Mike Miller]]
+*[[Nick Perry (safety)|Nick Perry]]
+*Kyle Pope
+;Analysts<ref name="247sports.com"/><ref>{{Cite web|url=https://www.rollbamaroll.com/2017/3/17/14923452/alabama-tide-spring-football-2017-previewing-coaching-staff|title=Alabama Spring Football 2017: Previewing the Coaches|last=CB969|date=March 17, 2017|website=Roll 'Bama Roll|language=en|access-date=April 22, 2020}}</ref><ref name="a576">{{cite web | last=Russo | first=Ralph D. | title=Analysts provide manpower and brainpower to football powers | website=AP News | date=2017-01-07 | url=https://apnews.com/general-news-ae19f2acca9d4261917b53aa3b5c1d9c | access-date=2025-01-12}}</ref>
+
+*[[William Vlachos]]
+*Wes Neighbors
+*[[Chris Weinke]]
+*[[Shea Tierney]]
+*Garrett Cox
+*Dean Altobelli
+*Brendan Farrell
+*[[Rob Ezell]]
+*[[Alex Mortensen]]
+*Dan Werner
+*[[Brian Niedermeyer]]
+*[[Freddie Roach (American football)|Freddie Roach]]
+
+==Roster==
+{| class="toccolours" style="text-align: left;"
+|-
+| colspan=11 style="color:#FFFFFF;background:#9E1B32; text-align: center"| '''2017 Alabama Crimson Tide Football'''
+|-
+|valign="top"|
+
+'''Quarterback'''
+*&nbsp;2  [[Jalen Hurts]] – ''sophomore (6'2, 210)'' 
+*10  [[Mac Jones]] – ''freshman (6'2, 180)''
+*13  [[Tua Tagovailoa]] – ''freshman (6'1, 215)''
+*16  Kyle Edwards – ''sophomore (6'1, 206)''
+*18  Montana Murphy – ''sophomore (6'3, 201)''
+*18  Austin Johnson – ''senior (6'2, 202)''
+
+'''Running back'''
+*&nbsp;8  [[Josh Jacobs]] – ''sophomore (5'10, 200)''
+*&nbsp;9  [[Bo Scarbrough]] – ''[[File:Redshirt.svg|10px|Redshirt]] junior (6'2, 230)''
+*22  [[Najee Harris]] – ''freshman (6'3, 226)''
+*24  [[Brian Robinson Jr.]] – ''freshman (6'1, 224)'' 
+*34  [[Damien Harris]] – ''junior (5'11, 214)''
+
+'''Wide receiver'''
+*&nbsp;1  [[Robert Foster (American football)|Robert Foster]] – ''[[File:Redshirt.svg|10px|Redshirt]] senior (6'2, 191)''
+*&nbsp;3  [[Calvin Ridley]] – ''junior (6'1, 188)''
+*&nbsp;4  [[Jerry Jeudy]] – ''freshman (6'1, 175)''
+*&nbsp;6   [[DeVonta Smith]] – ''freshman (6'1, 160)''
+*11  [[Henry Ruggs]] – ''freshman (6'0, 175)''
+*12  Chadarius Townsend – ''freshman (6'0, 192)''
+*14  [[Tyrell Shavers]] – ''freshman (6'6, 202)''
+*17  [[Cam Sims]] – ''senior (6'5, 206)''
+*19  Xavian Marks – ''sophomore (5'8, 163)''
+*30  Daniel Skehan – ''senior (6'0, 201)''
+*32  Swade Hutchinson – ''senior (6'3, 189)''
+*36  Mac Hereford – ''sophomore (6'2, 215)''
+*37  Jonathan Rice – ''junior (6'4, 207)''
+*41  Chris Herring – ''sophomore (6'4, 170)''
+*81  Derek Kief – ''[[File:Redshirt.svg|10px|Redshirt]] junior (6'4, 200)''
+
+'''Placekicker'''
+*12  Andy Pappanastos – ''[[File:Redshirt.svg|10px|Redshirt]] senior (5'11, 198)''
+*97  [[Joseph Bulovas]] – ''freshman (6'0, 205)''
+
+'''Punter'''
+*10  [[J. K. Scott]] – ''senior (6'5, 198)''
+*96  Brannon Satterfield – ''junior (6'2, 210)''
+*97  Mike Bernier – ''junior (6'2, 205)''
+*98  Preston Knight – ''sophomore (6'5, 200)''
+
+|width="25"|&nbsp;
+|valign="top"|
+'''Tight end'''
+*&nbsp;5  Ronnie Clark – ''[[File:Redshirt.svg|10px|Redshirt]] junior (6'2, 217)''
+*40  Giles Amos – ''sophomore (6'4, 236)''
+*42  Jacob Parker – ''senior (6'1, 224)''
+*44  Kedrick James – ''freshman (6'5, 245)''
+*45  Hunter Bryant – ''senior (6'5, 226)''
+*46  Joseph Harvey – ''senior (5'9, 211)''
+*48  Sean Goodman – ''sophomore (6'1, 234)''
+*82  [[Irv Smith Jr.]] – ''sophomore (6'4, 235)''
+*83  Cam Stewart – ''sophomore (6'8, 254)''
+*84  [[Hale Hentges]] – ''junior (6'5, 256)'' 
+*87  [[Miller Forristall]]– ''sophomore (6'5, 220)''
+*88  Major Tennison – ''freshman (6'5, 244)''
+
+'''Offensive Lineman''' 
+*50  Hunter Brannon  – ''freshman (6'4, 290)''
+*56  Brandon Kennedy – ''[[File:Redshirt.svg|10px|Redshirt]] freshman (6'3, 302)''
+*59  Dallas Warmack – ''junior (6'2, 299)''
+*60  [[Kendall Randolph]]  – ''freshman (6'5, 285)''
+*63  [[J. C. Hassenauer]] – ''senior (6'2, 297)''
+*65  [[Deonte Brown]] – ''[[File:Redshirt.svg|10px|Redshirt]] freshman (6'4, 350)''
+*66  [[Lester Cotton]] – ''junior (6'4, 319)''
+*67  Josh Casher – ''[[File:Redshirt.svg|10px|Redshirt]] junior (6'1, 284)''
+*70  [[Alex Leatherwood]]  – ''freshman (6'6, 327)''
+*71  [[Ross Pierschbacher]] – ''[[File:Redshirt.svg|10px|Redshirt]] junior (6'4, 304)''
+*72  Richie Petitbon – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore (6'4, 300)''
+*73  [[Jonah Williams (offensive lineman)|Jonah Williams]] – ''sophomore (6'5, 280)''
+*74  [[Jedrick Wills]]  – ''freshman (6'5, 315)'' 
+*75  [[Bradley Bozeman]] – ''[[File:Redshirt.svg|10px|Redshirt]] senior (6'5, 312)''
+*76  Scott Lashley – ''[[File:Redshirt.svg|10px|Redshirt]] freshman (6'7, 325)''
+*77  Matt Womack – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore (6'7, 320)'' 
+*78  Elliot Baker – ''junior (6'7, 297)''
+*79  Chris Owens – ''[[File:Redshirt.svg|10px|Redshirt]] freshman (6'3, 307)''
+
+'''Defensive Lineman'''
+*&nbsp;9  [[Da'Shawn Hand]] – ''senior (6'4, 278)''
+*49  [[Isaiah Buggs]] – ''junior (6'5, 292)''
+*50  Vohn Keith Jr. – ''senior (6'2, 248)''
+*58  Daniel Powell – ''sophomore (5'11, 238)''
+*68  Taylor Wilson – ''sophomore (6'0, 274)''
+*69  [[Joshua Frazier]] – ''senior (6'4, 315)''
+*89  [[LaBryan Ray]] – ''freshman (6'5, 270)''
+*90  Jamar King – ''senior (6'4, 290)''
+*92  [[Quinnen Williams]] – ''[[File:Redshirt.svg|10px|Redshirt]] freshman (6'4, 265)'' 
+*93  [[Phidarian Mathis]] – ''freshman (6'4, 287)''
+*94  [[Daron Payne]] – ''junior (6'2, 319)''
+*95  Johnny Dwight – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore (6'3, 306)''
+*99  [[Raekwon Davis]] – ''sophomore (6'7, 325)''
+
+|width="25"|&nbsp;
+|valign="top"|
+'''Linebacker'''
+*&nbsp;1  Ben Davis – ''[[File:Redshirt.svg|10px|Redshirt]] freshman (6'4, 240)''
+*&nbsp;4  [[Christopher Allen (American football)|Christopher Allen]] – ''freshman (6'5, 234)''
+*16  [[Jamey Mosley]] – ''[[File:Redshirt.svg|10px|Redshirt]] junior (6'5, 226)'' 
+*18  [[Dylan Moses]] – ''freshman (6'3, 234)''
+*20  [[Shaun Dion Hamilton]] – ''senior (6'0, 232)'' 
+*23  Jarez Parks – ''freshman (6'3, 253)''
+*24  [[Terrell Lewis (American football)|Terrell Lewis]] – ''sophomore (6'5, 245)''
+*30  [[Mack Wilson]] – ''sophomore (6'2, 240)'' 
+*32  [[Rashaan Evans]] – ''senior (6'3, 230)''
+*33  [[Anfernee Jennings]] – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore (6'3, 268)''
+*36  Markail Benton – ''freshman (6'2, 237)''
+*40  Joshua McMillon – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore (6'3, 245)''
+*42  Keith Holcombe – ''[[File:Redshirt.svg|10px|Redshirt]] junior (6'4, 227)''
+*43  VanDarius Cowan – ''freshman (6'4, 226)''
+*47  [[Christian Miller (American football)|Christian Miller]] – ''[[File:Redshirt.svg|10px|Redshirt]] junior (6'4, 230)''
+*48  Mekhi Brown – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore (6'5, 243)''
+*57  Ryan Burns – ''sophomore (6'0, 214)''
+
+'''Defensive back'''
+*&nbsp;2  [[Tony Brown (defensive back, born 1995)|Tony Brown]] – ''senior (6'0, 194)'' 
+*&nbsp;3  Daniel Wright – ''freshman (6"1, 185)''
+*&nbsp;5  [[Shyheim Carter]] – ''sophomore (6'0, 190)''
+*&nbsp;6  Hootie Jones – ''senior (6'2, 214)''
+*&nbsp;7  [[Trevon Diggs]] – ''sophomore (6'2, 185)''
+*13  Nigel Knott – ''[[File:Redshirt.svg|10px|Redshirt]] freshman (5'11, 190)''
+*14  [[Deionte Thompson]] – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore (6'2, 190)'' 
+*15  [[Ronnie Harrison]] – ''junior (6'3, 216)''
+*21  [[Jared Mayden]] – ''sophomore (6'0, 198)''
+*23  Rogria Lewis – ''senior (5'11, 196)''
+*25  [[Xavier McKinney]] – ''freshman (6'1, 192)''
+*26  Kyriq McDonald – ''freshman (5'11, 194)''
+*28  [[Anthony Averett]] – ''[[File:Redshirt.svg|10px|Redshirt]] senior (6'0, 180)''
+*29  [[Minkah Fitzpatrick]] – ''junior (6'1, 200)''
+*31  Keaton Anderson – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore (6'1, 215)''
+*37  Donavan Mosley – ''junior (5'10, 185)''
+*39  [[Levi Wallace]] – ''senior (6'0, 170)''
+*43  Parker Bearden – ''sophomore (6'1, 201)'' 
+*45  Bo Grant – ''senior (6'2, 201)''
+
+'''Long snappers'''
+*45  [[Thomas Fletcher (American football)|Thomas Fletcher]] – ''freshman (6'2, 220)''
+*52  Scott Meyer – ''[[File:Redshirt.svg|10px|Redshirt]] freshman (6'2, 226)''
+*53  Ryan Parris – ''junior (6'0, 209)''
+
+|-
+|colspan="7"|<hr />
+*<small>: 2017 Alabama Crimson Tide Football Commits (08/05/2016)</small>
+|}
+
+=== Depth chart ===
+As of the Crimson Tide's opening game against Florida State:<ref name="r756">{{cite web | last=Zenitz | first=Matt | title=Alabama releases first 2017 depth chart | website=AL.com| date=2017-08-28 | url=https://www.al.com/alabamafootball/2017/08/alabama_releases_first_2017_de.html | access-date=2024-11-11}}</ref>
+{{CFB Team Depth Chart
+| OScheme       = Single Set Back
+| DScheme       = 3-4
+| SpecialTeams  = Yes
+| KeyReserves   = No
+| 3Deep         = Yes
+| QB_Starter    = [[Jalen Hurts]]
+| QB_Backup     = [[Tua Tagovailoa]]
+| QB_Third      = 
+| RB1_Starter   = [[Damien Harris]]
+| RB1_Backup    = [[Bo Scarbrough]]
+| RB1_Third     = [[Josh Jacobs]]
+| RB1_Fourth    = [[Najee Harris]]
+| FB_Starter    = 
+| FB_Backup     = 
+| FB_Third      = 
+| WR1_Starter   = [[Calvin Ridley]] 
+| WR1_Backup    = [[Henry Ruggs]]
+| WR1_Third     = Derek Kief
+| WR2_Starter   = [[Robert Foster (American football)|Robert Foster]]
+| WR2_Backup    = [[DeVonta Smith]]
+| WR2_Third     = 
+| WR3_Starter   = [[Cam Sims]]
+| WR3_Backup    = [[Jerry Jeudy]]
+| WR3_Third     = Xavian Marks
+| WR4_Starter   = 
+| WR4_Backup = 
+| WR4_Third =
+| TE1_Starter   = [[Hale Hentges]]
+| TE1_Backup    = [[Irv Smith Jr.]]
+| TE1_Third     = [[Miller Forristall]]
+| LT_Starter    = [[Jonah Williams (offensive lineman)|Jonah Williams]]
+| LT_Backup     = [[Alex Leatherwood]]
+| LT_Third      = 
+| LG_Starter    = [[Ross Pierschbacher]]
+| LG_Backup     = Josh Casher
+| LG_Third      = Dallas Warmack
+| C_Starter     = [[Bradley Bozeman]]
+| C_Backup      = Brandon Kennedy
+| C_Third       = 
+| RG_Starter    = [[Lester Cotton]]
+| RG_Backup     = [[J. C. Hassenauer]]
+| RG_Third      = [[Deonte Brown]]
+| RT_Starter    = Matt Womack
+| RT_Backup     = [[Jedrick Wills]]
+| RT_Third      = Scott Lashley
+<!--Defense-->
+| ROLB_Starter  = [[Anfernee Jennings]]
+| ROLB_Backup   = [[Christopher Allen (American football)|Christopher Allen]]
+| ROLB_Third    = [[Jamey Mosley]]
+| ROLB_SchoolName    = JACK
+| RILB_Starter  = [[Shaun Dion Hamilton]]
+| RILB_Backup   = [[Mack Wilson]]
+| RILB_Third    = 
+| RILB_SchoolName    = MIKE
+| LILB_Starter  = [[Rashaan Evans]]
+| LILB_Backup   = Keith Holcombe
+| LILB_Third    = [[Dylan Moses]]      
+| LILB_SchoolName    = WILL
+| SLB_Starter  = [[Christian Miller (American football)|Christian Miller]]
+| SLB_Backup   = [[Terrell Lewis (American football)|Terrell Lewis]]
+| SLB_Third    = 
+| SLB_SchoolName    = SAM
+| FS_Starter    = [[Ronnie Harrison]]
+| FS_Backup     = [[Deionte Thompson]]
+| FS_Third      = 
+| SS_Starter    = [[Minkah Fitzpatrick]]
+| SS_Backup     = Hootie Jones
+| SS_Third      = 
+| DB1_Starter   = [[Anthony Averett]]
+| DB1_Backup    = [[Levi Wallace]]
+| DB1_Third     = 
+| DB2_Starter   = [[Tony Brown (defensive back, born 1995)|Tony Brown]]
+| DB2_Backup    = [[Trevon Diggs]]
+| DB2_Third     = [[Shyheim Carter]]
+| RDE_Starter   = [[Raekwon Davis]]
+| RDE_Backup    = [[Quinnen Williams]]
+| RDE_Third     = 
+| NT_Starter    = [[Daron Payne]]
+| NT_Backup     = [[Joshua Frazier]]
+| NT_Third      = Johnny Dwight
+| LDE_Starter   = [[Da'Shawn Hand]]
+| LDE_Backup    = [[Isaiah Buggs]]
+| LDE_Third     = 
+| PK_Starter    = Andy Pappanastos<br>[[Joseph Bulovas]]<br>J. K. Scott
+| P_Starter     = [[J. K. Scott]]
+| Kick_Returner = Henry Ruggs<br>Trevon Diggs<br>Xavian Marks
+| Punt_Returner = Trevon Diggs<br>Henry Ruggs<br>Xavian Marks
+| Long_Snapper  = Scott Meyer<br>[[Thomas Fletcher (American football)|Thomas Fletcher]]
+| Holder        = J. K. Scott
+| ColWidth      = 110
+| Autosize      =
+| RowHeight     =
+| FontSize      = 100
+| Debug         = No
+}}
+
+==Statistics==
+
+===Team===
+{| class="wikitable collapsible collapsed"
+|-
+! colspan="3"| Team statistics
+|-
+!  !! Alabama !! Opponents
+|-
+| '''Points''' || 519 || 167
+|-
+| '''First Downs''' || 311 || 215
+|-
+| '''Rushing Yards''' || 3,509 || 1,326
+|-
+| Rushing Attempts || 612 || 487
+|-
+| Average Per Rush || 5.7 || 2.7
+|-
+| Rushing TDs || 36 || 9 
+|-
+| '''Passing Yards''' || 2,708 || 2,320
+|-
+| Comp–Att || 204-333 || 229–426
+|-
+| Comp % || 61.3% || 53.8%
+|-
+| Average Per Game || 193.4 || 165.7
+|-
+| Average per Attempt || 8.1 || 5.4
+|-
+| Passing TDs || 28 || 8
+|-
+| INT's || 3 || 19
+|-
+| '''Total Offense''' || 6,217 || 3,646 
+|-
+| Total Plays || 945 || 913
+|-
+| Average Per Yards/Game || 444.1 || 260.4
+|-
+| '''Kick Returns: # – Yards''' || 20-438 || 52-973
+|-
+| Average || 21.9 || 18.7
+|-
+| '''Punts''' || 55 || 94
+|-
+| Yards || 2,320 || 3,817
+|-
+| Average || 42.2 || 40.6
+|-
+| '''Punt Returns: # – Yards''' || 38-301 || 6-39
+|-
+| Average || 7.9 || 6.5
+|-
+| '''Fumbles – Fumbles Lost''' || 20-7 || 13–5
+|-
+| '''Penalties – Yards''' || 69-569 || 61-455
+|-
+| '''3rd–Down Conversions''' || 72/178 || 74/214
+|-
+| Percentage || 40% || 35%
+|-
+| '''4th–Down Conversions''' || 15/18 || 7/19
+|-
+| Percentage || 83% || 37%
+|-
+| '''Field Goals - Attempts''' || 19-28 || 14–16
+|-
+| '''Extra Point - Attempts''' || 64-64 || 15–16
+|-
+| '''Sacks''' || 40 || 27
+|-
+| Yards || 274 || 154
+|-
+| colspan="3" style="text-align:center;" | <small>Reference:<ref>{{cite web|url=https://rolltide.com/documents/2018/7/24/2018_Alabama_Football_Media_Guide.pdf|title=2018 Alabama Football Media Guide|publisher=University of Alabama Athletics|page=18}}</ref></small>
+|}
+
+===Offense===
+{| class="wikitable sortable collapsible collapsed"
+|-
+! colspan="10"| Passing Statistics
+|-
+! NAME !! POS !! RAT !! CMP !! ATT !! YDS !! CMP% !! TD !! INT
+|-
+| [[Jalen Hurts]] || QB || 150.2 || 154 || 255 || 2081 || 60.4 || 17 || 1
+|-
+| [[Tua Tagovailoa]] || QB || 175.0 || 49 || 77 || 636 || 63.6 || 11 || 2
+|-
+| [[J. K. Scott]] || K || 24.4 || 1 || 1 || -9 || 100.0 || 0 || 0
+|-
+| '''Totals''' || || 155.5 || 204 || 333 || 2708 || 61.3 || 28 || 3
+|}
+
+{| class="wikitable sortable collapsible collapsed"
+|-
+! colspan="7"| Rushing Statistics
+|-
+! NAME !! POS !! CAR !! YDS !! LONG !! TD
+|-
+| [[Damien Harris]] || RB || 135 || 1000 || 75 || 11
+|-
+| [[Jalen Hurts]] || QB || 154 || 855 || 55 || 8
+|-
+| [[Bo Scarbrough]] || RB || 124 || 596 || 44 || 8
+|-
+| [[Najee Harris]] || RB || 61 || 370 || 35 || 3
+|-
+| [[Josh Jacobs]] || RB || 46 || 284 || 45 || 1
+|-
+| [[Brian Robinson Jr.]] || RB || 24 || 165 || 17 || 2
+|-
+| [[Tua Tagovailoa]] || QB || 27 || 133 || 23 || 2
+|-
+| Ronnie Clark || RB || 21 || 107 || 19 || 1
+|-
+| [[Calvin Ridley]] || WR || 2 || 17 || 13 || 0
+|-
+| [[Robert Foster (American football)|Robert Foster]] || WR || 1 || 12 || 12 || 0
+|-
+| Austin Johnson || WR || 2 || 8 || 6 || 0
+|-
+| TEAM || || 15 || -38 || 0 || 0
+|-
+| '''TOTALS''' || || 612 || 3757 || 75 || 36
+|}
+
+{| class="wikitable sortable collapsible collapsed"
+|-
+! colspan="7"| Receiving Statistics
+|-
+! NAME !! POS !! REC !! YDS !! LONG !! TD
+|-
+| [[Calvin Ridley]] || WR || 63 || 967 || 78 || 5 
+|- 
+| [[Bo Scarbrough]] || RB || 17 || 109 || 15 || 0 
+|-
+| [[Jerry Jeudy]] || WR || 14 || 264 || 36 || 2
+|- 
+| [[Cam Sims]] || WR || 14 || 207 || 60 || 1
+|-
+| [[Robert Foster (American football)|Robert Foster]] || WR || 14 || 174 || 52 || 1
+|-
+| [[Josh Jacobs]] || RB || 14 || 168 || 38 || 2
+|-
+| Irvin Smith Jr || TE || 14 || 128 || 34 || 3
+|-
+| Henry Ruggs III || WR || 12 || 229 || 60 || 6
+|-
+| [[Damien Harris]] || RB || 12 || 91 || 17 || 0 
+|-
+| [[Hale Hentges]] || TE || 7 || 75 || 23 || 3
+|-
+| [[Najee Harris]] || RB || 6 || 45 || 22 || 0
+|-
+| Derek Kief || WR || 2 || 34 || 21 || 1
+|-
+| Major Tennison || TE || 2 || 30 || 21 || 0
+|-
+| Xavian Marks || WR || 1 || 24 || 24 || 0
+|-
+| [[Miller Forristall]] || TE || 1 || 12 || 12 || 0
+|-
+| [[Daron Payne]] || DT || 1 || 1 || 1 || 1
+|-
+| [[Jalen Hurts]] || QB || 1 || –1 || –1 || 0
+|-
+| Andy Pappanastos || K || 1 || –9 || –9 || 0 
+|-
+| '''TOTALS''' || || 204 || 2708 || 78 || 28
+|}
+
+===Defense===
+<small>Key: POS: Position, SOLO: Solo Tackles, AST: Assisted Tackles, TOT: Total Tackles, TFL: Tackles-for-loss, SACK: Quarterback Sacks, INT: Interceptions, BRK: Pass Breakups, FF: Forced Fumbles, FR: Fumbles Recovered, BLK: Kicks or Punts Blocked</small>
+{| class="wikitable sortable collapsible collapsed"
+! colspan="16"| Defensive Statistics
+|-
+! NAME !! POS !! SOLO !! AST !! TOT !! TFL !! SACKS !! INT-YDS !! BRK !! FR !! FF !! BLK
+|-
+| [[Ronnie Harrison]] || S || 43 || 31 || 74 || 4.5 || 2.5 || 3-7 || 4 || 0 || 0 || 0
+|-
+| [[Rashaan Evans]] || LB || 35 || 39 || 74 || 13.0 || 6.0 || 0-0 || 3 || 1 || 1 || 0
+|-
+| [[Raekwon Davis]] || DE || 24 || 45 || 69 || 10.0 || 8.5 || 1-19 || 0 || 1 || 0 || 0
+|-
+| [[Minkah Fitzpatrick]] || S || 38 || 22 || 60 || 8.0 || 1.5 || 1-0 || 8 || 0 || 1 || 1
+|-
+| [[Daron Payne]] || DT || 21 || 32 || 53 || 1.0 || 1.0 || 1-21 || 3 || 1 || 0 || 0
+|-
+| Hootie Jones || S || 31 || 22 || 53 || 1.0 || 0 || 2-65 || 2 || 0 || 0 || 0
+|-
+| [[Isaiah Buggs]] || DE || 20 || 31 || 51 || 4.0 || 1.5 || 0-0 || 0 || 0 || 0 || 0
+|-
+| [[Anthony Averett]] || CB || 31 || 17 || 48 || 4.0 || 1.0 || 1-30 || 8 || 0 || 0 || 0
+|-
+| [[Levi Wallace]] || CB || 31 || 17 || 48 || 4.5 || 2.0 || 3-66 || 15 || 0 || 0 || 0
+|-
+| [[Anfernee Jennings]] || LB || 20 || 21 || 41 || 6.0 || 1.0 || 0-0 || 2 || 0 || 2 || 0
+|-
+| [[Shaun Dion Hamilton]] || LB || 20 || 20 || 40 || 5.5 || 2.5 || 0-0 || 2 || 0 || 1 || 0
+|-
+| [[Mack Wilson]] || LB || 21 || 19 || 40 || 2.5 || 0 || 4-39 || 2 || 0 || 0 || 0
+|-
+| Keith Holcombe || LB || 15 || 23 || 38 || 2.0 || 1.0 || 0-0 || 3 || 1 || 0 || 0
+|-
+| [[Tony Brown (defensive back, born 1995)|Tony Brown]] || CB || 18 || 13 || 31 || 1.0 || 0 || 1-0 || 2 || 0 || 0 || 0
+|-
+| [[Dylan Moses]] || LB || 19 || 11 || 30 || 5.5 || 1.5 || 1-11 || 0 || 0 || 1 || 0
+|-
+| [[Da'Shawn Hand]] || DL || 9 || 18 || 27 || 3.5 || 3.0 || 0-0 || 1 || 1 || 0 || 0
+|-
+| [[Deionte Thompson]] || S || 18 || 7 || 25 || 1.0 || 0 || 1-21 || 1 || 0 || 0 || 0
+|-
+| [[Quinnen Williams]] || DL || 11 || 9 || 20 || 6.5 || 2.0 || 0-0 || 0 || 0 || 0 || 0
+|-
+| Terrell Lewis || LB || 10 || 6 || 16 || 2.0 || 1.0 || 0-0 || 1 || 0 || 0 || 0
+|-
+| Joshua Frazier || DL || 8 || 7 || 15 || 2.5 || 0 || 0-0 || 3 || 0 || 1 || 0
+|-
+| Jamey Mosley || LB || 3 || 10 || 13 || 1.5 || 1.0 || 0-0 || 1 || 0 || 0 || 0
+|-
+| Daniel Wright || S || 4 || 6 || 10 || 0 || 0 || 0-0 || 0 || 0 || 0 || 0
+|-
+| Johnny Dwight || DL || 6 || 3 || 9 || 3.5 || 1.0 || 0-0 || 0 || 0 || 0 || 0
+|-
+| Xavier McKinney || S || 5 || 3 || 8 || 1.5 || 0 || 0-0 || 0 || 0 || 0 || 0
+|-
+| Mekhi Brown || LB || 3 || 4 || 7 || 0 || 0 || 0-0 || 0 || 0 || 0 || 0
+|-
+| Shyheim Carter || CB || 2 || 5 || 7 || 0 || 0 || 0-0 || 1 || 0 || 0 || 0
+|-
+| Christopher Allen || LB || 4 || 2 || 6 || 1.0 || 0 || 0-0 || 0 || 0 || 1 || 0
+|-
+| Christian Miller || LB || 4 || 2 || 6 || 2.0 || 1.0 || 0-0 || 0 || 0 || 0 || 0
+|-
+| Trevon Diggs || CB || 3 || 3 || 6 || 0 || 0 || 0-0 || 3 || 0 || 0 || 0
+|-
+| LaBryan Ray || DL || 2 || 3 || 5 || 2.5 || 1.0 || 0-0 || 0 || 0 || 0 || 0
+|-
+| Joshua McMillon || LB || 3 || 2 || 5 || 0 || 0 || 0-0 || 1 || 0 || 0 || 0
+|-
+| Jamar King || DL || 0 || 4 || 4 || 1.0 || 0 || 0-0 || 0 || 0 || 0 || 0
+|-
+| Jared Mayden || S || 4 || 0 || 4 || 0 || 0 || 0-0 || 0 || 0 || 0 || 0
+|-
+| Keaton Anderson || S || 2 || 1 || 3 || 0 || 0 || 0-0 || 0 || 0 || 0 || 0
+|-
+| [[Brian Robinson Jr.]] || RB || 2 || 0 || 2 || 0 || 0 || 0-0 || 0 || 0 || 0 || 0
+|-
+| VanDarius Cowan || LB || 1 || 1 || 2 || 0 || 0 || 0-0 || 0 || 0 || 0 || 0
+|-
+| Derek Kief || WR || 1 || 1 || 2 || 0 || 0 || 0-0 || 0 || 0 || 0 || 0
+|-
+| [[Cam Sims]] || WR || 1 || 0 || 1 || 0 || 0 || 0-0 || 0 || 0 || 0 || 0
+|-
+| [[DeVonta Smith]] || WR || 1 || 0 || 1 || 0 || 0 ||0-0 || 0 || 0 || 0 || 0
+|-
+| [[Henry Ruggs III]] || WR || 1 || 0 || 1 || 0 || 0 || 0-0 || 0 || 0 || 0 || 0
+|-
+| [[Robert Foster (American football)|Robert Foster]] || WR || 0 || 1 || 1 || 0 || 0 || 0-0 || 0 || 0 || 0 || 0
+|-
+| [[Josh Jacobs]] || RB || 1 || 0 || 1 || 0 || 0 || 0-0 || 0  || 0 || 0 || 0
+|-
+| [[Damien Harris]] || RB || 0 || 0 || 0 || 0 || 0 || 0-0 || 0 || 0 || 0 || 1
+|-
+| '''Totals''' || || '''496''' || '''461''' || '''957''' || '''101''' || '''40''' || '''19-279''' || '''66''' || '''5''' || '''8''' || '''2'''
+|-
+|}
+
+===Special teams===
+
+{| class="wikitable sortable collapsible collapsed"
+|-
+! colspan="16"| Kicking statistics
+|-
+! NAME !! POS !! XPM !! XPA !! XP% !! FGM !! FGA !! FG% !! 1–19 !! 20–29 !! 30–39 !! 40–49 !! 50+ !! LNG !! PTS
+|-
+| Andy Pappanastos || K || 56 || 56 || 100 || 18 || 25 || 72.0 || 0-0 || 7-7 || 6-8 || 5-10 || 0-0 || 46 || 110
+|-
+| J. K. Scott || P || 8 || 8 || 100 || 1 || 3 || 33.3 || 0-0 || 0-0 || 0-0 || 1-1 || 0-2 || 48 || 11
+|}
+
+{| class="wikitable sortable collapsible collapsed"
+|-
+! colspan="8"| Kick return statistics
+|-
+! NAME !! RTNS !! YDS !! AVG !! TD !! LNG
+|-
+| Henry Ruggs III || 13 || 239 || 18.4 || 0 || 23
+|-
+| Josh Jacobs || 4 || 86 || 21.5 || 0 || 23
+|-
+| Trevon Diggs || 2 || 74 || 37.0 || 0 || 55
+|-
+| Minkah Fitzpatrick || 1 || 39 || 39.0 || 0 || 39
+|-
+| '''TOTALS''' || 20 || 438 || 21.9 || 0 || 55
+|}
+
+{| class="wikitable sortable collapsible collapsed"
+|-
+! colspan="12"| Punting statistics
+|-
+! NAME !! POS !! PUNTS !! YDS !! AVG !! LONG !! TB !! FC !! I–20 !! 50+ !! BLK
+|-
+| [[J. K. Scott]] || P || 54 || 2320 || 43.0 || 64 || 4 || 27 || 27 || 17 || 1
+|}
+
+{| class="wikitable sortable collapsible collapsed"
+|-
+! colspan="8"| Punt return statistics
+|-
+! NAME !! RTNS !! YDS !! AVG !! TD !! LONG
+|-
+| Trevon Diggs || 18 || 154 || 8.6 || 0 || 21
+|-
+| Xavian Marks || 11 || 82 || 7.5 || 0 || 26
+|-
+| Henry Ruggs III || 8 || 46 || 5.8 || 0 || 16
+|-
+| Damien Harris || 1 || 19 || 19.0 || 0 || 19
+|-
+| '''TOTALS''' || 38 || 301 || 7.9 || 0 || 26
+|}
+
+===Scores by quarter (all opponents)===
+{|
+|- style="text-align:left;"
+|{{Linescore Amfootball|
+|Road=All opponents
+|R1= 23
+|R2= 46
+|R3= 51
+|R4= 44
+|R5= 3
+|Home='''Alabama'''
+|H1= 145
+|H2= 125
+|H3= 152
+|H4= 91
+|H5= 6
+}}
+|}
+
+==Awards and honors==
+
+===Post-season finalists and winners===
+
+*'''[[Bronko Nagurski Trophy|Bronko-Nagurski Trophy: Defensive Player of the Year]]'''
+:: [[Minkah Fitzpatrick]] (finalist)
+
+*'''[[Broyles Award |Broyles Award: Assistant Coach of the Year]]'''
+:: [[Brian Daboll]] (finalist)
+
+*'''[[Chuck Bednarik Award |Chuck Bednarik Award: Defensive Player of the Year ]]'''
+:: [[Minkah Fitzpatrick]] (finalist and winner)
+
+*'''[[George Munger Award |George Munger Award: Head Coach of the Year ]]'''
+:: [[Nick Saban]] (finalist and winner)
+
+*'''[[Jim Thorpe Award |Jim Thorpe Award: Nation's Best Defensive Back ]]'''
+:: [[Minkah Fitzpatrick]] (finalist and winner)
+
+*'''[[Ray Guy Award | Ray Guy Award: Nation's Best Punter ]]'''
+:: [[J. K. Scott]] (finalist)
+
+*'''[[Rimington Trophy | Rimington Trophy: Nation's Best Center ]]'''
+:: [[Bradley Bozeman]] (finalist)
+
+*'''[[Walter Camp Award | Walter Camp Award: Player of the Year ]]'''
+:: [[Minkah Fitzpatrick]] (finalist)
+
+===All-American Voting from Major Selectors===
+
+''Associated Press (AP), American Football Coaches Association (AFCA), Football Writers Association of America (FWAA), The Sporting News (TSN), Walter Camp Football Foundation (WCFF)''
+
+{| class="wikitable" style="width: 90%;text-align: center;"
+|+ style="{{CollegePrimaryStyle|Alabama Crimson Tide}}" | All-American
+!style="{{CollegeSecondaryStyle|Alabama Crimson Tide}}"| Player
+!style="{{CollegeSecondaryStyle|Alabama Crimson Tide}}"| Position
+!style="{{CollegeSecondaryStyle|Alabama Crimson Tide}}"| AP
+!style="{{CollegeSecondaryStyle|Alabama Crimson Tide}}"| AFCA
+!style="{{CollegeSecondaryStyle|Alabama Crimson Tide}}"| FWAA
+!style="{{CollegeSecondaryStyle|Alabama Crimson Tide}}"| TSN
+!style="{{CollegeSecondaryStyle|Alabama Crimson Tide}}"| WCFF
+!style="{{CollegeSecondaryStyle|Alabama Crimson Tide}}"| Designation
+|-
+| [[Minkah Fitzpatrick]] || S || 1 || 1 || 1 || 1 || 1 || Unanimous
+|-
+| [[Rashaan Evans]] || LB || || 1 || || || ||
+|-
+| [[Bradley Bozeman]] || C || 2 || 2 || 2 || 2 || 2 ||
+|-
+| [[Jonah Williams (offensive lineman)|Jonah Williams]] || OT || 3 || 2 || || || ||
+|-
+| [[Daron Payne]] || DL || || 2 || || || ||
+|-
+| [[J. K. Scott]] || P || || 2 || || || ||
+|-
+| colspan="8" style="{{CollegeSecondaryStyle|Alabama Crimson Tide|border=0|color=black}}" | <small>The NCAA recognizes a selection to all five of the AP, AFCA, FWAA, TSN and WCFF first teams for unanimous selections and three of five for consensus selections.</small>
+|}
+
+===All-SEC Selections===
+
+The Crimson Tide had twelve players honored as members of the first or second team [[2017 Southeastern Conference football season#All Conference teams|2017 SEC All-Conference team]] as listed by either the AP poll or the Coaches Poll of the Southeastern Conference. The selections are listed below for each poll.
+{| class="wikitable sortable sortable" style="text-align: center"
+|+ style="{{CollegePrimaryStyle|Alabama Crimson Tide}}" | All-SEC
+|- align=center
+! style="{{CollegeSecondaryStyle|Alabama Crimson Tide}}" |Player
+! style="{{CollegeSecondaryStyle|Alabama Crimson Tide}}" |Position
+! style="{{CollegeSecondaryStyle|Alabama Crimson Tide}}" |AP
+! style="{{CollegeSecondaryStyle|Alabama Crimson Tide}}" |Coaches
+|-
+| [[Calvin Ridley]] || WR || 1 || 1
+|-
+| [[Jonah Williams (offensive lineman)|Jonah Williams]] || OT || 1 || 1
+|-
+| [[Minkah Fitzpatrick]] || S || 1 || 1
+|-
+| [[Daron Payne]] || DT || 1 || 2
+|-
+| [[Bradley Bozeman]] || C || 1 || 2
+|-
+| [[Ronnie Harrison]] || S || 1 || 2
+|-
+| [[Rashaan Evans]] || LB || 1 || 2
+|-
+| [[Raekwon Davis]] || LB || 2 || 1
+|-
+| [[J. K. Scott]] || P || 2 || 1
+|-
+| [[Ross Pierschbacher]] || OT || 1 ||
+|-
+| [[Levi Wallace]] || CB || 2 ||
+|-
+| [[Da'Shawn Hand]] || DT || || 2
+|}
+
+===Midseason Awards===
+
+{{col-begin|width=65%}}
+{{col-4}}
+
+*'''SEC Defensive Player of the Week'''
+: [[Shaun Dion Hamilton]] (v. Florida State, Week 1)
+: [[Levi Wallace]] (v. Ole Miss, Week 5), (v. Tennessee, Week 8)
+: [[Minkah Fitzpatrick]] (v. Texas A&M, Week 6)
+: [[Ronnie Harrison]] (v. LSU, Week 10)
+
+*'''SEC Offensive Line Player of the Week'''
+: Matt Womack (v. Fresno State, Week 2)
+: [[Jonah Williams (offensive lineman)|Jonah Williams]] (v. Arkansas, Week 7)
+: [[J. C. Hassenauer]] (v. Mercer, Week 12)
+
+*'''SEC Special Teams Player of the Week''' 
+: [[J. K. Scott]] (v. LSU, Week 10)
+{{col-end}}
+
+===Senior Bowl===
+
+The following players were invited to participate in the [[2018 Senior Bowl]]: 
+:[[Bradley Bozeman]]
+:[[Da'Shawn Hand]]
+:[[J. K. Scott]]
+:[[Levi Wallace]]
+
+==2018 NFL draft==
+{{Main|2018 NFL draft}}
+The [[2018 NFL draft]] was held on April 26–28 in [[Arlington, Texas]].<ref name="r442">{{cite web | title=2018 NFL Draft Generates Record $125.2 Million in Economic Impact for Region | website=City of Arlington | date=2018-11-06 | url=https://www.arlingtontx.gov/news/my_arlington_t_x/news_archive/2018_archived_news/october_2018/2018_nfl_draft_generates_record_125_2_million | access-date=2024-11-23}}</ref> A school- and SEC-record 12 Alabama players were selected as part of the draft.<ref>{{cite web|url=https://www.cbssports.com/college-football/news/2018-nfl-draft-picks-by-college-school-alabama-sets-record-with-12-selections/|title=2018 NFL Draft picks by college, school: Alabama sets record with 12 selections|first=Ben|last=Kercheval|date=April 28, 2018|website=CBSSports.com}}</ref> Four additional players were signed to NFL teams as [[undrafted free agent]]s.<ref>{{cite web|url=https://www.cbssports.com/nfl/news/2018-undrafted-free-agent-tracker-signings-from-all-32-nfl-teams-in-one-spot/|title=2018 undrafted free agent tracker: Signings from all 32 NFL teams in one spot|website=CBSSports.com|first=John|last=Breech|date=May 4, 2018|access-date=January 23, 2019}}</ref>
+
+{| class="wikitable"
+{{CollegePrimaryHeader|team=Alabama Crimson Tide| Player| Position| Round| Overall pick| NFL team}}
+|-
+| [[Minkah Fitzpatrick]] || S || 1 || 11 || [[Miami Dolphins]]
+|-
+| [[Daron Payne]] || DT || 1 || 13 || [[Washington Redskins]]
+|-
+| [[Rashaan Evans]] || LB || 1 || 22 || [[Tennessee Titans]]
+|-
+| [[Calvin Ridley]] || WR || 1 || 26 || [[Atlanta Falcons]]
+|-
+| [[Ronnie Harrison]] || S || 3 || 93 || [[Jacksonville Jaguars]]
+|-
+| [[Da'Shawn Hand]] || DE || 4 || 114 || [[Detroit Lions]]
+|-
+| [[Anthony Averett]] || CB || 4 || 118 || [[Baltimore Ravens]]
+|-
+| [[J. K. Scott]] || P || 5 || 172 || [[Green Bay Packers]]
+|-
+| [[Shaun Dion Hamilton]] || LB || 6 || 197 || Washington Redskins
+|-
+| [[Bradley Bozeman]] || C || 6 || 215 || Baltimore Ravens
+|-
+| [[Bo Scarbrough]] || RB || 7 || 236 || [[Dallas Cowboys]]
+|-
+| [[Joshua Frazier]] || DT || 7 || 246 || [[Pittsburgh Steelers]]
+|-
+| [[Robert Foster (American football)|Robert Foster]] || WR || Undrafted ||  || [[Buffalo Bills]]
+|-
+| [[Levi Wallace]] || CB || Undrafted ||  || Buffalo Bills
+|-
+| [[Tony Brown (defensive back, born 1995)|Tony Brown]]|| CB || Undrafted ||  || [[Los Angeles Chargers]]
+|-
+| [[J. C. Hassenauer]] || C || Undrafted ||  || Atlanta Falcons
+|}
+
+==References==
+{{Reflist}}
+
+{{2017 Alabama Crimson Tide football navbox}}
+{{Alabama Crimson Tide football}}
+{{College football national champion (championship game era) navbox}}
+
+[[Category:2017 Southeastern Conference football season|Alabama]]
+[[Category:Alabama Crimson Tide football seasons]]
+[[Category:College Football Playoff National Champions]]
+[[Category:Sugar Bowl champion seasons]]
+[[Category:2017–18 College Football Playoff participants|Alabama]]
+[[Category:2017 in sports in Alabama|Alabama Crimson Tide football]]

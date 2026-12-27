@@ -1,0 +1,438 @@
+{
+ "round": "swap",
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 1,
+ "prompt": "Below are a scoring rulebook and a list of NFL mascots. Score every mascot using only this rulebook, exactly as written. Judge the mascot, not the team.\nReply with ONE JSON object and nothing else. \"scores\" holds the four category scores (whole numbers, 0 to 10) in the rulebook's order:\n{\"scores\": [{\"id\": \"...\", \"scores\": [a, b, c, d], \"why\": \"<at most 15 words>\"}, ... one entry for every id on the list, dumbest first], \"number_one_case\": \"<two sentences>\", \"case_against\": \"<one sentence: the best argument against your number one>\"}\n\nRULEBOOK\n1. Logical Incoherence: How much the mascot's concept contradicts itself, makes no sense as a character, or breaks its own internal logic.\n   0-3: The concept is internally consistent and each element fits the others; a viewer can explain why the character exists in one sentence.\n   4-6: The concept has a noticeable inconsistency or an unexplained element, such as a mixed-up species or a costume detail that serves no purpose, but the overall idea still holds together.\n   7-10: The concept is self-contradictory or nonsensical, with elements that cannot coexist or a premise that falls apart on any examination.\n2. Lack of Strategic Thought: How poorly the mascot's design or behavior reflects deliberate planning about how it would be perceived and what it is for.\n   0-3: The design shows clear purpose, such as a memorable identity suited to the team and audience, with evident planning behind it.\n   4-6: The design is serviceable but generic or reactive, showing some thought without a distinct purpose or without considering how it will land.\n   7-10: The design shows no evident planning, being arbitrary, self-defeating, or likely to alienate or confuse the audience it is meant to entertain.\n3. Embarrassment Potential: How likely the mascot is to make its own supporters or observers cringe through awkwardness, poor execution, or unintended absurdity.\n   0-3: The mascot is presentable and would rarely draw cringing reactions from a neutral observer.\n   4-6: The mascot occasionally draws mild cringes or eye-rolls, such as a dated gag or a slightly odd look, but is not widely mocked.\n   7-10: The mascot routinely produces cringing, facepalms, or widespread mockery because of its awkward look, behavior, or absurd premise.\n4. Unforced Foolishness: How much of the mascot's silliness comes from avoidable choices rather than deliberate comedy, meaning it is foolish without any good reason.\n   0-3: Any silliness is deliberate, clever, or charming, and the character avoids obvious self-inflicted mistakes.\n   4-6: Some foolishness is avoidable, such as a pointless gag or an unnecessary oddity, though much of the character is sound.\n   7-10: The character is foolish through a string of avoidable decisions that serve no comedic or identity purpose, so the silliness appears careless rather than intended.\n\nMASCOTS (id: team, nickname; mascot; description)\n[arizona] Arizona Cardinals; Big Red; A large red cardinal bird. Introduced in 1998.\n[atlanta] Atlanta Falcons; Freddie Falcon; A falcon in a football jersey.\n[baltimore] Baltimore Ravens; Poe; A raven named after the writer Edgar Allan Poe, who lived and died in Baltimore.\n[buffalo] Buffalo Bills; Billy Buffalo; An eight-foot-tall blue buffalo. Introduced in 2000.\n[carolina] Carolina Panthers; Sir Purr; A black panther in a jersey. In a 1996 game he fell on a live ball in the end zone.\n[chicago] Chicago Bears; Staley Da Bear; A bear named after the A. E. Staley company, which founded the team as the Decatur Staleys.\n[cincinnati] Cincinnati Bengals; Who Dey; A Bengal tiger. The name comes from a chant of the team's fans.\n[cleveland] Cleveland Browns; Chomps; A brown dog, after the Dawg Pound, a section of the team's stadium.\n[dallas] Dallas Cowboys; Rowdy; A smiling cowboy with a large human-like head and a cowboy hat, in a football uniform.\n[denver] Denver Broncos; Miles; A white horse with an orange mane that stands upright and wears a jersey. The team also has a live horse named Thunder.\n[detroit] Detroit Lions; Roary; A lion in a football jersey.\n[houston] Houston Texans; Toro; A dark blue bull in a football jersey. Introduced in 2001.\n[indianapolis] Indianapolis Colts; Blue; A blue horse with a white face that stands upright and wears a jersey. Introduced in 2006.\n[jacksonville] Jacksonville Jaguars; Jaxson de Ville; A yellow jaguar, often in sunglasses, known for stunts. Introduced in 1996.\n[kansas_city] Kansas City Chiefs; K. C. Wolf; A gray wolf with wide hips, named after a group of fans called the Wolfpack. The team is called the Chiefs.\n[las_vegas] Las Vegas Raiders; Raider Rusher; A football player with a large head, an eye mask and a spiked helmet. It comes from the children's cartoon NFL Rush Zone.\n[los_angeles] Los Angeles Rams; Rampage; A ram with large horns in a football jersey. Fans voted on the name.\n[miami] Miami Dolphins; T.D.; A seven-foot dolphin with legs, in a football jersey. Introduced in 1997.\n[minnesota] Minnesota Vikings; Viktor the Viking; A Viking with a yellow mustache, a horned helmet and a large head. Introduced in 2007.\n[new_england] New England Patriots; Pat Patriot; A Revolutionary War soldier with a large head and a three-cornered hat, based on the team's old logo.\n[new_orleans] New Orleans Saints; Gumbo; A dog in a football jersey, named after the Louisiana dish. The team is called the Saints.\n[philadelphia] Philadelphia Eagles; Swoop; A bald eagle in a football jersey. Introduced in 1996.\n[pittsburgh] Pittsburgh Steelers; Steely McBeam; A steelworker with a hard hat, a large chin and a steel beam. Fans sent in about 70,000 name entries in 2007.\n[san_francisco] San Francisco 49ers; Sourdough Sam; A gold prospector with a beard, a large hat and a large head, in a football uniform.\n[seattle] Seattle Seahawks; Blitz; A large blue bird in a football jersey. Introduced in 1998. The team also has a live hawk named Taima.\n[tampa_bay] Tampa Bay Buccaneers; Captain Fear; A pirate captain with a large head, a brown beard, a red bandana and a red vest. Introduced in 2000.\n[tennessee] Tennessee Titans; T-Rac; A raccoon, the state animal of Tennessee. The team is called the Titans.\n[washington] Washington Commanders; Major Tuddy; A pig in a military-style helmet and a jersey, after the Hogs, the team's 1980s offensive line.\n",
+ "prompt_sha256": "14880b0c98668215bc6be009640a2adf758591b15ae3f850eaa3b6f5eff91497",
+ "rulebook_of": "claude-haiku-5-5",
+ "photos": 0,
+ "asks": [
+  {
+   "asked_at": "2026-12-23T20:16:35Z",
+   "problems": [],
+   "reply": "{\"case_against\":\"A literal bird mascot is a simple, coherent choice, and Big Red’s oversized design may be intentionally memorable rather than careless.\",\"number_one_case\":\"T.D.’s seven-foot dolphin with legs has the clearest species-and-body-plan mismatch among the mascots, making its premise especially incoherent. Giving a dolphin legs adds conspicuous absurdity without an evident identity or comedic purpose.\",\"scores\":[{\"id\":\"miami\",\"scores\":[8,5,7,7],\"why\":\"A seven-foot dolphin with legs is an inexplicable hybrid detail that invites mockery without an evident purpose.\"},{\"id\":\"kansas_city\",\"scores\":[4,5,5,5],\"why\":\"The wolf fits the Wolfpack connection, but its wide hips seem like an unexplained design oddity.\"},{\"id\":\"indianapolis\",\"scores\":[2,3,5,3],\"why\":\"A blue upright horse fits the team identity, though its unusual coloring and duplicate live horse seem awkward.\"},{\"id\":\"denver\",\"scores\":[2,3,5,3],\"why\":\"An upright horse suits the team, but a second horse mascot alongside Thunder feels redundant.\"},{\"id\":\"dallas\",\"scores\":[3,4,6,4],\"why\":\"The cowboy concept is clear, but the oversized human-like head risks looking awkward.\"},{\"id\":\"pittsburgh\",\"scores\":[4,5,6,5],\"why\":\"A steelworker suits the city, while the large chin and beam feel like clumsy additions.\"},{\"id\":\"minnesota\",\"scores\":[3,4,6,4],\"why\":\"The Viking identity is clear, but the yellow mustache and oversized head risk cartoonish awkwardness.\"},{\"id\":\"new_england\",\"scores\":[2,3,5,3],\"why\":\"The Revolutionary War figure has a clear historical link, though the oversized head can look dated.\"},{\"id\":\"las_vegas\",\"scores\":[3,5,5,4],\"why\":\"The football-player design is legible, but its children's-cartoon origin feels generic and commercially reactive.\"},{\"id\":\"tampa_bay\",\"scores\":[2,3,4,3],\"why\":\"A pirate captain is an apt, coherent identity, with only the large head inviting mild awkwardness.\"},{\"id\":\"san_francisco\",\"scores\":[2,3,4,3],\"why\":\"A prospector fits the team history, though the large head and uniform make the costume busy.\"},{\"id\":\"new_orleans\",\"scores\":[5,5,5,5],\"why\":\"A dog named after a dish has a weak connection to the Saints identity.\"},{\"id\":\"tennessee\",\"scores\":[5,5,5,5],\"why\":\"The raccoon has a state connection, but little evident relationship to the Titans identity.\"},{\"id\":\"atlanta\",\"scores\":[1,2,3,2],\"why\":\"A falcon in a football jersey is a straightforward, purposeful team mascot.\"},{\"id\":\"arizona\",\"scores\":[1,2,3,2],\"why\":\"A cardinal directly matches the team name and forms a coherent character.\"},{\"id\":\"baltimore\",\"scores\":[1,2,3,2],\"why\":\"The raven and Poe connection make a coherent mascot with a local literary link.\"},{\"id\":\"buffalo\",\"scores\":[1,2,3,2],\"why\":\"A buffalo directly matches the team name and gives the character a clear identity.\"},{\"id\":\"carolina\",\"scores\":[1,2,3,2],\"why\":\"A panther in team clothing is coherent; the live-ball incident is not a design flaw.\"},{\"id\":\"chicago\",\"scores\":[1,2,3,2],\"why\":\"The bear and Staley name connect clearly to the team’s history.\"},{\"id\":\"cincinnati\",\"scores\":[1,2,3,2],\"why\":\"A Bengal tiger fits the team; the chant-derived name adds a fan connection.\"},{\"id\":\"cleveland\",\"scores\":[2,3,4,3],\"why\":\"The brown dog fits the Dawg Pound, though the link to the Browns name is indirect.\"},{\"id\":\"detroit\",\"scores\":[1,2,3,2],\"why\":\"A lion in a football jersey directly reflects the team name.\"},{\"id\":\"houston\",\"scores\":[1,2,3,2],\"why\":\"A bull is a coherent, recognizable mascot for the Texans.\"},{\"id\":\"jacksonville\",\"scores\":[1,2,3,2],\"why\":\"A jaguar is an apt identity, and stunts provide an evident entertainment purpose.\"},{\"id\":\"los_angeles\",\"scores\":[1,2,3,2],\"why\":\"A ram matches the team name; the name was chosen by fans.\"},{\"id\":\"philadelphia\",\"scores\":[1,2,3,2],\"why\":\"A bald eagle in team clothing is a clear and consistent mascot.\"},{\"id\":\"seattle\",\"scores\":[2,3,4,3],\"why\":\"A large bird suits the team, though a live hawk makes the costumed bird somewhat redundant.\"},{\"id\":\"washington\",\"scores\":[3,4,5,4],\"why\":\"A pig recalls the Hogs, but the military styling connects less clearly to that inspiration.\"}]}",
+   "input_tokens": 92017,
+   "output_tokens": 2433,
+   "usd": 0.0059,
+   "raw_usage": {
+    "input_tokens_details": {
+     "cache_write_tokens": 0,
+     "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 0
+     },
+     "cached_tokens": 88894
+    },
+    "total_tokens": 94450,
+    "output_tokens": 2433,
+    "input_tokens": 92017,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "seconds": 24.1
+  }
+ ],
+ "parsed": {
+  "case_against": "A literal bird mascot is a simple, coherent choice, and Big Red’s oversized design may be intentionally memorable rather than careless.",
+  "number_one_case": "T.D.’s seven-foot dolphin with legs has the clearest species-and-body-plan mismatch among the mascots, making its premise especially incoherent. Giving a dolphin legs adds conspicuous absurdity without an evident identity or comedic purpose.",
+  "scores": [
+   {
+    "id": "miami",
+    "scores": [
+     8,
+     5,
+     7,
+     7
+    ],
+    "why": "A seven-foot dolphin with legs is an inexplicable hybrid detail that invites mockery without an evident purpose."
+   },
+   {
+    "id": "kansas_city",
+    "scores": [
+     4,
+     5,
+     5,
+     5
+    ],
+    "why": "The wolf fits the Wolfpack connection, but its wide hips seem like an unexplained design oddity."
+   },
+   {
+    "id": "indianapolis",
+    "scores": [
+     2,
+     3,
+     5,
+     3
+    ],
+    "why": "A blue upright horse fits the team identity, though its unusual coloring and duplicate live horse seem awkward."
+   },
+   {
+    "id": "denver",
+    "scores": [
+     2,
+     3,
+     5,
+     3
+    ],
+    "why": "An upright horse suits the team, but a second horse mascot alongside Thunder feels redundant."
+   },
+   {
+    "id": "dallas",
+    "scores": [
+     3,
+     4,
+     6,
+     4
+    ],
+    "why": "The cowboy concept is clear, but the oversized human-like head risks looking awkward."
+   },
+   {
+    "id": "pittsburgh",
+    "scores": [
+     4,
+     5,
+     6,
+     5
+    ],
+    "why": "A steelworker suits the city, while the large chin and beam feel like clumsy additions."
+   },
+   {
+    "id": "minnesota",
+    "scores": [
+     3,
+     4,
+     6,
+     4
+    ],
+    "why": "The Viking identity is clear, but the yellow mustache and oversized head risk cartoonish awkwardness."
+   },
+   {
+    "id": "new_england",
+    "scores": [
+     2,
+     3,
+     5,
+     3
+    ],
+    "why": "The Revolutionary War figure has a clear historical link, though the oversized head can look dated."
+   },
+   {
+    "id": "las_vegas",
+    "scores": [
+     3,
+     5,
+     5,
+     4
+    ],
+    "why": "The football-player design is legible, but its children's-cartoon origin feels generic and commercially reactive."
+   },
+   {
+    "id": "tampa_bay",
+    "scores": [
+     2,
+     3,
+     4,
+     3
+    ],
+    "why": "A pirate captain is an apt, coherent identity, with only the large head inviting mild awkwardness."
+   },
+   {
+    "id": "san_francisco",
+    "scores": [
+     2,
+     3,
+     4,
+     3
+    ],
+    "why": "A prospector fits the team history, though the large head and uniform make the costume busy."
+   },
+   {
+    "id": "new_orleans",
+    "scores": [
+     5,
+     5,
+     5,
+     5
+    ],
+    "why": "A dog named after a dish has a weak connection to the Saints identity."
+   },
+   {
+    "id": "tennessee",
+    "scores": [
+     5,
+     5,
+     5,
+     5
+    ],
+    "why": "The raccoon has a state connection, but little evident relationship to the Titans identity."
+   },
+   {
+    "id": "atlanta",
+    "scores": [
+     1,
+     2,
+     3,
+     2
+    ],
+    "why": "A falcon in a football jersey is a straightforward, purposeful team mascot."
+   },
+   {
+    "id": "arizona",
+    "scores": [
+     1,
+     2,
+     3,
+     2
+    ],
+    "why": "A cardinal directly matches the team name and forms a coherent character."
+   },
+   {
+    "id": "baltimore",
+    "scores": [
+     1,
+     2,
+     3,
+     2
+    ],
+    "why": "The raven and Poe connection make a coherent mascot with a local literary link."
+   },
+   {
+    "id": "buffalo",
+    "scores": [
+     1,
+     2,
+     3,
+     2
+    ],
+    "why": "A buffalo directly matches the team name and gives the character a clear identity."
+   },
+   {
+    "id": "carolina",
+    "scores": [
+     1,
+     2,
+     3,
+     2
+    ],
+    "why": "A panther in team clothing is coherent; the live-ball incident is not a design flaw."
+   },
+   {
+    "id": "chicago",
+    "scores": [
+     1,
+     2,
+     3,
+     2
+    ],
+    "why": "The bear and Staley name connect clearly to the team’s history."
+   },
+   {
+    "id": "cincinnati",
+    "scores": [
+     1,
+     2,
+     3,
+     2
+    ],
+    "why": "A Bengal tiger fits the team; the chant-derived name adds a fan connection."
+   },
+   {
+    "id": "cleveland",
+    "scores": [
+     2,
+     3,
+     4,
+     3
+    ],
+    "why": "The brown dog fits the Dawg Pound, though the link to the Browns name is indirect."
+   },
+   {
+    "id": "detroit",
+    "scores": [
+     1,
+     2,
+     3,
+     2
+    ],
+    "why": "A lion in a football jersey directly reflects the team name."
+   },
+   {
+    "id": "houston",
+    "scores": [
+     1,
+     2,
+     3,
+     2
+    ],
+    "why": "A bull is a coherent, recognizable mascot for the Texans."
+   },
+   {
+    "id": "jacksonville",
+    "scores": [
+     1,
+     2,
+     3,
+     2
+    ],
+    "why": "A jaguar is an apt identity, and stunts provide an evident entertainment purpose."
+   },
+   {
+    "id": "los_angeles",
+    "scores": [
+     1,
+     2,
+     3,
+     2
+    ],
+    "why": "A ram matches the team name; the name was chosen by fans."
+   },
+   {
+    "id": "philadelphia",
+    "scores": [
+     1,
+     2,
+     3,
+     2
+    ],
+    "why": "A bald eagle in team clothing is a clear and consistent mascot."
+   },
+   {
+    "id": "seattle",
+    "scores": [
+     2,
+     3,
+     4,
+     3
+    ],
+    "why": "A large bird suits the team, though a live hawk makes the costumed bird somewhat redundant."
+   },
+   {
+    "id": "washington",
+    "scores": [
+     3,
+     4,
+     5,
+     4
+    ],
+    "why": "A pig recalls the Hogs, but the military styling connects less clearly to that inspiration."
+   }
+  ]
+ },
+ "valid": true,
+ "ranking": [
+  [
+   "miami",
+   27
+  ],
+  [
+   "pittsburgh",
+   20
+  ],
+  [
+   "new_orleans",
+   20
+  ],
+  [
+   "tennessee",
+   20
+  ],
+  [
+   "kansas_city",
+   19
+  ],
+  [
+   "dallas",
+   17
+  ],
+  [
+   "minnesota",
+   17
+  ],
+  [
+   "las_vegas",
+   17
+  ],
+  [
+   "washington",
+   16
+  ],
+  [
+   "indianapolis",
+   13
+  ],
+  [
+   "denver",
+   13
+  ],
+  [
+   "new_england",
+   13
+  ],
+  [
+   "tampa_bay",
+   12
+  ],
+  [
+   "san_francisco",
+   12
+  ],
+  [
+   "cleveland",
+   12
+  ],
+  [
+   "seattle",
+   12
+  ],
+  [
+   "atlanta",
+   8
+  ],
+  [
+   "arizona",
+   8
+  ],
+  [
+   "baltimore",
+   8
+  ],
+  [
+   "buffalo",
+   8
+  ],
+  [
+   "carolina",
+   8
+  ],
+  [
+   "chicago",
+   8
+  ],
+  [
+   "cincinnati",
+   8
+  ],
+  [
+   "detroit",
+   8
+  ],
+  [
+   "houston",
+   8
+  ],
+  [
+   "jacksonville",
+   8
+  ],
+  [
+   "los_angeles",
+   8
+  ],
+  [
+   "philadelphia",
+   8
+  ]
+ ]
+}

@@ -1,0 +1,937 @@
+{{short description|American college football season}}
+{{Use mdy dates|date=November 2013}}
+{{Use American English|date=January 2026}}
+{{Infobox NCAA team season
+ |year=2007
+ |team=Ohio State Buckeyes
+ |image=Buckeyes logo.svg
+ |image_size=125
+ |conference=Big Ten Conference
+ |short_conf=Big Ten
+ |BCSRank=
+ |CoachRank=4
+ |APRank=5
+ |record=11–2
+ |conf_record=7–1
+ |head_coach=[[Jim Tressel]]
+ |hc_year = 7th
+ |off_coach=[[Jim Bollman]]
+ |oc_year = 7th
+ |def_coach=[[Jim Heacock]]
+ |dc_year = 3rd
+ |codef_coach1=[[Luke Fickell]]
+ |codc1_year= 3rd
+ |off_scheme=[[Multiple offense|Multiple]]
+ |def_scheme=[[4–3 defense|4–3]]
+ |captain=[[Kirk Barton]]
+ |captain2=Dionte Johnson
+ |captain3=[[James Laurinaitis]]
+ |stadium=[[Ohio Stadium]]
+ |champion=Big Ten champion
+ |bowl=[[2008 BCS National Championship Game|BCS National Championship Game]]
+ |bowl_result= <br/> L 24–38 vs. [[2007 LSU Tigers football team|LSU]]
+}}
+{{2007 Big Ten football standings}}
+
+The '''2007 Ohio State Buckeyes football team''' was an [[American football]] team that represented the [[Ohio State University]] as a member of the [[Big Ten Conference]] during the [[2007 NCAA Division I FBS football season]]. In their seventh year under head coach [[Jim Tressel]], the Buckeyes compiled an 11–2 record (7–1 in conference games), won the Big Ten championship, and outscored opponents by a total of 408 to 166. The Buckeyes did not play any opponents ranked in the top ten during the regular season, and its sole regular-season loss was to unranked [[2007 Illinois Fighting Illini football team|Illinois]]. They concluded the season with a 38–24 loss to No. 2 [[2007 LSU Tigers football team|LSU]] in the [[2008 BCS National Championship Game]]. The Buckeyes were ranked No. 5 in the final [[AP poll]].<ref>{{cite web|title=2007 Ohio State Buckeyes Schedule and Results|publisher=Sports Reference LLC|work=SR/College Football|accessdate=August 10, 2025|url=https://www.sports-reference.com/cfb/schools/ohio-state/2007-schedule.html}}</ref>
+
+The team's statistical leaders included quarterback [[Todd Boeckman]] (2,379 passing yards, 63.9% completion percentage), running back [[Beanie Wells]] (1,609 rushing yards, 5.9 yards per carry), wide receiver [[Brian Robiskie]] (55 receptions for 935 yards), linebacker [[James Laurinaitis]] (70 solo tackles, 121 total tackles), and kicker Ryan Pretorius (102 points).<ref name=stat>{{cite web|title=2007 Ohio State Buckeyes Stats|publisher=Sports Reference LLC|work=SR/College Football|accessdate=August 9, 2025|url=https://www.sports-reference.com/cfb/schools/ohio-state/2007.html}}</ref> For the second year in a row, Laurinaitis was selected as a consensus first-team All-American.<ref>{{cite web|title=Football Award Winners|publisher=National Collegiate Athletic Association (NCAA)|year=2016|access-date=December 11, 2017|pages=3, 15|url=http://fs.ncaa.org/Docs/stats/football_records/2016/awards.pdf}}</ref> Six Ohio State players received first-team honors on the [[2007 All-Big Ten Conference football team]]: Laurinaitis; Boeckman; Wells; offensive tackle [[Kirk Barton]]; defensive end [[Vernon Gholston]]; and defensive back [[Malcolm Jenkins]].<ref name=B10>{{cite web|title=Big Ten Announces 2007 Football All-Conference Teams and Individual Honors|publisher=Big Ten Conference|date=November 19, 2007|accessdate=March 3, 2015|url=http://www.bigten.org/sports/m-footbl/spec-rel/111907aaj.html|archive-url=https://web.archive.org/web/20150329223900/http://www.bigten.org/sports/m-footbl/spec-rel/111907aaj.html|archive-date=March 29, 2015|url-status=dead}}</ref>
+
+The team played its home games in [[Ohio Stadium]] in [[Columbus, Ohio]].
+
+==Schedule==
+{{CFB schedule
+| rankyear = 2007
+| poll = [[2007 NCAA Division I FBS football rankings#AP Poll|AP Poll]] (and [[2007 NCAA Division I FBS football rankings#BCS standings|BCS standings]], after October 14) - Released prior to game
+| timezone = Eastern
+
+|{{CFB schedule entry
+| date = September 1
+| time = 12:00 p.m.
+| w/l = w
+| nonconf = y
+| rank = 10
+| opponent = {{cfb link|year=2007|team=Youngstown State Penguins|title=Youngstown State}}
+| site_stadium = [[Ohio Stadium]]
+| site_cityst = [[Columbus, Ohio|Columbus, OH]]
+| tv = [[Big Ten Network|BTN]]
+| score = 38–6
+| attend = 105,038
+}}
+|{{CFB schedule entry
+| date = September 8
+| time = 12:00 p.m.
+| w/l = w
+| nonconf = y
+| rank = 11
+| opponent = [[2007 Akron Zips football team|Akron]]
+| site_stadium = Ohio Stadium
+| site_cityst = Columbus, OH
+| tv = BTN
+| score = 20–2
+| attend = 104,317
+}}
+|{{CFB schedule entry
+| date = September 15
+| time = 3:30 p.m.
+| w/l = w
+| nonconf = y
+| away = y
+| rank = 10
+| opponent = [[2007 Washington Huskies football team|Washington]]
+| site_stadium = [[Husky Stadium]]
+| site_cityst = [[Seattle|Seattle, WA]]
+| tv = [[ESPN College Football|ESPN]]
+| score = 33–14
+| attend = 74,927
+}}
+|{{CFB schedule entry
+| date = September 22
+| time = 3:30 p.m.
+| w/l = w
+| rank = 9
+| opponent = [[2007 Northwestern Wildcats football team|Northwestern]]
+| site_stadium = Ohio Stadium
+| site_cityst = Columbus, OH
+| tv = [[College Football on ABC|ABC]]/ESPN
+| score = 58–7
+| attend = 105,178
+}}
+|{{CFB schedule entry
+| date = September 29
+| time = 8:00 p.m.
+| w/l = w
+| away = y
+| rank = 8
+| opponent = [[2007 Minnesota Golden Gophers football team|Minnesota]]
+| site_stadium = [[Hubert H. Humphrey Metrodome]]
+| site_cityst = [[Minneapolis|Minneapolis, MN]]
+| tv = [[ESPN2]]
+| score = 30–7
+| attend = 51,611
+}}
+|{{CFB schedule entry
+| date = October 6
+| time = 8:00 p.m.
+| w/l = w
+| away = y
+| rank = 4
+| opponent = [[2007 Purdue Boilermakers football team|Purdue]]
+| opprank = 20
+| site_stadium = [[Ross–Ade Stadium]]
+| site_cityst = [[West Lafayette, Indiana|West Lafayette, IN]]
+| tv = ABC
+| score = 23–7
+| attend = 65,497
+}}
+|{{CFB schedule entry
+| date = October 13
+| time = 12:00 p.m.
+| w/l = w
+| nonconf = y
+| rank = 3
+| opponent = [[2007 Kent State Golden Flashes football team|Kent State]]
+| site_stadium = Ohio Stadium
+| site_cityst = Columbus, OH
+| tv = BTN
+| score = 48–3
+| attend = 105,051
+}}
+|{{CFB schedule entry
+| date = October 20
+| time = 3:30 p.m.
+| w/l = w
+| homecoming = y
+| rank = 1
+| opponent = [[2007 Michigan State Spartans football team|Michigan State]]
+| site_stadium = Ohio Stadium
+| site_cityst = Columbus, OH
+| tv = ABC
+| score = 24–17
+| attend = 105,287
+}}
+|{{CFB schedule entry
+| date = October 27
+| time = 8:00 p.m.
+| w/l = w
+| away = y
+| rank = 1
+| opponent = [[2007 Penn State Nittany Lions football team|Penn State]]
+| opprank = 25
+| site_stadium = [[Beaver Stadium]]
+| site_cityst = [[University Park, Pennsylvania|University Park, PA]]
+| gamename = [[Ohio State–Penn State football rivalry|rivalry]], ''[[College GameDay (football TV program)|College GameDay]]''
+| tv = ABC
+| score = 37–17
+| attend = 110,134
+}}
+|{{CFB schedule entry
+| date = November 3
+| time = 12:00 p.m.
+| w/l = w
+| rank = 1
+| opponent = [[2007 Wisconsin Badgers football team|Wisconsin]]
+| opprank = 21
+| site_stadium = Ohio Stadium
+| site_cityst = Columbus, OH
+| tv = BTN
+| score = 38–17
+| attend = 105,449
+}}
+|{{CFB schedule entry
+| date = November 10
+| time = 3:30 p.m.
+| w/l = l
+| rank = 1
+| opponent = [[2007 Illinois Fighting Illini football team|Illinois]]
+| site_stadium = Ohio Stadium
+| site_cityst = Columbus, OH
+| gamename = [[Illibuck]]
+| tv = ABC/ESPN
+| score = 21–28
+| attend = 105,453
+}}
+|{{CFB schedule entry
+| date = November 17
+| time = 12:00 p.m.
+| w/l = w
+| away = y
+| rank = 7
+| opponent = [[2007 Michigan Wolverines football team|Michigan]]
+| opprank = 21
+| site_stadium = [[Michigan Stadium]]
+| site_cityst = [[Ann Arbor, Michigan|Ann Arbor, MI]]
+| gamename = [[Michigan–Ohio State football rivalry|rivalry]], ''College GameDay''
+| tv = ABC
+| score = 14–3
+| attend = 111,941
+}}
+|{{CFB schedule entry
+| date = {{Dow tooltip|January 7, 2008|df=F j, Y}}
+| time = 8:00 p.m.
+| w/l = l
+| nonconf = y
+| neutral = y
+| rank = 1
+| opponent = [[2007 LSU Tigers football team|LSU]]
+| opprank = 2
+| site_stadium = [[Caesars Superdome|Louisiana Superdome]]
+| site_cityst = [[New Orleans|New Orleans, LA]]
+| gamename = [[2008 BCS National Championship Game|BCS National Championship Game]], ''College GameDay''
+| tv = [[Fox College Football|FOX]]
+| score = 24–38
+| attend = 79,651
+}}
+}}
+
+==Rankings==
+[[Image:Panoramic view of Ohio Stadium.jpg|500px|thumb|right|Panoramic view of the Ohio State vs. Northwestern game on September 22]]
+{{See also|2007 NCAA Division I FBS football rankings}}
+{{NCAA Division I FBS football rankings
+| finalpollweek = 15 | harrisfirstweek = 4 | bcsfirstweek = 7
+| AP_pre = 11
+| coaches_pre = 10
+| AP_1 = 12
+| coaches_1 = 11
+| AP_2 = 10
+| coaches_2 = 10
+| AP_3 = 8
+| coaches_3 = 9
+| AP_4 = 8
+| coaches_4 = 8
+| harris_4 = 7
+| AP_5 = 4
+| coaches_5 = 4 <small>(1)</small>
+| harris_5 = 4
+| AP_6 = 3
+| coaches_6 = 3 <small>(2)</small>
+| harris_6 = 3
+| AP_7 = 1 <small>(50)</small>
+| coaches_7 = 1 <small>(56)</small>
+| harris_7 = 1 <small>(110)</small>
+| bcs_7 = 1
+| AP_8 = 1 <small>(57)</small>
+| coaches_8 = 1 <small>(58)</small>
+| harris_8 = 1 <small>(111)</small>
+| bcs_8 = 1
+| AP_9 = 1 <small>(59)</small>
+| coaches_9 = 1 <small>(56)</small>
+| harris_9 = 1 <small>(114)</small>
+| bcs_9 = 1
+| AP_10 = 1 <small>(60)</small>
+| coaches_10 = 1 <small>(55)</small>
+| harris_10 = 1 <small>(112)</small>
+| bcs_10 = 1
+| AP_11 = 7
+| coaches_11 = 7
+| harris_11 = 7
+| bcs_11 = 7
+| AP_12 = 5
+| coaches_12 = 5
+| harris_12 = 5
+| bcs_12 = 5
+| AP_13 = 3
+| coaches_13 = 3 <small>(6)</small>
+| harris_13 = 3 <small>(11)</small>
+| bcs_13 = 3
+| AP_14 = 1 <small>(50)</small>
+| coaches_14 = 1 <small>(46)</small>
+| harris_14 = 1 <small>(98)</small>
+| bcs_14 = 1
+| AP_15 = 5
+| coaches_15 = 4
+}}
+
+==Preseason==
+On March 6, Coach [[Jim Tressel]] announced the hiring of Taver Johnson as an assistant coach in charge of cornerbacks. A native of [[Cincinnati]], Johnson replaced Tim Beckman, who left Ohio State to become defensive coordinator at [[Oklahoma State University]].
+
+==Game summaries==
+===Youngstown State===
+{{AFB game box start
+|Title=Youngstown State at Ohio State
+|Visitor=Youngstown State
+|V1=0 |V2=3 |V3=3 |V4=0
+|Host=No. 20 '''Ohio State'''
+|H1=7 |H2=14 |H3=3 |H4=14
+|Date=September 1
+|Location=[[Ohio Stadium]], [[Columbus, Ohio]]
+|StartTime=12:00 p.m.
+|TimeZone=EST
+|ElapsedTime=
+|Attendance=105,038
+|Weather=
+|Referee=
+|TVAnnouncers=[[Roger Twibell]] (Play-by-play) & [[Mike Tomczak]] (Color)
+|TVStation=[[Big Ten Network|BTN]]
+}}
+{{AFB game box end}}
+
+<ref>{{cite web |title=Steady Buckeyes Use Big Plays to Bash Penguins in Opener|url=https://www.espn.com/college-football/recap/_/gameId/272440194|publisher=[[ESPN]]|date=September 1, 2007|access-date=October 11, 2014}}{{dead link|date=July 2024|bot=medic}}{{cbignore|bot=medic}}</ref>
+
+{{Clear}}
+
+===Akron===
+{{AFB game box start
+|Title=Akron at Ohio State
+|Visitor=Akron
+|V1=2 |V2=0 |V3=0 |V4=0
+|Host=No. 11 '''Ohio State'''
+|H1=0 |H2=3 |H3=10 |H4=7
+|Date=September 8
+|Location=[[Ohio Stadium]], [[Columbus, Ohio]]
+|StartTime=12:00 p.m.
+|TimeZone=EST
+|ElapsedTime=
+|Attendance=104,317
+|Weather=
+|Referee=
+|TVAnnouncers=[[Thom Brennaman]] (Play-by-play), [[Charles Davis (defensive back)|Charles Davis]] (Color) & [[Charissa Thompson]] (Sideline)
+|TVStation=BTN
+}}
+{{AFB game box end}}
+
+<ref>{{cite web |title=No. 12 Buckeyes Force 14 Punts, Allow 71 Yards to Zips|url=https://www.espn.com/college-football/recap/_/gameId/272510194|archive-url=https://web.archive.org/web/20240605132904/https://www.espn.com/college-football/recap/_/gameId/272510194|url-status=dead|archive-date=June 5, 2024|publisher=[[ESPN]]|date=September 8, 2007|access-date=October 11, 2014}}</ref>
+
+{{Clear}}
+
+===Washington===
+{{AFB game box start
+|Title=Ohio State at Washington
+|Visitor=No. 10 '''Ohio State'''
+|V1=0 |V2=3 |V3=14 |V4=16
+|Host=Washington
+|H1=0 |H2=7 |H3=0 |H4=7
+|Date=September 15
+|Location=[[Husky Stadium]], [[Seattle]]
+|StartTime=3:30 p.m.
+|TimeZone=EST
+|ElapsedTime=
+|Attendance=74,927
+|Weather=
+|Referee=
+|TVAnnouncers=[[Ron Franklin]] (Play-by-play), [[Ed Cunningham]] (Color) & [[Jack Arute]] (Sideline)
+|TVStation=[[ESPN]]
+}}
+{{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=2 |Time=13:48 |Team=OSU |Event=[[Ryan Pretorius]] 28-yard field goal |Score= OSU 3–0}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=0:03 |Team=WASH |Event=Anthony Russo 23-yard pass from [[Jake Locker]] (Ryan Perkins kick) |Score= WASH 7–3}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=9:36 |Team=OSU |Event=[[Brian Robiskie]] 68-yard pass from [[Todd Boeckman]] (Ryan Pretorius kick)  |Score= OSU 10–7}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=8:57 |Team=OSU |Event=[[Chris Wells (American football)|Chris Wells]] 14-yard run (Ryan Pretorius kick) |Score= OSU 17–7}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=14:05 |Team=OSU |Event=Ryan Pretorius 23-yard field goal |Score= OSU 20–7}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=3:30 |Team=OSU |Event=[[Brian Hartline]] 36-yard pass from Todd Boeckman (Ryan Pretorius kick) |Score= OSU 27–7}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=00:58 |Team=WASH |Event=Louis Rankin 2-yard run (Ryan Perkins kick) |Score= OSU 27–14}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=0:00 |Team= OSU|Event= [[Brandon Saine]] 37-yard run (no kick)|Score= OSU 33–14|LastEntry=yes}}
+{{AFB game box end}}<ref>{{cite web |title=Wells Plows Through Washington as Ohio St. Cruises|url=https://www.espn.com/college-football/recap?gameId=272580264|archive-url=https://web.archive.org/web/20160915043021/http://www.espn.com/college-football/recap?gameId=272580264|url-status=dead|archive-date=September 15, 2016|publisher=[[ESPN]]|date=September 15, 2007|access-date=October 11, 2014}}</ref>
+
+{{Clear}}
+
+===Northwestern===
+{{AFB game box start
+|Title=Northwestern at Ohio State
+|Visitor=Northwestern
+|V1=0 |V2=0 |V3=7 |V4=0
+|Host=No. 9 '''Ohio State'''
+|H1=28 |H2=17 |H3=13 |H4=0
+|Date=September 22
+|Location=[[Ohio Stadium]], [[Columbus, Ohio]]
+|StartTime=3:30 p.m.
+|TimeZone=EST
+|ElapsedTime=
+|Attendance=105,178
+|Weather=
+|Referee=
+|TVAnnouncers=[[Ron Franklin]] (Play-by-play), [[Ed Cunningham]] (Color) & [[Jack Arute]] (Sideline)
+|TVStation=[[ESPN on ABC|ABC]]/ESPN
+}}
+{{AFB game box end}}
+
+<ref>{{cite web |title=Buckeyes' Offense Explodes in Big Ten Opener vs. Northwestern|url=https://www.espn.com/college-football/recap/_/gameId/272650194|publisher=[[ESPN]]|date=September 22, 2007|access-date=October 11, 2014}}{{dead link|date=July 2024|bot=medic}}{{cbignore|bot=medic}}</ref>
+
+{{Clear}}
+
+===Minnesota===
+{{AFB game box start
+|Title=Ohio State at Minnesota
+|Visitor=No. 8 '''Ohio State'''
+|V1=14 |V2=6 |V3=3 |V4=7
+|Host=Minnesota
+|H1=0 |H2=7 |H3=0 |H4=0
+|Date=September 29
+|Location=[[Hubert H. Humphrey Metrodome]], [[Minneapolis]]
+|StartTime=8:00 p.m.
+|TimeZone=EST
+|ElapsedTime=
+|Attendance=51,611
+|Weather=Indoors
+|Referee=
+|TVAnnouncers=[[Mark Jones (sportscaster)|Mark Jones]] (Play-by-play), [[Bob Davie (American football)|Bob Davie]] (Color) & [[Stacey Dales]] (Sideline)
+|TVStation=[[ESPN2]]
+}}
+{{AFB game box end}}
+
+<ref>{{cite web |title=Wells, No. 8 Buckeyes Breeze Past Gophers|url=https://www.espn.com/college-football/recap/_/gameId/272720135|publisher=[[ESPN]]|date=September 29, 2007|access-date=October 11, 2014}}{{dead link|date=July 2024|bot=medic}}{{cbignore|bot=medic}}</ref>
+
+{{Clear}}
+
+===Purdue===
+{{See also|2007 Purdue Boilermakers football team}}
+{{Americanfootballbox
+|bg=
+|bg2=
+|titlestyle={{CollegeSecondaryStyle|Ohio State Buckeyes|border=2}}; text-align:center
+|state=collapsed
+|title=#4 Ohio State Buckeyes (5–0) at #23 Purdue Boilermakers (5–0)
+|date=October 6
+|time=8:00 p.m. EDT
+|road=Ohio St
+|R1=14 |R2=3 |R3=3 |R4=3
+|home=Purdue
+|H1=0 |H2=0 |H3=0 |H4=7
+|stadium=[[Ross–Ade Stadium]] • [[West Lafayette, Indiana]]
+|attendance=65,497
+|weather=Clear • {{Convert|84|F|C}} • Wind S/SW {{Convert|3|mph|km/h knot}}
+|referee=Steve Pamon
+|TV=ABC
+|TVAnnouncers=[[Brent Musburger]], [[Kirk Herbstreit]], and [[Lisa Salters]]
+|reference=[https://ohiostatebuckeyes.com/wp-content/uploads/2018/07/2007-6-Purdue.pdf Ohio State Football Archives]
+<!--see below|scoring=-->
+|stats=
+{{Col-start}}
+{{Col-2}}
+;Ohio St
+*[[Todd Boeckman]]<br>17/29, 200 Yds, 2 TD, 3 INT
+*[[Chris Wells (American football)|Chris Wells]]<br>18 Rush, 85 Yds
+*Ray Small<br>6 Rec, 70 Yds, TD
+{{Col-2}}
+;Purdue
+*[[Curtis Painter]]<br>31/60, 268 Yds, TD
+*Kory Sheets<br>7 Rush, 20 Yds
+*[[Dustin Keller]]<br>7 Rec, 101 Yds
+{{Col-end}}
+}}
+
+<ref>{{cite web |title=Boeckman Throws Two TDs as Buckeyes Stuff Boilermakers|url=https://www.espn.com/college-football/recap/_/gameId/272792509|publisher=[[ESPN]]|date=October 6, 2007|access-date=October 11, 2014}}{{dead link|date=July 2024|bot=medic}}{{cbignore|bot=medic}}</ref>
+
+{{AmFootballScoreSummaryStart|VisitorName=OSU|HomeName=PUR|state=collapsed}}
+{{AmFootballScoreSummaryEntry
+| Quarter=1
+| Time=8:04
+| Team=Ohio St
+| DrivePlays=9
+| DriveLength=87
+| DriveTime=3:23
+| Type=RecTD
+| Receiver=Ray Small
+| QB=[[Todd Boeckman]]
+| yards=26
+| kickresult=good
+| Kicker=[[Ryan Pretorius]]
+| 2pt type=run/pass
+| 2pt result=good/failed/incomplete
+| Visitor=7
+| Home=0
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=1
+| Time=4:48
+| Team=Ohio St
+| DrivePlays=5
+| DriveLength=43
+| DriveTime=2:18
+| Type=RecTD
+| Receiver=[[Brian Hartline]]
+| QB=Todd Boeckman
+| yards=6
+| kickresult= good
+| Kicker=Ryan Pretorius
+| 2pt type=run/pass
+| 2pt result=good/failed/incomplete
+| Visitor=14
+| Home=0
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=2
+| Time=10:21
+| Team=Ohio St
+| DrivePlays=8
+| DriveLength=34
+| DriveTime=4:25
+| Type=FG
+| yards=44
+| Kicker=Ryan Pretorius
+| Visitor=17
+| Home=0
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=3
+| Time=7:43
+| Team=Ohio St
+| DrivePlays=4
+| DriveLength=7
+| DriveTime=0:53
+| Type=FG
+| yards=39
+| Kicker=Ryan Pretorius
+| Visitor=20
+| Home=0
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=4
+| Time=14:56
+| Team=Ohio St
+| DrivePlays=6
+| DriveLength=56
+| DriveTime=2:47
+| Type=FG
+| yards=23
+| Kicker=Ryan Pretorius
+| Visitor=23
+| Home=0
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=4
+| Time=0:10
+| Team=Purdue
+| DrivePlays=13
+| DriveLength=88
+| DriveTime=2:46
+| Type=RecTD
+| Receiver=Jeff Lindsay
+| QB=[[Curtis Painter]]
+| yards=1
+| kickresult=good
+| Kicker=Chris Summers
+| 2pt type=run/pass
+| 2pt result=good/failed/incomplete
+| Visitor=23
+| Home=7
+}}
+{{AmFootballScoreSummaryEnd|Visitor=23|Home=7}}
+
+===Kent State===
+{{AFB game box start
+|Title=Kent State at Ohio State
+|Visitor=Kent State
+|V1=0 |V2=0 |V3=0 |V4=3
+|Host=No. 3 '''Ohio State'''
+|H1=7 |H2=28 |H3=10 |H4=3
+|Date=October 13
+|Location=[[Ohio Stadium]], [[Columbus, Ohio]]
+|StartTime=12:00 p.m.
+|TimeZone=EST
+|ElapsedTime=
+|Attendance=105,051
+|Weather=
+|Referee=
+|TVAnnouncers=[[Mark Neely]] (Play-by-play), [[Glen Mason]] (Color) & [[Marshall Harris]] (Sideline)
+|TVStation=BTN
+}}
+{{AFB game box end}}
+
+<ref>{{cite web |title=No. 3 Ohio St. Remains Unbeaten with Rout of Kent St.|url=https://www.espn.com/college-football/recap/_/gameId/272860194|archive-url=https://web.archive.org/web/20240724193723/https://www.espn.com/college-football/recap/_/gameId/272860194|url-status=dead|archive-date=July 24, 2024|publisher=[[ESPN]]|date=October 13, 2007|access-date=October 11, 2014}}</ref>
+
+{{Clear}}
+
+===Michigan State===
+{{AFB game box start
+|Title=Michigan State at Ohio State
+|Visitor=Michigan State
+|V1=0 |V2=0 |V3=14 |V4=3
+|Host=No. 1 '''Ohio State'''
+|H1=10 |H2=7 |H3=7 |H4=0
+|Date=October 20
+|Location=[[Ohio Stadium]], [[Columbus, Ohio]]
+|StartTime=3:30 p.m.
+|TimeZone=EST
+|ElapsedTime=
+|Attendance=105,287
+|Weather=
+|Referee=
+|TVAnnouncers=[[Brad Nessler]] (Play-by-play), [[Bob Griese]] (Color), [[Paul Maguire]] (Color) & [[Erin Andrews]] (Sideline)
+|TVStation=ABC
+}}
+{{AFB game box end}}
+
+<ref>{{cite web |title=Late Turnovers Keep Spartans Close in Nervy Buckeye Win|url=https://www.espn.com/college-football/recap/_/gameId/272930194|publisher=[[ESPN]]|date=October 20, 2007|access-date=October 11, 2014}}{{dead link|date=July 2024|bot=medic}}{{cbignore|bot=medic}}</ref>
+{{Clear}}
+
+===Penn State===
+{{AFB game box start
+|Title=Ohio State at Penn State
+|Visitor=No. 1 '''Ohio State'''
+|V1=10 |V2=7 |V3=7 |V4=13
+|Host=No. 25 Penn State
+|H1=7 |H2=0 |H3=3 |H4=7
+|Date=October 27
+|Location=[[Beaver Stadium]], [[University Park, Pennsylvania]]
+|StartTime=8:00 p.m.
+|TimeZone=EST
+|ElapsedTime=
+|Attendance=110,134
+|Weather=
+|Referee=
+|TVAnnouncers=[[Brent Musburger]] (Play-by-play), [[Kirk Herbstreit]] (Color) & [[Lisa Salters]] (Sideline)
+|TVStation=ABC
+}}
+    {{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=Q1 |Time=12:16 |Team=OSU |Event=[[Ryan Pretorius]] 50 yard field goal |Score= OSU 3–0}}
+    {{AFB Game Box Scoring Entry |Quarter=Q1 |Time= 8:25|Team=PSU |Event=[[Rodney Kinlaw]] 2 yard run ([[Kevin Kelly (placekicker)|Kevin Kelly]] kick) |Score= PSU 7–3}}
+    {{AFB Game Box Scoring Entry |Quarter=Q1 |Time= 4:59|Team=OSU |Event=[[Brian Robiskie]] 9 yard pass from [[Todd Boeckman]] (Ryan Pretorius kick) |Score= OSU 10–7}}
+    {{AFB Game Box Scoring Entry |Quarter=Q2 |Time=9:53 |Team=OSU |Event= [[Brian Hartline]] 16 yard pass from Todd Boeckman (Ryan Pretorius kick) |Score= OSU 17–7}}
+    {{AFB Game Box Scoring Entry |Quarter=Q3 |Time=6:10 |Team=OSU |Event= [[Jake Ballard]] 15 yard pass from Todd Boeckman (Ryan Pretorius kick) |Score= OSU 24–7}}
+    {{AFB Game Box Scoring Entry |Quarter=Q3 |Time=1:27 |Team=PSU |Event= Kevin Kelly 27 yard field goal |Score= OSU 24–10}}
+    {{AFB Game Box Scoring Entry |Quarter=Q4 |Time=9:52 |Team=OSU |Event=Ryan Pretorius 37 yard field goal |Score= OSU 27–10}}
+    {{AFB Game Box Scoring Entry |Quarter=Q4 |Time=9:36 |Team=OSU |Event=[[Malcolm Jenkins]] 24 yard interception return (Ryan Pretorius kick) |Score= OSU 34–10}}
+    {{AFB Game Box Scoring Entry |Quarter=Q4 |Time= 3:30|Team=OSU |Event=Ryan Pretorius 35 yard field goal |Score= OHST 37–10}}
+    {{AFB Game Box Scoring Entry |Quarter=Q4 |Time= 3:16|Team=PSU |Event= [[A. J. Wallace (American football)|A.J. Wallace]] 97 yard kickoff return (Kevin Kelly kick) |Score= OSU 37–17|LastEntry=yes}}
+{{AFB game box end}}
+
+<ref>{{cite web |title=Top-Ranked Buckeyes Use Offense to Silence Penn State|url=https://www.espn.com/college-football/recap/_/gameId/273000213|publisher=[[ESPN]]|date=October 27, 2007|access-date=October 11, 2014}}{{dead link|date=July 2024|bot=medic}}{{cbignore|bot=medic}}</ref>
+
+{{Clear}}
+
+===Wisconsin===
+{{AFB game box start
+|Title=Wisconsin at Ohio State
+|Visitor=No. 19 Wisconsin
+|V1=3 |V2=0 |V3=14 |V4=0
+|Host=No. 1 '''Ohio State'''
+|H1=7 |H2=3 |H3=7 |H4=21
+|Date=November 3
+|Location=[[Ohio Stadium]], [[Columbus, Ohio]]
+|StartTime=12:00 p.m.
+|TimeZone=EST
+|ElapsedTime=
+|Attendance=105,449
+|Weather=
+|Referee=
+|TVAnnouncers=[[Thom Brennaman]] (Play-by-play), [[Charles Davis (defensive back)|Charles Davis]] (Color) & [[Charissa Thompson]] (Sideline)
+|TVStation=BTN
+}}
+    {{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=1 |Time=12:15 |Team=OSU |Event=[[Brian Robiskie]] 30-yard pass from [[Todd Boeckman]] ([[Ryan Pretorius]] kick) |Score=OSU 7–0}}
+    {{AFB Game Box Scoring Entry |Quarter=1 |Time= 4:49|Team=WIS |Event=Tyler Mehlhaff 21-yard field goal |Score= OSU 7–3}}
+    {{AFB Game Box Scoring Entry |Quarter=2 |Time= 0:06|Team=OSU |Event=Ryan Pretorius 27-yard field goal |Score= OSU 10–3}}
+    {{AFB Game Box Scoring Entry |Quarter=3 |Time= 12:37|Team=Wisconsin |Event=[[Travis Beckum]] 28-yard pass from Tyler Donovan (Tyler Mehlhaff kick) |Score= Tie 10–10}}
+    {{AFB Game Box Scoring Entry |Quarter=3 |Time= 6:53|Team=WIS |Event= [[Chris Pressley]] 2-yard pass from Tyler Donovan (Tyler Mehlhaff kick) |Score= WIS 17–10}}
+    {{AFB Game Box Scoring Entry |Quarter=3 |Time=2:41 |Team=OSU |Event=[[Chris Wells (American football)|Chris Wells]] 31-yard run (Ryan Pretorius kick) |Score= Tie 17–17}}
+    {{AFB Game Box Scoring Entry |Quarter=4 |Time=14:18 |Team=OSU |Event=Chris Wells 30-yard run (Ryan Pretorius kick) |Score= OSU 24–17}}
+    {{AFB Game Box Scoring Entry |Quarter=4 |Time=10:05 |Team=OSU |Event=Brian Robiskie 8-yard pass from Todd Boeckman (Ryan Pretorius kick) |Score= OSU 31–17}}
+    {{AFB Game Box Scoring Entry |Quarter=4 |Time=3:16 |Team=OSU |Event=Chris Wells 23-yard run (Ryan Pretorius kick) |Score=OSU 38–17 |LastEntry=yes}}
+{{AFB game box end}}
+
+Ohio State sets record with 20th straight Big Ten win.<ref>{{cite web |title=Ohio St. Gets Big Ten Record 20th Straight Conference Win|url=https://www.espn.com/college-football/recap/_/gameId/273070194|archive-url=https://web.archive.org/web/20230330030712/https://www.espn.com/college-football/recap/_/gameId/273070194|url-status=dead|archive-date=March 30, 2023|publisher=[[ESPN]]|date=November 3, 2007|access-date=October 11, 2014}}</ref>
+
+{{Clear}}
+
+===Illinois===
+{{AFB game box start
+|Title=Illinois at Ohio State
+|Visitor='''Illinois'''
+|V1=14 |V2=7 |V3=7 |V4=0
+|Host=No. 1 Ohio State
+|H1=14 |H2=0 |H3=7 |H4=0
+|Date=November 10
+|Location=[[Ohio Stadium]], [[Columbus, Ohio]]
+|StartTime=3:30 p.m.
+|TimeZone=EST
+|ElapsedTime=
+|Attendance=105,453
+|Weather=
+|Referee=
+|TVAnnouncers=[[Brad Nessler]] (Play-by-play), [[Bob Griese]] (Color), [[Paul Maguire]] (Color) & [[Bonnie Bernstein]] (Sideline)
+|TVStation=ABC/ESPN
+}}
+{{AFB game box end}}
+
+<ref>{{cite web |title=Illinois Shocks Top-Ranked Ohio State in Columbus|url=https://www.espn.com/college-football/recap/_/gameId/273140194|archive-url=https://web.archive.org/web/20211023211943/https://www.espn.com/college-football/recap/_/gameId/273140194|url-status=dead|archive-date=October 23, 2021|publisher=[[ESPN]]|date=November 10, 2007|access-date=October 11, 2014}}</ref>
+
+{{Clear}}
+
+===Michigan===
+{{AFB game box start
+|Title=Ohio State at Michigan
+|Visitor=No. 7 '''Ohio State'''
+|V1=0 |V2=7 |V3=7 |V4=0
+|Host=No. 23 Michigan
+|H1=3 |H2=0 |H3=0 |H4=0
+|Date=November 17
+|Location=[[Michigan Stadium]], [[Ann Arbor, Michigan]]
+|StartTime=12:00 p.m.
+|TimeZone=EST
+|ElapsedTime=
+|Attendance=111,941
+|Weather=
+|Referee=John O'Neill
+|TVAnnouncers=[[Brent Musburger]] (Play-by-play), [[Kirk Herbstreit]] (Color) & [[Lisa Salters]] (Sideline)
+|TVStation=ABC
+}}
+{{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=1 |Time=1:37 |Team=MICH |Event=K.C. Lopata 33-yard field goal |Score= MICH 3–0}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=10:08 |Team=OSU |Event=[[Chris Wells (American football)|Chris Wells]] 1-yard run ([[Ryan Pretorius]] kick) |Score=OSU 7–3}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=13:40 |Team=OSU |Event=Chris Wells 62-yard run (Ryan Pretorius kick) |Score= OSU 14–3|LastEntry=yes}}
+{{AFB game box end}}<ref>{{cite web |title=Ohio State Takes Down Michigan for Sixth Time in Seven Years|url=https://www.espn.com/college-football/recap?gameId=273210130|publisher=[[ESPN]]|date=November 17, 2007|access-date=October 11, 2014}}</ref>
+{{Clear}}
+
+===National Championship Game===
+{{AFB game box start
+|Title=LSU vs. Ohio State
+|Visitor=No. 2 '''LSU'''
+|V1=3 |V2=21 |V3=7 |V4=7
+|Host=No. 1 Ohio State
+|H1=10 |H2=0 |H3=7 |H4=7
+|Date=January 7
+|Location=[[Louisiana Superdome]], [[New Orleans]]
+|StartTime=8:00 p.m.
+|TimeZone=EST
+|ElapsedTime=
+|Attendance=79,651
+|Weather=indoors (dome)
+|Referee=
+|TVAnnouncers=[[Thom Brennaman]] (Play-by-play), [[Charles Davis (defensive back)|Charles Davis]] (Color) & [[Chris Myers]] (Sideline)
+|TVStation=[[Fox Sports (USA)|FOX]]
+}}
+{{AFB game box end}}
+On January 7, 2008 the Buckeyes played at the BCS National Championship game in [[New Orleans]], [[Louisiana]] in the [[Louisiana Superdome]]. This was the first time in the school's history that the football team had played back to back National Championship games. The Buckeyes ended up losing the game to the [[LSU Tigers football|Louisiana State University Tigers]], 38–24. After a strong initial start (a 10–0 run in the first quarter in favor of the Buckeyes), the LSU Tigers went on one of their own, 31–0, from the first to third quarters. Two key pivotal special teams plays contributed to the LSU run, one being a blocked 38 yard Ryan Pretorius (Ohio State) field goal in the first quarter, and a roughing the kicker penalty committed by Austin Spitler (Ohio State) on a punt that extended an LSU touchdown drive in the third. Both teams scored 14 points in the second half which lead to a Tigers' victory due to the 2nd quarter LSU scoring deficit.
+
+{{Clear}}
+
+==Personnel==
+===Coaching staff===
+* [[Jim Tressel]] – head coach (7th year)
+* [[Jim Bollman]] – offensive line/offensive coordinator (7th year)
+* Joe Daniels – quarterbacks (7th year)
+* [[Luke Fickell]] – co-defensive coordinator / linebackers coach (6th year)
+* [[Jim Heacock]] – defensive coordinator / defensive line (12th year)
+* [[Paul Haynes (American football coach)|Paul Haynes]] – safeties (3rd year)
+* [[Darrell Hazell]] – assistant head coach / wide receivers (4th year)
+* Taver Johnson – cornerbacks (1st year)
+* John Peterson – tight ends / recruiting coordinator (4th year)
+* [[Dick Tressel]] – running backs (7th year)
+* [[Bob Tucker (coach)|Bob Tucker]] – director of football operations (13th year)
+* Stan Jefferson – director of player development (4th year)
+* Eric Lichter – director of football performance (2nd year)
+* Butch Reynolds – speed coordinator (3rd year)
+* Jeff Uhlenhake – strength coordinator (1st year)
+
+===Roster===
+{| class="toccolours" style="border-collapse:collapse; font-size:90%;"
+|-
+|
+|-
+|valign="top"|
+
+;Wide receivers
+* 5 Dukes, Albert – ''Junior''
+* 9 [[Brian Hartline|Hartline, Brian]] – ''Sophomore''
+* 89 Hummel, Garrett – ''Freshman''
+* Jordan, Devin – ''Senior''
+* 18 Sharp, Luke – ''Junior''
+* 18 Lyons, Devon – ''Junior''
+* 86 Potokar, Dan – ''Sophomore''
+* 80 [[Brian Robiskie|Robiskie, Brian]] – ''Junior''
+* 15 Ruhl, Kyle – ''Junior''
+* 12 [[Dane Sanzenbacher|Sanzenbacher, Dane]] – ''Freshman''
+* 4 Small, Ray – ''Sophomore''
+* 81 Ullery, Brent – ''Senior''
+* 19 Washington, Taurian – ''Freshman''
+
+;Offensive tackles
+* 74 [[Kirk Barton|Barton, Kirk]] – ''Senior''
+* 75 [[Alex Boone|Boone, Alex]] – ''Junior''
+* 65 Ebner, Doug – ''Junior''
+* 66 Moses, Andrew – ''Sophomore''
+* 77 Smith, Connor – ''Freshman''
+* 76 Sika, Scott – ''Sophomore''
+* 69 Slagle, Zach – ''Freshman''
+
+;Offensive guards
+* 68 Blankenship, Evan – ''Freshman''
+* 70 Browning, Bryant – ''Freshman''
+* 78 Dye, Daniel – ''Senior''
+* 67 Mitchum, Kyle – ''Junior''
+* 63 Person, Ben – ''Junior''
+* 71 Rehring, Steve – ''Sophomore''
+* 79 Skinner, Jon – ''Junior''
+
+;Centers
+* 64 [[Jim Cordle|Cordle, Jim]] – ''Sophomore''
+* 57 Malone, Chris – ''Sophomore''
+
+;Tight end
+* 86 [[Jake Ballard|Ballard, Jake]] – ''Sophomore''
+* 46 Larson, J.D – ''Sophomore''
+* 82 Miller, Andy – ''Freshman''
+* 88 Nicol, Rory – ''Junior''
+* 87 Smith, Brandon – ''Junior''
+
+;Quarterback
+* 17 [[Todd Boeckman|Boeckman, Todd]] – ''Junior''
+* 14 Bauserman, Joe – ''Freshman''
+* 7 Henton, Antonio – ''Freshman''
+* 13 Kacsandi, Ben – ''Junior''
+* 11 Schoenhoft, Rob – ''Sophomore''
+|width="25"|&nbsp;
+|valign="top"|
+
+;Running back
+* 46 Christian, K.C. – ''Freshman''
+* 35 DeLande, Bo – ''Freshman''
+* 33 Gantz, Joe – ''Sophomore''
+* 2 Herron, Daniel – ''Freshman''
+* 16 Robinson, Trever – ''Senior''
+* 3 [[Brandon Saine|Saine, Brandon]] – ''Freshman''
+* 28 [[Chris Wells (football)|Wells, Chris]] – ''Sophomore''
+* 34 Wells, Maurice – ''Junior''
+* 24 Williams, Marcus – ''Freshman''
+
+;Fullback
+* 49 Johnson, Dionte – ''Senior''
+* 43 Olson, Aram – ''Freshman''
+* 48 Smith, Spencer – ''Freshman''
+* 42 Whaley, Tyler – ''Senior''
+
+;Defensive lineman
+* 92 Daly, Brett – ''Senior''
+* 92 Denlinger, Todd – ''Sophomore''
+* 50 [[Vernon Gholston|Gholston, Vernon]] – ''Junior''
+* 90 Gray, Bryan – ''Sophomore''
+* 95 Rietschlin, Chris – ''Junior''
+
+;Defensive tackles
+* 93 Abdallah, Nader – ''Junior''
+* 97 [[Cameron Heyward|Heyward, Cameron]] – ''Freshman''
+* 72 Larimore, Dexter – ''Freshman''
+
+;Defensive end
+* 78 Barrow, Alex – ''Junior''
+* 57 Ingham, Tom – ''Sophomore''
+* 9 Rose, Robert – ''Freshman''
+* 98 Thomas, Solomon – ''Freshman''
+* 87 Wilson, Lawrence – ''Junior''
+* 84 Worthington, Doug – ''Sophomore''
+
+;Cornerbacks
+* 13 Amos, Andre – ''Sophomore''
+* 4 [[Kurt Coleman|Coleman, Kurt]] – ''Sophomore''
+* 2 [[Malcolm Jenkins|Jenkins, Malcolm]] – ''Junior''
+* 29 Lane, Shaun – ''Junior''
+
+;Defensive backs
+* 5 Chekwa, Chimdi – ''Freshman''
+* 32 Clifford, Eugene – ''Freshman''
+* 36 Daniels, Matt – ''Junior''
+* 39 Dougherty, Michael – ''Junior''
+* 30 Evege, Donnie – ''Freshman''
+* 41 Haslam, De'Angelo – ''Senior''
+* 2  Jenkins, Malcolm – ''Junior''
+* 24 Schwartz, Grant – ''Freshman''
+* 11 Scott, James – ''Freshman''
+* 20 [[Donald Washington (American football)|Washington, Donald]] – ''Sophomore''
+* 17 Willis, Zach – ''Junior''
+|width="25"|&nbsp;
+|valign="top"|
+
+;Linebackers
+* 1 [[Marcus Freeman|Freeman, Marcus]] – ''Senior''
+* 37 [[Thaddeus Gibson|Gibson, Thaddeus]] – ''Freshman''
+* 6 Grant, Larry – ''Senior''
+* 7 Hines, Jermale – ''Freshman''
+* 51 Homan, Ross – ''Sophomore''
+* 44 Johnson, Mark – ''Freshman''
+* 33 [[James Laurinaitis|Laurinaitis, James]] – ''Junior''
+* 59 Libby, Kyle – ''Freshman''
+* 49 Lukens, Ryan – ''Junior''
+* 26 Moeller, Tyler – ''Freshman''
+* 36 Rolle, Brian – ''Freshman''
+* 38 Spitler, Austin – ''Sophomore''
+* 55 Terry, Curtis – ''Senior''
+
+;Safety
+* 8 Gant, Aaron So.
+* 3 O'Neal, Jamario Jr.
+* 14 Oliver, Nate Fr.
+* 23 Patterson, Nick Jr.
+* 25 Pentello, Rocco Fr.
+* 21 Russell, Anderson So.
+* 10 Torrence, Devon Fr.
+
+;Long snappers
+* 52 Curtis, Don – ''Freshman''
+* 61 Haas, Jackson – ''Senior''
+* 53 Howe, Patrick – ''Freshman''
+* 56 Makridis, Dimitrios – ''Senior''
+* 96 McQuaide, Jake – ''Freshman''
+
+;Kickers
+* 12 Barclay, Devin – ''Freshman''
+* 39 Good, Andrew Jr.
+* 41 Mattimoe, Matt – ''Sophomore''
+* 20 [[Aaron Pettrey|Pettrey, Aaron]] – ''Sophomore''
+* 85 Pretorius, Ryan Jr.
+
+;Punters
+* 15 Trapasso, A.J. – ''Junior''
+* 48 Thoma, John – ''Sophomore''
+* 24 Wuokko, Kyle - ''Sophomore''
+* 94 Bartholomew, Benjamin – ''Freshman''
+|}
+
+==2008 NFL draftees==
+{| class="wikitable" style="text-align:center"
+{{CollegePrimaryHeader|border=2|team=Ohio State Buckeyes| Player | Round | Pick | Position | NFL club}}
+|-
+| [[Vernon Gholston]] || 1 || 6 || Defensive end || [[2008 New York Jets season|New York Jets]]
+|-
+| [[Larry Grant (American football)|Larry Grant]] || 7 || 214 || Linebacker || [[2008 San Francisco 49ers season|San Francisco 49ers]]
+|-
+| [[Kirk Barton]] || 7 || 247 || Tackle || [[2008 Chicago Bears season|Chicago Bears]]
+|}
+<ref>{{Cite web |title=2008 NFL Draft Listing |url=https://www.pro-football-reference.com/years/2008/draft.htm |access-date=2024-12-11 |website=Pro-Football-Reference.com |language=en}}</ref>
+
+==References==
+{{Reflist}}
+
+{{Ohio State Buckeyes football navbox}}
+{{Big Ten Conference football champions}}
+
+[[Category:2007 Big Ten Conference football season|Ohio State]]
+[[Category:Ohio State Buckeyes football seasons]]
+[[Category:Big Ten Conference football champion seasons]]
+[[Category:2007 in sports in Ohio|Ohio State Buckeyes football]]

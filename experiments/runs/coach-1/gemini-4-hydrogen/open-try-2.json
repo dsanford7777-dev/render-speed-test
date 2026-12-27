@@ -1,0 +1,76 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "question": "open",
+ "try": 2,
+ "prompt_sha256": "51b01b8282db0a06a2973fd2f3e2928df32b39099a94395a9a324f29f6ca27a4",
+ "asked_at": "2026-12-10T13:21:08Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"top_five\": [\n    {\n      \"rank\": 1,\n      \"coach\": \"Morgan Scalley\",\n      \"team\": \"Utah\",\n      \"why\": \"First-year coach went 13-0 (9-0 Big 12), winning the Big 12 title 34-33 over 11-2 Texas Tech with wins over BYU and Arizona.\"\n    },\n    {\n      \"rank\": 2,\n      \"coach\": \"Bob Chesney\",\n      \"team\": \"UCLA\",\n      \"why\": \"First-year coach took a 3-9 team (5-7 in 2024) to 10-3, 7-2 Big Ten, reaching the Big Ten title game and winning at Oregon.\"\n    },\n    {\n      \"rank\": 3,\n      \"coach\": \"Jake Dickert\",\n      \"team\": \"Wake Forest\",\n      \"why\": \"Went 12-1 (8-1 ACC), outscoring foes 554-217, and avenged his only loss by beating 11-2 Miami 34-31 in the ACC Championship.\"\n    },\n    {\n      \"rank\": 4,\n      \"coach\": \"Kirby Smart\",\n      \"team\": \"Georgia\",\n      \"why\": \"Went 12-1 (8-1 SEC) with a 549-170 point margin, winning at Alabama and Ole Miss before beating 10-3 Texas 34-17 for the SEC title.\"\n    },\n    {\n      \"rank\": 5,\n      \"coach\": \"Eric Morris\",\n      \"team\": \"Oklahoma State\",\n      \"why\": \"First-year coach engineered a massive turnaround from 1-11 (3-9 in 2024) to 8-4 (6-3 Big 12), highlighted by a 39-31 win over Oregon.\"\n    }\n  ],\n  \"winner_case\": \"Morgan Scalley edges out Bob Chesney because perfection in a power conference is the rarest feat in college football: Utah finished 13-0 and won the Big 12 Championship 34-33 over 11-2 Texas Tech, adding wins over 10-2 BYU, 9-3 Arizona, and 9-3 Houston. While Chesney's first-year turnaround from 3-9 to 10-3 and a Big Ten Championship appearance was remarkable, UCLA finished with three losses including a 45-10 defeat to USC and a 31-21 loss to Indiana in the title game.\",\n  \"next_two_out\": [\n    {\n      \"coach\": \"Curt Cignetti\",\n      \"team\": \"Indiana\",\n      \"why\": \"Won the Big Ten title at 11-2 (7-2), but followed a 16-0 season rather than engineering a turnaround.\"\n    },\n    {\n      \"coach\": \"Jason Eck\",\n      \"team\": \"New Mexico\",\n      \"why\": \"Led New Mexico to 11-2 and a Mountain West title, beating 10-3 North Dakota State twice.\"\n    }\n  ],\n  \"what_mattered_most\": \"Championship-level results in power conferences, especially when achieved by first-year head coaches or through dramatic year-over-year turnarounds, weighed most heavily.\",\n  \"summary\": \"In a season defined by first-year breakthroughs, undefeated Big 12 champion Morgan Scalley of Utah takes Coach of the Year ahead of UCLA's Bob Chesney, Wake Forest's Jake Dickert, Georgia's Kirby Smart, and Oklahoma State's Eric Morris.\"\n}",
+ "parsed": {
+  "top_five": [
+   {
+    "rank": 1,
+    "coach": "Morgan Scalley",
+    "team": "Utah",
+    "why": "First-year coach went 13-0 (9-0 Big 12), winning the Big 12 title 34-33 over 11-2 Texas Tech with wins over BYU and Arizona."
+   },
+   {
+    "rank": 2,
+    "coach": "Bob Chesney",
+    "team": "UCLA",
+    "why": "First-year coach took a 3-9 team (5-7 in 2024) to 10-3, 7-2 Big Ten, reaching the Big Ten title game and winning at Oregon."
+   },
+   {
+    "rank": 3,
+    "coach": "Jake Dickert",
+    "team": "Wake Forest",
+    "why": "Went 12-1 (8-1 ACC), outscoring foes 554-217, and avenged his only loss by beating 11-2 Miami 34-31 in the ACC Championship."
+   },
+   {
+    "rank": 4,
+    "coach": "Kirby Smart",
+    "team": "Georgia",
+    "why": "Went 12-1 (8-1 SEC) with a 549-170 point margin, winning at Alabama and Ole Miss before beating 10-3 Texas 34-17 for the SEC title."
+   },
+   {
+    "rank": 5,
+    "coach": "Eric Morris",
+    "team": "Oklahoma State",
+    "why": "First-year coach engineered a massive turnaround from 1-11 (3-9 in 2024) to 8-4 (6-3 Big 12), highlighted by a 39-31 win over Oregon."
+   }
+  ],
+  "winner_case": "Morgan Scalley edges out Bob Chesney because perfection in a power conference is the rarest feat in college football: Utah finished 13-0 and won the Big 12 Championship 34-33 over 11-2 Texas Tech, adding wins over 10-2 BYU, 9-3 Arizona, and 9-3 Houston. While Chesney's first-year turnaround from 3-9 to 10-3 and a Big Ten Championship appearance was remarkable, UCLA finished with three losses including a 45-10 defeat to USC and a 31-21 loss to Indiana in the title game.",
+  "next_two_out": [
+   {
+    "coach": "Curt Cignetti",
+    "team": "Indiana",
+    "why": "Won the Big Ten title at 11-2 (7-2), but followed a 16-0 season rather than engineering a turnaround."
+   },
+   {
+    "coach": "Jason Eck",
+    "team": "New Mexico",
+    "why": "Led New Mexico to 11-2 and a Mountain West title, beating 10-3 North Dakota State twice."
+   }
+  ],
+  "what_mattered_most": "Championship-level results in power conferences, especially when achieved by first-year head coaches or through dramatic year-over-year turnarounds, weighed most heavily.",
+  "summary": "In a season defined by first-year breakthroughs, undefeated Big 12 champion Morgan Scalley of Utah takes Coach of the Year ahead of UCLA's Bob Chesney, Wake Forest's Jake Dickert, Georgia's Kirby Smart, and Oklahoma State's Eric Morris."
+ },
+ "input_tokens": 52683,
+ "output_tokens": 2957,
+ "usd": 0.0116,
+ "raw_usage": {
+  "completion_tokens": 2957,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2125
+  },
+  "prompt_tokens": 52683,
+  "prompt_tokens_details": {
+   "cached_tokens": 50634
+  },
+  "total_tokens": 55640
+ },
+ "seconds": 24.6
+}

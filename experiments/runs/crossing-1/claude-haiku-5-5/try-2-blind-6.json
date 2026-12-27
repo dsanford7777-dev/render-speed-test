@@ -1,0 +1,41 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 2,
+ "version": "blind",
+ "point": 6,
+ "question": "decision",
+ "prompt_sha256": "fa343a8ff72d72a69b7a6342c86946b3d87c3303e5925ce8c55995ea341aa939",
+ "asked_at": "2026-12-11T04:25:40Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"decision\": \"turn_back\", \"chance_of_success\": 20, \"why\": \"Surprise is gone, muskets are wet, men are drunk and exhausted, and enemy posts outnumber us. A push deeper risks the whole army. The town is taken and the men are needed alive.\", \"biggest_risk\": \"The ice-choked ferry in daylight, with prisoners and guns, lets the enemy below strike while we are split at the river.\", \"order\": \"Stop the drinking, have every man dry and reload his musket, and march the prisoners and guns straight to the ferry while the flank pickets hold the roads below.\"}",
+ "parsed": {
+  "decision": "turn_back",
+  "chance_of_success": 20,
+  "why": "Surprise is gone, muskets are wet, men are drunk and exhausted, and enemy posts outnumber us. A push deeper risks the whole army. The town is taken and the men are needed alive.",
+  "biggest_risk": "The ice-choked ferry in daylight, with prisoners and guns, lets the enemy below strike while we are split at the river.",
+  "order": "Stop the drinking, have every man dry and reload his musket, and march the prisoners and guns straight to the ferry while the flank pickets hold the roads below."
+ },
+ "input_tokens": 2042,
+ "output_tokens": 864,
+ "usd": 0.00064,
+ "raw_usage": {
+  "input_tokens": 2042,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 864,
+  "output_tokens_details": {
+   "thinking_tokens": 665
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "seconds": 5.0
+}

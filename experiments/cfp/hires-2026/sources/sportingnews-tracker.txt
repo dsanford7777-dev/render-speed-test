@@ -1,0 +1,31 @@
+SOURCE: The Sporting News (Bill Bender), republished by Yahoo Sports, dated Dec 7 2026
+ADDRESS: https://sports.yahoo.com/articles/college-football-coaching-carousel-tracker-163144469.html
+DOWNLOADED: 2026-12-10, 13:07 UTC, by the repo's fetch-files workflow on a GitHub runner
+EXCERPT: only the lines the hires sheet draws on, in the page's order; nothing inside a line was changed.
+
+Resigned (Dec. 4): Kittley resigned from FAU to accept the UTSA job, according to ESPN.com .
+Kittley, an Abilene, Texas, native, had a 12-12 record in two seasons with the Owls.
+Resigned (Dec. 2): Taylor left Western Michigan to accept the job at Maryland, according to multiple reports .
+Taylor led the Broncos to a MAC championship in 2025. The Broncos nearly pulled an upset in a 13-12 loss to Michigan on a controversial Hail Mary in Week 1. Taylor had a 28-23 record in four seasons at Western Michigan.
+Resigned (Dec. 1): TCU is hiring New Mexico coach Jason Eck to replace Sonny Dyles, reports ESPN's Pete Thamel .
+Eck is a rising star who has his team in the Mountain West championship game Friday night. Eck is 19-6 at New Mexico, which endured eight straight losing seasons prior to his arrival.
+Fired (Nov. 29): Cal is firing coach Tosh Lupoi after one season, O n3's Pete Nakos reports .
+Lupoi is a rare one-and-done coach, but between regression around promising QB Jaron Keawe-Sagapolutele and reports that he wasn't seeing eye-to-eye with GM Ron Rivera, a change was anticipated in Berkeley following a 4-8 campaign.
+Sanchez had a 10-26 record in three seasons. The Aggies were 3-9 this season with a 2-6 record in Conference USA play.
+Hired (Nov. 27): Traylor is leaving UTSA after seven seasons for Baylor, according to Matt Zenitz and Chris Hummer at CBS Sports .
+Traylor, 58, guided the Roadrunners to winning seasons all seven years and was 62-28. UTSA clinched a spot in next week's American Conference championship game, finishing 10-2 overall and 7-1 in the league.
+Moorhead, 53, had a 15-45 record with the Zips after taking over in 2022. Akron had just one conference win in three of those seasons.
+Creighton had a 66-90 record with the Eagles that included six bowl appearances, but Eastern Michigan had endured four consecutive losing seasons. Eastern Michigan finished 5-7 and missed a bowl this season.
+Dykes took the Horned Frogs to the national championship game in his first season, an unthinkable achievement, but TCU sputtered the following season and dropped to 5-6 with a loss to Utah the night before he was fired. TCU did win nine games in both 2024 and 2025, and Dykes had a 41-23 record overall.
+Fired (Nov. 17): Arkansas State fired Jones after nearly six seasons .
+Jones, who previously coached at Tennessee, had led the Red Wolves to three bowl appearances. Arkansas State, however. slipped to 4-6 this season in the Sun Belt Conference, and Jones' record slipped to 30-43.
+Fired (Nov. 16): UTEP fired Walden amid an eight-game losing streak .
+Norvell had remained on the hot seat the last two seasons at Florida State. The Seminoles finished 13-1 in 2023 under Norvell, but the program slipped after a College Football Playoff snub. Florida State was 10-22 since the start of the 2024 season and slipped to 3-5 after a 36-24 loss to Clemson in Week 9.
+Aranda had a 40-40 record at Baylor.
+Doeren was fired one day after a 31-28 loss to Stanford dropped the Wolfpack to 3-4 on the season. Doeren, who took over in 2013, had a 98-73 record in 14 seasons with the program, and NC State made 10 bowl appearances.
+Fired (Oct. 21): The Terrapins parted ways with Locksley , 56, after a 2-5 start in the Big Ten.
+Locksley took over at Maryland in 2019 and had a 39-54 record. Locksley led the Terps to three bowl victories, but Maryland had a 10-21 record with a 2-20 record in conference play after the Big Ten expanded to 18 teams.
+Glenn Schumann
+Colby Carthel
+Tim Tyrrell
+Philip Vigil

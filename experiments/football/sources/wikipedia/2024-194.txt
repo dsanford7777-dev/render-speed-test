@@ -1,0 +1,3483 @@
+{{Short description|American college football season}}
+{{Use mdy dates|date=July 2024}}
+{{Use American English|date=January 2026}}
+{{Infobox college sports team season
+| year = 2024
+| team = Ohio State Buckeyes
+| sport = football
+| image = Ohio State Buckeyes logo.svg
+| image_size = 
+| conference = Big Ten Conference
+| short_conf = Big Ten
+| CoachRank = 1
+| APRank = 1
+| record = 14–2
+| conf_record = 7–2
+| head_coach = [[Ryan Day]]
+| hc_year = 6th 
+| off_coach = [[Chip Kelly]]
+| oc_year = 1st
+| off_scheme = [[Spread offense|Spread option]]
+| cooff_coach1 = [[Brian Hartline]]
+| cooc1_year = 2nd
+| def_coach = [[Jim Knowles (American football)|Jim Knowles]]
+| dc_year = 3rd
+| def_scheme = [[Nickel defense|4–2–5]]
+| captain = [[Emeka Egbuka]]
+| captain2 = [[TreVeyon Henderson]]
+| captain3 = [[Jack Sawyer]]
+| captain4 = [[Cody Simon]]
+| stadium = [[Ohio Stadium]]
+| champion = {{ubl
+ | Consensus national champion
+ | Cotton Bowl Classic champion
+ | Rose Bowl champion
+ }}
+| bowl = {{ubl
+ | [[2024–25 College Football Playoff#Tennessee at Ohio State|CFP First Round]],
+ |  {{Tooltip|W|Won}} 42–17 vs. [[2024 Tennessee Volunteers football team|Tennessee]]
+ | [[2025 Rose Bowl|Rose Bowl (CFP Quarterfinal)]],
+ |  {{Tooltip|W|Won}} 41–21 vs. [[2024 Oregon Ducks football team|Oregon]]
+ | [[2025 Cotton Bowl Classic (January)|Cotton Bowl Classic (CFP Semifinal)]],
+ |  {{Tooltip|W|Won}} 28–14 vs. [[2024 Texas Longhorns football team|Texas]]
+ | [[2025 College Football Playoff National Championship|CFP National Championship]],
+ |  {{Tooltip|W|Won}} 34–23 vs. [[2024 Notre Dame Fighting Irish football team|Notre Dame]]
+ }}
+| bowl_result =<!--embedded above-->
+}}
+{{2024 Big Ten Conference football standings}}
+The '''2024 Ohio State Buckeyes football team''' represented the [[Ohio State University]] as a member of the [[Big Ten Conference]] during the [[2024 NCAA Division I FBS football season]]. They were led by sixth-year head coach [[Ryan Day]] and played their home games at [[Ohio Stadium]] in [[Columbus, Ohio]]. It was the Buckeyes' 135th season overall and 112th as a member of the Big Ten.
+
+As the favorites to win the Big Ten, Ohio State started the season 5–0 before falling 32–31 to No. 3 [[2024 Oregon Ducks football team|Oregon]] on the road at [[Autzen Stadium]]. Subsequent to the loss, the team won its next five, including one on the road against No. 3 [[2024 Penn State Nittany Lions football team|Penn State]] and one at home against No. 5 [[2024 Indiana Hoosiers football team|Indiana]]. However, an upset home loss to unranked [[2024 Michigan Wolverines football team|Michigan]], a fourth consecutive loss in the [[Michigan–Ohio State football rivalry|rivalry]], knocked them out of the [[2024 Big Ten Football Championship Game|Big Ten Championship Game]]. Ohio State still qualified for the [[2024–25 College Football Playoff]] and was selected as the No. 8 seed. They defeated No. 9 seed [[2024 Tennessee Volunteers football team|Tennessee]] in the first round, 42–17, and avenged their regular season loss against No. 1 seed [[2024 Oregon Ducks football team|Oregon]], defeating them 41–21 in the [[2025 Rose Bowl|Rose Bowl]]. They subsequently defeated No. 5 seed [[2024 Texas Longhorns football team|Texas]] 28–14 in the [[2025 Cotton Bowl Classic (January)|Cotton Bowl Classic]] to advance to the [[2025 College Football Playoff National Championship|CFP National Championship]], where they defeated No. 7 seed [[2024 Notre Dame Fighting Irish football team|Notre Dame]] 34–23, claiming their first national championship since the [[2014 Ohio State Buckeyes football team|2014 season]]. The Buckeyes were the first 12-team College Football Playoff champion (winning four playoff games), the first team since the [[2007 LSU Tigers football team|2007 LSU Tigers]] to win a national championship with two losses on the season, the first team to win the national championship without winning their respective conference championship game since the [[2021 Georgia Bulldogs football team|2021 Georgia Bulldogs]] and the lowest-seeded team in college football history to win a championship. The Buckeyes also set an NCAA record for most wins against top-5 teams in a single season, with five. 
+
+==Offseason==
+{{AmFootball position key modern}}
+
+===Coaching staff changes===
+
+====Departures====
+{| class="wikitable"
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Name
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Position
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|New school
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|New position
+|-
+| [[Tony Alford]]
+| Assistant head coach for offense/running backs coach
+| [[Michigan Wolverines football|Michigan]]
+| Run game coordinator/running backs coach<ref>{{cite web |title=Michigan finalizing deal to hire RBs coach Tony Alford away from rival Ohio State, AP source says |url=https://spectrumnews1.com/oh/columbus/sports/2024/03/13/michigan-tony-alford-ohio-state |website=Spectrum News |publisher=Associated Press |access-date=July 18, 2024 |date=March 13, 2024}}</ref>
+|-
+| Mike Dawson
+| Program assistant - defense
+| [[Kansas Jayhawks football|Kansas]]
+| Senior analyst - defense<ref>{{cite web |last1=Nagel |first1=Cody |title=Kansas football expected to hire ex-Nebraska defensive line coach Mike Dawson as analyst |url=https://247sports.com/article/kansas-football-expected-to-hire-ex-nebraska-defensive-line-coach-mike-dawson-as-analyst-228051326/ |website=247Sports |access-date=November 30, 2024 |date=March 3, 2024}}</ref>
+|-
+| [[Corey Dennis]]
+| Quarterbacks coach
+| [[Tulsa Golden Hurricane football|Tulsa]]
+| Quarterbacks coach/passing game coordinator<ref>{{cite web |last1=Londergan |first1=Joe |title=AAC News: Former Ohio State QBs Coach Joins Tulsa Staff |url=https://www.si.com/college/group-five/aac/aac-news-former-ohio-state-qbs-coach-joins-tulsa-staff-corey-dennis-buckeyes-urban-meyer |website=G5 Football Daily |publisher=Sports Illustrated |access-date=July 18, 2024 |date=March 6, 2024}}</ref>
+|-
+| [[Perry Eliano]]
+| Safeties coach<ref>{{cite web |last1=Hope |first1=Dan |title=Ohio State Parts Ways with Safeties Coach Perry Eliano After Two Seasons|url=https://www.elevenwarriors.com/ohio-state-football/2024/01/144685/ohio-state-fires-safeties-coach-perry-eliano |website=Eleven Warriors |access-date=July 18, 2024 |date=January 8, 2024}}</ref>
+| [[Toledo Rockets football|Toledo]]
+| Cornerbacks coach<ref>{{cite web |last1=Dimmitt |first1=Zach |title=Former Ohio State Assistant Coach Finds New Home |url=https://www.si.com/college/ohiostate/news/ohio-state-buckeyes-assistant-coach-perry-eliano-toledo-rockets-hire-01hzs1v1bdcw |website=Ohio State Buckeyes on SI |publisher=Sports Illustrated |access-date=July 18, 2024 |date=June 7, 2024}}</ref>
+|-
+| [[Todd Fitch]]
+| Senior analyst - offense
+| [[LSU Tigers football|LSU]]
+| Sr. offensive analyst<ref>{{cite web |last1=Poloha |first1=Josh |title=Todd Fitch Leaving Ohio State to Become LSU Senior Offensive Analyst |url=https://www.elevenwarriors.com/ohio-state-football/2024/03/145850/ohio-state-analyst-todd-fitch-set-to-become-lsu-senior-offensive-analyst |website=Eleven Warriors |access-date=November 30, 2024 |date=March 2, 2024}}</ref>
+|-
+| Parker Fleming
+| Special teams coordinator
+| colspan=2 style="text-align:center"| None<ref name="auto">{{cite web |last1=Galatzan |first1=Matt |title=Ohio State Fires Special Teams Coordinator Parker Fleming, Hires Matt Guerrieri as Safeties Coach |url=https://www.si.com/college/ohiostate/football/ohio-state-buckeyes-fire-special-teams-coordinator-parker-fleming-hire-matt-guerrieri-safeties-coach |website=Ohio State Buckeyes on SI |publisher=Sports Illustrated |access-date=July 18, 2024 |date=January 10, 2024}}</ref>
+|-
+| [[Joe Philbin]]
+| Senior advisor/analyst - offense
+| [[Las Vegas Raiders]]
+| Senior offensive assistant<ref>{{cite magazine |last1=Champion |first1=Aidan |title=Raiders Adding Former Dolphins Coach Philbin to Staff |url=https://www.si.com/nfl/raiders/news/las-vegas-raiders-joe-philbin-senior-offensive-assistant-miami-dolphins-green-bay-packers |magazine=Sports Illustrated |access-date=November 30, 2024 |date=February 20, 2024}}</ref>
+|}
+
+====Additions====
+[[File:2025-0118 Chip Kelly.jpg|thumb|Chip Kelly joined the staff as offensive coordinator]]
+{| class="wikitable"
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Name
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Position
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Previous school
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Previous position
+|-
+| [[Tim Drevno]]
+| Quality control - offense<ref>{{cite web |last1=Kaufman |first1=Joey |title=Ohio State football hires Tim Drevno as a quality control coach |url=https://www.dispatch.com/story/sports/college/football/2024/04/03/ohio-state-football-hires-tim-drevno-as-a-quality-control-coach/73192190007/ |website=The Columbus Dispatch |access-date=July 18, 2024 |date=April 3, 2024}}</ref>
+| [[UCLA Bruins football|UCLA]]
+| Offensive line coach
+|-
+| [[Matt Guerrieri]]
+| Safeties coach<ref name="auto" />
+| [[Indiana Hoosiers football|Indiana]]
+| Co-defensive coordinator/safeties coach
+|-
+| [[Michael Hunter (American football)|Michael Hunter]]
+| Graduate assistant - defense<ref>{{cite web |last1=Hope |first1=Dan |title=Ohio State Hires Former Tulsa Defensive Pass Game Coordinator Michael Hunter as Graduate Assistant |url=https://www.elevenwarriors.com/ohio-state-football/2024/03/145925/ohio-state-hires-former-tulsa-defensive-pass-game-coordinator-michael-hunter-as-graduate-assistant |website=Eleven Warriors |access-date=July 18, 2024 |date=March 6, 2024}}</ref>
+| [[Tulsa Golden Hurricane football|Tulsa]]
+| Defensive passing game coordinator/cornerbacks coach
+|-
+| [[Tony Johnson (wide receiver)|Tony Johnson]]
+| Senior advisor/analyst<ref>{{cite web |last1=Hope |first1=Dan |title=Larry Johnson's Son Tony Johnson Joins Ohio State's Staff as Analyst/Advisor |url=https://www.elevenwarriors.com/ohio-state-football/2024/02/145517/larry-johnson-s-son-tony-johnson-joins-ohio-state-s-staff-as-analyst-advisor |website=Eleven Warriors |access-date=July 18, 2024 |date=February 13, 2024}}</ref>
+| Olentangy Berkshire Middle School
+| Assistant coach
+|-
+| [[Brandon Jordan (gridiron football)|Brandon Jordan]]{{efn|After being hired, Jordan left the program after three months.}}
+| Program assistant - defense<ref name="auto4">{{cite magazine |last1=Lounsberry |first1=Matthew |title=Former MSU Football Assistant Hired By Ohio State |url=https://www.si.com/college/michiganstate/football/former-msu-assistant-football-coach-hired-by-ohio-state-buckeyes-022324 |magazine=Sports Illustrated |access-date=November 30, 2024 |date=February 23, 2024}}</ref>
+| [[Seattle Seahawks]]
+| Pass rush specialist
+|-
+| [[Chip Kelly]]
+| Offensive coordinator/quarterbacks coach<ref>{{cite web |last1=Russo |first1=Ralph D. |title=Ohio State hires Chip Kelly as offensive coordinator after he steps down as head coach at UCLA |url=https://apnews.com/article/ucla-kelly-leaves-6a9401d067c306c74d35b540461137b4 |website=Associated Press |access-date=July 18, 2024 |date=February 9, 2024}}</ref>
+| UCLA
+| Head coach
+|-
+| [[Carlos Locklyn]]
+| Running backs coach<ref>{{cite web |last1=Hartman |first1=Marcus |title=Ohio State names new running backs coach |url=https://www.daytondailynews.com/sports/ohio-state-names-new-running-backs-coach/3B3742NXDNEHTB4Q25PV6AGALI/ |website=Dayton Daily News |access-date=July 18, 2024 |date=April 2, 2024}}</ref>
+| [[Oregon Ducks football|Oregon]]
+| Running backs coach
+|}
+
+===Players drafted into the NFL===
+{{see also|2024 NFL draft}}
+{| class="wikitable"
+|+
+{{CollegePrimaryHeader|team=Ohio State Buckeyes|border=2|Round|Pick|NFL team|Player|Position}}
+|-
+| 1
+| 4
+| [[Arizona Cardinals]]
+| [[Marvin Harrison Jr.]]
+| [[Wide receiver|WR]]
+|-
+| 2
+| 54
+| [[Cleveland Browns]]
+| [[Mike Hall Jr.]]
+| [[Defensive tackle|DT]]
+|-
+| 4
+| 123
+| [[Houston Texans]]
+| [[Cade Stover]]
+| [[Tight end|TE]]
+|-
+| 5
+| 148
+| [[Las Vegas Raiders]]
+| [[Tommy Eichenberg]]
+| [[Linebacker|LB]]
+|-
+| colspan="2"| Undrafted
+| [[Detroit Lions]]
+| [[Steele Chambers]]
+| [[Linebacker|LB]]
+|-
+| colspan="2"| Undrafted
+| [[Buffalo Bills]]
+| [[Xavier Johnson (American football)|Xavier Johnson]]
+| [[Wide receiver|WR]]
+|-
+| colspan="2"| Undrafted
+| [[Miami Dolphins]]
+| [[Matthew Jones (offensive lineman)|Matthew Jones]]
+| [[Guard (gridiron football)|OL]]
+|-
+| colspan="2"| Undrafted
+| [[Jacksonville Jaguars]]
+| [[Josh Proctor]]
+| [[Safety (gridiron football position)|S]]
+|}
+
+Source:<ref>{{Cite web |title=2024 NFL Draft Listing |url=https://www.pro-football-reference.com/years/2024/draft.htm |access-date=2025-01-11 |website=Pro-Football-Reference.com |language=en}}</ref>
+
+===Transfers===
+
+====Outgoing====
+The Buckeyes lost 26 players to the transfer portal.<ref name="auto1">{{cite web |title=2024 Ohio State Football Transfer Portal |url=https://www.on3.com/college/ohio-state-buckeyes/transfer-portal/wire/football/2024/ |website=On3 |access-date=July 18, 2024}}</ref><ref name="auto2">{{cite web |title=Ohio State Buckeyes 2024 College Football Transfer Portal |url=https://247sports.com/college/ohio-state/season/2024-football/transferportal/?institutionkey=24046 |website=247Sports |access-date=July 18, 2024}}</ref>
+{| class="wikitable sortable"
+|-
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Player
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Number
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Position
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Height
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Weight
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Class
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Hometown
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|New school
+|-
+| Omari Abor
+| #23
+| DE
+| 6'3"
+| 258
+| Sophomore
+| [[Duncanville, Texas]]
+| [[SMU Mustangs football|SMU]]
+|-
+| [[Jyaire Brown]]
+| #18
+| CB
+| 5'11"
+| 183
+| Sophomore
+| [[New Orleans|New Orleans, Louisiana]]
+| [[LSU Tigers football|LSU]]
+|-
+| [[Reid Carrico]]
+| #28
+| LB
+| 6'2"
+| 235
+| Junior
+| [[Ironton, Ohio]]
+| [[West Virginia Mountaineers football|West Virginia]]
+|-
+| Ja'Had Carter
+| #14
+| S
+| 6'1"
+| 203
+| Senior
+| [[Richmond, Virginia]]
+| [[NC State Wolfpack football|NC State]]
+|-
+| Connor Cmiel{{efn|Cmiel played lacrosse and entered the football transfer portal.}}
+| #8
+| WR
+| 6'2"
+| 200
+| Senior
+| [[Rocky River, Ohio]]
+| [[Coastal Carolina Chanticleers football|Coastal Carolina]]
+|-
+| Victor Cutler Jr.
+| #59
+| OL
+| 6'3"
+| 300
+| Graduate
+| [[West Monroe, Louisiana]]
+| [[Louisville Cardinals football|Louisville]]
+|-
+| [[Julian Fleming]]
+| #4
+| WR
+| 6'2"
+| 210
+| Senior
+| [[Catawissa, Pennsylvania]]
+| [[Penn State Nittany Lions football|Penn State]]
+|-
+| Nigel Glover
+| #37
+| LB
+| 6'3"
+| 210
+| Freshman
+| [[Clayton, Ohio]]
+| [[Northwestern Wildcats football|Northwestern]]
+|-
+| Kyion Grayes
+| #7
+| WR
+| 6'0"
+| 187
+| Sophomore
+| [[Chandler, Arizona]]
+| [[California Golden Bears football|California]]
+|-
+| Sam Hart
+| #81
+| TE
+| 6'5"
+| 255
+| Junior
+| [[Aurora, Colorado]]
+| [[Colorado Buffaloes football|Colorado]]
+|-
+| Will Hartson
+| #30
+| RB
+| 5'9"
+| 205
+| Freshman
+| [[Massillon, Ohio]]
+| [[Southern Illinois Salukis football|Southern Illinois]]
+|-
+| Cedrick Hawkins
+| #26
+| S
+| 5'11"
+| 182
+| Freshman
+| [[Titusville, Florida]]
+| [[UCF Knights football|UCF]]
+|-
+| [[Dallan Hayden]]
+| #5
+| RB
+| 5'10"
+| 205
+| Sophomore
+| [[Memphis, Tennessee]]
+| Colorado
+|-
+| Jakob James
+| #78
+| OL
+| 6'5"
+| 297
+| Senior
+| [[Cincinnati|Cincinnati, Ohio]]
+| [[Toledo Rockets football|Toledo]]
+|-
+| Parker Lewis
+| #23
+| K
+| 6'3"
+| 220
+| Senior
+| [[Phoenix, Arizona]]
+| [[Arizona State Sun Devils football|Arizona State]]
+|-
+| Cameron Martinez
+| #3
+| S
+| 5'10"
+| 198
+| Senior
+| [[Muskegon, Michigan]]
+| [[Boston College Eagles football|Boston College]]
+|-
+| [[Kyle McCord]]
+| #6
+| QB
+| 6'3"
+| 215
+| Junior
+| [[Mount Laurel, New Jersey]]
+| [[Syracuse Orange football|Syracuse]]
+|-
+| Jaden McKenzie
+| #90
+| DT
+| 6'2"
+| 286
+| Senior
+| [[Wake Forest, North Carolina]]
+| [[East Carolina Pirates football|East Carolina]]
+|-
+| [[Jesse Mirco]]
+| #29
+| P
+| 6'4"
+| 220
+| Junior
+| [[Fremantle|Fremantle, Australia]]
+| [[Vanderbilt Commodores football|Vanderbilt]]
+|-
+| [[Evan Pryor]]
+| #21
+| RB
+| 5'11"
+| 198
+| Junior
+| [[Cornelius, North Carolina]]
+| [[Cincinnati Bearcats football|Cincinnati]]
+|-
+| Bryson Rodgers
+| #86
+| WR
+| 6'2"
+| 185
+| Freshman
+| [[Zephyrhills, Florida]]
+| '''Withdrew'''
+|-
+| [[Noah Rogers]]
+| #80
+| WR
+| 6'2"
+| 201
+| Freshman
+| [[Raleigh, North Carolina]]
+| NC State
+|-
+| [[Joe Royer]]
+| #84
+| TE
+| 6'5"
+| 255
+| Senior
+| Cincinnati, Ohio
+| Cincinnati
+|-
+| Kye Stokes
+| #13
+| S
+| 6'1"
+| 195
+| Sophomore
+| [[Seffner, Florida]]
+| Cincinnati
+|-
+| [[Chip Trayanum]]
+| #19
+| RB
+| 5'11"
+| 233
+| Senior
+| [[Akron, Ohio]]
+| [[Kentucky Wildcats football|Kentucky]]
+|-
+| Ryan Turner
+| #12
+| CB
+| 5'11"
+| 189
+| Sophomore
+| [[Hollywood, Florida]]
+| Boston College
+|-
+| Enokk Vimahi
+| #66
+| OL
+| 6'4"
+| 313
+| Senior
+| [[Kahuku, Hawaii]]
+| [[Washington Huskies football|Washington]]
+|}
+
+====Incoming====
+The Buckeyes added 10 players from the transfer portal.<ref name="auto1" /><ref name="auto2" />
+{| class="wikitable sortable"
+|-
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Player
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Number
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Position
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Height
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Weight
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Class
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Hometown
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Previous school
+|-
+| [[Caleb Downs]]
+| #2
+| S
+| 6'0"
+| 205
+| Sophomore
+| [[Hoschton, Georgia]]
+| [[Alabama Crimson Tide football|Alabama]]
+|-
+| [[Will Howard (American football)|Will Howard]]
+| #18
+| QB
+| 6'4"
+| 235
+| Graduate
+| [[Downingtown, Pennsylvania]]
+| [[Kansas State Wildcats football|Kansas State]]
+|-
+| [[Quinshon Judkins]]
+| #1
+| RB
+| 6'0"
+| 219
+| Junior
+| [[Pike Road, Alabama]]
+| [[Ole Miss Rebels football|Ole Miss]]
+|-
+| [[Will Kacmarek]]
+| #89
+| TE
+| 6'6"
+| 260
+| Senior
+| [[St. Louis|St. Louis, Missouri]]
+| [[Ohio Bobcats football|Ohio]]
+|-
+| [[Seth McLaughlin]]
+| #56
+| OL
+| 6'4"
+| 305
+| Graduate
+| [[Buford, Georgia]]
+| [[Alabama Crimson Tide football|Alabama]]
+|-
+| Keenan Nelson Jr.
+| #16
+| DB
+| 6'1"
+| 185
+| Junior
+| [[Philadelphia|Philadelphia, Pennsylvania]]
+| [[South Carolina Gamecocks football|South Carolina]]
+|-
+| [[Julian Sayin]]{{efn|Sayin was an early enrollee at Alabama and transferred to Ohio State during that period.}}
+| #10
+| QB
+| 6'1"
+| 203
+| Freshman
+| [[Carlsbad, California]]
+| [[Alabama Crimson Tide football|Alabama]]
+|-
+| Anthony Venneri
+| #35
+| P
+| 6'0"
+| 225
+| Junior
+| [[Hamilton, Ontario]]
+| [[Buffalo Bulls football|Buffalo]]
+|}
+
+{{Gallery
+|title=Selected Ohio State portal transfers
+|width=240 |height=175
+|align=center
+|mode=packed 
+|footer=Photos from CFP National Championship week.
+|File:2025-0120 Caleb Downs.jpg
+ |CB Caleb Downs
+ |alt1=A smiling football player in a baseball hat.
+|File:2025-0118 Will Howard.PNG
+ |QB Will Howard
+ |alt2=A football player sitting in front of a microphone.
+|File:2025-0120 Quinshon Judkins.jpg
+ |RB Quinshon Judkins
+ |alt3=A football player talking to microphone on a football field.
+|File:2025-0118_Seth_McLaughlin.jpg
+ |C Seth McLauglin
+ |alt4=Football player standing and answering questions.
+}}
+
+===Recruiting class===
+[[File:2025-0118 Jeremiah Smith.jpg|thumb|Freshman Jeremiah Smith was an immediate contributor.]]
+{{Main|2024 college football recruiting class}}
+
+{{College athlete recruit start|collapse=yes|year=2024}}
+{{College athlete recruit entry
+| recruit      = [[Jeremiah Smith (American football)|Jeremiah Smith]]
+| position     = WR
+| hometown     = [[Hollywood, Florida]]
+| highschool   = [[Chaminade-Madonna College Preparatory School]]
+| feet         = 6
+| inches       = 3
+| weight       = 214
+| commitdate   = 12/14/22
+| rivals stars = 5
+| 247 stars    = 5
+| espn grade   = 92
+| espn stars   = 5
+}}
+{{College athlete recruit entry
+| recruit      = Aaron Scott Jr.
+| position     = CB
+| hometown     = [[Holland, Ohio]]
+| highschool   = [[Springfield High School (Springfield, Ohio)|Springfield High School]]
+| feet         = 6
+| inches       = 2
+| weight       = 190
+| commitdate   = 7/30/23
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 88
+| espn stars   = 4
+}}
+{{College athlete recruit entry
+| recruit      = Bryce West
+| position     = CB
+| hometown     = [[Cleveland|Cleveland, Ohio]]
+| highschool   = [[Glenville High School]]
+| feet         = 5
+| inches       = 11
+| weight       = 177
+| commitdate   = 6/24/23
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 87
+| espn stars   = 4
+}}
+{{College athlete recruit entry
+| recruit      = [[Eddrick Houston]]
+| position     = Edge
+| hometown     = [[Buford, Georgia]]
+| highschool   = [[Buford High School (Georgia)|Buford High School]]
+| feet         = 6
+| inches       = 3
+| weight       = 269
+| commitdate   = 8/22/23
+| rivals stars = 5
+| 247 stars    = 4
+| espn grade   = 86
+| espn stars   = 4
+}}
+{{College athlete recruit entry
+| recruit      = [[Mylan Graham]]
+| position     = WR
+| hometown     = [[New Haven, Indiana]]
+| highschool   = [[New Haven High School (Indiana)|New Haven High School]]
+| feet         = 6
+| inches       = 1
+| weight       = 170
+| commitdate   = 4/4/23
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 86
+| espn stars   = 4
+}}
+{{College athlete recruit entry
+| recruit      = [[Air Noland]]
+| position     = QB
+| hometown     = [[Fairburn, Georgia]]
+| highschool   = [[Langston Hughes High School]]
+| feet         = 6
+| inches       = 2
+| weight       = 195
+| commitdate   = 4/8/23
+| rivals stars = 5
+| 247 stars    = 4
+| espn grade   = 85
+| espn stars   = 4
+}}
+{{College athlete recruit entry
+| recruit      = [[Ian Moore (American football)|Ian Moore]]
+| position     = IOL
+| hometown     = [[New Palestine, Indiana]]
+| highschool   = [[New Palestine High School]]
+| feet         = 6
+| inches       = 6
+| weight       = 317
+| commitdate   = 10/20/22
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 83
+| espn stars   = 4
+}}
+{{College athlete recruit entry
+| recruit      = Garrett Stover
+| position     = S
+| hometown     = [[Sunbury, Ohio]]
+| highschool   = [[Big Walnut High School]]
+| feet         = 6
+| inches       = 0
+| weight       = 214
+| commitdate   = 11/21/22
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 83
+| espn stars   = 4
+}}
+{{College athlete recruit entry
+| recruit      = [[Jaylen McClain]]
+| position     = S
+| hometown     = [[West Orange, New Jersey]]
+| highschool   = [[Seton Hall Preparatory School]]
+| feet         = 6
+| inches       = 0
+| weight       = 185
+| commitdate   = 6/12/23
+| rivals stars = 3
+| 247 stars    = 3
+| espn grade   = 83
+| espn stars   = 4
+}}
+{{College athlete recruit entry
+| recruit      = Max LeBlanc
+| position     = TE
+| hometown     = [[Chattanooga, Tennessee]]
+| highschool   = [[Baylor School]]
+| feet         = 6
+| inches       = 3.5
+| weight       = 222
+| commitdate   = 4/15/23
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 82
+| espn stars   = 4
+}}
+{{College athlete recruit entry
+| recruit      = [[James Peoples (American football)|James Peoples]]
+| position     = RB
+| hometown     = [[San Antonio|San Antonio, Texas]]
+| highschool   = [[Veterans Memorial High School (San Antonio)|Veterans Memorial High School]]
+| feet         = 5
+| inches       = 9.5
+| weight       = 200
+| commitdate   = 4/2/23
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 82
+| espn stars   = 4
+}}
+{{College athlete recruit entry
+| recruit      = [[Payton Pierce]]
+| position     = LB
+| hometown     = [[Lucas, Texas]]
+| highschool   = [[Lovejoy High School (Lucas, Texas)|Lovejoy High School]]
+| feet         = 6
+| inches       = 1
+| weight       = 225
+| commitdate   = 4/11/23
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 82
+| espn stars   = 4
+}}
+{{College athlete recruit entry
+| recruit      = Dominic Kirks
+| position     = DL
+| hometown     = [[Painesville, Ohio]]
+| highschool   = [[Riverside High School (Painesville Township, Ohio)|Riverside High School]]
+| feet         = 6
+| inches       = 4
+| weight       = 255
+| commitdate   = 1/20/24
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 80
+| espn stars   = 4
+}}
+{{College athlete recruit entry
+| recruit      = Deontae Armstrong
+| position     = OT
+| hometown     = Lakewood, Ohio
+| highschool   = St. Edward High School
+| feet         = 6
+| inches       = 6
+| weight       = 280
+| commitdate   = 3/27/23
+| rivals stars = 4
+| 247 stars    = 3
+| espn grade   = 80
+| espn stars   = 4
+}}
+{{College athlete recruit entry
+| recruit      = Devontae Armstrong
+| position     = OT
+| hometown     = [[Lakewood, Ohio]]
+| highschool   = [[St. Edward High School (Ohio)|St. Edward High School]]
+| feet         = 6
+| inches       = 5
+| weight       = 297
+| commitdate   = 3/27/23
+| rivals stars = 4
+| 247 stars    = 3
+| espn grade   = 80
+| espn stars   = 4
+}}
+{{College athlete recruit entry
+| recruit      = Miles Lockhart
+| position     = CB
+| hometown     = [[Chandler, Arizona]]
+| highschool   = [[Basha High School]]
+| feet         = 5
+| inches       = 10
+| weight       = 185
+| commitdate   = 7/6/23
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 79
+| espn stars   = 3
+}}
+{{College athlete recruit entry
+| recruit      = Damarion Witten
+| position     = TE
+| hometown     = Cleveland, Ohio
+| highschool   = Glenville High School
+| feet         = 6
+| inches       = 4
+| weight       = 215
+| commitdate   = 6/24/23
+| rivals stars = 4
+| 247 stars    = 3
+| espn grade   = 79
+| espn stars   = 3
+}}
+{{College athlete recruit entry
+| recruit      = Eric Mensah
+| position     = Edge
+| hometown     = [[Stafford, Virginia]]
+| highschool   = [[Mountain View High School (Stafford, Virginia)|Mountain View High School]]
+| feet         = 6
+| inches       = 3
+| weight       = 290
+| commitdate   = 9/15/23
+| rivals stars = 3
+| 247 stars    = 3
+| espn grade   = 79
+| espn stars   = 3
+}}
+{{College athlete recruit entry
+| recruit      = Gabe VanSickle
+| position     = IOL
+| hometown     = [[Coopersville, Michigan]]
+| highschool   = Coopersville High School
+| feet         = 6
+| inches       = 5
+| weight       = 283
+| commitdate   = 11/23/23
+| rivals stars = 4
+| 247 stars    = 3
+| espn grade   = 78
+| espn stars   = 3
+}}
+{{College athlete recruit entry
+| recruit      = Sam Williams-Dixon
+| position     = RB
+| hometown     = [[Pickerington, Ohio]]
+| highschool   = [[Pickerington High School North]]
+| feet         = 5
+| inches       = 11
+| weight       = 203
+| commitdate   = 4/15/23
+| rivals stars = 3
+| 247 stars    = 3
+| espn grade   = 77
+| espn stars   = 3
+}}
+{{College athlete recruit entry
+| recruit      = Leroy Roker III
+| position     = S
+| hometown     = [[Fort Myers, Florida]]
+| highschool   = [[Bishop Verot High School]]
+| feet         = 6
+| inches       = 1
+| weight       = 170
+| commitdate   = 10/11/23
+| rivals stars = 3
+| 247 stars    = 3
+| espn grade   = 76
+| espn stars   = 3
+}}
+{{College athlete recruit entry
+| recruit      = Nick McLarty
+| position     = P
+| hometown     = [[Melbourne|Melbourne, Victoria]]
+| highschool   = [[Caulfield Grammar School]]
+| feet         = 6
+| inches       = 7
+| weight       = 255
+| commitdate   = 3/8/24
+| rivals stars = N/A
+| 247 stars    = N/A
+| espn grade   = N/A
+| espn stars   = N/A
+}}
+{{College athlete recruit end
+| year             = 2024
+| rivals ref title = 2024 Ohio State Football Commitment List
+| 247 ref title    = Ohio State 2024 Football Commits
+| espn ref title   = 2024 Ohio State Football Commitment List
+| rivals school    = ohiostate
+| 247 school       = ohio-state
+| espn schoolid    = 194
+| rivals overall   = 4
+| 247 overall      = 5
+| espn overall     = —
+| accessdate       = December 12, 2024
+}}
+
+====Recruiting class rankings====
+{| class="wikitable"
+|-
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Website
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|National rank
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Conference rank
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|5 star recruits
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|4 star recruits
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|3 star recruits
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Total
+|-
+| 247Sports<ref>{{cite web |title=Ohio State 2024 Football Commits |url=https://247sports.com/college/ohio-state/season/2024-football/commits/ |website=247Sports |access-date=December 12, 2024}}</ref>
+| 5
+| 2
+| 1
+| 12
+| 8
+| 22
+|-
+| ESPN<ref>{{cite web |title=2024 Ohio State Football Commitment List |url=https://www.espn.com/colleges/osu/football/recruiting/commitments/_/class/2024/order/false |website=ESPN |access-date=December 12, 2024}}</ref>
+| —
+| —
+| 1
+| 14
+| 6
+| 21
+|-
+| Rivals<ref>{{cite web |title=2024 Ohio State Football Commitment List |url=https://ohiostate.rivals.com/commitments/football/2024 |website=Rivals |access-date=December 12, 2024}}</ref>
+| 4
+| 2
+| 3
+| 14
+| 4
+| 21
+|}
+
+====Walk-ons====
+{| class="wikitable sortable"
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Player
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Number
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Position
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Height
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Weight
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Class
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Hometown
+! style="text-align:center;{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|Previous school
+|-
+| Morrow Evans
+| #41
+| LS
+| 6'1"
+| 205
+| Freshman
+| [[Bellaire, Texas]]
+| [[Episcopal High School (Bellaire, Texas)|Episcopal High School]]
+|-
+| Glorien Gough{{efn|Gough played on Ohio State's club football team before walking-on.|name=n1}}
+| #29
+| DB
+| 5'11"
+| 175
+| Sophomore
+| [[Palos Verdes Estates, California]]
+| [[Mater Dei High School (Santa Ana, California)|Mater Dei High School]]{{efn|name=n1}}
+|-
+| Zach Hayes{{efn|Hayes played on Ohio State's club football team before walking-on.|name=n2}}
+| #37
+| LB
+| 6'3"
+| 220
+| Freshman
+| [[La Grange Park, Illinois]]
+| [[Nazareth Academy (La Grange Park, Illinois)|Nazareth Academy]]{{efn|name=n2}}
+|-
+| Hadi Jawad
+| #39
+| P
+| 5'11"
+| 185
+| Senior
+| [[Dearborn, Michigan]]
+| [[Wayne State Warriors football|Wayne State]]
+|-
+| Shawn Lodge
+| #80
+| WR
+| 6'0"
+| 170
+| Junior
+| [[Akron, Ohio]]
+| [[Presbyterian Blue Hose football|Presbyterian]]
+|-
+| Simon Lorentz
+| #64
+| OL
+| 6'3"
+| 280
+| Freshman
+| [[Dover, Ohio]]
+| [[Dover High School (Ohio)|Dover High School]]
+|-
+| Buakri Miles Jr.
+| #34
+| CB
+| 6'2"
+| 190
+| Freshman
+| [[West Chester Township, Butler County, Ohio|West Chester Township, Ohio]]
+| [[Lakota West High School]]
+|-
+| Nate Riegle
+| #66
+| LB
+| 6'3"
+| 210
+| Freshman
+| [[Findlay, Ohio]]
+| [[Findlay High School]]
+|-
+| Eli Riggs
+| #38
+| LB
+| 6'4"
+| 230
+| Freshman
+| [[Cincinnati|Cincinnati, Ohio]]
+| [[Indian Hill High School]]
+|-
+| Rashid SeSay
+| #30
+| RB
+| 5'11"
+| 190
+| Freshman
+| [[Zanesville, Ohio]]
+| [[West Muskingum High School]]
+|-
+| Ahmed Tounkara
+| #59
+| DL
+| 6'1"
+| 260
+| Freshman
+| [[Dublin, Ohio]]
+| [[Dublin Scioto High School]]
+|-
+| Joey Velazquez
+| #39
+| LB
+| 5'11"
+| 226
+| Graduate
+| [[Columbus, Ohio]]
+| [[Michigan Wolverines football|Michigan]]
+|-
+| Dorian Williams
+| #84
+| WR
+| 6'2"
+| 200
+| Freshman
+| Cincinnati, Ohio
+| [[Princeton High School (Ohio)|Princeton High School]]
+|}
+
+==Preseason==
+===Spring game===
+{| class="wikitable" style="font-size:95%;"
+! Date !! Time !! Spring Game !! Site !! TV !! Result !! Attendance !! Source
+|-
+| April 13 || 12:00&nbsp;p.m. || Offense (Scarlet) vs. Defense (Gray) || [[Ohio Stadium]] • [[Columbus, OH]] || [[Fox College Football|Fox]] || Offense 34-33 || 80,012 || <ref>{{Cite web |date=2024-04-13 |title=Buckeyes Win! Scarlet Defeats Gray, 34-33 |url=https://ohiostatebuckeyes.com/news/2024/4/13/football-buckeyes-win-scarlet-defeats-gray-34-33 |access-date=2025-01-21 |website=Ohio State Buckeyes Athletics}}</ref>
+|}
+
+==Schedule==
+{{CFB schedule
+| rankyear = 2024
+| rankdivision = NCAA Division I FBS
+| poll = [[2024 NCAA Division I FBS football rankings#AP Poll|AP Poll]] (and [[2024 NCAA Division I FBS football rankings#CFP Rankings|CFP Rankings]], after November 5) - Released prior to game
+| timezone = Eastern
+| seasonsource =<ref>{{cite web |title=2024 Ohio State Football Schedule |url=https://fbschedules.com/2024-ohio-state-football-schedule/ |website=FBSchedules.com |access-date=June 4, 2024}}</ref><ref>{{cite web |title=2024-25 Football Schedule |url=https://ohiostatebuckeyes.com/sports/football/schedule |publisher=[[Ohio State Buckeyes]] |access-date=June 4, 2024}}</ref>
+
+|{{CFB schedule entry
+| date = August 31
+| time = 3:30 p.m.
+| w/l = W
+| nonconf = y
+| rank = 2
+| opponent = [[2024 Akron Zips football team|Akron]]
+| opprank = 
+| site_stadium = [[Ohio Stadium]]
+| site_cityst = [[Columbus, Ohio|Columbus, OH]]
+| tv = [[College Football on CBS Sports|CBS]]
+| score = 52–6
+| attend = 102,011
+}}
+|{{CFB schedule entry
+| date = September 7
+| time = 7:30 p.m.
+| w/l = w
+| nonconf = y
+| rank = 2
+| opponent = [[2024 Western Michigan Broncos football team|Western Michigan]]
+| opprank = 
+| site_stadium = Ohio Stadium
+| site_cityst = Columbus, OH
+| tv = [[Big Ten Network|BTN]]
+| score = 56–0
+| attend = 102,665
+}}
+|{{CFB schedule entry
+| date = September 21
+| time = 12:00 p.m.
+| w/l = w
+| nonconf = y
+| rank = 3
+| opponent = [[2024 Marshall Thundering Herd football team|Marshall]]
+| gamename = ''[[Big Noon Kickoff]]''
+| site_stadium = Ohio Stadium
+| site_cityst = Columbus, OH
+| tv = [[Fox College Football|FOX]]
+| score = 49–14
+| attend = 103,871
+}}
+|{{CFB schedule entry
+| date = September 28
+| time = 7:30 p.m.
+| w/l = w
+| away = y
+| rank = 3
+| opponent = [[2024 Michigan State Spartans football team|Michigan State]]
+| opprank = 
+| site_stadium = [[Spartan Stadium (East Lansing, Michigan)|Spartan Stadium]]
+| site_cityst = [[East Lansing, Michigan|East Lansing, MI]]
+| tv = [[Peacock (streaming service)|Peacock]]
+| score = 38–7
+| attend = 71,114
+}}
+|{{CFB schedule entry
+| date = October 5
+| time = 3:30 p.m.
+| w/l = W
+| rank = 3
+| opponent = [[2024 Iowa Hawkeyes football team|Iowa]]
+| opprank = 
+| site_stadium = Ohio Stadium
+| site_cityst = Columbus, OH
+| tv = CBS
+| score = 35–7
+| attend = 105,135
+}}
+|{{CFB schedule entry
+| date = October 12
+| time = 7:30 p.m.
+| w/l = l
+| away = y
+| rank = 2
+| gamename = ''[[College GameDay (football TV program)|College GameDay]]''
+| opponent = [[2024 Oregon Ducks football team|Oregon]]
+| opprank = 3
+| site_stadium = [[Autzen Stadium]]
+| site_cityst = [[Eugene, Oregon|Eugene, OR]]
+| tv = [[College Football on NBC Sports|NBC]]
+| score = 31–32
+| attend = 60,129
+}}
+|{{CFB schedule entry
+| date = October 26
+| time = 12:00 p.m.
+| homecoming = y
+| w/l =w 
+| rank = 4
+| gamename = ''Big Noon Kickoff''
+| opponent = [[2024 Nebraska Cornhuskers football team|Nebraska]]
+| opprank = 
+| site_stadium = Ohio Stadium
+| site_cityst = Columbus, OH
+| tv = FOX
+| score = 21–17
+| attend = 104,830
+}}
+|{{CFB schedule entry
+| date = November 2
+| time = 12:00 p.m.
+| w/l = w
+| away = y
+| rank = 4
+| opponent = [[2024 Penn State Nittany Lions football team|Penn State]]
+| opprank = 3
+| site_stadium = [[Beaver Stadium]]
+| site_cityst = [[Penn State University Park|University Park, PA]]
+| gamename = [[Ohio State–Penn State football rivalry|rivalry]], ''College GameDay'', ''Big Noon Kickoff''
+| tv = FOX
+| score = 20–13
+| attend = 111,030
+}}
+|{{CFB schedule entry
+| date = November 9
+| time = 12:00 p.m.
+| w/l = w
+| rank = 2
+| opponent = [[2024 Purdue Boilermakers football team|Purdue]]
+| opprank = 
+| site_stadium = Ohio Stadium
+| site_cityst = Columbus, OH
+| tv = FOX
+| score = 45–0
+| attend = 103,463
+}}
+|{{CFB schedule entry
+| date = November 16
+| time = 12:00 p.m.
+| w/l = w
+| away = y
+| rank = 2
+| opponent = [[2024 Northwestern Wildcats football team|Northwestern]]
+| opprank = 
+| site_stadium = [[Wrigley Field]]
+| site_cityst = [[Chicago|Chicago, IL]]
+| tv = BTN
+| score = 31–7
+| attend = 38,147
+}}
+|{{CFB schedule entry
+| date = November 23
+| time = 12:00 p.m.
+| w/l = w
+| rank = 2
+| opponent = [[2024 Indiana Hoosiers football team|Indiana]]
+| opprank = 5
+| site_stadium = Ohio Stadium
+| site_cityst = Columbus, OH
+| tv = FOX
+| gamename = ''College GameDay'', ''Big Noon Kickoff''
+| score = 38–15
+| attend = 105,751
+}}
+|{{CFB schedule entry
+| date = November 30
+| time = 12:00 p.m.
+| w/l = l
+| rank = 2
+| opponent = [[2024 Michigan Wolverines football team|Michigan]]
+| opprank = 
+| site_stadium = Ohio Stadium
+| site_cityst = Columbus, OH
+| gamename = [[Michigan–Ohio State football rivalry|rivalry]], ''Big Noon Kickoff''
+| tv = FOX
+| score = 10–13
+| attend = 106,005
+}}
+|{{CFB schedule entry
+| date = December 21
+| time = 8:00 p.m.
+| w/l = w
+| nonconf = y
+| seed = 8
+| rank = 6
+| opponent = [[2024 Tennessee Volunteers football team|Tennessee]]
+| oppseed = 9
+| opprank = 7
+| site_stadium = Ohio Stadium
+| site_cityst = Columbus, OH
+| gamename = [[2024–25 College Football Playoff#Tennessee at Ohio State|CFP First Round]], ''College GameDay''
+| tv = [[ESPN College Football|ESPN]]/[[Saturday Night Football|ABC]]
+| score = 42–17
+| attend = 102,819
+}}
+|{{CFB schedule entry
+| date = {{tooltip|January 1, 2025|Wednesday}}
+| time = 5:00 p.m.
+| w/l = w
+| seed = 8
+| rank = 6
+| neutral = y
+| opponent = Oregon
+| oppseed = 1
+| opprank = 1
+| nonconf = y
+| site_stadium = [[Rose Bowl (stadium)|Rose Bowl]]
+| site_cityst = [[Pasadena, California|Pasadena, CA]] 
+| gamename = [[2025 Rose Bowl|Rose Bowl–CFP Quarterfinal]], ''College GameDay''
+| tv = ESPN
+| score = 41–21
+| attend = 90,732
+}}
+|{{CFB schedule entry
+| date = {{tooltip|January 10, 2025|Friday}}
+| time = 7:30 p.m.
+| w/l = w
+| seed = 8
+| rank = 6
+| neutral = y
+| opponent = [[2024 Texas Longhorns football team|Texas]]
+| oppseed = 5
+| opprank = 3
+| nonconf = y
+| site_stadium = [[AT&T Stadium]]
+| site_cityst = [[Arlington, Texas|Arlington, TX]]
+| gamename = [[2025 Cotton Bowl Classic (January)|Cotton Bowl Classic–CFP Semifinal]], ''College GameDay''
+| tv = ESPN
+| score = 28–14
+| attend = 74,527
+}}
+|{{CFB schedule entry
+| date = {{tooltip|January 20, 2025|Monday}}
+| time = 7:30 p.m.
+| w/l = w
+| seed = 8
+| rank = 6
+| neutral = y
+| opponent = [[2024 Notre Dame Fighting Irish football team|Notre Dame]]
+| oppseed = 7
+| opprank = 5
+| nonconf = y
+| site_stadium = [[Mercedes-Benz Stadium]]
+| site_cityst = [[Atlanta|Atlanta, GA]]
+| gamename = [[2025 College Football Playoff National Championship|CFP National Championship]], ''College GameDay''
+| tv = ESPN
+| score = 34–23
+| attend = 77,660
+}}
+}}
+
+==Rankings==
+{{Further|2024 NCAA Division I FBS football rankings}}
+{{NCAA Division I FBS CFP ranking movements
+| year            = {{2024}}
+| finalpollweek   = 16
+| cfpfirstweek    = 10
+| AP_pre          = 2 <small>(15)</small>
+| coaches_pre     = 2 <small>(7)</small>
+| AP_1            = 2 <small>(5)</small>
+| coaches_1       = 2 <small>(3)</small>
+| AP_2            = 3 <small>(5)</small>
+| coaches_2       = 2 <small>(3)</small>
+| AP_3            = 3 <small>(5)</small>
+| coaches_3       = 3 <small>(3)</small>
+| AP_4            = 3 <small>(5)</small>
+| coaches_4       = 3 <small>(2)</small>
+| AP_5            = 3 <small>(4)</small>
+| coaches_5       = 3 <small>(7)</small>
+| AP_6            = 2 <small>(9)</small> 
+| coaches_6       = 2 <small>(11)</small> 
+| AP_7            = 4 
+| coaches_7       = 5
+| AP_8            = 4
+| coaches_8       = 4
+| AP_9            = 4
+| coaches_9       = 4
+| AP_10           = 3
+| coaches_10      = 3
+| cfp_10          = 2
+| AP_11           = 2
+| coaches_11      = 2
+| cfp_11          = 2
+| AP_12           = 2
+| coaches_12      = 2
+| cfp_12          = 2
+| AP_13           = 2
+| coaches_13      = 2
+| cfp_13          = 2
+| AP_14           = 7
+| coaches_14      = 8
+| cfp_14          = 6
+| AP_15           = 6
+| coaches_15      = 7
+| cfp_15          = 6
+| AP_16           = 1 <small>(56)</small> 
+| coaches_16      = 1 <small>(53)</small> 
+}}
+
+==Game summaries==
+===vs Akron===
+{{see also|2024 Akron Zips football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Ohio State Buckeyes|color=white}};text-align:center;
+|state=autocollapse
+|title=Akron Zips (0–0) vs No. 2 Ohio State Buckeyes (0–0) – Game summary
+|date={{tooltip|August 31|Saturday}}
+|time=3:30 p.m. [[Eastern Time Zone|EDT]]
+|road=Zips
+|R1=3 |R2=0 |R3=3 |R4=0
+|home='''No. 2 Buckeyes'''
+|H1=7 |H2=10 |H3=21 |H4=14
+|stadium=[[Ohio Stadium]] • [[Columbus, Ohio]]
+|attendance=102,011
+|weather=Cloudy • '''Temperature''': {{convert|80|F|C}} • '''Wind''': NW at {{convert|6|mph|km/h}}
+|referee=Tim O'Dey
+|TV=[[College Football on CBS Sports|CBS]]
+|TVAnnouncers=[[Brad Nessler]] (play-by-play), [[Gary Danielson]] (analyst), and [[Jenny Dell]] (sideline reporter)
+|reference=[https://ohiostatebuckeyes.com/sports/football/stats/2024-25/akron/boxscore/20077 Box score], [https://www.espn.com/college-football/recap/_/gameId/401628455 Recap]
+|scoring=
+;First quarter
+* (8:44) AKR – Garrison Smith 48-yard field goal (''Drive: 10 plays, 47 yards, 5:18; '''Akron 3–0''''')
+* (2:44) OSU – [[Jeremiah Smith (American football)|Jeremiah Smith]] 16-yard pass from [[Will Howard (American football)|Will Howard]], [[Jayden Fielding]] kick (''Drive: 14 plays, 75 yards, 6:00; '''Ohio State 7–3''''')
+;Second quarter
+* (11:23) OSU – Jayden Fielding 40-yard field goal (''Drive: 5 plays, 11 yards, 0:40; '''Ohio State 10–3''''')
+* (4:30) OSU – Jeremiah Smith 9-yard pass from Will Howard, Jayden Fielding kick (''Drive: 9 plays, 76 yards, 4:30; '''Ohio State 17–3''''')
+;Third quarter
+* (7:53) OSU – [[Quinshon Judkins]] 2-yard run, Jayden Fielding kick (''Drive: 3 plays, 60 yards, 0:52; '''Ohio State 24–3''''')
+* (7:35) OSU – [[Lathan Ransom]] 27-yard fumble return, Jayden Fielding kick ('''''Ohio State 31–3''''')
+* (3:57) AKR – Garrison Smith 49-yard field goal (''Drive: 7 plays, 44 yards, 3:38; '''Ohio State 31–6''''')
+* (0:01) OSU – [[James Peoples (American football)|James Peoples]] 4-yard run, Jayden Fielding kick (''Drive: 8 plays, 75 yards, 3:56; '''Ohio State 38–6''''')
+;Fourth quarter
+* (10:16) OSU – [[Carnell Tate]] 34-yard pass from Will Howard, Jayden Fielding kick (''Drive: 4 plays, 47 yards, 1:53; '''Ohio State 45–6''''')
+* (2:25) OSU – Gabe Powers 29-yard interception return, Jayden Fielding kick ('''''Ohio State 52–6''''')
+}}
+On August 31, Ohio State opened their season by hosting the in-state [[2024 Akron Zips football team|Akron Zips]] from the [[Mid-American Conference|MAC]]. Ohio State looked to continue their 108-year winning streak over in-state opponents. Two weeks before the game, [[Ryan Day]] named [[Kansas State Wildcats football|Kansas State]] transfer [[Will Howard (American football)|Will Howard]] Ohio State's starting quarterback for the 2024 season.<ref>{{cite web |title=Will Howard Named Ohio State's Starting Quarterback |url=https://ohiostatebuckeyes.com/news/2024/8/16/football-will-howard-named-ohio-states-starting-quarterback |website=Ohio State Buckeyes |access-date=6 November 2025}}</ref> Ohio State's injuries for the game included starting linebacker [[Cody Simon]] and left guard [[Donovan Jackson]]. 
+
+Ohio State got the ball first and went three-and-out after highly touted freshman [[Jeremiah Smith (American football)|Jeremiah Smith]] dropped his first career target, followed by a false start penalty and an incompletion. On Akron's first play, Ohio State cornerback [[Davison Igbinosun]] was nearly ejected for targeting after a late hit on sliding Akron quarterback [[Ben Finley (American football)|Ben Finley]], but it was overturned upon review. Backup quarterback Tahj Bullock would enter the game and lead the Zips down the field; they would take a 3–0 lead after a 48-yard field goal by Garrison Smith. Jeremiah Smith would make his first career catch on the next drive, an 11-yard reception to convert third-and-10. He would catch his first career touchdown on a 16-yard pass from Howard later in the drive, which gave Ohio State a 7–3 lead. A sack on second down by Buckeye linebacker [[C. J. Hicks]] would cause Akron's next drive to stall. Ohio State then drove down to the Akron 25, but turned it over on downs after an incompletion from Howard to [[Emeka Egbuka]]. Two plays later, Ohio State would get the ball back after an interception of Finley by [[Denzel Burke]]. The Buckeyes would cash in the short field with a 40–yard field goal by [[Jayden Fielding]] to increase their lead to 10–3. Akron went three-and-out again on their next drive after a third-down sack of Finley by [[JT Tuimoloau]]. Ohio State would subsequently orchestrate another touchdown drive, with Howard completing a 16-yard pass to [[Carnell Tate]] to convert third-and-8 before throwing a 9-yard touchdown pass to Smith to extend the lead to 17–3. Akron's next drive reached Ohio State territory, but stalled out at the 34 after Finley ran out of bounds on fourth-and-5. The half ended with Ohio State holding a 17–3 lead.
+
+Akron held the ball for over six minutes of game clock on their first drive of the second half, but eventually punted. On Ohio State's second play of their next drive, Howard connected with Smith on a 45-yard deep pass, before [[Quinshon Judkins]] plunged in for a 2-yard touchdown run, his first as a Buckeye, extending Ohio State's lead to 24–3. On Akron's next drive, junior [[Caden Curry]] forced a Bullock fumble on a hit from behind, which was recovered by safety [[Lathan Ransom]] and returned for a touchdown, giving Ohio State a 31–3 lead. Akron's next drive was successful, getting inside the Ohio State 30 before Smith hit his second field goal of the day, this one a 49-yarder to trim the deficit to 31–6. Ohio State scored another touchdown on their next drive via a 4-yard run by [[James Peoples (American football)|James Peoples]], extending their lead to 38–6. After forcing another punt, the Buckeyes would score again on a 34-yard touchdown pass from Howard to Tate, increasing the lead to 45–6. After a trade of punts, Ohio State would score for the final time on a pick-six by junior linebacker Gabe Powers, placing the final score at 52–6.
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Akron Zips}}"|AKR!!style="{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|OSU
+|-
+| First downs || 11 || 24
+|-
+| Plays–yards || 64–177 || 64–404
+|-
+| Rushes–yards || 35–47 || 33–170
+|-
+| Passing yards || 130 || 234
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 18–29–2 || 18–31–0
+|-
+| Time of possession || 34:03 || 25:57
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Akron Zips}}| Akron
+| Passing
+| Tahj Bullock
+| 9/13, 68 yards
+|-
+| Rushing
+| Tahj Bullock
+| 14 carries, 42 yards
+|-
+| Receiving
+| Jake Newell
+| 2 receptions, 41 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}| Ohio State
+| Passing
+| [[Will Howard (American football)|Will Howard]]
+| 17/28, 228 yards, 3 TD
+|-
+| Rushing
+| [[TreVeyon Henderson]]
+| 8 carries, 65 yards
+|-
+| Receiving
+| [[Jeremiah Smith (American football)|Jeremiah Smith]]
+| 6 receptions, 92 yards, 2 TD
+|}
+{{Clear}}
+
+===vs Western Michigan===
+{{see also|2024 Western Michigan Broncos football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Ohio State Buckeyes|color=white}};text-align:center;
+|state=autocollapse
+|title=Western Michigan Broncos (0–1) vs No. 2  Ohio State Buckeyes (1–0) – Game summary
+|date={{tooltip|September 7|Saturday}}
+|time=7:30 p.m. [[Eastern Time Zone|EDT]]
+|road=Broncos
+|R1=0 |R2=0 |R3=0 |R4=0
+|home='''No. 2 Buckeyes'''
+|H1=21 |H2=14 |H3=14 |H4=7
+|stadium=Ohio Stadium • Columbus, Ohio
+|attendance=102,665
+|weather=Clear • '''Temperature''': {{convert|64|F|C}} • '''Wind''': NW at {{convert|11|mph|km/h}}
+|referee=Jeffrey Servinski
+|TV=[[Big Ten Network|BTN]]
+|TVAnnouncers=[[Jeff Levering]] (play-by-play), [[Jake Butt]] (analyst), and [[Brooke Fletcher]] (sideline reporter)
+|reference=[https://ohiostatebuckeyes.com/sports/football/stats/2024-25/western-michigan/boxscore/19653 Box score], [https://www.espn.com/college-football/recap/_/gameId/401628468 Recap]
+|scoring=
+;First quarter
+* (11:04) OSU – TreVeyon Henderson 3-yard run, Jayden Fielding kick (''Drive: 6 plays, 55 yards, 2:35; '''Ohio State 7–0''''')
+* (4:00) OSU – Jeremiah Smith 70-yard pass from Will Howard, Jayden Fielding kick (''Drive: 4 plays, 75 yards, 2:28; '''Ohio State 14–0''''')
+* (1:02) OSU – Quinshon Judkins 23-yard run, Jayden Fielding kick (''Drive: 5 plays, 73 yards, 1:39; '''Ohio State 21–0''''')
+;Second quarter
+* (8:28) OSU – Quinshon Judkins 23-yard run, Jayden Fielding kick (''Drive: 4 plays, 65 yards, 1:17; '''Ohio State 28–0''''')
+* (4:20) OSU – Will Howard 6-yard run, Jayden Fielding kick (''Drive: 6 plays, 70 yards, 2:34; '''Ohio State 35–0''''')
+;Third quarter
+* (6:44) OSU – TreVeyon Henderson 16-yard run, Jayden Fielding kick (''Drive: 6 plays, 40 yards, 3:15; '''Ohio State 42–0''''')
+* (0:05) OSU – James Peoples 12-yard run, Jayden Fielding kick (''Drive: 8 plays, 81 yards, 4:13; '''Ohio State 49–0''''')
+;Fourth quarter
+* (5:01) OSU – Bennett Christian 55-yard pass from [[Julian Sayin]], Austin Snyder kick (''Drive: 4 plays, 64 yards, 2:05; '''Ohio State 56–0''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Western Michigan Broncos}}"|WMU!!style="{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|OSU
+|-
+| First downs || 6 || 30
+|-
+| Plays–yards || 48–99 || 72–683
+|-
+| Rushes–yards || 31–28 || 39–273
+|-
+| Passing yards || 71 || 410
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 8–17–0 || 25–33–0
+|-
+| Time of possession || 25:24 || 34:36
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Western Michigan Broncos}}| Western Michigan
+| Passing
+| [[Hayden Wolff]]
+| 8/15, 71 yards
+|-
+| Rushing
+| Keshawn King
+| 8 carries, 22 yards
+|-
+| Receiving
+| Anthony Sambucci
+| 3 receptions, 41 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}| Ohio State
+| Passing
+| Will Howard
+| 18/26, 292 yards, 1 TD
+|-
+| Rushing
+| [[Quinshon Judkins]]
+| 9 carries, 108 yards, 2 TD
+|-
+| Receiving
+| Jeremiah Smith
+| 5 receptions, 119 yards, 1 TD
+|}
+{{Clear}}
+
+===vs Marshall===
+{{see also|2024 Marshall Thundering Herd football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Ohio State Buckeyes|color=white}};text-align:center;
+|state=autocollapse
+|title=Marshall Thundering Herd (1–1) vs No. 3 Ohio State Buckeyes (2–0) – Game summary
+|date={{tooltip|September 21|Saturday}}
+|time=12:00 p.m. [[Eastern Time Zone|EDT]]
+|road=Thundering Herd
+|R1=7 |R2=7 |R3=0 |R4=0
+|home='''No. 3 Buckeyes'''
+|H1=7 |H2=21 |H3=14 |H4=7
+|stadium=Ohio Stadium • Columbus, Ohio
+|attendance=103,871
+|weather=Sunny • '''Temperature''': {{convert|85|F|C}} • '''Wind''': W at {{convert|5|mph|km/h}}
+|referee=Bryan Banks
+|TV=[[Fox College Football|FOX]]
+|TVAnnouncers=[[Gus Johnson (sportscaster)|Gus Johnson]] (play-by-play), [[Joel Klatt]] (analyst), and [[Jenny Taft]] (sideline reporter)
+|reference=[https://ohiostatebuckeyes.com/sports/football/stats/2024-25/marshall/boxscore/19304 Box score], [https://www.espn.com/college-football/recap/_/gameId/401628492 Recap]
+|scoring=
+;First quarter
+* (8:14) MRSH – Ethan Payne 1-yard run, Rece Verhoff kick (''Drive: 13 plays, 75 yards, 6:46; '''Marshall 7–0''''')
+* (7:32) OSU – [[Emeka Egbuka]] 68-yard pass from Will Howard, Jayden Fielding kick (''Drive: 2 plays, 70 yards, 0:42; '''Tied 7–7''''')
+;Second quarter
+* (12:31) OSU – Will Howard 1-yard run, Jayden Fielding kick (''Drive: 6 plays, 45 yards, 2:26; '''Ohio State 14–7''''')
+* (10:50) OSU – Quinshon Judkins 86-yard run, Jayden Fielding kick (''Drive: 1 play, 86 yards, 0:12; '''Ohio State 21–7''''')
+* (3:33) OSU – TreVeyon Henderson 14-yard run, Jayden Fielding kick (''Drive: 7 plays, 80 yards, 3:30; '''Ohio State 28–7''''')
+* (0:06) MRSH – Elijah Metcalf 13-yard pass from Stone Earle, Rece Verhoff kick (''Drive: 9 plays, 65 yards, 3:27; '''Ohio State 28–14''''')
+;Third quarter
+* (11:48) OSU – TreVeyon Henderson 40-yard run, Jayden Fielding kick (''Drive: 6 plays, 75 yards, 3:12; '''Ohio State 35–14''''')
+* (3:31) OSU – Jeremiah Smith 53-yard pass from Will Howard, Austin Snyder kick (''Drive: 1 play, 53 yards, 0:09; '''Ohio State 42–14''''')
+;Fourth quarter
+* (13:46) OSU – Quinshon Judkins 6-yard run, Austin Snyder kick (''Drive: 9 plays, 83 yards, 3:15; '''Ohio State 49–14''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Marshall Thundering Herd}}"|MRSH!!style="{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|OSU
+|-
+| First downs || 18 || 23
+|-
+| Plays–yards || 70–264 || 57–569
+|-
+| Rushes–yards || 43–125 || 31–280
+|-
+| Passing yards || 139 || 289
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 18–27–0 || 18–26–1
+|-
+| Time of possession || 36:15 || 23:45
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Marshall Thundering Herd}}| Marshall
+| Passing
+| Stone Earle
+| 16/21, 132 yards, 1 TD
+|-
+| Rushing
+| A. J. Turner
+| 7 carries, 32 yards
+|-
+| Receiving
+| Elijah Metcalf
+| 8 receptions, 68 yards, 1 TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}| Ohio State
+| Passing
+| Will Howard
+| 16/20, 275 yards, 2 TD, 1 INT
+|-
+| Rushing
+| Quinshon Judkins
+| 14 carries, 173 yards, 2 TD
+|-
+| Receiving
+| [[Emeka Egbuka]]
+| 5 receptions, 117 yards, 1 TD
+|}
+{{Clear}}
+
+===at Michigan State===
+{{see also|2024 Michigan State Spartans football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Ohio State Buckeyes|color=black}};text-align:center;
+|state=autocollapse
+|title=No. 3 Ohio State Buckeyes (3–0) at Michigan State Spartans (3–1) – Game summary
+|date={{tooltip|September 28|Saturday}}
+|time=7:30 p.m. [[Eastern Time Zone|EDT]]
+|road='''No. 3 Buckeyes'''
+|R1=3 |R2=21 |R3=14 |R4=0
+|home=Spartans
+|H1=0 |H2=7 |H3=0 |H4=0
+|stadium=[[Spartan Stadium (East Lansing, Michigan)|Spartan Stadium]] • [[East Lansing, Michigan]]
+|attendance=71,114
+|weather=Cloudy • '''Temperature''': {{convert|67|F|C}} • '''Wind''': NE at {{convert|9|mph|km/h}}
+|referee=Kole Knueppel
+|TV=[[Peacock (streaming service)|Peacock]]
+|TVAnnouncers=[[Andrew Siciliano]] (play-by-play), [[Colt McCoy]] (analyst), and [[Lewis Johnson (commentator)|Lewis Johnson]] (sideline reporter)
+|reference=[https://ohiostatebuckeyes.com/sports/football/stats/2024-25/michigan-state/boxscore/20050 Box score], [https://www.espn.com/college-football/recap/_/gameId/401628498 Recap]
+|scoring=
+;First quarter
+* (9:15) OSU – Jayden Fielding 30-yard field goal (''Drive: 11 plays, 63 yards, 5:45; '''Ohio State 3–0''''')
+;Second quarter
+* (14:04) OSU – [[Gee Scott Jr.]] 3-yard pass from Will Howard, Jayden Fielding kick (''Drive: 14 plays, 80 yards, 6:08; '''Ohio State 10–0''''')
+* (9:41) MSU – Jaron Glover 12-yard pass from [[Aidan Chiles]], Jonathan Kim kick (''Drive: 1 play, 12 yards, 0:07; '''Ohio State 10–7''''')
+* (7:22) OSU – Jeremiah Smith 19-yard run, Jayden Fielding kick (''Drive: 4 plays, 75 yards, 2:19; '''Ohio State 17–7''''')
+* (0:29) OSU – Jeremiah Smith 17-yard pass from [[Devin Brown (American football)|Devin Brown]], Jayden Fielding kick (''Drive: 6 plays, 60 yards, 0:44; '''Ohio State 24–7''''')
+;Third quarter
+* (4:57) OSU – Emeka Egbuka 33-yard pass from Will Howard, Jayden Fielding kick (''Drive: 13 plays, 76 yards, 7:11; '''Ohio State 31–7''''')
+* (2:05) OSU – Will Howard 6-yard run, Jayden Fielding kick (''Drive: 3 plays, 12 yards, 1:19; '''Ohio State 38–7''''')
+;Fourth quarter
+* ''No scoring plays''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Ohio State Buckeyes|color=black}}"|OSU!!style="{{CollegePrimaryStyle|Michigan State Spartans}}"|MSU
+|-
+| First downs || 23 || 13
+|-
+| Plays–yards || 75–483 || 51–246
+|-
+| Rushes–yards || 35–185 || 26–47
+|-
+| Passing yards || 289 || 199
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 26–40–1 || 16–25–1
+|-
+| Time of possession || 35:43 || 24:17
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Ohio State Buckeyes|color=black}}| Ohio State
+| Passing
+| Will Howard
+| 21/31, 244 yards, 2 TD, 1 INT
+|-
+| Rushing
+| TreVeyon Henderson
+| 7 carries, 69 yards
+|-
+| Receiving
+| Emeka Egbuka
+| 7 receptions, 96 yards, 1 TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Michigan State Spartans}}| Michigan State
+| Passing
+| [[Aidan Chiles]]
+| 13/19, 167 yards, 1 TD, 1 INT
+|-
+| Rushing
+| [[Kay'Ron Lynch-Adams]]
+| 9 carries, 35 yards
+|-
+| Receiving
+| Jaron Glover
+| 4 receptions, 53 yards, 1 TD
+|}
+{{Clear}}
+
+===vs Iowa===
+{{see also|2024 Iowa Hawkeyes football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Ohio State Buckeyes|color=white}};text-align:center;
+|state=autocollapse
+|title=Iowa Hawkeyes (3–1) vs No. 3 Ohio State Buckeyes (4–0) – Game summary
+|date={{tooltip|October 5|Saturday}}
+|time=3:30 p.m. [[Eastern Time Zone|EDT]]
+|road=Hawkeyes
+|R1=0 |R2=0 |R3=0 |R4=7
+|home='''No. 3 Buckeyes'''
+|H1=7 |H2=0 |H3=21 |H4=7
+|stadium=Ohio Stadium • Columbus, Ohio
+|attendance=105,135
+|weather=Sunny • '''Temperature''': {{convert|76|F|C}} • '''Wind''': NE at {{convert|8|mph|km/h}}
+|referee=Jeffrey Servinski
+|TV=CBS
+|TVAnnouncers=Brad Nessler (play-by-play), Gary Danielson (analyst), and Jenny Dell (sideline reporter)
+|reference=[https://ohiostatebuckeyes.com/sports/football/stats/2024-25/iowa/boxscore/20052 Box score], [https://www.espn.com/college-football/recap/_/gameId/401628504 Recap]
+|scoring=
+;First quarter
+* (3:41) OSU – Emeka Egbuka 14-yard pass from Will Howard, Jayden Fielding kick (''Drive: 14 plays, 88 yards, 7:36; '''Ohio State 7–0''''')
+;Second quarter
+* ''No scoring plays''
+;Third quarter
+* (9:34) OSU – Jeremiah Smith 4-yard pass from Will Howard, Jayden Fielding kick (''Drive: 9 plays, 86 yards, 5:17; '''Ohio State 14–0''''')
+* (7:59) OSU – Will Howard 4-yard run, Jayden Fielding kick (''Drive: 3 plays, 19 yards, 1:22; '''Ohio State 21–0''''')
+* (0:13) OSU – Emeka Egbuka 15-yard pass from Will Howard, Jayden Fielding kick (''Drive: 6 plays, 40 yards, 3:40; '''Ohio State 28–0''''')
+;Fourth quarter
+* (10:58) OSU – Emeka Egbuka 3-yard pass from Will Howard, Jayden Fielding kick (''Drive: 7 plays, 27 yards, 3:54; '''Ohio State 35–0''''')
+* (8:07) IOWA – [[Kaleb Johnson (running back)|Kaleb Johnson]] 28-yard run, [[Drew Stevens]] kick (''Drive: 5 plays, 75 yards, 2:51; '''Ohio State 35–7''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Iowa Hawkeyes}}"|IOWA!!style="{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|OSU
+|-
+| First downs || 10 || 21
+|-
+| Plays–yards || 48–226 || 65–412
+|-
+| Rushes–yards || 26–116 || 39–203
+|-
+| Passing yards || 110 || 209
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 15–21–1 || 21–25–1
+|-
+| Time of possession || 25:14 || 34:46
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Iowa Hawkeyes}}| Iowa
+| Passing
+| [[Cade McNamara]]
+| 14/20, 98 yards, 1 INT
+|-
+| Rushing
+| [[Kaleb Johnson (running back)|Kaleb Johnson]]
+| 15 carries, 86 yards, 1 TD
+|-
+| Receiving
+| [[Luke Lachey]]
+| 5 receptions, 39 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}| Ohio State
+| Passing
+| Will Howard
+| 21/25, 209 yards, 4 TD, 1 INT
+|-
+| Rushing
+| Quinshon Judkins
+| 13 carries, 78 yards
+|-
+| Receiving
+| Jeremiah Smith
+| 4 receptions, 89 yards, 1 TD
+|}
+{{Clear}}
+
+===at No. 3 Oregon===
+{{see also|2024 Oregon Ducks football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Ohio State Buckeyes|color=black}};text-align:center;
+|state=autocollapse
+|title=No. 2 Ohio State Buckeyes (5–0) at No. 3 Oregon Ducks (5–0) – Game summary
+|date={{tooltip|October 12|Saturday}}
+|time=7:30 p.m. [[Eastern Time Zone|EDT]]
+|road=No. 2 Buckeyes
+|R1=7 |R2=14 |R3=7 |R4=3
+|home='''No. 3 Ducks'''
+|H1=6 |H2=16 |H3=0 |H4=10
+|stadium=[[Autzen Stadium]] • [[Eugene, Oregon]]
+|attendance=60,129
+|weather=Sunny • '''Temperature''': {{convert|77|F|C}} • '''Wind''': NW at {{convert|3|mph|km/h}}
+|referee=Larry Smith
+|TV=[[College Football on NBC Sports|NBC]]
+|TVAnnouncers=[[Noah Eagle]] (play-by-play), [[Todd Blackledge]] (analyst), [[Kathryn Tappen]] (sideline reporter), and [[Paul Burmeister]] (sideline reporter)
+|reference=[https://ohiostatebuckeyes.com/sports/football/stats/2024-25/oregon/boxscore/20054 Box score], [https://www.espn.com/college-football/recap/_/gameId/401628515 Recap]
+|scoring=
+;First quarter
+* (10:00) OSU – Will Howard 1-yard run, Jayden Fielding kick (''Drive: 10 plays, 75 yards, 5:00; '''Ohio State 7–0''''')
+* (5:51) ORE – [[Jordan James (American football)|Jordan James]] 3-yard run, two-point pass failed (''Drive: 2 plays, 28 yards, 0:43; '''Ohio State 7–6''''')
+;Second quarter
+* (14:22) OSU – Quinshon Judkins 1-yard run, Jayden Fielding kick (''Drive: 4 plays, 74 yards, 1:21; '''Ohio State 14–6''''')
+* (12:31) ORE – [[Evan Stewart (American football)|Evan Stewart]] 10-yard pass from [[Dillon Gabriel]], two-point run failed (''Drive: 4 plays, 75 yards, 1:51; '''Ohio State 14–12''''') 
+* (10:09) ORE – Atticus Sappington 27-yard field goal (''Drive: 5 plays, 32 yards, 2:17; '''Oregon 15–14''''')
+* (3:53) OSU – Emeka Egbuka 15-yard pass from Will Howard, Jayden Fielding kick (''Drive: 12 plays, 75 yards, 6:16; '''Ohio State 21–15''''')
+* (1:17) ORE – [[Tez Johnson]] 48-yard pass from Dillon Gabriel, Atticus Sappington kick (''Drive: 7 plays, 75 yards, 2:36; '''Oregon 22–21''''')
+;Third quarter
+* (9:27) OSU – Jeremiah Smith 6-yard pass from Will Howard, Jayden Fielding kick (''Drive: 6 plays, 79 yards, 3:08; '''Ohio State 28–22''''')
+;Fourth quarter
+* (13:20) ORE – Dillon Gabriel 27-yard run, Andrew Boyle kick (''Drive: 5 plays, 60 yards, 1:51; '''Oregon 29–28''''')
+* (6:00) OSU – Jayden Fielding 40-yard field goal (''Drive: 13 plays, 53 yards, 7:20; '''Ohio State 31–29''''')
+* (1:47) ORE – Atticus Sappington 19-yard field goal (''Drive: 11 plays, 74 yards, 4:13; '''Oregon 32–31''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Ohio State Buckeyes|color=black}}"|OSU!!style="{{CollegePrimaryStyle|Oregon Ducks}}"|ORE
+|-
+| First downs || 22 || 18
+|-
+| Plays–yards || 68–467 || 65–496
+|-
+| Rushes–yards || 32–141 || 31–155
+|-
+| Passing yards || 326 || 341
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 28–35–0 || 23–34–0
+|-
+| Time of possession || 33:09 || 26:51
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Ohio State Buckeyes|color=black}}| Ohio State
+| Passing
+| Will Howard
+| 28/35, 326 yards, 2 TD
+|-
+| Rushing
+| TreVeyon Henderson
+| 10 carries, 87 yards
+|-
+| Receiving
+| Jeremiah Smith
+| 9 receptions, 100 yards, 1 TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Oregon Ducks}}| Oregon
+| Passing
+| [[Dillon Gabriel]]
+| 23/34, 341 yards, 2 TD
+|-
+| Rushing
+| [[Jordan James (American football)|Jordan James]]
+| 23 carries, 115 yards, 1 TD
+|-
+| Receiving
+| [[Evan Stewart (American football)|Evan Stewart]]
+| 7 receptions, 149 yards, 1 TD
+|}
+{{Clear}}
+
+===vs Nebraska===
+{{see also|2024 Nebraska Cornhuskers football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Ohio State Buckeyes|color=white}};text-align:center;
+|state=autocollapse
+|title=Nebraska Cornhuskers (5–2) vs No. 4 Ohio State Buckeyes (5–1) – Game summary
+|date={{tooltip|October 26|Saturday}}
+|time=12:00 p.m. [[Eastern Time Zone|EDT]]
+|road=Cornhuskers
+|R1=0 |R2=6 |R3=3 |R4=8
+|home='''No. 4 Buckeyes'''
+|H1=7 |H2=7 |H3=0 |H4=7
+|stadium=Ohio Stadium • Columbus, Ohio
+|attendance=104,830
+|weather=Clear • '''Temperature''': {{convert|56|F|C}} • '''Wind''': N at {{convert|7|mph|km/h}}
+|referee=Jeffrey Servinski
+|TV=FOX
+|TVAnnouncers=Gus Johnson (play-by-play), Joel Klatt (analyst), and Jenny Taft (sideline reporter)
+|reference=[https://ohiostatebuckeyes.com/sports/football/stats/2024-25/nebraska/boxscore/20055 Box score], [https://www.espn.com/college-football/recap/_/gameId/401628530 Recap]
+|scoring=
+;First quarter
+* (0:29) OSU – Carnell Tate 40-yard pass from Will Howard, Jayden Fielding kick (''Drive: 6 plays, 91 yards, 3:02; '''Ohio State 7–0''''')
+;Second quarter
+* (10:21) NEB – John Hohl 39-yard field goal (''Drive: 10 plays, 54 yards, 5:08; '''Ohio State 7–3''''')
+* (8:21) OSU – Jeremiah Smith 60-yard pass from Will Howard, Jayden Fielding kick (''Drive: 4 plays, 75 yards, 2:00; '''Ohio State 14–3''''')
+* (0:00) NEB – John Hohl 54-yard field goal (''Drive: 8 plays, 40 yards, 2:02; '''Ohio State 14–6''''')
+;Third quarter
+* (7:29) NEB – John Hohl 47-yard field goal (''Drive: 12 plays, 58 yards, 5:51; '''Ohio State 14–9''''')
+;Fourth quarter
+* (10:47) NEB – [[Dante Dowdell]] 1-yard run, Nate Boerkircher pass from [[Dylan Raiola]] (''Drive: 9 plays, 74 yards, 4:06; '''Nebraska 17–14''''')
+* (6:04) OSU – Quinshon Judkins 9-yard pass from Will Howard, Jayden Fielding kick (''Drive: 8 plays, 75 yards, 4:43; '''Ohio State 21–17''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Nebraska Cornhuskers}}"|NEB!!style="{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|OSU
+|-
+| First downs || 18 || 11
+|-
+| Plays–yards || 66–273 || 47–285
+|-
+| Rushes–yards || 33–121 || 28–64
+|-
+| Passing yards || 152 || 221
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 21–32–1 || 13–16–1
+|-
+| Time of possession || 35:07 || 24:53
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Nebraska Cornhuskers}}| Nebraska
+| Passing
+| [[Dylan Raiola]]
+| 21/32, 152 yards, 1 INT
+|-
+| Rushing
+| [[Dante Dowdell]]
+| 14 carries, 60 yards, 1 TD
+|-
+| Receiving
+| [[Thomas Fidone]]
+| 4 receptions, 55 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}| Ohio State
+| Passing
+| Will Howard
+| 13/16, 221 yards, 3 TD, 1 INT
+|-
+| Rushing
+| Quinshon Judkins
+| 10 carries, 29 yards
+|-
+| Receiving
+| [[Carnell Tate]]
+| 4 receptions, 102 yards, 1 TD
+|}
+{{Clear}}
+
+===at No. 3 Penn State (rivalry)===
+{{see also|2024 Penn State Nittany Lions football team|Ohio State–Penn State football rivalry}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Ohio State Buckeyes|color=black}};text-align:center;
+|state=autocollapse
+|title=No. 4 Ohio State Buckeyes (6–1) at No. 3 Penn State Nittany Lions (7–0) – Game summary
+|date={{tooltip|November 2|Saturday}}
+|time=12:00 p.m. [[Eastern Time Zone|EDT]]
+|road='''No. 4 Buckeyes'''
+|R1=7 |R2=7 |R3=3 |R4=3
+|home=No. 3 Nittany Lions
+|H1=10 |H2=0 |H3=3 |H4=0
+|stadium=[[Beaver Stadium]] • [[University Park, Pennsylvania]]
+|attendance=111,030
+|weather=Sunny • '''Temperature''': {{convert|52|F|C}} • '''Wind''': NW at {{convert|8|mph|km/h}}
+|referee=Kole Knueppel
+|TV=FOX
+|TVAnnouncers=Gus Johnson (play-by-play), Joel Klatt (analyst), and Jenny Taft (sideline reporter)
+|reference=[https://ohiostatebuckeyes.com/sports/football/stats/2024-25/penn-state/boxscore/20057 Box score], [https://espn.com/college-football/recap/_/gameId/401628539 Recap]
+|scoring=
+;First quarter
+* (6:54) PSU – Ryan Barker 29-yard field goal (''Drive: 14 plays, 61 yards, 8:00; '''Penn State 3–0''''')
+* (5:37) PSU – [[Zion Tracy]] 31-yard interception return, Ryan Barker kick ('''''Penn State 10–0''''')
+* (1:59) OSU – Emeka Egbuka 25-yard pass from Will Howard, Jayden Fielding kick (''Drive: 7 plays, 74 yards, 3:32; '''Penn State 10–7''''')
+;Second quarter
+* (11:54) OSU – [[Brandon Inniss]] 21-yard pass from Will Howard, Jayden Fielding kick (''Drive: 10 plays, 81 yards, 3:42; '''Ohio State 14–10''''')
+;Third quarter
+* (10:40) OSU – Jayden Fielding 46-yard field goal (''Drive: 8 plays, 47 yards, 4:20; '''Ohio State 17–10''''')
+* (5:03) PSU – Ryan Barker 44-yard field goal (''Drive: 9 plays, 49 yards, 5:32; '''Ohio State 17–13''''')
+;Fourth quarter
+* (10:13) OSU – Jayden Fielding 39-yard field goal (''Drive: 12 plays, 64 yards, 5:02; '''Ohio State 20–13''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Ohio State Buckeyes|color=black}}"|OSU!!style="{{CollegePrimaryStyle|Penn State Nittany Lions}}"|PSU
+|-
+| First downs || 22 || 15
+|-
+| Plays–yards || 64–358 || 53–270
+|-
+| Rushes–yards || 38–176 || 32–120
+|-
+| Passing yards || 182 || 150
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 16–24–1 || 13–21–1
+|-
+| Time of possession || 31:22 || 28:38
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Ohio State Buckeyes|color=black}}| Ohio State
+| Passing
+| Will Howard
+| 16/24, 182 yards, 2 TD, 1 INT
+|-
+| Rushing
+| Quinshon Judkins
+| 14 carries, 95 yards
+|-
+| Receiving
+| Jeremiah Smith
+| 4 receptions, 55 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Penn State Nittany Lions}}| Penn State
+| Passing
+| [[Drew Allar]]
+| 12/20, 146 yards, 1 INT
+|-
+| Rushing
+| [[Tyler Warren]]
+| 3 carries, 47 yards
+|-
+| Receiving
+| [[Nicholas Singleton]]
+| 6 receptions, 54 yards
+|}
+{{Clear}}
+
+===vs Purdue===
+{{see also|2024 Purdue Boilermakers football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Ohio State Buckeyes|color=white}};text-align:center;
+|state=autocollapse
+|title=Purdue Boilermakers (1–7) vs No. 2 Ohio State Buckeyes (7–1) – Game summary
+|date={{tooltip|November 9|Saturday}}
+|time=12:00 p.m. [[Eastern Time Zone|EST]]
+|road=Boilermakers
+|R1=0 |R2=0 |R3=0 |R4=0
+|home='''No. 2 Buckeyes'''
+|H1=7 |H2=14 |H3=17 |H4=7
+|stadium=Ohio Stadium • Columbus, Ohio
+|attendance=103,463
+|weather=Cloudy • '''Temperature''': {{convert|56|F|C}} • '''Wind''': NE at {{convert|12|mph|km/h}}
+|referee=Chris Coyte
+|TV=FOX
+|TVAnnouncers=Gus Johnson (play-by-play), Joel Klatt (analyst), and Jenny Taft (sideline reporter)
+|reference=[https://ohiostatebuckeyes.com/sports/football/stats/2024-25/purdue/boxscore/20058 Box score], [https://www.espn.com/college-football/recap/_/gameId/401628545 Recap]
+|scoring=
+;First quarter
+* (6:02) OSU – Will Howard 1-yard run, Jayden Fielding kick (''Drive: 4 plays, 8 yards, 1:59; '''Ohio State 7–0''''')
+;Second quarter
+* (8:30) OSU – Gee Scott Jr. 15-yard pass from Will Howard, Jayden Fielding kick (''Drive: 13 plays, 80 yards, 6:42; '''Ohio State 14–0''''')
+* (0:27) OSU – Jeremiah Smith 17-yard pass from Will Howard, Jayden Fielding kick (''Drive: 7 plays, 59 yards, 1:13; '''Ohio State 21–0''''')
+;Third quarter
+* (8:34) OSU – Jayden Fielding 42 yard field goal (''Drive: 13 plays, 59 yards, 6:21; '''Ohio State 24–0''''')
+* (3:07) OSU – TreVeyon Henderson 19-yard run, Jayden Fielding kick (''Drive: 5 plays, 76 yards, 2:36; '''Ohio State 31–0''''')
+* (2:59) OSU – [[Jack Sawyer]] 11-yard fumble return, Jayden Fielding kick ('''''Ohio State 38–0''''')
+;Fourth quarter
+* (14:05) OSU – Emeka Egbuka 10-yard pass from Will Howard, Jayden Fielding kick (''Drive: 6 plays, 74 yards, 2:58; '''Ohio State 45–0''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Purdue Boilermakers}}"|PUR!!style="{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|OSU
+|-
+| First downs || 15 || 23
+|-
+| Plays–yards || 59–206 || 66–433
+|-
+| Rushes–yards || 38–98 || 35–173
+|-
+| Passing yards || 108 || 260
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 9–21–1 || 21–31–0
+|-
+| Time of possession || 29:11 || 30:49
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Purdue Boilermakers}}| Purdue
+| Passing
+| [[Hudson Card]]
+| 9/19, 108 yards, 1 INT
+|-
+| Rushing
+| [[Devin Mockobee]]
+| 13 carries, 73 yards
+|-
+| Receiving
+| Shamar Rigby
+| 1 reception, 29 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}| Ohio State
+| Passing
+| Will Howard
+| 21/26, 260 yards, 3 TD
+|-
+| Rushing
+| TreVeyon Henderson
+| 6 carries, 85 yards, 1 TD
+|-
+| Receiving
+| Jeremiah Smith
+| 6 receptions, 87 yards, 1 TD
+|}
+{{Clear}}
+
+===at Northwestern===
+{{see also|2024 Northwestern Wildcats football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Ohio State Buckeyes|color=black}};text-align:center;
+|state=autocollapse
+|title=No. 2 Ohio State Buckeyes (8–1) at Northwestern Wildcats (4–5) – Game summary
+|date={{tooltip|November 16|Saturday}}
+|time=12:00 p.m. [[Eastern Time Zone|EST]]
+|road='''No. 2 Buckeyes'''
+|R1=0 |R2=21 |R3=10 |R4=0
+|home=Wildcats
+|H1=0 |H2=7 |H3=0 |H4=0
+|stadium=[[Wrigley Field]] • [[Chicago, Illinois]]
+|attendance=38,147
+|weather=Sunny • '''Temperature''': {{convert|52|F|C}} • '''Wind''': S at {{convert|11|mph|km/h}}
+|referee=Mark Kluczynski
+|TV=BTN
+|TVAnnouncers=Jeff Levering (play-by-play), Jake Butt (analyst), and Brooke Fletcher (sideline reporter)
+|reference=[https://ohiostatebuckeyes.com/sports/football/stats/2024-25/northwestern/boxscore/20059 Box score], [https://www.espn.com/college-football/recap/_/gameId/401628550 Recap]
+|scoring=
+;First quarter
+* ''No scoring plays''
+;Second quarter
+* (12:34) NU – [[Jack Lausch]] 8-yard run, Luke Akers kick (''Drive: 13 plays, 92 yards, 5:30; '''Northwestern 7–0''''')
+* (6:59) OSU – Quinshon Judkins 1-yard run, Jayden Fielding kick (''Drive: 12 plays, 85 yards, 5:29; '''Tied 7–7''''')
+* (4:19) OSU – Quinshon Judkins 1-yard run, Jayden Fielding kick (''Drive: 2 plays, 1 yard, 0:56; '''Ohio State 14–7''''')
+* (0:47) OSU – Carnell Tate 25-yard pass from Will Howard, Jayden Fielding kick (''Drive: 6 plays, 77 yards, 1:57; '''Ohio State 21–7''''')
+;Third quarter
+* (12:11) OSU – Carnell Tate 8-yard pass from Will Howard, Jayden Fielding kick (''Drive: 5 plays, 90 yards, 2:44; '''Ohio State 28–7''''')
+* (0:44) OSU – Jayden Fielding 28-yard field goal (''Drive: 9 plays, 69 yards, 4:14; '''Ohio State 31–7''''')
+;Fourth quarter
+* ''No scoring plays''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Ohio State Buckeyes|color=black}}"|OSU!!style="{{CollegePrimaryStyle|Northwestern Wildcats|color=white}}"|NU
+|-
+| First downs || 19 || 17
+|-
+| Plays–yards || 57–420 || 66–251
+|-
+| Rushes–yards || 33–173 || 28–50
+|-
+| Passing yards || 247 || 201
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 15–24–0 || 21–36–0
+|-
+| Time of possession || 28:00 || 32:00
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Ohio State Buckeyes|color=black}}| Ohio State
+| Passing
+| Will Howard
+| 15/24, 247 yards, 2 TD
+|-
+| Rushing
+| Quinshon Judkins
+| 15 carries, 76 yards, 2 TD
+|-
+| Receiving
+| Jeremiah Smith
+| 4 receptions, 100 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Northwestern Wildcats|color=white}}| Northwestern
+| Passing
+| [[Jack Lausch]]
+| 21/35, 201 yards
+|-
+| Rushing
+| [[Cam Porter]]
+| 10 carries, 37 yards
+|-
+| Receiving
+| Bryce Kirtz
+| 7 receptions, 92 yards
+|}
+{{Clear}}
+
+===vs No. 5 Indiana===
+{{see also|2024 Indiana Hoosiers football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Ohio State Buckeyes|color=white}};text-align:center;
+|state=autocollapse
+|title=No. 5 Indiana Hoosiers (10–0) vs No. 2 Ohio State Buckeyes (9–1) – Game summary
+|date={{tooltip|November 23|Saturday}}
+|time=12:00 p.m. [[Eastern Time Zone|EST]]
+|road=No. 5 Hoosiers
+|R1=7 |R2=0 |R3=0 |R4=8
+|home='''No. 2 Buckeyes'''
+|H1=0 |H2=14 |H3=14 |H4=10
+|stadium=Ohio Stadium • Columbus, Ohio
+|attendance=105,751
+|weather=Cloudy • '''Temperature''': {{convert|46|F|C}} • '''Wind''': NW at {{convert|12|mph|km/h}}
+|referee=Jerry McGinn
+|TV=FOX
+|TVAnnouncers=Gus Johnson (play-by-play), Joel Klatt (analyst), and Jenny Taft (sideline reporter)
+|reference=[https://ohiostatebuckeyes.com/sports/football/stats/2024-25/indiana/boxscore/20060 Box score], [https://www.espn.com/college-football/recap/_/gameId/401628555 Recap]
+|scoring=
+;First quarter
+* (6:52) IU – Ty Son Lawton 2-yard run, Nicolas Radicic kick (''Drive: 11 plays, 70 yards, 6:12; '''Indiana 7–0''''')
+;Second quarter
+* (7:22) OSU – Emeka Egbuka 11-yard pass from Will Howard, Jayden Fielding kick (''Drive: 5 plays, 44 yards, 2:20; '''Tied 7–7''''')
+* (0:21) OSU – TreVeyon Henderson 4-yard run, Jayden Fielding kick (''Drive: 3 plays, 7 yards, 1:20; '''Ohio State 14–7''''')
+;Third quarter
+* (12:44) OSU – [[Caleb Downs]] 79-yard punt return, Jayden Fielding kick ('''''Ohio State 21–7''''')
+* (6:02) OSU – Jelani Thurman 1-yard pass from Will Howard, Jayden Fielding kick (''Drive: 10 plays, 75 yards, 5:45; '''Ohio State 28–7''''')
+;Fourth quarter
+* (8:56) OSU – Jayden Fielding 45-yard field goal (''Drive: 11 plays, 43 yards, 5:51; '''Ohio State 31–7''''')
+* (1:53) IU – Ty Son Lawton 2-yard run, [[Omar Cooper Jr.]] pass from [[Kurtis Rourke]] (''Drive: 15 plays, 75 yards, 7:03; '''Ohio State 31–15''''')
+* (0:35) OSU – Will Howard 1-yard run, Jayden Fielding kick (''Drive: 3 plays, 40 yards, 1:18; '''Ohio State 38–15''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Indiana Hoosiers}}"|IU!!style="{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|OSU
+|-
+| First downs || 16 || 14
+|-
+| Plays–yards || 59–151 || 55–316
+|-
+| Rushes–yards || 40–86 || 29–115
+|-
+| Passing yards || 68 || 201
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 8–18–0 || 22–26–1
+|-
+| Time of possession || 30:40 || 29:20
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Indiana Hoosiers}}| Indiana
+| Passing
+| [[Kurtis Rourke]]
+| 8/18, 68 yards
+|-
+| Rushing
+| Ty Son Lawton
+| 15 carries, 79 yards, 2 TD
+|-
+| Receiving
+| [[Elijah Sarratt]]
+| 3 receptions, 40 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}| Ohio State
+| Passing
+| Will Howard
+| 22/26, 201 yards, 2 TD, 1 INT
+|-
+| Rushing
+| TreVeyon Henderson
+| 9 carries, 68 yards, 1 TD
+|-
+| Receiving
+| Emeka Egbuka
+| 7 receptions, 80 yards, 1 TD
+|}
+{{Clear}}
+
+===vs Michigan (rivalry)===
+{{see also|2024 Michigan Wolverines football team|Michigan–Ohio State football rivalry}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Ohio State Buckeyes|color=white}};text-align:center;
+|state=autocollapse
+|title=Michigan Wolverines (6–5) vs No. 2 Ohio State Buckeyes (10–1) – Game summary
+|date={{tooltip|November 30|Saturday}}
+|time=12:00 p.m. [[Eastern Time Zone|EST]]
+|road='''Wolverines'''
+|R1=0 |R2=10 |R3=0 |R4=3
+|home=No. 2 Buckeyes
+|H1=3 |H2=7 |H3=0 |H4=0
+|stadium=Ohio Stadium • Columbus, Ohio
+|attendance=106,005
+|weather=Sunny • '''Temperature''': {{convert|27|F|C}} • '''Wind''': W at {{convert|11|mph|km/h}}
+|referee=Larry Smith
+|TV=FOX
+|TVAnnouncers=Gus Johnson (play-by-play), Joel Klatt (analyst), Jenny Taft (sideline reporter), and [[Tom Rinaldi]] (sideline reporter)
+|reference=[https://ohiostatebuckeyes.com/sports/football/stats/2024-25/michigan/boxscore/20061 Box score], [https://www.espn.com/college-football/game/_/gameId/401628566/michigan-ohio-state Recap]
+|scoring=
+;First quarter
+* (6:14) OSU – Jayden Fielding 29-yard field goal (''Drive: 9 plays, 58 yards, 4:19; '''Ohio State 3–0''''')
+;Second quarter
+* (12:37) MICH – [[Kalel Mullings]] 1-yard run, [[Dominic Zvada]] kick (''Drive: 2 plays, 2 yards, 0:44; '''Michigan 7–3''''')
+* (2:15) MICH – Dominic Zvada 54-yard field goal (''Drive: 4 plays, 3 yards, 2:02; '''Michigan 10–3''''')
+* (0:30) OSU – Jeremiah Smith 10-yard pass from Will Howard, Jayden Fielding kick (''Drive: 9 plays, 75 yards, 1:45; '''Tied 10–10''''')
+;Third quarter
+* ''No scoring plays''
+;Fourth quarter
+* (0:45) MICH – Dominic Zvada 21-yard field goal (''Drive: 11 plays, 57 yards, 5:28; '''Michigan 13–10''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Michigan Wolverines}}"|MICH!!style="{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|OSU
+|-
+| First downs || 13 || 15
+|-
+| Plays–yards || 58–234 || 59–252
+|-
+| Rushes–yards || 41–172 || 26–77
+|-
+| Passing yards || 62 || 175
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 9–16–2 || 19–33–2
+|-
+| Time of possession || 33:35 || 26:25
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Michigan Wolverines}}| Michigan
+| Passing
+| [[Davis Warren]]
+| 9/16, 62 yards, 2 INT
+|-
+| Rushing
+| [[Kalel Mullings]]
+| 32 carries, 116 yards, 1 TD
+|-
+| Receiving
+| Peyton O'Leary
+| 1 reception, 18 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}| Ohio State
+| Passing
+| Will Howard
+| 19/33, 175 yards, 1 TD, 2 INT
+|-
+| Rushing
+| Quinshon Judkins
+| 12 carries, 46 yards
+|-
+| Receiving
+| Carnell Tate
+| 6 receptions, 58 yards
+|}
+{{Clear}}
+
+===vs No. 7 Tennessee (CFP First Round)===
+{{see also|2024 Tennessee Volunteers football team|2024–25 College Football Playoff}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Ohio State Buckeyes|color=white}};text-align:center;
+|state=autocollapse
+|title=No. 7 Tennessee Volunteers (10–2) vs No. 6 Ohio State Buckeyes (10–2) – Game summary
+|date={{tooltip|December 21|Saturday}}
+|time=8:00 p.m. [[Eastern Time Zone|EST]]
+|road=No. 7 Volunteers
+|R1=0 |R2=10 |R3=0 |R4=7
+|home='''No. 6 Buckeyes'''
+|H1=21 |H2=0 |H3=14 |H4=7
+|stadium=Ohio Stadium • Columbus, Ohio
+|attendance=102,819
+|weather=Clear • '''Temperature''': {{convert|25|F|C}} • '''Wind''': NW at {{convert|6|mph|km/h}}
+|referee=Jerry Magallanes
+|TV=[[ESPN College Football|ESPN]]/[[Saturday Night Football|ABC]]
+|TVAnnouncers=[[Chris Fowler]] (play-by-play), [[Kirk Herbstreit]] (analyst), [[Holly Rowe]] (sideline reporter), and [[Marty Smith (reporter)|Marty Smith]] (sideline reporter)
+|reference=[https://ohiostatebuckeyes.com/sports/football/stats/2024-25/tennessee/boxscore/21013 Box score], [https://www.espn.com/college-football/recap/_/gameId/401677177 Recap]
+|scoring=
+;First quarter
+* (12:46) OSU – Jeremiah Smith 37-yard pass from Will Howard, Jayden Fielding kick (''Drive: 5 plays, 75 yards, 2:14; '''Ohio State 7–0''''')
+* (8:09) OSU – Quinshon Judkins 1-yard run, Jayden Fielding kick (''Drive: 5 plays, 68 yards, 2:39; '''Ohio State 14–0''''')
+* (3:27) OSU – TreVeyon Henderson 29-yard run, Jayden Fielding kick (''Drive: 7 plays, 58 yards, 3:22; '''Ohio State 21–0''''')
+;Second quarter
+* (6:39) TENN – Max Gilbert 36-yard field goal (''Drive: 9 plays, 62 yards, 3:23; '''Ohio State 21–3''''')
+* (0:20) TENN – [[Nico Iamaleava]] 2-yard run, Max Gilbert kick (''Drive: 16 plays, 79 yards, 4:03; '''Ohio State 21–10''''')
+;Third quarter
+* (9:16) OSU – Jeremiah Smith 22-yard pass from Will Howard, Jayden Fielding kick (''Drive: 6 plays, 65 yards, 3:14; '''Ohio State 28–10''''')
+* (1:18) OSU – Quinshon Judkins 1-yard run, Jayden Fielding kick (''Drive: 9 plays, 81 yards, 4:46; '''Ohio State 35–10''''')
+;Fourth quarter
+* (10:53) OSU – TreVeyon Henderson 24-yard run, Jayden Fielding kick (''Drive: 5 plays, 39 yards, 2:26; '''Ohio State 42–10''''')
+* (1:56) TENN – Nico Iamaleava 2-yard run, Max Gilbert kick (''Drive: 9 plays, 73 yards, 3:19; '''Ohio State 42–17''''')
+}}
+This game marked the first time a Buckeyes game would air on ABC since [[2022 Ohio State Buckeyes football team|2022]].<ref name="t134">{{cite web | title=Ohio State, Tennessee Set for First-Ever CFP Game in Ohio Stadium | website=Ohio State Buckeyes Athletics | date=2024-12-16 | url=https://ohiostatebuckeyes.com/news/2024/12/16/football-ohio-state-tennessee-set-for-first-ever-cfp-game-in-ohio-stadium | access-date=2025-01-02}}</ref>
+{| class="wikitable" style="float:left"
+! Statistics !! style="background-color:white;color:black;box-shadow: inset 2px 2px 0 #FF8200, inset -2px -2px 0 #FF8200;text-align:center"|TENN!!style="{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|OSU
+|-
+| First downs || 17 || 24
+|-
+| Plays–yards || 70–256 || 64–473
+|-
+| Rushes–yards || 39–152 || 33–156
+|-
+| Passing yards || 104 || 317
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 14–31–0 || 25–31–1
+|-
+| Time of possession || 27:10 || 32:50
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="background-color:white;color:black;box-shadow: inset 2px 2px 0 #FF8200, inset -2px -2px 0 #FF8200;text-align:center| Tennessee
+| Passing
+| [[Nico Iamaleava]]
+| 14/31, 104 yards
+|-
+| Rushing
+| [[Peyton Lewis]]
+| 10 carries, 77 yards
+|-
+| Receiving
+| [[Bru McCoy]]
+| 4 receptions, 40 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}| Ohio State
+| Passing
+| Will Howard
+| 24/29, 311 yards, 2 TD, 1 INT
+|-
+| Rushing
+| TreVeyon Henderson
+| 10 carries, 80 yards, 2 TD
+|-
+| Receiving
+| Jeremiah Smith
+| 6 receptions, 103 yards, 2 TD
+|}
+{{Clear}}
+
+===vs. No. 1 Oregon (Rose Bowl / CFP Quarterfinal)===
+{{see also|2024 Oregon Ducks football team|2025 Rose Bowl|2024–25 College Football Playoff#Quarterfinals|label 3=2024–25 College Football Playoff}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Ohio State Buckeyes|color=black}};text-align:center;
+|state=autocollapse
+|title=2025 Rose Bowl<br>No. 6 Ohio State Buckeyes (11–2) vs. No. 1 Oregon Ducks (13–0) – Game summary
+|date={{tooltip|January 1, 2025|Wednesday}}
+|time=5:00 p.m. [[Eastern Time Zone|EST]]
+|road='''No. 6 Buckeyes'''
+|R1=14 |R2=20 |R3=7 |R4=0
+|home=No. 1 Ducks
+|H1=0 |H2=8 |H3=7 |H4=6
+|stadium=[[Rose Bowl (stadium)|Rose Bowl]] • [[Pasadena, California]]
+|attendance=90,732
+|weather=Sunny • '''Temperature''': {{convert|70|F|C}} • '''Wind''': N at {{convert|6|mph|km/h}}
+|referee=Adam Savoie
+|TV=ESPN
+|TVAnnouncers=Chris Fowler (play-by-play), Kirk Herbstreit (analyst), Holly Rowe (sideline reporter), and Stormy Buonantony (sideline reporter)
+|reference=[https://ohiostatebuckeyes.com/sports/football/stats/2024-25/oregon/boxscore/21028 Box score], [https://www.espn.com/college-football/recap/_/gameId/401677183 Recap]
+|scoring=
+;First quarter
+* (14:00) OSU – Jeremiah Smith 45-yard pass from Will Howard, Jayden Fielding kick (''Drive: 3 plays, 75 yards, 1:00; '''Ohio State 7–0''''')
+* (7:31) OSU – Emeka Egbuka 42-yard pass from Will Howard, Jayden Fielding kick (''Drive: 3 plays, 53 yards, 1:05; '''Ohio State 14–0''''')
+;Second quarter
+* (14:50) OSU – Jayden Fielding 46-yard field goal (''Drive: 10 plays, 63 yards, 3:53; '''Ohio State 17–0''''')
+* (10:28) OSU – Jeremiah Smith 43-yard pass from Will Howard, Jayden Fielding kick (''Drive: 2 plays, 48 yards, 0:43; '''Ohio State 24–0''''')
+* (8:47) OSU – TreVeyon Henderson 66-yard run, Jayden Fielding kick (''Drive: 1 play, 66 yards, 0:10; '''Ohio State 31–0''''')
+* (2:59) OSU – Jayden Fielding 36-yard field goal (''Drive: 10 plays, 43 yards, 4:50; '''Ohio State 34–0''''')
+* (0:00) ORE – [[Traeshon Holden]] 5-yard pass from Dillon Gabriel, [[Justius Lowe]] pass from Dillon Gabriel (''Drive: 10 plays, 75 yards, 2:59; '''Ohio State 34–8''''')
+;Third quarter
+* (8:55) ORE – [[Noah Whittington]] 2-yard run, Atticus Sappington kick (''Drive: 11 plays, 75 yards, 6:05; '''Ohio State 34–15''''')
+* (2:19) OSU – TreVeyon Henderson 8-yard run, Jayden Fielding kick (''Drive: 6 plays, 56 yards, 3:16; '''Ohio State 41–15''''')
+;Fourth quarter
+* (10:00) ORE – Traeshon Holden 27-yard pass from Dillon Gabriel, two-point run failed (''Drive: 10 plays, 51 yards, 3:36; '''Ohio State 41–21''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Ohio State Buckeyes|color=black}}"|OSU!!style="{{CollegePrimaryStyle|Oregon Ducks}}"|ORE
+|-
+| First downs || 20 || 15
+|-
+| Plays–yards || 57–500 || 70–276
+|-
+| Rushes–yards || 31–181 || 28– -23
+|-
+| Passing yards || 319 || 299
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 17–26–0 || 29–42–0
+|-
+| Time of possession || 29:05 || 30:55
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Ohio State Buckeyes|color=black}}| Ohio State
+| Passing
+| Will Howard
+| 17/26, 319 yards, 3 TD
+|-
+| Rushing
+| TreVeyon Henderson
+| 8 carries, 94 yards, 2 TD
+|-
+| Receiving
+| Jeremiah Smith
+| 7 receptions, 187 yards, 2 TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Oregon Ducks}}| Oregon
+| Passing
+| Dillon Gabriel
+| 29/41, 299 yards, 2 TD
+|-
+| Rushing
+| Jordan James
+| 7 carries, 14 yards
+|-
+| Receiving
+| [[Traeshon Holden]]
+| 7 receptions, 116 yards, 2 TD
+|}
+{{Clear}}
+
+===vs. No. 3 Texas (Cotton Bowl Classic / CFP Semifinal)===
+{{see also|2024 Texas Longhorns football team|2025 Cotton Bowl Classic (January)|2024–25 College Football Playoff#Semifinals|label 3=2024–25 College Football Playoff}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Ohio State Buckeyes|color=black}};text-align:center;
+|state=autocollapse
+|title=2025 Cotton Bowl Classic (January)<br>No. 6 Ohio State Buckeyes (12–2) vs. No. 3 Texas Longhorns (13–2) – Game summary
+|date={{tooltip|January 10, 2025|Friday}}
+|time=7:30 p.m. [[Eastern Time Zone|EST]]
+|road='''No. 6 Buckeyes'''
+|R1=7 |R2=7 |R3=0 |R4=14
+|home=No. 3 Longhorns
+|H1=0 |H2=7 |H3=7 |H4=0
+|stadium=[[AT&T Stadium]] • [[Arlington, Texas]]
+|attendance=74,527
+|weather=None (indoor stadium)
+|referee=Jerry Magallanes
+|TV=ESPN
+|TVAnnouncers=Chris Fowler (play-by-play), Kirk Herbstreit (analyst), [[Laura Rutledge]] (sideline reporter), and Holly Rowe (sideline reporter)
+|reference=[https://ohiostatebuckeyes.com/sports/football/stats/2024-25/texas/boxscore/21029 Box score], [https://www.espn.com/college-football/recap/_/gameId/401677191 Recap]
+|scoring=
+;First quarter
+* (7:24) OSU – Quinshon Judkins 9-yard run, Jayden Fielding kick (''Drive: 10 plays, 64 yards, 4:18; '''Ohio State 7–0''''')
+;Second quarter
+* (0:29) TEX – [[Jaydon Blue]] 18-yard pass from [[Quinn Ewers]], Will Stone kick (''Drive: 7 plays, 59 yards, 1:22; '''Tied 7–7''''')
+* (0:13) OSU – TreVeyon Henderson 75-yard pass from Will Howard, Jayden Fielding kick (''Drive: 1 play, 75 yards, 0:16; '''Ohio State 14–7''''')
+;Third quarter
+* (3:12) TEX – Jaydon Blue 26-yard pass from Quinn Ewers, Will Stone kick (''Drive: 12 plays, 67 yards, 5:18; '''Tied 14–14''''')
+;Fourth quarter
+* (7:02) OSU – Quinshon Judkins 1-yard run, Jayden Fielding kick (''Drive: 13 plays, 88 yards, 7:45; '''Ohio State 21–14''''')
+* (2:13) OSU – Jack Sawyer 83-yard fumble return, Jayden Fielding kick ('''''Ohio State 28–14''''') 
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Ohio State Buckeyes|color=black}}"|OSU!!style="{{CollegePrimaryStyle|Texas Longhorns}}"|TEX
+|-
+| First downs || 18 || 21
+|-
+| Plays–yards || 57–370 || 68–341
+|-
+| Rushes–yards || 24–81 || 29–58
+|-
+| Passing yards || 289 || 283
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 24–33–1 || 23–39–1
+|-
+| Time of possession || 31:38 || 28:22
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Ohio State Buckeyes|color=black}}| Ohio State
+| Passing
+| Will Howard
+| 24/33, 289 yards, 1 TD, 1 INT
+|-
+| Rushing
+| TreVeyon Henderson
+| 6 carries, 42 yards
+|-
+| Receiving
+| Carnell Tate
+| 7 receptions, 87 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Texas Longhorns}}| Texas
+| Passing
+| [[Quinn Ewers]]
+| 23/39, 283 yards, 2 TD, 1 INT
+|-
+| Rushing
+| [[Quintrevion Wisner]]
+| 17 carries, 46 yards
+|-
+| Receiving
+| [[Jaydon Blue]]
+| 5 receptions, 59 yards, 2 TD
+|}
+{{Clear}}
+
+===vs. No. 5 Notre Dame (CFP National Championship Game)===
+{{see also|2024 Notre Dame Fighting Irish football team|2025 College Football Playoff National Championship|2024–25 College Football Playoff#Championship|label 3=2024–25 College Football Playoff}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Ohio State Buckeyes|color=black}};text-align:center;
+|state=autocollapse
+|title=2025 College Football Playoff National Championship<br>No. 6 Ohio State Buckeyes (13–2) vs. No. 5 Notre Dame Fighting Irish (14–1) – Game summary
+|date={{tooltip|January 20, 2025|Monday}}
+|time=7:30 p.m. [[Eastern Time Zone|EST]]
+|road='''No. 6 Buckeyes'''
+|R1=0 |R2=21 |R3=10 |R4=3
+|home=No. 5 Fighting Irish
+|H1=7 |H2=0 |H3=8 |H4=8
+|stadium=[[Mercedes-Benz Stadium]] • [[Atlanta, Georgia]]
+|attendance=77,660
+|weather=None (indoor stadium)
+|referee=Steve Marlowe
+|TV=ESPN
+|TVAnnouncers=Chris Fowler (play-by-play), Kirk Herbstreit (analyst), Holly Rowe (sideline reporter), and [[Molly McGrath]] (sideline reporter)
+|reference=[https://ohiostatebuckeyes.com/sports/football/stats/2024-25/notre-dame/boxscore/21091 Box score], [https://www.espn.com/college-football/recap/_/gameId/401677192 Recap]
+|scoring=
+;First quarter
+* (5:15) ND – [[Riley Leonard]] 1-yard run, Mitch Jeter kick (''Drive: 18 plays, 75 yards, 9:45; '''Notre Dame 7–0''''')
+;Second quarter
+* (14:10) OSU – Jeremiah Smith 8-yard pass from Will Howard, Jayden Fielding kick (''Drive: 11 plays, 75 yards, 6:05; '''Tied 7–7''''')
+* (6:15) OSU – Quinshon Judkins 9-yard run, Jayden Fielding kick (''Drive: 10 plays, 76 yards, 6:06; '''Ohio State 14–7''''')
+* (0:27) OSU – Quinshon Judkins 6-yard pass from Will Howard, Jayden Fielding kick (''Drive: 12 plays, 80 yards, 4:26; '''Ohio State 21–7''''')
+;Third quarter
+* (12:46) OSU – Quinshon Judkins 1-yard run, Jayden Fielding kick (''Drive: 5 plays, 75 yards, 2:14; '''Ohio State 28–7''''')
+* (7:52) OSU – Jayden Fielding 46-yard field goal (''Drive: 6 plays, 5 yards, 3:26; '''Ohio State 31–7''''')
+* (3:03) ND – [[Jaden Greathouse]] 34-yard pass from Riley Leonard, [[Jeremiyah Love]] pass from Riley Leonard (''Drive: 10 plays, 75 yards, 4:49; '''Ohio State 31–15''''')
+;Fourth quarter
+* (4:15) ND – Jaden Greathouse 30-yard pass from Riley Leonard, [[Beaux Collins]] pass from [[Jordan Faison (American football)|Jordan Faison]] (''Drive: 6 plays, 80 yards, 2:10; '''Ohio State 31–23''''')
+* (0:26) OSU – Jayden Fielding 33-yard field goal (''Drive: 9 plays, 61 yards, 3:44; '''Ohio State 34–23''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Ohio State Buckeyes|color=black}}"|OSU!!style="{{CollegePrimaryStyle|Notre Dame Fighting Irish}}"|ND
+|-
+| First downs || 22 || 19
+|-
+| Plays–yards || 62–445 || 58–308
+|-
+| Rushes–yards || 41–214 || 26–53
+|-
+| Passing yards || 231 || 255
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 17–21–0 || 22–32–0
+|-
+| Time of possession || 32:25 || 27:35
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Ohio State Buckeyes|color=black}}|Ohio State 
+| Passing
+| Will Howard
+| 17/21, 231 yards, 2 TD
+|-
+| Rushing
+| Quinshon Judkins
+| 11 carries, 100 yards, 2 TD
+|-
+| Receiving
+| Jeremiah Smith
+| 5 receptions, 88 yards, 1 TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Notre Dame Fighting Irish}}|Notre Dame 
+| Passing
+| [[Riley Leonard]]
+| 22/31, 255 yards, 2 TD
+|-
+| Rushing
+| Riley Leonard
+| 17 carries, 40 yards, 1 TD
+|-
+| Receiving
+| [[Jaden Greathouse]]
+| 6 receptions, 128 yards, 2 TD
+|}
+{{Clear}}
+
+==Personnel==
+===Roster===
+{{American football roster/Header|year=2024|team=Ohio State Buckeyes|teamcolors=y
+|offensive_players=
+{{American football roster/Player|num=1|class=Jr|first=Quinshon|last=Judkins|pos=RB|link=y}}
+{{American football roster/Player|num=2|class=GS|first=Emeka|last=Egbuka|pos=WR|link=y|note=C}}
+{{American football roster/Player|num=3|class=So|first=Lincoln|last=Kienholz|pos=QB|link=y}}
+{{American football roster/Player|num=4|class=Fr|first=Jeremiah|last=Smith|pos=WR|link=y|dab=Jeremiah Smith (American football)}}
+{{American football roster/Player|num=5|class=Fr|first=Mylan|last=Graham|pos=WR|link=y}}
+{{American football roster/Player|num=9|class=Sr|first=Jayden|last=Ballard|pos=WR}}
+{{American football roster/Player|num=10|class=Fr|first=Julian|last=Sayin|pos=QB|link=y}}
+{{American football roster/Player|num=11|class=So|first=Brandon|last=Inniss|pos=WR|link=y}}
+{{American football roster/Player|num=12|class=Fr|first=Air|last=Noland|pos=QB|link=y}}
+{{American football roster/Player|num=13|class=So|first=Bryson|last=Rodgers|pos=WR}}
+{{American football roster/Player|num=14|class=Jr|first=Kojo|last=Antwi|pos=WR}}
+{{American football roster/Player|num=15|class=So|first=Jelani|last=Thurman|pos=TE|link=y}}
+{{American football roster/Player|num=16|class=Jr|first=Mason|last=Maggs|pos=QB}}
+{{American football roster/Player|num=17|class=So|first=Carnell|last=Tate|pos=WR|link=y}}
+{{American football roster/Player|num=18|class=GS|first=Will|last=Howard|pos=QB|link=y|dab=Will Howard (American football)}}
+{{American football roster/Player|num=19|class=Sr|first=Chad|last=Ray|pos=QB}}
+{{American football roster/Player|num=20|class=Fr|first=James|last=Peoples|pos=RB|link=y|dab=James Peoples (American football)}}
+{{American football roster/Player|num=23|class=So|first=Nolan|last=Baudo|pos=WR}}
+{{American football roster/Player|num=24|class=Fr|first=Sam|last=Williams-Dixon|pos=RB}}
+{{American football roster/Player|num=26|class=Jr|first=Chase|last=Brecht|pos=RB}}
+{{American football roster/Player|num=28|class=Jr|first=TC|last=Caffey|pos=RB|inj=y}}
+{{American football roster/Player|num=30|class=Fr|first=Rashid|last=SeSay|pos=RB}}
+{{American football roster/Player|num=32|class=Sr|first=TreVeyon|last=Henderson|pos=RB|link=y|note=C}}
+{{American football roster/Player|num=33|class=Jr|first=Devin|last=Brown|pos=QB|link=y|dab=Devin Brown (American football)}}
+{{American football roster/Player|num=34|class=So|first=Brennen|last=Schramm|pos=WR}}
+{{American football roster/Player|num=46|class=Sr|first=Jace|last=Middleton|pos=TE}}
+{{American football roster/Player|num=49|class=Sr|first=Patrick|last=Gurd|pos=TE}}
+{{American football roster/Player|num=51|class=So|first=Luke|last=Montgomery|pos=OL|link=y|dab=Luke Montgomery (American football)}}
+{{American football roster/Player|num=54|class=Sr|first=Toby|last=Wilson|pos=OL}}
+{{American football roster/Player|num=56|class=GS|first=Seth|last=McLaughlin|pos=OL|link=y|inj=y}}
+{{American football roster/Player|num=58|class=Fr|first=Gabe|last=VanSickle|pos=OL}}
+{{American football roster/Player|num=62|class=So|first=Joshua|last=Padilla|pos=OL}}
+{{American football roster/Player|num=63|class=Jr|first=Julian|last=Goines-Jackson|pos=OL}}
+{{American football roster/Player|num=64|class=Fr|first=Simon|last=Lorentz|pos=OL}}
+{{American football roster/Player|num=65|class=Sr|first=Zen|last=Michalski|pos=OL|link=y}}
+{{American football roster/Player|num=67|class=So|first=Austin|last=Siereveld|pos=OL|link=y}}
+{{American football roster/Player|num=68|class=Jr|first=George|last=Fitzpatrick|pos=OL}}
+{{American football roster/Player|num=69|class=Fr|first=Ian|last=Moore|pos=OL|link=y|dab=Ian Moore (American football)}}
+{{American football roster/Player|num=70|class=Sr|first=Josh|last=Fryar|pos=OL|link=y}}
+{{American football roster/Player|num=71|class=Sr|first=Josh|last=Simmons|pos=OL|link=y|inj=y}}
+{{American football roster/Player|num=72|class=Fr|first=Deontae|last=Armstrong|pos=OL}}
+{{American football roster/Player|num=73|class=Fr|first=Devontae|last=Armstrong|pos=OL}}
+{{American football roster/Player|num=74|class=Sr|first=Donovan|last=Jackson|pos=OL|link=y}}
+{{American football roster/Player|num=75|class=Jr|first=Carson|last=Hinzman|pos=OL|link=y}}
+{{American football roster/Player|num=76|class=So|first=Miles|last=Walker|pos=OL}}
+{{American football roster/Player|num=77|class=Jr|first=Tegra|last=Tshabola|pos=OL|link=y}}
+{{American football roster/Player|num=80|class=Jr|first=Shawn|last=Lodge|pos=WR}}
+{{American football roster/Player|num=81|class=Fr|first=Damarion|last=Witten|pos=WR}}
+{{American football roster/Player|num=82|class=Jr|first=David|last=Adolph|pos=WR}}
+{{American football roster/Player|num=83|class=Sr|first=Joop|last=Mitchell|pos=WR}}
+{{American football roster/Player|num=84|class=Fr|first=Dorian|last=Williams|pos=WR}}
+{{American football roster/Player|num=85|class=Jr|first=Bennett|last=Christian|pos=TE}}
+{{American football roster/Player|num=86|class=Fr|first=Maxence|last=LeBlanc|pos=TE}}
+{{American football roster/Player|num=87|class=Sr|first=Reis|last=Stocksdale|pos=WR}}
+{{American football roster/Player|num=88|class=GS|first=Gee|last=Scott Jr.|pos=TE|link=y}}
+{{American football roster/Player|num=89|class=Sr|first=Zak|last=Herbstreit|pos=TE}}
+{{American football roster/Player|num=89|class=Sr|first=Will|last=Kacmarek|pos=TE|link=y}}
+|defensive_players=
+{{American football roster/Player|num=0|class=GS|first=Cody|last=Simon|pos=LB|link=y|note=C}}
+{{American football roster/Player|num=1|class=Jr|first=Davison|last=Igbinosun|pos=CB|link=y}}
+{{American football roster/Player|num=2|class=So|first=Caleb|last=Downs|pos=S|link=y}}
+{{American football roster/Player|num=3|class=Sr|first=Lorenzo|last=Styles Jr.|pos=S|link=y}}
+{{American football roster/Player|num=5|class=Fr|first=Aaron|last=Scott Jr.|pos=CB}}
+{{American football roster/Player|num=6|class=Jr|first=Sonny|last=Styles|pos=LB|link=y}}
+{{American football roster/Player|num=7|class=Sr|first=Jordan|last=Hancock|pos=CB|link=y}}
+{{American football roster/Player|num=8|class=Sr|first=Lathan|last=Ransom|pos=S|link=y}}
+{{American football roster/Player|num=9|class=So|first=Malik|last=Hartford|pos=S|link=y}}
+{{American football roster/Player|num=10|class=Sr|first=Denzel|last=Burke|pos=CB|link=y}}
+{{American football roster/Player|num=11|class=Jr|first=C. J.|last=Hicks|pos=LB|link=y}}
+{{American football roster/Player|num=12|class=Fr|first=Bryce|last=West|pos=CB|link=y}}
+{{American football roster/Player|num=13|class=Fr|first=Miles|last=Lockhart|pos=CB}}
+{{American football roster/Player|num=16|class=Jr|first=Keenan|last=Nelson Jr.|pos=DB}}
+{{American football roster/Player|num=17|class=Sr|first=Mitchell|last=Melton|pos=LB|link=y|dab=Mitchell Melton (American football)}}
+{{American football roster/Player|num=18|class=Fr|first=Jaylen|last=McClain|pos=S|link=y}}
+{{American football roster/Player|num=20|class=So|first=Arvell|last=Reese|pos=LB|link=y}}
+{{American football roster/Player|num=21|class=So|first=Jayden|last=Bonsu|pos=S}}
+{{American football roster/Player|num=22|class=So|first=Calvin|last=Simpson-Hunt|pos=CB}}
+{{American football roster/Player|num=23|class=Fr|first=Garrett|last=Stover|pos=LB}}
+{{American football roster/Player|num=24|class=So|first=Jermaine|last=Mathews Jr.|pos=CB|link=y}}
+{{American football roster/Player|num=26|class=Fr|first=Payton|last=Pierce|pos=LB|link=y}}
+{{American football roster/Player|num=28|class=Fr|first=Leroy|last=Roker III|pos=S}}
+{{American football roster/Player|num=29|class=So|first=Glorien|last=Gough|pos=DB}}
+{{American football roster/Player|num=32|class=Jr|first=Brenten "Inky"|last=Jones|pos=S}}
+{{American football roster/Player|num=33|class=Sr|first=Jack|last=Sawyer|pos=DE|link=y|note=C}}
+{{American football roster/Player|num=34|class=Fr|first=Buakri|last=Miles Jr.|pos=CB}}
+{{American football roster/Player|num=36|class=Jr|first=Gabe|last=Powers|pos=LB}}
+{{American football roster/Player|num=37|class=Fr|first=Zach|last=Hayes|pos=LB}}
+{{American football roster/Player|num=38|class=Fr|first=Eli|last=Riggs|pos=LB}}
+{{American football roster/Player|num=39|class=GS|first=Joey|last=Velazquez|pos=LB}}
+{{American football roster/Player|num=43|class=Jr|first=Dianté|last=Griffin|pos=CB}}
+{{American football roster/Player|num=44|class=Sr|first=JT|last=Tuimoloau|pos=DE|link=y}}
+{{American football roster/Player|num=46|class=So|first=Ryan|last=Rudzinski|pos=S}}
+{{American football roster/Player|num=50|class=So|first=Alec|last=DelSignore|pos=LB}}
+{{American football roster/Player|num=52|class=So|first=Joshua|last=Mickens|pos=DE}}
+{{American football roster/Player|num=53|class=So|first=Will|last=Smith Jr.|pos=DL}}
+{{American football roster/Player|num=55|class=Fr|first=Dominic|last=Kirks|pos=DE}}
+{{American football roster/Player|num=57|class=Sr|first=Jalen|last=Pace|pos=LB}}
+{{American football roster/Player|num=58|class=Sr|first=Ty|last=Hamilton|pos=DT|link=y}}
+{{American football roster/Player|num=59|class=Fr|first=Ahmed|last=Tounkara|pos=DL}}
+{{American football roster/Player|num=60|class=Sr|first=Cade|last=Casto|pos=DL}}
+{{American football roster/Player|num=62|class=Sr|first=Bryce|last=Prater|pos=DL}}
+{{American football roster/Player|num=66|class=Fr|first=Nate|last=Riegle|pos=LB}}
+{{American football roster/Player|num=90|class=Fr|first=Eric|last=Mensah|pos=DL}}
+{{American football roster/Player|num=91|class=Sr|first=Tyleik|last=Williams|pos=DT|link=y}}
+{{American football roster/Player|num=92|class=Jr|first=Caden|last=Curry|pos=DE|link=y}}
+{{American football roster/Player|num=93|class=Jr|first=Hero|last=Kanu|pos=DT|link=y}}
+{{American football roster/Player|num=94|class=So|first=Jason|last=Moore|pos=DL}}
+{{American football roster/Player|num=95|class=Sr|first=Tywone|last=Malone Jr.|pos=DT|link=y}}
+{{American football roster/Player|num=96|class=Fr|first=Eddrick|last=Houston|pos=DE|link=y}}
+{{American football roster/Player|num=97|class=Jr|first=Kenyatta|last=Jackson Jr.|pos=DE|link=y|dab=Kenyatta Jackson}}
+{{American football roster/Player|num=98|class=So|first=Kayden|last=McDonald|pos=DL|link=y}}
+|special_teams_players=
+{{American football roster/Player|num=19|class=Fr|first=Nick|last=McLarty|pos=P}}
+{{American football roster/Player|num=35|class=Jr|first=Anthony|last=Venneri|pos=P}}
+{{American football roster/Player|num=38|class=Jr|first=Jayden|last=Fielding|pos=K|link=y}}
+{{American football roster/Player|num=39|class=Sr|first=Hadi|last=Jawad|pos=P}}
+{{American football roster/Player|num=41|class=Fr|first=Morrow|last=Evans|pos=LS}}
+{{American football roster/Player|num=42|class=So|first=Joe|last=McGuire|pos=P}}
+{{American football roster/Player|num=43|class=Sr|first=John|last=Ferlmann|pos=LS}}
+{{American football roster/Player|num=48|class=Sr|first=Max|last=Lomonico|pos=LS}}
+{{American football roster/Player|num=95|class=Sr|first=Casey|last=Magyar|pos=K}}
+{{American football roster/Player|num=96|class=Sr|first=Collin|last=Johnson|pos=LS}}
+{{American football roster/Player|num=98|class=Sr|first=Austin|last=Snyder|pos=K}}
+}}
+{{American football roster/Footer|roster_url=https://ohiostatebuckeyes.com/sports/football/roster|accessdate=July 18, 2024
+|head_coach=
+* [[Ryan Day]]
+|asst_coach=
+* [[Chip Kelly]] – ''Offensive coordinator/quarterbacks''
+* [[Jim Knowles (American football)|Jim Knowles]] – ''Defensive coordinator''
+* [[Keenan Bailey]] – ''Tight ends''
+* [[Justin Frye]] – ''Run game coordinator/offensive line''
+* [[Matt Guerrieri]] – ''Safeties''
+* [[Brian Hartline]] – ''Co-offensive coordinator/wide receivers''
+* [[Larry Johnson (American football coach)|Larry Johnson]] – ''Associate head coach/defensive line''
+* [[James Laurinaitis]] – ''Linebackers''
+* [[Carlos Locklyn]] – ''Running backs''
+* [[Tim Walton (American football)|Tim Walton]] – ''Assistant head coach/secondary/cornerbacks''
+* [[Mickey Marotti]] – ''Associate AD/director of football sport performance''
+* Brent Zdebski – ''Quality control - defense''
+* [[Rob Keys]] – ''Quality control - kicking''
+* Sam McGrath – ''Quality control - defense''
+* Joe Lyberger – ''Quality control - defense''
+* [[Tim Drevno]] – ''Quality control - offense''
+* LaAllan Clark – ''Graduate assistant - defense''
+* Mike Sollenne – ''Graduate assistant - offense''
+* Sean Binckes – ''Graduate assistant - offense''
+* [[Michael Hunter (American football)|Michael Hunter]] – ''Graduate assistant - defense''
+* [[Riley Larkin]] – ''Program assistant - offense''
+* Gunner Daniel – ''Program assistant - special teams''
+* Devin Jordan – ''Program assistant - offense''
+* Gerren DuHart – ''Program assistant - defense''
+* Joshua Chorba – ''Program assistant - defense''
+* [[Tony Johnson (wide receiver)|Tony Johnson]] – ''Senior advisor/analyst''
+}}
+
+===Depth chart===
+{{CFB Team Depth Chart
+| OScheme         = Spread Option
+| DScheme         = 4-2
+| SpecialTeams    = Yes
+| KeyReserves     = Yes
+| 3Deep           = Yes
+| QB_Starter      = 18 [[Will Howard (American football)|Will Howard]]
+| QB_Backup       = 33 [[Devin Brown (American football)|Devin Brown]]
+| QB_Third        = 10 [[Julian Sayin]]
+| RB1_Starter     = 1 [[Quinshon Judkins]]
+| RB1_Backup      = 32 [[TreVeyon Henderson]]
+| RB1_Third       = 20 [[James Peoples (American football)|James Peoples]]
+| WR1_Starter     = 4 [[Jeremiah Smith (American football)|Jeremiah Smith]]
+| WR1_Backup      = 9 Jayden Ballard
+| WR1_Third       = 14 Kojo Antwi
+| WR2_Starter     = 17 [[Carnell Tate]]
+| WR2_Backup      = 13 Bryson Rodgers
+| WR2_Third       = 5 [[Mylan Graham]]
+| WR3_Starter     = 2 [[Emeka Egbuka]]
+| WR3_Backup      = 11 [[Brandon Inniss]]
+| WR3_Third       = 82 David Adolph
+| TE1_Starter     = 88 [[Gee Scott Jr.]]
+| TE1_Backup      = 89 [[Will Kacmarek]]
+| TE1_Third       = 85 Bennett Christian
+| LT_Starter      = 74 [[Donovan Jackson]]
+| LT_Backup       = 65 [[Zen Michalski]]
+| LT_Third        = 72 Deontae Armstrong
+| LG_Starter      = 67 [[Austin Siereveld]]
+| LG_Backup       = 51 [[Luke Montgomery (American football)|Luke Montgomery]]
+| LG_Third        = —
+| C_Starter       = 75 [[Carson Hinzman]]
+| C_Backup        = 62 Joshua Padilla
+| C_Third         = —
+| RG_Starter      = 77 [[Tegra Tshabola]]
+| RG_Backup       = 54 Toby Wilson
+| RG_Third        = 58 Gabe VanSickle
+| RT_Starter      = 70 [[Josh Fryar]]
+| RT_Backup       = 68 George Fitzpatrick
+| RT_Third        = 69 [[Ian Moore (American football)|Ian Moore]]
+| WLB_Starter     = 6 [[Sonny Styles]]
+| WLB_Backup      = 11 [[C. J. Hicks]]
+| WLB_Third       = 26 [[Payton Pierce]]
+| SLB_Starter     = 0 [[Cody Simon]]
+| SLB_Backup      = 20 [[Arvell Reese]]
+| SLB_Third       = 36 Gabe Powers
+| FS_Starter      = 2 [[Caleb Downs]]
+| FS_Backup       = 9 [[Malik Hartford]]
+| FS_Third        = 16 Keenan Nelson Jr.
+| SS_Starter      = 8 [[Lathan Ransom]]
+| SS_Backup       = 21 Jayden Bonsu
+| SS_Third        = 18 [[Jaylen McClain]]
+| S_Starter       = 7 [[Jordan Hancock]]
+| S_Backup        = 3 [[Lorenzo Styles Jr.]]
+| S_Third         = 13 Miles Lockhart
+| DB1_Starter     = 1 [[Davison Igbinosun]]
+| DB1_Backup      = 24 [[Jermaine Mathews Jr.]]
+| DB1_Third       = 12 Bryce West
+| DB2_Starter     = 10 [[Denzel Burke]]
+| DB2_Backup      = 5 Aaron Scott Jr.
+| DB2_Third       = 22 Calvin Simpson-Hunt
+| RDE_Starter     = 44 [[JT Tuimoloau]]
+| RDE_Backup      = 97 [[Kenyatta Jackson|Kenyatta Jackson Jr.]]
+| RDE_Third       = 96 [[Eddrick Houston]]
+| RDT_Starter     = 91 [[Tyleik Williams]]
+| RDT_Backup      = 93 [[Hero Kanu]]
+| RDT_Third       = 94 Jason Moore
+| LDT_Starter     = 58 [[Ty Hamilton]]
+| LDT_Backup      = 98 [[Kayden McDonald]]
+| LDT_Third       = 95 [[Tywone Malone Jr.]]
+| LDE_Starter     = 33 [[Jack Sawyer]]
+| LDE_Backup      = 92 [[Caden Curry]]
+| LDE_Third       = 17 [[Mitchell Melton (American football)|Mitchell Melton]]
+| PK_Starter      = 38 [[Jayden Fielding]]
+| PK_Backup       = 98 Austin Snyder
+| P_Starter       = 42 Joe McGuire
+| P_Backup        = 19 Nick McLarty
+| Kick_Returner   = 9 Jayden Ballard
+| Punt_Returner   = 11 [[Brandon Inniss]]
+| Long_Snapper    = 43 John Ferlmann
+| Holder          = 42 Joe McGuire
+| Key_Reserve_1   = '''Out (season)'''<br>'''[[Running back|RB]]''' 28 TC Caffey {{injured}}<br>'''[[Center (gridiron football)|C]]''' 56 [[Seth McLaughlin]] {{injured}}<br>'''[[Tackle (gridiron football position)|LT]]''' 71 [[Josh Simmons]] {{injured}}
+| Key_Reserve_2   = '''[[Quarterback|QB]]''' 3 [[Lincoln Kienholz]]
+| Key_Reserve_3   = '''[[Quarterback|QB]]''' 12 [[Air Noland]]
+| Key_Reserve_4   = '''[[Running back|RB]]''' 24 Sam Williams-Dixon
+| Key_Reserve_5   = '''[[Tight end|TE]]''' 15 Jelani Thurman
+| Key_Reserve_6   = '''[[Defensive tackle|DT]]''' 53 Will Smith Jr.
+| Key_Reserve_7   = '''[[Defensive end|DE]]''' 52 Joshua Mickens
+| Key_Reserve_8   = '''[[Linebacker#Strongside linebacker|SLB]]''' 23 Garrett Stover
+| ColWith         = 85
+| FontSize        = 80
+}}
+{{small|As of January 20, 2025.}}<!--MAKE SURE TO LEAVE EDIT DATE AFTER EDITING THE DEPTH CHART-->
+{{small|[https://www.ourlads.com/ncaa-football-depth-charts/depth-chart/ohio-state/91533 Depth chart]}}
+
+==Statistics==
+===Team===
+{|-
+| valign="top" |
+{| class="wikitable" style="text-align:center; style="white-space:nowrap;"
+! !! Ohio State !! Opp
+|-
+| &nbsp;&nbsp;Points per game || 35.7 || 12.9
+|-
+| Total || 571 || 206
+|-
+| First downs || 332 || 241
+|-
+| &nbsp;&nbsp;Rushing || 135 || 97
+|-
+| &nbsp;&nbsp;Passing || 183 || 117
+|-
+| &nbsp;&nbsp;Penalty || 14 || 27
+|-
+| Rushing yards || 2,662 || 1,402
+|-
+| &nbsp;&nbsp;Avg per rush || 5.0 || 2.6
+|-
+| &nbsp;&nbsp;Avg per game || 166.4 || 87.6
+|-
+| &nbsp;&nbsp;Rushing touchdowns || 34 || 13
+|-
+| Passing yards || 4,208 || 2,672
+|-
+| &nbsp;&nbsp;Att-Comp-Int || 455-325-10 || 442-267-10
+|-
+| &nbsp;&nbsp;Avg per pass || 9.3 || 6.1
+|-
+| &nbsp;&nbsp;Avg per game || 263.0 || 167.0
+|-
+| &nbsp;&nbsp;Passing touchdowns || 37 || 10
+|-
+| Total offense || 6,870 || 4,074
+|-
+| &nbsp;&nbsp;Avg per play || 6.9 || 4.2
+|-
+| &nbsp;&nbsp;Avg per game || 429.4 || 254.6
+|-
+| Fumbles-Lost || 15-5 || 23-9
+|-
+| Penalties-Yards || 72-653 || 58-467
+|-
+| &nbsp;&nbsp;Avg per game || 40.8 || 29.2
+|-
+| Punts-Yards || 49-2,042 || 87-3,674
+|-
+| &nbsp;&nbsp;Avg per punt || 39.0 || 38.1
+|-
+| Time of possession/Game || 30:18 || 29:42
+|-
+| 3rd down conversions || 81-186 || 80-229
+|-
+| 4th down conversions || 20-28 || 15-33
+|-
+| Sacks-Yards || 53-362 || 16-96
+|-
+| Touchdowns scored || 76 || 24
+|-
+| Field goals-Attempts || 13-17 || 12-18
+|-
+| PAT-Attempts || 76-76 || 16-16
+|}
+|}
+
+===Individual leaders===
+
+====Offense====
+{| style="width:60%; text-align:center;" class="wikitable collapsible collapsed"
+|-
+! style="text-align:center; {{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}" colspan="12"| Passing statistics
+|-
+! # !! NAME !! POS !! RAT !! CMP !! ATT !! YDS !! AVG/G !! CMP% !! TD !! INT !! LONG
+|-
+| 18 || [[Will Howard (American football)|Will Howard]] || QB || 175.3 || 309 || 423 || 4,010 || 250.6 || 73.1% || 35 || 10 || 75
+|-
+| 33 || [[Devin Brown (American football)|Devin Brown]] || QB || 119.4 || 11 || 20 || 114 || 12.7 || 55.0% || 1 || 0 || 27
+|-
+| 10 || [[Julian Sayin]] || QB || 128.0 || 5 || 12 || 84 || 21.0 || 41.7% || 1 || 0 || 55
+|}
+
+{| style="width:60%; text-align:center;" class="wikitable collapsible collapsed"
+|-
+! style="text-align:center; {{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}" colspan="10"| Rushing statistics
+|-
+! # !! NAME !! POS !! ATT !! GAIN !! AVG !! TD !! LONG !! AVG/G
+|-
+| 1 || [[Quinshon Judkins]] || RB || 194 || 1,082 || 5.5 || 14 || 86 || 66.3
+|-
+| 32 || [[TreVeyon Henderson]] || RB || 144 || 1,041 || 7.1 || 10 || 66 || 63.5
+|-
+| 18 || [[Will Howard (American football)|Will Howard]] || QB || 105 || 367 || 2.2 || 7 || 19 || 14.1
+|-
+| 20 || [[James Peoples (American football)|James Peoples]] || RB || 49 || 210 || 4.0 || 2 || 18 || 24.6
+|-
+| 24 || Sam Williams-Dixon || RB || 7 || 53 || 7.6 || 0 || 31 || 13.3
+|-
+| 4 || [[Jeremiah Smith (American football)|Jeremiah Smith]] || WR || 6 || 52 || 7.8 || 1 || 19 || 2.9
+|-
+| 2 || [[Emeka Egbuka]] || WR || 8 || 39 || 4.1 || 0 || 13 || 2.1
+|-
+| 10 || [[Julian Sayin]] || QB || 2 || 24 || 12.0 || 0 || 19 || 6.0
+|-
+| 33 || [[Devin Brown (American football)|Devin Brown]] || QB || 7 || 24 || 1.9 || 0 || 10 || 1.4
+|-
+| 16 || Mason Maggs || QB || 1 || 3 || 3.0 || 0 || 3 || 3.0
+|}
+
+{| style="width:60%; text-align:center;" class="wikitable collapsible collapsed"
+|-
+! style="text-align:center; {{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}" colspan="9"| Receiving statistics
+|-
+! # !! NAME !! POS !! CTH !! YDS !! AVG !! TD !! LONG !! AVG/G
+|-
+| 4 || [[Jeremiah Smith (American football)|Jeremiah Smith]] || WR || 76 || 1,315 || 17.3 || 15 || 70 || 82.2
+|-
+| 2 || [[Emeka Egbuka]] || WR || 81 || 1,011 || 12.5 || 10 || 68 || 63.2
+|-
+| 17 || [[Carnell Tate]] || WR || 52 || 733 || 14.1 || 4 || 40 || 48.9
+|-
+| 32 || [[TreVeyon Henderson]] || RB || 27 || 284 || 10.5 || 1 || 75 || 17.8
+|-
+| 88 || [[Gee Scott Jr.]] || TE || 27 || 253 || 9.4 || 2 || 34 || 15.8
+|-
+| 11 || [[Brandon Inniss]] || WR || 14 || 176 || 12.6 || 1 || 27 || 11.0
+|-
+| 1 || [[Quinshon Judkins]] || RB || 22 || 161 || 7.3 || 2 || 21 || 10.1
+|-
+| 89 || [[Will Kacmarek]] || TE || 8 || 86 || 10.8 || 0 || 32 || 7.2
+|-
+| 85 || Bennett Christian || TE || 2 || 61 || 30.5 || 1 || 55 || 4.1
+|-
+| 13 || Bryson Rodgers || WR || 5 || 46 || 9.2 || 0 || 12 || 3.8
+|-
+| 15 || Jelani Thurman || TE || 4 || 42 || 10.5 || 1 || 19 || 3.0
+|-
+| 9 || Jayden Ballard || WR || 2 || 18 || 9.0 || 0 || 12 || 3.0
+|-
+| 82 || David Adolph || WR || 1 || 10 || 10.0 || 0 || 10 || 0.6
+|-
+| 14 || Kojo Antwi || WR || 1 || 8 || 8.0 || 0 || 8 || 1.6
+|-
+| 49 || Patrick Gurd || TE || 1 || 6 || 6.0 || 0 || 6 || 0.4
+|-
+| 18 || [[Will Howard (American football)|Will Howard]] || QB || 1 || 0 || 0.0 || 0 || 0 || 0.0
+|-
+| 20 || [[James Peoples (American football)|James Peoples]] || RB || 1 || -2 || -2.0 || 0 || 0 || -0.3
+|}
+
+==== Defense ====
+{| style="width:90%; text-align:center;" class="wikitable collapsible collapsed"
+|-
+! style="text-align:center; {{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}" colspan="15"| Defense statistics
+|-
+! # !! NAME !! POS !! SOLO !! AST !! TOT !! TFL !! SACK !! INT !! BU !! QBH !! FR !! FF !! BLK !! SAF
+|-
+| 0 || [[Cody Simon]] || LB || 51 || 61 || 112 || 12.5 || 7.0 || 0 || 7 || 0 || 1 || 1 || 0 || 0
+|-
+| 6 || [[Sonny Styles]] || LB || 48 || 52 || 100 || 10.5 || 6.0 || 0 || 5 || 0 || 1 || 1 || 0 || 0
+|-
+| 2 || [[Caleb Downs]] || S || 48 || 33 || 81 || 7.5 || 0.5 || 2 || 6 || 1 || 0 || 0 || 0 || 0
+|-
+| 8 || [[Lathan Ransom]] || S || 46 || 30 || 76 || 9.0 || 1.0 || 1 || 2 || 1 || 3 || 1 || 0 || 0
+|-
+| 44 || [[JT Tuimoloau]] || DE || 35 || 26 || 61 || 21.5 || 12.5 || 0 || 3 || 5 || 2 || 0 || 0 || 0
+|-
+| 33 || [[Jack Sawyer]] || DE || 25 || 34 || 59 || 9.0 || 9.0 || 1 || 6 || 8 || 3 || 3 || 0 || 0
+|-
+| 58 || [[Ty Hamilton]] || DT || 14 || 37 || 51 || 6.0 || 3.5 || 0 || 0 || 1 || 1 || 1 || 0 || 0
+|-
+| 10 || [[Denzel Burke]] || CB || 37 || 11 || 48 || 3.0 || 0.0 || 2 || 2 || 0 || 0 || 0 || 0 || 0
+|-
+| 7 || [[Jordan Hancock]] || CB || 29 || 19 || 48 || 1.5 || 0.5 || 1 || 8 || 1 || 2 || 0 || 0 || 0
+|-
+| 91 || [[Tyleik Williams]] || DT || 16 || 30 || 46 || 8.0 || 2.5 || 0 || 1 || 1 || 0 || 0 || 0 || 0
+|-
+| 1 || [[Davison Igbinosun]] || CB || 30 || 15 || 45 || 2.0 || 0.0 || 2 || 9 || 0 || 0 || 1 || 0 || 0
+|-
+| 20 || [[Arvell Reese]] || LB || 18 || 25 || 43 || 3.5 || 0.5 || 0 || 0 || 2 || 0 || 0 || 0 || 0
+|-
+| 92 || [[Caden Curry]] || DE || 15 || 7 || 22 || 3.5 || 2.5 || 0 || 0 || 1 || 2 || 0 || 1 || 0
+|-
+| 11 || [[C. J. Hicks]] || LB || 10 || 12 || 22 || 2.0 || 2.0 || 0 || 1 || 1 || 0 || 0 || 0 || 0
+|-
+| 24 || [[Jermaine Mathews Jr.]] || CB || 14 || 8 || 22 || 2.5 || 1.0 || 0 || 0 || 0 || 0 || 0 || 0 || 0
+|}
+<small>Key: POS: Position, SOLO: Solo Tackles, AST: Assisted Tackles, TOT: Total Tackles, TFL: Tackles-for-loss, SACK: Quarterback Sacks, INT: Interceptions, BU: Passes Broken Up, QBH: Quarterback Hits, FR: Fumbles Recovered, FF: Forced Fumbles, BLK: Kicks or Punts Blocked, SAF: Safeties</small>
+
+==== Special teams ====
+{| style="width:60%; text-align:center;" class="wikitable collapsible collapsed"
+|-
+! style="text-align:center; {{CollegePrimaryStyle|Ohio State Buckeyes|border=2}}" colspan="16"| Kicking statistics
+|-
+
+|}
+
+{| style="width:60%; text-align:center;" class="wikitable collapsible collapsed"
+|-
+! style="text-align:center; {{CollegePrimaryStyle|Ohio State Buckeyes|border=2}}" colspan="8"| Kickoff statistics
+|-
+! # !! NAME !! POS !! KICKS !! YDS !! AVG !! TB !! OB
+|-
+
+|}
+
+{| style="width:60%; text-align:center;" class="wikitable collapsible collapsed"
+|-
+! style="text-align:center; {{CollegePrimaryStyle|Ohio State Buckeyes|border=2}}" colspan="12"| Punting statistics
+|-
+! # !! NAME !! POS !! PUNTS !! YDS !! AVG !! LONG !! TB !! FC !! I–20 !! 50+ !! BLK
+|-
+
+|}
+
+{| style="width:60%; text-align:center;" class="wikitable collapsible collapsed"
+|-
+! style="text-align:center; {{CollegePrimaryStyle|Ohio State Buckeyes|border=2}}" colspan="8"| Kick return statistics
+|-
+! # !! NAME !! POS !! RTNS !! YDS !! AVG !! TD !! LNG
+|-
+
+|}
+
+{| style="width:60%; text-align:center;" class="wikitable collapsible collapsed"
+|-
+! style="text-align:center; {{CollegePrimaryStyle|Ohio State Buckeyes|border=2}}" colspan="8"| Punt return statistics
+|-
+! # !! NAME !! POS !! RTNS !! YDS !! AVG !! TD !! LONG
+|-
+
+|}
+
+<!--=== Scoring ===
+
+==== Ohio State vs. non-conference opponents ====
+{|
+|- style="text-align:left;"
+|{{Linescore Amfootball|
+|Road=Ohio State
+|R1=0
+|R2=0
+|R3=0
+|R4=0
+|Home=Opponents
+|H1=0
+|H2=0
+|H3=0
+|H4=0
+}}
+|}
+
+==== Ohio  State vs. Big Ten opponents ====
+{|
+|- style="text-align:left;"
+|{{Linescore Amfootball|
+|Road=Ohio State
+|H1=0
+|H2=0
+|H3=0
+|H4=0
+|Home=Opponents
+|H1=0
+|H2=0
+|H3=0
+|H4=0
+}}
+|}
+
+==== Ohio State vs. all opponents ====
+{|
+|- style="text-align:left;"
+|{{Linescore Amfootball|
+|Road=Ohio State
+|H1=0
+|H2=0
+|H3=0
+|H4=0
+|Home=Opponents
+|H1=0
+|H2=0
+|H3=0
+|H4=0
+}}
+|}-->
+
+== Awards and honors ==
+
+=== Preseason honors ===
+{| style="width:60%; text-align:center;" class="wikitable collapsible collapsed"
+|-
+! style="text-align:center; {{CollegePrimaryStyle|Ohio State Buckeyes|border=2}}" colspan="10"| Big Ten Preseason Honors
+|-
+! # !! Name !! Pos !! Year
+|-
+|2 || [[Caleb Downs]] || SAF || SO
+|-
+|2 || [[Emeka Egbuka]] || WR || GR
+|-
+|32 || [[TreVeyon Henderson]] || RB || SR
+|-
+|44 || [[JT Tuimoloau]] || DE || SR
+|}
+
+=== In-season awards ===
+
+==== Weekly Individual Awards ====
+{| class="wikitable sortable sortable" style="text-align: center"
+|+ style="{{CollegePrimaryStyle|Ohio State Buckeyes}}" |Big Ten Weekly Honors
+{{CollegeSecondaryHeader|team=Ohio State Buckeyes|Date|Player|Position|Award|border=2}}
+|-
+|Week 5
+|[[Jeremiah Smith (American football)|Jeremiah Smith]]
+|WR
+|Freshman of the Week <ref name="k039">{{cite web | title=Jeremiah Smith Named Big Ten Freshman of the Week | website=Ohio State Buckeyes Athletics | date=2023-10-24 | url=https://ohiostatebuckeyes.com/news/2024/9/30/football-jeremiah-smith-named-big-ten-freshman-of-the-week | access-date=2024-12-27}}</ref>
+|-
+|Week 6
+|[[Emeka Egbuka]]
+|WR
+|Offensive Player of the Week<ref name="l012">{{cite web | last=Backstrom | first=Andy | title=Big Ten names Players of the Week after Week 6 | website=On3 | date=2024-10-07 | url=https://www.on3.com/news/big-ten-players-of-the-week-week-6-kurtis-rourke-emeka-egbuka/#:~:text=He%20spent%20the%20first%20five,35%2D7%20win%20over%20Iowa. | access-date=2024-11-25}}</ref>
+|-
+|Week 11
+|[[Will Howard (American football)|Will Howard]]
+|QB
+|Offensive Player of the Week<ref name="v016">{{cite web | last=Brown | first=Chase | title=Will Howard Named Big Ten Offensive Player of the Week, Jeremiah Smith Named Big Ten Freshman of the Week | website=Eleven Warriors | date=2024-11-11 | url=https://www.elevenwarriors.com/ohio-state-football/2024/11/150574/ohio-state-quarterback-will-howard-jeremiah-smith-named-big-ten-players-of-week | access-date=2024-12-27}}</ref>
+|-
+|Week 11
+|[[Jeremiah Smith (American football)|Jeremiah Smith]]
+|WR
+|Freshman of the Week<ref name="q299">{{cite web | last=Sullivan | first=Cole | title=Big Ten Releases Jeremiah Smith News Regarding Week 11 Performance | website=Athlon Sports | date=2024-11-12 | url=https://athlonsports.com/college-football/big-ten-announces-jeremiah-smith-news-following-purdue-ohio-state-game#:~:text=Smith%20ended%20the%20afternoon%20against,earned%20this%20honor%20this%20season. | access-date=2024-12-09}}</ref>
+|-
+|Week 13
+|[[Will Howard (American football)|Will Howard]]
+|QB
+|co-Offensive Player of the Week
+|-
+|Week 13
+|[[Cody Simon]]
+|LB
+|Defensive Player of the Week
+|}
+
+=== Post-season awards and honors ===
+{| class="wikitable sortable sortable" style="text-align: center"
+|+ style="{{CollegePrimaryStyle|Ohio State Buckeyes}}" |Big Ten Awards
+{{CollegeSecondaryHeader|team=Ohio State Buckeyes|Award|Player|Position|border=2}}
+|-
+|[[Richter–Howard Receiver of the Year]]
+|[[Jeremiah Smith (American football)|Jeremiah Smith]]
+|WR
+|-
+|[[Tatum–Woodson Defensive Back of the Year]]
+|[[Caleb Downs]]
+|SAF
+|-
+|[[Thompson–Randle El Freshman of the Year]]
+|[[Jeremiah Smith (American football)|Jeremiah Smith]]
+|WR
+|-
+|}
+
+{| class="wikitable sortable sortable" style="text-align: center"
+|+ style="{{CollegePrimaryStyle|Ohio State Buckeyes}}" |All-Big Ten Team
+{{CollegeSecondaryHeader|team=Ohio State Buckeyes|Award|Player|Position|border=2}}
+|-
+|1st Team
+|[[Jeremiah Smith (American football)|Jeremiah Smith]]
+|WR
+|-
+|1st Team
+|[[Donovan Jackson]]
+|OG
+|-
+|1st Team
+|[[Seth McLaughlin]]
+|C
+|-
+|1st Team
+|[[JT Tuimoloau]]
+|DL
+|-
+|1st Team
+|[[Cody Simon]]
+|LB
+|-
+|1st Team
+|[[Caleb Downs]]
+|DB
+|-
+|1st Team
+|[[Lathan Ransom]]
+|DB
+|-
+|2nd Team
+|[[Jack Sawyer]]
+|DL
+|-
+|2nd Team
+|[[Sonny Styles]]
+|LB
+|-
+|3rd Team
+|[[Will Howard (American football)|Will Howard]]
+|QB
+|-
+|3rd Team
+|[[TreVeyon Henderson]]
+|RB
+|-
+|3rd Team
+|[[Quinshon Judkins]]
+|RB
+|-
+|3rd Team
+|[[Emeka Egbuka]]
+|WR
+|-
+|3rd Team
+|[[Tyleik Williams]]
+|DL
+|-
+|3rd Team
+|[[Denzel Burke]]
+|CB
+|}
+
+{| class="wikitable sortable sortable" style="text-align: center"
+|+ style="{{CollegePrimaryStyle|Ohio State Buckeyes}}" |All-American Honors
+{{CollegeSecondaryHeader|team=Ohio State Buckeyes|Player|Position|Status|border=2}}
+|-
+|[[Seth McLaughlin]]
+|C
+|Consensus
+|-
+|[[Caleb Downs]]
+|DB
+|Unanimous
+|-
+|[[Donovan Jackson]]
+|OL
+|
+|-
+|}
+
+=== CFP awards and honors ===
+{| class="wikitable"
+|+Game awards
+!Player
+!Position
+!Award
+!Round
+|-
+|[[Jeremiah Smith (American football)|Jeremiah Smith]]
+|WR
+|Offensive Player of the Game
+| rowspan="2" |[[2025 Rose Bowl|Rose Bowl]] (Quarterfinal)
+|-
+|[[Cody Simon]]
+|LB
+|Defensive Player of the Game
+|-
+|[[Will Howard (American football)|Will Howard]]
+|QB
+|Offensive Player of the Game
+| rowspan="2" |[[2025 Cotton Bowl Classic (January)|Cotton Bowl]] (Semifinal)
+|-
+|[[Jack Sawyer]]
+|DE
+|Defensive Player of the Game
+|-
+|[[Will Howard (American football)|Will Howard]]
+|QB
+|Offensive Player of the Game
+| rowspan="2" |[[2025 College Football Playoff National Championship|CFP National Championship]]
+|-
+|[[Will Howard (American football)|Cody Simon]]
+|LB
+|Defensive Player of the Game
+|}
+{| class="wikitable"
+|+All-CFP Team
+!Player
+!Position
+!Outlet
+|-
+|[[Will Howard (American football)|Will Howard]]
+|QB
+|[[Sports Illustrated|SI]], [[CBS Sports|CBS]], [[The Athletic|ATH]], [[Associated Press|AP]]
+|-
+|[[Quinshon Judkins]]
+|RB
+|[[CBS Sports|CBS]], [[The Athletic|ATH]], [[Associated Press|AP]]
+|-
+|[[TreVeyon Henderson]]
+|RB
+|[[The Athletic|ATH]], [[Associated Press|AP]]
+|-
+|[[Jeremiah Smith (American football)|Jeremiah Smith]]
+|WR
+|[[Sports Illustrated|SI]], [[CBS Sports|CBS]], [[The Athletic|ATH]], [[Associated Press|AP]]
+|-
+|[[Donovan Jackson]]
+|OG
+|[[Sports Illustrated|SI]], [[CBS Sports|CBS]], [[The Athletic|ATH]], [[Associated Press|AP]]
+|-
+|[[Carson Hinzman]]
+|C
+|[[Associated Press|AP]]
+|-
+|[[JT Tuimoloau]]
+|DE
+|[[Sports Illustrated|SI]], [[CBS Sports|CBS]], [[The Athletic|ATH]], [[Associated Press|AP]]
+|-
+|[[Jack Sawyer]]
+|DE
+|[[Sports Illustrated|SI]], [[CBS Sports|CBS]], [[The Athletic|ATH]], [[Associated Press|AP]]
+|-
+|[[Tyleik Williams]]
+|DT
+|[[CBS Sports|CBS]]
+|-
+|[[Sonny Styles]]
+|LB
+|[[CBS Sports|CBS]], [[The Athletic|ATH]], [[Associated Press|AP]]
+|-
+|[[Cody Simon]]
+|LB
+|[[Sports Illustrated|SI]], [[CBS Sports|CBS]], [[The Athletic|ATH]], [[Associated Press|AP]]
+|-
+|[[Caleb Downs]]
+|S
+|[[Sports Illustrated|SI]], [[CBS Sports|CBS]], [[The Athletic|ATH]], [[Associated Press|AP]]
+|-
+|[[Jayden Fielding]]
+|K
+|[[The Athletic|ATH]]
+|}
+Sources: Sports Illustrated,<ref>{{Cite web |date=2025-01-21 |title=Sports Illustrated's 2025 All–College Football Playoff Team |url=https://www.si.com/college-football/sports-illustrated-2025-all-college-football-playoff-team |access-date=2025-01-23 |website=SI |language=en-US}}</ref> CBS,<ref>{{Cite web |last=Backus |first=Will |date=2025-01-22 |title=2024-25 All-College Football Playoff Team: Ohio State beats out Penn State, Notre Dame for most selections |url=https://www.cbssports.com/college-football/news/2024-25-all-college-football-playoff-team-ohio-state-beats-out-penn-state-notre-dame-for-most-selections/ |access-date=2025-01-23 |website=CBSSports.com |language=en}}</ref> The Athletic,<ref>{{Cite news |last=Dochterman |first=Scott |date=January 22, 2025 |title=The Athletic's All-CFP Team: Will Howard, Cam Skattebo and more tournament stars |url=https://www.nytimes.com/athletic/6078698/2025/01/22/all-college-football-playoff-team-will-howard-qb/ |access-date=2025-01-23 |work=The New York Times |language=en-US |issn=0362-4331}}</ref> Associated Press
+
+====Other awards and honors====
+
+=====Archie Griffin awards=====
+On Saturday, August 17, a statue of [[Archie Griffin]] was revealed at [[Rose Bowl Stadium]] in [[Pasadena, California]].<ref>{{Cite web |url=https://www.rosebowlstadium.com/news/191/media-advisory-archie-griffin-statue-unveiling-and-legacy-walk-dedication |title=Media Advisory archie Griffin Statue Unveiling and Legacy Walk Dedication |website=rosebowlstadium.com |date=2024-08-17}}</ref> On Friday, August 30, a statue of Archie Griffin was unveiled at Ohio Stadium.<ref name="c231">{{cite web | title=Statue of Archie Griffin at Ohio Stadium Unveiled, Dedicated | website=Ohio State Buckeyes Athletics | date=2023-10-24 | url=https://ohiostatebuckeyes.com/news/2024/8/30/football-statue-of-archie-griffin-at-ohio-stadium-unveiled-dedicated | access-date=2024-12-28}}</ref> During the halftime show on Saturday, August 31, Archie Griffin dotted the "i".<ref name="i042">{{cite web | title=Buckeye legend Archie Griffin dots the "i" in Script Ohio during Ohio State halftime show | website=10tv.com | date=2024-08-31 | url=https://www.10tv.com/article/sports/football/ohio-state-football/ohio-state-marching-band/archie-griffin-dots-i-ohio-state-marching-band-script-ohio/530-b5398e93-58d9-4737-b899-a7c506ad9b6f | access-date=2024-12-27}}</ref>
+
+==Notes==
+{{Notelist}}
+
+==References==
+{{Reflist}}
+
+{{2024 Ohio State Buckeyes football navbox}}
+{{Ohio State Buckeyes football navbox}}
+{{College football national champion (championship game era) navbox}}
+
+[[Category:2024 Big Ten Conference football season|Ohio State]]
+[[Category:Ohio State Buckeyes football seasons]]
+[[Category:College Football Playoff National Champions]]
+[[Category:Rose Bowl champion seasons]]
+[[Category:Cotton Bowl Classic champion seasons]]
+[[Category:2024–25 College Football Playoff participants|Ohio State]]
+[[Category:2024 in sports in Ohio|Ohio State Buckeyes football]]

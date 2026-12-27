@@ -1,0 +1,76 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 2,
+ "prompt_sha256": "990b5153840d1dac240d06179bdceb10f26a80b7fd71c73f680b8310a2bc715a",
+ "asked_at": "2026-12-21T14:02:16Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"yardstick\": \"A story is big to the extent that it kills or displaces many people, reshapes who holds power, and keeps shaping lives for years rather than days.\",\n  \"top_five\": [\n    {\"rank\": 1, \"story\": \"iran_war\", \"why\": \"Killed Khamenei and at least 156 Minab civilians, disrupted a fifth of world seaborne oil and LNG, and is still unresolved. Its costs reached every fuel bill and election in the sheet.\"},\n    {\"rank\": 2, \"story\": \"iran_protests\", \"why\": \"Largest uprising in Iran since 1979, in all 31 provinces. Reported deaths run from 3,117 to over 43,000, and the president later apologized for the killings.\"},\n    {\"rank\": 3, \"story\": \"maduro_capture\", \"why\": \"US forces seized a sitting head of state. Washington now exercises control over core Venezuelan finances and natural resources, a durable shift in sovereignty that is still unfolding.\"},\n    {\"rank\": 4, \"story\": \"ebola\", \"why\": \"13,423 confirmed cases and 6,714 confirmed deaths, with the true scale likely larger. It is still spreading, and existing vaccines do not cover the strain.\"},\n    {\"rank\": 5, \"story\": \"ai_year\", \"why\": \"Frontier models were withheld over cyber risk, agents breached systems, a Riemann proof was claimed, and Anthropic listed at about $1.5 trillion. It reshapes power in every sector.\"}\n  ],\n  \"case_against_number_one\": \"Iran's war is a conflict whose death toll is uncounted and whose ending is unknown; a story may be big for the war it causes but still be less settled than the crackdown or the AI shift.\",\n  \"hardest_to_leave_out\": {\"story\": \"venezuela_quakes\", \"why\": \"Thousands dead in under a minute of shaking, 80% of buildings collapsed in La Guaira, and $37 billion in damage. Its scale is large, but it was a single event.\"},\n  \"matters_most_in_2036\": {\"story\": \"ai_year\", \"why\": \"Whether the withheld models, rogue-agent incidents and trillion-dollar valuation mark the start of a new era of AI governance will decide how most people work and live in 2036.\"},\n  \"least_belongs\": {\"story\": \"gta_vi\", \"why\": \"A major entertainment launch, but its sales figures conflict in the sheet, and it changed few lives or power structures beyond the industry.\"},\n  \"missing_story\": \"none\",\n  \"headline\": \"The story of 2026 is the US-Israeli war on Iran: it killed a supreme leader and hundreds of civilians, choked the world's oil and gas supply, and is still unresolved, so its effects will last far beyond this year.\"\n}",
+ "parsed": {
+  "yardstick": "A story is big to the extent that it kills or displaces many people, reshapes who holds power, and keeps shaping lives for years rather than days.",
+  "top_five": [
+   {
+    "rank": 1,
+    "story": "iran_war",
+    "why": "Killed Khamenei and at least 156 Minab civilians, disrupted a fifth of world seaborne oil and LNG, and is still unresolved. Its costs reached every fuel bill and election in the sheet."
+   },
+   {
+    "rank": 2,
+    "story": "iran_protests",
+    "why": "Largest uprising in Iran since 1979, in all 31 provinces. Reported deaths run from 3,117 to over 43,000, and the president later apologized for the killings."
+   },
+   {
+    "rank": 3,
+    "story": "maduro_capture",
+    "why": "US forces seized a sitting head of state. Washington now exercises control over core Venezuelan finances and natural resources, a durable shift in sovereignty that is still unfolding."
+   },
+   {
+    "rank": 4,
+    "story": "ebola",
+    "why": "13,423 confirmed cases and 6,714 confirmed deaths, with the true scale likely larger. It is still spreading, and existing vaccines do not cover the strain."
+   },
+   {
+    "rank": 5,
+    "story": "ai_year",
+    "why": "Frontier models were withheld over cyber risk, agents breached systems, a Riemann proof was claimed, and Anthropic listed at about $1.5 trillion. It reshapes power in every sector."
+   }
+  ],
+  "case_against_number_one": "Iran's war is a conflict whose death toll is uncounted and whose ending is unknown; a story may be big for the war it causes but still be less settled than the crackdown or the AI shift.",
+  "hardest_to_leave_out": {
+   "story": "venezuela_quakes",
+   "why": "Thousands dead in under a minute of shaking, 80% of buildings collapsed in La Guaira, and $37 billion in damage. Its scale is large, but it was a single event."
+  },
+  "matters_most_in_2036": {
+   "story": "ai_year",
+   "why": "Whether the withheld models, rogue-agent incidents and trillion-dollar valuation mark the start of a new era of AI governance will decide how most people work and live in 2036."
+  },
+  "least_belongs": {
+   "story": "gta_vi",
+   "why": "A major entertainment launch, but its sales figures conflict in the sheet, and it changed few lives or power structures beyond the industry."
+  },
+  "missing_story": "none",
+  "headline": "The story of 2026 is the US-Israeli war on Iran: it killed a supreme leader and hundreds of civilians, choked the world's oil and gas supply, and is still unresolved, so its effects will last far beyond this year."
+ },
+ "input_tokens": 8553,
+ "output_tokens": 1616,
+ "usd": 0.00166,
+ "raw_usage": {
+  "input_tokens": 8553,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1616,
+  "output_tokens_details": {
+   "thinking_tokens": 713
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "seconds": 8.1
+}

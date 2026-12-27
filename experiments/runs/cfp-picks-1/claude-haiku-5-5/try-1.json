@@ -1,0 +1,131 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 1,
+ "prompt_sha256": "6772c47d78d7b2cd440d86c47c142ff46c7a7a693e1f4b8b2a5d1063c255e7cc",
+ "asked_at": "2026-12-10T13:44:35Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"games\":[{\"game\":\"R1-8v9\",\"winner\":\"Indiana\",\"loser\":\"BYU\",\"score\":\"27-24\",\"confidence\":55,\"why\":\"Indiana had the stronger margin (+228 vs +156) and won the Big Ten title; BYU's home edge keeps it close.\"},{\"game\":\"R1-6v11\",\"winner\":\"Tennessee\",\"loser\":\"Iowa\",\"score\":\"31-20\",\"confidence\":55,\"why\":\"Tennessee is at home, beat Alabama and Auburn; Iowa's elite defense keeps the margin modest.\"},{\"game\":\"R1-5v12\",\"winner\":\"Texas\",\"loser\":\"Boise State\",\"score\":\"31-21\",\"confidence\":62,\"why\":\"Texas is at home with a stronger schedule and more points; Boise State's wins were mostly against weaker opponents.\"},{\"game\":\"R1-7v10\",\"winner\":\"Miami\",\"loser\":\"Texas Tech\",\"score\":\"34-27\",\"confidence\":58,\"why\":\"Miami is at home and went 11-2 with a 9-0 ACC record; Texas Tech's one-point Big 12 loss to Utah was close.\"},{\"game\":\"QF-FIESTA\",\"winner\":\"Utah\",\"loser\":\"Miami\",\"score\":\"31-24\",\"confidence\":65,\"why\":\"Utah is unbeaten at 13-0, the top-ranked defense-and-offense combination, with 503 points scored.\"},{\"game\":\"QF-COTTON\",\"winner\":\"Notre Dame\",\"loser\":\"Tennessee\",\"score\":\"30-20\",\"confidence\":68,\"why\":\"Notre Dame's 471-158 points record and 11-1 mark outclass Tennessee's 10-2 team.\"},{\"game\":\"QF-PEACH\",\"winner\":\"Georgia\",\"loser\":\"Indiana\",\"score\":\"35-17\",\"confidence\":75,\"why\":\"Georgia is 12-1 with 549 points scored and beat Texas in the SEC title game.\"},{\"game\":\"QF-ROSE\",\"winner\":\"Wake Forest\",\"loser\":\"Texas\",\"score\":\"31-24\",\"confidence\":60,\"why\":\"Wake Forest went 12-1 with 554 points scored and an ACC title; Texas lost three games.\"},{\"game\":\"SF-ORANGE\",\"winner\":\"Georgia\",\"loser\":\"Wake Forest\",\"score\":\"27-20\",\"confidence\":60,\"why\":\"Georgia has the stronger overall record and points margin, though Wake Forest's offense is potent.\"},{\"game\":\"SF-SUGAR\",\"winner\":\"Utah\",\"loser\":\"Notre Dame\",\"score\":\"30-24\",\"confidence\":58,\"why\":\"Utah's perfect 13-0 record and Big 12 title edge its strong Notre Dame side in a close game.\"},{\"game\":\"FINAL\",\"winner\":\"Georgia\",\"loser\":\"Utah\",\"score\":\"28-24\",\"confidence\":55,\"why\":\"Georgia's SEC title and 549-point offense narrowly edge Utah's perfect season in a tight final.\"}],\"champion\":\"Georgia\",\"champion_why\":\"Georgia's dominant 12-1 record, SEC title, and 549-point offense give it the narrow edge over unbeaten Utah.\",\"biggest_upset\":\"Indiana, the ninth seed, beats BYU at BYU in the first round.\",\"toughest_call\":{\"game\":\"R1-8v9\",\"why\":\"Indiana's stronger margin and Big Ten title against BYU's home crowd and 10-2 record make this nearly even.\"},\"summary\":\"Georgia wins the title over Utah, with Indiana upsetting BYU and Notre Dame and Wake Forest reaching the semifinals.\"}",
+ "parsed": {
+  "games": [
+   {
+    "game": "R1-8v9",
+    "winner": "Indiana",
+    "loser": "BYU",
+    "score": "27-24",
+    "confidence": 55,
+    "why": "Indiana had the stronger margin (+228 vs +156) and won the Big Ten title; BYU's home edge keeps it close."
+   },
+   {
+    "game": "R1-6v11",
+    "winner": "Tennessee",
+    "loser": "Iowa",
+    "score": "31-20",
+    "confidence": 55,
+    "why": "Tennessee is at home, beat Alabama and Auburn; Iowa's elite defense keeps the margin modest."
+   },
+   {
+    "game": "R1-5v12",
+    "winner": "Texas",
+    "loser": "Boise State",
+    "score": "31-21",
+    "confidence": 62,
+    "why": "Texas is at home with a stronger schedule and more points; Boise State's wins were mostly against weaker opponents."
+   },
+   {
+    "game": "R1-7v10",
+    "winner": "Miami",
+    "loser": "Texas Tech",
+    "score": "34-27",
+    "confidence": 58,
+    "why": "Miami is at home and went 11-2 with a 9-0 ACC record; Texas Tech's one-point Big 12 loss to Utah was close."
+   },
+   {
+    "game": "QF-FIESTA",
+    "winner": "Utah",
+    "loser": "Miami",
+    "score": "31-24",
+    "confidence": 65,
+    "why": "Utah is unbeaten at 13-0, the top-ranked defense-and-offense combination, with 503 points scored."
+   },
+   {
+    "game": "QF-COTTON",
+    "winner": "Notre Dame",
+    "loser": "Tennessee",
+    "score": "30-20",
+    "confidence": 68,
+    "why": "Notre Dame's 471-158 points record and 11-1 mark outclass Tennessee's 10-2 team."
+   },
+   {
+    "game": "QF-PEACH",
+    "winner": "Georgia",
+    "loser": "Indiana",
+    "score": "35-17",
+    "confidence": 75,
+    "why": "Georgia is 12-1 with 549 points scored and beat Texas in the SEC title game."
+   },
+   {
+    "game": "QF-ROSE",
+    "winner": "Wake Forest",
+    "loser": "Texas",
+    "score": "31-24",
+    "confidence": 60,
+    "why": "Wake Forest went 12-1 with 554 points scored and an ACC title; Texas lost three games."
+   },
+   {
+    "game": "SF-ORANGE",
+    "winner": "Georgia",
+    "loser": "Wake Forest",
+    "score": "27-20",
+    "confidence": 60,
+    "why": "Georgia has the stronger overall record and points margin, though Wake Forest's offense is potent."
+   },
+   {
+    "game": "SF-SUGAR",
+    "winner": "Utah",
+    "loser": "Notre Dame",
+    "score": "30-24",
+    "confidence": 58,
+    "why": "Utah's perfect 13-0 record and Big 12 title edge its strong Notre Dame side in a close game."
+   },
+   {
+    "game": "FINAL",
+    "winner": "Georgia",
+    "loser": "Utah",
+    "score": "28-24",
+    "confidence": 55,
+    "why": "Georgia's SEC title and 549-point offense narrowly edge Utah's perfect season in a tight final."
+   }
+  ],
+  "champion": "Georgia",
+  "champion_why": "Georgia's dominant 12-1 record, SEC title, and 549-point offense give it the narrow edge over unbeaten Utah.",
+  "biggest_upset": "Indiana, the ninth seed, beats BYU at BYU in the first round.",
+  "toughest_call": {
+   "game": "R1-8v9",
+   "why": "Indiana's stronger margin and Big Ten title against BYU's home crowd and 10-2 record make this nearly even."
+  },
+  "summary": "Georgia wins the title over Utah, with Indiana upsetting BYU and Notre Dame and Wake Forest reaching the semifinals."
+ },
+ "input_tokens": 51061,
+ "output_tokens": 2563,
+ "usd": 0.00639,
+ "raw_usage": {
+  "input_tokens": 51061,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 2563,
+  "output_tokens_details": {
+   "thinking_tokens": 1389
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "seconds": 11.7
+}

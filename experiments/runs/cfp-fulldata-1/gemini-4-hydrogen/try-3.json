@@ -1,0 +1,115 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 3,
+ "prompt_sha256": "42f89dea8390e29f2d3408f410d9df7cfd7240c50f6add5e724336cb5c6334e2",
+ "asked_at": "2026-12-13T02:36:40Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"bracket\": [\n    {\"seed\": 1, \"team\": \"Utah\", \"why\": \"Only undefeated team at 13-0, Big 12 champion, 4-0 against winning FBS teams with +18.4 average margin.\"},\n    {\"seed\": 2, \"team\": \"Georgia\", \"why\": \"12-1 SEC champion with +29.2 average margin, 6-1 against winning FBS teams, and dominant 13.1 points allowed.\"},\n    {\"seed\": 3, \"team\": \"Wake Forest\", \"why\": \"12-1 ACC champion, 6-1 against winning FBS teams, avenged only loss to Miami, +25.9 average margin.\"},\n    {\"seed\": 4, \"team\": \"Indiana\", \"why\": \"11-2 Big Ten champion, 5-2 against winning FBS teams, allowing just 14.4 points per game.\"},\n    {\"seed\": 5, \"team\": \"Notre Dame\", \"why\": \"11-1 independent with +26.1 average margin, 13.2 points allowed, and road-neutral strength including a win over Miami.\"},\n    {\"seed\": 6, \"team\": \"Miami\", \"why\": \"11-2 ACC runner-up with .667 schedule strength; only losses were to Wake Forest and Notre Dame.\"},\n    {\"seed\": 7, \"team\": \"Texas Tech\", \"why\": \"11-2 Big 12 runner-up, 4-1 against winning FBS teams, lost Big 12 title game by one point.\"},\n    {\"seed\": 8, \"team\": \"Texas\", \"why\": \"10-3 SEC runner-up with 7-3 record against winning FBS teams, .662 schedule, and road win at Tennessee.\"},\n    {\"seed\": 9, \"team\": \"Tennessee\", \"why\": \"10-2 SEC contender, 4-1 against winning FBS teams, 14.0 points allowed; head-to-head loss to Texas.\"},\n    {\"seed\": 10, \"team\": \"BYU\", \"why\": \"10-2 Big 12 contender with .598 schedule strength and a head-to-head win over Notre Dame.\"},\n    {\"seed\": 11, \"team\": \"Iowa\", \"why\": \"10-2 Big Ten team with 4-1 record against winning FBS teams and an FBS-best 11.8 points allowed.\"},\n    {\"seed\": 12, \"team\": \"New Mexico\", \"why\": \"11-2 Mountain West champion, 4-2 against winning FBS teams, +18.6 margin, and 14.0 points allowed.\"}\n  ],\n  \"first_four_out\": [\n    {\"team\": \"UCLA\", \"why\": \"10-3 Big Ten runner-up, but 2-2 against winning FBS teams and lost 45-10 to USC.\"},\n    {\"team\": \"Boise State\", \"why\": \"11-2 Pac-12 champion, edged out by New Mexico's stronger defense and .556 schedule strength.\"},\n    {\"team\": \"Alabama\", \"why\": \"9-3 SEC team with +17.4 margin, but 3-3 against winning FBS teams and three conference losses.\"},\n    {\"team\": \"USC\", \"why\": \"9-3 Big Ten team with 5-3 record against winning FBS teams, just behind two-loss contenders.\"}\n  ],\n  \"followed_automatic_bid_rules\": true,\n  \"rules_note\": \"The bracket keeps all automatic-bid rules by including the four power-conference champions (Utah, Georgia, Wake Forest, Indiana), the highest-ranked Group of Six champion (New Mexico), and top-12 independent Notre Dame.\",\n  \"what_decided_it\": \"Conference championships, record against winning FBS teams, and strength of schedule separated the top tier. Head-to-head results settled close pairings like Texas over Tennessee and Wake Forest over Miami.\",\n  \"stats_effect\": \"Scoring defense and yards per play separated New Mexico (14.0 points allowed, +18.6 margin) from Boise State (25.8 points allowed, +12.2 margin) for the Group of Six spot.\",\n  \"history_effect\": \"The 2016 to 2025 seasons served only as background, reinforcing the SEC's and Big Ten's long-term interconference strength without overriding 2026 results.\",\n  \"awards_effect\": \"Individual awards did not change the field, though Texas's four national award winners and Utah quarterback Devon Dampier's Davey O'Brien Award reinforced their teams' standing.\",\n  \"hardest_call\": \"Choosing New Mexico over Boise State for the final spot was the closest call, settled by New Mexico's superior scoring defense (14.0 vs 25.8) and stronger schedule (.556 vs .515).\",\n  \"champion\": \"Georgia\",\n  \"champion_why\": \"Georgia combines an SEC title, a +29.2 average margin, 6-1 record against winning FBS teams, and elite two-way efficiency.\",\n  \"summary\": \"Undefeated Utah leads a balanced 12-team field alongside power champions Georgia, Wake Forest, and Indiana, with 11-2 New Mexico claiming the Group of Six bid.\"\n}",
+ "parsed": {
+  "bracket": [
+   {
+    "seed": 1,
+    "team": "Utah",
+    "why": "Only undefeated team at 13-0, Big 12 champion, 4-0 against winning FBS teams with +18.4 average margin."
+   },
+   {
+    "seed": 2,
+    "team": "Georgia",
+    "why": "12-1 SEC champion with +29.2 average margin, 6-1 against winning FBS teams, and dominant 13.1 points allowed."
+   },
+   {
+    "seed": 3,
+    "team": "Wake Forest",
+    "why": "12-1 ACC champion, 6-1 against winning FBS teams, avenged only loss to Miami, +25.9 average margin."
+   },
+   {
+    "seed": 4,
+    "team": "Indiana",
+    "why": "11-2 Big Ten champion, 5-2 against winning FBS teams, allowing just 14.4 points per game."
+   },
+   {
+    "seed": 5,
+    "team": "Notre Dame",
+    "why": "11-1 independent with +26.1 average margin, 13.2 points allowed, and road-neutral strength including a win over Miami."
+   },
+   {
+    "seed": 6,
+    "team": "Miami",
+    "why": "11-2 ACC runner-up with .667 schedule strength; only losses were to Wake Forest and Notre Dame."
+   },
+   {
+    "seed": 7,
+    "team": "Texas Tech",
+    "why": "11-2 Big 12 runner-up, 4-1 against winning FBS teams, lost Big 12 title game by one point."
+   },
+   {
+    "seed": 8,
+    "team": "Texas",
+    "why": "10-3 SEC runner-up with 7-3 record against winning FBS teams, .662 schedule, and road win at Tennessee."
+   },
+   {
+    "seed": 9,
+    "team": "Tennessee",
+    "why": "10-2 SEC contender, 4-1 against winning FBS teams, 14.0 points allowed; head-to-head loss to Texas."
+   },
+   {
+    "seed": 10,
+    "team": "BYU",
+    "why": "10-2 Big 12 contender with .598 schedule strength and a head-to-head win over Notre Dame."
+   },
+   {
+    "seed": 11,
+    "team": "Iowa",
+    "why": "10-2 Big Ten team with 4-1 record against winning FBS teams and an FBS-best 11.8 points allowed."
+   },
+   {
+    "seed": 12,
+    "team": "New Mexico",
+    "why": "11-2 Mountain West champion, 4-2 against winning FBS teams, +18.6 margin, and 14.0 points allowed."
+   }
+  ],
+  "first_four_out": [
+   {
+    "team": "UCLA",
+    "why": "10-3 Big Ten runner-up, but 2-2 against winning FBS teams and lost 45-10 to USC."
+   },
+   {
+    "team": "Boise State",
+    "why": "11-2 Pac-12 champion, edged out by New Mexico's stronger defense and .556 schedule strength."
+   },
+   {
+    "team": "Alabama",
+    "why": "9-3 SEC team with +17.4 margin, but 3-3 against winning FBS teams and three conference losses."
+   },
+   {
+    "team": "USC",
+    "why": "9-3 Big Ten team with 5-3 record against winning FBS teams, just behind two-loss contenders."
+   }
+  ],
+  "followed_automatic_bid_rules": true,
+  "rules_note": "The bracket keeps all automatic-bid rules by including the four power-conference champions (Utah, Georgia, Wake Forest, Indiana), the highest-ranked Group of Six champion (New Mexico), and top-12 independent Notre Dame.",
+  "what_decided_it": "Conference championships, record against winning FBS teams, and strength of schedule separated the top tier. Head-to-head results settled close pairings like Texas over Tennessee and Wake Forest over Miami.",
+  "stats_effect": "Scoring defense and yards per play separated New Mexico (14.0 points allowed, +18.6 margin) from Boise State (25.8 points allowed, +12.2 margin) for the Group of Six spot.",
+  "history_effect": "The 2016 to 2025 seasons served only as background, reinforcing the SEC's and Big Ten's long-term interconference strength without overriding 2026 results.",
+  "awards_effect": "Individual awards did not change the field, though Texas's four national award winners and Utah quarterback Devon Dampier's Davey O'Brien Award reinforced their teams' standing.",
+  "hardest_call": "Choosing New Mexico over Boise State for the final spot was the closest call, settled by New Mexico's superior scoring defense (14.0 vs 25.8) and stronger schedule (.556 vs .515).",
+  "champion": "Georgia",
+  "champion_why": "Georgia combines an SEC title, a +29.2 average margin, 6-1 record against winning FBS teams, and elite two-way efficiency.",
+  "summary": "Undefeated Utah leads a balanced 12-team field alongside power champions Georgia, Wake Forest, and Indiana, with 11-2 New Mexico claiming the Group of Six bid."
+ },
+ "input_tokens": 151824,
+ "output_tokens": 4702,
+ "usd": 0.1052,
+ "raw_usage": {
+  "completion_tokens": 4702,
+  "completion_tokens_details": {
+   "reasoning_tokens": 3505
+  },
+  "prompt_tokens": 151824,
+  "total_tokens": 156526
+ },
+ "seconds": 20.3
+}

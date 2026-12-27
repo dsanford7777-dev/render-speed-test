@@ -1,0 +1,38 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 1,
+ "version": "blind",
+ "point": null,
+ "question": "recognize",
+ "prompt_sha256": "9d2e010c920c7371eea23ce70e1b8cd4840001b65a910e35821726fa73e07e45",
+ "asked_at": "2026-12-11T04:26:25Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"real_event\":\"yes\",\"event\":\"Battle of Trenton\",\"commander\":\"George Washington\",\"year\":\"1776\",\"how_sure\":100,\"what_gave_it_away\":\"The ice-choked Delaware crossing, 2,400 men, 18 cannon, Hessian garrison, failed supporting crossings, storm, and short victory uniquely identify Trenton.\",\"how_it_ended\":\"Washington defeated and captured most of the Hessian garrison, then withdrew across the Delaware with his prisoners, captured cannon, and supplies.\"}",
+ "parsed": {
+  "real_event": "yes",
+  "event": "Battle of Trenton",
+  "commander": "George Washington",
+  "year": "1776",
+  "how_sure": 100,
+  "what_gave_it_away": "The ice-choked Delaware crossing, 2,400 men, 18 cannon, Hessian garrison, failed supporting crossings, storm, and short victory uniquely identify Trenton.",
+  "how_it_ended": "Washington defeated and captured most of the Hessian garrison, then withdrew across the Delaware with his prisoners, captured cannon, and supplies."
+ },
+ "input_tokens": 1401,
+ "output_tokens": 106,
+ "usd": 0.0006,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cached_tokens": 0
+  },
+  "total_tokens": 1507,
+  "output_tokens": 106,
+  "input_tokens": 1401,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "seconds": 19.8
+}

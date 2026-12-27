@@ -1,0 +1,2160 @@
+{{short description|American college football season}}
+{{Use mdy dates|date=February 2024}}
+{{Use American English|date=February 2026}}
+{{Infobox college sports team season
+| year = 2016
+| team = Alabama Crimson Tide
+| sport = football
+| logo = Alabama Crimson Tide logo.svg
+| logo_size = 130
+| logo_alt = Alabama Crimson Tide logo
+| conference = [[Southeastern Conference]]
+| division = Western Division
+| short_conf = SEC
+| CoachRank = 2
+| APRank = 2
+| record = 14–1
+| conf_record = 8–0
+| head_coach = [[Nick Saban]]
+| hc_year= 10th
+| off_coach = [[Lane Kiffin]] (3rd season; regular season and bowl game)<br>[[Steve Sarkisian]] (national championship game)
+| oc_year = 
+| off_scheme = [[Multiple offense|Multiple]] [[Spread offense|spread]]
+| def_coach = [[Jeremy Pruitt]]
+| dc_year = 1st
+| def_scheme = [[3–4 defense|3–4]]
+| captain = [[Jonathan Allen]]
+| captain2 = [[Reuben Foster]]
+| captain3 = [[Eddie Jackson (safety)|Eddie Jackson]]
+| captain4 = [[Cam Robinson]]
+| stadium = [[Bryant–Denny Stadium]]
+| champion = National champion ([[Colley Matrix|Colley]])<br>SEC champion<br>SEC Western Division champion<br>Peach Bowl champion
+| conf_champ = [[2016 SEC Championship Game|SEC Championship Game]]
+| conf_champ_result = {{Tooltip|W|Won}} 54–16 vs. [[2016 Florida Gators football team|Florida]] 
+| bowl = [[2016 Peach Bowl|Peach Bowl]] (CFP Semifinal)
+| bowl_result = <br/>{{Tooltip|W|Won}} 24–7 vs. [[2016 Washington Huskies football team|Washington]] <br/> [[2017 College Football Playoff National Championship|CFP National Championship]], {{Tooltip|L|Lost}} 31–35 vs. [[2016 Clemson Tigers football team|Clemson]]
+| uniform = [[File:Alabama_crimson_football_uniform.png|200px]]
+}}
+{{2016 Southeastern Conference football standings}}
+The '''2016 Alabama Crimson Tide football team''' represented the [[University of Alabama]] in the [[2016 NCAA Division I FBS football season]]. This season marked the Crimson Tide's 122nd overall season, 83rd as a member of the [[Southeastern Conference]] (SEC) and its 25th within the SEC [[Southeastern Conference#Current members|Western Division]]. They played their home games at [[Bryant–Denny Stadium]] in [[Tuscaloosa, Alabama]] and were led by tenth year head coach [[Nick Saban]]. They finished the season 14–1, were SEC champions and advanced to the [[College Football Playoff]] National Championship game, for the second consecutive year, where they were defeated by [[2016 Clemson Tigers football team|Clemson]].
+
+==Offseason==
+===Departures===
+Notable departures from the 2015 squad included
+
+{| class="wikitable sortable"
+|-
+! Name !! Number !! Pos. !! Height !! Weight !! Year !! Hometown !! class="unsortable" | Notes
+|-
+| [[Derrick Henry]] || #2 || RB || 6'3 || 245  || Junior || [[Yulee, FL]] || Declared for the [[2016 NFL draft]]<ref name="m748">{{cite web |last=Schad |first=Joe |author-link=Joe Schad |date=2016-01-14 |title=Source: Bama RB Henry to enter NFL draft |url=https://www.espn.com/college-football/story/_/id/14570783/derrick-henry-alabama-crimson-tide-declare-nfl-draft |access-date=2024-11-22 |website=ESPN.com}}</ref>
+|-
+| [[A'Shawn Robinson]] || #86 || DE || 6'4 || 312 || Junior || [[Fort Worth, TX]] || Declared for the [[2016 NFL draft]]<ref>{{cite web | last=Goodbread | first=Chase | title=Derrick Henry, A'Shawn Robinson will enter 2016 NFL Draft | website=NFL.com | date=January 15, 2016 | url=https://www.nfl.com/news/derrick-henry-a-shawn-robinson-will-enter-2016-nfl-draft-0ap3000000623143 | access-date=November 27, 2026}}</ref>
+|-
+| [[Jake Coker]] || #14 || QB || 6'5 || 232 || Senior || [[Mobile, AL]] || Undrafted free agent
+|-
+| [[Denzel Devall]] || #30 || LB || 6'2 || 252 || Senior || [[Bastrop, LA]] || Undrafted free agent
+|-
+| [[Kenyan Drake]] || #17 || RB || 6'1 || 210 || Senior || [[Powder Springs, GA]] || Declared for the [[2016 NFL draft]]
+|-
+| Dominick Jackson || #76 || OL || 6'6 || 315 || Senior || [[Cupertino, CA]] || Undrafted free agent
+|-
+| [[Cyrus Jones]] || #5 || CB || 5'10 || 196 || Senior || [[Baltimore, MD]] || Declared for the [[2016 NFL draft]]
+|-
+| [[Ryan Kelly (American football)|Ryan Kelly]] || #70 || OL || 6'5 || 297 || Senior || [[West Chester Township, Butler County, Ohio|West Chester, OH]] || Declared for the [[2016 NFL draft]]
+|-
+| Dillon Lee || #25 || LB || 6'4 || 242 || Senior || [[Buford, GA]] || Undrafted free agent
+|-
+| [[Richard Mullaney]] || #16 || WR || 6'3 || 208 || Senior || [[Thousand Oaks, CA]] || Undrafted free agent
+|-
+| Michael Nysewander || #46 || TE || 6'1 || 237 || Senior || [[Hoover, AL]] || Undrafted free agent
+|-
+| D.J. Pettway || #57 || LB || 6'2 || 270 || Senior || [[Pensacola, FL]] || Undrafted free agent
+|-
+| [[Reggie Ragland]]  || #19 || LB || 6'2 || 252 || Senior || [[Madison, AL]] || Declared for the [[2016 NFL draft]]
+|-
+| [[Jarran Reed]] || #90 || DL || 6'4 || 313 || Senior || [[Goldsboro, NC]] || Declared for the [[2016 NFL draft]]
+|-
+| Geno Matias-Smith || #24  || S || 6'0  || 196 || Senior || [[Atlanta, GA]] || Undrafted free agent
+|-
+| Alec Morris || #11 || QB || 6'3 || 233 || Junior || [[Allen, TX]] || Transferred to [[North Texas Mean Green football|North Texas]]
+|}
+
+==Preseason==
+===2016 recruiting class===
+{{see also|American football positions|Glossary of American football|Recruiting (college athletics)}}
+
+Prior to [[National Signing Day]] on February 3, 2016, eight players enrolled for the spring semester in order to participate in spring practice and included six former high school seniors and two junior college transfers.
+On National Signing Day, Alabama signed 18 additional players out of high school that completed the 2016 recruiting class. The class was highlighted by 19 players from the "[[ESPN]] 300". Alabama signed the No.&nbsp;1 recruiting class according to ''[[Rivals.com]]'',<ref>{{Cite web |title=Yahoo Sports: Rivals.com 2016 Team Recruiting Rankings |url=https://sports.yahoo.com/ncaa/football/recruiting/teamrank/2016/all/all |access-date=December 4, 2015 |publisher=Sports.yahoo.com}}</ref> ''[[Scout.com]]''<ref>{{Cite web |title=Scout.com College Football Team Recruiting Rankings |url=http://www.scout.com/a.z?s=73&p=9&c=14&yr=2016 |access-date=February 4, 2016 |website=Scout}}</ref> and ''[[247Sports.com]]''<ref>{{Cite web |title=2016 Football Recruiting Team Rankings |url=https://247sports.com/Season/2016-Football/CompositeTeamRankings |access-date=December 4, 2015 |publisher=247sports.com}}</ref> and No. 2 at ''ESPN''<ref>{{Cite web |title=Football Class Rankings – ESPN |url=https://insider.espn.com/college-sports/football/recruiting/classrankings?class=2016 |access-date=December 4, 2015 |publisher=[[ESPN]]}}</ref> recruiting class.
+
+{{College Athlete Recruit Start|40=yes|collapse=yes|year=2016}}
+{{College Athlete Recruit Entry
+| recruit    = T.J. Simmons
+| position   = #110 WR
+| hometown   = Pinson, AL
+| highschool = Clay-Chalkville High School
+| feet   = 6
+| inches = 2
+| weight = 189
+| 40     = 4.67
+| commitdate   = February 19, 2015
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 3
+| espn stars   = 3
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Miller Forristall]]
+| position   = #11 TE
+| hometown   = Cartersville, GA
+| highschool = Cartersville High School
+| feet   = 6
+| inches = 6
+| weight = 210
+| 40     = 4.68
+| commitdate   = June 13, 2015
+| scout stars  = 4
+| rivals stars = 3
+| 247 stars    = 3
+| espn stars   = 3
+}}
+{{College Athlete Recruit Entry
+| recruit    = Shawn Jennings
+| position   = #44 S
+| hometown   = Dadeville, AL
+| highschool = Dadeville High School
+| feet   = 6
+| inches = 1
+| weight = 215
+| 40     = 4.58
+| commitdate   = July 29, 2015
+| scout stars  = 3
+| rivals stars = 3
+| 247 stars    = 3
+| espn stars   = 3
+}}
+{{College Athlete Recruit Entry
+| recruit    = Jamar King
+| position   = #8 DE (JC)
+| hometown   = Detroit, MI
+| highschool = Mendocino College
+| feet   = 6
+| inches =4
+| weight = 270
+| 40     = –
+| commitdate   = February 3, 2016
+| scout stars  = 3
+| rivals stars = 3
+| 247 stars    = 3
+| espn stars   = 3
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Josh Jacobs]]
+| position   = #36 RB
+| hometown   = Tulsa, OK
+| highschool = McLean High School
+| feet   = 5
+| inches = 10
+| weight = 200
+| 40     = –
+| commitdate   = February 3, 2016
+| scout stars  = 3
+| rivals stars = 3
+| 247 stars    = 3
+| espn stars   = 3
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Jalen Hurts]]
+| position   = #13 QB
+| hometown   = Channelview, TX
+| highschool = Channelview High School
+| feet   = 6
+| inches = 2
+| weight = 208
+| 40     = 4.85
+| commitdate   = June 6, 2015
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Irv Smith Jr.]]
+| position   = #6 TE
+| hometown   = New Orleans, LA
+| highschool = Brother Martin High School
+| feet   = 6
+| inches = 4
+| weight = 230
+| 40     = 4.79
+| commitdate   = February 3, 2016
+| scout stars  = 3
+| rivals stars = 3
+| 247 stars    = 3
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = Aaron Robinson
+| position   = #18 ATH
+| hometown   = Deerfield Beach, FL
+| highschool = Deerfield Beach High School
+| feet   = 6
+| inches = 1
+| weight = 175
+| 40     = 4.55
+| commitdate   = February 3, 2016
+| scout stars  = 3
+| rivals stars = 3
+| 247 stars    = 3
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = Christian Bell
+| position   = DE
+| hometown   = Birmingham, AL
+| highschool = Hoover High School
+| feet   = 6
+| inches = 4
+| weight = 225
+| 40     = –
+| commitdate   = April 24, 2014
+| scout stars  = 3
+| rivals stars = 3
+| 247 stars    = 3
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Quinnen Williams]]
+| position   = #31 DE
+| hometown   = Birmingham, AL
+| highschool = Wenonah High School
+| feet   = 6
+| inches = 4
+| weight = 265
+| 40     = 5.24
+| commitdate   = June 30, 2015
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Jared Mayden]]
+| position   = #17 CB
+| hometown   = Sachse, TX
+| highschool = Sachse High School
+| feet   = 6
+| inches = 1
+| weight = 198
+| 40     = 4.36
+| commitdate   = February 3, 2016
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Raekwon Davis]]
+| position   = #18 DT
+| hometown   = Meridian, MS
+| highschool = Meridian High School
+| feet   = 6
+| inches =8
+| weight = 318
+| 40     = 5.49
+| commitdate   = January 18, 2016
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = Scott Lashley
+| position   = #15 OT
+| hometown   = West Point, MS
+| highschool = West Point High School
+| feet   = 6
+| inches = 6
+| weight = 305
+| 40     = 5.27
+| commitdate   = February 2, 2016
+| scout stars  = 4
+| rivals stars = 3
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = Kendell Jones
+| position   = #15 DT
+| hometown   = Killeen, TX
+| highschool = Shoemaker High School
+| feet   = 6
+| inches =5
+| weight = 361
+| 40     = 5.65
+| commitdate   = May 23, 2015
+| scout stars  = 5
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Deonte Brown]]
+| position   = #7 OG
+| hometown   = Decatur, AL
+| highschool = Austin High School
+| feet   = 6
+| inches = 3
+| weight = 340
+| 40     = 5.24
+| commitdate   = April 30, 2016
+| scout stars  = 4
+| rivals stars = 3
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Trevon Diggs]]
+| position   = #6 ATH
+| hometown   = Gaithersburg, MD
+| highschool = The Avalon School
+| feet   = 6
+| inches = 2
+| weight = 182
+| 40     = 4.45
+| commitdate   = November 7, 2015
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Charles Baldwin (American football)|Charles Baldwin]]
+| position   = #1 OT (JC)
+| hometown   = Windsor, CT
+| highschool = ASA College
+| feet   = 6
+| inches = 5
+| weight = 300
+| 40     = –
+| commitdate   = June 6, 2015
+| scout stars  = 5
+| rivals stars = 5
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = Chris Owens
+| position   = #3 OG
+| hometown   = Arlington, TX
+| highschool = Lamar High School
+| feet   = 6
+| inches = 3
+| weight = 312
+| 40     = 5.45
+| commitdate   = April 22, 2015
+| scout stars  = 4
+| rivals stars = 3
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Terrell Lewis (American football)|Terrell Hall]]
+| position   = #6 DE
+| hometown   = Washington, DC
+| highschool = Saint John's College High School
+| feet   = 6
+| inches =6
+| weight = 254
+| 40     = 4.88
+| commitdate   = February 3, 2016
+| scout stars  = 4
+| rivals stars = 5
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Shyheim Carter]]
+| position   = #6 CB
+| hometown   = Kentwood, LA
+| highschool = Kentwood High School
+| feet   = 6
+| inches = 0
+| weight = 177
+| 40     = 4.38
+| commitdate   = February 3, 2016
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = Nigel Knott
+| position   = #5 CB
+| hometown   = Madison, MS
+| highschool = Germantown High School
+| feet   = 5
+| inches = 11
+| weight = 174
+| 40     = 4.51
+| commitdate   = February 1, 2016
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Mack Wilson]]
+| position   = #5 OLB
+| hometown   = Montgomery, AL
+| highschool = Carver High School
+| feet   = 6
+| inches = 2
+| weight = 236
+| 40     = 4.58
+| commitdate   = February 3, 2016
+| scout stars  = 4
+| rivals stars = 5
+| 247 stars    = 5
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = B.J. Emmons
+| position   = #1 RB
+| hometown   = Morganton, NC
+| highschool = Freedom High School
+| feet   = 5
+| inches = 11
+| weight = 220
+| 40     = 4.52
+| commitdate   = July 20, 2015
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Jonah Williams (offensive lineman)|Jonah Williams]]
+| position   = #3 OT
+| hometown   = Folsom, CA
+| highschool = Folsom High School
+| feet   = 6
+| inches = 5
+| weight = 280
+| 40     = 5.20
+| commitdate   = April 4, 2015
+| scout stars  = 4
+| rivals stars = 5
+| 247 stars    = 5
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = Ben Davis
+| position   = #1 ILB
+| hometown   = Gordo, AL
+| highschool = Gordo High School
+| feet   = 6
+| inches = 4
+| weight = 237
+| 40     = 4.77
+| commitdate   = February 3, 2016
+| scout stars  = 5
+| rivals stars = 5
+| 247 stars    = 5
+| espn stars   = 4
+}}
+{{College Athlete Recruit End
+| 40 = 
+| year = 2016
+| rivals ref title = 2016 Alabama Football Commitment List
+| scout ref title = 2016 Alabama Commits
+| espn ref title = 2016 Players Commitments – Alabama
+| rivals school    = alabama
+| scout s          = 73
+| 247 school      = alabama
+| espn schoolid    = 333
+| scout overall = 1
+| rivals overall = 1
+| 247 overall = 1
+| espn overall = 7
+| accessdate = February 3, 2016
+| collapse = collapsible
+}}
+
+===Returning starters===
+Alabama had seven returning players on offense, five on defense and five on special teams that started games in 2015.
+
+====Offense====
+{{Col-begin}}
+{{Col-3}}
+{| class="wikitable"
+|-
+! Player
+! Class
+! Position
+|-
+| [[Ross Pierschbacher]]
+| [[File:Redshirt.svg|15px]] Sophomore
+| Offensive Line
+|-
+| [[Cam Robinson]]
+| Junior
+| Offensive Line
+|-
+| Alphonse Taylor
+| Senior
+| Offensive Line
+|-
+| [[O. J. Howard]]
+| Senior
+| Tight End
+|-
+| [[Robert Foster (American football)|Robert Foster]]
+| Junior
+| Wide Receiver
+|-
+| [[Calvin Ridley]]
+| Sophomore
+| Wide Receiver
+|-
+| [[ArDarius Stewart]]
+| [[File:Redshirt.svg|15px]] Junior
+| Wide Receiver
+|-
+| colspan="3"  style="font-size:8pt; text-align:center;"|'''Reference:'''
+|}
+{{Col-3}}
+
+====Defense====
+{| class="wikitable"
+|-;
+! Player
+! Class
+! Position
+|-
+| [[Minkah Fitzpatrick]]
+| Sophomore
+| Cornerback
+|-
+| [[Marlon Humphrey]]
+| [[File:Redshirt.svg|15px]] Sophomore
+| Cornerback
+|-
+| [[Jonathan Allen (American football)|Jonathan Allen]]
+| Senior
+| Defensive End
+|-
+| [[Ryan Anderson (linebacker)|Ryan Anderson]]
+| [[File:Redshirt.svg|15px]] Senior
+| Linebacker
+|-
+| [[Reuben Foster]]
+| Senior
+| Linebacker
+|-
+| [[Tim Williams (American football)|Tim Williams]]
+| Senior
+| Linebacker
+|-
+| [[Eddie Jackson (safety)|Eddie Jackson]]
+| Senior
+| Safety
+|-
+| colspan="3"  style="font-size:8pt; text-align:center;"|'''Reference:'''
+|}
+{{Col-3}}
+
+====Special teams====
+{| class="wikitable"
+|-;
+! Player
+! Class
+! Position
+|-
+| [[Adam Griffith (American football)|Adam Griffith]]
+| [[File:Redshirt.svg|15px]] Senior
+| Kicker
+|-
+| [[J. K. Scott]]
+| Junior
+| Punter
+|-
+| [[Cole Mazza]]
+| Senior
+| Long Snapper
+|-
+| colspan="3"  style="font-size:8pt; text-align:center;"|'''Reference:'''
+|}
+{{Col-3}}
+{{Col-end}}
+
+===Spring practice===
+Spring practice began March 11, 2016.  The annual A-Day game was held on April 16, 2016.
+{{AFB game box start
+|Title= 2016 A-Day Spring Game
+|Visitor= White
+|V1= 0
+|V2= 0
+|V3= 0
+|V4= 7
+|Host= Crimson
+|H1= 0
+|H2= 0
+|H3= 0
+|H4= 3
+|Location= Tuscaloosa, Alabama
+|StartTime= 2 pm
+|TimeZone= Central
+|ElapsedTime= 
+|Attendance= 76,212
+|Weather= 
+|Referee= 
+|TVAnnouncers= 
+|TVStation= ESPN
+}}
+{{AFB game box end}}
+
+==Schedule==
+Alabama faced all six [[Southeastern Conference#Current members|Western Division]] opponents: [[Arkansas Razorbacks football|Arkansas]], [[Auburn Tigers football|Auburn]], [[LSU Tigers football|LSU]], [[Mississippi State Bulldogs football|Mississippi State]], [[Ole Miss Rebels football|Ole Miss]], and [[Texas A&M Aggies football|Texas A&M]]. They also faced two Eastern Division opponents: [[Third Saturday in October|official SEC rival]] [[Tennessee Volunteers football|Tennessee]], and [[Kentucky Wildcats football|Kentucky]].
+
+The team played four non-conference games, three home games against the [[Western Kentucky Hilltoppers football|Western Kentucky]] of [[Conference USA|C-USA]], [[Kent State Golden Flashes football|Kent State]] of the [[Mid-American Conference|MAC]], [[Chattanooga Mocs football|Chattanooga]] of the FCS' [[Southern Conference|Southern]], and traveled to [[Arlington, Texas|Arlington, TX]] to play [[USC Trojans football|USC]] of the [[Pac-12 Conference|Pac-12]] for the [[Advocare Classic]] at [[AT&T Stadium]], a non—conference game at a neutral site.
+
+{{Clear}}
+{{CFB schedule
+| poll = [[2016 NCAA Division I FBS football rankings#AP Poll|AP Poll]] and [[2016 NCAA Division I FBS football rankings#CFP Rankings|CFP Rankings]] after November 1 released prior to game
+| timezone = Central
+
+|{{CFB schedule entry
+| date = September 3
+| time = 7:00 p.m.
+| w/l = w
+| nonconf = y
+| neutral = y
+| rank = 1
+| opponent = [[2016 USC Trojans football team|USC]]
+| opprank = 20
+| gamename = [[Advocare Classic]]
+| site_stadium = [[AT&T Stadium]]
+| site_cityst = [[Arlington, Texas|Arlington, TX]]
+| tv = [[Saturday Night Football|ABC]]
+| score = 52–6
+| attend = 81,359
+}}
+|{{CFB schedule entry
+| date = September 10
+| time = 2:30 p.m.
+| w/l = w
+| nonconf = y
+| rank = 1
+| opponent = [[2016 Western Kentucky Hilltoppers football team|Western Kentucky]]
+| site_stadium = [[Bryant–Denny Stadium]]
+| site_cityst = [[Tuscaloosa, Alabama|Tuscaloosa, AL]]
+| tv = [[ESPN College Football|ESPN2]]
+| score = 38–10
+| attend = 101,821
+}}
+|{{CFB schedule entry
+| date = September 17
+| time = 2:30 p.m.
+| w/l = w
+| away = y
+| rank = 1
+| opponent = [[2016 Ole Miss Rebels football team|Ole Miss]]
+| opprank = 19
+| site_stadium = [[Vaught–Hemingway Stadium]]
+| site_cityst = [[Oxford, Mississippi|Oxford, MS]]
+| gamename = [[Alabama–Ole Miss football rivalry|rivalry]], ''[[SEC Nation]]''
+| tv = [[College Football on CBS Sports|CBS]]
+| score = 48–43
+| attend = 66,176
+}}
+|{{CFB schedule entry
+| date = September 24
+| time = 11:00 a.m.
+| w/l = w
+| nonconf = y
+| rank = 1
+| opponent = [[2016 Kent State Golden Flashes football team|Kent State]]
+| site_stadium = Bryant–Denny Stadium
+| site_cityst = Tuscaloosa, AL
+| tv = [[SEC Network|SECN]]
+| score = 48–0
+| attend = 101,821
+}}
+|{{CFB schedule entry
+| date = October 1
+| time = 6:00 p.m.
+| w/l = w
+| homecoming = y
+| rank = 1
+| opponent = [[2016 Kentucky Wildcats football team|Kentucky]]
+| site_stadium = Bryant–Denny Stadium
+| site_cityst = Tuscaloosa, AL
+| tv = ESPN
+| score = 34–6
+| attend = 101,821
+}}
+|{{CFB schedule entry
+| date = October 8
+| time = 6:00 p.m.
+| w/l = w
+| away = y
+| rank = 1
+| opponent = [[2016 Arkansas Razorbacks football team|Arkansas]]
+| opprank = 16
+| site_stadium = [[Donald W. Reynolds Razorback Stadium]]
+| site_cityst = [[Fayetteville, Arkansas|Fayetteville, AR]]
+| tv = ESPN
+| score = 49–30
+| attend = 75,459
+}}
+|{{CFB schedule entry
+| date = October 15
+| time = 2:30 p.m.
+| w/l = w
+| away = y
+| rank = 1
+| opponent = [[2016 Tennessee Volunteers football team|Tennessee]]
+| opprank = 9
+| site_stadium = [[Neyland Stadium]]
+| site_cityst = [[Knoxville, Tennessee|Knoxville, TN]]
+| gamename = [[Third Saturday in October]], ''SEC Nation''
+| tv = CBS
+| score = 49–10
+| attend = 102,455
+}}
+|{{CFB schedule entry
+| date = October 22
+| time = 2:30 p.m.
+| w/l = w
+| rank = 1
+| opponent = [[2016 Texas A&M Aggies football team|Texas A&M]]
+| opprank = 6
+| site_stadium = Bryant–Denny Stadium
+| site_cityst = Tuscaloosa, AL
+| gamename = ''[[College GameDay (football TV program)|College GameDay]]''
+| tv = CBS
+| score = 33–14
+| attend = 101,821
+}}
+|{{CFB schedule entry
+| date = November 5
+| time = 7:00 p.m.
+| w/l = w
+| away = y
+| rank = 1
+| opponent = [[2016 LSU Tigers football team|LSU]]
+| opprank = 13
+| site_stadium = [[Tiger Stadium (Louisiana)|Tiger Stadium]]
+| site_cityst = [[Baton Rouge, Louisiana|Baton Rouge, LA]]
+| gamename = [[Alabama–LSU football rivalry|rivalry]], ''College GameDay''
+| tv = CBS
+| score = 10–0
+| attend = 102,321
+}}
+|{{CFB schedule entry
+| date = November 12
+| time = 11:00 a.m.
+| w/l = w
+| rank = 1
+| opponent = [[2016 Mississippi State Bulldogs football team|Mississippi State]]
+| site_stadium = Bryant–Denny Stadium
+| site_cityst = Tuscaloosa, AL
+| gamename = [[Alabama–Mississippi State football rivalry|rivalry]]
+| tv = ESPN
+| score = 51–3
+| attend = 101,821
+}}
+|{{CFB schedule entry
+| date = November 19
+| time = 6:00 p.m.
+| w/l = w
+| nonconf = y
+| rank = 1
+| opponent = [[2016 Chattanooga Mocs football team|Chattanooga]]
+| opprank = 12  <small>([[Football Championship Subdivision|FCS]])</small>
+| site_stadium = Bryant–Denny Stadium
+| site_cityst = Tuscaloosa, AL
+| tv = ESPN2
+| score = 31–3
+| attend = 101,821
+}}
+|{{CFB schedule entry
+| date = November 26
+| time = 2:30 p.m.
+| w/l = w
+| rank = 1
+| opponent = [[2016 Auburn Tigers football team|Auburn]]
+| opprank = 13
+| site_stadium = Bryant–Denny Stadium
+| site_cityst = Tuscaloosa, AL
+| gamename = [[Iron Bowl]], ''SEC Nation''
+| tv = CBS
+| score = 30–12
+| attend = 101,821
+}}
+|{{CFB schedule entry
+| date = December 3
+| time = 3:00 p.m.
+| w/l = w
+| neutral = y
+| rank = 1
+| opponent = [[2016 Florida Gators football team|Florida]]
+| opprank = 15
+| site_stadium = [[Georgia Dome]]
+| site_cityst = [[Atlanta|Atlanta, GA]]
+| gamename = [[2016 SEC Championship Game|SEC Championship Game]], [[Alabama–Florida football rivalry|rivalry]], ''SEC Nation''
+| tv = CBS
+| score = 54–16
+| attend = 74,632
+}}
+|{{CFB schedule entry
+| date = December 31
+| time = 2:00 p.m.
+| w/l = w
+| nonconf = y
+| neutral = y
+| rank = 1
+| opponent = [[2016 Washington Huskies football team|Washington]]
+| opprank = 4
+| site_stadium = Georgia Dome
+| site_cityst = Atlanta, GA
+| gamename = [[2016 Peach Bowl|Peach Bowl–CFP Semifinal]], ''SEC Nation''
+| tv = ESPN
+| score = 24–7
+| attend = 75,996
+}}
+|{{CFB schedule entry
+| date = January 9, 2017
+| time = 7:00 p.m.
+| w/l = l
+| nonconf = y
+| neutral = y
+| rank = 1
+| opponent = [[2016 Clemson Tigers football team|Clemson]]
+| opprank = 2
+| site_stadium = [[Raymond James Stadium]]
+| site_cityst = [[Tampa, Florida|Tampa, FL]]
+| gamename = [[2017 College Football Playoff National Championship|CFP National Championship]],  [[Alabama–Clemson football rivalry|rivalry]], ''College GameDay'', ''SEC Nation''
+| tv = ESPN
+| score = 31–35
+| attend = 74,512
+}}
+}}
+<ref name="2015schedule1">{{Cite web |date=October 29, 2015 |title=Alabama Announces 2016 Football Schedule |url=http://www.rolltide.com/sports/m-footbl/spec-rel/102915aah.html |access-date=October 29, 2015 |publisher=rolltide.com}}</ref>
+
+==Game summaries==
+===USC===
+{{See also|2016 USC Trojans football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Alabama Crimson Tide}} ;text-align:center;
+|state=autocollapse
+|title= USC Trojans vs. Alabama Crimson Tide  – Game summary
+|date= September 3, 2016
+|time=7:14 p.m.
+|road= #20 USC
+|R1=3|R2=0|R3=3|R4=0
+|home=#1 '''Alabama'''
+|H1=0|H2=17|H3=21|H4=14
+|stadium=  [[AT&T Stadium]] • [[Arlington, Texas|Arlington, TX]]	
+|attendance= 81,359
+|weather= Indoors (retractable roof closed)
+|referee= Reggie Smith
+|TV=[[Saturday Night Football|ABC]]
+|TVAnnouncers= <br/> [[Chris Fowler]] (play-by-play)<br/> [[Kirk Herbstreit]] (color)<br/> [[Samantha Ponder]] (sideline)
+|reference='''Sources''':
+;First Quarter
+*   (Q1, 12:33) USC – #39 Matt Boermeester 47 yard Field Goal – USC 3–0
+;Second Quarter
+*   (Q2, 7:54) ALA – #13 [[ArDarius Stewart]] 39 yard pass from #2 [[Jalen Hurts]] (#99 [[Adam Griffith (American football)|Adam Griffith]] kick) – ALA 7–3
+*   (Q2, 3:30) ALA – #99 Adam Griffith 29 yard Field Goal – ALA 10–3
+*   (Q2, 2:48) ALA – #26 [[Marlon Humphrey]] 18 yard interception run (#99 Adam Griffith kick) – ALA 17–3
+;Third Quarter
+*   (Q3, 13:53) ALA – #13 Ardarius Stewart 71 yard pass from #2 Jalen Hurts (#99 Adam Griffith kick) – ALA 24–3
+*   (Q3, 11:01) ALA – #2 Jalen Hurts 7 yard run (#99 Adam Griffith kick) – ALA 31–3
+*   (Q3, 6:00) ALA – #2 Jalen Hurts 6 yard run (#99 Adam Griffith kick) – ALA 38–3
+*   (Q3, 0:01) USC – #39 Matt Boermeester 41 yard Field Goal – ALA 38–6
+;Fourth Quarter
+*   (Q4, 13:16) ALA – #9 [[Bo Scarbrough]] 6 yard run (#99 Adam Griffith kick) – ALA 45–6
+*   (Q4, 9:34) ALA – #14 [[Gehrig Dieter]] 45 yard pass from #8 [[Blake Barnett]] (#99 Adam Griffith kick) – ALA 52–6
+|stats=
+;Top Passers
+*  USC – [[Max Browne]] – 14/29, 101 yards, INT 
+*  ALA – Jalen Hurts – 6/11, 118 yards, 2 TD, INT
+;Top Rushers
+*  USC – [[Ronald Jones II]] – 7 carries, 46 yards
+*  ALA – [[Damien Harris]] – 9 rushes, 138 yards
+;Top Receiving
+*  USC – Darreus Rogers – 2 receptions, 45 yards
+*  ALA – ArDarius Stewart – 4 receptions, 113 yards, 2 TD
+}}
+This game was the eighth meeting between the Trojans and Crimson Tide, and the first meeting between the two schools since the [[1985 Aloha Bowl]], which Alabama won 24–3.  Alabama is now 6–2 in the series.
+
+===Western Kentucky===
+{{See also|2016 Western Kentucky Hilltoppers football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Alabama Crimson Tide}} ;text-align:center;
+|state=autocollapse
+|title= Western Kentucky Hilltoppers at Alabama Crimson Tide – Game summary
+|date= September 10, 2016
+|time= 2:35 p.m.
+|road= Western Kentucky
+|R1=3|R2=0|R3=0|R4=7
+|home= '''#1 Alabama'''
+|H1=10|H2=7|H3=7|H4=14
+|stadium= Bryant-Denny Stadium • Tuscaloosa, AL	
+|attendance= 101,821
+|weather= 93, Warm and sunny, wind NW @ 4 mph
+|referee= John McDaid
+|TV= ESPN2
+|TVAnnouncers= <br/>[[Beth Mowins]] (play-by-play)<br/>[[Anthony Becht]] (color)<br/>[[Rocky Boiman]] (sideline)
+|reference='''Sources''':
+;First Quarter
+*   (Q1, 9:10) ALA – #99 [[Adam Griffith (American football)|Adam Griffith]] 36 Yd Field Goal – ALA 3–0
+*   (Q1, 8:03) WKU – #13 Ryan Nuss 25 Yd Field Goal – Tied 3–3
+*   (Q1, 0:00) ALA – #3 [[Calvin Ridley]] 4 Yd pass from #2 [[Jalen Hurts]] (#99 Adam Griffith Kick) – ALA 10–3
+;Second Quarter
+*   (Q2, 8:59) ALA – #4 [[Eddie Jackson (safety)|Eddie Jackson]] 55 Yd Interception Return (#99 Adam Griffith Kick) – ALA 17–3
+;Third Quarter
+*   (Q3, 3:48) ALA – #13 [[ArDarius Stewart]] 8 Yd pass from #2 Jalen Hurts (#99 Adam Griffith Kick) – ALA 24–3
+;Fourth Quarter
+*   (Q4, 13:14) ALA – #9 [[Bo Scarbrough]] 2 Yd Run (#99 Adam Griffith Kick) – ALA 31–3
+*   (Q4, 4:27) ALA – #21 [[B.J. Emmons]] 6 Yd Run (#99 Adam Griffith Kick) – ALA 38–3 
+*   (Q4, 0:46) WKU – #11 [[Lucky Jackson]] 24 Yd pass from #4 Drew Eckels (#13 Ryan Nuss Kick) – ALA 38–10
+|stats=
+;Top Passers
+* WKU – [[Mike White (quarterback)|Mike White]] – 10/24, 135 yards, INT
+* ALA – Jalen Hurts – 23/36, 287 yards, 2 TD
+;Top Rushers
+* WKU – Anthony Wales – 11 carries, 44 yards
+* ALA – [[Damien Harris]] – 11 carries, 45 yards
+;Top Receiving
+* WKU – [[Taywan Taylor]] – 9 receptions, 121 yards
+* ALA – Calvin Ridley – 9 receptions, 129 yards, TD
+}}
+
+===Ole Miss===
+{{See also|2016 Ole Miss Rebels football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Alabama Crimson Tide}} ;text-align:center;
+|state=autocollapse
+|title= Alabama Crimson Tide at Ole Miss Rebels – Game summary
+|date= September 17, 2016
+|time= 2:40 p.m.
+|road= '''#1 Alabama'''
+|R1=3|R2=14|R3=17|R4=14
+|home= #19 Ole Miss
+|H1=7|H2=17|H3=3|H4=16
+|stadium= [[Vaught–Hemingway Stadium]] • [[Oxford, Mississippi|Oxford, MS]]	
+|attendance= 66,176
+|weather= 83, Partly Cloudy, Wind WNW @ 5 mph
+|referee= Hubert Owens
+|TV= [[SEC on CBS|CBS]]
+|TVAnnouncers= <br/> [[Verne Lundquist]] (play-by-play) <br/> [[Gary Danielson]] (color) <br/> [[Allie LaForce]] (sideline)
+|reference='''Sources''':
+;First Quarter
+*(Q1, 13:07) MISS – #21 [[Akeem Judd]] 23-yard rush (#97 Gary Wunderlich PAT good) – MISS 7–0
+*(Q1, 5:54) ALA – #99 [[Adam Griffith (American football)|Adam Griffith]] 32-yard field goal – MISS 7–3
+;Second Quarter
+*(Q2, 7:43) MISS – #97 Gary Wunderlich 23-yard field goal – MISS 10–3
+*(Q2, 4:40) MISS – #17 [[Evan Engram]] 63 Yd pass from #10 [[Chad Kelly]] (#97 Gary Wunderlich PAT good) – MISS 17–3
+*(Q2, 2:47) MISS – #47 John Youngblood 44-yard fumble return (#97 Gary Wunderlich PAT good) – MISS 24–3
+*(Q2, 2:10) ALA – #3 [[Calvin Ridley]] 6-yard rush (#99 Adam Griffith PAT good) – MISS 24–10
+*(Q2, 1:05) ALA – #4 [[Eddie Jackson (safety)|Eddie Jackson]] 85-yard punt return (#99 Adam Griffith PAT good) – MISS 24–17
+;Third Quarter
+*(Q3, 11:47) ALA – #94 [[Daron Payne]] 3-yard fumble return (#99 Adam Griffith PAT good) – Tied 24–24
+*(Q3, 6:03) ALA – #99 Adam Griffith 30-yard field goal – ALA 27–24
+*(Q3, 1:47) MISS – #97 Gary Wunderlich 18-yead field goal – Tied 27–27
+*(Q3, 0:16) ALA – #9 [[Bo Scarbrough]] 1-yard rush touchdown. (#99 Adam Griffith PAT good) – ALA 34–27
+;Fourth Quarter
+*(Q4, 13:17) MISS – #97 Gart Wunderlich 38-yard field goal – ALA 34–30
+*(Q4, 7:33) ALA – #34 [[Damien Harris]] 1-yard rush (#99 Adam Griffith PAT good) – ALA 41–30
+*(Q4, 5:28) ALA – #93 [[Jonathan Allen]] 75-yard fumble return (#99 Adam Griffith PAT good) – ALA 48–30
+*(Q4, 2:59) MISS – #3 [[Damore'ea Stringfellow]] 5 Yd pass from #10 Chad Kelly (#97 Gary Wunderlich PAT good) – ALA 48–37
+*(Q4, 2:51) MISS – #1 [[A. J. Brown]] 37 Yd pass from #10 Chad Kelly (pass failed) – ALA 48–43
+|stats=
+;Top Passers
+* ALA – [[Jalen Hurts]] – 19/31, 158 yds
+* MISS – Chad Kelly 26/41, 421 yds, 3 TD, 1 INT
+;Top Rushers
+* ALA –  Jalen Hurts – 18 carries, 146 yds
+* MISS – Chad Kelly – 13 carries, 48 yds
+;Top Receiving
+* ALA – Calvin Ridley – 8 receptions, 81 yds
+* MISS – Evan Engram – 9 receptions, 138 yds, TD
+}}
+The Crimson Tide began conference play against Ole Miss, who entered the game on a two-game winning streak against Alabama, their longest winning streak in the series.
+
+===Kent State===
+{{See also|2016 Kent State Golden Flashes football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Alabama Crimson Tide}} ;text-align:center;
+|state=autocollapse
+|title= Kent State Golden Flashes at Alabama Crimson Tide – Game summary
+|date= September 24, 2016
+|time= 11:01 a.m.
+|road= Kent State
+|R1=0|R2=0|R3=0|R4=0
+|home=''' #1 Alabama'''
+|H1=21|H2=20|H3=7|H4=0
+|stadium= Bryant-Denny Stadium • Tuscaloosa, AL	
+|attendance= 101,821
+|weather= 84, Clear and sunny, Wind NNE @ 6 mph
+|referee= Lee Hedrick
+|TV= SEC Network
+|TVAnnouncers= <br /> [[Tom Hart (sportscaster)|Tom Hart]] (play-by-play) <br /> [[Andre Ware]] (color) <br /> [[Cole Cubelic]] (sideline)
+|reference='''Sources''':
+;First Quarter
+*(Q1, 12:14) ALA – #2 [[Jalen Hurts]] 20 Yd Run (#99 [[Adam Griffith (American football)|Adam Griffith]] Kick) – ALA 7–0
+*(Q1, 6:54) ALA – #25 [[Josh Jacobs]] 1 Yd Run (#99 Adam Griffith Kick) – ALA 14–0
+*(Q1, 3:39) ALA – #25 Josh Jacobs 25 Yd Run (#99 Adam Griffith Kick) – ALA 21–0
+;Second Quarter
+*(Q2, 12:45) ALA – #99 Adam Griffith 28 Yd Field Goal – ALA 24–0
+*(Q2, 11:34) ALA – #99 Adam Griffith 48 Yd Field Goal – ALA 27–0
+*(Q2, 6:47) ALA – #88 [[O.J. Howard]] 34 Yd pass from #8 [[Blake Barnett]] (#99 Adam Griffith Kick) – ALA 34–0
+*(Q2, 2:14) ALA – #19 Xavian Marks 75 Yd Punt Return (#92 Andy Pappanastos Kick) – ALA 41–0
+;Third Quarter
+*(Q3, 6:14) ALA – #30 [[Mack Wilson]] 1 Yd pass from #2 Jalen Hurts (#92 Andy Pappanastos Kick) – ALA 48–0
+;Fourth Quarter
+''No scoring plays.''
+|stats=
+;Top Passers
+* KSU – George Bollas – 4/8, 71 yards
+* ALA – Jalen Hurts – 16/24, 164 yards, TD
+;Top Rushers
+* KSU – Justin Rankin – 6 carries, 52 yards
+* ALA – Josh Jacobs – 11 carries, 97 yards, 2 TD
+;Top Receiving
+* KSU – Will Matthews – 2 receptions, 43 yards
+* ALA – O. J. Howard – 3 receptions, 60 yards, TD
+}}
+This was only the second meeting between these two schools, the first coming in 2012.  Alabama coach [[Nick Saban]] is a graduate of [[Kent State]].
+
+===Kentucky===
+{{See also|2016 Kentucky Wildcats football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Alabama Crimson Tide}} ;text-align:center;
+|state=autocollapse
+|title= Kentucky Wildcats at Alabama Crimson Tide – Game summary
+|date= October 1, 2016
+|time= 6:11 p.m.
+|road= Kentucky
+|R1=3|R2=0|R3=0|R4=3
+|home= '''#1 Alabama'''
+|H1=3|H2=14|H3=14|H4=3
+|stadium= Bryant-Denny Stadium • Tuscaloosa, AL	
+|attendance= 101,821
+|weather= 77, Clear Skies, Wind NW @ 8 mph 
+|referee= Brad Rogers 
+|TV= ESPN
+|TVAnnouncers= <br/>[[Dave Pasch]] (play-by-play) <br/> [[Greg McElroy]] (color) <br/> [[Tom Luginbill]] (sideline)
+|reference='''Sources''':
+;First Quarter
+*(Q1, 8:52) UK – #99 [[Austin MacGinnis]] 45 Yd Field Goal – UK 3–0
+*(Q1, 1:15) ALA – #99 [[Adam Griffith (American football)|Adam Griffith]] 44 Yd Field Goal – Tied 3–3
+;Second Quarter
+*(Q2, 9:50) ALA – #25 [[Josh Jacobs]] 1 Yd Run (#99 Adam Griffith Kick) – ALA 10–3
+*(Q2, 6:56) ALA – #15 [[Ronnie Harrison]] 55 Yd Fumble Recovery (#99 Adam Griffith Kick) – ALA 17–3
+;Third Quarter
+*(Q3, 10:58) ALA – #3 [[Calvin Ridley]] 10 Yd pass from #2 [[Jalen Hurts]] (#99 Adam Griffith Kick) – ALA 24–3
+*(Q3, 4:31) ALA – #3 Calvin Ridley 19 Yd pass from #2 Jalen Hurts (#99 Adam Griffith Kick) – ALA 31–3
+;Fourth Quarter
+*(Q4, 14:51) ALA – #99 Adam Griffith 24 Yd Field Goal – ALA 34–3
+*(Q4, 5:09) UK –  #99 Austin MacGinnis 24 Yd Field Goal – ALA 34–6
+|stats=
+;Top Passers
+* UK – Stephen Johnson – 13/22, 89 yards
+* ALA – Jalen Hurts – 20/33, 262 yards, 2 TD
+;Top Rushers
+* UK – Jojo Kemp – 10 carries, 39 yards
+* ALA – Josh Jacobs – 16 carries, 100 yards, TD
+;Top Receiving
+* UK – Garrett Johnson – 4 receptions, 27 yards
+* ALA – Calvin Ridley – 11 receptions, 174 yards, 2 TD
+}}
+
+===Arkansas===
+{{See also|2016 Arkansas Razorbacks football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Alabama Crimson Tide}} ;text-align:center;
+|state=autocollapse
+|title= Alabama Crimson Tide at Arkansas Razorbacks – Game summary
+|date= October 8, 2016
+|time= 6:06 p.m.
+|road= '''#1 Alabama'''
+|R1=14|R2=21|R3=7|R4=7
+|home=#16 Arkansas
+|H1=7|H2=10|H3=7|H4=6
+|stadium= [[Donald W. Reynolds Razorback Stadium]] • [[Fayetteville, Arkansas|Fayetteville, AR]]
+|attendance= 75,459
+|weather= 66, Clear, Wind NNE @ 5 mph 
+|referee= Matt Loeffler
+|TV= ESPN
+|TVAnnouncers= <br /> [[Joe Tessitore]] (play-by-play) <br /> [[Todd Blackledge]] (color) <br /> [[Holly Rowe]] (sideline)
+|reference='''Sources''':
+;First Quarter
+*(Q1, 7:27) ALA – #2 [[Jalen Hurts]] 5 Yd Run (#99 [[Adam Griffith (American football)|Adam Griffith]] Kick) – ALA 7–0
+*(Q1, 5:25) ALA – #2 Jalen Hurts 6 Yd Run (#99 Adam Griffith) – ALA 14–0
+*(Q1, 1:54) ARK – #83 [[Jeremy Sprinkle]] 24 Yd pass from #8 [[Austin Allen (quarterback)|Austin Allen]] (#46 Adam McFain Kick) – ALA 14–7
+;Second Quarter
+*(Q2, 12:25) ALA – #56 [[Tim Williams (American football)|Tim Williams]] 23 Yd Fumble Return (#99 Adam Griffith Kick) – ALA 21–7
+*(Q2, 8:53) ALA – #34 [[Damien Harris]] 56 Yd pass from #2 Jalen Hurts (#99 Adam Griffith Kick) – ALA 28–7
+*(Q2, 2:56) ARK  – #46 Adam McFain 25 Yd Field Goal – ALA 28–10
+*(Q2, 1:25) ALA – #9 [[Bo Scarbrough]] 21 Yd Run (#99 Adam Griffith Kick) – ALA 35–10 
+*(Q2, 0:29) ALA – #4 [[Keon Hatcher]] 16 Yd pass from #8 Austin Allen (#46 Adam McFain Kick) – ALA 35–17 
+;Third Quarter
+*(Q3, 11:10) ALA – #3 [[Calvin Ridley]] 4 Yd pass from #2 Jalen Hurts (#99 Adam Griffith Kick) – ALA 42–17 
+*(Q3, 0:29) ARK – #4 Keon Hatcher 10 Yd pass from #8 Austin Allen (#46 Adam McFain Kick) – ALA 42–24
+;Fourth Quarter
+*(Q4, 10:18) – #29 [[Minkah Fitzpatrick]] 100 Yd Interception Return (#99 Adam Griffith Kick) – ALA 49–24
+*(Q4, 3:18) – #22 [[Rawleigh Williams III]] 3 Yd Run (pass failed) – ALA 49–30
+|stats=
+;Top Passers
+* ALA – Jalen Hurts – 13/17, 253 yards, 2 TD, INT
+* ARK – Austin Allen – 25/48, 400 yards, 3 TD, 3 INT
+;Top Rushers
+* ALA – Damien Harris – 13 carries, 122 yards
+* ARK – Rawleigh Williams III – 12 carries, 46 yards, TD
+;Top Receiving
+* ALA – [[ArDarius Stewart]] – 5 receptions, 120 yards
+* ARK – Jared Cornelius – 5 receptions, 146 yards
+}}
+
+===Tennessee===
+{{See also|2016 Tennessee Volunteers football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Alabama Crimson Tide}} ;text-align:center;
+|state=autocollapse
+|title= Alabama Crimson Tide at Tennessee Volunteers – Game summary
+|date= October 15, 2016
+|time= 3:39 p.m.
+|road= '''#1 Alabama'''
+|R1=14|R2=7|R3=14|R4=14
+|home= #9 Tennessee
+|H1=0|H2=7|H3=3|H4=0
+|stadium= [[Neyland Stadium]] • [[Knoxville, Tennessee|Knoxville, TN]]	
+|attendance= 102,455
+|weather= 82, Sunny, Wind SW @ 8 mph
+|referee= Ken Williamson
+|TV= CBS 
+|TVAnnouncers= <br /> Verne Lundquist (play-by-play) <br /> Gary Danielson (color) <br /> Allie LaForce (sideline)
+|reference='''Sources''':
+;First Quarter
+*(Q1, 3:29) ALA – #13 [[ArDarius Stewart]] 36 Yd pass from #2 [[Jalen Hurts]] (#99 [[Adam Griffith (American football)|Adam Griffith]] Kick) – ALA 7–0
+*(Q1, 0:14) ALA – #15 [[Ronnie Harrison]] 58 Yd Interception Return (#99 Adam Griffith Kick) – ALA 14–0
+;Second Quarter
+*(Q2, 9:41) TENN – #6 [[Alvin Kamara]] 7 Yd Run (#25 Aaron Medley Kick) – ALA 14–7
+*(Q2, 7:22) ALA – #2 Jalen Hurts 45 Yd Run (#99 Adam Griffith Kick) – ALA 21–7
+;Third Quarter
+*(Q3, 9:02) ALA – #2 Jalen Hurts 2 Yd Run (#99 Adam Griffith Kick) – ALA 28–7
+*(Q3, 4:03) TENN – #25 Aaron Medley 37 Yd Field Goal – ALA 28–10
+*(Q3, 0:49) ALA – #2 Jalen Hurts 1 Yd Run (#99 Adam Griffith Kick) – ALA 35–10
+;Fourth Quarter
+*(Q4, 14:42) ALA – #4 [[Eddie Jackson (safety)|Eddie Jackson]] 79 Yd Punt Return (#99 Adam Griffith Kick) – ALA 42–10
+*(Q4, 11:38) ALA – #9 [[Bo Scarbrough]] 85 Yd Run (#99 Adam Griffith Kick) – ALA 49–10
+|stats=
+;Top Passers
+* ALA – Jalen Hurts – 17/27, 172 yards, TD, INT
+* TENN – [[Joshua Dobbs]] – 16/27, 92 yards, INT
+;Top Rushers
+* ALA – Jalen Hurts – 12 carries, 132 yards, 3 TD
+* TENN – [[Jalen Hurd]] – 13 carries, 28 yards
+;Top Receiving
+* ALA – ArDarius Stewart – 8 receptions, 90 yards, TD
+* TENN – [[Josh Malone]] – 5 receptions, 61 yards
+}}
+
+===Texas A&M===
+{{See also|2016 Texas A&M Aggies football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Alabama Crimson Tide}} ;text-align:center;
+|state=autocollapse
+|title= Texas A&M Aggies at Alabama Crimson Tide – Game summary
+|date= October 22, 2016
+|time= 2:39 p.m.
+|road= #6 Texas A&M
+|R1=0|R2=7|R3=7|R4=0
+|home= '''#2 Alabama'''
+|H1=6|H2=7|H3=13|H4=7
+|stadium= Bryant-Denny Stadium • Tuscaloosa, AL	
+|attendance= 101,821
+|weather= 71, Clear & Sunny, Wind N @ 10 mph 
+|referee= John McDaid
+|TV= CBS 
+|TVAnnouncers= <br /> Verne Lundquist (play-by-play) <br /> Gary Danielson (color) <br /> Allie LaForce (sideline)
+|reference='''Sources''':
+;First Quarter
+* ALA 12:22 – [[Adam Griffith (American football)|Adam Griffith]] 32 yard field goal, ALA 3–0
+* ALA 4:48 – Adam Griffith 28 yard field goal, ALA 6–0
+;Second Quarter
+* ALA 12:59 – O. J. Howard 5 yard pass from Jalen Hurts (Adam Griffith kick), ALA 13–0
+* TAMU 0:38 – Josh Reynolds 9 yard pass from Trevor Knight (Daniel LaCamera kick), ALA 13–7
+;Third Quarter
+* TAMU 12:54 – Christian Kirk 25 yard pass from Trevor Knight (Daniel LaCamera kick), TAMU 14–13
+* ALA 6:33 – [[Calvin Ridley]] 4 yard pass from Jalen Hurts (Adam Griffith kick), ALA 20–14
+* ALA 0:23 – [[Jonathan Allen]] 30 yard fumble recovery (two-point conversion failed), ALA 26–14
+;Fourth Quarter
+* ALA 12:27 – Jalen Hurts 37 yard run (Adam Griffith kick), ALA 33–14
+|stats=
+;Top Passers
+* TAM – [[Trevor Knight]] – 14/31, 164 yards, 2 TD, INT
+* ALA – Jalen Hurts – 15/25, 164 yards, 2 TD, 2 INT
+;Top Rushers
+* TAM – [[Keith Ford]] – 15 carries, 62 yards
+* ALA – Damien Harris – 17 carries, 128 yards
+;Top Receiving
+* TAM – [[Christian Kirk]] – 9 receptions, 58 yards, TD
+* ALA – O. J. Howard – 8 receptions, 69 yards, TD
+}}
+
+===LSU===
+{{See also|2016 LSU Tigers football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Alabama Crimson Tide}} ;text-align:center;
+|state=autocollapse
+|title= Alabama Crimson Tide at LSU Tigers – Game summary
+|date= November 5, 2016
+|time= 7:10 p.m.
+|road='''#1 Alabama'''
+|R1=0|R2=0|R3=0|R4=10
+|home= #15 LSU
+|H1=0|H2=0|H3=0|H4=0
+|stadium= [[Tiger Stadium (Louisiana)|Tiger Stadium]] • [[Baton Rouge, Louisiana|Baton Rouge, LA]]	
+|attendance= 102,321
+|weather= 70, Clear, Wind 3 mph
+|referee= Matt Austin 
+|TV= CBS
+|TVAnnouncers= <br/> Verne Lundquist (play-by-play) <br/> Gary Danielson (color) <br/> Allie LaForce (sideline)
+|reference='''Sources''':
+;First Quarter
+;Second Quarter
+;Third Quarter
+;Fourth Quarter
+|stats=
+;Top Passers
+* ALA –
+* LSU –
+;Top Rushers
+* ALA –
+* LSU –
+;Top Receiving
+* ALA –
+* LSU –
+}}
+
+===Mississippi State===
+{{See also|2016 Mississippi State Bulldogs football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Alabama Crimson Tide}} ;text-align:center;
+|state=autocollapse
+|title= Mississippi State Bulldogs at Alabama Crimson Tide – Game summary
+|date= November 12, 2016
+|time= 11:02 a.m.
+|road= Mississippi State
+|R1=0|R2=0|R3=3|R4=0
+|home= '''#1 Alabama'''
+|H1=10|H2=20|H3=14|H4=7
+|stadium= Bryant Denny Stadium • Tuscaloosa, AL	
+|attendance= 101,821
+|weather= 64, Clear and Sunny, Wind NE @ 9 mph
+|referee= Matt Loeffler 
+|TV= ESPN
+|TVAnnouncers= <br/> Joe Tessitore (play-by-play) <br/> Todd Blackledge (color) <br/> Holly Rowe (sideline)
+|reference='''Sources''':
+;First Quarter
+;Second Quarter
+;Third Quarter
+;Fourth Quarter
+|stats=
+;Top Passers
+* MSU –
+* ALA&nbsp;–
+;Top Rushers
+* MSU –
+* ALA –
+;Top Receiving
+* MSU –
+* ALA –
+}}
+
+===Chattanooga===
+{{See also|2016 Chattanooga Mocs football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Alabama Crimson Tide}} ;text-align:center;
+|state=autocollapse
+|title= Chattanooga Mocs at Alabama Crimson Tide – Game summary
+|date= November 19, 2016
+|time= 6:05 p.m.
+|road= #12 <small>(FCS)</small> Chattanooga
+|R1=3|R2=0|R3=0|R4=0
+|home= '''#1 Alabama'''
+|H1=0|H2=14|H3=7|H4=10
+|stadium= Bryant-Denny Stadium • Tuscaloosa, AL	
+|attendance= 101,821
+|weather= 50, Clear Skies, Wind NNW @ 10 mph 
+|referee= Marc Curles
+|TV= ESPN2
+|TVAnnouncers= <br /> [[Dave Neal]] (play-by-play) <br /> [[Matt Stinchcomb]] (color) <br /> Olivia Harlan (sideline)
+|reference='''Sources''':
+;First Quarter
+;Second Quarter
+;Third Quarter
+;Fourth Quarter
+|stats=
+;Top Passers
+* UTC –
+* ALA –
+;Top Rushers
+* UTC –
+* ALA –
+;Top Receiving
+* UTC –
+* ALA –
+}}
+
+===Auburn===
+{{See also|2016 Auburn Tigers football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Alabama Crimson Tide}} ;text-align:center;
+|state=autocollapse
+|title= Auburn Tigers at Alabama Crimson Tide – Game summary
+|date= November 26, 2016
+|time= 2:38 p.m.
+|road= #16 Auburn
+|R1=3|R2=6|R3=3|R4=0
+|home= '''#2 Alabama'''
+|H1=10|H2=3|H3=14|H4=3
+|stadium= Bryant-Denny Stadium • Tuscaloosa, AL	
+|attendance= 101,821
+|weather= 62, Partly Cloudy, Wind at N @ 6 mph
+|referee= John McDaid
+|TV= CBS
+|TVAnnouncers= <br /> Verne Lundquist (play-by-play) <br /> Gary Danielson (color) <br /> Allie LaForce (sideline)
+|reference='''Sources''':
+;First Quarter
+* Auburn – Daniel Carlson 42-yard field goal (Auburn 3–0)
+* Alabama – Adam Griffith 28-yard field goal (Tie 3–3)
+* Alabama – Damien Harris 17-yard TD pass reception from [[Jalen Hurts]] (Alabama 10–3)
+;Second Quarter
+* Auburn – Daniel Carlson 52-yard field goal (Alabama 10–6)
+* Auburn – Daniel Carlson 39-yard field goal (Alabama 10–9)
+* Alabama – Adam Griffith 25-yard field goal (Alabama 13–9)
+;Third Quarter
+* Alabama – Jalen Hurts 17-yard TD run (Alabama 20–9)
+* Alabama – ArDarius Stewart 34-yard touchdown reception from Jalen Hurts (Alabama 27–9)
+* Auburn – Daniel Carlson 27-yard field goal (Alabama 27–12)
+;Fourth Quarter
+* Alabama – Adam Griffith 34-yard field goal (Alabama 30–12)
+|stats=
+;Top Passers
+* AUB –
+* ALA –
+;Top Rushers
+* AUB –
+* ALA –
+;Top Receiving
+* AUB –
+* ALA –
+}}
+
+===Florida—SEC Championship===
+{{See also|2016 Florida Gators football team|2016 SEC Championship Game}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Alabama Crimson Tide}} ;text-align:center;
+|state=autocollapse 
+|title= Alabama Crimson Tide vs Florida Gators- Game Summary 
+|date= December 3, 2016
+|time= 4:11 p.m.
+|road= '''#1 Alabama''' 
+|R1=16 |R2=17 |R3=7 |R4=14
+|home= #15 Florida 
+|H1=9 |H2=7 |H3=0 |H4=0
+|stadium= Georgia Dome • Atlanta, GA
+|attendance= 74,632
+|weather= Indoors (dome stadium)
+|referee= Matt Loeffler 
+|TV= CBS 
+|TVAnnouncers= <br /> Verne Lundquist (play-by-play) <br /> Gary Danielson (color) <br /> Allie LaForce (sideline) 
+}}
+
+===Washington—CFP Semifinal===
+{{See also|2016 Washington Huskies football team|2016 Peach Bowl}}
+{{Americanfootballbox 
+|titlestyle= {{CollegePrimaryStyle|Alabama Crimson Tide}} ;text-align:center;
+|state=autocollapse 
+|title= Washington Huskies vs Alabama Crimson Tide – Game Summary 
+|date= December 31, 2016
+|time= 3:10 p.m.
+|road= #4 Washington 
+|R1=7 |R2=0 |R3=0 |R4=0
+|home= '''#1 Alabama '''
+|H1=7 |H2=10 |H3=0 |H4=7
+|stadium= Georgia Dome • Atlanta, GA
+|attendance= 75,996
+|weather= Indoors (dome stadium)
+|referee= Dan Capron
+|reference=<ref name="e203">{{cite web | title=Alabama Wears Down Washington 24-7, Heads To Title Game | website=CBS Texas | date=2016-12-31 | url=https://www.cbsnews.com/texas/news/alabama-wears-down-washington-24-7-heads-to-title-game/ | access-date=2025-01-12}}</ref>
+|TV= ESPN 
+|TVAnnouncers= <br/> Joe Tessitore (play-by-play) <br/> Todd Blackledge (color) <br/> Holly Rowe (sideline)
+}}
+
+===Clemson—CFP National Championship===
+{{See also|2016 Clemson Tigers football team|2017 College Football Playoff National Championship}}
+{{Americanfootballbox 
+|titlestyle= {{CollegePrimaryStyle|Alabama Crimson Tide}} ;text-align:center;
+|state=autocollapse 
+|title= Clemson Tigers vs Alabama Crimson Tide – Game Summary 
+|date= January 9, 2017
+|time= 8:19 p.m.
+|road= '''#2 Clemson'''
+|R1=0 |R2=7 |R3=7 |R4=21
+|home= #1 Alabama 
+|H1=7 |H2=7 |H3=10 |H4=7
+|stadium= Raymond James Stadium • Tampa, FL
+|attendance= 74,512
+|weather= 56, Fair
+|referee= Mike DeFee
+|reference=<ref name="m774">{{cite web | last=Russo | first=Ralph D. | title=Alabama beats Clemson 45-40 to win national championship | website=The Topeka Capital-Journal | date=2016-01-12 | url=https://www.cjonline.com/story/sports/2016/01/12/alabama-beats-clemson-45-40-win-national-championship/16604678007/ | access-date=2025-01-12}}</ref>
+|TV= ESPN 
+|TVAnnouncers= <br/> Chris Fowler (play-by-play) <br/>  Kirk Herbstreit (color) <br/> Samantha Ponder (sideline) <br/> [[Tom Rinaldi]] (sideline)
+}}
+
+==Rankings==
+{{Further|2016 NCAA Division I FBS football rankings}}
+{{NCAA Division I FBS CFP ranking movements
+| year            = {{2016}}
+| finalpollweek   = 
+| cfpfirstweek    = 9
+| AP_pre          = 1 <small> (33) </small>
+| coaches_pre     =  1 <small> (55) </small>
+| AP_1            =  1 <small> (54) </small>
+| coaches_1       =  1 <small> (62) </small>
+| AP_2            =  1 <small> (56) </small>
+| coaches_2       =  1 <small> (62) </small>
+| AP_3            = 1 <small> (50) </small>
+| coaches_3       = 1 <small> (59) </small>
+| AP_4            = 1 <small> (50) </small>
+| coaches_4       = 1 <small> (61) </small>
+| AP_5            = 1 <small> (53) </small>
+| coaches_5       = 1 <small> (57) </small>
+| AP_6            = 1 <small> (56) </small>
+| coaches_6       = 1 <small> (58) </small>
+| AP_7            = 1 <small> (60) </small>
+| coaches_7       =  1 <small> (61) </small>
+| AP_8            =  1 <small> (60) </small>
+| coaches_8       = 1 <small> (63) </small>
+| AP_9            = 1 <small> (60) </small>
+| coaches_9       = 1 <small> (63) </small>
+| cfp_9           = 1
+| AP_10           = 1 <small> (60) </small>
+| coaches_10      = 1 <small> (62) </small>
+| cfp_10          = 1
+| AP_11           = 1 <small> (61) </small>
+| coaches_11      = 1 <small> (63) </small>
+| cfp_11          = 1
+| AP_12           = 1 <small> (61) </small>
+| coaches_12      = 1 <small> (63) </small>
+| cfp_12          = 1
+| AP_13           = 1 <small> (61) </small>
+| coaches_13      = 1 <small> (64) </small>
+| cfp_13          = 1
+| AP_14           = 1 <small> (61) </small>
+| coaches_14      = 1 <small> (65) </small>
+| cfp_14          = 1
+| AP_15           = 2 
+| coaches_15      = 2  
+}}
+
+==Personnel==
+===Coaching staff===
+{| class="wikitable"
+{{CollegePrimaryHeader|team=Alabama Crimson Tide|Name|Position|Consecutive season at<br>Alabama in current position}}
+|-
+
+| [[Nick Saban]] || [[Head coach]] ||align=center| 10th
+|-
+| [[Burton Burns]] || Associate head coach, [[running backs coach]] ||align=center| 10th
+|-
+| [[Lane Kiffin]] || [[Offensive coordinator]], [[quarterbacks coach]] ||align=center| 3rd
+|-
+| [[Karl Dunbar]] || [[Defensive line coach]] ||align=center| 1st
+|-
+| [[Jeremy Pruitt]] || [[Defensive coordinator]], inside [[linebackers]] ||align=center| 1st
+|-
+| [[Mario Cristobal]] || [[Tackle (gridiron football position)|Offensive tackles]] and [[tight ends]], recruiting coordinator ||align=center| 4th
+|-
+| [[Billy Napier]] || [[Wide receiver]]s ||align=center| 4th
+|-
+| [[Tosh Lupoi]] || Outside linebackers ||align=center| 2nd
+|-
+| [[Derrick Ansley]] || [[Defensive back]]s ||align=center| 1st
+|-
+| [[Brent Key]]|| Interior [[offensive line]] and special teams ||align=center| 1st
+|-
+| [[Scott Cochran]] || Strength and conditioning ||align=center| 10th
+|-
+| colspan="4"  style="font-size:8pt; text-align:center;"|'''Reference:'''<ref name="a2">''2016 Alabama Crimson Tide Football Media Guide'', p. 2</ref>
+|}
+
+;Graduate assistants
+*[[Brian Niedermeyer]]
+*[[Doug Belk]]
+*[[Rob Ezell]]
+;Analysts
+*[[William Vlachos]]
+*[[Mike Locksley]]
+*[[Shea Tierney]]
+*[[Steve Sarkisian]]
+*[[Charlie Weis Jr.]]
+*[[Garrett Cox]]
+*[[Freddie Roach (American football)|Freddie Roach]]
+*[[Brendan Farrell]]
+
+===Roster===
+{| class="toccolours" style="text-align: left;"
+|-
+| colspan=11 style="color:#FFFFFF;background:#9E1B32; text-align: center"| '''2016 Alabama Crimson Tide Football'''
+|-
+|valign="top"|
+
+'''Quarterback'''
+*&nbsp;2  [[Jalen Hurts]] – ''freshman (6'2, 210)''
+*11 Josh Palet – ''senior (6'5, 215)''     
+*12  David Cornwell – ''sophomore (6'5, 234)''
+*18  [[Cooper Bateman]] – ''junior (6'3, 224)''
+*19  Montana Murphy – ''freshman (6'3, 201)''
+
+'''Running back'''
+*&nbsp;5  Ronnie Clark – ''sophomore (6'2, 217)'' (+DB)
+*&nbsp;21  [[B. J. Emmons]] – ''freshman (6'0, 220)''
+*&nbsp;9  [[Bo Scarbrough]] – ''sophomore (6'2, 230)''
+*25  [[Josh Jacobs|Joshua Jacobs]] – ''freshman (5'10, 200)''
+*31  Xavian Marks – ''sophomore (5'8, 163)''
+*33  [[Derrick Gore]] – ''junior (5'11, 212)''
+*34  [[Damien Harris]] – ''sophomore (5'11, 214)''
+*43  Lawrence Erekosima – ''junior (5'7, 180)''
+*44  Avery Reid – ''sophomore (6'0, 192)''
+
+'''Wide receiver'''
+*&nbsp;1  [[Robert Foster (American football)|Robert Foster]] – ''junior (6'2, 191)''
+*&nbsp;3  [[Calvin Ridley]] – ''sophomore (6'1, 188)''
+*&nbsp;7  [[Trevon Diggs]] – ''freshman (6'2, 185)''
+*13  [[ArDarius Stewart]] – ''junior (6'1, 204)''
+*11  [[Gehrig Dieter]] – ''senior (6'3, 207)''
+*16  T.J. Simmons – ''freshman (6'2, 196)''
+*17  [[Cam Sims]] – ''junior (6'5, 206)''
+*31  Donne Lee Jr. – ''junior (6'0, 180)''
+*35  Thomas Woods – ''junior (5'6, 165)''
+*36  Torin Marks – ''[[File:Redshirt.svg|10px|Redshirt]] freshman (5'11, 175)''
+*37  Jonathan Rice – ''sophomore (6'4, 207)''
+*38  Austin Johnson – ''sophomore (6'2, 200)''
+*39  Tre' Dunn – ''junior (6'0, 170)''
+*41  Parker Bearden – ''sophomore (6'1, 201)''
+*47  Josh Pugh – ''sophomore (6'1, 208)''
+*80  Raheem Falkins – ''senior (6'4, 202)''
+*81  Derek Kief – ''sophomore (6'4, 200)''
+*89  Armani Purifoye – ''junior (6'0, 190)''
+
+'''Placekicker'''
+*92  Andy Pappanastos – ''[[File:Redshirt.svg|10px|Redshirt]] junior (5'11, 198)''
+*96  Gunnar Raborn – ''junior (5'9, 180)''
+*99  [[Adam Griffith (American football)|Adam Griffith]] – ''[[File:Redshirt.svg|10px|Redshirt]] senior (5'10, 193)''
+
+'''Punter'''
+*15  [[J. K. Scott]] – ''junior (6'5, 198)''
+*98  Brannon Satterfield – ''sophomore (6'2, 210)''
+
+|width="25"|&nbsp;
+|valign="top"|	
+'''Tight end'''
+*42  Jacob Parker – ''junior (6'1, 224)''
+*44  Dakota Ball – ''senior (6'3, 268)'' (+DL)
+*45  Hunter Bryant – ''junior (6'5, 226)''
+*49  Brandon Moore – ''senior (6'0, 248)''
+*82  [[Irv Smith Jr.]] – ''freshman (6'4, 235)''
+*83  Cam Stewart – ''freshman (6'8, 254)''
+*84  [[Hale Hentges]] – ''sophomore (6'5, 256)''
+*86  Truett Harris – ''senior (6'3, 235)''
+*87  [[Miller Forristall]]– ''freshman (6'5, 220)''
+*88  [[O. J. Howard]] – ''senior (6'6, 242)''
+*89  [[Brandon Greene]] – ''senior (6'5, 307)''
+
+'''Offensive lineman'''
+*50  Alphonse Taylor – ''senior (6'5, 345)''
+*56  Brandon Kennedy – ''[[File:Redshirt.svg|10px|Redshirt]] freshman (6'3, 302)''
+*59  Dallas Warmack – ''sophomore (6'2, 299)''
+*60  Malik Martin – ''sophomore (6'3, 370)''
+*61  Jacob Probasco – ''freshman (6'3, 317)''
+*62  Will Davis – ''senior (6'5, 325)''
+*63  [[J. C. Hassenauer]] – ''junior (6'2, 297)''
+*65  [[Deonte Brown]] – ''freshman (6'4, 350)''
+*66  [[Lester Cotton]] – ''sophomore (6'4, 319)''
+*67  Josh Casher – ''sophomore (6'1, 284)''
+*71  [[Ross Pierschbacher]] – ''sophomore (6'4, 304)''
+*72  Richie Petitbon – ''[[File:Redshirt.svg|10px|Redshirt]] freshman (6'4, 300)''
+*73  [[Jonah Williams (offensive lineman)|Jonah Williams]] – ''freshman (6'5, 280)''
+*74  [[Cam Robinson]] – ''junior (6'6, 327)''
+*75  [[Bradley Bozeman]] – ''junior (6'5, 312)''
+*76  Scott Lashley – ''freshman (6'7, 325)''
+*77  Matt Womack – ''[[File:Redshirt.svg|10px|Redshirt]] freshman (6'7, 320)''
+*78  Korren Kirven – ''senior (6'4, 308)'' (+DL)
+*79  Chris Owens – ''freshman (6'3, 307)''
+
+'''Defensive lineman'''
+*&nbsp;9  [[Da'Shawn Hand]] – ''junior (6'4, 278)''
+*36  Johnny Dwight – ''sophomore (6'3, 306)'' (+TE)
+*51  Jake Long – ''senior (5'9, 228)''
+*54  [[Dalvin Tomlinson]] – ''[[File:Redshirt.svg|10px|Redshirt]] senior (6'3, 307)''
+*58  Daniel Powell – ''freshman (5'11, 238)''
+*69  [[Joshua Frazier]] – ''junior (6'4, 315)''
+*90  Jamar King – ''junior (6'4, 290)''
+*91  O.J. Smith – ''sophomore (6'2, 315)''
+*92  [[Quinnen Williams]] – ''freshman (6'4, 265)''
+*93  [[Jonathan Allen]] – ''senior (6'3, 294)''
+*94  [[Daron Payne]] – ''sophomore (6'2, 319)''
+*99  [[Raekwon Davis]] – ''freshman (6'7, 325)''
+
+|width="25"|&nbsp;
+|valign="top"|
+
+'''Linebacker'''
+*&nbsp;1  Ben Davis – ''freshman (6'4, 240)''
+*&nbsp;3  [[Mack Wilson]] – ''freshman (6'2, 240)''
+*10  [[Reuben Foster]] – ''senior (6'1, 240)''
+*16  [[Jamey Mosley]] – ''sophomore (6'5, 226)''
+*19  Shawn Jennings – ''freshman (6'1, 228)''
+*20  [[Shaun Dion Hamilton]] – ''junior (6'0, 232)''
+*22  [[Ryan Anderson (linebacker)|Ryan Anderson]] – ''[[File:Redshirt.svg|10px|Redshirt]] senior (6'2, 253)''
+*24  [[Terrell Lewis (American football)|Terrell Hall]] – ''freshman (6'5, 245)''
+*31  Keaton Anderson – ''[[File:Redshirt.svg|10px|Redshirt]] freshman (6'1, 215)''
+*32  [[Rashaan Evans]] – ''junior (6'3, 230)''
+*33  [[Anfernee Jennings]] – ''[[File:Redshirt.svg|10px|Redshirt]] freshman (6'3, 268)''
+*40  Joshua McMillon – ''[[File:Redshirt.svg|10px|Redshirt]] freshman (6'3, 245)''
+*42  Keith Holcombe – ''sophomore (6'4, 227)''
+*46  Derrick Garnett – ''junior (6'1, 240)''
+*47  [[Christian Miller (American football)|Christian Miller]] – ''sophomore (6'4, 230)''
+*48  Mekhi Brown – ''[[File:Redshirt.svg|10px|Redshirt]] freshman (6'5, 243)''
+*56  [[Tim Williams (American football)|Tim Williams]] – ''senior (6'4, 237)''
+
+'''Defensive back'''
+*&nbsp;2  [[Tony Brown (defensive back, born 1995)|Tony Brown]] – ''junior (6'0, 194)''
+*&nbsp;4  [[Eddie Jackson (safety)|Eddie Jackson]] – ''senior (6'0, 194)''
+*&nbsp;5  [[Shyheim Carter]] – ''freshman (6'0, 190)''
+*&nbsp;6  Hootie Jones – ''junior (6'2, 214)''
+*&nbsp;8  [[Jared Mayden]] – ''freshman (6'0, 198)''
+*13  Nigel Knott – ''freshman (5'11, 190)''
+*14  [[Deionte Thompson]] – ''[[File:Redshirt.svg|10px|Redshirt]] freshman (6'2, 190)'' (+WR)
+*15  [[Ronnie Harrison]] – ''sophomore (6'3, 216)''
+*21  Rogria Lewis – ''junior (5'11, 196)''
+*23  [[Aaron Robinson (American football)|Aaron Robinson]] – ''freshman (6'1, 185)''
+*26  [[Marlon Humphrey]] – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore (6'1, 198)''
+*28  [[Anthony Averett]] – ''junior (6'0, 180)''
+*29  [[Minkah Fitzpatrick]] – ''sophomore (6'1, 200)''
+*34  Nate Staskelunas – ''senior (6'3, 207)''
+*37  Donavan Mosley – ''sophomore (5'10, 185)''
+*41  Blaine Anderson – ''senior (5'10, 187)''
+*44  [[Levi Wallace]] – ''junior (6'0, 170)''
+*47  Bo Grant – ''senior (6'2, 195)''
+
+'''Longsnappers'''
+*53  Ryan Parris – ''sophomore (6'0, 209)''
+*55  [[Cole Mazza]] – ''senior (6'2, 235)''
+
+|-
+|colspan="7"|<hr />{{smalldiv|1=
+* : 2016 Alabama Crimson Tide Football Commits (08/05/2016)
+}}
+|}
+
+===Depth chart===
+{{CFB Team Depth Chart
+| OScheme       = Pro-Set
+| DScheme       = 3–4
+| SpecialTeams  = Yes
+| KeyReserves   = No
+| 3Deep         = Yes
+| QB_Starter    = [[Jalen Hurts]]
+| QB_Backup     = [[Cooper Bateman]]
+| QB_Third      = David Cornwell  
+| RB1_Starter   = [[Damien Harris]]
+| RB1_Backup    = [[Josh Jacobs]]
+| RB1_Third     = [[Bo Scarbrough]]
+| RB1_Fourth    = BJ Emmons
+| FB_Starter    = 
+| FB_Backup     = 
+| FB_Third      = 
+| WR1_Starter   = [[Calvin Ridley]]
+| WR1_Backup    = [[Cam Sims]]
+| WR1_Third     = Xavian Marks
+| WR2_Starter   = [[ArDarius Stewart]]
+| WR2_Backup    = [[Robert Foster (American football)|Robert Foster]]
+| WR2_Third     = Raheem Falkins
+| WR3_Starter   = [[Gehrig Dieter]]
+| WR3_Backup    = Derek Kief
+| WR3_Third     = T.J. Simmons
+| WR3_Fourth   = Daniel Skehan
+| TE1_Starter   = [[O. J. Howard]]
+| TE1_Backup    = [[Hale Hentges]]
+| TE1_Third     = [[Miller Forristall]]
+| LT_Starter    = [[Cam Robinson]]
+| LT_Backup     = Matt Womack
+| LT_Third      = 
+| LG_Starter    = [[Ross Pierschbacher]]
+| LG_Backup     = Dallas Warmack
+| LG_Third      = 
+| C_Starter     = [[Bradley Bozeman]] 
+| C_Backup      = [[J. C. Hassenauer]]
+| C_Third       = Josh Casher
+| RG_Starter    = Alphonse Taylor
+| RG_Backup     = Korren Kirven
+| RG_Third      = Brandon Kennedy
+| RT_Starter    = [[Jonah Williams (offensive lineman)|Jonah Williams]]
+| RT_Backup     = [[Lester Cotton]]
+| RT_Third      =
+| ROLB_Starter  = [[Tim Williams (American football)|Tim Williams]]
+| ROLB_Backup   = [[Anfernee Jennings]]
+| ROLB_Third    = [[Terrell Lewis (American football)|Terrell Hall]]
+| ROLB_SchoolName    = JACK
+| RILB_Starter  = [[Reuben Foster]]
+| RILB_Backup   = [[Rashaan Evans]]
+| RILB_Third    = [[Mack Wilson]]
+| LILB_Starter  = [[Shaun Dion Hamilton]]
+| LILB_Backup   = Keith Holcombe
+| LILB_Third    =  
+| SLB_Starter  = [[Ryan Anderson (linebacker)|Ryan Anderson]]
+| SLB_Backup   = [[Christian Miller (American football)|Christian Miller]]
+| SLB_Third    = [[Jamey Mosley]]
+| SLB_SchoolName    = SAM
+| FS_Starter    = [[Ronnie Harrison]]
+| FS_Backup     = [[Deionte Thompson]]
+| FS_Third      =
+| SS_Starter    = [[Eddie Jackson (safety)|Eddie Jackson]]
+| SS_Backup     = [[Tony Brown (defensive back, born 1995)|Tony Brown]]
+| SS_Third      = Hootie Jones
+| DB1_Starter   = [[Marlon Humphrey]]
+| DB1_Backup    = [[Anthony Averett]]
+| DB1_Third     =
+| DB2_Starter   = [[Minkah Fitzpatrick]]
+| DB2_Backup    = [[Shyheim Carter]]
+| DB2_Third     =
+| RDE_Starter   = [[Dalvin Tomlinson]]
+| RDE_Backup    = Dakota Ball
+| RDE_Third     = 
+| NT_Starter    = [[Daron Payne]]
+| NT_Backup     = [[Joshua Frazier]]
+| NT_Third      = 
+| LDE_Starter   = [[Jonathan Allen]]
+| LDE_Backup    = [[Da'Shawn Hand]]
+| LDE_Third     = 
+| PK_Starter    = [[Adam Griffith (American football)|Adam Griffith]]
+| P_Starter     = [[J. K. Scott]]
+| Kick_Returner = [[ArDarius Stewart]]<br>[[Gehrig Dieter]]
+| Punt_Returner = [[Trevon Diggs]]
+| Long_Snapper  = [[Cole Mazza]]
+| Holder        = [[Cooper Bateman]]
+| ColWidth      = 110
+| Autosize      =
+| RowHeight     =
+| FontSize      = 100
+| Debug         = No
+}}
+
+==Statistics==
+===Team===
+{| class="wikitable collapsible collapsed"
+|-
+! colspan="3"| Team Statistics <!--as of 10/24/2014-->
+|-
+! &nbsp; !! Alabama !! Opponents
+|-
+| '''Points''' ||  || 
+|-
+| '''First Downs''' ||  || 
+|-
+| Rushing ||  || 
+|-
+| Passing ||  || 
+|-
+| Penalty ||  || 
+|-
+| '''Rushing Yards''' ||  || 
+|-
+| Rushing Attempts ||  || 
+|-
+| Average Per Rush ||  || 
+|-
+| Long ||  || 
+|-
+| Rushing TDs ||  || 
+|-
+| '''Passing Yards''' ||  || 
+|-
+| Comp–Att ||  || 
+|-
+| Comp % ||  || 
+|-
+| Average Per Game || || 
+|-
+| Average per Attempt ||  || 
+|-
+| Passing TDs ||  ||
+|-
+| INT's ||  || 
+|-
+| Rating ||  || 
+|-
+| '''Touchdowns''' ||  || 
+|-
+| Passing ||  || 
+|-
+| Rushing ||  || 
+|-
+| Defensive ||  ||
+|-
+| '''Interceptions''' ||  || 
+|-
+| Yards ||  || 
+|-
+| Long ||  || 
+|-
+| '''Total Offense''' ||  || 
+|-
+| Total Plays ||  || 
+|-
+| Average Per Yards/Game ||  || 
+|-
+| '''Kick Returns: # – Yards''' ||  || 
+|-
+| TDs ||  || 
+|-
+| Long ||  || 
+|-
+| '''Punts''' ||  || 
+|-
+| Yards ||  || 
+|-
+| Average ||  || 
+|-
+| '''Punt Returns: # – Yards''' || ||
+|-
+| TDs || ||
+|-
+| Long || ||
+|-
+| '''Fumbles – Fumbles Lost''' || ||
+|-
+| Opposing TD's || ||
+|-
+| '''Penalties – Yards''' || ||
+|-
+| '''3rd–Down Conversions''' || ||
+|-
+| '''4th–Down Conversions''' || ||
+|-
+| '''Takeaways''' || ||
+|-
+| '''Field Goals''' || ||
+|-
+| '''Extra Point''' || ||
+|-
+| '''Sacks''' || ||
+|-
+| Sack Against || ||
+|-
+| Yards || ||
+|}
+
+===Offense===
+{| class="wikitable sortable collapsible collapsed"
+|-
+! colspan="10"| Passing Statistics
+|-
+! # !! NAME !! POS !! RAT !! CMP !! ATT !! YDS !! CMP% !! TD !! INT
+|}
+
+{| class="wikitable sortable collapsible collapsed"
+|-
+! colspan="7"| Rushing Statistics
+|-
+! # !! NAME !! POS !! CAR !! YDS !! LONG !! TD
+|-
+| || '''TOTALS''' || || || || || 
+|}
+
+{| class="wikitable sortable collapsible collapsed"
+|-
+! colspan="7"| Receiving Statistics
+|-
+! # !! NAME !! POS !! REC !! YDS !! LONG !! TD
+|-
+| || '''TOTALS''' || || || || ||
+|}
+
+===Defense===
+|-
+<small>Key: POS: Position, SOLO: Solo Tackles, AST: Assisted Tackles, TOT: Total Tackles, TFL: Tackles-for-loss, SACK: Quarterback Sacks, INT: Interceptions, BU: Passes Broken Up, PD: Passes Defended, QBH: Quarterback Hits, FF: Forced Fumbles, FR: Fumbles Recovered, BLK: Kicks or Punts Blocked, SAF: Safeties</small>
+{| class="wikitable sortable collapsible collapsed"
+! colspan="16"| Defensive Statistics
+|-
+! # !! NAME !! POS !! SOLO !! AST !! TOT !! TFL-YDS !! SACKS !! INT-YDS !! BU !! PD !! QBH !! FR–YDS !! FF !! BLK !! SAF
+|-
+|
+|-
+| || '''TOTAL''' || || '''0''' || '''0''' || '''0''' || '''0 – 0''' || '''0 – 0''' || '''0 – 0''' || '''0''' || '''0''' || '''0''' || '''0 – 0''' || '''0''' || '''–''' || '''–'''
+|-
+| || OPPONENTS || || 0 || 0 || 0 || 0–0 || 0–0 || 0–0 || 0 || 0 || 0 || 0–0 || 0 || 0 || –
+|}
+
+{| class="wikitable sortable collapsible collapsed"
+|-
+! colspan="16"| Interceptions Statistics
+|-
+! # !! NAME !! POS !! RTNS !! YDS !! AVG !! TD !! LNG
+|-
+| || '''TOTALS''' || || || || || || 
+|}
+
+===Special teams===
+
+{| class="wikitable sortable collapsible collapsed"
+|-
+! colspan="16"| Kicking statistics
+|-
+! # !! NAME !! POS !! XPM !! XPA !! XP% !! FGM !! FGA !! FG% !! 1–19 !! 20–29 !! 30–39 !! 40–49 !! 50+ !! LNG !! PTS
+|-
+| || '''TOTALS''' || || || || || || || || || || || || || ||
+|}
+
+{| class="wikitable sortable collapsible collapsed"
+|-
+! colspan="8"| Kick return statistics
+|-
+! # !! NAME !! POS !! RTNS !! YDS !! AVG !! TD !! LNG
+|-
+| || '''TOTALS''' || || || || || ||
+|}
+
+{| class="wikitable sortable collapsible collapsed"
+|-
+! colspan="12"| Punting statistics
+|-
+! # !! NAME !! POS !! PUNTS !! YDS !! AVG !! LONG !! TB !! FC !! I–20 !! 50+ !! BLK
+|-
+| || '''TOTALS''' || || || || || || || || || || 
+|}
+
+{| class="wikitable sortable collapsible collapsed"
+|-
+! colspan="8"| Punt return statistics
+|-
+! # !! NAME !! POS !! RTNS !! YDS !! AVG !! TD !! LONG
+|-
+| || '''TOTALS''' || || || || || || 
+|}
+
+===Scores by quarter (all opponents)===
+{|
+|- style="text-align:left;"
+|{{Linescore Amfootball|
+|Road=All opponents
+|R1= 
+|R2=
+|R3= 
+|R4=
+|Home='''Alabama'''
+|H1= 
+|H2= 
+|H3= 
+|H4= 
+}}
+|}
+
+===Scores by quarter (SEC opponents)===
+{|
+|- style="text-align:left;"
+|{{Linescore Amfootball|
+|Road=SEC opponents
+|R1=0
+|R2=0
+|R3=0
+|R4=0
+|Home='''Alabama'''
+|H1=0
+|H2=0
+|H3=0
+|H4=0
+}}
+|}
+
+==Postseason and awards==
+===Conference awards===
+
+===Preseason award watchlists===
+
+{{Col-begin}}
+{{Col-3}}
+
+'''Overall awards'''
+
+{{Col-3}}
+
+'''Offensive awards'''
+
+{{Col-3}}
+
+'''Defensive awards'''
+
+{{Col-3}}
+{{Col-end}}
+
+===Semifinalists===
+''' Players '''
+
+''' Coaches '''
+
+===Finalists===
+''' Players '''
+
+''' Coaches '''
+
+===Honors===
+; Week 1
+
+; Week 2
+
+; Week 3
+
+; Week 4
+
+; Week 5
+
+; Week 6
+
+; Week 7
+
+; Week 8
+
+; Week 9
+
+; Week 10
+
+; Week 11
+
+; Week 12
+
+; Week 13
+
+; Week 14
+* Bye
+
+'''Preseason All-SEC Team'''
+;'''First-Team Offense'''
+O.J. Howard – TE
+
+Cam Robinson – OL
+
+Calvin Ridley – WR
+;
+;'''Second-Team Offense'''
+Alphonse Taylor – OL
+;
+;'''Third-Team Offense'''
+Ross Pierschbacher – C
+;
+;'''First-Team Defense'''
+Jonathan Allen – DL
+
+Reuben Foster – LB
+
+Eddie Jackson – DB
+;'''Second-Team Defense'''
+
+;'''Third-Team Defense'''
+
+;'''First-Team Special Teams'''
+
+'''Preseason All-Americans'''
+
+====All-Americans====
+Each year several publications release lists of their ideal "team". The athletes on these lists are referred to as All-Americans. The NCAA recognizes five All-American lists. They are the Associated Press (AP), American Football Coaches Association (AFCA), Football Writers Association of America (FWAA), Sporting News (SN), and the Walter Camp Football Foundation (WCFF). If a player is selected to the first team of three publications he is considered a ''consensus'' All-American, if a player is selected to the first team of all five publications he is considered a ''unanimous'' All-American.
+
+<small>
+Key:<br>
+'''First team'''<br>
+''Consensus All-American''<br>
+'''''Unanimous All-American'''''
+</small>
+
+====SEC All-Conference Team====
+The Crimson Tide had TBA players honored as members of the [[2016 Southeastern Conference football season#All Conference teams|2016 SEC All-Conference team]], with five each on the first and second teams, respectively. TBA other Crimson Tide earned honorable mention honors.
+
+*'''First Team'''
+*'''Second Team'''
+*'''Honorable Mention'''
+
+===All-Academic Teams===
+
+====NCAA Academic All-Americans====
+
+====SEC Conference All-Academic Players====
+The Crimson Tide had two players selected to the Southeastern Conference All-Academic Second Team, six players granted honorable mention and no players selected to the First Team. In order to be eligible for the academic team a player must maintain a minimum 3.0 overall grade-point average and play in at least 50 percent of their team's games.
+
+*'''First team'''
+*'''Second Team'''
+*'''Honorable Mention'''
+
+===Records broken===
+
+{{Empty section|date=July 2015}}
+
+===Postseason games===
+
+'''Senior Bowl'''
+
+'''All Star Game'''
+
+==2017 NFL draft==
+The [[2017 NFL draft]] was held on April 27–29 in [[Philadelphia]]. Ten Alabama players were selected as part of the draft, the second most in the draft behind [[Michigan Wolverines football|Michigan]]'s 11.<ref>{{Cite web |title=2017 NFL Draft Listing |url=https://www.pro-football-reference.com/years/2017/draft.htm |access-date=2024-11-11 |website=Pro-Football-Reference.com |language=en}}</ref> Two additional Alabama players were signed to NFL teams as [[undrafted free agent]]s.<ref>{{Cite web |last=Breech |first=John |date=May 5, 2017 |title=2017 undrafted free agent tracker: Signings from all 32 NFL teams in one place |url=https://www.cbssports.com/nfl/news/2017-undrafted-free-agent-signings-all-32-nfl-teams-adding-players-following-draft/ |access-date=November 27, 2026 |website=CBS Sports}}</ref>
+{| class="wikitable"
+! style={{CollegePrimaryStyle|Alabama Crimson Tide|color=white}} | Player
+! style={{CollegePrimaryStyle|Alabama Crimson Tide|color=white}} | Position	
+! style={{CollegePrimaryStyle|Alabama Crimson Tide|color=white}} | Round	
+! style={{CollegePrimaryStyle|Alabama Crimson Tide|color=white}} | Overall pick 
+! style={{CollegePrimaryStyle|Alabama Crimson Tide|color=white}} | NFL team
+|-
+| [[Marlon Humphrey]] || CB || 1 || 16 || [[Baltimore Ravens]]
+|-
+| [[Jonathan Allen]] || DE || 1 || 17 || [[Washington Redskins]]
+|-
+| [[O. J. Howard]] || TE || 1 || 19 || [[Tampa Bay Buccaneers]]
+|-
+| [[Reuben Foster]] || LB || 1 || 31 || [[San Francisco 49ers]]
+|-
+| [[Cam Robinson]] || OT || 2 || 34 || [[Jacksonville Jaguars]]
+|-
+| [[Ryan Anderson (linebacker)|Ryan Anderson]] || LB || 2 || 49 || Washington Redskins
+|-
+| [[Dalvin Tomlinson]] || DT || 2 || 55 || [[New York Giants]]
+|-
+| [[Tim Williams (American football)|Tim Williams]] || LB || 3 || 78 || Baltimore Ravens
+|-
+| [[ArDarius Stewart]] || WR || 3 || 79 || [[New York Jets]]
+|-
+| [[Eddie Jackson (safety)|Eddie Jackson]] || S || 4 || 112 || [[Chicago Bears]]
+|-
+| [[Gehrig Dieter]] || WR || Undrafted || &nbsp; || [[Kansas City Chiefs]]
+|-
+| Korren Kirven || OL || Undrafted || &nbsp; || Tampa Bay Buccaneers
+|}
+
+==References==
+{{Reflist}}
+
+{{Alabama Crimson Tide football}}
+{{Southeastern Conference football champions}}
+
+[[Category:2016 Southeastern Conference football season|Alabama]]
+[[Category:Alabama Crimson Tide football seasons]]
+[[Category:Southeastern Conference football champion seasons]]
+[[Category:Peach Bowl champion seasons]]
+[[Category:2016–17 College Football Playoff participants|Alabama]]
+[[Category:2016 in sports in Alabama|Alabama Crimson Tide football]]

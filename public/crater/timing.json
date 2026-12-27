@@ -1223,11 +1223,25 @@
    "f1": 863
   },
   {
+   "key": "ozark",
+   "kind": "pill",
+   "text": "OZARK DIAMOND MINES",
+   "f0": 894,
+   "f1": 936
+  },
+  {
    "key": "1924",
    "kind": "stamp",
    "text": "1924",
    "f0": 1016,
    "f1": 1085
+  },
+  {
+   "key": "synd",
+   "kind": "pill",
+   "text": "DIAMOND SYNDICATE",
+   "f0": 1286,
+   "f1": 1334
   },
   {
    "key": "40ct",

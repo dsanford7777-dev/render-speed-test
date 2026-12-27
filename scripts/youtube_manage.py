@@ -435,18 +435,6 @@ def main():
                 say(f"- {vid}: reply to {it['author']} FAILED: {e.resp.status} {e._get_reason()}"); failed = True; continue
             t["repliers"].append(me)
             say(f"- {vid} ({ch}): replied to {t['author']} ({' '.join(t['text'].split())[:60]!r}) with {it['text']!r}")
-        elif act == "delete_comment":
-            # Deletes one duplicate comment of our own: exact id and text, no replies under it, and an
-            # identical comment by the channel must stay on the video.
-            me = my_channel(yt, ch)
-            ts = threads(yt, vid)
-            mine = [t for t in ts if t["authorId"] == me and t["text"].strip() == it["text"].strip()]
-            hit = [t for t in mine if t["id"] == it["commentId"]]
-            keep = [t["id"] for t in mine if t["id"] != it["commentId"]]
-            if sn.get("channelId") != me or len(hit) != 1 or hit[0]["replies"] or not keep:
-                say(f"- {vid}: comment {it['commentId']} NOT deleted (found {len(hit)}, identical others {len(keep)})"); failed = True; continue
-            yt.comments().delete(id=it["commentId"]).execute()
-            say(f"- {vid} ({ch}): deleted duplicate comment {it['commentId']}, kept {', '.join(keep)}")
         else:
             say(f"- unknown action {act!r}"); failed = True
     sys.exit(1 if failed else 0)

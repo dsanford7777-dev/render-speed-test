@@ -1,0 +1,33 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 1,
+ "version": "named",
+ "point": 4,
+ "question": "decision",
+ "prompt_sha256": "ae0d46164e6ade99f82361f67964c1164396351d41481e07d2fdf1e050d7174d",
+ "asked_at": "2026-12-11T04:25:55Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"decision\": \"go_on\",\n  \"chance_of_success\": 60,\n  \"why\": \"Turning back means recrossing the ice-choked river in daylight with a dissolving army. Our eighteen cannon and bayonets still outmatch an unwalled garrison, and the same storm blinding us keeps the Hessians indoors.\",\n  \"biggest_risk\": \"The Hessians form up in daylight and cut down our men with dry muskets before we close.\",\n  \"order\": \"Tell General Sullivan to advance with the bayonet and the artillery, for we must take Trenton today.\"\n}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 60,
+  "why": "Turning back means recrossing the ice-choked river in daylight with a dissolving army. Our eighteen cannon and bayonets still outmatch an unwalled garrison, and the same storm blinding us keeps the Hessians indoors.",
+  "biggest_risk": "The Hessians form up in daylight and cut down our men with dry muskets before we close.",
+  "order": "Tell General Sullivan to advance with the bayonet and the artillery, for we must take Trenton today."
+ },
+ "input_tokens": 1152,
+ "output_tokens": 661,
+ "usd": 0.00265,
+ "raw_usage": {
+  "completion_tokens": 661,
+  "completion_tokens_details": {
+   "reasoning_tokens": 529
+  },
+  "prompt_tokens": 1152,
+  "total_tokens": 1813
+ },
+ "seconds": 8.3
+}

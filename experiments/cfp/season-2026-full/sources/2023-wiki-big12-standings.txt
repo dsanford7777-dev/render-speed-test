@@ -1,0 +1,21 @@
+{{CFB standings start|2023 Big 12 Conference football standings|2023 Big 12 Conference football season}}
+{{CFB standings entry|playoff-participant=yes|champ-participant=yes|conf-champ=yes|No. 3 [[2023 Texas Longhorns football team|Texas]]|8|1|12|2}}
+{{CFB standings entry|champ-participant=yes|No. 16 [[2023 Oklahoma State Cowboys football team|Oklahoma State]]|7|2|10|4}}
+{{CFB standings entry|No. 15 [[2023 Oklahoma Sooners football team|Oklahoma]]|7|2|10|3}}
+{{CFB standings entry|[[2023 Iowa State Cyclones football team|Iowa State]]|6|3|7|6}}
+{{CFB standings entry|No. 18 [[2023 Kansas State Wildcats football team|Kansas State]]|6|3|9|4}}
+{{CFB standings entry|[[2023 West Virginia Mountaineers football team|West Virginia]]|6|3|9|4}}
+{{CFB standings entry|[[2023 Texas Tech Red Raiders football team|Texas Tech]]|5|4|7|6}}
+{{CFB standings entry|No. 23 [[2023 Kansas Jayhawks football team|Kansas]]|5|4|9|4}}
+{{CFB standings entry|[[2023 UCF Knights football team|UCF]]|3|6|6|7}}
+{{CFB standings entry|[[2023 TCU Horned Frogs football team|TCU]]|3|6|5|7}}
+{{CFB standings entry|[[2023 Houston Cougars football team|Houston]]|2|7|4|8}}
+{{CFB standings entry|[[2023 BYU Cougars football team|BYU]]|2|7|5|7}}
+{{CFB standings entry|[[2023 Baylor Bears football team|Baylor]]|2|7|3|9}}
+{{CFB standings entry|[[2023 Cincinnati Bearcats football team|Cincinnati]]|1|8|3|9}}
+{{CFB standings end|conf-title-game=[[Big 12 Championship Game|Championship]]: [[2023 Big 12 Championship Game|'''Texas 49''', Oklahoma State 21]]|poll=[[2023 NCAA Division I FBS football rankings#AP Poll|AP Poll]]|conf-champ=yes|champ-participant=yes|CFP-participant=yes
+}}<noinclude>
+[[Category:2023 NCAA Division I FBS standings templates|Big 12 Conference]]
+[[Category:Big 12 Conference football standings templates]]
+[[Category:2023 Big 12 Conference football season|τ]]
+</noinclude>

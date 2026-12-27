@@ -1,0 +1,123 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 2,
+ "prompt_sha256": "6772c47d78d7b2cd440d86c47c142ff46c7a7a693e1f4b8b2a5d1063c255e7cc",
+ "asked_at": "2026-12-10T13:44:54Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"games\": [\n    {\n      \"game\": \"R1-8v9\",\n      \"winner\": \"BYU\",\n      \"loser\": \"Indiana\",\n      \"score\": \"27-24\",\n      \"confidence\": 55,\n      \"why\": \"BYU's home-field advantage in Provo and earlier win over Notre Dame give them a slight edge over Indiana.\"\n    },\n    {\n      \"game\": \"R1-6v11\",\n      \"winner\": \"Tennessee\",\n      \"loser\": \"Iowa\",\n      \"score\": \"24-17\",\n      \"confidence\": 68,\n      \"why\": \"Tennessee's home crowd in Knoxville and battle-tested SEC defense will overwhelm Iowa's offense.\"\n    },\n    {\n      \"game\": \"R1-5v12\",\n      \"winner\": \"Texas\",\n      \"loser\": \"Boise State\",\n      \"score\": \"38-20\",\n      \"confidence\": 85,\n      \"why\": \"Texas has far superior talent and SEC-tested defense, easily handling Boise State at home in Austin.\"\n    },\n    {\n      \"game\": \"R1-7v10\",\n      \"winner\": \"Miami\",\n      \"loser\": \"Texas Tech\",\n      \"score\": \"38-28\",\n      \"confidence\": 68,\n      \"why\": \"Miami's explosive offense and stronger defense at home will outpace Texas Tech in a high-scoring matchup.\"\n    },\n    {\n      \"game\": \"QF-FIESTA\",\n      \"winner\": \"Utah\",\n      \"loser\": \"Miami\",\n      \"score\": \"34-31\",\n      \"confidence\": 58,\n      \"why\": \"Undefeated Utah's physicality and consistency in close games will edge out Miami's high-powered offense.\"\n    },\n    {\n      \"game\": \"QF-COTTON\",\n      \"winner\": \"Notre Dame\",\n      \"loser\": \"Tennessee\",\n      \"score\": \"27-20\",\n      \"confidence\": 62,\n      \"why\": \"Notre Dame's elite defense and more explosive scoring offense will prevail over Tennessee in a defensive battle.\"\n    },\n    {\n      \"game\": \"QF-PEACH\",\n      \"winner\": \"Georgia\",\n      \"loser\": \"BYU\",\n      \"score\": \"38-17\",\n      \"confidence\": 85,\n      \"why\": \"Georgia's dominant defense and home-state advantage in Atlanta will be too much for BYU.\"\n    },\n    {\n      \"game\": \"QF-ROSE\",\n      \"winner\": \"Texas\",\n      \"loser\": \"Wake Forest\",\n      \"score\": \"31-27\",\n      \"confidence\": 54,\n      \"why\": \"Texas's SEC-tested defense will slow down Wake Forest's high-scoring offense just enough to secure the win.\"\n    },\n    {\n      \"game\": \"SF-ORANGE\",\n      \"winner\": \"Georgia\",\n      \"loser\": \"Texas\",\n      \"score\": \"34-20\",\n      \"confidence\": 78,\n      \"why\": \"Georgia already defeated Texas decisively in the SEC Championship and will repeat that dominance.\"\n    },\n    {\n      \"game\": \"SF-SUGAR\",\n      \"winner\": \"Notre Dame\",\n      \"loser\": \"Utah\",\n      \"score\": \"27-24\",\n      \"confidence\": 53,\n      \"why\": \"Notre Dame's nation-leading defense will narrowly edge out undefeated Utah in a tightly contested semifinal.\"\n    },\n    {\n      \"game\": \"FINAL\",\n      \"winner\": \"Georgia\",\n      \"loser\": \"Notre Dame\",\n      \"score\": \"31-21\",\n      \"confidence\": 65,\n      \"why\": \"Georgia's elite offense and SEC-proven defense will overpower Notre Dame to claim the national championship.\"\n    }\n  ],\n  \"champion\": \"Georgia\",\n  \"champion_why\": \"Georgia boasts the most balanced and dominant resume, outscoring opponents 549-170 while conquering the SEC.\",\n  \"biggest_upset\": \"My biggest upset is 5-seed Texas defeating 4-seed Wake Forest in the Rose Bowl.\",\n  \"toughest_call\": {\n    \"game\": \"SF-SUGAR\",\n    \"why\": \"Undefeated Utah and 11-1 Notre Dame are evenly matched, making it a near coin flip.\"\n  },\n  \"summary\": \"Georgia caps off a dominant 15-1 season by defeating Notre Dame in Las Vegas to win the 2026-27 national championship.\"\n}",
+ "parsed": {
+  "games": [
+   {
+    "game": "R1-8v9",
+    "winner": "BYU",
+    "loser": "Indiana",
+    "score": "27-24",
+    "confidence": 55,
+    "why": "BYU's home-field advantage in Provo and earlier win over Notre Dame give them a slight edge over Indiana."
+   },
+   {
+    "game": "R1-6v11",
+    "winner": "Tennessee",
+    "loser": "Iowa",
+    "score": "24-17",
+    "confidence": 68,
+    "why": "Tennessee's home crowd in Knoxville and battle-tested SEC defense will overwhelm Iowa's offense."
+   },
+   {
+    "game": "R1-5v12",
+    "winner": "Texas",
+    "loser": "Boise State",
+    "score": "38-20",
+    "confidence": 85,
+    "why": "Texas has far superior talent and SEC-tested defense, easily handling Boise State at home in Austin."
+   },
+   {
+    "game": "R1-7v10",
+    "winner": "Miami",
+    "loser": "Texas Tech",
+    "score": "38-28",
+    "confidence": 68,
+    "why": "Miami's explosive offense and stronger defense at home will outpace Texas Tech in a high-scoring matchup."
+   },
+   {
+    "game": "QF-FIESTA",
+    "winner": "Utah",
+    "loser": "Miami",
+    "score": "34-31",
+    "confidence": 58,
+    "why": "Undefeated Utah's physicality and consistency in close games will edge out Miami's high-powered offense."
+   },
+   {
+    "game": "QF-COTTON",
+    "winner": "Notre Dame",
+    "loser": "Tennessee",
+    "score": "27-20",
+    "confidence": 62,
+    "why": "Notre Dame's elite defense and more explosive scoring offense will prevail over Tennessee in a defensive battle."
+   },
+   {
+    "game": "QF-PEACH",
+    "winner": "Georgia",
+    "loser": "BYU",
+    "score": "38-17",
+    "confidence": 85,
+    "why": "Georgia's dominant defense and home-state advantage in Atlanta will be too much for BYU."
+   },
+   {
+    "game": "QF-ROSE",
+    "winner": "Texas",
+    "loser": "Wake Forest",
+    "score": "31-27",
+    "confidence": 54,
+    "why": "Texas's SEC-tested defense will slow down Wake Forest's high-scoring offense just enough to secure the win."
+   },
+   {
+    "game": "SF-ORANGE",
+    "winner": "Georgia",
+    "loser": "Texas",
+    "score": "34-20",
+    "confidence": 78,
+    "why": "Georgia already defeated Texas decisively in the SEC Championship and will repeat that dominance."
+   },
+   {
+    "game": "SF-SUGAR",
+    "winner": "Notre Dame",
+    "loser": "Utah",
+    "score": "27-24",
+    "confidence": 53,
+    "why": "Notre Dame's nation-leading defense will narrowly edge out undefeated Utah in a tightly contested semifinal."
+   },
+   {
+    "game": "FINAL",
+    "winner": "Georgia",
+    "loser": "Notre Dame",
+    "score": "31-21",
+    "confidence": 65,
+    "why": "Georgia's elite offense and SEC-proven defense will overpower Notre Dame to claim the national championship."
+   }
+  ],
+  "champion": "Georgia",
+  "champion_why": "Georgia boasts the most balanced and dominant resume, outscoring opponents 549-170 while conquering the SEC.",
+  "biggest_upset": "My biggest upset is 5-seed Texas defeating 4-seed Wake Forest in the Rose Bowl.",
+  "toughest_call": {
+   "game": "SF-SUGAR",
+   "why": "Undefeated Utah and 11-1 Notre Dame are evenly matched, making it a near coin flip."
+  },
+  "summary": "Georgia caps off a dominant 15-1 season by defeating Notre Dame in Las Vegas to win the 2026-27 national championship."
+ },
+ "input_tokens": 44730,
+ "output_tokens": 3015,
+ "usd": 0.0359,
+ "raw_usage": {
+  "completion_tokens": 3015,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1938
+  },
+  "prompt_tokens": 44730,
+  "total_tokens": 47745
+ },
+ "seconds": 18.4
+}

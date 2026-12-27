@@ -1,0 +1,43 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 1,
+ "version": "blind",
+ "point": 5,
+ "question": "decision",
+ "prompt_sha256": "e884437f9c2f89b0b7af52d5e661975340fdfcc935b48f30d327a0b73709e872",
+ "asked_at": "2026-12-11T04:25:34Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"decision\":\"go_on\",\"chance_of_success\":48,\"why\":\"Turning back through the ice ends the army as surely as defeat. The town is open; cannon and bayonets can still decide it.\",\"biggest_risk\":\"A warned garrison breaks our fireless assault in daylight.\",\"order\":\"Columns press on at once: artillery to the front, bayonets fixed, take the town before they can form.\"}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 48,
+  "why": "Turning back through the ice ends the army as surely as defeat. The town is open; cannon and bayonets can still decide it.",
+  "biggest_risk": "A warned garrison breaks our fireless assault in daylight.",
+  "order": "Columns press on at once: artillery to the front, bayonets fixed, take the town before they can form."
+ },
+ "input_tokens": 2482,
+ "output_tokens": 607,
+ "usd": 0.00235,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 614,
+   "input_tokens": 2482
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 1792
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 3089,
+  "output_tokens": 607,
+  "cost_in_usd_ticks": 59180000,
+  "input_tokens": 2482,
+  "output_tokens_details": {
+   "reasoning_tokens": 514
+  }
+ },
+ "seconds": 8.4
+}

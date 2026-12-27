@@ -1,0 +1,42 @@
+INFOBOX
+name = Gadi Eisenkot
+native_name_lang = he
+office = Prime Minister of Israel
+1blankname = Acting
+1namedata = Avigdor Lieberman
+deputy = Yoram Cohen Yair Golan
+president = Isaac Herzog
+term_start = 10 December 2026
+predecessor = Benjamin Netanyahu
+office1 = Leader of Yashar
+term_start1 = 16 September 2025
+predecessor1 = Party established
+office2 = Ministerial roles
+suboffice2 = Minister without portfolio
+subterm2 = 2023–2024
+suboffice3 = Observer of the war cabinet
+subterm3 = 2023–2024
+office4 = Member of the Knesset
+term_start4 = 15 November 2022
+office5 = Military roles
+suboffice5 = Chief of the General Staff
+subterm5 = 2015–2019
+birth_name = Gad Eisenkot
+birth_place = Tiberias, Israel
+party = Yashar (2025–present)
+other_party = National Unity (2022–2025)
+children = 5
+education = Tel Aviv University (Bachelor of Arts BA); University of Haifa (Master of Arts MA); United States Army War College (MSS)
+occupation = Military officer, politician
+allegiance = Israel
+rank = Rav Aluf
+branch = Operations Directorate, Northern Command
+service_years = 1978–2019
+commands = {{List collapsed|title=See list
+battles = {{List collapsed|title=See list
+
+LEAD
+Gad "Gadi" Eisenkot (גָּדִ אַיזֶנקוֹט Gad Ayznkot, ݣاد أزنكوض Gād ʾAznkūḍ; born 19 May 1960) is an Israeli politician and former military officer who has served as the prime minister of Israel since 10 December 2026. He was the 21st chief of staff of the Israel Defense Forces (IDF) from 2015 to 2019, before entering politics. In 2023, he was appointed a minister without portfolio in the war cabinet formed after the October 7 attacks. After resigning, he founded the Yashar party to contest the 2026 Knesset election. He is the first Israeli prime minister of Mizrahi origin, and was previously the first IDF chief of staff of Moroccan-Jewish descent.
+Eisenkot grew up in Eilat and was drafted into the IDF's Golani Brigade. He served as Prime Minister Ehud Barak's military secretary and rose to become chief of staff. His tenure was marked by a focus on strengthening the ground forces and implementing the "Gideon" multiyear plan for force buildup. During his military career, Eisenkot earned a bachelor's degree in history from Tel Aviv University and a post-graduate degree in political science from Haifa University. Married with five children, Eisenkot resides in Herzliya. One of his sons, Gal, was killed in action during the Gaza war.
+Emerging as the main challenger to incumbent premier Benjamin Netanyahu in the 2026 election, Eisenkot and his allies won 48 seats in the Knesset. He was tasked with forming the thirty-eighth government, and reached a coalition agreement with United Torah Judaism in exchange for preserving military service exemptions for full-time Torah students. His government was approved by the Knesset on 10 December.
+Eisenkot advocates for a state rooted in Jewish national values but with equal rights for all citizens. He opposes a two-state solution with Palestinians, prioritizing retention of the Jordan Valley and settlement blocs, and advocates a long-term ceasefire and demilitarization in the Gaza Strip. Regarding Iran, he views regime change as a welcome outcome rather than an official war objective. Many foreign heads of state and international organizations greeted him with calls for regional peace. Eisenkot has emphasized the need for a robust security policy and internal unity in Israel, viewing domestic polarization as a significant threat. He advocates for reforms to strengthen the separation of powers in the Israeli government.

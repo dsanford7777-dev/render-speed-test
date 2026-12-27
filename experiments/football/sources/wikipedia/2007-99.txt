@@ -1,0 +1,1434 @@
+{{short description|American college football season}}
+{{Use mdy dates|date=August 2023}}
+{{Use American English|date=February 2026}}
+{{Infobox NCAA team season
+  |year=2007
+  |team=LSU Tigers
+  |image=Louisiana State University (block logo).svg
+  |image_size=125
+  |conference=Southeastern Conference
+  |short_conf=SEC
+  |division=Western Division
+  |CoachRank=1 
+  |APRank=1 
+  |BCSRank=
+  |record=12–2
+  |conf_record=6–2
+  |head_coach=[[Les Miles]]
+  |hc_year=3rd
+  |off_coach=[[Gary Crowton]]
+  |oc_year=1st
+  |def_coach=[[Bo Pelini]]
+  |dc_year=3rd
+  |off_scheme=[[Pro-style offense|Pro-style]]
+  |def_scheme=[[4–3 defense|4–3]]
+  |stadium=[[Tiger Stadium (LSU)|Tiger Stadium]]
+  |champion= Consensus national champion<br>SEC champion<br>SEC Western Division champion
+  |bowl= [[2008 BCS National Championship Game|BCS National Championship Game]]
+  |bowl_result=<br>W 38–24 vs. [[2007 Ohio State Buckeyes football team|Ohio State]]
+  |conf_champ=[[2007 SEC Championship Game|SEC Championship Game]]
+  |conf_champ_result= <br>W 21–14 vs. [[2007 Tennessee Volunteers football team|Tennessee]]
+}}
+{{2007 SEC football standings}}
+
+The '''2007 LSU Tigers football team''' represented [[Louisiana State University]] during the [[2007 NCAA Division I FBS football season]]. It won the [[Southeastern Conference]] (SEC) championship and the [[College football national championships in NCAA Division I FBS|national championship]]–their third claimed national championship and fourth recognized by the NCAA and the college football community.<ref name="ncaa.com">{{cite web|url=https://www.ncaa.com/history/football/fbs |title=FBS College Football History |publisher=NCAA.com |access-date=2015-12-09}}</ref> It was the team’s second national championship in five years and first consensus national championship since [[1958 LSU Tigers football team|1958]].
+
+The team's head coach was [[Les Miles]], who entered his third year at the helm.  They were led on the field by senior quarterback [[Matt Flynn (American football)|Matt Flynn]], running back [[Jacob Hester]], and senior defensive tackle [[Glenn Dorsey]], a two-time [[2007 College Football All-America Team|All-American]] and winner of multiple national trophies and awards. They played their home games at [[Tiger Stadium (LSU)|Tiger Stadium]] in [[Baton Rouge, Louisiana]].
+
+The team overcame two triple-[[Overtime (sports)|overtime]] losses and four other close games to become the first two-loss national champion in the [[Bowl Championship Series|BCS]]/[[College Football Playoff|CFP]] era and the first two-loss national champion since the [[1960 Minnesota Golden Gophers football team|1960 Minnesota Golden Gophers]]. On their way to the BCS national championship, the Tigers won their tenth SEC championship by defeating [[2007 Tennessee Volunteers football team|Tennessee]] in the [[2007 SEC Championship Game|SEC Championship Game]].
+
+The Tigers finished the season having earned the Southeastern Conference championship trophy, the [[Grantland Rice Award]], the [[MacArthur Trophy]],<ref>{{Deprecated archive|url=https://archive.today/20120731041931/http://www.footballfoundation.com/news.php?id=1423|title=MacArthur Trophy Claimed by Louisiana State Tigers}}</ref> the Associated Press Trophy and the [[AFCA National Championship Trophy]].
+
+==Pre-season==
+LSU was ranked No.&nbsp;2 in the preseason USA Today [[Coaches Poll]] and the preseason [[AP Poll]].<ref>[https://www.espn.com/college-football/rankings?pollId=null&seasonYear=2007&weekNumber=1  2007 AP and Coaches preseason polls]</ref>
+
+In the pre-season, returning quarterback Matt Flynn was named one of the top-10 impact seniors for 2007.<ref name="q283">{{cite web | last=Schlabach | first=Mark | title=Schlabach: Seniors to watch in 2007 | website=ESPN.com | date=2007-06-22 | url=https://www.espn.com/college-football/columns/story?columnist=schlabach_mark&id=2912812 | access-date=2024-11-11}}</ref>  Senior tailback Alley Broussard left the team on July 24 to concentrate on academics. Broussard had started eight games, but was not expected to start in 2007.<ref>{{cite web|url=https://www.espn.com/college-football/news/story?id=2947746|title=LSU running back Broussard leaves team|date=2007-04-24|publisher=ESPN| access-date= 22 November 2007 <!--DASHBot-->}}</ref>
+
+===Coaching changes===
+*[[Jimbo Fisher]] decided to leave LSU after seven years as the offensive coordinator to take the same position at [[Florida State University|FSU]], where he was designated as the eventual successor to head coach [[Bobby Bowden]]. He was replaced by [[Gary Crowton]] who was the offensive coordinator for [[Oregon Ducks football|Oregon]] in 2005 & 2006.
+*[[Todd Monken]], who came to LSU with Les Miles in 2005, decided to leave after just two years as the passing game coordinator/wide receivers coach. It is '''rumored''' that Monken was unhappy that he was not chosen as the OC.{{Citation needed|date=August 2007}}  He was replaced by D.J. McCarthy.
+*[[Stacy Searels]], the offensive line coach, was replaced by [[Greg Studrawa]] who had been the offensive coordinator at [[Bowling Green University|Bowling Green]] the previous four years.  Searels left LSU to take the same position at [[University of Georgia|Georgia]].
+
+===2007 recruiting class===
+LSU signed a total of 26 players for the 2007 recruiting class. The 2007 class was a solid recruiting class for [[Les Miles]] and the LSU Football program. The class was headlined by safety Chad Jones, wide receivers Demetrius Byrd and [[Terrance Tolliver]], quarterback [[Jarrett Lee]], and defensive tackle Joseph Barksdale.  LSU did miss out on signing [[Joe McKnight]], the top recruit out of Louisiana who decided to commit to [[University of Southern California|USC]] instead.  Overall, the 2007 LSU recruiting class was ranked No.&nbsp;4 by [http://rivals100.rivals.com/teamrank.asp?SID=880 rivals.com] and No.&nbsp;5 by [http://scout.scout.com/a.z?s=73&p=9&c=14&yr=2007 scout.com].
+{{Clear}}
+
+{{College athlete recruit start|40=no|collapse=yes|year=2007}}
+{{College athlete recruit entry
+| recruit    = Kentravis Aubrey
+| position   = DE
+| hometown   = Bastrop, Louisiana
+| highschool = [[Bastrop High School (Louisiana)|Bastrop High School]]
+| feet   = 6
+| inches = 3
+| weight = 285
+| 40     = 
+| commitdate   = 03/11/2006
+| scout stars  = 3
+| rivals stars = 4
+| espn grade   = 74
+}}
+{{College athlete recruit entry
+| recruit    = Joseph Barksdale
+| position   = DT
+| hometown   = Detroit
+| highschool = [[Cass Technical High School]]
+| feet   = 6
+| inches = 6
+| weight = 323
+| 40     = 
+| commitdate   = 01/06/2007
+| scout stars  = 5
+| rivals stars = 4
+| espn grade   = 79
+}}
+{{College athlete recruit entry
+| recruit    = DeAngelo Benton
+| position   = WR
+| hometown   = Bastrop, Louisiana
+| highschool = [[Bastrop High School (Louisiana)|Bastrop High School]]
+| feet   = 6
+| inches = 3
+| weight = 195
+| 40     = 
+| commitdate   = 05/25/2006
+| scout stars  = 4
+| rivals stars = 4
+| espn grade   = 81
+}}
+{{College athlete recruit entry
+| recruit    = Will Blackwell
+| position   = DT
+| hometown   = West Monroe, Louisiana
+| highschool = [[West Monroe High School]]
+| feet   = 6
+| inches = 4
+| weight = 296
+| 40     = 
+| commitdate   = 01/14/2007
+| scout stars  = 4
+| rivals stars = 4
+| espn grade   = 79
+}}
+{{College athlete recruit entry
+| recruit    = Delvin Breaux
+| position   = DB
+| hometown   = New Orleans
+| highschool = [[McDonogh 35 Senior High School]]
+| feet   = 6
+| inches = 0
+| weight = 175
+| 40     = 
+| commitdate   = 06/13/2006
+| scout stars  = 3
+| rivals stars = 3
+| espn grade   = 40
+}}
+{{College athlete recruit entry
+| recruit    = [[Ron Brooks]]
+| position   = ATH
+| hometown   = Irving, Texas
+| highschool = [[MacArthur High School (Irving, Texas)|MacArthur High School]]
+| feet   = 6
+| inches = 0
+| weight = 170
+| 40     = 
+| commitdate   = 01/11/2007
+| scout stars  = 4
+| rivals stars = 4
+| espn grade   = 79
+}}
+{{College athlete recruit entry
+| recruit    = [[Demetrius Byrd]]
+| position   = WR
+| hometown   = Poplarville, Mississippi
+| highschool = [[Pearl River Community College]]
+| feet   = 6
+| inches = 2
+| weight = 195
+| 40     = 
+| commitdate   = 01/20/2007
+| scout stars  = 5
+| rivals stars = 4
+| espn grade   = N/A
+}}
+{{College athlete recruit entry
+| recruit    = Shomari Clemons
+| position   = DB
+| hometown   = West Monroe, Louisiana
+| highschool = [[West Monroe High School]]
+| feet   = 6
+| inches = 2
+| weight = 229
+| 40     = 
+| commitdate   = N/A
+| scout stars  = 3
+| rivals stars = 4
+| espn grade   = 80
+}}
+{{College athlete recruit entry
+| recruit    = Jordon Corbin
+| position   = TE
+| hometown   = Lakeland, Florida
+| highschool = [[Lakeland Senior High School (Florida)|Lakeland Senior High School]]
+| feet   = 6
+| inches = 5
+| weight = 235
+| 40     = 
+| commitdate   = 06/02/2006
+| scout stars  = 4
+| rivals stars = 4
+| espn grade   = 40
+}}
+{{College athlete recruit entry
+| recruit    = Sidell Corley
+| position   = DE
+| hometown   = Mobile, Alabama
+| highschool = [[McGill-Toolen High School]]
+| feet   = 6
+| inches = 4
+| weight = 250
+| 40     = 
+| commitdate   = 02/04/2007
+| scout stars  = 4
+| rivals stars = 4
+| espn grade   = 79
+}}
+{{College athlete recruit entry
+| recruit    = Andrew Crutchfield
+| position   = K
+| hometown   = Concord, North Carolina
+| highschool = [[Northwest Cabarrus High School]]
+| feet   = 6
+| inches = 0
+| weight = 175
+| 40     = 
+| commitdate   = 08/03/2006
+| scout stars  = 3
+| rivals stars = 3
+| espn grade   = 76
+}}
+{{College athlete recruit entry
+| recruit    = Josh Dworaczyk
+| position   = OL
+| hometown   = New Iberia, Louisiana
+| highschool = [[Catholic High School (New Iberia, Louisiana)|Catholic High School]]
+| feet   = 6
+| inches = 5
+| weight = 263
+| 40     = 
+| commitdate   = 08/02/2006
+| scout stars  = 3
+| rivals stars = 4
+| espn grade   = 73
+}}
+{{College athlete recruit entry
+| recruit    = Stefoin Francois
+| position   = DB
+| hometown   = Reserve, Louisiana
+| highschool = [[East Saint John High School]]
+| feet   = 6
+| inches = 0
+| weight = 188
+| 40     = 
+| commitdate   = 02/05/2007
+| scout stars  = 4
+| rivals stars = 4
+| espn grade   = 78
+}}
+{{College athlete recruit entry
+| recruit    = [[T-Bob Hebert]]
+| position   = OL
+| hometown   = Norcross, Georgia
+| highschool = [[Greater Atlanta Christian School]]
+| feet   = 6
+| inches = 3
+| weight = 256
+| 40     = 
+| commitdate   = 10/26/2006
+| scout stars  = 3
+| rivals stars = 4
+| espn grade   = 80
+}}
+{{College athlete recruit entry
+| recruit    = [[Josh Jasper]]
+| position   = K
+| hometown   = Memphis, Tennessee
+| highschool = [[Ridgeway High School (Memphis, Tennessee)|Ridgeway High School]]
+| feet   = 6
+| inches = 0
+| weight = 165
+| 40     = 
+| commitdate   = 08/31/2006
+| scout stars  = 2
+| rivals stars = 3
+| espn grade   = 78
+}}
+{{College athlete recruit entry
+| recruit    = [[Chad Jones]]
+| position   = ATH
+| hometown   = Baton Rouge, Louisiana
+| highschool = [[Southern Laboratory High School]]
+| feet   = 6
+| inches = 2
+| weight = 220
+| 40     = 
+| commitdate   = 02/07/2007
+| scout stars  = 5
+| rivals stars = 5
+| espn grade   = 79
+}}
+{{College athlete recruit entry
+| recruit    = Jarvis Jones
+| position   = OL
+| hometown   = Rosenberg, Texas
+| highschool = [[Lamar Cons High School]]
+| feet   = 6
+| inches = 7
+| weight = 250
+| 40     = 
+| commitdate   = 12/04/2006
+| scout stars  = 4
+| rivals stars = 4
+| espn grade   = 71
+}}
+{{College athlete recruit entry
+| recruit    = Phelon Jones
+| position   = ATH
+| hometown   = Mobile, Alabama
+| highschool = [[McGill-Toolen High School]]
+| feet   = 6
+| inches = 1
+| weight = 185
+| 40     = 
+| commitdate   = 12/10/2006
+| scout stars  = 4
+| rivals stars = 4
+| espn grade   = 81
+}}
+{{College athlete recruit entry
+| recruit    = Mitch Joseph
+| position   = TE
+| hometown   = New Iberia, Louisiana
+| highschool = [[Catholic High School (New Iberia, Louisiana)|Catholic High School]]
+| feet   = 6
+| inches = 4
+| weight = 243
+| 40     = 
+| commitdate   = 04/01/2006
+| scout stars  = 4
+| rivals stars = 3
+| espn grade   = 78
+}}
+{{College athlete recruit entry
+| recruit    = [[Jarrett Lee]]
+| position   = QB
+| hometown   = Brenham, Texas
+| highschool = [[Brenham High School]]
+| feet   = 6
+| inches = 2
+| weight = 192
+| 40     = 
+| commitdate   = 05/31/2006
+| scout stars  = 4
+| rivals stars = 4
+| espn grade   = 81
+}}
+{{College athlete recruit entry
+| recruit    = Ernest McCoy
+| position   = OL
+| hometown   = Belle Glade, Florida
+| highschool = [[Glades Central High School]]
+| feet   = 6
+| inches = 5
+| weight = 330
+| 40     = 
+| commitdate   = 12/04/2006
+| scout stars  = 4
+| rivals stars = 4
+| espn grade   = 77
+}}
+{{College athlete recruit entry
+| recruit    = Drake Nevis
+| position   = DT
+| hometown   = Marrero, Louisiana
+| highschool = [[John Ehret High School]]
+| feet   = 6
+| inches = 1
+| weight = 281
+| 40     = 
+| commitdate   = 12/10/2006
+| scout stars  = 4
+| rivals stars = 4
+| espn grade   = 74
+}}
+{{College athlete recruit entry
+| recruit    = Stevan Ridley
+| position   = ATH
+| hometown   = Natchez, Mississippi
+| highschool = [[Trinity Episcopal Day School|Trinity Episcopal School]]
+| feet   = 6
+| inches = 0
+| weight = 211
+| 40     = 
+| commitdate   = 03/27/2006
+| scout stars  = 4
+| rivals stars = 4
+| espn grade   = 78
+}}
+{{College athlete recruit entry
+| recruit    = Alex Russian
+| position   = TE
+| hometown   = Round Rock, Texas
+| highschool = [[Round Rock High School]]
+| feet   = 6
+| inches = 4
+| weight = 231
+| 40     = 
+| commitdate   = 06/19/2006
+| scout stars  = 4
+| rivals stars = 3
+| espn grade   = 78
+}}
+{{College athlete recruit entry
+| recruit    = [[Terrance Toliver]]
+| position   = WR
+| hometown   = Hempstead, Texas
+| highschool = [[Hempstead High School (Texas)|Hempstead High School]]
+| feet   = 6
+| inches = 4
+| weight = 185
+| 40     = 
+| commitdate   = 02/06/2007
+| scout stars  = 5
+| rivals stars = 5
+| espn grade   = 86
+}}
+{{College athlete recruit entry
+| recruit    = John Williams
+| position   = ATH
+| hometown   = Breaux Bridge, Louisiana
+| highschool = [[Breaux Bridge High School]]
+| feet   = 5
+| inches = 11
+| weight = 175
+| 40     = 
+| commitdate   = 03/04/2006
+| scout stars  = 4
+| rivals stars = 4
+| espn grade   = 76
+}}
+{{College athlete recruit end
+| 40               = no
+| year             = 2007
+| rivals ref title = LSU Commit List 2007
+| scout ref title  = Scout.com Football Recruiting: LSU
+| espn ref title   = 2007 Player Commitments – LSU
+| rivals school    = lsu
+| scout s          = 107
+| espn schoolid    = 99
+| scout overall    = #5
+| rivals overall   = #4
+| accessdate       = October 5, 2007
+| collapse         = yes
+}}
+
+===Key losses===
+*[[Dwayne Bowe]], WR, first round draft pick<ref name="ESPN – 2007 NFL Draft">{{Cite web |url=http://sports-ak.espn.go.com/nfl/draft07/index |title=ESPN – 2007 NFL Draft<!-- Bot generated title --> |access-date=2007-09-27 |archive-date=2007-10-02 |archive-url=https://web.archive.org/web/20071002021251/http://sports-ak.espn.go.com/nfl/draft07/index |url-status=dead }}</ref>
+*[[Buster Davis (wide receiver)|Craig Davis]], WR, first round draft pick<ref name="ESPN – 2007 NFL Draft"/>
+*[[LaRon Landry]], S, first round draft pick<ref name="ESPN – 2007 NFL Draft"/>
+*[[JaMarcus Russell]], QB, first overall draft pick<ref name="ESPN – 2007 NFL Draft"/>
+*[[Justin Vincent]], RB, 2003 SEC Championship & Sugar Bowl MVP<ref>[http://louisianastate.scout.com/a.z?s=107&p=8&c=1&nid=1911907 Scout.com: Justin Vincent Profile<!-- Bot generated title -->]</ref>
+
+==Schedule==
+The schedule was ranked as the No.&nbsp;3 toughest home schedule.<ref>{{cite web|url=https://sports.yahoo.com/ncaaf/news;_ylt=ArtvqpQefn2niKTGykZ7ji8cvrYF?slug=rivals-133598&prov=rivals&type=lgns |title=Road to glory will be tough one for Seminoles |first=Steve |last=Megargee |publisher=Rivals.com |access-date=June 21, 2007 }}{{dead link|date=June 2017 |bot=InternetArchiveBot |fix-attempted=yes }}</ref>
+
+{{CFB schedule
+| rankyear = 2007
+| poll = [[2007 NCAA Division I FBS football rankings#AP Poll|AP Poll]] (and [[2007 NCAA Division I FBS football rankings#BCS standings|BCS standings]], after October 14) - Released prior to game
+| timezone = Central
+
+|{{CFB schedule entry
+| date = {{dow tooltip|August 30, 2007}}
+| time = 7:00&nbsp;p.m.
+| w/l = w
+| away = y
+| rank = 2
+| opponent = [[2007 Mississippi State Bulldogs football team|Mississippi State]]
+| gamename = [[LSU–Mississippi State football rivalry|rivalry]]
+| site_stadium = [[Davis Wade Stadium]]
+| site_cityst = [[Starkville, Mississippi|Starkville, MS]]
+| tv = [[ESPN]]
+| score = 45–0
+| attend = 50,112
+}}
+|{{CFB schedule entry
+| date = September 8
+| time = 8:15&nbsp;p.m.
+| w/l = w
+| nonconf = y
+| rank = 2
+| opponent = [[2007 Virginia Tech Hokies football team|Virginia Tech]]
+| opprank = 9
+| gamename = [[College GameDay (football)|College GameDay]]
+| site_stadium = [[Tiger Stadium (LSU)|Tiger Stadium]]
+| site_cityst = [[Baton Rouge, Louisiana|Baton Rouge, LA]]
+| tv = ESPN
+| score = 48–7
+| attend = 92,739
+}}
+|{{CFB schedule entry
+| date = September 15
+| time = 7:00&nbsp;p.m.
+| w/l = w
+| nonconf = y
+| rank = 2
+| opponent = [[2007 Middle Tennessee Blue Raiders football team|Middle Tennessee]]
+| site_stadium = Tiger Stadium
+| site_cityst = Baton Rouge, LA
+| tv = [[Pay-per-view|PPV]]
+| score = 44–0
+| attend = 92,407
+}}
+|{{CFB schedule entry
+| date = September 22
+| time = 2:30&nbsp;p.m.
+| w/l = w
+| rank = 2
+| opponent = [[2007 South Carolina Gamecocks football team|South Carolina]]
+| opprank = 12
+| site_stadium = Tiger Stadium
+| site_cityst = Baton Rouge, LA
+| tv = [[SEC on CBS|CBS]]
+| score = 28–16
+| attend = 92,530
+}}
+|{{CFB schedule entry
+| date = September 29
+| time = 11:00&nbsp;a.m.
+| w/l = w
+| nonconf = y
+| away = y
+| rank = 2
+| opponent = [[2007 Tulane Green Wave football team|Tulane]]
+| gamename = [[Tiger Rag (LSU-Tulane)|Battle for the Rag]]
+| site_stadium = [[Louisiana Superdome]]
+| site_cityst = [[New Orleans|New Orleans, LA]]
+| tv = [[ESPN2]]
+| score = 34–9
+| attend = 58,769
+}}
+|{{CFB schedule entry
+| date = October 6
+| time = 7:00&nbsp;p.m.
+| w/l = w
+| rank = 1
+| opponent = [[2007 Florida Gators football team|Florida]]
+| opprank = 9
+| gamename = [[Florida–LSU football rivalry|rivalry]]) ([[College GameDay (football)|College GameDay]]
+| site_stadium = Tiger Stadium
+| site_cityst = Baton Rouge, LA
+| tv = CBS
+| score = 28–24
+| attend = 92,910
+}}
+|{{CFB schedule entry
+| date = October 13
+| time = 2:30&nbsp;p.m.
+| w/l = l
+| away = y
+| rank = 1
+| opponent = [[2007 Kentucky Wildcats football team|Kentucky]]
+| opprank = 17
+| site_stadium = [[Commonwealth Stadium (Kentucky)|Commonwealth Stadium]]
+| site_cityst = [[Lexington, Kentucky|Lexington, KY]]
+| tv = CBS
+| score = 37–43
+| overtime = 3OT
+| attend = 70,902
+}}
+|{{CFB schedule entry
+| date = October 20
+| time = 8:00&nbsp;p.m.
+| w/l = w
+| rank = 4
+| opponent = [[2007 Auburn Tigers football team|Auburn]]
+| opprank = 17
+| gamename = [[Auburn–LSU football rivalry|Tiger Bowl]]
+| site_stadium = Tiger Stadium
+| site_cityst = Baton Rouge, LA
+| tv = ESPN
+| score = 30–24
+| attend = 92,630
+}}
+|{{CFB schedule entry
+| date = November 3
+| time = 4:00&nbsp;p.m.
+| w/l = w
+| away = y
+| rank = 3
+| opponent = [[2007 Alabama Crimson Tide football team|Alabama]]
+| opprank = 17
+| gamename = [[Alabama–LSU football rivalry|rivalry]]
+| site_stadium = [[Bryant–Denny Stadium]]
+| site_cityst = [[Tuscaloosa, Alabama|Tuscaloosa, AL]]
+| tv = CBS
+| score = 41–34
+| attend = 92,138
+}}
+|{{CFB schedule entry
+| date = November 10
+| time = 7:00&nbsp;p.m.
+| w/l = w
+| nonconf = y
+| homecoming = y
+| rank = 2
+| opponent = [[2007 Louisiana Tech Bulldogs football team|Louisiana Tech]]
+| site_stadium = Tiger Stadium
+| site_cityst = Baton Rouge, LA
+| tv = PPV
+| score = 58–10
+| attend = 92,512
+}}
+|{{CFB schedule entry
+| date = November 17
+| time = 2:30&nbsp;p.m.
+| w/l = w
+| away = y
+| rank = 1
+| opponent = [[2007 Ole Miss Rebels football team|Ole Miss]]
+| gamename = [[Magnolia Bowl]]
+| site_stadium = [[Vaught–Hemingway Stadium]]
+| site_cityst = [[Oxford, Mississippi|Oxford, MS]]
+| tv = CBS
+| score = 41–24
+| attend = 60,850
+}}
+|{{CFB schedule entry
+| date = {{dow tooltip|November 23, 2007}}
+| time = 1:30&nbsp;p.m.
+| w/l = l
+| rank = 1
+| opponent = [[2007 Arkansas Razorbacks football team|Arkansas]]
+| gamename = [[Arkansas–LSU football rivalry|Battle for the Boot]]
+| site_stadium = Tiger Stadium
+| site_cityst = Baton Rouge, LA
+| tv = CBS
+| score = 48–50
+| overtime = 3OT
+| attend = 92,606
+}}
+|{{CFB schedule entry
+| date = December 1
+| time = 3:00&nbsp;p.m.
+| w/l = w
+| neutral = y
+| rank = 7
+| opponent = [[2007 Tennessee Volunteers football team|Tennessee]]
+| opprank = 14
+| gamename = [[2007 SEC Championship Game|SEC Championship Game]]
+| site_stadium = [[Georgia Dome]]
+| site_cityst = [[Atlanta|Atlanta, GA]]
+| tv = CBS
+| score = 21–14
+| attend = 73,832
+}}
+|{{CFB schedule entry
+| date = {{Dow tooltip|January 7, 2008|df=F j, Y}}
+| time = 6:30&nbsp;p.m.
+| w/l = w
+| neutral = y
+| nonconf = y
+| rank = 2
+| opponent = [[2007 Ohio State Buckeyes football team|Ohio State]]
+| opprank = 1
+| gamename = [[2008 BCS National Championship Game|BCS National Championship Game]]) ([[College GameDay (football)|College GameDay]]
+| site_stadium = Louisiana Superdome
+| site_cityst = New Orleans, LA
+| tv = [[Fox Broadcasting Company|FOX]]
+| score = 38–24
+| attend = 79,651
+}}
+}}
+
+'''Schedule Source:'''<ref>{{cite web|url=http://www.nationalchamps.net/NCAA/college_football_2007_schedules/louisianastate.htm|title=LSU Tigers football schedule|work=nationalchamps.net}}</ref>
+
+==Rankings==
+[[File:20070104 LSU Tigers BCS bus.JPG|thumb|right|The LSU team bus at [[New Orleans Marriott]] viewed from [[Sheraton New Orleans]]]]
+{{see also|2007 NCAA Division I FBS football rankings}}
+
+{{NCAA Division I FBS football rankings
+| finalpollweek = 15
+| AP_pre = 2
+| AP_1 = 2
+| AP_2 = 2
+| AP_3 = 2
+| AP_4 = 2
+| AP_5 = 1
+| AP_6 = 1
+| AP_7 = 5
+| AP_8 = 3
+| AP_9 = 3
+| AP_10 = 2
+| AP_11 = 1
+| AP_12 = 1
+| AP_13 = 5
+| AP_14 = 2
+| AP_15 = 1
+| coaches_pre = 2
+| coaches_1 = 2
+| coaches_2 = 2
+| coaches_3 = 2
+| coaches_4 = 2
+| coaches_5 = 2
+| coaches_6 = 1
+| coaches_7 = 5
+| coaches_8 = 3
+| coaches_9 = 3
+| coaches_10 = 2
+| coaches_11 = 1
+| coaches_12 = 1
+| coaches_13 = 7
+| coaches_14 = 2
+| coaches_15 = 1
+| harrisfirstweek = 4
+| harris_4 = 2
+| harris_5 = 2
+| harris_6 = 1
+| harris_7 = 5
+| harris_8 = 3
+| harris_9 = 3
+| harris_10 = 2
+| harris_11 = 1
+| harris_12 = 1
+| harris_13 = 5
+| harris_14 = 2
+| bcsfirstweek = 7
+| bcs_7 = 4
+| bcs_8 = 3
+| bcs_9 = 3
+| bcs_10 = 2
+| bcs_11 = 1
+| bcs_12 = 1
+| bcs_13 = 7
+| bcs_14 = 2
+}}
+
+==Game summaries==
+
+===Mississippi State===
+{{see also|2007 Mississippi State Bulldogs football team}}
+{{AFB game box start
+|Title=
+|Visitor='''LSU'''
+|V1=3 |V2=14 |V3=14 |V4=14
+|Host=Mississippi St
+|H1=0 |H2=0 |H3=0 |H4=0
+|Date=August 30
+|Location=[[Davis Wade Stadium]], [[Starkville, Mississippi]]
+|StartTime=
+|TimeZone=
+|ElapsedTime=
+|Attendance=
+|Weather=
+|Referee=
+|TVAnnouncers=
+|TVStation=
+}}
+{{AFB game box end}}
+
+LSU and Mississippi State kicked off the [[2007 NCAA Division I FBS football season|2007 college football season]] in a Thursday night [[Southeastern Conference|SEC]] contest broadcast live on [[ESPN]]. Through much of the first half it appeared as though Mississippi State was up to the daunting task of challenging the Tigers, then the [[2007 NCAA Division I FBS football rankings|#2-ranked]] team in the country behind only [[2007 USC Trojans football team|USC]], as MSU clung to a 3–0 deficit until the end of the second quarter, when LSU scored 14 points in the last six minutes of the first half, opening the door for the Tigers to cruise to the final 45–0 margin.
+
+LSU [[Placekicker|K]] [[Colt David]] warmed up the scoreboard for the Tigers' offense with a 27-yard field goal with 6:28 remaining in the first quarter.<ref>{{cite web|url=http://www.mstateathletics.com/fls/16800/stats/fb/2007/ms0830.htm?SPSID=90890&SPID=10997&DB_OEM_ID=16800|title=LSU vs Mississippi State (Aug 30, 2007)|date=2007-08-30|publisher=mstateathletics.com|access-date=30 December 2007 <!--DASHBot-->|archive-date=2011-07-20|archive-url=https://web.archive.org/web/20110720002247/http://www.mstateathletics.com/fls/16800/stats/fb/2007/ms0830.htm?SPSID=90890&SPID=10997&DB_OEM_ID=16800|url-status=dead}}</ref> Tigers' [[Running back|RB]] [[Keiland Williams]] would score twice in the second quarter on one-yard runs with 5:52, then 0:00 on the clock to push LSU's lead to 17–0 at the half. In the third quarter, the Tigers' distanced themselves with two eleven-yard touchdown passes from [[Quarterback|QB]] [[Matt Flynn (American football)|Matt Flynn]] to [[Wide receiver|WR]] [[Early Doucet]] (12:53) and [[Running back|RB]] Charles Scott (2:09), bringing the score to 31–0 to start the fourth quarter. LSU [[Quarterback|backup QB]] [[Ryan Perriloux]] sealed the Tigers' victory in the fourth quarter with a three-yard touchdown scramble (8:20), followed by a 15-yard touchdown pass to [[Wide receiver|WR]] [[Brandon LaFell]] (5:45).
+<!--  Commented out because image was deleted: [[File:Steltzw.jpg|left|thumbnail|[[Craig Steltz]] runs back one of his three [[interceptions]] against [[2007 Mississippi State Bulldogs football team#LSU|Mississippi State]].|{{deletable image-caption|1=Monday, 28 January 2008}}]] -->
+LSU's dominance included earning 22 first downs to MSU's 9 and yielding MSU just ten rushing yards on 26 carries. LSU [[Fullback (American football)|FB]] [[Jacob Hester]] led the Tigers with 14 carries for 72 yards (4.9 yards per carry), while [[Early Doucet]] paced LSU's passing attack with 9 catches for 78 yards, including the 11-yard touchdown strike he caught in the third quarter; he was the only LSU receiver to catch more than one pass. For MSU, [[Running back|RB]] Anthony Dixon led the Bulldogs on the ground with just 29 yards on 13 carries (2.2 average). [[Running back|RB]] Arnil Stallworth led MSU with only 3 pass receptions for 33 yards.
+
+LSU starting [[Quarterback|QB]] [[Matt Flynn (American football)|Matt Flynn]] paced his team's offense by completing 12 of 19 passes for 128 yards and two touchdowns and rushing 11 times for 42 yards. [[Ryan Perriloux]] ran the Tigers' offense well in relief duty, completing 2 of 3 passes for 21 yards and a touchdown and running 3 times for 12 yards and another score. For MSU, [[Quarterback|QB]] [[Michael Henig]] completed just 11 of 28 passes on his way to a school record-tying six [[interception]]-performance.<ref>{{cite web |url=http://www.mstateathletics.com/ViewArticle.dbml?SPSID=90890&SPID=10997&DB_OEM_ID=16800&ATCLID=1180926 |title=Tigers Back Up No. 2 Ranking With 45–0 Victory Over Bulldogs |date=2007-08-30 |publisher=Mississippi State University Bulldogs |access-date=2007-12-30 |archive-date=2011-07-20 |archive-url=https://web.archive.org/web/20110720002259/http://www.mstateathletics.com/ViewArticle.dbml?SPSID=90890&SPID=10997&DB_OEM_ID=16800&ATCLID=1180926 |url-status=dead }}</ref> He was [[Quarterback sack|sacked]] three times for a cumulative loss of 30 yards.
+
+Defensively, LSU [[Linebacker|LB]] Ali Highsmith led the Tigers with eight total tackles. Tigers' [[Safety (football position)|S]] [[Craig Steltz]] returned three of MSU's six [[interceptions]] a total of 100 yards. MSU [[Linebacker|LB]] Dominic Douglas led all tacklers with nine total, in his first career game with the Bulldogs.
+{{Clear}}
+
+===Virginia Tech===
+{{see also|2007 Virginia Tech Hokies football team}}
+{{AFB game box start
+|Title=
+|Visitor=Virginia Tech
+|V1= 0|V2= 0|V3=7 |V4=0
+|Host='''LSU'''
+|H1=14 |H2=10 |H3=10 |H4=14
+|Date=September 8
+|Location=[[Tiger Stadium (LSU)|Tiger Stadium]], [[Baton Rouge, Louisiana]]
+|StartTime=8:05 p.m.
+|TimeZone=CDT
+|ElapsedTime=
+|Attendance=
+|Weather=
+|Referee=Jeff Flanagan
+|TVAnnouncers=[[Brent Musburger]], [[Kirk Herbstreit]] and [[Lisa Salters]]
+|TVStation=ESPN
+}}
+{{AFB game box end}}
+
+The ESPN ''[[College GameDay (football)|College GameDay]]'' crew was in [[Baton Rouge, Louisiana]] for this important non-conference matchup between two top-10 teams. LSU entered the game ranked No.&nbsp;2 while Virginia Tech was ranked #9. With both teams having excellent defenses the game was expected to be a low-scoring affair. LSU, however, on their first possession drove the ball 80+ yards for a touchdown. The next time they got the ball they did the same thing. LSU continued to shock the Virginia Tech defense all night as it racked up 48 points to eventually win the game 48–7.
+{{Clear}}
+
+===Middle Tennessee State===
+{{see also|2007 Middle Tennessee Blue Raiders football team}}
+{{AFB game box start
+|Title=
+|Visitor=Middle Tennessee St
+|V1=0 |V2=0 |V3=0 |V4=0
+|Host='''LSU'''
+|H1=10 |H2=13 |H3=21 |H4=0
+|Date=September 15
+|Location=Tiger Stadium, Baton Rouge, Louisiana
+|StartTime=
+|TimeZone=
+|ElapsedTime=
+|Attendance=
+|Weather=
+|Referee=
+|TVAnnouncers=
+|TVStation=
+}}
+{{AFB game box end}}
+
+[[File:Death Valley, LSU.jpg|left|thumbnail|Second ranked LSU comes onto the field at the start of the game versus Middle Tennessee State.]]
+Second ranked LSU played [[Middle Tennessee State]] in front of a sold out crowd in [[Tiger Stadium (LSU)|Tiger Stadium]]. Head coach Les Miles didn't play starting QB [[Matt Flynn (American football)|Matt Flynn]] because of an ankle injury he suffered during the week, and to rest him for next weeks game at home against the [[South Carolina Gamecocks]]. Instead, he started Sophomore [[Ryan Perrilloux]] who threw 20–26 passing for 298 passing yards to help lead LSU to a 44–0 win against MTSU. Senior WR [[Early Doucet]] didn't play to rest for next weeks game as well. LSU held Middle Tennessee to a total of 90 yards on offense. LSU only allowed 9 yards rushing in the game against the same MTSU team that put up 264 yards of total rushing against [[2007 Louisville Cardinals football team|Louisville]] the week before. LSU won the game 44–0.
+{{Clear}}
+
+===South Carolina===
+{{see also|2007 South Carolina Gamecocks football team}}
+{{AFB game box start
+|Title=
+|Visitor=South Carolina
+|V1=7 |V2=0|V3= 0|V4=9
+|Host='''LSU'''
+|H1=7 |H2=14 |H3=7 |H4=0
+|Date=September 22
+|Location=Tiger Stadium, Baton Rouge, Louisiana
+|StartTime=
+|TimeZone=
+|ElapsedTime=
+|Attendance=
+|Weather=
+|Referee=
+|TVAnnouncers=[[Verne Lundquist]] (play-by-play) [[Gary Danielson]] (color), [[Tracy Wolfson]] (sideline)
+|TVStation=CBS
+}}
+{{AFB game box end}}
+
+[[File:Trindon Holliday.JPG|left|thumbnail|LSU WR [[Trindon Holliday]] returns a kickoff in the second half against South Carolina.]]
+<nowiki>#</nowiki>14 South Carolina, coached by [[Steve Spurrier]], came into Tiger Stadium on a rainy Saturday afternoon. The game, broadcast nationally by [[CBS]], was messy due to the wet conditions, and South Carolina took an early 7–0 lead. LSU responded by scoring two unanswered touchdowns to make it 14–7. LSU again drove down into South Carolina territory but the drive stalled and the Tigers lined up to kick a field goal. The kick was a fake, perfectly executed by QB [[Matt Flynn (American football)|Matt Flynn]] and K [[Colt David]], which saw David take an over-the-head no look toss from Flynn into the end zone for a touchdown. The play would go on to be selected as the ESPN/Pontiac Game Changing Performance for week 4 of the 2007 season.<ref>[https://r.espn.com/espn/contests/07GameChangingPerformance/index?cmp=ncaafb07espnsearchola ESPN/Pontiac Game Changing Performance]</ref>  South Carolina would score again late in the fourth quarter but it wasn't enough and the Tigers won the game 28–16.
+{{Clear}}
+
+===Tulane===
+{{see also|Battle for the Rag}}
+{{AFB game box start
+|Title=
+|Visitor='''LSU'''
+|V1=7 |V2=3 |V3=10 |V4=14
+|Host=Tulane
+|H1= 0|H2=9 |H3=0 |H4=0
+|Date=September 29
+|Location=[[Louisiana Superdome]], [[New Orleans, Louisiana]]
+|StartTime=
+|TimeZone=
+|ElapsedTime=
+|Attendance=
+|Weather=
+|Referee=
+|TVAnnouncers=
+|TVStation=
+}}
+{{AFB game box end}}
+
+[[File:Matt Flynn.JPG|left|thumbnail|LSU QB [[Matt Flynn (American football)|Matt Flynn]] drops back to pass against Tulane.]]
+LSU played Tulane in a recently renewed rivalry that stretches all the way back to LSU's first football game in [[1893 LSU football team|1893]]. Even though the game was played at the [[Louisiana Superdome]], Tulane's home stadium, it was a virtual home game for LSU considering it is only approximately {{convert|80|mi|km}} away from [[Baton Rouge]]. The Tigers started out slow and Tulane took a 9–7 lead late in the first half. LSU would score a field goal to go into halftime with a 10–9 lead. The second half saw the Tigers pull away from the [[Tulane Green Wave|Green Wave]] and LSU won the game 34–9.
+
+LSU and Tulane both wore special uniforms designed by [[Nike, Inc.|Nike]] to honor [[Hurricane Katrina]] victims. The new designs will be sold at stores throughout the city and proceeds will benefit Nike's Let Me Play New Orleans fund to help rebuild New Orleans through Sport.<ref>{{Cite web |url=http://www.lsusports.net/ViewArticle.dbml?SPSID=27815&SPID=2164&DB_OEM_ID=5200&ATCLID=1247848 |title=LSU to Wear Special Uniform to Benefit New Orleans |access-date=2007-09-30 |archive-date=2009-12-06 |archive-url=https://web.archive.org/web/20091206194347/http://www.lsusports.net/ViewArticle.dbml?SPSID=27815&SPID=2164&DB_OEM_ID=5200&ATCLID=1247848 |url-status=dead }}</ref>  LSU's uniforms consisted of white pants and a purple jersey and a white helmet. This is only the second time in history that LSU has worn a white helmet. The other time came in the 1997 [[Independence Bowl]] against [[Notre Dame Fighting Irish football|Notre Dame]].<ref>{{cite web | url=http://www.nationalchamps.net/Helmet_Project/sec.htm | title=Southeastern Conference }}</ref>
+
+The LSU victory, along with [[2007 USC Trojans football team|Southern California]]'s close game with [[2007 Washington Huskies football team|Washington]], pushed LSU to the No.&nbsp;1 ranking in the [[AP Poll]], with 1,593 points and 33 first-place votes just over Southern California's 1,591 points and 32 first-place votes; however the Trojans remained No.&nbsp;1 in the [[Coaches Poll]], keeping a more substantial lead: 1,483 points and 45 first-place votes to LSU's 1,454 points and 14 first-place votes.<ref>[https://www.espn.com/college-football/rankings?seasonYear=2007&weekNumber=6&seasonType=2 2007 NCAA Football Rankings – Week 5 (Sept. 30)], ESPN.com, ''Accessed September 30, 2007.''</ref>
+{{Clear}}
+
+===Florida===
+{{see also|2007 Florida Gators football team}}
+{{AFB game box start
+|Title=
+|Visitor=Florida
+|V1=3 |V2=14 |V3=7 |V4=0
+|Host='''LSU'''
+|H1=0 |H2=7 |H3=7 |H4=14
+|Date=October 6
+|Location=Tiger Stadium, Baton Rouge, Louisiana
+|StartTime=
+|TimeZone=
+|ElapsedTime=
+|Attendance=
+|Weather=
+|Referee=
+|TVAnnouncers= Verne Lundquist (play-by-play), Gary Danielson (color), Tracy Wolfson (sideline)
+|TVStation= CBS
+}}
+    {{AFB game box scoring entry |FirstEntry=yes |Quarter=1 |Time=11:19 |Team=Florida |Event=Joey Ijjas 31-yard field goal |Score= Florida 3-0}}
+    {{AFB game box scoring entry |Quarter=2 |Time=13:45 |Team=Florida |Event=Kestahn Moore 2-yard pass from [[Tim Tebow]] (Joey Ijjas kick) |Score= Florida 10-0}}
+    {{AFB game box scoring entry |Quarter=2 |Time=6:08 |Team=LSU |Event=[[Ryan Perrilloux]] 1-yard run (Colt David kick) |Score= Florida 10-7}}
+    {{AFB game box scoring entry |Quarter=2 |Time=2:23 |Team=Florida |Event=Tim Tebow 9-yard run (Joey Ijjas kick) |Score= Florida 17-7}}
+    {{AFB game box scoring entry |Quarter=3 |Time=7:49 |Team=LSU |Event= [[Keiland Williams]] 4-yard run (Colt David kick) |Score= Florida 17-14}}
+    {{AFB game box scoring entry |Quarter=3 |Time=5:16 |Team=Florida |Event=[[Cornelius Ingram]] 37-yard pass from Tim Tebow (Joey Ijjas kick) |Score= Florida 24-14}}
+    {{AFB game box scoring entry |Quarter=4 |Time=10:15 |Team=LSU |Event=[[Demetrius Byrd]] 4-yard pass from [[Matt Flynn (American football)|Matt Flynn]] (Colt David kick) |Score= Florida 24-21}}
+    {{AFB game box scoring entry |Quarter=4 |Time=1:09 |Team=LSU |Event=[[Jacob Hester]] 1-yard run (Colt David kick) |Score= LSU 28-24|LastEntry=yes}}
+{{AFB game box end}}
+
+In the pre-season, this game was named as one of candidates for the 10 most important games of 2007, with the 2006 contest having made a significant impact on determining the national championship (Florida finished #1, LSU #3); it would also serve as the first true road test for Gator's starting quarterback [[Tim Tebow]].<ref name=Mandel062107>Stewart Mandel, [https://web.archive.org/web/20070626110223/http://sportsillustrated.cnn.com/2007/writers/stewart_mandel/06/21/10.games/index.html Momentous matchups], SI.com, June 21, 2007.</ref>
+
+In preparation for the matchup, [[CBS]] staged [[The Early Show]] from the LSU campus on the Friday morning before the game.<ref>{{Cite web |url=http://www.lsusports.net/ViewArticle.dbml?&ATCLID=1256969&DB_OEM_ID=5200 |title=CBS 'Early Show' Airs Live from Tiger Stadium |access-date=2007-10-05 |archive-date=2011-05-17 |archive-url=https://web.archive.org/web/20110517161546/http://www.lsusports.net/ViewArticle.dbml?&ATCLID=1256969&DB_OEM_ID=5200 |url-status=dead }}</ref>  [[ESPN]] also chose LSU as the site for [[College GameDay (football)|College GameDay]].<ref>{{Cite web |url=http://www.lsusports.net/ViewArticle.dbml?SPSID=27815&SPID=2164&DB_OEM_ID=5200&ATCLID=1252851 |title=ESPN GameDay Makes Return Trip to Baton Rouge |access-date=2007-10-05 |archive-date=2011-05-17 |archive-url=https://web.archive.org/web/20110517161607/http://www.lsusports.net/ViewArticle.dbml?SPSID=27815&SPID=2164&DB_OEM_ID=5200&ATCLID=1252851 |url-status=dead }}</ref>  It was the second time in the 2007 season that ESPN College GameDay was broadcast from LSU.
+
+The Gators took an early lead by kicking a field goal on their first drive. Two drives later, the Gators mounted a 12-play drive that culminated in a [[Tim Tebow]] two-yard pass to Kestahn Moore to put the Gators up by ten. LSU immediately countered with a long drive of their own, going 80 yards in 16 plays, scoring on a [[Ryan Perrilloux]] option play to cut the Gator lead to 10–7. The Gators marched down the field again and scored on a Tebow run to put their lead back at 10 with 2:23 to play in the first half. LSU moved the ball right before the half, but kicker [[Colt David]] missed a 43-yard field goal.
+
+In the second half, LSU took the ensuing drive but were stopped by the Gator defense. Appearing to kick another long field goal, LSU instead ran a brilliant fake with the holder—quarterback [[Matt Flynn (American football)|Matt Flynn]]—who scooted eight yards for the first down. The Tigers scored on a [[Keiland Williams]] run shortly thereafter.
+
+The Gators answered the LSU drive with a quick 3-play drive to score on a 37-yard Tebow pass to [[Cornelius Ingram]]. Craig Steltz missed an assignment on the play which left Ingram wide open on the post pattern. Florida started the fourth quarter with a 24–14 lead.
+
+However, the Tigers were not to be denied. After missing another relatively short field goal, LSU took advantage of an errant pass by Tim Tebow which hit Ingram in the helmet. The Tigers drove down the field, and Flynn hit [[Demetrius Byrd]] for a 3-yard touchdown to cut the Gator lead to 3.
+
+On the final LSU drive, the Tigers converted several fourth down plays, including one by [[Jacob Hester]] where he made a great second effort to surge ahead to just get the first down. Hester scored a short touchdown with 1:06 to play in the game, giving the Tigers a 28–24 lead.
+
+On the final drive, Florida gained 30 yards, but a [[Hail Mary pass]] as time expired was batted down by Chad Jones, sealing the LSU victory.
+
+Much of the hype during game week concerned the fate of starting safety and captain, [[Tony Joiner]], who was arrested earlier in the week for what was later termed a "misunderstanding." The owner of the towing company where Joiner was arrested was quoted as having received over 200 calls from Florida fans, several of them death threats to him and his family.<ref name="Owner in Joiner case threatened by fans">{{cite web|url=https://www.espn.com/college-football/news/story?id=3052885|title=Owner in Joiner case threatened by fans|work=ESPN.com|date=2007-10-07|access-date=2007-10-07| archive-url= https://web.archive.org/web/20071011212112/http://sports.espn.go.com/ncf/news/story?id=3052885| archive-date= 11 October 2007 | url-status= live}}</ref>  Joiner played but did not start the game.
+{{Clear}}
+
+===Kentucky===
+{{see also|2007 Kentucky Wildcats football team}}
+{{AFB game box start
+|Title=
+|Visitor=LSU
+|V1=0 |V2= 17|V3=10 |V4=0 |VOT=7 |VOT2=3 |VOT3=0
+|Host='''Kentucky'''
+|H1=7 |H2=7 |H3=7 |H4=6 |HOT=7 |HOT2=3 |HOT3=6
+|Date=October 13
+|Location=[[Commonwealth Stadium (Kentucky)|Commonwealth Stadium]], [[Lexington, Kentucky]]
+|StartTime=
+|TimeZone=
+|ElapsedTime=
+|Attendance=
+|Weather=
+|Referee=
+|TVAnnouncers= Verne Lundquist (play-by-play), Gary Danielson (color), Tracy Wolfson (sideline)
+|TVStation= CBS
+}}
+{{AFB game box end}}
+
+<!-- GAME SUMMARY TEXT GOES HERE -->
+After suffering their first loss of the season to No.&nbsp;17 Kentucky, LSU fell to No.&nbsp;5 in the polls. LSU blew a 13-point lead in the 3rd quarter.
+{{Clear}}
+
+===Auburn===
+{{see also|2007 Auburn Tigers football team}}
+{{AFB game box start
+|Title=
+|Visitor=Auburn
+|V1=7 |V2=10 |V3=0 |V4=7
+|Host='''LSU'''
+|H1=7 |H2=0 |H3=6 |H4=17
+|Date=October 20
+|Location=Tiger Stadium, Baton Rouge, Louisiana
+|StartTime=
+|TimeZone=
+|ElapsedTime=
+|Attendance=
+|Weather=
+|Referee=
+|TVAnnouncers=
+|TVStation=
+}}
+{{AFB game box end}}
+
+One week after their brutal triple overtime loss to Kentucky, LSU returned home for another tough matchup: number 17 Auburn. Auburn jumped out to an early 7–0 lead when [[Brandon Cox]] found Montez Billings. A 46-yard screen pass to [[Keiland Williams]] for a TD tied it, but Auburn took a 17–7 lead into halftime when LSU backup quarterback [[Ryan Perrilloux]] fumbled, and Carl Stewart ran for a one-yard touchdown after LSU's [[Trindon Holliday]] had saved a touchdown. Wes Bynum's field goal capped the first half scoring. Two Colt David field goals pulled LSU within four before [[Matt Flynn (American football)|Matt Flynn]] hit [[Jacob Hester]] on a five-yard screen and David kicked another field goal to put LSU on top 23–17. But, Auburn wasn't done, as they drove down the field and scored a touchdown. LSU had 3:13 left, and they put themselves in good position to kick a game-winning field goal on Auburn's 22-yard line. However, with a chance to make the kick and a timeout, LSU coach [[Les Miles]] chose to gamble (as he has so often during the year) and go for a touchdown. It turned out as he planned however, as LSU won on Matt Flynn's 22-yard pass to [[Demetrius Byrd]]. Miles later said he thought he had plenty of time, and reviews of the play verified that the pass was caught with 4 seconds remaining, but the clock ran until the referee signaled TD with 1 second remaining. Under NCAA rules, the clock keeper allows the clock to run when a reception is made in the endzone until a signal is given by the endzone referee. Had the ball been incomplete, the clock keeper would have stopped the clock immediately upon the ball hitting the ground. This likely would have left LSU with 3–4 seconds on the clock and a chance to run another play. 
+{{Clear}}
+
+===Alabama===
+{{see also|2007 Alabama Crimson Tide football team}}
+{{AFB game box start
+|Title=
+|Visitor='''LSU'''
+|V1=10|V2=7 |V3=7 |V4=17
+|Host=Alabama
+|H1=3 |H2=17 |H3=7 |H4=7
+|Date=November 3
+|Location=[[Bryant–Denny Stadium]], [[Tuscaloosa, Alabama]]
+|StartTime=
+|TimeZone=
+|ElapsedTime=
+|Attendance=
+|Weather=
+|Referee=
+|TVAnnouncers= Verne Lundquist (play-by-play), Gary Danielson (color), Tracy Wolfson (sideline)
+|TVStation= CBS
+}}
+{{AFB game box end}}
+
+In the game dubbed "Saban Bowl I", in which [[Nick Saban]]'s new Alabama team faced an LSU team that featured several players Saban himself had recruited during his tenure in [[Baton Rouge, Louisiana|Baton Rouge]], the Tide found itself in an SEC shootout. Alabama struck first with an early [[Leigh Tiffin]] field goal. However, the Tigers then scored 17 unanswered points, and it appeared that the game could have been a blowout. Unfortunately for LSU though, Bama wasn't finished yet. They scored 17 points in the second quarter, and the Crimson Tide led 20–17 at halftime. The third quarter saw no scoring until the last two minutes. With 1:19 left, Keith Brown caught a 14-yard touchdown pass to make the score 27–17. The Tigers quickly responded on their next drive when [[Matt Flynn (American football)|Matt Flynn]] threw a 61-yard touchdown pass to [[Demetrius Byrd]] to bring the Tiger back to within 3 points of Bama. Then, with 11:21 left in the game, Colt David kicked a 49-yard field goal to tie it up 27–27. The Tide took the lead again when Javier Arenas returned a punt for a 61-yard touchdown. With 2:49 left, LSU was able to tie the game again. It appeared the game might go into overtime until [[John Parker Wilson]] was hit in the backfield by Safety Chad Jones and fumbled the ball and LSU recovered on the Tide's 4-yard line. They then ran it in for a touchdown and won when Alabama was unable to respond. The Tigers had 475 total yards compared to Alabama's 254. Alabama was able to stay in the game thanks to 3 interceptions the defense was able to force and 130 yards in penalties that LSU accumulated. John Parker Wilson was 14 for 40 with 234 yards, 3 touchdowns, and an interception.
+{{Clear}}
+
+===Louisiana Tech===
+{{see also|2007 Louisiana Tech Bulldogs football team}}
+{{AFB game box start
+|Title=
+|Visitor=Louisiana Tech
+|V1= 0|V2=7 |V3=0 |V4=3
+|Host='''LSU'''
+|H1=10 |H2=17 |H3=17 |H4=14
+|Date=November 10
+|Location=Tiger Stadium, Baton Rouge, Louisiana
+|StartTime=
+|TimeZone=
+|ElapsedTime=
+|Attendance=
+|Weather=
+|Referee=
+|TVAnnouncers=
+|TVStation=
+}}
+{{AFB game box end}}
+
+<!-- GAME SUMMARY TEXT GOES HERE -->
+{{Clear}}
+
+===Ole Miss===
+{{see also|2007 Ole Miss Rebels football team}}
+{{AFB game box start
+|Title=
+|Visitor='''LSU'''
+|V1=14 |V2=0 |V3=10 |V4=17
+|Host=Ole Miss
+|H1=7 |H2=0 |H3=3 |H4=14
+|Date=November 17
+|Location=[[Vaught–Hemingway Stadium]], [[Oxford, Mississippi]]
+|StartTime=
+|TimeZone=
+|ElapsedTime=
+|Attendance=
+|Weather=
+|Referee=
+|TVAnnouncers= Verne Lundquist (play-by-play), Gary Danielson (color), Tracy Wolfson (sideline)
+|TVStation=CBS
+}}
+{{AFB game box end}}
+
+[[File:LSU OLE MISS 1.JPG|left|thumbnail|[[Tyson Jackson]] (93), [[Glenn Dorsey]] (72), [[Marlon Favorite]] (99) and [[Kirston Pittman]] (49) line up against the Ole Miss offense on November 17, 2007.]]
+<!-- GAME SUMMARY TEXT GOES HERE -->
+{{Clear}}
+
+===Arkansas===
+{{see also|2007 Arkansas Razorbacks football team|Arkansas–LSU football rivalry}}
+{{AFB game box start
+|Title=
+|Visitor='''Arkansas'''
+|V1= 0|V2=7 |V3=14|V4=7 |VOT=7 |VOT2=7 |VOT3=8
+|Host=LSU
+|H1= 6|H2=0 |H3=15 |H4=7 |HOT=7 |HOT2=7 |HOT3=6
+|Date=November 23
+|Location=
+|StartTime=
+|TimeZone=
+|ElapsedTime=
+|Attendance=
+|Weather=
+|Referee=
+|TVAnnouncers= Verne Lundquist (play-by-play), Gary Danielson (color), Tracy Wolfson (sideline)
+|TVStation=CBS
+}}
+{{AFB game box end}}
+
+After coming off of a win against Ole' Miss, the once again No.&nbsp;1 ranked LSU Tigers lost again in a triple overtime battle against the Arkansas Razorbacks. The loss dropped them back to No.&nbsp;7 and the loss also jeopardized their chances of getting into the BCS National Championship.
+{{Clear}}
+
+===SEC Championship Game: Tennessee===
+{{see also|2007 SEC Championship Game|2007 Tennessee Volunteers football team}}
+{{AFB game box start
+|Title=
+|Visitor=Tennessee
+|V1=7 |V2=0 |V3=7 |V4=0
+|Host='''LSU'''
+|H1=6 |H2=0 |H3=7 |H4=8
+|Date=December 1
+|Location=[[Georgia Dome]], [[Atlanta]]
+|StartTime=
+|TimeZone=
+|ElapsedTime=
+|Attendance=
+|Weather=
+|Referee=
+|TVAnnouncers= Verne Lundquist (play-by-play), Gary Danielson (color), Tracy Wolfson (sideline)
+|TVStation=CBS
+}}
+{{AFB game box end}}
+
+Tennessee and LSU faced off in the [[SEC Championship Game]]. They last met in the SECCG in 2001. LSU won that game over the favored Volunteers, eliminating them from a trip to the [[Rose Bowl (game)|Rose Bowl]] for the national championship. LSU last played in the SECCG in 2005, losing to Georgia. Tennessee last played in the SECCG in 2004, losing to Auburn. Matt Flynn was sidelined by injury, and the Tennessee defense delivered its best performance of the year, holding the Ryan Perrilloux-led Tigers to a season low 21 points. However, the LSU defense intercepted two passes from Tennessee quarterback [[Erik Ainge]], including one late in the fourth quarter to secure the win. In the wake of this victory, LSU jumped from 7th to 2nd in the BCS standings and became the first two-loss team to play in the [[BCS National Championship Game]].
+{{Clear}}
+
+===2008 Allstate BCS National Championship Game===
+{{see also|2008 BCS National Championship Game|2007 Ohio State Buckeyes football team}}
+{{AFB game box start
+|Title=
+|Visitor='''LSU'''
+|V1=3 |V2=21 |V3=7 |V4=7
+|Host=Ohio St
+|H1=10 |H2=0 |H3=7 |H4=7
+|Date=January 7
+|Location=Louisiana Superdome, New Orleans, Louisiana
+|StartTime=
+|TimeZone=
+|ElapsedTime=
+|Attendance=
+|Weather=
+|Referee=
+|TVAnnouncers=
+|TVStation=Fox
+}}
+{{AFB game box end}}
+
+[[File:French Quarter balcony with LSU Tigers flag for 2008 BCS National Championship Game.jpg|left|thumbnail|An LSU flag hangs in the New Orleans [[French Quarter]] on the day of the [[2008 BCS National Championship Game]].]]
+After coming out of a two loss season with a win in the SEC championship game, the [[LSU Tigers]] took on the top ranked [[Ohio State Buckeyes|Ohio State]] Buckeyes and defeated them 38–24. This win made the LSU Tigers the first team to win two BCS National Championships.
+{{Clear}}
+
+==Honors==
+{| class="wikitable"
+|-
+! Player
+! Honors
+|-
+| [[Darry Beckwith]]
+| First Team All-SEC (SEC Coaches)
+|-
+| [[Ciron Black]]
+| Second Team All-SEC (SEC Coaches)
+|-
+| [[Colt David]]
+| First Team All-SEC (SEC Coaches)
+|-
+| [[Glenn Dorsey]]
+| [[Outland Trophy]] Winner<br />[[Lombardi Award]] Winner<ref>[https://www.espn.com/college-football/news/story?id=3143538 Dorsey wins Lombardi for third award in as many days]</ref><br />[[Lott Trophy]] Winner<ref>[https://www.espn.com/college-football/news/story?id=3148446 LSU defensive tackle Dorsey wins another award]</ref><br />[[Bronko Nagurski Trophy|Nagurski Trophy]] Winner<ref>{{Cite web |date=2007-12-04 |title=LSU DT Dorsey awarded Bronko Nagurski Trophy |url=https://www.espn.com/college-football/news/story?id=3140499 |access-date=2025-01-12 |website=ESPN.com|agency=Associated Press |language=en}}</ref><br />[[Bednarik Award]] Finalist<br />First-Team All-American (AP, AFCA, FWAA, Walter Camp Foundation, ESPN, CBSSports.com, CNNSI.com, Rivals.com, Sporting News)<br />SEC Defensive Player of the Year (SEC Coaches)<br />First-Team All-SEC (SEC Coaches)<br />SEC Defensive Lineman of the Week (Sept. 22 vs. South Carolina)<br />SEC Defensive Player of the Week (Nov. 3 vs. Alabama)<br />SEC Community Service Team Player of the Week (Nov. 3 vs. Alabama)
+|-
+| [[Patrick Fisher (American football)|Patrick Fisher]]
+| First-Team All-SEC (SEC Coaches)
+|-
+| [[Matt Flynn (American football)|Matt Flynn]]
+| SEC Offensive Player of the Week (Oct. 20 vs. Auburn)<br />[[2008 BCS National Championship Game]] Offensive MVP
+|-
+| [[Jacob Hester]]
+| Second-Team All-SEC (SEC Coaches)<br />SEC Offensive Player of the Week (Oct. 6 vs. Florida)<ref>{{Cite web |url=http://www.lsusports.net/ViewArticle.dbml?SPSID=27815&SPID=2164&DB_OEM_ID=5200&ATCLID=1264223 |title=Hester Named SEC Offensive Player of the Week |access-date=2007-12-30 |archive-date=2011-05-17 |archive-url=https://web.archive.org/web/20110517162236/http://www.lsusports.net/ViewArticle.dbml?SPSID=27815&SPID=2164&DB_OEM_ID=5200&ATCLID=1264223 |url-status=dead }}</ref><br />Sporting News Player of the Week (Oct. 6 vs. Florida)
+|-
+| [[Ali Highsmith]]
+| First-Team All-American (CBSSports.com)<br />Second-Team All-American (AP)<br />Honorable Mention All-American (CNNSI.com)<br />First-Team All-SEC (SEC Coaches)<br>[[Senior Bowl]] South Team Defensive MVP<ref>{{Cite web |url=http://www.lsusports.net/ViewArticle.dbml?&ATCLID=1376866&DB_OEM_ID=5200 |title=Highsmith Named South's MVP of Senior Bowl |access-date=2008-01-29 |archive-date=2011-05-17 |archive-url=https://web.archive.org/web/20110517163148/http://www.lsusports.net/ViewArticle.dbml?&ATCLID=1376866&DB_OEM_ID=5200 |url-status=dead }}</ref>
+|-
+| [[Trindon Holliday]]
+| SEC Special Teams Player of the Week (Nov. 17 vs. Ole Miss)
+|-
+| [[Chevis Jackson]]
+| Honorable Mention All-American (CNNSI.com)<br />First-Team All-SEC (SEC Coaches)
+|-
+| [[Ricky Jean-Francois]]
+| [[2008 BCS National Championship Game]] Defensive MVP
+|-
+| [[Herman Johnson (American football)|Herman Johnson]]
+| First-Team All-SEC (SEC Coaches)
+|-
+| [[Chad Jones (American football)|Chad Jones]]
+| First-Team Freshman All-American (Sporting News)<br />Honorable Mention Freshman All-American (CollegeFootballNews.com)<br />Freshman All-SEC (Coaches, Rivals.com)
+|-
+| [[Ryan Perrilloux]]
+| [[2007 SEC Championship Game|SEC Championship Game]] MVP<ref>{{Cite web |url=http://www.lsusports.net/ViewArticle.dbml?SPSID=27815&SPID=2164&DB_OEM_ID=5200&ATCLID=1330922 |title=Defense, Perrilloux Lead LSU to 10th SEC Title, 21–14 |access-date=2007-12-30 |archive-date=2009-12-05 |archive-url=https://web.archive.org/web/20091205031830/http://www.lsusports.net/ViewArticle.dbml?SPSID=27815&SPID=2164&ATCLID=1330922&DB_OEM_ID=5200 |url-status=dead }}</ref>
+|-
+| [[Kirston Pittman]]
+| SEC Defensive Lineman of the Week (Sept. 8 vs. Virginia Tech)
+|-
+| [[Craig Steltz]]
+| [[Thorpe Award]] Finalist<br />First-Team All-American (AP, Walter Camp Foundation, ESPN, CBSSports.com, CNNSI.com, Rivals.com)<br />First-Team All-SEC (SEC Coaches)<br />Louisiana Defensive Player of the Week (Aug. 30 at Mississippi State)<br />SEC Defensive Player of the Week (Nov. 17 vs. Ole Miss)
+|-
+| [[Terrance Toliver]]
+| Honorable Mention Freshman All-American (Sporting News)<br />Freshman All-SEC (Coaches, Rivals.com)
+|-
+| [[Keiland Williams]]
+| Louisiana Offensive Player of the Week (Sept. 8 vs. Virginia Tech)<ref>{{Cite web |url=http://www.lsusports.net/ViewArticle.dbml?SPSID=27815&SPID=2164&ATCLID=1211787&DB_OEM_ID=5200 |title=Williams Named LSWA Player of the Week |access-date=2007-12-23 |archive-date=2011-05-17 |archive-url=https://web.archive.org/web/20110517162203/http://www.lsusports.net/ViewArticle.dbml?SPSID=27815&SPID=2164&ATCLID=1211787&DB_OEM_ID=5200 |url-status=dead }}</ref>
+|}
+
+==White House visit==
+[[File:LSU White House 2.jpg|thumb|The Tigers at the White House]]
+
+On April 7, 2008, the 2007 LSU Tigers football team traveled to the [[White House]] in Washington, D.C. to meet U.S. President [[George W. Bush]].<ref>[https://georgewbush-whitehouse.archives.gov/news/releases/2008/04/20080407-11.html President Bush Welcomes 2007 NCAA Football Champion Louisiana State University Tigers to the White House]</ref>
+
+==Roster==
+{| class="toccolours" style="border-collapse:collapse; font-size:90%;"
+|valign="top"|
+;Wide receivers
+*2 [[Demetrius Byrd]] – ''Junior''
+*8 [[Trindon Holliday]] – ''Sophomore''
+*1 [[Brandon LaFell]] – ''Sophomore''
+*28 Keith Maxwell – ''Junior''
+*10 Ricky Dixon – ''Freshman''
+*86 Chris Mitchell – ''Sophomore''
+*9 [[Early Doucet]] – ''Senior''
+*12 Quentin LeDay – ''Junior''
+*87 [[Jared Mitchell (baseball)|Jared Mitchell]] – ''Sophomore''
+*23 Josh McManus – ''Senior''
+*42 R.J. Gillen – ''Freshman''
+*25 Brady Glaser – ''Freshman''
+*14 Nafis Pickett—Freshman
+*88 Ian Harding – ''Freshman''
+*27 August Mangin – ''Sophomore''
+*80 [[Terrence Toliver]] – ''Freshman''
+*33 Adam McClure – ''Freshman''
+
+;Offensive lineman
+*65 Lyle Hitt – ''Sophomore''
+*66 Max Holmes – ''Sophomore''
+*79 [[Herman Johnson (American football)|Herman Johnson]] – ''Junior''
+*73 Will Arnold – ''Senior''
+*78 [[Joseph Barksdale]] – ''Freshman''
+*76 Jarvis Jones – ''Freshman''
+*77 Ernest McCoy – ''Freshman''
+*55 Andrew Decker – ''Junior''
+*67 Mark Snyder – ''Freshman''
+*64 Matt Allen – ''Freshman''
+*59 Cole Louviere – ''Senior''
+*62 Robert Smith – ''Junior''
+*61 Trey Helms – ''Freshman''
+*68 Josh Dworaczyk – ''Freshman''
+*71 Carnell Stewart – ''Senior''
+*70 [[Ciron Black]] – ''Sophomore''
+
+;Center
+*74 [[Brett Helms]] – ''Junior''
+*57 Richard Dugas – ''Freshman''
+*63 Ryan Miller – ''Junior''
+*53 [[T-Bob Hebert]] – ''Freshman''
+
+;Tight End
+*41 Jordon Corbin – ''Freshman''
+*46 J.D. Lott – ''Freshman''
+*89 [[Keith Zinger]] – ''Senior''
+*85 Alex Russian – ''Freshman''
+*82 [[Richard Dickson (American football)|Richard Dickson]] – ''Sophomore''
+*83 Mitch Joseph – ''Freshman''
+*81 Mit Cole – ''Senior''
+|width="25"|&nbsp;
+|valign="top"|
+
+;Quarterback
+*12 [[Jarrett Lee]] – ''Freshman''
+*15 [[Matt Flynn (American football)|Matt Flynn]] – ''Senior''
+*17 [[T. C. McCartney]] – ''Freshman''
+*13 Jimmy Welker – ''Senior''
+*14 [[Andrew Hatch]] – ''Sophomore''
+*11 [[Ryan Perriloux]] – ''Sophomore''
+
+;Running back
+*26 [[Richard Murphy (American football)|Richard Murphy]] – ''Freshman''
+*28 R.J. Jackson – ''Sophomore''
+*6 Joey Stutson – ''Sophomore''
+*32 [[Charles Scott (American football)|Charles Scott]] – ''Sophomore''
+*37 Phillip Pigott – ''Junior''
+*5 [[Keiland Williams]] – ''Sophomore''
+
+;Fullback
+*18 [[Jacob Hester]] – ''Senior''
+*45 [[Quinn Johnson]] – ''Junior''
+*34 [[Stevan Ridley]] – ''Freshman''
+*30 Chad Baniecki – ''Junior''
+*40 [[Shawn Jordan]] – ''Senior''
+
+;Defensive lineman
+*96 Kentravis Aubrey – ''Freshman''
+*92 [[Drake Nevis]] – ''Freshman''
+*88 Donald Hains – ''Senior''
+*80 Efrain Tamayo- Freshman
+
+;Defensive end
+*47 [[Tremaine Johnson]] – ''Junior''
+*84 Rahim Alem – ''Sophomore''
+*93 [[Tyson Jackson]] – ''Junior''
+*38 Anthony Zehyoue – ''Senior''
+*94 [[Will Blackwell (offensive lineman)|Will Blackwell]] – ''Freshman''
+*43 Caleb Angelle – ''Senior''
+*49 [[Kirston Pittman]] – ''Senior''
+*98 Sidell Corley – ''Freshman''
+*95 [[Lazarius Levingston]] – ''Freshman''
+*90 [[Ricky Jean Francois]] – ''Sophomore''
+
+;Defensive backs
+*44 Daniel Graff – ''Freshman''
+*33 Tyson Andrus – ''Sophomore''
+*29 [[Chris Hawkins (American football)|Chris Hawkins]] – ''Sophomore''
+*5 Chad Moody – ''Sophomore''
+*2 Orlando Gunn – ''Freshman''
+*13 Donnie Chaucer – ''Senior''
+*25 Phelon Jones – ''Freshman''
+*23 Stefoin François – ''Freshman''
+*14 [[Ron Brooks]] – ''Freshman''
+*30 Joe Maltempi – ''Sophomore''
+|width="25"|&nbsp;
+|valign="top"|
+
+;Defensive tackles
+*97 [[Al Woods (American football)|Al Woods]] – ''Sophomore''
+*99 [[Marlon Favorite]] – ''Junior''
+*72 [[Glenn Dorsey]] – ''Senior''
+*91 [[Charles Alexander (defensive tackle)|Charles Alexander]] – ''Junior''
+
+;Cornerbacks
+*31 John Williams – ''Freshman''
+*21 [[Chevis Jackson]] – ''Senior''
+*19 [[Jonathan Zenon]] – ''Senior''
+*4 Jai Eugene – ''Freshman''
+*22 Manuel David “freshman” 
+
+;Linebackers
+*48 [[Darry Beckwith]] – ''Junior''
+*7 [[Ali Highsmith]] – ''Senior''
+*54 Jacob Cutrera – ''Sophomore''
+*11 [[Kelvin Sheppard]] – ''Freshman''
+*52 Ace Foyil – ''Sophomore''
+*37 Paul Felio – ''Freshman''
+*53 Jonathan Nixon – ''Sophomore''
+*35 Luke Sanders – ''Senior''
+*43 Lydell Smith – ''Freshman''
+*51 Zachary Midulla – ''Freshman''
+*39 Blake Nichols – ''Freshman''
+*56 [[Perry Riley]] – ''Sophomore''
+
+;Safety
+*3 [[Chad Jones (American football)|Chad Jones]] – ''Freshman''
+*24 [[Harry Coleman]] – ''Sophomore''
+*27 [[Curtis Taylor (American football)|Curtis Taylor]] – ''Junior''
+*44 [[Danny McCray]] – ''Sophomore''
+*16 [[Craig Steltz]] – ''Senior''
+*17 Shomari Clemons – ''Freshman''
+
+;Long snappers
+*50 Joey Crappell – ''Freshman''
+*51 Jacob O'Hair – ''Senior''
+
+;Kickers/Punters
+*4 Ryan Anders – ''Freshman''
+*6 [[Colt David]] – ''Junior''
+*30 [[Josh Jasper]] – ''Freshman''
+*17 Josh Graham – ''Sophomore''
+*69 Sean Gaudet – ''Junior''
+*91 Trent Hebert – ''Freshman''
+*8  Steve Ochsner – ''Freshman''
+*36 Patrick Fisher – ''Senior''
+*39 Andrew Crutchfield – ''Freshman''
+|}
+'''Roster source:''' [http://www.lsusports.net/SportSelect.dbml?SPSID=27812&SPID=2164&DB_OEM_ID=5200&SORT_ORDER=6&Q_SEASON=2007 http://www.lsusports.net/SportSelect.dbml?SPSID=27812&SPID=2164&DB_OEM_ID=5200&SORT_ORDER=6&Q_SEASON=2007] {{Webarchive|url=https://web.archive.org/web/20110517161832/http://www.lsusports.net/SportSelect.dbml?SPSID=27812&SPID=2164&DB_OEM_ID=5200&SORT_ORDER=6&Q_SEASON=2007 |date=2011-05-17 }}
+
+==Coaching staff==
+{| class="wikitable"
+|-
+! Name
+! Title
+! First year at LSU
+! Alma mater
+|-
+| [[Les Miles]]<ref>{{Cite web |url=http://www.lsusports.net/ViewArticle.dbml?SPSID=28715&SPID=2164&DB_OEM_ID=5200&ATCLID=174019&Q_SEASON=2007 |title=Les Miles Bio @ LSUSports.net |access-date=2007-12-17 |archive-date=2009-06-19 |archive-url=https://web.archive.org/web/20090619064843/http://www.lsusports.net/ViewArticle.dbml?SPSID=28715&SPID=2164&DB_OEM_ID=5200&ATCLID=174019&Q_SEASON=2007 |url-status=dead }}</ref>
+| Head coach
+| 2005
+| [[University of Michigan|Michigan]] (1976)
+|-
+| [[Gary Crowton]]<ref>{{Cite web |url=http://www.lsusports.net/ViewArticle.dbml?SPSID=28715&SPID=2164&DB_OEM_ID=5200&ATCLID=748627&Q_SEASON=2007 |title=Gary Crowton Bio @ LSUSports.net |access-date=2007-12-17 |archive-date=2009-06-19 |archive-url=https://web.archive.org/web/20090619202037/http://www.lsusports.net/ViewArticle.dbml?SPSID=28715&SPID=2164&DB_OEM_ID=5200&ATCLID=748627&Q_SEASON=2007 |url-status=dead }}</ref>
+| Offensive coordinator
+| 2007
+| [[Brigham Young University|BYU]] (1983)
+|-
+| [[Bo Pelini]]<ref>{{Cite web |url=http://www.lsusports.net/ViewArticle.dbml?SPSID=28715&SPID=2164&DB_OEM_ID=5200&ATCLID=175222&Q_SEASON=2007 |title=Bo Pelini Bio @ LSUSports.net |access-date=2007-12-17 |archive-date=2015-07-01 |archive-url=https://web.archive.org/web/20150701162307/http://www.lsusports.net/ViewArticle.dbml?SPSID=28715&SPID=2164&DB_OEM_ID=5200&ATCLID=175222&Q_SEASON=2007 |url-status=dead }}</ref>
+| Defensive coordinator
+| 2005
+| [[Ohio State University|Ohio State]]<!--Wikipedians do not use "The" as part of Ohio State's name; it is considered a marketing gimmick, and routinely deleted.--> (1990)
+|-
+| [[Josh Henson]]<ref>{{Cite web |url=http://www.lsusports.net/ViewArticle.dbml?SPSID=28715&SPID=2164&DB_OEM_ID=5200&ATCLID=175221&Q_SEASON=2007 |title=Josh Henson Bio @ LSUSports.net |access-date=2007-12-17 |archive-date=2011-05-17 |archive-url=https://web.archive.org/web/20110517162017/http://www.lsusports.net/ViewArticle.dbml?SPSID=28715&SPID=2164&DB_OEM_ID=5200&ATCLID=175221&Q_SEASON=2007 |url-status=dead }}</ref>
+| Tight ends coach/recruiting coordinator
+| 2005
+| [[Oklahoma State University-Stillwater|Oklahoma State]] (1998)
+|-
+| [[Earl Lane]]<ref>{{Cite web |url=http://www.lsusports.net/ViewArticle.dbml?SPSID=28715&SPID=2164&DB_OEM_ID=5200&ATCLID=240834&Q_SEASON=2007 |title=Earl Lane Bio @ LSUSports.net |access-date=2007-12-17 |archive-date=2011-05-17 |archive-url=https://web.archive.org/web/20110517162024/http://www.lsusports.net/ViewArticle.dbml?SPSID=28715&SPID=2164&DB_OEM_ID=5200&ATCLID=240834&Q_SEASON=2007 |url-status=dead }}</ref>
+| Defensive line coach
+| 2006
+| [[Northwood University|Northwood]]
+|-
+| [[Doug Mallory]]<ref>{{Cite web |url=http://www.lsusports.net/ViewArticle.dbml?SPSID=28715&SPID=2164&DB_OEM_ID=5200&ATCLID=175220&Q_SEASON=2007 |title=Doug Mallory Bio @ LSUSports.net |access-date=2007-12-17 |archive-date=2011-05-17 |archive-url=https://web.archive.org/web/20110517162031/http://www.lsusports.net/ViewArticle.dbml?SPSID=28715&SPID=2164&DB_OEM_ID=5200&ATCLID=175220&Q_SEASON=2007 |url-status=dead }}</ref>
+| Defensive backs coach
+| 2005
+| [[University of Michigan|Michigan]] (1988)
+|-
+| [[D.J. McCarthy]]<ref>{{Cite web |url=http://www.lsusports.net/ViewArticle.dbml?SPSID=28715&SPID=2164&DB_OEM_ID=5200&ATCLID=899756&Q_SEASON=2007 |title=D.J. McCarthy Bio @ LSUSports.net |access-date=2007-12-17 |archive-date=2009-06-19 |archive-url=https://web.archive.org/web/20090619202044/http://www.lsusports.net/ViewArticle.dbml?SPSID=28715&SPID=2164&DB_OEM_ID=5200&ATCLID=899756&Q_SEASON=2007 |url-status=dead }}</ref>
+| Wide receivers coach
+| 2007
+| [[University of Washington|Washington]] (1994)
+|-
+| [[Bradley Dale Peveto]]<ref>{{Cite web |url=http://www.lsusports.net/ViewArticle.dbml?SPSID=28715&SPID=2164&DB_OEM_ID=5200&ATCLID=175219&Q_SEASON=2007 |title=Bradley Dale Peveto Bio @ LSUSports.net |access-date=2007-12-17 |archive-date=2011-05-17 |archive-url=https://web.archive.org/web/20110517162121/http://www.lsusports.net/ViewArticle.dbml?SPSID=28715&SPID=2164&DB_OEM_ID=5200&ATCLID=175219&Q_SEASON=2007 |url-status=dead }}</ref>
+| Special teams coordinator/linebackers coach
+| 2005
+| [[Southern Methodist University|SMU]] (1987)
+|-
+| [[Larry Porter (Coach)|Larry Porter]]<ref>{{Cite web |url=http://www.lsusports.net/ViewArticle.dbml?SPSID=28715&SPID=2164&DB_OEM_ID=5200&ATCLID=175223&Q_SEASON=2007 |title=Larry Porter Bio @ LSUSports.net |access-date=2007-12-17 |archive-date=2009-06-18 |archive-url=https://web.archive.org/web/20090618175742/http://www.lsusports.net/ViewArticle.dbml?SPSID=28715&SPID=2164&DB_OEM_ID=5200&ATCLID=175223&Q_SEASON=2007 |url-status=dead }}</ref>
+| Asst. head coach/running backs/special teams
+| 2005
+| [[University of Memphis|Memphis]] (1996)
+|-
+| [[Greg Studrawa]]<ref>{{Cite web |url=http://www.lsusports.net/ViewArticle.dbml?SPSID=28715&SPID=2164&DB_OEM_ID=5200&ATCLID=750599&Q_SEASON=2007 |title=Greg Studrawa Bio @ LSUSports.net |access-date=2007-12-17 |archive-date=2009-06-19 |archive-url=https://web.archive.org/web/20090619064923/http://www.lsusports.net/ViewArticle.dbml?SPSID=28715&SPID=2164&DB_OEM_ID=5200&ATCLID=750599&Q_SEASON=2007 |url-status=dead }}</ref>
+| Offensive line coach
+| 2007
+| [[Bowling Green University|Bowling Green]] (1987)
+|-
+| [[Tommy Moffitt]]<ref>{{Cite web |url=http://www.lsusports.net/ViewArticle.dbml?SPSID=28715&SPID=2164&DB_OEM_ID=5200&ATCLID=173999&Q_SEASON=2007 |title=Tommy Moffitt Bio @ LSUSports.net |access-date=2007-12-17 |archive-date=2009-06-18 |archive-url=https://web.archive.org/web/20090618175734/http://www.lsusports.net/ViewArticle.dbml?SPSID=28715&SPID=2164&DB_OEM_ID=5200&ATCLID=173999&Q_SEASON=2007 |url-status=dead }}</ref>
+| Strength and conditioning coordinator
+| 2000
+| [[Tennessee Tech University|Tennessee Tech]] (1986)
+|-
+| [[Mike Ekeler]]
+| Graduate assistant
+| 2005
+| [[Kansas State University|Kansas State]] (1995)
+|-
+| [[Glen Elarbee]]
+| Graduate assistant
+| 2007
+| [[Middle Tennessee State University|Middle Tennessee]] (2002)
+|}
+
+== LSU Tigers in the 2008 National Football League Draft ==
+{| class="wikitable" style="text-align:center"
+{{CollegePrimaryHeader|border=2|team=LSU Tigers| Player | Position | Round | Pick | Overall | NFL team}}
+|-
+| [[Glenn Dorsey]] || Defensive tackle || 1 || 5 || 5 || [[2008 Kansas City Chiefs season|Kansas City Chiefs]]
+|-
+| [[Chevis Jackson]] || Defensive back || 3 || 5 || 68 || [[2008 Atlanta Falcons season|Atlanta Falcons]]
+|-
+| [[Jacob Hester]] || Running back || 3 || 6 || 69 || [[2008 San Diego Chargers season|San Diego Chargers]]
+|-
+| [[Early Doucet]] || Wide receiver || 3 || 16 || 81 || [[2008 Arizona Cardinals season|Arizona Cardinals]]
+|-
+| [[Craig Steltz]] || Safety || 4 || 21 || 120 || [[2008 Chicago Bears season|Chicago Bears]]
+|-
+| [[Matt Flynn (American football)|Matt Flynn]] || Quarterback || 7 || 2 || 209 || [[2008 Green Bay Packers season|Green Bay Packers]]
+|-
+| [[Keith Zinger]] || Tight end || 7 || 25 || 232|| Atlanta Falcons
+|}
+<small>https://www.pro-football-reference.com/draft/2008.htm {{Webarchive|url=https://web.archive.org/web/20080501161755/http://www.pro-football-reference.com/draft/2008.htm |date=2008-05-01 }}</small>
+
+==References==
+{{Commons category}}
+{{Reflist}}
+
+{{2007 LSU Tigers football navbox}}
+{{LSU Tigers football navbox}}
+{{College football national champion (championship game era) navbox}}
+{{Southeastern Conference football champions}}
+
+[[Category:2007 Southeastern Conference football season|LSU]]
+[[Category:LSU Tigers football seasons]]
+[[Category:BCS National Champions]]
+[[Category:Southeastern Conference football champion seasons]]
+[[Category:2007 in sports in Louisiana|LSU Tigers football]]

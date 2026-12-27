@@ -43,8 +43,14 @@ def main() -> None:
     for key in ("title", "description"):
         if not cfg.get(key):
             fail(f"upload.json needs \"{key}\"")
-    # link tracking (Daniel, Dec 11 2026): links to his sites in a YouTube description carry ?ref=yt
-    cfg["description"] = plug_links.tag(cfg["description"], "yt")
+    # Daniel, Dec 17 2026: every video and Short gets one comment from the channel that sparks conversation
+    # (usually a question for viewers). Refuse the upload rather than let one go out without it.
+    if not str(cfg.get("comment", "")).strip():
+        fail("upload.json needs \"comment\": one channel comment that sparks conversation, e.g. a question for viewers")
+    # no sponsors (Daniel, Dec 21 2026): a sponsor paragraph left in an older upload.json is dropped
+    cfg["description"], gone = plug_links.strip_sponsors(cfg["description"])
+    for g in gone:
+        summary(f"- Sponsor paragraph left out of the description: {g!r}")
     if len(cfg["title"]) > 100:
         fail(f"title is {len(cfg['title'])} characters; YouTube allows 100")
     if len(cfg["description"].encode("utf-8")) > 5000:

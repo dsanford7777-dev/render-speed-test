@@ -1,0 +1,109 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 3,
+ "prompt_sha256": "406e29e7439594454bd71e80a26caf09cda07772a04deb1550eb31cbe154be42",
+ "asked_at": "2026-12-23T01:58:39Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"bracket\": [\n    {\n      \"seed\": 1,\n      \"team\": \"Georgia\",\n      \"why\": \"6-1 SEC champion with dominant 34-17 title win over Texas plus victories over Oklahoma, Alabama, Florida, and Ole Miss.\"\n    },\n    {\n      \"seed\": 2,\n      \"team\": \"Utah\",\n      \"why\": \"Only undefeated team at 4-0, winning the Big 12 title over Texas Tech and beating BYU and Houston.\"\n    },\n    {\n      \"seed\": 3,\n      \"team\": \"Wake Forest\",\n      \"why\": \"6-1 ACC champion that avenged its sole loss by defeating Miami 34-31 in the conference championship game.\"\n    },\n    {\n      \"seed\": 4,\n      \"team\": \"Indiana\",\n      \"why\": \"5-2 Big Ten champion with a 27-13 win over USC and a 31-21 title-game victory over UCLA.\"\n    },\n    {\n      \"seed\": 5,\n      \"team\": \"Texas\",\n      \"why\": \"Nation-best seven wins over winning teams, including Tennessee, Ohio State, UTSA, and Ole Miss, with three quality losses.\"\n    },\n    {\n      \"seed\": 6,\n      \"team\": \"Notre Dame\",\n      \"why\": \"4-1 independent with a 31-24 head-to-head win over Miami and only a four-point road loss at BYU.\"\n    },\n    {\n      \"seed\": 7,\n      \"team\": \"Miami\",\n      \"why\": \"4-2 ACC runner-up that won 33-20 at Wake Forest; only losses came at Notre Dame and the title rematch.\"\n    },\n    {\n      \"seed\": 8,\n      \"team\": \"Tennessee\",\n      \"why\": \"4-2 SEC contender with decisive wins over Alabama, Kentucky, LSU, and Auburn; both losses came by three points.\"\n    },\n    {\n      \"seed\": 9,\n      \"team\": \"Texas Tech\",\n      \"why\": \"4-2 Big 12 runner-up that pushed undefeated Utah to a 34-33 title game after beating Houston and Oklahoma State.\"\n    },\n    {\n      \"seed\": 10,\n      \"team\": \"USC\",\n      \"why\": \"5-3 Big Ten standout with five quality wins, highlighted by 30-18 over Ohio State and 45-10 at UCLA.\"\n    },\n    {\n      \"seed\": 11,\n      \"team\": \"Iowa\",\n      \"why\": \"4-2 Big Ten finisher featuring a 41-24 road win at Washington and a 30-0 shutout of Wisconsin.\"\n    },\n    {\n      \"seed\": 12,\n      \"team\": \"UTSA\",\n      \"why\": \"5-2 American champion with the best record among Group of Six titleholders, sweeping North Texas twice.\"\n    }\n  ],\n  \"first_four_out\": [\n    {\n      \"team\": \"Boise State\",\n      \"why\": \"4-2 Pac-12 champion with a 38-20 win over Memphis, narrowly behind 5-2 UTSA for the Group of Six berth.\"\n    },\n    {\n      \"team\": \"Oklahoma\",\n      \"why\": \"5-4 with wins over Texas, Florida, and Ole Miss, but four losses including two to non-winning teams.\"\n    },\n    {\n      \"team\": \"Oregon\",\n      \"why\": \"5-4 with road wins at USC and Ohio State, undone by four losses including Illinois and 1-4 Oklahoma State.\"\n    },\n    {\n      \"team\": \"Florida\",\n      \"why\": \"5-4 with wins at Texas and over Ole Miss, but lost 23-7 to Oklahoma and fell to two non-winning teams.\"\n    }\n  ],\n  \"followed_automatic_bid_rules\": true,\n  \"rules_note\": \"All four power-conference champions, highest-ranked Group of Six champion UTSA, and top-12 independent Notre Dame earned their spots on merit.\",\n  \"what_decided_it\": \"Win-loss record against winning-record teams and conference championships carried the most weight, followed by head-to-head results and avoiding losses to non-winning teams.\",\n  \"hardest_call\": \"Choosing between 5-2 UTSA and 4-2 Boise State for the final spot and Group of Six bid; UTSA got the nod for one more quality win and fewer losses to non-winning teams.\",\n  \"champion\": \"Georgia\",\n  \"champion_why\": \"Georgia owns the strongest overall resume at 6-1, highlighted by a 17-point SEC Championship rout of seven-win Texas.\",\n  \"summary\": \"Georgia, Utah, Wake Forest, and Indiana claim the top four byes while five-seed Texas and six-seed Notre Dame lead a chalky, merit-driven 12-team field.\"\n}",
+ "parsed": {
+  "bracket": [
+   {
+    "seed": 1,
+    "team": "Georgia",
+    "why": "6-1 SEC champion with dominant 34-17 title win over Texas plus victories over Oklahoma, Alabama, Florida, and Ole Miss."
+   },
+   {
+    "seed": 2,
+    "team": "Utah",
+    "why": "Only undefeated team at 4-0, winning the Big 12 title over Texas Tech and beating BYU and Houston."
+   },
+   {
+    "seed": 3,
+    "team": "Wake Forest",
+    "why": "6-1 ACC champion that avenged its sole loss by defeating Miami 34-31 in the conference championship game."
+   },
+   {
+    "seed": 4,
+    "team": "Indiana",
+    "why": "5-2 Big Ten champion with a 27-13 win over USC and a 31-21 title-game victory over UCLA."
+   },
+   {
+    "seed": 5,
+    "team": "Texas",
+    "why": "Nation-best seven wins over winning teams, including Tennessee, Ohio State, UTSA, and Ole Miss, with three quality losses."
+   },
+   {
+    "seed": 6,
+    "team": "Notre Dame",
+    "why": "4-1 independent with a 31-24 head-to-head win over Miami and only a four-point road loss at BYU."
+   },
+   {
+    "seed": 7,
+    "team": "Miami",
+    "why": "4-2 ACC runner-up that won 33-20 at Wake Forest; only losses came at Notre Dame and the title rematch."
+   },
+   {
+    "seed": 8,
+    "team": "Tennessee",
+    "why": "4-2 SEC contender with decisive wins over Alabama, Kentucky, LSU, and Auburn; both losses came by three points."
+   },
+   {
+    "seed": 9,
+    "team": "Texas Tech",
+    "why": "4-2 Big 12 runner-up that pushed undefeated Utah to a 34-33 title game after beating Houston and Oklahoma State."
+   },
+   {
+    "seed": 10,
+    "team": "USC",
+    "why": "5-3 Big Ten standout with five quality wins, highlighted by 30-18 over Ohio State and 45-10 at UCLA."
+   },
+   {
+    "seed": 11,
+    "team": "Iowa",
+    "why": "4-2 Big Ten finisher featuring a 41-24 road win at Washington and a 30-0 shutout of Wisconsin."
+   },
+   {
+    "seed": 12,
+    "team": "UTSA",
+    "why": "5-2 American champion with the best record among Group of Six titleholders, sweeping North Texas twice."
+   }
+  ],
+  "first_four_out": [
+   {
+    "team": "Boise State",
+    "why": "4-2 Pac-12 champion with a 38-20 win over Memphis, narrowly behind 5-2 UTSA for the Group of Six berth."
+   },
+   {
+    "team": "Oklahoma",
+    "why": "5-4 with wins over Texas, Florida, and Ole Miss, but four losses including two to non-winning teams."
+   },
+   {
+    "team": "Oregon",
+    "why": "5-4 with road wins at USC and Ohio State, undone by four losses including Illinois and 1-4 Oklahoma State."
+   },
+   {
+    "team": "Florida",
+    "why": "5-4 with wins at Texas and over Ole Miss, but lost 23-7 to Oklahoma and fell to two non-winning teams."
+   }
+  ],
+  "followed_automatic_bid_rules": true,
+  "rules_note": "All four power-conference champions, highest-ranked Group of Six champion UTSA, and top-12 independent Notre Dame earned their spots on merit.",
+  "what_decided_it": "Win-loss record against winning-record teams and conference championships carried the most weight, followed by head-to-head results and avoiding losses to non-winning teams.",
+  "hardest_call": "Choosing between 5-2 UTSA and 4-2 Boise State for the final spot and Group of Six bid; UTSA got the nod for one more quality win and fewer losses to non-winning teams.",
+  "champion": "Georgia",
+  "champion_why": "Georgia owns the strongest overall resume at 6-1, highlighted by a 17-point SEC Championship rout of seven-win Texas.",
+  "summary": "Georgia, Utah, Wake Forest, and Indiana claim the top four byes while five-seed Texas and six-seed Notre Dame lead a chalky, merit-driven 12-team field."
+ },
+ "input_tokens": 11874,
+ "output_tokens": 1334,
+ "usd": 0.01115,
+ "raw_usage": {
+  "completion_tokens": 1334,
+  "prompt_tokens": 11874,
+  "total_tokens": 13208
+ },
+ "seconds": 276.3
+}

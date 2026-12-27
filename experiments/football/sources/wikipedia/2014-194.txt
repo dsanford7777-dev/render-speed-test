@@ -1,0 +1,2049 @@
+{{short description|American college football season}}
+{{Use mdy dates|date=January 2019}}
+{{Use American English|date=January 2026}}
+{{Infobox college sports team season
+| year = 2014
+| team = Ohio State Buckeyes
+| sport= football
+| image= Ohio State Buckeyes logo.svg
+| image_size= 125
+| conference= Big Ten Conference
+| division= East Division
+| short_conf= Big Ten
+| CoachRank = 1
+| APRank = 1
+| record = 14–1
+| conf_record = 8–0
+| head_coach = [[Urban Meyer]]
+| hc_year = 3rd
+| off_coach= [[Tom Herman (American football)|Tom Herman]]
+| oc_year = 3rd
+| cooff_coach1= [[Ed Warinner]]
+| cooc1_year = 3rd
+| codef_coach1=[[Luke Fickell]]
+| codc1_year= 9th
+| codef_coach2=[[Chris Ash]]
+| codc2_year= 1st
+| off_scheme= [[Spread offense|Power spread]]
+| def_scheme= [[4–3 defense|4–3]]
+|captain= {{Collapsible list
+  |title=5
+  |1=[[Michael Bennett (defensive tackle, born 1993)|Michael Bennett]]
+  |2=[[Curtis Grant]]
+  |3=[[Doran Grant]]
+  |4=[[Jeff Heuerman]]
+  |5=[[Braxton Miller]]
+}}
+| stadium= [[Ohio Stadium]]
+| champion = Consensus national champion<br>Sugar Bowl champion<br>Big Ten champion<br>Big Ten East Division champion
+|conf_champ = [[2014 Big Ten Football Championship Game|Big Ten Championship]]
+|conf_champ_result = W 59–0 vs. [[2014 Wisconsin Badgers football team|Wisconsin]]
+| bowl = [[2015 Sugar Bowl|Sugar Bowl]] (CFP Semifinal)<br>W 42–35  vs. [[2014 Alabama Crimson Tide football team|Alabama]]<br>[[2015 College Football Playoff National Championship|CFP National Championship]]<br>W 42–20  vs. [[2014 Oregon Ducks football team|Oregon]]
+| bowl_result = 
+}}
+{{2014 Big Ten Conference football standings}}
+The '''2014 Ohio State Buckeyes football team''' represented [[Ohio State University]] in the [[2014 NCAA Division I FBS football season]]. It was the Buckeyes' 125th overall, the 102nd as a member of the [[Big Ten Conference]], and first season as a member of the newly reorganized Eastern Division. The team was led by [[Urban Meyer]], in his third year as head coach, and played their home games at [[Ohio Stadium]] in [[Columbus, Ohio]]. They finished the season with 14 wins and 1 loss (14–1 overall, 8–0 in the Big Ten), as Big Ten champions and as [[College football national championships in NCAA Division I FBS|national champions]] after they defeated [[2014 Oregon Ducks football team|Oregon]] in the inaugural [[College Football Playoff National Championship|College Football Playoff National Championship Game]]. Winning 14 games in a season tied the school record set by the Buckeyes' [[2002 Ohio State Buckeyes football team|previous national champion team]], a record that would be matched by [[2024 Ohio State Buckeyes football team|the program's next national champion team]].
+
+After a 12–2 season the [[2013 Ohio State Buckeyes football team|previous year]], Ohio State signed a highly ranked [[Recruiting (college athletics)|recruiting class]] and entered the season ranked No. 5 in the AP poll and No. 6 in the coaches' preseason poll. In the second game of the season, Ohio State was upset by [[2014 Virginia Tech Hokies football team|Virginia Tech]], 35–21. Following the loss, Ohio State won five consecutive games, including four against Big Ten opponents. In the ninth game of the season, Ohio State defeated [[2014 Michigan State Spartans football team|Michigan State]] in a rematch of the previous year's Big Ten Championship Game. After the 49–37 win over the Spartans, the Buckeyes moved into the top ten in all major polls. After a 42–28 win over [[Michigan–Ohio State football rivalry|rival]] [[2014 Michigan Wolverines football team|Michigan]], Ohio State completed their third consecutive undefeated Big Ten regular season, and earned their second consecutive berth in the Big Ten Championship Game, where they defeated [[2014 Wisconsin Badgers football team|Wisconsin]] 59–0. In the first season of the [[College Football Playoff]], Ohio State was selected as the No. 4 team, where they defeated [[2014 Alabama Crimson Tide football team|Alabama]] in the [[2015 Sugar Bowl|Sugar Bowl]] 42–35. The win advanced the Buckeyes to the [[2015 College Football Playoff National Championship|2015 College Football Playoff National Championship Game]], where they defeated [[2014 Oregon Ducks football team|Oregon]] 42–20 to capture the 2014 national championship. They were voted consensus national champions as the [[Associated Press]] (AP) and the [[Coaches' Poll]] (AFCA) both named them the No. 1 team in their final polls.
+
+Reigning two-time Big Ten Offensive Player of the Year [[Braxton Miller]] was set to be Ohio State's starting quarterback for the year, but he sustained a season-ending shoulder injury in practice just a few weeks before the start of the season.<ref>{{Cite web |last=Ward |first=Austin |last2=Rovell |first2=Darren |date=August 20, 2014 |title=Braxton Miller out for season |url=https://www.espn.com/college-football/story/_/id/11376253/braxton-miller-ohio-state-buckeyes-miss-season-due-shoulder-injury |access-date=2024-11-25 |website=ESPN.com|agency=Associated Press}}</ref> Redshirt freshman [[J. T. Barrett]] started at quarterback for the majority of the season, until he, too, suffered a season-ending injury via a broken ankle during the regular season finale against [[2014 Michigan Wolverines football team|Michigan]].<ref>{{cite web|url=https://ftw.usatoday.com/2014/11/ohio-state-quarterback-jt-barrett-injury|title=Ohio State quarterback J. T. Barrett carted off field after breaking ankle against Michigan|date=November 29, 2014|website=USA Today|first=Nick|last=Schwartz}}</ref> Redshirt sophomore [[Cardale Jones]], who was the third-string quarterback at the start of the summer, led the Buckeyes to wins in the Big Ten Championship Game, Sugar Bowl, and CFP National Championship in his first three career starts at quarterback.
+
+Defensive end [[Joey Bosa]] led the Big Ten in sacks, tackles for loss, and forced fumbles, and was named [[Big Ten Defensive Player of the Year]]. Bosa was named a [[2014 College Football All-America Team|unanimous first-team All-American]]. Bosa, Barrett, offensive lineman [[Pat Elflein]], and defensive back [[Doran Grant]] earned [[2014 All-Big Ten Conference football team|first-team all-conference honors]].
+
+==Before the season==
+
+===Returning starters===
+{{Col-begin}}
+{{Col-3}}
+
+====Offense====
+{| class="wikitable"
+|-
+! Player
+! Class
+! Position
+|-
+| [[Evan Spencer]]
+| Senior
+| Wide Receiver
+|-
+| [[Jeff Heuerman]]
+| Senior
+| Tight End
+|-
+| [[Taylor Decker]]
+| Junior
+| Tackle
+|-
+|colspan="3" style="font-size: 8pt" align="center"|'''Reference:'''<ref name="Coaches and Starters">{{cite web|title=2014 Spring Football|url=http://grfx.cstv.com/schools/osu/graphics/pdf/m-footbl/1314_guide_spring.pdf|publisher=Ohio State University Department of Athletics|page=2|access-date=March 24, 2014|archive-date=March 24, 2014|archive-url=https://web.archive.org/web/20140324231630/http://grfx.cstv.com/schools/osu/graphics/pdf/m-footbl/1314_guide_spring.pdf|url-status=dead}}</ref>
+|}
+{{Col-3}}
+
+====Defense====
+{| class="wikitable"
+|-;
+! Player
+! Class
+! Position
+|-
+| [[Noah Spence]]
+| Junior
+| Defensive line
+|-
+| [[Michael Bennett (defensive tackle, born 1993)|Michael Bennett]]
+| Senior
+| Defensive line
+|-
+| [[Adolphus Washington]]
+| Junior
+| Defensive line
+|-
+| [[Joey Bosa]]
+| Sophomore
+| Defensive line
+|-
+| [[Joshua Perry]]
+| Junior
+| Linebacker
+|-
+| [[Doran Grant]]
+| Senior
+| Cornerback
+|-
+| [[Tyvis Powell]]
+| Sophomore
+| Safety
+|-
+|colspan="3" style="font-size: 8pt" align="center"|'''Reference:'''<ref name="Coaches and Starters"/>
+|}
+{{Col-3}}
+
+====Special teams====
+{| class="wikitable"
+|-
+! Player
+! Class
+! Position
+|-
+| [[Cameron Johnston (American football)|Cameron Johnston]]
+| Sophomore
+| Punter
+|-
+|colspan="3" style="font-size: 8pt" align="center"|'''Reference:'''<ref name="Coaches and Starters"/>
+|}
+{{Col-3}}
+{{Col-end}}
+
+===Coaching staff===
+[[File:Urban Meyer vs Michigan, 2013.jpg|right|200px|thumb|Head coach Urban Meyer]]
+Urban Meyer was in his third year as the Buckeyes' head coach during the 2014 season. In his previous two seasons with Ohio State, he led the Buckeyes to an overall record of 24 wins and 2 losses (24–2), while also winning the Big Ten Leaders Division championship in those two seasons. On December 21, 2013, co-defensive coordinator [[Everett Withers]] accepted the head coaching position at [[James Madison University|James Madison]].<ref>{{cite web |title=Ohio State Assistant Everett Withers Takes James Madison job|first=Jerry|last=Hinnen|url=http://www.cbssports.com/collegefootball/eye-on-college-football/24383326/ohio-state-assistant-everett-withers-takes-james-madison-job|work=[[CBS Sports]]|date=December 21, 2013|access-date=January 18, 2014}}</ref> On January 23, 2014, Ohio State announced the hiring of [[Chris Ash]] to replace Withers as co-defensive coordinator, along with being named the safeties coach.<ref name="Chris Ash OSU">{{cite web |title=Chris Ash Named Ohio State Co-Def. Coord./Safeties Coach|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/spec-rel/012314aab.html#|publisher=Ohio State University Department of Athletics|date=January 23, 2014|access-date=January 25, 2014}}</ref> Defensive line coach [[Mike Vrabel]] also left the Ohio State staff following the 2013 season to accept a coaching position with the [[Houston Texans]].<ref>{{cite web |title=Mike Vrabel to Coach Texans' LBs|first=Brian|last=Bennett|url=https://www.espn.com/nfl/story/_/id/10271040/mike-vrabel-leaving-ohio-state-buckeyes-become-houston-texans-linebackers-coach|work=[[ESPN]]|date=January 9, 2014|access-date=January 18, 2014}}</ref> On January 15, 2014, former [[Penn State Nittany Lions football|Penn State]] coach [[Larry Johnson (American football coach)|Larry Johnson]] was brought onto the Ohio State staff as the defensive line and assistant head coach.<ref name="Larry Johnson OSU">{{cite web |title=Larry Johnson Named Ohio State Asst. HC/DL coach|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/spec-rel/011514aab.html|publisher=Ohio State University Department of Athletics|date=January 15, 2014|access-date=January 18, 2014}}</ref>
+
+==Coaching staff==
+* [[Urban Meyer]] – Head Coach (3rd year)
+Offense
+* [[Tom Herman]] – Offensive Coordinator / Quarterbacks
+* [[Stan Drayton]] – Assistant Head Coach / Running Backs (3rd year)
+* [[Tim Hinton]] – Tight Ends / Fullbacks (3rd year)
+* [[Zach Smith (American football)|Zack Smith]] – Wide Receivers (3rd year)
+* [[Ed Warinner]] – Co-Offensive Coordinator / Offensive Line (3rd year)
+Defense
+* [[Luke Fickell]] – Defensive Coordinator / Linebackers (13th year)
+* [[Chris Ash]] – Co-Defensive Coordinator / Safeties (1st year)
+* [[Kerry Coombs]]– Cornerbacks / Special Teams (3rd year)
+* [[Larry Johnson (American football coach)|Larry Johnson]] – Assistant Head Coach / Defensive Line (1st year)
+Strength and Conditioning
+* [[Mickey Marotti]] – Strength Coach (3rd year)
+* Scott Ray- Assistant Strength and Conditioning coach
+* [[Anthony Schlegel]] -Assistant Strength and Conditioning coach
+
+===Recruiting class===
+{{see also|American football positions|Glossary of American football|Recruiting (college athletics)}}
+Prior to [[National Signing Day]] on February 6, 2014, seven high school players of the 2014 recruiting class enrolled for the spring semester in order to participate in spring practice.<ref name="Ohio State early enroll">{{cite web |title=Seven Early Commitments on Campus and Taking Classes|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/spec-rel/011714aaa.html|publisher=Ohio State Department of Athletics|date=January 17, 2014|access-date=January 28, 2014}}</ref> These early enrollments included: quarterback Stephen Collier, wide receivers [[Johnnie Dixon (wide receiver)|Johnnie Dixon]] and [[Curtis Samuel]], offensive linemen Marcelys Jones and Kyle Trout, linebacker [[Raekwon McMillan]], and kicker Sean Nuernberger.<ref name="Ohio State early enroll"/>
+
+Ohio State's recruiting class was highlighted by eleven players from the "[[ESPN]] 300", including five from the top 100: No. 13 Raekwon McMillan (inside linebacker); No. 34 [[Johnnie Dixon (wide receiver)|Johnnie Dixon]] (wide receiver); No. 45 [[Marshon Lattimore]] (cornerback); No. 58 [[Damon Webb]] (cornerback); and No. 74 [[Jamarco Jones]] (offensive tackle).<ref>{{cite web |title=2014 ESPN 300|url=https://www.espn.com/college-sports/football/recruiting/playerrankings/_/view/rn300/sort/rank/class/2014|work=[[ESPN]]|access-date=March 11, 2014}}</ref> The Buckeyes signed the No. 3 recruiting class according to [[Rivals.com]] and [[247Sports.com]], the No. 5 recruiting class according to [[Scout.com]], and the No. 7 recruiting class according to ESPN.<ref>{{cite web |title=2014 Team Rankings|url=https://sports.yahoo.com/ncaa/football/recruiting/teamrank/2014/all/all|publisher=Rivals.com|access-date=March 11, 2014}}</ref><ref>{{cite web |title=2014 Football Recruiting Team Rankings – 247Sports|url=https://247sports.com/Season/2014-Football/CompositeTeamRankings|publisher=247Sports.com|access-date=March 11, 2014}}</ref><ref>{{cite web |title=Team Rankings – 2014|url=http://recruiting.scout.com/a.z?s=73&p=9&c=14&yr=2014|publisher=Scout.com|access-date=March 11, 2014}}</ref><ref>{{cite web |title=RecruitingNation Class Rankings – 2014|url=http://insider.espn.go.com/college-sports/football/recruiting/classrankings?action=upsell|archive-url=https://web.archive.org/web/20120831232023/http://insider.espn.go.com/college-sports/football/recruiting/classrankings?action=upsell|url-status=dead|archive-date=August 31, 2012|work=[[ESPN]]|date=February 5, 2014|access-date=March 11, 2014}}</ref>
+
+{{College athlete recruit start|40=yes|collapse=yes|year=2014}}
+{{College athlete recruit entry
+| recruit    = Kyle Berger
+| position   = [[Linebacker|LB]]
+| hometown   = Cleveland, Ohio
+| highschool = [[Saint Ignatius High School (Cleveland)|Saint Ignatius High School]]
+| feet   = 6
+| inches = 2
+| weight = 222
+| 40     = –
+| commitdate   = April 8, 2013
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College athlete recruit entry
+| recruit    = Dante Booker
+| position   = [[Linebacker|LB]]
+| hometown   = Akron, Ohio
+| highschool = [[St. Vincent–St. Mary High School]]
+| feet   = 6
+| inches = 3
+| weight = 210
+| 40     = 4.7
+| commitdate   = May 23, 2013
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College athlete recruit entry
+| recruit    = [[Noah Brown (American football)|Noah Brown]]
+| position   = [[Wide receiver|WR]]
+| hometown   = Sparta, New Jersey
+| highschool = [[Pope John XXIII Regional High School|Pope John XXIII High School]]
+| feet   = 6
+| inches = 2
+| weight = 211
+| 40     = –
+| commitdate   = September 9, 2013
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College athlete recruit entry
+| recruit    = [[Parris Campbell]]
+| position   = [[Running back|RB]]
+| hometown   = Akron, Ohio
+| highschool = [[St. Vincent–St. Mary High School]]
+| feet   = 6
+| inches = 0
+| weight = 181
+| 40     = 4.4
+| commitdate   = February 10, 2013
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College athlete recruit entry
+| recruit    = Stephen Collier
+| position   = [[Quarterback|QB]]
+| hometown   = Leesburg, Georgia
+| highschool = [[Lee County High School (Leesburg, Georgia)|Lee County High School]]
+| feet   = 6
+| inches = 3
+| weight = 206
+| 40     = –
+| commitdate   = June 21, 2013
+| scout stars  = 3
+| rivals stars = 3
+| 247 stars    = 3
+| espn stars   = 3
+}}
+{{College athlete recruit entry
+| recruit    = [[Johnnie Dixon (wide receiver)|Johnnie Dixon]]
+| position   = [[Wide receiver|WR]]
+| hometown   = West Palm Beach, Florida
+| highschool = [[William T. Dwyer High School|Dwyer High School]]
+| feet   = 6
+| inches = 0
+| weight = 175
+| 40     = –
+| commitdate   = December 17, 2013
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College athlete recruit entry
+| recruit    = [[Jalyn Holmes]]
+| position   = [[Defensive end|DE]]
+| hometown   = Norfolk, Virginia
+| highschool = [[Lake Taylor High School]]
+| feet   = 6
+| inches = 5
+| weight = 235
+| 40     = –
+| commitdate   = June 20, 2013
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College athlete recruit entry
+| recruit    = [[Malik Hooker]]
+| position   = [[Defensive back|DB]]
+| hometown   = New Castle, Pennsylvania
+| highschool = [[New Castle Junior/Senior High School|New Castle Senior High School]]
+| feet   = 6
+| inches = 2
+| weight = 183
+| 40     = –
+| commitdate   = July 29, 2013
+| scout stars  = 4
+| rivals stars = 3
+| 247 stars    = 3
+| espn stars   = 4
+}}
+{{College athlete recruit entry
+| recruit    = [[Sam Hubbard]]
+| position   = [[Linebacker|LB]]
+| hometown   = Cincinnati, Ohio
+| highschool = [[Moeller High School]]
+| feet   = 6
+| inches = 6
+| weight = 223
+| 40     = –
+| commitdate   = July 29, 2013
+| scout stars  = 5
+| rivals stars = 3
+| 247 stars    = 4
+| espn stars   = 3
+}}
+{{College athlete recruit entry
+| recruit    = [[Jamarco Jones]]
+| position   = [[Lineman (American football)|OL]]
+| hometown   = Chicago, Illinois
+| highschool = [[De La Salle Institute]]
+| feet   = 6
+| inches = 5
+| weight = 295
+| 40     = –
+| commitdate   = June 27, 2013
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College athlete recruit entry
+| recruit    = Marcelys Jones
+| position   = [[Lineman (American football)|OL]]
+| hometown   = Glenville, Ohio
+| highschool = [[Glenville High School]]
+| feet   = 6
+| inches = 4
+| weight = 354
+| 40     = –
+| commitdate   = December 25, 2012
+| scout stars  = 3
+| rivals stars = 4
+| 247 stars    = 3
+| espn stars   = 3
+}}
+{{College athlete recruit entry
+| recruit    = Demetrius Knox
+| position   = [[Lineman (American football)|OL]]
+| hometown   = Fort Worth, Texas
+| highschool = All Saints Episcopal School
+| feet   = 6
+| inches = 4
+| weight = 287
+| 40     = 5.3
+| commitdate   = July 28, 2013
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College athlete recruit entry
+| recruit    = [[Marshon Lattimore]]
+| position   = [[Cornerback|CB]]
+| hometown   = Glenville, Ohio
+| highschool = [[Glenville High School]]
+| feet   = 6
+| inches = 0
+| weight = 185
+| 40     = –
+| commitdate   = January 4, 2014
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College athlete recruit entry
+| recruit    = [[Terry McLaurin]]
+| position   = [[Wide receiver|WR]]
+| hometown   = Indianapolis, Indiana
+| highschool = [[Cathedral High School (Indianapolis)|Cathedral High School]]
+| feet   = 6
+| inches = 0
+| weight = 175
+| 40     = 4.4
+| commitdate   = June 23, 2013
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College athlete recruit entry
+| recruit    = [[Raekwon McMillan]]
+| position   = [[Linebacker|LB]]
+| hometown   = Hinesville, Georgia
+| highschool = [[Liberty County High School (Fleming, Georgia)|Liberty County High School]]
+| feet   = 6
+| inches = 3
+| weight = 235
+| 40     = 4.7
+| commitdate   = December 16, 2013
+| scout stars  = 4
+| rivals stars = 5
+| 247 stars    = 5
+| espn stars   = 5
+}}
+{{College athlete recruit entry
+| recruit    = Sean Nuernberger
+| position   = [[Kicker (American football)|K]]
+| hometown   = Buckner, Kentucky
+| highschool = [[Oldham County High School]]
+| feet   = 6
+| inches = 2
+| weight = 230
+| 40     = –
+| commitdate   = June 14, 2013
+| scout stars  = 3
+| rivals stars = 3
+| 247 stars    = 3
+| espn stars   = 3
+}}
+{{College athlete recruit entry
+| recruit    = [[Curtis Samuel]]
+| position   = [[Wide receiver|WR]]
+| hometown   = Brooklyn, New York
+| highschool = [[Erasmus Hall High School]]
+| feet   = 5
+| inches = 11
+| weight = 180
+| 40     = 4.4
+| commitdate   = August 16, 2013
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College athlete recruit entry
+| recruit    = Darius Slade
+| position   = [[Defensive end|DE]]
+| hometown   = Montclair, New Jersey
+| highschool = [[Montclair High School (New Jersey)|Montclair High School]]
+| feet   = 6
+| inches = 5
+| weight = 237
+| 40     = –
+| commitdate   = February 5, 2014
+| scout stars  = 3
+| rivals stars = 3
+| 247 stars    = 3
+| espn stars   = 3
+}}
+{{College athlete recruit entry
+| recruit    = Erick Smith
+| position   = [[Defensive back|DB]]
+| hometown   = Cleveland, Ohio
+| highschool = [[Glenville High School]]
+| feet   = 6
+| inches = 0
+| weight = 181
+| 40     = –
+| commitdate   = January 4, 2014
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College athlete recruit entry
+| recruit    = Brady Taylor
+| position   = [[Lineman (American football)|OL]]
+| hometown   = Columbus, Ohio
+| highschool = [[Bishop Ready High School (Columbus, Ohio)|Bishop Ready High School]]
+| feet   = 6
+| inches = 5
+| weight = 280
+| 40     = 5.0
+| commitdate   = January 20, 2014
+| scout stars  = 3
+| rivals stars = 3
+| 247 stars    = 3
+| espn stars   = 3
+}}
+{{College athlete recruit entry
+| recruit    = Dylan Thompson
+| position   = [[Defensive end|DE]]
+| hometown   = Lombard, Illinois
+| highschool = [[Montini Catholic High School]]
+| feet   = 6
+| inches = 4
+| weight = 271
+| 40     = –
+| commitdate   = March 23, 2014
+| scout stars  = 3
+| rivals stars = 3
+| 247 stars    = 3
+| espn stars   = 4
+}}
+{{College athlete recruit entry
+| recruit    = Kyle Trout
+| position   = [[Lineman (American football)|OL]]
+| hometown   = Lancaster, Ohio
+| highschool = [[Lancaster High School (Ohio)|Lancaster High School]]
+| feet   = 6
+| inches = 6
+| weight = 280
+| 40     = –
+| commitdate   = February 10, 2013
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 3
+}}
+{{College athlete recruit entry
+| recruit    = [[Damon Webb]]
+| position   = [[Defensive back|DB]]
+| hometown   = Detroit, Michigan
+| highschool = [[Cass Technical High School]]
+| feet   = 5
+| inches = 11
+| weight = 177
+| 40     = –
+| commitdate   = January 13, 2013
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College athlete recruit end
+| 40               = yes
+| year             = 2014
+| rivals ref title = Ohio State Signee List 2014
+| scout ref title  = Scout.com Football Recruiting: Ohio State
+| espn ref title   = 2014 Player Signees – Ohio State
+| rivals school    = ohiostate
+| scout s          = 73
+| espn schoolid    = 194
+| scout overall    = 5
+| rivals overall   = 3
+| 247 overall      = 3
+| espn overall     = 7
+| accessdate       = March 11, 2014
+| collapse         = no
+}}
+
+===Spring practice===
+{{AFB game box start
+| Title = '''Spring Game'''
+| Visitor = '''Gray'''
+| Host = Scarlet
+| V1 =3| V2 =7| V3 =0| V4 =7
+| H1 =7| H2 =0| H3 =0| H4 =0
+| Date = April 12
+| Location = Columbus, Ohio
+| StartTime = 1:30 p.m.
+| ElapsedTime = 2:01
+| Attendance = 61,058
+| Weather = Mostly Sunny, {{convert|73|°F|°C|abbr=on}}, Wind: S 17 MPH
+| Referee = Ron Snodgrass
+|TVAnnouncers=[[Tom Werme]] (play-by-play), [[Glen Mason]] (color)
+|TVStation=BTN
+}}
+*'''Sources:'''<ref name="SG Box Score">{{cite web|title=Gray vs Scarlet (Apr 12, 2014)|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2013-2014/2014spgm.html#GAME.SUM|publisher=Ohio State University Department of Athletics|date=April 12, 2014|access-date=April 16, 2014|archive-url=https://web.archive.org/web/20140417070712/http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2013-2014/2014spgm.html#GAME.SUM|archive-date=April 17, 2014|url-status=dead|df=mdy-all}}</ref><ref name="SG Story">{{cite web |title=Touchdowns Runs by Dunn, Ball Lead Gray Past Scarlet, 17–7|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/spec-rel/041214aaa.html|publisher=Ohio State University Department of Athletics|date=April 12, 2014|access-date=April 16, 2014}}</ref>
+{{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=1 |Time=7:34 |Team=Scarlet |Event=Rashad Frazier fumble recover (team kick)|Score= Scarlet 7–0}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time=3:11 |Team=Gray |Event=Sean Nuernberger 43-yard field goal|Score= Scarlet 7–3}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=7:36 |Team=Gray |Event=Bri'onte Dunn 2-yard run (Kyle Clinton kick)|Score= Gray 10–7}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=4:30 |Team=Gray |Event=Warren Ball 3-yard run (Kyle Clinton kick)|Score=Scarlet 17–7|LastEntry=yes}}
+{{AFB game box end}}
+Ohio State's spring practice began on March 4 and consisted of fifteen separate practice sessions, which culminated with the spring game on April 12.<ref>{{cite news |title=Complete Breakdown of Ohio State's 83-Man Roster of Scholarship Players with Spring Football a Week Away|first=Doug|last=Lesmerises|url=http://www.cleveland.com/osu/index.ssf/2014/02/complete_breakdown_of_ohio_sta.html|newspaper=[[The Plain Dealer]]|location=Cleveland|date=February 25, 2014|access-date=February 25, 2014}}</ref> Following a shoulder surgery on February 21, quarterback [[Braxton Miller]] was limited in practice, while receiver Evan Spencer, still rehabilitating from an injury during the previous season, did not participate in any spring practice drills.<ref>{{cite news |title=Braxton Miller Likely to Sit All Spring, Evan Spencer, Chase Farris, Devan Bogard Also Out: Ohio State Spring Football Quick Hits|first=Doug|last=Lesmerises|url=http://www.cleveland.com/osu/index.ssf/2014/03/braxton_miller_likely_to_sit_a.html|newspaper=[[The Plain Dealer]]|location=Cleveland|date=March 3, 2014|access-date=April 11, 2014}}</ref> The spring game was broadcast on the [[Big Ten Network]] and returned to Ohio Stadium, after being played at [[Paul Brown Stadium]] in [[Cincinnati]], Ohio in the previous season.<ref name="Ohio State spring game">{{cite news |title=Ohio State Spring Football Game to be Played April 12, 2014, with Buckeyes-Michigan Lacrosse Preceding It|first=Doug|last=Lesmerises|url=http://www.cleveland.com/osu/index.ssf/2013/11/ohio_state_spring_football_gam_1.html|newspaper=[[The Plain Dealer]]|location=Cleveland|date=November 26, 2013|access-date=January 19, 2014}}</ref>
+
+As done in previous seasons, the Buckeyes were divided up into two teams, with the Gray team defeating the Scarlet team 17–7 in the annual spring game.<ref name="SG Cleve">{{cite news |title=Ohio State Buckeyes Spring Football Game 2014, Gray Beats Scarlet 17–7: Quick Wrap|first=Doug|last=Lesmerises|url=http://www.cleveland.com/osu/index.ssf/2014/04/ohio_state_buckeyes_spring_foo_6.html|newspaper=[[The Plain Dealer]]|location=Cleveland|date=April 12, 2014|access-date=August 19, 2014}}</ref> The game opened with the Scarlet team receiving the ball and were forced to punt after six plays.<ref name="SG Box Score"/> On the opening offensive play for the Gray team, Rashad Frazier sacked freshman quarterback J. T. Barrett and forced a fumble, which was returned for a touchdown, giving the Scarlet team a 7–0 lead.<ref name="SG Story"/> The Gray team closed the gap later in the first quarter with a 43-yard field goal from Sean Nuernberger.<ref>{{cite news |title=Ohio State Football Wraps Up Spring Practice in 2014 Spring Game, Gray Defeats Scarlet, 17–7|first=James|last=Grega Jr.|url=http://thelantern.com/2014/04/ohio-state-football-wraps-spring-practice-2014-spring-game-gray-defeats-scarlet-17-7/|newspaper=[[The Lantern]]|location=Ohio State University|date=April 12, 2014|access-date=August 19, 2014}}</ref> A fifteen-play, 80-yard drive to start the second quarter by the Gray team resulted in a 2-yard touchdown run from Bri'onte Dunn and gave the Gray team the lead at 10–7.<ref name="SG Cleve"/> A 3-yard touchdown run from Warren Ball in the fourth quarter gave the Gray team the ten-point advantage while also being the last scoring play of the game.<ref name="SG Cleve"/>
+
+Starting quarterback Braxton Miller did not compete in the game.<ref name="SG Cleve"/> J. T. led the Gray team in passing, completing 17 of 33 passes for 151 yards, while Cardale Jones led the Scarlet team in passing after completing 14 of 31 pass attempts for 126 yards.<ref name="SG Box Score"/> Warren Ball was the overall rushing leader with 55 yards on eight attempts, including one touchdown.<ref name="SG Box Score"/> Chris Worley led both teams in defensive stats with six solo tackles.<ref name="SG Box Score"/>
+
+===Fall camp===
+Seven separate Ohio State players were on the preseason awards watch lists in eleven different award categories. These included Michael Bennett and Joey Bosa for the [[Bednarik Award]], [[Bronko Nagurski Trophy]] and [[Lombardi Award]]; Bennett for the [[Outland Trophy]]; Devin Smith for the [[Biletnikoff Award]]; Curtis Grant for the [[Butkus Award]]; [[Braxton Miller]] for the [[Davey O'Brien Award]], [[Maxwell Award]] and [[Walter Camp Award]]; Jeff Heuerman for the [[Mackey Award]]; as well as Cameron Johnston for the [[Ray Guy Award]].<ref>{{cite web |title=2014 National College Football Awards Association Watch Lists|url=http://www.ncfaa.org/14watchlists.pdf|publisher=NCAA|access-date=August 2, 2014}}</ref> Ohio State opened their fall camp on August 4.<ref>{{cite news |title=Ohio State Buckeyes Kick Off Preseason Camp Monday, Check into Grandview Hotel on Thursday: Complete Fall Camp Schedule|first=Ari|last=Wasserman|url=http://www.cleveland.com/osu/index.ssf/2014/08/ohio_state_kicks_off_preseason.html|newspaper=[[The Columbus Dispatch]]|date=August 2, 2014|access-date=August 2, 2014}}</ref> On August 19, it was announced that quarterback Braxton Miller, who had surgery on his throwing shoulder in February 2014, would miss the entire season, after re-injuring his shoulder during camp.<ref>{{cite news |title=Braxton Miller Out for Season|url=https://www.espn.com/college-football/story/_/id/11376253/braxton-miller-ohio-state-buckeyes-miss-season-due-shoulder-injury?ex_cid=espnapi_public|work=[[ESPN]]|date=August 19, 2014|access-date=August 19, 2014}}</ref>
+
+==Personnel==
+
+{{American football roster/Header|year=2014|team=Ohio State Buckeyes|teamcolors=y
+|offensive_players=
+{{American football roster/Player|num=76|class=Sr|first=Darryl|last=Baldwin|pos=OT|rs=y}}
+{{American football roster/Player|num=28|class=So|first=Warren|last=Ball|pos=RB|rs=y}}
+{{American football roster/Player|num=16|class=Fr|first=J. T.|last=Barrett|pos=QB|rs=y|inj=y|link=y|dab=J. T. Barrett}}
+{{American football roster/Player|num=85|class=Fr|first=Marcus|last=Baugh|pos=TE|rs=y|link=y}}
+{{American football roster/Player|num=50|class=Jr|first=Jacoby|last=Boren|pos=C}}
+{{American football roster/Player|num=80|class=Fr|first=Noah|last=Brown|dab=Noah Brown (American football)|link=y|pos=WR}}
+{{American football roster/Player|num=55|class=Jr|first=Tommy|last=Brown|pos=OL|rs=y}}
+{{American football roster/Player|num=26|class=So|first=Devonte|last=Butler|pos=RB}}
+{{American football roster/Player|num=21|class=Fr|first=Parris|last=Campbell|pos=WR|link=y}}
+{{American football roster/Player|num=82|class=Fr|first=James|last=Clark|pos=WR|rs=y}}
+{{American football roster/Player|num=13|class=Fr|first=Stephen|last=Collier|pos=QB}}
+{{American football roster/Player|num=68|class=Jr|first=Taylor|last=Decker|pos=OT|link=y|dab=Taylor Decker}}
+{{American football roster/Player|num=1|class=Fr|first=Johnny|last=Dixon|pos=WR|link=y|dab=Johnnie Dixon (wide receiver)}}
+{{American football roster/Player|num=66|class=So|first=Kyle|last=Dodson|pos=OL|rs=y}}
+{{American football roster/Player|num=25|class=So|first=Bri'onte|last=Dunn|pos=RB|rs=y}}
+{{American football roster/Player|num=65|class=So|first=Pat|last=Elflein|pos=OG|rs=y|link=y}}
+{{American football roster/Player|num=15|class=So|first=Ezekiel|last=Elliott|pos=RB|link=y|dab=Ezekiel Elliott}}
+{{American football roster/Player|num=33|class=So|first=Frank|last=Epitropoulos|pos=WR|rs=y}}
+{{American football roster/Player|num=61|class=So|first=Logan|last=Gaskey|pos=OL}}
+{{American football roster/Player|num=89|class=Sr|first=Jeff|last=Greene|pos=WR}}
+{{American football roster/Player|num=87|class=Sr|first=Peter|last=Gwilym|pos=WR}}
+{{American football roster/Player|num=51|class=Sr|first=Joel|last=Hale|pos=OL}}
+{{American football roster/Player|num=86|class=Sr|first=Jeff|last=Heuerman|pos=TE|link=y|dab=Jeff Heuerman}}
+{{American football roster/Player|num=46|class=Sr|first=Devin|last=Hill|pos=TE}}
+{{American football roster/Player|num=88|class=Fr|first=Sam|last=Hubbard|pos=TE||link=y|dab=Sam Hubbard}}
+{{American football roster/Player|num=12|class=So|first=Cardale|last=Jones|pos=QB|rs=y|link=y|dab=Cardale Jones}}
+{{American football roster/Player|num=74|class=Fr|first=Jamarco|last=Jones|pos=OL|link=y}}
+{{American football roster/Player|num=64|class=Fr|first=Marcelys|last=Jones|pos=OL}}
+{{American football roster/Player|num=78|class=Fr|first=Demetrius|last=Knox|pos=OL}}
+{{American football roster/Player|num=29|class=So|first=Caleb|last=Laps|pos=RB}}
+{{American football roster/Player|num=56|class=Sr|first=Chad|last=Lindsay|pos=OL|rs=y}}
+{{American football roster/Player|num=75|class=Fr|first=Evan|last=Lisle|pos=OL|rs=y}}
+{{American football roster/Player|num=17|class=Fr|first=Jalin|last=Marshall|pos=H–B|rs=y|link=y|dab=Jalin Marshall}}
+{{American football roster/Player|num=20|class=So|first=Devlin|last=McDaniel|pos=WR}}
+{{American football roster/Player|num=83|class=Fr|first=Terry|last=McLaurin|pos=WR|link=y}}
+{{American football roster/Player|num=5|class=Sr|first=Braxton|last=Miller|pos=QB|inj=y|link=y|dab=Braxton Miller}}
+{{American football roster/Player|num=18|class=Jr|first=Kato|last=Mitchell|pos=WR}}
+{{American football roster/Player|num=8|class=Sr|first=J. T.|last=Moore|pos=TE|rs=y}}
+{{American football roster/Player|num=15|class=So|first=Luke|last=Morgan|pos=QB}}
+{{American football roster/Player|num=54|class=Fr|first=Billy|last=Price|pos=C|pos2=OG|rs=y|link=y|dab=Billy Price (American football)}}
+{{American football roster/Player|num=19|class=So|first=Joe|last=Ramstetter|pos=WR}}
+{{American football roster/Player|num=44|class=Jr|first=Chris|last=Rock|pos=TE|rs=y}}
+{{American football roster/Player|num=4|class=Fr|first=Curtis|last=Samuel|pos=RB|link=y|dab=Curtis Samuel}}
+{{American football roster/Player|num=84|class=Jr|first=Corey|last=Smith|pos=WR|rs=y}}
+{{American football roster/Player|num=9|class=Sr|first=Devin|last=Smith|pos=WR|link=y|dab=Devin Smith (American football)}}
+{{American football roster/Player|num=7|class=Sr|first=Rod|last=Smith|pos=RB|rs=y|link=y|dab=Rod Smith (running back)}}
+{{American football roster/Player|num=6|class=Sr|first=Evan|last=Spencer|pos=WR|link=y|dab=Evan Spencer}}
+{{American football roster/Player|num=79|class=Fr|first=Brady|last=Taylor|pos=OL}}
+{{American football roster/Player|num=3|class=So|first=Michael|last=Thomas|pos=WR|rs=y|link=y|dab=Michael Thomas (wide receiver, born 1993)}}
+{{American football roster/Player|num=71|class=Fr|first=Kyle|last=Trout|pos=OL}}
+{{American football roster/Player|num=73|class=Jr|first=Antonio|last=Underwood|pos=OL|rs=y}}
+{{American football roster/Player|num=81|class=Jr|first=Nick|last=Vannett|pos=TE|link=y|dab=Nick Vannett|rs=y}}
+{{American football roster/Player|num=2|class=So|first=Dontre|last=Wilson|pos=H–B}}
+|defensive_players=
+{{American football roster/Player|num=13|class=Fr|first=Eli|last=Apple|pos=CB|rs=y|link=y|dab=Eli Apple}}
+{{American football roster/Player|num=11|class=So|first=Vonn|last=Bell|pos=S|link=y|dab=Vonn Bell}}
+{{American football roster/Player|num=63|class=Sr|first=Michael|last=Bennett|pos=DT|link=y|dab=Michael Bennett (defensive tackle, born 1993)}}
+{{American football roster/Player|num=44|class=Fr|first=Kyle|last=Berger|pos=LB}}
+{{American football roster/Player|num=30|class=Jr|first=Devan|last=Bogard|pos=LB}}
+{{American football roster/Player|num=33|class=Fr|first=Dante|last=Booker|pos=LB}}
+{{American football roster/Player|num=97|class=So|first=Joey|last=Bosa|pos=DL|link=y|dab=Joey Bosa}}
+{{American football roster/Player|num=48|class=Jr|first=Joe|last=Burger|pos=LB}}
+{{American football roster/Player|num=16|class=So|first=Cam|last=Burrows|pos=S}}
+{{American football roster/Player|num=72|class=Jr|first=Chris|last=Carter|pos=DL|rs=y}}
+{{American football roster/Player|num=28|class=So|first=Michael|last=Cibene|pos=S}}
+{{American football roster/Player|num=19|class=Fr|first=Gareon|last=Conley|link=y|pos=CB|rs=y}}
+{{American football roster/Player|num=32|class=Sr|first=Russell|last=Doup|pos=S|rs=y}}
+{{American football roster/Player|num=38|class=Jr|first=Craig|last=Fada|pos=LB}}
+{{American football roster/Player|num=3|class=So|first=Khaleed|last=Franklin|pos=S}}
+{{American football roster/Player|num=17|class=Sr|first=Rashad|last=Frazier|pos=DL|rs=y}}
+{{American football roster/Player|num=14|class=Sr|first=Curtis|last=Grant|pos=LB|link=y|dab=Curtis Grant}}
+{{American football roster/Player|num=12|class=Sr|first=Doran|last=Grant|pos=CB|link=y|dab=Doran Grant}}
+{{American football roster/Player|num=77|class=Fr|first=Michael|last=Hill|pos=DL|rs=y}}
+{{American football roster/Player|num=98|class=Sr|first=John|last=Holman|pos=DL}}
+{{American football roster/Player|num=10|class=Fr|first=Jalyn|last=Holmes|pos=DL|link=y}}
+{{American football roster/Player|num=24|class=Fr|first=Malik|last=Hooker|pos=S|link=y}}
+{{American football roster/Player|num=36|class=So|first=Trey|last=Johnson|pos=LB}}
+{{American football roster/Player|num=53|class=Sr|first=Kosta|last=Karageorge|pos=DL|link=y|dab=Kosta Karageorge}}
+{{American football roster/Player|num=2|class=Fr|first=Marshon|last=Lattimore|link=y|pos=CB}}
+{{American football roster/Player|num=43|class=So|first=Darron|last=Lee|pos=LB|link=y|dab=Darron Lee}}
+{{American football roster/Player|num=59|class=Fr|first=Tyquan|last=Lewis|pos=DL|rs=y|link=y}}
+{{American football roster/Player|num=5|class=Fr|first=Raekwon|last=McMillan|pos=LB|link=y|dab=Raekwon McMillan}}
+{{American football roster/Player|num=88|class=Sr|first=Steve|last=Miller|pos=DL|link=y|dab=Steve Miller (defensive lineman)}}
+{{American football roster/Player|num=52|class=Fr|first=Donovan|last=Munger|pos=DL|rs=y}}
+{{American football roster/Player|num=25|class=Jr|first=Kevin|last=Niehoff|pos=S}}
+{{American football roster/Player|num=91|class=So|first=Aaron|last=Parry|pos=DL}}
+{{American football roster/Player|num=37|class=Jr|first=Joshua|last=Perry|pos=LB|link=y|dab=Joshua Perry}}
+{{American football roster/Player|num=23|class=So|first=Tyvis|last=Powell|pos=S|rs=y|link=y|dab=Tyvis Powell}}
+{{American football roster/Player|num=26|class=Jr|first=Armani|last=Reeves|pos=CB}}
+{{American football roster/Player|num=18|class=Sr|first=Nik|last=Sarac|pos=CB}}
+{{American football roster/Player|num=90|class=Jr|first=Tommy|last=Schutt|pos=DL}}
+{{American football roster/Player|num=42|class=Fr|first=Darius|last=Slade|pos=DL}}
+{{American football roster/Player|num=1|class=Fr|first=Erick|last=Smith|pos=S}}
+{{American football roster/Player|num=46|class=Jr|first=Nick|last=Snyder|pos=LB}}
+{{American football roster/Player|num=8|class=Jr|first=Noah|last=Spence|pos=DE|link=y|dab=Noah Spence}}
+{{American football roster/Player|num=20|class=Jr|first=Ron|last=Tanner|pos=S|rs=y}}
+{{American football roster/Player|num=94|class=Fr|first=Dylan|last=Thompson|pos=DL}}
+{{American football roster/Player|num=92|class=Jr|first=Adolphus|last=Washington|pos=DL|link=y}}
+{{American football roster/Player|num=7|class=Fr|first=Damon|last=Webb|pos=CB|link=y}}
+{{American football roster/Player|num=55|class=Jr|first=Cam|last=Williams|pos=LB}}
+{{American football roster/Player|num=35|class=Fr|first=Chris|last=Worley|pos=LB|rs=y|link=y}}
+|special_teams_players=
+{{American football roster/Player|num=39|class=Sr|first=Kyle|last=Clinton|pos=PK|rs=y}}
+{{American football roster/Player|num=41|class=Jr|first=Bryce|last=Haynes|pos=LS|rs=y}}
+{{American football roster/Player|num=95|class=So|first=Cameron|last=Johnston|pos=P|dab=Cameron Johnston (American football)|link=y}}
+{{American football roster/Player|num=42|class=So|first=Aaron|last=Mawhirter|pos=LS}}
+{{American football roster/Player|num=96|class=Fr|first=Sean|last=Nuernberger|pos=PK}}
+{{American football roster/Player|num=14|class=Jr|first=Jake|last=Russell|pos=P}}
+{{American football roster/Player|num=9|class=Sr|first=Tim|last=Scott|pos=PK}}
+}}
+{{American football roster/Footer|roster_url=http://grfx.cstv.com/schools/osu/graphics/pdf/m-footbl/2014/2014_guide.pdf|accessdate=2016-Jan-26
+|head_coach=
+*[[Urban Meyer]]
+|asst_coach=
+*[[Chris Ash]]
+*Jon Carpenter
+*[[Kerry Coombs]]
+*[[Stan Drayton]]
+*[[Luke Fickell]]
+*[[Cody Hawkins]]
+*[[Tom Herman (American football)|Tom Herman]]
+*Tim Hinton
+*[[Larry Johnson (American football coach)|Larry Johnson]]
+*Adrian Mayes
+*[[Mickey Marotti]]
+*[[Vince Oghobaase]]
+*[[Anthony Schlegel]]
+*Zach Smith
+*Quinn Tempel
+*[[Ed Warinner]]
+}}
+
+===Depth chart===
+Starters and backups.<ref>{{cite web|title=2013 Ohio State Buckeyes Football Depth Chart|publisher=Ohio State Athletic Department|url=http://grfx.cstv.com/schools/osu/graphics/pdf/m-footbl/2013-two-deep.pdf|date=December 3, 2013|access-date=December 19, 2013|archive-date=December 4, 2013|archive-url=https://web.archive.org/web/20131204053023/http://grfx.cstv.com/schools/osu/graphics/pdf/m-footbl/2013-two-deep.pdf|url-status=dead}}</ref>
+{{CFB Team Depth Chart
+| OScheme       = Spread
+| DScheme       = 4-3
+| SpecialTeams  = Yes
+| KeyReserves   = No
+| 3Deep         = No
+| QB_Starter    = 16 [[J. T. Barrett]]
+| QB_Backup     = 12 [[Cardale Jones]]
+| RB1_Starter   = 15 [[Ezekiel Elliott]]
+| RB1_Backup    = 4 [[Curtis Samuel]]
+| RB1_Third     = 
+| WR2_Starter   = 9 [[Devin Smith (American football)|Devin Smith]]
+| WR2_Backup    = 84 Corey Smith
+| WR1_Starter   = 3 [[Michael Thomas (wide receiver, born 1993)|Michael Thomas]]
+| WR1_Backup    = 6 [[Evan Spencer]]
+| WR3_Starter   = 17 [[Jalin Marshall]]
+| WR3_Backup    = 2 Dontre Wilson
+| WR4_Starter   = 5 [[Jeff Heuerman]] (TE)
+| WR4_Backup    = 81 [[Nick Vannett]] (TE)
+| TE1_Starter   = 5 [[Jeff Heuerman]]
+| TE1_Backup    = 81 [[Nick Vannett]]
+| LT_Starter    = 68 [[Taylor Decker]]
+| LT_Backup     = 74 [[Jamarco Jones]]
+| LG_Starter    = 54 [[Billy Price (American football)|Billy Price]]
+| LG_Backup     = 51 Joel Hale
+| C_Starter     = 50 Jacoby Boren
+| C_Backup      = 73 Antonio Underwood
+| RG_Starter    = 65 [[Pat Elflein]]
+| RG_Backup     = 57 [[Chase Farris]]
+| RT_Starter    = 76 Darryl Baldwin
+| RT_Backup     = 57 [[Chase Farris]]
+| RT_Third      =
+| WLB_Starter   = 37 [[Joshua Perry]]
+| ROLB_Backup   = 55 Cam Williams
+| MLB_Starter   = 14 [[Curtis Grant]]
+| MLB_Backup    = 5 [[Raekwon McMillan]]
+| SLB_Starter   = 43 [[Darron Lee]]
+| SLB_Backup    = 38 Craig Fada
+| FS_Starter    = 11 [[Vonn Bell]]
+| FS_Backup     = 16 Cam Burrows
+| SS_Starter    = 23 [[Tyvis Powell]]
+| SS_Backup     = 20 Ron Tanner
+| SS_SchoolName = SS
+| DB1_Starter   = 13 [[Eli Apple]]
+| DB1_Backup    = 19 [[Gareon Conley]]
+| DB2_Starter   = 12 [[Doran Grant]]
+| DB2_Backup    = 26 Armani Reeves
+| RDE_Starter   = 97 [[Joey Bosa]]
+| RDE_Backup    = 59 [[Tyquan Lewis]]
+| LDE_Starter   = 88 [[Steve Miller (defensive lineman)|Steve Miller]]
+| LDE_Backup    = 17 Rashad Frazier
+| RDT_Starter   = 63 [[Michael Bennett (defensive tackle, born 1993)|Michael Bennett]]
+| RDT_Backup    = 90 Tommy Schutt
+| RDT_Third     = 
+| LDT_Starter   = 92 [[Adolphus Washington]]
+| LDT_Backup    = 72 Chris Carter
+| PK_Starter    = 97 Sean Nuernberger
+| PK_Backup     = 
+| P_Starter     = 95 [[Cameron Johnston (American football)|Cameron Johnston]]
+| P_Backup      = 
+| Kick_Returner = Dontre Wilson<br>[[Curtis Samuel]]
+| Punt_Returner = [[Jalin Marshall]]<br>Dontre Wilson
+| Long_Snapper  = 41 Bryce Haynes
+| Holder        = [[Cameron Johnston (American football)|Cameron Johnston]]
+| ColWidth      = 110
+| Autosize      =
+| RowHeight     =
+| FontSize      = 100
+| Debug         = No
+}}
+
+==Schedule==
+The [[Big Ten Conference]] released the schedule for the 2014 season on May 16, 2013.<ref name="2014 B1G Schedule">{{cite web|title=Big Ten Announces 2014 Conference Football Schedule|url=http://www.bigten.org/sports/m-footbl/spec-rel/051613aab.html|publisher=Big Ten Conference|date=May 16, 2013|access-date=December 23, 2013|archive-url=https://web.archive.org/web/20131224110246/http://www.bigten.org/sports/m-footbl/spec-rel/051613aab.html|archive-date=December 24, 2013|url-status=dead|df=mdy-all}}</ref> With the addition of Maryland and Rutgers, the Big Ten abandoned its previous format to accommodate expansion.<ref name="2014 B1G Schedule"/> As a result, Ohio State faced all six Eastern Division opponents [[Indiana Hoosiers football|Indiana]], [[Maryland Terrapins football|Maryland]], [[Michigan Wolverines football|Michigan]], [[Michigan State Spartans|Michigan State]], [[Penn State Nittany Lions football|Penn State]] and [[Rutgers Scarlet Knights football|Rutgers]].<ref name="2014 B1G Schedule"/> Ohio State also faced two Western Division opponents: [[Illinois–Ohio State football rivalry|rival]] [[Illinois Fighting Illini football|Illinois]] and [[Minnesota Golden Gophers football|Minnesota]].<ref name="2014 B1G Schedule"/> Ohio State played four non-conference games: [[Navy Midshipmen football|Navy]], an [[NCAA Division I FBS independent schools|FBS Independent]], [[Kent State Golden Flashes football|Kent State]] of the [[Mid-American Conference]], [[Virginia Tech Hokies football|Virginia Tech]] of the [[Atlantic Coast Conference]], and [[Cincinnati Bearcats football|Cincinnati]] of the [[American Athletic Conference]]. Ohio State had two [[bye week]]s during the season, the first between their games against Kent State and Cincinnati and their second between their games against Maryland and Rutgers. Following their win over Indiana, Ohio State won the Big Ten East Division championship and qualified to play in the [[2014 Big Ten Football Championship Game|Big Ten Championship Game]] against [[2014 Wisconsin Badgers football team|Wisconsin]], whom they defeated 59–0.<ref>{{cite web |title=Ohio State vs. Indiana – Game Notes|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/recaps/112214aab.html|publisher=Ohio State University Department of Athletics|date=November 22, 2014|access-date=January 8, 2015}}</ref> Ohio State was selected to participate in the inaugural [[College Football Playoff]], as the fourth ranked team, and faced top ranked [[2014 Alabama Crimson Tide football team|Alabama]] in the [[2015 Sugar Bowl|Sugar Bowl]], whom they defeated 42–35.<ref name="NYT CFP Selection">{{cite web |title=Alabama, Oregon, Florida State and Ohio State Selected for College Football Playoff|url=https://www.nytimes.com/2014/12/08/sports/ncaafootball/college-football-playoff-committee-picks-alabama-oregon-florida-state-and-ohio-state.html|work=New York Times|date=December 7, 2014|access-date=January 8, 2015}}</ref> Following their Sugar Bowl victory, the Buckeyes advanced to face second ranked [[2014 Oregon Ducks football team|Oregon]] in the [[2015 College Football Playoff National Championship|CFP National Championship Game]], whom they defeated 42–20.  The ranking in parentheses below are the rankings from the [[College Football Playoff]] selection committee.
+
+All games during the 2014 season were broadcast on the Ohio State Football Radio Network. [[Paul Keels]] headed the crew with [[play-by-play]], [[Jim Lachey]] with [[color commentary]], Marty Bannister as sideline and locker room reporter, and Skip Mosic as the pre-game and halftime show host.<ref>{{cite web|title=Ohio State Buckeyes Radio Broadcast Team/Affiliates|publisher=Ohio State University Athletic Department|access-date=September 20, 2014|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/spec-rel/radio-network.html|archive-url=https://web.archive.org/web/20130127064844/http://www.ohiostatebuckeyes.com/sports/m-footbl/spec-rel/radio-network.html|archive-date=January 27, 2013|url-status=dead}}</ref>
+{{CFB schedule
+| rankyear = 2014
+| poll = [[2014 NCAA Division I FBS football rankings#AP Poll|AP Poll]] and [[2014 NCAA Division I FBS football rankings#CFP Rankings|CFP Rankings]] (after October 28) released prior to game
+| timezone = Eastern
+
+|{{CFB schedule entry
+| date = August 30
+| time = 12:00 p.m.
+| w/l = w
+| nonconf = y
+| neutral = y
+| rank = 5
+| opponent = [[2014 Navy Midshipmen football team|Navy]]
+| site_stadium = [[M&T Bank Stadium]]
+| site_cityst = [[Baltimore|Baltimore, MD]]
+| tv = [[CBS Sports Network|CBSSN]]
+| score = 34–17
+| attend = 57,579
+}}
+|{{CFB schedule entry
+| date = September 6
+| time = 8:00 p.m.
+| w/l = l
+| nonconf = y
+| rank = 8
+| opponent = [[2014 Virginia Tech Hokies football team|Virginia Tech]]
+| site_stadium = [[Ohio Stadium]]
+| site_cityst = [[Columbus, Ohio|Columbus, OH]]
+| tv = [[ESPN College Football Saturday Primetime|ESPN]]
+| score = 21–35
+| attend = 107,517
+}}
+|{{CFB schedule entry
+| date = September 13
+| time = 12:00 p.m.
+| w/l = w
+| nonconf = y
+| rank = 22
+| opponent = [[2014 Kent State Golden Flashes football team|Kent State]]
+| site_stadium = Ohio Stadium
+| site_cityst = Columbus, OH
+| tv = [[ESPN College Football on ABC|ABC/ESPN2]]
+| score = 66–0
+| attend = 104,404
+}}
+|{{CFB schedule entry
+| date = September 27
+| time = 6:00 p.m.
+| w/l = w
+| nonconf = y
+| rank = 22
+| opponent = [[2014 Cincinnati Bearcats football team|Cincinnati]]
+| site_stadium = Ohio Stadium
+| site_cityst = Columbus, OH
+| tv = [[Big Ten Network|BTN]]
+| score = 50–28
+| attend = 108,362
+}}
+|{{CFB schedule entry
+| date = October 4
+| time = 12:00 p.m.
+| w/l = w
+| away = y
+| rank = 20
+| opponent = [[2014 Maryland Terrapins football team|Maryland]]
+| site_stadium = [[Maryland Stadium|Byrd Stadium]]
+| site_cityst = [[College Park, Maryland|College Park, MD]]
+| tv = ABC
+| score = 52–24
+| attend = 51,802
+}}
+|{{CFB schedule entry
+| date = October 18
+| time = 3:30 p.m.
+| w/l = w
+| homecoming = y
+| rank = 13
+| opponent = [[2014 Rutgers Scarlet Knights football team|Rutgers]]
+| site_stadium = Ohio Stadium
+| site_cityst = Columbus, OH
+| tv = ABC/ESPN2
+| score = 56–17
+| attend = 106,795
+}}
+|{{CFB schedule entry
+| date = October 25
+| time = 8:00 p.m.
+| w/l = w
+| away = y
+| rank = 13
+| opponent = [[2014 Penn State Nittany Lions football team|Penn State]]
+| site_stadium = [[Beaver Stadium]]
+| site_cityst = [[University Park, Pennsylvania|University Park, PA]]
+| gamename = [[Ohio State–Penn State football rivalry|rivalry]]
+| tv = [[Saturday Night Football|ABC]]
+| score = 31–24
+| overtime = 2OT
+| attend = 107,895
+}}
+|{{CFB schedule entry
+| date = November 1
+| time = 8:00 p.m.
+| w/l = w
+| rank = 16
+| opponent = [[2014 Illinois Fighting Illini football team|Illinois]]
+| site_stadium = Ohio Stadium
+| site_cityst = Columbus, OH
+| gamename = [[Illibuck Trophy]]
+| tv = ABC
+| score = 55–14
+| attend = 106,961
+}}
+|{{CFB schedule entry
+| date = November 8
+| time = 8:00 p.m.
+| w/l = w
+| away = y
+| rank = 14
+| opponent = [[2014 Michigan State Spartans football team|Michigan State]]
+| opprank = 8
+| site_stadium = [[Spartan Stadium (East Lansing, Michigan)|Spartan Stadium]]
+| site_cityst = [[East Lansing, Michigan|East Lansing, MI]]
+| gamename = ''[[College GameDay (football TV program)|College GameDay]]''
+| tv = ABC
+| score = 49–37
+| attend = 76,409
+}}
+|{{CFB schedule entry
+| date = November 15
+| time = 12:00 p.m.
+| w/l = w
+| away = y
+| rank = 8
+| opponent = [[2014 Minnesota Golden Gophers football team|Minnesota]]
+| opprank = 25
+| site_stadium = [[TCF Bank Stadium]]
+| site_cityst = [[Minneapolis|Minneapolis, MN]]
+| tv = ABC
+| score = 31–24
+| attend = 45,778
+}}
+|{{CFB schedule entry
+| date = November 22
+| time = 12:00 p.m.
+| w/l = w
+| rank = 6
+| opponent = [[2014 Indiana Hoosiers football team|Indiana]]
+| site_stadium = Ohio Stadium
+| site_cityst = Columbus, OH
+| tv = BTN
+| score = 42–27
+| attend = 101,426
+}}
+|{{CFB schedule entry
+| date = November 29
+| time = 12:00 p.m.
+| w/l = w
+| rank = 6
+| opponent = [[2014 Michigan Wolverines football team|Michigan]]
+| site_stadium = Ohio Stadium
+| site_cityst = Columbus, OH
+| gamename = [[Michigan–Ohio State football rivalry|rivalry]]
+| tv = ABC
+| score = 42–28
+| attend = 108,610
+}}
+|{{CFB schedule entry
+| date = December 6
+| time = 8:15 p.m.
+| w/l = w
+| neutral = y
+| rank = 5
+| opponent = [[2014 Wisconsin Badgers football team|Wisconsin]]
+| opprank = 13
+| site_stadium = [[Lucas Oil Stadium]]
+| site_cityst = [[Indianapolis|Indianapolis, IN]]
+| gamename = [[2014 Big Ten Football Championship Game|Big Ten Championship Game]]
+| tv = [[Fox College Football|FOX]]
+| score = 59–0
+| attend = 60,229
+}}
+|{{CFB schedule entry
+| date = January 1, 2015
+| time = 9:00 p.m.
+| w/l = w
+| nonconf = y
+| neutral = y
+| rank = 4
+| opponent = [[2014 Alabama Crimson Tide football team|Alabama]]
+| opprank = 1
+| site_stadium = [[Mercedes-Benz Superdome]]
+| site_cityst = [[New Orleans|New Orleans, LA]]
+| gamename = [[2015 Sugar Bowl|Sugar Bowl–CFP Semifinal]], ''[[SEC Nation]]''
+| tv = ESPN
+| score = 42–35
+| attend = 74,682
+}}
+|{{CFB schedule entry
+| date = January 12, 2015
+| time = 8:30 p.m.
+| w/l = w
+| nonconf = y
+| neutral = y
+| rank = 4
+| opponent = [[2014 Oregon Ducks football team|Oregon]]
+| opprank = 2
+| site_stadium = [[AT&T Stadium]]
+| site_cityst = [[Arlington, Texas|Arlington, TX]]
+| gamename = [[2015 College Football Playoff National Championship|CFP National Championship]], College GameDay
+| tv = ESPN
+| score = 42–20
+| attend = 85,689
+}}
+}}
+<ref>{{cite web |title=2014 Ohio State Football Schedule|url=https://www.espn.com/college-football/team/schedule/_/id/194/year/2014/ohio-state-buckeyes|work=[[ESPN]]|access-date=March 24, 2014}}</ref>
+
+==Game summaries==
+
+===Navy===
+{{see also|2014 Navy Midshipmen football team}}
+{{AFB game box start
+| Title = 
+| Visitor ='''#5 Ohio State'''
+| Host =Navy
+| V1 = 3| V2 = 3| V3 = 14| V4 = 14
+| H1 = 0| H2 = 7| H3 = 7| H4 = 3
+| Location = Baltimore, Maryland
+| StartTime = 12:00 p.m.
+| ElapsedTime = 3:19
+| Attendance = 57,579
+| Weather = 74°, cloudy, winds SE 7 mph
+| Referee = Mike Cannon
+|TVAnnouncers=[[Verne Lundquist]] (play-by-play), [[Gary Danielson]] (color), [[Allie LaForce]] (sideline)
+|TVStation=CBSSN
+}}
+*'''Sources:'''<ref name="NAVY Box Score">{{cite web|title=Ohio State vs Navy (Aug 30, 2014)|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2014-2015/navy01.html|publisher=Ohio State University Department of Athletics|date=August 30, 2014|access-date=September 2, 2014|archive-url=https://web.archive.org/web/20151023220101/http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2014-2015/navy01.html|archive-date=October 23, 2015|url-status=dead|df=mdy-all}}</ref><ref name="NAVY Story">{{cite web |title=No. 5 Ohio State Pulls Away to Beat Navy 34–17|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/recaps/083014aab.html|publisher=Ohio State University Department of Athletics|date=August 30, 2014|access-date=September 2, 2014}}</ref>
+{{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=1 |Time=4:26 |Team=Ohio State|Event=Sean Nuernberger 46-yard field goal |Score=Ohio State 3–0}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=14:04 |Team=Navy |Event=DeBrandon Sanders 1-yard run (Nick Sloan kick) |Score=Navy 7–3}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=2:04 |Team=Ohio State |Event=Sean Nuernberger 28-yard field goal |Score=Navy 7–6}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=13:08 |Team=Ohio State |Event=Darron Lee 61-yard fumble return (Sean Nuernberger kick) |Score=Ohio State 13–7}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=11:15 |Team=Navy |Event=Keenan Reynolds 1-yard run (Nick Sloan kick) |Score=Navy 14–13}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=4:10 |Team=Ohio State |Event=Devin Smith 80-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=Ohio State 20–14}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=13:54 |Team=Navy |Event=Nick Sloan 32-yard field goal |Score=Ohio State 20–17}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=8:54 |Team=Ohio State |Event=Ezekiel Elliott 10-yard run (Sean Nuernberger kick) |Score=Ohio State 27–17}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=2:09 |Team=Ohio State |Event=Michael Thomas 9-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=Ohio State 34–17|LastEntry=yes}}
+{{AFB game box end}}
+On March 2, 2010, officials from both Ohio State and the [[United States Naval Academy]] agreed to a matchup between the Buckeyes and [[Navy Midshipmen football|Midshipmen]] at [[M&T Bank Stadium]].<ref>{{cite web |title=Navy and Ohio State Will Rematch in 2014|first=Graham|last=Watson|url=https://www.espn.com/blog/ncfnation/post/_/id/20085/navy-and-ohio-state-will-rematch-in-2014|agency=Associated Press|work=[[ESPN]]|date=March 2, 2010|access-date=December 30, 2013}}</ref> In the game, Ohio State defeated the Midshipmen 34–17.<ref name="NAVY Box Score"/><ref name="ESPN NAVY">{{cite web |title=J. T. Barrett helps Buckeyes extend regular-season streak to 25|url=https://www.espn.com/college-football/recap/_/gameId/400547982|work=[[ESPN]]|date=August 30, 2014|access-date=September 6, 2014}}</ref>
+
+Redshirt freshman [[J. T. Barrett]] started at quarterback for the Buckeyes following a season-ending injury to [[Braxton Miller]] during fall camp. Ohio State started the game on offense, with Barrett completing his first pass attempt on the first play of the game; however, the Midshipmen defense would force a punt.<ref name="NAVY Story"/> Ohio State scored the first points of the day on their second offensive drive with a 46-yard field goal from Sean Nuernberger to give the Buckeyes the 3–0 lead.<ref name="ESPN NAVY"/> Navy quarterback [[Keenan Reynolds (American football)|Keenan Reynolds]] drove the Midshipmen 75 yards in eleven plays on their ensuing offensive possession, with the drive resulting in a touchdown run for DeBrandon Sanders, giving Navy a 7–3 lead at the start of the second quarter.<ref name="ESPN NAVY"/>
+
+Midway through the second quarter, Barrett threw an interception, ending the Buckeyes' 67-yard drive and pinning Navy deep in their own territory.<ref name="Dispatch NAVY">{{cite web |last=Rabinowtiz|first=Bill|title=Ohio State 34, Navy 17: Righting the ship|url=http://buckeyextra.dispatch.com/content/stories/2014/08/30/0830-ohio-state-navy/0830-ohio-state-game-story.html|work=Columbus Dispatch|date=August 31, 2014|access-date=September 6, 2014}}</ref> The Buckeyes' next offensive drive would end in a second field goal from Nuernberger. After a missed field goal from the Midshipmen at the end of the second quarter, Navy went into halftime with a 7–6 lead.<ref name="NAVY Story"/> Navy received the ball to open the third quarter; however, on the fifth play of the drive, the Midshipmen fumbled the ball, which was returned for a touchdown by Darron Lee and gave Ohio State the lead at 13–7.<ref name="Dispatch NAVY"/> After a 59-yard kickoff return, Navy ended a 4-play, 84-yard drive with a touchdown from Reynolds, giving Navy the lead again at 14–13. Ohio State responded late in the third quarter with an 80-yard touchdown pass from Barrett to Devin Smith.<ref name="ESPN NAVY"/>
+
+A field goal early in the fourth quarter was the last scoring play for the Midshipmen.<ref name="Dispatch NAVY"/> A 10-yard touchdown run from Ezekiel Elliott on Ohio State's ensuing offensive drive and a touchdown pass from Barrett to Michael Thomas put the Buckeyes well ahead, with the final score being 34–17 in favor of Ohio State.<ref name="NAVY Box Score"/> Barrett, who made his first collegiate start, completed 12 of 15 pass attempts for two touchdowns, while also leading the team in rushing with 90 yards.<ref name="ESPN NAVY"/> For his achievements, Barrett was recognized as the co-Big Ten Freshman of the Week.<ref>{{cite web|title=Nebraska, Ohio State, Penn State and Rutgers players earn weekly honors|url=http://www.bigten.org/sports/m-footbl/spec-rel/090114aaa.html|work=Big Ten Conference|date=September 1, 2014|access-date=September 6, 2014|archive-url=https://web.archive.org/web/20140905003141/http://www.bigten.org/sports/m-footbl/spec-rel/090114aaa.html|archive-date=September 5, 2014|url-status=dead}}</ref> With the victory, Ohio State improved their overall record against Navy to 5–0.<ref>{{cite web|last=Howell|first=James|title=Ohio State vs Navy (MD)|url=http://football.stassen.com/cgi-bin/records/opp-opp.pl?start=1869&end=2017&team1=OhioState&team2=Navy|work=Stassen|access-date=June 24, 2018|archive-date=June 25, 2018|archive-url=https://web.archive.org/web/20180625103742/http://football.stassen.com/cgi-bin/records/opp-opp.pl?start=1869&end=2017&team1=OhioState&team2=Navy|url-status=dead}}</ref>
+{{Clear}}
+
+===Virginia Tech===
+{{see also|2014 Virginia Tech Hokies football team}}
+{{AFB game box start
+| Title = 
+| Visitor ='''Virginia Tech'''
+| Host =#8 Ohio State
+| V1 =14| V2 =7| V3 =0| V4 =14
+| H1 =7| H2 =0| H3 =7| H4 =7
+| Location = Columbus, Ohio
+| StartTime = 8:00 p.m.
+| ElapsedTime = 3:47
+| Attendance = 107,517
+| Weather = 68°, partly cloudy, winds NW 8 mph
+| Referee = Jerry McGinn
+|TVAnnouncers=[[Brad Nessler]] (play-by-play), [[Todd Blackledge]] (color), [[Holly Rowe]] (sideline)
+|TVStation=ESPN
+}}
+*'''Sources:'''<ref name="VT Box Score">{{cite web|title=Virginia Tech vs Ohio State (Sep 06, 2014)|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2014-2015/2vtech.html|publisher=Ohio State University Department of Athletics|date=September 6, 2014|access-date=September 9, 2014|archive-url=https://web.archive.org/web/20140911002324/http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2014-2015/2vtech.html|archive-date=September 11, 2014|url-status=dead|df=mdy-all}}</ref><ref name="VT Story">{{cite web |title=Ohio State Falls to Virginia Tech in Home Opener, 35–21|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/recaps/090714aab.html|publisher=Ohio State University Department of Athletics|date=September 7, 2014|access-date=September 9, 2014}}</ref>
+{{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=1 |Time=7:05 |Team=Virginia Tech|Event=Shai McKenzie 2-yard run ([[Joey Slye]] kick) |Score=Virginia Tech 7–0}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time=3:51 |Team=Ohio State |Event=J. T. Barrett 2-yard run (Sean Nuernberger kick) |Score=7–7}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time=0:19 |Team=Virginia Tech |Event=Marshawn Williams 14-yard run (Joey Slye kick) |Score=Virginia Tech 14–7}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=0:52 |Team=Virginia Tech |Event=Sam Rogers 10-yard pass from [[Michael Brewer]] (Joey Slye kick) |Score=Virginia Tech 21–7}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=3:01 |Team=Ohio State |Event=Michael Thomas 53-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=Virginia Tech 21–14}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=11:40 |Team=Ohio State |Event=Ezekiel Elliott 15-yard run (Sean Nuernberger kick) |Score=21–21}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=8:44 |Team=Virginia Tech |Event=[[Bucky Hodges]] 10-yard pass from Michael Brewer (Joey Slye kick) |Score=Virginia Tech 28–21}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=0:46 |Team=Virginia Tech |Event=Donovan Riley 63-yard interception return (Joey Slye kick) |Score=Virginia Tech 35–21|LastEntry=yes}}
+{{AFB game box end}}
+In the first home game of the 2014 season, Ohio State was defeated by the [[Virginia Tech]] [[Virginia Tech Hokies football|Hokies]] in the first meeting between the two schools.<ref name="VT Box Score"/><ref name="ESPN VT">{{cite web |title=Michael Brewer tosses 2 TDs as Va. Tech knocks off Ohio State|url=https://www.espn.com/college-football/recap/_/gameId/400547826|agency=Associated Press|work=[[ESPN]]|date=September 6, 2014|access-date=September 27, 2014}}</ref> Virginia Tech received the ball to open the game, with the Buckeye defense forcing a turnover on an interception thrown by quarterback Michael Brewer to cornerback Eli Apple.<ref name="Dispatch VT">{{cite web |last=Rabinowitz|first=Bill|title=Virginia Tech 35, Ohio State 21: Not ready for prime time|url=http://buckeyextra.dispatch.com/content/stories/2014/09/06/0906-ohio-state-vatech/0906-ohio-state-game-story.html|work=Columbus Dispatch|date=September 7, 2014|access-date=September 27, 2014}}</ref> After the Hokie defense forced a three and out, they received the ball in Ohio State territory after a 24-yard punt.<ref name="ESPN VT"/> Virginia Tech took advantage of the field position, driving 43 yards and scoring on a Shai McKenzie touchdown run, giving them a 7–0 lead.<ref name="VT Box Score"/> [[J. T. Barrett]] and the Buckeye offense responded on their next drive, driving 83 yards in seven plays and scoring on a 2-yard run from Barrett.<ref name="ESPN VT"/> The Hokies' again started near midfield after a big kickoff return and took the lead back, this time on a 14-yard run from Marshawn Williams, giving Virginia Tech a 14–7 lead.<ref name="ESPN VT"/> After receiving the ball again late in the half, the Hokies extended their lead, scoring on a touchdown pass from Brewer to Sam Rogers, giving Virginia Tech a 21–7 lead at halftime.<ref name="Dispatch VT"/>
+
+The Buckeyes' offense continued to struggle, being forced to punt on their first possession of the second half. Both defenses continued to dominate the game, with Ohio State forcing the Hokies to punt on their next two possessions and Virginia Tech intercepting a pass from Barrett.<ref name="Dispatch VT"/> Ohio State reduced Virginia Tech's lead late in the third quarter on a touchdown pass from Barrett to Michael Thomas.<ref name="VT Box Score"/> The Buckeye defense forced Brewer into his second interception of the game on their next offensive possession, though Ohio State would be forced to punt. Ohio State again forced a turnover on the Hokies' next possession, this time on a fumble recovery by Rashad Frazier.<ref name="ESPN VT"/> Two plays later, Ohio State tied the game on a 15-yard run from Ezekiel Elliott.<ref name="ESPN VT"/> Virginia Tech put together a 6-play, 65-yard drive on their next possession and again scored on a Brewer touchdown pass, giving them a 28–21 lead.<ref name="ESPN VT"/> After Barrett was sacked twice on their next possession, the Buckeyes were forced to punt and though the Buckeye defense forced a Hokie stop, an interception by Barrett again gave momentum to the Hokies.<ref name="VT Story"/> Another Barrett interception returned for a touchdown with less than a minute remaining in the game, sealed 35–21 the upset victory for Virginia Tech, which also ended Ohio State's 25-game regular season win streak.<ref name="ESPN VT"/><ref>{{cite web |title=Ohio State-Virginia Tech Post Game Notes|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/recaps/090714aac.html|work=Ohio State Department of Athletics|date=September 7, 2014|access-date=September 27, 2014}}</ref> This is the only game Ohio State scored under 31 points in the 2014 season.
+{{Clear}}
+
+===Kent State===
+{{see also|2014 Kent State Golden Flashes football team}}
+{{AFB game box start
+| Title = 
+| Visitor =Kent State
+| Host ='''#22 Ohio State'''
+| V1 =0| V2 =0| V3 =0| V4 =0
+| H1 =21| H2 =24| H3 =14| H4 =7
+| Location = Columbus, Ohio
+| StartTime = 12:00 p.m.
+| ElapsedTime = 3:24
+| Attendance = 104,404
+| Weather = 59°, partly cloudy, winds N 12 mph
+| Referee = John O'Neill
+|TVAnnouncers=[[Bob Wischusen]] (play-by-play), [[Matt Millen]] (color), [[Quint Kessenich]] (sideline)
+|TVStation=ABC/ESPN2
+}}
+*'''Sources:'''<ref name="KSU Box Score">{{cite web|title=Kent State vs Ohio State (Sep 13, 2014)|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2014-2015/3kentst.html|publisher=Ohio State University Department of Athletics|date=September 13, 2014|access-date=September 22, 2014|archive-url=https://web.archive.org/web/20140924041119/http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2014-2015/3kentst.html|archive-date=September 24, 2014|url-status=dead|df=mdy-all}}</ref><ref name="KSU Story">{{cite web |title=Barrett's 6 TD passes lead No. 22 Buckeyes, 66–0|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/recaps/091314aac.html|publisher=Ohio State University Department of Athletics|date=September 13, 2014|access-date=September 22, 2014}}</ref>
+{{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=1 |Time=13:16 |Team=Ohio State|Event=Michael Thomas 14-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=Ohio State 7–0}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time=9:30 |Team=Ohio State |Event=Rod Smith 8-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=Ohio State 14–0}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time=1:49 |Team=Ohio State |Event=Rod Smith 1-yard run (Sean Nuernberger kick) |Score=Ohio State 21–0}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=14:16 |Team=Ohio State |Event=Sean Nuernberger 41-yard field goal |Score=Ohio State 24–0}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=12:43 |Team=Ohio State |Event=Michael Thomas 63-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=Ohio State 31–0}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=4:34 |Team=Ohio State |Event=Marcus Baugh 2-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=Ohio State 38–0}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=1:38 |Team=Ohio State |Event=Devin Smith 50-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=Ohio State 45–0}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=9:20 |Team=Ohio State |Event=Jalin Marshall 3-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=Ohio State 52–0}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=5:08 |Team=Ohio State |Event=Curtis Samuel 3-yard run (Sean Nuernberger kick) |Score=Ohio State 59–0}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=12:38 |Team=Ohio State |Event=Curtis Samuel 1-yard run (Sean Nuernberger kick) |Score=Ohio State 66–0|LastEntry=yes}}
+{{AFB game box end}}
+In their third game of the 2014 season, Ohio State defeated the [[Kent State University|Kent State]] [[Kent State Golden Flashes football|Golden Flashes]] of the [[Mid-American Conference]] 66–0 in Columbus.<ref name="KSU Box Score"/><ref name="KSU ESPN">{{cite web |title=No. 3 Ohio St. Remains Unbeaten with Rout of Kent St.|url=http://espn.go.com/ncf/recap?id=272860194|archive-url=https://web.archive.org/web/20130926145944/http://espn.go.com/ncf/recap?id=272860194|url-status=dead|archive-date=September 26, 2013|agency=Associated Press|work=[[ESPN]]|date=September 13, 2014|access-date=September 27, 2014}}</ref> Ohio State opened the game on offense, scoring in five plays on a 14-yard touchdown pass from [[J. T. Barrett]] to Michael Thomas.<ref name="KSU ESPN"/> A three and out by the Buckeye defense gave the ball back to the Ohio State offense, who then drove 65 yards and took a 14–0 lead on pass from Barrett to Rod Smith.<ref name="KSU Dispatch">{{cite web |last=Rabinowitz|first=Bill|title=Ohio State 66, Kent State 0: Salve for the wounds|url=http://buckeyextra.dispatch.com/content/stories/2014/09/13/0913-ohio-state-kent-state/0913-ohio-state-game-story.html|work=Columbus Dispatch|date=September 14, 2014|access-date=September 27, 2014}}</ref> After both defenses' forced interceptions on the next two possessions, the Buckeyes extended their lead late in the first quarter on a Rod Smith touchdown run. After driving deep into the Golden Flash territory, the Buckeye offense stalled and was forced to settle for a field goal early in the second quarter, giving Ohio State a 24–0 lead.<ref name="KSU Dispatch"/> The Ohio State offense scored on each of their possessions in the second quarter, which included a 63-yard touchdown pass from Barrett to Michael Thomas, as well as touchdown passes to [[Marcus Baugh]] and Devin Smith, which gave the Buckeyes a 45–0 lead at halftime.<ref name="KSU Story"/><ref name="KSU ESPN"/>
+
+After a Buckeye defensive stop on Kent State's first possession of the second half, Barrett and the Ohio State offense put together a 6-play, 28-yard drive that ended in a touchdown pass from Barrett to Jalin Marshall, expanding the Buckeyes lead to 52–0.<ref name="KSU Dispatch"/> On Ohio State's next offensive possession, Barrett was replaced with backup quarterback Cardale Jones, who drove Ohio State 32 yards, with Curtis Samuel scoring on a 3-yard run.<ref name="KSU ESPN"/> A second Curtis Samuel touchdown run early in the fourth quarter was the last scoring play of the game. J. T. Barrett was recognized as the Big Ten Offensive Player of the Week, as well as the Freshman Player of the Week for his record-tying six touchdown passes.<ref>{{cite web|title=Nebraska, Ohio State, and Penn State earn weekly football laurels.|url=http://www.bigten.org/sports/m-footbl/spec-rel/091514aaa.html|work=Big Ten Conference|date=September 15, 2014|access-date=September 27, 2014|archive-url=https://web.archive.org/web/20161125233739/http://www.bigten.org/sports/m-footbl/spec-rel/091514aaa.html|archive-date=November 25, 2016|url-status=dead}}</ref> With the victory, they improved their all-time record against Kent State to 3–0.<ref>{{cite web|title=Ohio State vs Kent St. (OH)|first=David|last=DeLassus|url=http://www.cfbdatawarehouse.com/data/div_ia/bigten/ohio_state/opponents_records.php?teamid=1626|publisher=College Football Data Warehouse|access-date=December 30, 2013|archive-url=https://web.archive.org/web/20131015011514/http://www.cfbdatawarehouse.com/data/div_ia/bigten/ohio_state/opponents_records.php?teamid=1626|archive-date=October 15, 2013|url-status=dead}}</ref>
+{{Clear}}
+
+===Cincinnati===
+{{see also|2014 Cincinnati Bearcats football team}}
+{{AFB game box start
+| Title = 
+| Visitor =Cincinnati
+| Host ='''#22 Ohio State'''
+| V1 =7| V2 =14| V3 =7| V4 =0
+| H1 =23| H2 =7| H3 =13| H4 =7
+| Location = Columbus, Ohio
+| StartTime = 6:00 p.m.
+| ElapsedTime = 3:26
+| Attendance = 108,362
+| Weather = 81°, mostly sunny, winds 1 mph
+| Referee = Daniel Capron
+|TVAnnouncers=[[Thom Brennaman]] (play-by-play), [[Glen Mason]] (color), Lisa Byington (sideline)
+|TVStation=BTN
+}}
+*'''Sources:'''<ref name="CIN Box Score">{{cite web|title=Cincinnati vs Ohio State (Sep 27, 2014)|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2014-2015/3cincinn.html|publisher=Ohio State University Department of Athletics|date=September 27, 2014|access-date=September 28, 2014|archive-url=https://web.archive.org/web/20151023212938/http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2014-2015/3cincinn.html|archive-date=October 23, 2015|url-status=dead|df=mdy-all}}</ref><ref name="CIN Story">{{cite web |title=Barrett, Elliott lead Buckeyes by Bearcats, 50–28|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/recaps/092714aaa.html|publisher=Ohio State University Department of Athletics|date=September 27, 2014|access-date=September 28, 2014}}</ref>
+{{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=1 |Time=13:36 |Team=Cincinnati|Event=Chris Moore 60-yard pass from Gunner Kiel (Andrew Gantz kick) |Score=Cincinnati 7–0}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time=11:24 |Team=Ohio State |Event=Rod Smith 3-yard run (Sean Nuernberger kick) |Score= 7–7}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time=4:32 |Team=Ohio State |Event=Ezekiel Elliott 3-yard run (Sean Nuernberger kick) |Score= Ohio State 14–7}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time=4:24 |Team=Ohio State |Event=Team safety |Score= Ohio State 16–7}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time=1:08 |Team=Ohio State |Event=Devin Smith 19-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score= Ohio State 23–7}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=12:34 |Team=Ohio State |Event=Evan Spencer 19-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score= Ohio State 30–7}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=5:23 |Team=Cincinnati |Event=Johnny Holton 19-yard pass from Gunner Kiel (Andrew Gantz kick) |Score= Ohio State 30–14}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=0:26 |Team=Cincinnati |Event=Chris Moore 83-yard pass from Gunner Kiel (Andrew Gantz kick) |Score= Ohio State 30–21}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=10:03 |Team=Ohio State |Event=Sean Nuernberger 23-yard field goal |Score= Ohio State 33–21}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=9:20 |Team=Cincinnati |Event=Chris Moore 78-yard pass from Gunner Kiel (Andrew Gantz kick) |Score= Ohio State 33–28}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=5:59 |Team=Ohio State |Event=Sean Nuernberger 42-yard field goal |Score= Ohio State 36–28}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=1:18 |Team=Ohio State |Event=Dontre Wilson 24-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score= Ohio State 43–28}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=10:28 |Team=Ohio State |Event=Devin Smith 34-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=Ohio State 50–28|LastEntry=yes}}
+{{AFB game box end}}
+In their final non-conference game of the 2014 season, Ohio State defeated the [[University of Cincinnati|Cincinnati]] [[Cincinnati Bearcats football|Bearcats]] of the [[American Athletic Conference]] 50–28 in Columbus.<ref name="CIN Box Score"/><ref name="CIN ESPN">{{cite web |title=Barrett, Elliott lead Buckeyes by Bearcats, 50–28|url=https://www.espn.com/college-football/recap/_/gameId/400547674|agency=Associated Press|work=[[ESPN]]|date=September 27, 2014|access-date=October 2, 2014}}</ref> Cincinnati jumped out to an early lead, after a 60-yard touchdown pass from [[Gunner Kiel]] to Chris Moore, on their first possession of the game.<ref name="CIN ESPN"/> The Buckeyes responded with an 8-play drive that ended in a 3-yard touchdown run from Rod Smith. On their second offensive possession, Ohio State drove 91 yards and took their first lead of the game on a 3-yard run from Ezekiel Elliott.<ref name="CIN TL">{{cite web |last=Grega, Jr.|first=James|title=Win over Cincinnati a game for the record books|url=http://thelantern.com/2014/09/win-over-cincinnati-a-game-for-the-record-books/|work=The Lantern|date=September 28, 2014|access-date=October 2, 2014}}</ref> On the first play of Cincinnati's ensuing possession, the Buckeye defense forced a fumble in the endzone, which was recovered by the Bearcats for a safety, extending Ohio State's lead to 16–7.<ref name="CIN Dispatch">{{cite web |last=Rabinowitz|first=Bill|title=Ohio State 50, Cincinnati 28: Lights out|url=http://buckeyextra.dispatch.com/content/stories/2014/09/27/0927-osu-cincinnati/0927-ohio-state-game-story.html|work=Columbus Dispatch|date=September 28, 2014|access-date=October 2, 2014}}</ref> Ohio State continued to execute on offense after the safety, scoring their third touchdown on a 19-yard pass from [[J. T. Barrett]] to Devin Smith.<ref name="CIN ESPN"/>
+
+The Buckeyes extended their lead to 30–7 on their first possession the second quarter, after a touchdown pass from Barrett to Evan Spencer.<ref name="CIN Dispatch"/> An Ohio State fumble on their next possession set up the Bearcats to score their second touchdown of the game on a Kiel pass to Johnny Holton.<ref name="CIN ESPN"/> An 83-yard touchdown pass from Kiel to Chris Moore late in the first half closed the gap, with the Buckeyes holding onto a 30–21 lead at halftime.<ref name="CIN ESPN"/> After Ohio State settled for a field goal on their first possession of the second half, Cincinnati again closed the gap with their first possession, scoring on another long touchdown pass from Kiel to Moore, cutting Ohio State's lead to 33–28.<ref name="CIN Story"/> Ohio State began to pull away late in the third quarter with another field goal and a 24-yard touchdown pass from Barrett to Dontre Wilson, expanding the Buckeyes lead to 43–28.<ref name="CIN ESPN"/>
+
+A 34-yard touchdown pass from Barrett to Devin Smith early in the fourth quarter gave Ohio State a 50–28 lead and would be the last scoring play of the game.<ref name="CIN TL"/> Quarterback J. T. Barrett completed 26 of 36 pass attempts for 330 yards with four touchdown passes, along with 79 rushing yards and was recognized as co-Big Ten Freshmen of the Week.<ref>{{cite web|title=Five conference schools earn weekly football accolades|url=http://www.bigten.org/sports/m-footbl/spec-rel/092914aaa.html|work=Big Ten Conference|date=September 29, 2014|access-date=October 2, 2014|archive-url=https://web.archive.org/web/20141006103002/http://www.bigten.org/sports/m-footbl/spec-rel/092914aaa.html|archive-date=October 6, 2014|url-status=dead}}</ref> With the victory, Ohio State improved their overall record against Cincinnati to 7–0.<ref>{{cite web|title=Ohio State vs Cincinnati (OH)|first=James|last=Howell|url=http://football.stassen.com/cgi-bin/records/opp-opp.pl?start=1869&end=2014&team1=OhioState&team2=Cincinnati|publisher=Stassen|access-date=June 24, 2018|archive-date=June 25, 2018|archive-url=https://web.archive.org/web/20180625103643/http://football.stassen.com/cgi-bin/records/opp-opp.pl?start=1869&end=2014&team1=OhioState&team2=Cincinnati|url-status=dead}}</ref>
+{{Clear}}
+
+===Maryland===
+{{see also|2014 Maryland Terrapins football team}}
+{{AFB game box start
+| Title = 
+| Visitor ='''#20 Ohio State'''
+| Host =Maryland
+| V1 =14| V2 =17| V3 =7| V4 =14
+| H1 =3| H2 =7| H3 =7| H4 =7
+| Location = College Park, Maryland
+| StartTime = 12:00 p.m.
+| ElapsedTime = 3:23
+| Attendance = 51,802
+| Weather = 66°, partly sunny, winds WNW 8 mph
+| Referee = Michael Cannon
+|TVAnnouncers= [[Sean McDonough]] (play-by-play), [[Chris Spielman]] (color), [[Todd McShay]] (sideline)
+|TVStation= ABC
+}}
+*'''Sources:'''<ref name="MD Box Score">{{cite web|title=Ohio State vs Maryland (Oct 04, 2014)|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2014-2015/5maryland.html|publisher=Ohio State University Department of Athletics|date=October 4, 2014|access-date=October 6, 2014|archive-url=https://web.archive.org/web/20141013025904/http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2014-2015/5maryland.html|archive-date=October 13, 2014|url-status=dead|df=mdy-all}}</ref><ref name="MD Story">{{cite web |title=No. 18/20 Ohio State Tops Newcomer Maryland 52–24|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/recaps/100414aaa.html|publisher=Ohio State University Department of Athletics|date=October 4, 2014|access-date=October 6, 2014}}</ref>
+{{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=1 |Time=11:59 |Team=Ohio State|Event=Rod Smith 1-yard run (Sean Nuernberger kick) |Score=Ohio State 7–0}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time=6:33 |Team=Ohio State |Event=Jalin Marshall 9-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=Ohio State 14–0}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time=5:00 |Team=Maryland |Event=[[Brad Craddock]] 57-yard field goal |Score=Ohio State 14–3}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=12:09 |Team=Ohio State |Event=Michael Thomas 25-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=Ohio State 21–3}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=8:59 |Team=Ohio State |Event=Sean Nuernberger 28-yard field goal |Score=Ohio State 24–3}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=2:34 |Team=Maryland |Event=Wes Brown 2-yard run (Brad Craddock kick) |Score=Ohio State 24–10}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=0:57 |Team=Ohio State |Event=Nick Vannett 1-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=Ohio State 31–10}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=6:30 |Team=Ohio State |Event=Devin Smith 30-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=Ohio State 38–10}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=4:06 |Team=Maryland |Event=Brandon Ross 2-yard run (Brad Craddock kick) |Score=Ohio State 38–17}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=14:54 |Team=Ohio State |Event=J. T. Barrett 9-yard run (Sean Nuernberger kick) |Score=Ohio State 45–17}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=13:32 |Team=Maryland |Event=[[Stefon Diggs]] 4-yard pass from Caleb Rowe (Brad Craddock kick) |Score=Ohio State 45–24}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=8:58 |Team=Ohio State |Event=Raekwon McMillan 19-yard interception return (Sean Nuernberger kick) |Score=Ohio State 52–24|LastEntry=yes}}
+{{AFB game box end}}
+In their very first matchup ever,<ref>{{Cite web|url=https://www.winsipedia.com/games/maryland/vs/ohio-state|title=Maryland vs. Ohio State Full Games List|date=|website=Winsipedia|accessdate=21 October 2025}}</ref> Ohio State traveled to College Park to play [[University of Maryland, College Park|Maryland]] in the first conference game of the season, in which Ohio State defeated the [[Maryland Terrapins football|Terrapins]] 52–24.<ref name="MD Box Score"/><ref name="MD ESPN">{{cite web |title=J. T. Barrett, No. 20 Ohio State spoil Maryland's Big Ten home debut
+|url=https://www.espn.com/college-football/recap?gameId=400547937|agency=Associated Press|work=[[ESPN]]|date=October 4, 2014|access-date=October 20, 2014}}</ref> Ohio State received the opening kickoff and scored eight plays later on a Rod Smith touchdown run.<ref name="MD Dispatch">{{cite web |last=Rabinowitz|first=Bill|title=Ohio State 52, Maryland 24: Party crashers
+|url=http://buckeyextra.dispatch.com/content/stories/2014/10/04/1004-maryland/1004-ohio-state-game-story.html|work=Columbus Dispatch|date=October 5, 2014|access-date=October 20, 2014}}</ref> Ohio State scored again on their second possession, this time on a 9-yard touchdown pass from [[J. T. Barrett]] to Jalin Marshall, giving them an early 14–0 lead.<ref name="MD Dispatch"/> Maryland scored their first points of the game on their second possession, scoring on a 57-yard field goal from Brad Craddock.<ref name="MD ESPN"/>
+
+Early in the second quarter, Ohio State again added to their lead after driving 56 yards and scoring on a 25-yard pass from Barrett to Michael Thomas.<ref name="MD Dispatch"/> A Sean Nuernberger field goal on the Buckeyes' next possession gave Ohio State a 24–3 lead.<ref name="MD CPD">{{cite web |last=Landis|first=Bill|title=Ohio State Buckeyes open Big Ten play with 52–24 win over Maryland: Instant Recap|url=http://www.cleveland.com/osu/index.ssf/2014/10/ohio_state_buckeyes_maryland_i.html|work=Cleveland Plain Dealer|date=October 4, 2014|access-date=October 20, 2014}}</ref> Maryland scored their first touchdown following a 13 play, 75-yard drive that ended with a Wes Brown run.<ref name="MD Box Score"/> Late in the first half, the Ohio State defense forced a turnover on a pass intercepted by C.J. Brown, setting up the Buckeye offense at the Terrapin 1-yard line.<ref name="MD ESPN"/> Ohio State took advantage of the turnover, and scored on a pass from Barrett to Nick Vannett, giving the Buckeyes a 31–10 lead at halftime.<ref name="MD ESPN"/> Both teams failed to score on their first possessions of the second half. On the Buckeyes' second drive of the third quarter, Barrett completed a 30-yard touchdown pass to Devin Smith, giving Ohio State a 38–10 advantage.<ref name="MD ESPN"/> The Terrapins responded on their ensuing possession, driving 75 yards and scoring on a Brandon Ross touchdown run.<ref name="MD Box Score"/>
+
+On the first play of the fourth quarter, Ohio State again added to their lead, scoring on a 9-yard touchdown run from Barrett, and giving them a 45–17 lead.<ref name="MD Dispatch"/> Maryland quarterback Caleb Rowe again led the Terrapins down the field and scored on a Stefon Diggs 4-yard touchdown reception on their first possession of the fourth quarter.<ref name="MD Box Score"/> Rowe was intercepted on Maryland's ensuing possession by Raekwon McMillan, who returned it 19 yards for a touchdown.<ref name="MD ESPN"/> With the win, Ohio State extended their Big Ten regular season win streak to 17 games, dating back to the [[2012 Ohio State Buckeyes football team|2012 season]].<ref>{{cite web |title=Postgame Notes From Ohio State at Maryland|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/recaps/100414aab.html|work=Ohio State University Department of Athletics|date=October 4, 2014|access-date=October 20, 2014}}</ref>
+{{Clear}}
+
+===Rutgers===
+{{see also|2014 Rutgers Scarlet Knights football team}}
+{{AFB game box start
+| Title = 
+| Visitor =Rutgers
+| Host ='''#13 Ohio State'''
+| V1 =7| V2 =0| V3 =3| V4 =7
+| H1 =14| H2 =21| H3 =21| H4 =0
+| Location = Columbus, Ohio
+| StartTime = 3:30 p.m.
+| ElapsedTime = 3:20
+| Attendance = 106,795
+| Weather = 53°, cloudy with heavy rain late, winds NW 16 mph
+| Referee = Daniel Capron
+|TVAnnouncers= [[Sean McDonough]] (play-by-play), [[Chris Spielman]] (color), [[Todd McShay]] (sideline)
+|TVStation=ABC/ESPN2
+}}
+*'''Sources:'''<ref name="RUT Box Score">{{cite web|title=Rutgers vs Ohio State (Oct 18, 2014)|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2014-2015/1018rutg.html|publisher=Ohio State University Department of Athletics|date=October 18, 2014|access-date=October 21, 2014|archive-url=https://web.archive.org/web/20141028223412/http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2014-2015/1018rutg.html|archive-date=October 28, 2014|url-status=dead|df=mdy-all}}</ref><ref name="RUT Story">{{cite web |title=Barrett racks up five TDs as No. 13 Ohio State rolls|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/recaps/101814aaa.html|publisher=Ohio State University Department of Athletics|date=October 18, 2014|access-date=October 21, 2014}}</ref>
+{{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=1 |Time=11:34 |Team=Ohio State|Event=Nick Vannett 12-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=Ohio State 7–0}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time=5:24 |Team=Ohio State |Event=Ezekiel Elliott 1-yard run (Sean Nuernberger kick) |Score=Ohio State 14–0}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time=0:27 |Team=Rutgers |Event=Desmon Peoples 1-yard run (Kyle Federico kick) |Score=Ohio State 14–7}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=13:03 |Team=Ohio State |Event=Nick Vannett 26-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=Ohio State 21–7}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=9:50 |Team=Ohio State |Event=Eli Apple 4-yard fumble recovery (Sean Nuernberger kick) |Score=Ohio State 28–7}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=4:32 |Team=Ohio State |Event=Rod Smith 3-yard run (Sean Nuernberger kick) |Score=Ohio State 35–7}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=13:17 |Team=Ohio State |Event=J. T. Barrett 33-yard run (Sean Nuernberger kick) |Score=Ohio State 42–7}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=8:24 |Team=Ohio State |Event=J. T. Barrett 5-yard run (Sean Nuernberger kick) |Score=Ohio State 49–7}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=6:36 |Team=Rutgers |Event=Kyle Federico 42-yard field goal |Score=Ohio State 49–10}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=4:14 |Team=Ohio State |Event=Evan Spencer 11-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=Ohio State 56–10}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=14:54 |Team=Rutgers |Event=Desmon Peoples 12-yard run (Kyle Federico kick) |Score=Ohio State 56–17|LastEntry=yes}}
+{{AFB game box end}}
+In their first conference home game of the 2014 season and in the first ever meeting between Ohio State and [[Rutgers University|Rutgers]],<ref>{{Cite web|url=https://www.winsipedia.com/games/rutgers/vs/ohio-state|title=Ohio State vs. Rutgers Full Games List|date=|website=Winsipedia|accessdate=21 October 2025}}</ref> the Buckeyes defeated the [[Rutgers Scarlet Knights football|Scarlet Knights]] 56–17 in Columbus.<ref name="RUT Box Score"/><ref name="RUT ESPN">{{cite web |title=T.J. Barrett racks up five TDs as No. 13 Ohio State rolls Rutgers|url=https://www.espn.com/college-football/recap?gameId=400547984|agency=Associated Press|work=[[ESPN]]|date=October 18, 2014|access-date=October 21, 2014}}</ref> Rutgers received the opening kickoff and was forced into a three and out by the Ohio State defense. The Buckeyes drove 52 yards on their first possession of the game and scored on a touchdown pass from quarterback [[J. T. Barrett]] to Nick Vannett.<ref name="RUT ESPN"/> Ohio State scored again on their next possession, with a touchdown run from Ezekiel Elliott, his fourth of the season.<ref name="RUT Dispatch">{{cite web |last=Rabinowitz|first=Bill|title=Ohio State 56, Rutgers 17: Buckeyes' train keeps rolling|url=http://buckeyextra.dispatch.com/content/stories/2014/10/18/1018-osu-rutgers/1018-ohio-state-game-story.html|work=Columbus Dispatch|date=October 19, 2014|access-date=October 21, 2014}}</ref> Rutgers responded on their next drive, going 66 yards in ten plays and scoring on a touchdown run from Desmon Peoples, and cutting the Buckeyes' lead to 14–7.<ref name="RUT ESPN"/>
+
+Ohio State expanded their lead early in the second quarter, scoring on another Barrett touchdown pass to Vannett.<ref name="RUT ESPN"/> The Buckeye defense scored in their third consecutive game, this time on a fumble recovery by Eli Apple, which was returned four yards for a touchdown.<ref name="RUT ESPN"/> Rod Smith scored on a three-yard touchdown run later in the second quarter, which gave Ohio State a 35–7 lead.<ref name="RUT Dispatch"/> The Buckeye defense forced another turnover after the Scarlet Knights drove 83 yards to the Buckeye six-yard line, securing Ohio State's four-possession lead going into halftime.<ref name="RUT CPD">{{cite web |last=Lesmerises|first=Doug|title=Ohio State football paints a College Football Playoff picture with fourth straight blowout|url=http://www.cleveland.com/osu/index.ssf/2014/10/ohio_state_football_paints_a_c.html|work=Cleveland Plain Dealer|date=October 18, 2014|access-date=October 21, 2014}}</ref> Ohio State, who received the second half kickoff, scored on a 4-play, 79-yard drive, which ended with a 33-yard run from Barrett.<ref name="RUT ESPN"/> Barrett again rushed for a touchdown on Ohio State's next possession, giving Ohio State a 49–7 lead.<ref name="RUT Box Score"/> Rutgers scored for the second time on their next possession, this time on a 42-yard field goal from Kyle Federico.<ref name="RUT Dispatch"/> Ohio State continued to dominate on offense, and responded to the field goal by scoring another touchdown on an 11-yard pass from Barrett to Evan Spencer.<ref name="RUT Box Score"/>
+
+Rutgers put together an 8-play, 80-yard drive that ended in a 12-yard touchdown run for Desmon Peoples early in the fourth quarter.<ref name="RUT ESPN"/> Backup quarterback Cardale Jones eventually entered the game for Barrett as the Buckeyes began to run down the clock.<ref name="RUT Dispatch"/> Neither team scored again in the fourth quarter making the final score 56–17 in favor of the Buckeyes. Following the game, Barrett was recognized as the Big Ten Offensive Player of the Week as well as the Big Ten Freshman of the Week.<ref>{{cite web|title=Minnesota and Ohio State claim weekly football laurels|url=http://www.bigten.org/sports/m-footbl/spec-rel/102014aab.html|work=Big Ten Conference|date=October 20, 2014|access-date=October 21, 2014|archive-url=https://web.archive.org/web/20141020170201/http://www.bigten.org/sports/m-footbl/spec-rel/102014aab.html|archive-date=October 20, 2014|url-status=dead|df=mdy-all}}</ref>
+{{Clear}}
+
+===Penn State===
+{{see also|2014 Penn State Nittany Lions football team|Ohio State–Penn State football rivalry}}
+{{AFB game box start
+| Title =
+| Visitor ='''#13 Ohio State'''
+| Host =Penn State
+| V1 =7| V2 =10| V3 =0| V4 =0| VOT=14
+| H1 =0| H2 =0| H3 =7| H4 =10| HOT=7
+| Location = University Park, Pennsylvania
+| StartTime = 8:00 p.m.
+| ElapsedTime = 3:52
+| Attendance = 107,895
+| Weather = 54°, pleasant, breezy, winds W 12 mph
+| Referee = John O'Neill
+|TVAnnouncers=[[Brad Nessler]] (play-by-play), [[Todd Blackledge]] (color), [[Holly Rowe]] (sideline)
+|TVStation=ABC
+}}
+*'''Sources:'''<ref name="PSU Box Score">{{cite web|title=Ohio State vs Penn State (Oct 25, 2014)|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2014-2015/psuohst.html|publisher=Ohio State University Department of Athletics|date=October 25, 2014|access-date=October 28, 2014|archive-url=https://web.archive.org/web/20141105010410/http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2014-2015/psuohst.html|archive-date=November 5, 2014|url-status=dead|df=mdy-all}}</ref><ref name="PSU Story">{{cite web |title=No. 12 Ohio State Tops Penn State, 31–24, in 2OT|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/recaps/102614aab.html|publisher=Ohio State University Department of Athletics|date=October 25, 2014|access-date=October 28, 2014}}</ref>
+{{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=1 |Time=10:15 |Team=Ohio State|Event=Ezekiel Elliott 10-yard run (Sean Nuernberger kick) |Score=Ohio State 7–0}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=11:07 |Team=Ohio State |Event=Sean Nuernberger 49-yard field goal |Score=Ohio State 10–0}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=3:58 |Team=Ohio State |Event=Jeff Heuerman 1-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=Ohio State 17–0}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=13:57 |Team=Penn State |Event=[[Anthony Zettel]] 40-yard interception return ([[Sam Ficken]] kick) |Score=Ohio State 17–7}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=11:08 |Team=Penn State |Event=[[Saeed Blacknall]] 24-yard pass from [[Christian Hackenberg]] (Sam Ficken kick) |Score=Ohio State 17–14}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=0:09 |Team=Penn State |Event=Sam Ficken 31-yard field goal |Score=17–17}}
+{{AFB Game Box Scoring Entry |Quarter=OT |Time= |Team=Penn State |Event=Bill Belton 1-yard run (Sam Ficken kick) |Score=Penn State 24–17}}
+{{AFB Game Box Scoring Entry |Quarter=OT |Time= |Team=Ohio State |Event=J. T. Barrett 5-yard run (Sean Nuernberger kick) |Score=24–24}}
+{{AFB Game Box Scoring Entry |Quarter=2OT |Time= |Team=Ohio State |Event=J. T. Barrett 4-yard run (Sean Nuernberger kick) |Score=Ohio State 31–24|LastEntry=yes}}
+{{AFB game box end}}
+In their annual [[Ohio State–Penn State football rivalry|rivalry game]], Ohio State defeated the [[Pennsylvania State University|Penn State]] [[Penn State Nittany Lions football|Nittany Lions]] 31–24 in double overtime.<ref name="PSU Box Score"/><ref name="PSU ESPN">{{cite web |title=Ohio State blows 17-point lead, rebounds to beat Penn State in 2OT|url=https://www.espn.com/college-football/recap?gameId=400547985|agency=Associated Press|work=[[ESPN]]|date=October 25, 2014|access-date=November 8, 2014}}</ref> The Nittany Lions received the opening kickoff and were stopped by the Buckeye defense, who forced an interception by Christian Hackenberg, which was recovered by Vonn Bell.<ref name="PSU ESPN"/> Ohio State capitalized on the turnover, scoring in seven plays on a 10-yard touchdown run from Ezekiel Elliott.<ref name="PSU Box Score"/> Following the touchdown, both defenses stepped up, with neither team scoring for the remainder of the first quarter. Ohio State had their second scoring drive early in the second quarter, driving 59 yards and extending their lead to 10–0 after a 49-yard field goal from Sean Nuernberger.<ref name="PSU Box Score"/> Ohio State scored again midway through the second quarter on a touchdown pass from [[J. T. Barrett]] to Jeff Heuerman, giving the Buckeyes a 17–0 lead going into halftime.<ref name="PSU Dispatch">{{cite web |last=Rabinowitz|first=Bill|title=J. T. rules OT as Buckeyes survive Nittany Lions|url=http://buckeyextra.dispatch.com/content/stories/2014/10/25/1025-penn-state/1025-ohio-state-game-story.html|work=Columbus Dispatch|date=October 26, 2014|access-date=November 8, 2014}}</ref>
+
+Ohio State received the opening kickoff of the second half. The Nittany Lion defense forced a Barrett interception on the third play of the drive, with Anthony Zettel returning it 40 yards for Penn State's first scoring play of the game.<ref name="PSU CPD">{{cite web |last=Livingston|first=Bill|title=Ohio State survives Penn State's crowd and defense: Bill Livingston
+|url=http://www.cleveland.com/livingston/index.ssf/2014/10/ohio_state-penn_state_1.html|work=Cleveland Plain Dealer|date=October 26, 2014|access-date=November 8, 2014}}</ref> Midway through the third quarter the Buckeyes drove into Penn State territory, but were unable to capitalize on the field position, with Nuernberger missing a 41-yard field goal.<ref name="PSU Dispatch"/> The Ohio State defense forced their second Hackenberg interception on the Nittany Lions' ensuing possession, but were unable to put together to take advantage, eventually punting after a three and out.<ref name="PSU ESPN"/> Penn State chipped the Buckeyes' lead to 17–14 early in the fourth quarter on a touchdown pass from Hackenberg to Saeed Blacknall.<ref name="PSU CPD"/> Following defense stops by the Nittany Lions' defense, Penn State drove 77 yards in 19 plays, and setting up a 31-yard field goal for Sam Ficken, tying the game at 17–17 and sending it to overtime.<ref name="PSU Box Score"/>
+
+Penn State received the ball first in overtime and scored on a touchdown run from Bill Belton.<ref name="PSU Box Score"/> The Buckeyes responded on their possession, scoring in three plays on a run from Barrett, sending the game to a second overtime.<ref name="PSU Dispatch"/> Following an unsportsmanlike conduct penalty on Penn State, Ohio State again drove the ball into the end zone on three plays, taking a 31–24 lead.<ref name="PSU Dispatch"/> Penn State was unable to score on their ensuing possession, with Hackenberg being sacked on the final play of the game by Joey Bosa, sealing the victory for the Buckeyes.<ref name="PSU ESPN"/> Bosa was recognized for his achievements, which included six tackles and 2.5 sacks, by being named the Big Ten Defensive Player of the Week.<ref>{{cite web|title=Players from Illinois, Nebraska, Ohio State and Penn State claim weekly laurels|url=http://www.bigten.org/sports/m-footbl/spec-rel/102714aab.html|work=Big Ten Conference|date=October 27, 2014|access-date=November 8, 2014|archive-url=https://web.archive.org/web/20141029174629/http://www.bigten.org/sports/m-footbl/spec-rel/102714aab.html|archive-date=October 29, 2014|url-status=dead}}</ref> With the win, Ohio State improved their overall record against Penn State to 17–12 .<ref>{{cite web|title=Ohio State vs Penn St.|first=James|last=Howell|url=http://football.stassen.com/cgi-bin/records/opp-opp.pl?start=1869&end=2014&team1=OhioState&team2=PennState|publisher=Stassen|access-date=June 24, 2018|archive-date=June 25, 2018|archive-url=https://web.archive.org/web/20180625103610/http://football.stassen.com/cgi-bin/records/opp-opp.pl?start=1869&end=2014&team1=OhioState&team2=PennState|url-status=dead}}</ref>
+{{Clear}}
+
+===Illinois===
+{{see also|2014 Illinois Fighting Illini football team|Illibuck Trophy}}
+{{AFB game box start
+| Title = Illibuck
+| Visitor =Illinois
+| Host ='''#16 Ohio State'''
+| V1 =0| V2 =0| V3 =7| V4 =7
+| H1 =17| H2 =14| H3 =17| H4 =7
+| Location = Columbus, Ohio
+| StartTime = 8:00 p.m.
+| ElapsedTime = 3:23
+| Attendance = 106,961
+| Weather = 39°, cloudy, winds NW 14 mph
+| Referee = David Witvoet
+|TVAnnouncers= [[Sean McDonough]] (play-by-play), [[Chris Spielman]] (color), [[Todd McShay]] (sideline)
+|TVStation=ABC
+}}
+*'''Sources:'''<ref name="ILL Box Score">{{cite web|title=Illinois vs Ohio State (Nov 01, 2014)|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2014-2015/1101ill.html|publisher=Ohio State University Department of Athletics|date=November 1, 2014|access-date=November 5, 2014|archive-url=https://web.archive.org/web/20150924085839/http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2014-2015/1101ill.html|archive-date=September 24, 2015|url-status=dead|df=mdy-all}}</ref><ref name="ILL Story">{{cite web |title=Buckeyes roll early in 55–14 win over Illini|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/recaps/110114aaa.html|publisher=Ohio State University Department of Athletics|date=November 1, 2014|access-date=November 5, 2014}}</ref>
+{{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=1 |Time=11:25 |Team=Ohio State|Event=Curtis Samuel 23-yard run (Sean Nuernberger kick) |Score=Ohio State 7–0}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time=6:47 |Team=Ohio State |Event=Sean Nuernberger 44-yard field goal |Score=Ohio State 10–0}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time=1:30 |Team=Ohio State |Event=Devin Smith 32-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=Ohio State 17–0}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=11:43 |Team=Ohio State |Event=Curtis Samuel 1-yard run (Sean Nuernberger kick) |Score=Ohio State 24–0}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=0:02 |Team=Ohio State |Event=Devin Smith 8-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=Ohio State 31–0}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=11:56 |Team=Ohio State |Event=Dontre Wilson 27-yard pass from Cardale Jones (Sean Nuernberger kick) |Score=Ohio State 38–0}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=9:31 |Team=Ohio State |Event=Sean Nuernberger 26-yard field goal |Score=Ohio State 41–0}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=7:20 |Team=Ohio State |Event=Jalin Marshall 30-yard run (Sean Nuernberger kick) |Score=Ohio State 48–0}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=1:48 |Team=Illinois |Event=Donovonn Young 5-yard run (David Reisner kick) |Score=Ohio State 48–7}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=14:21 |Team=Ohio State |Event=Michael Thomas 19-yard pass from Cardale Jones (Sean Nuernberger kick) |Score=Ohio State 55–7}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=5:55 |Team=Illinois |Event=Matt LaCosse 7-yard pass from Aaron Bailey (David Reisner kick) |Score=Ohio State 55–14|LastEntry=yes}}
+{{AFB game box end}}
+[[File:Illibuck.jpg|left|thumb|160px|OSU won their 62nd Illibuck Trophy when they defeated Illinois on November 1.]]
+In their traditional game for the [[Illibuck Trophy]], Ohio State defeated the [[University of Illinois|Illinois]] [[Illinois Fighting Illini football|Fighting Illini]] 55–14 in Columbus.<ref name="ILL Box Score"/><ref name="ILL ESPN">{{cite web |title=Buckeyes roll early in 55–14 win over Illini|url=https://www.espn.com/college-football/recap/_/gameId/400547912|agency=Associated Press|work=[[ESPN]]|date=November 1, 2014|access-date=November 11, 2014}}</ref> The Buckeyes kicked off to start the game and forced a turnover on the seventh play of the game, when Darron Lee intercepted a Reilly O'Toole pass.<ref name="ILL ESPN"/> Ohio State took advantage of the turnover, scoring in three plays on a 23-yard Curtis Samuel touchdown run, giving the Buckeyes the early 7–0 lead.<ref name="ILL CPD">{{cite web |last=Landis|first=Bill|title=Michigan State time – Ohio State Buckeyes rout Illinois Fighting Illini 55–14: Instant Recap|url=http://www.cleveland.com/osu/index.ssf/2014/11/ohio_state_buckeyes_illinois_f_1.html|work=Cleveland Plain Dealer|date=November 1, 2014|access-date=November 11, 2014}}</ref> Ohio State scored on their next two drives with a field goal from Sean Nuernberger and a 32-yard touchdown pass from [[J. T. Barrett]] to Devin Smith, extending their lead to 17–0.<ref name="ILL Box Score"/> The Buckeye continued to put pressure on the Illini, forcing a fumble by running back Josh Ferguson that was recovered by Tyvis Powell late in the first quarter, and a second interception for O'Toole recovered by Curtis Grant.<ref name="ILL ESPN"/> Ohio State capitalized on the interception, scoring a Curtis Samuel touchdown run, his second of the game.<ref name="ILL Dispatch">{{cite web |last=Rabinowitz|first=Bill|title=Ohio State 55, Illinois 14: No contest|url=http://buckeyextra.dispatch.com/content/stories/2014/11/01/1101-osu-illinois/1101-ohio-state-game-story.html|work=Columbus Dispatch|date=November 2, 2014|access-date=November 11, 2014}}</ref> After a 25-yard punt return late in the first half, Ohio State scored in two plays on a touchdown pass from Barrett to Devin Smith, giving the Buckeyes a 31–0 lead going into halftime.<ref name="ILL ESPN"/>
+
+After the first half, backup quarterback Cardale Jones replaced Barrett for the remainder of the game.<ref name="ILL CPD"/> Ohio State, who received the opening kickoff of the second half, scored on an 8-play, 79-yard drive that ended in a touchdown pass from Cardale Jones to Dontre Wilson.<ref name="ILL Dispatch"/> Illinois' ensuing possession ended after quarterback Aaron Bailey was sacked and fumbled the ball, with Curtis Grant recovering the fumble.<ref name="ILL ESPN"/> Ohio State extended their lead off the turnover on a 26-yard field goal from Nuernberger, giving the Buckeyes a 41–0 lead.<ref name="ILL Box Score"/> Ohio State again scored quickly on their next possession, with Jalin Marshall scoring on a 30-yard touchdown run.<ref name="ILL Box Score"/> Illinois scored their first points of the game late in the third quarter on a touchdown run from Donovonn Young.<ref name="ILL ESPN"/> Ohio State scored early in the fourth quarter on a touchdown pass from Jones to Michael Thomas.<ref name="ILL Dispatch"/> A 7-yard touchdown pass from Aaron Bailey to Matt LaCosse by the Illini to make the final score 55–14.<ref name="ILL Dispatch"/> With the win, Ohio State retained the wooden turtle trophy for which the game is famous for, and improved their all-time record against Illinois to 66–30–3 – including 62 Illibuck Trophies since it was established in 1925.<ref>{{cite web|title=Ohio State vs Illinois|first=James|last=Howell|url=http://football.stassen.com/cgi-bin/records/opp-opp.pl?start=1869&end=2014&team1=OhioState&team2=Illinois|publisher=Stassen|access-date=June 24, 2018|archive-date=June 25, 2018|archive-url=https://web.archive.org/web/20180625103611/http://football.stassen.com/cgi-bin/records/opp-opp.pl?start=1869&end=2014&team1=OhioState&team2=Illinois|url-status=dead}}</ref>
+{{Clear}}
+
+===Michigan State===
+{{see also|2014 Michigan State Spartans football team}}
+{{AFB game box start
+| Title = 
+| Visitor ='''#14 Ohio State'''
+| Host =#8 Michigan State
+| V1 =7| V2 =21| V3 =7| V4 =14
+| H1 =14| H2 =7| H3 =3| H4 =13
+| Location = East Lansing, Michigan
+| StartTime = 8:00 p.m.
+| ElapsedTime = 3:45
+| Attendance = 76,409
+| Weather = 39°, cloudy, winds NW 8 mph
+| Referee = Jerry McGinn
+|TVAnnouncers=[[Chris Fowler]] (play-by-play), [[Kirk Herbstreit]] (color), [[Heather Cox]] (sideline)
+|TVStation= ABC
+}}
+*'''Sources:'''<ref name="MSU Box Score">{{cite web|title=Ohio State vs Michigan State (Nov 08, 2014)|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2014-2015/osu-msu.html|publisher=Ohio State University Department of Athletics|date=November 8, 2014|access-date=November 11, 2014|archive-url=https://web.archive.org/web/20141111203500/http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2014-2015/osu-msu.html|archive-date=November 11, 2014|url-status=dead|df=mdy-all}}</ref><ref name="MSU Story">{{cite web |title=Barrett's big night carries Buckeyes to statement win over Spartans|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/recaps/110914aaa.html|publisher=Ohio State University Department of Athletics|date=November 8, 2014|access-date=November 11, 2014}}</ref>
+{{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=1 |Time=9:42 |Team=Michigan State|Event=Keith Mumphery 15-yard pass from [[Connor Cook]] (Michael Geiger kick) |Score=Michigan State 7–0}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time=8:41 |Team=Ohio State |Event=J. T. Barrett 5-yard run (Sean Nuernberger kick) |Score=7–7}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time=6:14 |Team=Michigan State |Event=Jeremy Langford 33-yard run (Michael Geiger kick) |Score=Michigan State 14–7}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=12:27 |Team=Ohio State |Event=J. T. Barrett 1-yard run (Sean Nuernberger kick) |Score=14–14}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=4:37 |Team=Michigan State |Event=Jeremy Langford 1-yard pass (Michael Geiger kick) |Score=Michigan State 21–14}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=3:19 |Team=Ohio State |Event=Michael Thomas 79-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=21–21}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=0:56 |Team=Ohio State |Event=Devin Smith 44-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=Ohio State 28–21}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=8:38 |Team=Michigan State |Event=Michael Geiger 40-yard field goal |Score=Ohio State 28–24}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=2:18 |Team=Ohio State |Event=Ezekiel Elliott 1-yard run (Sean Nuernberger kick) |Score=Ohio State 35–24}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=12:07 |Team=Ohio State |Event=Dontre Wilson 7-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=Ohio State 42–24}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=9:15 |Team=Michigan State |Event=Josiah Price 16-yard pass from Connor Cook (Michael Geiger kick) |Score=Ohio State 42–31}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=7:12 |Team=Ohio State |Event=Ezekiel Elliott 17-yard run (Sean Nuernberger kick) |Score=Ohio State 49–31}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=5:20 |Team=Michigan State |Event=Jeremy Langford 1-yard run (Connor Cook pass failed) |Score=Ohio State 49–37|LastEntry=yes}}
+{{AFB game box end}}
+In a rematch of the [[2013 Big Ten Football Championship Game|2013 Big Ten Championship Game]], Ohio State defeated the [[Michigan State University|Michigan State]] [[Michigan State Spartans football|Spartans]] 49–37 in East Lansing.<ref name="MSU Box Score"/><ref name="MSU ESPN">{{cite web |title=J. T. Barrett's big night carries Buckeyes to statement win over Spartans|url=https://www.espn.com/college-football/recap?gameId=400547958|agency=Associated Press|work=[[ESPN]]|date=November 8, 2014|access-date=November 13, 2014}}</ref> Ohio State received the opening kickoff and drove 45 yards in nine plays and failed to score after a missed field goal from Sean Nuernberger.<ref name="MSU Dispatch">{{cite web |last=Rabinowitz|first=Bill|title=Ohio State 49, Michigan State 37: Big statement|url=http://buckeyextra.dispatch.com/content/stories/2014/11/08/1108-osu-michigan-state/1108-ohio-state-game-story.html|work=Columbus Dispatch|date=November 9, 2014|access-date=November 13, 2014}}</ref> Michigan State scored the first points of the game on their first drive off a 15-yard touchdown pass from Connor Cook to Keith Mumphery.<ref name="MSU Box Score"/> The Buckeyes responded on their ensuing possession, tying the game at 7–7 after a touchdown run from [[J. T. Barrett]].<ref name="MSU Dispatch"/> A 33-yard run from [[Jeremy Langford (American football)|Jeremy Langford]] on the Spartans' next possession, gave Michigan State a 14–7 lead.<ref name="MSU Box Score"/>
+
+Ohio State tied the game again early in the second quarter on a second touchdown run from Barrett.<ref name="MSU Story"/> The Spartans' responded on their next drive, going 66 yards, and taking a 21–14 lead on another Langford touchdown run.<ref name="MSU Box Score"/> On the ensuing kickoff, Dontre Wilson fumbled the ball for the Buckeyes, turning it over to the Spartans, though they were unable to score off it.<ref name="MSU ESPN"/> Ohio State and Barrett quickly recovered on their next possession, scoring in one play on a 79-yard touchdown pass to Michael Thomas.<ref name="MSU Dispatch"/> A touchdown pass from Barrett to Devin Smith late in the first half gave Ohio State their first lead of the game at 28–21.<ref name="MSU ESPN"/> Michigan State received the ball to start the second half and settled for a 40-yard field goal from Michael Geiger, cutting the Ohio State lead to 28–24.<ref name="MSU ESPN"/> The Buckeyes responded on their first possession of the half, scoring on an Ezekiel Elliott touchdown run and expanding their lead to two possessions.<ref name="MSU Lantern">{{cite web |last=Moody|first=Tim|title=Ohio State wins game 'for the ages' against Michigan State|url=http://thelantern.com/2014/11/ohio-state-wins-game-for-the-ages-against-michigan-state/|work=The Lantern|date=November 9, 2014|access-date=November 13, 2014}}</ref>
+
+Ohio State began to pull away early in the fourth quarter, with a touchdown pass from Barrett to Wilson, giving the Buckeyes a 42–24 lead.<ref name="MSU Dispatch"/> A touchdown pass from Cook to Josiah Price on the Spartans' next possession cut the lead again down to eleven points, 42–31.<ref name="MSU Dispatch"/> Elliott again scored a rushing touchdown for the Buckeyes on their ensuing possession.<ref name="MSU Dispatch"/> A touchdown run from Langford on the next Spartan drive was the last scoring play of the game, giving the Buckeyes the 49–37 victory.<ref name="MSU ESPN"/> Quarterback J. T. Barrett was recognized as the Big Ten Offensive Player and Freshman of the Week for his achievements.<ref>{{cite web|title=Ohio State, Purdue and Wisconsin players earn weekly honors for efforts on Nov. 8|url=http://www.bigten.org/sports/m-footbl/spec-rel/111014aab.html|work=Big Ten Conference|date=November 10, 2014|access-date=November 13, 2014|archive-url=https://web.archive.org/web/20141110174603/http://www.bigten.org/sports/m-footbl/spec-rel/111014aab.html|archive-date=November 10, 2014|url-status=dead|df=mdy-all}}</ref><ref>{{cite web |title=Postgame Notes From Ohio State vs. Michigan State|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/recaps/110914aab.html|work=Ohio State University Department of Athletics|date=November 9, 2014|access-date=November 13, 2014}}</ref> With the win, Ohio State continued their streak of 21 consecutive Big Ten regular season wins, and improved their all-time record against the Spartans to 29–13.<ref>{{cite web|title=Ohio State vs Michigan State.|first=James|last=Howell|url=http://football.stassen.com/cgi-bin/records/opp-opp.pl?start=1869&end=2014&team1=OhioState&team2=MichiganState|publisher=Stassen|access-date=June 24, 2018|archive-date=June 25, 2018|archive-url=https://web.archive.org/web/20180625103608/http://football.stassen.com/cgi-bin/records/opp-opp.pl?start=1869&end=2014&team1=OhioState&team2=MichiganState|url-status=dead}}</ref>
+{{Clear}}
+
+===Minnesota===
+{{see also|2014 Minnesota Golden Gophers football team}}
+{{AFB game box start
+| Title = 
+| Visitor ='''#8 Ohio State'''
+| Host = #25 Minnesota
+| V1 = 14| V2 = 3| V3 = 7| V4 = 7
+| H1 = 0| H2 = 14| H3 = 0| H4 = 10
+| Location = Minneapolis, Minnesota
+| StartTime = 12:00 p.m.
+| ElapsedTime = 3:21
+| Attendance = 45,778
+| Weather = 15°, light snow, winds S 5 mph
+| Referee = Todd Geerlings
+|TVAnnouncers=[[Dave Pasch]] (play-by-play), [[Brian Griese]] (color), [[Tom Luginbill]] (sideline)
+|TVStation=ABC
+}}
+*'''Sources:'''<ref name="MINN Box Score">{{cite web|title=Ohio State vs Minnesota (Nov 15, 2014)|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2014-2015/14game10.html|publisher=Ohio State University Department of Athletics|date=November 15, 2014|access-date=November 29, 2014|archive-url=https://web.archive.org/web/20141205130143/http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2014-2015/14game10.html|archive-date=December 5, 2014|url-status=dead|df=mdy-all}}</ref><ref name="MINN Story">{{cite web |title=Barrett, No. 8 Ohio State outlast Minnesota 31–24|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/recaps/111514aaa.html|publisher=Ohio State University Department of Athletics|date=November 15, 2014|access-date=November 29, 2014}}</ref>
+{{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=1 |Time=10:14 |Team=Ohio State |Event=J. T. Barrett 86-yard run (Sean Nuernberger kick) |Score=Ohio State 7–0}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time=4:33 |Team=Ohio State |Event=Jalin Marshall 57-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=Ohio State 14–0}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=14:27 |Team=Minnesota |Event=David Cobb 5-yard run ([[Ryan Santoso]] kick) |Score=Ohio State 14–7}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=1:24 |Team=Minnesota |Event=David Cobb 30-yard run (Ryan Santoso kick) |Score=14–14}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=0:00 |Team=Ohio State |Event=Sean Nuernberger 22-yard field goal |Score=Ohio State 17–14}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=7:37 |Team=Ohio State |Event=Michael Thomas 30-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=Ohio State 24–14}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=10:08 |Team=Ohio State |Event=Evan Spencer 22-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=Ohio State 31–14}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=7:08 |Team=Minnesota |Event=David Cobb 12-yard run (Ryan Santoso kick) |Score=Ohio State 31–21}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=1:19 |Team=Minnesota |Event=Ryan Santoso 34-yard field goal |Score=Ohio State 31–24|LastEntry=yes}}
+{{AFB game box end}}
+In their final road conference game of the 2014 season, Ohio State defeated the [[University of Minnesota|Minnesota]] [[Minnesota Golden Gophers football|Golden Gophers]] 31–24 in Minneapolis.<ref name="MINN Box Score"/><ref name="Minn ESPN">{{cite web |title=J. T. Barrett (4 touchdowns), No. 8 Ohio State outlast Minnesota|url=https://www.espn.com/college-football/recap/_/gameId/400547965|agency=Associated Press|work=[[ESPN]]|date=November 15, 2014|access-date=November 17, 2014}}</ref> Both teams failed to convert first downs on their opening drives, with both defenses forcing three and outs.<ref name="Minn ESPN"/> Ohio State scored their first points of the day on their second offensive drive, with an 86-yard run from quarterback [[J. T. Barrett]], giving Ohio State a 7–0 lead.<ref name="MINN Dispatch">{{cite web |last=Rabinowitz|first=Bill|title=Ohio State 31, Minnesota 24: Good enough|url=http://buckeyextra.dispatch.com/content/stories/2014/11/15/1115-osu-minnesota/1115-ohio-state-game-story.html|work=Columbus Dispatch|date=November 16, 2014|access-date=January 8, 2015}}</ref> The Buckeyes scored again on their ensuing possession, with a 57-yard pass from Barrett to Jalin Marshall. Holding a 14–0 lead at the end of the first quarter, the Buckeye defense did not allow a first down conversion by the Golden Gophers during the quarter.<ref name="Minn ESPN"/>
+
+Minnesota opened the second quarter with a David Cobb touchdown run, off a J. T. Barrett interception, which closed the score to a one-possession game.<ref name="MINN Dispatch"/> A fumble by Jalin Marshall deep in Minnesota territory, gave the ball again to the Golden Gophers' off a turnover.<ref name="MINN Dispatch"/> Minnesota took advantage of the turnover, putting together an 11 play, 80-yard drive that ended with a 30-yard touchdown run by Cobb, tying the game a 14.<ref name="MINN Box Score"/> On the Buckeyes' ensuing possession, they drove 57 yards and ended the first half with a 22-yard field goal by Sean Nuernberger, giving Ohio State a 17–14 lead at halftime.<ref name="Minn ESPN"/> Minnesota opened the second half with a missed field goal on their first drive. Ohio State drove 65 yards on their first possession of the third quarter and scored on a 30-yard touchdown pass from J. T. Barrett to Michael Thomas, extending the Buckeyes' lead to 24–14.<ref name="MINN Lantern">{{cite web |last=Moody|first=Tim|title=J. T. Barrett sets the record straight in 31–24 win over Minnesota|url=http://thelantern.com/2014/11/j-t-barrett-sets-the-record-straight-in-31-24-win-over-minnesota/|work=The Lantern|date=November 16, 2014|access-date=January 8, 2015}}</ref> The Buckeye defense forced an interception on the ensuing Golden Gopher drive, which was returned for 28 yards by Doran Grant, though the Ohio State offense failed to take advantage and score.<ref name="Minn ESPN"/>
+
+Ohio State scored on a touchdown pass to Evan Spencer on their first drive of the fourth quarter.<ref name="MINN Dispatch"/> Minnesota scored their first points of the half on their next offensive drive, with David Cobb scoring his third touchdown of the game, making the score 31–21 Ohio State.<ref name="MINN Dispatch"/> A 34-yard field goal by Ryan Santoso late in the game closed the score to a one-possession game, though the Golden Gophers were unable to stop the clock, which gave the Buckeyes the 31–24 victory.<ref name="Minn ESPN"/> Quarterback J. T. Barrett was recognized after the game as the Big Ten Freshman of the Week for his achievements.<ref>{{cite web|title=Northwestern, Ohio State and Wisconsin players earn weekly honors for efforts on Nov. 15|url=http://www.bigten.org/sports/m-footbl/spec-rel/111714aab.html|work=Big Ten Conference|date=November 17, 2014|access-date=January 8, 2015|archive-url=https://web.archive.org/web/20150120042343/http://www.bigten.org/sports/m-footbl/spec-rel/111714aab.html|archive-date=January 20, 2015|url-status=dead}}</ref> With the win, Ohio State improved their overall record against Minnesota to 44–7.<ref>{{cite web|title=Ohio State vs Minnesota|first=James|last=Howell|url=http://football.stassen.com/cgi-bin/records/opp-opp.pl?start=1869&end=2014&team1=OhioState&team2=Minnesota|publisher=Stassen|access-date=June 26, 2018|archive-date=June 25, 2018|archive-url=https://web.archive.org/web/20180625103718/http://football.stassen.com/cgi-bin/records/opp-opp.pl?start=1869&end=2014&team1=OhioState&team2=Minnesota|url-status=dead}}</ref>
+{{Clear}}
+
+===Indiana===
+{{see also|2014 Indiana Hoosiers football team}}
+{{AFB game box start
+| Title = 
+| Visitor =Indiana
+| Host ='''#6 Ohio State'''
+| V1 = 10| V2 = 3| V3 = 7| V4 = 7
+| H1 = 14| H2 = 0| H3 = 7| H4 = 21
+| Location = Columbus, Ohio
+| StartTime = 12:00 p.m.
+| ElapsedTime = 3:17
+| Attendance = 101,426
+| Weather = 35°, cloudy, winds SW 14 mph
+| Referee = Ron Snodgrass
+|TVAnnouncers=[[Kevin Kugler]] (play-by-play), [[Glen Mason]] (color), Lisa Byington (sideline)
+|TVStation=BTN
+}}
+*'''Sources:'''<ref name="IU Box Score">{{cite web|title=Indiana vs Ohio State (Nov 22, 2014)|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2014-2015/1122ind.html|publisher=Ohio State University Department of Athletics|date=November 22, 2014|access-date=November 29, 2014|archive-url=https://web.archive.org/web/20141205130146/http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2014-2015/1122ind.html|archive-date=December 5, 2014|url-status=dead|df=mdy-all}}</ref><ref name="IU Story">{{cite web |title=Marshall's return lifts Buckeyes by Hoosiers 42–27|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/recaps/112214aaa.html|publisher=Ohio State University Department of Athletics|date=November 22, 2014|access-date=November 29, 2014}}</ref>
+{{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=1 |Time=13:49 |Team=Ohio State |Event=Ezekiel Elliott 65-yard run (Sean Nuernberger kick) |Score=Ohio State 7–0}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time=8:28 |Team=Ohio State |Event=Jeff Heuerman 4-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=Ohio State 14–0}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time=6:41 |Team=Indiana |Event=Tevin Coleman 2-yard run ([[Griffin Oakes]] kick) |Score=Ohio State 14–7}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time=4:41 |Team=Indiana |Event=Griffin Oakes 30-yard field goal |Score=Ohio State 14–10}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=9:34 |Team=Indiana |Event=Griffin Oakes 37-yard field goal |Score=Ohio State 14–13}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=7:17 |Team=Indiana |Event=Tevin Coleman 90-yard run (Griffin Oakes kick) |Score=Indiana 20–14}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=2:20 |Team=Ohio State |Event=Jalin Marshall 54-yard punt return (Sean Nuernberger kick) |Score=Ohio State 21–20}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=13:03 |Team=Ohio State |Event=Jalin Marshall 6-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=Ohio State 28–20}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=4:21 |Team=Ohio State |Event=Jalin Marshall 15-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=Ohio State 35–20}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=2:49 |Team=Ohio State |Event=Jalin Marshall 54-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=Ohio State 42–20}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=1:13 |Team=Indiana |Event=Tevin Coleman 52-yard run (Griffin Oakes kick) |Score=Ohio State 42–27|LastEntry=yes}}
+{{AFB game box end}}
+In a conference divisional matchup, Ohio State defeated the [[Indiana University|Indiana]] [[Indiana Hoosiers football|Hoosiers]] in Columbus 42–27.<ref name="IU Box Score"/><ref name="IU ESPN">{{cite web |title=Ohio State tops Indiana, clinches Big Ten East Division title|url=https://www.espn.com/college-football/recap?gameId=400547926|agency=Associated Press|work=[[ESPN]]|date=November 22, 2014|access-date=January 8, 2015}}</ref> Ohio State received the opening kickoff and drove 76 yards in three plays, scoring on a 65-yard touchdown run from [[Ezekiel Elliott]].<ref name="IU Dispatch">{{cite web |last=Rabinowitz|first=Bill|title=Ohio State 42, Indiana 27: Marshall law|url=http://buckeyextra.dispatch.com/content/stories/2014/11/22/1122-osu-indiana/1122-ohio-state-game-story.html|work=Columbus Dispatch|date=November 23, 2014|access-date=January 8, 2015}}</ref> Ohio State scored again on their ensuing offensive drive, on a four-yard touchdown pass from [[J. T. Barrett]] to Jeff Heuerman, giving the Buckeyes a 14–0 lead.<ref name="IU ESPN"/> The Hoosiers responded on their next drive by scoring on a two-yard touchdown run by [[Tevin Coleman]], cutting the lead to one possession.<ref name="IU ESPN"/> A fumble on Ohio State's next drive, allowed the Hoosiers to cut the Buckeye lead to 14–10 after a 30-yard field goal from Griffin Oakes.<ref name="IU Dispatch"/> After forcing a second interception from J. T. Barrett, the Hoosiers took advantage, scoring on another Oakes field goal early in the second quarter, making the score 14–13 Ohio State at halftime.<ref name="IU Box Score"/>
+
+After both teams failed to score on their respective opening possessions, the Hoosiers scored on their next drive on a 90-yard touchdown run from Coleman, giving Indiana their first lead at 20–14.<ref name="IU ESPN"/> The Buckeyes retook the lead on a 54-yard punt return by Jalin Marshall, making the score 21–20 Ohio State.<ref name="IU ESPN"/> The Buckeyes' first drive of the fourth quarter ended with a touchdown pass from Barrett to Marshall and gave the Buckeyes a 28–20 advantage.<ref name="IU Dispatch"/> Following a Tyvis Powell interception, the Buckeyes took a two-possession lead late in the fourth quarter on another touchdown pass from Barrett to Marshall.<ref name="IU Lantern">{{cite web |last=Grega|first=James Jr. |title=Jalin Marshall's 4 touchdowns spark second-half comeback as Ohio State defeats Indiana, 42–27|url=http://thelantern.com/2014/11/jalin-marshalls-4-touchdowns-sparks-second-half-comeback-as-ohio-state-defeats-indiana-42-27/|work=The Lantern|date=November 22, 2014|access-date=January 8, 2015}}</ref> Another touchdown on a connection between Barrett and Marshall sealed the game for the Buckeyes, who took a 42–20 lead.<ref name="IU Lantern"/> Indiana scored late on a 52-yard touchdown run by Coleman, making the final score 42–27.<ref name="IU ESPN"/> Following the game, Jalin Marshall was named the Big Ten Freshman of the Week with his four touchdown receptions.<ref>{{cite web|title=Players from six Big Ten schools earn weekly football accolades|url=http://www.bigten.org/sports/m-footbl/spec-rel/112414aab.html|work=Big Ten Conference|date=November 24, 2014|access-date=January 8, 2015|archive-url=https://web.archive.org/web/20141127005114/http://www.bigten.org/sports/m-footbl/spec-rel/112414aab.html|archive-date=November 27, 2014|url-status=dead|df=mdy-all}}</ref> With the victory, Ohio State clinched their third straight division championship, securing a place in the [[Big Ten Football Championship Game|Big Ten Championship Game]] and improved their overall record against Indiana to 71–9–4.<ref>{{cite web|title=Ohio State vs Indiana|first=James|last=Howell|url=http://football.stassen.com/cgi-bin/records/opp-opp.pl?start=1869&end=2014&team1=OhioState&team2=Indiana|publisher=Stassen|access-date=June 26, 2018|archive-date=June 25, 2018|archive-url=https://web.archive.org/web/20180625161005/http://football.stassen.com/cgi-bin/records/opp-opp.pl?start=1869&end=2014&team1=OhioState&team2=Indiana|url-status=dead}}</ref>
+{{Clear}}
+
+===Michigan===
+{{see also|2014 Michigan Wolverines football team|Michigan–Ohio State football rivalry}}
+{{AFB game box start
+| Title = The Game
+| Visitor = Michigan
+| Host  = '''#6 Ohio State'''
+| V1 = 7| V2 = 7| V3 = 7| V4 = 7
+| H1 = 7| H2 = 7| H3 = 14| H4 = 14
+| Location = Columbus, Ohio
+| StartTime = 12:00 p.m.
+| ElapsedTime = 3:29
+| Attendance = 108,610
+| Weather = 41°, partly sunny, winds S 12 mph
+| Referee =John O'Neill
+|TVAnnouncers=[[Dave Pasch]] (play-by-play), [[Brian Griese]] (color), [[Tom Luginbill]] (sideline)
+|TVStation=ABC
+}}
+*'''Sources:'''<ref name="MICH Box Score">{{cite web|title=Michigan vs Ohio State (Nov 29, 2014)|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2014-2015/1129mich.html|publisher=Ohio State University Department of Athletics|date=November 29, 2014|access-date=November 29, 2014|archive-url=https://web.archive.org/web/20141205130047/http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2014-2015/1129mich.html|archive-date=December 5, 2014|url-status=dead|df=mdy-all}}</ref><ref name="MICH Story">{{cite web |title=Ohio State defeats Michigan, 42–28|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/recaps/112914aaa.html|publisher=Ohio State University Department of Athletics|date=November 29, 2014|access-date=November 29, 2014}}</ref>
+{{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=1 |Time=11:34 |Team=Ohio State |Event=Nick Vannett 6-yard pass from J. T. Barrett (Sean Nuernberger kick) |Score=Ohio State 7–0}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time=2:42 |Team=Michigan |Event=[[Jake Butt]] 12-yard pass from Devin Gardner ([[Matt Wile]] kick) |Score=7–7}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=7:34 |Team=Michigan |Event=Drake Johnson 2-yard run (Matt Wile kick) |Score=Michigan 14–7}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=0:07 |Team=Ohio State |Event=J. T. Barrett 25-yard run (Sean Nuernberger kick) |Score=14–14}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=12:58 |Team=Ohio State |Event=J. T. Barrett 2-yard run (Sean Nuernberger kick) |Score=Ohio State 21–14}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=7:41 |Team=Michigan |Event=Drake Johnson 4-yard run (Matt Wile kick) |Score=21–21}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=1:08 |Team=Ohio State |Event=Ezekiel Elliott 2-yard run (Sean Nuernberger kick) |Score=Ohio State 28–21}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=4:58 |Team=Ohio State |Event=Ezekiel Elliott 44-yard run (Sean Nuernberger kick) |Score=Ohio State 35–21}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=3:58 |Team=Ohio State |Event=Darron Lee 33-yard fumble recovery (Sean Nuernberger kick) |Score=Ohio State 42–21}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=1:15 |Team=Michigan |Event=Freddy Canteen 3-yard pass from Devin Gardner (Matt Wile kick) |Score=Ohio State 42–28|LastEntry=yes}}
+{{AFB game box end}}
+In the 2014 edition of [[Michigan–Ohio State football rivalry|The Game]], Ohio State defeated the [[University of Michigan|Michigan]] [[Michigan Wolverines football|Wolverines]] by a score of 42–28 in Columbus.<ref name="MICH Box Score"/><ref name="MICH ESPN">{{cite web |title=J. T. Barrett injured as No. 6 Buckeyes surge past Michigan|url=https://www.espn.com/college-football/recap?gameId=400547951|agency=Associated Press|work=[[ESPN]]|date=November 29, 2014|access-date=January 8, 2015}}</ref> Michigan received the opening kickoff, though the Buckeyes forced a turnover on the third play of the game, on a [[Devin Gardner]] pass intercepted by Vonn Bell.<ref name="MICH ESPN"/> The Buckeyes took advantage of the turnover, scoring on a 6-yard touchdown pass from [[J. T. Barrett]] to Nick Vannett, to give Ohio State a 7–0 lead.<ref name="MICH ESPN"/> Michigan tied the game up midway through the first quarter after a 7 play, 80-yard drive that ended with a touchdown pass from Gardner to Jake Butt.<ref name="MICH ESPN"/>
+
+The Wolverines' drove 95 yards on their first possession of the second quarter, scoring on a 2-yard touchdown run from Drake Johnson, giving Michigan their first lead at 14–7.<ref name="MICH Dispatch">{{cite web |last=Rabinowitz|first=Bill|title=Ohio State 42, Michigan 28: Barrett lost for season|url=http://buckeyextra.dispatch.com/content/stories/2014/11/29/1129-osu-michigan/1129-ohio-state-game-story.html|work=Columbus Dispatch|date=November 30, 2014|access-date=January 8, 2015}}</ref> Late in the second quarter, the Buckeyes scored their second touchdown of the game on a 25-yard run from Barrett, tying the game at 14 going into halftime.<ref name="MICH Box Score"/> Ohio State received the opening kickoff of the second half and drove 72 yards in 5 plays, capping the drive with another touchdown run from Barrett, giving the Buckeyes a 21–14 lead.<ref name="MICH ESPN"/> Michigan responded on their ensuing possession, scoring on a second Drake Johnson touchdown run and tying the game at 21.<ref name="MICH Dispatch"/> The Buckeyes again responded, driving 81 yards, and taking the 28–21 lead on an Ezekiel Elliott touchdown run.<ref name="MICH ESPN"/>
+
+The Buckeyes began to take control of the game early in the fourth quarter, on another Elliott touchdown run making the score 35–21 Ohio State.<ref name="MICH Lantern">{{cite web |last=Moody|first=Tom|title=Barrett injured as Ohio State comes from behind to top Michigan, 42–28|url=http://thelantern.com/2014/11/barrett-injured-as-ohio-state-comes-from-behind-to-top-michigan-42-28/|work=The Lantern|date=November 29, 2014|access-date=January 8, 2015}}</ref> During the drive, quarterback J. T. Barrett sustained an injury to his leg and was carted off the field, not returning for the remainder of the game.<ref name="MICH Dispatch"/><ref>{{cite web |last=Grega|first=James Jr. |title=OSU's J. T. Barrett sustains injury to right leg, carted off|url=https://www.nbcsports.com/college-football/news/osus-j-t-barrett-sustains-injury-to-right-leg-carted-off|work=NBCSports.com|date=November 29, 2014|access-date=January 8, 2015}}</ref> On Michigan's ensuing possession, the Buckeye defense sacked Gardner, with Joey Bosa forcing a fumble, which was returned 33 yards by Darron Lee for a touchdown, which gave Ohio State a 42–21 lead.<ref name="MICH ESPN"/> Michigan scored on their next offensive possession, on a touchdown pass from Gardner to Freddy Canteen making the score 42–28.<ref name="MICH ESPN"/> Ohio State was able to run out the clock on their next possession, securing their third straight victory over the Wolverines' and a third consecutive undefeated Big Ten regular season.<ref>{{cite web |title=Ohio State vs. Michigan Postgame Notes|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/recaps/112914aab.html|publisher=Ohio State University Department of Athletics|date=November 29, 2014|access-date=January 8, 2015}}</ref> Following the game, J. T. Barrett was recognized as the Big Ten Freshman of the Week for his accomplishments.<ref>{{cite web|title=Players from Michigan State, Nebraska, Ohio State and Rutgers earn weekly football honors|url=http://www.bigten.org/sports/m-footbl/spec-rel/120114aab.html|work=Big Ten Conference|date=December 1, 2014|access-date=January 8, 2015|archive-url=https://web.archive.org/web/20150109032020/http://www.bigten.org/sports/m-footbl/spec-rel/120114aab.html|archive-date=January 9, 2015|url-status=dead}}</ref> With the victory, Ohio State improved their record over Michigan since 2001 to 12–2.<ref>{{cite web|title=Ohio State vs Michigan|first=James|last=Howell|url=http://football.stassen.com/cgi-bin/records/opp-opp.pl?start=2001&end=2014&team1=OhioState&team2=Michigan=|publisher=Stassen|access-date=June 24, 2018|archive-date=August 8, 2020|archive-url=https://web.archive.org/web/20200808064119/http://football.stassen.com/cgi-bin/records/opp-opp.pl?start=2001&end=2014&team1=OhioState&team2=Michigan=|url-status=dead}}</ref>
+{{Clear}}
+
+===Big Ten Championship vs. Wisconsin===
+{{see also|2014 Wisconsin Badgers football team|2014 Big Ten Football Championship Game}}
+{{Americanfootballbox
+|bg=
+|bg2=
+|titlestyle={{CollegePrimaryStyle|Ohio State Buckeyes|border=2}}; text-align:center
+|state=collapsed
+|title=Big Ten Championship Game: #13 Wisconsin Badgers (10–2) vs. #5 Ohio State Buckeyes (11–1)
+|date=December 6
+|time=8:15 p.m. EDT
+|road=#13 Wisconsin
+|R1= 0|R2= 0|R3=0 |R4=0
+|home='''#5 Ohio State'''
+|H1=14 |H2=24 |H3=7 |H4=14
+|stadium=[[Lucas Oil Stadium]] • [[Indianapolis, Indiana]]
+|attendance=60,229
+|weather=Indoors (roof closed)
+|referee=Mike Gannon
+|TV=Fox
+|TVAnnouncers=[[Gus Johnson (sportscaster)|Gus Johnson]], [[Charles Davis (defensive back)|Charles Davis]] and [[Molly McGrath]]
+|reference=[https://ohiostatebuckeyes.com/wp-content/uploads/2018/07/2014-12-06-wisconsin.pdf Box Score]
+<!--see below|scoring=-->
+|stats=
+{{col-float-begin}}
+;Wisconsin
+*[[Joel Stave]]<br>17/43, 187 Yds, 3 INT
+*[[Melvin Gordon]]<br>26 Rush, 76 Yds
+*Alex Erickson<br>7 Rec, 83 Yds
+{{col-float-break}}
+;Ohio St
+*[[Cardale Jones]]<br>12/17, 257 Yds, 3 TD
+*[[Ezekiel Elliott]]<br>20 Rush, 220 Yds, 2 TD
+*[[Devin Smith (American football)|Devin Smith]]<br>4 Rec, 137 Yds, 3 TD
+{{col-float-end}}
+}}
+In the program's second consecutive appearance in the [[Big Ten Football Championship Game|Big Ten Championship Game]], Ohio State defeated the [[2014 Wisconsin Badgers football team|Wisconsin Badgers]] 59–0.<ref name="WIS Box Score">{{cite web|title=Wisconsin vs Ohio State (12/6/14)|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2014-2015/bigten14.html|publisher=Ohio State University Department of Athletics|date=December 6, 2014|access-date=January 8, 2015|archive-url=https://web.archive.org/web/20150109024950/http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2014-2015/bigten14.html|archive-date=January 9, 2015|url-status=dead|df=mdy-all}}</ref><ref name="WIS ESPN">{{cite web |title=Ohio State blows out Wisconsin for statement win in Big Ten title game|url=https://www.espn.com/college-football/recap/_/gameId/400609096|agency=Associated Press|work=[[ESPN]]|date=December 7, 2014|access-date=January 8, 2015}}</ref> Ohio State received the opening kickoff and scored on their opening drive on a 39-yard touchdown pass to Devin Smith from quarterback [[Cardale Jones]], who was making his first career start at Ohio State.<ref name="WIS ESPN"/> Midway through the first quarter, the Buckeyes scored on a 2-play drive, which ended in an 81-yard touchdown run by [[Ezekiel Elliott]], giving Ohio State the 14–0 advantage.<ref name="WIS ESPN"/> The Buckeye defense forced their first turnover of the game on the Badgers' ensuing possession, with Joel Stave having a pass intercepted by Vonn Bell.<ref name="WIS Dispatch">{{cite web |last=Rabinowitz|first=Bill|title=Ohio State 59, Wisconsin 0: Indiana Jones|url=http://buckeyextra.dispatch.com/content/stories/2014/12/06/big-ten/1206-ohio-state-game-story.html|work=Columbus Dispatch|date=December 7, 2014|access-date=January 8, 2015}}</ref>
+
+The Buckeyes took advantage of the turnover, scoring on a 7-play, 53-yard drive that ended with a 23-yard field goal from Sean Nuernberger.<ref name="WIS Box Score"/> The next Buckeye possession also resulted in scores, with a 44-yard touchdown reception by Devin Smith from Cardale Jones and a 14-yard run from Elliott, extending the Ohio State lead to 31–0.<ref name="WIS Dispatch"/> The Buckeye defense forced the Wisconsin offense in the three and outs three times during the second quarter, and got a score on a fumble recovery, returned by Joey Bosa, which gave Ohio State a 38–0 lead going into halftime.<ref name="WIS ESPN"/>
+
+The Buckeye defense again stopped the Badgers' on their first possession of the second half. Ohio State drove 77 yards in 5 plays on their first possession of the half, scoring on another touchdown pass from Jones to Smith, making the score 45–0 Ohio State.<ref name="WIS ESPN"/> The Buckeye defense forced another Badger turnover late in the third quarter, on a Stave pass that was intercepted by Doran Grant, though they were unable to score off it, with the Badgers blocking a field goal attempt.<ref name="WIS Lantern">{{cite web |last=Moody|first=Tom|title=Buckeyes blank Wisconsin, 59–0, to win Big Ten Championship Game|url=http://thelantern.com/2014/12/buckeyes-shutout-wisconsin-59-0-to-win-big-ten-championship-game/|work=The Lantern|date=December 7, 2014|access-date=January 8, 2015}}</ref> A 12-yard run by Curtis Samuel midway through the fourth quarter gave Ohio State a 52–0 lead.<ref name="WIS ESPN"/> Ohio State's ensuing possession also ended with points on a Samuel touchdown run.<ref name="WIS Dispatch"/> The Buckeye defense continued to stop the Badgers and finished the game with their second shutout of the season, with the Buckeyes winning 59–0.<ref name="WIS ESPN"/>
+
+The victory gave Ohio State their first outright conference championship since the [[2009 Ohio State Buckeyes football team|2009 season]].<ref>{{cite web |title=Postgame Notes From 2014 B1G Championship Game|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/recaps/120714aab.html|publisher=Ohio State University Department of Athletics|date=December 7, 2014|access-date=January 8, 2015}}</ref> Quarterback Cardale Jones was named the MVP of the game after completing 12 of 17 pass attempts for 257 yards, and throwing three touchdown passes.<ref name="WIS Story">{{cite web |title=2014 B1G Champions!|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/recaps/120714aaa.html|publisher=Ohio State University Department of Athletics|date=December 7, 2014|access-date=January 8, 2015}}</ref> With the victory, Ohio State improved their all-time record against Wisconsin to 57–18–5.<ref>{{cite web|title=Ohio State vs Wisconsin|first=David|last=DeLassus|url=http://www.cfbdatawarehouse.com/data/div_ia/bigten/ohio_state/opponents_records.php?teamid=3605|publisher=College Football Data Warehouse|access-date=January 8, 2015|archive-url=https://web.archive.org/web/20150109051044/http://www.cfbdatawarehouse.com/data/div_ia/bigten/ohio_state/opponents_records.php?teamid=3605|archive-date=January 9, 2015|url-status=dead}}</ref>
+{{Clear}}
+
+{{AmFootballScoreSummaryStart|VisitorName=WIS|HomeName=OSU|state=collapsed}}
+{{AmFootballScoreSummaryEntry
+| Quarter=1
+| Time=13:01
+| Team=Ohio St
+| DrivePlays=6
+| DriveLength=77
+| DriveTime=1:59
+| Type=RecTD
+| Receiver=[[Devin Smith (American football)|Devin Smith]]
+| QB=[[Cardale Jones]]
+| yards=39
+| kickresult=good
+| Kicker=Sean Nuernberger
+| 2pt type=run/pass
+| 2pt result=good/failed/incomplete
+| Visitor=0
+| Home=7
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=1
+| Time=4:06
+| Team=Ohio St
+| DrivePlays=2
+| DriveLength=93
+| DriveTime=0:42
+| Type=RushTD
+| Runner=[[Ezekiel Elliott]]
+| yards=81
+| kickresult= good
+| Kicker=Sean Nuernberger
+| 2pt type=run/pass
+| 2pt result=good/failed/incomplete
+| Visitor=0
+| Home=14
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=2
+| Time=14:14
+| Team=Ohio St
+| DrivePlays=7
+| DriveLength=53
+| DriveTime=2:41
+| Type=FG
+| yards=23
+| Kicker=Sean Nuernberger
+| Visitor=0
+| Home=17
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=2
+| Time=11:09
+| Team=Ohio St
+| DrivePlays=3
+| DriveLength=63
+| DriveTime=1:17
+| Type=RecTD
+| Receiver=Devin Smith
+| QB=Cardale Jones
+| yards=44
+| kickresult= good
+| Kicker=Sean Nuernberger
+| 2pt type=run/pass
+| 2pt result=good/failed/incomplete
+| Visitor=0
+| Home=24
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=2
+| Time=6:36
+| Team=Ohio St
+| DrivePlays=6
+| DriveLength=69
+| DriveTime=2:52
+| Type=RushTD
+| Runner=Ezekiel Elliott
+| yards=14
+| kickresult=good
+| Kicker=Sean Nuernberger
+| 2pt type=run/pass
+| 2pt result=good/failed/incomplete
+| Visitor=0
+| Home=31
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=2
+| Time=0:36
+| Team=Ohio St
+| DrivePlays=
+| DriveLength=
+| DriveTime=
+| Type=FumbleTD
+| Def=[[Joey Bosa]]
+| yards=4
+| kickresult=good
+| Kicker=Sean Nuernberger
+| 2pt type=run/pass
+| 2pt result=good/failed/incomplete
+| Visitor=0
+| Home=38
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=3
+| Time=9:24
+| Team=Ohio St
+| DrivePlays=5
+| DriveLength=77
+| DriveTime=2:47
+| Type=RecTD
+| Receiver=Devin Smith
+| QB=Cardale Jones
+| yards=42
+| kickresult= good
+| Kicker=Sean Nuernberger
+| 2pt type=run/pass
+| 2pt result=good/failed/incomplete
+| Visitor=0
+| Home=45
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=4
+| Time=11:39
+| Team=Ohio St
+| DrivePlays=2
+| DriveLength=72
+| DriveTime=0:34
+| Type=RushTD
+| Runner=[[Curtis Samuel]]
+| yards=12
+| kickresult= good
+| Kicker=Sean Nuernberger
+| 2pt type=run/pass
+| 2pt result=good/failed/incomplete
+| Visitor=0
+| Home=52
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=4
+| Time=2:25
+| Team=Ohio St
+| DrivePlays=7
+| DriveLength=61
+| DriveTime=4:02
+| Type=RushTD
+| Runner=Curtis Samuel
+| yards=1
+| kickresult= good
+| Kicker=Sean Nuernberger
+| 2pt type=run/pass
+| 2pt result=good/failed/incomplete
+| Visitor=0
+| Home=59
+}}
+{{AmFootballScoreSummaryEnd|Visitor=0|Hom=59}}
+
+===CFP Semifinal at Sugar Bowl vs. Alabama===
+{{see also|2014 Alabama Crimson Tide football team|2015 Sugar Bowl}}
+{{AFB game box start
+| Title = 2015 College Football Playoff Semifinal at the Sugar Bowl
+| Visitor = '''#4 Ohio State'''<ref name="ranking style change">Rankings for regular season and conference championship games above are from the AP poll. Rankings for playoff games are CFP seeds.</ref>
+| Host = #1 Alabama<ref name="ranking style change"/>
+| V1=6|V2=14|V3=14|V4=8
+| H1=14|H2=7|H3=7|H4=7
+| Location = New Orleans, Louisiana
+| StartTime = 9:00 p.m.
+| ElapsedTime = 3:41
+| Attendance = 74,682
+| Weather = Indoors (dome stadium)
+| Referee = Land Clark
+|TVAnnouncers= [[Brad Nessler]] (play-by-play), [[Todd Blackledge]] (color), [[Holly Rowe]] (sideline)
+|TVStation= ESPN
+}}
+*'''Sources:'''<ref name="ALA Box Score">{{cite web|title=Ohio State vs Alabama (Jan 1, 2015)|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2014-2015/sugar15.html|publisher=Ohio State University Department of Athletics|date=January 2, 2015|access-date=January 8, 2015|archive-url=https://web.archive.org/web/20150109024123/http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2014-2015/sugar15.html|archive-date=January 9, 2015|url-status=dead|df=mdy-all}}</ref><ref name="ALA Story">{{cite web |title=Sweet as Sugar: Buckeyes defeat Alabama, 42–35|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/recaps/010215aac.html|publisher=Ohio State University Department of Athletics|date=January 2, 2015|access-date=January 8, 2015}}</ref>
+{{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=1 |Time=11:32 |Team=Ohio State |Event=Sean Nuernberger 22-yard field goal |Score=Ohio State 3–0}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time=9:25 |Team=Alabama |Event=Derrick Henry 25-yard run (Adam Griffith kick) |Score=Alabama 7–3}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time=5:17 |Team=Ohio State |Event=Sean Nuernberger 21-yard field goal |Score=Alabama 7–6}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time=2:06 |Team=Alabama |Event=Amari Cooper 15-yard pass from Blake Sims (Adam Griffith kick) |Score=Alabama 14–6}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=8:07 |Team=Alabama |Event=T. J. Yeldon 2-yard run (Adam Griffith kick) |Score=Alabama 21–6}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=2:55 |Team=Ohio State |Event=Ezekiel Elliott 3-yard run (Sean Nuernberger kick) |Score=Alabama 21–13}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=0:12 |Team=Ohio State |Event=Michael Thomas 13-yard pass from Evan Spencer (Sean Nuernberger kick) |Score=Alabama 21–20}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=12:44 |Team=Ohio State |Event=Devin Smith 47-yard pass from Cardale Jones (Sean Nuernberger kick) |Score=Ohio State 27–21}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=3:21 |Team=Ohio State |Event=Steve Miller 41-yard interception return (Sean Nuernberger kick) |Score=Ohio State 34–21}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=1:01 |Team=Alabama |Event=Blake Sims 5-yard run (Adam Griffith kick) |Score=Ohio State 34–28}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=3:24 |Team=Ohio State |Event=Ezekiel Elliott 85-yard run (Michael Thomas pass from Cardale Jones) |Score=Ohio State 42–28}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=1:59 |Team=Alabama |Event=Amari Cooper 6-yard pass from Blake Sims (Adam Griffith kick) |Score=Ohio State 42–35|LastEntry=yes}}
+{{AFB game box end}}
+On December 7, 2014, the final [[College Football Playoff]] standings were released with Ohio State ranked No. 4, selected to face the No. 1 [[University of Alabama|Alabama]] [[Alabama Crimson Tide football|Crimson Tide]] in the College Football Playoff Semifinal at the Sugar Bowl.<ref name="NYT CFP Selection"/><ref>{{cite web |title=We're IN! Ohio State, Alabama to meet in College Football Playoff Semifinal|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/spec-rel/120714aae.html|publisher=Ohio State University Department of Athletics|date=December 7, 2014|access-date=January 10, 2015}}</ref> In the game, the Buckeyes defeated the Crimson Tide 42–35 to advance to the College Football Playoff National Championship.<ref name="ALA ESPN">{{cite web |title=Cardale Jones, in 2nd career start, leads Ohio State in upset of Alabama |url=https://www.espn.com/college-football/recap?gameId=400610178|agency=Associated Press|work=[[ESPN]]|date=January 2, 2015|access-date=January 10, 2015}}</ref><ref name="ALA Notes">{{cite web |title=Postgame Notes From the 2015 Sugar Bowl|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/recaps/010215aab.html|publisher=Ohio State University Department of Athletics|date=January 2, 2015|access-date=January 10, 2015}}</ref> Alabama started the game on offense, with the Buckeye defense forcing a three and out.<ref name="ALA Box Score"/> The Buckeyes' first drive of the game went 80 yards and ended with a 22-yard field goal from Sean Nuernberger, giving Ohio State a 3–0 lead.<ref name="AlA Dispatch">{{cite web |last=Rabinowitz|first=Bill|title=Ohio State 42, Alabama 35: It's Bucks vs. Ducks for national championship|url=http://buckeyextra.dispatch.com/content/stories/2015/01/01/sugar-bowl/0101-ohio-state-game-story.html|work=Columbus Dispatch|date=January 2, 2015|access-date=January 10, 2015}}</ref> Ohio State's next possession ended with a fumble by [[Ezekiel Elliott]], recovered by the Crimson Tide in Ohio State territory. Alabama took advantage of the turnover, scoring on a [[Derrick Henry]] 25-yard touchdown run, giving them a 7–3 lead.<ref name="ALA Box Score"/> The Buckeyes settled for another field goal on their next possession, cutting the score to a one-point game.<ref name="ALA Lantern">{{cite web |last=Moody|first=Tom|title=Ohio State storms back to roll Alabama, 42–35, in College Football Playoff semifinal; set for Oregon in title game|url=http://thelantern.com/2015/01/ohio-state-storms-back-to-roll-alabama-42-35-in-college-football-playoff-semifinal-set-for-oregon-in-title-game/|work=The Lantern|date=January 2, 2015|access-date=January 10, 2015}}</ref> A 15-yard touchdown pass from [[Blake Sims]] to [[Amari Cooper]] gave the Crimson Tide a 14–6 lead at the end of the first quarter.<ref name="AlA Dispatch"/>
+
+Quarterback [[Cardale Jones]], starting his second career game, threw an interception to Cyrus Jones early in the second quarter, setting up an Alabama drive that ended with a 2-yard touchdown run from [[T. J. Yeldon]], extending the Crimson Tide lead to 21–6.<ref name="ALA ESPN"/> Ohio State responded on their next possession, going 71 yards in 12 plays, and scoring on an Elliott touchdown run, cutting the score to 21–13 Alabama.<ref name="ALA ESPN"/> The Buckeyes closed out the first half by scoring on a trick play, a 13-yard pass from Evan Spencer to Michael Thomas, cutting the Crimson Tide lead to 21–20 going into halftime.<ref name="AlA Dispatch"/>
+
+Ohio State received the opening kickoff of the second half, drove 75 yards, and scored on a 47-yard pass from Cardale Jones to Devin Smith, giving them the lead with a score of 27–21.<ref name="AlA Dispatch"/> Midway through the third quarter, Blake Sims threw an interception to Steve Miller that was returned 41 yards, and increased the Buckeye lead to two possessions at 34–21.<ref name="ALA ESPN"/> Alabama responded on their ensuing possession, scoring on a 5-yard touchdown run from Sims, making the score 34–28 Ohio State at the end of the third quarter.<ref name="ALA ESPN"/>
+
+Blake Sims threw his second interception of the game early in the fourth quarter, though the Buckeyes were unable to capitalize on the turnover.<ref name="ALA Box Score"/> An 85-yard touchdown run from Ezekiel Elliott with less than four minutes in the game gave the Buckeyes a 42–28 lead, after the successful two-point conversion.<ref name="ALA Lantern"/> Alabama went 65 yards in a minute and a half on their next possession, scoring on a 6-yard touchdown pass from Sims to Amari Cooper, to cut the game again to one possession.<ref name="AlA Cleveland.com">{{cite web |last=Landis|first=Bill|title=National championship ticket punched – Ohio State football beats Alabama 42–35 in Sugar Bowl semifinal|url=http://www.cleveland.com/osu/index.ssf/2015/01/ohio_state_buckeyes_alabama_cr_5.html|work=cleveland.com|date=January 2, 2015|access-date=January 10, 2015}}</ref> The game ended on a [[Hail Mary pass]] from Sims that was intercepted by Tyvis Powell, giving Ohio State the 42–35 victory.<ref name="ALA ESPN"/><ref name="ALA Notes"/> For their achievements, running back Ezekiel Elliott was named the offensive MVP of the game, and Darron Lee was named the defensive MVP.<ref name="Elliott MVP">{{cite web |url=http://www.cleveland.com/osu/index.ssf/2015/01/ezekiel_elliott_ohio_state_mis.html |title=Five-star production: How Ezekiel Elliott's transformation has Ohio State Buckeyes on verge of national title |last1=Wasserman |first1=Ari |date=January 2, 2015 |website=cleveland.com |publisher=Northeast Ohio Media Group, LLC |access-date=January 2, 2015}}</ref><ref name="Lee MVP">{{cite web |url=http://www.cleveland.com/osu/index.ssf/2015/01/ohio_state_buckeyes_alabama_cr_7.html |title=Ohio State football: Buckeyes LB Darron Lee's cocky, confident play got him an MVP vs. Alabama |last1=Landis |first1=Bill |date=January 2, 2015 |website=cleveland.com |publisher=Northeast Ohio Media Group, LLC |access-date=January 2, 2015}}</ref> The loss was the Southeastern Conference's second straight major bowl loss to Ohio State.<ref>{{see also|2011 Sugar Bowl}}</ref>
+{{Clear}}
+
+===CFP Championship vs. Oregon===
+{{see also|2014 Oregon Ducks football team|2015 College Football Playoff National Championship}}
+{{AFB game box start
+| Title = 2015 College Football Playoff National Championship
+| Host =  '''#4 Ohio State<ref name="ranking style change"/>'''
+| Visitor = #2 Oregon<ref name="ranking style change"/>
+| V1=7|V2=3|V3=10|V4=0
+| H1=14|H2=7|H3=7|H4=14
+| Location = Arlington, Texas
+| StartTime = 8:30 p.m.
+| ElapsedTime = 3:37
+| Attendance = 85,689
+| Weather = Indoors (retractable roof closed)
+| Referee = Greg Burks
+|TVAnnouncers=[[Chris Fowler]] (play-by-play), [[Kirk Herbstreit]] (color), [[Heather Cox]] (sideline), [[Tom Rinaldi]] (sideline)
+|TVStation= ESPN
+}}
+*'''Sources:'''<ref name="ORE Box Score">{{cite web|title=#4 OHIO STATE vs #2 OREGON (Jan 12, 2015)|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2014-2015/cfpnc15.html|publisher=Ohio State University Department of Athletics|date=January 13, 2015|access-date=January 13, 2015|archive-url=https://web.archive.org/web/20150114004418/http://www.ohiostatebuckeyes.com/sports/m-footbl/stats/2014-2015/cfpnc15.html|archive-date=January 14, 2015|url-status=dead|df=mdy-all}}</ref><ref name="ORE Story">{{cite web |title=National Champions! Ohio State Wins First College Football Playoff|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/spec-rel/011315aaa.html|publisher=Ohio State University Department of Athletics|date=January 13, 2015|access-date=January 13, 2015}}</ref>
+{{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=1 |Time=12:21 |Team=Oregon |Event=Keanon Lowe 7-yard pass from Marcus Mariota (Adrian Schneider kick) |Score=Oregon 7–0}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time=4:36 |Team=Ohio State |Event=Ezekiel Elliott 33-yard run (Sean Nuernberger kick) |Score=7–7}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time=1:08 |Team=Ohio State |Event=Nick Vannett 1-yard pass from Cardale Jones (Sean Nuernberger kick) |Score=Ohio State 14–7}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=4:49 |Team=Ohio State |Event=Cardale Jones 1-yard run (Sean Nuernberger kick) |Score=Ohio State 21–7}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=0:48 |Team=Oregon |Event=Adrian Schneider 26-yard field goal |Score=Ohio State 21–10}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=11:23 |Team=Oregon |Event=Byron Marshall 70-yard pass from Marcus Mariota (Adrian Schneider kick) |Score=Ohio State 21–17}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=6:39 |Team=Oregon |Event=Adrian Schneider 23-yard field goal |Score=Ohio State 21–20}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=0:00 |Team=Ohio State |Event=Ezekiel Elliott 9-yard run (Sean Nuernberger kick) |Score=Ohio State 28–20}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=9:44 |Team=Ohio State |Event=Ezekiel Elliott 2-yard run (Sean Nuernberger kick) |Score=Ohio State 35–20}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=0:28 |Team=Ohio State |Event=Ezekiel Elliott 1-yard run (Sean Nuernberger kick) |Score=Ohio State 42–20|LastEntry=yes}}
+{{AFB game box end}}
+Following victories in their respective bowl games on January 1, the No. 4 Buckeyes and the No. 2 [[University of Oregon|Oregon]] [[Oregon Ducks football|Ducks]] advanced to face each other in the inaugural College Football Playoff National Championship at [[AT&T Stadium]].<ref>{{cite web |last=Good|first=Dan|title=Oregon, Ohio State Face Off in College Football's Championship Game|url=https://abcnews.com/Sports/oregon-ohio-state-face-off-college-footballs-championship/story?id=28162426|work=ABC News|date=January 12, 2015|access-date=January 15, 2015}}</ref><ref>{{cite web |title=#4 Ohio State takes on #2 Oregon in National Championship|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/spec-rel/010615aad.html|publisher=Ohio State University Department of Athletics|date=January 6, 2015|access-date=January 15, 2015}}</ref> Coming into the game, Ohio State had never lost to Oregon, holding an 8–0 all-time record against the Ducks.<ref name="ORE all-time">{{cite web|title=Ohio State vs Oregon|first=David|last=DeLassus|url=http://www.cfbdatawarehouse.com/data/div_ia/bigten/ohio_state/opponents_records.php?teamid=2424|publisher=College Football Data Warehouse|access-date=January 15, 2015|archive-url=https://web.archive.org/web/20021019100758/http://cfbdatawarehouse.com/data/div_ia/bigten/ohio_state/opponents_records.php?teamid=2424|archive-date=October 19, 2002|url-status=dead}}</ref>
+
+Oregon won the coin toss and elected to receive the ball the start the game.<ref name="ORE play by play">{{cite web |title=Oregon vs. Ohio State – play-by-play |url=https://www.espn.com/college-football/playbyplay?gameId=400610325&period=0|work=[[ESPN]]|date=January 12, 2015|access-date=January 15, 2015}}</ref> The Ducks' first drive featured running back [[Thomas Tyner]] and quarterback [[Marcus Mariota]] driving Oregon 75 yards and scoring on a 7-yard touchdown pass from Mariota to [[Keanon Lowe]] to give Oregon an early 7–0 lead.<ref name="ORE Box Score"/><ref name="ORE ESPN">{{cite web |title=Ezekiel Elliott's 4 TDs lift Ohio State to inaugural CFP title over Oregon |url=https://www.espn.com/college-football/recap?gameId=400610325|agency=Associated Press|work=[[ESPN]]|date=January 12, 2015|access-date=January 15, 2015}}</ref> The Buckeye offense struggled on their first drive, going only 17 yards, and was forced to punt.<ref name="ORE play by play"/> The Buckeye defense stopped Oregon at midfield on their next possession and forced them to punt, setting up Ohio State inside their own 3-yard line.<ref name="ORE play by play"/> During the drive, Ohio State went 97-yard and scored their first points of the game on a 33-yard touchdown run from [[Ezekiel Elliott]], tying the game at 7–7.<ref name="ORE Box Score"/><ref name="ORE Dispatch">{{cite web |last=Rabinowitz|first=Bill|title=Ohio State 42, Oregon 20: NATIONAL CHAMPIONS!|url=http://buckeyextra.dispatch.com/content/stories/2015/01/12/0112-osu-oregon-game/0112-ohio-state-game-story.html|work=Columbus Dispatch|date=January 13, 2015|access-date=January 15, 2015}}</ref> The Buckeye defense forced the Ducks to punt on their next two possessions.<ref name="ORE play by play"/> The Ohio State offense took advantage by scoring on a touchdown pass from [[Cardale Jones]] to Nick Vannett, making the score 14–7 Ohio State at the end of the first quarter.<ref name="ORE Box Score"/><ref name="ORE ESPN"/>
+
+On the fourth play of the second quarter, Ohio State turned the ball over on a fumble by Cardale Jones, giving the Ducks' possession of the ball at own 41-yard line.<ref name="ORE play by play"/><ref name="ORE Lantern">{{cite web |last=Moody|first=Tom|title=Buckeyes run past Ducks to win first-ever College Football Playoff National Championship, 42–20|url=http://thelantern.com/2015/01/buckeyes-run-past-ducks-to-win-first-ever-college-football-playoff-national-championship-42-20/|work=The Lantern|date=January 13, 2015|access-date=January 15, 2015}}</ref>  The Ducks' drove down to the Ohio State 3-yard line, but were unable to take advantage of the turnover after failing to convert on fourth down.<ref name="ORE play by play"/> The Buckeye offense took over at their own 1-yard line and quickly drove to midfield.<ref name="ORE play by play"/> The drive ended, however, on another Ohio State turnover, this time on a pass from Jones to Corey Smith that was fumbled by Smith, which allowed Oregon to take over at their own 9-yard line.<ref name="ORE play by play"/><ref name="ORE Lantern"/> Oregon, again, was unable to capitalize on the turnover, with the Buckeye defense forcing a three and out.<ref name="ORE play by play"/> The ensuing Ohio State possession took only 6 plays and ended with a touchdown run from Jones, giving Ohio State a 21–7 lead.<ref name="ORE ESPN"/><ref name="ORE Dispatch"/> The next Ducks' possession went 66 yards in 12 plays and ended with a 26-yard field goal from Aidan Schneider.<ref name="ORE Box Score"/> After the Oregon defense forced a three and out on the Buckeyes' next possession, Oregon went into halftime, trailing Ohio State 21–10.<ref name="ORE Box Score"/><ref name="ORE Cleveland.com">{{cite web |last=Landis|first=Bill|title=Ohio State Buckeyes beat Oregon Ducks 42–20 to claim first College Football Playoff National Championship|url=http://www.cleveland.com/osu/index.ssf/2015/01/ohio_state_buckeyes_oregon_duc_1.html|work=cleveland.com|date=January 13, 2015|access-date=January 15, 2015}}</ref>
+
+Ohio State received the opening kickoff of the second half.<ref name="ORE play by play"/> Ohio State turned the ball over on their first possession of the half on a [[Cardale Jones]] pass intercepted by Danny Mattingly returned to the Oregon 30-yard line.<ref name="ORE play by play"/><ref name="ORE Lantern"/> The Ducks took advantage of the turnover in one play on a 70-yard touchdown pass from Marcus Mariota to [[Byron Marshall]], making the score 21–17 Ohio State.<ref name="ORE Box Score"/><ref name="ORE ESPN"/> The Buckeyes turned the ball over for a fourth time on their next possession, with Jones fumbling the ball inside Ohio State territory.<ref name="ORE play by play"/><ref name="ORE Dispatch"/> Aidan Schneider made a 23-yard field goal off the turnover, with the score 21–20 Ohio State.<ref name="ORE Box Score"/> The Buckeyes' ensuing possession went 75 yards in 12 plays, ending on a 9-yard touchdown run from Ezekiel Elliott to make the score 28–20 Ohio State at the end of the third quarter.<ref name="ORE Box Score"/><ref name="ORE Dispatch"/>
+
+After a Buckeye defensive stop, the Ohio State offense and Ezekiel Elliott again scored a touchdown, making the score 35–20 Ohio State early in the fourth quarter.<ref name="ORE Box Score"/><ref name="ORE ESPN"/> Both teams exchanged punts on their drives.<ref name="ORE play by play"/> With less than three minutes remaining in the game, the Oregon offense attempt to convert a fourth down, though the pass from Marcus Mariota was incomplete.<ref name="ORE play by play"/><ref name="ORE Dispatch"/> Ohio State regained possession and scored on a fourth touchdown from Elliott.<ref name="ORE Box Score"/><ref name="ORE ESPN"/> The last play of the game was a Mariota pass that was intercepted by Eli Apple and made the final score 42–20.<ref name="ORE Box Score"/><ref name="ORE Story"/><ref name="ORE ESPN"/><ref name="ORE Dispatch"/>
+
+For their performances, Ezekiel Elliott was named the game's offensive MVP, and Tyvis Powell was named the game's defensive MVP.<ref name="ORE ESPN"/> Ohio State improved their all-time record against Oregon to 9–0, won the first ever College Football Playoff national championship, and the program's first national championship since [[2002 Ohio State Buckeyes football team|2002]].<ref name="ORE all-time"/><ref name="ORE Notes">{{cite web |title=Ohio State vs. Oregon Postgame Notes |url=http://www.ohiostatebuckeyes.com/sports/m-footbl/spec-rel/011315aae.html|publisher=Ohio State University Department of Athletics|date=January 13, 2015|access-date=January 15, 2015}}</ref> It was Ohio State's eighth claimed national championship, and sixth national championship by vote of the AP and Coaches' polls.<ref name="ORE Notes"/> The fourteen season victories tied the 2002 season for the most in program history.<ref name="ORE Notes"/>
+{{Clear}}
+
+==Rankings==
+{{Further|2014 NCAA Division I FBS football rankings}}
+Entering the 2014 season, the Buckeyes were ranked No. 5 in the AP and No. 6 in the Coaches' Preseason Polls.<ref>{{cite web|title=2014 NCAA Football Rankings – Preseason|work=ESPN|date=August 17, 2014|access-date=January 9, 2015|url=https://www.espn.com/college-football/rankings/_/year/2014/week/1}}</ref> After a 35–21 loss to [[2014 Virginia Tech Hokies football team|Virginia Tech]] on September 6, Ohio State dropped to No. 22 in the AP and No. 18 in the Coaches' Polls.<ref>{{cite web|title=2014 NCAA Football Rankings – Week 3|work=ESPN|date=September 7, 2014|access-date=January 9, 2015|url=https://www.espn.com/college-football/rankings/_/year/2014/week/3}}</ref> When the first College Football Playoff rankings came out on October 28, the Buckeyes were No. 16.<ref>{{cite web|title=Selection Committee Rankings – October 25|work=College Football Playoff|date=October 25, 2014|access-date=January 9, 2015|url=http://cfp-cms-s3-prod.slcfp.com/wp-content/uploads/2014/10/CFP-Selection-Committee-Releases-First-College-Football-Playoff-Rankings.pdf|url-status=dead|archive-url=https://web.archive.org/web/20141114083631/http://cfp-cms-s3-prod.slcfp.com/wp-content/uploads/2014/10/CFP-Selection-Committee-Releases-First-College-Football-Playoff-Rankings.pdf|archive-date=November 14, 2014}}</ref> After Ohio State defeated No. 7 [[2014 Michigan State Spartans football team|Michigan State]] 49–37 on November 8, they moved up to No. 8 in the AP and No. 7 in the Coaches' Poll, as well as moving up to No. 8 in the CFP rankings.<ref>{{cite web|title=2014 NCAA Football Rankings – Week 12|work=ESPN|date=November 9, 2014|access-date=January 9, 2015|url=https://www.espn.com/college-football/rankings/_/year/2014/week/12}}</ref> Entering the Big Ten Championship Game, the Buckeyes were ranked No. 6 in both the AP and Coaches' Polls, and No. 5 in the CFP rankings.<ref>{{cite web|title=2014 NCAA Football Rankings – Week 15|work=ESPN|date=November 30, 2014|access-date=January 9, 2015|url=https://www.espn.com/college-football/rankings/_/year/2014/week/15}}</ref> Following the 59–0 win over [[2014 Wisconsin Badgers football team|Wisconsin]] in the Big Ten Championship Game, Ohio State moved up to No. 5 in the AP Poll and No. 4 in the Coaches' Poll.<ref>{{cite web|title=2014 NCAA Football Rankings – Week 16|work=ESPN|date=December 7, 2014|access-date=January 9, 2015|url=https://www.espn.com/college-football/rankings/_/year/2014/week/16}}</ref> On December 7, it was announced that Ohio State had passed [[2014 TCU Horned Frogs football team|TCU]] in the CFP rankings into the No. 4 ranking, which qualified them to participate in the inaugural College Football Playoff.<ref name="NYT CFP Selection"/><ref>{{cite web|title=Selection Committee Rankings – December 7 |work=College Football Playoff |date=December 7, 2014 |access-date=January 9, 2015 |url=http://cfp-cms-s3-prod.slcfp.com/wp-content/uploads/2014/12/CFP-Final-Top-25.pdf |url-status=dead |archive-url=https://web.archive.org/web/20141211011715/http://cfp-cms-s3-prod.slcfp.com/wp-content/uploads/2014/12/CFP-Final-Top-25.pdf |archive-date=December 11, 2014 }}</ref> After the victory over [[2014 Oregon Ducks football team|Oregon]] in the College Football Playoff National Championship, Ohio State finished in the No. 1 position unanimously in both the AP and Coaches' polls as consensus national champions.<ref>{{cite web|title=2014 NCAA Football Rankings – Final Rankings|work=ESPN|date=January 13, 2015|access-date=January 13, 2015|url=https://www.espn.com/college-football/rankings/_/week/final}}</ref>
+{{NCAA Division I FBS CFP ranking movements
+| year            = {{2014}}
+| finalpollweek   = 16
+| cfpfirstweek    = 9
+| AP_pre          = 5
+| coaches_pre     = 6 <small>(1)</small>
+| AP_1            = 8
+| coaches_1       = 7
+| AP_2            = 22
+| coaches_2       = 18
+| AP_3            = 23
+| coaches_3       = 18
+| AP_4            = 22
+| coaches_4       = 20
+| AP_5            = 20
+| coaches_5       = 18
+| AP_6            = 15
+| coaches_6       = 15
+| AP_7            = 13
+| coaches_7       = 13
+| AP_8            = 13
+| coaches_8       = 12
+| AP_9            = 13
+| coaches_9       = 13
+| cfp_9           = 16
+| AP_10           = 13
+| coaches_10      = 13
+| cfp_10          = 14
+| AP_11           = 8
+| coaches_11      = 7
+| cfp_11          = 8
+| AP_12           = 7
+| coaches_12      = 7
+| cfp_12          = 6
+| AP_13           = 7
+| coaches_13      = 7
+| cfp_13          = 6
+| AP_14           = 6
+| coaches_14      = 6
+| cfp_14          = 5
+| AP_15           = 5
+| coaches_15      = 4
+| cfp_15          = 4
+| AP_16           = 1 <small>(59)</small>
+| coaches_16      = 1 <small>(64)</small>
+}}
+*<small>Sources:</small><ref>{{cite web |title=2014 NCAA College Football Rankings|url=https://www.espn.com/college-football/rankings|work=[[ESPN]]|access-date=November 8, 2014}}</ref>
+{{Clear}}
+
+==After the season==
+[[File:N. High St. (Dublin, Ohio) - renamed Honorary Champions Drive.jpg|right|thumb|200px|[[Dublin, Ohio]] renamed its North High Street in honor of the team's accomplishments during the 2014 season.<ref>{{cite web|title=Photo: Urban Meyer gets his 'Way' in Dublin|date=January 22, 2015|url=http://buckeyextra.dispatch.com/content/stories/2015/01/22/urban-meyer-gets-his-way-in-dublin.html|work=[[The Columbus Dispatch]]|url-status=dead|archive-url=https://web.archive.org/web/20150320210853/http://buckeyextra.dispatch.com/content/stories/2015/01/22/urban-meyer-gets-his-way-in-dublin.html|archive-date=March 20, 2015}}</ref>]]
+Following their victory over Oregon for the national championship, the team returned to Columbus on January 13, where they were greeted by fans upon their arrival at [[Port Columbus International Airport]], as well as when they returned to the campus.<ref>{{cite web |title=Fans Welcome Back Ohio State Buckeyes After Winning Title|url=https://www.nytimes.com/aponline/2015/01/13/us/ap-fbc-national-championship-ohio-st-return.html?_r=0|work=New York Times|agency=Associated Press|date=January 13, 2015|access-date=January 18, 2015}}</ref> On January 18, the official championship celebration was held at Ohio Stadium, which was attended by an estimated 45,000 fans.<ref name="Celebration">{{cite web |last=Rabinowitz|first=Bill|title=45,000 Ohio State fans honor their national champions|url=http://buckeyextra.dispatch.com/content/stories/2015/01/18/1-football-celebration.html|publisher=Columbus Dispatch|access-date=January 24, 2015}}</ref> The event included a performance by the [[Ohio State University Marching Band]], as well as speeches from athletic director [[Gene Smith (athletic director)|Gene Smith]], head coach [[Urban Meyer]], [[Braxton Miller]], and [[Ezekiel Elliott]].<ref name="Celebration"/>
+
+===Final statistics===
+Following their win over Oregon in the College Football Playoff National Championship, Ohio State's final team statistics were released. On the offensive side of the ball, Ohio State ranked ninth in total offense (511.6 yards per game), eighth in rushing offense (264.5 yards per game), 51st in passing offense (247.1 yards per game), and fifth in scoring offense (44.8 points per game).<ref name="NCAA stats">{{cite web |title=NCAA Football Division FBS – Ohio State Index|url=http://stats.ncaa.org/team/index/11980?org_id=518.0|publisher=NCAA.org|access-date=January 13, 2015}}</ref> In conference, Ohio State ranked first in total offense, second in rushing offense, and third in passing offense.<ref name="Big Ten stats">{{cite web |title=NCAA Football Division FBS – Big Ten Conference|url=http://stats.ncaa.org/rankings/ranking_summary?academic_year=2015.0&conf_id=827.0&division=11.0&format=pdf&game_high=N&ncaa_custom_rank_summary_id=-1&org_id=-1&ranking_period=72&region_id=-1&sport_code=MFB&team_individual=T&user_custom_rank_summary_id=-1|publisher=NCAA.org|access-date=January 13, 2015}}</ref> On the defensive side of the ball, Ohio State ranked 19th in total defense (342.4 yards per game), 34th in rushing defense (141.3 yards per game), 28th in passing defense (201.1 yards per game), and 26th in scoring defense (22.0 points per game).<ref name="NCAA stats"/> In conference, Ohio State ranked fifth in total defense, fifth in rushing defense, and sixth in passing defense.<ref name="Big Ten stats"/>
+
+Individually, [[Ezekiel Elliott]] led the team in rushing with 1,878 total yards (125.2 yards per game), scoring 18 touchdowns, and ranking 12th nationally in rushing yards per game.<ref>{{cite web|title=NCAA Football Division FBS – Ohio State Rushing|url=http://stats.ncaa.org/team/stats/11980?org_id=518&year_stat_category_id=10761|publisher=NCAA.org|access-date=January 13, 2015|archive-date=August 16, 2025|archive-url=https://web.archive.org/web/20250816062347/https://stats.ncaa.org/team/stats/11980?org_id=518&year_stat_category_id=10761|url-status=dead}}</ref> [[J. T. Barrett]] finished the season completing 203 of 314 pass attempts, with 2,834 passing yards, 34 touchdown passes, and 10 interceptions.<ref name="Passing stats">{{cite web|title=NCAA Football Division FBS – Ohio State Passing|url=http://stats.ncaa.org/team/stats/11980?org_id=518&year_stat_category_id=10762|publisher=NCAA.org|access-date=January 13, 2015|archive-date=August 16, 2025|archive-url=https://web.archive.org/web/20250816113723/https://stats.ncaa.org/team/stats/11980?org_id=518&year_stat_category_id=10762|url-status=dead}}</ref> [[Cardale Jones]] finished the season completing 56 of 92 pass attempts, with 860 passing yards, 7 touchdown passes, and 2 interceptions.<ref name="Passing stats"/> Joshua Perry led the team 124 total tackles and 73 solo tackles.<ref>{{cite web|title=NCAA Football Division FBS – Ohio State Tackles|url=http://stats.ncaa.org/team/stats/11980?org_id=518&year_stat_category_id=10768|publisher=NCAA.org|access-date=January 18, 2015|archive-date=August 16, 2025|archive-url=https://web.archive.org/web/20250816150526/https://stats.ncaa.org/team/stats/11980?org_id=518&year_stat_category_id=10768|url-status=dead}}</ref> [[Vonn Bell]] led the team with 6 interceptions, and [[Joey Bosa]] led the team with 13.5 sacks.<ref>{{cite web|title=NCAA Football Division FBS – Ohio State Passes Defended|url=http://stats.ncaa.org/team/stats/11980?org_id=518&year_stat_category_id=10769|publisher=NCAA.org|access-date=January 18, 2015|archive-date=August 16, 2025|archive-url=https://web.archive.org/web/20250816033217/https://stats.ncaa.org/team/stats/11980?org_id=518&year_stat_category_id=10769|url-status=dead}}</ref><ref>{{cite web|title=NCAA Football Division FBS – Ohio State Sacks|url=http://stats.ncaa.org/team/stats/11980?org_id=518&year_stat_category_id=10767|publisher=NCAA.org|access-date=January 18, 2015|archive-date=August 16, 2025|archive-url=https://web.archive.org/web/20250816040046/https://stats.ncaa.org/team/stats/11980?org_id=518&year_stat_category_id=10767|url-status=dead}}</ref>
+
+==Awards and honors==
+
+===Individual===
+*QB [[J. T. Barrett]]
+**Thompson-Randle El Freshman of the Year
+**Griese-Brees Quarterback of the Year
+**All Big Ten First Team (Media and Coaches)
+**AP All-American Third Team.<ref name="Big Ten Awards">{{cite web |title=View 2014 All-Big Ten football teams & individual award winners|url=http://btn.com/2014/12/01/view-2014-all-big-ten-teams-individual-award-winners/|publisher=Big Ten Network|date=December 1, 2014|access-date=January 24, 2015}}</ref>
+*DE [[Joey Bosa]]
+**Nagurski-Woodson Defensive Player of the Year
+**Smith-Brown Defensive Lineman of the Year
+**All Big Ten First Team (Media and Coaches)
+**unanimous All-Big Ten First Team,
+**unanimous All-American.<ref name="Big Ten Awards"/>
+*OL Pat Elfein, and LB Doran Grant – All-Big Ten First Team (Coaches).<ref name="Big Ten Awards"/>
+*OL Taylor Decker, TE Jeff Heuerman – All-Big Ten Second Team (Coaches)<ref name="Big Ten Awards"/>
+*Elflein, Decker, Heuerman, Grant, and LB Joshua Perry – All-Big Ten Second Team (Media).<ref name="Big Ten Awards"/>
+*DL Michael Bennett
+**All Big Ten Second Team (Coaches)
+**AP All-American Third Team
+**CBS All-American Team,<ref name="CBS All-American">{{cite web |title=2014 CBS Sports College Football All-America Team|url=http://www.cbssports.com/collegefootball/eye-on-college-football/24879398/cbs-sports-college-football-all-america-team|publisher=CBSSports.com|date=December 10, 2014|access-date=January 24, 2015}}</ref><ref name="AP All-American">{{cite web|last=O'Leary|first=Nick|title=2014 AP All-America Team, List|url=http://collegefootball.ap.org/article/2014-ap-all-america-team-list|publisher=Associated Press|date=December 16, 2014|access-date=January 24, 2015|archive-date=December 17, 2014|archive-url=https://web.archive.org/web/20141217025813/http://collegefootball.ap.org/article/2014-ap-all-america-team-list|url-status=dead}}</ref>
+**CFPA National Freshman Performer of the Year
+**Freshman All-American,
+*LB Darron Lee, LB Raekwon McMillan, and CB Eli Apple – Freshman All American.<ref>{{cite web |title=Barrett is CFPA National Freshman Performer of the Year|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/spec-rel/120914aac.html|publisher=Ohio State University Department of Athletics|date=December 9, 2014|access-date=January 24, 2015}}</ref><ref>{{cite web |title=Four Buckeyes named Freshmen All-American|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/spec-rel/121614aar.html|publisher=Ohio State University Department of Athletics|date=December 16, 2014|access-date=January 24, 2015}}</ref>
+*Offensive coordinator and quarterbacks coach [[Tom Herman (American football)|Tom Herman]] – [[Broyles Award]] (best assistant coach of the year).<ref>{{cite web |title=Herman Wins 2014 Broyles Award|url=http://www.ohiostatebuckeyes.com/sports/m-footbl/spec-rel/120914aaf.html|publisher=Ohio State University Department of Athletics|date=December 9, 2014|access-date=January 24, 2015}}</ref>
+*Head coach [[Urban Meyer]] – West Bridge Street in [[Dublin, Ohio]] renamed Urban Meyer Way
+
+===Team===
+*Intersection of Lane Avenue and High Street in Columbus renamed Undisputed Way<ref name="v424">{{cite web | last=Jervey | first=Nicholas | title=Intersection of Lane and High To Be Renamed 'The Undisputed Way' | website=Eleven Warriors | date=2015-01-24 | url=https://www.elevenwarriors.com/ohio-state-football/2015/01/49096/intersection-of-lane-and-high-to-be-renamed-the-undisputed-way | access-date=2024-12-28}}</ref>
+*North High Street in [[Dublin, Ohio]] renamed Champions Drive
+*Inaugural [[Cincinnati Reds]] Reds Country Athletic Achievement Award<ref>{{cite web|url=http://www.foxsports.com/ohio/story/buckeyes-brave-rain-for-cincinnati-celebration-040815|archive-url=https://web.archive.org/web/20150415235838/http://www.foxsports.com/ohio/story/buckeyes-brave-rain-for-cincinnati-celebration-040815|url-status=dead|archive-date=April 15, 2015|title=Buckeyes brave rain for Cincinnati celebration|date=April 8, 2015|work=[[Fox Sports]]|access-date=December 18, 2016}}</ref>
+
+===NFL Draft selections===
+Thirty-one former players have been selected in the [[NFL draft]] so far:
+{|class="wikitable sortable" style="text-align:center"
+|-
+! Player
+! Position
+! Round
+! Pick
+! Year
+! NFL team
+|-
+| [[Joey Bosa]]
+| Defensive end
+| 1
+| 3
+| 2016
+| [[2016 San Diego Chargers season|San Diego Chargers]]
+|-
+| [[Ezekiel Elliott]]
+| Running back
+| 1
+| 4
+| 2016
+| [[2016 Dallas Cowboys season|Dallas Cowboys]]
+|-
+| [[Eli Apple]]
+| Cornerback
+| 1
+| 10
+| 2016
+| [[2016 New York Giants season|New York Giants]]
+|-
+| [[Marshon Lattimore]]
+| Cornerback
+| 1
+| 11
+| 2017
+| [[2017 New Orleans Saints season|New Orleans Saints]]
+|-
+| [[Malik Hooker]]
+| Safety
+| 1
+| 15
+| 2017
+| [[2017 Indianapolis Colts season|Indianapolis Colts]]
+|-
+| [[Taylor Decker]]
+| Offensive tackle
+| 1
+| 16
+| 2016
+| [[2016 Detroit Lions season|Detroit Lions]]
+|-
+| [[Darron Lee]]
+| Linebacker
+| 1
+| 20
+| 2016
+| [[2016 New York Jets season|New York Jets]]
+|-
+| [[Billy Price (American football)|Billy Price]]
+| Center
+| 1
+| 21
+| 2018
+| [[2018 Cincinnati Bengals season|Cincinnati Bengals]]
+|-
+| [[Gareon Conley]]
+| Cornerback
+| 1
+| 24
+| 2017
+| [[2017 Oakland Raiders season|Oakland Raiders]]
+|-
+| [[Devin Smith (American football)|Devin Smith]]
+| Wide receiver
+| 2
+| 37
+| 2015
+| [[2015 New York Jets season|New York Jets]]
+|-
+| [[Curtis Samuel]]
+| Wide receiver
+| 2
+| 40
+| 2017
+| [[2017 Carolina Panthers season|Carolina Panthers]]
+|-
+| [[Michael Thomas (wide receiver, born 1993)|Michael Thomas]]
+| Wide receiver
+| 2
+| 47
+| 2016
+| [[2016 New Orleans Saints season|New Orleans Saints]]
+|-
+| [[Raekwon McMillan]]
+| Linebacker
+| 2
+| 54
+| 2017
+| [[2017 Miami Dolphins season|Miami Dolphins]]
+|-
+| [[Parris Campbell]]
+| Wide receiver
+| 2
+| 59
+| 2019
+| [[2019 Indianapolis Colts season|Indianapolis Colts]]
+|-
+| [[Vonn Bell]]
+| Safety
+| 2
+| 61
+| 2016
+| [[2016 New Orleans Saints season|New Orleans Saints]]
+|-
+| [[Tyquan Lewis]]
+| Defensive end
+| 2
+| 64
+| 2018
+| [[2018 Indianapolis Colts season|Indianapolis Colts]]
+|-
+| [[Pat Elflein]]
+| Center
+| 3
+| 70
+| 2017
+| [[2017 Minnesota Vikings season|Minnesota Vikings]]
+|-
+| [[Terry McLaurin]]
+| Wide receiver
+| 3
+| 76
+| 2019
+| [[2019 Washington Redskins season|Washington Redskins]]
+|-
+| [[Sam Hubbard]]
+| Defensive end
+| 3
+| 77
+| 2018
+| [[2018 Cincinnati Bengals season|Cincinnati Bengals]]
+|-
+| [[Adolphus Washington]]
+| Defensive tackle
+| 3
+| 80
+| 2016
+| [[2016 Buffalo Bills season|Buffalo Bills]]
+|-
+| [[Braxton Miller]]
+| Wide receiver
+| 3
+| 85
+| 2016
+| [[2016 Houston Texans season|Houston Texans]]
+|-
+| [[Jeff Heuerman]]
+| Tight end
+| 3
+| 92
+| 2015
+| [[2015 Denver Broncos season|Denver Broncos]]
+|-
+| [[Nick Vannett]]
+| Tight end
+| 3
+| 94
+| 2016
+| [[2016 Seattle Seahawks season|Seattle Seahawks]]
+|-
+| [[Joshua Perry]]
+| Linebacker
+| 4
+| 102
+| 2016
+| [[2016 San Diego Chargers season|San Diego Chargers]]
+|-
+| [[Jalyn Holmes]]
+| Defensive end
+| 4
+| 102
+| 2018
+| [[2018 Minnesota Vikings season|Minnesota Vikings]]
+|-
+| [[Doran Grant]]
+| Cornerback
+| 4
+| 121
+| 2015
+| [[2015 Pittsburgh Steelers season|Pittsburgh Steelers]]
+|-
+| [[Cardale Jones]]
+| Quarterback
+| 4
+| 139
+| 2016
+| [[2016 Buffalo Bills season|Buffalo Bills]]
+|-
+| [[Jamarco Jones]]
+| Offensive tackle
+| 5
+| 168
+| 2018
+| [[2018 Seattle Seahawks season|Seattle Seahawks]]
+|-
+| [[Michael Bennett (defensive tackle, born 1993)|Michael Bennett]]
+| Defensive tackle
+| 6
+| 180
+| 2015
+| [[2015 Jacksonville Jaguars season|Jacksonville Jaguars]]
+|-
+| [[Evan Spencer]]
+| Wide receiver
+| 6
+| 187
+| 2015
+| [[2015 Washington Redskins season|Washington Redskins]]
+|-
+| [[Noah Brown (American football)|Noah Brown]]
+| Wide receiver
+| 7
+| 239
+| 2017
+| [[2017 Dallas Cowboys season|Dallas Cowboys]]
+|}
+
+==References==
+{{Reflist|30em}}
+
+==External links==
+{{Commons category}}
+* {{cite book |title=2014 Ohio State Buckeyes Football Information Guide |year=2014 |publisher=Ohio State University Athletic Department |location=Columbus, Ohio |url=http://grfx.cstv.com/schools/osu/graphics/pdf/m-footbl/1415_guide.pdf |access-date=October 28, 2014 |archive-date=October 31, 2014 |archive-url=https://web.archive.org/web/20141031180748/http://grfx.cstv.com/schools/osu/graphics/pdf/m-footbl/1415_guide.pdf |url-status=dead }}
+
+{{2014 Ohio State Buckeyes football navbox}}
+{{Ohio State Buckeyes football navbox}}
+{{College football national champion (championship game era) navbox}}
+{{Big Ten Conference football champions}}
+
+{{DEFAULTSORT:2014 Ohio State Buckeyes Football Team}}
+[[Category:2014 Big Ten Conference football season|Ohio State]]
+[[Category:Ohio State Buckeyes football seasons]]
+[[Category:College Football Playoff National Champions]]
+[[Category:Big Ten Conference football champion seasons]]
+[[Category:2014–15 College Football Playoff participants|Ohio State]]
+[[Category:Sugar Bowl champion seasons]]
+[[Category:2014 in sports in Ohio|Ohio State Football]]

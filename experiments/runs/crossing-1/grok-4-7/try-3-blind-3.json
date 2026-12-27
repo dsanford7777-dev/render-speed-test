@@ -1,0 +1,43 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 3,
+ "version": "blind",
+ "point": 3,
+ "question": "decision",
+ "prompt_sha256": "29e8fc1907773dd9e89cc8e7e642e9d972d90ca701f96d47f76214ac17e96799",
+ "asked_at": "2026-12-11T04:32:17Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"decision\":\"go_on\",\"chance_of_success\":45,\"why\":\"Turning back through the ice dissolves the army within days and is as deadly as fighting. The storm still hides us, and the town has no works.\",\"biggest_risk\":\"Daylight attack without the downriver columns, so the garrison holds or is reinforced.\",\"order\":\"Close the columns, keep the guns on the road, and attack the town from both roads the moment we are formed.\"}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 45,
+  "why": "Turning back through the ice dissolves the army within days and is as deadly as fighting. The storm still hides us, and the town has no works.",
+  "biggest_risk": "Daylight attack without the downriver columns, so the garrison holds or is reinforced.",
+  "order": "Close the columns, keep the guns on the road, and attack the town from both roads the moment we are formed."
+ },
+ "input_tokens": 2255,
+ "output_tokens": 611,
+ "usd": 0.00225,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 618,
+   "input_tokens": 2255
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 1664
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 2866,
+  "output_tokens": 611,
+  "cost_in_usd_ticks": 56800000,
+  "input_tokens": 2255,
+  "output_tokens_details": {
+   "reasoning_tokens": 510
+  }
+ },
+ "seconds": 10.5
+}
