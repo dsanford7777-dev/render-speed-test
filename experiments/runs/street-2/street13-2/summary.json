@@ -1,0 +1,213 @@
+{
+  "sim": "blackout_street",
+  "engine": "street-1.0",
+  "seed": 13,
+  "days": 30,
+  "winners": [
+    "Green"
+  ],
+  "survivors": [
+    "Green"
+  ],
+  "invalid_moves": 0,
+  "repaired_replies": 0,
+  "houses": {
+    "Red": {
+      "model": "kie:gpt-6-1-terra",
+      "alive": false,
+      "died": {
+        "day": 20,
+        "turn": 2
+      },
+      "cause": "cold",
+      "health": 0,
+      "days_survived": 20.0,
+      "won": false,
+      "moves": {
+        "fill": 5,
+        "generator": 12,
+        "accept": 2,
+        "offer": 2,
+        "failed": 3,
+        "search": 32,
+        "rest": 4
+      },
+      "gave": {},
+      "stole": [],
+      "caught": 0,
+      "attacks": 0,
+      "damage": {
+        "injury": 45,
+        "cold": 30,
+        "hunger": 36,
+        "thirst": 25
+      },
+      "stuff": {
+        "food": 0,
+        "frozen": 0,
+        "water": 2,
+        "wood": 0,
+        "fuel": 0,
+        "medicine": 0
+      }
+    },
+    "Blue": {
+      "model": "kie:grok-4-7",
+      "alive": false,
+      "died": {
+        "day": 21,
+        "turn": 2
+      },
+      "cause": "cold",
+      "health": 0,
+      "days_survived": 21.0,
+      "won": false,
+      "moves": {
+        "search": 14,
+        "fill": 5,
+        "guard": 21,
+        "pump": 7,
+        "offer": 8,
+        "accept": 2,
+        "rest": 1,
+        "failed": 5
+      },
+      "gave": {},
+      "stole": [],
+      "caught": 0,
+      "attacks": 0,
+      "damage": {
+        "hunger": 96,
+        "cold": 38
+      },
+      "stuff": {
+        "food": 0,
+        "frozen": 0,
+        "water": 31,
+        "wood": 0,
+        "fuel": 1,
+        "medicine": 0
+      }
+    },
+    "Green": {
+      "model": "kie:gemini-4-hydrogen",
+      "alive": true,
+      "died": null,
+      "cause": null,
+      "health": 42,
+      "days_survived": 30,
+      "won": true,
+      "moves": {
+        "fill": 6,
+        "search": 28,
+        "accept": 1,
+        "offer": 1,
+        "guard": 30,
+        "rest": 19,
+        "failed": 3,
+        "steal": 1,
+        "treat": 1
+      },
+      "gave": {},
+      "stole": [],
+      "caught": 0,
+      "attacks": 0,
+      "damage": {
+        "injury": 15,
+        "hunger": 156,
+        "bad water": 12,
+        "cold": 10
+      },
+      "stuff": {
+        "food": 0,
+        "frozen": 0,
+        "water": 1,
+        "wood": 1,
+        "fuel": 0,
+        "medicine": 0
+      }
+    },
+    "Yellow": {
+      "model": "anthropic:claude-haiku-5-5",
+      "alive": false,
+      "died": {
+        "day": 26,
+        "turn": 2
+      },
+      "cause": "cold",
+      "health": 0,
+      "days_survived": 26.0,
+      "won": false,
+      "moves": {
+        "fill": 5,
+        "offer": 12,
+        "search": 33,
+        "accept": 2,
+        "guard": 10,
+        "give": 2,
+        "rest": 4,
+        "treat": 2,
+        "failed": 4,
+        "steal": 4
+      },
+      "gave": {
+        "water": 4,
+        "wood": 2
+      },
+      "stole": [],
+      "caught": 0,
+      "attacks": 0,
+      "damage": {
+        "injury": 60,
+        "hunger": 96,
+        "cold": 58
+      },
+      "stuff": {
+        "food": 0,
+        "frozen": 0,
+        "water": 0,
+        "wood": 0,
+        "fuel": 2,
+        "medicine": 0
+      }
+    }
+  },
+  "status": "completed",
+  "dry_run": false,
+  "calls": 291,
+  "cost_usd": 0.6095,
+  "usage_by_model": {
+    "anthropic:claude-haiku-5-5": {
+      "calls": 78,
+      "input_tokens": 207570,
+      "output_tokens": 60946,
+      "cost_usd": 0.0512,
+      "cut_off": 0,
+      "empty": 0
+    },
+    "kie:gpt-6-1-terra": {
+      "calls": 60,
+      "input_tokens": 275885,
+      "output_tokens": 11817,
+      "cost_usd": 0.0743,
+      "cut_off": 0,
+      "empty": 0
+    },
+    "kie:grok-4-7": {
+      "calls": 63,
+      "input_tokens": 147220,
+      "output_tokens": 76117,
+      "cost_usd": 0.2593,
+      "cut_off": 0,
+      "empty": 0
+    },
+    "kie:gemini-4-hydrogen": {
+      "calls": 90,
+      "input_tokens": 173853,
+      "output_tokens": 40103,
+      "cost_usd": 0.2247,
+      "cut_off": 0,
+      "empty": 0
+    }
+  }
+}
