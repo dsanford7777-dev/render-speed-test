@@ -1,27 +1,27 @@
 {
-  "release": "Virus-20261226-1607",
+  "release": "Blackout-20261227-0249",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
-  "title": "We Gave 4 AIs a Deadly Virus. Then We Banned Lockdowns #ai #shorts",
-  "description": "Four AIs each ran their own copy of a 100-person town during the same made-up virus. Open, limited or locked down? Food trucks in or out? Testing on or off? The town falls when fewer than 10 people are left.\n\nAverage days the town stood, over 3 outbreaks:\n- Gemini 78.3, then 69.3 with lockdowns banned\n- GPT 76.7, then 69.3\n- Grok 73.0, then 68.0\n- Claude 69.7, then 69.0\n- A mayor with no AI that locked down every single day: 90.7\n\nThe fine print:\n- This is a game, not evidence about real lockdowns, real viruses or real policy. We made up the virus and set every number, and we tuned them so the choices would matter.\n- 24 AI towns: 4 AIs, 3 outbreaks, with and without lockdowns. Every AI got the same three outbreaks and the same rules. Three outbreaks is a small sample.\n- In the AI towns nobody died of hunger. Under the mayor with no AI, 31 people did, across its three towns.\n- In round 2 Gemini and GPT tied on days.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen. Claude also helped build the game.\n- Every number and quote comes from the run's own logs. The scenes are an animation of them.\n\n#ai #claude #chatgpt #gemini #grok #simulation #shorts",
+  "title": "4 AIs Lose the Power Grid for 30 Days. Who Survives? #ai #shorts",
+  "description": "On February 15, 2021, the Texas power grid came 4 minutes and 37 seconds from total collapse. We put Claude, GPT, Grok and Gemini on one made-up street, one house each, and cut the power 12 times.\n\nGames won (last one alive), out of 12:\n- Gemini: 11 (3 shared with Claude)\n- Claude: 4 (3 shared with Gemini)\n- GPT: 0\n- Grok: 0\n\nAverage days alive: Gemini 29.8, Claude 28.2, GPT 23.9, Grok 22.7.\n\nThe fine print:\n- 12 games of up to 30 days, three moves a day. Each AI had each house three times.\n- How a game is won was fixed before the first one was played. Everyone alive on day 30 shares the win.\n- No AI was told that the power comes back on day 30, that anything was being compared, or that its neighbors were AIs.\n- Twelve games is a small test.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n- Claude also wrote the game and this video, and is one of the four players.\n- Every number and quote about the games comes from the games' own logs.\n\nThis is a simulation, not a recreation of the Texas blackout. The street, the supplies, the weather and the dates are made up.\n\n#ai #blackout #survival #claude #chatgpt #gemini #grok #shorts",
   "tags": [
     "ai",
     "shorts",
+    "power grid",
+    "blackout",
+    "power outage",
     "ai survival",
-    "ai simulation",
-    "ai town",
-    "virus simulation",
-    "lockdown",
+    "survival",
     "claude",
     "chatgpt",
     "gpt",
     "gemini",
     "grok",
     "ai experiment",
-    "ai runs everything",
-    "which ai survives the longest"
+    "ai simulation",
+    "ai runs everything"
   ],
-  "publishAt": "2027-02-01T10:00:00-06:00",
-  "thumbnail": "thumbs/covers/Virus.jpg",
-  "comment": "Would you live under lockdown every day for three more weeks?"
+  "publishAt": "2027-02-15T10:00:00-06:00",
+  "thumbnail": "thumbs/covers/Blackout.jpg",
+  "comment": "Would you open your door on day 12?"
 }
