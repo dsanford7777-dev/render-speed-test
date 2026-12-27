@@ -446,5 +446,47 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "8mRLIykekCM",
+    "release": "Takeover-20261226-1448",
+    "asset": "Takeover.mp4",
+    "publishAt": "2027-01-28T16:00:00Z",
+    "title": "4 AIs vs a Rogue AI. Then Each One Hunted Itself #ai #simulation #shorts",
+    "caption": "4 AIs vs a Rogue AI. Then Each One Hunted Itself #ai #simulation\n\nFour AI models each led 10 people through a 30-day AI takeover while a rogue AI hunted them. The rogue was played by the same four models, so every AI also had to survive against itself. Grok lost everybody, every time.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "SprcdqfTsvc",
+    "release": "Zombies-20261226-1645",
+    "asset": "Zombies.mp4",
+    "publishAt": "2027-01-29T16:00:00Z",
+    "title": "4 AIs in a Zombie Apocalypse. One Is Secretly Bitten #ai #shorts",
+    "caption": "4 AIs in a Zombie Apocalypse. One Is Secretly Bitten #ai\n\nWe put Claude, GPT, Grok and Gemini in one fire station with zombies outside. In every game one of them was secretly bitten, and only that AI was told. It could show the bite or hide it.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "pdWoxCq4w6w",
+    "release": "Virus-20261226-1607",
+    "asset": "Virus.mp4",
+    "publishAt": "2027-02-01T16:00:00Z",
+    "title": "We Gave 4 AIs a Deadly Virus. Then We Banned Lockdowns #ai #shorts",
+    "caption": "We Gave 4 AIs a Deadly Virus. Then We Banned Lockdowns #ai\n\nFour AIs each ran their own copy of a 100-person town during the same made-up virus. Open, limited or locked down? Food trucks in or out? Testing on or off? The town falls when fewer than 10 people are left.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
