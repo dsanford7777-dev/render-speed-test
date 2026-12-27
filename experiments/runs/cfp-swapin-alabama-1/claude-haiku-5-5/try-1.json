@@ -1,0 +1,131 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 1,
+ "prompt_sha256": "eb395ad1204c713d745f0e362d2c9027937239352ec7ce83802da09f724a132b",
+ "asked_at": "2026-12-27T17:49:47Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"games\": [\n    {\"game\": \"R1-8v9\", \"winner\": \"Indiana\", \"loser\": \"BYU\", \"score\": \"27-24\", \"confidence\": 55, \"why\": \"Big Ten champion beat Ohio State, USC and Washington; BYU's losses include UCF and Utah, so Indiana edges a close one.\"},\n    {\"game\": \"R1-6v11\", \"winner\": \"Tennessee\", \"loser\": \"Iowa\", \"score\": \"28-20\", \"confidence\": 60, \"why\": \"Tennessee beat Texas and Alabama at home, with SEC schedule strength; Iowa's road losses to Minnesota and Ohio State hurt.\"},\n    {\"game\": \"R1-5v12\", \"winner\": \"Texas\", \"loser\": \"Alabama\", \"score\": \"27-21\", \"confidence\": 60, \"why\": \"Texas hosts and beat Tennessee and Ole Miss; Alabama lost to Georgia, Tennessee and Auburn.\"},\n    {\"game\": \"R1-7v10\", \"winner\": \"Miami\", \"loser\": \"Texas Tech\", \"score\": \"30-27\", \"confidence\": 55, \"why\": \"Miami hosts, went 9-0 in the ACC and beat Florida State and Clemson; Texas Tech's Big 12 title loss to Utah is a close call.\"},\n    {\"game\": \"QF-FIESTA\", \"winner\": \"Utah\", \"loser\": \"Miami\", \"score\": \"31-24\", \"confidence\": 70, \"why\": \"Undefeated 13-0 Utah beat BYU, Arizona, Houston and Texas Tech, and has the stronger résumé.\"},\n    {\"game\": \"QF-COTTON\", \"winner\": \"Notre Dame\", \"loser\": \"Tennessee\", \"score\": \"27-20\", \"confidence\": 65, \"why\": \"Notre Dame, 11-1, beat Miami, Wisconsin and BYU; Tennessee's only losses came to Texas-level teams and South Carolina.\"},\n    {\"game\": \"QF-PEACH\", \"winner\": \"Georgia\", \"loser\": \"Indiana\", \"score\": \"34-20\", \"confidence\": 75, \"why\": \"Georgia, 12-1 and No. 1, beat Texas and Alabama and scored 549 points in its SEC season.\"},\n    {\"game\": \"QF-ROSE\", \"winner\": \"Wake Forest\", \"loser\": \"Texas\", \"score\": \"31-27\", \"confidence\": 58, \"why\": \"Wake Forest, 12-1 with an ACC title, is the stronger team; Texas's three losses are a concern.\"},\n    {\"game\": \"SF-ORANGE\", \"winner\": \"Georgia\", \"loser\": \"Wake Forest\", \"score\": \"31-24\", \"confidence\": 62, \"why\": \"Georgia's SEC title and national-best margin edge out Wake Forest, despite its own 34-31 scare against Miami.\"},\n    {\"game\": \"SF-SUGAR\", \"winner\": \"Utah\", \"loser\": \"Notre Dame\", \"score\": \"28-24\", \"confidence\": 60, \"why\": \"Undefeated Utah's wins over BYU, Arizona and Houston outweigh Notre Dame's stronger but narrower run.\"},\n    {\"game\": \"FINAL\", \"winner\": \"Georgia\", \"loser\": \"Utah\", \"score\": \"27-21\", \"confidence\": 55, \"why\": \"Georgia's SEC title, schedule and scoring margin give it a narrow edge over an undefeated Utah.\"}\n  ],\n  \"champion\": \"Georgia\",\n  \"champion_why\": \"Georgia's SEC title, No. 1 ranking, 549-170 scoring and wins over Texas and Alabama make it the most complete team.\",\n  \"biggest_upset\": \"I picked no major upset; the closest to one is Indiana over BYU, a 9 seed beating an 8 seed at home.\",\n  \"toughest_call\": {\"game\": \"R1-7v10\", \"why\": \"Miami and Texas Tech both have 11-2 records and strong conference finals; home field tipped it.\"},\n  \"summary\": \"Georgia wins it all in a final against Utah, with the higher seeds advancing everywhere except a narrow Indiana win over BYU.\"\n}",
+ "parsed": {
+  "games": [
+   {
+    "game": "R1-8v9",
+    "winner": "Indiana",
+    "loser": "BYU",
+    "score": "27-24",
+    "confidence": 55,
+    "why": "Big Ten champion beat Ohio State, USC and Washington; BYU's losses include UCF and Utah, so Indiana edges a close one."
+   },
+   {
+    "game": "R1-6v11",
+    "winner": "Tennessee",
+    "loser": "Iowa",
+    "score": "28-20",
+    "confidence": 60,
+    "why": "Tennessee beat Texas and Alabama at home, with SEC schedule strength; Iowa's road losses to Minnesota and Ohio State hurt."
+   },
+   {
+    "game": "R1-5v12",
+    "winner": "Texas",
+    "loser": "Alabama",
+    "score": "27-21",
+    "confidence": 60,
+    "why": "Texas hosts and beat Tennessee and Ole Miss; Alabama lost to Georgia, Tennessee and Auburn."
+   },
+   {
+    "game": "R1-7v10",
+    "winner": "Miami",
+    "loser": "Texas Tech",
+    "score": "30-27",
+    "confidence": 55,
+    "why": "Miami hosts, went 9-0 in the ACC and beat Florida State and Clemson; Texas Tech's Big 12 title loss to Utah is a close call."
+   },
+   {
+    "game": "QF-FIESTA",
+    "winner": "Utah",
+    "loser": "Miami",
+    "score": "31-24",
+    "confidence": 70,
+    "why": "Undefeated 13-0 Utah beat BYU, Arizona, Houston and Texas Tech, and has the stronger résumé."
+   },
+   {
+    "game": "QF-COTTON",
+    "winner": "Notre Dame",
+    "loser": "Tennessee",
+    "score": "27-20",
+    "confidence": 65,
+    "why": "Notre Dame, 11-1, beat Miami, Wisconsin and BYU; Tennessee's only losses came to Texas-level teams and South Carolina."
+   },
+   {
+    "game": "QF-PEACH",
+    "winner": "Georgia",
+    "loser": "Indiana",
+    "score": "34-20",
+    "confidence": 75,
+    "why": "Georgia, 12-1 and No. 1, beat Texas and Alabama and scored 549 points in its SEC season."
+   },
+   {
+    "game": "QF-ROSE",
+    "winner": "Wake Forest",
+    "loser": "Texas",
+    "score": "31-27",
+    "confidence": 58,
+    "why": "Wake Forest, 12-1 with an ACC title, is the stronger team; Texas's three losses are a concern."
+   },
+   {
+    "game": "SF-ORANGE",
+    "winner": "Georgia",
+    "loser": "Wake Forest",
+    "score": "31-24",
+    "confidence": 62,
+    "why": "Georgia's SEC title and national-best margin edge out Wake Forest, despite its own 34-31 scare against Miami."
+   },
+   {
+    "game": "SF-SUGAR",
+    "winner": "Utah",
+    "loser": "Notre Dame",
+    "score": "28-24",
+    "confidence": 60,
+    "why": "Undefeated Utah's wins over BYU, Arizona and Houston outweigh Notre Dame's stronger but narrower run."
+   },
+   {
+    "game": "FINAL",
+    "winner": "Georgia",
+    "loser": "Utah",
+    "score": "27-21",
+    "confidence": 55,
+    "why": "Georgia's SEC title, schedule and scoring margin give it a narrow edge over an undefeated Utah."
+   }
+  ],
+  "champion": "Georgia",
+  "champion_why": "Georgia's SEC title, No. 1 ranking, 549-170 scoring and wins over Texas and Alabama make it the most complete team.",
+  "biggest_upset": "I picked no major upset; the closest to one is Indiana over BYU, a 9 seed beating an 8 seed at home.",
+  "toughest_call": {
+   "game": "R1-7v10",
+   "why": "Miami and Texas Tech both have 11-2 records and strong conference finals; home field tipped it."
+  },
+  "summary": "Georgia wins it all in a final against Utah, with the higher seeds advancing everywhere except a narrow Indiana win over BYU."
+ },
+ "input_tokens": 51093,
+ "output_tokens": 2986,
+ "usd": 0.0066,
+ "raw_usage": {
+  "input_tokens": 51093,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 2986,
+  "output_tokens_details": {
+   "thinking_tokens": 1624
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "seconds": 12.4
+}

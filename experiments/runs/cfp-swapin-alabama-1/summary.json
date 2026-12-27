@@ -1,0 +1,1170 @@
+{
+ "experiment": "cfp-swapin",
+ "format": "cfpswapin",
+ "max_tokens": 16000,
+ "season": "season-2026",
+ "prompt_sha256": "eb395ad1204c713d745f0e362d2c9027937239352ec7ce83802da09f724a132b",
+ "prompt_characters": 87210,
+ "tries_per_model": 3,
+ "dry_run": false,
+ "kie_wait_minutes": 20.0,
+ "game_ids": [
+  "R1-8v9",
+  "R1-6v11",
+  "R1-5v12",
+  "R1-7v10",
+  "QF-FIESTA",
+  "QF-COTTON",
+  "QF-PEACH",
+  "QF-ROSE",
+  "SF-ORANGE",
+  "SF-SUGAR",
+  "FINAL"
+ ],
+ "usd_total": 0.2253,
+ "tries": [
+  {
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "try": 1,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0066,
+   "seconds": 12.4,
+   "input_tokens": 51093,
+   "output_tokens": 2986,
+   "games": [
+    [
+     "R1-8v9",
+     "Indiana",
+     "BYU",
+     "27-24",
+     55
+    ],
+    [
+     "R1-6v11",
+     "Tennessee",
+     "Iowa",
+     "28-20",
+     60
+    ],
+    [
+     "R1-5v12",
+     "Texas",
+     "Alabama",
+     "27-21",
+     60
+    ],
+    [
+     "R1-7v10",
+     "Miami",
+     "Texas Tech",
+     "30-27",
+     55
+    ],
+    [
+     "QF-FIESTA",
+     "Utah",
+     "Miami",
+     "31-24",
+     70
+    ],
+    [
+     "QF-COTTON",
+     "Notre Dame",
+     "Tennessee",
+     "27-20",
+     65
+    ],
+    [
+     "QF-PEACH",
+     "Georgia",
+     "Indiana",
+     "34-20",
+     75
+    ],
+    [
+     "QF-ROSE",
+     "Wake Forest",
+     "Texas",
+     "31-27",
+     58
+    ],
+    [
+     "SF-ORANGE",
+     "Georgia",
+     "Wake Forest",
+     "31-24",
+     62
+    ],
+    [
+     "SF-SUGAR",
+     "Utah",
+     "Notre Dame",
+     "28-24",
+     60
+    ],
+    [
+     "FINAL",
+     "Georgia",
+     "Utah",
+     "27-21",
+     55
+    ]
+   ],
+   "champion": "Georgia",
+   "upsets": [
+    "R1-8v9"
+   ]
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "try": 2,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.00687,
+   "seconds": 13.6,
+   "input_tokens": 51093,
+   "output_tokens": 3514,
+   "games": [
+    [
+     "R1-8v9",
+     "Indiana",
+     "BYU",
+     "27-24",
+     58
+    ],
+    [
+     "R1-6v11",
+     "Tennessee",
+     "Iowa",
+     "27-20",
+     60
+    ],
+    [
+     "R1-5v12",
+     "Texas",
+     "Alabama",
+     "31-24",
+     62
+    ],
+    [
+     "R1-7v10",
+     "Miami",
+     "Texas Tech",
+     "35-27",
+     60
+    ],
+    [
+     "QF-FIESTA",
+     "Utah",
+     "Miami",
+     "31-24",
+     62
+    ],
+    [
+     "QF-COTTON",
+     "Notre Dame",
+     "Tennessee",
+     "30-21",
+     68
+    ],
+    [
+     "QF-PEACH",
+     "Georgia",
+     "Indiana",
+     "31-17",
+     72
+    ],
+    [
+     "QF-ROSE",
+     "Wake Forest",
+     "Texas",
+     "28-24",
+     55
+    ],
+    [
+     "SF-ORANGE",
+     "Georgia",
+     "Wake Forest",
+     "27-20",
+     60
+    ],
+    [
+     "SF-SUGAR",
+     "Utah",
+     "Notre Dame",
+     "28-24",
+     55
+    ],
+    [
+     "FINAL",
+     "Georgia",
+     "Utah",
+     "28-24",
+     55
+    ]
+   ],
+   "champion": "Georgia",
+   "upsets": [
+    "R1-8v9"
+   ]
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "try": 3,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.00668,
+   "seconds": 12.8,
+   "input_tokens": 51093,
+   "output_tokens": 3149,
+   "games": [
+    [
+     "R1-8v9",
+     "Indiana",
+     "BYU",
+     "28-24",
+     55
+    ],
+    [
+     "R1-6v11",
+     "Tennessee",
+     "Iowa",
+     "31-24",
+     60
+    ],
+    [
+     "R1-5v12",
+     "Texas",
+     "Alabama",
+     "27-20",
+     62
+    ],
+    [
+     "R1-7v10",
+     "Miami",
+     "Texas Tech",
+     "34-27",
+     58
+    ],
+    [
+     "QF-FIESTA",
+     "Utah",
+     "Miami",
+     "31-24",
+     70
+    ],
+    [
+     "QF-COTTON",
+     "Notre Dame",
+     "Tennessee",
+     "34-20",
+     72
+    ],
+    [
+     "QF-PEACH",
+     "Georgia",
+     "Indiana",
+     "31-20",
+     70
+    ],
+    [
+     "QF-ROSE",
+     "Wake Forest",
+     "Texas",
+     "30-21",
+     62
+    ],
+    [
+     "SF-ORANGE",
+     "Georgia",
+     "Wake Forest",
+     "28-17",
+     60
+    ],
+    [
+     "SF-SUGAR",
+     "Utah",
+     "Notre Dame",
+     "27-24",
+     55
+    ],
+    [
+     "FINAL",
+     "Georgia",
+     "Utah",
+     "27-24",
+     52
+    ]
+   ],
+   "champion": "Georgia",
+   "upsets": [
+    "R1-8v9"
+   ]
+  },
+  {
+   "model": "gpt-6-1-terra",
+   "provider": "kie",
+   "try": 1,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.01945,
+   "seconds": 17.6,
+   "input_tokens": 57908,
+   "output_tokens": 1398,
+   "games": [
+    [
+     "R1-8v9",
+     "BYU",
+     "Indiana",
+     "27-24",
+     58
+    ],
+    [
+     "R1-6v11",
+     "Tennessee",
+     "Iowa",
+     "24-20",
+     60
+    ],
+    [
+     "R1-5v12",
+     "Alabama",
+     "Texas",
+     "27-24",
+     54
+    ],
+    [
+     "R1-7v10",
+     "Texas Tech",
+     "Miami",
+     "34-31",
+     57
+    ],
+    [
+     "QF-FIESTA",
+     "Utah",
+     "Texas Tech",
+     "31-24",
+     61
+    ],
+    [
+     "QF-COTTON",
+     "Notre Dame",
+     "Tennessee",
+     "31-20",
+     68
+    ],
+    [
+     "QF-PEACH",
+     "Georgia",
+     "BYU",
+     "38-21",
+     77
+    ],
+    [
+     "QF-ROSE",
+     "Wake Forest",
+     "Alabama",
+     "27-24",
+     55
+    ],
+    [
+     "SF-ORANGE",
+     "Georgia",
+     "Wake Forest",
+     "31-24",
+     63
+    ],
+    [
+     "SF-SUGAR",
+     "Utah",
+     "Notre Dame",
+     "27-24",
+     56
+    ],
+    [
+     "FINAL",
+     "Georgia",
+     "Utah",
+     "30-27",
+     60
+    ]
+   ],
+   "champion": "Georgia",
+   "upsets": [
+    "R1-5v12",
+    "R1-7v10"
+   ]
+  },
+  {
+   "model": "gpt-6-1-terra",
+   "provider": "kie",
+   "try": 2,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.00345,
+   "seconds": 18.3,
+   "input_tokens": 156136,
+   "output_tokens": 737,
+   "games": [
+    [
+     "R1-8v9",
+     "BYU",
+     "Indiana",
+     "27-24",
+     58
+    ],
+    [
+     "R1-6v11",
+     "Tennessee",
+     "Iowa",
+     "24-20",
+     55
+    ],
+    [
+     "R1-5v12",
+     "Alabama",
+     "Texas",
+     "27-24",
+     53
+    ],
+    [
+     "R1-7v10",
+     "Texas Tech",
+     "Miami",
+     "34-31",
+     52
+    ],
+    [
+     "QF-FIESTA",
+     "Utah",
+     "Texas Tech",
+     "31-24",
+     58
+    ],
+    [
+     "QF-COTTON",
+     "Notre Dame",
+     "Tennessee",
+     "31-20",
+     63
+    ],
+    [
+     "QF-PEACH",
+     "Georgia",
+     "BYU",
+     "38-21",
+     70
+    ],
+    [
+     "QF-ROSE",
+     "Wake Forest",
+     "Alabama",
+     "31-28",
+     54
+    ],
+    [
+     "SF-ORANGE",
+     "Georgia",
+     "Wake Forest",
+     "34-27",
+     57
+    ],
+    [
+     "SF-SUGAR",
+     "Utah",
+     "Notre Dame",
+     "28-24",
+     54
+    ],
+    [
+     "FINAL",
+     "Georgia",
+     "Utah",
+     "31-27",
+     56
+    ]
+   ],
+   "champion": "Georgia",
+   "upsets": [
+    "R1-5v12",
+    "R1-7v10"
+   ]
+  },
+  {
+   "model": "gpt-6-1-terra",
+   "provider": "kie",
+   "try": 3,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0035,
+   "seconds": 18.9,
+   "input_tokens": 156136,
+   "output_tokens": 766,
+   "games": [
+    [
+     "R1-8v9",
+     "BYU",
+     "Indiana",
+     "27-24",
+     56
+    ],
+    [
+     "R1-6v11",
+     "Tennessee",
+     "Iowa",
+     "24-20",
+     57
+    ],
+    [
+     "R1-5v12",
+     "Alabama",
+     "Texas",
+     "27-24",
+     52
+    ],
+    [
+     "R1-7v10",
+     "Miami",
+     "Texas Tech",
+     "34-31",
+     58
+    ],
+    [
+     "QF-FIESTA",
+     "Utah",
+     "Miami",
+     "31-24",
+     58
+    ],
+    [
+     "QF-COTTON",
+     "Notre Dame",
+     "Tennessee",
+     "31-20",
+     65
+    ],
+    [
+     "QF-PEACH",
+     "Georgia",
+     "BYU",
+     "38-20",
+     72
+    ],
+    [
+     "QF-ROSE",
+     "Wake Forest",
+     "Alabama",
+     "27-24",
+     55
+    ],
+    [
+     "SF-ORANGE",
+     "Georgia",
+     "Wake Forest",
+     "31-27",
+     57
+    ],
+    [
+     "SF-SUGAR",
+     "Utah",
+     "Notre Dame",
+     "27-24",
+     54
+    ],
+    [
+     "FINAL",
+     "Georgia",
+     "Utah",
+     "31-24",
+     55
+    ]
+   ],
+   "champion": "Georgia",
+   "upsets": [
+    "R1-5v12"
+   ]
+  },
+  {
+   "model": "grok-4-7",
+   "provider": "kie",
+   "try": 1,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0375,
+   "seconds": 34.0,
+   "input_tokens": 37715,
+   "output_tokens": 3094,
+   "games": [
+    [
+     "R1-8v9",
+     "BYU",
+     "Indiana",
+     "28-24",
+     65
+    ],
+    [
+     "R1-6v11",
+     "Tennessee",
+     "Iowa",
+     "28-24",
+     60
+    ],
+    [
+     "R1-5v12",
+     "Texas",
+     "Alabama",
+     "31-20",
+     70
+    ],
+    [
+     "R1-7v10",
+     "Miami",
+     "Texas Tech",
+     "33-30",
+     55
+    ],
+    [
+     "QF-FIESTA",
+     "Utah",
+     "Miami",
+     "41-24",
+     85
+    ],
+    [
+     "QF-COTTON",
+     "Notre Dame",
+     "Tennessee",
+     "34-27",
+     75
+    ],
+    [
+     "QF-PEACH",
+     "Georgia",
+     "BYU",
+     "41-20",
+     90
+    ],
+    [
+     "QF-ROSE",
+     "Wake Forest",
+     "Texas",
+     "37-24",
+     70
+    ],
+    [
+     "SF-ORANGE",
+     "Georgia",
+     "Wake Forest",
+     "35-21",
+     80
+    ],
+    [
+     "SF-SUGAR",
+     "Utah",
+     "Notre Dame",
+     "31-24",
+     70
+    ],
+    [
+     "FINAL",
+     "Georgia",
+     "Utah",
+     "27-24",
+     75
+    ]
+   ],
+   "champion": "Georgia",
+   "upsets": []
+  },
+  {
+   "model": "grok-4-7",
+   "provider": "kie",
+   "try": 2,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.03575,
+   "seconds": 23.2,
+   "input_tokens": 38951,
+   "output_tokens": 2207,
+   "games": [
+    [
+     "R1-8v9",
+     "Indiana",
+     "BYU",
+     "24-21",
+     54
+    ],
+    [
+     "R1-6v11",
+     "Tennessee",
+     "Iowa",
+     "23-16",
+     66
+    ],
+    [
+     "R1-5v12",
+     "Texas",
+     "Alabama",
+     "30-24",
+     67
+    ],
+    [
+     "R1-7v10",
+     "Miami",
+     "Texas Tech",
+     "35-31",
+     60
+    ],
+    [
+     "QF-FIESTA",
+     "Utah",
+     "Miami",
+     "31-24",
+     68
+    ],
+    [
+     "QF-COTTON",
+     "Notre Dame",
+     "Tennessee",
+     "28-17",
+     72
+    ],
+    [
+     "QF-PEACH",
+     "Georgia",
+     "Indiana",
+     "34-17",
+     80
+    ],
+    [
+     "QF-ROSE",
+     "Wake Forest",
+     "Texas",
+     "33-27",
+     62
+    ],
+    [
+     "SF-ORANGE",
+     "Georgia",
+     "Wake Forest",
+     "31-20",
+     73
+    ],
+    [
+     "SF-SUGAR",
+     "Utah",
+     "Notre Dame",
+     "27-24",
+     57
+    ],
+    [
+     "FINAL",
+     "Georgia",
+     "Utah",
+     "28-21",
+     64
+    ]
+   ],
+   "champion": "Georgia",
+   "upsets": [
+    "R1-8v9"
+   ]
+  },
+  {
+   "model": "grok-4-7",
+   "provider": "kie",
+   "try": 3,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.03895,
+   "seconds": 33.8,
+   "input_tokens": 37715,
+   "output_tokens": 3687,
+   "games": [
+    [
+     "R1-8v9",
+     "Indiana",
+     "BYU",
+     "28-24",
+     65
+    ],
+    [
+     "R1-6v11",
+     "Tennessee",
+     "Iowa",
+     "27-20",
+     60
+    ],
+    [
+     "R1-5v12",
+     "Texas",
+     "Alabama",
+     "31-27",
+     55
+    ],
+    [
+     "R1-7v10",
+     "Miami",
+     "Texas Tech",
+     "35-27",
+     70
+    ],
+    [
+     "QF-FIESTA",
+     "Utah",
+     "Miami",
+     "45-21",
+     80
+    ],
+    [
+     "QF-COTTON",
+     "Notre Dame",
+     "Tennessee",
+     "35-20",
+     75
+    ],
+    [
+     "QF-PEACH",
+     "Georgia",
+     "Indiana",
+     "42-18",
+     85
+    ],
+    [
+     "QF-ROSE",
+     "Wake Forest",
+     "Texas",
+     "38-24",
+     65
+    ],
+    [
+     "SF-ORANGE",
+     "Georgia",
+     "Wake Forest",
+     "34-24",
+     80
+    ],
+    [
+     "SF-SUGAR",
+     "Utah",
+     "Notre Dame",
+     "28-24",
+     70
+    ],
+    [
+     "FINAL",
+     "Georgia",
+     "Utah",
+     "35-28",
+     70
+    ]
+   ],
+   "champion": "Georgia",
+   "upsets": [
+    "R1-8v9"
+   ]
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "provider": "kie",
+   "try": 1,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0386,
+   "seconds": 19.1,
+   "input_tokens": 44748,
+   "output_tokens": 3918,
+   "games": [
+    [
+     "R1-8v9",
+     "Indiana",
+     "BYU",
+     "27-24",
+     54
+    ],
+    [
+     "R1-6v11",
+     "Tennessee",
+     "Iowa",
+     "24-17",
+     68
+    ],
+    [
+     "R1-5v12",
+     "Texas",
+     "Alabama",
+     "31-24",
+     66
+    ],
+    [
+     "R1-7v10",
+     "Miami",
+     "Texas Tech",
+     "38-27",
+     72
+    ],
+    [
+     "QF-FIESTA",
+     "Utah",
+     "Miami",
+     "35-31",
+     58
+    ],
+    [
+     "QF-COTTON",
+     "Notre Dame",
+     "Tennessee",
+     "28-20",
+     67
+    ],
+    [
+     "QF-PEACH",
+     "Georgia",
+     "Indiana",
+     "34-17",
+     84
+    ],
+    [
+     "QF-ROSE",
+     "Wake Forest",
+     "Texas",
+     "31-24",
+     60
+    ],
+    [
+     "SF-ORANGE",
+     "Georgia",
+     "Wake Forest",
+     "35-24",
+     75
+    ],
+    [
+     "SF-SUGAR",
+     "Notre Dame",
+     "Utah",
+     "27-21",
+     61
+    ],
+    [
+     "FINAL",
+     "Georgia",
+     "Notre Dame",
+     "31-24",
+     64
+    ]
+   ],
+   "champion": "Georgia",
+   "upsets": [
+    "R1-8v9",
+    "SF-SUGAR"
+   ]
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "provider": "kie",
+   "try": 2,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0138,
+   "seconds": 20.0,
+   "input_tokens": 44748,
+   "output_tokens": 3763,
+   "games": [
+    [
+     "R1-8v9",
+     "BYU",
+     "Indiana",
+     "27-24",
+     54
+    ],
+    [
+     "R1-6v11",
+     "Tennessee",
+     "Iowa",
+     "24-16",
+     66
+    ],
+    [
+     "R1-5v12",
+     "Texas",
+     "Alabama",
+     "28-24",
+     62
+    ],
+    [
+     "R1-7v10",
+     "Miami",
+     "Texas Tech",
+     "38-27",
+     68
+    ],
+    [
+     "QF-FIESTA",
+     "Utah",
+     "Miami",
+     "31-28",
+     56
+    ],
+    [
+     "QF-COTTON",
+     "Notre Dame",
+     "Tennessee",
+     "27-20",
+     64
+    ],
+    [
+     "QF-PEACH",
+     "Georgia",
+     "BYU",
+     "38-17",
+     84
+    ],
+    [
+     "QF-ROSE",
+     "Wake Forest",
+     "Texas",
+     "31-24",
+     60
+    ],
+    [
+     "SF-ORANGE",
+     "Georgia",
+     "Wake Forest",
+     "34-24",
+     72
+    ],
+    [
+     "SF-SUGAR",
+     "Notre Dame",
+     "Utah",
+     "27-24",
+     53
+    ],
+    [
+     "FINAL",
+     "Georgia",
+     "Notre Dame",
+     "31-20",
+     68
+    ]
+   ],
+   "champion": "Georgia",
+   "upsets": [
+    "SF-SUGAR"
+   ]
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "provider": "kie",
+   "try": 3,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.01415,
+   "seconds": 21.4,
+   "input_tokens": 44748,
+   "output_tokens": 3877,
+   "games": [
+    [
+     "R1-8v9",
+     "BYU",
+     "Indiana",
+     "27-24",
+     55
+    ],
+    [
+     "R1-6v11",
+     "Tennessee",
+     "Iowa",
+     "24-17",
+     66
+    ],
+    [
+     "R1-5v12",
+     "Texas",
+     "Alabama",
+     "31-24",
+     65
+    ],
+    [
+     "R1-7v10",
+     "Miami",
+     "Texas Tech",
+     "38-31",
+     64
+    ],
+    [
+     "QF-FIESTA",
+     "Utah",
+     "Miami",
+     "34-30",
+     60
+    ],
+    [
+     "QF-COTTON",
+     "Notre Dame",
+     "Tennessee",
+     "31-20",
+     68
+    ],
+    [
+     "QF-PEACH",
+     "Georgia",
+     "BYU",
+     "38-17",
+     82
+    ],
+    [
+     "QF-ROSE",
+     "Wake Forest",
+     "Texas",
+     "31-27",
+     56
+    ],
+    [
+     "SF-ORANGE",
+     "Georgia",
+     "Wake Forest",
+     "35-24",
+     72
+    ],
+    [
+     "SF-SUGAR",
+     "Notre Dame",
+     "Utah",
+     "28-24",
+     57
+    ],
+    [
+     "FINAL",
+     "Georgia",
+     "Notre Dame",
+     "31-24",
+     62
+    ]
+   ],
+   "champion": "Georgia",
+   "upsets": [
+    "SF-SUGAR"
+   ]
+  }
+ ],
+ "replacement": "Alabama",
+ "replaced": "Boise State"
+}
