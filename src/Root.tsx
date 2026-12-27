@@ -67,6 +67,8 @@ import { Lincoln, LINCOLN_FRAMES } from "./videos/lincoln/Lincoln";
 import { Plymouth, PLYMOUTH_FRAMES } from "./videos/plymouth/Plymouth";
 import { Libertybell, LIBERTYBELL_FRAMES } from "./videos/libertybell/Libertybell";
 import { Monument, MONUMENT_FRAMES } from "./videos/monument/Monument";
+import { Starflag, STARFLAG_FRAMES } from "./videos/starflag/Starflag";
+import { Barcode, BARCODE_FRAMES } from "./videos/barcode/Barcode";
 import { Vernal, VERNAL_FRAMES } from "./videos/vernal/Vernal";
 import { Virginia, VIRGINIA_FRAMES } from "./videos/virginia/Virginia";
 import { Norad, NORAD_FRAMES } from "./videos/norad/Norad";
@@ -218,6 +220,8 @@ const LincolnPadded = padded(Lincoln);
 const PlymouthPadded = padded(Plymouth);
 const LibertybellPadded = padded(Libertybell);
 const MonumentPadded = padded(Monument);
+const StarflagPadded = padded(Starflag);
+const BarcodePadded = padded(Barcode);
 const VernalPadded = padded(Vernal);
 const VirginiaPadded = padded(Virginia);
 const NoradPadded = padded(Norad);
@@ -428,6 +432,10 @@ export const Root: React.FC = () => (<>
   <Composition id="LibertybellPadded" component={LibertybellPadded} durationInFrames={LIBERTYBELL_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Monument" component={Monument} durationInFrames={MONUMENT_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="MonumentPadded" component={MonumentPadded} durationInFrames={MONUMENT_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Starflag" component={Starflag} durationInFrames={STARFLAG_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="StarflagPadded" component={StarflagPadded} durationInFrames={STARFLAG_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Barcode" component={Barcode} durationInFrames={BARCODE_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="BarcodePadded" component={BarcodePadded} durationInFrames={BARCODE_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Vernal" component={Vernal} durationInFrames={VERNAL_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="VernalPadded" component={VernalPadded} durationInFrames={VERNAL_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Virginia" component={Virginia} durationInFrames={VIRGINIA_FRAMES} fps={30} width={1080} height={1920} />
