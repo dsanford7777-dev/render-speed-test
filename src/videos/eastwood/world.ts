@@ -70,10 +70,12 @@ export const OUT: Record<string, Who> = {
   // the man on the beach at the end: a brown work shirt and khakis, bare brown hair
   local: who(H({ jacket: "#8a5e38", pants: "#a89868", boots: "#4a3a2a", hat: "hair", hair: "#4a3020", browCol: "#4a3020", skin: "#d8a47a", buttons: "#6a4428", sleeve: "#8a5e38", shirt: "#8a5e38" }) as Outfit, 9113, "local"),
   // ---- eastwood ----
-  // Eastwood at 86 (2016, directing Sully): white hair, a dark navy jacket over a grey shirt (same face seed)
-  eastwoodOld: who(H({ jacket: "#2e3646", pants: "#4a4c52", boots: "#2a2420", hat: "hair", hair: "#e4e2dc", browCol: "#c8c6c0", skin: "#e8bc96", buttons: "#2e3646", sleeve: "#2e3646", shirt: "#8a8e96" }) as Outfit, 9202, "eastwoodOld"),
+  // Eastwood at 86 (2016, directing Sully): mid-grey hair, a maroon director's jacket over a cream shirt (same face seed)
+  eastwoodOld: who(H({ jacket: "#7a2e36", pants: "#3e4046", boots: "#2a2420", hat: "hair", hair: "#8e8a86", browCol: "#7a7672", skin: "#e8bc96", buttons: "#5e222a", sleeve: "#7a2e36", shirt: "#e8dcc0" }) as Outfit, 9202, "eastwoodOld"),
   // Eastwood the swimming instructor at Fort Ord: a white T-shirt, olive trousers, his olive cap
   eastwoodT: who({ jacket: "#f2f0e8", pants: "#5e6240", boots: "#3a2a1e", hat: "cap", cap: "#5e6240", skin: "#efc6a2", hair: "#8a6a42", buttons: "#f2f0e8", sleeve: "#f2f0e8", shirt: "#f2f0e8" } as Outfit, 9202, "eastwoodT"),
+  // Eastwood soaked from the sea (the walk into the RCA station): the same uniform darkened by water, his cap gone, hair plastered
+  eastwoodW: who(H({ jacket: "#3a4030", pants: "#343a2c", boots: "#1e1812", hat: "hair", hair: "#3a2c1c", browCol: "#3a2c1c", skin: "#e4bc9e", buttons: "#2c3024", sleeve: "#3a4030", shirt: "#3a4030" }) as Outfit, 9202, "eastwoodW"),
   // Earl Foster, the RCA radio operator: a tan cardigan over a white shirt, grey-brown hair, glasses
   foster: who(H({ jacket: "#b89a6a", pants: "#4a4440", boots: "#2a2420", hat: "hair", hair: "#6a5a4a", browCol: "#4a3e30", skin: "#e8bc96", buttons: "#8a6e4a", sleeve: "#b89a6a", shirt: "#f4f2ea", glasses: true }) as Outfit, 9301, "foster"),
   // a Coast Guard lifeboat man (1951): dark blue jacket and trousers, a white cap

@@ -225,9 +225,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // They paddled together toward shore, until the breakers split them up.: from the beach looking out: the two rafts come in side
   // by side, then drift apart, a line of breaking foam rising between them
   split: (s, f) => { const t = f - s.a, u = smooth(u01(s, f)), cam = move({ pos: Co(0, 1.7, -1.2), look: Co(0, 0.6, 12) }, { pos: Co(0, 1.7, -0.8), look: Co(0, 0.6, 12) }, f, s.a, s.b);
-    const r1 = Co(0.7 + 1.1 * u, 0, 9.6 - 0.008 * t), r2 = Co(-0.5 - 0.9 * u, 0, 10.0 - 0.008 * t), a = rafter("eastwood", r1, cam), b = rafter("andH", r2, cam);
-    return { light: "coastF", dof: 0.02, focus: r1, cam,
-      people: [a.person, b.person], fg: [{ kind: "raft", p: r1, yaw: 0.3 }, { kind: "raft", p: r2, yaw: -0.3 }, a.paddle, b.paddle, ...foam([[0, 7.6 + 2 * (1 - u)], [0.3, 11.5], [-3.5, 5.5], [3.8, 6.2]], 2.2 + 1.6 * u)],
+    const r1 = Co(1.15 + 0.5 * u, 0, 9.6 - 0.008 * t), r2 = Co(-1.05 - 0.45 * u, 0, 10.0 - 0.008 * t), a = rafter("eastwood", r1, cam), b = rafter("andH", r2, cam);
+    const up = smooth((f - s.a) / 45), B0 = Co(0, -0.05, 10.4 - 0.9 * u);
+    return { light: "coastF", flatSun: true, calm: true, dof: 0.012, focus: r1, cam,
+      people: [a.person, b.person], fg: [{ kind: "raft", p: r1, yaw: 0.3 }, { kind: "raft", p: r2, yaw: -0.3 }, a.paddle, b.paddle,
+        { kind: "breaker", p: B0, yaw: 0.06, w: 2.6, s: 0.55 + 0.5 * up }, { kind: "spray", p: add(B0, 0, 0.35 + 0.5 * up, 0), w: 1.3, s: 0.5 + 0.5 * up },
+        { kind: "breaker", p: Co(-2.5, -0.1, 19), yaw: -0.05, w: 9, s: 0.8 }, { kind: "breaker", p: Co(6.5, -0.1, 24), yaw: 0.08, w: 8, s: 0.9 },
+        ...foam([[0, 7.6 + 2 * (1 - u)], [-3.5, 5.5], [3.8, 6.2]], 2.2 + 1.6 * u)],
       subjects: [["Eastwood", add(r1, 0, 1.0, 0), 0.2], ["the pilot", add(r2, 0, 1.0, 0), 0.2]] }; },
   // The surf threw Eastwood out of his raft.: low over the water, close: the soldier in the surf up to his chest, arms up, his raft
   // flipped over beside him, foam all round
@@ -237,21 +241,34 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("eastwood", E, "shock", 0, { low: true, onBoard: true, heading: PI, wave: 1 })],
       fg: [{ kind: "raft", p: Co(-1.0, 0.12, 10.6), yaw: 0.5, roll: 2.7 }, { kind: "ring", p: [E[0], 0, E[2]] as V3, w: 2.2 }, ...foam([[1.6, 9.0], [-2.2, 11.6], [0.4, 12.6]], 1.6)],
       subjects: [["Eastwood", head(E), 0.2]] }; },
-  // Every time he got close, it dragged him back out.: from the wet sand: the soldier struggles in the breakers a few metres out,
-  // the white water pulling him back
-  back: (s, f) => { const t = f - s.a, E = Co(0.6, -0.78, 6.6 + 0.012 * t);
-    const cam = move({ pos: Co(-0.4, 1.3, 1.6), look: Co(0.5, 0.25, 8) }, { pos: Co(-0.4, 1.3, 1.9), look: Co(0.5, 0.25, 8) }, f, s.a, s.b);
-    return { light: "coastF", dof: 0.02, focus: head(E), cam,
-      people: [P("eastwood", E, "pained", 0, { low: true, onBoard: true, heading: PI, wave: 1 })],
-      fg: [{ kind: "ring", p: [E[0], 0, E[2]] as V3, w: 2.0 }, ...foam([[0.4, 4.6], [-1.8, 5.2], [2.2, 5.0], [0.2, 9.5]], 2.4)],
+  // reaching for the rocks and sand on screen right while a curling breaker on the left drags him back out to sea
+  back: (s, f) => { const t = f - s.a, u = smooth(u01(s, f)), D: V3 = [-0.75, 0, -0.66], R: V3 = [0.66, 0, -0.75];
+    const E0 = Co(0, -0.78, 4.0), E = add(E0, -R[0] * 0.45 * u, 0, -R[2] * 0.45 * u);
+    const at = (r: number, d: number, y: number): V3 => [E0[0] + R[0] * r + D[0] * d, y, E0[2] + R[2] * r + D[2] * d];
+    const cam = move({ pos: at(0, -5.6, 1.55), look: at(-0.1, 0, 0.45) }, { pos: at(0, -5.4, 1.55), look: at(-0.1, 0, 0.45) }, f, s.a, s.b);
+    const hand = add(E, R[0] * 0.86, 1.2 + 0.03 * Math.sin(t * 0.35), R[2] * 0.86), wy = Math.atan2(-R[0], -R[2]) + 0.45;
+    return { light: "coastF", flatSun: true, dof: 0.006, focus: head(E), cam,
+      people: [P("eastwood", E, "nervous", 0, { low: true, onBoard: true, heading: yawTo(E, cam), hw: [hand], tilt: -0.3 - 0.03 * Math.sin(t * 0.3) })],
+      fg: [{ kind: "beach", p: Co(0, 0, 0) }, { kind: "breaker", p: at(-1.7 + 0.3 * u, 0.9, -0.05), yaw: wy, w: 3.2, s: 1.15 },
+        { kind: "rocks", p: at(1.35, 3.0, -0.1), w: 1, s: 1.15 }, { kind: "rocks", p: at(-0.7, 6.0, 0.0), w: 3, s: 0.9 },
+        { kind: "spray", p: at(1.1, 2.4, 0.0), w: 1.6 }, { kind: "spray", p: add(E, -R[0] * 0.55, 0.78, -R[2] * 0.55), w: 0.8, s: 0.9 + 0.1 * Math.sin(t * 0.5) },
+        { kind: "ring", p: [E[0], 0, E[2]] as V3, w: 1.3 }, ...foam([[-1.0, 1.2], [-4.0, 0.6], [1.6, 0.8]], 2.6), ...foam([[1.9 + 0.3 * u, 5.4], [3.0 + 0.3 * u, 4.1]], 2.2)],
       subjects: [["Eastwood", head(E), 0.2]] }; },
-  // He dragged himself ashore and stumbled into an RCA radio station.: night on the dunes: soaked, he stumbles along toward the
-  // lit door of a long low radio station, its masts going up into the dark (pill RCA RADIO STATION / POINT REYES)
-  ashore: (s, f) => { const t = f - s.a, E = CG(2.9 - 0.018 * t, -24.6), st = Co(0, 0.9, -30);
-    const cam = move({ pos: Co(2.6, 2.3, -15.6), look: Co(1.7, 1.9, -27) }, { pos: Co(2.5, 2.3, -16.0), look: Co(1.6, 1.9, -27) }, f, s.a, s.b);
-    return { light: "coastN", flatSun: true, dof: 0.01, focus: head(E), cam,
-      people: [P("eastwood", E, "weary", 0, { side: { phase: ph(f, 0.045), mirror: true, stride: 0.7 } })],
-      fg: [{ kind: "station", p: st, yaw: PI }],
+  // He dragged himself ashore and stumbled into an RCA radio station.: night at the station's lit door: soaked dark and dripping, he
+  // staggers up onto the step from the right, catches the door frame with one hand and hangs on it, slumped
+  // (pill RCA RADIO STATION / POINT REYES)
+  ashore: (s, f) => { const t = f - s.a, arrive = 56, k = clamp01(t / arrive), st = Co(0, 0.9, -30);
+    const x = 1.75 - 0.75 * k, z = -26.55 - 0.2 * k, y = x > 0.95 + 0.1 ? coastY(x, z) + (1.1 - coastY(x, z)) * clamp01((1.25 - x) / 0.2) : 1.1, E = Co(x, y, z), here = k >= 1;
+    const sway = here ? 0.03 * Math.sin(t * 0.14) : 0.09 * Math.sin(t * 0.3);
+    const cam = move({ pos: Co(1.25, 2.35, -20.3), look: Co(0.62, 2.22, -27), fov: 41 }, { pos: Co(1.2, 2.32, -20.6), look: Co(0.6, 2.22, -27), fov: 41 }, f, s.a, s.b);
+    const jamb = Co(0.6, 2.2 + 0.01 * Math.sin(t * 0.14), -26.86);
+    const side = here ? { phase: 0, mirror: true, stand: true, carry: jamb } : { phase: ph(f, 0.04), mirror: true, stride: 0.6 };
+    // water running off him: drops falling from his chin, hands and jacket hem, and a few left on the step behind him
+    const drops = Array.from({ length: 11 }, (_, i) => { const c = ((t * (0.045 + 0.004 * (i % 4)) + i * 0.618) % 1), top = 1.55 - 0.75 * ((i * 0.37) % 1), ox = ((i * 0.53) % 1) * 0.34 - 0.17;
+      return { kind: "drop", p: add(E, ox + (i % 2 ? 0.08 : -0.02), Math.max(0.04, top * (1 - c * c)), 0.12), s: 0.7 }; });
+    return { light: "coastN", flatSun: true, dof: 0.008, focus: head(E), cam,
+      people: [P("eastwoodW", E, "weary", 0, { tilt: (here ? 0.15 : 0.1) + sway, side })],
+      fg: [{ kind: "station", p: st, yaw: PI }, ...drops, { kind: "spill", p: Co(0, 0, -26.1), w: 3.4 }, { kind: "oats", p: Co(1.5, coastY(1.5, -24.3) - 0.05, -24.3), w: 0.5, s: 0.45 }, { kind: "oats", p: Co(0.05, coastY(0.05, -24.3) - 0.05, -24.3), w: 0.6, s: 0.5 }],
       subjects: [["Eastwood", head(E), 0.25], ["the door", add(st, 0, 1.1, 3.0), 0.4]] }; },
   // The operator said the soaked soldier was dazed and could hardly speak.: inside the station by lamplight: the operator in his
   // cardigan stands at his radio set, one hand on it, looking at the soaked young soldier, who stands heavy-eyed by the desk
@@ -297,13 +314,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("eastwoodT", E, "smile", 0, { heading: PI, y0: 0.3 })],
       fg: [{ kind: "pool", p: POOL, yaw: 0, w: 25 }],
       subjects: [["Eastwood", head(E), 0.25], ["the pool", add(POOL, 0, 0.2, -4), 2]] }; },
-  // 65 years later, he directed a film about a pilot landing a jet on a river.: today on the shore: Eastwood, white-haired, stands by a
-  // movie camera on its tripod; out on the water an airliner floats on its belly (pill SULLY / 2016)
-  sully: (s, f) => { const E = CG(0.2, -2.2), mc = CG(1.25, -1.8);
-    const cam = move({ pos: [E[0] + 0.3, E[1] + 2.7, E[2] - 5.2], look: [E[0] + 0.5, E[1] + 0.2, E[2] + 6] }, { pos: [E[0] + 0.3, E[1] + 2.7, E[2] - 4.9], look: [E[0] + 0.5, E[1] + 0.2, E[2] + 6] }, f, s.a, s.b);
+  // jacket, holds a film clapper slate by his movie camera and director's chair; out on the water an airliner floats on its belly
+  // (pill SULLY / 2016)
+  sully: (s, f) => { const E = CG(0.2, -2.2), mc = CG(1.15, -1.7), ch = CG(-0.36, -1.3);
+    const cam = move({ pos: [E[0] + 0.3, E[1] + 2.5, E[2] - 5.0], look: [E[0] + 0.5, E[1] - 0.55, E[2] + 6] }, { pos: [E[0] + 0.3, E[1] + 2.5, E[2] - 4.75], look: [E[0] + 0.5, E[1] - 0.55, E[2] + 6] }, f, s.a, s.b);
+    const sl = add(E, -0.02, 0.84, -0.2), L = add(sl, 0.23, -0.04, -0.01), Rr = add(sl, -0.23, -0.04, -0.01);
     return { light: "today", flatSun: true, calm: true, dof: 0.006, focus: head(E), cam,
-      people: [P("eastwoodOld", E, "smile", 0.3, { heading: PI - 0.2 })],
-      fg: [{ kind: "mcam", p: mc, yaw: PI }, { kind: "airliner", p: Co(-6, 0, 165), yaw: PI / 2 + 0.35 }],
+      people: [P("eastwoodOld", E, "smile", 0.3, { heading: PI, hw: [L, Rr] })], grips: [L, Rr],
+      fg: [{ kind: "mcam", p: mc, yaw: PI }, { kind: "slate", p: sl }, { kind: "dchair", p: ch, yaw: -0.3 }, ...[[1.05, -3.7, 0.5], [-0.35, -3.5, 0.45], [0.45, -4.0, 0.35]].map(([x, z, k]) => ({ kind: "oats", p: CG(x, z), w: 0.8, s: k })), { kind: "airliner", p: Co(-6, 0, 165), yaw: PI / 2 + 0.35 }],
       wholes: [["the airliner", Co(-25, -1, 152), Co(13, 10, 178)]],
       subjects: [["Eastwood", head(E), 0.25], ["the airliner", Co(-6, 2.5, 165), 6]] }; },
   // As for his pilot... 16 months later, he vanished on a night mission in the Korean War.: night over the sea: a Skyraider flies away

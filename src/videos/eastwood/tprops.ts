@@ -9,9 +9,9 @@ import { buildProp as lnProp, FgKind as LnKind } from "../lincoln/props";
 import { buildB47, buildF86, buildMk15, buildChute, buildWingOut, buildMask, buildLaunch, buildSkiff, buildSkyraider, buildCarrier, buildRaft, buildAirliner } from "./jets";
 import { dialTex, jarTex, boardTex, plaqueTex } from "./tpaint";
 
-export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "b47x" | "elights" | "b47dx" | "wingout" | "omask" | "debris" | "scrap" | "oats" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "geiger" | "shovel" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "inkwell" | "boatwake" | "odesk" | "flag" | "typer" | "depth" | "plaque" | "adfly" | "adstop" | "adpark" | "adrun" | "carrier" | "raft" | "elevator" | "farm" | "courts" | "mcam" | "dchair" | "wreath" | "blanket" | "paddle" | "wands" | "adbent" | "airliner" | "station" | "radio" | "pool" | "o2mask" | "lifeboat";
+export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "b47x" | "elights" | "b47dx" | "wingout" | "omask" | "debris" | "scrap" | "oats" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "geiger" | "shovel" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "inkwell" | "boatwake" | "odesk" | "flag" | "typer" | "depth" | "plaque" | "adfly" | "adstop" | "adpark" | "adrun" | "carrier" | "raft" | "elevator" | "farm" | "courts" | "mcam" | "dchair" | "wreath" | "blanket" | "paddle" | "wands" | "adbent" | "airliner" | "station" | "radio" | "pool" | "o2mask" | "lifeboat" | "rocks" | "breaker" | "spray" | "drop" | "slate" | "beach" | "spill";
 export type FgKind = TyKind | LnKind;
-const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "b47x", "elights", "b47dx", "wingout", "omask", "debris", "scrap", "oats", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "geiger", "shovel", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "inkwell", "boatwake", "odesk", "flag", "typer", "depth", "plaque", "adfly", "adstop", "adpark", "adrun", "carrier", "raft", "elevator", "farm", "courts", "mcam", "dchair", "wreath", "blanket", "paddle", "wands", "adbent", "airliner", "station", "radio", "pool", "o2mask", "lifeboat"]);
+const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "b47x", "elights", "b47dx", "wingout", "omask", "debris", "scrap", "oats", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "geiger", "shovel", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "inkwell", "boatwake", "odesk", "flag", "typer", "depth", "plaque", "adfly", "adstop", "adpark", "adrun", "carrier", "raft", "elevator", "farm", "courts", "mcam", "dchair", "wreath", "blanket", "paddle", "wands", "adbent", "airliner", "station", "radio", "pool", "o2mask", "lifeboat", "rocks", "breaker", "spray", "drop", "slate", "beach", "spill"]);
 
 const soft = (key: string, inner: string, outer: string) => ctex(key, 128, 128, (g) => { g.clearRect(0, 0, 128, 128); const gr = g.createRadialGradient(64, 64, 6, 64, 64, 64); gr.addColorStop(0, inner); gr.addColorStop(1, outer); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
 /** a foam ring: a soft broken white band (noise breaks, never dashes round the angle) */
@@ -263,5 +263,58 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     b.add(new THREE.TubeGeometry(cv, 32, 0.018, 8, false), M("ewHose", "#2e3430"));
     for (let k = 1; k < 22; k++) { const u = k / 22, p = cv.getPointAt(u), tg = cv.getTangentAt(u); const ring = new THREE.TorusGeometry(0.02, 0.006, 6, 12); ring.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), tg)); ring.translate(p.x, p.y, p.z); b.add(ring, M("ewHoseR", "#596058")); }
     b.add(new THREE.BoxGeometry(0.06, 0.06, 0.04).translate(0.13, 0.18, 0), M("ewFit", "#9aa0a8")); }
+  if (kind === "rocks") { // a heap of wet shore boulders (origin at the waterline under the biggest): lumpy, flat-faceted, two browns
+    let r = 41 + 13 * (w0 || 1); const rnd = () => { r = (r * 16807) % 2147483647; return r / 2147483647; };
+    const spots: [number, number, number][] = [[0, 0, 0.75], [-0.95, 0.25, 0.5], [0.85, -0.2, 0.55], [0.3, 0.75, 0.38], [-0.45, -0.6, 0.34], [1.5, 0.35, 0.3]];
+    spots.forEach(([x, z, sz], i) => { const geo = new THREE.IcosahedronGeometry(sz, 1), pos = geo.attributes.position, k = new Map<string, number>();
+      for (let j = 0; j < pos.count; j++) { const key = [pos.getX(j), pos.getY(j), pos.getZ(j)].map((v) => v.toFixed(3)).join(); if (!k.has(key)) k.set(key, 0.75 + rnd() * 0.5); const m = k.get(key)!; pos.setXYZ(j, pos.getX(j) * m, pos.getY(j) * m * 0.85, pos.getZ(j) * m); }
+      geo.computeVertexNormals(); geo.translate(x, sz * 0.3, z); b.add(geo, M(i % 2 ? "ewRockD" : "ewRock", i % 2 ? "#3e3a34" : "#585046")); }); }
+  if (kind === "breaker") { // a curling breaking wave (w = crest length along local x, about 1 m high, curling toward local -z):
+    // teal face, white foam along the crest and the falling lip, tapering to nothing at both ends, spray thrown off the top
+    const L = w0 || 3, sec: [number, number, number][] = [[1.3, -0.1, 0], [0.75, 0.28, 0.1], [0.38, 0.72, 0.25], [0.08, 0.98, 0.75], [-0.25, 1.0, 1], [-0.52, 0.82, 1], [-0.58, 0.56, 1], [-0.36, 0.66, 0.55], [-0.14, 0.56, 0.15], [-0.14, 0.28, 0.05], [-0.36, 0.08, 0.45], [-0.8, -0.1, 0.9]];
+    const N = 48, M2 = sec.length, pos: number[] = [], col: number[] = [], idx: number[] = [], deep = new THREE.Color("#1d4a58"), mid = new THREE.Color("#3f7a82"), white = new THREE.Color("#f4f8f8"), c = new THREE.Color();
+    for (let i = 0; i <= N; i++) { const u = i / N, x = (u - 0.5) * L, k = Math.pow(Math.max(0, Math.sin(u * Math.PI)), 0.45) * (0.9 + 0.1 * Math.sin(u * 23));
+      sec.forEach(([z, y, fm], j) => { const n = Math.sin(i * 1.9 + j * 2.7) * Math.sin(i * 0.7 - j * 1.3);
+        pos.push(x, y * k, z * k); c.copy(deep).lerp(mid, Math.max(0, Math.min(1, y))).lerp(white, Math.max(0, Math.min(1, fm + 0.45 * n - 0.1))); col.push(c.r, c.g, c.b); }); }
+    for (let i = 0; i < N; i++) for (let j = 0; j < M2 - 1; j++) { const a = i * M2 + j, d = a + M2; idx.push(a, d, a + 1, a + 1, d, d + 1); }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); geo.setIndex(idx);
+    g.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide })));
+    const tex = soft("ewFoamPuff", "rgba(250,253,253,0.95)", "rgba(250,253,253,0)"); let r = 19; const rnd = () => { r = (r * 16807) % 2147483647; return r / 2147483647; };
+    for (let i = 0; i < Math.round(26 * L); i++) { const u = 0.08 + 0.84 * rnd(), k = Math.pow(Math.sin(u * Math.PI), 0.45), top = i % 3 !== 0, sz = top ? 0.05 + rnd() * 0.12 : 0.14 + rnd() * 0.2;
+      const s = new THREE.Mesh(new THREE.PlaneGeometry(sz, sz), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+      s.position.set((u - 0.5) * L, (top ? 0.85 + rnd() * 0.45 : 0.02 + rnd() * 0.12) * k, (top ? -0.55 + rnd() * 0.5 : -0.95 + rnd() * 0.4) * k); (s as unknown as { bill: boolean }).bill = true; g.add(s); }
+    g.traverse((o) => o.layers.set(NOINK)); return g; }
+  if (kind === "spray") { // a burst of white water (w = its width): soft drops thrown up from the origin
+    const W = w0 || 1.4, tex = soft("ewSprayPuff", "rgba(250,253,253,0.95)", "rgba(250,253,253,0)"); let r = 77; const rnd = () => { r = (r * 16807) % 2147483647; return r / 2147483647; };
+    for (let i = 0; i < 46; i++) { const x = (rnd() - 0.5) * W, h = rnd() * (1 - Math.abs(x) / W) * W * 0.6, sz = 0.06 + rnd() * 0.18 * (1 - h / W);
+      const s = new THREE.Mesh(new THREE.PlaneGeometry(sz, sz * 1.3), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false })); s.position.set(x, h + 0.05, (rnd() - 0.5) * 0.3); (s as unknown as { bill: boolean }).bill = true; g.add(s); }
+    g.traverse((o) => o.layers.set(NOINK)); return g; }
+  if (kind === "drop") { // one falling water drop (origin at its middle): a pale blue teardrop streak
+    const m = new THREE.MeshBasicMaterial({ color: "#a8d8ff" }); const s = new THREE.SphereGeometry(0.022, 8, 8).scale(1, 2.3, 1), t = new THREE.ConeGeometry(0.016, 0.07, 8).translate(0, 0.07, 0);
+    b.add(s, m); b.add(t, m); b.build(g, false); g.traverse((o) => o.layers.set(NOINK)); return g; }
+  if (kind === "beach") { // the pale sand beach over the coast's own ground (origin on the waterline, z = 0), a white surf line along its edge
+    const edge = (x: number) => 0.45 * Math.sin(x * 0.7) + 0.25 * Math.sin(x * 1.9);
+    const strip = (z0: (x: number) => number, z1: (x: number) => number, lift: number, mat: THREE.Material) => { const N = 200, Mz = 14, pos: number[] = [], idx: number[] = [];
+      for (let i = 0; i <= N; i++) { const x = -50 + i * 0.5; for (let j = 0; j <= Mz; j++) { const z = z0(x) + ((z1(x) - z0(x)) * j) / Mz; pos.push(x, Math.max(0.01, -z * 0.035) + lift, z); } }
+      for (let i = 0; i < N; i++) for (let j = 0; j < Mz; j++) { const a = i * (Mz + 1) + j, d = a + Mz + 1; idx.push(a, a + 1, d, a + 1, d + 1, d); }
+      const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx);
+      const m = new THREE.Mesh(geo, mat); m.layers.set(NOINK); g.add(m); };
+    const flat = (col: string) => new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide });
+    strip((x) => edge(x), () => -28, 0.02, flat("#dcc896")); strip((x) => edge(x), (x) => edge(x) - 1.1, 0.04, flat("#b09a70")); strip((x) => edge(x) + 0.45, (x) => edge(x) - 0.12, 0.06, flat("#f4f8f8"));
+    g.traverse((o) => o.layers.set(NOINK)); return g; }
+  if (kind === "spill") { // warm lamplight spilling from an open door onto the ground (origin at the door's foot; w = its reach toward +z)
+    const L = w0 || 3, tex = soft("ewSpill", "rgba(255,214,140,0.75)", "rgba(255,214,140,0)");
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(L * 0.9, L * 1.8), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2 + 0.035; m.position.set(0, 1.02, L * 0.55); g.add(m);
+    g.traverse((o) => o.layers.set(NOINK)); return g; }
+  if (kind === "slate") { // a film clapper slate (origin at its middle, facing -z): a black board with chalk rules (no lettering), a
+    // white frame and the striped clapper stick hinged open along the top
+    const board = ctex("ewSlate", 256, 176, (c) => { c.fillStyle = "#2c323c"; c.fillRect(0, 0, 256, 176); c.strokeStyle = "#f4f2ea"; c.lineWidth = 7; c.strokeRect(6, 6, 244, 164); c.lineWidth = 4;
+      for (const y of [62, 116]) { c.beginPath(); c.moveTo(6, y); c.lineTo(250, y); c.stroke(); } c.beginPath(); c.moveTo(128, 116); c.lineTo(128, 170); c.stroke(); });
+    const stripes = ctex("ewClap", 256, 40, (c) => { c.fillStyle = "#f4f2ea"; c.fillRect(0, 0, 256, 40); c.fillStyle = "#1e2026"; for (let x = -40; x < 256; x += 52) { c.beginPath(); c.moveTo(x, 40); c.lineTo(x + 26, 40); c.lineTo(x + 52, 0); c.lineTo(x + 26, 0); c.fill(); } });
+    const face = (t: THREE.Texture, w: number, h: number) => new THREE.Mesh(new THREE.PlaneGeometry(w, h).rotateY(Math.PI), new THREE.MeshBasicMaterial({ map: t }));
+    const bd = face(board, 0.46, 0.3); g.add(bd);
+    const low = face(stripes, 0.46, 0.06); low.position.set(0, 0.182, 0); g.add(low);
+    const top = new THREE.Group(); const tm = face(stripes, 0.46, 0.06); tm.position.set(-0.23, 0.03, 0); top.add(tm); top.position.set(0.23, 0.215, 0); top.rotation.z = -0.3; g.add(top);
+    return g; }
   b.build(g, true); return g;
 };
