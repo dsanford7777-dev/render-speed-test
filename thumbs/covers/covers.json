@@ -1063,5 +1063,31 @@
     ],
     "strip_y": 1680,
     "strip_h": 215
+  },
+  "Blackout": {
+    "theme": "town",
+    "kicker": "4 AIs • 1 STREET • 30 DAYS",
+    "lines": [
+      [
+        "POWER GRID",
+        "w"
+      ],
+      [
+        "COLLAPSE",
+        "y"
+      ]
+    ],
+    "strip": "WHO OPENS THE DOOR?",
+    "focus": [
+      0.5,
+      0.55
+    ],
+    "zoom": 1.0,
+    "at": [
+      0.5,
+      0.665
+    ],
+    "strip_y": 1680,
+    "strip_h": 215
   }
 }
