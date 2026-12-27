@@ -6,12 +6,12 @@ import { M } from "../frozen/fsets";
 import { ctex } from "../bridge/paint";
 import { NOINK } from "../bridge/ink";
 import { buildProp as lnProp, FgKind as LnKind } from "../lincoln/props";
-import { buildB47, buildF86, buildMk15, buildChute, buildWingOut, buildMask, buildLaunch, buildSkiff } from "./jets";
+import { buildB47, buildF86, buildMk15, buildChute, buildWingOut, buildMask, buildLaunch, buildSkiff, buildSkyraider, buildCarrier, buildRaft, buildAirliner } from "./jets";
 import { dialTex, jarTex, boardTex, plaqueTex } from "./tpaint";
 
-export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "b47x" | "elights" | "b47dx" | "wingout" | "omask" | "debris" | "scrap" | "oats" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "geiger" | "shovel" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "inkwell" | "boatwake" | "odesk" | "flag" | "typer" | "depth" | "plaque";
+export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "b47x" | "elights" | "b47dx" | "wingout" | "omask" | "debris" | "scrap" | "oats" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "geiger" | "shovel" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "inkwell" | "boatwake" | "odesk" | "flag" | "typer" | "depth" | "plaque" | "adfly" | "adstop" | "adpark" | "adrun" | "carrier" | "raft" | "elevator" | "farm" | "courts" | "mcam" | "dchair" | "wreath" | "blanket" | "paddle" | "wands" | "adbent" | "airliner" | "station" | "radio" | "pool" | "o2mask" | "lifeboat";
 export type FgKind = TyKind | LnKind;
-const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "b47x", "elights", "b47dx", "wingout", "omask", "debris", "scrap", "oats", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "geiger", "shovel", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "inkwell", "boatwake", "odesk", "flag", "typer", "depth", "plaque"]);
+const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "b47x", "elights", "b47dx", "wingout", "omask", "debris", "scrap", "oats", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "geiger", "shovel", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "inkwell", "boatwake", "odesk", "flag", "typer", "depth", "plaque", "adfly", "adstop", "adpark", "adrun", "carrier", "raft", "elevator", "farm", "courts", "mcam", "dchair", "wreath", "blanket", "paddle", "wands", "adbent", "airliner", "station", "radio", "pool", "o2mask", "lifeboat"]);
 
 const soft = (key: string, inner: string, outer: string) => ctex(key, 128, 128, (g) => { g.clearRect(0, 0, 128, 128); const gr = g.createRadialGradient(64, 64, 6, 64, 64, 64); gr.addColorStop(0, inner); gr.addColorStop(1, outer); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
 /** a foam ring: a soft broken white band (noise breaks, never dashes round the angle) */
@@ -170,5 +170,90 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
   if (kind === "inkwell") { // a desk inkwell (origin on the desk): a squat blue glass pot with a short neck, a brass lid and a pen standing in it
     b.add(new THREE.CylinderGeometry(0.045, 0.05, 0.05, 14).translate(0, 0.025, 0), M("tyInkG", "#243a78")); b.add(new THREE.CylinderGeometry(0.022, 0.03, 0.02, 12).translate(0, 0.06, 0), M("tyInkN", "#1a2a5a"));
     b.add(new THREE.CylinderGeometry(0.026, 0.026, 0.01, 12).translate(0, 0.075, 0), M("tyPenG", "#d8b04a")); b.add(new THREE.CylinderGeometry(0.006, 0.004, 0.2, 8).rotateZ(0.25).translate(0.02, 0.15, 0), dk); }
+
+  // ---- the anderson Short ----
+  if (kind === "adfly" || kind === "adstop" || kind === "adpark" || kind === "adrun" || kind === "adbent") { const a = buildSkyraider(kind === "adfly" || kind === "adrun" ? "spin" : kind === "adbent" ? "bent" : "stop", kind === "adpark" || kind === "adrun"); g.add(a.group); (g as unknown as { ad: typeof a }).ad = a; return g; }
+  if (kind === "carrier") { g.add(buildCarrier()); return g; }
+  if (kind === "raft") { g.add(buildRaft()); return g; }
+  if (kind === "elevator") { // a prairie grain elevator: a tall pale timber house with a gabled head house on top, a lean-to at its foot
+    const wall = M("adElev", "#c8c0ae"), roof = M("adElevR", "#6a6a6e"), trim = M("adElevT", "#8a3a2e");
+    b.add(new THREE.BoxGeometry(7, 20, 7).translate(0, 10, 0), wall); b.add(new THREE.BoxGeometry(4, 5, 4).translate(0, 22.5, 0), wall);
+    const gab = (w: number, d: number, y: number) => { const sh = new THREE.Shape([new THREE.Vector2(-w / 2 - 0.3, 0), new THREE.Vector2(w / 2 + 0.3, 0), new THREE.Vector2(0, w * 0.45)]); const ge = new THREE.ExtrudeGeometry(sh, { depth: d + 0.6, bevelEnabled: false }); ge.translate(0, y, -d / 2 - 0.3); return ge; };
+    b.add(gab(4, 4, 25), roof); b.add(new THREE.BoxGeometry(7.2, 0.5, 7.2).translate(0, 20.1, 0), trim);
+    b.add(new THREE.BoxGeometry(5, 5, 6).translate(-6, 2.5, 0), wall); b.add(gab(5, 6, 5).rotateY(0).translate(-6, 0, 0), roof);
+    b.add(new THREE.BoxGeometry(2.4, 3.2, 0.1).translate(0, 1.6, -3.55), M("adElevD", "#6e5a44")); }
+  if (kind === "farm") { // a small white prairie farmhouse: walls, a pitched dark roof, a porch, windows with sashes (w = 1 lights the windows at dusk)
+    const wall = M("adFarm", "#ece6d8"), roof = M("adFarmR", "#4a4440"), win = w0 === 1 ? new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.7, 0.9) }) : M("adFarmW", "#6e8aa2");
+    b.add(new THREE.BoxGeometry(8, 4.6, 6).translate(0, 2.3, 0), wall);
+    { const sh = new THREE.Shape([new THREE.Vector2(-4.4, 0), new THREE.Vector2(4.4, 0), new THREE.Vector2(0, 3.0)]); const ge = new THREE.ExtrudeGeometry(sh, { depth: 6.8, bevelEnabled: false }); ge.translate(0, 4.6, -3.4); b.add(ge, roof); }
+    for (const x of [-2.4, 2.4]) { b.add(new THREE.BoxGeometry(1.1, 1.5, 0.08).translate(x, 2.6, -3.03), win); b.add(new THREE.BoxGeometry(1.25, 0.1, 0.1).translate(x, 2.6, -3.06), M("adSash", "#f8f6f0")); b.add(new THREE.BoxGeometry(0.1, 1.6, 0.1).translate(x, 2.6, -3.06), M("adSash", "#f8f6f0")); }
+    b.add(new THREE.BoxGeometry(1.0, 2.2, 0.08).translate(0, 1.1, -3.03), M("adDoor", "#7a4a2e")); b.add(new THREE.SphereGeometry(0.05, 8, 6).translate(0.35, 1.05, -3.1), M("adKnob", "#d8b04a"));
+    b.add(new THREE.BoxGeometry(8.4, 0.2, 2.2).translate(0, 0.3, -4.1), M("adPorch", "#a89a80")); b.add(new THREE.BoxGeometry(8.6, 0.15, 2.4).translate(0, 2.9, -4.2), roof);
+    for (const x of [-4.0, -1.2, 1.2, 4.0]) b.add(new THREE.CylinderGeometry(0.08, 0.08, 2.6, 8).translate(x, 1.6, -5.1), wall); }
+  if (kind === "courts") { // the Courts of the Missing: a long pale marble wall (w = its length) of panels carved with rows of names (fine grey lines,
+    // too small to read), a darker granite base and coping, a lawn strip in front
+    const L = w0 || 14, tex = ctex("adCourts", 1024, 256, (c) => { c.fillStyle = "#ece8e0"; c.fillRect(0, 0, 1024, 256); for (let k = 0; k <= 8; k++) { c.fillStyle = "#c8c2b8"; c.fillRect(k * 128, 0, 3, 256); }
+      let r = 5; const rnd = () => { r = (r * 16807) % 2147483647; return r / 2147483647; };
+      for (let k = 0; k < 8; k++) for (let y = 20; y < 240; y += 9) { const x0 = k * 128 + 12, w = 60 + rnd() * 44; c.fillStyle = "rgba(90,86,80,0.55)"; c.fillRect(x0, y, w, 3); } });
+    b.add(new THREE.BoxGeometry(L, 3.2, 0.5).translate(0, 1.6 + 0.4, 0), lam("adCourtsM", () => ({ map: tex, emissive: new THREE.Color("#3a3834") })));
+    b.add(new THREE.BoxGeometry(L + 0.4, 0.4, 0.8).translate(0, 0.2, 0), M("adGranite", "#6e6a66")); b.add(new THREE.BoxGeometry(L + 0.4, 0.3, 0.8).translate(0, 3.75, 0), M("adGranite", "#6e6a66")); }
+  if (kind === "mcam") { // a 1950s studio movie camera on a wooden tripod: a dark box body, two round film magazines on top, a lens toward local -z
+    const blk = M("adCamB", "#26262a"), wood = M("adTripod", "#8a6a44");
+    for (let k = 0; k < 3; k++) { const a = (k / 3) * Math.PI * 2 + 0.5, leg = new THREE.CylinderGeometry(0.03, 0.03, 1.45, 6); leg.translate(0, -0.72, 0); leg.rotateX(0.32); leg.rotateY(a); leg.translate(0, 1.38, 0); b.add(leg, wood); }
+    b.add(new THREE.BoxGeometry(0.34, 0.32, 0.5).translate(0, 1.56, 0), blk);
+    for (const z of [0.12, -0.18]) b.add(new THREE.CylinderGeometry(0.17, 0.17, 0.1, 18).rotateZ(Math.PI / 2).translate(0, 1.86, z), blk);
+    b.add(new THREE.CylinderGeometry(0.07, 0.08, 0.2, 14).rotateX(Math.PI / 2).translate(0, 1.56, -0.34), M("adLens", "#3a3a40")); b.add(new THREE.CircleGeometry(0.06, 14).rotateY(Math.PI).translate(0, 1.56, -0.445), M("adGlassL", "#6a8aa8")); }
+  if (kind === "dchair") { // a director's chair: a dark wooden X frame, canvas seat and back (plain, no lettering)
+    const wood = M("adDCw", "#4a3424"), cv = M("adDCc", "#2e3a5a", { side: THREE.DoubleSide });
+    for (const x of [-0.26, 0.26]) { b.add(new THREE.BoxGeometry(0.04, 0.95, 0.04).translate(x, 0.47, 0.22).rotateX(0), wood); b.add(new THREE.BoxGeometry(0.04, 1.05, 0.04).translate(x, 0.52, -0.2), wood); b.add(new THREE.BoxGeometry(0.04, 0.04, 0.46).translate(x, 0.66, 0), wood); }
+    b.add(new THREE.PlaneGeometry(0.52, 0.4).rotateX(-Math.PI / 2).translate(0, 0.46, 0), cv); b.add(new THREE.PlaneGeometry(0.52, 0.24).translate(0, 0.9, 0.21), cv); }
+  if (kind === "wreath") { // a floating memorial wreath: a ring of dark green leaves with red and white flowers round it
+    const leaf = M("adWreathG", "#2e5a32"), red = M("adWreathR", "#c8283a"), wh = M("adWreathW", "#f4f2ea");
+    b.add(new THREE.TorusGeometry(0.55, 0.13, 8, 28).rotateX(Math.PI / 2).translate(0, 0.08, 0), leaf);
+    for (let k = 0; k < 14; k++) { const a = (k / 14) * Math.PI * 2; b.add(new THREE.SphereGeometry(0.075, 8, 6).translate(Math.cos(a) * 0.55, 0.2, Math.sin(a) * 0.55), k % 2 ? red : wh); } }
+  if (kind === "blanket") { // a grey wool blanket round a seated man's shoulders: a draped cone (origin at his seat; w = 1 for a smaller one)
+    const sc = w0 === 1 ? 0.9 : 1; b.add(new THREE.CylinderGeometry(0.2 * sc, 0.38 * sc, 0.6 * sc, 14, 1, true).translate(0, 0.62 * sc, 0), M("adBlanket", "#7a7470", { side: THREE.DoubleSide })); }
+  if (kind === "paddle") { // a short raft paddle along local x: a pale shaft and a yellow blade
+    b.add(new THREE.CylinderGeometry(0.02, 0.02, 1.1, 6).rotateZ(Math.PI / 2), M("adPaddleS", "#c8b48a")); b.add(new THREE.BoxGeometry(0.26, 0.02, 0.15).translate(0.62, 0, 0), M("adPaddleB", "#e8b228")); }
+  if (kind === "wands") { // a deck crewman's two signal flags (the launch signal): small green flags on short sticks, held up
+    for (const x of [-0.25, 0.25]) { b.add(new THREE.CylinderGeometry(0.012, 0.012, 0.5, 6).translate(x, 0.25, 0), dk); b.add(new THREE.PlaneGeometry(0.3, 0.22).translate(x + 0.15 * Math.sign(x), 0.4, 0), M("adFlagG", "#2ea84a", { side: THREE.DoubleSide })); } }
+
+  // ---- the eastwood Short ----
+  if (kind === "airliner") { g.add(buildAirliner()); return g; }
+  if (kind === "lifeboat") { g.add(buildLaunch()); return g; }
+  if (kind === "station") { // the RCA radio station at Point Reyes by night: a long low pale building with a flat roof, a lit door in a frame
+    // with a step and a lamp over it, two lit windows with sashes, and two tall lattice-less antenna masts with cross arms behind
+    const wall = M("ewStation", "#d8d2c4"), roof = M("ewStationR", "#5a5650"), lit = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.0, 1.6, 0.9) }), trim = M("ewTrim", "#f4f2ea"), mast = M("ewMast", "#6a6e74");
+    b.add(new THREE.BoxGeometry(12, 3.4, 6).translate(0, 1.7, 0), wall); b.add(new THREE.BoxGeometry(12.6, 0.35, 6.6).translate(0, 3.55, 0), roof);
+    b.add(new THREE.BoxGeometry(1.1, 2.2, 0.08).translate(0, 1.1, -3.03), lit);
+    b.add(new THREE.BoxGeometry(1.4, 0.14, 0.16).translate(0, 2.27, -3.06), trim); for (const x of [-0.62, 0.62]) b.add(new THREE.BoxGeometry(0.14, 2.3, 0.16).translate(x, 1.15, -3.06), trim);
+    b.add(new THREE.BoxGeometry(1.8, 0.2, 0.9).translate(0, 0.1, -3.45), M("ewStep", "#9a948a"));
+    b.add(new THREE.SphereGeometry(0.14, 10, 8).translate(0, 2.65, -3.15), lit); b.add(new THREE.BoxGeometry(0.06, 0.06, 0.2).translate(0, 2.65, -3.05), mast);
+    for (const x of [-3.8, 3.8]) { b.add(new THREE.BoxGeometry(1.4, 1.1, 0.08).translate(x, 1.9, -3.03), lit); b.add(new THREE.BoxGeometry(1.55, 0.1, 0.12).translate(x, 1.9, -3.07), trim); b.add(new THREE.BoxGeometry(0.1, 1.2, 0.12).translate(x, 1.9, -3.07), trim); }
+    for (const x of [-9, 9]) { b.add(new THREE.CylinderGeometry(0.12, 0.2, 26, 8).translate(x, 13, 10), mast); b.add(new THREE.BoxGeometry(4, 0.15, 0.15).translate(x, 24, 10), mast); b.add(new THREE.BoxGeometry(2.6, 0.15, 0.15).translate(x, 19, 10), mast);
+      b.add(new THREE.SphereGeometry(0.3, 10, 8).translate(x, 26.2, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 0.3, 0.25) })); }
+    b.add(new THREE.CylinderGeometry(0.02, 0.02, 18.2, 4).rotateZ(Math.PI / 2).translate(0, 24, 10), mast); }
+  if (kind === "radio") { // a 1950s radio operator's set on a desk (origin on the desk top): a grey steel cabinet with dials, knobs, a
+    // telegraph key and a microphone on a stand in front, headphones lying beside
+    const st = M("ewRadio", "#6a7078"), dk2 = M("ewRadioD", "#2a2e34"), dial = M("ewDial", "#f0ead8");
+    b.add(new THREE.BoxGeometry(0.9, 0.55, 0.4).translate(0, 0.275, 0.1), st);
+    for (const [x, y] of [[-0.25, 0.38], [0.05, 0.38], [0.3, 0.38]]) { b.add(new THREE.CircleGeometry(0.075, 16).rotateY(Math.PI).translate(x, y, -0.101), dial); b.add(new THREE.BoxGeometry(0.012, 0.06, 0.01).translate(x, y + 0.02, -0.105), dk2); }
+    for (const x of [-0.3, -0.12, 0.06, 0.24]) b.add(new THREE.CylinderGeometry(0.03, 0.03, 0.04, 10).rotateX(Math.PI / 2).translate(x, 0.15, -0.12), dk2);
+    b.add(new THREE.BoxGeometry(0.16, 0.03, 0.22).translate(0.25, 0.015, -0.32), dk2); b.add(new THREE.BoxGeometry(0.02, 0.03, 0.14).translate(0.25, 0.045, -0.34), st);
+    b.add(new THREE.CylinderGeometry(0.01, 0.01, 0.28, 6).translate(-0.3, 0.14, -0.3), dk2); b.add(new THREE.CylinderGeometry(0.05, 0.06, 0.02, 12).translate(-0.3, 0.01, -0.3), dk2); b.add(new THREE.SphereGeometry(0.045, 10, 8).translate(-0.3, 0.3, -0.3), dk2);
+    b.add(new THREE.TorusGeometry(0.09, 0.012, 6, 16, Math.PI).rotateX(-Math.PI / 2).translate(0.6, 0.012, -0.15), dk2); }
+  if (kind === "pool") { // the Fort Ord pool (origin on the ground at its middle; w = length along z): a raised white concrete deck round
+    // a pale blue pool with lane lines (rows of floats), a darker blue floor seen through it and a ladder at the near end
+    const L = w0 || 25, W = 12, deck = M("ewDeck", "#e8e4da"), water = lam("ewPoolW", () => ({ color: "#5aa8d0", emissive: new THREE.Color("#0a2a3a") }));
+    b.add(new THREE.BoxGeometry(W + 3, 0.3, 1.5).translate(0, 0.15, -L / 2 - 0.75), deck); b.add(new THREE.BoxGeometry(W + 3, 0.3, 1.5).translate(0, 0.15, L / 2 + 0.75), deck);
+    b.add(new THREE.BoxGeometry(1.5, 0.3, L).translate(-W / 2 - 0.75, 0.15, 0), deck); b.add(new THREE.BoxGeometry(1.5, 0.3, L).translate(W / 2 + 0.75, 0.15, 0), deck);
+    b.add(new THREE.PlaneGeometry(W, L).rotateX(-Math.PI / 2).translate(0, 0.2, 0), water);
+    for (let k = 1; k < 4; k++) { const x = -W / 2 + (k * W) / 4; for (let z = -L / 2 + 0.4; z < L / 2; z += 0.5) b.add(new THREE.SphereGeometry(0.07, 8, 6).scale(1, 0.6, 1.4).translate(x, 0.22, z), M(k % 2 ? "ewFloatR" : "ewFloatW", k % 2 ? "#d83a3a" : "#f4f2ea")); }
+    for (const x of [-0.35, 0.35]) b.add(new THREE.TorusGeometry(0.35, 0.03, 6, 12, Math.PI).rotateY(Math.PI / 2).translate(x + 3, 0.3, -L / 2 + 0.05), M("ewLadder", "#c8ccd2")); }
+  if (kind === "o2mask") { // a rubber oxygen mask on its hose (origin at the mask): a dark green cup facing local -z, a ribbed hose curling up
+    // and back to a fitting on the wall at local (0, 0.5, 0.6)
+    const rb = M("ewMask", "#6a7a52"); b.add(new THREE.SphereGeometry(0.05, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(-Math.PI / 2).scale(1, 1.25, 0.9), rb);
+    const cv = new THREE.CatmullRomCurve3([new THREE.Vector3(0, -0.03, 0.04), new THREE.Vector3(0, -0.2, 0.2), new THREE.Vector3(0, 0.05, 0.45), new THREE.Vector3(0, 0.5, 0.6)]);
+    b.add(new THREE.TubeGeometry(cv, 24, 0.025, 8, false), M("ewHose", "#2e3430")); b.add(new THREE.CylinderGeometry(0.05, 0.05, 0.06, 10).rotateX(Math.PI / 2).translate(0, 0.5, 0.62), M("ewFit", "#9aa0a8")); }
   b.build(g, true); return g;
 };

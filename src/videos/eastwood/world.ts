@@ -18,6 +18,7 @@ import type { St3, CardKind, Person3, Light } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
 import { buildProp, FgKind } from "./tprops";
+import { ctex } from "../bridge/paint";
 /** is this person seen from behind? Their `heading` (the way they face, a yaw: 0 = +z) points away from the camera */
 export const backTo = (q: Person3, cam: THREE.Camera) => { if (q.heading === undefined || q.side) return false;
   const dx = q.p[0] - cam.position.x, dz = q.p[2] - cam.position.z, d = Math.hypot(dx, dz) || 1; return (dx * Math.sin(q.heading) + dz * Math.cos(q.heading)) / d > 0.2; };
@@ -29,13 +30,14 @@ const NIGHT: LightPreset = { ...D, fogNear: 60, fogFar: 600, lit: [0.7, 0.78, 1.
 const AUTUMN: LightPreset = { ...SNOW, lit: [1.22, 1.16, 1.06], shade: [0.5, 0.5, 0.56], sky: "#a8bcd0", ground: "#7a7a5a", fog: "#d4dae0", hemiI: 0.72 };
 const NIGHTSEA: LightPreset = { ...NIGHT, fogNear: 300, fogFar: 2400, fog: "#18244a", sky: "#4a5a8e", ground: "#2a3450" };
 const LP: Record<Light, LightPreset> = {
+  coastF: { ...SNOW, fogNear: 25, fogFar: 520, lit: [1.12, 1.12, 1.12], sunI: 1.0, hemiI: 0.95, sky: "#c4ccd2", ground: "#a8aca8", fog: "#c8d0d6" },
   coastN: NIGHTSEA, coastD: { ...SNOW, fogNear: 300, fogFar: 2600, sky: "#b0c6da", ground: "#c8bea0", fog: "#cfdbe4" }, today: { ...SNOW, fogNear: 300, fogFar: 2600, lit: [1.28, 1.22, 1.12], sky: "#b0c6da", ground: "#c8bea0", fog: "#cfdbe4" },
   baseN: { ...NIGHTSEA, fogFar: 1600 }, baseD: { ...AUTUMN, fogNear: 300, fogFar: 2000 }, cut: { ...SNOW, fogNear: 200, fogFar: 1600, sunI: 1.2, hemiI: 0.9 }, bed: { ...SNOW, fogNear: 3, fogFar: 30, sunI: 0.9, hemiI: 0.95, lit: [1.08, 1.16, 1.1], sunCol: "#d8fff0", sky: "#7ab8b0", ground: "#6a5a40", fog: "#1a443c" }, cockpit: { ...NIGHTSEA, lit: [0.86, 0.9, 1.08], hemiI: 0.8 },
   af58: ROOMP("#e8e0cc", [1.12, 1.08, 1.0]), pent: ROOMP("#d8dce4", [1.1, 1.08, 1.06]), brief: ROOMP("#e8e0d0", [1.12, 1.08, 1.02]),
 };
 const LK: WorldLook = LOOK.day;
-const BG: Record<Light, string> = { coastN: "#18244a", coastD: "#cfdbe4", today: "#cfdbe4", baseN: "#18244a", baseD: "#d4dae0", cut: "#cfdbe4", bed: "#2f5650", cockpit: "#18244a", af58: "#2a2420", pent: "#2a2420", brief: "#2a2420" };
-const SETOF: Record<Light, SetKey> = { coastN: "coast", coastD: "coast", today: "coast", cockpit: "coast", baseN: "base", baseD: "base", cut: "cut", bed: "bed", af58: "room", pent: "room", brief: "room" };
+const BG: Record<Light, string> = { coastF: "#c8d0d6", coastN: "#18244a", coastD: "#cfdbe4", today: "#cfdbe4", baseN: "#18244a", baseD: "#d4dae0", cut: "#cfdbe4", bed: "#2f5650", cockpit: "#18244a", af58: "#2a2420", pent: "#2a2420", brief: "#2a2420" };
+const SETOF: Record<Light, SetKey> = { coastF: "coast", coastN: "coast", coastD: "coast", today: "coast", cockpit: "coast", baseN: "base", baseD: "base", cut: "cut", bed: "bed", af58: "room", pent: "room", brief: "room" };
 const LAMPLIT = (l: Light) => SETOF[l] === "room";
 
 // ---------------- cast ----------------
@@ -46,30 +48,37 @@ const FED = (cap: string) => ({ hat: "fedora", cap, hatLevel: true, browUnderBri
 const AFB = "#3a4a6e"; // Air Force blue
 const VIS = (cap: string, band: string) => ({ hat: "visor", cap, band, hatLevel: true, browUnderBrim: true });
 export const OUT: Record<string, Who> = {
-  // Howard Richardson: a sage flight suit; in the cockpit a white flight helmet, elsewhere bare brown hair (same face)
-  rich: who(H({ jacket: "#7a7e5a", pants: "#7a7e5a", boots: "#2a2420", hat: "hair", hair: "#5a3e24", moustache: "#4a3018", browCol: "#4a3018", skin: "#eec4a0", buttons: "#5e6246", sleeve: "#7a7e5a", shirt: "#7a7e5a" }) as Outfit, 9101, "rich"),
-  richH: who({ jacket: "#7a7e5a", pants: "#7a7e5a", boots: "#2a2420", hat: "m1", cap: "#eeeee6", skin: "#eec4a0", hair: "#5a3e24", moustache: "#4a3018", buttons: "#5e6246", sleeve: "#7a7e5a", shirt: "#7a7e5a" } as Outfit, 9101, "richH"),
-  // the fighter pilot under his parachute: an orange-brown flight jacket, a grey helmet
-  stewart: who({ jacket: "#8a5a32", pants: "#6a6a52", boots: "#2a2420", hat: "m1", cap: "#a8acb2", skin: "#f0caa4", hair: "#3a2a1e", buttons: "#8a5a32", sleeve: "#8a5a32", shirt: "#8a5a32" } as Outfit, 9102, "stewart"),
-  // the Air Force officer (the service's voice): blue uniform, a blue peaked cap with a dark band, grey at the temples
-  afoff: who({ jacket: AFB, pants: AFB, boots: "#141418", ...VIS("#3a4a6e", "#1e2638"), skin: "#f0caa4", hair: "#7a726a", buttons: "#c8a040", sleeve: AFB, shirt: "#a8b8d0", tie: "#1e2638" } as Outfit, 9103, "afoff"),
-  // the general who pins the medal: blue, a peaked cap with a gold band, a grey moustache
-  general: who({ jacket: "#33415e", pants: "#33415e", boots: "#141418", ...VIS("#33415e", "#c8a040"), skin: "#eec4a0", hair: "#8e8a86", moustache: "#8e8a86", buttons: "#e0c060", sleeve: "#33415e", shirt: "#a8b8d0", tie: "#1e2638" } as Outfit, 9104, "general"),
-  // the Pentagon official (1966): a charcoal suit, balding, glasses
-  howard: who(H({ jacket: "#3e3e44", pants: "#34343a", boots: "#141418", hat: "balding", hair: "#5a4a3a", browCol: "#4a3a2a", skin: "#f0caa4", buttons: "#3e3e44", shirt: "#f4f0e6", tie: "#6a2a22", sleeve: "#3e3e44", glasses: true }) as Outfit, 9105, "howard"),
-  // Navy sailors (1958): blue dungaree shirts, white caps, each his own hair and face
+  // Lt. Francis C. Anderson: a brown leather flight jacket over khakis, bare brown hair; in flight gear a white flight helmet (same face)
+  and: who(H({ jacket: "#6a4428", pants: "#b8a47a", boots: "#2a2420", hat: "hair", hair: "#5a3e24", browCol: "#4a3018", skin: "#eec4a0", buttons: "#5a3a22", sleeve: "#6a4428", shirt: "#b8a47a" }) as Outfit, 9201, "and"),
+  andH: who({ jacket: "#6a4428", pants: "#b8a47a", boots: "#2a2420", hat: "m1", cap: "#eeeee6", skin: "#eec4a0", hair: "#5a3e24", buttons: "#5a3a22", sleeve: "#6a4428", shirt: "#b8a47a" } as Outfit, 9201, "andH"),
+  // Clint Eastwood, 21, an Army private: olive drab uniform and an olive garrison-style cap; later in Hollywood a white shirt and khakis
+  eastwood: who({ jacket: "#5e6240", pants: "#5e6240", boots: "#3a2a1e", hat: "cap", cap: "#5e6240", skin: "#efc6a2", hair: "#8a6a42", buttons: "#4e5232", sleeve: "#5e6240", shirt: "#5e6240" } as Outfit, 9202, "eastwood"),
+  eastwoodS: who(H({ jacket: "#f2f0e8", pants: "#b8a47a", boots: "#4a3a2a", hat: "hair", hair: "#8a6a42", browCol: "#6a4e30", skin: "#efc6a2", buttons: "#e0ded6", sleeve: "#f2f0e8", shirt: "#f2f0e8" }) as Outfit, 9202, "eastwoodS"),
+  // John R. Schmid, the crewman: a sage flight suit; at the plane a white flight helmet, rescued bare dark hair (same face)
+  schmid: who(H({ jacket: "#7a7e5a", pants: "#7a7e5a", boots: "#2a2420", hat: "hair", hair: "#2a1e16", browCol: "#2a1e16", skin: "#e8bc96", buttons: "#5e6246", sleeve: "#7a7e5a", shirt: "#7a7e5a" }) as Outfit, 9203, "schmid"),
+  schmidH: who({ jacket: "#7a7e5a", pants: "#7a7e5a", boots: "#2a2420", hat: "m1", cap: "#eeeee6", skin: "#e8bc96", hair: "#2a1e16", buttons: "#5e6246", sleeve: "#7a7e5a", shirt: "#7a7e5a" } as Outfit, 9203, "schmidH"),
+  // the flight-deck officer: a yellow jersey and a yellow cap
+  ydeck: who({ jacket: "#e8c23a", pants: "#3a4050", boots: "#1e1e22", hat: "cap", cap: "#e8c23a", skin: "#d8a882", hair: "#2a1e16", buttons: "#e8c23a", sleeve: "#e8c23a", shirt: "#e8c23a" } as Outfit, 9204, "ydeck"),
+  // Navy sailors (1950s): blue dungaree shirts, white caps, each his own hair and face
   sail1: who({ jacket: "#5a7aa8", pants: "#2e3a5a", boots: "#1e1e22", hat: "cap", cap: "#f4f4ee", skin: "#eec4a0", hair: "#3a2a1e", buttons: "#5a7aa8", sleeve: "#5a7aa8", shirt: "#5a7aa8" } as Outfit, 9106, "sail1"),
   sail2: who({ jacket: "#6a88b4", pants: "#2e3a5a", boots: "#1e1e22", hat: "cap", cap: "#f4f4ee", skin: "#d8a882", hair: "#1e1612", buttons: "#6a88b4", sleeve: "#6a88b4", shirt: "#6a88b4" } as Outfit, 9107, "sail2"),
-  sail3: who({ jacket: "#56769e", pants: "#2e3a5a", boots: "#1e1e22", hat: "cap", cap: "#f4f4ee", skin: "#f2cca8", hair: "#8a5a2e", buttons: "#56769e", sleeve: "#56769e", shirt: "#56769e" } as Outfit, 9108, "sail3"),
-  // Derek Duke (2004): a retired pilot in a khaki fishing shirt and an olive cap, a grey moustache
-  duke: who({ jacket: "#b8a47a", pants: "#4a5060", boots: "#2a2420", hat: "cap", cap: "#5a6a4a", skin: "#eec4a0", hair: "#8e8a86", moustache: "#8e8a86", buttons: "#b8a47a", sleeve: "#b8a47a", shirt: "#b8a47a" } as Outfit, 9109, "duke"),
-  // the Air Force survey scientist (2004-05): a white lab coat over a blue shirt, dark hair, glasses
-  sci: who(H({ jacket: "#eeeee8", pants: "#3a4050", boots: "#2a2a2e", hat: "hair", hair: "#2a1e16", browCol: "#2a1e16", skin: "#d8a882", buttons: "#d8d8d0", shirt: "#7a9ac8", tie: "#2a3a6a", sleeve: "#eeeee8", glasses: true }) as Outfit, 9110, "sci"),
-  // today: a beach walker in a coral shirt and a straw hat
-  walker: who({ jacket: "#e07a5a", pants: "#c8b48a", boots: "#6a4a2e", hat: "fedora", cap: "#e0c88a", hatLevel: true, browUnderBrim: true, skin: "#eec4a0", hair: "#6a4a2a", buttons: "#e07a5a", sleeve: "#e07a5a", shirt: "#e07a5a" } as Outfit, 9111, "walker"),
-  // the Tybee local at the end: a sun-tanned man in a brown work shirt and khakis, bare brown hair (no hat for a label to touch), a shovel in hand
+  // a Navy officer today at the Courts of the Missing: dress whites, a white peaked cap with a black visor
+  whites: who({ jacket: "#f4f4ee", pants: "#f4f4ee", boots: "#f0f0ea", ...VIS("#f4f4ee", "#1e1e22"), skin: "#c8946e", hair: "#1e1612", buttons: "#c8a040", sleeve: "#f4f4ee", shirt: "#f4f4ee" } as Outfit, 9205, "whites"),
+  // the DPAA analyst today: a navy blazer over a pale blue blouse, dark hair, glasses
+  analyst: who(H({ jacket: "#2e3a5a", pants: "#2e3a5a", boots: "#1e1e22", hat: "hair", hair: "#3a2418", browCol: "#3a2418", skin: "#e8bc96", buttons: "#2e3a5a", shirt: "#b8cce4", sleeve: "#2e3a5a", glasses: true }) as Outfit, 9206, "analyst"),
+  // the man on the beach at the end: a brown work shirt and khakis, bare brown hair
   local: who(H({ jacket: "#8a5e38", pants: "#a89868", boots: "#4a3a2a", hat: "hair", hair: "#4a3020", browCol: "#4a3020", skin: "#d8a47a", buttons: "#6a4428", sleeve: "#8a5e38", shirt: "#8a5e38" }) as Outfit, 9113, "local"),
-  walker2: who(H({ jacket: "#5aa88a", pants: "#3a4a5a", boots: "#6a4a2e", hat: "hair", hair: "#2a1e16", browCol: "#2a1e16", skin: "#c8946e", buttons: "#5aa88a", sleeve: "#5aa88a", shirt: "#5aa88a" }) as Outfit, 9112, "walker2"),
+  // ---- eastwood ----
+  // Eastwood at 86 (2016, directing Sully): white hair, a dark navy jacket over a grey shirt (same face seed)
+  eastwoodOld: who(H({ jacket: "#2e3646", pants: "#4a4c52", boots: "#2a2420", hat: "hair", hair: "#e4e2dc", browCol: "#c8c6c0", skin: "#e8bc96", buttons: "#2e3646", sleeve: "#2e3646", shirt: "#8a8e96" }) as Outfit, 9202, "eastwoodOld"),
+  // Eastwood the swimming instructor at Fort Ord: a white T-shirt, olive trousers, his olive cap
+  eastwoodT: who({ jacket: "#f2f0e8", pants: "#5e6240", boots: "#3a2a1e", hat: "cap", cap: "#5e6240", skin: "#efc6a2", hair: "#8a6a42", buttons: "#f2f0e8", sleeve: "#f2f0e8", shirt: "#f2f0e8" } as Outfit, 9202, "eastwoodT"),
+  // Earl Foster, the RCA radio operator: a tan cardigan over a white shirt, grey-brown hair, glasses
+  foster: who(H({ jacket: "#b89a6a", pants: "#4a4440", boots: "#2a2420", hat: "hair", hair: "#6a5a4a", browCol: "#4a3e30", skin: "#e8bc96", buttons: "#8a6e4a", sleeve: "#b89a6a", shirt: "#f4f2ea", glasses: true }) as Outfit, 9301, "foster"),
+  // a Coast Guard lifeboat man (1951): dark blue jacket and trousers, a white cap
+  cguard: who({ jacket: "#22305a", pants: "#22305a", boots: "#1e1e22", hat: "cap", cap: "#f4f4ee", skin: "#d8a47a", hair: "#2a1e16", buttons: "#c8a040", sleeve: "#22305a", shirt: "#22305a" } as Outfit, 9302, "cguard"),
+  // a newspaper reader on his porch (Oct. 1, 1951): a grey fedora, a rust sweater over a white shirt
+  reader: who(H({ jacket: "#a8542e", pants: "#5a5448", boots: "#3a2a1e", ...FED("#7a7a7e"), hair: "#4a3424", browCol: "#3a2818", skin: "#e4b490", buttons: "#a8542e", sleeve: "#a8542e", shirt: "#f4f2ea" }) as Outfit, 9303, "reader"),
   man: who({ jacket: "#5a5a5a", pants: "#5a5a5a", boots: "#2a1e18", hat: "hair", hair: "#3a2a20" } as Outfit, 999, "man"),
 };
 for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.noseOut = true; if (w.o.hat === "cap" || w.o.hat === "visor" || w.o.hat === "sunvisor") { w.o.browLow = true; w.o.browUnderBrim = true; } }
@@ -78,7 +87,13 @@ const SUc = 0.00216;
 const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
 
 /** papers people hold: letters, a child's letter, the newspaper, an envelope */
-export const CARD_SIZE: Record<CardKind, [number, number]> = { receipt: [0.216, 0.279], receiptC: [0.216, 0.279], letter66: [0.216, 0.279], lost: [0.216, 0.279], letter: [0.216, 0.279] };
+export const CARD_SIZE: Record<CardKind, [number, number]> = { receipt: [0.216, 0.279], receiptC: [0.216, 0.279], letter66: [0.216, 0.279], lost: [0.216, 0.279], letter: [0.216, 0.279], paper: [0.42, 0.56] };
+/** a 1951 front page (no legible words): a black masthead bar, a big headline bar, a photo of a plane on the sea, columns of grey lines */
+const paperTex = () => ctex("ewPaper", 420, 560, (g, r) => { g.fillStyle = "#efe9d8"; g.fillRect(0, 0, 420, 560); g.strokeStyle = "#120c16"; g.lineWidth = 6; g.strokeRect(3, 3, 414, 554);
+  g.fillStyle = "#1a1614"; g.fillRect(30, 26, 360, 44); g.fillStyle = "#efe9d8"; g.fillRect(40, 44, 340, 6);
+  g.fillStyle = "#2a2420"; g.fillRect(30, 84, 360, 4); g.fillRect(30, 100, 360, 26); g.fillRect(30, 134, 250, 18);
+  g.fillStyle = "#8a9096"; g.fillRect(30, 166, 200, 130); g.fillStyle = "#c8ccd0"; g.fillRect(30, 166, 200, 60); g.fillStyle = "#3a4a6a"; g.beginPath(); g.ellipse(130, 240, 70, 10, 0, 0, 7); g.fill(); g.fillRect(118, 222, 24, 18); g.fillStyle = "#e8b228"; g.beginPath(); g.ellipse(190, 262, 16, 7, 0, 0, 7); g.fill();
+  g.fillStyle = "rgba(60,56,52,0.75)"; for (const [x0, x1, y0] of [[244, 390, 170], [30, 200, 312], [214, 390, 312]]) for (let y = y0; y < 540; y += 11) g.fillRect(x0, y, (x1 - x0) * (0.75 + r() * 0.25), 4); });
 class CardPool {
   list: THREE.Mesh[] = [];
   constructor(root: THREE.Object3D, tex: THREE.Texture, n: number, w: number, h: number, layer: number) {
@@ -120,7 +135,7 @@ export class HbWorld {
     this.coast = buildCoast(); this.base = buildBase(); this.cut = buildCut(); this.bed = buildBed(); this.room = buildRoom();
     R.add(this.coast.group, this.base.group, this.cut.group, this.bed.group, this.room.group);
     { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 10; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
-    const tx: Record<CardKind, () => THREE.Texture> = { receipt: receiptTex, receiptC: () => receiptTex(true), letter66: letter66Tex, lost: lostTex, letter: letterTex };
+    const tx: Record<CardKind, () => THREE.Texture> = { receipt: receiptTex, receiptC: () => receiptTex(true), letter66: letter66Tex, lost: lostTex, letter: letterTex, paper: paperTex };
     this.cards = Object.fromEntries((Object.keys(tx) as CardKind[]).map((k) => [k, new CardPool(R, tx[k](), 2, CARD_SIZE[k][0], CARD_SIZE[k][1], NOINK)])) as Record<CardKind, CardPool>;
   }
 
@@ -158,7 +173,7 @@ export class HbWorld {
     const t = f / FPS;
     if (set === "coast") { const n = light === "coastN" || light === "cockpit", C = this.coast;
       for (const o of C.day) o.visible = !n; for (const o of C.night) o.visible = n; for (const o of C.waterD) o.visible = !n; for (const o of C.waterNm) o.visible = n;
-      C.cockpit.visible = light === "cockpit"; { const wn = C.cockpit.getObjectByName("wallNear"); if (wn) wn.visible = !st.cutNear; } C.water.U.uTime.value = t; C.waterN.U.uTime.value = t; C.water.U.uAmp.value = st.calm ? 0.03 : 0.35;
+      C.cockpit.visible = light === "cockpit" || !!st.ckDay; { const wn = C.cockpit.getObjectByName("wallNear"); if (wn) wn.visible = !st.cutNear; } C.water.U.uTime.value = t; C.waterN.U.uTime.value = t; C.water.U.uAmp.value = st.calm ? 0.03 : 0.35;
       C.water.U.uSun.value.set(...(st.sun ?? SUN)); C.waterN.U.uSun.value.set(0.6, 0.35, 0.75); }
     if (set === "base") { const n = light === "baseN"; for (const o of this.base.day) o.visible = !n; for (const o of this.base.night) o.visible = n; }
     if (set === "cut") { this.cut.time.value = t; this.cut.water.U.uTime.value = t; }

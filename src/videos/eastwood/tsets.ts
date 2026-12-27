@@ -10,7 +10,7 @@ import { rep } from "./cpaint";
 import { nightSkyTex } from "./spaint";
 import { NOISE, noInk, skyCyl, sheet, pines, lin, rr } from "./ssets";
 import { pWater } from "../peigneur/psets";
-import { b47PicTex, panelTex, farShoreTex, fuselageTex } from "./tpaint";
+import { b47PicTex, farShoreTex } from "./tpaint";
 import { ctex } from "../bridge/paint";
 import { NOINK } from "../bridge/ink";
 
@@ -80,35 +80,35 @@ export function buildCoast(): CoastSet {
   return { group: G, day: [sky], night, water, waterN, waterD, waterNm, cockpit, tufts };
 }
 
-/** the B-47's front cockpit (at CK): a tub with sills either side, a seat (back, post, foot plate), the raked instrument panel
- *  with a second row of gauges and a glare shield, a control column with its wheel, the canopy's frame arcs overhead, a dark
- *  bulkhead behind the seat. Faces +z. */
+/** the Skyraider's rear compartment (at CK; eastwood): a cramped metal tube behind the pilot seen from inside across it. The
+ *  far wall (-x) is pale blue-grey with ribs and rivet rows, a round window in a thick frame showing the grey sea and fog
+ *  outside, a cable run; the ceiling is low and curves down into the wall; a parachute pack on the floor against the far wall is
+ *  the seat; the end bulkheads close it front and back. The near wall (+x, name "wallNear") can be hidden. */
 const buildCockpit = (): THREE.Group => {
-  const G = new THREE.Group(), b = new Batch(), [cx, cy, cz] = CK, dk = M("tyCkD", "#3a3e44"), md = M("tyCkM", "#5a6068"), seat = M("tySeatC", "#4a4a3e");
-  b.add(B(cx - 0.65, cy - 0.05, cz - 1.6, cx + 0.65, cy, cz + 1.8), dk); // floor
-  // side walls up to the sills; the near (+x) wall is its own group so a cut-away shot can hide it (name "wallNear")
-  b.add(B(cx - 0.62, cy, cz - 1.6, cx - 0.68, cy + 0.95, cz + 1.8), md); b.add(B(cx - 0.58, cy + 0.9, cz - 1.6, cx - 0.72, cy + 0.98, cz + 1.8), M("tySill", "#7a8088"));
-  { const wn = new Batch(), W = new THREE.Group(); W.name = "wallNear"; wn.add(B(cx + 0.62, cy, cz - 1.6, cx + 0.68, cy + 0.95, cz + 1.8), md); wn.add(B(cx + 0.58, cy + 0.9, cz - 1.6, cx + 0.72, cy + 0.98, cz + 1.8), M("tySill", "#7a8088")); // the fuselage's outer skin over the wall and the belly below it: one pale metal side with panel lines and a star-and-bar roundel
-    { const sk = new THREE.PlaneGeometry(3.4, 2.46); sk.rotateY(Math.PI / 2); sk.translate(cx + 0.69, cy - 0.27, cz + 0.1); wn.add(sk, lam("tyFuselageM", () => ({ map: fuselageTex(), emissive: new THREE.Color("#2a2c30") }))); }
-    wn.build(W, true); G.add(W); }
-  // the seat: cushion, back, post, foot plate
-  b.add(B(cx - 0.28, cy + 0.42, cz - 0.35, cx + 0.28, cy + 0.52, cz + 0.15), seat); b.add(B(cx - 0.28, cy + 0.52, cz - 0.45, cx + 0.28, cy + 1.25, cz - 0.33), seat);
-  b.add(B(cx - 0.06, cy, cz - 0.2, cx + 0.06, cy + 0.42, cz - 0.05), dk); b.add(B(cx - 0.3, cy, cz + 0.05, cx + 0.3, cy + 0.17, cz + 0.8), dk);
-  // the panel: raked back toward the pilot, painted dials, a glare shield over it
-  { const pg = new THREE.PlaneGeometry(1.2, 0.6); pg.rotateX(-0.45); pg.rotateY(Math.PI); pg.translate(cx, cy + 0.98, cz + 1.25); b.add(pg, lam("tyPanelM", () => ({ map: panelTex(), emissive: new THREE.Color("#141618") })));
-    b.add(B(cx - 0.62, cy + 1.22, cz + 1.05, cx + 0.62, cy + 1.3, cz + 1.5), dk); b.add(B(cx - 0.62, cy, cz + 1.3, cx + 0.62, cy + 0.72, cz + 1.8), dk); }
-  // the control column and wheel
-  b.add(B(cx - 0.04, cy, cz + 0.28, cx + 0.04, cy + 0.82, cz + 0.36), md);
-  { const w = new THREE.TorusGeometry(0.16, 0.025, 6, 18, Math.PI); w.rotateZ(Math.PI); w.translate(cx, cy + 0.92, cz + 0.32); b.add(w, dk); b.add(B(cx - 0.17, cy + 0.9, cz + 0.3, cx + 0.17, cy + 0.94, cz + 0.34), dk); }
-  // the canopy frame: arcs over the seat, a sill rail, and a bulkhead behind
-  // (no canopy arcs: seen from the side they stood up out of the console like a cane or a hook)
-  // his legs (the seated card has none): thighs forward from the seat either side of the control column, shins down to boots on the foot plate
-  { const suit = M("tySuitL", "#7a7e5a"), boot = M("tyBootL", "#2a2420");
-    for (const sx of [-1, 1]) { const x0 = sx > 0 ? cx + 0.04 : cx - 0.2, x1 = sx > 0 ? cx + 0.2 : cx - 0.04;
-      b.add(B(x0, cy + 0.52, cz - 0.2, x1, cy + 0.7, cz + 0.44), suit); b.add(B(x0, cy + 0.2, cz + 0.28, x1, cy + 0.7, cz + 0.46), suit); b.add(B(x0 - 0.01, cy + 0.17, cz + 0.28, x1 + 0.01, cy + 0.3, cz + 0.7), boot); } }
-  // the hull under the floor: a dark belly with rib lines, so the cut-away stands on the aircraft and not in empty sky
-  { const hull = M("tyHullL", "#454b54"); b.add(B(cx - 0.65, cy - 1.5, cz - 1.6, cx + 0.65, cy - 0.05, cz + 1.8), hull); }
-  b.add(B(cx - 0.62, cy, cz - 1.62, cx + 0.62, cy + 1.45, cz - 1.55), M("tyBulk", "#2a2e34"));
+  const G = new THREE.Group(), b = new Batch(), [cx, cy, cz] = CK, dk = M("ewCkFloor", "#3e434a"), rib = M("ewCkRib", "#5a6a7e"), pack = M("ewPack", "#6a6e48");
+  const wallTex = ctex("ewCkWall", 512, 256, (g) => { g.fillStyle = "#8a9aae"; g.fillRect(0, 0, 512, 256); g.fillStyle = "rgba(40,50,60,0.35)"; for (let y = 40; y < 256; y += 70) for (let x = 6; x < 512; x += 14) { g.beginPath(); g.arc(x, y, 2, 0, 7); g.fill(); }
+    g.fillStyle = "rgba(255,255,255,0.08)"; g.fillRect(0, 0, 512, 30); });
+  const wall = lam("ewCkWallM", () => ({ map: wallTex, emissive: new THREE.Color("#1e242c") }));
+  const L0 = cz - 1.7, L1 = cz + 1.7, X0 = cx - 0.8, X1 = cx + 1.3, H = 1.5;
+  b.add(B(X0, cy - 0.05, L0, X1, cy, L1), dk); // floor
+  { const fw = new THREE.PlaneGeometry(L1 - L0, 1.2); fw.rotateY(Math.PI / 2); fw.translate(X0, cy + 0.6, cz); b.add(fw, wall); }
+  // the curve from the wall into the ceiling, and the ceiling
+  { const cu = new THREE.CylinderGeometry(0.45, 0.45, L1 - L0, 12, 1, true, Math.PI, Math.PI / 2); cu.rotateX(Math.PI / 2); cu.translate(X0 + 0.45, cy + 1.2, cz); b.add(cu, M("ewCkCeil", "#7a8a9e", { side: THREE.DoubleSide }));
+    b.add(B(X0 + 0.45, cy + H + 0.15, L0, X1, cy + H + 0.2, L1), M("ewCkCeil", "#7a8a9e", { side: THREE.DoubleSide })); }
+  // ribs up the wall and over the ceiling, every 0.55 m
+  for (let z = L0 + 0.25; z < L1; z += 0.55) { b.add(B(X0, cy, z - 0.035, X0 + 0.07, cy + 1.2, z + 0.035), rib);
+    const r = new THREE.TorusGeometry(0.42, 0.035, 6, 10, Math.PI / 2); r.rotateZ(Math.PI / 2); r.translate(X0 + 0.45, cy + 1.2, z); b.add(r, rib); b.add(B(X0 + 0.45, cy + H + 0.1, z - 0.035, X1, cy + H + 0.15, z + 0.035), rib); }
+  // the round window in its frame, showing the sea and the fog outside (a tilted horizon: the plane is banking)
+  { const wt = ctex("ewCkWin", 256, 256, (g) => { const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, "#c8d6e2"); gr.addColorStop(0.5, "#e6ecf0"); gr.addColorStop(0.56, "#7e8c98"); gr.addColorStop(1, "#4a5866"); g.fillStyle = gr; g.save(); g.translate(128, 128); g.rotate(-0.18); g.translate(-128, -128); g.fillRect(-60, -60, 380, 380); g.restore();
+      g.fillStyle = "rgba(255,255,255,0.5)"; for (const [x, y, w] of [[60, 150, 70], [150, 170, 50], [90, 190, 90]]) { g.beginPath(); g.ellipse(x, y, w / 2, 4, -0.18, 0, 7); g.fill(); } });
+    const wz = cz + 0.75, wy = cy + 0.95; const wg = new THREE.CircleGeometry(0.24, 24); wg.rotateY(Math.PI / 2); wg.translate(X0 + 0.01, wy, wz); b.add(wg, new THREE.MeshBasicMaterial({ map: wt }));
+    const fr = new THREE.TorusGeometry(0.26, 0.05, 8, 24); fr.rotateY(Math.PI / 2); fr.translate(X0 + 0.02, wy, wz); b.add(fr, M("ewCkFrame", "#4a5260")); }
+  // a cable run along the wall under the window, and the parachute pack he sits on
+  b.add(new THREE.CylinderGeometry(0.025, 0.025, L1 - L0, 6).rotateX(Math.PI / 2).translate(X0 + 0.05, cy + 1.1, cz), M("ewCable", "#2a2e34"));
+  b.add(B(X0, cy, cz - 0.4, X0 + 0.5, cy + 0.32, cz + 0.4), pack); b.add(B(X0 + 0.02, cy + 0.32, cz - 0.38, X0 + 0.48, cy + 0.36, cz + 0.38), M("ewPackT", "#7a7e56"));
+  // the end bulkheads (dark), front one with a small dark-framed hatch toward the pilot
+  b.add(B(X0, cy, L0 - 0.06, X1, cy + H + 0.2, L0), M("ewBulk", "#5a6474")); b.add(B(X0, cy, L1, X1, cy + H + 0.2, L1 + 0.06), M("ewBulk", "#5a6474"));
+  { const wn = new Batch(), W = new THREE.Group(); W.name = "wallNear"; wn.add(B(X1, cy, L0, X1 + 0.06, cy + H + 0.2, L1), M("ewCkNear", "#7a8a9e")); wn.build(W, true); G.add(W); }
   b.build(G, true); G.visible = false; return noInk(G); };
 
 export type BaseSet = { group: THREE.Group; day: THREE.Object3D[]; night: THREE.Object3D[]; lights: THREE.Object3D };

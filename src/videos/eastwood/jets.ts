@@ -247,3 +247,127 @@ export const buildSkiff = (): THREE.Group => {
 
 /** keep a group (and its children) off the ink pass */
 export const noInkAll = <O extends THREE.Object3D>(o: O) => { o.traverse((c) => c.layers.set(NOINK)); return o; };
+
+// ---------------- the anderson Short: the AD Skyraider, the carrier, a life raft ----------------
+const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number) => new THREE.BoxGeometry(Math.abs(x1 - x0), Math.abs(y1 - y0), Math.abs(z1 - z0)).translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+/** the U.S. star roundel: a white five-point star in a dark blue disc (drawn on a circle; no bars) */
+const starTex = () => ctex("adStar", 128, 128, (g) => { g.fillStyle = "#1e2c4e"; g.beginPath(); g.arc(64, 64, 63, 0, 7); g.fill(); g.fillStyle = "#f4f2ea"; g.beginPath();
+  for (let k = 0; k < 10; k++) { const r = k % 2 ? 22 : 56, a = -Math.PI / 2 + (k * Math.PI) / 5; g.lineTo(64 + r * Math.cos(a), 64 + r * Math.sin(a)); } g.closePath(); g.fill(); });
+const starM = () => lam("adStarM", () => ({ map: starTex(), side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 }));
+/** the Douglas AD Skyraider (about 11.8 m long, 15.3 m span): a big round radial cowl with a four-blade prop, a bubble canopy
+ *  over the pilot, a deep fuselage with a small side window to the rear compartment, long straight low wings with a little
+ *  dihedral, a tall fin, a tail wheel. Navy glossy sea blue (lifted a little so it reads at night), white tip bands on the prop.
+ *  Origin at its middle, nose toward +z. prop: "spin" (a pale blurred disc) or "stop" (blades bent back a little); gear down
+ *  (main wheels under the wings, the tail wheel) or up. */
+export const buildSkyraider = (prop: "spin" | "stop" | "bent" = "spin", gear = false): { group: THREE.Group; keyPoints: () => THREE.Vector3[] } => {
+  const G = new THREE.Group(), b = new Batch(), blue = M("adBlue", "#34507e", DS), blueD = M("adBlueD", "#22344f", DS), cowlM = M("adCowl", "#2c4468", DS);
+  const wingM = M("adWingTop", "#40609a", DS);
+  // the fuselage: a deep body from the cowl (z 4.6) back to the tail (z -6.0), a little taller than wide
+  b.add(lathe([[4.75, 0.74], [4.2, 0.8], [2.6, 0.82], [0.4, 0.78], [-2.0, 0.66], [-4.2, 0.44], [-5.9, 0.2]], 28, 1.18), blue);
+  // the cowl ring and its dark front (the engine's face) and the spinner
+  b.add(new THREE.TorusGeometry(0.72, 0.08, 8, 28).translate(0, 0, 4.78), cowlM);
+  b.add(new THREE.CircleGeometry(0.7, 28).translate(0, 0, 4.76), M("adEngine", "#1c2028", DS));
+  b.add(lathe([[5.35, 0.02], [5.2, 0.16], [4.95, 0.24], [4.78, 0.26]], 16), M("adSpin", "#c8ccd2", DS));
+  // the bubble canopy over the pilot, a frame hoop and a dark anti-glare panel ahead of it
+  { const c = new THREE.SphereGeometry(1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2); c.scale(0.5, 0.62, 1.35); c.translate(0, 0.86, 0.9); b.add(c, glass());
+    b.add(new THREE.TorusGeometry(0.5, 0.035, 6, 20, Math.PI).scale(1, 1.22, 1).translate(0, 0.86, 0.3), blueD);
+    const ag = new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, 0.6); ag.scale(0.72, 0.6, 1.6); ag.translate(0, 0.5, 2.8); b.add(ag, M("adAG", "#1e2838", DS)); }
+  // the rear compartment's small side windows (both sides) behind the wing
+  for (const s of [-1, 1]) { const w = new THREE.CircleGeometry(0.24, 16); w.rotateY(s * Math.PI / 2); w.translate(s * 0.7, 0.3, -1.25); b.add(w, glass());
+    const st = new THREE.CircleGeometry(0.42, 28); st.rotateY(s * Math.PI / 2); st.translate(s * 0.6, 0.05, -2.9); b.add(st, starM()); }
+  // wings: low, long and straight with a slight taper; the outer panels tip up a little (dihedral)
+  for (const s of [-1, 1]) {
+    // eastwood: a lighter top than the fuselage and a white star roundel on each wing top, so the planform reads from above
+    const inner = wing(0.6 * s, 3.2 * s, 1.6, -1.25, 1.45, -1.05, 0.28); inner.translate(0, -0.5, 0); b.add(inner, wingM);
+    const outer = wing(0, 4.45 * s, 1.45, -1.05, 1.1, -0.5, 0.2); outer.rotateZ(s * 0.1); outer.translate(3.2 * s, -0.5, 0); b.add(outer, wingM);
+    { const st = new THREE.CircleGeometry(0.62, 28); st.rotateX(-Math.PI / 2); st.translate(5.0 * s, -0.5 + 0.12 + 1.8 * Math.sin(0.1), 0.25); b.add(st, starM()); }
+    // a rounded tip
+    const tip = new THREE.SphereGeometry(1, 12, 8); tip.scale(0.14, 0.11, 0.82); tip.translate(7.62 * s, -0.5 + 4.45 * Math.sin(0.1), 0.3); b.add(tip, blue);
+    // the tailplane
+    const t = wing(0.2 * s, 2.75 * s, -4.4, -5.6, -4.85, -5.5, 0.14); t.translate(0, 0.05, 0); b.add(t, blue); }
+  // the tall fin and rudder
+  { const f = panel([[-4.0, 0], [-5.1, 2.25], [-5.95, 2.3], [-6.05, 0]], 0.16); f.rotateY(-Math.PI / 2); f.translate(0, 0.45, 0); b.add(f, blue); }
+  // the prop: four blades with white tips (stopped), or a pale disc (spinning)
+  if (prop === "spin") { const d = new THREE.Mesh(new THREE.CircleGeometry(2.05, 40), new THREE.MeshBasicMaterial({ color: "#dfe6ee", transparent: true, opacity: 0.28, depthWrite: false, side: THREE.DoubleSide })); d.position.set(0, 0, 5.05); d.layers.set(NOINK); G.add(d);
+    const r = new THREE.Mesh(new THREE.RingGeometry(1.75, 2.05, 40), new THREE.MeshBasicMaterial({ color: "#f4f0d8", transparent: true, opacity: 0.45, depthWrite: false, side: THREE.DoubleSide })); r.position.set(0, 0, 5.06); r.layers.set(NOINK); G.add(r); }
+  // eastwood fix (Anderson contact 1: stopped blades read as black poles): broad paddle blades in mid grey with yellow tips;
+  // "bent" (after the ditching) curls each blade's outer half back
+  else for (let k = 0; k < 4; k++) { const a = (k / 4) * Math.PI * 2 + 0.4, bend = prop === "bent" ? 0.9 : 0.18, bm = M("adBlade2", "#5a626e", DS);
+    const sh = new THREE.Shape([new THREE.Vector2(-0.12, 0.2), new THREE.Vector2(0.12, 0.2), new THREE.Vector2(0.2, 0.75), new THREE.Vector2(0.17, 0.95), new THREE.Vector2(-0.17, 0.95), new THREE.Vector2(-0.2, 0.75)]);
+    const r0 = new THREE.ExtrudeGeometry(sh, { depth: 0.06, bevelEnabled: false }); r0.translate(0, 0, -0.03); r0.rotateX(-0.18); r0.rotateZ(a); r0.translate(0, 0, 5.05); b.add(r0, bm);
+    const sh2 = new THREE.Shape([new THREE.Vector2(-0.17, 0), new THREE.Vector2(0.17, 0), new THREE.Vector2(0.15, 0.5), new THREE.Vector2(0.08, 0.62), new THREE.Vector2(-0.08, 0.62), new THREE.Vector2(-0.15, 0.5)]);
+    const r1 = new THREE.ExtrudeGeometry(sh2, { depth: 0.06, bevelEnabled: false }); r1.translate(0, 0, -0.03); r1.rotateX(-bend); r1.translate(0, 0.95, 0); r1.rotateX(-0.18); r1.rotateZ(a); r1.translate(0, 0, 5.05); b.add(r1, bm);
+    const tp = new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-0.15, 0.42), new THREE.Vector2(0.15, 0.42), new THREE.Vector2(0.08, 0.62), new THREE.Vector2(-0.08, 0.62)]), { depth: 0.07, bevelEnabled: false }); tp.translate(0, 0, -0.035); tp.rotateX(-bend); tp.translate(0, 0.95, 0); tp.rotateX(-0.18); tp.rotateZ(a); tp.translate(0, 0, 5.051); b.add(tp, M("adTip", "#f0e070", DS)); }
+  // landing gear: two main legs under the inner wings, the tail wheel
+  if (gear) { const tyre = M("adTyre", "#202024", DS);
+    for (const s of [-1, 1]) { b.add(new THREE.BoxGeometry(0.14, 1.55, 0.18).translate(s * 2.3, -1.3, 0.7), blueD); b.add(new THREE.CylinderGeometry(0.42, 0.42, 0.24, 16).rotateZ(Math.PI / 2).translate(s * 2.3, -2.05, 0.7), tyre); }
+    b.add(new THREE.CylinderGeometry(0.17, 0.17, 0.12, 12).rotateZ(Math.PI / 2).translate(0, -0.62, -5.3), tyre); }
+  b.build(G, true);
+  const keyPoints = () => [new THREE.Vector3(0, 0, 5.4), new THREE.Vector3(0, 0, -6.0), new THREE.Vector3(7.7, -0.05, 0.3), new THREE.Vector3(-7.7, -0.05, 0.3), new THREE.Vector3(0, 2.75, -5.9)].map((v) => G.localToWorld(v));
+  return { group: G, keyPoints };
+};
+
+/** an Essex-class carrier (simplified, about 260 m long): a long grey hull with a flared, pointed bow, the flight deck on top
+ *  (dark planking, a white centre line, two catapult tracks at the bow, a deck-edge band), the island on the starboard side
+ *  (local -x) with a funnel and a mast. Origin on the waterline under its middle, bow toward +z; the deck at y DECK_Y. */
+export const DECK_Y = 16;
+export const CARRIER = { L: 250, W: 30, islandX: -12.5, islandZ: 10 };
+const deckTex = () => ctex("adDeck", 256, 2048, (g) => { g.fillStyle = "#4e4c48"; g.fillRect(0, 0, 256, 2048);
+  for (let y = 0; y < 2048; y += 6) { g.fillStyle = `rgba(${(y * 37) % 2 ? 255 : 0},${(y * 37) % 2 ? 255 : 0},${(y * 37) % 2 ? 255 : 0},0.035)`; g.fillRect(0, y, 256, 3); }
+  for (let x = 0; x < 256; x += 8) { g.fillStyle = "rgba(0,0,0,0.06)"; g.fillRect(x, 0, 1, 2048); }
+  g.fillStyle = "#e8e6dc"; for (let y = 60; y < 2000; y += 70) g.fillRect(126, y, 4, 40);            // the centre line, dashed
+  g.fillStyle = "#e8e6dc"; g.fillRect(2, 0, 3, 2048); g.fillRect(251, 0, 3, 2048);                    // the deck edges
+  g.fillStyle = "#2c2c2a"; g.fillRect(84, 0, 4, 330); g.fillRect(168, 0, 4, 330);                     // the two catapult tracks at the bow (top of the canvas)
+  g.fillStyle = "#e8d060"; g.fillRect(80, 330, 12, 4); g.fillRect(164, 330, 12, 4); });
+export const buildCarrier = (): THREE.Group => {
+  const G = new THREE.Group(), b = new Batch(), hullM = M("adHull", "#7c848c", DS), hullD = M("adHullD", "#5c646c", DS), { L, W } = CARRIER, hl = L / 2;
+  // the hull: a plan outline with a long pointed bow, extruded down from just under the deck to below the water
+  const sh = new THREE.Shape([new THREE.Vector2(-W * 0.42, -hl), new THREE.Vector2(W * 0.42, -hl), new THREE.Vector2(W * 0.45, hl * 0.55), new THREE.Vector2(W * 0.2, hl * 0.92), new THREE.Vector2(0, hl), new THREE.Vector2(-W * 0.2, hl * 0.92), new THREE.Vector2(-W * 0.45, hl * 0.55)]);
+  const hull = new THREE.ExtrudeGeometry(sh, { depth: DECK_Y + 4, bevelEnabled: false }); hull.rotateX(-Math.PI / 2); hull.scale(1, 1, -1); hull.translate(0, -4, 0); b.add(hull, hullM);
+  // a dark band along the hull just under the deck (the gallery deck's shadow) so the deck edge reads
+  { const band = new THREE.ExtrudeGeometry(new THREE.Shape(sh.getPoints().map((p) => new THREE.Vector2(p.x * 1.02, p.y * 1.005))), { depth: 1.6, bevelEnabled: false }); band.rotateX(-Math.PI / 2); band.scale(1, 1, -1); band.translate(0, DECK_Y - 2.6, 0); b.add(band, hullD); }
+  // the flight deck: a slab a little wider than the hull, overhanging it; the bow end follows the hull's taper
+  { const ds = new THREE.Shape([new THREE.Vector2(-W / 2, -hl - 2), new THREE.Vector2(W / 2, -hl - 2), new THREE.Vector2(W / 2, hl * 0.6), new THREE.Vector2(W * 0.28, hl * 0.95), new THREE.Vector2(-W * 0.28, hl * 0.95), new THREE.Vector2(-W / 2, hl * 0.6)]);
+    const dg = new THREE.ExtrudeGeometry(ds, { depth: 0.8, bevelEnabled: false }); dg.rotateX(-Math.PI / 2); dg.scale(1, 1, -1); dg.translate(0, DECK_Y - 0.8, 0);
+    // UVs: the top face maps x across the canvas and z along it (bow at the canvas top)
+    const pos = dg.attributes.position, uv = dg.attributes.uv; for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + W / 2) / W, (pos.getZ(i) + hl + 2) / (L + 2) ); uv.needsUpdate = true;
+    b.add(dg, lam("adDeckM", () => ({ map: deckTex() }))); }
+  // the island on the starboard side: a long block, a bridge level with dark windows, the funnel and a lattice-less pole mast
+  { const x = CARRIER.islandX, z = CARRIER.islandZ, isl = M("adIsland", "#8a929a", DS);
+    b.add(B(x - 3.5, DECK_Y, z - 18, x + 1.5, DECK_Y + 9, z + 14), isl);
+    b.add(B(x - 3.0, DECK_Y + 9, z - 6, x + 1.2, DECK_Y + 14, z + 10), isl);
+    b.add(B(x - 3.1, DECK_Y + 11.2, z - 6.1, x + 1.3, DECK_Y + 12.4, z + 10.1), M("adBridgeW", "#26303a", DS));
+    b.add(B(x - 3.2, DECK_Y + 9, z - 16, x + 0.8, DECK_Y + 19, z - 8), M("adFunnel", "#6e767e", DS));
+    b.add(B(x - 3.25, DECK_Y + 18.2, z - 16.05, x + 0.85, DECK_Y + 19, z - 7.95), M("adFunnelT", "#2a2c30", DS));
+    b.add(new THREE.CylinderGeometry(0.35, 0.45, 14, 8).translate(x - 1, DECK_Y + 21, z + 2), M("adMast", "#5a6068", DS));
+    b.add(new THREE.BoxGeometry(6, 0.3, 0.3).translate(x - 1, DECK_Y + 25, z + 2), M("adMast", "#5a6068", DS)); }
+  b.build(G, true); return G; };
+
+/** an inflatable life raft: a fat yellow tube round a floor that rides clear of the water (Lake Mead's raft); a grab line round it.
+ *  Origin on the water under its middle; its long axis along local z. */
+export const buildRaft = (): THREE.Group => {
+  const G = new THREE.Group();
+  const tube = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.2, 12, 32), lam("adRaftM", () => ({ color: "#e8b228" }))); tube.rotation.x = Math.PI / 2; tube.scale.set(1, 1.35, 1); tube.position.y = 0.16; G.add(tube);
+  const fl = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.68, 0.1, 28), lam("adRaftFl", () => ({ color: "#a08438" }))); fl.scale.set(1, 1, 1.35); fl.position.y = 0.05; G.add(fl);
+  const ln = new THREE.Mesh(new THREE.TorusGeometry(0.82, 0.016, 4, 40), lam("adRaftLn", () => ({ color: "#3a3426" }))); ln.rotation.x = Math.PI / 2; ln.scale.set(1, 1.3, 1); ln.position.y = 0.24; G.add(ln);
+  return G; };
+
+// ---------------- the eastwood Short: the airliner on the river (Sully, 2016) ----------------
+/** a twin-jet airliner (about 37 m long, 34 m span) afloat: a white round fuselage with a row of small dark windows and a dark
+ *  cockpit glazing band, low swept wings with an engine pod under each, a tall fin with a blue tail band. Origin at its middle
+ *  on the waterline (the belly sits just under it), nose toward +z. */
+export const buildAirliner = (): THREE.Group => {
+  const G = new THREE.Group(), b = new Batch(), wh = M("slWhite", "#eef0f2", DS), gr = M("slGrey", "#b8bec6", DS), tail = M("slTail", "#2a4a8a", DS), win = M("slWin", "#2a3440", DS);
+  const y0 = 1.4;
+  // the windows: a row of small dark squares each side, and the cockpit's dark band
+  for (const s of [-1, 1]) { for (let z = -12; z <= 13; z += 1.2) b.add(new THREE.BoxGeometry(0.06, 0.32, 0.38).translate(s * 1.98, y0 + 0.35, z), win);
+    b.add(new THREE.BoxGeometry(0.06, 0.08, 30).translate(s * 1.99, y0 - 0.25, 0), M("slStripe", "#2a4a8a", DS)); }
+  b.add(new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, 0.9).scale(1.5, 0.5, 1.2).translate(0, y0 + 0.9, 16.6), win);
+  // the wings: low, swept back, a little dihedral; an engine pod under each
+  for (const s of [-1, 1]) { const w = wing(1.6 * s, 17 * s, 4, -2.5, -5.5, -7.2, 0.5); w.rotateZ(s * 0.06); w.translate(0, y0 - 1.1, 0); b.add(w, gr);
+    const pod = lathe([[2.2, 0.85], [1.6, 0.95], [-1.4, 0.8], [-2.0, 0.5]], 18); pod.translate(s * 5.8, y0 - 2.0, 3.0); b.add(pod, wh);
+    b.add(new THREE.CircleGeometry(0.78, 18).translate(s * 5.8, y0 - 2.0, 5.21), M("slFan", "#30343a", DS));
+    const t = wing(0.6 * s, 6.2 * s, -14.5, -17.0, -17.2, -18.4, 0.25); t.translate(0, y0 + 0.4, 0); b.add(t, gr); }
+  { const f = panel([[-13.5, 0], [-17.2, 7.0], [-19.0, 7.0], [-18.6, 0]], 0.3); f.rotateY(-Math.PI / 2); f.translate(0, y0 + 1.6, 0); b.add(f, tail); }
+  b.add(lathe([[18.5, 0.05], [18.2, 0.9], [17.2, 1.7], [15, 2.0], [-12, 2.0], [-16, 1.4], [-18.5, 0.4]], 28).translate(0, y0, 0), wh);
+  b.build(G, true); return G; };
