@@ -1,4 +1,4 @@
-// Vernal Rock (Paradox Town Short): no Pilgrim wrote it down; named in 1741, split in 1774, reunited and dated "1620" in 1880.
+// The Parcel Post Bank (Paradox Town Short): in 1916 a bank in Vernal, Utah, had its pressed-brick front mailed to it by parcel post.
 // One persistent 3D canvas (View3D), name tags, captions. Voice: public/vernal/voice.mp3.
 import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, getInputProps, staticFile, useCurrentFrame } from "remotion";

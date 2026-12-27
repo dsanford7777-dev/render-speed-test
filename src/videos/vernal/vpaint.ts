@@ -66,7 +66,7 @@ export const crateTex = (label: boolean) => ctex("vnCrate" + (label ? "L" : ""),
 export const dialTex = () => ctex("vnDial", 256, 256, (g) => { g.fillStyle = "#1e1e22"; g.beginPath(); g.arc(128, 128, 126, 0, 7); g.fill(); g.fillStyle = "#f2ead6"; g.beginPath(); g.arc(128, 128, 112, 0, 7); g.fill();
   g.strokeStyle = "#1e1e22"; for (let k = 0; k <= 20; k++) { const a = Math.PI * (1 + k / 20), r0 = k % 5 ? 92 : 80; g.lineWidth = k % 5 ? 3 : 6; g.beginPath(); g.moveTo(128 + Math.cos(a) * r0, 128 + Math.sin(a) * r0); g.lineTo(128 + Math.cos(a) * 106, 128 + Math.sin(a) * 106); g.stroke(); }
   g.fillStyle = "#c8302a"; g.beginPath(); g.arc(128 + Math.cos(Math.PI * 2) * 98, 128, 6, 0, 7); g.fill(); });
-/** the route map, 1.6 x 1.1 m (1024 x 704): pale paper, the Utah-Colorado line, the names (verified words only), the route in
+/** the route map, 1.6 x 1.1 m (1024 x 704): pale paper, the Utah-Colorado line, only verified names (SALT LAKE CITY, VERNAL, UTAH; the state line unlabelled), the route in
  *  three legs: a heavy black rail line Salt Lake City -> into Colorado, a thin dashed narrow-gauge line back up toward Utah,
  *  a red dotted road for the trucks to Vernal; dots at both ends */
 export const MAP = { w: 1.6, h: 1.1, px: 640 };
@@ -77,14 +77,12 @@ export const mapTex = (leg: number) => ctex("vnMap" + leg, 1024, 704, (g, r) => 
   g.strokeStyle = "#5a3a22"; g.lineWidth = 12; g.strokeRect(14, 14, W - 28, H - 28);
   // the state line (Utah left, Colorado right)
   g.strokeStyle = "rgba(60,50,40,0.55)"; g.lineWidth = 5; g.setLineDash([22, 14]); g.beginPath(); g.moveTo(640, 30); g.lineTo(640, H - 30); g.stroke(); g.setLineDash([]);
-  fitText(g, "UTAH", 330, 610, 100, 420, "rgba(60,50,40,0.55)", SERIF, "700");
-  fitText(g, "COLORADO", 835, 640, 72, 330, "rgba(60,50,40,0.55)", SERIF, "700");
   const P = MAPPT, line = (pts: [number, number][], w: number, col: string, dash: number[]) => { g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash); g.lineCap = "round"; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); g.setLineDash([]); };
   if (leg >= 1) line([P.slc, [330, 380], [470, 450], [600, 500], P.mack], 16, "#1e1a1e", []);
   if (leg >= 2) line([P.mack, [690, 430], [640, 340], P.watson], 9, "#1e1a1e", [20, 12]);
   if (leg >= 3) line([P.watson, [560, 210], [510, 180], P.vernal], 10, "#c8302a", [4, 18]);
   const dot = (p: [number, number], col: string) => { g.fillStyle = "#1e1a1e"; g.beginPath(); g.arc(p[0], p[1], 20, 0, 7); g.fill(); g.fillStyle = col; g.beginPath(); g.arc(p[0], p[1], 13, 0, 7); g.fill(); };
   dot(P.slc, "#f4f0e4"); dot(P.vernal, "#c8302a");
-  fitText(g, "SALT LAKE CITY", 230, 270, 46, 380, "#1e1a1e", SERIF, "700");
-  fitText(g, "VERNAL", 400, 100, 56, 300, "#1e1a1e", SERIF, "700");
+  fitText(g, "SALT LAKE CITY", 250, 262, 64, 440, "#1e1a1e", SERIF, "700");
+  fitText(g, "VERNAL, UTAH", 440, 92, 64, 480, "#1e1a1e", SERIF, "700");
 });

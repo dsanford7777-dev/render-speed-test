@@ -1,6 +1,6 @@
-// The Plymouth sets (place.ts says where): the shore with the Rock's harbour, the town (square, liberty pole, Pilgrim Hall, the
-// Harlow house's doorstep) and one plain room. Background rules: sets carry no ink line (NOINK), ground shaded per pixel in world
-// space (soft value noise, no tiled bitmap), skies closed, water never one flat colour, nothing floats, no flat black holes.
+// The Vernal sets (place.ts says where): the Uinta Basin's sagebrush and dirt road, Vernal's Main Street with the bank, and one
+// plain room. Background rules: sets carry no ink line (NOINK), ground shaded per pixel in world
+// space (soft value noise, no tiled bitmap), skies closed, nothing floats, no flat black holes.
 import * as THREE from "three";
 import { Batch, boxGeo, V, lam } from "../bridge/build";
 import { planksHD } from "../bridge/paint";

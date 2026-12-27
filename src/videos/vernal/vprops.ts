@@ -93,7 +93,7 @@ export const buildVProp = (kind: VKind, w = 0): THREE.Group => {
     b.add(B(-0.22, 1.02, -0.24, -0.02, 1.024, -0.14), M("vnCard", "#f4f0e6")); }
   if (kind === "mapb") { // the route map on an easel: a board 1.6 x 1.1 m with its top at 2.05 m, three legs; w = legs drawn (0..3)
     const top = 2.05, mid = top - MAP.h / 2; b.add(B(-MAP.w / 2 - 0.04, mid - MAP.h / 2 - 0.04, 0.02, MAP.w / 2 + 0.04, top + 0.04, 0.06), dark);
-    for (const sx of [-1, 1]) b.add(B(sx * 0.55 - 0.03, 0, 0.06, sx * 0.55 + 0.03, top - 0.1, 0.1).rotateX(-0.06), oak);
+    for (const sx of [-1, 1]) b.add(B(sx * 0.55 - 0.03, 0, 0.07, sx * 0.55 + 0.03, top - 0.1, 0.11).rotateX(0.02), oak);
     b.add(B(-0.03, 0, 0.3, 0.03, top - 0.2, 0.36).rotateX(0.18), oak); b.add(B(-MAP.w / 2 + 0.05, mid - MAP.h / 2 - 0.1, -0.04, MAP.w / 2 - 0.05, mid - MAP.h / 2 - 0.04, 0.08), oak);
     const pg = new THREE.Mesh(new THREE.PlaneGeometry(MAP.w, MAP.h), new THREE.MeshLambertMaterial({ map: mapTex(Math.round(w)), emissive: new THREE.Color(0.25, 0.25, 0.25), emissiveMap: mapTex(Math.round(w)) })); pg.rotation.y = Math.PI; pg.position.set(0, mid, 0.015); g.add(pg); }
   if (kind === "truck") { // a 1916 chain-drive truck, heading +x: spoked wheels with solid tyres, a short hood, an open cab with a roof on posts, a stake bed loaded with crates (w = 1: loaded)
