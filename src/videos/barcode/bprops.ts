@@ -19,14 +19,17 @@ const strip = (pts: [number, number][], w: number, y: number) => { const pos: nu
   const uv = new Float32Array((pos.length / 3) * 2); g.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); return g; };
 const flat = (key: string, color: string) => lam(key, () => ({ color, side: THREE.DoubleSide }));
 
-/** one finger furrow along the points: thrown-up sand either side, a dark trough with a deeper core */
+/** one finger furrow along the points: a straight square-ended trough pressed into the sand, darker sand with its shadowed wall
+ *  on the sun's side and a lit lip on the other (no outline round it: brown-and-cream wavy strips read as bacon) */
 const furrow = (b: Batch, pts: [number, number][], w: number, y = 0.004) => {
   if (pts.length < 2) return;
-  const trough = flat("bcTrough", "#a88250"), core = flat("bcCore", "#6a4a26"), ridge = lam("bcRidge", () => ({ color: "#f6e4b4" }));
-  b.add(strip(pts, w * 1.25, y), trough); b.add(strip(pts, w * 0.62, y + 0.002), core);
-  for (const s of [-1, 1]) for (let i = 1; i < pts.length; i++) { const [ax, az] = pts[i - 1], [bx, bz] = pts[i], dx = bx - ax, dz = bz - az, l = Math.hypot(dx, dz) || 1, o = s * (w * 0.62 + 0.007);
-    b.add(rod(V(ax - dz / l * o, 0.002, az + dx / l * o), V(bx - dz / l * o, 0.002, bz + dx / l * o), 0.0065), ridge); }
-  for (const p of [pts[0], pts[pts.length - 1]]) { const c = new THREE.CircleGeometry(w * 0.62, 20); c.rotateX(-Math.PI / 2); c.translate(p[0], y + 0.001, p[1]); b.add(c, trough); }
+  const off = (o: number) => pts.map(([x, z], i) => { const [ax, az] = pts[Math.max(0, i - 1)], [bx, bz] = pts[Math.min(pts.length - 1, i + 1)], dx = bx - ax, dz = bz - az, l = Math.hypot(dx, dz) || 1; return [x - dz / l * o, z + dx / l * o] as [number, number]; });
+  b.add(strip(pts, w, y), flat("bcTrough", "#83705a"));
+  b.add(strip(off(-w * 0.34), w * 0.32, y + 0.002), flat("bcShade", "#5c4a38"));
+  b.add(strip(off(w * 0.5 + 0.005), 0.01, y + 0.001), flat("bcLip", "#f8e4b4"));
+  // loose grains pushed up along both edges, so it is sand and not a strip of wood
+  for (const s of [-1, 1]) off(s * (w * 0.5 + 0.009)).forEach(([x, z], i, L) => { if (!i) return; const [ax, az] = L[i - 1], n = Math.max(1, Math.round(Math.hypot(x - ax, z - az) / 0.055));
+    for (let k = 0; k < n; k++) { const t = (k + 0.5) / n, j = (k * 7 + (s > 0 ? 3 : 0)) % 5; b.add(new THREE.IcosahedronGeometry(0.0035 + j * 0.0009, 0).translate(ax + (x - ax) * t + (j - 2) * 0.004, 0.004, az + (z - az) * t + (j - 2) * 0.007), lam("bcRidge", () => ({ color: "#f6e4b4" }))); } });
 };
 
 export const buildBProp = (kind: string, w = 0): THREE.Group => {
@@ -35,14 +38,16 @@ export const buildBProp = (kind: string, w = 0): THREE.Group => {
     steel = M("bcSteel", "#9aa4ac"), skin = lam("bcSkin", () => ({ color: "#f0c49c" }));
   let ink = false;
   if (kind === "grooves") { // the four lines: origin at the fingertips, running w/100 m toward -z
-    const L = w / 100; if (L > 0.02) GROOVES.forEach(([x, wd], i) => furrow(b, Array.from({ length: 9 }, (_, k) => [x + 0.006 * Math.sin(k * 1.3 + i * 2), -L * (k / 8)] as [number, number]), wd)); }
+    const L = w / 100; if (L > 0.02) GROOVES.forEach(([x, wd]) => furrow(b, [[x, 0], [x, -L]], wd)); }
   if (kind === "hand") { // a right hand, four fingers dug into the sand at the origin, the palm and wrist toward +z and up
     ink = true;
     GROOVES.forEach(([x, wd], i) => { const r = Math.min(0.034, Math.max(0.022, wd * 0.55)), tip = V(x, 0.012, 0.012), mid = V(x * 0.95, 0.085, 0.07), base = V(x * 0.72, 0.115, 0.17);
       b.add(rod(tip, mid, r), skin); b.add(rod(mid, base, r * 1.08), skin); void i; });
     const palm = new THREE.SphereGeometry(1, 20, 14); palm.scale(0.125, 0.055, 0.1); palm.translate(0, 0.125, 0.21); b.add(palm, skin);
     b.add(rod(V(-0.09, 0.12, 0.2), V(-0.19, 0.07, 0.13), 0.033), skin); b.add(rod(V(-0.19, 0.07, 0.13), V(-0.2, 0.045, 0.05), 0.028), skin);
-    b.add(rod(V(0, 0.13, 0.25), V(0, 0.17, 0.34), 0.062), skin); }
+    b.add(rod(V(0, 0.13, 0.25), V(0, 0.17, 0.34), 0.05), skin); }
+  if (kind === "knees") { // a kneeling man's thighs folded forward onto the sand (origin under his middle, knees toward -z)
+    ink = true; const pants = M("bcKnees", "#a8875a"); for (const s of [-1, 1]) b.add(rod(V(s * 0.1, 0.05, -0.02), V(s * 0.23, 0.05, -0.11), 0.058), pants); }
   if (kind === "clumps") { // sand heaped in front of the dragging fingers
     for (let k = 0; k < 30; k++) { const s = new THREE.IcosahedronGeometry(0.01 + ((k * 7) % 4) * 0.005, 0); s.translate(((k * 37) % 31 - 15) * 0.012, 0.008, ((k * 17) % 7) * 0.012); b.add(s, lam("bcRidge", () => ({ color: "#f6e4b4" }))); } }
   if (kind === "sleeve" || kind === "forearm") { // a unit limb along +z (scaled to its length by the world)

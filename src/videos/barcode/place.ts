@@ -12,4 +12,4 @@ export const Bc = at("beach"), Rm = at("room"), Mk = at("market");
 export const groundY = (_set: SetKey, _x: number, _z: number) => 0;
 export const SUN: V3 = [-0.45, 0.65, -0.5];
 /** the four finger grooves: x offset from the hand's middle and width (m): wide and narrow, never a printed code */
-export const GROOVES: [number, number][] = [[-0.135, 0.056], [-0.045, 0.028], [0.045, 0.066], [0.135, 0.032]];
+export const GROOVES: [number, number][] = [[-0.135, 0.07], [-0.045, 0.018], [0.045, 0.086], [0.135, 0.032]];

@@ -17,12 +17,14 @@ export const flagTex = (state: FlagState) => ctex("sfFlag2_" + state, 1050, 750,
   g.fillStyle = "rgba(60,40,20,0.08)"; for (let k = 0; k < 900; k++) g.fillRect(r() * W, r() * H, 3 + r() * 12, 2);
   // the lost star: the one nearest LOST
   let li = 0; STARS.forEach(([u, v], i) => { if (Math.hypot(u - LOST.u, v - LOST.v) < Math.hypot(STARS[li][0] - LOST.u, STARS[li][1] - LOST.v)) li = i; });
-  STARS.forEach(([u, v], i) => { if (i === li && (state === "nostar" || state === "today" || state === "holes")) return; g.fillStyle = WHITE; star(g, u * W, v * H, 34, (i % 3 - 1) * 0.12); g.fill(); });
+  STARS.forEach(([u, v], i) => { if (i === li && (state === "cut" || state === "nostar" || state === "today" || state === "holes")) return; g.fillStyle = WHITE; star(g, u * W, v * H, 34, (i % 3 - 1) * 0.12); g.fill(); });
   const hole = (path: () => void) => { g.save(); g.globalCompositeOperation = "destination-out"; path(); g.fillStyle = "#000"; g.fill(); g.restore(); path(); g.strokeStyle = INK; g.lineWidth = 6; g.stroke(); };
   if (state === "nostar" || state === "today" || state === "holes") hole(() => star(g, STARS[li][0] * W, STARS[li][1] * H, 46));
+  // frame 0: the empty star-shaped hole, bigger, with a pale frayed edge so it reads on the blue
+  if (state === "cut") { const path = () => star(g, STARS[li][0] * W, STARS[li][1] * H, 60); hole(path); path(); g.strokeStyle = "#f2ead8"; g.lineWidth = 9; g.stroke(); }
   const sq = (u: number, v: number, s: number) => hole(() => { g.beginPath(); g.rect(u * W - s / 2, v * H - s / 2, s, s); });
-  if (state === "cut") { const s = (NOTCH.s / FLAG.w) * W; sq(NOTCH.u, NOTCH.v, s); }
-  if (state === "holes") for (const [u, v, s] of [[0.66, 0.95, 100], [0.86, 0.94, 80], [0.47, 0.96, 70], [0.97, 0.7, 90], [0.96, 0.42, 80], [0.97, 0.15, 90], [0.72, 0.62, 66], [0.56, 0.3, 60], [0.82, 0.3, 74], [0.3, 0.93, 80], [0.12, 0.75, 60]]) sq(u, v, s);
+  if (state === "cut") { const s = (NOTCH.s / FLAG.w) * W; sq(NOTCH.u, 1 - s / 2 / H + 0.01, s); }
+  if (state === "holes" || state === "cut") for (const [u, v, s] of [...(state === "cut" ? [] : [[0.66, 0.95, 100], [0.47, 0.96, 70]]), [0.86, 0.94, 80], [0.97, 0.7, 90], [0.96, 0.42, 80], [0.97, 0.15, 90], [0.72, 0.62, 66], [0.56, 0.3, 60], [0.82, 0.3, 74], [0.3, 0.93, 80], [0.12, 0.75, 60]]) sq(u, v, s);
   if (state === "today") { const x1 = W * TODAY_K; g.save(); g.globalCompositeOperation = "destination-out"; g.beginPath(); g.moveTo(x1, 0); for (let y = 0; y <= H; y += 25) g.lineTo(x1 - r() * 40, y); g.lineTo(W + 5, H); g.lineTo(W + 5, 0); g.closePath(); g.fill(); g.restore(); sq(0.5, 0.95, 70); sq(0.3, 0.7, 40); }
   g.strokeStyle = INK; g.lineWidth = 7; if (state === "today") g.strokeRect(4, 4, W * TODAY_K - 45, H - 8); else g.strokeRect(4, 4, W - 8, H - 8);
 });
