@@ -255,8 +255,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // crack zigzagged up through its side.: the belfry: the bell hanging still after its ringing, a thin new crack zigzagging up from
   // the top of the drilled gap, the ringer staring (pill SECOND CRACK)
   zig: (s, f) => { const c = face(AX_B, 0.62), w = stage(f, s.a, s.a + 36, [2, 3, 4, 5]), Rg = Rm(1.14 + 0.05, 0, -0.95);
-    const cam = move({ pos: Rm(0.55, 1.75, -1.55), look: Rm(0.15, 1.55, 0.6) }, { pos: Rm(0.5, 1.72, -1.35), look: Rm(0.15, 1.55, 0.6) }, f, s.a, s.b);
-    return { light: "belfry", lampAt: Rm(-0.2, 2.4, -1.2), dof: 0.02, focus: c, cam: { ...cam, fov: 48 },
+    const cam = move({ pos: add(c, 0.34, 0.12, -1.65), look: add(c, 0, -0.04, 0) }, { pos: add(c, 0.3, 0.1, -1.48), look: add(c, 0, -0.04, 0) }, f, s.a, s.b);
+    return { light: "belfry", lampAt: Rm(-0.2, 2.4, -1.2), closeup: true, dof: 0.02, focus: c, cam: { ...cam, fov: 42 },
       people: [],
       fg: [{ kind: "bellW", p: AX_B, w }, { kind: "frame", p: Rm(FRAME.x, 0, FRAME.z) }],
       tubes: ropeAt(WHEEL, [add(WHEEL, 0, -0.6, -0.55), add(WHEEL, 0, -1.4, -0.55)]),
@@ -272,10 +272,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // A newspaper said the old bell now hung "irreparably cracked.": a man in the street reads the Public Ledger, frowning, the State
   // House's steeple behind him (pill PUBLIC LEDGER / FEB. 26, 1846)
   paper: (s, f) => { const Rd = Tn(-1.2, 0, 8.0);
-    const cam = move({ pos: Tn(-1.0, 1.3, 4.5), look: Tn(-1.3, 1.0, 12) }, { pos: Tn(-1.05, 1.3, 4.8), look: Tn(-1.3, 1.0, 12) }, f, s.a, s.b);
-    const h = held(cam, Rd, "ledger", 1.05);
+    // (a step back and aimed a little up, so the hat sits clear under the pill; the paper stays above the captions)
+    const cam = move({ pos: Tn(-1.0, 1.3, 3.85), look: Tn(-1.3, 1.25, 12) }, { pos: Tn(-1.05, 1.3, 4.1), look: Tn(-1.3, 1.25, 12) }, f, s.a, s.b);
+    const h = held(cam, Rd, "ledger", 1.08, 0.9);
     return { light: "town", dof: 0.01, focus: head(Rd), cam: { ...cam, fov: 54 },
       people: [P("reader", Rd, "sad", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips, crop: ["the State House"],
+      fg: [{ kind: "barrel", p: Tn(-1.68, 0, 6.9) }, { kind: "barrel", p: Tn(-0.3, 0, 7.15) }],
       subjects: [["the reader", head(Rd), 0.25], ["the paper", h.card.p, 0.05]] }; },
   // It never rang freely again.: the belfry, still: the rope hangs slack from the wheel and is tied off on a post's iron cleat,
   // its spare end coiled; the cracked bell hangs silent behind
