@@ -55,9 +55,11 @@ export const buildBProp = (kind: string, w = 0): THREE.Group => {
     b.add(new THREE.CylinderGeometry(0.075, 0.062, 1, 16).rotateX(-Math.PI / 2).translate(0, 0, 0.5), sh);
     b.add(new THREE.CylinderGeometry(0.07, 0.07, 0.07, 16).rotateX(-Math.PI / 2).translate(0, 0, 0.04), sh); }
   if (kind === "ball") { ink = true; b.add(new THREE.SphereGeometry(0.066, 16, 12), lam("bcShirt", () => ({ color: "#f4efe2" }))); } // the sleeve's shoulder end
-  if (kind === "redarm") { // the gum holder's sleeve, a unit limb along +z (scaled to its length by the world)
-    ink = true; b.add(new THREE.CylinderGeometry(0.024, 0.024, 1, 14).rotateX(-Math.PI / 2).translate(0, 0, 0.5), M("bcRedArm", "#c8503a")); }
-  if (kind === "redjoint") { ink = true; b.add(new THREE.SphereGeometry(0.025, 14, 10), M("bcRedArm", "#c8503a")); }
+  // the gum holder's arm: unlit, in his shirt's orange as it shows on screen (lit by the shop, its underside went dark red-brown)
+  const shirt = new THREE.MeshBasicMaterial({ color: "#c8461f" });
+  if (kind === "redarm") { // a unit limb along +z (scaled to its length by the world)
+    ink = true; b.add(new THREE.CylinderGeometry(0.026, 0.026, 1, 14).rotateX(-Math.PI / 2).translate(0, 0, 0.5), shirt); }
+  if (kind === "redjoint") { ink = true; b.add(new THREE.SphereGeometry(0.027, 14, 10), shirt); }
   if (kind === "shells") { for (const [x, z, s, c] of [[0, 0, 1, "#f4a080"], [0.28, 0.1, 0.6, "#fbf0e0"], [-0.34, -0.05, 0.75, "#e88a6a"]] as [number, number, number, string][]) { const f = new THREE.SphereGeometry(0.07 * s, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2); f.scale(1, 0.45, 0.85); f.translate(x, 0, z); b.add(f, M("bcShell" + c, c));
       for (let k = -2; k <= 2; k++) b.add(rod(V(x, 0.033 * s, z + 0.045 * s), V(x + k * 0.025 * s, 0.02 * s, z - 0.05 * s), 0.004), M("bcShellR", "#c86a54")); } }
   if (kind === "star") { ink = true; const m = M("bcStar", "#e8703c"); for (let k = 0; k < 5; k++) { const a = (k / 5) * Math.PI * 2; b.add(rod(V(0, 0.018, 0), V(Math.cos(a) * 0.12, 0.012, Math.sin(a) * 0.12), 0.022), m); } }
@@ -128,13 +130,14 @@ export const buildBProp = (kind: string, w = 0): THREE.Group => {
       b.add(B(L / 2, y - h, z - t, x1, y + h, z + t), foil); b.add(B(L / 2 + L * 0.06, y - h * 1.03, z - t * 1.15, L / 2 + L * 0.14, y + h * 1.03, z + t * 1.15), band);
       if (y < 0) { b.add(B(x1, y - h * 0.92, z - t * 0.8, x1 + L * 0.14, y + h * 0.92, z + t * 0.8), chew);
         for (const k of [0.035, 0.07, 0.105]) b.add(B(x1 + L * k, y - h * 0.85, z - t * 0.9, x1 + L * (k + 0.008), y + h * 0.85, z - t * 0.8), score); } } }
-  if (kind === "pinch" || kind === "pinchArm") { // a hand holding the pack by its -x end (origin at that end): thumb on the face,
+  if (kind === "pinch" || kind === "pinchArm" || kind === "pinchOwn") { // ("pinchOwn": in the gum holder's own tan)
+    const hs = kind === "pinchOwn" ? lam("bcSkinOwn", () => ({ color: "#ac8262", emissive: new THREE.Color("#553828") })) : skin; // a hand holding the pack by its -x end (origin at that end): thumb on the face,
     // fingers behind; "pinchArm" adds the cashier's sleeve running out of the picture
     ink = true;
-    b.add(rod(V(-0.045, -0.04, -0.035), V(0.022, -0.012, -0.034), 0.014), skin);
-    for (const y of [0.022, -0.008, -0.038]) b.add(rod(V(-0.05, y - 0.012, 0.034), V(0.03, y, 0.03), 0.0135), skin);
-    const palm = new THREE.SphereGeometry(1, 18, 12); palm.scale(0.038, 0.05, 0.04); palm.translate(-0.05, -0.022, 0); b.add(palm, skin);
-    b.add(rod(V(-0.06, -0.028, 0), V(-0.11, -0.045, 0), 0.026), skin);
+    b.add(rod(V(-0.045, -0.04, -0.035), V(0.022, -0.012, -0.034), 0.014), hs);
+    for (const y of [0.022, -0.008, -0.038]) b.add(rod(V(-0.05, y - 0.012, 0.034), V(0.03, y, 0.03), 0.0135), hs);
+    const palm = new THREE.SphereGeometry(1, 18, 12); palm.scale(0.038, 0.05, 0.04); palm.translate(-0.05, -0.022, 0); b.add(palm, hs);
+    b.add(rod(V(-0.06, -0.028, 0), V(-0.11, -0.045, 0), 0.026), hs);
     if (kind === "pinchArm") b.add(rod(V(-0.14, -0.05, 0), V(-0.6, -0.07, 0.06), 0.042), M("bcCuff", "#2e8a7a")); }
   if (kind === "patent") { b.add(new THREE.PlaneGeometry(0.42, 0.54).rotateY(Math.PI), lam("bcPatM", () => ({ map: patentTex(), emissive: new THREE.Color(0.35, 0.35, 0.35), side: THREE.DoubleSide }))); }
   if (kind === "disc") { // the bull's-eye on a card standing on the table (origin at its middle), turned by roll
