@@ -26,7 +26,7 @@ const shaftPart = (y0: number, y1: number) => { const k = Math.SQRT1_2, g = new 
  *  Below the stump's top the marble is pale, the band is brownish, above it a warmer grey (the three marbles). */
 const addMon = (b: Batch, w: number) => {
   const top = w === 0 || w === 1 ? MON.shaft : w / 10;
-  const low = lam("mnLow", () => ({ map: rep(courseTex(), 1, 1), color: "#f6f1e2", flatShading: true })), band = lam("mnBand", () => ({ map: rep(streakTex(), 2, 2), color: "#b98c5c", flatShading: true })),
+  const low = lam("mnLow", () => ({ map: rep(courseTex(), 1, 1), color: "#f6f1e2", flatShading: true })), band = lam("mnBand", () => ({ map: rep(courseTex(), 1, 1), color: "#b4a08a", flatShading: true })),
     up = lam("mnUp", () => ({ map: rep(courseTex(), 1, 1), color: "#d2c7ae", flatShading: true }));
   b.add(shaftPart(0, Math.min(top, MON.stop)), low);
   if (top > MON.stop) b.add(shaftPart(MON.stop, Math.min(top, MON.band)), band);
@@ -57,14 +57,14 @@ export const buildMProp = (kind: MKind, w = 0): THREE.Group => {
       b.add(B(-h, 1.25, s * (h + 0.9) - 0.1, h, 1.45, s * (h + 0.9) + 0.1), oak); } }
   if (kind === "tip") { // the aluminum pyramid (origin at its base's middle), w/10 m tall (life size 0.23)
     const H = (w || 2) / 10, c = new THREE.ConeGeometry(H * 0.62 * Math.SQRT1_2 * 1.2, H, 4).toNonIndexed(); c.rotateY(Math.PI / 4); c.translate(0, H / 2, 0); c.computeVertexNormals(); b.add(c, lam("mnAlumS", () => ({ color: "#c3ccd8", emissive: new THREE.Color("#1c2028"), flatShading: true }))); }
-  if (kind === "stripeBlock") { b.add(B(-0.7, 0, -0.45, 0.7, 0.7, 0.45), lam("mnStreakB", () => ({ map: rep(streakTex(), 0.6, 0.6), color: "#c29668" }))); }
+  if (kind === "stripeBlock") { b.add(B(-0.7, 0, -0.45, 0.7, 0.7, 0.45), lam("mnStreakB", () => ({ map: rep(streakTex(), 1, 1), color: "#c4b098" }))); }
   if (kind === "popeBlock") { // the Pope's stone: a veined marble slab with a carved border, standing on two timbers (0.9 x 0.56 x 0.22 m)
     for (const sx of [-0.3, 0.3]) b.add(B(sx - 0.07, 0, -0.2, sx + 0.07, 0.08, 0.2), dark);
     b.add(B(-0.45, 0.08, -0.1, 0.45, 0.64, 0.1), M("mnPopeS", "#d8d2c6"));
     const f = new THREE.PlaneGeometry(0.9, 0.56); f.rotateY(Math.PI); f.translate(0, 0.36, -0.102); b.add(f, lam("mnVeinM", () => ({ map: veinTex() }))); }
   if (kind === "block") { b.add(B(-0.55, 0, -0.45, 0.55, 0.7, 0.45), marble); }
   if (kind === "cart") { // a two-wheeled stone cart along x with two blocks: w 1 = brown-streaked stone, else white
-    const stone = w === 1 ? lam("mnStreakB", () => ({ map: rep(streakTex(), 0.6, 0.6), color: "#c29668" })) : marble;
+    const stone = w === 1 ? lam("mnStreakB", () => ({ map: rep(streakTex(), 1, 1), color: "#c4b098" })) : marble;
     b.add(B(-1.3, 0.75, -0.7, 1.3, 0.9, 0.7), oak); for (const sz of [-1, 1]) b.add(B(-1.3, 0.9, sz * 0.7 - 0.05, 1.3, 1.05, sz * 0.7 + 0.05), dark);
     b.add(B(-1.05, 0.9, -0.5, -0.05, 1.55, 0.5), stone); b.add(B(0.1, 0.9, -0.5, 1.1, 1.45, 0.5), stone);
     for (const sz of [-0.85, 0.85]) { const t = new THREE.TorusGeometry(0.62, 0.07, 8, 32); t.translate(0, 0.69, sz); b.add(t, dark); for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2; b.add(beam(V(0, 0.69, sz), V(Math.cos(a) * 0.6, 0.69 + Math.sin(a) * 0.6, sz), 0.07), oak); } b.add(cyl(0.11, 0.11, 0.16, 0, 0, 0, 10).rotateX(Math.PI / 2).translate(0, 0.69, sz), iron); }
