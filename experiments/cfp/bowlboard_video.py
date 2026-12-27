@@ -154,6 +154,7 @@ def episode(f):
     final = lambda g: {"kind": "pill", "text": g["score"], "sub": f"Final: {g['winner']}", "y": 24.5, "size": 104}
     STAND = S.board("stand", f"RIGHT OUT OF {n}", ["CLAUDE: 13", "GEMINI: 13", "GPT: 12", "BETTER RECORD: 12", "GROK: 9"])
     DUEL = S.board("duel", f"AFTER {n} BOWLS", ["THE RULE: 12", "GROK: 9"], "DARKB")
+    KEPT = S.board("kept", "IF GROK KEPT THE RULE", ["THE RULE: 12", "GROK: 12"], "DARKB")
     RULE = S.board("rule", "THE RULE", ["BETTER RECORD WINS", "TIED? BIGGER MARGIN"], "GREEN")
     # 0: the hook
     S.seg()
@@ -180,7 +181,7 @@ def episode(f):
     S.p("Three times, it broke away. Liberty. Central Michigan. Minnesota.", "3 times, it broke away. Liberty. Central Michigan. Minnesota.",
         f'bd(s, f, {DEV}(f >= Wn(2, "minnesota", 1) ? [2] : f >= Wn(2, "central", 1) ? [1] : f >= Wn(2, "liberty", 1) ? [0] : []), -1, K, ["Marshall", "Central Michigan"])', "same comparison", cue="times")
     S.p("All three lost.", "All 3 lost.", 'ai(s, f, "grok", "dazed", 1, K)', "B14 New Mexico 34-20 Liberty; B20 Marshall 41-24 Central Michigan; B21 UCF 24-3 Minnesota")
-    S.p("Stick to the rule, and Grok has twelve too.", "Stick to the rule, and Grok has 12 too.", f'bd(s, f, {DUEL}([0, 1]), -1, K)', "9 right + the 3 games where the baseline had the winner")
+    S.p("Stick to the rule, and Grok has twelve too.", "Stick to the rule, and Grok has 12 too.", f'bd(s, f, {KEPT}([1]), -1, K)', "9 right + the 3 games where the baseline had the winner")
     # 3: the picks it was surest of
     SURE = S.board("sure", "GROK'S 2 SUREST PICKS", ["1. TOLEDO (11-2)", "2. UTSA (11-2)"], "DARKB")
     g9, g12, g19, g3, g21 = (G[i] for i in ("B09", "B12", "B19", "B03", "B21"))
@@ -188,8 +189,8 @@ def episode(f):
     S.p("Each A.I. also ranked its picks, surest first.", "Each AI also ranked its picks, surest first.", 'four(s, f, { grok: "smile" }, -1, K)', "prompt.txt: 36 picks in order of confidence")
     S.p("Grok's top two were Toledo and U-T-S-A, both eleven and two.", "Grok's top 2 were Toledo and UTSA, both 11-2.",
         f'bd(s, f, {SURE}(f >= Wn(3, "utsa", 1) ? [1] : f >= Wn(3, "toledo", 1) ? [0] : []), 1, K, ["Toledo", "Georgia Southern"])', "Grok's entry: B09 Toledo first (36 confidence points), B12 UTSA second (35); records in teams.csv")
-    S.p("Toledo lost to Georgia Southern, twenty-one to thirteen.", "Toledo lost to Georgia Southern, 21-13.", 'hc(s, f, "Georgia Southern", "Toledo", "grin", -1, K)', "result B09 Cure Bowl", item=final(g9), cue="lost")
-    S.p("U-T-S-A lost to Air Force, thirty-one to seven.", "UTSA lost to Air Force, 31-7.", 'hc(s, f, "Air Force", "UTSA", "grin", 1, K)', "result B12 Armed Forces Bowl", item=final(g12), cue="lost")
+    S.p("Toledo lost to Georgia Southern, twenty-one to thirteen.", "Toledo lost to Georgia Southern, 21-13.", 'hc(s, f, "Georgia Southern", "Toledo", "grin", -1, K)', "result B09 Cure Bowl", item=final(g9))
+    S.p("U-T-S-A lost to Air Force, thirty-one to seven.", "UTSA lost to Air Force, 31-7.", 'hc(s, f, "Air Force", "UTSA", "grin", 1, K)', "result B12 Armed Forces Bowl", item=final(g12))
     # 4: who saw them coming
     S.seg()
     S.p("The others saw those coming.", "The others saw those coming.", 'four(s, f, { claude: "grin", gpt: "grin", gemini: "grin", grok: "dazed" }, 1, K)', "entries B09, B12")
@@ -205,7 +206,7 @@ def episode(f):
         "no right entry and baseline wrong: " + ", ".join(g["id"] for g in fo))
     S.p("North Carolina and Illinois were both six and six, and they played in Charlotte.", "North Carolina and Illinois were both 6-6, and they played in Charlotte.", 'two(s, f, ["North Carolina", "set"], ["Illinois", "set"], 1, K)', "teams.csv; prompt.txt B19 site")
     S.p("Every A.I. took North Carolina.", "Every AI took North Carolina.", 'four(s, f, { claude: "smile", gpt: "smile", grok: "smile", gemini: "smile" }, -1, K)', "entries B19")
-    S.p("Illinois won by twenty-one.", "Illinois won by 21.", 'hc(s, f, "Illinois", "North Carolina", "grin", 1, K)', "result B19 35-14", item=final(g19), cue="won")
+    S.p("Illinois won by twenty-one.", "Illinois won by 21.", 'hc(s, f, "Illinois", "North Carolina", "grin", 1, K)', "result B19 35-14", item=final(g19))
     S.p("They all had South Alabama, too. Fresno State won by thirty-one.", "They all had South Alabama, too. Fresno State won by 31.", 'hc(s, f, "Fresno State", "South Alabama", "grin", -1, K)', "entries and result B03 38-7", item=final(g3), cue="South")
     # 6: the standings
     S.seg()

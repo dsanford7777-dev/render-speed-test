@@ -13,6 +13,7 @@ void W; void on; void beat; void seeds; void aside; void NAVY; void DARKB; void 
 
 const stand = (hi: number[] = []) => page("bowlboard_stand", "RIGHT OUT OF 21", ["CLAUDE: 13", "GEMINI: 13", "GPT: 12", "BETTER RECORD: 12", "GROK: 9"], hi, NAVY);
 const duel = (hi: number[] = []) => page("bowlboard_duel", "AFTER 21 BOWLS", ["THE RULE: 12", "GROK: 9"], hi, DARKB);
+const kept = (hi: number[] = []) => page("bowlboard_kept", "IF GROK KEPT THE RULE", ["THE RULE: 12", "GROK: 12"], hi, DARKB);
 const rule = (hi: number[] = []) => page("bowlboard_rule", "THE RULE", ["BETTER RECORD WINS", "TIED? BIGGER MARGIN"], hi, GREEN);
 const dev = (hi: number[] = []) => page("bowlboard_dev", "GROK BROKE THE RULE", ["LIBERTY: LOST", "CENTRAL MICHIGAN: LOST", "MINNESOTA: LOST"], hi, RED);
 const sure = (hi: number[] = []) => page("bowlboard_sure", "GROK'S 2 SUREST PICKS", ["1. TOLEDO (11-2)", "2. UTSA (11-2)"], hi, DARKB);
@@ -50,9 +51,9 @@ const CUTS: [string, number][] = [
   // 3.1: Grok's top 2 were Toledo and UTSA, both 11-2.
   ["s3p1", Wn(3, "groks", 1) - 2],
   // 3.2: Toledo lost to Georgia Southern, 21-13.
-  ["s3p2", Wn(3, "lost", 1) - 2],
+  ["s3p2", Wn(3, "toledo", 2) - 2],
   // 3.3: UTSA lost to Air Force, 31-7.
-  ["s3p3", Wn(3, "lost", 2) - 2],
+  ["s3p3", Wn(3, "utsa", 2) - 2],
   // 4.0: The others saw those coming.
   ["s4p0", A(4)],
   // 4.1: Georgia Southern was the upset special for GPT and Gemini.
@@ -68,7 +69,7 @@ const CUTS: [string, number][] = [
   // 5.2: Every AI took North Carolina.
   ["s5p2", Wn(5, "every", 1) - 2],
   // 5.3: Illinois won by 21.
-  ["s5p3", Wn(5, "won", 1) - 2],
+  ["s5p3", Wn(5, "illinois", 2) - 2],
   // 5.4: They all had South Alabama, too. Fresno State won by 31.
   ["s5p4", Wn(5, "south", 1) - 2],
   // 6.0: So here's the board. Grok, 9. GPT, 12, tied with the rule.
@@ -114,15 +115,15 @@ const SPECS: Record<string, Spec> = {
   // All 3 lost.
   s2p4: (s, f) => { const K = Wn(2, "all", 1); void K; return ai(s, f, "grok", "dazed", 1, K); },
   // Stick to the rule, and Grok has 12 too.
-  s2p5: (s, f) => { const K = Wn(2, "stick", 1); void K; return bd(s, f, duel([0, 1]), -1, K, ["Fresno State", "South Alabama"]); },
+  s2p5: (s, f) => { const K = Wn(2, "stick", 1); void K; return bd(s, f, kept([1]), -1, K, ["Fresno State", "South Alabama"]); },
   // Each AI also ranked its picks, surest first.
   s3p0: (s, f) => { const K = Wn(3, "each", 1); void K; return four(s, f, { grok: "smile" }, -1, K); },
   // Grok's top 2 were Toledo and UTSA, both 11-2.
   s3p1: (s, f) => { const K = Wn(3, "groks", 1); void K; return bd(s, f, sure(f >= Wn(3, "utsa", 1) ? [1] : f >= Wn(3, "toledo", 1) ? [0] : []), 1, K, ["Toledo", "Georgia Southern"]); },
   // Toledo lost to Georgia Southern, 21-13.
-  s3p2: (s, f) => { const K = Wn(3, "lost", 1); void K; return hc(s, f, "Georgia Southern", "Toledo", "grin", -1, K); },
+  s3p2: (s, f) => { const K = Wn(3, "toledo", 2); void K; return hc(s, f, "Georgia Southern", "Toledo", "grin", -1, K); },
   // UTSA lost to Air Force, 31-7.
-  s3p3: (s, f) => { const K = Wn(3, "lost", 2); void K; return hc(s, f, "Air Force", "UTSA", "grin", 1, K); },
+  s3p3: (s, f) => { const K = Wn(3, "utsa", 2); void K; return hc(s, f, "Air Force", "UTSA", "grin", 1, K); },
   // The others saw those coming.
   s4p0: (s, f) => { const K = Wn(4, "the", 1); void K; return four(s, f, { claude: "grin", gpt: "grin", gemini: "grin", grok: "dazed" }, 1, K); },
   // Georgia Southern was the upset special for GPT and Gemini.
@@ -138,7 +139,7 @@ const SPECS: Record<string, Spec> = {
   // Every AI took North Carolina.
   s5p2: (s, f) => { const K = Wn(5, "every", 1); void K; return four(s, f, { claude: "smile", gpt: "smile", grok: "smile", gemini: "smile" }, -1, K); },
   // Illinois won by 21.
-  s5p3: (s, f) => { const K = Wn(5, "won", 1); void K; return hc(s, f, "Illinois", "North Carolina", "grin", 1, K); },
+  s5p3: (s, f) => { const K = Wn(5, "illinois", 2); void K; return hc(s, f, "Illinois", "North Carolina", "grin", 1, K); },
   // They all had South Alabama, too. Fresno State won by 31.
   s5p4: (s, f) => { const K = Wn(5, "south", 1); void K; return hc(s, f, "Fresno State", "South Alabama", "grin", -1, K); },
   // So here's the board. Grok, 9. GPT, 12, tied with the rule.
@@ -163,11 +164,11 @@ const B = (g: string) => STORY.SHOTS.find((x) => x.g === g)!.b;
 export const ITEMS = (): Item[] => ([
   { key: "s0p2-i", kind: "tag", text: "GROK 4.7", y: 18.2, bg: "#22222a", f0: Wn(0, "grok", 1), f1: B("s0p2") },
   { key: "s2p1-i", kind: "tag", text: "GROK 4.7", y: 18.2, bg: "#22222a", f0: Wn(2, "heres", 1), f1: B("s2p1") },
-  { key: "s3p2-i", kind: "pill", text: "21-13", sub: "Final: Georgia Southern", y: 24.5, size: 104, f0: Wn(3, "lost", 1), f1: B("s3p2") },
-  { key: "s3p3-i", kind: "pill", text: "31-7", sub: "Final: Air Force", y: 24.5, size: 104, f0: Wn(3, "lost", 2), f1: B("s3p3") },
+  { key: "s3p2-i", kind: "pill", text: "21-13", sub: "Final: Georgia Southern", y: 24.5, size: 104, f0: Wn(3, "toledo", 2), f1: B("s3p2") },
+  { key: "s3p3-i", kind: "pill", text: "31-7", sub: "Final: Air Force", y: 24.5, size: 104, f0: Wn(3, "utsa", 2), f1: B("s3p3") },
   { key: "s4p2-i", kind: "tag", text: "GEMINI 4 HYDROGEN", y: 18.2, bg: "#3f7fe8", f0: Wn(4, "geminis", 1), f1: B("s4p2") },
   { key: "s4p3-i", kind: "tag", text: "CLAUDE HAIKU 5.5", y: 18.2, bg: "#d97745", f0: Wn(4, "and", 2), f1: B("s4p3") },
-  { key: "s5p3-i", kind: "pill", text: "35-14", sub: "Final: Illinois", y: 24.5, size: 104, f0: Wn(5, "won", 1), f1: B("s5p3") },
+  { key: "s5p3-i", kind: "pill", text: "35-14", sub: "Final: Illinois", y: 24.5, size: 104, f0: Wn(5, "illinois", 2), f1: B("s5p3") },
   { key: "s5p4-i", kind: "pill", text: "38-7", sub: "Final: Fresno State", y: 24.5, size: 104, f0: Wn(5, "south", 1), f1: B("s5p4") },
   { key: "s6p3-i", kind: "tag", text: "CLAUDE HAIKU 5.5", y: 18.2, bg: "#d97745", f0: Wn(6, "claude", 2), f1: B("s6p3") },
   { key: "s6p4-i", kind: "pill", text: "24-3", sub: "Final: UCF", y: 24.5, size: 104, f0: Wn(6, "saturday", 1), f1: B("s6p4") },
