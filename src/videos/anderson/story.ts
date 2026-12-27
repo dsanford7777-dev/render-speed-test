@@ -270,13 +270,27 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
         ...[[2.6, 68, 4.5], [1, 62, 5.5]].map(([x, z, w]) => ({ kind: "boatwake", p: Co(x, 0, z), yaw: PI / 2, w }))],
       wholes: ADKEYS(p, yaw, pitch, 0.04),
       subjects: [["the Skyraider", p, 3]] }; },
-  // Waves pulled them apart, but both reached land unhurt.: from the beach: the breakers roll in, the two rafts far apart in them,
-  // one to each side, each man paddling for the sand
-  surf: (s, f) => { const t = f - s.a, cam = move({ pos: Co(0, 1.5, 0.2), look: Co(0, 0.5, 12) }, { pos: Co(0, 1.5, 0.5), look: Co(0, 0.5, 12) }, f, s.a, s.b);
-    const r1 = Co(-0.4, 0, 7.0 - 0.008 * t), r2 = Co(1.5, 0, 9.6 - 0.02 * t), a = rafter("andH", r1, cam), b = rafter("eastwood", r2, cam, "nervous");
-    return { light: "coastD", dof: 0.02, focus: r1, cam,
-      people: [a.person, b.person], fg: [{ kind: "raft", p: r1, yaw: 0.3 }, { kind: "raft", p: r2, yaw: -0.4 }, a.paddle, b.paddle,
-        ...[[-4, 5.5], [0.5, 7], [4, 6], [-2, 10.5], [3.5, 9.5]].map(([x, z]) => ({ kind: "boatwake", p: Co(x, 0, z), yaw: PI / 2, w: 3.2 }))],
+  // Waves pulled them apart,: from the shore: a breaker heaves up between the two rafts and pushes them apart; then (but both
+  // men reached land) each man walks up the beach towing his raft behind him
+  surf: (s, f) => { const cut = innerCuts("surf")[0];
+    if (f >= cut) { const t = f - cut, dz = -0.005 * t, z0 = -1.9;
+      // the camera looks along the shore: the sea is at the left, the men walk up the sand to the right, one nearer, one farther
+      const g0 = CG(-1.2, z0), cam = move({ pos: add(Co(7.2, 0, z0), 0, 4.6, 0), look: [g0[0], 0.86, g0[2]], fov: 49 }, { pos: add(Co(7.05, 0, z0), 0, 4.55, 0), look: [g0[0], 0.86, g0[2]], fov: 49 }, f, cut, s.b);
+      const men = ([["andH", 0.8, -2.4, -0.95, 0], ["eastwood", -3.2, -2.35, -0.3, 0.5]] as [string, number, number, number, number][]).map(([who, x, z, rz, o]) => { const A = CG(x, z + dz), r = CG(x, rz + dz);
+        const hand = add(A, 0.03, 0.8, 0.36), end = add(r, 0, 0.3, -0.78), v: V3 = [end[0] - hand[0], end[1] - hand[1], end[2] - hand[2]], len = Math.hypot(...v);
+        return { person: P(who, A, "firm", 0, { side: { phase: ph(f, 0.045, o), mirror: false, stride: 0.8, carry: hand } }), head: head(A),
+          props: [{ kind: "raft", p: r, yaw: 0, s: 0.85 }, { kind: "towline", p: hand, yaw: Math.atan2(v[0], v[2]), pitch: -Math.asin(v[1] / len), w: Math.round(len * 100) / 100 }] }; });
+      return { light: "coastD", flatSun: true, calm: true, dof: 0.004, focus: men[0].head, cam,
+        people: men.map((m) => m.person),
+        fg: [...men.flatMap((m) => m.props), { kind: "boatwake", p: Co(1.5, 0.03, 0.2), yaw: 0, w: 2.2 }, { kind: "boatwake", p: CG(2.7, -2.9), yaw: 0.3, w: 1.3 }, { kind: "boatwake", p: CG(3.3, -3.9), yaw: -0.2, w: 0.9 }, { kind: "boatwake", p: Co(-3, 0.03, 0.2), yaw: 0, w: 2.2 },
+        ],
+        subjects: [["the pilot", men[0].head, 0.25], ["Eastwood", men[1].head, 0.25]] }; }
+    const t = f - s.a, k = smooth(t / (cut - s.a)), cam = move({ pos: Co(0, 2.3, -0.8), look: Co(0, 0.35, 9), fov: 52 }, { pos: Co(0, 2.3, -0.6), look: Co(0, 0.35, 9), fov: 52 }, f, s.a, cut);
+    const r1 = Co(0.9 + 0.4 * k, 0.05, 8.6 - 0.5 * k), r2 = Co(-0.95 - 0.45 * k, 0.05, 9.8 + 0.6 * k), a = rafter("andH", r1, cam, "firm"), b = rafter("eastwood", r2, cam, "firm");
+    return { light: "coastD", dof: 0.01, focus: r1, cam,
+      people: [a.person, b.person], fg: [{ kind: "raft", p: r1, yaw: 0.3 + 0.3 * k }, { kind: "raft", p: r2, yaw: -0.3 - 0.3 * k }, a.paddle, b.paddle,
+        { kind: "breaker", p: Co(0, -0.1, 9.0), w: 2.6, s: 1.1 + 0.3 * k }, { kind: "breaker", p: Co(-0.5, -0.1, 4.6), w: 9, s: 0.6 }, { kind: "breaker", p: Co(2, -0.1, 16), w: 22 },
+        ...[r1, r2].map((r) => ({ kind: "boatwake", p: [r[0], 0.06, r[2] - 0.7] as V3, yaw: PI / 2, w: 1.5 }))],
       subjects: [["the pilot", add(r1, 0, 1.0, 0), 0.2], ["Eastwood", add(r2, 0, 1.0, 0), 0.2]] }; },
   // Eastwood went on to Hollywood. Anderson went to war.: one sideways track along the apron: Eastwood in shirt sleeves beside a
   // movie camera on its tripod and a director's chair; then on to Anderson in flight gear by his Skyraider
@@ -307,16 +321,18 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       fg: [{ kind: "carrier", p: CV, yaw: CYAW }, plane("adstop", p, BOW + 0.9, 0.3, 0.06), { kind: "ring", p: [p[0], 0, p[2]], w: 7 }],
       crop: ["the Skyraider"],
       subjects: [["the Skyraider", add(p, 0, 0.5, 0), 2]] }; },
-  // Rescuers pulled him and his crewman out unharmed.: aboard a grey Navy boat, seen from above its stern: the pilot and his
-  // crewman sit on the after deck wrapped in blankets, a sailor standing over them with a hand on the pilot's shoulder
-  fail2: (s, f) => { const L = Co(-40, 0, 150), y = 0.84, A = Co(-40.45, y, 146.6), C = Co(-39.5, y, 146.6), Sl = Co(-39.9, y, 147.6);
-    const cam = move({ pos: Co(-40.0, 2.9, 142.0), look: Co(-40.0, 0.95, 147.0) }, { pos: Co(-40.0, 2.88, 142.15), look: Co(-40.0, 0.95, 147.0) }, f, s.a, s.b);
-    return { light: "coastD", dof: 0.02, focus: head(A, 1.0), cam,
-      people: [P("and", A, "smile", 0.2, { mode: "sit", seated: true, onBoard: true, heading: PI }), P("schmid", C, "smile", -0.2, { mode: "sit", seated: true, onBoard: true, heading: PI }),
-        P("sail1", Sl, "smile", 0, { onBoard: true, mode: "kneel", heading: PI, hw: [add(A, 0.1, 0.85, 0.05)] })],
-      fg: [{ kind: "launch", p: L, yaw: 0 }, { kind: "blanket", p: add(A, 0, -0.42, 0), w: 1 }, { kind: "blanket", p: add(C, 0, -0.42, 0), w: 1 }],
-      crop: ["the launch"],
-      subjects: [["the pilot", head(A, 1.0), 0.2], ["the crewman", head(C, 1.0), 0.2]] }; },
+  // Rescuers pulled him and his crewman out unharmed.: from the water, beside a grey Navy boat: a sailor kneeling at the deck's
+  // edge hauls the crewman up out of the sea by the hand; Anderson already sits aboard wrapped in a wool blanket
+  fail2: (s, f) => { const O = Co(-40, 0, 150), k = smooth(u01(s, f)), deck = 0.62;
+    const cam = move({ pos: add(O, -0.12, 2.2, -6.7), look: add(O, -0.12, 0.55, 0) }, { pos: add(O, -0.12, 2.18, -6.5), look: add(O, -0.12, 0.55, 0) }, f, s.a, s.b);
+    const A = add(O, 0.82, deck, 0.25), Sl = add(O, 0.0, deck, 0.05), C = add(O, -0.8, -0.95 + 0.2 * k, -0.55), grip = add(O, -0.42, 0.72 + 0.18 * k, -0.45);
+    return { light: "coastD", flatSun: true, dof: 0.01, focus: head(Sl, 1.0), cam,
+      people: [P("and", A, "smile", 0.2, { mode: "sit", seated: true, onBoard: true, heading: PI }),
+        P("sail1", Sl, "firm", -0.4, { onBoard: true, mode: "kneel", heading: PI, hw: [grip] }),
+        P("crew52", C, "firm", 0.4, { onBoard: true, low: true, heading: PI, hw: [grip, add(O, -1.1, 0.12, -0.6)] })],
+      fg: [{ kind: "boatside", p: O }, { kind: "blanket", p: add(A, 0, 0, -0.14) },
+        { kind: "ring", p: [C[0], 0.04, C[2]], w: 0.75 }, ...[[1.2, -2.2], [-1.4, -1.8], [0.2, -3.2]].map(([x, z]) => ({ kind: "boatwake", p: add(O, x, 0.02, z), yaw: PI / 2, w: 1.1 }))],
+      subjects: [["the pilot", head(A, 1.0), 0.2], ["the crewman", head(C), 0.2]] }; },
   // Then, on January 28, 1953,: night on the flight deck: Anderson in his helmet walks across the deck to his Skyraider
   // (pill JAN. 28, 1953 / NORTH KOREA)
   night: (s, f) => { const t = f - s.a, pp = DK(3, 52, AD_PARK_Y), A = DK(-7.6 + 0.02 * t, 57.0 - 0.03 * t);
@@ -327,10 +343,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       crop: ["the Skyraider"],
       subjects: [["Anderson", head(A), 0.25]] }; },
   // ...he and his crewman, John Schmid,: close on Schmid at the plane's side in his flight gear (pill JOHN R. SCHMID / CREWMAN)
-  schmid: (s, f) => { const C = DK(-6.5, 54);
-    const cam = move({ pos: DK(-10.4, 54.6, 1.6), look: DK(-6.5, 54, 1.35) }, { pos: DK(-10.1, 54.55, 1.6), look: DK(-6.5, 54, 1.35) }, f, s.a, s.b);
+  // (he stands where the main wheels are out of frame and the tail wheel is hidden behind his body: no black disc beside him)
+  schmid: (s, f) => { const C = DK(-6.5, 48.05);
+    const cam = move({ pos: DK(-10.4, 48.65, 1.25), look: DK(-6.5, 48.05, 1.3) }, { pos: DK(-10.1, 48.6, 1.25), look: DK(-6.5, 48.05, 1.3) }, f, s.a, s.b);
     return { light: "coastN", flatSun: true, dof: 0.02, focus: head(C), cam,
-      people: [P("schmidH", C, "set", 0, { onBoard: true, heading: -PI / 2 })],
+      people: [P("schmidH", C, "firm", 0, { onBoard: true, heading: -PI / 2 })],
       fg: [{ kind: "carrier", p: CV, yaw: CYAW }, plane("adpark", DK(3, 52, AD_PARK_Y), BOW, AD_PARK_PITCH)],
       crop: ["the Skyraider"],
       subjects: [["Schmid", head(C), 0.25]] }; },
@@ -420,7 +437,9 @@ export const specAt = (s: ShotDef, f: number): St3 => {
 /** a sideways blur on the cuts that whip, and on the cuts inside a shot */
 const WHIP = new Set(["hookB", "hitch", "cat1", "name", "holly", "kear1", "fail1", "night", "search", "courts", "end"]);
 /** cuts inside a shot (a new angle on the same moment), each on a caption group's start */
-const INNER: Record<string, () => number> = { ditch: () => W(2, "and") };
+const INNER: Record<string, () => number> = { ditch: () => W(2, "and"),
+  // 45 frames into the shot (just after "but"): neither picture is shorter than that
+  surf: () => SHOTS.find((x) => x.g === "surf")!.a + 45 };
 export const innerCuts = (g: string): number[] => { const k = INNER[g]; if (!k) return []; const f = k(); return f > 0 ? [f] : []; };
 export const whipAt = (s: ShotDef, f: number) => { const inner = innerCuts(s.g);
   return Math.max(WHIP.has(s.g) ? Math.max(0, 1 - Math.abs(f - (s.a + 2)) / 4) : 0, ...inner.map((w) => Math.max(0, 1 - Math.abs(f - (w + 1)) / 3)), 0); };
