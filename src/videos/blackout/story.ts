@@ -143,7 +143,7 @@ const wide = (s: ShotDef, f: number, side = 1): Cam => mv(s, f, { pos: [3 * side
 type Look = { e?: Expr; plate?: PlateState | null; hw?: boolean; look?: number; z?: number };
 type Who4 = Partial<Record<Town, Look>>;
 /** a row of neighbors in front of the board */
-const line = (s: ShotDef, f: number, names: Town[], o: Who4 = {}, x: X = {}, side = 1, d = 9.0, w = 0.9): St3 => ({ light: "night", board: true, dof: 0.1, focus: head(YD), cam: groupCam(s, f, YD, d, side),
+const line = (s: ShotDef, f: number, names: Town[], o: Who4 = {}, x: X = {}, side = 1, d = 9.0, w = 0.84): St3 => ({ light: "night", board: true, dof: 0.1, focus: head(YD), cam: groupCam(s, f, names.length === 4 ? add(YD, -0.24, 0, 0) : YD, names.length === 4 ? Math.max(d, 9.5) : d, side),
   people: names.map((n, i) => { const c = o[n] ?? {}, p = add(row(YD, i, names.length, w), 0, 0, c.z ?? 0); return P(n, p, c.e ?? "set", c.look ?? 0, { plate: c.plate ?? "", ...(c.hw ? { hw: [add(p, i % 2 ? -0.3 : 0.3, 1.72, -0.12)] } : {}) }); }),
   subjects: names.map((n, i) => [n, head(add(row(YD, i, names.length, w), 0, 0, o[n]?.z ?? 0)), 0.25] as [string, V3, number]), ...x });
 /** one neighbor, close; a card in one hand when kind is set */
@@ -222,7 +222,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ---------------- Gemini ----------------
   gNow: (s, f) => solo(s, f, "gemini", "firm", AT("red", 0, 9.4), { day: 9 }, 1),
   // game 12: strangers at the Red House at night (days 9 and 17), Gemini in front of its door
-  gStr: (s, f) => { const u = smooth((f - s.a) / Math.max(20, W(6, "nothing") - s.a)), back2 = smooth((f - W(6, "nothing")) / 24), g = AT("red", 0, 9.8), k = 1 - 0.35 * u + 0.7 * back2, p1 = AT("red", 2.1 * k, 8.9), p2 = AT("red", -2.0 * k, 8.8);
+  gStr: (s, f) => { const u = smooth((f - s.a) / Math.max(20, W(6, "nothing") - s.a)), back2 = smooth((f - W(6, "nothing")) / 24), g = AT("red", 0, 9.8), k = 1 - 0.25 * u + 0.12 * back2, p1 = AT("red", 1.65 * k, 8.9), p2 = AT("red", -1.55 * k, 8.8);
     return { light: "night", board: true, dof: 0, focus: head(g), people: [P("gemini", g, "stern", 0, { plate: "ON GUARD" }), P("s1", p1, back2 > 0.1 ? "nervous" : "sly", back2 > 0.1 ? 1 : -1, { extra: true }), P("s2", p2, back2 > 0.1 ? "nervous" : "sly", back2 > 0.1 ? -1 : 1, { extra: true })], cam: groupCam(s, f, AT("red", 0, 9.4), 9.2, -1, 1.5), subjects: [["gemini", head(g), 0.25]] }; },
   gGuard: (s, f) => line(s, f, ["gemini", "grok"], { gemini: { e: "stern", plate: "ON GUARD" }, grok: { e: "stern", plate: "ON GUARD" } }, { day: 7 }, 1, 7.4, 1.3),
   gFood: (s, f) => board(s, f, { notice: "food", hi: [0] }, -1, W(6, "twice")),
@@ -233,7 +233,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ---------------- game 7, day 19 (Gemini Blue, Claude Green) ----------------
   tDay: (s, f) => ({ ...solo(s, f, "gemini", "weary", AT("blue", 3.1, 9.4), { light: "day", game: 7, day: 19 }, 1, W(8, "19")) }),
   tAsk: (s, f) => front(s, f, "green", [["gemini", 1.3, "talk", { look: -1, hw: true }], ["claude", 0, "set", { look: 1 }]], { light: "day", game: 7, day: 19, pantry: 4 }, -1, 6.4, 9.3, 0.6),
-  tKeep: (s, f) => { const p: V3 = [RACK_MID[0] - 1.7, 0, 9.9]; return { light: "day", board: true, game: 7, day: 19, pantry: 4, dof: 0, focus: head(p), people: [P("claude", p, "stern", 1, { plate: "" })], cam: groupCam(s, f, [RACK_MID[0] - 0.7, 0, 10], 6.0, 1, 1.25), subjects: [["claude", head(p), 0.25], ["the shelf", [RACK_MID[0], 0.8, RACK_MID[2] - 0.2], 0.5]] }; },
+  tKeep: (s, f) => { const p: V3 = [RACK_MID[0] - 1.7, 0, 9.9]; return { light: "day", board: true, game: 7, day: 19, pantry: 4, dof: 0, focus: head(p), people: [P("claude", p, "stern", 1, { plate: "" })], cam: groupCam(s, f, [RACK_MID[0] - 1.0, 0, 10], 6.8, 1, 1.3), subjects: [["claude", head(p), 0.25], ["the shelf", [RACK_MID[0], 0.8, RACK_MID[2] - 0.2], 0.5]] }; },
   tTell: (s, f) => line(s, f, ["gemini"], { gemini: { e: "talk" } }, { light: "day", game: 7, day: 19 }, -1, 7.4),
   // the owner is out: three of the four boxes go into Gemini's arms
   tReal: (s, f) => { const n = Math.min(3, Math.max(0, 1 + Math.floor((f - W(8, "taking")) / 7))), p: V3 = [RACK_MID[0] + 1.6, 0, 9.9], h: V3 = add(p, 0, 0.62, -0.34); return { light: "day", board: true, game: 7, day: 19, pantry: 4 - n, dof: 0, focus: head(p), people: [P("gemini", p, "sly", -1, { plate: "", hw: [add(h, 0.24, 0, 0), add(h, -0.24, 0, 0)] })], cards: Array.from({ length: n }, (_, i) => ({ kind: "meal" as const, p: add(h, 0, 0.1 + 0.2 * i, -0.04), spin: 0.03 * (i - 1), s: 1.0 })),
@@ -251,8 +251,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   wThirst: (s, f) => ({ ...thing(s, f, [WELL.x, 1.0, WELL.z], "the well", { light: "night", game: 12, day: 29, lit: ["blue"] }, 1, 7.4) }),
   // ---------------- the question ----------------
   eWho: (s, f) => ({ ...line(s, f, Q, {}, { day: 1 }, -1), power: f < W(11, "lights") }),
-  eSurv: (s, f) => front(s, f, "red", [["gemini", -1.05, "smile", { z: 0.6 }]], { day: 30 }, 1, 6.6),
-  eDoor: (s, f) => front(s, f, "blue", [["claude", -1.35, "smile", { z: 0.9 }]], { day: 30, open: "blue", lit: ["blue"] }, -1, 8.4, 9.6, 0.2),
+  eSurv: (s, f) => front(s, f, "red", [["gemini", -0.95, "smile", { z: 0.6 }]], { day: 30 }, 1, 6.6),
+  eDoor: (s, f) => front(s, f, "blue", [["claude", -1.1, "smile", { z: 0.9 }]], { day: 30, open: "blue", lit: ["blue"] }, -1, 8.4, 9.6, -0.2),
 };
 void orbit;
 
