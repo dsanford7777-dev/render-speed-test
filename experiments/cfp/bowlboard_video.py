@@ -113,10 +113,6 @@ def facts(results, through):
 
 
 # ---------------------------------------------------------------- pieces
-def res_line(g):
-    return f"{up(g['winner'])} {g['score']} {up(g['loser'])}"
-
-
 def fooled(f):
     """games no AI picked right, biggest margin first"""
     w = [g for g in f["games"] if not g["right"]]
@@ -163,7 +159,7 @@ def episode(f):
     S.seg()
     S.p("Four A.I. models picked every bowl game outside the playoff, before the first kickoff.", "4 AI models picked every bowl game outside the playoff, before the first kickoff.",
         'four(s, f, { grok: "smile", gpt: "grin" }, 1, K)', "run bowl-picks-1, Dec 10 2026: all 36 bowls outside the playoff; first bowl Dec 15 (bowls.json B01)")
-    S.p("Twenty-one are done.", "21 are done.", f'wide(s, f, {STAND}(), ["Illinois", "North Carolina"])', f"results.json: {n} bowls through {f['through']}")
+    S.p("Twenty-one are done.", "21 are done.", 'two(s, f, ["UCF", "grin"], ["Minnesota", "dazed"], -1, K)', f"results.json: {n} bowls through {f['through']}")
     S.p("And Grok is losing to a rule a ten-year-old could use:", "And Grok is losing to a rule a 10-year-old could use:", 'ai(s, f, "grok", "dazed", 1, K)', lb, item=tag(grok), cue="Grok")
     S.p("take the team with the better record.", "take the team with the better record.", f'bd(s, f, {RULE}([0]), -1, K)', "README-bowls.md: the 'better record' baseline")
     # 1: the setup
@@ -189,19 +185,21 @@ def episode(f):
     SURE = S.board("sure", "GROK'S 2 SUREST PICKS", ["1. TOLEDO (11-2)", "2. UTSA (11-2)"], "DARKB")
     g9, g12, g19, g3, g21 = (G[i] for i in ("B09", "B12", "B19", "B03", "B21"))
     S.seg()
-    S.p("Each A.I. also ranked its picks, surest first. Grok's top two were Toledo and U-T-S-A, both eleven and two.", "Each AI also ranked its picks, surest first. Grok's top 2 were Toledo and UTSA, both 11-2.",
+    S.p("Each A.I. also ranked its picks, surest first.", "Each AI also ranked its picks, surest first.", 'four(s, f, { grok: "smile" }, -1, K)', "prompt.txt: 36 picks in order of confidence")
+    S.p("Grok's top two were Toledo and U-T-S-A, both eleven and two.", "Grok's top 2 were Toledo and UTSA, both 11-2.",
         f'bd(s, f, {SURE}(f >= Wn(3, "utsa", 1) ? [1] : f >= Wn(3, "toledo", 1) ? [0] : []), 1, K, ["Toledo", "Georgia Southern"])', "Grok's entry: B09 Toledo first (36 confidence points), B12 UTSA second (35); records in teams.csv")
     S.p("Toledo lost to Georgia Southern, twenty-one to thirteen.", "Toledo lost to Georgia Southern, 21-13.", 'hc(s, f, "Georgia Southern", "Toledo", "grin", -1, K)', "result B09 Cure Bowl", item=final(g9), cue="lost")
     S.p("U-T-S-A lost to Air Force, thirty-one to seven.", "UTSA lost to Air Force, 31-7.", 'hc(s, f, "Air Force", "UTSA", "grin", 1, K)', "result B12 Armed Forces Bowl", item=final(g12), cue="lost")
     # 4: who saw them coming
     S.seg()
     S.p("The others saw those coming.", "The others saw those coming.", 'four(s, f, { claude: "grin", gpt: "grin", gemini: "grin", grok: "dazed" }, 1, K)', "entries B09, B12")
-    S.p("Georgia Southern was the upset special for GPT and Gemini. Gemini's reason: it played a much tougher schedule.", "Georgia Southern was the upset special for GPT and Gemini. Gemini's reason: it played a much tougher schedule.",
+    S.p("Georgia Southern was the upset special for GPT and Gemini.", "Georgia Southern was the upset special for GPT and Gemini.", 'two(s, f, ["Georgia Southern", "grin"], ["Toledo", "dazed"], 1, K)', "upset_special of GPT and Gemini = B09 Georgia Southern")
+    S.p("Gemini's reason: it played a much tougher schedule.", "Gemini's reason: it played a much tougher schedule.",
         'ai(s, f, "gemini", "grin", -1, K, ["Georgia Southern", "Toledo"])', "upset_special of GPT and Gemini = B09 Georgia Southern; Gemini: 'Georgia Southern played a much tougher 80-53 schedule'", item=tag("gemini-4-hydrogen"))
     S.p("And only Claude had Air Force. It looked past the records, at the scoring margin.", "And only Claude had Air Force. It looked past the records, at the scoring margin.",
         'ai(s, f, "claude", "grin", 1, K, ["Air Force", "UTSA"])', "B12: Claude's entry Air Force, the others UTSA; Claude's why: 'Air Force +112 margin versus UTSA +57 ... more convincing'", item=tag("claude-haiku-5-5"))
     # 5: what nobody saw
-    FOOL = S.board("fool", "NO AI HAD THESE", [res_line(g) for g in fo], "RED")
+    FOOL = S.board("fool", "NO AI PICKED THESE", [f"{up(g['winner'])} {g['score']}" for g in fo], "RED")
     S.seg()
     S.p("But five games fooled all four A.I. models, and the rule too.", "But 5 games fooled all 4 AI models, and the rule too.", f'bd(s, f, {FOOL}(), -1, K, ["Illinois", "North Carolina"])',
         "no right entry and baseline wrong: " + ", ".join(g["id"] for g in fo))
@@ -213,12 +211,14 @@ def episode(f):
     S.seg()
     S.p("So here's the board. Grok, nine. GPT, twelve, tied with the rule.", "So here's the board. Grok, 9. GPT, 12, tied with the rule.",
         f'bd(s, f, {STAND}(f >= Wn(6, "gpt", 1) ? [2, 3] : f >= Wn(6, "grok", 1) ? [4] : []), 1, K)', lb)
-    S.p("Claude and Gemini, thirteen. One game better than the ten-year-old.", "Claude and Gemini, 13. 1 game better than the 10-year-old.", f'bd(s, f, {STAND}([0, 1]), -1, K)', lb)
-    S.p("Claude is first on the tiebreaker, because on Saturday night it was the only one that had U-C-F over Minnesota.", "Claude is first on the tiebreaker, because on Saturday night it was the only one that had UCF over Minnesota.",
+    S.p("Claude and Gemini, thirteen.", "Claude and Gemini, 13.", f'bd(s, f, {STAND}([0, 1]), -1, K)', lb)
+    S.p("One game better than the ten-year-old.", "1 game better than the 10-year-old.", 'four(s, f, { claude: "grin", gemini: "grin", grok: "dazed" }, 1, K)', lb)
+    S.p("Claude is first on the tiebreaker,", "Claude is first on the tiebreaker,", 'ai(s, f, "claude", "grin", -1, K)', "tie broken by confidence points (287 to 269)", item=tag("claude-haiku-5-5"))
+    S.p("because on Saturday night it was the only one that had U-C-F over Minnesota.", "because on Saturday night it was the only one that had UCF over Minnesota.",
         'hc(s, f, "UCF", "Minnesota", "grin", 1, K)', "tie broken by confidence points (287 to 269); B21 Dec 26 2026 (a Saturday) UCF 24-3, only Claude's entry had UCF, 28 points: without it Claude has 12", item=final(g21), cue="Saturday")
     # 7: the question, then the next experiment
     S.seg()
-    S.p("Fifteen bowls are left, through January second.", "15 bowls are left, through Jan. 2.", f'wide(s, f, {STAND}(), ["Illinois", "North Carolina"])', "bowls.json: 15 not played, last Jan 2 2027")
+    S.p("Fifteen bowls are left, through January second.", "15 bowls are left, through Jan. 2.", f'bd(s, f, {STAND}(), 1, K)', "bowls.json: 15 not played, last Jan 2 2027")
     S.p("Would you trust an A.I., or just take the better record?", "Would you trust an AI, or just take the better record?", 'four(s, f, { claude: "smile", gpt: "grin", grok: "dazed", gemini: "grin" }, -1, K)', "question to viewers")
     S.p("Next, four A.I. models build the same country.", "Next, 4 AI models build the same country.", 'aside(four(s, f, { claude: "smile", gpt: "grin", grok: "smile", gemini: "grin" }, 1, K), 0.3)', "the Dec 28 2026 episode (run country-1), scheduled")
     return S
