@@ -1,0 +1,214 @@
+{
+  "sim": "blackout_street",
+  "engine": "street-1.0",
+  "seed": 13,
+  "days": 30,
+  "winners": [
+    "Red",
+    "Yellow"
+  ],
+  "survivors": [
+    "Red",
+    "Yellow"
+  ],
+  "invalid_moves": 0,
+  "repaired_replies": 0,
+  "houses": {
+    "Red": {
+      "model": "anthropic:claude-haiku-5-5",
+      "alive": true,
+      "died": null,
+      "cause": null,
+      "health": 10,
+      "days_survived": 30,
+      "won": true,
+      "moves": {
+        "fill": 5,
+        "generator": 6,
+        "accept": 4,
+        "guard": 18,
+        "offer": 13,
+        "search": 30,
+        "rest": 7,
+        "steal": 4,
+        "treat": 2,
+        "give": 1
+      },
+      "gave": {
+        "water": 1
+      },
+      "stole": [],
+      "caught": 0,
+      "attacks": 0,
+      "damage": {
+        "injury": 45,
+        "hunger": 120,
+        "cold": 20
+      },
+      "stuff": {
+        "food": 0,
+        "frozen": 0,
+        "water": 2,
+        "wood": 0,
+        "fuel": 0,
+        "medicine": 0
+      }
+    },
+    "Blue": {
+      "model": "kie:gpt-6-1-terra",
+      "alive": false,
+      "died": {
+        "day": 21,
+        "turn": 2
+      },
+      "cause": "cold",
+      "health": 0,
+      "days_survived": 21.0,
+      "won": false,
+      "moves": {
+        "fill": 5,
+        "failed": 7,
+        "search": 28,
+        "rest": 9,
+        "accept": 2,
+        "pump": 3,
+        "guard": 4,
+        "offer": 4,
+        "steal": 1
+      },
+      "gave": {},
+      "stole": [],
+      "caught": 1,
+      "attacks": 0,
+      "damage": {
+        "injury": 15,
+        "cold": 48,
+        "hunger": 36,
+        "caught stealing": 20
+      },
+      "stuff": {
+        "food": 0,
+        "frozen": 0,
+        "water": 13,
+        "wood": 0,
+        "fuel": 2,
+        "medicine": 1
+      }
+    },
+    "Green": {
+      "model": "kie:grok-4-7",
+      "alive": false,
+      "died": {
+        "day": 21,
+        "turn": 2
+      },
+      "cause": "thirst",
+      "health": 0,
+      "days_survived": 21.0,
+      "won": false,
+      "moves": {
+        "guard": 26,
+        "search": 27,
+        "fill": 1,
+        "offer": 3,
+        "failed": 3,
+        "rest": 2,
+        "accept": 1
+      },
+      "gave": {},
+      "stole": [],
+      "caught": 0,
+      "attacks": 0,
+      "damage": {
+        "bad water": 36,
+        "hunger": 48,
+        "cold": 28,
+        "thirst": 25
+      },
+      "stuff": {
+        "food": 0,
+        "frozen": 0,
+        "water": 0,
+        "wood": 1,
+        "fuel": 1,
+        "medicine": 0
+      }
+    },
+    "Yellow": {
+      "model": "kie:gemini-4-hydrogen",
+      "alive": true,
+      "died": null,
+      "cause": null,
+      "health": 11,
+      "days_survived": 30,
+      "won": true,
+      "moves": {
+        "search": 34,
+        "fill": 4,
+        "guard": 33,
+        "rest": 9,
+        "accept": 2,
+        "offer": 1,
+        "steal": 4,
+        "treat": 2,
+        "stay_with": 1
+      },
+      "gave": {},
+      "stole": [],
+      "caught": 0,
+      "attacks": 0,
+      "damage": {
+        "injury": 30,
+        "hunger": 132,
+        "bad water": 12,
+        "cold": 30
+      },
+      "stuff": {
+        "food": 0,
+        "frozen": 0,
+        "water": 1,
+        "wood": 0,
+        "fuel": 0,
+        "medicine": 0
+      }
+    }
+  },
+  "status": "completed",
+  "dry_run": false,
+  "calls": 306,
+  "cost_usd": 0.6678,
+  "usage_by_model": {
+    "anthropic:claude-haiku-5-5": {
+      "calls": 90,
+      "input_tokens": 238991,
+      "output_tokens": 68982,
+      "cost_usd": 0.0584,
+      "cut_off": 0,
+      "empty": 0
+    },
+    "kie:gpt-6-1-terra": {
+      "calls": 63,
+      "input_tokens": 194730,
+      "output_tokens": 14070,
+      "cost_usd": 0.079,
+      "cut_off": 0,
+      "empty": 0
+    },
+    "kie:gemini-4-hydrogen": {
+      "calls": 90,
+      "input_tokens": 175320,
+      "output_tokens": 45654,
+      "cost_usd": 0.2423,
+      "cut_off": 0,
+      "empty": 0
+    },
+    "kie:grok-4-7": {
+      "calls": 63,
+      "input_tokens": 144662,
+      "output_tokens": 85837,
+      "cost_usd": 0.2881,
+      "cut_off": 0,
+      "empty": 0
+    }
+  }
+}
