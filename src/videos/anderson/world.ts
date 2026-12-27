@@ -156,7 +156,8 @@ export class HbWorld {
     const t = f / FPS;
     if (set === "coast") { const n = light === "coastN" || light === "cockpit", C = this.coast;
       for (const o of C.day) o.visible = !n; for (const o of C.night) o.visible = n; for (const o of C.waterD) o.visible = !n; for (const o of C.waterNm) o.visible = n;
-      C.cockpit.visible = light === "cockpit" || !!st.ckDay; { const wn = C.cockpit.getObjectByName("wallNear"); if (wn) wn.visible = !st.cutNear; } C.water.U.uTime.value = t; C.waterN.U.uTime.value = t; C.water.U.uAmp.value = st.calm ? 0.03 : 0.35;
+      C.cockpit.visible = light === "cockpit" || !!st.ckDay; { const wn = C.cockpit.getObjectByName("wallNear"); if (wn) wn.visible = !st.cutNear; } C.water.U.uTime.value = t; C.waterN.U.uTime.value = t; C.water.U.uAmp.value = st.amp ?? (st.calm ? 0.03 : 0.35);
+      C.fine.visible = !!st.fineSea && !n; if (C.fine.visible) C.waterD[0].visible = false;
       C.water.U.uSun.value.set(...(st.sun ?? SUN)); C.waterN.U.uSun.value.set(0.6, 0.35, 0.75); }
     if (set === "base") { const n = light === "baseN"; for (const o of this.base.day) o.visible = !n; for (const o of this.base.night) o.visible = n; }
     if (set === "cut") { this.cut.time.value = t; this.cut.water.U.uTime.value = t; }

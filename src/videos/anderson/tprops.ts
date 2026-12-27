@@ -9,9 +9,9 @@ import { buildProp as lnProp, FgKind as LnKind } from "../lincoln/props";
 import { buildB47, buildF86, buildMk15, buildChute, buildWingOut, buildMask, buildLaunch, buildSkiff, buildSkyraider, buildCarrier, buildRaft } from "./jets";
 import { dialTex, jarTex, boardTex, plaqueTex } from "./tpaint";
 
-export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "b47x" | "elights" | "b47dx" | "wingout" | "omask" | "debris" | "scrap" | "oats" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "geiger" | "shovel" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "inkwell" | "boatwake" | "odesk" | "flag" | "typer" | "depth" | "plaque" | "adfly" | "adstop" | "adpark" | "adrun" | "adbent" | "carrier" | "raft" | "elevator" | "farm" | "courts" | "mcam" | "dchair" | "wreath" | "blanket" | "paddle" | "wands" | "duffel" | "towline" | "boatside" | "breaker";
+export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "b47x" | "elights" | "b47dx" | "wingout" | "omask" | "debris" | "scrap" | "oats" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "geiger" | "shovel" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "inkwell" | "boatwake" | "odesk" | "flag" | "typer" | "depth" | "plaque" | "adfly" | "adstop" | "adpark" | "adrun" | "adbent" | "carrier" | "raft" | "elevator" | "farm" | "courts" | "mcam" | "dchair" | "wreath" | "blanket" | "paddle" | "wands" | "duffel" | "towline" | "boatside" | "breaker" | "shipside" | "binocs" | "flecks" | "destroyer";
 export type FgKind = TyKind | LnKind;
-const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "b47x", "elights", "b47dx", "wingout", "omask", "debris", "scrap", "oats", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "geiger", "shovel", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "inkwell", "boatwake", "odesk", "flag", "typer", "depth", "plaque", "adfly", "adstop", "adpark", "adrun", "adbent", "carrier", "raft", "elevator", "farm", "courts", "mcam", "dchair", "wreath", "blanket", "paddle", "wands", "duffel", "towline", "boatside", "breaker"]);
+const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "b47x", "elights", "b47dx", "wingout", "omask", "debris", "scrap", "oats", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "geiger", "shovel", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "inkwell", "boatwake", "odesk", "flag", "typer", "depth", "plaque", "adfly", "adstop", "adpark", "adrun", "adbent", "carrier", "raft", "elevator", "farm", "courts", "mcam", "dchair", "wreath", "blanket", "paddle", "wands", "duffel", "towline", "boatside", "breaker", "shipside", "binocs", "flecks", "destroyer"]);
 
 const soft = (key: string, inner: string, outer: string) => ctex(key, 128, 128, (g) => { g.clearRect(0, 0, 128, 128); const gr = g.createRadialGradient(64, 64, 6, 64, 64, 64); gr.addColorStop(0, inner); gr.addColorStop(1, outer); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
 /** a foam ring: a soft broken white band (noise breaks, never dashes round the angle) */
@@ -19,6 +19,12 @@ const ringTex = () => ctex("tyFoamRing", 256, 256, (g, r) => { g.clearRect(0, 0,
   for (let y = 0; y < 256; y++) for (let x = 0; x < 256; x++) { const dx = (x - 128) / 128, dy = (y - 128) / 128, d = Math.hypot(dx, dy), band = Math.exp(-Math.pow((d - 0.72) / 0.1, 2)), n = 0.6 + 0.4 * Math.sin(x * 0.21 + Math.sin(y * 0.13) * 3) * Math.sin(y * 0.17 + x * 0.05);
     const a = Math.max(0, Math.min(1, band * n * 1.3 + (d < 0.7 ? 0.15 * Math.exp(-d * 2) : 0))); const i = (y * 256 + x) * 4; img.data[i] = 245; img.data[i + 1] = 248; img.data[i + 2] = 250; img.data[i + 3] = a * 255; }
   void r; g.putImageData(img, 0, 0); });
+
+/** loose foam: many small soft flecks, never a solid disc or a drawn line. ring = a broken band round a wreath; else a short drifting streak */
+const fleckTex = (ring: boolean) => ctex(ring ? "tyFleckRing" : "tyFleckStreak", 512, 512, (g) => { g.clearRect(0, 0, 512, 512); let r = ring ? 41 : 97; const rnd = () => { r = (r * 16807) % 2147483647; return r / 2147483647; };
+  for (let i = 0; i < (ring ? 900 : 260); i++) { const a = rnd() * Math.PI * 2, u = rnd() - 0.5;
+    const x = ring ? 256 + Math.cos(a) * (190 + u * u * u * 440 + 10 * Math.sin(a * 5)) : 256 + Math.cos(a) * rnd() * 230, y = ring ? 256 + Math.sin(a) * (190 + u * u * u * 440 + 10 * Math.sin(a * 5)) : 256 + Math.sin(a) * rnd() * 60 + 24 * Math.sin(x * 0.03);
+    const rad = 3 + rnd() * (ring ? 9 : 11); g.fillStyle = `rgba(246,250,252,${0.35 + 0.5 * rnd()})`; g.beginPath(); g.ellipse(x, y, rad * 1.5, rad, rnd() * 3, 0, 7); g.fill(); } });
 
 /** a 48-star-ish U.S. flag: 13 stripes, a blue canton with rows of white stars (drawn small; no lettering) */
 const flagTex = () => ctex("tyFlag", 260, 160, (g) => { for (let k = 0; k < 13; k++) { g.fillStyle = k % 2 ? "#f4f2ea" : "#b8283a"; g.fillRect(0, (k * 160) / 13, 260, 160 / 13 + 1); }
@@ -215,10 +221,46 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     const wood = M("adDCw", "#4a3424"), cv = M("adDCc", "#2e3a5a", { side: THREE.DoubleSide });
     for (const x of [-0.26, 0.26]) { b.add(new THREE.BoxGeometry(0.04, 0.95, 0.04).translate(x, 0.47, 0.22).rotateX(0), wood); b.add(new THREE.BoxGeometry(0.04, 1.05, 0.04).translate(x, 0.52, -0.2), wood); b.add(new THREE.BoxGeometry(0.04, 0.04, 0.46).translate(x, 0.66, 0), wood); }
     b.add(new THREE.PlaneGeometry(0.52, 0.4).rotateX(-Math.PI / 2).translate(0, 0.46, 0), cv); b.add(new THREE.PlaneGeometry(0.52, 0.24).translate(0, 0.9, 0.21), cv); }
-  if (kind === "wreath") { // a floating memorial wreath: a ring of dark green leaves with red and white flowers round it
-    const leaf = M("adWreathG", "#2e5a32"), red = M("adWreathR", "#c8283a"), wh = M("adWreathW", "#f4f2ea");
-    b.add(new THREE.TorusGeometry(0.55, 0.13, 8, 28).rotateX(Math.PI / 2).translate(0, 0.08, 0), leaf);
-    for (let k = 0; k < 14; k++) { const a = (k / 14) * Math.PI * 2; b.add(new THREE.SphereGeometry(0.075, 8, 6).translate(Math.cos(a) * 0.55, 0.2, Math.sin(a) * 0.55), k % 2 ? red : wh); } }
+  if (kind === "wreath") { // a floating laurel wreath: a ring of many pointed leaves in three greens, a small dark ribbon bow at the near side, a thin broken ring of foam round it on the water
+    const greens = [M("adLeafA", "#3f7a3a", { side: THREE.DoubleSide }), M("adLeafB", "#5a9446", { side: THREE.DoubleSide }), M("adLeafC", "#2c5c30", { side: THREE.DoubleSide })];
+    { const core = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.07, 8, 40).rotateX(Math.PI / 2).translate(0, 0.09, 0), greens[2]); core.layers.set(NOINK); g.add(core); }
+    let r = 13; const rnd = () => { r = (r * 16807) % 2147483647; return r / 2147483647; };
+    for (let k = 0; k < 132; k++) { const a = (k / 132) * Math.PI * 2, row = k % 3, rad = 0.58 + (row - 1) * 0.105 + (rnd() - 0.5) * 0.04;
+      const leaf = new THREE.SphereGeometry(1, 8, 6); leaf.scale(0.042, 0.022, 0.115); leaf.rotateX(-0.25 - rnd() * 0.25); leaf.rotateY((row - 1) * 0.6 + (rnd() - 0.5) * 0.3);
+      leaf.rotateY(Math.PI / 2 - a + Math.PI / 2); leaf.translate(Math.cos(a) * rad, 0.14 + (row === 1 ? 0.07 : 0) + rnd() * 0.03, Math.sin(a) * rad); b.add(leaf, greens[(k + row) % 3]); }
+    const rib = M("adRibbon", "#2a3a6a", { side: THREE.DoubleSide });   // the bow sits at local -z (the near side)
+    for (const s of [-1, 1]) { b.add(new THREE.SphereGeometry(1, 10, 8).scale(0.13, 0.04, 0.065).rotateY(s * 0.35).translate(s * 0.12, 0.27, -0.66), rib);
+      b.add(new THREE.BoxGeometry(0.07, 0.02, 0.34).rotateY(s * -0.45).rotateX(-0.2).translate(s * 0.11, 0.19, -0.83), rib); }
+    b.add(new THREE.SphereGeometry(0.055, 10, 8).translate(0, 0.28, -0.66), rib);
+    const foam = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 2.3), new THREE.MeshBasicMaterial({ map: fleckTex(true), transparent: true, depthWrite: false }));
+    foam.rotation.x = -Math.PI / 2; foam.position.y = 0.14; foam.layers.set(NOINK); g.add(foam); }
+  if (kind === "flecks") { // a drifting streak of foam on open water (w = its length), laid flat along local x
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w0 || 1, w0 || 1), new THREE.MeshBasicMaterial({ map: fleckTex(false), transparent: true, depthWrite: false, opacity: 0.8 }));
+    m.rotation.x = -Math.PI / 2; m.position.y = 0.05; m.layers.set(NOINK); g.add(m); return g; }
+  if (kind === "destroyer") { // a grey Navy destroyer about 30 m long (seen far off), bow toward local +x, origin on the waterline: a sheer hull with a raked pointed bow, two gun turrets, a bridge, two raked funnels, a mast with a yard
+    const hull = M("adDdHull", "#6e7880", { side: THREE.DoubleSide }), up = M("adDdUp", "#8e979f"), dk = M("adDdDk", "#3c434a");
+    const sh = new THREE.Shape([new THREE.Vector2(-15, 0), new THREE.Vector2(13, 0), new THREE.Vector2(17.5, 2.9), new THREE.Vector2(6, 2.3), new THREE.Vector2(5.5, 1.7), new THREE.Vector2(-15, 1.7)]);
+    b.add(new THREE.ExtrudeGeometry(sh, { depth: 3.6, bevelEnabled: false }).translate(0, -0.1, -1.8), hull);
+    b.add(new THREE.BoxGeometry(32, 0.3, 3.7).translate(-0.5, 0.05, 0), dk);
+    for (const [x, y, s] of [[9.6, 2.5, 1], [-11.5, 1.7, -1]]) { b.add(new THREE.BoxGeometry(2.2, 1.0, 2.0).translate(x, y + 0.45, 0), up); b.add(new THREE.CylinderGeometry(0.14, 0.14, 2.6, 6).rotateZ(Math.PI / 2 - s * 0.12).translate(x + s * 2.0, y + 0.75, 0), dk); }
+    b.add(new THREE.BoxGeometry(3.4, 2.4, 2.8).translate(3.8, 2.8, 0), up); b.add(new THREE.BoxGeometry(2.4, 1.2, 2.4).translate(3.9, 4.6, 0), up); b.add(new THREE.BoxGeometry(2.45, 0.35, 2.45).translate(3.9, 4.75, 0), dk);
+    for (const x of [-0.8, -5.4]) { b.add(new THREE.CylinderGeometry(0.75, 0.9, 3.2, 14).rotateZ(0.14).translate(x, 3.2, 0), up); b.add(new THREE.CylinderGeometry(0.78, 0.78, 0.55, 14).rotateZ(0.14).translate(x - 0.22, 4.75, 0), dk); }
+    b.add(new THREE.BoxGeometry(3, 1.0, 2.6).translate(-3.1, 2.1, 0), up);
+    b.add(new THREE.CylinderGeometry(0.12, 0.16, 6, 6).translate(3.2, 8, 0), dk); b.add(new THREE.BoxGeometry(0.12, 0.12, 3.2).translate(3.2, 9.4, 0), dk); b.add(new THREE.BoxGeometry(1.6, 0.1, 0.1).translate(3.2, 10.1, 0), dk); }
+  if (kind === "shipside") { // the near side of a grey Navy ship seen from the water (origin on the water, front toward -z): a tall hull with a dark boot line and rivet strake, the deck (y 0.62) and a pipe rail with stanchions along the edge, one red life ring on it
+    const hull = M("adBsHull", "#8a9298"), dk = M("adBsDk", "#4e565e"), pipe = M("adRail", "#e4e6e8");
+    b.add(new THREE.BoxGeometry(9, 1.3, 1.6).translate(0, -0.03, 0.45), hull); b.add(new THREE.BoxGeometry(9.05, 0.14, 0.1).translate(0, 0.57, -0.36), dk);
+    b.add(new THREE.BoxGeometry(9.05, 0.2, 0.06).translate(0, 0.02, -0.37), dk); b.add(new THREE.BoxGeometry(9, 0.02, 1.55).translate(0, 0.63, 0.46), M("adBsDeck", "#a89a80"));
+    for (let x = -4.2; x <= 4.2; x += 0.3) b.add(new THREE.SphereGeometry(0.018, 6, 4).translate(x, 0.44, -0.355), dk);
+    for (let x = -4.35; x <= 4.4; x += 0.87) b.add(new THREE.CylinderGeometry(0.025, 0.025, 0.92, 8).translate(x, 1.08, -0.29), pipe);
+    for (const y of [1.1, 1.54]) b.add(new THREE.CylinderGeometry(0.028, 0.028, 9, 8).rotateZ(Math.PI / 2).translate(0, y, -0.29), pipe);
+    b.add(new THREE.TorusGeometry(0.23, 0.065, 10, 28).translate(0.78, 1.14, -0.35), M("adRingR", "#d8422c"));
+    for (let k = 0; k < 4; k++) b.add(new THREE.TorusGeometry(0.23, 0.069, 10, 6, 0.32).rotateZ(k * Math.PI / 2 + 0.62).translate(0.78, 1.14, -0.35), M("adRingW", "#f4f2ea")); }
+  if (kind === "binocs") { // binoculars at the eyes, looking along local +z (origin between the two barrels): two black tubes, wider at the front, a bridge
+    const blk = M("adBinoc", "#26282e"), rim = M("adBinocR", "#8a9098"), gl = M("adBinocG", "#8ab4d0");
+    for (const [x, y] of [[-0.045, 0.012], [0.045, -0.035]]) { b.add(new THREE.CylinderGeometry(0.052, 0.036, 0.2, 14).rotateX(Math.PI / 2).translate(x, y, 0.03), blk);
+      b.add(new THREE.CylinderGeometry(0.058, 0.058, 0.025, 14).rotateX(Math.PI / 2).translate(x, y, 0.135), rim); b.add(new THREE.CircleGeometry(0.042, 14).translate(x, y, 0.149), gl); }
+    b.add(new THREE.BoxGeometry(0.07, 0.03, 0.06).translate(0, -0.01, 0), blk); }
   if (kind === "blanket") { // a wool blanket round a seated man's shoulders: two flaps from his shoulders down to the deck, closing over his chest, a red stripe near the hem (origin at his seat, facing -z)
     const wool = M("adBlanket", "#9a958a", { side: THREE.DoubleSide }), red = M("adBlanketS", "#a8382c", { side: THREE.DoubleSide });
     const poly = (pts: [number, number][], m: THREE.Material, z: number) => b.add(new THREE.ShapeGeometry(new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y)))).translate(0, 0, z), m);

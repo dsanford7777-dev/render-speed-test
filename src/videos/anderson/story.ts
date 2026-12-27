@@ -78,6 +78,9 @@ export type St3 = {
   calm?: boolean; /** show the cockpit set by day (it is otherwise shown only with the night "cockpit" light) */ ckDay?: boolean;
   /** the cockpit: hide the near (+x) wall (a cut-away: the pilot, seat, wheel and floor show whole) */
   cutNear?: boolean;
+  /** open sea: wave height (the water shader's amplitude; overrides calm) and, with fineSea, a finely divided water sheet
+   *  round the camera so the waves have real shape */
+  amp?: number; fineSea?: boolean;
   cam: Cam; dof?: number; focus?: V3; closeup?: boolean; shadowR?: number; sun?: V3;
   people?: Person3[]; subjects?: [string, V3, number][];
   cards?: Card[];
@@ -93,6 +96,8 @@ export type St3 = {
 };
 
 // ---------------- helpers ----------------
+/** the water shader's wave height at world (x, z), time t seconds, per unit amplitude (peigneur/psets.ts pWater) */
+const seaAt = (x: number, z: number, t: number) => 0.11 * Math.sin(x * 0.9 + t * 1.3) + 0.07 * Math.sin(z * 1.3 - t * 1.7 + x * 0.4) + 0.04 * Math.sin((x + z) * 2.6 + t * 2.4) + 0.025 * Math.sin(x * 5.1 - z * 3.7 + t * 3.1);
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const smooth = (x: number) => { const u = clamp01(x); return u * u * (3 - 2 * u); };
 const L3 = (a: V3, b: V3, k: number): V3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
@@ -368,11 +373,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       fg: [{ kind: "carrier", p: CV, yaw: CYAW }],
       subjects: [["the crewman", head(A), 0.25]] }; },
   // Searchers found no wreck, and no trace of either man.: a search plane flies low and banked over the empty grey sea
-  search: (s, f) => { const t = f - s.a, p = Co(40 - 1.0 * t, 24, 210), yaw = -PI / 2;
-    const cam = { pos: Co(6, 36, 168), look: add(p, -4, -5, 0), fov: 50, roll: 0 };
-    return { light: "coastD", flatSun: true, dof: 0.005, focus: p, cam, fg: [plane("adfly", p, yaw, 0, 0.35)],
-      wholes: ADKEYS(p, yaw, 0, 0.35), likeOk: ["the Skyraider"],
-      subjects: [["the Skyraider", p, 2]] }; },
+  search: (s, f) => { const D = Co(0, 0.62, 300), S = add(D, 0.0, 0, -0.34), eye = add(S, -0.12, 1.43, 0.33);
+    const cam = move({ pos: add(D, -5.6, 2.25, 0), look: add(D, 0, 0.72, 0), fov: 46 }, { pos: add(D, -5.35, 2.2, 0.05), look: add(D, 0, 0.72, 0.03), fov: 46 }, f, s.a, s.b);
+    return { light: "coastD", flatSun: true, amp: 0.8, fineSea: true, dof: 0.006, focus: head(S), cam,
+      people: [P("sail1", S, "set", 0, { onBoard: true, side: { phase: 0, mirror: false, stand: true, carry: add(eye, 0, -0.085, -0.02), carry2: add(eye, 0, -0.085, 0.07) } })],
+      fg: [{ kind: "shipside", p: Co(0, 0, 300), yaw: PI / 2 }, { kind: "binocs", p: eye, yaw: 0 },
+        // a Navy destroyer searching the empty water farther out
+        { kind: "destroyer", p: Co(92 - 0.02 * (f - s.a), 0, 299.5), yaw: PI / 2 - 0.3 },
+        { kind: "flecks", p: Co(-1.6, 0.14, 301.3), yaw: PI / 2, w: 1.8 }, { kind: "flecks", p: Co(-2.1, 0.14, 298.9), yaw: PI / 2 + 0.3, w: 1.4 }],
+      crop: ["the ship"],
+      subjects: [["the sailor", head(S), 0.25]] }; },
   // Eastwood lived to 96.: the studio apron: the director's chair beside the movie camera in the sun, nobody in it
   home1: (s, f) => { const ch = Ba(34.9, 0, -41.6);
     const cam = move({ pos: Ba(35.5, 1.4, -47.2), look: Ba(35.5, 0.95, -40.8) }, { pos: Ba(35.5, 1.4, -46.8), look: Ba(35.5, 0.95, -40.8) }, f, s.a, s.b);
@@ -405,13 +415,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       fg: [{ kind: "odesk", p: Rm(-2.2, 0, 2.12), w: 1.5 }, { kind: "flag", p: Rm(-1.4, 0, 3.4), w: -1 }],
       wholes: [["the painting", Rm(-0.61, 1.65, 3.9), Rm(0.61, 2.49, 3.97)]],
       subjects: [["the analyst", head(O), 0.25], ["the file", h.card.p, 0.05]] }; },
-  // The pilot who beat the sea twice has never been found.: low over the calm sea, a memorial wreath of red and white flowers
-  // floats on the water, the empty horizon behind it
-  sea: (s, f) => { const w = Co(1.0, 0.02, 16);
-    const cam = move({ pos: Co(1.2, 1.4, 12.2), look: Co(1.0, -0.35, 16) }, { pos: Co(1.2, 1.35, 12.6), look: Co(1.0, -0.35, 16) }, f, s.a, s.b);
-    return { light: "coastD", flatSun: true, calm: true, dof: 0.02, focus: w, cam,
-      fg: [{ kind: "wreath", p: w, yaw: 0.3 }],
-      subjects: [["the wreath", add(w, 0, 0.15, 0), 0.4]] }; },
+  // The pilot who beat the sea twice has never been found.: low over the open sea, a plain laurel wreath rides the waves in a
+  // thin ring of foam; an empty horizon behind it
+  sea: (s, f) => { const w0 = Co(0, 0, 300), t = f / FPS, amp = 1.2;
+    const w = add(w0, 0, seaAt(w0[0], w0[2], t) * amp - 0.02, 0);
+    const cam = move({ pos: add(w0, -5.7, 1.55, 0), look: add(w0, 0, -0.22, 0), fov: 46 }, { pos: add(w0, -5.35, 1.45, 0), look: add(w0, 0, -0.2, 0), fov: 46 }, f, s.a, s.b);
+    return { light: "coastD", flatSun: true, amp, fineSea: true, dof: 0.001, focus: w, cam,
+      fg: [{ kind: "wreath", p: w, yaw: PI / 2 },
+        ...([[-2.6, -0.9, 0.6], [-2.0, 1.1, 0.8], [-1.0, -1.3, 0.7], [1.6, 1.7, 1.1], [3.5, -1.5, 1.0], [6.5, 1.8, 1.3], [12, -0.6, 2.0], [19, 3.4, 2.4], [30, -5, 3.5]] as [number, number, number][])
+          .map(([x, z, r]) => ({ kind: "flecks", p: add(w0, x, seaAt(w0[0] + x, w0[2] + z, t) * amp + 0.02, z), yaw: PI / 2, w: r }))],
+      subjects: [["the wreath", add(w, 0, 0.15, 0), 0.8]] }; },
   // Do you think he ever will be?: today on the beach a man in a brown shirt stands at the waterline looking at us, the sea behind
   // him (the end card: the mascot walks in at the left and smacks Subscribe)
   end: (s, f) => { const O = CG(0, -2.6), cx = O[0] + 0.62;
