@@ -85,6 +85,8 @@ export const OUT: Record<string, Who> = {
   man: who({ jacket: "#5a5a5a", pants: "#5a5a5a", boots: "#2a1e18", hat: "hair", hair: "#3a2a20" } as Outfit, 999, "man"),
 };
 for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.noseOut = true; if (w.o.hat === "cap" || w.o.hat === "visor" || w.o.hat === "sunvisor") { w.o.browLow = true; w.o.browUnderBrim = true; } }
+// frightened on the wing (frame 0): the same man and cap, brows drawn just under the cap's edge so the worry reads at phone size
+OUT.eastwoodF = who({ ...OUT.eastwood.o, browLow: false, browUnderBrim: false, browY: 11.5, browCol: "#241608" }, 9202, "eastwoodF");
 
 const SUc = 0.00216;
 const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];

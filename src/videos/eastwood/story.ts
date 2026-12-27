@@ -165,24 +165,33 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // A Navy bomber ran out of fuel over the Pacific...: FIRST FRAME (the strangest moment, readable muted): close on the young
   // Army private in green standing scared on the wing of the ditched Navy Skyraider, the white stars on fuselage and wing round
   // him, water at the wing root; the pilot sits in a yellow raft behind (no label: the picture is the point)
-  hookA: (s, f) => { const p = Co(-3, 0.5, 40), yaw = 0.9, pitch = 0.04;
+  hookA: (s, f) => { const p = Co(-3, 0.55, 40), yaw = 0.9, pitch = 0.04;
     const wp = (x: number, z: number, y: number): V3 => { const q = add(p, ...rot([x, 0, z], yaw)); return [q[0], y, q[2]]; };
     const E = add(p, ...rot([3.6, -0.3, 0.3], yaw, pitch)), r2 = wp(2.5, -3.0, 0.02);
-    const cam = move({ pos: wp(6.4, 4.2, 2.3), look: wp(3.46, -0.12, 0.85), fov: 48 }, { pos: wp(6.26, 4.0, 2.24), look: wp(3.46, -0.12, 0.85), fov: 48 }, f, s.a, s.b);
-    const b = rafter("andH", r2, cam, "set");
-    return { light: "coastF", flatSun: true, dof: 0.006, focus: head(E), cam,
-      people: [P("eastwood", E, "shock", 0, { onBoard: true, heading: yawTo(E, cam), wave: 1 }), b.person],
-      fg: [plane("adbent", p, yaw, pitch), { kind: "ring", p: [p[0], 0, p[2]] as V3, w: 10 }, { kind: "raft", p: r2, yaw: 0.9 }, b.paddle, ...foam([[0.8, 31.5], [-2.4, 30.0], [3.2, 28.6], [-0.6, 27.0]], 3.4)],
+    const cam = move({ pos: wp(6.4, 4.2, 2.3), look: wp(3.46, -0.12, 0.98), fov: 48 }, { pos: wp(6.26, 4.0, 2.24), look: wp(3.46, -0.12, 0.98), fov: 48 }, f, s.a, s.b);
+    const b = rafter("andH", r2, cam, "set"), r = camRight(cam), tx = cam.pos[0] - E[0], tz = cam.pos[2] - E[2], l = Math.hypot(tx, tz), hc = add(E, (tx / l) * 0.2, 0.86, (tz / l) * 0.2);
+    return { light: "coastS", flatSun: true, dof: 0.006, focus: head(E), cam, sea: { hull: p, yaw, amp: 0.42, calm: [[r2[0], r2[2], 1.6]] },
+      people: [P("eastwoodF", E, "nervous", 0, { onBoard: true, heading: yawTo(E, cam), hw: [add(hc, r[0] * 0.09, 0, r[2] * 0.09), add(hc, -r[0] * 0.09, 0, -r[2] * 0.09)] }), b.person],
+      fg: [plane("adbent", p, yaw, pitch), { kind: "raft", p: r2, yaw: 0.9 }, b.paddle],
       crop: ["the Skyraider"], subjects: [["the soldier", head(E), 0.25]] }; },
-  // ...and crammed in the back was a hitchhiker: Clint Eastwood. The radios went out. He was getting woozy from lack of oxygen.:
-  // inside the plane's cramped rear compartment by day: the soldier sits hunched on a parachute pack under the low curved
-  // ceiling, ribs and a round window behind him; the camera creeps in; at "He was getting woozy" his face goes heavy-eyed and he
-  // holds the oxygen mask on its hose up near his chin (pill CLINT EASTWOOD)
-  hookB: (s, f) => { const fw = W(1, "He"), lost = f >= W(1, "The"), sway = f >= fw ? Math.sin((f - fw) * 0.16) : 0, late = f >= fw, cam = { ...move({ pos: add(CK, 1.22, 0.98, -0.32), look: add(CK, -0.6, 1.2, -0.02) }, { pos: add(CK, 1.04, 0.96, -0.24), look: add(CK, -0.6, 1.2, -0.06) }, f, s.a, s.b), fov: 58 };
-    const E = PACK, mk = add(CK, -0.38, late ? 0.8 : 0.72, late ? 0.12 : 0.13), hand = add(mk, 0.08, -0.06, 0.07);
-    return { light: "coastD", ckDay: true, flatSun: true, closeup: true, dof: 0.03, focus: add(E, 0, 0.75, 0), cam,
-      people: [P("eastwood", add(E, 0, 0, 0.025 * sway), late ? "weary" : lost ? "nervous" : "set", 0, { mode: "sit", seated: true, onBoard: true, heading: PI / 2, headTilt: late ? 0.12 + 0.09 * sway : 0.03, hw: [hand] })], grips: [hand],
-      fg: [{ kind: "o2mask", p: mk, yaw: -PI / 2 }],
+  // ...and crammed in the back was a hitchhiker: Clint Eastwood. / The radios went out. / He was getting woozy from lack of oxygen.
+  // Three setups in the cramped rear compartment, cut on the words: (a) from one side, gear pressing in round him; (b) a close
+  // shot of the radio panel, its dials and lamps going dark; (c) close on him, heavy-lidded and swaying, holding the oxygen mask
+  hookB: (s, f) => { const [c1, c2] = innerCuts("hookB"), E = PACK;
+    if (f >= c1 && f < c2) { const at = add(CK, -0.05, 0.3, 0), dead = f >= W(1, "out.") - 2;
+      const cam = { ...move({ pos: add(CK, 1.5, 1.11, -0.12), look: add(CK, -0.05, 0.94, 0) }, { pos: add(CK, 1.34, 1.09, -0.1), look: add(CK, -0.05, 0.94, 0) }, f, c1, c2), fov: 46 };
+      return { light: "coastD", ckDay: true, cutNear: true, flatSun: true, closeup: true, dof: 0.004, focus: add(at, 0, 0.5, 0), cam,
+        fg: [{ kind: "rpanel", p: at, w: dead ? 2 : 1 }],
+        subjects: [["the radio", add(at, 0, 0.55, 0), 0.4]] }; }
+    if (f < c1) { const cam = { ...move({ pos: add(CK, 1.2, 1.44, -0.66), look: add(CK, -0.5, 1.17, 0.02) }, { pos: add(CK, 1.02, 1.41, -0.54), look: add(CK, -0.5, 1.17, 0.02) }, f, s.a, c1), fov: 55 };
+      return { light: "coastD", ckDay: true, cutNear: true, flatSun: true, closeup: true, dof: 0.012, focus: add(E, 0, 0.75, 0), cam,
+        people: [P("eastwoodF", E, "nervous", 0.25, { mode: "sit", seated: true, onBoard: true, heading: PI / 2 + 0.35, headTilt: 0.08 })],
+        subjects: [["Eastwood", add(E, 0, 0.8, 0), 0.2]] }; }
+    const t = f - c2, sway = Math.sin(t * 0.17), cam = { ...move({ pos: add(CK, 1.18, 1.36, -0.13), look: add(CK, -0.52, 1.11, -0.06) }, { pos: add(CK, 1.08, 1.35, -0.12), look: add(CK, -0.52, 1.11, -0.06) }, f, c2, s.b), fov: 52 };
+    const at = add(E, 0, 0, 0.012 * sway - 0.06), mk = add(CK, -0.34, 0.89, 0.096), hand = add(mk, 0.07, -0.05, 0.085), hand2 = add(mk, 0.07, -0.05, -0.085);
+    return { light: "coastD", ckDay: true, flatSun: true, closeup: true, dof: 0.02, focus: add(E, 0, 0.8, 0), cam,
+      people: [P("eastwood", at, "weary", 0, { mode: "sit", seated: true, onBoard: true, heading: PI / 2 + 0.3, headTilt: 0.06 + 0.17 * sway, tilt: 0.06 * sway, hw: [hand, hand2] })], grips: [hand, hand2],
+      fg: [{ kind: "o2mask", p: mk, yaw: -PI / 2 - 0.3 }],
       subjects: [["Eastwood", add(E, 0, 0.8, 0), 0.2]] }; },
   // With fog rolling in over rough water,: the Skyraider comes down low under a grey overcast, fog closing the horizon, over steep
   // white-capped swells, prop stopped; then (at "the pilot put the plane down") it hits the water among the swells, spray flying
@@ -365,8 +374,8 @@ export const specAt = (s: ShotDef, f: number): St3 => {
 /** a sideways blur on the cuts that whip, and on the cuts inside a shot */
 const WHIP = new Set(["ord", "rafts", "ashore", "operator", "ranch", "paper", "swim", "sully", "vanish", "end"]);
 /** cuts inside a shot (a new angle on the same moment), each on a caption group's start */
-const INNER: Record<string, () => number> = { fog: () => W(2, "the") };
-export const innerCuts = (g: string): number[] => { const k = INNER[g]; if (!k) return []; const f = k(); return f > 0 ? [f] : []; };
+const INNER: Record<string, () => number[]> = { hookB: () => [wordAt(1, "The"), wordAt(1, "woozy")], fog: () => [W(2, "the")] };
+export const innerCuts = (g: string): number[] => { const k = INNER[g]; return k ? k().filter((f) => f > 0) : []; };
 export const whipAt = (s: ShotDef, f: number) => { const inner = innerCuts(s.g);
   return Math.max(WHIP.has(s.g) ? Math.max(0, 1 - Math.abs(f - (s.a + 2)) / 4) : 0, ...inner.map((w) => Math.max(0, 1 - Math.abs(f - (w + 1)) / 3)), 0); };
 
@@ -378,7 +387,7 @@ const S = (g: string) => SHOTS.find((x) => x.g === g)!.a;
 /** the sub line's size */
 export const SUB = 58;
 export const ITEMS = (): Item[] => ([
-  { key: "clint", kind: "pill", text: "CLINT EASTWOOD", f0: G("clint"), f1: W(1, "He"), y: 21, size: 84 },
+  { key: "clint", kind: "pill", text: "CLINT EASTWOOD", f0: 0, f1: W(1, "He"), noPop: true, y: 21, size: 84 },
   { key: "pvt", kind: "pill", text: "ARMY PRIVATE, 21", sub: "FORT ORD, CALIF.", f0: S("ord"), f1: B("ord"), y: 21, size: 86 },
   { key: "reyes", kind: "pill", text: "POINT REYES", sub: "MARIN COUNTY, CALIF.", f0: S("reyes"), f1: B("reyes"), y: 21, size: 90 },
   { key: "sept", kind: "pill", text: "SEPT. 30, 1951", f0: S("rafts"), f1: B("rafts"), y: 21, size: 90 },
@@ -389,7 +398,7 @@ export const ITEMS = (): Item[] => ([
   { key: "swim", kind: "pill", text: "SWIMMING INSTRUCTOR", sub: "FORT ORD", f0: S("swim"), f1: B("swim"), y: 21, size: 76 },
   { key: "sully", kind: "pill", x: 27, text: "SULLY", sub: "2016", f0: S("sully"), f1: B("sully"), y: 21, size: 96 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
-  .map((i) => ({ ...i, f0: Math.max(i.f0, shotAt(i.f1 - 1).a) })).map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }))
+  .map((i) => ({ ...i, f0: i.key === "clint" ? i.f0 : Math.max(i.f0, shotAt(i.f1 - 1).a) })).map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }))
   .map((i) => { const n = Math.max(i.text.length, (i.sub ?? "").length * 0.85), fit = i.kind === "stamp" ? Math.min(i.size ?? 160, 700 / (n * 0.75)) : i.kind === "pill" ? Math.min(i.size ?? 66, 840 / (i.text.length * 0.68)) : Math.min(i.size ?? 130, 960 / (n * 0.7));
     const halfPx = i.kind === "stamp" ? (fit + 80) / 2 + 24 : i.kind === "pill" ? (fit * 1.05 + (i.sub ? SUB * 1.1 : 0) + 60) / 2 : fit / 2;
     return { ...i, y: Math.max(i.y, 19.6 + (halfPx / 1920) * 100) }; });
