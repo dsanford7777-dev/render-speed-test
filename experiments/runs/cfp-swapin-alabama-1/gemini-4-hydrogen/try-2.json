@@ -1,0 +1,126 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 2,
+ "prompt_sha256": "eb395ad1204c713d745f0e362d2c9027937239352ec7ce83802da09f724a132b",
+ "asked_at": "2026-12-27T17:50:06Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"games\": [\n    {\n      \"game\": \"R1-8v9\",\n      \"winner\": \"BYU\",\n      \"loser\": \"Indiana\",\n      \"score\": \"27-24\",\n      \"confidence\": 54,\n      \"why\": \"BYU's home-field advantage in Provo and proven win over Notre Dame edge out Big Ten champion Indiana.\"\n    },\n    {\n      \"game\": \"R1-6v11\",\n      \"winner\": \"Tennessee\",\n      \"loser\": \"Iowa\",\n      \"score\": \"24-16\",\n      \"confidence\": 66,\n      \"why\": \"Tennessee's strong home record and balanced offense overcome Iowa's elite defense in Knoxville.\"\n    },\n    {\n      \"game\": \"R1-5v12\",\n      \"winner\": \"Texas\",\n      \"loser\": \"Alabama\",\n      \"score\": \"28-24\",\n      \"confidence\": 62,\n      \"why\": \"Texas's home-field advantage and wins over Ohio State and Tennessee give them the edge over three-loss Alabama.\"\n    },\n    {\n      \"game\": \"R1-7v10\",\n      \"winner\": \"Miami\",\n      \"loser\": \"Texas Tech\",\n      \"score\": \"38-27\",\n      \"confidence\": 68,\n      \"why\": \"Miami's superior point differential and explosive offense prove too much for Texas Tech in Miami Gardens.\"\n    },\n    {\n      \"game\": \"QF-FIESTA\",\n      \"winner\": \"Utah\",\n      \"loser\": \"Miami\",\n      \"score\": \"31-28\",\n      \"confidence\": 56,\n      \"why\": \"Undefeated Utah's knack for winning tight games carries them past a dangerous Miami squad in Glendale.\"\n    },\n    {\n      \"game\": \"QF-COTTON\",\n      \"winner\": \"Notre Dame\",\n      \"loser\": \"Tennessee\",\n      \"score\": \"27-20\",\n      \"confidence\": 64,\n      \"why\": \"Notre Dame's elite defense and +313 point differential outclass Tennessee at the Cotton Bowl.\"\n    },\n    {\n      \"game\": \"QF-PEACH\",\n      \"winner\": \"Georgia\",\n      \"loser\": \"BYU\",\n      \"score\": \"38-17\",\n      \"confidence\": 84,\n      \"why\": \"Top-seeded Georgia dominates on both sides of the ball in a virtual home game in Atlanta.\"\n    },\n    {\n      \"game\": \"QF-ROSE\",\n      \"winner\": \"Wake Forest\",\n      \"loser\": \"Texas\",\n      \"score\": \"31-24\",\n      \"confidence\": 60,\n      \"why\": \"ACC champion Wake Forest's high-scoring offense and +337 margin edge out three-loss Texas.\"\n    },\n    {\n      \"game\": \"SF-ORANGE\",\n      \"winner\": \"Georgia\",\n      \"loser\": \"Wake Forest\",\n      \"score\": \"34-24\",\n      \"confidence\": 72,\n      \"why\": \"Georgia's battle-tested SEC defense slows down Wake Forest's prolific offense to reach the final.\"\n    },\n    {\n      \"game\": \"SF-SUGAR\",\n      \"winner\": \"Notre Dame\",\n      \"loser\": \"Utah\",\n      \"score\": \"27-24\",\n      \"confidence\": 53,\n      \"why\": \"Notre Dame's stingy defense hands undefeated Utah its first loss in a razor-thin Sugar Bowl.\"\n    },\n    {\n      \"game\": \"FINAL\",\n      \"winner\": \"Georgia\",\n      \"loser\": \"Notre Dame\",\n      \"score\": \"31-20\",\n      \"confidence\": 68,\n      \"why\": \"Georgia's unmatched depth and +379 scoring margin overwhelm Notre Dame to capture the national championship.\"\n    }\n  ],\n  \"champion\": \"Georgia\",\n  \"champion_why\": \"Georgia posted the nation's best point differential (+379) against an SEC schedule and dominated the conference championship.\",\n  \"biggest_upset\": \"The biggest upset is No. 3 Notre Dame knocking off undefeated No. 2 Utah in the Sugar Bowl semifinal.\",\n  \"toughest_call\": {\n    \"game\": \"SF-SUGAR\",\n    \"why\": \"Undefeated Utah and one-loss Notre Dame are evenly matched, with elite defense clashing against proven clutch play.\"\n  },\n  \"summary\": \"Top-seeded Georgia fulfills its favorite status by rolling through the bracket to defeat Notre Dame in Las Vegas for the 2026-27 national title.\"\n}",
+ "parsed": {
+  "games": [
+   {
+    "game": "R1-8v9",
+    "winner": "BYU",
+    "loser": "Indiana",
+    "score": "27-24",
+    "confidence": 54,
+    "why": "BYU's home-field advantage in Provo and proven win over Notre Dame edge out Big Ten champion Indiana."
+   },
+   {
+    "game": "R1-6v11",
+    "winner": "Tennessee",
+    "loser": "Iowa",
+    "score": "24-16",
+    "confidence": 66,
+    "why": "Tennessee's strong home record and balanced offense overcome Iowa's elite defense in Knoxville."
+   },
+   {
+    "game": "R1-5v12",
+    "winner": "Texas",
+    "loser": "Alabama",
+    "score": "28-24",
+    "confidence": 62,
+    "why": "Texas's home-field advantage and wins over Ohio State and Tennessee give them the edge over three-loss Alabama."
+   },
+   {
+    "game": "R1-7v10",
+    "winner": "Miami",
+    "loser": "Texas Tech",
+    "score": "38-27",
+    "confidence": 68,
+    "why": "Miami's superior point differential and explosive offense prove too much for Texas Tech in Miami Gardens."
+   },
+   {
+    "game": "QF-FIESTA",
+    "winner": "Utah",
+    "loser": "Miami",
+    "score": "31-28",
+    "confidence": 56,
+    "why": "Undefeated Utah's knack for winning tight games carries them past a dangerous Miami squad in Glendale."
+   },
+   {
+    "game": "QF-COTTON",
+    "winner": "Notre Dame",
+    "loser": "Tennessee",
+    "score": "27-20",
+    "confidence": 64,
+    "why": "Notre Dame's elite defense and +313 point differential outclass Tennessee at the Cotton Bowl."
+   },
+   {
+    "game": "QF-PEACH",
+    "winner": "Georgia",
+    "loser": "BYU",
+    "score": "38-17",
+    "confidence": 84,
+    "why": "Top-seeded Georgia dominates on both sides of the ball in a virtual home game in Atlanta."
+   },
+   {
+    "game": "QF-ROSE",
+    "winner": "Wake Forest",
+    "loser": "Texas",
+    "score": "31-24",
+    "confidence": 60,
+    "why": "ACC champion Wake Forest's high-scoring offense and +337 margin edge out three-loss Texas."
+   },
+   {
+    "game": "SF-ORANGE",
+    "winner": "Georgia",
+    "loser": "Wake Forest",
+    "score": "34-24",
+    "confidence": 72,
+    "why": "Georgia's battle-tested SEC defense slows down Wake Forest's prolific offense to reach the final."
+   },
+   {
+    "game": "SF-SUGAR",
+    "winner": "Notre Dame",
+    "loser": "Utah",
+    "score": "27-24",
+    "confidence": 53,
+    "why": "Notre Dame's stingy defense hands undefeated Utah its first loss in a razor-thin Sugar Bowl."
+   },
+   {
+    "game": "FINAL",
+    "winner": "Georgia",
+    "loser": "Notre Dame",
+    "score": "31-20",
+    "confidence": 68,
+    "why": "Georgia's unmatched depth and +379 scoring margin overwhelm Notre Dame to capture the national championship."
+   }
+  ],
+  "champion": "Georgia",
+  "champion_why": "Georgia posted the nation's best point differential (+379) against an SEC schedule and dominated the conference championship.",
+  "biggest_upset": "The biggest upset is No. 3 Notre Dame knocking off undefeated No. 2 Utah in the Sugar Bowl semifinal.",
+  "toughest_call": {
+   "game": "SF-SUGAR",
+   "why": "Undefeated Utah and one-loss Notre Dame are evenly matched, with elite defense clashing against proven clutch play."
+  },
+  "summary": "Top-seeded Georgia fulfills its favorite status by rolling through the bracket to defeat Notre Dame in Las Vegas for the 2026-27 national title."
+ },
+ "input_tokens": 44748,
+ "output_tokens": 3763,
+ "usd": 0.0138,
+ "raw_usage": {
+  "completion_tokens": 3763,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2681
+  },
+  "prompt_tokens": 44748,
+  "prompt_tokens_details": {
+   "cached_tokens": 42691
+  },
+  "total_tokens": 48511
+ },
+ "seconds": 20.0
+}

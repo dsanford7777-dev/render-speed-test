@@ -1,0 +1,133 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 2,
+ "prompt_sha256": "eb395ad1204c713d745f0e362d2c9027937239352ec7ce83802da09f724a132b",
+ "asked_at": "2026-12-27T17:50:21Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"games\":[{\"game\":\"R1-8v9\",\"winner\":\"Indiana\",\"loser\":\"BYU\",\"score\":\"24-21\",\"confidence\":54,\"why\":\"Indiana's title, better margin and defense outweigh BYU's home win over Notre Dame.\"},{\"game\":\"R1-6v11\",\"winner\":\"Tennessee\",\"loser\":\"Iowa\",\"score\":\"23-16\",\"confidence\":66,\"why\":\"Iowa's defense travels, but Tennessee is home with the better wins.\"},{\"game\":\"R1-5v12\",\"winner\":\"Texas\",\"loser\":\"Alabama\",\"score\":\"30-24\",\"confidence\":67,\"why\":\"Texas beat Tennessee, who routed Alabama, and has home field.\"},{\"game\":\"R1-7v10\",\"winner\":\"Miami\",\"loser\":\"Texas Tech\",\"score\":\"35-31\",\"confidence\":60,\"why\":\"Miami's home scoring and ACC-title run edge Tech's leaky defense.\"},{\"game\":\"QF-FIESTA\",\"winner\":\"Utah\",\"loser\":\"Miami\",\"score\":\"31-24\",\"confidence\":68,\"why\":\"Utah is unbeaten, already beat Tech, and closed tight games.\"},{\"game\":\"QF-COTTON\",\"winner\":\"Notre Dame\",\"loser\":\"Tennessee\",\"score\":\"28-17\",\"confidence\":72,\"why\":\"Notre Dame allows 158 points and already beat Miami.\"},{\"game\":\"QF-PEACH\",\"winner\":\"Georgia\",\"loser\":\"Indiana\",\"score\":\"34-17\",\"confidence\":80,\"why\":\"Georgia's scoring margin and SEC title dwarf Indiana's resume.\"},{\"game\":\"QF-ROSE\",\"winner\":\"Wake Forest\",\"loser\":\"Texas\",\"score\":\"33-27\",\"confidence\":62,\"why\":\"Wake is 12-1 with a far better point margin than 10-3 Texas.\"},{\"game\":\"SF-ORANGE\",\"winner\":\"Georgia\",\"loser\":\"Wake Forest\",\"score\":\"31-20\",\"confidence\":73,\"why\":\"Georgia's defense and only loss contrast Wake's Miami loss.\"},{\"game\":\"SF-SUGAR\",\"winner\":\"Utah\",\"loser\":\"Notre Dame\",\"score\":\"27-24\",\"confidence\":57,\"why\":\"Utah beat BYU, Notre Dame's only loss, and is unbeaten.\"},{\"game\":\"FINAL\",\"winner\":\"Georgia\",\"loser\":\"Utah\",\"score\":\"28-21\",\"confidence\":64,\"why\":\"Georgia's defense and margin beat Utah's unbeaten but closer resume.\"}],\"champion\":\"Georgia\",\"champion_why\":\"Best scoring margin, one loss, and wins over Texas and Alabama carry Georgia past unbeaten Utah.\",\"biggest_upset\":\"Indiana, the 9 seed, knocks off 8-seed BYU in Provo.\",\"toughest_call\":{\"game\":\"SF-SUGAR\",\"why\":\"Unbeaten Utah and Notre Dame's elite defense split the evidence.\"},\"summary\":\"Georgia survives Indiana, Wake Forest and unbeaten Utah to win the title, with Indiana's road win at BYU the lone first-round upset.\"}",
+ "parsed": {
+  "games": [
+   {
+    "game": "R1-8v9",
+    "winner": "Indiana",
+    "loser": "BYU",
+    "score": "24-21",
+    "confidence": 54,
+    "why": "Indiana's title, better margin and defense outweigh BYU's home win over Notre Dame."
+   },
+   {
+    "game": "R1-6v11",
+    "winner": "Tennessee",
+    "loser": "Iowa",
+    "score": "23-16",
+    "confidence": 66,
+    "why": "Iowa's defense travels, but Tennessee is home with the better wins."
+   },
+   {
+    "game": "R1-5v12",
+    "winner": "Texas",
+    "loser": "Alabama",
+    "score": "30-24",
+    "confidence": 67,
+    "why": "Texas beat Tennessee, who routed Alabama, and has home field."
+   },
+   {
+    "game": "R1-7v10",
+    "winner": "Miami",
+    "loser": "Texas Tech",
+    "score": "35-31",
+    "confidence": 60,
+    "why": "Miami's home scoring and ACC-title run edge Tech's leaky defense."
+   },
+   {
+    "game": "QF-FIESTA",
+    "winner": "Utah",
+    "loser": "Miami",
+    "score": "31-24",
+    "confidence": 68,
+    "why": "Utah is unbeaten, already beat Tech, and closed tight games."
+   },
+   {
+    "game": "QF-COTTON",
+    "winner": "Notre Dame",
+    "loser": "Tennessee",
+    "score": "28-17",
+    "confidence": 72,
+    "why": "Notre Dame allows 158 points and already beat Miami."
+   },
+   {
+    "game": "QF-PEACH",
+    "winner": "Georgia",
+    "loser": "Indiana",
+    "score": "34-17",
+    "confidence": 80,
+    "why": "Georgia's scoring margin and SEC title dwarf Indiana's resume."
+   },
+   {
+    "game": "QF-ROSE",
+    "winner": "Wake Forest",
+    "loser": "Texas",
+    "score": "33-27",
+    "confidence": 62,
+    "why": "Wake is 12-1 with a far better point margin than 10-3 Texas."
+   },
+   {
+    "game": "SF-ORANGE",
+    "winner": "Georgia",
+    "loser": "Wake Forest",
+    "score": "31-20",
+    "confidence": 73,
+    "why": "Georgia's defense and only loss contrast Wake's Miami loss."
+   },
+   {
+    "game": "SF-SUGAR",
+    "winner": "Utah",
+    "loser": "Notre Dame",
+    "score": "27-24",
+    "confidence": 57,
+    "why": "Utah beat BYU, Notre Dame's only loss, and is unbeaten."
+   },
+   {
+    "game": "FINAL",
+    "winner": "Georgia",
+    "loser": "Utah",
+    "score": "28-21",
+    "confidence": 64,
+    "why": "Georgia's defense and margin beat Utah's unbeaten but closer resume."
+   }
+  ],
+  "champion": "Georgia",
+  "champion_why": "Best scoring margin, one loss, and wins over Texas and Alabama carry Georgia past unbeaten Utah.",
+  "biggest_upset": "Indiana, the 9 seed, knocks off 8-seed BYU in Provo.",
+  "toughest_call": {
+   "game": "SF-SUGAR",
+   "why": "Unbeaten Utah and Notre Dame's elite defense split the evidence."
+  },
+  "summary": "Georgia survives Indiana, Wake Forest and unbeaten Utah to win the title, with Indiana's road win at BYU the lone first-round upset."
+ },
+ "input_tokens": 38951,
+ "output_tokens": 2207,
+ "usd": 0.03575,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 2214,
+   "input_tokens": 38951
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 41158,
+  "output_tokens": 2207,
+  "cost_in_usd_ticks": 894160000,
+  "input_tokens": 38951,
+  "output_tokens_details": {
+   "reasoning_tokens": 1519
+  }
+ },
+ "seconds": 23.2
+}
