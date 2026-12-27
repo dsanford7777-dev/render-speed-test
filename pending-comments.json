@@ -36,13 +36,6 @@
   },
   {
     "channel": "ai",
-    "videoId": "3LyTq6ka8ZA",
-    "release": "MtlMayor-20261222-0203-mix",
-    "publishAt": "2026-12-27T01:00:00Z",
-    "comment": "Dedication or bad planning?"
-  },
-  {
-    "channel": "ai",
     "videoId": "HTkVOOsZP64",
     "release": "Country-20261222-0209-nospot",
     "publishAt": "2026-12-28T16:00:00Z",
@@ -187,5 +180,26 @@
     "release": "YearStoryCut-20261222-0433",
     "publishAt": "2027-01-01T01:00:00Z",
     "comment": "Which story would you cut?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "8mRLIykekCM",
+    "release": "Takeover-20261226-1448",
+    "publishAt": "2027-01-28T16:00:00Z",
+    "comment": "Which one would you want leading your group?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "SprcdqfTsvc",
+    "release": "Zombies-20261226-1645",
+    "publishAt": "2027-01-29T16:00:00Z",
+    "comment": "You're bitten and nobody knows. Do you tell them?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "pdWoxCq4w6w",
+    "release": "Virus-20261226-1607",
+    "publishAt": "2027-02-01T16:00:00Z",
+    "comment": "Would you live under lockdown every day for three more weeks?"
   }
 ]
