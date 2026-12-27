@@ -49,8 +49,8 @@ export const OUT: Record<string, Who> = {
   // Lt. Francis C. Anderson: a brown leather flight jacket over khakis, bare brown hair; in flight gear a white flight helmet (same face)
   and: who(H({ jacket: "#6a4428", pants: "#b8a47a", boots: "#2a2420", hat: "hair", hair: "#5a3e24", browCol: "#4a3018", skin: "#eec4a0", buttons: "#5a3a22", sleeve: "#6a4428", shirt: "#b8a47a" }) as Outfit, 9201, "and"),
   andH: who({ jacket: "#6a4428", pants: "#b8a47a", boots: "#2a2420", hat: "m1", cap: "#eeeee6", skin: "#eec4a0", hair: "#5a3e24", buttons: "#5a3a22", sleeve: "#6a4428", shirt: "#b8a47a" } as Outfit, 9201, "andH"),
-  // Clint Eastwood, 21, an Army private: olive drab uniform and an olive garrison-style cap; later in Hollywood a white shirt and khakis
-  eastwood: who({ jacket: "#5e6240", pants: "#5e6240", boots: "#3a2a1e", hat: "cap", cap: "#5e6240", skin: "#efc6a2", hair: "#8a6a42", buttons: "#4e5232", sleeve: "#5e6240", shirt: "#5e6240" } as Outfit, 9202, "eastwood"),
+  // Clint Eastwood, 21, an Army private: olive drab uniform and an olive peaked service cap with brass buttons; later in Hollywood a white shirt and khakis
+  eastwood: who({ jacket: "#5e6240", pants: "#5e6240", boots: "#3a2a1e", ...VIS("#5e6240", "#3a2a1e"), skin: "#efc6a2", hair: "#8a6a42", buttons: "#c8a040", sleeve: "#5e6240", shirt: "#b8a47a", tie: "#4a4a30" } as Outfit, 9202, "eastwood"),
   eastwoodS: who(H({ jacket: "#f2f0e8", pants: "#b8a47a", boots: "#4a3a2a", hat: "hair", hair: "#8a6a42", browCol: "#6a4e30", skin: "#efc6a2", buttons: "#e0ded6", sleeve: "#f2f0e8", shirt: "#f2f0e8" }) as Outfit, 9202, "eastwoodS"),
   // John R. Schmid, the crewman: a teal flight suit (nobody else wears it); a white flight helmet
   schmid: who(H({ jacket: "#2f7470", pants: "#2f7470", boots: "#2a2420", hat: "hair", hair: "#2a1e16", browCol: "#2a1e16", skin: "#e8bc96", buttons: "#20504e", sleeve: "#2f7470", shirt: "#2f7470" }) as Outfit, 9203, "schmid"),
