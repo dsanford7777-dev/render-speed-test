@@ -7,11 +7,16 @@ Reads manage.json: a list of actions, run in order:
       deletes the video, only if its current title matches exactly (guards against a wrong id)
   {"channel": ..., "videoId": "...", "action": "publish", "title": "<exact current title>"}
       makes a private or scheduled video public now (drops publishAt), only if its title matches exactly
+  {"channel": ..., "videoId": "...", "action": "private", "title": "<exact current title>"}
+      makes a video private now (public or scheduled), only if its title matches exactly
   {"channel": ..., "videoId": "...", "action": "schedule", "title": "<exact current title>", "publishAt": "2026-12-06T10:00:00-06:00"}
       moves a private (scheduled) video to a new publish time, only if its title matches exactly
   {"channel": ..., "videoId": "...", "action": "thumbnail", "title": "<exact current title>", "file": "thumbs/covers/<Name>.jpg"}
       sets the custom thumbnail (for a Short: its cover on the channel page), only if its title matches exactly;
       a public video is refused unless the entry also has "allowPublic": true
+  {"channel": ..., "videoId": "...", "action": "paid_promotion", "title": "<exact current title>", "value": true}
+      ticks (or with false, clears) YouTube's "Includes paid promotion" box, only if its title matches exactly
+      (Daniel, Dec 10 2026: tick it on every video with a sponsor spot or one of his brands in it)
   {"channel": ..., "videoId": "...", "action": "list_comments"}
       prints every top-level comment on the video (author, replies, whether the channel has replied, first words);
       "full": true prints the comment ids, the whole text and every reply under each comment
@@ -22,9 +27,20 @@ Reads manage.json: a list of actions, run in order:
       "commentId" (as list_unanswered prints it) can replace "contains". "again": true allows one more reply
       under a comment the channel already answered, unless a reply of the channel's there already has the
       text's link (or, with no link, the same text).
+  {"channel": ..., "action": "tag_links", "ref": "yt", "dryRun": true}
+      link tracking (Daniel, Dec 11 2026): switches the links to Daniel's sites in descriptions to the /yt pages
+      (scripts/plug_links.py), on every upload or only "videoIds"; public videos only with "includePublic": true
+  {"channel": ..., "action": "strip_sponsors", "dryRun": true}
+      takes the sponsor paragraph (the one with a link to a sponsor's site) out of descriptions, on every upload,
+      public ones too, or only "videoIds" (Daniel, Dec 21 2026: sponsors out). Prints each removed paragraph.
   {"channel": ..., "action": "list_unanswered"}
       no videoId: goes through every public video on the channel and prints, in full, each top-level comment
       the channel has not replied to (comment id, time, likes, author, text); "sinceHours": 24 limits it to recent ones.
+  {"channel": ..., "action": "stats"}  (optional "videoIds": [...])
+      read-only: every public upload (or the listed ones) with publish time, length, views, likes and comments, newest
+      first. Data API numbers only (no watch time or subscribers: those need the Analytics API). Costs ~1 quota unit per 50.
+  {"channel": ..., "action": "list_pending"}
+      read-only: every upload that is not public yet, with its privacy status and publishAt.
       "followUps": true also prints each comment the channel did reply under where the newest reply is a viewer's
       (the comment, the channel's last reply and every reply after it), so a viewer answering us is not missed.
       Hearts can't be given through the API: do those in Studio.
@@ -38,6 +54,8 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
+
+import plug_links
 
 # "ai" = AIRunsEverything (the channel that was Paradox Town Explained until Dec 3, 2026; same token).
 # "explained" is kept only so entries queued before the rename still resolve.
@@ -113,11 +131,138 @@ def threads(yt, vid):
     return out
 
 
+def tag_links(yt, ch, it):
+    """{"channel": "ai", "action": "tag_links", "ref": "yt", "dryRun": true}: goes through every upload (or only
+    "videoIds") and switches the links to Daniel's sites in its description to the /yt pages (link tracking, Daniel, Dec 17 2026).
+    Public videos are only touched with "includePublic": true. Prints each change; "dryRun" changes nothing."""
+    ref = it.get("ref", "yt")
+    ids = it.get("videoIds")
+    if not ids:
+        me = my_channel(yt, ch)
+        ups = yt.channels().list(part="contentDetails", id=me).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        ids, page = [], None
+        while True:
+            res = yt.playlistItems().list(part="contentDetails", playlistId=ups, maxResults=50, pageToken=page).execute()
+            ids += [x["contentDetails"]["videoId"] for x in res.get("items", [])]
+            page = res.get("nextPageToken")
+            if not page:
+                break
+    vids = []
+    for i in range(0, len(ids), 50):
+        vids += yt.videos().list(part="snippet,status", id=",".join(ids[i:i + 50])).execute().get("items", [])
+    n = 0
+    for v in vids:
+        sn, st = v["snippet"], v["status"]
+        desc = sn.get("description", "")
+        new = plug_links.tag(desc, ref)
+        if new == desc:
+            continue
+        where = f"{st.get('privacyStatus')}, publish at {st.get('publishAt', 'none')}"
+        if st.get("privacyStatus") == "public" and not it.get("includePublic"):
+            say(f"- {v['id']} ({sn['title']}; {where}): has untagged links, SKIPPED (public)")
+            continue
+        olds = [l for l in desc.splitlines() if "axonlearningco" in l or "fourpinesdigital" in l]
+        news = [l for l in new.splitlines() if "axonlearningco" in l or "fourpinesdigital" in l]
+        say(f"- {v['id']} ({sn['title']}; {where}):" + (" would change" if it.get("dryRun") else " changed"))
+        for a, b in zip(olds, news):
+            if a != b:
+                say(f"    {a.strip()}  ->  {b.strip()}")
+        if not it.get("dryRun"):
+            snippet = {k: sn[k] for k in SNIPPET_KEYS if k in sn}
+            snippet["description"] = new
+            yt.videos().update(part="snippet", body={"id": v["id"], "snippet": snippet}).execute()
+        n += 1
+    say(f"tag_links ({ch}, ref={ref}): {len(vids)} videos read, {n} {'to change' if it.get('dryRun') else 'changed'}")
+
+
+def strip_sponsors(yt, ch, it):
+    """See the header. Only the description changes; a description with nothing to remove is not sent."""
+    ids = it.get("videoIds")
+    if not ids:
+        me = my_channel(yt, ch)
+        ups = yt.channels().list(part="contentDetails", id=me).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        ids, page = [], None
+        while True:
+            res = yt.playlistItems().list(part="contentDetails", playlistId=ups, maxResults=50, pageToken=page).execute()
+            ids += [x["contentDetails"]["videoId"] for x in res.get("items", [])]
+            page = res.get("nextPageToken")
+            if not page:
+                break
+    vids = []
+    for i in range(0, len(ids), 50):
+        vids += yt.videos().list(part="snippet,status", id=",".join(ids[i:i + 50])).execute().get("items", [])
+    n, failed = 0, False
+    for v in vids:
+        sn, st = v["snippet"], v["status"]
+        new, gone = plug_links.strip_sponsors(sn.get("description", ""))
+        if not gone:
+            continue
+        say(f"- {v['id']} ({sn['title']}; {st.get('privacyStatus')}, publish at {st.get('publishAt', 'none')}): "
+            + ("would remove" if it.get("dryRun") else "removing"))
+        for g in gone:
+            say(f"    {g!r}")
+        if not it.get("dryRun"):
+            snippet = {k: sn[k] for k in SNIPPET_KEYS if k in sn}
+            snippet["description"] = new
+            try:
+                yt.videos().update(part="snippet", body={"id": v["id"], "snippet": snippet}).execute()
+            except HttpError as e:
+                say(f"    NOT changed: {e.resp.status} {e._get_reason()}"); failed = True; continue
+        n += 1
+    say(f"strip_sponsors ({ch}): {len(vids)} videos read, {n} {'to change' if it.get('dryRun') else 'changed'}")
+    return failed
+
+
 def main():
     failed = False
     for it in json.load(open("manage.json", encoding="utf-8")):
         ch, vid, act = it["channel"], it.get("videoId"), it["action"]
         yt = client(ch)
+        if act == "stats":
+            ids = it.get("videoIds")
+            if not ids:
+                me = my_channel(yt, ch)
+                ups = yt.channels().list(part="contentDetails", id=me).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+                ids, page = [], None
+                while True:
+                    res = yt.playlistItems().list(part="contentDetails", playlistId=ups, maxResults=50, pageToken=page).execute()
+                    ids += [x["contentDetails"]["videoId"] for x in res.get("items", [])]
+                    page = res.get("nextPageToken")
+                    if not page:
+                        break
+            vids = []
+            for i in range(0, len(ids), 50):
+                vids += yt.videos().list(part="snippet,status,statistics,contentDetails", id=",".join(ids[i:i + 50])).execute().get("items", [])
+            vids = [v for v in vids if it.get("videoIds") or v["status"].get("privacyStatus") == "public"]
+            vids.sort(key=lambda v: v["snippet"].get("publishedAt", ""), reverse=True)
+            say(f"stats ({ch}): {len(vids)} videos")
+            say("| id | published (UTC) | length | views | likes | comments | title |")
+            say("|---|---|---|---|---|---|---|")
+            for v in vids:
+                sn, stt = v["snippet"], v.get("statistics", {})
+                say(f"| {v['id']} | {sn.get('publishedAt', '')[:16]} | {v['contentDetails'].get('duration', '')} | {stt.get('viewCount', '?')} | {stt.get('likeCount', '?')} | {stt.get('commentCount', '?')} | {sn['title'][:70]} |")
+            continue
+        if act == "list_pending":
+            # read-only: every upload that is not public yet (private/unlisted, with its publishAt if scheduled)
+            me = my_channel(yt, ch)
+            ups = yt.channels().list(part="contentDetails", id=me).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+            ids, page = [], None
+            while True:
+                res = yt.playlistItems().list(part="contentDetails", playlistId=ups, maxResults=50, pageToken=page).execute()
+                ids += [x["contentDetails"]["videoId"] for x in res.get("items", [])]
+                page = res.get("nextPageToken")
+                if not page:
+                    break
+            vids = []
+            for i in range(0, len(ids), 50):
+                vids += yt.videos().list(part="snippet,status", id=",".join(ids[i:i + 50])).execute().get("items", [])
+            pend = [v for v in vids if v["status"].get("privacyStatus") != "public"]
+            pend.sort(key=lambda v: v["status"].get("publishAt") or "~")
+            say(f"list_pending ({ch}): {len(vids)} uploads, {len(pend)} not public")
+            for v in pend:
+                st = v["status"]
+                say(f"- {v['id']} | {st.get('privacyStatus')} | publishAt {st.get('publishAt', '-')} | uploaded {v['snippet']['publishedAt']} | {v['snippet']['title']}")
+            continue
         if act == "list_unanswered":
             me = my_channel(yt, ch)
             ups = yt.channels().list(part="contentDetails", id=me).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
@@ -161,14 +306,16 @@ def main():
                     for r in after:
                         say(f"      > {r['id']} | {r['at']} | {r['author']} | {' '.join(r['text'].split())}")
             continue
+        if act == "tag_links":
+            tag_links(yt, ch, it)
+            continue
+        if act == "strip_sponsors":
+            failed = strip_sponsors(yt, ch, it) or failed
+            continue
         found = yt.videos().list(part="snippet", id=vid).execute().get("items", [])
         if not found:
             say(f"- {vid} ({ch}): not found"); failed = True; continue
         sn = found[0]["snippet"]
-        if act == "status":  # read-only: privacy, publishAt and title of one video, looked up by its id
-            st = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
-            say(f"- {vid} ({ch}): {st.get('privacyStatus')} | publishAt {st.get('publishAt', '-')} | {sn['title']}")
-            continue
         if act == "delete":
             if sn["title"] != it.get("title"):
                 say(f"- {vid}: NOT deleted, title is {sn['title']!r}, manage.json says {it.get('title')!r}"); failed = True; continue
@@ -193,6 +340,18 @@ def main():
             yt.videos().update(part="status", body={"id": vid, "status": st}).execute()
             now = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
             say(f"- {vid} ({ch}): privacy now {now.get('privacyStatus')}, publish at {now.get('publishAt', 'none')}")
+        elif act == "private":
+            # takes a video private now (Daniel, Dec 22 2026: hide the public Dream episode until its fixed copy is up)
+            if sn["title"] != it.get("title"):
+                say(f"- {vid}: NOT made private, title is {sn['title']!r}, manage.json says {it.get('title')!r}"); failed = True; continue
+            cur = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
+            st = {k: cur[k] for k in ("license", "embeddable", "publicStatsViewable", "selfDeclaredMadeForKids", "containsSyntheticMedia") if k in cur}
+            if "selfDeclaredMadeForKids" not in st:
+                st["selfDeclaredMadeForKids"] = cur.get("madeForKids", False)
+            st["privacyStatus"] = "private"
+            yt.videos().update(part="status", body={"id": vid, "status": st}).execute()
+            now = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
+            say(f"- {vid} ({ch}): privacy was {cur.get('privacyStatus')}, now {now.get('privacyStatus')}")
         elif act == "schedule":
             # move a private (scheduled) video to a new publish time; never touches a public video
             # (the read-back right after the update can still show the old time: run it again to see the new one)
@@ -228,6 +387,17 @@ def main():
                 say(f"- {vid}: thumbnail NOT set: {e.resp.status} {e._get_reason()}"); failed = True; continue
             sizes = sorted((v.get("width", 0), v.get("height", 0)) for v in res.get("items", [{}])[0].values() if isinstance(v, dict))
             say(f"- {vid} ({ch}, {privacy}): thumbnail set from {it['file']} ({sn['title']}); YouTube returned sizes {sizes}")
+        elif act == "paid_promotion":
+            if sn["title"] != it.get("title"):
+                say(f"- {vid}: paid promotion NOT changed, title is {sn['title']!r}, manage.json says {it.get('title')!r}"); failed = True; continue
+            val = bool(it.get("value", True))
+            try:
+                res = yt.videos().update(part="paidProductPlacementDetails", body={"id": vid, "paidProductPlacementDetails": {"hasPaidProductPlacement": val}}).execute()
+            except HttpError as e:
+                say(f"- {vid}: paid promotion NOT changed: {e.resp.status} {e._get_reason()} (do it in Studio)"); failed = True; continue
+            # the update's own answer: a list call right after it can still show the old value (Dec 10 test)
+            got = res.get("paidProductPlacementDetails", {})
+            say(f"- {vid} ({ch}): paid promotion now {got.get('hasPaidProductPlacement')} ({sn['title']})")
         elif act == "list_comments":
             me = my_channel(yt, ch)
             ts = threads(yt, vid)
@@ -265,6 +435,18 @@ def main():
                 say(f"- {vid}: reply to {it['author']} FAILED: {e.resp.status} {e._get_reason()}"); failed = True; continue
             t["repliers"].append(me)
             say(f"- {vid} ({ch}): replied to {t['author']} ({' '.join(t['text'].split())[:60]!r}) with {it['text']!r}")
+        elif act == "delete_comment":
+            # Deletes one duplicate comment of our own: exact id and text, no replies under it, and an
+            # identical comment by the channel must stay on the video.
+            me = my_channel(yt, ch)
+            ts = threads(yt, vid)
+            mine = [t for t in ts if t["authorId"] == me and t["text"].strip() == it["text"].strip()]
+            hit = [t for t in mine if t["id"] == it["commentId"]]
+            keep = [t["id"] for t in mine if t["id"] != it["commentId"]]
+            if sn.get("channelId") != me or len(hit) != 1 or hit[0]["replies"] or not keep:
+                say(f"- {vid}: comment {it['commentId']} NOT deleted (found {len(hit)}, identical others {len(keep)})"); failed = True; continue
+            yt.comments().delete(id=it["commentId"]).execute()
+            say(f"- {vid} ({ch}): deleted duplicate comment {it['commentId']}, kept {', '.join(keep)}")
         else:
             say(f"- unknown action {act!r}"); failed = True
     sys.exit(1 if failed else 0)

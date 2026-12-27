@@ -1,9 +1,16 @@
 [
   {
+    "channel": "ai",
+    "videoId": "3ZnNF1QVK7A",
+    "action": "delete_comment",
+    "commentId": "Ugy-tB90qcNXezaZLbB4AaABAg",
+    "text": "Which town would you rather live in?"
+  },
+  {
     "channel": "shorts",
-    "videoId": "hVtV4zXzdjA",
-    "action": "replace_text",
-    "find": "the New York Times of November 19, 1883",
-    "replace": "the New York Times (November 1883)"
+    "videoId": "fG66T1yVKMk",
+    "action": "delete_comment",
+    "commentId": "Ugzr3PvJjAawuQgr0TB4AaABAg",
+    "text": "So did a Pilgrim ever really step on it? What do you think?"
   }
 ]
