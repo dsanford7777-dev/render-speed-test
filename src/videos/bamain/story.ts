@@ -6,7 +6,7 @@ import { asBoard as SB } from "../easyfb/bracket";
 import { AI_COL } from "../easyfb/paint";
 import { SWAP, HOOKR, TRIES, SAW, R1, LOSSES, GEMQ, GROKQ, GPTW, GPTQ, RECS, SURE, ROSE, SEMIS, MARGIN, REAL, OCT, RANK } from "./boards";
 
-const VID: Vid = { name: "BamaIn", teams: ["Texas", "Alabama"] };
+const VID: Vid = { name: "BamaIn", teams: ["Texas", "Alabama"] }, ROSEV: Vid = { name: "BamaIn", teams: ["Wake Forest", "Alabama"] };
 const { A, W, Wn } = cuesFor(SEG_TIMES, FPS, wordAt, words);
 const BR = bracket(VID), DESK = desk(VID), HOST = host(VID), COACH = coach(VID), COACHES = coaches(VID), SCREEN = screen(VID), TURN = hostsInTurn(VID);
 const SMART = "coach:Smart:headset", SARK = "coach:Sarkisian:headset", DEBOER = "coach:DeBoer:headset", DANIELSON = "coach:Danielson:headset",
@@ -83,9 +83,9 @@ const SPECS: Record<string, Spec> = {
   sure: (s, f) => BR(s, f, SURE(n(f, W(7, "54"), W(7, "53"), W(7, "52"))), 1, W(7, "54")),
   flip: (s, f) => HOST(s, f, "ai:gpt", "dazed", -1, W(7, "coin")),
 
-  rBoth: (s, f) => COACHES(s, f, [DEBOER, "set"], [DICKERT, "set"], 1, W(8, "rose")),
-  rEnds: (s, f) => COACH(s, f, DICKERT, -6, "grin", -1, W(8, "ends")),
-  rScore: (s, f) => BR(s, f, ROSE(n(f, Wn(8, "wake", 2), Wn(8, "wake", 3), Wn(8, "wake", 4))), 1, Wn(8, "wake", 4)),
+  rBoth: (s, f) => coaches(ROSEV)(s, f, [DEBOER, "set"], [DICKERT, "set"], 1, W(8, "rose")),
+  rEnds: (s, f) => coach(ROSEV)(s, f, DICKERT, -6, "grin", -1, W(8, "ends")),
+  rScore: (s, f) => bracket(ROSEV)(s, f, ROSE(n(f, Wn(8, "wake", 2), Wn(8, "wake", 3), Wn(8, "wake", 4))), 1, Wn(8, "wake", 4)),
 
   semi: (s, f) => SCREEN(s, f, SB(SEMIS), W(9, "never")),
 

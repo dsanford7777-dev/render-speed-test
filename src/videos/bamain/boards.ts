@@ -25,7 +25,7 @@ export const RECS = page("recs", "THE RECORDS", ["TEXAS: 10-3", "ALABAMA: 9-3"],
 export const SURE = (n: number) => page("sure" + n, "HOW SURE IS GPT?", upTo(["TRY 1: 54%", "TRY 2: 53%", "TRY 3: 52%"], n), n ? [n - 1] : [], TOWN.gpt.col);
 export const ROSE = (n: number) => page("rose" + n, "WAKE FOREST WINS", upTo(["TRY 1: 27-24", "TRY 2: 31-28", "TRY 3: 27-24"], n), n ? [n - 1] : [], WAKE);
 export const SEMIS = page("semis", "ALABAMA", ["IN A SEMIFINAL:", "0 OF 12"], [1], BAMA);
-export const MARGIN = (n: number) => page("margin" + n, "TEXAS WINS BY", upTo(["BOISE STATE: 13", "ALABAMA: 7", "(AI AVERAGE)"], n === 1 ? 1 : 3), [n - 1], TEX);
+export const MARGIN = (n: number) => page("margin" + n, "TEXAS WINS BY", upTo(["BOISE STATE: 13", "ALABAMA: ABOUT 7", "(AI AVERAGE)"], n === 1 ? 1 : 3), [n - 1], TEX);
 export const REAL = page("real", "THE REAL GAME", ["TEXAS: 44", "BOISE STATE: 18"], [0], TEX);
 export const OCT = page("oct", "OCTOBER 10", ["GEORGIA: 20", "ALABAMA: 17"], [0], GA);
 export const RANK = (hi: number) => page("rank", "FINAL RANKING", ["NO. 12: USC", "NO. 13: ALABAMA"], [hi], USC);
