@@ -474,5 +474,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "pdWoxCq4w6w",
+    "release": "Virus-20261226-1607",
+    "asset": "Virus.mp4",
+    "publishAt": "2027-02-01T16:00:00Z",
+    "title": "We Gave 4 AIs a Deadly Virus. Then We Banned Lockdowns #ai #shorts",
+    "caption": "We Gave 4 AIs a Deadly Virus. Then We Banned Lockdowns #ai\n\nFour AIs each ran their own copy of a 100-person town during the same made-up virus. Open, limited or locked down? Food trucks in or out? Testing on or off? The town falls when fewer than 10 people are left.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]

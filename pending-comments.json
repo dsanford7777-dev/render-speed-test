@@ -194,5 +194,12 @@
     "release": "Zombies-20261226-1645",
     "publishAt": "2027-01-29T16:00:00Z",
     "comment": "You're bitten and nobody knows. Do you tell them?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "pdWoxCq4w6w",
+    "release": "Virus-20261226-1607",
+    "publishAt": "2027-02-01T16:00:00Z",
+    "comment": "Would you live under lockdown every day for three more weeks?"
   }
 ]
