@@ -20,7 +20,8 @@ const sat = (k: number) => GRADES.day.sat.map((x) => x * k) as [number, number, 
 const G0 = { ...GRADES.day, sat: sat(1.0), vig: [0.3, 0.36] as [number, number] }, GI = { ...GRADES.day, sat: sat(0.95), vig: [0.38, 0.3] as [number, number] };
 const OLDG = { ...GRADES.day, sat: sat(0.94), vig: [0.3, 0.36] as [number, number] };
 
-const GR: Record<string, GradeParams> = { shore: OLDG, shoreG: OLDG, town: OLDG, study: GI };
+const GR: Record<string, GradeParams> = { park: G0, street: G0, snow: OLDG };
+void GI;
 const QA = !!(getInputProps() as { qa?: boolean }).qa;
 
 const makeBloom = () => {

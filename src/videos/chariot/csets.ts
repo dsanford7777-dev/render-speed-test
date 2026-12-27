@@ -129,7 +129,7 @@ export function buildPark(): ParkSet {
       path *= 1.0; c = mix(c, c, 0.0);
       // the field's white lines: side lines, goal lines and a line every 10 m (none outside the field)
       float inF = step(abs(q.x), ${(F.l / 2 + 0.1).toFixed(1)}) * step(abs(q.y), ${(F.w / 2 + 0.1).toFixed(1)});
-      float lx = abs(fract((q.x + 0.06) / 10.0) - 0.5) * 10.0; float yl = 1.0 - smoothstep(4.88, 4.94, lx);
+      float lx = abs(fract((q.x + 0.06) / 10.0) - 0.5) * 10.0; float yl = smoothstep(4.9, 4.94, lx);
       float side = 1.0 - smoothstep(0.06, 0.1, abs(abs(q.y) - ${(F.w / 2).toFixed(1)}));
       line = inF * max(yl * step(abs(q.y), ${(F.w / 2).toFixed(1)}), side * step(abs(q.x), ${(F.l / 2).toFixed(1)}));
       line *= 0.8 + 0.2 * hbN(p * 3.0); }`)));
@@ -163,7 +163,7 @@ export function buildStreet(): StreetSet {
   const H = (k: number, seed: number): HouseSpec => ({ ...HOUSES[k], porch: true, seed: seed + 200 });
   for (const [x, k, z] of [[-40, 1, 18], [-26, 3, 17], [-12, 0, 18], [3, 5, 19], [18, 2, 18], [32, 4, 17], [46, 3, 18]] as [number, number, number][]) addHouse(rb, G, new THREE.Matrix4().makeTranslation(ox + x, 0, z), H(k, x));
   for (let i = 0; i < 16; i++) { const x = -60 + i * 8 + (rr(i + 80) - 0.5) * 2; palm(rb, ox + x, 9.5 + (i % 2) * 0.8, 9 + rr(i + 81) * 4, 80 + i); }
-  for (let i = 0; i < 16; i++) { const x = -60 + i * 8 + 4; palm(rb, ox + x, -9.5 - (i % 2) * 0.8, 9 + rr(i + 91) * 4, 120 + i); }
+  // (no palms on the near side: every camera looks across the road from there)
   rb.build(G, true);
   noInk(G); return { group: G };
 }
@@ -174,7 +174,7 @@ export type SnowSet = { group: THREE.Group };
 export function buildSnow(): SnowSet {
   const G = new THREE.Group(), ox = SET.snow[0], rb = new Batch();
   skyCyl(G, "winter", ox, 0, 1200, 600, -100);
-  G.add(sheet(ox, -400, 400, -400, 400, 8, () => 0, groundMat("chSnowG", "#eef0f2", "#e2e6ea", "#c8ccd0", `{ float z = p.y; path = 0.55 * (1.0 - smoothstep(3.0, 4.2, abs(z) + 0.6 * (hbN(p * 0.5) - 0.5))); }`)));
+  G.add(sheet(ox, -400, 400, -400, 400, 8, () => 0, groundMat("chSnowG", "#eef0f2", "#e2e6ea", "#d6dade", `{ float z = p.y; path = 0.4 * (1.0 - smoothstep(3.0, 4.2, abs(z) + 0.6 * (hbN(p * 0.5) - 0.5))); }`)));
   // snow banks along both sides of the road: long soft mounds
   { const sm = M("chSnowBank", "#f2f4f6");
     for (let i = 0; i < 40; i++) for (const sz of [-1, 1]) { const x = -80 + i * 4 + (rr(i + sz) - 0.5) * 2, z = sz * (5.2 + rr(i + 3 + sz) * 0.8), r = 1.3 + rr(i + 7 + sz) * 0.7;

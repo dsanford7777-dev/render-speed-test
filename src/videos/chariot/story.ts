@@ -137,51 +137,50 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // with the ball runs past a Stanford player (red) left behind (pill 49-0)
   hookA: (s, f) => { const u = u01(s, f), x = 2.4 - 4.4 * u, R0 = Pk(x, 0, 22), C0 = Pk(x + 1.6 - 0.6 * u, 0, 25);
     const r1 = runner("mich1", R0, -1, f, "smile", 0.1, true), r2 = runner("stan1", C0, -1, f, "nervous", 0.1);
-    const cam = full({ pos: Pk(x + 0.2, 1.4, 16.2), look: Pk(x + 0.2, 1.75, 22) });
+    const cam = full({ pos: Pk(x + 0.2, 1.4, 16.2), look: Pk(x + 0.2, 1.45, 22) });
     return { light: "park", era: "1902", dof: 0.01, focus: head(R0), cam, people: [r1.q, r2.q], fg: [...r1.ball, { kind: "tufts", p: Pk(x - 0.4, 0, 18.6), w: 1 }],
       subjects: [["the runner", head(R0), 0.3], ["the ball", r1.ball[0].p, 0.1]] }; },
   // ...and turned to Roman chariot races instead.: a four-horse chariot galloping along the dirt straight, coming on at a slant,
   // the long grandstand full behind
-  hookB: (s, f) => { const u = u01(s, f), x = -7 + 12 * u, p = FAR(x);
-    const cam = move({ pos: Pk(14, 1.3, 27.5), look: Pk(2, 1.7, 37) }, { pos: Pk(15, 1.3, 28.5), look: Pk(5, 1.7, 37) }, f, s.a, s.b);
-    const c = chariot(p, 0, x + 7, "driver", cam, "set");
-    return { light: "park", era: "chariot", dof: 0.01, focus: add(p, 2.5, 1.4, 0), cam, people: [c.q], teams: [c.team], fg: [c.fg, { kind: "stones", p: Pk(10, 0, 30.8), w: 2 }],
-      wholes: [c.box], subjects: [["the chariot", add(p, 0.2, 1.2, 0), 0.4], ["the lead horses", add(p, 3.8, 1.5, 0), 0.5]] }; },
+  hookB: (s, f) => { const u = u01(s, f), x = 7 - 12 * u, p = FAR(x);
+    const cam = move({ pos: Pk(x - 10.5, 1.1, 31.4), look: Pk(x - 2.6, 1.75, 36.3) }, { pos: Pk(x - 10.0, 1.1, 31.8), look: Pk(x - 2.6, 1.75, 36.3) }, f, s.a, s.b);
+    const c = chariot(p, PI, 7 - x, "driver", cam, "set");
+    return { light: "park", era: "chariot", dof: 0.01, focus: add(p, -2.5, 1.4, 0), cam, people: [c.q], teams: [c.team], fg: [c.fg, { kind: "stones", p: Pk(x - 8.6, 0, 32.6), w: 2 }],
+      crop: ["the chariot"], subjects: [["the chariot", add(p, -0.2, 1.2, 0), 1.2], ["the lead horses", add(p, -3.8, 1.5, 0), 1.3]] }; },
   // The losing team gave up with 8 minutes on the clock.: the Stanford captain (red) tells the referee he's done; a Michigan
   // player waits; the little bleachers behind (pill 8 MINUTES LEFT)
-  quit: (s, f) => { const Cp = Pk(0.6, 0, 22), Rf = Pk(-0.6, 0, 22.4), Mi = Pk(-1.9, 0, 25);
-    const cam = std(s, f, Pk(0, 0, 22.6), 0, 5.2, 0.5, 1.75, 1.5);
+  quit: (s, f) => { const Cp = Pk(0.6, 0, 22), Rf = Pk(-0.6, 0, 22.4), Mi = Pk(0.1, 0, 26.2);
+    const cam = move({ pos: Pk(-0.15, 1.5, 16.6), look: Pk(-0.15, 1.3, 22.3) }, { pos: Pk(-0.15, 1.5, 17.0), look: Pk(-0.15, 1.3, 22.3) }, f, s.a, s.b);
     return { light: "park", era: "1902", dof: 0.01, focus: head(Cp), cam,
       people: [P("stan1", Cp, "nervous", -0.4, { heading: -PI / 2 - 0.4, headTilt: -0.1 }), P("referee", Rf, "set", 0.4, { heading: PI / 2 + 0.4 }), P("mich2", Mi, "smile", 0.3, { heading: PI })],
       subjects: [["the captain", head(Cp), 0.25], ["the referee", head(Rf), 0.25]] }; },
   // The field had about 1,000 seats,: the little wooden bleachers, packed (pill 1,000 SEATS)
-  seats: (s, f) => { const cam = move({ pos: Pk(-3, 2.4, 33), look: Pk(-1.5, 3.4, 47) }, { pos: Pk(-2.4, 2.4, 34.2), look: Pk(-1.0, 3.4, 47) }, f, s.a, s.b);
+  seats: (s, f) => { const cam = move({ pos: Pk(-2.8, 1.3, 38.0), look: Pk(-1.3, 2.5, 47) }, { pos: Pk(-2.4, 1.3, 38.8), look: Pk(-1.0, 2.5, 47) }, f, s.a, s.b);
     return { light: "park", era: "1902", dof: 0.005, focus: Pk(0, 2, 48), cam, crop: ["the bleachers"],
-      people: [P("fan3", Pk(-0.6, 0, 41.5), "smile", 0.3, { heading: PI }), P("fan2", Pk(-2.6, 0, 42.4), "smile", -0.3, { heading: PI })],
+      fg: [{ kind: "stones", p: Pk(-2.3, 0, 40.4), w: 3 }],
       subjects: [["the bleachers", Pk(-1, 2.6, 48), 1]] }; },
   // and more than 7,000 fans stampeded for them.: fans running across the grass toward the bleachers
   stampede: (s, f) => { const u = u01(s, f), x0 = 4 - 5 * u;
-    const rs = [runner("fan1", Pk(x0, 0, 32), -1, f, "smile", 0.1), runner("fan4", Pk(x0 + 1.4, 0, 34), -1, f, "smile", 0.1), runner("fan6", Pk(x0 - 1.3, 0, 35.5), -1, f, "smile", 0.1),
-      runner("fan5", Pk(x0 + 2.6, 0, 37), -1, f, "smile", 0.1)];
-    const cam = full({ pos: Pk(x0 + 0.4, 1.7, 25.5), look: Pk(x0 + 0.4, 2.0, 33) });
+    const rs = [runner("fan1", Pk(x0 + 0.5, 0, 22), -1, f, "smile", 0.1), runner("fan4", Pk(x0 + 1.6, 0, 24), -1, f, "smile", 0.1), runner("fan6", Pk(x0 + 0.1, 0, 26), -1, f, "smile", 0.1),
+      runner("fan5", Pk(x0 + 2.4, 0, 27.5), -1, f, "smile", 0.1)];
+    const cam = full({ pos: Pk(x0 + 1.1, 1.6, 15.2), look: Pk(x0 + 1.1, 1.7, 23) });
     return { light: "park", era: "1902", dof: 0.01, focus: head(rs[0].q.p), cam, people: rs.map((r) => r.q), crop: ["the bleachers"],
       subjects: [["the fans", head(rs[0].q.p), 0.3]] }; },
   // And football didn't come back for 14 years.: the empty field: the ball lying in the grass by a goal post (pill 14 YEARS)
   years: (s, f) => { const B: V3 = Pk(-47.2, 0.1, -1.4);
-    const cam = move({ pos: Pk(-44.6, 0.62, -4.0), look: Pk(-49.6, 1.9, 0.4) }, { pos: Pk(-44.9, 0.62, -3.6), look: Pk(-49.6, 1.9, 0.4) }, f, s.a, s.b);
-    return { light: "park", era: "1902", crowd: false, dof: 0.02, focus: B, cam, fg: [{ kind: "ball", p: B, yaw: 0.6 }, { kind: "tufts", p: Pk(-46.2, 0, -2.4), w: 3 }],
-      subjects: [["the ball", B, 0.1], ["the goal post", Pk(-50, 3.2, -2.8), 0.3]] }; },
+    const cam = move({ pos: Pk(-45.0, 1.15, -3.6), look: Pk(-47.9, -0.25, -0.5) }, { pos: Pk(-45.2, 1.1, -3.4), look: Pk(-47.9, -0.25, -0.5) }, f, s.a, s.b);
+    return { light: "park", era: "1902", crowd: false, dof: 0.02, focus: B, cam, fg: [{ kind: "ball", p: B, yaw: 0.6 }, { kind: "tufts", p: Pk(-45.9, 0, -0.6), w: 3 }],
+      subjects: [["the ball", add(B, 0, 0.05, 0), 0.25]] }; },
   // You see, Pasadena started its Tournament of Roses...: a carriage covered in roses rolls down a sunny street behind its
   // horse, palms and mountains behind; a lady and a boy watch (pill TOURNAMENT OF ROSES / PASADENA)
   float: (s, f) => { const u = u01(s, f), x = 2 - 3 * u, F = St(x, 0, 0.5);
-    const cam = move({ pos: St(x - 1.8, 1.6, -11.5), look: St(x - 1.8, 2.3, 0.5) }, { pos: St(x - 2.0, 1.6, -11.0), look: St(x - 2.0, 2.3, 0.5) }, f, s.a, s.b);
+    const cam = full({ pos: St(x - 1.4, 2.0, -15.2), look: St(x - 1.4, 1.3, 0.5) });
     return { light: "street", dof: 0.005, focus: add(F, 0, 1.4, 0), cam,
-      horses: [{ p: add(F, -3.7, 0, 0), yaw: PI, gait: "walk", phase: ph(f, 0.022) }],
-      people: [P("floatman", add(F, 0.75, 1.27, 0), "smile", 0, { side: { phase: 0, mirror: true, sit: true, carry: add(F, -0.2, 1.55, 0) } }),
-        P("lady", St(x - 5.2, 0, 6.2), "smile", 0.3, { heading: PI + 0.4 }), P("boy", St(x - 6.0, 0, 6.0), "smile", 0.4, { heading: PI + 0.4, s: 0.78 })],
-      fg: [{ kind: "float", p: F, yaw: PI, ph: (3 * u) / 3, gait: 1 }],
+      horses: [{ p: add(F, -3.0, 0, 0), yaw: PI, gait: "walk", phase: ph(f, 0.022) }],
+      people: [P("floatman", add(F, 0.75, 1.27, 0), "smile", 0, { extra: true, side: { phase: 0, mirror: true, sit: true, carry: add(F, -0.2, 1.55, 0) } })],
+      fg: [{ kind: "float", p: F, yaw: PI, ph: (3 * u) / 3, gait: 1 }, { kind: "tufts", p: St(x - 2.4, 0, -8.6), w: 2 }, { kind: "tufts", p: St(x + 0.4, 0, -9.4), w: 5 }],
       wholes: [["the carriage", add(F, -1.7, 0, -1), add(F, 1.7, 2.7, 1)]],
-      subjects: [["the carriage", add(F, 0, 1.4, -0.6), 0.6], ["the horse", add(F, -3.7, 1.4, 0), 0.5]] }; },
+      subjects: [["the carriage", add(F, 0, 1.6, -0.8), 0.8], ["the horse", add(F, -3.0, 1.6, 0), 0.8]] }; },
   // to snowed-in Easterners.: a snowy street back East: a man in a fur hood shovels snow, side-on
   shovel: (s, f) => { const M0 = Sn(0, 0, 2.5), k = Math.sin((f - s.a) * 0.18), hd = add(M0, -0.42, 1.12 - 0.12 * k, 0), hd2 = add(M0, -0.62, 0.82 - 0.12 * k, 0);
     const cam = std(s, f, M0, -0.3, 5.4, 0.4, 1.7, 1.4);
@@ -197,67 +196,67 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       fg: [{ kind: "drift", p: add(M0, 0, 0, -0.75), w: 2 }, { kind: "shovel", p: add(M0, -0.36, 1.45, -0.32), roll: -0.15 }],
       subjects: [["the man", head(M0, 1.55), 0.25]] }; },
   // a founder said. "Here our flowers are blooming.": the founder in his straw hat on the sunny street with a bunch of roses
-  founder: (s, f) => { const H0 = St(4, 0, 4.5), hand = add(H0, -0.28, 1.0, -0.25);
-    const cam = std(s, f, H0, -0.5, 4.6, 0.45, 1.65, 1.5);
+  founder: (s, f) => { const H0 = St(0, 0, 4.5), hand = add(H0, -0.28, 1.0, -0.25);
+    const cam = std(s, f, H0, -0.5, 4.8, 0.45, 1.3, 1.5);
     return { light: "street", dof: 0.01, focus: head(H0), cam,
       people: [P("holder", H0, "smile", 0.15, { heading: PI, hw: [hand] })], grips: [],
       fg: [{ kind: "roses", p: hand }],
-      subjects: [["the founder", head(H0), 0.25], ["the roses", add(hand, 0, 0.22, 0), 0.1]] }; },
+      subjects: [["the founder", head(H0), 0.25], ["the roses", add(hand, 0, 0.22, 0), 0.35]] }; },
   // Then, in 1902, the organizers tried something bigger: college football.: the two organizers on the empty field, one
   // holding up a football (pill 1902)
   organizers: (s, f) => { const A0 = Pk(0.55, 0, 20), B0 = Pk(-0.55, 0, 20.3), hand = add(A0, -0.25, 1.32, -0.22);
-    const cam = std(s, f, Pk(0, 0, 20.1), 0, 5.0, 0.5, 1.8, 1.5);
+    const cam = move({ pos: Pk(-0.15, 1.5, 14.4), look: Pk(-0.15, 1.35, 20.1) }, { pos: Pk(-0.15, 1.5, 14.8), look: Pk(-0.15, 1.35, 20.1) }, f, s.a, s.b);
     return { light: "park", era: "1902", crowd: false, dof: 0.01, focus: head(A0), cam,
       people: [P("org1", A0, "smile", -0.3, { heading: PI - 0.3, hw: [hand] }), P("org2", B0, "smile", 0.4, { heading: PI + 0.3 })],
       fg: [{ kind: "ball", p: add(hand, 0, 0.08, -0.04), yaw: 0.3 }],
-      subjects: [["the organizer", head(A0), 0.25], ["the ball", add(hand, 0, 0.08, 0), 0.1]] }; },
+      subjects: [["the organizer", head(A0), 0.25], ["the ball", add(hand, 0, 0.08, 0), 0.3]] }; },
   // Michigan's team came from the snow...: three Michigan players (dark blue) walk single file down the snowy street
   snowteam: (s, f) => { const u = u01(s, f), x0 = 1.5 - 2.4 * u;
-    const ws = [["mich1", 0, 1.0], ["mich2", 1.5, 2.2], ["mich3", 3.0, 3.4]] as [string, number, number][];
+    const ws = [["mich1", 0.4, 1.0], ["mich2", 1.6, 2.2], ["mich3", 2.8, 3.4]] as [string, number, number][];
     const people = ws.map(([w, dx, z], i) => P(w, Sn(x0 + dx, 0, z), "set", 0, { side: { phase: ph(f, 0.045, i * 0.3), mirror: true, stride: 0.8 } }));
-    const cam = full({ pos: Sn(x0 + 1.6, 1.6, -5.6), look: Sn(x0 + 1.2, 1.7, 2.2) });
+    const cam = full({ pos: Sn(x0 + 1.6, 1.7, -10.0), look: Sn(x0 + 1.6, 2.0, 2.2) });
     return { light: "snow", dof: 0.01, focus: head(people[0].p), cam, people,
       subjects: [["the players", head(people[0].p), 0.3]] }; },
   // and crushed Stanford, 49 to nothing.: a Michigan runner breaks through, a Stanford player sprawled on the grass behind
   // (pills MICHIGAN 49 / STANFORD 0)
   crush: (s, f) => { const u = u01(s, f), x = 1.6 - 3.6 * u, R0 = Pk(x, 0, 22);
     const r1 = runner("mich3", R0, -1, f, "smile", 0.1, true);
-    const cam = full({ pos: Pk(x - 0.2, 1.3, 16.4), look: Pk(x - 0.2, 1.75, 22) });
+    const cam = full({ pos: Pk(x - 0.2, 1.3, 16.4), look: Pk(x - 0.2, 1.45, 22) });
     return { light: "park", era: "1902", dof: 0.01, focus: head(R0), cam,
-      people: [r1.q, P("stan2", Pk(x + 1.6, 0.25, 24.4), "nervous", 0, { low: true, extra: true, tilt: PI / 2 - 0.15, air: true })],
+      people: [r1.q, runner("stan2", Pk(x + 1.0, 0, 26.5), -1, f, "nervous", 0.1).q],
       fg: [...r1.ball], subjects: [["the runner", head(R0), 0.3]] }; },
   // With 8 minutes left, Stanford's captain offered to quit. Michigan agreed.: the two captains shake hands (pill 8 MINUTES LEFT)
   handshake: (s, f) => { const A0 = Pk(0.5, 0, 22), B0 = Pk(-0.5, 0, 22), mid = add(Pk(0, 0, 22), 0, 1.02 + 0.03 * Math.sin((f - s.a) * 0.5), -0.18);
-    const cam = move({ pos: Pk(1.4, 1.55, 17.2), look: Pk(0.1, 1.7, 22) }, { pos: Pk(0.8, 1.55, 17.6), look: Pk(0.0, 1.7, 22) }, f, s.a, s.b);
+    const cam = move({ pos: Pk(0.25, 1.5, 16.4), look: Pk(-0.15, 1.35, 22) }, { pos: Pk(-0.15, 1.5, 16.8), look: Pk(-0.15, 1.35, 22) }, f, s.a, s.b);
     return { light: "park", era: "1902", dof: 0.01, focus: mid, cam,
       people: [P("stan1", A0, "nervous", -0.5, { heading: -PI / 2 - 0.5, hw: [mid] }), P("mich1", B0, "smile", 0.5, { heading: PI / 2 + 0.5, hw: [mid] })], grips: [mid],
       subjects: [["the Stanford captain", head(A0), 0.25], ["the Michigan captain", head(B0), 0.25]] }; },
   // Organizers feared blowouts would keep crowds away.: the two organizers in front of the empty bleachers, worried
   worried: (s, f) => { const A0 = Pk(1.6, 0, 39), B0 = Pk(0.5, 0, 39.6);
-    const cam = move({ pos: Pk(3.0, 1.3, 33.4), look: Pk(1.4, 2.1, 40) }, { pos: Pk(2.7, 1.3, 33.9), look: Pk(1.2, 2.1, 40) }, f, s.a, s.b);
+    const cam = move({ pos: Pk(0.85, 1.4, 33.0), look: Pk(0.85, 1.45, 39.3) }, { pos: Pk(0.85, 1.4, 33.4), look: Pk(0.85, 1.45, 39.3) }, f, s.a, s.b);
     return { light: "park", era: "1902", crowd: false, dof: 0.01, focus: head(A0), cam, crop: ["the bleachers"],
       people: [P("org1", A0, "nervous", 0.2, { heading: PI + 0.2 }), P("org2", B0, "nervous", -0.3, { heading: PI - 0.2 })],
       subjects: [["the organizers", head(A0), 0.25]] }; },
   // So football was out,: the organizer tosses the ball away over his shoulder
-  out: (s, f) => { const A0 = Pk(0.2, 0, 20), u = u01(s, f), bp = add(A0, 0.4 + 1.4 * u, 1.5 + 1.1 * Math.sin(u * PI * 0.8), 0.1);
-    const cam = std(s, f, A0, 0.3, 4.6, 0.3, 1.75, 1.5);
+  out: (s, f) => { const A0 = Pk(0.2, 0, 20), u = u01(s, f), bp = add(A0, 0.35 + 0.6 * u, 1.55 + 0.7 * Math.sin(u * PI * 0.8), 0.1);
+    const cam = std(s, f, A0, 0.3, 4.8, 0.3, 1.3, 1.5);
     return { light: "park", era: "1902", crowd: false, dof: 0.01, focus: head(A0), cam,
       people: [P("org1", A0, "set", 0.3, { heading: PI, wave: 0.6 })],
       fg: [{ kind: "ball", p: bp, yaw: u * 6 }],
       subjects: [["the organizer", head(A0), 0.25]] }; },
   // and soon the big show was Roman chariot racing.: two chariots neck and neck down the straight, the grandstand packed
   // (pill ROMAN CHARIOT RACES)
-  race: (s, f) => { const u = u01(s, f), x = -6 + 10 * u;
-    const cam = full({ pos: Pk(x + 1.2, 1.6, 21.5), look: Pk(x + 1.2, 2.0, 37) });
-    const a = chariot(FAR(x, -2.2), 0, x + 6, "driver", cam, "set"), b = chariot(FAR(x - 2.6, 2.4), 0, x + 3.4, "driver2", cam, "set");
-    return { light: "park", era: "chariot", dof: 0.005, focus: add(a.fg.p, 1.5, 1.3, 0), cam, people: [a.q, b.q], teams: [a.team, b.team], fg: [a.fg, b.fg],
-      crop: ["the chariot"], subjects: [["the near chariot", add(a.fg.p, 0, 1.3, 0), 0.4]] }; },
+  race: (s, f) => { const u = u01(s, f), x = 6 - 10 * u;
+    const cam = full({ pos: Pk(x - 12.5, 1.5, 30.9), look: Pk(x - 2.2, 2.0, 37.5), fov: 50 });
+    const a = chariot(FAR(x, -0.6), PI, 6 - x, "driver", cam, "set"), b = chariot(FAR(x + 2.2, 3.2), PI, 3.8 - x, "driver2", cam, "set");
+    return { light: "park", era: "chariot", dof: 0.005, focus: add(a.fg.p, -1.5, 1.3, 0), cam, people: [a.q, b.q], teams: [a.team, b.team], fg: [a.fg, b.fg],
+      crop: ["the chariot"], subjects: [["the near chariot", add(a.fg.p, 0, 1.3, 0), 1.2]] }; },
   // 4 horses to a chariot, thundering around a dirt track,: low and close in front of a team coming on at a slant (pill 4 HORSES)
-  horses: (s, f) => { const u = u01(s, f), x = -8 + 9 * u, p = FAR(x);
-    const cam = move({ pos: Pk(x + 9.8, 0.7, 31.0), look: Pk(x + 3.4, 1.6, 36.2) }, { pos: Pk(x + 9.6, 0.7, 31.2), look: Pk(x + 3.4, 1.6, 36.2) }, f, s.a, s.b);
-    const c = chariot(p, 0, x + 8, "driver", cam, "set");
-    return { light: "park", era: "chariot", dof: 0.02, focus: add(p, 3.6, 1.4, 0), cam, people: [c.q], teams: [c.team], fg: [c.fg, { kind: "stones", p: Pk(x + 8, 0, 33), w: 4 }],
-      crop: ["the chariot"], subjects: [["the lead horses", add(p, 4.2, 1.5, 0), 0.5]] }; },
+  horses: (s, f) => { const u = u01(s, f), x = 8 - 9 * u, p = FAR(x);
+    const cam = move({ pos: Pk(x - 9.8, 0.7, 31.0), look: Pk(x - 3.4, 1.6, 36.2) }, { pos: Pk(x - 9.6, 0.7, 31.2), look: Pk(x - 3.4, 1.6, 36.2) }, f, s.a, s.b);
+    const c = chariot(p, PI, 8 - x, "driver", cam, "set");
+    return { light: "park", era: "chariot", closeup: true, dof: 0.02, focus: add(p, -3.6, 1.4, 0), cam, people: [], teams: [{ ...c.team, hands: undefined }], fg: [c.fg, { kind: "stones", p: Pk(x - 8, 0, 33), w: 4 }],
+      crop: ["the chariot"], subjects: [["the lead horses", add(p, -4.2, 1.5, 0), 1.3]] }; },
   // before crowds of more than 20,000.: the long grandstand packed to the roof, a chariot flashing past below (pill 20,000+ FANS)
   crowds: (s, f) => { const u = u01(s, f), x = 10 - 20 * u;
     const cam = move({ pos: Pk(-6, 3.4, 12), look: Pk(-2, 5.4, 52) }, { pos: Pk(-3, 3.4, 13.5), look: Pk(0, 5.4, 52) }, f, s.a, s.b);
@@ -266,61 +265,62 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the grandstand", Pk(-1, 5.0, 52), 1]] }; },
   // Other years brought an ostrich race, where a bird threw its rider,: an ostrich runs with a jockey on its back; on "threw"
   // the jockey flies off (pill OSTRICH RACE)
-  ostrich: (s, f) => { const u = u01(s, f), x = 3 - 6 * u, O: V3 = FAR(x, -2), tThrow = G("threw its"), k = clamp01((f - tThrow) / 22), thrown = f >= tThrow;
-    const cam = full({ pos: Pk(x - 0.4, 1.7, 26.6), look: Pk(x - 0.4, 2.0, 34) });
+  ostrich: (s, f) => { const u = u01(s, f), x = 3 - 6 * u, O: V3 = FAR(x, 2), tThrow = G("threw its"), k = clamp01((f - tThrow) / 22), thrown = f >= tThrow;
+    const cam = full({ pos: Pk(x - 0.3, 1.7, 30.8), look: Pk(x - 0.3, 1.85, 38) });
     const seat = add(O, 0.1, 1.72, 0);
-    const jk = thrown ? P("jockey", add(seat, 0.9 * k, 0.5 * Math.sin(k * PI) - 1.35 * k * k, -0.2), "shock" as Expr, 0, { air: true, tilt: -1.4 * k, heading: PI, onBoard: true })
+    const jk = thrown ? P("jockey", add(seat, 0.9 * k, -0.55 - 1.1 * k * k, -0.2), "shock" as Expr, 0, { air: true, tilt: -0.7 - 0.8 * k, heading: PI, onBoard: true })
       : P("jockey", seat, "smile", 0, { onBoard: true, side: { phase: 0, mirror: true, sit: true, carry: add(O, -0.45, 1.95, 0) } });
     return { light: "park", era: "chariot", dof: 0.005, focus: add(O, 0, 1.6, 0), cam, people: [jk],
       fg: [{ kind: "ostrich", p: O, yaw: PI, ph: ph(f, 0.11), gait: 1 }],
-      subjects: [["the ostrich", add(O, 0.2, 1.5, 0), 0.4]] }; },
+      subjects: [["the ostrich", add(O, 0.2, 1.5, 0), 0.8]] }; },
   // and an elephant racing a camel. The elephant won.: side by side down the straight; the elephant pulls ahead (pill
   // ELEPHANT VS. CAMEL)
-  elephant: (s, f) => { const u = u01(s, f), x = 4 - 9 * u, lead = 2.4 * smooth((f - G("the elephant")) / 20 + 0.0), E: V3 = FAR(x - lead, -1.5), Cm: V3 = FAR(x + 1.0, 2.5);
-    const cam = full({ pos: Pk(x - 1.6, 2.2, 21.5), look: Pk(x - 1.6, 2.6, 35) });
+  elephant: (s, f) => { const u = u01(s, f), x = 4 - 9 * u, lead = 2.4 * smooth((f - G("the elephant")) / 20 + 0.0), E: V3 = FAR(x + 1.5 - lead, 3.6), Cm: V3 = FAR(x, 0.2);
+    const cam = full({ pos: Pk(x - 12.5, 1.8, 31.2), look: Pk(x - 0.5, 2.3, 37.8), fov: 50 });
     return { light: "park", era: "chariot", dof: 0.004, focus: add(E, 0, 2, 0), cam,
       fg: [{ kind: "elephant", p: E, yaw: PI, ph: ph(f, 0.06), gait: 1 }, { kind: "camel", p: Cm, yaw: PI, ph: ph(f, 0.075, 0.3), gait: 1 }],
-      wholes: [["the elephant", add(E, -2.2, 0, -1), add(E, 2.8, 3.3, 1)]],
+      crop: ["the elephant"],
       subjects: [["the elephant", add(E, 0, 2.2, -0.9), 0.5], ["the camel", add(Cm, 0, 2.0, -0.6), 0.5]] }; },
   // But chariot teams were expensive, and dangerous.: a chariot tipped over on the track, a wheel off and lying in the dirt,
   // its driver on his feet beside it, dazed
-  broken: (s, f) => { const Cp = FAR(0.6, -2.5), D0 = FAR(-1.4, -3.2);
-    const cam = std(s, f, add(Cp, -0.4, 0, -0.6), 0, 5.6, 0.45, 1.3, 1.7);
+  broken: (s, f) => { const Cp = FAR(0.9, 2.4), D0 = FAR(-0.6, 1.4);
+    const cam = std(s, f, add(Cp, -0.75, 0, -0.6), 0, 7.4, 0.4, 1.4, 1.7);
     return { light: "park", era: "chariot", dof: 0.01, focus: head(D0), cam,
       people: [P("driver2", D0, "nervous", 0.4, { heading: PI + 0.3, headTilt: 0.1 })],
-      fg: [{ kind: "chariot", p: add(Cp, 0, 0.0, 0.6), yaw: 0.35, roll: 0.5, off: 0 }, { kind: "wheel", p: add(Cp, 1.7, 0.03, -1.6), yaw: 0.5 }, { kind: "stones", p: add(Cp, 0, 0, -2.2), w: 5 }],
-      crop: [], subjects: [["the driver", head(D0), 0.25], ["the chariot", add(Cp, 0, 0.8, 0.6), 0.4]] }; },
+      fg: [{ kind: "chariot", p: add(Cp, 0, 0.0, 0.6), yaw: 0.35, roll: 0.5, off: 0 }, { kind: "wheel", p: add(Cp, 1.7, 0.03, -1.6), yaw: 0.5 }, { kind: "stones", p: add(Cp, -0.5, 0, -2.6), w: 5 }],
+      crop: [], subjects: [["the driver", head(D0), 0.25], ["the chariot", add(Cp, 0, 0.8, 0.6), 1.0]] }; },
   // So in 1916, football came back to stay.: 1916, crimson and brown lines face each other on the field (pill 1916)
   y1916: (s, f) => { const xs = [1.4, 0.45, -0.5, -1.45];
-    const people = [P("wsu1", Pk(xs[0], 0, 22), "set", 0.3, { heading: PI }), P("brown1", Pk(xs[1], 0, 24.3), "set", -0.3, { heading: 0.4 }),
-      P("wsu2", Pk(xs[2], 0, 22.2), "set", -0.2, { heading: PI }), P("brown2", Pk(xs[3], 0, 24.1), "set", 0.3, { heading: 0.3 })];
-    const cam = move({ pos: Pk(-3.0, 1.7, 16.6), look: Pk(0, 1.7, 23) }, { pos: Pk(-2.4, 1.7, 17.2), look: Pk(0, 1.7, 23) }, f, s.a, s.b);
-    return { light: "park", era: "1916", dof: 0.01, focus: head(people[0].p), cam, people, fg: [{ kind: "ball", p: Pk(0, 0.1, 23.1), yaw: 0 }],
+    const st = (w: string, p: V3, m: boolean, e: Expr) => P(w, p, e, 0, { side: { phase: 0, mirror: m, stand: true } });
+    const people = [st("wsu1", Pk(0.62, 0, 22), true, "set"), st("brown1", Pk(-0.62, 0, 22.2), false, "nervous"), st("wsu2", Pk(0.85, 0, 24.4), true, "set"), st("brown2", Pk(-0.7, 0, 24.6), false, "set")];
+    void xs;
+    const cam = move({ pos: Pk(0.1, 1.6, 15.6), look: Pk(0.1, 1.45, 23) }, { pos: Pk(0.1, 1.6, 16.2), look: Pk(0.1, 1.45, 23) }, f, s.a, s.b);
+    return { light: "park", era: "1916", dof: 0.01, focus: head(people[0].p), cam, people, fg: [{ kind: "ball", p: Pk(0, 0.1, 22.1), yaw: 0 }],
       subjects: [["the players", head(people[0].p), 0.3]] }; },
   // Washington State beat Brown, 14 to nothing. Another shutout.: a Washington State runner (crimson) with the ball
   // (pills WASHINGTON STATE 14 / BROWN 0)
   wsu: (s, f) => { const u = u01(s, f), x = -1.6 + 3.6 * u, R0 = Pk(x, 0, 22);
-    const r1 = runner("wsu1", R0, 1, f, "smile", 0.1, true), r2 = runner("brown2", Pk(x - 1.8 + 0.6 * u, 0, 25.2), 1, f, "nervous", 0.1);
-    const cam = full({ pos: Pk(x + 0.1, 1.4, 16.2), look: Pk(x + 0.1, 1.75, 22) });
+    const r1 = runner("wsu1", R0, 1, f, "smile", 0.1, true), r2 = runner("brown2", Pk(x - 1.2 + 0.3 * u, 0, 26), 1, f, "nervous", 0.1);
+    const cam = full({ pos: Pk(x + 0.1, 1.4, 16.2), look: Pk(x + 0.1, 1.45, 22) });
     return { light: "park", era: "1916", dof: 0.01, focus: head(R0), cam, people: [r1.q, r2.q], fg: [...r1.ball],
       subjects: [["the runner", head(R0), 0.3]] }; },
   // So when the Rose Bowl kicks off, remember:: a crimson player kicks off, the ball rising off the tee
-  kickoff: (s, f) => { const K0 = Pk(0.3, 0, 22), u = u01(s, f), bp = add(K0, -0.5 - 3.2 * u, 0.12 + 3.0 * Math.sin(Math.min(1, u * 1.2) * PI * 0.5), -0.1);
+  kickoff: (s, f) => { const K0 = Pk(0.3, 0, 22), u = u01(s, f), bp = add(K0, -0.45 - 1.1 * u, 0.12 + 2.1 * Math.sin(Math.min(1, u * 1.2) * PI * 0.5), -0.1);
     const cam = std(s, f, add(K0, -0.9, 0, 0), 0, 5.6, 0.4, 1.85, 1.4);
     return { light: "park", era: "1916", dof: 0.01, focus: head(K0), cam,
       people: [P("wsu2", K0, "set", 0, { side: { phase: 0.35, mirror: true, stride: 1.3 } })],
       fg: [{ kind: "ball", p: bp, yaw: u * 9 }],
       subjects: [["the kicker", head(K0), 0.25]] }; },
   // for years, its big show was a chariot race.: a chariot thunders past the packed grandstand, the camera panning with it
-  chariotend: (s, f) => { const u = u01(s, f), x = 6 - 13 * u, p = FAR(x, -1);
-    const cam = full({ pos: Pk(x - 1.6, 1.4, 25.4), look: Pk(x - 0.6, 2.1, 37) });
+  chariotend: (s, f) => { const u = u01(s, f), x = 6 - 13 * u, p = FAR(x, 2.5);
+    const cam = full({ pos: Pk(x - 4.5, 1.4, 31.0), look: Pk(x - 1.2, 2.0, 38.5), fov: 52 });
     const c = chariot(p, PI, 30 - x, "driver", cam, "set");
     return { light: "park", era: "chariot", dof: 0.005, focus: add(p, -1.8, 1.3, 0), cam, people: [c.q], teams: [c.team], fg: [c.fg],
-      crop: ["the chariot"], subjects: [["the chariot", add(p, 0, 1.3, 0), 0.4]] }; },
+      crop: ["the chariot"], subjects: [["the chariot", add(p, 0, 1.3, 0), 1.2]] }; },
   // Which would you rather watch: the game, or the chariots?: a football player and a chariot driver side by side on the
   // grass, right of centre; the mascot walks in on the left and smacks Subscribe (the end card)
-  end: (s, f) => { const A0 = Pk(-0.9, 0, 22), B0 = Pk(-2.0, 0, 22.4), hand = add(A0, 0.28, 1.0, -0.22);
-    const cam = move({ pos: Pk(0.2, 1.7, 15.4), look: Pk(0.2, 1.75, 22) }, { pos: Pk(0.2, 1.7, 15.9), look: Pk(0.2, 1.75, 22) }, f, s.a, s.b);
+  end: (s, f) => { const A0 = Pk(0.25, 0, 22), B0 = Pk(-0.3, 0, 23.0), hand = add(A0, 0.28, 1.0, -0.22);
+    const cam = move({ pos: Pk(0.6, 1.7, 15.2), look: Pk(0.6, 1.75, 22) }, { pos: Pk(0.6, 1.7, 15.5), look: Pk(0.6, 1.75, 22) }, f, s.a, s.b);
     return { light: "park", era: "1916", dof: 0.01, focus: head(A0), cam,
       people: [P("wsu1", A0, "smile", 0.3, { heading: PI, hw: [hand] }), P("driver", B0, "smile", 0.3, { heading: PI })],
       fg: [{ kind: "ball", p: add(hand, 0, 0.06, -0.06), yaw: 0.2 }],
