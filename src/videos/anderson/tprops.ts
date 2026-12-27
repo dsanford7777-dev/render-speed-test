@@ -9,9 +9,9 @@ import { buildProp as lnProp, FgKind as LnKind } from "../lincoln/props";
 import { buildB47, buildF86, buildMk15, buildChute, buildWingOut, buildMask, buildLaunch, buildSkiff, buildSkyraider, buildCarrier, buildRaft } from "./jets";
 import { dialTex, jarTex, boardTex, plaqueTex } from "./tpaint";
 
-export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "b47x" | "elights" | "b47dx" | "wingout" | "omask" | "debris" | "scrap" | "oats" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "geiger" | "shovel" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "inkwell" | "boatwake" | "odesk" | "flag" | "typer" | "depth" | "plaque" | "adfly" | "adstop" | "adpark" | "adrun" | "adbent" | "carrier" | "raft" | "elevator" | "farm" | "courts" | "mcam" | "dchair" | "wreath" | "blanket" | "paddle" | "wands";
+export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "b47x" | "elights" | "b47dx" | "wingout" | "omask" | "debris" | "scrap" | "oats" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "geiger" | "shovel" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "inkwell" | "boatwake" | "odesk" | "flag" | "typer" | "depth" | "plaque" | "adfly" | "adstop" | "adpark" | "adrun" | "adbent" | "carrier" | "raft" | "elevator" | "farm" | "courts" | "mcam" | "dchair" | "wreath" | "blanket" | "paddle" | "wands" | "duffel";
 export type FgKind = TyKind | LnKind;
-const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "b47x", "elights", "b47dx", "wingout", "omask", "debris", "scrap", "oats", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "geiger", "shovel", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "inkwell", "boatwake", "odesk", "flag", "typer", "depth", "plaque", "adfly", "adstop", "adpark", "adrun", "adbent", "carrier", "raft", "elevator", "farm", "courts", "mcam", "dchair", "wreath", "blanket", "paddle", "wands"]);
+const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "b47x", "elights", "b47dx", "wingout", "omask", "debris", "scrap", "oats", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "geiger", "shovel", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "inkwell", "boatwake", "odesk", "flag", "typer", "depth", "plaque", "adfly", "adstop", "adpark", "adrun", "adbent", "carrier", "raft", "elevator", "farm", "courts", "mcam", "dchair", "wreath", "blanket", "paddle", "wands", "duffel"]);
 
 const soft = (key: string, inner: string, outer: string) => ctex(key, 128, 128, (g) => { g.clearRect(0, 0, 128, 128); const gr = g.createRadialGradient(64, 64, 6, 64, 64, 64); gr.addColorStop(0, inner); gr.addColorStop(1, outer); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
 /** a foam ring: a soft broken white band (noise breaks, never dashes round the angle) */
@@ -176,6 +176,13 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
   if (kind === "adbent") { const a = buildSkyraider("bent"); g.add(a.group); return g; }
   if (kind === "carrier") { g.add(buildCarrier()); return g; }
   if (kind === "raft") { g.add(buildRaft()); return g; }
+  if (kind === "duffel") { // a soldier's canvas duffel lying on the ground: a soft tan barrel with rounded dark-capped ends, two webbing bands, a flat carry strap on top
+    const can = M("adDuffel", "#b89c6a"), dark = M("adDuffelD", "#5e4a30"), R = 0.15, L = 0.4;
+    b.add(new THREE.CylinderGeometry(R, R, L, 24).rotateZ(Math.PI / 2).translate(0, R, 0), can);
+    for (const sx of [-1, 1]) { b.add(new THREE.SphereGeometry(R, 24, 12).scale(0.45, 1, 1).translate(sx * L / 2, R, 0), can);
+      b.add(new THREE.TorusGeometry(R + 0.004, 0.016, 8, 24).rotateY(Math.PI / 2).translate(sx * 0.11, R, 0), dark);
+      b.add(new THREE.CircleGeometry(0.05, 16).rotateY(sx * Math.PI / 2).translate(sx * (L / 2 + R * 0.45 + 0.002), R, 0), dark); }
+    b.add(new THREE.TorusGeometry(0.11, 0.016, 8, 24, Math.PI).scale(1, 0.75, 1).translate(0, 2 * R - 0.008, 0), dark); }
   if (kind === "elevator") { // a prairie grain elevator: a tall pale timber house with a gabled head house on top, a lean-to at its foot
     const wall = M("adElev", "#c8c0ae"), roof = M("adElevR", "#6a6a6e"), trim = M("adElevT", "#8a3a2e");
     b.add(new THREE.BoxGeometry(7, 20, 7).translate(0, 10, 0), wall); b.add(new THREE.BoxGeometry(4, 5, 4).translate(0, 22.5, 0), wall);

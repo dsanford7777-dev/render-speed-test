@@ -195,14 +195,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       wholes: ADKEYS(p, yaw, -0.04, 0.12), likeOk: ["the Skyraider"],
       subjects: [["the Skyraider", p, 3]] }; },
   // The first time, his passenger was a hitchhiking soldier: Clint Eastwood.: the Navy air station's apron by day: Eastwood, a
-  // young Army private with his kit bag, stands beside the pilot, who points him to the parked Skyraider behind them
+  // young Army private, his duffel bag on the ground beside him, stands beside the pilot, who points him to the parked Skyraider behind them
   // (pill CLINT EASTWOOD / ARMY PRIVATE)
-  hitch: (s, f) => { const E = Ba(30.5, 0, -40), A = Ba(29.75, 0, -39.7), pp = Ba(27.5, AD_PARK_Y, -22), yaw = PI - 0.7;
-    const cam = move({ pos: Ba(30.15, 1.3, -44.4), look: Ba(30.15, 1.25, -38) }, { pos: Ba(30.15, 1.3, -44.0), look: Ba(30.15, 1.25, -38) }, f, s.a, s.b);
+  hitch: (s, f) => { const E = Ba(30.5, 0, -40), A = Ba(29.75, 0, -39.7), pp = Ba(29.7, AD_PARK_Y, -1), yaw = PI - 0.75;
+    const cam = move({ pos: Ba(30.15, 2.2, -45.5), look: Ba(30.1, 1.54, -39.6) }, { pos: Ba(30.15, 2.2, -45.3), look: Ba(30.1, 1.54, -39.6) }, f, s.a, s.b);
     return { light: "baseD", dof: 0.02, focus: head(E), cam, shadowR: 40,
-      people: [P("eastwood", E, "smile", -0.2, { heading: PI, hw: [add(E, 0.3, 0.62, -0.08)] }), P("and", A, "smile", 0, { side: { phase: 0, mirror: true, stand: true, point: add(A, -0.45, 1.25, 0.2) } })],
-      fg: [plane("adpark", pp, yaw, AD_PARK_PITCH), { kind: "bag", p: add(E, 0.34, 0, -0.1), yaw: 0 }],
-      crop: ["the Skyraider"],
+      people: [P("eastwood", E, "smile", -0.2, { heading: PI }), P("and", A, "smile", 0, { side: { phase: 0, mirror: true, stand: true, point: add(A, -0.45, 1.25, 0.2) } })],
+      fg: [plane("adpark", pp, yaw, AD_PARK_PITCH), { kind: "duffel", p: add(E, 0.4, 0, -0.1), yaw: 0.2 }],
+      wholes: ADKEYS(pp, yaw, AD_PARK_PITCH),
       subjects: [["Eastwood", head(E), 0.25], ["the pilot", head(A), 0.25]] }; },
   // The second time, a catapult failed...: on the carrier's flight deck by day, from behind and beside: the Skyraider sits on the
   // catapult at the bow, its prop a blur; a deck officer in a yellow jersey holds the launch flags up beside it
@@ -213,14 +213,20 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       fg: [{ kind: "carrier", p: CV, yaw: CYAW }, plane("adrun", p, BOW, AD_PARK_PITCH), { kind: "wands", p: add(O, 0, 1.45, 0), yaw: yawTo(O, cam) }],
       crop: ["the Skyraider", "the carrier"],
       subjects: [["the Skyraider", add(p, 0, 0.6, 0), 1.5], ["the deck officer", head(O), 0.25]] }; },
-  // ...as his plane left an aircraft carrier, and it went into the sea.: from the water beside the bow: the Skyraider
-  // rolls off the bow too slow, sags, and drops into the sea ahead of the ship, a white splash where it hits
-  cat2: (s, f) => { const t = f - s.a, tH = 34, tt = Math.min(t, tH), lz = 120 + 1.15 * Math.min(tt, 5) + 0.55 * Math.max(0, tt - 5) + 0.02 * Math.max(0, t - tH), y = Math.max(0.6 - DECK_Y, AD_PARK_Y - 0.0155 * tt * tt);
-    const p = DK(-5, lz, y), pitch = Math.min(0.42, 0.012 * tt);
-    const cam = move({ pos: Co(-150, 5, 225), look: Co(-143, 7, 296), fov: 58 }, { pos: Co(-150, 5, 226.5), look: Co(-143, 6.5, 296), fov: 58 }, f, s.a, s.b);
-    return { light: "coastD", flatSun: true, dof: 0.005, focus: p, cam,
-      fg: [{ kind: "carrier", p: CV, yaw: CYAW }, plane(t < tH ? "adrun" : "adstop", p, BOW, pitch), ...(t >= tH ? [{ kind: "splash", p: [p[0], 0, p[2]] as V3, w: Math.max(1.5, 6 - 0.15 * (t - tH)) }] : [])],
-      crop: ["the carrier"], wholes: ADKEYS(p, BOW, pitch),
+  // ...as his plane left an aircraft carrier, and it went into the sea.: from high off the port bow: the whole carrier (pointed
+  // bow, flight deck with parked planes, island) runs up the frame; the Skyraider rolls off the deck's edge near the bow too slow, sags, and
+  // drops into the sea beside the bow, a foam ring where it hits
+  cat2: (s, f) => { const t = f - s.a, tH = 52, k = Math.min(1, t / tH), drop = Math.max(0, Math.min(t, tH) - 34) / (tH - 34);
+    const lx = -4 + 30.5 * Math.min(1, t / 37), lz = 66 + 28 * k + 0.02 * Math.max(0, t - tH), y = AD_PARK_Y + (1.0 - DECK_Y - AD_PARK_Y) * drop * drop;
+    const p = DK(lx, lz, y), pitch = 0.3 * drop, yaw = BOW + 0.55 * k;
+    const cam = move({ pos: DK(36, 230, 48), look: DK(8, 70, -24), fov: 48 }, { pos: DK(35.5, 227, 47.5), look: DK(8, 70, -24), fov: 48 }, f, s.a, s.b);
+    const parked = [[-7, 20], [7, -30], [-7, -55], [6, -80]].map(([x, z]) => plane("adpark", DK(x, z, AD_PARK_Y), BOW, AD_PARK_PITCH));
+    return { light: "coastD", flatSun: true, dof: 0.002, focus: p, cam,
+      fg: [{ kind: "carrier", p: CV, yaw: CYAW }, ...parked, { ...plane(t < tH ? "adrun" : "adstop", p, yaw, pitch), s: 1.5 },
+        // a plane-guard boat in the near water, heading for the splash
+        { kind: "launch", p: DK(19 + 0.02 * t, 160 - 0.08 * t, -DECK_Y), yaw: BOW + PI - 0.5 },
+        ...(t >= tH ? [{ kind: "ring", p: [p[0], 0, p[2]] as V3, w: Math.min(12.5, 9 + 0.2 * (t - tH)) }] : [])],
+      crop: ["the carrier"],
       subjects: [["the Skyraider", p, 2]] }; },
   // You see, his name was Francis Coleman Anderson,: on the apron, close: Anderson in his leather flight jacket, smiling, his
   // Skyraider parked behind him (pill FRANCIS C. ANDERSON / NAVY PILOT)
