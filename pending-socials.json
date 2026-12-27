@@ -446,5 +446,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "8mRLIykekCM",
+    "release": "Takeover-20261226-1448",
+    "asset": "Takeover.mp4",
+    "publishAt": "2027-01-28T16:00:00Z",
+    "title": "4 AIs vs a Rogue AI. Then Each One Hunted Itself #ai #simulation #shorts",
+    "caption": "4 AIs vs a Rogue AI. Then Each One Hunted Itself #ai #simulation\n\nFour AI models each led 10 people through a 30-day AI takeover while a rogue AI hunted them. The rogue was played by the same four models, so every AI also had to survive against itself. Grok lost everybody, every time.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
