@@ -10,10 +10,10 @@ export { PROFILE, rAtY, BY };
  *  0 today (the drilled gap, the thin second crack above it); 1 the first thin crack (before 1846); 2 the drilled gap only;
  *  3, 4 the second crack a third and two thirds of the way up; 5 = 0; 6 the gap half drilled, the thin crack above it;
  *  7 a new bell, no crack (1753); 8 the London bell cracked at its first test ring; 9 the first crack just begun */
-export type BellStage = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+export type BellStage = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
 const W = 4096, H = 1024;
 export const bellTex = (w: number) => ctex("lbBell" + w, W, H, (g, r) => {
-  const isNew = w === 7 || w === 8, PXV = H / ARC;
+  const isNew = w === 7 || w === 8, /* 10: the old bell before any crack */ PXV = H / ARC;
   const Y = (y: number) => (1 - vAtY(y)) * H; // canvas row of height y
   // bronze: dark brown with soft lighter and greener mottles (today), brighter new metal (1753)
   g.fillStyle = isNew ? "#8a5e36" : "#5e4634"; g.fillRect(0, 0, W, H);
@@ -24,27 +24,24 @@ export const bellTex = (w: number) => ctex("lbBell" + w, W, H, (g, r) => {
   const ring = (y: number, t: number) => { const yy = Y(y); g.fillStyle = isNew ? "rgba(196,146,90,0.9)" : "rgba(150,118,86,0.85)"; g.fillRect(0, yy - t, W, t); g.fillStyle = "rgba(24,16,12,0.7)"; g.fillRect(0, yy, W, t * 0.7); };
   ring(0.06, 5); ring(0.075, 3); ring(0.695, 4); ring(0.705, 3); ring(0.815, 4); ring(0.83, 3); ring(0.865, 4);
   // raised letters: a dark shadow under a lit face; x is squeezed by the circumference at that height so letters keep their shape
-  const text = (s: string, y: number, hM: number, cu: number, at: number, sp = 0) => { const yy = Y(y), pxh = hM * PXV, sx = (W / (2 * Math.PI * rAtY(y))) / PXV;
+  // one string per call, drawn whole; `pre` is a prefix whose width (plus half of `mid`) sits left of u = cu
+  const text = (s: string, y: number, hM: number, cu: number, pre = "", mid = s) => { const yy = Y(y), pxh = hM * PXV, sx = (W / (2 * Math.PI * rAtY(y))) / PXV;
     g.save(); g.font = `bold ${pxh.toFixed(0)}px Georgia, 'DejaVu Serif', serif`; g.textBaseline = "middle";
-    const width = (s.length - 1) * sp + g.measureText(s).width; const x0 = cu * W / sx - width * at;
+    const x0 = cu * W / sx - g.measureText(pre).width - g.measureText(mid).width / 2;
     for (const dx of [0, W / sx, -W / sx]) { g.setTransform(sx, 0, 0, 1, 0, 0);
-      let x = x0 + dx; for (const ch of s) { g.fillStyle = "rgba(20,14,10,0.85)"; g.fillText(ch, x + 2, yy + 3); g.fillStyle = isNew ? "#d8a868" : "#a8865e"; g.fillText(ch, x, yy); x += g.measureText(ch).width + sp; } }
+      g.fillStyle = "rgba(20,14,10,0.85)"; g.fillText(s, x0 + dx + 2, yy + 3); g.fillStyle = isNew ? "#d8a868" : "#a8865e"; g.fillText(s, x0 + dx, yy); }
     g.restore(); };
-  const L1a = "PROCLAIM ", L1b = "LIBERTY", L1c = " THROUGHOUT ALL THE LAND UNTO ALL THE INHABITANTS THEREOF LEV. XXV. V X.";
-  const L2a = "BY ORDER OF THE ASSEMBLY OF THE PROVINCE OF PENSYLVANIA FOR THE STATE HOUSE IN ", L2b = "PHILADA";
   // line 1: LIBERTY centred on the front (u 0.5); line 2: PHILADA centred there too, so one crack runs through both
-  { g.save(); const sx = (W / (2 * Math.PI * rAtY(BY.line1))) / PXV; g.font = `bold ${(0.034 * PXV).toFixed(0)}px Georgia, 'DejaVu Serif', serif`; const wa = g.measureText(L1a).width * sx, wb = g.measureText(L1b).width * sx; g.restore();
-    text(L1b, BY.line1, 0.034, 0.5, 0.5, 2); text(L1a, BY.line1, 0.034, 0.5 - (wb / 2 + wa / 2) / W, 0.5, 2); text(L1c, BY.line1, 0.034, 0.5 + wb / 2 / W, 0, 2); }
-  { g.save(); const sx = (W / (2 * Math.PI * rAtY(BY.line2))) / PXV; g.font = `bold ${(0.026 * PXV).toFixed(0)}px Georgia, 'DejaVu Serif', serif`; const wa = g.measureText(L2a).width * sx, wb = g.measureText(L2b).width * sx; g.restore();
-    text(L2b, BY.line2, 0.026, 0.5, 0.5, 1); text(L2a, BY.line2, 0.026, 0.5 - wb / 2 / W - wa / W, 0, 1); }
+  text("PROCLAIM LIBERTY THROUGHOUT ALL THE LAND UNTO ALL THE INHABITANTS THEREOF LEV. XXV. V X.", BY.line1, 0.034, 0.5, "PROCLAIM ", "LIBERTY");
+  text("BY ORDER OF THE ASSEMBLY OF THE PROVINCE OF PENSYLVANIA FOR THE STATE HOUSE IN PHILADA", BY.line2, 0.026, 0.5, "BY ORDER OF THE ASSEMBLY OF THE PROVINCE OF PENSYLVANIA FOR THE STATE HOUSE IN ", "PHILADA");
   // the founders' names on the face (the recast bell only), set to the left of the crack
-  if (!isNew) { text("PASS AND STOW", BY.face + 0.07, 0.032, 0.455, 0.5, 2); text("PHILADA", BY.face + 0.025, 0.032, 0.455, 0.5, 2); text("MDCCLIII", BY.face - 0.02, 0.032, 0.455, 0.5, 2); }
+  if (!isNew) { text("PASS AND STOW", BY.face + 0.07, 0.03, 0.41); text("PHILADA", BY.face + 0.025, 0.03, 0.41); text("MDCCLIII", BY.face - 0.02, 0.03, 0.41); }
   // ---- cracks (front, u 0.5) ----
   const cx = 0.5 * W, Ylip = Y(0.0), Ygap = Y(BY.gapTop), Ytop = Y(BY.crackTop);
   const sxAt = (y: number) => (W / (2 * Math.PI * rAtY(y))) / PXV;
   const hair = (y0: number, y1: number, k: number, wpx: number) => { // a thin zigzag from y0 up toward y1, the first fraction k of it
-    const a = Y(y0), b = Y(y1), n = 26; g.strokeStyle = "#140e0c"; g.lineWidth = wpx; g.lineJoin = "miter"; g.beginPath(); g.moveTo(cx, a);
-    for (let i = 1; i <= Math.round(n * k); i++) { const yy = a + (b - a) * (i / n), y = y0 + (y1 - y0) * (i / n); g.lineTo(cx + (i % 2 ? 1 : -1) * (9 + 7 * Math.sin(i * 2.3)) * sxAt(y), yy); }
+    const a = Y(y0), b = Y(y1), n = 40; let drift = 0; g.strokeStyle = "#140e0c"; g.lineWidth = wpx; g.lineJoin = "round"; g.beginPath(); g.moveTo(cx, a);
+    for (let i = 1; i <= Math.round(n * k); i++) { const yy = a + (b - a) * (i / n), y = y0 + (y1 - y0) * (i / n); drift = Math.max(-10, Math.min(10, drift + Math.sin(i * 1.7 + w) * 3)); g.lineTo(cx + (drift + (i % 2 ? 1 : -1) * (2 + 3 * Math.abs(Math.sin(i * 2.9)))) * sxAt(y), yy + Math.sin(i * 4.1) * 2); }
     g.stroke(); g.strokeStyle = "rgba(200,170,130,0.35)"; g.lineWidth = Math.max(1, wpx * 0.4); g.stroke(); };
   const gap = (k: number) => { // the drilled gap from the lip up, the first fraction k: dark inside, scalloped edges (drill holes), lit rims
     const top = Ylip + (Ygap - Ylip) * k, hw = 0.016 * PXV * sxAt(0.25);

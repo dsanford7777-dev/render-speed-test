@@ -37,14 +37,14 @@ const brickTex = () => ctex("lbBrickT", 512, 512, (g, r) => {
 const slabTex = () => ctex("lbSlab", 512, 512, (g, r) => {
   g.fillStyle = "#d6d0c4"; g.fillRect(0, 0, 512, 512);
   for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { const t = r() * 0.06; g.fillStyle = `rgba(${r() < 0.5 ? "120,112,100" : "255,250,240"},${t})`; g.fillRect(i * 256, j * 256, 256, 256); }
-  g.fillStyle = "rgba(110,104,96,0.45)"; g.fillRect(0, 0, 512, 3); g.fillRect(0, 256, 512, 3); g.fillRect(0, 0, 3, 512); g.fillRect(256, 0, 3, 512);
+  g.fillStyle = "rgba(80,74,66,0.7)"; g.fillRect(0, 0, 512, 5); g.fillRect(0, 256, 512, 5); g.fillRect(0, 0, 5, 512); g.fillRect(256, 0, 5, 512);
   for (let k = 0; k < 3000; k++) { g.fillStyle = r() < 0.5 ? "rgba(90,84,76,0.12)" : "rgba(255,255,255,0.15)"; g.fillRect(r() * 512, r() * 512, 2, 2); }
 });
 
 /** Independence Hall's tower as seen from outside: a brick base, a white wooden belfry stage with a clock, an octagonal cupola, a spire */
 const addTower = (b: Batch, x: number, z: number, s: number, clockOn: boolean) => {
-  const brick = lam("lbBrickM", () => ({ map: rep(brickTex(), 0.5, 0.5) })), white = M("lbTrimW", "#f2eee4"), roof = M("lbSpire", "#3e4a46");
-  const w = 6 * s, h = 14 * s; b.add(B(x - w / 2, 0, z - w / 2, x + w / 2, h, z + w / 2), brick);
+  const brick = lam("lbBrickM", () => ({ map: rep(brickTex(), 1, 1) })), white = M("lbTrimW", "#f2eee4"), roof = M("lbSpire", "#3e4a46");
+  const w = 6 * s, h = 14 * s; b.add(B(x - w / 2, 0, z - w / 2, x + w / 2, h, z + w / 2, 2), brick);
   b.add(B(x - w / 2 - 0.1, h, z - w / 2 - 0.1, x + w / 2 + 0.1, h + 0.4 * s, z + w / 2 + 0.1), white);
   // windows up the brick front: white frames, dark-blue glass
   for (const y of [2.2, 6.0, 9.8]) { b.add(B(x - 0.75 * s, y * s, z - w / 2 - 0.06, x + 0.75 * s, (y + 2.4) * s, z - w / 2), white); b.add(B(x - 0.6 * s, (y + 0.15) * s, z - w / 2 - 0.08, x + 0.6 * s, (y + 2.25) * s, z - w / 2 - 0.05), M("lbGlassD", "#4a5a6a")); }
@@ -66,7 +66,7 @@ export type HallSet = { group: THREE.Group };
 export function buildHall(): HallSet {
   const G = new THREE.Group(), ox = SET.hall[0], H = HALL, b = new Batch();
   skyCyl(G, "today", "#4a86c8", ox, 0, 900, 500, -50);
-  b.add(B(ox - H.w / 2, -0.1, H.z0, ox + H.w / 2, 0, H.z1), lam("lbHallFloor", () => ({ map: rep(slabTex(), 1 / 2.4, 1 / 2.4) })));
+  b.add(B(ox - H.w / 2, -0.1, H.z0, ox + H.w / 2, 0, H.z1, 2.4), lam("lbHallFloor", () => ({ map: rep(slabTex(), 1, 1), color: "#b4aa9a" })));
   b.add(B(ox - H.w / 2, H.h, H.z0, ox + H.w / 2, H.h + 0.2, H.z1, 0, true), M("lbCeil", "#e8e4dc"));
   for (const sx of [-1, 1]) b.add(B(ox + sx * H.w / 2, 0, H.z0, ox + sx * (H.w / 2 + 0.2), H.h, H.z1), M("lbHallWall", "#e4dccc"));
   b.add(B(ox - H.w / 2, 0, H.z0 - 0.2, ox + H.w / 2, H.h, H.z0), M("lbHallWall", "#e4dccc"));
@@ -79,8 +79,8 @@ export function buildHall(): HallSet {
   { const gl = new THREE.Mesh(new THREE.PlaneGeometry(H.w, H.h), new THREE.MeshBasicMaterial({ color: "#c8dcec", transparent: true, opacity: 0.12, depthWrite: false })); gl.position.set(ox, H.h / 2, H.z1); G.add(gl); }
   // outside: a lawn, a brick path, Independence Hall's long brick front and its tower straight across
   G.add(sheet(ox, -300, 300, H.z1 + 0.1, 400, 6, () => -0.02, groundMat("lbLawn", "#6a8a4a", "#7a9452", "#b8a890", `path = 1.0 - smoothstep(1.2, 1.6, abs(p.x - ${(ox + 2).toFixed(1)}));`)));
-  { const brick = lam("lbBrickM", () => ({ map: rep(brickTex(), 0.5, 0.5) })), white = M("lbTrimW", "#f2eee4");
-    b.add(B(ox + IH.x - 30, 0, IH.z + 2.5, ox + IH.x + 30, 9.5, IH.z + 16), brick); b.add(B(ox + IH.x - 30.2, 9.5, IH.z + 2.3, ox + IH.x + 30.2, 10.0, IH.z + 16.2), white);
+  { const brick = lam("lbBrickM", () => ({ map: rep(brickTex(), 1, 1) })), white = M("lbTrimW", "#f2eee4");
+    b.add(B(ox + IH.x - 30, 0, IH.z + 2.5, ox + IH.x + 30, 9.5, IH.z + 16, 2), brick); b.add(B(ox + IH.x - 30.2, 9.5, IH.z + 2.3, ox + IH.x + 30.2, 10.0, IH.z + 16.2), white);
     for (let k = -6; k <= 6; k++) if (Math.abs(k) > 1) for (const y of [1.6, 5.6]) { const x = ox + IH.x + k * 4.2; b.add(B(x - 0.8, y, IH.z + 2.44, x + 0.8, y + 2.6, IH.z + 2.5), white); b.add(B(x - 0.65, y + 0.15, IH.z + 2.42, x + 0.65, y + 2.45, IH.z + 2.45), M("lbGlassD", "#4a5a6a")); }
     addTower(b, ox + IH.x, IH.z, 1, false); }
   b.build(G, true);
@@ -104,8 +104,8 @@ export function buildTown(): TownSet {
   for (const [x, k, z, s] of [[-26, 5, 24, 41], [26, 3, 24, 44], [-38, 1, 20, 45], [38, 4, 20, 46]] as [number, number, number, number][]) addHouse(rb, G, new THREE.Matrix4().makeTranslation(ox + x, 0, z), old(k, s));
   for (const [x, k, z, s] of [[-130, 2, 18, 47], [-82, 0, 24, 48], [-44, 5, 28, 49], [80, 1, 18, 50], [-60, 4, 30, 53]] as [number, number, number, number][]) addHouse(rb, G, new THREE.Matrix4().makeTranslation(ox + x, 0, z), old(k, s));
   // the State House: a long two-storey brick front with white window frames, a white cornice and a low hipped roof; the tower in front
-  { const S = STATE, x = ox + S.x, z = S.z, brick = lam("lbBrickM", () => ({ map: rep(brickTex(), 0.5, 0.5) })), white = M("lbTrimW", "#f2eee4");
-    rb.add(B(x - S.w / 2, 0, z, x + S.w / 2, S.h, z + S.d), brick); rb.add(B(x - S.w / 2 - 0.2, S.h, z - 0.2, x + S.w / 2 + 0.2, S.h + 0.5, z + S.d + 0.2), white);
+  { const S = STATE, x = ox + S.x, z = S.z, brick = lam("lbBrickM", () => ({ map: rep(brickTex(), 1, 1) })), white = M("lbTrimW", "#f2eee4");
+    rb.add(B(x - S.w / 2, 0, z, x + S.w / 2, S.h, z + S.d, 2), brick); rb.add(B(x - S.w / 2 - 0.2, S.h, z - 0.2, x + S.w / 2 + 0.2, S.h + 0.5, z + S.d + 0.2), white);
     { const sh = new THREE.Shape([new THREE.Vector2(-0.2, 0), new THREE.Vector2(S.d + 0.2, 0), new THREE.Vector2(S.d / 2, 3.2)]), g = new THREE.ExtrudeGeometry(sh, { depth: S.w + 0.4, bevelEnabled: false }); g.rotateY(Math.PI / 2); g.translate(x - S.w / 2 - 0.2, S.h + 0.5, z + S.d); rb.add(g, M("lbRoofS", "#5a4a44")); }
     for (let k = -3; k <= 3; k++) if (k !== 0) for (const y of [1.2, 5.2]) { const wx = x + k * 4.6; rb.add(B(wx - 0.85, y, z - 0.06, wx + 0.85, y + 2.6, z), white); rb.add(B(wx - 0.7, y + 0.15, z - 0.08, wx + 0.7, y + 2.45, z - 0.05), M("lbGlassD", "#4a5a6a"));
       rb.add(B(wx - 0.7, y + 1.27, z - 0.1, wx + 0.7, y + 1.33, z - 0.08), white); rb.add(B(wx - 0.03, y + 0.15, z - 0.1, wx + 0.03, y + 2.45, z - 0.08), white); }
