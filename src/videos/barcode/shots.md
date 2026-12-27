@@ -2,7 +2,7 @@
 
 | # | shot | frames | time | camera | words |
 |---|---|---|---|---|---|
-| 1 | hook | 0-68 | 0:00.0-0:02.3 | moves | The first barcode was drawn in beach sand, |
+| 1 | hook | 0-68 | 0:00.0-0:02.3 | still | The first barcode was drawn in beach sand, |
 | 2 | man | 69-142 | 0:02.3-0:04.8 | still | by a man dragging four fingers toward himself. |
 | 3 | laser | 143-230 | 0:04.8-0:07.7 | moves, whip | The light it really needed, the laser, didn't exist yet. |
 | 4 | morse | 231-313 | 0:07.7-0:10.5 | moves | He had been thinking about the dots and dashes of Morse code. |
