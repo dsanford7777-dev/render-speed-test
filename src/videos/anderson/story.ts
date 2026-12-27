@@ -181,15 +181,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // This Navy pilot went into the ocean twice and lived both times...: frame 0 is the strangest picture: the Navy pilot (white
   // helmet) and the young soldier (Army olive) side by side in two yellow rafts, the whole Skyraider settling nose-down behind
   // them, seen from a low front quarter, its stopped blades bent back to stubs
-  hookA: (s, f) => { const p = Co(0.15, 0.55, 39), yaw = PI + 0.62, pitch = 0.1, roll = -0.03;
-    const r1 = Co(0.88, 0, 14.3), r2 = Co(-0.88, 0, 14.5);
-    const cam = move({ pos: Co(0, 2.4, 7.0), look: Co(0, 0.85, 14.3), fov: 54 }, { pos: Co(0, 2.38, 7.35), look: Co(0, 0.85, 14.3), fov: 54 }, f, s.a, s.b);
-    const a = rafter("andH", r1, cam), b = rafter("eastwood", r2, cam, "nervous");
-    return { light: "coastD", flatSun: true, dof: 0.004, focus: r1, cam,
+  hookA: (s, f) => { const p = Co(-0.55, 0.55, 33), yaw = PI + 0.95, pitch = 0.1, roll = -0.03;
+    const r1 = Co(0.92, 0, 14.2), r2 = Co(-0.5, 0, 12.3);
+    const cam = move({ pos: Co(0, 2.25, 6.6), look: Co(0, 1.12, 13), fov: 47 }, { pos: Co(0, 2.24, 6.9), look: Co(0, 1.12, 13), fov: 47 }, f, s.a, s.b);
+    const a = rafter("andH", r1, cam), b = rafter("eastwood", r2, cam, "shock");
+    return { light: "coastD", flatSun: true, dof: 0.004, focus: r2, cam,
       people: [a.person, b.person],
       fg: [plane("adbent", p, yaw, pitch, roll), { kind: "raft", p: r1, yaw: 0.12 }, { kind: "raft", p: r2, yaw: -0.12 }, a.paddle, b.paddle,
-        { kind: "ring", p: Co(0, -0.02, 37.5), w: 7 }, { kind: "boatwake", p: add(r1, 0.2, 0, -1.6), yaw: PI / 2, w: 1.6 }, { kind: "boatwake", p: add(r2, -0.2, 0, -1.4), yaw: PI / 2, w: 1.6 },
-        { kind: "boatwake", p: Co(0.5, 0, 11.4), yaw: PI / 2, w: 1.5 }, { kind: "boatwake", p: Co(-0.6, 0, 10.6), yaw: PI / 2 + 0.2, w: 1.2 }],
+        { kind: "ring", p: Co(0, -0.02, 28), w: 7 }, { kind: "boatwake", p: add(r1, 0.2, 0, -1.4), yaw: PI / 2, w: 1.6 }, { kind: "boatwake", p: add(r2, -0.2, 0, -1.3), yaw: PI / 2, w: 1.6 },
+        { kind: "boatwake", p: Co(0.5, 0, 10.2), yaw: PI / 2, w: 1.5 }, { kind: "boatwake", p: Co(-0.3, 0, 9.4), yaw: PI / 2 + 0.2, w: 1.2 }],
       wholes: ADKEYS(p, yaw, pitch, roll),
       subjects: [["the pilot", add(r1, 0, 1.0, 0), 0.2], ["Eastwood", add(r2, 0, 1.0, 0), 0.2], ["the Skyraider", p, 3]] }; },
   // ...then one night, he vanished.: night over the sea: the Skyraider flies away from us, low over the dark water toward the
@@ -425,14 +425,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
         ...([[-2.6, -0.9, 0.6], [-2.0, 1.1, 0.8], [-1.0, -1.3, 0.7], [1.6, 1.7, 1.1], [3.5, -1.5, 1.0], [6.5, 1.8, 1.3], [12, -0.6, 2.0], [19, 3.4, 2.4], [30, -5, 3.5]] as [number, number, number][])
           .map(([x, z, r]) => ({ kind: "flecks", p: add(w0, x, seaAt(w0[0] + x, w0[2] + z, t) * amp + 0.02, z), yaw: PI / 2, w: r }))],
       subjects: [["the wreath", add(w, 0, 0.15, 0), 0.8]] }; },
-  // Do you think he ever will be?: today on the beach a man in a brown shirt stands at the waterline looking at us, the sea behind
-  // him (the end card: the mascot walks in at the left and smacks Subscribe)
-  end: (s, f) => { const O = CG(0, -2.6), cx = O[0] + 0.62;
-    const cam = move({ pos: [cx, O[1] + 2.4, O[2] - 6.1], look: [cx, O[1] + 1.2, O[2] + 4] }, { pos: [cx, O[1] + 2.4, O[2] - 5.85], look: [cx, O[1] + 1.2, O[2] + 4] }, f, s.a, s.b);
-    return { light: "today", flatSun: true, calm: true, dof: 0.03, focus: head(O), cam,
-      people: [P("local", O, "set", 0, { heading: PI })],
-      fg: [{ kind: "oats", p: add(O, 2.15, 0, -0.5), w: 0.7 }],
-      subjects: [["the local", head(O), 0.25]] }; },
+  // Do you think he ever will be?: today at the water's edge, nobody there: the empty sea and the same plain wreath afloat just
+  // off the sand (a quiet end card, no mascot and no slap: a man missing in action)
+  end: (s, f) => { const w = Co(0, 0.07, 2.6);
+    const cam = move({ pos: add(w, 0, 2.5, -8.0), look: add(w, 0, 0.3, 0) }, { pos: add(w, 0, 2.45, -7.75), look: add(w, 0, 0.3, 0) }, f, s.a, s.b);
+    return { light: "today", flatSun: true, calm: true, dof: 0.004, focus: w, cam,
+      fg: [{ kind: "wreath", p: w, yaw: PI / 2, s: 1.3 },
+        ...([[-2.2, 2.2, 1.0], [2.0, 4.5, 1.4], [-1.6, 8, 1.8], [3.5, 12, 2.4]] as [number, number, number][]).map(([x, z, r]) => ({ kind: "flecks", p: add(w, x, 0, z), yaw: PI / 2, w: r })),
+        { kind: "oats", p: add(CG(0.78, -2.3), 0, -0.55, 0), w: 0.22 }, { kind: "oats", p: add(CG(-0.82, -2.7), 0, -0.6, 0), w: 0.18 }],
+      subjects: [["the wreath", add(w, 0, 0.15, 0), 0.8]] }; },
 };
 
 /** framing trims from the local framing check: dx slides the camera sideways (metres, + = to its right), dy moves only its
