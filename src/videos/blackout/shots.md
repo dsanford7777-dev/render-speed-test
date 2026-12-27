@@ -16,7 +16,7 @@
 | 12 | sPan | 733-777 | 0:24.4-0:25.9 | moves | One has a full pantry. |
 | 13 | sWood | 778-838 | 0:25.9-0:28.0 | moves | One has firewood and medicine. |
 | 14 | sEvery | 839-902 | 0:28.0-0:30.1 | moves | Every AI gets every house. |
-| 15 | sMoves | 903-941 | 0:30.1-0:31.4 | moves, whip | They get 3 moves a day, and |
+| 15 | sMoves | 903-941 | 0:30.1-0:31.4 | moves | They get 3 moves a day, and |
 | 16 | sBack | 942-1031 | 0:31.4-0:34.4 | moves | nobody knows the power comes back on day 30. |
 | 17 | kLast | 1032-1065 | 0:34.4-0:35.5 | moves, whip | Grok came last. |
 | 18 | kAvg | 1066-1118 | 0:35.5-0:37.3 | moves, whip | It averaged 23 days. |

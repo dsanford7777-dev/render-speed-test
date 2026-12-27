@@ -2346,7 +2346,7 @@
    "g": "sMoves",
    "a": 903,
    "b": 942,
-   "whip": true
+   "whip": false
   },
   {
    "id": 16,
@@ -2741,13 +2741,6 @@
    "text": "GAME 12, DAY 30",
    "f0": 2378,
    "f1": 2596
-  },
-  {
-   "key": "g8",
-   "kind": "tag",
-   "text": "GAME 8, DAYS 23 TO 30",
-   "f0": 3063,
-   "f1": 3165
   },
   {
    "key": "g7",

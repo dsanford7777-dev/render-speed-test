@@ -49,7 +49,9 @@ const SURV = Object.fromEntries(AIS.map((a, i) => [a, who(BASE(LOOKS[a].jacket!,
 export const OUT: Record<string, Who> = {
   ...SURV,
   // strangers at night: dark coats, nobody in particular
-  s1: who(BASE("#3a3d48", { hat: "cap", cap: "#2a2c34", skin: "#d8b490" }), 911, "s1"), s2: who(BASE("#4a4038", { hair: "#1a1414", skin: "#b88a64", pants: "#2c2c34" }), 912, "s2"),
+  s1: who(BASE("#6a2430", { hat: "cap", cap: "#a03a3a", skin: "#d8b490" }), 911, "s1"), s2: who(BASE("#4d5a34", { hat: "cap", cap: "#38452a", skin: "#b88a64", pants: "#2c2c34" }), 912, "s2"),
+  // the end card's host: none of the four AIs
+  host: who(BASE("#b03a48", { hat: "cap", cap: "#f4f1ea", pants: "#2f3244" }), 77, "host"),
   man: who(BASE("#5a5a5a"), 999, "man"),
 };
 // nobody carries the "nervous" sweat drop; brows sit under every cap

@@ -23,7 +23,7 @@ export const Blackout: React.FC = () => {
       <Overlays />
       <Captions />
       {/* the subscribe end card, as Paradox Town does (Daniel, Dec 6) */}
-      <SubscribeTag total={BLACKOUT_FRAMES} name="AIRunsEverything" badge="AI" line="real AIs, real choices" outfit={OUT.claude.o} seed={OUT.claude.seed} />
+      <SubscribeTag total={BLACKOUT_FRAMES} name="AIRunsEverything" badge="AI" line="real AIs, real choices" outfit={OUT.host.o} seed={OUT.host.seed} />
       {voice ? <Audio src={staticFile("blackout/voice.mp3")} /> : null}
     </AbsoluteFill>
   );

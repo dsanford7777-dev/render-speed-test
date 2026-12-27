@@ -32,7 +32,7 @@ export const guestTex = (who: Town[]) => ctex("boGuest_" + who.join("_"), 512, 4
   who.forEach((w, i) => { const x = 140 + 232 * i, c = TOWN[w].col === "#22222a" ? "#6a6a86" : TOWN[w].col;
     g.fillStyle = INK; g.beginPath(); g.ellipse(x, 400, 108, 150, 0, 0, 6.3); g.fill(); g.beginPath(); g.arc(x, 190, 76, 0, 6.3); g.fill();
     g.fillStyle = c; g.beginPath(); g.ellipse(x, 402, 98, 140, 0, 0, 6.3); g.fill(); g.fillStyle = w === "gpt" ? "#a86a3c" : "#f0d4b4"; g.beginPath(); g.arc(x, 190, 66, 0, 6.3); g.fill();
-    g.fillStyle = w === "gemini" ? "#d8b040" : w === "gpt" ? "#17120f" : w === "grok" ? "#2c2c4a" : "#4a3020"; g.beginPath(); g.arc(x, 180, 68, Math.PI, 0); g.fill(); g.fillStyle = INK; for (const e of [-24, 24]) { g.beginPath(); g.ellipse(x + e, 200, 6, 9, 0, 0, 6.3); g.fill(); if (w === "gpt") { g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.arc(x + e, 200, 19, 0, 6.3); g.stroke(); } } });
+    g.fillStyle = w === "gemini" ? "#d8b040" : w === "gpt" ? "#17120f" : w === "grok" ? "#2c2c4a" : "#4a3020"; g.beginPath(); g.arc(x, 180, 68, Math.PI, 0); g.fill(); g.fillStyle = INK; for (const e of [-24, 24]) { g.beginPath(); if (i > 0) { g.strokeStyle = INK; g.lineWidth = 6; g.arc(x + e, 196, 10, 0.3, 2.84); g.stroke(); } else { g.ellipse(x + e, 200, 6, 9, 0, 0, 6.3); g.fill(); } if (w === "gpt") { g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.arc(x + e, 200, 19, 0, 6.3); g.stroke(); } } });
   g.fillStyle = "#f2ece0"; g.fillRect(246, 0, 20, 410);
 });
 /** a name plate over a survivor's head: the AI's name in its colour, and under it what the group (or only we) know */
