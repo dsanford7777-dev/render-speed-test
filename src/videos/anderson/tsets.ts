@@ -37,7 +37,7 @@ const nightSky = (G: THREE.Object3D, ox: number, oz: number, y0: number) => {
   G.add(m); return [m, moon] as THREE.Object3D[]; };
 
 export type CoastSet = { group: THREE.Group; day: THREE.Object3D[]; night: THREE.Object3D[]; water: ReturnType<typeof pWater>; waterN: ReturnType<typeof pWater>; waterD: THREE.Object3D[]; waterNm: THREE.Object3D[];
-  cockpit: THREE.Group; tufts: THREE.Object3D };
+  cockpit: THREE.Group; tufts: THREE.Object3D; fine: THREE.Mesh };
 /** the beach and the sound: sand from the waterline up to low dunes with sea-oat tufts, pines behind; the sound's water out to
  *  Wassaw Island's tree line; a day sky and a night sky; the cockpit set high above */
 export function buildCoast(): CoastSet {
@@ -64,6 +64,11 @@ export function buildCoast(): CoastSet {
   const mkW = (mat: THREE.Material, x0: number, x1: number, z0: number, z1: number, cell: number) => { const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0, Math.round((x1 - x0) / cell), Math.round((z1 - z0) / cell)); g.rotateX(-Math.PI / 2); g.translate(ox + (x0 + x1) / 2, 0, oz + (z0 + z1) / 2);
     const m = new THREE.Mesh(g, mat); G.add(m); return m; };
   const waterD = [mkW(water.mat, -500, 500, -4, 420, 2.5), mkW(water.mat, -1200, 1200, 420, 1150, 20), mkW(water.mat, -1200, -500, -4, 420, 20), mkW(water.mat, 500, 1200, -4, 420, 20)];
+  // the open-sea shots' near sheet (instead of waterD[0]): the same area and material, its cells crowded round (0, 300)
+  const fine = (() => { const g = new THREE.PlaneGeometry(2, 2, 260, 260); g.rotateX(-Math.PI / 2); const p = g.attributes.position as THREE.BufferAttribute;
+    const warp = (u: number, c: number, lo: number, hi: number) => c + u * u * u * (u < 0 ? c - lo : hi - c) * 0.93 + u * 0.07 * (u < 0 ? c - lo : hi - c);
+    for (let i = 0; i < p.count; i++) p.setXYZ(i, ox + warp(p.getX(i), 0, -500, 500), 0, oz + warp(p.getZ(i), 300, -4, 420));
+    const m = new THREE.Mesh(g, water.mat); m.frustumCulled = false; m.visible = false; G.add(m); return m; })();
   const waterNm = [mkW(waterN.mat, -500, 500, -4, 420, 2.5), mkW(waterN.mat, -1200, 1200, 420, 1150, 20), mkW(waterN.mat, -1200, -500, -4, 420, 20), mkW(waterN.mat, 500, 1200, -4, 420, 20)];
   // pines behind the dunes (a gap behind the beach spots used for close shots) and along the far shore
   { const spots: [number, number, number, number][] = [];
@@ -77,7 +82,7 @@ export function buildCoast(): CoastSet {
     b.build(tufts, true); } G.add(tufts);
   const cockpit = buildCockpit(); G.add(cockpit);
   noInk(G);
-  return { group: G, day: [sky], night, water, waterN, waterD, waterNm, cockpit, tufts };
+  return { group: G, day: [sky], night, water, waterN, waterD, waterNm, cockpit, tufts, fine };
 }
 
 /** the B-47's front cockpit (at CK): a tub with sills either side, a seat (back, post, foot plate), the raked instrument panel

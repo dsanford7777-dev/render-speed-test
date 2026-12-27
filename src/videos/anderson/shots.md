@@ -11,7 +11,7 @@
 | 7 | name | 545-613 | 0:18.2-0:20.5 | moves, whip | You see, his name was Francis Coleman Anderson, |
 | 8 | sd | 614-660 | 0:20.5-0:22.0 | still | a Navy pilot from South Dakota. |
 | 9 | sept | 661-737 | 0:22.0-0:24.6 | moves | That first crash was in September 1951. |
-| 10 | surf | 738-835 | 0:24.6-0:27.9 | still | Waves pulled the two rafts apart, but both men reached land unhurt. |
+| 10 | surf | 738-835 | 0:24.6-0:27.9 | moves | Waves pulled the two rafts apart, but both men reached land unhurt. |
 | 11 | holly | 836-915 | 0:27.9-0:30.5 | moves, whip | Eastwood went on to Hollywood. Anderson went to war. |
 | 12 | kear1 | 916-966 | 0:30.5-0:32.2 | moves, whip | A year later, he was flying Skyraiders off |
 | 13 | kear2 | 967-1027 | 0:32.2-0:34.3 | moves | the aircraft carrier Kearsarge, near Korea. |

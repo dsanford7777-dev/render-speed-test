@@ -57,6 +57,8 @@ export const words = (): Word[] => {
 /** frame of a word's onset inside a segment (first match of `w`, case-insensitive), for cuts and reaction timing */
 const norm = (s: string) => s.toLowerCase().replace(/[^\w.]/g, "").replace(/\.+$/, "");
 export const wordAt = (seg: number, w: string, fallbackU = 0.5) => {
+  // guard: a shot list may name a segment past the end (never throw while the bundle loads)
+  if (!(seg >= 0 && seg < SEG_TIMES.length)) return Math.round((seg < 0 ? 0 : SEG_TIMES[SEG_TIMES.length - 1][1]) * FPS);
   const ws = words().filter((x) => x.seg === seg), k = norm(w);
   const hit = ws.find((x) => norm(x.w) === k) ?? ws.find((x) => norm(x.w).startsWith(k));
   const [a, b] = SEG_TIMES[seg];
