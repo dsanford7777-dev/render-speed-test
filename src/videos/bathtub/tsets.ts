@@ -12,6 +12,8 @@ import { NOISE, noInk, skyCyl, sheet, pines, lin, rr } from "./ssets";
 import { pWater } from "../peigneur/psets";
 import { b47PicTex, panelTex, farShoreTex, fuselageTex } from "./tpaint";
 import { ctex } from "../bridge/paint";
+import { wallpaperTex, whPaperTex, posterTex, portraitTex } from "./bpaint";
+import { buildBt } from "./bprops";
 import { NOINK } from "../bridge/ink";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
@@ -253,7 +255,7 @@ export function buildBed(): BedSet {
   noInk(G); return { group: G, time };
 }
 
-export type RoomKind = "af58" | "pent" | "brief";
+export type RoomKind = "af58" | "pent" | "brief" | "tub42" | "wh50" | "news17" | "hall52" | "parlor";
 export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; lamp: THREE.PointLight; win: THREE.PointLight };
 /** one office: plaster walls over a wood wainscot, a plank floor, two windows in the +x wall, a door in the -x wall; dressed as
  *  the Air Force office (1958: pale green walls, a framed B-47 painting, a filing cabinet), the Pentagon office (1966: blue-grey
@@ -274,7 +276,7 @@ export function buildRoom(): RoomSet {
       for (const [y0, y1] of [[0.25, 1.0], [1.2, 2.0]]) b.add(B(ox - W / 2 + 0.12, y0, dz - 0.38, ox - W / 2 + 0.14, y1, dz + 0.38), M("tyDoorP", "#5a3820"));
       b.add(new THREE.SphereGeometry(0.045, 10, 8).translate(ox - W / 2 + 0.17, 1.05, dz + 0.38), M("tyKnob", "#d8b04a")); }
     b.build(G, true); }
-  const dress = { af58: new THREE.Group(), pent: new THREE.Group(), brief: new THREE.Group() } as Record<RoomKind, THREE.Group>;
+  const dress = { af58: new THREE.Group(), pent: new THREE.Group(), brief: new THREE.Group(), tub42: new THREE.Group(), wh50: new THREE.Group(), news17: new THREE.Group(), hall52: new THREE.Group(), parlor: new THREE.Group() } as Record<RoomKind, THREE.Group>;
   for (const g of Object.values(dress)) G.add(g);
   // the Air Force office: a pale green wall over the wainscot, the framed B-47 painting, a grey filing cabinet in the +x corner
   { const R = dress.af58, b = new Batch();
@@ -299,6 +301,33 @@ export function buildRoom(): RoomSet {
     b.build(R, true); }
   // the briefing room: a pale wall
   { const R = dress.brief, b = new Batch(); b.add(B(ox - W / 2, 1.0, z1 - 0.03, ox + W / 2, h - 0.16, z1 - 0.02), M("tyBrW", "#d8ccb0")); b.build(R, true); }
+  // ---- Bathtub dressings ----
+  /** a picture on the back wall (local x, middle height y, w wide, h high) in a frame */
+  const pic = (R: THREE.Group, b: Batch, key: string, tex: () => THREE.Texture, x: number, y: number, w: number, h: number, frame = "#c8a040") => {
+    b.add(B(ox + x - w / 2 - 0.06, y - h / 2 - 0.06, z1 - 0.06, ox + x + w / 2 + 0.06, y + h / 2 + 0.06, z1 - 0.03), M("btPicF" + frame, frame));
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), lam(key, () => ({ map: tex(), emissive: new THREE.Color("#1a1814") }))); m.rotation.y = Math.PI; m.position.set(ox + x, y, z1 - 0.065); R.add(m); };
+  /** papered walls over the wainscot (back and both sides) */
+  const paper = (b: Batch, key: string, tex: () => THREE.Texture) => { const mat = lam(key, () => ({ map: rep(tex(), 8, 3), color: "#ffffff" }));
+    b.add(B(ox - W / 2, 1.0, z1 - 0.03, ox + W / 2, h - 0.16, z1 - 0.02), mat); b.add(B(ox - W / 2 + 0.01, 1.0, z0, ox - W / 2 + 0.02, h, z1), mat);
+    for (const [a0, a1] of [[z0, -3.2], [-1.6, -0.2], [1.4, z1]]) b.add(B(ox + W / 2 - 0.02, 1.0, a0, ox + W / 2 - 0.01, h, a1), mat); };
+  // 1842 Cincinnati (the made-up story's house): red paper, the kitchen chimney breast at the back wall's +x end
+  { const R = dress.tub42, b = new Batch(); paper(b, "btPaperM", wallpaperTex); b.build(R, true);
+    const ch = buildBt("chimney", 1.3); ch.position.set(ox + 1.95, 0, z1 - 0.4); R.add(ch); }
+  // the White House (1851): pale blue paper, a gilt-framed portrait, red drapes at the windows
+  { const R = dress.wh50, b = new Batch(); paper(b, "btWhPaperM", whPaperTex);
+    for (const wz of [-2.4, 0.6]) for (const s of [-1, 1]) b.add(B(ox + W / 2 - 0.16, 0.0, wz + s * 0.95 - 0.16, ox + W / 2 - 0.1, 3.1, wz + s * 0.95 + 0.16), M("btDrape", "#8a2a2a"));
+    b.build(R, true); pic(R, b, "btPortraitM", portraitTex, -1.7, 2.1, 0.62, 0.8); b.build(R, true); }
+  // the newsroom (1917, 1926): a pale green wall, a wartime poster
+  { const R = dress.news17, b = new Batch(); b.add(B(ox - W / 2, 1.0, z1 - 0.03, ox + W / 2, h - 0.16, z1 - 0.02), M("btNewsW", "#b8c8a8"));
+    b.add(B(ox - W / 2 + 0.01, 1.0, z0, ox - W / 2 + 0.02, h, z1), M("btNewsW", "#b8c8a8"));
+    b.build(R, true); pic(R, b, "btPosterM", posterTex, 1.9, 2.15, 0.6, 0.84, "#2a2a2e"); b.build(R, true); }
+  // the hall (1952): a deep red stage curtain across the back wall, folds as soft vertical shading
+  { const R = dress.hall52, cur = ctex("btCurtain", 512, 64, (g) => { for (let x = 0; x < 512; x++) { const v = 0.75 + 0.25 * Math.sin(x * 0.18) * Math.sin(x * 0.05 + 1); g.fillStyle = `rgb(${Math.round(150 * v)},${Math.round(34 * v)},${Math.round(38 * v)})`; g.fillRect(x, 0, 1, 64); } });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(W, h), lam("btCurtainM", () => ({ map: cur }))); m.rotation.y = Math.PI; m.position.set(ox, h / 2, z1 - 0.05); R.add(m);
+    const b = new Batch(); b.add(B(ox - W / 2, h - 0.35, z1 - 0.12, ox + W / 2, h - 0.1, z1 - 0.06), M("btValance", "#c8a040")); b.build(R, true); }
+  // a 1920s parlor: a cream striped-free wall, a framed picture
+  { const R = dress.parlor, b = new Batch(); b.add(B(ox - W / 2, 1.0, z1 - 0.03, ox + W / 2, h - 0.16, z1 - 0.02), M("btParW", "#d8c8a0"));
+    b.add(B(ox - W / 2 + 0.01, 1.0, z0, ox - W / 2 + 0.02, h, z1), M("btParW", "#d8c8a0")); b.build(R, true); pic(R, b, "btPortraitM2", portraitTex, -1.6, 2.1, 0.5, 0.64); b.build(R, true); }
   const lamp = new THREE.PointLight("#ffe2b0", 4, 12, 1.4); lamp.position.set(ox, 3.0, 0.4); G.add(lamp);
   const win = new THREE.PointLight("#e8f0ff", 6, 14, 1.2); win.position.set(ox + W / 2 - 0.8, 2.2, -0.9); G.add(win);
   noInk(G); return { group: G, dress, lamp, win };

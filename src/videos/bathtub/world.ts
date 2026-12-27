@@ -14,6 +14,7 @@ import { V3, FPS, SUN, groundY, SetKey } from "./place";
 import { buildCoast, buildBase, buildCut, buildBed, buildRoom, CoastSet, BaseSet, CutSet, BedSet, RoomSet, RoomKind } from "./tsets";
 import { receiptTex, letter66Tex, lostTex } from "./tpaint";
 import { letterTex } from "./spaint";
+import { newsTubTex, confessTex, journalTex, noticeTex, billTex, refbookTex } from "./bpaint";
 import type { St3, CardKind, Person3, Light } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
@@ -32,10 +33,11 @@ const LP: Record<Light, LightPreset> = {
   coastN: NIGHTSEA, coastD: { ...SNOW, fogNear: 300, fogFar: 2600, sky: "#b0c6da", ground: "#c8bea0", fog: "#cfdbe4" }, today: { ...SNOW, fogNear: 300, fogFar: 2600, lit: [1.28, 1.22, 1.12], sky: "#b0c6da", ground: "#c8bea0", fog: "#cfdbe4" },
   baseN: { ...NIGHTSEA, fogFar: 1600 }, baseD: { ...AUTUMN, fogNear: 300, fogFar: 2000 }, cut: { ...SNOW, fogNear: 200, fogFar: 1600, sunI: 1.2, hemiI: 0.9 }, bed: { ...SNOW, fogNear: 3, fogFar: 30, sunI: 0.9, hemiI: 0.95, lit: [1.08, 1.16, 1.1], sunCol: "#d8fff0", sky: "#7ab8b0", ground: "#6a5a40", fog: "#1a443c" }, cockpit: { ...NIGHTSEA, lit: [0.86, 0.9, 1.08], hemiI: 0.8 },
   af58: ROOMP("#e8e0cc", [1.12, 1.08, 1.0]), pent: ROOMP("#d8dce4", [1.1, 1.08, 1.06]), brief: ROOMP("#e8e0d0", [1.12, 1.08, 1.02]),
+  tub42: ROOMP("#f0d8b0", [1.14, 1.06, 0.96]), wh50: ROOMP("#e8e8e4", [1.14, 1.1, 1.04]), news17: ROOMP("#e8e4d4", [1.12, 1.1, 1.02]), hall52: ROOMP("#ece0cc", [1.14, 1.08, 1.0]), parlor: ROOMP("#ece0c8", [1.12, 1.08, 1.0]),
 };
 const LK: WorldLook = LOOK.day;
-const BG: Record<Light, string> = { coastN: "#18244a", coastD: "#cfdbe4", today: "#cfdbe4", baseN: "#18244a", baseD: "#d4dae0", cut: "#cfdbe4", bed: "#2f5650", cockpit: "#18244a", af58: "#2a2420", pent: "#2a2420", brief: "#2a2420" };
-const SETOF: Record<Light, SetKey> = { coastN: "coast", coastD: "coast", today: "coast", cockpit: "coast", baseN: "base", baseD: "base", cut: "cut", bed: "bed", af58: "room", pent: "room", brief: "room" };
+const BG: Record<Light, string> = { coastN: "#18244a", coastD: "#cfdbe4", today: "#cfdbe4", baseN: "#18244a", baseD: "#d4dae0", cut: "#cfdbe4", bed: "#2f5650", cockpit: "#18244a", af58: "#2a2420", pent: "#2a2420", brief: "#2a2420", tub42: "#2a2420", wh50: "#2a2420", news17: "#2a2420", hall52: "#2a2420", parlor: "#2a2420" };
+const SETOF: Record<Light, SetKey> = { coastN: "coast", coastD: "coast", today: "coast", cockpit: "coast", baseN: "base", baseD: "base", cut: "cut", bed: "bed", af58: "room", pent: "room", brief: "room", tub42: "room", wh50: "room", news17: "room", hall52: "room", parlor: "room" };
 const LAMPLIT = (l: Light) => SETOF[l] === "room";
 
 // ---------------- cast ----------------
@@ -70,6 +72,31 @@ export const OUT: Record<string, Who> = {
   // the Bathtub local at the end: a sun-tanned man in a brown work shirt and khakis, bare brown hair (no hat for a label to touch), a shovel in hand
   local: who(H({ jacket: "#8a5e38", pants: "#a89868", boots: "#4a3a2a", hat: "hair", hair: "#4a3020", browCol: "#4a3020", skin: "#d8a47a", buttons: "#6a4428", sleeve: "#8a5e38", shirt: "#8a5e38" }) as Outfit, 9113, "local"),
   walker2: who(H({ jacket: "#5aa88a", pants: "#3a4a5a", boots: "#6a4a2e", hat: "hair", hair: "#2a1e16", browCol: "#2a1e16", skin: "#c8946e", buttons: "#5aa88a", sleeve: "#5aa88a", shirt: "#5aa88a" }) as Outfit, 9112, "walker2"),
+  // ---- Bathtub cast ----
+  // the cabinetmaker of the made-up story (1842): shirt sleeves, a brown waistcoat, a leather apron colour, a flat cap
+  cabinet: who({ jacket: "#7a5a3a", pants: "#4a4038", boots: "#2a1e18", hat: "cap", cap: "#5a4a3a", skin: "#eec4a0", hair: "#6a4a2a", buttons: "#c8a040", sleeve: "#e8e0cc", shirt: "#e8e0cc" } as Outfit, 9201, "cabinet"),
+  // a worker reinforcing the floor: a blue work shirt, braces, bare sandy hair
+  worker: who(H({ jacket: "#5a7a9a", pants: "#4a4038", boots: "#2a1e18", hat: "hair", hair: "#a87a4a", browCol: "#7a5432", skin: "#f0caa4", buttons: "#5a7a9a", sleeve: "#5a7a9a", shirt: "#5a7a9a", braces: "#4a3020" }) as Outfit, 9202, "worker"),
+  // the doctor of the story: a black frock coat, a tall black hat, grey side whiskers and moustache
+  doctor: who({ jacket: "#26262c", pants: "#3a3a40", boots: "#141418", hat: "tophat", cap: "#1e1e22", hatLevel: true, browUnderBrim: true, skin: "#eec4a0", hair: "#8e8a86", moustache: "#8e8a86", buttons: "#c8c8c0", sleeve: "#26262c", shirt: "#f4f0e6", tie: "#141418" } as Outfit, 9203, "doctor"),
+  // the town officer nailing up the ban: a dark green coat, a broad brown hat
+  crier: who({ jacket: "#3a5a3a", pants: "#c8b890", boots: "#2a1e18", hat: "broad", cap: "#5a3e24", hatLevel: true, browUnderBrim: true, skin: "#e8bc96", hair: "#4a3020", buttons: "#d8b04a", sleeve: "#3a5a3a", shirt: "#f0ead8" } as Outfit, 9204, "crier"),
+  // H. L. Mencken (1917): a brown three-piece suit, dark hair, clean shaven, a dark tie
+  mencken: who(H({ jacket: "#6a5038", pants: "#5a4430", boots: "#2a1e18", hat: "hair", hair: "#3a2a1e", browCol: "#3a2a1e", skin: "#f0c8a2", buttons: "#4a3424", sleeve: "#6a5038", shirt: "#f4f0e6", tie: "#7a2a22" }) as Outfit, 9205, "mencken"),
+  // Mencken in 1926: the same man, a grey suit, greying hair
+  mencken26: who(H({ jacket: "#6a6a6e", pants: "#5a5a5e", boots: "#2a1e18", hat: "hair", hair: "#6a5e54", browCol: "#4a3e34", skin: "#f0c8a2", buttons: "#4a4a4e", sleeve: "#6a6a6e", shirt: "#f4f0e6", tie: "#7a2a22" }) as Outfit, 9205, "mencken26"),
+  // the Virginia tax collector (1843): a grey coat, a low round brown hat, spectacles
+  taxman: who({ jacket: "#7a7a72", pants: "#5a564e", boots: "#2a1e18", hat: "roundhat", cap: "#5a3e24", hatLevel: true, browUnderBrim: true, skin: "#eec4a0", hair: "#5a4030", buttons: "#3a3a3e", sleeve: "#7a7a72", shirt: "#f0ead8", glasses: true } as Outfit, 9206, "taxman"),
+  // Millard Fillmore: a black frock coat, a white shirt and black stock, swept grey-brown hair, clean shaven
+  fillmore: who(H({ jacket: "#22222a", pants: "#2e2e36", boots: "#141418", hat: "hair", hair: "#9a8e80", browCol: "#6a5e50", skin: "#f0caa4", buttons: "#22222a", sleeve: "#22222a", shirt: "#f6f2e8", tie: "#141418" }) as Outfit, 9207, "fillmore"),
+  // a 1920 newspaper reader: a tan suit, a grey fedora
+  reader: who({ jacket: "#b89a6a", pants: "#8a7450", boots: "#3a2a1e", hat: "fedora", cap: "#6a6a70", hatLevel: true, browUnderBrim: true, skin: "#e8b890", hair: "#4a3020", buttons: "#8a7450", sleeve: "#b89a6a", shirt: "#f0ead8", tie: "#2a4a6a" } as Outfit, 9208, "reader"),
+  // a congressman: a navy suit, white hair, a white moustache
+  senator: who(H({ jacket: "#2a3450", pants: "#2a3450", boots: "#141418", hat: "hair", hair: "#d8d4cc", browCol: "#a8a49c", skin: "#eec4a0", moustache: "#c8c4bc", buttons: "#2a3450", sleeve: "#2a3450", shirt: "#f4f0e6", tie: "#8a2a2a" }) as Outfit, 9209, "senator"),
+  // Harry S. Truman (1952): a light grey double-breasted suit, round glasses, grey hair, a blue tie
+  truman: who(H({ jacket: "#8e9298", pants: "#80848a", boots: "#1e1e22", hat: "hair", hair: "#a8a49c", browCol: "#6a665e", skin: "#f0c8a0", buttons: "#5a5e64", sleeve: "#8e9298", shirt: "#f4f4f0", tie: "#2a4a8a", glasses: true }) as Outfit, 9210, "truman"),
+  // today, at the end: a beachgoer in a teal shirt, bare dark hair
+  today: who(H({ jacket: "#2a9a8a", pants: "#c8b48a", boots: "#6a4a2e", hat: "hair", hair: "#2a1e16", browCol: "#2a1e16", skin: "#c8946e", buttons: "#2a9a8a", sleeve: "#2a9a8a", shirt: "#2a9a8a" }) as Outfit, 9211, "today"),
   man: who({ jacket: "#5a5a5a", pants: "#5a5a5a", boots: "#2a1e18", hat: "hair", hair: "#3a2a20" } as Outfit, 999, "man"),
 };
 for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.noseOut = true; if (w.o.hat === "cap" || w.o.hat === "visor" || w.o.hat === "sunvisor") { w.o.browLow = true; w.o.browUnderBrim = true; } }
@@ -78,7 +105,7 @@ const SUc = 0.00216;
 const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
 
 /** papers people hold: letters, a child's letter, the newspaper, an envelope */
-export const CARD_SIZE: Record<CardKind, [number, number]> = { receipt: [0.216, 0.279], receiptC: [0.216, 0.279], letter66: [0.216, 0.279], lost: [0.216, 0.279], letter: [0.216, 0.279] };
+export const CARD_SIZE: Record<CardKind, [number, number]> = { receipt: [0.216, 0.279], receiptC: [0.216, 0.279], letter66: [0.216, 0.279], lost: [0.216, 0.279], letter: [0.216, 0.279], news: [0.42, 0.58], confess: [0.42, 0.58], journal: [0.5, 0.344], notice: [0.43, 0.56], bill: [0.22, 0.153], refbook: [0.56, 0.385] };
 class CardPool {
   list: THREE.Mesh[] = [];
   constructor(root: THREE.Object3D, tex: THREE.Texture, n: number, w: number, h: number, layer: number) {
@@ -120,7 +147,7 @@ export class HbWorld {
     this.coast = buildCoast(); this.base = buildBase(); this.cut = buildCut(); this.bed = buildBed(); this.room = buildRoom();
     R.add(this.coast.group, this.base.group, this.cut.group, this.bed.group, this.room.group);
     { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 10; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
-    const tx: Record<CardKind, () => THREE.Texture> = { receipt: receiptTex, receiptC: () => receiptTex(true), letter66: letter66Tex, lost: lostTex, letter: letterTex };
+    const tx: Record<CardKind, () => THREE.Texture> = { receipt: receiptTex, receiptC: () => receiptTex(true), letter66: letter66Tex, lost: lostTex, letter: letterTex, news: () => newsTubTex(), confess: confessTex, journal: journalTex, notice: noticeTex, bill: billTex, refbook: refbookTex };
     this.cards = Object.fromEntries((Object.keys(tx) as CardKind[]).map((k) => [k, new CardPool(R, tx[k](), 2, CARD_SIZE[k][0], CARD_SIZE[k][1], NOINK)])) as Record<CardKind, CardPool>;
   }
 
