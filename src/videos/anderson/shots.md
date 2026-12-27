@@ -27,4 +27,4 @@
 | 23 | courts | 1560-1625 | 0:52.0-0:54.2 | moves, whip | on the Courts of the Missing in Hawaii, and the Defense Department |
 | 24 | dpaa | 1626-1695 | 0:54.2-0:56.5 | moves | still lists both men as unaccounted for. |
 | 25 | sea | 1696-1774 | 0:56.5-0:59.2 | moves | The pilot who beat the sea twice has never been found. |
-| 26 | end | 1775-1908 | 0:59.2-1:03.6 | moves, whip | Do you think he ever will be? |
+| 26 | end | 1775-1908 | 0:59.2-1:03.6 | still, whip | Do you think he ever will be? |
