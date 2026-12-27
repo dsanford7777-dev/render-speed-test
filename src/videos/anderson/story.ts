@@ -269,7 +269,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // That first crash was in September 1951.: from out on the water, looking back at the California hills: the Skyraider settles
   // tail-up in the sea off the shore (pill SEPT. 30, 1951 / OFF POINT REYES, CALIF.)
   sept: (s, f) => { const p = Co(0, 0.5, 46), yaw = 1.15, pitch = 0.2;
-    const cam = move({ pos: Co(3, 6.5, 80), look: Co(0, 0.6, 46) }, { pos: Co(2.8, 6.4, 78.5), look: Co(0, 0.6, 46) }, f, s.a, s.b);
+    const cam = move({ pos: Co(3, 6.5, 80), look: Co(0, 0.6, 46) }, { pos: Co(2.8, 6.4, 79), look: Co(0.4, 0.6, 46) }, f, s.a, s.b);
     return { light: "coastD", flatSun: true, dof: 0.003, focus: p, cam,
       fg: [plane("adbent", p, yaw, pitch, 0.04), { kind: "ring", p: [p[0], 0, p[2]], w: 8 },
         ...[[2.6, 68, 4.5], [1, 62, 5.5]].map(([x, z, w]) => ({ kind: "boatwake", p: Co(x, 0, z), yaw: PI / 2, w }))],
