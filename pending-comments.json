@@ -22,20 +22,6 @@
   },
   {
     "channel": "ai",
-    "videoId": "-PjkD-F9XFU",
-    "release": "SecLong-20261222-0233",
-    "publishAt": "2026-12-27T18:00:00Z",
-    "comment": "So who's right: the 3 AIs that say it's the teams, or Claude, who says it's the schedule?"
-  },
-  {
-    "channel": "shorts",
-    "videoId": "-5xHChlNVjY",
-    "release": "Tybee-20261221-1410",
-    "publishAt": "2026-12-27T16:00:00Z",
-    "comment": "Should they dig it up, or leave it alone?"
-  },
-  {
-    "channel": "ai",
     "videoId": "HTkVOOsZP64",
     "release": "Country-20261222-0209-nospot",
     "publishAt": "2026-12-28T16:00:00Z",
@@ -222,12 +208,5 @@
     "release": "Anderson-20261227-1031",
     "publishAt": "2026-12-29T16:00:00Z",
     "comment": "Do you think Lt. Anderson and his crewman John Schmid will ever be found? The Defense Department still lists both men as unaccounted for."
-  },
-  {
-    "channel": "ai",
-    "videoId": "QfNT6uX26cU",
-    "release": "BowlBoard-20261227-0518-mix",
-    "publishAt": "2026-12-27T19:00:00Z",
-    "comment": "Would you trust an AI's bowl picks, or just take the better record?"
   }
 ]
