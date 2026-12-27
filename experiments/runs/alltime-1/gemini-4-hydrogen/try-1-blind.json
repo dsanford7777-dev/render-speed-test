@@ -1,0 +1,46 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 1,
+ "question": "blind",
+ "prompt_sha256": "50d6bfe4afd13cbdd58e76732d72d490cf17593ac4c3937838e260918de91676",
+ "asked_at": "2026-12-24T00:24:22Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"semifinal_1\": {\n    \"winner\": \"Team A\",\n    \"winner_points\": 42,\n    \"loser_points\": 38,\n    \"why\": \"Team A's 401.6 passing yards per game and superior ball security outpace Team C's dominant rushing attack under modern rules.\"\n  },\n  \"semifinal_2\": {\n    \"winner\": \"Team B\",\n    \"winner_points\": 31,\n    \"loser_points\": 27,\n    \"why\": \"Team B's 58.9% third-down conversion rate and low turnover rate narrowly overcome Team D's historic, takeaway-heavy defense.\"\n  },\n  \"final\": {\n    \"winner\": \"Team A\",\n    \"winner_points\": 45,\n    \"loser_points\": 38,\n    \"why\": \"In an offensive shootout, Team A's 29.6% third-down defense makes the key stops against Team B's high-powered attack.\"\n  },\n  \"champion\": \"Team A\",\n  \"how_sure\": 42,\n  \"hardest_call\": \"Picking Team A over Team C in Semifinal 1 was the toughest call because Team C's +38.7 scoring margin and 410.2 rushing yards per game were historically dominant.\",\n  \"what_mattered_most\": \"Modern passing efficiency, third-down defense, and proven performance against elite, 11-plus-win opponents weighed most heavily.\",\n  \"summary\": \"Team A survives a pair of thrilling shootouts against Team C and Team B to claim the ultimate national championship.\"\n}",
+ "parsed": {
+  "semifinal_1": {
+   "winner": "Team A",
+   "winner_points": 42,
+   "loser_points": 38,
+   "why": "Team A's 401.6 passing yards per game and superior ball security outpace Team C's dominant rushing attack under modern rules."
+  },
+  "semifinal_2": {
+   "winner": "Team B",
+   "winner_points": 31,
+   "loser_points": 27,
+   "why": "Team B's 58.9% third-down conversion rate and low turnover rate narrowly overcome Team D's historic, takeaway-heavy defense."
+  },
+  "final": {
+   "winner": "Team A",
+   "winner_points": 45,
+   "loser_points": 38,
+   "why": "In an offensive shootout, Team A's 29.6% third-down defense makes the key stops against Team B's high-powered attack."
+  },
+  "champion": "Team A",
+  "how_sure": 42,
+  "hardest_call": "Picking Team A over Team C in Semifinal 1 was the toughest call because Team C's +38.7 scoring margin and 410.2 rushing yards per game were historically dominant.",
+  "what_mattered_most": "Modern passing efficiency, third-down defense, and proven performance against elite, 11-plus-win opponents weighed most heavily.",
+  "summary": "Team A survives a pair of thrilling shootouts against Team C and Team B to claim the ultimate national championship."
+ },
+ "input_tokens": 2091,
+ "output_tokens": 2249,
+ "usd": 0.008,
+ "raw_usage": {
+  "completion_tokens": 2249,
+  "prompt_tokens": 2091,
+  "total_tokens": 4340
+ },
+ "seconds": 19.2
+}

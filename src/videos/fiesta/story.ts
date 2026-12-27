@@ -114,7 +114,7 @@ const B = (g: string) => STORY.SHOTS.find((x) => x.g === g)!.b;
 const Af = (g: string) => STORY.SHOTS.find((x) => x.g === g)!.a;
 const RED = "#d2262a", CARD_AT = TOTAL - 104;
 export const ITEMS = (): Item[] => ([
-  { key: "four", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: Af("desk0") + 3, f1: B("desk0"), y: 18.6 },
+  { key: "four", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: Af("desk0") + 3, f1: B("desk0"), y: 33.5 },
   { key: "x-utah", kind: "pill", text: "UTAH 13-0", sub: "the last unbeaten team", f0: Af("utah") + 6, f1: B("utah"), y: 24.5, size: 80 },
   { key: "x-mia", kind: "pill", text: "MIAMI", sub: "beat Texas Tech 35-33, 2OT", f0: Af("mia") + 6, f1: B("mia"), y: 24.5, size: 80 },
   { key: "s-3for3", kind: "stamp", text: "3 FOR 3 ON 4TH DOWN", f0: Wn(3, "3", 2), f1: B("g1go"), y: 24, rot: -3, bg: "#ffd23a", fg: "#16121a", size: 90 },

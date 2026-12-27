@@ -1,0 +1,68 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 2,
+ "question": "recognize",
+ "prompt_sha256": "bb9a8a64a9ae6569784976d494bb309e2afdb0cef4d6ec425afcee02ea976d09",
+ "asked_at": "2026-12-24T00:38:02Z",
+ "answered": true,
+ "valid": false,
+ "problems": [
+  "not one entry for each of Team A to Team D"
+ ],
+ "reply": "{\n  \"teams\": [\n    {\"school\": \"\", \"season\": \"\", \"what_gave_it_away\": \"\", \"team\": \"\", \"how_sure\": 0},\n    {\"school\": \"\", \"season\": \"\", \"what_gave_it_away\": \"\", \"team\": \"\", \"how_sure\": 0},\n    {\"school\": \"\", \"season\": \"\", \"what_gave_it_away\": \"\", \"team\": \"\", \"how_sure\": 0},\n    {\"school\": \"\", \"season\": \"\", \"what_gave_it_away\": \"\", \"team\": \"\", \"how_sure\": 0}\n  ]\n}",
+ "parsed": {
+  "teams": [
+   {
+    "school": "",
+    "season": "",
+    "what_gave_it_away": "",
+    "team": "",
+    "how_sure": 0
+   },
+   {
+    "school": "",
+    "season": "",
+    "what_gave_it_away": "",
+    "team": "",
+    "how_sure": 0
+   },
+   {
+    "school": "",
+    "season": "",
+    "what_gave_it_away": "",
+    "team": "",
+    "how_sure": 0
+   },
+   {
+    "school": "",
+    "season": "",
+    "what_gave_it_away": "",
+    "team": "",
+    "how_sure": 0
+   }
+  ]
+ },
+ "input_tokens": 1959,
+ "output_tokens": 21823,
+ "usd": 0.05395,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 21830,
+   "input_tokens": 1959
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 0
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 23782,
+  "output_tokens": 21823,
+  "cost_in_usd_ticks": 1348560000,
+  "input_tokens": 1959,
+  "output_tokens_details": {
+   "reasoning_tokens": 21694
+  }
+ },
+ "seconds": 397.9
+}

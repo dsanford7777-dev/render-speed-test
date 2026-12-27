@@ -16,6 +16,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        # The branch's newest commit, not the one from dispatch time: a run that waited in line behind another
+        # would otherwise read the old queue and post the same comments twice.
+        with: { ref: "${{ github.ref_name }}" }
       - id: q
         run: |
           N=$(python3 -c "import json,os;print(len(json.load(open('pending-comments.json'))) if os.path.exists('pending-comments.json') else 0)")

@@ -1,0 +1,33 @@
+{
+ "round": "phototest-url",
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 1,
+ "prompt": "This is a technical test. One photo follows.\nReply with ONE JSON object and nothing else: {\"what_you_see\": \"<at most 25 words: the character, its colors, and what it wears>\"}\n",
+ "prompt_sha256": "df7ae4bdac97e047a76c400b95173c18041bf4f0ac8c000ab079536c26e16f23",
+ "rulebook_of": null,
+ "photos": 1,
+ "asks": [
+  {
+   "asked_at": "2026-12-23T08:25:11Z",
+   "problems": [],
+   "reply": "{\"what_you_see\": \"Purdue Pete mascot with a beige head, wearing a black hard hat, black and gold 00 jersey, white pants, and black gloves.\"}",
+   "input_tokens": 1192,
+   "output_tokens": 545,
+   "usd": 0.00235,
+   "raw_usage": {
+    "completion_tokens": 545,
+    "completion_tokens_details": {
+     "reasoning_tokens": 506
+    },
+    "prompt_tokens": 1192,
+    "total_tokens": 1737
+   },
+   "seconds": 8.1
+  }
+ ],
+ "parsed": {
+  "what_you_see": "Purdue Pete mascot with a beige head, wearing a black hard hat, black and gold 00 jersey, white pants, and black gloves."
+ },
+ "valid": true
+}

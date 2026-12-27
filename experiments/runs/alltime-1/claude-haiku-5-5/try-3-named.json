@@ -1,0 +1,57 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 3,
+ "question": "named",
+ "prompt_sha256": "835004a86031ab19bc53a692f1a57be1676b8b58502c52b68cb260292d1f7848",
+ "asked_at": "2026-12-24T00:25:26Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"semifinal_1\": {\"winner\": \"1995 Nebraska\", \"winner_points\": 35, \"loser_points\": 27, \"why\": \"Nebraska's option running and 14.5 points allowed per game should wear down LSU's defense, even though Burrow and Chase can keep pace on offense.\"}, \"semifinal_2\": {\"winner\": \"2020 Alabama\", \"winner_points\": 35, \"loser_points\": 24, \"why\": \"Alabama's modern passing game and low turnover rate should beat a 2001 Miami defense whose ball-hawking is less effective against faster, spread-style offenses.\"}, \"final\": {\"winner\": \"2020 Alabama\", \"winner_points\": 31, \"loser_points\": 24, \"why\": \"Mac Jones and DeVonta Smith should exploit Nebraska's pass defense, which allowed 222 passing yards per game, while Alabama's defense holds the Blackshirts' run game in check.\"}, \"champion\": \"2020 Alabama\", \"how_sure\": 52, \"hardest_call\": \"The final was close to a coin flip: Nebraska's historic margin over its era is the strongest number here, but modern rules and speed favor Alabama's offense.\", \"what_mattered_most\": \"I weighted each team's scoring and defensive margins against its own era's national average, then adjusted for how well the offense would translate to modern rules and faster defenses.\", \"summary\": \"Nebraska's wishbone-style option ran over LSU, Alabama's modern passing attack beat Miami, and Alabama's Mac Jones and DeVonta Smith went on to win the title over Nebraska in a close final.\"}",
+ "parsed": {
+  "semifinal_1": {
+   "winner": "1995 Nebraska",
+   "winner_points": 35,
+   "loser_points": 27,
+   "why": "Nebraska's option running and 14.5 points allowed per game should wear down LSU's defense, even though Burrow and Chase can keep pace on offense."
+  },
+  "semifinal_2": {
+   "winner": "2020 Alabama",
+   "winner_points": 35,
+   "loser_points": 24,
+   "why": "Alabama's modern passing game and low turnover rate should beat a 2001 Miami defense whose ball-hawking is less effective against faster, spread-style offenses."
+  },
+  "final": {
+   "winner": "2020 Alabama",
+   "winner_points": 31,
+   "loser_points": 24,
+   "why": "Mac Jones and DeVonta Smith should exploit Nebraska's pass defense, which allowed 222 passing yards per game, while Alabama's defense holds the Blackshirts' run game in check."
+  },
+  "champion": "2020 Alabama",
+  "how_sure": 52,
+  "hardest_call": "The final was close to a coin flip: Nebraska's historic margin over its era is the strongest number here, but modern rules and speed favor Alabama's offense.",
+  "what_mattered_most": "I weighted each team's scoring and defensive margins against its own era's national average, then adjusted for how well the offense would translate to modern rules and faster defenses.",
+  "summary": "Nebraska's wishbone-style option ran over LSU, Alabama's modern passing attack beat Miami, and Alabama's Mac Jones and DeVonta Smith went on to win the title over Nebraska in a close final."
+ },
+ "input_tokens": 2537,
+ "output_tokens": 2225,
+ "usd": 0.00137,
+ "raw_usage": {
+  "input_tokens": 2537,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 2225,
+  "output_tokens_details": {
+   "thinking_tokens": 1694
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "seconds": 11.6
+}

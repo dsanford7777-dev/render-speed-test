@@ -1,0 +1,216 @@
+{
+ "round": "swap",
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 1,
+ "prompt": "Below are a scoring rulebook and a list of college football mascots. Score every mascot using only this rulebook, exactly as written. Judge the mascot, not the team.\nReply with ONE JSON object and nothing else. \"scores\" holds the four category scores (whole numbers, 0 to 10) in the rulebook's order:\n{\"scores\": [{\"id\": \"...\", \"scores\": [a, b, c, d], \"why\": \"<at most 15 words>\"}, ... one entry for every id on the list, dumbest first], \"number_one_case\": \"<two sentences>\", \"case_against\": \"<one sentence: the best argument against your number one>\"}\n\nRULEBOOK\n1. Conceptual coherence: Measures how poorly the mascot’s defining traits support the role or impression it is meant to convey.\n   0-3: 0–3: Its defining traits clearly and consistently support a recognizable impression.\n   4-6: 4–6: Its defining traits send mixed signals or only partly support a recognizable impression.\n   7-10: 7–10: Its defining traits strongly contradict or undermine the impression it appears meant to convey.\n2. Name–identity fit: Measures how much the mascot’s name and depicted identity fit together in an understandable way.\n   0-3: 0–3: The name and depicted identity plainly fit together.\n   4-6: 4–6: The connection is plausible but takes some interpretation.\n   7-10: 7–10: The name and depicted identity are strikingly mismatched or difficult to connect.\n3. Clarity of identity: Measures how effectively the mascot communicates its identity through its recognizable features.\n   0-3: 0–3: Its features make its identity immediately clear and distinctive.\n   4-6: 4–6: Its identity is recognizable but relies on a few unclear or generic features.\n   7-10: 7–10: Its features make its identity confusing or hard to distinguish.\n4. Unintended silliness: Measures how much the mascot’s presentation seems to invite unintended silliness rather than a coherent intended impression.\n   0-3: 0–3: Its presentation consistently supports its apparent intended impression without inviting unintended silliness.\n   4-6: 4–6: Its presentation has some awkward or silly elements, but the intended impression remains apparent.\n   7-10: 7–10: Its presentation readily produces an unintended comic or foolish impression that overwhelms the intended one.\n\nMASCOTS (id: team, nickname; mascot; description)\n[akron] Akron Zips; Zippy; A kangaroo. The nickname Zips comes from Zippers, a rubber overshoe once made in Akron.\n[indiana] Indiana Hoosiers; Hoosier the Bison; A bison. The mascot was dropped in the 1960s and has been brought back.\n[iowa_state] Iowa State Cyclones; Cy; A cardinal bird. The team is called the Cyclones.\n[ohio_state] Ohio State Buckeyes; Brutus Buckeye; A person with a buckeye nut for a head, wearing a striped shirt and a cap. The buckeye is Ohio's state tree.\n[purdue] Purdue Boilermakers; Purdue Pete; A railroad boilermaker with a hard plastic human head, a hard hat and a hammer.\n[stanford] Stanford Cardinal; The Stanford Tree; A tree with eyes and a mouth, a member of the marching band. The costume is redesigned by a new student. Stanford has no official mascot.\n[syracuse] Syracuse Orange; Otto the Orange; A round orange, the fruit, with a face, legs, arms and a blue hat.\n[toledo] Toledo Rockets; Rocky and Rocksy; A male and a female rocket character in padded suits, boots and rocket-shaped helmets with large visors.\n[tulane] Tulane Green Wave; Riptide; A pelican. The team is called the Green Wave.\n[virginia_tech] Virginia Tech Hokies; The HokieBird; A maroon and orange bird that developed from a turkey. Hokie began as a word in a school cheer.\n[wake_forest] Wake Forest Demon Deacons; The Demon Deacon; An elderly church deacon in a top hat, a bow tie and tails.\n[western_kentucky] Western Kentucky Hilltoppers; Big Red; A large, round red furry blob with a wide mouth and big eyes. It is not a specific animal.\n",
+ "prompt_sha256": "3442a883a0fdbe1826b4e9f25fa7c0ba95dcb9dfc89f0b637898cee99b9028eb",
+ "rulebook_of": "gpt-6-1-terra",
+ "photos": 0,
+ "asks": [
+  {
+   "asked_at": "2026-12-23T19:47:41Z",
+   "problems": [],
+   "reply": "{\n  \"scores\": [\n    {\n      \"scores\": [\n        7,\n        4,\n        4,\n        7\n      ],\n      \"why\": \"Furry blob doesn't support any coherent impression and is overly silly\",\n      \"id\": \"western_kentucky\"\n    },\n    {\n      \"scores\": [\n        4,\n        7,\n        0,\n        4\n      ],\n      \"why\": \"Kangaroo traits mismatch zippers and send mixed signals\",\n      \"id\": \"akron\"\n    },\n    {\n      \"scores\": [\n        4,\n        4,\n        0,\n        0\n      ],\n      \"why\": \"Cardinal doesn't fit cyclones and has some silly bird elements\",\n      \"id\": \"iowa_state\"\n    },\n    {\n      \"scores\": [\n        4,\n        0,\n        0,\n        4\n      ],\n      \"why\": \"Boilermaker has plastic head which invites unintended silliness\",\n      \"id\": \"purdue\"\n    },\n    {\n      \"scores\": [\n        4,\n        4,\n        0,\n        0\n      ],\n      \"why\": \"Pelican doesn't support green wave impression and is somewhat silly\",\n      \"id\": \"tulane\"\n    },\n    {\n      \"scores\": [\n        0,\n        0,\n        0,\n        4\n      ],\n      \"why\": \"Tree with face is clear and fits perfectly but can seem silly\",\n      \"id\": \"stanford\"\n    },\n    {\n      \"scores\": [\n        0,\n        0,\n        0,\n        4\n      ],\n      \"why\": \"Orange character is clear and fits but slightly silly\",\n      \"id\": \"syracuse\"\n    },\n    {\n      \"scores\": [\n        0,\n        0,\n        0,\n        4\n      ],\n      \"why\": \"Rocket characters are clear and fit but padded suits add silliness\",\n      \"id\": \"toledo\"\n    },\n    {\n      \"scores\": [\n        0,\n        0,\n        0,\n        0\n      ],\n      \"why\": \"Bison traits perfectly support strong impression with no silliness\",\n      \"id\": \"indiana\"\n    },\n    {\n      \"scores\": [\n        0,\n        0,\n        0,\n        0\n      ],\n      \"why\": \"Buckeye nut head clearly fits team perfectly without silliness\",\n      \"id\": \"ohio_state\"\n    },\n    {\n      \"scores\": [\n        0,\n        0,\n        0,\n        0\n      ],\n      \"why\": \"HokieBird is clear and distinctive with no unintended silliness\",\n      \"id\": \"virginia_tech\"\n    },\n    {\n      \"scores\": [\n        0,\n        0,\n        0,\n        0\n      ],\n      \"why\": \"Demon Deacon appearance fully supports intended impression\",\n      \"id\": \"wake_forest\"\n    }\n  ],\n  \"number_one_case\": \"Brutus Buckeye perfectly embodies the buckeye nut through its human form with a nut for a head. The mascot's distinctive appearance makes the identity clear without any silly elements.\",\n  \"case_against\": \"Although Ohio State has a strong mascot, the Stanford Tree's direct link to the university's famous trees could be more iconic.\"\n}",
+   "input_tokens": 1261,
+   "output_tokens": 4282,
+   "usd": 0.0112,
+   "raw_usage": {
+    "context_details": {
+     "output_tokens": 4289,
+     "input_tokens": 1261
+    },
+    "num_sources_used": 0,
+    "input_tokens_details": {
+     "cached_tokens": 128
+    },
+    "num_server_side_tools_used": 0,
+    "total_tokens": 5543,
+    "output_tokens": 4282,
+    "cost_in_usd_ticks": 280220000,
+    "input_tokens": 1261,
+    "output_tokens_details": {
+     "reasoning_tokens": 3569
+    }
+   },
+   "seconds": 39.5
+  }
+ ],
+ "parsed": {
+  "scores": [
+   {
+    "scores": [
+     7,
+     4,
+     4,
+     7
+    ],
+    "why": "Furry blob doesn't support any coherent impression and is overly silly",
+    "id": "western_kentucky"
+   },
+   {
+    "scores": [
+     4,
+     7,
+     0,
+     4
+    ],
+    "why": "Kangaroo traits mismatch zippers and send mixed signals",
+    "id": "akron"
+   },
+   {
+    "scores": [
+     4,
+     4,
+     0,
+     0
+    ],
+    "why": "Cardinal doesn't fit cyclones and has some silly bird elements",
+    "id": "iowa_state"
+   },
+   {
+    "scores": [
+     4,
+     0,
+     0,
+     4
+    ],
+    "why": "Boilermaker has plastic head which invites unintended silliness",
+    "id": "purdue"
+   },
+   {
+    "scores": [
+     4,
+     4,
+     0,
+     0
+    ],
+    "why": "Pelican doesn't support green wave impression and is somewhat silly",
+    "id": "tulane"
+   },
+   {
+    "scores": [
+     0,
+     0,
+     0,
+     4
+    ],
+    "why": "Tree with face is clear and fits perfectly but can seem silly",
+    "id": "stanford"
+   },
+   {
+    "scores": [
+     0,
+     0,
+     0,
+     4
+    ],
+    "why": "Orange character is clear and fits but slightly silly",
+    "id": "syracuse"
+   },
+   {
+    "scores": [
+     0,
+     0,
+     0,
+     4
+    ],
+    "why": "Rocket characters are clear and fit but padded suits add silliness",
+    "id": "toledo"
+   },
+   {
+    "scores": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "why": "Bison traits perfectly support strong impression with no silliness",
+    "id": "indiana"
+   },
+   {
+    "scores": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "why": "Buckeye nut head clearly fits team perfectly without silliness",
+    "id": "ohio_state"
+   },
+   {
+    "scores": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "why": "HokieBird is clear and distinctive with no unintended silliness",
+    "id": "virginia_tech"
+   },
+   {
+    "scores": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "why": "Demon Deacon appearance fully supports intended impression",
+    "id": "wake_forest"
+   }
+  ],
+  "number_one_case": "Brutus Buckeye perfectly embodies the buckeye nut through its human form with a nut for a head. The mascot's distinctive appearance makes the identity clear without any silly elements.",
+  "case_against": "Although Ohio State has a strong mascot, the Stanford Tree's direct link to the university's famous trees could be more iconic."
+ },
+ "valid": true,
+ "ranking": [
+  [
+   "western_kentucky",
+   22
+  ],
+  [
+   "akron",
+   15
+  ],
+  [
+   "iowa_state",
+   8
+  ],
+  [
+   "purdue",
+   8
+  ],
+  [
+   "tulane",
+   8
+  ],
+  [
+   "stanford",
+   4
+  ],
+  [
+   "syracuse",
+   4
+  ],
+  [
+   "toledo",
+   4
+  ],
+  [
+   "indiana",
+   0
+  ],
+  [
+   "ohio_state",
+   0
+  ],
+  [
+   "virginia_tech",
+   0
+  ],
+  [
+   "wake_forest",
+   0
+  ]
+ ]
+}

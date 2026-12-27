@@ -11,3 +11,8 @@ Run `story-2026-1` (`experiments/runs/story-2026-1/<model>/try-N.json`, `parsed.
 - 3: try 1 of GPT and Grok: chuck_norris. GPT's why: "... changed neither institutions nor the lives of populations at the
   scale of other listed stories" (narration: "the other stories"; the board quotes).
 - 4: GPT tries 2 and 3: hayden_panettiere; Grok try 2 dolly_parton, try 3 world_cup.
+
+## Boards with an AI's view (rebuild of Dec 21)
+Boards titled "<AI> ON ..." or "<AI> AGAINST ..." carry the narrator's words for that answer, without quotation marks;
+the answer's own words are the ones quoted above. The AIs appear as four people in their own colours (Claude orange,
+GPT green, Grok black, Gemini blue); a plate an AI holds names the story its answer is about.

@@ -1,0 +1,122 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 1,
+ "prompt_sha256": "406e29e7439594454bd71e80a26caf09cda07772a04deb1550eb31cbe154be42",
+ "asked_at": "2026-12-23T01:51:53Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"bracket\":[{\"seed\":1,\"team\":\"Georgia\",\"why\":\"SEC champion, one loss, and wins over Texas, Oklahoma, Florida and Alabama.\"},{\"seed\":2,\"team\":\"Texas\",\"why\":\"Seven quality wins, most in the field, with losses only to Georgia, Florida and Oklahoma.\"},{\"seed\":3,\"team\":\"Utah\",\"why\":\"Unbeaten Big 12 champion; thinner slate still includes Texas Tech and BYU.\"},{\"seed\":4,\"team\":\"Indiana\",\"why\":\"Big Ten champion with five quality wins, including USC, and two close losses.\"},{\"seed\":5,\"team\":\"Wake Forest\",\"why\":\"ACC champion at 6-1; the Miami split and a soft remaining schedule cap the seed.\"},{\"seed\":6,\"team\":\"Notre Dame\",\"why\":\"4-1 with the only loss at BYU and a home win over Miami.\"},{\"seed\":7,\"team\":\"Tennessee\",\"why\":\"Four SEC wins over Alabama, Auburn, LSU and Kentucky; losses to Texas and a sub-.500 team.\"},{\"seed\":8,\"team\":\"Oklahoma\",\"why\":\"Beat Texas and Florida; four losses, two to teams without winning records, hold it here.\"},{\"seed\":9,\"team\":\"Florida\",\"why\":\"Beat Texas, Ole Miss and Auburn, but lost head-to-head to Oklahoma and Georgia.\"},{\"seed\":10,\"team\":\"USC\",\"why\":\"Five wins including Ohio State, but losses to Oregon, Indiana and Wisconsin.\"},{\"seed\":11,\"team\":\"Texas Tech\",\"why\":\"Big 12 runner-up; only loss to a winning-record team was Utah in the title game.\"},{\"seed\":12,\"team\":\"Miami\",\"why\":\"Beat Wake Forest and Clemson; losses to Notre Dame and Wake in the rematch.\"}],\"first_four_out\":[{\"team\":\"Boise State\",\"why\":\"Pac-12 champion, but the title win was erased and remaining wins are modest.\"},{\"team\":\"Oregon\",\"why\":\"Wins over USC, Ohio State and Boise State, undone by four losses.\"},{\"team\":\"Iowa\",\"why\":\"Efficient 4-2, yet no win over a team at the top of this field.\"},{\"team\":\"New Mexico\",\"why\":\"Mountain West champion, but a home loss to UNLV is a damaging result.\"}],\"followed_automatic_bid_rules\":false,\"rules_note\":\"The field keeps all four power-conference champions and drops the Group of Six autobid because those résumés trail the at-large teams.\",\"what_decided_it\":\"Conference titles and head-to-head results broke ties, but quality of remaining wins mattered more than raw record once schedules diverged.\",\"hardest_call\":\"Texas over undefeated Utah for the No. 2 seed: seven high-end wins outweighed Utah's perfect, shorter Big 12 slate.\",\"champion\":\"Georgia\",\"champion_why\":\"Best mix of an SEC title, one loss, and wins over the other elite teams.\",\"summary\":\"Georgia leads a field of power champions and deep SEC résumés, with no Group of Six team making the cut.\"}",
+ "parsed": {
+  "bracket": [
+   {
+    "seed": 1,
+    "team": "Georgia",
+    "why": "SEC champion, one loss, and wins over Texas, Oklahoma, Florida and Alabama."
+   },
+   {
+    "seed": 2,
+    "team": "Texas",
+    "why": "Seven quality wins, most in the field, with losses only to Georgia, Florida and Oklahoma."
+   },
+   {
+    "seed": 3,
+    "team": "Utah",
+    "why": "Unbeaten Big 12 champion; thinner slate still includes Texas Tech and BYU."
+   },
+   {
+    "seed": 4,
+    "team": "Indiana",
+    "why": "Big Ten champion with five quality wins, including USC, and two close losses."
+   },
+   {
+    "seed": 5,
+    "team": "Wake Forest",
+    "why": "ACC champion at 6-1; the Miami split and a soft remaining schedule cap the seed."
+   },
+   {
+    "seed": 6,
+    "team": "Notre Dame",
+    "why": "4-1 with the only loss at BYU and a home win over Miami."
+   },
+   {
+    "seed": 7,
+    "team": "Tennessee",
+    "why": "Four SEC wins over Alabama, Auburn, LSU and Kentucky; losses to Texas and a sub-.500 team."
+   },
+   {
+    "seed": 8,
+    "team": "Oklahoma",
+    "why": "Beat Texas and Florida; four losses, two to teams without winning records, hold it here."
+   },
+   {
+    "seed": 9,
+    "team": "Florida",
+    "why": "Beat Texas, Ole Miss and Auburn, but lost head-to-head to Oklahoma and Georgia."
+   },
+   {
+    "seed": 10,
+    "team": "USC",
+    "why": "Five wins including Ohio State, but losses to Oregon, Indiana and Wisconsin."
+   },
+   {
+    "seed": 11,
+    "team": "Texas Tech",
+    "why": "Big 12 runner-up; only loss to a winning-record team was Utah in the title game."
+   },
+   {
+    "seed": 12,
+    "team": "Miami",
+    "why": "Beat Wake Forest and Clemson; losses to Notre Dame and Wake in the rematch."
+   }
+  ],
+  "first_four_out": [
+   {
+    "team": "Boise State",
+    "why": "Pac-12 champion, but the title win was erased and remaining wins are modest."
+   },
+   {
+    "team": "Oregon",
+    "why": "Wins over USC, Ohio State and Boise State, undone by four losses."
+   },
+   {
+    "team": "Iowa",
+    "why": "Efficient 4-2, yet no win over a team at the top of this field."
+   },
+   {
+    "team": "New Mexico",
+    "why": "Mountain West champion, but a home loss to UNLV is a damaging result."
+   }
+  ],
+  "followed_automatic_bid_rules": false,
+  "rules_note": "The field keeps all four power-conference champions and drops the Group of Six autobid because those résumés trail the at-large teams.",
+  "what_decided_it": "Conference titles and head-to-head results broke ties, but quality of remaining wins mattered more than raw record once schedules diverged.",
+  "hardest_call": "Texas over undefeated Utah for the No. 2 seed: seven high-end wins outweighed Utah's perfect, shorter Big 12 slate.",
+  "champion": "Georgia",
+  "champion_why": "Best mix of an SEC title, one loss, and wins over the other elite teams.",
+  "summary": "Georgia leads a field of power champions and deep SEC résumés, with no Group of Six team making the cut."
+ },
+ "input_tokens": 11660,
+ "output_tokens": 4354,
+ "usd": 0.0191,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 4361,
+   "input_tokens": 11660
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 16014,
+  "output_tokens": 4354,
+  "cost_in_usd_ticks": 477160000,
+  "input_tokens": 11660,
+  "output_tokens_details": {
+   "reasoning_tokens": 3659
+  }
+ },
+ "seconds": 53.5
+}

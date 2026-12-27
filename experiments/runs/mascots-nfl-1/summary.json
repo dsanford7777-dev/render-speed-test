@@ -1,0 +1,5181 @@
+{
+ "experiment": "dumbest-mascot",
+ "format": "mascots",
+ "season": "mascots-nfl",
+ "rounds": [
+  "rulebook",
+  "own",
+  "swap",
+  "photo",
+  "bonus"
+ ],
+ "rulebooks_from": null,
+ "judges": [
+  "claude-haiku-5-5",
+  "gpt-6-1-terra",
+  "grok-4-7",
+  "gemini-4-hydrogen"
+ ],
+ "mascots": 28,
+ "tries": 3,
+ "dry_run": false,
+ "usd_total": 0.5841,
+ "swap": {
+  "gpt-6-1-terra": "claude-haiku-5-5",
+  "claude-haiku-5-5": "gemini-4-hydrogen",
+  "gemini-4-hydrogen": "grok-4-7",
+  "grok-4-7": "gpt-6-1-terra"
+ },
+ "answers": [
+  {
+   "round": "rulebook",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.00047,
+   "rulebook_of": null,
+   "ranking": null
+  },
+  {
+   "round": "rulebook",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.00075,
+   "rulebook_of": null,
+   "ranking": null
+  },
+  {
+   "round": "rulebook",
+   "model": "grok-4-7",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0024,
+   "rulebook_of": null,
+   "ranking": null
+  },
+  {
+   "round": "rulebook",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.00195,
+   "rulebook_of": null,
+   "ranking": null
+  },
+  {
+   "round": "own",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.00252,
+   "rulebook_of": "claude-haiku-5-5",
+   "ranking": [
+    [
+     "miami",
+     27
+    ],
+    [
+     "kansas_city",
+     22
+    ],
+    [
+     "indianapolis",
+     19
+    ],
+    [
+     "las_vegas",
+     18
+    ],
+    [
+     "denver",
+     16
+    ],
+    [
+     "dallas",
+     15
+    ],
+    [
+     "new_orleans",
+     15
+    ],
+    [
+     "seattle",
+     14
+    ],
+    [
+     "chicago",
+     13
+    ],
+    [
+     "minnesota",
+     13
+    ],
+    [
+     "pittsburgh",
+     13
+    ],
+    [
+     "san_francisco",
+     12
+    ],
+    [
+     "washington",
+     11
+    ],
+    [
+     "cincinnati",
+     11
+    ],
+    [
+     "tampa_bay",
+     11
+    ],
+    [
+     "tennessee",
+     11
+    ],
+    [
+     "carolina",
+     10
+    ],
+    [
+     "buffalo",
+     10
+    ],
+    [
+     "new_england",
+     10
+    ],
+    [
+     "jacksonville",
+     9
+    ],
+    [
+     "cleveland",
+     8
+    ],
+    [
+     "atlanta",
+     8
+    ],
+    [
+     "arizona",
+     7
+    ],
+    [
+     "detroit",
+     6
+    ],
+    [
+     "houston",
+     6
+    ],
+    [
+     "los_angeles",
+     5
+    ],
+    [
+     "philadelphia",
+     5
+    ],
+    [
+     "baltimore",
+     2
+    ]
+   ]
+  },
+  {
+   "round": "own",
+   "model": "claude-haiku-5-5",
+   "try": 2,
+   "valid": true,
+   "asks": 2,
+   "usd": 0.00499,
+   "rulebook_of": "claude-haiku-5-5",
+   "ranking": [
+    [
+     "miami",
+     28
+    ],
+    [
+     "las_vegas",
+     26
+    ],
+    [
+     "kansas_city",
+     23
+    ],
+    [
+     "washington",
+     23
+    ],
+    [
+     "indianapolis",
+     21
+    ],
+    [
+     "new_orleans",
+     18
+    ],
+    [
+     "pittsburgh",
+     17
+    ],
+    [
+     "tennessee",
+     16
+    ],
+    [
+     "carolina",
+     15
+    ],
+    [
+     "dallas",
+     15
+    ],
+    [
+     "chicago",
+     14
+    ],
+    [
+     "minnesota",
+     14
+    ],
+    [
+     "jacksonville",
+     13
+    ],
+    [
+     "denver",
+     13
+    ],
+    [
+     "san_francisco",
+     13
+    ],
+    [
+     "new_england",
+     13
+    ],
+    [
+     "cleveland",
+     12
+    ],
+    [
+     "buffalo",
+     11
+    ],
+    [
+     "tampa_bay",
+     10
+    ],
+    [
+     "los_angeles",
+     10
+    ],
+    [
+     "atlanta",
+     9
+    ],
+    [
+     "cincinnati",
+     9
+    ],
+    [
+     "houston",
+     9
+    ],
+    [
+     "seattle",
+     9
+    ],
+    [
+     "detroit",
+     8
+    ],
+    [
+     "arizona",
+     7
+    ],
+    [
+     "philadelphia",
+     6
+    ],
+    [
+     "baltimore",
+     5
+    ]
+   ]
+  },
+  {
+   "round": "own",
+   "model": "claude-haiku-5-5",
+   "try": 3,
+   "valid": true,
+   "asks": 2,
+   "usd": 0.00537,
+   "rulebook_of": "claude-haiku-5-5",
+   "ranking": [
+    [
+     "kansas_city",
+     26
+    ],
+    [
+     "miami",
+     21
+    ],
+    [
+     "indianapolis",
+     20
+    ],
+    [
+     "new_orleans",
+     20
+    ],
+    [
+     "dallas",
+     19
+    ],
+    [
+     "denver",
+     19
+    ],
+    [
+     "las_vegas",
+     18
+    ],
+    [
+     "tennessee",
+     17
+    ],
+    [
+     "chicago",
+     15
+    ],
+    [
+     "washington",
+     14
+    ],
+    [
+     "carolina",
+     13
+    ],
+    [
+     "tampa_bay",
+     13
+    ],
+    [
+     "minnesota",
+     12
+    ],
+    [
+     "seattle",
+     11
+    ],
+    [
+     "cincinnati",
+     10
+    ],
+    [
+     "atlanta",
+     10
+    ],
+    [
+     "buffalo",
+     10
+    ],
+    [
+     "san_francisco",
+     10
+    ],
+    [
+     "new_england",
+     10
+    ],
+    [
+     "jacksonville",
+     9
+    ],
+    [
+     "pittsburgh",
+     9
+    ],
+    [
+     "los_angeles",
+     8
+    ],
+    [
+     "philadelphia",
+     8
+    ],
+    [
+     "houston",
+     8
+    ],
+    [
+     "arizona",
+     7
+    ],
+    [
+     "detroit",
+     7
+    ],
+    [
+     "cleveland",
+     6
+    ],
+    [
+     "baltimore",
+     6
+    ]
+   ]
+  },
+  {
+   "round": "own",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0071,
+   "rulebook_of": "gpt-6-1-terra",
+   "ranking": [
+    [
+     "pittsburgh",
+     35
+    ],
+    [
+     "miami",
+     31
+    ],
+    [
+     "washington",
+     29
+    ],
+    [
+     "kansas_city",
+     28
+    ],
+    [
+     "las_vegas",
+     28
+    ],
+    [
+     "dallas",
+     27
+    ],
+    [
+     "tennessee",
+     26
+    ],
+    [
+     "new_orleans",
+     24
+    ],
+    [
+     "denver",
+     22
+    ],
+    [
+     "indianapolis",
+     22
+    ],
+    [
+     "buffalo",
+     20
+    ],
+    [
+     "new_england",
+     19
+    ],
+    [
+     "san_francisco",
+     19
+    ],
+    [
+     "chicago",
+     15
+    ],
+    [
+     "cleveland",
+     15
+    ],
+    [
+     "jacksonville",
+     15
+    ],
+    [
+     "minnesota",
+     15
+    ],
+    [
+     "carolina",
+     14
+    ],
+    [
+     "seattle",
+     14
+    ],
+    [
+     "arizona",
+     13
+    ],
+    [
+     "atlanta",
+     13
+    ],
+    [
+     "cincinnati",
+     13
+    ],
+    [
+     "detroit",
+     13
+    ],
+    [
+     "houston",
+     13
+    ],
+    [
+     "los_angeles",
+     13
+    ],
+    [
+     "philadelphia",
+     13
+    ],
+    [
+     "tampa_bay",
+     13
+    ],
+    [
+     "baltimore",
+     11
+    ]
+   ]
+  },
+  {
+   "round": "own",
+   "model": "gpt-6-1-terra",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.00425,
+   "rulebook_of": "gpt-6-1-terra",
+   "ranking": [
+    [
+     "pittsburgh",
+     35
+    ],
+    [
+     "las_vegas",
+     32
+    ],
+    [
+     "miami",
+     31
+    ],
+    [
+     "new_orleans",
+     29
+    ],
+    [
+     "washington",
+     28
+    ],
+    [
+     "tennessee",
+     27
+    ],
+    [
+     "kansas_city",
+     26
+    ],
+    [
+     "san_francisco",
+     23
+    ],
+    [
+     "dallas",
+     22
+    ],
+    [
+     "minnesota",
+     22
+    ],
+    [
+     "new_england",
+     20
+    ],
+    [
+     "jacksonville",
+     20
+    ],
+    [
+     "tampa_bay",
+     19
+    ],
+    [
+     "buffalo",
+     18
+    ],
+    [
+     "arizona",
+     18
+    ],
+    [
+     "seattle",
+     17
+    ],
+    [
+     "carolina",
+     16
+    ],
+    [
+     "atlanta",
+     15
+    ],
+    [
+     "cincinnati",
+     15
+    ],
+    [
+     "cleveland",
+     15
+    ],
+    [
+     "chicago",
+     15
+    ],
+    [
+     "detroit",
+     15
+    ],
+    [
+     "houston",
+     15
+    ],
+    [
+     "indianapolis",
+     14
+    ],
+    [
+     "denver",
+     14
+    ],
+    [
+     "los_angeles",
+     12
+    ],
+    [
+     "baltimore",
+     12
+    ],
+    [
+     "philadelphia",
+     12
+    ]
+   ]
+  },
+  {
+   "round": "own",
+   "model": "gpt-6-1-terra",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.00605,
+   "rulebook_of": "gpt-6-1-terra",
+   "ranking": [
+    [
+     "miami",
+     22
+    ],
+    [
+     "minnesota",
+     19
+    ],
+    [
+     "kansas_city",
+     19
+    ],
+    [
+     "dallas",
+     19
+    ],
+    [
+     "pittsburgh",
+     18
+    ],
+    [
+     "las_vegas",
+     18
+    ],
+    [
+     "indianapolis",
+     17
+    ],
+    [
+     "denver",
+     17
+    ],
+    [
+     "new_orleans",
+     17
+    ],
+    [
+     "tennessee",
+     17
+    ],
+    [
+     "washington",
+     14
+    ],
+    [
+     "san_francisco",
+     13
+    ],
+    [
+     "new_england",
+     13
+    ],
+    [
+     "jacksonville",
+     13
+    ],
+    [
+     "tampa_bay",
+     13
+    ],
+    [
+     "seattle",
+     11
+    ],
+    [
+     "buffalo",
+     10
+    ],
+    [
+     "baltimore",
+     10
+    ],
+    [
+     "chicago",
+     10
+    ],
+    [
+     "carolina",
+     10
+    ],
+    [
+     "cincinnati",
+     9
+    ],
+    [
+     "cleveland",
+     8
+    ],
+    [
+     "los_angeles",
+     8
+    ],
+    [
+     "houston",
+     8
+    ],
+    [
+     "philadelphia",
+     8
+    ],
+    [
+     "atlanta",
+     8
+    ],
+    [
+     "arizona",
+     8
+    ],
+    [
+     "detroit",
+     8
+    ]
+   ]
+  },
+  {
+   "round": "own",
+   "model": "grok-4-7",
+   "try": 1,
+   "valid": true,
+   "asks": 2,
+   "usd": 0.03855,
+   "rulebook_of": "grok-4-7",
+   "ranking": [
+    [
+     "las_vegas",
+     22
+    ],
+    [
+     "miami",
+     22
+    ],
+    [
+     "minnesota",
+     19
+    ],
+    [
+     "jacksonville",
+     18
+    ],
+    [
+     "washington",
+     18
+    ],
+    [
+     "baltimore",
+     16
+    ],
+    [
+     "carolina",
+     15
+    ],
+    [
+     "new_orleans",
+     15
+    ],
+    [
+     "philadelphia",
+     15
+    ],
+    [
+     "cincinnati",
+     14
+    ],
+    [
+     "dallas",
+     14
+    ],
+    [
+     "detroit",
+     14
+    ],
+    [
+     "los_angeles",
+     14
+    ],
+    [
+     "seattle",
+     13
+    ],
+    [
+     "denver",
+     12
+    ],
+    [
+     "indianapolis",
+     12
+    ],
+    [
+     "new_england",
+     11
+    ],
+    [
+     "chicago",
+     9
+    ],
+    [
+     "cleveland",
+     9
+    ],
+    [
+     "san_francisco",
+     9
+    ],
+    [
+     "pittsburgh",
+     8
+    ],
+    [
+     "tampa_bay",
+     8
+    ],
+    [
+     "tennessee",
+     7
+    ],
+    [
+     "atlanta",
+     6
+    ],
+    [
+     "houston",
+     6
+    ],
+    [
+     "kansas_city",
+     6
+    ],
+    [
+     "buffalo",
+     5
+    ],
+    [
+     "arizona",
+     5
+    ]
+   ]
+  },
+  {
+   "round": "own",
+   "model": "grok-4-7",
+   "try": 2,
+   "valid": true,
+   "asks": 2,
+   "usd": 0.0313,
+   "rulebook_of": "grok-4-7",
+   "ranking": [
+    [
+     "miami",
+     27
+    ],
+    [
+     "new_orleans",
+     25
+    ],
+    [
+     "cincinnati",
+     21
+    ],
+    [
+     "kansas_city",
+     20
+    ],
+    [
+     "washington",
+     20
+    ],
+    [
+     "chicago",
+     20
+    ],
+    [
+     "tennessee",
+     19
+    ],
+    [
+     "denver",
+     18
+    ],
+    [
+     "seattle",
+     18
+    ],
+    [
+     "las_vegas",
+     17
+    ],
+    [
+     "san_francisco",
+     16
+    ],
+    [
+     "baltimore",
+     15
+    ],
+    [
+     "dallas",
+     15
+    ],
+    [
+     "houston",
+     15
+    ],
+    [
+     "jacksonville",
+     13
+    ],
+    [
+     "cleveland",
+     13
+    ],
+    [
+     "indianapolis",
+     13
+    ],
+    [
+     "philadelphia",
+     11
+    ],
+    [
+     "detroit",
+     11
+    ],
+    [
+     "los_angeles",
+     11
+    ],
+    [
+     "atlanta",
+     10
+    ],
+    [
+     "buffalo",
+     10
+    ],
+    [
+     "pittsburgh",
+     10
+    ],
+    [
+     "minnesota",
+     10
+    ],
+    [
+     "tampa_bay",
+     10
+    ],
+    [
+     "arizona",
+     9
+    ],
+    [
+     "carolina",
+     9
+    ],
+    [
+     "new_england",
+     9
+    ]
+   ]
+  },
+  {
+   "round": "own",
+   "model": "grok-4-7",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.01195,
+   "rulebook_of": "grok-4-7",
+   "ranking": [
+    [
+     "washington",
+     23
+    ],
+    [
+     "miami",
+     21
+    ],
+    [
+     "cincinnati",
+     20
+    ],
+    [
+     "new_orleans",
+     20
+    ],
+    [
+     "denver",
+     19
+    ],
+    [
+     "seattle",
+     19
+    ],
+    [
+     "indianapolis",
+     18
+    ],
+    [
+     "cleveland",
+     15
+    ],
+    [
+     "philadelphia",
+     14
+    ],
+    [
+     "new_england",
+     14
+    ],
+    [
+     "tampa_bay",
+     14
+    ],
+    [
+     "atlanta",
+     14
+    ],
+    [
+     "tennessee",
+     14
+    ],
+    [
+     "san_francisco",
+     14
+    ],
+    [
+     "carolina",
+     14
+    ],
+    [
+     "detroit",
+     13
+    ],
+    [
+     "arizona",
+     13
+    ],
+    [
+     "kansas_city",
+     13
+    ],
+    [
+     "las_vegas",
+     13
+    ],
+    [
+     "chicago",
+     13
+    ],
+    [
+     "buffalo",
+     13
+    ],
+    [
+     "los_angeles",
+     13
+    ],
+    [
+     "dallas",
+     13
+    ],
+    [
+     "minnesota",
+     13
+    ],
+    [
+     "houston",
+     12
+    ],
+    [
+     "jacksonville",
+     10
+    ],
+    [
+     "baltimore",
+     10
+    ],
+    [
+     "pittsburgh",
+     8
+    ]
+   ]
+  },
+  {
+   "round": "own",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.01315,
+   "rulebook_of": "gemini-4-hydrogen",
+   "ranking": [
+    [
+     "las_vegas",
+     25
+    ],
+    [
+     "miami",
+     23
+    ],
+    [
+     "kansas_city",
+     22
+    ],
+    [
+     "tennessee",
+     21
+    ],
+    [
+     "pittsburgh",
+     21
+    ],
+    [
+     "new_orleans",
+     20
+    ],
+    [
+     "washington",
+     20
+    ],
+    [
+     "jacksonville",
+     19
+    ],
+    [
+     "dallas",
+     18
+    ],
+    [
+     "minnesota",
+     16
+    ],
+    [
+     "san_francisco",
+     16
+    ],
+    [
+     "tampa_bay",
+     16
+    ],
+    [
+     "new_england",
+     15
+    ],
+    [
+     "buffalo",
+     15
+    ],
+    [
+     "indianapolis",
+     15
+    ],
+    [
+     "carolina",
+     15
+    ],
+    [
+     "denver",
+     14
+    ],
+    [
+     "cleveland",
+     14
+    ],
+    [
+     "houston",
+     12
+    ],
+    [
+     "los_angeles",
+     11
+    ],
+    [
+     "seattle",
+     11
+    ],
+    [
+     "arizona",
+     10
+    ],
+    [
+     "baltimore",
+     9
+    ],
+    [
+     "chicago",
+     9
+    ],
+    [
+     "cincinnati",
+     9
+    ],
+    [
+     "atlanta",
+     8
+    ],
+    [
+     "detroit",
+     8
+    ],
+    [
+     "philadelphia",
+     8
+    ]
+   ]
+  },
+  {
+   "round": "own",
+   "model": "gemini-4-hydrogen",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0103,
+   "rulebook_of": "gemini-4-hydrogen",
+   "ranking": [
+    [
+     "las_vegas",
+     26
+    ],
+    [
+     "pittsburgh",
+     24
+    ],
+    [
+     "miami",
+     23
+    ],
+    [
+     "tennessee",
+     22
+    ],
+    [
+     "washington",
+     22
+    ],
+    [
+     "kansas_city",
+     21
+    ],
+    [
+     "indianapolis",
+     21
+    ],
+    [
+     "jacksonville",
+     21
+    ],
+    [
+     "new_orleans",
+     20
+    ],
+    [
+     "dallas",
+     18
+    ],
+    [
+     "san_francisco",
+     17
+    ],
+    [
+     "tampa_bay",
+     17
+    ],
+    [
+     "buffalo",
+     16
+    ],
+    [
+     "minnesota",
+     16
+    ],
+    [
+     "new_england",
+     16
+    ],
+    [
+     "carolina",
+     16
+    ],
+    [
+     "denver",
+     15
+    ],
+    [
+     "cleveland",
+     14
+    ],
+    [
+     "chicago",
+     14
+    ],
+    [
+     "houston",
+     13
+    ],
+    [
+     "arizona",
+     13
+    ],
+    [
+     "seattle",
+     13
+    ],
+    [
+     "baltimore",
+     12
+    ],
+    [
+     "los_angeles",
+     12
+    ],
+    [
+     "cincinnati",
+     11
+    ],
+    [
+     "philadelphia",
+     10
+    ],
+    [
+     "atlanta",
+     10
+    ],
+    [
+     "detroit",
+     9
+    ]
+   ]
+  },
+  {
+   "round": "own",
+   "model": "gemini-4-hydrogen",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.00465,
+   "rulebook_of": "gemini-4-hydrogen",
+   "ranking": [
+    [
+     "new_orleans",
+     23
+    ],
+    [
+     "las_vegas",
+     22
+    ],
+    [
+     "pittsburgh",
+     22
+    ],
+    [
+     "tennessee",
+     21
+    ],
+    [
+     "kansas_city",
+     21
+    ],
+    [
+     "miami",
+     21
+    ],
+    [
+     "washington",
+     21
+    ],
+    [
+     "jacksonville",
+     21
+    ],
+    [
+     "dallas",
+     20
+    ],
+    [
+     "tampa_bay",
+     18
+    ],
+    [
+     "san_francisco",
+     18
+    ],
+    [
+     "minnesota",
+     18
+    ],
+    [
+     "new_england",
+     17
+    ],
+    [
+     "indianapolis",
+     17
+    ],
+    [
+     "buffalo",
+     16
+    ],
+    [
+     "carolina",
+     16
+    ],
+    [
+     "cleveland",
+     15
+    ],
+    [
+     "denver",
+     14
+    ],
+    [
+     "chicago",
+     14
+    ],
+    [
+     "cincinnati",
+     13
+    ],
+    [
+     "seattle",
+     13
+    ],
+    [
+     "arizona",
+     13
+    ],
+    [
+     "houston",
+     12
+    ],
+    [
+     "baltimore",
+     11
+    ],
+    [
+     "los_angeles",
+     10
+    ],
+    [
+     "philadelphia",
+     10
+    ],
+    [
+     "atlanta",
+     10
+    ],
+    [
+     "detroit",
+     10
+    ]
+   ]
+  },
+  {
+   "round": "swap",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0025,
+   "rulebook_of": "gemini-4-hydrogen",
+   "ranking": [
+    [
+     "miami",
+     24
+    ],
+    [
+     "las_vegas",
+     23
+    ],
+    [
+     "denver",
+     21
+    ],
+    [
+     "indianapolis",
+     21
+    ],
+    [
+     "jacksonville",
+     21
+    ],
+    [
+     "kansas_city",
+     20
+    ],
+    [
+     "pittsburgh",
+     19
+    ],
+    [
+     "san_francisco",
+     19
+    ],
+    [
+     "tampa_bay",
+     18
+    ],
+    [
+     "minnesota",
+     17
+    ],
+    [
+     "dallas",
+     16
+    ],
+    [
+     "new_england",
+     16
+    ],
+    [
+     "washington",
+     15
+    ],
+    [
+     "new_orleans",
+     14
+    ],
+    [
+     "carolina",
+     12
+    ],
+    [
+     "buffalo",
+     12
+    ],
+    [
+     "chicago",
+     12
+    ],
+    [
+     "cincinnati",
+     10
+    ],
+    [
+     "tennessee",
+     10
+    ],
+    [
+     "cleveland",
+     9
+    ],
+    [
+     "atlanta",
+     8
+    ],
+    [
+     "los_angeles",
+     8
+    ],
+    [
+     "seattle",
+     8
+    ],
+    [
+     "baltimore",
+     7
+    ],
+    [
+     "houston",
+     7
+    ],
+    [
+     "arizona",
+     6
+    ],
+    [
+     "detroit",
+     6
+    ],
+    [
+     "philadelphia",
+     6
+    ]
+   ]
+  },
+  {
+   "round": "swap",
+   "model": "claude-haiku-5-5",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.00278,
+   "rulebook_of": "gemini-4-hydrogen",
+   "ranking": [
+    [
+     "las_vegas",
+     25
+    ],
+    [
+     "miami",
+     24
+    ],
+    [
+     "pittsburgh",
+     21
+    ],
+    [
+     "kansas_city",
+     20
+    ],
+    [
+     "indianapolis",
+     20
+    ],
+    [
+     "washington",
+     20
+    ],
+    [
+     "jacksonville",
+     19
+    ],
+    [
+     "san_francisco",
+     19
+    ],
+    [
+     "tampa_bay",
+     18
+    ],
+    [
+     "minnesota",
+     17
+    ],
+    [
+     "dallas",
+     16
+    ],
+    [
+     "new_orleans",
+     15
+    ],
+    [
+     "tennessee",
+     15
+    ],
+    [
+     "carolina",
+     14
+    ],
+    [
+     "new_england",
+     14
+    ],
+    [
+     "denver",
+     13
+    ],
+    [
+     "buffalo",
+     12
+    ],
+    [
+     "cleveland",
+     12
+    ],
+    [
+     "seattle",
+     12
+    ],
+    [
+     "arizona",
+     11
+    ],
+    [
+     "los_angeles",
+     10
+    ],
+    [
+     "chicago",
+     10
+    ],
+    [
+     "cincinnati",
+     9
+    ],
+    [
+     "baltimore",
+     9
+    ],
+    [
+     "detroit",
+     8
+    ],
+    [
+     "houston",
+     7
+    ],
+    [
+     "philadelphia",
+     6
+    ],
+    [
+     "atlanta",
+     6
+    ]
+   ]
+  },
+  {
+   "round": "swap",
+   "model": "claude-haiku-5-5",
+   "try": 3,
+   "valid": true,
+   "asks": 2,
+   "usd": 0.00512,
+   "rulebook_of": "gemini-4-hydrogen",
+   "ranking": [
+    [
+     "miami",
+     28
+    ],
+    [
+     "kansas_city",
+     21
+    ],
+    [
+     "las_vegas",
+     21
+    ],
+    [
+     "indianapolis",
+     21
+    ],
+    [
+     "tampa_bay",
+     18
+    ],
+    [
+     "denver",
+     18
+    ],
+    [
+     "jacksonville",
+     17
+    ],
+    [
+     "washington",
+     17
+    ],
+    [
+     "san_francisco",
+     17
+    ],
+    [
+     "dallas",
+     16
+    ],
+    [
+     "pittsburgh",
+     15
+    ],
+    [
+     "tennessee",
+     14
+    ],
+    [
+     "new_england",
+     14
+    ],
+    [
+     "new_orleans",
+     13
+    ],
+    [
+     "buffalo",
+     13
+    ],
+    [
+     "carolina",
+     12
+    ],
+    [
+     "minnesota",
+     11
+    ],
+    [
+     "chicago",
+     10
+    ],
+    [
+     "los_angeles",
+     9
+    ],
+    [
+     "seattle",
+     9
+    ],
+    [
+     "houston",
+     9
+    ],
+    [
+     "baltimore",
+     8
+    ],
+    [
+     "cincinnati",
+     8
+    ],
+    [
+     "arizona",
+     7
+    ],
+    [
+     "cleveland",
+     6
+    ],
+    [
+     "philadelphia",
+     6
+    ],
+    [
+     "atlanta",
+     6
+    ],
+    [
+     "detroit",
+     6
+    ]
+   ]
+  },
+  {
+   "round": "swap",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0059,
+   "rulebook_of": "claude-haiku-5-5",
+   "ranking": [
+    [
+     "miami",
+     27
+    ],
+    [
+     "pittsburgh",
+     20
+    ],
+    [
+     "new_orleans",
+     20
+    ],
+    [
+     "tennessee",
+     20
+    ],
+    [
+     "kansas_city",
+     19
+    ],
+    [
+     "dallas",
+     17
+    ],
+    [
+     "minnesota",
+     17
+    ],
+    [
+     "las_vegas",
+     17
+    ],
+    [
+     "washington",
+     16
+    ],
+    [
+     "indianapolis",
+     13
+    ],
+    [
+     "denver",
+     13
+    ],
+    [
+     "new_england",
+     13
+    ],
+    [
+     "tampa_bay",
+     12
+    ],
+    [
+     "san_francisco",
+     12
+    ],
+    [
+     "cleveland",
+     12
+    ],
+    [
+     "seattle",
+     12
+    ],
+    [
+     "atlanta",
+     8
+    ],
+    [
+     "arizona",
+     8
+    ],
+    [
+     "baltimore",
+     8
+    ],
+    [
+     "buffalo",
+     8
+    ],
+    [
+     "carolina",
+     8
+    ],
+    [
+     "chicago",
+     8
+    ],
+    [
+     "cincinnati",
+     8
+    ],
+    [
+     "detroit",
+     8
+    ],
+    [
+     "houston",
+     8
+    ],
+    [
+     "jacksonville",
+     8
+    ],
+    [
+     "los_angeles",
+     8
+    ],
+    [
+     "philadelphia",
+     8
+    ]
+   ]
+  },
+  {
+   "round": "swap",
+   "model": "gpt-6-1-terra",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0061,
+   "rulebook_of": "claude-haiku-5-5",
+   "ranking": [
+    [
+     "miami",
+     25
+    ],
+    [
+     "new_orleans",
+     22
+    ],
+    [
+     "tennessee",
+     19
+    ],
+    [
+     "pittsburgh",
+     19
+    ],
+    [
+     "las_vegas",
+     18
+    ],
+    [
+     "kansas_city",
+     17
+    ],
+    [
+     "washington",
+     17
+    ],
+    [
+     "indianapolis",
+     16
+    ],
+    [
+     "denver",
+     16
+    ],
+    [
+     "minnesota",
+     16
+    ],
+    [
+     "dallas",
+     16
+    ],
+    [
+     "san_francisco",
+     16
+    ],
+    [
+     "tampa_bay",
+     16
+    ],
+    [
+     "new_england",
+     16
+    ],
+    [
+     "buffalo",
+     12
+    ],
+    [
+     "carolina",
+     12
+    ],
+    [
+     "jacksonville",
+     12
+    ],
+    [
+     "philadelphia",
+     10
+    ],
+    [
+     "atlanta",
+     10
+    ],
+    [
+     "cincinnati",
+     10
+    ],
+    [
+     "cleveland",
+     10
+    ],
+    [
+     "houston",
+     10
+    ],
+    [
+     "chicago",
+     10
+    ],
+    [
+     "los_angeles",
+     10
+    ],
+    [
+     "detroit",
+     10
+    ],
+    [
+     "arizona",
+     10
+    ],
+    [
+     "seattle",
+     10
+    ],
+    [
+     "baltimore",
+     10
+    ]
+   ]
+  },
+  {
+   "round": "swap",
+   "model": "gpt-6-1-terra",
+   "try": 3,
+   "valid": false,
+   "asks": 3,
+   "usd": 0.01325,
+   "rulebook_of": "claude-haiku-5-5",
+   "ranking": null
+  },
+  {
+   "round": "swap",
+   "model": "grok-4-7",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.00985,
+   "rulebook_of": "gpt-6-1-terra",
+   "ranking": [
+    [
+     "chicago",
+     40
+    ],
+    [
+     "denver",
+     40
+    ],
+    [
+     "detroit",
+     40
+    ],
+    [
+     "indianapolis",
+     40
+    ],
+    [
+     "kansas_city",
+     40
+    ],
+    [
+     "philadelphia",
+     40
+    ],
+    [
+     "san_francisco",
+     40
+    ],
+    [
+     "jacksonville",
+     39
+    ],
+    [
+     "carolina",
+     38
+    ],
+    [
+     "pittsburgh",
+     38
+    ],
+    [
+     "atlanta",
+     37
+    ],
+    [
+     "baltimore",
+     37
+    ],
+    [
+     "cleveland",
+     37
+    ],
+    [
+     "arizona",
+     36
+    ],
+    [
+     "dallas",
+     36
+    ],
+    [
+     "los_angeles",
+     36
+    ],
+    [
+     "miami",
+     36
+    ],
+    [
+     "new_england",
+     36
+    ],
+    [
+     "tampa_bay",
+     36
+    ],
+    [
+     "houston",
+     35
+    ],
+    [
+     "minnesota",
+     35
+    ],
+    [
+     "tennessee",
+     35
+    ],
+    [
+     "seattle",
+     34
+    ],
+    [
+     "cincinnati",
+     32
+    ],
+    [
+     "las_vegas",
+     31
+    ],
+    [
+     "buffalo",
+     28
+    ],
+    [
+     "new_orleans",
+     28
+    ],
+    [
+     "washington",
+     21
+    ]
+   ]
+  },
+  {
+   "round": "swap",
+   "model": "grok-4-7",
+   "try": 2,
+   "valid": false,
+   "asks": 3,
+   "usd": 0.0473,
+   "rulebook_of": "gpt-6-1-terra",
+   "ranking": null
+  },
+  {
+   "round": "swap",
+   "model": "grok-4-7",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0122,
+   "rulebook_of": "gpt-6-1-terra",
+   "ranking": [
+    [
+     "washington",
+     22
+    ],
+    [
+     "miami",
+     15
+    ],
+    [
+     "san_francisco",
+     15
+    ],
+    [
+     "indianapolis",
+     15
+    ],
+    [
+     "las_vegas",
+     15
+    ],
+    [
+     "jacksonville",
+     14
+    ],
+    [
+     "minnesota",
+     14
+    ],
+    [
+     "buffalo",
+     14
+    ],
+    [
+     "seattle",
+     14
+    ],
+    [
+     "los_angeles",
+     13
+    ],
+    [
+     "pittsburgh",
+     13
+    ],
+    [
+     "dallas",
+     13
+    ],
+    [
+     "denver",
+     13
+    ],
+    [
+     "houston",
+     12
+    ],
+    [
+     "atlanta",
+     12
+    ],
+    [
+     "detroit",
+     12
+    ],
+    [
+     "kansas_city",
+     11
+    ],
+    [
+     "new_england",
+     11
+    ],
+    [
+     "baltimore",
+     11
+    ],
+    [
+     "new_orleans",
+     11
+    ],
+    [
+     "tennessee",
+     11
+    ],
+    [
+     "tampa_bay",
+     11
+    ],
+    [
+     "arizona",
+     10
+    ],
+    [
+     "carolina",
+     10
+    ],
+    [
+     "cleveland",
+     9
+    ],
+    [
+     "cincinnati",
+     9
+    ],
+    [
+     "philadelphia",
+     9
+    ],
+    [
+     "chicago",
+     9
+    ]
+   ]
+  },
+  {
+   "round": "swap",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0044,
+   "rulebook_of": "grok-4-7",
+   "ranking": [
+    [
+     "new_orleans",
+     26
+    ],
+    [
+     "miami",
+     24
+    ],
+    [
+     "las_vegas",
+     21
+    ],
+    [
+     "dallas",
+     19
+    ],
+    [
+     "denver",
+     19
+    ],
+    [
+     "seattle",
+     19
+    ],
+    [
+     "washington",
+     19
+    ],
+    [
+     "cincinnati",
+     18
+    ],
+    [
+     "kansas_city",
+     18
+    ],
+    [
+     "san_francisco",
+     18
+    ],
+    [
+     "tennessee",
+     17
+    ],
+    [
+     "tampa_bay",
+     15
+    ],
+    [
+     "buffalo",
+     14
+    ],
+    [
+     "indianapolis",
+     14
+    ],
+    [
+     "minnesota",
+     14
+    ],
+    [
+     "philadelphia",
+     14
+    ],
+    [
+     "chicago",
+     13
+    ],
+    [
+     "cleveland",
+     13
+    ],
+    [
+     "detroit",
+     13
+    ],
+    [
+     "los_angeles",
+     13
+    ],
+    [
+     "new_england",
+     13
+    ],
+    [
+     "pittsburgh",
+     13
+    ],
+    [
+     "atlanta",
+     12
+    ],
+    [
+     "baltimore",
+     12
+    ],
+    [
+     "houston",
+     12
+    ],
+    [
+     "jacksonville",
+     12
+    ],
+    [
+     "carolina",
+     11
+    ],
+    [
+     "arizona",
+     10
+    ]
+   ]
+  },
+  {
+   "round": "swap",
+   "model": "gemini-4-hydrogen",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0045,
+   "rulebook_of": "grok-4-7",
+   "ranking": [
+    [
+     "new_orleans",
+     26
+    ],
+    [
+     "miami",
+     25
+    ],
+    [
+     "washington",
+     23
+    ],
+    [
+     "kansas_city",
+     23
+    ],
+    [
+     "las_vegas",
+     23
+    ],
+    [
+     "tennessee",
+     21
+    ],
+    [
+     "cincinnati",
+     20
+    ],
+    [
+     "seattle",
+     20
+    ],
+    [
+     "dallas",
+     20
+    ],
+    [
+     "denver",
+     20
+    ],
+    [
+     "san_francisco",
+     19
+    ],
+    [
+     "buffalo",
+     17
+    ],
+    [
+     "indianapolis",
+     17
+    ],
+    [
+     "tampa_bay",
+     16
+    ],
+    [
+     "minnesota",
+     16
+    ],
+    [
+     "new_england",
+     16
+    ],
+    [
+     "chicago",
+     16
+    ],
+    [
+     "pittsburgh",
+     16
+    ],
+    [
+     "cleveland",
+     15
+    ],
+    [
+     "houston",
+     15
+    ],
+    [
+     "detroit",
+     14
+    ],
+    [
+     "arizona",
+     14
+    ],
+    [
+     "atlanta",
+     14
+    ],
+    [
+     "los_angeles",
+     14
+    ],
+    [
+     "philadelphia",
+     13
+    ],
+    [
+     "baltimore",
+     13
+    ],
+    [
+     "carolina",
+     11
+    ],
+    [
+     "jacksonville",
+     9
+    ]
+   ]
+  },
+  {
+   "round": "swap",
+   "model": "gemini-4-hydrogen",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0157,
+   "rulebook_of": "grok-4-7",
+   "ranking": [
+    [
+     "new_orleans",
+     23
+    ],
+    [
+     "miami",
+     22
+    ],
+    [
+     "las_vegas",
+     19
+    ],
+    [
+     "washington",
+     19
+    ],
+    [
+     "dallas",
+     18
+    ],
+    [
+     "cincinnati",
+     17
+    ],
+    [
+     "tennessee",
+     17
+    ],
+    [
+     "denver",
+     17
+    ],
+    [
+     "seattle",
+     17
+    ],
+    [
+     "kansas_city",
+     16
+    ],
+    [
+     "san_francisco",
+     15
+    ],
+    [
+     "chicago",
+     15
+    ],
+    [
+     "indianapolis",
+     14
+    ],
+    [
+     "cleveland",
+     14
+    ],
+    [
+     "buffalo",
+     13
+    ],
+    [
+     "arizona",
+     13
+    ],
+    [
+     "los_angeles",
+     13
+    ],
+    [
+     "detroit",
+     13
+    ],
+    [
+     "pittsburgh",
+     12
+    ],
+    [
+     "minnesota",
+     12
+    ],
+    [
+     "tampa_bay",
+     12
+    ],
+    [
+     "baltimore",
+     12
+    ],
+    [
+     "houston",
+     12
+    ],
+    [
+     "philadelphia",
+     12
+    ],
+    [
+     "atlanta",
+     12
+    ],
+    [
+     "new_england",
+     11
+    ],
+    [
+     "carolina",
+     11
+    ],
+    [
+     "jacksonville",
+     10
+    ]
+   ]
+  },
+  {
+   "round": "photo",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.00467,
+   "rulebook_of": "claude-haiku-5-5",
+   "ranking": [
+    [
+     "kansas_city",
+     25
+    ],
+    [
+     "dallas",
+     22
+    ],
+    [
+     "indianapolis",
+     22
+    ],
+    [
+     "miami",
+     21
+    ],
+    [
+     "las_vegas",
+     21
+    ],
+    [
+     "pittsburgh",
+     20
+    ],
+    [
+     "buffalo",
+     18
+    ],
+    [
+     "seattle",
+     18
+    ],
+    [
+     "carolina",
+     15
+    ],
+    [
+     "cincinnati",
+     15
+    ],
+    [
+     "cleveland",
+     15
+    ],
+    [
+     "tennessee",
+     15
+    ],
+    [
+     "new_orleans",
+     15
+    ],
+    [
+     "denver",
+     15
+    ],
+    [
+     "san_francisco",
+     15
+    ],
+    [
+     "new_england",
+     14
+    ],
+    [
+     "tampa_bay",
+     13
+    ],
+    [
+     "washington",
+     11
+    ],
+    [
+     "minnesota",
+     11
+    ],
+    [
+     "atlanta",
+     11
+    ],
+    [
+     "houston",
+     11
+    ],
+    [
+     "jacksonville",
+     11
+    ],
+    [
+     "philadelphia",
+     10
+    ],
+    [
+     "chicago",
+     8
+    ],
+    [
+     "detroit",
+     8
+    ],
+    [
+     "los_angeles",
+     8
+    ],
+    [
+     "baltimore",
+     7
+    ],
+    [
+     "arizona",
+     6
+    ]
+   ]
+  },
+  {
+   "round": "photo",
+   "model": "claude-haiku-5-5",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.00517,
+   "rulebook_of": "claude-haiku-5-5",
+   "ranking": [
+    [
+     "miami",
+     24
+    ],
+    [
+     "kansas_city",
+     20
+    ],
+    [
+     "new_orleans",
+     19
+    ],
+    [
+     "pittsburgh",
+     18
+    ],
+    [
+     "tennessee",
+     18
+    ],
+    [
+     "las_vegas",
+     18
+    ],
+    [
+     "indianapolis",
+     16
+    ],
+    [
+     "buffalo",
+     16
+    ],
+    [
+     "chicago",
+     15
+    ],
+    [
+     "atlanta",
+     15
+    ],
+    [
+     "dallas",
+     15
+    ],
+    [
+     "san_francisco",
+     14
+    ],
+    [
+     "washington",
+     14
+    ],
+    [
+     "carolina",
+     13
+    ],
+    [
+     "tampa_bay",
+     12
+    ],
+    [
+     "cleveland",
+     11
+    ],
+    [
+     "jacksonville",
+     11
+    ],
+    [
+     "new_england",
+     11
+    ],
+    [
+     "seattle",
+     11
+    ],
+    [
+     "houston",
+     11
+    ],
+    [
+     "cincinnati",
+     10
+    ],
+    [
+     "los_angeles",
+     10
+    ],
+    [
+     "denver",
+     10
+    ],
+    [
+     "arizona",
+     10
+    ],
+    [
+     "minnesota",
+     10
+    ],
+    [
+     "detroit",
+     9
+    ],
+    [
+     "philadelphia",
+     8
+    ],
+    [
+     "baltimore",
+     7
+    ]
+   ]
+  },
+  {
+   "round": "photo",
+   "model": "claude-haiku-5-5",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.00411,
+   "rulebook_of": "claude-haiku-5-5",
+   "ranking": [
+    [
+     "miami",
+     24
+    ],
+    [
+     "indianapolis",
+     23
+    ],
+    [
+     "new_orleans",
+     21
+    ],
+    [
+     "kansas_city",
+     20
+    ],
+    [
+     "atlanta",
+     20
+    ],
+    [
+     "buffalo",
+     20
+    ],
+    [
+     "seattle",
+     19
+    ],
+    [
+     "dallas",
+     17
+    ],
+    [
+     "washington",
+     17
+    ],
+    [
+     "pittsburgh",
+     16
+    ],
+    [
+     "las_vegas",
+     16
+    ],
+    [
+     "chicago",
+     14
+    ],
+    [
+     "minnesota",
+     14
+    ],
+    [
+     "carolina",
+     13
+    ],
+    [
+     "jacksonville",
+     13
+    ],
+    [
+     "tampa_bay",
+     13
+    ],
+    [
+     "tennessee",
+     13
+    ],
+    [
+     "los_angeles",
+     11
+    ],
+    [
+     "houston",
+     11
+    ],
+    [
+     "philadelphia",
+     11
+    ],
+    [
+     "cincinnati",
+     10
+    ],
+    [
+     "baltimore",
+     10
+    ],
+    [
+     "arizona",
+     10
+    ],
+    [
+     "san_francisco",
+     10
+    ],
+    [
+     "cleveland",
+     10
+    ],
+    [
+     "denver",
+     9
+    ],
+    [
+     "new_england",
+     9
+    ],
+    [
+     "detroit",
+     9
+    ]
+   ]
+  },
+  {
+   "round": "photo",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "valid": true,
+   "asks": 3,
+   "usd": 0.0377,
+   "rulebook_of": "gpt-6-1-terra",
+   "ranking": [
+    [
+     "atlanta",
+     23
+    ],
+    [
+     "kansas_city",
+     23
+    ],
+    [
+     "pittsburgh",
+     22
+    ],
+    [
+     "washington",
+     21
+    ],
+    [
+     "dallas",
+     20
+    ],
+    [
+     "miami",
+     20
+    ],
+    [
+     "new_orleans",
+     20
+    ],
+    [
+     "minnesota",
+     19
+    ],
+    [
+     "tennessee",
+     19
+    ],
+    [
+     "san_francisco",
+     18
+    ],
+    [
+     "las_vegas",
+     18
+    ],
+    [
+     "new_england",
+     18
+    ],
+    [
+     "denver",
+     17
+    ],
+    [
+     "indianapolis",
+     17
+    ],
+    [
+     "arizona",
+     15
+    ],
+    [
+     "buffalo",
+     15
+    ],
+    [
+     "cincinnati",
+     15
+    ],
+    [
+     "cleveland",
+     15
+    ],
+    [
+     "houston",
+     15
+    ],
+    [
+     "jacksonville",
+     15
+    ],
+    [
+     "los_angeles",
+     15
+    ],
+    [
+     "seattle",
+     15
+    ],
+    [
+     "tampa_bay",
+     15
+    ],
+    [
+     "baltimore",
+     14
+    ],
+    [
+     "carolina",
+     14
+    ],
+    [
+     "chicago",
+     14
+    ],
+    [
+     "detroit",
+     14
+    ],
+    [
+     "philadelphia",
+     14
+    ]
+   ]
+  },
+  {
+   "round": "photo",
+   "model": "gpt-6-1-terra",
+   "try": 2,
+   "valid": false,
+   "asks": 3,
+   "usd": 0.03775,
+   "rulebook_of": "gpt-6-1-terra",
+   "ranking": null
+  },
+  {
+   "round": "photo",
+   "model": "gpt-6-1-terra",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0122,
+   "rulebook_of": "gpt-6-1-terra",
+   "ranking": [
+    [
+     "pittsburgh",
+     25
+    ],
+    [
+     "new_orleans",
+     23
+    ],
+    [
+     "kansas_city",
+     21
+    ],
+    [
+     "las_vegas",
+     20
+    ],
+    [
+     "tennessee",
+     19
+    ],
+    [
+     "miami",
+     19
+    ],
+    [
+     "indianapolis",
+     19
+    ],
+    [
+     "minnesota",
+     18
+    ],
+    [
+     "san_francisco",
+     18
+    ],
+    [
+     "washington",
+     18
+    ],
+    [
+     "seattle",
+     17
+    ],
+    [
+     "dallas",
+     17
+    ],
+    [
+     "buffalo",
+     16
+    ],
+    [
+     "denver",
+     16
+    ],
+    [
+     "tampa_bay",
+     16
+    ],
+    [
+     "jacksonville",
+     15
+    ],
+    [
+     "philadelphia",
+     14
+    ],
+    [
+     "cleveland",
+     13
+    ],
+    [
+     "los_angeles",
+     13
+    ],
+    [
+     "houston",
+     13
+    ],
+    [
+     "cincinnati",
+     13
+    ],
+    [
+     "new_england",
+     13
+    ],
+    [
+     "baltimore",
+     13
+    ],
+    [
+     "atlanta",
+     13
+    ],
+    [
+     "chicago",
+     13
+    ],
+    [
+     "arizona",
+     13
+    ],
+    [
+     "carolina",
+     13
+    ],
+    [
+     "detroit",
+     13
+    ]
+   ]
+  },
+  {
+   "round": "photo",
+   "model": "grok-4-7",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0218,
+   "rulebook_of": "grok-4-7",
+   "ranking": [
+    [
+     "washington",
+     24
+    ],
+    [
+     "miami",
+     22
+    ],
+    [
+     "kansas_city",
+     21
+    ],
+    [
+     "new_orleans",
+     21
+    ],
+    [
+     "las_vegas",
+     20
+    ],
+    [
+     "cincinnati",
+     18
+    ],
+    [
+     "tennessee",
+     18
+    ],
+    [
+     "chicago",
+     17
+    ],
+    [
+     "indianapolis",
+     17
+    ],
+    [
+     "seattle",
+     17
+    ],
+    [
+     "jacksonville",
+     15
+    ],
+    [
+     "buffalo",
+     14
+    ],
+    [
+     "dallas",
+     14
+    ],
+    [
+     "denver",
+     14
+    ],
+    [
+     "baltimore",
+     13
+    ],
+    [
+     "philadelphia",
+     13
+    ],
+    [
+     "atlanta",
+     12
+    ],
+    [
+     "carolina",
+     12
+    ],
+    [
+     "cleveland",
+     12
+    ],
+    [
+     "detroit",
+     12
+    ],
+    [
+     "houston",
+     12
+    ],
+    [
+     "los_angeles",
+     12
+    ],
+    [
+     "minnesota",
+     12
+    ],
+    [
+     "pittsburgh",
+     12
+    ],
+    [
+     "arizona",
+     11
+    ],
+    [
+     "new_england",
+     10
+    ],
+    [
+     "tampa_bay",
+     10
+    ],
+    [
+     "san_francisco",
+     9
+    ]
+   ]
+  },
+  {
+   "round": "photo",
+   "model": "grok-4-7",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.02115,
+   "rulebook_of": "grok-4-7",
+   "ranking": [
+    [
+     "miami",
+     21
+    ],
+    [
+     "cincinnati",
+     21
+    ],
+    [
+     "new_orleans",
+     19
+    ],
+    [
+     "washington",
+     19
+    ],
+    [
+     "houston",
+     18
+    ],
+    [
+     "kansas_city",
+     18
+    ],
+    [
+     "philadelphia",
+     17
+    ],
+    [
+     "chicago",
+     16
+    ],
+    [
+     "indianapolis",
+     16
+    ],
+    [
+     "seattle",
+     16
+    ],
+    [
+     "baltimore",
+     15
+    ],
+    [
+     "san_francisco",
+     15
+    ],
+    [
+     "tennessee",
+     14
+    ],
+    [
+     "pittsburgh",
+     13
+    ],
+    [
+     "denver",
+     13
+    ],
+    [
+     "dallas",
+     13
+    ],
+    [
+     "jacksonville",
+     12
+    ],
+    [
+     "atlanta",
+     12
+    ],
+    [
+     "carolina",
+     12
+    ],
+    [
+     "buffalo",
+     11
+    ],
+    [
+     "cleveland",
+     11
+    ],
+    [
+     "los_angeles",
+     11
+    ],
+    [
+     "detroit",
+     11
+    ],
+    [
+     "arizona",
+     11
+    ],
+    [
+     "minnesota",
+     11
+    ],
+    [
+     "las_vegas",
+     11
+    ],
+    [
+     "tampa_bay",
+     10
+    ],
+    [
+     "new_england",
+     10
+    ]
+   ]
+  },
+  {
+   "round": "photo",
+   "model": "grok-4-7",
+   "try": 3,
+   "valid": false,
+   "asks": 3,
+   "usd": 0.07455,
+   "rulebook_of": "grok-4-7",
+   "ranking": null
+  },
+  {
+   "round": "photo",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.03175,
+   "rulebook_of": "gemini-4-hydrogen",
+   "ranking": [
+    [
+     "kansas_city",
+     27
+    ],
+    [
+     "tennessee",
+     26
+    ],
+    [
+     "pittsburgh",
+     25
+    ],
+    [
+     "indianapolis",
+     25
+    ],
+    [
+     "miami",
+     24
+    ],
+    [
+     "new_orleans",
+     23
+    ],
+    [
+     "dallas",
+     22
+    ],
+    [
+     "las_vegas",
+     22
+    ],
+    [
+     "jacksonville",
+     21
+    ],
+    [
+     "tampa_bay",
+     20
+    ],
+    [
+     "houston",
+     19
+    ],
+    [
+     "washington",
+     19
+    ],
+    [
+     "new_england",
+     18
+    ],
+    [
+     "san_francisco",
+     17
+    ],
+    [
+     "buffalo",
+     16
+    ],
+    [
+     "carolina",
+     16
+    ],
+    [
+     "minnesota",
+     15
+    ],
+    [
+     "denver",
+     14
+    ],
+    [
+     "seattle",
+     14
+    ],
+    [
+     "philadelphia",
+     13
+    ],
+    [
+     "atlanta",
+     13
+    ],
+    [
+     "baltimore",
+     12
+    ],
+    [
+     "arizona",
+     12
+    ],
+    [
+     "cleveland",
+     11
+    ],
+    [
+     "chicago",
+     11
+    ],
+    [
+     "cincinnati",
+     11
+    ],
+    [
+     "los_angeles",
+     10
+    ],
+    [
+     "detroit",
+     9
+    ]
+   ]
+  },
+  {
+   "round": "photo",
+   "model": "gemini-4-hydrogen",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0099,
+   "rulebook_of": "gemini-4-hydrogen",
+   "ranking": [
+    [
+     "las_vegas",
+     29
+    ],
+    [
+     "miami",
+     28
+    ],
+    [
+     "indianapolis",
+     27
+    ],
+    [
+     "pittsburgh",
+     26
+    ],
+    [
+     "new_orleans",
+     26
+    ],
+    [
+     "dallas",
+     25
+    ],
+    [
+     "tampa_bay",
+     24
+    ],
+    [
+     "jacksonville",
+     24
+    ],
+    [
+     "kansas_city",
+     23
+    ],
+    [
+     "minnesota",
+     22
+    ],
+    [
+     "houston",
+     22
+    ],
+    [
+     "new_england",
+     21
+    ],
+    [
+     "san_francisco",
+     21
+    ],
+    [
+     "denver",
+     21
+    ],
+    [
+     "cleveland",
+     21
+    ],
+    [
+     "tennessee",
+     21
+    ],
+    [
+     "seattle",
+     20
+    ],
+    [
+     "carolina",
+     20
+    ],
+    [
+     "buffalo",
+     19
+    ],
+    [
+     "cincinnati",
+     19
+    ],
+    [
+     "atlanta",
+     18
+    ],
+    [
+     "arizona",
+     18
+    ],
+    [
+     "philadelphia",
+     18
+    ],
+    [
+     "washington",
+     17
+    ],
+    [
+     "chicago",
+     15
+    ],
+    [
+     "los_angeles",
+     15
+    ],
+    [
+     "detroit",
+     15
+    ],
+    [
+     "baltimore",
+     14
+    ]
+   ]
+  },
+  {
+   "round": "photo",
+   "model": "gemini-4-hydrogen",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0341,
+   "rulebook_of": "gemini-4-hydrogen",
+   "ranking": [
+    [
+     "las_vegas",
+     24
+    ],
+    [
+     "kansas_city",
+     23
+    ],
+    [
+     "tennessee",
+     22
+    ],
+    [
+     "indianapolis",
+     21
+    ],
+    [
+     "new_orleans",
+     20
+    ],
+    [
+     "miami",
+     20
+    ],
+    [
+     "pittsburgh",
+     19
+    ],
+    [
+     "washington",
+     18
+    ],
+    [
+     "jacksonville",
+     18
+    ],
+    [
+     "dallas",
+     17
+    ],
+    [
+     "tampa_bay",
+     15
+    ],
+    [
+     "new_england",
+     14
+    ],
+    [
+     "san_francisco",
+     13
+    ],
+    [
+     "seattle",
+     13
+    ],
+    [
+     "carolina",
+     13
+    ],
+    [
+     "minnesota",
+     12
+    ],
+    [
+     "buffalo",
+     12
+    ],
+    [
+     "houston",
+     12
+    ],
+    [
+     "baltimore",
+     12
+    ],
+    [
+     "denver",
+     11
+    ],
+    [
+     "philadelphia",
+     10
+    ],
+    [
+     "atlanta",
+     10
+    ],
+    [
+     "cleveland",
+     9
+    ],
+    [
+     "cincinnati",
+     9
+    ],
+    [
+     "chicago",
+     9
+    ],
+    [
+     "arizona",
+     8
+    ],
+    [
+     "los_angeles",
+     7
+    ],
+    [
+     "detroit",
+     7
+    ]
+   ]
+  },
+  {
+   "round": "bonus",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.00022,
+   "rulebook_of": null,
+   "ranking": null
+  },
+  {
+   "round": "bonus",
+   "model": "claude-haiku-5-5",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.00032,
+   "rulebook_of": null,
+   "ranking": null
+  },
+  {
+   "round": "bonus",
+   "model": "claude-haiku-5-5",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.00031,
+   "rulebook_of": null,
+   "ranking": null
+  },
+  {
+   "round": "bonus",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0002,
+   "rulebook_of": null,
+   "ranking": null
+  },
+  {
+   "round": "bonus",
+   "model": "gpt-6-1-terra",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0002,
+   "rulebook_of": null,
+   "ranking": null
+  },
+  {
+   "round": "bonus",
+   "model": "gpt-6-1-terra",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0002,
+   "rulebook_of": null,
+   "ranking": null
+  },
+  {
+   "round": "bonus",
+   "model": "grok-4-7",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.003,
+   "rulebook_of": null,
+   "ranking": null
+  },
+  {
+   "round": "bonus",
+   "model": "grok-4-7",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0021,
+   "rulebook_of": null,
+   "ranking": null
+  },
+  {
+   "round": "bonus",
+   "model": "grok-4-7",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.00425,
+   "rulebook_of": null,
+   "ranking": null
+  },
+  {
+   "round": "bonus",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.0009,
+   "rulebook_of": null,
+   "ranking": null
+  },
+  {
+   "round": "bonus",
+   "model": "gemini-4-hydrogen",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.00095,
+   "rulebook_of": null,
+   "ranking": null
+  },
+  {
+   "round": "bonus",
+   "model": "gemini-4-hydrogen",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "usd": 0.00125,
+   "rulebook_of": null,
+   "ranking": null
+  }
+ ],
+ "points_own": [
+  {
+   "id": "miami",
+   "points": 109,
+   "firsts": 1,
+   "median": 2.0,
+   "places": [
+    1,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "id": "las_vegas",
+   "points": 105,
+   "firsts": 2,
+   "median": 2.5,
+   "places": [
+    4,
+    5,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "washington",
+   "points": 88,
+   "firsts": 0,
+   "median": 6.0,
+   "places": [
+    13,
+    3,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "new_orleans",
+   "points": 87,
+   "firsts": 0,
+   "median": 7.5,
+   "places": [
+    7,
+    8,
+    8,
+    6
+   ]
+  },
+  {
+   "id": "dallas",
+   "points": 84,
+   "firsts": 0,
+   "median": 7.5,
+   "places": [
+    6,
+    6,
+    11,
+    9
+   ]
+  },
+  {
+   "id": "kansas_city",
+   "points": 81,
+   "firsts": 0,
+   "median": 3.5,
+   "places": [
+    2,
+    4,
+    26,
+    3
+   ]
+  },
+  {
+   "id": "pittsburgh",
+   "points": 78,
+   "firsts": 1,
+   "median": 8.0,
+   "places": [
+    11,
+    1,
+    21,
+    5
+   ]
+  },
+  {
+   "id": "minnesota",
+   "points": 76,
+   "firsts": 0,
+   "median": 10.0,
+   "places": [
+    10,
+    17,
+    3,
+    10
+   ]
+  },
+  {
+   "id": "indianapolis",
+   "points": 72,
+   "firsts": 0,
+   "median": 12.5,
+   "places": [
+    3,
+    10,
+    16,
+    15
+   ]
+  },
+  {
+   "id": "denver",
+   "points": 70,
+   "firsts": 0,
+   "median": 12.0,
+   "places": [
+    5,
+    9,
+    15,
+    17
+   ]
+  },
+  {
+   "id": "jacksonville",
+   "points": 68,
+   "firsts": 0,
+   "median": 12.0,
+   "places": [
+    20,
+    16,
+    4,
+    8
+   ]
+  },
+  {
+   "id": "tennessee",
+   "points": 66,
+   "firsts": 0,
+   "median": 11.5,
+   "places": [
+    16,
+    7,
+    23,
+    4
+   ]
+  },
+  {
+   "id": "san_francisco",
+   "points": 60,
+   "firsts": 0,
+   "median": 12.5,
+   "places": [
+    12,
+    13,
+    20,
+    11
+   ]
+  },
+  {
+   "id": "carolina",
+   "points": 58,
+   "firsts": 0,
+   "median": 16.5,
+   "places": [
+    17,
+    18,
+    7,
+    16
+   ]
+  },
+  {
+   "id": "new_england",
+   "points": 55,
+   "firsts": 0,
+   "median": 15.0,
+   "places": [
+    19,
+    12,
+    17,
+    13
+   ]
+  },
+  {
+   "id": "seattle",
+   "points": 54,
+   "firsts": 0,
+   "median": 16.5,
+   "places": [
+    8,
+    19,
+    14,
+    21
+   ]
+  },
+  {
+   "id": "chicago",
+   "points": 51,
+   "firsts": 0,
+   "median": 16.0,
+   "places": [
+    9,
+    14,
+    18,
+    24
+   ]
+  },
+  {
+   "id": "buffalo",
+   "points": 46,
+   "firsts": 0,
+   "median": 16.0,
+   "places": [
+    18,
+    11,
+    27,
+    14
+   ]
+  },
+  {
+   "id": "cincinnati",
+   "points": 45,
+   "firsts": 0,
+   "median": 18.0,
+   "places": [
+    14,
+    22,
+    10,
+    25
+   ]
+  },
+  {
+   "id": "cleveland",
+   "points": 43,
+   "firsts": 0,
+   "median": 18.5,
+   "places": [
+    21,
+    15,
+    19,
+    18
+   ]
+  },
+  {
+   "id": "tampa_bay",
+   "points": 40,
+   "firsts": 0,
+   "median": 18.5,
+   "places": [
+    15,
+    27,
+    22,
+    12
+   ]
+  },
+  {
+   "id": "los_angeles",
+   "points": 32,
+   "firsts": 0,
+   "median": 22.5,
+   "places": [
+    26,
+    25,
+    13,
+    20
+   ]
+  },
+  {
+   "id": "baltimore",
+   "points": 31,
+   "firsts": 0,
+   "median": 25.5,
+   "places": [
+    28,
+    28,
+    6,
+    23
+   ]
+  },
+  {
+   "id": "detroit",
+   "points": 30,
+   "firsts": 0,
+   "median": 23.5,
+   "places": [
+    24,
+    23,
+    12,
+    27
+   ]
+  },
+  {
+   "id": "philadelphia",
+   "points": 26,
+   "firsts": 0,
+   "median": 26.5,
+   "places": [
+    27,
+    26,
+    9,
+    28
+   ]
+  },
+  {
+   "id": "arizona",
+   "points": 23,
+   "firsts": 0,
+   "median": 22.5,
+   "places": [
+    23,
+    20,
+    28,
+    22
+   ]
+  },
+  {
+   "id": "atlanta",
+   "points": 23,
+   "firsts": 0,
+   "median": 23.0,
+   "places": [
+    22,
+    21,
+    24,
+    26
+   ]
+  },
+  {
+   "id": "houston",
+   "points": 23,
+   "firsts": 0,
+   "median": 24.5,
+   "places": [
+    25,
+    24,
+    25,
+    19
+   ]
+  }
+ ],
+ "points_swap": [
+  {
+   "id": "miami",
+   "points": 95,
+   "firsts": 2,
+   "median": 1.5,
+   "places": [
+    1,
+    1,
+    17,
+    2
+   ]
+  },
+  {
+   "id": "denver",
+   "points": 95,
+   "firsts": 0,
+   "median": 4.0,
+   "places": [
+    3,
+    11,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "kansas_city",
+   "points": 91,
+   "firsts": 0,
+   "median": 5.5,
+   "places": [
+    6,
+    5,
+    5,
+    9
+   ]
+  },
+  {
+   "id": "indianapolis",
+   "points": 84,
+   "firsts": 0,
+   "median": 7.0,
+   "places": [
+    4,
+    10,
+    4,
+    14
+   ]
+  },
+  {
+   "id": "dallas",
+   "points": 80,
+   "firsts": 0,
+   "median": 8.5,
+   "places": [
+    11,
+    6,
+    15,
+    4
+   ]
+  },
+  {
+   "id": "las_vegas",
+   "points": 78,
+   "firsts": 0,
+   "median": 5.5,
+   "places": [
+    2,
+    8,
+    25,
+    3
+   ]
+  },
+  {
+   "id": "san_francisco",
+   "points": 77,
+   "firsts": 0,
+   "median": 9.0,
+   "places": [
+    8,
+    14,
+    7,
+    10
+   ]
+  },
+  {
+   "id": "pittsburgh",
+   "points": 75,
+   "firsts": 0,
+   "median": 8.5,
+   "places": [
+    7,
+    2,
+    10,
+    22
+   ]
+  },
+  {
+   "id": "new_orleans",
+   "points": 71,
+   "firsts": 1,
+   "median": 8.5,
+   "places": [
+    14,
+    3,
+    27,
+    1
+   ]
+  },
+  {
+   "id": "minnesota",
+   "points": 63,
+   "firsts": 0,
+   "median": 12.5,
+   "places": [
+    10,
+    7,
+    21,
+    15
+   ]
+  },
+  {
+   "id": "tampa_bay",
+   "points": 63,
+   "firsts": 0,
+   "median": 12.5,
+   "places": [
+    9,
+    13,
+    19,
+    12
+   ]
+  },
+  {
+   "id": "tennessee",
+   "points": 60,
+   "firsts": 0,
+   "median": 15.0,
+   "places": [
+    19,
+    4,
+    22,
+    11
+   ]
+  },
+  {
+   "id": "chicago",
+   "points": 59,
+   "firsts": 1,
+   "median": 17.0,
+   "places": [
+    17,
+    22,
+    1,
+    17
+   ]
+  },
+  {
+   "id": "washington",
+   "points": 59,
+   "firsts": 0,
+   "median": 11.0,
+   "places": [
+    13,
+    9,
+    28,
+    7
+   ]
+  },
+  {
+   "id": "new_england",
+   "points": 53,
+   "firsts": 0,
+   "median": 15.0,
+   "places": [
+    12,
+    12,
+    18,
+    21
+   ]
+  },
+  {
+   "id": "jacksonville",
+   "points": 51,
+   "firsts": 0,
+   "median": 17.0,
+   "places": [
+    5,
+    26,
+    8,
+    26
+   ]
+  },
+  {
+   "id": "cleveland",
+   "points": 50,
+   "firsts": 0,
+   "median": 16.5,
+   "places": [
+    20,
+    15,
+    13,
+    18
+   ]
+  },
+  {
+   "id": "seattle",
+   "points": 48,
+   "firsts": 0,
+   "median": 19.5,
+   "places": [
+    23,
+    16,
+    23,
+    6
+   ]
+  },
+  {
+   "id": "carolina",
+   "points": 44,
+   "firsts": 0,
+   "median": 18.0,
+   "places": [
+    15,
+    21,
+    9,
+    27
+   ]
+  },
+  {
+   "id": "atlanta",
+   "points": 44,
+   "firsts": 0,
+   "median": 19.0,
+   "places": [
+    21,
+    17,
+    11,
+    23
+   ]
+  },
+  {
+   "id": "cincinnati",
+   "points": 43,
+   "firsts": 0,
+   "median": 20.5,
+   "places": [
+    18,
+    23,
+    24,
+    8
+   ]
+  },
+  {
+   "id": "detroit",
+   "points": 43,
+   "firsts": 0,
+   "median": 21.5,
+   "places": [
+    27,
+    24,
+    3,
+    19
+   ]
+  },
+  {
+   "id": "buffalo",
+   "points": 41,
+   "firsts": 0,
+   "median": 18.0,
+   "places": [
+    16,
+    20,
+    26,
+    13
+   ]
+  },
+  {
+   "id": "philadelphia",
+   "points": 38,
+   "firsts": 0,
+   "median": 22.0,
+   "places": [
+    28,
+    28,
+    6,
+    16
+   ]
+  },
+  {
+   "id": "baltimore",
+   "points": 37,
+   "firsts": 0,
+   "median": 21.5,
+   "places": [
+    24,
+    19,
+    12,
+    24
+   ]
+  },
+  {
+   "id": "los_angeles",
+   "points": 31,
+   "firsts": 0,
+   "median": 21.0,
+   "places": [
+    22,
+    27,
+    16,
+    20
+   ]
+  },
+  {
+   "id": "arizona",
+   "points": 30,
+   "firsts": 0,
+   "median": 22.0,
+   "places": [
+    26,
+    18,
+    14,
+    28
+   ]
+  },
+  {
+   "id": "houston",
+   "points": 21,
+   "firsts": 0,
+   "median": 25.0,
+   "places": [
+    25,
+    25,
+    20,
+    25
+   ]
+  }
+ ],
+ "points_photo": [
+  {
+   "id": "kansas_city",
+   "points": 109,
+   "firsts": 2,
+   "median": 1.5,
+   "places": [
+    1,
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "id": "miami",
+   "points": 99,
+   "firsts": 0,
+   "median": 4.5,
+   "places": [
+    4,
+    6,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "dallas",
+   "points": 89,
+   "firsts": 0,
+   "median": 6.0,
+   "places": [
+    2,
+    5,
+    13,
+    7
+   ]
+  },
+  {
+   "id": "las_vegas",
+   "points": 87,
+   "firsts": 0,
+   "median": 6.5,
+   "places": [
+    5,
+    11,
+    5,
+    8
+   ]
+  },
+  {
+   "id": "indianapolis",
+   "points": 86,
+   "firsts": 0,
+   "median": 6.5,
+   "places": [
+    3,
+    14,
+    9,
+    4
+   ]
+  },
+  {
+   "id": "new_orleans",
+   "points": 86,
+   "firsts": 0,
+   "median": 6.5,
+   "places": [
+    13,
+    7,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "tennessee",
+   "points": 86,
+   "firsts": 0,
+   "median": 8.0,
+   "places": [
+    12,
+    9,
+    7,
+    2
+   ]
+  },
+  {
+   "id": "washington",
+   "points": 81,
+   "firsts": 1,
+   "median": 8.0,
+   "places": [
+    18,
+    4,
+    1,
+    12
+   ]
+  },
+  {
+   "id": "pittsburgh",
+   "points": 80,
+   "firsts": 0,
+   "median": 4.5,
+   "places": [
+    6,
+    3,
+    24,
+    3
+   ]
+  },
+  {
+   "id": "buffalo",
+   "points": 66,
+   "firsts": 0,
+   "median": 13.5,
+   "places": [
+    7,
+    16,
+    12,
+    15
+   ]
+  },
+  {
+   "id": "atlanta",
+   "points": 57,
+   "firsts": 1,
+   "median": 18.5,
+   "places": [
+    20,
+    1,
+    17,
+    21
+   ]
+  },
+  {
+   "id": "cincinnati",
+   "points": 57,
+   "firsts": 0,
+   "median": 13.5,
+   "places": [
+    10,
+    17,
+    6,
+    26
+   ]
+  },
+  {
+   "id": "denver",
+   "points": 57,
+   "firsts": 0,
+   "median": 14.0,
+   "places": [
+    14,
+    13,
+    14,
+    18
+   ]
+  },
+  {
+   "id": "seattle",
+   "points": 57,
+   "firsts": 0,
+   "median": 14.5,
+   "places": [
+    8,
+    22,
+    10,
+    19
+   ]
+  },
+  {
+   "id": "jacksonville",
+   "points": 54,
+   "firsts": 0,
+   "median": 15.5,
+   "places": [
+    22,
+    20,
+    11,
+    9
+   ]
+  },
+  {
+   "id": "new_england",
+   "points": 49,
+   "firsts": 0,
+   "median": 14.5,
+   "places": [
+    16,
+    12,
+    26,
+    13
+   ]
+  },
+  {
+   "id": "san_francisco",
+   "points": 49,
+   "firsts": 0,
+   "median": 14.5,
+   "places": [
+    15,
+    10,
+    28,
+    14
+   ]
+  },
+  {
+   "id": "minnesota",
+   "points": 49,
+   "firsts": 0,
+   "median": 18.0,
+   "places": [
+    19,
+    8,
+    23,
+    17
+   ]
+  },
+  {
+   "id": "carolina",
+   "points": 48,
+   "firsts": 0,
+   "median": 17.0,
+   "places": [
+    9,
+    25,
+    18,
+    16
+   ]
+  },
+  {
+   "id": "cleveland",
+   "points": 44,
+   "firsts": 0,
+   "median": 18.5,
+   "places": [
+    11,
+    18,
+    19,
+    24
+   ]
+  },
+  {
+   "id": "houston",
+   "points": 44,
+   "firsts": 0,
+   "median": 20.0,
+   "places": [
+    21,
+    19,
+    21,
+    11
+   ]
+  },
+  {
+   "id": "tampa_bay",
+   "points": 39,
+   "firsts": 0,
+   "median": 20.0,
+   "places": [
+    17,
+    23,
+    27,
+    10
+   ]
+  },
+  {
+   "id": "chicago",
+   "points": 33,
+   "firsts": 0,
+   "median": 24.5,
+   "places": [
+    24,
+    26,
+    8,
+    25
+   ]
+  },
+  {
+   "id": "philadelphia",
+   "points": 29,
+   "firsts": 0,
+   "median": 21.5,
+   "places": [
+    23,
+    28,
+    16,
+    20
+   ]
+  },
+  {
+   "id": "baltimore",
+   "points": 28,
+   "firsts": 0,
+   "median": 23.0,
+   "places": [
+    27,
+    24,
+    15,
+    22
+   ]
+  },
+  {
+   "id": "arizona",
+   "points": 25,
+   "firsts": 0,
+   "median": 24.0,
+   "places": [
+    28,
+    15,
+    25,
+    23
+   ]
+  },
+  {
+   "id": "los_angeles",
+   "points": 20,
+   "firsts": 0,
+   "median": 24.0,
+   "places": [
+    26,
+    21,
+    22,
+    27
+   ]
+  },
+  {
+   "id": "detroit",
+   "points": 16,
+   "firsts": 0,
+   "median": 26.0,
+   "places": [
+    25,
+    27,
+    20,
+    28
+   ]
+  }
+ ]
+}

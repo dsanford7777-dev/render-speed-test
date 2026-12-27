@@ -1,0 +1,59 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 1,
+ "question": "blind",
+ "prompt_sha256": "50d6bfe4afd13cbdd58e76732d72d490cf17593ac4c3937838e260918de91676",
+ "asked_at": "2026-12-24T00:24:26Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"semifinal_1\":{\"winner\":\"Team C\",\"winner_points\":34,\"loser_points\":27,\"why\":\"C's rushing volume and turnover edge blunt A's passing before the shootout swings.\"},\"semifinal_2\":{\"winner\":\"Team D\",\"winner_points\":24,\"loser_points\":16,\"why\":\"D's era-best defense and four forced turnovers a game smother B's softer-schedule scoring.\"},\"final\":{\"winner\":\"Team C\",\"winner_points\":23,\"loser_points\":14,\"why\":\"C's greater scoring margin and championship blowouts outlast D's shutdown defense.\"},\"champion\":\"Team C\",\"how_sure\":46,\"hardest_call\":\"Picking C over A was least sure, because A's passing volume and tougher playoff slate could flip a neutral-field game.\",\"what_mattered_most\":\"I weighed scoring and defensive margins against each season's national average, then the quality of the best wins.\",\"summary\":\"Team C's relentless rush and defense outlast Team A, then grind past Team D's stingy stop unit to take the title.\"}",
+ "parsed": {
+  "semifinal_1": {
+   "winner": "Team C",
+   "winner_points": 34,
+   "loser_points": 27,
+   "why": "C's rushing volume and turnover edge blunt A's passing before the shootout swings."
+  },
+  "semifinal_2": {
+   "winner": "Team D",
+   "winner_points": 24,
+   "loser_points": 16,
+   "why": "D's era-best defense and four forced turnovers a game smother B's softer-schedule scoring."
+  },
+  "final": {
+   "winner": "Team C",
+   "winner_points": 23,
+   "loser_points": 14,
+   "why": "C's greater scoring margin and championship blowouts outlast D's shutdown defense."
+  },
+  "champion": "Team C",
+  "how_sure": 46,
+  "hardest_call": "Picking C over A was least sure, because A's passing volume and tougher playoff slate could flip a neutral-field game.",
+  "what_mattered_most": "I weighed scoring and defensive margins against each season's national average, then the quality of the best wins.",
+  "summary": "Team C's relentless rush and defense outlast Team A, then grind past Team D's stingy stop unit to take the title."
+ },
+ "input_tokens": 3516,
+ "output_tokens": 2288,
+ "usd": 0.0076,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 2295,
+   "input_tokens": 3516
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 5804,
+  "output_tokens": 2288,
+  "cost_in_usd_ticks": 190320000,
+  "input_tokens": 3516,
+  "output_tokens_details": {
+   "reasoning_tokens": 2041
+  }
+ },
+ "seconds": 32.0
+}

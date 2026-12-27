@@ -1,0 +1,123 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 2,
+ "prompt_sha256": "df3fa0d5e061107b01e8ff204bdc1ae74470910ba4a1cccf79724b1f9623e815",
+ "asked_at": "2026-12-27T17:53:42Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"games\": [\n    {\n      \"game\": \"R1-8v9\",\n      \"winner\": \"BYU\",\n      \"loser\": \"Indiana\",\n      \"score\": \"27-24\",\n      \"confidence\": 54,\n      \"why\": \"BYU's home-field advantage in Provo and earlier win over Notre Dame give them a slight edge.\"\n    },\n    {\n      \"game\": \"R1-6v11\",\n      \"winner\": \"Tennessee\",\n      \"loser\": \"Iowa\",\n      \"score\": \"24-14\",\n      \"confidence\": 68,\n      \"why\": \"Tennessee's elite defense and home crowd in Knoxville will stifle Iowa's offense.\"\n    },\n    {\n      \"game\": \"R1-5v12\",\n      \"winner\": \"Texas\",\n      \"loser\": \"USC\",\n      \"score\": \"31-20\",\n      \"confidence\": 74,\n      \"why\": \"Texas is battle-tested in the SEC and too strong at home for USC.\"\n    },\n    {\n      \"game\": \"R1-7v10\",\n      \"winner\": \"Miami\",\n      \"loser\": \"Texas Tech\",\n      \"score\": \"38-31\",\n      \"confidence\": 64,\n      \"why\": \"Miami's high-powered offense and superior defense prevail at home in a shootout.\"\n    },\n    {\n      \"game\": \"QF-FIESTA\",\n      \"winner\": \"Utah\",\n      \"loser\": \"Miami\",\n      \"score\": \"34-30\",\n      \"confidence\": 60,\n      \"why\": \"Undefeated Utah's balanced attack and Big 12 championship poise overcome Miami's explosive offense.\"\n    },\n    {\n      \"game\": \"QF-COTTON\",\n      \"winner\": \"Notre Dame\",\n      \"loser\": \"Tennessee\",\n      \"score\": \"27-20\",\n      \"confidence\": 62,\n      \"why\": \"Notre Dame's higher-scoring offense breaks through against Tennessee's tough defense.\"\n    },\n    {\n      \"game\": \"QF-PEACH\",\n      \"winner\": \"Georgia\",\n      \"loser\": \"BYU\",\n      \"score\": \"38-17\",\n      \"confidence\": 85,\n      \"why\": \"Georgia dominates on both sides of the ball in front of a favorable Atlanta crowd.\"\n    },\n    {\n      \"game\": \"QF-ROSE\",\n      \"winner\": \"Wake Forest\",\n      \"loser\": \"Texas\",\n      \"score\": \"31-28\",\n      \"confidence\": 55,\n      \"why\": \"Wake Forest's 42.6 points-per-game offense edges out Texas in a tight Rose Bowl.\"\n    },\n    {\n      \"game\": \"SF-ORANGE\",\n      \"winner\": \"Georgia\",\n      \"loser\": \"Wake Forest\",\n      \"score\": \"34-20\",\n      \"confidence\": 75,\n      \"why\": \"Georgia's elite SEC-tested defense slows down Wake Forest's high-flying attack.\"\n    },\n    {\n      \"game\": \"SF-SUGAR\",\n      \"winner\": \"Notre Dame\",\n      \"loser\": \"Utah\",\n      \"score\": \"27-24\",\n      \"confidence\": 55,\n      \"why\": \"Notre Dame's stingier defense makes the difference against undefeated Utah.\"\n    },\n    {\n      \"game\": \"FINAL\",\n      \"winner\": \"Georgia\",\n      \"loser\": \"Notre Dame\",\n      \"score\": \"28-20\",\n      \"confidence\": 65,\n      \"why\": \"Georgia's dominant late-season form and superior SEC strength of schedule carry them to the title.\"\n    }\n  ],\n  \"champion\": \"Georgia\",\n  \"champion_why\": \"Georgia leads the nation with a +379 point differential, won the SEC Championship decisively, and has the most dominant defense in the field.\",\n  \"biggest_upset\": \"I picked no upsets, as the higher seed won every matchup.\",\n  \"toughest_call\": {\n    \"game\": \"R1-8v9\",\n    \"why\": \"Big Ten champion Indiana and home-standing BYU are evenly matched, making Provo a coin-flip.\"\n  },\n  \"summary\": \"Chalk holds all the way to Las Vegas, where top-seeded Georgia caps a dominant postseason by defeating Notre Dame for the national championship.\"\n}",
+ "parsed": {
+  "games": [
+   {
+    "game": "R1-8v9",
+    "winner": "BYU",
+    "loser": "Indiana",
+    "score": "27-24",
+    "confidence": 54,
+    "why": "BYU's home-field advantage in Provo and earlier win over Notre Dame give them a slight edge."
+   },
+   {
+    "game": "R1-6v11",
+    "winner": "Tennessee",
+    "loser": "Iowa",
+    "score": "24-14",
+    "confidence": 68,
+    "why": "Tennessee's elite defense and home crowd in Knoxville will stifle Iowa's offense."
+   },
+   {
+    "game": "R1-5v12",
+    "winner": "Texas",
+    "loser": "USC",
+    "score": "31-20",
+    "confidence": 74,
+    "why": "Texas is battle-tested in the SEC and too strong at home for USC."
+   },
+   {
+    "game": "R1-7v10",
+    "winner": "Miami",
+    "loser": "Texas Tech",
+    "score": "38-31",
+    "confidence": 64,
+    "why": "Miami's high-powered offense and superior defense prevail at home in a shootout."
+   },
+   {
+    "game": "QF-FIESTA",
+    "winner": "Utah",
+    "loser": "Miami",
+    "score": "34-30",
+    "confidence": 60,
+    "why": "Undefeated Utah's balanced attack and Big 12 championship poise overcome Miami's explosive offense."
+   },
+   {
+    "game": "QF-COTTON",
+    "winner": "Notre Dame",
+    "loser": "Tennessee",
+    "score": "27-20",
+    "confidence": 62,
+    "why": "Notre Dame's higher-scoring offense breaks through against Tennessee's tough defense."
+   },
+   {
+    "game": "QF-PEACH",
+    "winner": "Georgia",
+    "loser": "BYU",
+    "score": "38-17",
+    "confidence": 85,
+    "why": "Georgia dominates on both sides of the ball in front of a favorable Atlanta crowd."
+   },
+   {
+    "game": "QF-ROSE",
+    "winner": "Wake Forest",
+    "loser": "Texas",
+    "score": "31-28",
+    "confidence": 55,
+    "why": "Wake Forest's 42.6 points-per-game offense edges out Texas in a tight Rose Bowl."
+   },
+   {
+    "game": "SF-ORANGE",
+    "winner": "Georgia",
+    "loser": "Wake Forest",
+    "score": "34-20",
+    "confidence": 75,
+    "why": "Georgia's elite SEC-tested defense slows down Wake Forest's high-flying attack."
+   },
+   {
+    "game": "SF-SUGAR",
+    "winner": "Notre Dame",
+    "loser": "Utah",
+    "score": "27-24",
+    "confidence": 55,
+    "why": "Notre Dame's stingier defense makes the difference against undefeated Utah."
+   },
+   {
+    "game": "FINAL",
+    "winner": "Georgia",
+    "loser": "Notre Dame",
+    "score": "28-20",
+    "confidence": 65,
+    "why": "Georgia's dominant late-season form and superior SEC strength of schedule carry them to the title."
+   }
+  ],
+  "champion": "Georgia",
+  "champion_why": "Georgia leads the nation with a +379 point differential, won the SEC Championship decisively, and has the most dominant defense in the field.",
+  "biggest_upset": "I picked no upsets, as the higher seed won every matchup.",
+  "toughest_call": {
+   "game": "R1-8v9",
+   "why": "Big Ten champion Indiana and home-standing BYU are evenly matched, making Provo a coin-flip."
+  },
+  "summary": "Chalk holds all the way to Las Vegas, where top-seeded Georgia caps a dominant postseason by defeating Notre Dame for the national championship."
+ },
+ "input_tokens": 44749,
+ "output_tokens": 3830,
+ "usd": 0.03835,
+ "raw_usage": {
+  "completion_tokens": 3830,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2787
+  },
+  "prompt_tokens": 44749,
+  "total_tokens": 48579
+ },
+ "seconds": 23.1
+}

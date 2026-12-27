@@ -53,7 +53,7 @@ const B = (g: string) => STORY.SHOTS.find((x) => x.g === g)!.b;
 const Af = (g: string) => STORY.SHOTS.find((x) => x.g === g)!.a;
 const RED = "#d2262a", CARD_AT = TOTAL - 104;
 export const ITEMS = (): Item[] => ([
-  { key: "four", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: 3, f1: B("desk0"), y: 18.6 },
+  { key: "four", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: 3, f1: B("desk0"), y: 33.5 },
   { key: "x-mid", kind: "pill", text: "MIAMI UP 3", sub: "Grok coaching", f0: Af("mid") + 4, f1: B("mid"), y: 24.5, size: 80 },
   { key: "s-stop", kind: "stamp", text: "STOPPED", f0: W(1, "stopped"), f1: B("q65"), y: 24, rot: -3, bg: RED, fg: "#ffffff", size: 130 },
   { key: "x-utd", kind: "pill", text: "UTAH TOUCHDOWN", sub: "37-33", f0: Af("utd") + 4, f1: B("utd"), y: 24.5, size: 76 },

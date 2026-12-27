@@ -1,0 +1,129 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 2,
+ "prompt_sha256": "df3fa0d5e061107b01e8ff204bdc1ae74470910ba4a1cccf79724b1f9623e815",
+ "asked_at": "2026-12-27T17:53:39Z",
+ "answered": true,
+ "valid": false,
+ "problems": [
+  "R1-6v11: the score '20-23' is not <winner's points>-<loser's points>"
+ ],
+ "reply": "{\"biggest_upset\":\"Iowa's road win over Tennessee is the biggest upset, as the 11 seed beats the 6 seed.\",\"champion\":\"Georgia\",\"champion_why\":\"Georgia's dominant scoring margin and strong record against ranked opponents make it my pick to win the title.\",\"games\":[{\"confidence\":57,\"game\":\"R1-8v9\",\"loser\":\"Indiana\",\"score\":\"27-24\",\"why\":\"BYU is at home and has a direct win over Notre Dame; Indiana's championship form makes this close.\" ,\"winner\":\"BYU\"},{\"confidence\":51,\"game\":\"R1-6v11\",\"loser\":\"Tennessee\",\"score\":\"20-23\",\"why\":\"Iowa's defense allowed only 141 points all season; Tennessee has the stronger schedule, so this is a narrow call.\",\"winner\":\"Iowa\"},{\"confidence\":56,\"game\":\"R1-5v12\",\"loser\":\"USC\",\"score\":\"31-24\",\"why\":\"Texas has a better record and strong wins, while USC's losses include Indiana and Wisconsin.\" ,\"winner\":\"Texas\"},{\"confidence\":54,\"game\":\"R1-7v10\",\"loser\":\"Texas Tech\",\"score\":\"34-31\",\"why\":\"Miami's scoring and unbeaten conference record edge Texas Tech, though Tech's 11 wins and close Utah loss keep it tight.\",\"winner\":\"Miami\"},{\"confidence\":67,\"game\":\"QF-FIESTA\",\"loser\":\"Miami\",\"score\":\"31-24\",\"why\":\"Utah is unbeaten, won the Big 12 title, and already beat Texas Tech; Miami lost its title game.\",\"winner\":\"Utah\"},{\"confidence\":58,\"game\":\"QF-COTTON\",\"loser\":\"Iowa\",\"score\":\"27-20\",\"why\":\"Notre Dame's 11-1 record and season-long scoring margin outweigh Iowa's defensive strength.\",\"winner\":\"Notre Dame\"},{\"confidence\":76,\"game\":\"QF-PEACH\",\"loser\":\"BYU\",\"score\":\"38-24\",\"why\":\"Georgia has a dominant point differential, a conference title, and a much deeper set of wins over strong opponents.\",\"winner\":\"Georgia\"},{\"confidence\":52,\"game\":\"QF-ROSE\",\"loser\":\"Texas\",\"score\":\"28-27\",\"why\":\"Wake Forest's 12-1 record and high-powered scoring narrowly overcome Texas's stronger SEC slate.\",\"winner\":\"Wake Forest\"},{\"confidence\":58,\"game\":\"SF-ORANGE\",\"loser\":\"Wake Forest\",\"score\":\"31-24\",\"why\":\"Georgia already beat Wake Forest's conference rival Miami and brings the stronger defensive record and top seed.\",\"winner\":\"Georgia\"},{\"confidence\":54,\"game\":\"SF-SUGAR\",\"loser\":\"Notre Dame\",\"score\":\"27-24\",\"why\":\"Utah's undefeated season and conference championship give it a slight edge over Notre Dame's excellent résumé.\",\"winner\":\"Utah\"},{\"confidence\":55,\"game\":\"FINAL\",\"loser\":\"Utah\",\"score\":\"31-27\",\"why\":\"Georgia's schedule includes more top-ranked opponents, and its season-ending win over Texas supports a narrow title pick.\",\"winner\":\"Georgia\"}],\"summary\":\"Georgia rides a dominant season through a tight final against undefeated Utah to claim the 2026-27 championship.\",\"toughest_call\":{\"game\":\"R1-6v11\",\"why\":\"Iowa's elite points-allowed figure faces Tennessee's stronger résumé and home advantage, making the upset plausible.\"}}",
+ "parsed": {
+  "biggest_upset": "Iowa's road win over Tennessee is the biggest upset, as the 11 seed beats the 6 seed.",
+  "champion": "Georgia",
+  "champion_why": "Georgia's dominant scoring margin and strong record against ranked opponents make it my pick to win the title.",
+  "games": [
+   {
+    "confidence": 57,
+    "game": "R1-8v9",
+    "loser": "Indiana",
+    "score": "27-24",
+    "why": "BYU is at home and has a direct win over Notre Dame; Indiana's championship form makes this close.",
+    "winner": "BYU"
+   },
+   {
+    "confidence": 51,
+    "game": "R1-6v11",
+    "loser": "Tennessee",
+    "score": "20-23",
+    "why": "Iowa's defense allowed only 141 points all season; Tennessee has the stronger schedule, so this is a narrow call.",
+    "winner": "Iowa"
+   },
+   {
+    "confidence": 56,
+    "game": "R1-5v12",
+    "loser": "USC",
+    "score": "31-24",
+    "why": "Texas has a better record and strong wins, while USC's losses include Indiana and Wisconsin.",
+    "winner": "Texas"
+   },
+   {
+    "confidence": 54,
+    "game": "R1-7v10",
+    "loser": "Texas Tech",
+    "score": "34-31",
+    "why": "Miami's scoring and unbeaten conference record edge Texas Tech, though Tech's 11 wins and close Utah loss keep it tight.",
+    "winner": "Miami"
+   },
+   {
+    "confidence": 67,
+    "game": "QF-FIESTA",
+    "loser": "Miami",
+    "score": "31-24",
+    "why": "Utah is unbeaten, won the Big 12 title, and already beat Texas Tech; Miami lost its title game.",
+    "winner": "Utah"
+   },
+   {
+    "confidence": 58,
+    "game": "QF-COTTON",
+    "loser": "Iowa",
+    "score": "27-20",
+    "why": "Notre Dame's 11-1 record and season-long scoring margin outweigh Iowa's defensive strength.",
+    "winner": "Notre Dame"
+   },
+   {
+    "confidence": 76,
+    "game": "QF-PEACH",
+    "loser": "BYU",
+    "score": "38-24",
+    "why": "Georgia has a dominant point differential, a conference title, and a much deeper set of wins over strong opponents.",
+    "winner": "Georgia"
+   },
+   {
+    "confidence": 52,
+    "game": "QF-ROSE",
+    "loser": "Texas",
+    "score": "28-27",
+    "why": "Wake Forest's 12-1 record and high-powered scoring narrowly overcome Texas's stronger SEC slate.",
+    "winner": "Wake Forest"
+   },
+   {
+    "confidence": 58,
+    "game": "SF-ORANGE",
+    "loser": "Wake Forest",
+    "score": "31-24",
+    "why": "Georgia already beat Wake Forest's conference rival Miami and brings the stronger defensive record and top seed.",
+    "winner": "Georgia"
+   },
+   {
+    "confidence": 54,
+    "game": "SF-SUGAR",
+    "loser": "Notre Dame",
+    "score": "27-24",
+    "why": "Utah's undefeated season and conference championship give it a slight edge over Notre Dame's excellent résumé.",
+    "winner": "Utah"
+   },
+   {
+    "confidence": 55,
+    "game": "FINAL",
+    "loser": "Utah",
+    "score": "31-27",
+    "why": "Georgia's schedule includes more top-ranked opponents, and its season-ending win over Texas supports a narrow title pick.",
+    "winner": "Georgia"
+   }
+  ],
+  "summary": "Georgia rides a dominant season through a tight final against undefeated Utah to claim the 2026-27 championship.",
+  "toughest_call": {
+   "game": "R1-6v11",
+   "why": "Iowa's elite points-allowed figure faces Tennessee's stronger résumé and home advantage, making the upset plausible."
+  }
+ },
+ "input_tokens": 136681,
+ "output_tokens": 702,
+ "usd": 0.0031,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 136678
+  },
+  "total_tokens": 137383,
+  "output_tokens": 702,
+  "input_tokens": 136681,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "seconds": 17.6
+}

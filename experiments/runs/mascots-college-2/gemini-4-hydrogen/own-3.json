@@ -1,0 +1,206 @@
+{
+ "round": "own",
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 3,
+ "prompt": "Below are a scoring rulebook and a list of college football mascots. Score every mascot using only this rulebook, exactly as written. Judge the mascot, not the team.\nReply with ONE JSON object and nothing else. \"scores\" holds the four category scores (whole numbers, 0 to 10) in the rulebook's order:\n{\"scores\": [{\"id\": \"...\", \"scores\": [a, b, c, d], \"why\": \"<at most 15 words>\"}, ... one entry for every id on the list, dumbest first], \"number_one_case\": \"<two sentences>\", \"case_against\": \"<one sentence: the best argument against your number one>\"}\n\nRULEBOOK\n1. Intimidation Failure: This measures how poorly the mascot's core concept inspires fear, respect, or competitive intensity.\n   0-3: 0-3: Clearly fierce, powerful, or imposing in a way that naturally fits an athletic rivalry.\n   4-6: 4-6: Mildly awkward or only intimidating in very specific, unlikely contexts.\n   7-10: 7-10: Completely harmless, silly, or actively pathetic as a symbol of athletic dominance.\n2. Conceptual Absurdity: This evaluates how nonsensical, arbitrary, or bizarre the mascot's premise is.\n   0-3: 0-3: A straightforward, logical, and easily understood creature, object, or figure.\n   4-6: 4-6: Slightly odd or requiring a brief explanation to understand why it exists.\n   7-10: 7-10: Utterly baffling, contradictory, or seemingly chosen at random with no coherent logic.\n3. Costume Ridiculousness: This assesses how foolish, awkward, or unintentionally comical the mascot looks in its visual form.\n   0-3: 0-3: Sleek, well-proportioned, and visually cohesive without looking goofy.\n   4-6: 4-6: Somewhat clunky, dated, or mildly comical in its proportions or facial expression.\n   7-10: 7-10: Grotesquely disproportionate, poorly constructed, or hilariously inept in appearance.\n4. Action Incompetence: This scores how useless or counterproductive the mascot would be if it actually tried to play football.\n   0-3: 0-3: Physically capable, agile, or strong enough to plausibly contribute on the field.\n   4-6: 4-6: Limited by its anatomy or nature, able to perform only basic athletic tasks poorly.\n   7-10: 7-10: Completely immobile, fragile, or lacking any physical traits useful for sport.\n\nMASCOTS (id: team, nickname; mascot; description)\n[toledo] Toledo Rockets; Rocky and Rocksy; A male and a female rocket character in padded suits, boots and rocket-shaped helmets with large visors.\n[ohio_state] Ohio State Buckeyes; Brutus Buckeye; A person with a buckeye nut for a head, wearing a striped shirt and a cap. The buckeye is Ohio's state tree.\n[syracuse] Syracuse Orange; Otto the Orange; A round orange, the fruit, with a face, legs, arms and a blue hat.\n[purdue] Purdue Boilermakers; Purdue Pete; A railroad boilermaker with a hard plastic human head, a hard hat and a hammer.\n[tulane] Tulane Green Wave; Riptide; A pelican. The team is called the Green Wave.\n[western_kentucky] Western Kentucky Hilltoppers; Big Red; A large, round red furry blob with a wide mouth and big eyes. It is not a specific animal.\n[indiana] Indiana Hoosiers; Hoosier the Bison; A bison. The mascot was dropped in the 1960s and has been brought back.\n[wake_forest] Wake Forest Demon Deacons; The Demon Deacon; An elderly church deacon in a top hat, a bow tie and tails.\n[virginia_tech] Virginia Tech Hokies; The HokieBird; A maroon and orange bird that developed from a turkey. Hokie began as a word in a school cheer.\n[akron] Akron Zips; Zippy; A kangaroo. The nickname Zips comes from Zippers, a rubber overshoe once made in Akron.\n[iowa_state] Iowa State Cyclones; Cy; A cardinal bird. The team is called the Cyclones.\n[stanford] Stanford Cardinal; The Stanford Tree; A tree with eyes and a mouth, a member of the marching band. The costume is redesigned by a new student. Stanford has no official mascot.\n",
+ "prompt_sha256": "8553c8018d665e4855813fc8d141a949cc80208d1512c7688c95d64f45fd302b",
+ "rulebook_of": "gemini-4-hydrogen",
+ "photos": 0,
+ "asks": [
+  {
+   "asked_at": "2026-12-23T19:47:00Z",
+   "problems": [],
+   "reply": "{\n  \"scores\": [\n    {\n      \"id\": \"stanford\",\n      \"scores\": [9, 9, 10, 10],\n      \"why\": \"A student-redesigned band tree for a color nickname is utterly baffling and immobile.\"\n    },\n    {\n      \"id\": \"syracuse\",\n      \"scores\": [9, 7, 8, 9],\n      \"why\": \"A giant round citrus fruit with a hat is harmless, goofy, and unathletic.\"\n    },\n    {\n      \"id\": \"western_kentucky\",\n      \"scores\": [8, 9, 8, 7],\n      \"why\": \"An undefined red furry blob has no connection to Hilltoppers or football.\"\n    },\n    {\n      \"id\": \"ohio_state\",\n      \"scores\": [8, 6, 7, 6],\n      \"why\": \"A person with a giant nut for a head looks comical and fragile.\"\n    },\n    {\n      \"id\": \"virginia_tech\",\n      \"scores\": [7, 8, 6, 6],\n      \"why\": \"A maroon-and-orange turkey-like bird born from a cheer word is absurd.\"\n    },\n    {\n      \"id\": \"tulane\",\n      \"scores\": [6, 8, 5, 6],\n      \"why\": \"Using a pelican to represent a Green Wave makes very little sense.\"\n    },\n    {\n      \"id\": \"wake_forest\",\n      \"scores\": [6, 6, 5, 7],\n      \"why\": \"An elderly deacon in formal wear is contradictory and unfit for football.\"\n    },\n    {\n      \"id\": \"iowa_state\",\n      \"scores\": [6, 8, 5, 5],\n      \"why\": \"A cardinal bird representing the Cyclones is conceptually disconnected and mildly goofy.\"\n    },\n    {\n      \"id\": \"akron\",\n      \"scores\": [6, 7, 5, 3],\n      \"why\": \"A kangaroo named after rubber overshoes is bizarre, though physically agile.\"\n    },\n    {\n      \"id\": \"toledo\",\n      \"scores\": [4, 3, 5, 4],\n      \"why\": \"Rocket-helmeted characters fit the nickname well, despite clunky padded suits.\"\n    },\n    {\n      \"id\": \"purdue\",\n      \"scores\": [3, 2, 6, 3],\n      \"why\": \"A hammer-wielding boilermaker is logical and tough, though the plastic head is eerie.\"\n    },\n    {\n      \"id\": \"indiana\",\n      \"scores\": [1, 2, 3, 1],\n      \"why\": \"A powerful, imposing bison is a classic, fierce, and physically dominant mascot.\"\n    }\n  ],\n  \"number_one_case\": \"The Stanford Tree is a completely immobile, harmless plant representing a school whose nickname is a color and which officially has no mascot. Its homemade, student-redesigned band costume looks hilariously inept and would be utterly useless on a football field.\",\n  \"case_against\": \"Its intentionally chaotic, student-driven absurdity is a self-aware tradition that arguably makes it more memorable than generic animal mascots.\"\n}",
+   "input_tokens": 1037,
+   "output_tokens": 2272,
+   "usd": 0.00745,
+   "raw_usage": {
+    "completion_tokens": 2272,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1513
+    },
+    "prompt_tokens": 1037,
+    "total_tokens": 3309
+   },
+   "seconds": 13.8
+  }
+ ],
+ "parsed": {
+  "scores": [
+   {
+    "id": "stanford",
+    "scores": [
+     9,
+     9,
+     10,
+     10
+    ],
+    "why": "A student-redesigned band tree for a color nickname is utterly baffling and immobile."
+   },
+   {
+    "id": "syracuse",
+    "scores": [
+     9,
+     7,
+     8,
+     9
+    ],
+    "why": "A giant round citrus fruit with a hat is harmless, goofy, and unathletic."
+   },
+   {
+    "id": "western_kentucky",
+    "scores": [
+     8,
+     9,
+     8,
+     7
+    ],
+    "why": "An undefined red furry blob has no connection to Hilltoppers or football."
+   },
+   {
+    "id": "ohio_state",
+    "scores": [
+     8,
+     6,
+     7,
+     6
+    ],
+    "why": "A person with a giant nut for a head looks comical and fragile."
+   },
+   {
+    "id": "virginia_tech",
+    "scores": [
+     7,
+     8,
+     6,
+     6
+    ],
+    "why": "A maroon-and-orange turkey-like bird born from a cheer word is absurd."
+   },
+   {
+    "id": "tulane",
+    "scores": [
+     6,
+     8,
+     5,
+     6
+    ],
+    "why": "Using a pelican to represent a Green Wave makes very little sense."
+   },
+   {
+    "id": "wake_forest",
+    "scores": [
+     6,
+     6,
+     5,
+     7
+    ],
+    "why": "An elderly deacon in formal wear is contradictory and unfit for football."
+   },
+   {
+    "id": "iowa_state",
+    "scores": [
+     6,
+     8,
+     5,
+     5
+    ],
+    "why": "A cardinal bird representing the Cyclones is conceptually disconnected and mildly goofy."
+   },
+   {
+    "id": "akron",
+    "scores": [
+     6,
+     7,
+     5,
+     3
+    ],
+    "why": "A kangaroo named after rubber overshoes is bizarre, though physically agile."
+   },
+   {
+    "id": "toledo",
+    "scores": [
+     4,
+     3,
+     5,
+     4
+    ],
+    "why": "Rocket-helmeted characters fit the nickname well, despite clunky padded suits."
+   },
+   {
+    "id": "purdue",
+    "scores": [
+     3,
+     2,
+     6,
+     3
+    ],
+    "why": "A hammer-wielding boilermaker is logical and tough, though the plastic head is eerie."
+   },
+   {
+    "id": "indiana",
+    "scores": [
+     1,
+     2,
+     3,
+     1
+    ],
+    "why": "A powerful, imposing bison is a classic, fierce, and physically dominant mascot."
+   }
+  ],
+  "number_one_case": "The Stanford Tree is a completely immobile, harmless plant representing a school whose nickname is a color and which officially has no mascot. Its homemade, student-redesigned band costume looks hilariously inept and would be utterly useless on a football field.",
+  "case_against": "Its intentionally chaotic, student-driven absurdity is a self-aware tradition that arguably makes it more memorable than generic animal mascots."
+ },
+ "valid": true,
+ "ranking": [
+  [
+   "stanford",
+   38
+  ],
+  [
+   "syracuse",
+   33
+  ],
+  [
+   "western_kentucky",
+   32
+  ],
+  [
+   "ohio_state",
+   27
+  ],
+  [
+   "virginia_tech",
+   27
+  ],
+  [
+   "tulane",
+   25
+  ],
+  [
+   "wake_forest",
+   24
+  ],
+  [
+   "iowa_state",
+   24
+  ],
+  [
+   "akron",
+   21
+  ],
+  [
+   "toledo",
+   16
+  ],
+  [
+   "purdue",
+   14
+  ],
+  [
+   "indiana",
+   7
+  ]
+ ]
+}

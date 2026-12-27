@@ -1,0 +1,131 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 1,
+ "prompt_sha256": "eb395ad1204c713d745f0e362d2c9027937239352ec7ce83802da09f724a132b",
+ "asked_at": "2026-12-27T17:49:47Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"biggest_upset\":\"Alabama over Texas is my biggest upset: Alabama is the 12 seed and Texas the 5, but Alabama's stronger scoring profile and Texas's three losses make the road win plausible.\",\"champion\":\"Georgia\",\"champion_why\":\"Georgia combines a 12-1 record, a dominant 549-170 scoring margin, and wins over Alabama and Texas with the bracket's clearest path.\",\"games\":[{\"confidence\":58,\"game\":\"R1-8v9\",\"loser\":\"Indiana\",\"score\":\"27-24\",\"why\":\"BYU hosts and has a quality Notre Dame win, while Indiana's title-game victory helps make this a close call.\" ,\"winner\":\"BYU\"},{\"confidence\":60,\"game\":\"R1-6v11\",\"loser\":\"Iowa\",\"score\":\"24-20\",\"why\":\"Tennessee has more scoring firepower and home field; Iowa's 343-141 points profile keeps the margin narrow.\",\"winner\":\"Tennessee\"},{\"confidence\":54,\"game\":\"R1-5v12\",\"loser\":\"Texas\",\"score\":\"27-24\",\"why\":\"Alabama's 428 points and two close losses to elite teams offset Texas's home field and head-to-head win over Tennessee.\",\"winner\":\"Alabama\"},{\"confidence\":57,\"game\":\"R1-7v10\",\"loser\":\"Miami\",\"score\":\"34-31\",\"why\":\"Texas Tech nearly beat unbeaten Utah and scores heavily; Miami's home field and strong record make it tight.\",\"winner\":\"Texas Tech\"},{\"confidence\":61,\"game\":\"QF-FIESTA\",\"loser\":\"Texas Tech\",\"score\":\"31-24\",\"why\":\"Utah is unbeaten, won the Big 12 title, and already beat Texas Tech, though Tech's offense can keep it competitive.\",\"winner\":\"Utah\"},{\"confidence\":68,\"game\":\"QF-COTTON\",\"loser\":\"Tennessee\",\"score\":\"31-20\",\"why\":\"Notre Dame has an 11-1 record and a 471-158 margin; Tennessee's two losses include a head-to-head defeat to Texas.\",\"winner\":\"Notre Dame\"},{\"confidence\":77,\"game\":\"QF-PEACH\",\"loser\":\"BYU\",\"score\":\"38-21\",\"why\":\"Georgia's 12-1 season and 549-170 margin stand well above BYU's profile, despite BYU's win over Notre Dame.\",\"winner\":\"Georgia\"},{\"confidence\":55,\"game\":\"QF-ROSE\",\"loser\":\"Alabama\",\"score\":\"27-24\",\"why\":\"Wake Forest has 12 wins and beat Miami twice; Alabama is capable, but has three losses and faces a formidable opponent.\",\"winner\":\"Wake Forest\"},{\"confidence\":63,\"game\":\"SF-ORANGE\",\"loser\":\"Wake Forest\",\"score\":\"31-24\",\"why\":\"Georgia's only loss was close, and its scoring margin is far stronger; Wake Forest's excellent record keeps this competitive.\",\"winner\":\"Georgia\"},{\"confidence\":56,\"game\":\"SF-SUGAR\",\"loser\":\"Notre Dame\",\"score\":\"27-24\",\"why\":\"Utah's unbeaten record and title-game win are persuasive; Notre Dame's elite scoring margin and BYU loss suggest danger.\",\"winner\":\"Utah\"},{\"confidence\":60,\"game\":\"FINAL\",\"loser\":\"Utah\",\"score\":\"30-27\",\"why\":\"Georgia's stronger scoring margin and wins over top SEC opposition narrowly edge unbeaten Utah in a close final.\",\"winner\":\"Georgia\"}],\"summary\":\"Georgia survives a tight bracket, including a championship-game upset over unbeaten Utah, to claim the playoff title.\",\"toughest_call\":{\"game\":\"R1-5v12\",\"why\":\"Texas beat Tennessee and has home field, but Alabama's scoring output and quality close losses make the upset credible.\"}}",
+ "parsed": {
+  "biggest_upset": "Alabama over Texas is my biggest upset: Alabama is the 12 seed and Texas the 5, but Alabama's stronger scoring profile and Texas's three losses make the road win plausible.",
+  "champion": "Georgia",
+  "champion_why": "Georgia combines a 12-1 record, a dominant 549-170 scoring margin, and wins over Alabama and Texas with the bracket's clearest path.",
+  "games": [
+   {
+    "confidence": 58,
+    "game": "R1-8v9",
+    "loser": "Indiana",
+    "score": "27-24",
+    "why": "BYU hosts and has a quality Notre Dame win, while Indiana's title-game victory helps make this a close call.",
+    "winner": "BYU"
+   },
+   {
+    "confidence": 60,
+    "game": "R1-6v11",
+    "loser": "Iowa",
+    "score": "24-20",
+    "why": "Tennessee has more scoring firepower and home field; Iowa's 343-141 points profile keeps the margin narrow.",
+    "winner": "Tennessee"
+   },
+   {
+    "confidence": 54,
+    "game": "R1-5v12",
+    "loser": "Texas",
+    "score": "27-24",
+    "why": "Alabama's 428 points and two close losses to elite teams offset Texas's home field and head-to-head win over Tennessee.",
+    "winner": "Alabama"
+   },
+   {
+    "confidence": 57,
+    "game": "R1-7v10",
+    "loser": "Miami",
+    "score": "34-31",
+    "why": "Texas Tech nearly beat unbeaten Utah and scores heavily; Miami's home field and strong record make it tight.",
+    "winner": "Texas Tech"
+   },
+   {
+    "confidence": 61,
+    "game": "QF-FIESTA",
+    "loser": "Texas Tech",
+    "score": "31-24",
+    "why": "Utah is unbeaten, won the Big 12 title, and already beat Texas Tech, though Tech's offense can keep it competitive.",
+    "winner": "Utah"
+   },
+   {
+    "confidence": 68,
+    "game": "QF-COTTON",
+    "loser": "Tennessee",
+    "score": "31-20",
+    "why": "Notre Dame has an 11-1 record and a 471-158 margin; Tennessee's two losses include a head-to-head defeat to Texas.",
+    "winner": "Notre Dame"
+   },
+   {
+    "confidence": 77,
+    "game": "QF-PEACH",
+    "loser": "BYU",
+    "score": "38-21",
+    "why": "Georgia's 12-1 season and 549-170 margin stand well above BYU's profile, despite BYU's win over Notre Dame.",
+    "winner": "Georgia"
+   },
+   {
+    "confidence": 55,
+    "game": "QF-ROSE",
+    "loser": "Alabama",
+    "score": "27-24",
+    "why": "Wake Forest has 12 wins and beat Miami twice; Alabama is capable, but has three losses and faces a formidable opponent.",
+    "winner": "Wake Forest"
+   },
+   {
+    "confidence": 63,
+    "game": "SF-ORANGE",
+    "loser": "Wake Forest",
+    "score": "31-24",
+    "why": "Georgia's only loss was close, and its scoring margin is far stronger; Wake Forest's excellent record keeps this competitive.",
+    "winner": "Georgia"
+   },
+   {
+    "confidence": 56,
+    "game": "SF-SUGAR",
+    "loser": "Notre Dame",
+    "score": "27-24",
+    "why": "Utah's unbeaten record and title-game win are persuasive; Notre Dame's elite scoring margin and BYU loss suggest danger.",
+    "winner": "Utah"
+   },
+   {
+    "confidence": 60,
+    "game": "FINAL",
+    "loser": "Utah",
+    "score": "30-27",
+    "why": "Georgia's stronger scoring margin and wins over top SEC opposition narrowly edge unbeaten Utah in a close final.",
+    "winner": "Georgia"
+   }
+  ],
+  "summary": "Georgia survives a tight bracket, including a championship-game upset over unbeaten Utah, to claim the playoff title.",
+  "toughest_call": {
+   "game": "R1-5v12",
+   "why": "Texas beat Tennessee and has home field, but Alabama's scoring output and quality close losses make the upset credible."
+  }
+ },
+ "input_tokens": 57908,
+ "output_tokens": 1398,
+ "usd": 0.01945,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 0
+   },
+   "cached_tokens": 0
+  },
+  "total_tokens": 59306,
+  "output_tokens": 1398,
+  "input_tokens": 57908,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "seconds": 17.6
+}
