@@ -28,6 +28,12 @@ Lifetime Studio numbers for 42 Shorts. The per-Short table is `/mnt/project-file
 - **Topic:** a familiar everyday thing or a big physical object or event at the centre. Judge a topic by line 1 plus line 2, not by how good the full story is.
 - **Log every Short** once it has been public 48 hours: add its row to the results table, and compare the 0:30 number with the opening that was used.
 
+## First frame: the strangest moment, readable with the sound off (Daniel, Dec 26, 2026)
+- **Frame 0 shows the strangest moment of the story**, not the setup before it: the drill going into the Liberty Bell's crack, the piano leg coming through the ceiling, the cows grazing round a half-built monument. If the strange thing happens late in the story, show it first and go back.
+- **It makes sense with the sound off.** A viewer scrolling muted must see what is odd from the picture alone: the familiar thing big and recognisable, and the wrong or surprising detail visible on it. At most one short on-screen word or number may help (for example "1846"); it must not carry the idea alone, and it never sits on the subject (Hook rules below).
+- **Check it at the plan check and again on the render:** look at frame 0 alone, small, without the narration, and write in one line what a muted viewer would think is happening. If that line isn't the strange thing, change the shot.
+- Topic test running with this rule (Dec 26): five Shorts in a row on "a familiar thing people instantly picture, with a hidden story behind it" (School Buses is the model). Each is compared with the 1,275-view median after 7 days; about 3,800+ is a hit.
+
 ## What the review can block (Daniel, Dec 21, 2026)
 Only a factual error or a fault a viewer would notice watching once on a phone blocks a Short. Everything smaller is a note: logged in the run's `notes-for-next-build.md`, not fixed for this Short. The test and the list are in `REVIEW.md`. Wherever a section below says "weak spot", "every fault" or "do not upload with a list of weak spots", it means **blocking** faults. The digest is still the builder's guide while building.
 
