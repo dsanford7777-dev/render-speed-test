@@ -17,3 +17,10 @@ Source 1 for every result: ESPN's postseason scoreboard, saved as espn-scoreboar
 - B12 Armed Forces Bowl, Air Force 31-7 UTSA: ESPN (dec24); KSAT (AP) https://www.ksat.com/sports/2026/12/24/evan-medders-directs-air-force-to-31-7-win-over-utsa-in-armed-forces-bowl/
 - B13 Poinsettia Bowl, Stanford 50-35 Oregon State: ESPN (dec24); NBC San Diego https://nbcsandiego.com/news/sports/stanford-routs-oregon-state-50-35-in-revived-poinsettia-bowl/4117827
 - B14 Frisco Bowl, New Mexico 34-20 Liberty: ESPN (dec24); KRQE https://www.krqe.com/news/community/new-mexico-makes-history-with-34-20-frisco-bowl-victory-over-liberty-finishes-record-breaking-season-with-12-wins/
+- B15 New Mexico Bowl, Wyoming 34-26 Tulane: ESPN (espn-scoreboard-dec26.json); Albuquerque Journal https://www.abqjournal.com/sports/wyoming-jumps-in-front-then-holds-on-to-beat-tulane/3187331 ; 7220 Sports https://7220sports.com/wyoming-tulane-results-analysis-quotes-news/
+- B16 Hawaii Bowl, UNLV 47-25 San Diego State: ESPN (dec26); Fox 5 Vegas https://www.fox5vegas.com/2026/12/25/unlv-beats-san-diego-state-47-25-hawaii-bowl/
+- B17 Pinstripe Bowl, Northwestern 20-14 Virginia: ESPN (dec26); Daily Herald https://www.dailyherald.com/2026/12/26/northwestern-virginia-pinstripe-bowl-score/
+- B18 Fenway Bowl, James Madison 31-17 Pittsburgh: ESPN (dec26); ABC News (AP) https://abcnews.com/Sports/wireStory/jc-evans-throw-3-tds-leading-james-madison-139190527
+- B19 Duke's Mayo Bowl, Illinois 35-14 North Carolina: ESPN (dec26); ABC News (AP) https://abcnews.com/Sports/wireStory/dane-eisenmenger-throws-3-tds-illinois-beats-north-139190719
+- B20 68 Ventures Bowl, Marshall 41-24 Central Michigan: ESPN (dec26); ABC News (AP) https://abcnews.com/Sports/wireStory/tj-lester-powers-marshall-41-24-victory-central-139191243
+- B21 Cactus Bowl, UCF 24-3 Minnesota: ESPN (dec26); Minnesota Athletics https://gophersports.com/news/2026/12/26/football-gophers-fall-to-ucf-in-cactus-bowl-24-3
