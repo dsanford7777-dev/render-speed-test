@@ -7,10 +7,11 @@ import { ctex } from "../bridge/paint";
 import { NOINK } from "../bridge/ink";
 import { buildProp as lnProp, FgKind as LnKind } from "../lincoln/props";
 import { buildB47, buildF86, buildMk15, buildChute, buildWingOut, buildMask, buildLaunch, buildSkiff } from "./jets";
+import { buildBt, BT, BtKind } from "./bprops";
 import { dialTex, jarTex, boardTex, plaqueTex } from "./tpaint";
 
 export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "b47x" | "elights" | "b47dx" | "wingout" | "omask" | "debris" | "scrap" | "oats" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "geiger" | "shovel" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "inkwell" | "boatwake" | "odesk" | "flag" | "typer" | "depth" | "plaque";
-export type FgKind = TyKind | LnKind;
+export type FgKind = TyKind | LnKind | BtKind;
 const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "b47x", "elights", "b47dx", "wingout", "omask", "debris", "scrap", "oats", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "geiger", "shovel", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "inkwell", "boatwake", "odesk", "flag", "typer", "depth", "plaque"]);
 
 const soft = (key: string, inner: string, outer: string) => ctex(key, 128, 128, (g) => { g.clearRect(0, 0, 128, 128); const gr = g.createRadialGradient(64, 64, 6, 64, 64, 64); gr.addColorStop(0, inner); gr.addColorStop(1, outer); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
@@ -25,6 +26,7 @@ const flagTex = () => ctex("tyFlag", 260, 160, (g) => { for (let k = 0; k < 13; 
   g.fillStyle = "#26356a"; g.fillRect(0, 0, 108, 86); g.fillStyle = "#f4f2ea"; for (let r = 0; r < 5; r++) for (let c = 0; c < 6; c++) { g.beginPath(); g.arc(10 + c * 17 + (r % 2) * 8, 10 + r * 16, 3.2, 0, 7); g.fill(); } });
 
 export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
+  if (BT.has(kind)) return buildBt(kind as BtKind, w0);
   if (!TY.has(kind)) return lnProp(kind as LnKind, w0);
   const g = new THREE.Group(), b = new Batch(), dk = M("tyPrDk", "#2e3034"), mid = M("tyPrMid", "#6a6e74");
   if (kind === "b47" || kind === "b47bay" || kind === "b47dmg" || kind === "b47gear") { const p = buildB47(); p.pose({ bay: kind === "b47bay" ? 1 : 0, damaged: kind === "b47dmg" || kind === "b47bay", gear: kind === "b47gear", bomb: kind === "b47bay" && w0 >= 0, drop: kind === "b47bay" ? Math.max(0, w0) : 0 }); g.add(p.group); (g as unknown as { b47: typeof p }).b47 = p; return g; }

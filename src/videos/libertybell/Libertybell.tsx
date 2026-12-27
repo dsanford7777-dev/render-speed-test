@@ -1,4 +1,4 @@
-// Plymouth Rock (Paradox Town Short): no Pilgrim wrote it down; named in 1741, split in 1774, reunited and dated "1620" in 1880.
+// The Liberty Bell (Paradox Town Short): its famous wide crack is the 1846 repair; the crack that silenced it is the thin one above it.
 // One persistent 3D canvas (View3D), name tags, captions. Voice: public/libertybell/voice.mp3.
 import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, getInputProps, staticFile, useCurrentFrame } from "remotion";
