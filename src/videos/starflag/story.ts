@@ -76,15 +76,16 @@ const flag = (state: "full" | "cut" | "nostar" | "holes" | "today", F = FLAG): C
 const floorBits = (z = -0.7, x = 0.85): NonNullable<St3["props"]> => [{ kind: "basket", p: [x, 0, z] }, { kind: "books", p: [-x, 0, z + 0.3], yaw: 0.4 }];
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
-  // frame 0: the huge flag (15 stripes, 15 stars) on the parlor wall, a woman's big scissors snipping a square out of its edge
+  // frame 0: the whole flag riddled with holes (the star-shaped one too), big scissors in its cloth, a piece coming away
   hookA: (s, f) => {
-    const F = { ...FLAG, y: 2.3 }, N = onFlag(NOTCH.u, NOTCH.v, F), wo: V3 = [N[0] + 0.52, 0, 0.95];
-    const sc: V3 = [N[0] + 0.13, N[1] - 0.04, 0.82], piece: V3 = [N[0] + 0.86, N[1] - 0.02, 0.8];
-    const hands = H([add(sc, 0.14, -0.14, -0.03), add(piece, -0.15, -0.1, -0.03)]);
-    return { set: "parlor", light: "parlor", cam: cam(s, f, [0.1, 1.42, 1.4], 3.5, 0, 0.45, 0.04),
-      people: [P("louisa", wo, "smile", -0.6, { hw: hands, s: 1.18 })], grips: hands,
-      cards: [flag("cut", F), C("rw", piece, 0.42, 0.42, { spin: -0.2 }), C("scissors", sc, 0.74, 0.74, { spin: -1.45 })],
-      props: floorBits(-1.3, 0.75), subjects: [["the scissors", sc, 0.1], ["the cut piece", piece, 0.1], ["the woman", head(wo, 1.7), 0.2]] }; },
+    const F = { ...FLAG, y: 2.34 }, N = onFlag(NOTCH.u, NOTCH.v, F), wo: V3 = [N[0] + 1.22, 0, 1.45];
+    const piece: V3 = [N[0] - 0.14, N[1] - 0.36, 1.38], sc: V3 = [N[0] + 0.32, N[1] - 0.05, 1.34];
+    const hands = H([add(sc, 0.4, -0.06, 0.04)]);
+    return { set: "parlor", light: "parlor", cam: cam(s, f, [0, 1.5, 1.45], 3.9, 0, 0.5, 0.035),
+      people: [P("louisa", wo, "set", -0.6, { hw: hands, s: 1.1 })], grips: hands,
+      cards: [flag("cut", F), C("rw", piece, 0.5, 0.48, { spin: -0.4 }), C("scissors", sc, -1.15, 1.15, { spin: -0.5 }),
+        ...([[-0.35, -0.55, 0.5], [0.05, -0.95, -0.3], [-0.75, -0.85, 0.9]].map(([x, z, r], i) => C(["rw", "white", "red"][i], [x, 0.03 + i * 0.002, z], 0.3, 0.3, { face: "floor", spin: r })))],
+      props: floorBits(-1.0, 0.95), subjects: [["the scissors", sc, 0.1], ["the cut piece", piece, 0.1], ["the woman", head(wo, 1.6), 0.2]] }; },
   // cut up for souvenirs by the family: three of the family, each holding a piece, the holed flag behind them
   family: (s, f) => {
     const A: V3 = [0.8, 0, 0.7], B: V3 = [0.0, 0, 0.9], Cc: V3 = [-0.8, 0, 0.7];
@@ -124,18 +125,19 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   grave: (s, f) => {
     const Wd: V3 = [0.15, 0, 1.3], sn: V3 = [0.15, 1.0, 1.1];
     const h = H([add(sn, 0.15, -0.04, -0.02), add(sn, -0.15, -0.04, -0.02)]);
-    return { set: "grave", light: "grave", cam: cam(s, f, [0.05, 1.3, 1.0], 1.95, -0.3, 0.45),
+    return { set: "grave", light: "grave", cam: cam(s, f, [0.05, 1.2, 1.0], 2.45, -0.3, 0.7),
       people: [P("widow", Wd, "sad", 0, { hw: h })], grips: h,
-      cards: [C("rw", sn, 0.28, 0.28)], props: [{ kind: "coffin", p: [0, 0, 0.55] }],
+      cards: [C("rw", sn, 0.28, 0.28)], props: [{ kind: "coffin", p: [0, 0, 0.55] }, { kind: "pit", p: [0.05, 0, -0.3], s: 0.7 }, { kind: "heap", p: [-0.95, 0, 2.2] }],
       subjects: [["the widow", head(Wd), 0.2], ["the piece", sn, 0.1]] }; },
-  // buried with a soldier because his widow asked: the closed coffin from above, the piece laid on its lid, a wreath
+  // buried with a soldier because his widow asked: from high and to one side, the coffin beside the open grave, the piece laid on its lid
   coffin: (s, f) => {
-    const Wd: V3 = [-0.55, 0, 1.25], sn: V3 = [-0.12, 0.74, 0.55];
-    const h = H([add(sn, -0.13, 0.03, 0)]);
-    return { set: "grave", light: "grave", cam: cam(s, f, [-0.1, 1.05, 0.7], 1.95, 1.2, 1.5, 0.08),
-      people: [P("widow", Wd, "tender", 0.6, { hw: h })], grips: h,
-      cards: [C("rw", sn, 0.36, 0.36, { face: "floor", spin: 0.15 }), C("wreath", [0.55, 0.745, 0.55], 0.55, 0.55, { face: "floor" })],
-      props: [{ kind: "coffin", p: [0, 0, 0.55] }], subjects: [["the piece", sn, 0.1], ["the widow", head(Wd), 0.2]] }; },
+    const yaw = 0.42, C0: V3 = [0, 0, 0.55], on = (x: number, z: number, y = 0.59): V3 => [C0[0] + x * Math.cos(yaw) + z * Math.sin(yaw), y, C0[2] - x * Math.sin(yaw) + z * Math.cos(yaw)];
+    const Wd: V3 = [-0.35, 0, 1.3], sn = on(-0.08, 0.02);
+    const h = H([add(sn, -0.1, 0.05, 0.08)]);
+    return { set: "grave", light: "grave", cam: cam(s, f, [-0.15, 0.98, 0.45], 2.55, 1.6, 3.6, 0.07),
+      people: [P("widow", Wd, "sad", 0.6, { hw: h })], grips: h,
+      cards: [C("rw", sn, 0.34, 0.34, { face: "floor", spin: yaw + 0.1 }), C("wreath", on(-0.58, 0, 0.6), 0.4, 0.4, { face: "floor" })],
+      props: [{ kind: "coffin", p: C0, yaw }, { kind: "pit", p: on(-0.05, -0.85, 0), yaw }, { kind: "heap", p: [-1.15, 0, 1.45] }], subjects: [["the piece", sn, 0.1], ["the widow", head(Wd), 0.2]] }; },
   // They even cut out a giant star: the scissors round one star of the canton (the flag hung low for this)
   snipstar: (s, f) => {
     const F = { ...FLAG, y: 0.62 }, st = onFlag(LOST.u, LOST.v, F), G: V3 = [st[0] - 0.64, 0, 1.3];
@@ -162,14 +164,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cards: [C("ship", [2.1, 1.6, 12], 4.0, 3.3), C("ship", [-2.3, 1.35, 16], 3.6, 2.95), C("ship", [1.0, 1.0, 22], 2.8, 2.3),
         ...B(0.6, 5.4, 29, 0, 3.2), ...B(-2.6, 4.2, 29, 9), ...B(3.2, 4.6, 29, 18), ...B(-0.8, 6.3, 29, 27, 3.4), ...B(2.0, 3.6, 29, 36),
         ...B(0.2, 2.0, 11.6, 4, 1.2), ...B(-1.0, 1.6, 15.6, 22, 1.2)], subjects: [["the ships", [2.1, 2.0, 12], 1]] }; },
-  // Francis Scott Key saw it, and wrote the words: on a deck at first light, paper and quill in hand, the flag far off
+  // Francis Scott Key saw it, and wrote the words: on a deck at first light, pointing at the flag on its pole over the fort,
+  // his paper and quill in the other hand
   key: (s, f) => {
-    const K: V3 = [-0.45, 0, 1.1], pa: V3 = [-0.45, 1.05, 0.9], q: V3 = [-0.62, 1.16, 0.86];
-    const h = H([add(pa, 0.11, -0.08, -0.02), add(q, -0.08, -0.08, -0.02)]);
-    return { set: "bay", light: "dawn", cam: cam(s, f, [0, 1.35, 1.0], 2.3, -0.2, 0.25, 0.06),
-      people: [P("key", K, "smile", 0.9, { hw: h })], grips: h,
-      cards: [C("letter", pa, 0.24, 0.31), C("quill", q, 0.26, 0.26), C("flag_full", [3.9, 3.9, 30.2], 4.2, 3.0, { wave: 0.3 })],
-      props: [{ kind: "deck", p: [0, 0, 0.45] }], subjects: [["Key", head(K), 0.25], ["the paper", pa, 0.1]] }; },
+    const K: V3 = [-0.45, 0, 1.1], pa: V3 = [-0.8, 1.18, 0.92], q: V3 = [-0.92, 1.3, 0.9], pt: V3 = [0.08, 1.72, 1.06];
+    const h = H([pt, add(pa, 0.04, -0.12, -0.02)]);
+    return { set: "bay", light: "dawn", cam: cam(s, f, [-0.2, 1.55, 1.0], 2.3, -0.2, 0.2, 0.06),
+      people: [P("key", K, "smile", 1, { hw: h })], grips: h,
+      cards: [C("letter", pa, 0.24, 0.31), C("quill", q, 0.26, 0.26), C("flag_full", [2.25, 4.85, 30.3], 3.4, 2.43, { wave: 0.3 })],
+      props: [{ kind: "deck", p: [0, 0, 0.45] }, { kind: "pole", p: [4.0, -1.05, 30.4] }], subjects: [["Key", head(K), 0.25], ["the paper", pa, 0.1], ["the flag", [2.25, 4.85, 30.3], 1]] }; },
   // It was 30 feet by 42: the whole flag hung on the fort's wall, three soldiers small in front of it
   size: (s, f) => {
     const xs: [string, number, Expr][] = [["soldier", 1.9, "smile"], ["armistead", 0.0, "set"], ["soldier", -1.9, "smile"]];
