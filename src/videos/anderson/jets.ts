@@ -255,7 +255,7 @@ const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: numbe
  *  dihedral, a tall fin, a tail wheel. Navy glossy sea blue (lifted a little so it reads at night), white tip bands on the prop.
  *  Origin at its middle, nose toward +z. prop: "spin" (a pale blurred disc) or "stop" (blades bent back a little); gear down
  *  (main wheels under the wings, the tail wheel) or up. */
-export const buildSkyraider = (prop: "spin" | "stop" = "spin", gear = false): { group: THREE.Group; keyPoints: () => THREE.Vector3[] } => {
+export const buildSkyraider = (prop: "spin" | "stop" | "bent" = "spin", gear = false): { group: THREE.Group; keyPoints: () => THREE.Vector3[] } => {
   const G = new THREE.Group(), b = new Batch(), blue = M("adBlue", "#34507e", DS), blueD = M("adBlueD", "#22344f", DS), cowlM = M("adCowl", "#2c4468", DS);
   // the fuselage: a deep body from the cowl (z 4.6) back to the tail (z -6.0), a little taller than wide
   b.add(lathe([[4.75, 0.74], [4.2, 0.8], [2.6, 0.82], [0.4, 0.78], [-2.0, 0.66], [-4.2, 0.44], [-5.9, 0.2]], 28, 1.18), blue);
@@ -282,6 +282,9 @@ export const buildSkyraider = (prop: "spin" | "stop" = "spin", gear = false): { 
   // the prop: four blades with white tips (stopped), or a pale disc (spinning)
   if (prop === "spin") { const d = new THREE.Mesh(new THREE.CircleGeometry(2.05, 40), new THREE.MeshBasicMaterial({ color: "#dfe6ee", transparent: true, opacity: 0.28, depthWrite: false, side: THREE.DoubleSide })); d.position.set(0, 0, 5.05); d.layers.set(NOINK); G.add(d);
     const r = new THREE.Mesh(new THREE.RingGeometry(1.75, 2.05, 40), new THREE.MeshBasicMaterial({ color: "#f4f0d8", transparent: true, opacity: 0.45, depthWrite: false, side: THREE.DoubleSide })); r.position.set(0, 0, 5.06); r.layers.set(NOINK); G.add(r); }
+  else if (prop === "bent") for (let k = 0; k < 4; k++) { const a = (k / 4) * Math.PI * 2 + 0.4; // after a ditching: short blades bent back
+    const root = new THREE.BoxGeometry(0.24, 0.55, 0.06).translate(0, 0.45, 0).rotateZ(a).translate(0, 0, 5.05); b.add(root, M("adBlade", "#20242a", DS));
+    const end = new THREE.BoxGeometry(0.22, 0.42, 0.06).translate(0, 0.19, 0).rotateX(-1.1).translate(0, 0.7, 0).rotateZ(a).translate(0, 0, 5.05); b.add(end, M("adTip", "#f0e070", DS)); }
   else for (let k = 0; k < 4; k++) { const a = (k / 4) * Math.PI * 2 + 0.4, bl = new THREE.BoxGeometry(0.2, 1.85, 0.05); bl.translate(0, 1.05, 0); bl.rotateX(-0.18); bl.rotateZ(a); bl.translate(0, 0, 5.05); b.add(bl, M("adBlade", "#20242a", DS));
     const tp = new THREE.BoxGeometry(0.21, 0.28, 0.06); tp.translate(0, 1.84, 0); tp.rotateX(-0.18); tp.rotateZ(a); tp.translate(0, 0, 5.06); b.add(tp, M("adTip", "#f0e070", DS)); }
   // landing gear: two main legs under the inner wings, the tail wheel
