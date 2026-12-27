@@ -1,7 +1,7 @@
 // "We put Alabama in Boise State's playoff spot" (AIRunsEverything): the shots, on the shared football set. The boards hold
 // the AIs' saved answers and the season's scores (boards.ts); coaches in team colours stand for the teams named. Sources: claims.md.
 import { FPS, SEG_TIMES, TOTAL, wordAt, words } from "./timeline";
-import { makeStory, cuesFor, bracket, desk, host, coach, coaches, screen, hostsInTurn, Item, Spec, Vid } from "../easyfb/kit";
+import { makeStory, cuesFor, bracket, desk, host, coach, coaches, screen, hostsInTurn, aside, Item, Spec, Vid } from "../easyfb/kit";
 import { asBoard as SB } from "../easyfb/bracket";
 import { AI_COL } from "../easyfb/paint";
 import { SWAP, HOOKR, TRIES, SAW, R1, LOSSES, GEMQ, GROKQ, GPTW, GPTQ, RECS, SURE, ROSE, SEMIS, MARGIN, REAL, OCT, RANK } from "./boards";
@@ -42,7 +42,7 @@ const CUTS: [string, number][] = [
   // 12: So, did Boise State take Alabama's spot? Not exactly. USC was ranked 1 place higher, so Alabama wasn't even next in line.
   ["spot", A(12)], ["usc", W(12, "usc") - 2], ["rank", W(12, "ranked") - 2],
   // 13: Who would you rather see in that game: Alabama, or Boise State? Next, we give the spot to USC.
-  ["who", A(13)], ["next", W(13, "next") - 2],
+  ["who", A(13)], ["orB", W(13, "or") - 2], ["next", W(13, "next") - 2],
 ];
 
 const SPECS: Record<string, Spec> = {
@@ -102,7 +102,9 @@ const SPECS: Record<string, Spec> = {
   rank: (s, f) => BR(s, f, RANK(f >= W(12, "wasn't") ? 1 : 0), 1, W(12, "higher")),
 
   who: (s, f) => COACHES(s, f, [DEBOER, "set"], [DANIELSON, "set"], -1, W(13, "alabama")),
-  next: (s, f) => COACH(s, f, RILEY, -6, "grin", 1, W(13, "usc")),
+  // the Subscribe card is up from here to the end, on the left: the coach stands right of it
+  orB: (s, f) => aside(COACH(s, f, DANIELSON, -6, "smile", -1, W(13, "boise")), 0.5),
+  next: (s, f) => aside(COACH(s, f, RILEY, -6, "grin", 1, W(13, "usc")), 0.5),
 };
 
 export const STORY = makeStory(CUTS, TOTAL, SPECS);
@@ -126,8 +128,7 @@ export const ITEMS = (): Item[] => ([
   { key: "r-game", kind: "pill", text: "ROSE BOWL", sub: "GPT's bracket", f0: W(8, "rose"), f1: B("rBoth"), y: 25.5, size: 84 },
   { key: "sm-ga", kind: "pill", text: "12 OF 12", sub: "Georgia wins it all", f0: W(11, "georgia"), f1: B("smart"), y: 24.5, size: 96 },
   { key: "sp-no", kind: "stamp", text: "NOT EXACTLY", f0: W(12, "not"), f1: B("spot"), y: 25, rot: -4, bg: "#e0a020", fg: "#120c16", size: 110 },
-  { key: "w-q", kind: "pill", text: "ALABAMA OR BOISE?", sub: "who should get the game?", f0: W(13, "alabama"), f1: B("who"), y: 25.5, size: 72 },
-  { key: "n-usc", kind: "pill", text: "USC", sub: "next", f0: W(13, "usc"), f1: B("next"), y: 24.5, size: 104 },
+  { key: "w-q", kind: "pill", text: "ALABAMA OR BOISE?", sub: "who should get the game?", f0: Af("who") + 4, f1: B("who"), y: 25.5, size: 72 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   .map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.size }));
 export const CAPTION_MUTE: [number, number][] = [];
