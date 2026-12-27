@@ -179,20 +179,20 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { set: "fort", light: "day", cam: cam(s, f, [0, 2.2, 2.8], 7.2, 0, 0.8, 0.05),
       people: xs.map(([w, x, e]) => P(w, [x, 0, 2.2], e)), cards: [C("flag_full", [0, 2.75, 2.8], 6.6, 4.71)],
       subjects: [["the flag", [0, 3.0, 2.8], 2]] }; },
-  // The fort's commander, George Armistead, ended up keeping it: the officer with the folded flag in his arms
+  // The fort's commander, George Armistead, ended up keeping it: the officer with the whole flag folded up in both arms
   armistead: (s, f) => {
-    const A: V3 = [0, 0, 1.8], bu: V3 = [0, 0.86, 1.55];
-    const h = H([add(bu, 0.33, -0.08, -0.02), add(bu, -0.33, -0.08, -0.02)]);
-    return { set: "fort", light: "day", cam: cam(s, f, [0, 1.15, 1.7], 1.95, -0.6, 0.1, 0.07),
-      people: [P("armistead", A, "set", 0, { hw: h, s: 0.92 })], grips: h, cards: [C("bundle", bu, 0.76, 0.45)],
-      subjects: [["Armistead", head(A), 0.25], ["the flag", bu, 0.2]] }; },
+    const A: V3 = [0, 0, 1.8], bu: V3 = [0, 0.62, 1.55];
+    const h = H([add(bu, 0.5, 0.05, -0.19), add(bu, -0.5, 0.05, -0.19)]);
+    return { set: "fort", light: "day", cam: cam(s, f, [0, 1.23, 1.6], 2.15, -0.6, 0.35, 0.07),
+      people: [P("armistead", A, "smile", 0, { hw: h })], grips: h, props: [{ kind: "folded", p: bu }],
+      subjects: [["Armistead", head(A), 0.25], ["the flag", add(bu, 0, 0.3), 0.3]] }; },
   // and passed it down to his family: at home he hands the folded flag to his wife, their daughter beside them
   passed: (s, f) => {
-    const A: V3 = [0.62, 0, 1.2], L: V3 = [-0.36, 0, 1.2], G: V3 = [-0.84, 0, 1.35], bu: V3 = [0.1, 1.0, 1.02];
-    const ha = H([add(bu, 0.34, -0.05, -0.02)]), hl = H([add(bu, -0.34, -0.05, -0.02)]);
-    return { set: "parlor", light: "parlor", cam: cam(s, f, [-0.22, 1.25, 1.1], 2.65, 0.7, 0.45),
+    const A: V3 = [0.8, 0, 1.2], L: V3 = [-0.6, 0, 1.2], G: V3 = [-1.05, 0, 1.4], bu: V3 = [0.09, 0.66, 1.02];
+    const ha = H([add(bu, 0.5, 0.05, -0.19)]), hl = H([add(bu, -0.5, 0.05, -0.19)]);
+    return { set: "parlor", light: "parlor", cam: cam(s, f, [-0.25, 1.15, 1.1], 3.05, 0.7, 0.55),
       people: [P("armistead", A, "smile", -0.5, { hw: ha }), P("louisa", L, "smile", 0.5, { hw: hl }), P("girl", G, "beam", 0.6)], grips: [...ha, ...hl],
-      cards: [C("bundle", bu, 0.72, 0.42)], props: floorBits(-0.3, 0.8), subjects: [["the flag", bu, 0.2]] }; },
+      props: [{ kind: "folded", p: bu }, ...floorBits(-0.95, 0.7)], subjects: [["the flag", add(bu, 0, 0.25), 0.2]] }; },
   // His daughter Georgiana wrote that if they'd given everyone: Georgiana writing at her desk
   daughter: (s, f) => {
     const G: V3 = [0.15, 0, 1.2], q: V3 = [-0.1, 1.02, 0.72], le: V3 = [0.1, 0.795, 0.62];
@@ -244,21 +244,21 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("curator", Cu, "nervous", 0.5, { hw: h })], grips: h,
       cards: [C("stone", [0.45, 0.68, 1.35], 0.9, 1.2), C("wreath", [0.45, 0.32, 1.22], 0.55, 0.55), C("glass", gl, 0.34, 0.34)],
       props: [{ kind: "mound", p: [0.45, 0, 0.6] }], subjects: [["the headstone", [0.45, 0.9, 1.35], 0.3], ["the curator", head(Cu), 0.25]] }; },
-  // In all, over 200 square feet of flag was given away: the flag now short, the pieces that went pinned up in two rows below
+  // In all, over 200 square feet of flag was given away: the flag now short, the pieces that went all laid out on a big table
   given: (s, f) => {
-    const F = { ...FLAG, y: 2.35 };
-    const pcs: Card[] = []; for (let i = 0; i < 11; i++) { const low = i > 5, col = low ? i - 6 : i;
-      pcs.push(C(["rw", "red", "white", "blue"][i % 4], [-0.85 + col * 0.34 + (low ? 0.17 : 0), low ? 0.52 : 0.84, low ? 0.02 : 0.08], 0.27, 0.27, { spin: ((i * 1.7) % 1 - 0.5) * 0.6 })); }
-    return { set: "parlor", light: "parlor", cam: cam(s, f, [0, 0.66, 1.4], 3.6, 0, 1.9, 0.05),
-      cards: [flag("today", F), ...pcs], props: [{ kind: "desk", p: [0, 0, 0.62] }, ...floorBits(-0.6, 1.2)],
-      subjects: [["the flag", [0.3, 2.3, 1.6], 1], ["the pieces", [0, 0.84, 0.08], 0.3]] }; },
+    const F = { ...FLAG, y: 2.2, w: 2.8, h: 2.0 };
+    const pcs: Card[] = []; [4, 3, 4].forEach((n, row) => { for (let c = 0; c < n; c++) { const i = pcs.length;
+      pcs.push(C(["rw", "red", "white", "blue"][i % 4], [(c - (n - 1) / 2) * 0.48, 0.765, 0.42 - row * 0.4], 0.35, 0.35, { face: "floor", spin: ((i * 1.7) % 1 - 0.5) * 0.7 })); } });
+    return { set: "parlor", light: "parlor", cam: cam(s, f, [0, 0.95, 0.5], 2.95, 0, 2.7, 0.05),
+      cards: [flag("today", F), ...pcs], props: [{ kind: "bigtable", p: [0, 0, 0] }, { kind: "basket", p: [0.6, 0, -1.4], s: 1.3 }, { kind: "books", p: [-0.6, 0, -1.35], yaw: 0.4, s: 1.2 }],
+      subjects: [["the flag", [0.25, 2.3, 1.6], 1], ["the pieces", [0, 0.77, 0.02], 0.3]] }; },
   // In 1912, her son gave the rest to the Smithsonian: between the columns he hands the folded flag to the museum's man
   smith: (s, f) => {
-    const E: V3 = [0.6, 0, 1.2], Cu: V3 = [-0.6, 0, 1.2], bu: V3 = [0, 1.14, 1.02];
-    const he = H([add(bu, 0.36, -0.05, -0.02)]), hc = H([add(bu, -0.36, -0.05, -0.02)]);
-    return { set: "museum", light: "museum", cam: cam(s, f, [-0.09, 1.45, 1.2], 2.5, 0, 0.2, 0.08),
+    const E: V3 = [0.75, 0, 1.2], Cu: V3 = [-0.72, 0, 1.2], bu: V3 = [0, 0.86, 1.02];
+    const he = H([add(bu, 0.5, 0.05, -0.19)]), hc = H([add(bu, -0.5, 0.05, -0.19)]);
+    return { set: "museum", light: "museum", cam: cam(s, f, [-0.14, 1.3, 1.1], 2.75, 0, 0.45, 0.08),
       people: [P("eben", E, "smile", -0.5, { hw: he }), P("curator", Cu, "beam", 0.5, { hw: hc })], grips: [...he, ...hc],
-      cards: [C("bundle", bu, 0.75, 0.44)], subjects: [["the flag", bu, 0.2], ["her son", head(E), 0.2]] }; },
+      props: [{ kind: "folded", p: bu }], subjects: [["the flag", add(bu, 0, 0.25), 0.2], ["her son", head(E), 0.2]] }; },
   // Today it's 8 feet shorter than when it was sewn: the flag as it is now, behind the rope, two visitors
   today: (s, f) => {
     const V1: V3 = [1.1, 0, 0.3], V2: V3 = [-0.8, 0, 0.3];
