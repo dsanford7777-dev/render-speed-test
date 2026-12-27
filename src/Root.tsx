@@ -95,6 +95,7 @@ import { FiestaGrok, FIESTAGROK_FRAMES } from "./videos/fiestagrok/FiestaGrok";
 import { FiestaGem, FIESTAGEM_FRAMES } from "./videos/fiestagem/FiestaGem";
 import { BracketLong, BRACKETLONG_FRAMES } from "./videos/bracketlong/BracketLong";
 import { EasyWins, EASYWINS_FRAMES } from "./videos/easywins/EasyWins";
+import { UscIn, USCIN_FRAMES } from "./videos/uscin/UscIn";
 import { EasyByu, EASYBYU_FRAMES } from "./videos/easybyu/EasyByu";
 import { MascotCfb, MASCOTCFB_FRAMES } from "./videos/mascotcfb/MascotCfb";
 import { AllTime, ALLTIME_FRAMES } from "./videos/alltime/AllTime";
@@ -248,6 +249,7 @@ const FiestaGrokPadded = padded(FiestaGrok);
 const FiestaGemPadded = padded(FiestaGem);
 const BracketLongPadded = padded(BracketLong);
 const EasyWinsPadded = padded(EasyWins);
+const UscInPadded = padded(UscIn);
 const EasyByuPadded = padded(EasyByu);
 const MascotCfbPadded = padded(MascotCfb);
 const AllTimePadded = padded(AllTime);
@@ -480,6 +482,8 @@ export const Root: React.FC = () => (<>
   <Composition id="BracketLongPadded" component={BracketLongPadded} durationInFrames={BRACKETLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="EasyWins" component={EasyWins} durationInFrames={EASYWINS_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="EasyWinsPadded" component={EasyWinsPadded} durationInFrames={EASYWINS_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="UscIn" component={UscIn} durationInFrames={USCIN_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="UscInPadded" component={UscInPadded} durationInFrames={USCIN_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="EasyByu" component={EasyByu} durationInFrames={EASYBYU_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="EasyByuPadded" component={EasyByuPadded} durationInFrames={EASYBYU_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="MascotCfb" component={MascotCfb} durationInFrames={MASCOTCFB_FRAMES} fps={30} width={1080} height={1920} />

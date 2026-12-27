@@ -845,6 +845,25 @@
       0.53
     ]
   },
+  "UscIn": {
+    "theme": "football",
+    "kicker": "CFP BRACKET · 4 AIs",
+    "lines": [
+      [
+        "USC",
+        "w"
+      ],
+      [
+        "0 FOR 12",
+        "y"
+      ]
+    ],
+    "strip": "IN BOISE STATE'S SPOT",
+    "focus": [
+      0.5,
+      0.45
+    ]
+  },
   "EasyWins": {
     "theme": "football",
     "kicker": "CFP BRACKET · 4 AIs",
