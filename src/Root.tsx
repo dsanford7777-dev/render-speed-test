@@ -98,6 +98,8 @@ import { EasyWins, EASYWINS_FRAMES } from "./videos/easywins/EasyWins";
 import { EasyByu, EASYBYU_FRAMES } from "./videos/easybyu/EasyByu";
 import { MascotCfb, MASCOTCFB_FRAMES } from "./videos/mascotcfb/MascotCfb";
 import { AllTime, ALLTIME_FRAMES } from "./videos/alltime/AllTime";
+import { QfCard, QFCARD_FRAMES } from "./videos/qfcard/QfCard";
+import { QfFlip, QFFLIP_FRAMES } from "./videos/qfflip/QfFlip";
 import { QbTiers, QBTIERS_FRAMES } from "./videos/qbtiers/QbTiers";
 import { Uniforms, UNIFORMS_FRAMES } from "./videos/uniforms/Uniforms";
 import { MascotNfl, MASCOTNFL_FRAMES } from "./videos/mascotnfl/MascotNfl";
@@ -250,6 +252,8 @@ const EasyWinsPadded = padded(EasyWins);
 const EasyByuPadded = padded(EasyByu);
 const MascotCfbPadded = padded(MascotCfb);
 const AllTimePadded = padded(AllTime);
+const QfCardPadded = padded(QfCard);
+const QfFlipPadded = padded(QfFlip);
 const QbTiersPadded = padded(QbTiers);
 const UniformsPadded = padded(Uniforms);
 const MascotNflPadded = padded(MascotNfl);
@@ -481,6 +485,10 @@ export const Root: React.FC = () => (<>
   <Composition id="EasyByu" component={EasyByu} durationInFrames={EASYBYU_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="EasyByuPadded" component={EasyByuPadded} durationInFrames={EASYBYU_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="MascotCfb" component={MascotCfb} durationInFrames={MASCOTCFB_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="QfCard" component={QfCard} durationInFrames={QFCARD_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="QfCardPadded" component={QfCardPadded} durationInFrames={QFCARD_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="QfFlip" component={QfFlip} durationInFrames={QFFLIP_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="QfFlipPadded" component={QfFlipPadded} durationInFrames={QFFLIP_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="AllTime" component={AllTime} durationInFrames={ALLTIME_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="QbTiers" component={QbTiers} durationInFrames={QBTIERS_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Uniforms" component={Uniforms} durationInFrames={UNIFORMS_FRAMES} fps={30} width={1080} height={1920} />
