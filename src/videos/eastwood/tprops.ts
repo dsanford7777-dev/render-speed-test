@@ -250,10 +250,18 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     b.add(new THREE.PlaneGeometry(W, L).rotateX(-Math.PI / 2).translate(0, 0.2, 0), water);
     for (let k = 1; k < 4; k++) { const x = -W / 2 + (k * W) / 4; for (let z = -L / 2 + 0.4; z < L / 2; z += 0.5) b.add(new THREE.SphereGeometry(0.07, 8, 6).scale(1, 0.6, 1.4).translate(x, 0.22, z), M(k % 2 ? "ewFloatR" : "ewFloatW", k % 2 ? "#d83a3a" : "#f4f2ea")); }
     for (const x of [-0.35, 0.35]) b.add(new THREE.TorusGeometry(0.35, 0.03, 6, 12, Math.PI).rotateY(Math.PI / 2).translate(x + 3, 0.3, -L / 2 + 0.05), M("ewLadder", "#c8ccd2")); }
-  if (kind === "o2mask") { // a rubber oxygen mask on its hose (origin at the mask): a dark green cup facing local -z, a ribbed hose curling up
-    // and back to a fitting on the wall at local (0, 0.5, 0.6)
-    const rb = M("ewMask", "#6a7a52"); b.add(new THREE.SphereGeometry(0.05, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(-Math.PI / 2).scale(1, 1.25, 0.9), rb);
-    const cv = new THREE.CatmullRomCurve3([new THREE.Vector3(0, -0.03, 0.04), new THREE.Vector3(0, -0.2, 0.2), new THREE.Vector3(0, 0.05, 0.45), new THREE.Vector3(0, 0.5, 0.6)]);
-    b.add(new THREE.TubeGeometry(cv, 24, 0.025, 8, false), M("ewHose", "#2e3430")); b.add(new THREE.CylinderGeometry(0.05, 0.05, 0.06, 10).rotateX(Math.PI / 2).translate(0, 0.5, 0.62), M("ewFit", "#9aa0a8")); }
+  if (kind === "o2mask") { // a rubber oxygen mask (origin at the mask, facing local -z): a rounded-triangle face piece, narrow over the
+    // nose and wide at the chin, a paler seal round it, strap buckles at its sides, a metal valve, and a ribbed hose looping down
+    // from the valve and up to its socket at local (0.13, 0.17, 0)
+    const tri = (k: number, depth: number, z: number) => { const sh = new THREE.Shape(); sh.moveTo(0, 0.095 * k); sh.bezierCurveTo(0.04 * k, 0.095 * k, 0.045 * k, 0.02 * k, 0.072 * k, -0.035 * k); sh.bezierCurveTo(0.09 * k, -0.085 * k, 0.04 * k, -0.092 * k, 0, -0.092 * k);
+      sh.bezierCurveTo(-0.04 * k, -0.092 * k, -0.09 * k, -0.085 * k, -0.072 * k, -0.035 * k); sh.bezierCurveTo(-0.045 * k, 0.02 * k, -0.04 * k, 0.095 * k, 0, 0.095 * k);
+      const ge = new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.006, bevelSegments: 2 }); ge.translate(0, 0, z); return ge; };
+    b.add(tri(1.18, 0.012, 0.012), M("ewSeal", "#b8b49a")); b.add(tri(1.0, 0.04, -0.035), M("ewMask", "#4a5440")); b.add(tri(0.55, 0.012, -0.055), M("ewMaskN", "#38402f"));
+    for (const x of [-0.092, 0.092]) b.add(new THREE.BoxGeometry(0.03, 0.022, 0.015).translate(x, -0.015, 0), M("ewFit", "#9aa0a8"));
+    b.add(new THREE.CylinderGeometry(0.027, 0.027, 0.03, 14).rotateX(Math.PI / 2).translate(0, -0.052, -0.07), M("ewFit", "#9aa0a8"));
+    const cv = new THREE.CatmullRomCurve3([new THREE.Vector3(0, -0.07, -0.05), new THREE.Vector3(0.015, -0.17, -0.03), new THREE.Vector3(0.09, -0.17, 0), new THREE.Vector3(0.13, -0.04, 0), new THREE.Vector3(0.13, 0.17, 0)]);
+    b.add(new THREE.TubeGeometry(cv, 32, 0.018, 8, false), M("ewHose", "#2e3430"));
+    for (let k = 1; k < 22; k++) { const u = k / 22, p = cv.getPointAt(u), tg = cv.getTangentAt(u); const ring = new THREE.TorusGeometry(0.02, 0.006, 6, 12); ring.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), tg)); ring.translate(p.x, p.y, p.z); b.add(ring, M("ewHoseR", "#596058")); }
+    b.add(new THREE.BoxGeometry(0.06, 0.06, 0.04).translate(0.13, 0.18, 0), M("ewFit", "#9aa0a8")); }
   b.build(g, true); return g;
 };

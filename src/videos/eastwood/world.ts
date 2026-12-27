@@ -30,14 +30,15 @@ const NIGHT: LightPreset = { ...D, fogNear: 60, fogFar: 600, lit: [0.7, 0.78, 1.
 const AUTUMN: LightPreset = { ...SNOW, lit: [1.22, 1.16, 1.06], shade: [0.5, 0.5, 0.56], sky: "#a8bcd0", ground: "#7a7a5a", fog: "#d4dae0", hemiI: 0.72 };
 const NIGHTSEA: LightPreset = { ...NIGHT, fogNear: 300, fogFar: 2400, fog: "#18244a", sky: "#4a5a8e", ground: "#2a3450" };
 const LP: Record<Light, LightPreset> = {
+  coastS: { ...SNOW, fogNear: 35, fogFar: 140, lit: [1.06, 1.08, 1.1], sunI: 0.7, hemiI: 0.9, sky: "#a4aeb6", ground: "#6a7476", fog: "#9ca6ad" },
   coastF: { ...SNOW, fogNear: 25, fogFar: 520, lit: [1.12, 1.12, 1.12], sunI: 1.0, hemiI: 0.95, sky: "#c4ccd2", ground: "#a8aca8", fog: "#c8d0d6" },
   coastN: NIGHTSEA, coastD: { ...SNOW, fogNear: 300, fogFar: 2600, sky: "#b0c6da", ground: "#c8bea0", fog: "#cfdbe4" }, today: { ...SNOW, fogNear: 300, fogFar: 2600, lit: [1.28, 1.22, 1.12], sky: "#b0c6da", ground: "#c8bea0", fog: "#cfdbe4" },
   baseN: { ...NIGHTSEA, fogFar: 1600 }, baseD: { ...AUTUMN, fogNear: 300, fogFar: 2000 }, cut: { ...SNOW, fogNear: 200, fogFar: 1600, sunI: 1.2, hemiI: 0.9 }, bed: { ...SNOW, fogNear: 3, fogFar: 30, sunI: 0.9, hemiI: 0.95, lit: [1.08, 1.16, 1.1], sunCol: "#d8fff0", sky: "#7ab8b0", ground: "#6a5a40", fog: "#1a443c" }, cockpit: { ...NIGHTSEA, lit: [0.86, 0.9, 1.08], hemiI: 0.8 },
   af58: ROOMP("#e8e0cc", [1.12, 1.08, 1.0]), pent: ROOMP("#d8dce4", [1.1, 1.08, 1.06]), brief: ROOMP("#e8e0d0", [1.12, 1.08, 1.02]),
 };
 const LK: WorldLook = LOOK.day;
-const BG: Record<Light, string> = { coastF: "#c8d0d6", coastN: "#18244a", coastD: "#cfdbe4", today: "#cfdbe4", baseN: "#18244a", baseD: "#d4dae0", cut: "#cfdbe4", bed: "#2f5650", cockpit: "#18244a", af58: "#2a2420", pent: "#2a2420", brief: "#2a2420" };
-const SETOF: Record<Light, SetKey> = { coastF: "coast", coastN: "coast", coastD: "coast", today: "coast", cockpit: "coast", baseN: "base", baseD: "base", cut: "cut", bed: "bed", af58: "room", pent: "room", brief: "room" };
+const BG: Record<Light, string> = { coastS: "#9ca6ad", coastF: "#c8d0d6", coastN: "#18244a", coastD: "#cfdbe4", today: "#cfdbe4", baseN: "#18244a", baseD: "#d4dae0", cut: "#cfdbe4", bed: "#2f5650", cockpit: "#18244a", af58: "#2a2420", pent: "#2a2420", brief: "#2a2420" };
+const SETOF: Record<Light, SetKey> = { coastS: "coast", coastF: "coast", coastN: "coast", coastD: "coast", today: "coast", cockpit: "coast", baseN: "base", baseD: "base", cut: "cut", bed: "bed", af58: "room", pent: "room", brief: "room" };
 const LAMPLIT = (l: Light) => SETOF[l] === "room";
 
 // ---------------- cast ----------------
@@ -172,7 +173,7 @@ export class HbWorld {
     this.coast.group.visible = set === "coast"; this.base.group.visible = set === "base"; this.cut.group.visible = set === "cut"; this.bed.group.visible = set === "bed"; this.room.group.visible = set === "room";
     const t = f / FPS;
     if (set === "coast") { const n = light === "coastN" || light === "cockpit", C = this.coast;
-      for (const o of C.day) o.visible = !n; for (const o of C.night) o.visible = n; for (const o of C.waterD) o.visible = !n; for (const o of C.waterNm) o.visible = n;
+      const storm = light === "coastS"; C.storm.group.visible = storm; if (storm) C.storm.pose(t, st.sea ?? {}); C.tufts.visible = !storm; for (const o of C.day) o.visible = !n && !storm; for (const o of C.night) o.visible = n; for (const o of C.waterD) o.visible = !n && !storm; for (const o of C.waterNm) o.visible = n;
       C.cockpit.visible = light === "cockpit" || !!st.ckDay; { const wn = C.cockpit.getObjectByName("wallNear"); if (wn) wn.visible = !st.cutNear; } C.water.U.uTime.value = t; C.waterN.U.uTime.value = t; C.water.U.uAmp.value = st.calm ? 0.03 : 0.35;
       C.water.U.uSun.value.set(...(st.sun ?? SUN)); C.waterN.U.uSun.value.set(0.6, 0.35, 0.75); }
     if (set === "base") { const n = light === "baseN"; for (const o of this.base.day) o.visible = !n; for (const o of this.base.night) o.visible = n; }

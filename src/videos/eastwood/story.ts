@@ -11,7 +11,7 @@ export type { V3 };
 export type ShotDef = { id: number; g: string; a: number; b: number; k: "3d" };
 /** coastN / coastD / today: the coast by night (1958), by day (1958, 2004) or today; cockpit: the B-47's cockpit by night;
  *  baseN / baseD: Hunter AFB; cut: the cut-away of the sound's floor; af58 / pent / brief: the office's three dressings */
-export type Light = "coastF" | "coastN" | "coastD" | "today" | "baseN" | "baseD" | "cut" | "bed" | "cockpit" | "af58" | "pent" | "brief";
+export type Light = "coastS" | "coastF" | "coastN" | "coastD" | "today" | "baseN" | "baseD" | "cut" | "bed" | "cockpit" | "af58" | "pent" | "brief";
 
 /** the captions' tidy grouping (shared/capgroup.ts) and the phrases it must never split */
 export const CAP_TIDY = { size: 55, width: 690, keep: ["navy bomber", "out of fuel", "the pacific", "clint eastwood", "the radios", "lack of oxygen", "rough water", "the pilot", "open sea", "21-year-old army private", "army private", "fort ord", "point reyes", "san francisco", "right side up", "life rafts", "rubber life rafts", "the breakers", "his raft", "back out", "rca radio station", "radio station", "the operator", "soaked soldier", "hardly speak", "a ranch", "the coast guard", "coast guard", "both unhurt", "the next day", "the newspapers", "strange part", "nearly drowned", "swimming instructor", "65 years later", "a pilot", "a jet", "a river", "his pilot", "16 months later", "night mission", "korean war", "that ride"] };
@@ -67,6 +67,9 @@ export type St3 = {
   calm?: boolean; /** show the cockpit set by day (it is otherwise shown only with the night "cockpit" light) */ ckDay?: boolean;
   /** the cockpit: hide the near (+x) wall (a cut-away: the pilot, seat, wheel and floor show whole) */
   cutNear?: boolean;
+  /** the storm sea (light "coastS"): the hull sitting in it (the swells ease round it, white water along it) and the age in
+   *  frames of the touchdown spray */
+  sea?: { hull?: V3; yaw?: number; spray?: number };
   cam: Cam; dof?: number; focus?: V3; closeup?: boolean; shadowR?: number; sun?: V3;
   people?: Person3[]; subjects?: [string, V3, number][];
   cards?: Card[];
@@ -175,24 +178,25 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // inside the plane's cramped rear compartment by day: the soldier sits hunched on a parachute pack under the low curved
   // ceiling, ribs and a round window behind him; the camera creeps in; at "He was getting woozy" his face goes heavy-eyed and he
   // holds the oxygen mask on its hose up near his chin (pill CLINT EASTWOOD)
-  hookB: (s, f) => { const fw = W(1, "He"), late = f >= fw, cam = { ...move({ pos: add(CK, 1.22, 0.98, -0.32), look: add(CK, -0.6, 1.2, -0.02) }, { pos: add(CK, 1.04, 0.96, -0.24), look: add(CK, -0.6, 1.2, -0.06) }, f, s.a, s.b), fov: 58 };
-    const E = PACK, mk = late ? add(CK, -0.2, 0.9, 0.12) : add(CK, -0.3, 0.78, 0.62);
+  hookB: (s, f) => { const fw = W(1, "He"), lost = f >= W(1, "The"), sway = f >= fw ? Math.sin((f - fw) * 0.16) : 0, late = f >= fw, cam = { ...move({ pos: add(CK, 1.22, 0.98, -0.32), look: add(CK, -0.6, 1.2, -0.02) }, { pos: add(CK, 1.04, 0.96, -0.24), look: add(CK, -0.6, 1.2, -0.06) }, f, s.a, s.b), fov: 58 };
+    const E = PACK, mk = add(CK, -0.38, late ? 0.8 : 0.72, late ? 0.12 : 0.13), hand = add(mk, 0.08, -0.06, 0.07);
     return { light: "coastD", ckDay: true, flatSun: true, closeup: true, dof: 0.03, focus: add(E, 0, 0.75, 0), cam,
-      people: [P("eastwood", E, late ? "weary" : "smile", 0, { mode: "sit", seated: true, onBoard: true, heading: PI / 2, headTilt: late ? 0.12 : 0.05, ...(late ? { hw: [add(mk, 0.02, -0.05, 0.05)] } : {}) })],
+      people: [P("eastwood", add(E, 0, 0, 0.025 * sway), late ? "weary" : lost ? "nervous" : "set", 0, { mode: "sit", seated: true, onBoard: true, heading: PI / 2, headTilt: late ? 0.12 + 0.09 * sway : 0.03, hw: [hand] })], grips: [hand],
       fg: [{ kind: "o2mask", p: mk, yaw: -PI / 2 }],
       subjects: [["Eastwood", add(E, 0, 0.8, 0), 0.2]] }; },
-  // With fog rolling in over rough water,: the Skyraider glides low over the grey, fog-hung sea, prop stopped; then (at "the pilot
-  // put the plane down") it touches down on the water, a long white spray and wake behind it
+  // With fog rolling in over rough water,: the Skyraider comes down low under a grey overcast, fog closing the horizon, over steep
+  // white-capped swells, prop stopped; then (at "the pilot put the plane down") it hits the water among the swells, spray flying
   fog: (s, f) => { const cut = innerCuts("fog")[0], late = f >= cut;
-    if (late) { const t = f - cut, y = Math.max(0.62, 3.4 - 0.11 * t), p = Co(6 - 0.14 * Math.min(t, 52), y, 52), yaw = -PI / 2, down = y <= 0.62;
-      const cam = { pos: Co(-1, 2.4, 10), look: Co(-1, 2.2, 52), fov: 46, roll: 0 };
-      return { light: "coastF", flatSun: true, dof: 0.005, focus: p, cam,
-        fg: [plane("adstop", p, yaw, -0.06), ...(down ? [{ kind: "ring", p: [p[0] + 1, 0, p[2]] as V3, w: 9 }, { kind: "boatwake", p: [p[0] + 8, 0, p[2]] as V3, yaw: PI / 2, w: 5 }, { kind: "boatwake", p: [p[0] + 14, 0, p[2]] as V3, yaw: PI / 2, w: 4 }] : [])],
+    if (late) { const t = f - cut, y = Math.max(1.25, 4.2 - 0.12 * t), p = Co(2.0 - 0.055 * Math.min(t, 62), y, 50), yaw = -PI / 2 + 0.5, down = y <= 1.25;
+      const hit = Math.ceil((4.2 - 1.25) / 0.12);
+      const cam = { pos: Co(0, 6.0, 15), look: Co(0, -0.6, 50), fov: 46, roll: 0 };
+      return { light: "coastS", flatSun: true, dof: 0.003, focus: p, cam, sea: down ? { hull: p, yaw, spray: t - hit } : {},
+        fg: [plane("adstop", p, yaw, down ? 0.03 : -0.06)],
         wholes: ADKEYS(p, yaw, -0.06), subjects: [["the Skyraider", p, 2]] }; }
-    const t = f - s.a, p = Co(20 - 0.3 * t, 7 - 0.04 * t, 64), yaw = -PI / 2;
-    const cam = { pos: Co(8, 4.2, 26), look: add(p, 0, -1.6, 0), fov: 46, roll: 0 };
-    return { light: "coastF", flatSun: true, dof: 0.005, focus: p, cam, fg: [plane("adstop", p, yaw, 0.06, 0.04), ...foam([[2, 40], [-6, 48], [10, 52], [-14, 58]], 4)],
-      wholes: ADKEYS(p, yaw, 0.06, 0.04), likeOk: ["the Skyraider"], subjects: [["the Skyraider", p, 3]] }; },
+    const t = f - s.a, p = Co(2.0 - 0.07 * t, 7.2 - 0.04 * t, 54), yaw = -PI / 2 + 0.35;
+    const cam = { pos: Co(0, 6.0, 15), look: add(p, -p[0], -3.6, 0), fov: 46, roll: 0 };
+    return { light: "coastS", flatSun: true, dof: 0.003, focus: p, cam, sea: {}, fg: [plane("adstop", p, yaw, 0.06, 0.08)],
+      wholes: ADKEYS(p, yaw, 0.06, 0.08), likeOk: ["the Skyraider"], subjects: [["the Skyraider", p, 3]] }; },
   // Eastwood, a 21-year-old Army private, was heading back to Fort Ord from Seattle.: on the Navy air station's apron by day: the
   // young private in his olive uniform and cap, smiling, the parked Skyraider well behind him (pill ARMY PRIVATE, 21 / FORT ORD)
   ord: (s, f) => { const E = Ba(30.5, 0, -40), pp = Ba(25.5, AD_PARK_Y, 34), yaw = PI - 0.75;

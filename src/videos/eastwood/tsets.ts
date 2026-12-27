@@ -37,7 +37,7 @@ const nightSky = (G: THREE.Object3D, ox: number, oz: number, y0: number) => {
   G.add(m); return [m, moon] as THREE.Object3D[]; };
 
 export type CoastSet = { group: THREE.Group; day: THREE.Object3D[]; night: THREE.Object3D[]; water: ReturnType<typeof pWater>; waterN: ReturnType<typeof pWater>; waterD: THREE.Object3D[]; waterNm: THREE.Object3D[];
-  cockpit: THREE.Group; tufts: THREE.Object3D };
+  cockpit: THREE.Group; tufts: THREE.Object3D; storm: Storm };
 /** the beach and the sound: sand from the waterline up to low dunes with sea-oat tufts, pines behind; the sound's water out to
  *  Wassaw Island's tree line; a day sky and a night sky; the cockpit set high above */
 export function buildCoast(): CoastSet {
@@ -77,8 +77,64 @@ export function buildCoast(): CoastSet {
     b.build(tufts, true); } G.add(tufts);
   const cockpit = buildCockpit(); G.add(cockpit);
   noInk(G);
-  return { group: G, day: [sky], night, water, waterN, waterD, waterNm, cockpit, tufts };
+  const storm = buildStorm(ox, oz); G.add(storm.group);
+  return { group: G, day: [sky], night, water, waterN, waterD, waterNm, cockpit, tufts, storm };
 }
+
+export type Storm = { group: THREE.Group; pose: (t: number, o: { hull?: [number, number, number]; yaw?: number; spray?: number }) => void };
+/** the storm sea for the ditching (eastwood): a grey overcast sky, steep white-capped swells (a mesh re-shaped every frame),
+ *  fog banks closing the horizon and the spray of the touchdown. Its own sky and water replace the calm ones */
+const buildStorm = (ox: number, oz: number): Storm => {
+  const G = new THREE.Group();
+  const skyT = ctex("ewStormSky", 1024, 1024, (g, r) => { const gr = g.createLinearGradient(0, 0, 0, 880); gr.addColorStop(0, "#454e59"); gr.addColorStop(0.55, "#66707a"); gr.addColorStop(0.86, "#8a949c"); gr.addColorStop(1, "#9ca6ad"); g.fillStyle = gr; g.fillRect(0, 0, 1024, 1024);
+    for (let i = 0; i < 150; i++) { const x = r() * 1024, y = 260 + r() * 520, w = 30 + r() * 90, h = 8 + r() * 22, c = i % 3 ? "60,68,78" : "170,178,186"; for (const dx of [-1024, 0, 1024]) { const rg = g.createRadialGradient(0, 0, 0, 0, 0, 1); rg.addColorStop(0, `rgba(${c},0.5)`); rg.addColorStop(1, `rgba(${c},0)`); g.save(); g.translate(x + dx, y); g.scale(w, h); g.fillStyle = rg; g.beginPath(); g.arc(0, 0, 1, 0, 7); g.fill(); g.restore(); } } });
+  skyT.wrapS = THREE.RepeatWrapping; skyT.repeat.set(5, 1);
+  const sky = new THREE.Mesh(new THREE.CylinderGeometry(600, 600, 700, 64, 1, true), new THREE.MeshBasicMaterial({ map: skyT, side: THREE.BackSide, fog: false, depthWrite: false }));
+  sky.position.set(ox, 250, oz); sky.renderOrder = -6; G.add(sky);
+  const lid = new THREE.Mesh(new THREE.CircleGeometry(600, 48), new THREE.MeshBasicMaterial({ color: "#454e59", fog: false, side: THREE.DoubleSide })); lid.rotation.x = Math.PI / 2; lid.position.set(ox, 598, oz); G.add(lid);
+  const X = 70, Z0 = -6, Z1 = 230, C = 0.7, nx = Math.round((2 * X) / C), nz = Math.round((Z1 - Z0) / C);
+  const geo = new THREE.PlaneGeometry(2 * X, Z1 - Z0, nx, nz); geo.rotateX(-Math.PI / 2); geo.translate(0, 0, (Z0 + Z1) / 2);
+  const pos = geo.attributes.position as THREE.BufferAttribute, col = new Float32Array(pos.count * 3); geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  const sea = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true })); sea.position.set(ox, 0, oz); sea.frustumCulled = false; G.add(sea);
+  const deep = new THREE.Color("#152c36"), mid = new THREE.Color("#3f626a"), white = new THREE.Color("#e8eef0"), c = new THREE.Color();
+  // one wave train: a sharp-crested ridge (direction, wavelength m, height m, speed), its crest line bent so it never runs ruler-straight
+  const ridge = (x: number, z: number, t: number, dx: number, dz: number, L: number, A: number, v: number) => A * Math.pow(0.5 + 0.5 * Math.sin(((x * dx + z * dz) / L) * 6.283 + v * t + 1.3 * Math.sin((x * dz - z * dx) / L * 2.1)), 2.6);
+  const height = (x: number, z: number, t: number) => ridge(x, z, t, 0.28, 0.96, 12, 1.35, 2.2) + ridge(x, z, t, -0.62, 0.78, 7.3, 0.6, 2.9) + ridge(x, z, t, 0.9, 0.44, 3.1, 0.22, 4.1) - 0.65;
+  const noise = (x: number, z: number) => 0.5 + 0.25 * Math.sin(x * 2.3 + 1.7 * Math.sin(z * 1.1)) + 0.25 * Math.sin(z * 2.9 + 1.3 * Math.sin(x * 1.7));
+  const smooth = (a: number, b: number, v: number) => { const u = Math.max(0, Math.min(1, (v - a) / (b - a))); return u * u * (3 - 2 * u); };
+  // soft round puffs for the fog banks and the spray
+  const puffT = ctex("ewPuff", 128, 128, (g) => { const gr = g.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.55, "rgba(255,255,255,0.6)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
+  const puff = (color: string, opacity: number, fog: boolean) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: puffT, color, transparent: true, opacity, depthWrite: false, fog })); m.renderOrder = 3; G.add(m); return m; };
+  for (let i = 0; i < 70; i++) { const m = puff(i % 2 ? "#a6b0b6" : "#98a2a9", 0.75, false); m.position.set(ox - 130 + rr(i + 900) * 260, 1 + rr(i + 901) * 4, oz + 140 + rr(i + 902) * 60); m.scale.set(30 + rr(i + 903) * 30, 7 + rr(i + 904) * 8, 1); m.rotation.y = Math.PI; }
+  const drops = Array.from({ length: 420 }, () => puff("#f4f8fa", 0.9, true));
+  for (let i = 0; i < 26; i++) { const m = puff("#a2abb1", 0.5, false); m.position.set(ox - 60 + rr(i + 950) * 120, 1.5 + rr(i + 951) * 2.5, oz + 80 + rr(i + 952) * 40); m.scale.set(18 + rr(i + 953) * 20, 4 + rr(i + 954) * 4, 1); m.rotation.y = Math.PI; }
+  G.traverse((q) => q.layers.set(NOINK));
+  return { group: G, pose: (t, o) => {
+    const h = o.hull, hx = h ? h[0] - ox : 0, hz = h ? h[2] - oz : 0, cs = Math.cos(o.yaw ?? 0), sn = Math.sin(o.yaw ?? 0);
+    for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), z = pos.getZ(i); let y = height(x, z, t), d = 99;
+      if (h) { const ax = x - hx, az = z - hz, along = ax * sn + az * cs, side = ax * cs - az * sn; d = Math.hypot(side / 1.6, along / 6.5); y = y * (0.3 + 0.7 * smooth(1.0, 2.2, d)); }
+      pos.setY(i, y);
+      const slope = (height(x, z + 0.5, t) - height(x, z - 0.5, t)), k = Math.max(0, Math.min(1, 0.42 + 0.35 * y - 0.45 * slope));
+      c.copy(deep).lerp(mid, k);
+      const cap = smooth(0.8, 1.15, y + 0.55 * (noise(x, z + t * 0.8) - 0.5)); c.lerp(white, cap);
+      if (h) c.lerp(white, smooth(1.55, 0.95, d + 0.5 * (noise(x * 1.7, z * 1.7 + t * 3) - 0.5)));
+      col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; }
+    pos.needsUpdate = true; (geo.attributes.color as THREE.BufferAttribute).needsUpdate = true;
+    // the spray: thrown up round the hull as it hits, falling back, with a lower wash that keeps breaking along it
+    const age = o.spray, far = cs > 0 ? 1 : -1;
+    drops.forEach((m, i) => { m.visible = !!h && age !== undefined && age >= 0; if (!m.visible || !h) return;
+      const life = 14 + rr(i + 702) * 14, wash = i % 3 === 0, tail = i % 2 === 0;
+      // local x of the plane (side): the far side of a hull heading screen right is -side; the rest trails behind the tail
+      const along = tail ? -5.5 - rr(i + 700) * 5 : (rr(i + 700) - 0.5) * 9, side = tail ? (rr(i + 701) - 0.5) * 2.4 : far * (1.6 + rr(i + 701) * 1.2);
+      const a = wash ? (age! + i * 3) % life : age! - rr(i + 703) * 4, u = a / life;
+      if (u < 0 || u > 1) { m.visible = false; return; }
+      const up = (wash ? 0.8 : 1.2 + 3.4 * rr(i + 704)) * 4 * u * (1 - u), out = side * (1 + 0.6 * u), al = along - (wash ? 0 : 3 * u);
+      m.position.set(h[0] + al * sn + out * cs, 0.2 + up, h[2] + al * cs - out * sn); const cloud = i % 7 === 0, sz = 0.25 + 0.45 * rr(i + 705) + 0.4 * u;
+      // most are thin streaks standing up as they rise and fall; one in seven is a broad soft cloud that binds them
+      if (cloud) m.scale.set(2.4 + u, 1.3 + u, 1); else m.scale.set(sz * 0.6, sz * (wash ? 1.1 : 1.9), 1);
+      (m.material as THREE.MeshBasicMaterial).opacity = (cloud ? 0.5 : 0.85) * (1 - u * u);
+      if (cloud) m.position.y = 0.2 + up * 0.45; m.rotation.y = Math.PI; });
+  } }; };
 
 /** the Skyraider's rear compartment (at CK; eastwood): a cramped metal tube behind the pilot seen from inside across it. The
  *  far wall (-x) is pale blue-grey with ribs and rivet rows, a round window in a thick frame showing the grey sea and fog
@@ -109,6 +165,22 @@ const buildCockpit = (): THREE.Group => {
   // the end bulkheads (dark), front one with a small dark-framed hatch toward the pilot
   b.add(B(X0, cy, L0 - 0.06, X1, cy + H + 0.2, L0), M("ewBulk", "#5a6474")); b.add(B(X0, cy, L1, X1, cy + H + 0.2, L1 + 0.06), M("ewBulk", "#5a6474"));
   { const wn = new Batch(), W = new THREE.Group(); W.name = "wallNear"; wn.add(B(X1, cy, L0, X1 + 0.06, cy + H + 0.2, L1), M("ewCkNear", "#7a8a9e")); wn.build(W, true); G.add(W); }
+  // crammed in (eastwood round 2): radar and radio gear racks press in on both sides of him, and an equipment box hangs overhead
+  { const box = M("ewRack", "#3c454e"), face = M("ewRackF", "#565f68"), dial = M("ewRackD", "#e8e4cc"), ink = M("ewRackK", "#171b20"), red = M("ewRackR", "#c8503a");
+    for (const [z0, z1] of [[0.25, 0.8], [-0.95, -0.39]]) { const x0 = cx - 0.55, x1 = cx - 0.1, mz = cz + (z0 + z1) / 2, iz = cz + (z0 > 0 ? z0 + 0.1 : z1 - 0.1);
+      b.add(B(x0, cy, cz + z0, x1, cy + 1.62, cz + z1), box);
+      for (let k = 0; k < 4; k++) { const y = cy + 0.2 + k * 0.37;
+        b.add(B(x1, y, cz + z0 + 0.03, x1 + 0.02, y + 0.31, cz + z1 - 0.03), face);
+        const sc = new THREE.CircleGeometry(0.07, 18).rotateY(Math.PI / 2).translate(x1 + 0.024, y + 0.17, iz); b.add(sc, k === 2 ? M("ewScope", "#4a9a6a") : dial);
+        b.add(B(x1 + 0.025, y + 0.16, iz - 0.006, x1 + 0.03, y + 0.23, iz + 0.006), ink);
+        for (const dz of [-0.04, 0.05]) b.add(new THREE.CylinderGeometry(0.022, 0.022, 0.04, 10).rotateZ(Math.PI / 2).translate(x1 + 0.04, y + 0.06, iz + dz), ink);
+        b.add(new THREE.SphereGeometry(0.014, 8, 6).translate(x1 + 0.025, y + 0.27, iz + (z0 > 0 ? 0.09 : -0.09)), red); }
+      // the rack's inner side: louvred panels and a cable, not a bare slab
+      const zi = cz + (z0 > 0 ? z0 - 0.012 : z1 + 0.012);
+      for (let k = 0; k < 4; k++) { const y = cy + 0.22 + k * 0.37; b.add(B(x0 + 0.05, y, zi - 0.008, x1 - 0.04, y + 0.27, zi + 0.008), face);
+        for (let j = 0; j < 3; j++) b.add(B(x0 + 0.1, y + 0.06 + j * 0.07, zi - 0.014, x1 - 0.09, y + 0.085 + j * 0.07, zi + 0.014), ink); }
+      void mz; }
+    b.add(B(cx - 0.62, cy + 1.6, cz - 0.95, cx - 0.12, cy + 1.95, cz + 0.8), box); b.add(B(cx - 0.12, cy + 1.66, cz - 0.9, cx - 0.1, cy + 1.9, cz + 0.75), face); }
   b.build(G, true); G.visible = false; return noInk(G); };
 
 export type BaseSet = { group: THREE.Group; day: THREE.Object3D[]; night: THREE.Object3D[]; lights: THREE.Object3D };
