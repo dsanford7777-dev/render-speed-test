@@ -5,7 +5,7 @@ import { planksHD, rep } from "../bridge/paint";
 import { M } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
 import { GROOVES } from "./place";
-import { smearTex, barsTex, gumTex, patentTex } from "./bpaint";
+import { smearTex, barsTex, gumTex, packTex, patentTex } from "./bpaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const cyl = (rt: number, rb: number, h: number, x: number, y: number, z: number, n = 16) => new THREE.CylinderGeometry(rt, rb, h, n).translate(x, y, z);
@@ -55,6 +55,9 @@ export const buildBProp = (kind: string, w = 0): THREE.Group => {
     b.add(new THREE.CylinderGeometry(0.075, 0.062, 1, 16).rotateX(-Math.PI / 2).translate(0, 0, 0.5), sh);
     b.add(new THREE.CylinderGeometry(0.07, 0.07, 0.07, 16).rotateX(-Math.PI / 2).translate(0, 0, 0.04), sh); }
   if (kind === "ball") { ink = true; b.add(new THREE.SphereGeometry(0.066, 16, 12), lam("bcShirt", () => ({ color: "#f4efe2" }))); } // the sleeve's shoulder end
+  if (kind === "redarm") { // the gum holder's sleeve, a unit limb along +z (scaled to its length by the world)
+    ink = true; b.add(new THREE.CylinderGeometry(0.024, 0.024, 1, 14).rotateX(-Math.PI / 2).translate(0, 0, 0.5), M("bcRedArm", "#c8503a")); }
+  if (kind === "redjoint") { ink = true; b.add(new THREE.SphereGeometry(0.025, 14, 10), M("bcRedArm", "#c8503a")); }
   if (kind === "shells") { for (const [x, z, s, c] of [[0, 0, 1, "#f4a080"], [0.28, 0.1, 0.6, "#fbf0e0"], [-0.34, -0.05, 0.75, "#e88a6a"]] as [number, number, number, string][]) { const f = new THREE.SphereGeometry(0.07 * s, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2); f.scale(1, 0.45, 0.85); f.translate(x, 0, z); b.add(f, M("bcShell" + c, c));
       for (let k = -2; k <= 2; k++) b.add(rod(V(x, 0.033 * s, z + 0.045 * s), V(x + k * 0.025 * s, 0.02 * s, z - 0.05 * s), 0.004), M("bcShellR", "#c86a54")); } }
   if (kind === "star") { ink = true; const m = M("bcStar", "#e8703c"); for (let k = 0; k < 5; k++) { const a = (k / 5) * Math.PI * 2; b.add(rod(V(0, 0.018, 0), V(Math.cos(a) * 0.12, 0.012, Math.sin(a) * 0.12), 0.022), m); } }
@@ -76,14 +79,20 @@ export const buildBProp = (kind: string, w = 0): THREE.Group => {
     for (const [x, y, z, r] of [[-0.06, 0.3, -0.11, 0.05], [0.07, 0.22, -0.11, 0.045], [0.0, 0.34, -0.1, 0.035]]) b.add(new THREE.SphereGeometry(r, 8, 6).translate(x, y, z), M("bcLand", "#6aa040")); }
   if (kind === "diploma") { b.add(B(-0.3, -0.22, 0, 0.3, 0.22, 0.03), M("bcGold", "#e8bc44")); b.add(B(-0.25, -0.17, -0.005, 0.25, 0.17, 0), M("bcPaper", "#f4ecd4")); for (const y of [0.08, 0.02, -0.04]) b.add(B(-0.18, y, -0.008, 0.18, y + 0.012, -0.005), M("bcInk", "#3a3040")); b.add(cyl(0.035, 0.035, 0.006, 0, 0, 0).rotateX(Math.PI / 2).translate(0, -0.11, -0.008), M("bcRed", "#c8362c")); }
   if (kind === "suitcase") { ink = true; const c = M("bcCase", "#8a4a2a"); b.add(B(-0.24, 0, -0.08, 0.24, 0.3, 0.08), c); for (const x of [-0.14, 0.14]) b.add(B(x - 0.02, -0.002, -0.085, x + 0.02, 0.302, 0.085), dark); for (const x of [-0.07, 0.07]) b.add(B(x - 0.012, 0.3, -0.012, x + 0.012, 0.36, 0.012), dark); b.add(B(-0.08, 0.35, -0.012, 0.08, 0.375, 0.012), dark); }
-  if (kind === "machine") { // the test machine, desk-sized: a heavy desk, a black box on top with a lamp housing, lenses, dials, cables, a paper with rings on its bed
-    b.add(B(-0.85, 0.62, -0.4, 0.85, 0.72, 0.4), oak); for (const x of [-0.72, 0.72]) b.add(B(x - 0.12, 0, -0.36, x + 0.12, 0.62, 0.36), dark); b.add(B(-0.6, 0.3, 0.3, 0.6, 0.62, 0.34), dark);
-    const box = M("bcBox", "#2e3a44"); b.add(B(0.14, 0.72, -0.2, 0.74, 1.14, 0.22), box); b.add(B(0.2, 1.14, -0.14, 0.6, 1.24, 0.14), steel);
-    b.add(cyl(0.09, 0.09, 0.16, 0, 0, 0).rotateZ(Math.PI / 2).translate(0.07, 0.94, -0.02), steel); b.add(cyl(0.06, 0.06, 0.03, 0, 0, 0).rotateZ(Math.PI / 2).translate(-0.02, 0.94, -0.02), M("bcLens", "#7ac8e8"));
-    for (const [x, y] of [[0.28, 1.02], [0.46, 1.02], [0.64, 1.02]]) { b.add(cyl(0.06, 0.06, 0.02, 0, 0, 0).rotateX(Math.PI / 2).translate(x, y, -0.21), M("bcDial", "#f0e8d4")); b.add(B(x - 0.004, y, -0.226, x + 0.004, y + 0.045, -0.222), iron); }
-    for (const x of [0.3, 0.46, 0.62]) b.add(cyl(0.028, 0.028, 0.05, 0, 0, 0).rotateX(Math.PI / 2).translate(x, 0.84, -0.22), M("bcRed", "#c8362c"));
-    b.add(rod(V(0.74, 0.9, 0), V(0.84, 0.75, 0.05), 0.018), iron); b.add(rod(V(0.84, 0.75, 0.05), V(0.86, 0.3, 0.1), 0.018), iron);
-    const sheet = new THREE.PlaneGeometry(0.34, 0.34).rotateX(-Math.PI / 2).translate(-0.34, 0.725, -0.08); b.add(sheet, lam("bcSheet0", () => ({ map: smearTex(0) }))); }
+  if (kind === "machine") { // the test machine, as big as a desk: a metal cabinet on the floor (desk height and length), dials on its
+    // front, a lamp housing with a lens on top beside the print it reads
+    const body = M("bcBox", "#4f6b74"), trim = M("bcBoxT", "#2e3a44");
+    for (const x of [-0.52, 0.52]) for (const z of [-0.2, 0.2]) b.add(B(x - 0.05, 0, z - 0.05, x + 0.05, 0.08, z + 0.05), iron);
+    b.add(B(-0.62, 0.08, -0.28, 0.62, 0.8, 0.28), body); b.add(B(-0.65, 0.8, -0.31, 0.65, 0.85, 0.31), steel); b.add(B(-0.63, 0.08, -0.29, 0.63, 0.13, 0.29), trim);
+    b.add(B(-0.54, 0.44, -0.295, 0.54, 0.74, -0.28), trim);
+    for (const [x, a] of [[-0.36, 0.8], [0, -0.5], [0.36, 0.2]]) { b.add(cyl(0.11, 0.11, 0.025, 0, 0, 0).rotateX(Math.PI / 2).translate(x, 0.59, -0.3), steel); b.add(cyl(0.088, 0.088, 0.02, 0, 0, 0).rotateX(Math.PI / 2).translate(x, 0.59, -0.315), M("bcDial", "#f0e8d4"));
+      b.add(rod(V(x, 0.59, -0.33), V(x + Math.sin(a) * 0.065, 0.59 + Math.cos(a) * 0.065, -0.33), 0.007), M("bcRed", "#c8362c")); }
+    for (const x of [-0.42, -0.3, -0.18]) b.add(cyl(0.033, 0.033, 0.05, 0, 0, 0).rotateX(Math.PI / 2).translate(x, 0.33, -0.3), iron);
+    b.add(cyl(0.033, 0.033, 0.04, 0, 0, 0).rotateX(Math.PI / 2).translate(0, 0.33, -0.29), M("bcRed", "#c8362c"));
+    for (let k = 0; k < 5; k++) b.add(B(0.14, 0.2 + k * 0.045, -0.29, 0.5, 0.218 + k * 0.045, -0.28), trim);
+    b.add(B(0.12, 0.85, -0.14, 0.46, 1.14, 0.18), trim); b.add(B(0.18, 1.14, -0.08, 0.4, 1.2, 0.12), steel);
+    b.add(cyl(0.085, 0.085, 0.12, 0, 0, 0).rotateZ(Math.PI / 2).translate(0.06, 0.99, -0.02), steel); b.add(cyl(0.062, 0.062, 0.03, 0, 0, 0).rotateZ(Math.PI / 2).translate(-0.015, 0.99, -0.02), M("bcLens", "#7ac8e8"));
+    const sheet = new THREE.PlaneGeometry(0.34, 0.34).rotateX(-Math.PI / 2).translate(-0.24, 0.853, -0.06); b.add(sheet, lam("bcSheet0", () => ({ map: smearTex(0) }))); }
   if (kind === "lamp500") { // the big bulb on its stand, lit: w = glare 0..10 (origin at the stand's foot)
     b.add(cyl(0.12, 0.14, 0.04, 0, 0.02, 0), iron); b.add(cyl(0.022, 0.022, 0.34, 0, 0.2, 0), iron); b.add(cyl(0.07, 0.07, 0.1, 0, 0.4, 0), M("bcGold", "#e8bc44"));
     b.add(new THREE.SphereGeometry(0.17, 24, 18).translate(0, 0.62, 0), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 2.1, 1.1) }));
@@ -107,6 +116,26 @@ export const buildBProp = (kind: string, w = 0): THREE.Group => {
   if (kind === "gum") { // a plain pack of gum, w/100 m long (origin at its middle), its coded face toward -z
     ink = true; const L = (w || 20) / 100, H = L * 0.39, T = L * 0.14; b.add(B(-L / 2, -H / 2, -T / 2, L / 2, H / 2, T / 2), M("bcGumS", "#2e8a50"));
     b.add(new THREE.PlaneGeometry(L, H).rotateY(Math.PI).translate(0, 0, -T / 2 - 0.001), lam("bcGumF", () => ({ map: gumTex(), emissive: new THREE.Color(0.25, 0.25, 0.25) }))); }
+  if (kind === "pack") { // a slim yellow pack of chewing gum, w/100 m long (origin at its middle): torn open at +x (screen left)
+    // with the foil sticks showing, its bar code on the face toward -z
+    ink = true; const L = (w || 22) / 100, H = L * 0.38, T = L * 0.14;
+    b.add(B(-L / 2, -H / 2, -T / 2, L / 2, H / 2, T / 2), M("bcPackY", "#f4c62c"));
+    b.add(new THREE.PlaneGeometry(L, H).rotateY(Math.PI).translate(0, 0, -T / 2 - 0.001), lam("bcPackF", () => ({ map: packTex(), emissive: new THREE.Color(0.25, 0.25, 0.25) })));
+    b.add(B(L / 2, -H * 0.49, -T * 0.52, L / 2 + L * 0.025, H * 0.49, T * 0.52), steel);
+    // two wide flat sticks slid out of the end: silver foil with the yellow sleeve, the front one unwrapped to the scored pink gum
+    const foil = M("bcFoil", "#c4ced8"), band = M("bcFoilB", "#f4c62c"), chew = M("bcChew", "#f0a6a0"), score = M("bcScore", "#b86a6a");
+    for (const [y, out, z] of [[H * 0.2, 0.2, 0.01], [-H * 0.2, 0.3, -0.012]]) { const x1 = L / 2 + L * out, h = H * 0.21, t = T * 0.14;
+      b.add(B(L / 2, y - h, z - t, x1, y + h, z + t), foil); b.add(B(L / 2 + L * 0.06, y - h * 1.03, z - t * 1.15, L / 2 + L * 0.14, y + h * 1.03, z + t * 1.15), band);
+      if (y < 0) { b.add(B(x1, y - h * 0.92, z - t * 0.8, x1 + L * 0.14, y + h * 0.92, z + t * 0.8), chew);
+        for (const k of [0.035, 0.07, 0.105]) b.add(B(x1 + L * k, y - h * 0.85, z - t * 0.9, x1 + L * (k + 0.008), y + h * 0.85, z - t * 0.8), score); } } }
+  if (kind === "pinch" || kind === "pinchArm") { // a hand holding the pack by its -x end (origin at that end): thumb on the face,
+    // fingers behind; "pinchArm" adds the cashier's sleeve running out of the picture
+    ink = true;
+    b.add(rod(V(-0.045, -0.04, -0.035), V(0.022, -0.012, -0.034), 0.014), skin);
+    for (const y of [0.022, -0.008, -0.038]) b.add(rod(V(-0.05, y - 0.012, 0.034), V(0.03, y, 0.03), 0.0135), skin);
+    const palm = new THREE.SphereGeometry(1, 18, 12); palm.scale(0.038, 0.05, 0.04); palm.translate(-0.05, -0.022, 0); b.add(palm, skin);
+    b.add(rod(V(-0.06, -0.028, 0), V(-0.11, -0.045, 0), 0.026), skin);
+    if (kind === "pinchArm") b.add(rod(V(-0.14, -0.05, 0), V(-0.6, -0.07, 0.06), 0.042), M("bcCuff", "#2e8a7a")); }
   if (kind === "patent") { b.add(new THREE.PlaneGeometry(0.42, 0.54).rotateY(Math.PI), lam("bcPatM", () => ({ map: patentTex(), emissive: new THREE.Color(0.35, 0.35, 0.35), side: THREE.DoubleSide }))); }
   if (kind === "disc") { // the bull's-eye on a card standing on the table (origin at its middle), turned by roll
     ink = true; b.add(new THREE.CylinderGeometry(0.25, 0.25, 0.02, 48).rotateX(Math.PI / 2), M("bcCardW", "#f8f4e8")); b.add(new THREE.CircleGeometry(0.24, 48).rotateY(Math.PI).translate(0, 0, -0.012), lam("bcSm0D", () => ({ map: smearTex(0), emissive: new THREE.Color(0.25, 0.25, 0.25) }))); }

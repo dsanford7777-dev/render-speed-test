@@ -54,6 +54,7 @@ export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?
   march?: number; hw?: V3[]; s?: number; tilt?: number; mode?: "stand" | "sit" | "kneel" | "kneel2";
   skinHands?: boolean; lean?: number; eyes?: number; seated?: boolean; air?: boolean; noCast?: boolean; onBoard?: boolean; y0?: number;
   /** the way they face (a yaw: 0 = +z) */ heading?: number;
+  /** draw nothing below this height over their feet (metres): a bather's legs would poke out under the tub */ cutY?: number;
   side?: { phase: number; mirror: boolean; stride?: number; carry?: V3; carry2?: V3; stand?: boolean; point?: V3; sit?: boolean; kneel?: boolean } };
 export type House = { cut?: "broke" | "fresh"; noPortico?: boolean; cracks?: boolean; fire?: boolean };
 export type Fg = { kind: string; p: V3; yaw?: number; w?: number; s?: number; tilt?: number; roll?: number; to?: V3 };
@@ -124,7 +125,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // while the president sat in a bathtub upstairs: only his head above a mountain of suds
   bath: (s, f) => { const u = u01(s, f), T = Rm(20 + 0.0, -0.2, 0.75);
     return room(20, { focus: head(T), cam: mv(rc(20, [0, 1.9, -3.7], [0, 1.15, 0.6], 46), rc(20, [0, 1.85, -3.4], [0, 1.17, 0.6], 46), u),
-      people: [P("truman", T, (f - s.a) % 50 < 30 ? "smile" : "relief", 0.15 * Math.sin(f * 0.09), { heading: PI, air: true })],
+      people: [P("truman", T, (f - s.a) % 50 < 30 ? "smile" : "relief", 0.15 * Math.sin(f * 0.09), { heading: PI, air: true, cutY: 0.9 })],
       fg: [{ kind: "tub", p: Rm(20, 0, 0.7) }, { kind: "suds", p: Rm(20, 0, 0.48) }],
       subjects: [["the president", head(T), 0.4]] }); },
   // He joked that he could have dropped through the ceiling: dressed again, laughing, pointing up, then down
@@ -139,12 +140,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("truman", T, "nervous", 0.4, { heading: PI - 0.1, headTilt: -0.12 })],
       fg: [{ kind: "ceilbeam", w: 36, p: Rm(40, 2.88 - sag, 0.9), roll: -0.03 }, { kind: "post", w: 29, p: Rm(40 + 0.95, 0, 0.9) }, { kind: "post", w: 29, p: Rm(40 - 0.95, 0, 0.9) }, ...falling(f, 3).map((q, k) => ({ ...q, p: Rm(40 - 0.5 + 0.2 * k, 2.9 - ((f * 0.03 + rr(k)) % 1) * 2.6, 0.9) }))],
       subjects: [["Truman", head(T), 0.3], ["the propped beam", Rm(40, 2.86, 0.9), 0.6]] }); },
-  // for generations, workers had cut its old beams for pipes and wires: a workman saws one more notch
-  beams: (s, f) => { const u = u01(s, f), Wk = Rm(60 + 0.0, 0, 0.55), sw = 0.09 * Math.sin((f - s.a) * 0.5), saw = Rm(60 - 0.08 + sw, 1.34, -0.05);
-    return room(60, { focus: Rm(60, 1.0, 0), cam: mv(rc(60, [0.15, 2.0, -3.7], [0, 1.25, 0], 46), rc(60, [-0.15, 1.95, -3.45], [0, 1.25, 0], 46), u),
-      people: [P("worker", Wk, "set", -0.3, { heading: PI, hw: [add(saw, 0.28, 0, 0.02)], skinHands: true })],
-      fg: [{ kind: "joist", p: Rm(60, 1.0, 0) }, { kind: "saw", p: saw, roll: 0.12 }],
-      subjects: [["the cut beam", Rm(60 + 0.6, 1.0, -0.2), 0.6], ["the workman", head(Wk), 0.3]] }); },
+  // for generations, workers had cut its old beams for pipes and wires: a workman, side on, saws one more notch in a big joist;
+  // a pipe already runs up through a hole cut in it, wires through holes bored in it
+  beams: (s, f) => { const u = u01(s, f), Wk = Rm(60 - 0.5, 0, -0.3), sw = 0.05 * Math.sin((f - s.a) * 0.5), a = 0.4;
+    const saw = Rm(60 + 0.04 + sw * Math.cos(a), 0.99 - sw * Math.sin(a), -0.2), grip = add(saw, -0.27 * Math.cos(a), 0.27 * Math.sin(a), -0.06);
+    return room(60, { focus: Rm(60, 1.0, 0), cam: mv(rc(60, [0.1, 1.9, -4.5], [0, 0.85, 0], 46), rc(60, [-0.1, 1.85, -4.2], [0, 0.85, 0], 46), u),
+      people: [P("worker", Wk, "set", 0, { side: { phase: 0, mirror: false, stand: true, carry: add(grip, 0, 0.03, 0), carry2: add(grip, 0.02, -0.04, 0) } })],
+      fg: [{ kind: "joist", p: Rm(60, 0.75, 0) }, { kind: "saw", p: saw, yaw: PI, roll: a }, { kind: "offcut", p: Rm(60 + 0.55, 0, -0.75), yaw: 0.35 }],
+      subjects: [["the cut beam", Rm(60 + 0.3, 0.8, -0.2), 0.6], ["the workman", head(Wk), 0.3]] }); },
   // and then piled a heavy new third floor on top: it drops onto the house and the walls crack
   third: (s, f) => { const d = f - s.a, k = clamp01(d / 22), y = 6.15 + 2.0 * (1 - k * k), hit = d >= 22 ? Math.max(0, 1 - (d - 22) / 14) : 0;
     return house({ focus: Hs(0, 4, 0), house: { cracks: d >= 22 }, cam: hc([0.1 * hit * Math.sin(d * 2.4), 3.6 + 0.18 * hit * Math.sin(d * 3.1), -20], [0, 4.4, 0], 40),
