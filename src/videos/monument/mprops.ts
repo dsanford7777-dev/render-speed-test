@@ -1,5 +1,6 @@
 // The monument world's props. Origins stand on the ground under their middle unless noted; fronts toward local -z.
 import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { Batch, boxGeo, V, lam } from "../bridge/build";
 import { planksHD, rep } from "../bridge/paint";
 import { M } from "../frozen/fsets";
@@ -8,7 +9,7 @@ import { Cow } from "../bomber/cow";
 import { MON, monW } from "./place";
 import { courseTex, streakTex, veinTex } from "./mpaint";
 
-export const MKINDS = ["mon", "cow", "fence", "derrick", "scaffold", "tip", "stripeBlock", "popeBlock", "block", "cart", "box", "coins", "coin", "mtable", "counter", "velvet", "chimney", "can", "splash", "boat", "pit", "mchair", "lantern2", "mould", "beefcuts", "beaker", "balls", "smoke", "capitol", "door", "rubble"] as const;
+export const MKINDS = ["mon", "cow", "fence", "derrick", "scaffold", "tip", "stripeBlock", "popeBlock", "popeBarrow", "crib", "block", "cart", "box", "coins", "coin", "mtable", "counter", "velvet", "chimney", "can", "splash", "boat", "pit", "mchair", "lantern2", "mould", "beefcuts", "beaker", "balls", "smoke", "capitol", "door", "rubble"] as const;
 export type MKind = typeof MKINDS[number];
 export const isMKind = (k: string): k is MKind => (MKINDS as readonly string[]).includes(k);
 
@@ -58,10 +59,21 @@ export const buildMProp = (kind: MKind, w = 0): THREE.Group => {
   if (kind === "tip") { // the aluminum pyramid (origin at its base's middle), w/10 m tall (life size 0.23)
     const H = (w || 2) / 10, c = new THREE.ConeGeometry(H * 0.62 * Math.SQRT1_2 * 1.2, H, 4).toNonIndexed(); c.rotateY(Math.PI / 4); c.translate(0, H / 2, 0); c.computeVertexNormals(); b.add(c, lam("mnAlumS", () => ({ color: "#c3ccd8", emissive: new THREE.Color("#1c2028"), flatShading: true }))); }
   if (kind === "stripeBlock") { b.add(B(-0.7, 0, -0.45, 0.7, 0.7, 0.45), lam("mnStreakB", () => ({ map: rep(streakTex(), 1, 1), color: "#c4b098" }))); }
-  if (kind === "popeBlock") { // the Pope's stone: a veined marble slab with a carved border, standing on two timbers (0.9 x 0.56 x 0.22 m)
-    for (const sx of [-0.3, 0.3]) b.add(B(sx - 0.07, 0, -0.2, sx + 0.07, 0.08, 0.2), dark);
-    b.add(B(-0.45, 0.08, -0.1, 0.45, 0.64, 0.1), M("mnPopeS", "#d8d2c6"));
-    const f = new THREE.PlaneGeometry(0.9, 0.56); f.rotateY(Math.PI); f.translate(0, 0.36, -0.102); b.add(f, lam("mnVeinM", () => ({ map: veinTex() }))); }
+  if (kind === "popeBlock") { // the Pope's stone: a thick marble block with worn edges (0.62 x 0.5 x 0.48 m); top, front and
+    // sides each in their own shade so it reads as a solid block, never a flat panel
+    const src = new RoundedBoxGeometry(0.62, 0.5, 0.48, 2, 0.04).translate(0, 0.25, 0), pos = src.attributes.position, nor = src.attributes.normal, uv = src.attributes.uv;
+    const parts = [0, 1, 2].map(() => ({ p: [] as number[], n: [] as number[], u: [] as number[] }));
+    for (let i = 0; i < pos.count; i += 3) { const ny = nor.getY(i) + nor.getY(i + 1) + nor.getY(i + 2), nx = Math.abs(nor.getX(i) + nor.getX(i + 1) + nor.getX(i + 2)), nz = Math.abs(nor.getZ(i) + nor.getZ(i + 1) + nor.getZ(i + 2)), q = parts[ny > nx && ny > nz ? 0 : nz >= nx ? 1 : 2];
+      for (let j = i; j < i + 3; j++) { q.p.push(pos.getX(j), pos.getY(j), pos.getZ(j)); q.n.push(nor.getX(j), nor.getY(j), nor.getZ(j)); q.u.push(uv.getX(j), uv.getY(j)); } }
+    parts.forEach((q, k) => { const gg = new THREE.BufferGeometry(); gg.setAttribute("position", new THREE.Float32BufferAttribute(q.p, 3)); gg.setAttribute("normal", new THREE.Float32BufferAttribute(q.n, 3)); gg.setAttribute("uv", new THREE.Float32BufferAttribute(q.u, 2));
+      b.add(gg, lam("mnPope" + k, () => ({ map: veinTex(), color: ["#ffffff", "#e2ddd2", "#a9a49c"][k] }))); }); }
+  if (kind === "popeBarrow") { // a mason's hand-barrow (origin at the middle of its poles): two carrying poles along x (w/100 m each way), slats between
+    const L = (w || 60) / 100; for (const sz of [-1, 1]) b.add(B(-L, -0.025, sz * 0.15 - 0.025, L, 0.025, sz * 0.15 + 0.025), oak);
+    for (const x of [-0.26, 0, 0.26]) b.add(B(x - 0.06, -0.01, -0.2, x + 0.06, 0.03, 0.2), dark); }
+  if (kind === "crib") { // two stacks of squared timbers the barrow rests on, w/100 m high
+    const h = (w || 66) / 100, n = 4; for (const x of [-0.3, 0.3]) for (let i = 0; i < n; i++) { const y = (i * h) / n, t = h / n - 0.012;
+      if (i % 2) b.add(B(x - 0.11, y, -0.2, x + 0.11, y + t, 0.2), dark); else for (const sz of [-1, 1]) b.add(B(x - 0.13, y, sz * 0.13 - 0.05, x + 0.13, y + t, sz * 0.13 + 0.05), dark);
+      b.add(B(x - 0.05, y + t, -0.05, x + 0.05, y + h / n, 0.05), dark); } }
   if (kind === "block") { b.add(B(-0.55, 0, -0.45, 0.55, 0.7, 0.45), marble); }
   if (kind === "cart") { // a two-wheeled stone cart along x with two blocks: w 1 = brown-streaked stone, else white
     const stone = w === 1 ? lam("mnStreakB", () => ({ map: rep(streakTex(), 1, 1), color: "#c4b098" })) : marble;
