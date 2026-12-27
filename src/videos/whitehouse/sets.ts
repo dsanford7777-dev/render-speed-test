@@ -109,9 +109,10 @@ export function buildRooms(): RoomSet {
 }
 
 /** the emptied house: the white outer walls (stone inside), every window open to the sky, a dirt floor, the portico kept */
-export type ShellSet = { group: THREE.Group };
+export type ShellSet = { group: THREE.Group; front: THREE.Group; open: THREE.Group };
 export function buildShell(): ShellSet {
-  const G = new THREE.Group(), b = new Batch(), ox = SET.shell[0];
+  const G = new THREE.Group(), ox = SET.shell[0];
+  let b = new Batch();
   skyCyl(G, "today", "#4a86c8", ox, 0, 400, 260, -30);
   b.add(B(ox - 60, -0.3, -40, ox + 60, -0.02, 60), M("whLawn", "#5f9a46")); b.add(B(ox - 5.5, -0.02, 0, ox + 5.5, 0.0, 10), M("whDirt", "#a07c52"));
   for (let k = 0; k < 60; k++) { const x = ox - 5 + 10 * rr(k), z = 0.6 + 9 * rr(k + 100), s = 0.05 + 0.1 * rr(k + 7); b.add(new THREE.IcosahedronGeometry(s, 0).translate(x, s * 0.5, z), M("whClod" + (k % 2), k % 2 ? "#8a6a46" : "#b89c74")); }
@@ -123,11 +124,16 @@ export function buildShell(): ShellSet {
     const step = (u1 - u0) / n;
     add(u0, u1, 0, 1.0); add(u0, u1, 2.5, 3.6); add(u0, u1, 5.0, 6.0);
     for (let i = 0; i <= n; i++) { const a = Math.max(u0, u0 + i * step - step * 0.22), z = Math.min(u1, u0 + i * step + step * 0.22); add(a, z, 1.0, 2.5); add(a, z, 3.6, 5.0); } };
-  wall(true, 10, -5.5, 5.5, -1, 5); wall(true, 0, -5.5, 5.5, 1, 5); wall(false, -5.5, 0, 10, 1, 4); wall(false, 5.5, 0, 10, -1, 4);
-  // the north portico stays up outside the front
+  wall(true, 10, -5.5, 5.5, -1, 5); wall(false, -5.5, 0, 10, 1, 4); wall(false, 5.5, 0, 10, -1, 4);
+  b.build(G, true);
+  // the front wall with the north portico outside it; `open` is bare dirt in their place, for a camera standing back there
+  const front = new THREE.Group(), open = new THREE.Group(); G.add(front, open); b = new Batch();
+  wall(true, 0, -5.5, 5.5, 1, 5);
   for (const x of [-2.2, -1.1, 1.1, 2.2]) b.add(cyl(0.2, 0.24, 5.6, ox + x, 2.8, -1.0, 20), white());
   b.add(B(ox - 2.6, 5.6, -1.35, ox + 2.6, 6.0, 0.1), white()); b.add(prism([[-2.7, 6.0], [2.7, 6.0], [0, 7.1]], -1.3, -0.7).translate(ox, 0, 0), white());
-  b.build(G, true); noInk(G); return { group: G };
+  b.build(front, true);
+  { const o = new Batch(); o.add(B(ox - 5.5, -0.02, -9, ox + 5.5, 0.0, 0), M("whDirt", "#a07c52")); for (let k = 0; k < 70; k++) { const x = ox - 4 + 8 * rr(k + 3), z = -5 + 6 * rr(k + 200), s = 0.04 + 0.09 * rr(k + 9); o.add(new THREE.IcosahedronGeometry(s, 0).translate(x, s * 0.5, z), M("whClod" + (k % 2), k % 2 ? "#8a6a46" : "#b89c74")); } o.build(open, true); }
+  noInk(G); open.visible = false; return { group: G, front, open };
 }
 
 /** across the street: Blair House, a pale yellow townhouse with green shutters and a stoop, brick neighbours */

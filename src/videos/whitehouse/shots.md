@@ -17,7 +17,7 @@
 | 13 | walls | 891-960 | 0:29.7-0:32.0 | still, whip | Everything inside the outer stone walls came out. |
 | 14 | box | 961-1064 | 0:32.0-0:35.5 | moves | The most famous house in America became a giant empty box. |
 | 15 | dozer | 1065-1119 | 0:35.5-0:37.3 | moves | A bulldozer drove around inside. |
-| 16 | door | 1120-1169 | 0:37.3-0:39.0 | still | To avoid cutting a bigger door, they took it |
+| 16 | door | 1120-1169 | 0:37.3-0:39.0 | moves | To avoid cutting a bigger door, they took it |
 | 17 | build | 1170-1225 | 0:39.0-0:40.9 | moves | apart and rebuilt it indoors. |
 | 18 | dig | 1226-1308 | 0:40.9-0:43.6 | moves | They dug new basements and raised a skeleton of steel. |
 | 19 | souvenir | 1309-1392 | 0:43.6-0:46.4 | moves | Old scraps of the house were offered to the public as souvenirs. |

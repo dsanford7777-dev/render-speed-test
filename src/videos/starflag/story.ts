@@ -206,14 +206,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const G: V3 = [-0.82, 0, 0.7];
     return { set: "parlor", light: "parlor", cam: cam(s, f, [0, 1.72, 1.6], 3.9, -1.2, 0.1, 0.08),
       people: [P("georgiana", G, "nervous", -0.6, { s: 1.15 })], cards: [flag("holes")], props: floorBits(-0.6, 1.0), subjects: [["the holes", onFlag(0.9, 0.5), 0.2]] }; },
-  // Still, the snipping went on for years: at the flag's far edge the scissors again, the girl holding a piece
+  // Still, the snipping went on for years: Georgiana's hand in the rings of the scissors, held well out from her body,
+  // the blades in the cloth at the edge of a hole; the girl holding a piece
   years: (s, f) => {
-    const E = onFlag(0.93, 0.78), G: V3 = [E[0] + 0.45, 0, 1.3], K: V3 = [E[0] + 1.05, 0, 1.25];
-    const sc: V3 = [E[0] + 0.12, 1.12, 1.2], pc: V3 = add(K, 0.22, 0.86, -0.14);
-    const h = H([add(sc, 0.12, -0.08, -0.02)]), hk = H([add(pc, 0.12, -0.03), add(pc, -0.12, -0.03)]);
-    return { set: "parlor", light: "day", cam: cam(s, f, [E[0] + 0.55, 1.1, 1.3], 2.15, -0.8, 0.5, 0.08),
+    const E = onFlag(0.93, 0.78), G: V3 = [E[0] + 0.7, 0, 1.3], K: V3 = [E[0] + 1.18, 0, 1.25];
+    const sc: V3 = [G[0] - 0.56, 1.24, 1.38], cut: V3 = add(sc, -0.3, -0.13, 0.03), pc: V3 = add(K, 0.2, 0.86, -0.14);
+    const h = H([add(sc, 0.18, -0.06, -0.03)]), hk = H([add(pc, 0.12, -0.03), add(pc, -0.12, -0.03)]);
+    return { set: "parlor", light: "day", cam: cam(s, f, [E[0] + 0.48, 1.1, 1.3], 2.3, -0.8, 0.5, 0.05),
       people: [P("georgiana", G, "smile", -0.6, { hw: h }), P("girl", K, "beam", -0.3, { hw: hk })], grips: [...h, ...hk],
-      cards: [flag("holes"), C("scissors", sc, 0.5, 0.5, { spin: 0.1, face: "wall" }), C("rw", pc, 0.23, 0.23)],
+      cards: [flag("holes"), C("scissors", sc, -0.6, 0.6, { spin: -0.2 }), C("rw", cut, 0.24, 0.24, { spin: -0.4 }), C("rw", pc, 0.23, 0.23)],
       props: [{ kind: "basket", p: [E[0] + 0.6, 0, 0.1] }], subjects: [["the scissors", sc, 0.1], ["the girl", head(K, 1.0), 0.2]] }; },
   // The star, she wrote, was cut out for: the star in Georgiana's hands
   star2: (s, f) => {
