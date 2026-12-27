@@ -76,3 +76,5 @@ None required. Optional notes for the writer:
 - Claim 7: "a ride home" rests on NAN's "home base". "a ride back to base" would be more exact.
 - Claim 25: the source gives "1951-52" for the swim-instructor job, not the month. The line is accurate as a description of his Fort Ord job.
 - Claims 11, 16, 20 and 21 (upright, carried back out, Kehoe Ranch, "F.C.") rest on AGC's direct quotation of the Oct. 1, 1951 Independent Journal. I could not open the newspaper page itself.
+
+Coordinator note, Dec 27 07:00Z: after contact review 1, the say line "You see, he was hitching a ride home on a Navy plane." was cut (deletion only, no new claim; line 1 already says he was a hitchhiker). Every remaining line and label is unchanged from what this check verified, so the VERIFIED result stands.
