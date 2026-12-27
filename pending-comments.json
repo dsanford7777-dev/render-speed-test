@@ -208,5 +208,12 @@
     "release": "Blackout-20261227-0249",
     "publishAt": "2027-02-15T16:00:00Z",
     "comment": "Would you open your door on day 12?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "QfNT6uX26cU",
+    "release": "BowlBoard-20261227-0518-mix",
+    "publishAt": "2026-12-27T19:00:00Z",
+    "comment": "Would you trust an AI's bowl picks, or just take the better record?"
   }
 ]
