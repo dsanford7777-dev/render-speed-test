@@ -166,7 +166,8 @@ def episode(f):
     # 1: the setup
     S.seg()
     S.p("Claude, GPT, Grok and Gemini all got the same thing: this season's scores, and no betting lines.", "Claude, GPT, Grok and Gemini all got the same thing: this season's scores, and no betting lines.",
-        'four(s, f, {}, -1, K)', "prompt.txt: every game both teams played in 2026; 'no polls, no rankings, no betting lines'")
+        'four(s, f, {}, -1, K)', "on screen: Claude's entry is its try 2 and Grok's its try 3, the earlier tries were not valid (README-bowls.md asks the video to say so); prompt.txt: every game both teams played in 2026; 'no polls, no rankings, no betting lines'",
+        item={"kind": "pill", "text": "CLAUDE: TRY 2, GROK: TRY 3", "sub": "earlier tries were not valid", "y": 30, "size": 60})
     S.p("One point for every winner.", "1 point for every winner.", 'two(s, f, ["Alabama", "set"], ["Cincinnati", "set"], 1, K)', "README-bowls.md: 1 point per correct winner", cue="point")
     S.p("Next to them, we scored the rule. Better record wins. Same record? Bigger scoring margin wins.", "Next to them, we scored the rule. Better record wins. Same record? Bigger scoring margin wins.",
         f'bd(s, f, {RULE}(f >= Wn(1, "same", 2) ? [1] : [0]), -1, K)', "README-bowls.md: baseline 'the better record' (tie: season points margin), never called an AI")
@@ -193,7 +194,6 @@ def episode(f):
     S.p("U-T-S-A lost to Air Force, thirty-one to seven.", "UTSA lost to Air Force, 31-7.", 'hc(s, f, "Air Force", "UTSA", "grin", 1, K)', "result B12 Armed Forces Bowl", item=final(g12))
     # 4: who saw them coming
     S.seg()
-    S.p("The others saw those coming.", "The others saw those coming.", 'four(s, f, { claude: "grin", gpt: "grin", gemini: "grin", grok: "dazed" }, 1, K)', "entries B09, B12")
     S.p("Georgia Southern was the upset special for GPT and Gemini.", "Georgia Southern was the upset special for GPT and Gemini.", 'two(s, f, ["Georgia Southern", "grin"], ["Toledo", "dazed"], 1, K)', "upset_special of GPT and Gemini = B09 Georgia Southern")
     S.p("Gemini's reason: it played a much tougher schedule.", "Gemini's reason: it played a much tougher schedule.",
         'ai(s, f, "gemini", "grin", -1, K, ["Georgia Southern", "Toledo"])', "upset_special of GPT and Gemini = B09 Georgia Southern; Gemini: 'Georgia Southern played a much tougher 80-53 schedule'", item=tag("gemini-4-hydrogen"))
@@ -214,7 +214,8 @@ def episode(f):
         f'bd(s, f, {STAND}(f >= Wn(6, "gpt", 1) ? [2, 3] : f >= Wn(6, "grok", 1) ? [4] : []), 1, K)', lb)
     S.p("Claude and Gemini, thirteen.", "Claude and Gemini, 13.", f'bd(s, f, {STAND}([0, 1]), -1, K)', lb)
     S.p("One game better than the ten-year-old.", "1 game better than the 10-year-old.", 'four(s, f, { claude: "grin", gemini: "grin", grok: "dazed" }, 1, K)', lb)
-    S.p("Claude is first on the tiebreaker,", "Claude is first on the tiebreaker,", 'ai(s, f, "claude", "grin", -1, K)', "tie broken by confidence points (287 to 269)", item=tag("claude-haiku-5-5"))
+    S.p("Claude is first on the tiebreaker,", "Claude is first on the tiebreaker,", 'ai(s, f, "claude", "grin", -1, K)', "tie broken by confidence points (287 to 269)",
+        item={"kind": "pill", "text": "287 TO 269", "sub": "confidence points", "y": 22, "size": 90})
     S.p("because on Saturday night it was the only one that had U-C-F over Minnesota.", "because on Saturday night it was the only one that had UCF over Minnesota.",
         'hc(s, f, "UCF", "Minnesota", "grin", 1, K)', "tie broken by confidence points (287 to 269); B21 Dec 26 2026 (a Saturday) UCF 24-3, only Claude's entry had UCF, 28 points: without it Claude has 12", item=final(g21), cue="Saturday")
     # 7: the question, then the next experiment

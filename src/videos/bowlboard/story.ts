@@ -54,14 +54,12 @@ const CUTS: [string, number][] = [
   ["s3p2", Wn(3, "toledo", 2) - 2],
   // 3.3: UTSA lost to Air Force, 31-7.
   ["s3p3", Wn(3, "utsa", 2) - 2],
-  // 4.0: The others saw those coming.
+  // 4.0: Georgia Southern was the upset special for GPT and Gemini.
   ["s4p0", A(4)],
-  // 4.1: Georgia Southern was the upset special for GPT and Gemini.
-  ["s4p1", Wn(4, "georgia", 1) - 2],
-  // 4.2: Gemini's reason: it played a much tougher schedule.
-  ["s4p2", Wn(4, "geminis", 1) - 2],
-  // 4.3: And only Claude had Air Force. It looked past the records, at the scoring margin.
-  ["s4p3", Wn(4, "and", 2) - 2],
+  // 4.1: Gemini's reason: it played a much tougher schedule.
+  ["s4p1", Wn(4, "geminis", 1) - 2],
+  // 4.2: And only Claude had Air Force. It looked past the records, at the scoring margin.
+  ["s4p2", Wn(4, "and", 2) - 2],
   // 5.0: But 5 games fooled all 4 AI models, and the rule too.
   ["s5p0", A(5)],
   // 5.1: North Carolina and Illinois were both 6-6, and they played in Charlotte.
@@ -124,14 +122,12 @@ const SPECS: Record<string, Spec> = {
   s3p2: (s, f) => { const K = Wn(3, "toledo", 2); void K; return hc(s, f, "Georgia Southern", "Toledo", "grin", -1, K); },
   // UTSA lost to Air Force, 31-7.
   s3p3: (s, f) => { const K = Wn(3, "utsa", 2); void K; return hc(s, f, "Air Force", "UTSA", "grin", 1, K); },
-  // The others saw those coming.
-  s4p0: (s, f) => { const K = Wn(4, "the", 1); void K; return four(s, f, { claude: "grin", gpt: "grin", gemini: "grin", grok: "dazed" }, 1, K); },
   // Georgia Southern was the upset special for GPT and Gemini.
-  s4p1: (s, f) => { const K = Wn(4, "georgia", 1); void K; return two(s, f, ["Georgia Southern", "grin"], ["Toledo", "dazed"], 1, K); },
+  s4p0: (s, f) => { const K = Wn(4, "georgia", 1); void K; return two(s, f, ["Georgia Southern", "grin"], ["Toledo", "dazed"], 1, K); },
   // Gemini's reason: it played a much tougher schedule.
-  s4p2: (s, f) => { const K = Wn(4, "geminis", 1); void K; return ai(s, f, "gemini", "grin", -1, K, ["Georgia Southern", "Toledo"]); },
+  s4p1: (s, f) => { const K = Wn(4, "geminis", 1); void K; return ai(s, f, "gemini", "grin", -1, K, ["Georgia Southern", "Toledo"]); },
   // And only Claude had Air Force. It looked past the records, at the scoring margin.
-  s4p3: (s, f) => { const K = Wn(4, "and", 2); void K; return ai(s, f, "claude", "grin", 1, K, ["Air Force", "UTSA"]); },
+  s4p2: (s, f) => { const K = Wn(4, "and", 2); void K; return ai(s, f, "claude", "grin", 1, K, ["Air Force", "UTSA"]); },
   // But 5 games fooled all 4 AI models, and the rule too.
   s5p0: (s, f) => { const K = Wn(5, "but", 1); void K; return bd(s, f, fool(), -1, K, ["Illinois", "North Carolina"]); },
   // North Carolina and Illinois were both 6-6, and they played in Charlotte.
@@ -163,14 +159,15 @@ export const STORY = makeStory(CUTS, TOTAL, SPECS);
 const B = (g: string) => STORY.SHOTS.find((x) => x.g === g)!.b;
 export const ITEMS = (): Item[] => ([
   { key: "s0p2-i", kind: "tag", text: "GROK 4.7", y: 18.2, bg: "#22222a", f0: Wn(0, "grok", 1), f1: B("s0p2") },
+  { key: "s1p0-i", kind: "pill", text: "CLAUDE: TRY 2, GROK: TRY 3", sub: "earlier tries were not valid", y: 30, size: 60, f0: Wn(1, "claude", 1), f1: B("s1p0") },
   { key: "s2p1-i", kind: "tag", text: "GROK 4.7", y: 18.2, bg: "#22222a", f0: Wn(2, "heres", 1), f1: B("s2p1") },
   { key: "s3p2-i", kind: "pill", text: "21-13", sub: "Final: Georgia Southern", y: 24.5, size: 104, f0: Wn(3, "toledo", 2), f1: B("s3p2") },
   { key: "s3p3-i", kind: "pill", text: "31-7", sub: "Final: Air Force", y: 24.5, size: 104, f0: Wn(3, "utsa", 2), f1: B("s3p3") },
-  { key: "s4p2-i", kind: "tag", text: "GEMINI 4 HYDROGEN", y: 18.2, bg: "#3f7fe8", f0: Wn(4, "geminis", 1), f1: B("s4p2") },
-  { key: "s4p3-i", kind: "tag", text: "CLAUDE HAIKU 5.5", y: 18.2, bg: "#d97745", f0: Wn(4, "and", 2), f1: B("s4p3") },
+  { key: "s4p1-i", kind: "tag", text: "GEMINI 4 HYDROGEN", y: 18.2, bg: "#3f7fe8", f0: Wn(4, "geminis", 1), f1: B("s4p1") },
+  { key: "s4p2-i", kind: "tag", text: "CLAUDE HAIKU 5.5", y: 18.2, bg: "#d97745", f0: Wn(4, "and", 2), f1: B("s4p2") },
   { key: "s5p3-i", kind: "pill", text: "35-14", sub: "Final: Illinois", y: 24.5, size: 104, f0: Wn(5, "illinois", 2), f1: B("s5p3") },
   { key: "s5p4-i", kind: "pill", text: "38-7", sub: "Final: Fresno State", y: 24.5, size: 104, f0: Wn(5, "south", 1), f1: B("s5p4") },
-  { key: "s6p3-i", kind: "tag", text: "CLAUDE HAIKU 5.5", y: 18.2, bg: "#d97745", f0: Wn(6, "claude", 2), f1: B("s6p3") },
+  { key: "s6p3-i", kind: "pill", text: "287 TO 269", sub: "confidence points", y: 22, size: 90, f0: Wn(6, "claude", 2), f1: B("s6p3") },
   { key: "s6p4-i", kind: "pill", text: "24-3", sub: "Final: UCF", y: 24.5, size: 104, f0: Wn(6, "saturday", 1), f1: B("s6p4") },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   .map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.size }));

@@ -8,7 +8,7 @@ Sources: Entries: experiments/cfp/bowls-2026/picks.json (run bowl-picks-1, fixed
 - "21 are done." -- results.json: 21 bowls through 2026-12-26
 - "And Grok is losing to a rule a 10-year-old could use:" -- leaderboard: Claude 13 of 21, 287 confidence points; Gemini 13 of 21, 269 confidence points; GPT 12 of 21, 282 confidence points; Grok 9 of 21, 212 confidence points; better record 12
 - "take the team with the better record." -- README-bowls.md: the 'better record' baseline
-- "Claude, GPT, Grok and Gemini all got the same thing: this season's scores, and no betting lines." -- prompt.txt: every game both teams played in 2026; 'no polls, no rankings, no betting lines'
+- "Claude, GPT, Grok and Gemini all got the same thing: this season's scores, and no betting lines." -- on screen: Claude's entry is its try 2 and Grok's its try 3, the earlier tries were not valid (README-bowls.md asks the video to say so); prompt.txt: every game both teams played in 2026; 'no polls, no rankings, no betting lines'
 - "1 point for every winner." -- README-bowls.md: 1 point per correct winner
 - "Next to them, we scored the rule. Better record wins. Same record? Bigger scoring margin wins." -- README-bowls.md: baseline 'the better record' (tie: season points margin), never called an AI
 - "The rule has 12 right. Grok has 9." -- leaderboard: Claude 13 of 21, 287 confidence points; Gemini 13 of 21, 269 confidence points; GPT 12 of 21, 282 confidence points; Grok 9 of 21, 212 confidence points; better record 12
@@ -21,7 +21,6 @@ Sources: Entries: experiments/cfp/bowls-2026/picks.json (run bowl-picks-1, fixed
 - "Grok's top 2 were Toledo and UTSA, both 11-2." -- Grok's entry: B09 Toledo first (36 confidence points), B12 UTSA second (35); records in teams.csv
 - "Toledo lost to Georgia Southern, 21-13." -- result B09 Cure Bowl
 - "UTSA lost to Air Force, 31-7." -- result B12 Armed Forces Bowl
-- "The others saw those coming." -- entries B09, B12
 - "Georgia Southern was the upset special for GPT and Gemini." -- upset_special of GPT and Gemini = B09 Georgia Southern
 - "Gemini's reason: it played a much tougher schedule." -- upset_special of GPT and Gemini = B09 Georgia Southern; Gemini: 'Georgia Southern played a much tougher 80-53 schedule'
 - "And only Claude had Air Force. It looked past the records, at the scoring margin." -- B12: Claude's entry Air Force, the others UTSA; Claude's why: 'Air Force +112 margin versus UTSA +57 ... more convincing'
