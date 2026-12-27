@@ -66,7 +66,7 @@ export function buildSets() {
 /** the coffin's outline (x along it, head toward +x; z across): narrow head, wide shoulders, narrow foot */
 const COFFIN: [number, number][] = [[0.95, -0.17], [0.95, 0.17], [0.42, 0.34], [-0.95, 0.17], [-0.95, -0.17], [0.42, -0.34]];
 /** furniture and things placed per shot, built once per use; origin on the floor under its middle */
-export type PropKind = "heap" | "pit" | "pole" | "table" | "desk" | "coffin" | "drawer" | "basket" | "books" | "rail" | "mound" | "deck";
+export type PropKind = "heap" | "pit" | "pole" | "table" | "desk" | "coffin" | "drawer" | "basket" | "books" | "rail" | "mound" | "deck" | "folded" | "bigtable";
 export const buildProp = (k: PropKind): THREE.Group => {
   const g = new THREE.Group(), b = new Batch(), wood = M("sfWood", "#6a4428"), dark = M("sfWoodD", "#4a2e1c"), brass = M("sfBrass", "#c89a40");
   if (k === "table" || k === "desk") { const w = k === "desk" ? 1.5 : 1.1; b.add(B(-w / 2, 0.72, -0.34, w / 2, 0.78, 0.34), wood); for (const x of [-1, 1]) for (const z of [-1, 1]) b.add(B(x * (w / 2 - 0.09) - 0.035, 0, z * 0.26 - 0.035, x * (w / 2 - 0.09) + 0.035, 0.72, z * 0.26 + 0.035), dark); b.add(B(-w / 2 + 0.1, 0.6, -0.3, w / 2 - 0.1, 0.72, -0.27), dark); }
@@ -99,6 +99,19 @@ export const buildProp = (k: PropKind): THREE.Group => {
   if (k === "rail") { b.add(B(-2.2, 0.9, -0.06, 2.2, 0.99, 0.06), wood); b.add(B(-2.2, 0, -0.05, 2.2, 0.09, 0.05), dark); for (let x = -2.1; x <= 2.1; x += 0.24) b.add(new THREE.CylinderGeometry(0.028, 0.035, 0.84, 8).translate(x, 0.5, 0), dark); }
   if (k === "mound") { b.add(new THREE.SphereGeometry(1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2).scale(0.45, 0.2, 0.9).translate(0, 0, 0), M("sfSoil", "#6a5238")); }
   if (k === "deck") { for (let i = -8; i < 8; i++) b.add(B(i * 0.3, 0.002, -2.4, i * 0.3 + 0.28, 0.05, 1.4), M("sfDeck" + (i & 1), i & 1 ? "#8a6844" : "#7a5a3a")); for (let x = -2.3; x <= 2.3; x += 0.38) b.add(B(x - 0.03, 0.05, 0.6, x + 0.03, 0.82, 0.66), dark); b.add(B(-2.4, 0.82, 0.57, 2.4, 0.9, 0.69), wood); }
+  if (k === "folded") { // the whole 30 x 42 ft flag folded up: a metre of thick wool layers, stars on the blue fold, one loose end hanging
+    const red = M("sfFlagR", "#c0262f"), white = M("sfFlagW", "#f2ead8"), blue = M("sfFlagB", "#26386e"), line = M("sfFlagL", "#3a1c22");
+    const roll = (x: number, y: number, m: THREE.Material, d: number) => b.add(new THREE.CylinderGeometry(0.05, 0.05, d, 14).rotateX(Math.PI / 2).translate(x, y, 0), m);
+    for (let i = 0; i < 5; i++) { const y = i * 0.1, m = i % 2 ? white : red, e = [0.47, 0.5, 0.46, 0.49, 0.45][i], d = 0.34 - (i % 2) * 0.015;
+      b.add(B(-e, y, -d / 2, e, y + 0.096, d / 2), m); b.add(B(-e, y + 0.096, -d / 2 + 0.01, e, y + 0.1, d / 2 - 0.01), line);
+      for (const x of [-e, e]) roll(x, y + 0.048, m, d); }
+    b.add(B(0.02, 0.2, -0.19, 0.49, 0.515, 0.18), blue); for (const y of [0.258, 0.357, 0.457]) roll(0.49, y, blue, 0.37);
+    const five = () => { const sh = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 0.022 : 0.052; const x = Math.cos(a) * r, y = Math.sin(a) * r; if (i) sh.lineTo(x, y); else sh.moveTo(x, y); } return new THREE.ShapeGeometry(sh).rotateY(Math.PI); };
+    for (const [x, y] of [[0.11, 0.44], [0.25, 0.44], [0.39, 0.44], [0.18, 0.355], [0.32, 0.355], [0.11, 0.27], [0.25, 0.27], [0.39, 0.27]]) b.add(five().translate(x, y, -0.192), white);
+    for (let i = 0; i < 4; i++) { const x = -0.48 + i * 0.07, y0 = -[0.34, 0.4, 0.37, 0.42][i]; b.add(B(x, y0, -0.2, x + 0.07, 0.12, -0.175), i % 2 ? white : red); } }
+  if (k === "bigtable") { // a wide deep table that the given-away pieces are laid out on
+    b.add(B(-1.2, 0.7, -0.6, 1.2, 0.76, 0.6), M("sfTableTop", "#8a5a34")); for (const x of [-1.1, 1.1]) for (const z of [-0.5, 0.5]) b.add(B(x - 0.05, 0, z - 0.05, x + 0.05, 0.7, z + 0.05), dark);
+    for (const z of [-0.56, 0.53]) b.add(B(-1.1, 0.58, z, 1.1, 0.7, z + 0.03), dark); }
   b.build(g, true); g.traverse((o) => o.layers.set(NOINK)); return g;
 };
 export { lam };
