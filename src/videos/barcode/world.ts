@@ -2,7 +2,7 @@
 // Look: character look B (bridge/toon.ts); sets carry no ink line. People are flat cards with contact shadows only.
 import * as THREE from "three";
 import { V, Kit } from "../bridge/build";
-import { Pen, bodyFront, bodySide, fxContact, Outfit, sideSitUp } from "../bridge/toon";
+import { Pen, bodyFront, bodySide, fxContact, Outfit, sideSitUp, headBlob, blobPts, LOOK as TOON } from "../bridge/toon";
 import { LIGHTS, LOOK, LightPreset, WorldLook } from "../bridge/lights";
 import { TONE, CHAR, untone } from "../bridge/shade";
 import { NOINK } from "../bridge/ink";
@@ -43,6 +43,7 @@ export const OUT: Record<string, Who> = {
   engineer: who({ ...H({ jacket: "#dce6f0", pants: "#2e3448", boots: "#141418", hat: "hair", hair: "#7a5434", browCol: "#5a3a24", skin: "#eec4a0", glasses: true, buttons: "#b8c4d0", sleeve: "#dce6f0", shirt: "#dce6f0", tie: "#1e2a5a" }) } as Outfit, 9405, "engineer"),
   cashier: who({ ...H({ jacket: "#2e8a7a", pants: "#2e8a7a", dress: "#2e8a7a", boots: "#e8e4dc", hat: "hair", hair: "#b8702a", browCol: "#8a4a1a", skin: "#f2cca8", buttons: "#f4f0e6", shirt: "#f4f0e6", sleeve: "#2e8a7a" }) } as Outfit, 9406, "cashier"),
   shopper: who({ ...H({ jacket: "#c8503a", pants: "#3a4a6a", boots: "#3a2a1e", hat: "hair", hair: "#3a2414", browCol: "#2a1a0e", skin: "#c8946a", buttons: "#c8503a", sleeve: "#c8503a", shirt: "#c8503a" }) } as Outfit, 9407, "shopper"),
+  lady: who({ ...H({ jacket: "#5a78b8", pants: "#5a78b8", dress: "#5a78b8", boots: "#3a2a1e", hat: "hair", hair: "#d8a848", browCol: "#8a6420", skin: "#f4d0b0", buttons: "#f4f0e6", shirt: "#f4f0e6", sleeve: "#5a78b8" }) } as Outfit, 9409, "lady"),
   man: who({ jacket: "#5a5a5a", pants: "#5a5a5a", boots: "#2a1e18", hat: "hair", hair: "#3a2a20" } as Outfit, 9408, "man"),
 };
 for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.noseOut = true; if (w.o.hat === "cap" || w.o.hat === "visor" || w.o.hat === "sunvisor") { w.o.browLow = true; w.o.browUnderBrim = true; } }
@@ -63,6 +64,27 @@ class CardPool {
   put(k: number, p: V3, cam: THREE.Camera, spin: number, s: number, flat: boolean, wall = false) { const m = this.list[k]; if (!m) return; m.visible = true; m.position.set(...p);
     if (flat) m.quaternion.setFromEuler(new THREE.Euler(-Math.PI / 2, 0, spin)); else if (wall) m.quaternion.setFromEuler(new THREE.Euler(0, Math.PI, spin)); else { m.quaternion.copy(cam.quaternion); m.rotateZ(spin); } m.scale.setScalar(s); }
 }
+
+/** a bowed head, painted over a front-view kneel2 figure (the shared rig has no downward gaze): the hair comes further down the
+ *  head and the face sits low on it, the upper lids lowered and the pupils under them */
+const bowedFace = (p: Pen, o: Outfit, seed: number) => {
+  const H = headBlob(seed, 118, 0), W = 2 * H.a, HH = 2 * H.b, u = (W / 100) * TOON.face, hc = 975 - 0.36 * HH - 1.1 * HH - H.b, skin = o.skin ?? "#f0c49c", ink = "#120c16";
+  const inner = blobPts(300, hc, H).map(([x, y]) => [300 + (x - 300) * 0.95, hc + (y - hc) * 0.95] as [number, number]);
+  p.rot = null;
+  p.clip(inner, () => {
+    p.ell(300, hc, W, HH, skin, 0);
+    const edge = hc - 0.04 * W, hair: [number, number][] = [[300 - W, hc - HH], [300 + W, hc - HH]];
+    for (let i = 10; i >= -10; i--) hair.push([300 + (i / 10) * 0.55 * W, edge + 0.13 * W * (Math.abs(i) / 10) ** 2 - 0.05 * W * Math.max(0, 1 - Math.abs(i - 3) / 3)]);
+    p.poly(hair, o.hair ?? "#4a2c18", 0);
+    p.stroke(hair.slice(2), 2.4 * u, ink);
+  });
+  const ey = hc + 0.17 * W;
+  for (const s of [-1, 1]) { const x = 300 + s * 13.5 * u;
+    p.ell(x, ey, 9.5 * u, 9.5 * u, "#ffffff", 2.4 * u); p.dot(x - s * 1.5 * u, ey + 4.6 * u, 4.3 * u, ink);
+    p.ell(x, ey, 9.5 * u, 9.5 * u, skin, 0, 180, 360); p.stroke([[x - 10.5 * u, ey], [x + 10.5 * u, ey]], 3 * u, ink);
+    p.stroke([[x - 7 * u, ey - 14 * u], [x + 7 * u, ey - 14 * u]], 3.4 * u, o.browCol ?? ink); }
+  p.stroke([[300 - 6 * u, ey + 17 * u], [300 + 6 * u, ey + 17 * u]], 3 * u, ink);
+};
 
 /** a moving thing's pose: where (its ground point), its yaw (0 = front toward -z), shown or not */
 type Pose = { p: V3; yaw?: number };
@@ -180,9 +202,9 @@ export class BcWorld {
         if (q.skinHands) for (const hwp of q.hw ?? []) { const m = this.skin[si++]; if (!m) break; const wp = V(...hwp), dir = wp.clone().sub(cam.position), tt = o3.clone().sub(cam.position).dot(n3) / dir.dot(n3), pc = cam.position.clone().addScaledVector(dir, tt);
           m.visible = true; m.position.copy(pc); m.quaternion.copy(cam.quaternion); m.translateZ(0.05); m.scale.setScalar(0.04); }
         const hk = hr || hl ? [hr, hl].flat().map((x) => (x ?? 9).toFixed(2)).join(",") : "";
-        const eb = q.eyes ?? bl, kkey = `F|${w.key}|${q.expr}|${q.look ?? 0}|${(q.headTilt ?? 0).toFixed(2)}|${q.facing ?? 0}|${eb}|${q.wave ?? "-"}|${hk}|${q.march === undefined ? "" : Math.round(q.march * 12)}|${lt.toFixed(2)}|${q.mode ?? ""}|${back ? "B" : ""}|${(q.lean ?? 0).toFixed(1)}`;
+        const eb = q.eyes ?? bl, kkey = `F|${w.key}|${q.expr}|${q.look ?? 0}|${(q.headTilt ?? 0).toFixed(2)}|${q.facing ?? 0}|${eb}|${q.wave ?? "-"}|${hk}|${q.march === undefined ? "" : Math.round(q.march * 12)}|${lt.toFixed(2)}|${q.mode ?? ""}|${back ? "B" : ""}|${(q.lean ?? 0).toFixed(1)}|${q.bowed ? "D" : ""}`;
         const hands = hr || hl ? { r: hr ? [300 + hr[0] / SUc, 975 - hr[1] / SUc] as [number, number] : undefined, l: hl ? [300 + hl[0] / SUc, 975 - hl[1] / SUc] as [number, number] : undefined } : undefined;
-        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodyFront(p, w.o, { mode: q.mode ?? (q.march === undefined ? "stand" : "march"), phase: q.march === undefined ? undefined : Math.round(q.march * 12) / 12, expr: q.expr, look: q.look ?? 0, headTilt: q.headTilt ?? 0, facing: q.facing ?? 0, blink: eb, wave: hands ? undefined : q.wave, hands, light: lt, seed: w.seed, back, tilt: q.lean ?? 0 }));
+        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => { bodyFront(p, w.o, { mode: q.mode ?? (q.march === undefined ? "stand" : "march"), phase: q.march === undefined ? undefined : Math.round(q.march * 12) / 12, expr: q.expr, look: q.look ?? 0, headTilt: q.headTilt ?? 0, facing: q.facing ?? 0, blink: eb, wave: hands ? undefined : q.wave, hands, light: lt, seed: w.seed, back, tilt: q.lean ?? 0 }); if (q.bowed) bowedFace(p, w.o, w.seed); });
       }
       act.mesh.visible = true;
       act.mesh.position.set(...q.p);

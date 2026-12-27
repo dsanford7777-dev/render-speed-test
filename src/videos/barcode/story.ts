@@ -54,6 +54,7 @@ export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? S
 export type Cam = { pos: V3; look: V3; fov: number; roll: number };
 export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?: number; facing?: -1 | 0 | 1; wave?: number; low?: boolean; extra?: boolean;
   march?: number; hw?: V3[]; s?: number; tilt?: number; mode?: "stand" | "sit" | "kneel" | "kneel2";
+  /** head bowed, eyes lowered (front view, kneel2): looking at the ground in front of them */ bowed?: boolean;
   skinHands?: boolean; lean?: number; eyes?: number; seated?: boolean; air?: boolean; noCast?: boolean; onBoard?: boolean; y0?: number;
   /** the way they face (a yaw: 0 = +z) */ heading?: number;
   side?: { phase: number; mirror: boolean; stride?: number; carry?: V3; carry2?: V3; stand?: boolean; point?: V3; sit?: boolean; kneel?: boolean } };
@@ -84,26 +85,31 @@ const room = (x: number, st: Omit<St3, "light" | "set">, light: Light = "room"):
 const rcam = (x: number, y: number, z: number, ly: number, fov: number, lx = 0): Cam => cm(Rm(x + lx, y, z), Rm(x + lx, ly, 0.5), fov);
 
 /** the hand with four fingers in the sand at `h` (wrist toward +z), its grooves trailing L metres toward the camera, sand
- *  heaped before the fingers, and the shirt-sleeved forearm to `sh` */
-const dragging = (h: V3, L: number, sh?: V3, k = 1): Fg[] => [{ kind: "grooves", p: add(h, 0, 0, -0.005), w: Math.round((L * 100) / k), s: k }, { kind: "hand", p: h, s: k }, { kind: "clumps", p: add(h, 0, 0, 0.045 * k), s: k },
-  ...(sh ? [{ kind: "sleeve", p: add(h, 0, 0.17 * k, 0.33 * k), to: sh, s: k } as Fg, { kind: "ball", p: sh, s: k } as Fg] : [])];
-/** Joe kneeling behind his hand, facing the camera: his drawn right arm ends at the shoulder behind the 3D sleeve, his left hand rests on his knee */
-const kneeler = (h: V3, expr: Expr, dz = 0.56, sink = -0.2): { q: Person3; sh: V3 } => {
-  const p: V3 = [h[0] - 0.42, sink, h[2] + dz], sh: V3 = [p[0] + 0.19, sink + 0.77, p[2] - 0.03];
-  return { q: P("joe", p, expr, 0.1, { heading: PI, mode: "kneel", y0: sink, hw: [sh, [p[0] - 0.2, sink + 0.34, p[2] - 0.06]] }), sh }; };
+ *  heaped before the fingers, and the shirt-sleeved forearm to `sh` (`sk`: the sleeve's thickness) */
+const WRIST = (k: number): V3 => [0, 0.17 * k, 0.33 * k];
+const dragging = (h: V3, L: number, sh?: V3, k = 1, sk = k): Fg[] => [{ kind: "grooves", p: add(h, 0, 0, -0.005), w: Math.round((L * 100) / k), s: k }, { kind: "hand", p: h, s: k }, { kind: "clumps", p: add(h, 0, 0, 0.045 * k), s: k },
+  ...(sh ? [{ kind: "sleeve", p: add(h, ...WRIST(k)), to: sh, s: sk } as Fg, { kind: "ball", p: sh, s: sk } as Fg] : [])];
+/** Joe on his knees just behind his hand, facing the camera, the hand in front of one shoulder: his legs are folded on the sand
+ *  (the drawn card sunk to the hips, the thighs in 3D), the 3D sleeve is his drawn right arm (an ordinary arm's length from the
+ *  shoulder to the sand), his left hand rests on his thigh */
+const kneeler = (h: V3, expr: Expr): { q: Person3; sh: V3; knees: Fg } => {
+  const sink = -0.14, p: V3 = [h[0] - 0.29, sink, h[2] + 0.54], sh: V3 = [p[0] + 0.17, sink + 0.6, p[2] - 0.02];
+  return { q: P("joe", p, expr, 0.1, { heading: PI, mode: "kneel2", y0: sink, hw: [sh, [p[0] - 0.2, 0.12, p[2] - 0.12]] }), sh, knees: { kind: "knees", p: [p[0], 0, p[2]] } }; };
 
 /** captions sit under the grooves while the first picture plays, so they are never on the hand */
 export const HOOK_END = W(0, "by");
+/** and under the marks he looks down at, in the "look" shot */
+export const LOW_CAPS: [number, number] = [W(3, "Then"), W(3, "stretch")];
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // frame 0: Joe on his knees, four fingers in the sand pulling toward himself, four lines (wide and narrow) behind them
-  hook: (s, f) => { const u = u01(s, f), h = Bc(0.03, 0, 0.02 + 0.1 * u), k = kneeler(h, "smile", 0.6, -0.2);
-    return { light: "day", set: "beach", dof: 0.002, focus: h, cam: beachCam([-0.13, 2.0 - 0.05 * u, -2.6 + 0.08 * u], [-0.13, 0.36, 0.05], 40),
-      people: [k.q], fg: [...dragging(h, 0.62 + 0.1 * u, k.sh, 1.6), { kind: "star", p: Bc(-0.6, 0, -0.1) }, { kind: "shells", p: Bc(0.5, 0, -0.95) }],
-      subjects: [["the hand in the lines", add(h, 0, 0.1, 0.08), 0.15], ["the man", head(k.q.p, 0.95), 0.3]] }; },
+  hook: (s, f) => { const u = u01(s, f), h = Bc(0.02, 0, 0.02 + 0.08 * u), k = kneeler(h, "smile");
+    return { light: "day", set: "beach", flatSun: true, dof: 0.001, focus: h, cam: beachCam([-0.17, 2.6 - 0.06 * u, -2.7 + 0.08 * u], [-0.17, 0.57, 0.05], 36),
+      people: [k.q], fg: [k.knees, ...dragging(h, 0.74 + 0.08 * u, k.sh, 1.0, 0.72), { kind: "star", p: Bc(-0.5, 0, 0.0) }, { kind: "shells", p: Bc(-0.62, 0, -0.5) }],
+      subjects: [["the hand in the lines", add(h, 0, 0.14, 0.17), 0.15], ["the man", head(k.q.p, 0.95), 0.3]] }; },
   // by a man dragging four fingers toward himself: from the side, he pulls the hand back toward his knees
   man: (s, f) => { const u = u01(s, f), hx = -0.5 + 0.3 * smooth(u), h = Bc(hx, 0, 0), J: V3 = Bc(0.24, 0, 0.02);
-    return { light: "day", set: "beach", dof: 0.002, focus: h, cam: beachCam([-0.08, 2.3, -4.0], [-0.08, 0.12, 0], 37),
+    return { light: "day", set: "beach", flatSun: true, dof: 0.002, focus: h, cam: beachCam([-0.08, 2.3, -4.0], [-0.08, 0.12, 0], 37),
       people: [P("joe", J, "smile", 0, { side: { phase: 0, mirror: true, kneel: true, point: add(J, -0.12, 0.62, -0.05) } })],
       fg: [{ kind: "grooves", p: h, w: Math.round(10 + 26 * smooth(u)), yaw: PI / 2, s: 1.4 }, { kind: "hand", p: h, yaw: PI / 2, s: 1.4 }, { kind: "sleeve", p: add(h, 0.46, 0.24, 0), to: add(J, -0.1, 0.62, -0.06), s: 1.2 }, { kind: "ball", p: add(J, -0.1, 0.62, -0.06), s: 1.2 }, { kind: "shells", p: Bc(-0.2, 0, -0.9) }, { kind: "star", p: Bc(0.3, 0, -1.6) }],
       subjects: [["the man", head(J, 0.95), 0.3], ["the hand", add(h, 0, 0.1, 0), 0.15]] }; },
@@ -118,16 +124,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "day", set: "beach", dof: 0.001, focus: M0, cam: mv(beachCam([0, 2.6, -1.45], [0, 0, -0.14], 40), beachCam([0, 2.35, -1.3], [0, 0, -0.14], 40), u),
       fg: [{ kind: "morse", p: M0, w: 0, s: 2.4 }, { kind: "star", p: Bc(0.3, 0, -0.75) }, { kind: "shells", p: Bc(-0.28, 0, -0.62) }, { kind: "shells", p: Bc(0.2, 0, 0.55) }],
       subjects: [["the marks", M0, 0.2]] }; },
-  // Then he looked down: close on his face, looking at the marks
-  look: (s, f) => { const u = u01(s, f), J: V3 = Bc(0, -0.2, 0.9);
-    return { light: "day", set: "beach", dof: 0.004, focus: head(J, 0.95), closeup: true, cam: mv(beachCam([0.35, 1.5, -1.9], [0, 0.52, 0.7], 40), beachCam([0.3, 1.45, -1.7], [0, 0.52, 0.7], 40), u),
-      people: [P("joe", J, u < 0.55 ? "smile" : "grin", 0, { heading: PI, mode: "kneel", y0: -0.2, headTilt: 0.12 })],
-      fg: [{ kind: "morse", p: Bc(0, 0, 0.45), w: 0, s: 2 }, { kind: "star", p: Bc(-0.3, 0, 0.05) }],
-      subjects: [["Joe", head(J, 0.95), 0.3]] }; },
+  // Then he looked down: on his knees behind the marks, head bowed, eyes on them
+  look: (s, f) => { const u = u01(s, f), J: V3 = Bc(0, -0.14, 0.62), bowed = f - s.a >= 7, M0 = Bc(0, 0, 0.3);
+    return { light: "day", set: "beach", flatSun: true, dof: 0.002, focus: head(J, 0.9), closeup: true, cam: mv(beachCam([0.2, 2.2, -2.35], [0, 0.62, 0.3], 39), beachCam([0.18, 2.14, -2.22], [0, 0.62, 0.3], 39), u),
+      people: [P("joe", J, "smile", 0, { heading: PI, mode: "kneel2", y0: -0.14, bowed })],
+      fg: [{ kind: "knees", p: Bc(0, 0, 0.62) }, { kind: "morse", p: M0, w: 0, s: 1.7 }, { kind: "shells", p: Bc(-0.2, 0, -0.4) }, { kind: "star", p: Bc(0.36, 0, -0.2) }],
+      subjects: [["Joe", head(J, 0.9), 0.3]] }; },   // the marks sit above the lowered captions (LOW_CAPS)
   // and saw that dots could stretch into stripes, some thin, some wide: the marks run toward us into four lines
   stretch: (s, f) => { const u = u01(s, f), M0 = Bc(0, 0, 0.45), w = Math.round(100 * smooth((f - s.a) / 46));
     return { light: "day", set: "beach", dof: 0.001, focus: M0, cam: mv(beachCam([0, 3.4, -1.9], [0, 0, -0.68], 42), beachCam([0, 3.2, -1.75], [0, 0, -0.68], 42), u),
-      fg: [{ kind: "morse", p: M0, w, s: 2 }, { kind: "star", p: Bc(-0.66, 0, -0.75) }, { kind: "shells", p: Bc(0.7, 0, 0.5) }, { kind: "shells", p: Bc(0.2, 0, -1.55) }],
+      fg: [{ kind: "morse", p: M0, w, s: 2 }, { kind: "star", p: Bc(-0.52, 0, -0.75) }, { kind: "shells", p: Bc(0.7, 0, 0.5) }, { kind: "shells", p: Bc(0.2, 0, -1.55) }],
       subjects: [["the stripes", add(M0, 0, 0, -0.5), 0.15]] }; },
   // a grocery boss had asked a college in Philadelphia: the boss with a bag of groceries across the dean's desk
   boss: (s, f) => { const u = u01(s, f), D = Rm(-0.5, 0, 0.75), Bo = Rm(0.5, 0, 0.55), bag = add(Bo, -0.1, 0.82, -0.3);
@@ -140,7 +146,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   queue: (s, f) => { const u = u01(s, f), C = Mk(20 + 0.6, 0, 0.9), Ca = Mk(20 + 0.6, 0, 1.55), A = Mk(20 + 0.05, 0, 0.15), B2 = Mk(20 - 0.45, 0, 1.0), E = Mk(20 - 0.6, 0, 1.95);
     const bag = (q: V3) => add(q, 0, 0.8, -0.24);
     return { light: "shop", set: "market", dof: 0.004, focus: head(A), cam: mv(cm(Mk(20 + 0.1, 2.1, -3.9), Mk(20 + 0.05, 1.05, 0.9), 42), cm(Mk(20 - 0.1, 2.05, -3.65), Mk(20 + 0.05, 1.05, 0.9), 42), u),
-      people: [P("cashier", Ca, "nervous", -0.4, { heading: PI + 0.4 }), P("shopper", A, "nervous", 0.5, { heading: PI + 0.7, hw: [add(bag(A), 0.13, 0.14, 0), add(bag(A), -0.13, 0.14, 0)] }), P("dean", B2, "set", 0.4, { heading: PI + 0.6 }), P("man", E, "set", 0.3, { heading: PI + 0.5 })],
+      people: [P("cashier", Ca, "nervous", -0.4, { heading: PI + 0.4 }), P("shopper", A, "nervous", 0.5, { heading: PI + 0.7, hw: [add(bag(A), 0.13, 0.14, 0), add(bag(A), -0.13, 0.14, 0)] }), P("lady", B2, "set", 0.4, { heading: PI + 0.6 }), P("man", E, "set", 0.3, { heading: PI + 0.5 })],
       fg: [{ kind: "bag", p: bag(A) }, { kind: "counter", p: C, w: 10 }, { kind: "register", p: add(C, 0.1, 0.92, 0) }], crop: ["the counter"],
       subjects: [["the shopper", head(A), 0.25], ["the cashier", head(Ca), 0.25]] }; },
   // The dean said no: close on the dean, his hand up, palm out
@@ -173,13 +179,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       fg: [{ kind: "suitcase", p: c }, { kind: "star", p: Bc(-0.3, 0, -1.4) }, { kind: "shells", p: Bc(0.45, 0, -1.2) }],
       subjects: [["Joe", head(J), 0.3]] }; },
   // There, with his fingers still in the sand: his hand, the lines beginning to bend
-  sweep: (s, f) => { const u = u01(s, f), h = Bc(0.02, 0, 0.1), k = kneeler(h, "smile", 0.56);
+  sweep: (s, f) => { const u = u01(s, f), h = Bc(0.02, 0, 0.1), k = kneeler(h, "smile");
     const a = 0.5 * Math.sin(smooth(u) * PI) , h2 = add(h, 0.14 * smooth(u), 0, 0);
-    return { light: "day", set: "beach", dof: 0.002, focus: h, cam: mv(beachCam([0.5, 2.4, -3.0], [0, 0.12, 0.1], 45), beachCam([0.45, 2.3, -2.8], [0, 0.12, 0.1], 45), u),
-      people: [k.q], fg: [{ kind: "grooves", p: add(h, 0, 0, -0.005), w: 46, yaw: a * 0.6, s: 1.3 }, { kind: "hand", p: h2, yaw: a, s: 1.3 }, { kind: "sleeve", p: add(h2, 0.43 * Math.sin(a), 0.22, 0.43 * Math.cos(a)), to: k.sh, s: 1.3 }, { kind: "ball", p: k.sh, s: 1.3 }, { kind: "star", p: Bc(-0.5, 0, -0.75) }, { kind: "shells", p: Bc(0.4, 0, -1.0) }],
+    return { light: "day", set: "beach", flatSun: true, dof: 0.002, focus: h, cam: mv(beachCam([0.5, 2.4, -3.0], [0, 0.12, 0.1], 45), beachCam([0.45, 2.3, -2.8], [0, 0.12, 0.1], 45), u),
+      people: [k.q], fg: [k.knees, { kind: "grooves", p: add(h, 0, 0, -0.005), w: 60, yaw: a * 0.6, s: 1.15 }, { kind: "hand", p: h2, yaw: a, s: 1.15 }, { kind: "sleeve", p: add(h2, 0.38 * Math.sin(a), 0.2, 0.38 * Math.cos(a)), to: k.sh, s: 0.75 }, { kind: "ball", p: k.sh, s: 0.75 }, { kind: "star", p: Bc(-0.5, 0, -0.75) }, { kind: "shells", p: Bc(0.4, 0, -1.0) }],
       subjects: [["the hand", add(h, 0, 0.1, 0), 0.15], ["the man", head(k.q.p, 0.95), 0.3]] }; },
   // he swept those lines into a circle: the four lines go round into a bull's-eye
-  circle: (s, f) => { const u = u01(s, f), C = Bc(0, 0, 0), w = Math.round(100 * smooth((f - s.a) / 40)), J: V3 = Bc(0, -0.2, 0.82);
+  circle: (s, f) => { const u = u01(s, f), C = Bc(0, 0, 0), w = Math.max(10, Math.round(100 * smooth((f - s.a) / 40))), J: V3 = Bc(0, -0.2, 0.82);
     return { light: "day", set: "beach", dof: 0.001, focus: C, cam: mv(beachCam([0, 3.3, -2.8], [0, 0.08, 0.05], 43), beachCam([0, 3.1, -2.6], [0, 0.08, 0.05], 43), u),
       people: [P("joe", J, u > 0.5 ? "grin" : "smile", 0, { heading: PI, mode: "kneel", y0: -0.2 })],
       fg: [{ kind: "rings", p: C, w }, { kind: "shells", p: Bc(0.42, 0, -0.9) }, { kind: "star", p: Bc(-0.4, 0, -1.05) }],
@@ -254,8 +260,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the pack of gum", g, 0.1], ["the shopper", head(Sh), 0.25]] }; },
   // Twenty-five years after four fingers in the sand: the hand and its four lines again, seen from above
   back: (s, f) => { const u = u01(s, f), h = Bc(0, 0, 0.12 * smooth(u)), sh = add(h, 0.1, 0.6, 0.9);
-    return { light: "day", set: "beach", dof: 0.002, focus: h, cam: mv(beachCam([-0.55, 2.0, -1.25], [0, 0.0, -0.08], 40), beachCam([-0.4, 1.85, -1.1], [0, 0.0, -0.08], 40), u),
-      fg: [...dragging(h, 0.62 + 0.1 * u, sh), { kind: "shells", p: Bc(0.45, 0, -0.45) }, { kind: "star", p: Bc(-0.4, 0, 0.3) }],
+    return { light: "day", set: "beach", flatSun: true, dof: 0.002, focus: h, cam: mv(beachCam([-0.55, 2.0, -1.25], [0, 0.0, -0.08], 40), beachCam([-0.4, 1.85, -1.1], [0, 0.0, -0.08], 40), u),
+      fg: [...dragging(h, 0.62 + 0.1 * u, sh, 1, 0.75)],
       subjects: [["the four lines", add(h, 0, 0.02, -0.18), 0.15]] }; },
   // What was the last thing you scanned?: Joe stands by his lines and asks; the mascot walks in and smacks Subscribe
   end: (s, f) => { const u = u01(s, f), J: V3 = Bc(-0.5, 0, 0.3);
@@ -267,7 +273,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
 /** framing trims from the local framing check: dx slides the camera sideways (metres, + = to its right), dy moves only its
  *  aim up or down, z widens the lens */
 const TRIM: Record<string, { dx?: number; dy?: number; z?: number; like?: string[] }> = {
-  hook: { dx: 0.14, z: 1.14, dy: 0.08 }, sweep: { dx: 0.14, z: 1.14 }, circle: { z: 1.16, dy: 0.11 }, boss: { dx: 0.12, z: 1.06 }, queue: { dx: 0.24, z: 1.09 }, patent: { z: 1.1, dx: 0.07 },
+  sweep: { dx: 0.14, z: 1.14 }, circle: { z: 1.16, dy: 0.11 }, boss: { dx: 0.12, z: 1.06 }, queue: { dx: 0.24, z: 1.09 }, patent: { z: 1.1, dx: 0.07 },
   machine: { dx: 0.12, z: 1.04 }, stores: { z: 1.1 }, sale: { z: 1.13, dx: 0.08 }, quit: { dy: -0.14 }, gum: { z: 1.04 }, bulb: { dy: 0.09, z: 1.04 },
 };
 const trim = (st: St3, g: string): St3 => { const t = TRIM[g]; if (!t) return st; const c = st.cam, r = camRight(c), dx = t.dx ?? 0;
