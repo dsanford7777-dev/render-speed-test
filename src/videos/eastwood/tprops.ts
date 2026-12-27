@@ -10,9 +10,9 @@ import { buildB47, buildF86, buildMk15, buildChute, buildWingOut, buildMask, bui
 import { buildBreaker, buildMist } from "./sea";
 import { dialTex, jarTex, boardTex, plaqueTex } from "./tpaint";
 
-export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "b47x" | "elights" | "b47dx" | "wingout" | "omask" | "debris" | "scrap" | "oats" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "geiger" | "shovel" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "inkwell" | "boatwake" | "odesk" | "flag" | "typer" | "depth" | "plaque" | "adfly" | "adstop" | "adpark" | "adrun" | "carrier" | "raft" | "elevator" | "farm" | "courts" | "mcam" | "dchair" | "wreath" | "blanket" | "paddle" | "wands" | "adbent" | "airliner" | "station" | "radio" | "pool" | "o2mask" | "lifeboat" | "rocks" | "breaker" | "spray" | "drop" | "slate" | "beach" | "spill" | "puddle";
+export type TyKind = "b47" | "b47bay" | "b47dmg" | "b47gear" | "b47x" | "elights" | "b47dx" | "wingout" | "omask" | "debris" | "scrap" | "oats" | "f86" | "mk15" | "chute" | "launch" | "skiff" | "sonar" | "detector" | "geiger" | "shovel" | "jar" | "medal" | "board" | "splash" | "ring" | "sparks" | "smoke" | "pen" | "inkwell" | "boatwake" | "odesk" | "flag" | "typer" | "depth" | "plaque" | "adfly" | "adstop" | "adpark" | "adrun" | "carrier" | "raft" | "elevator" | "farm" | "courts" | "mcam" | "dchair" | "wreath" | "blanket" | "paddle" | "wands" | "adbent" | "airliner" | "station" | "radio" | "pool" | "o2mask" | "lifeboat" | "rocks" | "breaker" | "spray" | "drop" | "slate" | "beach" | "spill" | "puddle" | "rpanel";
 export type FgKind = TyKind | LnKind;
-const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "b47x", "elights", "b47dx", "wingout", "omask", "debris", "scrap", "oats", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "geiger", "shovel", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "inkwell", "boatwake", "odesk", "flag", "typer", "depth", "plaque", "adfly", "adstop", "adpark", "adrun", "carrier", "raft", "elevator", "farm", "courts", "mcam", "dchair", "wreath", "blanket", "paddle", "wands", "adbent", "airliner", "station", "radio", "pool", "o2mask", "lifeboat", "rocks", "breaker", "spray", "drop", "slate", "beach", "spill", "puddle"]);
+const TY = new Set<string>(["b47", "b47bay", "b47dmg", "b47gear", "b47x", "elights", "b47dx", "wingout", "omask", "debris", "scrap", "oats", "f86", "mk15", "chute", "launch", "skiff", "sonar", "detector", "geiger", "shovel", "jar", "medal", "board", "splash", "ring", "sparks", "smoke", "pen", "inkwell", "boatwake", "odesk", "flag", "typer", "depth", "plaque", "adfly", "adstop", "adpark", "adrun", "carrier", "raft", "elevator", "farm", "courts", "mcam", "dchair", "wreath", "blanket", "paddle", "wands", "adbent", "airliner", "station", "radio", "pool", "o2mask", "lifeboat", "rocks", "breaker", "spray", "drop", "slate", "beach", "spill", "puddle", "rpanel"]);
 
 const soft = (key: string, inner: string, outer: string) => ctex(key, 128, 128, (g) => { g.clearRect(0, 0, 128, 128); const gr = g.createRadialGradient(64, 64, 6, 64, 64, 64); gr.addColorStop(0, inner); gr.addColorStop(1, outer); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
 /** a foam ring: a soft broken white band (noise breaks, never dashes round the angle) */
@@ -264,6 +264,27 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     b.add(new THREE.TubeGeometry(cv, 32, 0.018, 8, false), M("ewHose", "#2e3430"));
     for (let k = 1; k < 22; k++) { const u = k / 22, p = cv.getPointAt(u), tg = cv.getTangentAt(u); const ring = new THREE.TorusGeometry(0.02, 0.006, 6, 12); ring.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), tg)); ring.translate(p.x, p.y, p.z); b.add(ring, M("ewHoseR", "#596058")); }
     b.add(new THREE.BoxGeometry(0.06, 0.06, 0.04).translate(0.13, 0.18, 0), M("ewFit", "#9aa0a8")); }
+  if (kind === "rpanel") { // the radio set (origin at the foot of the panel, facing local +x): two sets in a rack with round dials,
+    // a tuning window, lamps and knobs, a headset on its coiled cord; w = 1 lit, w = 2 dead (dials dark, needles down, lamps out)
+    const on = w0 === 1;
+    const face = ctex(on ? "ewRadioOn" : "ewRadioOff", 600, 960, (c) => {
+      c.fillStyle = "#3b434c"; c.fillRect(0, 0, 600, 960); c.strokeStyle = "#171b20"; c.lineWidth = 14; c.strokeRect(7, 7, 586, 946); c.fillStyle = "#171b20"; c.fillRect(0, 468, 600, 18);
+      for (const [x, y] of [[30, 30], [570, 30], [30, 440], [570, 440], [30, 516], [570, 516], [30, 930], [570, 930]]) { c.beginPath(); c.arc(x, y, 9, 0, 7); c.fillStyle = "#b8bec6"; c.fill(); }
+      const dial = (x: number, y: number, r: number, a: number) => { c.beginPath(); c.arc(x, y, r + 14, 0, 7); c.fillStyle = "#15181c"; c.fill();
+        c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = on ? "#ffd76a" : "#2a2a28"; c.fill(); c.strokeStyle = on ? "#3a2a08" : "#55534c"; c.lineWidth = 6;
+        for (let k = 0; k <= 8; k++) { const q = Math.PI * (0.85 + (1.3 * k) / 8); c.beginPath(); c.moveTo(x + Math.cos(q) * r * 0.72, y + Math.sin(q) * r * 0.72); c.lineTo(x + Math.cos(q) * r * 0.9, y + Math.sin(q) * r * 0.9); c.stroke(); }
+        const q = on ? a : Math.PI * 0.85; c.strokeStyle = on ? "#b8241c" : "#8a857a"; c.lineWidth = 11; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(q) * r * 0.78, y + Math.sin(q) * r * 0.78); c.stroke(); c.beginPath(); c.arc(x, y, 14, 0, 7); c.fillStyle = "#15181c"; c.fill(); };
+      dial(165, 180, 105, Math.PI * 1.55); dial(435, 180, 105, Math.PI * 1.35);
+      c.fillStyle = "#15181c"; c.fillRect(70, 530, 460, 140); c.fillStyle = on ? "#ffe9a8" : "#2a2a28"; c.fillRect(86, 546, 428, 108);
+      c.fillStyle = on ? "#3a2a08" : "#55534c"; for (let k = 0; k <= 24; k++) c.fillRect(104 + k * 16.3, 560, 5, k % 4 ? 30 : 52); c.fillStyle = on ? "#c8241c" : "#6a665e"; c.fillRect(on ? 350 : 100, 552, 10, 96);
+      for (const [x, col] of [[190, "#5cff7a"], [300, "#ff5040"], [410, "#5cff7a"]] as [number, string][]) { if (on) { const g = c.createRadialGradient(x, 380, 6, x, 380, 52); g.addColorStop(0, col); g.addColorStop(1, "rgba(59,67,76,0)"); c.fillStyle = g; c.fillRect(x - 52, 328, 104, 104); }
+        c.beginPath(); c.arc(x, 380, 27, 0, 7); c.fillStyle = on ? col : "#1c2024"; c.fill(); c.strokeStyle = "#b8bec6"; c.lineWidth = 6; c.stroke(); }
+      c.strokeStyle = "#15181c"; c.lineWidth = 12; for (let k = 0; k < 6; k++) { c.beginPath(); c.moveTo(330, 730 + k * 32); c.lineTo(540, 730 + k * 32); c.stroke(); }
+    });
+    b.add(new THREE.BoxGeometry(0.16, 1.0, 0.66).translate(-0.085, 0.5, 0), M("ewRadioBox", "#2c323a"));
+    { const pl = new THREE.PlaneGeometry(0.6, 0.96); pl.rotateY(Math.PI / 2); pl.translate(0.002, 0.5, 0); g.add(new THREE.Mesh(pl, new THREE.MeshBasicMaterial({ map: face }))); }
+    // knobs on the lower set (screen left is local +z), each with a white pointer
+    for (const [z, y] of [[0.19, 0.24], [0.06, 0.24], [0.19, 0.11], [0.06, 0.11]]) { b.add(new THREE.CylinderGeometry(0.042, 0.048, 0.05, 18).rotateZ(Math.PI / 2).translate(0.027, y, z), M("ewRadioKnob", "#14161a")); b.add(new THREE.BoxGeometry(0.008, 0.038, 0.01).translate(0.056, y + 0.018, z), M("ewRadioPtr", "#f0ede0")); } }
   if (kind === "rocks") { // a heap of wet shore boulders (origin at the waterline under the biggest): smooth rounded lumps, lit
     // from above and dark where wet; no ink line (its strokes hung below the waterline like legs)
     let r = 41 + 13 * (w0 || 1); const rnd = () => { r = (r * 16807) % 2147483647; return r / 2147483647; };
