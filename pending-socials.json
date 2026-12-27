@@ -488,5 +488,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "QzqfCp13XXg",
+    "release": "Blackout-20261227-0249",
+    "asset": "Blackout.mp4",
+    "publishAt": "2027-02-15T16:00:00Z",
+    "title": "4 AIs Lose the Power Grid for 30 Days. Who Survives? #ai #shorts",
+    "caption": "4 AIs Lose the Power Grid for 30 Days. Who Survives? #ai\n\nOn February 15, 2021, the Texas power grid came 4 minutes and 37 seconds from total collapse. We put Claude, GPT, Grok and Gemini on one made-up street, one house each, and cut the power 12 times.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
