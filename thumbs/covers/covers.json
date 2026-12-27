@@ -1089,5 +1089,11 @@
     ],
     "strip_y": 1680,
     "strip_h": 215
+  },
+  "BowlBoard": {
+    "theme": "football",
+    "kicker": "4 AIs · 21 BOWL GAMES",
+    "lines": [["AI BOWL PICKS", "w"], ["LEADERBOARD", "y"]],
+    "strip": "GROK IS IN LAST PLACE"
   }
 }

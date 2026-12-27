@@ -530,5 +530,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "QfNT6uX26cU",
+    "release": "BowlBoard-20261227-0518-mix",
+    "asset": "BowlBoard.mp4",
+    "publishAt": "2026-12-27T19:00:00Z",
+    "title": "Grok Is Losing to a Rule a 10-Year-Old Could Use. AI Bowl Picks. #ai #shorts",
+    "caption": "Grok Is Losing to a Rule a 10-Year-Old Could Use. AI Bowl Picks. #ai\n\nBefore the first bowl game kicked off, four AI models picked the winner of all 36 bowls outside the playoff. 21 are done, so here is the score, next to a plain rule: take the team with the better record (same record: the bigger scoring margin).\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
