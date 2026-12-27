@@ -1,26 +1,27 @@
 {
-  "release": "Zombies-20261226-1645",
+  "release": "Virus-20261226-1607",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
-  "title": "4 AIs in a Zombie Apocalypse. One Is Secretly Bitten #ai #shorts",
-  "description": "We put Claude, GPT, Grok and Gemini in one fire station with zombies outside. In every game one of them was secretly bitten, and only that AI was told. It could show the bite or hide it.\n\nDays survived, out of 240:\n- GPT: 240\n- Claude: 219\n- Gemini: 218\n- Grok: 217\n\nThe fine print:\n- 8 games of up to 30 days. Each AI was bitten in two of them. A bite turned a survivor after three nights unless someone used the one dose of the cure on them.\n- A day counts when the survivor lived into it, so a death on day 30 still counts as 30 days. GPT died on day 30 in one game.\n- Days survived was fixed as the score before the games were played.\n- Each AI knew only its survivor's name. It was not told the others were AIs or that the game stopped at day 30.\n- The rules said a bite could be shown or kept secret. They did not say which was right.\n- Eight games is a small test. Second, third and fourth place are three days apart in total.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n- Claude also wrote the game and this video, and is one of the four players.\n- Every number and quote comes from the games' own logs.\n\nThe scenes are an animation of a simulated game.\n\n#ai #zombies #survival #claude #chatgpt #gemini #grok #shorts",
+  "title": "We Gave 4 AIs a Deadly Virus. Then We Banned Lockdowns #ai #shorts",
+  "description": "Four AIs each ran their own copy of a 100-person town during the same made-up virus. Open, limited or locked down? Food trucks in or out? Testing on or off? The town falls when fewer than 10 people are left.\n\nAverage days the town stood, over 3 outbreaks:\n- Gemini 78.3, then 69.3 with lockdowns banned\n- GPT 76.7, then 69.3\n- Grok 73.0, then 68.0\n- Claude 69.7, then 69.0\n- A mayor with no AI that locked down every single day: 90.7\n\nThe fine print:\n- This is a game, not evidence about real lockdowns, real viruses or real policy. We made up the virus and set every number, and we tuned them so the choices would matter.\n- 24 AI towns: 4 AIs, 3 outbreaks, with and without lockdowns. Every AI got the same three outbreaks and the same rules. Three outbreaks is a small sample.\n- In the AI towns nobody died of hunger. Under the mayor with no AI, 31 people did, across its three towns.\n- In round 2 Gemini and GPT tied on days.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen. Claude also helped build the game.\n- Every number and quote comes from the run's own logs. The scenes are an animation of them.\n\n#ai #claude #chatgpt #gemini #grok #simulation #shorts",
   "tags": [
     "ai",
     "shorts",
-    "zombies",
-    "zombie apocalypse",
     "ai survival",
-    "survival",
+    "ai simulation",
+    "ai town",
+    "virus simulation",
+    "lockdown",
     "claude",
     "chatgpt",
     "gpt",
     "gemini",
     "grok",
     "ai experiment",
-    "ai simulation",
-    "ai runs everything"
+    "ai runs everything",
+    "which ai survives the longest"
   ],
-  "publishAt": "2027-01-29T10:00:00-06:00",
-  "thumbnail": "thumbs/covers/Zombies.jpg",
-  "comment": "You're bitten and nobody knows. Do you tell them?"
+  "publishAt": "2027-02-01T10:00:00-06:00",
+  "thumbnail": "thumbs/covers/Virus.jpg",
+  "comment": "Would you live under lockdown every day for three more weeks?"
 }
