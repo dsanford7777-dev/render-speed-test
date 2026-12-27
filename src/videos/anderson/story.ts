@@ -425,15 +425,17 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
         ...([[-2.6, -0.9, 0.6], [-2.0, 1.1, 0.8], [-1.0, -1.3, 0.7], [1.6, 1.7, 1.1], [3.5, -1.5, 1.0], [6.5, 1.8, 1.3], [12, -0.6, 2.0], [19, 3.4, 2.4], [30, -5, 3.5]] as [number, number, number][])
           .map(([x, z, r]) => ({ kind: "flecks", p: add(w0, x, seaAt(w0[0] + x, w0[2] + z, t) * amp + 0.02, z), yaw: PI / 2, w: r }))],
       subjects: [["the wreath", add(w, 0, 0.15, 0), 0.8]] }; },
-  // Do you think he ever will be?: today at the water's edge, nobody there: the empty sea and the same plain wreath afloat just
-  // off the sand (a quiet end card, no mascot and no slap: a man missing in action)
-  end: (s, f) => { const w = Co(0, 0.07, 2.6);
-    const cam = move({ pos: add(w, 0, 2.5, -8.0), look: add(w, 0, 0.3, 0) }, { pos: add(w, 0, 2.45, -7.75), look: add(w, 0, 0.3, 0) }, f, s.a, s.b);
-    return { light: "today", flatSun: true, calm: true, dof: 0.004, focus: w, cam,
-      fg: [{ kind: "wreath", p: w, yaw: PI / 2, s: 1.3 },
-        ...([[-2.2, 2.2, 1.0], [2.0, 4.5, 1.4], [-1.6, 8, 1.8], [3.5, 12, 2.4]] as [number, number, number][]).map(([x, z, r]) => ({ kind: "flecks", p: add(w, x, 0, z), yaw: PI / 2, w: r })),
-        { kind: "oats", p: add(CG(0.78, -2.3), 0, -0.55, 0), w: 0.22 }, { kind: "oats", p: add(CG(-0.82, -2.7), 0, -0.6, 0), w: 0.18 }],
-      subjects: [["the wreath", add(w, 0, 0.15, 0), 0.8]] }; },
+  // Do you think he ever will be?: today on the shore, nobody there and nothing on the water: the empty sand and the open sea
+  // (the end card: the mascot walks in at the left and smacks Subscribe; the sand reaches up past his feet)
+  end: (s, f) => { const cam = move({ pos: Co(0, 5.1, -24), look: Co(0, 0.35, 0), fov: 46 }, { pos: Co(0, 5.04, -23.4), look: Co(0, 0.35, 0), fov: 46 }, f, s.a, s.b);
+    return { light: "today", flatSun: true, calm: true, dof: 0.001, focus: Co(0, 0.1, -6), cam,
+      fg: [
+        // the waterline's foam and a low wave turning over just off it
+        ...([[-7, 0.1, 2.6], [-3.6, -0.25, 2.2], [-0.6, 0.15, 2.8], [2.9, -0.2, 2.4], [6.4, 0.1, 2.7]] as [number, number, number][]).map(([x, z, r]) => ({ kind: "flecks", p: Co(x, 0.05, z), yaw: 0, w: r })),
+        { kind: "breaker", p: Co(1.0, 0, 7.5), yaw: 0, w: 16 },
+        { kind: "shells", p: CG(-1.2, -12.5), w: 4.5 }, { kind: "shells", p: CG(2.6, -9.5), w: 3.5 }, { kind: "shells", p: CG(0.6, -15), w: 3 },
+        { kind: "oats", p: add(CG(2.7, -12.5), 0, -0.2, 0), w: 0.9 }, { kind: "oats", p: add(CG(-2.9, -10), 0, -0.2, 0), w: 0.8 }],
+      subjects: [["the shore", Co(0, 0.05, 0), 0.5]] }; },
 };
 
 /** framing trims from the local framing check: dx slides the camera sideways (metres, + = to its right), dy moves only its
