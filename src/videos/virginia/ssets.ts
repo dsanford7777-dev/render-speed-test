@@ -16,7 +16,7 @@ const noInk = <O extends THREE.Object3D>(o: O) => { o.traverse((c) => c.layers.s
 
 export type RoomKind = "parlor" | "news" | "school" | "home" | "hall" | "back";
 export const ROOM_KINDS: RoomKind[] = ["parlor", "news", "school", "home", "hall", "back"];
-export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; plain: THREE.Group; lamp: THREE.PointLight; win: THREE.PointLight };
+export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; plain: THREE.Group; lamp: THREE.PointLight; win: THREE.PointLight; garland: THREE.Mesh; hallTable: THREE.Group };
 
 /** one room: plaster walls over a wood wainscot, a plank floor, a ceiling, tall windows on the +x wall (screen left), a
  *  panelled door on the -x wall (screen right); the hall and backstage dressings hang drapes over the walls */
@@ -39,10 +39,19 @@ export function buildRoom(): RoomSet {
     b.build(plain, true); }
   const dress = Object.fromEntries(ROOM_KINDS.map((k) => [k, new THREE.Group()])) as Record<RoomKind, THREE.Group>;
   for (const g of Object.values(dress)) G.add(g);
-  const desk = (b: Batch, x: number, z: number, w: number, d: number, col: string, y = DESK.y) => { const m = M("vgDesk" + col, col);
-    b.add(B(ox + x - w / 2, y - 0.05, z - d / 2, ox + x + w / 2, y, z + d / 2), m);
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.add(B(ox + x + sx * (w / 2 - 0.08) - 0.05, 0, z + sz * (d / 2 - 0.1) - 0.05, ox + x + sx * (w / 2 - 0.08) + 0.05, y - 0.05, z + sz * (d / 2 - 0.1) + 0.05), m);
-    b.add(B(ox + x - w / 2 + 0.05, 0.3, z + d / 2 - 0.08, ox + x + w / 2 - 0.05, y - 0.05, z + d / 2 - 0.04), m); };
+  // a pedestal desk: a lighter top with a green leather blotter, a drawer pedestal (raised on four feet, three drawers with brass
+  // knobs) at each end and an open kneehole between them (the one sitting behind it shows through), a rail under the top
+  const desk = (b: Batch, x: number, z: number, w: number, d: number, col: string, y = DESK.y) => { const m = M("vgDesk" + col, col), top = M("vgDeskTop" + col, "#8a5c36"), drw = M("vgDrawer" + col, "#6a4228"), brs = M("vgBrass", "#c89a40");
+    b.add(B(ox + x - w / 2 - 0.03, y - 0.05, z - d / 2 - 0.03, ox + x + w / 2 + 0.03, y, z + d / 2 + 0.03), top);
+    b.add(B(ox + x - w / 2 + 0.2, y, z - d / 2 + 0.12, ox + x + w / 2 - 0.2, y + 0.006, z + d / 2 - 0.12), M("vgBlotter", "#2e4a3a"));
+    const pw = Math.min(0.46, w * 0.28), fz = z - d / 2;
+    for (const sx of [-1, 1]) { const x0 = ox + x + sx * (w / 2 - pw / 2 - 0.02);
+      b.add(B(x0 - pw / 2, 0.09, z - d / 2 + 0.02, x0 + pw / 2, y - 0.05, z + d / 2 - 0.02), m);
+      for (const fx of [-1, 1]) for (const fz2 of [-1, 1]) b.add(B(x0 + fx * (pw / 2 - 0.04) - 0.035, 0, z + fz2 * (d / 2 - 0.08) - 0.035, x0 + fx * (pw / 2 - 0.04) + 0.035, 0.09, z + fz2 * (d / 2 - 0.08) + 0.035), m);
+      const dh = (y - 0.05 - 0.09) / 3; for (let k = 0; k < 3; k++) { const y0 = 0.09 + k * dh + 0.015;
+        b.add(B(x0 - pw / 2 + 0.03, y0, fz - 0.004, x0 + pw / 2 - 0.03, y0 + dh - 0.03, fz + 0.022), drw);
+        b.add(new THREE.SphereGeometry(0.022, 8, 6).translate(x0, y0 + (dh - 0.03) / 2, fz - 0.012), brs); } }
+    b.add(B(ox + x - w / 2 + pw + 0.04, y - 0.15, fz + 0.06, ox + x + w / 2 - pw - 0.04, y - 0.05, fz + 0.09), m); };
   const paperStack = (b: Batch, x: number, y: number, z: number, n: number, seed: number) => { for (let k = 0; k < n; k++) b.add(new THREE.BoxGeometry(0.3, 0.012, 0.22).rotateY((rr(k + seed) - 0.5) * 0.7).translate(ox + x + (rr(k * 3 + seed) - 0.5) * 0.05, y + 0.006 + k * 0.013, z), M("vgSheet" + (k % 3), ["#f2ead6", "#e8dcc0", "#f6f2e6"][k % 3])); };
   const envStack = (b: Batch, x: number, y: number, z: number, n: number, seed: number) => { for (let k = 0; k < n; k++) b.add(new THREE.BoxGeometry(0.24, 0.012, 0.15).rotateY((rr(k + seed) - 0.5) * 0.8).translate(ox + x + (rr(k * 5 + seed) - 0.5) * 0.18, y + 0.006 + k * 0.013, z + (rr(k * 7 + seed) - 0.5) * 0.12), lam("vgEnvM" + (k % 4), () => ({ map: envTex(k % 4) }))); };
   const wallPlane = (R: THREE.Object3D, mat: THREE.Material, inset: number, y0: number, y1: number) => {
@@ -67,14 +76,8 @@ export function buildRoom(): RoomSet {
     for (const sx of [-1, 1]) b.add(B(ox + mx + sx * 0.9 - 0.02, 0, z1 - 0.72, ox + mx + sx * 0.9 + 0.02, 0.12, z1 - 0.4), brass);
     b.add(new THREE.CylinderGeometry(0.06, 0.08, 0.3, 12).translate(ox + mx - 0.6, 1.38, z1 - 0.25), brass); b.add(new THREE.CylinderGeometry(0.06, 0.08, 0.3, 12).translate(ox + mx + 0.6, 1.38, z1 - 0.25), brass);
     frame(R, b, mx, 2.25, 1.1, 0.8);
-    // the armchair (screen right): a dark red buttoned seat, back and arms on short legs
-    { const cx = -1.9, cz = 2.6, red = M("vgPlush", "#7a2a2a"), wood = M("vgChairW", "#4a2a1a");
-      for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.add(B(ox + cx + sx * 0.36 - 0.04, 0, cz + sz * 0.32 - 0.04, ox + cx + sx * 0.36 + 0.04, 0.2, cz + sz * 0.32 + 0.04), wood);
-      b.add(B(ox + cx - 0.42, 0.2, cz - 0.38, ox + cx + 0.42, 0.46, cz + 0.38), red); b.add(B(ox + cx - 0.42, 0.46, cz + 0.22, ox + cx + 0.42, 1.12, cz + 0.4), red);
-      for (const sx of [-1, 1]) b.add(B(ox + cx + sx * 0.42 - 0.1, 0.46, cz - 0.36, ox + cx + sx * 0.42 + 0.04 * sx, 0.68, cz + 0.36), red); }
-    // the round table with a fringed cloth (a cylinder skirt) and an oil lamp with a glass shade
-    { const tx = -2.3, tz = 0.9; b.add(new THREE.CylinderGeometry(0.45, 0.52, 0.74, 24).translate(ox + tx, 0.37, tz), M("vgCloth", "#e8dcc4")); b.add(new THREE.CylinderGeometry(0.47, 0.47, 0.03, 24).translate(ox + tx, 0.755, tz), M("vgCloth2", "#f0e8d4"));
-      }
+    // (no armchair: round 3 turned the chair out; a red block cut by the frame edge read as a slab)
+    // (no round table either: its white cylinder was cut by the frame edge in shots at the right side)
     rug(b, 0, 0.8, 3.2, 3.0, "#6c302a", "#33404e");
     b.build(R, true); }
   // ---- The Sun's editorial room (1897): two desks heaped with papers and letters, the pigeonhole case, a hat stand ----
@@ -103,6 +106,8 @@ export function buildRoom(): RoomSet {
       b.add(B(ox + px - 0.3, 0.38, pz - 0.6, ox + px + 0.3, 0.42, pz - 0.36), pw); for (const sx of [-1, 1]) b.add(B(ox + px + sx * 0.26 - 0.02, 0, pz - 0.58, ox + px + sx * 0.26 + 0.02, 0.38, pz - 0.38), pi); }
     b.build(R, true); }
   // ---- the family's living room at Christmas: a sofa, a decorated tree, a garland, a side lamp, a rug ----
+  let garland!: THREE.Mesh;
+  const hallTable = new THREE.Group();
   { const R = dress.home, b = new Batch();
     const sofa = M("vgSofa", "#4a6a8a"), cush = M("vgCush", "#5a7a9a");
     b.add(B(ox - 2.4, 0.08, z1 - 1.0, ox + 0.4, 0.45, z1 - 0.15), sofa); b.add(B(ox - 2.4, 0.45, z1 - 0.4, ox + 0.4, 1.05, z1 - 0.15), sofa);
@@ -121,11 +126,21 @@ export function buildRoom(): RoomSet {
     frame(R, b, -1.0, 2.2, 0.9, 0.65);
     rug(b, 0, 1.0, 3.4, 3.2, "#8a6a4a", "#4a3424");
     b.build(R, true);
-    const gar = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.4, (W - 0.4) * 160 / 1024), lam("vgGarlandM", () => ({ map: garlandTex(), transparent: false, alphaTest: 0.4 }))); gar.rotation.y = Math.PI; gar.position.set(ox, h - 0.6, z1 - 0.03); R.add(gar); }
+    const gar = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.4, (W - 0.4) * 160 / 1024), lam("vgGarlandM", () => ({ map: garlandTex(), transparent: false, alphaTest: 0.4 }))); gar.rotation.y = Math.PI; gar.position.set(ox, h - 0.45, z1 - 0.03); R.add(gar); garland = gar; }
   // ---- the appraisal hall (1997): royal blue drapes on every wall, an appraisal table with a white cloth, two light stands ----
   { const R = dress.hall, b = new Batch();
     wallPlane(R, lam("vgDrapeBlue", () => ({ map: rep(drapeTex("#2a4a8a"), 3, 1) })), 0.2, 0, h);
-    b.add(B(ox - 0.95, 0, 1.25, ox + 0.95, 0.78, 1.95), M("vgTableCloth", "#f2eee4")); b.add(B(ox - 0.97, 0.76, 1.23, ox + 0.97, 0.8, 1.97), M("vgTableTop", "#f6f4ee"));
+    // the appraisal table is its own group (hallTable) so a close shot can leave it out (St3.noTable)
+    // round 3 group 5: was a featureless white box. Now a table you can read: four wooden legs, a cream cloth over the top that hangs
+    // front and sides to a red hem band (the legs show below it), vertical fold strips down the front, a darker wooden edge under the top
+    { const tb = new Batch(), x0 = ox - 0.95, x1 = ox + 0.95, za = 1.25, zb = 1.95, wood = M("vgTblWood", "#5a3a22"), cl = M("vgTblCloth", "#e9e1cd"), fold = M("vgTblFold", "#cdc3aa"), hem = M("vgTblHem", "#a82c2c"), edge = M("vgTblEdge", "#7a5030");
+      for (const lx of [x0 + 0.07, x1 - 0.07]) for (const lz of [za + 0.07, zb - 0.07]) tb.add(B(lx - 0.045, 0, lz - 0.045, lx + 0.045, 0.74, lz + 0.045), wood);
+      tb.add(B(x0 - 0.02, 0.72, za - 0.02, x1 + 0.02, 0.77, zb + 0.02), edge);
+      tb.add(B(x0 - 0.04, 0.77, za - 0.04, x1 + 0.04, 0.795, zb + 0.04), cl);
+      tb.add(B(x0 - 0.04, 0.4, za - 0.06, x1 + 0.04, 0.795, za - 0.035), cl); tb.add(B(x0 - 0.06, 0.4, za - 0.06, x0 - 0.035, 0.795, zb + 0.04), cl); tb.add(B(x1 + 0.035, 0.4, za - 0.06, x1 + 0.06, 0.795, zb + 0.04), cl);
+      tb.add(B(x0 - 0.04, 0.4, za - 0.066, x1 + 0.04, 0.47, za - 0.06), hem); tb.add(B(x0 - 0.066, 0.4, za - 0.066, x0 - 0.06, 0.47, zb + 0.04), hem); tb.add(B(x1 + 0.06, 0.4, za - 0.066, x1 + 0.066, 0.47, zb + 0.04), hem);
+      for (let k = 1; k < 10; k++) { const fx = x0 + (k * (x1 - x0)) / 10; tb.add(B(fx - 0.014, 0.47, za - 0.066, fx + 0.014, 0.78, za - 0.06), fold); }
+      tb.build(hallTable, true); R.add(hallTable); }
     for (const sx of [-2.4, 2.4]) { b.add(new THREE.CylinderGeometry(0.025, 0.025, 2.3, 8).translate(ox + sx, 1.15, 3.0), M("vgStand", "#2a2a2e"));
       for (let k = 0; k < 3; k++) { const a = (k * Math.PI * 2) / 3; b.add(new THREE.BoxGeometry(0.03, 0.03, 0.55).rotateX(-0.6).rotateY(a).translate(ox + sx + Math.sin(a) * 0.15, 0.18, 3.0 + Math.cos(a) * 0.15), M("vgStand", "#2a2a2e")); }
       b.add(B(ox + sx - 0.22, 2.25, 2.85, ox + sx + 0.22, 2.6, 3.15), M("vgLampBox", "#2a2a2e")); b.add(B(ox + sx - 0.18, 2.29, 2.84, ox + sx + 0.18, 2.56, 2.85), new THREE.MeshBasicMaterial({ color: "#fff4d8" })); }
@@ -134,13 +149,13 @@ export function buildRoom(): RoomSet {
   { const R = dress.back, b = new Batch();
     wallPlane(R, lam("vgDrapeDark", () => ({ map: rep(drapeTex("#3a3640"), 3, 1) })), 0.2, 0, h);
     const caseM = M("vgCase2", "#26262a"), metal = M("vgMetal", "#a8a8b0");
-    for (const [x, z, w, y0, hh] of [[-2.2, 2.6, 1.0, 0, 0.9], [-2.2, 2.6, 0.7, 0.9, 0.55], [1.8, 3.3, 1.1, 0, 0.8]] as [number, number, number, number, number][]) { b.add(B(ox + x - w / 2, y0, z - 0.35, ox + x + w / 2, y0 + hh, z + 0.35), caseM);
+    for (const [x, z, w, y0, hh] of [[-2.2, 2.6, 1.0, 0, 0.9], [-2.2, 2.6, 0.7, 0.9, 0.55]] as [number, number, number, number, number][]) { b.add(B(ox + x - w / 2, y0, z - 0.35, ox + x + w / 2, y0 + hh, z + 0.35), caseM);
       for (const sx of [-1, 1]) for (const yy of [y0 + 0.06, y0 + hh - 0.06]) b.add(B(ox + x + sx * (w / 2 - 0.04) - 0.04, yy - 0.05, z - 0.37, ox + x + sx * (w / 2 - 0.04) + 0.04, yy + 0.05, z - 0.34), metal); }
     b.add(new THREE.CylinderGeometry(0.025, 0.025, 2.8, 8).translate(ox + 2.3, 1.4, 2.6), M("vgStand", "#2a2a2e")); b.add(new THREE.CylinderGeometry(0.25, 0.28, 0.05, 16).translate(ox + 2.3, 0.025, 2.6), M("vgStand", "#2a2a2e")); b.add(B(ox + 2.12, 2.75, 2.5, ox + 2.48, 3.0, 2.8), M("vgLampBox", "#2a2a2e"));
     b.add(B(ox + 2.15, 2.78, 2.49, ox + 2.45, 2.97, 2.5), new THREE.MeshBasicMaterial({ color: "#fff4d8" }));
     b.build(R, true); }
   const lamp = new THREE.PointLight("#ffe2b0", 4, 12, 1.4); lamp.position.set(ox, 3.2, 0.4); G.add(lamp);
   const win = new THREE.PointLight("#e8f0ff", 6, 14, 1.2); win.position.set(ox + W / 2 - 0.8, 2.2, -0.9); G.add(win);
-  noInk(G); return { group: G, dress, plain, lamp, win };
+  noInk(G); return { group: G, dress, plain, lamp, win, garland, hallTable };
 }
 export type { V3 };

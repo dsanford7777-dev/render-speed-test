@@ -49,3 +49,10 @@ def plain(text):
 
 def has_link(text):
     return bool(re.search(SITES, text))
+
+
+def strip_sponsors(text):
+    """(text without the paragraphs that link to a sponsor's site, [those paragraphs]). Daniel, Dec 21 2026: sponsors out."""
+    paras = re.split(r"\n[ \t]*\n", text)
+    gone = [p for p in paras if has_link(p)]
+    return ("\n\n".join(p for p in paras if not has_link(p)) if gone else text), gone

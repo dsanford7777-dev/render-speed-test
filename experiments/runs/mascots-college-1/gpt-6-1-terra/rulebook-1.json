@@ -1,0 +1,71 @@
+{
+ "round": "rulebook",
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 1,
+ "prompt": "You are one of four judges deciding which college football mascot is the dumbest.\nBefore you see any mascot, write your own scoring rulebook.\n- Exactly four categories, each scored 0 to 10. Higher always means dumber.\n- For each: a name, a one-sentence definition, and what a low (0-3), middle (4-6) and high (7-10) score looks like.\n- Another judge must be able to use it without asking you anything.\n- Do not name any team or mascot. Do not score players, fans, schools or real people.\nReply with ONE JSON object and nothing else:\n{\"categories\": [{\"name\": \"...\", \"definition\": \"...\", \"low\": \"...\", \"middle\": \"...\", \"high\": \"...\"}, ... exactly 4], \"what_dumb_means\": \"<one sentence>\"}\n",
+ "prompt_sha256": "5aaef5465334f0d5b4451916154077dc6a044f1d360091c94f8b06c9d333afb3",
+ "rulebook_of": null,
+ "photos": 0,
+ "asks": [
+  {
+   "asked_at": "2026-12-23T08:25:33Z",
+   "problems": [],
+   "reply": "{\"categories\":[{\"definition\":\"Measures how poorly the mascot’s defining traits support the role or impression it is meant to convey.\",\"high\":\"7–10: Its defining traits strongly contradict or undermine the impression it appears meant to convey.\",\"low\":\"0–3: Its defining traits clearly and consistently support a recognizable impression.\",\"middle\":\"4–6: Its defining traits send mixed signals or only partly support a recognizable impression.\",\"name\":\"Conceptual coherence\"},{\"definition\":\"Measures how much the mascot’s name and depicted identity fit together in an understandable way.\",\"high\":\"7–10: The name and depicted identity are strikingly mismatched or difficult to connect.\",\"low\":\"0–3: The name and depicted identity plainly fit together.\",\"middle\":\"4–6: The connection is plausible but takes some interpretation.\",\"name\":\"Name–identity fit\"},{\"definition\":\"Measures how effectively the mascot communicates its identity through its recognizable features.\",\"high\":\"7–10: Its features make its identity confusing or hard to distinguish.\",\"low\":\"0–3: Its features make its identity immediately clear and distinctive.\",\"middle\":\"4–6: Its identity is recognizable but relies on a few unclear or generic features.\",\"name\":\"Clarity of identity\"},{\"definition\":\"Measures how much the mascot’s presentation seems to invite unintended silliness rather than a coherent intended impression.\",\"high\":\"7–10: Its presentation readily produces an unintended comic or foolish impression that overwhelms the intended one.\",\"low\":\"0–3: Its presentation consistently supports its apparent intended impression without inviting unintended silliness.\",\"middle\":\"4–6: Its presentation has some awkward or silly elements, but the intended impression remains apparent.\",\"name\":\"Unintended silliness\"}],\"what_dumb_means\":\"Here, dumb means that a mascot’s own concept and presentation seem incoherent, confusing, or unintentionally foolish, not that any person associated with it lacks intelligence.\"}",
+   "input_tokens": 259,
+   "output_tokens": 385,
+   "usd": 0.00065,
+   "raw_usage": {
+    "input_tokens_details": {
+     "cache_write_tokens": 0,
+     "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 0
+     },
+     "cached_tokens": 0
+    },
+    "total_tokens": 644,
+    "output_tokens": 385,
+    "input_tokens": 259,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "seconds": 9.4
+  }
+ ],
+ "parsed": {
+  "categories": [
+   {
+    "definition": "Measures how poorly the mascot’s defining traits support the role or impression it is meant to convey.",
+    "high": "7–10: Its defining traits strongly contradict or undermine the impression it appears meant to convey.",
+    "low": "0–3: Its defining traits clearly and consistently support a recognizable impression.",
+    "middle": "4–6: Its defining traits send mixed signals or only partly support a recognizable impression.",
+    "name": "Conceptual coherence"
+   },
+   {
+    "definition": "Measures how much the mascot’s name and depicted identity fit together in an understandable way.",
+    "high": "7–10: The name and depicted identity are strikingly mismatched or difficult to connect.",
+    "low": "0–3: The name and depicted identity plainly fit together.",
+    "middle": "4–6: The connection is plausible but takes some interpretation.",
+    "name": "Name–identity fit"
+   },
+   {
+    "definition": "Measures how effectively the mascot communicates its identity through its recognizable features.",
+    "high": "7–10: Its features make its identity confusing or hard to distinguish.",
+    "low": "0–3: Its features make its identity immediately clear and distinctive.",
+    "middle": "4–6: Its identity is recognizable but relies on a few unclear or generic features.",
+    "name": "Clarity of identity"
+   },
+   {
+    "definition": "Measures how much the mascot’s presentation seems to invite unintended silliness rather than a coherent intended impression.",
+    "high": "7–10: Its presentation readily produces an unintended comic or foolish impression that overwhelms the intended one.",
+    "low": "0–3: Its presentation consistently supports its apparent intended impression without inviting unintended silliness.",
+    "middle": "4–6: Its presentation has some awkward or silly elements, but the intended impression remains apparent.",
+    "name": "Unintended silliness"
+   }
+  ],
+  "what_dumb_means": "Here, dumb means that a mascot’s own concept and presentation seem incoherent, confusing, or unintentionally foolish, not that any person associated with it lacks intelligence."
+ },
+ "valid": true
+}

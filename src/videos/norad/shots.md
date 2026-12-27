@@ -2,7 +2,7 @@
 
 | # | shot | frames | time | camera | words |
 |---|---|---|---|---|---|
-| 1 | hookA | 0-73 | 0:00.0-0:02.5 | moves | A phone rang inside America's air defense command, |
+| 1 | hookA | 0-73 | 0:00.0-0:02.5 | still | A phone rang inside America's air defense command, |
 | 2 | hookB | 74-151 | 0:02.5-0:05.1 | moves, whip | and a small voice asked, "Is this Santa Claus?" |
 | 3 | ad | 152-238 | 0:05.1-0:08.0 | moves | You see, in 1955, a Sears ad in a Colorado Springs |
 | 4 | direct | 239-308 | 0:08.0-0:10.3 | moves | paper told kids to call Santa direct. |

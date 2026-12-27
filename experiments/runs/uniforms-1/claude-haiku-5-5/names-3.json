@@ -1,0 +1,105 @@
+{
+ "round": "names",
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 3,
+ "prompt": "You are one of four judges ranking college football home uniforms from most iconic to least iconic.\nIconic means the look itself: a design so strong, simple or timeless that it stands on its own. Judge the uniform only: helmet, colors, stripes, jersey and pants. Do not judge the team's wins, its players or its fame.\nYou get the names of 12 schools and no pictures. Judge each school's traditional home uniform as you know it.\nReply with ONE JSON object and nothing else:\n{\"ranking\": [{\"id\": \"<id>\", \"why\": \"<at most 15 words about the uniform>\"}, ... all 12, most iconic first], \"number_one_case\": \"<two sentences>\", \"last_place_case\": \"<one sentence>\"}\nIDS\n- Texas\n- Penn State\n- Oklahoma\n- Alabama\n- Nebraska\n- Tennessee\n- LSU\n- Ohio State\n- USC\n- Notre Dame\n- Georgia\n- Michigan\n",
+ "prompt_sha256": "d28851243b3b34fc922d74425912af04449627fb65224f400c274e0b821171e0",
+ "pictures": 0,
+ "asks": [
+  {
+   "asked_at": "2026-12-24T05:14:39Z",
+   "problems": [],
+   "reply": "{\"ranking\": [{\"id\": \"Michigan\", \"why\": \"Maize helmet with blue block M, blue jersey, maize numbers: stark and instantly recognizable.\"}, {\"id\": \"Notre Dame\", \"why\": \"Navy jersey, gold numbers and gold helmet make a simple, timeless palette.\"}, {\"id\": \"Ohio State\", \"why\": \"Scarlet jersey, gray pants and the red helmet with the block O are instantly recognizable.\"}, {\"id\": \"Alabama\", \"why\": \"Crimson jersey, white pants and houndstooth-trimmed helmet form a classic, austere look.\"}, {\"id\": \"Texas\", \"why\": \"White helmet with burnt orange longhorn and clean jersey feel timeless and bold.\"}, {\"id\": \"Nebraska\", \"why\": \"Red jersey, white pants and white-outlined numbers are a plain, powerful classic.\"}, {\"id\": \"Georgia\", \"why\": \"Red jersey, black-and-white striped helmet and white pants are simple and sharp.\"}, {\"id\": \"USC\", \"why\": \"Cardinal jersey with gold pants and helmet is bold, warm, and distinctive.\"}, {\"id\": \"Oklahoma\", \"why\": \"White jersey, white pants and crimson-outlined numbers give a crisp, clean look.\"}, {\"id\": \"Tennessee\", \"why\": \"Tennessee orange jersey and helmet with white stripe are bright but fairly plain.\"}, {\"id\": \"Penn State\", \"why\": \"White jersey with navy trim is clean, though the look is understated and generic.\"}, {\"id\": \"LSU\", \"why\": \"Purple jersey with gold trim is distinctive but busier and less timeless than rivals.\"}], \"number_one_case\": \"Michigan's maize helmet with its bold blue block M, paired with a blue jersey and maize numbers, is about as stripped-down and recognizable as a college uniform gets. The look relies on two colors and one shape, so it stands on its own without any extra decoration.\", \"last_place_case\": \"LSU's purple jersey with gold trim is distinctive, but the look is busier and less timeless than its rivals.\"}",
+   "input_tokens": 324,
+   "output_tokens": 1435,
+   "usd": 0.00075,
+   "raw_usage": {
+    "input_tokens": 324,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1435,
+    "output_tokens_details": {
+     "thinking_tokens": 735
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "seconds": 7.2
+  }
+ ],
+ "parsed": {
+  "ranking": [
+   {
+    "id": "Michigan",
+    "why": "Maize helmet with blue block M, blue jersey, maize numbers: stark and instantly recognizable."
+   },
+   {
+    "id": "Notre Dame",
+    "why": "Navy jersey, gold numbers and gold helmet make a simple, timeless palette."
+   },
+   {
+    "id": "Ohio State",
+    "why": "Scarlet jersey, gray pants and the red helmet with the block O are instantly recognizable."
+   },
+   {
+    "id": "Alabama",
+    "why": "Crimson jersey, white pants and houndstooth-trimmed helmet form a classic, austere look."
+   },
+   {
+    "id": "Texas",
+    "why": "White helmet with burnt orange longhorn and clean jersey feel timeless and bold."
+   },
+   {
+    "id": "Nebraska",
+    "why": "Red jersey, white pants and white-outlined numbers are a plain, powerful classic."
+   },
+   {
+    "id": "Georgia",
+    "why": "Red jersey, black-and-white striped helmet and white pants are simple and sharp."
+   },
+   {
+    "id": "USC",
+    "why": "Cardinal jersey with gold pants and helmet is bold, warm, and distinctive."
+   },
+   {
+    "id": "Oklahoma",
+    "why": "White jersey, white pants and crimson-outlined numbers give a crisp, clean look."
+   },
+   {
+    "id": "Tennessee",
+    "why": "Tennessee orange jersey and helmet with white stripe are bright but fairly plain."
+   },
+   {
+    "id": "Penn State",
+    "why": "White jersey with navy trim is clean, though the look is understated and generic."
+   },
+   {
+    "id": "LSU",
+    "why": "Purple jersey with gold trim is distinctive but busier and less timeless than rivals."
+   }
+  ],
+  "number_one_case": "Michigan's maize helmet with its bold blue block M, paired with a blue jersey and maize numbers, is about as stripped-down and recognizable as a college uniform gets. The look relies on two colors and one shape, so it stands on its own without any extra decoration.",
+  "last_place_case": "LSU's purple jersey with gold trim is distinctive, but the look is busier and less timeless than its rivals."
+ },
+ "valid": true,
+ "ranking": [
+  "Michigan",
+  "Notre Dame",
+  "Ohio State",
+  "Alabama",
+  "Texas",
+  "Nebraska",
+  "Georgia",
+  "USC",
+  "Oklahoma",
+  "Tennessee",
+  "Penn State",
+  "LSU"
+ ]
+}

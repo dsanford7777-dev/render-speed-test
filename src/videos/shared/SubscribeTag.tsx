@@ -58,6 +58,8 @@ type Props = {
    *  eyes read as a grin). The render's
    *  slap sound is left out too (scripts/slap_times.py skips a <SubscribeTag ... quiet />). */
   quiet?: boolean;
+  /** the red tap ripple over the button (default true); false leaves it out (santatown round 2: it read as a red ring artifact over the C) */
+  ripple?: boolean;
   cardScale?: number; // the card's size (default 1). With feet, scale and cardScale a Short can keep the card's top below
                      // YouTube's top band (19.6 %) and still stand the mascot at about 57 %, his head clear of the card
 };
@@ -292,7 +294,7 @@ export const smackSpot = (L: Lay, cs: number, P: Plan, sc: number) => {
   return { x: mir ? -tries[0][0] : tries[0][0], y: tries[0][1] };
 };
 
-export const SubscribeTag: React.FC<Props> = ({ total, at, len = 96, tail = 8, top = 20, line = "a new paradox every day", outfit = MASCOT, seed = 41, mascot = true, name = "Paradox Town", badge, gap = 0, hold = false, feet, scale = 1, cardScale = 1, reach, mascotX, hop, popIn: _popIn, solid, quiet: _quiet }) => {
+export const SubscribeTag: React.FC<Props> = ({ total, at, len = 96, tail = 8, top = 20, line = "a new paradox every day", outfit = MASCOT, seed = 41, mascot = true, name = "Paradox Town", badge, gap = 0, hold = false, feet, scale = 1, cardScale = 1, reach, mascotX, hop, popIn: _popIn, solid, quiet: _quiet, ripple: showRipple = true }) => {
   // Daniel, Dec 13 2026: on every video the mascot walks in from the edge and smacks Subscribe. `popIn` and `quiet`
   // (Lake Mead review 1, Clark review 1) took that away; both are now ignored. Kept in Props so older files still compile.
   // A card with no mascot (mascot={false}) stays still: nobody to smack the button.
@@ -341,7 +343,7 @@ export const SubscribeTag: React.FC<Props> = ({ total, at, len = 96, tail = 8, t
               {subbed ? <Bell ring={ring} /> : null}
               {subbed ? "SUBSCRIBED" : "SUBSCRIBE"}
             </div>
-            {!quiet && ripple >= 0 && ripple < 14 ? (
+            {!quiet && showRipple && ripple >= 0 && ripple < 14 ? (
               <div style={{ position: "absolute", left: "50%", top: "50%", width: 60 + ripple * 30, height: 60 + ripple * 30, borderRadius: "50%", border: `8px solid ${RED}`, opacity: 1 - ripple / 14, transform: "translate(-50%, -50%)" }} />
             ) : null}
           </div>

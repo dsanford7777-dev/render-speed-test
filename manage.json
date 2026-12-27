@@ -1,10 +1,32 @@
 [
   {
-    "channel": "shorts",
-    "videoId": "0CDO34VJRQE",
-    "action": "reply",
-    "author": "@MillerTheKilIer",
-    "text": "You're right, and that's on me. I made a mistake in the mix and the music drowned out the story. The fixed version is up now: https://youtu.be/Tq3zs_Cm8MU Thanks for telling me!",
-    "commentId": "UgzL4H0dxNkwzGxUU4J4AaABAg"
+    "channel": "ai",
+    "videoId": "gbk5ztVfKoU",
+    "action": "replace_text",
+    "find": "jOzjM1KHFdg",
+    "replace": "TKy6hVBH_EU"
+  },
+  {
+    "channel": "ai",
+    "videoId": "dSDAlR9KXkg",
+    "action": "replace_text",
+    "find": "jOzjM1KHFdg",
+    "replace": "TKy6hVBH_EU"
+  },
+  {
+    "channel": "ai",
+    "videoId": "jOzjM1KHFdg",
+    "action": "delete",
+    "title": "We Put 4 AIs in the Trenches of Christmas 1914. One Never Lost a Man #ai #shorts"
+  },
+  {
+    "channel": "ai",
+    "videoId": "32jughVnp2Y",
+    "action": "delete",
+    "title": "Texas Won by 26. Then GPT Dropped Texas. #ai #shorts"
+  },
+  {
+    "channel": "ai",
+    "action": "list_pending"
   }
 ]

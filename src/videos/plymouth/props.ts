@@ -11,7 +11,6 @@ import { NOINK } from "../bridge/ink";
 import { ctex, rep } from "../bridge/paint";
 import { barkTex } from "./hpaint";
 import { envTex } from "./spaint";
-import { coffinGroup, cageGroup } from "./lsets";
 import { billTex } from "./lpaint";
 
 /** the iron ore's rock (the held lump's colours): dark brown-red, darker mottling, grey patches, a few silver flecks */
@@ -199,8 +198,6 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     for (const y of [0.35, 0.7, 1.02]) { const cg = new THREE.CylinderGeometry(0.065, 0.065, w, 7); cg.rotateZ(Math.PI / 2); cg.translate(0, y, 0); b.add(cg, wd); }
     { const cg = new THREE.CylinderGeometry(0.06, 0.06, w - 0.2, 7, 1, false, 0, Math.PI); cg.rotateZ(Math.PI / 2); cg.translate(0, 1.07, 0); b.add(cg, sn); }
     b.add(B(-w / 2 - 0.1, -0.02, -0.3, w / 2 + 0.1, 0.1, 0.3), sn); }
-  if (kind === "coffin") { const c = coffinGroup(); g.add(c); }
-  if (kind === "cage") { const c = cageGroup(w0 !== 1); g.add(c); }
   if (kind === "lantern") { // a hand lantern (origin at its bail's top, where the hand holds it): a wire bail, a tin cap, a lit glass globe, a tin base
     const tin = M("lnTin", "#4a4a4e"); const bail = new THREE.TorusGeometry(0.06, 0.006, 6, 16, Math.PI); bail.translate(0, -0.06, 0); b.add(bail, tin);
     b.add(cyl(0.05, 0.07, 0.06, 0, -0.1, 0, 12), tin); b.add(cyl(0.075, 0.075, 0.03, 0, -0.33, 0, 12), tin);

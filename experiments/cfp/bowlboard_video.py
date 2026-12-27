@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the bowl leaderboard videos (episode BowlBoard, Shorts BowlUpset and BowlFool) from run bowl-picks-1's fixed
+"""Writes the bowl leaderboard episode (BowlBoard, Dec 27 2026) from run bowl-picks-1's fixed
 entries (bowls-2026/picks.json) and the real results (bowls-2026/results.json):
 
     python3 experiments/cfp/bowlboard_video.py [--results test.json] [--through 2026-12-26] [--out DIR] [--print]
@@ -123,232 +123,104 @@ def fooled(f):
     return sorted(w, key=lambda g: (-(int(g["score"].split("-")[0]) - int(g["score"].split("-")[1])), g["id"]))
 
 
-def stand_lines(f):
-    return [f"{up(NAME[s['model']])}: {s['right']}-{s['played'] - s['right']}" for s in f["stand"]] + \
-           [f"BETTER RECORD: {f['base_right']}-{len(f['games']) - f['base_right']}"]
-
-
-def stand_say(f):
-    """[(say, show, highlighted lines)]"""
-    st_, n = f["stand"], len(f["games"])
-    groups = []
-    for i, s in enumerate(st_):
-        if groups and groups[-1][0] == s["right"]:
-            groups[-1][1].append((i, s))
-        else:
-            groups.append((s["right"], [(i, s)]))
-    out = []
-    for gi, (r, ms) in enumerate(groups):
-        who = names([s["model"] for _, s in ms])
-        hi = [i for i, _ in ms]
-        if gi == 0:
-            if len(ms) == 1:
-                out.append((f"{who} leads, {nw(r)} right out of {nw(n)}.", f"{who} leads, {r} right out of {n}.", hi))
-            else:
-                out.append((f"{who} are tied at {nw(r)} right out of {nw(n)}.", f"{who} are tied at {r} right out of {n}.", hi))
-                lead = ms[0][1]
-                if ms[0][1]["cp"] != ms[1][1]["cp"]:
-                    out.append((f"The tiebreaker is confidence points, and {NAME[lead['model']]} has more, so it's in first.",
-                                f"The tiebreaker is confidence points, and {NAME[lead['model']]} has more, so it's in first.", [0]))
-        else:
-            v = "has" if len(ms) == 1 else "have"
-            out.append((f"{who} {v} {nw(r)}.", f"{who} {v} {r}.", hi))
-    b = f["base_right"]
-    beat = [s["model"] for s in st_ if s["right"] < b]
-    out.append((f"And just picking the team with the better record? {nw(b)}.", f"And just picking the team with the better record? {b}.", [len(st_)]))
-    if beat and len(beat) == len(st_):
-        out.append(("That beats all four A.I.s.", "That beats all 4 AIs.", list(range(len(st_) + 1))))
-    elif beat:
-        out.append((f"That beats {names(beat)}.", f"That beats {names(beat)}.", [len(st_)] + [i for i, s in enumerate(st_) if s["model"] in beat]))
-    elif all(s["right"] > b for s in st_):
-        out.append(("Every A.I. is ahead of it.", "Every AI is ahead of it.", list(range(len(st_)))))
-    return out
-
-
-def upset_say(u, f):
-    W = f"{u['team']} over {u['over']}"
-    if not u["played"]:
-        return f"{NAME[u['model']]}: {st(u['team'])} over {st(u['over'])}. Not played yet.", f"{NAME[u['model']]}: {W}. Not played yet."
-    if u["won"]:
-        return (f"{NAME[u['model']]}: {st(u['team'])} over {st(u['over'])}. It happened, {score_say(u['score'])}.",
-                f"{NAME[u['model']]}: {W}. It happened, {u['score']}.")
-    return (f"{NAME[u['model']]}: {st(u['team'])} over {st(u['over'])}. {st(u['over'])} won.", f"{NAME[u['model']]}: {W}. {u['over']} won.")
-
-
-# ---------------------------------------------------------------- the episode
+# ---------------------------------------------------------------- the episode (written for the Dec 27 2026 results)
 def episode(f):
+    """Grok against the plain rule. Every number is computed or asserted, so the script stops if a result changes."""
     S = Script("BowlBoard", "bowlboard")
-    n, games = len(f["games"]), f["games"]
+    G, T, n = f["G"], f["team"], len(f["games"])
+    st_ = {NAME[s["model"]]: s for s in f["stand"]}
+    b = f["base_right"]
+    grok = "grok-4-7"
+    raw = {m: json.loads(re.search(r"\{.*\}", json.load(open(os.path.join(ROOT, f"experiments/runs/bowl-picks-1/{m}/try-{t}.json"), encoding="utf-8"))["reply"], re.S).group())
+           for m, t in (("claude-haiku-5-5", 2), (grok, 3), ("gemini-4-hydrogen", 1))}
+    why = lambda m, i: next(p["why"] for p in raw[m]["picks"] if p["bowl"] == i)
+    dev = [g for g in f["games"] if g["picks"][grok]["winner"] != g["base"]]
     fo = fooled(f)
-    STAND = S.board("stand", f"AFTER {n} BOWLS", stand_lines(f))
-    FOOL = S.board("fool", "NO AI HAD THESE", [res_line(g) for g in fo] or ["NONE"], "RED")
-    lead = f["stand"][0]
-    t0 = games[0]
+    # the facts the sentences below state
+    assert n == 21 and len(f["left"]) == 15 and f["bowls"][f["left"][-1]]["date"] == "2027-01-02"
+    assert (st_["Claude"]["right"], st_["Gemini"]["right"], st_["GPT"]["right"], st_["Grok"]["right"], b) == (13, 13, 12, 9, 12)
+    assert f["stand"][0]["model"] == "claude-haiku-5-5"
+    assert [(g["id"], g["picks"][grok]["winner"]) for g in dev] == [("B14", "Liberty"), ("B20", "Central Michigan"), ("B21", "Minnesota")] and all(g["base_right"] for g in dev)
+    assert "I weighed team records most heavily" in raw[grok]["how_i_picked"]
+    assert G["B09"]["picks"][grok]["confidence"] == 36 and G["B12"]["picks"][grok]["confidence"] == 35
+    assert (G["B09"]["loser"], G["B09"]["score"], G["B12"]["loser"], G["B12"]["score"]) == ("Toledo", "21-13", "UTSA", "31-7")
+    assert T["Toledo"] == T["UTSA"] == {"wins": 11, "losses": 2}
+    assert [NAME[u["model"]] for u in f["upsets"] if u["team"] == "Georgia Southern"] == ["GPT", "Gemini"]
+    assert "much tougher" in raw["gemini-4-hydrogen"]["upset_special"]["why"]
+    assert [NAME[m] for m in G["B12"]["right"]] == ["Claude"] == [NAME[m] for m in G["B21"]["right"]]
+    assert "+112 margin versus UTSA +57" in why("claude-haiku-5-5", "B12")
+    assert len(fo) == 5 and not any(g["base_right"] for g in fo) and {"B03", "B19"} <= {g["id"] for g in fo}
+    assert T["North Carolina"] == T["Illinois"] == {"wins": 6, "losses": 6} and (G["B19"]["winner"], G["B19"]["score"]) == ("Illinois", "35-14")
+    assert (G["B03"]["winner"], G["B03"]["loser"], G["B03"]["score"]) == ("Fresno State", "South Alabama", "38-7")
+    assert (G["B21"]["winner"], G["B21"]["loser"], G["B21"]["score"], G["B21"]["date"]) == ("UCF", "Minnesota", "24-3", "2026-12-26")
+    lb = "leaderboard: " + "; ".join(f"{k} {v['right']} of {n}, {v['cp']} confidence points" for k, v in st_.items()) + f"; better record {b}"
+    tag = lambda m: {"kind": "tag", "text": TAG[m][0], "y": 18.2, "bg": TAG[m][1]}
+    final = lambda g: {"kind": "pill", "text": g["score"], "sub": f"Final: {g['winner']}", "y": 24.5, "size": 104}
+    STAND = S.board("stand", f"RIGHT OUT OF {n}", ["CLAUDE: 13", "GEMINI: 13", "GPT: 12", "BETTER RECORD: 12", "GROK: 9"])
+    DUEL = S.board("duel", f"AFTER {n} BOWLS", ["THE RULE: 12", "GROK: 9"], "DARKB")
+    RULE = S.board("rule", "THE RULE", ["BETTER RECORD WINS", "TIED? BIGGER MARGIN"], "GREEN")
     # 0: the hook
     S.seg()
-    S.p(f"{nw(n).capitalize()} bowl games are done.", f"{n} bowl games are done.",
-        f'wide(s, f, {STAND}(), ["{t0["winner"]}", "{t0["loser"]}"])', f"results.json: {n} bowls played through {f['through']} ({games[0]['id']}-{games[-1]['id']})")
-    S.p("Four A.I.s picked all thirty-six before the first kickoff.", "4 AIs picked all 36 before the first kickoff.",
-        'four(s, f, { gpt: "grin" }, 1, K)', "run bowl-picks-1, merged and run Dec 10 2026; first bowl Dec 15 (bowls.json B01)")
-    if fo:
-        k = len(fo)
-        S.p(f"{'One game' if k == 1 else nw(k).capitalize() + ' games'} fooled all four.", f"{'1 game' if k == 1 else str(k) + ' games'} fooled all 4.",
-            f'bd(s, f, {FOOL}(), -1, K)', "bowls no AI's entry picked right: " + ", ".join(g["id"] for g in fo), cue="fooled")
-    S.p(f"And {NAME[lead['model']]} is on top.", f"And {NAME[lead['model']]} is on top.",
-        f'ai(s, f, "{KEY[lead["model"]]}", "grin", 1, K)', "leaderboard: " + "; ".join(f"{NAME[s['model']]} {s['right']}, {s['cp']} cp" for s in f["stand"]),
-        item={"kind": "tag", "text": TAG[lead["model"]][0], "y": 18.2, "bg": TAG[lead["model"]][1]}, cue="on")
-    # 1: the rules
-    RULES = S.board("rules", "THE RULES", ["1 POINT PER WINNER", "TIE: CONFIDENCE POINTS", "VS. THE BETTER RECORD"], "DARKB")
+    S.p("Four A.I. models picked every bowl game outside the playoff, before the first kickoff.", "4 AI models picked every bowl game outside the playoff, before the first kickoff.",
+        'four(s, f, { grok: "smile", gpt: "grin" }, 1, K)', "run bowl-picks-1, Dec 10 2026: all 36 bowls outside the playoff; first bowl Dec 15 (bowls.json B01)")
+    S.p("Twenty-one are done.", "21 are done.", f'wide(s, f, {STAND}(), ["Illinois", "North Carolina"])', f"results.json: {n} bowls through {f['through']}")
+    S.p("And Grok is losing to a rule a ten-year-old could use:", "And Grok is losing to a rule a 10-year-old could use:", 'ai(s, f, "grok", "dazed", 1, K)', lb, item=tag(grok), cue="Grok")
+    S.p("take the team with the better record.", "take the team with the better record.", f'bd(s, f, {RULE}([0]), -1, K)', "README-bowls.md: the 'better record' baseline")
+    # 1: the setup
     S.seg()
-    S.p("The rules: one point for every winner it got right.", "The rules: 1 point for every winner it got right.",
-        f'bd(s, f, {RULES}([0]), -1, K)', "README-bowls.md (written before the run): 1 point per correct winner")
-    S.p("Each A.I. also ranked its picks from most sure to least. That breaks ties.", "Each AI also ranked its picks from most sure to least. That breaks ties.",
-        f'bd(s, f, {RULES}([0, 1]), 1, K)', "README-bowls.md: ties by confidence points, 36 for the first pick in the AI's list down to 1", cue="also")
-    S.p("And we score one more player: just take the team with the better record.", "And we score one more player: just take the team with the better record.",
-        f'bd(s, f, {RULES}([0, 1, 2]), -1, K)', "README-bowls.md: baseline 'better record' (tie: season points margin), not an AI")
-    # 2: the games that fooled all four
+    S.p("Claude, GPT, Grok and Gemini all got the same thing: this season's scores, and no betting lines.", "Claude, GPT, Grok and Gemini all got the same thing: this season's scores, and no betting lines.",
+        'four(s, f, {}, -1, K)', "prompt.txt: every game both teams played in 2026; 'no polls, no rankings, no betting lines'")
+    S.p("One point for every winner.", "1 point for every winner.", 'two(s, f, ["Alabama", "set"], ["Cincinnati", "set"], 1, K)', "README-bowls.md: 1 point per correct winner", cue="point")
+    S.p("Next to them, we scored the rule. Better record wins. Same record? Bigger scoring margin wins.", "Next to them, we scored the rule. Better record wins. Same record? Bigger scoring margin wins.",
+        f'bd(s, f, {RULE}(f >= Wn(1, "same", 2) ? [1] : [0]), -1, K)', "README-bowls.md: baseline 'the better record' (tie: season points margin), never called an AI")
+    # 2: Grok against the rule
+    DEV = S.board("dev", "GROK BROKE THE RULE", ["LIBERTY: LOST", "CENTRAL MICHIGAN: LOST", "MINNESOTA: LOST"], "RED")
     S.seg()
-    if fo:
-        S.p("First, the games nobody saw coming.", "First, the games nobody saw coming.", f'bd(s, f, {FOOL}(), 1, K)', "same list", cue="nobody")
-        for j, g in enumerate(fo[:3]):
-            lead_w = "" if j == 0 else ("Then " if j == 1 else "And ")
-            S.p(f"{lead_w}{st(g['winner'])} beat {st(g['loser'])}, {score_say(g['score'])}.", f"{lead_w}{g['winner']} beat {g['loser']}, {g['score']}.",
-                f'hc(s, f, "{g["winner"]}", "{g["loser"]}", "grin", {1 if j % 2 else -1}, K)',
-                f"result {g['id']} {g['name']}: {g['winner']} {g['score']} over {g['loser']}; all four entries had {g['loser']}",
-                item={"kind": "pill", "text": g["score"], "sub": f"Final: {g['winner']}", "y": 24.5, "size": 104}, cue="beat")
-        S.p(f"All four A.I.s had {st(fo[0]['loser'])}." if len(fo) == 1 else "All four A.I.s had the other team, every time.",
-            f"All 4 AIs had {fo[0]['loser']}." if len(fo) == 1 else "All 4 AIs had the other team, every time.",
-            'four(s, f, { claude: "dazed", gpt: "dazed", grok: "dazed", gemini: "dazed" }, 1, K)', "entries for " + ", ".join(g["id"] for g in fo))
-        if len(fo) > 3:
-            S.p(f"Plus {nw(len(fo) - 3)} more on the board.", f"Plus {len(fo) - 3} more on the board.", f'bd(s, f, {FOOL}({json.dumps(list(range(3, len(fo))))}), -1, K)',
-                "same list", cue="plus")
-        fb = [g for g in fo if g["base_right"]]
-        if fb:
-            S.p(f"The better record got {'that one' if len(fb) == 1 else nw(len(fb)) + ' of them'} right.", f"The better record got {'that one' if len(fb) == 1 else str(len(fb)) + ' of them'} right.",
-                f'bd(s, f, {FOOL}({json.dumps([fo.index(g) for g in fb])}), 1, K)', "baseline_better_record in picks.json: " + ", ".join(f"{g['id']} {g['base']}" for g in fb), cue="better")
-    else:
-        S.p("First: not one game fooled all four.", "First: not one game fooled all 4.", 'four(s, f, {}, 1, K)', "every played bowl has at least one right entry")
-    # 3: upset specials
-    US = S.board("ups", "UPSET SPECIALS", [f"{up(NAME[u['model']])}: {up(u['team'])}" + ("" if not u["played"] else (" ✓" if u["won"] else " ✗")) for u in f["upsets"]], "DARKB")
+    S.p("The rule has twelve right. Grok has nine.", "The rule has 12 right. Grok has 9.", f'bd(s, f, {DUEL}(f >= Wn(2, "grok", 1) ? [1] : [0]), 1, K)', lb)
+    S.p("Here's the strange part. Grok said it weighed team records most heavily.", "Here's the strange part. Grok said it weighed team records most heavily.", 'ai(s, f, "grok", "set", -1, K)',
+        "Grok try 3 how_i_picked: 'I weighed team records most heavily as the primary factor...'", item=tag(grok))
+    S.p("In eighteen of the twenty-one games, it made the exact pick the rule made.", "In 18 of the 21 games, it made the exact pick the rule made.", f'bd(s, f, {RULE}([0, 1]), 1, K, ["App State", "Middle Tennessee"])',
+        "Grok's entry = baseline_better_record in 18 of B01-B21; differs in B14, B20, B21")
+    S.p("Three times, it broke away. Liberty. Central Michigan. Minnesota.", "3 times, it broke away. Liberty. Central Michigan. Minnesota.",
+        f'bd(s, f, {DEV}(f >= Wn(2, "minnesota", 1) ? [2] : f >= Wn(2, "central", 1) ? [1] : f >= Wn(2, "liberty", 1) ? [0] : []), -1, K, ["Marshall", "Central Michigan"])', "same comparison", cue="times")
+    S.p("All three lost.", "All 3 lost.", 'ai(s, f, "grok", "dazed", 1, K)', "B14 New Mexico 34-20 Liberty; B20 Marshall 41-24 Central Michigan; B21 UCF 24-3 Minnesota")
+    S.p("Stick to the rule, and Grok has twelve too.", "Stick to the rule, and Grok has 12 too.", f'bd(s, f, {DUEL}([0, 1]), -1, K)', "9 right + the 3 games where the baseline had the winner")
+    # 3: the picks it was surest of
+    SURE = S.board("sure", "GROK'S 2 SUREST PICKS", ["1. TOLEDO (11-2)", "2. UTSA (11-2)"], "DARKB")
+    g9, g12, g19, g3, g21 = (G[i] for i in ("B09", "B12", "B19", "B03", "B21"))
     S.seg()
-    S.p("Each A.I. also called one upset special.", "Each AI also called one upset special.", f'bd(s, f, {US}(), 1, K)', "upset_special in each entry (picks.json)", cue="upset")
-    for j, u in enumerate(f["upsets"]):
-        say, show = upset_say(u, f)
-        S.p(say, show, f'ai(s, f, "{KEY[u["model"]]}", "{"grin" if u["won"] else "dazed" if u["played"] else "set"}", {-1 if j % 2 else 1}, K, ["{u["team"]}", "{u["over"]}"])',
-            f"{NAME[u['model']]} upset_special {u['bowl']} {u['team']}; result: " + (f"{f['G'][u['bowl']]['winner']} {u['score']}" if u["played"] else "not played"),
-            item={"kind": "tag", "text": TAG[u["model"]][0], "y": 18.2, "bg": TAG[u["model"]][1]})
-    # 4: the standings
+    S.p("Each A.I. also ranked its picks, surest first. Grok's top two were Toledo and U-T-S-A, both eleven and two.", "Each AI also ranked its picks, surest first. Grok's top 2 were Toledo and UTSA, both 11-2.",
+        f'bd(s, f, {SURE}(f >= Wn(3, "utsa", 1) ? [1] : f >= Wn(3, "toledo", 1) ? [0] : []), 1, K, ["Toledo", "Georgia Southern"])', "Grok's entry: B09 Toledo first (36 confidence points), B12 UTSA second (35); records in teams.csv")
+    S.p("Toledo lost to Georgia Southern, twenty-one to thirteen.", "Toledo lost to Georgia Southern, 21-13.", 'hc(s, f, "Georgia Southern", "Toledo", "grin", -1, K)', "result B09 Cure Bowl", item=final(g9), cue="lost")
+    S.p("U-T-S-A lost to Air Force, thirty-one to seven.", "UTSA lost to Air Force, 31-7.", 'hc(s, f, "Air Force", "UTSA", "grin", 1, K)', "result B12 Armed Forces Bowl", item=final(g12), cue="lost")
+    # 4: who saw them coming
     S.seg()
-    S.p(f"So, after {nw(n)} bowls:", f"So, after {n} bowls:", 'four(s, f, {}, -1, K)', "bowls_score.py leaderboard")
-    for j, (say, show, hi) in enumerate(stand_say(f)):
-        S.p(say, show, f'bd(s, f, {STAND}({json.dumps(hi)}), {1 if j % 2 == 0 else -1}, K)',
-            "leaderboard: " + "; ".join(f"{NAME[s['model']]} {s['right']} of {s['played']}, {s['cp']} confidence points" for s in f["stand"]) + f"; better record {f['base_right']}")
-    # 5: next
-    nb = f["bowls"][f["left"][0]] if f["left"] else None
+    S.p("The others saw those coming.", "The others saw those coming.", 'four(s, f, { claude: "grin", gpt: "grin", gemini: "grin", grok: "dazed" }, 1, K)', "entries B09, B12")
+    S.p("Georgia Southern was the upset special for GPT and Gemini. Gemini's reason: it played a much tougher schedule.", "Georgia Southern was the upset special for GPT and Gemini. Gemini's reason: it played a much tougher schedule.",
+        'ai(s, f, "gemini", "grin", -1, K, ["Georgia Southern", "Toledo"])', "upset_special of GPT and Gemini = B09 Georgia Southern; Gemini: 'Georgia Southern played a much tougher 80-53 schedule'", item=tag("gemini-4-hydrogen"))
+    S.p("And only Claude had Air Force. It looked past the records, at the scoring margin.", "And only Claude had Air Force. It looked past the records, at the scoring margin.",
+        'ai(s, f, "claude", "grin", 1, K, ["Air Force", "UTSA"])', "B12: Claude's entry Air Force, the others UTSA; Claude's why: 'Air Force +112 margin versus UTSA +57 ... more convincing'", item=tag("claude-haiku-5-5"))
+    # 5: what nobody saw
+    FOOL = S.board("fool", "NO AI HAD THESE", [res_line(g) for g in fo], "RED")
     S.seg()
-    if nb:
-        ds, dw = spoken_date(nb["date"])
-        lb = f["bowls"][f["left"][-1]]
-        ls_, lw = spoken_date(lb["date"])
-        S.p(f"{nw(len(f['left'])).capitalize()} bowls to go, starting with the {nb['name']}, {ds}.", f"{len(f['left'])} bowls to go, starting with the {nb['name']}, {dw}.",
-            f'two(s, f, ["{nb["teams"][0]["team"]}", "set"], ["{nb["teams"][1]["team"]}", "set"], 1, K)', f"bowls.json: {len(f['left'])} not played; next {nb['id']} {nb['date']}")
-        S.p(f"We'll post the final leaderboard after the last one, {ls_}.", f"We'll post the final leaderboard after the last one, {lw}.",
-            f'four(s, f, {{ claude: "smile", gpt: "grin" }}, -1, K)', f"bowls.json: last bowl {lb['id']} {lb['date']}")
-    S.p("Who do you think finishes first?", "Who do you think finishes first?", 'aside(four(s, f, { claude: "smile", gpt: "grin", grok: "smile", gemini: "grin" }, 1, K), 0.3)', "question to viewers")
-    return S
-
-
-# ---------------------------------------------------------------- Short 1: the upset specials
-def short_upset(f):
-    S = Script("BowlUpset", "bowlupset")
-    us = f["upsets"]
-    US = S.board("ups", "UPSET SPECIALS", [f"{up(NAME[u['model']])}: {up(u['team'])}" for u in us], "DARKB")
-    played = [u for u in us if u["played"]]
+    S.p("But five games fooled all four A.I. models, and the rule too.", "But 5 games fooled all 4 AI models, and the rule too.", f'bd(s, f, {FOOL}(), -1, K, ["Illinois", "North Carolina"])',
+        "no right entry and baseline wrong: " + ", ".join(g["id"] for g in fo))
+    S.p("North Carolina and Illinois were both six and six, and they played in Charlotte.", "North Carolina and Illinois were both 6-6, and they played in Charlotte.", 'two(s, f, ["North Carolina", "set"], ["Illinois", "set"], 1, K)', "teams.csv; prompt.txt B19 site")
+    S.p("Every A.I. took North Carolina.", "Every AI took North Carolina.", 'four(s, f, { claude: "smile", gpt: "smile", grok: "smile", gemini: "smile" }, -1, K)', "entries B19")
+    S.p("Illinois won by twenty-one.", "Illinois won by 21.", 'hc(s, f, "Illinois", "North Carolina", "grin", 1, K)', "result B19 35-14", item=final(g19), cue="won")
+    S.p("They all had South Alabama, too. Fresno State won by thirty-one.", "They all had South Alabama, too. Fresno State won by 31.", 'hc(s, f, "Fresno State", "South Alabama", "grin", -1, K)', "entries and result B03 38-7", item=final(g3), cue="South")
+    # 6: the standings
     S.seg()
-    S.p("Four A.I.s each got to call one bowl upset.", "4 AIs each got to call one bowl upset.", 'four(s, f, { grok: "grin" }, 1, K)', "upset_special in each entry, run bowl-picks-1")
-    if len(played) == len(us):
-        S.p("All four games have now been played.", "All 4 games have now been played.", f'bd(s, f, {US}(), -1, K)', "results.json: " + ", ".join(u["bowl"] for u in us))
-    # one segment per distinct bowl
-    seen = []
-    for u in us:
-        if u["bowl"] in seen:
-            continue
-        seen.append(u["bowl"])
-        same = [v for v in us if v["bowl"] == u["bowl"]]
-        T, O = f["team"][u["team"]], f["team"][u["over"]]
-        S.seg()
-        who = names([v["model"] for v in same])
-        S.p(f"{who} {'both ' if len(same) == 2 else ''}took {st(u['team'])} over {st(u['over'])}.", f"{who} {'both ' if len(same) == 2 else ''}took {u['team']} over {u['over']}.",
-            f'two(s, f, ["{u["team"]}", "set"], ["{u["over"]}", "set"], {1 if len(seen) % 2 else -1}, K)', f"upset_special: {who} {u['bowl']} {u['team']}")
-        rt, rts = rec(T)
-        ro, ros = rec(O)
-        tail = " The better record, so not much of an upset." if (T["wins"] / (T["wins"] + T["losses"]) > O["wins"] / (O["wins"] + O["losses"])) else ""
-        S.p(f"{st(u['team'])} was {rt}. {st(u['over'])}, {ro}.{tail}", f"{u['team']} was {rts}. {u['over']}, {ros}.{tail}",
-            f'hc(s, f, "{u["team"]}", "{u["over"]}", "set", {-1 if len(seen) % 2 else 1}, K)', f"season-2026/teams.csv (the AIs' file): {u['team']} {rts}, {u['over']} {ros}")
-        if u["played"]:
-            g = f["G"][u["bowl"]]
-            S.p(f"{st(g['winner'])} won, {score_say(g['score'])}.", f"{g['winner']} won, {g['score']}.",
-                f'hc(s, f, "{g["winner"]}", "{g["loser"]}", "grin", 1, K)', f"result {u['bowl']}: {g['winner']} {g['score']}",
-                item={"kind": "pill", "text": g["score"], "sub": f"Final: {g['winner']}", "y": 24.5, "size": 104}, cue="won")
-        else:
-            S.p("That one isn't played yet.", "That one isn't played yet.", f'ai(s, f, "{KEY[u["model"]]}", "set", 1, K)', f"bowls.json date {f['bowls'][u['bowl']]['date']}")
-    hit = [u["model"] for u in us if u["won"]]
+    S.p("So here's the board. Grok, nine. GPT, twelve, tied with the rule.", "So here's the board. Grok, 9. GPT, 12, tied with the rule.",
+        f'bd(s, f, {STAND}(f >= Wn(6, "gpt", 1) ? [2, 3] : f >= Wn(6, "grok", 1) ? [4] : []), 1, K)', lb)
+    S.p("Claude and Gemini, thirteen. One game better than the ten-year-old.", "Claude and Gemini, 13. 1 game better than the 10-year-old.", f'bd(s, f, {STAND}([0, 1]), -1, K)', lb)
+    S.p("Claude is first on the tiebreaker, because on Saturday night it was the only one that had U-C-F over Minnesota.", "Claude is first on the tiebreaker, because on Saturday night it was the only one that had UCF over Minnesota.",
+        'hc(s, f, "UCF", "Minnesota", "grin", 1, K)', "tie broken by confidence points (287 to 269); B21 Dec 26 2026 (a Saturday) UCF 24-3, only Claude's entry had UCF, 28 points: without it Claude has 12", item=final(g21), cue="Saturday")
+    # 7: the question, then the next experiment
     S.seg()
-    if hit:
-        S.p(f"So {names(hit)} called {'it' if len(hit) == 1 else 'theirs'}.", f"So {names(hit)} called {'it' if len(hit) == 1 else 'theirs'}.",
-            f'bd(s, f, {US}({json.dumps([us.index(u) for u in us if u["won"]])}), 1, K)', "upsets vs results")
-    elif played:
-        S.p("So far, none of them called it.", "So far, none of them called it.", f'four(s, f, {{ claude: "dazed", gpt: "dazed", grok: "dazed", gemini: "dazed" }}, 1, K)', "upsets vs results")
-    S.p("What's your upset special?", "What's your upset special?", 'aside(four(s, f, { claude: "smile", gpt: "grin", grok: "smile", gemini: "grin" }, -1, K), 0.3)', "question to viewers")
-    return S
-
-
-# ---------------------------------------------------------------- Short 2: the game that fooled all four
-def short_fool(f):
-    fo = fooled(f)
-    if not fo:
-        sys.exit("no game fooled all four: write the second Short by hand")
-    g = fo[0]
-    W, L = g["winner"], g["loser"]
-    S = Script("BowlFool", "bowlfool")
-    TW, TL = f["team"][W], f["team"][L]
-    ranks = {m: 37 - g["picks"][m]["confidence"] for m in M}
-    S.seg()
-    S.p(f"Four A.I.s picked every bowl game. {nw(len(f['games'])).capitalize()} are done.", f"4 AIs picked every bowl game. {len(f['games'])} are done.",
-        'four(s, f, { gpt: "grin" }, 1, K)', f"run bowl-picks-1; results.json through {f['through']}")
-    S.p("This is the one that fooled them worst.", "This is the one that fooled them worst.", f'two(s, f, ["{W}", "set"], ["{L}", "set"], -1, K)',
-        f"{g['id']}: no entry had {W}; the biggest winning margin among such bowls ({', '.join(x['id'] for x in fo)})", cue="fooled")
-    S.seg()
-    ds, dw = spoken_date(g["date"])
-    S.p(f"The {g['name']}, {ds}: {st(L)} against {st(W)}.", f"The {g['name']}, {dw}: {L} against {W}.",
-        f'two(s, f, ["{L}", "set"], ["{W}", "set"], 1, K)', f"bowls.json {g['id']}")
-    rl, rls = rec(TL)
-    rw, rws = rec(TW)
-    S.p(f"{st(L)} was {rl}. {st(W)}, {rw}.", f"{L} was {rls}. {W}, {rws}.", f'hc(s, f, "{L}", "{W}", "set", -1, K)', f"season-2026/teams.csv: {L} {rls}, {W} {rws}")
-    SURE = S.board("sure", f"HOW SURE ON {up(L)}?", [f"{up(NAME[m])}: NO. {ranks[m]} OF 36" for m in M])
-    S.seg()
-    S.p(f"All four took {st(L)}.", f"All 4 took {L}.", f'hc(s, f, "{L}", "{W}", "smile", 1, K)', f"entries {g['id']}: all {L}", cue="took")
-    S.p("Each A.I. ranked its thirty-six picks, most sure first.", "Each AI ranked its 36 picks, most sure first.", f'bd(s, f, {SURE}(), -1, K)',
-        "README-bowls.md / prompt-bowls.md: picks listed most confident first")
-    sure = sorted(M, key=lambda m: ranks[m])
-    m0 = sure[0]
-    S.p(f"{NAME[m0]} had this one at number {nw(ranks[m0])}.", f"{NAME[m0]} had this one at No. {ranks[m0]}.",
-        f'ai(s, f, "{KEY[m0]}", "set", 1, K, ["{L}", "{W}"])', f"{NAME[m0]}'s entry {g['id']}: confidence {g['picks'][m0]['confidence']} = position {ranks[m0]} of 36",
-        item={"kind": "tag", "text": TAG[m0][0], "y": 18.2, "bg": TAG[m0][1]})
-    S.seg()
-    S.p(f"{st(W)} won, {score_say(g['score'])}.", f"{W} won, {g['score']}.", f'hc(s, f, "{W}", "{L}", "grin", -1, K)', f"result {g['id']}: {W} {g['score']}",
-        item={"kind": "pill", "text": g["score"], "sub": f"Final: {W}", "y": 24.5, "size": 104}, cue="won")
-    SC = S.board("scores", "THEIR SCORES", [f"{up(NAME[m])}: {up(L)} {g['picks'][m]['score']}" for m in M])
-    S.p("Their predicted scores, for the record.", "Their predicted scores, for the record.", f'bd(s, f, {SC}(), 1, K, ["{W}", "{L}"])',
-        f"entries {g['id']}: " + "; ".join(f"{NAME[m]} {L} {g['picks'][m]['score']}" for m in M), cue="predicted")
-    if g["base_right"]:
-        S.p(f"Just picking the better record would have had {st(W)}.", f"Just picking the better record would have had {W}.", f'hc(s, f, "{W}", "{L}", "grin", -1, K)',
-            f"baseline_better_record {g['id']}: {g['base']}", cue="better")
-    S.seg()
-    lead = f["stand"][0]
-    S.p(f"After {nw(len(f['games']))} bowls, {NAME[lead['model']]} leads the board.", f"After {len(f['games'])} bowls, {NAME[lead['model']]} leads the board.",
-        f'ai(s, f, "{KEY[lead["model"]]}", "grin", 1, K)', "leaderboard: " + "; ".join(f"{NAME[s['model']]} {s['right']}" for s in f["stand"]))
-    S.p(f"Did you have {st(W)}?", f"Did you have {W}?", 'aside(four(s, f, { claude: "smile", gpt: "grin", grok: "smile", gemini: "grin" }, -1, K), 0.3)', "question to viewers")
+    S.p("Fifteen bowls are left, through January second.", "15 bowls are left, through Jan. 2.", f'wide(s, f, {STAND}(), ["Illinois", "North Carolina"])', "bowls.json: 15 not played, last Jan 2 2027")
+    S.p("Would you trust an A.I., or just take the better record?", "Would you trust an AI, or just take the better record?", 'four(s, f, { claude: "smile", gpt: "grin", grok: "dazed", gemini: "grin" }, -1, K)', "question to viewers")
+    S.p("Next, four A.I. models build the same country.", "Next, 4 AI models build the same country.", 'aside(four(s, f, { claude: "smile", gpt: "grin", grok: "smile", gemini: "grin" }, 1, K), 0.3)', "the Dec 28 2026 episode (run country-1), scheduled")
     return S
 
 
@@ -368,7 +240,7 @@ def main():
     note = ("TEST RESULTS from " + a.results + ". ") if a.results else ""
     fo = fooled(f)
     g0 = fo[0] if fo else f["games"][-1]
-    for S in (episode(f), short_upset(f), short_fool(f)):
+    for S in (episode(f),):
         # board shots without teams: dress the stadium for the headline game (not the playoff kit's default teams)
         for ps in S.segs:
             for ph in ps:

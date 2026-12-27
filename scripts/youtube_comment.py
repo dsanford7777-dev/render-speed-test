@@ -54,7 +54,7 @@ def main() -> None:
                 print(f"{e['videoId']}: not public yet"); keep.append(e); continue
             yt.commentThreads().insert(part="snippet", body={"snippet": {
                 "videoId": e["videoId"],
-                "topLevelComment": {"snippet": {"textOriginal": plug_links.tag(e["comment"], "yt")}}}}).execute()
+                "topLevelComment": {"snippet": {"textOriginal": plug_links.strip_sponsors(e["comment"])[0]}}}}).execute()
             say(f"- Comment posted on https://youtu.be/{e['videoId']} ({e['channel']}). Pin it in Studio.")
         except HttpError as err:
             say(f"- **{e['videoId']}: comment failed:** {err.resp.status} {err._get_reason()}")

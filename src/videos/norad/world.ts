@@ -43,25 +43,26 @@ const who = (o: Outfit, seed: number, key: string): Who => ({ o, seed, key });
 const H = (o: Partial<Outfit>) => ({ noParting: true, hairTop: 0.15, browY: 15, browLevel: true, ...o });
 const FED = (cap: string) => ({ hat: "fedora", cap, hatLevel: true, browUnderBrim: true });
 export const OUT: Record<string, Who> = {
-  // Col. Harry Shoup, 1955: the Air Force's slate blue-grey service coat (never the mascot's bright blue), pale blue shirt, dark
-  // tie, dark brown hair combed flat, no hat indoors
-  shoup: who(H({ jacket: "#4a5670", pants: "#434e66", boots: "#141418", hat: "hair", hair: "#3a2a1e", browCol: "#3a2a1e", skin: "#eec4a0", buttons: "#c8c0a0", shirt: "#c8d4e4", tie: "#1e2230" }) as Outfit, 9001, "shoup"),
-  // an airman on the phones: shirt-sleeve light blue-grey shirt, dark tie, sandy hair
-  airman1: who(H({ jacket: "#a8b4c4", pants: "#434e66", boots: "#141418", hat: "hair", hair: "#9a7240", browCol: "#7a5430", skin: "#f2cca8", buttons: "#a8b4c4", shirt: "#a8b4c4", sleeve: "#a8b4c4", tie: "#1e2230" }) as Outfit, 9002, "airman1"),
-  // a second airman: the tan summer uniform shirt, black hair
-  airman2: who(H({ jacket: "#b8a478", pants: "#8a7a58", boots: "#141418", hat: "hair", hair: "#1e1a18", browCol: "#3a3030", skin: "#d8a882", buttons: "#b8a478", shirt: "#b8a478", sleeve: "#b8a478", tie: "#3a3020" }) as Outfit, 9003, "airman2"),
+  // Col. Harry Shoup, 1955: Air Force blue service coat, silver eagles and ribbons, peaked cap (round 2: the grey suit read as civilian)
+  shoup: who(H({ jacket: "#4a6a9a", pants: "#3e5882", boots: "#141418", hat: "visor", cap: "#3e5882", band: "#1e2230", hair: "#3a2a1e", browCol: "#3a2a1e", skin: "#eec4a0", buttons: "#e8c45a", shirt: "#d4e0ee", tie: "#1e2230", eagles: "#e8eaf0", sleeve: "#4a6a9a" }) as Outfit, 9001, "shoup"),
+  // an airman on the phones: blue Air Force service coat, peaked cap, yellow sleeve stripes
+  airman1: who(H({ jacket: "#5a7aa6", pants: "#3e5882", boots: "#141418", hat: "visor", cap: "#3e5882", band: "#1e2230", hair: "#9a7240", browCol: "#7a5430", skin: "#f2cca8", buttons: "#e8c45a", shirt: "#d4e0ee", sleeve: "#5a7aa6", tie: "#1e2230", chevrons: "#e8d070" }) as Outfit, 9002, "airman1"),
+  // a second airman: the tan summer uniform, peaked cap, dark sleeve stripes
+  airman2: who(H({ jacket: "#a8946a", pants: "#6a5e44", boots: "#141418", hat: "visor", cap: "#8a7a54", band: "#3a3020", hair: "#1e1a18", browCol: "#3a3030", skin: "#d8a882", buttons: "#e8c45a", shirt: "#e8dcc0", sleeve: "#a8946a", tie: "#3a3020", chevrons: "#4a3a20" }) as Outfit, 9003, "airman2"),
   // the child on the phone, 1955: a green sweater, brown trousers, brown hair (no red cap, no blue: never the mascot)
   boy: who(H({ jacket: "#3e7a4a", pants: "#6a4a32", boots: "#3a2a1e", hat: "hair", hair: "#7a4a26", browCol: "#5a3418", skin: "#f2cca8", build: "kid", buttons: "#3e7a4a", shirt: "#f2eee4", sleeve: "#3e7a4a" }) as Outfit, 9004, "boy"),
   // his mother with the newspaper: a rose dress under a cream cardigan (one colour top to toe read as a robe), auburn hair
   mom: who(H({ jacket: "#d0a040", pants: "#a8524a", dress: "#a8524a", boots: "#5a3a22", hat: "hair", hair: "#8a4a2a", browCol: "#6a3418", skin: "#f2cca8", buttons: "#f2eee4", shirt: "#f2eee4", sleeve: "#d0a040" }) as Outfit, 9005, "mom"),
+  // the mother seen in profile (quick-fix): the front view's rose dress with the mustard cardigan sleeves, so she is the same woman in every cut (a profile figure draws only the jacket for the body)
+  momS: who(H({ jacket: "#a8524a", pants: "#a8524a", boots: "#5a3a22", hat: "hair", hair: "#8a4a2a", browCol: "#6a3418", skin: "#f2cca8", buttons: "#f2eee4", shirt: "#d0a040", sleeve: "#d0a040" }) as Outfit, 9005, "momS"),
   // the command's press officer: an older officer, balding grey, glasses, a lighter grey-blue coat
   press: who(H({ jacket: "#6a7488", pants: "#5a6478", boots: "#141418", hat: "balding", hair: "#9a968e", browCol: "#7a7670", skin: "#f0caa4", buttons: "#c8c0a0", shirt: "#e8ecf2", tie: "#5a1e22", glasses: true }) as Outfit, 9006, "press"),
   // two reporters: a camel trench coat and brown fedora; a charcoal suit and grey fedora
   rep1: who({ jacket: "#b89a62", pants: "#5a4a3a", boots: "#2a1e18", ...FED("#5a3a22"), skin: "#e8bc96", hair: "#3a2a1e", buttons: "#8a6a40", sleeve: "#b89a62", shirt: "#e8e2d4", tie: "#6a2a22" } as Outfit, 9007, "rep1"),
   rep2: who({ jacket: "#4a4a50", pants: "#3a3a40", boots: "#1e1e22", ...FED("#8a8a8e"), skin: "#c89470", hair: "#1e1a18", buttons: "#4a4a50", sleeve: "#4a4a50", shirt: "#f0ece2", tie: "#2a4a6a" } as Outfit, 9008, "rep2"),
   // 1958: an American general (grey hair, slate coat, peaked cap) and a Canadian air officer (darker blue-grey, moustache)
-  usgen: who({ jacket: "#4a5670", pants: "#434e66", boots: "#141418", hat: "visor", cap: "#434e66", band: "#1e1e22", skin: "#f0caa4", hair: "#9a968e", buttons: "#d8b84a", sleeve: "#4a5670", shirt: "#c8d4e4", tie: "#1e2230" } as Outfit, 9009, "usgen"),
-  rcaf: who({ jacket: "#2e3a58", pants: "#2a3450", boots: "#141418", hat: "visor", cap: "#2e3a58", band: "#1e1e22", skin: "#eec4a0", hair: "#5a3a24", moustache: "#5a3a24", buttons: "#d8b84a", sleeve: "#2e3a58", shirt: "#e8ecf2", tie: "#1e1e26" } as Outfit, 9010, "rcaf"),
+  usgen: who({ jacket: "#3c4a6c", pants: "#363f5c", boots: "#141418", hat: "visor", cap: "#363f5c", band: "#1e1e22", skin: "#f0caa4", hair: "#9a968e", buttons: "#d8b84a", sleeve: "#3c4a6c", shirt: "#c8d4e4", tie: "#1e2230", eagles: "#e8eaf0" } as Outfit, 9009, "usgen"),
+  rcaf: who({ jacket: "#7e92a8", pants: "#6c8096", boots: "#141418", hat: "visor", cap: "#6c8096", band: "#2a3a52", skin: "#eec4a0", hair: "#5a3a24", moustache: "#5a3a24", buttons: "#d8b84a", sleeve: "#7e92a8", shirt: "#e8ecf2", tie: "#1e1e26" } as Outfit, 9010, "rcaf"),
   // today's volunteers: a green sweater; a red Christmas sweater with glasses and white hair
   vol1: who(H({ jacket: "#2e7a4a", pants: "#3a3a40", boots: "#2a2a2e", hat: "hair", hair: "#6a3a22", browCol: "#4a2a18", dress: "#2e7a4a", skin: "#f2cca8", buttons: "#2e7a4a", shirt: "#f2eee4", sleeve: "#2e7a4a" }) as Outfit, 9011, "vol1"),
   vol2: who(H({ jacket: "#b8322a", pants: "#4a4038", boots: "#2a1e18", hat: "hair", hair: "#d8d4cc", browCol: "#a8a49c", skin: "#eec4a0", buttons: "#b8322a", shirt: "#f2eee4", sleeve: "#b8322a", glasses: true }) as Outfit, 9012, "vol2"),
@@ -74,7 +75,7 @@ const SUc = 0.00216;
 const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
 
 /** papers people hold: letters, a child's letter, the newspaper, an envelope */
-export const CARD_SIZE: Record<CardKind, [number, number]> = { letter: [0.216, 0.279], kid: [0.216, 0.279], news: [0.38, 0.49], env: [0.24, 0.15] };
+export const CARD_SIZE: Record<CardKind, [number, number]> = { letter: [0.216, 0.279], kid: [0.216, 0.279], news: [0.38, 0.49], env: [0.24, 0.15], adn: [0.38, 0.49], adw: [0.38, 0.49] };
 class CardPool {
   list: THREE.Mesh[] = [];
   constructor(root: THREE.Object3D, tex: THREE.Texture, n: number, w: number, h: number, layer: number) {
@@ -102,7 +103,7 @@ export class HbWorld {
   private cards: Record<CardKind, CardPool>;
   private grips: THREE.Mesh[] = []; private cords: THREE.Mesh[] = [];
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
-  private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
+  private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean; kid: boolean }[] = [];
   private fgPool = new Map<string, THREE.Group[]>();
   private ray = new THREE.Raycaster();
   private frustum = new THREE.Frustum(); private m4 = new THREE.Matrix4(); private sph = new THREE.Sphere(); private v = new THREE.Vector3();
@@ -116,7 +117,7 @@ export class HbWorld {
     this.woods = buildWoods(); this.village = buildVillage(); this.room = buildRoom();
     R.add(this.woods.group, this.village.group, this.room.group);
     { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 10; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
-    const tx: Record<CardKind, () => THREE.Texture> = { letter: letterTex, kid: kidLetterTex, news: adTex, env: () => envTex(0) };
+    const tx: Record<CardKind, () => THREE.Texture> = { letter: letterTex, kid: kidLetterTex, news: adTex, adn: () => adTex("num"), adw: () => adTex("warn"), env: () => envTex(0) };
     this.cards = Object.fromEntries((Object.keys(tx) as CardKind[]).map((k) => [k, new CardPool(R, tx[k](), 2, CARD_SIZE[k][0], CARD_SIZE[k][1], NOINK)])) as Record<CardKind, CardPool>;
   }
 
@@ -155,8 +156,9 @@ export class HbWorld {
       this.woods.cabinsDay.forEach((g) => (g.visible = !n)); this.woods.cabinsLit.forEach((g) => (g.visible = n)); }
     if (set === "village") this.village.box.visible = light === "today";
     if (set === "room") { const kind = light as RoomKind; for (const [k, g] of Object.entries(this.room.dress)) g.visible = k === kind;
-      this.room.plain.visible = true; this.room.flag.visible = kind === "office" && !st.noFlag;
-      this.room.board.visible = kind === "ops" && !st.sleigh; this.room.boardS.visible = kind === "ops" && !!st.sleigh;
+      this.room.plain.visible = true; this.room.homePic.visible = !st.noPic; this.room.homeSofa.visible = !st.noSofa; this.room.officePic.visible = !st.noPic; this.room.tray.visible = !st.noTray; this.room.flag.visible = kind === "office" && !st.noFlag;
+      this.room.board.visible = kind === "ops" && !st.sleigh && !st.planes && !st.bare; this.room.boardS.visible = kind === "ops" && !!st.sleigh; this.room.boardP.visible = kind === "ops" && !!st.planes; this.room.boardB.visible = kind === "ops" && !!st.bare;
+      this.room.desks.visible = !st.noDesk; if (st.noDesk) this.room.tray.visible = false;
       this.room.win.intensity = 6; this.room.lamp.intensity = 4; }
 
     // ---------------- props ----------------
@@ -170,7 +172,10 @@ export class HbWorld {
     for (const m of this.cords) m.visible = false;
     (st.cords ?? []).forEach(([a, b2, sag], i) => { while (this.cords.length <= i) { const m = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshLambertMaterial({ color: "#1c1c20" })); m.layers.set(NOINK); this.root.add(m); this.cords.push(m); }
       const m = this.cords[i], A = V(...a), Bv = V(...b2), mid = A.clone().lerp(Bv, 0.5); mid.y -= sag ?? 0.12;
-      const curve = new THREE.QuadraticBezierCurve3(A, mid, Bv); m.geometry.dispose(); m.geometry = new THREE.TubeGeometry(curve, 24, 0.008, 6, false); m.visible = true; });
+      const bez = new THREE.QuadraticBezierCurve3(A, mid, Bv), dir = Bv.clone().sub(A).normalize(), nx = new THREE.Vector3().crossVectors(dir, new THREE.Vector3(0, 1, 0)), ny = new THREE.Vector3().crossVectors(dir, nx);
+      if (nx.lengthSq() < 1e-4) nx.set(1, 0, 0); nx.normalize(); ny.normalize(); const pts: THREE.Vector3[] = [], N = 120, TURNS = 16; // a coiled cord: a helix round the sagging line
+      for (let i = 0; i <= N; i++) { const t = i / N, a2 = t * TURNS * Math.PI * 2, e = Math.min(1, t * 12, (1 - t) * 12) * 0.016; pts.push(bez.getPoint(t).add(nx.clone().multiplyScalar(Math.cos(a2) * e)).add(ny.clone().multiplyScalar(Math.sin(a2) * e))); }
+      m.geometry.dispose(); m.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 240, 0.006, 5, false); m.visible = true; });
     for (const p of Object.values(this.cards)) p.hide();
     const cn: Record<string, number> = {};
     for (const cd of st.cards ?? []) { const k = cn[cd.kind] ?? 0; cn[cd.kind] = k + 1; this.cards[cd.kind].put(k, cd.p, cam, cd.spin, cd.s, !!cd.flat, !!cd.wall); }
@@ -180,7 +185,7 @@ export class HbWorld {
     this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     const lightA = Math.round(Math.atan2(-sunDir.y, sunDir.dot(right)) / (Math.PI / 4)) * (Math.PI / 4);
     const people = (st.people ?? []).map((q0) => { const w = OUT[q0.who] ?? OUT.man; return { q: q0, w }; });
-    this.lastPeople = people.map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.side?.sit ? [q.p[0], q.p[1] - sideSitUp((OUT[q.who] ?? OUT.man).o) * SUc, q.p[2]] : q.mode === "sit" ? [q.p[0], q.p[1] - 0.52, q.p[2]] : q.mode === "kneel" || q.mode === "kneel2" ? [q.p[0], q.p[1] - (q.mode === "kneel2" ? 0.48 : 0.4), q.p[2]] : q.p) as V3, low: !!q.low, extra: !!q.extra || !!q.side, s: q.s ?? 1, mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry }));
+    this.lastPeople = people.map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.side?.sit ? [q.p[0], q.p[1] - sideSitUp((OUT[q.who] ?? OUT.man).o) * SUc, q.p[2]] : q.mode === "sit" ? [q.p[0], q.p[1] - 0.52, q.p[2]] : q.mode === "kneel" || q.mode === "kneel2" ? [q.p[0], q.p[1] - (q.mode === "kneel2" ? 0.48 : 0.4), q.p[2]] : q.p) as V3, low: !!q.low, extra: !!q.extra || !!q.side, s: q.s ?? 1, mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry, kid: (OUT[q.who] ?? OUT.man).o.build === "kid" }));
     let ai = 0;
     for (const { q, w } of people) {
       if (!this.frustum.intersectsSphere(this.sph.set(this.v.set(q.p[0], q.p[1] + 1.1, q.p[2]), 3.5))) continue;
@@ -250,7 +255,8 @@ export class HbWorld {
       return { frac: (ix * iy) / Math.max(1e-6, (b - a) * (d - cc)), h: d - cc, vcut: cc < -1 || d > 1, inX: b > -1 && a < 1 };
     };
     for (const q of this.lastPeople) {
-      const k = q.s, head = box(q.p, -0.27 * k, 0.27 * k, 1.16 * k, 1.84 * k), body = box(q.p, -0.3 * k, 0.3 * k, (q.low ? 1.0 : 0.05) * k, 1.16 * k);
+      // the boy is a child (kid build): his head is about 0.75-1.25 m up, not an adult's 1.16-1.84 m
+      const k = q.s, head = q.kid ? box(q.p, -0.27 * k, 0.27 * k, 0.82 * k, 1.3 * k) : box(q.p, -0.27 * k, 0.27 * k, 1.16 * k, 1.84 * k), body = box(q.p, -0.3 * k, 0.3 * k, (q.low ? 1.0 : 0.05) * k, (q.kid ? 0.82 : 1.16) * k);
       if (head.frac < 0 && body.frac !== 0) out.push(`${q.name}: too close to the camera`);
       else if (head.frac > 0.02 && head.frac < 0.97) out.push(`${q.name}: head cut off by the frame edge (${Math.round(head.frac * 100)}% in shot)`);
       else if (head.frac <= 0.02 && body.frac > 0.12) out.push(`${q.name}: body in shot without the head`);
@@ -262,7 +268,7 @@ export class HbWorld {
     { const rect = (c: V3, x0: number, x1: number, y0: number, y1: number): Rect | null => { let a = 9, b = -9, cc = 9, d = -9;
         for (const [dx, dy] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1]]) { p.set(c[0], c[1] + dy, c[2]).addScaledVector(right, dx); if (p.clone().sub(cam.position).dot(cam.getWorldDirection(this.v)) < 0.15) return null; p.project(cam); a = Math.min(a, p.x); b = Math.max(b, p.x); cc = Math.min(cc, p.y); d = Math.max(d, p.y); }
         return [a, cc, b, d]; };
-      const ppl: QaPerson[] = this.lastPeople.map((q) => ({ name: q.name, head: rect(q.p, -0.25 * q.s, 0.25 * q.s, 1.2 * q.s, 1.68 * q.s), body: rect(q.p, -0.17 * q.s, 0.17 * q.s, 0.72 * q.s, 1.12 * q.s), extra: q.extra, holds: q.holds, mode: q.mode, seated: q.seated }));
+      const ppl: QaPerson[] = this.lastPeople.map((q) => ({ name: q.name, head: q.kid ? rect(q.p, -0.25 * q.s, 0.25 * q.s, 0.9 * q.s, 1.26 * q.s) : rect(q.p, -0.25 * q.s, 0.25 * q.s, 1.2 * q.s, 1.68 * q.s), body: q.kid ? rect(q.p, -0.17 * q.s, 0.17 * q.s, 0.4 * q.s, 0.82 * q.s) : rect(q.p, -0.17 * q.s, 0.17 * q.s, 0.72 * q.s, 1.12 * q.s), extra: q.extra, holds: q.holds, mode: q.mode, seated: q.seated }));
       out.push(...screenChecks({ f, people: ppl, labels: f >= 0 ? this.labels : [], echoes: this.echoes, strictRight: true }));
       for (const q of ppl) if (!q.extra && q.head && q.head[2] > -1 && q.head[0] < 1 && q.head[1] < 1 - 2 * 0.61 && q.head[3] > -1) out.push(`${q.name}: head in the caption band (below 61 %)`);
     }
@@ -274,7 +280,7 @@ export class HbWorld {
     { const boxes: [string, THREE.Box3][] = [], bx = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number) => new THREE.Box3(V(x0, y0, z0), V(x1, y1, z1));
       for (const cd of st.cards ?? []) { const [w, h] = CARD_SIZE[cd.kind]; boxes.push([`the ${cd.kind}`, bx(cd.p[0] - w * cd.s / 2, cd.p[1] - h * cd.s / 2, cd.p[2] - 0.01, cd.p[0] + w * cd.s / 2, cd.p[1] + h * cd.s / 2, cd.p[2] + 0.01)]); }
       for (const [name, b0, b1] of st.wholes ?? []) boxes.push([name, bx(b0[0], b0[1], b0[2], b1[0], b1[1], b1[2])]);
-      for (const q of this.lastPeople) { const k = q.s; boxes.push([`${q.name}'s body`, bx(q.p[0] - 0.22 * k, q.p[1] + 0.05 * k, q.p[2] - 0.22 * k, q.p[0] + 0.22 * k, q.p[1] + 1.8 * k, q.p[2] + 0.22 * k)]); }
+      for (const q of this.lastPeople) { const k = q.s; const w = q.kid ? 0.18 : 0.22; boxes.push([`${q.name}'s body`, bx(q.p[0] - w * k, q.p[1] + 0.05 * k, q.p[2] - w * k, q.p[0] + w * k, q.p[1] + (q.kid ? 1.3 : 1.8) * k, q.p[2] + w * k)]); }
       const fwd = cam.getWorldDirection(new THREE.Vector3());
       for (const [name, b] of boxes) { let x0 = 9, x1 = -9, y0 = 9, y1 = -9, behind = 0, front = 0;
         for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) { p.set(x, y, z);

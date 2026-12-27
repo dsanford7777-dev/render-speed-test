@@ -12,7 +12,7 @@ import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { V3, FPS, SUN, groundY, SetKey } from "./place";
 import { buildRoom, RoomSet, RoomKind } from "./ssets";
-import { letterTex, kidLetterTex, newsTex, envTex, pageTex, bookTex } from "./spaint";
+import { letterTex, kidLetterTex, newsTex, envTex, envXTex, pageTex, bookTex } from "./spaint";
 import type { St3, CardKind, Person3, Light } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
@@ -44,30 +44,36 @@ export const OUT: Record<string, Who> = {
   // Virginia O'Hanlon at 8 (1897): a dark green dress with a white collar, brown hair (never the mascot's red or blue)
   virginia: who(H({ jacket: "#2e5a46", pants: "#2e5a46", dress: "#2e5a46", boots: "#2a1e18", hat: "hair", hair: "#7a4a2a", browCol: "#5a3418", skin: "#f2cca8", build: "kid", buttons: "#f2eee4", shirt: "#f2eee4" }) as Outfit, 8101, "virginia"),
   // her little friends: a boy in a brown jacket and flat cap, a girl in a plum dress with fair hair
-  boy: who({ jacket: "#7a5a3a", pants: "#4a4038", boots: "#2a1e18", hat: "cap", cap: "#5a4a3a", skin: "#eec4a0", hair: "#3a2a1e", build: "kid", buttons: "#7a5a3a", sleeve: "#7a5a3a", shirt: "#e8e2d4" } as Outfit, 8102, "boy"),
+  boy: who({ jacket: "#7a5a3a", pants: "#4a4038", boots: "#2a1e18", hat: "cap", cap: "#5a4a3a", skin: "#eec4a0", hair: "#3a2a1e", build: "kid", buttons: "#7a5a3a", sleeve: "#7a5a3a", shirt: "#e8e2d4", browY: 10 } as Outfit, 8102, "boy"),
   friend: who(H({ jacket: "#6a3a5a", pants: "#6a3a5a", dress: "#6a3a5a", boots: "#2a1e18", hat: "hair", hair: "#c8a060", browCol: "#9a7440", skin: "#f2cca8", build: "kid", buttons: "#f2eee4", shirt: "#f2eee4" }) as Outfit, 8103, "friend"),
   // her papa (1897): a charcoal suit, a brown moustache, brown hair
   papa: who(H({ jacket: "#3a3a42", pants: "#32323a", boots: "#1e1e22", hat: "hair", hair: "#5a3a24", browCol: "#4a2e1c", skin: "#f0caa4", moustache: "#5a3a24", buttons: "#3a3a42", shirt: "#f4f0e6", tie: "#6a2a22" }) as Outfit, 8104, "papa"),
   // Francis P. Church (1897): a black frock coat, grey hair, a grey moustache
   church: who(H({ jacket: "#1e1e26", pants: "#26262e", boots: "#141418", hat: "hair", hair: "#8e8a86", browCol: "#6a6662", skin: "#eec4a0", moustache: "#8e8a86", buttons: "#1e1e26", shirt: "#f4f0e6", tie: "#1e1e26" }) as Outfit, 8105, "church"),
   // the editor who hands him the letter: a brown suit, balding, round glasses
-  editor: who(H({ jacket: "#6a4a32", pants: "#4a3a2e", boots: "#1e1e22", hat: "balding", hair: "#5a4634", browCol: "#4a3a2a", skin: "#f0caa4", buttons: "#c8a040", shirt: "#f4f0e6", tie: "#2a3a5a", glasses: true }) as Outfit, 8106, "editor"),
+  editor: who(H({ jacket: "#6a4a32", pants: "#4a3a2e", boots: "#1e1e22", hair: "#5a4634", browCol: "#4a3a2a", skin: "#f0caa4", buttons: "#c8a040", shirt: "#f4f0e6", tie: "#2a3a5a", glasses: true }) as Outfit, 8106, "editor"),
   // The Sun's mail clerk: white shirtsleeves, grey braces, a black visor cap, dark hair
   clerk: who({ jacket: "#ece6d8", pants: "#3a3a40", boots: "#1e1e22", hat: "sunvisor", cap: "#2a2a2e", skin: "#e8bc96", hair: "#2a1e16", braces: "#5a5a62", sleeve: "#ece6d8", buttons: "#ece6d8", shirt: "#ece6d8", tie: "#3a2a1e" } as Outfit, 8107, "clerk"),
-  // Virginia grown up, a teacher: a plum jacket over a white blouse, a grey skirt, dark hair up
-  teacher: who(H({ jacket: "#5a2e4a", pants: "#5a5a62", dress: "#5a5a62", boots: "#2a1e18", hat: "hair", hair: "#5a3a24", browCol: "#4a2e1c", skin: "#f2cca8", buttons: "#5a2e4a", shirt: "#f4f0e6", sleeve: "#5a2e4a" }) as Outfit, 8108, "teacher"),
+  // Virginia grown up, a teacher (round 3 group 3): a green jacket (Virginia's own dark green) over a white blouse and dark green
+  // trousers, her brown hair; never the long dress (it read as a robe)
+  teacher: who(H({ jacket: "#2e5a46", pants: "#25392f", boots: "#2a1e18", hat: "hair", hair: "#7a4a2a", browCol: "#5a3418", skin: "#f2cca8", buttons: "#f2eee4", shirt: "#f4f0e6", sleeve: "#2e5a46" }) as Outfit, 8108, "teacher"),
   // a pupil: a yellow dress, red-brown hair
   pupil: who(H({ jacket: "#e0b032", pants: "#e0b032", dress: "#e0b032", boots: "#3a2a1e", hat: "hair", hair: "#a86a34", browCol: "#7a4a22", skin: "#f2cca8", build: "kid", buttons: "#f2eee4", shirt: "#f2eee4" }) as Outfit, 8109, "pupil"),
   // the family today: a mother in a teal sweater, a boy (show-and-tell) in an orange striped sweater, a grown son in a
   // burgundy sweater and glasses (the appraisal)
-  mom: who(H({ jacket: "#2e7a7a", pants: "#3a3a48", dress: "#3a3a48", boots: "#2a2a2e", hat: "hair", hair: "#8a5a34", browCol: "#6a4224", skin: "#f2cca8", buttons: "#2e7a7a", shirt: "#f2eee4", sleeve: "#2e7a7a" }) as Outfit, 8110, "mom"),
+  mom: who(H({ jacket: "#2e7a7a", pants: "#6a5a48", boots: "#2a2a2e", hat: "hair", hair: "#8a5a34", browCol: "#6a4224", skin: "#f2cca8", buttons: "#2e7a7a", shirt: "#f2eee4", sleeve: "#2e7a7a" }) as Outfit, 8110, "mom"),
   kid: who(H({ jacket: "#d8742a", pants: "#4a5a3a", boots: "#2a2a2e", hat: "hair", hair: "#6a4224", browCol: "#4a2e18", skin: "#eec4a0", build: "kid", buttons: "#d8742a", shirt: "#f2eee4", sleeve: "#d8742a", plaid: "#a8521a" }) as Outfit, 8111, "kid"),
   guest: who(H({ jacket: "#7a2a3a", pants: "#4a4038", boots: "#2a1e18", hat: "hair", hair: "#5a3a24", browCol: "#4a2e1c", skin: "#eec4a0", buttons: "#7a2a3a", shirt: "#f2eee4", sleeve: "#7a2a3a", glasses: true }) as Outfit, 8112, "guest"),
   // the appraisers: a woman in a black blazer with a pearl-white blouse; a grey-haired man in a tan jacket; a bald man in navy
   // with a bow tie (navy is darker than the mascot's blue jacket and has no red cap)
-  apprA: who(H({ jacket: "#26262a", pants: "#26262a", dress: "#26262a", boots: "#1e1e22", hat: "hair", hair: "#c8a060", browCol: "#9a7440", skin: "#f2cca8", buttons: "#26262a", shirt: "#f4f0e6", sleeve: "#26262a" }) as Outfit, 8113, "apprA"),
+  apprA: who(H({ jacket: "#7a8590", pants: "#6a737d", dress: "#7a8590", boots: "#1e1e22", hat: "hair", hair: "#c8a060", browCol: "#9a7440", skin: "#f2cca8", buttons: "#4a525a", shirt: "#f4f0e6", sleeve: "#7a8590" }) as Outfit, 8113, "apprA"),
   apprB: who(H({ jacket: "#b89a62", pants: "#5a4a3a", boots: "#2a1e18", hat: "hair", hair: "#9a968e", browCol: "#7a7670", skin: "#eec4a0", buttons: "#8a6a40", shirt: "#e8e2d4", tie: "#2e5a46" }) as Outfit, 8114, "apprB"),
-  apprC: who(H({ jacket: "#22283a", pants: "#22283a", boots: "#141418", hat: "balding", hair: "#4a3a2e", browCol: "#3a2a1e", skin: "#c89470", buttons: "#c8a040", shirt: "#f4f0e6", tie: "#c8962a" }) as Outfit, 8115, "apprC"),
+  apprC: who(H({ jacket: "#5a7a68", pants: "#4a5a50", boots: "#141418", hair: "#4a3a2e", browCol: "#3a2a1e", skin: "#c89470", buttons: "#c8a040", shirt: "#f4f0e6", tie: "#c8962a" }) as Outfit, 8115, "apprC"),
+  // two readers of The Sun (1897) who wrote in asking for the editorial: a woman in a mauve dress, a man in an olive coat and a brown fedora
+  readerW: who(H({ jacket: "#7a4a5a", pants: "#7a4a5a", dress: "#7a4a5a", boots: "#2a1e18", hat: "hair", hair: "#4a3020", browCol: "#3a2414", skin: "#f2cca8", buttons: "#f2eee4", shirt: "#f2eee4", sleeve: "#7a4a5a" }) as Outfit, 8116, "readerW"),
+  readerM: who(H({ ...FED("#5a4430"), jacket: "#5a6a3e", pants: "#4a4238", boots: "#2a1e18", hair: "#3a2a1e", browCol: "#2e2016", skin: "#eec4a0", buttons: "#5a6a3e", shirt: "#f4f0e6", sleeve: "#5a6a3e", tie: "#4a2a22" }) as Outfit, 8117, "readerM"),
+  // the letter carrier (1897): a grey-blue uniform with brass buttons, a flat grey-blue cap, a brown moustache
+  postman: who({ jacket: "#4a5a6e", pants: "#3e4858", boots: "#1e1e22", hat: "cap", cap: "#38485a", skin: "#eec4a0", hair: "#4a3424", moustache: "#5a3a24", buttons: "#d8b04a", sleeve: "#4a5a6e", shirt: "#e8e2d4", tie: "#2a2a30" } as Outfit, 8118, "postman"),
   man: who({ jacket: "#5a5a5a", pants: "#5a5a5a", boots: "#2a1e18", hat: "hair", hair: "#3a2a20" } as Outfit, 999, "man"),
 };
 for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.noseOut = true; if (w.o.hat === "cap" || w.o.hat === "visor" || w.o.hat === "sunvisor") { w.o.browLow = true; w.o.browUnderBrim = true; } }
@@ -76,7 +82,7 @@ const SUc = 0.00216;
 const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
 
 /** papers people hold: letters, a child's letter, the newspaper, an envelope */
-export const CARD_SIZE: Record<CardKind, [number, number]> = { letter: [0.216, 0.279], kid: [0.216, 0.279], news: [0.42, 0.56], page: [0.42, 0.532], env: [0.24, 0.15], book: [0.6, 0.4] };
+export const CARD_SIZE: Record<CardKind, [number, number]> = { letter: [0.216, 0.279], kid: [0.216, 0.279], news: [0.42, 0.56], page: [0.42, 0.65], env: [0.24, 0.15], envx: [0.24, 0.15], book: [0.6, 0.4] };
 class CardPool {
   list: THREE.Mesh[] = [];
   constructor(root: THREE.Object3D, tex: THREE.Texture, n: number, w: number, h: number, layer: number) {
@@ -118,7 +124,7 @@ export class HbWorld {
     this.room = buildRoom();
     R.add(this.room.group);
     { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 10; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
-    const tx: Record<CardKind, () => THREE.Texture> = { letter: letterTex, kid: kidLetterTex, news: newsTex, page: pageTex, env: () => envTex(0), book: bookTex };
+    const tx: Record<CardKind, () => THREE.Texture> = { letter: letterTex, kid: kidLetterTex, news: newsTex, page: pageTex, env: () => envTex(0), envx: envXTex, book: bookTex };
     this.cards = Object.fromEntries((Object.keys(tx) as CardKind[]).map((k) => [k, new CardPool(R, tx[k](), 2, CARD_SIZE[k][0], CARD_SIZE[k][1], NOINK)])) as Record<CardKind, CardPool>;
   }
 
@@ -153,6 +159,7 @@ export class HbWorld {
 
     // ---------------- the sets ----------------
     { const kind = light as RoomKind; for (const [k, g] of Object.entries(this.room.dress)) g.visible = k === kind;
+      this.room.garland.visible = !st.noGarland; this.room.hallTable.visible = !st.noTable;
       this.room.win.intensity = kind === "hall" || kind === "back" ? 0 : 6; this.room.lamp.intensity = kind === "back" ? 3.2 : 4; }
 
     // ---------------- props ----------------

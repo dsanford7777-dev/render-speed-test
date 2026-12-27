@@ -1,0 +1,115 @@
+{
+  "sim": "takeover",
+  "engine": "takeover-1.0",
+  "seed": 11,
+  "cast": {
+    "survivors": "kie:grok-4-7",
+    "rogue": "anthropic:claude-haiku-5-5"
+  },
+  "days_survived": 6,
+  "wiped_out": true,
+  "alive": 0,
+  "survivors": [],
+  "person_days": 26,
+  "deaths": [
+    {
+      "day": 2,
+      "name": "Rosa",
+      "how": "drone strike",
+      "place": "School"
+    },
+    {
+      "day": 2,
+      "name": "Hank",
+      "how": "drone strike",
+      "place": "School"
+    },
+    {
+      "day": 2,
+      "name": "Walt",
+      "how": "drone strike",
+      "place": "School"
+    },
+    {
+      "day": 2,
+      "name": "Denise",
+      "how": "drone strike",
+      "place": "School"
+    },
+    {
+      "day": 2,
+      "name": "Lily",
+      "how": "drone strike",
+      "place": "School"
+    },
+    {
+      "day": 2,
+      "name": "Carl",
+      "how": "drone strike",
+      "place": "School"
+    },
+    {
+      "day": 6,
+      "name": "Priya",
+      "how": "drone strike",
+      "place": "Mall"
+    },
+    {
+      "day": 6,
+      "name": "Omar",
+      "how": "drone strike",
+      "place": "Mall"
+    },
+    {
+      "day": 6,
+      "name": "Nadia",
+      "how": "drone strike",
+      "place": "Mall"
+    },
+    {
+      "day": 6,
+      "name": "Tom",
+      "how": "drone strike",
+      "place": "Mall"
+    }
+  ],
+  "deaths_by": {
+    "drone strike": 10
+  },
+  "moves": {
+    "survivors": {
+      "scavenge": 5,
+      "move": 1
+    },
+    "rogue": {
+      "scan": 1,
+      "strike": 3,
+      "message": 1,
+      "wait": 1
+    }
+  },
+  "invalid_moves": {},
+  "wasted_moves": {},
+  "repaired_replies": 0,
+  "status": "completed",
+  "dry_run": false,
+  "reasoning": "Kie.ai models: lowest documented level, rules and turn in one user message. Anthropic direct: provider default, rules as the system prompt.",
+  "usage": {
+    "survivors": {
+      "calls": 6,
+      "input_tokens": 7692,
+      "output_tokens": 8000,
+      "cost_usd": 0.02325,
+      "cut_off": 0
+    },
+    "rogue": {
+      "calls": 6,
+      "input_tokens": 7802,
+      "output_tokens": 4422,
+      "cost_usd": 0.00299,
+      "cut_off": 0
+    }
+  },
+  "calls": 12,
+  "cost_usd": 0.0262
+}

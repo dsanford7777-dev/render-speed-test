@@ -13,7 +13,7 @@ import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { V3, FPS, SUN, groundY, SetKey } from "./place";
 import { buildTomb, buildVillage, buildRoom, TombSet, VillageSet, RoomSet } from "./lsets";
-import { sketchTex, noteTex, framedTex } from "./lpaint";
+import { sketchTex, noteTex, framedTex, bankTex } from "./lpaint";
 import { letterTex } from "./spaint";
 import type { St3, CardKind, Person3, Light } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
@@ -32,11 +32,12 @@ const LP: Record<Light, LightPreset> = {
   tombN: NIGHT, tombD: AUTUMN, today: { ...AUTUMN, lit: [1.26, 1.2, 1.1] },
   saloon: ROOMP("#e8c890", [1.12, 1.04, 0.92]), cell: ROOMP("#c8ccd4", [1.06, 1.06, 1.06]), court: ROOMP("#e0d8c4", [1.12, 1.08, 1.0]),
   cryptN: { ...ROOMP("#8a94b8", [0.92, 0.9, 1.0]), shade: [0.3, 0.3, 0.38], lift: [0.05, 0.05, 0.07], charTint: [0.96, 0.94, 1.0] },
+  cryptW: { ...ROOMP("#2a2a36", [0.2, 0.19, 0.24]), shade: [0.08, 0.08, 0.12], lift: [0.015, 0.015, 0.03], charTint: [0.95, 0.93, 1.0], hemiI: 0.14 },
   crypt: ROOMP("#e4e0d8", [1.14, 1.12, 1.08]), crypt01: ROOMP("#ecd8b0", [1.14, 1.08, 0.98]), parlor: ROOMP("#e8e0d0", [1.14, 1.1, 1.02]),
 };
 const LK: WorldLook = LOOK.day;
-const BG: Record<Light, string> = { tombN: "#1e2a4e", tombD: "#d4dae0", today: "#d4dae0", saloon: "#2a2420", cell: "#2a2420", court: "#2a2420", cryptN: "#1a1a22", crypt: "#2a2420", crypt01: "#2a2420", parlor: "#2a2420" };
-const SETOF: Record<Light, SetKey> = { tombN: "tomb", tombD: "tomb", today: "village", saloon: "room", cell: "room", court: "room", cryptN: "room", crypt: "room", crypt01: "room", parlor: "room" };
+const BG: Record<Light, string> = { tombN: "#1e2a4e", tombD: "#d4dae0", today: "#d4dae0", saloon: "#2a2420", cell: "#2a2420", court: "#2a2420", cryptN: "#1a1a22", cryptW: "#0e0e14", crypt: "#2a2420", crypt01: "#2a2420", parlor: "#2a2420" };
+const SETOF: Record<Light, SetKey> = { tombN: "tomb", tombD: "tomb", today: "village", saloon: "room", cell: "room", court: "room", cryptN: "room", cryptW: "room", crypt: "room", crypt01: "room", parlor: "room" };
 const LAMPLIT = (l: Light) => SETOF[l] === "room";
 
 // ---------------- cast ----------------
@@ -60,32 +61,32 @@ export const OUT: Record<string, Who> = {
   // the Secret Service man: a black overcoat, a black hat, a dark moustache; a Pinkerton man: charcoal, a grey broad hat
   tyrrell: who({ jacket: "#1e1e24", pants: "#26262c", boots: "#141418", ...FED("#141418"), skin: "#f0caa4", hair: "#2a1e16", moustache: "#2a1e16", buttons: "#1e1e24", sleeve: "#1e1e24", shirt: "#f0ece2", tie: "#1e1e24" } as Outfit, 9006, "tyrrell"),
   pink: who({ jacket: "#4a4a4e", pants: "#3a3a3e", boots: "#141418", hat: "broad", cap: "#6e6a66", hatLevel: true, browUnderBrim: true, skin: "#e8bc96", hair: "#4a3424", buttons: "#4a4a4e", sleeve: "#4a4a4e", shirt: "#e8e2d4" } as Outfit, 9007, "pink"),
-  // the judge: a black robe, grey hair at the sides, white collar
-  judge: who(H({ jacket: "#1a1a1e", pants: "#1a1a1e", dress: "#1a1a1e", boots: "#141418", hat: "balding", hair: "#9a968e", browCol: "#7a7670", skin: "#f0caa4", buttons: "#1a1a1e", shirt: "#f4f0e6", sleeve: "#1a1a1e" }) as Outfit, 9008, "judge"),
+  // the judge: a black robe, a full head of grey hair, white collar
+  judge: who(H({ jacket: "#1a1a1e", pants: "#1a1a1e", dress: "#1a1a1e", boots: "#141418", hat: "hair", hair: "#b4b0a8", browCol: "#8a867e", skin: "#f0caa4", buttons: "#1a1a1e", shirt: "#f4f0e6", sleeve: "#1a1a1e" }) as Outfit, 9008, "judge"),
   // the tomb's custodian and a friend of Lincoln's (the hiding): a brown coat and grey moustache; a slate-green coat, dark hair
   power: who(H({ jacket: "#5a4430", pants: "#3a3630", boots: "#1e1812", hat: "hair", hair: "#8e8a86", browCol: "#6a6662", moustache: "#8e8a86", skin: "#eec4a0", buttons: "#5a4430", sleeve: "#5a4430", shirt: "#e8e2d4" }) as Outfit, 9009, "power"),
   friend: who(H({ jacket: "#3e4e46", pants: "#2e2e32", boots: "#141418", hat: "hair", hair: "#3a2a1e", browCol: "#3a2a1e", skin: "#f0caa4", buttons: "#3e4e46", sleeve: "#3e4e46", shirt: "#e8e2d4", tie: "#1e1e26" }) as Outfit, 9010, "friend"),
   // visitors at the empty sarcophagus: a man in a brown suit (bare head), a woman in a plum dress and a black bonnet
   visitor: who(H({ jacket: "#6a5040", pants: "#4a4038", boots: "#1e1812", hat: "hair", hair: "#6a4a2e", browCol: "#4a3018", skin: "#eec4a0", buttons: "#6a5040", sleeve: "#6a5040", shirt: "#e8e2d4", tie: "#2a1e1e" }) as Outfit, 9011, "visitor"),
   widow: who(H({ jacket: "#5a2e44", pants: "#5a2e44", dress: "#5a2e44", boots: "#1e1812", hat: "bonnet", cap: "#1e1a1e", hair: "#4a2e1e", browCol: "#3a2414", skin: "#f2cca8", buttons: "#5a2e44", shirt: "#e8dcc0", sleeve: "#5a2e44" }) as Outfit, 9012, "widow"),
-  // Robert Todd Lincoln (1901): a dark grey frock coat, balding, a dark grey moustache (no beard: a beard band reads as a mask)
-  robert: who(H({ jacket: "#3a3a40", pants: "#2e2e34", boots: "#141418", hat: "balding", hair: "#6a625a", browCol: "#5a524a", moustache: "#5a524a", skin: "#f0caa4", buttons: "#3a3a40", shirt: "#f4f0e6", tie: "#1e1e26", sleeve: "#3a3a40" }) as Outfit, 9013, "robert"),
+  // Robert Todd Lincoln (1901): a dark grey frock coat, dark brown hair, a dark moustache (no beard: a beard band reads as a mask)
+  robert: who(H({ jacket: "#3a3a40", pants: "#2e2e34", boots: "#141418", hat: "hair", hair: "#2a2018", browCol: "#1e1610", moustache: "#2a2018", skin: "#f0caa4", buttons: "#3a3a40", shirt: "#f4f0e6", tie: "#1e1e26", sleeve: "#3a3a40" }) as Outfit, 9013, "robert"),
   // 1901: the plumber in shirtsleeves, braces and a cap; Fleetwood's father in a black suit; an official in tan, glasses; the boy
-  plumber: who({ jacket: "#e8e0cc", pants: "#4a4a52", boots: "#1e1e22", hat: "cap", cap: "#4a3a2a", skin: "#e8bc96", hair: "#3a2a1e", braces: "#5a3a22", sleeve: "#e8e0cc", buttons: "#e8e0cc", shirt: "#e8e0cc" } as Outfit, 9014, "plumber"),
+  plumber: who({ jacket: "#e8e0cc", pants: "#4a4a52", boots: "#1e1e22", hat: "cap", cap: "#4a3a2a", browCol: "#3a2a1e", skin: "#e8bc96", hair: "#3a2a1e", braces: "#5a3a22", sleeve: "#e8e0cc", buttons: "#e8e0cc", shirt: "#e8e0cc" } as Outfit, 9014, "plumber"),
   joseph: who(H({ jacket: "#22222a", pants: "#22222a", boots: "#141418", hat: "hair", hair: "#7a726a", browCol: "#5a544e", moustache: "#7a726a", skin: "#eec4a0", buttons: "#22222a", shirt: "#f4f0e6", tie: "#1e1e26", sleeve: "#22222a" }) as Outfit, 9015, "joseph"),
-  official: who(H({ jacket: "#a08a62", pants: "#6a5a44", boots: "#2a1e18", hat: "balding", hair: "#4a3a2a", browCol: "#4a3a2a", skin: "#f0caa4", buttons: "#a08a62", shirt: "#f4f0e6", tie: "#5a1e22", sleeve: "#a08a62", glasses: true }) as Outfit, 9016, "official"),
+  official: who(H({ jacket: "#a08a62", pants: "#6a5a44", boots: "#2a1e18", hat: "hair", hair: "#b8742e", browCol: "#8a5220", skin: "#f0caa4", buttons: "#a08a62", shirt: "#f4f0e6", tie: "#5a1e22", sleeve: "#a08a62", glasses: true }) as Outfit, 9016, "official"),
   boy: who({ jacket: "#8a6a3a", pants: "#4a4038", boots: "#2a1e18", hat: "cap", cap: "#5a4430", skin: "#f2cca8", hair: "#6a4a2a", build: "kid", buttons: "#8a6a3a", sleeve: "#8a6a3a", shirt: "#e8e2d4" } as Outfit, 9017, "boy"),
   // Fleetwood Lindley in 1963: white-grey hair, glasses, a grey cardigan over a white shirt
   oldfleet: who(H({ jacket: "#7a7a74", pants: "#4a4a4e", boots: "#2a2a2a", hat: "hair", hair: "#b8b4ae", browCol: "#8e8a86", skin: "#eec4a0", buttons: "#5a5a56", shirt: "#f4f0e6", tie: "#5a2a22", sleeve: "#7a7a74", glasses: true }) as Outfit, 9018, "oldfleet"),
   man: who({ jacket: "#5a5a5a", pants: "#5a5a5a", boots: "#2a1e18", hat: "hair", hair: "#3a2a20" } as Outfit, 999, "man"),
 };
-for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.noseOut = true; if (w.o.hat === "cap" || w.o.hat === "visor" || w.o.hat === "sunvisor") { w.o.browLow = true; w.o.browUnderBrim = true; } }
+for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.noseOut = true; if (w.o.hat === "cap" || w.o.hat === "visor" || w.o.hat === "sunvisor") { w.o.browLow = true; w.o.browUnderBrim = true; if (w.o.hat === "cap") { w.o.browY = 11; if (!w.o.browCol && w.o.hair) w.o.browCol = w.o.hair; } } }
 
 const SUc = 0.00216;
 const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
 
 /** papers people hold: letters, a child's letter, the newspaper, an envelope */
-export const CARD_SIZE: Record<CardKind, [number, number]> = { letter: [0.216, 0.279], sketch: [0.216, 0.279], note: [0.216, 0.279], framed: [0.3, 0.39] };
+export const CARD_SIZE: Record<CardKind, [number, number]> = { letter: [0.216, 0.279], sketch: [0.216, 0.279], note: [0.216, 0.279], framed: [0.3, 0.39], bank: [0.34, 0.15] };
 class CardPool {
   list: THREE.Mesh[] = [];
   constructor(root: THREE.Object3D, tex: THREE.Texture, n: number, w: number, h: number, layer: number) {
@@ -99,7 +100,7 @@ class CardPool {
 }
 
 /** a moving thing's pose: where (its ground point), its yaw (0 = front toward -z), shown or not */
-type Pose = { p: V3; yaw?: number };
+type Pose = { p: V3; yaw?: number; tilt?: number };
 const place = (o: THREE.Object3D, q: Pose | undefined) => { o.visible = !!q; if (!q) return; o.position.set(...q.p); o.rotation.set(0, q.yaw ?? 0, 0); o.updateMatrixWorld(true); };
 
 /** the Lincoln world */
@@ -127,7 +128,7 @@ export class HbWorld {
     this.tomb = buildTomb(); this.village = buildVillage(); this.room = buildRoom();
     R.add(this.tomb.group, this.village.group, this.room.group);
     { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 10; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
-    const tx: Record<CardKind, () => THREE.Texture> = { letter: letterTex, sketch: sketchTex, note: noteTex, framed: framedTex };
+    const tx: Record<CardKind, () => THREE.Texture> = { letter: letterTex, sketch: sketchTex, note: noteTex, framed: framedTex, bank: bankTex };
     this.cards = Object.fromEntries((Object.keys(tx) as CardKind[]).map((k) => [k, new CardPool(R, tx[k](), 2, CARD_SIZE[k][0], CARD_SIZE[k][1], NOINK)])) as Record<CardKind, CardPool>;
   }
 
@@ -166,11 +167,16 @@ export class HbWorld {
     if (set === "room") { const R = this.room, k = light as string, isCrypt = k.startsWith("crypt");
       for (const [kk, g] of Object.entries(R.dress)) g.visible = kk === k;
       R.plain.visible = k === "saloon" || k === "court" || k === "parlor"; R.stone.visible = k === "cell"; R.crypt.visible = isCrypt;
-      const dug = k === "crypt01"; R.floorWhole.visible = !dug; R.floorPit.visible = dug; R.pit.visible = dug; R.sarc.visible = !dug;
-      R.cage.visible = dug && !!st.cageIn; R.fill.visible = dug && (st.fill ?? 0) > 0.001;
+      const dug = k === "crypt01", pitOn = dug && !st.noPit; R.floorWhole.visible = !pitOn; R.floorPit.visible = pitOn; R.pit.visible = pitOn; R.sarc.visible = !dug;
+      R.cage.visible = pitOn && !!st.cageIn; R.fill.visible = pitOn && (st.fill ?? 0) > 0.001;
       const fh = Math.max(0.001, (st.fill ?? 0) * 1.0); R.fill.scale.y = fh; R.fill.position.y = -3.05 + fh / 2 + 0.0;
+      { const fk = k === "cryptW" ? 0.38 : 1; R.floorWhole.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshLambertMaterial | undefined; if (m?.color) m.color.setScalar(fk); }); }
+      R.ceilM.color.set(k === "cryptW" ? "#262631" : k === "cryptN" ? "#2c2c38" : "#c2b8a2");
       const lo = st.lidOpen ?? 0; R.sarcLid.position.z = 1.6 - 0.55 * lo; R.sarcLid.rotation.y = 0.18 * lo; R.sarcEnd.visible = !st.endOff;
-      R.win.intensity = k === "cryptN" ? 0 : k === "cell" ? 4 : 6; R.lamp.intensity = k === "cryptN" ? 2.2 : 4;
+      if (st.lidAt) { R.sarcLid.position.x = 12000 + st.lidAt[0]; R.sarcLid.position.z = 1.6 + st.lidAt[1]; R.sarcLid.rotation.y = st.lidAt[2]; } else R.sarcLid.position.x = 12000;
+      { const lt = st.lidTilt ?? 0, y1 = (R.sarcLid.userData.y1 ??= R.sarcLid.position.y) as number, hl = 1.26; // one end prised up (pivot at the far end's foot)
+        R.sarcLid.rotation.z = lt; R.sarcLid.position.y = y1 + hl * Math.sin(lt); R.sarcLid.position.x += hl * (Math.cos(lt) - 1); }
+      R.win.intensity = k === "cryptN" || k === "cryptW" ? 0 : k === "cell" ? 4 : 6; R.lamp.intensity = k === "cryptN" ? 2.2 : k === "cryptW" ? 4 : 4;
       if (st.lampAt) R.lamp.position.set(...st.lampAt); else R.lamp.position.set(12000, 3.2, 0.4); }
 
     // ---------------- props ----------------
@@ -179,7 +185,7 @@ export class HbWorld {
       for (const q of st.fg ?? []) { const key = `${q.kind}|${q.w ?? 0}`, n = used[key] ?? 0; used[key] = n + 1;
         let list = this.fgPool.get(key); if (!list) { list = []; this.fgPool.set(key, list); }
         while (list.length <= n) { const g = buildProp(q.kind as FgKind, q.w ?? 0); this.root.add(g); list.push(g); }
-        const g = list[n]; g.visible = true; g.position.set(...q.p); g.rotation.set(0, q.yaw ?? 0, 0); g.scale.setScalar(q.s ?? 1); } }
+        const g = list[n]; g.visible = true; g.position.set(...q.p); g.rotation.set(0, q.yaw ?? 0, (q as Pose).tilt ?? 0); g.scale.setScalar(q.s ?? 1); } }
     for (const p of Object.values(this.cards)) p.hide();
     const cn: Record<string, number> = {};
     for (const cd of st.cards ?? []) { const k = cn[cd.kind] ?? 0; cn[cd.kind] = k + 1; this.cards[cd.kind].put(k, cd.p, cam, cd.spin, cd.s, !!cd.flat, !!cd.wall); }
@@ -206,7 +212,7 @@ export class HbWorld {
         const ph = Math.round(q.side.phase * 16) / 16, cw3 = q.side.carry, cy = cw3 ? onCard(V(...cw3)) : null, carry = cy ? [300 + (mirror ? -cy[0] : cy[0]) / SUc, 975 - cy[1] / SUc] as [number, number] : undefined;
         const c23 = q.side.carry2, cy2 = c23 ? onCard(V(...c23)) : null, carry2 = cy2 ? [300 + (mirror ? -cy2[0] : cy2[0]) / SUc, 975 - cy2[1] / SUc] as [number, number] : undefined;
         const pt3 = q.side.point, py = pt3 ? onCard(V(...pt3)) : null, point = py ? [300 + (mirror ? -py[0] : py[0]) / SUc, 975 - py[1] / SUc] as [number, number] : undefined;
-        const mode = q.side.sit ? "sit" : q.side.stand ? "stand" : "march";
+        const mode = q.side.sit ? "sit" : q.side.kneel ? "kneel" : q.side.stand ? "stand" : "march";
         const kkey = `S|${w.key}|${q.expr}|${ph}|${bl}|${lt.toFixed(2)}|${carry ? carry.map((x) => Math.round(x / 12)).join(",") : ""}|${point ? point.map((x) => Math.round(x / 12)).join(",") : ""}|${carry2 ? carry2.map((x) => Math.round(x / 12)).join(",") : ""}|${q.side.stride ?? 0.8}|${mode}`;
         act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodySide(p, w.o, { mode, phase: ph, expr: q.expr, blink: bl, stride: q.side!.stride ?? 0.8, stomp: 0.4, light: lt, seed: w.seed, carry, carry2, point }));
       } else {

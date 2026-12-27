@@ -1,0 +1,206 @@
+{
+ "arizona": {
+  "url": "public/mascots/nfl/arizona.jpg",
+  "credit": "Deborah Marie Gibson, U.S. Army",
+  "license": "Public domain",
+  "source": "Wikimedia Commons, File:Big Red Cardinals Training Facility April 21, 2009.jpg"
+ },
+ "atlanta": {
+  "url": "public/mascots/nfl/atlanta.jpg",
+  "credit": "Pete Sheffield",
+  "license": "CC BY-SA 2.0",
+  "source": "Wikimedia Commons, File:Atlanta Falcons mascot.jpg"
+ },
+ "baltimore": {
+  "url": "public/mascots/nfl/baltimore.jpg",
+  "credit": "Aberdeen Proving Ground",
+  "license": "CC BY 2.0",
+  "source": "Wikimedia Commons, File:Ravens bring NFL Play 60 to APG (cropped).jpg"
+ },
+ "buffalo": {
+  "url": "public/mascots/nfl/buffalo.jpg",
+  "credit": "All-Pro Reels",
+  "license": "CC BY-SA 2.0",
+  "source": "Wikimedia Commons, File:Washington Football Team at Buffalo Bills (26 September 2021) D50 0581 (51530114135).jpg"
+ },
+ "carolina": {
+  "url": "public/mascots/nfl/carolina.jpg",
+  "credit": "HugoTHornet",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons, File:Sir Purr 2016.jpeg"
+ },
+ "chicago": {
+  "url": "public/mascots/nfl/chicago.jpg",
+  "credit": "blueyeda73",
+  "license": "CC BY 2.0",
+  "source": "Wikimedia Commons, File:Staleythebear.jpg"
+ },
+ "cleveland": {
+  "url": "public/mascots/nfl/cleveland.jpg",
+  "credit": "Erik Daniel Drost",
+  "license": "CC BY 2.0",
+  "source": "Wikimedia Commons, File:Mascots at 2014 at Browns training camp.jpg"
+ },
+ "dallas": {
+  "url": "public/mascots/nfl/dallas.jpg",
+  "credit": "Carol M. Highsmith",
+  "license": "CC0",
+  "source": "Wikimedia Commons, File:Rowdy Cowboys cropped.jpg"
+ },
+ "denver": {
+  "url": "public/mascots/nfl/denver.jpg",
+  "credit": "Jeffrey Beall",
+  "license": "CC BY 3.0",
+  "source": "Wikimedia Commons, File:Miles the Denver Broncos Mascot.JPG"
+ },
+ "indianapolis": {
+  "url": "public/mascots/nfl/indianapolis.jpg",
+  "credit": "All-Pro Reels",
+  "license": "CC BY-SA 2.0",
+  "source": "Wikimedia Commons, File:Colts mascot Blue (cropped).jpg"
+ },
+ "jacksonville": {
+  "url": "public/mascots/nfl/jacksonville.jpg",
+  "credit": "U.S. Navy",
+  "license": "Public domain",
+  "source": "Wikimedia Commons, File:011219-N-2410G-501 Jaguar Maskots.jpg"
+ },
+ "kansas_city": {
+  "url": "public/mascots/nfl/kansas_city.jpg",
+  "credit": "Conman33",
+  "license": "CC BY 3.0",
+  "source": "Wikimedia Commons, File:KC Wolf.JPG"
+ },
+ "los_angeles": {
+  "url": "public/mascots/nfl/los_angeles.jpg",
+  "credit": "Afloch12",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons, File:Rampage Photo.jpg"
+ },
+ "minnesota": {
+  "url": "public/mascots/nfl/minnesota.jpg",
+  "credit": "Joe Bielawa",
+  "license": "CC BY 2.0",
+  "source": "Wikimedia Commons, File:Viktor the Viking.jpg"
+ },
+ "new_orleans": {
+  "url": "public/mascots/nfl/new_orleans.jpg",
+  "credit": "Chief ArmyReserve",
+  "license": "Public domain",
+  "source": "Wikimedia Commons, File:Gumbo (Saints Mascot) 2024 Pro Bowl Games.jpg"
+ },
+ "philadelphia": {
+  "url": "public/mascots/nfl/philadelphia.jpg",
+  "credit": "Kevin Burkett",
+  "license": "CC BY-SA 2.0",
+  "source": "Wikimedia Commons, File:Philadelphia Eagles Mascot Swoop.jpg"
+ },
+ "pittsburgh": {
+  "url": "public/mascots/nfl/pittsburgh.jpg",
+  "credit": "Jgera5",
+  "license": "Public domain",
+  "source": "Wikimedia Commons, File:SteelyMcBeam.jpg"
+ },
+ "san_francisco": {
+  "url": "public/mascots/nfl/san_francisco.jpg",
+  "credit": "U.S. Air Force",
+  "license": "Public domain",
+  "source": "Wikimedia Commons, File:Sourdough Sam (6883624).jpg"
+ },
+ "seattle": {
+  "url": "public/mascots/nfl/seattle.jpg",
+  "credit": "Anthony Quintano",
+  "license": "CC BY 2.0",
+  "source": "Wikimedia Commons, File:Blitz at Super Bowl XLVIII (cropped).jpg"
+ },
+ "tampa_bay": {
+  "url": "public/mascots/nfl/tampa_bay.jpg",
+  "credit": "Chief ArmyReserve",
+  "license": "Public domain",
+  "source": "Wikimedia Commons, File:Captain Fear 2024 Pro Bowl Games.jpg"
+ },
+ "tennessee": {
+  "url": "public/mascots/nfl/tennessee.jpg",
+  "credit": "Tennessee Titans YouTube channel",
+  "license": "CC BY 3.0",
+  "source": "Wikimedia Commons, File:Tennessee Titans mascot T-Rac.png"
+ },
+ "washington": {
+  "url": "public/mascots/nfl/washington.jpg",
+  "credit": "David",
+  "license": "CC BY 2.0",
+  "source": "Wikimedia Commons, File:Major Tuddy SEP2023.jpg"
+ },
+ "cincinnati": {
+  "url": "https://static.clubs.nfl.com/image/upload/t_new_photo_album/f_auto/bengals/mtiodjgm8bdxx2tnb2ev.jpg",
+  "crop": [
+   0.5,
+   0.15,
+   0.9,
+   0.95
+  ],
+  "credit": "Cincinnati Bengals",
+  "license": "none; owned by the team or school",
+  "source": "the team's or school's own site"
+ },
+ "houston": {
+  "url": "https://static.clubs.nfl.com/image/private/t_new_photo_album/f_auto/texans/vo6evgxkwesr1cv14cy3.jpg",
+  "crop": [
+   0.085,
+   0.05,
+   0.915,
+   1
+  ],
+  "credit": "Houston Texans",
+  "license": "none; owned by the team or school",
+  "source": "the team's or school's own site"
+ },
+ "las_vegas": {
+  "url": "https://static.clubs.nfl.com/image/private/t_new_photo_album/f_auto/raiders/oafjxhirxnkgkevr37ya",
+  "crop": [
+   0.62,
+   0.17,
+   0.9,
+   1
+  ],
+  "credit": "Las Vegas Raiders",
+  "license": "none; owned by the team or school",
+  "source": "the team's or school's own site"
+ },
+ "detroit": {
+  "url": "https://static.clubs.nfl.com/image/upload/t_new_photo_album/f_auto/lions/vjrngrdujzpz3eceqspg",
+  "crop": [
+   0.27,
+   0,
+   0.55,
+   0.95
+  ],
+  "credit": "Detroit Lions",
+  "license": "none; owned by the team or school",
+  "source": "the team's or school's own site"
+ },
+ "miami": {
+  "url": "https://static.clubs.nfl.com/image/private/f_auto/dolphins/t1onfozuqcsrzkmr0pfj",
+  "crop": [
+   0.1,
+   0,
+   0.66,
+   1
+  ],
+  "credit": "Miami Dolphins",
+  "license": "none; owned by the team or school",
+  "source": "the team's or school's own site"
+ },
+ "new_england": {
+  "url": "https://static.clubs.nfl.com/image/upload/t_new_photo_album/f_auto/patriots/mithwckfycwjwbi7rr21",
+  "crop": [
+   0.3,
+   0.02,
+   0.8,
+   0.95
+  ],
+  "credit": "New England Patriots",
+  "license": "none; owned by the team or school",
+  "source": "the team's or school's own site"
+ }
+}

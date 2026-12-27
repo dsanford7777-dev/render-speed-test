@@ -1,0 +1,57 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 3,
+ "question": "blind",
+ "prompt_sha256": "50d6bfe4afd13cbdd58e76732d72d490cf17593ac4c3937838e260918de91676",
+ "asked_at": "2026-12-24T00:25:38Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"semifinal_1\": {\"winner\": \"Team A\", \"winner_points\": 38, \"loser_points\": 27, \"why\": \"Team A's balanced offense and better third-down efficiency should outlast Team C's rushing attack, which scored heavily against weaker schedules. Team A also faced the toughest opposition.\"}, \"semifinal_2\": {\"winner\": \"Team D\", \"winner_points\": 28, \"loser_points\": 24, \"why\": \"Team D's elite defense, allowing 9.8 points and forcing 4.0 turnovers per game, should slow Team B's explosive offense. Team B's own defense is far more porous.\"}, \"final\": {\"winner\": \"Team A\", \"winner_points\": 31, \"loser_points\": 24, \"why\": \"Team A's offense, averaging 48.4 points against a strong schedule, should be the difference against Team D's defense. Team D's offense is the least productive of the four.\"}, \"champion\": \"Team A\", \"how_sure\": 45, \"hardest_call\": \"Team A over Team D in the final was the closest call, since Team D's defense is the best of the four and could neutralize Team A's offense.\", \"what_mattered_most\": \"Strength of schedule and efficiency on both sides of the ball, weighted against the modern-rules adjustment, mattered most.\", \"summary\": \"Team A's explosive offense, strong defense, and the toughest schedule carry it past a dominant Team D to the national title.\"}",
+ "parsed": {
+  "semifinal_1": {
+   "winner": "Team A",
+   "winner_points": 38,
+   "loser_points": 27,
+   "why": "Team A's balanced offense and better third-down efficiency should outlast Team C's rushing attack, which scored heavily against weaker schedules. Team A also faced the toughest opposition."
+  },
+  "semifinal_2": {
+   "winner": "Team D",
+   "winner_points": 28,
+   "loser_points": 24,
+   "why": "Team D's elite defense, allowing 9.8 points and forcing 4.0 turnovers per game, should slow Team B's explosive offense. Team B's own defense is far more porous."
+  },
+  "final": {
+   "winner": "Team A",
+   "winner_points": 31,
+   "loser_points": 24,
+   "why": "Team A's offense, averaging 48.4 points against a strong schedule, should be the difference against Team D's defense. Team D's offense is the least productive of the four."
+  },
+  "champion": "Team A",
+  "how_sure": 45,
+  "hardest_call": "Team A over Team D in the final was the closest call, since Team D's defense is the best of the four and could neutralize Team A's offense.",
+  "what_mattered_most": "Strength of schedule and efficiency on both sides of the ball, weighted against the modern-rules adjustment, mattered most.",
+  "summary": "Team A's explosive offense, strong defense, and the toughest schedule carry it past a dominant Team D to the national title."
+ },
+ "input_tokens": 2356,
+ "output_tokens": 1871,
+ "usd": 0.00117,
+ "raw_usage": {
+  "input_tokens": 2356,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1871,
+  "output_tokens_details": {
+   "thinking_tokens": 1409
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "seconds": 9.3
+}

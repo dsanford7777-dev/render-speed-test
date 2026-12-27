@@ -1,0 +1,111 @@
+{
+ "round": "photos",
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 2,
+ "prompt": "You are one of four judges ranking college football home uniforms from most iconic to least iconic.\nIconic means the look itself: a design so strong, simple or timeless that it stands on its own. Judge the uniform only: helmet, colors, stripes, jersey and pants. Do not judge the team's wins, its players or its fame.\nYou get one real photo for each of 12 schools, with the school's name. Judge the home uniform in the photo. Look at the player in the middle of the photo; other players in it may be from the other team. The pose, the player and the photo quality are not part of the uniform.\nReply with ONE JSON object and nothing else:\n{\"ranking\": [{\"id\": \"<id>\", \"jersey_color\": \"<main color of the jersey in the photo>\", \"why\": \"<at most 15 words about the uniform>\"}, ... all 12, most iconic first], \"number_one_case\": \"<two sentences>\", \"last_place_case\": \"<one sentence>\", \"most_overrated\": {\"id\": \"<id>\", \"why\": \"<one sentence: whose uniform gets more credit than the design deserves>\"}}\nIDS\n- LSU\n- USC\n- Penn State\n- Ohio State\n- Tennessee\n- Alabama\n- Michigan\n- Notre Dame\n- Nebraska\n- Oklahoma\n- Texas\n- Georgia\n",
+ "prompt_sha256": "288d1b93cc54c28804ab4b1bf45611122f18b6b90fd95eac6e1aacce2bfa2d46",
+ "pictures": 12,
+ "asks": [
+  {
+   "asked_at": "2026-12-24T16:54:18Z",
+   "problems": [],
+   "reply": "{\"last_place_case\":\"Tennessee's orange-and-white combination is recognizable, but the set lacks enough distinctive detail beyond its color block.\",\"most_overrated\":{\"id\":\"Georgia\",\"why\":\"Georgia gets more credit than its design deserves; it is polished but mostly a generic red-and-white set with a logo helmet.\"},\"number_one_case\":\"Michigan's winged helmet is one of the sport's rare instantly identifiable design elements. Navy, maize, and restrained striping create a balanced look that remains powerful without extra decoration.\",\"ranking\":[{\"id\":\"Michigan\",\"jersey_color\":\"navy\",\"why\":\"Winged helmet, maize-and-navy contrast, and disciplined striping make this instantly recognizable and exceptionally balanced.\"},{\"id\":\"USC\",\"jersey_color\":\"cardinal\",\"why\":\"Cardinal, gold, and classic shoulder striping form one of college football's cleanest, most durable designs.\"},{\"id\":\"Notre Dame\",\"jersey_color\":\"navy\",\"why\":\"Gold helmet, navy jersey, and gold pants create a refined, unmistakable three-color identity.\"},{\"id\":\"Penn State\",\"jersey_color\":\"navy\",\"why\":\"Near-total restraint—navy, white, and a blank helmet—turns simplicity into a remarkably recognizable uniform.\"},{\"id\":\"Alabama\",\"jersey_color\":\"crimson\",\"why\":\"Crimson, white, and restrained striping deliver a clean, traditional look with excellent visual balance.\"},{\"id\":\"Texas\",\"jersey_color\":\"burnt orange\",\"why\":\"Burnt orange, white, and the Longhorn helmet mark produce a bold, highly coherent set.\"},{\"id\":\"Ohio State\",\"jersey_color\":\"scarlet\",\"why\":\"Scarlet jersey, silver helmet, and crisp sleeve stripes make this traditional without feeling plain.\"},{\"id\":\"LSU\",\"jersey_color\":\"white\",\"why\":\"White, purple, and gold create vivid identity; helmet and pant stripes add distinctive rhythm.\"},{\"id\":\"Oklahoma\",\"jersey_color\":\"crimson\",\"why\":\"Crimson and white are pleasingly clean, though the design is less distinctive than its rivals.\"},{\"id\":\"Georgia\",\"jersey_color\":\"red\",\"why\":\"Red, white, and black are well coordinated, but the composition feels more standard than iconic.\"},{\"id\":\"Nebraska\",\"jersey_color\":\"scarlet\",\"why\":\"Scarlet and white are crisp and traditional, but offer fewer distinctive elements.\"},{\"id\":\"Tennessee\",\"jersey_color\":\"orange\",\"why\":\"The orange-and-white palette is recognizable, but the set lacks distinctive helmet or jersey detailing.\"}]}",
+   "input_tokens": 14971,
+   "output_tokens": 3350,
+   "usd": 0.0095,
+   "raw_usage": {
+    "total_tokens": 18321,
+    "output_tokens": 3350,
+    "input_tokens": 14971
+   },
+   "seconds": 66.5
+  }
+ ],
+ "parsed": {
+  "last_place_case": "Tennessee's orange-and-white combination is recognizable, but the set lacks enough distinctive detail beyond its color block.",
+  "most_overrated": {
+   "id": "Georgia",
+   "why": "Georgia gets more credit than its design deserves; it is polished but mostly a generic red-and-white set with a logo helmet."
+  },
+  "number_one_case": "Michigan's winged helmet is one of the sport's rare instantly identifiable design elements. Navy, maize, and restrained striping create a balanced look that remains powerful without extra decoration.",
+  "ranking": [
+   {
+    "id": "Michigan",
+    "jersey_color": "navy",
+    "why": "Winged helmet, maize-and-navy contrast, and disciplined striping make this instantly recognizable and exceptionally balanced."
+   },
+   {
+    "id": "USC",
+    "jersey_color": "cardinal",
+    "why": "Cardinal, gold, and classic shoulder striping form one of college football's cleanest, most durable designs."
+   },
+   {
+    "id": "Notre Dame",
+    "jersey_color": "navy",
+    "why": "Gold helmet, navy jersey, and gold pants create a refined, unmistakable three-color identity."
+   },
+   {
+    "id": "Penn State",
+    "jersey_color": "navy",
+    "why": "Near-total restraint—navy, white, and a blank helmet—turns simplicity into a remarkably recognizable uniform."
+   },
+   {
+    "id": "Alabama",
+    "jersey_color": "crimson",
+    "why": "Crimson, white, and restrained striping deliver a clean, traditional look with excellent visual balance."
+   },
+   {
+    "id": "Texas",
+    "jersey_color": "burnt orange",
+    "why": "Burnt orange, white, and the Longhorn helmet mark produce a bold, highly coherent set."
+   },
+   {
+    "id": "Ohio State",
+    "jersey_color": "scarlet",
+    "why": "Scarlet jersey, silver helmet, and crisp sleeve stripes make this traditional without feeling plain."
+   },
+   {
+    "id": "LSU",
+    "jersey_color": "white",
+    "why": "White, purple, and gold create vivid identity; helmet and pant stripes add distinctive rhythm."
+   },
+   {
+    "id": "Oklahoma",
+    "jersey_color": "crimson",
+    "why": "Crimson and white are pleasingly clean, though the design is less distinctive than its rivals."
+   },
+   {
+    "id": "Georgia",
+    "jersey_color": "red",
+    "why": "Red, white, and black are well coordinated, but the composition feels more standard than iconic."
+   },
+   {
+    "id": "Nebraska",
+    "jersey_color": "scarlet",
+    "why": "Scarlet and white are crisp and traditional, but offer fewer distinctive elements."
+   },
+   {
+    "id": "Tennessee",
+    "jersey_color": "orange",
+    "why": "The orange-and-white palette is recognizable, but the set lacks distinctive helmet or jersey detailing."
+   }
+  ]
+ },
+ "valid": true,
+ "ranking": [
+  "Michigan",
+  "USC",
+  "Notre Dame",
+  "Penn State",
+  "Alabama",
+  "Texas",
+  "Ohio State",
+  "LSU",
+  "Oklahoma",
+  "Georgia",
+  "Nebraska",
+  "Tennessee"
+ ],
+ "overrated": "Georgia"
+}

@@ -11,7 +11,7 @@ import { rep } from "./cpaint";
 import { roomInTex } from "./hpaint";
 import { nightSkyTex } from "./spaint";
 import { NOISE, noInk, skyCyl, sheet, pines, lin, rr, addHouse, HOUSES, HouseSpec } from "./ssets";
-import { graniteTex, marbleTex, backbarTex, grilleTex } from "./lpaint";
+import { graniteTex, marbleTex, backbarTex, grilleTex, flagTex } from "./lpaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 
@@ -82,6 +82,9 @@ export function buildTomb(): TombSet {
   const mk = (lit: boolean) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(T.doorW, T.doorH), lam("lnGrille" + lit, () => ({ map: grilleTex(lit), emissive: new THREE.Color(lit ? "#6a4a28" : "#2a2824"), emissiveMap: grilleTex(lit) })));
     m.rotation.y = Math.PI; m.position.set(ox, T.doorH / 2, z0 + 0.58); G.add(m); return m; };
   const grilleLit = mk(true), grilleDay = mk(false); grilleLit.visible = false;
+  // the grille's lock: an iron lock box on the bars' latch side (world x +0.2 from the door's middle, 1.1 m up), a brass keyhole plate
+  { const lb = new THREE.Mesh(B(-0.32, -0.54, 0.0, -0.08, -0.26, 0.07), M("lnLockBox", "#34343a")); grilleLit.add(lb);
+    grilleLit.add(new THREE.Mesh(B(-0.23, -0.43, 0.065, -0.17, -0.37, 0.08), M("lnLockBrass", "#c89a40"))); }
   // pines: well back, with a clear gap behind the tomb so nothing sits on the obelisk
   { const spots: [number, number, number, number][] = [];
     for (let i = 0; i < 420; i++) { const a = rr(i) * Math.PI * 2, r = 55 + rr(i + 7) * 260, x = Math.sin(a) * r, z = 18 + Math.cos(a) * r;
@@ -109,13 +112,14 @@ export function buildVillage(): VillageSet {
 
 export type RoomKind = "saloon" | "cell" | "court" | "cryptN" | "crypt" | "crypt01" | "parlor";
 export type RoomSet = { group: THREE.Group; dress: Record<string, THREE.Group>; plain: THREE.Group; stone: THREE.Group; crypt: THREE.Group; sarc: THREE.Group; sarcLid: THREE.Object3D; sarcEnd: THREE.Object3D;
-  floorWhole: THREE.Object3D; floorPit: THREE.Object3D; pit: THREE.Group; fill: THREE.Mesh; cage: THREE.Group; lamp: THREE.PointLight; win: THREE.PointLight };
+  ceilM: THREE.MeshBasicMaterial; floorWhole: THREE.Object3D; floorPit: THREE.Object3D; pit: THREE.Group; fill: THREE.Mesh; cage: THREE.Group; lamp: THREE.PointLight; win: THREE.PointLight };
 /** one room: plaster walls over a wood wainscot (saloon, court, parlour), dressed granite (the cell, darker; the burial room,
  *  pale), each dressing's own furniture */
 export function buildRoom(): RoomSet {
   const G = new THREE.Group(), ox = SET.room[0], W = ROOM.w, z0 = ROOM.z0, z1 = ROOM.z1, h = ROOM.h;
+  const ceilM = new THREE.MeshBasicMaterial({ color: "#c2b8a2" });
   const plaster = M("hbPlaster", "#d8ccb0"), wain = lam("hbWain", () => ({ map: rep(planksHD(), 1, 0.4), color: "#7a5434" })), floorM = lam("hbFloor", () => ({ map: rep(planksHD(), 3, 3), color: "#9a7a58" }));
-  { const rb = new Batch(); rb.add(boxGeo(V(ox - W / 2, h, z0), V(ox + W / 2, h + 0.1, z1), 0, true), new THREE.MeshBasicMaterial({ color: "#c2b8a2" })); rb.build(G, true); }
+  { const rb = new Batch(); rb.add(boxGeo(V(ox - W / 2, h, z0), V(ox + W / 2, h + 0.1, z1), 0, true), ceilM); rb.build(G, true); }
   // the plaster shell with its plank floor
   const plain = new THREE.Group(); G.add(plain);
   { const b = new Batch();
@@ -136,11 +140,11 @@ export function buildRoom(): RoomSet {
     b.add(B(ox - W / 2, -0.1, z0, ox + W / 2, 0, z1), lam("lnCellF", () => ({ map: rep(graniteTex("cf", 4, 4, "#7a766c"), 2, 2) })));
     { const g = new THREE.PlaneGeometry(W, h); g.rotateY(Math.PI); g.translate(ox, h / 2, z1); b.add(g, gm("B", W)); }
     for (const sx of [-1, 1]) { const g = new THREE.PlaneGeometry(z1 - z0, h); g.rotateY(-sx * Math.PI / 2); g.translate(ox + sx * W / 2, h / 2, (z0 + z1) / 2); b.add(g, gm("S", z1 - z0)); }
-    // the window: a deep reveal, bright sky, four bars
-    b.add(B(ox - 0.55, 2.3, z1 - 0.3, ox + 0.55, 2.36, z1), M("lnCellRev", "#6e6a60")); b.add(B(ox - 0.55, 3.0, z1 - 0.3, ox + 0.55, 3.06, z1), M("lnCellRev", "#6e6a60"));
-    for (const sx of [-1, 1]) b.add(B(ox + sx * 0.55 - 0.03, 2.3, z1 - 0.3, ox + sx * 0.55 + 0.03, 3.06, z1), M("lnCellRev", "#6e6a60"));
-    { const g = new THREE.PlaneGeometry(1.1, 0.7); g.rotateY(Math.PI); g.translate(ox, 2.68, z1 - 0.02); b.add(g, new THREE.MeshBasicMaterial({ color: new THREE.Color(0.95, 1.0, 1.08) })); }
-    for (let k = 0; k < 5; k++) b.add(new THREE.CylinderGeometry(0.025, 0.025, 0.72, 8).translate(ox - 0.44 + k * 0.22, 2.68, z1 - 0.15), M("lnIron", "#2c2a2c"));
+    // the window: a deep reveal, bright sky, five bars, high in the back wall (y 2.75-3.15, clear of a pill over a face)
+    b.add(B(ox - 0.55, 2.75, z1 - 0.3, ox + 0.55, 2.8, z1), M("lnCellRev", "#6e6a60")); b.add(B(ox - 0.55, 3.1, z1 - 0.3, ox + 0.55, 3.15, z1), M("lnCellRev", "#6e6a60"));
+    for (const sx of [-1, 1]) b.add(B(ox + sx * 0.55 - 0.03, 2.75, z1 - 0.3, ox + sx * 0.55 + 0.03, 3.15, z1), M("lnCellRev", "#6e6a60"));
+    { const g = new THREE.PlaneGeometry(1.1, 0.3); g.rotateY(Math.PI); g.translate(ox, 2.95, z1 - 0.02); b.add(g, new THREE.MeshBasicMaterial({ color: new THREE.Color(0.95, 1.0, 1.08) })); }
+    for (let k = 0; k < 5; k++) b.add(new THREE.CylinderGeometry(0.025, 0.025, 0.32, 8).translate(ox - 0.44 + k * 0.22, 2.95, z1 - 0.15), M("lnIron", "#2c2a2c"));
     // the barred door in the -x wall (screen right): a frame and upright bars, a cross bar, a lock box
     const dz = -0.2; b.add(B(ox - W / 2, 0, dz - 0.65, ox - W / 2 + 0.12, 2.3, dz - 0.55), M("lnIron", "#2c2a2c")); b.add(B(ox - W / 2, 0, dz + 0.55, ox - W / 2 + 0.12, 2.3, dz + 0.65), M("lnIron", "#2c2a2c"));
     b.add(B(ox - W / 2, 2.2, dz - 0.65, ox - W / 2 + 0.12, 2.3, dz + 0.65), M("lnIron", "#2c2a2c")); b.add(B(ox - W / 2, 1.1, dz - 0.6, ox - W / 2 + 0.12, 1.18, dz + 0.6), M("lnIron", "#2c2a2c"));
@@ -181,7 +185,7 @@ export function buildRoom(): RoomSet {
     b.add(B(x0 - 0.12, 0, pz0 - 0.12, x1 + 0.12, 0.04, pz0), M("lnRim", "#a8a294")); b.add(B(x0 - 0.12, 0, pz1, x1 + 0.12, 0.04, pz1 + 0.12), M("lnRim", "#a8a294"));
     b.add(B(x0 - 0.12, 0, pz0, x0, 0.04, pz1), M("lnRim", "#a8a294")); b.add(B(x1, 0, pz0, x1 + 0.12, 0.04, pz1), M("lnRim", "#a8a294"));
     b.build(pit, true);
-    fill = new THREE.Mesh(new THREE.BoxGeometry(P.w - 0.02, 1, P.d - 0.02), lam("lnConcrete", () => ({ map: rep(marbleTex("c", "#a6a29a"), 2, 1), emissive: new THREE.Color("#141210") })));
+    fill = new THREE.Mesh(new THREE.BoxGeometry(P.w - 0.02, 1, P.d - 0.02), lam("lnConcrete", () => ({ color: "#80848b", emissive: new THREE.Color("#101214") })));
     fill.position.set(ox + P.x, -P.depth, P.z); pit.add(fill); }
   const cage = cageGroup(); cage.position.set(ox + PIT.x, -PIT.depth, PIT.z); pit.add(cage);
   // the sarcophagus: a plinth, the marble chest, its +x end panel (taken off by the thieves), the lid (shifted by them)
@@ -193,10 +197,9 @@ export function buildRoom(): RoomSet {
     b.add(B(x0, y0, zz0, x1, y0 + 0.08, zz1), dark); // the floor of the chest
     b.add(B(x0, y0, zz0, x1, y1, zz0 + t), mm); b.add(B(x0, y0, zz1 - t, x1, y1, zz1), mm); b.add(B(x0, y0, zz0, x0 + t, y1, zz1), mm);
     b.add(B(x0 + t, y0 + 0.08, zz0 + t, x1 - t, y1 - 0.02, zz0 + t + 0.01), dark); b.add(B(x0 + t, y0 + 0.08, zz1 - t - 0.01, x1 - t, y1 - 0.02, zz1 - t), dark);
-    // a carved band along the front
-    b.add(B(x0 + 0.15, y0 + 0.25, zz0 - 0.02, x1 - 0.15, y0 + 0.32, zz0), M("lnSarcBand", "#c8c0b0"));
+    // (round 3: the carved band along the front stuck out like a pale bar and is gone)
     b.build(sarc, true);
-    sarcEnd = new THREE.Mesh(B(x1 - t, y0, zz0, x1, y1, zz1), mm); sarc.add(sarcEnd);
+    sarcEnd = new THREE.Mesh(B(x1 - t, y0, zz0 + 0.004, x1 + 0.004, y1 - 0.002, zz1 - 0.004), mm); sarc.add(sarcEnd);
     sarcLid = new THREE.Mesh(B(-S.w / 2 - 0.06, 0, -S.d / 2 - 0.06, S.w / 2 + 0.06, S.lid, S.d / 2 + 0.06), mm); sarcLid.position.set(ox + S.x, y1, S.z); sarc.add(sarcLid); }
   const dress: Record<string, THREE.Group> = { saloon: new THREE.Group(), court: new THREE.Group(), parlor: new THREE.Group() };
   for (const g of Object.values(dress)) G.add(g);
@@ -215,31 +218,46 @@ export function buildRoom(): RoomSet {
     b.add(B(ox + K.x - K.w / 2, 0, K.z + K.d / 2, ox + K.x + K.w / 2, 0.45, K.z + K.d / 2 + 0.9), dark); // the dais behind it
     b.add(B(ox - W / 2, 0, z1 - 0.05, ox + W / 2, 2.6, z1 - 0.01), lam("lnPanel", () => ({ map: rep(planksHD(), 3, 1), color: "#6a4428" })));
     b.add(B(ox - W / 2, 2.6, z1 - 0.09, ox + W / 2, 2.72, z1 - 0.01), dark);
-    b.build(R, true); }
+    // the flag on the wall behind the bench (a gold rod above it), and the judge's gavel on a sounding block on the bench top
+    b.add(B(ox + K.x - 0.8, 2.5, z1 - 0.1, ox + K.x + 0.9, 2.56, z1 - 0.07), M("lnBrass", "#c89a40"));
+    const gx = ox + K.x - 0.3, gz = 2.0;
+    b.add(B(gx - 0.15, 1.31, gz - 0.1, gx + 0.15, 1.36, gz + 0.1), M("lnBenchD2", "#2c1a0e"));
+    b.add(B(gx - 0.14, 1.36, gz - 0.015, gx + 0.16, 1.395, gz + 0.015), M("lnGavelH", "#8a5a30"));
+    b.add(B(gx + 0.1, 1.36, gz - 0.09, gx + 0.22, 1.47, gz + 0.09), M("lnGavelH", "#8a5a30"));
+    b.build(R, true);
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.5 * 240 / 380), lam("lnFlagM", () => ({ map: flagTex(), side: THREE.DoubleSide }))); fl.rotation.y = Math.PI; fl.position.set(ox + K.x + 0.05, 1.86, z1 - 0.065); R.add(fl); }
   // ---- the parlour (1963): a rug, a wing chair, a side table and lamp, two framed pictures ----
   { const R = dress.parlor, b = new Batch();
     b.add(B(ox + 1.7, 0, 2.6, ox + 2.6, 0.45, 3.5), M("lnChair", "#5a6e5a")); b.add(B(ox + 1.7, 0.45, 3.3, ox + 2.6, 1.3, 3.6), M("lnChair", "#5a6e5a"));
     for (const sx of [1.7, 2.5]) b.add(B(ox + sx, 0.45, 2.7, ox + sx + 0.1, 0.75, 3.5), M("lnChair", "#4e604e"));
     b.add(B(ox - 2.5, 0, 3.0, ox - 1.9, 0.7, 3.6), M("lnSideT", "#5a3a22")); b.add(new THREE.CylinderGeometry(0.06, 0.1, 0.4, 12).translate(ox - 2.2, 0.9, 3.3), M("lnLampB", "#c89a40"));
     b.add(new THREE.CylinderGeometry(0.16, 0.24, 0.26, 16, 1, true).translate(ox - 2.2, 1.22, 3.3), lam("lnShade", () => ({ color: "#efe2c2", emissive: new THREE.Color("#4a3a20"), side: THREE.DoubleSide })));
-    for (const [x, w] of [[-0.9, 0.8], [0.6, 0.6]] as [number, number][]) b.add(B(ox + x - w / 2 - 0.05, 1.7, z1 - 0.05, ox + x + w / 2 + 0.05, 2.35, z1 - 0.01), M("stPicF", "#3a2416"));
+    for (const [x, w] of [[-0.78, 0.55], [0.95, 0.6]] as [number, number][]) b.add(B(ox + x - w / 2 - 0.05, 1.9, z1 - 0.05, ox + x + w / 2 + 0.05, 2.55, z1 - 0.01), M("stPicF", "#3a2416"));
     b.build(R, true);
-    for (const [x, w] of [[-0.9, 0.8], [0.6, 0.6]] as [number, number][]) { const pic = new THREE.Mesh(new THREE.PlaneGeometry(w, 0.55), lam("stPic", () => ({ map: roomInTex() }))); pic.rotation.y = Math.PI; pic.position.set(ox + x, 2.025, z1 - 0.06); R.add(pic); } }
+    for (const [x, w] of [[-0.78, 0.55], [0.95, 0.6]] as [number, number][]) { const pic = new THREE.Mesh(new THREE.PlaneGeometry(w, 0.55), lam("stPic", () => ({ map: roomInTex() }))); pic.rotation.y = Math.PI; pic.position.set(ox + x, 2.225, z1 - 0.06); R.add(pic); } }
   const lamp = new THREE.PointLight("#ffe2b0", 4, 12, 1.4); lamp.position.set(ox, 3.2, 0.4); G.add(lamp);
   const win = new THREE.PointLight("#e8f0ff", 6, 14, 1.2); win.position.set(ox + W / 2 - 0.8, 2.2, -0.9); G.add(win);
-  noInk(G); return { group: G, dress, plain, stone, crypt, sarc, sarcLid: sarcLid!, sarcEnd: sarcEnd!, floorWhole, floorPit, pit, fill: fill!, cage, lamp, win };
+  noInk(G); return { group: G, ceilM, dress, plain, stone, crypt, sarc, sarcLid: sarcLid!, sarcEnd: sarcEnd!, floorWhole, floorPit, pit, fill: fill!, cage, lamp, win };
 }
 
 /** the coffin (local origin on the floor under its middle, long axis along x): a six-sided walnut case covered in black cloth,
  *  a lid with a raised panel, silver handles along both sides and a silver plate-less edge band. Always closed. */
-export const coffinGroup = () => { const g = new THREE.Group(), L = 1.95, H = 0.5, wH = 0.33, wF = 0.6, wT = 0.44;
+export const coffinGroup = (bright = false, open = false) => { const g = new THREE.Group(), L = 1.95, H = 0.5, wH = 0.33, wF = 0.6, wT = 0.44;
   const sh = new THREE.Shape([new THREE.Vector2(-L / 2, -wT / 2), new THREE.Vector2(L * 0.18, -wH), new THREE.Vector2(L / 2, -wF / 2 + 0.06), new THREE.Vector2(L / 2, wF / 2 - 0.06), new THREE.Vector2(L * 0.18, wH), new THREE.Vector2(-L / 2, wT / 2)]);
   const body = new THREE.ExtrudeGeometry(sh, { depth: H, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 1 }); body.rotateX(-Math.PI / 2); body.translate(0, 0.02, 0);
-  const cloth = M("lnCoffin", "#2a2226"), silver = M("lnSilver", "#c8ccd0");
+  const cloth = M(bright ? "lnCoffinB" : "lnCoffin", bright ? "#4a3a30" : "#2a2226"), silver = M("lnSilver", "#c8ccd0");
   g.add(new THREE.Mesh(body, cloth));
-  const lid = new THREE.ExtrudeGeometry(sh, { depth: 0.05, bevelEnabled: false }); lid.rotateX(-Math.PI / 2); lid.scale(0.92, 1, 0.84); lid.translate(0.0, H + 0.04, 0); g.add(new THREE.Mesh(lid, M("lnCoffinLid", "#3e3236")));
+  if (open) { // lid off: a pale satin lining shows inside a dark rim (no body)
+    const lin = new THREE.ExtrudeGeometry(sh, { depth: 0.02, bevelEnabled: false }); lin.rotateX(-Math.PI / 2); lin.scale(0.9, 1, 0.8); lin.translate(0.0, H + 0.04, 0); g.add(new THREE.Mesh(lin, new THREE.MeshBasicMaterial({ color: "#f2ead8" })));
+    const pil = new THREE.ExtrudeGeometry(sh, { depth: 0.06, bevelEnabled: false }); pil.rotateX(-Math.PI / 2); pil.scale(0.2, 1, 0.34); pil.translate(-L * 0.34, H + 0.05, 0); g.add(new THREE.Mesh(pil, new THREE.MeshBasicMaterial({ color: "#fffaf0" })));
+  } else {
+  const lid = new THREE.ExtrudeGeometry(sh, { depth: 0.05, bevelEnabled: false }); lid.rotateX(-Math.PI / 2); lid.scale(0.92, 1, 0.84); lid.translate(0.0, H + 0.04, 0); g.add(new THREE.Mesh(lid, M(bright ? "lnCoffinLidB" : "lnCoffinLid", bright ? "#6a5648" : "#3e3236")));
+  }
   const band = new THREE.ExtrudeGeometry(sh, { depth: 0.03, bevelEnabled: false }); band.rotateX(-Math.PI / 2); band.scale(1.02, 1, 1.04); band.translate(0, H * 0.72, 0); g.add(new THREE.Mesh(band, silver));
-  for (const sz of [-1, 1]) for (const x of [-0.6, 0.0, 0.6]) { const w = x > 0.3 ? wF / 2 : x > -0.3 ? (wH + wT / 2) / 2 + 0.02 : wT / 2 + 0.06, hb = new THREE.TorusGeometry(0.07, 0.014, 6, 12, Math.PI); hb.rotateX(sz > 0 ? Math.PI / 2 : -Math.PI / 2); hb.translate(x, H * 0.45, sz * (w + 0.04)); g.add(new THREE.Mesh(hb, silver)); }
+  // dark iron bar handles flat on the case's sides (the case's half-width at x from its outline), a small loop standing 2.5 cm out
+  const halfW = (x: number) => { const a = [[-L / 2, wT / 2], [L * 0.18, wH], [L / 2, wF / 2 - 0.06]]; for (let i = 0; i < 2; i++) if (x <= a[i + 1][0]) return a[i][1] + (a[i + 1][1] - a[i][1]) * (x - a[i][0]) / (a[i + 1][0] - a[i][0]); return a[2][1]; };
+  const iron = bright ? M("lnIronB", "#d6d9de") : M("lnIron", "#2c2e34");
+  for (const sz of [-1, 1]) for (const x of [-0.55, 0.0, 0.55]) { const hb = new THREE.TorusGeometry(bright ? 0.1 : 0.07, bright ? 0.022 : 0.013, 6, 12, Math.PI); hb.scale(1, bright ? 0.5 : 0.32, 1); hb.rotateX(sz > 0 ? Math.PI / 2 : -Math.PI / 2); hb.translate(x, H * 0.45, sz * (halfW(x) + 0.012)); g.add(new THREE.Mesh(hb, iron)); }
   return noInk(g); };
 
 /** the steel cage (origin on the floor under its middle): a box of flat steel bars round the coffin, open to show it inside */

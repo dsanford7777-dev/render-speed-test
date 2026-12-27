@@ -1,34 +1,36 @@
 # BowlBoard: every sentence and its source
 
-TEST RESULTS from /tmp/test-results.json. Entries: experiments/cfp/bowls-2026/picks.json (run bowl-picks-1, fixed before the first bowl); results: bowls-2026/results.json (two sources per result in bowls-2026/sources/results-sources.md); records: season-2026/teams.csv.
+Entries: experiments/cfp/bowls-2026/picks.json (run bowl-picks-1, fixed before the first bowl); results: bowls-2026/results.json (two sources per result in bowls-2026/sources/results-sources.md); records: season-2026/teams.csv.
 
 Sources: Entries: experiments/cfp/bowls-2026/picks.json (run bowl-picks-1, fixed before the first bowl); results: bowls-2026/results.json (two sources per result in bowls-2026/sources/results-sources.md); records: season-2026/teams.csv. Rules: README-bowls.md (written before the run).
 
-- "21 bowl games are done." -- results.json: 21 bowls played through 2026-12-26 (B01-B21)
-- "4 AIs picked all 36 before the first kickoff." -- run bowl-picks-1, merged and run Dec 10 2026; first bowl Dec 15 (bowls.json B01)
-- "4 games fooled all 4." -- bowls no AI's entry picked right: B03, B06, B04, B10
-- "And Grok is on top." -- leaderboard: Grok 14, 329 cp; Gemini 14, 299 cp; GPT 13, 265 cp; Claude 12, 237 cp
-- "The rules: 1 point for every winner it got right." -- README-bowls.md (written before the run): 1 point per correct winner
-- "Each AI also ranked its picks from most sure to least. That breaks ties." -- README-bowls.md: ties by confidence points, 36 for the first pick in the AI's list down to 1
-- "And we score one more player: just take the team with the better record." -- README-bowls.md: baseline 'better record' (tie: season points margin), not an AI
-- "First, the games nobody saw coming." -- same list
-- "Fresno State beat South Alabama, 38-7." -- result B03 San Juan Bowl: Fresno State 38-7 over South Alabama; all four entries had South Alabama
-- "Then Middle Tennessee beat App State, 41-12." -- result B06 Myrtle Beach Bowl: Middle Tennessee 41-12 over App State; all four entries had App State
-- "And UConn beat Florida Atlantic, 42-17." -- result B04 Boca Raton Bowl: UConn 42-17 over Florida Atlantic; all four entries had Florida Atlantic
-- "All 4 AIs had the other team, every time." -- entries for B03, B06, B04, B10
-- "Plus 1 more on the board." -- same list
-- "Each AI also called one upset special." -- upset_special in each entry (picks.json)
-- "Claude: Central Michigan over Marshall. Marshall won." -- Claude upset_special B20 Central Michigan; result: Marshall 27-10
-- "GPT: Georgia Southern over Toledo. Toledo won." -- GPT upset_special B09 Georgia Southern; result: Toledo 41-13
-- "Grok: Jacksonville State over Louisiana. It happened, 39-16." -- Grok upset_special B11 Jacksonville State; result: Jacksonville State 39-16
-- "Gemini: Georgia Southern over Toledo. Toledo won." -- Gemini upset_special B09 Georgia Southern; result: Toledo 41-13
-- "So, after 21 bowls:" -- bowls_score.py leaderboard
-- "Grok and Gemini are tied at 14 right out of 21." -- leaderboard: Grok 14 of 21, 329 confidence points; Gemini 14 of 21, 299 confidence points; GPT 13 of 21, 265 confidence points; Claude 12 of 21, 237 confidence points; better record 15
-- "The tiebreaker is confidence points, and Grok has more, so it's in first." -- leaderboard: Grok 14 of 21, 329 confidence points; Gemini 14 of 21, 299 confidence points; GPT 13 of 21, 265 confidence points; Claude 12 of 21, 237 confidence points; better record 15
-- "GPT has 13." -- leaderboard: Grok 14 of 21, 329 confidence points; Gemini 14 of 21, 299 confidence points; GPT 13 of 21, 265 confidence points; Claude 12 of 21, 237 confidence points; better record 15
-- "Claude has 12." -- leaderboard: Grok 14 of 21, 329 confidence points; Gemini 14 of 21, 299 confidence points; GPT 13 of 21, 265 confidence points; Claude 12 of 21, 237 confidence points; better record 15
-- "And just picking the team with the better record? 15." -- leaderboard: Grok 14 of 21, 329 confidence points; Gemini 14 of 21, 299 confidence points; GPT 13 of 21, 265 confidence points; Claude 12 of 21, 237 confidence points; better record 15
-- "That beats all 4 AIs." -- leaderboard: Grok 14 of 21, 329 confidence points; Gemini 14 of 21, 299 confidence points; GPT 13 of 21, 265 confidence points; Claude 12 of 21, 237 confidence points; better record 15
-- "15 bowls to go, starting with the Military Bowl, Dec. 28." -- bowls.json: 15 not played; next B22 2026-12-28
-- "We'll post the final leaderboard after the last one, Jan. 2." -- bowls.json: last bowl B36 2027-01-02
-- "Who do you think finishes first?" -- question to viewers
+- "4 AI models picked every bowl game outside the playoff, before the first kickoff." -- run bowl-picks-1, Dec 10 2026: all 36 bowls outside the playoff; first bowl Dec 15 (bowls.json B01)
+- "21 are done." -- results.json: 21 bowls through 2026-12-26
+- "And Grok is losing to a rule a 10-year-old could use:" -- leaderboard: Claude 13 of 21, 287 confidence points; Gemini 13 of 21, 269 confidence points; GPT 12 of 21, 282 confidence points; Grok 9 of 21, 212 confidence points; better record 12
+- "take the team with the better record." -- README-bowls.md: the 'better record' baseline
+- "Claude, GPT, Grok and Gemini all got the same thing: this season's scores, and no betting lines." -- prompt.txt: every game both teams played in 2026; 'no polls, no rankings, no betting lines'
+- "1 point for every winner." -- README-bowls.md: 1 point per correct winner
+- "Next to them, we scored the rule. Better record wins. Same record? Bigger scoring margin wins." -- README-bowls.md: baseline 'the better record' (tie: season points margin), never called an AI
+- "The rule has 12 right. Grok has 9." -- leaderboard: Claude 13 of 21, 287 confidence points; Gemini 13 of 21, 269 confidence points; GPT 12 of 21, 282 confidence points; Grok 9 of 21, 212 confidence points; better record 12
+- "Here's the strange part. Grok said it weighed team records most heavily." -- Grok try 3 how_i_picked: 'I weighed team records most heavily as the primary factor...'
+- "In 18 of the 21 games, it made the exact pick the rule made." -- Grok's entry = baseline_better_record in 18 of B01-B21; differs in B14, B20, B21
+- "3 times, it broke away. Liberty. Central Michigan. Minnesota." -- same comparison
+- "All 3 lost." -- B14 New Mexico 34-20 Liberty; B20 Marshall 41-24 Central Michigan; B21 UCF 24-3 Minnesota
+- "Stick to the rule, and Grok has 12 too." -- 9 right + the 3 games where the baseline had the winner
+- "Each AI also ranked its picks, surest first. Grok's top 2 were Toledo and UTSA, both 11-2." -- Grok's entry: B09 Toledo first (36 confidence points), B12 UTSA second (35); records in teams.csv
+- "Toledo lost to Georgia Southern, 21-13." -- result B09 Cure Bowl
+- "UTSA lost to Air Force, 31-7." -- result B12 Armed Forces Bowl
+- "The others saw those coming." -- entries B09, B12
+- "Georgia Southern was the upset special for GPT and Gemini. Gemini's reason: it played a much tougher schedule." -- upset_special of GPT and Gemini = B09 Georgia Southern; Gemini: 'Georgia Southern played a much tougher 80-53 schedule'
+- "And only Claude had Air Force. It looked past the records, at the scoring margin." -- B12: Claude's entry Air Force, the others UTSA; Claude's why: 'Air Force +112 margin versus UTSA +57 ... more convincing'
+- "But 5 games fooled all 4 AI models, and the rule too." -- no right entry and baseline wrong: B03, B04, B19, B13, B11
+- "North Carolina and Illinois were both 6-6, and they played in Charlotte." -- teams.csv; prompt.txt B19 site
+- "Every AI took North Carolina." -- entries B19
+- "Illinois won by 21." -- result B19 35-14
+- "They all had South Alabama, too. Fresno State won by 31." -- entries and result B03 38-7
+- "So here's the board. Grok, 9. GPT, 12, tied with the rule." -- leaderboard: Claude 13 of 21, 287 confidence points; Gemini 13 of 21, 269 confidence points; GPT 12 of 21, 282 confidence points; Grok 9 of 21, 212 confidence points; better record 12
+- "Claude and Gemini, 13. 1 game better than the 10-year-old." -- leaderboard: Claude 13 of 21, 287 confidence points; Gemini 13 of 21, 269 confidence points; GPT 12 of 21, 282 confidence points; Grok 9 of 21, 212 confidence points; better record 12
+- "Claude is first on the tiebreaker, because on Saturday night it was the only one that had UCF over Minnesota." -- tie broken by confidence points (287 to 269); B21 Dec 26 2026 (a Saturday) UCF 24-3, only Claude's entry had UCF, 28 points: without it Claude has 12
+- "15 bowls are left, through Jan. 2." -- bowls.json: 15 not played, last Jan 2 2027
+- "Would you trust an AI, or just take the better record?" -- question to viewers
+- "Next, 4 AI models build the same country." -- the Dec 28 2026 episode (run country-1), scheduled

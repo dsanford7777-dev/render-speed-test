@@ -1,0 +1,105 @@
+{
+ "round": "named",
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 3,
+ "prompt": "You are one of four judges ranking college football home uniforms from most iconic to least iconic.\nIconic means the look itself: a design so strong, simple or timeless that it stands on its own. Judge the uniform only: helmet, colors, stripes, jersey and pants. Do not judge the team's wins, its players or its fame.\nYou get one picture of each of 12 uniforms, with the school's name. Logos, names and numbers are covered on purpose. The smooth patches left by the covering, the blurred faces, the poses and the photo quality are not part of the uniform.\nReply with ONE JSON object and nothing else:\n{\"ranking\": [{\"id\": \"<id>\", \"why\": \"<at most 15 words about the uniform>\"}, ... all 12, most iconic first], \"number_one_case\": \"<two sentences>\", \"last_place_case\": \"<one sentence>\"}\nIDS\n- Texas\n- Penn State\n- Oklahoma\n- Alabama\n- Nebraska\n- Tennessee\n- LSU\n- Ohio State\n- USC\n- Notre Dame\n- Georgia\n- Michigan\n",
+ "prompt_sha256": "ea6b2a540c7a6913002773d8bae20e79a951a2f57d984dad56afa5cc8c574c7c",
+ "pictures": 12,
+ "asks": [
+  {
+   "asked_at": "2026-12-24T05:22:14Z",
+   "problems": [],
+   "reply": "{\"ranking\": [{\"id\": \"Michigan\", \"why\": \"Maize helmet with navy jersey and maize pants; instantly recognizable color blocking\"}, {\"id\": \"Ohio State\", \"why\": \"Scarlet and gray with the red-striped helmet and a bold, simple silhouette\"}, {\"id\": \"Texas\", \"why\": \"Burnt orange jersey with a clean white helmet and pants; crisp and timeless\"}, {\"id\": \"Tennessee\", \"why\": \"Tonal orange top, white pants with orange stripes, and the iconic striped helmet\"}, {\"id\": \"Notre Dame\", \"why\": \"Navy jersey, gold helmet and gold pants make a distinctive, rarely copied combination\"}, {\"id\": \"Alabama\", \"why\": \"Crimson jersey with red-striped white pants; classic and restrained\"}, {\"id\": \"USC\", \"why\": \"Cardinal and gold color scheme with striped gold pants; bold and memorable\"}, {\"id\": \"LSU\", \"why\": \"Gold helmet and pants with white jersey and purple stripes; striking contrast\"}, {\"id\": \"Nebraska\", \"why\": \"All-red look with white-striped sleeves and white pants; classic but plain\"}, {\"id\": \"Georgia\", \"why\": \"Solid red top with striped white pants; clean but less distinctive\"}, {\"id\": \"Oklahoma\", \"why\": \"Red top with white pants and twin red stripes; simple and somewhat generic\"}, {\"id\": \"Penn State\", \"why\": \"Plain navy jersey with white helmet; minimal identity beyond basic colors\"}], \"number_one_case\": \"Michigan's maize helmet against a navy jersey and maize pants creates a color-blocked look that no other program mirrors, and it reads instantly from any distance. The helmet and the full-body color pairing are so distinctive that the uniform stands on its own without any logo.\", \"last_place_case\": \"Penn State's plain navy jersey and white helmet are clean but generic, with little that makes the look distinctive on its own.\"}",
+   "input_tokens": 13041,
+   "output_tokens": 1300,
+   "usd": 0.00195,
+   "raw_usage": {
+    "input_tokens": 13041,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1300,
+    "output_tokens_details": {
+     "thinking_tokens": 630
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "seconds": 6.5
+  }
+ ],
+ "parsed": {
+  "ranking": [
+   {
+    "id": "Michigan",
+    "why": "Maize helmet with navy jersey and maize pants; instantly recognizable color blocking"
+   },
+   {
+    "id": "Ohio State",
+    "why": "Scarlet and gray with the red-striped helmet and a bold, simple silhouette"
+   },
+   {
+    "id": "Texas",
+    "why": "Burnt orange jersey with a clean white helmet and pants; crisp and timeless"
+   },
+   {
+    "id": "Tennessee",
+    "why": "Tonal orange top, white pants with orange stripes, and the iconic striped helmet"
+   },
+   {
+    "id": "Notre Dame",
+    "why": "Navy jersey, gold helmet and gold pants make a distinctive, rarely copied combination"
+   },
+   {
+    "id": "Alabama",
+    "why": "Crimson jersey with red-striped white pants; classic and restrained"
+   },
+   {
+    "id": "USC",
+    "why": "Cardinal and gold color scheme with striped gold pants; bold and memorable"
+   },
+   {
+    "id": "LSU",
+    "why": "Gold helmet and pants with white jersey and purple stripes; striking contrast"
+   },
+   {
+    "id": "Nebraska",
+    "why": "All-red look with white-striped sleeves and white pants; classic but plain"
+   },
+   {
+    "id": "Georgia",
+    "why": "Solid red top with striped white pants; clean but less distinctive"
+   },
+   {
+    "id": "Oklahoma",
+    "why": "Red top with white pants and twin red stripes; simple and somewhat generic"
+   },
+   {
+    "id": "Penn State",
+    "why": "Plain navy jersey with white helmet; minimal identity beyond basic colors"
+   }
+  ],
+  "number_one_case": "Michigan's maize helmet against a navy jersey and maize pants creates a color-blocked look that no other program mirrors, and it reads instantly from any distance. The helmet and the full-body color pairing are so distinctive that the uniform stands on its own without any logo.",
+  "last_place_case": "Penn State's plain navy jersey and white helmet are clean but generic, with little that makes the look distinctive on its own."
+ },
+ "valid": true,
+ "ranking": [
+  "Michigan",
+  "Ohio State",
+  "Texas",
+  "Tennessee",
+  "Notre Dame",
+  "Alabama",
+  "USC",
+  "LSU",
+  "Nebraska",
+  "Georgia",
+  "Oklahoma",
+  "Penn State"
+ ]
+}

@@ -20,6 +20,8 @@ export const BOAT = { x: 0, z: 0, l: 18, w: 7.5, hull: 1.4, cabin: 3.0 };
 export const DECK_Y = BOAT.hull + BOAT.cabin; // 4.4 m: the roof the catapult stands on
 /** the catapult's track along x on the roof; the Aerodrome sits on it facing -x, its wing pairs at x +4 and -3 */
 export const TRACK = { y: DECK_Y + 0.6 };
+/** Kitty Hawk, Dec 17 1903 (in the river's set, far off to +x so no shot sees both): the Flyer on its launching rail at (x, z), nose toward +x */
+export const KITTY = { x: 500, z: -200, sand: 0.5 };
 /** the far bank (Virginia side) runs along z = FAR_Z */
 export const FAR_Z = 150;
 

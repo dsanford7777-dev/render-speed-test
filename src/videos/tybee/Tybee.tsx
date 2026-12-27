@@ -47,6 +47,23 @@ const Overlays: React.FC = () => {
   );
 };
 
+/** an imagined picture (what he feared, not what happened): a pale thought-cloud border of scallops round the whole frame and a soft white glow inside it */
+const DREAM = (() => {
+  const W = 1080, H = 1920, r = 50, step = 92, pts: [number, number][] = [];
+  for (let x = 0; x <= W; x += step) { pts.push([x, 14], [x, H - 14]); }
+  for (let y = step; y < H; y += step) { pts.push([14, y], [W - 14, y]); }
+  return pts.map(([x, y]) => ({ x: x + ((y * 7) % 11) - 5, y: y + ((x * 5) % 9) - 4, r: r + ((x + y) % 5) * 3 }));
+})();
+const Dream: React.FC = () => (
+  <AbsoluteFill style={{ pointerEvents: "none" }}>
+    <AbsoluteFill style={{ boxShadow: "inset 0 0 150px 70px rgba(236,240,255,0.55)" }} />
+    <svg width="100%" height="100%" viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+      {DREAM.map((c, i) => <circle key={`o${i}`} cx={c.x} cy={c.y} r={c.r} fill="#f3f6ff" stroke={INK} strokeWidth={12} />)}
+      {DREAM.map((c, i) => <circle key={`i${i}`} cx={c.x} cy={c.y} r={c.r - 1} fill="#f3f6ff" />)}
+    </svg>
+  </AbsoluteFill>
+);
+
 export const Tybee: React.FC = () => {
   const f = useCurrentFrame(), kit = useKit();
   const voice = (getInputProps() as { voice?: boolean }).voice;
@@ -54,6 +71,7 @@ export const Tybee: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#1a1416" }}>
       <View3D kit={kit} shot={shotAt(f)} f={f} visible />
+      {shotAt(f).g === "feared" ? <Dream /> : null}
       <Overlays />
       <Captions />
       <SubscribeTag total={TOTAL} top={34} cardScale={0.86} feet={49.5} scale={0.9} tail={0} len={100} hold reach={280} mascotX={11} hop solid />

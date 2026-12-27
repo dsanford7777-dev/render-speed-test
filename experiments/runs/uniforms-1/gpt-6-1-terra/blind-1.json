@@ -1,0 +1,105 @@
+{
+ "round": "blind",
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 1,
+ "prompt": "You are one of four judges ranking college football home uniforms from most iconic to least iconic.\nIconic means the look itself: a design so strong, simple or timeless that it stands on its own. Judge the uniform only: helmet, colors, stripes, jersey and pants. Do not judge the team's wins, its players or its fame.\nYou get one picture of each of 12 uniforms. Logos, names and numbers are covered on purpose. Judge only what you see. Do not try to work out which schools they are. The smooth patches left by the covering, the blurred faces, the poses and the photo quality are not part of the uniform.\nReply with ONE JSON object and nothing else:\n{\"ranking\": [{\"id\": \"<id>\", \"why\": \"<at most 15 words about the uniform>\"}, ... all 12, most iconic first], \"number_one_case\": \"<two sentences>\", \"last_place_case\": \"<one sentence>\"}\nIDS\n- Uniform A\n- Uniform B\n- Uniform C\n- Uniform D\n- Uniform E\n- Uniform F\n- Uniform G\n- Uniform H\n- Uniform I\n- Uniform J\n- Uniform K\n- Uniform L\n",
+ "prompt_sha256": "e7e3b5dbf1a5afca59d78d91244a6b219869bceae436b441581d87e65c3fdd6f",
+ "pictures": 12,
+ "asks": [
+  {
+   "asked_at": "2026-12-24T05:15:17Z",
+   "problems": [],
+   "reply": "{\"last_place_case\":\"Uniform G’s plain navy-and-white combination is clean but has little visible striping or contrast to make it distinctive.\",\"number_one_case\":\"Uniform F has a crisp, high-contrast white, gold, and purple palette with strong shoulder and pant stripes. Its coordinated helmet and clean, traditional layout make the design memorable without relying on logos or numbers.\",\"ranking\":[{\"id\":\"Uniform F\",\"why\":\"White, gold, and purple create a vivid classic palette, anchored by coordinated stripes and helmet.\"},{\"id\":\"Uniform H\",\"why\":\"Navy and maize make a bold, timeless contrast, with the helmet pattern adding distinctive character.\"},{\"id\":\"Uniform A\",\"why\":\"Red-and-white simplicity, repeated helmet and shoulder stripes, and bright pants form a cohesive classic look.\"},{\"id\":\"Uniform D\",\"why\":\"Deep maroon and gold are striking together, with clean shoulder and pant accents.\"},{\"id\":\"Uniform C\",\"why\":\"Scarlet and gray pair cleanly; the striped, patterned helmet brings an especially memorable focal point.\"},{\"id\":\"Uniform I\",\"why\":\"The saturated orange jersey and white helmet make a vivid, straightforward look with restrained striping.\"},{\"id\":\"Uniform B\",\"why\":\"A strong red-and-white combination gets definition from the helmet and parallel pant stripes.\"},{\"id\":\"Uniform J\",\"why\":\"Rich red and white are classic, though the mostly unadorned jersey makes the look less distinctive.\"},{\"id\":\"Uniform E\",\"why\":\"Navy and gold are elegant together, but the visible design has few strong stripes or details.\"},{\"id\":\"Uniform K\",\"why\":\"Bright red and white pop, while dark pant striping adds useful contrast to the simple jersey.\"},{\"id\":\"Uniform L\",\"why\":\"Orange and white feel clean and spirited, but the largely plain pieces offer little visual structure.\"},{\"id\":\"Uniform G\",\"why\":\"Plain navy and white are tidy, but minimal visible striping leaves the combination comparatively generic.\"}]}",
+   "input_tokens": 141324,
+   "output_tokens": 884,
+   "usd": 0.00975,
+   "raw_usage": {
+    "input_tokens_details": {
+     "cache_write_tokens": 0,
+     "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 0
+     },
+     "cached_tokens": 119230
+    },
+    "total_tokens": 142208,
+    "output_tokens": 884,
+    "input_tokens": 141324,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "seconds": 11.1
+  }
+ ],
+ "parsed": {
+  "last_place_case": "Uniform G’s plain navy-and-white combination is clean but has little visible striping or contrast to make it distinctive.",
+  "number_one_case": "Uniform F has a crisp, high-contrast white, gold, and purple palette with strong shoulder and pant stripes. Its coordinated helmet and clean, traditional layout make the design memorable without relying on logos or numbers.",
+  "ranking": [
+   {
+    "id": "Uniform F",
+    "why": "White, gold, and purple create a vivid classic palette, anchored by coordinated stripes and helmet."
+   },
+   {
+    "id": "Uniform H",
+    "why": "Navy and maize make a bold, timeless contrast, with the helmet pattern adding distinctive character."
+   },
+   {
+    "id": "Uniform A",
+    "why": "Red-and-white simplicity, repeated helmet and shoulder stripes, and bright pants form a cohesive classic look."
+   },
+   {
+    "id": "Uniform D",
+    "why": "Deep maroon and gold are striking together, with clean shoulder and pant accents."
+   },
+   {
+    "id": "Uniform C",
+    "why": "Scarlet and gray pair cleanly; the striped, patterned helmet brings an especially memorable focal point."
+   },
+   {
+    "id": "Uniform I",
+    "why": "The saturated orange jersey and white helmet make a vivid, straightforward look with restrained striping."
+   },
+   {
+    "id": "Uniform B",
+    "why": "A strong red-and-white combination gets definition from the helmet and parallel pant stripes."
+   },
+   {
+    "id": "Uniform J",
+    "why": "Rich red and white are classic, though the mostly unadorned jersey makes the look less distinctive."
+   },
+   {
+    "id": "Uniform E",
+    "why": "Navy and gold are elegant together, but the visible design has few strong stripes or details."
+   },
+   {
+    "id": "Uniform K",
+    "why": "Bright red and white pop, while dark pant striping adds useful contrast to the simple jersey."
+   },
+   {
+    "id": "Uniform L",
+    "why": "Orange and white feel clean and spirited, but the largely plain pieces offer little visual structure."
+   },
+   {
+    "id": "Uniform G",
+    "why": "Plain navy and white are tidy, but minimal visible striping leaves the combination comparatively generic."
+   }
+  ]
+ },
+ "valid": true,
+ "ranking": [
+  "LSU",
+  "Michigan",
+  "Nebraska",
+  "USC",
+  "Ohio State",
+  "Tennessee",
+  "Oklahoma",
+  "Alabama",
+  "Notre Dame",
+  "Georgia",
+  "Texas",
+  "Penn State"
+ ]
+}

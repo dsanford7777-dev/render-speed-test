@@ -1,0 +1,122 @@
+{
+ "round": "photos",
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 1,
+ "prompt": "You are one of four judges ranking college football home uniforms from most iconic to least iconic.\nIconic means the look itself: a design so strong, simple or timeless that it stands on its own. Judge the uniform only: helmet, colors, stripes, jersey and pants. Do not judge the team's wins, its players or its fame.\nYou get one real photo for each of 12 schools, with the school's name. Judge the home uniform in the photo. Look at the player in the middle of the photo; other players in it may be from the other team. The pose, the player and the photo quality are not part of the uniform.\nReply with ONE JSON object and nothing else:\n{\"ranking\": [{\"id\": \"<id>\", \"jersey_color\": \"<main color of the jersey in the photo>\", \"why\": \"<at most 15 words about the uniform>\"}, ... all 12, most iconic first], \"number_one_case\": \"<two sentences>\", \"last_place_case\": \"<one sentence>\", \"most_overrated\": {\"id\": \"<id>\", \"why\": \"<one sentence: whose uniform gets more credit than the design deserves>\"}}\nIDS\n- Alabama\n- Georgia\n- LSU\n- Michigan\n- Nebraska\n- Notre Dame\n- Ohio State\n- Oklahoma\n- Penn State\n- Tennessee\n- Texas\n- USC\n",
+ "prompt_sha256": "a4a933d2e3ba3d56677f15ed8ea5ba325ce13bec8453d76651014513f449e088",
+ "pictures": 12,
+ "asks": [
+  {
+   "asked_at": "2026-12-24T16:54:05Z",
+   "problems": [],
+   "reply": "{\"ranking\": [{\"id\": \"Michigan\", \"jersey_color\": \"navy blue\", \"why\": \"Maize helmet with block M gives a sharp, instantly recognizable navy-and-maize contrast.\"}, {\"id\": \"Notre Dame\", \"jersey_color\": \"navy blue\", \"why\": \"Gold helmet over clean navy jersey with gold numerals; simple and timeless.\"}, {\"id\": \"Ohio State\", \"jersey_color\": \"scarlet red\", \"why\": \"Silver buckeye helmet with scarlet jersey; bold, clean and distinctive.\"}, {\"id\": \"Alabama\", \"jersey_color\": \"crimson\", \"why\": \"Crimson jersey with white pants and red stripes; classic, though simple in this photo.\"}, {\"id\": \"Penn State\", \"jersey_color\": \"navy blue\", \"why\": \"White helmet and navy jersey; restrained, timeless and easy to recognize.\"}, {\"id\": \"Nebraska\", \"jersey_color\": \"red\", \"why\": \"Red jersey, white pants and white helmet; clean but fairly plain.\"}, {\"id\": \"Oklahoma\", \"jersey_color\": \"crimson\", \"why\": \"Crimson jersey with white pants and red stripes; traditional but understated.\"}, {\"id\": \"Texas\", \"jersey_color\": \"burnt orange\", \"why\": \"Burnt orange jersey with white helmet and bevo logo; simple, bright and strong.\"}, {\"id\": \"Georgia\", \"jersey_color\": \"red\", \"why\": \"Red helmet with white stripe and black accents; clean, though generic red-on-red.\"}, {\"id\": \"USC\", \"jersey_color\": \"cardinal\", \"why\": \"Cardinal jersey with gold accents and trojan helmet; decent but busier than needed.\"}, {\"id\": \"Tennessee\", \"jersey_color\": \"orange\", \"why\": \"Orange jersey with white pants and stripes; simple but a bit plain.\"}, {\"id\": \"LSU\", \"jersey_color\": \"white\", \"why\": \"White jersey with gold helmet and purple-gold stripes; busy and mismatched.\"}], \"number_one_case\": \"Michigan's maize helmet with block M sits on a navy jersey, and the two colors make a crisp, immediately recognizable package. The look needs no gimmicks, and its contrast alone makes it stand on its own.\", \"last_place_case\": \"LSU's white jersey with busy purple-and-gold stripes and gold helmet looks mismatched and less cohesive than the rest.\", \"most_overrated\": {\"id\": \"Alabama\", \"why\": \"Crimson jersey and white pants are solid but plain, and much of its reputation comes from the program's fame rather than the design.\"}}",
+   "input_tokens": 16246,
+   "output_tokens": 1895,
+   "usd": 0.00257,
+   "raw_usage": {
+    "input_tokens": 16246,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1895,
+    "output_tokens_details": {
+     "thinking_tokens": 1019
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "seconds": 8.5
+  }
+ ],
+ "parsed": {
+  "ranking": [
+   {
+    "id": "Michigan",
+    "jersey_color": "navy blue",
+    "why": "Maize helmet with block M gives a sharp, instantly recognizable navy-and-maize contrast."
+   },
+   {
+    "id": "Notre Dame",
+    "jersey_color": "navy blue",
+    "why": "Gold helmet over clean navy jersey with gold numerals; simple and timeless."
+   },
+   {
+    "id": "Ohio State",
+    "jersey_color": "scarlet red",
+    "why": "Silver buckeye helmet with scarlet jersey; bold, clean and distinctive."
+   },
+   {
+    "id": "Alabama",
+    "jersey_color": "crimson",
+    "why": "Crimson jersey with white pants and red stripes; classic, though simple in this photo."
+   },
+   {
+    "id": "Penn State",
+    "jersey_color": "navy blue",
+    "why": "White helmet and navy jersey; restrained, timeless and easy to recognize."
+   },
+   {
+    "id": "Nebraska",
+    "jersey_color": "red",
+    "why": "Red jersey, white pants and white helmet; clean but fairly plain."
+   },
+   {
+    "id": "Oklahoma",
+    "jersey_color": "crimson",
+    "why": "Crimson jersey with white pants and red stripes; traditional but understated."
+   },
+   {
+    "id": "Texas",
+    "jersey_color": "burnt orange",
+    "why": "Burnt orange jersey with white helmet and bevo logo; simple, bright and strong."
+   },
+   {
+    "id": "Georgia",
+    "jersey_color": "red",
+    "why": "Red helmet with white stripe and black accents; clean, though generic red-on-red."
+   },
+   {
+    "id": "USC",
+    "jersey_color": "cardinal",
+    "why": "Cardinal jersey with gold accents and trojan helmet; decent but busier than needed."
+   },
+   {
+    "id": "Tennessee",
+    "jersey_color": "orange",
+    "why": "Orange jersey with white pants and stripes; simple but a bit plain."
+   },
+   {
+    "id": "LSU",
+    "jersey_color": "white",
+    "why": "White jersey with gold helmet and purple-gold stripes; busy and mismatched."
+   }
+  ],
+  "number_one_case": "Michigan's maize helmet with block M sits on a navy jersey, and the two colors make a crisp, immediately recognizable package. The look needs no gimmicks, and its contrast alone makes it stand on its own.",
+  "last_place_case": "LSU's white jersey with busy purple-and-gold stripes and gold helmet looks mismatched and less cohesive than the rest.",
+  "most_overrated": {
+   "id": "Alabama",
+   "why": "Crimson jersey and white pants are solid but plain, and much of its reputation comes from the program's fame rather than the design."
+  }
+ },
+ "valid": true,
+ "ranking": [
+  "Michigan",
+  "Notre Dame",
+  "Ohio State",
+  "Alabama",
+  "Penn State",
+  "Nebraska",
+  "Oklahoma",
+  "Texas",
+  "Georgia",
+  "USC",
+  "Tennessee",
+  "LSU"
+ ],
+ "overrated": "Alabama"
+}

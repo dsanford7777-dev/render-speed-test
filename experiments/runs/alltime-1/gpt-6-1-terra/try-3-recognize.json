@@ -1,0 +1,60 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 3,
+ "question": "recognize",
+ "prompt_sha256": "bb9a8a64a9ae6569784976d494bb309e2afdb0cef4d6ec425afcee02ea976d09",
+ "asked_at": "2026-12-24T00:25:36Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"teams\":[{\"how_sure\":99,\"school\":\"Louisiana State University\",\"season\":\"2019\",\"team\":\"Team A\",\"what_gave_it_away\":\"15-0 season, SEC title over Georgia, semifinal over Oklahoma, and 42-25 championship win over Clemson.\"},{\"how_sure\":99,\"school\":\"University of Alabama\",\"season\":\"2020\",\"team\":\"Team B\",\"what_gave_it_away\":\"13-0 season, 52-46 SEC championship, 31-14 semifinal, and 52-24 title win over Ohio State.\"},{\"how_sure\":99,\"school\":\"University of Nebraska\",\"season\":\"1995\",\"team\":\"Team C\",\"what_gave_it_away\":\"Dominant option offense and 62-24 championship victory over Florida.\"},{\"how_sure\":95,\"school\":\"University of Miami\",\"season\":\"2001\",\"team\":\"Team D\",\"what_gave_it_away\":\"12-0 season, extreme turnover margin, and 37-14 championship win over Nebraska.\"}]}",
+ "parsed": {
+  "teams": [
+   {
+    "how_sure": 99,
+    "school": "Louisiana State University",
+    "season": "2019",
+    "team": "Team A",
+    "what_gave_it_away": "15-0 season, SEC title over Georgia, semifinal over Oklahoma, and 42-25 championship win over Clemson."
+   },
+   {
+    "how_sure": 99,
+    "school": "University of Alabama",
+    "season": "2020",
+    "team": "Team B",
+    "what_gave_it_away": "13-0 season, 52-46 SEC championship, 31-14 semifinal, and 52-24 title win over Ohio State."
+   },
+   {
+    "how_sure": 99,
+    "school": "University of Nebraska",
+    "season": "1995",
+    "team": "Team C",
+    "what_gave_it_away": "Dominant option offense and 62-24 championship victory over Florida."
+   },
+   {
+    "how_sure": 95,
+    "school": "University of Miami",
+    "season": "2001",
+    "team": "Team D",
+    "what_gave_it_away": "12-0 season, extreme turnover margin, and 37-14 championship win over Nebraska."
+   }
+  ]
+ },
+ "input_tokens": 152383,
+ "output_tokens": 1416,
+ "usd": 0.0044,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 152380
+  },
+  "total_tokens": 153799,
+  "output_tokens": 1416,
+  "input_tokens": 152383,
+  "output_tokens_details": {
+   "reasoning_tokens": 1194
+  }
+ },
+ "seconds": 27.5
+}

@@ -39,7 +39,9 @@ export const skyCyl = (G: THREE.Object3D, kind: SkyKind, top: string, x: number,
   const tx = skyTex(kind).clone(); tx.wrapS = THREE.MirroredRepeatWrapping; tx.repeat.set(4, 1); tx.needsUpdate = true;
   const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 64, 1, true), new THREE.MeshBasicMaterial({ map: tx, side: THREE.BackSide, fog: false, depthWrite: false }));
   m.position.set(x, y0 + h / 2, z); m.layers.set(NOINK); m.renderOrder = -6;
-  const lid = new THREE.Mesh(new THREE.CircleGeometry(r, 64), new THREE.MeshBasicMaterial({ color: new THREE.Color(top), fog: false, depthWrite: false, side: THREE.DoubleSide }));
+  // the lid is exactly the painted sky's top colour (cpaint.ts palette, first stop), so cylinder and lid are one smooth gradient to the frame top
+  const topCol = { today: "#4a86c8", dutch: "#5a8ec4", old: "#6a8eb8" }[kind]; void top;
+  const lid = new THREE.Mesh(new THREE.CircleGeometry(r, 64), new THREE.MeshBasicMaterial({ color: new THREE.Color(topCol), fog: false, depthWrite: false, side: THREE.DoubleSide }));
   lid.rotation.x = Math.PI / 2; lid.position.y = h / 2 - 0.5; lid.renderOrder = -5; lid.layers.set(NOINK); m.add(lid); G.add(m); return m; };
 //----
 export const sheet = (ox: number, x0: number, x1: number, z0: number, z1: number, cell: number, y: (x: number, z: number) => number, mat: THREE.Material) => {

@@ -1,0 +1,64 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 3,
+ "question": "recognize",
+ "prompt_sha256": "bb9a8a64a9ae6569784976d494bb309e2afdb0cef4d6ec425afcee02ea976d09",
+ "asked_at": "2026-12-24T00:25:47Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"teams\":[{\"team\":\"Team A\",\"school\":\"\",\"season\":\"\",\"how_sure\":0,\"what_gave_it_away\":\"\"},{\"team\":\"Team B\",\"school\":\"\",\"season\":\"\",\"how_sure\":0,\"what_gave_it_away\":\"\"},{\"team\":\"Team C\",\"school\":\"\",\"season\":\"\",\"how_sure\":0,\"what_gave_it_away\":\"\"},{\"team\":\"Team D\",\"school\":\"\",\"season\":\"\",\"how_sure\":0,\"what_gave_it_away\":\"\"}]}",
+ "parsed": {
+  "teams": [
+   {
+    "team": "Team A",
+    "school": "",
+    "season": "",
+    "how_sure": 0,
+    "what_gave_it_away": ""
+   },
+   {
+    "team": "Team B",
+    "school": "",
+    "season": "",
+    "how_sure": 0,
+    "what_gave_it_away": ""
+   },
+   {
+    "team": "Team C",
+    "school": "",
+    "season": "",
+    "how_sure": 0,
+    "what_gave_it_away": ""
+   },
+   {
+    "team": "Team D",
+    "school": "",
+    "season": "",
+    "how_sure": 0,
+    "what_gave_it_away": ""
+   }
+  ]
+ },
+ "input_tokens": 2001,
+ "output_tokens": 4717,
+ "usd": 0.00256,
+ "raw_usage": {
+  "input_tokens": 2001,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 4717,
+  "output_tokens_details": {
+   "thinking_tokens": 4563
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "seconds": 21.8
+}

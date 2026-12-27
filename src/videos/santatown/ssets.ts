@@ -3,14 +3,14 @@
 // the ground is shaded per pixel in world space (soft value noise, no tiled bitmap), skies are closed, nothing floats.
 import * as THREE from "three";
 import { Batch, boxGeo, V, lam } from "../bridge/build";
-import { roofHD, planksHD } from "../bridge/paint";
+import { planksHD } from "../bridge/paint";
 import { M } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
 import { mergeFacets, pineGeo } from "../bridge/scenery";
 import { SET, ROOM, DESK, COUNTER, CHURCH, CABIN_A, CABIN_B, PO, woodsY, V3 } from "./place";
 import { rep, skyTex, SkyKind, signTex } from "./cpaint";
 import { clapTex, roomInTex } from "./hpaint";
-import { logTex, pigeonTex, garlandTex, envTex, nightSkyTex } from "./spaint";
+import { logTex, pigeonTex, garlandTex, envTex, nightSkyTex, snowRoofTex, portraitTex } from "./spaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const rr = (k: number) => { const s = Math.sin(k * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -67,7 +67,7 @@ export const HOUSES: HouseSpec[] = [
 /** add a house's pieces to a batch, placed by the matrix m (its local frame as above) */
 export const addHouse = (rb: Batch, G: THREE.Object3D, m: THREE.Matrix4, s: HouseSpec, opts: { noBase?: boolean } = {}) => {
   const base = opts.noBase ? 0 : (s.base ?? 0.55), w = s.w, d = s.d, h = s.h, rise = d * 0.36, oh = 0.4, st = s.storeys ?? 2;
-  const wallM = M("hbWall" + s.wall, s.wall), trimM = M("hbTrim" + s.trim, s.trim), roofM = lam("hbRoof" + s.roof, () => ({ map: rep(roofHD(s.roof), 2, 2), color: "#ffffff" }));
+  const wallM = M("hbWall" + s.wall, s.wall), trimM = M("hbTrim" + s.trim, s.trim), roofM = lam("stSnowRoofM", () => ({ map: rep(snowRoofTex(), 2, 2), color: "#ffffff" }));
   const tex = (key: string, wm: number, door: boolean) => lam(`hbClapM${s.seed}${key}`, () => ({ map: clapTex(`${s.seed}${key}`, wm, h, s.wall, s.trim, { door, doorX: s.doorX, storeys: st, win: door ? undefined : Math.max(1, Math.round(wm / 3.4)) }) }));
   const add = (g: THREE.BufferGeometry, mat: THREE.Material) => rb.add(g, mat, m);
   // foundation: grey stone under the walls
@@ -138,7 +138,7 @@ export const logBuilding = (key: string, w: number, d: number, h: number, o: { c
   rb.add(B(-w / 2, base, -d / 2, w / 2, base + h, d / 2), logM);
   const face = (k: string, ww: number, x: number, z: number, ry: number, opt: Parameters<typeof logTex>[3]) => { const pg = new THREE.PlaneGeometry(ww, h); pg.rotateY(ry); pg.translate(x, base + h / 2, z);
     rb.add(pg, lam(`stLogF${key}${k}${o.lit ? "L" : ""}`, () => ({ map: logTex(`${key}${k}${o.lit ? "L" : ""}`, ww, h, opt), ...(o.lit ? { emissive: new THREE.Color("#1a1006") } : {}) }))); };
-  face("F", w, 0, -d / 2 - 0.012, Math.PI, { door: o.doorX ?? 0.5, wins: o.church ? [0.18, 0.82] : [0.22], lit: o.lit });
+  face("F", w, 0, -d / 2 - 0.012, Math.PI, { door: o.doorX ?? 0.5, wins: o.church ? [0.17, 0.83] : [0.22], lit: o.lit, big: !!o.church, folk: !!o.church && !!o.lit });
   face("B", w, 0, d / 2 + 0.012, 0, { wins: [], lit: o.lit });
   face("S", d, -w / 2 - 0.012, 0, -Math.PI / 2, { wins: o.church ? [0.25, 0.75] : [0.5], lit: o.lit });
   face("S", d, w / 2 + 0.012, 0, Math.PI / 2, { wins: o.church ? [0.25, 0.75] : [0.5], lit: o.lit });
@@ -146,21 +146,33 @@ export const logBuilding = (key: string, w: number, d: number, h: number, o: { c
   { const shp = new THREE.Shape([new THREE.Vector2(-d / 2, 0), new THREE.Vector2(d / 2, 0), new THREE.Vector2(0, rise)]);
     for (const sx of [-1, 1]) { const tg = new THREE.ShapeGeometry(shp); tg.rotateY(sx * Math.PI / 2); tg.translate(sx * (w / 2 + 0.01), base + h, 0); rb.add(tg, M("stGable", "#7a5a3c")); } }
   // the roof: ridge along x (gables at the sides), snow on top: pale shingles; a dark edge board under the snow
-  { const L = Math.hypot(d / 2, rise) + oh, a = Math.atan2(rise, d / 2), roofM = lam("stSnowRoof", () => ({ map: rep(roofHD("#e6ecf0"), 2, 2), color: "#ffffff" }));
+  { const L = Math.hypot(d / 2, rise) + oh, a = Math.atan2(rise, d / 2), roofM = lam("stSnowRoofM", () => ({ map: rep(snowRoofTex(), 2, 2), color: "#ffffff" }));
     for (const sz of [-1, 1]) { const bg = new THREE.BoxGeometry(w + 2 * oh, 0.22, L); bg.translate(0, 0.11, sz * (L / 2 - 0.02)); bg.rotateX(sz * a); bg.translate(0, base + h + rise + 0.02, 0); rb.add(bg, roofM);
       const eg = new THREE.BoxGeometry(w + 2 * oh + 0.02, 0.1, L); eg.translate(0, -0.02, sz * (L / 2 - 0.02)); eg.rotateX(sz * a); eg.translate(0, base + h + rise + 0.02, 0); rb.add(eg, M("stEave", "#4a3424")); }
   }
-  if (o.church) { // a little square bell tower astride the ridge near the front, a pyramid roof, a wooden cross
-    const tz = -d / 2 + 1.2, ty = base + h + rise * 0.7;
-    rb.add(B(-0.75, ty - 0.5, tz - 0.75, 0.75, ty + 1.5, tz + 0.75), lam("stTower", () => ({ map: rep(planksHD(), 1, 1), color: "#9a7650" })));
-    rb.add(B(-0.4, ty + 0.5, tz - 0.77, 0.4, ty + 1.2, tz - 0.74), M("stBellOpen", "#2a1e14"));
-    const pr = new THREE.ConeGeometry(1.15, 1.3, 4); pr.rotateY(Math.PI / 4); pr.translate(0, ty + 1.5 + 0.65, tz); rb.add(pr, lam("stSnowRoof", () => ({ map: rep(roofHD("#e6ecf0"), 2, 2), color: "#ffffff" })));
-    rb.add(B(-0.05, ty + 2.2, tz - 0.05, 0.05, ty + 3.0, tz + 0.05), M("stCross", "#3a2818")); rb.add(B(-0.25, ty + 2.65, tz - 0.05, 0.25, ty + 2.75, tz + 0.05), M("stCross", "#3a2818"));
+  if (o.church) { // a belfry tower over the front wall: a boarded base, four posts, louvred sides, a golden bell hung in the open front, a snowy pyramid roof and a pale cross
+    const hw2 = 1.2, tz = -d / 2 + hw2 - 0.03, y0 = base + h - 0.1, y1 = y0 + 1.85, y2 = y1 + 1.9, wood = M("stBelfryW", "#e6dcc4"), post = M("stBelfryP", "#f4eee0"), inner = o.lit ? new THREE.MeshBasicMaterial({ color: "#d8923a" }) : M("stBelfryIn", "#5a4430");
+    rb.add(B(-hw2, y0, tz - hw2, hw2, y1, tz + hw2), wood);
+    { const pg = new THREE.PlaneGeometry(2 * hw2, y1 - y0); pg.rotateY(Math.PI); pg.translate(0, (y0 + y1) / 2, tz - hw2 - 0.012); rb.add(pg, lam("stTowerF" + (o.lit ? "L" : ""), () => ({ map: clapTex("tower" + (o.lit ? "L" : ""), 2 * hw2, y1 - y0, "#e6dcc4", "#f4eee0", { win: 0 }) }))); }
+    rb.add(B(-hw2 - 0.06, y1 - 0.08, tz - hw2 - 0.06, hw2 + 0.06, y1 + 0.04, tz + hw2 + 0.06), post);
+    rb.add(B(-hw2 + 0.05, y1, tz + hw2 - 0.12, hw2 - 0.05, y2, tz + hw2 - 0.04), inner); // the lit back wall seen through the open front
+    for (const sx of [-1, 1]) rb.add(B(sx * (hw2 - 0.08) - 0.03, y1, tz - hw2 + 0.1, sx * (hw2 - 0.08) + 0.03, y2, tz + hw2 - 0.1), inner); // the lit side walls
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) rb.add(B(sx * hw2 - 0.1, y1, tz + sz * hw2 - 0.1, sx * hw2 + 0.1, y2, tz + sz * hw2 + 0.1), post);
+    rb.add(B(-hw2 - 0.1, y2 - 0.12, tz - hw2 - 0.1, hw2 + 0.1, y2 + 0.06, tz + hw2 + 0.1), post);
+    for (let y = y1 + 0.08; y < y1 + 0.4; y += 0.17) rb.add(B(-hw2 + 0.08, y, tz - hw2 - 0.02, hw2 - 0.08, y + 0.1, tz - hw2 + 0.05), post); // louvre slats across the lower front
+    for (const sx of [-1, 1]) for (let y = y1 + 0.08; y < y2 - 0.2; y += 0.17) rb.add(B(sx * hw2 - 0.04 + sx * 0.03, y, tz - hw2 + 0.12, sx * hw2 + 0.06 + sx * 0.03, y + 0.1, tz + hw2 - 0.12), post); // louvres on both sides
+    rb.add(B(-hw2 + 0.1, y2 - 0.3, tz - 0.05, hw2 - 0.1, y2 - 0.2, tz + 0.05), post); // the beam the bell hangs from
+    { const bellM = o.lit ? new THREE.MeshBasicMaterial({ color: "#f4c648" }) : M("stBellBrass", "#d9a62c"), pts: THREE.Vector2[] = [];
+      for (let k = 0; k <= 12; k++) { const t = k / 12; pts.push(new THREE.Vector2(0.14 + 0.3 * Math.pow(t, 2.2) + (t > 0.93 ? 0.04 : 0), 0.62 - t * 0.62)); }
+      const bg = new THREE.LatheGeometry(pts, 20); bg.scale(1.45, 1.45, 1.45); bg.translate(0, y2 - 0.34 - 0.9, tz - 0.12); rb.add(bg, bellM);
+      rb.add(new THREE.SphereGeometry(0.1, 8, 6).translate(0, y2 - 0.34 - 0.9 - 0.02, tz - 0.12), M("stBellClap", "#4a3a1c")); }
+    const pr = new THREE.ConeGeometry(1.8, 1.3, 4); pr.rotateY(Math.PI / 4); pr.translate(0, y2 + 0.06 + 0.65, tz); rb.add(pr, lam("stSnowRoofM", () => ({ map: rep(snowRoofTex(), 2, 2), color: "#ffffff" })));
+    const crm = M("stCross", "#f2e8d0"); rb.add(B(-0.07, y2 + 1.18, tz - 0.07, 0.07, y2 + 2.1, tz + 0.07), crm); rb.add(B(-0.34, y2 + 1.62, tz - 0.07, 0.34, y2 + 1.76, tz + 0.07), crm);
     // two plank steps up to the door
     rb.add(B(-0.9, 0, -d / 2 - 0.9, 0.9, 0.12, -d / 2), M("stStep", "#7a5a3c")); rb.add(B(-0.9, 0.12, -d / 2 - 0.45, 0.9, 0.24, -d / 2), M("stStep", "#7a5a3c"));
   } else { // a fieldstone chimney up the side wall (+x)
     rb.add(B(w / 2, 0, -0.45, w / 2 + 0.7, base + h + rise + 0.6, 0.45), lam("stChim", () => ({ color: "#9a9088" })));
-    rb.add(B(-0.7, 0, -d / 2 - 0.6, 0.7, 0.14, -d / 2), M("stStep", "#7a5a3c"));
+    // (no loose step at the cabin door: cut by a frame edge or off the door it read as a floating plank)
   }
   rb.build(g, true); return noInk(g); };
 
@@ -193,8 +205,8 @@ export function buildWoods(): WoodsSet {
     const l = put(logBuilding("cb" + i, c.w, c.d, c.h, { doorX: 0.35, lit: true }), c.x, c.z, c.yaw) as THREE.Group; l.visible = false; cabinsLit.push(l); }
   // a woodpile against cabin A's side, a chopping block; a split-rail fence along the clearing's sides
   { const wood = lam("stWoodEnd", () => ({ color: "#b08a5a" })), bark = M("stBark", "#5a4430");
-    for (let r = 0; r < 4; r++) for (let k = 0; k < 7 - r; k++) { const cg = new THREE.CylinderGeometry(0.12, 0.12, 1.0, 8); cg.rotateX(Math.PI / 2); cg.translate(ox - 18.2 + k * 0.25 + r * 0.12, 0.12 + r * 0.22, oz + 6.2); rb.add(cg, k % 3 ? bark : wood); }
-    rb.add(new THREE.CylinderGeometry(0.3, 0.32, 0.5, 12).translate(ox - 17.0, 0.25, oz + 4.4), M("stBlock", "#8a6a48")); }
+    for (let r = 0; r < 4; r++) for (let k = 0; k < 7 - r; k++) { const cg = new THREE.CylinderGeometry(0.12, 0.12, 1.0, 8); cg.rotateX(Math.PI / 2); cg.translate(ox - 20.4 + k * 0.25 + r * 0.12, 0.12 + r * 0.22, oz + 6.2); rb.add(cg, k % 3 ? bark : wood); }
+    rb.add(new THREE.CylinderGeometry(0.3, 0.32, 0.5, 12).translate(ox - 19.2, 0.25, oz + 4.4), M("stBlock", "#8a6a48")); }
   railFence(rb, [-24, -18], [-24, 30], woodsY); railFence(rb, [24, -18], [24, 32], woodsY);
   rb.build(G, true);
   // pines: a ring round the clearing, none closer than 30 m to the church's middle line behind it (a gap behind the cross)
@@ -235,7 +247,7 @@ export function buildVillage(): VillageSet {
 }
 
 export type RoomKind = "po" | "office" | "church" | "elves";
-export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; plain: THREE.Group; flag: THREE.Object3D; lamp: THREE.PointLight; win: THREE.PointLight };
+export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; plain: THREE.Group; flag: THREE.Object3D; deskG: THREE.Group; picG: THREE.Group; lamp: THREE.PointLight; win: THREE.PointLight };
 /** one room: plaster walls over a wood wainscot, a plank floor, a ceiling, tall windows on the +x wall (screen left), a
  *  panelled door on the -x wall (screen right); the church dressing covers the walls with logs */
 export function buildRoom(): RoomSet {
@@ -258,51 +270,89 @@ export function buildRoom(): RoomSet {
     b.build(plain, true); }
   const dress = { po: new THREE.Group(), office: new THREE.Group(), church: new THREE.Group(), elves: new THREE.Group() } as Record<RoomKind, THREE.Group>;
   for (const g of Object.values(dress)) G.add(g);
-  const desk = (R: THREE.Object3D, x: number, z: number, w: number, d: number, col: string, y = DESK.y) => { const b = new Batch(), m = M("hbDesk" + col, col);
+  const desk = (R: THREE.Object3D, x: number, z: number, w: number, d: number, col: string, y = DESK.y, front = false) => { const b = new Batch(), m = M("hbDesk" + col, col);
+    if (front) b.add(B(ox + x - w / 2 + 0.03, 0, z - d / 2 - 0.02, ox + x + w / 2 - 0.03, y - 0.05, z - d / 2 + 0.04), M("hbDeskFront", "#9a6a42")); // a panelled front down to the floor
+    if (front) for (const sx of [-1, 0, 1]) b.add(B(ox + x + sx * (w / 3) - w / 7, 0.14, z - d / 2 - 0.04, ox + x + sx * (w / 3) + w / 7, y - 0.2, z - d / 2 - 0.02), M("hbDeskInset", "#6a4426"));
     b.add(B(ox + x - w / 2, y - 0.05, z - d / 2, ox + x + w / 2, y, z + d / 2), m);
+    if (front) for (const sx of [-1, 1]) b.add(B(ox + x + sx * (w / 2 - 0.06), 0, z - d / 2 + 0.02, ox + x + sx * (w / 2 - 0.08), y - 0.05, z + d / 2 - 0.04), M("hbDeskFront", "#9a6a42")); // closed ends, so no knee space shows a foot from the side
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.add(B(ox + x + sx * (w / 2 - 0.08) - 0.05, 0, z + sz * (d / 2 - 0.1) - 0.05, ox + x + sx * (w / 2 - 0.08) + 0.05, y - 0.05, z + sz * (d / 2 - 0.1) + 0.05), m);
     b.add(B(ox + x - w / 2 + 0.05, 0.3, z + d / 2 - 0.08, ox + x + w / 2 - 0.05, y - 0.05, z + d / 2 - 0.04), m); b.build(R, true); };
   // ---- the post office: a panelled counter across the room, the pigeonhole case on the back wall, a stove-black safe ----
   { const R = dress.po, b = new Batch(), wood = lam("stCounter", () => ({ map: rep(planksHD(), 2, 0.5), color: "#8a5e3a" })), dark = M("stCounterD", "#5a3a22");
     const c = COUNTER; b.add(B(ox - c.w / 2, 0, c.z, ox + c.w / 2, c.y - 0.06, c.z + c.d), wood); b.add(B(ox - c.w / 2 - 0.05, c.y - 0.06, c.z - 0.05, ox + c.w / 2 + 0.05, c.y, c.z + c.d + 0.03), dark);
-    for (let k = 0; k < 5; k++) { const x = ox - c.w / 2 + 0.25 + k * (c.w - 0.5) / 5; b.add(B(x + 0.06, 0.18, c.z - 0.012, x + (c.w - 0.5) / 5 - 0.06, c.y - 0.2, c.z), dark); }
+    // the counter's front: raised-panel wainscot (light frame of rails and stiles round flush dark panels), a kick board at the floor
+    { const lt = M("stCounterL", "#a87a4c"), n = 6, x0 = ox - c.w / 2 + 0.1, seg = (c.w - 0.2) / n;
+      b.add(B(ox - c.w / 2, 0, c.z - 0.03, ox + c.w / 2, 0.16, c.z), lt); b.add(B(ox - c.w / 2, c.y - 0.22, c.z - 0.03, ox + c.w / 2, c.y - 0.06, c.z), lt);
+      for (let k = 0; k <= n; k++) b.add(B(x0 + k * seg - 0.05, 0.16, c.z - 0.03, x0 + k * seg + 0.05, c.y - 0.22, c.z), lt);
+      for (let k = 0; k < n; k++) b.add(B(x0 + k * seg + 0.05, 0.16, c.z - 0.012, x0 + (k + 1) * seg - 0.05, c.y - 0.22, c.z), dark); }
     b.add(B(ox - 1.5, 1.0, ROOM.z1 - 0.32, ox + 1.5, 2.85, ROOM.z1 - 0.02), M("stCase", "#4a3020"));
     const pg = new THREE.PlaneGeometry(2.86, 1.71); pg.rotateY(Math.PI); pg.translate(ox, 1.925, ROOM.z1 - 0.33); b.add(pg, lam("stPigeon", () => ({ map: pigeonTex(), emissive: new THREE.Color("#141008") })));
     b.add(B(ox - 1.6, 0, ROOM.z1 - 0.5, ox + 1.6, 1.0, ROOM.z1 - 0.02), M("stCaseLow", "#5a3a22"));
     b.build(R, true); }
   // ---- the Washington office: a big desk, a 48-star flag on its pole, a framed picture ----
-  let flag: THREE.Object3D;
-  { const R = dress.office; desk(R, DESK.x, DESK.z, DESK.w, DESK.d, "#4a2e1c");
-    const fb = new Batch(); fb.add(new THREE.CylinderGeometry(0.03, 0.03, 2.9, 8).translate(ox - 2.4, 1.45, 3.3), M("hbFlagP", "#c8a040")); fb.add(new THREE.CylinderGeometry(0.25, 0.3, 0.1, 12).translate(ox - 2.4, 0.05, 3.3), M("hbFlagB", "#3a2a1e"));
+  let flag: THREE.Object3D; const deskG = new THREE.Group(), picG = new THREE.Group(); dress.office.add(deskG, picG);
+  { const R = dress.office; desk(deskG, DESK.x, DESK.z, DESK.w, DESK.d, "#8a5a38", DESK.y, true);
+    { const wb = new Batch(); // light painted panelling over the dark wainscot, so a dark-edged figure stands out against it
+      wb.add(B(ox - W / 2 + 0.04, 0, z1 - 0.075, ox + W / 2 - 0.04, 1.0, z1 - 0.04), M("hbWainLt", "#efe4c6"));
+      for (let k = 0; k <= 8; k++) wb.add(B(ox - W / 2 + 0.04 + k * (W - 0.08) / 8 - 0.04, 0.0, z1 - 0.09, ox - W / 2 + 0.04 + k * (W - 0.08) / 8 + 0.04, 1.0, z1 - 0.04), M("hbWainStile", "#b89a68"));
+      wb.add(B(ox - W / 2 + 0.04, 0.0, z1 - 0.09, ox + W / 2 - 0.04, 0.1, z1 - 0.04), M("hbWainStile", "#b89a68"));
+      wb.add(B(ox - W / 2 + 0.04, 1.0, z1 - 0.1, ox + W / 2 - 0.04, 1.08, z1 - 0.04), M("hbWainCap", "#8a6a44")); wb.build(R, true); }
+    { const db = new Batch(), y = DESK.y; // on the desk: a green blotter, a stack of letters, an inkwell with a quill
+      db.add(B(ox - 0.55, y, 1.28, ox + 0.55, y + 0.012, 1.86), M("hbBlotter", "#2e5a44"));
+      for (let k = 0; k < 6; k++) db.add(B(ox + 0.62 + k * 0.004, y + 0.012 + k * 0.014, 1.3 - k * 0.003, ox + 0.9 + k * 0.004, y + 0.026 + k * 0.014, 1.64 - k * 0.003), M("hbStackP" + (k % 2), k % 2 ? "#ece4cc" : "#f6f2e6"));
+      db.add(new THREE.CylinderGeometry(0.06, 0.07, 0.09, 14).translate(ox + 0.0 + 0.78, y + 0.045, 1.45), M("hbInk", "#1e1a22"));
+      db.add(new THREE.CylinderGeometry(0.008, 0.008, 0.3, 6).rotateZ(0.5).translate(ox + 0.78, y + 0.2, 1.45), M("hbQuill", "#f2ead8"));
+      db.build(deskG, true); }
+    const fb = new Batch(); fb.add(new THREE.CylinderGeometry(0.03, 0.03, 2.9, 8).translate(ox - 2.4, 1.45, 3.3), M("hbFlagP", "#c8a040")); fb.add(new THREE.CylinderGeometry(0.25, 0.3, 0.1, 12).translate(ox - 2.4, 0.05, 3.3), M("hbFlagB", "#a8884e"));
     fb.build(R, true); flag = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.7), lam("hbFlag", () => ({ map: usFlag(), side: THREE.DoubleSide }))); flag.position.set(ox - 1.83, 2.5, 3.3); flag.rotation.y = Math.PI; flag.scale.x = -1; R.add(flag); // flying toward screen left, the canton at the pole
-    const pf = new Batch(); pf.add(B(ox + 0.4, 1.55, ROOM.z1 - 0.05, ox + 1.6, 2.45, ROOM.z1 - 0.01), M("stPicF", "#3a2416")); pf.build(R, true);
-    const pic = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.7), lam("stPic", () => ({ map: roomInTex() }))); pic.rotation.y = Math.PI; pic.position.set(ox + 1.0, 2.0, ROOM.z1 - 0.06); R.add(pic); }
-  // ---- the log church: log walls inside the shell, rows of plank benches, a lectern, a candle table ----
+    // a framed portrait (a man in a dark coat) in a gilt frame: it reads as a picture of a person, not a blank panel
+    const pf = new Batch(); pf.add(B(ox + 0.55, 1.7, ROOM.z1 - 0.05, ox + 0.95, 2.22, ROOM.z1 - 0.01), M("stPicF", "#a8842e")); pf.add(B(ox + 0.59, 1.74, ROOM.z1 - 0.055, ox + 0.91, 2.18, ROOM.z1 - 0.045), M("stPicF2", "#3a2416")); pf.build(picG, true);
+    const pic = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.416), lam("stPic", () => { const t = portraitTex(); return { map: t, emissiveMap: t, emissive: new THREE.Color(0.4, 0.4, 0.4) }; })); pic.rotation.y = Math.PI; pic.position.set(ox + 0.75, 1.96, ROOM.z1 - 0.062); picG.add(pic); }
+  // ---- the log church at night: log walls with two night windows, a wooden cross over a plank altar with candles, small fir trees, a
+  // pine garland, a slanted lectern, a runner down the aisle (the shot stands the people in the aisle; no pews in frame) ----
   { const R = dress.church, b = new Batch();
-    const logIn = (k: string, wm: number) => lam("stLogIn" + k, () => ({ map: logTex("in" + k, wm, h, { wins: k === "S" ? [0.3, 0.7] : [], lit: true }), emissive: new THREE.Color("#140c06") }));
+    const logIn = (k: string, wm: number) => lam("stLogIn" + k, () => ({ map: logTex("in" + k, wm, h, { wins: k === "S" ? [0.3, 0.7] : [0.33, 0.67], lit: true, night: true, big: k === "B" }), emissive: new THREE.Color("#0c0804") }));
     { const pb = new THREE.PlaneGeometry(W, h); pb.rotateY(Math.PI); pb.translate(ox, h / 2, z1 - 0.01); b.add(pb, logIn("B", W)); }
     for (const sx of [-1, 1]) { const ps = new THREE.PlaneGeometry(z1 - z0, h); ps.rotateY(sx * Math.PI / 2); ps.translate(ox + sx * (W / 2 - 0.01), h / 2, (z0 + z1) / 2); b.add(ps, logIn("S", z1 - z0)); }
-    const bench = lam("stPew", () => ({ map: rep(planksHD(), 1, 0.3), color: "#8a6440" }));
-    for (const bz of [-0.6, 0.6]) for (const sx of [-1, 1]) { const x0 = sx > 0 ? 0.35 : -2.6, x1 = sx > 0 ? 2.6 : -0.35;
-      b.add(B(ox + x0, 0.42, bz - 0.17, ox + x1, 0.48, bz + 0.17), bench); for (const lx of [x0 + 0.12, x1 - 0.12]) b.add(B(ox + lx - 0.04, 0, bz - 0.14, ox + lx + 0.04, 0.42, bz + 0.14), bench); }
-    b.add(B(ox - 0.28, 0, 2.6, ox + 0.28, 0.9, 2.95), M("stLectern", "#6a4428")); b.add(new THREE.BoxGeometry(0.62, 0.05, 0.45).rotateX(-0.35).translate(ox, 0.96, 2.72), M("stLectern", "#6a4428"));
-    desk(R, 1.6, 3.2, 1.2, 0.6, "#5a3a22", 0.85);
-    for (const cx of [1.25, 1.6, 1.95]) { b.add(new THREE.CylinderGeometry(0.03, 0.03, 0.26, 10).translate(ox + cx, 0.98, 3.2), M("stCandle", "#f2ead8")); }
+    // the cross on the back wall: a pale wooden cross on a dark backing board
+    b.add(B(ox - 0.5, 1.45, z1 - 0.07, ox + 0.5, 3.35, z1 - 0.03), M("stCrossBack", "#2e1c0e"));
+    b.add(B(ox - 0.09, 1.55, z1 - 0.11, ox + 0.09, 3.3, z1 - 0.07), M("stCrossW", "#e4c88a")); b.add(B(ox - 0.4, 2.55, z1 - 0.11, ox + 0.4, 2.73, z1 - 0.07), M("stCrossW", "#e4c88a"));
+    // the lectern: a slanted top on a tapered stand with a pale open book
+    // (quick-fix: the lectern stands at the elder's screen-right side, just behind his plane, so his whole arm shows reaching to its book)
+    const LX = -0.5, LZ = 0.26; b.add(B(ox + LX - 0.24, 0, 2.86 + LZ, ox + LX + 0.24, 0.9, 3.14 + LZ), M("stLectern", "#8a5c38")); b.add(new THREE.BoxGeometry(0.62, 0.05, 0.46).rotateX(-0.35).translate(ox + LX, 0.95, 2.96 + LZ), M("stLecternT", "#6a4428"));
+    b.add(new THREE.BoxGeometry(0.4, 0.03, 0.28).rotateX(-0.35).translate(ox + LX, 0.99, 2.94 + LZ), M("stBook", "#f2ead6"));
+    // the altar: a plank table below the cross with three candles
+    desk(R, 0, 3.62, 1.5, 0.5, "#6a4428", 0.9);
+    for (const cx of [-0.5, 0, 0.5]) b.add(new THREE.CylinderGeometry(0.035, 0.035, 0.3, 10).translate(ox + cx, 1.05, 3.62), M("stCandle", "#f6eedc"));
+    // two wall sconces either side of the cross: a bracket, a candle (flames and glows added below)
+    for (const sx of [-1, 1]) { b.add(B(ox + sx * 0.3 - 0.1, 1.78, z1 - 0.12, ox + sx * 0.3 + 0.1, 1.82, z1 - 0.03), M("stSconce", "#3a2a18")); b.add(new THREE.CylinderGeometry(0.03, 0.03, 0.22, 10).translate(ox + sx * 0.3, 1.93, z1 - 0.1), M("stCandle", "#f6eedc")); }
     b.build(R, true);
-    const fl = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 6), new THREE.MeshBasicMaterial({ color: "#ffd070" })); for (const cx of [1.25, 1.6, 1.95]) { const m = fl.clone(); m.scale.set(1, 1.6, 1); m.position.set(ox + cx, 1.15, 3.2); R.add(m); } }
-  // ---- today's elves' room: two tables with stacks of letters, a small decorated tree, a garland along the back wall ----
-  { const R = dress.elves; desk(R, -0.6, 1.2, 2.4, 0.9, "#c8b090"); desk(R, 1.9, 2.6, 1.6, 0.8, "#c8b090");
+    const gar = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.3, (W - 0.3) * 160 / 1024), lam("stGarland", () => ({ map: garlandTex(), transparent: false, alphaTest: 0.4 }))); gar.rotation.y = Math.PI; gar.position.set(ox, h - 0.35, z1 - 0.03); R.add(gar);
+    const rg = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 5.4), lam("stRunner", () => ({ color: "#7a2a26" }))); rg.rotation.x = -Math.PI / 2; rg.position.set(ox, 0.012, 0.9); R.add(rg);
+    const fl = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 6), new THREE.MeshBasicMaterial({ color: "#ffd070" })); for (const cx of [-0.5, 0, 0.5]) { const m = fl.clone(); m.scale.set(1, 1.7, 1); m.position.set(ox + cx, 1.25, 3.62); R.add(m); }
+    for (const sx of [-1, 1]) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), new THREE.MeshBasicMaterial({ color: "#ffe090" })); m.scale.set(1, 1.7, 1); m.position.set(ox + sx * 0.3, 2.1, z1 - 0.1); R.add(m);
+      const gl = new THREE.Mesh(new THREE.CircleGeometry(0.22, 20), new THREE.MeshBasicMaterial({ color: "#ffb860", transparent: true, opacity: 0.3, depthWrite: false })); gl.rotation.y = Math.PI; gl.position.set(ox + sx * 0.3, 2.1, z1 - 0.06); R.add(gl); } }
+  // ---- today's elves' room: one long table with letters lying flat along it, a small decorated tree ----
+  { const R = dress.elves; desk(R, 0, 1.15, 5.6, 1.65, "#c8b090", DESK.y, true); // a deep table (front edge z 0.32, back edge z 1.98) so a high camera sees tabletop, not its front, in the bottom third
     const b = new Batch();
-    for (const [x, z, n] of [[-1.4, 1.35, 5], [-0.9, 1.05, 3], [1.6, 2.7, 6], [2.2, 2.5, 4]] as [number, number, number][]) for (let k = 0; k < n; k++) b.add(new THREE.BoxGeometry(0.24, 0.012, 0.15).rotateY((rr(k + x * 3) - 0.5) * 0.6).translate(ox + x, DESK.y + 0.006 + k * 0.013, z), lam("stEnvM" + (k % 4), () => ({ map: envTex(k % 4) })));
+    for (const [x, z, n, yw] of [[-1.05, 0.55, 4, 0.2], [-0.55, 0.78, 6, -0.3], [0.0, 0.55, 5, 0.15], [0.55, 0.8, 4, -0.2], [1.05, 0.6, 5, 0.35], [0.0, 1.02, 3, -0.4], [-1.0, 1.05, 3, 0.3], [1.0, 1.08, 3, -0.1], [-0.3, 1.2, 2, 0.5], [0.3, 1.16, 2, -0.3], [-1.9, 1.3, 5, 0.1], [1.9, 1.2, 4, -0.2], [-2.2, 0.6, 3, 0.3], [2.2, 0.7, 3, -0.3]] as [number, number, number, number][]) for (let k = 0; k < n; k++) b.add(new THREE.BoxGeometry(0.24, 0.012, 0.15).rotateY(yw + (rr(k + x * 3) - 0.5) * 0.5).translate(ox + x, DESK.y + 0.006 + k * 0.013, z), lam("stEnvM" + (k % 4), () => ({ map: envTex(k % 4) })));
+    // the back wall: a cork board of pinned children's letters under a pine garland with red bows (so the wall above the table is never bare)
+    { const zb = ROOM.z1 - 0.06, bx = ox + 0.15, by = 2.0;
+      b.add(B(bx - 1.45, by - 0.5, zb, bx + 1.45, by + 0.5, zb + 0.03), M("stCorkFrame", "#5a3a22")); b.add(B(bx - 1.4, by - 0.45, zb - 0.012, bx + 1.4, by + 0.45, zb + 0.032), M("stCork", "#c49a62"));
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 7; c++) { const k = r * 7 + c, jx = (rr(k * 1.7) - 0.5) * 0.06, jy = (rr(k * 2.9) - 0.5) * 0.05;
+        b.add(new THREE.BoxGeometry(0.3, 0.19, 0.012).rotateZ((rr(k + 5) - 0.5) * 0.22).translate(bx - 1.2 + c * 0.4 + jx, by - 0.28 + r * 0.28 + jy, zb - 0.02), lam("stEnvM" + (k % 4), () => ({ map: envTex(k % 4) })));
+        b.add(new THREE.SphereGeometry(0.018, 6, 5).translate(bx - 1.2 + c * 0.4 + jx, by - 0.28 + r * 0.28 + jy + 0.07, zb - 0.032), M("stPin" + (k % 3), ["#d8322a", "#2a4a8a", "#e0b030"][k % 3])); }
+      const gr = M("stTree", "#2e6a3a"); for (let k = 0; k < 15; k++) { const x = bx - 1.45 + k * 0.207; b.add(new THREE.SphereGeometry(0.1, 8, 6).scale(1.2, 0.8, 0.7).translate(x, by + 0.62 - Math.sin((k / 14) * Math.PI) * -0.0 + 0.04 * Math.sin(k * 1.9), zb - 0.02), gr); }
+      for (const k of [0, 7, 14]) { const x = bx - 1.45 + k * 0.207; b.add(new THREE.SphereGeometry(0.075, 8, 6).translate(x, by + 0.6, zb - 0.07), M("stBall0", "#d8322a")); } }
     // the tree: three stacked cones on a trunk in a red pot, baubles
     const tg = M("stTree", "#2e6a3a"); for (const [y, r, hh] of [[0.55, 0.55, 0.8], [0.95, 0.42, 0.7], [1.3, 0.28, 0.55]] as [number, number, number][]) b.add(new THREE.ConeGeometry(r, hh, 12).translate(ox - 2.4, y + hh / 2 - 0.1, 3.2), tg);
     b.add(new THREE.CylinderGeometry(0.2, 0.16, 0.3, 12).translate(ox - 2.4, 0.15, 3.2), M("stPot", "#b8322a"));
     for (let k = 0; k < 10; k++) { const a = k * 2.1, y = 0.6 + (k % 5) * 0.2, r = 0.5 - (k % 5) * 0.08; b.add(new THREE.SphereGeometry(0.05, 8, 6).translate(ox - 2.4 + Math.sin(a) * r * 0.9, y, 3.2 - Math.abs(Math.cos(a)) * r * 0.9), M("stBall" + (k % 3), ["#d8322a", "#e0b030", "#e8e8f0"][k % 3])); }
     b.build(R, true);
-    const gar = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.4, (W - 0.4) * 160 / 1024), lam("stGarland", () => ({ map: garlandTex(), transparent: false, alphaTest: 0.4 }))); gar.rotation.y = Math.PI; gar.position.set(ox, h - 0.6, z1 - 0.02); R.add(gar); }
+    }
   const lamp = new THREE.PointLight("#ffe2b0", 4, 12, 1.4); lamp.position.set(ox, 3.2, 0.4); G.add(lamp);
   const win = new THREE.PointLight("#e8f0ff", 6, 14, 1.2); win.position.set(ox + W / 2 - 0.8, 2.2, -0.9); G.add(win);
-  noInk(G); return { group: G, dress, plain, flag: flag!, lamp, win };
+  noInk(G); return { group: G, dress, plain, flag: flag!, deskG, picG, lamp, win };
 }
 /** a 48-star flag (1912-1959) */
 const usFlag = () => { const c = document.createElement("canvas"); c.width = 380; c.height = 200; const g = c.getContext("2d")!;

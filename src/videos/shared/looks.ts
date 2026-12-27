@@ -77,7 +77,7 @@ export type Cast = { o: Outfit; seed: number; key: string };
  *    "coach:Rivers@NC State"    the same person in another team's colours (a hire: his new school)
  *    "coach@Utah"               the team's head coach if people.ts has him, else a plain coach in the team's colours
  *    "player:Dampier"           the player in his jersey (add ":helmet" for the helmet)
- *    "player@Utah:7"            a plain player of the team with that number
+ *    "player@Utah:7"            a plain player of the team with that number (add a skin tone: "player@Utah:7:brown")
  *    "fan@Utah:3"               a fan of the team (the number varies the person)
  *  Returns null for anything else, so a kit can fall back to its own table. */
 export const cast = (who: string): Cast | null => {
@@ -91,5 +91,7 @@ export const cast = (who: string): Cast | null => {
   const seed = seedOf(p ? p.full : who);
   if (role === "coach") return { o: coachOutfit(team, p?.look, { headset: flags.includes("headset"), whistle: flags.includes("whistle"), wears: flags.includes("nohat") ? "none" : undefined }), seed, key: who };
   const num = p?.num ?? flags.find((f) => /^\d+$/.test(f)) ?? "1";
-  return { o: playerOutfit(team, num, p?.look, flags.includes("helmet")), seed, key: who };
+  // a plain player can carry a skin tone (":tan", ":olive", ":brown", ":dark"), so a team is not one face three times
+  const skin = p ? undefined : (flags.find((f) => f in SKIN_TONE) as Look["skin"] | undefined);
+  return { o: playerOutfit(team, num, skin ? { skin, hair: "short", hairCol: "black" } : p?.look, flags.includes("helmet")), seed, key: who };
 };

@@ -1,0 +1,59 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 1,
+ "question": "named",
+ "prompt_sha256": "835004a86031ab19bc53a692f1a57be1676b8b58502c52b68cb260292d1f7848",
+ "asked_at": "2026-12-24T00:24:07Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"summary\": \"The 2020 Alabama Crimson Tide claim the crown after dominating both sides.\",\n  \"semifinal_1\": {\n    \"winner\": \"2019 LSU\",\n    \"winner_points\": 42,\n    \"why\": \"LSU's modern athleticism and SEC strength overwhelm 1995 Nebraska.\",\n    \"loser_points\": 21\n  },\n  \"semifinal_2\": {\n    \"winner\": \"2020 Alabama\",\n    \"winner_points\": 35,\n    \"why\": \"Alabama's superior passing attack and third-down efficiency prevail.\",\n    \"loser_points\": 24\n  },\n  \"hardest_call\": \"Final between LSU and Alabama is closest due to similar modern stats and schedules.\",\n  \"what_mattered_most\": \"Weighing stronger modern competition and coaching against historical dominance.\",\n  \"final\": {\n    \"winner\": \"2020 Alabama\",\n    \"winner_points\": 30,\n    \"why\": \"Alabama's edge in defense and experience seals the title.\",\n    \"loser_points\": 27\n  },\n  \"how_sure\": 65,\n  \"champion\": \"2020 Alabama\"\n}",
+ "parsed": {
+  "summary": "The 2020 Alabama Crimson Tide claim the crown after dominating both sides.",
+  "semifinal_1": {
+   "winner": "2019 LSU",
+   "winner_points": 42,
+   "why": "LSU's modern athleticism and SEC strength overwhelm 1995 Nebraska.",
+   "loser_points": 21
+  },
+  "semifinal_2": {
+   "winner": "2020 Alabama",
+   "winner_points": 35,
+   "why": "Alabama's superior passing attack and third-down efficiency prevail.",
+   "loser_points": 24
+  },
+  "hardest_call": "Final between LSU and Alabama is closest due to similar modern stats and schedules.",
+  "what_mattered_most": "Weighing stronger modern competition and coaching against historical dominance.",
+  "final": {
+   "winner": "2020 Alabama",
+   "winner_points": 30,
+   "why": "Alabama's edge in defense and experience seals the title.",
+   "loser_points": 27
+  },
+  "how_sure": 65,
+  "champion": "2020 Alabama"
+ },
+ "input_tokens": 2451,
+ "output_tokens": 1376,
+ "usd": 0.0052,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 1383,
+   "input_tokens": 2451
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 128
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 3827,
+  "output_tokens": 1376,
+  "cost_in_usd_ticks": 129660000,
+  "input_tokens": 2451,
+  "output_tokens_details": {
+   "reasoning_tokens": 1135
+  }
+ },
+ "seconds": 19.6
+}

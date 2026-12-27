@@ -1,0 +1,214 @@
+{
+ "round": "own",
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 1,
+ "prompt": "Below are a scoring rulebook and a list of college football mascots. Score every mascot using only this rulebook, exactly as written. Judge the mascot, not the team.\nReply with ONE JSON object and nothing else. \"scores\" holds the four category scores (whole numbers, 0 to 10) in the rulebook's order:\n{\"scores\": [{\"id\": \"...\", \"scores\": [a, b, c, d], \"why\": \"<at most 15 words>\"}, ... one entry for every id on the list, dumbest first], \"number_one_case\": \"<two sentences>\", \"case_against\": \"<one sentence: the best argument against your number one>\"}\n\nRULEBOOK\n1. Literal Absurdity: How nonsensical or self-contradictory the mascot's concept is when taken at face value, such as an animal or object that could not logically perform the role it is given.\n   0-3: The concept is coherent and plausible; a reasonable person would find the idea sensible, like a creature that naturally fits its role.\n   4-6: The concept has some oddity or mismatch, such as an unusual animal or object whose connection to the school is strained but still makes a kind of sense.\n   7-10: The concept is plainly contradictory or incoherent, such as a thing that cannot exist, cannot do what it is supposed to do, or is defined in ways that cancel themselves out.\n2. Strategic Incoherence: How poorly the mascot's identity would serve its purpose of representing and rallying the school, including confusion about what it is, what it stands for, or how it would be portrayed.\n   0-3: The mascot has a clear identity that is easy to portray and communicates strength, pride, or community without confusion.\n   4-6: The mascot communicates its identity but with awkwardness, such as a muddled symbol that requires explanation or a weak message.\n   7-10: The mascot has no coherent identity, sends a contradictory or self-defeating message, or would be almost impossible to portray or cheer for meaningfully.\n3. Self-Undermining Symbolism: The degree to which the mascot's imagery, traits, or implied history would embarrass, weaken, or work against the school it represents.\n   0-3: The imagery is neutral or flattering and gives no ammunition to rivals or critics.\n   4-6: The imagery invites light mockery or raises mild questions, such as a symbol that is merely unimpressive or slightly unflattering.\n   7-10: The imagery actively invites ridicule or humiliation, such as a symbol that makes the school look foolish, defeated, or absurd on its face.\n4. Lack of Intimidation Value: How little the mascot would project threat, dominance, or competitive menace to opponents, judged from the image it presents alone.\n   0-3: The mascot looks formidable, fierce, or commanding and would plausibly unsettle an opponent.\n   4-6: The mascot is neutral or mildly unthreatening, neither fearsome nor comical.\n   7-10: The mascot is harmless, silly, or pitiable in a way that would make opponents feel no concern at all.\n\nMASCOTS (id: team, nickname; mascot; description)\n[akron] Akron Zips; Zippy; A kangaroo. The nickname Zips comes from Zippers, a rubber overshoe once made in Akron.\n[indiana] Indiana Hoosiers; Hoosier the Bison; A bison. The mascot was dropped in the 1960s and has been brought back.\n[iowa_state] Iowa State Cyclones; Cy; A cardinal bird. The team is called the Cyclones.\n[ohio_state] Ohio State Buckeyes; Brutus Buckeye; A person with a buckeye nut for a head, wearing a striped shirt and a cap. The buckeye is Ohio's state tree.\n[purdue] Purdue Boilermakers; Purdue Pete; A railroad boilermaker with a hard plastic human head, a hard hat and a hammer.\n[stanford] Stanford Cardinal; The Stanford Tree; A tree with eyes and a mouth, a member of the marching band. The costume is redesigned by a new student. Stanford has no official mascot.\n[syracuse] Syracuse Orange; Otto the Orange; A round orange, the fruit, with a face, legs, arms and a blue hat.\n[toledo] Toledo Rockets; Rocky and Rocksy; A male and a female rocket character in padded suits, boots and rocket-shaped helmets with large visors.\n[tulane] Tulane Green Wave; Riptide; A pelican. The team is called the Green Wave.\n[virginia_tech] Virginia Tech Hokies; The HokieBird; A maroon and orange bird that developed from a turkey. Hokie began as a word in a school cheer.\n[wake_forest] Wake Forest Demon Deacons; The Demon Deacon; An elderly church deacon in a top hat, a bow tie and tails.\n[western_kentucky] Western Kentucky Hilltoppers; Big Red; A large, round red furry blob with a wide mouth and big eyes. It is not a specific animal.\n",
+ "prompt_sha256": "ee2bdc0c9094bbbc16d70329b020f10e50abe0f78d97bc985b26e3de2e530e19",
+ "rulebook_of": "claude-haiku-5-5",
+ "photos": 0,
+ "asks": [
+  {
+   "asked_at": "2026-12-23T19:46:12Z",
+   "problems": [],
+   "reply": "{\"scores\": [{\"id\": \"stanford\", \"scores\": [8, 8, 6, 7], \"why\": \"Tree with eyes in a band, redesigned yearly, with no official mascot at all.\"}, {\"id\": \"western_kentucky\", \"scores\": [8, 8, 6, 6], \"why\": \"A generic red blob that is not any animal, hard to portray or cheer for.\"}, {\"id\": \"wake_forest\", \"scores\": [7, 6, 6, 7], \"why\": \"An elderly top-hatted deacon as a 'Demon' is self-contradictory and harmless-looking.\"}, {\"id\": \"iowa_state\", \"scores\": [6, 5, 4, 6], \"why\": \"A cardinal bird has no logical link to Cyclones, and looks small and mild.\"}, {\"id\": \"syracuse\", \"scores\": [6, 3, 5, 7], \"why\": \"A walking fruit with a hat is silly, though the orange ties to the name.\"}, {\"id\": \"virginia_tech\", \"scores\": [6, 5, 6, 4], \"why\": \"A bird developed from a turkey invites mockery and needs explaining.\"}, {\"id\": \"purdue\", \"scores\": [6, 4, 4, 4], \"why\": \"A railroad worker with a hard plastic head is odd but workable.\"}, {\"id\": \"ohio_state\", \"scores\": [5, 3, 4, 5], \"why\": \"A person with a buckeye nut head is odd but has a clear identity.\"}, {\"id\": \"toledo\", \"scores\": [5, 3, 3, 5], \"why\": \"Rocket characters in padded suits are clear but a bit awkward to portray.\"}, {\"id\": \"tulane\", \"scores\": [4, 4, 3, 4], \"why\": \"A pelican has a loose tie to the Green Wave name and is mildly unthreatening.\"}, {\"id\": \"akron\", \"scores\": [4, 3, 2, 4], \"why\": \"A kangaroo for Zippers overshoes is a strained, puzzling connection.\"}, {\"id\": \"indiana\", \"scores\": [4, 2, 2, 2], \"why\": \"A bison is a strong, clear symbol with a minor brought-back history.\"}], \"number_one_case\": \"Stanford's Tree is a tree with eyes that is redesigned by a new student each year, and the school has no official mascot. That combination makes it nearly impossible to build a consistent identity or any real intimidation.\", \"case_against\": \"Western Kentucky's blob is equally identity-less and hard to portray, and it arguably scores just as badly on the rulebook's criteria.\"}",
+   "input_tokens": 1691,
+   "output_tokens": 2424,
+   "usd": 0.00138,
+   "raw_usage": {
+    "input_tokens": 1691,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2424,
+    "output_tokens_details": {
+     "thinking_tokens": 1596
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "seconds": 10.7
+  }
+ ],
+ "parsed": {
+  "scores": [
+   {
+    "id": "stanford",
+    "scores": [
+     8,
+     8,
+     6,
+     7
+    ],
+    "why": "Tree with eyes in a band, redesigned yearly, with no official mascot at all."
+   },
+   {
+    "id": "western_kentucky",
+    "scores": [
+     8,
+     8,
+     6,
+     6
+    ],
+    "why": "A generic red blob that is not any animal, hard to portray or cheer for."
+   },
+   {
+    "id": "wake_forest",
+    "scores": [
+     7,
+     6,
+     6,
+     7
+    ],
+    "why": "An elderly top-hatted deacon as a 'Demon' is self-contradictory and harmless-looking."
+   },
+   {
+    "id": "iowa_state",
+    "scores": [
+     6,
+     5,
+     4,
+     6
+    ],
+    "why": "A cardinal bird has no logical link to Cyclones, and looks small and mild."
+   },
+   {
+    "id": "syracuse",
+    "scores": [
+     6,
+     3,
+     5,
+     7
+    ],
+    "why": "A walking fruit with a hat is silly, though the orange ties to the name."
+   },
+   {
+    "id": "virginia_tech",
+    "scores": [
+     6,
+     5,
+     6,
+     4
+    ],
+    "why": "A bird developed from a turkey invites mockery and needs explaining."
+   },
+   {
+    "id": "purdue",
+    "scores": [
+     6,
+     4,
+     4,
+     4
+    ],
+    "why": "A railroad worker with a hard plastic head is odd but workable."
+   },
+   {
+    "id": "ohio_state",
+    "scores": [
+     5,
+     3,
+     4,
+     5
+    ],
+    "why": "A person with a buckeye nut head is odd but has a clear identity."
+   },
+   {
+    "id": "toledo",
+    "scores": [
+     5,
+     3,
+     3,
+     5
+    ],
+    "why": "Rocket characters in padded suits are clear but a bit awkward to portray."
+   },
+   {
+    "id": "tulane",
+    "scores": [
+     4,
+     4,
+     3,
+     4
+    ],
+    "why": "A pelican has a loose tie to the Green Wave name and is mildly unthreatening."
+   },
+   {
+    "id": "akron",
+    "scores": [
+     4,
+     3,
+     2,
+     4
+    ],
+    "why": "A kangaroo for Zippers overshoes is a strained, puzzling connection."
+   },
+   {
+    "id": "indiana",
+    "scores": [
+     4,
+     2,
+     2,
+     2
+    ],
+    "why": "A bison is a strong, clear symbol with a minor brought-back history."
+   }
+  ],
+  "number_one_case": "Stanford's Tree is a tree with eyes that is redesigned by a new student each year, and the school has no official mascot. That combination makes it nearly impossible to build a consistent identity or any real intimidation.",
+  "case_against": "Western Kentucky's blob is equally identity-less and hard to portray, and it arguably scores just as badly on the rulebook's criteria."
+ },
+ "valid": true,
+ "ranking": [
+  [
+   "stanford",
+   29
+  ],
+  [
+   "western_kentucky",
+   28
+  ],
+  [
+   "wake_forest",
+   26
+  ],
+  [
+   "iowa_state",
+   21
+  ],
+  [
+   "syracuse",
+   21
+  ],
+  [
+   "virginia_tech",
+   21
+  ],
+  [
+   "purdue",
+   18
+  ],
+  [
+   "ohio_state",
+   17
+  ],
+  [
+   "toledo",
+   16
+  ],
+  [
+   "tulane",
+   15
+  ],
+  [
+   "akron",
+   13
+  ],
+  [
+   "indiana",
+   10
+  ]
+ ]
+}
