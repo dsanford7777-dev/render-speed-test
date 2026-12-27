@@ -39,3 +39,9 @@ export const gumTex = () => ctex("bcGum", 768, 300, (g) => {
   g.fillStyle = "#ffffff"; g.fillRect(340, 66, 380, 170); g.fillStyle = "#141018";
   for (const [x, w] of BARS) g.fillRect(350 + x * 0.95, 80, w * 0.9, 142);
 });
+/** the chewing-gum pack's face: yellow wrapper, a red band at the torn end, a white patch with the code (no brand, no lettering) */
+export const packTex = () => ctex("bcPack", 768, 292, (g) => {
+  g.fillStyle = "#f4c62c"; g.fillRect(0, 0, 768, 292); g.fillStyle = "#e0432e"; g.beginPath(); g.moveTo(34, 0); g.lineTo(150, 0); g.lineTo(100, 292); g.lineTo(0, 292); g.lineTo(0, 0); g.fill();
+  g.fillStyle = "#ffffff"; g.fillRect(186, 40, 412, 212); g.fillStyle = "#141018";
+  for (const [x, w] of BARS) g.fillRect(198 + x, 60, w * 0.92, 172);
+});

@@ -98,8 +98,8 @@ const kneeler = (h: V3, expr: Expr): { q: Person3; sh: V3; knees: Fg } => {
 
 /** captions sit under the grooves while the first picture plays, so they are never on the hand */
 export const HOOK_END = W(0, "by");
-/** and under the marks he looks down at, in the "look" shot */
-export const LOW_CAPS: [number, number] = [W(3, "Then"), W(3, "stretch")];
+/** and under the marks he looks down at ("look"), and under the desk-sized machine (lab and store) and the pack of gum */
+export const LOW_CAPS: [number, number][] = [[W(3, "Then"), W(3, "stretch")], [W(9, "Their"), W(9, "with")], [W(13, "reportedly"), W(14, "Twenty")], [W(10, "It"), W(10, "patent")]];
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // frame 0: Joe on his knees, four fingers in the sand pulling toward himself, four lines (wide and narrow) behind them
@@ -202,12 +202,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return room(60, { focus: c, cam: mv(rcam(60, 1.55, -2.1, 1.12, 42), rcam(60, 1.53, -1.95, 1.12, 42), u01(s, f)),
       fg: [{ kind: "disc", p: c, roll: r }, { kind: "arrow", p: add(c, 0, 0, -0.03), roll: r }, { kind: "table", p: Rm(60, 0, 0.2), w: 13 }, { kind: "diploma", p: add(c, 0, -0.34, -0.05), s: 0.01 }],
       subjects: [["the bull's-eye", c, 0.1]] }, "shop"); },
-  // Their test machine was as big as a desk: Joe and Silver either side of it
-  machine: (s, f) => { const u = u01(s, f), Ma = Rm(40, 0, 0.45), J = Rm(40 + 0.62, 0, 1.3), Si = Rm(40 - 0.62, 0, 1.0);
-    return room(40, { focus: add(Ma, 0, 0.8, 0), cam: mv(cm(Rm(40 + 0.7, 2.2, -3.7), Rm(40, 0.9, 0.6), 44), cm(Rm(40 + 0.35, 2.15, -3.55), Rm(40, 0.9, 0.6), 44), u),
-      people: [P("joe", J, "smile", -0.4, { heading: PI + 0.3 }), P("silver", Si, "set", 0.4, { heading: PI - 0.3 })],
+  // Their test machine was as big as a desk: a cabinet that size on the floor, Joe and Silver a hand on each end
+  machine: (s, f) => { const u = u01(s, f), Ma = Rm(40, 0, 0.45), J = Rm(40 + 0.845, 0, 0.35), Si = Rm(40 - 0.845, 0, 0.35);
+    const hj = add(Ma, 0.57, 0.9, -0.12), hs = add(Ma, -0.57, 0.9, -0.12);
+    return room(40, { focus: add(Ma, 0, 0.8, 0), cam: mv(cm(Rm(40 - 0.18, 2.48, -5.8), Rm(40 - 0.18, 1.12, 0.45), 44), cm(Rm(40 - 0.18, 2.42, -5.6), Rm(40 - 0.18, 1.12, 0.45), 44), u),
+      people: [P("joe", J, "smile", -0.4, { heading: PI + 0.3, hw: [hj] }), P("silver", Si, "smile", 0.4, { heading: PI - 0.3, hw: [hs] })], grips: [hj, hs],
       fg: [{ kind: "machine", p: Ma }],
-      subjects: [["the machine", add(Ma, 0, 0.9, -0.2), 0.3], ["Joe", head(J), 0.25], ["Silver", head(Si), 0.25]] }, "lab"); },
+      subjects: [["the machine", add(Ma, 0.29, 1.05, -0.14), 0.3], ["Joe", head(J), 0.25], ["Silver", head(Si), 0.25]] }, "lab"); },
   // with a blazing 500-watt bulb: the bulb, lit, and Silver squinting from it
   bulb: (s, f) => { const u = u01(s, f), l = Rm(40 - 0.28, 0.78, 0.15), Si = Rm(40 + 0.36, 0, 0.75);
     return room(40, { focus: add(l, 0, 0.6, 0), cam: mv(rcam(40, 1.55, -2.45, 1.2, 42), rcam(40, 1.55, -2.2, 1.2, 42), u),
@@ -215,11 +216,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       fg: [{ kind: "lamp500", p: l, w: (f % 8) }, { kind: "table", p: Rm(40, 0, 0.18), w: 15 }],
       subjects: [["the bulb", add(l, 0, 0.62, 0), 0.25], ["Silver", head(Si), 0.25]] }, "lab"); },
   // It was too early for stores: the grocer looks at the big contraption on his shop floor and shakes his head
-  stores: (s, f) => { const u = u01(s, f), Ma = Mk(20 - 0.35, 0, 0.6), Bo = Mk(20 + 0.8, 0, 0.6);
-    return { light: "shop", set: "market", dof: 0.004, focus: head(Bo), cam: mv(cm(Mk(20 + 0.05, 2.0, -3.7), Mk(20 + 0.05, 0.98, 0.6), 44), cm(Mk(20 + 0.05, 1.95, -3.45), Mk(20 + 0.05, 0.98, 0.6), 44), u),
+  stores: (s, f) => { const u = u01(s, f), Ma = Mk(20 - 0.2, 0, 0.6), Bo = Mk(20 + 0.86, 0, 0.6);
+    return { light: "shop", set: "market", dof: 0.004, focus: head(Bo), cam: mv(cm(Mk(20 - 0.04, 2.15, -4.55), Mk(20 - 0.04, 1.1, 0.6), 44), cm(Mk(20 - 0.04, 2.1, -4.35), Mk(20 - 0.04, 1.1, 0.6), 44), u),
       people: [P("boss", Bo, "sad", -0.6 + 0.3 * Math.sin((f - s.a) * 0.35), { heading: PI + 0.5 })],
-      fg: [{ kind: "machine", p: Ma, s: 0.82 }],
-      subjects: [["the grocer", head(Bo), 0.25], ["the machine", add(Ma, 0, 0.8, -0.2), 0.3]] }; },
+      fg: [{ kind: "machine", p: Ma }],
+      subjects: [["the grocer", head(Bo), 0.25], ["the machine", add(Ma, 0.29, 1.05, -0.14), 0.3]] }; },
   // they sold the patent for $15,000, all they ever made: the buyer hands Joe the cheque
   sale: (s, f) => { const u = u01(s, f), J = Rm(60 + 0.48, 0, 0.6), Bu = Rm(60 - 0.39, 0, 0.6), c = Rm(60, 1.05, 0.3);
     const hj = add(c, 0.22, 0, 0), hb = add(c, -0.22, 0, 0), sad = f >= wordAt(10, "all");
@@ -245,19 +246,20 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const g = add(sc, -0.14 + 0.3 * smooth(u * 1.4), 0.22, 0), hw = [add(g, -0.11, 0, 0)];
     return { light: "shop", set: "market", dof: 0.004, focus: head(Ca), cam: mv(cm(Mk(0.05, 2.0, -3.5), Mk(0.03, 1.13, 0.6), 46), cm(Mk(0.0, 1.95, -3.25), Mk(0.0, 1.13, 0.6), 46), u),
       people: [P("cashier", Ca, "smile", 0.3, { heading: PI - 0.2, hw }), P("shopper", Sh, "smile", -0.5, { heading: PI + 0.5 })], grips: hw,
-      fg: [{ kind: "counter", p: C, w: 20 }, { kind: "scanner", p: sc }, { kind: "gum", p: g, w: 22 }, { kind: "register", p: add(C, 0.3, 0.92, 0.05) }, { kind: "bag", p: add(C, 0.78, 0.92, 0) }], crop: ["the counter"],
+      fg: [{ kind: "counter", p: C, w: 20 }, { kind: "scanner", p: sc }, { kind: "pack", p: g, w: 22 }, { kind: "register", p: add(C, 0.3, 0.92, 0.05) }, { kind: "bag", p: add(C, 0.78, 0.92, 0) }], crop: ["the counter"],
       subjects: [["the cashier", head(Ca), 0.25], ["the pack", g, 0.1]] }; },
   // the first product with that new code: close on the pack crossing the red light
-  first: (s, f) => { const u = u01(s, f), C = Mk(0, 0, 0.35), sc = add(C, -0.3, 0.92, -0.05), g = add(sc, -0.22 + 0.36 * smooth(u), 0.2, -0.02);
-    return { light: "shop", set: "market", dof: 0.014, focus: g, cam: cm(add(sc, 0.0, 0.62, -1.15), add(sc, 0, 0.1, 0), 40),
-      fg: [{ kind: "counter", p: C, w: 20 }, { kind: "scanner", p: sc }, { kind: "gum", p: g, w: 26 }, { kind: "beam", p: add(g, 0, 0.0, -0.025), roll: PI / 2, s: 0.3 }], crop: ["the counter"],
+  first: (s, f) => { const u = u01(s, f), C = Mk(0, 0, 0.35), sc = add(C, -0.3, 0.92, -0.05), g = add(sc, -0.047 + 0.047 * smooth(u), 0.092, -0.02);
+    return { light: "shop", set: "market", dof: 0.014, focus: g, cam: cm(add(sc, -0.02, 0.62, -1.15), add(sc, -0.02, 0.07, 0), 40),
+      fg: [{ kind: "counter", p: C, w: 20 }, { kind: "scanner", p: sc }, { kind: "pack", p: g, w: 22 }, { kind: "pinchArm", p: add(g, -0.11, 0, 0) }, { kind: "beam", p: add(g, -0.005, 0.0, -0.022), roll: PI / 2, s: 0.27 }], crop: ["the counter"],
       subjects: [["the pack", g, 0.1]] }; },
   // reportedly, a pack of gum: the shopper holds it up
-  gum: (s, f) => { const u = u01(s, f), Sh = Mk(0.1, 0, 0.6), g = add(Sh, -0.34, 1.16, -0.3), hw = [add(g, -0.12, -0.08, 0)];
-    return { light: "shop", set: "market", dof: 0.01, focus: g, cam: mv(cm(Mk(0, 1.5, -1.85), Mk(0, 1.13, 0.6), 42), cm(Mk(0, 1.48, -1.65), Mk(0, 1.13, 0.6), 42), u),
-      people: [P("shopper", Sh, "grin", -0.3, { heading: PI, hw })], grips: hw,
-      fg: [{ kind: "gum", p: g, w: 40 }],
-      subjects: [["the pack of gum", g, 0.1], ["the shopper", head(Sh), 0.25]] }; },
+  gum: (s, f) => { const u = u01(s, f), Sh = Mk(0.08, 0, 0.6), g = add(Sh, -0.025, 1.085, -0.3), end = add(g, -0.11, 0, 0), wrist = add(end, -0.105, -0.042, 0), sh = add(Sh, -0.155, 1.135, -0.01), el = add(Sh, -0.212, 0.915, -0.17);
+    // his drawn arm on that side folds in behind the pack (a short drawn reach doubles back on itself) and the 3D sleeve, shoulder to elbow to wrist, lies over it
+    return { light: "shop", set: "market", dof: 0.01, focus: g, closeup: true, cam: mv(cm(Mk(0.042, 1.39, -1.36), Mk(0.042, 1.23, 0.6), 40), cm(Mk(0.042, 1.38, -1.27), Mk(0.042, 1.23, 0.6), 40), u),
+      people: [P("shopper", Sh, "grin", -0.3, { heading: PI, hw: [add(g, -0.035, -0.012, 0)] })],
+      fg: [{ kind: "pack", p: g, w: 22 }, { kind: "pinch", p: end }, { kind: "redarm", p: sh, to: el }, { kind: "redarm", p: el, to: wrist }, { kind: "redjoint", p: sh }, { kind: "redjoint", p: el }],
+      subjects: [["the shopper", head(Sh), 0.25]] }; },   // the pack sits above the lowered captions (LOW_CAPS)
   // Twenty-five years after four fingers in the sand: the hand and its four lines again, seen from above
   back: (s, f) => { const u = u01(s, f), h = Bc(0, 0, 0.12 * smooth(u)), sh = add(h, 0.1, 0.6, 0.9);
     return { light: "day", set: "beach", flatSun: true, dof: 0.002, focus: h, cam: mv(beachCam([-0.55, 2.0, -1.25], [0, 0.0, -0.08], 40), beachCam([-0.4, 1.85, -1.1], [0, 0.0, -0.08], 40), u),
@@ -274,7 +276,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
  *  aim up or down, z widens the lens */
 const TRIM: Record<string, { dx?: number; dy?: number; z?: number; like?: string[] }> = {
   sweep: { dx: 0.14, z: 1.14 }, circle: { z: 1.16, dy: 0.11 }, boss: { dx: 0.12, z: 1.06 }, queue: { dx: 0.24, z: 1.09 }, patent: { z: 1.1, dx: 0.07 },
-  machine: { dx: 0.12, z: 1.04 }, stores: { z: 1.1 }, sale: { z: 1.13, dx: 0.08 }, quit: { dy: -0.14 }, gum: { z: 1.04 }, bulb: { dy: 0.09, z: 1.04 },
+  stores: { z: 1.1 }, sale: { z: 1.13, dx: 0.08 }, quit: { dy: -0.14 }, bulb: { dy: 0.09, z: 1.04 },
 };
 const trim = (st: St3, g: string): St3 => { const t = TRIM[g]; if (!t) return st; const c = st.cam, r = camRight(c), dx = t.dx ?? 0;
   const pos = add(c.pos, r[0] * dx, 0, r[2] * dx), look = add(c.look, r[0] * dx, t.dy ?? 0, r[2] * dx);
