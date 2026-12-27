@@ -70,6 +70,7 @@ import { Norad, NORAD_FRAMES } from "./videos/norad/Norad";
 import { Tybee, TYBEE_FRAMES } from "./videos/tybee/Tybee";
 import { Eastwood, EASTWOOD_FRAMES } from "./videos/eastwood/Eastwood";
 import { Bathtub, BATHTUB_FRAMES } from "./videos/bathtub/Bathtub";
+import { Chariot, CHARIOT_FRAMES } from "./videos/chariot/Chariot";
 import { Blimp, BLIMP_FRAMES } from "./videos/blimp/Blimp";
 import { OldMan, OLDMAN_FRAMES } from "./videos/oldman/OldMan";
 import { Cfp, CFP_FRAMES } from "./videos/cfp/Cfp";
@@ -215,6 +216,7 @@ const NoradPadded = padded(Norad);
 const TybeePadded = padded(Tybee);
 const EastwoodPadded = padded(Eastwood);
 const BathtubPadded = padded(Bathtub);
+const ChariotPadded = padded(Chariot);
 const BlimpPadded = padded(Blimp);
 const OldManPadded = padded(OldMan);
 const CfpPadded = padded(Cfp);
@@ -422,6 +424,8 @@ export const Root: React.FC = () => (<>
   <Composition id="EastwoodPadded" component={EastwoodPadded} durationInFrames={EASTWOOD_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Bathtub" component={Bathtub} durationInFrames={BATHTUB_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="BathtubPadded" component={BathtubPadded} durationInFrames={BATHTUB_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Chariot" component={Chariot} durationInFrames={CHARIOT_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ChariotPadded" component={ChariotPadded} durationInFrames={CHARIOT_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Blimp" component={Blimp} durationInFrames={BLIMP_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="BlimpPadded" component={BlimpPadded} durationInFrames={BLIMP_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="OldMan" component={OldMan} durationInFrames={OLDMAN_FRAMES} fps={30} width={1080} height={1920} />
