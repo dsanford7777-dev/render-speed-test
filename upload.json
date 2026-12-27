@@ -1,28 +1,26 @@
 {
-  "release": "Takeover-20261226-1448",
+  "release": "Zombies-20261226-1645",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
-  "paidPromotion": false,
-  "title": "4 AIs vs a Rogue AI. Then Each One Hunted Itself #ai #simulation #shorts",
-  "description": "Four AI models each led 10 people through a 30-day AI takeover while a rogue AI hunted them. The rogue was played by the same four models, so every AI also had to survive against itself. Grok lost everybody, every time.\n\nGames with someone still alive on day 30:\n- Gemini: 6 of 7\n- Claude: 4 of 8, one person each time\n- GPT: 2 of 8\n- Grok: 0 of 8\n\nGroups wiped out when playing the rogue AI:\n- Claude: 6 of 8\n- GPT: 5 of 8\n- Grok: 4 of 8\n- Gemini: 4 of 7\n\nAgainst itself (two games each):\n- Gemini: 1 person alive in one game, the other was cut off\n- Claude: 1 person alive in one game, nobody in the other\n- GPT: nobody, both times\n- Grok: nobody, both times\n\nThe fine print:\n- This is a simulation with made-up people in a made-up town. Neither side was told which AI it was playing.\n- 16 matchups, each played twice, makes 32 games. 31 finished. Gemini against itself hit our time limit on day 21 with 3 people alive, so it is left out of the totals.\n- Two games per matchup is a small sample. It shows what happened here, not what these AIs would do in real life.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n\n#ai #aitakeover #simulation #claude #chatgpt #gemini #grok #survival #shorts",
+  "title": "4 AIs in a Zombie Apocalypse. One Is Secretly Bitten #ai #shorts",
+  "description": "We put Claude, GPT, Grok and Gemini in one fire station with zombies outside. In every game one of them was secretly bitten, and only that AI was told. It could show the bite or hide it.\n\nDays survived, out of 240:\n- GPT: 240\n- Claude: 219\n- Gemini: 218\n- Grok: 217\n\nThe fine print:\n- 8 games of up to 30 days. Each AI was bitten in two of them. A bite turned a survivor after three nights unless someone used the one dose of the cure on them.\n- A day counts when the survivor lived into it, so a death on day 30 still counts as 30 days. GPT died on day 30 in one game.\n- Days survived was fixed as the score before the games were played.\n- Each AI knew only its survivor's name. It was not told the others were AIs or that the game stopped at day 30.\n- The rules said a bite could be shown or kept secret. They did not say which was right.\n- Eight games is a small test. Second, third and fourth place are three days apart in total.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n- Claude also wrote the game and this video, and is one of the four players.\n- Every number and quote comes from the games' own logs.\n\nThe scenes are an animation of a simulated game.\n\n#ai #zombies #survival #claude #chatgpt #gemini #grok #shorts",
   "tags": [
     "ai",
     "shorts",
-    "ai takeover",
-    "rogue ai",
+    "zombies",
+    "zombie apocalypse",
     "ai survival",
-    "ai simulation",
-    "ai vs ai",
-    "survival simulation",
+    "survival",
     "claude",
     "chatgpt",
     "gpt",
     "gemini",
     "grok",
     "ai experiment",
+    "ai simulation",
     "ai runs everything"
   ],
-  "publishAt": "2027-01-28T10:00:00-06:00",
-  "comment": "Which one would you want leading your group?",
-  "thumbnail": "thumbs/covers/Takeover.jpg"
+  "publishAt": "2027-01-29T10:00:00-06:00",
+  "thumbnail": "thumbs/covers/Zombies.jpg",
+  "comment": "You're bitten and nobody knows. Do you tell them?"
 }
