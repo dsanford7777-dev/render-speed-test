@@ -112,6 +112,7 @@ import { Draft, DRAFT_FRAMES } from "./videos/draft/Draft";
 import { DraftGrok, DRAFTGROK_FRAMES } from "./videos/draftgrok/DraftGrok";
 import { DraftPunt, DRAFTPUNT_FRAMES } from "./videos/draftpunt/DraftPunt";
 import { Hunger, HUNGER_FRAMES } from "./videos/hunger/Hunger";
+import { Takeover, TAKEOVER_FRAMES } from "./videos/takeover/Takeover";
 import { HungerGrocer, HUNGER_GROCER_FRAMES } from "./videos/hungergrocer/HungerGrocer";
 import { HungerGus, HUNGER_GUS_FRAMES } from "./videos/hungergus/HungerGus";
 import { Country, COUNTRY_FRAMES } from "./videos/country/Country";
@@ -138,6 +139,7 @@ const DraftPadded = padded(Draft);
 const DraftGrokPadded = padded(DraftGrok);
 const DraftPuntPadded = padded(DraftPunt);
 const HungerPadded = padded(Hunger);
+const TakeoverPadded = padded(Takeover);
 const HungerGrocerPadded = padded(HungerGrocer);
 const HungerGusPadded = padded(HungerGus);
 const KitTestPadded = padded(KitTest);
@@ -538,6 +540,8 @@ export const Root: React.FC = () => (<>
   <Composition id="DraftPuntPadded" component={DraftPuntPadded} durationInFrames={DRAFTPUNT_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Hunger" component={Hunger} durationInFrames={HUNGER_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="HungerPadded" component={HungerPadded} durationInFrames={HUNGER_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Takeover" component={Takeover} durationInFrames={TAKEOVER_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="TakeoverPadded" component={TakeoverPadded} durationInFrames={TAKEOVER_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="HungerGrocer" component={HungerGrocer} durationInFrames={HUNGER_GROCER_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="HungerGrocerPadded" component={HungerGrocerPadded} durationInFrames={HUNGER_GROCER_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="HungerGus" component={HungerGus} durationInFrames={HUNGER_GUS_FRAMES} fps={30} width={1080} height={1920} />
