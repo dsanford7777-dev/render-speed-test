@@ -7,11 +7,17 @@ export const courseTex = () => ctex("mnCourse", 512, 512, (g, r) => {
   for (let row = 0; row < 16; row++) { const y = row * 32; for (let x = row % 2 ? -40 : 0; x < 512; x += 80) { g.fillStyle = `rgba(${r() < 0.5 ? "150,140,120" : "255,255,255"},${0.05 + r() * 0.12})`; g.fillRect(x, y, 80, 32); g.fillStyle = "rgba(120,110,96,0.35)"; g.fillRect(x, y, 2, 32); }
     g.fillStyle = "rgba(120,110,96,0.45)"; g.fillRect(0, y, 512, 2); }
 });
-/** the brownish Massachusetts blocks: streaked */
+/** a Massachusetts block's face: speckled stone with a few soft brown streaks and worn edges (no straight lines: any line
+ *  reads as a plank seam, contact review 1). White-based, so a material colour tints it. */
 export const streakTex = () => ctex("mnStreak", 512, 512, (g, r) => {
-  g.fillStyle = "#f4ece0"; g.fillRect(0, 0, 512, 512);
-  for (let k = 0; k < 120; k++) { g.fillStyle = `rgba(${r() < 0.7 ? "120,76,40" : "255,245,225"},${0.12 + r() * 0.25})`; g.fillRect(r() * 512, r() * 512, 30 + r() * 140, 3 + r() * 9); }
-  for (let y = 0; y < 512; y += 128) { g.fillStyle = "rgba(90,60,40,0.6)"; g.fillRect(0, y, 512, 5); }
+  g.fillStyle = "#f4f0e8"; g.fillRect(0, 0, 512, 512);
+  for (let k = 0; k < 2600; k++) { g.fillStyle = `rgba(${r() < 0.55 ? "110,100,86" : "255,252,244"},${0.1 + r() * 0.28})`; g.beginPath(); g.arc(r() * 512, r() * 512, 1 + r() * 4, 0, 7); g.fill(); }
+  g.lineCap = "round"; g.lineJoin = "round";
+  for (let k = 0; k < 4; k++) { // each streak: a wandering slanted vein, a wide faint pass under a narrow darker one
+    const pts: [number, number][] = [[40 + k * 125 + r() * 60, -20]];
+    for (let i = 1; i <= 9; i++) pts.push([pts[i - 1][0] + 8 + (r() - 0.5) * 30, -20 + i * 62]);
+    for (const [w, al] of [[64, 0.1], [34, 0.14], [12, 0.24]]) { g.strokeStyle = `rgba(128,82,44,${al})`; g.lineWidth = w * (0.6 + 0.7 * ((k * 3) % 5) / 4); g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); } }
+  for (const [w, al] of [[34, 0.1], [14, 0.18]]) { g.strokeStyle = `rgba(80,70,58,${al})`; g.lineWidth = w; g.strokeRect(0, 0, 512, 512); }
 });
 /** a veined marble block face with a carved border */
 export const veinTex = () => ctex("mnVein", 512, 320, (g, r) => {
