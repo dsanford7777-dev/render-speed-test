@@ -1,5 +1,6 @@
-// The Plymouth world: three sets (psets.ts), only the one in shot is switched on: the shore with the Rock (and the 1867 canopy
-// round it from 1880), the town (square and liberty pole, Pilgrim Hall, the Harlow house's doorstep), and one plain room.
+// The Chariot world: three sets (csets.ts), only the one in shot is switched on: Tournament Park (the football field in the
+// dirt oval, the 1902 bleachers or the chariot years' grandstand, crowds painted on the rows), a Pasadena street, a snowy street.
+// Horses (hayes/horse.ts) pull the chariots; the ostrich, elephant and camel are cprops.ts animals with running legs.
 // Look: character look B (bridge/toon.ts) and the background rules: sets carry no ink line, every light has a source.
 // People are flat cards with contact shadows only (no card shadows: seen edge-on they read as ruled lines or ghost figures).
 import * as THREE from "three";
@@ -10,11 +11,11 @@ import { TONE, CHAR, untone } from "../bridge/shade";
 import { NOINK } from "../bridge/ink";
 import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
-import { V3, FPS, SUN, groundY, SetKey, WATER_Y } from "./place";
-import { buildShore, buildTown, buildRoom, ShoreSet, TownSet, RoomSet, WATERU } from "./psets";
-import { bookTex, planTex } from "./ppaint";
+import { V3, FPS, SUN, groundY, SetKey } from "./place";
+import { buildPark, buildStreet, buildSnow, ParkSet, StreetSet, SnowSet } from "./csets";
+import { Horse, COATS } from "../hayes/horse";
 import { letterTex } from "./spaint";
-import { buildPProp, isPKind } from "./pprops";
+import { buildCProp, isCKind, poseProp } from "./cprops";
 import type { St3, CardKind, Person3, Light } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
@@ -28,12 +29,12 @@ const ROOMP = (sky: string, lit: [number, number, number] = [1.1, 1.06, 0.98]): 
 const SNOW: LightPreset = { ...D, fogNear: 220, fogFar: 1400, lit: [1.24, 1.2, 1.14], shade: [0.56, 0.58, 0.66], lift: [0.07, 0.075, 0.09], charTint: [1.02, 0.99, 0.95], sideTint: [0.9, 0.9, 0.95], hemiI: 0.78, sunI: 2.0, sunCol: "#fff0dc", sky: "#b0c6da", ground: "#c8ccd4", fog: "#dfe4ea" };
 const GREY: LightPreset = { ...SNOW, lit: [1.18, 1.14, 1.08], shade: [0.52, 0.53, 0.58], sky: "#a8bccc", ground: "#9a8a6a", fog: "#d0d8de", hemiI: 0.76, sunI: 1.8 };
 const LP: Record<Light, LightPreset> = {
-  shore: { ...SNOW, ground: "#b8a47e", fog: "#d8e0e6", fogNear: 300, fogFar: 2600 }, shoreG: { ...GREY, fogNear: 300, fogFar: 2600 }, town: { ...SNOW, ground: "#8a8458" }, study: ROOMP("#e8dcc0", [1.12, 1.06, 0.96]),
+  park: { ...SNOW, ground: "#8a8458", fog: "#dfe6ec", fogNear: 300, fogFar: 2600 }, street: { ...SNOW, ground: "#8a8458", fog: "#dfe6ec", fogNear: 300, fogFar: 2600 }, snow: { ...GREY, sky: "#b8c2cc", ground: "#c8ccd0", fog: "#d8dce0", fogNear: 200, fogFar: 1400 },
 };
 const LK: WorldLook = LOOK.day;
-const BG: Record<Light, string> = { shore: "#d8e0e6", shoreG: "#d0d8de", town: "#dfe4ea", study: "#2a2420" };
-const SETOF: Record<Light, SetKey> = { shore: "shore", shoreG: "shore", town: "town", study: "room" };
-const LAMPLIT = (l: Light) => SETOF[l] === "room";
+const BG: Record<Light, string> = { park: "#dfe6ec", street: "#dfe6ec", snow: "#d8dce0" };
+const SETOF: Record<Light, SetKey> = { park: "park", street: "street", snow: "snow" };
+const LAMPLIT = (_l: Light) => false;
 
 // ---------------- cast ----------------
 type Who = { o: Outfit; seed: number; key: string };
@@ -42,42 +43,44 @@ const H = (o: Partial<Outfit>) => ({ noParting: true, hairTop: 0.15, browY: 15, 
 const FED = (cap: string) => ({ hat: "fedora", cap, hatLevel: true, browUnderBrim: true });
 const TRI = (cap: string) => ({ hat: "roundhat", cap, hatLevel: true, browUnderBrim: true });
 export const OUT: Record<string, Who> = {
-  // a Pilgrim (1620, the legend): a dark doublet, a wide white falling collar, a capotain (a dark steeple-crowned hat with a flat brim and a buckle band), dark brown hair
-  pilgrim: who({ jacket: "#2a2a30", pants: "#2e2c30", boots: "#141418", hat: "capotain", cap: "#1e1c20", band: "#16141a", buckle: "#d8b04a", hatLevel: true, browUnderBrim: true, fallingCollar: "#f4f0e6", skin: "#eec4a0", hair: "#4a3020", buttons: "#2a2a30", sleeve: "#2a2a30" } as Outfit, 9101, "pilgrim"),
-  // William Bradford at his desk: a dark brown doublet, a white collar, bare dark hair, a brown moustache
-  bradford: who(H({ jacket: "#4a3424", pants: "#3a2a1e", boots: "#1e1812", hat: "hair", hair: "#3a2618", browCol: "#3a2618", moustache: "#3a2618", skin: "#eec4a0", buttons: "#4a3424", sleeve: "#4a3424", shirt: "#f4f0e6" }) as Outfit, 9102, "bradford"),
-  // Edward Winslow: a slate-green doublet, a white collar, bare chestnut hair, clean-shaven
-  winslow: who(H({ jacket: "#3e4e46", pants: "#2e3430", boots: "#141418", hat: "hair", hair: "#7a4a2a", browCol: "#5a3418", skin: "#f2cca8", buttons: "#3e4e46", sleeve: "#3e4e46", shirt: "#f4f0e6" }) as Outfit, 9103, "winslow"),
-  // townsmen of 1741: a brown coat and a black tricorn; a blue-grey coat and a brown tricorn
-  town1: who({ jacket: "#6a4a2e", pants: "#4a3a2a", boots: "#1e1812", ...TRI("#1e1a1a"), skin: "#eec4a0", hair: "#8e8a86", buttons: "#c8a040", sleeve: "#6a4a2e", shirt: "#f0ece2" } as Outfit, 9104, "town1"),
-  town2: who({ jacket: "#4a5a6a", pants: "#3a3e46", boots: "#1e1812", ...TRI("#3a2a1e"), skin: "#f0caa4", hair: "#4a3020", buttons: "#c8c8c8", sleeve: "#4a5a6a", shirt: "#f0ece2" } as Outfit, 9105, "town2"),
-  // Elder Thomas Faunce (in his nineties): a black coat, a white collar, a bald crown with thin grey wisps at the sides
-  faunce: who(H({ jacket: "#22222a", pants: "#22222a", boots: "#141418", hat: "wisps", hair: "#8e8a86", browCol: "#6a6662", skin: "#eec4a0", buttons: "#22222a", sleeve: "#22222a", shirt: "#f4f0e6" }) as Outfit, 9106, "faunce"),
-  // the two men who carry his chair: shirtsleeves, a waistcoat, a knitted cap; a tan coat, bare dark hair
-  bearer1: who({ jacket: "#e8e0cc", pants: "#5a5048", boots: "#1e1812", hat: "cap", cap: "#5a6040", skin: "#e8bc96", hair: "#3a2a1e", braces: "#6a4a2e", sleeve: "#e8e0cc", buttons: "#e8e0cc", shirt: "#e8e0cc" } as Outfit, 9107, "bearer1"),
-  bearer2: who(H({ jacket: "#a08a62", pants: "#4a4038", boots: "#1e1812", hat: "hair", hair: "#2a1e16", browCol: "#2a1e16", skin: "#f0caa4", buttons: "#a08a62", sleeve: "#a08a62", shirt: "#e8e2d4" }) as Outfit, 9108, "bearer2"),
-  // a townswoman listening (1741): a plum dress and a white cap
-  woman: who(H({ jacket: "#e8dcc0", pants: "#5a2e44", dress: "#5a2e44", boots: "#1e1812", hat: "bonnet", cap: "#efe8d8", hair: "#4a2e1e", browCol: "#3a2414", skin: "#f2cca8", buttons: "#c8bca0", shirt: "#e8dcc0", sleeve: "#e8dcc0" }) as Outfit, 9109, "woman"),
-  // the patriots of 1774: a rust coat and a black tricorn; a buff coat and a dark tricorn; a worker in shirtsleeves and a cap
-  pat1: who({ jacket: "#8a3a2a", pants: "#d8ccb0", boots: "#141418", ...TRI("#1e1a1a"), skin: "#eec4a0", hair: "#5a3a24", buttons: "#d8b04a", sleeve: "#8a3a2a", shirt: "#f0ece2" } as Outfit, 9110, "pat1"),
-  pat2: who({ jacket: "#b09a6a", pants: "#6a5a44", boots: "#1e1812", ...TRI("#2a2a2e"), skin: "#f0caa4", hair: "#2a1e16", buttons: "#8a6a3a", sleeve: "#b09a6a", shirt: "#f0ece2" } as Outfit, 9111, "pat2"),
-  pat3: who({ jacket: "#d8d0c0", pants: "#4a4038", boots: "#1e1812", hat: "cap", cap: "#4a3a5a", skin: "#e8bc96", hair: "#6a4a2a", braces: "#3a2a1e", sleeve: "#d8d0c0", buttons: "#d8d0c0", shirt: "#d8d0c0" } as Outfit, 9112, "pat3"),
-  // 1834: marchers in the procession: a navy coat and a black top hat; a bottle-green coat and a grey top hat
-  march1: who({ jacket: "#2e3a5a", pants: "#c8bea8", boots: "#141418", hat: "tophat", cap: "#1e1a1e", hatLevel: true, browUnderBrim: true, skin: "#eec4a0", hair: "#4a3020", buttons: "#d8b04a", sleeve: "#2e3a5a", shirt: "#f4f0e6", tie: "#1e1e26" } as Outfit, 9113, "march1"),
-  march2: who({ jacket: "#2e4a32", pants: "#5a5048", boots: "#141418", hat: "tophat", cap: "#7a7670", hatLevel: true, browUnderBrim: true, skin: "#f0caa4", hair: "#8a6a3a", buttons: "#2e4a32", sleeve: "#2e4a32", shirt: "#f4f0e6", tie: "#5a1e22" } as Outfit, 9114, "march2"),
-  // souvenir hunters: a man in a checked brown jacket and a brown broad hat; a woman in a blue dress and a straw bonnet
-  hunter: who({ jacket: "#8a6040", pants: "#4a4038", boots: "#1e1812", hat: "broad", cap: "#5a3a22", hatLevel: true, browUnderBrim: true, skin: "#e8bc96", hair: "#3a2a1e", plaid: "#5a3a22", buttons: "#8a6040", sleeve: "#8a6040", shirt: "#e8e2d4" } as Outfit, 9115, "hunter"),
-  lady: who(H({ jacket: "#efe8d8", pants: "#4a6a9a", dress: "#4a6a9a", boots: "#1e1812", hat: "bonnet", cap: "#d8c08a", hair: "#6a4a2a", browCol: "#4a3018", skin: "#f2cca8", buttons: "#c8bca0", shirt: "#efe8d8", sleeve: "#efe8d8" }) as Outfit, 9116, "lady"),
-  // the Harlow house: a woman of the house in a dark red skirt, a white kerchief and white sleeves, a white cap
-  harlow: who(H({ jacket: "#efe8d8", pants: "#7a2a2a", dress: "#7a2a2a", boots: "#1e1812", hat: "bonnet", cap: "#efe8d8", hair: "#4a2e1e", browCol: "#3a2414", skin: "#f2cca8", buttons: "#efe8d8", shirt: "#f4f0e6", sleeve: "#efe8d8" }) as Outfit, 9117, "harlow"),
-  // 1880: the stonecutter (shirtsleeves, braces, a grey cap) and a workman in a dark blue work jacket and a brown cap
-  carver: who({ jacket: "#e8e0cc", pants: "#4a4a52", boots: "#1e1e22", hat: "cap", cap: "#6a6a66", skin: "#e8bc96", hair: "#5a3a24", moustache: "#5a3a24", braces: "#5a3a22", sleeve: "#e8e0cc", buttons: "#e8e0cc", shirt: "#e8e0cc" } as Outfit, 9118, "carver"),
-  worker: who({ jacket: "#2e3e5a", pants: "#3a3630", boots: "#1e1812", hat: "cap", cap: "#6a4a2e", skin: "#f0caa4", hair: "#2a1e16", buttons: "#2e3e5a", sleeve: "#2e3e5a", shirt: "#d8d0c0" } as Outfit, 9119, "worker"),
-  // visitors of 1880: a man in a grey frock coat and a black top hat; a woman in a lilac dress and a black bonnet
-  vman: who({ jacket: "#6a6a70", pants: "#3a3a40", boots: "#141418", hat: "tophat", cap: "#1e1a1e", hatLevel: true, browUnderBrim: true, skin: "#eec4a0", hair: "#5a3a24", moustache: "#5a3a24", buttons: "#6a6a70", sleeve: "#6a6a70", shirt: "#f4f0e6", tie: "#1e1e26" } as Outfit, 9120, "vman"),
-  vwoman: who(H({ jacket: "#e8dcc0", pants: "#5a3a7a", dress: "#5a3a7a", boots: "#1e1812", hat: "bonnet", cap: "#1e1a1e", hair: "#3a2414", browCol: "#3a2414", skin: "#f2cca8", buttons: "#e8dcc0", shirt: "#efe8d8", sleeve: "#e8dcc0" }) as Outfit, 9121, "vwoman"),
-  // a fisherman strolling past the Rock in 1700s shirtsleeves, a wool waistcoat and a knitted cap
-  fisher: who({ jacket: "#8a7a5a", pants: "#4a4a52", boots: "#3a2a1e", hat: "cap", cap: "#4a5a6a", skin: "#e8bc96", hair: "#3a2a1e", braces: "#5a3a22", sleeve: "#e8e0cc", buttons: "#8a7a5a", shirt: "#e8e0cc" } as Outfit, 9122, "fisher"),
+  // 1902 football players (no helmets, no team marks): Michigan in plain dark blue sweaters, Stanford in plain red; canvas pants
+  mich1: who(H({ jacket: "#26386e", pants: "#c8b48a", boots: "#2a1e16", hat: "hair", hair: "#4a3020", browCol: "#3a2414", skin: "#eec4a0", buttons: "#26386e", sleeve: "#26386e", shirt: "#26386e" }) as Outfit, 9201, "mich1"),
+  mich2: who(H({ jacket: "#26386e", pants: "#c8b48a", boots: "#2a1e16", hat: "hair", hair: "#a8743a", browCol: "#7a5226", skin: "#f2cca8", buttons: "#26386e", sleeve: "#26386e", shirt: "#26386e" }) as Outfit, 9202, "mich2"),
+  mich3: who(H({ jacket: "#26386e", pants: "#c8b48a", boots: "#2a1e16", hat: "hair", hair: "#2a1e16", browCol: "#2a1e16", skin: "#e0b088", buttons: "#26386e", sleeve: "#26386e", shirt: "#26386e" }) as Outfit, 9203, "mich3"),
+  stan1: who(H({ jacket: "#b02a2e", pants: "#c8b48a", boots: "#2a1e16", hat: "hair", hair: "#5a3a24", browCol: "#4a2e1a", skin: "#eec4a0", buttons: "#b02a2e", sleeve: "#b02a2e", shirt: "#b02a2e" }) as Outfit, 9204, "stan1"),
+  stan2: who(H({ jacket: "#b02a2e", pants: "#c8b48a", boots: "#2a1e16", hat: "hair", hair: "#c89a5a", browCol: "#8a6a3a", skin: "#f2cca8", buttons: "#b02a2e", sleeve: "#b02a2e", shirt: "#b02a2e" }) as Outfit, 9205, "stan2"),
+  stan3: who(H({ jacket: "#b02a2e", pants: "#c8b48a", boots: "#2a1e16", hat: "hair", hair: "#2a1e16", browCol: "#2a1e16", skin: "#e8bc96", buttons: "#b02a2e", sleeve: "#b02a2e", shirt: "#b02a2e" }) as Outfit, 9206, "stan3"),
+  // the referee: a white shirt, a black bow tie, dark trousers, a flat black cap
+  referee: who({ jacket: "#f2f0ea", pants: "#2e2e34", boots: "#141418", hat: "cap", cap: "#1e1e22", skin: "#eec4a0", hair: "#5a3a24", moustache: "#5a3a24", buttons: "#f2f0ea", sleeve: "#f2f0ea", shirt: "#f2f0ea", tie: "#1e1e22" } as Outfit, 9207, "referee"),
+  // the Tournament's organizers: a black frock coat and top hat; a brown suit and a derby
+  org1: who({ jacket: "#2a2a30", pants: "#2a2a30", boots: "#141418", hat: "tophat", cap: "#1e1a1e", hatLevel: true, browUnderBrim: true, skin: "#eec4a0", hair: "#6a6662", moustache: "#6a6662", buttons: "#2a2a30", sleeve: "#2a2a30", shirt: "#f4f0e6", tie: "#5a1e22" } as Outfit, 9208, "org1"),
+  org2: who({ jacket: "#6a4a2e", pants: "#4a3a2a", boots: "#1e1812", hat: "fedora", cap: "#3a2a1e", hatLevel: true, browUnderBrim: true, skin: "#f0caa4", hair: "#3a2a1e", buttons: "#6a4a2e", sleeve: "#6a4a2e", shirt: "#f4f0e6", tie: "#2e3a5a" } as Outfit, 9209, "org2"),
+  // the founder (Charles F. Holder, unnamed on screen): a light grey summer suit, a straw boater, a grey moustache
+  holder: who({ jacket: "#b8b4aa", pants: "#8a867e", boots: "#2a1e16", hat: "broad", cap: "#e0c88a", hatLevel: true, browUnderBrim: true, skin: "#eec4a0", hair: "#8e8a86", moustache: "#8e8a86", buttons: "#b8b4aa", sleeve: "#b8b4aa", shirt: "#f4f0e6", tie: "#7a2e2e" } as Outfit, 9210, "holder"),
+  // the carriage driver in the parade: a white suit and a dark derby; two people watching from the roadside
+  floatman: who({ jacket: "#efe8d8", pants: "#efe8d8", boots: "#2a1e16", hat: "fedora", cap: "#2a2a30", hatLevel: true, browUnderBrim: true, skin: "#f0caa4", hair: "#4a3020", buttons: "#efe8d8", sleeve: "#efe8d8", shirt: "#f4f0e6", tie: "#c8283a" } as Outfit, 9211, "floatman"),
+  lady: who(H({ jacket: "#f4f0e6", pants: "#d8a0b0", dress: "#d8a0b0", boots: "#1e1812", hat: "bonnet", cap: "#f4f0e6", hair: "#6a4a2a", browCol: "#4a3018", skin: "#f2cca8", buttons: "#f4f0e6", shirt: "#f4f0e6", sleeve: "#f4f0e6" }) as Outfit, 9212, "lady"),
+  boy: who({ jacket: "#5a7a9a", pants: "#4a4038", boots: "#1e1812", hat: "cap", cap: "#8a6a3a", skin: "#f0caa4", hair: "#7a4a2a", buttons: "#5a7a9a", sleeve: "#5a7a9a", shirt: "#e8e2d4", build: "kid" } as Outfit, 9213, "boy"),
+  // Easterners in the snow: a long dark green overcoat and a fur hood; a brown overcoat, a grey scarf and a cap
+  east1: who({ jacket: "#2e4a3a", pants: "#2e2e34", boots: "#141418", hat: "furhood", cap: "#6a5a44", skin: "#eec4a0", hair: "#4a3020", buttons: "#2e4a3a", sleeve: "#2e4a3a", shirt: "#8a8680" } as Outfit, 9214, "east1"),
+  east2: who({ jacket: "#6a4a2e", pants: "#3a3630", boots: "#141418", hat: "cap", cap: "#5a5a60", skin: "#f0caa4", hair: "#2a1e16", moustache: "#2a1e16", buttons: "#6a4a2e", sleeve: "#6a4a2e", shirt: "#8a8680" } as Outfit, 9215, "east2"),
+  // fans of 1902 running for the seats: coats and hats in many colours
+  fan1: who({ jacket: "#2e3a5a", pants: "#3a3a40", boots: "#141418", hat: "fedora", cap: "#3a2a1e", hatLevel: true, browUnderBrim: true, skin: "#eec4a0", hair: "#4a3020", buttons: "#2e3a5a", sleeve: "#2e3a5a", shirt: "#f4f0e6" } as Outfit, 9216, "fan1"),
+  fan2: who(H({ jacket: "#efe8d8", pants: "#5a3a7a", dress: "#5a3a7a", boots: "#1e1812", hat: "bonnet", cap: "#d8c08a", hair: "#3a2414", browCol: "#3a2414", skin: "#f2cca8", buttons: "#e8dcc0", shirt: "#efe8d8", sleeve: "#efe8d8" }) as Outfit, 9217, "fan2"),
+  fan3: who({ jacket: "#8a6a44", pants: "#4a4038", boots: "#1e1812", hat: "broad", cap: "#d8c08a", hatLevel: true, browUnderBrim: true, skin: "#e8bc96", hair: "#3a2a1e", buttons: "#8a6a44", sleeve: "#8a6a44", shirt: "#e8e2d4" } as Outfit, 9218, "fan3"),
+  fan4: who({ jacket: "#3a3a3e", pants: "#2a2a30", boots: "#141418", hat: "tophat", cap: "#1e1a1e", hatLevel: true, browUnderBrim: true, skin: "#f0caa4", hair: "#8a6a3a", buttons: "#3a3a3e", sleeve: "#3a3a3e", shirt: "#f4f0e6", tie: "#7a2e2e" } as Outfit, 9219, "fan4"),
+  fan5: who(H({ jacket: "#e8dcc0", pants: "#2e4a3a", dress: "#2e4a3a", boots: "#1e1812", hat: "bonnet", cap: "#2e2a2a", hair: "#7a4a2a", browCol: "#5a3418", skin: "#f2cca8", buttons: "#e8dcc0", shirt: "#efe8d8", sleeve: "#e8dcc0" }) as Outfit, 9220, "fan5"),
+  fan6: who({ jacket: "#7a2e2e", pants: "#3a3630", boots: "#1e1812", hat: "cap", cap: "#4a4a52", skin: "#e8bc96", hair: "#5a3a24", buttons: "#7a2e2e", sleeve: "#7a2e2e", shirt: "#e8e2d4" } as Outfit, 9221, "fan6"),
+  // chariot drivers in Roman dress: a short red tunic and a bronze helmet; a green tunic and a bronze helmet
+  driver: who({ jacket: "#b8342a", pants: "#e8bc96", boots: "#6a4a2a", hat: "kettle", cap: "#c8963a", hatLevel: true, browUnderBrim: true, skin: "#e8bc96", hair: "#3a2a1e", buttons: "#d8a83a", sleeve: "#e8bc96", shirt: "#b8342a", belt: "#d8a83a" } as Outfit, 9222, "driver"),
+  driver2: who({ jacket: "#2e6a4a", pants: "#f0caa4", boots: "#6a4a2a", hat: "kettle", cap: "#c8963a", hatLevel: true, browUnderBrim: true, skin: "#f0caa4", hair: "#7a4a2a", buttons: "#d8a83a", sleeve: "#f0caa4", shirt: "#2e6a4a", belt: "#d8a83a" } as Outfit, 9223, "driver2"),
+  // the ostrich's rider: a yellow shirt, brown breeches, a white cap
+  jockey: who({ jacket: "#e8c03a", pants: "#7a5a3a", boots: "#2a1e16", hat: "cap", cap: "#f2f0ea", skin: "#eec4a0", hair: "#3a2a1e", buttons: "#e8c03a", sleeve: "#e8c03a", shirt: "#e8c03a" } as Outfit, 9224, "jockey"),
+  // 1916: Washington State in plain crimson sweaters and grey pants, Brown in plain brown sweaters and white pants (no marks)
+  wsu1: who(H({ jacket: "#8a1e2e", pants: "#8a8a90", boots: "#2a1e16", hat: "hair", hair: "#4a3020", browCol: "#3a2414", skin: "#eec4a0", buttons: "#8a1e2e", sleeve: "#8a1e2e", shirt: "#8a1e2e" }) as Outfit, 9225, "wsu1"),
+  wsu2: who(H({ jacket: "#8a1e2e", pants: "#8a8a90", boots: "#2a1e16", hat: "hair", hair: "#c89a5a", browCol: "#8a6a3a", skin: "#f2cca8", buttons: "#8a1e2e", sleeve: "#8a1e2e", shirt: "#8a1e2e" }) as Outfit, 9226, "wsu2"),
+  brown1: who(H({ jacket: "#5a3a22", pants: "#e8e2d4", boots: "#2a1e16", hat: "hair", hair: "#2a1e16", browCol: "#2a1e16", skin: "#e8bc96", buttons: "#5a3a22", sleeve: "#5a3a22", shirt: "#5a3a22" }) as Outfit, 9227, "brown1"),
+  brown2: who(H({ jacket: "#5a3a22", pants: "#e8e2d4", boots: "#2a1e16", hat: "hair", hair: "#8a5a2a", browCol: "#5a3a18", skin: "#f0caa4", buttons: "#5a3a22", sleeve: "#5a3a22", shirt: "#5a3a22" }) as Outfit, 9228, "brown2"),
   man: who({ jacket: "#5a5a5a", pants: "#5a5a5a", boots: "#2a1e18", hat: "hair", hair: "#3a2a20" } as Outfit, 999, "man"),
 };
 for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.noseOut = true; if (w.o.hat === "cap" || w.o.hat === "visor" || w.o.hat === "sunvisor") { w.o.browLow = true; w.o.browUnderBrim = true; } }
@@ -86,7 +89,7 @@ const SUc = 0.00216;
 const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
 
 /** papers people hold: letters, a child's letter, the newspaper, an envelope */
-export const CARD_SIZE: Record<CardKind, [number, number]> = { letter: [0.216, 0.279], book: [0.4, 0.28], plan: [0.43, 0.32] };
+export const CARD_SIZE: Record<CardKind, [number, number]> = { letter: [0.216, 0.279] };
 class CardPool {
   list: THREE.Mesh[] = [];
   constructor(root: THREE.Object3D, tex: THREE.Texture, n: number, w: number, h: number, layer: number) {
@@ -110,7 +113,8 @@ export class HbWorld {
   private actors: Actor[] = []; private fxs: Fx[] = [];
   private hemi: THREE.HemisphereLight; private sun: THREE.DirectionalLight;
   private fog = new THREE.Fog("#2a2024", 80, 600); private bg = new THREE.Color();
-  private shore: ShoreSet; private town: TownSet; private room: RoomSet;
+  private park: ParkSet; private street: StreetSet; private snow: SnowSet;
+  private horses: Horse[] = []; private reins: THREE.Mesh[] = [];
   private cards: Record<CardKind, CardPool>;
   private grips: THREE.Mesh[] = [];
   /** skin-coloured hands (ink ring + disc) drawn at the end of a seated figure's reaching arm: a dark dot on a dark sleeve reads as an arm that ends in the air */
@@ -127,12 +131,15 @@ export class HbWorld {
     this.sun = new THREE.DirectionalLight("#fff0d6", 2.4);
     this.sun.castShadow = true; this.sun.shadow.mapSize.set(4096, 4096);
     R.add(this.hemi, this.sun, this.sun.target);
-    this.shore = buildShore(); this.town = buildTown(); this.room = buildRoom();
-    R.add(this.shore.group, this.town.group, this.room.group);
+    this.park = buildPark(); this.street = buildStreet(); this.snow = buildSnow();
+    R.add(this.park.group, this.street.group, this.snow.group);
+    const coats = [COATS.bay, COATS.grey, COATS.darkbay, COATS.chestnut, COATS.black];
+    for (let i = 0; i < 12; i++) { const h = new Horse(coats[i % coats.length], 0, "ch" + i, "#c8a040"); h.rider(false, false); h.g.visible = false; R.add(h.g); this.horses.push(h); }
+    { const rm = new THREE.MeshLambertMaterial({ color: "#2a1c12" }); for (let i = 0; i < 12; i++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1, 5), rm); m.visible = false; R.add(m); this.reins.push(m); } }
     { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 10; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
     { const rm = new THREE.MeshBasicMaterial({ color: "#120c16", depthTest: false }), dm = new THREE.MeshBasicMaterial({ color: "#f0c8a2", depthTest: false });
       for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 24), rm), d = new THREE.Mesh(new THREE.CircleGeometry(0.74, 24), dm); d.position.z = 0.01; d.renderOrder = 6; d.layers.set(NOINK); m.add(d); m.visible = false; m.layers.set(NOINK); m.renderOrder = 5; R.add(m); this.skin.push(m); } }
-    const tx: Record<CardKind, () => THREE.Texture> = { letter: letterTex, book: bookTex, plan: planTex };
+    const tx: Record<CardKind, () => THREE.Texture> = { letter: letterTex };
     this.cards = Object.fromEntries((Object.keys(tx) as CardKind[]).map((k) => [k, new CardPool(R, tx[k](), 2, CARD_SIZE[k][0], CARD_SIZE[k][1], NOINK)])) as Record<CardKind, CardPool>;
   }
 
@@ -145,7 +152,7 @@ export class HbWorld {
     const light: Light = st.light, L = LP[light], set = SETOF[light];
     const c = st.cam;
     cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.rotateZ(c.roll);
-    cam.fov = c.fov; cam.near = set === "room" || st.closeup ? 0.02 : 0.1; cam.far = 4000; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    cam.fov = c.fov; cam.near = st.closeup ? 0.02 : 0.1; cam.far = 4000; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     const focus = V(...(st.focus ?? c.look)), dist = cam.position.distanceTo(focus);
     cam.layers.enable(NOINK);
     // ---- lights ----
@@ -153,7 +160,7 @@ export class HbWorld {
     this.hemi.color.set(L.sky); this.hemi.groundColor.set(L.ground); this.hemi.intensity = L.hemiI;
     this.sun.color.set(L.sunCol); this.sun.intensity = L.sunI;
     // rooms and flatSun pictures: no shadow map at all (its box's edge drew see-through wedges; log and rail shadows read as cracks)
-    this.sun.castShadow = !(st.flatSun || set === "room");
+    this.sun.castShadow = !st.flatSun;
     const Rr = THREE.MathUtils.clamp(dist * 1.15 + 6, 10, st.shadowR ?? 70);
     this.sun.position.copy(focus).addScaledVector(sunDir, 300); this.sun.target.position.copy(focus);
     const sc = this.sun.shadow.camera;
@@ -166,18 +173,29 @@ export class HbWorld {
     untone(L.fog, this.fog.color); this.fog.near = L.fogNear; this.fog.far = L.fogFar; scene.fog = this.fog; scene.background = this.bg.set(BG[light]);
 
     // ---------------- the sets ----------------
-    this.shore.group.visible = set === "shore"; this.town.group.visible = set === "town"; this.room.group.visible = set === "room";
-    WATERU.uT.value = f / FPS; { const dw = st.waterUp ?? 0; this.shore.water.position.y = dw; WATERU.uWY.value = WATER_Y + dw; }
-    this.shore.canopy.visible = !!st.canopy;
-    if (set === "room") { this.room.win.intensity = 5; this.room.lamp.intensity = 3; if (st.lampAt) this.room.lamp.position.set(...st.lampAt); }
+    this.park.group.visible = set === "park"; this.street.group.visible = set === "street"; this.snow.group.visible = set === "snow";
+    { const era = st.era ?? "1902"; this.park.small.visible = era === "1902"; this.park.big.visible = era !== "1902"; this.park.posts.visible = era !== "chariot";
+      this.park.smallCrowd.visible = this.park.bigCrowd.visible = st.crowd !== false; }
+    // ---- horses: chariot teams (four abreast ahead of the axle) and single horses; reins from the driver's hands to each bit ----
+    { let hi = 0, ri = 0; const T = new THREE.Vector3(), Bv = new THREE.Vector3();
+      for (const h of this.horses) h.g.visible = false; for (const r of this.reins) r.visible = false;
+      const putHorse = (x: number, y: number, z: number, yaw: number, gait: "stand" | "walk" | "trot" | "canter" | "gallop", ph: number) => { const h = this.horses[hi++]; if (!h) return null;
+        h.g.visible = true; h.g.position.set(x, y, z); h.g.rotation.set(0, yaw, 0); h.pose({ gait, phase: ph }); return h; };
+      for (const t of st.horses ?? []) putHorse(t.p[0], t.p[1], t.p[2], t.yaw, t.gait, t.phase);
+      for (const t of st.teams ?? []) { const fx = Math.cos(t.yaw), fz = -Math.sin(t.yaw), rx = Math.sin(t.yaw), rz = Math.cos(t.yaw), n = t.n ?? 4;
+        for (let k = 0; k < n; k++) { const off = (k - (n - 1) / 2) * 0.9, ahead = 3.55 + 0.25 * Math.abs(off) * 0;
+          const h = putHorse(t.p[0] + fx * ahead + rx * off, t.p[1], t.p[2] + fz * ahead + rz * off, t.yaw, t.gait, (t.phase + k * 0.07) % 1);
+          if (h && t.hands) { const m = this.reins[ri++]; if (!m) continue; h.bit.getWorldPosition(T); Bv.set(...t.hands); const d = Bv.clone().sub(T);
+            m.visible = true; m.position.copy(T).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()); m.scale.set(1, d.length(), 1); } } } }
 
     // ---------------- props ----------------
     for (const list of this.fgPool.values()) for (const g of list) g.visible = false;
     { const used: Record<string, number> = {};
       for (const q of st.fg ?? []) { const key = `${q.kind}|${q.w ?? 0}`, n = used[key] ?? 0; used[key] = n + 1;
         let list = this.fgPool.get(key); if (!list) { list = []; this.fgPool.set(key, list); }
-        while (list.length <= n) { const g = isPKind(q.kind) ? buildPProp(q.kind, q.w ?? 0) : buildProp(q.kind as FgKind, q.w ?? 0); this.root.add(g); list.push(g); }
-        const g = list[n]; g.visible = true; g.position.set(...q.p); g.rotation.set(q.tilt ?? 0, q.yaw ?? 0, q.roll ?? 0, "YXZ"); g.scale.setScalar(q.s ?? 1); } }
+        while (list.length <= n) { const g = isCKind(q.kind) ? buildCProp(q.kind, q.w ?? 0) : buildProp(q.kind as FgKind, q.w ?? 0); this.root.add(g); list.push(g); }
+        const g = list[n]; g.visible = true; g.position.set(...q.p); g.rotation.set(q.tilt ?? 0, q.yaw ?? 0, q.roll ?? 0, "YXZ"); g.scale.setScalar(q.s ?? 1); if (q.ph !== undefined) poseProp(g, q.ph, q.gait ?? 1);
+        const rg = g.userData.rig as { wheels?: THREE.Group[] } | undefined; rg?.wheels?.forEach((wg, i) => { wg.visible = q.off !== i; }); } }
     for (const p of Object.values(this.cards)) p.hide();
     const cn: Record<string, number> = {};
     for (const cd of st.cards ?? []) { const k = cn[cd.kind] ?? 0; cn[cd.kind] = k + 1; this.cards[cd.kind].put(k, cd.p, cam, cd.spin, cd.s, !!cd.flat, !!cd.wall); }
@@ -205,7 +223,7 @@ export class HbWorld {
         const ph = Math.round(q.side.phase * 16) / 16, cw3 = q.side.carry, cy = cw3 ? onCard(V(...cw3)) : null, carry = cy ? [300 + (mirror ? -cy[0] : cy[0]) / SUc, 975 - cy[1] / SUc] as [number, number] : undefined;
         const c23 = q.side.carry2, cy2 = c23 ? onCard(V(...c23)) : null, carry2 = cy2 ? [300 + (mirror ? -cy2[0] : cy2[0]) / SUc, 975 - cy2[1] / SUc] as [number, number] : undefined;
         const pt3 = q.side.point, py = pt3 ? onCard(V(...pt3)) : null, point = py ? [300 + (mirror ? -py[0] : py[0]) / SUc, 975 - py[1] / SUc] as [number, number] : undefined;
-        const mode = q.side.sit ? "sit" : q.side.kneel ? "kneel" : q.side.stand ? "stand" : "march";
+        const mode = q.side.ride ? "ride" : q.side.sit ? "sit" : q.side.kneel ? "kneel" : q.side.stand ? "stand" : "march";
         const kkey = `S|${w.key}|${q.expr}|${ph}|${bl}|${lt.toFixed(2)}|${carry ? carry.map((x) => Math.round(x / 12)).join(",") : ""}|${point ? point.map((x) => Math.round(x / 12)).join(",") : ""}|${carry2 ? carry2.map((x) => Math.round(x / 12)).join(",") : ""}|${q.side.stride ?? 0.8}|${mode}`;
         act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodySide(p, w.o, { mode, phase: ph, expr: q.expr, blink: bl, stride: q.side!.stride ?? 0.8, stomp: 0.4, light: lt, seed: w.seed, carry, carry2, point }));
       } else {
@@ -230,7 +248,7 @@ export class HbWorld {
     }
     for (let i = ai; i < this.actors.length; i++) this.actors[i].mesh.visible = this.actors[i].caster.visible = false;
     // ---- contact shadows ----
-    const cc = set === "room" ? "#2a2420" : "#4a4440";
+    const cc = "#4a4440";
     let fi = 0;
     for (const { q } of people) {
       if (q.low || q.air || q.seated || q.side?.sit) continue;
@@ -276,9 +294,9 @@ export class HbWorld {
       out.push(...screenChecks({ f, people: ppl, labels: f >= 0 ? this.labels : [], echoes: this.echoes, strictRight: true }));
       for (const q of ppl) if (!q.extra && q.head && q.head[2] > -1 && q.head[0] < 1 && q.head[1] < 1 - 2 * 0.61 && q.head[3] > -1) out.push(`${q.name}: head in the caption band (below 61 %)`);
     }
-    const set = SETOF[st.light], ground = (x: number, z: number) => set === "room" ? -1e9 : groundY(set, x, z);
-    if (set !== "room") for (const q of st.people ?? []) { if (q.air || q.onBoard || q.side?.sit) continue; const g = ground(q.p[0], q.p[2]) + (q.y0 ?? 0); if (Math.abs(q.p[1] - g) > 0.16) out.push(`${q.who}: ${(q.p[1] - g).toFixed(2)} m off the ground`); }
-    { const c = cam.position, g = ground(c.x, c.z); if (set !== "room" && c.y < g + 0.08) out.push(`camera: under the ground (${(g - c.y).toFixed(1)} m)`); }
+    const set = SETOF[st.light], ground = (x: number, z: number) => groundY(set, x, z);
+    for (const q of st.people ?? []) { if (q.air || q.onBoard || q.side?.sit) continue; const g = ground(q.p[0], q.p[2]) + (q.y0 ?? 0); if (Math.abs(q.p[1] - g) > 0.16) out.push(`${q.who}: ${(q.p[1] - g).toFixed(2)} m off the ground`); }
+    { const c = cam.position, g = ground(c.x, c.z); if (c.y < g + 0.08) out.push(`camera: under the ground (${(g - c.y).toFixed(1)} m)`); }
     // whole or fully out, and nothing in the Like / Share column (right of 84 %, 46-84 % down)
     this.root.updateMatrixWorld(true);
     { const boxes: [string, THREE.Box3][] = [], bx = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number) => new THREE.Box3(V(x0, y0, z0), V(x1, y1, z1));

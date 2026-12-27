@@ -44,3 +44,4 @@ export const DESK = { x: 0.0, z: 1.9, y: 0.76, w: 1.8, d: 0.85 };
 
 export const groundY = (set: SetKey, x: number, z: number) => set === "coast" ? coastY(x - SET.coast[0], z - SET.coast[2]) : set === "cut" ? -99 : 0;
 export const SUN: V3 = [-0.4, 0.62, -0.55];
+export const TUB = { L: 2.1, W: 1.2, H: 0.78 };
