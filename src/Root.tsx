@@ -68,6 +68,8 @@ import { Plymouth, PLYMOUTH_FRAMES } from "./videos/plymouth/Plymouth";
 import { Virginia, VIRGINIA_FRAMES } from "./videos/virginia/Virginia";
 import { Norad, NORAD_FRAMES } from "./videos/norad/Norad";
 import { Tybee, TYBEE_FRAMES } from "./videos/tybee/Tybee";
+import { Eastwood, EASTWOOD_FRAMES } from "./videos/eastwood/Eastwood";
+import { Bathtub, BATHTUB_FRAMES } from "./videos/bathtub/Bathtub";
 import { Chariot, CHARIOT_FRAMES } from "./videos/chariot/Chariot";
 import { Blimp, BLIMP_FRAMES } from "./videos/blimp/Blimp";
 import { OldMan, OLDMAN_FRAMES } from "./videos/oldman/OldMan";
@@ -207,6 +209,8 @@ const PlymouthPadded = padded(Plymouth);
 const VirginiaPadded = padded(Virginia);
 const NoradPadded = padded(Norad);
 const TybeePadded = padded(Tybee);
+const EastwoodPadded = padded(Eastwood);
+const BathtubPadded = padded(Bathtub);
 const ChariotPadded = padded(Chariot);
 const BlimpPadded = padded(Blimp);
 const OldManPadded = padded(OldMan);
@@ -410,6 +414,10 @@ export const Root: React.FC = () => (<>
   <Composition id="NoradPadded" component={NoradPadded} durationInFrames={NORAD_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Tybee" component={Tybee} durationInFrames={TYBEE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="TybeePadded" component={TybeePadded} durationInFrames={TYBEE_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Eastwood" component={Eastwood} durationInFrames={EASTWOOD_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="EastwoodPadded" component={EastwoodPadded} durationInFrames={EASTWOOD_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Bathtub" component={Bathtub} durationInFrames={BATHTUB_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="BathtubPadded" component={BathtubPadded} durationInFrames={BATHTUB_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Chariot" component={Chariot} durationInFrames={CHARIOT_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="ChariotPadded" component={ChariotPadded} durationInFrames={CHARIOT_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Blimp" component={Blimp} durationInFrames={BLIMP_FRAMES} fps={30} width={1080} height={1920} />
