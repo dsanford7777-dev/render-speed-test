@@ -1254,20 +1254,20 @@
    "id": 12,
    "g": "carry",
    "a": 785,
-   "b": 838,
+   "b": 833,
    "whip": false
   },
   {
    "id": 13,
    "g": "dump",
-   "a": 838,
-   "b": 900,
+   "a": 833,
+   "b": 879,
    "whip": false
   },
   {
    "id": 14,
    "g": "takeover",
-   "a": 900,
+   "a": 879,
    "b": 948,
    "whip": true
   },
@@ -1397,7 +1397,7 @@
    "kind": "pill",
    "text": "POPE'S STONE",
    "f0": 785,
-   "f1": 838
+   "f1": 833
   },
   {
    "key": "congress",

@@ -97,9 +97,31 @@ export const buildWProp = (kind: string, w = 0): THREE.Group => {
   if (kind === "blade") { b.add(B(-0.6, -0.26, -0.07, 0.6, 0.26, 0.07), yellow); b.add(B(-0.6, -0.3, -0.08, 0.6, -0.22, 0.08), grey); for (const x of [-0.35, 0.35]) b.add(B(x - 0.05, -0.05, 0.07, x + 0.05, 0.05, 0.22), iron); }
   if (kind === "wrench") { b.add(rod(V(0, 0, 0), V(0, -0.3, 0), 0.028), grey); b.add(new THREE.TorusGeometry(0.06, 0.028, 8, 16, Math.PI * 1.5).rotateZ(Math.PI * 0.75).translate(0, 0.05, 0), grey); }
   if (kind === "doorwall") { // a stone wall with a normal-size doorway cut in it (origin at the door's foot)
-    const st = M("whStone", "#b6a78c"), mo = M("whMortar", "#857863");
-    for (const [x0, x1, y0, y1] of [[-4, -0.62, 0, 5.4], [0.62, 4, 0, 5.4], [-0.62, 0.62, 2.1, 5.4]]) { b.add(B(x0, y0, 0, x1, y1, 0.4), st); for (let y = y0 + 0.36; y < y1; y += 0.36) b.add(B(x0, y, -0.012, x1, y + 0.025, 0), mo); }
+    const st = M("whStone", "#b6a78c"), mo = M("whMortar", "#857863"); ink = false;
+    for (const [x0, x1, y0, y1] of [[-4, -0.62, 0, 5.4], [0.62, 4, 0, 5.4], [-0.62, 0.62, 2.1, 5.4]]) { b.add(B(x0, y0, 0, x1, y1, 0.4), st);
+      for (let r = 0; r < 15; r++) { const y = r * 0.36, a = Math.max(y, y0), z = Math.min(y + 0.36, y1); if (z <= a) continue; if (y >= y0) b.add(B(x0, y, -0.012, x1, y + 0.025, 0), mo);
+        for (let x = -4 + (r % 2) * 0.4; x < 4; x += 0.8) if (x > x0 + 0.1 && x < x1 - 0.1) b.add(B(x, a, -0.012, x + 0.025, z, 0), mo); } }
     for (const x of [-0.7, 0.62]) b.add(B(x, 0, -0.06, x + 0.08, 2.18, 0.4), dk); b.add(B(-0.7, 2.1, -0.06, 0.7, 2.2, 0.4), dk); b.add(B(-0.62, 0, 0.6, 0.62, 2.1, 0.62), M("whOutside", "#bfe0f4")); b.add(B(-0.62, -0.01, 0, 0.62, 0.02, 0.6), M("whLawn", "#5f9a46")); }
+  if (kind === "dzbody") { // the bulldozer's yellow body, unbolted and set down on two timber blocks: hood, grille, seat, exhaust
+    const tr = M("whTrack", "#2a282e");
+    for (const x of [-0.6, 0.6]) b.add(B(x - 0.14, 0, -0.45, x + 0.14, 0.2, 0.45), oak);
+    b.add(B(-0.82, 0.2, -0.42, 0.3, 0.86, 0.42), yellow); b.add(B(-0.88, 0.28, -0.36, -0.82, 0.8, 0.36), iron); for (let k = 0; k < 5; k++) b.add(B(-0.895, 0.33 + k * 0.095, -0.32, -0.88, 0.36 + k * 0.095, 0.32), grey);
+    b.add(B(0.3, 0.2, -0.46, 0.95, 0.5, 0.46), yellow); b.add(B(0.74, 0.5, -0.35, 0.94, 1.06, 0.35), tr); b.add(B(0.4, 0.5, -0.3, 0.74, 0.66, 0.3), tr); for (let k = 0; k < 4; k++) b.add(B(-0.62 + k * 0.17, 0.4, -0.432, -0.54 + k * 0.17, 0.68, -0.42), iron);
+    b.add(cyl(0.065, 0.065, 0.62, -0.45, 1.15, -0.1), iron); b.add(cyl(0.085, 0.085, 0.07, -0.45, 1.45, -0.1), iron); b.add(rod(V(0.3, 0.7, -0.2), V(0.34, 1.12, -0.2), 0.022), iron); b.add(new THREE.SphereGeometry(0.06, 10, 8).translate(0.34, 1.15, -0.2), iron); }
+  if (kind === "dztrack") { // one crawler track taken off, standing side on
+    const tr = M("whTrack", "#2a282e");
+    b.add(B(-0.85, 0.06, -0.16, 0.85, 0.54, 0.16), tr); for (const x of [-0.85, 0.85]) b.add(cyl(0.24, 0.24, 0.32, 0, 0, 0, 24).rotateX(Math.PI / 2).translate(x, 0.3, 0), tr);
+    for (const x of [-0.83, -0.28, 0.28, 0.83]) { b.add(cyl(0.18, 0.18, 0.02, 0, 0, 0, 20).rotateX(Math.PI / 2).translate(x, 0.3, -0.17), grey); b.add(cyl(0.05, 0.05, 0.04, 0, 0, 0, 10).rotateX(Math.PI / 2).translate(x, 0.3, -0.185), yellow); }
+    for (let x = -0.9; x < 0.95; x += 0.17) { b.add(B(x, 0.53, -0.18, x + 0.09, 0.61, 0.18), iron); b.add(B(x, 0, -0.18, x + 0.09, 0.07, 0.18), iron); } }
+  if (kind === "dzblade") { // the dozer's blade: a tall curved moldboard with end plates and a steel cutting edge; grips at its ends
+    for (const [y0, y1, z] of [[-0.3, -0.12, -0.05], [-0.12, 0.12, 0.02], [0.12, 0.3, -0.05]]) b.add(B(-0.56, y0, z - 0.04, 0.56, y1, z + 0.05), yellow);
+    for (const x of [-0.6, 0.56]) b.add(B(x, -0.34, -0.14, x + 0.04, 0.34, 0.08), yellow);
+    b.add(B(-0.6, -0.39, -0.14, 0.6, -0.3, 0.02), grey); for (let k = 0; k < 7; k++) b.add(new THREE.SphereGeometry(0.022, 8, 6).translate(-0.45 + k * 0.15, -0.345, -0.145), iron);
+    // the carrier's fingers curled over the top edge
+    const skin = M("whHandSkin", "#e8bc96"); for (const x of [-0.42, 0.42]) { b.add(B(x - 0.1, 0.29, -0.1, x + 0.1, 0.39, -0.02), skin); for (let k = 0; k < 4; k++) { const fx = x - 0.075 + k * 0.05; b.add(rod(V(fx, 0.34, -0.11), V(fx, 0.23, -0.11), 0.022), skin); } } }
+  if (kind === "heap") { // a heap of dug earth
+    ink = false; const e = M("whEarth", "#7a5636"), e2 = M("whEarthL", "#a07c52");
+    b.add(new THREE.ConeGeometry(0.75, 0.55, 9).translate(0, 0.27, 0), e); for (let k = 0; k < 16; k++) { const a = rr(k + w) * 6.3, r = 0.2 + 0.6 * rr(k + 9); b.add(chunk(0.07 + 0.08 * rr(k + 3), Math.cos(a) * r, 0.08 + 0.4 * (1 - r), Math.sin(a) * r), k % 2 ? e2 : e); } }
   if (kind === "pit") { // (with a low front lip)
     b.add(B(-1.55, 0, -0.7, 1.55, 0.42, -0.55), M("whEarthL", "#a07c52")); for (let k = 0; k < 14; k++) b.add(chunk(0.08 + 0.06 * rr(k + 40), -1.45 + k * 0.22, 0.42, -0.62), M("whEarth", "#7a5636")); }
   if (kind === "pit") { // a dug basement: earth banks either side of a low floor seen as a cut bank (raised set piece), a ladder
@@ -108,10 +130,12 @@ export const buildWProp = (kind: string, w = 0): THREE.Group => {
     b.add(B(-1.55, 0, 1.4, 1.55, 1.15, 1.6), e); b.add(B(-1.55, -0.02, -0.6, 1.55, 0.03, 1.4), e);
     for (const x of [1.0, 1.4]) b.add(rod(V(x, 0, 0.55), V(x, 1.6, 1.15), 0.03), oak); for (let k = 1; k < 7; k++) b.add(rod(V(1.0, k * 0.23, 0.55 + k * 0.086), V(1.4, k * 0.23, 0.55 + k * 0.086), 0.02), oak); }
   if (kind === "shovel") { b.add(rod(V(0, -0.35, 0), V(0, 0.4, 0), 0.025), oak); b.add(B(-0.11, -0.62, -0.015, 0.11, -0.36, 0.015), grey); b.add(rod(V(-0.07, 0.4, 0), V(0.07, 0.4, 0), 0.025), oak); }
-  if (kind === "frame") { // red steel skeleton, w = how much is up (0..100): columns, then floor beams, rising
-    ink = false; const h = 5.6 * Math.max(0.05, w / 100);
-    for (const x of [-2.6, -0.9, 0.9, 2.6]) for (const z of [0, 2.2]) { b.add(B(x - 0.09, 0, z - 0.09, x + 0.09, h, z + 0.09), steel); b.add(B(x - 0.16, 0, z - 0.16, x + 0.16, 0.08, z + 0.16), iron); }
-    for (const y of [1.8, 3.6, 5.4]) { if (y > h) continue; for (const z of [0, 2.2]) { b.add(B(-2.7, y - 0.1, z - 0.07, 2.7, y + 0.1, z + 0.07), steel); for (let x = -2.6; x <= 2.7; x += 0.34) b.add(new THREE.SphereGeometry(0.022, 6, 4).translate(x, y, z - 0.08), iron); } for (const x of [-2.6, -0.9, 0.9, 2.6]) b.add(B(x - 0.07, y - 0.08, 0, x + 0.07, y + 0.08, 2.2), steel); } }
+  if (kind === "frame") { // red-oxide steel skeleton of I-beams, w = how much is up (0..100): three storeys, columns then girders
+    ink = false; const h = 5.6 * Math.max(0.05, w / 100), ox = M("whSteelOx", "#9a3426"), web = M("whSteelWeb", "#6e241c");
+    for (const x of [-2.6, -0.9, 0.9, 2.6]) for (const z of [0, 2.2]) { for (const s of [-1, 1]) b.add(B(x + s * 0.07, 0, z - 0.11, x + s * 0.12, h, z + 0.11), ox); b.add(B(x - 0.07, 0, z - 0.02, x + 0.07, h, z + 0.02), web); b.add(B(x - 0.18, 0, z - 0.18, x + 0.18, 0.08, z + 0.18), iron); }
+    for (const y of [1.8, 3.6, 5.45]) { if (y > h) continue; for (const z of [0, 2.2]) { for (const s of [-1, 1]) b.add(B(-2.75, y + s * 0.09, z - 0.13, 2.75, y + s * 0.15, z + 0.13), ox); b.add(B(-2.75, y - 0.09, z - 0.03, 2.75, y + 0.09, z + 0.03), web);
+        for (const x of [-2.6, -0.9, 0.9, 2.6]) for (const d of [-0.05, 0.05]) b.add(new THREE.SphereGeometry(0.028, 6, 4).translate(x + d, y, z - 0.12), iron); }
+      for (const x of [-2.6, -0.9, 0.9, 2.6]) b.add(B(x - 0.07, y - 0.12, 0, x + 0.07, y + 0.12, 2.2), ox); } }
   if (kind === "sling") { b.add(B(-0.9, -0.1, -0.08, 0.9, 0.1, 0.08), steel); for (const s of [-0.7, 0.7]) b.add(rod(V(s, 0.1, 0), V(0, 1.0, 0), 0.015), iron); b.add(rod(V(0, 1.0, 0), V(0, 6, 0), 0.022), iron); b.add(new THREE.TorusGeometry(0.1, 0.035, 8, 16, Math.PI * 1.4).translate(0, 1.0, 0), gold); }
   if (kind === "table") { const L = (w || 20) / 10; b.add(B(-L / 2, 0.78, -0.35, L / 2, 0.84, 0.35), oak); b.add(B(-L / 2 + 0.05, 0.0, -0.3, L / 2 - 0.05, 0.78, -0.26), M("whDrape", "#2a4a7a")); }
   if (kind === "brick") { b.add(B(-0.17, -0.07, -0.08, 0.17, 0.07, 0.08), M("whBrick", "#a85a3c")); b.add(B(-0.05, -0.035, -0.083, 0.05, 0.035, -0.08), ivory); }

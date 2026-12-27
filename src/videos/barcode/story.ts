@@ -110,7 +110,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // by a man dragging four fingers toward himself: from the side, he pulls the hand back toward his knees
   man: (s, f) => { const u = u01(s, f), hx = -0.5 + 0.3 * smooth(u), h = Bc(hx, 0, 0), J: V3 = Bc(0.24, 0, 0.02);
     return { light: "day", set: "beach", flatSun: true, dof: 0.002, focus: h, cam: beachCam([-0.08, 2.3, -4.0], [-0.08, 0.12, 0], 37),
-      people: [P("joe", J, "smile", 0, { side: { phase: 0, mirror: true, kneel: true, point: add(J, -0.12, 0.62, -0.05) } })],
+      people: [P("joe", J, "smile", 0, { side: { phase: 0, mirror: true, kneel: true, carry: add(J, -0.1, 0.62, -0.05), carry2: add(J, 0.02, 0.62, -0.05) } })],
       fg: [{ kind: "grooves", p: h, w: Math.round(10 + 26 * smooth(u)), yaw: PI / 2, s: 1.4 }, { kind: "hand", p: h, yaw: PI / 2, s: 1.4 }, { kind: "sleeve", p: add(h, 0.46, 0.24, 0), to: add(J, -0.1, 0.62, -0.06), s: 1.2 }, { kind: "ball", p: add(J, -0.1, 0.62, -0.06), s: 1.2 }, { kind: "shells", p: Bc(-0.2, 0, -0.9) }, { kind: "star", p: Bc(0.3, 0, -1.6) }],
       subjects: [["the man", head(J, 0.95), 0.3], ["the hand", add(h, 0, 0.1, 0), 0.15]] }; },
   // The light it really needed, the laser, didn't exist yet: the red checkout light that would read them, years later
@@ -254,11 +254,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       fg: [{ kind: "counter", p: C, w: 20 }, { kind: "scanner", p: sc }, { kind: "pack", p: g, w: 22 }, { kind: "pinchArm", p: add(g, -0.11, 0, 0) }, { kind: "beam", p: add(g, -0.005, 0.0, -0.022), roll: PI / 2, s: 0.27 }], crop: ["the counter"],
       subjects: [["the pack", g, 0.1]] }; },
   // reportedly, a pack of gum: the shopper holds it up
-  gum: (s, f) => { const u = u01(s, f), Sh = Mk(0.08, 0, 0.6), g = add(Sh, -0.025, 1.085, -0.3), end = add(g, -0.11, 0, 0), wrist = add(end, -0.105, -0.042, 0), sh = add(Sh, -0.155, 1.135, -0.01), el = add(Sh, -0.212, 0.915, -0.17);
-    // his drawn arm on that side folds in behind the pack (a short drawn reach doubles back on itself) and the 3D sleeve, shoulder to elbow to wrist, lies over it
-    return { light: "shop", set: "market", dof: 0.01, focus: g, closeup: true, cam: mv(cm(Mk(0.042, 1.39, -1.36), Mk(0.042, 1.23, 0.6), 40), cm(Mk(0.042, 1.38, -1.27), Mk(0.042, 1.23, 0.6), 40), u),
-      people: [P("shopper", Sh, "grin", -0.3, { heading: PI, hw: [add(g, -0.035, -0.012, 0)] })],
-      fg: [{ kind: "pack", p: g, w: 22 }, { kind: "pinch", p: end }, { kind: "redarm", p: sh, to: el }, { kind: "redarm", p: el, to: wrist }, { kind: "redjoint", p: sh }, { kind: "redjoint", p: el }],
+  gum: (s, f) => { const u = u01(s, f), Sh = Mk(0.08, 0, 0.6), g = add(Sh, -0.025, 1.085, -0.3), end = add(g, -0.11, 0, 0), wrist = add(end, -0.1, -0.04, 0), sh = add(Sh, -0.165, 1.125, -0.02), el = add(Sh, -0.272, 0.935, -0.15);
+    // ONE arm: an outlined sleeve in his shirt's orange, shoulder to elbow to wrist, ending in a hand of his own skin; his drawn
+    // arm on that side is folded up behind the pack and hand, its end behind his head
+    return { light: "shop", set: "market", dof: 0.01, focus: g, closeup: true, cam: mv(cm(Mk(0.022, 1.39, -1.36), Mk(0.022, 1.23, 0.6), 40), cm(Mk(0.022, 1.38, -1.27), Mk(0.022, 1.23, 0.6), 40), u),
+      people: [P("shopper", Sh, "grin", -0.3, { heading: PI, hw: [add(Sh, -0.03, 1.21, 0)] })],
+      fg: [{ kind: "pack", p: g, w: 22 }, { kind: "pinchOwn", p: end }, { kind: "redarm", p: sh, to: el }, { kind: "redarm", p: el, to: add(wrist, -0.012, -0.006, 0) }, { kind: "redjoint", p: sh }, { kind: "redjoint", p: el }],
       subjects: [["the shopper", head(Sh), 0.25]] }; },   // the pack sits above the lowered captions (LOW_CAPS)
   // Twenty-five years after four fingers in the sand: the hand and its four lines again, seen from above
   back: (s, f) => { const u = u01(s, f), h = Bc(0, 0, 0.12 * smooth(u)), sh = add(h, 0.1, 0.6, 0.9);

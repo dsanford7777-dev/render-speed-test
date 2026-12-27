@@ -33,8 +33,8 @@ const CUTS: [string, number][] = [
   ["empty", W(6, "and")],          // and in 1854, the money ran out.
   ["men", W(7, "That")],           // That year, men said to be Know-Nothings, a secret anti-Catholic party,
   ["carry", W(7, "stole")],        // stole a marble block sent by the Pope,
-  ["dump", W(7, "and")],           // and reportedly dumped it in the Potomac.
-  ["takeover", G("with that party")],       // Men aligned with that party won control of the society running it,
+  ["dump", W(7, "and") - 5],       // and reportedly dumped it in the Potomac. (cut in the pause before "and", so the shot keeps 45 frames)
+  ["takeover", W(8, "Men")],       // Men aligned with that party won control of the society running it,
   ["leave", G("running it")],          // and donors walked away.
   ["congress", W(9, "In")],        // In 1876, Congress took over,
   ["casey", W(9, "and")],          // and Army engineer Thomas Casey shored up the foundation.
@@ -49,7 +49,7 @@ const CUTS: [string, number][] = [
   ["can", W(16, "So")],            // So the monument's crown jewel is soda-can metal.
   ["end", W(17, "Would")],         // Would you have torn it down and started over?
 ];
-export const SHOTS: ShotDef[] = CUTS.map(([g, a]) => [g, snap(a)] as [string, number]).map(([g, a], i, L) => ({ id: i + 1, g, a, b: i === L.length - 1 ? TOTAL : L[i + 1][1], k: "3d" as const }));
+export const SHOTS: ShotDef[] = CUTS.map(([g, a]) => [g, g === "dump" ? a : snap(a)] as [string, number]).map(([g, a], i, L) => ({ id: i + 1, g, a, b: i === L.length - 1 ? TOTAL : L[i + 1][1], k: "3d" as const }));
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
 
 export type Cam = { pos: V3; look: V3; fov: number; roll: number };
@@ -206,15 +206,23 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       
       fg: [mon(STUMP), { kind: "popeBlock", p: blk, yaw: 0.35 }, { kind: "popeBarrow", p: bar, w: 94 }], crop: ["the stump"],
       subjects: [["the block", add(blk, 0, 0.25, 0), 0.3]] }; },
-  // and reportedly dumped it in the Potomac: the block tips off the end of a wharf and hits the river
-  dump: (s, f) => { const d = f - s.a, fall = clamp01((d - 6) / 18), blk = Rv(0.05, 0.5 - 1.7 * fall * fall, 1.68 + 1.85 * fall), A = Rv(0.76, 0.5, 1.2), Bq = Rv(-0.56, 0.5, 1.3);
-    const cam = move({ pos: Rv(0, 3.15, -4.0), look: Rv(0, 0.5, 2.6) }, { pos: Rv(0, 3.1, -3.8), look: Rv(0, 0.55, 2.6) }, f, s.a, s.b);
-    return { light: "night", set: "river", dof: 0.006, focus: blk, cam: { ...cam, fov: 48 },
-      people: [P("kn2", A, "sly", -0.6, { heading: PI + 0.8, y0: 0.5 }), P("kn1", Bq, "set", 0.6, { heading: PI - 0.8, y0: 0.5 })],
-      fg: [{ kind: "popeBlock", p: blk, tilt: 0.9 * fall, yaw: 0.35 }, ...(d >= 22 ? [{ kind: "splash", p: Rv(0.05, -0.38, 3.55), w: Math.min(10, Math.floor((d - 22) / 2.2)) } as Fg[number]] : [])],
-      subjects: [["a man", head(A), 0.25], ["the splash", Rv(0.05, 0.0, 3.5), 0.5]] }; },
+  // and reportedly dumped it in the Potomac: two men push the block along the wharf to its end and tip it over, hands on it
+  // until it goes; it falls clear of the planks (deck top y 0.5, end z 2) into the river, seen from out over the water
+  dump: (s, f) => { const d = f - s.a, push = smooth(d / 14), tip = clamp01((d - 14) / 8), fly = clamp01((d - 22) / 12);
+    // pushed to where its middle is over the deck's end, turned about that edge, then thrown clear: no point ever inside the planks
+    const th = 1.15 * tip * tip + 0.9 * fly, bz = 1.5 + 0.5 * push + 1.1 * fly, by = 0.5 + 0.1 * fly - 1.6 * fly * fly, blk = Rv(0, by, bz);
+    const mz = 1.27 + 0.5 * push, A = Rv(0.64, 0.5, mz), Bq = Rv(-0.92, 0.5, mz);
+    // a point of the block (local y up, z forward) after its tip
+    const on = (x: number, y: number, z: number): V3 => Rv(x, by + y * Math.cos(th) - z * Math.sin(th), bz + y * Math.sin(th) + z * Math.cos(th));
+    const holds = d < 23, gA = on(0.31, 0.47, -0.2), gB = on(-0.31, 0.5, -0.12), walk = d < 14 ? { march: d * 0.07 } : {};
+    const cam = move({ pos: Rv(5.55, 3.22, 7.75), look: Rv(0, 0.14, 2.2) }, { pos: Rv(5.4, 3.18, 7.55), look: Rv(0, 0.14, 2.2) }, f, s.a, s.b);
+    return { light: "night", set: "river", dof: 0.004, focus: on(0, 0.25, 0), cam: { ...cam, fov: 48 }, sun: [-0.3, 0.6, 0.6],
+      people: [P("kn2", A, "sly", -0.6, { heading: 0.2, y0: 0.5, ...walk, ...(holds ? { hw: [gA], skinHands: true } : {}) }),
+        P("kn1", Bq, "set", 0.6, { heading: 0.9, y0: 0.5, ...walk, ...(holds ? { hw: [gB], skinHands: true } : {}) })],
+      fg: [{ kind: "popeBlock", p: blk, tilt: th }, ...(d >= 32 ? [{ kind: "splash", p: Rv(0, -0.38, 3.12), w: Math.min(10, Math.floor((d - 32) / 1.3)) } as Fg[number]] : [])],
+      subjects: [["a man", head(A), 0.25], ["the splash", Rv(0, -0.3, 3.1), 0.5]] }; },
   // Men aligned with that party won control of the society running it: the new man takes the chair's place; his two friends close round
-  takeover: (s, f) => { const Bs = Rm(0, 0, 0.6), A = Rm(0.74, 0, 0.95), Bq = Rm(-0.74, 0, 0.95), gv = add(Bs, -0.3, 0.93, -0.35);
+  takeover: (s, f) => { const Bs = Rm(0, 0, 0.6), A = Rm(0.74, 0, 0.95), Bq = Rm(-0.69, 0, 0.95), gv = add(Bs, -0.3, 0.93, -0.35);
     const cam = move({ pos: Rm(0, 1.7, -4.95), look: Rm(0, 1.05, 0.6) }, { pos: Rm(0, 1.68, -4.7), look: Rm(0, 1.05, 0.6) }, f, s.a, s.b);
     return { light: "room", set: "room", lampAt: Rm(1, 3.0, -1.8), dof: 0.01, focus: head(Bs), cam: { ...cam, fov: 50 },
       people: [P("boss", Bs, "sly", 0, { heading: PI, hw: [gv] }), P("kn2", A, "sly", -0.4, { heading: PI + 0.35 }), P("kn3", Bq, "set", 0.4, { heading: PI - 0.35 })], grips: [gv],
@@ -260,7 +268,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = move({ pos: Qy(0, 2.1, 0.2), look: Qy(0, 1.05, 7) }, { pos: Qy(0, 2.05, 0.6), look: Qy(0, 1.05, 7) }, f, s.a, s.b);
     const h1 = add(A, -0.3, 0.9, -0.2), h2 = add(Bq, 0.3, 0.9, -0.2);
     void u;
-    return { light: "day", set: "quarry", dof: 0.004, focus: Qy(0, 0.8, 6.4), cam: { ...cam, fov: 50 },
+    return { light: "day", set: "quarry", flatSun: true, dof: 0.004, focus: Qy(0, 0.8, 6.4), cam: { ...cam, fov: 50 },
       people: [P("work2", A, "smile", -0.5, { heading: PI + 0.5, hw: [h1] }), P("work1", Bq, "set", 0.5, { heading: PI - 0.5, hw: [h2] })], grips: [h1, h2],
       fg: [{ kind: "block", p: Qy(0, 0, 6.3) }, { kind: "block", p: Qy(0.1, 0.7, 6.4), yaw: 0.15 }, { kind: "block", p: Qy(-1.9, 0, 8.6), yaw: 0.4 }, { kind: "block", p: Qy(1.8, 0, 8.8), yaw: -0.3 }, { kind: "crowbar", p: add(h1, -0.175, 0.096, 0), roll: -0.5 }, { kind: "crowbar", p: add(h2, 0.175, 0.096, 0), roll: 0.5 }],
       subjects: [["a quarryman", head(A), 0.25], ["the white block", Qy(0, 1.0, 5.9), 0.3]] }; },

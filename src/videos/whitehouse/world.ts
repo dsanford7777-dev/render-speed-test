@@ -115,6 +115,7 @@ export class WhWorld {
 
     // ---------------- the sets ----------------
     this.house.group.visible = set === "house"; this.room.group.visible = set === "room"; this.shell.group.visible = set === "shell"; this.street.group.visible = set === "street";
+    if (set === "shell") { this.shell.front.visible = !st.noFront; this.shell.open.visible = !!st.noFront; }
     if (set === "room" && st.lampAt) this.room.lamp.position.set(...st.lampAt);
     if (set === "house") { const h = st.house ?? {}, H0 = this.house;
       H0.closed.visible = !h.cut; H0.broke.visible = h.cut === "broke"; H0.fresh.visible = h.cut === "fresh"; H0.portico.visible = !h.noPortico; H0.cracks.visible = !!h.cracks; H0.fire.visible = !!h.fire;
