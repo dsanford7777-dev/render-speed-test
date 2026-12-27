@@ -280,7 +280,7 @@ export const buildSkyraider = (prop: "spin" | "stop" | "bent" = "spin", gear = f
     // eastwood: a lighter top than the fuselage and a white star roundel on each wing top, so the planform reads from above
     const inner = wing(0.6 * s, 3.2 * s, 1.6, -1.25, 1.45, -1.05, 0.28); inner.translate(0, -0.5, 0); b.add(inner, wingM);
     const outer = wing(0, 4.45 * s, 1.45, -1.05, 1.1, -0.5, 0.2); outer.rotateZ(s * 0.1); outer.translate(3.2 * s, -0.5, 0); b.add(outer, wingM);
-    { const st = new THREE.CircleGeometry(0.62, 28); st.rotateX(-Math.PI / 2); st.translate(5.0 * s, -0.5 + 0.12 + 1.8 * Math.sin(0.1), 0.25); b.add(st, starM()); }
+    { const st = new THREE.CircleGeometry(0.62, 28); st.rotateX(-Math.PI / 2); st.translate(5.0 * s, -0.5 + 0.2 + 1.8 * Math.sin(0.1), 0.25); b.add(st, starM()); }
     // a rounded tip
     const tip = new THREE.SphereGeometry(1, 12, 8); tip.scale(0.14, 0.11, 0.82); tip.translate(7.62 * s, -0.5 + 4.45 * Math.sin(0.1), 0.3); b.add(tip, blue);
     // the tailplane

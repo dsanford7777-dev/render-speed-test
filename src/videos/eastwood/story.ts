@@ -14,7 +14,7 @@ export type ShotDef = { id: number; g: string; a: number; b: number; k: "3d" };
 export type Light = "coastF" | "coastN" | "coastD" | "today" | "baseN" | "baseD" | "cut" | "bed" | "cockpit" | "af58" | "pent" | "brief";
 
 /** the captions' tidy grouping (shared/capgroup.ts) and the phrases it must never split */
-export const CAP_TIDY = { size: 55, width: 690, keep: ["navy bomber", "out of fuel", "the pacific", "clint eastwood", "the radios", "lack of oxygen", "rough water", "the pilot", "open sea", "navy plane", "21-year-old army private", "army private", "fort ord", "point reyes", "san francisco", "right side up", "life rafts", "rubber life rafts", "the breakers", "his raft", "back out", "rca radio station", "radio station", "the operator", "soaked soldier", "hardly speak", "a ranch", "the coast guard", "coast guard", "both unhurt", "the next day", "the newspapers", "strange part", "nearly drowned", "swimming instructor", "65 years later", "a pilot", "a jet", "a river", "his pilot", "16 months later", "night mission", "korean war", "that ride"] };
+export const CAP_TIDY = { size: 55, width: 690, keep: ["navy bomber", "out of fuel", "the pacific", "clint eastwood", "the radios", "lack of oxygen", "rough water", "the pilot", "open sea", "21-year-old army private", "army private", "fort ord", "point reyes", "san francisco", "right side up", "life rafts", "rubber life rafts", "the breakers", "his raft", "back out", "rca radio station", "radio station", "the operator", "soaked soldier", "hardly speak", "a ranch", "the coast guard", "coast guard", "both unhurt", "the next day", "the newspapers", "strange part", "nearly drowned", "swimming instructor", "65 years later", "a pilot", "a jet", "a river", "his pilot", "16 months later", "night mission", "korean war", "that ride"] };
 export const GROUPS = groupWords(words(), [], FPS, CAP_TIDY);
 export const GROUP_STARTS = GROUPS.map((g) => Math.ceil(g.s * FPS));
 const snap = (f: number) => (f === 0 ? 0 : GROUP_STARTS.reduce((b, g) => (Math.abs(g - f) < Math.abs(b - f) ? g : b), GROUP_STARTS[0]));
@@ -27,22 +27,21 @@ const CUTS: [string, number][] = [
   ["hookA", 0],                  // A Navy bomber ran out of fuel over the Pacific...
   ["hookB", W(0, "and")],        // and crammed in the back was a hitchhiker: Clint Eastwood. The radios went out. He was getting woozy from lack of oxygen.
   ["fog", W(2, "With")],         // With fog rolling in over rough water, the pilot put the plane down on the open sea.
-  ["hitch", W(3, "You")],        // You see, he was hitching a ride home on a Navy plane.
-  ["ord", W(4, "Eastwood")],     // Eastwood, a 21-year-old Army private, was heading back to Fort Ord from Seattle.
-  ["reyes", W(5, "The")],        // The plane came down off Point Reyes, north of San Francisco, right side up.
-  ["rafts", W(6, "Both")],       // Both men got out of the sinking plane and inflated rubber life rafts.
-  ["split", W(7, "They")],       // They paddled together toward shore, until the breakers split them up.
-  ["throw", W(8, "The")],        // The surf threw Eastwood out of his raft.
-  ["back", W(9, "Every")],       // Every time he got close, it dragged him back out.
-  ["ashore", W(10, "He")],       // He dragged himself ashore and stumbled into an RCA radio station.
-  ["operator", W(11, "The")],    // The operator said the soaked soldier was dazed and could hardly speak.
-  ["ranch", W(12, "The")],       // The pilot's raft reached a ranch up the coast.
+  ["ord", W(3, "Eastwood")],     // Eastwood, a 21-year-old Army private, was heading back to Fort Ord from Seattle.
+  ["reyes", W(4, "The")],        // The plane came down off Point Reyes, north of San Francisco, right side up.
+  ["rafts", W(5, "Both")],       // Both men got out of the sinking plane and inflated rubber life rafts.
+  ["split", W(6, "They")],       // They paddled together toward shore, until the breakers split them up.
+  ["throw", W(7, "The")],        // The surf threw Eastwood out of his raft.
+  ["back", W(8, "Every")],       // Every time he got close, it dragged him back out.
+  ["ashore", W(9, "He")],       // He dragged himself ashore and stumbled into an RCA radio station.
+  ["operator", W(10, "The")],    // The operator said the soaked soldier was dazed and could hardly speak.
+  ["ranch", W(11, "The")],       // The pilot's raft reached a ranch up the coast.
   ["reunite", G("the coast guard")], // The Coast Guard reunited them, both unhurt.
-  ["paper", W(13, "The")],       // The next day, it was in the newspapers.
-  ["swim", W(14, "And")],        // And the strange part? The soldier who nearly drowned was a swimming instructor.
-  ["sully", W(15, "65")],        // 65 years later, he directed a film about a pilot landing a jet on a river.
-  ["vanish", W(16, "As")],       // As for his pilot... 16 months later, he vanished on a night mission in the Korean War.
-  ["end", W(17, "Would")],       // Would you have hitched that ride? (the end card)
+  ["paper", W(12, "The")],       // The next day, it was in the newspapers.
+  ["swim", W(13, "And")],        // And the strange part? The soldier who nearly drowned was a swimming instructor.
+  ["sully", W(14, "65")],        // 65 years later, he directed a film about a pilot landing a jet on a river.
+  ["vanish", W(15, "As")],       // As for his pilot... 16 months later, he vanished on a night mission in the Korean War.
+  ["end", W(16, "Would")],       // Would you have hitched that ride? (the end card)
 ];
 export const SHOTS: ShotDef[] = CUTS.map(([g, a]) => [g, snap(a)] as [string, number]).map(([g, a], i, L) => ({ id: i + 1, g, a, b: i === L.length - 1 ? TOTAL : L[i + 1][1], k: "3d" as const }));
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -160,17 +159,18 @@ const foam = (pts: number[][], w = 3.2) => pts.map(([x, z]) => ({ kind: "boatwak
 const PACK: V3 = add(CK, -0.52, 0.36, 0);
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
-  // A Navy bomber ran out of fuel over the Pacific...: FIRST FRAME (the strangest moment, readable muted): fog over a grey sea;
-  // seen from above at a quarter, the blue Navy Skyraider floats upright and whole, bent prop stopped, foam round it; the young
-  // Army soldier stands on its wing, startled, one arm up; the pilot sits in a yellow raft beside the wing (pill AD SKYRAIDER)
-  hookA: (s, f) => { const p = Co(-3, 0.55, 40), yaw = 0.9, pitch = 0.08, E = add(p, ...rot([4.6, -0.25, 0.2], yaw, pitch)), r2 = add(E, 1.0, -0.35, -3.4);
-    const cam = { ...move({ pos: Co(4.85, 5.55, 17.25), look: Co(-3.4, -1.0, 39.5) }, { pos: Co(4.75, 5.5, 17.6), look: Co(-3.4, -1.0, 39.5) }, f, s.a, s.b), fov: 50 };
+  // A Navy bomber ran out of fuel over the Pacific...: FIRST FRAME (the strangest moment, readable muted): close on the young
+  // Army private in green standing scared on the wing of the ditched Navy Skyraider, the white stars on fuselage and wing round
+  // him, water at the wing root; the pilot sits in a yellow raft behind (no label: the picture is the point)
+  hookA: (s, f) => { const p = Co(-3, 0.5, 40), yaw = 0.9, pitch = 0.04;
+    const wp = (x: number, z: number, y: number): V3 => { const q = add(p, ...rot([x, 0, z], yaw)); return [q[0], y, q[2]]; };
+    const E = add(p, ...rot([3.6, -0.3, 0.3], yaw, pitch)), r2 = wp(2.5, -3.0, 0.02);
+    const cam = move({ pos: wp(6.4, 4.2, 2.3), look: wp(3.3, 0, 0.85), fov: 48 }, { pos: wp(6.26, 4.0, 2.24), look: wp(3.3, 0, 0.85), fov: 48 }, f, s.a, s.b);
     const b = rafter("andH", r2, cam, "set");
-    return { light: "coastF", flatSun: true, dof: 0.006, focus: E, cam,
+    return { light: "coastF", flatSun: true, dof: 0.006, focus: head(E), cam,
       people: [P("eastwood", E, "shock", 0, { onBoard: true, heading: yawTo(E, cam), wave: 1 }), b.person],
-      fg: [plane("adbent", p, yaw, pitch, 0.03), { kind: "ring", p: [p[0], 0, p[2]] as V3, w: 10 }, { kind: "raft", p: r2, yaw: 0.9 }, b.paddle, ...foam([[0.8, 31.5], [-2.4, 30.0], [3.2, 28.6], [-0.6, 27.0]], 3.4)],
-      wholes: ADKEYS(p, yaw, pitch, 0.03),
-      subjects: [["the soldier", head(E), 0.25], ["the Skyraider", add(p, 0, 0.4, 0), 2]] }; },
+      fg: [plane("adbent", p, yaw, pitch), { kind: "ring", p: [p[0], 0, p[2]] as V3, w: 10 }, { kind: "raft", p: r2, yaw: 0.9 }, b.paddle, ...foam([[0.8, 31.5], [-2.4, 30.0], [3.2, 28.6], [-0.6, 27.0]], 3.4)],
+      crop: ["the Skyraider"], subjects: [["the soldier", head(E), 0.25]] }; },
   // ...and crammed in the back was a hitchhiker: Clint Eastwood. The radios went out. He was getting woozy from lack of oxygen.:
   // inside the plane's cramped rear compartment by day: the soldier sits hunched on a parachute pack under the low curved
   // ceiling, ribs and a round window behind him; the camera creeps in; at "He was getting woozy" his face goes heavy-eyed and he
@@ -193,12 +193,6 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = { pos: Co(8, 4.2, 26), look: add(p, 0, -1.6, 0), fov: 46, roll: 0 };
     return { light: "coastF", flatSun: true, dof: 0.005, focus: p, cam, fg: [plane("adstop", p, yaw, 0.06, 0.04), ...foam([[2, 40], [-6, 48], [10, 52], [-14, 58]], 4)],
       wholes: ADKEYS(p, yaw, 0.06, 0.04), likeOk: ["the Skyraider"], subjects: [["the Skyraider", p, 3]] }; },
-  // You see, he was hitching a ride home on a Navy plane.: earlier that day, in clear weather: the Skyraider flies along the coast,
-  // its prop a blur, the beach and the dunes below
-  hitch: (s, f) => { const t = f - s.a, p = Co(12 - 0.3 * t, 26, 44), yaw = -PI / 2;
-    const cam = { pos: Co(2, 24.5, 6), look: [p[0] * 0.75 + 0.5, 28.6, 44] as V3, fov: 46, roll: 0 };
-    return { light: "coastD", flatSun: true, dof: 0.004, focus: p, cam, fg: [plane("adfly", p, yaw, 0, -0.1)],
-      wholes: ADKEYS(p, yaw, 0, -0.1), likeOk: ["the Skyraider"], subjects: [["the Skyraider", p, 2]] }; },
   // Eastwood, a 21-year-old Army private, was heading back to Fort Ord from Seattle.: on the Navy air station's apron by day: the
   // young private in his olive uniform and cap, smiling, the parked Skyraider well behind him (pill ARMY PRIVATE, 21 / FORT ORD)
   ord: (s, f) => { const E = Ba(30.5, 0, -40), pp = Ba(25.5, AD_PARK_Y, 34), yaw = PI - 0.75;
@@ -337,7 +331,7 @@ export const specAt = (s: ShotDef, f: number): St3 => {
   return { ...st, focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
 };
 /** a sideways blur on the cuts that whip, and on the cuts inside a shot */
-const WHIP = new Set(["hitch", "ord", "rafts", "ashore", "operator", "ranch", "paper", "swim", "sully", "vanish", "end"]);
+const WHIP = new Set(["ord", "rafts", "ashore", "operator", "ranch", "paper", "swim", "sully", "vanish", "end"]);
 /** cuts inside a shot (a new angle on the same moment), each on a caption group's start */
 const INNER: Record<string, () => number> = { fog: () => W(2, "the") };
 export const innerCuts = (g: string): number[] => { const k = INNER[g]; if (!k) return []; const f = k(); return f > 0 ? [f] : []; };
@@ -352,7 +346,6 @@ const S = (g: string) => SHOTS.find((x) => x.g === g)!.a;
 /** the sub line's size */
 export const SUB = 58;
 export const ITEMS = (): Item[] => ([
-  { key: "ad", kind: "pill", noPop: true, text: "AD SKYRAIDER", sub: "U.S. NAVY", f0: 0, f1: B("hookA"), y: 21, size: 86 },
   { key: "clint", kind: "pill", text: "CLINT EASTWOOD", f0: G("clint"), f1: W(1, "He"), y: 21, size: 84 },
   { key: "pvt", kind: "pill", text: "ARMY PRIVATE, 21", sub: "FORT ORD, CALIF.", f0: S("ord"), f1: B("ord"), y: 21, size: 86 },
   { key: "reyes", kind: "pill", text: "POINT REYES", sub: "MARIN COUNTY, CALIF.", f0: S("reyes"), f1: B("reyes"), y: 21, size: 90 },
