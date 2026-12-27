@@ -66,6 +66,7 @@ export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?
 /** things held up: the city's order (a letter), the Public Ledger, a phone */
 export type CardKind = "letter" | "ledger" | "phone";
 export type Card = { kind: CardKind; p: V3; spin: number; s: number; flat?: boolean; wall?: boolean };
+export type Tube = { pts: V3[]; r: number; kind: "rope" | "sally" | "mark" | "skin" | "sleeve" | "wood" | "iron" };
 export type St3 = {
   light: Light;
   /** switch the sun's shadow map off for this picture */
@@ -73,6 +74,8 @@ export type St3 = {
   cam: Cam; dof?: number; focus?: V3; closeup?: boolean; shadowR?: number; sun?: V3;
   people?: Person3[]; subjects?: [string, V3, number][];
   cards?: Card[];
+  /** round things drawn point to point with an ink edge (world.ts): bell ropes, rattle marks, a pointing hand */
+  tubes?: Tube[];
   /** hands on a held card: ink dots at these points (the holder's hands end there too) */
   grips?: V3[];
   /** things that must be whole in frame or fully out (name, min corner, max corner) */
@@ -120,17 +123,25 @@ const bellBox = (ax: V3, name = "the bell"): [string, V3, V3] => [name, add(ax, 
 const BH = 0.62; // the subject point on the bell: its waist
 /** the bell's stage at frame f between frames a and b through the given stages */
 const stage = (f: number, a: number, b: number, list: number[]) => list[Math.min(list.length - 1, Math.max(0, Math.floor(((f - a) / Math.max(1, b - a)) * list.length)))];
+/** the ringing wheel's middle (bprops bellW) in the belfry, and the rope's run over its rim down to its front */
+const WHEEL: V3 = add(AX_B, 1.14, 0, 0);
+const overRim = (): V3[] => [100, 125, 150, 172].map((d) => add(WHEEL, 0, 0.535 * Math.sin((d * Math.PI) / 180), 0.535 * Math.cos((d * Math.PI) / 180)));
 /** a hall visitor's barrier in front of the bell */
 const barrier = (): { kind: string; p: V3; w: number } => ({ kind: "barrier", p: Hl(0, 0, -0.15), w: 26 });
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
-  // The famous crack in the Liberty Bell isn't the crack.: the bell big and whole on its stand in the bright glass hall, its wide
-  // crack toward us; Independence Hall's tower through the glass behind; a slow push in (pill LIBERTY BELL)
-  hookA: (s, f) => { const cam = move({ pos: Hl(0.55, 1.3, -2.4), look: Hl(0.05, 0.85, 1.2) }, { pos: Hl(0.45, 1.28, -2.05), look: Hl(0.05, 0.85, 1.2) }, f, s.a, s.b);
-    return { light: "hall", dof: 0.01, focus: face(AX_H, 0.3), cam,
-      fg: [{ kind: "bell", p: AX_H, w: 0 }, { kind: "stand", p: Hl(STAND.x, 0, STAND.z) }],
-      wholes: [bellBox(AX_H)], likeOk: ["the bell"],
-      subjects: [["the bell", face(AX_H, BH), 0.3], ["the crack", face(AX_H, 0.25), 0.05]] }; },
+  // The famous crack in the Liberty Bell isn't the crack.: frame 0 is the strangest moment (PRODUCTION.md "First frame"): a
+  // workman boring a drill into the crack of the Liberty Bell, big and close, both hands on the brace (pill LIBERTY BELL)
+  hookA: (s, f) => { const tip = face(AX_B, 0.27), dx = 0.93, dz = -0.368, yaw = Math.atan2(-dx, -dz), Wk: V3 = [tip[0] + dx * 0.77, 0, tip[2] + dz * 0.77];
+    const turn = 0.035 * Math.sin((f - s.a) * 0.55), kn = add(tip, dx * 0.49, 0, dz * 0.49), gr = add(tip, dx * 0.33 + Math.cos(yaw) * 0.13, turn, dz * 0.33 - Math.sin(yaw) * 0.13);
+    const cam = move({ pos: Rm(0.34, 1.5, -2.55), look: Rm(0.34, 1.33, 0.6) }, { pos: Rm(0.33, 1.49, -2.45), look: Rm(0.33, 1.33, 0.6) }, f, s.a, s.b);
+    // bronze chips and sparks flying off the bit
+    const chip = [[-0.05, 0.09], [-0.11, 0.03], [-0.09, -0.07], [0.02, 0.11]].map(([x, y], i) => { const k = 0.8 + 0.3 * Math.sin(f * 1.3 + i * 2); return { pts: [add(tip, x * 0.5 * k, y * 0.5 * k, -0.03), add(tip, x * 1.3 * k, y * 1.3 * k, -0.04)], r: 0.008, kind: "mark" as const }; });
+    return { light: "belfry", lampAt: Rm(0.3, 2.4, -1.4), dof: 0.01, focus: tip, cam: { ...cam, fov: 52 },
+      people: [P("smith1", Wk, "set", -0.6, { heading: PI + 0.9, hw: [kn, gr] })], grips: [kn, gr],
+      fg: [{ kind: "bell", p: AX_B, w: 11 }, { kind: "frame", p: Rm(FRAME.x, 0, FRAME.z) }, { kind: "brace", p: tip, yaw }], tubes: chip,
+      crop: ["the bell"], likeOk: ["the bell"],
+      subjects: [["the worker", head(Wk), 0.25], ["the drill in the crack", tip, 0.05]] }; },
   // It's the repair. Workers made that wide gap: close on the wide gap: its dark inside and the round drill marks along its edges,
   // the camera gliding up it
   repair: (s, f) => { const u = u01(s, f), y = 0.12 + 0.2 * u, c = face(AX_H, y);
@@ -147,14 +158,17 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       fg: [{ kind: "bell", p: AX_B, w: 6 }, { kind: "frame", p: Rm(FRAME.x, 0, FRAME.z) }, { kind: "brace", p: tip, yaw }],
       crop: ["the bell"], likeOk: ["the bell"],
       subjects: [["the worker", head(Wk), 0.25], ["the brace", tip, 0.05]] }; },
-  // Look closely, and you can still see the drill marks running down it.: today, a visitor at the barrier leans toward the bell
-  // and its wide gap; the camera drifts down with the gap from its top to the lip
-  marks: (s, f) => { const u = u01(s, f), V1 = Hl(0.5, 0, -0.5), c = face(AX_H, 0.44 - 0.3 * u);
-    const cam = { pos: [-0.15, c[1] + 0.35, -3.1] as V3, look: [0.38, c[1] + 0.1, c[2]] as V3, fov: 54, roll: 0 };
-    return { light: "hall", dof: 0.02, focus: c, cam,
-      people: [P("v3", V1, "smile", -0.6, { heading: PI + 0.5, lean: 0.2 })],
-      fg: [{ kind: "bell", p: AX_H, w: 0 }, { kind: "stand", p: Hl(STAND.x, 0, STAND.z) }, barrier()], crop: ["the bell"], likeOk: ["the bell"],
-      subjects: [["the gap", c, 0.05], ["the visitor", head(V1), 0.25]] }; },
+  // Look closely, and you can still see the drill marks running down it.: today, very close and from the side and a little below:
+  // the rows of half-round drill holes down both walls of the gap; a visitor's finger (red sleeve) traces down them
+  marks: (s, f) => { const u = smooth(u01(s, f)), y = 0.34 - 0.17 * u, c = face(AX_H, y);
+    const cam = { pos: add(c, -0.4, -0.13, -0.57), look: add(c, 0.012, -0.012, 0), fov: 40, roll: -0.12 };
+    const tipP = add(c, 0.032, -0.004, -0.016), k1 = add(tipP, 0.052, -0.012, -0.018), palm = add(k1, 0.022, -0.012, -0.008), wr = add(palm, 0.022, -0.016, -0.006);
+    return { light: "hall", closeup: true, dof: 0.01, focus: c, cam,
+      fg: [{ kind: "bell", p: AX_H, w: 0 }, { kind: "stand", p: Hl(STAND.x, 0, STAND.z) }], crop: ["the bell"], likeOk: ["the bell"],
+      tubes: [{ pts: [tipP, k1], r: 0.0095, kind: "skin" }, { pts: [k1, palm], r: 0.027, kind: "skin" },
+        { pts: [add(k1, -0.004, -0.017, -0.004), add(k1, -0.02, -0.02, -0.004)], r: 0.0095, kind: "skin" }, { pts: [add(k1, 0.008, -0.034, -0.002), add(k1, -0.006, -0.038, -0.002)], r: 0.009, kind: "skin" },
+        { pts: [palm, wr], r: 0.022, kind: "skin" }, { pts: [wr, add(wr, 0.09, -0.075, -0.03), add(wr, 0.32, -0.3, -0.1)], r: 0.032, kind: "sleeve" }],
+      subjects: [["the drill marks", c, 0.05]] }; },
   // The crack that really silenced the bell is one most people miss.: the camera rises from the top of the gap up the thin dark
   // line, through PHILADA and LIBERTY, then eases back to show the whole front: the thin line above the wide gap
   hair: (s, f) => { const u = u01(s, f), k = smooth(u / 0.55), back = smooth((u - 0.55) / 0.45), c = face(AX_H, BY.gapTop + (BY.crackTop - BY.gapTop) * k);
@@ -164,15 +178,18 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [], cards: [], grips: [],
       fg: [{ kind: "bell", p: AX_H, w: 0 }, { kind: "stand", p: Hl(STAND.x, 0, STAND.z) }, barrier()], crop: ["the bell"], likeOk: ["the bell"],
       subjects: [["the thin crack", c, 0.05]] }; },
-  // You see, nobody wrote down when, but most likely, after about 90 years of hard ringing,: the belfry, years of ringing: the
-  // ringer hauls on the wheel's rope, the bell swinging high in its frame
-  ring: (s, f) => { const t = (f - s.a) / FPS, sw = 0.55 * Math.sin(t * 2.4), Rg = Rm(1.5, 0, -0.5), hy = 1.25 + 0.12 * Math.sin(t * 2.4 + 1.6);
-    const cam = move({ pos: Rm(0.75, 1.5, -4.1), look: Rm(0.85, 1.4, 0.5) }, { pos: Rm(0.75, 1.5, -3.8), look: Rm(0.85, 1.4, 0.5) }, f, s.a, s.b);
-    return { light: "belfry", lampAt: Rm(-0.6, 2.8, -1.6), dof: 0.01, focus: head(Rg), cam: { ...cam, fov: 60 },
-      people: [P("ringer", Rg, "set", 0.3, { heading: PI, hw: [Rm(1.14, hy + 0.22, -0.5), Rm(1.14, hy - 0.05, -0.5)] })],
-      fg: [{ kind: "bellW", p: AX_B, w: 10, tilt: sw }, { kind: "frame", p: Rm(FRAME.x, 0, FRAME.z) }, { kind: "rope", p: Rm(1.14, 2.15, -0.5), w: 16 }],
+  // You see, nobody wrote down when, but most likely, after about 90 years of hard ringing,: the belfry, seen from the wheel's
+  // side: the rope runs over the big wheel's rim and the ringer hauls on its striped grip, the bell swinging behind
+  ring: (s, f) => { const t = (f - s.a) / FPS, sw = 0.55 * Math.sin(t * 2.4), pull = 0.13 * Math.sin(t * 2.4 + 1.6);
+    const cam = move({ pos: Rm(3.0, 1.65, -3.0), look: Rm(0.82, 1.45, 0.75) }, { pos: Rm(2.85, 1.63, -2.75), look: Rm(0.82, 1.45, 0.75) }, f, s.a, s.b);
+    const H = Rm(1.62, 1.1 + pull, 0.1), r = camRight(cam), Rg = add([H[0], 0, H[2]], -r[0] * 0.27, 0, -r[2] * 0.27);
+    return { light: "belfry", lampAt: Rm(1.8, 3.0, -1.4), dof: 0.01, focus: head(Rg), cam: { ...cam, fov: 58 },
+      people: [P("ringer", Rg, "set", 0.3, { heading: PI - 0.5, hw: [add(H, 0, 0.12, 0), add(H, 0, -0.14, 0)] })], grips: [add(H, 0.026, 0.12, -0.026), add(H, 0.026, -0.14, -0.026)],
+      fg: [{ kind: "bellW", p: AX_B, w: 10, tilt: sw }, { kind: "frame", p: Rm(FRAME.x, 0, FRAME.z) }],
+      tubes: [{ pts: [...overRim(), add(H, -0.01, 0.55, 0.03), add(H, 0, 0.15, 0), add(H, 0, -0.15, 0), add(H, 0.04, -0.75, -0.04), Rm(1.62, 0.035, -0.08), Rm(1.42, 0.035, -0.22), Rm(1.2, 0.035, -0.02), Rm(1.38, 0.035, 0.14)], r: 0.026, kind: "rope" },
+        { pts: [add(H, -0.006, 0.45, 0.018), add(H, 0, 0.2, 0.001)], r: 0.052, kind: "sally" }],
       crop: ["the frame"],
-      subjects: [["the ringer", head(Rg), 0.25], ["the bell", add(AX_B, 0, -0.5, 0), 0.4]] }; },
+      subjects: [["the ringer", head(Rg), 0.25], ["the bell", add(AX_B, 0, -0.5, 0), 0.75]] }; },
   // the bell split. A thin crack like that: close on the bell's lip at rest: a thin dark line runs up from the lip
   split: (s, f) => { const u = u01(s, f), c = face(AX_B, 0.2), w = stage(f, s.a, s.a + 24, [10, 9, 1]);
     const cam = move({ pos: add(c, 0.35, 0.18, -1.0), look: add(c, 0, 0.05, 0) }, { pos: add(c, 0.25, 0.15, -0.8), look: add(c, 0, 0.05, 0) }, f, s.a, s.b);
@@ -180,14 +197,18 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "belfry", lampAt: Rm(-0.4, 2.2, -0.8), closeup: true, dof: 0.02, focus: c, cam: { ...cam, fov: 40 },
       fg: [{ kind: "bell", p: AX_B, w }, { kind: "frame", p: Rm(FRAME.x, 0, FRAME.z) }], crop: ["the bell"], likeOk: ["the bell"],
       subjects: [["the crack", c, 0.05]] }; },
-  // rattles every time the bell rings.: the ringer pulls again; the cracked bell swings and buzzes (a shake), his face pained
-  rattle: (s, f) => { const t = (f - s.a) / FPS, sw = 0.4 * Math.sin(t * 2.6), Rg = Rm(1.5, 0, -0.5), hy = 1.25 + 0.1 * Math.sin(t * 2.6 + 1.6), jit = 0.006 * Math.sin(f * 2.1);
-    const cam = move({ pos: Rm(2.3, 1.6, -3.7), look: Rm(0.55, 1.35, 0.6) }, { pos: Rm(2.15, 1.6, -3.4), look: Rm(0.55, 1.35, 0.6) }, f, s.a, s.b);
-    return { light: "belfry", lampAt: Rm(1.2, 2.8, -1.6), dof: 0.01, focus: head(Rg), cam: { ...cam, look: add(cam.look, jit, jit, 0), fov: 50 },
-      people: [P("ringer", Rg, "nervous", -0.3, { heading: PI - 0.4, hw: [Rm(1.14, hy + 0.22, -0.5), Rm(1.14, hy - 0.05, -0.5)] })],
-      fg: [{ kind: "bellW", p: AX_B, w: 1, tilt: sw, roll: jit * 3 }, { kind: "frame", p: Rm(FRAME.x, 0, FRAME.z) }, { kind: "rope", p: Rm(1.14, 2.15, -0.5), w: 16 }],
+  // rattles every time the bell rings.: close on the swinging bell, low: the thin crack up from its lip, the lip
+  // shaking, buzz marks on both sides
+  rattle: (s, f) => { const t = (f - s.a) / FPS, sw = 0.22 * Math.sin(t * 5.2), jit = Math.sin(f * 2.3);
+    const cam = move({ pos: Rm(-1.0, 1.2, -1.95), look: Rm(0.0, 1.37, 0.9) }, { pos: Rm(-0.9, 1.2, -1.75), look: Rm(0.0, 1.38, 0.9) }, f, s.a, s.b);
+    const r = camRight(cam), mid: V3 = [AX_B[0], lipY(AX_B) + 0.14, AX_B[2] - 0.35];
+    const arc = (side: number, d: number, h: number): V3[] => [-1, -0.5, 0, 0.5, 1].map((k) => { const x = side * (d + 0.06 * (1 - k * k) + 0.012 * jit); return add(mid, r[0] * x, k * h, r[2] * x); });
+    return { light: "belfry", lampAt: Rm(-1.0, 2.0, -1.2), dof: 0.01, focus: face(AX_B, 0.25), cam: { ...cam, fov: 56 },
+      fg: [{ kind: "bellW", p: AX_B, w: 1, tilt: sw, roll: 0.035 * jit }, { kind: "frame", p: Rm(FRAME.x, 0, FRAME.z) }],
+      tubes: [{ pts: [...overRim(), add(WHEEL, 0, -0.6, -0.56), add(WHEEL, 0, -2.1, -0.6)], r: 0.026, kind: "rope" },
+        ...[-1, 1].flatMap((sd) => [{ pts: arc(sd, 0.59, 0.14), r: 0.014, kind: "mark" as const }, { pts: arc(sd, 0.68, 0.09), r: 0.012, kind: "mark" as const }])],
       crop: ["the bell", "the frame"], likeOk: ["the bell"],
-      subjects: [["the ringer", head(Rg), 0.25], ["the bell", add(AX_B, 0, -0.5, 0), 0.4]] }; },
+      subjects: [["the crack", face(AX_B, 0.25), 0.05], ["the bell", add(AX_B, 0, -0.5, 0), 0.4]] }; },
   // So in 1846, the city wanted it ringing again for Washington's birthday.: the square, a city official in a top hat holds up the
   // city's order in front of the State House; the camera rises to the steeple where the bell hangs
   city: (s, f) => { const u = u01(s, f), Of = Tn(1.6, 0, 9.5);
@@ -251,14 +272,20 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "town", dof: 0.01, focus: head(Rd), cam: { ...cam, fov: 54 },
       people: [P("reader", Rd, "sad", 0, { heading: PI, hw: h.hw })], cards: [h.card], grips: h.grips, crop: ["the State House"],
       subjects: [["the reader", head(Rd), 0.25], ["the paper", h.card.p, 0.05]] }; },
-  // It never rang freely again.: the belfry: the ringer lets the rope hang and turns away from the silent, cracked bell
-  silent: (s, f) => { const Rg = Rm(0.65, 0, -1.0);
-    const cam = move({ pos: Rm(0.3, 1.5, -3.8), look: Rm(0.65, 1.35, 0.4) }, { pos: Rm(0.3, 1.5, -3.55), look: Rm(0.65, 1.35, 0.4) }, f, s.a, s.b);
-    return { light: "belfry", lampAt: Rm(-0.8, 2.6, -1.8), dof: 0.01, focus: head(Rg), cam: { ...cam, fov: 58 },
-      people: [P("ringer", Rg, "sad", 0.4, { heading: PI - 0.3 })],
-      fg: [{ kind: "bellW", p: AX_B, w: 0 }, { kind: "frame", p: Rm(FRAME.x, 0, FRAME.z) }, { kind: "rope", p: Rm(1.14, 2.15, -0.5), w: 16 }],
-      crop: ["the frame"],
-      subjects: [["the ringer", head(Rg), 0.25], ["the bell", add(AX_B, 0, -0.5, 0), 0.4]] }; },
+  // It never rang freely again.: the belfry, still: the rope hangs slack from the wheel and is tied off on a post's iron cleat,
+  // its spare end coiled; the cracked bell hangs silent behind
+  silent: (s, f) => { const cam = move({ pos: Rm(0.6, 1.55, -2.9), look: Rm(0.48, 1.22, 0.6) }, { pos: Rm(0.6, 1.52, -2.6), look: Rm(0.52, 1.2, 0.6) }, f, s.a, s.b);
+    const K = Rm(0.86, 1.2, -0.5), turns: V3[] = [];
+    for (let i = 0; i <= 36; i++) { const a = (i / 36) * PI * 6; turns.push(add(K, 0.11 * Math.sin(a), 0.07 * Math.sin(a * 2) - 0.0016 * i, -0.04 - 0.035 * Math.cos(a))); }
+    const coil = (k: number): V3[] => Array.from({ length: 17 }, (_, i) => { const a = (i / 16) * PI * 2; return add(K, 0.01 * k + (0.1 + 0.012 * k) * Math.sin(a), -0.27 + 0.2 * Math.cos(a) - 0.015 * k, -0.11 - 0.012 * k); });
+    return { light: "belfry", lampAt: Rm(-0.5, 2.6, -1.6), dof: 0.01, focus: K, cam: { ...cam, fov: 56 },
+      fg: [{ kind: "bellW", p: AX_B, w: 0 }, { kind: "frame", p: Rm(FRAME.x, 0, FRAME.z) }],
+      tubes: [{ pts: [Rm(0.86, 0, -0.45), Rm(0.86, 1.3, -0.45)], r: 0.075, kind: "wood" }, { pts: [add(K, -0.17, 0, -0.04), add(K, 0.17, 0, -0.04)], r: 0.022, kind: "iron" },
+        { pts: [...overRim(), add(WHEEL, -0.02, -0.55, -0.56), Rm(1.0, 1.15, 0.25), Rm(0.9, 1.05, -0.2), add(K, 0, 0, -0.06), ...turns], r: 0.026, kind: "rope" },
+        { pts: [add(K, 0, -0.04, -0.09), ...coil(0), ...coil(1), ...coil(2), add(K, -0.02, -0.55, -0.14), Rm(0.84, 0.2, -0.64), Rm(0.72, 0.035, -0.75), Rm(0.45, 0.035, -0.72)], r: 0.022, kind: "rope" },
+        { pts: [add(WHEEL, -0.008, -0.12, -0.55), add(WHEEL, -0.018, -0.48, -0.562)], r: 0.052, kind: "sally" }],
+      crop: ["the frame", "the bell"], likeOk: ["the bell"],
+      subjects: [["the tied rope", K, 0.1], ["the bell", add(AX_B, 0, -0.5, 0), 0.4]] }; },
   // On special days, it is only gently tapped, like with a mallet on D-Day.: 1944, the tower hall: the mayor taps the bell's side
   // gently with a rubber mallet
   tap: (s, f) => { const t = (f - s.a) / FPS, Mr = Rm(TOWER.x + 0.95, 0, 0.55), hit = face(AX_T, 0.45, 0.32), sw = Math.max(0, Math.sin(t * 3.2)) * 0.12;
@@ -352,7 +379,7 @@ const S = (g: string) => SHOTS.find((x) => x.g === g)!.a;
 /** the sub line's size */
 export const SUB = 58;
 export const ITEMS = (): Item[] => ([
-  { key: "bell", kind: "pill", text: "LIBERTY BELL", f0: 0, f1: B("hookA"), y: 21, size: 90 },
+  { key: "bell", kind: "pill", text: "LIBERTY BELL", noPop: true, f0: 0, f1: B("hookA"), y: 21, size: 90 },
   { key: "stop", kind: "pill", text: "STOP DRILLING", f0: S("drillB"), f1: B("drillB"), y: 21, size: 80 },
   { key: "feb23", kind: "stamp", text: "FEB. 23, 1846", f0: S("holiday"), f1: B("holiday"), y: 21, rot: -4, bg: "#f4ecd8", fg: "#120c16", size: 90 },
   { key: "second", kind: "pill", text: "SECOND CRACK", f0: S("zig"), f1: B("zig"), y: 21, size: 80 },
