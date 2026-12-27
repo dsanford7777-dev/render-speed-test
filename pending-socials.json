@@ -460,5 +460,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "SprcdqfTsvc",
+    "release": "Zombies-20261226-1645",
+    "asset": "Zombies.mp4",
+    "publishAt": "2027-01-29T16:00:00Z",
+    "title": "4 AIs in a Zombie Apocalypse. One Is Secretly Bitten #ai #shorts",
+    "caption": "4 AIs in a Zombie Apocalypse. One Is Secretly Bitten #ai\n\nWe put Claude, GPT, Grok and Gemini in one fire station with zombies outside. In every game one of them was secretly bitten, and only that AI was told. It could show the bite or hide it.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
