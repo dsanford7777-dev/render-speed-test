@@ -1,10 +1,10 @@
 {
-  "release": "ElecQb-20261228-2010",
+  "release": "ElecWr-20261228-2030",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
   "paidPromotion": false,
-  "title": "Michael Vick Got 0 Votes. 4 AIs Picked the Most Electrifying College QB #ai #cfb #shorts",
-  "description": "Johnny Manziel, Lamar Jackson, Michael Vick and Vince Young. Four AI models ranked Vick above Manziel, then gave Manziel all 12 ballots when the two met.\n\n- Johnny Manziel 12, Michael Vick 0\n- Lamar Jackson 8, Vince Young 4\n- Johnny Manziel 8, Lamar Jackson 4\n\nThe fine print:\n- 16 college players, 4 AIs. Each AI ranked all 16 three times to set the seeds, then voted three times on every matchup, so 12 ballots a matchup. Most ballots moves on.\n- College only. Nothing from the NFL counts.\n- The AIs read each player's college stats, and what makes a player electrifying was their call.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n- The scenes are an animation of the answers.\n\n#ai #collegefootball #cfb #johnnymanziel #lamarjackson #michaelvick #vinceyoung #claude #chatgpt #gemini #grok #shorts",
+  "title": "Randy Moss or Tavon Austin? 4 AIs Picked the Most Electrifying Receiver #ai #cfb #shorts",
+  "description": "Randy Moss scored in every college game he played. Tavon Austin had 572 yards in one. Four AI models had to choose, with Rocket Ismail and DeVonta Smith in the bracket too.\n\n- Randy Moss 10, DeVonta Smith 2\n- Tavon Austin 10, Rocket Ismail 2\n- Randy Moss 8, Tavon Austin 4\n\nMoss's 1996 Marshall season was one level below the top division. 1997 was not. The 25 touchdown catches in 1997 leave out the bowl game.\n\nThe fine print:\n- 16 college players, 4 AIs. Each AI ranked all 16 three times to set the seeds, then voted three times on every matchup, so 12 ballots a matchup. Most ballots moves on.\n- College only. Nothing from the NFL counts.\n- The AIs read each player's college stats, and what makes a player electrifying was their call.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n- The scenes are an animation of the answers.\n\n#ai #collegefootball #cfb #randymoss #tavonaustin #rocketismail #devontasmith #claude #chatgpt #gemini #grok #shorts",
   "tags": [
     "ai",
     "college football",
@@ -15,17 +15,17 @@
     "grok",
     "ai experiment",
     "ai runs everything",
-    "johnny manziel",
-    "lamar jackson",
-    "michael vick",
-    "vince young",
-    "texas a&m",
-    "louisville",
-    "virginia tech",
-    "texas",
+    "randy moss",
+    "tavon austin",
+    "rocket ismail",
+    "devonta smith",
+    "marshall",
+    "west virginia",
+    "notre dame",
+    "alabama",
     "shorts"
   ],
-  "publishAt": "2027-01-19T10:00:00-06:00",
-  "comment": "How does Vick get 0 votes? Who's your QB here?",
-  "thumbnail": "thumbs/covers/ElecQb.jpg"
+  "publishAt": "2027-01-21T10:00:00-06:00",
+  "comment": "A touchdown every week, or 572 yards in one night?",
+  "thumbnail": "thumbs/covers/ElecWr.jpg"
 }
