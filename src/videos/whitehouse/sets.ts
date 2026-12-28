@@ -4,6 +4,7 @@ import { Batch, boxGeo, V } from "../bridge/build";
 import { M } from "../frozen/fsets";
 import { SET, F1, SLAB0, F2, TOP, HOLE_X } from "./place";
 import { noInk, skyCyl, rr } from "../monument/ssets";
+import { glow } from "../frozen/fsets";
 
 export const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), 0, true);
 export const cyl = (rt: number, rb: number, h: number, x: number, y: number, z: number, n = 16) => new THREE.CylinderGeometry(rt, rb, h, n).translate(x, y, z);
@@ -82,6 +83,14 @@ export function buildHouse(): HouseSet {
     const pane = (x: number, y: number, w: number, h: number) => { const m = new THREE.Mesh(B(x - w / 2, y, -0.125, x + w / 2, y + h, -0.11), og); fire.add(m); };
     for (const x of [-1.6, 0, 1.6]) pane(x, 3.57, 0.76, 1.36); for (const x of [-1.6, 1.6]) pane(x, 1.02, 0.76, 1.46); for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { pane(s * (4.2 + i * 1.35), 1.02, 0.76, 1.46); pane(s * (4.2 + i * 1.35), 3.57, 0.76, 1.36); }
     for (let k = 0; k < 16; k++) { const x = -5 + k * 0.66 + 0.2 * rr(k), y = Math.abs(x) < 3.4 ? TOP + 0.5 + 1.0 * (1 - Math.abs(x) / 3.4) : TOP + 0.8; const c = new THREE.ConeGeometry(0.3, 1.1 + 0.8 * rr(k + 2), 7); c.translate(0, (1.1 + 0.8 * rr(k + 2)) / 2, 0); const m = new THREE.Mesh(c, k % 3 ? og : ye); m.position.set(x, y - 0.2, -0.1 + 0.3 * (k % 3)); fire.add(m); flames.push(m); } }
+  // the night: a dark sky over the day one, and the fire's glow on the front, the roof and the lawn
+  { const r = 200, top = new THREE.Color("#05071a"), low = new THREE.Color("#2a1830"), g = new THREE.SphereGeometry(r, 48, 24), pos = g.attributes.position as THREE.BufferAttribute, col = new Float32Array(pos.count * 3);
+    for (let i = 0; i < pos.count; i++) { const c = low.clone().lerp(top, Math.min(1, Math.max(0, pos.getY(i) / (r * 0.3)))); col.set([c.r, c.g, c.b], i * 3); }
+    g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+    const sky = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false })); sky.position.set(ox, 0, 0); sky.renderOrder = -4; fire.add(sky);
+    const halo = (x: number, y: number, z: number, s: number, k: number) => { const h = glow(new THREE.Color(1.0 * k, 0.36 * k, 0.05 * k), s); h.position.set(x, y, z); fire.add(h); };
+    for (const x of [-4.8, -1.6, 0, 1.6, 4.8]) { halo(x, 1.7, -0.35, 2.4, 0.26); halo(x, 4.2, -0.35, 2.4, 0.26); }
+    for (const x of [-5, -2.5, 0, 2.5, 5]) halo(x, TOP + 1.0, -0.5, 3.4, 0.22); }
   noInk(G); return { group: G, closed, portico, broke, fresh, cracks, fire, flames };
 }
 

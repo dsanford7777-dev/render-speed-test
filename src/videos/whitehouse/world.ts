@@ -21,7 +21,7 @@ export const backTo = (q: Person3, cam: THREE.Camera) => { if (q.heading === und
 const D = LIGHTS.day;
 const ROOMP = (sky: string, lit: [number, number, number] = [1.1, 1.06, 0.98]): LightPreset => ({ ...D, fogNear: 30, fogFar: 200, lit, shade: [0.4, 0.39, 0.4], lift: [0.06, 0.06, 0.065], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.8, sunI: 0, sunCol: "#ffffff", sky, ground: "#6a5a48", fog: "#2a2420" });
 const DAY: LightPreset = { ...D, fogNear: 300, fogFar: 1400, lit: [1.1, 1.07, 1.0], shade: [0.62, 0.6, 0.66], lift: [0.05, 0.055, 0.07], charTint: [1.02, 0.99, 0.95], sideTint: [0.92, 0.9, 0.94], hemiI: 0.8, sunI: 1.7, sunCol: "#fff0d0", sky: "#b8d4ee", ground: "#8a9a60", fog: "#dce8f0" };
-const NIGHT: LightPreset = { ...DAY, lit: [0.62, 0.44, 0.42], shade: [0.3, 0.22, 0.3], lift: [0.06, 0.035, 0.05], charTint: [1.0, 0.82, 0.68], hemiI: 0.7, sunI: 0.9, sunCol: "#ff9a50", sky: "#3a2a50", ground: "#3a241a", fog: "#3a2030" };
+const NIGHT: LightPreset = { ...DAY, lit: [0.2, 0.13, 0.16], shade: [0.09, 0.07, 0.15], lift: [0.012, 0.01, 0.03], charTint: [1.0, 0.82, 0.68], hemiI: 0.7, sunI: 0.9, sunCol: "#ff9a50", sky: "#141a3a", ground: "#2a1a14", fog: "#141024" };
 const LP: Record<Light, LightPreset> = { day: DAY, room: ROOMP("#e8dcc0", [1.12, 1.07, 0.98]), night: NIGHT };
 const LK: WorldLook = LOOK.day;
 const BG: Record<Light, string> = { day: "#dce8f0", room: "#2a2420", night: "#1a1226" };

@@ -133,7 +133,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   joke: (s, f) => { const u = u01(s, f), T = Rm(80 + 0.42, 0, 0.6), Be = Rm(80 - 0.45, 0, 0.75), hand = add(T, 0.4, 1.88 + 0.04 * Math.sin(f * 0.3), -0.2);
     return room(80, { focus: head(T), cam: mv(rc(80, [0, 1.75, -4.5], [0, 1.6, 0.6], 46), rc(80, [0, 1.72, -4.1], [0, 1.57, 0.6], 46), u),
       people: [P("truman", T, "laugh", -0.4, { heading: PI + 0.15, hw: [hand], skinHands: true }), P("bess", Be, "smile", 0.6, { heading: PI - 0.3 })],
-      fg: [{ kind: "chandelier", p: Rm(80, 4.0, 1.4), s: 0.6 }, { kind: "ceilbeam", w: 20, p: Rm(80, 4.0, 1.4) }],
+      fg: [{ kind: "chandelier", p: Rm(80, 4.22, 1.4), s: 0.6 }, { kind: "ceilbeam", w: 20, p: Rm(80, 4.22, 1.4) }],
       subjects: [["Truman", head(T), 0.3], ["Bess", head(Be), 0.3]] }); },
   // Some said the house was standing only out of habit: timber shores hold the sagging beam; Truman looks up at it
   habit: (s, f) => { const u = u01(s, f), T = Rm(40 + 0.0, 0, 0.5), sag = 0.05 * smooth((f - s.a) / 40);
@@ -162,12 +162,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       fg: [{ kind: "suitcase", p: bag(at[0]) }, { kind: "suitcase", p: bag(at[2]) }, { kind: "fence", p: Sx(0, 0, -3.5) }],
       subjects: [["Truman", head(at[0]), 0.4], ["the door", Sx(0, 2.0, 3.3), 0.8]] }; },
   // They gutted it: crowbars rip out the walls, planks and plaster fly
-  gutted: (s, f) => { const d = f - s.a, A = Rm(80 + 0.62, 0, 1.6), C = Rm(80 - 0.62, 0, 1.6), j = Math.sin(d * 0.55), ha = add(A, -0.35, 1.25 + 0.15 * j, -0.2), hb = add(C, 0.35, 1.2 - 0.15 * j, -0.2);
+  gutted: (s, f) => { const d = f - s.a, A = Rm(80 + 0.62, 0, 1.6), C = Rm(80 - 0.62, 0, 1.6), j = Math.sin(d * 0.55), ha = add(A, -0.35, 0.98 + 0.11 * j, -0.2), hb = add(C, 0.35, 0.95 - 0.11 * j, -0.2);
     return room(80, { focus: Rm(80, 1.4, 1.6), cam: rc(80, [0.3 * (1 - u01(s, f)), 2.0, -3.9], [0, 1.6, 1.6], 47),
       people: [P("worker2", A, "set", -0.6, { heading: PI + 0.4, hw: [ha], skinHands: true }), P("worker3", C, "set", 0.6, { heading: PI - 0.4, hw: [hb], skinHands: true })],
       fg: [{ kind: "crowbar", p: add(ha, -0.02, 0.05, -0.05), roll: 0.7 + 0.25 * j }, { kind: "crowbar", p: add(hb, 0.02, 0.05, -0.05), roll: -0.7 - 0.25 * j }, { kind: "rubble", w: 1, p: Rm(80, 0, 1.0) }, { kind: "rubble", w: 2, p: Rm(80 + 0.7, 0, 2.6) }, { kind: "rubble", w: 3, p: Rm(80 - 0.7, 0, 2.7) },
-        ...Array.from({ length: 16 }, (_, k) => { const q = ((d * 0.03 + rr(k + 30)) % 1); return { kind: "plaster", w: k % 4, p: Rm(80 + (rr(k) - 0.5) * 2.2, 3.4 - 3.0 * q * q, 1.5 + 0.8 * rr(k + 2)), roll: q * 4 } as Fg; }),
-        { kind: "plank", p: Rm(80 + 0.05, 2.75 - 1.2 * smooth(u01(s, f)), 2.2), roll: -0.3 - 0.5 * u01(s, f) }],
+        ...Array.from({ length: 16 }, (_, k) => { const q = ((d * 0.03 + rr(k + 30)) % 1); return { kind: "plaster", w: k % 4, p: Rm(80 + (k % 8 < 2 ? (rr(k) - 0.5) * 0.12 : (k % 2 ? 1 : -1) * (1.45 + 0.3 * rr(k))), 3.4 - 3.0 * q * q, 2.3 + 0.5 * rr(k + 2)), roll: q * 4 } as Fg; }),
+        { kind: "plank", p: Rm(80 + 0.05, 2.5 - 0.2 * smooth(u01(s, f)), 2.2), roll: -0.2 - 0.3 * u01(s, f) }],
       subjects: [["the wreckers", head(A), 0.4], ["the other wrecker", head(C), 0.4]] }); },
   // Everything inside the outer stone walls came out: two men carry a beam out, bare walls all round
   walls: (s, f) => { const mx = 0.28 - 0.55 * u01(s, f), A = Sh(mx + 0.72, 0, 6.6), C = Sh(mx - 0.05, 0, 6.6), plank = add(A, -0.14, 0.82, 0.04), bar = Sh(mx - 0.65, 0.16, 6.45), grip = add(bar, 0.27, 0.71, 0);
@@ -210,7 +210,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("worker", A, "set", -0.5, { heading: PI + 0.3, hw: [ha], skinHands: true }), P("worker2", C, "set", 0.5, { heading: PI - 0.3, hw: [hb], skinHands: true })],
       fg: [{ kind: "pit", p: Sh(0, 0, 1.4) }, { kind: "shovel", p: add(ha, 0, -0.04, -0.05), roll: 0.45 + 0.2 * j }, { kind: "shovel", p: add(hb, 0, -0.04, -0.05), roll: -0.45 + 0.2 * j },
         { kind: "heap", w: 1, p: Sh(-0.95, 0, -0.5), s: 0.8 }, { kind: "heap", w: 2, p: Sh(0.8, 0, -1.3), s: 0.7 },
-        ...(w ? [{ kind: "frame", w, p: Sh(0, 0, 6.9), s: 1.08 }] : [])],
+        ...(w ? [{ kind: "frame", w, p: Sh(0, 0, 6.9), s: 1.0 }] : [])],
       subjects: [["the diggers", head(A), 0.4], ["the other digger", head(C), 0.4]] }); },
   // Old scraps of the house were offered to the public: a worker hands a woman a brick
   souvenir: (s, f) => { const u = u01(s, f), A = Rm(100 + 0.47, 0, 0.75), C = Rm(100 - 0.45, 0, 0.75), br = Rm(100 + 0.2 - 0.38 * smooth(u * 1.5), 1.14, 0.4);
@@ -226,7 +226,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the charred wood", c, 0.3], ["the worker", head(Wk), 0.3]] }); },
   // likely from the night British troops set the place on fire: 1814, redcoats with torches, the house burning
   fire: (s, f) => { const u = u01(s, f), A = Hs(1.35, 0, -6.2), C = Hs(-1.35, 0, -6.0), ta = add(A, -0.4, 1.45, -0.2), tc = add(C, 0.4, 1.45, -0.2), fk = Math.floor(f / 3) % 3;
-    return house({ focus: Hs(0, 4, 0), house: { fire: true, noPortico: true }, cam: mv(hc([0, 1.9, -18.6], [0, 2.2, 0], 42), hc([0, 1.9, -17.6], [0, 2.2, 0], 42), u),
+    return house({ focus: Hs(0, 4, 0), house: { fire: true, noPortico: true }, cam: mv(hc([0, 1.9, -18.6], [0, 2.2, 0], 53), hc([0, 1.9, -17.6], [0, 2.2, 0], 53), u),
       people: [P("redcoat", A, "set", -0.5, { heading: PI + 0.3, hw: [ta], skinHands: true }), P("redcoat2", C, "set", 0.5, { heading: PI - 0.3, hw: [tc], skinHands: true })],
       fg: [{ kind: "torch", w: fk, p: add(ta, 0, 0.06, -0.06) }, { kind: "torch", w: (fk + 1) % 3, p: add(tc, 0, 0.06, -0.06) },
         ...[0, 1, 2, 3].map((k) => ({ kind: "smoke", p: Hs(-4.2 + k * 2.7, 7.8 + ((f * 0.015 + k * 0.4) % 1.2), 0.8), s: 0.8 + 0.2 * (k % 2) }) as Fg)],
@@ -285,7 +285,7 @@ export const ITEMS = (): Item[] => ([
   { key: "chand", kind: "pill", text: "BLUE ROOM CHANDELIER", f0: S("chand"), f1: B("chand"), y: 21, size: 56 },
   { key: "blair", kind: "pill", text: "BLAIR HOUSE", f0: S("blair"), f1: B("blair"), y: 21, size: 80 },
   { key: "gutted", kind: "pill", text: "GUTTED", f0: W(10, "They"), f1: B("gutted"), y: 21, size: 100 },
-  { key: "steel", kind: "pill", text: "STEEL FRAME", f0: W(15, "raised"), f1: B("dig"), y: 21, size: 80 },
+  { key: "steel", kind: "pill", text: "STEEL FRAME", f0: W(15, "raised"), f1: B("dig"), y: 15, size: 80 },
   { key: "souvenirs", kind: "pill", text: "SOUVENIRS", f0: S("souvenir"), f1: B("souvenir"), y: 21, size: 90 },
   { key: "y1814", kind: "pill", text: "1814", f0: S("fire"), f1: B("fire"), y: 21, size: 100 },
   { key: "y1952", kind: "pill", text: "MARCH 1952", f0: S("back"), f1: B("back"), y: 21, size: 80 },
