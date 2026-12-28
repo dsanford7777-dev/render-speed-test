@@ -1,1 +1,1 @@
-{ "composition": "Offer", "chunks": 10, "note": "signing offers, render 2" }
+{ "composition": "Offer", "chunks": 10, "redo": [9], "reuse_run": 52382690751, "note": "signing offers, render 3: no label behind the subscribe card" }

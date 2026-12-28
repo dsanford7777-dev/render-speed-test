@@ -125,6 +125,5 @@ export const ITEMS = (): Item[] => ([
   pill("pAsk", "YOUR PRICE?", "to change your mind", S("pAsk") + 2, 88), tag("pCla", "pCla", "CLAUDE HAIKU 5.5", "claude"), chips("pMost"),
   pill("pNo", "$8 MILLION", "the struggling program", S("pNo") + 2, 92), tag("pGro", "pGro", "GROK 4.7", "grok"),
   pill("zSit", "$5 MILLION", "to sit and wait"), pill("zAsk", "SIGN WHICH?", "you pick", S("zAsk") + 2, 88),
-  pill("zEnd", "RING OR MONEY?", "or the jersey you grew up in", S("zEnd") + 2, 76),
 ] as Item[]).filter((i) => i.f1 > i.f0).map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.size }));
 export const CAPTION_MUTE: [number, number][] = [];
