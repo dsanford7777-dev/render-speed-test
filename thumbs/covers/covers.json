@@ -1147,6 +1147,12 @@
     "strip": "THEN THE BOWLS COUNTED",
     "theme": "football", "zoom": 1.12, "focus": [0.5, 0.52], "at": [0.5, 0.6]
   },
+  "DreamOff": {
+    "kicker": "USC 2005 v BAMA 2020",
+    "lines": [["LAMAR", "w"], ["OR VICK?", "y"]],
+    "strip": "THEN WE SWAPPED THEM",
+    "theme": "football", "zoom": 1.12, "focus": [0.5, 0.6], "at": [0.5, 0.69]
+  },
   "ElecRb": {"theme": "football", "kicker": "MOST ELECTRIFYING · 4 AIs VOTED", "lines": [["BUSH OR", "w"], ["BARRY?", "y"]], "strip": "IT WAS 12 TO 0", "zoom": 1.0, "focus": [0.5, 0.44], "at": [0.5, 0.58]},
   "ElecQb": {"theme": "football", "kicker": "MOST ELECTRIFYING · 4 AIs VOTED", "lines": [["COLLEGE", "w"], ["QB?", "y"]], "strip": "MICHAEL VICK GOT 0 VOTES"},
   "ElecWr": {"theme": "football", "kicker": "MOST ELECTRIFYING · 4 AIs VOTED", "lines": [["MOSS OR", "w"], ["AUSTIN?", "y"]], "strip": "28 FOR 28, OR 572 IN ONE GAME", "zoom": 1.0, "focus": [0.5, 0.44], "at": [0.5, 0.58]},
