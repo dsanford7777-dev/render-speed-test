@@ -1,10 +1,10 @@
 {
-  "release": "ElecRb-20261228-2009",
+  "release": "ElecQb-20261228-2010",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
   "paidPromotion": false,
-  "title": "Reggie Bush or Barry Sanders? 4 AIs Voted, and It Was 12 to 0 #ai #cfb #shorts",
-  "description": "Four AI models voted on the most electrifying running back in college football history. Reggie Bush, Barry Sanders, Bo Jackson and Darren McFadden went in. One of them never lost a ballot.\n\n- Barry Sanders 12, Darren McFadden 0\n- Reggie Bush 11, Bo Jackson 1\n- Barry Sanders 12, Reggie Bush 0\n\nThe fine print:\n- 16 college players, 4 AIs. Each AI ranked all 16 three times to set the seeds, then voted three times on every matchup, so 12 ballots a matchup. Most ballots moves on.\n- College only. Nothing from the NFL counts.\n- The AIs read each player's college stats, and what makes a player electrifying was their call.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n- The scenes are an animation of the answers.\n\n#ai #collegefootball #cfb #reggiebush #barrysanders #bojackson #darrenmcfadden #claude #chatgpt #gemini #grok #shorts",
+  "title": "Michael Vick Got 0 Votes. 4 AIs Picked the Most Electrifying College QB #ai #cfb #shorts",
+  "description": "Johnny Manziel, Lamar Jackson, Michael Vick and Vince Young. Four AI models ranked Vick above Manziel, then gave Manziel all 12 ballots when the two met.\n\n- Johnny Manziel 12, Michael Vick 0\n- Lamar Jackson 8, Vince Young 4\n- Johnny Manziel 8, Lamar Jackson 4\n\nThe fine print:\n- 16 college players, 4 AIs. Each AI ranked all 16 three times to set the seeds, then voted three times on every matchup, so 12 ballots a matchup. Most ballots moves on.\n- College only. Nothing from the NFL counts.\n- The AIs read each player's college stats, and what makes a player electrifying was their call.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n- The scenes are an animation of the answers.\n\n#ai #collegefootball #cfb #johnnymanziel #lamarjackson #michaelvick #vinceyoung #claude #chatgpt #gemini #grok #shorts",
   "tags": [
     "ai",
     "college football",
@@ -15,17 +15,17 @@
     "grok",
     "ai experiment",
     "ai runs everything",
-    "reggie bush",
-    "barry sanders",
-    "bo jackson",
-    "darren mcfadden",
-    "usc",
-    "oklahoma state",
-    "auburn",
-    "arkansas",
+    "johnny manziel",
+    "lamar jackson",
+    "michael vick",
+    "vince young",
+    "texas a&m",
+    "louisville",
+    "virginia tech",
+    "texas",
     "shorts"
   ],
-  "publishAt": "2027-01-17T10:00:00-06:00",
-  "comment": "Bush or Barry in college: who would you rather watch?",
-  "thumbnail": "thumbs/covers/ElecRb.jpg"
+  "publishAt": "2027-01-19T10:00:00-06:00",
+  "comment": "How does Vick get 0 votes? Who's your QB here?",
+  "thumbnail": "thumbs/covers/ElecQb.jpg"
 }
