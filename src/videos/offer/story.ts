@@ -3,11 +3,15 @@
 import { FPS, SEG_TIMES, TOTAL, wordAt, words } from "./timeline";
 import { makeStory, cuesFor, aside, board, desk, host, coach, coaches, screen, Expr, Item, Spec, Vid, ShotDef } from "../mascotfb/kit";
 import { AI_COL } from "../mascotfb/paint";
+import { TEAM_KITS, TeamKit } from "../shared/teams";
 import * as B from "./boards";
 
 const { A, W, Wn } = cuesFor(SEG_TIMES, FPS, wordAt, words);
+/** the set is dressed for no real school, so no banner behind the recruit suggests who made an offer */
+const plain = (name: string, letters: string, col: string, alt: string): TeamKit => ({ name, league: "cfb", abbr: letters, letters, col, alt, fg: alt, src: "kit", nick: "" });
+TEAM_KITS["Signing Day"] = plain("Signing Day", "SD", "#0d6e6e", "#f2e3b3"); TEAM_KITS["The Offers"] = plain("The Offers", "TO", "#3a3f4a", "#ffd84a");
 const vid = (h: string, a: string): Vid => ({ name: "Offer", teams: [h, a] });
-const VID = vid("Notre Dame", "Georgia"), OSU = vid("Georgia", "Ohio State"), ND = vid("Notre Dame", "Michigan"), TOL = vid("Toledo", "Buffalo"), BAMA = vid("Alabama", "Georgia");
+const VID = vid("Signing Day", "The Offers"), OSU = vid("Georgia", "Ohio State"), ND = vid("Notre Dame", "Michigan"), TOL = vid("Toledo", "Buffalo"), BAMA = vid("Alabama", "Georgia");
 const REC = "player@Recruit:7:brown", STARTER = "player@Recruit:12";
 const BR = (s: ShotDef, f: number, b: Parameters<ReturnType<typeof board>>[2], side = 1, kAt = -1, v = VID) => board(v)(s, f, b, side, kAt);
 const DESK = desk(VID), HOST = host(VID);
@@ -74,8 +78,8 @@ const SPECS: Record<string, Spec> = {
   gGro: (s, f) => HOST(s, f, "ai:grok", "sly", 1, W(5, "did")),
   gRes: (s, f) => BR(s, f, B.offers("ROUND 2: 1 TRANSFER", 4, R2, 2), 1, W(5, "2")),
   gQ: (s, f) => SCREEN(s, f, B.GROQ, W(5, "later")),
-  gRec: (s, f) => ONE(s, f, REC, "nervous", 1, W(5, "struggling"), TOL),
-  gTol: (s, f) => TWO(s, f, "fan@Toledo:0", "stern", "fan@Toledo:4", "angry", 1, W(5, "won"), TOL),
+  gRec: (s, f) => ONE(s, f, REC, "nervous", 1, W(5, "struggling")),
+  gTol: (s, f) => TWO(s, f, "fan@Toledo:0", "grin", "fan@Toledo:4", "beam", 1, W(5, "won"), TOL),
 
   fTwo: (s, f) => TWO(s, f, "fan@Georgia:0", "stern", "fan@Ohio State:4", "stern", 1, W(6, "fight"), OSU),
   fRec: (s, f) => ONE(s, f, REC, "grin", 1, W(6, "15")),
@@ -112,7 +116,7 @@ export const ITEMS = (): Item[] => ([
   pill("hRec", "$8 MILLION?", "start for a struggling team", 0, 92), chips("hFour"), stamp("hFour", "0 SIGNED", W(0, "nobody") - 2), pill("hSit", "$5 MILLION?", "sit on the bench", S("hSit") + 2, 92),
   tag("hCla", "hCla", "CLAUDE HAIKU 5.5", "claude"), pill("hNd", "NOTRE DAME", "Claude's dream school, twice", S("hNd") + 2, 88),
   pill("oYou", "5-STAR QB", "signing day"), pill("oSit", "$5 MILLION", "sit behind a starter"), chips("oDesk"),
-  chips("cTwo"), stamp("cTwo", "6 OF 6", W(2, "every") - 2, "#b07a10"), tag("cGem", "cGem", "GEMINI 4 HYDROGEN", "gemini"),
+  chips("cTwo"), pill("cTwo", "6 OF 6", "GPT and Gemini", W(2, "every") - 2, 104), tag("cGem", "cGem", "GEMINI 4 HYDROGEN", "gemini"),
   tag("dCla", "dCla", "CLAUDE HAIKU 5.5", "claude"), pill("dRec", "$1 MILLION", "the smallest check"), tag("dHost", "dHost", "CLAUDE HAIKU 5.5", "claude"),
   pill("rPay", "LEAVE = LESS", "you lose the pay still to come", S("rPay") + 2, 84), pill("rGo", "THEY DO LEAVE", "real five-stars", S("rGo") + 2, 80),
   chips("gDesk"), tag("gGro", "gGro", "GROK 4.7", "grok"), pill("gRec", "STRUGGLING?", "the school Grok pictured", S("gRec") + 2, 84), pill("gTol", "TOLEDO", "MAC champions, 2026", W(5, "toledo") - 2, 104),

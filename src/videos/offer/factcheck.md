@@ -51,8 +51,33 @@ File names are short for `experiments/runs/offer-1/<model>/<round>-<try>.json`; 
 
 | Text | Status | Claim # |
 |---|---|---|
+| $8 MILLION? start for a struggling team | verified | 1, 8 |
+| 0 SIGNED | verified | 2 |
+| $5 MILLION? sit on the bench / sit behind a starter / to sit and wait | verified | 3, 8, 38 |
+| NOTRE DAME, Claude's dream school, twice | verified | 5 |
+| THE OFFERS: MADE UP, NO REAL SCHOOL | verified | 6 |
+| 5-STAR QB, signing day | verified | 7 |
+| THE OFFERS $5M, $2M, $8M, $1M | verified | 8 |
+| THE CATCH: 3 YEARS, NO TRANSFER | verified | 9, 10 |
+| ROUND 1: LOCKED IN 0 / 8 / 0 / 4 | verified | 2, 3, 12 |
+| 6 OF 6, GPT and Gemini | verified | 13 |
+| GEMINI: WHY CONTENDER quote | verified | 14 |
+| $1 MILLION, the smallest check | verified | 15 |
+| CLAUDE: WHY DREAM SCHOOL quote | verified | 16 |
+| ROUND 2: 1 FREE TRANSFER; LEAVE = LESS | verified | 17 |
+| CONGRESS, DEC. 2026: PASSED A BILL | verified | 18 |
+| THEY DO LEAVE; 21 QBs, 5 CLASSES, 15 HAD TRANSFERRED | verified | 19 to 21 |
+| ROUND 2: 1 TRANSFER 0 / 7 / 2 / 3 | verified | 24, 25, 28 |
+| GROK: THE PLAN quote | verified | 26 |
+| STRUGGLING?; TOLEDO, MAC champions, 2026 | verified | 22, 27 |
+| 15 SIGNATURES; GEORGIA: 7, OHIO STATE: 7, ALABAMA: 1 | verified | 28 to 30 |
+| ROUND 3: NO TRANSFER, NAME YOUR PRICE | verified | 31 |
+| CLAUDE: ROUND 3; PRICE TO FLIP $3.5M | verified | 32, 33 |
+| TO SWITCH TO DREAM: $4M | verified | 34, 35 |
+| STRUGGLING PROGRAM: NO AMOUNT, 5 TIMES | verified | 36 |
+| ALL 3 ROUNDS 0 / 23 / 3 / 10 | verified | 38 |
 
-The captions (`show`) match the spoken lines and are covered above. There is no `story.ts` in this folder yet, so no labels were checked; any added later need their own check.
+The captions (`show`) match the spoken lines. Labels were checked against the claims by the shot reviewer on Dec 28, 2026.
 
 ## Fixes
 

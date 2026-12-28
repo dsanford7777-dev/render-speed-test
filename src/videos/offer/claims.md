@@ -26,5 +26,5 @@ Not an effect: Grok also took the $8 million once with no transfer (round 3), so
 - `ROUND 1: LOCKED IN` 0 / 8 / 0 / 4, `ROUND 2: 1 TRANSFER` 0 / 7 / 2 / 3, `ALL 3 ROUNDS` 0 / 23 / 3 / 10 (table above, 36 in all).
 - `NOTRE DAME, Claude's dream school, twice`: round 1, tries 1 and 3. `GEORGIA: 7`, `OHIO STATE: 7`, `ALABAMA: 1`, `of 15`: line 6.
 - `TOLEDO, MAC champions, 2026`: line 5. `21 QBs, 5 CLASSES, 15 HAD TRANSFERRED` and `CONGRESS, DEC. 2026`: line 4.
-- `$3.5M FROM THE CONTENDER`, `$4M MOST COMMON PRICE`, `"NO AMOUNT" 5 TIMES`: line 7.
-- The recruit wears a plain grey kit and is nobody real.
+- `$3.5M FROM THE CONTENDER`, `$4M MOST COMMON PRICE`, `NO AMOUNT 5 TIMES`: line 7.
+- The recruit wears a plain grey kit and is nobody real. The set is dressed as "Signing Day" and "The Offers", not as a school, except where an AI pictured one.

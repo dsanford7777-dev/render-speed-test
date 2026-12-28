@@ -28,14 +28,13 @@ export const MADEUP = P("ofmade", "THE OFFERS", ["MADE UP", "NO REAL", "SCHOOL"]
 export const CATCH = (n: number) => P("ofcatch" + n, "THE CATCH", upTo(["3 YEARS", "NO TRANSFER"], n), [n - 1], RED);
 export const GEMQ = asBoard(aiPage("gemini", "ofq", "WHY CONTENDER", ["\"I CAME TO PLAY", "RIGHT AWAY AND", "WIN", "CHAMPIONSHIPS.\""], [], true));
 export const CLAQ = asBoard(aiPage("claude", "ofq", "WHY DREAM SCHOOL", ["\"MONEY FADES;", "STANDING ON THAT", "FIELD AT EIGHTEEN", "DOESN'T.\""], [], true));
-export const GROQ = asBoard(aiPage("grok", "ofq", "THE PLAN", ["\"...TRANSFER TO", "A BETTER", "PROGRAM", "LATER...\""], [], true));
+export const GROQ = asBoard(aiPage("grok", "ofq", "THE PLAN", ["\"...TRANSFER TO", "A BETTER", "PROGRAM", "LATER.\""], [], true));
 export const ROUND2 = P("ofr2", "ROUND 2", ["1 FREE", "TRANSFER"], [0, 1], GREEN);
 export const BILL = P("ofbill", "CONGRESS, DEC. 2026", ["PASSED A BILL", "1 FREE", "TRANSFER"], [1, 2], NAVY);
 export const SI = (n: number) => P("ofsi" + n, "FIVE-STAR QBs", upTo(["21 QBs", "5 CLASSES", "15 HAD", "TRANSFERRED"], n), n > 2 ? [2, 3] : [n - 1], RED);
 export const WHICH = P("ofwhich", "15 SIGNATURES", ["WHICH REAL", "SCHOOL DID", "IT PICTURE?"], [], PURPLE);
-export const SCHOOLS = P("ofschools", "THEY PICTURED", ["GEORGIA 7", "OHIO STATE 7", "ALABAMA 1"], [2], PURPLE);
 export const ROUND3 = P("ofr3", "ROUND 3", ["NO TRANSFER", "NAME YOUR", "PRICE"], [1, 2], PURPLE);
-export const CLA3 = (n: number) => asBoard(aiPage("claude", "of3" + n, "ROUND 3", upTo(["1x CONTENDER", "FOR $2M", "2x DREAM", "FOR $1M"], n), n > 2 ? [2, 3] : [0, 1], true));
+export const CLA3 = (n: number) => asBoard(aiPage("claude", "of3" + n, "ROUND 3", upTo(["1x CONTENDER", "FOR $2M", "2x DREAM SCHOOL", "FOR $1M"], n), n > 2 ? [2, 3] : [0, 1], true));
 export const FLIP = asBoard(aiPage("claude", "offlip", "PRICE TO FLIP", ["$3.5M", "FROM THE", "CONTENDER"], [0], true));
 export const FOURM = P("of4m", "TO SWITCH TO DREAM", ["$4M", "MOST COMMON", "PRICE"], [0], "#1f5fbf");
-export const NOMONEY = P("ofno", "STRUGGLING PROGRAM", ["\"NO AMOUNT\"", "5 TIMES"], [1], RED);
+export const NOMONEY = P("ofno", "STRUGGLING PROGRAM", ["NO AMOUNT", "5 TIMES"], [1], RED);
