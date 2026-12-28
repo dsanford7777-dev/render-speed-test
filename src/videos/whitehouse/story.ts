@@ -145,7 +145,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // a pipe already runs up through a hole cut in it, wires through holes bored in it
   beams: (s, f) => { const u = u01(s, f), Wk = Rm(60 - 0.5, 0, -0.3), sw = 0.05 * Math.sin((f - s.a) * 0.5), a = 0.4;
     const saw = Rm(60 + 0.04 + sw * Math.cos(a), 0.99 - sw * Math.sin(a), -0.2), grip = add(saw, -0.27 * Math.cos(a), 0.27 * Math.sin(a), -0.06);
-    return room(60, { focus: Rm(60, 1.0, 0), cam: mv(rc(60, [0.1, 1.9, -4.5], [0, 0.85, 0], 46), rc(60, [-0.1, 1.85, -4.2], [0, 0.85, 0], 46), u),
+    return room(60, { focus: Rm(60, 1.0, 0), cam: mv(rc(60, [0.02, 1.9, -4.55], [-0.08, 0.85, 0], 50), rc(60, [-0.18, 1.85, -4.35], [-0.12, 0.85, 0], 50), u),
       people: [P("worker", Wk, "set", 0, { side: { phase: 0, mirror: false, stand: true, carry: add(grip, 0, 0.03, 0), carry2: add(grip, 0.02, -0.04, 0) } })],
       fg: [{ kind: "joist", p: Rm(60, 0.75, 0) }, { kind: "saw", p: saw, yaw: PI, roll: a }, { kind: "offcut", p: Rm(60 + 0.55, 0, -0.75), yaw: 0.35 }],
       subjects: [["the cut beam", Rm(60 + 0.3, 0.8, -0.2), 0.6], ["the workman", head(Wk), 0.3]] }); },
@@ -177,7 +177,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the men", head(A), 0.4], ["the stone wall", Sh(0, 3.0, 10), 1]] }); },
   // The most famous house in America became a giant empty box: from above, only the four walls
   box: (s, f) => { const u = u01(s, f), A = Sh(1.6, 0, 6.2), C = Sh(-1.8, 0, 5.0);
-    return shell({ focus: Sh(0, 2, 5), cam: mv(sc([0, 11, -22], [0, 2.6, 4], 40), sc([0, 19, -17.5], [0, 1.6, 4.2], 44), u),
+    return shell({ focus: Sh(0, 2, 5), cam: mv(sc([0, 21.5, -19], [0, 2.2, 4], 40), sc([0, 25, -15], [0, 1.6, 4.2], 44), u),
       people: [P("worker", A, "set", 0.3, { heading: PI, extra: true }), P("worker3", C, "set", -0.3, { heading: PI, extra: true })],
       fg: [{ kind: "rubble", w: 1, p: Sh(-0.4, 0, 7), s: 1.4 }, { kind: "rubble", w: 3, p: Sh(2.8, 0, 3.6), s: 1.3 }],
       subjects: [["the empty inside", Sh(0, 1, 6.5), 3]] }); },
