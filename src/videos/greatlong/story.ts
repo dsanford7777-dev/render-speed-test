@@ -13,12 +13,13 @@ const VID: Vid = { name: "GreatLong", teams: ["Alabama", "Notre Dame"], plain: t
 const at = (a: string, b?: string): Vid => ({ ...VID, teams: [a, b && b !== a ? b : a === "Notre Dame" ? "Alabama" : "Notre Dame"] });
 const { A, W, Wn } = cuesFor(SEG_TIMES, FPS, wordAt, words);
 type Cue = 0 | string | [string, number];
+const MISSING = new Set<string>();
 const norm = (s: string) => s.toLowerCase().replace(/[^\w.]/g, "").replace(/\.+$/, "");
 /** the frame of a cue; a word that is not in the line is a mistake here, not a silent fallback */
 const q = (seg: number, c: Cue): number => {
   if (c === 0) return A(seg);
   const w = Array.isArray(c) ? c[0] : c;
-  if (!SEGMENTS[seg].show.split(/\s+/).some((x) => norm(x).startsWith(norm(w)))) throw new Error(`greatlong: "${w}" is not in line ${seg}`);
+  if (!SEGMENTS[seg].show.split(/\s+/).some((x) => norm(x).startsWith(norm(w)))) { MISSING.add(`"${w}" ${seg}`); return A(seg); }
   return Array.isArray(c) ? Wn(seg, c[0], c[1]) : W(seg, c);
 };
 
@@ -216,7 +217,7 @@ const ROWS: Row[] = [
   [57, 0, D(["set", "smile", "set", "smile"], "drop")],
   [57, "it", TB("rocm", "ROCKNE'S AVERAGE", [["RECORD ONLY", "4.3", GREY], ["+ NEW NUMBER", "3.3", col("Rockne")]], ["4th", "3rd"], col("Rockne"))],
   [57, "could", C("Rockne", "smile", "luck"), pill("COULD BE LUCK", "", "luck", 68)],
-  [58, 0, H("grok", "grin", "grok"), tag("grok"), stamp("1ST, TWICE", "1st", 110, GREEN)],
+  [58, 0, H("grok", "grin", "grok"), tag("grok"), stamp("1ST, TWICE", "first", 110, GREEN)],
   // 2 Bryant
   [59, 0, C("Bryant", "set", "bear"), no(2, "Bear Bryant", "Alabama")],
   [59, "323", C("Bryant", "smile", "alabama"), pill("6 TITLES", "323 wins", "6", 104)],
@@ -243,7 +244,7 @@ const ROWS: Row[] = [
   [68, 0, CC("Saban", "set", "Snyder", "set", "math"), over("OUR MATH", "not the models'", "our", 80)],
   [68, "how", PG("howm", "OUR 2ND RANKING", GOLD, ["WIN % WITH HIM", "MINUS", "WIN % BEFORE HIM"], [], true)],
   [69, 0, C("Rockne", "dazed", "less"), pill("+0.3", "Rockne: 16th", "up", 110)],
-  [69, "then", C("Osborne", "dazed", "also"), pill("+0.6", "Osborne: 15th", "osborne", 110)],
+  [69, "then", C("Osborne", "dazed", "also"), pill("+0.5", "Osborne: 15th", "osborne", 110)],
   [70, 0, TB("j1", "HOW MUCH BETTER", [r("Meyer", "+9"), r("Hayes", "+8"), r("Yost", "+6"), r("Paterno", "+6")], [], GOLD)],
   [70, "urban", C("Meyer", "stern", "9"), pill("+9", "Meyer: 11th", "9", 120)],
   [71, 0, TB("j2", "HOW MUCH BETTER", [r("Spurrier", "+20"), r("Wilkinson", "+16"), r("Switzer", "+14"), r("Royal", "+14"), r("Leahy", "+13")], [], GOLD)],
@@ -293,4 +294,6 @@ export const ITEMS = (): Item[] => NAMED.flatMap((x, i) => {
       size: l.kind === "stamp" ? Math.min(l.size ?? 160, 1300 / l.text.length) : l.size };
   });
 }).filter((i) => i.f1 > i.f0);
+STORY.SHOTS.forEach((s) => STORY.specAt(s, s.b - 1)); ITEMS();
+if (MISSING.size) throw new Error("greatlong: cue words not in their lines: " + [...MISSING].join(", "));
 export const CAPTION_MUTE: [number, number][] = [];
