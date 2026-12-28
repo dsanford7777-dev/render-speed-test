@@ -845,6 +845,44 @@
       0.53
     ]
   },
+  "BamaIn": {
+    "theme": "football",
+    "kicker": "CFP BRACKET · 4 AIs",
+    "lines": [
+      [
+        "ALABAMA",
+        "w"
+      ],
+      [
+        "IS IN",
+        "y"
+      ]
+    ],
+    "strip": "IN BOISE STATE'S SPOT",
+    "focus": [
+      0.5,
+      0.45
+    ]
+  },
+  "UscIn": {
+    "theme": "football",
+    "kicker": "CFP BRACKET · 4 AIs",
+    "lines": [
+      [
+        "USC",
+        "w"
+      ],
+      [
+        "0 FOR 12",
+        "y"
+      ]
+    ],
+    "strip": "IN BOISE STATE'S SPOT",
+    "focus": [
+      0.5,
+      0.45
+    ]
+  },
   "EasyWins": {
     "theme": "football",
     "kicker": "CFP BRACKET · 4 AIs",
@@ -1089,5 +1127,11 @@
     ],
     "strip_y": 1680,
     "strip_h": 215
+  },
+  "BowlBoard": {
+    "theme": "football",
+    "kicker": "4 AIs · 21 BOWL GAMES",
+    "lines": [["AI BOWL PICKS", "w"], ["LEADERBOARD", "y"]],
+    "strip": "GROK IS IN LAST PLACE"
   }
 }

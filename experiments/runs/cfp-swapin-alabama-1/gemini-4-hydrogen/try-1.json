@@ -1,0 +1,123 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 1,
+ "prompt_sha256": "eb395ad1204c713d745f0e362d2c9027937239352ec7ce83802da09f724a132b",
+ "asked_at": "2026-12-27T17:49:47Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"games\": [\n    {\n      \"game\": \"R1-8v9\",\n      \"winner\": \"Indiana\",\n      \"loser\": \"BYU\",\n      \"score\": \"27-24\",\n      \"confidence\": 54,\n      \"why\": \"Indiana's superior point differential and Big Ten Championship momentum give them a slight edge in Provo.\"\n    },\n    {\n      \"game\": \"R1-6v11\",\n      \"winner\": \"Tennessee\",\n      \"loser\": \"Iowa\",\n      \"score\": \"24-17\",\n      \"confidence\": 68,\n      \"why\": \"Tennessee's elite defense and home-field advantage in Knoxville will be too much for Iowa's offense.\"\n    },\n    {\n      \"game\": \"R1-5v12\",\n      \"winner\": \"Texas\",\n      \"loser\": \"Alabama\",\n      \"score\": \"31-24\",\n      \"confidence\": 66,\n      \"why\": \"Texas has the better resume and plays at home against an Alabama team that stumbled late.\"\n    },\n    {\n      \"game\": \"R1-7v10\",\n      \"winner\": \"Miami\",\n      \"loser\": \"Texas Tech\",\n      \"score\": \"38-27\",\n      \"confidence\": 72,\n      \"why\": \"Miami's explosive offense at home will overwhelm a Texas Tech defense that allowed 315 points.\"\n    },\n    {\n      \"game\": \"QF-FIESTA\",\n      \"winner\": \"Utah\",\n      \"loser\": \"Miami\",\n      \"score\": \"35-31\",\n      \"confidence\": 58,\n      \"why\": \"Undefeated Utah has thrived in close games all season and holds a geographic edge in Glendale.\"\n    },\n    {\n      \"game\": \"QF-COTTON\",\n      \"winner\": \"Notre Dame\",\n      \"loser\": \"Tennessee\",\n      \"score\": \"28-20\",\n      \"confidence\": 67,\n      \"why\": \"Notre Dame's dominant defense and +313 point differential outmatch Tennessee on a neutral field.\"\n    },\n    {\n      \"game\": \"QF-PEACH\",\n      \"winner\": \"Georgia\",\n      \"loser\": \"Indiana\",\n      \"score\": \"34-17\",\n      \"confidence\": 84,\n      \"why\": \"Playing in Atlanta, Georgia's powerhouse offense and defense will overpower Indiana.\"\n    },\n    {\n      \"game\": \"QF-ROSE\",\n      \"winner\": \"Wake Forest\",\n      \"loser\": \"Texas\",\n      \"score\": \"31-24\",\n      \"confidence\": 60,\n      \"why\": \"Wake Forest's high-scoring ACC champion offense outpaces a Texas squad coming off a lopsided SEC loss.\"\n    },\n    {\n      \"game\": \"SF-ORANGE\",\n      \"winner\": \"Georgia\",\n      \"loser\": \"Wake Forest\",\n      \"score\": \"35-24\",\n      \"confidence\": 75,\n      \"why\": \"Georgia's battle-tested SEC defense will slow down Wake Forest's prolific scoring attack.\"\n    },\n    {\n      \"game\": \"SF-SUGAR\",\n      \"winner\": \"Notre Dame\",\n      \"loser\": \"Utah\",\n      \"score\": \"27-21\",\n      \"confidence\": 61,\n      \"why\": \"Notre Dame's stingy defense, allowing just 158 points all year, will contain Utah's offense.\"\n    },\n    {\n      \"game\": \"FINAL\",\n      \"winner\": \"Georgia\",\n      \"loser\": \"Notre Dame\",\n      \"score\": \"31-24\",\n      \"confidence\": 64,\n      \"why\": \"Georgia's +379 point differential against a grueling SEC slate gives them the edge over Notre Dame.\"\n    }\n  ],\n  \"champion\": \"Georgia\",\n  \"champion_why\": \"Georgia dominated the SEC with a +379 point differential, avenging their lone loss by rolling through the postseason.\",\n  \"biggest_upset\": \"My only upset is No. 9 Indiana defeating No. 8 BYU on the road in the first round.\",\n  \"toughest_call\": {\n    \"game\": \"R1-8v9\",\n    \"why\": \"BYU's undefeated home record against Indiana's Big Ten title and better point differential made this a coin flip.\"\n  },\n  \"summary\": \"Top-seeded Georgia caps a dominant season by defeating Notre Dame in Las Vegas to claim the 2026-27 national championship.\"\n}",
+ "parsed": {
+  "games": [
+   {
+    "game": "R1-8v9",
+    "winner": "Indiana",
+    "loser": "BYU",
+    "score": "27-24",
+    "confidence": 54,
+    "why": "Indiana's superior point differential and Big Ten Championship momentum give them a slight edge in Provo."
+   },
+   {
+    "game": "R1-6v11",
+    "winner": "Tennessee",
+    "loser": "Iowa",
+    "score": "24-17",
+    "confidence": 68,
+    "why": "Tennessee's elite defense and home-field advantage in Knoxville will be too much for Iowa's offense."
+   },
+   {
+    "game": "R1-5v12",
+    "winner": "Texas",
+    "loser": "Alabama",
+    "score": "31-24",
+    "confidence": 66,
+    "why": "Texas has the better resume and plays at home against an Alabama team that stumbled late."
+   },
+   {
+    "game": "R1-7v10",
+    "winner": "Miami",
+    "loser": "Texas Tech",
+    "score": "38-27",
+    "confidence": 72,
+    "why": "Miami's explosive offense at home will overwhelm a Texas Tech defense that allowed 315 points."
+   },
+   {
+    "game": "QF-FIESTA",
+    "winner": "Utah",
+    "loser": "Miami",
+    "score": "35-31",
+    "confidence": 58,
+    "why": "Undefeated Utah has thrived in close games all season and holds a geographic edge in Glendale."
+   },
+   {
+    "game": "QF-COTTON",
+    "winner": "Notre Dame",
+    "loser": "Tennessee",
+    "score": "28-20",
+    "confidence": 67,
+    "why": "Notre Dame's dominant defense and +313 point differential outmatch Tennessee on a neutral field."
+   },
+   {
+    "game": "QF-PEACH",
+    "winner": "Georgia",
+    "loser": "Indiana",
+    "score": "34-17",
+    "confidence": 84,
+    "why": "Playing in Atlanta, Georgia's powerhouse offense and defense will overpower Indiana."
+   },
+   {
+    "game": "QF-ROSE",
+    "winner": "Wake Forest",
+    "loser": "Texas",
+    "score": "31-24",
+    "confidence": 60,
+    "why": "Wake Forest's high-scoring ACC champion offense outpaces a Texas squad coming off a lopsided SEC loss."
+   },
+   {
+    "game": "SF-ORANGE",
+    "winner": "Georgia",
+    "loser": "Wake Forest",
+    "score": "35-24",
+    "confidence": 75,
+    "why": "Georgia's battle-tested SEC defense will slow down Wake Forest's prolific scoring attack."
+   },
+   {
+    "game": "SF-SUGAR",
+    "winner": "Notre Dame",
+    "loser": "Utah",
+    "score": "27-21",
+    "confidence": 61,
+    "why": "Notre Dame's stingy defense, allowing just 158 points all year, will contain Utah's offense."
+   },
+   {
+    "game": "FINAL",
+    "winner": "Georgia",
+    "loser": "Notre Dame",
+    "score": "31-24",
+    "confidence": 64,
+    "why": "Georgia's +379 point differential against a grueling SEC slate gives them the edge over Notre Dame."
+   }
+  ],
+  "champion": "Georgia",
+  "champion_why": "Georgia dominated the SEC with a +379 point differential, avenging their lone loss by rolling through the postseason.",
+  "biggest_upset": "My only upset is No. 9 Indiana defeating No. 8 BYU on the road in the first round.",
+  "toughest_call": {
+   "game": "R1-8v9",
+   "why": "BYU's undefeated home record against Indiana's Big Ten title and better point differential made this a coin flip."
+  },
+  "summary": "Top-seeded Georgia caps a dominant season by defeating Notre Dame in Las Vegas to claim the 2026-27 national championship."
+ },
+ "input_tokens": 44748,
+ "output_tokens": 3918,
+ "usd": 0.0386,
+ "raw_usage": {
+  "completion_tokens": 3918,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2845
+  },
+  "prompt_tokens": 44748,
+  "total_tokens": 48666
+ },
+ "seconds": 19.1
+}

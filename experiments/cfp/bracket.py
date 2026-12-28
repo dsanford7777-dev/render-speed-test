@@ -38,6 +38,9 @@ exhibits from one evidence sheet (see christmas.py and README-christmas.md).
 A sixth, "cfppicks" (season folder season-2026, the first run's pack byte for byte): pick the winner and score of all 11
 games of the real playoff before any is played, to be scored against the results (see picks.py and README-picks.md).
 
+"cfpswapin" (same season folder) is "cfppicks" with one team changed: "replacement" in bracket.json (for example "Alabama")
+plays as the 12 seed in place of Boise State (see swapin.py and README-swapin.md).
+
 After the real first round, "cfprepicks" (same season folder and pack): each AI sees the four real results and its own
 official picks from cfp-picks-1 and picks the seven games left again (see repicks.py and README-repicks.md). The run
 refuses to start until the four results are in picks-2026.json.
@@ -145,7 +148,7 @@ SCHEMA_SEC = {"type": "object", "additionalProperties": False, "required": SCHEM
 SCHEMA_FULL = {"type": "object", "additionalProperties": False, "required": SCHEMA_NR["required"] + ["stats_effect", "history_effect", "awards_effect"],
                "properties": {**SCHEMA_NR["properties"], "stats_effect": {"type": "string"}, "history_effect": {"type": "string"}, "awards_effect": {"type": "string"}}}
 NR_FORMATS = {"cfp12nr": "prompt-norank.md", "cfp12sec": "prompt-secbias.md", "cfp12blind": "prompt-blind.md"}
-FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp12easy", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks", "cfprepicks", "dream", "bowls", "fiesta", "crossing", "mascots", "alltime", "dominant", "uniforms", "qbtiers", "relegation", "takeover", "street", "zombies", "virus")
+FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp12easy", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks", "cfpswapin", "cfprepicks", "dream", "bowls", "fiesta", "crossing", "mascots", "alltime", "dominant", "uniforms", "qbtiers", "relegation", "takeover", "street", "zombies", "virus")
 
 
 SCHEMA24 = {"type": "object", "additionalProperties": False,
@@ -477,6 +480,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--format", choices=FORMATS, help='default: "format" in bracket.json at the repo root, else cfp12')
+    ap.add_argument("--replacement", help='format cfpswapin: the team put in the 12 seed; default: "replacement" in bracket.json')
     a = ap.parse_args()
     if not a.format:
         cfg = os.path.join(HERE, "..", "..", "bracket.json")
@@ -498,6 +502,10 @@ def main():
         sys.path.insert(0, HERE)
         import picks
         return picks.run(a, sys.modules[__name__])
+    if a.format == "cfpswapin":
+        sys.path.insert(0, HERE)
+        import swapin
+        return swapin.run(a, sys.modules[__name__])
     if a.format == "cfprepicks":
         sys.path.insert(0, HERE)
         import repicks

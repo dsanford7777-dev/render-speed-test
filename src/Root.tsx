@@ -66,6 +66,10 @@ import { Flyer, FLYER_FRAMES } from "./videos/flyer/Flyer";
 import { Lincoln, LINCOLN_FRAMES } from "./videos/lincoln/Lincoln";
 import { Plymouth, PLYMOUTH_FRAMES } from "./videos/plymouth/Plymouth";
 import { Libertybell, LIBERTYBELL_FRAMES } from "./videos/libertybell/Libertybell";
+import { Monument, MONUMENT_FRAMES } from "./videos/monument/Monument";
+import { Starflag, STARFLAG_FRAMES } from "./videos/starflag/Starflag";
+import { Barcode, BARCODE_FRAMES } from "./videos/barcode/Barcode";
+import { Whitehouse, WHITEHOUSE_FRAMES } from "./videos/whitehouse/Whitehouse";
 import { Vernal, VERNAL_FRAMES } from "./videos/vernal/Vernal";
 import { Virginia, VIRGINIA_FRAMES } from "./videos/virginia/Virginia";
 import { Norad, NORAD_FRAMES } from "./videos/norad/Norad";
@@ -94,6 +98,8 @@ import { FiestaGrok, FIESTAGROK_FRAMES } from "./videos/fiestagrok/FiestaGrok";
 import { FiestaGem, FIESTAGEM_FRAMES } from "./videos/fiestagem/FiestaGem";
 import { BracketLong, BRACKETLONG_FRAMES } from "./videos/bracketlong/BracketLong";
 import { EasyWins, EASYWINS_FRAMES } from "./videos/easywins/EasyWins";
+import { UscIn, USCIN_FRAMES } from "./videos/uscin/UscIn";
+import { BamaIn, BAMAIN_FRAMES } from "./videos/bamain/BamaIn";
 import { EasyByu, EASYBYU_FRAMES } from "./videos/easybyu/EasyByu";
 import { MascotCfb, MASCOTCFB_FRAMES } from "./videos/mascotcfb/MascotCfb";
 import { AllTime, ALLTIME_FRAMES } from "./videos/alltime/AllTime";
@@ -126,6 +132,7 @@ import { HungerGrocer, HUNGER_GROCER_FRAMES } from "./videos/hungergrocer/Hunger
 import { HungerGus, HUNGER_GUS_FRAMES } from "./videos/hungergus/HungerGus";
 import { Country, COUNTRY_FRAMES } from "./videos/country/Country";
 import { CtyGrok, CTYGROK_FRAMES } from "./videos/ctygrok/CtyGrok";
+import { BowlBoard, BOWLBOARD_FRAMES } from "./videos/bowlboard/BowlBoard";
 import { CtyGem, CTYGEM_FRAMES } from "./videos/ctygem/CtyGem";
 const SubDemo: React.FC = () => <AF><Genin /><SubscribeTag total={GENIN_FRAMES} /></AF>;
 const SubDemoWide: React.FC = () => <AF><PhoneIf /><SubscribeTag at={3000} /></AF>;
@@ -216,6 +223,10 @@ const FlyerPadded = padded(Flyer);
 const LincolnPadded = padded(Lincoln);
 const PlymouthPadded = padded(Plymouth);
 const LibertybellPadded = padded(Libertybell);
+const MonumentPadded = padded(Monument);
+const StarflagPadded = padded(Starflag);
+const BarcodePadded = padded(Barcode);
+const WhitehousePadded = padded(Whitehouse);
 const VernalPadded = padded(Vernal);
 const VirginiaPadded = padded(Virginia);
 const NoradPadded = padded(Norad);
@@ -245,6 +256,8 @@ const FiestaGrokPadded = padded(FiestaGrok);
 const FiestaGemPadded = padded(FiestaGem);
 const BracketLongPadded = padded(BracketLong);
 const EasyWinsPadded = padded(EasyWins);
+const UscInPadded = padded(UscIn);
+const BamaInPadded = padded(BamaIn);
 const EasyByuPadded = padded(EasyByu);
 const MascotCfbPadded = padded(MascotCfb);
 const AllTimePadded = padded(AllTime);
@@ -291,6 +304,7 @@ const CrashThumbPadded = padded(CrashThumb);
 const CountryPadded = padded(Country);
 const CtyGrokPadded = padded(CtyGrok);
 const CtyGemPadded = padded(CtyGem);
+const BowlBoardPadded = padded(BowlBoard);
 
 export const Root: React.FC = () => (<>
   <Composition id="BridgeShort" component={BridgeShort} durationInFrames={BRIDGE_FRAMES} fps={30} width={1080} height={1920} />
@@ -424,6 +438,14 @@ export const Root: React.FC = () => (<>
   <Composition id="PlymouthPadded" component={PlymouthPadded} durationInFrames={PLYMOUTH_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Libertybell" component={Libertybell} durationInFrames={LIBERTYBELL_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="LibertybellPadded" component={LibertybellPadded} durationInFrames={LIBERTYBELL_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Monument" component={Monument} durationInFrames={MONUMENT_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="MonumentPadded" component={MonumentPadded} durationInFrames={MONUMENT_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Starflag" component={Starflag} durationInFrames={STARFLAG_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="StarflagPadded" component={StarflagPadded} durationInFrames={STARFLAG_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Barcode" component={Barcode} durationInFrames={BARCODE_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="BarcodePadded" component={BarcodePadded} durationInFrames={BARCODE_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Whitehouse" component={Whitehouse} durationInFrames={WHITEHOUSE_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="WhitehousePadded" component={WhitehousePadded} durationInFrames={WHITEHOUSE_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Vernal" component={Vernal} durationInFrames={VERNAL_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="VernalPadded" component={VernalPadded} durationInFrames={VERNAL_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Virginia" component={Virginia} durationInFrames={VIRGINIA_FRAMES} fps={30} width={1080} height={1920} />
@@ -474,6 +496,10 @@ export const Root: React.FC = () => (<>
   <Composition id="BracketLongPadded" component={BracketLongPadded} durationInFrames={BRACKETLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="EasyWins" component={EasyWins} durationInFrames={EASYWINS_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="EasyWinsPadded" component={EasyWinsPadded} durationInFrames={EASYWINS_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="UscIn" component={UscIn} durationInFrames={USCIN_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="UscInPadded" component={UscInPadded} durationInFrames={USCIN_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="BamaIn" component={BamaIn} durationInFrames={BAMAIN_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="BamaInPadded" component={BamaInPadded} durationInFrames={BAMAIN_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="EasyByu" component={EasyByu} durationInFrames={EASYBYU_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="EasyByuPadded" component={EasyByuPadded} durationInFrames={EASYBYU_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="MascotCfb" component={MascotCfb} durationInFrames={MASCOTCFB_FRAMES} fps={30} width={1080} height={1920} />
@@ -585,6 +611,8 @@ export const Root: React.FC = () => (<>
   <Composition id="CtyGrokPadded" component={CtyGrokPadded} durationInFrames={CTYGROK_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="CtyGem" component={CtyGem} durationInFrames={CTYGEM_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="CtyGemPadded" component={CtyGemPadded} durationInFrames={CTYGEM_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="BowlBoard" component={BowlBoard} durationInFrames={BOWLBOARD_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="BowlBoardPadded" component={BowlBoardPadded} durationInFrames={BOWLBOARD_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Blackout" component={Blackout} durationInFrames={BLACKOUT_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="BlackoutPadded" component={BlackoutPadded} durationInFrames={BLACKOUT_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Zombies" component={Zombies} durationInFrames={ZOMBIES_FRAMES} fps={30} width={1080} height={1920} />

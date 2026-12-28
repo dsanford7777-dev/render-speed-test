@@ -1,0 +1,131 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 2,
+ "prompt_sha256": "df3fa0d5e061107b01e8ff204bdc1ae74470910ba4a1cccf79724b1f9623e815",
+ "asked_at": "2026-12-27T17:53:35Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"games\": [\n    {\"game\": \"R1-8v9\", \"winner\": \"Indiana\", \"loser\": \"BYU\", \"score\": \"27-24\", \"confidence\": 55, \"why\": \"Indiana won the Big Ten, owns the better point margin (+228 vs +156) and the higher committee rank despite BYU's home field.\"},\n    {\"game\": \"R1-6v11\", \"winner\": \"Tennessee\", \"loser\": \"Iowa\", \"score\": \"24-20\", \"confidence\": 55, \"why\": \"Near-identical records and margins; Tennessee's home field and SEC schedule tip a close call.\"},\n    {\"game\": \"R1-5v12\", \"winner\": \"Texas\", \"loser\": \"USC\", \"score\": \"27-20\", \"confidence\": 60, \"why\": \"Texas has the stronger record, a home game and more wins over ranked opponents than USC's 9-3 slate.\"},\n    {\"game\": \"R1-7v10\", \"winner\": \"Miami\", \"loser\": \"Texas Tech\", \"score\": \"34-24\", \"confidence\": 62, \"why\": \"Miami posted a +282 point margin, went 9-0 in the ACC and played at home against Texas Tech's +176.\"},\n    {\"game\": \"QF-FIESTA\", \"winner\": \"Utah\", \"loser\": \"Miami\", \"score\": \"31-24\", \"confidence\": 62, \"why\": \"Utah is undefeated at 13-0, won the Big 12 title and was committee No. 2.\"},\n    {\"game\": \"QF-COTTON\", \"winner\": \"Notre Dame\", \"loser\": \"Tennessee\", \"score\": \"30-17\", \"confidence\": 68, \"why\": \"Notre Dame scored 471 points against 158 allowed and lost only once, to BYU on the road.\"},\n    {\"game\": \"QF-PEACH\", \"winner\": \"Georgia\", \"loser\": \"Indiana\", \"score\": \"31-20\", \"confidence\": 70, \"why\": \"Georgia is the No. 1 team with a +379 margin and an SEC title win over Texas.\"},\n    {\"game\": \"QF-ROSE\", \"winner\": \"Wake Forest\", \"loser\": \"Texas\", \"score\": \"28-21\", \"confidence\": 58, \"why\": \"Wake Forest is 12-1 with a 554-217 scoring record and an ACC title; Texas is 10-3 with a weaker margin.\"},\n    {\"game\": \"SF-ORANGE\", \"winner\": \"Georgia\", \"loser\": \"Wake Forest\", \"score\": \"27-20\", \"confidence\": 58, \"why\": \"Georgia has the larger margin, the SEC title and the No. 1 committee ranking over Wake Forest's similar record.\"},\n    {\"game\": \"SF-SUGAR\", \"winner\": \"Utah\", \"loser\": \"Notre Dame\", \"score\": \"28-24\", \"confidence\": 55, \"why\": \"Utah remains unbeaten and beat Texas Tech in the Big 12 title game; Notre Dame's margin is stronger, so this is close.\"},\n    {\"game\": \"FINAL\", \"winner\": \"Georgia\", \"loser\": \"Utah\", \"score\": \"27-24\", \"confidence\": 55, \"why\": \"Georgia's superior scoring margin and SEC title outweigh Utah's unbeaten record in a near coin flip.\"}\n  ],\n  \"champion\": \"Georgia\",\n  \"champion_why\": \"Georgia has the best scoring margin, the SEC title and the No. 1 ranking, edging unbeaten Utah in the final.\",\n  \"biggest_upset\": \"My biggest upset pick is Indiana, the No. 9 seed, beating No. 8 BYU in the first round at Provo.\",\n  \"toughest_call\": {\"game\": \"FINAL\", \"why\": \"Georgia and Utah are both elite; Georgia's margin edges Utah's perfect record, but the gap is small.\"},\n  \"summary\": \"Georgia wins it all after the top seeds advance, with Indiana's upset of BYU the only early surprise and Notre Dame and Utah both reaching the semifinals.\"\n}",
+ "parsed": {
+  "games": [
+   {
+    "game": "R1-8v9",
+    "winner": "Indiana",
+    "loser": "BYU",
+    "score": "27-24",
+    "confidence": 55,
+    "why": "Indiana won the Big Ten, owns the better point margin (+228 vs +156) and the higher committee rank despite BYU's home field."
+   },
+   {
+    "game": "R1-6v11",
+    "winner": "Tennessee",
+    "loser": "Iowa",
+    "score": "24-20",
+    "confidence": 55,
+    "why": "Near-identical records and margins; Tennessee's home field and SEC schedule tip a close call."
+   },
+   {
+    "game": "R1-5v12",
+    "winner": "Texas",
+    "loser": "USC",
+    "score": "27-20",
+    "confidence": 60,
+    "why": "Texas has the stronger record, a home game and more wins over ranked opponents than USC's 9-3 slate."
+   },
+   {
+    "game": "R1-7v10",
+    "winner": "Miami",
+    "loser": "Texas Tech",
+    "score": "34-24",
+    "confidence": 62,
+    "why": "Miami posted a +282 point margin, went 9-0 in the ACC and played at home against Texas Tech's +176."
+   },
+   {
+    "game": "QF-FIESTA",
+    "winner": "Utah",
+    "loser": "Miami",
+    "score": "31-24",
+    "confidence": 62,
+    "why": "Utah is undefeated at 13-0, won the Big 12 title and was committee No. 2."
+   },
+   {
+    "game": "QF-COTTON",
+    "winner": "Notre Dame",
+    "loser": "Tennessee",
+    "score": "30-17",
+    "confidence": 68,
+    "why": "Notre Dame scored 471 points against 158 allowed and lost only once, to BYU on the road."
+   },
+   {
+    "game": "QF-PEACH",
+    "winner": "Georgia",
+    "loser": "Indiana",
+    "score": "31-20",
+    "confidence": 70,
+    "why": "Georgia is the No. 1 team with a +379 margin and an SEC title win over Texas."
+   },
+   {
+    "game": "QF-ROSE",
+    "winner": "Wake Forest",
+    "loser": "Texas",
+    "score": "28-21",
+    "confidence": 58,
+    "why": "Wake Forest is 12-1 with a 554-217 scoring record and an ACC title; Texas is 10-3 with a weaker margin."
+   },
+   {
+    "game": "SF-ORANGE",
+    "winner": "Georgia",
+    "loser": "Wake Forest",
+    "score": "27-20",
+    "confidence": 58,
+    "why": "Georgia has the larger margin, the SEC title and the No. 1 committee ranking over Wake Forest's similar record."
+   },
+   {
+    "game": "SF-SUGAR",
+    "winner": "Utah",
+    "loser": "Notre Dame",
+    "score": "28-24",
+    "confidence": 55,
+    "why": "Utah remains unbeaten and beat Texas Tech in the Big 12 title game; Notre Dame's margin is stronger, so this is close."
+   },
+   {
+    "game": "FINAL",
+    "winner": "Georgia",
+    "loser": "Utah",
+    "score": "27-24",
+    "confidence": 55,
+    "why": "Georgia's superior scoring margin and SEC title outweigh Utah's unbeaten record in a near coin flip."
+   }
+  ],
+  "champion": "Georgia",
+  "champion_why": "Georgia has the best scoring margin, the SEC title and the No. 1 ranking, edging unbeaten Utah in the final.",
+  "biggest_upset": "My biggest upset pick is Indiana, the No. 9 seed, beating No. 8 BYU in the first round at Provo.",
+  "toughest_call": {
+   "game": "FINAL",
+   "why": "Georgia and Utah are both elite; Georgia's margin edges Utah's perfect record, but the gap is small."
+  },
+  "summary": "Georgia wins it all after the top seeds advance, with Indiana's upset of BYU the only early surprise and Notre Dame and Utah both reaching the semifinals."
+ },
+ "input_tokens": 51085,
+ "output_tokens": 3359,
+ "usd": 0.00679,
+ "raw_usage": {
+  "input_tokens": 51085,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 3359,
+  "output_tokens_details": {
+   "thinking_tokens": 2066
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "seconds": 13.3
+}
