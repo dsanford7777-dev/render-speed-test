@@ -104,6 +104,7 @@ import { EasyByu, EASYBYU_FRAMES } from "./videos/easybyu/EasyByu";
 import { MascotCfb, MASCOTCFB_FRAMES } from "./videos/mascotcfb/MascotCfb";
 import { AllTime, ALLTIME_FRAMES } from "./videos/alltime/AllTime";
 import { QbTiers, QBTIERS_FRAMES } from "./videos/qbtiers/QbTiers";
+import { DreamOff, DREAMOFF_FRAMES } from "./videos/dreamoff/DreamOff";
 import { HeisRob, HEISROB_FRAMES } from "./videos/heisrob/HeisRob";
 import { GreatCoach, GREATCOACH_FRAMES } from "./videos/greatcoach/GreatCoach";
 import { GreatLong, GREATLONG_FRAMES } from "./videos/greatlong/GreatLong";
@@ -265,6 +266,7 @@ const EasyByuPadded = padded(EasyByu);
 const MascotCfbPadded = padded(MascotCfb);
 const AllTimePadded = padded(AllTime);
 const QbTiersPadded = padded(QbTiers);
+const DreamOffPadded = padded(DreamOff);
 const HeisRobPadded = padded(HeisRob);
 const GreatCoachPadded = padded(GreatCoach);
 const GreatLongPadded = padded(GreatLong);
@@ -511,6 +513,7 @@ export const Root: React.FC = () => (<>
   <Composition id="MascotCfb" component={MascotCfb} durationInFrames={MASCOTCFB_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="AllTime" component={AllTime} durationInFrames={ALLTIME_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="QbTiers" component={QbTiers} durationInFrames={QBTIERS_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="DreamOff" component={DreamOff} durationInFrames={DREAMOFF_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="HeisRob" component={HeisRob} durationInFrames={HEISROB_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="GreatCoach" component={GreatCoach} durationInFrames={GREATCOACH_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="GreatLong" component={GreatLong} durationInFrames={GREATLONG_FRAMES} fps={30} width={1920} height={1080} />
@@ -520,6 +523,7 @@ export const Root: React.FC = () => (<>
   <Composition id="MascotCfbPadded" component={MascotCfbPadded} durationInFrames={MASCOTCFB_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="AllTimePadded" component={AllTimePadded} durationInFrames={ALLTIME_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="QbTiersPadded" component={QbTiersPadded} durationInFrames={QBTIERS_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="DreamOffPadded" component={DreamOffPadded} durationInFrames={DREAMOFF_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="HeisRobPadded" component={HeisRobPadded} durationInFrames={HEISROB_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="GreatCoachPadded" component={GreatCoachPadded} durationInFrames={GREATCOACH_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="GreatLongPadded" component={GreatLongPadded} durationInFrames={GREATLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
