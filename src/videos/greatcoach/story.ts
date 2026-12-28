@@ -22,12 +22,12 @@ const CUTS: [string, number][] = [
   ["sDesk", A(1)], ["sSheet", W(1, "got") - 2], ["sNew", W(1, "then") - 2], ["sTen", W(1, "how") - 2], ["sQ", W(1, "great") - 4],
   // 2: Start with Saban. In the 10 years before him, Alabama won 55%. With him, 88%. 6 titles there, and 1 more at LSU. All 4 AI models still had him first.
   ["aSab", A(2)], ["aBar", W(2, "in") - 2], ["aTit", W(2, "6") - 4], ["aAll", W(2, "all") - 4],
-  // 3: Bear Bryant did it at the same school. About 50% before him, 82% with him. With the new number, all 4 had him second. But Grok's first list, without it, had Bryant 14th. Its reason: "6 titles but SEC schedule inflated." Asked again, it had him 8th, then 2nd.
+  // 3: Bear Bryant did it at the same school. About 50% before him, 82% with him. With the new number, all 4 had him second. But Grok's first list, without it, had Bryant 14th. Its reason: "6 titles but SEC schedule inflated." Asked again, it had him 8th.
   ["bBry", A(3)], ["bBar", W(3, "about") - 2], ["bAll", Wn(3, "with", 2) - 2], ["bGro", W(3, "but") - 2], ["b14", Wn(3, "had", 2) - 2], ["bWhy", W(3, "its") - 2], ["bAsk", W(3, "asked") - 2],
   // 4: Now, Notre Dame fans. Knute Rockne won 88% of the time. The 10 seasons before him? Also 88%. So he should fall, right? Claude and Gemini moved him up. All 4 had him third.
   ["cRoc", A(4)], ["cBar", W(4, "88") - 6], ["cFall", W(4, "so") - 4], ["cUp", W(4, "claude") - 4], ["cAll", W(4, "all") - 4],
-  // 5: Tom Osborne inherited a machine too. Nebraska won 83% before him, and 84% with him, for 25 years. Grok noticed. It wrote: "inheriting an already elite Nebraska." And it dropped him one spot.
-  ["dOsb", A(5)], ["dBar", W(5, "nebraska") - 2], ["dYrs", W(5, "for") - 4], ["dGro", W(5, "grok") - 4], ["dQ", W(5, "inheriting") - 4], ["dDrop", Wn(5, "and", 2) - 4],
+  // 5: Tom Osborne inherited a machine too. Nebraska won 83% before him, and 84% with him, for 25 years. Grok noticed. It wrote: "inheriting an already elite Nebraska."
+  ["dOsb", A(5)], ["dBar", W(5, "nebraska") - 2], ["dYrs", W(5, "for") - 4], ["dGro", W(5, "grok") - 4], ["dQ", W(5, "inheriting") - 4],
   // 6: Then there's Bill Snyder. In the 10 seasons before him, Kansas State won 23 games. Total. 22%. In his first stint, he took that to 67%. Gemini called it "the greatest turnaround in history." Grok called it the "greatest rebuild here." And all 4 ranked him 16th, out of 16.
   ["eSny", A(6)], ["eWin", W(6, "kansas") - 2], ["eBar", W(6, "22") - 4], ["eGem", W(6, "gemini") - 4], ["eGemQ", W(6, "greatest") - 6], ["eGro", W(6, "grok") - 4], ["eAll", W(6, "and") - 4], ["eOut", W(6, "out") - 4],
   // 7: A fluke? We asked each AI 3 times, with the number and without. Snyder was last in 23 of 24 rankings. The other time, he was 15th. What sank him was the zero: no national titles.
@@ -63,10 +63,10 @@ const SPECS: Record<string, Spec> = {
   bGro: (s, f) => HOST(s, f, "ai:grok", "set", -1, W(3, "first")),
   b14: (s, f) => CO(s, f, "Bryant", "dazed", -1, W(3, "14th")),
   bWhy: (s, f) => SCREEN(s, f, B.GBRYQ, W(3, "inflated")),
-  bAsk: (s, f) => BR(s, f, B.GBRY(1 + n(f, W(3, "8th") - 2, W(3, "2nd") - 2)), 1, W(3, "2nd")),
+  bAsk: (s, f) => BR(s, f, B.GBRY(1 + 2 * n(f, W(3, "8th") - 2)), 1, W(3, "8th")),
 
   cRoc: (s, f) => CO(s, f, "Rockne", "smile", 1, W(4, "rockne")),
-  cBar: (s, f) => BR(s, f, B.ROC(f >= Wn(4, "88", 2) - 2 ? 2 : f >= W(4, "before") - 2 ? 1 : 0), 1, Wn(4, "88", 2)),
+  cBar: (s, f) => BR(s, f, B.ROC(f >= Wn(4, "88", 2) - 2 ? 2 : 1), 1, Wn(4, "88", 2)),
   cFall: (s, f) => CO(s, f, "Rockne", "nervous", -1, W(4, "fall")),
   cUp: (s, f) => SCREEN(s, f, B.ROCUP(1 + n(f, W(4, "gemini") - 2)), W(4, "up")),
   cAll: (s, f) => BR(s, f, B.ROC3, -1, W(4, "third")),
@@ -76,7 +76,6 @@ const SPECS: Record<string, Spec> = {
   dYrs: (s, f) => CO(s, f, "Osborne", "smile", -1, W(5, "25")),
   dGro: (s, f) => HOST(s, f, "ai:grok", "smile", 1, W(5, "noticed")),
   dQ: (s, f) => SCREEN(s, f, B.GOSBQ, W(5, "elite")),
-  dDrop: (s, f) => BR(s, f, B.GOSB, -1, W(5, "one")),
 
   eSny: (s, f) => CO(s, f, "Snyder", "set", 1, W(6, "snyder")),
   eWin: (s, f) => SCREEN(s, f, B.KSU, W(6, "total")),
@@ -113,7 +112,7 @@ const tag = (g: string, text: string, ai: string): Item => ({ key: "t-" + g, kin
 export const ITEMS = (): Item[] => ([
   pill("hTwo", "GREATEST EVER?", "college football coach", 0, 84),
   { key: "h-four", kind: "chips", text: FOUR, f0: S("hFour"), f1: E("hFour"), y: 33.5 },
-  pill("hSab", "NO. 1", "Nick Saban"), pill("hSny", "22% TO 67%", "Bill Snyder, Kansas State", W(0, "biggest") - 2, 92), stamp("hLast", "DEAD LAST", W(0, "dead") - 2),
+  pill("hSab", "NO. 1", "each AI's first try"), pill("hSny", "22% TO 67%", "Bill Snyder, Kansas State", W(0, "biggest") - 2, 92), stamp("hLast", "DEAD LAST", W(0, "dead") - 2),
   { key: "s-four", kind: "chips", text: FOUR, f0: S("sDesk"), f1: E("sDesk"), y: 33.5 },
   pill("sNew", "+1 NUMBER", "same coaches, fresh chat", W(1, "added") - 2, 92), pill("sQ", "COACH OR SCHOOL?", "", S("sQ") + 2, 74),
   pill("aSab", "SABAN", "Alabama, 2007 to 2023"), pill("aTit", "7 TITLES", "6 at Alabama, 1 at LSU", S("aTit") + 2, 104),
@@ -121,7 +120,7 @@ export const ITEMS = (): Item[] => ([
   pill("cRoc", "ROCKNE", "Notre Dame, 1918 to 1930", W(4, "knute") - 2), stamp("cFall", "SHOULD FALL?", W(4, "should") - 2),
   pill("dOsb", "OSBORNE", "Nebraska, 1973 to 1997"), pill("dYrs", "25 YEARS", "3 national titles", W(5, "25") - 2, 104), tag("dGro", "GROK 4.7, TRY 1", "grok"),
   pill("eSny", "SNYDER", "Kansas State"), tag("eGem", "GEMINI 4 HYDROGEN, TRY 1", "gemini"), stamp("eOut", "16TH OF 16", W(6, "out") - 2),
-  pill("fZer", "0 TITLES", "Bill Snyder", W(7, "zero") - 2, 104),
+  pill("fZer", "0 TITLES", "lowest win rate too, 65%", W(7, "zero") - 2, 104),
   pill("gTwo", "ONE GAME", "equal players", W(8, "both") - 2, 104), stamp("gMey", "7 OF 12", W(8, "7") - 2, "#d2262a", 25), { key: "g-tag", kind: "tag", text: "URBAN MEYER", f0: S("gMey"), f1: E("gMey"), y: 18.2, bg: "#ba0c2f" },
   pill("zSab", "MOST TROPHIES", "Nick Saban, 7", W(9, "most") - 2, 84), pill("zSny", "WORST JOB", "Bill Snyder", W(9, "worst") - 2, 100),
   { key: "g-four", kind: "chips", text: FOUR, f0: S("gFour"), f1: E("gFour"), y: 33.5 }, stamp("gFace", "WHO NOT TO FACE?", W(8, "least") - 2, GREEN, 29),
