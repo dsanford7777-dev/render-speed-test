@@ -76,6 +76,11 @@ if os.path.isfile(os.path.join(folder, "quarterbacks.csv")):     # the quarterba
     import qbtiers
     qbtiers.write_pack(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "board.csv")):     # the transfer portal quarterbacks: their table is printed by portal.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import portal
+    portal.write_pack(folder)
+    sys.exit(0)
 if os.path.isfile(os.path.join(folder, "seasons.csv")):     # the most-dominant-season ranking: its tables are printed by dominant.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import dominant

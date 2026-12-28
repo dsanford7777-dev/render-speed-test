@@ -1,0 +1,18 @@
+# Which portal quarterback would you take? (`"format": "portal"`, AIRunsEverything, Thu Jan 7 2027)
+
+Question: does Bryce Underwood, the No. 1 recruit of 2025 who lost his job at Michigan, climb when a coach has three years, not one?
+
+## Two rounds, one change
+`now`: win next season or be fired. `build`: three seasons, judged on the third. The table and every other word are the same. Every answer
+is its own fresh call: 4 AIs x 2 rounds x 3 tries.
+
+## The board (`portal-2027/board.csv`)
+On3's top 11 portal quarterbacks on the evening of Jan 4 2027, plus Underwood if he is not among them, each confirmed in the portal by two
+outlets. The AIs are not shown On3's order. The rows in the file before that evening are On3's Dec 24 list, a draft. A paid run stops if
+any cell is empty; a dry run does not. Every number needs a second source.
+Known conflict: CJ Bailey's years left (ESPN Dec 21 and SI say two, a later ESPN list says one).
+
+## Decided before the run
+- Try 1 of each AI is shown. Tries 2 and 3 only say how often. An invalid answer is asked again, at most three times.
+- "The clock did it" is `now` against `build`. A move no bigger than the moves between tries of the same round is not called an effect.
+- What an AI says from memory is checked before it is used. The story is whatever comes out.
