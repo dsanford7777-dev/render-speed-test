@@ -614,5 +614,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "YhzOOe9nu_A",
+    "release": "ElecQb-20261228-2010",
+    "asset": "ElecQb.mp4",
+    "publishAt": "2027-01-19T16:00:00Z",
+    "title": "Michael Vick Got 0 Votes. 4 AIs Picked the Most Electrifying College QB #ai #cfb #shorts",
+    "caption": "Michael Vick Got 0 Votes. 4 AIs Picked the Most Electrifying College QB #ai #cfb\n\nJohnny Manziel, Lamar Jackson, Michael Vick and Vince Young. Four AI models ranked Vick above Manziel, then gave Manziel all 12 ballots when the two met.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
