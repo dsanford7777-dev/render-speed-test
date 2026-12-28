@@ -21,7 +21,7 @@ export const backTo = (q: Person3, cam: THREE.Camera) => { if (q.heading === und
 const D = LIGHTS.day;
 const ROOMP = (sky: string, lit: [number, number, number] = [1.1, 1.06, 0.98]): LightPreset => ({ ...D, fogNear: 30, fogFar: 200, lit, shade: [0.4, 0.39, 0.4], lift: [0.06, 0.06, 0.065], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.8, sunI: 0, sunCol: "#ffffff", sky, ground: "#6a5a48", fog: "#2a2420" });
 const DAY: LightPreset = { ...D, fogNear: 300, fogFar: 1400, lit: [1.1, 1.07, 1.0], shade: [0.62, 0.6, 0.66], lift: [0.05, 0.055, 0.07], charTint: [1.02, 0.99, 0.95], sideTint: [0.92, 0.9, 0.94], hemiI: 0.8, sunI: 1.7, sunCol: "#fff0d0", sky: "#b8d4ee", ground: "#8a9a60", fog: "#dce8f0" };
-const NIGHT: LightPreset = { ...DAY, lit: [0.62, 0.44, 0.42], shade: [0.3, 0.22, 0.3], lift: [0.06, 0.035, 0.05], charTint: [1.0, 0.82, 0.68], hemiI: 0.7, sunI: 0.9, sunCol: "#ff9a50", sky: "#3a2a50", ground: "#3a241a", fog: "#3a2030" };
+const NIGHT: LightPreset = { ...DAY, lit: [0.2, 0.13, 0.16], shade: [0.09, 0.07, 0.15], lift: [0.012, 0.01, 0.03], charTint: [1.0, 0.82, 0.68], hemiI: 0.7, sunI: 0.9, sunCol: "#ff9a50", sky: "#141a3a", ground: "#2a1a14", fog: "#141024" };
 const LP: Record<Light, LightPreset> = { day: DAY, room: ROOMP("#e8dcc0", [1.12, 1.07, 0.98]), night: NIGHT };
 const LK: WorldLook = LOOK.day;
 const BG: Record<Light, string> = { day: "#dce8f0", room: "#2a2420", night: "#1a1226" };
@@ -36,7 +36,7 @@ const TRI = (cap: string) => ({ hat: "roundhat", cap, hatLevel: true, browUnderB
 const TOP = (cap: string) => ({ hat: "tophat", cap, hatLevel: true, browUnderBrim: true });
 export const OUT: Record<string, Who> = {
   // Harry Truman: round wire glasses, mid-grey hair, a neat double-breasted suit
-  truman: who({ ...H({ jacket: "#3e4a62", pants: "#3e4a62", boots: "#141418", hat: "hair", hair: "#8e8a86", browCol: "#6a6662", skin: "#efc6a0", glasses: true, buttons: "#c8ccd4", sleeve: "#3e4a62", shirt: "#f4f0e6", tie: "#8a2a32" }) } as Outfit, 9500, "truman"),
+  truman: who({ ...H({ jacket: "#3e4a62", pants: "#3e4a62", boots: "#141418", hat: "hair", hair: "#8e8a86", browCol: "#6a6662", skin: "#efc6a0", glasses: true, sideGlasses: true, buttons: "#c8ccd4", sleeve: "#3e4a62", shirt: "#f4f0e6", tie: "#8a2a32" }) } as Outfit, 9500, "truman"),
   bess: who({ ...H({ jacket: "#6a4a8a", pants: "#6a4a8a", dress: "#6a4a8a", boots: "#2a1e22", hat: "hair", hair: "#7a6a5e", browCol: "#5a4a40", skin: "#f0c8a8", buttons: "#f4f0e6", sleeve: "#6a4a8a", shirt: "#f4f0e6" }) } as Outfit, 9501, "bess"),
   margaret: who({ ...H({ jacket: "#d8566a", pants: "#d8566a", dress: "#d8566a", boots: "#7a2a32", hat: "hair", hair: "#a86c30", browCol: "#7a4a20", skin: "#f4cca8", buttons: "#f4f0e6", sleeve: "#d8566a", shirt: "#f4f0e6" }) } as Outfit, 9502, "margaret"),
   guest: who({ ...H({ jacket: "#2e8a7a", pants: "#2e8a7a", dress: "#2e8a7a", boots: "#2a2a2a", hat: "roundhat", cap: "#1e5a50", hatLevel: true, browUnderBrim: true, hair: "#3a2414", skin: "#d8a47c", buttons: "#f4f0e6", sleeve: "#2e8a7a" }) } as Outfit, 9503, "guest"),

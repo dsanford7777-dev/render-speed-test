@@ -58,7 +58,7 @@ export const Starflag: React.FC = () => {
       <View3D kit={kit} shot={shotAt(f)} f={f} visible />
       <Overlays />
       <Captions />
-      <SubscribeTag total={TOTAL} top={27.5} cardScale={0.86} feet={57} scale={0.8} mascotX={17} tail={0} len={100} hold solid />
+      <SubscribeTag total={TOTAL} top={30} cardScale={0.86} feet={80} scale={1.35} mascotX={17} tail={0} len={100} hold solid />
       {voice ? <Audio src={staticFile("starflag/voice.mp3")} /> : null}
     </AbsoluteFill>
   );
