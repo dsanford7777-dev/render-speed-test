@@ -260,12 +260,6 @@
   },
   {
     "channel": "ai",
-<<<<<<< HEAD
-    "videoId": "kLlFaIIbpGI",
-    "release": "Offer-20261228-2247",
-    "publishAt": "2027-02-03T16:00:00Z",
-    "comment": "Which one do you sign: the ring, the money, or your dream school?"
-=======
     "videoId": "Wdrfg6TDXdE",
     "release": "GreatLong-20261228-2204",
     "publishAt": "2027-01-24T18:00:00Z",
@@ -277,6 +271,12 @@
     "release": "DreamOff-20261228-2207",
     "publishAt": "2027-01-25T16:00:00Z",
     "comment": "Lamar with Bush and White, or Vick with Smith and Harris?"
->>>>>>> origin/main
+  },
+  {
+    "channel": "ai",
+    "videoId": "kLlFaIIbpGI",
+    "release": "Offer-20261228-2247",
+    "publishAt": "2027-02-03T16:00:00Z",
+    "comment": "Which one do you sign: the ring, the money, or your dream school?"
   }
 ]

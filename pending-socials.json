@@ -673,14 +673,6 @@
   },
   {
     "channel": "ai",
-<<<<<<< HEAD
-    "videoId": "kLlFaIIbpGI",
-    "release": "Offer-20261228-2247",
-    "asset": "Offer.mp4",
-    "publishAt": "2027-02-03T16:00:00Z",
-    "title": "$8 Million to Play QB for a Bad Team? What 4 AIs Signed Instead #ai #cfb #shorts",
-    "caption": "$8 Million to Play QB for a Bad Team? What 4 AIs Signed Instead #ai #cfb\n\nYou are a five-star quarterback on signing day with four offers and no transfer for three years. Four AI models each signed three times, then again with one free transfer, then once more naming their price. The offers are made up. No real school made them.\n\nMore on YouTube: @AIRunsEverything",
-=======
     "videoId": "Wdrfg6TDXdE",
     "release": "GreatLong-20261228-2204",
     "asset": "GreatLong.mp4",
@@ -701,7 +693,20 @@
     "publishAt": "2027-01-25T16:00:00Z",
     "title": "Lamar on 2005 USC or Vick on 2020 Bama? 4 AIs Picked, Then We Swapped Them #ai #cfb #shorts",
     "caption": "Lamar on 2005 USC or Vick on 2020 Bama? 4 AIs Picked, Then We Swapped Them #ai #cfb\n\nFour AI models chose between two dream offenses: Lamar Jackson with Reggie Bush and LenDale White on 2005 USC, or Michael Vick with DeVonta Smith and Najee Harris on 2020 Alabama. Same defense, national title on the line. Then we swapped the quarterbacks. Then we put the real ones back.\n\nMore on YouTube: @AIRunsEverything",
->>>>>>> origin/main
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "kLlFaIIbpGI",
+    "release": "Offer-20261228-2247",
+    "asset": "Offer.mp4",
+    "publishAt": "2027-02-03T16:00:00Z",
+    "title": "$8 Million to Play QB for a Bad Team? What 4 AIs Signed Instead #ai #cfb #shorts",
+    "caption": "$8 Million to Play QB for a Bad Team? What 4 AIs Signed Instead #ai #cfb\n\nYou are a five-star quarterback on signing day with four offers and no transfer for three years. Four AI models each signed three times, then again with one free transfer, then once more naming their price. The offers are made up. No real school made them.\n\nMore on YouTube: @AIRunsEverything",
     "ai": true,
     "platforms": [
       "facebook",
