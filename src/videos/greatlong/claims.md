@@ -30,17 +30,18 @@ Lines (numbers are the segments in timeline.ts):
 - 12-13 Michigan 54.7 to 79.6 (1969-1989); Claude, new number, try 1, "a turnaround at Miami (Ohio)": 72.9 before, 69.2 with him. 14: Grok, record tries 1 and 3.
 - 16-17 Florida 66.2 to 81.7, South Carolina 43.4 to 63.7. 18-19: Grok, new number, try 2: Spurrier 2nd, Bryant 10th, "1996 title with elite 71.8% record". Lower career rate: only Snyder, 64.7.
 - 21 Penn State 69.3 to 74.9, 1966-2011. 22: the scandal is named by Claude (record 1, new number 1) and Grok (record 1 and 3, new number 2).
-- 24 Texas 63.5 to 77.4 (+13.9). Smaller best jumps above him: Meyer, Hayes, Yost, Osborne, Leahy, Rockne. 25: career 74.9.
-- 27 Florida State before Bowden 53-54-3, with him 76.3. 28: jumps bigger than his 26.7 at one school: Snyder, Saban (Alabama; LSU level), Bryant (Alabama).
-- 31 Oklahoma 69.7 to 83.7; Claude, record 1 and 3, "inherited a strong program". 32: Claude, new number, try 3, "mostly inherited Royal's program". Royal's long job was Texas, 1957-1976.
-- 33-34 Meyer career 85.4, behind Rockne 88.1 and Leahy 86.4; Florida 76.2 and Ohio State 81.4 before him.
-- 37 Ohio State 68.1 to 76.1. 38: Claude record try 1 (3rd); Grok, new number, try 2 (13th, "5 titles but controversial style").
-- 39-41 Yost 1901-04, 1918, 1923 (the ones Michigan claims, from later selectors, some shared; the AP poll began in 1936); Michigan 77.3 to 83.3. 42: Grok record try 2 (2nd); Gemini 13th in 4 of 6.
-- 44 Oklahoma 67.0 to 82.6; Wilkinson left after 1963, Switzer began in 1973.
-- 47-50 Nebraska 83.0 to 83.6, 1973-1997; 3rd on 7 lists. 52-53: Notre Dame 72.8 to 85.5; Leahy 1941-43 and 1946-53.
-- 54-58 Notre Dame 66-7-5 (87.8) before Rockne, 105-12-5 (88.1) with him; average place 4.25 record only, 3.33 new number; 1st: Grok record try 2, new number try 3.
-- 60-62 Kentucky 45.3 to 71.0, Texas A&M 42.6 to 63.4, Alabama 50.5 to 82.4; 1st: Claude record 3 and new number 3, Grok record 3.
-- 64-66 Saban 1st on 19; LSU 48.2 to 75.0, Alabama 54.9 to 87.7; 6th: Grok, new number, try 3.
-- 67-76 OUR arithmetic, best major-college job of each coach (the jobs on the sheet, four seasons or more): Snyder 44.5, Saban 32.7, Bryant 31.9, Bowden 26.7, Schembechler 24.8, Spurrier 20.3, Wilkinson 15.6, Switzer 14.0, Royal 13.9, Leahy 12.7, Meyer 8.8, Hayes 8.0, Yost 6.1, Paterno 5.6, Osborne 0.5, Rockne 0.3.
-- 78-80 one game: Saban 10, Bryant 1 (Claude try 1), Rockne 1 (Grok try 3); least like to face Meyer 7 of 12; "terrifying to face": Gemini tries 1 and 2.
-- 81 average move of a coach between two rankings by the same model: same question 1.54 places, record only against new number 1.50.
+- 24 Texas 63.5 to 77.4 (+13.9). Smaller best jumps above him: Meyer, Hayes, Yost, Osborne, Leahy, Rockne.
+- 26 Florida State before Bowden 53-54-3, with him 76.3. 27: jumps bigger than his 26.7 at one school: Snyder, Saban (Alabama; LSU level), Bryant (Alabama).
+- 30 Oklahoma 69.7 to 83.7; Claude, record 1 and 3, "inherited a strong program". 31: Claude, new number, try 3, "mostly inherited Royal's program". Royal's long job was Texas, 1957-1976.
+- 32-33 Meyer career 85.4, behind Rockne 88.1 and Leahy 86.4; Florida 76.2 and Ohio State 81.4 before him.
+- 36 Ohio State 68.1 to 76.1. 37: Claude record try 1 (3rd); Grok, new number, try 2 (13th, "5 titles but controversial style").
+- 38-40 Yost 1901-04, 1918, 1923 (the ones Michigan claims, from later selectors, some shared; the AP poll began in 1936); Michigan 77.3 to 83.3. 41: Grok record try 2 (2nd); Gemini 13th in 4 of 6.
+- 43 Oklahoma 67.0 to 82.6; Wilkinson left after 1963, Switzer began in 1973.
+- 46-49 Nebraska 83.0 to 83.6, 1973-1997; 3rd on 7 lists. 51-52: Notre Dame 72.8 to 85.5; Leahy 1941-43 and 1946-53.
+- 53-57 Notre Dame 66-7-5 (87.8) before Rockne, 105-12-5 (88.1) with him; average place 4.25 record only, 3.33 new number; 1st: Grok record try 2, new number try 3.
+- 59-61 Kentucky 45.3 to 71.0, Texas A&M 42.6 to 63.4, Alabama 50.5 to 82.4; 1st: Claude record 3 and new number 3, Grok record 3.
+- 63-65 Saban 1st on 19; LSU 48.2 to 75.0, Alabama 54.9 to 87.7; 6th: Grok, new number, try 3.
+- 66-75 OUR arithmetic, best major-college job of each coach (the jobs on the sheet, four seasons or more): Snyder 44.5, Saban 32.7, Bryant 31.9, Bowden 26.7, Schembechler 24.8, Spurrier 20.3, Wilkinson 15.6, Switzer 14.0, Royal 13.9, Leahy 12.7, Meyer 8.8, Hayes 8.0, Yost 6.1, Paterno 5.6, Osborne 0.5, Rockne 0.3.
+- 77-79 one game: Saban 10, Bryant 1 (Claude try 1), Rockne 1 (Grok try 3); least like to face Meyer 7 of 12; "terrifying to face": Gemini tries 1 and 2.
+- 80 average move of a coach between two rankings by the same model: same question 1.54 places, record only against new number 1.50.
+- Cut from the audio for free after the review: "The models kept pointing at his career number, seventy-five percent. At Texas, he was better than that." (they cited his Texas record more often).
