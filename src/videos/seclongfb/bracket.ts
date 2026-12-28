@@ -46,7 +46,7 @@ export const COMMITTEE = ["Georgia", "Utah", "Notre Dame", "Wake Forest", "Texas
  *  or a page of lines. `hi`: the rows (seeds) or lines (from 0) marked in yellow. */
 export type BoardSpec =
   /** `base`: the bracket the moves are counted against (default: the committee's); `sec`: an SEC tag beside each SEC team */
-  | { kind: "bracket"; key: string; title: string; col: string; fg?: string; rows: string[]; hi?: number[]; plain?: boolean; focus?: [number, number]; base?: string[]; sec?: boolean }
+  | { kind: "bracket"; key: string; title: string; col: string; fg?: string; rows: string[]; hi?: number[]; plain?: boolean; focus?: [number, number]; base?: string[]; sec?: boolean; /** records to show instead of the season's (plain) */ recs?: Record<string, string> }
   | { kind: "page"; key: string; title: string; col: string; fg?: string; lines: string[]; hi?: number[]; small?: boolean }
   /** a 24-team field in two columns (seeds 1 to 12, then 13 to 24). `hi`: seeds marked in yellow; `focus` [a, z]: the camera
    *  is on rows a to z (a row holds seed r and seed r + 12); `bare`: no seed numbers (a list of teams, not a seeding);
@@ -98,7 +98,7 @@ export const boardTex = (b: BoardSpec) => ctex("secFbBoard_" + b.kind + "_" + b.
       g.fillStyle = tm?.col ?? "#888888"; g.fillRect(132, y + 12, 22, B_ROW - 24);
       TL(g, team.toUpperCase(), 172, mid + 3, 54, b.sec ? 380 : 470, INK, "800");
       if (b.sec && SEC.has(team)) { g.fillStyle = "#16121a"; g.fillRect(BW - 322, y + 16, 120, B_ROW - 32); T(g, "SEC", BW - 262, mid + 2, 40, 104, "#ffd84a", "800"); }
-      if (b.plain) { g.textAlign = "right"; g.font = `700 44px ${SANS}`; g.fillStyle = "#4a4450"; g.textBaseline = "middle"; g.fillText(tm?.rec ?? "", BW - 34, mid + 3); return; }
+      if (b.plain) { g.textAlign = "right"; g.font = `700 44px ${SANS}`; g.fillStyle = "#4a4450"; g.textBaseline = "middle"; g.fillText(b.recs?.[team] ?? tm?.rec ?? "", BW - 34, mid + 3); return; }
       const was = (b.base ?? COMMITTEE).indexOf(team) + 1, d = was ? was - seed : 0;
       if (!was) { g.fillStyle = "#16121a"; g.fillRect(BW - 186, y + 14, 156, B_ROW - 28); T(g, "NEW", BW - 108, mid + 2, 44, 140, "#ffd84a", "800"); }
       else if (d !== 0) { const up = d > 0, c = up ? "#1e8a46" : "#d2262a"; tri(g, BW - 150, mid, 19, up, c); g.textAlign = "left"; g.font = `800 50px ${SANS}`; g.fillStyle = c; g.textBaseline = "middle"; g.fillText(String(Math.abs(d)), BW - 122, mid + 3); }

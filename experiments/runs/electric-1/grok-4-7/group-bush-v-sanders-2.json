@@ -1,0 +1,48 @@
+{
+ "round": "group",
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 2,
+ "shown": [
+  "Reggie Bush",
+  "Barry Sanders"
+ ],
+ "prompt": "Two college football players. Which one was more electrifying to watch in college? Pick one; a tie is not allowed.\n\nOnly what he did in college counts, not his pro career. What makes a player electrifying is your call. The facts below are a start; use anything else you know about his college games.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"winner\": \"<name as below>\",\n \"why\": \"<at most 30 words>\",\n \"best_case_for_the_other\": \"<at most 20 words>\"}\n\nReggie Bush | USC, 2003-2005 | running back\n  Best season, 2005: 200 carries for 1,740 yards (8.7 a carry) and 16 touchdowns; 37 catches for 478 yards and 2 touchdowns; 1 punt return touchdown; 2,890 all-purpose yards\n  College career: 3,169 rushing yards (7.3 a carry), 42 total touchdowns, 6,551 all-purpose yards\n  Honor: won the Heisman Trophy\n\nBarry Sanders | Oklahoma State, 1986-1988 | running back\n  Best season, 1988: 344 carries for 2,628 yards (7.6 a carry) and 37 rushing touchdowns in 11 games; 1 kickoff return touchdown and 1 punt return touchdown; 39 total touchdowns\n  College career: 3,556 rushing yards, 48 rushing touchdowns; averaged 31.6 yards on kickoff returns the season before\n  Honor: won the Heisman Trophy\n\nNote: older seasons leave out bowl games, because college football did not count bowl statistics then.\n",
+ "prompt_sha256": "a7edf2c07d3b900b92d78b5695fadb15e6d7d9483ae52d8eda8e8a08e3d226fe",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T18:48:52Z",
+   "problems": [],
+   "reply": "{\"winner\":\"Barry Sanders\",\"why\":\"His 1988 season—2,628 yards and 37 touchdowns in 11 games—was the most explosive, unstoppable rushing display in college history.\",\"best_case_for_the_other\":\"Bush’s 8.7 yards per carry and all-purpose highlights were flashier per touch.\"}",
+   "input_tokens": 1702,
+   "output_tokens": 653,
+   "usd": 0.00225,
+   "raw_usage": {
+    "context_details": {
+     "output_tokens": 660,
+     "input_tokens": 1702
+    },
+    "num_sources_used": 0,
+    "input_tokens_details": {
+     "cached_tokens": 1152
+    },
+    "num_server_side_tools_used": 0,
+    "total_tokens": 2355,
+    "output_tokens": 653,
+    "cost_in_usd_ticks": 55940000,
+    "input_tokens": 1702,
+    "output_tokens_details": {
+     "reasoning_tokens": 576
+    }
+   },
+   "seconds": 8.1
+  }
+ ],
+ "parsed": {
+  "winner": "Barry Sanders",
+  "why": "His 1988 season—2,628 yards and 37 touchdowns in 11 games—was the most explosive, unstoppable rushing display in college history.",
+  "best_case_for_the_other": "Bush’s 8.7 yards per carry and all-purpose highlights were flashier per touch."
+ },
+ "valid": true,
+ "winner": "Barry Sanders"
+}

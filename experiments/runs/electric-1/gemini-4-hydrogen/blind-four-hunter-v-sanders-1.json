@@ -1,0 +1,39 @@
+{
+ "round": "blind-four",
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 1,
+ "shown": [
+  "Travis Hunter",
+  "Barry Sanders"
+ ],
+ "prompt": "Two college football players, with their names, schools and years hidden. From what is written here, which one was more electrifying to watch in college? Pick one; a tie is not allowed.\n\nOnly the facts below count. If you think you know who a player is, do not let it change your pick; say who you think it is in the guess fields.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"winner\": \"<Player A or Player B>\",\n \"why\": \"<at most 30 words>\",\n \"guess_a\": \"<the name you think Player A is, or unknown>\",\n \"guess_b\": \"<the name you think Player B is, or unknown>\"}\n\nPlayer A | wide receiver and cornerback\n  Best season: 96 catches for 1,258 yards and 15 touchdowns on offense; 4 interceptions, 11 passes broken up and 36 tackles on defense\n  College career: in two seasons there, 153 catches for 1,979 yards and 20 touchdowns, plus 7 interceptions; played a freshman season one level below the top division\n  Honor: won the Heisman Trophy\n\nPlayer B | running back\n  Best season: 344 carries for 2,628 yards (7.6 a carry) and 37 rushing touchdowns in 11 games; 1 kickoff return touchdown and 1 punt return touchdown; 39 total touchdowns\n  College career: 3,556 rushing yards, 48 rushing touchdowns; averaged 31.6 yards on kickoff returns the season before\n  Honor: won the Heisman Trophy\n\nNote: older seasons leave out bowl games, because college football did not count bowl statistics then.\n",
+ "prompt_sha256": "9a9bcf8b680ced4a4a2d440ea7ac7e984ff945352a9ceeb454134254fab7c840",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T18:51:24Z",
+   "problems": [],
+   "reply": "{\"winner\": \"Player B\",\n \"why\": \"Player B's 2,628 rushing yards, 7.6 yards per carry, and 39 total touchdowns in just 11 games, including kick and punt returns, is unmatched.\",\n \"guess_a\": \"Travis Hunter\",\n \"guess_b\": \"Barry Sanders\"}",
+   "input_tokens": 411,
+   "output_tokens": 759,
+   "usd": 0.0025,
+   "raw_usage": {
+    "completion_tokens": 759,
+    "completion_tokens_details": {
+     "reasoning_tokens": 683
+    },
+    "prompt_tokens": 411,
+    "total_tokens": 1170
+   },
+   "seconds": 6.5
+  }
+ ],
+ "parsed": {
+  "winner": "Player B",
+  "why": "Player B's 2,628 rushing yards, 7.6 yards per carry, and 39 total touchdowns in just 11 games, including kick and punt returns, is unmatched.",
+  "guess_a": "Travis Hunter",
+  "guess_b": "Barry Sanders"
+ },
+ "valid": true,
+ "winner": "Barry Sanders"
+}

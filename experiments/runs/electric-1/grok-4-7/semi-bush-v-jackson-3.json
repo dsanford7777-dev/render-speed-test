@@ -1,0 +1,48 @@
+{
+ "round": "semi",
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 3,
+ "shown": [
+  "Reggie Bush",
+  "Bo Jackson"
+ ],
+ "prompt": "Two college football players. Which one was more electrifying to watch in college? Pick one; a tie is not allowed.\n\nOnly what he did in college counts, not his pro career. What makes a player electrifying is your call. The facts below are a start; use anything else you know about his college games.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"winner\": \"<name as below>\",\n \"why\": \"<at most 30 words>\",\n \"best_case_for_the_other\": \"<at most 20 words>\"}\n\nReggie Bush | USC, 2003-2005 | running back\n  Best season, 2005: 200 carries for 1,740 yards (8.7 a carry) and 16 touchdowns; 37 catches for 478 yards and 2 touchdowns; 1 punt return touchdown; 2,890 all-purpose yards\n  College career: 3,169 rushing yards (7.3 a carry), 42 total touchdowns, 6,551 all-purpose yards\n  Honor: won the Heisman Trophy\n\nBo Jackson | Auburn, 1982-1985 | running back\n  Best season, 1985: 278 carries for 1,786 yards (6.4 a carry) and 17 rushing touchdowns\n  College career: 4,303 rushing yards (6.6 a carry), 43 rushing touchdowns, 45 total touchdowns\n  Honor: won the Heisman Trophy\n\nNote: older seasons leave out bowl games, because college football did not count bowl statistics then.\n",
+ "prompt_sha256": "37ae3126e16360e13065db62b61f01d972610686d7bee9a6f9761115b40361bf",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T18:47:16Z",
+   "problems": [],
+   "reply": "{\"winner\": \"Reggie Bush\", \"why\": \"Bush's versatility with 6551 all-purpose yards and elusiveness created non-stop excitement.\", \"best_case_for_the_other\": \"Jackson's 4303 rushing yards showed unmatched power and consistency.\"}",
+   "input_tokens": 602,
+   "output_tokens": 851,
+   "usd": 0.0023,
+   "raw_usage": {
+    "context_details": {
+     "output_tokens": 858,
+     "input_tokens": 602
+    },
+    "num_sources_used": 0,
+    "input_tokens_details": {
+     "cached_tokens": 384
+    },
+    "num_server_side_tools_used": 0,
+    "total_tokens": 1453,
+    "output_tokens": 851,
+    "cost_in_usd_ticks": 57340000,
+    "input_tokens": 602,
+    "output_tokens_details": {
+     "reasoning_tokens": 798
+    }
+   },
+   "seconds": 40.7
+  }
+ ],
+ "parsed": {
+  "winner": "Reggie Bush",
+  "why": "Bush's versatility with 6551 all-purpose yards and elusiveness created non-stop excitement.",
+  "best_case_for_the_other": "Jackson's 4303 rushing yards showed unmatched power and consistency."
+ },
+ "valid": true,
+ "winner": "Reggie Bush"
+}

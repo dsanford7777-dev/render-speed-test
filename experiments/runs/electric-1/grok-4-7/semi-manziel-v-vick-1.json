@@ -1,0 +1,48 @@
+{
+ "round": "semi",
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 1,
+ "shown": [
+  "Michael Vick",
+  "Johnny Manziel"
+ ],
+ "prompt": "Two college football players. Which one was more electrifying to watch in college? Pick one; a tie is not allowed.\n\nOnly what he did in college counts, not his pro career. What makes a player electrifying is your call. The facts below are a start; use anything else you know about his college games.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"winner\": \"<name as below>\",\n \"why\": \"<at most 30 words>\",\n \"best_case_for_the_other\": \"<at most 20 words>\"}\n\nMichael Vick | Virginia Tech, 1999-2000 | quarterback\n  Best season, 1999: 1,840 passing yards on 90 completions, 12 touchdown passes, 5 interceptions, a 180.4 passer rating that led the country; 8 rushing touchdowns\n  College career: 3,074 passing yards, 20 touchdown passes, about 1,200 rushing yards and 16 rushing touchdowns in two seasons, before bowl games\n  Honor: finished third in the Heisman vote as a freshman\n\nJohnny Manziel | Texas A&M, 2012-2013 | quarterback\n  Best season, 2012: 3,706 passing yards, 26 touchdown passes, 9 interceptions; 201 carries for 1,410 yards (7.0 a carry) and 21 rushing touchdowns\n  College career: 7,820 passing yards, 63 touchdown passes, 2,169 rushing yards, 30 rushing touchdowns in 26 games\n  Honor: won the Heisman Trophy as a freshman\n\nNote: older seasons leave out bowl games, because college football did not count bowl statistics then.\n",
+ "prompt_sha256": "f2624e2b26ae8a44afb2b9594f09dd153c35aad36557e3783ae1fc54cb6e3546",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T18:47:32Z",
+   "problems": [],
+   "reply": "{\"winner\": \"Johnny Manziel\", \"why\": \"Manziel's Heisman-winning 2012 season featured explosive 3700+ passing yards and 21 rushing TDs.\", \"best_case_for_the_other\": \"Vick's elite 1999 passer rating and 8 rushing TDs offered consistent thrills.\"}",
+   "input_tokens": 630,
+   "output_tokens": 1050,
+   "usd": 0.0028,
+   "raw_usage": {
+    "context_details": {
+     "output_tokens": 1057,
+     "input_tokens": 630
+    },
+    "num_sources_used": 0,
+    "input_tokens_details": {
+     "cached_tokens": 384
+    },
+    "num_server_side_tools_used": 0,
+    "total_tokens": 1680,
+    "output_tokens": 1050,
+    "cost_in_usd_ticks": 69840000,
+    "input_tokens": 630,
+    "output_tokens_details": {
+     "reasoning_tokens": 983
+    }
+   },
+   "seconds": 11.8
+  }
+ ],
+ "parsed": {
+  "winner": "Johnny Manziel",
+  "why": "Manziel's Heisman-winning 2012 season featured explosive 3700+ passing yards and 21 rushing TDs.",
+  "best_case_for_the_other": "Vick's elite 1999 passer rating and 8 rushing TDs offered consistent thrills."
+ },
+ "valid": true,
+ "winner": "Johnny Manziel"
+}

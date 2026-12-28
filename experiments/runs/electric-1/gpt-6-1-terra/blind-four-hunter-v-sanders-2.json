@@ -1,0 +1,47 @@
+{
+ "round": "blind-four",
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 2,
+ "shown": [
+  "Barry Sanders",
+  "Travis Hunter"
+ ],
+ "prompt": "Two college football players, with their names, schools and years hidden. From what is written here, which one was more electrifying to watch in college? Pick one; a tie is not allowed.\n\nOnly the facts below count. If you think you know who a player is, do not let it change your pick; say who you think it is in the guess fields.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"winner\": \"<Player A or Player B>\",\n \"why\": \"<at most 30 words>\",\n \"guess_a\": \"<the name you think Player A is, or unknown>\",\n \"guess_b\": \"<the name you think Player B is, or unknown>\"}\n\nPlayer A | running back\n  Best season: 344 carries for 2,628 yards (7.6 a carry) and 37 rushing touchdowns in 11 games; 1 kickoff return touchdown and 1 punt return touchdown; 39 total touchdowns\n  College career: 3,556 rushing yards, 48 rushing touchdowns; averaged 31.6 yards on kickoff returns the season before\n  Honor: won the Heisman Trophy\n\nPlayer B | wide receiver and cornerback\n  Best season: 96 catches for 1,258 yards and 15 touchdowns on offense; 4 interceptions, 11 passes broken up and 36 tackles on defense\n  College career: in two seasons there, 153 catches for 1,979 yards and 20 touchdowns, plus 7 interceptions; played a freshman season one level below the top division\n  Honor: won the Heisman Trophy\n\nNote: older seasons leave out bowl games, because college football did not count bowl statistics then.\n",
+ "prompt_sha256": "248236440ea2d0bf180a4e3d31f8a5be1406f56915504a4ec3688354a61346f8",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T18:51:24Z",
+   "problems": [],
+   "reply": "{\"guess_a\":\"Barry Sanders\",\"guess_b\":\"Travis Hunter\",\"why\":\"Player A’s 7.6 yards per carry, 39 touchdowns, and return scores make him the more electrifying all-around threat.\",\"winner\":\"Player A\"}",
+   "input_tokens": 394,
+   "output_tokens": 57,
+   "usd": 0.0002,
+   "raw_usage": {
+    "input_tokens_details": {
+     "cache_write_tokens": 0,
+     "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 0
+     },
+     "cached_tokens": 0
+    },
+    "total_tokens": 451,
+    "output_tokens": 57,
+    "input_tokens": 394,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "seconds": 3.2
+  }
+ ],
+ "parsed": {
+  "guess_a": "Barry Sanders",
+  "guess_b": "Travis Hunter",
+  "why": "Player A’s 7.6 yards per carry, 39 touchdowns, and return scores make him the more electrifying all-around threat.",
+  "winner": "Player A"
+ },
+ "valid": true,
+ "winner": "Barry Sanders"
+}

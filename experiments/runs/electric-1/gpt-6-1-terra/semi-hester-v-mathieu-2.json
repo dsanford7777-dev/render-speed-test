@@ -1,0 +1,46 @@
+{
+ "round": "semi",
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 2,
+ "shown": [
+  "Devin Hester",
+  "Tyrann Mathieu"
+ ],
+ "prompt": "Two college football players. Which one was more electrifying to watch in college? Pick one; a tie is not allowed.\n\nOnly what he did in college counts, not his pro career. What makes a player electrifying is your call. The facts below are a start; use anything else you know about his college games.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"winner\": \"<name as below>\",\n \"why\": \"<at most 30 words>\",\n \"best_case_for_the_other\": \"<at most 20 words>\"}\n\nDevin Hester | Miami, 2003-2005 | cornerback and return man\n  Best season, 2004: 19 punt returns for 326 yards (17.2 a return) and 3 touchdowns; 15 kickoff returns for 389 yards and 1 touchdown; 4 interceptions\n  College career: 4 punt return and 2 kickoff return touchdowns; 638 punt return yards, 1,019 kickoff return yards, 5 interceptions; also scored on a run, a catch and a blocked field goal\n  Honor: All-American as a kick returner\n\nTyrann Mathieu | LSU, 2010-2011 | cornerback and punt returner\n  Best season, 2011: 6 forced fumbles, 2 interceptions, 2 fumbles returned for touchdowns and 2 punts returned for touchdowns\n  College career: 11 forced fumbles and 4 interceptions in 26 games\n  Honor: finished fifth in the Heisman vote as a cornerback\n\nNote: older seasons leave out bowl games, because college football did not count bowl statistics then.\n",
+ "prompt_sha256": "98ce86f5603fab483683da183b10b50ddefad321a20df884669821837215707d",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T18:48:11Z",
+   "problems": [],
+   "reply": "{\"best_case_for_the_other\":\"Mathieu was a defensive playmaker who turned takeaways into touchdowns and nearly won the Heisman as a cornerback.\",\"why\":\"Hester was uniquely explosive: six return touchdowns, a blocked-field-goal score, and the terrifying anticipation that made every kick or punt feel dangerous.\",\"winner\":\"Devin Hester\"}",
+   "input_tokens": 385,
+   "output_tokens": 140,
+   "usd": 0.00035,
+   "raw_usage": {
+    "input_tokens_details": {
+     "cache_write_tokens": 0,
+     "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 0
+     },
+     "cached_tokens": 0
+    },
+    "total_tokens": 525,
+    "output_tokens": 140,
+    "input_tokens": 385,
+    "output_tokens_details": {
+     "reasoning_tokens": 60
+    }
+   },
+   "seconds": 4.5
+  }
+ ],
+ "parsed": {
+  "best_case_for_the_other": "Mathieu was a defensive playmaker who turned takeaways into touchdowns and nearly won the Heisman as a cornerback.",
+  "why": "Hester was uniquely explosive: six return touchdowns, a blocked-field-goal score, and the terrifying anticipation that made every kick or punt feel dangerous.",
+  "winner": "Devin Hester"
+ },
+ "valid": true,
+ "winner": "Devin Hester"
+}
