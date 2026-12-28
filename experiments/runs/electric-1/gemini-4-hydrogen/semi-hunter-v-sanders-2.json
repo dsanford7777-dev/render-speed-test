@@ -1,0 +1,38 @@
+{
+ "round": "semi",
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 2,
+ "shown": [
+  "Travis Hunter",
+  "Deion Sanders"
+ ],
+ "prompt": "Two college football players. Which one was more electrifying to watch in college? Pick one; a tie is not allowed.\n\nOnly what he did in college counts, not his pro career. What makes a player electrifying is your call. The facts below are a start; use anything else you know about his college games.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"winner\": \"<name as below>\",\n \"why\": \"<at most 30 words>\",\n \"best_case_for_the_other\": \"<at most 20 words>\"}\n\nTravis Hunter | Colorado, 2022-2024 | wide receiver and cornerback\n  Best season, 2024: 96 catches for 1,258 yards and 15 touchdowns on offense; 4 interceptions, 11 passes broken up and 36 tackles on defense\n  College career: in two seasons there, 153 catches for 1,979 yards and 20 touchdowns, plus 7 interceptions; played a freshman season one level below the top division\n  Honor: won the Heisman Trophy\n\nDeion Sanders | Florida State, 1985-1988 | cornerback and punt returner\n  Best season, 1988: 5 interceptions, 2 of them returned for touchdowns; 33 punt returns for 503 yards (15.2 a return) and 1 touchdown\n  College career: 14 interceptions, 3 returned for touchdowns; 126 punt returns for 1,429 yards and 3 touchdowns\n  Honor: won the Jim Thorpe Award as the best defensive back\n\nNote: older seasons leave out bowl games, because college football did not count bowl statistics then.\n",
+ "prompt_sha256": "e5180b1f48ecd23217dfa401fadb4e123d6071e89a52e0e08c77ee9b05271e2d",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T18:48:25Z",
+   "problems": [],
+   "reply": "{\n \"winner\": \"Travis Hunter\",\n \"why\": \"Hunter defined the modern era by playing nearly every snap on both sides of the ball at an elite, Heisman-winning level, creating constant, high-stakes drama every single Saturday.\",\n \"best_case_for_the_other\": \"Sanders was the ultimate shutdown corner and a terrifying punt returner who commanded total fear from opponents.\"\n}",
+   "input_tokens": 419,
+   "output_tokens": 217,
+   "usd": 0.0009,
+   "raw_usage": {
+    "completion_tokens": 217,
+    "completion_tokens_details": {
+     "reasoning_tokens": 127
+    },
+    "prompt_tokens": 419,
+    "total_tokens": 636
+   },
+   "seconds": 6.4
+  }
+ ],
+ "parsed": {
+  "winner": "Travis Hunter",
+  "why": "Hunter defined the modern era by playing nearly every snap on both sides of the ball at an elite, Heisman-winning level, creating constant, high-stakes drama every single Saturday.",
+  "best_case_for_the_other": "Sanders was the ultimate shutdown corner and a terrifying punt returner who commanded total fear from opponents."
+ },
+ "valid": true,
+ "winner": "Travis Hunter"
+}

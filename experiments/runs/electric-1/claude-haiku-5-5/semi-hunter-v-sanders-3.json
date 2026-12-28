@@ -1,0 +1,46 @@
+{
+ "round": "semi",
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 3,
+ "shown": [
+  "Travis Hunter",
+  "Deion Sanders"
+ ],
+ "prompt": "Two college football players. Which one was more electrifying to watch in college? Pick one; a tie is not allowed.\n\nOnly what he did in college counts, not his pro career. What makes a player electrifying is your call. The facts below are a start; use anything else you know about his college games.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"winner\": \"<name as below>\",\n \"why\": \"<at most 30 words>\",\n \"best_case_for_the_other\": \"<at most 20 words>\"}\n\nTravis Hunter | Colorado, 2022-2024 | wide receiver and cornerback\n  Best season, 2024: 96 catches for 1,258 yards and 15 touchdowns on offense; 4 interceptions, 11 passes broken up and 36 tackles on defense\n  College career: in two seasons there, 153 catches for 1,979 yards and 20 touchdowns, plus 7 interceptions; played a freshman season one level below the top division\n  Honor: won the Heisman Trophy\n\nDeion Sanders | Florida State, 1985-1988 | cornerback and punt returner\n  Best season, 1988: 5 interceptions, 2 of them returned for touchdowns; 33 punt returns for 503 yards (15.2 a return) and 1 touchdown\n  College career: 14 interceptions, 3 returned for touchdowns; 126 punt returns for 1,429 yards and 3 touchdowns\n  Honor: won the Jim Thorpe Award as the best defensive back\n\nNote: older seasons leave out bowl games, because college football did not count bowl statistics then.\n",
+ "prompt_sha256": "e5180b1f48ecd23217dfa401fadb4e123d6071e89a52e0e08c77ee9b05271e2d",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T18:48:27Z",
+   "problems": [],
+   "reply": "{\"winner\": \"Travis Hunter\", \"why\": \"Played both ways at an elite level in 2024, with 96 catches for 1,258 yards and 15 touchdowns plus defensive playmaking. Heisman winner; every touch felt like a threat.\", \"best_case_for_the_other\": \"Pick-sixes and punt returns; 1988 brought two interception touchdowns and a 15.2-yard return average.\"}",
+   "input_tokens": 530,
+   "output_tokens": 948,
+   "usd": 0.00053,
+   "raw_usage": {
+    "input_tokens": 530,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 948,
+    "output_tokens_details": {
+     "thinking_tokens": 810
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "seconds": 4.5
+  }
+ ],
+ "parsed": {
+  "winner": "Travis Hunter",
+  "why": "Played both ways at an elite level in 2024, with 96 catches for 1,258 yards and 15 touchdowns plus defensive playmaking. Heisman winner; every touch felt like a threat.",
+  "best_case_for_the_other": "Pick-sixes and punt returns; 1988 brought two interception touchdowns and a 15.2-yard return average."
+ },
+ "valid": true,
+ "winner": "Travis Hunter"
+}

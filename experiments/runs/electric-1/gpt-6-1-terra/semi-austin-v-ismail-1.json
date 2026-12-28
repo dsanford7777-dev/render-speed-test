@@ -1,0 +1,46 @@
+{
+ "round": "semi",
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 1,
+ "shown": [
+  "Rocket Ismail",
+  "Tavon Austin"
+ ],
+ "prompt": "Two college football players. Which one was more electrifying to watch in college? Pick one; a tie is not allowed.\n\nOnly what he did in college counts, not his pro career. What makes a player electrifying is your call. The facts below are a start; use anything else you know about his college games.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"winner\": \"<name as below>\",\n \"why\": \"<at most 30 words>\",\n \"best_case_for_the_other\": \"<at most 20 words>\"}\n\nRocket Ismail | Notre Dame, 1988-1990 | wide receiver\n  Best season, 1990: 32 catches for 699 yards (21.8 a catch); 67 carries for 537 yards (8.0 a carry); 1,723 all-purpose yards\n  College career: 22.0 yards a catch, 4,187 all-purpose yards, 5 kickoff return touchdowns (two of them in one game, twice) and 1 punt return touchdown\n  Honor: finished second in the Heisman vote\n\nTavon Austin | West Virginia, 2009-2012 | wide receiver\n  Best season, 2012: 114 catches for 1,289 yards and 12 touchdowns; 72 carries for 643 yards (8.9 a carry) and 3 touchdowns; 1 kickoff return and 1 punt return touchdown; 572 all-purpose yards in one game, 344 of them rushing\n  College career: 3,413 receiving yards, 1,033 rushing yards, 40 total touchdowns, 5 of them on returns, 7,286 all-purpose yards\n  Honor: finished eighth in the Heisman vote\n\nNote: older seasons leave out bowl games, because college football did not count bowl statistics then.\n",
+ "prompt_sha256": "1062082cf8fa0633e730c40cdf3c3b60d26fd0f0456027bb066d88a766e69bc2",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T18:47:57Z",
+   "problems": [],
+   "reply": "{\"best_case_for_the_other\":\"Austin's 2012 season and 572-yard game showcased extraordinary versatility, volume, and explosiveness from scrimmage.\",\"why\":\"Rocket combined breathtaking receiving averages, elite return dominance, explosive rushing, and four return-touchdown games, making him college football's more consistently electric spectacle.\",\"winner\":\"Rocket Ismail\"}",
+   "input_tokens": 423,
+   "output_tokens": 153,
+   "usd": 0.00035,
+   "raw_usage": {
+    "input_tokens_details": {
+     "cache_write_tokens": 0,
+     "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 0
+     },
+     "cached_tokens": 0
+    },
+    "total_tokens": 576,
+    "output_tokens": 153,
+    "input_tokens": 423,
+    "output_tokens_details": {
+     "reasoning_tokens": 73
+    }
+   },
+   "seconds": 4.5
+  }
+ ],
+ "parsed": {
+  "best_case_for_the_other": "Austin's 2012 season and 572-yard game showcased extraordinary versatility, volume, and explosiveness from scrimmage.",
+  "why": "Rocket combined breathtaking receiving averages, elite return dominance, explosive rushing, and four return-touchdown games, making him college football's more consistently electric spectacle.",
+  "winner": "Rocket Ismail"
+ },
+ "valid": true,
+ "winner": "Rocket Ismail"
+}

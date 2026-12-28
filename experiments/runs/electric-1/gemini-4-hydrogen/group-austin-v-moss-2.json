@@ -1,0 +1,38 @@
+{
+ "round": "group",
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 2,
+ "shown": [
+  "Randy Moss",
+  "Tavon Austin"
+ ],
+ "prompt": "Two college football players. Which one was more electrifying to watch in college? Pick one; a tie is not allowed.\n\nOnly what he did in college counts, not his pro career. What makes a player electrifying is your call. The facts below are a start; use anything else you know about his college games.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"winner\": \"<name as below>\",\n \"why\": \"<at most 30 words>\",\n \"best_case_for_the_other\": \"<at most 20 words>\"}\n\nRandy Moss | Marshall, 1996-1997 | wide receiver\n  Best season, 1997: 90 catches for 1,647 yards (18.3 a catch) and 25 touchdowns, before a bowl game\n  College career: 53 touchdown catches in two regular seasons and one playoff run; scored in all 28 games he played; the first of the two seasons was one level below the top division\n  Honor: finished fourth in the Heisman vote\n\nTavon Austin | West Virginia, 2009-2012 | wide receiver\n  Best season, 2012: 114 catches for 1,289 yards and 12 touchdowns; 72 carries for 643 yards (8.9 a carry) and 3 touchdowns; 1 kickoff return and 1 punt return touchdown; 572 all-purpose yards in one game, 344 of them rushing\n  College career: 3,413 receiving yards, 1,033 rushing yards, 40 total touchdowns, 5 of them on returns, 7,286 all-purpose yards\n  Honor: finished eighth in the Heisman vote\n\nNote: older seasons leave out bowl games, because college football did not count bowl statistics then.\n",
+ "prompt_sha256": "4c554e9099cc2be53b4064983a50ba6c44ba6015a15424e5ef826ca9b50a2d23",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T18:49:15Z",
+   "problems": [],
+   "reply": "{\"winner\": \"Randy Moss\",\n \"why\": \"Scored in all 28 college games, racking up 53 touchdown catches with effortless deep-ball speed and leaping dominance that made every snap a potential highlight.\",\n \"best_case_for_the_other\": \"Unmatched open-field versatility, totaling 7,286 all-purpose yards, five return touchdowns, and a 572-yard explosion against Oklahoma.\"}",
+   "input_tokens": 450,
+   "output_tokens": 648,
+   "usd": 0.0022,
+   "raw_usage": {
+    "completion_tokens": 648,
+    "completion_tokens_details": {
+     "reasoning_tokens": 554
+    },
+    "prompt_tokens": 450,
+    "total_tokens": 1098
+   },
+   "seconds": 6.2
+  }
+ ],
+ "parsed": {
+  "winner": "Randy Moss",
+  "why": "Scored in all 28 college games, racking up 53 touchdown catches with effortless deep-ball speed and leaping dominance that made every snap a potential highlight.",
+  "best_case_for_the_other": "Unmatched open-field versatility, totaling 7,286 all-purpose yards, five return touchdowns, and a 572-yard explosion against Oklahoma."
+ },
+ "valid": true,
+ "winner": "Randy Moss"
+}

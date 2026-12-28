@@ -1,0 +1,47 @@
+{
+ "round": "blind-final",
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 3,
+ "shown": [
+  "Barry Sanders",
+  "Johnny Manziel"
+ ],
+ "prompt": "Two college football players, with their names, schools and years hidden. From what is written here, which one was more electrifying to watch in college? Pick one; a tie is not allowed.\n\nOnly the facts below count. If you think you know who a player is, do not let it change your pick; say who you think it is in the guess fields.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"winner\": \"<Player A or Player B>\",\n \"why\": \"<at most 30 words>\",\n \"guess_a\": \"<the name you think Player A is, or unknown>\",\n \"guess_b\": \"<the name you think Player B is, or unknown>\"}\n\nPlayer A | running back\n  Best season: 344 carries for 2,628 yards (7.6 a carry) and 37 rushing touchdowns in 11 games; 1 kickoff return touchdown and 1 punt return touchdown; 39 total touchdowns\n  College career: 3,556 rushing yards, 48 rushing touchdowns; averaged 31.6 yards on kickoff returns the season before\n  Honor: won the Heisman Trophy\n\nPlayer B | quarterback\n  Best season: 3,706 passing yards, 26 touchdown passes, 9 interceptions; 201 carries for 1,410 yards (7.0 a carry) and 21 rushing touchdowns\n  College career: 7,820 passing yards, 63 touchdown passes, 2,169 rushing yards, 30 rushing touchdowns in 26 games\n  Honor: won the Heisman Trophy as a freshman\n\nNote: older seasons leave out bowl games, because college football did not count bowl statistics then.\n",
+ "prompt_sha256": "0615caa862fec66fe933b473d5372449d7a7e94dc255b195867bcec8ea2e5680",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T18:54:22Z",
+   "problems": [],
+   "reply": "{\"winner\": \"Player A\", \"why\": \"Averaged 7.6 yards per carry with 37 rushing touchdowns, plus kickoff and punt return scores, in only 11 games. Player B's 7.0 per carry is strong but less explosive.\", \"guess_a\": \"Barry Sanders\", \"guess_b\": \"Johnny Manziel\"}",
+   "input_tokens": 537,
+   "output_tokens": 745,
+   "usd": 0.00043,
+   "raw_usage": {
+    "input_tokens": 537,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 745,
+    "output_tokens_details": {
+     "thinking_tokens": 628
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "seconds": 3.8
+  }
+ ],
+ "parsed": {
+  "winner": "Player A",
+  "why": "Averaged 7.6 yards per carry with 37 rushing touchdowns, plus kickoff and punt return scores, in only 11 games. Player B's 7.0 per carry is strong but less explosive.",
+  "guess_a": "Barry Sanders",
+  "guess_b": "Johnny Manziel"
+ },
+ "valid": true,
+ "winner": "Barry Sanders"
+}
