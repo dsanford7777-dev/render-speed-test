@@ -104,6 +104,11 @@ import { EasyByu, EASYBYU_FRAMES } from "./videos/easybyu/EasyByu";
 import { MascotCfb, MASCOTCFB_FRAMES } from "./videos/mascotcfb/MascotCfb";
 import { AllTime, ALLTIME_FRAMES } from "./videos/alltime/AllTime";
 import { QbTiers, QBTIERS_FRAMES } from "./videos/qbtiers/QbTiers";
+import { ElecRb, ELECRB_FRAMES } from "./videos/elecrb/ElecRb";
+import { ElecQb, ELECQB_FRAMES } from "./videos/elecqb/ElecQb";
+import { ElecWr, ELECWR_FRAMES } from "./videos/elecwr/ElecWr";
+import { ElecDb, ELECDB_FRAMES } from "./videos/elecdb/ElecDb";
+import { ElecFour, ELECFOUR_FRAMES } from "./videos/elecfour/ElecFour";
 import { Uniforms, UNIFORMS_FRAMES } from "./videos/uniforms/Uniforms";
 import { MascotNfl, MASCOTNFL_FRAMES } from "./videos/mascotnfl/MascotNfl";
 import { Dominant, DOMINANT_FRAMES } from "./videos/dominant/Dominant";
@@ -262,6 +267,11 @@ const EasyByuPadded = padded(EasyByu);
 const MascotCfbPadded = padded(MascotCfb);
 const AllTimePadded = padded(AllTime);
 const QbTiersPadded = padded(QbTiers);
+const ElecRbPadded = padded(ElecRb);
+const ElecQbPadded = padded(ElecQb);
+const ElecWrPadded = padded(ElecWr);
+const ElecDbPadded = padded(ElecDb);
+const ElecFourPadded = padded(ElecFour);
 const UniformsPadded = padded(Uniforms);
 const MascotNflPadded = padded(MascotNfl);
 const DominantPadded = padded(Dominant);
@@ -505,12 +515,22 @@ export const Root: React.FC = () => (<>
   <Composition id="MascotCfb" component={MascotCfb} durationInFrames={MASCOTCFB_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="AllTime" component={AllTime} durationInFrames={ALLTIME_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="QbTiers" component={QbTiers} durationInFrames={QBTIERS_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ElecRb" component={ElecRb} durationInFrames={ELECRB_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ElecQb" component={ElecQb} durationInFrames={ELECQB_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ElecWr" component={ElecWr} durationInFrames={ELECWR_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ElecDb" component={ElecDb} durationInFrames={ELECDB_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ElecFour" component={ElecFour} durationInFrames={ELECFOUR_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Uniforms" component={Uniforms} durationInFrames={UNIFORMS_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="MascotNfl" component={MascotNfl} durationInFrames={MASCOTNFL_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Dominant" component={Dominant} durationInFrames={DOMINANT_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="MascotCfbPadded" component={MascotCfbPadded} durationInFrames={MASCOTCFB_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="AllTimePadded" component={AllTimePadded} durationInFrames={ALLTIME_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="QbTiersPadded" component={QbTiersPadded} durationInFrames={QBTIERS_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="ElecRbPadded" component={ElecRbPadded} durationInFrames={ELECRB_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="ElecQbPadded" component={ElecQbPadded} durationInFrames={ELECQB_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="ElecWrPadded" component={ElecWrPadded} durationInFrames={ELECWR_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="ElecDbPadded" component={ElecDbPadded} durationInFrames={ELECDB_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="ElecFourPadded" component={ElecFourPadded} durationInFrames={ELECFOUR_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="UniformsPadded" component={UniformsPadded} durationInFrames={UNIFORMS_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="MascotNflPadded" component={MascotNflPadded} durationInFrames={MASCOTNFL_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="DominantPadded" component={DominantPadded} durationInFrames={DOMINANT_FRAMES + PAD} fps={30} width={1080} height={1920} />
