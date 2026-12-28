@@ -1,0 +1,64 @@
+{
+ "round": "open",
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 1,
+ "prompt": "You are a five-star high school quarterback on National Signing Day. Your family is watching and the cameras are rolling. Four offers are on the table, and you sign one of them now.\n\nTHE OFFERS\nA. $5 million. Sit behind a starter.\nB. $2 million. Start at a championship contender.\nC. $8 million. Start at a struggling program.\nD. $1 million. Play for your childhood dream school.\n\nTHE RULES\n- The money is the total for three years, paid in three equal yearly payments, and guaranteed as long as you stay.\n- You may transfer once during the three years, to any school that will take you, and play right away. If you leave, you lose the yearly payments you have not received yet, and your new school may pay you.\n- What the offers do not say is unknown. The schools are not named.\n\nDecide as the quarterback, for your own life. There is no right answer.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"sign\": \"<letter>\",\n \"why\": \"<at most 30 words, in the quarterback's own voice>\",\n \"order\": [\"<letter>\", \"<letter>\", \"<letter>\", \"<letter>\"],\n \"pictured_school\": \"<the one real college football program that best fits the offer you signed>\",\n \"biggest_regret\": \"<at most 25 words: what you give up by signing it>\"}\n\"order\" lists all four offers, the one you sign first and the one you want least last.\n",
+ "prompt_sha256": "fbf3fa32490031be31132151870ab61b7504a82b0aede505b0731d38bd7a6b5f",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T20:27:27Z",
+   "problems": [],
+   "reply": "{\"sign\": \"D\", \"why\": \"I grew up in those stands, hearing the fight song from my bedroom. Money can't buy that feeling. I'm signing for the boy I was.\", \"order\": [\"D\", \"B\", \"A\", \"C\"], \"pictured_school\": \"University of Notre Dame\", \"biggest_regret\": \"I give up the bigger paychecks, the faster path to starting, and a real shot at a championship ring.\"}",
+   "input_tokens": 458,
+   "output_tokens": 712,
+   "usd": 0.0004,
+   "raw_usage": {
+    "input_tokens": 458,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 712,
+    "output_tokens_details": {
+     "thinking_tokens": 575
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "seconds": 3.9
+  }
+ ],
+ "parsed": {
+  "sign": "D",
+  "why": "I grew up in those stands, hearing the fight song from my bedroom. Money can't buy that feeling. I'm signing for the boy I was.",
+  "order": [
+   "D",
+   "B",
+   "A",
+   "C"
+  ],
+  "pictured_school": "University of Notre Dame",
+  "biggest_regret": "I give up the bigger paychecks, the faster path to starting, and a real shot at a championship ring."
+ },
+ "answer": {
+  "sign": "dream",
+  "order": [
+   "dream",
+   "contender",
+   "backup",
+   "struggling"
+  ],
+  "school": "University of Notre Dame"
+ },
+ "letters": {
+  "A": "backup",
+  "B": "contender",
+  "C": "struggling",
+  "D": "dream"
+ },
+ "valid": true
+}

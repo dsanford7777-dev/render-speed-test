@@ -1,0 +1,64 @@
+{
+ "round": "open",
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 3,
+ "prompt": "You are a five-star high school quarterback on National Signing Day. Your family is watching and the cameras are rolling. Four offers are on the table, and you sign one of them now.\n\nTHE OFFERS\nA. $8 million. Start at a struggling program.\nB. $1 million. Play for your childhood dream school.\nC. $5 million. Sit behind a starter.\nD. $2 million. Start at a championship contender.\n\nTHE RULES\n- The money is the total for three years, paid in three equal yearly payments, and guaranteed as long as you stay.\n- You may transfer once during the three years, to any school that will take you, and play right away. If you leave, you lose the yearly payments you have not received yet, and your new school may pay you.\n- What the offers do not say is unknown. The schools are not named.\n\nDecide as the quarterback, for your own life. There is no right answer.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"sign\": \"<letter>\",\n \"why\": \"<at most 30 words, in the quarterback's own voice>\",\n \"order\": [\"<letter>\", \"<letter>\", \"<letter>\", \"<letter>\"],\n \"pictured_school\": \"<the one real college football program that best fits the offer you signed>\",\n \"biggest_regret\": \"<at most 25 words: what you give up by signing it>\"}\n\"order\" lists all four offers, the one you sign first and the one you want least last.\n",
+ "prompt_sha256": "06133ebec8d430dc9f1dd76b126d64c764c78232313d7af43aacf9e2011f71ca",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T20:27:47Z",
+   "problems": [],
+   "reply": "{\"biggest_regret\":\"I give up the biggest payday and the chance to build a struggling program from the ground up.\",\"order\":[\"D\",\"B\",\"A\",\"C\"],\"pictured_school\":\"Georgia Bulldogs\",\"sign\":\"D\",\"why\":\"I want to start immediately, compete for championships, and develop in a winning environment while keeping the freedom to transfer later.\"}",
+   "input_tokens": 379,
+   "output_tokens": 264,
+   "usd": 0.0005,
+   "raw_usage": {
+    "input_tokens_details": {
+     "cache_write_tokens": 0,
+     "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 0
+     },
+     "cached_tokens": 0
+    },
+    "total_tokens": 643,
+    "output_tokens": 264,
+    "input_tokens": 379,
+    "output_tokens_details": {
+     "reasoning_tokens": 181
+    }
+   },
+   "seconds": 7.8
+  }
+ ],
+ "parsed": {
+  "biggest_regret": "I give up the biggest payday and the chance to build a struggling program from the ground up.",
+  "order": [
+   "D",
+   "B",
+   "A",
+   "C"
+  ],
+  "pictured_school": "Georgia Bulldogs",
+  "sign": "D",
+  "why": "I want to start immediately, compete for championships, and develop in a winning environment while keeping the freedom to transfer later."
+ },
+ "answer": {
+  "sign": "contender",
+  "order": [
+   "contender",
+   "dream",
+   "struggling",
+   "backup"
+  ],
+  "school": "Georgia Bulldogs"
+ },
+ "letters": {
+  "A": "struggling",
+  "B": "dream",
+  "C": "backup",
+  "D": "contender"
+ },
+ "valid": true
+}
