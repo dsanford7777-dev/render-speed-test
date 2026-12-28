@@ -52,7 +52,7 @@ const ROWS: Row[] = [
   [8, "and", P("deion", "nervous", "home"), pill("GOES HOME", "Deion Sanders", 0, 100)],
   [8, "is", D(["nervous", "set", "nervous", "set"], "right")],
   [8, "or", asideOf(P("hunter", "smile", "heisman"), 0.42), pill("HEISMAN", "", "heisman", 104)],
-  [9, 0, asideOf(PP("barry", "stern", "hunter", "stern", "four"), 0.6), pill("NEXT: FINAL 4", "", 0, 78)],
+  [9, 0, asideOf(P("barry", "grin", "four"), 0.42), pill("NEXT: FINAL 4", "", 0, 78)],
 ];
 export const { STORY, ITEMS } = finish(ROWS);
 export const CAPTION_MUTE: [number, number][] = [];

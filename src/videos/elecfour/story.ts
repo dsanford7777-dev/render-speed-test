@@ -56,13 +56,13 @@ const ROWS: Row[] = [
   [7, "but", D(["nervous", "nervous", "nervous", "nervous"], "idea"), stamp("NO IDEA, 5 TIMES", "5", RED, 88)],
   [7, ["they", 3], P("barry", "grin", "him"), pill("PICKED HIM", "anyway", 0, 92)],
   [8, 0, H("claude", "set", "change"), tag("claude")],
-  [8, "with", TB("CLAUDE'S BALLOTS", [["NAMES", "MOSS 3", "#007a30"], ["HIDDEN", "MANZIEL 3", "#500000"]], ["moss", "without"], AIC.claude)],
-  [8, "it", PP("manziel", "grin", "moss", "dazed", "3")],
+  [8, "with", PP("moss", "grin", "manziel", "dazed", "3"), pill("WITH THE NAMES", "Claude: Moss, 3 of 3", 0, 72)],
+  [8, "without", TB("CLAUDE'S BALLOTS", [["NAMES", "MOSS 3", "#007a30"], ["HIDDEN", "MANZIEL 3", "#500000"]], [0, ["manziel", 2]], AIC.claude)],
   [9, 0, D(["set", "smile", "set", "smile"], "bracket")],
-  [9, "thats", PG("BARRY SANDERS", "#fe5c00", ["72 BALLOTS", "72 WON"], ["72", ["72", 2]])],
+  [9, "thats", PG("BARRY SANDERS", "#fe5c00", ["72 BALLOTS", "72 WON"], ["72", "won"])],
   [9, "so", P("barry", "grin", "ever"), pill("THE BEST EVER?", "", "most", 72)],
   [9, "or", D(["smile", "nervous", "smile", "set"], "out"), stamp("WHO'D WE MISS?", "somebody", GREEN, 90)],
-  [10, 0, asideOf(PP("mcf", "nervous", "barry", "smile", "16"), 0.6), pill("16 TO 1", "", "16", 110)],
+  [10, 0, asideOf(P("barry", "grin", "16"), 0.42), pill("16 TO 1", "", "16", 110)],
 ];
 export const { STORY, ITEMS } = finish(ROWS);
 export const CAPTION_MUTE: [number, number][] = [];
