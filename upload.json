@@ -1,10 +1,10 @@
 {
-  "release": "BamaIn-20261227-1851",
+  "release": "UscIn-20261227-1902",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
   "paidPromotion": false,
-  "title": "We Put Alabama in Boise State's Playoff Spot. Only One AI Had Them Winning a Game #ai #shorts",
-  "description": "Boise State out, Alabama in. We gave Alabama the 12 seed, kept the other 11 teams, and asked the same four AIs to pick the whole College Football Playoff again, three times each.\n\nAcross all 12 brackets:\n- Texas beat Alabama in 9 of 12. With Boise State in that spot, Texas won 12 of 12.\n- Only GPT had Alabama winning: 27-24, all three times. Then Wake Forest beat Alabama by 3 in the Rose Bowl, all three times.\n- Alabama never made a semifinal.\n- Texas won by 13 on average over Boise State, and by about 7 over Alabama. The real score was Texas 44, Boise State 18.\n- Georgia won the title in all 12.\n\nEach AI's first try:\n- Claude Haiku 5.5: Texas beats Alabama 27-21. Champion: Georgia, over Utah 27-21\n- GPT-6.1 Terra: Alabama beats Texas 27-24. Champion: Georgia, over Utah 30-27\n- Grok 4.7: Texas beats Alabama 31-20. Champion: Georgia, over Utah 27-24\n- Gemini 4 Hydrogen: Texas beats Alabama 31-24. Champion: Georgia, over Notre Dame 31-24\n\nThe AIs' picks of the real bracket: https://youtu.be/sKekbCgavf0\n\nThe fine print:\n- The only change to the field is the 12 seed. The AIs were told Alabama had been put in Boise State's place. We also took out the line saying their picks would be scored, since this bracket is never played.\n- The AIs answered on December 27, before the quarterfinals. They saw every game through December 5 and none of the playoff.\n- USC was No. 12 and Alabama No. 13 in the committee's final ranking, so USC was next in line, not Alabama.\n- Three tries per model is a small sample. These are the AIs' picks, not a prediction of what would have happened.\n- Grok's first try gave a Texas win over Alabama as its reason. The two teams did not play each other in the 2026 season.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n\nThe scenes are an animation of the answers. Teams are shown with their colors only; no logos.\n\n#ai #collegefootball #cfp #alabama #boisestate #texas #georgia #usc #claude #chatgpt #gemini #grok #shorts",
+  "title": "We Gave USC Boise State's Playoff Spot. 4 AIs Picked Every Game #ai #shorts",
+  "description": "USC was the first team left out of the 12-team playoff. Boise State got in with the automatic spot. So we took Boise State out, put USC in as the 12 seed, and asked four AIs to pick all 11 games, three times each.\n\nWhat happened across the 12 brackets:\n- Texas beat USC in all 12, by 9 points on average. Against Boise State, the same AIs had Texas winning all 12 by 13 on average.\n- With Alabama in that spot, Texas won 9 of 12. All three Alabama wins were GPT's, 27-24 each time. That episode: https://youtu.be/WpCWFqTFpJs\n- Texas then lost to Wake Forest in all 12, and Wake Forest lost to Georgia in all 12.\n- Champion: Georgia in 11, Utah in 1 (Grok).\n\nFirst try, USC at Texas: Claude 31-24 Texas, GPT 31-24 Texas, Grok 31-20 Texas, Gemini 31-20 Texas.\n\nThe fine print:\n- This is a what-if, not a prediction. The AIs saw every game through the conference title games on December 5 and nothing after that. The other 11 teams and seeds are the real ones.\n- Three tries per model is a small sample, and the same model can answer differently each time.\n- The committee ranked USC No. 12 and Alabama No. 13. Boise State was not in the committee's top 25 and got in as the highest-ranked team from the smaller conferences.\n- In two of GPT's three USC brackets, some other games had the score written with the loser first. The winners were clear, so we counted them. The USC games were written correctly.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n- Every quote and number comes from the models' own answers and the season file they were given.\n\nThe scenes are an animation of the answers. Teams are shown with their colors only; no logos.\n\n#ai #collegefootball #cfp #usc #texas #boisestate #alabama #claude #chatgpt #gemini #grok #shorts",
   "tags": [
     "ai",
     "shorts",
@@ -13,13 +13,13 @@
     "cfp",
     "playoff bracket",
     "cfp bracket",
-    "alabama",
-    "alabama football",
+    "usc",
+    "usc trojans",
     "boise state",
     "texas",
-    "wake forest",
+    "alabama",
     "georgia",
-    "usc",
+    "wake forest",
     "claude",
     "chatgpt",
     "gpt",
@@ -28,6 +28,9 @@
     "ai experiment",
     "ai runs everything"
   ],
-  "publishAt": "2027-01-03T10:00:00-06:00",
-  "comment": "Alabama or Boise State in that 12 spot?"
+  "publishAt": "2027-01-09T10:00:00-06:00",
+  "language": "en",
+  "containsSyntheticMedia": true,
+  "comment": "USC, Alabama or Boise State: who should have had that last spot?",
+  "thumbnail": "thumbs/covers/UscIn.jpg"
 }
