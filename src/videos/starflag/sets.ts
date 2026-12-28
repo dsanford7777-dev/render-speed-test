@@ -37,6 +37,9 @@ export function buildSets() {
     for (const x of [-6, 5.4]) { b.add(B(x - 1.1, 1.3, 4.4, x + 1.1, 2.5, 6, 1.6), brick); b.add(new THREE.ConeGeometry(1.8, 1.0, 4).rotateY(Math.PI / 4).translate(x, 3.0, 5.2), M("sfRoof", "#4a3a3e")); }
     b.add(new THREE.CylinderGeometry(0.055, 0.09, 8.4, 10).translate(1.25, 4.2, 3.0), M("sfPole", "#e8e2d4")); b.add(new THREE.SphereGeometry(0.12, 10, 8).translate(1.25, 8.45, 3.0), M("sfBrass", "#c89a40"));
     b.build(g, true); }
+  // the bay's morning sky, in front of the night one, shown in dawn light only (Key saw it the morning after)
+  const morning = plane(200, 110, flat(skyTex("Dawn", [[0, "#5a7ab8"], [0.55, "#b8b4cc"], [0.78, "#f8c890"], [1, "#ffe0a8"]], "rgba(255,240,220,0.55)")), [0, 32, 69.8]);
+  sets.bay.add(morning);
   { const g = sets.bay, b = new Batch();
     g.add(plane(200, 110, flat(skyTex("Night", [[0, "#10142e"], [0.6, "#2a2c58"], [0.85, "#6a4a6a"], [1, "#a86a60"]], "rgba(120,110,140,0.35)")), [0, 32, 70]));
     ground(g, lam("sfSeaM", () => ({ map: rep(seaTex(), 30, 30) })));
@@ -61,7 +64,7 @@ export function buildSets() {
     b.add(B(-1.8, 0.7, 0.74, 1.8, 0.74, 0.76), M("sfRope", "#8a2a34"));
     b.build(g, true); }
   G.traverse((o) => o.layers.set(NOINK));
-  return { group: G, sets };
+  return { group: G, sets, morning };
 }
 /** the coffin's outline (x along it, head toward +x; z across): narrow head, wide shoulders, narrow foot */
 const COFFIN: [number, number][] = [[0.95, -0.17], [0.95, 0.17], [0.42, 0.34], [-0.95, 0.17], [-0.95, -0.17], [0.42, -0.34]];

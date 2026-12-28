@@ -70,6 +70,11 @@ const cam = (s: ShotDef, f: number, at: V3, w: number, dx = 0, dy = 0.3, push = 
   return { pos: [at[0] + dx * k, at[1] + dy * k, at[2] - d * k], look: at, fov, roll: 0 }; };
 /** a person's hand and the ink dot on it */
 const H = (pts: V3[]) => pts;
+/** a quill being written with: the card (its nib is its lower-left corner on screen, world +x) set so the nib sits on `n`,
+ *  and the point up the shaft where the writing hand grips it; a small back-and-forth stroke */
+const quill = (f: number, n: V3, w: number): { card: Card; hand: V3 } => {
+  const nib: V3 = [n[0] + 0.02 * Math.sin(f * 0.8), n[1] + 0.006 * Math.abs(Math.sin(f * 0.4)), n[2]];
+  return { card: C("quill", add(nib, -0.39 * w, 0.39 * w), w, w), hand: add(nib, -0.24 * w, 0.24 * w, 0.02) }; };
 /** the big flag hung in the parlor (or lower / shorter for a shot) */
 const flag = (state: "full" | "cut" | "nostar" | "holes" | "today", F = FLAG): Card => C("flag_" + state, [F.x, F.y, F.z], F.w, F.h);
 /** the floor's dressing in the parlor: a sewing basket and books in the near ground */
@@ -113,13 +118,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("salisbury", M, "smile", 0, { hw: h })], grips: h,
       cards: [C("red", r, 0.27, 0.27, { spin: 0.1 }), C("white", w, 0.27, 0.27, { spin: -0.1 })],
       props: [{ kind: "desk", p: [0, 0, 0.55] }], subjects: [["the red scrap", r, 0.1], ["the white scrap", w, 0.1]] }; },
-  // and wrote asking for blue: he writes, the red and the white scrap beside the letter (seen from above and the side)
+  // and wrote asking for blue: he writes, the quill in his hand with its nib on the letter; a blue swatch beside the red and white ones
   asking: (s, f) => {
-    const M: V3 = [-0.1, 0, 1.15], le: V3 = [-0.05, 0.795, 0.6], q: V3 = [-0.2, 1.0, 0.68];
-    const h = H([add(q, -0.1, -0.1, -0.02), [0.22, 0.86, 0.72]]);
+    const M: V3 = [-0.1, 0, 1.15], le: V3 = [-0.02, 0.795, 0.58], pen = quill(f, [-0.04, 0.805, 0.56], 0.4);
+    const h = H([pen.hand, [0.3, 0.93, 0.74]]);
     return { set: "parlor", light: "day", cam: cam(s, f, [0, 0.95, 0.7], 1.7, 1.2, 1.7, 0.07),
       people: [P("salisbury", M, "set", 0, { hw: h })], grips: [h[0]],
-      cards: [C("letter2", le, 0.3, 0.4, { face: "floor" }), C("red", [0.38, 0.793, 0.55], 0.24, 0.24, { face: "floor", spin: 0.2 }), C("white", [-0.45, 0.793, 0.55], 0.24, 0.24, { face: "floor", spin: -0.25 }), C("quill", add(q, 0, 0.02, -0.04), 0.3, 0.3)],
+      cards: [C("letter2", le, 0.3, 0.4, { face: "floor" }), C("red", [0.4, 0.793, 0.66], 0.22, 0.22, { face: "floor", spin: 0.2 }), C("blue", [0.3, 0.797, 0.38], 0.26, 0.26, { face: "floor", spin: -0.2 }), C("white", [-0.5, 0.793, 0.55], 0.22, 0.22, { face: "floor", spin: -0.25 }), pen.card],
       props: [{ kind: "desk", p: [0, 0, 0.6] }], subjects: [["the letter", le, 0.1], ["the man", head(M), 0.2]] }; },
   // Another piece went into a grave: the widow in black brings the piece to the churchyard
   grave: (s, f) => {
@@ -195,11 +200,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       props: [{ kind: "folded", p: bu }, ...floorBits(-0.95, 0.7)], subjects: [["the flag", add(bu, 0, 0.25), 0.2]] }; },
   // His daughter Georgiana wrote that if they'd given everyone: Georgiana writing at her desk
   daughter: (s, f) => {
-    const G: V3 = [0.15, 0, 1.2], q: V3 = [-0.1, 1.02, 0.72], le: V3 = [0.1, 0.795, 0.62];
-    const h = H([add(q, -0.09, -0.1, -0.02), [0.4, 0.86, 0.75]]);
+    const G: V3 = [0.15, 0, 1.2], le: V3 = [0.1, 0.795, 0.6], pen = quill(f, [0.07, 0.805, 0.56], 0.4);
+    const h = H([pen.hand, [0.44, 0.9, 0.75]]);
     return { set: "parlor", light: "parlor", cam: cam(s, f, [0.1, 1.08, 0.8], 1.95, -0.85, 0.8, 0.07),
       people: [P("georgiana", G, "set", 0, { hw: h, s: 0.93 })], grips: [h[0]],
-      cards: [C("letter", le, 0.3, 0.4, { face: "floor" }), C("quill", q, 0.3, 0.3), C("env", [-0.48, 0.793, 0.55], 0.3, 0.19, { face: "floor", spin: 0.3 }), C("env2", [-0.45, 0.8, 0.7], 0.3, 0.19, { face: "floor", spin: -0.4 })],
+      cards: [C("letter", le, 0.3, 0.4, { face: "floor" }), pen.card, C("env", [-0.48, 0.793, 0.55], 0.3, 0.19, { face: "floor", spin: 0.3 }), C("env2", [-0.45, 0.8, 0.7], 0.3, 0.19, { face: "floor", spin: -0.4 })],
       props: [{ kind: "desk", p: [0, 0, 0.6] }, { kind: "basket", p: [-0.9, 0, -0.1] }], subjects: [["Georgiana", head(G), 0.25], ["the letter", le, 0.1]] }; },
   // what they asked for, little would be left to show: the flag full of square holes, Georgiana beside it
   little: (s, f) => {
