@@ -72,7 +72,7 @@ type Row = [number, Cue, Pic, ...Lab[]];
 const ROWS: Row[] = [
   // 0 hook
   [0, 0, C(DAN, "neutral", "lost", ["lost", "dazed"]), pill("LOST BY 26", "Boise State, the 12 seed", "lost", 80)],
-  [0, "so", C(RIL, "grin", "usc"), pill("9-3", "USC gets the spot", "usc", 104)],
+  [0, "so", C(RIL, "grin", "usc"), pill("9-3", "USC gets the spot", "gave", 104)],
   [0, "then", C(DEB, "grin", "alabama"), pill("9-3", "then Alabama", "alabama", 104)],
   [0, "had", TURN, FOUR],
   [1, 0, PG("hook", "WON THE GAME?", DARKB, ["BOISE STATE", "USC", "ALABAMA"])],
@@ -84,7 +84,7 @@ const ROWS: Row[] = [
   // setup
   [4, 0, D(["smile", "set", "smile", "set"], "claude"), FOUR],
   [4, "each", SC("saw", "WHAT THEY READ", NAVY, ["138 TEAMS", "EVERY SCORE", "THROUGH DEC. 5"])],
-  [5, 0, PG("tries", "EVERY TEST", NAVY, ["4 AI MODELS", "3 TRIES EACH", "12 ANSWERS"], ["3", "per", "12"])],
+  [5, 0, PG("tries", "EVERY QUESTION", NAVY, ["4 AI MODELS", "3 TRIES EACH", "12 ANSWERS"], ["model", "3", "12"])],
   [5, "and", H("claude", "set", "playoff")],
   [6, 0, C(DAN, "smile", "boise")],
   [6, "the", PG("auto", "1 SAVED PLACE", GOLD, ["THE TOP TEAM", "FROM THE", "SMALLER", "CONFERENCES"])],
@@ -102,7 +102,7 @@ const ROWS: Row[] = [
   [11, 0, SC("t1", "TEST 1", GOLD, ["THE", "RANKING"])],
   [12, 0, D(["smile", "set", "smile", "set"], "simple")],
   [12, "give", PG("next", "NEXT IN LINE", USC, ["NEXT ON THE", "LIST:", "12: USC"], ["usc"])],
-  [13, 0, C(RIL, "smile", "ohio"), pill("30-18", "over Ohio State", "ohio", 104)],
+  [13, 0, C(RIL, "smile", "ohio")],
   [13, "it", PG("uscw", "USC BEAT", USC, ["OHIO STATE 30-18", "PENN STATE 31-23", "UCLA 45-10"], ["ohio", "penn", "ucla"], true)],
   [14, 0, C(RIL, "dazed", "3"), pill("3 LOSSES", "none of them close", "3", 88)],
   [14, "oregon", PG("uscl", "USC LOST TO", USC, ["OREGON BY 14", "WISCONSIN BY 17", "INDIANA BY 14"], ["oregon", "wisconsin", "indiana"], true)],
@@ -111,7 +111,7 @@ const ROWS: Row[] = [
   [15, "at", C(DEB, "dazed", "last"), pill("23-30", "at home, last game", "home", 104)],
   [16, 0, C(DEB, "grin", "better")],
   [16, "it", PG("pts", "POINTS SCORED", BAMA, ["ALABAMA 428", "USC 385"], ["428", "385"])],
-  [16, ["it", 2], SC("pag", "POINTS ALLOWED", BAMA, ["ALABAMA 219", "USC 276"], ["219", "276"])],
+  [16, ["alabama", 2], SC("pag", "POINTS ALLOWED", BAMA, ["ALABAMA 219", "USC 276"], ["219", "276"])],
   [17, 0, C(RIL, "grin", "usc")],
   [17, "so", PG("v1", "TEST 1", USC, ["WINNER:", "USC"], ["usc"]) ],
   // test 2: the brackets
@@ -132,17 +132,17 @@ const ROWS: Row[] = [
   [25, 0, D(["smile", "set", "smile", "set"], "erased")],
   [25, "beat", PG("rule", "WIN ERASED IF", RED, ["NO WINNING RECORD", "OR A LOWER", "DIVISION"], ["without", "or", "division"], true)],
   [25, ["every", 2], SC("loss", "BUT", NAVY, ["EVERY LOSS", "STAYS"])],
-  [26, 0, C(DAN, "neutral", "4-2", ["4-2", "dazed"]), pill("11-2", "Boise State", "11-2", 104), pill("4-2", "easy wins erased", "4-2", 104)],
-  [26, "usc", C(RIL, "neutral", "5-3", ["5-3", "dazed"]), pill("9-3", "USC", "9-3", 104), pill("5-3", "easy wins erased", "5-3", 104)],
+  [26, 0, C(DAN, "neutral", "4-2", ["4-2", "dazed"]), pill("11-2", "Boise State", "11-2", 104), pill("4-2", "easy wins erased", "to", 104)],
+  [26, "usc", C(RIL, "neutral", "5-3", ["5-3", "dazed"]), pill("9-3", "USC", "9-3", 104), pill("5-3", "easy wins erased", ["to", 2], 104)],
   [26, "alabama", C(DEB, "neutral", "3-3", ["3-3", "dazed"]), pill("9-3", "Alabama", ["9-3", 2], 104), pill("3-3", "easy wins erased", "3-3", 104)],
-  [27, 0, C(RIL, "grin", "8"), pill("1 TO 8", "brackets of 12", "8", 104)],
+  [27, 0, C(RIL, "grin", "8"), pill("1 TO 8", "brackets of 12", "from", 104)],
   [28, 0, RW("gemew", "GEMINI, TRY 1", TOWN.gemini.col, GEM_EW, 7, 11, [9], "usc", LEFT), tag("gemini")],
   [28, "on", H("gemini", "smile", "credit"), tag("gemini")],
   [28, "no", PG("gemq", "GEMINI ON USC", TOWN.gemini.col, ["\"NO BAD LOSSES", "AND QUALITY", "WINS\""])],
   [28, "over", PG("gemw", "USC'S WINS", USC, ["OHIO STATE", "WASHINGTON", "PENN STATE", "UCLA"], ["ohio", "washington", "penn", "ucla"])],
-  [29, 0, C(DEB, "stern", "now"), pill("1 OF 12", "both times", "now")],
+  [29, 0, C(DEB, "stern", "now"), pill("1 OF 12", "both times", "before")],
   [29, "take", PG("bamaw", "ALABAMA: WINS LEFT", BAMA, ["EAST CAROLINA", "KENTUCKY", "LSU"], ["east", "kentucky", "lsu"], true)],
-  [30, 0, C(DAN, "smile", "up", ["up", "grin"]), pill("5 TO 7", "brackets of 12", "7", 104)],
+  [30, 0, C(DAN, "smile", "up", ["up", "grin"]), pill("5 TO 7", "brackets of 12", "from", 104)],
   [31, 0, PG("title", "ERASED", BOISE, ["BOISE STATE 28", "SAN DIEGO ST 17", "PAC-12 TITLE GAME"], [], true)],
   [31, "san", C(SDSU, "dazed", "losing"), pill("6-7", "San Diego State", "losing", 104)],
   [32, 0, D(["set", "smile", "set", "smile"], "24")],
@@ -159,7 +159,7 @@ const ROWS: Row[] = [
   [37, 0, H("gpt", "smile", "clue"), tag("gpt")],
   [37, "both", PG("txst", "V TEXAS STATE", TEX, ["TEXAS 59-7", "BOISE STATE 46-45"], ["59", "1"], true)],
   [38, 0, D(["set", "neutral", "set", "neutral"], "blowout")],
-  [38, "the", PG("worst", "BOISE STATE LOSES BY", BOISE, ["ANY ANSWER: 18", "THE REAL GAME: 26"], ["18", "26"], true)],
+  [38, "the", PG("worst", "BOISE STATE LOSES BY", BOISE, ["WORST ANSWER: 18", "THE REAL GAME: 26"], ["18", "26"], true)],
   [39, 0, CC(RIL, "set", SARK, "set", "usc", ["Texas", "USC"]), over("USC AT TEXAS", "first round", "usc")],
   [40, 0, SC("g2", "TEXAS WINS", TEX, ["V USC", "12 OF 12"], [["12", 2], "again"])],
   [40, "usc", C(RIL, "dazed", "single"), pill("0 FOR 12", "USC", "single", 88)],
@@ -226,7 +226,7 @@ const ROWS: Row[] = [
   ROSE.wake ? [69, "went", C(SARK, "dazed", "next")] : [69, "texas", C(SARK, "grin", "better")],
   // the verdict
   [70, 0, CC(DAN, "set", DEB, "set", "deserved")],
-  [71, 0, C(RIL, "smile", "usc"), pill("USC", "next on the list", "usc", 104)],
+  [71, 0, C(RIL, "smile", "usc"), pill("USC", "next on the list", "list", 104)],
   [71, ["if", 2], C(DEB, "smile", "alabama"), pill("ALABAMA", "could win the game", "alabama", 96)],
   [72, 0, D(["set", "smile", "set", "smile"], "season")],
   [72, "models", C(DAN, "smile", "boise", ["boise", "grin"]), pill("BOISE STATE", "in the most brackets", "boise", 88)],
@@ -237,17 +237,18 @@ const ROWS: Row[] = [
 ];
 // 74: the Subscribe card comes up at the right at the end, so the desk sits left of it
 const asideOf = (p: Pic, dx = 0.5): Pic => (seg) => { const sp = p(seg); return (s, f) => aside(sp(s, f), dx); };
-ROWS.push([74, 0, CC(DAN, "smile", RIL, "smile", "usc")], [74, "next", asideOf(D(["grin", "smile", "grin", "smile"], "kick"), -1.3)]);
+ROWS.push([74, 0, CC(DAN, "smile", RIL, "smile", "usc")], [74, "or", C(DEB, "grin", "alabama")], [74, "next", asideOf(D(["grin", "smile", "grin", "smile"], "kick"), -1.3)]);
 
 const COUNT: Record<number, number> = {};
 const NAMED = ROWS.map(([seg, c, pic, ...labs]) => { const k = (COUNT[seg] = (COUNT[seg] ?? 0) + 1), g = `s${seg}_${k}`; return { g, seg, f0: seg === 0 && c === 0 ? 0 : q(seg, c) - (c === 0 ? 0 : 2), spec: pic(seg), labs }; });
 NAMED.forEach((r, i) => { if (i && r.f0 <= NAMED[i - 1].f0) throw new Error(`spotlong: shot ${r.g} starts before the one in front of it`); });
 export const STORY = makeStory(NAMED.map((r) => [r.g, r.f0]), TOTAL, Object.fromEntries(NAMED.map((r) => [r.g, r.spec])));
+/** a pill is up for at least 1.3 s where its shot is long enough (it may come up just before its word) */
 export const ITEMS = (): Item[] => NAMED.flatMap((r, i) => {
   const end = NAMED[i + 1]?.f0 ?? TOTAL;
   return r.labs.map((l, k): Item => {
-    const nextSame = r.labs.slice(k + 1).find((m) => m.kind === l.kind), f0 = l.cue ? q(r.seg, l.cue) : r.f0 + (l.kind === "pill" ? 2 : 0);
-    return { key: `${r.g}-${k}`, kind: l.kind, text: l.text, sub: l.sub || undefined, f0: Math.max(r.f0, f0), f1: nextSame?.cue ? q(r.seg, nextSame.cue) : end, y: l.y, x: l.x, rot: l.kind === "stamp" ? -4 : 0, bg: l.bg, fg: "#ffffff",
+    const nextSame = r.labs.slice(k + 1).find((m) => m.kind === l.kind), f0 = l.cue ? q(r.seg, l.cue) : r.f0 + (l.kind === "pill" ? 2 : 0), stop = nextSame?.cue ? q(r.seg, nextSame.cue) : end;
+    return { key: `${r.g}-${k}`, kind: l.kind, text: l.text, sub: l.sub || undefined, f0: Math.max(r.f0, l.kind === "pill" && (k === 0 || r.labs[k - 1].kind !== "pill") ? Math.min(f0, Math.max(r.f0 + 2, stop - 40)) : f0), f1: stop, y: l.y, x: l.x, rot: l.kind === "stamp" ? -4 : 0, bg: l.bg, fg: "#ffffff",
       size: l.kind === "stamp" ? Math.min(l.size ?? 160, 1300 / l.text.length) : l.size };
   });
 }).filter((i) => i.f1 > i.f0);

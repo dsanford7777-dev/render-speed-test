@@ -2,6 +2,7 @@
 
 Runs on main, 12 answers each (Claude, GPT, Grok, Gemini, 3 tries): `cfp-norank-1` (no rankings), `cfp-easywins-1` (easy wins
 erased), `cfp-picks-1` (the real bracket, Boise State at 12), `cfp-swapin-usc-1`, `cfp-swapin-alabama-1` (same bracket, new 12 seed).
+Left as is: Grok (easy wins, try 2) also calls Boise State the "Mountain West" champion (it won the Pac-12): a wrong title, not a made-up win, so seg 62 counts it in.
 Counts and quotes: `python3 experiments/cfp/check_video_spotlong.py` (add `--read` to print the made-up wins in context).
 Real season: `experiments/cfp/season-2026/data-pack.md`. Script generator: /mnt/project-files/spotlong/gen/script.py.
 No new model run was made for this video.
@@ -14,7 +15,7 @@ first; the winners are clear and the USC game is fine, so they count here.
 | 0-3 | lost by 26; only Alabama won; each test a different answer; wins that never happened | segs 9, 17, 33, 48-49, 52-61 |
 | 4-5 | scores through the title games, 3 tries, no playoff result seen | run prompts; data-pack header (through Dec 4 and 5) |
 | 6-8 | Boise State 11-2, Pac-12 champion, not in the top 25, 12 seed; USC 12th, Alabama 13th, both 9-3 | data-pack sections 1-3 |
-| 9 | Texas 44, Boise State 18; 24-0 at halftime | experiments/cfp/picks-2026.json; halftime: web reports checked Dec 28 |
+| 9 | Texas 44, Boise State 18; 24-0 at halftime | experiments/cfp/picks-2026.json; halftime: idahonews.com and adn.com (AP) recaps, checked Dec 28 |
 | 12-17 | USC and Alabama results, 428-219, 385-276 | data-pack, team pages |
 | 19-21, 23 | Boise State 5, USC 1, Alabama 1; Claude seed 7; New Mexico in Gemini's 12 all 3 times, Boise State out | checker, cfp-norank-1 |
 | 22 | Grok quote | cfp-norank-1 grok try 2 |
