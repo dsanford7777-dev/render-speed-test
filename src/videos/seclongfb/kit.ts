@@ -57,9 +57,9 @@ const panC = (c: Cam, k = PAN): Cam => { const m = k * Math.hypot(c.pos[0] - c.l
   return { ...c, pos: add(c.pos, m, 0, 0), look: add(c.look, m, 0, 0) }; };
 type X = Partial<St3>;
 /** a video: its name (which brand spots are dressed) and the two teams the set is dressed for ([home, away]) */
-export type Vid = { name: string; teams: [string, string] };
+export type Vid = { name: string; teams: [string, string]; /** no brand posters (every video since Dec 21 2026) */ plain?: boolean };
 /** every shot: the two teams on the set, this video's brand spots */
-const base = (video: Vid): Pick<St3, "light" | "teams" | "brandsFor" | "desk"> => ({ light: "day", teams: video.teams, brandsFor: video.name, desk: DESK_PLATE });
+const base = (video: Vid): Pick<St3, "light" | "teams" | "brandsFor" | "desk"> => ({ light: "day", teams: video.teams, brandsFor: video.plain ? undefined : video.name, desk: DESK_PLATE });
 
 // ---------------- the places ----------------
 const BD = FB.board, T23 = Math.tan((23 * Math.PI) / 180);
