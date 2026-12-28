@@ -16,3 +16,9 @@ Known conflict: CJ Bailey's years left (ESPN Dec 21 and SI say two, a later ESPN
 - Try 1 of each AI is shown. Tries 2 and 3 only say how often. An invalid answer is asked again, at most three times.
 - "The clock did it" is `now` against `build`. A move no bigger than the moves between tries of the same round is not called an effect.
 - What an AI says from memory is checked before it is used. The story is whatever comes out.
+
+## Filling the board
+`portal_stats.py` writes the FBS numbers from ESPN (free; needs site.web.api.espn.com). "Games" counts the games he threw or ran in.
+By hand: Montana's Ah Yat (NBC Montana for his numbers), school records from season-2026/teams.csv, years left, recruiting.
+Still empty on Dec 28: every "recruit" cell (use one service for all, 247Sports or ESPN), Bailey's years left, Ah Yat's games and Montana's record.
+The second-source check of the ESPN numbers is still to do.
