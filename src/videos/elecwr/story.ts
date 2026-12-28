@@ -33,7 +33,7 @@ const ROWS: Row[] = [
   [4, 0, P("moss", "nervous", "against"), pill("AGAINST WHO?", "", "who", 84)],
   [4, "grok", H("grok", "stern", "brought"), tag("grok")],
   [4, "at", Q("grok", "THE 25 TDs", ["\"AT LOWER", "LEVEL\""])],
-  [4, "thats", P("moss", "stern", "wrong"), stamp("WRONG", "wrong", RED, 150)],
+  [4, "thats", P("moss", "stern", "wrong"), stamp("WRONG", 0, RED, 120)],
   [4, "marshall", FAN("Marshall", "grin", "smile", "top")],
   [4, ["it", 2], TB("MOSS AT MARSHALL", [["1996", "28 TDs", GREY], ["1997", "25 TDs", "#007a30"]], ["28", "down"], "#007a30", [0])],
   [5, 0, P("rocket", "smile", "rocket"), pill("THE ROCKET", "Notre Dame, No. 25", 0, 92)],
