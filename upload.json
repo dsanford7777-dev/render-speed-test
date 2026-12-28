@@ -1,10 +1,10 @@
 {
-  "release": "ElecDb-20261228-2048",
+  "release": "ElecFour-20261228-2038",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
   "paidPromotion": false,
-  "title": "Deion Sanders or Travis Hunter? 4 AIs Picked the Coach or the Player #ai #cfb #shorts",
-  "description": "Deion Sanders coached Travis Hunter. Four AI models voted on which one was more electrifying in college, with Devin Hester and Tyrann Mathieu on the other side of the bracket.\n\n- Travis Hunter 10, Deion Sanders 2\n- Devin Hester 7, Tyrann Mathieu 5\n- Travis Hunter 8, Devin Hester 4\n\nThe fine print:\n- 16 college players, 4 AIs. Each AI ranked all 16 three times to set the seeds, then voted three times on every matchup, so 12 ballots a matchup. Most ballots moves on.\n- College only. Nothing from the NFL counts.\n- The AIs read each player's college stats, and what makes a player electrifying was their call.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n- The scenes are an animation of the answers.\n\n#ai #collegefootball #cfb #deionsanders #travishunter #devinhester #tyrannmathieu #claude #chatgpt #gemini #grok #shorts",
+  "title": "Barry, Manziel, Moss or Hunter? 4 AIs Voted, Then We Hid the Names #ai #cfb #shorts",
+  "description": "The final four of the most electrifying college player bracket: Barry Sanders, Johnny Manziel, Randy Moss and Travis Hunter. Then we hid the names, the schools and the years, and ran it again.\n\nWith the names:\n- Barry Sanders 12, Travis Hunter 0\n- Johnny Manziel 7, Randy Moss 5\n- Barry Sanders 12, Johnny Manziel 0\n\nNames hidden:\n- Barry Sanders 12, Travis Hunter 0\n- Johnny Manziel 9, Randy Moss 3\n- Barry Sanders 12, Johnny Manziel 0\n\nWith the names hidden, the AIs still guessed it was Barry Sanders on 19 of his 24 ballots.\n\nThe fine print:\n- 16 college players, 4 AIs. Each AI ranked all 16 three times to set the seeds, then voted three times on every matchup, so 12 ballots a matchup. Most ballots moves on.\n- College only. Nothing from the NFL counts.\n- The AIs read each player's college stats, and what makes a player electrifying was their call.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n- The scenes are an animation of the answers.\n\n#ai #collegefootball #cfb #barrysanders #johnnymanziel #randymoss #travishunter #claude #chatgpt #gemini #grok #shorts",
   "tags": [
     "ai",
     "college football",
@@ -15,18 +15,14 @@
     "grok",
     "ai experiment",
     "ai runs everything",
-    "deion sanders",
+    "barry sanders",
+    "johnny manziel",
+    "randy moss",
     "travis hunter",
-    "devin hester",
-    "tyrann mathieu",
-    "honey badger",
-    "florida state",
-    "colorado",
-    "miami",
-    "lsu",
+    "oklahoma state",
     "shorts"
   ],
-  "publishAt": "2027-01-22T10:00:00-06:00",
-  "comment": "Prime Time or Travis Hunter, college only?",
-  "thumbnail": "thumbs/covers/ElecDb.jpg"
+  "publishAt": "2027-01-23T10:00:00-06:00",
+  "comment": "Who did we leave out of the 16?",
+  "thumbnail": "thumbs/covers/ElecFour.jpg"
 }
