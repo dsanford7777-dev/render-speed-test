@@ -37,7 +37,7 @@ const CUTS: [string, number][] = [
   // 5: Christian McCaffrey got the strangest result. In 2015 he set the all-purpose yards record, and before the bowls, he beat Derrick Henry on 10 of 12 ballots. Then he put up 368 yards in the Rose Bowl, and fell to 4. Henry had scored 5 playoff touchdowns and won the national title.
   ["cMcc", A(5)], ["cMcc2", W(5, "set") - 4], ["cCnt", W(5, "before") - 2], ["cPut", W(5, "then") - 2], ["cCnt2", W(5, "fell") - 14], ["cHen", Wn(5, "henry", 2) - 2], ["cTit", W(5, "playoff") - 2],
   // 6: Larry Fitzgerald lost his bowl game and still gained votes. In 2003, he went from 3 ballots to 10. Oklahoma's Jason White, the winner, had completed 13 of 37 passes in the title game.
-  ["fFit", A(6)], ["fCnt", W(6, "in") - 2], ["fWhi", W(6, "oklahomas") - 2], ["fStat", W(6, "13") - 4],
+  ["fFit", A(6)], ["fCnt", W(6, "in") - 2], ["fWhi", W(6, "jason") - 2], ["fStat", W(6, "13") - 4],
   // 7: Add up all 8 races. With the bowls counting, 6 trophies change hands. Tommie Frazier takes one on all 12 ballots. Marshall Faulk and Rex Grossman get one too. Only Woodson and Henry keep theirs.
   ["aDesk", A(7)], ["aSix", W(7, "with") - 2], ["aFra", W(7, "tommie") - 2], ["aTwo", W(7, "marshall") - 2], ["aKeep", W(7, "only") - 2],
   // 8: So should the Heisman vote wait until after the bowls? Or was Manning robbed, no matter what 4 AI models say?
@@ -130,6 +130,6 @@ export const ITEMS = (): Item[] => ([
   pill("cMcc", "McCAFFREY", "Stanford, 2015"), pill("cMcc2", "3,496 YARDS", "all-purpose record", W(5, "set"), 84), pill("cPut", "368 YARDS", "Rose Bowl", W(5, "368") - 2), pill("cHen", "HENRY", "2015 winner"),
   pill("fFit", "FITZGERALD", "Pitt, 2003", S("fFit") + 2, 84), pill("fWhi", "WHITE", "2003 winner"),
   chips("aDesk"), pill("aFra", "12 OF 12", "Tommie Frazier, 1995", S("aFra") + 2, 104), pill("aTwo", "8 OF 12 EACH", "Faulk 1992, Grossman 2001", S("aTwo") + 2, 84),
-  pill("zYou", "WAIT FOR BOWLS?", "Vince Young", S("zYou") + 2, 70), stamp("zMan", "ROBBED?", W(8, "robbed")),
+  pill("zYou", "WAIT FOR BOWLS?", "Vince Young", S("zYou") + 2, 70),
 ] as Item[]).filter((i) => i.f1 > i.f0).map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.size }));
 export const CAPTION_MUTE: [number, number][] = [];
