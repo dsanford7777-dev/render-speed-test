@@ -642,5 +642,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "XkFWezxIC20",
+    "release": "ElecDb-20261228-2048",
+    "asset": "ElecDb.mp4",
+    "publishAt": "2027-01-22T16:00:00Z",
+    "title": "Deion Sanders or Travis Hunter? 4 AIs Picked the Coach or the Player #ai #cfb #shorts",
+    "caption": "Deion Sanders or Travis Hunter? 4 AIs Picked the Coach or the Player #ai #cfb\n\nDeion Sanders coached Travis Hunter. Four AI models voted on which one was more electrifying in college, with Devin Hester and Tyrann Mathieu on the other side of the bracket.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
