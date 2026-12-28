@@ -1,10 +1,10 @@
 {
-  "release": "ElecWr-20261228-2030",
+  "release": "ElecDb-20261228-2048",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
   "paidPromotion": false,
-  "title": "Randy Moss or Tavon Austin? 4 AIs Picked the Most Electrifying Receiver #ai #cfb #shorts",
-  "description": "Randy Moss scored in every college game he played. Tavon Austin had 572 yards in one. Four AI models had to choose, with Rocket Ismail and DeVonta Smith in the bracket too.\n\n- Randy Moss 10, DeVonta Smith 2\n- Tavon Austin 10, Rocket Ismail 2\n- Randy Moss 8, Tavon Austin 4\n\nMoss's 1996 Marshall season was one level below the top division. 1997 was not. The 25 touchdown catches in 1997 leave out the bowl game.\n\nThe fine print:\n- 16 college players, 4 AIs. Each AI ranked all 16 three times to set the seeds, then voted three times on every matchup, so 12 ballots a matchup. Most ballots moves on.\n- College only. Nothing from the NFL counts.\n- The AIs read each player's college stats, and what makes a player electrifying was their call.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n- The scenes are an animation of the answers.\n\n#ai #collegefootball #cfb #randymoss #tavonaustin #rocketismail #devontasmith #claude #chatgpt #gemini #grok #shorts",
+  "title": "Deion Sanders or Travis Hunter? 4 AIs Picked the Coach or the Player #ai #cfb #shorts",
+  "description": "Deion Sanders coached Travis Hunter. Four AI models voted on which one was more electrifying in college, with Devin Hester and Tyrann Mathieu on the other side of the bracket.\n\n- Travis Hunter 10, Deion Sanders 2\n- Devin Hester 7, Tyrann Mathieu 5\n- Travis Hunter 8, Devin Hester 4\n\nThe fine print:\n- 16 college players, 4 AIs. Each AI ranked all 16 three times to set the seeds, then voted three times on every matchup, so 12 ballots a matchup. Most ballots moves on.\n- College only. Nothing from the NFL counts.\n- The AIs read each player's college stats, and what makes a player electrifying was their call.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n- The scenes are an animation of the answers.\n\n#ai #collegefootball #cfb #deionsanders #travishunter #devinhester #tyrannmathieu #claude #chatgpt #gemini #grok #shorts",
   "tags": [
     "ai",
     "college football",
@@ -15,17 +15,18 @@
     "grok",
     "ai experiment",
     "ai runs everything",
-    "randy moss",
-    "tavon austin",
-    "rocket ismail",
-    "devonta smith",
-    "marshall",
-    "west virginia",
-    "notre dame",
-    "alabama",
+    "deion sanders",
+    "travis hunter",
+    "devin hester",
+    "tyrann mathieu",
+    "honey badger",
+    "florida state",
+    "colorado",
+    "miami",
+    "lsu",
     "shorts"
   ],
-  "publishAt": "2027-01-21T10:00:00-06:00",
-  "comment": "A touchdown every week, or 572 yards in one night?",
-  "thumbnail": "thumbs/covers/ElecWr.jpg"
+  "publishAt": "2027-01-22T10:00:00-06:00",
+  "comment": "Prime Time or Travis Hunter, college only?",
+  "thumbnail": "thumbs/covers/ElecDb.jpg"
 }
