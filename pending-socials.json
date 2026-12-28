@@ -628,5 +628,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "-lwRJEyM6mY",
+    "release": "ElecWr-20261228-2030",
+    "asset": "ElecWr.mp4",
+    "publishAt": "2027-01-21T16:00:00Z",
+    "title": "Randy Moss or Tavon Austin? 4 AIs Picked the Most Electrifying Receiver #ai #cfb #shorts",
+    "caption": "Randy Moss or Tavon Austin? 4 AIs Picked the Most Electrifying Receiver #ai #cfb\n\nRandy Moss scored in every college game he played. Tavon Austin had 572 yards in one. Four AI models had to choose, with Rocket Ismail and DeVonta Smith in the bracket too.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
