@@ -42,7 +42,7 @@ const PG = (key: string, title: string, c: string, lines: string[], cues: Cue[] 
 /** the same page on the stadium's big screen */
 const SC = (key: string, title: string, c: string, lines: string[], cues: Cue[] = [], small = false): Pic => (seg) => (s, f) => screen(VID)(s, f, asBoard(upto(key, title, c, lines, lines.length - cues.length + count(seg, f, cues), cues.length > 0, small)), last(seg, cues));
 /** two bars: the school before him and with him, each coming up on its cue (no cue: there from the start) */
-const BAR = (key: string, title: string, team: string, before: number, him: number, cues: Cue[], sub = "WITH HIM"): Pic => { const d = flip(); return (seg) => (s, f) => board(at(team))(s, f, bars("gl" + key, title, team, before, him, 2 - cues.length + count(seg, f, cues), sub), d, last(seg, cues)); };
+const BAR = (key: string, title: string, team: string, before: number, him: number, cues: Cue[], sub = "WITH HIM", meFirst = false): Pic => { const d = flip(); return (seg) => (s, f) => board(at(team))(s, f, bars("gl" + key, title, team, before, him, 2 - cues.length + count(seg, f, cues), sub, meFirst), d, last(seg, cues)); };
 /** rows of [label, value, color], filled in on their cues; the newest one marked */
 const TB = (key: string, title: string, rs: [string, string, string][], cues: Cue[] = [], c = DARKB, hi?: number[]): Pic => { const d = flip(); return (seg) => (s, f) => { const n = rs.length - cues.length + count(seg, f, cues); return board(VID)(s, f, table("gl" + key, title, rs, n, hi ?? (cues.length ? [n - 1] : []), c), d, last(seg, cues)); }; };
 const C = (who: Name, e: Expr, kick: Cue = 0, then?: [Cue, Expr], team?: string): Pic => { const d = flip(); return (seg) => (s, f) => coach(at(team ?? TEAM[who]))(s, f, "coach:" + who + (team ? "@" + team : ""), d > 0 ? 6 : -6, then && f >= q(seg, then[0]) ? then[1] : e, d, kick ? q(seg, kick) : -1); };
@@ -90,7 +90,8 @@ const ROWS: Row[] = [
   [5, "coach's", D(["set", "smile", "set", "smile"], "average")],
   // 16 Snyder
   [6, 0, C("Snyder", "set", "bill"), no(16, "Bill Snyder", "Kansas State")],
-  [7, 0, TB("ksu", "KANSAS STATE BEFORE", [["WINS", "23", "#330a57"], ["LOSSES", "85", GREY]], ["23", "85"], "#330a57")],
+  [7, 0, ST("Kansas State", "Oklahoma")],
+  [7, "kansas", TB("ksu", "KANSAS STATE BEFORE", [["WINS", "23", "#330a57"], ["LOSSES", "85", GREY]], ["23", "85"], "#330a57")],
   [7, "that's", C("Snyder", "nervous", "worst"), pill("22%", "the 10 seasons before him", "22", 110)],
   [8, 0, C("Snyder", "smile", "1989"), pill("1989 TO 2005", "his first stint", "1989", 76)],
   [8, "he", BAR("sny", "SNYDER, K-STATE", "Kansas State", 22, 67, ["67"], "1ST STINT")],
@@ -124,7 +125,8 @@ const ROWS: Row[] = [
   // 13 Paterno
   [20, 0, C("Paterno", "set", "joe"), no(13, "Joe Paterno", "Penn State")],
   [20, "409", C("Paterno", "smile", "most"), pill("409 WINS", "the most here", "409", 100)],
-  [21, 0, BAR("pat", "PATERNO, PENN STATE", "Penn State", 69, 75, ["69", "75"])],
+  [21, 0, C("Paterno", "neutral", "penn")],
+  [21, "already", BAR("pat", "PATERNO, PENN STATE", "Penn State", 69, 75, ["69", "75"])],
   [21, "over", C("Paterno", "set", "46"), pill("46 SEASONS", "", "46", 88)],
   [22, 0, D(["stern", "neutral", "stern", "neutral"], "both")],
   [22, "ended", ST("Penn State")],
@@ -139,10 +141,10 @@ const ROWS: Row[] = [
   // 11 Bowden
   [26, 0, C("Bowden", "set", "bobby"), no(11, "Bobby Bowden", "Florida State")],
   [26, "389", C("Bowden", "smile", "389"), pill("389 WINS", "2 national titles", "389", 100)],
-  [27, 0, TB("fsu", "FLORIDA STATE BEFORE", [["WINS", "53", col("Bowden")], ["LOSSES", "54", GREY]], ["53", ["54", 1]], col("Bowden"))],
+  [27, 0, ST("Florida State", "Florida")],
+  [27, "florida", TB("fsu", "FLORIDA STATE BEFORE", [["WINS", "53", col("Bowden")], ["LOSSES", "54", GREY]], ["53", ["54", 1]], col("Bowden"))],
   [27, "with", BAR("bow", "BOWDEN, FSU", "Florida State", 50, 76, ["76"])],
-  [28, 0, C("Bowden", "grin", "snyder")],
-  [28, "snyder", PG("more", "BIGGER JUMPS", col("Bowden"), ["SNYDER", "SABAN", "BRYANT"], ["snyder", "saban", "bryant"])],
+  [28, 0, PG("more", "BIGGER JUMPS", col("Bowden"), ["SNYDER", "SABAN", "BRYANT"], ["snyder", "saban", "bryant"])],
   [28, "and", C("Bowden", "nervous", "7th"), pill("BEST: 7TH", "", "7th", 88)],
   // half way
   [29, 0, TB("bot", "16 TO 11", [r("Bowden", "11"), r("Royal", "12"), r("Paterno", "13"), r("Spurrier", "14"), r("Schembechler", "15"), r("Snyder", "16")])],
@@ -178,7 +180,8 @@ const ROWS: Row[] = [
   [39, "6", TB("yt", "YOST'S TITLES", [["1901-1904", "4", col("Yost")], ["1918", "1", GREY], ["1923", "1", GREY]], [], col("Yost"), [0])],
   [40, 0, C("Yost", "nervous", "catch"), pill("6 TITLES*", "", "catch", 96)],
   [40, "those", PG("ytc", "THE CATCH", col("Yost"), ["NO POLL THEN", "NAMED LATER", "SOME SHARED"], ["later", "shared"], true)],
-  [41, 0, BAR("yos", "YOST, MICHIGAN", "Michigan", 77, 83, ["77", "83"])],
+  [41, 0, C("Yost", "stern", "michigan")],
+  [41, "already", BAR("yos", "YOST, MICHIGAN", "Michigan", 77, 83, ["77", "83"])],
   [42, 0, C("Yost", "smile", "nobody")],
   [42, "grok", H("grok", "grin", "2nd"), tag("grok"), stamp("2ND", "2nd", 140, GREEN)],
   [42, "gemini", H("gemini", "stern", "13th"), tag("gemini"), stamp("13TH", "13th", 140)],
@@ -199,6 +202,7 @@ const ROWS: Row[] = [
   [49, 0, ST("Nebraska", "Oklahoma")],
   [49, "handed", C("Osborne", "smile", "25"), pill("UNDER 1 POINT", "better than before him", "running", 66)],
   [50, 0, CC("Snyder", "set", "Osborne", "set", "harder"), over("BUILD OR KEEP?", "", "easier", 66)],
+  [50, "or", C("Osborne", "stern", "break"), pill("25 YEARS", "", "25", 96)],
   [50, "7", D(["smile", "smile", "smile", "neutral"], "3rd"), stamp("3RD ON 7 LISTS", "3rd", 90, GREEN)],
   // 4 Leahy
   [51, 0, C("Leahy", "set", "frank"), no(4, "Frank Leahy", "Notre Dame")],
@@ -210,8 +214,7 @@ const ROWS: Row[] = [
   [54, 0, C("Rockne", "set", "knute"), no(3, "Knute Rockne", "Notre Dame")],
   [54, "105", TB("rocr", "KNUTE ROCKNE", [["WINS", "105", col("Rockne")], ["LOSSES", "12", GREY], ["TIES", "5", GREY]], ["105", "12", "5"], col("Rockne"))],
   [54, "88", C("Rockne", "grin", "nobody"), pill("88%", "the best here", "88", 120)],
-  [55, 0, C("Rockne", "nervous", "before")],
-  [55, "88", BAR("roc", "ROCKNE, NOTRE DAME", "Notre Dame", 88, 88, [])],
+  [55, 0, BAR("roc", "ROCKNE, NOTRE DAME", "Notre Dame", 88, 88, ["88"], "WITH HIM", true)],
   [56, 0, ST("Notre Dame", "Michigan")],
   [56, "he", C("Rockne", "smile", "kept"), pill("THE SCHOOL", "on our question", "took", 80)],
   [57, 0, D(["set", "smile", "set", "smile"], "drop")],
@@ -271,7 +274,9 @@ const ROWS: Row[] = [
   [81, 0, H("claude", "set", "change")],
   [81, "lists", TB("mvd", "PLACES MOVED (AVG)", [["ASKED AGAIN", "1.5", GREY], ["NEW NUMBER", "1.5", RED]], [], NAVY)],
   [82, 0, C("Yost", "smile", "trophies")],
-  [82, ["the", 1], TB("trp", "TITLES AND PLACE", [["0 TITLES", "16, 15", GREY], ["1 TITLE", "14", col("Spurrier")], ["7 TITLES", "1", col("Saban")]], ["16th", "14th", "finished"], GOLD)],
+  [82, ["the", 1], CC("Schembechler", "nervous", "Snyder", "nervous", "16th"), over("16TH, 15TH", "0 titles", "16th", 84)],
+  [82, ["the", 2], C("Spurrier", "neutral", "14th"), pill("14TH", "1 title", "14th", 110)],
+  [82, ["and", 2], TB("trp", "TITLES AND PLACE", [["0 TITLES", "16, 15", GREY], ["1 TITLE", "14", col("Spurrier")], ["7 TITLES", "1", col("Saban")]], ["first"], GOLD)],
   [83, 0, CC("Saban", "set", "Snyder", "set", "land")],
   [83, ["if", 1], C("Saban", "grin", "saban"), pill("TROPHIES", "Nick Saban", "trophies", 88)],
   [83, ["if", 2], C("Snyder", "grin", "snyder"), pill("BUILDING", "Bill Snyder", "building", 88)],
