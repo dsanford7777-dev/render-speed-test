@@ -104,6 +104,7 @@ import { EasyByu, EASYBYU_FRAMES } from "./videos/easybyu/EasyByu";
 import { MascotCfb, MASCOTCFB_FRAMES } from "./videos/mascotcfb/MascotCfb";
 import { AllTime, ALLTIME_FRAMES } from "./videos/alltime/AllTime";
 import { QbTiers, QBTIERS_FRAMES } from "./videos/qbtiers/QbTiers";
+import { DreamOff, DREAMOFF_FRAMES } from "./videos/dreamoff/DreamOff";
 import { ElecRb, ELECRB_FRAMES } from "./videos/elecrb/ElecRb";
 import { ElecQb, ELECQB_FRAMES } from "./videos/elecqb/ElecQb";
 import { ElecWr, ELECWR_FRAMES } from "./videos/elecwr/ElecWr";
@@ -272,6 +273,7 @@ const EasyByuPadded = padded(EasyByu);
 const MascotCfbPadded = padded(MascotCfb);
 const AllTimePadded = padded(AllTime);
 const QbTiersPadded = padded(QbTiers);
+const DreamOffPadded = padded(DreamOff);
 const ElecRbPadded = padded(ElecRb);
 const ElecQbPadded = padded(ElecQb);
 const ElecWrPadded = padded(ElecWr);
@@ -525,6 +527,7 @@ export const Root: React.FC = () => (<>
   <Composition id="MascotCfb" component={MascotCfb} durationInFrames={MASCOTCFB_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="AllTime" component={AllTime} durationInFrames={ALLTIME_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="QbTiers" component={QbTiers} durationInFrames={QBTIERS_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="DreamOff" component={DreamOff} durationInFrames={DREAMOFF_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="ElecRb" component={ElecRb} durationInFrames={ELECRB_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="ElecQb" component={ElecQb} durationInFrames={ELECQB_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="ElecWr" component={ElecWr} durationInFrames={ELECWR_FRAMES} fps={30} width={1080} height={1920} />
@@ -541,6 +544,7 @@ export const Root: React.FC = () => (<>
   <Composition id="MascotCfbPadded" component={MascotCfbPadded} durationInFrames={MASCOTCFB_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="AllTimePadded" component={AllTimePadded} durationInFrames={ALLTIME_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="QbTiersPadded" component={QbTiersPadded} durationInFrames={QBTIERS_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="DreamOffPadded" component={DreamOffPadded} durationInFrames={DREAMOFF_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="ElecRbPadded" component={ElecRbPadded} durationInFrames={ELECRB_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="ElecQbPadded" component={ElecQbPadded} durationInFrames={ELECQB_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="ElecWrPadded" component={ElecWrPadded} durationInFrames={ELECWR_FRAMES + PAD} fps={30} width={1080} height={1920} />
