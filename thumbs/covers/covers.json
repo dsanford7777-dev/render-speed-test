@@ -1140,5 +1140,11 @@
     "lines": [["GREATEST", "w"], ["COACH EVER", "y"]],
     "zoom": 1.05,
     "strip": "THE BEST BUILDER CAME LAST"
+  },
+  "HeisRob": {
+    "kicker": "4 AIs · 8 RACES",
+    "lines": [["ROBBED OF A", "w"], ["HEISMAN", "y"]],
+    "strip": "THEN THE BOWLS COUNTED",
+    "theme": "football", "zoom": 1.12, "focus": [0.5, 0.52], "at": [0.5, 0.6]
   }
 }
