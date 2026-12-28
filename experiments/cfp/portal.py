@@ -38,6 +38,7 @@ Notes
 - Statistics are the 2026 season only. The record is the school's 2026 record, not the quarterback's own.
 - "Years left" is how many more college seasons he can play.
 - "Recruiting" is how he was rated coming out of high school.
+- Under a new federal law, a move this January is a player's one free transfer. If he transfers again, he sits out a season, unless he has graduated, his head coach has left or another narrow exception applies.
 """
 
 

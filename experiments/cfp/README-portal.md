@@ -22,3 +22,13 @@ Known conflict: CJ Bailey's years left (ESPN Dec 21 and SI say two, a later ESPN
 By hand: Montana's Ah Yat (NBC Montana for his numbers; ESPN's game log gives the same and 14 games), school records from season-2026/teams.csv, years left, recruiting.
 Still empty on Dec 28: every "recruit" cell (use one service for all, 247Sports or ESPN), Bailey's years left and Montana's record.
 The second-source check of the ESPN numbers is still to do.
+
+## Window and transfer law (checked Dec 28 2026)
+- The NCAA extended this January's window: Jan 4 to Feb 8, not Jan 13 (Yahoo Sports, On3). It does not change the board rule or the slot.
+- Protect College Sports Act: passed by Congress Dec 20, not yet signed on Dec 28 (Yahoo Sports, ESPN, Jenner & Block). Earlier transfers do
+  not count, a move this January is the one free transfer, a second costs a season. Exceptions: graduated, head coach left, sport dropped,
+  sexual assault or harassment by someone tied to the school.
+- The same line about it is in the notes of BOTH rounds, so the clock stays the only change. Before the paid run, confirm that the act is
+  signed and the NCAA still applies it this way; if not, take the line out or reword it.
+- The act also sets a five-year limit that starts at first enrollment or the academic year after turning 19. Recheck every "years left" cell
+  against a source written after Dec 22 that takes it into account.
