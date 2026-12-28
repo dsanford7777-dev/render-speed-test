@@ -670,5 +670,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "Wdrfg6TDXdE",
+    "release": "GreatLong-20261228-2204",
+    "asset": "GreatLong.mp4",
+    "publishAt": "2027-01-24T18:00:00Z",
+    "title": "4 AIs Ranked the 16 Greatest College Football Coaches. Was It the Coach or the School?",
+    "caption": "4 AIs Ranked the 16 Greatest College Football Coaches. Was It the Coach or the School?\n\nFour AI models ranked 16 of the greatest college football coaches, 24 times. We averaged every list and counted them down. For each one, we checked how much his school was winning in the 10 seasons before he got there. Then we threw out the trophies and ranked them all again.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
