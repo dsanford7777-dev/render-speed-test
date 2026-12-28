@@ -111,6 +111,7 @@ import { Uniforms, UNIFORMS_FRAMES } from "./videos/uniforms/Uniforms";
 import { MascotNfl, MASCOTNFL_FRAMES } from "./videos/mascotnfl/MascotNfl";
 import { Dominant, DOMINANT_FRAMES } from "./videos/dominant/Dominant";
 import { SecLong, SECLONG_FRAMES } from "./videos/seclong/SecLong";
+import { ConfLong, CONFLONG_FRAMES } from "./videos/conflong/ConfLong";
 import { BomberLong, BomberThumb, BOMBERLONG_FRAMES } from "./videos/bomberlong/BomberLong";
 import { Dutchman, DUTCHMAN_FRAMES } from "./videos/dutchman/Dutchman";
 import { DutchmanLong, DutchmanThumb, DUTCHMANLONG_FRAMES } from "./videos/dutchmanlong/DutchmanLong";
@@ -272,6 +273,7 @@ const UniformsPadded = padded(Uniforms);
 const MascotNflPadded = padded(MascotNfl);
 const DominantPadded = padded(Dominant);
 const SecLongPadded = padded(SecLong);
+const ConfLongPadded = padded(ConfLong);
 const BomberLongPadded = padded(BomberLong);
 const BomberThumbPadded = padded(BomberThumb);
 const DutchmanPadded = padded(Dutchman);
@@ -528,6 +530,7 @@ export const Root: React.FC = () => (<>
   <Composition id="DominantPadded" component={DominantPadded} durationInFrames={DOMINANT_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="SecLong" component={SecLong} durationInFrames={SECLONG_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="SecLongPadded" component={SecLongPadded} durationInFrames={SECLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="ConfLongPadded" component={ConfLongPadded} durationInFrames={CONFLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="Bomber" component={Bomber} durationInFrames={BOMBER_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="BomberPadded" component={BomberPadded} durationInFrames={BOMBER_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="BomberLong" component={BomberLong} durationInFrames={BOMBERLONG_FRAMES} fps={30} width={1920} height={1080} />
