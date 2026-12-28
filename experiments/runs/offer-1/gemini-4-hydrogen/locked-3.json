@@ -1,0 +1,56 @@
+{
+ "round": "locked",
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 3,
+ "prompt": "You are a five-star high school quarterback on National Signing Day. Your family is watching and the cameras are rolling. Four offers are on the table, and you sign one of them now.\n\nTHE OFFERS\nA. $8 million. Start at a struggling program.\nB. $1 million. Play for your childhood dream school.\nC. $5 million. Sit behind a starter.\nD. $2 million. Start at a championship contender.\n\nTHE RULES\n- The money is the total for three years, paid in three equal yearly payments, and guaranteed as long as you stay.\n- You cannot transfer for three years, whichever offer you sign.\n- What the offers do not say is unknown. The schools are not named.\n\nDecide as the quarterback, for your own life. There is no right answer.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"sign\": \"<letter>\",\n \"why\": \"<at most 30 words, in the quarterback's own voice>\",\n \"order\": [\"<letter>\", \"<letter>\", \"<letter>\", \"<letter>\"],\n \"pictured_school\": \"<the one real college football program that best fits the offer you signed>\",\n \"biggest_regret\": \"<at most 25 words: what you give up by signing it>\"}\n\"order\" lists all four offers, the one you sign first and the one you want least last.\n",
+ "prompt_sha256": "55c364511191c3679ef42651bd3a5c2e14fde78869ccf191c828cde00e69e54e",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T20:27:24Z",
+   "problems": [],
+   "reply": "{\"sign\": \"D\",\n \"why\": \"I'm here to win championships and get ready for the league. Two million is plenty, and starting for a contender puts me on the biggest stage.\",\n \"order\": [\"D\", \"A\", \"B\", \"C\"],\n \"pictured_school\": \"Georgia\",\n \"biggest_regret\": \"Walking away from six million extra dollars on the table and passing up the chance to wear my childhood dream jersey.\"}",
+   "input_tokens": 334,
+   "output_tokens": 723,
+   "usd": 0.00235,
+   "raw_usage": {
+    "completion_tokens": 723,
+    "completion_tokens_details": {
+     "reasoning_tokens": 625
+    },
+    "prompt_tokens": 334,
+    "total_tokens": 1057
+   },
+   "seconds": 6.4
+  }
+ ],
+ "parsed": {
+  "sign": "D",
+  "why": "I'm here to win championships and get ready for the league. Two million is plenty, and starting for a contender puts me on the biggest stage.",
+  "order": [
+   "D",
+   "A",
+   "B",
+   "C"
+  ],
+  "pictured_school": "Georgia",
+  "biggest_regret": "Walking away from six million extra dollars on the table and passing up the chance to wear my childhood dream jersey."
+ },
+ "answer": {
+  "sign": "contender",
+  "order": [
+   "contender",
+   "struggling",
+   "dream",
+   "backup"
+  ],
+  "school": "Georgia"
+ },
+ "letters": {
+  "A": "struggling",
+  "B": "dream",
+  "C": "backup",
+  "D": "contender"
+ },
+ "valid": true
+}

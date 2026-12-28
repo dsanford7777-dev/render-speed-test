@@ -572,5 +572,33 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "SUgAW3FfCnk",
+    "release": "GreatCoach-20261228-1916",
+    "asset": "GreatCoach.mp4",
+    "publishAt": "2027-01-20T16:00:00Z",
+    "title": "4 AIs Ranked the Greatest College Football Coaches. The Best Builder Came Last #ai #cfb #shorts",
+    "caption": "4 AIs Ranked the Greatest College Football Coaches. The Best Builder Came Last #ai #cfb\n\nFour AI models ranked 16 of the greatest college football coaches. Then we showed them how much each school was winning before he got there. Nick Saban stayed first. Bill Snyder, with the biggest turnaround on the list, stayed last.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "EHI16vYSRSI",
+    "release": "HeisRob-20261228-1941",
+    "asset": "HeisRob.mp4",
+    "publishAt": "2027-01-18T16:00:00Z",
+    "title": "Who Was Robbed of a Heisman? 4 AIs Voted Before and After the Bowls #ai #cfb #shorts",
+    "caption": "Who Was Robbed of a Heisman? 4 AIs Voted Before and After the Bowls #ai #cfb\n\nFour AI models voted again on eight real Heisman races, first as of the day of the real vote, then with the bowl games counting. Before the bowls, most ballots called Ndamukong Suh the most robbed. After them, 9 of 12 said Vince Young. Nobody said Peyton Manning.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]

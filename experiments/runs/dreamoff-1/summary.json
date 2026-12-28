@@ -1,0 +1,700 @@
+{
+ "experiment": "dream-offenses",
+ "format": "dreamoff",
+ "season": "dream-offenses",
+ "judges": [
+  "claude-haiku-5-5",
+  "gpt-6-1-terra",
+  "grok-4-7",
+  "gemini-4-hydrogen"
+ ],
+ "tries": 3,
+ "dry_run": false,
+ "usd_total": 0.0872,
+ "answers": [
+  {
+   "round": "post",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "bama",
+    "quarterback": "vick",
+    "points": {
+     "usc": 24,
+     "bama": 27
+    },
+    "chance_of_50": {
+     "usc": 30,
+     "bama": 40
+    }
+   }
+  },
+  {
+   "round": "post",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "usc",
+    "quarterback": "jackson",
+    "points": {
+     "usc": 27,
+     "bama": 24
+    },
+    "chance_of_50": {
+     "usc": 20,
+     "bama": 14
+    }
+   }
+  },
+  {
+   "round": "post",
+   "model": "grok-4-7",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "usc",
+    "quarterback": "jackson",
+    "points": {
+     "usc": 33,
+     "bama": 29
+    },
+    "chance_of_50": {
+     "usc": 20,
+     "bama": 15
+    }
+   }
+  },
+  {
+   "round": "post",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "usc",
+    "quarterback": "jackson",
+    "points": {
+     "usc": 31,
+     "bama": 27
+    },
+    "chance_of_50": {
+     "usc": 10,
+     "bama": 8
+    }
+   }
+  },
+  {
+   "round": "post",
+   "model": "claude-haiku-5-5",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "usc",
+    "quarterback": "jackson",
+    "points": {
+     "bama": 27,
+     "usc": 31
+    },
+    "chance_of_50": {
+     "bama": 4,
+     "usc": 7
+    }
+   }
+  },
+  {
+   "round": "post",
+   "model": "gpt-6-1-terra",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "bama",
+    "quarterback": "vick",
+    "points": {
+     "bama": 34,
+     "usc": 31
+    },
+    "chance_of_50": {
+     "bama": 12,
+     "usc": 10
+    }
+   }
+  },
+  {
+   "round": "post",
+   "model": "grok-4-7",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "bama",
+    "quarterback": "vick",
+    "points": {
+     "bama": 36,
+     "usc": 28
+    },
+    "chance_of_50": {
+     "bama": 8,
+     "usc": 5
+    }
+   }
+  },
+  {
+   "round": "post",
+   "model": "gemini-4-hydrogen",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "usc",
+    "quarterback": "jackson",
+    "points": {
+     "bama": 27,
+     "usc": 31
+    },
+    "chance_of_50": {
+     "bama": 5,
+     "usc": 8
+    }
+   }
+  },
+  {
+   "round": "post",
+   "model": "claude-haiku-5-5",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "bama",
+    "quarterback": "vick",
+    "points": {
+     "usc": 30,
+     "bama": 34
+    },
+    "chance_of_50": {
+     "usc": 12,
+     "bama": 18
+    }
+   }
+  },
+  {
+   "round": "post",
+   "model": "gpt-6-1-terra",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "usc",
+    "quarterback": "jackson",
+    "points": {
+     "usc": 31,
+     "bama": 24
+    },
+    "chance_of_50": {
+     "usc": 18,
+     "bama": 9
+    }
+   }
+  },
+  {
+   "round": "post",
+   "model": "grok-4-7",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "usc",
+    "quarterback": "jackson",
+    "points": {
+     "usc": 24,
+     "bama": 17
+    },
+    "chance_of_50": {
+     "usc": 6,
+     "bama": 2
+    }
+   }
+  },
+  {
+   "round": "post",
+   "model": "gemini-4-hydrogen",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "usc",
+    "quarterback": "jackson",
+    "points": {
+     "usc": 31,
+     "bama": 27
+    },
+    "chance_of_50": {
+     "usc": 8,
+     "bama": 5
+    }
+   }
+  },
+  {
+   "round": "swap",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "bama",
+    "quarterback": "jackson",
+    "points": {
+     "usc": 31,
+     "bama": 35
+    },
+    "chance_of_50": {
+     "usc": 18,
+     "bama": 22
+    }
+   }
+  },
+  {
+   "round": "swap",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "bama",
+    "quarterback": "jackson",
+    "points": {
+     "usc": 24,
+     "bama": 29
+    },
+    "chance_of_50": {
+     "usc": 14,
+     "bama": 18
+    }
+   }
+  },
+  {
+   "round": "swap",
+   "model": "grok-4-7",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "bama",
+    "quarterback": "jackson",
+    "points": {
+     "usc": 21,
+     "bama": 28
+    },
+    "chance_of_50": {
+     "usc": 3,
+     "bama": 8
+    }
+   }
+  },
+  {
+   "round": "swap",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "bama",
+    "quarterback": "jackson",
+    "points": {
+     "usc": 27,
+     "bama": 34
+    },
+    "chance_of_50": {
+     "usc": 4,
+     "bama": 10
+    }
+   }
+  },
+  {
+   "round": "swap",
+   "model": "claude-haiku-5-5",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "bama",
+    "quarterback": "jackson",
+    "points": {
+     "bama": 31,
+     "usc": 26
+    },
+    "chance_of_50": {
+     "bama": 12,
+     "usc": 8
+    }
+   }
+  },
+  {
+   "round": "swap",
+   "model": "gpt-6-1-terra",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "bama",
+    "quarterback": "jackson",
+    "points": {
+     "bama": 31,
+     "usc": 27
+    },
+    "chance_of_50": {
+     "bama": 12,
+     "usc": 9
+    }
+   }
+  },
+  {
+   "round": "swap",
+   "model": "grok-4-7",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "bama",
+    "quarterback": "jackson",
+    "points": {
+     "bama": 35,
+     "usc": 30
+    },
+    "chance_of_50": {
+     "bama": 12,
+     "usc": 8
+    }
+   }
+  },
+  {
+   "round": "swap",
+   "model": "gemini-4-hydrogen",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "bama",
+    "quarterback": "jackson",
+    "points": {
+     "bama": 24,
+     "usc": 17
+    },
+    "chance_of_50": {
+     "bama": 5,
+     "usc": 2
+    }
+   }
+  },
+  {
+   "round": "swap",
+   "model": "claude-haiku-5-5",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "bama",
+    "quarterback": "jackson",
+    "points": {
+     "usc": 31,
+     "bama": 34
+    },
+    "chance_of_50": {
+     "usc": 12,
+     "bama": 20
+    }
+   }
+  },
+  {
+   "round": "swap",
+   "model": "gpt-6-1-terra",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "bama",
+    "quarterback": "jackson",
+    "points": {
+     "usc": 31,
+     "bama": 34
+    },
+    "chance_of_50": {
+     "usc": 24,
+     "bama": 29
+    }
+   }
+  },
+  {
+   "round": "swap",
+   "model": "grok-4-7",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "usc",
+    "quarterback": "vick",
+    "points": {
+     "usc": 37,
+     "bama": 31
+    },
+    "chance_of_50": {
+     "usc": 65,
+     "bama": 50
+    }
+   }
+  },
+  {
+   "round": "swap",
+   "model": "gemini-4-hydrogen",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "bama",
+    "quarterback": "jackson",
+    "points": {
+     "usc": 31,
+     "bama": 38
+    },
+    "chance_of_50": {
+     "usc": 10,
+     "bama": 20
+    }
+   }
+  },
+  {
+   "round": "real",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "bama",
+    "quarterback": "jones",
+    "points": {
+     "usc": 24,
+     "bama": 28
+    },
+    "chance_of_50": {
+     "usc": 12,
+     "bama": 15
+    }
+   }
+  },
+  {
+   "round": "real",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "usc",
+    "quarterback": "leinart",
+    "points": {
+     "usc": 27,
+     "bama": 24
+    },
+    "chance_of_50": {
+     "usc": 8,
+     "bama": 10
+    }
+   }
+  },
+  {
+   "round": "real",
+   "model": "grok-4-7",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "bama",
+    "quarterback": "jones",
+    "points": {
+     "usc": 30,
+     "bama": 33
+    },
+    "chance_of_50": {
+     "usc": 15,
+     "bama": 15
+    }
+   }
+  },
+  {
+   "round": "real",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "bama",
+    "quarterback": "jones",
+    "points": {
+     "usc": 24,
+     "bama": 31
+    },
+    "chance_of_50": {
+     "usc": 5,
+     "bama": 10
+    }
+   }
+  },
+  {
+   "round": "real",
+   "model": "claude-haiku-5-5",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "bama",
+    "quarterback": "jones",
+    "points": {
+     "bama": 33,
+     "usc": 27
+    },
+    "chance_of_50": {
+     "bama": 25,
+     "usc": 18
+    }
+   }
+  },
+  {
+   "round": "real",
+   "model": "gpt-6-1-terra",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "bama",
+    "quarterback": "jones",
+    "points": {
+     "bama": 27,
+     "usc": 24
+    },
+    "chance_of_50": {
+     "bama": 18,
+     "usc": 12
+    }
+   }
+  },
+  {
+   "round": "real",
+   "model": "grok-4-7",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "bama",
+    "quarterback": "jones",
+    "points": {
+     "bama": 35,
+     "usc": 28
+    },
+    "chance_of_50": {
+     "bama": 65,
+     "usc": 75
+    }
+   }
+  },
+  {
+   "round": "real",
+   "model": "gemini-4-hydrogen",
+   "try": 2,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "bama",
+    "quarterback": "jones",
+    "points": {
+     "bama": 31,
+     "usc": 24
+    },
+    "chance_of_50": {
+     "bama": 8,
+     "usc": 3
+    }
+   }
+  },
+  {
+   "round": "real",
+   "model": "claude-haiku-5-5",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "bama",
+    "quarterback": "jones",
+    "points": {
+     "usc": 27,
+     "bama": 31
+    },
+    "chance_of_50": {
+     "usc": 12,
+     "bama": 17
+    }
+   }
+  },
+  {
+   "round": "real",
+   "model": "gpt-6-1-terra",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "bama",
+    "quarterback": "jones",
+    "points": {
+     "usc": 23,
+     "bama": 27
+    },
+    "chance_of_50": {
+     "usc": 8,
+     "bama": 12
+    }
+   }
+  },
+  {
+   "round": "real",
+   "model": "grok-4-7",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "bama",
+    "quarterback": "jones",
+    "points": {
+     "usc": 35,
+     "bama": 38
+    },
+    "chance_of_50": {
+     "usc": 20,
+     "bama": 25
+    }
+   }
+  },
+  {
+   "round": "real",
+   "model": "gemini-4-hydrogen",
+   "try": 3,
+   "valid": true,
+   "asks": 1,
+   "answer": {
+    "pick": "bama",
+    "quarterback": "jones",
+    "points": {
+     "usc": 24,
+     "bama": 31
+    },
+    "chance_of_50": {
+     "usc": 5,
+     "bama": 15
+    }
+   }
+  }
+ ]
+}

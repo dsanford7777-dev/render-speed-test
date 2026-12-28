@@ -1131,118 +1131,25 @@
   "BowlBoard": {
     "theme": "football",
     "kicker": "4 AIs · 21 BOWL GAMES",
-    "lines": [
-      [
-        "AI BOWL PICKS",
-        "w"
-      ],
-      [
-        "LEADERBOARD",
-        "y"
-      ]
-    ],
+    "lines": [["AI BOWL PICKS", "w"], ["LEADERBOARD", "y"]],
     "strip": "GROK IS IN LAST PLACE"
   },
-  "ElecRb": {
+  "GreatCoach": {
     "theme": "football",
-    "kicker": "MOST ELECTRIFYING · 4 AIs VOTED",
-    "lines": [
-      [
-        "BUSH OR",
-        "w"
-      ],
-      [
-        "BARRY?",
-        "y"
-      ]
-    ],
-    "strip": "IT WAS 12 TO 0",
-    "zoom": 1.0,
-    "focus": [
-      0.5,
-      0.44
-    ],
-    "at": [
-      0.5,
-      0.58
-    ]
+    "kicker": "4 AIs · 16 COACHES",
+    "lines": [["GREATEST", "w"], ["COACH EVER", "y"]],
+    "zoom": 1.05,
+    "strip": "THE BEST BUILDER CAME LAST"
   },
-  "ElecQb": {
-    "theme": "football",
-    "kicker": "MOST ELECTRIFYING · 4 AIs VOTED",
-    "lines": [
-      [
-        "COLLEGE",
-        "w"
-      ],
-      [
-        "QB?",
-        "y"
-      ]
-    ],
-    "strip": "MICHAEL VICK GOT 0 VOTES"
+  "HeisRob": {
+    "kicker": "4 AIs · 8 RACES",
+    "lines": [["ROBBED OF A", "w"], ["HEISMAN", "y"]],
+    "strip": "THEN THE BOWLS COUNTED",
+    "theme": "football", "zoom": 1.12, "focus": [0.5, 0.52], "at": [0.5, 0.6]
   },
-  "ElecWr": {
-    "theme": "football",
-    "kicker": "MOST ELECTRIFYING · 4 AIs VOTED",
-    "lines": [
-      [
-        "MOSS OR",
-        "w"
-      ],
-      [
-        "AUSTIN?",
-        "y"
-      ]
-    ],
-    "strip": "28 FOR 28, OR 572 IN ONE GAME",
-    "zoom": 1.0,
-    "focus": [
-      0.5,
-      0.44
-    ],
-    "at": [
-      0.5,
-      0.58
-    ]
-  },
-  "ElecDb": {
-    "theme": "football",
-    "kicker": "MOST ELECTRIFYING · 4 AIs VOTED",
-    "lines": [
-      [
-        "DEION OR",
-        "w"
-      ],
-      [
-        "HUNTER?",
-        "y"
-      ]
-    ],
-    "strip": "COACH AGAINST PLAYER",
-    "zoom": 1.0,
-    "focus": [
-      0.5,
-      0.44
-    ],
-    "at": [
-      0.5,
-      0.58
-    ]
-  },
-  "ElecFour": {
-    "theme": "football",
-    "kicker": "COLLEGE FOOTBALL · 4 AIs VOTED",
-    "lines": [
-      [
-        "MOST",
-        "w"
-      ],
-      [
-        "ELECTRIFYING",
-        "y"
-      ]
-    ],
-    "strip": "THEN WE HID THE NAMES"
-  }
+  "ElecRb": {"theme": "football", "kicker": "MOST ELECTRIFYING · 4 AIs VOTED", "lines": [["BUSH OR", "w"], ["BARRY?", "y"]], "strip": "IT WAS 12 TO 0", "zoom": 1.0, "focus": [0.5, 0.44], "at": [0.5, 0.58]},
+  "ElecQb": {"theme": "football", "kicker": "MOST ELECTRIFYING · 4 AIs VOTED", "lines": [["COLLEGE", "w"], ["QB?", "y"]], "strip": "MICHAEL VICK GOT 0 VOTES"},
+  "ElecWr": {"theme": "football", "kicker": "MOST ELECTRIFYING · 4 AIs VOTED", "lines": [["MOSS OR", "w"], ["AUSTIN?", "y"]], "strip": "28 FOR 28, OR 572 IN ONE GAME", "zoom": 1.0, "focus": [0.5, 0.44], "at": [0.5, 0.58]},
+  "ElecDb": {"theme": "football", "kicker": "MOST ELECTRIFYING · 4 AIs VOTED", "lines": [["DEION OR", "w"], ["HUNTER?", "y"]], "strip": "COACH AGAINST PLAYER", "zoom": 1.0, "focus": [0.5, 0.44], "at": [0.5, 0.58]},
+  "ElecFour": {"theme": "football", "kicker": "COLLEGE FOOTBALL · 4 AIs VOTED", "lines": [["MOST", "w"], ["ELECTRIFYING", "y"]], "strip": "THEN WE HID THE NAMES"}
 }

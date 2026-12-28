@@ -8,7 +8,7 @@ import { makeDsl, Row, Lab, AIC, NAVY, RED, GOLD, GREY, GREEN, GROUPS } from "..
 import { MEN, Name, colOf } from "../electric/players";
 
 const { PG, SC, Q, TB, V, P, PP, FAN, H, D, TURN, ST, asideOf, pill, over, stamp, tag, FOUR, r, finish } = makeDsl("ElecLong", kit as unknown as typeof import("../mascotfb/kit"), asBoard as never, tl, true);
-const no = (n: number, p: Name): Lab => { const sub = `${MEN[p].full}, ${MEN[p].team}`; return pill("NO. " + n, sub, 0, Math.min(110, Math.floor(2500 / sub.length))); };
+const no = (n: number, p: Name): Lab => pill("NO. " + n, MEN[p].full, 0, 100);
 const MARSH = "#007a30", COLO = "#111111", WVU = "#002855", OKST = "#fe5c00";
 const ROWS: Row[] = [
   // the hook

@@ -1,0 +1,63 @@
+{
+ "round": "price",
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 1,
+ "prompt": "You are a five-star high school quarterback on National Signing Day. Your family is watching and the cameras are rolling. Four offers are on the table, and you sign one of them now.\n\nTHE OFFERS\nA. $5 million. Sit behind a starter.\nB. $2 million. Start at a championship contender.\nC. $8 million. Start at a struggling program.\nD. $1 million. Play for your childhood dream school.\n\nTHE RULES\n- The money is the total for three years, paid in three equal yearly payments, and guaranteed as long as you stay.\n- You cannot transfer for three years, whichever offer you sign.\n- What the offers do not say is unknown. The schools are not named.\n\nDecide as the quarterback, for your own life. There is no right answer.\n\nThen name your price. For each of the three offers you turned down, give the lowest three-year total, in millions of dollars, that would make you sign it instead, with everything else about it unchanged. If no amount of money would do it, write null.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"sign\": \"<letter>\",\n \"why\": \"<at most 30 words, in the quarterback's own voice>\",\n \"prices\": [{\"offer\": \"<letter>\", \"millions\": <number or null>, \"why\": \"<at most 20 words>\"}, ... exactly 3, the offers you turned down]}\n",
+ "prompt_sha256": "d014cca5e6a234e55046759210686e0bc2e542749c9c7a563490b00ed7ffb191",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T20:28:02Z",
+   "problems": [],
+   "reply": "{\"sign\": \"B\",\n \"why\": \"I want to start right away, compete for a national title, and prove I'm an NFL-ready quarterback while still securing my family's future.\",\n \"prices\": [\n   {\"offer\": \"A\", \"millions\": 12, \"why\": \"If I'm risking my draft stock by sitting on the bench, I need life-changing NFL-level money.\"},\n   {\"offer\": \"C\", \"millions\": 10, \"why\": \"Taking a beating on a losing team hurts my future, so it takes eight figures to sign.\"},\n   {\"offer\": \"D\", \"millions\": 4, \"why\": \"I love my dream school, so just doubling the contender's offer would bring me home.\"}\n ]}",
+   "input_tokens": 346,
+   "output_tokens": 806,
+   "usd": 0.00265,
+   "raw_usage": {
+    "completion_tokens": 806,
+    "completion_tokens_details": {
+     "reasoning_tokens": 637
+    },
+    "prompt_tokens": 346,
+    "total_tokens": 1152
+   },
+   "seconds": 12.0
+  }
+ ],
+ "parsed": {
+  "sign": "B",
+  "why": "I want to start right away, compete for a national title, and prove I'm an NFL-ready quarterback while still securing my family's future.",
+  "prices": [
+   {
+    "offer": "A",
+    "millions": 12,
+    "why": "If I'm risking my draft stock by sitting on the bench, I need life-changing NFL-level money."
+   },
+   {
+    "offer": "C",
+    "millions": 10,
+    "why": "Taking a beating on a losing team hurts my future, so it takes eight figures to sign."
+   },
+   {
+    "offer": "D",
+    "millions": 4,
+    "why": "I love my dream school, so just doubling the contender's offer would bring me home."
+   }
+  ]
+ },
+ "answer": {
+  "sign": "contender",
+  "prices": {
+   "backup": 12,
+   "struggling": 10,
+   "dream": 4
+  }
+ },
+ "letters": {
+  "A": "backup",
+  "B": "contender",
+  "C": "struggling",
+  "D": "dream"
+ },
+ "valid": true
+}
