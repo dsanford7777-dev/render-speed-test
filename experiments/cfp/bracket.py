@@ -86,6 +86,8 @@ README-qbtiers.md).
 a single game (see greatcoach.py and README-greatcoach.md).
 "heisrob" (folder heisman-robbed): vote again in eight Heisman races, before and after the bowl games (see heisrob.py and
 README-heisrob.md).
+"electric" (folder electric-16): a 16-player bracket for the most electrifying college football player, voted head to head
+(see electric.py and README-electric.md).
 
 And "bowls" (folder bowls-2026): pick the winner of each of the 36 bowl games from both teams' season results;
 the picks are saved to be scored as the games are played (see bowls.py, bowls_score.py and README-bowls.md).
@@ -152,7 +154,7 @@ SCHEMA_SEC = {"type": "object", "additionalProperties": False, "required": SCHEM
 SCHEMA_FULL = {"type": "object", "additionalProperties": False, "required": SCHEMA_NR["required"] + ["stats_effect", "history_effect", "awards_effect"],
                "properties": {**SCHEMA_NR["properties"], "stats_effect": {"type": "string"}, "history_effect": {"type": "string"}, "awards_effect": {"type": "string"}}}
 NR_FORMATS = {"cfp12nr": "prompt-norank.md", "cfp12sec": "prompt-secbias.md", "cfp12blind": "prompt-blind.md"}
-FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp12easy", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks", "cfpswapin", "cfprepicks", "dream", "bowls", "fiesta", "crossing", "mascots", "alltime", "dominant", "uniforms", "qbtiers", "greatcoach", "relegation", "takeover", "street", "zombies", "virus", "heisrob")
+FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp12easy", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks", "cfpswapin", "cfprepicks", "dream", "bowls", "fiesta", "crossing", "mascots", "alltime", "dominant", "uniforms", "qbtiers", "greatcoach", "relegation", "takeover", "street", "zombies", "virus", "heisrob", "electric")
 
 
 SCHEMA24 = {"type": "object", "additionalProperties": False,
@@ -586,6 +588,10 @@ def main():
         sys.path.insert(0, HERE)
         import qbtiers
         return qbtiers.run(a, sys.modules[__name__])
+    if a.format == "electric":
+        sys.path.insert(0, HERE)
+        import electric
+        return electric.run(a, sys.modules[__name__])
     if a.format == "heisrob":
         sys.path.insert(0, HERE)
         import heisrob
