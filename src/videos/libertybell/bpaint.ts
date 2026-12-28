@@ -10,7 +10,7 @@ export { PROFILE, rAtY, BY };
  *  0 today (the drilled gap, the thin second crack above it); 1 the first thin crack (before 1846); 2 the drilled gap only;
  *  3, 4 the second crack a third and two thirds of the way up; 5 = 0; 6 the gap half drilled, the thin crack above it;
  *  7 a new bell, no crack (1753); 8 the London bell cracked at its first test ring; 9 the first crack just begun */
-export type BellStage = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+export type BellStage = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11;
 const W = 4096, H = 1024;
 export const bellTex = (w: number) => ctex("lbBell" + w, W, H, (g, r) => {
   const isNew = w === 7 || w === 8, /* 10: the old bell before any crack */ PXV = H / ARC;
@@ -43,16 +43,22 @@ export const bellTex = (w: number) => ctex("lbBell" + w, W, H, (g, r) => {
     const a = Y(y0), b = Y(y1), n = 40; let drift = 0; g.strokeStyle = "#140e0c"; g.lineWidth = wpx; g.lineJoin = "round"; g.beginPath(); g.moveTo(cx, a);
     for (let i = 1; i <= Math.round(n * k); i++) { const yy = a + (b - a) * (i / n), y = y0 + (y1 - y0) * (i / n); drift = Math.max(-10, Math.min(10, drift + Math.sin(i * 1.7 + w) * 3)); g.lineTo(cx + (drift + (i % 2 ? 1 : -1) * (2 + 3 * Math.abs(Math.sin(i * 2.9)))) * sxAt(y), yy + Math.sin(i * 4.1) * 2); }
     g.stroke(); g.strokeStyle = "rgba(200,170,130,0.35)"; g.lineWidth = Math.max(1, wpx * 0.4); g.stroke(); };
-  const gap = (k: number) => { // the drilled gap from the lip up, the first fraction k: dark inside, scalloped edges (drill holes), lit rims
-    const top = Ylip + (Ygap - Ylip) * k, hw = 0.016 * PXV * sxAt(0.25);
-    g.fillStyle = "#0e0a08"; g.beginPath(); g.moveTo(cx - hw, Ylip); g.lineTo(cx - hw * 0.8, top); g.lineTo(cx + hw * 0.8, top); g.lineTo(cx + hw, Ylip); g.closePath(); g.fill();
-    const step = 0.016 * PXV; for (let yy = Ylip - step * 0.5; yy > top; yy -= step) { const t = (Ylip - yy) / Math.max(1, Ylip - top), e = hw * (1 - 0.2 * t);
-      for (const sd of [-1, 1]) { g.fillStyle = "#0e0a08"; g.beginPath(); g.arc(cx + sd * e, yy, step * 0.52, 0, Math.PI * 2); g.fill();
-        g.strokeStyle = isNew ? "#d8a868" : "#b08a62"; g.lineWidth = 3; g.beginPath(); g.arc(cx + sd * e, yy, step * 0.56, sd > 0 ? -1.2 : Math.PI - 1.2 + 0.0, sd > 0 ? 1.2 : Math.PI + 1.2); g.stroke(); } }
+  const gap = (k: number, wide = 1) => { // the drilled gap from the lip up, the first fraction k: dark inside, scalloped edges (drill holes), lit rims
+    const top = Ylip + (Ygap - Ylip) * k, hw = 0.016 * wide * PXV * sxAt(0.25);
+    g.fillStyle = "#24150c"; g.beginPath(); g.moveTo(cx - hw, Ylip); g.lineTo(cx - hw * 0.8, top); g.lineTo(cx + hw * 0.8, top); g.lineTo(cx + hw, Ylip); g.closePath(); g.fill();
+    // each bore: a half-round bite into the wall, its hollow lit on one side, a bright rim where the bit cut the bronze
+    const step = 0.027 * PXV, sq = sxAt(0.25);
+    for (let yy = Ylip - step * 0.5; yy > top; yy -= step) { const t = (Ylip - yy) / Math.max(1, Ylip - top), e = hw * (1.05 - 0.2 * t), rx = step * 0.5 * sq * 0.8, ry = step * 0.5;
+      for (const sd of [-1, 1]) { const x = cx + sd * e, a0 = sd > 0 ? -Math.PI / 2 : Math.PI / 2;
+        g.fillStyle = "#7a5436"; g.beginPath(); g.ellipse(x, yy, rx, ry, 0, a0, a0 + Math.PI); g.fill();
+        g.fillStyle = "#24150c"; g.beginPath(); g.ellipse(x - sd * rx * 0.1, yy, rx * 0.5, ry * 0.62, 0, 0, Math.PI * 2); g.fill();
+        g.strokeStyle = isNew ? "#d8a868" : "#e0b880"; g.lineWidth = 4; g.beginPath(); g.ellipse(x, yy, rx, ry, 0, a0, a0 + Math.PI); g.stroke(); } }
+    g.fillStyle = "#100a07"; g.beginPath(); g.moveTo(cx - hw * 0.45, Ylip); g.lineTo(cx - hw * 0.35, top); g.lineTo(cx + hw * 0.35, top); g.lineTo(cx + hw * 0.45, Ylip); g.closePath(); g.fill();
     // the tapered top end of the drilled cut
     g.fillStyle = "#0e0a08"; g.beginPath(); g.moveTo(cx - hw * 0.8, top); g.lineTo(cx, top - step * 0.9); g.lineTo(cx + hw * 0.8, top); g.fill(); };
   void Ytop;
   if (w === 0 || w === 5) { gap(1); hair(BY.gapTop, BY.crackTop, 1, 5); }
+  if (w === 11) { gap(1, 1.9); hair(BY.gapTop, BY.crackTop, 1, 7); } // frame 0: the gap drawn bolder, to read on a phone at once
   if (w === 1) hair(0.0, BY.gapTop, 1, 4);
   if (w === 9) hair(0.0, BY.gapTop, 0.45, 4);
   if (w === 2) gap(1);
