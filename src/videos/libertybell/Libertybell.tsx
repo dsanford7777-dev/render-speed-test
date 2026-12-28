@@ -56,7 +56,7 @@ export const Libertybell: React.FC = () => {
       <View3D kit={kit} shot={shotAt(f)} f={f} visible />
       <Overlays />
       <Captions />
-      <SubscribeTag total={TOTAL} top={28.5} cardScale={0.86} feet={48} scale={0.9} tail={0} len={100} hold reach={280} mascotX={11} hop solid />
+      <SubscribeTag total={TOTAL} top={34} cardScale={0.86} feet={57} scale={0.9} tail={0} len={100} hold reach={280} mascotX={11} hop solid ripple={false} />
       {voice ? <Audio src={staticFile("libertybell/voice.mp3")} /> : null}
     </AbsoluteFill>
   );

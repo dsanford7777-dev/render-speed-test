@@ -4,6 +4,7 @@
 // People are flat cards with contact shadows only (no card shadows: seen edge-on they read as ruled lines or ghost figures).
 import * as THREE from "three";
 import { V, Kit } from "../bridge/build";
+import { ctex } from "../bridge/paint";
 import { Pen, bodyFront, bodySide, fxContact, Outfit, sideSitUp } from "../bridge/toon";
 import { LIGHTS, LOOK, LightPreset, WorldLook } from "../bridge/lights";
 import { TONE, CHAR, untone } from "../bridge/shade";
@@ -16,7 +17,7 @@ import { ledgerTex, phoneTex } from "./bpaint";
 import { letterTex } from "./spaint";
 import { buildBProp, isBKind } from "./bprops";
 import { buildPProp, isPKind } from "./pprops";
-import type { St3, CardKind, Person3, Light } from "./story";
+import type { St3, CardKind, Person3, Light, Tube } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
 import { buildProp, FgKind } from "./props";
@@ -104,6 +105,35 @@ export class HbWorld {
   private hall: HallSet; private town: TownSet; private room: RoomSet;
   private cards: Record<CardKind, CardPool>;
   private grips: THREE.Mesh[] = [];
+  /** this frame's tubes (ropes, buzz marks, a pointing hand), rebuilt every frame */
+  private tubes = new THREE.Group();
+  private tubeMats = new Map<string, THREE.Material>();
+  private tubeMat(k: Tube["kind"] | "ink") {
+    let m = this.tubeMats.get(k); if (m) return m;
+    const stripes = (key: string, cols: string[], twist: number) => ctex(key, 128, 128, (g) => { for (let y = 0; y < 128; y++) for (let x = 0; x < 128; x++) { g.fillStyle = cols[Math.floor((((x * twist + y) / 128) * cols.length) % cols.length)]; g.fillRect(x, y, 1, 1); } });
+    const lit = (o: THREE.MeshLambertMaterialParameters) => new THREE.MeshLambertMaterial({ emissive: new THREE.Color(0.18, 0.14, 0.1), ...o });
+    if (k === "ink") m = new THREE.MeshBasicMaterial({ color: "#120c16", side: THREE.BackSide });
+    else if (k === "mark") m = new THREE.MeshBasicMaterial({ color: "#fff6de" });
+    else if (k === "rope") { const t = stripes("lbHemp", ["#e2c895", "#e2c895", "#e2c895", "#8a6c42"], 2); t.wrapS = t.wrapT = THREE.RepeatWrapping; m = lit({ map: t }); }
+    else if (k === "sally") { const t = stripes("lbSally", ["#c23a30", "#f2e8d0", "#2e4a8a", "#f2e8d0"], 1); t.wrapS = t.wrapT = THREE.RepeatWrapping; m = lit({ map: t }); }
+    else m = lit({ color: { skin: "#eec4a0", sleeve: "#b8322e", wood: "#7a5434", iron: "#3a3836" }[k] });
+    this.tubeMats.set(k, m); return m;
+  }
+  private drawTubes(list: Tube[]) {
+    for (const o of this.tubes.children) (o as THREE.Mesh).geometry.dispose();
+    this.tubes.clear();
+    const add = (g: THREE.BufferGeometry, k: Tube["kind"] | "ink") => { const m = new THREE.Mesh(g, this.tubeMat(k)); m.layers.set(NOINK); this.tubes.add(m); };
+    for (const t of list) {
+      const pts = t.pts.map((p) => V(...p)), curve = new THREE.CatmullRomCurve3(pts, false, "centripetal"), len = curve.getLength(), seg = Math.max(8, Math.min(400, Math.round(len * 90)));
+      const ink = t.r + Math.min(0.008, t.r * 0.28);
+      const body = new THREE.TubeGeometry(curve, seg, t.r, 10), uv = body.attributes.uv as THREE.BufferAttribute;
+      for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * len * 8);
+      add(body, t.kind); add(new THREE.TubeGeometry(curve, seg, ink, 10), "ink");
+      // a post ends in a flat wooden top, not a ball and not an open black end
+      if (t.kind === "wood") for (const e of [pts[0], pts[pts.length - 1]]) add(new THREE.CylinderGeometry(ink * 1.12, ink * 1.12, 0.04, 16).translate(e.x, e.y, e.z), t.kind);
+      else for (const e of [pts[0], pts[pts.length - 1]]) { add(new THREE.SphereGeometry(t.r, 10, 8).translate(e.x, e.y, e.z), t.kind); add(new THREE.SphereGeometry(ink, 10, 8).translate(e.x, e.y, e.z), "ink"); }
+    }
+  }
   /** skin-coloured hands (ink ring + disc) drawn at the end of a seated figure's reaching arm: a dark dot on a dark sleeve reads as an arm that ends in the air */
   private skin: THREE.Mesh[] = [];
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
@@ -117,12 +147,12 @@ export class HbWorld {
     this.hemi = new THREE.HemisphereLight("#ffe9d0", "#5c4a44", 0.6);
     this.sun = new THREE.DirectionalLight("#fff0d6", 2.4);
     this.sun.castShadow = true; this.sun.shadow.mapSize.set(4096, 4096);
-    R.add(this.hemi, this.sun, this.sun.target);
+    R.add(this.hemi, this.sun, this.sun.target, this.tubes);
     this.hall = buildHall(); this.town = buildTown(); this.room = buildRoom();
     R.add(this.hall.group, this.town.group, this.room.group);
     { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 10; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
     { const rm = new THREE.MeshBasicMaterial({ color: "#120c16", depthTest: false }), dm = new THREE.MeshBasicMaterial({ color: "#f0c8a2", depthTest: false });
-      for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 24), rm), d = new THREE.Mesh(new THREE.CircleGeometry(0.74, 24), dm); d.position.z = 0.01; d.renderOrder = 6; d.layers.set(NOINK); m.add(d); m.visible = false; m.layers.set(NOINK); m.renderOrder = 5; R.add(m); this.skin.push(m); } }
+      for (let i = 0; i < 4; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 24), rm), d = new THREE.Mesh(new THREE.CircleGeometry(0.74, 24), dm); d.position.z = 0.01; d.renderOrder = 6; d.layers.set(NOINK); m.add(d); m.visible = false; m.layers.set(NOINK); m.renderOrder = 5; R.add(m); this.skin.push(m); } }
     const tx: Record<CardKind, () => THREE.Texture> = { letter: letterTex, ledger: ledgerTex, phone: phoneTex };
     this.cards = Object.fromEntries((Object.keys(tx) as CardKind[]).map((k) => [k, new CardPool(R, tx[k](), 2, CARD_SIZE[k][0], CARD_SIZE[k][1], NOINK)])) as Record<CardKind, CardPool>;
   }
@@ -167,6 +197,7 @@ export class HbWorld {
         let list = this.fgPool.get(key); if (!list) { list = []; this.fgPool.set(key, list); }
         while (list.length <= n) { const g = isBKind(q.kind) ? buildBProp(q.kind, q.w ?? 0) : isPKind(q.kind) ? buildPProp(q.kind, q.w ?? 0) : buildProp(q.kind as FgKind, q.w ?? 0); this.root.add(g); list.push(g); }
         const g = list[n]; g.visible = true; g.position.set(...q.p); g.rotation.set(q.tilt ?? 0, q.yaw ?? 0, q.roll ?? 0, "YXZ"); g.scale.setScalar(q.s ?? 1); } }
+    this.drawTubes(st.tubes ?? []);
     for (const p of Object.values(this.cards)) p.hide();
     const cn: Record<string, number> = {};
     for (const cd of st.cards ?? []) { const k = cn[cd.kind] ?? 0; cn[cd.kind] = k + 1; this.cards[cd.kind].put(k, cd.p, cam, cd.spin, cd.s, !!cd.flat, !!cd.wall); }
