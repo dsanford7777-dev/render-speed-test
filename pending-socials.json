@@ -600,5 +600,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "PyEINVex-A0",
+    "release": "ElecRb-20261228-2009",
+    "asset": "ElecRb.mp4",
+    "publishAt": "2027-01-17T16:00:00Z",
+    "title": "Reggie Bush or Barry Sanders? 4 AIs Voted, and It Was 12 to 0 #ai #cfb #shorts",
+    "caption": "Reggie Bush or Barry Sanders? 4 AIs Voted, and It Was 12 to 0 #ai #cfb\n\nFour AI models voted on the most electrifying running back in college football history. Reggie Bush, Barry Sanders, Bo Jackson and Darren McFadden went in. One of them never lost a ballot.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
