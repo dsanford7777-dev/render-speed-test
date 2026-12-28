@@ -656,5 +656,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "0z5_M786mDg",
+    "release": "ElecFour-20261228-2038",
+    "asset": "ElecFour.mp4",
+    "publishAt": "2027-01-23T16:00:00Z",
+    "title": "Barry, Manziel, Moss or Hunter? 4 AIs Voted, Then We Hid the Names #ai #cfb #shorts",
+    "caption": "Barry, Manziel, Moss or Hunter? 4 AIs Voted, Then We Hid the Names #ai #cfb\n\nThe final four of the most electrifying college player bracket: Barry Sanders, Johnny Manziel, Randy Moss and Travis Hunter. Then we hid the names, the schools and the years, and ran it again.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
