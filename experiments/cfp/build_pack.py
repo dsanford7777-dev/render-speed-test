@@ -76,6 +76,11 @@ if os.path.isfile(os.path.join(folder, "quarterbacks.csv")):     # the quarterba
     import qbtiers
     qbtiers.write_pack(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "legends.csv")):     # the greatest coach: its table is printed by greatcoach.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import greatcoach
+    greatcoach.write_pack(folder)
+    sys.exit(0)
 if os.path.isfile(os.path.join(folder, "races.json")):     # the Heisman re-vote: its sheet is printed by heisrob.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import heisrob
