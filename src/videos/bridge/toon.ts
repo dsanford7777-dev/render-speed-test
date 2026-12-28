@@ -32,6 +32,7 @@ export type Outfit = {
   /** with bars on a "visor" cap: draw the bars in the side view too (Lake Mead fix 8) */ sideBars?: boolean;
   /** hat "wisps": a few soft grey tufts inside the head outline at the ears, no dark band (flyer round 3) */ softWisps?: boolean;
   /** round wire spectacles */ glasses?: boolean;
+  /** draw them on the side view too (opt-in: a lens round the eye and the arm back to the ear) */ sideGlasses?: boolean;
   /** hat "hair": no parting stroke on the crown (at phone size it read as a stray black slash on the scalp) */ noParting?: boolean;
   /** the hat sits level, not tipped with the head (a tipped wide brim reads lopsided: one side flat, the other angled up to a point) */ hatLevel?: boolean;
   /** a cowboy hat's brim drawn flat (no curl at the ends) and kept level even when the body leans or the head tilts (Crater review 4: a
@@ -1494,6 +1495,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   // (noseOut: the nose's middle just inside the face's outline at nose height, so the bump stands out past it)
   const noseY = hc + 6.5 * (W / 100), noseAt: P2 | undefined = o.noseOut ? [Math.max(...hp.filter(([, y]) => Math.abs(y - noseY) < 6 * (W / 100)).map(([x]) => x)) - 1.5 * (W / 100), noseY] : undefined;
   faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout", !o.noDrop, browRim(o, skin), o.browY, noseAt, !!o.browLevel);
+  if (o.sideGlasses) { const u0 = W / 100, k = LOOK.face, u = u0 * k, ex = hx + (27 - 5 * (k - 1)) * u0; p.ell(ex, hc, 11.5 * u, 10.5 * u, null, 2.2 * u); p.stroke([[ex - 11.5 * u, hc - 2 * u], [hx - 14 * u0, hc + 2 * u0]], 2.2 * u); }
   if (o.bandana) bandana(p, hp, hx + 22 * (W / 100), hc, W, o.bandana, 1);
   if (o.beard) { const u0 = W / 100, kk = LOOK.face; beard(p, hp, hx, hc, W, o.beard, 1, expr, hx + (33 - 4 * (kk - 1)) * u0, hc + (21 + 8 * (kk - 1)) * u0, true, o.moustache, o.beardNoPatch, o.beardShort); }
   goateeOn(p, o, hp, H, hx, hc, true, 1); helmetMask(p, o, H, hx, hc, true); headsetOn(p, o, hp, H, hx, hc, true);
