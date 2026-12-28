@@ -6,14 +6,14 @@ Grok's try 3 was not a bracket that fits its own seeds), `cfp-bracket-1` (12 tea
 `experiments/cfp/season-2026` (games.csv, data-pack.md). Real playoff: `experiments/cfp/picks-2026.json`.
 **Every count is recomputed by `python3 experiments/cfp/check_video_cfplong.py`.** It also says when the real quarterfinals are missing.
 
-Rules kept: each model's first try is the one shown; other tries are named as such. Scores are the models' picks, not results
-(line 8). It is this season's teams in next season's format (lines 0 and 4).
+Rules kept: each model's first try is the one shown; other tries are named as such. Scores are the models' picks, not results,
+unless the line says real (line 8). It is this season's teams in next season's format (lines 0 and 4).
 
 Lines (numbers are the segments in timeline.ts):
 - 0, 4, 5: the 24-team format from the 2027 season: experiments/cfp/README.md, "The 24-team question" (collegefootballplayoff.com, ESPN), and prompt-24.md. The top team from the smaller conferences = the highest-ranked Group of Six team.
 - 1-2: champion Georgia 11 of 11. "The 12 extra teams" = teams outside the real 12-team field: none in the 44 semifinal places. Alabama beat Wake Forest, the 4 seed, in all 3 of Gemini's tries.
 - 6: the prompt also held the AP poll. 7: Grok's try 3 listed games that did not match its own field.
-- 10-12: the committee's final top 24 (12 USC to 24 Kentucky). Eight are 8-4; nine are SEC.
+- 10-12: the committee's final top 24 (its top 11 are the real field's seeds 1 to 11; then 12 USC to 24 Kentucky). Most of the models' fields swap Kentucky for Boise State (lines 15 to 18), which makes 7 teams at 8-4 and 8 SEC teams. Eight are 8-4; nine are SEC.
 - 14: Alabama in 0 of 11 valid 12-team brackets with rankings (cfp-bracket-1). In cfp-norank-1 it made 1 of 12, so the line names the first test only ("a 12 team bracket", rankings shown): the description says so.
 - 16-18: Boise State 11-2, Pac-12 champion, not in the committee's top 25. In 10 of 11 fields. Grok try 1's rules_note: "Followed the real 24-team rules by including automatic bids for all four power conference champions and highest-ranked Group of Six team (Boise State), with the remaining spots as at-larges per committee ranking." Its field has Kentucky 24th and no Boise State.
 - 20-24, Grok try 1: field = the committee's 1 to 24; the better seed wins all 23. "Top seed prevails" (Georgia 31-17 BYU). biggest_upset: "Arizona upset Oregon in the first round despite lower committee rank" (Arizona 16, Oregon 17, at Arizona). Miami over Texas Tech: "ACC title game winner"; real: Wake Forest 34-31 Miami. Final 27-24.

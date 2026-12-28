@@ -1,5 +1,5 @@
 # Builds the 24-team long-form (CfpLong) thumbnail (1280 x 720), the layout of thumbs/long/SecLong.jpg, three coaches side by side:
-# bare frames (inputProps {bare: true}) 389, 3446 and 12201 of CfpLong at full size as f00389.jpg etc. in <dir>, then
+# bare frames (inputProps {bare: true}) 389, 9574 and 12301 of CfpLong at full size as f00389.jpg etc. in <dir>, then
 #   python3 scripts/thumb_cfplong.py <dir> thumbs/long/CfpLong.jpg
 import sys, os
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
@@ -14,7 +14,7 @@ def text(t, x, y, size, col, box):
     while d.textlength(t, font=f) > box: size -= 4; f = ImageFont.truetype(FONT, size)
     d.text((x, y), t, font=f, fill=col, anchor="mm")
 # frame, name, strip colour
-PANELS = [("f00389.jpg", "GEORGIA: 11 TITLES", (110, 6, 28)), ("f03446.jpg", "ALABAMA: IN", (158, 27, 50)), ("f12201.jpg", "UTAH: ROBBED?", (190, 0, 0))]
+PANELS = [("f00389.jpg", "GEORGIA: 11 TITLES", (110, 6, 28)), ("f09574.jpg", "ALABAMA: IN", (158, 27, 50)), ("f12301.jpg", "UTAH: ROBBED?", (190, 0, 0))]
 pw = W // 3 + 1
 for i, (name, team, col) in enumerate(PANELS):
     im = Image.open(os.path.join(src, name)).convert("RGB")
