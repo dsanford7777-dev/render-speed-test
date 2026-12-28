@@ -1,0 +1,67 @@
+{
+ "round": "swap",
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 3,
+ "prompt": "Two college football offenses. Each one plays one full game against the same defense, on a neutral field, with the national championship on the line.\n\nOFFENSE A: 2005 USC with Michael Vick at quarterback\n- Quarterback: Michael Vick, as he was for Virginia Tech in 1999: 1,840 passing yards on 90 completions, 12 touchdown passes, 5 interceptions, a 180.4 passer rating that led the country; about 580 rushing yards and 8 rushing touchdowns; third in the Heisman vote as a freshman\n- Reggie Bush, running back: 200 carries for 1,740 yards (8.7 a carry) and 16 touchdowns; 37 catches for 478 yards; won the Heisman Trophy\n- LenDale White, running back: 197 carries for 1,302 yards (6.6 a carry) and 24 touchdowns\n- The real 2005 USC team scored 49.1 points a game over 13 games, with Matt Leinart at quarterback.\n\nOFFENSE B: 2020 Alabama with Lamar Jackson at quarterback\n- Quarterback: Lamar Jackson, as he was for Louisville in 2016: 3,543 passing yards, 30 touchdown passes, 9 interceptions; 260 carries for 1,571 yards and 21 rushing touchdowns; won the Heisman Trophy\n- DeVonta Smith, wide receiver: 117 catches for 1,856 yards (15.9 a catch) and 23 touchdowns; won the Heisman Trophy\n- Najee Harris, running back: 251 carries for 1,466 yards (5.8 a carry) and 26 touchdowns; 43 catches for 425 yards; fifth in the Heisman vote\n- The real 2020 Alabama team scored 48.5 points a game over 13 games, with Mac Jones at quarterback.\n\nTHE DEFENSE, the same for both: the 2021 Georgia defense: 10.2 points and 78.9 rushing yards allowed a game over 15 games, 49 sacks, 16 interceptions, national champions.\n\nTHE RULES\n- Every player is as good as he was in the college season named, and healthy.\n- Apart from the quarterback named, each offense is that real team: its own line, its other players and its coaches. They have had a full season to fit the offense to this quarterback.\n- Count only points the offense scores, extra points and field goals included.\n\nJudge it as a football mind. The season numbers are here to help; use what you know about the players and teams too.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"points\": {\"A\": <whole number>, \"B\": <whole number>},\n \"chance_of_50\": {\"A\": <percent, 0 to 100>, \"B\": <percent, 0 to 100>},\n \"pick\": \"<A or B: the offense you trust more>\",\n \"why\": \"<at most 30 words, the reason for your pick>\",\n \"weakness\": \"<at most 25 words: what could stop the offense you picked>\"}\nThe offense you pick cannot have fewer points than the other one.\n",
+ "prompt_sha256": "c4c9cf25c5bd73bb89ba45e242935551afce4dcb4cfea4d03f642327f5f5885d",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T20:41:58Z",
+   "problems": [],
+   "reply": "{\"chance_of_50\":{\"A\":65,\"B\":50},\"weakness\":\"Lamar Jackson's speed and dual-threat plays could generate explosive big plays\",\"pick\":\"A\",\"why\":\"USC's dominant O-line and Vick's elite dual-threat overwhelm Georgia's D more\",\"points\":{\"A\":37,\"B\":31}}",
+   "input_tokens": 1012,
+   "output_tokens": 2111,
+   "usd": 0.0058,
+   "raw_usage": {
+    "context_details": {
+     "output_tokens": 2118,
+     "input_tokens": 1012
+    },
+    "num_sources_used": 0,
+    "input_tokens_details": {
+     "cached_tokens": 128
+    },
+    "num_server_side_tools_used": 0,
+    "total_tokens": 3123,
+    "output_tokens": 2111,
+    "cost_in_usd_ticks": 144980000,
+    "input_tokens": 1012,
+    "output_tokens_details": {
+     "reasoning_tokens": 2046
+    }
+   },
+   "seconds": 24.6
+  }
+ ],
+ "parsed": {
+  "chance_of_50": {
+   "A": 65,
+   "B": 50
+  },
+  "weakness": "Lamar Jackson's speed and dual-threat plays could generate explosive big plays",
+  "pick": "A",
+  "why": "USC's dominant O-line and Vick's elite dual-threat overwhelm Georgia's D more",
+  "points": {
+   "A": 37,
+   "B": 31
+  }
+ },
+ "answer": {
+  "pick": "usc",
+  "quarterback": "vick",
+  "points": {
+   "usc": 37,
+   "bama": 31
+  },
+  "chance_of_50": {
+   "usc": 65,
+   "bama": 50
+  }
+ },
+ "letters": {
+  "A": "usc",
+  "B": "bama"
+ },
+ "valid": true
+}

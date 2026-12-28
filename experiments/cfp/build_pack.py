@@ -86,6 +86,11 @@ if os.path.isfile(os.path.join(folder, "offers.json")):     # the signing offer 
     import offer
     offer.write_pack(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "offenses.json")):     # the dream offenses: its questions are printed by dreamoff.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import dreamoff
+    dreamoff.write_pack(folder)
+    sys.exit(0)
 if os.path.isfile(os.path.join(folder, "electrifying.csv")):     # the most electrifying player bracket: its table is printed by electric.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import electric
