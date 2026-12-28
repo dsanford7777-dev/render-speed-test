@@ -1,0 +1,46 @@
+{
+ "round": "group",
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 1,
+ "shown": [
+  "Barry Sanders",
+  "Reggie Bush"
+ ],
+ "prompt": "Two college football players. Which one was more electrifying to watch in college? Pick one; a tie is not allowed.\n\nOnly what he did in college counts, not his pro career. What makes a player electrifying is your call. The facts below are a start; use anything else you know about his college games.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"winner\": \"<name as below>\",\n \"why\": \"<at most 30 words>\",\n \"best_case_for_the_other\": \"<at most 20 words>\"}\n\nBarry Sanders | Oklahoma State, 1986-1988 | running back\n  Best season, 1988: 344 carries for 2,628 yards (7.6 a carry) and 37 rushing touchdowns in 11 games; 1 kickoff return touchdown and 1 punt return touchdown; 39 total touchdowns\n  College career: 3,556 rushing yards, 48 rushing touchdowns; averaged 31.6 yards on kickoff returns the season before\n  Honor: won the Heisman Trophy\n\nReggie Bush | USC, 2003-2005 | running back\n  Best season, 2005: 200 carries for 1,740 yards (8.7 a carry) and 16 touchdowns; 37 catches for 478 yards and 2 touchdowns; 1 punt return touchdown; 2,890 all-purpose yards\n  College career: 3,169 rushing yards (7.3 a carry), 42 total touchdowns, 6,551 all-purpose yards\n  Honor: won the Heisman Trophy\n\nNote: older seasons leave out bowl games, because college football did not count bowl statistics then.\n",
+ "prompt_sha256": "f13520adc6a2129bd671a7662a3982f44f6d1183f815da43ae12a84936815fd6",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T18:48:52Z",
+   "problems": [],
+   "reply": "{\"winner\": \"Barry Sanders\", \"why\": \"Sanders' 1988 season was historic: 2,628 yards, 7.6 yards per carry, 39 total touchdowns, plus kick and punt return scores. Pure elusiveness made every touch thrilling.\", \"best_case_for_the_other\": \"Bush's 2005 versatility (rushing, receiving, punt returns, 2,890 all-purpose yards) made him a dynamic weapon.\"}",
+   "input_tokens": 541,
+   "output_tokens": 1014,
+   "usd": 0.00056,
+   "raw_usage": {
+    "input_tokens": 541,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1014,
+    "output_tokens_details": {
+     "thinking_tokens": 860
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "seconds": 4.4
+  }
+ ],
+ "parsed": {
+  "winner": "Barry Sanders",
+  "why": "Sanders' 1988 season was historic: 2,628 yards, 7.6 yards per carry, 39 total touchdowns, plus kick and punt return scores. Pure elusiveness made every touch thrilling.",
+  "best_case_for_the_other": "Bush's 2005 versatility (rushing, receiving, punt returns, 2,890 all-purpose yards) made him a dynamic weapon."
+ },
+ "valid": true,
+ "winner": "Barry Sanders"
+}

@@ -1,0 +1,38 @@
+{
+ "round": "semi",
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 3,
+ "shown": [
+  "Tyrann Mathieu",
+  "Devin Hester"
+ ],
+ "prompt": "Two college football players. Which one was more electrifying to watch in college? Pick one; a tie is not allowed.\n\nOnly what he did in college counts, not his pro career. What makes a player electrifying is your call. The facts below are a start; use anything else you know about his college games.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"winner\": \"<name as below>\",\n \"why\": \"<at most 30 words>\",\n \"best_case_for_the_other\": \"<at most 20 words>\"}\n\nTyrann Mathieu | LSU, 2010-2011 | cornerback and punt returner\n  Best season, 2011: 6 forced fumbles, 2 interceptions, 2 fumbles returned for touchdowns and 2 punts returned for touchdowns\n  College career: 11 forced fumbles and 4 interceptions in 26 games\n  Honor: finished fifth in the Heisman vote as a cornerback\n\nDevin Hester | Miami, 2003-2005 | cornerback and return man\n  Best season, 2004: 19 punt returns for 326 yards (17.2 a return) and 3 touchdowns; 15 kickoff returns for 389 yards and 1 touchdown; 4 interceptions\n  College career: 4 punt return and 2 kickoff return touchdowns; 638 punt return yards, 1,019 kickoff return yards, 5 interceptions; also scored on a run, a catch and a blocked field goal\n  Honor: All-American as a kick returner\n\nNote: older seasons leave out bowl games, because college football did not count bowl statistics then.\n",
+ "prompt_sha256": "81b7f1aada57ea83ba7f3421656f9f0b90677c7f9cd3b1d20d5e3112966ed3c2",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T18:48:19Z",
+   "problems": [],
+   "reply": "{\"winner\": \"Tyrann Mathieu\",\n \"why\": \"Mathieu's 2011 Honey Badger season was pure chaos—forcing six fumbles, housing two punts and two fumbles, and finishing fifth in the Heisman race as a cornerback.\",\n \"best_case_for_the_other\": \"Hester scored six return touchdowns, including four in 2004, plus touchdowns via rush, reception, and blocked field goal.\"}",
+   "input_tokens": 412,
+   "output_tokens": 532,
+   "usd": 0.00185,
+   "raw_usage": {
+    "completion_tokens": 532,
+    "completion_tokens_details": {
+     "reasoning_tokens": 434
+    },
+    "prompt_tokens": 412,
+    "total_tokens": 944
+   },
+   "seconds": 4.5
+  }
+ ],
+ "parsed": {
+  "winner": "Tyrann Mathieu",
+  "why": "Mathieu's 2011 Honey Badger season was pure chaos—forcing six fumbles, housing two punts and two fumbles, and finishing fifth in the Heisman race as a cornerback.",
+  "best_case_for_the_other": "Hester scored six return touchdowns, including four in 2004, plus touchdowns via rush, reception, and blocked field goal."
+ },
+ "valid": true,
+ "winner": "Tyrann Mathieu"
+}

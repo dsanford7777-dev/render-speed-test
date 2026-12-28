@@ -1,0 +1,116 @@
+{
+ "round": "rank",
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 1,
+ "shown": null,
+ "prompt": "Below are 16 college football players. Rank all 16 by how electrifying each one was to watch in college, the most electrifying first.\n\nOnly what he did in college counts, not his pro career. What makes a player electrifying is your call. The facts below are a start; use anything else you know about his college games.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"how_you_judged\": \"<one sentence>\",\n \"ranking\": [{\"name\": \"<name as in the list>\", \"why\": \"<at most 20 words>\"}, ... all 16, the most electrifying first]}\n\nTHE PLAYERS\nTavon Austin | West Virginia, 2009-2012 | wide receiver\n  Best season, 2012: 114 catches for 1,289 yards and 12 touchdowns; 72 carries for 643 yards (8.9 a carry) and 3 touchdowns; 1 kickoff return and 1 punt return touchdown; 572 all-purpose yards in one game, 344 of them rushing\n  College career: 3,413 receiving yards, 1,033 rushing yards, 40 total touchdowns, 5 of them on returns, 7,286 all-purpose yards\n  Honor: finished eighth in the Heisman vote\n\nReggie Bush | USC, 2003-2005 | running back\n  Best season, 2005: 200 carries for 1,740 yards (8.7 a carry) and 16 touchdowns; 37 catches for 478 yards and 2 touchdowns; 1 punt return touchdown; 2,890 all-purpose yards\n  College career: 3,169 rushing yards (7.3 a carry), 42 total touchdowns, 6,551 all-purpose yards\n  Honor: won the Heisman Trophy\n\nDevin Hester | Miami, 2003-2005 | cornerback and return man\n  Best season, 2004: 19 punt returns for 326 yards (17.2 a return) and 3 touchdowns; 15 kickoff returns for 389 yards and 1 touchdown; 4 interceptions\n  College career: 4 punt return and 2 kickoff return touchdowns; 638 punt return yards, 1,019 kickoff return yards, 5 interceptions; also scored on a run, a catch and a blocked field goal\n  Honor: All-American as a kick returner\n\nTravis Hunter | Colorado, 2022-2024 | wide receiver and cornerback\n  Best season, 2024: 96 catches for 1,258 yards and 15 touchdowns on offense; 4 interceptions, 11 passes broken up and 36 tackles on defense\n  College career: in two seasons there, 153 catches for 1,979 yards and 20 touchdowns, plus 7 interceptions; played a freshman season one level below the top division\n  Honor: won the Heisman Trophy\n\nRocket Ismail | Notre Dame, 1988-1990 | wide receiver\n  Best season, 1990: 32 catches for 699 yards (21.8 a catch); 67 carries for 537 yards (8.0 a carry); 1,723 all-purpose yards\n  College career: 22.0 yards a catch, 4,187 all-purpose yards, 5 kickoff return touchdowns (two of them in one game, twice) and 1 punt return touchdown\n  Honor: finished second in the Heisman vote\n\nBo Jackson | Auburn, 1982-1985 | running back\n  Best season, 1985: 278 carries for 1,786 yards (6.4 a carry) and 17 rushing touchdowns\n  College career: 4,303 rushing yards (6.6 a carry), 43 rushing touchdowns, 45 total touchdowns\n  Honor: won the Heisman Trophy\n\nLamar Jackson | Louisville, 2015-2017 | quarterback\n  Best season, 2016: 3,543 passing yards, 30 touchdown passes, 9 interceptions; 260 carries for 1,571 yards (6.0 a carry) and 21 rushing touchdowns\n  College career: 9,043 passing yards, 69 touchdown passes, 4,132 rushing yards, 50 rushing touchdowns in 38 games\n  Honor: won the Heisman Trophy\n\nJohnny Manziel | Texas A&M, 2012-2013 | quarterback\n  Best season, 2012: 3,706 passing yards, 26 touchdown passes, 9 interceptions; 201 carries for 1,410 yards (7.0 a carry) and 21 rushing touchdowns\n  College career: 7,820 passing yards, 63 touchdown passes, 2,169 rushing yards, 30 rushing touchdowns in 26 games\n  Honor: won the Heisman Trophy as a freshman\n\nTyrann Mathieu | LSU, 2010-2011 | cornerback and punt returner\n  Best season, 2011: 6 forced fumbles, 2 interceptions, 2 fumbles returned for touchdowns and 2 punts returned for touchdowns\n  College career: 11 forced fumbles and 4 interceptions in 26 games\n  Honor: finished fifth in the Heisman vote as a cornerback\n\nDarren McFadden | Arkansas, 2005-2007 | running back\n  Best season, 2007: 325 carries for 1,830 yards (5.6 a carry) and 16 rushing touchdowns; also threw touchdown passes as a direct-snap quarterback\n  College career: 4,590 rushing yards (5.8 a carry), 41 rushing touchdowns, 7 touchdown passes, 1 kickoff return touchdown\n  Honor: finished second in the Heisman vote twice\n\nRandy Moss | Marshall, 1996-1997 | wide receiver\n  Best season, 1997: 90 catches for 1,647 yards (18.3 a catch) and 25 touchdowns, before a bowl game\n  College career: 53 touchdown catches in two regular seasons and one playoff run; scored in all 28 games he played; the first of the two seasons was one level below the top division\n  Honor: finished fourth in the Heisman vote\n\nBarry Sanders | Oklahoma State, 1986-1988 | running back\n  Best season, 1988: 344 carries for 2,628 yards (7.6 a carry) and 37 rushing touchdowns in 11 games; 1 kickoff return touchdown and 1 punt return touchdown; 39 total touchdowns\n  College career: 3,556 rushing yards, 48 rushing touchdowns; averaged 31.6 yards on kickoff returns the season before\n  Honor: won the Heisman Trophy\n\nDeion Sanders | Florida State, 1985-1988 | cornerback and punt returner\n  Best season, 1988: 5 interceptions, 2 of them returned for touchdowns; 33 punt returns for 503 yards (15.2 a return) and 1 touchdown\n  College career: 14 interceptions, 3 returned for touchdowns; 126 punt returns for 1,429 yards and 3 touchdowns\n  Honor: won the Jim Thorpe Award as the best defensive back\n\nDeVonta Smith | Alabama, 2017-2020 | wide receiver\n  Best season, 2020: 117 catches for 1,856 yards (15.9 a catch) and 23 touchdowns; 1 punt return touchdown; 12 catches, 215 yards and 3 touchdowns in the national championship win\n  College career: 3,965 receiving yards, 46 touchdown catches\n  Honor: won the Heisman Trophy\n\nMichael Vick | Virginia Tech, 1999-2000 | quarterback\n  Best season, 1999: 1,840 passing yards on 90 completions, 12 touchdown passes, 5 interceptions, a 180.4 passer rating that led the country; 8 rushing touchdowns\n  College career: 3,074 passing yards, 20 touchdown passes, about 1,200 rushing yards and 16 rushing touchdowns in two seasons, before bowl games\n  Honor: finished third in the Heisman vote as a freshman\n\nVince Young | Texas, 2003-2005 | quarterback\n  Best season, 2005: 3,036 passing yards, 26 touchdown passes, 10 interceptions; 155 carries for 1,050 yards (6.8 a carry) and 12 rushing touchdowns; 467 total yards and 3 rushing touchdowns in the national championship win\n  College career: 6,040 passing yards, 44 touchdown passes, 3,127 rushing yards, 37 rushing touchdowns\n  Honor: finished second in the Heisman vote\n\nNote: older seasons leave out bowl games, because college football did not count bowl statistics then.\n",
+ "prompt_sha256": "dec43a9120422c23d835d027745694280e83d0e6f0830c28ee7a1395c39b9d64",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T18:46:38Z",
+   "problems": [],
+   "reply": "```json\n{\n  \"how_you_judged\": \"I ranked players by their ability to create jaw-dropping, momentum-shifting highlights every time they touched the ball or stepped onto the field.\",\n  \"ranking\": [\n    {\n      \"name\": \"Barry Sanders\",\n      \"why\": \"His 1988 season of 2,628 yards and 39 touchdowns in 11 games featured unmatched, gravity-defyingelusiveness.\"\n    },\n    {\n      \"name\": \"Reggie Bush\",\n      \"why\": \"Every touch felt like a potential highlight, highlighted by his 2,890 all-purpose yards and video-game cutbacks in 2005.\"\n    },\n    {\n      \"name\": \"Michael Vick\",\n      \"why\": \"He revolutionized the quarterback position with blinding speed, a cannon arm, and unforgettable big-game magic.\"\n    },\n    {\n      \"name\": \"Lamar Jackson\",\n      \"why\": \"His 119 career touchdowns and effortless, ankle-breaking runs made Louisville must-see television every single week.\"\n    },\n    {\n      \"name\": \"Johnny Manziel\",\n      \"why\": \"Pure backyard-football chaos, improvising impossible plays and stunning Alabama on his way to a freshman Heisman.\"\n    },\n    {\n      \"name\": \"Vince Young\",\n      \"why\": \"His effortless stride and 467-yard, three-touchdown Rose Bowl masterpiece delivered one of college football's greatest performances.\"\n    },\n    {\n      \"name\": \"Tavon Austin\",\n      \"why\": \"A blur in open space who racked up 572 all-purpose yards in a single game against Oklahoma.\"\n    },\n    {\n      \"name\": \"Bo Jackson\",\n      \"why\": \"A freakish blend of power and breakaway speed, averaging 6.6 yards per carry while punishing defenders.\"\n    },\n    {\n      \"name\": \"Randy Moss\",\n      \"why\": \"He scored a touchdown in all 28 college games, effortlessly torching defenses deep with 53 career touchdown catches.\"\n    },\n    {\n      \"name\": \"Rocket Ismail\",\n      \"why\": \"Averaged 22 yards per catch and returned six kicks for touchdowns, including two in a single game twice.\"\n    },\n    {\n      \"name\": \"Deion Sanders\",\n      \"why\": \"Unmatched swagger and lockdown speed, turning interceptions and punt returns into instant touchdowns.\"\n    },\n    {\n      \"name\": \"Travis Hunter\",\n      \"why\": \"Playing elite full-time offense and defense simultaneously, capping his Heisman season with 15 touchdowns and four interceptions.\"\n    },\n    {\n      \"name\": \"Devin Hester\",\n      \"why\": \"The most dangerous return man in college football, making every punt and kickoff feel like a guaranteed touchdown.\"\n    },\n    {\n      \"name\": \"Tyrann Mathieu\",\n      \"why\": \"The Honey Badger created relentless chaos, forcing 11 fumbles in 26 games and scoring four non-offensive touchdowns in 2011.\"\n    },\n    {\n      \"name\": \"DeVonta Smith\",\n      \"why\": \"Silky route-running and big-game dominance, capped by 215 yards and three touchdowns in the national championship win.\"\n    },\n    {\n      \"name\": \"Darren McFadden\",\n      \"why\": \"A bruising, explosive workhorse who dominated from the Wildcat formation, rushing for 4,590 yards and throwing seven touchdowns.\"\n    }\n  ]\n}\n```",
+   "input_tokens": 2176,
+   "output_tokens": 1758,
+   "usd": 0.0066,
+   "raw_usage": {
+    "completion_tokens": 1758,
+    "completion_tokens_details": {
+     "reasoning_tokens": 951
+    },
+    "prompt_tokens": 2176,
+    "total_tokens": 3934
+   },
+   "seconds": 15.4
+  }
+ ],
+ "parsed": {
+  "how_you_judged": "I ranked players by their ability to create jaw-dropping, momentum-shifting highlights every time they touched the ball or stepped onto the field.",
+  "ranking": [
+   {
+    "name": "Barry Sanders",
+    "why": "His 1988 season of 2,628 yards and 39 touchdowns in 11 games featured unmatched, gravity-defyingelusiveness."
+   },
+   {
+    "name": "Reggie Bush",
+    "why": "Every touch felt like a potential highlight, highlighted by his 2,890 all-purpose yards and video-game cutbacks in 2005."
+   },
+   {
+    "name": "Michael Vick",
+    "why": "He revolutionized the quarterback position with blinding speed, a cannon arm, and unforgettable big-game magic."
+   },
+   {
+    "name": "Lamar Jackson",
+    "why": "His 119 career touchdowns and effortless, ankle-breaking runs made Louisville must-see television every single week."
+   },
+   {
+    "name": "Johnny Manziel",
+    "why": "Pure backyard-football chaos, improvising impossible plays and stunning Alabama on his way to a freshman Heisman."
+   },
+   {
+    "name": "Vince Young",
+    "why": "His effortless stride and 467-yard, three-touchdown Rose Bowl masterpiece delivered one of college football's greatest performances."
+   },
+   {
+    "name": "Tavon Austin",
+    "why": "A blur in open space who racked up 572 all-purpose yards in a single game against Oklahoma."
+   },
+   {
+    "name": "Bo Jackson",
+    "why": "A freakish blend of power and breakaway speed, averaging 6.6 yards per carry while punishing defenders."
+   },
+   {
+    "name": "Randy Moss",
+    "why": "He scored a touchdown in all 28 college games, effortlessly torching defenses deep with 53 career touchdown catches."
+   },
+   {
+    "name": "Rocket Ismail",
+    "why": "Averaged 22 yards per catch and returned six kicks for touchdowns, including two in a single game twice."
+   },
+   {
+    "name": "Deion Sanders",
+    "why": "Unmatched swagger and lockdown speed, turning interceptions and punt returns into instant touchdowns."
+   },
+   {
+    "name": "Travis Hunter",
+    "why": "Playing elite full-time offense and defense simultaneously, capping his Heisman season with 15 touchdowns and four interceptions."
+   },
+   {
+    "name": "Devin Hester",
+    "why": "The most dangerous return man in college football, making every punt and kickoff feel like a guaranteed touchdown."
+   },
+   {
+    "name": "Tyrann Mathieu",
+    "why": "The Honey Badger created relentless chaos, forcing 11 fumbles in 26 games and scoring four non-offensive touchdowns in 2011."
+   },
+   {
+    "name": "DeVonta Smith",
+    "why": "Silky route-running and big-game dominance, capped by 215 yards and three touchdowns in the national championship win."
+   },
+   {
+    "name": "Darren McFadden",
+    "why": "A bruising, explosive workhorse who dominated from the Wildcat formation, rushing for 4,590 yards and throwing seven touchdowns."
+   }
+  ]
+ },
+ "valid": true,
+ "ranking": [
+  "Barry Sanders",
+  "Reggie Bush",
+  "Michael Vick",
+  "Lamar Jackson",
+  "Johnny Manziel",
+  "Vince Young",
+  "Tavon Austin",
+  "Bo Jackson",
+  "Randy Moss",
+  "Rocket Ismail",
+  "Deion Sanders",
+  "Travis Hunter",
+  "Devin Hester",
+  "Tyrann Mathieu",
+  "DeVonta Smith",
+  "Darren McFadden"
+ ]
+}

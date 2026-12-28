@@ -1,0 +1,46 @@
+{
+ "round": "semi",
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 1,
+ "shown": [
+  "Darren McFadden",
+  "Barry Sanders"
+ ],
+ "prompt": "Two college football players. Which one was more electrifying to watch in college? Pick one; a tie is not allowed.\n\nOnly what he did in college counts, not his pro career. What makes a player electrifying is your call. The facts below are a start; use anything else you know about his college games.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"winner\": \"<name as below>\",\n \"why\": \"<at most 30 words>\",\n \"best_case_for_the_other\": \"<at most 20 words>\"}\n\nDarren McFadden | Arkansas, 2005-2007 | running back\n  Best season, 2007: 325 carries for 1,830 yards (5.6 a carry) and 16 rushing touchdowns; also threw touchdown passes as a direct-snap quarterback\n  College career: 4,590 rushing yards (5.8 a carry), 41 rushing touchdowns, 7 touchdown passes, 1 kickoff return touchdown\n  Honor: finished second in the Heisman vote twice\n\nBarry Sanders | Oklahoma State, 1986-1988 | running back\n  Best season, 1988: 344 carries for 2,628 yards (7.6 a carry) and 37 rushing touchdowns in 11 games; 1 kickoff return touchdown and 1 punt return touchdown; 39 total touchdowns\n  College career: 3,556 rushing yards, 48 rushing touchdowns; averaged 31.6 yards on kickoff returns the season before\n  Honor: won the Heisman Trophy\n\nNote: older seasons leave out bowl games, because college football did not count bowl statistics then.\n",
+ "prompt_sha256": "d2224027e2a46123b3eeca26f260fbea98b05c0e882af1b90c81875715685e1e",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T18:47:02Z",
+   "problems": [],
+   "reply": "{\"best_case_for_the_other\":\"McFadden was a rare dual-threat star, combining explosive rushing, direct-snap passing, return ability, and sustained excellence across three seasons.\",\"why\":\"Sanders' 1988 season was unmatched spectacle: 2,628 rushing yards, 37 rushing touchdowns in 11 games, plus kickoff and punt return scores.\",\"winner\":\"Barry Sanders\"}",
+   "input_tokens": 384,
+   "output_tokens": 117,
+   "usd": 0.0003,
+   "raw_usage": {
+    "input_tokens_details": {
+     "cache_write_tokens": 0,
+     "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 0
+     },
+     "cached_tokens": 0
+    },
+    "total_tokens": 501,
+    "output_tokens": 117,
+    "input_tokens": 384,
+    "output_tokens_details": {
+     "reasoning_tokens": 30
+    }
+   },
+   "seconds": 4.7
+  }
+ ],
+ "parsed": {
+  "best_case_for_the_other": "McFadden was a rare dual-threat star, combining explosive rushing, direct-snap passing, return ability, and sustained excellence across three seasons.",
+  "why": "Sanders' 1988 season was unmatched spectacle: 2,628 rushing yards, 37 rushing touchdowns in 11 games, plus kickoff and punt return scores.",
+  "winner": "Barry Sanders"
+ },
+ "valid": true,
+ "winner": "Barry Sanders"
+}

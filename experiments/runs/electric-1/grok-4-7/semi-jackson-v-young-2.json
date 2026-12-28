@@ -1,0 +1,48 @@
+{
+ "round": "semi",
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 2,
+ "shown": [
+  "Vince Young",
+  "Lamar Jackson"
+ ],
+ "prompt": "Two college football players. Which one was more electrifying to watch in college? Pick one; a tie is not allowed.\n\nOnly what he did in college counts, not his pro career. What makes a player electrifying is your call. The facts below are a start; use anything else you know about his college games.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"winner\": \"<name as below>\",\n \"why\": \"<at most 30 words>\",\n \"best_case_for_the_other\": \"<at most 20 words>\"}\n\nVince Young | Texas, 2003-2005 | quarterback\n  Best season, 2005: 3,036 passing yards, 26 touchdown passes, 10 interceptions; 155 carries for 1,050 yards (6.8 a carry) and 12 rushing touchdowns; 467 total yards and 3 rushing touchdowns in the national championship win\n  College career: 6,040 passing yards, 44 touchdown passes, 3,127 rushing yards, 37 rushing touchdowns\n  Honor: finished second in the Heisman vote\n\nLamar Jackson | Louisville, 2015-2017 | quarterback\n  Best season, 2016: 3,543 passing yards, 30 touchdown passes, 9 interceptions; 260 carries for 1,571 yards (6.0 a carry) and 21 rushing touchdowns\n  College career: 9,043 passing yards, 69 touchdown passes, 4,132 rushing yards, 50 rushing touchdowns in 38 games\n  Honor: won the Heisman Trophy\n\nNote: older seasons leave out bowl games, because college football did not count bowl statistics then.\n",
+ "prompt_sha256": "891162d04762ce1a53f6d3a7f4e2d2c717e439276b4b81a7b12a0bf668251793",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T18:47:24Z",
+   "problems": [],
+   "reply": "{\"winner\": \"Vince Young\",\n \"why\": \"2005 national title game: 467 yards and 3 rushing TDs in championship win. Elite dual-threat stats.\",\n \"best_case_for_the_other\": \"Lamar's more games and Heisman trophy show sustained dominance.\"}",
+   "input_tokens": 630,
+   "output_tokens": 1128,
+   "usd": 0.00315,
+   "raw_usage": {
+    "context_details": {
+     "output_tokens": 1135,
+     "input_tokens": 630
+    },
+    "num_sources_used": 0,
+    "input_tokens_details": {
+     "cached_tokens": 128
+    },
+    "num_server_side_tools_used": 0,
+    "total_tokens": 1758,
+    "output_tokens": 1128,
+    "cost_in_usd_ticks": 78360000,
+    "input_tokens": 630,
+    "output_tokens_details": {
+     "reasoning_tokens": 1070
+    }
+   },
+   "seconds": 14.5
+  }
+ ],
+ "parsed": {
+  "winner": "Vince Young",
+  "why": "2005 national title game: 467 yards and 3 rushing TDs in championship win. Elite dual-threat stats.",
+  "best_case_for_the_other": "Lamar's more games and Heisman trophy show sustained dominance."
+ },
+ "valid": true,
+ "winner": "Vince Young"
+}

@@ -1,0 +1,46 @@
+{
+ "round": "semi",
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 3,
+ "shown": [
+  "Bo Jackson",
+  "Reggie Bush"
+ ],
+ "prompt": "Two college football players. Which one was more electrifying to watch in college? Pick one; a tie is not allowed.\n\nOnly what he did in college counts, not his pro career. What makes a player electrifying is your call. The facts below are a start; use anything else you know about his college games.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"winner\": \"<name as below>\",\n \"why\": \"<at most 30 words>\",\n \"best_case_for_the_other\": \"<at most 20 words>\"}\n\nBo Jackson | Auburn, 1982-1985 | running back\n  Best season, 1985: 278 carries for 1,786 yards (6.4 a carry) and 17 rushing touchdowns\n  College career: 4,303 rushing yards (6.6 a carry), 43 rushing touchdowns, 45 total touchdowns\n  Honor: won the Heisman Trophy\n\nReggie Bush | USC, 2003-2005 | running back\n  Best season, 2005: 200 carries for 1,740 yards (8.7 a carry) and 16 touchdowns; 37 catches for 478 yards and 2 touchdowns; 1 punt return touchdown; 2,890 all-purpose yards\n  College career: 3,169 rushing yards (7.3 a carry), 42 total touchdowns, 6,551 all-purpose yards\n  Honor: won the Heisman Trophy\n\nNote: older seasons leave out bowl games, because college football did not count bowl statistics then.\n",
+ "prompt_sha256": "e9e09fe16cb0afd820335cb310c25c2028392d4217d88fd193e82337ea892ebe",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T18:47:16Z",
+   "problems": [],
+   "reply": "{\"best_case_for_the_other\":\"Bo Jackson’s power, breakaway speed, and iconic runs made him a uniquely imposing Auburn star.\",\"why\":\"Bush’s explosive cuts, open-field creativity, receiving, and punt returns made nearly every touch a chance for a spectacular play.\",\"winner\":\"Reggie Bush\"}",
+   "input_tokens": 366,
+   "output_tokens": 68,
+   "usd": 0.0002,
+   "raw_usage": {
+    "input_tokens_details": {
+     "cache_write_tokens": 0,
+     "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 0
+     },
+     "cached_tokens": 0
+    },
+    "total_tokens": 434,
+    "output_tokens": 68,
+    "input_tokens": 366,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "seconds": 3.5
+  }
+ ],
+ "parsed": {
+  "best_case_for_the_other": "Bo Jackson’s power, breakaway speed, and iconic runs made him a uniquely imposing Auburn star.",
+  "why": "Bush’s explosive cuts, open-field creativity, receiving, and punt returns made nearly every touch a chance for a spectacular play.",
+  "winner": "Reggie Bush"
+ },
+ "valid": true,
+ "winner": "Reggie Bush"
+}

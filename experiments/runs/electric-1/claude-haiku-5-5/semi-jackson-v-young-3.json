@@ -1,0 +1,46 @@
+{
+ "round": "semi",
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 3,
+ "shown": [
+  "Lamar Jackson",
+  "Vince Young"
+ ],
+ "prompt": "Two college football players. Which one was more electrifying to watch in college? Pick one; a tie is not allowed.\n\nOnly what he did in college counts, not his pro career. What makes a player electrifying is your call. The facts below are a start; use anything else you know about his college games.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"winner\": \"<name as below>\",\n \"why\": \"<at most 30 words>\",\n \"best_case_for_the_other\": \"<at most 20 words>\"}\n\nLamar Jackson | Louisville, 2015-2017 | quarterback\n  Best season, 2016: 3,543 passing yards, 30 touchdown passes, 9 interceptions; 260 carries for 1,571 yards (6.0 a carry) and 21 rushing touchdowns\n  College career: 9,043 passing yards, 69 touchdown passes, 4,132 rushing yards, 50 rushing touchdowns in 38 games\n  Honor: won the Heisman Trophy\n\nVince Young | Texas, 2003-2005 | quarterback\n  Best season, 2005: 3,036 passing yards, 26 touchdown passes, 10 interceptions; 155 carries for 1,050 yards (6.8 a carry) and 12 rushing touchdowns; 467 total yards and 3 rushing touchdowns in the national championship win\n  College career: 6,040 passing yards, 44 touchdown passes, 3,127 rushing yards, 37 rushing touchdowns\n  Honor: finished second in the Heisman vote\n\nNote: older seasons leave out bowl games, because college football did not count bowl statistics then.\n",
+ "prompt_sha256": "929be68f0317aa830599bd86637c712713005c348340108fa51a5e4f2a8029c8",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T18:47:27Z",
+   "problems": [],
+   "reply": "{\"winner\": \"Vince Young\", \"why\": \"Rose Bowl vs. USC: 467 total yards, three rushing touchdowns, and a game-winning fourth-down scramble in the final seconds. Averaged 6.8 yards per carry.\", \"best_case_for_the_other\": \"Jackson's 2016 Heisman season: 3,543 passing yards, 30 touchdown passes, and 21 rushing scores, all as a dual-threat quarterback.\"}",
+   "input_tokens": 548,
+   "output_tokens": 1018,
+   "usd": 0.00056,
+   "raw_usage": {
+    "input_tokens": 548,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1018,
+    "output_tokens_details": {
+     "thinking_tokens": 862
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "seconds": 4.8
+  }
+ ],
+ "parsed": {
+  "winner": "Vince Young",
+  "why": "Rose Bowl vs. USC: 467 total yards, three rushing touchdowns, and a game-winning fourth-down scramble in the final seconds. Averaged 6.8 yards per carry.",
+  "best_case_for_the_other": "Jackson's 2016 Heisman season: 3,543 passing yards, 30 touchdown passes, and 21 rushing scores, all as a dual-threat quarterback."
+ },
+ "valid": true,
+ "winner": "Vince Young"
+}
