@@ -82,6 +82,8 @@ bowls added and with the names shown (see dominant.py and README-dominant.md).
 "takeover" (folder takeover-2026): the AI takeover, every model against every model (see ../takeover.py and README-takeover.md).
 "qbtiers" (folder qb-26): sort 26 quarterbacks into tiers, then again when championships do not count (see qbtiers.py and
 README-qbtiers.md).
+"heisrob" (folder heisman-robbed): vote again in eight Heisman races, before and after the bowl games (see heisrob.py and
+README-heisrob.md).
 
 And "bowls" (folder bowls-2026): pick the winner of each of the 36 bowl games from both teams' season results;
 the picks are saved to be scored as the games are played (see bowls.py, bowls_score.py and README-bowls.md).
@@ -148,7 +150,7 @@ SCHEMA_SEC = {"type": "object", "additionalProperties": False, "required": SCHEM
 SCHEMA_FULL = {"type": "object", "additionalProperties": False, "required": SCHEMA_NR["required"] + ["stats_effect", "history_effect", "awards_effect"],
                "properties": {**SCHEMA_NR["properties"], "stats_effect": {"type": "string"}, "history_effect": {"type": "string"}, "awards_effect": {"type": "string"}}}
 NR_FORMATS = {"cfp12nr": "prompt-norank.md", "cfp12sec": "prompt-secbias.md", "cfp12blind": "prompt-blind.md"}
-FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp12easy", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks", "cfpswapin", "cfprepicks", "dream", "bowls", "fiesta", "crossing", "mascots", "alltime", "dominant", "uniforms", "qbtiers", "relegation", "takeover", "street", "zombies", "virus")
+FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp12easy", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks", "cfpswapin", "cfprepicks", "dream", "bowls", "fiesta", "crossing", "mascots", "alltime", "dominant", "uniforms", "qbtiers", "relegation", "takeover", "street", "zombies", "virus", "heisrob")
 
 
 SCHEMA24 = {"type": "object", "additionalProperties": False,
@@ -582,6 +584,10 @@ def main():
         sys.path.insert(0, HERE)
         import qbtiers
         return qbtiers.run(a, sys.modules[__name__])
+    if a.format == "heisrob":
+        sys.path.insert(0, HERE)
+        import heisrob
+        return heisrob.run(a, sys.modules[__name__])
     if a.format == "dominant":
         sys.path.insert(0, HERE)
         import dominant
