@@ -60,11 +60,9 @@ def load(folder):
 
 
 def lettered(offers, n=1):
-    """{letter: offer}. Try 1 has the post's order; later tries are shuffled, the same shuffle for every AI and every round."""
-    offers = list(offers)
-    if n > 1:
-        random.Random(f"offer order {n}").shuffle(offers)
-    return dict(zip(LETTERS, offers))
+    """{letter: offer}. Try 1 has the post's order; each later try moves every offer up one letter, so none keeps its letter."""
+    k = (n - 1) % 4
+    return dict(zip(LETTERS, offers[k:] + offers[:k]))
 
 
 def message(offers, kind, n):
