@@ -107,6 +107,7 @@ export class StarWorld {
     CHAR.uBodyGrad.value = L.bodyGrad; CHAR.uSideTint.value.set(...L.sideTint); CHAR.uLamp.value.x = 1;
     untone(L.fog, this.fog.color); this.fog.near = L.fogNear; this.fog.far = L.fogFar; scene.fog = this.fog; scene.background = this.bg.set("#1a1620");
     for (const [k, g] of Object.entries(this.env.sets)) g.visible = k === st.set;
+    this.env.morning.visible = light === "dawn";
     for (const l of this.props.values()) for (const g of l) g.visible = false;
     { const used: Record<string, number> = {};
       for (const q of st.props ?? []) { const n = used[q.kind] ?? 0; used[q.kind] = n + 1;
