@@ -81,6 +81,11 @@ if os.path.isfile(os.path.join(folder, "legends.csv")):     # the greatest coach
     import greatcoach
     greatcoach.write_pack(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "offers.json")):     # the signing offer episode: its questions are printed by offer.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import offer
+    offer.write_pack(folder)
+    sys.exit(0)
 if os.path.isfile(os.path.join(folder, "electrifying.csv")):     # the most electrifying player bracket: its table is printed by electric.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import electric
