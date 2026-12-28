@@ -51,6 +51,11 @@ if os.path.isfile(os.path.join(folder, "virus.json")):       # the virus town: i
     import virus
     virus.write_pack(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "island.json")):      # four systems on one island: the rules are printed by island.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import island
+    island.write_pack(folder)
+    sys.exit(0)
 if os.path.isfile(os.path.join(folder, "relegation.json")):  # NFL relegation: its questions are printed by relegation.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import relegation
