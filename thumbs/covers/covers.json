@@ -1133,5 +1133,12 @@
     "kicker": "4 AIs · 21 BOWL GAMES",
     "lines": [["AI BOWL PICKS", "w"], ["LEADERBOARD", "y"]],
     "strip": "GROK IS IN LAST PLACE"
+  },
+  "GreatCoach": {
+    "theme": "football",
+    "kicker": "4 AIs · 16 COACHES",
+    "lines": [["GREATEST", "w"], ["COACH EVER", "y"]],
+    "zoom": 1.05,
+    "strip": "THE BEST BUILDER CAME LAST"
   }
 }

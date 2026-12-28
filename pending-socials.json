@@ -572,5 +572,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "SUgAW3FfCnk",
+    "release": "GreatCoach-20261228-1916",
+    "asset": "GreatCoach.mp4",
+    "publishAt": "2027-01-20T16:00:00Z",
+    "title": "4 AIs Ranked the Greatest College Football Coaches. The Best Builder Came Last #ai #cfb #shorts",
+    "caption": "4 AIs Ranked the Greatest College Football Coaches. The Best Builder Came Last #ai #cfb\n\nFour AI models ranked 16 of the greatest college football coaches. Then we showed them how much each school was winning before he got there. Nick Saban stayed first. Bill Snyder, with the biggest turnaround on the list, stayed last.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]

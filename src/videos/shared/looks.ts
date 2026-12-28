@@ -24,7 +24,9 @@ export type Look = {
   face?: "moustache" | "goatee" | "beard"; faceCol?: keyof typeof HAIR_COL;
   glasses?: boolean; build?: "stout";
   /** what he is usually seen in on the sideline: a team cap, a visor, or bare-headed */
-  wears?: "cap" | "visor" | "none";
+  wears?: "cap" | "visor" | "none" | "felt";
+  /** wears "felt": the color of a plain brimmed felt hat (no pattern, no team mark) */
+  felt?: string;
 };
 const DEFAULT_LOOK: Look = { skin: "fair", hair: "short", hairCol: "brown", wears: "cap" };
 
@@ -34,9 +36,10 @@ const contrast = (a: string, b: string) => { const x = lum(a), y = lum(b); retur
 const trim = (t: TeamKit) => (contrast(t.col, t.alt) >= 1.8 ? t.alt : t.fg);
 
 /** the head: hair or no hair, what is worn on it, the face */
-const head = (lk: Look, t: TeamKit, hat: "cap" | "visor" | "none"): Partial<Outfit> => {
+const head = (lk: Look, t: TeamKit, hat: "cap" | "visor" | "none" | "felt"): Partial<Outfit> => {
   const hair = HAIR_COL[lk.hairCol], fc = HAIR_COL[lk.faceCol ?? lk.hairCol], o: Partial<Outfit> = { skin: SKIN_TONE[lk.skin], hair, noDrop: true };
   if (hat === "cap") { o.hat = "cap"; o.cap = t.col; o.capMark = t.letters; o.markCol = t.fg; o.browLow = true; }
+  else if (hat === "felt") { o.hat = "fedora"; o.cap = lk.felt ?? "#8d8a86"; o.browLow = true; }
   else if (hat === "visor" && lk.hair !== "bald" && lk.hair !== "balding") { o.hat = "sunvisor"; o.cap = lum(t.col) > 0.6 ? t.col : "#f6f3ec"; o.browLow = true; o.noParting = true; }
   else if (lk.hair === "bald") o.hat = null;
   else if (lk.hair === "balding") o.hat = "balding";
