@@ -105,6 +105,12 @@ import { MascotCfb, MASCOTCFB_FRAMES } from "./videos/mascotcfb/MascotCfb";
 import { AllTime, ALLTIME_FRAMES } from "./videos/alltime/AllTime";
 import { QbTiers, QBTIERS_FRAMES } from "./videos/qbtiers/QbTiers";
 import { DreamOff, DREAMOFF_FRAMES } from "./videos/dreamoff/DreamOff";
+import { ElecRb, ELECRB_FRAMES } from "./videos/elecrb/ElecRb";
+import { ElecQb, ELECQB_FRAMES } from "./videos/elecqb/ElecQb";
+import { ElecWr, ELECWR_FRAMES } from "./videos/elecwr/ElecWr";
+import { ElecDb, ELECDB_FRAMES } from "./videos/elecdb/ElecDb";
+import { ElecFour, ELECFOUR_FRAMES } from "./videos/elecfour/ElecFour";
+import { ElecLong, ELECLONG_FRAMES } from "./videos/eleclong/ElecLong";
 import { HeisRob, HEISROB_FRAMES } from "./videos/heisrob/HeisRob";
 import { GreatCoach, GREATCOACH_FRAMES } from "./videos/greatcoach/GreatCoach";
 import { GreatLong, GREATLONG_FRAMES } from "./videos/greatlong/GreatLong";
@@ -267,6 +273,12 @@ const MascotCfbPadded = padded(MascotCfb);
 const AllTimePadded = padded(AllTime);
 const QbTiersPadded = padded(QbTiers);
 const DreamOffPadded = padded(DreamOff);
+const ElecRbPadded = padded(ElecRb);
+const ElecQbPadded = padded(ElecQb);
+const ElecWrPadded = padded(ElecWr);
+const ElecDbPadded = padded(ElecDb);
+const ElecFourPadded = padded(ElecFour);
+const ElecLongPadded = padded(ElecLong);
 const HeisRobPadded = padded(HeisRob);
 const GreatCoachPadded = padded(GreatCoach);
 const GreatLongPadded = padded(GreatLong);
@@ -514,6 +526,12 @@ export const Root: React.FC = () => (<>
   <Composition id="AllTime" component={AllTime} durationInFrames={ALLTIME_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="QbTiers" component={QbTiers} durationInFrames={QBTIERS_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="DreamOff" component={DreamOff} durationInFrames={DREAMOFF_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ElecRb" component={ElecRb} durationInFrames={ELECRB_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ElecQb" component={ElecQb} durationInFrames={ELECQB_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ElecWr" component={ElecWr} durationInFrames={ELECWR_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ElecDb" component={ElecDb} durationInFrames={ELECDB_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ElecFour" component={ElecFour} durationInFrames={ELECFOUR_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ElecLong" component={ElecLong} durationInFrames={ELECLONG_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="HeisRob" component={HeisRob} durationInFrames={HEISROB_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="GreatCoach" component={GreatCoach} durationInFrames={GREATCOACH_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="GreatLong" component={GreatLong} durationInFrames={GREATLONG_FRAMES} fps={30} width={1920} height={1080} />
@@ -524,6 +542,12 @@ export const Root: React.FC = () => (<>
   <Composition id="AllTimePadded" component={AllTimePadded} durationInFrames={ALLTIME_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="QbTiersPadded" component={QbTiersPadded} durationInFrames={QBTIERS_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="DreamOffPadded" component={DreamOffPadded} durationInFrames={DREAMOFF_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="ElecRbPadded" component={ElecRbPadded} durationInFrames={ELECRB_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="ElecQbPadded" component={ElecQbPadded} durationInFrames={ELECQB_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="ElecWrPadded" component={ElecWrPadded} durationInFrames={ELECWR_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="ElecDbPadded" component={ElecDbPadded} durationInFrames={ELECDB_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="ElecFourPadded" component={ElecFourPadded} durationInFrames={ELECFOUR_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="ElecLongPadded" component={ElecLongPadded} durationInFrames={ELECLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="HeisRobPadded" component={HeisRobPadded} durationInFrames={HEISROB_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="GreatCoachPadded" component={GreatCoachPadded} durationInFrames={GREATCOACH_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="GreatLongPadded" component={GreatLongPadded} durationInFrames={GREATLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />

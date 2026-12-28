@@ -222,5 +222,40 @@
     "release": "HeisRob-20261228-1941",
     "publishAt": "2027-01-18T16:00:00Z",
     "comment": "Who was robbed the most: Young, Suh or Manning?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "PyEINVex-A0",
+    "release": "ElecRb-20261228-2009",
+    "publishAt": "2027-01-17T16:00:00Z",
+    "comment": "Bush or Barry in college: who would you rather watch?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "YhzOOe9nu_A",
+    "release": "ElecQb-20261228-2010",
+    "publishAt": "2027-01-19T16:00:00Z",
+    "comment": "How does Vick get 0 votes? Who's your QB here?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "-lwRJEyM6mY",
+    "release": "ElecWr-20261228-2030",
+    "publishAt": "2027-01-21T16:00:00Z",
+    "comment": "A touchdown every week, or 572 yards in one night?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "XkFWezxIC20",
+    "release": "ElecDb-20261228-2048",
+    "publishAt": "2027-01-22T16:00:00Z",
+    "comment": "Prime Time or Travis Hunter, college only?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "0z5_M786mDg",
+    "release": "ElecFour-20261228-2038",
+    "publishAt": "2027-01-23T16:00:00Z",
+    "comment": "Who did we leave out of the 16?"
   }
 ]
