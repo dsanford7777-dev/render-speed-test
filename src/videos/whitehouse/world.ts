@@ -36,7 +36,7 @@ const TRI = (cap: string) => ({ hat: "roundhat", cap, hatLevel: true, browUnderB
 const TOP = (cap: string) => ({ hat: "tophat", cap, hatLevel: true, browUnderBrim: true });
 export const OUT: Record<string, Who> = {
   // Harry Truman: round wire glasses, mid-grey hair, a neat double-breasted suit
-  truman: who({ ...H({ jacket: "#3e4a62", pants: "#3e4a62", boots: "#141418", hat: "hair", hair: "#8e8a86", browCol: "#6a6662", skin: "#efc6a0", glasses: true, buttons: "#c8ccd4", sleeve: "#3e4a62", shirt: "#f4f0e6", tie: "#8a2a32" }) } as Outfit, 9500, "truman"),
+  truman: who({ ...H({ jacket: "#3e4a62", pants: "#3e4a62", boots: "#141418", hat: "hair", hair: "#8e8a86", browCol: "#6a6662", skin: "#efc6a0", glasses: true, sideGlasses: true, buttons: "#c8ccd4", sleeve: "#3e4a62", shirt: "#f4f0e6", tie: "#8a2a32" }) } as Outfit, 9500, "truman"),
   bess: who({ ...H({ jacket: "#6a4a8a", pants: "#6a4a8a", dress: "#6a4a8a", boots: "#2a1e22", hat: "hair", hair: "#7a6a5e", browCol: "#5a4a40", skin: "#f0c8a8", buttons: "#f4f0e6", sleeve: "#6a4a8a", shirt: "#f4f0e6" }) } as Outfit, 9501, "bess"),
   margaret: who({ ...H({ jacket: "#d8566a", pants: "#d8566a", dress: "#d8566a", boots: "#7a2a32", hat: "hair", hair: "#a86c30", browCol: "#7a4a20", skin: "#f4cca8", buttons: "#f4f0e6", sleeve: "#d8566a", shirt: "#f4f0e6" }) } as Outfit, 9502, "margaret"),
   guest: who({ ...H({ jacket: "#2e8a7a", pants: "#2e8a7a", dress: "#2e8a7a", boots: "#2a2a2a", hat: "roundhat", cap: "#1e5a50", hatLevel: true, browUnderBrim: true, hair: "#3a2414", skin: "#d8a47c", buttons: "#f4f0e6", sleeve: "#2e8a7a" }) } as Outfit, 9503, "guest"),
