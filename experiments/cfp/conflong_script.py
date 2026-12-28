@@ -54,10 +54,10 @@ both = {c: tuple(a + b for a, b in zip(SEASON_P4[c], r(c, P4))) for c in P4}
 LINES = [
 # hook
 "Which conference is the toughest in college football? We asked 4 AI models, 12 times. All 12 times, they said the SEC.",
-"So we made them argue against it. Then we checked the scores ourselves. And we found a 3-9 team that played a harder schedule than anybody in the SEC.",
-"And then the bowl games came. And the SEC had to prove it.",
+"So we made them argue against it. And when we checked the scores, we found a 3-9 team that played a harder schedule than anybody in the SEC.",
+"Then the bowl games came, and the SEC had to prove it.",
 # setup
-"The 4 models: Claude, GPT, Grok and Gemini. Each one read all 901 games of this season, through the conference title games. So every record you'll hear is from before the bowls.",
+"The 4 models: Claude, GPT, Grok and Gemini. Each one read all 901 games of this season, through the conference title games. So until we get to the bowls, every record is from before them.",
 "No polls. No rankings. Nothing about who made the playoff. Just the scores.",
 "The job was to rank all 10 conferences, from toughest to least tough. And each model had to decide for itself what tough means.",
 "Each one answered 3 times. So that's 12 rankings.",
@@ -74,14 +74,14 @@ LINES = [
 "GPT's first answer just wouldn't do it. We asked for the case against the SEC, and it gave us the SEC's record again.",
 "The others found real holes. In 8 of the 12 answers, the hole had the same name. Utah.",
 "Utah was 13-0. The only unbeaten team in the country. And it played one SEC team all season. Arkansas. Utah won, 43 to 10.",
-"Nobody outside the SEC beat an SEC team worse than that.",
+"The SEC only lost 3 games like that all season. This was the worst one.",
 "Hole number 2. The SEC's full record was 45-3. But Gemini pointed out that 14 of those wins were against FCS teams, from the division below.",
 "That's true. It's also true of everybody. The 4 power conferences played 59 of those games, and won all 59.",
 "Hole number 3, we found ourselves. Go back to those 13 wins over power conference teams. 5 of them were by 4 points or less.",
 "Texas beat Ohio State by 1. Auburn beat Baylor by 1. Kentucky beat Louisville by 3, and so did Ole Miss. Vanderbilt beat NC State by 4.",
-"Flip those 5 games, and 13-3 turns into 8-8. That's how close this was to being a different video.",
+"Flip those 5 games, and 13-3 turns into 8-8. To be fair, the SEC lost a close one too. But that's how thin it was.",
 "And hole number 4. The bottom of the league. Arkansas, Texas A&M and Vanderbilt all went 4-8. Claude used that against the SEC in its first answer.",
-"So we looked it up. 4 SEC teams had losing records. Against FBS teams from other conferences, those 4 went 7-1.",
+"So we looked it up. 4 SEC teams had losing records. Against FBS teams from outside the SEC, those 4 went 7-1.",
 "The Big Ten had 4 losing teams too. Theirs went 3-6.",
 "Texas A&M was 4-8, and it beat Arizona State by 28. So the bottom of the SEC isn't the problem.",
 # number 2
@@ -92,7 +92,7 @@ LINES = [
 "And when they played each other, the Big Ten won 2 out of 3. Iowa beat Iowa State. Northwestern beat Colorado by 34. The Big 12's only win was Oklahoma State, over Oregon.",
 "So why not the Big Ten? Part of it is that the record had some help. 11 of its 31 wins came against the MAC.",
 "Ohio State beat Kent State, 59 to 3. But Michigan needed everything it had to beat Western Michigan, 13 to 12. And Rutgers lost to UMass.",
-"Claude had a word for it. The Big Ten was 43-11, but going 11-1 against the MAC \"pads it.\"",
+"Claude had a word for it. It said going 11-1 against the MAC \"pads it.\"",
 "So take the MAC out. The Big Ten drops from 31-11 to 20-10. The Big 12, without the MAC, is 22-8.",
 # the ACC
 "If you're an ACC fan, this next part is for you. The ACC played the Big Ten 5 times this season. It won 4 of them.",
@@ -103,21 +103,21 @@ LINES = [
 "But maybe {number one|number 1} is the wrong question. Tough can mean 3 different things. So we asked about all 3.",
 "First. Whose best teams are the best? The SEC almost lost this one. 7 answers said the SEC. 5 said the Big 12. Gemini said the Big 12 every time.",
 "Second. Which conference is hardest from top to bottom? This time the SEC did lose. The Big Ten got 6 votes. The Big 12 got 3. And the SEC got 3.",
-"Think about that. Half of the answers said the Big Ten was the deepest conference in the country. And not one of them made it number 1.",
+"Think about that. Half of the answers said the Big Ten was the deepest conference in the country. The same Big Ten whose losing teams went 3-6. And not one answer made it number 1.",
 "And third. Which team played the hardest schedule in the country? Half of the answers said Texas.",
 "That's a good pick. Texas played 10 teams with winning records. Nobody in the country played more.",
 "But Gemini picked a team that went 3-9. It picked it all 3 times. Purdue.",
 "Look at this schedule. Wake Forest, 12-1. Notre Dame, 11-1. Indiana, 11-2. Iowa, 10-2. UCLA, 10-3. No other team had to play 5 teams with 10 wins.",
 "So we checked all 138 teams. Add up the records of every FBS team on the schedule, and Purdue's opponents won 69% of their games. That's the most in the country. Texas was {seventh|7th}.",
+"Some of those records come from the team's own games. Leave those out, and Purdue is still number 1. Texas moves up to {third|3rd}.",
 "And Purdue took Wake Forest to double overtime. It lost by 2.",
-"GPT's second answer said Georgia had the hardest schedule. We ran the same count. Georgia was {sixty-second|62nd}.",
 # the swap
 "There's one more way to test a conference. Don't rank it. Make somebody else play in it.",
-"So in a second experiment, the same 4 models traded some teams. Utah, Indiana and Boise State each got an SEC team's schedule. Georgia, Texas and Alabama got theirs.",
+"So in a second experiment, the same 4 models traded some teams. Utah, Indiana and Boise State each got an SEC team's schedule. Georgia went to the Big 12, Texas to the Big Ten, and Alabama to the Pac-12.",
 "We got 10 usable answers. For real, the 3 new teams went a combined 32-4 in the regular season. In the SEC, the models had them at 27-9, on average.",
 "The 3 SEC teams went the other way. From 30-6, to 34-2.",
 "And look at the titles. The teams that left the SEC won their new conference 29 times out of 30. The teams that joined won the SEC 5 times out of 30. All 5 were Utah.",
-"Those games never happened, so call it a guess. But it points the same way. The SEC was the hardest place to win.",
+"Those games never happened, so call it a guess. But it points the same way. In that guess, the SEC was the hardest place to win.",
 # the smaller conferences
 "Now, the smaller conferences have this argument too. Who's the best of the rest?",
 "9 answers said the Mountain West. GPT said the Pac-12, all 3 times.",
@@ -139,7 +139,7 @@ f"Put that together with the season, power conferences only, and the SEC goes fr
 "If you mean the best record against everybody else, it's the SEC. 12 answers out of 12, and the scores back it up.",
 "If you mean the best 3 teams, the Big 12 has a real case. If you mean week after week, with no easy games, half of these answers said the Big Ten.",
 "And if you mean the worst schedule to be handed, don't ask Texas. Ask Purdue.",
-"So tell us what tough means to you. And tell us who's number 2. Next, 4 of the best teams ever play a playoff of their own.",
+"So tell us what tough means to you. And tell us who's number 2. Next, 4 of the best teams ever play a playoff.",
 ]
 
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
