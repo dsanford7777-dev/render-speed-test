@@ -8,7 +8,7 @@ import { makeDsl, Row, Lab, AIC, NAVY, RED, GOLD, GREY, GREEN, GROUPS } from "..
 import { MEN, Name, colOf } from "../electric/players";
 
 const { PG, SC, Q, TB, V, P, PP, FAN, H, D, TURN, ST, asideOf, pill, over, stamp, tag, FOUR, r, finish } = makeDsl("ElecLong", kit as unknown as typeof import("../mascotfb/kit"), asBoard as never, tl, true);
-const no = (n: number, p: Name): Lab => pill("NO. " + n, `${MEN[p].full}, ${MEN[p].team}`, 0, 110);
+const no = (n: number, p: Name): Lab => { const sub = `${MEN[p].full}, ${MEN[p].team}`; return pill("NO. " + n, sub, 0, Math.min(110, Math.floor(2500 / sub.length))); };
 const MARSH = "#007a30", COLO = "#111111", WVU = "#002855", OKST = "#fe5c00";
 const ROWS: Row[] = [
   // the hook
@@ -126,7 +126,7 @@ const ROWS: Row[] = [
   [38, "hes", P("moss", "grin", "final"), pill("FINAL FOUR", "Randy Moss", 0, 84)],
   // half way
   [39, 0, TB("16 TO 9", [r("moss", "9"), r("austin", "10"), r("hunter", "11"), r("rocket", "12"), r("deion", "13"), r("badger", "14"), r("smith", "15"), r("mcf", "16")])],
-  [39, ["and", 2], SC("8 LEFT", NAVY, ["ALL IN SOMEBODY'S", "TOP 4"])],
+  [39, ["and", 2], SC("8 LEFT", NAVY, ["EACH MADE", "A TOP 4"])],
   // 8 Hester
   [40, 0, P("hester", "set", "devin"), no(8, "hester")],
   [41, 0, TB("HESTER, 2004", [["PUNT TDs", "3", "#005030"], ["KICKOFF TDs", "1", "#005030"]], ["3", "kickoff"], "#005030")],
@@ -218,13 +218,13 @@ const ROWS: Row[] = [
   [72, ["and", 2], PP("bush", "nervous", "barry", "stern", "against"), over("BUSH v BARRY", "", "against", 64)],
   // 1 Barry
   [73, 0, P("barry", "set", "barry"), no(1, "barry")],
-  [74, 0, P("barry", "nervous", "backup"), pill("BACKUP", "2 years, behind Thurman Thomas", "backup", 96)],
+  [74, 0, P("barry", "nervous", "backup"), pill("BACKUP", "behind Thurman Thomas", "backup", 96)],
   [74, "then", P("barry", "smile", "season"), pill("ONE SEASON", "", "season", 80)],
   [75, 0, PG("BARRY, 1988", OKST, ["11 GAMES", "2,628 YARDS"], ["11", "2628"])],
   [75, "37", P("barry", "smile"), pill("37 TDs", "rushing", 0, 120)],
   [75, "plus", PG("AND 2 MORE", OKST, ["KICKOFF TD", "PUNT TD"], ["kickoff", "punt"])],
   [75, "thats", P("barry", "grin", "39"), pill("39 TDs", "11 games", "39", 120)],
-  [76, 0, D(["grin", "smile", "smile", "grin"], "first"), stamp("1ST ON 8 OF 12", "first", GREEN, 100)],
+  [76, 0, D(["grin", "smile", "smile", "grin"], "first"), stamp("1ST ON 8 OF 12", "12", GREEN, 100)],
   [76, "and", TB("BARRY BEAT", [r("mcf", "12-0"), r("bush", "12-0"), r("hunter", "12-0"), r("manziel", "12-0")], ["mcfadden", "bush", "hunter", "manziel"], OKST)],
   [76, "all", P("barry", "grin", "12"), pill("48 OF 48", "", "12", 104)],
   // the hidden round
@@ -247,7 +247,7 @@ const ROWS: Row[] = [
   [82, 0, P("barry", "set", "changed")],
   [82, "any", P("barry", "grin", ["barry", 1]), pill("BARRY SANDERS", "", "barry", 64)],
   [83, 0, D(["smile", "grin", "smile", "grin"], "turn")],
-  [83, "whos", PP("bo", "stern", "badger", "stern", "low"), over("TOO LOW?", "", "low", 84)],
+  [83, "whos", PP("bo", "stern", "badger", "stern", "low")],
   [83, "and", asideOf(D(["smile", "set", "grin", "smile"], "here"), -1.3)],
 ];
 export const { STORY, ITEMS } = finish(ROWS);
