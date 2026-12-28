@@ -137,7 +137,7 @@ const ROWS: Row[] = [
   [24, 0, BAR("roy", "ROYAL, TEXAS", "Texas", 64, 77, ["64", "77"])],
   [24, "6", PG("six", "SMALLER JUMPS", "#bf5700", ["MEYER, HAYES", "YOST, OSBORNE", "LEAHY, ROCKNE"], [], true)],
   // 11 Bowden
-  [25, 0, C("Bowden", "set", "bobby"), no(11, "Bobby Bowden", "Florida State")],
+  [25, 0, C("Bowden", "set", "bobby"), no(11, "Bowden", "Florida State")],
   [25, "389", C("Bowden", "smile", "389"), pill("389 WINS", "2 national titles", "389", 100)],
   [26, 0, ST("Florida State", "Florida")],
   [26, "florida", TB("fsu", "FLORIDA STATE BEFORE", [["WINS", "53", col("Bowden")], ["LOSSES", "54", GREY]], ["53", ["54", 1]], col("Bowden"))],
