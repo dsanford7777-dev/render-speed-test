@@ -19,6 +19,6 @@ Known conflict: CJ Bailey's years left (ESPN Dec 21 and SI say two, a later ESPN
 
 ## Filling the board
 `portal_stats.py` writes the FBS numbers from ESPN (free; needs site.web.api.espn.com). "Games" counts the games he threw or ran in.
-By hand: Montana's Ah Yat (NBC Montana for his numbers), school records from season-2026/teams.csv, years left, recruiting.
-Still empty on Dec 28: every "recruit" cell (use one service for all, 247Sports or ESPN), Bailey's years left, Ah Yat's games and Montana's record.
+By hand: Montana's Ah Yat (NBC Montana for his numbers; ESPN's game log gives the same and 14 games), school records from season-2026/teams.csv, years left, recruiting.
+Still empty on Dec 28: every "recruit" cell (use one service for all, 247Sports or ESPN), Bailey's years left and Montana's record.
 The second-source check of the ESPN numbers is still to do.
