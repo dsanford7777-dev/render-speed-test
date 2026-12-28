@@ -1146,5 +1146,11 @@
     "lines": [["ROBBED OF A", "w"], ["HEISMAN", "y"]],
     "strip": "THEN THE BOWLS COUNTED",
     "theme": "football", "zoom": 1.12, "focus": [0.5, 0.52], "at": [0.5, 0.6]
+  },
+  "DreamOff": {
+    "kicker": "USC 2005 v BAMA 2020",
+    "lines": [["LAMAR", "w"], ["OR VICK?", "y"]],
+    "strip": "THEN WE SWAPPED THEM",
+    "theme": "football", "zoom": 1.12, "focus": [0.5, 0.6], "at": [0.5, 0.69]
   }
 }

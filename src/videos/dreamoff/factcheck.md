@@ -1,6 +1,6 @@
-NOT VERIFIED
+VERIFIED
 
-Every spoken line is verified. One on-screen label is not ("23 and 26 TDs", claim 14); see Fixes.
+Every spoken line and on-screen label is verified.
 Part 1 was recounted from the raw `reply` in all 36 answer files, with each prompt's own letters: tries 1 and 3 show USC as A, try 2 shows Alabama as A. All 36 match `summary.json`. "post / swap / real" are the run's round names. `claims.md` was not read.
 
 ## Claims
@@ -20,7 +20,7 @@ Part 1 was recounted from the raw `reply` in all 36 answer files, with each prom
 | 11 | Lamar had 51 touchdowns, passing and running | verified | https://www.heisman.com/heisman-winners/lamar-jackson/ | 30 + 21 |
 | 12 | Vick had 20 | verified | https://hokiesports.com/news/2025/1/15/virginia-tech-football-vick-named-to-2025-college-football-hall-of-fame-class | 12 + 8, the official season total, which leaves out bowls (https://en.wikipedia.org/wiki/1999_Virginia_Tech_Hokies_football_team). He threw one and ran for one in the Sugar Bowl (https://en.wikipedia.org/wiki/2000_Sugar_Bowl), so 22 with it |
 | 13 | Bush + White: 40 rushing TDs | verified | https://www.thescore.com/news/1974243 ; https://en.wikipedia.org/wiki/Reggie_Bush ; https://en.wikipedia.org/wiki/LenDale_White | 16 + 24, Rose Bowl included. USC's own page has Bush at 15 rushing TDs on 187 carries, against 200 carries and 16 in the others (https://usctrojans.com/sports/football/roster/reggie-bush/1799); the gap looks like the bowl game |
-| 14 | Label: Smith + Harris, "23 and 26 TDs" | wrong | https://cfbstats.com/2020/player/8/1085706/index.html | 26 is Harris's rushing touchdowns only. He caught 4 more, 30 in all. Smith's 23 is receiving only; he also ran for at least one (https://en.wikipedia.org/wiki/DeVonta_Smith) |
+| 14 | Label: Smith + Harris, "TDs: 23 caught, 26 run" | verified | https://cfbstats.com/2020/player/8/1085702/receiving/situational.html ; https://cfbstats.com/2020/player/8/1085706/index.html | Smith 23 receiving, Harris 26 rushing, 2020. Each count is that kind only: Harris also caught 4 |
 | 15 | Only Claude leaned toward Vick's team, 2 of 3 (Vick, Lamar, Vick) | verified | claude-haiku-5-5/post-1..3.json | |
 | 16 | Both times its reason started with DeVonta Smith | verified | claude-haiku-5-5/post-1.json, post-3.json | Both open with "Smith's 15.9-yard catch..." |
 | 17 | Smith caught 23 touchdowns that year | verified | https://cfbstats.com/2020/player/8/1085702/receiving/situational.html | |
@@ -54,9 +54,9 @@ Part 1 was recounted from the raw `reply` in all 36 answer files, with each prom
 | SAME DEFENSE | verified | 3 |
 | 2021 Georgia | verified | 3 |
 | 2016 | verified | 5 |
-| Lamar's Heisman year | verified | 5 |
+| Heisman year, Louisville | verified | 5 |
 | 1999 | verified | 6 |
-| Vick as a freshman | verified | 6 |
+| freshman, Virginia Tech | verified | 6 |
 | LAMAR | verified | 1 |
 | with 2005 USC | verified | 1 |
 | BUSH + WHITE | verified | 8 |
@@ -64,11 +64,11 @@ Part 1 was recounted from the raw `reply` in all 36 answer files, with each prom
 | VICK | verified | 1 |
 | with 2020 Alabama | verified | 1 |
 | SMITH + HARRIS | verified | 8 |
-| 23 and 26 TDs | wrong | 14 |
+| TDs: 23 caught, 26 run | verified | 14, 17 |
 | GEMINI | verified | 9 |
 | USC, 3 OF 3 | verified | 9 |
 | 20 TDs | verified | 12 |
-| Vick, 1999 | verified | 12 |
+| Vick, 1999, before the bowl | verified | 12 |
 | CLAUDE | verified | 15 |
 | DEVONTA SMITH | verified | 16 |
 | Claude's 1st reason | verified | 16 |
@@ -96,10 +96,10 @@ Part 1 was recounted from the raw `reply` in all 36 answer files, with each prom
 | LAMAR OR VICK? | verified | 1 |
 | JONES OR VICK? | verified | 21 |
 | at Alabama | verified | 21 |
-| NEXT: ALL 16 | verified | 30 |
+| NEXT: 16 RANKED | verified | 30 |
 
 Text painted on the boards (not in `ITEMS`): all of it matches the claims above, including the three ballot boards, "10.2 POINTS", 51 and 20, Claude's tries, 19 OF 24, Alabama's 11 and 4, Jones's line, USC's 1, 1 and 8, 38, 2,000 GAMES, 57 and 41 OF 2,000, UNDER 3%, and both quotes.
 
 ## Fixes
 
-- Claim 14, label "23 and 26 TDs": say which kind, e.g. "23 caught, 26 rushed". Harris scored 30 in all (https://cfbstats.com/2020/player/8/1085706/index.html). No audio change: the line only names the two players.
+None.

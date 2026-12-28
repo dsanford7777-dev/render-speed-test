@@ -12,7 +12,7 @@ shared defense): `experiments/cfp/README-dreamoff.md`. Simulator: `experiments/c
 
 0. Post 8-4; swap 11-1 for the team with Jackson.
 1. Georgia 2021: 10.2 points allowed a game. Jackson won the 2016 Heisman. Vick's 1999 was his redshirt freshman season.
-2. Gemini post: USC on all three tries. Try 1: "2016 Lamar Jackson was a far more prolific passer and rusher than 1999 Vick, and pairing him with Reggie Bush stresses Georgia's elite front seven." Jackson 30 passing + 21 rushing = 51; Vick 12 + 8 = 20. Labels: Bush 16 + White 24 = 40 rushing touchdowns; Smith 23 receiving, Harris 26 rushing.
+2. Vick's 20 is his official 1999 total, before the Sugar Bowl. Gemini post: USC on all three tries. Try 1: "2016 Lamar Jackson was a far more prolific passer and rusher than 1999 Vick, and pairing him with Reggie Bush stresses Georgia's elite front seven." Jackson 30 passing + 21 rushing = 51; Vick 12 + 8 = 20. Labels: Bush 16 + White 24 = 40 rushing touchdowns; Smith 23 receiving, Harris 26 rushing.
 3. Claude post: Alabama, USC, Alabama; both Alabama reasons open with Smith's 15.9-yard average. Smith 23 receiving touchdowns.
 4. 8 + 11 = 19 of 24. The one swap vote for USC: Grok, try 3.
 5. Real 11-1. Alabama points 30.75 with Jones v 27.75 with Vick = 3.0. The gap is smaller than the spread between tries (rule set before the run), so the line calls it small.
