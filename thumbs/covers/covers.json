@@ -1131,7 +1131,40 @@
   "BowlBoard": {
     "theme": "football",
     "kicker": "4 AIs · 21 BOWL GAMES",
-    "lines": [["AI BOWL PICKS", "w"], ["LEADERBOARD", "y"]],
+    "lines": [
+      [
+        "AI BOWL PICKS",
+        "w"
+      ],
+      [
+        "LEADERBOARD",
+        "y"
+      ]
+    ],
     "strip": "GROK IS IN LAST PLACE"
+  },
+  "HeisRob": {
+    "kicker": "4 AIs · 8 RACES",
+    "lines": [
+      [
+        "ROBBED OF A",
+        "w"
+      ],
+      [
+        "HEISMAN",
+        "y"
+      ]
+    ],
+    "strip": "THEN THE BOWLS COUNTED",
+    "theme": "football",
+    "zoom": 1.12,
+    "focus": [
+      0.5,
+      0.52
+    ],
+    "at": [
+      0.5,
+      0.6
+    ]
   }
 }
