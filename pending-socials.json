@@ -558,5 +558,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "Ey8xhxVcayw",
+    "release": "UscIn-20261227-1902",
+    "asset": "UscIn.mp4",
+    "publishAt": "2027-01-09T16:00:00Z",
+    "title": "We Gave USC Boise State's Playoff Spot. 4 AIs Picked Every Game #ai #shorts",
+    "caption": "We Gave USC Boise State's Playoff Spot. 4 AIs Picked Every Game #ai\n\nUSC was the first team left out of the 12-team playoff. Boise State got in with the automatic spot. So we took Boise State out, put USC in as the 12 seed, and asked four AIs to pick all 11 games, three times each.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
