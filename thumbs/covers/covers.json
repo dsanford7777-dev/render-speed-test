@@ -845,6 +845,25 @@
       0.53
     ]
   },
+  "BamaIn": {
+    "theme": "football",
+    "kicker": "CFP BRACKET · 4 AIs",
+    "lines": [
+      [
+        "ALABAMA",
+        "w"
+      ],
+      [
+        "IS IN",
+        "y"
+      ]
+    ],
+    "strip": "IN BOISE STATE'S SPOT",
+    "focus": [
+      0.5,
+      0.45
+    ]
+  },
   "EasyWins": {
     "theme": "football",
     "kicker": "CFP BRACKET · 4 AIs",
