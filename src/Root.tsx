@@ -104,6 +104,7 @@ import { EasyByu, EASYBYU_FRAMES } from "./videos/easybyu/EasyByu";
 import { MascotCfb, MASCOTCFB_FRAMES } from "./videos/mascotcfb/MascotCfb";
 import { AllTime, ALLTIME_FRAMES } from "./videos/alltime/AllTime";
 import { QbTiers, QBTIERS_FRAMES } from "./videos/qbtiers/QbTiers";
+import { GreatCoach, GREATCOACH_FRAMES } from "./videos/greatcoach/GreatCoach";
 import { Uniforms, UNIFORMS_FRAMES } from "./videos/uniforms/Uniforms";
 import { MascotNfl, MASCOTNFL_FRAMES } from "./videos/mascotnfl/MascotNfl";
 import { Dominant, DOMINANT_FRAMES } from "./videos/dominant/Dominant";
@@ -262,6 +263,7 @@ const EasyByuPadded = padded(EasyByu);
 const MascotCfbPadded = padded(MascotCfb);
 const AllTimePadded = padded(AllTime);
 const QbTiersPadded = padded(QbTiers);
+const GreatCoachPadded = padded(GreatCoach);
 const UniformsPadded = padded(Uniforms);
 const MascotNflPadded = padded(MascotNfl);
 const DominantPadded = padded(Dominant);
@@ -505,12 +507,14 @@ export const Root: React.FC = () => (<>
   <Composition id="MascotCfb" component={MascotCfb} durationInFrames={MASCOTCFB_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="AllTime" component={AllTime} durationInFrames={ALLTIME_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="QbTiers" component={QbTiers} durationInFrames={QBTIERS_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="GreatCoach" component={GreatCoach} durationInFrames={GREATCOACH_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Uniforms" component={Uniforms} durationInFrames={UNIFORMS_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="MascotNfl" component={MascotNfl} durationInFrames={MASCOTNFL_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Dominant" component={Dominant} durationInFrames={DOMINANT_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="MascotCfbPadded" component={MascotCfbPadded} durationInFrames={MASCOTCFB_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="AllTimePadded" component={AllTimePadded} durationInFrames={ALLTIME_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="QbTiersPadded" component={QbTiersPadded} durationInFrames={QBTIERS_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="GreatCoachPadded" component={GreatCoachPadded} durationInFrames={GREATCOACH_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="UniformsPadded" component={UniformsPadded} durationInFrames={UNIFORMS_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="MascotNflPadded" component={MascotNflPadded} durationInFrames={MASCOTNFL_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="DominantPadded" component={DominantPadded} durationInFrames={DOMINANT_FRAMES + PAD} fps={30} width={1080} height={1920} />
