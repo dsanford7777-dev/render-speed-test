@@ -57,12 +57,13 @@ export const artifactScreen = (name: string, r: Rect, subject: boolean, people: 
 };
 
 export const screenChecks = (o: { f: number; people: QaPerson[]; line?: [number, number][]; lineName?: string; labels?: QaLabel[]; echoes?: Map<string, string>; minHead?: number;
+  /** the frame the labels are drawn on, in px (16:9 kits: [1920, 1080]; a Short needs nothing) */ frame?: [number, number];
   /** opt-in stricter Like / Share column: the digest's numbers (left of 84 %, 46 %-84 % down) and no part of a head in it */ strictRight?: boolean }): string[] => {
   const out: string[] = [], { f, people } = o;
   // ---- labels against heads ----
   for (const i of o.labels ?? []) {
     if (f < i.f0 + 8 || f >= i.f1) continue;   // judged once it has settled (it pops in over about 8 frames)
-    const r = labelRect(i);
+    const r = labelRect(i, ...(o.frame ?? [1080, 1920]));
     for (const q of people) if (q.head && onScreen(q.head) && hit(r, q.head, 0.012)) out.push(`label "${i.text}": touches or covers ${q.name}'s head`);
     const e = o.echoes?.get(i.key); if (e) out.push(e);
   }
