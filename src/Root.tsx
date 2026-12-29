@@ -96,6 +96,7 @@ import { DreamWall, DREAMWALL_FRAMES } from "./videos/dreamwall/DreamWall";
 import { Fiesta, FIESTA_FRAMES } from "./videos/fiesta/Fiesta";
 import { FiestaGrok, FIESTAGROK_FRAMES } from "./videos/fiestagrok/FiestaGrok";
 import { FiestaGem, FIESTAGEM_FRAMES } from "./videos/fiestagem/FiestaGem";
+import { Ideology, IDEOLOGY_FRAMES } from "./videos/ideology/Ideology";
 import { IdeologyLooks, SHEET_FRAMES } from "./videos/ideology/Sheet";
 import { BracketLong, BRACKETLONG_FRAMES } from "./videos/bracketlong/BracketLong";
 import { EasyWins, EASYWINS_FRAMES } from "./videos/easywins/EasyWins";
@@ -268,6 +269,7 @@ const FiestaGrokPadded = padded(FiestaGrok);
 const FiestaGemPadded = padded(FiestaGem);
 const BracketLongPadded = padded(BracketLong);
 const IdeologyLooksPadded = padded(IdeologyLooks);
+const IdeologyPadded = padded(Ideology);
 const EasyWinsPadded = padded(EasyWins);
 const UscInPadded = padded(UscIn);
 const BamaInPadded = padded(BamaIn);
@@ -516,6 +518,8 @@ export const Root: React.FC = () => (<>
   <Composition id="LooksSheetPadded" component={LooksSheet} durationInFrames={LOOKS_SHEET_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Cfp" component={Cfp} durationInFrames={CFP_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="CfpPadded" component={CfpPadded} durationInFrames={CFP_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Ideology" component={Ideology} durationInFrames={IDEOLOGY_FRAMES} fps={30} width={1920} height={1080} />
+  <Composition id="IdeologyPadded" component={IdeologyPadded} durationInFrames={IDEOLOGY_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="IdeologyLooksPadded" component={IdeologyLooksPadded} durationInFrames={SHEET_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="BracketLong" component={BracketLong} durationInFrames={BRACKETLONG_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="BracketLongPadded" component={BracketLongPadded} durationInFrames={BRACKETLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />

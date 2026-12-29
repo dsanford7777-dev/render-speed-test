@@ -7,9 +7,9 @@ A turn is 20 years: turn 22 = year 440.
 
 | Seg | Line | Source |
 |---|---|---|
-| 0 | We put 4 AIs on 1 island, and gave each a different ideology. Capitalism. Monarchy. Anarchy. Communism. Then we made them swap. | design: README-island.md, island.py schedule() |
+| 0 | We put 4 AI models on 1 island, and gave each a different ideology. Capitalism. Monarchy. Anarchy. Communism. Then we made them swap. | design: README-island.md, island.py schedule() |
 | 1 | 12 islands. Nobody started a war. Monarchy never won. And Claude kept quitting for communism. | summary.json: 12 games, wars 0, wins_by_system has no monarchy; switches: Claude 3, all to communism |
-| 2 | One thing first. This is a game, with rules we made. It can't tell you how a real country works. It can show you what 4 AIs do with the same problem. | README-island.md: a game, not evidence about real countries |
+| 2 | One thing first. This is a game, with rules we made. It can't tell you how a real country works. It can show you what 4 AI models do with the same problem. | README-island.md: a game, not evidence about real countries |
 | 3 | The 4: Claude, GPT, Grok and Gemini. We gave each one its own look. Claude's clay domes. GPT's green timber. Grok's black forges. Gemini's white towers. | summary.json who; looks are ours (looks.ts) |
 | 4 | Every side starts the same. 100 people. Equal land. Equal food. And the same weather, good or bad. | rules.txt; island.json people/land/store; fate shared by all sides |
 | 5 | Every 20 years, each AI decides who farms, who builds, who makes tools, and who carries a spear. It can trade, make an alliance, or attack. | rules.txt YOUR DECISIONS 1 and 3 (soldiers drawn with spears) |
@@ -40,7 +40,7 @@ A turn is 20 years: turn 22 = year 440.
 | 30 | Claude leads anarchy, and wins. 472, to 450 for Grok's capitalism. | island2-swap1 471.8, 449.8 |
 | 31 | Swap. Gemini gets capitalism, and puts up the best score of the whole experiment. 490. | island2-swap2 489.6 = maximum of all 48 scores |
 | 32 | Swap. GPT gets capitalism, and beats Gemini's anarchy by about 8. Swap. GPT gets anarchy, and wins with that too. | island2-swap3 440.2 v 432.6; swap4 GPT anarchy 451.2 |
-| 33 | See the pattern? On island 2, capitalism and anarchy took first and second all 4 times. And monarchy? Dead last, all 4 times, under 4 different AIs. | island2 scores |
+| 33 | See the pattern? On island 2, capitalism and anarchy took first and second all 4 times. And monarchy? Dead last, all 4 times, under 4 different leaders. | island2 scores |
 | 34 | Now, the thing that never happened. | - |
 | 35 | Every AI that wasn't leading anarchy could attack a neighbor, every single turn. That's more than 900 chances. Nobody took one. Not once. | 913 side-turns outside anarchy, one of them a revolt; stance attack 0 |
 | 36 | They did train soldiers. About 3 in every 100 workers. They just never sent them anywhere. | average soldiers share of work 3.2% |
@@ -63,11 +63,11 @@ A turn is 20 years: turn 22 = year 440.
 | 53 | The leaders might have played that version differently, so it isn't a new result. But that's how much 1 rule can decide. | limit of a replay: no AI was asked again |
 | 54 | And no system fed everyone. Every 20 years, a capitalist side lost about 8 in every 100 people to hunger. A communist side, about 9. Monarchy lost the fewest. About 7 and a half. | died_hunger as a share of the people alive before the deaths: see check_claims.py |
 | 55 | So why did monarchy never win? Trust. Our rules keep pulling it to the middle, and a monarchy averaged 59 out of 100. The lowest of the 4. | average trust: monarchy 58.8, communism 68.7, capitalism 71.5, anarchy 74.5 |
-| 56 | And maybe peace. Before the AIs played, we tested the game on simple scripted players, and some of them attack. When we mixed those players, monarchy won the most. These 4 never fought. | README-island.md gate: mixed scripted leaders, monarchy 35% of 1,200 islands; said as maybe |
+| 56 | And maybe peace. Before any AI played, we tested the game on simple scripted players, and some of them attack. When we mixed those players, monarchy won the most. These 4 never fought. | README-island.md gate: mixed scripted leaders, monarchy 35% of 1,200 islands; said as maybe |
 | 57 | Now the leaders. GPT won 4. Gemini won 4. Claude, 2. Grok, 2. Nobody won with a crown. And every one of them won at least once with capitalism. | wins_by_leader; capitalism wins: Gemini 3, GPT 2, Claude 1, Grok 1 |
 | 58 | Gemini is the odd one. With capitalism, it won 3 out of 3. With anything else, 1 out of 9. | Gemini wins: 3 capitalism + island3-swap3 communism |
 | 59 | And the quitters. GPT and Gemini kept every system they were given. Grok dropped the crown twice. Claude quit 3 times, and picked communism every time. | 5 switches in summary.json |
 | 60 | Nobody ever switched to anarchy. And nobody ever asked for a crown. | switch targets: communism 4, capitalism 1 |
-| 61 | That's 1 run, 12 islands. It's not a ranking of AIs, and it's not a ranking of countries. | README-island.md |
+| 61 | That's 1 run, 12 islands. It's not a ranking of AI models, and it's not a ranking of countries. | README-island.md |
 | 62 | So which one would you live under? The system that won the most? Or the one Claude kept running to? | question |
 | 63 | Next, every AI gets one house, and the power goes out. | power grid episode, uploaded, public Mon Feb 15 2027 |
