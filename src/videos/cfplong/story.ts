@@ -62,6 +62,7 @@ const FIESTA = { utah: true, score: "31-27" }, PEACH = { georgia: true, score: "
 // ---------------- the labels ----------------
 // 16:9: pills right of the panned subject (y 20 over two coaches), stamps high, the model's tag top left, the chips at y 10
 type Lab = { kind: Item["kind"]; text: string; sub?: string; cue?: Cue; y: number; x?: number; size?: number; bg?: string };
+const asideOf = (p: Pic, dx = 0.5): Pic => (seg) => { const sp = p(seg); return (s, f) => aside(sp(s, f), dx); };
 const pill = (text: string, sub: string, cue: Cue = 0, size = 96): Lab => ({ kind: "pill", text, sub, cue, y: 40, x: 73, size });
 const over = (text: string, sub: string, cue: Cue = 0, size = 76): Lab => ({ kind: "pill", text, sub, cue, y: 20, x: 73, size });
 const stamp = (text: string, cue: Cue, size = 130, bg = RED): Lab => ({ kind: "stamp", text, cue, y: 18, size, bg });
@@ -187,6 +188,8 @@ const ROWS: Row[] = [
   [42, 0, C(DEB, "set", "far", undefined, ["Georgia", "Alabama"])],
   [42, "texas", CC(SARK, "grin", DEB, "dazed", "beat", ["Texas", "Alabama"]), tag("gemini", ", QUARTERFINAL"), over("27-20", "Texas over Alabama", "27-20", 104)],
   [43, 0, CC(SMART, "grin", FRE, "dazed", "georgia", ["Georgia", "Notre Dame"]), tag("gemini", "'S FINAL"), over("34-24", "Georgia over Notre Dame", "10", 104)],
+  [43, "we", D(["smile", "set", "smile", "set"], "argument")],
+  [43, "subscribe", asideOf(D(["grin", "smile", "grin", "smile"], "tell"), -1.3), over("SUBSCRIBE", "tell us the next argument", "subscribe", 72)],
   // all 11
   [44, 0, TURN, FOUR],
   [44, "what", SC("chg", "12 MORE TEAMS", GOLD, ["WHAT", "CHANGED?"], ["change"])],
@@ -264,7 +267,6 @@ const ROWS: Row[] = [
   [72, "next", CC(KEN, "stern", AUB, "stern", "24", ["Kentucky", "Auburn"]), over("NO. 24", "next year's fight", "24", 104)],
 ];
 // 73: the Subscribe card comes up at the right at the end, so the desk sits left of it
-const asideOf = (p: Pic, dx = 0.5): Pic => (seg) => { const sp = p(seg); return (s, f) => aside(sp(s, f), dx); };
 ROWS.push([73, 0, SC("vote", "24 TEAMS", NAVY, ["BETTER", "OR WORSE?"], ["better", "worse"])], [73, "next", asideOf(D(["grin", "smile", "grin", "smile"], "spot"), -1.3)]);
 
 const COUNT: Record<number, number> = {};
