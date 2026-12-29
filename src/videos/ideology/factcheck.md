@@ -6,9 +6,9 @@ Second check. Lines 50-56 were checked in full from the logs and the engine. The
 
 | # | Claim (as said) | Status | Source | Note |
 |---|---|---|---|---|
-| 0 | We put 4 AIs on 1 island, and gave each a different ideology. Capitalism. Monarchy. Anarchy. Communism. Then we made them swap. | verified | summary.json systems/who; switches | 12 islands, 4 swaps on each of 3 sets of dice |
+| 0 | We put 4 AI models on 1 island, and gave each a different ideology. Capitalism. Monarchy. Anarchy. Communism. Then we made them swap. | verified | summary.json systems/who; switches | 12 islands, 4 swaps on each of 3 sets of dice |
 | 1 | 12 islands. Nobody started a war. Monarchy never won. And Claude kept quitting for communism. | verified | summary.json | 0 wars; monarchy 0 wins; Claude switched 3 times, always to communism |
-| 2 | One thing first. This is a game, with rules we made. It can't tell you how a real country works. It can show you what 4 AIs do with the same problem. | verified | README-island.md | The disclaimer the README asks for |
+| 2 | One thing first. This is a game, with rules we made. It can't tell you how a real country works. It can show you what 4 AI models do with the same problem. | verified | README-island.md | The disclaimer the README asks for |
 | 3 | The 4: Claude, GPT, Grok and Gemini. We gave each one its own look. Claude's clay domes. GPT's green timber. Grok's black forges. Gemini's white towers. | verified | caller's brief | Models match summary.json; looks are art choices |
 | 4 | Every side starts the same. 100 people. Equal land. Equal food. And the same weather, good or bad. | verified | rules.txt; island.py | 100 people, 100 land, 60 food; one weather and sickness draw for all sides |
 | 5 | Every 20 years, each AI decides who farms, who builds, who makes tools, and who carries a spear. It can trade, make an alliance, or attack. | verified | rules.txt | Anarchy cannot attack; segment 10 says so |
@@ -39,7 +39,7 @@ Second check. Lines 50-56 were checked in full from the logs and the engine. The
 | 30 | Claude leads anarchy, and wins. 472, to 450 for Grok's capitalism. | verified | summary.json | 471.8 and 449.8 |
 | 31 | Swap. Gemini gets capitalism, and puts up the best score of the whole experiment. 490. | verified | summary.json | 489.6, top of 48 |
 | 32 | Swap. GPT gets capitalism, and beats Gemini's anarchy by about 8. Swap. GPT gets anarchy, and wins with that too. | verified | summary.json | 440.2 - 432.6 = 7.6; GPT anarchy 451.2 wins |
-| 33 | See the pattern? On island 2, capitalism and anarchy took first and second all 4 times. And monarchy? Dead last, all 4 times, under 4 different AIs. | verified | summary.json | Recounted for all 4 swaps |
+| 33 | See the pattern? On island 2, capitalism and anarchy took first and second all 4 times. And monarchy? Dead last, all 4 times, under 4 different leaders. | verified | summary.json | Recounted for all 4 swaps. Monarchy was led by Gemini, GPT, Claude and Grok in turn |
 | 34 | Now, the thing that never happened. | verified | logs | Lead-in |
 | 35 | Every AI that wasn't leading anarchy could attack a neighbor, every single turn. That's more than 900 chances. Nobody took one. Not once. | verified | logs | 913 turns led under another system; 0 attack orders. One was a revolt turn when an attack would not count; still over 900 |
 | 36 | They did train soldiers. About 3 in every 100 workers. They just never sent them anywhere. | verified | logs | Mean 3.2% of work |
@@ -61,16 +61,118 @@ Second check. Lines 50-56 were checked in full from the logs and the engine. The
 | 52 | So we took the same orders and replayed all 12 islands without that rule. Capitalism went from 7 wins to 0. Anarchy took 9. Communism, 3. Monarchy? Still 0. | verified | replay_check.py; own replay | Method sound: saved orders, same seeds, real engine, only equal_short changed to 1.0. Unchanged replay matches saved scores within 0.31. Without the rule: anarchy 9, communism 3, others 0; own replay agrees |
 | 53 | The leaders might have played that version differently, so it isn't a new result. But that's how much 1 rule can decide. | verified | replay_check.py | Right caveat: orders were held fixed |
 | 54 | And no system fed everyone. Every 20 years, a capitalist side lost about 8 in every 100 people to hunger. A communist side, about 9. Monarchy lost the fewest. About 7 and a half. | verified | logs | Hunger deaths / people alive at the start of the turn, pooled over all turns: capitalism 8.39, communism 8.86, monarchy 7.46 (anarchy 9.42). An average: many turns had no hunger deaths. Same order by starting system |
-| 55 | So why did monarchy never win? Trust. Our rules keep pulling it to the middle, and a monarchy averaged 59 out of 100. The lowest of the 4. | verified | logs; own replay | 58.8, against communism 68.7, capitalism 71.5, anarchy 74.5. Same orders without the crown rule give monarchy 3 wins, which supports the cause |
-| 56 | And maybe peace. Before the AIs played, we tested the game on simple scripted players, and some of them attack. When we mixed those players, monarchy won the most. These 4 never fought. | verified | README-island.md; island.py --gate re-run | Mixed scripted players: monarchy 420 of 1,200 (35%), the most; 10.1 wars per island; the hawk players attack. Peace as a cause is only offered as "maybe". 0 attacks in the real run |
+| 55 | So why did monarchy never win? Trust. Our rules keep pulling it to the middle, and a monarchy averaged 59 out of 100. The lowest of the 4. | verified | logs; own replay | 58.8, against communism 68.7, capitalism 71.5, anarchy 74.48 (rounds to 74, not 75). Same orders without the crown rule give monarchy 3 wins, which supports the cause |
+| 56 | And maybe peace. Before any AI played, we tested the game on simple scripted players, and some of them attack. When we mixed those players, monarchy won the most. These 4 never fought. | verified | README-island.md; island.py --gate re-run | Mixed scripted players: monarchy 420 of 1,200 (35%), the most; 10.1 wars per island; the hawk players attack. Peace as a cause is only offered as "maybe". 0 attacks in the real run |
 | 57 | Now the leaders. GPT won 4. Gemini won 4. Claude, 2. Grok, 2. Nobody won with a crown. And every one of them won at least once with capitalism. | verified | summary.json | Claude's capitalism win is island1-swap3, by the starting-system rule stated in 26 and 49 |
 | 58 | Gemini is the odd one. With capitalism, it won 3 out of 3. With anything else, 1 out of 9. | verified | summary.json | Only other win: communism, island 3 |
 | 59 | And the quitters. GPT and Gemini kept every system they were given. Grok dropped the crown twice. Claude quit 3 times, and picked communism every time. | verified | summary.json | 5 switches: Claude 3, Grok 2 |
 | 60 | Nobody ever switched to anarchy. And nobody ever asked for a crown. | verified | logs | No order in 1,200 asked for either |
-| 61 | That's 1 run, 12 islands. It's not a ranking of AIs, and it's not a ranking of countries. | verified | README-island.md | Fine |
+| 61 | That's 1 run, 12 islands. It's not a ranking of AI models, and it's not a ranking of countries. | verified | README-island.md | Fine |
 | 62 | So which one would you live under? The system that won the most? Or the one Claude kept running to? | verified | summary.json | Question |
 | 63 | Next, every AI gets one house, and the power goes out. | verified | caller's brief | Accepted as true |
 
+## On-screen text
+
+| text | status | source |
+|---|---|---|
+| 0 WARS | verified | summary.json: wars 0 in all 12 games |
+| 0 WINS | verified | summary.json wins_by_system: no monarchy (used for monarchy on hMonZero and ledB) |
+| monarchy | verified | summary.json wins_by_system |
+| 3 TIMES | verified | summary.json switches: Claude 3 |
+| for communism | verified | summary.json switches: Claude to communism all 3 times |
+| CLAUDE GPT GROK GEMINI | verified | summary.json who. Four chips; the label text separates them with vertical bars, which would break this table |
+| CLAUDE HAIKU 5.5 | verified | summary.json who: claude-haiku-5-5 |
+| GPT-6.1 TERRA | verified | summary.json who: gpt-6-1-terra |
+| GROK 4.7 | verified | summary.json who: grok-4-7 |
+| GEMINI 4 HYDROGEN | verified | summary.json who: gemini-4-hydrogen |
+| MAY QUIT | verified | rules.txt decision 5 |
+| pick another system | verified | rules.txt decision 5 |
+| 1ST | verified | island1-swap1 (GPT 302.2) and island1-swap4 (GPT 348.0) |
+| GPT, anarchy | verified | island1-swap1 east |
+| 1ST TO LAST | verified | GPT first in island1-swap1, last in island1-swap2 (168.8) |
+| GPT, communism | verified | island1-swap2 north |
+| QUITS | verified | switches: Claude island1-swap3 turn 16 and island3-swap1 turn 13; Grok island3-swap3 turn 7 |
+| capitalism | verified | island1-swap3: Claude leaves capitalism |
+| 5 LIVING WELL | verified | island1-swap3 turn 22, south |
+| TRUST: 10 | verified | island1-swap3 turn 22, south |
+| out of 100 | verified | trust runs 0 to 100, island.py |
+| REVOLT | verified | island1-swap3 turn 23 event |
+| CLAUDE WINS | verified | island1-swap3: Claude 355.2, first |
+| "DRAGGING TRUST" | verified | island1-swap4 turn 7, Grok why: "Monarchy keeps dragging trust toward 50" |
+| Grok on monarchy | verified | same reason, island1-swap4 turn 7 |
+| GPT, capitalism | verified | island1-swap4 south (first); island3-swap3 north (last) |
+| 5 BAD HARVESTS | verified | island 2 logs: harvest 0.5 on turns 4, 8, 11, 13, 20 |
+| GPT WINS AGAIN | verified | GPT wins island2-swap3 (440.2) and island2-swap4 (451.2) |
+| LAST | verified | monarchy last in island2-swap1 to 4; GPT last in island3-swap3 (275.4) |
+| monarchy, 4 of 4 | verified | summary.json, island2-swap1 to 4 |
+| capitalism, again | verified | island3-swap1 turn 13: Claude leaves capitalism a second time |
+| 3RD | verified | island3-swap1: 252.6, behind 340.4 and 324.0 |
+| Claude | verified | island3-swap1 north |
+| monarchy, again | verified | island3-swap3 turn 7: Grok leaves monarchy a second time |
+| 234 STARVED | verified | island3-swap3 turn 12, south |
+| 3RD TIME | verified | summary.json switches: Claude's third, island3-swap3 turn 13 |
+| Claude quits | verified | island3-swap3 turn 13 |
+| +94 | verified | island3-swap4: 464.8 - 370.8 |
+| Grok, capitalism | verified | island3-swap4 north |
+| 1 OF 7 | verified | summary.json: island1-swap3 is the only capitalism win that ended under another system |
+| ended as communist | verified | island1-swap3 end_system south |
+| 4 WINS | verified | summary.json wins_by_leader: Gemini 4 |
+| Gemini | verified | summary.json wins_by_leader |
+| 2 TIMES | verified | summary.json switches: Grok 2 |
+| Grok drops the crown | verified | island1-swap4 turn 7, island3-swap3 turn 7 |
+
+## Boards
+
+Seats on all 173 shots match a real line-up in summary.json, and the island and swap being talked about.
+
+| shot | status | source |
+|---|---|---|
+| game | verified | README-island.md |
+| same | verified | rules.txt; island.json people 100 |
+| jobsB | verified | rules.txt decision 1 (clinics and walls left out) |
+| dealB | verified | rules.txt decision 3 |
+| sysC | verified | rules.txt THE FOUR SYSTEMS |
+| capB | verified | rules.txt capitalism |
+| monB | verified | rules.txt monarchy; crown_trust 50 |
+| anaC | verified | rules.txt anarchy |
+| comB | verified | rules.txt communism |
+| goalB | verified | rules.txt YOUR GOAL |
+| swapC | verified | summary.json grid: 3 games per AI and starting system |
+| y160B | verified | island1-swap1 turn 8 |
+| y440C | verified | island1-swap1 turn 22 |
+| g1B | verified | island1-swap1 turn 25 |
+| g2C | verified | island1-swap2 score |
+| y300 | verified | island1-swap3 turn 15 |
+| why1 | verified | island1-swap3 turn 16, Claude why; both parts are word for word |
+| turnB | verified | island1-swap3 turns 15 and 16 |
+| reset | verified | island1-swap3 south: 10 at the end of turn 22, 52 at the end of turn 23 (the revolt sets 45, then the turn adds to it) |
+| y742 | verified | island1-swap3 turn 25 |
+| ruleB | verified | README-island.md; island1-swap3 systems |
+| g4B | verified | island1-swap4 turn 6 |
+| why2B | verified | island1-swap4 score |
+| g5B | verified | island2-swap1 score |
+| g6B | verified | island2-swap2 score; 489.6 is the top of 48 |
+| g7B | verified | island2-swap3 score: 440.2 and 432.6. The gap is 7.6 (spoken "about 8"); bars now show one decimal |
+| patB | verified | summary.json, island2-swap1 to 4 |
+| attB | verified | logs: 913 side-turns not under anarchy, 0 attack orders |
+| peace | verified | island1-swap3 turn 2, Claude why; word for word |
+| loneB, loneC | verified | logs, stance "none": Grok 271, others 121 |
+| hungB | verified | logs: 0 war deaths, 55,204 hunger deaths |
+| g9B | verified | island3-swap1 score |
+| why3 | verified | island3-swap1 turn 13, Claude why; both parts are word for word |
+| g10B | verified | summary.json: Gemini wins island1-swap2, island2-swap2, island3-swap2 |
+| closeB | verified | island3-swap3 score |
+| countB | verified | summary.json wins_by_system |
+| whyC | verified | island.json equal_short 1.4 |
+| failB | verified | logs, harvest 0.5: 76.9 and 161.2 |
+| repB, repC | verified | replay_check.py: anarchy 9, communism 3 |
+| fedB, fedC | verified | logs: 8.39, 8.86, 7.46 per 100 per turn of 20 years |
+| mzB | verified | Anarchy 74.48 (21,375 / 287 side-turns) = 74, corrected from 75. Capitalism 71.52 = 72, communism 68.67 = 69 and monarchy 58.83 = 59 are right |
+| testB, testB2 | verified | README-island.md gate: monarchy 35% with mixed scripted leaders, no model call |
+| led | verified | summary.json wins_by_leader |
+| oddB | verified | summary.json: capitalism 3 of 3; the rest 1 of 9 (island3-swap3, communism) |
+| qtC | verified | summary.json switches |
+
 ## Fixes
 
-None.
+- Shot mzB (story.ts, AVERAGE TRUST): anarchy 75 corrected to 74 (Dec 28).

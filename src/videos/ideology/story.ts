@@ -150,7 +150,7 @@ const C: Cut[] = [
   one("g6B", w(31, "best"), (s, f) => LEAD(S22, "gemini", s, f, ai("g6", "SWAP 2: FINAL SCORE", [["gemini", 489.6, "490"], ["grok", 448.4, "448"], ["claude", 422], ["gpt", 358]], 540, [0]), "grin")),
   // 32
   one("g7", A(32), (s, f) => AREA(S23, "gpt", s, f, "smile")),
-  one("g7B", w(32, "beats"), (s, f) => LEAD(S23, "gpt", s, f, ai("g7", "SWAP 3: FINAL SCORE", [["gpt", 440.2, "440"], ["gemini", 432.6, "433"], ["grok", 385.4, "385"], ["claude", 303.4, "303"]], 500, [0]), "smile")),
+  one("g7B", w(32, "beats"), (s, f) => LEAD(S23, "gpt", s, f, ai("g7", "SWAP 3: FINAL SCORE", [["gpt", 440.2, "440.2"], ["gemini", 432.6, "432.6"], ["grok", 385.4, "385.4"], ["claude", 303.4, "303.4"]], 500, [0]), "smile")),
   one("g8", w(32, "swap", 2), (s, f) => AREA(S24, "gpt", s, f, "beam", -1)),
   // 33
   one("pat", A(33), (s, f) => FOUR(S24, "gpt", s, f)),
@@ -235,7 +235,7 @@ const C: Cut[] = [
   one("fedC", w(54, "monarchy"), (s, f) => LEAD(S23, "claude", s, f, sy("fed", "HUNGER DEATHS PER 100", [[cap, 8.4, "8"], [com, 8.9, "9"], [mon, 7.5, "7.5"]], 11, open(f, [0, 0, W(54, "7")]), f >= W(54, "7") ? [2] : []), "set", -1, -1)),
   // 55
   one("mz", A(55), (s, f) => AREA(S32, "gpt", s, f, "sad")),
-  one("mzB", w(55, "our"), (s, f) => LEAD(S32, "gpt", s, f, sy("trust", "AVERAGE TRUST", [[ana, 75], [cap, 72], [com, 69], [mon, 59]], 100, 4, f >= W(55, "59") ? [3] : []), "sad")),
+  one("mzB", w(55, "our"), (s, f) => LEAD(S32, "gpt", s, f, sy("trust", "AVERAGE TRUST", [[ana, 74], [cap, 72], [com, 69], [mon, 59]], 100, 4, f >= W(55, "59") ? [3] : []), "sad")),
   one("mzC", w(55, "lowest"), (s, f) => CLOSE(S32, "gpt", s, f, "sad")),
   // 56
   one("test", A(56), (s, f) => HIGH(S32, "gpt", s, f, -1, { light: "dusk" })),
