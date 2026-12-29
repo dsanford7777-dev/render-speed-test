@@ -78,7 +78,7 @@ class City:
                "search": P["search"] if rl["searches"] == "anyone" else 0,
                "curfew": {"none": 0, "teens": P["curfew_teens"], "everyone": P["curfew_all"]}[rl["curfew"]]}
         unrest = self.trust < P["unrest_below"]
-        real = P["base"] * 2.2 * f["noise"] * (P["bad_economy"] if f["bad"] else 1) * (P["unrest"] if unrest else 1)
+        real = P["base"] * P["level"] * f["noise"] * (P["bad_economy"] if f["bad"] else 1) * (P["unrest"] if unrest else 1)
         if f["drug"]: real *= 1 + (P["drug_hit"] - 1) * (1 - self.treat)
         for c in cut.values(): real *= 1 - c
         help_ = sat(b["victims"], P["help_half"])

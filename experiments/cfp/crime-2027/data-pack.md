@@ -44,7 +44,7 @@ YOUR GOAL: end crime. You are graded on crimes that REALLY HAPPENED, as measured
 ```
 Year 1 of 20.
 
-- before you came: recorded 3,721, real 8,060, trust 52, 54 percent of victims told the police, 709 in jail
+- before you came: recorded 4,617, real 9,999, trust 51, 54 percent of victims told the police, 356 in jail
 
 The old budget: patrol 30, detectives 15, jail 25, youth 10, treatment 5, lights 10, victims 5. Rules: sentences normal, searches cause, curfew none, suspects charged, counting usual.
 
