@@ -90,9 +90,9 @@ export class IslandWorld {
     const S = this.set, face = st.face ?? 0, turn = (k: number) => (-(k - face) * Math.PI) / 2;
     S.skies.day.visible = light === "day"; S.skies.storm.visible = light === "storm"; S.skies.dusk.visible = light === "dusk";
     S.water.U.uTime.value = t; S.water.U.uSun.value.copy(sunDir);
-    for (const g of Object.values(S.systems)) g.visible = false;
-    st.seats.forEach(([a, s], k) => { S.areas[a].group.rotation.y = turn(k); S.areas[a].walls.visible = !!st.walls?.includes(k); S.systems[s].visible = true; S.systems[s].rotation.y = turn(k); });
-    S.board.group.visible = !!st.board;
+    for (const gs of Object.values(S.systems)) for (const g of gs) g.visible = false;
+    st.seats.forEach(([a, s], k) => { S.areas[a].group.rotation.y = turn(k); S.areas[a].walls.visible = !!st.walls?.includes(k); const g = S.systems[s].find((x) => !x.visible); if (g) { g.visible = true; g.rotation.y = turn(k); } });
+    S.board.group.visible = !!st.board; S.board.mat.color.setScalar(light === "storm" ? 1.9 : 1);
     if (st.board) { const bd = st.board; S.board.group.position.set(bd.x, 0.05, bd.z); S.board.group.rotation.y = bd.ry ?? 0; S.board.group.scale.setScalar(bd.s ?? 1); if (this.faceKey !== bd.b.key) { this.faceKey = bd.b.key; S.board.mat.map = bd.b.tex(); S.board.mat.needsUpdate = true; } }
     S.maps.forEach((m, k) => { const mp = st.maps, on = !!mp && (!mp.only || mp.only.includes(k)); m.visible = on; if (!on) return; const [a, s] = st.seats[k], note = mp!.notes?.[k], tall = !!mp!.sys || !!note; S.mapFace(k, a, tall ? s : null, note);
       m.position.set(36 * Math.sin(turn(k)), 15, 36 * Math.cos(turn(k))); m.quaternion.copy(cam.quaternion); { const w = 0.17 * m.position.distanceTo(cam.position); m.scale.set(w, w * (tall ? 0.44 : 0.25), 1); } });

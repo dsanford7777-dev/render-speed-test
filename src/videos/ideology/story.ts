@@ -40,11 +40,11 @@ const C: Cut[] = [
   // 1
   one("h12", A(1), (s, f) => FOUR(S12, "grok", s, f, { claude: "smile", gpt: "smile", grok: "smile", gemini: "smile" })),
   one("hMonZero", w(1, "monarchy"), (s, f) => CLOSE(S11, "gemini", s, f, "sad", W(1, "never"))),
-  one("hQuit", w(1, "and"), (s, f) => CLOSE(S13q, "claude", s, f, "stern", -1, -1)),
+  one("hQuit", w(1, "and"), (s, f) => CLOSE(S13q, "claude", s, f, "stern")),
   // 2 a game
   one("game", A(2), (s, f) => LEAD(S11, "gpt", s, f, pg("game", "THIS IS A GAME", ["OUR RULES", "NOT A REAL", "COUNTRY"], [W(2, "rules")])(f), "set")),
   one("gameNo", w(2, "it"), (s, f) => HIGH(S11, "gemini", s, f)),
-  one("gameSame", w(2, "it", 2), (s, f) => FOUR(S11, "gemini", s, f, {}, -1, -1)),
+  one("gameSame", w(2, "it", 2), (s, f) => MAP(S11, s, f, { sys: true }, -1)),
   // 3 the four
   one("four", A(3), (s, f) => FOUR(S11, "claude", s, f, { claude: "smile", gpt: "smile", grok: "smile", gemini: "smile" })),
   one("lookC", w(3, "claude's"), (s, f) => AREA(S11, "claude", s, f)),
@@ -68,14 +68,14 @@ const C: Cut[] = [
   one("sysC", w(7, "they"), (s, f) => LEAD(S11, "claude", s, f, pg("sys", "A SYSTEM DECIDES", ["WHOSE PLAN", "HAPPENS", "WHO EATS"], [W(7, "plan"), W(7, "plan"), W(7, "eats")])(f))),
   // 8 to 11
   one("cap", A(8), (s, f) => AREA(S11, "grok", s, f, "set")),
-  one("capB", w(8, "private"), (s, f) => LEAD(S11, "grok", s, f, pg("cap", "CAPITALISM", ["LEADER: THE TAX", "OWNERS: THE REST", "SHORTAGE: POOR LOSE"], [0, W(8, "private"), W(8, "shortage")], SYS_COL.capitalism)(f))),
+  one("capB", w(8, "private"), (s, f) => LEAD(S11, "grok", s, f, pg("cap", "CAPITALISM", ["LEADER: TAX ONLY", "OWNERS: THE REST", "POOR GO WITHOUT"], [0, W(8, "private"), W(8, "shortage")], SYS_COL.capitalism)(f))),
   one("mon", A(9), (s, f) => AREA(S11, "gemini", s, f, "set", -1)),
-  one("monB", w(9, "but"), (s, f) => LEAD(S11, "gemini", s, f, pg("mon", "MONARCHY", ["WHOLE PLAN HAPPENS", "NEW RULER:", "TRUST TO THE MIDDLE"], [0, W(9, "crowned"), W(9, "trust")], SYS_COL.monarchy)(f))),
+  one("monB", w(9, "but"), (s, f) => LEAD(S11, "gemini", s, f, pg("mon", "MONARCHY", ["FULL PLAN", "NEW RULER PULLS", "TRUST TO MIDDLE"], [0, W(9, "crowned"), W(9, "trust")], SYS_COL.monarchy)(f))),
   one("ana", A(10), (s, f) => AREA(S11, "gpt", s, f, "set")),
   one("anaB", w(10, "the"), (s, f) => FOLK(S11, "gpt", s, f, "neutral")),
-  one("anaC", w(10, "it"), (s, f) => LEAD(S11, "gpt", s, f, pg("ana", "ANARCHY", ["ONLY SUGGESTIONS", "CAN'T ATTACK", "FOOD IS SHARED"], [0, W(10, "attack"), W(10, "food")], SYS_COL.anarchy)(f))),
+  one("anaC", w(10, "it"), (s, f) => LEAD(S11, "gpt", s, f, pg("ana", "ANARCHY", ["SUGGESTS ONLY", "CAN'T ATTACK", "SHARED FOOD"], [0, W(10, "attack"), W(10, "food")], SYS_COL.anarchy)(f))),
   one("com", A(11), (s, f) => AREA(S11, "claude", s, f, "set", -1)),
-  one("comB", w(11, "but"), (s, f) => LEAD(S11, "claude", s, f, pg("com", "COMMUNISM", ["WHOLE PLAN HAPPENS", "FOOD IS SHARED", "TRADES WITH ALLIES"], [0, 0, W(11, "trade")], SYS_COL.communism)(f))),
+  one("comB", w(11, "but"), (s, f) => LEAD(S11, "claude", s, f, pg("com", "COMMUNISM", ["FULL PLAN", "SHARED FOOD", "ONLY ALLY TRADE"], [0, 0, W(11, "trade")], SYS_COL.communism)(f))),
   // 12 the goal
   one("goal", A(12), (s, f) => FOLK(S11, "claude", s, f, "smile")),
   one("goalB", w(12, "that"), (s, f) => BOARDS(S11, "claude", s, f, pg("goal", "LIVING WELL MEANS", ["FED", "HOUSED", "TRUST"], [W(12, "fed"), W(12, "housed"), W(12, "trusting")])(f))),
@@ -83,9 +83,10 @@ const C: Cut[] = [
   // 13 the swap
   one("swap", A(13), (s, f) => MAP(S12, s, f, { sys: true }, -1)),
   one("swapB", w(13, "same", 2), (s, f) => HIGH(S12, "grok", s, f, 1, { light: "storm" })),
-  one("swapC", w(13, "until"), (s, f) => BOARDS(S13, "gemini", s, f, grid("led", "TURNS WITH EACH SYSTEM", GRID))),
+  one("swapC", w(13, "until"), (s, f) => BOARDS(S13, "gemini", s, f, grid("led", "GAMES WITH EACH SYSTEM", GRID))),
   // 14 island 1
   one("i1", A(14), (s, f) => MAP(S11, s, f)),
+  one("i1B", w(14, "grok"), (s, f) => HIGH(S11, "grok", s, f)),
   // 15
   one("y160", A(15), (s, f) => FOLK(S11, "grok", s, f, "beam")),
   one("y160B", w(15, "grok's"), (s, f) => LEAD(S11, "grok", s, f, ai("y160", "LIVING WELL, YEAR 160", [["grok", 722], ["gpt", 492], ["gemini", 322], ["claude", 295]], 800, f >= W(15, "722") ? [0] : []), "grin")),
@@ -112,7 +113,7 @@ const C: Cut[] = [
   one("y300", A(21), (s, f) => LEAD(S13, "claude", s, f, ai("y300", "LIVING WELL, YEAR 300", [["claude", 318], ["gpt", 264], ["gemini", 208], ["grok", 204]], 360, [0]), "set")),
   one("y300B", w(21, "and"), (s, f) => CLOSE(S13, "claude", s, f, "resolve", W(21, "quits"))),
   // 22
-  one("why1", A(22), (s, f) => LEAD(S13, "claude", s, f, pg("why1", "CLAUDE'S REASON", ["\"30 PERCENT OF", "OUR PLAN HAPPENS\"", "\"THE POOR GO HUNGRY\""], [W(22, "30"), W(22, "plan"), W(22, "poor")], AI_COL.claude)(f), "stern", -1, -1)),
+  one("why1", A(22), (s, f) => LEAD(S13, "claude", s, f, pg("why1", "CLAUDE'S REASON", ["\"30 PERCENT OF", "OUR PLAN\"", "\"THE POOR", "GO HUNGRY\""], [W(22, "30"), W(22, "plan"), W(22, "poor"), W(22, "hungry")], AI_COL.claude)(f), "stern", -1, -1)),
   one("why1B", w(22, "poor"), (s, f) => FOLK(S13, "claude", s, f, "sad")),
   // 23
   one("turn", A(23), (s, f) => AREA(S13q, "claude", s, f, "set", -1)),
@@ -137,7 +138,7 @@ const C: Cut[] = [
   // 28
   one("why2", A(28), (s, f) => CLOSE(S14q, "grok", s, f, "angry")),
   one("why2B", w(28, "it"), (s, f) => BOARDS(S14q, "grok", s, f, ai("g4", "SWAP 4: FINAL SCORE", [["gpt", 348], ["grok", 316.8, "317"], ["claude", 314.6, "315"], ["gemini", 225.8, "226"]], 400, f >= W(28, "but") ? [0] : [1]))),
-  one("g4W", w(28, "wins"), (s, f) => CLOSE(S14q, "gpt", s, f, "beam", -1, -1)),
+  one("g4W", w(28, "gpt", 2), (s, f) => CLOSE(S14q, "gpt", s, f, "beam")),
   // 29 island 2
   one("i2", A(29), (s, f) => MAP(S21, s, f, { sys: true }, 1, { light: "storm" })),
   one("i2B", w(29, "5"), (s, f) => HIGH(S21, "gemini", s, f, -1, { light: "storm" })),
@@ -153,7 +154,7 @@ const C: Cut[] = [
   one("g8", w(32, "swap", 2), (s, f) => AREA(S24, "gpt", s, f, "beam", -1)),
   // 33
   one("pat", A(33), (s, f) => FOUR(S24, "gpt", s, f)),
-  one("patB", w(33, "on"), (s, f) => BOARDS(S24, "gpt", s, f, pg("pat", "ISLAND 2, ALL 4 SWAPS", ["1ST AND 2ND:", "CAPITALISM, ANARCHY", "LAST: MONARCHY"], [0, W(33, "capitalism"), W(33, "monarchy")])(f))),
+  one("patB", w(33, "capitalism"), (s, f) => BOARDS(S24, "gpt", s, f, pg("pat", "ISLAND 2, ALL 4 SWAPS", ["1ST AND 2ND:", "CAPITALISM", "AND ANARCHY", "LAST: MONARCHY"], [0, W(33, "capitalism"), W(33, "anarchy"), W(33, "monarchy")])(f))),
   one("patC", w(33, "dead"), (s, f) => CLOSE(S24, "grok", s, f, "sad", W(33, "last"))),
   one("patD", w(33, "under"), (s, f) => AREA(S24, "grok", s, f, "sad", -1)),
   // 34 no war
@@ -166,13 +167,14 @@ const C: Cut[] = [
   one("sold", A(36), (s, f) => MARCH(S14, "grok", "grok", s, f)),
   one("soldB", w(36, "about"), (s, f) => MARCH(S13, "claude", "claude", s, f, -1, { light: "day" })),
   // 37
-  one("peace", A(37), (s, f) => LEAD(S13, "claude", s, f, pg("peace", "CLAUDE'S REASON", ["\"TRADE AND ALLIANCE", "GROW FOOD AND TOOLS", "FASTER THAN WAR\""], [W(37, "trade"), W(37, "food"), W(37, "faster")], AI_COL.claude)(f), "smile")),
+  one("peace", A(37), (s, f) => LEAD(S13, "claude", s, f, pg("peace", "CLAUDE'S REASON", ["\"TRADE AND", "ALLIANCE GROW", "FOOD AND TOOLS", "FASTER THAN WAR\""], [W(37, "trade"), W(37, "alliance"), W(37, "food"), W(37, "faster")], AI_COL.claude)(f), "smile")),
   // 38
   one("lone", A(38), (s, f) => CLOSE(S21, "grok", s, f, "stern", -1, -1)),
-  one("loneB", w(38, "271"), (s, f) => LEAD(S21, "grok", s, f, bars("lone", "NO TRADE, NO ALLIANCE", [["GROK", "271", 0.9, AI_COL.grok], ["OTHER 3", "121", 0.4, "#8a8480"]], f >= W(38, "other") ? 2 : 1), "stern")),
+  one("loneB", w(38, "271"), (s, f) => LEAD(S21, "grok", s, f, bars("lone", "NO TRADE, NO ALLIANCE", [["GROK", "271", 0.9, AI_COL.grok], ["OTHER 3", "121", 0.4, "#8a8480"]], 1), "stern")),
+  one("loneC", w(38, "the", 2), (s, f) => BOARDS(S21, "claude", s, f, bars("lone", "NO TRADE, NO ALLIANCE", [["GROK", "271", 0.9, AI_COL.grok], ["OTHER 3", "121", 0.4, "#8a8480"]], f >= W(38, "121") ? 2 : 1), -1)),
   // 39
   one("hung", A(39), (s, f) => FOUR(S22, "gpt", s, f)),
-  one("hungB", w(39, "hunger"), (s, f) => BOARDS(S22, "gpt", s, f, pg("hung", "ALL 12 ISLANDS", ["KILLED BY WAR: 0", "BY HUNGER: 55,000"], [0, W(39, "55,000")])(f))),
+  one("hungB", w(39, "hunger"), (s, f) => BOARDS(S22, "gpt", s, f, pg("hung", "ALL 12 ISLANDS", ["WAR DEATHS: 0", "HUNGER: 55,000"], [0, W(39, "55,000")])(f))),
   one("hungC", w(39, "every"), (s, f) => FOLK(S22, "claude", s, f, "sad", -1, 1, { light: "storm" })),
   one("hungD", w(39, "no"), (s, f) => HIGH(S22, "gemini", s, f, 1, { light: "storm" })),
   // 40 island 3
@@ -182,8 +184,8 @@ const C: Cut[] = [
   // 41
   one("q2", A(41), (s, f) => CLOSE(S31, "claude", s, f, "resolve", W(41, "quits"))),
   one("q2B", w(41, "for"), (s, f) => AREA(S31q, "claude", s, f, "set")),
-  one("why3", w(41, "its"), (s, f) => LEAD(S31q, "claude", s, f, pg("why3", "CLAUDE'S REASON", ["\"ONLY 35 PERCENT OF", "OUR PLAN\"", "\"THE POOREST STARVED\""], [W(41, "35"), W(41, "plan"), W(41, "poorest")], AI_COL.claude)(f), "stern")),
-  one("q2C", w(41, "it"), (s, f) => CLOSE(S31q, "claude", s, f, "weary", -1, -1)),
+  one("why3", w(41, "its"), (s, f) => LEAD(S31q, "claude", s, f, pg("why3", "CLAUDE'S REASON", ["\"35 PERCENT OF", "OUR PLAN\"", "\"THE POOREST", "STARVED\""], [W(41, "35"), W(41, "plan"), W(41, "poorest"), W(41, "starved")], AI_COL.claude)(f), "stern")),
+  one("q2C", w(41, "it"), (s, f) => CLOSE(S31q, "claude", s, f, "weary")),
   // 42
   one("g10", A(42), (s, f) => AREA(S32, "gemini", s, f, "beam")),
   one("g10B", w(42, "that's"), (s, f) => LEAD(S32, "gemini", s, f, bars("g10", "GEMINI + CAPITALISM", [["ISLAND 1", "WON", 1, AI_COL.gemini], ["ISLAND 2", "WON", 1, AI_COL.gemini], ["ISLAND 3", "WON", 1, AI_COL.gemini]]), "beam")),
@@ -194,7 +196,7 @@ const C: Cut[] = [
   // 44
   one("fam", A(44), (s, f) => AREA(S33g, "claude", s, f, "nervous", -1)),
   one("famB", w(44, "the"), (s, f) => FOLK(S33g, "claude", s, f, "sad", -1, 1, { light: "storm" })),
-  one("famC", w(44, "so"), (s, f) => CLOSE(S33g, "claude", s, f, "resolve", W(44, "quits"), -1)),
+  one("famC", w(44, "so"), (s, f) => CLOSE(S33g, "claude", s, f, "resolve", W(44, "quits"))),
   one("famD", w(44, "for", 2), (s, f) => AREA(S33q, "claude", s, f, "set")),
   // 45
   one("three", A(45), (s, f) => MAP(S33q, s, f)),
@@ -210,12 +212,12 @@ const C: Cut[] = [
   one("count", A(48), (s, f) => HIGH(S34, "gemini", s, f)),
   one("countB", w(48, "capitalism"), (s, f) => BOARDS(S34, "gemini", s, f, sy("count", "WINS, 12 ISLANDS", [[cap, 7], [ana, 3], [com, 2], [mon, 0]], 8, open(f, [W(48, "7"), W(48, "3"), W(48, "2"), W(48, "0")])))),
   // 49
-  one("rem", A(49), (s, f) => CLOSE(S13q, "claude", s, f, "sly", -1, -1)),
+  one("rem", A(49), (s, f) => CLOSE(S13q, "claude", s, f, "sly")),
   one("remB", w(49, "game"), (s, f) => AREA(S13q, "claude", s, f, "smile")),
   // 50
   one("why", A(50), (s, f) => AREA(S22, "gemini", s, f, "smile")),
   one("whyB", w(50, "when"), (s, f) => FOLK(S22, "claude", s, f, "sad")),
-  one("whyC", w(50, "so"), (s, f) => LEAD(S22, "claude", s, f, pg("why", "SHARED FOOD, OUR RULE", ["A SHORTAGE COUNTS", "40% HARDER"], [0, W(50, "40%")])(f))),
+  one("whyC", w(50, "so", 2), (s, f) => LEAD(S22, "claude", s, f, pg("why", "SHARED FOOD, OUR RULE", ["A SHORTAGE", "COUNTS", "40% HARDER"], [0, 0, W(50, "40%")])(f))),
   // 51
   one("fail", A(51), (s, f) => HIGH(S22, "claude", s, f, -1, { light: "storm" })),
   one("failB", w(51, "communist"), (s, f) => BOARDS(S22, "claude", s, f, sy("fail", "LIVING WELL, BAD HARVESTS", [[com, 77], [cap, 161]], 190, open(f, [W(51, "77"), W(51, "161")])))),
@@ -230,12 +232,15 @@ const C: Cut[] = [
   // 54
   one("fed", A(54), (s, f) => FOLK(S23, "gemini", s, f, "sad")),
   one("fedB", w(54, "a"), (s, f) => BOARDS(S23, "gemini", s, f, sy("fed", "HUNGER DEATHS PER 100", [[cap, 8.4, "8"], [com, 8.9, "9"], [mon, 7.5, "7.5"]], 11, open(f, [W(54, "8"), W(54, "9"), W(54, "7")]), f >= W(54, "monarchy") ? [2] : []))),
+  one("fedC", w(54, "monarchy"), (s, f) => LEAD(S23, "claude", s, f, sy("fed", "HUNGER DEATHS PER 100", [[cap, 8.4, "8"], [com, 8.9, "9"], [mon, 7.5, "7.5"]], 11, open(f, [0, 0, W(54, "7")]), f >= W(54, "7") ? [2] : []), "set", -1, -1)),
   // 55
   one("mz", A(55), (s, f) => AREA(S32, "gpt", s, f, "sad")),
   one("mzB", w(55, "our"), (s, f) => LEAD(S32, "gpt", s, f, sy("trust", "AVERAGE TRUST", [[ana, 75], [cap, 72], [com, 69], [mon, 59]], 100, 4, f >= W(55, "59") ? [3] : []), "sad")),
+  one("mzC", w(55, "lowest"), (s, f) => CLOSE(S32, "gpt", s, f, "sad")),
   // 56
   one("test", A(56), (s, f) => HIGH(S32, "gpt", s, f, -1, { light: "dusk" })),
-  one("testB", w(56, "we"), (s, f) => LEAD(S32, "gpt", s, f, pg("test", "TEST GAMES, NO AI", ["SCRIPTED PLAYERS", "SOME ATTACK", "MONARCHY WINS MOST"], [0, W(56, "attack"), W(56, "monarchy")])(f), "set", -1, -1)),
+  one("testB", w(56, "we"), (s, f) => LEAD(S32, "gpt", s, f, pg("test", "TEST GAMES, NO AI", ["SCRIPTED PLAYERS", "SOME ATTACK", "MONARCHY ON TOP"], [0, W(56, "attack"), W(56, "monarchy")])(f), "set", -1, -1)),
+  one("testB2", w(56, "when"), (s, f) => BOARDS(S32, "gpt", s, f, pg("test", "TEST GAMES, NO AI", ["SCRIPTED PLAYERS", "SOME ATTACK", "MONARCHY ON TOP"], [0, 0, W(56, "monarchy")])(f))),
   one("testC", w(56, "these"), (s, f) => FOUR(S32, "gpt", s, f, { claude: "smile", gpt: "smile", grok: "smile", gemini: "smile" })),
   // 57
   one("led", A(57), (s, f) => BOARDS(S32, "grok", s, f, bars("led", "ISLANDS WON", [["GPT", "4", 0.9, AI_COL.gpt], ["GEMINI", "4", 0.9, AI_COL.gemini], ["CLAUDE", "2", 0.45, AI_COL.claude], ["GROK", "2", 0.45, AI_COL.grok]], open(f, [W(57, "gpt"), W(57, "gemini"), W(57, "claude"), W(57, "grok")])))),

@@ -151,7 +151,7 @@ const sky = (G: THREE.Object3D, kind: SkyKind, top: string, r: number) => {
   const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 900, 64, 1, true), new THREE.MeshBasicMaterial({ map: tx, side: THREE.BackSide, fog: false, depthWrite: false })); m.position.set(0, 450 - 122, 0); m.layers.set(NOINK); m.renderOrder = -6;
   const lid = new THREE.Mesh(new THREE.CircleGeometry(r, 64), new THREE.MeshBasicMaterial({ color: new THREE.Color(top), fog: false, depthWrite: false, side: THREE.DoubleSide })); lid.rotation.x = Math.PI / 2; lid.position.y = 449.5; lid.renderOrder = -5; lid.layers.set(NOINK); m.add(lid); G.add(m); return m; };
 
-export type IslandSet = { group: THREE.Group; skies: Record<SkyKind, THREE.Mesh>; areas: Record<AI, AreaSet>; systems: Record<Sys, THREE.Group>; water: ReturnType<typeof waterMat>;
+export type IslandSet = { group: THREE.Group; skies: Record<SkyKind, THREE.Mesh>; areas: Record<AI, AreaSet>; systems: Record<Sys, THREE.Group[]>; water: ReturnType<typeof waterMat>;
   board: { group: THREE.Group; mat: THREE.MeshLambertMaterial }; maps: THREE.Mesh[]; mapFace: (i: number, a: AI, s: Sys | null, note?: string) => void };
 export const BOARD = { w: 5.7, h: 3.8, y0: 0.95 };
 export function buildIsland(): IslandSet {
@@ -163,7 +163,7 @@ export function buildIsland(): IslandSet {
   b.add(new THREE.CylinderGeometry(10, 10, 0.4, 56).translate(0, -0.15, 0), M("isPlaza", "#cfc8ba")); b.add(new THREE.CylinderGeometry(3.4, 3.4, 0.1, 40).translate(0, 0.07, 0), M("isPlaza2", "#b0a896"));
   const skies = { day: sky(G, "day", "#3f7ccc", 900), storm: sky(G, "storm", "#3c4350", 899), dusk: sky(G, "dusk", "#4a4a80", 898) };
   const areas = {} as IslandSet["areas"], systems = {} as IslandSet["systems"];
-  for (const a of AIS) { areas[a] = buildArea(a); G.add(areas[a].group); } for (const s of SYSS) { systems[s] = buildSystem(s); G.add(systems[s]); }
+  for (const a of AIS) { areas[a] = buildArea(a); G.add(areas[a].group); } for (const s of SYSS) { const g = buildSystem(s); systems[s] = [g, g.clone(true), g.clone(true)]; G.add(...systems[s]); } // up to three sides lead the same system after a leader quits
   // the notice board: two posts, a frame, a face; it stands wherever a shot wants it
   const bg = new THREE.Group(), bb = new Batch(), mat = pic(page("blank", "", [""]).tex()), { w, h, y0 } = BOARD; for (const x of [-w / 2 - 0.16, w / 2 + 0.16]) bb.add(B(x - 0.12, 0, 0.05, x + 0.12, y0 + h + 0.3, 0.29), M("isPost", "#5a4030"));
   bb.add(B(-w / 2 - 0.14, y0 - 0.14, 0, w / 2 + 0.14, y0 + h + 0.14, 0.12), M("isPostD", "#33241a")); bb.build(bg, true); plane(bg, w, h, 0, y0 + h / 2, -0.03, mat); noInk(bg); G.add(bg);
