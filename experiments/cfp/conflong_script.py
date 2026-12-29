@@ -103,7 +103,7 @@ LINES = [
 "But maybe {number one|number 1} is the wrong question. Tough can mean 3 different things. So we asked about all 3.",
 "First. Whose best teams are the best? The SEC almost lost this one. 7 answers said the SEC. 5 said the Big 12. Gemini said the Big 12 every time.",
 "Second. Which conference is hardest from top to bottom? This time the SEC did lose. The Big Ten got 6 votes. The Big 12 got 3. And the SEC got 3.",
-"Think about that. Half of the answers said the Big Ten was the deepest conference in the country. The same Big Ten whose losing teams went 3-6. And not one answer made it number 1.",
+"Think about that. Half of the answers said the Big Ten was the deepest conference in the country. The same Big Ten whose losing teams went 3-6. And not one answer made it number 1. Think they got your conference wrong? Subscribe, and tell us what to test next.",
 "And third. Which team played the hardest schedule in the country? Half of the answers said Texas.",
 "That's a good pick. Texas played 10 teams with winning records. Nobody in the country played more.",
 "But Gemini picked a team that went 3-9. It picked it all 3 times. Purdue.",

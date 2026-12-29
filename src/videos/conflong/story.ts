@@ -180,6 +180,7 @@ const ROWS: Row[] = [
   [44, 0, C(CIG, "grin", "deepest"), pill("6 OF 12", "Big Ten is deepest", "half", 104)],
   [44, "same", C(ct("Rutgers"), "dazed", "number"), pill("3-6", "Big Ten losers, outside", "3-6", 104)],
   [44, ["and", 1], C(SMART, "smile", "number"), pill("0 OF 12", "Big Ten at number 1", "not", 104)],
+  [44, ["think", 2], H("claude", "smile", "subscribe"), pill("SUBSCRIBE", "tell us what to test next", "subscribe", 96)],
   [45, 0, SC("sched", "WHICH TEAM?", GOLD, ["HARDEST", "SCHEDULE"], ["hardest", "schedule"])],
   [45, "half", C(SARK, "grin", "texas"), pill("6 OF 12", "said Texas", "half", 104)],
   [46, 0, C(SARK, "smile", "10"), pill("10", "winning opponents", "10", 120)],
