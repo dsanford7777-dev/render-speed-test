@@ -1,1 +1,13 @@
-[{"channel": "ai", "action": "list_pending"}]
+[
+  {
+    "channel": "ai",
+    "videoId": "WpCWFqTFpJs",
+    "action": "thumbnail",
+    "title": "We Put Alabama in Boise State's Playoff Spot. Only One AI Had Them Winning a Game #ai #shorts",
+    "file": "thumbs/covers/BamaIn.jpg"
+  },
+  {
+    "channel": "ai",
+    "action": "list_pending"
+  }
+]
