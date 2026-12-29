@@ -21,7 +21,7 @@ export type Build = "adult" | "stout" | "kid";
 export type Outfit = {
   jacket: string; pants: string; boots: string; hat?: string | null; belt?: string | null; buttons?: string; rifle?: boolean;
   /** where the hanging right hand grips the rifle at the order, 0 = butt .. 1 = muzzle (default 0.1) */ grip?: number;
-  sash?: string; sword?: boolean; /** hat "m1" (the WWII steel helmet): a medic's white disc with a red cross on it */ medic?: boolean; /** a spear held at the order instead of the rifle (medieval foot) */ spear?: boolean; /** a cross on the tunic (colour), e.g. Bologna's red cross on white */ cross?: string; moustache?: string; /** visor cap: the coloured band round it */ band?: string; /** a kerchief tied over the nose and mouth (colour) */ bandana?: string; /** a full beard (colour): cheeks and chin, the mouth drawn over it */ beard?: string; /** beard: no dark patch behind the mouth (the patch reads as an open mouth on a closed-mouth face) */ beardNoPatch?: boolean; /** beard: trimmed close, no long point under the chin */ beardShort?: boolean; skin?: string; head?: number; cap?: string; hair?: string; dress?: string;
+  sash?: string; sword?: boolean; /** hat "m1" (the WWII steel helmet): a medic's white disc with a red cross on it */ medic?: boolean; /** a spear held at the order instead of the rifle (medieval foot) */ spear?: boolean | "big"; /** a cross on the tunic (colour), e.g. Bologna's red cross on white */ cross?: string; moustache?: string; /** visor cap: the coloured band round it */ band?: string; /** a kerchief tied over the nose and mouth (colour) */ bandana?: string; /** a full beard (colour): cheeks and chin, the mouth drawn over it */ beard?: string; /** beard: no dark patch behind the mouth (the patch reads as an open mouth on a closed-mouth face) */ beardNoPatch?: boolean; /** beard: trimmed close, no long point under the chin */ beardShort?: boolean; skin?: string; head?: number; cap?: string; hair?: string; dress?: string;
   build?: Build;
   /** costume detail (front view): shirt front + lapels, tie, plaid lines, braces */
   shirt?: string; tie?: string; plaid?: string; braces?: string; /** capotain hat's buckle colour */ buckle?: string;
@@ -494,9 +494,9 @@ const faceSide = (p: Pen, hx: number, hy: number, W: number, expr: Expr, lid: nu
 };
 
 /** a spear from the butt a to the head b: ash shaft, an iron leaf blade at b */
-const spearAt = (p: Pen, a: P2, b: P2, u: number) => {
-  const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, ux = (b[0] - a[0]) / d, uy = (b[1] - a[1]) / d, nx = -uy, ny = ux, L = 34 * u, Wd = 7 * u;
-  p.band([a, b], "#8a5e36", 4.6 * u, 1.4 * u, "round");
+const spearAt = (p: Pen, a: P2, b: P2, u: number, k = 1) => {
+  const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, ux = (b[0] - a[0]) / d, uy = (b[1] - a[1]) / d, nx = -uy, ny = ux, L = 34 * u * k, Wd = 7 * u * k;
+  p.band([a, b], "#8a5e36", 4.6 * u * k, 1.4 * u, "round");
   const tip: P2 = [b[0] + ux * L, b[1] + uy * L], mid: P2 = [b[0] + ux * L * 0.35, b[1] + uy * L * 0.35];
   p.poly([b, [mid[0] + nx * Wd, mid[1] + ny * Wd], tip, [mid[0] - nx * Wd, mid[1] - ny * Wd]], "#c9ced6", 1.8 * u);
 };
@@ -1071,7 +1071,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   };
   const sw = mode === "march" || mode === "stroll" ? Math.sin(two * phase) : 0;
   // rifle at the order: butt by the right hip, held by the hanging right hand, muzzle past the crown
-  const R0: P2 = [300 + 47 * u, torsoBot + (o.spear ? 0.5 : 0.12) * HH], R1: P2 = [300 + (o.spear ? 60 : 64) * u, crown - (o.spear ? 0.95 : 0.32) * HH];
+  const R0: P2 = [300 + (o.spear === "big" ? 74 : 47) * u, torsoBot + (o.spear ? 0.5 : 0.12) * HH], R1: P2 = [300 + (o.spear === "big" ? 96 : o.spear ? 60 : 64) * u, crown - (o.spear === "big" ? 0.7 : o.spear ? 0.95 : 0.32) * HH];
   const rifle = (!!o.rifle || !!o.spear) && (mode === "march" || mode === "stand" || mode === "stroll" || mode === "kneel");
   // the harness: the knot (above the head when hanging in it, on the chest otherwise) and the two ends of the chest band
   const HK: P2 = mode === "sling" ? [300, crown - SLING_KNOT * HH] : [tcx, chin + 0.3 * HH], HB = (side: number): P2 => [tcx + side * 0.98 * T.a, chin + 0.34 * HH];
@@ -1115,7 +1115,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   }
   const drawArm = (a: Arm) => { p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u * LOOK.limb, armCol); p.dot(a.pts[2][0], a.pts[2][1], 5.5 * u); };
   // behind the body: rifle, sword, arms
-  if (rifle && o.spear) spearAt(p, R0, R1, u);
+  if (rifle && o.spear) spearAt(p, R0, R1, u, o.spear === "big" ? 2 : 1);
   else if (rifle) {
     p.band([R0, R1], "#7a4b2a", 5 * u, 1.5 * u, "round");
     p.band([lerp2(R0, R1, 0.6), R1], "#8d949c", 2.4 * u, 1.2 * u, "round");
@@ -1417,7 +1417,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     const hx = isNear ? front + 2 * u + A * (s1 + 1) / 2 : backE - 2 * u - A * (1 - s1) / 2, hy = S[1] + (0.86 - 0.1 * Math.abs(s1)) * aLen;
     return [S, [S[0] + (hx - S[0]) * 0.35, S[1] + 0.47 * aLen], [hx, hy]]; };
   const rifle = (!!o.rifle || !!o.spear) && (mode === "march" || mode === "stand");
-  const B0: P2 = [tcx + 0.72 * T.a, chin + (o.spear ? 1.0 : 0.58) * HH], B1: P2 = o.spear ? [tcx + 0.2 * T.a, crown - 1.0 * HH] : [tcx - 0.95 * T.a - 22 * u, crown - 0.4 * HH];
+  const big = o.spear === "big", B0: P2 = big ? [tcx + 2.3 * T.a, chin + 1.3 * HH] : [tcx + 0.72 * T.a, chin + (o.spear ? 1.0 : 0.58) * HH], B1: P2 = big ? [tcx + 2.0 * T.a, crown - 0.6 * HH] : o.spear ? [tcx + 0.2 * T.a, crown - 1.0 * HH] : [tcx - 0.95 * T.a - 22 * u, crown - 0.4 * HH];
   let near: [P2, P2, P2], far: [P2, P2, P2] | null;
   if (upright) { const hN: P2 = [300 + 0.42 * HH, hipY - 0.22 * HH];   // hands low over the pommel on the reins, elbows bent at the hips
     near = [S, [S[0] - 0.02 * HH, S[1] + 0.48 * HH], hN]; far = [S, [S[0] - 0.05 * HH, S[1] + 0.44 * HH], [hN[0] - 6 * u, hN[1] - 0.03 * HH]]; }
@@ -1478,7 +1478,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     if (!o.dress && !o.collar && !o.chestBig) for (let i = o.shirt ? 2 : 0; i < 3; i++) { const y = chin + 0.16 * HH + i * 0.24 * HH; p.dot(tcx + 0.8 * T.a, y, 3 * u, INK); p.dot(tcx + 0.8 * T.a, y, 2.2 * u, o.buttons ?? shade(o.jacket, 0.7)); }
   });
   p.inkRing(tp, ow, thick);
-  if (rifle && o.spear) spearAt(p, B0, B1, u);
+  if (rifle && o.spear) spearAt(p, B0, B1, u, big ? 2 : 1);
   else if (rifle) {
     p.band([B0, B1], "#7a4b2a", 5 * u, 1.5 * u, "round");
     p.band([lerp2(B0, B1, 0.6), B1], "#8d949c", 2.4 * u, 1.2 * u, "round");
