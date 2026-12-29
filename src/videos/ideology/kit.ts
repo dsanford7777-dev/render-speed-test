@@ -68,8 +68,8 @@ export const FOLK = (seats: Seats, a: AI, s: ShotDef, f: number, expr: Expr, kAt
   people: [[2.6, 16.8, 1], [1.0, 17.3, 2], [-0.6, 16.9, 3], [-2.2, 17.4, 1], [3.9, 18.6, 3], [-3.7, 18.5, 2], [0.2, 19.2, 1]].map(([px, pz, n]) => P(`${a}:${n}`, px, pz, expr, 0, { extra: pz > 18 })),
   cam: kick(mv(s, f, { pos: [1.4 * dir, 2.1, 8.6], look: [0.1, 1.75, 17], fov: 40 }, { pos: [0.2 * dir, 2.0, 9.4], look: [0, 1.75, 17], fov: 40 }), f, kAt), ...x });
 /** soldiers of one AI march across another's street, spears up; the area's leader watches */
-export const MARCH = (seats: Seats, at: AI, from: AI, s: ShotDef, f: number, dir = 1, x: X = {}): St3 => { const d = (f - s.a) * 0.045; return { light: "dusk", seats, face: sideOf(seats, at), dof: 0, shadowR: 44, focus: [0, 1.5, 17],
-  people: Array.from({ length: 8 }, (_, i) => { const px = dir * (-5.5 - i * 1.55 + d + (i % 2) * 0.3) + dir * 4.5; return { ...P(`${from}:s${(i % 3) + 1}`, px, 16.2 + (i % 2) * 1.15, "stern", 0, { extra: true }), side: { phase: ((f - s.a) * 0.035 + i * 0.27) % 1, mirror: dir < 0, stride: 0.85 } }; }),
+export const MARCH = (seats: Seats, at: AI, from: AI, s: ShotDef, f: number, dir = 1, x: X = {}): St3 => { const v = Math.min(1, 3.4 / ((s.b - s.a) * 0.045)), d = (f - (s.a + s.b) / 2) * 0.045 * v; return { light: "dusk", seats, face: sideOf(seats, at), dof: 0, shadowR: 44, focus: [0, 1.5, 17],
+  people: Array.from({ length: 5 }, (_, i) => { const px = dir * (3 - i * 1.55 + d + (i % 2) * 0.3); return { ...P(`${from}:s${(i % 3) + 1}`, px, 16.2 + (i % 2) * 1.15, "stern", 0, { extra: true }), side: { phase: ((f - s.a) * 0.035 * v + i * 0.27) % 1, mirror: dir < 0, stride: 0.85 } }; }),
   cam: mv(s, f, { pos: [-0.8 * dir, 2.0, 6.6], look: [0, 2.15, 17], fov: 42 }, { pos: [0.5 * dir, 1.95, 7.2], look: [0, 2.1, 17], fov: 42 }), ...x }; };
 
 /** the camera travels between neighbouring shots of one area; a change of area or a far move is a straight cut */
