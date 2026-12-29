@@ -26,10 +26,10 @@ ok("32 both", [len(inn(NR, t)) + len(inn(EW, t)) for t in T], [12, 9, 2])
 ok("20 Claude best Boise State seed", min(s for m, _, s in inn(NR, T[0]) if m == M["claude"]), 7)
 ok("23 New Mexico over Boise State, Gemini", [("New Mexico" in x["bracket"], T[0] in x["bracket"]) for x in NR if x["model"] == M["gemini"]], [(True, False)] * 3)
 ok("28 Gemini USC", sum(m == M["gemini"] for m, *_ in inn(EW, "USC")), 3)
-ok("55 GPT USC", sum(m == M["gpt"] for m, *_ in inn(EW, "USC")), 3)
-ok("60 Grok Alabama in 6 tries", sum(m == M["grok"] for m, *_ in inn(NR, T[2]) + inn(EW, T[2])), 1)
-ok("66 BYU in easy-win brackets", len(inn(EW, "BYU")), 0)
-ok("67 Georgia champion, easy wins", sum(x["champion"] == "Georgia" for x in EW), 12)
+ok("56 GPT USC", sum(m == M["gpt"] for m, *_ in inn(EW, "USC")), 3)
+ok("61 Grok Alabama in 6 tries", sum(m == M["grok"] for m, *_ in inn(NR, T[2]) + inn(EW, T[2])), 1)
+ok("67 BYU in easy-win brackets", len(inn(EW, "BYU")), 0)
+ok("68 Georgia champion, easy wins", sum(x["champion"] == "Georgia" for x in EW), 12)
 def game(run, gid):
     """From the raw answers: GPT's tries 2 and 3 of the USC run are flagged only for other scores written loser first."""
     for m in M:
@@ -48,13 +48,13 @@ W = [g for g in A if g[2] == "Alabama"]
 ok("45-46 GPT", [(g[0], g[5], g[6]) for g in W], [(M["gpt"], "27-24", c) for c in (54, 53, 52)])
 ok("47 Rose Bowl", [(g[2], g[4]) for g in game("cfp-swapin-alabama-1", "QF-ROSE") if g[0] == M["gpt"]], [("Wake Forest", 3)] * 3)
 ros = [g for r in ("cfp-swapin-usc-1", "cfp-swapin-alabama-1") for g in game(r, "QF-ROSE") if "Texas" in g[2:4]]
-ok("68 Wake Forest v Texas", (len(ros), sum(g[2] == "Wake Forest" for g in ros)), (21, 21))
+ok("69 Wake Forest v Texas", (len(ros), sum(g[2] == "Wake Forest" for g in ros)), (21, 21))
 quote(22, "cfp-norank-1", "grok", next(t for t in (1, 2, 3) if "yet lost the three biggest tests" in text("cfp-norank-1", "grok", t).lower()), "yet lost the three biggest tests")
 quote(28, "cfp-easywins-1", "gemini", 1, "no bad losses", "quality wins")
 quote(42, "cfp-swapin-usc-1", "gemini", next(t for t in (1, 2, 3) if "struggled on the road" in text("cfp-swapin-usc-1", "gemini", t).lower()), "struggled on the road against top defenses")
-quote(53, "cfp-swapin-alabama-1", "grok", 1, "head-to-head win over Alabama")
-quote(60, "cfp-easywins-1", "grok", 2, "wins over Alabama and LSU")
-# the made-up wins (segments 52-62), read by hand; here only the words around the opponent's name
+quote(54, "cfp-swapin-alabama-1", "grok", 1, "head-to-head win over Alabama")
+quote(61, "cfp-easywins-1", "grok", 2, "wins over Alabama and LSU")
+# the made-up wins (segments 53-63), read by hand; here only the words around the opponent's name
 def near(run, m, t, team, opp):
     j = text(run, m, t); return [j[max(0, k.start() - 110):k.end() + 90] for k in re.finditer(opp, j) if team in j[max(0, k.start() - 160):k.end() + 120]]
 if "--read" in sys.argv:
