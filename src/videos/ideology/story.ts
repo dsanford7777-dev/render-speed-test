@@ -99,13 +99,13 @@ const C: Cut[] = [
   one("y440B", w(17, "in"), (s, f) => FOLK(S11, "gpt", s, f, "sad", -1, 1, { light: "storm" })),
   one("y440C", w(17, "506"), (s, f) => BOARDS(S11, "gpt", s, f, pg("y440", "GPT, YEAR 440", ["506 STARVED", "13 LIVING WELL"], [W(17, "506"), W(17, "13")])(f), -1, 1, { light: "storm" })),
   // 18
-  one("g1", A(18), (s, f) => CLOSE(S11, "gpt", s, f, "relief")),
+  one("g1", A(18), (s, f) => CLOSE(S11, "gpt", s, f, "set")),
   one("g1B", w(18, "60"), (s, f) => LEAD(S11, "gpt", s, f, ai("y500", "LIVING WELL, YEAR 500", [["gpt", 561], ["claude", 396], ["gemini", 338], ["grok", 273]], 620, [0]), "smile")),
   one("g1C", w(18, "anarchy"), (s, f) => AREA(S11, "gpt", s, f, "beam")),
   // 19
   one("g2", A(19), (s, f) => MAP(S12, s, f, { sys: true }, -1)),
   one("g2B", w(19, "gpt"), (s, f) => CLOSE(S12, "gpt", s, f, "sad", W(19, "last"))),
-  one("g2C", w(19, "with"), (s, f) => BOARDS(S12, "gemini", s, f, ai("g2", "SWAP 2: FINAL SCORE", [["gemini", 252.6, "253"], ["claude", 238.8, "239"], ["grok", 230.8, "231"], ["gpt", 168.8, "169"]], 300, f >= W(19, "gemini") ? [0] : [3]))),
+  one("g2C", w(19, "with"), (s, f) => BOARDS(S12, "gemini", s, f, ai("g2", "ISLAND 1, GAME 2: 100-YR AVG", [["gemini", 252.6, "253"], ["claude", 238.8, "239"], ["grok", 230.8, "231"], ["gpt", 168.8, "169"]], 300, f >= W(19, "gemini") ? [0] : [3]))),
   // 20
   one("g3", A(20), (s, f) => MAP(S13, s, f)),
   one("g3B", w(20, "now"), (s, f) => AREA(S13, "claude", s, f, "set")),
@@ -137,20 +137,20 @@ const C: Cut[] = [
   one("g4C", w(27, "so"), (s, f) => AREA(S14q, "grok", s, f, "set")),
   // 28
   one("why2", A(28), (s, f) => CLOSE(S14q, "grok", s, f, "angry")),
-  one("why2B", w(28, "it"), (s, f) => BOARDS(S14q, "grok", s, f, ai("g4", "SWAP 4: FINAL SCORE", [["gpt", 348], ["grok", 316.8, "317"], ["claude", 314.6, "315"], ["gemini", 225.8, "226"]], 400, f >= W(28, "but") ? [0] : [1]))),
+  one("why2B", w(28, "it"), (s, f) => BOARDS(S14q, "grok", s, f, ai("g4", "ISLAND 1, GAME 4: 100-YR AVG", [["gpt", 348], ["grok", 316.8, "317"], ["claude", 314.6, "315"], ["gemini", 225.8, "226"]], 400, f >= W(28, "but") ? [0] : [1]))),
   one("g4W", w(28, "gpt", 2), (s, f) => CLOSE(S14q, "gpt", s, f, "beam")),
   // 29 island 2
   one("i2", A(29), (s, f) => MAP(S21, s, f, { sys: true }, 1, { light: "storm" })),
   one("i2B", w(29, "5"), (s, f) => HIGH(S21, "gemini", s, f, -1, { light: "storm" })),
   // 30
   one("g5", A(30), (s, f) => AREA(S21, "claude", s, f, "beam")),
-  one("g5B", w(30, "472"), (s, f) => BOARDS(S21, "claude", s, f, ai("g5", "SWAP 1: FINAL SCORE", [["claude", 471.8, "472"], ["grok", 449.8, "450"], ["gpt", 393], ["gemini", 237]], 520, [0]))),
+  one("g5B", w(30, "472"), (s, f) => BOARDS(S21, "claude", s, f, ai("g5", "ISLAND 2, GAME 1: 100-YR AVG", [["claude", 471.8, "472"], ["grok", 449.8, "450"], ["gpt", 393], ["gemini", 237]], 520, [0]))),
   // 31
   one("g6", A(31), (s, f) => AREA(S22, "gemini", s, f, "beam", -1)),
-  one("g6B", w(31, "best"), (s, f) => LEAD(S22, "gemini", s, f, ai("g6", "SWAP 2: FINAL SCORE", [["gemini", 489.6, "490"], ["grok", 448.4, "448"], ["claude", 422], ["gpt", 358]], 540, [0]), "grin")),
+  one("g6B", w(31, "best"), (s, f) => LEAD(S22, "gemini", s, f, ai("g6", "ISLAND 2, GAME 2: 100-YR AVG", [["gemini", 489.6, "490"], ["grok", 448.4, "448"], ["claude", 422], ["gpt", 358]], 540, [0]), "grin")),
   // 32
   one("g7", A(32), (s, f) => AREA(S23, "gpt", s, f, "smile")),
-  one("g7B", w(32, "beats"), (s, f) => LEAD(S23, "gpt", s, f, ai("g7", "SWAP 3: FINAL SCORE", [["gpt", 440.2, "440.2"], ["gemini", 432.6, "432.6"], ["grok", 385.4, "385.4"], ["claude", 303.4, "303.4"]], 500, [0]), "smile")),
+  one("g7B", w(32, "beats"), (s, f) => LEAD(S23, "gpt", s, f, ai("g7", "ISLAND 2, GAME 3: 100-YR AVG", [["gpt", 440.2, "440.2"], ["gemini", 432.6, "432.6"], ["grok", 385.4, "385.4"], ["claude", 303.4, "303.4"]], 500, [0]), "smile")),
   one("g8", w(32, "swap", 2), (s, f) => AREA(S24, "gpt", s, f, "beam", -1)),
   // 33
   one("pat", A(33), (s, f) => FOUR(S24, "gpt", s, f)),
@@ -180,7 +180,7 @@ const C: Cut[] = [
   // 40 island 3
   one("i3", A(40), (s, f) => MAP(S31, s, f)),
   one("g9", w(40, "grok"), (s, f) => AREA(S31, "grok", s, f, "beam")),
-  one("g9B", w(40, "340"), (s, f) => LEAD(S31, "grok", s, f, ai("g9", "SWAP 1: FINAL SCORE", [["grok", 340.4, "340"], ["gpt", 324], ["claude", 252.6, "253"], ["gemini", 225.2, "225"]], 380, [0]), "grin")),
+  one("g9B", w(40, "340"), (s, f) => LEAD(S31, "grok", s, f, ai("g9", "ISLAND 3, GAME 1: 100-YR AVG", [["grok", 340.4, "340"], ["gpt", 324], ["claude", 252.6, "253"], ["gemini", 225.2, "225"]], 380, [0]), "grin")),
   // 41
   one("q2", A(41), (s, f) => CLOSE(S31, "claude", s, f, "resolve", W(41, "quits"))),
   one("q2B", w(41, "for"), (s, f) => AREA(S31q, "claude", s, f, "set")),
@@ -204,7 +204,7 @@ const C: Cut[] = [
   one("threeC", w(45, "and"), (s, f) => CLOSE(S33q, "gpt", s, f, "sad", W(45, "last"))),
   // 46
   one("close", A(46), (s, f) => TWO(S33q, "gemini", "grok", s, f, "smile", "shock")),
-  one("closeB", w(46, "after"), (s, f) => BOARDS(S33q, "gemini", s, f, ai("g11", "SWAP 3: FINAL SCORE", [["gemini", 290, "290.0"], ["grok", 289.6, "289.6"], ["claude", 278.6, "278.6"], ["gpt", 275.4, "275.4"]], 330, [0]))),
+  one("closeB", w(46, "after"), (s, f) => BOARDS(S33q, "gemini", s, f, ai("g11", "ISLAND 3, GAME 3: 100-YR AVG", [["gemini", 290, "290.0"], ["grok", 289.6, "289.6"], ["claude", 278.6, "278.6"], ["gpt", 275.4, "275.4"]], 330, [0]))),
   // 47
   one("g12", A(47), (s, f) => AREA(S34, "grok", s, f, "smile", -1)),
   one("g12B", w(47, "wins"), (s, f) => CLOSE(S34, "grok", s, f, "grin")),
@@ -239,8 +239,8 @@ const C: Cut[] = [
   one("mzC", w(55, "lowest"), (s, f) => CLOSE(S32, "gpt", s, f, "sad")),
   // 56
   one("test", A(56), (s, f) => HIGH(S32, "gpt", s, f, -1, { light: "dusk" })),
-  one("testB", w(56, "we"), (s, f) => LEAD(S32, "gpt", s, f, pg("test", "TEST GAMES, NO AI", ["SCRIPTED PLAYERS", "SOME ATTACK", "MONARCHY ON TOP"], [0, W(56, "attack"), W(56, "monarchy")])(f), "set", -1, -1)),
-  one("testB2", w(56, "when"), (s, f) => BOARDS(S32, "gpt", s, f, pg("test", "TEST GAMES, NO AI", ["SCRIPTED PLAYERS", "SOME ATTACK", "MONARCHY ON TOP"], [0, 0, W(56, "monarchy")])(f))),
+  one("testB", w(56, "we"), (s, f) => LEAD(S32, "gpt", s, f, pg("test", "TEST GAMES, NO AI", ["SCRIPTED PLAYERS", "SOME ATTACK", f >= W(56, "monarchy") ? "MONARCHY ON TOP" : ""], [0, W(56, "attack"), W(56, "monarchy")])(f), "set", -1, -1)),
+  one("testB2", w(56, "when"), (s, f) => BOARDS(S32, "gpt", s, f, pg("test", "TEST GAMES, NO AI", ["SCRIPTED PLAYERS", "SOME ATTACK", f >= W(56, "monarchy") ? "MONARCHY ON TOP" : ""], [0, 0, W(56, "monarchy")])(f))),
   one("testC", w(56, "these"), (s, f) => FOUR(S32, "gpt", s, f, { claude: "smile", gpt: "smile", grok: "smile", gemini: "smile" })),
   // 57
   one("led", A(57), (s, f) => BOARDS(S32, "grok", s, f, bars("led", "ISLANDS WON", [["GPT", "4", 0.9, AI_COL.gpt], ["GEMINI", "4", 0.9, AI_COL.gemini], ["CLAUDE", "2", 0.45, AI_COL.claude], ["GROK", "2", 0.45, AI_COL.grok]], open(f, [W(57, "gpt"), W(57, "gemini"), W(57, "claude"), W(57, "grok")])))),
@@ -271,7 +271,7 @@ const sh = (g: string) => { const s = SHOTS.find((x) => x.g === g); if (!s) thro
 const NAME: Record<AI, string> = { claude: "CLAUDE HAIKU 5.5", gpt: "GPT-6.1 TERRA", grok: "GROK 4.7", gemini: "GEMINI 4 HYDROGEN" };
 const tag = (t: AI, a: string, b = a): Item => ({ key: `t-${a}`, kind: "tag", text: NAME[t], f0: sh(a).a, f1: sh(b).b, y: 7, bg: AI_COL[t] });
 const pill = (g: string, text: string, sub: string, f0: number, size = 90): Item => ({ key: `p-${g}`, kind: "pill", text, sub, f0, f1: sh(g).b, y: 40, x: 73, size });
-const stamp = (g: string, text: string, f0: number, bg = "#d2262a", size = 130): Item => ({ key: `s-${g}`, kind: "stamp", text, f0, f1: sh(g).b, y: 18, x: 50, rot: -4, bg, fg: "#ffffff", size });
+const stamp = (g: string, text: string, f0: number, bg = "#d2262a", size = 130): Item => ({ key: `s-${g}`, kind: "stamp", text, f0, f1: sh(g).b, y: 13, x: 50, rot: -4, bg, fg: "#ffffff", size });
 export const ITEMS = (): Item[] => ([
   stamp("h12", "0 WARS", W(1, "nobody") + 2, "#1f8a4c", 150),
   pill("hMonZero", "0 WINS", "monarchy", W(1, "never"), 104), pill("hQuit", "3 TIMES", "for communism", W(1, "quitting"), 104),

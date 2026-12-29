@@ -47,5 +47,5 @@ const seeds: Record<AI, number> = { claude: 951, gpt: 961, grok: 971, gemini: 98
 /** "claude" = the leader; "claude:1".."claude:3" = its people; "claude:s1".. = the same people as soldiers (a spear in hand) */
 export const whoIs = (who: string): Who => {
   const [a, n] = who.split(":") as [AI, string | undefined], sold = !!n?.startsWith("s"), k = n ? Number(n.replace("s", "")) || 1 : 0, o = T[k ? `${a}:${k}` : a] ?? T.claude;
-  return { o: sold ? { ...o, spear: true } : o, seed: (seeds[a] ?? 990) + k, key: who };
+  return { o: sold ? { ...o, spear: "big" } : o, seed: (seeds[a] ?? 990) + k, key: who };
 };
