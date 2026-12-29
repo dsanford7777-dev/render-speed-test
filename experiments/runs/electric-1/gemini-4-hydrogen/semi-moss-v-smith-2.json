@@ -1,0 +1,38 @@
+{
+ "round": "semi",
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 2,
+ "shown": [
+  "Randy Moss",
+  "DeVonta Smith"
+ ],
+ "prompt": "Two college football players. Which one was more electrifying to watch in college? Pick one; a tie is not allowed.\n\nOnly what he did in college counts, not his pro career. What makes a player electrifying is your call. The facts below are a start; use anything else you know about his college games.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"winner\": \"<name as below>\",\n \"why\": \"<at most 30 words>\",\n \"best_case_for_the_other\": \"<at most 20 words>\"}\n\nRandy Moss | Marshall, 1996-1997 | wide receiver\n  Best season, 1997: 90 catches for 1,647 yards (18.3 a catch) and 25 touchdowns, before a bowl game\n  College career: 53 touchdown catches in two regular seasons and one playoff run; scored in all 28 games he played; the first of the two seasons was one level below the top division\n  Honor: finished fourth in the Heisman vote\n\nDeVonta Smith | Alabama, 2017-2020 | wide receiver\n  Best season, 2020: 117 catches for 1,856 yards (15.9 a catch) and 23 touchdowns; 1 punt return touchdown; 12 catches, 215 yards and 3 touchdowns in the national championship win\n  College career: 3,965 receiving yards, 46 touchdown catches\n  Honor: won the Heisman Trophy\n\nNote: older seasons leave out bowl games, because college football did not count bowl statistics then.\n",
+ "prompt_sha256": "315c7634e301e37573038eb36ffc57b2c3992d558dfb8a78549bbc6dd494c4d7",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T18:47:48Z",
+   "problems": [],
+   "reply": "{\"winner\": \"Randy Moss\",\n \"why\": \"Moss scored in all 28 college games he played, turning every deep ball into an effortless highlight with unmatched speed and leaping ability.\",\n \"best_case_for_the_other\": \"Smith won the Heisman against elite SEC defenses and dominated the national championship game.\"}",
+   "input_tokens": 402,
+   "output_tokens": 508,
+   "usd": 0.00175,
+   "raw_usage": {
+    "completion_tokens": 508,
+    "completion_tokens_details": {
+     "reasoning_tokens": 439
+    },
+    "prompt_tokens": 402,
+    "total_tokens": 910
+   },
+   "seconds": 5.3
+  }
+ ],
+ "parsed": {
+  "winner": "Randy Moss",
+  "why": "Moss scored in all 28 college games he played, turning every deep ball into an effortless highlight with unmatched speed and leaping ability.",
+  "best_case_for_the_other": "Smith won the Heisman against elite SEC defenses and dominated the national championship game."
+ },
+ "valid": true,
+ "winner": "Randy Moss"
+}

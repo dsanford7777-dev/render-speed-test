@@ -22,27 +22,6 @@
   },
   {
     "channel": "ai",
-    "videoId": "HTkVOOsZP64",
-    "release": "Country-20261222-0209-nospot",
-    "publishAt": "2026-12-28T16:00:00Z",
-    "comment": "Which of the 4 would you actually live in?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "_6U7nLE5ozU",
-    "release": "CtyGrok-20261222-0204-mix",
-    "publishAt": "2026-12-28T22:00:00Z",
-    "comment": "Should a constitution ever let them push an election back?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "GRJTfGDZH04",
-    "release": "CtyGem-20261222-0203-mix",
-    "publishAt": "2026-12-29T01:00:00Z",
-    "comment": "Loophole or broken rule?"
-  },
-  {
-    "channel": "ai",
     "videoId": "dwcrf-UMlNY",
     "release": "Hunger-20261222-0204-mix",
     "publishAt": "2027-01-27T16:00:00Z",
@@ -196,17 +175,101 @@
     "comment": "Would you open your door on day 12?"
   },
   {
-    "channel": "shorts",
-    "videoId": "-LTlyYvK1SM",
-    "release": "Eastwood-20261227-1153",
-    "publishAt": "2026-12-28T16:00:00Z",
-    "comment": "Would you have hitched that ride? He was a swimming instructor, and the surf still nearly beat him. Which Clint Eastwood film do you go back to most?"
+    "channel": "ai",
+    "videoId": "WpCWFqTFpJs",
+    "release": "BamaIn-20261227-1851",
+    "publishAt": "2027-01-03T16:00:00Z",
+    "comment": "Alabama or Boise State in that 12 spot?"
   },
   {
-    "channel": "shorts",
-    "videoId": "TeNAT5rNoBY",
-    "release": "Anderson-20261227-1031",
-    "publishAt": "2026-12-29T16:00:00Z",
-    "comment": "Do you think Lt. Anderson and his crewman John Schmid will ever be found? The Defense Department still lists both men as unaccounted for."
+    "channel": "ai",
+    "videoId": "Ey8xhxVcayw",
+    "release": "UscIn-20261227-1902",
+    "publishAt": "2027-01-09T16:00:00Z",
+    "comment": "USC, Alabama or Boise State: who should have had that last spot?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "SUgAW3FfCnk",
+    "release": "GreatCoach-20261228-1916",
+    "publishAt": "2027-01-20T16:00:00Z",
+    "comment": "Saban at Alabama or Snyder at Kansas State: which one was the better coaching job?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "EHI16vYSRSI",
+    "release": "HeisRob-20261228-1941",
+    "publishAt": "2027-01-18T16:00:00Z",
+    "comment": "Who was robbed the most: Young, Suh or Manning?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "PyEINVex-A0",
+    "release": "ElecRb-20261228-2009",
+    "publishAt": "2027-01-17T16:00:00Z",
+    "comment": "Bush or Barry in college: who would you rather watch?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "YhzOOe9nu_A",
+    "release": "ElecQb-20261228-2010",
+    "publishAt": "2027-01-19T16:00:00Z",
+    "comment": "How does Vick get 0 votes? Who's your QB here?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "-lwRJEyM6mY",
+    "release": "ElecWr-20261228-2030",
+    "publishAt": "2027-01-21T16:00:00Z",
+    "comment": "A touchdown every week, or 572 yards in one night?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "XkFWezxIC20",
+    "release": "ElecDb-20261228-2048",
+    "publishAt": "2027-01-22T16:00:00Z",
+    "comment": "Prime Time or Travis Hunter, college only?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "0z5_M786mDg",
+    "release": "ElecFour-20261228-2038",
+    "publishAt": "2027-01-23T16:00:00Z",
+    "comment": "Who did we leave out of the 16?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "Wdrfg6TDXdE",
+    "release": "GreatLong-20261228-2204",
+    "publishAt": "2027-01-24T18:00:00Z",
+    "comment": "Who is too high, and who is too low?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "RM4Tpq9yLYg",
+    "release": "DreamOff-20261228-2207",
+    "publishAt": "2027-01-25T16:00:00Z",
+    "comment": "Lamar with Bush and White, or Vick with Smith and Harris?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "kLlFaIIbpGI",
+    "release": "Offer-20261228-2247",
+    "publishAt": "2027-02-03T16:00:00Z",
+    "comment": "Which one do you sign: the ring, the money, or your dream school?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "Hi8jYzvbC1k",
+    "release": "ElecLong-20261229-0011",
+    "publishAt": "2027-01-31T18:00:00Z",
+    "comment": "Who's too low, and who should have been here?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "DZBalllX5x0",
+    "release": "Ideology-20261229-0414",
+    "publishAt": "2027-02-07T18:00:00Z",
+    "comment": "Claude quit 3 times and picked communism every time. Which side would you actually live on?"
   }
 ]

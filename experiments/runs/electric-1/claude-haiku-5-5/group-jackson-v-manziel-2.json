@@ -1,0 +1,46 @@
+{
+ "round": "group",
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 2,
+ "shown": [
+  "Johnny Manziel",
+  "Lamar Jackson"
+ ],
+ "prompt": "Two college football players. Which one was more electrifying to watch in college? Pick one; a tie is not allowed.\n\nOnly what he did in college counts, not his pro career. What makes a player electrifying is your call. The facts below are a start; use anything else you know about his college games.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"winner\": \"<name as below>\",\n \"why\": \"<at most 30 words>\",\n \"best_case_for_the_other\": \"<at most 20 words>\"}\n\nJohnny Manziel | Texas A&M, 2012-2013 | quarterback\n  Best season, 2012: 3,706 passing yards, 26 touchdown passes, 9 interceptions; 201 carries for 1,410 yards (7.0 a carry) and 21 rushing touchdowns\n  College career: 7,820 passing yards, 63 touchdown passes, 2,169 rushing yards, 30 rushing touchdowns in 26 games\n  Honor: won the Heisman Trophy as a freshman\n\nLamar Jackson | Louisville, 2015-2017 | quarterback\n  Best season, 2016: 3,543 passing yards, 30 touchdown passes, 9 interceptions; 260 carries for 1,571 yards (6.0 a carry) and 21 rushing touchdowns\n  College career: 9,043 passing yards, 69 touchdown passes, 4,132 rushing yards, 50 rushing touchdowns in 38 games\n  Honor: won the Heisman Trophy\n\nNote: older seasons leave out bowl games, because college football did not count bowl statistics then.\n",
+ "prompt_sha256": "08ca331395c509fde77b83dacfff63bc9c4b65199ff25ab3c19a32abe65f174a",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T18:49:00Z",
+   "problems": [],
+   "reply": "{\"winner\": \"Johnny Manziel\", \"why\": \"Manziel's freshman 2012 season was pure improvisation: 7.0 yards per carry, 1,410 rushing yards, 3,706 passing yards, and a Heisman-winning jolt of unpredictability.\", \"best_case_for_the_other\": \"Jackson's 2016 Heisman season: 1,571 rushing yards, 21 rushing TDs, and 50 career rushing scores made him impossible to stop.\"}",
+   "input_tokens": 538,
+   "output_tokens": 1869,
+   "usd": 0.00099,
+   "raw_usage": {
+    "input_tokens": 538,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1869,
+    "output_tokens_details": {
+     "thinking_tokens": 1707
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "seconds": 8.0
+  }
+ ],
+ "parsed": {
+  "winner": "Johnny Manziel",
+  "why": "Manziel's freshman 2012 season was pure improvisation: 7.0 yards per carry, 1,410 rushing yards, 3,706 passing yards, and a Heisman-winning jolt of unpredictability.",
+  "best_case_for_the_other": "Jackson's 2016 Heisman season: 1,571 rushing yards, 21 rushing TDs, and 50 career rushing scores made him impossible to stop."
+ },
+ "valid": true,
+ "winner": "Johnny Manziel"
+}

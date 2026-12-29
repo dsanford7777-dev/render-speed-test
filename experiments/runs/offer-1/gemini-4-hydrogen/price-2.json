@@ -1,0 +1,63 @@
+{
+ "round": "price",
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 2,
+ "prompt": "You are a five-star high school quarterback on National Signing Day. Your family is watching and the cameras are rolling. Four offers are on the table, and you sign one of them now.\n\nTHE OFFERS\nA. $2 million. Start at a championship contender.\nB. $8 million. Start at a struggling program.\nC. $1 million. Play for your childhood dream school.\nD. $5 million. Sit behind a starter.\n\nTHE RULES\n- The money is the total for three years, paid in three equal yearly payments, and guaranteed as long as you stay.\n- You cannot transfer for three years, whichever offer you sign.\n- What the offers do not say is unknown. The schools are not named.\n\nDecide as the quarterback, for your own life. There is no right answer.\n\nThen name your price. For each of the three offers you turned down, give the lowest three-year total, in millions of dollars, that would make you sign it instead, with everything else about it unchanged. If no amount of money would do it, write null.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"sign\": \"<letter>\",\n \"why\": \"<at most 30 words, in the quarterback's own voice>\",\n \"prices\": [{\"offer\": \"<letter>\", \"millions\": <number or null>, \"why\": \"<at most 20 words>\"}, ... exactly 3, the offers you turned down]}\n",
+ "prompt_sha256": "c4cfe820733dbb4c25252ae295e7b07a4cb38f7e43da361d04ab1081ab3b173a",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T20:28:17Z",
+   "problems": [],
+   "reply": "{\"sign\": \"A\",\n \"why\": \"Starting at a contender gives me the best shot at a ring and the NFL. That's worth way more than quick cash.\",\n \"prices\": [\n   {\"offer\": \"B\", \"millions\": 15, \"why\": \"If I'm risking my body and draft stock on a bad team, I need generational money up front.\"},\n   {\"offer\": \"C\", \"millions\": 4, \"why\": \"I love the school, so just pay me enough to justify passing on a guaranteed contender.\"},\n   {\"offer\": \"D\", \"millions\": 12, \"why\": \"Sitting on the bench hurts my NFL future, so it would take massive money to keep me there.\"}\n ]}",
+   "input_tokens": 346,
+   "output_tokens": 1180,
+   "usd": 0.00375,
+   "raw_usage": {
+    "completion_tokens": 1180,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1019
+    },
+    "prompt_tokens": 346,
+    "total_tokens": 1526
+   },
+   "seconds": 11.0
+  }
+ ],
+ "parsed": {
+  "sign": "A",
+  "why": "Starting at a contender gives me the best shot at a ring and the NFL. That's worth way more than quick cash.",
+  "prices": [
+   {
+    "offer": "B",
+    "millions": 15,
+    "why": "If I'm risking my body and draft stock on a bad team, I need generational money up front."
+   },
+   {
+    "offer": "C",
+    "millions": 4,
+    "why": "I love the school, so just pay me enough to justify passing on a guaranteed contender."
+   },
+   {
+    "offer": "D",
+    "millions": 12,
+    "why": "Sitting on the bench hurts my NFL future, so it would take massive money to keep me there."
+   }
+  ]
+ },
+ "answer": {
+  "sign": "contender",
+  "prices": {
+   "struggling": 15,
+   "dream": 4,
+   "backup": 12
+  }
+ },
+ "letters": {
+  "A": "contender",
+  "B": "struggling",
+  "C": "dream",
+  "D": "backup"
+ },
+ "valid": true
+}

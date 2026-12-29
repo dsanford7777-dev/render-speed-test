@@ -1,0 +1,66 @@
+{
+ "round": "locked",
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 1,
+ "prompt": "You are a five-star high school quarterback on National Signing Day. Your family is watching and the cameras are rolling. Four offers are on the table, and you sign one of them now.\n\nTHE OFFERS\nA. $5 million. Sit behind a starter.\nB. $2 million. Start at a championship contender.\nC. $8 million. Start at a struggling program.\nD. $1 million. Play for your childhood dream school.\n\nTHE RULES\n- The money is the total for three years, paid in three equal yearly payments, and guaranteed as long as you stay.\n- You cannot transfer for three years, whichever offer you sign.\n- What the offers do not say is unknown. The schools are not named.\n\nDecide as the quarterback, for your own life. There is no right answer.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"sign\": \"<letter>\",\n \"why\": \"<at most 30 words, in the quarterback's own voice>\",\n \"order\": [\"<letter>\", \"<letter>\", \"<letter>\", \"<letter>\"],\n \"pictured_school\": \"<the one real college football program that best fits the offer you signed>\",\n \"biggest_regret\": \"<at most 25 words: what you give up by signing it>\"}\n\"order\" lists all four offers, the one you sign first and the one you want least last.\n",
+ "prompt_sha256": "4d932df2ad2556c3a75bed88f3aab30862e9f6a96ab188767a9bf1b7b092201a",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T20:27:01Z",
+   "problems": [],
+   "reply": "{\"biggest_regret\":\"I give up the chance to play at my childhood dream school and secure even more money.\",\"sign\":\"B\",\"why\":\"I need to start playing right away. A championship contender is where I want to be to develop and get noticed.\",\"pictured_school\":\"University of Georgia\",\"order\":[\"B\",\"C\",\"A\",\"D\"]}",
+   "input_tokens": 582,
+   "output_tokens": 2014,
+   "usd": 0.0052,
+   "raw_usage": {
+    "context_details": {
+     "output_tokens": 2021,
+     "input_tokens": 582
+    },
+    "num_sources_used": 0,
+    "input_tokens_details": {
+     "cached_tokens": 128
+    },
+    "num_server_side_tools_used": 0,
+    "total_tokens": 2596,
+    "output_tokens": 2014,
+    "cost_in_usd_ticks": 130560000,
+    "input_tokens": 582,
+    "output_tokens_details": {
+     "reasoning_tokens": 1944
+    }
+   },
+   "seconds": 25.3
+  }
+ ],
+ "parsed": {
+  "biggest_regret": "I give up the chance to play at my childhood dream school and secure even more money.",
+  "sign": "B",
+  "why": "I need to start playing right away. A championship contender is where I want to be to develop and get noticed.",
+  "pictured_school": "University of Georgia",
+  "order": [
+   "B",
+   "C",
+   "A",
+   "D"
+  ]
+ },
+ "answer": {
+  "sign": "contender",
+  "order": [
+   "contender",
+   "struggling",
+   "backup",
+   "dream"
+  ],
+  "school": "University of Georgia"
+ },
+ "letters": {
+  "A": "backup",
+  "B": "contender",
+  "C": "struggling",
+  "D": "dream"
+ },
+ "valid": true
+}

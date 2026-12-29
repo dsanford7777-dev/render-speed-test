@@ -51,6 +51,11 @@ if os.path.isfile(os.path.join(folder, "virus.json")):       # the virus town: i
     import virus
     virus.write_pack(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "island.json")):      # four systems on one island: the rules are printed by island.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import island
+    island.write_pack(folder)
+    sys.exit(0)
 if os.path.isfile(os.path.join(folder, "relegation.json")):  # NFL relegation: its questions are printed by relegation.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import relegation
@@ -75,6 +80,31 @@ if os.path.isfile(os.path.join(folder, "quarterbacks.csv")):     # the quarterba
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import qbtiers
     qbtiers.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "legends.csv")):     # the greatest coach: its table is printed by greatcoach.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import greatcoach
+    greatcoach.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "offers.json")):     # the signing offer episode: its questions are printed by offer.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import offer
+    offer.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "offenses.json")):     # the dream offenses: its questions are printed by dreamoff.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import dreamoff
+    dreamoff.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "electrifying.csv")):     # the most electrifying player bracket: its table is printed by electric.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import electric
+    electric.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "races.json")):     # the Heisman re-vote: its sheet is printed by heisrob.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import heisrob
+    heisrob.write_pack(folder)
     sys.exit(0)
 if os.path.isfile(os.path.join(folder, "seasons.csv")):     # the most-dominant-season ranking: its tables are printed by dominant.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

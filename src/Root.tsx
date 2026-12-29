@@ -96,12 +96,27 @@ import { DreamWall, DREAMWALL_FRAMES } from "./videos/dreamwall/DreamWall";
 import { Fiesta, FIESTA_FRAMES } from "./videos/fiesta/Fiesta";
 import { FiestaGrok, FIESTAGROK_FRAMES } from "./videos/fiestagrok/FiestaGrok";
 import { FiestaGem, FIESTAGEM_FRAMES } from "./videos/fiestagem/FiestaGem";
+import { Ideology, IDEOLOGY_FRAMES } from "./videos/ideology/Ideology";
+import { IdeologyLooks, SHEET_FRAMES } from "./videos/ideology/Sheet";
 import { BracketLong, BRACKETLONG_FRAMES } from "./videos/bracketlong/BracketLong";
 import { EasyWins, EASYWINS_FRAMES } from "./videos/easywins/EasyWins";
+import { UscIn, USCIN_FRAMES } from "./videos/uscin/UscIn";
+import { BamaIn, BAMAIN_FRAMES } from "./videos/bamain/BamaIn";
 import { EasyByu, EASYBYU_FRAMES } from "./videos/easybyu/EasyByu";
 import { MascotCfb, MASCOTCFB_FRAMES } from "./videos/mascotcfb/MascotCfb";
 import { AllTime, ALLTIME_FRAMES } from "./videos/alltime/AllTime";
 import { QbTiers, QBTIERS_FRAMES } from "./videos/qbtiers/QbTiers";
+import { DreamOff, DREAMOFF_FRAMES } from "./videos/dreamoff/DreamOff";
+import { ElecRb, ELECRB_FRAMES } from "./videos/elecrb/ElecRb";
+import { ElecQb, ELECQB_FRAMES } from "./videos/elecqb/ElecQb";
+import { ElecWr, ELECWR_FRAMES } from "./videos/elecwr/ElecWr";
+import { ElecDb, ELECDB_FRAMES } from "./videos/elecdb/ElecDb";
+import { ElecFour, ELECFOUR_FRAMES } from "./videos/elecfour/ElecFour";
+import { ElecLong, ELECLONG_FRAMES } from "./videos/eleclong/ElecLong";
+import { HeisRob, HEISROB_FRAMES } from "./videos/heisrob/HeisRob";
+import { Offer, OFFER_FRAMES } from "./videos/offer/Offer";
+import { GreatCoach, GREATCOACH_FRAMES } from "./videos/greatcoach/GreatCoach";
+import { GreatLong, GREATLONG_FRAMES } from "./videos/greatlong/GreatLong";
 import { Uniforms, UNIFORMS_FRAMES } from "./videos/uniforms/Uniforms";
 import { MascotNfl, MASCOTNFL_FRAMES } from "./videos/mascotnfl/MascotNfl";
 import { Dominant, DOMINANT_FRAMES } from "./videos/dominant/Dominant";
@@ -254,11 +269,26 @@ const FiestaPadded = padded(Fiesta);
 const FiestaGrokPadded = padded(FiestaGrok);
 const FiestaGemPadded = padded(FiestaGem);
 const BracketLongPadded = padded(BracketLong);
+const IdeologyLooksPadded = padded(IdeologyLooks);
+const IdeologyPadded = padded(Ideology);
 const EasyWinsPadded = padded(EasyWins);
+const UscInPadded = padded(UscIn);
+const BamaInPadded = padded(BamaIn);
 const EasyByuPadded = padded(EasyByu);
 const MascotCfbPadded = padded(MascotCfb);
 const AllTimePadded = padded(AllTime);
 const QbTiersPadded = padded(QbTiers);
+const DreamOffPadded = padded(DreamOff);
+const ElecRbPadded = padded(ElecRb);
+const ElecQbPadded = padded(ElecQb);
+const ElecWrPadded = padded(ElecWr);
+const ElecDbPadded = padded(ElecDb);
+const ElecFourPadded = padded(ElecFour);
+const ElecLongPadded = padded(ElecLong);
+const HeisRobPadded = padded(HeisRob);
+const OfferPadded = padded(Offer);
+const GreatCoachPadded = padded(GreatCoach);
+const GreatLongPadded = padded(GreatLong);
 const UniformsPadded = padded(Uniforms);
 const MascotNflPadded = padded(MascotNfl);
 const DominantPadded = padded(Dominant);
@@ -490,21 +520,50 @@ export const Root: React.FC = () => (<>
   <Composition id="LooksSheetPadded" component={LooksSheet} durationInFrames={LOOKS_SHEET_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Cfp" component={Cfp} durationInFrames={CFP_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="CfpPadded" component={CfpPadded} durationInFrames={CFP_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Ideology" component={Ideology} durationInFrames={IDEOLOGY_FRAMES} fps={30} width={1920} height={1080} />
+  <Composition id="IdeologyPadded" component={IdeologyPadded} durationInFrames={IDEOLOGY_FRAMES + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="IdeologyLooksPadded" component={IdeologyLooksPadded} durationInFrames={SHEET_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="BracketLong" component={BracketLong} durationInFrames={BRACKETLONG_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="BracketLongPadded" component={BracketLongPadded} durationInFrames={BRACKETLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="EasyWins" component={EasyWins} durationInFrames={EASYWINS_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="EasyWinsPadded" component={EasyWinsPadded} durationInFrames={EASYWINS_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="UscIn" component={UscIn} durationInFrames={USCIN_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="UscInPadded" component={UscInPadded} durationInFrames={USCIN_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="BamaIn" component={BamaIn} durationInFrames={BAMAIN_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="BamaInPadded" component={BamaInPadded} durationInFrames={BAMAIN_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="EasyByu" component={EasyByu} durationInFrames={EASYBYU_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="EasyByuPadded" component={EasyByuPadded} durationInFrames={EASYBYU_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="MascotCfb" component={MascotCfb} durationInFrames={MASCOTCFB_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="AllTime" component={AllTime} durationInFrames={ALLTIME_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="QbTiers" component={QbTiers} durationInFrames={QBTIERS_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="DreamOff" component={DreamOff} durationInFrames={DREAMOFF_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ElecRb" component={ElecRb} durationInFrames={ELECRB_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ElecQb" component={ElecQb} durationInFrames={ELECQB_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ElecWr" component={ElecWr} durationInFrames={ELECWR_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ElecDb" component={ElecDb} durationInFrames={ELECDB_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ElecFour" component={ElecFour} durationInFrames={ELECFOUR_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ElecLong" component={ElecLong} durationInFrames={ELECLONG_FRAMES} fps={30} width={1920} height={1080} />
+  <Composition id="HeisRob" component={HeisRob} durationInFrames={HEISROB_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Offer" component={Offer} durationInFrames={OFFER_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="GreatCoach" component={GreatCoach} durationInFrames={GREATCOACH_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="GreatLong" component={GreatLong} durationInFrames={GREATLONG_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="Uniforms" component={Uniforms} durationInFrames={UNIFORMS_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="MascotNfl" component={MascotNfl} durationInFrames={MASCOTNFL_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Dominant" component={Dominant} durationInFrames={DOMINANT_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="MascotCfbPadded" component={MascotCfbPadded} durationInFrames={MASCOTCFB_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="AllTimePadded" component={AllTimePadded} durationInFrames={ALLTIME_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="QbTiersPadded" component={QbTiersPadded} durationInFrames={QBTIERS_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="DreamOffPadded" component={DreamOffPadded} durationInFrames={DREAMOFF_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="ElecRbPadded" component={ElecRbPadded} durationInFrames={ELECRB_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="ElecQbPadded" component={ElecQbPadded} durationInFrames={ELECQB_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="ElecWrPadded" component={ElecWrPadded} durationInFrames={ELECWR_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="ElecDbPadded" component={ElecDbPadded} durationInFrames={ELECDB_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="ElecFourPadded" component={ElecFourPadded} durationInFrames={ELECFOUR_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="ElecLongPadded" component={ElecLongPadded} durationInFrames={ELECLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="HeisRobPadded" component={HeisRobPadded} durationInFrames={HEISROB_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="OfferPadded" component={OfferPadded} durationInFrames={OFFER_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="GreatCoachPadded" component={GreatCoachPadded} durationInFrames={GREATCOACH_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="GreatLongPadded" component={GreatLongPadded} durationInFrames={GREATLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="UniformsPadded" component={UniformsPadded} durationInFrames={UNIFORMS_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="MascotNflPadded" component={MascotNflPadded} durationInFrames={MASCOTNFL_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="DominantPadded" component={DominantPadded} durationInFrames={DOMINANT_FRAMES + PAD} fps={30} width={1080} height={1920} />

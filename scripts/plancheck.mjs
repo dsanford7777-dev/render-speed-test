@@ -30,7 +30,7 @@ if (!fs.existsSync(entry)) { console.error(`${entry} not found (Shorts only: a w
 const src = `export { SHOTS, specAt, ITEMS, whipAt } from "./${entry}"; export { words, FPS } from "./${dir}/timeline";`;
 const stub = { name: "stub", setup(b) {
   b.onResolve({ filter: /^three($|\/)|(msets|ssets|paint|spaint)$/ }, (a) => ({ path: a.path, namespace: "stub" }));
-  b.onLoad({ filter: /.*/, namespace: "stub" }, () => ({ contents: "export default new Proxy({}, { get: () => () => ({}) }); export const FORT_GUNS = [];", loader: "js" }));
+  b.onLoad({ filter: /.*/, namespace: "stub" }, () => ({ contents: "export default new Proxy({}, { get: () => () => ({}) }); export const FORT_GUNS = []; const bd = (t) => (...a) => ({ key: t + JSON.stringify(a), tex: () => ({}) }); export const page = bd('p'), bars = bd('b'), grid = bd('g');", loader: "js" }));
 } };
 const r = await build({ stdin: { contents: src, resolveDir: process.cwd(), loader: "ts" }, bundle: true, write: false, format: "esm", platform: "node", plugins: [stub], logLevel: "silent" });
 const tmp = `/tmp/_plancheck_${folder}.mjs`; fs.writeFileSync(tmp, r.outputFiles[0].text);

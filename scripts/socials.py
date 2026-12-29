@@ -348,7 +348,17 @@ def cmd_post_due() -> None:
         sys.exit(1)
 
 
+# Turned off Dec 29 2026 (Daniel): Paradox Town and AI Runs Everything posts go to Facebook and
+# Instagram through the daily Composio posters instead. This script never posted (no Meta keys),
+# and with keys it would have posted every queued video a second time. Set SOCIALS_ENABLED=1 to
+# use it again, after clearing anything the daily posters already posted.
+DISABLED = os.environ.get("SOCIALS_ENABLED") != "1"
+
+
 if __name__ == "__main__":
+    if DISABLED:
+        say("## Facebook and Instagram\n- Skipped: socials.py is turned off; the daily Composio posters handle Facebook and Instagram")
+        sys.exit(0)
     if len(sys.argv) >= 5 and sys.argv[1] == "schedule":
         cmd_schedule(sys.argv[2], sys.argv[3], sys.argv[4])
     elif len(sys.argv) == 2 and sys.argv[1] == "post-due":

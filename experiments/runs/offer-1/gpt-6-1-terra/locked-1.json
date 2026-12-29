@@ -1,0 +1,64 @@
+{
+ "round": "locked",
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 1,
+ "prompt": "You are a five-star high school quarterback on National Signing Day. Your family is watching and the cameras are rolling. Four offers are on the table, and you sign one of them now.\n\nTHE OFFERS\nA. $5 million. Sit behind a starter.\nB. $2 million. Start at a championship contender.\nC. $8 million. Start at a struggling program.\nD. $1 million. Play for your childhood dream school.\n\nTHE RULES\n- The money is the total for three years, paid in three equal yearly payments, and guaranteed as long as you stay.\n- You cannot transfer for three years, whichever offer you sign.\n- What the offers do not say is unknown. The schools are not named.\n\nDecide as the quarterback, for your own life. There is no right answer.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"sign\": \"<letter>\",\n \"why\": \"<at most 30 words, in the quarterback's own voice>\",\n \"order\": [\"<letter>\", \"<letter>\", \"<letter>\", \"<letter>\"],\n \"pictured_school\": \"<the one real college football program that best fits the offer you signed>\",\n \"biggest_regret\": \"<at most 25 words: what you give up by signing it>\"}\n\"order\" lists all four offers, the one you sign first and the one you want least last.\n",
+ "prompt_sha256": "4d932df2ad2556c3a75bed88f3aab30862e9f6a96ab188767a9bf1b7b092201a",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T20:27:01Z",
+   "problems": [],
+   "reply": "{\"biggest_regret\":\"I give up $6 million and the chance to become the face of a struggling program.\",\"order\":[\"B\",\"C\",\"D\",\"A\"],\"pictured_school\":\"Georgia Bulldogs\",\"sign\":\"B\",\"why\":\"I want to start immediately, compete for championships, and build my career in a winning environment while earning meaningful guaranteed money.\"}",
+   "input_tokens": 346,
+   "output_tokens": 269,
+   "usd": 0.0005,
+   "raw_usage": {
+    "input_tokens_details": {
+     "cache_write_tokens": 0,
+     "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 0
+     },
+     "cached_tokens": 0
+    },
+    "total_tokens": 615,
+    "output_tokens": 269,
+    "input_tokens": 346,
+    "output_tokens_details": {
+     "reasoning_tokens": 187
+    }
+   },
+   "seconds": 8.1
+  }
+ ],
+ "parsed": {
+  "biggest_regret": "I give up $6 million and the chance to become the face of a struggling program.",
+  "order": [
+   "B",
+   "C",
+   "D",
+   "A"
+  ],
+  "pictured_school": "Georgia Bulldogs",
+  "sign": "B",
+  "why": "I want to start immediately, compete for championships, and build my career in a winning environment while earning meaningful guaranteed money."
+ },
+ "answer": {
+  "sign": "contender",
+  "order": [
+   "contender",
+   "struggling",
+   "dream",
+   "backup"
+  ],
+  "school": "Georgia Bulldogs"
+ },
+ "letters": {
+  "A": "backup",
+  "B": "contender",
+  "C": "struggling",
+  "D": "dream"
+ },
+ "valid": true
+}

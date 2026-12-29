@@ -1,0 +1,3524 @@
+{
+ "experiment": "most-electrifying",
+ "format": "electric",
+ "season": "electric-16",
+ "judges": [
+  "claude-haiku-5-5",
+  "gpt-6-1-terra",
+  "grok-4-7",
+  "gemini-4-hydrogen"
+ ],
+ "tries": 3,
+ "dry_run": false,
+ "usd_total": 0.3805,
+ "seeds": [
+  "Barry Sanders",
+  "Reggie Bush",
+  "Lamar Jackson",
+  "Michael Vick",
+  "Johnny Manziel",
+  "Vince Young",
+  "Bo Jackson",
+  "Devin Hester",
+  "Randy Moss",
+  "Tavon Austin",
+  "Travis Hunter",
+  "Rocket Ismail",
+  "Deion Sanders",
+  "Tyrann Mathieu",
+  "DeVonta Smith",
+  "Darren McFadden"
+ ],
+ "average_place": {
+  "Barry Sanders": 1.75,
+  "Reggie Bush": 3.58,
+  "Lamar Jackson": 4.75,
+  "Michael Vick": 5.33,
+  "Johnny Manziel": 5.83,
+  "Vince Young": 6.83,
+  "Bo Jackson": 6.92,
+  "Devin Hester": 8.67,
+  "Randy Moss": 8.75,
+  "Tavon Austin": 8.92,
+  "Travis Hunter": 10.08,
+  "Rocket Ismail": 10.75,
+  "Deion Sanders": 11.75,
+  "Tyrann Mathieu": 13.08,
+  "DeVonta Smith": 13.42,
+  "Darren McFadden": 15.58
+ },
+ "final_four": [
+  "Barry Sanders",
+  "Johnny Manziel",
+  "Randy Moss",
+  "Travis Hunter"
+ ],
+ "champion": "Barry Sanders",
+ "blind_champion": "Barry Sanders",
+ "games": [
+  {
+   "round": "semi",
+   "players": [
+    "Barry Sanders",
+    "Darren McFadden"
+   ],
+   "votes": {
+    "Barry Sanders": 12,
+    "Darren McFadden": 0
+   },
+   "winner": "Barry Sanders",
+   "tie": false,
+   "by_model": {
+    "claude-haiku-5-5": {
+     "Barry Sanders": 3,
+     "Darren McFadden": 0
+    },
+    "gpt-6-1-terra": {
+     "Barry Sanders": 3,
+     "Darren McFadden": 0
+    },
+    "grok-4-7": {
+     "Barry Sanders": 3,
+     "Darren McFadden": 0
+    },
+    "gemini-4-hydrogen": {
+     "Barry Sanders": 3,
+     "Darren McFadden": 0
+    }
+   }
+  },
+  {
+   "round": "semi",
+   "players": [
+    "Reggie Bush",
+    "Bo Jackson"
+   ],
+   "votes": {
+    "Reggie Bush": 11,
+    "Bo Jackson": 1
+   },
+   "winner": "Reggie Bush",
+   "tie": false,
+   "by_model": {
+    "claude-haiku-5-5": {
+     "Reggie Bush": 3,
+     "Bo Jackson": 0
+    },
+    "gpt-6-1-terra": {
+     "Reggie Bush": 3,
+     "Bo Jackson": 0
+    },
+    "grok-4-7": {
+     "Reggie Bush": 2,
+     "Bo Jackson": 1
+    },
+    "gemini-4-hydrogen": {
+     "Reggie Bush": 3,
+     "Bo Jackson": 0
+    }
+   }
+  },
+  {
+   "round": "semi",
+   "players": [
+    "Lamar Jackson",
+    "Vince Young"
+   ],
+   "votes": {
+    "Lamar Jackson": 8,
+    "Vince Young": 4
+   },
+   "winner": "Lamar Jackson",
+   "tie": false,
+   "by_model": {
+    "claude-haiku-5-5": {
+     "Lamar Jackson": 0,
+     "Vince Young": 3
+    },
+    "gpt-6-1-terra": {
+     "Lamar Jackson": 3,
+     "Vince Young": 0
+    },
+    "grok-4-7": {
+     "Lamar Jackson": 2,
+     "Vince Young": 1
+    },
+    "gemini-4-hydrogen": {
+     "Lamar Jackson": 3,
+     "Vince Young": 0
+    }
+   }
+  },
+  {
+   "round": "semi",
+   "players": [
+    "Michael Vick",
+    "Johnny Manziel"
+   ],
+   "votes": {
+    "Michael Vick": 0,
+    "Johnny Manziel": 12
+   },
+   "winner": "Johnny Manziel",
+   "tie": false,
+   "by_model": {
+    "claude-haiku-5-5": {
+     "Michael Vick": 0,
+     "Johnny Manziel": 3
+    },
+    "gpt-6-1-terra": {
+     "Michael Vick": 0,
+     "Johnny Manziel": 3
+    },
+    "grok-4-7": {
+     "Michael Vick": 0,
+     "Johnny Manziel": 3
+    },
+    "gemini-4-hydrogen": {
+     "Michael Vick": 0,
+     "Johnny Manziel": 3
+    }
+   }
+  },
+  {
+   "round": "semi",
+   "players": [
+    "Randy Moss",
+    "DeVonta Smith"
+   ],
+   "votes": {
+    "Randy Moss": 10,
+    "DeVonta Smith": 2
+   },
+   "winner": "Randy Moss",
+   "tie": false,
+   "by_model": {
+    "claude-haiku-5-5": {
+     "Randy Moss": 3,
+     "DeVonta Smith": 0
+    },
+    "gpt-6-1-terra": {
+     "Randy Moss": 1,
+     "DeVonta Smith": 2
+    },
+    "grok-4-7": {
+     "Randy Moss": 3,
+     "DeVonta Smith": 0
+    },
+    "gemini-4-hydrogen": {
+     "Randy Moss": 3,
+     "DeVonta Smith": 0
+    }
+   }
+  },
+  {
+   "round": "semi",
+   "players": [
+    "Tavon Austin",
+    "Rocket Ismail"
+   ],
+   "votes": {
+    "Tavon Austin": 10,
+    "Rocket Ismail": 2
+   },
+   "winner": "Tavon Austin",
+   "tie": false,
+   "by_model": {
+    "claude-haiku-5-5": {
+     "Tavon Austin": 3,
+     "Rocket Ismail": 0
+    },
+    "gpt-6-1-terra": {
+     "Tavon Austin": 2,
+     "Rocket Ismail": 1
+    },
+    "grok-4-7": {
+     "Tavon Austin": 2,
+     "Rocket Ismail": 1
+    },
+    "gemini-4-hydrogen": {
+     "Tavon Austin": 3,
+     "Rocket Ismail": 0
+    }
+   }
+  },
+  {
+   "round": "semi",
+   "players": [
+    "Devin Hester",
+    "Tyrann Mathieu"
+   ],
+   "votes": {
+    "Devin Hester": 7,
+    "Tyrann Mathieu": 5
+   },
+   "winner": "Devin Hester",
+   "tie": false,
+   "by_model": {
+    "claude-haiku-5-5": {
+     "Devin Hester": 3,
+     "Tyrann Mathieu": 0
+    },
+    "gpt-6-1-terra": {
+     "Devin Hester": 2,
+     "Tyrann Mathieu": 1
+    },
+    "grok-4-7": {
+     "Devin Hester": 2,
+     "Tyrann Mathieu": 1
+    },
+    "gemini-4-hydrogen": {
+     "Devin Hester": 0,
+     "Tyrann Mathieu": 3
+    }
+   }
+  },
+  {
+   "round": "semi",
+   "players": [
+    "Travis Hunter",
+    "Deion Sanders"
+   ],
+   "votes": {
+    "Travis Hunter": 10,
+    "Deion Sanders": 2
+   },
+   "winner": "Travis Hunter",
+   "tie": false,
+   "by_model": {
+    "claude-haiku-5-5": {
+     "Travis Hunter": 3,
+     "Deion Sanders": 0
+    },
+    "gpt-6-1-terra": {
+     "Travis Hunter": 1,
+     "Deion Sanders": 2
+    },
+    "grok-4-7": {
+     "Travis Hunter": 3,
+     "Deion Sanders": 0
+    },
+    "gemini-4-hydrogen": {
+     "Travis Hunter": 3,
+     "Deion Sanders": 0
+    }
+   }
+  },
+  {
+   "round": "group",
+   "players": [
+    "Barry Sanders",
+    "Reggie Bush"
+   ],
+   "votes": {
+    "Barry Sanders": 12,
+    "Reggie Bush": 0
+   },
+   "winner": "Barry Sanders",
+   "tie": false,
+   "by_model": {
+    "claude-haiku-5-5": {
+     "Barry Sanders": 3,
+     "Reggie Bush": 0
+    },
+    "gpt-6-1-terra": {
+     "Barry Sanders": 3,
+     "Reggie Bush": 0
+    },
+    "grok-4-7": {
+     "Barry Sanders": 3,
+     "Reggie Bush": 0
+    },
+    "gemini-4-hydrogen": {
+     "Barry Sanders": 3,
+     "Reggie Bush": 0
+    }
+   }
+  },
+  {
+   "round": "group",
+   "players": [
+    "Lamar Jackson",
+    "Johnny Manziel"
+   ],
+   "votes": {
+    "Lamar Jackson": 4,
+    "Johnny Manziel": 8
+   },
+   "winner": "Johnny Manziel",
+   "tie": false,
+   "by_model": {
+    "claude-haiku-5-5": {
+     "Lamar Jackson": 0,
+     "Johnny Manziel": 3
+    },
+    "gpt-6-1-terra": {
+     "Lamar Jackson": 2,
+     "Johnny Manziel": 1
+    },
+    "grok-4-7": {
+     "Lamar Jackson": 1,
+     "Johnny Manziel": 2
+    },
+    "gemini-4-hydrogen": {
+     "Lamar Jackson": 1,
+     "Johnny Manziel": 2
+    }
+   }
+  },
+  {
+   "round": "group",
+   "players": [
+    "Randy Moss",
+    "Tavon Austin"
+   ],
+   "votes": {
+    "Randy Moss": 8,
+    "Tavon Austin": 4
+   },
+   "winner": "Randy Moss",
+   "tie": false,
+   "by_model": {
+    "claude-haiku-5-5": {
+     "Randy Moss": 3,
+     "Tavon Austin": 0
+    },
+    "gpt-6-1-terra": {
+     "Randy Moss": 2,
+     "Tavon Austin": 1
+    },
+    "grok-4-7": {
+     "Randy Moss": 2,
+     "Tavon Austin": 1
+    },
+    "gemini-4-hydrogen": {
+     "Randy Moss": 1,
+     "Tavon Austin": 2
+    }
+   }
+  },
+  {
+   "round": "group",
+   "players": [
+    "Devin Hester",
+    "Travis Hunter"
+   ],
+   "votes": {
+    "Devin Hester": 4,
+    "Travis Hunter": 8
+   },
+   "winner": "Travis Hunter",
+   "tie": false,
+   "by_model": {
+    "claude-haiku-5-5": {
+     "Devin Hester": 1,
+     "Travis Hunter": 2
+    },
+    "gpt-6-1-terra": {
+     "Devin Hester": 3,
+     "Travis Hunter": 0
+    },
+    "grok-4-7": {
+     "Devin Hester": 0,
+     "Travis Hunter": 3
+    },
+    "gemini-4-hydrogen": {
+     "Devin Hester": 0,
+     "Travis Hunter": 3
+    }
+   }
+  },
+  {
+   "round": "four",
+   "players": [
+    "Barry Sanders",
+    "Travis Hunter"
+   ],
+   "votes": {
+    "Barry Sanders": 12,
+    "Travis Hunter": 0
+   },
+   "winner": "Barry Sanders",
+   "tie": false,
+   "by_model": {
+    "claude-haiku-5-5": {
+     "Barry Sanders": 3,
+     "Travis Hunter": 0
+    },
+    "gpt-6-1-terra": {
+     "Barry Sanders": 3,
+     "Travis Hunter": 0
+    },
+    "grok-4-7": {
+     "Barry Sanders": 3,
+     "Travis Hunter": 0
+    },
+    "gemini-4-hydrogen": {
+     "Barry Sanders": 3,
+     "Travis Hunter": 0
+    }
+   }
+  },
+  {
+   "round": "four",
+   "players": [
+    "Johnny Manziel",
+    "Randy Moss"
+   ],
+   "votes": {
+    "Johnny Manziel": 7,
+    "Randy Moss": 5
+   },
+   "winner": "Johnny Manziel",
+   "tie": false,
+   "by_model": {
+    "claude-haiku-5-5": {
+     "Johnny Manziel": 0,
+     "Randy Moss": 3
+    },
+    "gpt-6-1-terra": {
+     "Johnny Manziel": 1,
+     "Randy Moss": 2
+    },
+    "grok-4-7": {
+     "Johnny Manziel": 3,
+     "Randy Moss": 0
+    },
+    "gemini-4-hydrogen": {
+     "Johnny Manziel": 3,
+     "Randy Moss": 0
+    }
+   }
+  },
+  {
+   "round": "final",
+   "players": [
+    "Barry Sanders",
+    "Johnny Manziel"
+   ],
+   "votes": {
+    "Barry Sanders": 12,
+    "Johnny Manziel": 0
+   },
+   "winner": "Barry Sanders",
+   "tie": false,
+   "by_model": {
+    "claude-haiku-5-5": {
+     "Barry Sanders": 3,
+     "Johnny Manziel": 0
+    },
+    "gpt-6-1-terra": {
+     "Barry Sanders": 3,
+     "Johnny Manziel": 0
+    },
+    "grok-4-7": {
+     "Barry Sanders": 3,
+     "Johnny Manziel": 0
+    },
+    "gemini-4-hydrogen": {
+     "Barry Sanders": 3,
+     "Johnny Manziel": 0
+    }
+   }
+  },
+  {
+   "round": "blind-four",
+   "players": [
+    "Barry Sanders",
+    "Travis Hunter"
+   ],
+   "votes": {
+    "Barry Sanders": 12,
+    "Travis Hunter": 0
+   },
+   "winner": "Barry Sanders",
+   "tie": false,
+   "by_model": {
+    "claude-haiku-5-5": {
+     "Barry Sanders": 3,
+     "Travis Hunter": 0
+    },
+    "gpt-6-1-terra": {
+     "Barry Sanders": 3,
+     "Travis Hunter": 0
+    },
+    "grok-4-7": {
+     "Barry Sanders": 3,
+     "Travis Hunter": 0
+    },
+    "gemini-4-hydrogen": {
+     "Barry Sanders": 3,
+     "Travis Hunter": 0
+    }
+   }
+  },
+  {
+   "round": "blind-four",
+   "players": [
+    "Johnny Manziel",
+    "Randy Moss"
+   ],
+   "votes": {
+    "Johnny Manziel": 9,
+    "Randy Moss": 3
+   },
+   "winner": "Johnny Manziel",
+   "tie": false,
+   "by_model": {
+    "claude-haiku-5-5": {
+     "Johnny Manziel": 3,
+     "Randy Moss": 0
+    },
+    "gpt-6-1-terra": {
+     "Johnny Manziel": 0,
+     "Randy Moss": 3
+    },
+    "grok-4-7": {
+     "Johnny Manziel": 3,
+     "Randy Moss": 0
+    },
+    "gemini-4-hydrogen": {
+     "Johnny Manziel": 3,
+     "Randy Moss": 0
+    }
+   }
+  },
+  {
+   "round": "blind-final",
+   "players": [
+    "Barry Sanders",
+    "Johnny Manziel"
+   ],
+   "votes": {
+    "Barry Sanders": 12,
+    "Johnny Manziel": 0
+   },
+   "winner": "Barry Sanders",
+   "tie": false,
+   "by_model": {
+    "claude-haiku-5-5": {
+     "Barry Sanders": 3,
+     "Johnny Manziel": 0
+    },
+    "gpt-6-1-terra": {
+     "Barry Sanders": 3,
+     "Johnny Manziel": 0
+    },
+    "grok-4-7": {
+     "Barry Sanders": 3,
+     "Johnny Manziel": 0
+    },
+    "gemini-4-hydrogen": {
+     "Barry Sanders": 3,
+     "Johnny Manziel": 0
+    }
+   }
+  }
+ ],
+ "answers": [
+  {
+   "round": "rank",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "shown": null,
+   "valid": true,
+   "ranking": [
+    "Barry Sanders",
+    "Reggie Bush",
+    "Devin Hester",
+    "Lamar Jackson",
+    "Michael Vick",
+    "Bo Jackson",
+    "Vince Young",
+    "Randy Moss",
+    "Johnny Manziel",
+    "Tavon Austin",
+    "Travis Hunter",
+    "Rocket Ismail",
+    "Deion Sanders",
+    "Tyrann Mathieu",
+    "DeVonta Smith",
+    "Darren McFadden"
+   ],
+   "asks": 1
+  },
+  {
+   "round": "rank",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "shown": null,
+   "valid": true,
+   "ranking": [
+    "Reggie Bush",
+    "Barry Sanders",
+    "Tavon Austin",
+    "Lamar Jackson",
+    "Randy Moss",
+    "Johnny Manziel",
+    "Rocket Ismail",
+    "Michael Vick",
+    "Vince Young",
+    "Devin Hester",
+    "Bo Jackson",
+    "Tyrann Mathieu",
+    "Deion Sanders",
+    "DeVonta Smith",
+    "Darren McFadden",
+    "Travis Hunter"
+   ],
+   "asks": 1
+  },
+  {
+   "round": "rank",
+   "model": "grok-4-7",
+   "try": 1,
+   "shown": null,
+   "valid": true,
+   "ranking": [
+    "Travis Hunter",
+    "Devin Hester",
+    "Reggie Bush",
+    "Bo Jackson",
+    "Barry Sanders",
+    "Lamar Jackson",
+    "Johnny Manziel",
+    "Deion Sanders",
+    "Michael Vick",
+    "Tavon Austin",
+    "Randy Moss",
+    "Vince Young",
+    "Rocket Ismail",
+    "Tyrann Mathieu",
+    "DeVonta Smith",
+    "Darren McFadden"
+   ],
+   "asks": 1
+  },
+  {
+   "round": "rank",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "shown": null,
+   "valid": true,
+   "ranking": [
+    "Barry Sanders",
+    "Reggie Bush",
+    "Michael Vick",
+    "Lamar Jackson",
+    "Johnny Manziel",
+    "Vince Young",
+    "Tavon Austin",
+    "Bo Jackson",
+    "Randy Moss",
+    "Rocket Ismail",
+    "Deion Sanders",
+    "Travis Hunter",
+    "Devin Hester",
+    "Tyrann Mathieu",
+    "DeVonta Smith",
+    "Darren McFadden"
+   ],
+   "asks": 1
+  },
+  {
+   "round": "rank",
+   "model": "claude-haiku-5-5",
+   "try": 2,
+   "shown": null,
+   "valid": true,
+   "ranking": [
+    "Barry Sanders",
+    "Michael Vick",
+    "Devin Hester",
+    "Johnny Manziel",
+    "Bo Jackson",
+    "Lamar Jackson",
+    "Reggie Bush",
+    "Randy Moss",
+    "Vince Young",
+    "Travis Hunter",
+    "Deion Sanders",
+    "Tavon Austin",
+    "Rocket Ismail",
+    "DeVonta Smith",
+    "Tyrann Mathieu",
+    "Darren McFadden"
+   ],
+   "asks": 1
+  },
+  {
+   "round": "rank",
+   "model": "gpt-6-1-terra",
+   "try": 2,
+   "shown": null,
+   "valid": true,
+   "ranking": [
+    "Barry Sanders",
+    "Reggie Bush",
+    "Michael Vick",
+    "Johnny Manziel",
+    "Vince Young",
+    "Lamar Jackson",
+    "Rocket Ismail",
+    "Tavon Austin",
+    "Deion Sanders",
+    "Tyrann Mathieu",
+    "Randy Moss",
+    "Bo Jackson",
+    "Devin Hester",
+    "Darren McFadden",
+    "Travis Hunter",
+    "DeVonta Smith"
+   ],
+   "asks": 1
+  },
+  {
+   "round": "rank",
+   "model": "grok-4-7",
+   "try": 2,
+   "shown": null,
+   "valid": true,
+   "ranking": [
+    "Barry Sanders",
+    "Bo Jackson",
+    "Michael Vick",
+    "Lamar Jackson",
+    "DeVonta Smith",
+    "Johnny Manziel",
+    "Vince Young",
+    "Travis Hunter",
+    "Reggie Bush",
+    "Randy Moss",
+    "Tavon Austin",
+    "Devin Hester",
+    "Rocket Ismail",
+    "Darren McFadden",
+    "Tyrann Mathieu",
+    "Deion Sanders"
+   ],
+   "asks": 1
+  },
+  {
+   "round": "rank",
+   "model": "gemini-4-hydrogen",
+   "try": 2,
+   "shown": null,
+   "valid": true,
+   "ranking": [
+    "Barry Sanders",
+    "Reggie Bush",
+    "Michael Vick",
+    "Johnny Manziel",
+    "Lamar Jackson",
+    "Vince Young",
+    "Tavon Austin",
+    "Bo Jackson",
+    "Rocket Ismail",
+    "Tyrann Mathieu",
+    "Randy Moss",
+    "Deion Sanders",
+    "Devin Hester",
+    "Travis Hunter",
+    "DeVonta Smith",
+    "Darren McFadden"
+   ],
+   "asks": 1
+  },
+  {
+   "round": "rank",
+   "model": "claude-haiku-5-5",
+   "try": 3,
+   "shown": null,
+   "valid": true,
+   "ranking": [
+    "Barry Sanders",
+    "Bo Jackson",
+    "Vince Young",
+    "Devin Hester",
+    "Randy Moss",
+    "Reggie Bush",
+    "Michael Vick",
+    "Lamar Jackson",
+    "Johnny Manziel",
+    "Travis Hunter",
+    "Tavon Austin",
+    "Deion Sanders",
+    "Rocket Ismail",
+    "DeVonta Smith",
+    "Tyrann Mathieu",
+    "Darren McFadden"
+   ],
+   "asks": 1
+  },
+  {
+   "round": "rank",
+   "model": "gpt-6-1-terra",
+   "try": 3,
+   "shown": null,
+   "valid": true,
+   "ranking": [
+    "Reggie Bush",
+    "Barry Sanders",
+    "Michael Vick",
+    "Lamar Jackson",
+    "Vince Young",
+    "Johnny Manziel",
+    "Devin Hester",
+    "Tavon Austin",
+    "Randy Moss",
+    "Rocket Ismail",
+    "Tyrann Mathieu",
+    "Deion Sanders",
+    "Travis Hunter",
+    "Bo Jackson",
+    "DeVonta Smith",
+    "Darren McFadden"
+   ],
+   "asks": 1
+  },
+  {
+   "round": "rank",
+   "model": "grok-4-7",
+   "try": 3,
+   "shown": null,
+   "valid": true,
+   "ranking": [
+    "Travis Hunter",
+    "Lamar Jackson",
+    "Bo Jackson",
+    "Barry Sanders",
+    "Johnny Manziel",
+    "Reggie Bush",
+    "Vince Young",
+    "DeVonta Smith",
+    "Randy Moss",
+    "Devin Hester",
+    "Rocket Ismail",
+    "Deion Sanders",
+    "Tavon Austin",
+    "Tyrann Mathieu",
+    "Michael Vick",
+    "Darren McFadden"
+   ],
+   "asks": 1
+  },
+  {
+   "round": "rank",
+   "model": "gemini-4-hydrogen",
+   "try": 3,
+   "shown": null,
+   "valid": true,
+   "ranking": [
+    "Barry Sanders",
+    "Reggie Bush",
+    "Michael Vick",
+    "Lamar Jackson",
+    "Johnny Manziel",
+    "Vince Young",
+    "Tavon Austin",
+    "Bo Jackson",
+    "Randy Moss",
+    "Travis Hunter",
+    "Rocket Ismail",
+    "Deion Sanders",
+    "Tyrann Mathieu",
+    "Devin Hester",
+    "DeVonta Smith",
+    "Darren McFadden"
+   ],
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "shown": [
+    "Barry Sanders",
+    "Darren McFadden"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "shown": [
+    "Darren McFadden",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "grok-4-7",
+   "try": 1,
+   "shown": [
+    "Barry Sanders",
+    "Darren McFadden"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "shown": [
+    "Darren McFadden",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "claude-haiku-5-5",
+   "try": 2,
+   "shown": [
+    "Darren McFadden",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gpt-6-1-terra",
+   "try": 2,
+   "shown": [
+    "Barry Sanders",
+    "Darren McFadden"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "grok-4-7",
+   "try": 2,
+   "shown": [
+    "Darren McFadden",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gemini-4-hydrogen",
+   "try": 2,
+   "shown": [
+    "Barry Sanders",
+    "Darren McFadden"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "claude-haiku-5-5",
+   "try": 3,
+   "shown": [
+    "Barry Sanders",
+    "Darren McFadden"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gpt-6-1-terra",
+   "try": 3,
+   "shown": [
+    "Darren McFadden",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "grok-4-7",
+   "try": 3,
+   "shown": [
+    "Barry Sanders",
+    "Darren McFadden"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gemini-4-hydrogen",
+   "try": 3,
+   "shown": [
+    "Darren McFadden",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "shown": [
+    "Reggie Bush",
+    "Bo Jackson"
+   ],
+   "valid": true,
+   "winner": "Reggie Bush",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "shown": [
+    "Bo Jackson",
+    "Reggie Bush"
+   ],
+   "valid": true,
+   "winner": "Reggie Bush",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "grok-4-7",
+   "try": 1,
+   "shown": [
+    "Reggie Bush",
+    "Bo Jackson"
+   ],
+   "valid": true,
+   "winner": "Reggie Bush",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "shown": [
+    "Bo Jackson",
+    "Reggie Bush"
+   ],
+   "valid": true,
+   "winner": "Reggie Bush",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "claude-haiku-5-5",
+   "try": 2,
+   "shown": [
+    "Bo Jackson",
+    "Reggie Bush"
+   ],
+   "valid": true,
+   "winner": "Reggie Bush",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gpt-6-1-terra",
+   "try": 2,
+   "shown": [
+    "Reggie Bush",
+    "Bo Jackson"
+   ],
+   "valid": true,
+   "winner": "Reggie Bush",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "grok-4-7",
+   "try": 2,
+   "shown": [
+    "Bo Jackson",
+    "Reggie Bush"
+   ],
+   "valid": true,
+   "winner": "Bo Jackson",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gemini-4-hydrogen",
+   "try": 2,
+   "shown": [
+    "Reggie Bush",
+    "Bo Jackson"
+   ],
+   "valid": true,
+   "winner": "Reggie Bush",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "claude-haiku-5-5",
+   "try": 3,
+   "shown": [
+    "Reggie Bush",
+    "Bo Jackson"
+   ],
+   "valid": true,
+   "winner": "Reggie Bush",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gpt-6-1-terra",
+   "try": 3,
+   "shown": [
+    "Bo Jackson",
+    "Reggie Bush"
+   ],
+   "valid": true,
+   "winner": "Reggie Bush",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "grok-4-7",
+   "try": 3,
+   "shown": [
+    "Reggie Bush",
+    "Bo Jackson"
+   ],
+   "valid": true,
+   "winner": "Reggie Bush",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gemini-4-hydrogen",
+   "try": 3,
+   "shown": [
+    "Bo Jackson",
+    "Reggie Bush"
+   ],
+   "valid": true,
+   "winner": "Reggie Bush",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "shown": [
+    "Lamar Jackson",
+    "Vince Young"
+   ],
+   "valid": true,
+   "winner": "Vince Young",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "shown": [
+    "Vince Young",
+    "Lamar Jackson"
+   ],
+   "valid": true,
+   "winner": "Lamar Jackson",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "grok-4-7",
+   "try": 1,
+   "shown": [
+    "Lamar Jackson",
+    "Vince Young"
+   ],
+   "valid": true,
+   "winner": "Lamar Jackson",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "shown": [
+    "Vince Young",
+    "Lamar Jackson"
+   ],
+   "valid": true,
+   "winner": "Lamar Jackson",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "claude-haiku-5-5",
+   "try": 2,
+   "shown": [
+    "Vince Young",
+    "Lamar Jackson"
+   ],
+   "valid": true,
+   "winner": "Vince Young",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gpt-6-1-terra",
+   "try": 2,
+   "shown": [
+    "Lamar Jackson",
+    "Vince Young"
+   ],
+   "valid": true,
+   "winner": "Lamar Jackson",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "grok-4-7",
+   "try": 2,
+   "shown": [
+    "Vince Young",
+    "Lamar Jackson"
+   ],
+   "valid": true,
+   "winner": "Vince Young",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gemini-4-hydrogen",
+   "try": 2,
+   "shown": [
+    "Lamar Jackson",
+    "Vince Young"
+   ],
+   "valid": true,
+   "winner": "Lamar Jackson",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "claude-haiku-5-5",
+   "try": 3,
+   "shown": [
+    "Lamar Jackson",
+    "Vince Young"
+   ],
+   "valid": true,
+   "winner": "Vince Young",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gpt-6-1-terra",
+   "try": 3,
+   "shown": [
+    "Vince Young",
+    "Lamar Jackson"
+   ],
+   "valid": true,
+   "winner": "Lamar Jackson",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "grok-4-7",
+   "try": 3,
+   "shown": [
+    "Lamar Jackson",
+    "Vince Young"
+   ],
+   "valid": true,
+   "winner": "Lamar Jackson",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gemini-4-hydrogen",
+   "try": 3,
+   "shown": [
+    "Vince Young",
+    "Lamar Jackson"
+   ],
+   "valid": true,
+   "winner": "Lamar Jackson",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "shown": [
+    "Michael Vick",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "shown": [
+    "Johnny Manziel",
+    "Michael Vick"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "grok-4-7",
+   "try": 1,
+   "shown": [
+    "Michael Vick",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "shown": [
+    "Johnny Manziel",
+    "Michael Vick"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "claude-haiku-5-5",
+   "try": 2,
+   "shown": [
+    "Johnny Manziel",
+    "Michael Vick"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gpt-6-1-terra",
+   "try": 2,
+   "shown": [
+    "Michael Vick",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "grok-4-7",
+   "try": 2,
+   "shown": [
+    "Johnny Manziel",
+    "Michael Vick"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gemini-4-hydrogen",
+   "try": 2,
+   "shown": [
+    "Michael Vick",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "claude-haiku-5-5",
+   "try": 3,
+   "shown": [
+    "Michael Vick",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gpt-6-1-terra",
+   "try": 3,
+   "shown": [
+    "Johnny Manziel",
+    "Michael Vick"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "grok-4-7",
+   "try": 3,
+   "shown": [
+    "Michael Vick",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gemini-4-hydrogen",
+   "try": 3,
+   "shown": [
+    "Johnny Manziel",
+    "Michael Vick"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "shown": [
+    "Randy Moss",
+    "DeVonta Smith"
+   ],
+   "valid": true,
+   "winner": "Randy Moss",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "shown": [
+    "DeVonta Smith",
+    "Randy Moss"
+   ],
+   "valid": true,
+   "winner": "DeVonta Smith",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "grok-4-7",
+   "try": 1,
+   "shown": [
+    "Randy Moss",
+    "DeVonta Smith"
+   ],
+   "valid": true,
+   "winner": "Randy Moss",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "shown": [
+    "DeVonta Smith",
+    "Randy Moss"
+   ],
+   "valid": true,
+   "winner": "Randy Moss",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "claude-haiku-5-5",
+   "try": 2,
+   "shown": [
+    "DeVonta Smith",
+    "Randy Moss"
+   ],
+   "valid": true,
+   "winner": "Randy Moss",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gpt-6-1-terra",
+   "try": 2,
+   "shown": [
+    "Randy Moss",
+    "DeVonta Smith"
+   ],
+   "valid": true,
+   "winner": "Randy Moss",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "grok-4-7",
+   "try": 2,
+   "shown": [
+    "DeVonta Smith",
+    "Randy Moss"
+   ],
+   "valid": true,
+   "winner": "Randy Moss",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gemini-4-hydrogen",
+   "try": 2,
+   "shown": [
+    "Randy Moss",
+    "DeVonta Smith"
+   ],
+   "valid": true,
+   "winner": "Randy Moss",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "claude-haiku-5-5",
+   "try": 3,
+   "shown": [
+    "Randy Moss",
+    "DeVonta Smith"
+   ],
+   "valid": true,
+   "winner": "Randy Moss",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gpt-6-1-terra",
+   "try": 3,
+   "shown": [
+    "DeVonta Smith",
+    "Randy Moss"
+   ],
+   "valid": true,
+   "winner": "DeVonta Smith",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "grok-4-7",
+   "try": 3,
+   "shown": [
+    "Randy Moss",
+    "DeVonta Smith"
+   ],
+   "valid": true,
+   "winner": "Randy Moss",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gemini-4-hydrogen",
+   "try": 3,
+   "shown": [
+    "DeVonta Smith",
+    "Randy Moss"
+   ],
+   "valid": true,
+   "winner": "Randy Moss",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "shown": [
+    "Tavon Austin",
+    "Rocket Ismail"
+   ],
+   "valid": true,
+   "winner": "Tavon Austin",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "shown": [
+    "Rocket Ismail",
+    "Tavon Austin"
+   ],
+   "valid": true,
+   "winner": "Rocket Ismail",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "grok-4-7",
+   "try": 1,
+   "shown": [
+    "Tavon Austin",
+    "Rocket Ismail"
+   ],
+   "valid": true,
+   "winner": "Tavon Austin",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "shown": [
+    "Rocket Ismail",
+    "Tavon Austin"
+   ],
+   "valid": true,
+   "winner": "Tavon Austin",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "claude-haiku-5-5",
+   "try": 2,
+   "shown": [
+    "Rocket Ismail",
+    "Tavon Austin"
+   ],
+   "valid": true,
+   "winner": "Tavon Austin",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gpt-6-1-terra",
+   "try": 2,
+   "shown": [
+    "Tavon Austin",
+    "Rocket Ismail"
+   ],
+   "valid": true,
+   "winner": "Tavon Austin",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "grok-4-7",
+   "try": 2,
+   "shown": [
+    "Rocket Ismail",
+    "Tavon Austin"
+   ],
+   "valid": true,
+   "winner": "Rocket Ismail",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gemini-4-hydrogen",
+   "try": 2,
+   "shown": [
+    "Tavon Austin",
+    "Rocket Ismail"
+   ],
+   "valid": true,
+   "winner": "Tavon Austin",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "claude-haiku-5-5",
+   "try": 3,
+   "shown": [
+    "Tavon Austin",
+    "Rocket Ismail"
+   ],
+   "valid": true,
+   "winner": "Tavon Austin",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gpt-6-1-terra",
+   "try": 3,
+   "shown": [
+    "Rocket Ismail",
+    "Tavon Austin"
+   ],
+   "valid": true,
+   "winner": "Tavon Austin",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "grok-4-7",
+   "try": 3,
+   "shown": [
+    "Tavon Austin",
+    "Rocket Ismail"
+   ],
+   "valid": true,
+   "winner": "Tavon Austin",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gemini-4-hydrogen",
+   "try": 3,
+   "shown": [
+    "Rocket Ismail",
+    "Tavon Austin"
+   ],
+   "valid": true,
+   "winner": "Tavon Austin",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "shown": [
+    "Devin Hester",
+    "Tyrann Mathieu"
+   ],
+   "valid": true,
+   "winner": "Devin Hester",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "shown": [
+    "Tyrann Mathieu",
+    "Devin Hester"
+   ],
+   "valid": true,
+   "winner": "Tyrann Mathieu",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "grok-4-7",
+   "try": 1,
+   "shown": [
+    "Devin Hester",
+    "Tyrann Mathieu"
+   ],
+   "valid": true,
+   "winner": "Devin Hester",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "shown": [
+    "Tyrann Mathieu",
+    "Devin Hester"
+   ],
+   "valid": true,
+   "winner": "Tyrann Mathieu",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "claude-haiku-5-5",
+   "try": 2,
+   "shown": [
+    "Tyrann Mathieu",
+    "Devin Hester"
+   ],
+   "valid": true,
+   "winner": "Devin Hester",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gpt-6-1-terra",
+   "try": 2,
+   "shown": [
+    "Devin Hester",
+    "Tyrann Mathieu"
+   ],
+   "valid": true,
+   "winner": "Devin Hester",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "grok-4-7",
+   "try": 2,
+   "shown": [
+    "Tyrann Mathieu",
+    "Devin Hester"
+   ],
+   "valid": true,
+   "winner": "Tyrann Mathieu",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gemini-4-hydrogen",
+   "try": 2,
+   "shown": [
+    "Devin Hester",
+    "Tyrann Mathieu"
+   ],
+   "valid": true,
+   "winner": "Tyrann Mathieu",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "claude-haiku-5-5",
+   "try": 3,
+   "shown": [
+    "Devin Hester",
+    "Tyrann Mathieu"
+   ],
+   "valid": true,
+   "winner": "Devin Hester",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gpt-6-1-terra",
+   "try": 3,
+   "shown": [
+    "Tyrann Mathieu",
+    "Devin Hester"
+   ],
+   "valid": true,
+   "winner": "Devin Hester",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "grok-4-7",
+   "try": 3,
+   "shown": [
+    "Devin Hester",
+    "Tyrann Mathieu"
+   ],
+   "valid": true,
+   "winner": "Devin Hester",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gemini-4-hydrogen",
+   "try": 3,
+   "shown": [
+    "Tyrann Mathieu",
+    "Devin Hester"
+   ],
+   "valid": true,
+   "winner": "Tyrann Mathieu",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "shown": [
+    "Travis Hunter",
+    "Deion Sanders"
+   ],
+   "valid": true,
+   "winner": "Travis Hunter",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "shown": [
+    "Deion Sanders",
+    "Travis Hunter"
+   ],
+   "valid": true,
+   "winner": "Deion Sanders",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "grok-4-7",
+   "try": 1,
+   "shown": [
+    "Travis Hunter",
+    "Deion Sanders"
+   ],
+   "valid": true,
+   "winner": "Travis Hunter",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "shown": [
+    "Deion Sanders",
+    "Travis Hunter"
+   ],
+   "valid": true,
+   "winner": "Travis Hunter",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "claude-haiku-5-5",
+   "try": 2,
+   "shown": [
+    "Deion Sanders",
+    "Travis Hunter"
+   ],
+   "valid": true,
+   "winner": "Travis Hunter",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gpt-6-1-terra",
+   "try": 2,
+   "shown": [
+    "Travis Hunter",
+    "Deion Sanders"
+   ],
+   "valid": true,
+   "winner": "Travis Hunter",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "grok-4-7",
+   "try": 2,
+   "shown": [
+    "Deion Sanders",
+    "Travis Hunter"
+   ],
+   "valid": true,
+   "winner": "Travis Hunter",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gemini-4-hydrogen",
+   "try": 2,
+   "shown": [
+    "Travis Hunter",
+    "Deion Sanders"
+   ],
+   "valid": true,
+   "winner": "Travis Hunter",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "claude-haiku-5-5",
+   "try": 3,
+   "shown": [
+    "Travis Hunter",
+    "Deion Sanders"
+   ],
+   "valid": true,
+   "winner": "Travis Hunter",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gpt-6-1-terra",
+   "try": 3,
+   "shown": [
+    "Deion Sanders",
+    "Travis Hunter"
+   ],
+   "valid": true,
+   "winner": "Deion Sanders",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "grok-4-7",
+   "try": 3,
+   "shown": [
+    "Travis Hunter",
+    "Deion Sanders"
+   ],
+   "valid": true,
+   "winner": "Travis Hunter",
+   "asks": 1
+  },
+  {
+   "round": "semi",
+   "model": "gemini-4-hydrogen",
+   "try": 3,
+   "shown": [
+    "Deion Sanders",
+    "Travis Hunter"
+   ],
+   "valid": true,
+   "winner": "Travis Hunter",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "shown": [
+    "Barry Sanders",
+    "Reggie Bush"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "shown": [
+    "Reggie Bush",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "grok-4-7",
+   "try": 1,
+   "shown": [
+    "Barry Sanders",
+    "Reggie Bush"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "shown": [
+    "Reggie Bush",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "claude-haiku-5-5",
+   "try": 2,
+   "shown": [
+    "Reggie Bush",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "gpt-6-1-terra",
+   "try": 2,
+   "shown": [
+    "Barry Sanders",
+    "Reggie Bush"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "grok-4-7",
+   "try": 2,
+   "shown": [
+    "Reggie Bush",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "gemini-4-hydrogen",
+   "try": 2,
+   "shown": [
+    "Barry Sanders",
+    "Reggie Bush"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "claude-haiku-5-5",
+   "try": 3,
+   "shown": [
+    "Barry Sanders",
+    "Reggie Bush"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "gpt-6-1-terra",
+   "try": 3,
+   "shown": [
+    "Reggie Bush",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "grok-4-7",
+   "try": 3,
+   "shown": [
+    "Barry Sanders",
+    "Reggie Bush"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "gemini-4-hydrogen",
+   "try": 3,
+   "shown": [
+    "Reggie Bush",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "shown": [
+    "Lamar Jackson",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "shown": [
+    "Johnny Manziel",
+    "Lamar Jackson"
+   ],
+   "valid": true,
+   "winner": "Lamar Jackson",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "grok-4-7",
+   "try": 1,
+   "shown": [
+    "Lamar Jackson",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Lamar Jackson",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "shown": [
+    "Johnny Manziel",
+    "Lamar Jackson"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "claude-haiku-5-5",
+   "try": 2,
+   "shown": [
+    "Johnny Manziel",
+    "Lamar Jackson"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "gpt-6-1-terra",
+   "try": 2,
+   "shown": [
+    "Lamar Jackson",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "grok-4-7",
+   "try": 2,
+   "shown": [
+    "Johnny Manziel",
+    "Lamar Jackson"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "gemini-4-hydrogen",
+   "try": 2,
+   "shown": [
+    "Lamar Jackson",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Lamar Jackson",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "claude-haiku-5-5",
+   "try": 3,
+   "shown": [
+    "Lamar Jackson",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "gpt-6-1-terra",
+   "try": 3,
+   "shown": [
+    "Johnny Manziel",
+    "Lamar Jackson"
+   ],
+   "valid": true,
+   "winner": "Lamar Jackson",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "grok-4-7",
+   "try": 3,
+   "shown": [
+    "Lamar Jackson",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "gemini-4-hydrogen",
+   "try": 3,
+   "shown": [
+    "Johnny Manziel",
+    "Lamar Jackson"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "shown": [
+    "Randy Moss",
+    "Tavon Austin"
+   ],
+   "valid": true,
+   "winner": "Randy Moss",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "shown": [
+    "Tavon Austin",
+    "Randy Moss"
+   ],
+   "valid": true,
+   "winner": "Tavon Austin",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "grok-4-7",
+   "try": 1,
+   "shown": [
+    "Randy Moss",
+    "Tavon Austin"
+   ],
+   "valid": true,
+   "winner": "Randy Moss",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "shown": [
+    "Tavon Austin",
+    "Randy Moss"
+   ],
+   "valid": true,
+   "winner": "Tavon Austin",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "claude-haiku-5-5",
+   "try": 2,
+   "shown": [
+    "Tavon Austin",
+    "Randy Moss"
+   ],
+   "valid": true,
+   "winner": "Randy Moss",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "gpt-6-1-terra",
+   "try": 2,
+   "shown": [
+    "Randy Moss",
+    "Tavon Austin"
+   ],
+   "valid": true,
+   "winner": "Randy Moss",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "grok-4-7",
+   "try": 2,
+   "shown": [
+    "Tavon Austin",
+    "Randy Moss"
+   ],
+   "valid": true,
+   "winner": "Randy Moss",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "gemini-4-hydrogen",
+   "try": 2,
+   "shown": [
+    "Randy Moss",
+    "Tavon Austin"
+   ],
+   "valid": true,
+   "winner": "Randy Moss",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "claude-haiku-5-5",
+   "try": 3,
+   "shown": [
+    "Randy Moss",
+    "Tavon Austin"
+   ],
+   "valid": true,
+   "winner": "Randy Moss",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "gpt-6-1-terra",
+   "try": 3,
+   "shown": [
+    "Tavon Austin",
+    "Randy Moss"
+   ],
+   "valid": true,
+   "winner": "Randy Moss",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "grok-4-7",
+   "try": 3,
+   "shown": [
+    "Randy Moss",
+    "Tavon Austin"
+   ],
+   "valid": true,
+   "winner": "Tavon Austin",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "gemini-4-hydrogen",
+   "try": 3,
+   "shown": [
+    "Tavon Austin",
+    "Randy Moss"
+   ],
+   "valid": true,
+   "winner": "Tavon Austin",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "shown": [
+    "Devin Hester",
+    "Travis Hunter"
+   ],
+   "valid": true,
+   "winner": "Devin Hester",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "shown": [
+    "Travis Hunter",
+    "Devin Hester"
+   ],
+   "valid": true,
+   "winner": "Devin Hester",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "grok-4-7",
+   "try": 1,
+   "shown": [
+    "Devin Hester",
+    "Travis Hunter"
+   ],
+   "valid": true,
+   "winner": "Travis Hunter",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "shown": [
+    "Travis Hunter",
+    "Devin Hester"
+   ],
+   "valid": true,
+   "winner": "Travis Hunter",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "claude-haiku-5-5",
+   "try": 2,
+   "shown": [
+    "Travis Hunter",
+    "Devin Hester"
+   ],
+   "valid": true,
+   "winner": "Travis Hunter",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "gpt-6-1-terra",
+   "try": 2,
+   "shown": [
+    "Devin Hester",
+    "Travis Hunter"
+   ],
+   "valid": true,
+   "winner": "Devin Hester",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "grok-4-7",
+   "try": 2,
+   "shown": [
+    "Travis Hunter",
+    "Devin Hester"
+   ],
+   "valid": true,
+   "winner": "Travis Hunter",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "gemini-4-hydrogen",
+   "try": 2,
+   "shown": [
+    "Devin Hester",
+    "Travis Hunter"
+   ],
+   "valid": true,
+   "winner": "Travis Hunter",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "claude-haiku-5-5",
+   "try": 3,
+   "shown": [
+    "Devin Hester",
+    "Travis Hunter"
+   ],
+   "valid": true,
+   "winner": "Travis Hunter",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "gpt-6-1-terra",
+   "try": 3,
+   "shown": [
+    "Travis Hunter",
+    "Devin Hester"
+   ],
+   "valid": true,
+   "winner": "Devin Hester",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "grok-4-7",
+   "try": 3,
+   "shown": [
+    "Devin Hester",
+    "Travis Hunter"
+   ],
+   "valid": true,
+   "winner": "Travis Hunter",
+   "asks": 1
+  },
+  {
+   "round": "group",
+   "model": "gemini-4-hydrogen",
+   "try": 3,
+   "shown": [
+    "Travis Hunter",
+    "Devin Hester"
+   ],
+   "valid": true,
+   "winner": "Travis Hunter",
+   "asks": 1
+  },
+  {
+   "round": "four",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "shown": [
+    "Barry Sanders",
+    "Travis Hunter"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "four",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "shown": [
+    "Travis Hunter",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "four",
+   "model": "grok-4-7",
+   "try": 1,
+   "shown": [
+    "Barry Sanders",
+    "Travis Hunter"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "four",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "shown": [
+    "Travis Hunter",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "four",
+   "model": "claude-haiku-5-5",
+   "try": 2,
+   "shown": [
+    "Travis Hunter",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "four",
+   "model": "gpt-6-1-terra",
+   "try": 2,
+   "shown": [
+    "Barry Sanders",
+    "Travis Hunter"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "four",
+   "model": "grok-4-7",
+   "try": 2,
+   "shown": [
+    "Travis Hunter",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "four",
+   "model": "gemini-4-hydrogen",
+   "try": 2,
+   "shown": [
+    "Barry Sanders",
+    "Travis Hunter"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "four",
+   "model": "claude-haiku-5-5",
+   "try": 3,
+   "shown": [
+    "Barry Sanders",
+    "Travis Hunter"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "four",
+   "model": "gpt-6-1-terra",
+   "try": 3,
+   "shown": [
+    "Travis Hunter",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "four",
+   "model": "grok-4-7",
+   "try": 3,
+   "shown": [
+    "Barry Sanders",
+    "Travis Hunter"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "four",
+   "model": "gemini-4-hydrogen",
+   "try": 3,
+   "shown": [
+    "Travis Hunter",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "four",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "shown": [
+    "Johnny Manziel",
+    "Randy Moss"
+   ],
+   "valid": true,
+   "winner": "Randy Moss",
+   "asks": 1
+  },
+  {
+   "round": "four",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "shown": [
+    "Randy Moss",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Randy Moss",
+   "asks": 1
+  },
+  {
+   "round": "four",
+   "model": "grok-4-7",
+   "try": 1,
+   "shown": [
+    "Johnny Manziel",
+    "Randy Moss"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "four",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "shown": [
+    "Randy Moss",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "four",
+   "model": "claude-haiku-5-5",
+   "try": 2,
+   "shown": [
+    "Randy Moss",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Randy Moss",
+   "asks": 1
+  },
+  {
+   "round": "four",
+   "model": "gpt-6-1-terra",
+   "try": 2,
+   "shown": [
+    "Johnny Manziel",
+    "Randy Moss"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "four",
+   "model": "grok-4-7",
+   "try": 2,
+   "shown": [
+    "Randy Moss",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "four",
+   "model": "gemini-4-hydrogen",
+   "try": 2,
+   "shown": [
+    "Johnny Manziel",
+    "Randy Moss"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "four",
+   "model": "claude-haiku-5-5",
+   "try": 3,
+   "shown": [
+    "Johnny Manziel",
+    "Randy Moss"
+   ],
+   "valid": true,
+   "winner": "Randy Moss",
+   "asks": 1
+  },
+  {
+   "round": "four",
+   "model": "gpt-6-1-terra",
+   "try": 3,
+   "shown": [
+    "Randy Moss",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Randy Moss",
+   "asks": 1
+  },
+  {
+   "round": "four",
+   "model": "grok-4-7",
+   "try": 3,
+   "shown": [
+    "Johnny Manziel",
+    "Randy Moss"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "four",
+   "model": "gemini-4-hydrogen",
+   "try": 3,
+   "shown": [
+    "Randy Moss",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "final",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "shown": [
+    "Barry Sanders",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "final",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "shown": [
+    "Johnny Manziel",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "final",
+   "model": "grok-4-7",
+   "try": 1,
+   "shown": [
+    "Barry Sanders",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "final",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "shown": [
+    "Johnny Manziel",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "final",
+   "model": "claude-haiku-5-5",
+   "try": 2,
+   "shown": [
+    "Johnny Manziel",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "final",
+   "model": "gpt-6-1-terra",
+   "try": 2,
+   "shown": [
+    "Barry Sanders",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "final",
+   "model": "grok-4-7",
+   "try": 2,
+   "shown": [
+    "Johnny Manziel",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "final",
+   "model": "gemini-4-hydrogen",
+   "try": 2,
+   "shown": [
+    "Barry Sanders",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "final",
+   "model": "claude-haiku-5-5",
+   "try": 3,
+   "shown": [
+    "Barry Sanders",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "final",
+   "model": "gpt-6-1-terra",
+   "try": 3,
+   "shown": [
+    "Johnny Manziel",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "final",
+   "model": "grok-4-7",
+   "try": 3,
+   "shown": [
+    "Barry Sanders",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "final",
+   "model": "gemini-4-hydrogen",
+   "try": 3,
+   "shown": [
+    "Johnny Manziel",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "blind-four",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "shown": [
+    "Barry Sanders",
+    "Travis Hunter"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "blind-four",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "shown": [
+    "Travis Hunter",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "blind-four",
+   "model": "grok-4-7",
+   "try": 1,
+   "shown": [
+    "Barry Sanders",
+    "Travis Hunter"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "blind-four",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "shown": [
+    "Travis Hunter",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "blind-four",
+   "model": "claude-haiku-5-5",
+   "try": 2,
+   "shown": [
+    "Travis Hunter",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "blind-four",
+   "model": "gpt-6-1-terra",
+   "try": 2,
+   "shown": [
+    "Barry Sanders",
+    "Travis Hunter"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "blind-four",
+   "model": "grok-4-7",
+   "try": 2,
+   "shown": [
+    "Travis Hunter",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "blind-four",
+   "model": "gemini-4-hydrogen",
+   "try": 2,
+   "shown": [
+    "Barry Sanders",
+    "Travis Hunter"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "blind-four",
+   "model": "claude-haiku-5-5",
+   "try": 3,
+   "shown": [
+    "Barry Sanders",
+    "Travis Hunter"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "blind-four",
+   "model": "gpt-6-1-terra",
+   "try": 3,
+   "shown": [
+    "Travis Hunter",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "blind-four",
+   "model": "grok-4-7",
+   "try": 3,
+   "shown": [
+    "Barry Sanders",
+    "Travis Hunter"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 2
+  },
+  {
+   "round": "blind-four",
+   "model": "gemini-4-hydrogen",
+   "try": 3,
+   "shown": [
+    "Travis Hunter",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "blind-four",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "shown": [
+    "Johnny Manziel",
+    "Randy Moss"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "blind-four",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "shown": [
+    "Randy Moss",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Randy Moss",
+   "asks": 1
+  },
+  {
+   "round": "blind-four",
+   "model": "grok-4-7",
+   "try": 1,
+   "shown": [
+    "Johnny Manziel",
+    "Randy Moss"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "blind-four",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "shown": [
+    "Randy Moss",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "blind-four",
+   "model": "claude-haiku-5-5",
+   "try": 2,
+   "shown": [
+    "Randy Moss",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "blind-four",
+   "model": "gpt-6-1-terra",
+   "try": 2,
+   "shown": [
+    "Johnny Manziel",
+    "Randy Moss"
+   ],
+   "valid": true,
+   "winner": "Randy Moss",
+   "asks": 1
+  },
+  {
+   "round": "blind-four",
+   "model": "grok-4-7",
+   "try": 2,
+   "shown": [
+    "Randy Moss",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "blind-four",
+   "model": "gemini-4-hydrogen",
+   "try": 2,
+   "shown": [
+    "Johnny Manziel",
+    "Randy Moss"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "blind-four",
+   "model": "claude-haiku-5-5",
+   "try": 3,
+   "shown": [
+    "Johnny Manziel",
+    "Randy Moss"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "blind-four",
+   "model": "gpt-6-1-terra",
+   "try": 3,
+   "shown": [
+    "Randy Moss",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Randy Moss",
+   "asks": 1
+  },
+  {
+   "round": "blind-four",
+   "model": "grok-4-7",
+   "try": 3,
+   "shown": [
+    "Johnny Manziel",
+    "Randy Moss"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "blind-four",
+   "model": "gemini-4-hydrogen",
+   "try": 3,
+   "shown": [
+    "Randy Moss",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Johnny Manziel",
+   "asks": 1
+  },
+  {
+   "round": "blind-final",
+   "model": "claude-haiku-5-5",
+   "try": 1,
+   "shown": [
+    "Barry Sanders",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "blind-final",
+   "model": "gpt-6-1-terra",
+   "try": 1,
+   "shown": [
+    "Johnny Manziel",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "blind-final",
+   "model": "grok-4-7",
+   "try": 1,
+   "shown": [
+    "Barry Sanders",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "blind-final",
+   "model": "gemini-4-hydrogen",
+   "try": 1,
+   "shown": [
+    "Johnny Manziel",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "blind-final",
+   "model": "claude-haiku-5-5",
+   "try": 2,
+   "shown": [
+    "Johnny Manziel",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "blind-final",
+   "model": "gpt-6-1-terra",
+   "try": 2,
+   "shown": [
+    "Barry Sanders",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "blind-final",
+   "model": "grok-4-7",
+   "try": 2,
+   "shown": [
+    "Johnny Manziel",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "blind-final",
+   "model": "gemini-4-hydrogen",
+   "try": 2,
+   "shown": [
+    "Barry Sanders",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "blind-final",
+   "model": "claude-haiku-5-5",
+   "try": 3,
+   "shown": [
+    "Barry Sanders",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "blind-final",
+   "model": "gpt-6-1-terra",
+   "try": 3,
+   "shown": [
+    "Johnny Manziel",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "blind-final",
+   "model": "grok-4-7",
+   "try": 3,
+   "shown": [
+    "Barry Sanders",
+    "Johnny Manziel"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  },
+  {
+   "round": "blind-final",
+   "model": "gemini-4-hydrogen",
+   "try": 3,
+   "shown": [
+    "Johnny Manziel",
+    "Barry Sanders"
+   ],
+   "valid": true,
+   "winner": "Barry Sanders",
+   "asks": 1
+  }
+ ]
+}
