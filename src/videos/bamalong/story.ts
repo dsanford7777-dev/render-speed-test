@@ -149,8 +149,8 @@ const ROWS: Row[] = [
   [32, "that", C(DEB, "dazed", "1"), pill("1 OF 12", "easy wins erased", "1", 96)],
   // the name
   [33, 0, C(FAN, "stern", "name"), stamp("THE NAME?", 0, 130, BAMA)],
-  [34, 0, C(FAN, "neutral", "tired"), pill("TIRED OF THEM?", "", "tired", 72)],
-  [34, "or", C(DEB, "grin", "credit"), pill("OR EXTRA CREDIT?", "", "credit", 64)],
+  [34, 0, C(FAN, "neutral", "tired"), pill("TIRED?", "of Alabama", "tired", 88)],
+  [34, "or", C(DEB, "grin", "credit"), pill("TOO MUCH?", "credit for the name", "credit", 80)],
   [34, "there's", D(["smile", "smile", "grin", "smile"], "check")],
   [35, 0, SC("hid", "TEST 5", GOLD, ["NAMES", "HIDDEN"], ["names"])],
   [35, "every", PG("codes", "WHAT THEY READ", NAVY, ["TEAMS: NUMBERS", "CONFERENCES:", "LETTERS"], ["number", "conference", "letter"], true)],
@@ -186,7 +186,7 @@ const ROWS: Row[] = [
   [47, "iowa", PG("bad", "LOST TO 6-6 TEAMS", RED, ["TENNESSEE", "BYU", "TEXAS TECH", "IOWA"], ["iowa"], true)],
   [48, 0, C(DEB, "grin", "anybody"), pill("NOT ONE", "", "anybody", 88)],
   [49, 0, CC(DEB, "set", IA, "set", "tougher", ["Alabama", "Iowa"])],
-  [49, ["alabama's", 1], C(DEB, "smile", "60"), pill("60%", "opponents' other games won", "60", 104)],
+  [49, ["alabama's", 1], C(DEB, "smile", "60"), pill("60%", "opponents won", "60", 104)],
   [49, "iowa's", PG("sos", "OPPONENTS WON", NAVY, ["ALABAMA'S: 60%", "IOWA'S: 53%"], ["53"], true)],
   // the rule
   [50, 0, H("claude", "smile", "rule")],
