@@ -18,7 +18,7 @@ import { V3, FPS, SET, PEAK_SUN, FIELD_SUN, SKY_SUN, WRECK_X, WRECK_Z, fineY, pe
 import { buildPeak, buildField, buildRoom, buildSky, PeakSet, FieldSet, RoomSet, SkySet, RoomKind, PEAK_ROCKS } from "./bsets";
 import { boardTex, cartoonTex, salvageTex } from "./bpaint";
 import { buildFuneral } from "./funeral";
-import { B17, Cub, Wreck } from "./b17";
+import { B17, Cub, Wreck, Breakup } from "./b17";
 import { Cow } from "./cow";
 import { Storm } from "./storm";
 import type { St3, CardKind, Person3 } from "./story";
@@ -26,16 +26,16 @@ type Light = St3["light"];
 
 const D = LIGHTS.day;
 const LP: Record<Light, LightPreset> = {
-  // the Bighorns on a clear August day: high sun, crisp blue shade, thin air
-  alpine: { ...D, fogNear: 220, fogFar: 2200, lit: [1.4, 1.32, 1.16], shade: [0.42, 0.47, 0.64], lift: [0.06, 0.06, 0.1], charTint: [1.02, 0.98, 0.94], sideTint: [0.9, 0.9, 0.96], hemiI: 0.66, sunI: 2.4, sunCol: "#fff2dc", sky: "#9cc2ea", ground: "#6a6a58", fog: "#c8d8e6" },
+  // the Bighorns on a clear August day: high sun, warm-neutral shade (rock reads as stone, not blue glass), thin air
+  alpine: { ...D, fogNear: 220, fogFar: 2200, lit: [1.4, 1.32, 1.16], shade: [0.49, 0.45, 0.43], lift: [0.08, 0.065, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.9, 0.9, 0.96], hemiI: 0.66, sunI: 2.4, sunCol: "#fff2dc", sky: "#9cc2ea", ground: "#6a6a58", fog: "#c8d8e6" },
   // the 1944 summer search: the same, a little hazier
-  search: { ...D, fogNear: 180, fogFar: 1800, lit: [1.36, 1.3, 1.16], shade: [0.44, 0.48, 0.64], lift: [0.06, 0.07, 0.1], charTint: [1.02, 0.98, 0.94], sideTint: [0.9, 0.9, 0.96], hemiI: 0.68, sunI: 2.2, sunCol: "#fff0d8", sky: "#a4c4e6", ground: "#6a6a58", fog: "#ccd8e4" },
+  search: { ...D, fogNear: 180, fogFar: 1800, lit: [1.36, 1.3, 1.16], shade: [0.5, 0.46, 0.44], lift: [0.08, 0.065, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.9, 0.9, 0.96], hemiI: 0.68, sunI: 2.2, sunCol: "#fff0d8", sky: "#a4c4e6", ground: "#6a6a58", fog: "#ccd8e4" },
   // winter on the ridge: overcast, flat light, snow
   winter: { ...D, fogNear: 60, fogFar: 700, lit: [1.1, 1.12, 1.18], shade: [0.56, 0.6, 0.7], lift: [0.08, 0.09, 0.12], charTint: [0.98, 0.98, 1.02], sideTint: [0.92, 0.93, 0.98], hemiI: 0.95, sunI: 0.8, sunCol: "#e8eef6", sky: "#b8c2d0", ground: "#8a8e96", fog: "#a8b2c0" },
   // the ridge at night: no moon, starlight and the cloud glow (readable blue, the plane's own lights)
   night: { ...D, fogNear: 120, fogFar: 1400, lit: [0.5, 0.58, 0.92], shade: [0.14, 0.18, 0.36], lift: [0.03, 0.04, 0.09], charTint: [0.8, 0.86, 1.04], sideTint: [0.76, 0.8, 0.98], hemiI: 0.42, sunI: 0.9, sunCol: "#9ab0e8", sky: "#4a5a8e", ground: "#22283e", fog: "#10162e", charShade: 0.8 },
   // today: bright and clear
-  today: { ...D, fogNear: 240, fogFar: 2400, lit: [1.38, 1.32, 1.2], shade: [0.44, 0.48, 0.66], lift: [0.06, 0.06, 0.1], charTint: [1.01, 0.99, 0.96], sideTint: [0.9, 0.91, 0.96], hemiI: 0.68, sunI: 2.35, sunCol: "#fff4e4", sky: "#98c0ea", ground: "#6a6a58", fog: "#cadcea" },
+  today: { ...D, fogNear: 240, fogFar: 2400, lit: [1.38, 1.32, 1.2], shade: [0.5, 0.46, 0.44], lift: [0.08, 0.065, 0.06], charTint: [1.01, 0.99, 0.96], sideTint: [0.9, 0.91, 0.96], hemiI: 0.68, sunI: 2.35, sunCol: "#fff4e4", sky: "#98c0ea", ground: "#6a6a58", fog: "#cadcea" },
   // first light on the ridge: low pink sun, cool shade
   dawn: { ...D, fogNear: 200, fogFar: 1800, lit: [1.2, 0.98, 0.9], shade: [0.34, 0.34, 0.52], lift: [0.05, 0.05, 0.09], charTint: [1.03, 0.95, 0.92], sideTint: [0.9, 0.86, 0.92], hemiI: 0.7, sunI: 1.6, sunCol: "#ffc4a0", sky: "#a890b0", ground: "#5a5058", fog: "#b49aa4" },
   // Pendleton at four in the afternoon, and at dusk (nine at night in June: the last of the sunset)
@@ -141,7 +141,7 @@ export class BmWorld {
   private fog = new THREE.Fog("#2a2024", 80, 600); private bg = new THREE.Color();
   private peak: PeakSet; private field: FieldSet; private room: RoomSet; private sky: SkySet;
   private grassP: Grass; private grassF: Grass;
-  private planes: B17[] = []; private cub: Cub; wreck: Wreck; private dishes = new THREE.Group(); private bridge = new THREE.Group(); private sapling = new THREE.Group(); private funeral!: THREE.Group; private street = new THREE.Group();
+  private planes: B17[] = []; private breakup = new Breakup(); private cub: Cub; wreck: Wreck; private dishes = new THREE.Group(); private bridge = new THREE.Group(); private sapling = new THREE.Group(); private funeral!: THREE.Group; private street = new THREE.Group();
   private creek = waterMat("#4a2c16", "#7a5030", "#9a8068", "bmcreek"); private streaks: THREE.Mesh[] = [];
   private horses: Horse[] = []; private cows: Cow[] = []; private v2 = new THREE.Vector3();
   private cards: Record<CardKind, CardPool>;
@@ -162,6 +162,7 @@ export class BmWorld {
     R.add(this.peak.group, this.field.group, this.room.group, this.sky.group, this.storm.g);
     this.grassP = new Grass(this.peak.group, this.peak.turf); this.grassF = new Grass(this.field.group, this.field.turf);
     for (let i = 0; i < 3; i++) { const p = new B17(); p.g.visible = false; R.add(p.g); this.planes.push(p); }
+    R.add(this.breakup.g);
     this.cub = new Cub(); this.cub.g.visible = false; R.add(this.cub.g);
     this.wreck = new Wreck((x, z) => fineY(WRECK_X + x, WRECK_Z + z)); this.wreck.g.position.set(SET.peak[0] + WRECK_X, 0, WRECK_Z); this.peak.group.add(this.wreck.g);
     for (const h of HORSES) { const hr = new Horse(h.coat, 0, h.key, "#5a4a32"); hr.western(); hr.g.visible = false; R.add(hr.g); this.horses.push(hr); }
@@ -275,7 +276,8 @@ export class BmWorld {
       { const at = st.plaqueAt ?? PLAQUE; P.plaque.position.set(at[0] - PLAQUE[0], peakY(at[0], at[2]) - peakY(PLAQUE[0], PLAQUE[2]), at[2] - PLAQUE[2]); }
       P.snowHeavy.visible = st.snow === "heavy"; P.snowLight.visible = st.snow === "light"; P.camp.visible = !!st.camp; P.plaque.visible = !!st.plaque;
       P.water.U.uSun.value.set(...SUN[light]); P.drift(t); this.grassP.update(cam);
-      const w = this.wreck; w.g.visible = !!st.wreck; if (st.wreck) { w.skin(st.wreck); w.glint(st.glint ?? 0, st.glintSize ?? 6, cam); } }
+      const w = this.wreck; w.g.visible = !!st.wreck; if (st.wreck) { w.skin(st.wreck); w.glint(st.glint ?? 0, st.glintSize ?? 6, cam, st.glintAt); } }
+    this.breakup.g.visible = !!st.breakup; if (st.breakup) this.breakup.pose(st.breakup.hit, st.breakup.d);
     if (set === "field") { const F = this.field; F.skies.day.visible = light === "afternoon"; F.skies.dusk.visible = light === "dusk"; F.lamps.visible = light === "dusk"; this.grassF.update(cam); this.street.visible = !!st.street; }
     if (set === "sky") { const S = this.sky; S.skies.dusk.visible = light === "skydusk"; S.skies.night.visible = light === "skynight"; S.drift(t); S.clouds.visible = S.wisps.visible = !st.storm; }
     this.storm.g.visible = !!st.storm; if (st.storm) { const k = st.storm.flash; this.storm.pose(cam, focus, t, k);

@@ -75,7 +75,7 @@ export function buildPeak(): PeakSet {
       // keep the debris field's middle (where the pieces lie) to small rubble only
       const inner = Math.abs(x - WRECK_X) < 16 && Math.abs(z - WRECK_Z) < 8; if (inner && s > 0.55) continue;
       small.push({ g: rockGeo(s, i + 7, 0, 0.65), m: M4(x, fineY(x, z) + s * 0.12, z, i), tint: 0.85 + 0.3 * rr(i + 800) }); if (s >= 0.45) PEAK_ROCKS.push([x, fineY(x, z), z, s]); }
-    const rk = lam("bmRockM", () => ({ map: graniteTex(), vertexColors: true, flatShading: true, color: "#d8d0c4" }));
+    const rk = lam("bmRockM", () => ({ map: graniteTex(), vertexColors: true, flatShading: true, color: "#d8d5d0" }));
     const mb = new THREE.Mesh(mergeFacets(big), rk); shadowAll(mb); G.add(mb); const ms = new THREE.Mesh(mergeFacets(small), rk); shadowAll(ms); G.add(ms);
     // meadow stones near the lake, the plaque boulder
     const mead: Fol = []; for (let i = 0; i < 140; i++) { const x = -120 + rr(i + 30000) * 240, z = -110 + rr(i + 31000) * 130, s = 0.3 + rr(i + 32000) * 0.9; if (Math.hypot((x - LAKE.x) / LAKE.rx, (z - LAKE.z) / LAKE.rz) < 1.15) continue; if (Math.hypot(x - PLAQUE[0], z - PLAQUE[2]) < 7 || Math.hypot(x - PLAQUE_SHORE[0], z - PLAQUE_SHORE[2]) < 7 || Math.abs(x - BRIDGE[0]) < 8) continue; mead.push({ g: rockGeo(s, i + 40, 0, 0.6), m: M4(x, peakY(x, z) + s * 0.1, z, i), tint: 0.9 + 0.2 * rr(i) }); if (s >= 0.45) PEAK_ROCKS.push([x, peakY(x, z), z, s]); }

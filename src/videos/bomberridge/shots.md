@@ -127,15 +127,14 @@
 | 123 | payroll | 10449-10559 | 5:48.3-5:52.0 | moves | As she put it, you didn't send payroll with a bombing crew. |
 | 124 | plaque | 10560-10650 | 5:52.0-5:55.0 | moves | A local group called the War Dads put up a plaque for the crew |
 | 125 | plaquec | 10651-10719 | 5:55.0-5:57.3 | moves | near Florence Lake, below the ridge. |
-| 126 | todayR | 10720-10913 | 5:57.3-6:03.8 | moves | And on August 22nd, 1946, the Forest Service gave that unnamed ridge a name. |
-| 127 | bm | 10914-10930 | 6:03.8-6:04.4 | moves | Bomber Mountain. |
-| 128 | wrecktoday | 10931-11015 | 6:04.4-6:07.2 | moves | The wreck is still up there today. The |
-| 129 | engines | 11016-11112 | 6:07.2-6:10.4 | moves | engines and pieces of the plane, still lying on the rocks. |
-| 130 | haul | 11113-11212 | 6:10.4-6:13.8 | moves | Over the years, people hauled off pieces. |
-| 131 | museum | 11213-11329 | 6:13.8-6:17.7 | moves | Some of them, propeller blades and machine guns, were left at a museum in |
-| 132 | gun | 11330-11407 | 6:17.7-6:20.3 | moves | Buffalo, Wyoming, with no name attached. |
-| 133 | hiker | 11408-11510 | 6:20.3-6:23.7 | moves | And if you stand below the ridge when the sun is just right, |
-| 134 | shines | 11511-11578 | 6:23.7-6:26.0 | moves | you might still catch a flash. |
-| 135 | flashT | 11579-11647 | 6:26.0-6:28.3 | moves | The same flash that brought them home. |
-| 136 | q | 11648-11775 | 6:28.3-6:32.5 | moves | So, what do you think sent them more than 100 miles off course? |
-| 137 | endcard | 11776-12015 | 6:32.5-6:40.5 | moves |  |
+| 126 | todayR | 10720-10930 | 5:57.3-6:04.4 | moves | And on August 22nd, 1946, the Forest Service gave that unnamed ridge a name. Bomber Mountain. |
+| 127 | wrecktoday | 10931-11015 | 6:04.4-6:07.2 | moves | The wreck is still up there today. The |
+| 128 | engines | 11016-11112 | 6:07.2-6:10.4 | moves | engines and pieces of the plane, still lying on the rocks. |
+| 129 | haul | 11113-11212 | 6:10.4-6:13.8 | moves | Over the years, people hauled off pieces. |
+| 130 | museum | 11213-11329 | 6:13.8-6:17.7 | moves | Some of them, propeller blades and machine guns, were left at a museum in |
+| 131 | gun | 11330-11407 | 6:17.7-6:20.3 | moves | Buffalo, Wyoming, with no name attached. |
+| 132 | hiker | 11408-11510 | 6:20.3-6:23.7 | moves | And if you stand below the ridge when the sun is just right, |
+| 133 | shines | 11511-11578 | 6:23.7-6:26.0 | moves | you might still catch a flash. |
+| 134 | flashT | 11579-11647 | 6:26.0-6:28.3 | moves | The same flash that brought them home. |
+| 135 | q | 11648-11775 | 6:28.3-6:32.5 | moves | So, what do you think sent them more than 100 miles off course? |
+| 136 | endcard | 11776-12015 | 6:32.5-6:40.5 | moves |  |

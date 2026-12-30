@@ -83,7 +83,7 @@ const CUTS: [string, number][] = [
   ["myth", A(48)], ["historian", C(48, "historian") - 6], ["payroll", C(48, "as")],
   // END Bomber Mountain
   ["plaque", A(49)], ["plaquec", C(49, "near")],
-  ["todayR", A(50)], ["bm", Cn(50, "bomber", 1)],
+  ["todayR", A(50)],
   ["wrecktoday", A(51)], ["engines", C(51, "engines")],
   ["haul", A(52)], ["museum", C(52, "some")], ["gun", C(52, "buffalo")],
   ["hiker", A(53)], ["shines", Cn(53, "you", 2)], ["flashT", C(53, "same")],
@@ -115,7 +115,7 @@ export type St3 = {
   planes?: (PlanePose | null)[]; cub?: { p: V3; yaw: number; bank?: number };
   cards?: Card[]; puffs?: Puff[];
   /** the peak: the wreck's paint (absent = no wreck yet), the glint (0..1) and its size, snow cover, the camp, the plaque */
-  wreck?: Skin; glint?: number; glintSize?: number; snow?: "heavy" | "light"; camp?: boolean; plaque?: boolean;
+  wreck?: Skin; glint?: number; glintSize?: number; glintAt?: V3; breakup?: { hit: V3; d: number }; snow?: "heavy" | "light"; camp?: boolean; plaque?: boolean;
   /** long-form: the new dishes in the parlour; the washed-out bridge on the peak set */
   dishes?: boolean; bridge?: boolean; sapling?: V3;
   /** long-form: the radio room is the one inside the bomber; the churchyard funeral on the field set */
@@ -455,7 +455,10 @@ const TODAY: Partial<St3> = { wreck: "bare", snow: "light" };
 const LONG: Record<string, (s: ShotDef, f: number) => St3> = {
   // ===== cold open =====
   // In August, 1945, while America celebrated the end of World War 2...: frame 0, soldiers climbing the boulders, the wreck on the ridge above them
-  open: R("ride", (st) => { const m = mirrorRoll(far(st, 0.9)); return { ...m, cam: { ...m.cam, look: add(m.cam.look, 0, -1.3, 0) } }; }),
+  // the file walks clear ground (no boulder ever between the lens and a soldier), level across
+  // the slope, so all three stay whole above the caption
+  open: R("ride", (st) => { const m = mirrorRoll(far(st, 0.9)), lead = st.people![0].p; return { ...m, cam: { ...m.cam, look: add(m.cam.look, 0, -1.9, 0) },
+    people: m.people!.map((q, i) => ({ ...q, p: gP(lead[0] - 0.6 - 1.8 * i, lead[2] - 1.4) })) }; }),
   // ...a group of soldiers were climbing a ridge: the party close, slow steps on the boulders
   climb: R("climbers", (st) => far(st, 0.8)),
   // ...almost 13,000 feet up in Wyoming: the ridge from the lake, the crest high above the meadow
@@ -742,10 +745,19 @@ const LONG: Record<string, (s: ShotDef, f: number) => St3> = {
   cowboys: R("cowboys", (st) => far(st, 1.1)),
   names: R("names", (st) => far(st, 1.2)),
   cattle: R("cattle"),
-  look: R("look", (st) => shift(far(st, 1.0), 1.0, 0.3, 0)),
+  look: R("look", (st) => shift(far(st, 1.0), 1.3, 0.3, 0)), // held right of the caption, so it never covers his face
   flash: R("flash"),
-  worn: R("worn"),
-  bare: R("bare", (st) => far(st, 1.3)),
+  // 2 years of sun, wind and snow had worn the paint away.: one engine and its propeller, the same view as time passes:
+  // drab under heavy snow, the paint patchy, then bare metal
+  worn: (s, f) => { const u = (f - s.a) / Math.max(1, s.b - s.a);
+    return { light: u < 0.34 ? "winter" : "alpine", dof: 0.3, focus: ENGINE, wreck: u < 0.34 ? "od" : u < 0.67 ? "worn" : "bare", snow: u < 0.34 ? "heavy" : "light", shadowR: 60,
+      cam: mv(s, f, { pos: add(ENGINE, 0.9, 1.9, -5.6), look: add(ENGINE, -0.2, -0.15, 0), fov: 40, roll: -0.03 }, { pos: add(ENGINE, 0.8, 1.75, -5.0), look: add(ENGINE, -0.2, -0.15, 0), fov: 40, roll: 0.02 }),
+      subjects: [["the engine", ENGINE, 1.3]] }; },
+  // The bare aluminum underneath was shining.: that engine, bare metal, the sun glinting off its ring
+  bare: (s, f) => { const g = add(ENGINE, -0.45, 0.6, -0.75), k = clamp01(1 - Math.abs(t(f - W(34, "shining")) - 0.15) / 0.8);
+    return { light: "alpine", dof: 0.3, focus: ENGINE, wreck: "bare", snow: "light", shadowR: 60, glint: 0.45 + 0.55 * k, glintSize: 2.0, glintAt: g,
+      cam: kick(mv(s, f, { pos: add(ENGINE, -1.0, 1.4, -4.4), look: add(ENGINE, -0.25, -0.05, 0), fov: 40, roll: 0.04 }, { pos: add(ENGINE, -0.9, 1.3, -3.9), look: add(ENGINE, -0.25, -0.05, 0), fov: 40, roll: -0.02 }), f, W(34, "shining"), 0.6),
+      subjects: [["the engine", ENGINE, 1.3]] }; },
   // The 2 men climbed up: the two cowboys on foot in the boulders, climbing
   cclimb: (s, f) => { const u = t(f - s.a), base = gP(WRECK_X + 18 - 0.6 * u, WRECK_Z - 24);
     return { light: "alpine", dof: 0.4, focus: head(base), wreck: "bare", snow: "light",
@@ -845,18 +857,27 @@ const LONG: Record<string, (s: ShotDef, f: number) => St3> = {
   pullup: (s, f) => { const u = t(f - s.a), p: V3 = Pk(WRECK_X - 2, crestY(WRECK_X) - 14 + 4 * u * u, 40 + 40 * u);
     return { light: "night", dof: 0, focus: p, planes: [flying(p, -Math.PI / 2, { lights: 1, exhaust: 1, pitch: 0.05 + 0.2 * smooth(u / 1.2) })], shadowR: 200,
       cam: { pos: add(p, 22, 2, -26), look: add(p, 0, 4, 30), fov: 40, roll: 0.05 }, subjects: [["the bomber", p, 6]] }; },
-  // He almost made it.: the crest at night from below, black against the sky
-  almost: (s, f) => ({ light: "night", dof: 0, focus: Pk(WRECK_X, crestY(WRECK_X), CREST_Z), shadowR: 200,
-    cam: mv(s, f, { pos: Pk(WRECK_X + 30, crestY(WRECK_X) - 40, CREST_Z - 140), look: Pk(WRECK_X, crestY(WRECK_X) + 4, CREST_Z), fov: 40, roll: 0.03 }, { pos: Pk(WRECK_X + 26, crestY(WRECK_X) - 38, CREST_Z - 130), look: Pk(WRECK_X, crestY(WRECK_X) + 4, CREST_Z), fov: 40, roll: -0.02 }),
-    subjects: [["the crest", Pk(WRECK_X, crestY(WRECK_X), CREST_Z), 20]] }),
+  // He almost made it.: the bomber climbing, all but over the black crest
+  almost: (s, f) => { const u = clamp01((f - s.a) / Math.max(1, s.b - s.a)), y = crestY(WRECK_X), p = Pk(WRECK_X, y + 1.2 + 2.0 * u, CREST_Z - 30 + 20 * u);
+    return { light: "night", dof: 0, focus: p, planes: [flying(p, -Math.PI / 2, { lights: 1, exhaust: 1, pitch: 0.18 })], shadowR: 200,
+      cam: mv(s, f, { pos: Pk(WRECK_X + 46, y - 7, CREST_Z - 46), look: Pk(WRECK_X, y + 2, CREST_Z - 17), fov: 40, roll: 0.03 }, { pos: Pk(WRECK_X + 43, y - 6, CREST_Z - 43), look: Pk(WRECK_X, y + 2.5, CREST_Z - 14), fov: 40, roll: -0.02 }),
+      subjects: [["the bomber", p, 8]] }; },
   // By one estimate, he needed just 50 to 100 more feet.: the crest in daylight, side on, the little height that was missing
   feet: (s, f) => ({ light: "alpine", dof: 0, focus: Pk(WRECK_X, crestY(WRECK_X), CREST_Z), wreck: "bare", snow: "light", shadowR: 200,
     cam: mv(s, f, { pos: Pk(WRECK_X + 160, crestY(WRECK_X) - 6, CREST_Z - 30), look: Pk(WRECK_X, crestY(WRECK_X) + 6, CREST_Z), fov: 36, roll: 0.02 }, { pos: Pk(WRECK_X + 150, crestY(WRECK_X) - 4, CREST_Z - 30), look: Pk(WRECK_X, crestY(WRECK_X) + 6, CREST_Z), fov: 36, roll: -0.02 }),
     subjects: [["the crest", Pk(WRECK_X, crestY(WRECK_X), CREST_Z), 20]] }),
-  // The tail hit the top, and the plane came apart over the ridge.: the dark ridge at night from far off: nothing shown
-  ridgen: (s, f) => ({ light: "night", dof: 0, focus: RIDGE_LOOK, shadowR: 200,
-    cam: mv(s, f, { pos: add(MEAD_CAM, 0, 2, 0), look: add(RIDGE_LOOK, 0, 4, 0), fov: 40, roll: 0.02 }, { pos: add(MEAD_CAM, 0, 3, 6), look: add(RIDGE_LOOK, 0, 5, 0), fov: 38, roll: -0.02 }),
-    subjects: [["the ridge", RIDGE_LOOK, 6]] }),
+  // The tail hit the top, and the plane came apart over the ridge.: wide at night: the tail strikes the crest, breaks off,
+  // and the bomber and its pieces carry on over the far side (nobody shown)
+  ridgen: (s, f) => { const X = WRECK_X + 22, y = crestY(X), d = t(f - W(46, "top")), after = Math.max(0, d);
+    const p = Pk(X, y + 2.6 + (d < 0 ? 0.6 * d : 1.6 * after - 1.5 * after * after), CREST_Z + 12 + (d < 0 ? 24 * d : 13 * d));
+    const pl = flying(p, -Math.PI / 2, { lights: d < 0.5 ? 1 : 0, exhaust: d < 0.9 ? 1 : 0, pitch: 0.18 - 0.3 * after, roll: 0.35 * after, broken: d >= 0 });
+    const spark = d >= 0 && d < 0.7 ? 1 - d / 0.7 : 0, dust = d >= 0 ? clamp01(1 - d / 2.6) : 0;
+    const puffs = d < 0 ? [] : [
+      ...[0, 1, 2, 3, 4, 5].map((i) => ({ p: Pk(X + (i - 2.5) * (0.7 + 1.1 * d), y + 0.8 + (i % 3) * 0.7 + 1.2 * d, CREST_Z + (i % 2) * 2 + 2.5 * d), s: 3 + 4 * d + (i % 3), c: [0.34, 0.38, 0.52] as V3, a: 0.75 * dust })),
+      { p: Pk(X + 1, y + 1.4, CREST_Z), s: 9 * (0.4 + spark), c: [1.6, 0.9, 0.35] as V3, a: spark, add: true }];
+    return { light: "night", dof: 0, focus: Pk(X, y + 3, CREST_Z), shadowR: 200, planes: [pl], puffs, breakup: d >= 0 ? { hit: Pk(X, y, CREST_Z), d } : undefined,
+      cam: kick(mv(s, f, { pos: Pk(X + 54, y + 9, CREST_Z - 26), look: Pk(X, y + 0.5, CREST_Z + 5), fov: 42, roll: 0.02 }, { pos: Pk(X + 57, y + 9.5, CREST_Z - 28), look: Pk(X, y + 0.5, CREST_Z + 10), fov: 42, roll: -0.02 }), f, W(46, "top"), 1.0),
+      subjects: [["the crest", Pk(X, y + 1, CREST_Z), 14]] }; },
   // The report says all 10 were killed instantly.: the empty ridge at first light, nothing on it
   tenmem: (s, f) => { const c = Pk(WRECK_X, crestY(WRECK_X) - 6, CREST_Z);
     return { light: "dawn", dof: 0, focus: c, snow: "light", shadowR: 200,
@@ -879,9 +900,9 @@ const LONG: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "museum", dof: 0.5, focus: head(p), people: [P("historian", p, "neutral", -1)],
       cam: mv(s, f, { pos: Rm(-1.0, 1.45, -1.6), look: Rm(-1.0, 1.4, 2.4), fov: 40, roll: 0.03 }, { pos: Rm(-1.0, 1.45, -1.2), look: Rm(-1.0, 1.4, 2.4), fov: 40, roll: -0.02 }),
       subjects: [["the historian", head(p), 0.2]] }; },
-  // As she put it, you didn't send payroll with a bombing crew.: the historian, close, laughing
+  // As she put it, you didn't send payroll with a bombing crew.: the historian, close, calm
   payroll: (s, f) => { const p = MUS(-1.9, 2.0);
-    return { light: "museum", dof: 0.7, focus: head(p), people: [P("historian", p, "laugh", -1)],
+    return { light: "museum", dof: 0.7, focus: head(p), people: [P("historian", p, "neutral", -1)],
       cam: kick(snap(add(p, 0.5, 1.5, -2.2), add(p, 0, 1.5, 0), f, s.a, { fov: 40, roll: -0.03 }, 1.5, 6), f, W(48, "payroll"), 0.5),
       subjects: [["the historian", head(p), 0.2]] }; },
 
@@ -897,10 +918,8 @@ const LONG: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "alpine", dof: 0.3, focus: pl, ...TODAY, plaque: true, plaqueAt: q, shadowR: 160,
       cam: mv(s, f, { pos: add(pl, 0.8, 1.5, -5.2), look: add(pl, -0.3, 0.3, 0), fov: 44, roll: -0.03 }, { pos: add(pl, 0.7, 1.4, -4.6), look: add(pl, -0.3, 0.3, 0), fov: 44, roll: 0.02 }),
       subjects: [["the plaque", pl, 0.5]] }; },
-  // And on August 22nd, 1946, the Forest Service gave that unnamed ridge a name.: the ridge from the lake
+  // And on August 22nd, 1946, the Forest Service gave that unnamed ridge a name. Bomber Mountain.: the ridge from the lake, held through the name
   todayR: R("today"),
-  // Bomber Mountain.: the crest, closer
-  bm: R("today", (st) => ({ ...st, cam: { ...st.cam, fov: st.cam.fov * 0.7 } })),
   // The wreck is still up there today.: the wreck in today's light, wide
   wrecktoday: (s, f) => ({ light: "today", dof: 0, focus: WMID, ...TODAY, shadowR: 200,
     cam: mv(s, f, { pos: add(WMID, -16, 8, -24), look: add(WMID, 0, 0, 2), fov: 40, roll: -0.03 }, { pos: add(WMID, -14, 7.5, -22), look: add(WMID, 0, 0, 2), fov: 40, roll: 0.02 }),
@@ -983,7 +1002,7 @@ export const ITEMS = (): Item[] => ([
   { key: "names", kind: "pill", text: "BERL BADER & ALBERT KIRKPATRICK", sub: "cowboys", f0: W(32, "berl"), f1: B("names"), y: 18, size: 52 },
   { key: "mml", kind: "pill", text: "MISTY MOON LAKE", f0: W(37, "misty"), f1: B("lakeride"), y: 18, size: 60 },
   { key: "fl", kind: "pill", text: "FLORENCE LAKE", sub: "the War Dads' plaque", f0: W(49, "florence"), f1: B("plaquec"), y: 18, size: 60 },
-  { key: "bm", kind: "pill", text: "BOMBER MOUNTAIN", sub: "named August 22, 1946", f0: W(50, "bomber"), f1: B("bm"), y: 18, size: 72 },
+  { key: "bm", kind: "pill", text: "BOMBER MOUNTAIN", sub: "named August 22, 1946", f0: W(50, "bomber"), f1: W(50, "bomber") + 60, y: 18, size: 72 },
   { key: "buffalo", kind: "pill", text: "BUFFALO, WYOMING", f0: W(52, "buffalo"), f1: B("gun"), y: 18, size: 60 },
 ] as Item[]).filter((i) => i.f1 > i.f0);
 void S0; void RWY_Z1; void LAKE;

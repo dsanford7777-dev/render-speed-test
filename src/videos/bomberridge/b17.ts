@@ -94,18 +94,21 @@ export const ENG_Z = [-7.4, -3.6, 3.6, 7.4];
 const leX = (z: number) => 2.4 - (Math.abs(z) - 1.3) * 0.17;
 const wingY = (z: number) => -0.55 + (Math.abs(z) - 1.3) * 0.075;
 
-export type PlanePose = { p: [number, number, number]; yaw: number; pitch?: number; roll?: number; prop?: number; gear?: boolean; lights?: number; skin?: Skin; exhaust?: number };
+export type PlanePose = { p: [number, number, number]; yaw: number; pitch?: number; roll?: number; prop?: number; gear?: boolean; lights?: number; skin?: Skin; exhaust?: number; broken?: boolean };
 
 export class B17 {
   g = new THREE.Group(); body = new THREE.Group();
   private parts: Part[] = []; private props: THREE.Group[] = []; private discs: THREE.Mesh[] = []; private gear = new THREE.Group();
   private nav: THREE.Sprite[] = []; private exh: THREE.Sprite[] = []; private decals: THREE.Mesh[] = [];
+  /** whole: what a broken airframe (PlanePose.broken) no longer has; front: the stub fuselage it shows instead */
+  private whole: THREE.Object3D[] = []; private front: THREE.Object3D;
   /** the tail fin's tip (body frame), the cockpit (for cameras) */
   static FIN: [number, number, number] = [-12.0, 4.4, 0]; static COCKPIT: [number, number, number] = [6.6, 1.05, -0.45];
   constructor() {
     this.g.add(this.body);
     const add = (geo: THREE.BufferGeometry, under = true) => { const sets = paintSets(geo, under), m = new THREE.Mesh(geo, SKIN_M()); m.castShadow = m.receiveShadow = true; this.body.add(m); this.parts.push({ mesh: m, sets }); return m; };
-    add(loft(FUSE, 22, true, false));
+    this.whole.push(add(loft(FUSE, 22, true, false)));
+    this.front = add(loft(FUSE.filter((s) => s[0] >= -5.5), 22, true, false)); this.front.visible = false;
     // nose: the plexiglass cone, a frame ring
     { const n = new THREE.Mesh(loft(NOSE, 22, false, true), PLEXI_M()); this.body.add(n);
       for (const [x, r] of [[7.45, 1.02], [8.5, 0.83]] as [number, number][]) { const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.045, 5, 22), DARK_M()); ring.rotation.y = Math.PI / 2; ring.position.set(x, x > 8 ? -0.1 : -0.05, 0); this.body.add(ring); } }
@@ -116,17 +119,17 @@ export class B17 {
     { const ws = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.4, 1.3), DARK_M()); ws.position.set(7.15, 1.02, 0); ws.rotation.z = 0.75; this.body.add(ws); }
     { const dome = new THREE.Mesh(new THREE.SphereGeometry(0.55, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), PLEXI_M()); dome.position.set(5.1, 1.28, 0); this.body.add(dome);
       const ball = new THREE.Mesh(new THREE.SphereGeometry(0.58, 14, 10), lam("bmBallM", () => ({ color: "#4a4c46", flatShading: true }))); ball.position.set(-1.6, -1.3, 0); this.body.add(ball);
-      const tg = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.36, 0.5), PLEXI_M()); tg.position.set(-13.0, 0.4, 0); this.body.add(tg); }
+      const tg = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.36, 0.5), PLEXI_M()); tg.position.set(-13.0, 0.4, 0); this.body.add(tg); this.whole.push(tg); }
     // wings with dihedral, the tips rounded off by a last narrow section
     for (const s of [-1, 1]) {
       add(slab([leX(1.3), -3.6, s * 1.3, wingY(1.3), 0.62], [leX(14.6), -2.3, s * 14.6, wingY(14.6), 0.26]));
       add(slab([leX(14.6), -2.3, s * 14.6, wingY(14.6), 0.26], [leX(15.8) - 0.5, -2.0, s * 15.8, wingY(15.8), 0.14]));
       // horizontal stabiliser
-      add(slab([-10.6, -13.0, s * 0.5, 0.35, 0.3], [-12.0, -13.1, s * 5.6, 0.35, 0.12]));
+      this.whole.push(add(slab([-10.6, -13.0, s * 0.5, 0.35, 0.3], [-12.0, -13.1, s * 5.6, 0.35, 0.12])));
     }
     // the tall fin with the dorsal fillet, the serial number on both sides
-    { const fin = plate([[-4.2, 1.05], [-8.0, 1.6], [-10.6, 3.6], [-11.6, 4.55], [-12.6, 4.6], [-13.15, 4.0], [-13.2, 0.6], [-11.0, 0.7]], 0.22); add(fin, false);
-      for (const s of [-1, 1]) { const d = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.55), new THREE.MeshBasicMaterial({ map: serialTex(), transparent: true, alphaTest: 0.3, fog: true })); d.position.set(-11.9, 3.0, s * 0.125); d.rotation.y = s > 0 ? 0 : Math.PI; this.body.add(d); this.decals.push(d); } }
+    { const fin = plate([[-4.2, 1.05], [-8.0, 1.6], [-10.6, 3.6], [-11.6, 4.55], [-12.6, 4.6], [-13.15, 4.0], [-13.2, 0.6], [-11.0, 0.7]], 0.22); this.whole.push(add(fin, false));
+      for (const s of [-1, 1]) { const d = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.55), new THREE.MeshBasicMaterial({ map: serialTex(), transparent: true, alphaTest: 0.3, fog: true })); d.position.set(-11.9, 3.0, s * 0.125); d.rotation.y = s > 0 ? 0 : Math.PI; this.body.add(d); this.decals.push(d); this.whole.push(d); } }
     // national insignia on both sides of the waist, on the left upper wing and the right lower wing
     { const mk = (w: number, h: number) => new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: starTex(), transparent: true, alphaTest: 0.3, fog: true, polygonOffset: true, polygonOffsetFactor: -2 }));
       for (const s of [-1, 1]) { const d = mk(3.0, 1.5); d.position.set(-6.4, 0.2, s * 1.04); d.rotation.y = s > 0 ? 0 : Math.PI; this.body.add(d); this.decals.push(d); }
@@ -168,6 +171,8 @@ export class B17 {
     const L = q.lights ?? 0; this.nav.forEach((s, i) => { s.visible = L > 0; (s.material as THREE.SpriteMaterial).opacity = L * (i === 2 ? 0.7 + 0.3 * Math.sin(t * 7) : 1); });
     const E = q.exhaust ?? 0; this.exh.forEach((s, i) => { s.visible = E > 0; (s.material as THREE.SpriteMaterial).opacity = E * (0.8 + 0.2 * Math.sin(t * 17 + i)); });
     if (q.skin) this.skin(q.skin);
+    for (const o of this.whole) o.visible = !q.broken && !(q.skin === "bare" && this.decals.includes(o as THREE.Mesh)); this.front.visible = !!q.broken;
+    if (q.broken) this.nav[2].visible = false;
   }
 }
 
@@ -247,6 +252,43 @@ export class Wreck {
     (this.mat as THREE.MeshLambertMaterial).emissive.set(k === "bare" ? "#1c1e22" : k === "worn" ? "#0c0d0f" : "#000000"); }
   /** world position of the fin tip */
   tip(v = new THREE.Vector3()) { this.g.updateMatrixWorld(true); return this.tailTip.getWorldPosition(v); }
-  glint(k: number, size: number, cam: THREE.Camera) { this.flare.visible = k > 0.01; if (!this.flare.visible) return; const w = this.tip().clone(); this.g.worldToLocal(w); this.flare.position.copy(w);
+  glint(k: number, size: number, cam: THREE.Camera, at?: [number, number, number]) { this.flare.visible = k > 0.01; if (!this.flare.visible) return; const w = at ? new THREE.Vector3(...at) : this.tip().clone(); this.g.worldToLocal(w); this.flare.position.copy(w);
     (this.flare.material as THREE.SpriteMaterial).opacity = Math.min(1, k); (this.flare.material as THREE.SpriteMaterial).rotation = 0.2; this.flare.scale.setScalar(size * (0.6 + 0.4 * k)); void cam; }
+}
+
+/** the crash at night: what comes off the bomber as its tail strikes the crest (the tail section, a wing tip, a cowling,
+ *  scraps of skin), thrown on over the far side. `hit` = the point struck (world), `d` = seconds since the strike;
+ *  the plane itself flies on as a PlanePose with `broken`. It flies toward +z. */
+export class Breakup {
+  g = new THREE.Group(); private bits: { o: THREE.Object3D; p0: [number, number, number]; v: [number, number, number]; r0: [number, number, number]; w: [number, number, number] }[] = [];
+  constructor() {
+    const M = lam("bmBreakM", () => ({ vertexColors: true, flatShading: true, color: "#ffffff" }));
+    const mesh = (geo: THREE.BufferGeometry, under = true) => { paintSets(geo, under); return new THREE.Mesh(geo, M); };
+    const bit = (p0: [number, number, number], v: [number, number, number], r0: [number, number, number], w: [number, number, number]) => { const o = new THREE.Group(); this.g.add(o); this.bits.push({ o, p0, v, r0, w }); return o; };
+    // the tail section, in the plane's own frame about x = -9.5, turned to fly toward +z and nosed up as the plane was
+    const tail = new THREE.Group(); tail.rotation.order = "ZXY";
+    const inner = new THREE.Group(); inner.position.set(9.5, 0, 0); tail.add(inner);
+    inner.add(mesh(loft([...FUSE.filter((s) => s[0] <= -5.5)], 22, true, true)));
+    inner.add(mesh(plate([[-5.5, 1.1], [-8.0, 1.6], [-10.6, 3.6], [-11.6, 4.55], [-12.6, 4.6], [-13.15, 4.0], [-13.2, 0.6], [-11.0, 0.7]], 0.22), false));
+    for (const s of [-1, 1]) inner.add(mesh(slab([-10.6, -13.0, s * 0.5, 0.35, 0.3], [-12.0, -13.1, s * 5.6, 0.35, 0.12])));
+    const yawed = new THREE.Group(); yawed.rotation.y = -Math.PI / 2; yawed.add(tail);
+    bit([0, 2.3, 2.4], [2.5, 6.0, 4.0], [0, 0, 0], [0, 0, 0]).add(yawed);
+    this.tail = tail;
+    // a wing tip, a cowling with its blades, scraps
+    bit([-11, 2.4, 9], [-4, 5.5, 9], [0.1, 0, 0.1], [0.6, 0.9, 2.2]).add(mesh(slab([1.2, -1.2, -2.6, 0, 0.3], [0.5, -0.9, 2.6, 0, 0.16])));
+    const eng = bit([6, 2.0, 13], [3, 4.5, 14], [0, -Math.PI / 2, 0], [2.0, 0.3, -1.6]);
+    eng.add(mesh(loft([[0.4, 0.6, 0.6, 0], [0, 0.72, 0.72, 0], [-1.6, 0.6, 0.55, 0], [-2.4, 0.4, 0.4, 0]], 14)));
+    for (let k = 0; k < 3; k++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.6, 0.24), METAL_M()); b.geometry.translate(0, 0.8, 0); b.position.x = 0.5; b.rotation.x = (k * Math.PI * 2) / 3; eng.add(b); }
+    for (let i = 0; i < 26; i++) { const r = (k: number) => h3(i, k, 7);
+      bit([(r(1) - 0.5) * 3, 0.6 + r(2) * 1.5, (r(3) - 0.5) * 3], [(r(4) - 0.5) * 11, 2.5 + r(5) * 6, 3 + r(6) * 14], [r(8) * 6, r(9) * 6, 0], [(r(10) - 0.5) * 9, (r(11) - 0.5) * 9, (r(12) - 0.5) * 9])
+        .add(mesh(slab([0.5 + r(13) * 0.5, -0.4, -0.3 - r(14) * 0.6, 0, 0.1], [0.2, -0.2, 0.3 + r(15) * 0.5, 0.1, 0.07]))); }
+    this.g.traverse((m) => { m.layers.set(NOINK); }); this.g.visible = false;
+  }
+  private tail: THREE.Group;
+  pose(hit: [number, number, number], d: number) {
+    this.g.position.set(...hit);
+    this.bits.forEach((b) => { b.o.position.set(b.p0[0] + b.v[0] * d, b.p0[1] + b.v[1] * d - 2.6 * d * d, b.p0[2] + b.v[2] * d); b.o.rotation.set(b.r0[0] + b.w[0] * d, b.r0[1] + b.w[1] * d, b.r0[2] + b.w[2] * d); });
+    // the tail tumbles end over end, nosed up as the plane was at the strike
+    this.tail.rotation.set(0.5 * d, 0, 0.18 + 0.75 * d);
+  }
 }
