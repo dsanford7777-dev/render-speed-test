@@ -7,8 +7,8 @@ import { planksHD, brick } from "../bridge/paint";
 import { dirtTex } from "../bridge/scenery";
 import { M, noInk, sheet } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
-import { SET, roadY, ROAD, SCHOOL, SOD, DEPOT, ROOM, DESK, TABLE, STRIPS, MAP, stripAt, stripCol, PICK } from "./place";
-import { rep, bsSkyTex, meadowTex, sodTex, asphaltTex, nameTex, boardTex, PageKind, PAGES, SkyKind } from "./dpaint";
+import { SET, roadY, ROAD, SCHOOL, SOD, DEPOT, VX, ROOM, DESK, TABLE, STRIPS, MAP, stripAt, stripCol, PICK } from "./place";
+import { rep, bsSkyTex, meadowTex, sodTex, asphaltTex, nameTex, boardTex, PageKind, PAGES, SkyKind, forestTex, bsWindowTex, clapTex } from "./dpaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 /** a sky all the way round with a lid in its top colour (checklist: skies are closed) */
@@ -34,7 +34,7 @@ const pane = (G: THREE.Object3D, x: number, y: number, z: number, w: number, h: 
 export const BLOCKS: [number, number, number, number][] = [];
 
 // =====================================================================================================================
-export type RoadSet = { group: THREE.Group; skies: Record<SkyKind, THREE.Mesh>; turf: (x: number, z: number) => number | null; depot: THREE.Group };
+export type RoadSet = { group: THREE.Group; skies: Record<SkyKind, THREE.Mesh>; turf: (x: number, z: number) => number | null; depot: THREE.Group; village: THREE.Group };
 export function buildRoad(): RoadSet {
   const G = new THREE.Group(), b = new Batch();
   // ---- the ground: fine sheets where the story plays (the road and the school, the sod house, the depot), a coarse one out to the horizon ----
@@ -79,12 +79,80 @@ export function buildRoad(): RoadSet {
     const gz = z1 + 2; db.add(B(x0 + 4, 0, gz, x1 - 4, 6.5, gz + 14, 3), lam("bsGarage", () => ({ map: rep(brick(), 8, 3), color: "#c89a80" }))); db.add(B(x0 + 3.6, 6.5, gz - 0.4, x1 - 3.6, 7.0, gz + 14.4), M("bsGarageTop", "#5a5058"));
     for (let k = 0; k < 6; k++) { const dx = x0 + 10 + k * 12; db.add(B(dx, 0, gz - 0.06, dx + 6, 4.6, gz), M("bsGarageDoor", "#c8ccd2")); }
     db.build(depot, true); }
+  // ---- Stamford, N.Y.: a small village on the road, wooded hills of the Catskills behind it (hidden unless a shot asks) ----
+  const village = new THREE.Group(); village.visible = false; G.add(village);
+  { const vb = new Batch(), winM = lam("bsVWin", () => ({ map: bsWindowTex() })), vstone = M("bsVStone", "#9a9488"), vtrim = M("bsVTrim", "#f2eee4");
+    const clap = (key: string, col: string) => lam(key, () => ({ map: rep(clapTex(), 1, 1), color: col }));
+    /** a window on a wall facing -z (its middle at x, y; z the wall's face), with a white frame and sill */
+    const winZ = (x: number, y: number, z: number, w = 0.9, h = 1.3) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), winM); m.rotation.y = Math.PI; m.position.set(x, y, z - 0.02); village.add(m);
+      vb.add(B(x - w / 2 - 0.08, y - h / 2 - 0.1, z - 0.07, x + w / 2 + 0.08, y - h / 2, z), vtrim); vb.add(B(x - w / 2 - 0.08, y + h / 2, z - 0.05, x + w / 2 + 0.08, y + h / 2 + 0.08, z), vtrim); };
+    /** a window on a wall facing -x or +x (sx: which way it faces) */
+    const winX = (x: number, y: number, z: number, sx: number, w = 0.9, h = 1.3) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), winM); m.rotation.y = sx > 0 ? Math.PI / 2 : -Math.PI / 2; m.position.set(x + sx * 0.02, y, z); village.add(m);
+      vb.add(B(x, y - h / 2 - 0.1, z - w / 2 - 0.08, x + sx * 0.07, y - h / 2, z + w / 2 + 0.08), vtrim); };
+    /** a gable roof whose ridge runs along x: a thin slab each side (no solid end caps), and the wall's colour in the
+     *  gable triangles at both ends */
+    const roofX = (x0: number, x1: number, z0: number, z1: number, h: number, rise: number, over: number, roofM: THREE.Material, wallM: THREE.Material) => {
+      const d = z1 - z0, W = d / 2 + over, R = rise * W / (d / 2), th = 0.14;
+      const sh = new THREE.Shape([new THREE.Vector2(-W, -over * rise / (d / 2)), new THREE.Vector2(0, rise), new THREE.Vector2(W, -over * rise / (d / 2)), new THREE.Vector2(W, -over * rise / (d / 2) - th), new THREE.Vector2(0, rise - th * 1.2), new THREE.Vector2(-W, -over * rise / (d / 2) - th)]);
+      const g = new THREE.ExtrudeGeometry(sh, { depth: x1 - x0 + 0.5, bevelEnabled: false }); g.translate(0, 0, -(x1 - x0) / 2 - 0.25); g.rotateY(Math.PI / 2); g.translate((x0 + x1) / 2, h, (z0 + z1) / 2); vb.add(g, roofM); void R;
+      for (const xe of [x0, x1]) { const t = new THREE.Shape([new THREE.Vector2(-d / 2, 0), new THREE.Vector2(0, rise - 0.02), new THREE.Vector2(d / 2, 0)]), tg = new THREE.ExtrudeGeometry(t, { depth: 0.12, bevelEnabled: false });
+        tg.translate(0, 0, -0.06); tg.rotateY(Math.PI / 2); tg.translate(xe, h, (z0 + z1) / 2); vb.add(tg, wallM); } };
+    // Cyr's house: blue-grey clapboard on a stone footing, its long side to the road, a porch with a flat roof on two posts
+    { const x0 = VX - 3, x1 = VX + 5, z0 = 12, z1 = 19, h = 3.45, wall = clap("bsVBlue", "#7d93a8");
+      vb.add(B(x0 - 0.12, -0.3, z0 - 0.12, x1 + 0.12, 0.45, z1 + 0.12), vstone); vb.add(B(x0, 0.45, z0, x1, h, z1, 1), wall);
+      roofX(x0, x1, z0, z1, h, 2.0, 0.45, M("bsVRoof1", "#4a4448"), wall);
+      vb.add(B(VX + 0.5, 0.45, z0 - 0.06, VX + 1.5, 2.5, z0), M("bsVDoor1", "#6a3a2a")); vb.add(B(VX + 0.42, 2.5, z0 - 0.08, VX + 1.58, 2.6, z0), vtrim);
+      winZ(VX - 2.1, 1.85, z0); winZ(VX + 4.1, 1.85, z0); winX(x1, 1.85, 15.5, -1); winX(x0, 1.85, 15.5, 1);
+      // the porch: a plank floor on the ground, two posts from the ground to its flat roof, a step
+      const pz0 = z0 - 1.8, porch = M("bsVPorch", "#8a6a4a");
+      vb.add(B(VX - 1.4, 0, pz0, VX + 3.4, 0.42, z0), porch); vb.add(B(VX + 0.3, 0, pz0 - 0.35, VX + 1.7, 0.2, pz0), vstone);
+      for (const px of [VX - 1.25, VX + 3.25]) vb.add(B(px - 0.08, 0, pz0 + 0.07, px + 0.08, 2.8, pz0 + 0.23), vtrim);
+      vb.add(B(VX - 1.55, 2.8, pz0 - 0.1, VX + 3.55, 2.94, z0), vtrim);
+      BLOCKS.push([x0 - 0.4, x1 + 0.4, pz0 - 0.6, z1 + 0.4]); }
+    // a second house in ochre, its gable end to the road
+    { const x0 = VX - 13, x1 = VX - 7.5, z0 = 13, z1 = 19, h = 3.25, wall = clap("bsVOchre", "#c8a860"), rf = M("bsVRoof2", "#6a3a30");
+      vb.add(B(x0 - 0.12, -0.3, z0 - 0.12, x1 + 0.12, 0.45, z1 + 0.12), vstone); vb.add(B(x0, 0.45, z0, x1, h, z1, 1), wall);
+      gableEnd(vb, x0, x1, z0 - 0.05, h, 2.4, wall); gableZ(vb, x0, x1, z0, z1, h, 2.4, 0.35, rf);
+      vb.add(B(VX - 9.6, 0.45, z0 - 0.06, VX - 8.6, 2.45, z0), M("bsVDoor2", "#3a4a5a")); vb.add(B(VX - 10.0, 0, z0 - 0.5, VX - 8.2, 0.3, z0), vstone);
+      winZ(VX - 11.6, 1.8, z0); winZ(VX - 10.25, h + 1.0, z0 - 0.05, 0.6, 0.8); winX(x0, 1.8, 16, -1);
+      BLOCKS.push([x0 - 0.3, x1 + 0.3, z0 - 0.8, z1 + 0.3]); }
+    // the white church: its gable end to the road, a square tower at the front with the belfry and a steeple
+    { const x0 = VX - 26, x1 = VX - 20.5, z0 = 30, z1 = 40, h = 5.2, cx = (x0 + x1) / 2, wall = clap("bsVChurch", "#f0ece2"), rf = M("bsVRoof3", "#4a4a52");
+      vb.add(B(x0 - 0.12, -0.3, z0 - 0.12, x1 + 0.12, 0.45, z1 + 0.12), vstone); vb.add(B(x0, 0.45, z0, x1, h, z1, 1), wall);
+      gableEnd(vb, x0, x1, z0 - 0.05, h, 2.6, wall); gableZ(vb, x0, x1, z0, z1, h, 2.6, 0.35, rf);
+      // the tower: from the ground in front of the gable, the belfry with louvres, a little pyramid roof's eaves, the spire
+      const tz0 = z0 - 1.6, tz1 = z0 + 0.4, tw = 1.1, th = h + 3.2;
+      vb.add(B(cx - tw, -0.3, tz0, cx + tw, th, tz1, 1), wall); vb.add(B(cx - tw - 0.1, th, tz0 - 0.1, cx + tw + 0.1, th + 0.18, tz1 + 0.1), vtrim);
+      vb.add(B(cx - 0.8, th + 0.18, tz0 + 0.2, cx + 0.8, th + 2.1, tz1 - 0.2, 1), wall);
+      for (let k = 0; k < 4; k++) vb.add(B(cx - 0.45, th + 0.55 + k * 0.3, tz0 + 0.14, cx + 0.45, th + 0.66 + k * 0.3, tz0 + 0.2), M("bsVLouvre", "#7a7a80"));
+      vb.add(new THREE.ConeGeometry(1.25, 5.6, 4).rotateY(Math.PI / 4).translate(cx, th + 2.1 + 2.8, (tz0 + tz1) / 2), rf);
+      vb.add(B(cx - 0.6, 0.45, tz0 - 0.06, cx + 0.6, 2.8, tz0), M("bsVDoor3", "#6a3a2a")); vb.add(B(cx - 1.0, 0, tz0 - 0.6, cx + 1.0, 0.3, tz0), vstone);
+      winZ(cx, 4.2, tz0, 0.7, 1.2); for (const wx of [x0 + 0.9, x1 - 0.9]) winZ(wx, 2.4, z0 - 0.05, 0.8, 1.8);
+      for (const wz of [33, 36.5]) { winX(x0, 2.6, wz, -1, 0.8, 1.9); winX(x1, 2.6, wz, 1, 0.8, 1.9); }
+      BLOCKS.push([x0 - 0.3, x1 + 0.3, tz0 - 0.8, z1 + 0.3]); }
+    // trees behind and between the houses (none straight behind where Cyr stands)
+    { const bark = M("bsVBark", "#5a4232"), leaf = [M("bsVLeaf0", "#3f6a34"), M("bsVLeaf1", "#4f7a3a"), M("bsVLeaf2", "#5a823e")];
+      const TREES: [number, number, number][] = [[VX - 17, 24, 8], [VX - 10, 28, 8.5], [VX - 4, 31, 7.5], [VX + 1.5, 29, 8], [VX + 6, 34, 8.5], [VX + 24, 22, 8], [VX + 44, 34, 9], [VX - 30, 22, 7.5], [VX - 33, 45, 9]];
+      TREES.forEach(([tx, tz, th], i) => { vb.add(new THREE.CylinderGeometry(0.22, 0.32, th * 0.55, 8).translate(tx, th * 0.275, tz), bark);
+        for (let k = 0; k < 3; k++) { const a = i * 2.1 + k * 2.2, r = th * (0.15 + 0.035 * k); vb.add(new THREE.IcosahedronGeometry(r, 1).translate(tx + 0.6 * Math.cos(a), th * (0.62 + 0.11 * k), tz + 0.6 * Math.sin(a)), leaf[(i + k) % 3]); }
+        BLOCKS.push([tx - 0.5, tx + 0.5, tz - 0.5, tz + 0.5]); }); }
+    vb.build(village, true);
+    // the hills: three wooded ridges one behind the other, each bluer and taller with distance, their crests rolling
+    // (sunk under the ground at their feet, so they rise out of the fields)
+    const ft = forestTex();
+    for (const [zc, rz, H, col, ph, tile] of [[150, 70, 40, "#3f6a3a", 0.0, 45], [330, 120, 75, "#4f7a56", 1.7, 70], [540, 160, 115, "#6a8f84", 3.1, 95]] as [number, number, number, string, number, number][]) {
+      const y = (x: number, z: number) => { const u = (z - zc) / rz; if (Math.abs(u) >= 1) return -2;
+        const roll = 0.8 + 0.14 * Math.sin((x - VX) / (rz * 0.55) + ph) + 0.08 * Math.sin((x - VX) / (rz * 0.21) + 2 * ph);
+        return H * roll * (0.5 + 0.5 * Math.cos(Math.PI * u)) - 2 * Math.abs(u) ** 6; };
+      const m = new THREE.Mesh(sheet(VX - 700, VX + 800, zc - rz, zc + rz, 220, 40, y, tile), lam("bsHill" + zc, () => ({ map: rep(ft, 1, 1), color: col })));
+      m.receiveShadow = false; village.add(m); }
+  }
   const skies = { day: skyPl(G, "day", "#3f7cc4", 100, 60, 1700, 1100, -300), dawn: skyPl(G, "dawn", "#33406e", 100, 60, 1699, 1100, -300), today: skyPl(G, "today", "#3a7ed0", 100, 60, 1698, 1100, -300) };
   b.build(G, true); noInk(G);
   // grass everywhere but the road, the depot lot and the buildings
   const turf = (x: number, z: number) => { if (Math.abs(z - ROAD.z) < ROAD.hw + 0.15 && x > -240 && x < 400) return null; if (Math.abs(x - DEPOT.x) < 41 && z > -11) return null;
     for (const [x0, x1, z0, z1] of BLOCKS) if (x > x0 && x < x1 && z > z0 && z < z1) return null; return roadY(x, z) + 0.02; };
-  return { group: G, skies, turf, depot };
+  return { group: G, skies, turf, depot, village };
 }
 
 // =====================================================================================================================

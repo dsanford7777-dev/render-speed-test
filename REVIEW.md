@@ -114,6 +114,8 @@ On a recheck `FAIL`, the next round fixes what it lists and the following rechec
   can be measured.
 
 ## Contact sheet review (before the render; Dec 9, 2026)
+The reviewer also checks every shot against the planning checks in `FAULTS.md`; a fault listed there that comes back is blocking.
+
 
 Daniel asked for this gate to be run by Claude, not by him, so the render does not wait on him. The same rules as above
 apply, with these inputs and outputs:

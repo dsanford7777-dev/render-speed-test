@@ -26,6 +26,8 @@ export const STOP: V3 = [-14.2, 0, 10.2];
 export const SOD: V3 = [260, 0, 16];
 /** the bus depot today, far the other way along x: rows of buses parked nose toward the camera (-z) */
 export const DEPOT = { x: -300, z: 14, rows: 3, cols: 7, dx: 3.6, dz: 13 };
+/** Stamford, N.Y. (Cyr's last years): a small village on the same road far along x, wooded hills behind it (VX: its middle) */
+export const VX = 340;
 export const ROAD_SUN: V3 = [-0.46, 0.6, -0.65];
 export const DAWN_SUN: V3 = [-0.9, 0.16, -0.4];
 
