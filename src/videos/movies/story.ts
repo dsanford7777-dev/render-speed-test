@@ -178,7 +178,7 @@ const tag = (text: string, a: string, bg: string, b = a): Item => ({ key: `t-${a
 const pill = (g: string, text: string, sub: string, f0: number, size = 90, x = 73): Item => ({ key: `p-${g}`, kind: "pill", text, sub, f0, f1: sh(g).b, y: 40, x, size });
 const stamp = (g: string, text: string, f0: number, bg = NEVER, size = 120, y = 14): Item => ({ key: `s-${g}`, kind: "stamp", text, f0, f1: sh(g).b, y, x: 50, rot: -4, bg, fg: "#ffffff", size });
 export const ITEMS = (): Item[] => ([
-  stamp("hookC", "10 OUT OF 12", W(0, "10", 2) + 4, HERE, 130, 60), stamp("hookT", "NOT THIS ONE", W(0, "terminator")), pill("hookH", "HER", "10 of 12 votes", W(0, "her"), 130),
+  stamp("hookC", "10 OUT OF 12", W(0, "10", 2) + 4, HERE, 130, 12), stamp("hookT", "NOT THIS ONE", W(0, "terminator")), pill("hookH", "HER", "10 of 12 votes", W(0, "her"), 130),
   pill("vilH", "HUMAN", "the villain", W(1, "person"), 110), pill("vilA", "AI", "the villain", W(1, "ai"), 130, 85),
   { key: "c-judges", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: sh("judges").a, f1: sh("judges").b, y: 47 },
   tag("EAGLE EYE (2008)", "ee", "#24506e", "eeB"), tag("MINORITY REPORT (2002)", "mr", "#3a6ea8", "mrB"), tag("DEMOLITION MAN (1993)", "dm", "#2f9a9a", "dmB"), tag("GATTACA (1997)", "ga", "#3f8f6a"), tag("I, ROBOT (2004)", "ro", "#6d7a8c", "roB"),
