@@ -553,7 +553,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: mv(s, f, { pos: Rm(-4.0, 1.6, -1.6), look: Rm(-1.4, 1.35, 2.6), fov: 32, roll: -0.03 }, { pos: Rm(-3.7, 1.6, -1.1), look: Rm(-1.4, 1.35, 2.6), fov: 32, roll: 0.02 }),
       subjects: [["Cyr", head(c), 0.25]] }; },
   // ...will this standard improve safety?: in on the officials, one of them asking
-  safetyq: (s, f) => ({ light: "college", dof: 0.6, focus: Rm(1.0, 1.5, CHAIR_Z), key: KEYL, people: [sitAt("off1", 1.0, "talk", -1), sitAt("off5", 1.8, "set", -1), sitAt("off4", -0.6, "set", 1)],
+  safetyq: (s, f) => ({ light: "college", dof: 0.6, focus: Rm(1.0, 1.5, CHAIR_Z), key: KEYL, people: [sitAt("off1", 1.0, "talk", -1), sitAt("off5", 1.8, "nervous", -1), sitAt("off4", -0.6, "nervous", 1)],
     cam: kick(mv(s, f, { pos: Rm(2.2, 1.55, -0.6), look: Rm(1.1, 1.65, CHAIR_Z), fov: 30, roll: 0.03 }, { pos: Rm(2.0, 1.55, -0.2), look: Rm(1.1, 1.68, CHAIR_Z), fov: 30, roll: -0.02 }), f, W(26, "safety"), 0.8),
     subjects: [["the official", Rm(1.0, 1.65, CHAIR_Z), 0.25]] }),
   // "Nobody got anything out of it," Cyr said, "except solving a common problem.": Cyr, close, in the conference room
