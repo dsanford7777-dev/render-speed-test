@@ -111,6 +111,11 @@ if os.path.isfile(os.path.join(folder, "electrifying.csv")):     # the most elec
     import electric
     electric.write_pack(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "flips.json")):     # the recruiting flips: their sheet is printed by flips.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import flips
+    flips.write_pack(folder)
+    sys.exit(0)
 if os.path.isfile(os.path.join(folder, "races.json")):     # the Heisman re-vote: its sheet is printed by heisrob.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import heisrob
