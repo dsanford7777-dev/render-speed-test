@@ -12,7 +12,7 @@ const m = (team: string, num: number, skin: string, v: string): Man => ({ who: `
 const SMITH = m("Alabama", 6, ":dark", "Georgia"), SMITHG = m("Georgia", 6, ":dark", "Alabama"), FROMM = m("Georgia", 11, "", "Alabama"), YOUNG = m("Alabama", 9, ":brown", "USC"), HENRY = m("Alabama", 2, ":dark", "Georgia");
 const HUNTER = m("Colorado", 12, ":brown", "Florida State"), HUNTERF = m("Florida State", 12, ":brown", "Michigan"), TEDDY = m("Louisville", 5, ":brown", "Miami"), MANZIEL = m("Texas A&M", 2, "", "Oregon");
 const vid = (h: string, a: string): Vid => ({ name: "Flips", teams: [h, a] });
-const VID = vid("Georgia", "Alabama"), USCV = vid("USC", "Alabama"), MIAV = vid("Miami", "Louisville"), OREV = vid("Oregon", "Texas A&M"), FSUV = vid("Florida State", "Michigan");
+const VID = vid("Georgia", "Alabama"), USCV = vid("USC", "Alabama"), MIAV = vid("Miami", "Louisville"), OREV = vid("Oregon", "Texas A&M"), FSUV = vid("Florida State", "Florida State");
 const BR = (s: ShotDef, f: number, b: Parameters<ReturnType<typeof board>>[2], side = 1, kAt = -1, v = VID) => board(v)(s, f, b, side, kAt);
 const DESK = desk(VID), HOST = host(VID);
 const SCREEN = (s: ShotDef, f: number, b: Parameters<ReturnType<typeof screen>>[2], kAt = -1, v = VID) => screen(v)(s, f, b, kAt);
@@ -81,7 +81,7 @@ const SPECS: Record<string, Spec> = {
   tHun: (s, f) => ONE(s, f, HUNTER, "grin", 1, W(5, "heisman")),
   tTed: (s, f) => ONE(s, f, TEDDY, "smile", -1, W(5, "bridgewater")),
   tFlip: (s, f) => BR(s, f, B.flip("BRIDGEWATER", "Miami", "Louisville"), 1, Wn(5, "miami", 1), MIAV),
-  tTwo: (s, f) => FANS(s, f, "Miami", "Louisville", "nervous", "stern", 1, W(5, "bowl")),
+  tTwo: (s, f) => FANS(s, f, "Miami", "Miami", "nervous", "stern", 1, W(5, "bowl")),
   tBow: (s, f) => SCREEN(s, f, B.TEDDY(f >= W(5, "36") - 4 ? 3 : 1), W(5, "36"), MIAV),
   tGem: (s, f) => HOST(s, f, "ai:gemini", "grin", -1),
   tQ: (s, f) => BR(s, f, B.GEMH, 1, W(5, "humiliated"), MIAV),
@@ -93,11 +93,11 @@ const SPECS: Record<string, Spec> = {
   mQ: (s, f) => BR(s, f, B.GPTQ, -1, W(6, "less"), OREV),
 
   uDesk: (s, f) => DESK(s, f, { "ai:claude": "smile", "ai:gpt": "smile", "ai:grok": "set", "ai:gemini": "smile" }, 1, W(7, "undo")),
-  uFan: (s, f) => FANS(s, f, "Georgia", "Alabama", "set", "nervous", -1, W(7, "title")),
+  uFan: (s, f) => FANS(s, f, "Georgia", "Georgia", "set", "nervous", -1, W(7, "title")),
   uOpin: (s, f) => BR(s, f, B.OPIN, 1, W(7, "simulation")),
   uNine: (s, f) => BR(s, f, B.twelve("SMITH GOES BACK", "ANSWERS", 9, B.UGA), -1, W(7, "12")),
   uSmi: (s, f) => ONE(s, f, SMITHG, "grin", 1, W(7, "georgia")),
-  uFan2: (s, f) => FANS(s, f, "Georgia", "Alabama", "grin", "grin", 1, W(7, "lost")),
+  uFan2: (s, f) => FANS(s, f, "Georgia", "Georgia", "grin", "grin", 1, W(7, "lost")),
   uGem: (s, f) => HOST(s, f, "ai:gemini", "smile", 1),
   uQ: (s, f) => SCREEN(s, f, B.GEMQ, W(7, "flips")),
 
@@ -108,8 +108,8 @@ const SPECS: Record<string, Spec> = {
   gAll: (s, f) => BR(s, f, B.UNDOS(f >= W(8, "nobody") - 2 ? 4 : 3), -1, W(8, "nobody")),
 
   zTwo: (s, f) => TWO(s, f, FROMM, "smile", SMITHG, "grin", 1, W(9, "smith")),
-  zFan: (s, f) => FANS(s, f, "Miami", "Florida State", "stern", "nervous", 1, W(9, "worse")),
-  zDesk: (s, f) => aside(HOST(s, f, "ai:grok", "smile", 1, W(9, "signing")), 0.42),
+  zFan: (s, f) => coaches(vid("Miami", "Florida State"))(s, f, ["fan@Miami:0", "stern"], ["fan@Florida State:4", "nervous"], 1, W(9, "worse")),
+  zDesk: (s, f) => aside(HOST(s, f, "ai:claude", "smile", 1, W(9, "signing")), 0.42),
 };
 
 export const STORY = makeStory(CUTS, TOTAL, SPECS);
@@ -126,7 +126,7 @@ export const ITEMS = (): Item[] => ([
   chips("sDesk"),
   pill("dTwo", "GEORGIA v BAMA", "for the national title", S("dTwo") + 2, 76), stamp("dSmi", "41 YARDS", W(2, "caught") + 6, "#9e1b32"),
   pill("fFro", "FROMM", "Georgia's quarterback", S("fFro") + 2, 110), pill("fZero", "0 OF 12", "top-5 lists", S("fZero") + 2, 110),
-  tag("yYou", "1ST PLACE = 5 POINTS, 5TH = 1", "#1c2a4a"), pill("yYou", "2 YOUNG", "28 points", S("yYou") + 2, 110), pill("yHen", "3 HENRY", "22 points", S("yHen") + 2, 110),
+  { ...tag("yYou", "1ST PLACE = 5 POINTS, 5TH = 1", "#1c2a4a"), y: 16.4, size: 40 }, pill("yYou", "2 YOUNG", "28 points", S("yYou") + 2, 110), pill("yHen", "3 HENRY", "22 points", S("yHen") + 2, 110),
   pill("tHun", "4 HUNTER", "17 points", S("tHun") + 2, 104), pill("tTed", "5 BRIDGEWATER", "16 points", S("tTed") + 2, 76), pill("tTwo", "MIAMI", "lost him, then lost to him", S("tTwo") + 2, 110),
   tag("tGem", "GEMINI 4 HYDROGEN, LIST 3", AI_COL.gemini, "tQ"),
   pill("mMan", "MANZIEL", "2012 Heisman", S("mMan") + 2, 104), tag("mGpt", "GPT-6.1 TERRA, LIST 1", AI_COL.gpt, "mQ"),
