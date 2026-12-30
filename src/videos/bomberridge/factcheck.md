@@ -2,7 +2,7 @@ VERIFIED
 
 Independent check of `/tmp/bl2/script.md` (55 lines, 0-54), Bomber Mountain B-17 (42-3399), checked Dec 30, 2026.
 Voice spellings (Ronnahan, Tih-lotta, Ab-sorka, Burl Bayder) were read as Ronaghan, Tilotta, Absaroka, Berl Bader.
-This long video has no `story.ts` `ITEMS` and no `sources.json` in `src/videos/bomberlong2/`, so there is no on-screen text to check.
+On-screen text (added Dec 30 with the shot list) is listed at the end; every label repeats a name, place, date or number from a verified claim and adds nothing new.
 
 ## Sources (all opened and read)
 
@@ -107,9 +107,9 @@ This long video has no `story.ts` `ITEMS` and no `sources.json` in `src/videos/b
 
 Lines 3 and 41 are calls to subscribe, with nothing to check.
 
-## On-screen text
+## First check: on-screen text
 
-None: `src/videos/bomberlong2/` has only `timeline.ts`, with no `story.ts` `ITEMS`.
+None at the time: the folder had only `timeline.ts`. The labels added with the shot list are under "On-screen text" at the end.
 
 ## Fixes
 
@@ -203,3 +203,47 @@ A fourth, independent checker opened USDE (https://www.usdeadlyevents.com/?p=138
 ### Result
 
 VERIFIED. Line 35 now matches USDE word for word on the reporting place; every other line was verified in the sections above.
+
+## On-screen text
+
+| Text | Status | Claim # |
+|---|---|---|
+| BIGHORN MOUNTAINS, WYOMING | verified | 0b, 32b |
+| August 1945 | verified | 0a |
+| PENDLETON, OREGON | verified | 4 |
+| June 28, 1943 | verified | 5a |
+| BILLY RONAGHAN | verified | 8a |
+| pilot, 24 | verified | 8a |
+| TONY TILOTTA | verified | 9 |
+| co-pilot | verified | 9 |
+| LEONARD PHILLIPS | verified | 10a |
+| navigator | verified | 10a |
+| CHARLES SUPPES | verified | 10b |
+| bombardier | verified | 10b |
+| JAMES HINDS | verified | 11 |
+| flight engineer, 25 | verified | 11 |
+| VAUGHN MILLER | verified | 12 |
+| assistant engineer | verified | 12 |
+| FERGUSON BELL | verified | 13a |
+| radio operator, Alabama | verified | 13a |
+| JUNIOR NEWBURN | verified | 13b |
+| assistant radio operator, Oklahoma | verified | 13b |
+| JAKE PENICK | verified | 14a |
+| gunner, Texas | verified | 14a |
+| LEWIS SHEPARD | verified | 14b |
+| 6 foot 3 | verified | 14b |
+| GRAND ISLAND, NEBRASKA | verified | 16 |
+| 4 hours east | verified | 17b |
+| NEAR THE POWDER RIVER | verified | 19 |
+| Wyoming, around midnight | verified | 19 |
+| CLOUD PEAK | verified | 26c |
+| SUNDAY, AUGUST 12, 1945 | verified | 32a |
+| the Bighorn Mountains | verified | 32b |
+| BERL BADER & ALBERT KIRKPATRICK | verified | 32b |
+| cowboys | verified | 2c, 32b |
+| MISTY MOON LAKE | verified | 37a |
+| FLORENCE LAKE | verified | 49 |
+| the War Dads' plaque | verified | 49 |
+| BOMBER MOUNTAIN | verified | 50 |
+| named August 22, 1946 | verified | 50 |
+| BUFFALO, WYOMING | verified | 52 |
