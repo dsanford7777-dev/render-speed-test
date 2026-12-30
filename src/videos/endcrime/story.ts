@@ -48,7 +48,7 @@ const C: Cut[] = [
   one("knowC", w(4, "some", 2), (s, f) => PILES(S("claude", "station"), "claude", s, f, 4617, 9999)),
   // 5 the real figure
   one("real", A(5), (s, f) => PATROL(S("grok", "station"), "grok", s, f)),
-  one("realB", w(5, "almost"), (s, f) => BOARDS(S("grok", "station"), "grok", s, f, bars("bjs", "U.S. VIOLENT CRIMES, 2024", [["REPORTED", "48%", 0.479, "#2f6fd6"], ["NOT", f >= W(5, "more") ? "52%" : "?", f >= W(5, "more") ? 0.521 : 0, "#d2262a"]], 2))),
+  one("realB", w(5, "almost"), (s, f) => BOARDS(S("grok", "station"), "grok", s, f, bars("bjs", "U.S. VIOLENT CRIMES, 2024", [["REPORTED", "48%", 0.479, "#2f6fd6"], ["NOT", "52%", 0.521, "#d2262a"]], f >= W(5, "more") ? 2 : 1))),
   // 6 the budget
   one("bud", A(6), (s, f) => CLOSE(S("gemini", "hall"), "gemini", s, f, "set")),
   one("budP", w(6, "patrols"), (s, f) => PATROL(S("gpt", "station"), "gpt", s, f, -1, { light: "day" })),
