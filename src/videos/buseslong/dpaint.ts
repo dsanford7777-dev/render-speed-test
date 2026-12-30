@@ -221,6 +221,12 @@ export const stripCardTex = () => ctex("bsStripCard", 128, 512, (g) => {
   g.fillStyle = "#2a2a30"; g.beginPath(); g.arc(64, 20, 6, 0, 6.3); g.fill();
 });
 
+/** a painted sample card: one of the three yellows of the standard, a white margin and a dark edge */
+export const swatchTex = (k: number) => ctex("bsSwatch" + k, 192, 256, (g) => {
+  g.fillStyle = "#2a1f16"; g.fillRect(0, 0, 192, 256); g.fillStyle = "#f4efe2"; g.fillRect(7, 7, 178, 242);
+  g.fillStyle = ["#f9c21c", "#f2a414", "#e58a0c"][k]; g.fillRect(19, 19, 154, 218);
+});
+
 /** the stop arm's sign: a red octagon with a white rim and STOP */
 export const stopTex = () => ctex("bsStop", 256, 256, (g) => {
   const oct = (r: number) => { g.beginPath(); for (let k = 0; k < 8; k++) { const a = Math.PI / 8 + (k * Math.PI) / 4; const x = 128 + r * Math.cos(a), y = 128 + r * Math.sin(a); if (k) g.lineTo(x, y); else g.moveTo(x, y); } g.closePath(); };
