@@ -228,7 +228,7 @@ export function buildRoom(): RoomSet {
     // three tall blades standing in a row (the props left at the museum), a machine gun lying on the low case
     for (const x of [-1.0, 0, 1.0]) { const bl = new THREE.Mesh(new THREE.BoxGeometry(0.28, 1.8, 0.07), M("bmBladeMu", "#4a4c50")); bl.position.set(ox + x, 1.3, 2.8); bl.rotation.z = 0.05 * x; Mu.add(bl); const tip = new THREE.Mesh(new THREE.BoxGeometry(0.29, 0.18, 0.075), M("bmTipMu", "#c8a23a")); tip.position.set(ox + x, 2.12, 2.8); Mu.add(tip); }
     const gun = new THREE.Group(); gun.add(new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.3, 8).rotateZ(Math.PI / 2), M("bmGun", "#2a2a2c"))); gun.add(new THREE.Mesh(boxGeo(V(-0.95, -0.09, -0.08), V(-0.35, 0.1, 0.08)), M("bmGun", "#2a2a2c"))); gun.position.set(ox + 2.9, 1.0, 3.0); Mu.add(gun);
-    sign(Mu, "BOMBER MOUNTAIN, 1943", ox, 2.65, z1 - 0.03, 2.4, 0.34, "#1e1a22", "#f2f0ea");
+    // no sign: the pieces arrived with no name attached
     mb.build(Mu, true); }
   const lamp = new THREE.PointLight("#ffe0a8", 0, 9, 1.3); lamp.position.set(ox + RADIO[0] + 1.0, 1.4, RADIO[2] - 0.3); G.add(lamp);
   const panelGlow = new THREE.PointLight("#8affb0", 0, 4, 1.2); panelGlow.position.set(ox, 1.1, -0.4); G.add(panelGlow);

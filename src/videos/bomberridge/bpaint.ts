@@ -117,8 +117,8 @@ export const plaqueTex = () => ctex("bmPlaque", 1024, 768, (g, r) => {
   for (let i = 0; i < 800; i++) { g.fillStyle = r() > 0.5 ? "rgba(120,170,140,0.12)" : "rgba(40,30,10,0.12)"; g.fillRect(r() * 1024, r() * 768, 4, 4); }
   g.strokeStyle = "#d8b878"; g.lineWidth = 14; g.strokeRect(24, 24, 976, 720);
   txt(g, "IN MEMORY OF THE CREW", 512, 100, 52, "#f0d8a0"); txt(g, "B-17 · JUNE 28, 1943", 512, 164, 40, "#f0d8a0");
-  const N = ["LT. W. R. RONAGHAN", "LT. A. J. TILOTTA", "LT. L. H. PHILLIPS", "LT. C. H. SUPPES", "SGT. J. A. HINDS", "SGT. L. M. SHEPARD", "SGT. C. E. NEWBURN JR.", "SGT. L. V. MILLER", "SGT. F. T. BELL JR.", "SGT. J. E. PENICK"];
-  N.forEach((s, i) => txt(g, s, i < 5 ? 280 : 744, 270 + (i % 5) * 92, 34, "#f0d8a0", "center", "700"));
+  // the names are engraved too small to read (no names or ranks are put on screen that the fact check has not seen)
+  for (let i = 0; i < 10; i++) { const x = i < 5 ? 150 : 614, y = 262 + (i % 5) * 92; g.fillStyle = "rgba(240,216,160,0.75)"; g.fillRect(x, y, 230 - ((i * 37) % 60), 16); }
 });
 /** the instrument panel: round dials glowing faint green */
 export const panelTex = () => ctex("bmPanel", 1024, 384, (g, r) => {
@@ -134,4 +134,19 @@ export const radioTex = () => ctex("bmRadio", 512, 320, (g) => {
   g.fillStyle = "#f2d68a"; g.fillRect(40, 40, 260, 90); g.strokeStyle = "#1a1c1a"; g.lineWidth = 4; g.strokeRect(40, 40, 260, 90); for (let k = 0; k < 12; k++) { g.fillStyle = "#1a1c1a"; g.fillRect(52 + k * 20, 100, 3, 22); }
   g.fillStyle = "#e0332e"; g.fillRect(150, 44, 5, 82);
   for (const [x, y] of [[90, 220], [190, 220], [290, 220], [400, 90], [400, 220]]) { g.fillStyle = "#1a1c1a"; g.beginPath(); g.arc(x, y, 32, 0, 6.3); g.fill(); g.fillStyle = "#8a8e88"; g.beginPath(); g.arc(x, y, 12, 0, 6.3); g.fill(); }
+});
+
+/** Suppes's cartoon (long-form): a grinning little bomber with a pilot waving, drawn in ink on a sheet */
+export const cartoonTex = () => ctex("bmCartoon", 256, 320, (g) => {
+  g.clearRect(0, 0, 256, 320); g.fillStyle = "#f6f1e4"; g.fillRect(16, 16, 224, 288); g.strokeStyle = INK; g.lineWidth = 10; g.strokeRect(16, 16, 224, 288);
+  g.lineWidth = 7; g.lineCap = "round"; g.strokeStyle = INK;
+  // a fat round bomber with a big smile
+  g.beginPath(); g.ellipse(128, 120, 78, 34, -0.15, 0, 6.3); g.stroke();
+  g.beginPath(); g.moveTo(70, 112); g.lineTo(186, 96); g.moveTo(40, 150); g.lineTo(216, 120); g.stroke();
+  g.beginPath(); g.moveTo(196, 104); g.lineTo(220, 66); g.lineTo(226, 104); g.stroke();
+  g.beginPath(); g.arc(80, 120, 8, 0, 6.3); g.fillStyle = INK; g.fill();
+  g.beginPath(); g.arc(92, 130, 22, 0.3, 2.6); g.stroke();
+  // a little man waving under it
+  g.beginPath(); g.arc(128, 214, 20, 0, 6.3); g.stroke(); g.beginPath(); g.arc(128, 218, 10, 0.3, 2.8); g.stroke();
+  g.beginPath(); g.moveTo(128, 234); g.lineTo(128, 278); g.moveTo(128, 248); g.lineTo(104, 228); g.moveTo(128, 248); g.lineTo(156, 236); g.moveTo(128, 278); g.lineTo(112, 296); g.moveTo(128, 278); g.lineTo(144, 296); g.stroke();
 });

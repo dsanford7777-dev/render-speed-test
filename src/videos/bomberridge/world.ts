@@ -16,7 +16,7 @@ import { M } from "../frozen/fsets";
 import { puffTex, sheetTex } from "../frozen/paint";
 import { V3, FPS, SET, PEAK_SUN, FIELD_SUN, SKY_SUN, WRECK_X, WRECK_Z, fineY, peakY, fieldY, BRIDGE } from "./place";
 import { buildPeak, buildField, buildRoom, buildSky, PeakSet, FieldSet, RoomSet, SkySet, RoomKind, PEAK_ROCKS } from "./bsets";
-import { boardTex } from "./bpaint";
+import { boardTex, cartoonTex } from "./bpaint";
 import { B17, Cub, Wreck } from "./b17";
 import { Cow } from "./cow";
 import type { St3, CardKind, Person3 } from "./story";
@@ -130,7 +130,7 @@ export class BmWorld {
   private fog = new THREE.Fog("#2a2024", 80, 600); private bg = new THREE.Color();
   private peak: PeakSet; private field: FieldSet; private room: RoomSet; private sky: SkySet;
   private grassP: Grass; private grassF: Grass;
-  private planes: B17[] = []; private cub: Cub; wreck: Wreck; private dishes = new THREE.Group(); private bridge = new THREE.Group();
+  private planes: B17[] = []; private cub: Cub; wreck: Wreck; private dishes = new THREE.Group(); private bridge = new THREE.Group(); private sapling = new THREE.Group();
   private horses: Horse[] = []; private cows: Cow[] = []; private v2 = new THREE.Vector3();
   private cards: Record<CardKind, CardPool>;
   private puffs: THREE.Sprite[] = [];
@@ -153,7 +153,7 @@ export class BmWorld {
     for (const h of HORSES) { const hr = new Horse(h.coat, 0, h.key, "#5a4a32"); hr.western(); hr.g.visible = false; R.add(hr.g); this.horses.push(hr); }
     // cattle: Herefords and Angus (cow.ts)
     for (let i = 0; i < 12; i++) { const c = new Cow(i % 3 === 0 ? "angus" : "hereford"); c.g.visible = false; R.add(c.g); this.cows.push(c); }
-    this.cards = { paper: new CardPool(R, sheetTex(), 12, 0.24, 0.3, NOINK), news: new CardPool(R, newsTex(), 2, 0.52, 0.35, NOINK), telegram: new CardPool(R, teleTex(), 2, 0.3, 0.2, NOINK) };
+    this.cards = { paper: new CardPool(R, sheetTex(), 12, 0.24, 0.3, NOINK), news: new CardPool(R, newsTex(), 2, 0.52, 0.35, NOINK), cartoon: new CardPool(R, cartoonTex(), 2, 0.24, 0.3, NOINK), telegram: new CardPool(R, teleTex(), 2, 0.3, 0.2, NOINK) };
     // long-form extras: a stack of new dishes on the parlour's side table; a plank bridge washed out by a flooded creek
     { const g = this.dishes, ox = SET.room[0], top = 0.70;
       const plate = new THREE.MeshLambertMaterial({ color: "#f4f1e8" }), rim = new THREE.MeshLambertMaterial({ color: "#2f5a9a" });
@@ -173,6 +173,11 @@ export class BmWorld {
       const fallen = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.14, 1.9), wood); fallen.position.set(bx + 0.6, water.position.y + 0.25, bz + 2.6); fallen.rotation.set(0.25, 0.5, 0.35); g.add(fallen);
       const stub = new THREE.Mesh(new THREE.BoxGeometry(0.2, 1.4, 0.2), dark); stub.position.set(bx - 0.4, water.position.y + 0.3, bz - 0.6); stub.rotation.z = 0.5; g.add(stub);
       g.visible = false; this.peak.group.add(g); }
+    { const g = this.sapling, bark = new THREE.MeshLambertMaterial({ color: "#5a3e26" }), nd = new THREE.MeshLambertMaterial({ color: "#3e7a3a" }), soil = new THREE.MeshLambertMaterial({ color: "#5a4632" });
+      const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.035, 0.3, 8), bark); tr.position.y = 0.15; g.add(tr);
+      for (const [y, r, h] of [[0.32, 0.2, 0.34], [0.5, 0.14, 0.28], [0.64, 0.08, 0.2]]) { const c = new THREE.Mesh(new THREE.ConeGeometry(r, h, 10), nd); c.position.y = y; g.add(c); }
+      const mound = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.36, 0.08, 14), soil); mound.position.y = 0.02; g.add(mound);
+      g.visible = false; R.add(g); }
     const puffT = puffTex();
     for (let i = 0; i < 80; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffT, transparent: true, depthWrite: false, fog: false })); s.visible = false; s.layers.set(AFTERINK); R.add(s); this.puffs.push(s); }
   }
@@ -205,6 +210,7 @@ export class BmWorld {
     const flick = (k: number) => 1 + 0.1 * Math.sin(t * 9 + k) + 0.05 * Math.sin(t * 23 + 2 * k);
 
     // ---------------- the sets ----------------
+    this.sapling.visible = set === "peak" && !!st.sapling; if (st.sapling) this.sapling.position.set(...st.sapling);
     this.peak.group.visible = set === "peak"; this.field.group.visible = set === "field"; this.room.group.visible = set === "room"; this.sky.group.visible = set === "sky";
     if (set === "peak") { const P = this.peak, sk = light === "night" ? "night" : light === "winter" ? "winter" : light === "today" ? "today" : "day";
       for (const [k, m] of Object.entries(P.skies)) m.visible = k === sk;
