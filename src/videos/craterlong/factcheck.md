@@ -114,8 +114,8 @@ proven (the only stamp there is NEVER PROVEN, #48).
 | boom town | verified | 19 |
 | MILLARD MAUNEY | verified | 20 |
 | local landowner | verified | 20 |
-| KIMBERLEY, SOUTH AFRICA | verified | 20 |
-| the diamond city it was named after | verified | 20 |
+| KIMBERLEY, ARKANSAS | verified | 20 |
+| after South Africa's diamond city | verified | 20 |
 | JANUARY 1909 | verified | 21 |
 | ARKANSAS DIAMOND COMPANY | verified | 25 |
 | Reyburn's group | verified | 25 |
@@ -149,6 +149,7 @@ proven (the only stamp there is NEVER PROVEN, #48).
 | JUSTICE DEPARTMENT FILES | verified | 43 |
 | a writer's account | verified | 43 |
 | GEORGE VITT | verified | 43 |
+| VITT'S CLAIM | verified | 43, 44 |
 | THOMAS DALY | verified | 45 |
 | Justice Department lawyer | verified | 45 |
 | FIFTH AVENUE | verified | 46 |
@@ -181,6 +182,7 @@ proven (the only stamp there is NEVER PROVEN, #48).
 | MURFREESBORO (road sign on posts) | verified | 7, 19 |
 | LOT 1 (stake sign at the lot sale) | verified | 21 |
 | KIMBERLEY, HOTEL, GENERAL STORE (town signs, from the Short) | verified | 20, 22 |
+| BANK (sign on the Kimberley bank's false front, #45) | verified | 22 |
 | BANK (sign in the bank office) | verified | 17, 22 |
 | ATTORNEY AT LAW (sign in the lawyer's office) | verified | 13 |
 | JEWELER (sign in the jeweler's shop) | verified | 13 |

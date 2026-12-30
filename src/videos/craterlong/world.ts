@@ -415,7 +415,9 @@ export class CrWorld {
     { const used = new Map<PropKind, number>();
       for (const q of st.props ?? []) { const n = used.get(q.k) ?? 0; used.set(q.k, n + 1); let L2 = this.props.get(q.k); if (!L2) { L2 = []; this.props.set(q.k, L2); }
         while (L2.length <= n) { const g = PROP[q.k](); g.traverse((o) => { o.castShadow = true; o.receiveShadow = true; }); this.root.add(g); L2.push(g); }
-        const g = L2[n]; g.visible = true; g.position.set(...q.p); g.rotation.set(q.tilt ?? 0, q.yaw ?? 0, 0); g.scale.setScalar(q.s ?? 1); }
+        const g = L2[n]; g.visible = true;
+        // no prop shadows on the city fronts (contact review 1, fault 16: a see-through ghost of the sign post on the wall)
+        g.traverse((o) => { o.castShadow = set !== "city"; }); g.position.set(...q.p); g.rotation.set(q.tilt ?? 0, q.yaw ?? 0, 0); g.scale.setScalar(q.s ?? 1); }
       for (const [k, L2] of this.props) L2.forEach((g, i) => { if (i >= (used.get(k) ?? 0)) g.visible = false; }); }
     { const list = st.signs ?? []; while (this.signs.length < list.length) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshLambertMaterial({ color: "#ffffff" })); m.layers.set(NOINK); this.root.add(m); this.signs.push(m); }
       this.signs.forEach((m, i) => { const q = list[i]; m.visible = !!q; if (!q) return; const h = q.sub ? 0.27 : 0.21, mat = m.material as THREE.MeshLambertMaterial, tx = signTex(q.text, q.sub ?? "", q.bg ?? "#efe2c2", q.fg ?? "#2a1f16", 1536, Math.round(1536 * h));
@@ -441,7 +443,7 @@ export class CrWorld {
     const lightA = Math.round(Math.atan2(-sunDir.y, sunDir.dot(right)) / (Math.PI / 4)) * (Math.PI / 4);
     // no blinks: a frame that lands on a blink reads as shut, bored eyes
     const people = [...(st.people ?? []), ...riders].map((q0) => { const w = OUT[q0.who] ?? OUT.man; return { q: w.o.moustache && q0.expr === "shock" ? { ...q0, expr: "nervous" as const } : q0, w }; });
-    this.lastPeople = people.map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.side?.sit ? [q.p[0], q.p[1] - sideSitUp((OUT[q.who] ?? OUT.man).o) * SUc, q.p[2]] : q.mode === "sit" ? [q.p[0], q.p[1] - 0.8, q.p[2]] : q.side?.kneel ? [q.p[0], q.p[1] - KNEEL_DROP, q.p[2]] : q.mode === "kneel" || q.mode === "kneel2" ? [q.p[0], q.p[1] - (q.mode === "kneel2" ? KNEEL_DROP + 0.08 : KNEEL_DROP), q.p[2]] : q.p) as V3, low: !!q.low || !!q.ride, extra: !!q.extra || !!q.side || !!q.ride, s: q.s ?? (OUT[q.who]?.o.build === "kid" ? 0.72 : 1), mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry }));
+    this.lastPeople = people.map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.side?.sit ? [q.p[0], q.p[1] - sideSitUp((OUT[q.who] ?? OUT.man).o) * SUc, q.p[2]] : q.mode === "sit" ? [q.p[0], q.p[1] - 0.8, q.p[2]] : q.side?.crawl ? [q.p[0], q.p[1] - 1.05, q.p[2]] : q.side?.kneel ? [q.p[0], q.p[1] - KNEEL_DROP, q.p[2]] : q.mode === "kneel" || q.mode === "kneel2" ? [q.p[0], q.p[1] - (q.mode === "kneel2" ? KNEEL_DROP + 0.08 : KNEEL_DROP), q.p[2]] : q.p) as V3, low: !!q.low || !!q.ride, extra: !!q.extra || !!q.side || !!q.ride, s: q.s ?? (OUT[q.who]?.o.build === "kid" ? 0.72 : 1), mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry }));
     const key = st.key ?? [focus.x, focus.y + 2.2, focus.z - 1.5] as V3;
     let ai = 0;
     for (const { q, w } of people) {
@@ -460,7 +462,7 @@ export class CrWorld {
         const ph = Math.round(q.side.phase * 16) / 16, cw3 = q.side.carry, cy = cw3 ? onCard(V(...cw3)) : null, carry = cy ? [300 + (mirror ? -cy[0] : cy[0]) / SUc, 975 - cy[1] / SUc] as [number, number] : undefined;
         const c23 = q.side.carry2, cy2 = c23 ? onCard(V(...c23)) : null, carry2 = cy2 ? [300 + (mirror ? -cy2[0] : cy2[0]) / SUc, 975 - cy2[1] / SUc] as [number, number] : undefined;
         const pt3 = q.side.point, py = pt3 ? onCard(V(...pt3)) : null, point = py ? [300 + (mirror ? -py[0] : py[0]) / SUc, 975 - py[1] / SUc] as [number, number] : undefined;
-        const mode = q.side.sit ? "sit" : q.side.kneel ? "kneel" : q.side.stand ? "stand" : "march";
+        const mode = q.side.crawl ? "crawl" : q.side.sit ? "sit" : q.side.kneel ? "kneel" : q.side.stand ? "stand" : "march";
         const kkey = `S|${w.key}|${q.expr}|${ph}|${bl}|${lt.toFixed(2)}|${carry ? carry.map((x) => Math.round(x / 12)).join(",") : ""}|${point ? point.map((x) => Math.round(x / 12)).join(",") : ""}|${carry2 ? carry2.map((x) => Math.round(x / 12)).join(",") : ""}|${q.side.stride ?? 0.8}|${mode}`;
         act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodySide(p, w.o, { mode, phase: ph, expr: q.expr, blink: bl, stride: q.side!.stride ?? 0.8, stomp: 0.4, light: lt, seed: w.seed, carry, carry2, point }));
       } else {

@@ -34,19 +34,21 @@ export function buildCity(): CitySet {
   const G = new THREE.Group(), b = new Batch(), [ox, , oz] = SET.city;
   const road = M("clAsphalt", "#4a4846"), walk = M("clWalk", "#a8a49a"), kerb = M("clKerb", "#8a867e");
   b.add(B(ox - 300, -0.1, oz - 400, ox + 2000, 0, oz + 400), M("clCityGround", "#6a6a60"));
+  const lamps = new Batch(); // the lamp posts cast no shadow (contact review 1, fault 16: it lay on the walls as a see-through ghost)
   const fronts: [number, string, string, string, number][] = [[CITY.ny, "ny", "#8a5a46", "#3a4656", 22], [CITY.fifth, "fifth", "#c8bca4", "#3e4a58", 30], [CITY.london, "london", "#9a6a52", "#34404e", 18]];
   for (const [cx, key, wall, win, hgt] of fronts) {
     const x0 = ox + cx;
     b.add(B(x0 - 70, 0, oz - 26, x0 + 70, 0.01, oz + KERB - 3), road); b.add(B(x0 - 70, 0, oz + KERB - 3, x0 + 70, 0.16, oz + KERB), kerb); b.add(B(x0 - 70, 0, oz + KERB, x0 + 70, 0.15, oz), walk);
     b.add(B(x0 - 70, 0, oz - 30, x0 + 70, 0.15, oz - 26), walk);
     // the far side of the street too (behind the camera in most shots)
-    for (let i = 0; i < 9; i++) { const w = 13 + 3 * rr(i + cx), hh = hgt * (0.7 + 0.5 * rr(i * 3 + cx)), xa = x0 - 58 + i * 14.5;
+    // each front meets the next exactly (fault 16: overlapping faces flickered into a see-through strip)
+    for (let i = 0; i < 9; i++) { const w = 14.5, hh = hgt * (0.7 + 0.5 * rr(i * 3 + cx)), xa = x0 - 58 + i * 14.5;
       const tex = rep(facadeTex(key + (i % 3), [wall, "#b8a890", "#7a5040", "#a89478", "#d4c8b0", "#8a6248"][(i + (cx / 400)) % 6 | 0], win, "#e8e0d0"), w / 9, hh / 9);
-      b.add(B(xa, 0, oz, xa + w - 0.4, hh, oz + 16), lam("clFac" + key + i, () => ({ map: tex })));
-      b.add(B(xa - 0.3, hh, oz - 0.6, xa + w - 0.1, hh + 0.7, oz + 16), M("clCornice", "#e6dccb"));
+      b.add(B(xa, 0, oz, xa + w, hh, oz + 16), lam("clFac" + key + i, () => ({ map: tex })));
+      b.add(B(xa, hh, oz - 0.6, xa + w, hh + 0.7, oz + 16), M("clCornice", "#e6dccb"));
       b.add(B(xa + 1, 0, oz - 0.05, xa + 3, 2.6, oz), M("clDoor", "#3a2a22")); }
     // lamp posts along the kerb
-    for (let i = 0; i < 6; i++) { const lx = x0 - 50 + i * 20; b.add(cyl(0.08, 0.1, 4.6, 8).translate(lx, 2.3, oz + KERB + 0.4), M("clPost", "#2a2e2a")); b.add(new THREE.SphereGeometry(0.28, 10, 8).translate(lx, 4.8, oz + KERB + 0.4), M("clLampG", "#f2ecd0")); }
+    for (let i = 0; i < 6; i++) { const lx = x0 - 50 + i * 20; lamps.add(cyl(0.08, 0.1, 4.6, 8).translate(lx, 2.3, oz + KERB + 0.4), M("clPost", "#2a2e2a")); lamps.add(new THREE.SphereGeometry(0.28, 10, 8).translate(lx, 4.8, oz + KERB + 0.4), M("clLampG", "#f2ecd0")); }
   }
   // the columned fronts: the Justice Department (dc) and the State Capitol (with a dome)
   for (const [cx, dome] of [[CITY.dc, false], [CITY.capitol, true]] as [number, boolean][]) {
@@ -63,7 +65,7 @@ export function buildCity(): CitySet {
       b.add(new THREE.SphereGeometry(10.5, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2).translate(x0, 26, oz + 16), st); b.add(cyl(1.4, 1.8, 5, 12).translate(x0, 38, oz + 16), st); }
     for (let k = 0; k < 8; k++) { const tx = x0 + (k < 4 ? -70 + k * 10 : 40 + (k - 4) * 10), g = bushGeo(3.2, k + 11, 7); g.translate(tx, 6, oz - 40 + 6 * rr(k)); b.add(g, M("clTree", "#4e7034")); b.add(cyl(0.35, 0.45, 5, 8).translate(tx, 2.5, oz - 40 + 6 * rr(k)), M("clBark", "#5a4632")); }
   }
-  b.build(G, true); noInk(G);
+  b.build(G, true); lamps.build(G, false); noInk(G);
   const s = sky([ox + 800, 0, oz]); G.add(s);
   return { group: G, sky: s };
 }

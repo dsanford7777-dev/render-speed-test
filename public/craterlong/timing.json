@@ -6938,9 +6938,9 @@
    "f1": 3138
   },
   {
-   "key": "kimsa",
+   "key": "kimar",
    "kind": "pill",
-   "text": "KIMBERLEY, SOUTH AFRICA",
+   "text": "KIMBERLEY, ARKANSAS",
    "f0": 3281,
    "f1": 3342
   },
@@ -7088,8 +7088,8 @@
    "key": "london",
    "kind": "pill",
    "text": "LONDON",
-   "f0": 6918,
-   "f1": 7024
+   "f0": 6911,
+   "f1": 6951
   },
   {
    "key": "oppen",
@@ -7132,6 +7132,34 @@
    "text": "1942",
    "f0": 7536,
    "f1": 7592
+  },
+  {
+   "key": "claim-destroy",
+   "kind": "pill",
+   "text": "VITT'S CLAIM",
+   "f0": 7764,
+   "f1": 7845
+  },
+  {
+   "key": "claim-hidden",
+   "kind": "pill",
+   "text": "VITT'S CLAIM",
+   "f0": 7845,
+   "f1": 7918
+  },
+  {
+   "key": "claim-waste",
+   "kind": "pill",
+   "text": "VITT'S CLAIM",
+   "f0": 7918,
+   "f1": 8011
+  },
+  {
+   "key": "claim-rich",
+   "kind": "pill",
+   "text": "VITT'S CLAIM",
+   "f0": 8011,
+   "f1": 8081
   },
   {
    "key": "daly",
