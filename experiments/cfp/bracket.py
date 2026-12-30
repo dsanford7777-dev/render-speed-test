@@ -82,6 +82,8 @@ bowls added and with the names shown (see dominant.py and README-dominant.md).
 "takeover" (folder takeover-2026): the AI takeover, every model against every model (see ../takeover.py and README-takeover.md).
 "qbtiers" (folder qb-26): sort 26 quarterbacks into tiers, then again when championships do not count (see qbtiers.py and
 README-qbtiers.md).
+"qbu" (folder qbu-6): rank six schools by their quarterbacks, with transfers under their last and then their first college (see
+qbu.py and README-qbu.md).
 "greatcoach" (folder coaches-16): rank 16 college football coaches, then again with what each one inherited, then pick one for
 a single game (see greatcoach.py and README-greatcoach.md).
 "heisrob" (folder heisman-robbed): vote again in eight Heisman races, before and after the bowl games (see heisrob.py and
@@ -606,6 +608,10 @@ def main():
         sys.path.insert(0, HERE)
         import qbtiers
         return qbtiers.run(a, sys.modules[__name__])
+    if a.format == "qbu":
+        sys.path.insert(0, HERE)
+        import qbu
+        return qbu.run(a, sys.modules[__name__])
     if a.format == "offer":
         sys.path.insert(0, HERE)
         import offer
