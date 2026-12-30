@@ -94,7 +94,7 @@ export class CityWorld {
     if (lit) LAMP.color.setRGB(2.4, 2.0, 1.2); else LAMP.color.set("#fff6dc"); { const u = 0.5 + 0.5 * Math.sin(t * 5), k = lit ? 1.7 : 0.35; COPR.color.setRGB(0.7 + k * u, 0.05, 0.06); COPB.color.setRGB(0.05, 0.14, 0.8 + k * (1 - u)); }
     for (const gs of Object.values(S.places)) for (const g of gs) g.visible = false;
     st.seats.forEach(([a, s], k) => { S.areas[a].group.rotation.y = turn(k); const g = S.places[s].find((x) => !x.visible); if (g) { g.visible = true; g.rotation.y = turn(k); } });
-    S.board.group.visible = !!st.board; S.board.mat.color.setScalar(light === "storm" ? 1.9 : light === "night" ? 2.1 : 1);
+    S.board.group.visible = !!st.board; S.board.mat.color.setScalar(light === "storm" ? 1.9 : light === "night" ? 2.9 : 1);
     if (st.board) { const bd = st.board; S.board.group.position.set(bd.x, 0.05, bd.z); S.board.group.rotation.y = bd.ry ?? 0; S.board.group.scale.setScalar(bd.s ?? 1); if (this.faceKey !== bd.b.key) { this.faceKey = bd.b.key; S.board.mat.map = bd.b.tex(); S.board.mat.needsUpdate = true; } }
     S.piles.group.visible = !!st.piles; if (st.piles) S.piles.set(st.piles);
     S.cell.group.visible = !!st.cell; S.cell.sign.visible = st.cell === "sign";

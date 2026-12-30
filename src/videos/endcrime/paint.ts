@@ -55,13 +55,13 @@ export const duo = (key: string, title: string, rows: [AI, number, number][], n:
 export const chart = (key: string, title: string, ys: [number, number][], n: number, o: { real?: boolean; mark?: number; graded?: boolean } = {}): Board => { const real = o.real !== false; return { key: `c_${key}_${n}_${real}_${o.mark ?? 0}`, tex: () => ctex(`ecChart_${key}_${n}_${real}_${o.mark ?? 0}`, 1200, 800, (g) => { head(g, title, INK);
   const pts: [number, number][] = [START, ...ys], X = (t: number) => 120 + t * 41, Y = (v: number) => 700 - (v / 14000) * 510;
   if (o.graded) { g.fillStyle = "#ffe9a0"; g.fillRect(X(15.5), 176, X(20.5) - X(15.5), 524); txt(g, "GRADED", X(18), 200, 40, 200, "#8a6a10"); }
-  g.strokeStyle = "#cfc3a0"; g.lineWidth = 4; for (const v of [0, 5000, 10000]) { g.beginPath(); g.moveTo(X(0), Y(v)); g.lineTo(X(20.5), Y(v)); g.stroke(); txt(g, v ? `${v / 1000}K` : "0", 66, Y(v), 40, 90, "#6a6048"); }
-  for (const t of [1, 5, 10, 15, 20]) txt(g, String(t), X(t), 740, 42, 80, "#6a6048"); txt(g, "YEAR", 66, 740, 32, 90, "#6a6048");
+  g.strokeStyle = "#cfc3a0"; g.lineWidth = 4; for (const v of [0, 5000, 10000]) { g.beginPath(); g.moveTo(X(0), Y(v)); g.lineTo(X(20.5), Y(v)); g.stroke(); txt(g, v ? `${v / 1000}K` : "0", 62, Y(v), 46, 100, "#6a6048"); }
+  for (const t of [1, 5, 10, 15, 20]) txt(g, String(t), X(t), 752, 50, 80, "#6a6048"); txt(g, "YEAR", 66, 752, 36, 90, "#6a6048");
   if (o.mark) { g.setLineDash([14, 12]); g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.moveTo(X(o.mark), 176); g.lineTo(X(o.mark), 700); g.stroke(); g.setLineDash([]); }
   const line = (k: 0 | 1, col: string, nm: string, dy: number) => { g.strokeStyle = col; g.lineWidth = 15; g.lineJoin = "round"; g.lineCap = "round"; g.beginPath(); for (let t = 0; t <= n; t++) (t ? g.lineTo : g.moveTo).call(g, X(t), Y(pts[t][k])); if (!n) g.lineTo(X(0) + 0.1, Y(pts[0][k])); g.stroke();
-    g.fillStyle = col; g.beginPath(); g.arc(X(n), Y(pts[n][k]), 17, 0, 6.3); g.fill(); g.textAlign = "left"; txt(g, num(pts[n][k]), Math.min(X(n) + 26, 1000), Y(pts[n][k]) + dy, 62, 180, col, "left"); void nm; };
+    g.fillStyle = col; g.beginPath(); g.arc(X(n), Y(pts[n][k]), 17, 0, 6.3); g.fill(); g.textAlign = "left"; if (o.mark && n < o.mark) txt(g, num(pts[n][k]), X(n) - 20, Y(pts[n][k]) + 44, 62, 180, col, "right"); else txt(g, num(pts[n][k]), Math.min(X(n) + 26, 1000), Y(pts[n][k]) + (Y(pts[n][k]) < 260 ? 12 : dy), 62, 180, col, "left"); void nm; };
   if (real) line(1, REAL_COL, "REAL", -44); line(0, PAPER_COL, "POLICE", n && Y(pts[n][0]) - Y(pts[n][1]) < 78 ? 34 : -44);
-  g.fillStyle = PAPER_COL; g.fillRect(130, 758, 30, 26); txt(g, "POLICE", 170, 772, 30, 150, INK, "left"); if (real) { g.fillStyle = REAL_COL; g.fillRect(330, 758, 30, 26); txt(g, "REAL", 370, 772, 30, 150, INK, "left"); } }) }; };
+  g.fillStyle = PAPER_COL; g.fillRect(150, 180, 40, 40); txt(g, "POLICE", 204, 202, 46, 220, INK, "left"); if (real) { g.fillStyle = REAL_COL; g.fillRect(430, 180, 40, 40); txt(g, "REAL", 484, 202, 46, 200, INK, "left"); } }) }; };
 
 // ---------------- the city ----------------
 export const asphaltTex = () => ctex("ecAsphalt", 512, 512, (g, r) => { g.fillStyle = "#4d4e57"; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 700; i++) { g.fillStyle = r() > 0.5 ? "#565761" : "#44454d"; g.fillRect(r() * 512, r() * 512, 3 + r() * 6, 2 + r() * 4); } });

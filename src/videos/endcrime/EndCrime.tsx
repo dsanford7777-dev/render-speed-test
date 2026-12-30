@@ -24,7 +24,7 @@ export const EndCrime: React.FC = () => {
       <View3D story={STORY} feed={feed} f={f} />
       {bare ? null : <Overlays items={ITEMS} />}
       {bare ? null : <ShortCaptions words={words()} fps={FPS} mute={CAPTION_MUTE} top={78} maxWidth={1400} />}
-      {bare ? null : <SubscribeTag total={TOTAL} len={96} name="AIRunsEverything" badge="AI" line="real AIs, real experiments" outfit={CLAUDE.o} seed={CLAUDE.seed} />}
+      {bare ? null : <SubscribeTag total={TOTAL} len={96} gap={115} name="AIRunsEverything" badge="AI" line="real AIs, real experiments" outfit={CLAUDE.o} seed={CLAUDE.seed} />}
       {voice ? <Audio src={staticFile("endcrime/voice.mp3")} /> : null}
     </AbsoluteFill>
   );
