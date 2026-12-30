@@ -150,3 +150,15 @@ export const cartoonTex = () => ctex("bmCartoon", 256, 320, (g) => {
   g.beginPath(); g.arc(128, 214, 20, 0, 6.3); g.stroke(); g.beginPath(); g.arc(128, 218, 10, 0.3, 2.8); g.stroke();
   g.beginPath(); g.moveTo(128, 234); g.lineTo(128, 278); g.moveTo(128, 248); g.lineTo(104, 228); g.moveTo(128, 248); g.lineTo(156, 236); g.moveTo(128, 278); g.lineTo(112, 296); g.moveTo(128, 278); g.lineTo(144, 296); g.stroke();
 });
+
+/** a torn piece of the bomber's bare aluminium skin being carried off: jagged ends, rows of rivets, one bent rib */
+export const salvageTex = () => ctex("bmSalvage", 512, 192, (g, r) => {
+  g.clearRect(0, 0, 512, 192);
+  const pts: [number, number][] = [[10, 62], [70, 30], [130, 44], [250, 14], [390, 26], [430, 8], [500, 54], [470, 86], [504, 128], [420, 178], [300, 160], [180, 180], [60, 162], [24, 130], [48, 108]];
+  g.beginPath(); pts.forEach(([x, y]) => g.lineTo(x, y)); g.closePath();
+  const gr = g.createLinearGradient(0, 0, 512, 192); gr.addColorStop(0, "#aab2bc"); gr.addColorStop(0.45, "#e4e9ee"); gr.addColorStop(1, "#8c949e"); g.fillStyle = gr; g.fill();
+  g.lineJoin = "round"; g.lineWidth = 9; g.strokeStyle = INK; g.stroke();
+  g.lineWidth = 5; g.strokeStyle = "#6a727c"; for (const x of [150, 340]) { g.beginPath(); g.moveTo(x, 44); g.lineTo(x + 14, 160); g.stroke(); }
+  g.beginPath(); g.moveTo(52, 100); g.lineTo(466, 92); g.stroke();
+  g.fillStyle = "#4a525c"; for (let x = 70; x <= 450; x += 34) for (const y of [56, 116, 146]) { g.beginPath(); g.arc(x + 4 * r(), y - x * 0.02, 5, 0, 6.3); g.fill(); }
+});

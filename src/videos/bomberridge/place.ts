@@ -74,3 +74,7 @@ export const SKY_SUN: V3 = [-0.6, 0.18, 0.78];
 // ---- long-form extras ----
 /** the plank bridge washed out by a flooded creek (Vaughn Miller's wedding), on the peak set's meadow, away from the lake */
 export const BRIDGE: V3 = [-90, 0, -70];
+/** the swollen creek under it runs along z: its surface height and half-width at z (above the meadow's highest roll) */
+export const CREEK_Y = 0.66, creekHW = (z: number) => 4.2 + 0.5 * Math.sin(z * 0.21) + 0.3 * Math.sin(z * 0.53 + 1);
+/** where the plaque stands in its own two shots: the lake's near shore, so the water lies behind it */
+export const PLAQUE_SHORE: V3 = [-14, 0, -54];

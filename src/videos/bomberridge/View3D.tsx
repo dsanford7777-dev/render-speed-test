@@ -20,7 +20,7 @@ const sat = (k: number) => GRADES.day.sat.map((x) => x * k) as [number, number, 
 const GR: Record<string, GradeParams> = {
   alpine: { ...GRADES.day, sat: sat(1.0), vig: [0.3, 0.36] }, search: { ...GRADES.day, sat: sat(0.96), vig: [0.3, 0.36] }, winter: { ...GRADES.day, sat: sat(0.85), vig: [0.32, 0.34] },
   night: { ...GRADES.day, sat: sat(0.95), vig: [0.46, 0.3] }, today: { ...GRADES.day, sat: sat(1.0), vig: [0.28, 0.36] }, afternoon: { ...GRADES.day, sat: sat(0.98), vig: [0.3, 0.36] },
-  dusk: { ...GRADES.golden, vig: [0.38, 0.32] }, skydusk: { ...GRADES.golden, vig: [0.34, 0.34] }, skynight: { ...GRADES.day, sat: sat(0.95), vig: [0.46, 0.3] },
+  dawn: { ...GRADES.golden, vig: [0.34, 0.34] }, dusk: { ...GRADES.golden, vig: [0.38, 0.32] }, skydusk: { ...GRADES.golden, vig: [0.34, 0.34] }, skynight: { ...GRADES.day, sat: sat(0.95), vig: [0.46, 0.3] },
   cockpit: { ...GRADES.day, sat: sat(0.9), vig: [0.5, 0.24] }, radio: { ...GRADES.day, sat: sat(0.95), vig: [0.46, 0.26] }, ops: { ...GRADES.day, sat: sat(0.94), vig: [0.36, 0.3] },
   parlour: { ...GRADES.day, sat: sat(0.94), vig: [0.4, 0.28] }, museum: { ...GRADES.day, sat: sat(0.96), vig: [0.32, 0.32] } };
 const QA = !!(getInputProps() as { qa?: boolean }).qa;
