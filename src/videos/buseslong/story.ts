@@ -556,10 +556,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   dawn: (s, f) => { const tt = t(f - s.a), bx = -12 + 4 * tt;
     return { light: "dawn", dof: 0, focus: Rd(bx + 2, 1.9, RZ), shadowR: 50, buses: [bus(0, bx, "yellow")],
       cam: { pos: Rd(bx + 17.5, 1.3, 2.0), look: Rd(bx + 1.2, 1.9, RZ), fov: 26, roll: 0.03 - 0.04 * smooth(tt / 1.8) }, subjects: [["the bus", Rd(bx + 2.45, 2.2, RZ - 1.2), 0.3]] }; },
-  // ...and late afternoon.: the same low light, the bus going away from us
-  dusk: (s, f) => { const tt = t(f - s.a), bx = 4 + 3.5 * tt;
-    return { light: "dawn", dof: 0, focus: Rd(bx, 1.9, RZ), shadowR: 50, buses: [bus(0, bx, "yellow")],
-      cam: { pos: Rd(bx - 12, 1.6, 1.2), look: Rd(bx - 1, 1.9, RZ), fov: 28, roll: -0.03 + 0.04 * smooth(tt / 1.8) }, subjects: [["the bus", Rd(bx - 2.0, 2.2, RZ - 1.2), 0.3]] }; },
+  // ...and late afternoon.: the same low light, the bus passing the other way, seen from its front quarter (its sign seen from the front)
+  dusk: (s, f) => { const tt = t(f - s.a), bx = 4 - 3.5 * tt;
+    return { light: "dawn", dof: 0, focus: Rd(bx, 1.9, RZ), shadowR: 50, buses: [bus(0, bx, "yellow", PI)],
+      cam: { pos: Rd(bx - 9.5, 1.4, RZ - 7.5), look: Rd(bx - 0.6, 1.9, RZ), fov: 32, roll: -0.03 + 0.04 * smooth(tt / 1.8) }, subjects: [["the bus", Rd(bx - 2.0, 2.2, RZ - 1.2), 0.3]] }; },
   // The winner was a yellow...: Cyr's hand on the picked strip, the black frame round it
   winner: (s, f) => { const x = stripAt(PICK)[0], c = Rm(x + 0.42, 0, 3.55), hand = add(SP(PICK), 0.1, -0.25, -0.03);
     return { light: "strips", dof: 0.3, focus: SP(PICK), key: KEYL, ring: true, people: [P("cyr", c, "smile", -1, { hw: [hand] })],
@@ -694,12 +694,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     cam: mv(s, f, { pos: Rm(0.6, 1.6, -1.4), look: Rm(0.3, 1.6, 3.9), fov: 32, roll: 0.03 }, { pos: Rm(0.8, 1.65, -0.6), look: Rm(0.5, 1.65, 3.9), fov: 32, roll: -0.02 }), subjects: [["the picked strip", SP(PICK), 0.05]] }),
   // ...in one room, in 1939.: the conference room, everyone round the table
   oneroom2: (s, f) => ({ light: "college", dof: 0.2, focus: Rm(0.2, 1.3, CHAIR_Z), key: KEYL, people: [...TABLE_CAST("smile"), P("cyr", Rm(0.2, 0, 1.15), "smile", 0)],
-    cam: mv(s, f, { pos: Rm(2.2, 1.9, -3.6), look: Rm(0.2, 1.15, 2.4), fov: 34, roll: -0.03 }, { pos: Rm(1.8, 1.85, -3.0), look: Rm(0.2, 1.15, 2.4), fov: 34, roll: 0.02 }),
+    cam: mv(s, f, { pos: Rm(0.55, 2.0, -3.6), look: Rm(0.2, 1.15, 2.4), fov: 34, roll: -0.03 }, { pos: Rm(0.25, 1.95, -3.0), look: Rm(0.2, 1.15, 2.4), fov: 34, roll: 0.02 }),
     subjects: [["Cyr", head(Rm(0.2, 0, 1.15)), 0.25]] }),
   // 50 years later, in 1989, Frank Cyr went back to Teachers College...: the old Cyr in the conference room, the table laid
   lunch: (s, f) => { const c = Rm(0.2, 0, 1.15);
     return { light: "college", dof: 0.3, focus: head(c), key: KEYL, people: [P("cyrold", c, "smile", 0), sitAt("off3", -0.6, "smile", 1), sitAt("man", 1.0, "smile", -1)],
-      cam: mv(s, f, { pos: Rm(1.2, 1.6, -2.6), look: Rm(0.3, 1.35, 1.8), fov: 32, roll: 0.03 }, { pos: Rm(0.9, 1.6, -2.0), look: Rm(0.3, 1.35, 1.8), fov: 32, roll: -0.02 }),
+      cam: mv(s, f, { pos: Rm(0.45, 1.7, -2.6), look: Rm(0.2, 1.3, 1.8), fov: 32, roll: 0.03 }, { pos: Rm(0.2, 1.7, -2.0), look: Rm(0.2, 1.3, 1.8), fov: 32, roll: -0.02 }),
       subjects: [["Cyr", head(c), 0.25]] }; },
   // ...for a lunch marking 50 years since the conference.: the old Cyr, close, smiling
   lunch2: (s, f) => { const c = Rm(0.2, 0, 1.15);
