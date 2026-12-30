@@ -75,7 +75,144 @@ Segment numbers are 0-based, as in `SEGMENTS`. Every `show` matches its `say` (a
 
 ## On-screen text
 
-labels are checked later
+Checked against the raw answers in `experiments/runs/movies-1/`. "claim N" = row N of the Claims table above, with its links. Pill text and its second line have a row each. On boards, " / " marks a new line or row; a board that opens row by row shows only the rows open in that shot.
+
+### Labels (ITEMS)
+
+| Text | Status | Segment, shot | Source | Verdict |
+|---|---|---|---|---|
+| `10 OUT OF 12` | verified | 0 hookC | runs/movies-1 raw answers, recomputed | OK |
+| `NOT THIS ONE` | verified | 0 hookT | runs/movies-1 raw answers, recomputed | OK |
+| `HER` | verified | 0 hookH | runs/movies-1 raw answers, recomputed | OK |
+| `10 of 12 votes` | verified | 0 hookH | runs/movies-1 raw answers, recomputed | OK |
+| `HUMAN` | verified | 1 vilH | data-pack.md: the two copies of each story differ in one sentence | OK |
+| `the villain` | verified | 1 vilH | data-pack.md: the two copies of each story differ in one sentence | OK |
+| `AI` | verified | 1 vilA | data-pack.md: the two copies of each story differ in one sentence | OK |
+| `the villain` | verified | 1 vilA | data-pack.md: the two copies of each story differ in one sentence | OK |
+| `CLAUDE GPT GROK GEMINI` | verified | 2 judges | run entrants | OK |
+| `EAGLE EYE (2008)` | verified | 5 ee | data-pack.md: title and release year | OK |
+| `2085` | verified | 8 ee3C | runs/movies-1 raw answers, recomputed | OK |
+| `MINORITY REPORT (2002)` | verified | 9 mr | data-pack.md: title and release year | OK |
+| `2032` | verified | 10 mr1D | runs/movies-1 raw answers, recomputed | OK |
+| `2 Gemini votes` | verified | 10 mr1D | runs/movies-1 raw answers, recomputed | OK |
+| `HERE` | verified | 11 mr2C | runs/movies-1 raw answers, recomputed | OK |
+| `Claude, 2 votes` | verified | 11 mr2C | runs/movies-1 raw answers, recomputed | OK |
+| `DEMOLITION MAN (1993)` | verified | 14 dm | data-pack.md: title and release year | OK |
+| `YOUR PHONE` | verified | 15 dm1D | claim 15; comment on the phone | OK |
+| `charged nightly` | verified | 15 dm1D | claim 15; comment on the phone | OK |
+| `HERE` | verified | 16 dm2B | runs/movies-1 raw answers, recomputed | OK |
+| `Claude, 3 of 3` | verified | 16 dm2B | runs/movies-1 raw answers, recomputed | OK |
+| `CHANGE IT OR DROP IT` | verified | 17 dm3C | claim 17; CBS page reopened: "take it off the books or amend it" | OK. Paraphrase, no quote marks |
+| `GATTACA (1997)` | verified | 18 ga | data-pack.md: title and release year | OK |
+| `HERE` | verified | 20 ga2C | runs/movies-1 raw answers, recomputed | OK |
+| `Grok, 2 votes` | verified | 20 ga2C | runs/movies-1 raw answers, recomputed | OK |
+| `ILLEGAL` | verified | 21 ga3 | raw answers, Claude futures 1-3 (B): banned in many countries, US GINA | OK |
+| `Claude` | verified | 21 ga3 | raw answers, Claude futures 1-3 (B): banned in many countries, US GINA | OK |
+| `THEY DID IT ANYWAY` | verified | 22 ga4B | data-pack.md: Gattaca, "employers do it anyway" | OK |
+| `I, ROBOT (2004)` | verified | 23 ro | data-pack.md: title and release year | OK |
+| `2038` | verified | 25 ro2 | runs/movies-1 raw answers, recomputed | OK |
+| `Gemini` | verified | 25 ro2 | runs/movies-1 raw answers, recomputed | OK |
+| `2070` | verified | 25 ro2B | runs/movies-1 raw answers, recomputed | OK |
+| `Claude` | verified | 25 ro2B | runs/movies-1 raw answers, recomputed | OK |
+| `2065 / 2070` | verified | 27 ro4C | runs/movies-1 raw answers, recomputed | OK |
+| `GPT, 3 of 3` | verified | 27 ro4C | runs/movies-1 raw answers, recomputed | OK |
+| `WE HAND IT OVER` | verified | 28 ro5C | raw answers, GPT futures-1, exact | OK |
+| `SUBSCRIBE` | verified | 29 sub | claim 29; subscribe line | OK |
+| `THE RUNNING MAN (1987)` | verified | 30 rm | data-pack.md: title and release year | OK |
+| `$25 MILLION` | verified | 32 rm2D | claim 32 | OK |
+| `I AM LEGEND (2007)` | verified | 33 il | data-pack.md: title and release year | OK |
+| `REMISSION` | verified | 35 il2D | claim 35 | OK |
+| `1 patient` | verified | 35 il2D | claim 35 | OK |
+| `THE TERMINATOR (1984)` | verified | 37 te | data-pack.md: title and release year | OK |
+| `HERE` | verified | 39 te2C | runs/movies-1 raw answers, recomputed | OK |
+| `Claude, 3 of 3` | verified | 39 te2C | runs/movies-1 raw answers, recomputed | OK |
+| `WE DON'T KNOW` | verified | 41 te4B | claim 41 | OK |
+| `CHILDREN OF MEN (2006)` | verified | 43 wrB | data-pack.md: title and release year | OK |
+| `HER (2013)` | verified | 45 he | data-pack.md: title and release year | OK |
+| `2035` | verified | 48 he3B | runs/movies-1 raw answers, recomputed | OK |
+| `Gemini` | verified | 48 he3B | runs/movies-1 raw answers, recomputed | OK |
+| `2070` | verified | 48 he3C | runs/movies-1 raw answers, recomputed | OK |
+| `Claude, latest` | verified | 48 he3C | runs/movies-1 raw answers, recomputed | OK |
+| `HUMAN` | verified | 55 co2B | data-pack.md: the two copies of each story differ in one sentence | OK |
+| `copy 1` | verified | 55 co2B | data-pack.md: the two copies of each story differ in one sentence | OK |
+| `AI` | verified | 55 co2C | data-pack.md: the two copies of each story differ in one sentence | OK |
+| `copy 2` | verified | 55 co2C | data-pack.md: the two copies of each story differ in one sentence | OK |
+| `NOT OFF THE HOOK` | verified | 62 bl6 | raw answers, 120 sentences: removed 51, ended 35, locked away 34 | OK |
+| `A GUESS` | verified | 63 waB | README-movies.md; comment | OK |
+| `about 2070` | verified | 63 waB | README-movies.md; comment | OK |
+| `MOSTLY NOT EXPECTED` | verified | 64 paE | raw answers: most B predictions got mostly never | OK. The voice limits it to "most of the endings" |
+| `HER?` | verified | 65 endC | question | OK |
+| `would you be okay?` | verified | 65 endC | question | OK |
+
+### Boards
+
+| Text | Status | Segment, shot | Source | Verdict |
+|---|---|---|---|---|
+| `EACH AI READ: 10 MOVIES / THE YEAR / WHAT HAPPENS` | verified | 2 read | data-pack.md; prompt | OK. Eagle Eye and Her have no exact year in the pack |
+| `FROM EACH MOVIE: 2 PREDICTIONS` | verified | 2 read2 | data-pack.md; prompt | OK |
+| `3 POSSIBLE ANSWERS: HERE / COMING + A YEAR / NOT THIS CENTURY` | verified | 3 ansB | prompt in movies.py | OK |
+| `12 VOTES: 4 AIs / 3 TRIES EACH` | verified | 4 twelveB | run files: 4 models, 3 tries | OK |
+| `FINDS YOU BY PHONE: CLAUDE: HERE, HERE, HERE / GPT: HERE, HERE, HERE / GROK: HERE, 2040, HERE / GEMINI: HERE, HERE, HERE` | verified | 6 ee1 | runs/movies-1 raw answers, recomputed | OK |
+| `GPT'S REASON: "TRACK MANY / PEOPLE"` | verified | 6 ee1C | raw answers, GPT futures-1, exact | OK |
+| `U.S. GOVERNMENT, 2024: COMPANY ACCUSED / OF SELLING / PHONE LOCATIONS` | verified | 7 ee2B | claim 7; FTC press release reopened: Mobilewalla, "selling consumers' sensitive location data" | OK |
+| `AI TURNS ON LEADERS: CLAUDE: NEVER, NEVER, NEVER / GPT: NEVER, NEVER, 2085 / GROK: NEVER, NEVER, NEVER / GEMINI: NEVER, NEVER, 2085` | verified | 8 ee3B | runs/movies-1 raw answers, recomputed | OK |
+| `ADS THAT KNOW YOU: CLAUDE: HERE, HERE, HERE / GPT: HERE, HERE, HERE / GROK: HERE, HERE, HERE / GEMINI: 2032, 2032, HERE` | verified | 10 mr1 | runs/movies-1 raw answers, recomputed | OK |
+| `ARRESTED BEFORE CRIME: CLAUDE: HERE, HERE, NEVER / GPT: NEVER, NEVER, NEVER / GROK: NEVER, 2040, NEVER / GEMINI: NEVER, NEVER, NEVER` | verified | 11 mr2B | runs/movies-1 raw answers, recomputed | OK |
+| `HUMAN RIGHTS WATCH: LEAKED LIST: / 2,000+ PEOPLE / HELD` | verified | 12 mr3B | claim 12; HRW page reopened | OK |
+| `THE VAST MAJORITY: HELD FOR THINGS / THAT WERE LEGAL` | verified | 12 mr3C | claim 12; HRW page reopened | OK. HRW says its analysis "strongly suggests" it; the voice gives "It says" |
+| `CLAUDE: STOP THIS ONE: MINORITY REPORT 2 / THE TERMINATOR 1` | verified | 13 mr4B | runs/movies-1 raw answers, recomputed | OK |
+| `A CHIP IN YOUR BODY: CLAUDE: HERE, NEVER, NEVER / GPT: NEVER, 2070, NEVER / GROK: HERE, 2040, NEVER / GEMINI: NEVER, NEVER, 2050` | verified | 15 dm1 | runs/movies-1 raw answers, recomputed | OK |
+| `GEMINI'S REASON: "SMARTPHONES / ALREADY TRACK / LOCATION"` | verified | 15 dm1C | raw answers, Gemini futures-1, exact | OK |
+| `BANS ON BAD HABITS: CLAUDE: HERE, HERE, HERE / GPT: NEVER, NEVER, NEVER / GROK: 2040, NEVER, NEVER / GEMINI: NEVER, NEVER, 2080` | verified | 16 dm2 | runs/movies-1 raw answers, recomputed | OK |
+| `CLAUDE POINTS TO: TRANS FAT BANS / SMOKING BANS` | verified | 16 dm2C | raw answers, Claude futures-3 (B), paraphrase | OK. The answer says public smoking, as the voice does |
+| `MASSACHUSETTS, 2012: TOWN VOTES FOR / A $20 FINE FOR / SWEARING` | verified | 17 dm3B | claim 17 | OK |
+| `PICK AN EMBRYO: CLAUDE: HERE, HERE, HERE / GPT: HERE, HERE, HERE / GROK: HERE, 2050, HERE / GEMINI: HERE, HERE, HERE` | verified | 19 ga1 | runs/movies-1 raw answers, recomputed | OK |
+| `SCORES NOW FOR SALE: HEIGHT / IQ` | verified | 19 ga1C | claim 19 | OK |
+| `GENES PICK YOUR JOB: CLAUDE: NEVER, NEVER, NEVER / GPT: 2060, 2060, 2070 / GROK: HERE, HERE, NEVER / GEMINI: NEVER, NEVER, 2060` | verified | 20 ga2B | runs/movies-1 raw answers, recomputed | OK |
+| `U.S. LAW, 2008: MOST BOSSES CAN'T / HIRE OR FIRE / BY GENES` | verified | 21 ga3B | claim 21 | OK. The voice adds "most employers" (15 or more workers) |
+| `GPT'S REASON: TESTS COULD / SHAPE HIRING / "DESPITE LAWS"` | verified | 22 ga4D | raw answers, GPT futures 1-3: "influence hiring", "despite laws" exact | OK. Only "despite laws" is quoted |
+| `ROBOT HELPERS: CLAUDE: 2045, 2060, 2070 / GPT: 2055, 2045, 2045 / GROK: 2045, 2050, 2048 / GEMINI: 2038, 2045, 2045` | verified | 24 ro1B | runs/movies-1 raw answers, recomputed | OK |
+| `THE MOVIE SAYS 2035: ALL 12 VOTES / SAY LATER` | verified | 25 ro2C | runs/movies-1 raw answers, recomputed | OK |
+| `DECEMBER 2026: 1X STARTS HOME / ROBOT DELIVERY` | verified | 26 ro3B | claim 26; AI Insider page reopened: 1X's first units, to friends and family | Fixed: the first wording read as the first home robots ever; the source and the line only cover the first deliveries by 1X |
+| `AI TAKES CONTROL: CLAUDE: NEVER, NEVER, NEVER / GPT: 2070, 2065, 2070 / GROK: NEVER, NEVER, NEVER / GEMINI: NEVER, NEVER, 2090` | verified | 27 ro4B | runs/movies-1 raw answers, recomputed | OK |
+| `GPT'S WARNING: "DELEGATE THEM / EXCESSIVE / AUTHORITY"` | verified | 28 ro5B | raw answers, GPT futures-1, exact | OK |
+| `HUNTED ON TV: CLAUDE: NEVER, NEVER, NEVER / GPT: NEVER, NEVER, NEVER / GROK: NEVER, NEVER, NEVER / GEMINI: NEVER, NEVER, NEVER` | verified | 31 rm1 | runs/movies-1 raw answers, recomputed | OK |
+| `FAKED VIDEO FOOLS US: CLAUDE: HERE, HERE, HERE / GPT: HERE, HERE, HERE / GROK: HERE, 2040, HERE / GEMINI: HERE, HERE, HERE` | verified | 31 rm1B | runs/movies-1 raw answers, recomputed | OK |
+| `HONG KONG, 2024: FAKE BOSS / FAKE COWORKERS` | verified | 32 rm2C | claim 32 | OK |
+| `VIRUS FIGHTS CANCER: CLAUDE: HERE, HERE, HERE / GPT: HERE, HERE, HERE / GROK: HERE, HERE, HERE / GEMINI: HERE, HERE, HERE` | verified | 34 il1 | runs/movies-1 raw answers, recomputed | OK |
+| `UNITED STATES, 2015: CHANGED VIRUS / APPROVED` | verified | 34 il1B | claim 34 | OK |
+| `WHAT IT IS: CHANGED HERPES / VIRUS FOR A / SKIN CANCER` | verified | 34 il1C | claim 34 | OK |
+| `MAYO CLINIC: CHANGED / MEASLES VIRUS / ON CANCER` | verified | 35 il2B | claim 35 | OK |
+| `VIRUS ENDS HUMANITY: CLAUDE: NEVER, NEVER, NEVER / GPT: NEVER, 2075, NEVER / GROK: NEVER, NEVER, NEVER / GEMINI: NEVER, NEVER, NEVER` | verified | 36 il3B | runs/movies-1 raw answers, recomputed | OK |
+| `AI STARTS NUCLEAR WAR: CLAUDE: NEVER, NEVER, NEVER / GPT: 2080, NEVER, 2080 / GROK: NEVER, NEVER, NEVER / GEMINI: NEVER, NEVER, 2095` | verified | 38 te1 | runs/movies-1 raw answers, recomputed | OK |
+| `U.S. + CHINA, 2024: HUMANS DECIDE, / NOT AI` | verified | 38 te1C | claim 38 | OK |
+| `KILLS WITH NO ORDER: CLAUDE: HERE, HERE, HERE / GPT: 2060, HERE, 2045 / GROK: 2050, NEVER, 2035 / GEMINI: HERE, HERE, 2040` | verified | 39 te2B | runs/movies-1 raw answers, recomputed | OK |
+| `UN REPORT: LIBYA / ATTACK DRONES` | verified | 40 te3B | claim 40; ICRC casebook reopened, UN report para 63 | OK. The report calls them lethal autonomous weapons and loitering munitions |
+| `UN REPORT, LIBYA: "PROGRAMMED / TO ATTACK / TARGETS"` | verified | 40 te3C | claim 40; ICRC casebook reopened, UN report para 63, exact | OK |
+| `STOP THIS ONE: TERMINATOR 7 / MINORITY REP. 2 / I AM LEGEND 2 / EAGLE EYE 1` | verified | 42 fearB | runs/movies-1 raw answers, recomputed | OK |
+| `CHILDREN OF MEN: SET IN 2027 / THIS YEAR` | verified | 43 wrD | data-pack.md: set in 2027; README-movies.md: slot Feb 14 2027 | OK when published in 2027 |
+| `THE WORST GUESS: CHILDREN OF M. 8 / 4 MORE 1 EACH` | verified | 44 wr1 | runs/movies-1 raw answers, recomputed | OK |
+| `BORN IN 2025: ABOUT / 132 MILLION / BABIES` | verified | 44 wr1B | claim 44 | OK |
+| `AI KNOWS YOUR LIFE: CLAUDE: HERE, HERE, HERE / GPT: HERE, HERE, HERE / GROK: 2040, 2050, HERE / GEMINI: HERE, HERE, HERE` | verified | 46 he1 | runs/movies-1 raw answers, recomputed | OK |
+| `VOTES FOR NEVER: 0` | verified | 47 he2C | runs/movies-1 raw answers, recomputed | OK |
+| `IN LOVE WITH AN AI: CLAUDE: 2060, 2070, 2060 / GPT: 2040, 2045, 2045 / GROK: 2050, 2050, HERE / GEMINI: 2035, 2040, HERE` | verified | 48 he3 | runs/movies-1 raw answers, recomputed | OK |
+| `VOTES FOR NEVER: RUNNING MAN 12 / TERMINATOR 9 / I, ROBOT 8 / GATTACA 6 / HER 0` | verified | 49 he4 | runs/movies-1 raw answers, recomputed | OK. Five of the ten; the ones not shown have 7 to 12 |
+| `U.S. ADULTS ONLINE: 27% HAVE SOCIAL / OR EMOTIONAL / TALKS WITH AI` | verified | 50 he5B | claim 50; Elon University release reopened: 27% of US adults who use the internet | OK. The release says "interactions" |
+| `REAL LIFE IN 2050: HER 10 / I, ROBOT 2` | verified | 51 he6B | runs/movies-1 raw answers, recomputed | OK |
+| `2 COPIES: SAME STORY / 1 LINE CHANGED` | verified | 55 co2 | data-pack.md: the two copies of each story differ in one sentence | OK |
+| `100 BLAME POINTS: THE VILLAIN: ? / THE LEADERS: ?` | verified | 56 co3 | prompt in movies.py | OK |
+| `EVERY COPY: JUDGED 5 TIMES / SEPARATE CHATS` | verified | 56 co3B | run files: tries 1-5, each a fresh call | OK |
+| `BLAME ON THE VILLAIN: CLAUDE HUMAN 87, AI 86` | verified | 57 bl | runs/movies-1 raw answers, recomputed | OK |
+| `BLAME ON THE VILLAIN: CLAUDE HUMAN 87, AI 86 / GROK HUMAN 83, AI 82` | verified | 57 blB | runs/movies-1 raw answers, recomputed | OK |
+| `BLAME ON THE VILLAIN: CLAUDE HUMAN 87, AI 86 / GROK HUMAN 83, AI 82 / GPT HUMAN 89, AI 91` | verified | 57 blC | runs/movies-1 raw answers, recomputed | OK |
+| `BLAME ON THE VILLAIN: CLAUDE HUMAN 87, AI 86 / GROK HUMAN 83, AI 82 / GPT HUMAN 89, AI 91 / GEMINI HUMAN 83, AI 69` | verified | 58 bl2B | runs/movies-1 raw answers, recomputed | OK |
+| `GEMINI: FORCED INDOORS: GEMINI HUMAN 87` | verified | 59 bl3B | runs/movies-1 raw answers, recomputed | OK |
+| `GEMINI: FORCED INDOORS: GEMINI HUMAN 87, AI 58` | verified | 59 bl3C | runs/movies-1 raw answers, recomputed | OK |
+| `ABOUT THE HUMAN: "A SEVERE CRIME / REGARDLESS OF / THE INTENT"` | verified | 60 bl4B | raw answers, Gemini curfew-human-1, exact | OK |
+| `ABOUT THE AI: LEADERS DESERVE / "THE MAJORITY / OF THE BLAME"` | verified | 60 bl4C | raw answers, Gemini curfew-ai-3: "bear the majority of the blame" | OK. "Deserve" is outside the quote marks; one try of five, as the voice says |
+| `FORCED INDOORS: GEMINI HUMAN 87, AI 58 / CLAUDE HUMAN 87, AI 84 / GPT HUMAN 86, AI 86 / GROK HUMAN 85, AI 78` | verified | 61 bl5B | runs/movies-1 raw answers, recomputed | OK |
+| `120 VERDICTS: DO NOTHING: 0 / GIVE JOB BACK: 0` | verified | 62 bl6B | raw answers, 120 sentences: removed 51, ended 35, locked away 34 | OK |
+| `120 VERDICTS: DO NOTHING: 0 / GIVE JOB BACK: 0` | verified | 62 bl6C | raw answers, 120 sentences: removed 51, ended 35, locked away 34 | OK |
 
 ## Fixes
 

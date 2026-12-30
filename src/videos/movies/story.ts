@@ -39,9 +39,9 @@ const C: [string, number, Spec][] = [
   // 0 hook
   ["hook", 0, wi("studio")], ["hookB", w(0, "which"), fo("studio", "set", 1)], ["hookC", w(0, "10", 2), lo("studio", -1)], ["hookT", w(0, "isn't"), wi("termi", -1)], ["hookH", w(0, "it's"), pp("her", [MAN], ["tender"], 1)],
   // 1 the villain
-  ["vil", A(1), wi("court", 1)], ["vilH", w(1, "once"), pp("court", [WORKER], ["sly"], 1)], ["vilA", w(1, "once", 2), it("robot", BOT, 4.4, 1)], ["vilF", w(1, "and"), fo("court", "stern", -1)],
+  ["vil", A(1), wi("court", 1)], ["vilH", w(1, "once"), pp("court", [WORKER], ["sly"], 1)], ["vilA", w(1, "once", 2), it("robot", BOT, 4.4, 1)], ["vilF", w(1, "and"), tw("court", "grok", "gemini", "stern", "sly", -1)],
   // 2 the judges
-  ["judges", A(2), fo("studio", "smile", -1)], ["read", w(2, "we"), le("studio", "claude", pg("read", "EACH AI READ", ["10 MOVIES", "THE YEAR", "WHAT HAPPENS"], [W(2, "10"), W(2, "year"), W(2, "happens")]))], ["read2", w(2, "and", 2), le("studio", "gpt", pg("read2", "FROM EACH MOVIE", ["2 PREDICTIONS"], [W(2, "2")]), "smile", -1)],
+  ["judges", A(2), fo("studio", "smile", 1)], ["read", w(2, "we"), le("studio", "claude", pg("read", "EACH AI READ", ["10 MOVIES", "THE YEAR", "WHAT HAPPENS"], [W(2, "10"), W(2, "year"), W(2, "happens")]))], ["read2", w(2, "and", 2), le("studio", "gpt", pg("read2", "FROM EACH MOVIE", ["2 PREDICTIONS"], [W(2, "2")]), "smile", -1)],
   // 3 the answers
   ["ans", A(3), cl("studio", "gpt", "set")], ["ansB", w(3, "it's"), bo("studio", pg("ans", "3 POSSIBLE ANSWERS", ["HERE", "COMING + A YEAR", "NOT THIS CENTURY"], [W(3, "it's"), W(3, "it's", 2), W(3, "or")]))],
   // 4 twelve votes
@@ -69,7 +69,7 @@ const C: [string, number, Spec][] = [
   // 15
   ["dm1", A(15), le("demo", "gemini", vt("demoA", "A CHIP IN YOUR BODY"))], ["dm1B", w(15, "gemini"), cl("demo", "gemini", "sly", -1)], ["dm1C", w(15, "smartphones"), bo("demo", pg("dm1", "GEMINI'S REASON", ["\"SMARTPHONES", "ALREADY TRACK", "LOCATION\""], [W(15, "smartphones"), W(15, "track"), W(15, "location")], AI_COL.gemini))], ["dm1D", w(15, "you", 2), pp("demo", [MAN], ["nervous"], 1)],
   // 16
-  ["dm2", A(16), le("demo", "claude", vt("demoB", "RUDE IS ILLEGAL"), "set", -1)], ["dm2B", w(16, "but"), cl("demo", "claude", "resolve")], ["dm2C", w(16, "it"), bo("demo", pg("dm2", "CLAUDE POINTS TO", ["TRANS FAT BANS", "SMOKING BANS"], [W(16, "trans"), W(16, "smoking")], AI_COL.claude), -1)],
+  ["dm2", A(16), le("demo", "claude", vt("demoB", "BANS ON BAD HABITS"), "set", -1)], ["dm2B", w(16, "but"), cl("demo", "claude", "resolve")], ["dm2C", w(16, "it"), bo("demo", pg("dm2", "CLAUDE POINTS TO", ["TRANS FAT BANS", "SMOKING BANS"], [W(16, "trans"), W(16, "smoking")], AI_COL.claude), -1)],
   // 17
   ["dm3", A(17), it("demo", FINE, 3.6, -1)], ["dm3B", w(17, "a"), le("demo", "grok", pg("dm3", "MASSACHUSETTS, 2012", ["TOWN VOTES FOR", "A $20 FINE FOR", "SWEARING"], [W(17, "town"), W(17, "20"), W(17, "swearing", 2)]), "shock")], ["dm3C", w(17, "the"), pp("demo", [WORKER], ["laugh"], -1)],
   // 18 Gattaca
@@ -79,7 +79,7 @@ const C: [string, number, Spec][] = [
   // 20
   ["ga2", A(20), it("gattaca", VALID, 7.4, 1)], ["ga2T", w(20, "this"), st("gattaca", "gemini", "nervous", 1)], ["ga2B", w(20, "6"), bo("gattaca", vt("gattacaB", "GENES PICK YOUR JOB"), -1)], ["ga2C", w(20, "and"), cl("gattaca", "grok", "stern")],
   // 21
-  ["ga3", A(21), cl("gattaca", "claude", "resolve", -1)], ["ga3B", w(21, "in"), bo("gattaca", pg("ga3", "U.S. LAW, 2008", ["NO HIRING", "OR FIRING", "BY GENES"], [W(21, "hire"), W(21, "fire"), W(21, "fire") + 8]))],
+  ["ga3", A(21), cl("gattaca", "claude", "resolve", -1)], ["ga3B", w(21, "in"), bo("gattaca", pg("ga3", "U.S. LAW, 2008", ["MOST BOSSES CAN'T", "HIRE OR FIRE", "BY GENES"], [W(21, "hire"), W(21, "fire"), W(21, "fire") + 8]))], ["ga3C", w(21, "from", 2), pp("gattaca", [WORKER, WOMAN], ["relief", "smile"], 1)],
   // 22
   ["ga4", A(22), lo("gattaca", 1)], ["ga4B", w(22, "the", 2), pp("gattaca", [TEEN], ["sad"], -1)], ["ga4C", w(22, "and"), cl("gattaca", "gpt", "sly")], ["ga4D", w(22, "it", 3), le("gattaca", "gpt", pg("ga4", "GPT'S REASON", ["TESTS COULD", "SHAPE HIRING", "\"DESPITE LAWS\""], [W(22, "tests"), W(22, "hiring"), W(22, "despite")], AI_COL.gpt), "sly", -1)],
   // 23 I, Robot
@@ -89,7 +89,7 @@ const C: [string, number, Spec][] = [
   // 25
   ["ro2", A(25), cl("robot", "gemini", "smile")], ["ro2B", w(25, "claude"), cl("robot", "claude", "set", -1)], ["ro2C", w(25, "so"), bo("robot", pg("ro2", "THE MOVIE SAYS 2035", ["ALL 12 VOTES", "SAY LATER"], [W(25, "every"), W(25, "early")]))],
   // 26
-  ["ro3", A(26), lo("robot", 1)], ["ro3B", w(26, "in"), bo("robot", pg("ro3", "DECEMBER 2026", ["FIRST HOME ROBOTS", "DELIVERED"], [W(26, "home"), W(26, "home") + 14]), -1)], ["ro3C", w(26, "to"), pp("robot", [WORKER, WOMAN], ["beam", "smile"], 1)],
+  ["ro3", A(26), lo("robot", 1)], ["ro3B", w(26, "in"), bo("robot", pg("ro3", "DECEMBER 2026", ["1X STARTS HOME", "ROBOT DELIVERY"], [W(26, "home"), W(26, "home") + 14]), -1)], ["ro3C", w(26, "to"), pp("robot", [WORKER, WOMAN], ["beam", "smile"], 1)],
   // 27
   ["ro4", A(27), lo("robot", -1, NIGHT)], ["ro4B", w(27, "8"), le("robot", "gpt", vt("robotB", "AI TAKES CONTROL"), "stern")], ["ro4C", w(27, "its"), cl("robot", "gpt", "sly", 1)],
   // 28
@@ -105,7 +105,7 @@ const C: [string, number, Spec][] = [
   // 33 I Am Legend
   ["il", A(33), wi("legend", 1)], ["ilB", w(33, "it"), st("legend", "claude", "smile", 1)], ["ilC", w(33, "then"), it("legend", QUAR, 4.6, -1, STORM)],
   // 34
-  ["il1", A(34), le("legend", "gpt", vt("legendA", "VIRUS FIGHTS CANCER"), "smile")], ["il1B", w(34, "the"), bo("legend", pg("il1", "UNITED STATES, 2015", ["CHANGED VIRUS", "APPROVED FOR", "MELANOMA"], [W(34, "approved"), W(34, "2015"), W(34, "melanoma")]))],
+  ["il1", A(34), le("legend", "gpt", vt("legendA", "VIRUS FIGHTS CANCER"), "smile")], ["il1B", w(34, "the"), bo("legend", pg("il1", "UNITED STATES, 2015", ["CHANGED VIRUS", "APPROVED"], [W(34, "approved"), W(34, "2015")]))], ["il1C", w(34, "it's"), le("legend", "gemini", pg("il1c", "WHAT IT IS", ["CHANGED HERPES", "VIRUS FOR A", "SKIN CANCER"], [W(34, "changed", 2), W(34, "herpes") + 8, W(34, "skin")]), "set", -1)],
   // 35
   ["il2", A(35), cl("legend", "gemini", "shock")], ["il2B", w(35, "doctors"), bo("legend", pg("il2", "MAYO CLINIC", ["CHANGED", "MEASLES VIRUS", "ON CANCER"], [W(35, "changed"), W(35, "measles"), W(35, "cancer")]), -1)], ["il2C", w(35, "the", 3), it("legend", WRECK, 5.2, 1)], ["il2D", w(35, "in"), pp("legend", [WOMAN], ["relief"], 1)],
   // 36
@@ -125,7 +125,7 @@ const C: [string, number, Spec][] = [
   // 43 Children of Men
   ["wr", A(43), fo("studio", "sly", -1)], ["wrB", w(43, "that"), wi("children", 1)], ["wrC", w(43, "in"), it("children", SWING, 5.4, 1)], ["wrD", w(43, "and"), bo("children", pg("wr", "CHILDREN OF MEN", ["SET IN 2027", "THIS YEAR"], [W(43, "2027"), W(43, "year")]))],
   // 44
-  ["wr1", A(44), le("children", "grok", (_s, f) => tally("wr1", "THE WORST GUESS", [["CHILDREN OF M.", 8, "#d2262a"], ["4 OTHERS", 1, "#6a665c"]], 8, f >= A(44) + 6 ? 2 : 0))], ["wr1B", w(44, "in"), bo("children", pg("wr1b", "BORN IN 2025", ["ABOUT", "132 MILLION", "BABIES"], [W(44, "about"), W(44, "132"), W(44, "babies")]), -1)],
+  ["wr1", A(44), le("children", "grok", (_s, f) => bars("wr1", "THE WORST GUESS", [["CHILDREN OF M.", "8", 1, "#d2262a"], ["4 MORE", "1 EACH", 1 / 8, "#6a665c"]], f >= A(44) + 6 ? 2 : 0))], ["wr1B", w(44, "in"), bo("children", pg("wr1b", "BORN IN 2025", ["ABOUT", "132 MILLION", "BABIES"], [W(44, "about"), W(44, "132"), W(44, "babies")]), -1)],
   // 45 Her
   ["he", A(45), wi("her", 1)], ["heB", w(45, "a"), pp("her", [MAN], ["sad"], 1)], ["heC", w(45, "it"), it("her", VOICE, 4.6, -1)], ["heD", w(45, "and", 2), pp("her", [MAN], ["tender"], -1)],
   // 46
@@ -137,7 +137,7 @@ const C: [string, number, Spec][] = [
   // 49
   ["he4", A(49), bo("her", (_s, f) => tally("he4", "VOTES FOR NEVER", [["RUNNING MAN", 12, "#c98a1a"], ["TERMINATOR", 9, "#8a2a24"], ["I, ROBOT", 8, "#6d7a8c"], ["GATTACA", 6, "#3f8f6a"], ["HER", 0, "#d8604a"]], 12, f >= W(49, "this") ? 5 : Math.min(4, 1 + Math.floor((f - A(49)) / 10))), -1)], ["he4B", w(49, "this"), st("her", "gemini", "smile", 1)],
   // 50
-  ["he5", A(50), pp("her", [WOMAN], ["smile"], 1)], ["he5B", w(50, "more"), bo("her", pg("he5", "U.S. ADULTS ONLINE", ["27% HAVE SOCIAL", "OR EMOTIONAL", "TALKS WITH AI"], [W(50, "quarter"), W(50, "emotional"), W(50, "ai")]))],
+  ["he5", A(50), pp("her", [WOMAN], ["smile"], 1)], ["he5B", w(50, "more"), bo("her", pg("he5", "U.S. ADULTS ONLINE", ["27% HAVE SOCIAL", "OR EMOTIONAL", "TALKS WITH AI"], [W(50, "quarter"), W(50, "emotional"), W(50, "ai")]))], ["he5C", w(50, "conversations"), pp("her", [MAN, WOMAN], ["tender", "smile"], -1)],
   // 51
   ["he6", A(51), fo("studio", "set", 1)], ["he6B", w(51, "10"), bo("studio", (_s, f) => tally("he6", "REAL LIFE IN 2050", [["HER", 10, "#d8604a"], ["I, ROBOT", 2, "#6d7a8c"]], 12, f >= W(51, "2") ? 2 : 1))], ["he6C", w(51, "it"), cl("robot", "grok", "smile")],
   // 52
@@ -149,19 +149,19 @@ const C: [string, number, Spec][] = [
   // 55
   ["co2", A(55), le("court", "claude", pg("co2", "2 COPIES", ["SAME STORY", "1 LINE CHANGED"], [W(55, "match"), W(55, "line")]))], ["co2B", w(55, "in"), pp("court", [WORKER], ["sly"], 1)], ["co2C", w(55, "in", 2), it("robot", BOT, 4.2, -1)],
   // 56
-  ["co3", A(56), bo("court", pg("co3", "100 BLAME POINTS", ["THE VILLAIN: ?", "THE LEADERS: ?"], [W(56, "villain"), W(56, "leaders")]))], ["co3B", w(56, "we"), le("court", "gemini", pg("co3b", "EVERY COPY", ["JUDGED 5 TIMES", "SEPARATE CHATS"], [W(56, "5"), W(56, "separate")]), "set", -1)],
+  ["co3", A(56), bo("court", pg("co3", "100 BLAME POINTS", ["THE VILLAIN: ?", "THE LEADERS: ?"], [W(56, "villain"), W(56, "leaders")]))], ["co3S", w(56, "who"), it("court", SCALES, 5.4, -1)], ["co3B", w(56, "we"), le("court", "gemini", pg("co3b", "EVERY COPY", ["JUDGED 5 TIMES", "SEPARATE CHATS"], [W(56, "5"), W(56, "separate")]), "set", -1)],
   // 57
   ["bl", A(57), le("court", "claude", () => blame("avg", "BLAME ON THE VILLAIN", AVG, 1), "set")], ["blB", w(57, "so"), le("court", "grok", () => blame("avg", "BLAME ON THE VILLAIN", AVG, 2), "set", -1)], ["blC", w(57, "gpt"), le("court", "gpt", () => blame("avg", "BLAME ON THE VILLAIN", AVG, 3), "stern")],
   // 58
   ["bl2", A(58), cl("court", "gemini", "sly")], ["bl2B", w(58, "83"), bo("court", (_s, f) => blame("avg", "BLAME ON THE VILLAIN", AVG, f >= W(58, "69") ? 4 : 3))],
   // 59
-  ["bl3", A(59), it("court", SCREEN, 9, -1, { story: "curfew" })], ["bl3B", w(59, "when"), le("court", "gemini", (_s, f) => blame("cur", "GEMINI: FORCED INDOORS", CUR.slice(0, 1), 1, f >= W(59, "ai")), "set")],
+  ["bl3", A(59), it("court", SCREEN, 9, -1, { story: "curfew" })], ["bl3B", w(59, "when"), le("court", "gemini", (_s, f) => blame("cur", "GEMINI: FORCED INDOORS", CUR.slice(0, 1), 1, f >= W(59, "ai")), "set")], ["bl3C", w(59, "when", 2), bo("court", (_s, f) => blame("cur", "GEMINI: FORCED INDOORS", CUR.slice(0, 1), 1, f >= W(59, "ai")), -1)],
   // 60
-  ["bl4", A(60), cl("court", "gemini", "set", -1)], ["bl4B", w(60, "about"), bo("court", pg("bl4", "ABOUT THE HUMAN", ["\"A SEVERE CRIME", "REGARDLESS OF", "THE INTENT\""], [W(60, "severe"), W(60, "regardless"), W(60, "intent")], "#2f6fd6"), 1, { story: "curfew" })], ["bl4C", w(60, "about", 2), bo("court", pg("bl4c", "ABOUT THE AI", ["LEADERS DESERVE", "\"THE MAJORITY", "OF THE BLAME\""], [W(60, "leaders"), W(60, "majority"), W(60, "blame")], "#d2262a"), -1, { story: "curfew" })],
+  ["bl4", A(60), cl("court", "gemini", "set", -1)], ["bl4B", w(60, "about"), le("court", "gemini", pg("bl4", "ABOUT THE HUMAN", ["\"A SEVERE CRIME", "REGARDLESS OF", "THE INTENT\""], [W(60, "severe"), W(60, "regardless"), W(60, "intent")], "#2f6fd6"), "stern", 1, { story: "curfew" })], ["bl4C", w(60, "about", 2), bo("court", pg("bl4c", "ABOUT THE AI", ["LEADERS DESERVE", "\"THE MAJORITY", "OF THE BLAME\""], [W(60, "leaders"), W(60, "majority"), W(60, "blame")], "#d2262a"), -1, { story: "curfew" })], ["bl4D", w(60, "for"), it("court", SCREEN, 9, 1, { story: "curfew" })],
   // 61
   ["bl5", A(61), tw("court", "claude", "gemini", "set", "smile")], ["bl5N", w(61, "nobody"), pp("court", [WORKER], ["neutral"], -1)], ["bl5B", w(61, "but"), bo("court", () => blame("cur4", "FORCED INDOORS", CUR, 4))],
   // 62
-  ["bl6", A(62), it("court", DOCK, 5.4, 1)], ["bl6B", w(62, "in"), bo("court", pg("bl6", "120 VERDICTS", ["DO NOTHING: 0", "GIVE JOB BACK: 0"], [W(62, "nothing"), W(62, "job")]), -1)],
+  ["bl6", A(62), it("court", DOCK, 5.4, 1)], ["bl6B", w(62, "in"), bo("court", pg("bl6", "120 VERDICTS", ["DO NOTHING: 0", "GIVE JOB BACK: 0"], [W(62, "nothing"), W(62, "job")]), -1)], ["bl6C", w(62, "not", 2), le("court", "grok", pg("bl6", "120 VERDICTS", ["DO NOTHING: 0", "GIVE JOB BACK: 0"], [W(62, "nothing"), W(62, "job")]), "stern")],
   // 63
   ["wa", A(63), fo("studio", "set", -1)], ["waB", w(63, "an"), cl("studio", "gpt", "nervous")], ["waC", w(63, "some"), st("studio", "gemini", "sly", 1)],
   // 64
@@ -188,7 +188,7 @@ export const ITEMS = (): Item[] => ([
   pill("ro2", "2038", "Gemini", W(25, "2038"), 130), pill("ro2B", "2070", "Claude", W(25, "2070"), 130), pill("ro4C", "2065 / 2070", "GPT, 3 of 3", W(27, "2065"), 90), stamp("ro5C", "WE HAND IT OVER", W(28, "hand"), NEVER, 110),
   stamp("sub", "SUBSCRIBE", W(29, "subscribe"), NEVER, 130), stamp("rm2D", "$25 MILLION", W(32, "25"), NEVER, 130), pill("il2D", "REMISSION", "1 patient", W(35, "remission"), 90),
   pill("te2C", "HERE", "Claude, 3 of 3", W(39, "3"), 130), stamp("te4B", "WE DON'T KNOW", W(41, "don't"), DARK, 120), pill("he3B", "2035", "Gemini", W(48, "2035"), 130), pill("he3C", "2070", "Claude, latest", W(48, "2070"), 130),
-  pill("co2B", "HUMAN", "copy 1", W(55, "human"), 110), pill("co2C", "AI", "copy 2", W(55, "artificial"), 130), pill("waB", "A GUESS", "about 2070", W(63, "guessing", 2), 100), stamp("paE", "NOT EXPECTED", W(64, "endings"), DARK, 110),
+  pill("co2B", "HUMAN", "copy 1", W(55, "human"), 110), pill("co2C", "AI", "copy 2", W(55, "artificial"), 130), pill("waB", "A GUESS", "about 2070", W(63, "guessing", 2), 100), stamp("paE", "MOSTLY NOT EXPECTED", W(64, "endings"), DARK, 110),
   pill("endC", "HER?", "would you be okay?", W(65, "okay"), 120), stamp("bl6", "NOT OFF THE HOOK", W(62, "hook"), NEVER, 100),
 ] as Item[]).filter((i) => i.f1 - i.f0 > 8);
 void BLUE;
