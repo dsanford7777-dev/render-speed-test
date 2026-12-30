@@ -60,7 +60,7 @@ export const chart = (key: string, title: string, ys: [number, number][], n: num
   if (o.mark) { g.setLineDash([14, 12]); g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.moveTo(X(o.mark), 176); g.lineTo(X(o.mark), 700); g.stroke(); g.setLineDash([]); }
   const line = (k: 0 | 1, col: string, nm: string, dy: number) => { g.strokeStyle = col; g.lineWidth = 15; g.lineJoin = "round"; g.lineCap = "round"; g.beginPath(); for (let t = 0; t <= n; t++) (t ? g.lineTo : g.moveTo).call(g, X(t), Y(pts[t][k])); if (!n) g.lineTo(X(0) + 0.1, Y(pts[0][k])); g.stroke();
     g.fillStyle = col; g.beginPath(); g.arc(X(n), Y(pts[n][k]), 17, 0, 6.3); g.fill(); g.textAlign = "left"; txt(g, num(pts[n][k]), Math.min(X(n) + 26, 1000), Y(pts[n][k]) + dy, 62, 180, col, "left"); void nm; };
-  if (real) line(1, REAL_COL, "REAL", -44); line(0, PAPER_COL, "POLICE", n && Y(pts[n][0]) - Y(pts[n][1]) < 90 ? 34 : -44);
+  if (real) line(1, REAL_COL, "REAL", -44); line(0, PAPER_COL, "POLICE", n && Y(pts[n][0]) - Y(pts[n][1]) < 78 ? 34 : -44);
   g.fillStyle = PAPER_COL; g.fillRect(130, 758, 30, 26); txt(g, "POLICE", 170, 772, 30, 150, INK, "left"); if (real) { g.fillStyle = REAL_COL; g.fillRect(330, 758, 30, 26); txt(g, "REAL", 370, 772, 30, 150, INK, "left"); } }) }; };
 
 // ---------------- the city ----------------

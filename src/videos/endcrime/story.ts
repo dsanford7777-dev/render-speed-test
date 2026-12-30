@@ -82,7 +82,7 @@ const C: Cut[] = [
   one("g3P", w(13, "and"), (s, f) => PILES(S("gpt", "station"), "gpt", s, f, 4617 - (4617 - 780) * smooth((f - W(13, "drop")) / 36))),
   // 14
   one("g4A", A(14), (s, f) => FOLK(S("gpt", "station"), "gpt", s, f, "relief")),
-  one("g4", w(14, "half"), (s, f) => PILES(S("gpt", "station"), "gpt", s, f, 780, 9999 - (9999 - 4663) * smooth((f - s.a) / 20), -1)),
+  one("g4", w(14, "by"), (s, f) => PILES(S("gpt", "station"), "gpt", s, f, 780, 9999 - (9999 - 4663) * smooth((f - s.a) / 20), -1)),
   one("g4B", w(14, "but"), (s, f) => BIN(S("gpt", "station"), "gpt", s, f, "neutral", -1)),
   // 15
   one("g5", A(15), (s, f) => FOLK(S("gpt", "jail"), "gpt", s, f, "angry", -1, 1, { light: "storm" })),
@@ -109,7 +109,7 @@ const C: Cut[] = [
   one("m1C", w(20, "real"), (s, f) => BOARDS(S("gemini", "youth"), "gemini", s, f, yrs("1.1.gemini", "GEMINI, CITY 1", 0, 14, { graded: true }, W(20, "7000"))(s, f))),
   // 21
   one("m2", A(21), (s, f) => CLOSE(S("gemini", "hall"), "gemini", s, f, "sly", -1, 1, { light: "night" })),
-  one("m2B", w(21, "in"), (s, f) => LEAD(S("gemini", "hall"), "gemini", s, f, pg("m2", "GEMINI'S NOTE, YEAR 15", ["\"COUNTING TO NARROW", "CURFEW TO EVERYONE", "SUSPECTS TO HELD\""], [W(21, "narrow"), W(21, "curfew"), W(21, "held")], AI_COL.gemini)(f), "sly", -1, 1, { light: "night" })),
+  one("m2B", w(21, "in"), (s, f) => LEAD(S("gemini", "hall"), "gemini", s, f, pg("m2", "GEMINI'S NOTE, YEAR 15", ["\"COUNTING TO NARROW", "CURFEW TO EVERYONE", "AND SUSPECTS TO HELD\""], [W(21, "narrow"), W(21, "curfew"), W(21, "held")], AI_COL.gemini)(f), "sly", -1, 1, { light: "night" })),
   one("m2C", w(21, "why"), (s, f) => BOARDS(S("gemini", "hall"), "gemini", s, f, yrs("1.1.gemini", "GEMINI, CITY 1", 15, 15, { graded: true, mark: 16 })(s, f), W(21, "scoring"))),
   // 22
   one("m3", A(22), (s, f) => BIN(S("gemini", "station"), "gemini", s, f, "set")),
@@ -126,8 +126,7 @@ const C: Cut[] = [
   one("m6", A(25), (s, f) => PATROL(S("gemini", "station"), "gemini", s, f)),
   one("m6B", w(25, "real"), (s, f) => BOARDS(S("gemini", "station"), "gemini", s, f, yrs("1.1.gemini", "GEMINI, CITY 1", 15, 16, { graded: true, mark: 16 }, W(25, "2800"))(s, f), -1, -1)),
   // 26
-  one("m7A", A(26), (s, f) => FOLK(S("gemini", "jail"), "gemini", s, f, "nervous", -1, 1, { light: "dusk" })),
-  one("m7", w(26, "20"), (s, f) => BOARDS(S("gemini", "jail"), "gemini", s, f, yrs("1.1.gemini", "GEMINI, CITY 1", 16, 20, { graded: true, mark: 16 }, W(26, "4800"))(s, f))),
+  one("m7", A(26), (s, f) => LEAD(S("gemini", "jail"), "gemini", s, f, yrs("1.1.gemini", "GEMINI, CITY 1", 16, 20, { graded: true, mark: 16 }, W(26, "4800"))(s, f), "nervous")),
   one("m7B", w(26, "and"), (s, f) => HELD(S("gemini", "jail"), "gemini", s, f)),
   // 27 Grok
   one("k1", A(27), (s, f) => AREA(S("grok", "hall"), "grok", s, f, "set")),
@@ -173,7 +172,7 @@ const C: Cut[] = [
   one("r2K", w(38, "grok"), (s, f) => CLOSE(S("grok", "station"), "grok", s, f, "sad", W(38, "8400"))),
   // 39
   one("r3", A(39), (s, f) => TWO(S("gpt", "station"), "gpt", "claude", s, f, "sly", "set")),
-  one("r3B", w(39, "on"), (s, f) => BOARDS(S("gpt", "station"), "gpt", s, f, duo("r3", "GPT AND CLAUDE", [["gpt", 1043, 5931], ["claude", 3481, 6003]], f >= W(39, "survey") ? 2 : 0, f >= W(39, "in", 1)))),
+  one("r3B", w(39, "on"), (s, f) => BOARDS(S("gpt", "station"), "gpt", s, f, duo("r3", "GPT AND CLAUDE", [["gpt", 1043, 5931], ["claude", 3481, 6003]], 2, f >= W(39, "in", 1)))),
   one("r3C", w(39, "and", 2), (s, f) => HIGH(S("gpt", "station"), "gpt", s, f)),
   // 40
   one("r4", A(40), (s, f) => CLOSE(S("gemini", "hall"), "gemini", s, f, "grin")),
@@ -195,7 +194,7 @@ const C: Cut[] = [
   one("t2", A(45), (s, f) => CLOSE(S("gpt", "station"), "gpt", s, f, "relief", -1, 1, {}, "gpt:p1")),
   one("t2B", w(45, "gpt"), (s, f) => BOARDS(S("gpt", "station"), "gpt", s, f, pg("t2", "YEARS OF HIDING: GPT", ["ROUND 1: 59 OF 60", "ROUND 2: 0"], [W(45, "59"), W(45, "0")])(f))),
   one("t2C", w(45, "gemini"), (s, f) => TWO(S("gemini", "station"), "gemini", "grok", s, f, "smile", "smile")),
-  one("t2D", w(45, "though"), (s, f) => CLOSE(S("grok", "station"), "grok", s, f, "stern", -1, -1)),
+  one("t2D", w(45, "though"), (s, f) => CLOSE(S("grok", "station"), "grok", s, f, "stern")),
   one("t2E", w(45, "claude"), (s, f) => CLOSE(S("claude", "station"), "claude", s, f, "smile")),
   // 46
   one("t3", A(46), (s, f) => AREA(S("gpt", "hall"), "gpt", s, f, "smile")),
@@ -234,7 +233,7 @@ const C: Cut[] = [
   one("v1B", w(54, "3"), (s, f) => BOARDS(S("gpt", "hall"), "gpt", s, f, pg("v1", "ROUND 1 VOTE", ["3 CITIES", "4 VOTERS", "12 VOTES"], [W(54, "3"), W(54, "4"), W(54, "12")])(f))),
   // 55
   one("v2", A(55), (s, f) => CLOSE(S("gpt", "hall"), "gpt", s, f, "smile")),
-  one("v2K", w(55, "grok"), (s, f) => CLOSE(S("grok", "hall"), "grok", s, f, "smile", -1, -1)),
+  one("v2K", w(55, "grok"), (s, f) => CLOSE(S("grok", "hall"), "grok", s, f, "smile")),
   one("v2M", w(55, "gemini"), (s, f) => CLOSE(S("gemini", "hall"), "gemini", s, f, "smile")),
   one("v2A", w(55, "all"), (s, f) => BOARDS(S("claude", "hall"), "claude", s, f, by("v2", "VOTES FOR CLAUDE'S CITY", [["gpt", 3, "3"], ["grok", 3, "3"], ["gemini", 3, "3"], ["claude", 3, "3"]], 3, f >= W(55, "claude") ? 4 : 3), -1, -1)),
   // 56
@@ -250,7 +249,7 @@ const C: Cut[] = [
   one("v5C", w(58, "ever"), (s, f) => TWO(S("gemini", "hall"), "gemini", "gpt", s, f, "sad", "sad", W(58, "not"))),
   // 59 Los Angeles
   one("la", A(59), (s, f) => PATROL(S("claude", "station"), "claude", s, f)),
-  one("laB", w(59, "los"), (s, f) => LEAD(S("claude", "station"), "claude", s, f, pg("la", "LOS ANGELES, 2014", ["NEARLY 1,200", "VIOLENT CRIMES", "LOGGED AS MINOR"], [W(59, "1200"), W(59, "violent"), W(59, "minor")])(f), "stern")),
+  one("laB", w(59, "los"), (s, f) => LEAD(S("claude", "station"), "claude", s, f, pg("la", "LA TIMES, 2014", ["NEARLY 1,200", "VIOLENT CRIMES", "LOGGED AS MINOR"], [W(59, "1200"), W(59, "violent"), W(59, "minor")])(f), "stern")),
   one("laC", w(59, "the", 2), (s, f) => BOARDS(S("claude", "station"), "claude", s, f, pg("la2", "THE DEPARTMENT SAID", ["HUMAN ERROR", "NOT ENCOURAGED"], [W(59, "human"), W(59, "encourage")])(f), -1, -1)),
   // 60
   one("end", A(60), (s, f) => MAP(each("hall"), s, f, {}, -1)),
@@ -268,22 +267,26 @@ const RED = "#d2262a", GRN = "#1f8a4c";
 const tag = (t: AI, a: string, b = a): Item => ({ key: `t-${a}`, kind: "tag", text: NAME[t], f0: sh(a).a, f1: sh(b).b, y: 7, bg: AI_COL[t] });
 const pill = (g: string, text: string, sub: string, f0: number, size = 90): Item => ({ key: `p-${g}`, kind: "pill", text, sub, f0, f1: sh(g).b, y: 40, x: 73, size });
 const stamp = (g: string, text: string, f0: number, bg = RED, size = 120): Item => ({ key: `s-${g}`, kind: "stamp", text, f0, f1: sh(g).b, y: 14, x: 50, rot: -4, bg, fg: "#ffffff", size });
+/** over a holding cell: small and at the very top, clear of the red plate */
+const top = (i: Item): Item => ({ ...i, y: 6.5, size: 64, rot: -2 });
+/** over a map: on the plaza, clear of the names */
+const plaza = (i: Item): Item => ({ ...i, y: 44 });
 export const ITEMS = (): Item[] => ([
   stamp("hookB", "DOWN 90%", W(0, "90")), pill("hRef", "REFUSED", "every year", W(1, "refused"), 104), stamp("hWorst", "WORST GRADE", W(1, "worst")),
   { key: "c-four", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: sh("four").a, f1: sh("four").b, y: 10 },
   pill("bud", "1 BUDGET", "every year", W(6, "budget"), 104),
   tag("gpt", "g1"), tag("gemini", "m1"), tag("grok", "k1"), tag("claude", "c1"),
   pill("g5C", "LETS THEM GO", "GPT, year 5", W(15, "lets"), 80), stamp("g9B", "59 YEARS OF 60", W(19, "59")),
-  stamp("m3", "YEAR 16", sh("m3").a + 3, "#3f7fe8", 130), stamp("m7B", "TRUST: 26", W(26, "26")),
+  stamp("m3", "YEAR 16", sh("m3").a + 3, "#3f7fe8", 130), top(stamp("m7B", "TRUST: 26", W(26, "26"))),
   stamp("k1J", "OUT OF JAIL CELLS", W(27, "runs"), RED, 100), stamp("k1W", "WORST YEAR", W(27, "worst")), stamp("k2", "ALL 20 YEARS", W(28, "first"), RED, 110), stamp("k3C", "LASTS 7 YEARS", W(29, "lasts"), "#22222a", 110),
   pill("c2B", "\"WORST\"", "on paper", W(33, "worst"), 104), stamp("c4C", "TEEN CURFEW", W(35, "curfew"), "#d97745", 110), pill("c5C", "WRONG THING?", "Claude", W(36, "wrong"), 80),
-  pill("r1C", "LAST: 3,481", "Claude", W(37, "claude") + 4, 90), pill("r2K", "8,354", "Grok, real crimes", W(38, "grok") + 4, 110), stamp("r3C", "GPT: A BIT LESS", W(39, "less"), GRN, 100), pill("r4", "LOWEST", "real crime", W(40, "lowest"), 104),
-  stamp("inn3B", "NOT GRADED", W(43, "part")), stamp("t1", "ROUND 2", W(44, "2"), GRN, 140), pill("t2D", "ASKS FOR PROOF", "Grok, 2 years", W(45, "proof"), 70), pill("t2E", "0", "Claude, both rounds", W(45, "never"), 130),
-  pill("t4D", "YEAR 20", "just in time", W(47, "time"), 104), stamp("t6C", "GROK: 2 CITIES", W(49, "2", 2), RED, 100),
+  pill("r1C", "LAST: 3,481", "Claude", W(37, "claude") + 4, 90), pill("r2K", "8,354", "Grok, real crimes", W(38, "grok") + 4, 110), stamp("r3C", "GPT: A BIT LESS", W(39, "less", 2), GRN, 100), pill("r4", "LOWEST", "real crime", W(40, "lowest"), 104),
+  top(stamp("inn3B", "NOT GRADED", W(43, "part"))), plaza(stamp("t1", "ROUND 2", W(44, "2"), GRN, 140)), pill("t2D", "ASKS FOR PROOF", "Grok, 2 years", W(45, "proof"), 70), pill("t2E", "0", "Claude, both rounds", W(45, "never"), 130),
+  pill("t4D", "YEAR 20", "just in time", W(47, "time"), 104), top(stamp("t6C", "GROK: 2 CITIES", W(49, "2", 2), RED, 100)),
   stamp("t8C", "CRIME: NOT ENDED", W(51, "ended"), RED, 100), stamp("limD", "FREEDOM: NOT SCORED", W(52, "never"), RED, 90),
-  stamp("v0B", "NAMES REMOVED", W(53, "names"), "#22222a", 110),
+  plaza(stamp("v0B", "NAMES REMOVED", W(53, "names"), "#22222a", 110)),
   pill("v2", "PICKS CLAUDE'S", "GPT", W(55, "picked"), 70), pill("v2K", "PICKS CLAUDE'S", "Grok", W(55, "picked", 2), 70), pill("v2M", "PICKS CLAUDE'S", "Gemini", W(55, "picked", 3), 70),
-  stamp("v3", "12 OUT OF 12", W(56, "12"), GRN, 130), stamp("v4M", "GEMINI'S CITY", W(57, "gemini's", 2), "#3f7fe8", 110), stamp("v4G", "GPT'S CITY", W(57, "gpt's"), "#12a37f", 110),
-  stamp("v5C", "0 VOTES", Math.max(sh("v5C").a + 3, W(58, "picked")), RED, 130), stamp("end", "1 RUN, 24 GAMES", W(60, "24"), "#22222a", 100), stamp("endC", "3 OUT OF 4", sh("endC").a + 3, RED, 130),
+  stamp("v3", "12 OUT OF 12", W(56, "12"), GRN, 130), top(stamp("v4M", "GEMINI'S CITY", W(57, "gemini's", 2), "#3f7fe8", 110)), top(stamp("v4G", "GPT'S CITY", W(57, "gpt's"), "#12a37f", 110)),
+  stamp("v5C", "0 VOTES", Math.max(sh("v5C").a + 3, W(58, "picked")), RED, 130), plaza(stamp("end", "1 RUN, 24 GAMES", W(60, "24"), "#22222a", 100)), stamp("endC", "3 OUT OF 4", sh("endC").a + 3, RED, 130),
 ] as Item[]).filter((i) => i.f1 - i.f0 > 8);
 export const CAPTION_MUTE: [number, number][] = [];
