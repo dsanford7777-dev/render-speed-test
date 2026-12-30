@@ -34,7 +34,7 @@ const CUTS: [string, number][] = [
   ["row30", A(6)], ["slot", C(6, "after")],
   ["rush", A(7)], ["europe", C(7, "crews")], ["brief", C(7, "parts")], ["notime", C(7, "one")],
   // 2 Ten men
-  ["pilot", A(8)], ["cop", C(8, "before")], ["ownplane", C(8, "he")], ["brothers", C(8, "after")],
+  ["pilot", A(8)], ["cop", C(8, "before")], ["ownplane", Cn(8, "he", 2)], ["brothers", C(8, "after")],
   ["fixer", A(9)], ["family", C(9, "he")],
   ["navi", A(10)], ["suppes", C(10, "bombardier")], ["cartoon", C(10, "drew")],
   ["hinds", A(11)],
@@ -86,7 +86,7 @@ const CUTS: [string, number][] = [
   ["todayR", A(50)], ["bm", Cn(50, "bomber", 1)],
   ["wrecktoday", A(51)], ["engines", C(51, "engines")],
   ["haul", A(52)], ["museum", C(52, "some")], ["gun", C(52, "buffalo")],
-  ["hiker", A(53)], ["shines", C(53, "you")], ["flashT", C(53, "same")],
+  ["hiker", A(53)], ["shines", Cn(53, "you", 2)], ["flashT", C(53, "same")],
   ["q", A(54)],
   // the end card (2D, drawn over this): a shot of its own so the music runs under it
   ["endcard", VOICE_END],
