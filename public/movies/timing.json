@@ -10761,7 +10761,7 @@
    "kind": "tag",
    "text": "GATTACA (1997)",
    "f0": 5862,
-   "f1": 6042
+   "f1": 5954
   },
   {
    "key": "t-ro",
@@ -10775,7 +10775,7 @@
    "kind": "tag",
    "text": "THE RUNNING MAN (1987)",
    "f0": 9404,
-   "f1": 9581
+   "f1": 9496
   },
   {
    "key": "t-il",
@@ -10904,6 +10904,20 @@
    "f1": 9404
   },
   {
+   "key": "s-rm1M",
+   "kind": "stamp",
+   "text": "FAKE VIDEO",
+   "f0": 9839,
+   "f1": 9871
+  },
+  {
+   "key": "s-paF",
+   "kind": "stamp",
+   "text": "FAKE VIDEOS",
+   "f0": 19570,
+   "f1": 19604
+  },
+  {
    "key": "s-rm2D",
    "kind": "stamp",
    "text": "$25 MILLION",
@@ -10972,20 +10986,6 @@
    "text": "MOSTLY NOT EXPECTED",
    "f0": 19850,
    "f1": 19880
-  },
-  {
-   "key": "p-endC",
-   "kind": "pill",
-   "text": "HER?",
-   "f0": 20038,
-   "f1": 20095
-  },
-  {
-   "key": "s-bl6",
-   "kind": "stamp",
-   "text": "NOT OFF THE HOOK",
-   "f0": 18864,
-   "f1": 18883
   }
  ]
 }

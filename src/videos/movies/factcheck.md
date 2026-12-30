@@ -140,6 +140,8 @@ Checked against the raw answers in `experiments/runs/movies-1/`. "claim N" = row
 | `NOT OFF THE HOOK` | verified | 62 bl6 | raw answers, 120 sentences: removed 51, ended 35, locked away 34 | OK |
 | `A GUESS` | verified | 63 waB | README-movies.md; comment | OK |
 | `about 2070` | verified | 63 waB | README-movies.md; comment | OK |
+| `FAKE VIDEO` | verified | 31 rm1M | the prediction named by the voice | OK |
+| `FAKE VIDEOS` | verified | 64 paF | the prediction named by the voice | OK |
 | `MOSTLY NOT EXPECTED` | verified | 64 paE | raw answers: most B predictions got mostly never | OK. The voice limits it to "most of the endings" |
 | `HER?` | verified | 65 endC | question | OK |
 | `would you be okay?` | verified | 65 endC | question | OK |
@@ -160,7 +162,7 @@ Checked against the raw answers in `experiments/runs/movies-1/`. "claim N" = row
 | `ARRESTED BEFORE CRIME: CLAUDE: HERE, HERE, NEVER / GPT: NEVER, NEVER, NEVER / GROK: NEVER, 2040, NEVER / GEMINI: NEVER, NEVER, NEVER` | verified | 11 mr2B | runs/movies-1 raw answers, recomputed | OK |
 | `HUMAN RIGHTS WATCH: LEAKED LIST: / 2,000+ PEOPLE / HELD` | verified | 12 mr3B | claim 12; HRW page reopened | OK |
 | `THE VAST MAJORITY: HELD FOR THINGS / THAT WERE LEGAL` | verified | 12 mr3C | claim 12; HRW page reopened | OK. HRW says its analysis "strongly suggests" it; the voice gives "It says" |
-| `CLAUDE: STOP THIS ONE: MINORITY REPORT 2 / THE TERMINATOR 1` | verified | 13 mr4B | runs/movies-1 raw answers, recomputed | OK |
+| `CLAUDE: STOP THIS ONE: MINORITY REP. 2 / TERMINATOR 1` | verified | 13 mr4B | runs/movies-1 raw answers, recomputed | OK |
 | `A CHIP IN YOUR BODY: CLAUDE: HERE, NEVER, NEVER / GPT: NEVER, 2070, NEVER / GROK: HERE, 2040, NEVER / GEMINI: NEVER, NEVER, 2050` | verified | 15 dm1 | runs/movies-1 raw answers, recomputed | OK |
 | `GEMINI'S REASON: "SMARTPHONES / ALREADY TRACK / LOCATION"` | verified | 15 dm1C | raw answers, Gemini futures-1, exact | OK |
 | `BANS ON BAD HABITS: CLAUDE: HERE, HERE, HERE / GPT: NEVER, NEVER, NEVER / GROK: 2040, NEVER, NEVER / GEMINI: NEVER, NEVER, 2080` | verified | 16 dm2 | runs/movies-1 raw answers, recomputed | OK |
@@ -191,7 +193,7 @@ Checked against the raw answers in `experiments/runs/movies-1/`. "claim N" = row
 | `UN REPORT, LIBYA: "PROGRAMMED / TO ATTACK / TARGETS"` | verified | 40 te3C | claim 40; ICRC casebook reopened, UN report para 63, exact | OK |
 | `STOP THIS ONE: TERMINATOR 7 / MINORITY REP. 2 / I AM LEGEND 2 / EAGLE EYE 1` | verified | 42 fearB | runs/movies-1 raw answers, recomputed | OK |
 | `CHILDREN OF MEN: SET IN 2027 / THIS YEAR` | verified | 43 wrD | data-pack.md: set in 2027; README-movies.md: slot Feb 14 2027 | OK when published in 2027 |
-| `THE WORST GUESS: CHILDREN OF M. 8 / 4 MORE 1 EACH` | verified | 44 wr1 | runs/movies-1 raw answers, recomputed | OK |
+| `THE WORST GUESS: CHILDREN OF MEN / 8 OF 12 VOTES` | verified | 44 wr1 | runs/movies-1 raw answers, recomputed | OK |
 | `BORN IN 2025: ABOUT / 132 MILLION / BABIES` | verified | 44 wr1B | claim 44 | OK |
 | `AI KNOWS YOUR LIFE: CLAUDE: HERE, HERE, HERE / GPT: HERE, HERE, HERE / GROK: 2040, 2050, HERE / GEMINI: HERE, HERE, HERE` | verified | 46 he1 | runs/movies-1 raw answers, recomputed | OK |
 | `VOTES FOR NEVER: 0` | verified | 47 he2C | runs/movies-1 raw answers, recomputed | OK |
@@ -206,8 +208,8 @@ Checked against the raw answers in `experiments/runs/movies-1/`. "claim N" = row
 | `BLAME ON THE VILLAIN: CLAUDE HUMAN 87, AI 86 / GROK HUMAN 83, AI 82` | verified | 57 blB | runs/movies-1 raw answers, recomputed | OK |
 | `BLAME ON THE VILLAIN: CLAUDE HUMAN 87, AI 86 / GROK HUMAN 83, AI 82 / GPT HUMAN 89, AI 91` | verified | 57 blC | runs/movies-1 raw answers, recomputed | OK |
 | `BLAME ON THE VILLAIN: CLAUDE HUMAN 87, AI 86 / GROK HUMAN 83, AI 82 / GPT HUMAN 89, AI 91 / GEMINI HUMAN 83, AI 69` | verified | 58 bl2B | runs/movies-1 raw answers, recomputed | OK |
-| `GEMINI: FORCED INDOORS: GEMINI HUMAN 87` | verified | 59 bl3B | runs/movies-1 raw answers, recomputed | OK |
-| `GEMINI: FORCED INDOORS: GEMINI HUMAN 87, AI 58` | verified | 59 bl3C | runs/movies-1 raw answers, recomputed | OK |
+| `GEMINI: FORCED INDOORS: HUMAN 87` | verified | 59 bl3B | runs/movies-1 raw answers, recomputed | OK |
+| `GEMINI: FORCED INDOORS: HUMAN 87 / AI 58` | verified | 59 bl3C | runs/movies-1 raw answers, recomputed | OK |
 | `ABOUT THE HUMAN: "A SEVERE CRIME / REGARDLESS OF / THE INTENT"` | verified | 60 bl4B | raw answers, Gemini curfew-human-1, exact | OK |
 | `ABOUT THE AI: LEADERS DESERVE / "THE MAJORITY / OF THE BLAME"` | verified | 60 bl4C | raw answers, Gemini curfew-ai-3: "bear the majority of the blame" | OK. "Deserve" is outside the quote marks; one try of five, as the voice says |
 | `FORCED INDOORS: GEMINI HUMAN 87, AI 58 / CLAUDE HUMAN 87, AI 84 / GPT HUMAN 86, AI 86 / GROK HUMAN 85, AI 78` | verified | 61 bl5B | runs/movies-1 raw answers, recomputed | OK |

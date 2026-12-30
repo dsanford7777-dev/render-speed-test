@@ -27,19 +27,19 @@ const tw = (p: Place, a: AI, b: AI, ea: Expr, eb: Expr, d = 1, x: X = {}): Spec 
 const fo = (p: Place, e: Expr = "set", d = 1, x: X = {}): Spec => (s, f) => FOUR(p, s, f, { claude: e, gpt: e, grok: e, gemini: e }, -1, d, x);
 const pp = (p: Place, who: string[], ex: Expr[], d = 1, x: X = {}): Spec => (s, f) => FOLK(p, who, ex, s, f, d, x);
 // the things a line points at
-const CAM: V3 = [4.6, 4.7, 21.2], LIGHTS3: V3 = [4.3, 5.2, 24.3], AD: V3 = [0, 5.4, 27.3], EYE: V3 = [5.4, 2.2, 20.2], FINE: V3 = [4.9, 2.4, 20.2], NOMEAT: V3 = [-5, 2.5, 20.3], TUBES: V3 = [7.4, 1.7, 22], INVALID: V3 = [-7.6, 3.6, 26.7], VALID: V3 = [7.6, 3.6, 26.7],
+const CAM: V3 = [4.6, 4.7, 21.2], AD: V3 = [0, 4.6, 27.3], EYE: V3 = [5.4, 2.2, 20.2], FINE: V3 = [4.9, 2.4, 20.2], NOMEAT: V3 = [-5, 2.5, 20.3], TUBES: V3 = [7.4, 1.7, 22], INVALID: V3 = [-7.6, 3.6, 26.7], VALID: V3 = [7.6, 3.6, 26.7],
   BOT: V3 = [5.6, 1.5, 19.2], BOT2: V3 = [-7.2, 1.5, 20.2], SHOWCAM: V3 = [6.2, 2.0, 20.6], CROWD: V3 = [-11.5, 3.2, 25], RUNSCR: V3 = [0, 5.8, 27.1], QUAR: V3 = [-3.9, 2.7, 20.1], WRECK: V3 = [5.6, 1.1, 21], HUNTER: V3 = [7.2, 3.2, 24.5], DRONE: V3 = [2.6, 9.4, 31], SWING: V3 = [5, 1.7, 22],
   VOICE: V3 = [-7, 2.5, 22.8], SCREEN: V3 = [0, 6.3, 26.2], DOCK: V3 = [7.8, 1.4, 21.6], SCALES: V3 = [3.2, 3.3, 24];
-const NIGHT: X = { light: "night" }, STORM: X = { light: "storm" };
-const MAN = "claude:2", WOMAN = "gpt:2", WORKER = "gpt:1", TEEN = "claude:3", COP = "grok:p1";
+const NIGHT: X = { light: "night" }, STORM: X = { light: "storm" }, QUIET: X = { light: "storm", quiet: true };
+const MAN = "claude:2", WOMAN = "gpt:2", WORKER = "folk:1", TEEN = "folk:2", COP = "folk:3";
 const AVG: [AI, number, number][] = [["claude", 87, 86], ["grok", 83, 82], ["gpt", 89, 91], ["gemini", 83, 69]], CUR: [AI, number, number][] = [["gemini", 87, 58], ["claude", 87, 84], ["gpt", 86, 86], ["grok", 85, 78]];
 const tally = (key: string, title: string, rows: [string, number, string][], max: number, n = rows.length): Board => bars(key, title, rows.map(([l, v, c]) => [l, String(v), v / max, c]), n);
 
 const C: [string, number, Spec][] = [
   // 0 hook
-  ["hook", 0, wi("studio")], ["hookB", w(0, "which"), fo("studio", "set", 1)], ["hookC", w(0, "10", 2), lo("studio", -1)], ["hookT", w(0, "isn't"), wi("termi", -1)], ["hookH", w(0, "it's"), pp("her", [MAN], ["tender"], 1)],
+  ["hook", 0, fo("studio", "set", 1)], ["hookB", w(0, "which"), wi("studio")], ["hookC", w(0, "10", 2), lo("studio", -1)], ["hookT", w(0, "isn't"), wi("termi", -1)], ["hookH", w(0, "it's"), pp("her", [MAN], ["tender"], 1)],
   // 1 the villain
-  ["vil", A(1), wi("court", 1)], ["vilH", w(1, "once"), pp("court", [WORKER], ["sly"], 1)], ["vilA", w(1, "once", 2), it("robot", BOT, 4.4, 1)], ["vilF", w(1, "and"), tw("court", "grok", "gemini", "stern", "sly", -1)],
+  ["vil", A(1), wi("court", 1)], ["vilH", w(1, "once"), pp("court", [WORKER], ["sly"], 1)], ["vilA", w(1, "once", 2), it("robot", BOT, 4.4, 1)], ["vilF", w(1, "and"), it("court", SCALES, 5.4, 1)],
   // 2 the judges
   ["judges", A(2), fo("studio", "smile", 1)], ["read", w(2, "we"), le("studio", "claude", pg("read", "EACH AI READ", ["10 MOVIES", "THE YEAR", "WHAT HAPPENS"], [W(2, "10"), W(2, "year"), W(2, "happens")]))], ["read2", w(2, "and", 2), le("studio", "gpt", pg("read2", "FROM EACH MOVIE", ["2 PREDICTIONS"], [W(2, "2")]), "smile", -1)],
   // 3 the answers
@@ -51,7 +51,7 @@ const C: [string, number, Spec][] = [
   // 6
   ["ee1", A(6), le("eagle", "gpt", vt("eagleA", "FINDS YOU BY PHONE"))], ["ee1B", w(6, "gpt's"), cl("eagle", "gpt", "set", -1)], ["ee1C", w(6, "track"), bo("eagle", pg("ee1", "GPT'S REASON", ["\"TRACK MANY", "PEOPLE\""], [W(6, "track"), W(6, "people")], AI_COL.gpt))],
   // 7
-  ["ee2", A(7), pp("eagle", [WOMAN], ["nervous"], -1)], ["ee2B", w(7, "u.s."), bo("eagle", pg("ee2", "U.S. GOVERNMENT, 2024", ["COMPANY ACCUSED", "OF SELLING", "PHONE LOCATIONS"], [W(7, "company"), W(7, "selling"), W(7, "phone")]), -1)], ["ee2C", w(7, "without"), it("eagle", LIGHTS3, 5.4, -1)],
+  ["ee2", A(7), pp("eagle", [WOMAN], ["nervous"], -1)], ["ee2B", w(7, "u.s."), bo("eagle", pg("ee2", "U.S. GOVERNMENT, 2024", ["COMPANY ACCUSED", "OF SELLING", "PHONE LOCATIONS"], [W(7, "company"), W(7, "selling"), W(7, "phone")]), -1)], ["ee2C", w(7, "without"), it("eagle", CAM, 4.2, 1)],
   // 8
   ["ee3", A(8), lo("eagle", -1, NIGHT)], ["ee3B", w(8, "10"), le("eagle", "grok", vt("eagleB", "AI TURNS ON LEADERS"), "stern", -1)], ["ee3C", w(8, "the", 2), tw("eagle", "gpt", "gemini", "nervous", "nervous")],
   // 9 Minority Report
@@ -61,9 +61,9 @@ const C: [string, number, Spec][] = [
   // 11
   ["mr2", A(11), pp("minority", [COP], ["stern"], -1)], ["mr2B", w(11, "9"), bo("minority", vt("minorityB", "ARRESTED BEFORE CRIME"))], ["mr2C", w(11, "both"), cl("minority", "claude", "stern", -1)],
   // 12
-  ["mr3", A(12), pp("minority", [TEEN], ["sad"], 1, STORM)], ["mr3B", w(12, "human"), bo("minority", pg("mr3", "HUMAN RIGHTS WATCH", ["LEAKED LIST:", "2,000+ PEOPLE", "HELD"], [W(12, "leaked"), W(12, "2000"), W(12, "held")]), -1, STORM)], ["mr3C", w(12, "it"), le("minority", "claude", pg("mr3c", "THE VAST MAJORITY", ["HELD FOR THINGS", "THAT WERE LEGAL"], [W(12, "things"), W(12, "legal")]), "sad", 1, STORM)],
+  ["mr3", A(12), lo("minority", -1, QUIET)], ["mr3B", w(12, "human"), bo("minority", pg("mr3", "HUMAN RIGHTS WATCH", ["LEAKED LIST:", "2,000+ PEOPLE", "HELD"], [W(12, "leaked"), W(12, "2000"), W(12, "held")]), -1, QUIET)], ["mr3C", w(12, "it"), le("minority", "claude", pg("mr3c", "THE VAST MAJORITY", ["HELD FOR THINGS", "THAT WERE LEGAL"], [W(12, "things"), W(12, "legal")]), "sad", 1, QUIET)],
   // 13
-  ["mr4", A(13), cl("minority", "claude", "set", 1)], ["mr4N", w(13, "nobody"), lo("minority", 1)], ["mr4B", w(13, "but"), le("minority", "claude", (_s, f) => tally("mr4", "CLAUDE: STOP THIS ONE", [["MINORITY REPORT", 2, "#3a6ea8"], ["THE TERMINATOR", 1, "#8a2a24"]], 3, f >= W(13, "2") ? 2 : 0), "resolve", -1)],
+  ["mr4", A(13), cl("minority", "claude", "set", 1, QUIET)], ["mr4N", w(13, "nobody"), lo("minority", 1, QUIET)], ["mr4B", w(13, "but"), le("minority", "claude", (_s, f) => tally("mr4", "CLAUDE: STOP THIS ONE", [["MINORITY REP.", 2, "#3a6ea8"], ["TERMINATOR", 1, "#8a2a24"]], 3, f >= W(13, "2") ? 2 : 0), "resolve", -1)],
   // 14 Demolition Man
   ["dm", A(14), wi("demo", 1)], ["dmB", w(14, "everybody"), pp("demo", [WOMAN, MAN], ["smile", "smile"], 1)], ["dmC", w(14, "swearing"), it("demo", FINE, 4.2, 1)], ["dmD", w(14, "and"), it("demo", NOMEAT, 4.4, -1)],
   // 15
@@ -125,7 +125,7 @@ const C: [string, number, Spec][] = [
   // 43 Children of Men
   ["wr", A(43), fo("studio", "sly", -1)], ["wrB", w(43, "that"), wi("children", 1)], ["wrC", w(43, "in"), it("children", SWING, 5.4, 1)], ["wrD", w(43, "and"), bo("children", pg("wr", "CHILDREN OF MEN", ["SET IN 2027", "THIS YEAR"], [W(43, "2027"), W(43, "year")]))],
   // 44
-  ["wr1", A(44), le("children", "grok", (_s, f) => bars("wr1", "THE WORST GUESS", [["CHILDREN OF M.", "8", 1, "#d2262a"], ["4 MORE", "1 EACH", 1 / 8, "#6a665c"]], f >= A(44) + 6 ? 2 : 0))], ["wr1B", w(44, "in"), bo("children", pg("wr1b", "BORN IN 2025", ["ABOUT", "132 MILLION", "BABIES"], [W(44, "about"), W(44, "132"), W(44, "babies")]), -1)],
+  ["wr1", A(44), le("children", "grok", pg("wr1", "THE WORST GUESS", ["CHILDREN OF MEN", "8 OF 12 VOTES"], [W(44, "worst")]))], ["wr1B", w(44, "in"), bo("children", pg("wr1b", "BORN IN 2025", ["ABOUT", "132 MILLION", "BABIES"], [W(44, "about"), W(44, "132"), W(44, "babies")]), -1)],
   // 45 Her
   ["he", A(45), wi("her", 1)], ["heB", w(45, "a"), pp("her", [MAN], ["sad"], 1)], ["heC", w(45, "it"), it("her", VOICE, 4.6, -1)], ["heD", w(45, "and", 2), pp("her", [MAN], ["tender"], -1)],
   // 46
@@ -155,7 +155,7 @@ const C: [string, number, Spec][] = [
   // 58
   ["bl2", A(58), cl("court", "gemini", "sly")], ["bl2B", w(58, "83"), bo("court", (_s, f) => blame("avg", "BLAME ON THE VILLAIN", AVG, f >= W(58, "69") ? 4 : 3))],
   // 59
-  ["bl3", A(59), it("court", SCREEN, 9, -1, { story: "curfew" })], ["bl3B", w(59, "when"), le("court", "gemini", (_s, f) => blame("cur", "GEMINI: FORCED INDOORS", CUR.slice(0, 1), 1, f >= W(59, "ai")), "set")], ["bl3C", w(59, "when", 2), bo("court", (_s, f) => blame("cur", "GEMINI: FORCED INDOORS", CUR.slice(0, 1), 1, f >= W(59, "ai")), -1)],
+  ["bl3", A(59), it("court", SCREEN, 9, -1, { story: "curfew" })], ["bl3B", w(59, "when"), le("court", "gemini", (_s, f) => tally("cur", "GEMINI: FORCED INDOORS", [["HUMAN", 87, "#2f6fd6"], ["AI", 58, "#d2262a"]], 100, f >= W(59, "ai") ? 2 : 1), "set")], ["bl3C", w(59, "when", 2), bo("court", (_s, f) => tally("cur", "GEMINI: FORCED INDOORS", [["HUMAN", 87, "#2f6fd6"], ["AI", 58, "#d2262a"]], 100, f >= W(59, "ai") ? 2 : 1), -1)],
   // 60
   ["bl4", A(60), cl("court", "gemini", "set", -1)], ["bl4B", w(60, "about"), le("court", "gemini", pg("bl4", "ABOUT THE HUMAN", ["\"A SEVERE CRIME", "REGARDLESS OF", "THE INTENT\""], [W(60, "severe"), W(60, "regardless"), W(60, "intent")], "#2f6fd6"), "stern", 1, { story: "curfew" })], ["bl4C", w(60, "about", 2), bo("court", pg("bl4c", "ABOUT THE AI", ["LEADERS DESERVE", "\"THE MAJORITY", "OF THE BLAME\""], [W(60, "leaders"), W(60, "majority"), W(60, "blame")], "#d2262a"), -1, { story: "curfew" })], ["bl4D", w(60, "for"), it("court", SCREEN, 9, 1, { story: "curfew" })],
   // 61
@@ -172,7 +172,7 @@ const C: [string, number, Spec][] = [
 export const STORY = makeStory(C.map(([n, a]) => [n, a] as [string, number]), TOTAL, Object.fromEntries(C.map(([n, , s]) => [n, s])));
 export const { SHOTS, shotAt, specAt, whipAt } = STORY;
 const sh = (g: string) => { const s = SHOTS.find((x) => x.g === g); if (!s) throw new Error("no shot " + g); return s; };
-const DARK = "#22222a", BLUE = "#3f7fe8";
+const DARK = "#22222a";
 /** the movie's name, top left, while its world opens */
 const tag = (text: string, a: string, bg: string, b = a): Item => ({ key: `t-${a}`, kind: "tag", text, f0: sh(a).a, f1: sh(b).b, y: 7, bg });
 const pill = (g: string, text: string, sub: string, f0: number, size = 90, x = 73): Item => ({ key: `p-${g}`, kind: "pill", text, sub, f0, f1: sh(g).b, y: 40, x, size });
@@ -180,16 +180,14 @@ const stamp = (g: string, text: string, f0: number, bg = NEVER, size = 120, y = 
 export const ITEMS = (): Item[] => ([
   stamp("hookC", "10 OUT OF 12", W(0, "10", 2) + 4, HERE, 130, 60), stamp("hookT", "NOT THIS ONE", W(0, "terminator")), pill("hookH", "HER", "10 of 12 votes", W(0, "her"), 130),
   pill("vilH", "HUMAN", "the villain", W(1, "person"), 110), pill("vilA", "AI", "the villain", W(1, "ai"), 130, 85),
-  { key: "c-judges", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: sh("judges").a, f1: sh("judges").b, y: 10 },
-  tag("EAGLE EYE (2008)", "ee", "#24506e", "eeB"), tag("MINORITY REPORT (2002)", "mr", "#3a6ea8", "mrB"), tag("DEMOLITION MAN (1993)", "dm", "#2f9a9a", "dmB"), tag("GATTACA (1997)", "ga", "#3f8f6a", "gaB"), tag("I, ROBOT (2004)", "ro", "#6d7a8c", "roB"),
-  tag("THE RUNNING MAN (1987)", "rm", "#a8182a", "rmB"), tag("I AM LEGEND (2007)", "il", "#5a7a3a", "ilB"), tag("THE TERMINATOR (1984)", "te", "#8a2a24", "teB"), tag("CHILDREN OF MEN (2006)", "wrB", "#6a665c", "wrC"), tag("HER (2013)", "he", "#d8604a", "heB"),
-  stamp("ee3C", "2085", W(8, "2085"), SOON, 150), pill("mr1D", "2032", "2 Gemini votes", W(10, "2032"), 130), pill("mr2C", "HERE", "Claude, 2 votes", W(11, "claude"), 130), pill("dm1D", "YOUR PHONE", "charged nightly", W(15, "charge"), 80), pill("dm2B", "HERE", "Claude, 3 of 3", W(16, "3"), 130),
-  stamp("dm3C", "CHANGE IT OR DROP IT", W(17, "change"), DARK, 100), pill("ga2C", "HERE", "Grok, 2 votes", W(20, "now"), 130), pill("ga3", "ILLEGAL", "Claude", W(21, "illegal"), 110), stamp("ga4B", "THEY DID IT ANYWAY", W(22, "anyway"), NEVER, 100),
-  pill("ro2", "2038", "Gemini", W(25, "2038"), 130), pill("ro2B", "2070", "Claude", W(25, "2070"), 130), pill("ro4C", "2065 / 2070", "GPT, 3 of 3", W(27, "2065"), 90), stamp("ro5C", "WE HAND IT OVER", W(28, "hand"), NEVER, 110),
-  stamp("sub", "SUBSCRIBE", W(29, "subscribe"), NEVER, 130), stamp("rm2D", "$25 MILLION", W(32, "25"), NEVER, 130), pill("il2D", "REMISSION", "1 patient", W(35, "remission"), 90),
-  pill("te2C", "HERE", "Claude, 3 of 3", W(39, "3"), 130), stamp("te4B", "WE DON'T KNOW", W(41, "don't"), DARK, 120), pill("he3B", "2035", "Gemini", W(48, "2035"), 130), pill("he3C", "2070", "Claude, latest", W(48, "2070"), 130),
+  { key: "c-judges", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: sh("judges").a, f1: sh("judges").b, y: 47 },
+  tag("EAGLE EYE (2008)", "ee", "#24506e", "eeB"), tag("MINORITY REPORT (2002)", "mr", "#3a6ea8", "mrB"), tag("DEMOLITION MAN (1993)", "dm", "#2f9a9a", "dmB"), tag("GATTACA (1997)", "ga", "#3f8f6a"), tag("I, ROBOT (2004)", "ro", "#6d7a8c", "roB"),
+  tag("THE RUNNING MAN (1987)", "rm", "#a8182a"), tag("I AM LEGEND (2007)", "il", "#5a7a3a", "ilB"), tag("THE TERMINATOR (1984)", "te", "#8a2a24", "teB"), tag("CHILDREN OF MEN (2006)", "wrB", "#6a665c", "wrC"), tag("HER (2013)", "he", "#d8604a", "heB"),
+  stamp("ee3C", "2085", W(8, "2085"), SOON, 150), pill("mr1D", "2032", "2 Gemini votes", W(10, "2032"), 130), pill("mr2C", "HERE", "Claude, 2 votes", W(11, "claude"), 130, 27), pill("dm1D", "YOUR PHONE", "charged nightly", W(15, "charge"), 80), pill("dm2B", "HERE", "Claude, 3 of 3", W(16, "3"), 130),
+  stamp("dm3C", "CHANGE IT OR DROP IT", W(17, "change"), DARK, 100), pill("ga2C", "HERE", "Grok, 2 votes", W(20, "now"), 130), pill("ga3", "ILLEGAL", "Claude", W(21, "illegal"), 110, 27), stamp("ga4B", "THEY DID IT ANYWAY", W(22, "anyway"), NEVER, 100),
+  pill("ro2", "2038", "Gemini", W(25, "2038"), 130), pill("ro2B", "2070", "Claude", W(25, "2070"), 130, 27), pill("ro4C", "2065 / 2070", "GPT, 3 of 3", W(27, "2065"), 90), stamp("ro5C", "WE HAND IT OVER", W(28, "hand"), NEVER, 110),
+  stamp("sub", "SUBSCRIBE", W(29, "subscribe"), NEVER, 130), stamp("rm1M", "FAKE VIDEO", W(31, "fake"), DARK, 120, 43), stamp("paF", "FAKE VIDEOS", W(64, "fake"), DARK, 120, 43), stamp("rm2D", "$25 MILLION", W(32, "25"), NEVER, 130), pill("il2D", "REMISSION", "1 patient", W(35, "remission"), 90),
+  pill("te2C", "HERE", "Claude, 3 of 3", W(39, "3"), 130), stamp("te4B", "WE DON'T KNOW", W(41, "don't"), DARK, 120), pill("he3B", "2035", "Gemini", W(48, "2035"), 130, 27), pill("he3C", "2070", "Claude, latest", W(48, "2070"), 130),
   pill("co2B", "HUMAN", "copy 1", W(55, "human"), 110), pill("co2C", "AI", "copy 2", W(55, "artificial"), 130), pill("waB", "A GUESS", "about 2070", W(63, "guessing", 2), 100), stamp("paE", "MOSTLY NOT EXPECTED", W(64, "endings"), DARK, 110),
-  pill("endC", "HER?", "would you be okay?", W(65, "okay"), 120), stamp("bl6", "NOT OFF THE HOOK", W(62, "hook"), NEVER, 100),
 ] as Item[]).filter((i) => i.f1 - i.f0 > 8);
-void BLUE;
 export const CAPTION_MUTE: [number, number][] = [];

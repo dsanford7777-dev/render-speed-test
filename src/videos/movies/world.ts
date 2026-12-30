@@ -15,7 +15,7 @@ import type { Board } from "./paint";
 
 export type { Person3 };
 export type Light = "day" | "storm" | "dusk" | "night";
-export type IsSt = { light?: Light; place: Place; /** the courtroom screen */ story?: "capital" | "curfew" | "launch" | "ask"; cam: { pos: V3; look: V3; fov: number; roll?: number }; focus?: V3; dof?: number; shadowR?: number; people?: Person3[];
+export type IsSt = { light?: Light; place: Place; /** the courtroom screen */ quiet?: boolean; /** quiet = the mall's ads are off */ story?: "capital" | "curfew" | "launch" | "ask"; cam: { pos: V3; look: V3; fov: number; roll?: number }; focus?: V3; dof?: number; shadowR?: number; people?: Person3[];
   /** the notice board: what it shows, where it stands */
   board?: { b: Board; x: number; z: number; ry?: number; s?: number };
   closeup?: boolean; subjects?: [string, V3, number][] };
@@ -84,7 +84,7 @@ export class MovieWorld {
     for (const k of ["day", "storm", "dusk", "night"] as Light[]) S.skies[k].visible = light === k;
     if (light === "night") WIN.color.setRGB(1.35, 1.0, 0.5); else if (light === "dusk") WIN.color.setRGB(1.1, 0.82, 0.45); else WIN.color.set("#7f9fb8");
     if (light === "night" || light === "dusk") LAMP.color.setRGB(2.4, 2.0, 1.2); else LAMP.color.set("#fff6dc");
-    for (const k of PLACES) S.places[k].group.visible = k === st.place; S.places[st.place].tick?.(t); if (st.place === "court") S.court.show(st.story ?? "ask");
+    for (const k of PLACES) S.places[k].group.visible = k === st.place; S.places[st.place].tick?.(t); if (st.place === "minority") S.places.minority.group.getObjectByName("ads")!.visible = !st.quiet; if (st.place === "court") S.court.show(st.story ?? "ask");
     S.board.group.visible = !!st.board; S.board.mat.color.setScalar(light === "night" ? 0.8 : light === "storm" ? 0.86 : 0.93);
     if (st.board) { const bd = st.board; S.board.group.position.set(bd.x, 0.05, bd.z); S.board.group.rotation.y = bd.ry ?? 0; S.board.group.scale.setScalar(bd.s ?? 1); if (this.faceKey !== bd.b.key) { this.faceKey = bd.b.key; S.board.mat.map = bd.b.tex(); S.board.mat.needsUpdate = true; } }
     // ---- cast ----
