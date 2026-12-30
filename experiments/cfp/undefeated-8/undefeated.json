@@ -2,7 +2,7 @@
  "seed": "0117",
  "max_usd": 2.5,
  "max_minutes": 100,
- "first_round_run": null,
+ "first_round_run": "undefeated-1a",
  "rules_version": "1",
  "sha256": "c52075a388b85b1bfc9fd7d627cf37e98875f274358452f450c29d803c551517"
 }
