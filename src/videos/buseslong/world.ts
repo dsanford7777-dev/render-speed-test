@@ -18,7 +18,7 @@ import { puffTex, sheetTex } from "../frozen/paint";
 import { V3, FPS, SET, ROAD_SUN, DAWN_SUN, roadY, DEPOT } from "./place";
 import { buildRoad, buildRoom, RoadSet, RoomSet, RoomKind, BLOCKS } from "./dsets";
 import { Bus, Truck, Wagon } from "./vehicles";
-import { formTex, billTex, stripCardTex } from "./dpaint";
+import { formTex, billTex, tapeTex, stripCardTex } from "./dpaint";
 import type { St3, CardKind, Person3 } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
@@ -105,8 +105,8 @@ class CardPool {
     for (let i = 0; i < n; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.visible = false; m.layers.set(layer); m.renderOrder = 3; root.add(m); this.list.push(m); }
   }
   hide() { for (const m of this.list) m.visible = false; }
-  put(k: number, p: V3, cam: THREE.Camera, spin: number, s: number, flat: boolean) { const m = this.list[k]; if (!m) return; m.visible = true; m.position.set(...p);
-    if (flat) m.quaternion.setFromEuler(new THREE.Euler(-Math.PI / 2, 0, spin)); else { m.quaternion.copy(cam.quaternion); m.rotateZ(spin); } m.scale.setScalar(s); }
+  put(k: number, p: V3, cam: THREE.Camera, spin: number, s: number, flat: boolean, w = 1) { const m = this.list[k]; if (!m) return; m.visible = true; m.position.set(...p);
+    if (flat) m.quaternion.setFromEuler(new THREE.Euler(-Math.PI / 2, 0, spin)); else { m.quaternion.copy(cam.quaternion); m.rotateZ(spin); } m.scale.set(s * w, s, s); }
 }
 
 export class BsWorld {
@@ -137,7 +137,7 @@ export class BsWorld {
     for (let k = 0; k < 4; k++) { const b = new Bus("old" + k); b.g.visible = false; R.add(b.g); this.buses.push(b); }
     for (let k = 0; k < DEPOT.rows * DEPOT.cols + 1; k++) { const b = new Bus("new" + k, true); b.paint("yellow"); b.g.visible = false; R.add(b.g); this.modern.push(b); }
     for (const v of [this.truck, this.wagon]) { v.g.visible = false; R.add(v.g); }
-    this.cards = { paper: new CardPool(R, sheetTex(), 6, 0.24, 0.3, NOINK), form: new CardPool(R, formTex(), 3, 0.3, 0.38, NOINK), strip: new CardPool(R, stripCardTex(), 2, 0.12, 0.5, NOINK), bill: new CardPool(R, billTex(), 1, 0.3, 0.38, NOINK) };
+    this.cards = { paper: new CardPool(R, sheetTex(), 6, 0.24, 0.3, NOINK), form: new CardPool(R, formTex(), 3, 0.3, 0.38, NOINK), strip: new CardPool(R, stripCardTex(), 2, 0.12, 0.5, NOINK), bill: new CardPool(R, billTex(), 1, 0.3, 0.38, NOINK), tape: new CardPool(R, tapeTex(), 1, 1, 0.07, NOINK) };
     const puffT = puffTex();
     for (let i = 0; i < 60; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffT, transparent: true, depthWrite: false, fog: false })); s.visible = false; s.layers.set(AFTERINK); R.add(s); this.puffs.push(s); }
     for (const h of HORSES) { const hr = new Horse(h.coat, 0, h.key, h.cloth); hr.western(); hr.rider(false, false); hr.g.visible = false; R.add(hr.g); this.horses.push(hr); }
@@ -186,7 +186,7 @@ export class BsWorld {
     // ---------------- props ----------------
     for (const p of Object.values(this.cards)) p.hide();
     const cn: Record<string, number> = {};
-    for (const cd of st.cards ?? []) { const k = cn[cd.kind] ?? 0; cn[cd.kind] = k + 1; this.cards[cd.kind].put(k, cd.p, cam, cd.spin, cd.s, !!cd.flat); }
+    for (const cd of st.cards ?? []) { const k = cn[cd.kind] ?? 0; cn[cd.kind] = k + 1; this.cards[cd.kind].put(k, cd.p, cam, cd.spin, cd.s, !!cd.flat, cd.w); }
     this.puffs.forEach((s, i) => { const pf = st.puffs?.[i]; s.visible = !!pf; if (pf) { s.position.set(...pf.p); s.scale.setScalar(pf.s); const m2 = s.material as THREE.SpriteMaterial; m2.color.setRGB(...pf.c); m2.opacity = pf.a; m2.rotation = i * 1.7; m2.blending = pf.add ? THREE.AdditiveBlending : THREE.NormalBlending; } });
 
     // ---- cast ----

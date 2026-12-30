@@ -68,8 +68,8 @@ const DOTS: [number, number][] = (() => { const out: [number, number][] = []; le
   while (out.length < 48) { const x = 180 + r() * 860, y = 250 + r() * 400; if (!inside(x, y) || Math.hypot(x - NYC[0], y - NYC[1]) < 60 || out.some(([a, b]) => Math.hypot(a - x, b - y) < 62)) continue; out.push([x, y]); }
   return out; })();
 
-export type PageKind = "states" | "standards" | "law" | "mass" | "wayne" | "all48" | "luce" | "door" | "chrome" | "utah" | "spread" | "minn" | "y1974" | "seats";
-export const PAGES: PageKind[] = ["states", "standards", "law", "mass", "wayne", "all48", "luce", "door", "chrome", "utah", "spread", "minn", "y1974", "seats"];
+export type PageKind = "states" | "standards" | "law" | "mass" | "wayne" | "all48" | "luce" | "door" | "chrome" | "utah" | "spread" | "minn" | "y1974" | "seats" | "each";
+export const PAGES: PageKind[] = ["states", "standards", "law", "mass", "wayne", "all48", "luce", "door", "chrome", "utah", "spread", "minn", "y1974", "seats", "each"];
 /** where a few states sit on the board's simplified map (board px; a marker, not a border) */
 const SPOT: Record<string, [number, number]> = { mass: [1064, 288], utah: [372, 402], minn: [640, 272] };
 /** the wall board (1300 x 880):
@@ -91,7 +91,7 @@ export const boardTex = (kind: PageKind) => ctex("bsBoard_" + kind, 1300, 880, (
     return;
   }
   if (kind === "standards") {
-    fitText(g, "44 STANDARDS", 650, 104, 76, 1100, INK);
+    fitText(g, "THE STANDARDS", 650, 104, 76, 1100, INK);
     // the bus side-on (nose at screen right), drawn in ink
     g.fillStyle = "#e9d6a8"; g.strokeStyle = INK; g.lineWidth = 8;
     g.beginPath(); g.moveTo(200, 620); g.lineTo(200, 330); g.quadraticCurveTo(205, 300, 240, 296); g.lineTo(880, 296); g.quadraticCurveTo(910, 300, 912, 330); g.lineTo(912, 470); g.lineTo(1080, 470); g.lineTo(1100, 520); g.lineTo(1100, 620); g.closePath(); g.fill(); g.stroke();
@@ -104,6 +104,7 @@ export const boardTex = (kind: PageKind) => ctex("bsBoard_" + kind, 1300, 880, (
     arrow(150, 300, 150, 620); fitText(g, "CEILING", 150, 700, 40, 220, RED);
     arrow(830, 250, 890, 250); fitText(g, "DOOR", 860, 210, 44, 220, RED);
     arrow(420, 500, 560, 500); fitText(g, "AISLE", 490, 560, 44, 220, RED);
+    arrow(280, 725, 1100, 725); fitText(g, "LENGTH", 690, 790, 44, 260, RED);
     return;
   }
   const YEL = "#f2a61c", map = (dotCol: (k: number) => string, lines = false) => {
@@ -119,6 +120,8 @@ export const boardTex = (kind: PageKind) => ctex("bsBoard_" + kind, 1300, 880, (
   const body = (x0: number, y0: number, x1: number, y1: number, fill = "#e9d6a8") => { g.fillStyle = fill; g.strokeStyle = INK; g.lineWidth = 8; g.fillRect(x0, y0, x1 - x0, y1 - y0); g.strokeRect(x0, y0, x1 - x0, y1 - y0); };
   if (kind === "mass") { fitText(g, "1869", 650, 104, 86, 1100, INK); map(() => "#d8c8a0"); marker("mass", RED, "MASSACHUSETTS", -110); return; }
   if (kind === "all48") { fitText(g, "1919", 650, 104, 86, 1100, INK); map(() => GREEN); fitText(g, "ALL 48 STATES", 650, 790, 72, 1150, INK); return; }
+  if (kind === "each") { fitText(g, "STATE BY STATE", 650, 104, 86, 1100, INK); const C5 = ["#6a3e8a", "#3f6e4a", "#a83a2e", "#f4f0e4", YEL, "#e8781c"]; map((k) => C5[(k * 5 + 2) % 6]);
+    for (let k = 0; k < DOTS.length; k++) { const [x, y] = DOTS[k]; g.fillStyle = C5[(k * 5 + 2) % 6]; g.beginPath(); g.arc(x, y, 22, 0, 6.3); g.fill(); g.strokeStyle = INK; g.lineWidth = 4; g.stroke(); } return; }
   if (kind === "utah") { fitText(g, "UTAH", 650, 104, 86, 1100, INK); map(() => "#d8c8a0"); marker("utah", YEL, "", 0); return; }
   if (kind === "minn") { fitText(g, "MINNESOTA", 650, 104, 86, 1100, INK); map((k) => (k % 7 === 3 ? "#d8c8a0" : YEL)); marker("minn", "#e8781c", "", 0); return; }
   if (kind === "spread") { map((k) => (k % 5 === 2 ? "#d8c8a0" : YEL)); marker("utah", YEL, "", 0); return; }
@@ -186,6 +189,12 @@ export const boardTex = (kind: PageKind) => ctex("bsBoard_" + kind, 1300, 880, (
   g.fillStyle = INK; g.fillRect(250, 300, 800, 5);
   fitText(g, "REQUIRED", 650, 430, 130, 1000, INK); g.strokeStyle = RED; g.lineWidth = 22; g.beginPath(); g.moveTo(330, 470); g.lineTo(970, 395); g.stroke();
   g.save(); g.translate(650, 650); g.rotate(-0.06); g.strokeStyle = GREEN; g.lineWidth = 14; g.strokeRect(-430, -95, 860, 190); fitText(g, "RECOMMENDED", 0, 6, 130, 800, GREEN); g.restore();
+});
+
+/** the measuring tape: yellow, black edges and tick marks, stretched to its length */
+export const tapeTex = () => ctex("bsTape", 1024, 64, (g) => {
+  g.fillStyle = "#f6d02c"; g.fillRect(0, 0, 1024, 64); g.fillStyle = "#1c1a20"; g.fillRect(0, 0, 1024, 7); g.fillRect(0, 57, 1024, 7);
+  for (let k = 0; k <= 32; k++) g.fillRect(Math.min(1018, k * 32), 7, 6, k % 4 ? 18 : 34);
 });
 
 /** the grant letter Cyr holds up: a letterhead, a few lines, the sum */

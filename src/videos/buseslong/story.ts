@@ -93,8 +93,9 @@ export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?
 /** a horse at p (its hooves on the ground), heading yaw (0: toward +x); gait and stride phase; an optional rider */
 export type HorseSt = { k: number; p: V3; yaw: number; gait: Gait; phase: number; head?: number; rider?: { who: string; expr: Expr; pose?: number } };
 export type Puff = { p: V3; s: number; c: [number, number, number]; a: number; add?: boolean };
-export type CardKind = "paper" | "form" | "strip" | "bill";
-export type Card = { kind: CardKind; p: V3; spin: number; s: number; flat?: boolean };
+export type CardKind = "paper" | "form" | "strip" | "bill" | "tape";
+/** w: stretches the card sideways only (the measuring tape's length in metres) */
+export type Card = { kind: CardKind; p: V3; spin: number; s: number; flat?: boolean; w?: number };
 /** a 1930s bus (k: which of the four), its paint; today's buses (k: which of the depot's, the last one is the stop's) */
 export type BusSt = { k: number; p: V3; yaw: number; paint: Paint };
 /** today's buses: paint (default yellow), the red lamps flashing, the stop arm and the crossing arm swung out (0..1) */
@@ -483,14 +484,26 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     cards: [-1.75, -1.15, -0.55, 0.05, 0.75].map((x, k) => ({ kind: "paper" as CardKind, p: Rm(x, 0.795 + 0.002 * k, 2.05 + 0.16 * (k % 2)), spin: 0.3 * ((k % 3) - 1), s: 1.15, flat: true })),
     cam: mv(s, f, { pos: Rm(1.3, 1.85, -1.2), look: Rm(-0.75, 1.3, 2.6), fov: 30, roll: 0.03 }, { pos: Rm(1.05, 1.82, -0.8), look: Rm(-0.75, 1.3, 2.6), fov: 30, roll: -0.02 }),
     subjects: [["the officials", Rm(-0.95, 1.5, 2.82), 0.3]] }),
-  // How long should a bus be?: the board: the bus drawn with its measurements
-  howlong: bshot("standards", bpx(650, 460), 3.2, 0.5, 32),
-  // How high should the ceiling be?: in on CEILING
-  ceiling: bshot("standards", bpx(200, 520), 1.7, 0.35, 30),
-  // How wide should the aisle be?: in on AISLE
+  // How long should a bus be?: a bus side-on, Cyr and an official holding a tape from its tail to its nose
+  howlong: (s, f) => { const z = RZ - 1.8, y = 1.0, tail: V3 = Rd(-5.0, y, z), nose: V3 = Rd(4.15, y, z), c = gR(-5.45, z), o = gR(4.6, z);
+    return { light: "road", dof: 0, focus: Rd(-0.4, 1.4, z), shadowR: 40, buses: [bus(0, 0, "yellow")],
+      people: [P("cyr", c, "smile", 1, { hw: [tail] }), P("off2", o, "talk", -1, { hw: [nose] })],
+      cards: [{ kind: "tape", p: L3(tail, nose, 0.5), spin: 0, s: 1, w: nose[0] - tail[0] }],
+      cam: mv(s, f, { pos: Rd(-1.6, 2.1, -10.0), look: Rd(-0.4, 1.45, z), fov: 30, roll: 0.02 }, { pos: Rd(-1.0, 2.0, -9.2), look: Rd(-0.4, 1.45, z), fov: 30, roll: -0.01 }),
+      subjects: [["Cyr", head(c), 0.25], ["the official", head(o), 0.25]] }; },
+  // How high should the ceiling be?: an official holds a tape upright beside Cyr, up past his head
+  ceiling: (s, f) => { const c = Rm(0.35, 0, 1.0), o = Rm(-0.75, 0, 1.0), x = -0.2, H = 2.3, hand: V3 = Rm(x, 1.95, 0.95);
+    return { light: "college", dof: 0.3, focus: head(c), key: KEYL, people: [P("cyr", c, "smile", -1), P("off2", o, "talk", 1, { hw: [hand] })],
+      cards: [{ kind: "tape", p: Rm(x, H / 2, 0.95), spin: PI / 2, s: 1, w: H }],
+      cam: mv(s, f, { pos: Rm(-2.0, 1.0, -4.5), look: Rm(-0.15, 1.22, 1.0), fov: 32, roll: -0.03 }, { pos: Rm(-1.7, 1.05, -4.1), look: Rm(-0.15, 1.25, 1.0), fov: 32, roll: 0.02 }),
+      subjects: [["Cyr", head(c), 0.25], ["the official", head(o), 0.25]] }; },
+  // How wide should the aisle be?: the board: the bus drawn with its measurements, in on AISLE
   aisle: bshot("standards", bpx(490, 520), 1.7, -0.35, 30),
-  // Where should the door go?: in on DOOR
-  doorq: bshot("standards", bpx(860, 340), 1.7, 0.35, 30),
+  // Where should the door go?: a bus from the door side, Cyr beside the door, pointing at it
+  doorq: (s, f) => { const c = gR(-0.75, RZ - 1.7), door: V3 = Rd(-1.45, 1.65, RZ - 1.35);
+    return { light: "road", dof: 0.2, focus: head(c), shadowR: 30, buses: [bus(0, 0, "yellow", PI)], people: [P("cyr", c, "talk", -1, { hw: [door] })],
+      cam: kick(mv(s, f, { pos: Rd(-4.3, 1.8, -1.6), look: Rd(-1.3, 1.6, RZ - 1.3), fov: 32, roll: 0.03 }, { pos: Rd(-3.8, 1.75, -0.9), look: Rd(-1.3, 1.6, RZ - 1.3), fov: 32, roll: -0.02 }), f, W(25, "where"), 0.7),
+      subjects: [["Cyr", head(c), 0.25], ["the door", Rd(-1.66, 1.75, RZ - 1.2), 0.3]] }; },
   // Cyr remembered that one question came up more than any other...: Cyr standing at the head of the table
   question: (s, f) => { const c = Rm(-2.7, 0, 2.2);
     return { light: "college", dof: 0.3, focus: head(c), key: KEYL, people: [...TABLE_CAST("smile"), P("cyr", c, "smile", -1)],
@@ -589,8 +602,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // The conference couldn't make a law.: the conference room empty again, chairs pushed back
   nolaw: (s, f) => ({ light: "college", dof: 0, focus: Rm(0.2, 1.0, 2.4), key: KEYL,
     cam: mv(s, f, { pos: Rm(2.4, 1.3, -2.6), look: Rm(0.2, 1.0, 2.8), fov: 32, roll: 0.03 }, { pos: Rm(2.0, 1.4, -2.0), look: Rm(0.2, 1.0, 2.8), fov: 32, roll: -0.02 }), subjects: [["the table", Rm(0.2, 0.8, 1.7), 0.2]] }),
-  // Each state decided for itself.: the map, every state
-  eachstate: bshot("all48", bpx(600, 460), 2.6, -0.6, 32),
+  // Each state decided for itself.: the map, the states in all sorts of colours, no date
+  eachstate: bshot("each", bpx(600, 460), 2.8, -1.15, 32),
   // Utah didn't even wait.: Utah marked
   utah: bshot("utah", bpx(380, 430), 1.9, 0.4, 30, W(38, "utah")),
   // ...and state after state followed.: the map going yellow
