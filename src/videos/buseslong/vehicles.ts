@@ -8,6 +8,7 @@
 import * as THREE from "three";
 import { lam } from "../bridge/build";
 import { busSignTex, stopTex } from "./dpaint";
+import { CABIN } from "./place";
 
 export type Paint = "yellow" | "purple" | "green" | "red" | "white" | "orange" | "rwb";
 /** National School Bus Chrome, near enough: an orange-yellow */
@@ -107,6 +108,33 @@ export class Bus {
     if (p === "rwb") { this.lower.color.set("#b02a2e"); this.hood.color.set("#b02a2e"); this.upper.color.set("#f2efe6"); this.roof.color.set("#26407a"); }
     else for (const m of [this.lower, this.upper, this.roof, this.hood]) m.color.set(COL[p]);
     for (const s of this.signs) s.visible = p === "yellow";
+  }
+}
+
+/** the inside of a bus, 1977 on: tall padded seats set close together. Local: the aisle along z, the front (the camera's
+ *  end) at -z, the floor at y = 0, open above */
+export class Cabin {
+  g = new THREE.Group();
+  constructor() {
+    const G = this.g, floor = lam("bsCabFloor", () => ({ color: "#4a4650" })), wall = lam("bsCabWall", () => ({ color: "#c9c2a8" })), post = lam("bsCabPost", () => ({ color: "#e6e0c8" })), seat = lam("bsCabSeat", () => ({ color: "#2f5c9a" })), pad = lam("bsCabPad", () => ({ color: "#4478ba" })), black = lam("bsBlack", () => ({ color: "#1c1a20" }));
+    mesh(G, box(-1.5, -0.5, -2.4, 1.5, 0, 3.4), floor, false);
+    for (const s of [-1, 1]) {
+      mesh(G, box(s * 1.42 - 0.05, -0.5, -2.4, s * 1.42 + 0.05, 1.2, 3.4), wall, false);
+      mesh(G, box(s * 1.42 - 0.06, 2.1, -2.4, s * 1.42 + 0.06, 3.5, 3.4), wall, false);
+      for (let z = -2.4; z <= 3.4; z += 0.96) mesh(G, box(s * 1.42 - 0.06, 1.2, z - 0.06, s * 1.42 + 0.06, 2.1, z + 0.06), post, false);
+      mesh(G, box(s * 1.36 - 0.02, 1.18, -2.4, s * 1.36 + 0.02, 1.25, 3.4), black, false);
+    }
+    // the back wall with its door and two windows
+    mesh(G, box(-1.45, 0, 3.35, 1.45, 1.2, 3.45), wall, false); mesh(G, box(-1.45, 2.1, 3.35, 1.45, 3.5, 3.45), wall, false);
+    for (const x of [-1.42, -0.42, 0.42, 1.42]) mesh(G, box(x - 0.07, 1.2, 3.35, x + 0.07, 2.1, 3.45), post, false);
+    // the seats: a tall back with a padded top on each side of the aisle
+    for (const z of CABIN.rows) for (const s of [-1, 1]) {
+      const a = Math.min(s * 0.14, s * 1.3), b = Math.max(s * 0.14, s * 1.3);
+      mesh(G, box(a, 0.3, z - 0.07, b, CABIN.top - 0.08, z + 0.07), seat);
+      mesh(G, new THREE.CylinderGeometry(0.11, 0.11, b - a, 16).rotateZ(Math.PI / 2).translate((a + b) / 2, CABIN.top - 0.1, z), pad);
+      for (const x of [a + 0.03, b - 0.03]) mesh(G, new THREE.SphereGeometry(0.11, 14, 10).translate(x, CABIN.top - 0.1, z), pad);
+      for (const x of [a + 0.15, b - 0.15]) mesh(G, box(x - 0.04, 0, z - 0.04, x + 0.04, 0.3, z + 0.04), black);
+    }
   }
 }
 

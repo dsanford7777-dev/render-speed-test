@@ -17,7 +17,7 @@ import { Horse, COATS } from "../hayes/horse";
 import { puffTex, sheetTex } from "../frozen/paint";
 import { V3, FPS, SET, ROAD_SUN, DAWN_SUN, roadY, DEPOT } from "./place";
 import { buildRoad, buildRoom, RoadSet, RoomSet, RoomKind, BLOCKS } from "./dsets";
-import { Bus, Truck, Wagon } from "./vehicles";
+import { Bus, Truck, Wagon, Cabin } from "./vehicles";
 import { formTex, billTex, tapeTex, stripCardTex, swatchTex } from "./dpaint";
 import type { St3, CardKind, Person3 } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
@@ -139,7 +139,7 @@ export class BsWorld {
   private hemi: THREE.HemisphereLight; private sun: THREE.DirectionalLight;
   private fog = new THREE.Fog("#2a2024", 80, 600); private bg = new THREE.Color();
   private road: RoadSet; private room: RoomSet;
-  private buses: Bus[] = []; private modern: Bus[] = []; private truck = new Truck(); private wagon = new Wagon();
+  private buses: Bus[] = []; private modern: Bus[] = []; private truck = new Truck(); private wagon = new Wagon(); private cabin = new Cabin();
   private grass: Grass; private horses: Horse[] = []; private v2 = new THREE.Vector3();
   private cards: Record<CardKind, CardPool>;
   private puffs: THREE.Sprite[] = [];
@@ -160,7 +160,7 @@ export class BsWorld {
     this.grass = new Grass(this.road.group, this.road.turf, 0.8);
     for (let k = 0; k < 4; k++) { const b = new Bus("old" + k); b.g.visible = false; R.add(b.g); this.buses.push(b); }
     for (let k = 0; k < DEPOT.rows * DEPOT.cols + 1; k++) { const b = new Bus("new" + k, true); b.paint("yellow"); b.g.visible = false; R.add(b.g); this.modern.push(b); }
-    for (const v of [this.truck, this.wagon]) { v.g.visible = false; R.add(v.g); }
+    for (const v of [this.truck, this.wagon, this.cabin]) { v.g.visible = false; R.add(v.g); }
     this.cards = { paper: new CardPool(R, sheetTex(), 6, 0.24, 0.3, NOINK), form: new CardPool(R, formTex(), 3, 0.3, 0.38, NOINK), strip: new CardPool(R, stripCardTex(), 2, 0.12, 0.5, NOINK), bill: new CardPool(R, billTex(), 1, 0.3, 0.38, NOINK), tape: new CardPool(R, tapeTex(), 1, 1, 0.07, NOINK),
       sw0: new CardPool(R, swatchTex(0), 1, 0.3, 0.4, NOINK), sw1: new CardPool(R, swatchTex(1), 1, 0.3, 0.4, NOINK), sw2: new CardPool(R, swatchTex(2), 1, 0.3, 0.4, NOINK) };
     this.bulb = makeBulb(); this.bulb.visible = false; R.add(this.bulb);
@@ -207,6 +207,7 @@ export class BsWorld {
     // ---------------- vehicles ----------------
     this.buses.forEach((b, i) => { const q = st.buses?.find((x) => x.k === i); b.g.visible = !!q; if (!q) return; b.g.position.set(...q.p); b.g.rotation.set(0, q.yaw, 0); b.paint(q.paint); });
     this.modern.forEach((b, i) => { const q = st.modern?.find((x) => x.k === i); b.g.visible = !!q; if (!q) return; b.g.position.set(...q.p); b.g.rotation.set(0, q.yaw, 0); b.paint(q.paint ?? "yellow"); b.gear(!!q.flash, q.arm ?? 0, q.cross ?? 0); });
+    this.cabin.g.visible = !!st.cabin; if (st.cabin) this.cabin.g.position.set(...st.cabin);
     this.truck.g.visible = !!st.truck; if (st.truck) { this.truck.g.position.set(...st.truck.p); this.truck.g.rotation.set(0, st.truck.yaw, 0); this.truck.body(st.truck.body ?? "stake"); }
     this.wagon.g.visible = !!st.wagon; if (st.wagon) { this.wagon.g.position.set(...st.wagon.p); this.wagon.g.rotation.set(0, st.wagon.yaw, 0); this.wagon.body(st.wagon.body ?? "box"); }
     // ---------------- props ----------------

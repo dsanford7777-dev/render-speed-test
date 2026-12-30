@@ -7,7 +7,7 @@
 // camera; yaw PI/2: nose toward the camera.
 import { Expr } from "../bridge/toon";
 import type { Gait } from "../hayes/horse";
-import { V3, FPS, Rd, Rm, roadY, ROAD, SOD, DEPOT, DESK, MAP, ROOM, TABLE, SCHOOL, stripAt, PICK, STRIPS } from "./place";
+import { V3, FPS, Rd, Rm, roadY, ROAD, SOD, DEPOT, DESK, MAP, ROOM, TABLE, SCHOOL, stripAt, PICK, STRIPS, CABIN } from "./place";
 import type { PageKind } from "./dpaint";
 import type { Paint } from "./vehicles";
 import { SEG_TIMES, VOICE_END, TOTAL, wordAt } from "./timeline";
@@ -106,6 +106,8 @@ export type St3 = {
   people?: Person3[]; subjects?: [string, V3, number][];
   cards?: Card[]; puffs?: Puff[]; horses?: HorseSt[];
   buses?: BusSt[]; modern?: VehSt[]; truck?: { p: V3; yaw: number; body?: "stake" | "covered" | "hack" }; wagon?: { p: V3; yaw: number; body?: "box" | "hack" };
+  /** the inside of a bus with its tall seats, at this point */
+  cabin?: V3;
   /** the black frame round the picked strip; the board's page */
   ring?: boolean; page?: PageKind;
   /** an electric bulb held up: where its base's foot is, and its size */
@@ -283,7 +285,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the children", Rd(wx + 0.05, 1.9, z + 0.3), 0.2], ["the team", Rd(wx + 3.7, 1.5, z - 0.55), 0.6]] }; },
   // In 1869, Massachusetts became the first state to pay...: the board: the map, Massachusetts marked
   mass: bshot("mass", bpx(650, 440), 3.4, 0.6, 32, W(7, "1869")),
-  mass2: bshot("mass", bpx(1000, 260), 1.7, -0.4, 30, W(7, "first")),
+  // ...first state to pay to carry children to school.: a wagonload of children pulling up toward the schoolhouse
+  mass2: (s, f) => { const tt = t(f - s.a), v = 1.1, wx = -8 - v * tt, z = RZ + 0.3;
+    const kid = (who: string, lx: number, k: number): Person3 => P(who, Rd(wx - lx, 1.27 + 0.012 * Math.sin(tt * 7 + k), z - 0.3), "smile", 1 - k, { mode: "sit", seated: true, air: true });
+    const hz = (k: number): HorseSt => ({ k, p: gR(wx - 3.7, z + (k ? 0.55 : -0.55)), yaw: PI, gait: "walk", phase: (-wx + 3.7) / STRIDE.walk + k * 0.5 });
+    return { light: "road", dof: 0.2, focus: Rd(wx - 0.5, 1.6, z), shadowR: 40, wagon: { p: gR(wx, z), yaw: PI }, horses: [hz(0), hz(1)],
+      people: [kid("k1", -0.75, 0), kid("k2", 0.1, 1), kid("k5", 0.95, 2), walkOn("farmer", -8 - 5.3, z - 1.3, -v, tt, "smile")],
+      cam: kick(mv(s, f, { pos: Rd(wx + 1.6, 3.3, z - 10.5), look: Rd(wx - 2.0, 1.4, z), fov: 32, roll: -0.02 }, { pos: Rd(wx + 0.6, 3.0, z - 9.6), look: Rd(wx - 2.0, 1.4, z), fov: 32, roll: 0.02 }), f, W(7, "first"), 0.7),
+      subjects: [["the children", Rd(wx - 0.1, 1.9, z - 0.3), 0.2], ["the team", Rd(wx - 3.7, 1.5, z - 0.55), 0.6]] }; },
   // In 1892, an Indiana company called Wayne Works built a horse-drawn school car...: the board's drawing
   wayne: bshot("wayne", bpx(780, 440), 3.3, -0.5, 32, W(8, "1892")),
   // ...a horse-drawn school car: the kid hack from the front quarter, the team walking at the camera
@@ -422,7 +431,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // One state wanted a bus door 24 inches wide...: the board: two doors
   door24: bshot("door", bpx(400, 470), 2.0, 0.4, 30, W(20, "24")),
   // ...and another state wanted 30.
-  door30: bshot("door", bpx(900, 470), 2.0, -0.4, 30, W(20, "30")),
+  // ...and another state wanted 30.: a bus's door, an official on each side holding a tape across it
+  door30: (s, f) => { const z = RZ - 1.55, dx = -1.66, y = 1.25, l: V3 = Rd(dx + 0.5, y, z), r: V3 = Rd(dx - 0.5, y, z), a = gR(dx + 0.95, z), b = gR(dx - 0.95, z);
+    return { light: "road", dof: 0.2, focus: Rd(dx, 1.5, z), shadowR: 30, buses: [bus(0, 0, "green", PI)],
+      people: [P("off3", a, "talk", -1, { hw: [l] }), P("off5", b, "smile", 1, { hw: [r] })],
+      cards: [{ kind: "tape", p: L3(l, r, 0.5), spin: 0, s: 1, w: 1.0 }],
+      cam: kick(mv(s, f, { pos: Rd(dx + 1.6, 1.7, z - 6.2), look: Rd(dx, 1.2, z), fov: 30, roll: -0.02 }, { pos: Rd(dx + 1.1, 1.65, z - 5.5), look: Rd(dx, 1.2, z), fov: 30, roll: 0.02 }), f, W(20, "30"), 0.7),
+      subjects: [["the officials", head(a), 0.25], ["the door", Rd(dx, 1.75, RZ - 1.2), 0.3]] }; },
   // One standard would let builders mass-produce buses.: four identical buses in a row along the road
   massprod: (s, f) => { const u = smooth((f - s.a) / (s.b - s.a)), b: BusSt[] = [0, 1, 2, 3].map((k) => ({ k, p: gR(-30 - k * 3.2, RZ + 8), yaw: PI / 2, paint: "white" as Paint }));
     return { light: "road", dof: 0, focus: Rd(-34.8, 1.8, RZ + 6), shadowR: 50, buses: b,
@@ -513,7 +528,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["Cyr", head(c), 0.25]] }; },
   // ...will this standard improve safety?: in on the officials, one of them asking
   safetyq: (s, f) => ({ light: "college", dof: 0.6, focus: Rm(1.0, 1.5, CHAIR_Z), key: KEYL, people: [sitAt("off1", 1.0, "talk", -1), sitAt("off5", 1.8, "set", -1), sitAt("off4", -0.6, "set", 1)],
-    cam: kick(mv(s, f, { pos: Rm(2.2, 1.45, -0.6), look: Rm(1.1, 1.35, CHAIR_Z), fov: 30, roll: 0.03 }, { pos: Rm(2.0, 1.45, -0.2), look: Rm(1.1, 1.35, CHAIR_Z), fov: 30, roll: -0.02 }), f, W(26, "safety"), 0.8),
+    cam: kick(mv(s, f, { pos: Rm(2.2, 1.55, -0.6), look: Rm(1.1, 1.65, CHAIR_Z), fov: 30, roll: 0.03 }, { pos: Rm(2.0, 1.55, -0.2), look: Rm(1.1, 1.68, CHAIR_Z), fov: 30, roll: -0.02 }), f, W(26, "safety"), 0.8),
     subjects: [["the official", Rm(1.0, 1.65, CHAIR_Z), 0.25]] }),
   // "Nobody got anything out of it," Cyr said, "except solving a common problem.": Cyr, close, in the conference room
   nobody: (s, f) => { const c = Rm(0.2, 0, 1.15);
@@ -525,7 +540,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the officials", head(a), 0.25]] }; },
   // ...44 standards.: everyone at the table pleased, the camera rising
   std44: (s, f) => ({ light: "college", dof: 0, focus: Rm(0.2, 1.3, CHAIR_Z), key: KEYL, people: [...TABLE_CAST("smile"), P("cyr", Rm(0.2, 0, 1.15), "smile", 0)],
-    cam: kick(mv(s, f, { pos: Rm(0.2, 1.5, -2.6), look: Rm(0.2, 1.2, 2.6), fov: 34, roll: -0.03 }, { pos: Rm(0.25, 1.9, -2.2), look: Rm(0.2, 1.1, 2.6), fov: 34, roll: 0.02 }), f, W(28, "44"), 0.8),
+    cam: kick(mv(s, f, { pos: Rm(0.2, 1.5, -3.9), look: Rm(0.2, 1.42, 2.6), fov: 34, roll: -0.03 }, { pos: Rm(0.25, 1.9, -3.4), look: Rm(0.2, 1.38, 2.6), fov: 34, roll: 0.02 }), f, W(28, "44"), 0.8),
     subjects: [["Cyr", head(Rm(0.2, 0, 1.15)), 0.25]] }),
   // And one of them was about something you can't measure with a ruler.: the board, the measurements, wide
   ruler: bshot("standards", bpx(650, 420), 2.8, -0.6, 32),
@@ -616,7 +631,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Utah didn't even wait.: Utah marked
   utah: bshot("utah", bpx(380, 430), 1.9, 0.4, 30, W(38, "utah")),
   // ...and state after state followed.: the map going yellow
-  spread: bshot("spread", bpx(650, 450), 3.2, 0.5, 32),
+  // ...and state after state followed.: a line of yellow buses, one after another down the road
+  spread: (s, f) => { const tt = t(f - s.a), gx = 2 - 5 * tt, b: BusSt[] = [0, 1, 2, 3].map((k) => bus(k, gx + 10.8 * k, "yellow", PI));
+    return { light: "road", dof: 0, focus: Rd(gx + 6, 1.8, RZ), shadowR: 60, buses: b,
+      cam: mv(s, f, { pos: Rd(gx - 12, 6.0, RZ - 13.5), look: Rd(gx + 6, 1.2, RZ), fov: 32, roll: 0.03 }, { pos: Rd(gx - 11, 5.4, RZ - 12.6), look: Rd(gx + 6, 1.2, RZ), fov: 32, roll: -0.02 }),
+      subjects: [["the first bus", Rd(gx - 1.0, 2.0, RZ - 1.2), 0.3]] }; },
   // Years later, a Blue Bird executive put it this way...: the rows of today's buses, low along a row
   industry: (s, f) => { const u = smooth((f - s.a) / (s.b - s.a));
     return { light: "today", dof: 0, focus: Rd(DEPOT.x, 1.6, DEPOT.z + 4), shadowR: 70, modern: DEPOT_ALL(),
@@ -643,7 +662,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // In 1974, Congress ordered federal safety rules just for school buses.: the board
   y1974: bshot("y1974", bpx(650, 440), 3.0, 0.5, 32, W(42, "1974")),
   // And in 1977 came tall padded seats, set close together...: the board's drawing of the seats
-  seats: bshot("seats", bpx(500, 450), 2.4, -0.4, 30, W(42, "1977")),
+  seats: (s, f) => { const C0: V3 = Rd(60, 0.7, 30), tt = t(f - s.a), bob = (k: number) => 0.012 * Math.sin(tt * 8 + k * 1.9);
+    const kid = (who: string, x: number, row: number, k: number, expr: Expr = "smile"): Person3 => P(who, add(C0, x, 0.84 + bob(k), CABIN.rows[row] + 0.3), expr, x > 0 ? -1 : 1, { mode: "sit", seated: true, air: true });
+    return { light: "road", dof: 0.2, focus: add(C0, 0, 1.4, 0.3), shadowR: 20, cabin: C0,
+      people: [kid("now1", 0.99, 0, 0), kid("k2", 0.45, 0, 1), kid("k1", -0.45, 0, 2), kid("now2", -0.99, 0, 3), kid("k4", 0.72, 1, 4), kid("k3", -0.18 - 0.54, 1, 5), kid("k5", 0.45, 2, 6)],
+      cam: kick(mv(s, f, { pos: add(C0, 0.5, 2.7, -4.3), look: add(C0, 0, 1.05, 0.6), fov: 34, roll: 0.02 }, { pos: add(C0, 0.15, 2.45, -3.6), look: add(C0, 0, 1.1, 0.6), fov: 34, roll: -0.02 }), f, W(42, "1977"), 0.7),
+      subjects: [["the children", add(C0, 0, 1.5, -0.1), 0.6]] }; },
   // ...like eggs in a carton.: in on the egg carton
   eggs: bshot("seats", bpx(1050, 500), 1.5, 0.3, 30, W(42, "eggs")),
   // Buses got flashing red warning lights...: today's bus head-on, its red lamps flashing

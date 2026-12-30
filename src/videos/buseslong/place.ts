@@ -50,3 +50,7 @@ export const stripCol = (k: number) => { const u = k / (STRIPS.n - 1), lerp = (a
   const A = [250, 236, 90], Bm = [246, 168, 26], C = [196, 62, 34];
   const [p, q, v] = u < 0.38 ? [A, Bm, u / 0.38] : [Bm, C, (u - 0.38) / 0.62];
   return `rgb(${lerp(p[0], q[0], v)},${lerp(p[1], q[1], v)},${lerp(p[2], q[2], v)})`; };
+
+/** the inside of a bus with tall seats (vehicles.ts Cabin): the seat backs' z, front to back (riders sit just behind each
+ *  but the last), and their top */
+export const CABIN = { rows: [-0.3, 0.55, 1.4, 2.25], top: 1.2 };
