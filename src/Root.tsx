@@ -119,6 +119,7 @@ import { ElecFour, ELECFOUR_FRAMES } from "./videos/elecfour/ElecFour";
 import { ElecLong, ELECLONG_FRAMES } from "./videos/eleclong/ElecLong";
 import { HeisRob, HEISROB_FRAMES } from "./videos/heisrob/HeisRob";
 import { Offer, OFFER_FRAMES } from "./videos/offer/Offer";
+import { Flips, FLIPS_FRAMES } from "./videos/flips/Flips";
 import { GreatCoach, GREATCOACH_FRAMES } from "./videos/greatcoach/GreatCoach";
 import { GreatLong, GREATLONG_FRAMES } from "./videos/greatlong/GreatLong";
 import { Uniforms, UNIFORMS_FRAMES } from "./videos/uniforms/Uniforms";
@@ -297,6 +298,7 @@ const ElecFourPadded = padded(ElecFour);
 const ElecLongPadded = padded(ElecLong);
 const HeisRobPadded = padded(HeisRob);
 const OfferPadded = padded(Offer);
+const FlipsPadded = padded(Flips);
 const GreatCoachPadded = padded(GreatCoach);
 const GreatLongPadded = padded(GreatLong);
 const UniformsPadded = padded(Uniforms);
@@ -566,6 +568,7 @@ export const Root: React.FC = () => (<>
   <Composition id="ElecLong" component={ElecLong} durationInFrames={ELECLONG_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="HeisRob" component={HeisRob} durationInFrames={HEISROB_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Offer" component={Offer} durationInFrames={OFFER_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Flips" component={Flips} durationInFrames={FLIPS_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="GreatCoach" component={GreatCoach} durationInFrames={GREATCOACH_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="GreatLong" component={GreatLong} durationInFrames={GREATLONG_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="Uniforms" component={Uniforms} durationInFrames={UNIFORMS_FRAMES} fps={30} width={1080} height={1920} />
@@ -583,6 +586,7 @@ export const Root: React.FC = () => (<>
   <Composition id="ElecLongPadded" component={ElecLongPadded} durationInFrames={ELECLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="HeisRobPadded" component={HeisRobPadded} durationInFrames={HEISROB_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="OfferPadded" component={OfferPadded} durationInFrames={OFFER_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="FlipsPadded" component={FlipsPadded} durationInFrames={FLIPS_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="GreatCoachPadded" component={GreatCoachPadded} durationInFrames={GREATCOACH_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="GreatLongPadded" component={GreatLongPadded} durationInFrames={GREATLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="UniformsPadded" component={UniformsPadded} durationInFrames={UNIFORMS_FRAMES + PAD} fps={30} width={1080} height={1920} />

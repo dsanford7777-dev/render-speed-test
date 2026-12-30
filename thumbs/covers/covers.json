@@ -1163,5 +1163,11 @@
     "lines": [["$8M OR YOUR", "w"], ["DREAM SCHOOL?", "y"]],
     "strip": "ONLY GROK TOOK THE $8M",
     "theme": "football", "zoom": 1.12, "focus": [0.5, 0.5], "at": [0.5, 0.6]
+  },
+  "Flips": {
+    "kicker": "12 DECOMMITMENTS · 4 AIs",
+    "lines": [["THE FLIP THAT", "w"], ["HURT MOST", "y"]],
+    "strip": "9 OF 12 ANSWERS UNDID IT",
+    "theme": "football", "zoom": 1.12, "focus": [0.5, 0.5], "at": [0.5, 0.63]
   }
 }
