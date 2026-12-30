@@ -100,6 +100,25 @@ def replies_of(yt, parent):
     return sorted(out, key=lambda r: r["at"])
 
 
+def thread_of(yt, t):
+    """One top-level comment from a commentThreads item, with the ids of the channels that replied to it."""
+    top = t["snippet"]["topLevelComment"]
+    repliers = [r["snippet"].get("authorChannelId", {}).get("value") for r in t.get("replies", {}).get("comments", [])]
+    n = t["snippet"].get("totalReplyCount", 0)
+    if n > len(repliers):  # the thread only carries a few replies: fetch them all
+        repliers, rp = [], None
+        while True:
+            rr = yt.comments().list(part="snippet", parentId=top["id"], maxResults=100, pageToken=rp).execute()
+            repliers += [r["snippet"].get("authorChannelId", {}).get("value") for r in rr.get("items", [])]
+            rp = rr.get("nextPageToken")
+            if not rp:
+                break
+    return {"id": top["id"], "author": top["snippet"].get("authorDisplayName", ""),
+            "authorId": top["snippet"].get("authorChannelId", {}).get("value"),
+            "at": top["snippet"].get("publishedAt", ""), "likes": top["snippet"].get("likeCount", 0),
+            "text": top["snippet"].get("textDisplay", ""), "replies": n, "repliers": repliers}
+
+
 def threads(yt, vid):
     """Every top-level comment on the video, with the ids of the channels that replied to it."""
     if vid in _threads:
@@ -108,26 +127,31 @@ def threads(yt, vid):
     while True:
         res = yt.commentThreads().list(part="snippet,replies", videoId=vid, maxResults=100, order="time",
                                        textFormat="plainText", pageToken=page).execute()
-        for t in res.get("items", []):
-            top = t["snippet"]["topLevelComment"]
-            repliers = [r["snippet"].get("authorChannelId", {}).get("value") for r in t.get("replies", {}).get("comments", [])]
-            n = t["snippet"].get("totalReplyCount", 0)
-            if n > len(repliers):  # the thread only carries a few replies: fetch them all
-                repliers, rp = [], None
-                while True:
-                    rr = yt.comments().list(part="snippet", parentId=top["id"], maxResults=100, pageToken=rp).execute()
-                    repliers += [r["snippet"].get("authorChannelId", {}).get("value") for r in rr.get("items", [])]
-                    rp = rr.get("nextPageToken")
-                    if not rp:
-                        break
-            out.append({"id": top["id"], "author": top["snippet"].get("authorDisplayName", ""),
-                        "authorId": top["snippet"].get("authorChannelId", {}).get("value"),
-                        "at": top["snippet"].get("publishedAt", ""), "likes": top["snippet"].get("likeCount", 0),
-                        "text": top["snippet"].get("textDisplay", ""), "replies": n, "repliers": repliers})
+        out += [thread_of(yt, t) for t in res.get("items", [])]
         page = res.get("nextPageToken")
         if not page:
             break
     _threads[vid] = out
+    return out
+
+
+def channel_threads(yt, channel_id):
+    """Every top-level comment on every video of the channel, as {video id: [threads]}.
+
+    One query for the whole channel. Going through the uploads playlist video by video
+    missed videos: its pages repeated some ids and left others out (Dec 2026)."""
+    out, seen, page = {}, set(), None
+    while True:
+        res = yt.commentThreads().list(part="snippet,replies", allThreadsRelatedToChannelId=channel_id,
+                                       maxResults=100, order="time", textFormat="plainText", pageToken=page).execute()
+        for t in res.get("items", []):
+            vid = t["snippet"].get("videoId")
+            if vid and t["id"] not in seen:
+                seen.add(t["id"])
+                out.setdefault(vid, []).append(thread_of(yt, t))
+        page = res.get("nextPageToken")
+        if not page:
+            break
     return out
 
 
@@ -265,17 +289,12 @@ def main():
             continue
         if act == "list_unanswered":
             me = my_channel(yt, ch)
-            ups = yt.channels().list(part="contentDetails", id=me).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
-            ids, page = [], None
-            while True:
-                res = yt.playlistItems().list(part="contentDetails", playlistId=ups, maxResults=50, pageToken=page).execute()
-                ids += [x["contentDetails"]["videoId"] for x in res.get("items", [])]
-                page = res.get("nextPageToken")
-                if not page:
-                    break
+            by_video = channel_threads(yt, me)
+            ids = list(by_video)
             vids = []
             for i in range(0, len(ids), 50):
                 vids += yt.videos().list(part="snippet,status,statistics", id=",".join(ids[i:i + 50])).execute().get("items", [])
+            say(f"list_unanswered ({ch}): {sum(map(len, by_video.values()))} top-level comments on {len(ids)} videos")
             cutoff = None
             if it.get("sinceHours"):
                 from datetime import datetime, timedelta, timezone
@@ -283,10 +302,7 @@ def main():
             for v in vids:
                 if v["status"].get("privacyStatus") != "public":
                     continue
-                try:
-                    ts = threads(yt, v["id"])
-                except HttpError as e:
-                    say(f"- {v['id']}: comments not readable: {e.resp.status} {e._get_reason()}"); continue
+                ts = by_video[v["id"]]
                 open_ = [t for t in ts if me not in t["repliers"] and t["authorId"] != me and (not cutoff or t["at"] >= cutoff)]
                 say(f"- {v['id']} ({v['snippet']['title']}): {len(ts)} top-level comments, {len(open_)} without a reply from the channel")
                 for t in open_:
