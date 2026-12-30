@@ -18,7 +18,7 @@ import { puffTex, sheetTex } from "../frozen/paint";
 import { V3, FPS, SET, ROAD_SUN, DAWN_SUN, roadY, DEPOT } from "./place";
 import { buildRoad, buildRoom, RoadSet, RoomSet, RoomKind, BLOCKS } from "./dsets";
 import { Bus, Truck, Wagon } from "./vehicles";
-import { formTex, billTex, tapeTex, stripCardTex } from "./dpaint";
+import { formTex, billTex, tapeTex, stripCardTex, swatchTex } from "./dpaint";
 import type { St3, CardKind, Person3 } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
@@ -66,9 +66,9 @@ const OUT: Record<string, Who> = {
   // the state officials at the conference
   off1: who(SUIT("#2a2a32", { hair: "#8e8a86", build: "stout", moustache: "#8e8a86" }), 711, "off1"),
   off2: who(SUIT("#3a3a44", { hair: "#3a2a1e", glasses: true, tie: "#2a3a5a" }), 712, "off2"),
-  off3: who(SUIT("#4a4234", { hair: "#5a4030", tie: "#5a2a2a" }), 713, "off3"),
+  off3: who(SUIT("#2e4670", { hat: "balding", hair: "#b0622c", moustache: "#b0622c", tie: "#2f6a4a" }), 713, "off3"),
   off4: who(SUIT("#2e3a30", { hair: "#c8a870", tie: "#6a4a2a" }), 714, "off4"),
-  off5: who(SUIT("#4a3a3a", { hair: "#2a1e18", glasses: true, tie: "#3a4a6a", skin: "#d8a880" }), 715, "off5"),
+  off5: who(SUIT("#5c7480", { hair: "#161210", glasses: true, moustache: "#161210", tie: "#c89a2a", skin: "#d8a880" }), 715, "off5"),
   // the Columbia engineering dean who laughed: grey suit, white hair, a moustache
   dean: who(SUIT("#5a5a62", { hair: "#8e8a86", moustache: "#8e8a86", build: "stout", tie: "#2a2a3a" }), 716, "dean"),
   // Frank Cyr at 89 (1989) and in his last years: white hair, glasses, the brown suit
@@ -98,6 +98,29 @@ export const KNEEL_DROP = 0.4;
 const SUc = 0.00216;
 const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
 
+/** a big electric bulb, its screw base down (origin at the base's foot, about 0.37 m tall at scale 1). Flat colours and a
+ *  dark rim of its own, like the cards: no light of the room falls on it */
+const makeBulb = () => {
+  const g = new THREE.Group();
+  const add = (geo: THREE.BufferGeometry, col: string, y: number, back = false, x = 0, z = 0) => {
+    const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: col, side: back ? THREE.BackSide : THREE.FrontSide, fog: false }));
+    m.position.set(x, y, z); m.layers.set(NOINK); g.add(m); return m; };
+  const INK = "#241a14";
+  // the glass: a globe on a narrowing neck
+  add(new THREE.SphereGeometry(0.125, 32, 24), "#fff3b0", 0.245); add(new THREE.SphereGeometry(0.135, 32, 24), INK, 0.245, true);
+  add(new THREE.CylinderGeometry(0.09, 0.055, 0.07, 24), "#fff3b0", 0.125); add(new THREE.CylinderGeometry(0.1, 0.065, 0.07, 24), INK, 0.125, true);
+  // the screw base: a metal collar with its thread, and the contact at the foot
+  add(new THREE.CylinderGeometry(0.058, 0.058, 0.085, 24), "#9a9ea6", 0.052); add(new THREE.CylinderGeometry(0.068, 0.068, 0.09, 24), INK, 0.052, true);
+  for (let k = 0; k < 3; k++) add(new THREE.TorusGeometry(0.06, 0.006, 8, 24), "#5a5e68", 0.028 + 0.025 * k).rotation.x = Math.PI / 2;
+  add(new THREE.CylinderGeometry(0.022, 0.03, 0.022, 16), INK, 0.0);
+  // the filament, drawn on the glass's face toward the camera (-z), and a highlight
+  const fil = (x: number, y: number, len: number, a: number) => { add(new THREE.BoxGeometry(0.008, len, 0.008), "#c8601a", y, false, x, -0.127).rotation.z = a; };
+  fil(0.028, 0.19, 0.11, -0.12); fil(-0.028, 0.19, 0.11, 0.12);
+  for (let k = 0; k < 4; k++) fil(-0.027 + 0.018 * k, 0.255, 0.035, k % 2 ? 0.55 : -0.55);
+  add(new THREE.SphereGeometry(0.022, 12, 8), "#ffffff", 0.3, false, 0.055, -0.105);
+  return g;
+};
+
 class CardPool {
   list: THREE.Mesh[] = [];
   constructor(root: THREE.Object3D, tex: THREE.Texture, n: number, w: number, h: number, layer: number) {
@@ -120,6 +143,7 @@ export class BsWorld {
   private grass: Grass; private horses: Horse[] = []; private v2 = new THREE.Vector3();
   private cards: Record<CardKind, CardPool>;
   private puffs: THREE.Sprite[] = [];
+  private bulb!: THREE.Group;
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
   private ray = new THREE.Raycaster();
@@ -137,7 +161,9 @@ export class BsWorld {
     for (let k = 0; k < 4; k++) { const b = new Bus("old" + k); b.g.visible = false; R.add(b.g); this.buses.push(b); }
     for (let k = 0; k < DEPOT.rows * DEPOT.cols + 1; k++) { const b = new Bus("new" + k, true); b.paint("yellow"); b.g.visible = false; R.add(b.g); this.modern.push(b); }
     for (const v of [this.truck, this.wagon]) { v.g.visible = false; R.add(v.g); }
-    this.cards = { paper: new CardPool(R, sheetTex(), 6, 0.24, 0.3, NOINK), form: new CardPool(R, formTex(), 3, 0.3, 0.38, NOINK), strip: new CardPool(R, stripCardTex(), 2, 0.12, 0.5, NOINK), bill: new CardPool(R, billTex(), 1, 0.3, 0.38, NOINK), tape: new CardPool(R, tapeTex(), 1, 1, 0.07, NOINK) };
+    this.cards = { paper: new CardPool(R, sheetTex(), 6, 0.24, 0.3, NOINK), form: new CardPool(R, formTex(), 3, 0.3, 0.38, NOINK), strip: new CardPool(R, stripCardTex(), 2, 0.12, 0.5, NOINK), bill: new CardPool(R, billTex(), 1, 0.3, 0.38, NOINK), tape: new CardPool(R, tapeTex(), 1, 1, 0.07, NOINK),
+      sw0: new CardPool(R, swatchTex(0), 1, 0.3, 0.4, NOINK), sw1: new CardPool(R, swatchTex(1), 1, 0.3, 0.4, NOINK), sw2: new CardPool(R, swatchTex(2), 1, 0.3, 0.4, NOINK) };
+    this.bulb = makeBulb(); this.bulb.visible = false; R.add(this.bulb);
     const puffT = puffTex();
     for (let i = 0; i < 60; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffT, transparent: true, depthWrite: false, fog: false })); s.visible = false; s.layers.set(AFTERINK); R.add(s); this.puffs.push(s); }
     for (const h of HORSES) { const hr = new Horse(h.coat, 0, h.key, h.cloth); hr.western(); hr.rider(false, false); hr.g.visible = false; R.add(hr.g); this.horses.push(hr); }
@@ -185,6 +211,7 @@ export class BsWorld {
     this.wagon.g.visible = !!st.wagon; if (st.wagon) { this.wagon.g.position.set(...st.wagon.p); this.wagon.g.rotation.set(0, st.wagon.yaw, 0); this.wagon.body(st.wagon.body ?? "box"); }
     // ---------------- props ----------------
     for (const p of Object.values(this.cards)) p.hide();
+    this.bulb.visible = !!st.bulb; if (st.bulb) { this.bulb.position.set(...st.bulb.p); this.bulb.rotation.y = Math.atan2(st.bulb.p[0] - cam.position.x, st.bulb.p[2] - cam.position.z); this.bulb.scale.setScalar(st.bulb.s); }
     const cn: Record<string, number> = {};
     for (const cd of st.cards ?? []) { const k = cn[cd.kind] ?? 0; cn[cd.kind] = k + 1; this.cards[cd.kind].put(k, cd.p, cam, cd.spin, cd.s, !!cd.flat, cd.w); }
     this.puffs.forEach((s, i) => { const pf = st.puffs?.[i]; s.visible = !!pf; if (pf) { s.position.set(...pf.p); s.scale.setScalar(pf.s); const m2 = s.material as THREE.SpriteMaterial; m2.color.setRGB(...pf.c); m2.opacity = pf.a; m2.rotation = i * 1.7; m2.blending = pf.add ? THREE.AdditiveBlending : THREE.NormalBlending; } });
