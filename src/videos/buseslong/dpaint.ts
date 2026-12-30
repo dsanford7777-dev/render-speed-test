@@ -197,6 +197,14 @@ export const formTex = () => ctex("bsGrant", 512, 640, (g, r) => {
   g.fillStyle = "rgba(42,31,22,0.6)"; g.fillRect(260, 570, 190, 5);
 });
 
+/** what the patchwork of rules cost: a bill, dollar signs and no figure */
+export const billTex = () => ctex("bsBill", 512, 640, (g, r) => {
+  oldPaper(g, r, 512, 640, "#f4efe2");
+  fitText(g, "BILL", 256, 90, 110, 420, "#2a1f16"); g.fillStyle = "#2a1f16"; g.fillRect(40, 160, 432, 6);
+  for (let k = 0; k < 4; k++) { g.fillStyle = "rgba(42,31,22,0.55)"; g.fillRect(50, 205 + k * 48, 250 + r() * 60, 11); fitText(g, "$", 430, 210 + k * 48, 44, 60, "#2a1f16"); }
+  fitText(g, "$$$", 256, 505, 190, 440, "#b02a22");
+});
+
 /** the one paint strip Cyr holds at the end: the picked shade on a card with a white margin and a pin hole */
 export const stripCardTex = () => ctex("bsStripCard", 128, 512, (g) => {
   g.fillStyle = "#f4efe2"; g.fillRect(0, 0, 128, 512);

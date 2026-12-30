@@ -74,7 +74,10 @@ export class Bus {
     // roof lamps and the stop arm (today's bus)
     if (modern) { const red = new THREE.MeshLambertMaterial({ color: "#d8342a", emissive: "#3a0a08" }), amber = lam("bsAmber", () => ({ color: "#f2a030", emissive: "#3a2408" }));
       this.redLamp = red;
-      for (const s of [-1, 1]) for (const [x, m] of [[xf - 0.12, red], [xf - 0.34, amber], [xb + 0.12, red]] as [number, THREE.Material][]) mesh(G, new THREE.CylinderGeometry(0.13, 0.13, 0.1, 14).rotateZ(Math.PI / 2).translate(x + 0.06, top - 0.18, s * 0.75), m, false);
+      // they stand proud of the front and back faces, over the sign board, each red one in a black bezel
+      const disc = (x: number, z: number, rr: number, d: number, m: THREE.Material) => mesh(G, new THREE.CylinderGeometry(rr, rr, d, 20).rotateZ(Math.PI / 2).translate(x, top + 0.14, z), m, false);
+      for (const s of [-1, 1]) for (const [face, dir] of [[xf + 0.02, 1], [xb - 0.02, -1]]) { disc(face + dir * 0.03, s * 0.93, 0.23, 0.06, black); disc(face + dir * 0.08, s * 0.93, 0.18, 0.08, red); }
+      for (const s of [-1, 1]) disc(xf + 0.06, s * 0.53, 0.11, 0.08, amber);
       // the stop arm: a red octagon with STOP, hinged at its front edge on the driver's side; folded flat to the side, it
       // swings out to stand square to the bus (its face toward the traffic)
       const stop = new THREE.MeshBasicMaterial({ map: stopTex(), transparent: true, alphaTest: 0.4 });
@@ -95,7 +98,7 @@ export class Bus {
   }
   /** today's bus: the red lamps on or off, the stop arm and the crossing arm swung out by u (0..1) */
   gear(flash: boolean, arm: number, cross: number) {
-    if (this.redLamp) this.redLamp.emissive.set(flash ? "#ff3a20" : "#3a0a08");
+    if (this.redLamp) { this.redLamp.color.set(flash ? "#ff2a18" : "#8c1712"); this.redLamp.emissive.set(flash ? "#e01808" : "#1c0403"); }
     if (this.armPivot) this.armPivot.rotation.y = (-Math.PI / 2) * Math.max(0, Math.min(1, arm));
     if (this.crossPivot) this.crossPivot.rotation.y = (-Math.PI / 2) * Math.max(0, Math.min(1, cross));
   }

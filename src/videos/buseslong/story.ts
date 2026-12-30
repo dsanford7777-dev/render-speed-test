@@ -93,7 +93,7 @@ export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?
 /** a horse at p (its hooves on the ground), heading yaw (0: toward +x); gait and stride phase; an optional rider */
 export type HorseSt = { k: number; p: V3; yaw: number; gait: Gait; phase: number; head?: number; rider?: { who: string; expr: Expr; pose?: number } };
 export type Puff = { p: V3; s: number; c: [number, number, number]; a: number; add?: boolean };
-export type CardKind = "paper" | "form" | "strip";
+export type CardKind = "paper" | "form" | "strip" | "bill";
 export type Card = { kind: CardKind; p: V3; spin: number; s: number; flat?: boolean };
 /** a 1930s bus (k: which of the four), its paint; today's buses (k: which of the depot's, the last one is the stop's) */
 export type BusSt = { k: number; p: V3; yaw: number; paint: Paint };
@@ -412,10 +412,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     cards: [0, 1, 2, 3].map((k) => ({ kind: "paper" as CardKind, p: Rm(0.4 + 0.05 * k, 0.83 + 0.004 * k, 2.1 + 0.02 * k), spin: 0.2 * k, s: 1, flat: true })),
     cam: mv(s, f, { pos: Rm(1.6, 1.7, -1.5), look: Rm(-0.1, 1.15, 2.1), fov: 32, roll: 0.03 }, { pos: Rm(1.3, 1.65, -1.0), look: Rm(-0.1, 1.15, 2.1), fov: 32, roll: -0.02 }),
     subjects: [["Cyr", head(CO), 0.25]] }),
-  // ...which Cyr said was expensive.: Cyr holds up a form
-  expensive: (s, f) => { const { hand, card } = holdUp(CO, "form", f, s.a);
+  // ...which Cyr said was expensive.: Cyr holds up a bill (not the grant, which comes later)
+  expensive: (s, f) => { const { hand, card } = holdUp(CO, "bill", f, s.a);
     return { light: "office", dof: 0.7, focus: head(CO), key: KEYL, cards: [card], closeup: true, people: [P("cyr", CO, "smile", 0, { hw: [hand] })],
-      cam: kick(close(s, f, CO, -1), f, W(20, "expensive"), 0.8), subjects: [["Cyr", head(CO), 0.25], ["the form", card.p, 0.15]] }; },
+      cam: kick(close(s, f, CO, -1), f, W(20, "expensive"), 0.8), subjects: [["Cyr", head(CO), 0.25], ["the bill", card.p, 0.15]] }; },
   // One state wanted a bus door 24 inches wide...: the board: two doors
   door24: bshot("door", bpx(400, 470), 2.0, 0.4, 30, W(20, "24")),
   // ...and another state wanted 30.
@@ -477,10 +477,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     cam: mv(s, f, { pos: Rm(1.2, 2.2, -4.6), look: Rm(0.2, 1.1, 2.4), fov: 34, roll: 0.03 }, { pos: Rm(0.8, 2.1, -3.7), look: Rm(0.2, 1.1, 2.4), fov: 34, roll: -0.02 }),
     subjects: [["the table", Rm(0.2, 1.2, CHAIR_Z), 0.3]] }),
   // And for 7 days, they worked through every detail.: low along the table, papers, the men bent over them
-  days: (s, f) => ({ light: "college", dof: 0.5, focus: Rm(0.6, 1.3, CHAIR_Z), key: KEYL, people: TABLE_CAST("smile").filter((q) => q.who === "off2" || q.who === "off4"),
-    cards: [0, 1, 2].map((k) => ({ kind: "paper" as CardKind, p: Rm(-1.0 + 1.1 * k, 0.79, 2.3), spin: 0.3 * (k - 1), s: 1, flat: true })),
-    cam: mv(s, f, { pos: Rm(3.4, 1.05, 0.9), look: Rm(0.0, 1.05, 2.8), fov: 30, roll: 0.03 }, { pos: Rm(3.1, 1.1, 1.2), look: Rm(0.0, 1.05, 2.8), fov: 30, roll: -0.02 }),
-    subjects: [["the officials", Rm(1.0, 1.5, CHAIR_Z), 0.3]] }),
+  days: (s, f) => ({ light: "college", dof: 0.5, focus: Rm(-1.0, 1.3, 2.8), key: KEYL,
+    // drawn up close behind the table and leaning over it, so its edge crosses them, a sheet in front of each
+    people: [["off2", -1.4, 1], ["off4", -0.5, -1]].map(([who, x, look]) => P(who as string, Rm(x as number, 0.68, 2.82), "smile", look as number, { mode: "sit", seated: true, air: true })),
+    cards: [-1.75, -1.15, -0.55, 0.05, 0.75].map((x, k) => ({ kind: "paper" as CardKind, p: Rm(x, 0.795 + 0.002 * k, 2.05 + 0.16 * (k % 2)), spin: 0.3 * ((k % 3) - 1), s: 1.15, flat: true })),
+    cam: mv(s, f, { pos: Rm(1.3, 1.85, -1.2), look: Rm(-0.75, 1.3, 2.6), fov: 30, roll: 0.03 }, { pos: Rm(1.05, 1.82, -0.8), look: Rm(-0.75, 1.3, 2.6), fov: 30, roll: -0.02 }),
+    subjects: [["the officials", Rm(-0.95, 1.5, 2.82), 0.3]] }),
   // How long should a bus be?: the board: the bus drawn with its measurements
   howlong: bshot("standards", bpx(650, 460), 3.2, 0.5, 32),
   // How high should the ceiling be?: in on CEILING
@@ -625,7 +627,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Buses got flashing red warning lights...: today's bus head-on, its red lamps flashing
   flash: (s, f) => ({ light: "today", dof: 0.2, focus: Rd(LOT[0], 2.6, LOT[2] - 3.5), shadowR: 40, modern: [lotBus({ flash: blinkOn(f) })],
     cam: mv(s, f, { pos: Rd(LOT[0] + 1.8, 1.9, LOT[2] - 9.5), look: Rd(LOT[0], 2.4, LOT[2] - 3.5), fov: 30, roll: -0.03 }, { pos: Rd(LOT[0] + 1.4, 2.0, LOT[2] - 8.5), look: Rd(LOT[0], 2.4, LOT[2] - 3.5), fov: 30, roll: 0.02 }),
-    subjects: [["the lamps", Rd(LOT[0] + 0.75, 2.85, LOT[2] - 3.5), 0.1]] }),
+    subjects: [["the lamps", Rd(LOT[0] + 0.93, 3.14, LOT[2] - 3.5), 0.1]] }),
   // ...and a stop arm that swings out from the side.: the driver's side, the stop arm swinging out
   stoparm: (s, f) => { const bp = gR(-40, RZ), arm = swing(f, W(43, "swings"), 14), ap = add(bp, 1.0, 1.72, -1.25);
     return { light: "today", dof: 0.3, focus: ap, shadowR: 30, modern: [{ k: STOPBUS, p: bp, yaw: 0, flash: blinkOn(f), arm }],
