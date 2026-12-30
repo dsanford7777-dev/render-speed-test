@@ -24,10 +24,11 @@ const Overlays: React.FC = () => {
       {all.filter((i) => f >= i.f0 && f < i.f1).map((i) => {
         const d = f - i.f0, u = Math.min(1, d / 4), n = i.text.length;
         const fit = i.kind === "stamp" ? Math.min(i.size ?? 100, 1300 / (n * 0.7)) : Math.min(i.size ?? 66, 1300 / (n * 0.68));
-        const sc = i.kind === "stamp" ? 2.0 - 1.0 * u + (d >= 4 && d < 8 ? 0.05 * Math.sin((d - 4) * 1.6) : 0) : 0.3 + 0.7 * u + 0.12 * Math.sin(Math.min(1, d / 9) * Math.PI);
+        const pop = i.solid ? 0.25 : 1.0;
+        const sc = i.kind === "stamp" ? 1 + pop - pop * u + (d >= 4 && d < 8 ? 0.05 * Math.sin((d - 4) * 1.6) : 0) : 0.3 + 0.7 * u + 0.12 * Math.sin(Math.min(1, d / 9) * Math.PI);
         const base: React.CSSProperties = {
-          position: "absolute", left: "50%", top: `${i.y}%`, transform: `translate(-50%, -50%) rotate(${i.rot ?? 0}deg) scale(${sc})`,
-          fontFamily, fontWeight: 900, textAlign: "center", whiteSpace: "nowrap", opacity: i.kind === "stamp" ? Math.min(1, 0.4 + 0.6 * u) : 1,
+          position: "absolute", left: `${i.x ?? 50}%`, top: `${i.y}%`, transform: `translate(-50%, -50%) rotate(${i.rot ?? 0}deg) scale(${sc})`,
+          fontFamily, fontWeight: 900, textAlign: "center", whiteSpace: "nowrap", opacity: i.kind === "stamp" && !i.solid ? Math.min(1, 0.4 + 0.6 * u) : 1,
         };
         if (i.kind === "stamp") return (
           <div key={i.key} style={{ ...base, fontSize: fit, lineHeight: 1, color: i.fg, background: i.bg, padding: "12px 34px 16px", border: `10px solid ${INK}`, borderRadius: 20, letterSpacing: 3, boxShadow: `0 9px 0 rgba(18,12,22,0.55)` }}>{i.text}</div>
@@ -35,7 +36,7 @@ const Overlays: React.FC = () => {
         return (
           <div key={i.key} style={{ ...base, background: "#ffffff", border: `8px solid ${INK}`, borderRadius: 50, padding: "10px 36px 12px", boxShadow: `0 8px 0 rgba(18,12,22,0.55)` }}>
             <div style={{ fontSize: fit, lineHeight: 1.05, color: INK, letterSpacing: 1 }}>{i.text}</div>
-            {i.sub ? <div style={{ fontSize: 32, lineHeight: 1.1, color: "#e0332e", textTransform: "uppercase", letterSpacing: 2 }}>{i.sub}</div> : null}
+            {i.sub ? <div style={{ fontSize: i.subSize ?? 32, lineHeight: 1.1, color: "#e0332e", textTransform: "uppercase", letterSpacing: 2 }}>{i.sub}</div> : null}
           </div>
         );
       })}

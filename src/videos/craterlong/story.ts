@@ -256,6 +256,19 @@ const low = (s: ShotDef, f: number, c: V3, a: [number, number], d: [number, numb
 /** the family digging today, kid and father */
 const family = (s: ShotDef, f: number, cam: Cam, at: V3) => { const u = u01(s, f), D = digger("dad", add(at, -1.4, 0, 1.2), (u * 1.6) % 1, cam, true, "smile"); return { people: [D.q], shovels: [D.sh], holes: [D.hole] }; };
 
+/** the gem close-up, shared by fiery, unclesam, canary and carat852 (contact review 1, faults 2, 11, 19, 21: face-filling close-ups
+ *  cut the head off at the top, the pill sat on the face or the hat, and the stone floated with no hand on it). Now waist-up from
+ *  3.5 m: the whole head and hat in frame with the crown at about 31 % (the top pill ends near 24 %, so a clear gap), and the stone
+ *  held up beside the shoulder at about 1.15 m (above the captions' 61 %) on the near hand, palm up, an ink grip dot under it;
+ *  the big stone (`two`) in both hands in front of the chest, a hand and a grip dot on each side. A slow arc. */
+const gemUp = (s: ShotDef, f: number, H0: V3, a: [number, number], size: number, two = false, sd: 1 | -1 = 1, ly = 1.4, hy = 1.17) => {
+  const cam = orbit(s, f, H0, a, [3.5, 3.35], [1.3, 1.3], 30, ly), r = camRight(cam), tx = cam.pos[0] - H0[0], tz = cam.pos[2] - H0[2], l = Math.hypot(tx, tz) || 1, tw: V3 = [tx / l, 0, tz / l];
+  const toCam = (q: V3, k: number) => add(q, tw[0] * k, 0, tw[2] * k);
+  if (two) { const st = toCam(add(H0, 0, hy, 0), 0.3), e = size * 0.55, hL = add(st, -r[0] * e, -0.01, -r[2] * e), hR = add(st, r[0] * e, -0.01, r[2] * e);
+    return { cam, hw: [hL, hR], grips: [toCam(hL, 0.02), toCam(hR, 0.02)], at: st }; }
+  const h = toCam(add(H0, r[0] * 0.34 * sd, 1.1, r[2] * 0.34 * sd), 0.18);
+  return { cam, hw: [h], grips: [toCam(h, 0.02)], at: toCam(add(h, 0, 0.62 * size + 0.01, 0), 0.01) }; };
+
 const SS: Record<string, (s: ShotDef, f: number) => St3> = {
   // 0 ---- the cold open ----
   // In a field in Arkansas,: a girl in the dug field holding up a sparkling diamond on her palm, her father digging behind her
@@ -339,10 +352,10 @@ const SS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Later he said it had "a fiery eye that: standing in his field holding the stone up to the sun, looking at it
   later: (s, f) => { const H0 = gF(-3, 10), cam = gcam(s, f, H0, [-14, -4], 4.4, 34, 1.6, 1.25), pm = palm(cam, H0, 1.42, 0.3, 0.2);
     return farm("day", cam, [P("hud", H0, "smile", 0.4, { hw: pm.hw, headTilt: 0.12 })], { gems: [{ p: pm.at, s: 0.028, spark: 1.4 }], subjects: [["Huddleston", head(H0), 0.25], ["the stone", pm.at, 0.03]] }); },
-  // blazed up at me every way I turned it.": close on the stone flashing on his palm, his face soft behind it; a slow arc
-  fiery: (s, f) => { const H0 = gF(-3, 10), cam = orbit(s, f, add(H0, 0, 1.3, 0), [-30, 10], [1.25, 1.15], [0.05, 0.05], 30, 0), pm = palm(cam, H0, 1.25, 0.34, 0.05);
-    return farm("day", { ...cam, look: L3(pm.at, head(H0, 1.55), 0.35) }, [P("hud", H0, "smile", 0.2, { hw: pm.hw })], { closeup: true, dof: 0.2, focus: pm.at,
-      gems: [{ p: pm.at, s: 0.03, spark: 1.4 + 0.8 * Math.abs(Math.sin(f * 0.15)) }], subjects: [["the stone", pm.at, 0.03]] }); },
+  // blazed up at me every way I turned it.": waist-up (gemUp): the stone flashing in his hand beside his shoulder; a slow arc
+  fiery: (s, f) => { const H0 = gF(-3, 10), G = gemUp(s, f, H0, [-26, 8], 0.055);
+    return farm("day", G.cam, [P("hud", H0, "smile", 0.25, { hw: G.hw })], { closeup: true, dof: 0.2, focus: G.at, grips: G.grips,
+      gems: [{ p: G.at, s: 0.055, spark: 1.2 + 0.6 * Math.abs(Math.sin(f * 0.15)) }], subjects: [["Huddleston", head(H0), 0.25], ["the stone", G.at, 0.055]] }); },
   // He rode his mule toward town to show someone. On the way,: on his mule on the dirt road, tracking alongside
   mule: (s, f) => { const tt = t(f - s.a), x = -30 - 1.4 * tt, p = gF(x, ROAD.z);
     return farm("day", { pos: Fm(x + 1.2, 1.9, ROAD.z - 9.5), look: Fm(x - 0.6, 1.4, ROAD.z), fov: 34, roll: 0.01 }, [], { horses: [{ k: 0, p, yaw: PI, gait: "walk", phase: (Math.abs(x) / 1.7) % 1, rider: { who: "hud", expr: "smile" } }],
@@ -379,7 +392,9 @@ const SS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "pipe", dof: 0, focus: Pp(0, -50, 0), shadowR: 260, people: [P("hud", Pp(4, 0, 6), "smile", 0, { extra: true })],
       cam: { pos: Pp(-20 + 30 * u, 40 - 12 * u, -260), look: Pp(0, -58, 0), fov: 40, roll: 0.01 }, subjects: [["the pipe", Pp(0, -60, 0), 20]] }; },
   // about 100 million years old.: back up top: he kneels and turns the old, dark soil in his hand
-  ancient: (s, f) => { const K = gF(-5, 12), cam = gcam(s, f, K, [-24, -8], 3.8, 34, 1.1, 0.7);
+  // (contact review 1, fault 3: the 100 MILLION YEARS stamp sat on his hat crown): pulled back and aimed higher, so the crown sits
+  // about 34 % down, a clear gap under the stamp (smaller and higher, ending near 25 %)
+  ancient: (s, f) => { const K = gF(-5, 12), cam = gcam(s, f, K, [-24, -8], 4.4, 34, 1.1, 0.92);
     return farm("day", cam, [P("hud", K, "smile", 0, { side: { phase: 0, mirror: true, stand: true, kneel: true, carry: add(K, -0.45, 0.4 + 0.05 * Math.sin(f * 0.2), 0), carry2: add(K, -0.35, 0.35, 0.03) } })],
       { holes: [{ p: add(K, -0.6, 0, 0), r: 0.35 }], subjects: [["Huddleston", add(K, 0, 0.95, 0), 0.25]] }); },
   // That's what had carried the diamonds up from deep underground.: low on the cut face, diamonds rising up the pipe; the camera tilts up after them
@@ -539,14 +554,16 @@ const SS: Record<string, (s: ShotDef, f: number) => St3> = {
 
   // 5 ---- Uncle Sam ----
   // In 1924, a worker named Wesley Basham dug: the worker digging in the plant's yard
-  basham: (s, f) => { const B0 = YARD(-6, 0), cam = gcam(s, f, add(B0, 0.4, 0, 0), [-12, 0], 4.4, 34, 1.45, 1.05), D = digger("basham", B0, u01(s, f) * 0.95, cam, true, "resolve");
-    return farm("day", cam, [D.q], { noSigns: true, shovels: [D.sh], holes: [D.hole], heaps: [{ p: YARD(-8.5, 2.5), r: 1.4 }], subjects: [["Basham", head(B0), 0.25]] }); },
+  // (contact review 1, fault 10: the 1924 stamp, then the name pill, sat on his cap): pulled back and aimed higher, the cap
+  // about 30 % down, under the pill with a clear gap
+  basham: (s, f) => { const B0 = YARD(-6, 0), cam = gcam(s, f, add(B0, 0.4, 0, 0), [-12, 0], 5.0, 34, 1.45, 1.15), D = digger("basham", B0, u01(s, f) * 0.95, cam, true, "resolve");
+    return farm("day", cam, [D.q], { noSigns: true, noEngine: true, shovels: [D.sh], holes: [D.hole], heaps: [{ p: YARD(-8.5, 2.5), r: 1.4 }], subjects: [["Basham", head(B0), 0.25]] }); },
   // up a 40-carat stone.: the Short's big stone
   dug: RS("bigstone"),
-  // It was called Uncle Sam,: close on the big stone in his hand
-  unclesam: (s, f) => { const B0 = YARD(-6, 0), cam = orbit(s, f, add(B0, 0, 1.25, 0), [20, -10], [1.3, 1.2], [0.08, 0.08], 30, 0), pm = palm(cam, B0, 1.2, 0.34, 0.06);
-    return farm("day", { ...cam, look: L3(pm.at, head(B0, 1.55), 0.35) }, [P("basham", B0, "beam", 0, { hw: pm.hw })], { closeup: true, dof: 0.2, focus: pm.at, noSigns: true,
-      gems: [{ p: pm.at, s: 0.05, spark: 1.6 }], subjects: [["the stone", pm.at, 0.05]] }); },
+  // It was called Uncle Sam,: waist-up (gemUp): the big stone in both his hands at his chest
+  unclesam: (s, f) => { const B0 = YARD(-6, 0), G = gemUp(s, f, B0, [-24, -28], 0.13, true);
+    return farm("day", G.cam, [P("basham", B0, "beam", 0, { hw: G.hw })], { closeup: true, dof: 0.2, focus: G.at, noSigns: true, noEngine: true, grips: G.grips,
+      gems: [{ p: G.at, s: 0.13, spark: 0.5 }], subjects: [["Basham", head(B0), 0.25], ["the stone", G.at, 0.1]] }); },
   // and it's still the biggest diamond ever found in the United States.: the worker holds it high, his mates round him cheering; a slow arc
   biggest: (s, f) => { const B0 = YARD(-6, 0), cam = orbit(s, f, B0, [-20, 12], [6.4, 6.0], [1.7, 1.7], 36, 1.25), pm = palm(cam, B0, 1.55, 0.25, 0.25);
     return farm("day", cam, [P("basham", B0, "beam", 0.3, { hw: pm.hw }), P("worker", add(B0, 1.2, 0, 0.6), "laugh", -0.4, { wave: 1 }), P("worker2", add(B0, -1.25, 0, 0.5), "beam", 0.4), P("zimm", add(B0, 2.3, 0, 1.2), "smile", -0.3)],
@@ -684,8 +701,10 @@ const SS: Record<string, (s: ShotDef, f: number) => St3> = {
   // In 1972, the state of Arkansas bought the land for: the Short's state official with the deed
   bought72: RS("deed"),
   // $750,000 and: close two-shot: the official hands the state's check to the owner
-  price: (s, f) => { const A0 = gF(-3, 3), O0 = gF(-1.9, 3.05), cam = gcam(s, f, gF(-2.45, 3), [8, -2], 3.4, 34, 1.55, 1.25), H = swap(cam, A0, O0, "check", 1.1, 1.2);
-    return farm("day", cam, [P("official", A0, "smile", 0.4, { hw: [H.a] }), P("own2", O0, "beam", -0.4, { hw: [H.b] })], { cards: [H.card], grips: [H.a, H.b], subjects: [["the official", head(A0), 0.25], ["the check", H.card.p, 0.06]] }); },
+  // (contact review 1, fault 17: the $750,000 stamp sat on the official's head): pulled back and aimed a little higher, both
+  // crowns about 33 % down, a clear gap under the stamp (which ends near 28 %)
+  price: (s, f) => { const A0 = gF(-3, 3), O0 = gF(-1.9, 3.05), cam = gcam(s, f, gF(-2.45, 3), [8, -2], 4.2, 34, 1.55, 1.32), H = swap(cam, A0, O0, "check", 1.1, 1.2);
+    return farm("day", cam, [P("official", A0, "smile", 0.4, { hw: [H.a] }), P("own2", O0, "beam", -0.4, { hw: [H.b] })], { noHouse: true, cards: [H.card], grips: [H.a, H.b], subjects: [["the official", head(A0), 0.25], ["the check", H.card.p, 0.06]] }); },
   // turned it into Crater of Diamonds State Park.: the Short's park sign
   park: RS("park"),
   // And the rule stayed the same.: the fee booth today: the ranger at its window handing a girl her ticket
@@ -707,15 +726,18 @@ const SS: Record<string, (s: ShotDef, f: number) => St3> = {
   // In 1977, a visitor found: a visitor kneeling in the field, a yellow stone in his fingers
   v77: (s, f) => { const K = gF(-8, 16), hp = add(K, 0.45, 0.82, -0.05);
     return farm("today", gcam(s, f, K, [10, -2], 3.6, 34, 1.1, 0.75), [P("v77", K, "beam", 0, { side: { phase: 0, mirror: false, stand: true, kneel: true, carry: hp, carry2: add(hp, -0.07, -0.06, 0) } })],
-      { gems: [{ p: add(hp, 0, 0.04, -0.03), s: 0.028, spark: 1.2, yellow: true }], subjects: [["the visitor", add(K, 0, 0.95, 0), 0.25]] }); },
-  // a 4.25-carat canary-yellow diamond.: close on the yellow stone in his palm
-  canary: (s, f) => { const H0 = gF(-8, 16), cam = orbit(s, f, add(H0, 0, 1.2, 0), [-24, 6], [1.2, 1.1], [0.06, 0.06], 30, 0), pm = palm(cam, H0, 1.2, 0.34, 0.06);
-    return farm("today", { ...cam, look: L3(pm.at, head(H0, 1.55), 0.35) }, [P("v77", H0, "beam", 0, { hw: pm.hw })], { closeup: true, dof: 0.2, focus: pm.at, gems: [{ p: pm.at, s: 0.034, spark: 1.6, yellow: true }], subjects: [["the stone", pm.at, 0.04]] }); },
-  // In 1993, Hillary Clinton wore it in a ring to: the ball: a woman in a violet gown; on the table before her, the ring in its box
-  ring: (s, f) => { const C0 = Bl(0.4, 0, 2.4), T0 = Bl(-0.35, 0, 1.2), RB = add(T0, 0.15, 0.8, -0.2);
-    return { light: "ball", dof: 0.14, focus: add(RB, 0, 0.05, 0), people: [P("clinton", C0, "smile", -0.2), P("guest1", Bl(2.8, 0, 6), "smile", 0, { extra: true }), P("guest2", Bl(-3.4, 0, 7), "smile", 0, { extra: true })],
-      props: [{ k: "table", p: T0, s: 0.6 }, { k: "ringbox", p: add(RB, 0, -0.33, 0), s: 3 }, { k: "ring", p: add(RB, 0, -0.33 + 0.13, 0), s: 3 }],
-      glows: BALLGLOW(), cam: orbit(s, f, add(T0, 0.3, 0, 0.4), [-10, 4], [2.6, 2.4], [1.25, 1.25], 34, 1.0), key: Bl(0, 6, 0), subjects: [["the woman", head(C0), 0.25]] }; },
+      { noHouse: true, gems: [{ p: add(hp, 0, 0.04, -0.03), s: 0.028, spark: 1.2, yellow: true }], subjects: [["the visitor", add(K, 0, 0.95, 0), 0.25]] }); },
+  // a 4.25-carat canary-yellow diamond.: waist-up (gemUp): the yellow stone in his hand beside his shoulder
+  canary: (s, f) => { const H0 = gF(-8, 16), G = gemUp(s, f, H0, [-22, 6], 0.055);
+    return farm("today", G.cam, [P("v77", H0, "beam", 0, { hw: G.hw })], { noHouse: true, closeup: true, dof: 0.2, focus: G.at, grips: G.grips,
+      gems: [{ p: G.at, s: 0.055, spark: 1.4, yellow: true }], subjects: [["the visitor", head(H0), 0.25], ["the stone", G.at, 0.055]] }); },
+  // In 1993, Hillary Clinton wore it in a ring to: the ball: a woman in a violet gown holding the open ring box at her chest,
+  // the ring in it (contact review 1, fault 20: the pill sat on her hair, and the ring lay low in the caption band): framed
+  // waist-up like the gem close-ups, her crown well under the pill, the box in both hands above the captions
+  ring: (s, f) => { const C0 = Bl(0.2, 0, 2.4), G = gemUp(s, f, C0, [-8, 4], 0.19, true, 1, 1.28, 1.0), rb = add(G.at, 0, -0.06, 0);
+    return { light: "ball", dof: 0.14, focus: G.at, closeup: true, people: [P("clinton", C0, "smile", 0, { hw: G.hw }), P("guest1", Bl(2.8, 0, 6), "smile", 0, { extra: true }), P("guest2", Bl(-3.4, 0, 7), "smile", 0, { extra: true })],
+      props: [{ k: "ringbox", p: rb, s: 2.6 }, { k: "ring", p: add(rb, 0, 0.11, 0), s: 3.2 }], grips: G.grips,
+      glows: BALLGLOW(), cam: G.cam, key: Bl(0, 6, 0), subjects: [["the woman", head(C0), 0.25], ["the ring", add(rb, 0, 0.11, 0), 0.04]] }; },
   // her husband's inaugural ball.: the ballroom wide: couples, chandeliers, red drapes
   ball: (s, f) => { const u = smooth(u01(s, f)), ppl: Person3[] = [];
     const pairs: [string, string, number, number][] = [["guest1", "guest2", -5, 4], ["guest3", "clinton", 1, 6], ["law1", "law2", 6, 3], ["official", "strawn", -2, 10], ["inv", "mom", 8, 10]];
@@ -739,9 +761,10 @@ const SS: Record<string, (s: ShotDef, f: number) => St3> = {
   mud: (s, f) => { const K = gF(1, 12.4), k = smooth((u01(s, f) - 0.3) / 0.4), hp = L3(add(K, -0.5, 0.05, -0.1), add(K, -0.42, 0.75, -0.08), k);
     return farm("today", orbit(s, f, K, [8, -4], [3.4, 3.2], [1.05, 1.0], 34, 0.7), [P("oskar", K, "smile", 0, { side: { phase: 0, mirror: true, stand: true, kneel: true, carry: hp, carry2: add(hp, 0.08, -0.06, 0) } })],
       { props: [{ k: "puddle", p: add(K, -0.6, 0, 0), s: 0.8 }], gems: [{ p: add(hp, 0, 0.035, -0.03), s: 0.026, spark: 0.4 }], dof: 0.12, focus: hp, subjects: [["Oskarson", add(K, 0, 0.95, 0), 0.25]] }); },
-  // It was an 8.52-carat diamond.: close on the stone on her palm, catching the light
-  carat852: (s, f) => { const H0 = gF(1, 12.4), cam = orbit(s, f, add(H0, 0, 1.2, 0), [18, -8], [1.2, 1.1], [0.06, 0.06], 30, 0), pm = palm(cam, H0, 1.2, 0.34, 0.06);
-    return farm("today", { ...cam, look: L3(pm.at, head(H0, 1.55), 0.35) }, [P("oskar", H0, "beam", 0, { hw: pm.hw })], { closeup: true, dof: 0.2, focus: pm.at, gems: [{ p: pm.at, s: 0.04, spark: 1.6 }], subjects: [["the stone", pm.at, 0.04]] }); },
+  // It was an 8.52-carat diamond.: waist-up (gemUp): the stone in her hand beside her shoulder, catching the light
+  carat852: (s, f) => { const H0 = gF(1, 12.4), G = gemUp(s, f, H0, [30, 16], 0.06, false, -1);
+    return farm("today", G.cam, [P("oskar", H0, "beam", 0, { hw: G.hw })], { closeup: true, dof: 0.2, focus: G.at, grips: G.grips,
+      gems: [{ p: G.at, s: 0.06, spark: 1.4 }], subjects: [["Oskarson", head(H0), 0.25], ["the stone", G.at, 0.06]] }); },
   // She named it Esperanza.: medium: she holds it up, beaming
   esperanza: (s, f) => { const H0 = gF(1, 12.4), cam = gcam(s, f, H0, [-6, 8], 3.8, 34, 1.6, 1.25), pm = palm(cam, H0, 1.4, 0.3, 0.2);
     return farm("today", cam, [P("oskar", H0, "beam", 0.3, { hw: pm.hw })], { gems: [{ p: pm.at, s: 0.03, spark: 1.6 }], subjects: [["Oskarson", head(H0), 0.25]] }); },
@@ -844,7 +867,9 @@ const WHIP = new Set(["newyork", "safrica", "pipe", "night19", "war", "london", 
 export const whipAt = (s: ShotDef, f: number) => (WHIP.has(s.g) ? Math.max(0, 1 - Math.abs(f - (s.a + 2)) / 4) : 0);
 
 // ---------------- name pills and stamps (16:9: at the top of the frame; captions at the bottom) ----------------
-export type Item = { key: string; kind: "stamp" | "pill" | "call"; text: string; sub?: string; f0: number; f1: number; y: number; rot?: number; bg?: string; fg?: string; size?: number };
+/** x: the label's centre across the frame in % (default 50); solid: a stamp that is opaque from its first frame and pops in
+ *  from 1.25x, not 2x (contact review 1: a 2x see-through pop-in sat under the chapter tag); subSize: the pill's second line in px */
+export type Item = { key: string; kind: "stamp" | "pill" | "call"; text: string; sub?: string; f0: number; f1: number; y: number; x?: number; solid?: boolean; subSize?: number; rot?: number; bg?: string; fg?: string; size?: number };
 const B = (g: string) => SHOTS.find((x) => x.g === g)!.b;
 const S0 = (g: string) => SHOTS.find((x) => x.g === g)!.a;
 const DARK = "#2a2230", RED = "#c0302a", GREEN = "#2e6a3e";
@@ -868,7 +893,7 @@ export const ITEMS = (): Item[] => ([
   stamp("real", "REAL DIAMONDS", W(9, "real"), "answer", GREEN, 3),
   pill("sa", "SOUTH AFRICA", undefined, S0("safrica") + 3, "safrica"),
   pill("vp", "VOLCANIC PIPE", undefined, W(11, "volcanic"), "pipe"),
-  stamp("100m", "100 MILLION YEARS", W(11, "100"), "ancient", DARK, -3, 96),
+  { ...stamp("100m", "100 MILLION YEARS", W(11, "100"), "ancient", DARK, -3, 86), y: 16 },
   stamp("36000", "$36,000", W(12, "$36,000,"), "sell", GREEN, 3, 130),
   pill("reyburn", "SAMUEL REYBURN", "Little Rock banker", W(12, "samuel"), "reyburn"),
   pill("boom", "MURFREESBORO", "boom town", S0("boom") + 3, "boom"),
@@ -880,12 +905,16 @@ export const ITEMS = (): Item[] => ([
   pill("debeers", "DE BEERS", "South Africa", W(18, "de"), "debeers"),
   stamp("1912", "1912", W(19, "1912"), "closed12", DARK, 3, 120),
   pill("millar", "AUSTIN & HOWARD MILLAR", "father and son", W(20, "austin"), "millars", 56),
-  stamp("1919", "JANUARY 1919", W(21, "january"), "night19", DARK, -3),
+  // (contact review 1, fault 9: the chapter tag "4 FIRE IN THE NIGHT" is up through the whole shot, top-left at x 1-21 %): the
+  // stamp sits right of it, solid from its first frame
+  { ...stamp("1919", "JANUARY 1919", W(21, "january"), "night19", DARK, -3), x: 62, solid: true },
   stamp("noproof", "NO PROOF", W(23, "no"), "noproof", RED, 3),
   stamp("arson", "ARSON?", W(23, "arson."), "arson", RED, -3),
   pill("zimm", "STANLEY ZIMMERMAN", undefined, W(24, "stanley"), "zimmerman"),
   stamp("hopeless", "HOPELESS", W(25, "hopeless."), "hopeless", RED, -3),
-  stamp("1924", "1924", W(26, "1924,"), "basham", DARK, 3, 120),
+  // (contact review 1, fault 10: the stamp sat on Basham's cap): left of his head over the wall, right of the chapter tag, gone when
+  // his name pill comes up
+  { ...stamp("1924", "1924", W(26, "1924,"), "basham", DARK, 3, 120), x: 36, solid: true, f1: W(26, "wesley") - 4 },
   pill("basham", "WESLEY BASHAM", undefined, W(26, "wesley"), "basham"),
   pill("40ct", "40 CARATS", undefined, W(26, "40-carat"), "dug", 70),
   pill("unclesam", "UNCLE SAM", undefined, W(26, "uncle"), "unclesam", 70),
@@ -893,7 +922,8 @@ export const ITEMS = (): Item[] => ([
   pill("ford", "HENRY FORD", undefined, W(28, "henry"), "ford"),
   pill("1m", "OVER $1 MILLION", "reported offer", W(28, "million"), "offer", 64),
   stamp("1932", "1932", W(29, "1932,"), "stopped", DARK, -3, 120),
-  stamp("ww2", "WORLD WAR 2", W(30, "world"), "war", DARK, 3),
+  // (contact review 1, fault 12: the chapter tag "6 THE INVESTIGATION" covered the stamp's corner): right of the tag
+  { ...stamp("ww2", "WORLD WAR 2", W(30, "world"), "war", DARK, 3), x: 60, solid: true },
   pill("london", "LONDON", undefined, W(31, "london,"), "london"),
   pill("oppen", "ERNEST OPPENHEIMER", "De Beers", W(31, "ernest"), "london"),
   stamp("4344", "1943-1944", W(32, "1943"), "bureau", DARK, -3),
@@ -907,9 +937,11 @@ export const ITEMS = (): Item[] => ([
   stamp("1972", "1972", W(41, "1972,"), "bought72", DARK, 3, 120),
   stamp("750", "$750,000", W(41, "$750,000"), "price", GREEN, -3, 120),
   stamp("keep", "YOURS TO KEEP", W(42, "yours"), "yours", GREEN, 3, 100),
-  stamp("1977", "1977", W(44, "1977,"), "v77", DARK, -3, 120),
+  // (contact review 1, fault 18: the stamp sat on the visitor's cap): right of his head, over the field
+  { ...stamp("1977", "1977", W(44, "1977,"), "v77", DARK, -3, 120), x: 72 },
   pill("425", "4.25 CARATS", "canary yellow", W(44, "4.25-carat"), "canary", 66),
-  pill("hrc", "HILLARY CLINTON", "1993", W(44, "hillary"), "ring"),
+  // (contact review 1, fault 20: the 1993 line was too small to read on a phone): the sub line at 58 px
+  { ...pill("hrc", "HILLARY CLINTON", "1993", W(44, "hillary"), "ring"), subSize: 58 },
   pill("ball", "INAUGURAL BALL", undefined, W(44, "inaugural"), "ball"),
   stamp("1990", "1990", W(45, "1990,"), "strawn", DARK, 3, 120),
   pill("strawn", "SHIRLEY STRAWN", undefined, W(45, "shirley"), "found90"),
