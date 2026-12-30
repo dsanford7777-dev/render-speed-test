@@ -57,7 +57,7 @@ const CUTS: [string, number][] = [
   ["three", A(35)], ["chrome", A(36)], ["glossy", C(36, "today")],
   // 5 State by state
   ["overnight", A(37)], ["notclose", C(37, "not")],
-  ["nolaw", A(38)], ["eachstate", C(38, "each")], ["utah", C(38, "utah")], ["spread", C(38, "after")],
+  ["nolaw", A(38)], ["eachstate", C(38, "each")], ["utah", C(38, "utah")], ["utah2", C(38, "it")], ["spread", C(38, "after")],
   ["industry", A(39)],
   ["minn", A(40)], ["orangebus", C(40, "golden")], ["lastswitch", C(40, "last")],
   // 6 Everything else changed
@@ -93,7 +93,7 @@ export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?
 /** a horse at p (its hooves on the ground), heading yaw (0: toward +x); gait and stride phase; an optional rider */
 export type HorseSt = { k: number; p: V3; yaw: number; gait: Gait; phase: number; head?: number; rider?: { who: string; expr: Expr; pose?: number } };
 export type Puff = { p: V3; s: number; c: [number, number, number]; a: number; add?: boolean };
-export type CardKind = "paper" | "form" | "strip" | "bill" | "tape" | "sw0" | "sw1" | "sw2";
+export type CardKind = "paper" | "form" | "strip" | "bill" | "tape" | "sw0" | "sw1" | "sw2" | "pgEach" | "pgStds" | "rules";
 /** w: stretches the card sideways only (the measuring tape's length in metres) */
 export type Card = { kind: CardKind; p: V3; spin: number; s: number; flat?: boolean; w?: number };
 /** a 1930s bus (k: which of the four), its paint; today's buses (k: which of the depot's, the last one is the stop's) */
@@ -446,7 +446,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: kick({ pos: Rd(wx - 3.5, 1.7, -3.2), look: Rd(wx + 1.6, 1.4, z), fov: 32, roll: -0.03 + 0.05 * smooth(tt / 2.5) }, f, W(19, "kansas"), 0.6),
       subjects: [["the children", Rd(wx + 0.05, 1.9, z + 0.3), 0.2], ["the team", Rd(wx + 3.7, 1.5, z - 0.55), 0.6]] }; },
   // And everyone had a problem. Every state kept changing its own rules...: Cyr at his desk, a stack of papers
-  problem: (s, f) => ({ light: "office", dof: 0.4, focus: head(CO), key: KEYL, people: [P("cyr", CO, "smile", -1)],
+  problem: (s, f) => ({ light: "office", dof: 0.4, focus: head(CO), key: KEYL, people: [P("cyr", CO, "nervous", -1)],
     cards: [0, 1, 2, 3].map((k) => ({ kind: "paper" as CardKind, p: Rm(0.4 + 0.05 * k, 0.83 + 0.004 * k, 2.1 + 0.02 * k), spin: 0.2 * k, s: 1, flat: true })),
     cam: mv(s, f, { pos: Rm(1.6, 1.7, -1.5), look: Rm(-0.1, 1.15, 2.1), fov: 32, roll: 0.03 }, { pos: Rm(1.3, 1.65, -1.0), look: Rm(-0.1, 1.15, 2.1), fov: 32, roll: -0.02 }),
     subjects: [["Cyr", head(CO), 0.25]] }),
@@ -460,7 +460,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...and another state wanted 30.: a bus's door, an official on each side holding a tape across it
   door30: (s, f) => { const z = RZ - 1.55, dx = -1.66, y = 1.25, l: V3 = Rd(dx + 0.5, y, z), r: V3 = Rd(dx - 0.5, y, z), a = gR(dx + 0.95, z), b = gR(dx - 0.95, z);
     return { light: "road", dof: 0.2, focus: Rd(dx, 1.5, z), shadowR: 30, buses: [bus(0, 0, "green", PI)],
-      people: [P("off3", a, "talk", -1, { hw: [l] }), P("off5", b, "smile", 1, { hw: [r] })],
+      people: [P("off2", a, "talk", -1, { hw: [l] }), P("off5", b, "smile", 1, { hw: [r] })],
       cards: [{ kind: "tape", p: L3(l, r, 0.5), spin: 0, s: 1, w: 1.0 }],
       cam: kick(mv(s, f, { pos: Rd(dx + 1.6, 1.7, z - 6.2), look: Rd(dx, 1.2, z), fov: 30, roll: -0.02 }, { pos: Rd(dx + 1.1, 1.65, z - 5.5), look: Rd(dx, 1.2, z), fov: 30, roll: 0.02 }), f, W(20, "30"), 0.7),
       subjects: [["the officials", head(a), 0.25], ["the door", Rd(dx, 1.75, RZ - 1.2), 0.3]] }; },
@@ -513,11 +513,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   states: bshot("states", bpx(650, 440), 3.3, -0.5, 32, W(23, "48")),
   // So did bus makers, and paint experts.: two more men come in, Cyr greets them
   makers: (s, f) => { const c = Rm(0.4, 0, 1.2), a = Rm(-0.7, 0, 1.0), b = Rm(-1.5, 0, 1.3);
-    return { light: "college", dof: 0.3, focus: head(c), key: KEYL, people: [P("cyr", c, "smile", -1), P("off3", a, "smile", 1), P("off5", b, "smile", 1)],
+    return { light: "college", dof: 0.3, focus: head(c), key: KEYL, people: [P("cyr", c, "smile", -1), P("off4", a, "smile", 1), P("off5", b, "smile", 1)],
       cam: mv(s, f, { pos: Rm(-2.8, 1.6, -2.6), look: Rm(-0.4, 1.3, 1.4), fov: 32, roll: -0.03 }, { pos: Rm(-2.4, 1.6, -2.1), look: Rm(-0.4, 1.3, 1.4), fov: 32, roll: 0.02 }),
       subjects: [["Cyr", head(c), 0.25], ["the visitors", head(a), 0.25]] }; },
   // They met in the Grace Dodge Room.: the room, everyone round the table, wide
-  dodge: (s, f) => ({ light: "college", dof: 0, focus: Rm(0.2, 1.3, 2.4), key: KEYL, people: [...TABLE_CAST("smile"), P("cyr", Rm(0.2, 0, 1.15), "smile", 0), P("off3", Rm(-2.3, 0, 1.6), "smile", 1)],
+  dodge: (s, f) => ({ light: "college", dof: 0, focus: Rm(0.2, 1.3, 2.4), key: KEYL, people: [...TABLE_CAST("smile"), P("cyr", Rm(0.2, 0, 1.15), "smile", 0), P("man", Rm(-2.3, 0, 1.6), "smile", 1)],
     cam: mv(s, f, { pos: Rm(1.2, 2.2, -4.6), look: Rm(0.2, 1.1, 2.4), fov: 34, roll: 0.03 }, { pos: Rm(0.8, 2.1, -3.7), look: Rm(0.2, 1.1, 2.4), fov: 34, roll: -0.02 }),
     subjects: [["the table", Rm(0.2, 1.2, CHAIR_Z), 0.3]] }),
   // And for 7 days, they worked through every detail.: low along the table, papers, the men bent over them
@@ -649,13 +649,24 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "road", dof: 0, focus: Rd(16, 1.8, 16), shadowR: 40, buses: b,
       cam: kick(mv(s, f, { pos: Rd(11.6, 1.6, 5.4), look: Rd(16.3, 1.6, 16.5), fov: 32, roll: 0.04 }, { pos: Rd(12.2, 1.6, 6.4), look: Rd(16.3, 1.6, 16.5), fov: 32, roll: -0.02 }), f, W(37, "not"), 0.8),
       subjects: [["the buses", Rd(16.3, 2.0, 15.9), 0.3]] }; },
-  // The conference couldn't make a law.: the conference room empty again, chairs pushed back
-  nolaw: (s, f) => ({ light: "college", dof: 0, focus: Rm(0.2, 1.0, 2.4), key: KEYL,
-    cam: mv(s, f, { pos: Rm(2.4, 1.3, -2.6), look: Rm(0.2, 1.0, 2.8), fov: 32, roll: 0.03 }, { pos: Rm(2.0, 1.4, -2.0), look: Rm(0.2, 1.0, 2.8), fov: 32, roll: -0.02 }), subjects: [["the table", Rm(0.2, 0.8, 1.7), 0.2]] }),
-  // Each state decided for itself.: the map, the states in all sorts of colours, no date
-  eachstate: bshot("each", bpx(600, 460), 2.8, -1.15, 32),
+  // The conference couldn't make a law.: the men still at the table, Cyr standing at its end holding a paper (off to
+  // screen right, so his head is in front of nobody's)
+  nolaw: (s, f) => { const p = Rm(-1.55, 0, 1.3), { hand, card } = holdUp(p, "paper", f, s.a);
+    return { light: "college", dof: 0, focus: Rm(-0.3, 1.3, CHAIR_Z), key: KEYL, cards: [card], people: [...TABLE_CAST("nervous").map((q) => ({ ...q, eyes: 0 })), P("cyr", p, "nervous", 0, { hw: [hand], eyes: 0 })],
+      cam: mv(s, f, { pos: Rm(0.3, 1.7, -3.1), look: Rm(-0.45, 1.2, 2.4), fov: 32, roll: 0.03 }, { pos: Rm(0.1, 1.7, -2.7), look: Rm(-0.45, 1.2, 2.4), fov: 32, roll: -0.02 }),
+      subjects: [["Cyr", head(p), 0.25], ["the officials", Rm(0.2, 1.5, CHAIR_Z), 0.3]] }; },
+  // Each state decided for itself.: one official holds up the map, the states in all sorts of colours
+  eachstate: (s, f) => { const p = Rm(0.9, 0, 1.3), hand = add(p, -0.55, 1.2, -0.2), card: Card = { kind: "pgEach", p: add(hand, -0.14, 0.27, -0.03), spin: 0.03, s: 1.2 };
+    return { light: "college", dof: 0.3, focus: head(p), key: KEYL, cards: [card], people: [P("off2", p, "smile", -1, { hw: [hand] })],
+      cam: mv(s, f, { pos: add(p, 0.2, 1.5, -3.6), look: add(p, -0.35, 1.35, 0), fov: 30, roll: 0.03 }, { pos: add(p, 0.0, 1.5, -3.1), look: add(p, -0.35, 1.35, 0), fov: 30, roll: -0.02 }),
+      subjects: [["the official", head(p), 0.25], ["the map", card.p, 0.3]] }; },
   // Utah didn't even wait.: Utah marked
   utah: bshot("utah", bpx(380, 430), 1.9, 0.4, 30, W(38, "utah")),
+  // It adopted the standards before the final report came out...: an official with THE STANDARDS beside a yellow bus
+  utah2: (s, f) => { const m = gR(1.95, -1.2), hand = add(m, -0.55, 1.15, -0.2), card: Card = { kind: "pgStds", p: add(hand, -0.14, 0.27, -0.03), spin: -0.03, s: 1.2 };
+    return { light: "road", dof: 0, focus: head(m), shadowR: 40, buses: [bus(0, 0, "yellow")], cards: [card], people: [P("off5", m, "smile", -1, { hw: [hand] })],
+      cam: mv(s, f, { pos: Rd(1.6, 1.8, -6.0), look: Rd(-0.3, 1.2, 6), fov: 32, roll: 0.03 }, { pos: Rd(1.2, 1.75, -5.2), look: Rd(-0.3, 1.2, 6), fov: 32, roll: -0.02 }),
+      subjects: [["the official", head(m), 0.25], ["the standards", card.p, 0.3], ["the bus", Rd(-0.5, 2.0, RZ - 1.2), 0.3]] }; },
   // ...and state after state followed.: the map going yellow
   // ...and state after state followed.: a line of yellow buses, one after another down the road
   spread: (s, f) => { const tt = t(f - s.a), gx = 2 - 5 * tt, b: BusSt[] = [0, 1, 2, 3].map((k) => bus(k, gx + 10.8 * k, "yellow", PI));
@@ -740,8 +751,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: { pos: Rd(-6 + 3 * u, 0.7, -3.2), look: Rd(-0.4, 2.0, RZ - 1.2), fov: 32, roll: 0.04 - 0.06 * u }, subjects: [["the bus", Rd(-0.5, 2.2, RZ - 1.2), 0.3]] }; },
   // The National Highway Traffic Safety Administration only recommends it, in a guideline.: the board: RECOMMENDED
   recommends: bshot("law", bpx(650, 650), 2.2, 0.4, 30, W(47, "recommends")),
-  // The states make the rules.: the map
-  staterules: bshot("spread", bpx(560, 440), 2.6, -0.5, 32),
+  // The states make the rules.: two state officials, each with a STATE RULES book, at the nose of today's bus
+  staterules: (s, f) => { const u = add(LOT, 1.9, 0, -5.2), v = add(LOT, -1.9, 0, -5.2), ha = add(u, 0.45, 1.2, -0.2), hb = add(v, -0.45, 1.2, -0.2);
+    return { light: "today", dof: 0, focus: add(LOT, 0, 1.4, -5.2), shadowR: 40, modern: [lotBus()],
+      people: [P("man", u, "smile", -1, { hw: [ha], eyes: 0 }), P("insp", v, "smile", 1, { hw: [hb], eyes: 0 })],
+      cards: [{ kind: "rules", p: add(ha, 0, 0.24, -0.03), spin: 0.04, s: 1.25 }, { kind: "rules", p: add(hb, 0, 0.24, -0.03), spin: -0.04, s: 1.25 }],
+      cam: mv(s, f, { pos: add(LOT, 1.2, 2.4, -12.5), look: add(LOT, 0, 1.35, -4.5), fov: 30, roll: 0.03 }, { pos: add(LOT, 0.8, 2.3, -11.6), look: add(LOT, 0, 1.35, -4.5), fov: 30, roll: -0.02 }),
+      subjects: [["the officials", head(u), 0.25], ["the officials", head(v), 0.25], ["the bus", add(LOT, 0, 2.6, -3.6), 0.2]] }; },
   // And yet, about half a million yellow school buses...: the depot, wide, the camera rising
   depot: (s, f) => { const u = smooth((f - s.a) / (s.b - s.a));
     return { light: "today", dof: 0, focus: Rd(DEPOT.x, 1.5, DEPOT.z + 10), shadowR: 70, modern: DEPOT_ALL(),
@@ -761,7 +777,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     subjects: [["Cyr", head(Rm(0.2, 0, 1.15)), 0.25]] }),
   // 50 years later, in 1989, Frank Cyr went back to Teachers College...: the old Cyr in the conference room, the table laid
   lunch: (s, f) => { const c = Rm(0.2, 0, 1.15);
-    return { light: "college", dof: 0.3, focus: head(c), key: KEYL, people: [P("cyrold", c, "smile", 0), sitAt("off3", -0.6, "smile", 1), sitAt("man", 1.0, "smile", -1)],
+    return { light: "college", dof: 0.3, focus: head(c), key: KEYL, people: [P("cyrold", c, "smile", 0), sitAt("insp", -0.6, "smile", 1), sitAt("man", 1.0, "smile", -1)],
       cam: mv(s, f, { pos: Rm(0.45, 1.7, -2.6), look: Rm(0.2, 1.3, 1.8), fov: 32, roll: 0.03 }, { pos: Rm(0.2, 1.7, -2.0), look: Rm(0.2, 1.3, 1.8), fov: 32, roll: -0.02 }),
       subjects: [["Cyr", head(c), 0.25]] }; },
   // ...for a lunch marking 50 years since the conference.: the old Cyr, close, smiling

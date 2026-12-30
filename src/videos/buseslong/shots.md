@@ -95,40 +95,41 @@
 | 91 | notclose | 7436-7478 | 4:07.9-4:09.3 | moves | Not even close. |
 | 92 | nolaw | 7479-7534 | 4:09.3-4:11.2 | moves | The conference couldn't make a law. |
 | 93 | eachstate | 7535-7597 | 4:11.2-4:13.3 | moves | Each state decided for itself. |
-| 94 | utah | 7598-7753 | 4:13.3-4:18.5 | moves | Utah didn't even wait. It adopted the standards before the final report came out, and state |
-| 95 | spread | 7754-7805 | 4:18.5-4:20.2 | moves | after state followed. |
-| 96 | industry | 7806-8003 | 4:20.2-4:26.8 | moves | Years later, a Blue Bird executive put it this way: "Without that structure, there never would have been a viable school-bus industry." |
-| 97 | minn | 8004-8139 | 4:26.8-4:31.3 | moves | But one state held out. Minnesota kept its own color, Minnesota |
-| 98 | orangebus | 8140-8246 | 4:31.3-4:34.9 | moves | Golden Orange... until the 1970s, when it became the |
-| 99 | lastswitch | 8247-8294 | 4:34.9-4:36.5 | moves | last state to switch. |
-| 100 | stuck | 8295-8336 | 4:36.5-4:37.9 | moves, whip | The color stuck. |
-| 101 | changing | 8337-8427 | 4:37.9-4:40.9 | moves | Almost everything else about the bus kept changing. |
-| 102 | y1974 | 8428-8583 | 4:40.9-4:46.1 | moves | In 1974, Congress ordered federal safety rules just for school buses. And in |
-| 103 | seats | 8584-8753 | 4:46.1-4:51.8 | moves | 1977 came tall padded seats, set close together, so children are boxed in like |
-| 104 | eggs | 8754-8789 | 4:51.8-4:53.0 | moves | eggs in a carton. |
-| 105 | flash | 8790-8867 | 4:53.0-4:55.6 | moves, whip | Buses got flashing red warning lights, and |
-| 106 | stoparm | 8868-8942 | 4:55.6-4:58.1 | moves | a stop arm that swings out from the side. |
-| 107 | y1992 | 8943-9089 | 4:58.1-5:03.0 | moves | In 1992, federal rules required a stop arm on every new school bus. |
-| 108 | cross | 9090-9187 | 5:03.0-5:06.3 | moves | Then came the crossing arm, which swings out in front of the bumper, |
-| 109 | crosskids | 9188-9308 | 5:06.3-5:10.3 | moves | so children crossing in front of the bus stay where the driver can see them. |
-| 110 | twist | 9309-9350 | 5:10.3-5:11.7 | moves, whip | But here's the twist. |
-| 111 | nofed | 9351-9449 | 5:11.7-5:15.0 | moves | No federal law says a school bus has to be yellow. |
-| 112 | recommends | 9450-9598 | 5:15.0-5:20.0 | moves | The National Highway Traffic Safety Administration only recommends it, in a guideline. The |
-| 113 | staterules | 9599-9653 | 5:20.0-5:21.8 | moves | states make the rules. |
-| 114 | depot | 9654-9762 | 5:21.8-5:25.4 | moves | And yet, about half a million yellow school buses still carry around |
-| 115 | kids26 | 9763-9868 | 5:25.4-5:29.0 | moves, whip | 26 million children every school day... in the color |
-| 116 | onewall | 9869-9927 | 5:29.0-5:30.9 | moves | picked from one wall, in one |
-| 117 | oneroom2 | 9928-10009 | 5:30.9-5:33.7 | moves | room, in 1939. |
-| 118 | lunch | 10010-10157 | 5:33.7-5:38.6 | moves, whip | 50 years later, in 1989, Frank Cyr went back to Teachers College, for a |
-| 119 | lunch2 | 10158-10241 | 5:38.6-5:41.4 | moves | lunch marking 50 years since the conference. |
-| 120 | stamford | 10242-10331 | 5:41.4-5:44.4 | moves | He spent his last years in Stamford, a small town in |
-| 121 | catskill | 10332-10385 | 5:44.4-5:46.2 | moves | the Catskill Mountains of New York. The |
-| 122 | purple2 | 10386-10516 | 5:46.2-5:50.6 | moves | same town that, back in the 1930s, ran purple school buses. |
-| 123 | died | 10517-10643 | 5:50.6-5:54.8 | moves | He died there in 1995, at 95 years old. |
-| 124 | orange | 10644-10769 | 5:54.8-5:59.0 | moves | And he always said the color everyone calls school bus yellow... looked more |
-| 125 | orangeclose | 10770-10813 | 5:59.0-6:00.5 | moves | orange to him. |
-| 126 | sub2 | 10814-10956 | 6:00.5-6:05.2 | moves | If you liked this one, subscribe. There's a new weird history story every day. |
-| 127 | see | 10957-10994 | 6:05.2-6:06.5 | moves | So what do you see? |
-| 128 | yellowq | 10995-11026 | 6:06.5-6:07.6 | moves | Yellow... or |
-| 129 | orangeq | 11027-11056 | 6:07.6-6:08.6 | moves | orange? |
-| 130 | endcard | 11057-11296 | 6:08.6-6:16.6 | moves |  |
+| 94 | utah | 7598-7643 | 4:13.3-4:14.8 | moves | Utah didn't even wait. |
+| 95 | utah2 | 7644-7753 | 4:14.8-4:18.5 | moves | It adopted the standards before the final report came out, and state |
+| 96 | spread | 7754-7805 | 4:18.5-4:20.2 | moves | after state followed. |
+| 97 | industry | 7806-8003 | 4:20.2-4:26.8 | moves | Years later, a Blue Bird executive put it this way: "Without that structure, there never would have been a viable school-bus industry." |
+| 98 | minn | 8004-8139 | 4:26.8-4:31.3 | moves | But one state held out. Minnesota kept its own color, Minnesota |
+| 99 | orangebus | 8140-8246 | 4:31.3-4:34.9 | moves | Golden Orange... until the 1970s, when it became the |
+| 100 | lastswitch | 8247-8294 | 4:34.9-4:36.5 | moves | last state to switch. |
+| 101 | stuck | 8295-8336 | 4:36.5-4:37.9 | moves, whip | The color stuck. |
+| 102 | changing | 8337-8427 | 4:37.9-4:40.9 | moves | Almost everything else about the bus kept changing. |
+| 103 | y1974 | 8428-8583 | 4:40.9-4:46.1 | moves | In 1974, Congress ordered federal safety rules just for school buses. And in |
+| 104 | seats | 8584-8753 | 4:46.1-4:51.8 | moves | 1977 came tall padded seats, set close together, so children are boxed in like |
+| 105 | eggs | 8754-8789 | 4:51.8-4:53.0 | moves | eggs in a carton. |
+| 106 | flash | 8790-8867 | 4:53.0-4:55.6 | moves, whip | Buses got flashing red warning lights, and |
+| 107 | stoparm | 8868-8942 | 4:55.6-4:58.1 | moves | a stop arm that swings out from the side. |
+| 108 | y1992 | 8943-9089 | 4:58.1-5:03.0 | moves | In 1992, federal rules required a stop arm on every new school bus. |
+| 109 | cross | 9090-9187 | 5:03.0-5:06.3 | moves | Then came the crossing arm, which swings out in front of the bumper, |
+| 110 | crosskids | 9188-9308 | 5:06.3-5:10.3 | moves | so children crossing in front of the bus stay where the driver can see them. |
+| 111 | twist | 9309-9350 | 5:10.3-5:11.7 | moves, whip | But here's the twist. |
+| 112 | nofed | 9351-9449 | 5:11.7-5:15.0 | moves | No federal law says a school bus has to be yellow. |
+| 113 | recommends | 9450-9598 | 5:15.0-5:20.0 | moves | The National Highway Traffic Safety Administration only recommends it, in a guideline. The |
+| 114 | staterules | 9599-9653 | 5:20.0-5:21.8 | moves | states make the rules. |
+| 115 | depot | 9654-9762 | 5:21.8-5:25.4 | moves | And yet, about half a million yellow school buses still carry around |
+| 116 | kids26 | 9763-9868 | 5:25.4-5:29.0 | moves, whip | 26 million children every school day... in the color |
+| 117 | onewall | 9869-9927 | 5:29.0-5:30.9 | moves | picked from one wall, in one |
+| 118 | oneroom2 | 9928-10009 | 5:30.9-5:33.7 | moves | room, in 1939. |
+| 119 | lunch | 10010-10157 | 5:33.7-5:38.6 | moves, whip | 50 years later, in 1989, Frank Cyr went back to Teachers College, for a |
+| 120 | lunch2 | 10158-10241 | 5:38.6-5:41.4 | moves | lunch marking 50 years since the conference. |
+| 121 | stamford | 10242-10331 | 5:41.4-5:44.4 | moves | He spent his last years in Stamford, a small town in |
+| 122 | catskill | 10332-10385 | 5:44.4-5:46.2 | moves | the Catskill Mountains of New York. The |
+| 123 | purple2 | 10386-10516 | 5:46.2-5:50.6 | moves | same town that, back in the 1930s, ran purple school buses. |
+| 124 | died | 10517-10643 | 5:50.6-5:54.8 | moves | He died there in 1995, at 95 years old. |
+| 125 | orange | 10644-10769 | 5:54.8-5:59.0 | moves | And he always said the color everyone calls school bus yellow... looked more |
+| 126 | orangeclose | 10770-10813 | 5:59.0-6:00.5 | moves | orange to him. |
+| 127 | sub2 | 10814-10956 | 6:00.5-6:05.2 | moves | If you liked this one, subscribe. There's a new weird history story every day. |
+| 128 | see | 10957-10994 | 6:05.2-6:06.5 | moves | So what do you see? |
+| 129 | yellowq | 10995-11026 | 6:06.5-6:07.6 | moves | Yellow... or |
+| 130 | orangeq | 11027-11056 | 6:07.6-6:08.6 | moves | orange? |
+| 131 | endcard | 11057-11296 | 6:08.6-6:16.6 | moves |  |

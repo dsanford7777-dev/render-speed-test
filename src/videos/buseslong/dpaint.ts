@@ -227,6 +227,14 @@ export const swatchTex = (k: number) => ctex("bsSwatch" + k, 192, 256, (g) => {
   g.fillStyle = ["#f9c21c", "#f2a414", "#e58a0c"][k]; g.fillRect(19, 19, 154, 218);
 });
 
+/** a state's rule book: a dark blue cover with a gold border and STATE / RULES */
+export const rulesTex = () => ctex("bsRules", 384, 512, (g) => {
+  g.fillStyle = "#22304e"; g.fillRect(0, 0, 384, 512); g.fillStyle = "#141c30"; g.fillRect(0, 0, 26, 512);
+  g.strokeStyle = "#e0b64a"; g.lineWidth = 14; g.strokeRect(40, 22, 322, 468);
+  fitText(g, "STATE", 202, 190, 120, 290, "#f4e7c0", "Arial Black, Arial, sans-serif", "900");
+  fitText(g, "RULES", 202, 326, 120, 290, "#f4e7c0", "Arial Black, Arial, sans-serif", "900");
+});
+
 /** the stop arm's sign: a red octagon with a white rim and STOP */
 export const stopTex = () => ctex("bsStop", 256, 256, (g) => {
   const oct = (r: number) => { g.beginPath(); for (let k = 0; k < 8; k++) { const a = Math.PI / 8 + (k * Math.PI) / 4; const x = 128 + r * Math.cos(a), y = 128 + r * Math.sin(a); if (k) g.lineTo(x, y); else g.moveTo(x, y); } g.closePath(); };

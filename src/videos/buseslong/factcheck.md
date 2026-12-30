@@ -121,6 +121,7 @@ Sources opened (short names used in the table):
 | 26 MILLION KIDS | verified | 4 |
 | 1989 | verified | 46 |
 | STAMFORD, N.Y. | verified | 47 |
+| STATE RULES | verified | 45 |
 
 ## Fixes
 

@@ -18,7 +18,7 @@ import { puffTex, sheetTex } from "../frozen/paint";
 import { V3, FPS, SET, ROAD_SUN, DAWN_SUN, roadY, DEPOT } from "./place";
 import { buildRoad, buildRoom, RoadSet, RoomSet, RoomKind, BLOCKS } from "./dsets";
 import { Bus, Truck, Wagon, Cabin, HackCabin } from "./vehicles";
-import { formTex, billTex, tapeTex, stripCardTex, swatchTex, nameTex } from "./dpaint";
+import { formTex, billTex, tapeTex, stripCardTex, swatchTex, boardTex, rulesTex, nameTex } from "./dpaint";
 import type { St3, CardKind, Person3 } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
@@ -64,7 +64,7 @@ const OUT: Record<string, Who> = {
   // Frank W. Cyr, 39 in 1939, professor of rural education at Teachers College: brown hair, a brown suit
   cyr: who(SUIT("#5a4634", { hair: "#4a3424", tie: "#7a2a24" }), 701, "cyr"),
   // the state officials at the conference
-  off1: who(SUIT("#2a2a32", { hair: "#8e8a86", build: "stout", moustache: "#8e8a86" }), 711, "off1"),
+  off1: who(SUIT("#2a2a32", { hair: "#3a2c22", build: "stout" }), 711, "off1"),
   off2: who(SUIT("#3a3a44", { hair: "#3a2a1e", glasses: true, tie: "#2a3a5a" }), 712, "off2"),
   off3: who(SUIT("#2e4670", { hat: "balding", hair: "#b0622c", moustache: "#b0622c", tie: "#2f6a4a" }), 713, "off3"),
   off4: who(SUIT("#2e3a30", { hair: "#c8a870", tie: "#6a4a2a" }), 714, "off4"),
@@ -87,6 +87,8 @@ const OUT: Record<string, Who> = {
   // the homesteader's wife at the sod house (Cyr's mother, 1900): a long dress, hair up
   ma: who({ jacket: "#6a5a7a", pants: "#6a5a7a", boots: "#3a2a20", hat: "hair", hair: "#5a3a24", buttons: "#6a5a7a", skin: "#f0d2b0", dress: "#6a5a7a" }, 722, "ma"),
   man: who(SUIT("#5a5a5a"), 799, "man"),
+  // a second state official (today): green suit, glasses
+  insp: who(SUIT("#3a5a4a", { hair: "#2a1e18", skin: "#b07c54", glasses: true, tie: "#7a2a24" }), 798, "insp"),
 };
 // nobody carries the "nervous" sweat drop; brows sit under every cap
 for (const w of Object.values(OUT)) { w.o.noDrop = true; if (w.o.hat === "cap" || w.o.hat === "visor") w.o.browLow = true; }
@@ -168,7 +170,9 @@ export class BsWorld {
       for (const x of [-1.1, 1.1]) { const po = new THREE.Mesh(new THREE.BoxGeometry(0.12, 3.6, 0.12), wood); po.position.set(x, 1.7, 0.11); po.castShadow = true; po.receiveShadow = true; S.add(po); }
       S.visible = false; R.add(S); }
     this.cards = { paper: new CardPool(R, sheetTex(), 6, 0.24, 0.3, NOINK), form: new CardPool(R, formTex(), 3, 0.3, 0.38, NOINK), strip: new CardPool(R, stripCardTex(), 2, 0.12, 0.5, NOINK), bill: new CardPool(R, billTex(), 1, 0.3, 0.38, NOINK), tape: new CardPool(R, tapeTex(), 1, 1, 0.07, NOINK),
-      sw0: new CardPool(R, swatchTex(0), 1, 0.3, 0.4, NOINK), sw1: new CardPool(R, swatchTex(1), 1, 0.3, 0.4, NOINK), sw2: new CardPool(R, swatchTex(2), 1, 0.3, 0.4, NOINK) };
+      sw0: new CardPool(R, swatchTex(0), 1, 0.3, 0.4, NOINK), sw1: new CardPool(R, swatchTex(1), 1, 0.3, 0.4, NOINK), sw2: new CardPool(R, swatchTex(2), 1, 0.3, 0.4, NOINK),
+      // two board pages held up on a sheet, and the officials' two books
+      pgEach: new CardPool(R, boardTex("each"), 1, 0.62, 0.42, NOINK), pgStds: new CardPool(R, boardTex("standards"), 1, 0.62, 0.42, NOINK), rules: new CardPool(R, rulesTex(), 2, 0.3, 0.4, NOINK) };
     this.bulb = makeBulb(); this.bulb.visible = false; R.add(this.bulb);
     const puffT = puffTex();
     for (let i = 0; i < 60; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffT, transparent: true, depthWrite: false, fog: false })); s.visible = false; s.layers.set(AFTERINK); R.add(s); this.puffs.push(s); }
