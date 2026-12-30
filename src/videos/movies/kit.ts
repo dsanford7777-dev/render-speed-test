@@ -83,3 +83,7 @@ export const cuesFor = (SEG_TIMES: [number, number][], FPS: number, wordAt: (seg
   const Wn = (seg: number, w: string, n: number) => { const ws = words().filter((x) => x.seg === seg && norm(x.w) === norm(w)), hit = ws[n - 1]; if (!hit) throw new Error(`segment ${seg} has no "${w}" number ${n}`); return Math.round(hit.s * FPS); };
   return { A, W, Wn };
 };
+/** ordinary people (or police) in a set: one or two of them, waist up */
+export const FOLK = (place: Place, who: string[], ex: Expr[], s: ShotDef, f: number, dir = 1, x: X = {}): St3 => { const n = who.length, px = (i: number) => (n === 1 ? 0.8 * dir : 1.0 - 2.0 * i); return { light: LIT[place], place, dof: 0.2, shadowR: 32, focus: [0, 1.5, 17],
+  people: who.map((q, i) => P(q, px(i), 17, ex[i] ?? ex[0], n === 1 ? -dir : i ? 1 : -1)), subjects: who.map((q, i) => [q, hd(px(i), 17), 0.3] as [string, V3, number]),
+  cam: mv(s, f, { pos: [-0.9 * dir, 1.8, 10.2], look: [0, 1.75, 17.4], fov: 40 }, { pos: [0.2 * dir, 1.75, 10.9], look: [0, 1.75, 17.4], fov: 40 }), ...x }; };

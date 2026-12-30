@@ -21,7 +21,7 @@ const rod = (a: V3, c: V3, r: number, seg = 8) => { const A = V(...a), C = V(...
 const plane = (G: THREE.Object3D, w: number, h: number, x: number, y: number, z: number, mat: THREE.Material) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.rotation.y = Math.PI; m.position.set(x, y, z); G.add(m); return m; };
 const pic = (t: THREE.Texture) => new THREE.MeshLambertMaterial({ map: t });
 /** a lit screen: its own light, a little under white so it does not bloom */
-const lit = (t: THREE.Texture, k = 0.94) => new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color(k, k, k) });
+const lit = (t: THREE.Texture, k = 0.94): THREE.MeshBasicMaterial => new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color(k, k, k) });
 const glow = (r: number, g: number, b: number) => new THREE.MeshBasicMaterial({ color: new THREE.Color(r, g, b) });
 const M4 = (x: number, y: number, z: number, ry = 0, s = 1) => new THREE.Matrix4().compose(V(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0)), V(s, s, s));
 type Fol = { g: THREE.BufferGeometry; m: THREE.Matrix4; tint?: number }[];
@@ -143,8 +143,8 @@ const court = (): CourtG => { const G = new THREE.Group(), b = new Batch(); floo
 
 const sky = (G: THREE.Object3D, kind: Sky, top: string, r: number) => { const tx = (kind === "night" ? nightTex() : skyTex(kind)).clone(); tx.wrapS = THREE.RepeatWrapping; tx.repeat.set(2, 1); tx.needsUpdate = true;
   const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 900, 64, 1, true), new THREE.MeshBasicMaterial({ map: tx, side: THREE.BackSide, fog: false, depthWrite: false })); m.position.y = 328; m.renderOrder = -6; const lid = new THREE.Mesh(new THREE.CircleGeometry(r, 64), new THREE.MeshBasicMaterial({ color: new THREE.Color(top), fog: false, depthWrite: false, side: THREE.DoubleSide })); lid.rotation.x = Math.PI / 2; lid.position.y = 449.5; lid.renderOrder = -5; m.add(lid); m.traverse((o) => o.layers.set(NOINK)); G.add(m); return m; };
-export type MovieSet = { group: THREE.Group; skies: Record<Sky, THREE.Mesh>; places: Record<Place, SetG>; court: CourtG; board: { group: THREE.Group; mat: THREE.MeshLambertMaterial } };
+export type MovieSet = { group: THREE.Group; skies: Record<Sky, THREE.Mesh>; places: Record<Place, SetG>; court: CourtG; board: { group: THREE.Group; mat: THREE.MeshBasicMaterial } };
 export function buildSets(): MovieSet { const G = new THREE.Group(), skies = { day: sky(G, "day", "#3f7ccc", 900), storm: sky(G, "storm", "#3c4350", 899), dusk: sky(G, "dusk", "#4a4a80", 898), night: sky(G, "night", "#0b1230", 897) }, ct = court();
   const places: Record<Place, SetG> = { studio: studio(), eagle: eagle(), minority: minority(), robot: robot(), legend: legend(), demo: demo(), children: children(), termi: termi(), her: her(), gattaca: gattaca(), running: running(), court: ct }; for (const p of PLACES) { noInk(places[p].group); places[p].group.traverse((o) => { o.receiveShadow = true; }); G.add(places[p].group); }
-  const bg = new THREE.Group(), bb = new Batch(), w = 5.7, h = 3.8, y0 = 0.95, mat = pic(page("blank", "", [""]).tex()); for (const x of [-w / 2 - 0.16, w / 2 + 0.16]) bb.add(B(x - 0.12, 0, 0.05, x + 0.12, y0 + h + 0.3, 0.29), M("isPost", "#5a4030")); bb.add(B(-w / 2 - 0.14, y0 - 0.14, 0, w / 2 + 0.14, y0 + h + 0.14, 0.12), M("isPostD", "#33241a")); bb.build(bg, true); plane(bg, w, h, 0, y0 + h / 2, -0.03, mat); noInk(bg); G.add(bg);
+  const bg = new THREE.Group(), bb = new Batch(), w = 5.7, h = 3.8, y0 = 0.95, mat = lit(page("blank", "", [""]).tex()); for (const x of [-w / 2 - 0.16, w / 2 + 0.16]) bb.add(B(x - 0.12, 0, 0.05, x + 0.12, y0 + h + 0.3, 0.29), M("isPost", "#5a4030")); bb.add(B(-w / 2 - 0.14, y0 - 0.14, 0, w / 2 + 0.14, y0 + h + 0.14, 0.12), M("isPostD", "#33241a")); bb.build(bg, true); plane(bg, w, h, 0, y0 + h / 2, -0.03, mat); noInk(bg); G.add(bg);
   return { group: G, skies, places, court: ct, board: { group: bg, mat } }; }

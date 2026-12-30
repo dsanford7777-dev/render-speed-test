@@ -85,7 +85,7 @@ export class MovieWorld {
     if (light === "night") WIN.color.setRGB(1.35, 1.0, 0.5); else if (light === "dusk") WIN.color.setRGB(1.1, 0.82, 0.45); else WIN.color.set("#7f9fb8");
     if (light === "night" || light === "dusk") LAMP.color.setRGB(2.4, 2.0, 1.2); else LAMP.color.set("#fff6dc");
     for (const k of PLACES) S.places[k].group.visible = k === st.place; S.places[st.place].tick?.(t); if (st.place === "court") S.court.show(st.story ?? "ask");
-    S.board.group.visible = !!st.board; S.board.mat.color.setScalar(light === "storm" ? 1.9 : light === "night" ? 2.9 : 1);
+    S.board.group.visible = !!st.board; S.board.mat.color.setScalar(light === "night" ? 0.8 : light === "storm" ? 0.86 : 0.93);
     if (st.board) { const bd = st.board; S.board.group.position.set(bd.x, 0.05, bd.z); S.board.group.rotation.y = bd.ry ?? 0; S.board.group.scale.setScalar(bd.s ?? 1); if (this.faceKey !== bd.b.key) { this.faceKey = bd.b.key; S.board.mat.map = bd.b.tex(); S.board.mat.needsUpdate = true; } }
     // ---- cast ----
     this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
