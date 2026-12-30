@@ -762,7 +762,7 @@ const LONG: Record<string, (s: ShotDef, f: number) => St3> = {
   cclimb: (s, f) => { const u = t(f - s.a), base = gP(WRECK_X + 18 - 0.6 * u, WRECK_Z - 24);
     return { light: "alpine", dof: 0.4, focus: head(base), wreck: "bare", snow: "light",
       people: [walker("bader", base[0], base[1], base[2], -0.01, 0, "stern", { side: { phase: (u * 0.7) % 1, mirror: true, stride: 0.55 } }), (() => { const q = gP(base[0] + 1.8, base[2] - 1.0); return walker("kirk", q[0], q[1], q[2], -0.01, 0, "neutral", { side: { phase: (u * 0.7 + 0.4) % 1, mirror: true, stride: 0.55 } }); })()],
-      cam: mv(s, f, { pos: add(base, 5, 2.6, -10.5), look: add(base, 1, 1.5, 0), fov: 40, roll: -0.04 }, { pos: add(base, 3.8, 2.3, -9.8), look: add(base, 0.6, 1.5, 0), fov: 40, roll: 0.03 }),
+      cam: mv(s, f, { pos: add(base, 5, 5.2, -10.5), look: add(base, 1, 0.6, 0), fov: 40, roll: -0.04 }, { pos: add(base, 3.8, 4.9, -9.8), look: add(base, 0.6, 0.6, 0), fov: 40, roll: 0.03 }),
       subjects: [["the cowboys", head(base), 0.4]] }; },
   // ...and they found the wreck.: they stop, the wreck spread out in front of them
   found: R("found"),
@@ -808,7 +808,7 @@ const LONG: Record<string, (s: ShotDef, f: number) => St3> = {
   // And while they were up there, Japan surrendered.: the headline in the ranger's hands at the camp
   over: R("over", (st) => shift(far(st, 1.25), 0.9, 0.05, 0)),
   // The war those 10 men had been flying toward was over.: the bare tail on the ridge, quiet
-  tailq: R("shines", (st) => ({ ...far(st, 1.6), light: "alpine", glint: 0.3 })),
+  tailq: R("europe", (st) => mirrorRoll(far(st, 1.2))),
   // The recovery crew only found out when they came back down.: the camp, the ranger waving the paper at the soldiers
   down: R("down", (st) => far(st, 1.1)),
   // Within days, the families finally had their answer.: a mother at her window, grieving, a folded letter held to her chest
@@ -837,7 +837,7 @@ const LONG: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: mv(s, f, { pos: Rm(0.2, 1.5, -1.0), look: add(p, 0, 1.3, 0), fov: 40, roll: 0.03 }, { pos: Rm(0.1, 1.5, -0.6), look: add(p, 0, 1.3, 0), fov: 40, roll: -0.02 }),
       subjects: [["the report", add(hand, 0, 0.06, -0.02), 0.1], ["the officer", head(p), 0.2]] }; },
   // There is one clue.: the wreck in the rocks, close and still
-  clue: R("rocks", (st) => ({ ...mirrorRoll(st), wreck: "bare" })),
+  clue: R("because", (st) => ({ ...mirrorRoll(far(st, 0.85)), wreck: "bare" })),
   // One of the men was found wearing an oxygen mask.: the cockpit at night, the pilots in their masks
   mask: (s, f) => ({ light: "cockpit", dof: 0.8, closeup: true, focus: head(PILOT, 0.85), key: Rm(0, 1.1, -0.4),
     people: [P("ronaghanM", PILOT, "stern", 0, { mode: "sit", hw: [Rm(-0.35, 1.0, -0.2)] }), P("tilottaM", COPILOT, "stern", 0, { mode: "sit", hw: [Rm(0.35, 1.0, -0.2)] })],
@@ -894,7 +894,7 @@ const LONG: Record<string, (s: ShotDef, f: number) => St3> = {
   // Nobody knows.: the ridge, quiet, today's light
   nobody: R("mountain", (st) => ({ ...shift(st, 10, 0, 0), light: "today" })),
   // And the stories people tell, about a lone survivor, or gold on board?: the wreck at evening, nobody there
-  myth: R("worn", (st) => ({ ...st, light: "alpine", wreck: "bare", snow: "light" })),
+  myth: (s, f) => { const st = LONG.wrecktoday(s, f); return { ...st, light: "alpine", cam: { ...st.cam, roll: -st.cam.roll } }; },
   // The historian who has studied this crash says neither is true.: the historian in the museum among the blades
   historian: (s, f) => { const p = MUS(-1.9, 2.0);
     return { light: "museum", dof: 0.5, focus: head(p), people: [P("historian", p, "neutral", -1)],
@@ -955,7 +955,8 @@ const LONG: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: mv(s, f, { pos: add(look, 3.0, -0.4, -3.6), look, fov: 57, roll: -0.02 }, { pos: add(look, 2.7, -0.4, -3.25), look, fov: 57, roll: 0.02 }),
       subjects: [["the hiker", head(p), 0.2]] }; },
   // ...you might still catch a flash.: the fin today, the glint
-  shines: R("shines", (st) => far(st, 1.3)),
+  shines: (s, f) => { const st = LONG.bare(s, f), k = clamp01(1 - Math.abs(t(f - Cn(53, "flash", 1)) - 0.1) / 0.7);
+    return { ...st, light: "today", glint: 0.4 + 0.6 * k, cam: { ...st.cam, pos: add(st.cam.pos, 0.6, 0.3, -0.8), roll: -st.cam.roll } }; },
   // The same flash that brought them home.: from the meadow, the flash on the skyline
   flashT: R("flash", (st) => ({ ...st, light: "today" })),
   // So, what do you think sent them more than 100 miles off course?: at night, the bomber flying on toward the dark ridge
