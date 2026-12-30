@@ -30,6 +30,8 @@ import { Koepenick, KOEPENICK_FRAMES } from "./videos/koepenick/Koepenick";
 import { KoepenickLong, KoepenickThumb, KOEPENICKLONG_FRAMES } from "./videos/koepenicklong/KoepenickLong";
 import { Peigneur, PEIGNEUR_FRAMES } from "./videos/peigneur/Peigneur";
 import { PeigneurLong, PeigneurThumb, PEIGNEURLONG_FRAMES } from "./videos/peigneurlong/PeigneurLong";
+import { BusesLong, BusesLongThumb, BUSESLONG_FRAMES } from "./videos/buseslong/BusesLong";
+import { BomberRidge, BomberRidgeThumb, BOMBERRIDGE_FRAMES } from "./videos/bomberridge/BomberRidge";
 import { Hayes, HAYES_FRAMES } from "./videos/hayes/Hayes";
 import { Centralia, CENTRALIA_FRAMES } from "./videos/centralia/Centralia";
 import { Toledo, TOLEDO_FRAMES } from "./videos/toledo/Toledo";
@@ -123,6 +125,7 @@ import { Uniforms, UNIFORMS_FRAMES } from "./videos/uniforms/Uniforms";
 import { MascotNfl, MASCOTNFL_FRAMES } from "./videos/mascotnfl/MascotNfl";
 import { Dominant, DOMINANT_FRAMES } from "./videos/dominant/Dominant";
 import { SecLong, SECLONG_FRAMES } from "./videos/seclong/SecLong";
+import { BamaLong, BAMALONG_FRAMES } from "./videos/bamalong/BamaLong";
 import { BomberLong, BomberThumb, BOMBERLONG_FRAMES } from "./videos/bomberlong/BomberLong";
 import { Dutchman, DUTCHMAN_FRAMES } from "./videos/dutchman/Dutchman";
 import { DutchmanLong, DutchmanThumb, DUTCHMANLONG_FRAMES } from "./videos/dutchmanlong/DutchmanLong";
@@ -197,6 +200,10 @@ const KoepenickPadded = padded(Koepenick);
 const PeigneurPadded = padded(Peigneur);
 const PeigneurLongPadded = padded(PeigneurLong);
 const PeigneurThumbPadded = padded(PeigneurThumb);
+const BusesLongPadded = padded(BusesLong);
+const BusesLongThumbPadded = padded(BusesLongThumb);
+const BomberRidgePadded = padded(BomberRidge);
+const BomberRidgeThumbPadded = padded(BomberRidgeThumb);
 const HayesPadded = padded(Hayes);
 const CentraliaPadded = padded(Centralia);
 const ToledoPadded = padded(Toledo);
@@ -296,6 +303,7 @@ const UniformsPadded = padded(Uniforms);
 const MascotNflPadded = padded(MascotNfl);
 const DominantPadded = padded(Dominant);
 const SecLongPadded = padded(SecLong);
+const BamaLongPadded = padded(BamaLong);
 const BomberLongPadded = padded(BomberLong);
 const BomberThumbPadded = padded(BomberThumb);
 const DutchmanPadded = padded(Dutchman);
@@ -390,6 +398,14 @@ export const Root: React.FC = () => (<>
   <Composition id="PeigneurLongPadded" component={PeigneurLongPadded} durationInFrames={PEIGNEURLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="PeigneurThumb" component={PeigneurThumb} durationInFrames={10} fps={30} width={1920} height={1080} />
   <Composition id="PeigneurThumbPadded" component={PeigneurThumbPadded} durationInFrames={10 + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="BusesLong" component={BusesLong} durationInFrames={BUSESLONG_FRAMES} fps={30} width={1920} height={1080} />
+  <Composition id="BusesLongPadded" component={BusesLongPadded} durationInFrames={BUSESLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="BusesLongThumb" component={BusesLongThumb} durationInFrames={10} fps={30} width={1920} height={1080} />
+  <Composition id="BusesLongThumbPadded" component={BusesLongThumbPadded} durationInFrames={10 + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="BomberRidge" component={BomberRidge} durationInFrames={BOMBERRIDGE_FRAMES} fps={30} width={1920} height={1080} />
+  <Composition id="BomberRidgePadded" component={BomberRidgePadded} durationInFrames={BOMBERRIDGE_FRAMES + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="BomberRidgeThumb" component={BomberRidgeThumb} durationInFrames={10} fps={30} width={1920} height={1080} />
+  <Composition id="BomberRidgeThumbPadded" component={BomberRidgeThumbPadded} durationInFrames={10 + PAD} fps={30} width={1920} height={1080} />
   <Composition id="Centralia" component={Centralia} durationInFrames={CENTRALIA_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="CentraliaPadded" component={CentraliaPadded} durationInFrames={CENTRALIA_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Toledo" component={Toledo} durationInFrames={TOLEDO_FRAMES} fps={30} width={1080} height={1920} />
@@ -576,6 +592,8 @@ export const Root: React.FC = () => (<>
   <Composition id="SecLongPadded" component={SecLongPadded} durationInFrames={SECLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="Bomber" component={Bomber} durationInFrames={BOMBER_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="BomberPadded" component={BomberPadded} durationInFrames={BOMBER_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="BamaLong" component={BamaLong} durationInFrames={BAMALONG_FRAMES} fps={30} width={1920} height={1080} />
+  <Composition id="BamaLongPadded" component={BamaLongPadded} durationInFrames={BAMALONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="BomberLong" component={BomberLong} durationInFrames={BOMBERLONG_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="BomberLongPadded" component={BomberLongPadded} durationInFrames={BOMBERLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="BomberThumb" component={BomberThumb} durationInFrames={10} fps={30} width={1920} height={1080} />
