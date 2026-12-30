@@ -216,7 +216,14 @@ export class Wreck {
     // four engines thrown about the field, each a cowling with bent blades
     const eng = (x: number, z: number, yaw: number, seed: number) => { const e = new THREE.Group();
       add(jag(loft([[0.4, 0.6, 0.6, 0], [0, 0.72, 0.72, 0], [-1.6, 0.6, 0.55, 0], [-2.4, 0.4, 0.4, 0]], 14), 0.08, seed), e);
-      const face = new THREE.Mesh(new THREE.CircleGeometry(0.55, 14), METAL_M()); face.rotation.y = Math.PI / 2; face.position.x = 0.42; e.add(face);
+      // the radial engine shows at the open front of the cowling: a dark well, nine finned cylinders round the crankcase, the propeller hub
+      const face = new THREE.Mesh(new THREE.CircleGeometry(0.58, 20), DARK_M()); face.rotation.y = Math.PI / 2; face.position.x = 0.42; e.add(face);
+      for (let k = 0; k < 9; k++) { const c = new THREE.Group(); c.rotation.x = (k * Math.PI * 2) / 9; c.position.x = 0.48; e.add(c);
+        const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.34, 8), METAL_M()); barrel.position.y = 0.33; c.add(barrel);
+        for (let j = 0; j < 3; j++) { const fin = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.03, 10), METAL_M()); fin.position.y = 0.32 + j * 0.09; c.add(fin); } }
+      const crank = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.18, 14), METAL_M()); crank.rotation.z = Math.PI / 2; crank.position.x = 0.5; e.add(crank);
+      const hub = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.34, 12), METAL_M()); hub.rotation.z = -Math.PI / 2; hub.position.x = 0.74; e.add(hub);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.61, 0.06, 6, 22), METAL_M()); ring.rotation.y = Math.PI / 2; ring.position.x = 0.45; e.add(ring);
       for (let k = 0; k < 3; k++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.5, 0.22), METAL_M()); b.geometry.translate(0, 0.75, 0); b.position.x = 0.5; b.rotation.set((k * Math.PI * 2) / 3 + seed, 0, 0.5 * Math.sin(seed + k)); if (k !== 1) e.add(b); }
       e.rotation.set(0.3 * Math.sin(seed), yaw, 0.25 * Math.cos(seed)); e.position.set(x, ground(x, z) + 0.45, z); this.g.add(e); };
     eng(2.5, 6.0, 0.6, 1); eng(-2.5, -3.2, 2.2, 2); eng(9.5, -3.5, -0.4, 3); eng(-13.5, -2.0, 1.4, 4);

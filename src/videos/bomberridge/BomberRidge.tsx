@@ -100,8 +100,8 @@ export const BomberRidge: React.FC = () => {
       <Overlays />
       <ChapterTag f={f} />
       <Captions />
-      <SubscribeTag at={subscribeAt(wordAt(3, "subscribe"))} />
-      <SubscribeTag at={subscribeAt(wordAt(41, "subscribe"))} />
+      {/* each card ends with its own shot: the mascot never stays on over the next set, with no floor under him */}
+      {([[3, "sub1"], [41, "sub2"]] as const).map(([seg, g]) => { const at = subscribeAt(wordAt(seg, "subscribe")); return <SubscribeTag key={g} at={at} len={SHOTS.find((x) => x.g === g)!.b - at} />; })}
       {audio}
     </AbsoluteFill>
   );
