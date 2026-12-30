@@ -317,7 +317,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...by 1919, all 48 states were paying to get children to school.: the map, every state marked
   all48: bshot("all48", bpx(650, 470), 3.3, 0.5, 32, W(9, "1919")),
   // In 1927, a Georgia car dealer named A. L. Luce built a bus body with a steel frame...: the board's drawing
-  luce: bshot("luce", bpx(670, 430), 3.3, -0.5, 32, W(10, "1927")),
+  // In 1927, a Ford dealer named A. L. Luce...: the dealer beside a Ford truck on his lot
+  luce: (s, f) => { const d = gR(5.6, RZ - 2.9);
+    return { light: "road", dof: 0.3, focus: head(d), shadowR: 40, truck: { p: gR(2.2, RZ), yaw: 0 }, people: [P("off3", d, "smile", 1, { wave: 1 })],
+      cam: kick(mv(s, f, { pos: Rd(8.6, 1.45, -1.6), look: Rd(3.8, 1.25, RZ - 1.6), fov: 32, roll: 0.03 }, { pos: Rd(8.0, 1.5, -1.0), look: Rd(3.8, 1.25, RZ - 1.6), fov: 32, roll: -0.02 }), f, W(10, "1927"), 0.8),
+      subjects: [["the dealer", head(d), 0.25], ["the truck", Rd(2.2, 1.6, RZ - 1.0), 0.4]] }; },
   luceclose: bshot("luce", bpx(560, 330), 1.7, 0.4, 30),
   // ...on a Ford Model T truck.: a small 1920s-style bus going by (the old bus body, white), low
   oldbus: (s, f) => { const tt = t(f - s.a), bx = 8 - 4 * tt;
@@ -611,7 +615,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Today, it's called National School Bus Glossy Yellow.: today's bus, close along its glossy side
   glossy: (s, f) => { const u = smooth((f - s.a) / (s.b - s.a));
     return { light: "today", dof: 0, focus: Rd(-1, 1.8, RZ - 1.2), shadowR: 30, modern: [{ k: STOPBUS, p: gR(0, RZ), yaw: 0 }],
-      cam: { pos: Rd(2.6 - 3.0 * u, 1.7, -0.6), look: Rd(0.6 - 1.2 * u, 1.9, RZ - 1.2), fov: 30, roll: -0.04 + 0.07 * u }, subjects: [["the bus", Rd(-0.5, 2.0, RZ - 1.2), 0.3]] }; },
+      cam: { pos: Rd(2.6 - 3.0 * u, 1.6, -3.8), look: Rd(0.3 - 1.0 * u, 1.8, RZ - 1.2), fov: 30, roll: -0.04 + 0.07 * u }, subjects: [["the bus", Rd(-0.5, 2.0, RZ - 1.2), 0.3]] }; },
 
   // ================= 5 State by state =================
   // So did every bus in America turn yellow overnight?: one yellow bus among the coloured ones on the road
@@ -688,7 +692,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Then came the crossing arm, which swings out in front of the bumper...: the bus head-on, the arm swinging toward us
   cross: (s, f) => { const cross = swing(f, W(44, "swings"), 16), pv = add(LOT, 0.95, 0.68, -3.74);
     return { light: "today", dof: 0.2, focus: add(pv, 0, 0, -0.9 * cross), shadowR: 30, modern: [lotBus({ flash: blinkOn(f), cross })],
-      cam: mv(s, f, { pos: add(LOT, 5.6, 1.6, -9.2), look: add(pv, -0.6, 0.3, -0.6), fov: 30, roll: 0.03 }, { pos: add(LOT, 5.0, 1.6, -8.4), look: add(pv, -0.6, 0.3, -0.6), fov: 30, roll: -0.02 }),
+      cam: mv(s, f, { pos: add(LOT, 5.8, 1.5, -10.6), look: add(pv, -0.6, 0.9, -0.6), fov: 30, roll: 0.03 }, { pos: add(LOT, 5.2, 1.5, -9.8), look: add(pv, -0.6, 0.9, -0.6), fov: 30, roll: -0.02 }),
       subjects: [["the crossing arm", add(pv, 0, 0, -1.0 * cross), 0.1]] }; },
   // ...so children crossing in front of the bus stay where the driver can see them.: two children cross well out in front
   crosskids: (s, f) => { const tt = t(f - s.a), z = LOT[2] - 3.74 - 2.6;
