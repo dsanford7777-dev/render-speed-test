@@ -1,0 +1,76 @@
+{
+ "what": "The losers' bracket with chart coaches, no AI. Built by undefeated.py --baseline.",
+ "brackets": 2000,
+ "first_round": [
+  {
+   "teams": [
+    "2001 Miami",
+    "2019 LSU"
+   ],
+   "wins": [
+    1157,
+    843
+   ],
+   "average_score": [
+    40.6,
+    37.5
+   ],
+   "by_21_or_more": 424
+  },
+  {
+   "teams": [
+    "2005 Texas",
+    "2010 Auburn"
+   ],
+   "wins": [
+    1642,
+    358
+   ],
+   "average_score": [
+    32.1,
+    20.7
+   ],
+   "by_21_or_more": 520
+  },
+  {
+   "teams": [
+    "2018 Clemson",
+    "2020 Alabama"
+   ],
+   "wins": [
+    1081,
+    919
+   ],
+   "average_score": [
+    32.0,
+    30.1
+   ],
+   "by_21_or_more": 375
+  },
+  {
+   "teams": [
+    "2013 Florida State",
+    "2025 Indiana"
+   ],
+   "wins": [
+    1349,
+    651
+   ],
+   "average_score": [
+    35.5,
+    28.9
+   ],
+   "by_21_or_more": 438
+  }
+ ],
+ "weakest": {
+  "2001 Miami": 104,
+  "2019 LSU": 181,
+  "2005 Texas": 71,
+  "2010 Auburn": 1071,
+  "2018 Clemson": 165,
+  "2020 Alabama": 216,
+  "2013 Florida State": 29,
+  "2025 Indiana": 163
+ }
+}
