@@ -204,7 +204,7 @@ export class BsWorld {
     // ---------------- the sets ----------------
     const R_ = this.road;
     R_.group.visible = set === "road"; this.room.group.visible = set === "room";
-    if (set === "road") { for (const k of ["day", "dawn", "today"] as const) R_.skies[k].visible = (light === "road" ? "day" : light) === k; R_.depot.visible = light === "today"; this.grass.update(cam); }
+    if (set === "road") { for (const k of ["day", "dawn", "today"] as const) R_.skies[k].visible = (light === "road" ? "day" : light) === k; R_.depot.visible = light === "today"; R_.village.visible = !!st.village; this.grass.update(cam); }
     if (set === "room") { const Rm = this.room, kind = ROOMOF[light]!;
       for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === kind;
       Rm.lamp.intensity = kind === "office" ? 12 * (1 + 0.03 * Math.sin(t * 7)) : 0; Rm.win.intensity = kind === "board" || kind === "strips" ? 6 : 11;

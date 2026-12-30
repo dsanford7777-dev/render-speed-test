@@ -7,7 +7,7 @@
 // camera; yaw PI/2: nose toward the camera.
 import { Expr } from "../bridge/toon";
 import type { Gait } from "../hayes/horse";
-import { V3, FPS, Rd, Rm, roadY, ROAD, SOD, DEPOT, DESK, MAP, ROOM, TABLE, SCHOOL, stripAt, PICK, STRIPS, CABIN } from "./place";
+import { V3, FPS, Rd, Rm, roadY, ROAD, SOD, DEPOT, DESK, MAP, ROOM, TABLE, SCHOOL, stripAt, PICK, STRIPS, CABIN, VX } from "./place";
 import type { PageKind } from "./dpaint";
 import type { Paint } from "./vehicles";
 import { SEG_TIMES, VOICE_END, TOTAL, wordAt } from "./timeline";
@@ -69,7 +69,7 @@ const CUTS: [string, number][] = [
   ["twist", A(45)], ["nofed", A(46)], ["recommends", A(47)], ["staterules", C(47, "states")],
   ["depot", A(48)], ["kids26", C(48, "26")], ["onewall", C(48, "picked")], ["oneroom2", C(48, "room")],
   ["lunch", A(49)], ["lunch2", C(49, "lunch")],
-  ["stamford", A(50)], ["purple2", C(50, "same")],
+  ["stamford", A(50)], ["catskill", C(50, "catskill")], ["purple2", C(50, "same")],
   ["died", A(51)], ["orange", A(52)], ["orangeclose", C(52, "orange")],
   ["sub2", A(53)], ["see", A(54)], ["yellowq", C(54, "yellow")], ["orangeq", C(54, "orange")],
   // the end card (2D, BusesLong.tsx draws it over this): a shot of its own so the music runs under it
@@ -118,6 +118,8 @@ export type St3 = {
   bulb?: { p: V3; s: number };
   /** the lamp lamp-lit shadows fall from */
   key?: V3;
+  /** Stamford, N.Y.: the village on the road (Cyr's house, a second house, the church) and the wooded hills behind it */
+  village?: boolean;
 };
 
 // ---------------- helpers (the house kit) ----------------
@@ -174,6 +176,11 @@ const RZ = ROAD.z;
 const bus = (k: number, x: number, paint: Paint, yaw = 0, z = RZ): BusSt => ({ k, p: gR(x, z), yaw, paint });
 /** the bus beside which Cyr stands (the subscribe asks): Cyr by its nose, on the camera side */
 const HB = -1.5, CY: V3 = gR(4.0, 3.9);
+/** the subscribe asks' bus: parked on the verge behind Cyr, nose on to the camera, so its roof board faces the lens whole
+ *  (left of the card) and the side lettering is turned away */
+/** where Cyr stands in Stamford (both shots): on the near verge across the road from his house */
+const CYV: V3 = gR(VX - 2, -6);
+const SUBBUS: BusSt = { k: 0, p: gR(0.3, 12.5), yaw: PI / 2 - 0.45, paint: "yellow" };
 /** the 1930s school stop in front of the schoolhouse (the bus stands on the road, nose to screen right, door to camera) */
 const SB = -12, DOOR_X = SB - 1.66, DOOR_Z = RZ - 1.2;
 // the room: Cyr's office (the desk), the conference table, the strips, the board
@@ -264,8 +271,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "today", dof: 0, focus: Rd(DEPOT.x, 1.5, DEPOT.z + 10), shadowR: 70, modern: DEPOT_ALL(),
       cam: { pos: Rd(DEPOT.x + 4 - 3 * u, 3.0 + 7 * u, DEPOT.z - 15 - 2 * u), look: Rd(DEPOT.x, 1.2, DEPOT.z + 10), fov: 36, roll: 0.04 - 0.07 * u }, subjects: [["the buses", Rd(DEPOT.x, 2.6, DEPOT.z + 6), 12]] }; },
   // If you like weird history, subscribe.: Cyr by the yellow bus, right of the middle (the mascot plays on the left)
-  sub1: (s, f) => ({ light: "road", dof: 0.3, focus: head(CY), shadowR: 40, buses: [bus(0, HB, "yellow")], people: [P("cyr", CY, "smile", 1)],
-    cam: mv(s, f, { pos: add(CY, 0.6, 0.6, -4.6), look: add(CY, -0.9, 1.25, 0), fov: 32, roll: 0.02 }, { pos: add(CY, 0.5, 0.62, -4.1), look: add(CY, -0.9, 1.25, 0), fov: 32, roll: -0.01 }),
+  sub1: (s, f) => ({ light: "road", dof: 0.3, focus: head(CY), shadowR: 40, buses: [SUBBUS], people: [P("cyr", CY, "smile", 1)],
+    cam: mv(s, f, { pos: add(CY, 1.6, 1.5, -5.9), look: add(CY, -1.9, 1.5, 2), fov: 32, roll: 0.02 }, { pos: add(CY, 1.2, 1.5, -5.3), look: add(CY, -1.9, 1.5, 2), fov: 32, roll: -0.01 }),
     subjects: [["Cyr", head(CY), 0.25]] }),
 
   // ================= 1 Before the yellow =================
@@ -760,10 +767,19 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...for a lunch marking 50 years since the conference.: the old Cyr, close, smiling
   lunch2: (s, f) => { const c = Rm(0.2, 0, 1.15);
     return { light: "college", dof: 0.8, focus: head(c), key: KEYL, closeup: true, people: [P("cyrold", c, "smile", 1)], cam: close(s, f, c, 1, -1, 28), subjects: [["Cyr", head(c), 0.25]] }; },
-  // He spent his last years in Stamford...: the old Cyr in his study by the window
-  stamford: (s, f) => ({ light: "office", dof: 0.4, focus: head(CO), key: KEYL, people: [P("cyrold", CO, "smile", 1)],
-    cam: mv(s, f, { pos: Rm(-2.4, 1.6, -1.8), look: Rm(-0.5, 1.4, 2.0), fov: 32, roll: -0.03 }, { pos: Rm(-2.0, 1.6, -1.2), look: Rm(-0.5, 1.4, 2.0), fov: 32, roll: 0.02 }),
-    subjects: [["Cyr", head(CO), 0.25]] }),
+  // He spent his last years in Stamford, a small town in the...: the village street, Cyr near the camera in front of his
+  // blue-grey house across the road, the ochre house and the white church with its steeple to the right, wooded hills over
+  // the roofs (the steeple well right of the pill)
+  stamford: (s, f) => { const c = CYV;
+    return { light: "road", village: true, dof: 0, focus: head(c), shadowR: 60, people: [P("cyrold", c, "smile", 1, { eyes: 0 })],
+      cam: mv(s, f, { pos: Rd(VX - 4.0, 1.4, -14.5), look: Rd(VX - 4.6, 3.6, 15), fov: 38, roll: 0.02 }, { pos: Rd(VX - 3.7, 1.42, -13.6), look: Rd(VX - 4.6, 3.6, 15), fov: 38, roll: -0.015 }),
+      subjects: [["Cyr", head(c), 0.25], ["the town", Rd(VX + 1, 2.5, 14), 4]] }; },
+  // ...Catskill Mountains of New York.: closer on Cyr, turned to screen left past the end of his house, so the wooded
+  // hills fill the field behind him
+  catskill: (s, f) => { const c = CYV;
+    return { light: "road", village: true, dof: 0.3, focus: head(c), shadowR: 30, people: [P("cyrold", c, "smile", 1, { eyes: 0 })],
+      cam: mv(s, f, { pos: Rd(VX - 4.05, 1.3, -9.45), look: Rd(VX + 2.47, 2.3, 2.94), fov: 30, roll: -0.025 }, { pos: Rd(VX - 3.75, 1.33, -9.0), look: Rd(VX + 2.47, 2.3, 2.94), fov: 30, roll: 0.02 }),
+      subjects: [["Cyr", head(c), 0.25], ["the hills", Rd(VX + 75, 15, 150), 20]] }; },
   // The same town that, back in the 1930s, ran purple school buses.: the purple bus again, close along its side
   purple2: (s, f) => { const u = smooth((f - s.a) / (s.b - s.a));
     return { light: "road", dof: 0, focus: Rd(SB, 2.0, DOOR_Z), buses: [bus(0, SB, "purple", PI)],
@@ -782,8 +798,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: kick(snap(add(card.p, 0.5, 0.05, -1.7), add(card.p, 0.15, -0.05, 0), f, s.a, { fov: 30, roll: 0.04 }, 1.5, 6), f, W(52, "orange"), 0.8),
       subjects: [["the strip", card.p, 0.1]] }; },
   // If you liked this one, subscribe.: Cyr by the yellow bus again, from the other side
-  sub2: (s, f) => ({ light: "road", dof: 0.3, focus: head(CY), shadowR: 40, buses: [bus(0, HB, "yellow")], people: [P("cyr", CY, "smile", 1)],
-    cam: mv(s, f, { pos: add(CY, 2.2, 1.3, -5.0), look: add(CY, -0.8, 1.3, 0), fov: 30, roll: -0.02 }, { pos: add(CY, 1.9, 1.25, -4.4), look: add(CY, -0.8, 1.3, 0), fov: 30, roll: 0.01 }),
+  sub2: (s, f) => ({ light: "road", dof: 0.3, focus: head(CY), shadowR: 40, buses: [SUBBUS], people: [P("cyr", CY, "smile", 1)],
+    cam: mv(s, f, { pos: add(CY, 1.5, 1.7, -5.6), look: add(CY, -1.9, 1.5, 2), fov: 30, roll: -0.02 }, { pos: add(CY, 1.3, 1.65, -5.1), look: add(CY, -1.9, 1.5, 2), fov: 30, roll: 0.01 }),
     subjects: [["Cyr", head(CY), 0.25]] }),
   // So what do you see?: the picked strip, close
   see: (s, f) => ({ light: "strips", dof: 0.3, focus: SP(PICK), key: KEYL, ring: true,
@@ -835,10 +851,9 @@ export const ITEMS = (): Item[] => ([
   { key: "50", kind: "stamp", text: "50 SHADES", f0: W(30, "50"), f1: B("range"), y: 15, rot: -3, bg: YEL, fg: "#1c1a20", size: 96 },
   { key: "mn", kind: "pill", text: "MINNESOTA", sub: "golden orange until the 1970s", f0: W(40, "golden"), f1: B("orangebus"), y: 15, size: 68 },
   { key: "1992", kind: "pill", text: "1992", sub: "STOP ARMS", f0: W(43, "1992"), f1: B("y1992"), y: 15, size: 76 },
-  { key: "nofed", kind: "stamp", text: "NO FEDERAL LAW", f0: W(46, "no"), f1: B("nofed"), y: 15, rot: -3, bg: RED, fg: "#ffffff", size: 90 },
   { key: "26m", kind: "stamp", text: "26 MILLION KIDS", f0: W(48, "26"), f1: B("kids26"), y: 15, rot: 3, bg: YEL, fg: "#1c1a20", size: 86 },
   { key: "1989", kind: "stamp", text: "1989", f0: W(49, "1989"), f1: B("lunch"), y: 15, rot: -3, bg: DARK, fg: "#ffffff", size: 110 },
-  { key: "stam", kind: "pill", text: "STAMFORD, N.Y.", f0: W(50, "stamford"), f1: B("stamford"), y: 15, size: 68 },
+  { key: "stam", kind: "pill", text: "STAMFORD, N.Y.", f0: W(50, "stamford"), f1: B("catskill"), y: 15, size: 68 },
 ] as Item[]).filter((i) => i.f1 > i.f0);
 /** caption words that a label says at the same moment in the same place are left out of the captions (none: the labels
  *  sit at the top of the frame, the captions at the bottom) */

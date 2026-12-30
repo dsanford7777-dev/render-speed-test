@@ -121,13 +121,14 @@
 | 117 | oneroom2 | 9928-10009 | 5:30.9-5:33.7 | moves | room, in 1939. |
 | 118 | lunch | 10010-10157 | 5:33.7-5:38.6 | moves, whip | 50 years later, in 1989, Frank Cyr went back to Teachers College, for a |
 | 119 | lunch2 | 10158-10241 | 5:38.6-5:41.4 | moves | lunch marking 50 years since the conference. |
-| 120 | stamford | 10242-10385 | 5:41.4-5:46.2 | moves | He spent his last years in Stamford, a small town in the Catskill Mountains of New York. The |
-| 121 | purple2 | 10386-10516 | 5:46.2-5:50.6 | moves | same town that, back in the 1930s, ran purple school buses. |
-| 122 | died | 10517-10643 | 5:50.6-5:54.8 | moves | He died there in 1995, at 95 years old. |
-| 123 | orange | 10644-10769 | 5:54.8-5:59.0 | moves | And he always said the color everyone calls school bus yellow... looked more |
-| 124 | orangeclose | 10770-10813 | 5:59.0-6:00.5 | moves | orange to him. |
-| 125 | sub2 | 10814-10956 | 6:00.5-6:05.2 | moves | If you liked this one, subscribe. There's a new weird history story every day. |
-| 126 | see | 10957-10994 | 6:05.2-6:06.5 | moves | So what do you see? |
-| 127 | yellowq | 10995-11026 | 6:06.5-6:07.6 | moves | Yellow... or |
-| 128 | orangeq | 11027-11056 | 6:07.6-6:08.6 | moves | orange? |
-| 129 | endcard | 11057-11296 | 6:08.6-6:16.6 | moves |  |
+| 120 | stamford | 10242-10331 | 5:41.4-5:44.4 | moves | He spent his last years in Stamford, a small town in |
+| 121 | catskill | 10332-10385 | 5:44.4-5:46.2 | moves | the Catskill Mountains of New York. The |
+| 122 | purple2 | 10386-10516 | 5:46.2-5:50.6 | moves | same town that, back in the 1930s, ran purple school buses. |
+| 123 | died | 10517-10643 | 5:50.6-5:54.8 | moves | He died there in 1995, at 95 years old. |
+| 124 | orange | 10644-10769 | 5:54.8-5:59.0 | moves | And he always said the color everyone calls school bus yellow... looked more |
+| 125 | orangeclose | 10770-10813 | 5:59.0-6:00.5 | moves | orange to him. |
+| 126 | sub2 | 10814-10956 | 6:00.5-6:05.2 | moves | If you liked this one, subscribe. There's a new weird history story every day. |
+| 127 | see | 10957-10994 | 6:05.2-6:06.5 | moves | So what do you see? |
+| 128 | yellowq | 10995-11026 | 6:06.5-6:07.6 | moves | Yellow... or |
+| 129 | orangeq | 11027-11056 | 6:07.6-6:08.6 | moves | orange? |
+| 130 | endcard | 11057-11296 | 6:08.6-6:16.6 | moves |  |

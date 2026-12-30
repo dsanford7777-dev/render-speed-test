@@ -233,3 +233,34 @@ export const stopTex = () => ctex("bsStop", 256, 256, (g) => {
   g.clearRect(0, 0, 256, 256); g.fillStyle = "#f4f1ea"; oct(124); g.fill(); g.fillStyle = "#c8261e"; oct(112); g.fill();
   fitText(g, "STOP", 128, 132, 84, 200, "#f4f1ea", "Arial Black, Arial, sans-serif", "900");
 });
+
+/** a wooded hillside seen from far off: a mid-grey ground under overlapping round tree crowns, each lit on top and
+ *  shaded under, tiling (the hill's own colour tints it, so one canvas serves every ridge) */
+export const forestTex = () => ctex("bsForest", 512, 512, (g, r) => {
+  g.fillStyle = "#6e6e6e"; g.fillRect(0, 0, 512, 512);
+  // crowns in clumps, small and large, each its own shade: lit on top, a soft shade under it
+  for (let c = 0; c < 70; c++) { const cx = r() * 512, cy = r() * 512, n = 3 + Math.floor(r() * 6), tone = 0.7 + 0.6 * r();
+    for (let i = 0; i < n; i++) { const x = cx + (r() - 0.5) * 70, y = cy + (r() - 0.5) * 50, s = 10 + r() * 22, k = tone * (0.85 + 0.3 * r());
+      for (const dx of [-512, 0, 512]) for (const dy of [-512, 0, 512]) {
+        g.fillStyle = "rgba(40,40,40,0.25)"; g.beginPath(); g.ellipse(x + dx + s * 0.1, y + dy + s * 0.18, s, s * 0.85, 0, 0, 6.3); g.fill();
+        const v = Math.min(235, Math.round(150 * k)); g.fillStyle = `rgb(${v},${v},${v})`; g.beginPath(); g.ellipse(x + dx, y + dy, s * 0.9, s * 0.78, 0, 0, 6.3); g.fill();
+        g.fillStyle = "rgba(255,255,255,0.16)"; g.beginPath(); g.ellipse(x + dx - s * 0.2, y + dy - s * 0.25, s * 0.5, s * 0.32, 0, 0, 6.3); g.fill(); } } }
+});
+
+/** a house window: pale sky glass shading to slate, a glare streak, white sash bars and frame (never a black box) */
+export const bsWindowTex = () => ctex("bsWindow", 256, 352, (g) => {
+  const gr = g.createLinearGradient(0, 0, 0, 352); gr.addColorStop(0, "#b4cad6"); gr.addColorStop(0.55, "#7d93a2"); gr.addColorStop(1, "#66798a"); g.fillStyle = gr; g.fillRect(0, 0, 256, 352);
+  g.fillStyle = "rgba(255,255,255,0.25)"; g.beginPath(); g.moveTo(30, 352); g.lineTo(120, 0); g.lineTo(160, 0); g.lineTo(70, 352); g.closePath(); g.fill();
+  g.fillStyle = "#f2eee4"; g.fillRect(0, 0, 256, 20); g.fillRect(0, 332, 256, 20); g.fillRect(0, 0, 20, 352); g.fillRect(236, 0, 20, 352); g.fillRect(120, 0, 16, 352); g.fillRect(0, 168, 256, 16);
+  g.strokeStyle = "rgba(40,30,24,0.6)"; g.lineWidth = 3; g.strokeRect(1.5, 1.5, 253, 349);
+});
+
+/** clapboard siding, neutral light grey so a material colour tints it true (blue-grey, ochre, white): four boards a tile
+ *  (one metre), each with a shadow line under its lap and a faint grain */
+export const clapTex = () => ctex("bsClapboard", 256, 256, (g, r) => {
+  g.fillStyle = "#e6e6e6"; g.fillRect(0, 0, 256, 256);
+  for (let k = 0; k < 4; k++) { const y = k * 64;
+    const gr = g.createLinearGradient(0, y, 0, y + 64); gr.addColorStop(0, "#f4f4f4"); gr.addColorStop(0.85, "#dadada"); gr.addColorStop(1, "#cfcfcf"); g.fillStyle = gr; g.fillRect(0, y, 256, 64);
+    g.fillStyle = "rgba(60,60,60,0.45)"; g.fillRect(0, y + 59, 256, 5);
+    for (let i = 0; i < 6; i++) { g.fillStyle = `rgba(120,120,120,${0.08 + 0.06 * r()})`; g.fillRect(r() * 256, y + 8 + r() * 44, 40 + r() * 120, 2); } }
+});

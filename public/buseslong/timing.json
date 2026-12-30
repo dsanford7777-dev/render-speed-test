@@ -6040,67 +6040,74 @@
    "id": 120,
    "g": "stamford",
    "a": 10242,
-   "b": 10386,
+   "b": 10332,
    "whip": false
   },
   {
    "id": 121,
+   "g": "catskill",
+   "a": 10332,
+   "b": 10386,
+   "whip": false
+  },
+  {
+   "id": 122,
    "g": "purple2",
    "a": 10386,
    "b": 10517,
    "whip": false
   },
   {
-   "id": 122,
+   "id": 123,
    "g": "died",
    "a": 10517,
    "b": 10644,
    "whip": false
   },
   {
-   "id": 123,
+   "id": 124,
    "g": "orange",
    "a": 10644,
    "b": 10770,
    "whip": false
   },
   {
-   "id": 124,
+   "id": 125,
    "g": "orangeclose",
    "a": 10770,
    "b": 10814,
    "whip": false
   },
   {
-   "id": 125,
+   "id": 126,
    "g": "sub2",
    "a": 10814,
    "b": 10957,
    "whip": false
   },
   {
-   "id": 126,
+   "id": 127,
    "g": "see",
    "a": 10957,
    "b": 10995,
    "whip": false
   },
   {
-   "id": 127,
+   "id": 128,
    "g": "yellowq",
    "a": 10995,
    "b": 11027,
    "whip": false
   },
   {
-   "id": 128,
+   "id": 129,
    "g": "orangeq",
    "a": 11027,
    "b": 11057,
    "whip": false
   },
   {
-   "id": 129,
+   "id": 130,
    "g": "endcard",
    "a": 11057,
    "b": 11297,
@@ -6226,13 +6233,6 @@
    "text": "1992",
    "f0": 8945,
    "f1": 9090
-  },
-  {
-   "key": "nofed",
-   "kind": "stamp",
-   "text": "NO FEDERAL LAW",
-   "f0": 9353,
-   "f1": 9450
   },
   {
    "key": "26m",
