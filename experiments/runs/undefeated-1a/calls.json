@@ -1,0 +1,566 @@
+[
+ {
+  "reply": "{\"game_1\": {\"winner\": \"2019 LSU\", \"winner_points\": 38, \"loser_points\": 27, \"why\": \"LSU's Burrow-led offense out-scored a 2001 Miami whose schedule was weaker (81-60 opponents versus 114-69). Miami's run-heavy attack and strong defense keep it competitive.\"}, \"game_2\": {\"winner\": \"2005 Texas\", \"winner_points\": 35, \"loser_points\": 28, \"why\": \"Texas's adjusted margins (+27.1 offense, +13.3 defense) are the stronger pair. Vince Young's dual threat matches Cam Newton's, but Texas's balance should decide it.\"}, \"game_3\": {\"winner\": \"2018 Clemson\", \"winner_points\": 35, \"loser_points\": 28, \"why\": \"Clemson's elite defense (+19.5 adjusted) is the best in this group and beat Alabama in the 2018 title game. Alabama's 2020 offense is strong enough to keep it close.\"}, \"game_4\": {\"winner\": \"2013 Florida State\", \"winner_points\": 38, \"loser_points\": 24, \"why\": \"Florida State's 2013 offense and defense both out-performed Indiana's 2025 team on adjusted numbers. Indiana's disciplined run game keeps the score respectable.\"}, \"weakest\": {\"team\": \"2010 Auburn\", \"why\": \"Auburn has the smallest adjusted margins (+17.6 offense, +8.1 defense), a weaker schedule than most of the group, and a 24.1 points-allowed average that is the highest in the field.\"}, \"best\": {\"team\": \"2013 Florida State\", \"why\": \"Highest combined adjusted margin in the field (+25.5 offense, +15.9 defense), a 51.6 points-per-game offense, and a 12.1 points-allowed defense against a strong schedule.\"}, \"hardest_call\": \"Clemson versus Alabama in game 3 was the closest call: Alabama's 2020 offense is elite, but Clemson's 2018 defense is the best unit in the field and won their previous meeting.\"}",
+  "input_tokens": 3502,
+  "output_tokens": 1864,
+  "usd": 0.00128,
+  "seconds": 8.5,
+  "asked_at": "2026-12-30T12:17:48Z",
+  "model": "claude-haiku-5-5",
+  "try": 1,
+  "valid": true,
+  "problems": [],
+  "parsed": {
+   "game_1": {
+    "winner": "2019 LSU",
+    "winner_points": 38,
+    "loser_points": 27,
+    "why": "LSU's Burrow-led offense out-scored a 2001 Miami whose schedule was weaker (81-60 opponents versus 114-69). Miami's run-heavy attack and strong defense keep it competitive."
+   },
+   "game_2": {
+    "winner": "2005 Texas",
+    "winner_points": 35,
+    "loser_points": 28,
+    "why": "Texas's adjusted margins (+27.1 offense, +13.3 defense) are the stronger pair. Vince Young's dual threat matches Cam Newton's, but Texas's balance should decide it."
+   },
+   "game_3": {
+    "winner": "2018 Clemson",
+    "winner_points": 35,
+    "loser_points": 28,
+    "why": "Clemson's elite defense (+19.5 adjusted) is the best in this group and beat Alabama in the 2018 title game. Alabama's 2020 offense is strong enough to keep it close."
+   },
+   "game_4": {
+    "winner": "2013 Florida State",
+    "winner_points": 38,
+    "loser_points": 24,
+    "why": "Florida State's 2013 offense and defense both out-performed Indiana's 2025 team on adjusted numbers. Indiana's disciplined run game keeps the score respectable."
+   },
+   "weakest": {
+    "team": "2010 Auburn",
+    "why": "Auburn has the smallest adjusted margins (+17.6 offense, +8.1 defense), a weaker schedule than most of the group, and a 24.1 points-allowed average that is the highest in the field."
+   },
+   "best": {
+    "team": "2013 Florida State",
+    "why": "Highest combined adjusted margin in the field (+25.5 offense, +15.9 defense), a 51.6 points-per-game offense, and a 12.1 points-allowed defense against a strong schedule."
+   },
+   "hardest_call": "Clemson versus Alabama in game 3 was the closest call: Alabama's 2020 offense is elite, but Clemson's 2018 defense is the best unit in the field and won their previous meeting."
+  }
+ },
+ {
+  "reply": "{\"game_1\": {\"winner\": \"2019 LSU\", \"winner_points\": 38, \"loser_points\": 31, \"why\": \"LSU's explosive passing offense, with a +24.9 offensive margin against its opponents, outscores Miami's stout 2001 defense, which faced a weaker schedule (81-60).\"}, \"game_2\": {\"winner\": \"2005 Texas\", \"winner_points\": 38, \"loser_points\": 24, \"why\": \"Texas had the stronger margins (+27.1 offense, +13.3 defense) against a tougher schedule (88-66), and its run game controls the tempo against Auburn.\"}, \"game_3\": {\"winner\": \"2018 Clemson\", \"winner_points\": 34, \"loser_points\": 27, \"why\": \"Clemson's elite defense (+19.5, allowing 13.1 points a game) should contain Alabama's offense, though Alabama's scoring power keeps this closer than the margins suggest.\"}, \"game_4\": {\"winner\": \"2013 Florida State\", \"winner_points\": 35, \"loser_points\": 27, \"why\": \"Florida State's 51.6-point offense and +15.9 defense edge Indiana, whose strong 2025 schedule (124-77) is offset by FSU's superior scoring margin.\"}, \"weakest\": {\"team\": \"2010 Auburn\", \"why\": \"Auburn has the smallest combined margin of the eight (+17.6 offense, +8.1 defense) and a 24.1-point defense, and it played the weakest combined schedule of the group's losers, so it should lose to each of the other losers.\"}, \"best\": {\"team\": \"2005 Texas\", \"why\": \"Texas combines a +27.1 offense and +13.3 defense with the second-toughest schedule (88-66) in the group, and it won 13 games against that level of opponent.\"}, \"hardest_call\": \"Game 4 was the closest call: Florida State's bigger raw margins against an easier schedule versus Indiana's stronger 2025 opposition and modern pace made the result close to a coin flip.\"}",
+  "input_tokens": 3502,
+  "output_tokens": 2276,
+  "usd": 0.00149,
+  "seconds": 10.4,
+  "asked_at": "2026-12-30T12:17:58Z",
+  "model": "claude-haiku-5-5",
+  "try": 2,
+  "valid": true,
+  "problems": [],
+  "parsed": {
+   "game_1": {
+    "winner": "2019 LSU",
+    "winner_points": 38,
+    "loser_points": 31,
+    "why": "LSU's explosive passing offense, with a +24.9 offensive margin against its opponents, outscores Miami's stout 2001 defense, which faced a weaker schedule (81-60)."
+   },
+   "game_2": {
+    "winner": "2005 Texas",
+    "winner_points": 38,
+    "loser_points": 24,
+    "why": "Texas had the stronger margins (+27.1 offense, +13.3 defense) against a tougher schedule (88-66), and its run game controls the tempo against Auburn."
+   },
+   "game_3": {
+    "winner": "2018 Clemson",
+    "winner_points": 34,
+    "loser_points": 27,
+    "why": "Clemson's elite defense (+19.5, allowing 13.1 points a game) should contain Alabama's offense, though Alabama's scoring power keeps this closer than the margins suggest."
+   },
+   "game_4": {
+    "winner": "2013 Florida State",
+    "winner_points": 35,
+    "loser_points": 27,
+    "why": "Florida State's 51.6-point offense and +15.9 defense edge Indiana, whose strong 2025 schedule (124-77) is offset by FSU's superior scoring margin."
+   },
+   "weakest": {
+    "team": "2010 Auburn",
+    "why": "Auburn has the smallest combined margin of the eight (+17.6 offense, +8.1 defense) and a 24.1-point defense, and it played the weakest combined schedule of the group's losers, so it should lose to each of the other losers."
+   },
+   "best": {
+    "team": "2005 Texas",
+    "why": "Texas combines a +27.1 offense and +13.3 defense with the second-toughest schedule (88-66) in the group, and it won 13 games against that level of opponent."
+   },
+   "hardest_call": "Game 4 was the closest call: Florida State's bigger raw margins against an easier schedule versus Indiana's stronger 2025 opposition and modern pace made the result close to a coin flip."
+  }
+ },
+ {
+  "reply": "{\"game_1\": {\"winner\": \"2019 LSU\", \"winner_points\": 34, \"loser_points\": 31, \"why\": \"Burrow's passing and LSU's elite offense outlast Miami's stout defense. LSU's schedule was tougher, and its adjusted margins were nearly as strong, with modern rules favoring the spread attack.\"}, \"game_2\": {\"winner\": \"2005 Texas\", \"winner_points\": 45, \"loser_points\": 24, \"why\": \"Texas has the far larger adjusted margins (+27.1 offense, +13.3 defense) and a dominant ground game. Auburn's 2010 edge is much smaller, and Texas's run game controls the clock.\"}, \"game_3\": {\"winner\": \"2018 Clemson\", \"winner_points\": 31, \"loser_points\": 27, \"why\": \"Clemson's defense (+19.5 adjusted) is the best on this sheet and should contain Alabama's strong offense. Alabama's 2020 attack keeps it close, but Clemson's defensive edge decides it.\"}, \"game_4\": {\"winner\": \"2013 Florida State\", \"winner_points\": 38, \"loser_points\": 31, \"why\": \"Florida State's adjusted margins (+25.5 offense, +15.9 defense) exceed Indiana's, and Winston's passing carries modern rules. Indiana's tougher schedule and strong 2025 defense keep it competitive.\"}, \"weakest\": {\"team\": \"2010 Auburn\", \"why\": \"Auburn has the smallest adjusted margins of the eight (+17.6 offense, +8.1 defense). Its schedule was average and its offense was the least dominant, so it should lose to the other three losers.\"}, \"best\": {\"team\": \"2013 Florida State\", \"why\": \"Florida State has the highest combined adjusted margin (+41.4), with elite offense and defense against a solid schedule. It also fits modern rules well.\"}, \"hardest_call\": \"Game 1 was the closest call: 2001 Miami's elite defense against 2019 LSU's Burrow-led offense under modern rules is nearly a coin flip, and I gave LSU a slight edge on its stronger adjusted margins.\"}",
+  "input_tokens": 3502,
+  "output_tokens": 2049,
+  "usd": 0.00137,
+  "seconds": 9.4,
+  "asked_at": "2026-12-30T12:18:08Z",
+  "model": "claude-haiku-5-5",
+  "try": 3,
+  "valid": true,
+  "problems": [],
+  "parsed": {
+   "game_1": {
+    "winner": "2019 LSU",
+    "winner_points": 34,
+    "loser_points": 31,
+    "why": "Burrow's passing and LSU's elite offense outlast Miami's stout defense. LSU's schedule was tougher, and its adjusted margins were nearly as strong, with modern rules favoring the spread attack."
+   },
+   "game_2": {
+    "winner": "2005 Texas",
+    "winner_points": 45,
+    "loser_points": 24,
+    "why": "Texas has the far larger adjusted margins (+27.1 offense, +13.3 defense) and a dominant ground game. Auburn's 2010 edge is much smaller, and Texas's run game controls the clock."
+   },
+   "game_3": {
+    "winner": "2018 Clemson",
+    "winner_points": 31,
+    "loser_points": 27,
+    "why": "Clemson's defense (+19.5 adjusted) is the best on this sheet and should contain Alabama's strong offense. Alabama's 2020 attack keeps it close, but Clemson's defensive edge decides it."
+   },
+   "game_4": {
+    "winner": "2013 Florida State",
+    "winner_points": 38,
+    "loser_points": 31,
+    "why": "Florida State's adjusted margins (+25.5 offense, +15.9 defense) exceed Indiana's, and Winston's passing carries modern rules. Indiana's tougher schedule and strong 2025 defense keep it competitive."
+   },
+   "weakest": {
+    "team": "2010 Auburn",
+    "why": "Auburn has the smallest adjusted margins of the eight (+17.6 offense, +8.1 defense). Its schedule was average and its offense was the least dominant, so it should lose to the other three losers."
+   },
+   "best": {
+    "team": "2013 Florida State",
+    "why": "Florida State has the highest combined adjusted margin (+41.4), with elite offense and defense against a solid schedule. It also fits modern rules well."
+   },
+   "hardest_call": "Game 1 was the closest call: 2001 Miami's elite defense against 2019 LSU's Burrow-led offense under modern rules is nearly a coin flip, and I gave LSU a slight edge on its stronger adjusted margins."
+  }
+ },
+ {
+  "reply": "{\"best\":{\"team\":\"2019 LSU\",\"why\":\"The most explosive offense, elite quarterback play, and a championship run against the strongest overall schedule make LSU the best.\"},\"game_1\":{\"loser_points\":31,\"why\":\"LSU's passing efficiency and explosive receiving corps eventually overcome Miami's historically fast, physical defense.\",\"winner\":\"2019 LSU\",\"winner_points\":34},\"game_2\":{\"loser_points\":27,\"why\":\"Texas matches Auburn's power game but has superior balance, quarterback efficiency, and defensive consistency in a close contest.\",\"winner\":\"2005 Texas\",\"winner_points\":38},\"game_3\":{\"loser_points\":31,\"why\":\"Alabama's receiving depth and quarterback accuracy narrowly outpace Clemson's exceptional front and coverage unit.\",\"winner\":\"2020 Alabama\",\"winner_points\":34},\"game_4\":{\"loser_points\":27,\"why\":\"Florida State's overwhelming skill talent and relentless offense eventually separate from Indiana's disciplined, physical defense.\",\"winner\":\"2013 Florida State\",\"winner_points\":38},\"hardest_call\":\"The closest call was 2018 Clemson versus 2020 Alabama because Clemson's defense and prior title-game success directly challenge Alabama's outstanding offense.\",\"weakest\":{\"team\":\"2010 Auburn\",\"why\":\"Auburn's unbeaten season featured several narrow escapes and a vulnerable defense; it loses to Texas, then Miami, and finally Indiana in the elimination sequence.\"}}",
+  "input_tokens": 4791,
+  "output_tokens": 1201,
+  "usd": 0.00325,
+  "seconds": 14.6,
+  "asked_at": "2026-12-30T12:17:54Z",
+  "model": "gpt-6-1-terra",
+  "try": 1,
+  "valid": true,
+  "problems": [],
+  "parsed": {
+   "best": {
+    "team": "2019 LSU",
+    "why": "The most explosive offense, elite quarterback play, and a championship run against the strongest overall schedule make LSU the best."
+   },
+   "game_1": {
+    "loser_points": 31,
+    "why": "LSU's passing efficiency and explosive receiving corps eventually overcome Miami's historically fast, physical defense.",
+    "winner": "2019 LSU",
+    "winner_points": 34
+   },
+   "game_2": {
+    "loser_points": 27,
+    "why": "Texas matches Auburn's power game but has superior balance, quarterback efficiency, and defensive consistency in a close contest.",
+    "winner": "2005 Texas",
+    "winner_points": 38
+   },
+   "game_3": {
+    "loser_points": 31,
+    "why": "Alabama's receiving depth and quarterback accuracy narrowly outpace Clemson's exceptional front and coverage unit.",
+    "winner": "2020 Alabama",
+    "winner_points": 34
+   },
+   "game_4": {
+    "loser_points": 27,
+    "why": "Florida State's overwhelming skill talent and relentless offense eventually separate from Indiana's disciplined, physical defense.",
+    "winner": "2013 Florida State",
+    "winner_points": 38
+   },
+   "hardest_call": "The closest call was 2018 Clemson versus 2020 Alabama because Clemson's defense and prior title-game success directly challenge Alabama's outstanding offense.",
+   "weakest": {
+    "team": "2010 Auburn",
+    "why": "Auburn's unbeaten season featured several narrow escapes and a vulnerable defense; it loses to Texas, then Miami, and finally Indiana in the elimination sequence."
+   }
+  }
+ },
+ {
+  "reply": "{\"best\":{\"team\":\"2019 LSU\",\"why\":\"Its elite quarterback, explosive receiving corps, and proven performance against championship-level opponents give it the highest overall ceiling.\"},\"game_1\":{\"loser_points\":34,\"why\":\"LSU’s modern passing game eventually exploits Miami’s secondary, though Miami’s speed and pressure keep the matchup close.\",\"winner\":\"2019 LSU\",\"winner_points\":38},\"game_2\":{\"loser_points\":27,\"why\":\"Texas controls tempo with its powerful rushing attack and finishes drives more consistently than Auburn’s improvisational offense.\",\"winner\":\"2005 Texas\",\"winner_points\":38},\"game_3\":{\"loser_points\":31,\"why\":\"Alabama’s receivers and quarterback create enough explosive plays to overcome Clemson’s exceptional defensive front in a narrow contest.\",\"winner\":\"2020 Alabama\",\"winner_points\":34},\"game_4\":{\"loser_points\":30,\"why\":\"Florida State’s elite quarterback and explosive skill players repeatedly stretch Indiana’s disciplined defense, producing a high-scoring Seminole victory.\",\"winner\":\"2013 Florida State\",\"winner_points\":38},\"hardest_call\":\"Game 4 was the least certain because 2025 Indiana’s disciplined defense and outstanding season make it much more dangerous than its historical profile suggests.\",\"weakest\":{\"team\":\"2010 Auburn\",\"why\":\"Auburn’s championship season relied more heavily on close games and had the least convincing defense here; it likely loses to Texas, Miami, and Indiana.\"}}",
+  "input_tokens": 4791,
+  "output_tokens": 1342,
+  "usd": 0.00345,
+  "seconds": 14.9,
+  "asked_at": "2026-12-30T12:18:09Z",
+  "model": "gpt-6-1-terra",
+  "try": 2,
+  "valid": true,
+  "problems": [],
+  "parsed": {
+   "best": {
+    "team": "2019 LSU",
+    "why": "Its elite quarterback, explosive receiving corps, and proven performance against championship-level opponents give it the highest overall ceiling."
+   },
+   "game_1": {
+    "loser_points": 34,
+    "why": "LSU’s modern passing game eventually exploits Miami’s secondary, though Miami’s speed and pressure keep the matchup close.",
+    "winner": "2019 LSU",
+    "winner_points": 38
+   },
+   "game_2": {
+    "loser_points": 27,
+    "why": "Texas controls tempo with its powerful rushing attack and finishes drives more consistently than Auburn’s improvisational offense.",
+    "winner": "2005 Texas",
+    "winner_points": 38
+   },
+   "game_3": {
+    "loser_points": 31,
+    "why": "Alabama’s receivers and quarterback create enough explosive plays to overcome Clemson’s exceptional defensive front in a narrow contest.",
+    "winner": "2020 Alabama",
+    "winner_points": 34
+   },
+   "game_4": {
+    "loser_points": 30,
+    "why": "Florida State’s elite quarterback and explosive skill players repeatedly stretch Indiana’s disciplined defense, producing a high-scoring Seminole victory.",
+    "winner": "2013 Florida State",
+    "winner_points": 38
+   },
+   "hardest_call": "Game 4 was the least certain because 2025 Indiana’s disciplined defense and outstanding season make it much more dangerous than its historical profile suggests.",
+   "weakest": {
+    "team": "2010 Auburn",
+    "why": "Auburn’s championship season relied more heavily on close games and had the least convincing defense here; it likely loses to Texas, Miami, and Indiana."
+   }
+  }
+ },
+ {
+  "reply": "{\"best\":{\"team\":\"2001 Miami\",\"why\":\"Its elite, deep defense and dominant physicality provide the best overall combination of explosiveness, balance, and championship-level resilience.\"},\"game_1\":{\"loser_points\":27,\"why\":\"Miami's speed and pressure eventually disrupt LSU's prolific passing attack, while its offense exploits LSU's less dominant defense.\",\"winner\":\"2001 Miami\",\"winner_points\":34},\"game_2\":{\"loser_points\":24,\"why\":\"Texas controls tempo with its powerful rushing attack and quarterback play, limiting Auburn's comeback opportunities despite Auburn's dangerous offense.\",\"winner\":\"2005 Texas\",\"winner_points\":38},\"game_3\":{\"loser_points\":34,\"why\":\"Alabama's balanced modern offense and elite receiver group create just enough explosive plays against Clemson's outstanding defensive front.\",\"winner\":\"2020 Alabama\",\"winner_points\":38},\"game_4\":{\"loser_points\":27,\"why\":\"Florida State's explosive passing game and defensive speed overwhelm Indiana late, though Indiana's disciplined run game keeps it competitive.\",\"winner\":\"2013 Florida State\",\"winner_points\":35},\"hardest_call\":\"The closest call was 2018 Clemson versus 2020 Alabama, because both had championship-caliber talent and complementary strengths, with Alabama's offense narrowly deciding it.\",\"weakest\":{\"team\":\"2010 Auburn\",\"why\":\"Auburn's championship run relied on extraordinary quarterback heroics and several close games; against this group, its defensive limitations and thinner margin for error are exposed.\"}}",
+  "input_tokens": 2854,
+  "output_tokens": 687,
+  "usd": 0.00105,
+  "seconds": 14.7,
+  "asked_at": "2026-12-30T12:18:24Z",
+  "model": "gpt-6-1-terra",
+  "try": 3,
+  "valid": true,
+  "problems": [],
+  "parsed": {
+   "best": {
+    "team": "2001 Miami",
+    "why": "Its elite, deep defense and dominant physicality provide the best overall combination of explosiveness, balance, and championship-level resilience."
+   },
+   "game_1": {
+    "loser_points": 27,
+    "why": "Miami's speed and pressure eventually disrupt LSU's prolific passing attack, while its offense exploits LSU's less dominant defense.",
+    "winner": "2001 Miami",
+    "winner_points": 34
+   },
+   "game_2": {
+    "loser_points": 24,
+    "why": "Texas controls tempo with its powerful rushing attack and quarterback play, limiting Auburn's comeback opportunities despite Auburn's dangerous offense.",
+    "winner": "2005 Texas",
+    "winner_points": 38
+   },
+   "game_3": {
+    "loser_points": 34,
+    "why": "Alabama's balanced modern offense and elite receiver group create just enough explosive plays against Clemson's outstanding defensive front.",
+    "winner": "2020 Alabama",
+    "winner_points": 38
+   },
+   "game_4": {
+    "loser_points": 27,
+    "why": "Florida State's explosive passing game and defensive speed overwhelm Indiana late, though Indiana's disciplined run game keeps it competitive.",
+    "winner": "2013 Florida State",
+    "winner_points": 35
+   },
+   "hardest_call": "The closest call was 2018 Clemson versus 2020 Alabama, because both had championship-caliber talent and complementary strengths, with Alabama's offense narrowly deciding it.",
+   "weakest": {
+    "team": "2010 Auburn",
+    "why": "Auburn's championship run relied on extraordinary quarterback heroics and several close games; against this group, its defensive limitations and thinner margin for error are exposed."
+   }
+  }
+ },
+ {
+  "reply": "{\n  \"hardest_call\": \"Game 3 (Clemson vs Alabama) - closest on adj. O/D balance\",\n  \"weakest\": {\n    \"why\": \"Lowest adj. O (+17.6) and D (+8.1); outclassed by all others\",\n    \"team\": \"2010 Auburn\"\n  },\n  \"game_2\": {\n    \"winner\": \"2005 Texas\",\n    \"winner_points\": 30,\n    \"why\": \"Texas superior adj O (+27.1) and D (+13.3)\",\n    \"loser_points\": 20\n  },\n  \"game_1\": {\n    \"winner\": \"2019 LSU\",\n    \"winner_points\": 28,\n    \"why\": \"LSU better adj O (+24.9) and higher scoring output\",\n    \"loser_points\": 24\n  },\n  \"game_4\": {\n    \"winner\": \"2013 Florida State\",\n    \"winner_points\": 27,\n    \"why\": \"FSU highest adj O (+25.5) and strong D\",\n    \"loser_points\": 22\n  },\n  \"best\": {\n    \"why\": \"Best overall adj O/D combo and elite defense\",\n    \"team\": \"2018 Clemson\"\n  },\n  \"game_3\": {\n    \"winner\": \"2018 Clemson\",\n    \"winner_points\": 24,\n    \"why\": \"Clemson far superior defense (+19.5 adj D)\",\n    \"loser_points\": 21\n  }\n}",
+  "input_tokens": 3165,
+  "output_tokens": 6537,
+  "usd": 0.01815,
+  "seconds": 86.2,
+  "asked_at": "2026-12-30T12:19:06Z",
+  "model": "grok-4-7",
+  "try": 1,
+  "valid": true,
+  "problems": [],
+  "parsed": {
+   "hardest_call": "Game 3 (Clemson vs Alabama) - closest on adj. O/D balance",
+   "weakest": {
+    "why": "Lowest adj. O (+17.6) and D (+8.1); outclassed by all others",
+    "team": "2010 Auburn"
+   },
+   "game_2": {
+    "winner": "2005 Texas",
+    "winner_points": 30,
+    "why": "Texas superior adj O (+27.1) and D (+13.3)",
+    "loser_points": 20
+   },
+   "game_1": {
+    "winner": "2019 LSU",
+    "winner_points": 28,
+    "why": "LSU better adj O (+24.9) and higher scoring output",
+    "loser_points": 24
+   },
+   "game_4": {
+    "winner": "2013 Florida State",
+    "winner_points": 27,
+    "why": "FSU highest adj O (+25.5) and strong D",
+    "loser_points": 22
+   },
+   "best": {
+    "why": "Best overall adj O/D combo and elite defense",
+    "team": "2018 Clemson"
+   },
+   "game_3": {
+    "winner": "2018 Clemson",
+    "winner_points": 24,
+    "why": "Clemson far superior defense (+19.5 adj D)",
+    "loser_points": 21
+   }
+  }
+ },
+ {
+  "reply": "{\"game_1\":{\"winner\":\"2019 LSU\",\"winner_points\":38,\"loser_points\":27,\"why\":\"Burrow's passing game outscores Miami's great defense under today's rules.\"},\"game_2\":{\"winner\":\"2005 Texas\",\"winner_points\":41,\"loser_points\":28,\"why\":\"Texas's offense and sturdier defense overwhelm Auburn's close-game profile.\"},\"game_3\":{\"winner\":\"2018 Clemson\",\"winner_points\":31,\"loser_points\":28,\"why\":\"Clemson's elite defense barely contains Alabama's skill talent.\"},\"game_4\":{\"winner\":\"2025 Indiana\",\"winner_points\":24,\"loser_points\":21,\"why\":\"Indiana's defense and stronger slate slow FSU's softer-schedule offense.\"},\"weakest\":{\"team\":\"2010 Auburn\",\"why\":\"Worst defensive margin and most one-score wins. Loses to Texas, then Miami, then Florida State.\"},\"best\":{\"team\":\"2019 LSU\",\"why\":\"Best offense and the hardest championship wins, including Alabama and Clemson.\"},\"hardest_call\":\"Game 3 was the least sure call, because 2018 Clemson and 2020 Alabama are both complete modern champions separated by very little.\"}",
+  "input_tokens": 4361,
+  "output_tokens": 2164,
+  "usd": 0.008,
+  "seconds": 31.1,
+  "asked_at": "2026-12-30T12:19:37Z",
+  "model": "grok-4-7",
+  "try": 2,
+  "valid": true,
+  "problems": [],
+  "parsed": {
+   "game_1": {
+    "winner": "2019 LSU",
+    "winner_points": 38,
+    "loser_points": 27,
+    "why": "Burrow's passing game outscores Miami's great defense under today's rules."
+   },
+   "game_2": {
+    "winner": "2005 Texas",
+    "winner_points": 41,
+    "loser_points": 28,
+    "why": "Texas's offense and sturdier defense overwhelm Auburn's close-game profile."
+   },
+   "game_3": {
+    "winner": "2018 Clemson",
+    "winner_points": 31,
+    "loser_points": 28,
+    "why": "Clemson's elite defense barely contains Alabama's skill talent."
+   },
+   "game_4": {
+    "winner": "2025 Indiana",
+    "winner_points": 24,
+    "loser_points": 21,
+    "why": "Indiana's defense and stronger slate slow FSU's softer-schedule offense."
+   },
+   "weakest": {
+    "team": "2010 Auburn",
+    "why": "Worst defensive margin and most one-score wins. Loses to Texas, then Miami, then Florida State."
+   },
+   "best": {
+    "team": "2019 LSU",
+    "why": "Best offense and the hardest championship wins, including Alabama and Clemson."
+   },
+   "hardest_call": "Game 3 was the least sure call, because 2018 Clemson and 2020 Alabama are both complete modern champions separated by very little."
+  }
+ },
+ {
+  "reply": "{\n  \"hardest_call\": \"Game 3 between Clemson and Alabama: close stats with Clemson better D but Alabama better O\",\n  \"weakest\": {\n    \"why\": \"2010 Auburn has the weakest offense (41.2 ppg) of the eight teams\",\n    \"team\": \"2010 Auburn\"\n  },\n  \"game_2\": {\n    \"winner\": \"2005 Texas\",\n    \"winner_points\": 46,\n    \"why\": \"Texas superior offense overwhelms Auburn defense\",\n    \"loser_points\": 19\n  },\n  \"game_1\": {\n    \"winner\": \"2001 Miami\",\n    \"winner_points\": 37,\n    \"why\": \"Miami's elite defense too strong for LSU offense\",\n    \"loser_points\": 25\n  },\n  \"game_4\": {\n    \"winner\": \"2013 Florida State\",\n    \"winner_points\": 41,\n    \"why\": \"FSU elite offense and strong defense prevail\",\n    \"loser_points\": 23\n  },\n  \"best\": {\n    \"why\": \"2013 Florida State has highest offense and solid defense\",\n    \"team\": \"2013 Florida State\"\n  },\n  \"game_3\": {\n    \"winner\": \"2020 Alabama\",\n    \"winner_points\": 30,\n    \"why\": \"Alabama superior offense in close defensive battle\",\n    \"loser_points\": 27\n  }\n}",
+  "input_tokens": 3165,
+  "output_tokens": 4367,
+  "usd": 0.01115,
+  "seconds": 61.9,
+  "asked_at": "2026-12-30T12:20:38Z",
+  "model": "grok-4-7",
+  "try": 3,
+  "valid": true,
+  "problems": [],
+  "parsed": {
+   "hardest_call": "Game 3 between Clemson and Alabama: close stats with Clemson better D but Alabama better O",
+   "weakest": {
+    "why": "2010 Auburn has the weakest offense (41.2 ppg) of the eight teams",
+    "team": "2010 Auburn"
+   },
+   "game_2": {
+    "winner": "2005 Texas",
+    "winner_points": 46,
+    "why": "Texas superior offense overwhelms Auburn defense",
+    "loser_points": 19
+   },
+   "game_1": {
+    "winner": "2001 Miami",
+    "winner_points": 37,
+    "why": "Miami's elite defense too strong for LSU offense",
+    "loser_points": 25
+   },
+   "game_4": {
+    "winner": "2013 Florida State",
+    "winner_points": 41,
+    "why": "FSU elite offense and strong defense prevail",
+    "loser_points": 23
+   },
+   "best": {
+    "why": "2013 Florida State has highest offense and solid defense",
+    "team": "2013 Florida State"
+   },
+   "game_3": {
+    "winner": "2020 Alabama",
+    "winner_points": 30,
+    "why": "Alabama superior offense in close defensive battle",
+    "loser_points": 27
+   }
+  }
+ },
+ {
+  "reply": "{\n  \"game_1\": {\n    \"winner\": \"2019 LSU\",\n    \"winner_points\": 38,\n    \"loser_points\": 34,\n    \"why\": \"Under modern rules, Joe Burrow and LSU's historic spread passing attack (+24.9 offense) barely outscore Miami's loaded roster and elite secondary in a classic.\"\n  },\n  \"game_2\": {\n    \"winner\": \"2005 Texas\",\n    \"winner_points\": 41,\n    \"loser_points\": 27,\n    \"why\": \"Texas is far more balanced (+27.1 offense, +13.3 defense), and Vince Young's dual-threat dominance overwhelms an Auburn defense (+8.1) that struggled in shootouts.\"\n  },\n  \"game_3\": {\n    \"winner\": \"2018 Clemson\",\n    \"winner_points\": 35,\n    \"loser_points\": 31,\n    \"why\": \"Clemson's dominant defensive front (+19.5 defense) disrupts Mac Jones just enough, while Trevor Lawrence and Travis Etienne capitalize on Alabama's merely good defense.\"\n  },\n  \"game_4\": {\n    \"winner\": \"2013 Florida State\",\n    \"winner_points\": 31,\n    \"loser_points\": 24,\n    \"why\": \"Florida State's explosive offense (+25.5) and NFL-caliber athleticism edge out Indiana's disciplined, run-heavy 16-0 machine in a physical, tightly contested battle.\"\n  },\n  \"weakest\": {\n    \"team\": \"2010 Auburn\",\n    \"why\": \"Auburn has the weakest statistical profile of the eight (+17.6 offense, +8.1 defense) and relied heavily on Cam Newton heroics in close games, making them vulnerable against 2001 Miami and 2025 Indiana.\"\n  },\n  \"best\": {\n    \"team\": \"2019 LSU\",\n    \"why\": \"Posting a +24.9 offensive margin against a brutal 114-69 schedule, LSU's modern passing attack is the most unstoppable force in this field.\"\n  },\n  \"hardest_call\": \"Game 3 between 2018 Clemson and 2020 Alabama was the hardest call because Alabama's historic third-down efficiency and passing attack against Clemson's elite defensive front is a true coin flip.\"\n}",
+  "input_tokens": 3047,
+  "output_tokens": 2559,
+  "usd": 0.0095,
+  "seconds": 12.6,
+  "asked_at": "2026-12-30T12:17:52Z",
+  "model": "gemini-4-hydrogen",
+  "try": 1,
+  "valid": true,
+  "problems": [],
+  "parsed": {
+   "game_1": {
+    "winner": "2019 LSU",
+    "winner_points": 38,
+    "loser_points": 34,
+    "why": "Under modern rules, Joe Burrow and LSU's historic spread passing attack (+24.9 offense) barely outscore Miami's loaded roster and elite secondary in a classic."
+   },
+   "game_2": {
+    "winner": "2005 Texas",
+    "winner_points": 41,
+    "loser_points": 27,
+    "why": "Texas is far more balanced (+27.1 offense, +13.3 defense), and Vince Young's dual-threat dominance overwhelms an Auburn defense (+8.1) that struggled in shootouts."
+   },
+   "game_3": {
+    "winner": "2018 Clemson",
+    "winner_points": 35,
+    "loser_points": 31,
+    "why": "Clemson's dominant defensive front (+19.5 defense) disrupts Mac Jones just enough, while Trevor Lawrence and Travis Etienne capitalize on Alabama's merely good defense."
+   },
+   "game_4": {
+    "winner": "2013 Florida State",
+    "winner_points": 31,
+    "loser_points": 24,
+    "why": "Florida State's explosive offense (+25.5) and NFL-caliber athleticism edge out Indiana's disciplined, run-heavy 16-0 machine in a physical, tightly contested battle."
+   },
+   "weakest": {
+    "team": "2010 Auburn",
+    "why": "Auburn has the weakest statistical profile of the eight (+17.6 offense, +8.1 defense) and relied heavily on Cam Newton heroics in close games, making them vulnerable against 2001 Miami and 2025 Indiana."
+   },
+   "best": {
+    "team": "2019 LSU",
+    "why": "Posting a +24.9 offensive margin against a brutal 114-69 schedule, LSU's modern passing attack is the most unstoppable force in this field."
+   },
+   "hardest_call": "Game 3 between 2018 Clemson and 2020 Alabama was the hardest call because Alabama's historic third-down efficiency and passing attack against Clemson's elite defensive front is a true coin flip."
+  }
+ },
+ {
+  "reply": "{\n  \"game_1\": {\n    \"winner\": \"2019 LSU\",\n    \"winner_points\": 34,\n    \"loser_points\": 31,\n    \"why\": \"2019 LSU's modern spread passing attack with Burrow, Chase, and Jefferson stresses even 2001 Miami's legendary secondary under today's rules, edging out a classic.\"\n  },\n  \"game_2\": {\n    \"winner\": \"2005 Texas\",\n    \"winner_points\": 38,\n    \"loser_points\": 27,\n    \"why\": \"2005 Texas matches Cam Newton's dual-threat brilliance with Vince Young while fielding a far superior defense (+13.3 vs +8.1) to pull away.\"\n  },\n  \"game_3\": {\n    \"winner\": \"2020 Alabama\",\n    \"winner_points\": 38,\n    \"loser_points\": 31,\n    \"why\": \"2020 Alabama's historic offensive efficiency (58.9% on third downs) and Heisman-level skill talent outpace 2018 Clemson's elite defensive line in a shootout.\"\n  },\n  \"game_4\": {\n    \"winner\": \"2013 Florida State\",\n    \"winner_points\": 31,\n    \"loser_points\": 24,\n    \"why\": \"2013 Florida State's explosive NFL-caliber perimeter speed and Jameis Winston's vertical passing narrowly overcome 2025 Indiana's disciplined, battle-tested defense.\"\n  },\n  \"weakest\": {\n    \"team\": \"2010 Auburn\",\n    \"why\": \"2010 Auburn posted the weakest statistical profile of the eight (+17.6 offense, +8.1 defense) and survived numerous close escapes, making it vulnerable against both 2005 Texas and 2025 Indiana.\"\n  },\n  \"best\": {\n    \"team\": \"2019 LSU\",\n    \"why\": \"2019 LSU combined a +24.9 offense with a brutal 114-69 opponent slate, defeating seven top-10 teams behind Joe Burrow's historic passing season.\"\n  },\n  \"hardest_call\": \"Game 1 between 2001 Miami and 2019 LSU was the toughest call because it pits arguably the greatest college defense ever against the most explosive modern passing attack.\"\n}",
+  "input_tokens": 3047,
+  "output_tokens": 2542,
+  "usd": 0.0089,
+  "seconds": 13.2,
+  "asked_at": "2026-12-30T12:18:05Z",
+  "model": "gemini-4-hydrogen",
+  "try": 2,
+  "valid": true,
+  "problems": [],
+  "parsed": {
+   "game_1": {
+    "winner": "2019 LSU",
+    "winner_points": 34,
+    "loser_points": 31,
+    "why": "2019 LSU's modern spread passing attack with Burrow, Chase, and Jefferson stresses even 2001 Miami's legendary secondary under today's rules, edging out a classic."
+   },
+   "game_2": {
+    "winner": "2005 Texas",
+    "winner_points": 38,
+    "loser_points": 27,
+    "why": "2005 Texas matches Cam Newton's dual-threat brilliance with Vince Young while fielding a far superior defense (+13.3 vs +8.1) to pull away."
+   },
+   "game_3": {
+    "winner": "2020 Alabama",
+    "winner_points": 38,
+    "loser_points": 31,
+    "why": "2020 Alabama's historic offensive efficiency (58.9% on third downs) and Heisman-level skill talent outpace 2018 Clemson's elite defensive line in a shootout."
+   },
+   "game_4": {
+    "winner": "2013 Florida State",
+    "winner_points": 31,
+    "loser_points": 24,
+    "why": "2013 Florida State's explosive NFL-caliber perimeter speed and Jameis Winston's vertical passing narrowly overcome 2025 Indiana's disciplined, battle-tested defense."
+   },
+   "weakest": {
+    "team": "2010 Auburn",
+    "why": "2010 Auburn posted the weakest statistical profile of the eight (+17.6 offense, +8.1 defense) and survived numerous close escapes, making it vulnerable against both 2005 Texas and 2025 Indiana."
+   },
+   "best": {
+    "team": "2019 LSU",
+    "why": "2019 LSU combined a +24.9 offense with a brutal 114-69 opponent slate, defeating seven top-10 teams behind Joe Burrow's historic passing season."
+   },
+   "hardest_call": "Game 1 between 2001 Miami and 2019 LSU was the toughest call because it pits arguably the greatest college defense ever against the most explosive modern passing attack."
+  }
+ },
+ {
+  "reply": "{\n  \"game_1\": {\n    \"winner\": \"2019 LSU\",\n    \"winner_points\": 34,\n    \"loser_points\": 31,\n    \"why\": \"Under modern rules, Joe Burrow's precision and LSU's elite receiver trio stretch Miami's legendary secondary just enough to outscore the Hurricanes in a classic.\"\n  },\n  \"game_2\": {\n    \"winner\": \"2005 Texas\",\n    \"winner_points\": 38,\n    \"loser_points\": 24,\n    \"why\": \"Vince Young and Texas's +27.1 offense overwhelm Auburn's vulnerable defense, while the Longhorns' balanced front contains Cam Newton better than Auburn's opponents did.\"\n  },\n  \"game_3\": {\n    \"winner\": \"2020 Alabama\",\n    \"winner_points\": 38,\n    \"loser_points\": 34,\n    \"why\": \"DeVonta Smith, Mac Jones, and Alabama's +22.4 offense narrowly edge Clemson's elite defensive line in a high-level shootout between modern juggernauts.\"\n  },\n  \"game_4\": {\n    \"winner\": \"2013 Florida State\",\n    \"winner_points\": 31,\n    \"loser_points\": 24,\n    \"why\": \"Florida State's NFL-caliber athleticism and +25.5 offense create enough explosive plays to overcome Indiana's disciplined +16.5 defense.\"\n  },\n  \"weakest\": {\n    \"team\": \"2010 Auburn\",\n    \"why\": \"Auburn posted the lowest defensive margin (+8.1) and offensive margin (+17.6) of the group, relying on Cam Newton heroics to survive several close games against average teams.\"\n  },\n  \"best\": {\n    \"team\": \"2019 LSU\",\n    \"why\": \"LSU's +24.9 offense against a brutal 114-69 schedule, led by Joe Burrow's historic passing attack, gives them the highest ceiling under modern rules.\"\n  },\n  \"hardest_call\": \"Game 1 between 2001 Miami and 2019 LSU was the toughest pick because Miami's generational defense is the ultimate test for LSU's modern passing juggernaut.\"\n}",
+  "input_tokens": 3047,
+  "output_tokens": 2124,
+  "usd": 0.00765,
+  "seconds": 16.7,
+  "asked_at": "2026-12-30T12:18:22Z",
+  "model": "gemini-4-hydrogen",
+  "try": 3,
+  "valid": true,
+  "problems": [],
+  "parsed": {
+   "game_1": {
+    "winner": "2019 LSU",
+    "winner_points": 34,
+    "loser_points": 31,
+    "why": "Under modern rules, Joe Burrow's precision and LSU's elite receiver trio stretch Miami's legendary secondary just enough to outscore the Hurricanes in a classic."
+   },
+   "game_2": {
+    "winner": "2005 Texas",
+    "winner_points": 38,
+    "loser_points": 24,
+    "why": "Vince Young and Texas's +27.1 offense overwhelm Auburn's vulnerable defense, while the Longhorns' balanced front contains Cam Newton better than Auburn's opponents did."
+   },
+   "game_3": {
+    "winner": "2020 Alabama",
+    "winner_points": 38,
+    "loser_points": 34,
+    "why": "DeVonta Smith, Mac Jones, and Alabama's +22.4 offense narrowly edge Clemson's elite defensive line in a high-level shootout between modern juggernauts."
+   },
+   "game_4": {
+    "winner": "2013 Florida State",
+    "winner_points": 31,
+    "loser_points": 24,
+    "why": "Florida State's NFL-caliber athleticism and +25.5 offense create enough explosive plays to overcome Indiana's disciplined +16.5 defense."
+   },
+   "weakest": {
+    "team": "2010 Auburn",
+    "why": "Auburn posted the lowest defensive margin (+8.1) and offensive margin (+17.6) of the group, relying on Cam Newton heroics to survive several close games against average teams."
+   },
+   "best": {
+    "team": "2019 LSU",
+    "why": "LSU's +24.9 offense against a brutal 114-69 schedule, led by Joe Burrow's historic passing attack, gives them the highest ceiling under modern rules."
+   },
+   "hardest_call": "Game 1 between 2001 Miami and 2019 LSU was the toughest pick because Miami's generational defense is the ultimate test for LSU's modern passing juggernaut."
+  }
+ }
+]
