@@ -17,8 +17,8 @@ import { Horse, COATS } from "../hayes/horse";
 import { puffTex, sheetTex } from "../frozen/paint";
 import { V3, FPS, SET, ROAD_SUN, DAWN_SUN, roadY, DEPOT } from "./place";
 import { buildRoad, buildRoom, RoadSet, RoomSet, RoomKind, BLOCKS } from "./dsets";
-import { Bus, Truck, Wagon, Cabin } from "./vehicles";
-import { formTex, billTex, tapeTex, stripCardTex, swatchTex } from "./dpaint";
+import { Bus, Truck, Wagon, Cabin, HackCabin } from "./vehicles";
+import { formTex, billTex, tapeTex, stripCardTex, swatchTex, nameTex } from "./dpaint";
 import type { St3, CardKind, Person3 } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
@@ -139,7 +139,7 @@ export class BsWorld {
   private hemi: THREE.HemisphereLight; private sun: THREE.DirectionalLight;
   private fog = new THREE.Fog("#2a2024", 80, 600); private bg = new THREE.Color();
   private road: RoadSet; private room: RoomSet;
-  private buses: Bus[] = []; private modern: Bus[] = []; private truck = new Truck(); private wagon = new Wagon(); private cabin = new Cabin();
+  private buses: Bus[] = []; private modern: Bus[] = []; private truck = new Truck(); private wagon = new Wagon(); private cabin = new Cabin(); private hackcab = new HackCabin(); private sign = new THREE.Group();
   private grass: Grass; private horses: Horse[] = []; private v2 = new THREE.Vector3();
   private cards: Record<CardKind, CardPool>;
   private puffs: THREE.Sprite[] = [];
@@ -160,7 +160,13 @@ export class BsWorld {
     this.grass = new Grass(this.road.group, this.road.turf, 0.8);
     for (let k = 0; k < 4; k++) { const b = new Bus("old" + k); b.g.visible = false; R.add(b.g); this.buses.push(b); }
     for (let k = 0; k < DEPOT.rows * DEPOT.cols + 1; k++) { const b = new Bus("new" + k, true); b.paint("yellow"); b.g.visible = false; R.add(b.g); this.modern.push(b); }
-    for (const v of [this.truck, this.wagon, this.cabin]) { v.g.visible = false; R.add(v.g); }
+    for (const v of [this.truck, this.wagon, this.cabin, this.hackcab]) { v.g.visible = false; R.add(v.g); }
+    // the BLUE BIRD lot sign: a board 2.8 x 0.7 m, its bottom edge at 2.7 m, on two posts that reach the ground
+    { const S = this.sign, face = new THREE.MeshLambertMaterial({ map: nameTex("BLUE BIRD", "#22407a", "#f4e7c0") }), wood = new THREE.MeshLambertMaterial({ color: "#5a4030" });
+      for (const ry of [0, Math.PI]) { const pl = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 0.7), face); pl.position.set(0, 3.05, ry ? 0.051 : -0.051); pl.rotation.y = ry ? 0 : Math.PI; S.add(pl); }
+      { const bk = new THREE.Mesh(new THREE.BoxGeometry(2.86, 0.76, 0.1), wood); bk.position.set(0, 3.05, 0); bk.castShadow = true; S.add(bk); }
+      for (const x of [-1.1, 1.1]) { const po = new THREE.Mesh(new THREE.BoxGeometry(0.12, 3.6, 0.12), wood); po.position.set(x, 1.7, 0.11); po.castShadow = true; po.receiveShadow = true; S.add(po); }
+      S.visible = false; R.add(S); }
     this.cards = { paper: new CardPool(R, sheetTex(), 6, 0.24, 0.3, NOINK), form: new CardPool(R, formTex(), 3, 0.3, 0.38, NOINK), strip: new CardPool(R, stripCardTex(), 2, 0.12, 0.5, NOINK), bill: new CardPool(R, billTex(), 1, 0.3, 0.38, NOINK), tape: new CardPool(R, tapeTex(), 1, 1, 0.07, NOINK),
       sw0: new CardPool(R, swatchTex(0), 1, 0.3, 0.4, NOINK), sw1: new CardPool(R, swatchTex(1), 1, 0.3, 0.4, NOINK), sw2: new CardPool(R, swatchTex(2), 1, 0.3, 0.4, NOINK) };
     this.bulb = makeBulb(); this.bulb.visible = false; R.add(this.bulb);
@@ -208,6 +214,8 @@ export class BsWorld {
     this.buses.forEach((b, i) => { const q = st.buses?.find((x) => x.k === i); b.g.visible = !!q; if (!q) return; b.g.position.set(...q.p); b.g.rotation.set(0, q.yaw, 0); b.paint(q.paint); });
     this.modern.forEach((b, i) => { const q = st.modern?.find((x) => x.k === i); b.g.visible = !!q; if (!q) return; b.g.position.set(...q.p); b.g.rotation.set(0, q.yaw, 0); b.paint(q.paint ?? "yellow"); b.gear(!!q.flash, q.arm ?? 0, q.cross ?? 0); });
     this.cabin.g.visible = !!st.cabin; if (st.cabin) this.cabin.g.position.set(...st.cabin);
+    this.hackcab.g.visible = !!st.hackcab; if (st.hackcab) this.hackcab.g.position.set(...st.hackcab);
+    this.sign.visible = !!st.sign; if (st.sign) { this.sign.position.set(...st.sign); this.sign.rotation.set(0, st.signYaw ?? 0, 0); }
     this.truck.g.visible = !!st.truck; if (st.truck) { this.truck.g.position.set(...st.truck.p); this.truck.g.rotation.set(0, st.truck.yaw, 0); this.truck.body(st.truck.body ?? "stake"); }
     this.wagon.g.visible = !!st.wagon; if (st.wagon) { this.wagon.g.position.set(...st.wagon.p); this.wagon.g.rotation.set(0, st.wagon.yaw, 0); this.wagon.body(st.wagon.body ?? "box"); }
     // ---------------- props ----------------

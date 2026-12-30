@@ -108,6 +108,10 @@ export type St3 = {
   buses?: BusSt[]; modern?: VehSt[]; truck?: { p: V3; yaw: number; body?: "stake" | "covered" | "hack" }; wagon?: { p: V3; yaw: number; body?: "box" | "hack" };
   /** the inside of a bus with its tall seats, at this point */
   cabin?: V3;
+  /** the inside of the 1892 horse-drawn school car (two plank benches), at this point */
+  hackcab?: V3;
+  /** the BLUE BIRD lot sign on its two posts: the foot of its middle, and its turn (0: the face toward -z, the camera) */
+  sign?: V3; signYaw?: number;
   /** the black frame round the picked strip; the board's page */
   ring?: boolean; page?: PageKind;
   /** an electric bulb held up: where its base's foot is, and its size */
@@ -210,6 +214,8 @@ const lotBus = (extra: Partial<VehSt> = {}): VehSt => ({ k: STOPBUS, p: LOT, yaw
 const blinkOn = (f: number) => Math.floor(f / 8) % 2 === 0;
 /** a frame's swing-out, 0..1 over n frames starting at f0 */
 const swing = (f: number, f0: number, n = 16) => smooth((f - f0) / n);
+/** a child seated on the school car's bench: the figure's feet point (the seats shot uses 0.84 over a 0.30 seat) */
+const BENCH_Y = 1.0;
 /** exhaust from an engine at p */
 const exhaust = (p: V3, tt: number, n = 5): Puff[] => Array.from({ length: n }, (_, i) => { const u = (tt * 1.6 + i / n) % 1; return { p: add(p, 0.8 * u, 0.3 + 0.9 * u, 0.2 * Math.sin(i * 2.1)), s: 0.25 + 0.9 * u, c: [0.7, 0.7, 0.72] as [number, number, number], a: 0.45 * (1 - u) }; });
 
@@ -301,8 +307,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "road", dof: 0.2, focus: Rd(wx + 2.5, 1.6, z), wagon: { p: gR(wx, z), yaw: 0, body: "hack" }, horses: [hz(0), hz(1)], people: [walkOn("farmer", -2 + 5.3, z - 1.3, v, tt, "smile")],
       cam: mv(s, f, { pos: Rd(wx + 11, 1.2, z - 6.5), look: Rd(wx + 1.5, 1.6, z), fov: 30, roll: -0.03 }, { pos: Rd(wx + 10.5, 1.4, z - 5.8), look: Rd(wx + 1.5, 1.6, z), fov: 30, roll: 0.02 }),
       subjects: [["the hack", Rd(wx, 1.8, z - 0.8), 0.3]] }; },
-  // ...with wooden benches along the sides.: in on the board's cutaway: the benches
-  benches: bshot("wayne", bpx(680, 470), 1.6, 0.35, 30),
+  // ...with wooden benches along the sides.: inside the school car: a plank bench along each wall, children on them
+  benches: (s, f) => { const C0: V3 = Rd(60, 0.7, 30), Y = BENCH_Y;
+    const kid = (who: string, x: number, z: number): Person3 => P(who, add(C0, x, Y, z), "smile", x > 0 ? -1 : 1, { mode: "sit", seated: true, air: true });
+    return { light: "road", dof: 0.2, focus: add(C0, 0, 1.2, 0.2), shadowR: 20, hackcab: C0,
+      people: [kid("k1", 0.6, -0.95), kid("k3", 0.6, 0.85), kid("k2", -0.6, -0.45), kid("k4", -0.6, 1.25)],
+      cam: mv(s, f, { pos: add(C0, 0.3, 2.4, -3.9), look: add(C0, 0, 0.7, 0.3), fov: 34, roll: 0.02 }, { pos: add(C0, 0.1, 2.25, -3.4), look: add(C0, 0, 0.7, 0.3), fov: 34, roll: -0.02 }),
+      subjects: [["the benches", add(C0, 0.6, 0.46, 0), 0.5], ["the children", add(C0, 0, 1.4, 0.2), 0.6]] }; },
   // Then came engines.: a farm truck pulls away, exhaust behind it, children in the bed
   engines: (s, f) => { const tt = t(f - s.a), tx = -6 + 1.6 * tt + 0.8 * tt * tt, bob = (k: number) => 0.015 * Math.sin(tt * 9 + k * 1.7);
     const kid = (who: string, lx: number, k: number): Person3 => P(who, Rd(tx + lx, 1.44 + bob(k), RZ + 0.62), "smile", k - 1, { mode: "sit", seated: true, air: true });
@@ -327,8 +338,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   oldbus: (s, f) => { const tt = t(f - s.a), bx = 8 - 4 * tt;
     return { light: "road", dof: 0, focus: Rd(bx, 1.8, RZ), shadowR: 40, buses: [bus(0, bx, "white", PI)],
       cam: { pos: Rd(bx - 8.5, 1.1, 0.4), look: Rd(bx - 1.5, 1.8, RZ), fov: 32, roll: -0.03 + 0.05 * smooth(tt / 2) }, subjects: [["the bus", Rd(bx - 1.5, 2.2, RZ - 1.2), 0.3]] }; },
-  // His company became Blue Bird.: in on the name
-  bluebird: bshot("luce", bpx(650, 760), 1.9, -0.3, 30, W(10, "blue")),
+  // His company became Blue Bird.: Luce beside a BLUE BIRD lot sign, the finished cream bus behind (the #24 luce setup
+  // mirrored: the camera on the other side, looking the other way)
+  bluebird: (s, f) => { const d = gR(-0.3, 3.2);
+    return { light: "road", dof: 0.3, focus: head(d), shadowR: 40, sign: gR(3.4, 9.6), buses: [bus(0, 8.3, "white", 0, 12.5)], people: [P("off3", d, "smile", -1, { wave: 1 })],
+      cam: kick(mv(s, f, { pos: Rd(-1.2, 1.6, -3.0), look: Rd(2.8, 1.9, 8), fov: 32, roll: -0.03 }, { pos: Rd(-0.7, 1.62, -2.4), look: Rd(2.8, 1.9, 8), fov: 32, roll: 0.02 }), f, W(10, "blue"), 0.8),
+      subjects: [["Luce", head(d), 0.25], ["the sign", Rd(3.4, 3.05, 9.6), 1.4]] }; },
   // Around 1930, builders like Wayne began making buses all of steel.: round a parked bus, close on its steel side
   steel: (s, f) => ({ light: "road", dof: 0.2, focus: Rd(-1.5, 1.8, RZ - 1.2), shadowR: 30, buses: [bus(0, -1.5, "green")],
     cam: orbit(s, f, Rd(-1.0, 1.7, RZ), [-38, -12], [7.4, 6.6], [0.2, 0.5], 32, [0.04, -0.03]), subjects: [["the bus", Rd(-1.5, 2.0, RZ - 1.2), 0.3]] }),
@@ -690,16 +705,20 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: mv(s, f, { pos: add(bp, 13.0, 1.7, -4.2), look: add(bp, 1.6, 1.4, -2.0), fov: 30, roll: -0.03 }, { pos: add(bp, 12.0, 1.7, -3.9), look: add(bp, 1.6, 1.4, -2.0), fov: 30, roll: 0.02 }),
       subjects: [["the stop arm", add(bp, 1.0, 1.72, -1.6), 0.1], ["the children", head(c, 1.0), 0.2]] }; },
   // Then came the crossing arm, which swings out in front of the bumper...: the bus head-on, the arm swinging toward us
-  cross: (s, f) => { const cross = swing(f, W(44, "swings"), 16), pv = add(LOT, 0.95, 0.68, -3.74);
+  // (it is fully out as "crossing arm" is said, in the first third of the shot; the camera low at the side, so the arm
+  // runs across the frame instead of pointing at the lens)
+  cross: (s, f) => { const cross = swing(f, W(44, "crossing") - 4, 14), pv = add(LOT, 0.95, 0.68, -3.74);
     return { light: "today", dof: 0.2, focus: add(pv, 0, 0, -0.9 * cross), shadowR: 30, modern: [lotBus({ flash: blinkOn(f), cross })],
-      cam: mv(s, f, { pos: add(LOT, 5.8, 1.5, -10.6), look: add(pv, -0.6, 0.9, -0.6), fov: 30, roll: 0.03 }, { pos: add(LOT, 5.2, 1.5, -9.8), look: add(pv, -0.6, 0.9, -0.6), fov: 30, roll: -0.02 }),
+      cam: mv(s, f, { pos: add(LOT, 7.4, 1.0, -7.0), look: add(pv, -0.4, -0.1, -0.9), fov: 24, roll: 0.03 }, { pos: add(LOT, 6.8, 1.05, -6.4), look: add(pv, -0.4, -0.1, -0.9), fov: 24, roll: -0.02 }),
       subjects: [["the crossing arm", add(pv, 0, 0, -1.0 * cross), 0.1]] }; },
   // ...so children crossing in front of the bus stay where the driver can see them.: two children cross well out in front
+  // (the camera at the arm's side and high, aimed low enough that the bus roof stays under the END chapter tag that comes
+  // in over the last 10 frames; the children walk slowly, well right of the arm's tip)
   crosskids: (s, f) => { const tt = t(f - s.a), z = LOT[2] - 3.74 - 2.6;
     return { light: "today", dof: 0, focus: Rd(LOT[0], 1.2, z), shadowR: 40, modern: [lotBus({ flash: blinkOn(f), cross: 1 })],
-      people: [walker("now1", LOT[0] - 2.4, roadY(LOT[0], z), z, 1.0, tt, "smile"), walker("now2", LOT[0] - 3.3, roadY(LOT[0], z), z - 0.4, 1.0, tt, "smile")],
-      cam: mv(s, f, { pos: Rd(LOT[0] - 0.8, 3.0, LOT[2] - 15), look: Rd(LOT[0], 1.3, LOT[2] - 4.5), fov: 32, roll: -0.02 }, { pos: Rd(LOT[0] - 0.6, 2.8, LOT[2] - 14), look: Rd(LOT[0], 1.3, LOT[2] - 4.5), fov: 32, roll: 0.02 }),
-      subjects: [["the children", Rd(LOT[0] - 1.6 + tt, 1.0, z), 0.2]] }; },
+      people: [walker("now1", LOT[0] - 2.9, roadY(LOT[0], z), z, 0.85, tt, "smile"), walker("now2", LOT[0] - 3.8, roadY(LOT[0], z), z - 0.4, 0.85, tt, "smile")],
+      cam: mv(s, f, { pos: Rd(LOT[0] + 8.5, 3.6, LOT[2] - 12.5), look: Rd(LOT[0] + 0.2, 1.25, LOT[2] - 5.4), fov: 30, roll: -0.02 }, { pos: Rd(LOT[0] + 7.9, 2.8, LOT[2] - 11.8), look: Rd(LOT[0] + 0.2, 1.25, LOT[2] - 5.4), fov: 30, roll: 0.02 }),
+      subjects: [["the children", Rd(LOT[0] - 2.1 + 0.85 * tt, 1.0, z), 0.2], ["the crossing arm", add(LOT, 0.95, 0.68, -4.6), 0.1]] }; },
 
   // ================= END The twist =================
   // But here's the twist.: today: a yellow bus at the stop, a child climbing aboard
