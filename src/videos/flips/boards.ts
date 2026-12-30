@@ -10,8 +10,8 @@ import type { Board } from "../mascotfb/paint";
 
 const SANS = "'DejaVu Sans', 'Liberation Sans', Arial, sans-serif", INK = "#16121a";
 type G = CanvasRenderingContext2D;
-/** Jackson State is not in teams.ts: its colour from shared/sources/espn-team-colours.csv */
-const kitOf = (name: string) => (name === "Jackson State" ? { col: "#123297", fg: "#ffffff" } : teamKit(name));
+/** Georgia's black (its other colour), so it never reads as Alabama's red on the same board. Jackson State is not in teams.ts: its colour from shared/sources/espn-team-colours.csv */
+const kitOf = (name: string) => (name === "Jackson State" ? { col: "#123297", fg: "#ffffff" } : name === "Georgia" ? { col: "#16121a", fg: "#ffffff" } : teamKit(name));
 const bar = (g: G, name: string, y: number, h: number, small: string) => { const t = kitOf(name);
   g.fillStyle = t.col; g.fillRect(16, y, 848, h); fitText(g, small, 440, y + 62, 56, 780, t.fg, SANS, "700"); fitText(g, name.toUpperCase(), 440, y + h / 2 + 34, 132, 780, t.fg, SANS, "900"); };
 /** a flip: who, the school he left on top, the school he signed with under it (`on` = the second half is shown) */

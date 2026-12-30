@@ -59,7 +59,7 @@ const SPECS: Record<string, Spec> = {
   sUndo: (s, f) => SCREEN(s, f, B.UNDO1, W(1, "undo")),
 
   dFlip: (s, f) => BR(s, f, B.flip("SMITH", "Georgia", "Alabama", f >= W(2, "signed") - 2), 1, W(2, "signed")),
-  dTwo: (s, f) => FANS(s, f, "Georgia", "Alabama", "smile", "grin", 1, W(2, "met")),
+  dTwo: (s, f) => coaches(VID)(s, f, ["fan@Georgia:0", "smile"], ["fan@Alabama:4", "stern"], 1, W(2, "met")),
   dSmi: (s, f) => ONE(s, f, SMITH, "grin", -1, W(2, "caught")),
   dFin: (s, f) => SCREEN(s, f, B.FINAL, W(2, "26")),
   dAll: (s, f) => BR(s, f, B.twelve("SMITH", "TOP-5 LISTS", 12, B.BAMA), 1, W(2, "12")),
