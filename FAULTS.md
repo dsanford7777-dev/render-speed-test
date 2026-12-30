@@ -63,3 +63,9 @@ Do these on the shot plan, before any still:
 | Crater r1 #96-99 | One writer's disputed account acted out as plain fact | An attribution pill ("VITT'S CLAIM / a writer's account") on every acted shot of a disputed account |
 | Crater r1 #103 #27 | Sign post through a face; see-through "ghost" shadows of posts on facades; a flickering seam between fronts | Post placed beyond the walk's end (checked on the last frame); no post shadows on city sets; fronts exactly as wide as their spacing |
 | Crater r1 #86 (own check) | Two pills stacked (LONDON still up under OPPENHEIMER) | A pill ends when the next pill in the same place starts |
+| Crater r2 #16 #125 | A stamp landed on a name pill still up (PIKE COUNTY under $2,000; 2015 under OSKARSON) | One label at a time at the top: the earlier label's `f1` set to the next one's start; scan ITEMS for time overlaps |
+| Crater r2 #120 #122 | A pill or stamp caught mid pop-in read tiny or see-through over a head; a guest's face cut at the edge | `solid` labels near heads (full size from the first frame); extras moved inward and checked first/middle/last |
+| Crater r2 #95 #100 | Name pill centred between two men, or touching the named man's head | Named man forward, camera aim raised so the crown is ~30 % down, pill slid over him with `x` |
+| Crater r2 #137 | A held paper covered mouth and chin again | Held height 0.91 m (the 0.9-0.92 rule), checked it stays above the table |
+| Crater r2 #86 | "Run from London" shown on the New York street | London-only set (stone fronts, red phone box, double-decker, clock tower); the named man faces the camera under his pill |
+| Crater r2 #30 #31 | Two shots in a row with nobody readable (2 % miners, then a cut-away) | Miners large on the near rim with the camera close behind and high, so the pit still reads |

@@ -31,7 +31,7 @@
 | 27 | newyork | 2021-2079 | 1:07.4-1:09.3 | moves, whip | and from there they went to New York. |
 | 28 | answer | 2080-2176 | 1:09.3-1:12.6 | moves | The answer came back. They were real diamonds. |
 | 29 | hailed | 2177-2241 | 1:12.6-1:14.7 | moves | He was hailed as the first person outside |
-| 30 | safrica | 2242-2350 | 1:14.7-1:18.4 | moves, whip | South Africa to find diamonds at their volcanic source. |
+| 30 | safrica | 2242-2350 | 1:14.7-1:18.4 | still, whip | South Africa to find diamonds at their volcanic source. |
 | 31 | pipe | 2351-2443 | 1:18.4-1:21.5 | moves, whip | His farm sat on top of an old volcanic pipe, |
 | 32 | ancient | 2444-2506 | 1:21.5-1:23.6 | moves | about 100 million years old. |
 | 33 | carried | 2507-2611 | 1:23.6-1:27.1 | moves | That's what had carried the diamonds up from deep underground. |

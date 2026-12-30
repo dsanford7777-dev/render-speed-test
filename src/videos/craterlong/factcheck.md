@@ -179,6 +179,15 @@ proven (the only stamp there is NEVER PROVEN, #48).
 | PERMANENT | verified | 61 |
 | 1941 | verified | 65 |
 | 3 MILES FROM THE FIELD | verified | 65 |
+| A farmer's pebble (chapter tag) | verified | 7, 9 |
+| The diamond town (chapter tag) | verified | 19, 20 |
+| The mine that never paid (chapter tag) | verified | 2 |
+| Fire in the night (chapter tag) | verified | 29 |
+| Uncle Sam (chapter tag) | verified | 35 |
+| The investigation (chapter tag) | verified | 42, 45 |
+| Finders keepers (chapter tag) | verified | 49, 51 |
+| Deeper down (chapter tag) | verified | 59 |
+| The farmer (chapter tag) | verified | 62, 63, 64, 65 |
 | MURFREESBORO (road sign on posts) | verified | 7, 19 |
 | LOT 1 (stake sign at the lot sale) | verified | 21 |
 | KIMBERLEY, HOTEL, GENERAL STORE (town signs, from the Short) | verified | 20, 22 |

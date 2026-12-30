@@ -392,9 +392,16 @@ const SS: Record<string, (s: ShotDef, f: number) => St3> = {
     return farm("day", cam, [P("hud", H0, "beam", 0), P("fs3", HY(1.15, -1.1), "laugh", -0.4, { wave: 1 }), P("mauney", HY(-1.2, -1.2), "beam", 0.4), P("fs6", HY(2.2, -0.4), "smile", -0.3), P("fs1", HY(-2.2, -0.5), "laugh", 0.3, { wave: 1 })],
       { subjects: [["Huddleston", head(H0), 0.25]] }); },
   // South Africa to find diamonds at their volcanic source.: the Big Hole at Kimberley, South Africa: miners at its near rim
-  safrica: (s, f) => { const u = smooth(u01(s, f)), M1 = Bh(-3, 0, -HOLE.r - 3), M2 = Bh(-1.8, 0, -HOLE.r - 3.4);
-    return { light: "hole", dof: 0, focus: Bh(0, -30, 0), shadowR: 200, people: [P("worker", M1, "neutral", 0.6, { heading: 0, extra: true }), P("worker2", M2, "neutral", 0.6, { heading: 0, extra: true })],
-      cam: { pos: Bh(-24 + 20 * u, 48, -HOLE.r - 46), look: Bh(0, -36, 10), fov: 44, roll: 0.01 }, subjects: [["the hole", Bh(0, -30, 0), 10]] }; },
+  // (contact review 2, fault 9: two specks under the captions, then an empty cut-away; two shots with nobody): two miners large
+  // on a waste heap at the near rim with shovels, the camera close behind them and 7 m up (4 m above their heads), so the stepped pit reads below
+  safrica: (s, f) => { const u = smooth(u01(s, f)), HP = Bh(-6, 0, -HOLE.r - 7.5), hy = (dx: number) => 3.6 * Math.sqrt(1 - (dx / 8) ** 2) - 0.04;
+    const M1 = add(HP, -0.75, hy(0.75), -0.3), M2 = add(HP, 0.8, hy(0.8), 0), cam = { pos: Bh(-7.4 + 2.0 * u, 7.4, -HOLE.r - 12.3), look: Bh(-5 + 1.5 * u, -55, -7.3), fov: 66, roll: 0.008 };
+    const g1 = add(M1, -0.32, 0.95, -0.22), g2 = add(M2, 0.34, 0.92, -0.22);
+    return { light: "hole", dof: 0, focus: head(M1), shadowR: 200,
+      heaps: [{ p: HP, r: 8 }, { p: add(HP, -6.8, 0, 1.0), r: 4.4 }, { p: add(HP, 6.4, 0, 0.8), r: 4.0 }],
+      people: [P("worker", M1, "resolve", 0.3, { onBoard: true, hw: [g1] }), P("worker2", M2, "smile", -0.3, { onBoard: true, hw: [g2] }), ...LEDGERS],
+      shovels: [{ a: add(g1, 0, 0.1, 0), b: add(M1, -0.55, 0.02 - hy(0.75) + hy(1.3), -0.3) }, { a: add(g2, 0, 0.1, 0), b: add(M2, 0.6, 0.02 - hy(0.8) + hy(1.4), -0.3) }],
+      grips: [g1, g2], cam, subjects: [["the miners", head(M1), 0.25], ["the hole", Bh(0, -30, 0), 10]] }; },
   // His farm sat on top of an old volcanic pipe,: the farm's ground cut open: the field on top, the pipe going down
   pipe: (s, f) => { const u = smooth(u01(s, f));
     return { light: "pipe", dof: 0, focus: Pp(0, -50, 0), shadowR: 260, people: [P("hud", Pp(4, 0, 6), "smile", 0, { extra: true })],
@@ -639,9 +646,13 @@ const SS: Record<string, (s: ShotDef, f: number) => St3> = {
     for (let i = 0; i < 12; i++) gems.push({ p: Rm(-0.22 + (i % 4) * 0.15, 0.835, 1.1 + Math.floor(i / 4) * 0.12), s: 0.022, spark: 0.9 });
     return room("dealers", cam, [P("oppen", O0, "sly", 0.4), P("dealer", D0, "smile", -0.4)], { gems, subjects: [["dealer 1", head(O0), 0.25], ["dealer 2", head(D0), 0.25]] }); },
   // cartel run from London, led by Ernest Oppenheimer of De Beers.: a London street: the cartel's head walking with his partner
-  london: (s, f) => { const tt = t(f - s.a), O0 = walkFlat("oppen", Cy(CITY.london + 8, 0, 0)[0], 0.15, -1.2, -1.0, tt, "smile"), D0 = walkFlat("dealer", Cy(CITY.london + 9.4, 0, 0)[0], 0.15, -1.9, -1.0, tt, "smile");
-    D0.side!.phase = (D0.side!.phase + 0.5) % 1;
-    return { light: "city", dof: 0.02, focus: head(O0.p), people: [O0, D0], cam: { pos: Cy(CITY.london + 6.5 - tt, 1.7, -9), look: Cy(CITY.london + 6.5 - tt, 2.5, 0), fov: 38, roll: 0.01 }, subjects: [["Oppenheimer", head(O0.p), 0.25]] }; },
+  // (contact review 2, fault 8: it was New York's brick street with a LONDON pill, and the OPPENHEIMER pill sat over a wall):
+  // London's own street (grey stone, a red telephone box, a red bus, a clock tower at the end); a tracking shot backing away
+  // in front of Oppenheimer, who walks toward the camera, alone under his pill (x 36 %); his partner a step behind, to the right
+  london: (s, f) => { const tt = t(f - s.a), L = CITY.london, ph = (tt * 0.62) % 1;
+    const O0 = P("oppen", Cy(L + 45 + tt, 0.15, -0.5), "sly", 0, { march: ph }), D0 = P("dealer", Cy(L + 43.4 + tt, 0.15, -3.4), "smile", 0.3, { march: (ph + 0.5) % 1 });
+    return { light: "city", dof: 0.02, focus: head(O0.p), people: [O0, D0], cam: { pos: Cy(L + 52 + tt, 1.45, -1.6), look: Cy(L + 12 + tt, -1.3, -1.9), fov: 38, roll: 0.008 },
+      subjects: [["Oppenheimer", head(O0.p), 0.25]] }; },
   // So the government tested the Arkansas field again.: a government truck pulling up on the road by the field, 1943
   govt: (s, f) => { const tt = t(f - s.a), k = smooth(u01(s, f) * 1.4), x = -30 + 12 * k, T0 = gF(x, ROAD.z);
     return farm("day", { pos: Fm(-14, 2.2, ROAD.z - 11), look: Fm(-20, 1.6, ROAD.z + 4), fov: 38, roll: 0.01 }, [P("bm2", gF(-12, ROAD.z + 3.4), "resolve", 0.3)], { props: [{ k: "truck", p: T0, yaw: 0 }], subjects: [["the truck", add(T0, 0, 1.4, 0), 1]] }); },
@@ -676,7 +687,9 @@ const SS: Record<string, (s: ShotDef, f: number) => St3> = {
   files: (s, f) => { const W0 = RP(0.5, 0.45), c0 = rcam(s, f, W0, [10, 2], 3.6, 34, 1.14), r = camRight(c0), cam: Cam = { ...c0, pos: add(c0.pos, -r[0] * 0.7, 0, -r[2] * 0.7), look: add(c0.look, -r[0] * 0.7, 0, -r[2] * 0.7) }, H = held(cam, W0, "memo", 0.9, 1.35);
     return room("archive", cam, [P("writer", W0, "smile", 0, { hw: H.hw })], { closeup: true, cards: [H.card], grips: H.grips, dof: 0.12, focus: H.card.p, subjects: [["the memo", H.card.p, 0.05]] }); },
   // an engineer named George Vitt told investigators that: 1942: the engineer talking, the investigator taking notes
-  vitt: (s, f) => { const V0 = RP(-0.55, 0.7), I0 = RP(0.6, 0.75), cam = pcam(s, f, RP(0, 0.7), [-6, 6]), H = held(cam, I0, "notebook", 1.05, 0.8);
+  // (contact review 2, fault 4: the pill sat on the investigator's head, between the two): Vitt steps forward, the investigator back,
+  // the aim raised so the crowns sit lower, and the pill slid over Vitt alone
+  vitt: (s, f) => { const V0 = RP(-0.5, 0.3), I0 = RP(0.8, 1.2), cam = orbit(s, f, RP(0, 0.7), [-6, 6], [4.5, 4.4], [2.2, 2.2], 36, 1.18), H = held(cam, I0, "notebook", 0.9, 0.8);
     return room("justice", cam, [P("vitt", V0, "talk", 0.4, { hw: [add(V0, 0.35, 1.2, -0.2)] }), P("inv", I0, "resolve", -0.4, { hw: H.hw })], { roomSign: undefined, cards: [H.card], grips: H.grips,
       subjects: [["Vitt", head(V0), 0.25], ["the investigator", head(I0), 0.25]] }); },
   // a worker ordered to destroy the mine's papers had: the plant's yard, years before: a worker with a bundle of the company's papers by a burning barrel
@@ -698,7 +711,8 @@ const SS: Record<string, (s: ShotDef, f: number) => St3> = {
     return farm("day", cam, [P("vitt", K, "smile", 0, { side: { phase: 0, mirror: true, stand: true, kneel: true, point: add(K, -0.6, 0.1, 0.35) } })],
       { noSigns: true, props: [{ k: "wheap", p: H0 }], gems, dof: 0.1, focus: add(K, -0.4, 0.1, 0.35), subjects: [["Vitt", add(K, 0, 0.95, 0), 0.25]] }); },
   // A Justice Department lawyer, Thomas Daly,: the lawyer in the department's office
-  daly: (s, f) => { const D0 = RP(-0.3, 0.7), cam = pcam(s, f, D0, [-10, -2]);
+  // (contact review 2, fault 5: the pill touched his head): the aim raised so he stands lower, a gap under the pill
+  daly: (s, f) => { const D0 = RP(-0.3, 0.7), cam = orbit(s, f, D0, [-10, -2], [4.5, 4.4], [2.2, 2.2], 36, 1.2);
     return room("justice", cam, [P("daly", D0, "resolve", 0.1)], { roomSign: undefined, subjects: [["Daly", head(D0), 0.25]] }); },
   // wrote that the evidence indicated a secret sabotage deal with Oppenheimer.: closer: he reads his memo through, troubled
   memo: (s, f) => { const D0 = RP(-0.3, 0.7), cam = orbit(s, f, D0, [16, 6], [3.0, 2.5], [1.5, 1.5], 34, 1.25), H = held(cam, D0, "memo", 1.08);
@@ -773,7 +787,7 @@ const SS: Record<string, (s: ShotDef, f: number) => St3> = {
   // the ring in it (contact review 1, fault 20: the pill sat on her hair, and the ring lay low in the caption band): framed
   // waist-up like the gem close-ups, her crown well under the pill, the box in both hands above the captions
   ring: (s, f) => { const C0 = Bl(0.2, 0, 2.4), G = gemUp(s, f, C0, [-8, 4], 0.19, true, 1, 1.28, 1.0), rb = add(G.at, 0, -0.06, 0);
-    return { light: "ball", dof: 0.14, focus: G.at, closeup: true, people: [P("clinton", C0, "smile", 0, { hw: G.hw }), P("guest1", Bl(2.8, 0, 6), "smile", 0, { extra: true }), P("guest2", Bl(-3.4, 0, 7), "smile", 0, { extra: true })],
+    return { light: "ball", dof: 0.14, focus: G.at, closeup: true, people: [P("clinton", C0, "smile", 0, { hw: G.hw }), P("guest1", Bl(2.8, 0, 6), "smile", 0, { extra: true }), P("guest2", Bl(-2.2, 0, 7), "smile", 0, { extra: true })],
       props: [{ k: "ringbox", p: rb, s: 2.6 }, { k: "ring", p: add(rb, 0, 0.11, 0), s: 3.2 }], grips: G.grips,
       glows: BALLGLOW(), cam: G.cam, key: Bl(0, 6, 0), subjects: [["the woman", head(C0), 0.25], ["the ring", add(rb, 0, 0.11, 0), 0.04]] }; },
   // her husband's inaugural ball.: the ballroom wide: couples, chandeliers, red drapes
@@ -840,7 +854,7 @@ const SS: Record<string, (s: ShotDef, f: number) => St3> = {
     return farm("today", cam, [P("geo90", G0, "weary", 0.4, { hw: [H.a] }), P("crew2", C0, "sad", -0.4, { hw: [H.b] })], { noPark: true, cards: [H.card], grips: [H.a, H.b], props: [{ k: "tplant", p: T0 }],
       subjects: [["geologist", head(G0), 0.25], ["the ledger", H.card.p, 0.05]] }); },
   // Soon after, Arkansas banned commercial mining tests at the: a hearing room: officials at their tables, one holding up the order
-  banned: (s, f) => { const L1 = RP(-1.4, 2.4), L2 = RP(0, 2.5), L3p = RP(1.4, 2.4), cam = rcam(s, f, RP(0, 1.8), [-6, 6], 5.0, 36, 1.35), H = held(cam, L2, "letter", 1.12);
+  banned: (s, f) => { const L1 = RP(-1.4, 2.4), L2 = RP(0, 2.5), L3p = RP(1.4, 2.4), cam = rcam(s, f, RP(0, 1.8), [-6, 6], 5.0, 36, 1.35), H = held(cam, L2, "letter", 0.91); // below his chin (contact review 2, fault 7)
     return room("hearing", cam, [P("law1", L1, "firm", 0.2), P("law2", L2, "firm", 0, { hw: H.hw }), P("law3", L3p, "firm", -0.2)], { cards: [H.card], grips: H.grips, subjects: [["official", head(L2), 0.25]] }); },
   // park for 20 years,: today's field with its park sign and diggers, from the road
   twenty: (s, f) => { const u = smooth(u01(s, f)), ppl = CROWD.slice(0, 4).map(([w, x, z]) => P(w, gF(x, z), "smile", 0, { extra: true }));
@@ -922,7 +936,8 @@ export const ITEMS = (): Item[] => ([
   stamp("1905", "1905", W(4, "1905,"), "rough", DARK, -3, 120),
   pill("hud", "JOHN WESLEY HUDDLESTON", "farmer", W(4, "john"), "farmer", 58),
   stamp("243", "243 ACRES", W(4, "243"), "buy05", GREEN, 3),
-  pill("pike", "PIKE COUNTY, ARKANSAS", undefined, W(4, "pike"), "murf", 54),
+  // (contact review 2, fault 1: the $2,000 stamp landed on this pill): the pill ends where the stamp starts
+  { ...pill("pike", "PIKE COUNTY, ARKANSAS", undefined, W(4, "pike"), "murf", 54), f1: Math.min(W(4, "$2,000."), B("murf") - 40) },
   stamp("2000", "$2,000", W(4, "$2,000."), "murf", GREEN, -3, 120),
   stamp("1906", "AUGUST 1906", W(6, "august"), "hot", DARK, -3),
   pill("fiery", "\"A FIERY EYE\"", undefined, W(7, "fiery"), "fiery", 62),
@@ -963,12 +978,13 @@ export const ITEMS = (): Item[] => ([
   stamp("1932", "1932", W(29, "1932,"), "stopped", DARK, -3, 120),
   // (contact review 1, fault 12: the chapter tag "6 THE INVESTIGATION" covered the stamp's corner): right of the tag
   { ...stamp("ww2", "WORLD WAR 2", W(30, "world"), "war", DARK, 3), x: 60, solid: true },
-  { ...pill("london", "LONDON", undefined, W(31, "london,"), "london"), f1: W(31, "ernest") },
-  pill("oppen", "ERNEST OPPENHEIMER", "De Beers", W(31, "ernest"), "london"),
+  // (contact review 2, fault 8): LONDON over the sky right of the clock tower; OPPENHEIMER over him alone (he walks at x ~36 %)
+  { ...pill("london", "LONDON", undefined, W(31, "london,"), "london"), f1: W(31, "ernest"), x: 72 },
+  { ...pill("oppen", "ERNEST OPPENHEIMER", "De Beers", W(31, "ernest"), "london"), x: 36 },
   stamp("4344", "1943-1944", W(32, "1943"), "bureau", DARK, -3),
   stamp("32", "32 DIAMONDS", W(32, "32"), "found32", GREEN, 3),
   { ...pill("jdfiles", "JUSTICE DEPARTMENT FILES", "a writer's account", W(34, "justice"), "files", 54), x: 28, subSize: 48 },
-  pill("vitt", "GEORGE VITT", "engineer", W(34, "george"), "vitt"),
+  { ...pill("vitt", "GEORGE VITT", "engineer", W(34, "george"), "vitt"), x: 60.5 },
   stamp("1942", "1942", W(34, "1942,"), "writer", DARK, 3, 120),
   // (contact review 1, fault 15: Vitt's claims were acted out as plain events): each acted shot carries the attribution, one
   // item per shot (a label ends with its shot), right of the action
@@ -983,11 +999,14 @@ export const ITEMS = (): Item[] => ([
   { ...stamp("1977", "1977", W(44, "1977,"), "v77", DARK, -3, 120), x: 72 },
   pill("425", "4.25 CARATS", "canary yellow", W(44, "4.25-carat"), "canary", 66),
   // (contact review 1, fault 20: the 1993 line was too small to read on a phone): the sub line at 58 px
-  { ...pill("hrc", "HILLARY CLINTON", "1993", W(44, "hillary"), "ring"), subSize: 58 },
+  // (contact review 2, fault 3: the pill was caught mid pop-in, tiny): solid, full size from its first frame
+  { ...pill("hrc", "HILLARY CLINTON", "1993", W(44, "hillary"), "ring"), subSize: 58, solid: true },
   pill("ball", "INAUGURAL BALL", undefined, W(44, "inaugural"), "ball"),
-  stamp("1990", "1990", W(45, "1990,"), "strawn", DARK, 3, 120),
+  // (contact review 2, fault 6: the stamp met her head): right of her, over the sky, opaque from its first frame
+  { ...stamp("1990", "1990", W(45, "1990,"), "strawn", DARK, 3, 120), x: 66, solid: true },
   pill("strawn", "SHIRLEY STRAWN", undefined, W(45, "shirley"), "found90"),
-  stamp("2015", "2015", W(46, "2015,"), "oskarson", DARK, -3, 120),
+  // (contact review 2, fault 2: the 2015 stamp was still up under her name pill): gone when the pill starts
+  { ...stamp("2015", "2015", W(46, "2015,"), "oskarson", DARK, -3, 120), f1: Math.min(W(46, "bobbie"), B("oskarson") - 40) },
   pill("osk", "BOBBIE OSKARSON", "from Colorado", W(46, "bobbie"), "oskarson"),
   pill("852", "8.52 CARATS", undefined, W(46, "8.52-carat"), "carat852", 70),
   pill("esp", "ESPERANZA", undefined, W(47, "esperanza."), "esperanza", 70),

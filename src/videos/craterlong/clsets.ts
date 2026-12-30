@@ -16,6 +16,7 @@ import { brick } from "../bridge/paint";
 import { bushGeo } from "../bridge/scenery";
 import { Truck } from "../buses/vehicles";
 import { daySkyTex, signTex, rep } from "../crater/cpaint";
+import { ctex } from "../bridge/paint";
 import { facadeTex, pipeTex, stoneTex, crackTex } from "./clpaint";
 import { SET, CITY, KERB, CUT, pipeR, PHOUSE, HOLE, HALL, BALL } from "./clplace";
 
@@ -35,7 +36,8 @@ export function buildCity(): CitySet {
   const road = M("clAsphalt", "#4a4846"), walk = M("clWalk", "#a8a49a"), kerb = M("clKerb", "#8a867e");
   b.add(B(ox - 300, -0.1, oz - 400, ox + 2000, 0, oz + 400), M("clCityGround", "#6a6a60"));
   const lamps = new Batch(); // the lamp posts cast no shadow (contact review 1, fault 16: it lay on the walls as a see-through ghost)
-  const fronts: [number, string, string, string, number][] = [[CITY.ny, "ny", "#8a5a46", "#3a4656", 22], [CITY.fifth, "fifth", "#c8bca4", "#3e4a58", 30], [CITY.london, "london", "#9a6a52", "#34404e", 18]];
+  // (London is its own street below: contact review 2, fault 8: it was New York's brick street with a LONDON pill)
+  const fronts: [number, string, string, string, number][] = [[CITY.ny, "ny", "#8a5a46", "#3a4656", 22], [CITY.fifth, "fifth", "#c8bca4", "#3e4a58", 30]];
   for (const [cx, key, wall, win, hgt] of fronts) {
     const x0 = ox + cx;
     b.add(B(x0 - 70, 0, oz - 26, x0 + 70, 0.01, oz + KERB - 3), road); b.add(B(x0 - 70, 0, oz + KERB - 3, x0 + 70, 0.16, oz + KERB), kerb); b.add(B(x0 - 70, 0, oz + KERB, x0 + 70, 0.15, oz), walk);
@@ -65,9 +67,71 @@ export function buildCity(): CitySet {
       b.add(new THREE.SphereGeometry(10.5, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2).translate(x0, 26, oz + 16), st); b.add(cyl(1.4, 1.8, 5, 12).translate(x0, 38, oz + 16), st); }
     for (let k = 0; k < 8; k++) { const tx = x0 + (k < 4 ? -70 + k * 10 : 40 + (k - 4) * 10), g = bushGeo(3.2, k + 11, 7); g.translate(tx, 6, oz - 40 + 6 * rr(k)); b.add(g, M("clTree", "#4e7034")); b.add(cyl(0.35, 0.45, 5, 8).translate(tx, 2.5, oz - 40 + 6 * rr(k)), M("clBark", "#5a4632")); }
   }
+  buildLondon(b, lamps, road, walk, kerb);
   b.build(G, true); lamps.build(G, false); noInk(G);
   const s = sky([ox + 800, 0, oz]); G.add(s);
   return { group: G, sky: s };
+}
+
+/** London's street (only at CITY.london; New York and Fifth Avenue are untouched): grey stone fronts on both sides of a long
+ *  street, black lamp posts, a red telephone box against the near wall, a red double-decker bus parked in the road, and a clock
+ *  tower (Big Ben style) closing the far end against the sky. No words anywhere (contact review 2, fault 8). */
+export const LONDON = { box: [35, -0.75] as [number, number], bus: [12, -19.5] as [number, number], tower: [-245, -15.8] as [number, number], x0: -230, x1: 80 };
+const clockTex = () => ctex("clClockFace", 256, 256, (g) => {
+  g.fillStyle = "#c8a85a"; g.fillRect(0, 0, 256, 256); g.fillStyle = "#f4f0e2"; g.beginPath(); g.arc(128, 128, 112, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = "#2a2420"; g.lineWidth = 8; g.stroke();
+  for (let k = 0; k < 12; k++) { const a = (k / 12) * Math.PI * 2; g.lineWidth = k % 3 ? 5 : 10; g.beginPath(); g.moveTo(128 + 92 * Math.sin(a), 128 - 92 * Math.cos(a)); g.lineTo(128 + 106 * Math.sin(a), 128 - 106 * Math.cos(a)); g.stroke(); }
+  g.lineCap = "round"; g.lineWidth = 12; g.beginPath(); g.moveTo(128, 128); g.lineTo(128 + 50 * Math.sin(2.0), 128 - 50 * Math.cos(2.0)); g.stroke();
+  g.lineWidth = 8; g.beginPath(); g.moveTo(128, 128); g.lineTo(128 + 84 * Math.sin(-0.5), 128 - 84 * Math.cos(-0.5)); g.stroke();
+  g.fillStyle = "#2a2420"; g.beginPath(); g.arc(128, 128, 9, 0, Math.PI * 2); g.fill(); });
+function buildLondon(b: Batch, lamps: Batch, road: THREE.Material, walk: THREE.Material, kerb: THREE.Material) {
+  const [ox, , oz] = SET.city, L = ox + CITY.london, xa0 = L + LONDON.x0, xa1 = L + LONDON.x1;
+  b.add(B(xa0 - 40, 0, oz - 26, xa1, 0.01, oz + KERB - 3), road); b.add(B(xa0 - 40, 0, oz + KERB - 3, xa1, 0.16, oz + KERB), kerb); b.add(B(xa0 - 40, 0, oz + KERB, xa1, 0.15, oz), walk);
+  b.add(B(xa0 - 40, 0, oz - 30, xa1, 0.15, oz - 26), walk);
+  // white lane dashes down the middle
+  for (let x = xa0 - 30; x < xa1; x += 9) b.add(B(x, 0.01, oz - 15.9, x + 4, 0.025, oz - 15.7), M("clLaneW", "#e8e4d8"));
+  // grey and pale stone fronts on both sides, each exactly as wide as its spacing (fault 16)
+  const stones = ["#b4b2aa", "#a4a49e", "#c2bfb4", "#9a9a94", "#bab6aa", "#aaa8a0"], n = Math.round((xa1 - xa0) / 14.5);
+  for (const side of [1, -1]) for (let i = 0; i < n; i++) { const w = 14.5, hh = 15 * (0.8 + 0.45 * rr(i * 7 + (side > 0 ? 3 : 11))), xa = xa0 + i * w, k = (i + (side > 0 ? 0 : 3)) % 6;
+    const z0 = side > 0 ? oz : oz - 46, z1 = side > 0 ? oz + 16 : oz - 30;
+    const tex = rep(facadeTex("lstone" + k, stones[k], "#2e3a48", "#ecebe4"), w / 9, hh / 9);
+    b.add(B(xa, 0, z0, xa + w, hh, z1), lam("clFacL" + k + "_" + Math.round(hh), () => ({ map: tex })));
+    b.add(B(xa, hh, z0 - (side > 0 ? 0.6 : 0), xa + w, hh + 0.8, z1 + (side > 0 ? 0 : 0.6)), M("clCorniceL", "#d8d6ce"));
+    // (no door right behind where Oppenheimer walks: a dark slab behind his dark suit)
+    const dz = side > 0 ? z0 - 0.05 : z1; if (side < 0 || xa + 8.5 < L + 28 || xa + 8.5 > L + 58) b.add(B(xa + 8.5, 0, dz, xa + 10.3, 2.7, dz + 0.05), M("clDoorL", "#1e2a24")); }
+  // black lamp posts along both kerbs, well behind where people walk
+  for (let i = 0; i < 12; i++) { const lx = xa0 + 10 + i * 20; for (const lz of [oz + KERB + 0.4, oz - 26.4]) {
+    lamps.add(cyl(0.08, 0.1, 4.6, 8).translate(lx, 2.3, lz), M("clPostL", "#1e2220")); lamps.add(new THREE.SphereGeometry(0.28, 10, 8).translate(lx, 4.8, lz), M("clLampG", "#f2ecd0")); } }
+  // a red telephone box against the near wall: red frame, glazed sides in small panes, a domed roof
+  { const red = M("clPhoneR", "#c41e1a"), gl = M("clPhoneG", "#2a3440"), [bx, bz] = LONDON.box, x = L + bx, z = oz + bz;
+    b.add(B(x - 0.5, 0.15, z - 0.5, x + 0.5, 2.55, z + 0.5), red);
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 3; c++) { const y0 = 0.75 + r * 0.24, x0 = x - 0.36 + c * 0.25;
+      b.add(B(x0, y0, z - 0.52, x0 + 0.2, y0 + 0.19, z - 0.5), gl); b.add(B(x + 0.5, y0, z - 0.36 + c * 0.25, x + 0.52, y0 + 0.19, z - 0.16 + c * 0.25), gl); b.add(B(x - 0.52, y0, z - 0.36 + c * 0.25, x - 0.5, y0 + 0.19, z - 0.16 + c * 0.25), gl); }
+    b.add(B(x - 0.56, 2.55, z - 0.56, x + 0.56, 2.7, z + 0.56), red);
+    b.add(cyl(0.55, 0.55, 0.3, 16).rotateZ(Math.PI / 2).scale(1, 0.6, 1).translate(x, 2.72, z), red); }
+  // a red double-decker bus parked in the road (side to the street, nose toward +x): red body, two bands of dark windows, a
+  // cream stripe between the decks, black wheels
+  { const red = M("clBusR", "#c42a22"), win = M("clBusW", "#2c3642"), cr = M("clBusC", "#efe6cc"), tyre = M("clBusT", "#1c1c1c"), [bx, bz] = LONDON.bus, x = L + bx, z = oz + bz;
+    b.add(B(x - 5.5, 0.45, z - 1.25, x + 5.5, 4.4, z + 1.25), red);
+    b.add(B(x - 5.52, 2.25, z - 1.27, x + 5.52, 2.45, z + 1.27), cr);
+    for (const [y0, y1] of [[1.35, 2.1], [2.75, 3.75]]) { b.add(B(x - 5.1, y0, z - 1.27, x + 4.6, y1, z + 1.27), win); b.add(B(x + 5.5, y0, z - 1.0, x + 5.52, y1, z + 1.0), win);
+      for (let k = 0; k < 7; k++) b.add(B(x - 4.6 + k * 1.4, y0, z - 1.29, x - 4.45 + k * 1.4, y1, z + 1.29), red); }
+    for (const wx of [-3.6, 3.4]) for (const sz of [-1, 1]) b.add(cyl(0.5, 0.5, 0.3, 16).rotateX(Math.PI / 2).translate(x + wx, 0.5, z + sz * 1.15), tyre); }
+  // the clock tower closing the street's far end: a pale stone shaft, a clock face on each side under a dark belfry and a spire
+  { const st = M("clTowerS", "#cdbb8a"), st2 = M("clTowerS2", "#b8a476"), dk = M("clTowerD", "#4a4a3e"), [tx, tz] = LONDON.tower, x = L + tx, z = oz + tz;
+    const T = new THREE.Matrix4().makeTranslation(x, 0, z).multiply(new THREE.Matrix4().makeScale(0.82, 0.82, 0.82)).multiply(new THREE.Matrix4().makeTranslation(-x, 0, -z));
+    const face = lam("clClock", () => ({ map: clockTex(), emissive: new THREE.Color("#404040"), emissiveMap: clockTex() }));
+    b.add(B(x - 8, 0, z - 8, x + 8, 52, z + 8), st, T);
+    for (let k = 0; k < 9; k++) for (const sx of [-1, 1]) b.add(B(x + sx * (8 - 0.1) - 0.4, 0, z - 8 + k * 2, x + sx * (8 + 0.3), 52, z - 7.4 + k * 2), st2, T);
+    b.add(B(x - 9, 52, z - 9, x + 9, 68, z + 9), st, T);
+    for (const [nx, nz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const cg = new THREE.CircleGeometry(6.2, 40); cg.rotateY(Math.atan2(nx, nz)); cg.translate(x + nx * 9.05, 60, z + nz * 9.05); b.add(cg, face, T); }
+    b.add(B(x - 8.4, 68, z - 8.4, x + 8.4, 77, z + 8.4), dk, T);
+    for (let k = 0; k < 5; k++) for (const sx of [-1, 1]) { b.add(B(x - 7 + k * 3.2, 69, z + sx * 8.42 - 0.02, x - 5.6 + k * 3.2, 76, z + sx * 8.42 + 0.02), st2, T); b.add(B(x + sx * 8.42 - 0.02, 69, z - 7 + k * 3.2, x + sx * 8.42 + 0.02, 76, z - 5.6 + k * 3.2), st2, T); }
+    b.add(new THREE.ConeGeometry(11.5, 22, 4).rotateY(Math.PI / 4).translate(x, 88, z), dk, T);
+    b.add(cyl(0.3, 0.5, 6, 8).translate(x, 102, z), st2, T);
+    // low stone buildings either side of the tower, so the street's end is a square, not bare ground
+    for (const sz of [-1, 1]) b.add(B(x - 30, 0, z + sz * 14, x + 14, 18, z + sz * 40), lam("clFacLt", () => ({ map: rep(facadeTex("lstone2", stones[2], "#2e3a48", "#ecebe4"), 50 / 9, 18 / 9) })));
+    b.add(B(x - 60, 0, z - 60, x - 12, 24, z + 60), lam("clFacLb", () => ({ map: rep(facadeTex("lstone4", stones[4], "#2e3a48", "#ecebe4"), 120 / 9, 24 / 9) }))); }
 }
 
 // =====================================================================================================================
