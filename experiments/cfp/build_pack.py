@@ -51,6 +51,11 @@ if os.path.isfile(os.path.join(folder, "virus.json")):       # the virus town: i
     import virus
     virus.write_pack(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "champs.json")):      # every champion until 2100: its questions are printed by champs.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import champs
+    champs.write_pack(folder)
+    sys.exit(0)
 if os.path.isfile(os.path.join(folder, "crime.json")):       # twenty years to end crime: the rules are printed by crime.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import crime
