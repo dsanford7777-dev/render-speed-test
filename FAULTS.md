@@ -24,6 +24,8 @@ Do these on the shot plan, before any still:
    - Signs and faces stay out of all three. Every sign is either whole or wholly out of frame.
 8. **Close groups are restaged.** A close shot of a group is one row with gaps, edges cleared by 8 %, nobody directly behind anybody.
 9. **Faces fit the line.** No grin or laugh over a death, a loss or a failure. For worry use `nervous`; `set` reads as angry, and `smile` on a problem reads wrong. A named person's figure is never reused as an extra.
+10. **Readable, not just present** (Crater reviews 1-3). A person counts for check 2 only at 12 %+ of frame height with the face above the captions. Labels near heads are `solid`, a gap above the crown, one label at a time at the top. Name-pill second lines at least 58 px.
+11. **Check first, middle and last frames, and re-measure last round's near-misses** (Crater review 3). Walks end in posts, pills settle onto heads, and "close" notes become faults next round. No post, plant leg or prop edge may cross a head on any of the three frames.
 
 ## Log
 
