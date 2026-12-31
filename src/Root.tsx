@@ -103,6 +103,8 @@ import { Ideology, IDEOLOGY_FRAMES } from "./videos/ideology/Ideology";
 import { IdeologyLooks, SHEET_FRAMES } from "./videos/ideology/Sheet";
 import { EndCrime, END_CRIME_FRAMES } from "./videos/endcrime/EndCrime";
 import { EndCrimeLooks, EC_SHEET_FRAMES } from "./videos/endcrime/Sheet";
+import { Movies, MOVIES_FRAMES } from "./videos/movies/Movies";
+import { MoviesLooks, MV_SHEET_FRAMES } from "./videos/movies/Sheet";
 import { BracketLong, BRACKETLONG_FRAMES } from "./videos/bracketlong/BracketLong";
 import { EasyWins, EASYWINS_FRAMES } from "./videos/easywins/EasyWins";
 import { UscIn, USCIN_FRAMES } from "./videos/uscin/UscIn";
@@ -128,6 +130,7 @@ import { MascotNfl, MASCOTNFL_FRAMES } from "./videos/mascotnfl/MascotNfl";
 import { Dominant, DOMINANT_FRAMES } from "./videos/dominant/Dominant";
 import { SecLong, SECLONG_FRAMES } from "./videos/seclong/SecLong";
 import { BamaLong, BAMALONG_FRAMES } from "./videos/bamalong/BamaLong";
+import { UndefLong, UNDEFLONG_FRAMES } from "./videos/undeflong/UndefLong";
 import { BomberLong, BomberThumb, BOMBERLONG_FRAMES } from "./videos/bomberlong/BomberLong";
 import { Dutchman, DUTCHMAN_FRAMES } from "./videos/dutchman/Dutchman";
 import { DutchmanLong, DutchmanThumb, DUTCHMANLONG_FRAMES } from "./videos/dutchmanlong/DutchmanLong";
@@ -285,6 +288,8 @@ const IdeologyLooksPadded = padded(IdeologyLooks);
 const IdeologyPadded = padded(Ideology);
 const EndCrimePadded = padded(EndCrime);
 const EndCrimeLooksPadded = padded(EndCrimeLooks);
+const MoviesPadded = padded(Movies);
+const MoviesLooksPadded = padded(MoviesLooks);
 const EasyWinsPadded = padded(EasyWins);
 const UscInPadded = padded(UscIn);
 const BamaInPadded = padded(BamaIn);
@@ -309,6 +314,7 @@ const MascotNflPadded = padded(MascotNfl);
 const DominantPadded = padded(Dominant);
 const SecLongPadded = padded(SecLong);
 const BamaLongPadded = padded(BamaLong);
+const UndefLongPadded = padded(UndefLong);
 const BomberLongPadded = padded(BomberLong);
 const BomberThumbPadded = padded(BomberThumb);
 const DutchmanPadded = padded(Dutchman);
@@ -553,6 +559,9 @@ export const Root: React.FC = () => (<>
   <Composition id="EndCrime" component={EndCrime} durationInFrames={END_CRIME_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="EndCrimePadded" component={EndCrimePadded} durationInFrames={END_CRIME_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="EndCrimeLooksPadded" component={EndCrimeLooksPadded} durationInFrames={EC_SHEET_FRAMES + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="Movies" component={Movies} durationInFrames={MOVIES_FRAMES} fps={30} width={1920} height={1080} />
+  <Composition id="MoviesPadded" component={MoviesPadded} durationInFrames={MOVIES_FRAMES + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="MoviesLooksPadded" component={MoviesLooksPadded} durationInFrames={MV_SHEET_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="BracketLong" component={BracketLong} durationInFrames={BRACKETLONG_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="BracketLongPadded" component={BracketLongPadded} durationInFrames={BRACKETLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="EasyWins" component={EasyWins} durationInFrames={EASYWINS_FRAMES} fps={30} width={1080} height={1920} />
@@ -604,7 +613,9 @@ export const Root: React.FC = () => (<>
   <Composition id="Bomber" component={Bomber} durationInFrames={BOMBER_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="BomberPadded" component={BomberPadded} durationInFrames={BOMBER_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="BamaLong" component={BamaLong} durationInFrames={BAMALONG_FRAMES} fps={30} width={1920} height={1080} />
+  <Composition id="UndefLong" component={UndefLong} durationInFrames={UNDEFLONG_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="BamaLongPadded" component={BamaLongPadded} durationInFrames={BAMALONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="UndefLongPadded" component={UndefLongPadded} durationInFrames={UNDEFLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="BomberLong" component={BomberLong} durationInFrames={BOMBERLONG_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="BomberLongPadded" component={BomberLongPadded} durationInFrames={BOMBERLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="BomberThumb" component={BomberThumb} durationInFrames={10} fps={30} width={1920} height={1080} />

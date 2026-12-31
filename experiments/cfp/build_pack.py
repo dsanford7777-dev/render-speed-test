@@ -51,6 +51,11 @@ if os.path.isfile(os.path.join(folder, "virus.json")):       # the virus town: i
     import virus
     virus.write_pack(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "game.json")):        # grading a real game: its questions are printed by gamegrade.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import gamegrade
+    gamegrade.write_pack(folder)
+    sys.exit(0)
 if os.path.isfile(os.path.join(folder, "champs.json")):      # every champion until 2100: its questions are printed by champs.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import champs

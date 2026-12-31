@@ -48,6 +48,10 @@ const T: Record<string, Outfit> = {
   "grok:p2": B({ jacket: "#26262e", pants: "#1b1b22", boots: "#14141a", buttons: "#ff7a2a", tie: "#ff7a2a", shirt: "#dfe6f2", belt: "#14141a", hat: "visor", cap: "#1b1b22", band: "#ff7a2a", hatLevel: true, browUnderBrim: true, skin: "#7c5034", hair: "#1a1414", moustache: "#1a1414" }),
   "gemini:p1": B({ jacket: "#2a4aa0", pants: "#20397c", boots: "#14141a", buttons: "#f0c83c", collar: "#f0c83c", belt: "#14141a", hat: "visor", cap: "#20397c", band: "#f0c83c", hatLevel: true, browUnderBrim: true, skin: "#f0d2b0", hair: "#8a5a34" }),
   "gemini:p2": B({ jacket: "#2a4aa0", pants: "#20397c", boots: "#14141a", buttons: "#f0c83c", tie: "#f0c83c", shirt: "#dfe6f2", belt: "#14141a", hat: "visor", cap: "#20397c", band: "#f0c83c", hatLevel: true, browUnderBrim: true, skin: "#7c5034", hair: "#1a1414", moustache: "#1a1414" }),
+  // ordinary people with no AI's hat or colours (the movies episode): a clerk, a young person, an officer in plain navy
+  "folk:1": B({ jacket: "#8f7bb0", shirt: "#ffffff", tie: "#5a4a78", pants: "#4a4a58", boots: "#2a2420", hat: "hair", hairTop: 0.3, noParting: true, browY: 17, hair: "#6a4a2c", skin: "#f0d2b0" }),
+  "folk:2": B({ jacket: "#9a9aa4", pants: "#5a5a66", boots: "#2a2420", hat: "hair", hairTop: 0.3, noParting: true, browY: 17, hair: "#c9a050", skin: "#e2b48c" }),
+  "folk:3": B({ jacket: "#3f5a86", pants: "#2c4066", boots: "#1a1a22", buttons: "#d8dce4", tie: "#d8dce4", shirt: "#dfe6f2", belt: "#1a1a22", hat: "visor", cap: "#2c4066", band: "#d8dce4", hatLevel: true, browUnderBrim: true, skin: "#f0d2b0", hair: "#8a5a34" }),
 };
 const seeds: Record<AI, number> = { claude: 951, gpt: 961, grok: 971, gemini: 981 };
 /** "claude" = the mayor; "claude:1".."claude:3" = people of the city; "claude:p1", "claude:p2" = its police */
