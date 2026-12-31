@@ -241,7 +241,9 @@ const NAME: Record<AI, string> = { claude: "CLAUDE HAIKU 5.5", gpt: "GPT-6.1 TER
 const RED = "#d2262a", GRN = "#1f8a4c", BLK = "#22222a";
 const tag = (t: AI, a: string, b = a): Item => ({ key: `t-${a}`, kind: "tag", text: NAME[t], f0: sh(a).a, f1: sh(b).b, y: 7, bg: AI_COL[t] });
 const pill = (g: string, text: string, sub: string, f0: number, size = 90, x = 74): Item => ({ key: `p-${g}`, kind: "pill", text, sub, f0, f1: sh(g).b, y: 19, x, size });
-const stamp = (g: string, text: string, f0: number, bg = RED, size = 110): Item => ({ key: `s-${g}`, kind: "stamp", text, f0, f1: sh(g).b, y: 13, x: 50, rot: -3, bg, fg: "#ffffff", size });
+/** shots with a model-name tag at the top left: their stamp sits right of it */
+const TAGGED = ["d1B", "d2B", "d3B", "d4C"];
+const stamp = (g: string, text: string, f0: number, bg = RED, size = 110): Item => ({ key: `s-${g}`, kind: "stamp", text, f0, f1: sh(g).b, y: 13, x: TAGGED.includes(g) ? 64 : 50, rot: -3, bg, fg: "#ffffff", size });
 export const ITEMS = (): Item[] => ([
   stamp("hookW", "WINNER: GROK", W(0, "won"), BLK), stamp("payC", "$100,000 LIMIT", W(1, "barely"), BLK), stamp("honB", "NOT BUILDING PLANS", W(2, "engineer"), RED, 100),
   { key: "c-gpt", kind: "tag", text: "GPT-6.1 TERRA", f0: sh("g0").a, f1: sh("g0").b, y: 7, bg: AI_COL.gpt }, pill("fam", "THE BENNETTS", "two adults, 44 and 43", W(3, "mark"), 70, 50),
@@ -250,7 +252,7 @@ export const ITEMS = (): Item[] => ([
   tag("gpt", "d1", "d1B"), tag("claude", "d2", "d2C"), tag("grok", "d3", "d3B"), tag("gemini", "d4", "d4C"), tag("gemini", "d5"),
   stamp("d1B", "$87,659", W(17, "87700"), AI_COL.gpt), stamp("d2B", "$93,033", W(18, "93000"), AI_COL.claude), stamp("d3B", "$372 A YEAR", W(19, "lowest"), AI_COL.grok, 100), stamp("d4C", "REJECTED TWICE", W(20, "sent"), RED, 100), stamp("d5C", "701 OWNER HOURS", W(21, "700"), AI_COL.gemini, 90),
   stamp("t1C", "HOTTEST INSIDE: 79°F", W(22, "80"), GRN, 90), stamp("t2B", "INSIDE: 61.6°F", W(23, "62"), "#1f56b8", 100), stamp("t3C", "NO POWER NEEDED", W(24, "lit"), GRN, 90),
-  stamp("a2B", "$7,680 OF PANELS", W(26, "price"), RED, 90), stamp("f1B", "NO MORE SOLAR", W(27, "pulls"), AI_COL.grok, 100), stamp("f2C", "18,000 BTU", W(28, "bigger"), AI_COL.gemini, 110), stamp("f4B", "NO SHELTER", W(30, "down"), RED),
+  stamp("a2B", "$7,680 OF PANELS", W(26, "price"), RED, 90), stamp("f1B", "NO MORE SOLAR", W(27, "pulls"), AI_COL.grok, 100), stamp("f2C", "18,000 BTU", W(28, "bigger"), AI_COL.gemini, 110), stamp("f4B", "NO SHELTER", W(30, "down", 2), RED),
   stamp("s2", "65.7", W(34, "66"), GRN, 160), stamp("s2C", "$94,484", W(34, "94484"), GRN), stamp("l2B", "DISQUALIFIED", W(36, "disqualified"), RED),
   stamp("c1C", "200 HOURS", W(37, "200"), RED), stamp("y2", "SAVES $13,900", W(40, "saves"), GRN, 100), stamp("y3B", "$199,497", W(41, "199000"), AI_COL.gpt), stamp("y4", "+$12,100", W(42, "12000"), RED),
   stamp("v0C", "SECRET VOTE", W(43, "names"), BLK, 100), stamp("v4", "PICKS CLAUDE'S", W(47, "claude's"), AI_COL.gemini, 100), stamp("v5", "4 OUT OF 4", W(48, "accept"), GRN, 130),
