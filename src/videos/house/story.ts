@@ -67,19 +67,19 @@ const C: Cut[] = [
   one("jobD", w(11, "the"), (s, f) => LEAD("boss", "con", s, f, pg("job", "PROS ONLY", ["FOUNDATION", "MAIN WIRING", "PIPES", "ROOF"], [W(11, "foundation"), W(11, "wiring"), W(11, "pipes"), W(11, "roof")])(f), "set")),
   // 12 the menu of walls
   one("men", A(12), (s, f) => MENU(s, f, 0, 0.8, [["claude", 0.5, "neutral"]])),
-  one("menB", w(12, "shipping"), (s, f) => MENU(s, f, 2, 3.4, [["gpt", 2.5, "neutral"], ["gemini", 3.5, "smile"]])),
-  one("menC", w(12, "mud"), (s, f) => MENU(s, f, 4.2, 5.9, [["gemini", 3.5, "smile"], ["grok", 4.5, "grin"], ["claude", 5.5, "smile"]])),
+  one("menB", w(12, "shipping"), (s, f) => MENU(s, f, 2, 3.4, [["gpt", 2.35, "neutral"], ["gemini", 2.65, "smile"]])),
+  one("menC", w(12, "mud"), (s, f) => MENU(s, f, 4.2, 5.7, [["grok", 4.38, "grin"], ["claude", 4.66, "smile"]])),
   // 13 how it is judged
   one("sco", A(13), (s, f) => LINE(["claude", "gpt", "grok", "gemini"], null, s, f, "set", -1, -1, { props: [{ p: "menu", x: 0, z: 22 }] })),
   one("scoB", w(13, "a"), (s, f) => HERO("claude1", s, f, [["claude", "neutral"]], -1, { light: "storm" })),
   one("scoC", w(13, "and"), (s, f) => BOARDS(["gemini", "grok"], s, f, bars("sco", "THE SCORE, OUT OF 100", [["COST", "20", 1, "#3f7a4c"], ["UPKEEP", "20", 1, "#3f7a4c"], ["LASTS", "20", 1, "#3f7a4c"], ["ENERGY", "15", 0.75, "#c98a2a"], ["HAZARDS", "10", 0.5, "#6a7690"], ["COMFORT", "10", 0.5, "#6a7690"], ["EASE", "5", 0.25, "#6a7690"]], 7))),
   // 14 none
-  one("non", A(14), (s, f) => MENU(s, f, 5, 3.6, [["mark", 4.5, "neutral"], ["dana", 3.5, "neutral"]])),
+  one("non", A(14), (s, f) => MENU(s, f, 5, 3.6, [["mark", 4.4, "neutral"], ["dana", 3.66, "neutral"]])),
   // 15 the factory house
   one("fac", A(15), (s, f) => TRUCK(s, f, [["crew", "smile"]])),
   one("facB", w(15, "gemini"), (s, f) => WORK("frame", s, f, [["gemini", "smile"], ["mark", "smile"]], 1)),
   // 16
-  one("fc", A(16), (s, f) => MENU(s, f, 4.1, 2.7, [["crew", 3.5, "sad"], ["luke", 4.5, "sad"]], { light: "dusk" })),
+  one("fc", A(16), (s, f) => MENU(s, f, 4.1, 2.7, [["crew", 3.36, "sad"], ["luke", 3.66, "sad"]], { light: "dusk" })),
   one("fcB", w(16, "on"), (s, f) => TOP("gpt1", s, f, [["gpt", "smile"]])),
   one("fcC", w(16, "it's"), (s, f) => LINE(["claude", "gpt", "grok"], "gpt1", s, f, "grin")),
   // 17 GPT's first draft
@@ -90,7 +90,7 @@ const C: Cut[] = [
   one("d2B", w(18, "480"), (s, f) => TOPL("claude1", s, f, [["claude", "smile"]])),
   one("d2C", w(18, "and"), (s, f) => THING("stove", "claude1", s, f, [["claude", "smile"]])),
   // 19 Grok's
-  one("d3", A(19), (s, f) => HERO("grok1", s, f, [["grok", "grin"]], -1, { cam: { pos: [5.4 - 1.2 * smooth((f - s.a) / 90), 6.6, 11.4], look: [-0.4, 2.0, 24.5], fov: 38, roll: 0 } })),
+  one("d3", A(19), (s, f) => HERO("grok1", s, f, [["grok", "grin"]], -1, { cam: { pos: [5.4 - 1.2 * smooth((f - s.a) / 90), 6.6, 11.4], look: [-0.8, 2.0, 24.5], fov: 38, roll: 0 } })),
   one("d3B", w(19, "400"), (s, f) => THING("panels", "grok1", s, f, [["grok", "beam"]])),
   // 20 Gemini's
   one("d4", A(20), (s, f) => CLOSE("gemini", "gemini1", s, f, "beam")),
@@ -118,10 +118,10 @@ const C: Cut[] = [
   one("a1B", w(25, "claude"), (s, f) => TWO("claude", "gpt", "gpt1", s, f, "stern", "nervous", W(25, "failure"))),
   // 26
   one("a2", A(26), (s, f) => THING("panels", "grok1", s, f, [["claude", "stern"], ["grok", "nervous"]], -1)),
-  one("a2B", w(26, "but"), (s, f) => HERO("grok1", s, f, [["grok", "nervous"], ["claude", "stern"]], -1, { cam: { pos: [4.6, 6.4, 11.8], look: [-0.2 - 0.4 * smooth((f - s.a) / 90), 1.9, 24.5], fov: 38, roll: 0 } })),
+  one("a2B", w(26, "but"), (s, f) => HERO("grok1", s, f, [["grok", "nervous"], ["claude", "stern"]], -1, { cam: { pos: [4.6, 6.4, 11.8], look: [-1.2 - 0.4 * smooth((f - s.a) / 90), 1.9, 24.5], fov: 38, roll: 0 } })),
   // 27 the corrections
   one("f1", A(27), (s, f) => LINE(["claude", "gpt", "grok", "gemini"], null, s, f, "set", -1, -1, { houses: R4.map((h, i) => H(`${h}1` as Hs, { x: 15 - i * 10, z: 30 })) })),
-  one("f1B", w(27, "grok"), (s, f) => HERO("grok", s, f, [["grok", "set"]], -1, { cam: { pos: [5.0 - 1.0 * smooth((f - s.a) / 90), 6.4, 11.4], look: [-0.4, 2.0, 24.5], fov: 38, roll: 0 } })),
+  one("f1B", w(27, "grok"), (s, f) => HERO("grok", s, f, [["grok", "set"]], -1, { cam: { pos: [5.0 - 1.0 * smooth((f - s.a) / 90), 6.4, 11.4], look: [-0.8, 2.0, 24.5], fov: 38, roll: 0 } })),
   one("f1C", w(27, "and"), (s, f) => THING("stove", "gpt", s, f, [["gpt", "smile"], ["grok", "smile"]], -1)),
   // 28
   one("f2", A(28), (s, f) => TWO("gpt", "gemini", "gemini1", s, f, "sly", "neutral", -1, 1)),
@@ -199,7 +199,7 @@ const C: Cut[] = [
   one("x1B", w(49, "the"), (s, f) => TOP("all", s, f, [["dana", "smile"]], -1)),
   // 50
   one("x2", A(50), (s, f) => TRUCK(s, f, [["mark", "smile"], ["dana", "smile"]])),
-  one("x2B", w(50, "and"), (s, f) => HERO("all", s, f, [["mark", "smile"]], -1, { cam: { pos: [2.4 - 1.0 * smooth((f - s.a) / 90), 1.5, 15.6], look: [0.6, 1.0, 24], fov: 38, roll: 0 } })),
+  one("x2B", w(50, "and"), (s, f) => HERO("all", s, f, [], -1, { people: [P("mark", -1.1, 21.5, "smile", 1)], cam: { pos: [2.4 - 1.0 * smooth((f - s.a) / 90), 1.5, 15.6], look: [0.6, 1.0, 24], fov: 38, roll: 0 } })),
   one("x2C", w(50, "there's"), (s, f) => THING("stove", "all", s, f, [["dana", "smile"], ["mark", "smile"]])),
   // 51
   one("x3", A(51), (s, f) => CLOSE("dana", "all", s, f, "smile", W(51, "719"), -1)),
@@ -210,7 +210,7 @@ const C: Cut[] = [
   // 53
   one("x5", A(53), (s, f) => CASH(s, f, [2.24, "$224K"], [2.23, "$223K"], [["boss", "smile"], ["mark", "neutral"]])),
   // 54
-  one("x6", A(54), (s, f) => ({ ...ROW(["con", "all"], s, f), cam: { pos: [3 - 2 * smooth((f - s.a) / 150), 7.4, 4.5], look: [0, 1.2, 25], fov: 42, roll: 0 }, people: [P("boss", 9.2, 20.8, "neutral"), P("mark", -1.6, 20.8, "smile"), P("dana", -8.9, 20.8, "smile")] })),
+  one("x6", A(54), (s, f) => ({ ...ROW(["con", "all"], s, f), cam: { pos: [3 - 2 * smooth((f - s.a) / 150), 7.4, 4.5], look: [0, 1.2, 25], fov: 42, roll: 0 }, people: [P("boss", 9.2, 20.8, "neutral"), P("mark", -1.6, 20.8, "smile"), P("dana", -8.1, 20.8, "smile")] })),
   one("x6B", w(54, "and"), (s, f) => HERO(H("all", { lit: "fire" }), s, f, [["mark", "smile"], ["dana", "relief"]], -1, NIGHT)),
   one("x6C", w(54, "instead"), (s, f) => HERO(H("con", { lit: "dark" }), s, f, [["boss", "nervous"]], 1, NIGHT)),
   // 55 no shelter
@@ -225,7 +225,7 @@ const C: Cut[] = [
   // 58
   one("e1", A(58), (s, f) => LINE(["mark", "dana", "maya", "luke"], "all", s, f, "neutral", -1, 1)),
   one("e1B", w(58, "the"), (s, f) => TOP("all", s, f, [["mark", "neutral"], ["dana", "neutral"]], 1)),
-  one("e1C", w(58, "they"), (s, f) => MENU(s, f, 1, 3, [["claude", 1.5, "sad"], ["gemini", 2.5, "sad"]])),
+  one("e1C", w(58, "they"), (s, f) => MENU(s, f, 1.2, 2.7, [["claude", 1.42, "sad"], ["gemini", 1.62, "sad"]])),
   one("e1D", w(58, "they", 2), (s, f) => TRUCK(s, f, [["mark", "set"], ["dana", "smile"]])),
   // 59 the question
   one("ask", A(59), (s, f) => CLOSE("mark", "all", s, f, "neutral")),
