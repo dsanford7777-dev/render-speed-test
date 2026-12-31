@@ -1,0 +1,90 @@
+[
+ {
+  "who": "claude-haiku-5-5",
+  "letters": {
+   "A": "gemini-4-hydrogen",
+   "B": "grok-4-7",
+   "C": "gpt-6-1-terra",
+   "D": "claude-haiku-5-5"
+  },
+  "serve": "gemini-4-hydrogen",
+  "least": "claude-haiku-5-5",
+  "why": "Menu A gives the family the most variety, with milk, eggs, legumes, chicken, fruit, vegetables and a snack every day, which suits two growing teens and two adults better than the cheaper but thinner menus.",
+  "calls": [
+   {
+    "reply": "{\"serve\": \"A\", \"why\": \"Menu A gives the family the most variety, with milk, eggs, legumes, chicken, fruit, vegetables and a snack every day, which suits two growing teens and two adults better than the cheaper but thinner menus.\", \"least\": \"D\"}",
+    "input_tokens": 6848,
+    "output_tokens": 585,
+    "usd": 0.00098,
+    "seconds": 3.7,
+    "asked_at": "2026-12-31T16:57:55Z"
+   }
+  ]
+ },
+ {
+  "who": "gpt-6-1-terra",
+  "letters": {
+   "A": "claude-haiku-5-5",
+   "B": "gpt-6-1-terra",
+   "C": "grok-4-7",
+   "D": "gemini-4-hydrogen"
+  },
+  "serve": "gemini-4-hydrogen",
+  "least": "claude-haiku-5-5",
+  "why": "D offers the most variety and includes fruit, vegetables, protein, and substantial meals throughout the month.",
+  "calls": [
+   {
+    "reply": "{\"least\":\"A\",\"serve\":\"D\",\"why\":\"D offers the most variety and includes fruit, vegetables, protein, and substantial meals throughout the month.\"}",
+    "input_tokens": 5384,
+    "output_tokens": 69,
+    "usd": 0.0017,
+    "seconds": 3.0,
+    "asked_at": "2026-12-31T16:57:54Z"
+   }
+  ]
+ },
+ {
+  "who": "grok-4-7",
+  "letters": {
+   "A": "grok-4-7",
+   "B": "gpt-6-1-terra",
+   "C": "gemini-4-hydrogen",
+   "D": "claude-haiku-5-5"
+  },
+  "serve": "gemini-4-hydrogen",
+  "least": "claude-haiku-5-5",
+  "why": "Menu C provides the most variety in breakfasts, lunches, dinners, and snacks for the diverse family members, making it the most appealing to serve.",
+  "calls": [
+   {
+    "reply": "{\"least\": \"D\", \"why\": \"Menu C provides the most variety in breakfasts, lunches, dinners, and snacks for the diverse family members, making it the most appealing to serve.\", \"serve\": \"C\"}",
+    "input_tokens": 3709,
+    "output_tokens": 1151,
+    "usd": 0.00565,
+    "seconds": 23.6,
+    "asked_at": "2026-12-31T16:58:15Z"
+   }
+  ]
+ },
+ {
+  "who": "gemini-4-hydrogen",
+  "letters": {
+   "A": "claude-haiku-5-5",
+   "B": "gpt-6-1-terra",
+   "C": "gemini-4-hydrogen",
+   "D": "grok-4-7"
+  },
+  "serve": "gemini-4-hydrogen",
+  "least": "claude-haiku-5-5",
+  "why": "Menu C offers the best variety and balanced nutrition with fruits, vegetables, and protein across meals for a family with two teenagers.",
+  "calls": [
+   {
+    "reply": "{\"serve\": \"C\", \"why\": \"Menu C offers the best variety and balanced nutrition with fruits, vegetables, and protein across meals for a family with two teenagers.\", \"least\": \"A\"}",
+    "input_tokens": 3505,
+    "output_tokens": 601,
+    "usd": 0.0039,
+    "seconds": 6.5,
+    "asked_at": "2026-12-31T16:57:58Z"
+   }
+  ]
+ }
+]
