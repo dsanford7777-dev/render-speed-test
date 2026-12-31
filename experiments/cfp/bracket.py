@@ -200,7 +200,7 @@ def post(url, headers, body, timeout=600):
         return json.load(r)
 
 
-def call_anthropic(model, prompt, key, max_tokens=MAX_TOKENS, images=None):
+def call_anthropic(model, prompt, key, max_tokens=MAX_TOKENS, images=None, effort=None):
     """Returns (text, input_tokens, output_tokens, usd, raw usage). images: [(label, media type, base64, url or None)], shown after the prompt."""
     content = prompt
     if images:
@@ -208,6 +208,8 @@ def call_anthropic(model, prompt, key, max_tokens=MAX_TOKENS, images=None):
         for label, media, b64, _ in images:
             content += [{"type": "text", "text": label}, {"type": "image", "source": {"type": "base64", "media_type": media, "data": b64}}]
     body = {"model": model, "max_tokens": max_tokens, "messages": [{"role": "user", "content": content}]}
+    if effort:                                             # left out, the model uses its own default (medium for claude-haiku-5-5); thinking counts against max_tokens
+        body["output_config"] = {"effort": effort}
     last = ""
     for attempt in range(7):
         try:

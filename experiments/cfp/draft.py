@@ -204,6 +204,9 @@ def draft_prompt(static, pool_keys, order_n, picks, slot, problem):
 
 # ---------------------------------------------------------------- the run
 
+EFFORT = None                                  # a format can set this to "low", the level the other three makers' models are asked at
+
+
 class Ctx:
     """Everything a model call needs: the bracket module's callers, keys, the dry-run switch and the running bill."""
 
@@ -228,7 +231,7 @@ class Ctx:
         if time.time() > self.give_up:          # stop cleanly before the workflow's own 120-minute limit cuts the run off
             raise self.B.ProviderError("the run reached its time limit (draft.json max_minutes)")
         if provider == "anthropic":
-            text, tin, tout, usd, _ = self.B.call_anthropic(model, prompt, self.keys["anthropic"], MAX_TOKENS)
+            text, tin, tout, usd, _ = self.B.call_anthropic(model, prompt, self.keys["anthropic"], MAX_TOKENS, **({"effort": EFFORT} if EFFORT else {}))
         else:
             text, tin, tout, usd, _ = self.B.call_kie(model, prompt, self.keys["kie"], self.a.kie_wait_minutes, MAX_TOKENS, schema)
         with self.lock:
