@@ -121,7 +121,6 @@ None open. The fixes for 29 and 55 are in the script, and 45 now says "the hours
 | GPT WROTE: 14 ON WEEKDAYS, 10 ON WEEKDAY EVENINGS, 13 ON WEEKENDS | verified | try1-3-final.json | Shortened from its what_changed, no quote marks; the 14 and 13 are daytime crews |
 | GPT SAID: 3,464 HOURS A WEEK | verified | try1-3-final.json | 'totals 3,464 weekly ambulance-hours' |
 | HOURS A WEEK: GPT SAID 3,464, WE COUNTED 2,456 | verified | try1-3-final.json; hours() recomputed |  |
-| GPT'S CITY CREWS, SATURDAY: FIRST PLAN, REWRITE | verified | summary.json shifts recomputed; shifts.pkl | Changed as the checker asked. Was: GPT'S SATURDAY, TRY 1: FIRST PLAN, REWRITE |
 | GPT, TRY 1: 62.9%, EXPECTED: 86.5% | verified | replay-2026.json; try1-3-final.json | 62.91 |
 | GPT'S SCORES: 62.9, 81.4, 78.1, average 74.1 | verified | replay-2026.json | 62.91, 81.41, 78.10, mean 74.14; all red |
 | GEMINI'S SCORES: 88.6, 87.6, 87.4, average 87.9 | verified | replay-2026.json | 88.58, 87.59, 87.40, mean 87.86; all green |
@@ -129,7 +128,7 @@ None open. The fixes for 29 and 55 are in the script, and 45 now says "the hours
 | SLOW HOSPITALS, NORMAL and SLOW: TODAY 84%, 79%; GEMINI 88%, 83% | verified | replay-2026.json | 84.03, 78.88; 87.86, 82.69 |
 | 15% OF CREWS MISSING: TODAY 78%, GEMINI 82%, GPT 64% | verified | replay-2026.json | 78.14, 81.69, 64.02; city crews |
 | 20 HURT, FRIDAYS 7-11 PM: TODAY 47%, GEMINI 57% | verified | replay-2026.json; replay.py mass() | Changed as the checker asked. Was: FRIDAY, 7 TO 11 PM: TODAY 47%, GEMINI 57% |
-| 12 PLANS, GOAL: 90 (all scores and averages) | verified | replay-2026.json | All 16 numbers match; Grok mean 83.32. Green means 'beat 84.0', as the small key says, not 'reached 90' |
+| 12 PLANS, NONE AT 90% (all scores and averages) | verified | replay-2026.json | All 16 numbers match; Grok mean 83.32. Green means 'beat 84.0', as the key GREEN = BEAT TODAY'S 84.0 says, not 'reached 90' |
 | HOURS A WEEK: TODAY 3,543, CLAUDE 1,744 | verified | replay-2026.json; hours() recomputed | 3,542.7, worked out from the records; Claude try 2, no hours limit |
 | CLAUDE'S LEAN FLEET: 35%, EXPECTED: 90% | verified | replay-2026.json; summary.json | 35.13 |
 | CLAUDE WROTE: "I DID NOT SIMULATE THIS" | verified | try2-4-no-limit.json | Exact opening words of its weak_spot |

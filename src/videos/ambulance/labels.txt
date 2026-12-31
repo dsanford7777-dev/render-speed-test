@@ -11,13 +11,13 @@
 [simB] 27.9-29.6s SAID: This is a simulation.
   LABEL tag: "SIMULATION: TODAY" from 27.9s
 [realB] 41.1-46.7s SAID: When it came in, which corner it was near, when the ambulance got there, and when it was free again.
-  BOARD (p) EVERY 911 CALL || CAME IN ; NEAREST CORNER ; ARRIVED ; FREE AGAIN || 3 || null
+  BOARD (p) EVERY AMBULANCE CALL || CAME IN ; NEAREST CORNER ; ARRIVED ; FREE AGAIN || 3 || null
 [copyC] 50.8-52.4s SAID: and drove ambulances through it.
   LABEL tag: "SIMULATION: TODAY" from 50.8s
 [chkB] 59.2-66.2s SAID: 84.7% of life-threatening calls were reached in 10 minutes. Our copy said 84.2%.
   BOARD (b) 2ND HALF OF 2025 || REAL LIFE ; 84.7% ; 0.847 ; #64748b ; OUR COPY ; 84.2% ; 0.842 ; #8a4fc0 || 2
 [gotD] 76.7-78.6s SAID: Where the city is slow.
-  LABEL tag: "TODAY: GREEN = ON TIME MORE OFTEN" from 76.7s
+  LABEL tag: "REAL 2025: GREEN = 90% ON TIME, RED = 60%" from 76.7s
 [qsD] 88.0-91.9s SAID: And when one leaves, does another move up to take its place?
   LABEL tag: "SIMULATION: GEMINI" from 88.0s
 [lim] 91.9-95.3s SAID: 2 limits. 3,500 ambulance hours a week,
@@ -43,7 +43,7 @@
 [lc] 170.5-173.3s SAID: Under Claude's plans, it was 1 out of 3.
   BOARD (pa) LAKESHORE || TODAY ; CLAUDE || #64748b ; #d97745 || IN 10 MIN ; 66 ; 33 || 2
 [lcB] 173.3-176.9s SAID: In one try, only a quarter. In this simulation,
-  LABEL tag: "CLAUDE: GREEN = ON TIME MORE OFTEN" from 173.3s
+  LABEL tag: "CLAUDE: GREEN = 90% ON TIME, RED = 60%" from 173.3s
 [wnB] 184.2-189.2s SAID: Each one read the other 3 plans, with the names removed, and wrote down the biggest flaw.
   BOARD (p) EACH AI REVIEWED || THE OTHER 3 PLANS ; NAMES REMOVED || 1 || null
 [agC] 197.4-202.1s SAID: And an ambulance only goes to the bottom of the list when everything above it is covered.
@@ -53,7 +53,7 @@
 [av] 205.1-209.3s SAID: Its average came out at 84.1%. Basically a tie with today.
   BOARD (tr) CLAUDE'S SCORES || claude ; 84.5 ; 85.4 ; 82.5 ; 84.1 || 1
 [avB] 209.3-212.2s SAID: Faster in the middle, slower at the edges.
-  LABEL tag: "CLAUDE: GREEN = ON TIME MORE OFTEN" from 209.3s
+  LABEL tag: "CLAUDE: GREEN = 90% ON TIME, RED = 60%" from 209.3s
 [gkB] 213.8-217.2s SAID: It named one plan "Outer posts, peak crews."
   BOARD (p) GROK, TRY 2 || "OUTER POSTS, ; PEAK CREWS" || 1 || #22222a
 [g2] 225.1-231.0s SAID: In its first 2 tries, Grok beat the city's setup. 87.5% and 86.3%.
@@ -71,15 +71,13 @@
 [f1C] 295.4-298.7s SAID: It scored 84.9%, a little better than today.
   BOARD (bg) GPT'S FIRST VERSION || 84.9% || 3,480 HOURS A WEEK || #12a37f || true
 [wkB] 303.2-308.0s SAID: You have 15 ambulances on a Saturday afternoon, and that's not enough.
-  BOARD (dy) GPT'S SATURDAY, TRY 1 || 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 || null || CREWS PLANNED ;  || 30
+  BOARD (dy) GPT'S CITY CREWS, SATURDAY || 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 || null || CREWS PLANNED ;  || 30
 [rwD] 316.7-322.0s SAID: and added 14 on weekdays, 10 on weekday evenings, and 13 on weekends.
   BOARD (p) GPT WROTE || 14 ON WEEKDAYS ; 10 ON WEEKDAY EVENINGS ; 13 ON WEEKENDS || 2 || #12a37f
 [rwF] 323.9-328.4s SAID: And that the new plan was 3,464 hours a week.
   BOARD (bg) GPT SAID || 3,464 || HOURS A WEEK || #12a37f || true
 [noB] 330.2-336.3s SAID: up. 2,456. More than 1,000 hours, gone.
   BOARD (b) HOURS A WEEK || GPT SAID ; 3,464 ; 0.866 ; #12a37f ; WE COUNTED ; 2,456 ; 0.614 ; #b3261e || 2
-[noD] 339.1-341.2s SAID: day and night, all year.
-  BOARD (dy) GPT'S SATURDAY, TRY 1 || 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 ; 15 || 12 ; 12 ; 12 ; 12 ; 12 ; 12 ; 12 ; 12 ; 25 ; 25 ; 25 ; 25 ; 13 ; 13 ; 13 ; 13 ; 0 ; 0 ; 0 ; 0 ; 0 ; 0 ; 0 ; 0 || FIRST PLAN ; REWRITE
 [exB] 344.2-346.7s SAID: It scored 62.9%.
   BOARD (bg) GPT, TRY 1 || 62.9% || EXPECTED: 86.5% || null || true
 [exD] 349.6-352.7s SAID: 2 minutes longer than with its first version.
@@ -93,9 +91,9 @@
 [wn3] 390.8-396.9s SAID: 3 tries. 88.6%. 87.6%. 87.4%.
   BOARD (tr) GEMINI'S SCORES || gemini ; 88.6 ; 87.6 ; 87.4 ; 87.9 || 1
 [pc] 400.6-403.7s SAID: did. The Tenderloin went up to 95%.
-  LABEL tag: "GEMINI: GREEN = ON TIME MORE OFTEN" from 400.6s
+  LABEL tag: "GEMINI: GREEN = 90% ON TIME, RED = 60%" from 400.6s
 [pcC] 406.5-410.6s SAID: But it's not free. The Inner Sunset lost more than 9 points,
-  LABEL tag: "GEMINI: GREEN = ON TIME MORE OFTEN" from 406.5s
+  LABEL tag: "GEMINI: GREEN = 90% ON TIME, RED = 60%" from 406.5s
 [rhB] 414.9-419.3s SAID: 9 plans out of 12 got better. Most of them by less than 3 points.
   BOARD (b) AFTER THE REVIEWS || BETTER ; 9 ; 0.75 ; #1f8a4c ; SAME ; 1 ; 0.083 ; #7a7466 ; WORSE ; 2 ; 0.167 ; #b3261e || 3
 [hoC] 438.9-444.3s SAID: Today's setup drops to 79%. Gemini's plans drop to 83%.
@@ -107,9 +105,9 @@
 [fqB] 466.5-468.1s SAID: For the next 4 hours,
   LABEL tag: "SIMULATION: TODAY" from 466.5s
 [fqC] 468.1-474.4s SAID: today's setup reached fewer than half of the worst calls in time. Gemini reached 57%.
-  BOARD (b) FRIDAY, 7 TO 11 PM || TODAY ; 47% ; 0.47 ; #64748b ; GEMINI ; 57% ; 0.57 ; #3f7fe8 || 2
+  BOARD (b) 20 HURT, FRIDAYS 7-11 PM || TODAY ; 47% ; 0.47 ; #64748b ; GEMINI ; 57% ; 0.57 ; #3f7fe8 || 2
 [goB] 479.1-482.1s SAID: With today's hours, none of the 4 got there.
-  BOARD (tr) 12 PLANS, GOAL: 90 || gemini ; 88.6 ; 87.6 ; 87.4 ; 87.9 ; claude ; 84.5 ; 85.4 ; 82.5 ; 84.1 ; grok ; 87.5 ; 86.3 ; 76.1 ; 83.3 ; gpt ; 62.9 ; 81.4 ; 78.1 ; 74.1 || 4
+  BOARD (tr) 12 PLANS, NONE AT 90% || gemini ; 88.6 ; 87.6 ; 87.4 ; 87.9 ; claude ; 84.5 ; 85.4 ; 82.5 ; 84.1 ; grok ; 87.5 ; 86.3 ; 76.1 ; 83.3 ; gpt ; 62.9 ; 81.4 ; 78.1 ; 74.1 || 4
 [moC] 501.1-506.8s SAID: And Claude, in one try, asked for 1,744 hours. Half of what the city uses today.
   BOARD (b) HOURS A WEEK || TODAY ; 3,543 ; 0.886 ; #64748b ; CLAUDE ; 1,744 ; 0.436 ; #d97745 || 2
 [lnC] 511.7-515.2s SAID: The ambulances were busy 99% of the time,
@@ -119,7 +117,7 @@
 [adB] 519.6-523.9s SAID: "I did not simulate this." It said its fleet sizes were guesses.
   BOARD (p) CLAUDE WROTE || "I DID NOT ; SIMULATE THIS" ||  || #d97745
 [p3B] 528.6-532.8s SAID: The cheapest was Gemini's. 3,940 hours.
-  BOARD (b) PAST 90%: HOURS A WEEK || GEMINI ; 3,940 ; 0.83 ; #3f7fe8 ; GEMINI ; 4,052 ; 0.86 ; #3f7fe8 ; GROK ; 4,180 ; 0.89 ; #3a3a46 || 3
+  BOARD (b) PAST 90%: HOURS A WEEK || GEMINI ; 3,940 ; 0.83 ; #3f7fe8 ; GEMINI ; 4,052 ; 0.854 ; #3f7fe8 ; GROK ; 4,180 ; 0.881 ; #3a3a46 || 3
 [ruB] 549.2-550.7s SAID: Take the old calls. Put the
   LABEL tag: "SIMULATION: TODAY" from 549.2s
 [ksB] 564.3-567.3s SAID: Same hours as today. No extra ambulances.
@@ -127,7 +125,7 @@
 [ksC] 567.3-569.0s SAID: 90.6%.
   BOARD (bg) OUR SIMPLE LIST || 90.6% || THE GOAL: 90% || #1f8a4c || true
 [btB] 571.9-576.2s SAID: In our simulation, today's ambulance hours were enough to reach the goal.
-  LABEL tag: "OUR LIST: GREEN = ON TIME MORE OFTEN" from 571.9s
+  LABEL tag: "OUR LIST: GREEN = 90% ON TIME, RED = 60%" from 571.9s
 [wrB] 577.9-582.0s SAID: The simulation assumes every crew drives to its spot, every time.
   LABEL tag: "SIMULATION: OUR LIST" from 577.9s
 [wrD] 586.6-593.5s SAID: If half of the free crews don't go, our list drops to 87.7%, and Gemini's to 85.8%.
@@ -138,5 +136,3 @@
   BOARD (b) AI LISTS, CITY SHIFTS || TODAY ; 84.0% ; 0.84 ; #64748b ; LOWEST OF 12 ; 85.4% ; 0.854 ; #7a7466 ; GEMINI ; 89.5%+ ; 0.895 ; #3f7fe8 || 3
 [nr] 637.6-640.4s SAID: This was one city, and 3 tries each.
   LABEL tag: "SIMULATION: OUR LIST" from 637.6s
-[nxC] 653.4-655.5s SAID: gets the next test.
-  LABEL tag: "SIMULATION: OUR LIST" from 653.4s

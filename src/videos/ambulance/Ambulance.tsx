@@ -3,12 +3,12 @@
 import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, getInputProps, staticFile, useCurrentFrame } from "remotion";
 import { ShortCaptions } from "../shared/Captions";
-import { SubscribeTag } from "../shared/SubscribeTag";
+import { SubscribeTag, subscribeAt } from "../shared/SubscribeTag";
 import { whoIs } from "../endcrime/looks";
 import { View3D, QA_CLOCK } from "./View3D";
 import { Overlays } from "./Overlays";
 import { STORY, ITEMS, CAPTION_MUTE } from "./story";
-import { FPS, TOTAL, words } from "./timeline";
+import { FPS, TOTAL, words, wordAt } from "./timeline";
 import type { QaFeed } from "./world";
 import type { QaLabel } from "../bridge/checks";
 
@@ -24,6 +24,7 @@ export const Ambulance: React.FC = () => {
       <View3D story={STORY} feed={feed} f={f} />
       {bare ? null : <Overlays items={ITEMS} />}
       {bare ? null : <ShortCaptions words={words()} fps={FPS} mute={CAPTION_MUTE} top={78} maxWidth={1400} />}
+      {bare ? null : <SubscribeTag at={subscribeAt(wordAt(24, "subscribe"))} gap={115} name="AIRunsEverything" badge="AI" line="real AIs, real experiments" outfit={CLAUDE.o} seed={CLAUDE.seed} />}
       {bare ? null : <SubscribeTag total={TOTAL} len={96} gap={115} name="AIRunsEverything" badge="AI" line="real AIs, real experiments" outfit={CLAUDE.o} seed={CLAUDE.seed} />}
       {voice ? <Audio src={staticFile("ambulance/voice.mp3")} /> : null}
     </AbsoluteFill>
