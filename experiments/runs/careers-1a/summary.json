@@ -1,0 +1,12 @@
+{
+ "experiment": "careers-okc",
+ "format": "careers",
+ "stage": "pick",
+ "season": "careers-okc",
+ "dry_run": false,
+ "max_usd": 6.0,
+ "completed": true,
+ "usd_total": 0.0648,
+ "model_calls": 12,
+ "unusable_answers": {}
+}
