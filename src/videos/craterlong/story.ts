@@ -945,6 +945,12 @@ void HALL; void CUT; void Bl;
 
 /** the thumbnail background: the fiery-eye close-up, held at its middle */
 SS.thumb = () => { const k = SHOTS.find((x) => x.g === "fiery")!; return SS.fiery(k, Math.round((k.a + k.b) / 2)); };
+// Long-form thumbnail concepts 2 and 3 (Dec 31, 2026; PRODUCTION.md "Long-form title and thumbnail"): a story shot held at one frame.
+const heldAt = (g: string, u: number) => { const k = SHOTS.find((x) => x.g === g)!; return SS[g](k, Math.round(k.a + u * (k.b - k.a))); };
+/** 2: Bobbie Oskarson holding up her 8.52-carat diamond */
+SS.thumb2 = () => heldAt("carat852", 0.5);
+/** 3: two diamond plants on fire at night, two men watching (January 1919) */
+SS.thumb3 = () => heldAt("fires", 0.5);
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = SS;
 export const specAt = (s: ShotDef, f: number): St3 => {
   const st = SPECS[s.g](s, f), c = st.cam;

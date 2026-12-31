@@ -30,9 +30,9 @@ import { Koepenick, KOEPENICK_FRAMES } from "./videos/koepenick/Koepenick";
 import { KoepenickLong, KoepenickThumb, KOEPENICKLONG_FRAMES } from "./videos/koepenicklong/KoepenickLong";
 import { Peigneur, PEIGNEUR_FRAMES } from "./videos/peigneur/Peigneur";
 import { PeigneurLong, PeigneurThumb, PEIGNEURLONG_FRAMES } from "./videos/peigneurlong/PeigneurLong";
-import { BusesLong, BusesLongThumb, BUSESLONG_FRAMES } from "./videos/buseslong/BusesLong";
-import { BomberRidge, BomberRidgeThumb, BOMBERRIDGE_FRAMES } from "./videos/bomberridge/BomberRidge";
-import { CraterLong, CraterLongThumb, CRATERLONG_FRAMES } from "./videos/craterlong/CraterLong";
+import { BusesLong, BusesLongThumb, BusesLongThumb2, BusesLongThumb3, BUSESLONG_FRAMES } from "./videos/buseslong/BusesLong";
+import { BomberRidge, BomberRidgeThumb, BomberRidgeThumb2, BomberRidgeThumb3, BOMBERRIDGE_FRAMES } from "./videos/bomberridge/BomberRidge";
+import { CraterLong, CraterLongThumb, CraterLongThumb2, CraterLongThumb3, CRATERLONG_FRAMES } from "./videos/craterlong/CraterLong";
 import { Hayes, HAYES_FRAMES } from "./videos/hayes/Hayes";
 import { Centralia, CENTRALIA_FRAMES } from "./videos/centralia/Centralia";
 import { Toledo, TOLEDO_FRAMES } from "./videos/toledo/Toledo";
@@ -207,10 +207,16 @@ const PeigneurLongPadded = padded(PeigneurLong);
 const PeigneurThumbPadded = padded(PeigneurThumb);
 const BusesLongPadded = padded(BusesLong);
 const BusesLongThumbPadded = padded(BusesLongThumb);
+const BusesLongThumb2Padded = padded(BusesLongThumb2);
+const BusesLongThumb3Padded = padded(BusesLongThumb3);
 const BomberRidgePadded = padded(BomberRidge);
 const BomberRidgeThumbPadded = padded(BomberRidgeThumb);
+const BomberRidgeThumb2Padded = padded(BomberRidgeThumb2);
+const BomberRidgeThumb3Padded = padded(BomberRidgeThumb3);
 const CraterLongPadded = padded(CraterLong);
 const CraterLongThumbPadded = padded(CraterLongThumb);
+const CraterLongThumb2Padded = padded(CraterLongThumb2);
+const CraterLongThumb3Padded = padded(CraterLongThumb3);
 const HayesPadded = padded(Hayes);
 const CentraliaPadded = padded(Centralia);
 const ToledoPadded = padded(Toledo);
@@ -413,14 +419,26 @@ export const Root: React.FC = () => (<>
   <Composition id="BusesLongPadded" component={BusesLongPadded} durationInFrames={BUSESLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="BusesLongThumb" component={BusesLongThumb} durationInFrames={10} fps={30} width={1920} height={1080} />
   <Composition id="BusesLongThumbPadded" component={BusesLongThumbPadded} durationInFrames={10 + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="BusesLongThumb2" component={BusesLongThumb2} durationInFrames={10} fps={30} width={1920} height={1080} />
+  <Composition id="BusesLongThumb2Padded" component={BusesLongThumb2Padded} durationInFrames={10 + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="BusesLongThumb3" component={BusesLongThumb3} durationInFrames={10} fps={30} width={1920} height={1080} />
+  <Composition id="BusesLongThumb3Padded" component={BusesLongThumb3Padded} durationInFrames={10 + PAD} fps={30} width={1920} height={1080} />
   <Composition id="BomberRidge" component={BomberRidge} durationInFrames={BOMBERRIDGE_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="BomberRidgePadded" component={BomberRidgePadded} durationInFrames={BOMBERRIDGE_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="BomberRidgeThumb" component={BomberRidgeThumb} durationInFrames={10} fps={30} width={1920} height={1080} />
   <Composition id="BomberRidgeThumbPadded" component={BomberRidgeThumbPadded} durationInFrames={10 + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="BomberRidgeThumb2" component={BomberRidgeThumb2} durationInFrames={10} fps={30} width={1920} height={1080} />
+  <Composition id="BomberRidgeThumb2Padded" component={BomberRidgeThumb2Padded} durationInFrames={10 + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="BomberRidgeThumb3" component={BomberRidgeThumb3} durationInFrames={10} fps={30} width={1920} height={1080} />
+  <Composition id="BomberRidgeThumb3Padded" component={BomberRidgeThumb3Padded} durationInFrames={10 + PAD} fps={30} width={1920} height={1080} />
   <Composition id="CraterLong" component={CraterLong} durationInFrames={CRATERLONG_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="CraterLongPadded" component={CraterLongPadded} durationInFrames={CRATERLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="CraterLongThumb" component={CraterLongThumb} durationInFrames={10} fps={30} width={1920} height={1080} />
   <Composition id="CraterLongThumbPadded" component={CraterLongThumbPadded} durationInFrames={10 + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="CraterLongThumb2" component={CraterLongThumb2} durationInFrames={10} fps={30} width={1920} height={1080} />
+  <Composition id="CraterLongThumb2Padded" component={CraterLongThumb2Padded} durationInFrames={10 + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="CraterLongThumb3" component={CraterLongThumb3} durationInFrames={10} fps={30} width={1920} height={1080} />
+  <Composition id="CraterLongThumb3Padded" component={CraterLongThumb3Padded} durationInFrames={10 + PAD} fps={30} width={1920} height={1080} />
   <Composition id="Centralia" component={Centralia} durationInFrames={CENTRALIA_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="CentraliaPadded" component={CentraliaPadded} durationInFrames={CENTRALIA_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Toledo" component={Toledo} durationInFrames={TOLEDO_FRAMES} fps={30} width={1080} height={1920} />

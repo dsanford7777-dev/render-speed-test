@@ -874,9 +874,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // under the end card (not seen): the empty wall, slow
   endcard: (s, f) => ({ light: "strips", dof: 0, focus: Rm(0, 1.6, 3.9), key: KEYL,
     cam: mv(s, f, { pos: Rm(0.4, 1.5, -2.6), look: Rm(0.0, 1.6, 3.9), fov: 32, roll: 0.02 }, { pos: Rm(0.3, 1.55, -1.9), look: Rm(0.0, 1.6, 3.9), fov: 32, roll: -0.01 }) }),
-  // the thumbnail: the wall of strips, the frame round the picked one, the yellow bus... (a still for scripts/thumb)
-  thumb: () => ({ light: "strips", dof: 0, focus: SP(PICK), key: KEYL, ring: true, cam: { pos: Rm(0.4, 1.7, 0.6), look: Rm(0.4, 1.7, 3.9), fov: 34, roll: 0 } }),
 };
+
+// Long-form thumbnail concepts (Dec 31, 2026; PRODUCTION.md "Long-form title and thumbnail"): a story shot held at one frame.
+const heldAt = (g: string, u: number) => { const k = SHOTS.find((x) => x.g === g)!; return SPECS[g](k, Math.round(k.a + u * (k.b - k.a))); };
+/** 1: Cyr in front of the wall of 50 paint strips ("One of their jobs was to pick the color...") */
+SPECS.thumb = () => heldAt("pickwall", 0.5);
+/** 2: the row of white, red, yellow and purple buses nose-on ("Not even close.") */
+SPECS.thumb2 = () => heldAt("notclose", 0.5);
+/** 3: Cyr beside a yellow bus at the school ("If you like weird history, subscribe.", the card is not drawn here) */
+SPECS.thumb3 = () => heldAt("sub1", 0.5);
 
 /** every shot is hand-held: a slow sway on top of its move */
 export const specAt = (s: ShotDef, f: number): St3 => {

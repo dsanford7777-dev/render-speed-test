@@ -86,6 +86,11 @@ if os.path.isfile(os.path.join(folder, "zombies.json")):     # the zombie game: 
     import zombies
     zombies.write_pack(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "hideout.json")):     # the survival tournament: its rules sheet is printed by hideout.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import hideout
+    hideout.write_pack(folder)
+    sys.exit(0)
 if os.path.isfile(os.path.join(folder, "uniforms.json")):    # the iconic-uniform experiment: its questions are printed by uniforms.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import uniforms

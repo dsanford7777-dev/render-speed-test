@@ -107,11 +107,13 @@ export const BomberRidge: React.FC = () => {
   );
 };
 
-/** the thumbnail background (1920 x 1080 still) */
-export const BomberRidgeThumb: React.FC = () => {
+/** the thumbnail background (1920 x 1080 still); v picks the concept (story.ts "thumb", "thumb2", "thumb3") */
+export const BomberRidgeThumb: React.FC<{ v?: number }> = ({ v = 1 }) => {
   const kit = useKit();
   if (!kit) return null;
-  const shot = { id: 9001, g: "thumb", a: 0, b: 10, k: "3d" } as ShotDef;
+  const shot = { id: 9001, g: v === 1 ? "thumb" : `thumb${v}`, a: 0, b: 10, k: "3d" } as ShotDef;
   return <AbsoluteFill style={{ background: "#000" }}><View3D kit={kit} shot={shot} f={4} visible /></AbsoluteFill>;
 };
+export const BomberRidgeThumb2: React.FC = () => <BomberRidgeThumb v={2} />;
+export const BomberRidgeThumb3: React.FC = () => <BomberRidgeThumb v={3} />;
 void C; void FPS;
