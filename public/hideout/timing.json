@@ -9662,7 +9662,7 @@
   {
    "key": "p-t1",
    "kind": "pill",
-   "text": "101",
+   "text": "1 OVER",
    "f0": 3791,
    "f1": 3852
   },
@@ -9816,28 +9816,28 @@
   {
    "key": "p-p1C",
    "kind": "pill",
-   "text": "NO VOTE",
+   "text": "SITS OUT",
    "f0": 13190,
    "f1": 13217
   },
   {
    "key": "p-vt",
    "kind": "pill",
-   "text": "GROK'S PLAN",
+   "text": "1 VOTE",
    "f0": 14136,
    "f1": 14153
   },
   {
    "key": "p-vtK",
    "kind": "pill",
-   "text": "GROK'S PLAN",
+   "text": "2 VOTES",
    "f0": 14194,
    "f1": 14216
   },
   {
    "key": "p-vtG",
    "kind": "pill",
-   "text": "ITS OWN",
+   "text": "1 VOTE",
    "f0": 14248,
    "f1": 14331
   },

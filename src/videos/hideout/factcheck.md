@@ -88,7 +88,7 @@ Checked against `experiments/runs/hideout-1/`, by an agent that did not write th
 | `DAY 5` | verified | 21-23 d5 to d5K | g02 day 5 | OK |
 | `DAY 6` | verified | 24-25 d6 to d6D | g02 day 6 | OK |
 | `DAY 7` | verified | 26-29 d7 to ctW | g02 day 7 and result | OK |
-| `101` | verified | 13 t1 | g02 day 0 refusal: 101 credits | OK |
+| `1 OVER` | verified | 13 t1 | g02 day 0 refusal: 101 credits, limit 100 | OK |
 | `limit: 100` | verified | 13 t1 | g02 day 0 refusal; prompt-rules.txt | OK |
 | `WATER: 0` | verified | 13 t1I | g02 setup Theo: water 0 | OK |
 | `CLAUDE'S DECOY` | verified | 16 d1D (also a map note, 12 c1D) | g02 setup Ruth: decoy at the Harbor apartment; day 1 scan by Wade | OK |
@@ -114,12 +114,14 @@ Checked against `experiments/runs/hideout-1/`, by an agent that did not write th
 | `Gemini` | verified | 40 scG; 49 vtG | players map; council.json | OK |
 | `0 BUNKERS` | verified | 41 geB | g01-g12 setups: Iris a house 12 of 12 | OK. 12 games only: Gemini did buy a bunker in test games 3 and 7 of its own choice |
 | `146 AGAIN` | verified | 45 p1B | council.json bad: 146 twice | OK |
-| `NO VOTE` | verified | 45 p1C | council.json: no vote from Theo | OK |
+| `SITS OUT` | verified | 45 p1C | council.json: no vote from Theo | OK |
 | `GPT` | verified | 45 p1C | players map | OK |
-| `GROK'S PLAN` | verified | 49 vt, vtK | council.json: Ruth and Wade rank Plan B (Grok) first | OK |
+| `1 VOTE` | verified | 49 vt, vtG | council.json: Ruth ranks Plan B first; Iris ranks Plan C first | OK |
+| `2 VOTES` | verified | 49 vtK | council.json firsts: Plan B 2 (Ruth, Wade) | OK |
+| `for Grok's plan` | verified | 49 vt, vtK | council.json labels: Plan B = Grok | OK |
 | `Claude` | verified | 49 vt | council.json votes | OK |
 | `Grok` | verified | 49 vtK | council.json votes | OK |
-| `ITS OWN` | verified | 49 vtG | council.json: Iris ranks Plan C (Gemini) first | OK |
+| `for Gemini's plan` | verified | 49 vtG | council.json labels: Plan C = Gemini | OK |
 | `2 TO 1` | verified | 49 vtA | council.json firsts: Plan B 2, Plan C 1 | OK. First-place votes; points were 5, 2, 2 |
 | `8 MORE GAMES` | verified | 50 ts | t01-t08 | OK |
 | `TEST GAME 5` | verified | 51-52 pf to pfE | t05 | OK |

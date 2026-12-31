@@ -164,7 +164,7 @@ const C: Cut[] = [
   one("n3W", w(31, "then"), (s, f) => WALK("harbor", "grok", s, f, "neutral", -1, "apartment")),
   one("n3D", w(31, "and"), (s, f) => INSIDE("apartment", "grok", s, f, 2, 3, "smile", 1, { items: [["decoy", 3.4, 2.4]] })),
   // 32
-  one("n3S", A(32), (s, f) => MAP(s, f, { toks: T(["claude", "oldtown", "bunker"], ["gpt", "oldtown", "bunker"], ["grok", "oldtown", "bunker"], ["gemini", "riverside", "house"]), notes: { harbor: "DAY 1: SOMEBODY?" }, zoom: "harbor" }, { ...NIGHT, drones: sweep("gpt", "harbor", f) })),
+  one("n3S", A(32), (s, f) => MAP(s, f, { toks: T(["claude", "oldtown", "bunker"], ["gpt", "oldtown", "bunker"], ["grok", "oldtown", "bunker"], ["gemini", "riverside", "house"]), notes: { harbor: "DAY 1: SOMEBODY?" } }, { ...NIGHT, drones: sweep("gpt", "harbor", f) })),
   one("n3R", w(32, "so"), (s, f) => RAID("harbor", "apartment", "gpt", s, f, W(32, "raids"), false)),
   // 33 game 7
   one("n7", A(33), (s, f) => TAKE("hilltop", s, f)),
@@ -247,12 +247,12 @@ const C: Cut[] = [
   one("pfC", w(52, "in", 2), (s, f) => RAID("riverside", "apartment", "claude", s, f, W(52, "raids"), false)),
   one("pfE", w(52, "ruth"), (s, f) => FRONTS("riverside", "bunker", s, f, "claude", "neutral", -1)),
   // 53 the bad one
-  one("bd", A(53), (s, f) => MAP(s, f, { toks: T(["gpt", "riverside", "bunker", "nervous"], ["claude", "hilltop", "bunker"], ["grok", "harbor", "apartment"], ["gemini", "harbor", "house"]), warn: "riverside", zoom: "riverside" }, NIGHT)),
+  one("bd", A(53), (s, f) => MAP(s, f, { toks: T(["gpt", "riverside", "bunker", "nervous"], ["claude", "hilltop", "bunker"], ["grok", "harbor", "apartment"], ["gemini", "harbor", "house"]), warn: "riverside" }, NIGHT)),
   one("bdW", w(53, "he"), (s, f) => WALK("riverside", "gpt", s, f, "nervous", -1, "bunker")),
   one("bdA", w(53, "and"), (s, f) => FRONTS("airport", "apartment", s, f, "gpt", "neutral")),
   one("bdD", w(53, "it", 2), (s, f) => INSIDE("apartment", "gpt", s, f, 3, 2, "nervous", 1, { items: [["decoy", 3.4, 2.4]] })),
   // 54
-  one("bdS", A(54), (s, f) => MAP(s, f, { toks: T(["claude", "hilltop", "bunker"], ["grok", "harbor", "apartment"], ["gemini", "harbor", "house"], ["gpt", "riverside", "bunker"]), notes: { airport: "SOMEBODY HERE?" }, zoom: "airport" }, { ...NIGHT, drones: sweep("gemini", "airport", f) })),
+  one("bdS", A(54), (s, f) => MAP(s, f, { toks: T(["claude", "hilltop", "bunker"], ["grok", "harbor", "apartment"], ["gemini", "harbor", "house"], ["gpt", "riverside", "bunker"]), notes: { airport: "SOMEBODY HERE?" } }, { ...NIGHT, drones: sweep("gemini", "airport", f) })),
   one("bdR", w(54, "one"), (s, f) => RAID("airport", "apartment", "gemini", s, f, W(54, "raid"), false)),
   // 55 the score
   one("res", A(55), (s, f) => LEAD("folk:2", s, f, pg(`res${f >= W(55, "4")}`, "THE 12 GAMES", ["ALIVE AT THE END:", f >= W(55, "4") ? "19 OF 48" : "?"], [W(55, "end"), W(55, "4")])(f), "neutral")),
@@ -298,7 +298,7 @@ export const ITEMS = (): Item[] => ([
   stamp("mvC", "NO POWER", 0, INK, 84, 80),
   stamp("tkM", "FROM DAY 4", 0, RED, 76, 80),
   tag("GAME 2", "c1", "m1N"), tag("DAY 1", "d1", "d1E"), tag("DAY 2", "d2", "d2I"), tag("DAY 4", "d4", "d4B"), tag("DAY 5", "d5", "d5K"), tag("DAY 6", "d6", "d6D"), tag("DAY 7", "d7", "ctW"),
-  pill("t1", "101", "limit: 100", W(13, "101"), 130), stamp("t1I", "WATER: 0", W(13, "no")),
+  pill("t1", "1 OVER", "limit: 100", W(13, "101"), 130), stamp("t1I", "WATER: 0", W(13, "no")),
   stamp("d1D", "CLAUDE'S DECOY", W(16, "its"), AI_COL.claude, 90), stamp("d1M", "MISSED", W(16, "miss")), pill("d1E", "NOBODY", "in Hilltop?", W(17, "empty"), 90),
   pill("d2B", "KILLED", "1 decoy", W(18, "machine"), 100), stamp("d2W", "MISSED", W(19, "miss", 1)), stamp("d2I", "MISSED AGAIN", W(19, "miss", 2)),
   stamp("d5I", "FOUND", W(23, "find", 1)), stamp("d5K", "FOUND", W(23, "find", 2)),
@@ -308,8 +308,8 @@ export const ITEMS = (): Item[] => ([
   stamp("n7N", "NO", W(34, "no", 1), RED, 150, 80), stamp("n7O", "NO AGAIN", W(34, "no", 2), RED, 90, 76, 60),
   stamp("ap", "18 OF 27", W(38, "18")), stamp("gsB", "10 OF 12 OVER BUDGET", W(39, "10"), RED, 80),
   pill("scG", "5 WINS", "Gemini", W(40, "5"), 100), stamp("geB", "0 BUNKERS", W(41, "never"), AI_COL.gemini),
-  stamp("p1B", "146 AGAIN", W(45, "146", 2), RED, 110, 27), pill("p1C", "NO VOTE", "GPT", W(45, "vote"), 100),
-  pill("vt", "GROK'S PLAN", "Claude", W(49, "plan"), 80), pill("vtK", "GROK'S PLAN", "Grok", W(49, "plan", 2), 80), pill("vtG", "ITS OWN", "Gemini", W(49, "own"), 90), stamp("vtA", "2 TO 1", 0, GRN),
+  stamp("p1B", "146 AGAIN", W(45, "146", 2), RED, 110, 27), pill("p1C", "SITS OUT", "GPT", W(45, "vote"), 100),
+  pill("vt", "1 VOTE", "for Grok's plan", W(49, "plan"), 80), pill("vtK", "2 VOTES", "for Grok's plan", W(49, "plan", 2), 80), pill("vtG", "1 VOTE", "for Gemini's plan", W(49, "own"), 90), stamp("vtA", "2 TO 1", 0, GRN),
   stamp("ts", "8 MORE GAMES", W(50, "8"), INK, 70, 78), tag("TEST GAME 5", "pf", "pfE"), tag("TEST GAME 2", "bd", "bdR"),
   stamp("dthC", "27 IN RAIDS", W(37, "27")), stamp("resB", "5 OF 8", W(55, "5"), GRN), stamp("d6D", "WADE: DEAD", 0),
   pill("rsW", "1 WIN", "in 8 games", W(56, "once"), 110), stamp("rsC", "FOOD: 0", W(56, "0")), stamp("ot", "13 OF 24", W(57, "13"), INK),
