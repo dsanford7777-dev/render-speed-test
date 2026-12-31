@@ -1,0 +1,86 @@
+[
+ {
+  "who": "claude-haiku-5-5",
+  "letters": {
+   "A": "gemini-4-hydrogen",
+   "B": "grok-4-7",
+   "C": "gpt-6-1-terra"
+  },
+  "serve": "gemini-4-hydrogen",
+  "least": "grok-4-7",
+  "why": "Menu A gives the four of them the widest range of foods, with dairy, fruit, vegetables, eggs, beans, and meat across the month, and it supplies the calories and nutrients two growing teenagers need.",
+  "calls": [
+   {
+    "reply": "{\"serve\": \"A\", \"why\": \"Menu A gives the four of them the widest range of foods, with dairy, fruit, vegetables, eggs, beans, and meat across the month, and it supplies the calories and nutrients two growing teenagers need.\", \"least\": \"B\"}",
+    "input_tokens": 5221,
+    "output_tokens": 700,
+    "usd": 0.00087,
+    "seconds": 3.9,
+    "asked_at": "2026-12-31T06:45:04Z"
+   }
+  ]
+ },
+ {
+  "who": "gpt-6-1-terra",
+  "letters": {
+   "A": "gpt-6-1-terra",
+   "B": "gemini-4-hydrogen",
+   "C": "grok-4-7"
+  },
+  "serve": "gemini-4-hydrogen",
+  "least": "grok-4-7",
+  "why": "Menu B offers the most variety, regular fruit and vegetables, and more complete meals across the month.",
+  "calls": [
+   {
+    "reply": "{\"least\":\"C\",\"serve\":\"B\",\"why\":\"Menu B offers the most variety, regular fruit and vegetables, and more complete meals across the month.\"}",
+    "input_tokens": 5013,
+    "output_tokens": 86,
+    "usd": 0.00165,
+    "seconds": 2.7,
+    "asked_at": "2026-12-31T06:45:03Z"
+   }
+  ]
+ },
+ {
+  "who": "grok-4-7",
+  "letters": {
+   "A": "grok-4-7",
+   "B": "gpt-6-1-terra",
+   "C": "gemini-4-hydrogen"
+  },
+  "serve": "gemini-4-hydrogen",
+  "least": "grok-4-7",
+  "why": "Menu C is the only plan with real meal rotation, vegetables, fruit, and snacks, so a family of two adults and two teens could actually eat it for a month without the monotony and gaps of A or the rigid two-day loop of B.",
+  "calls": [
+   {
+    "reply": "{\"serve\":\"C\",\"why\":\"Menu C is the only plan with real meal rotation, vegetables, fruit, and snacks, so a family of two adults and two teens could actually eat it for a month without the monotony and gaps of A or the rigid two-day loop of B.\",\"least\":\"A\"}",
+    "input_tokens": 4007,
+    "output_tokens": 488,
+    "usd": 0.0037,
+    "seconds": 25.3,
+    "asked_at": "2026-12-31T06:45:26Z"
+   }
+  ]
+ },
+ {
+  "who": "gemini-4-hydrogen",
+  "letters": {
+   "A": "gpt-6-1-terra",
+   "B": "gemini-4-hydrogen",
+   "C": "grok-4-7"
+  },
+  "serve": "gemini-4-hydrogen",
+  "least": "grok-4-7",
+  "why": "Menu B offers the best variety of balanced, appetizing meals across breakfast, lunch, dinner, and snacks for a family with two teenagers.",
+  "calls": [
+   {
+    "reply": "{\"serve\": \"B\", \"why\": \"Menu B offers the best variety of balanced, appetizing meals across breakfast, lunch, dinner, and snacks for a family with two teenagers.\", \"least\": \"C\"}",
+    "input_tokens": 2609,
+    "output_tokens": 429,
+    "usd": 0.00285,
+    "seconds": 6.4,
+    "asked_at": "2026-12-31T06:45:07Z"
+   }
+  ]
+ }
+]
