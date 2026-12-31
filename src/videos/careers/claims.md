@@ -30,7 +30,7 @@ Runs: `experiments/runs/careers-1a`, `careers-1b` (`score.json` from `experiment
 | 23 | Maya picked Gemini's plan, 5 votes out of 7. And all 5 gave the same reason. She can live at home, and that keeps the debt down. | score.json votes: Maya Gemini 5, ChatGPT 1, Grok 1 |
 | 24 | Luke picked Gemini's plan too, 5 votes out of 8. A paycheck from day 1, and real job sites. The other 3 votes went to ChatGPT's diesel program. | score.json votes: Luke Gemini 5, ChatGPT 3 |
 | 25 | We also asked which plan they would never take. And this is my favorite part. Claude, playing Maya, read all 4 pitches and rejected the one in Stillwater. 3 times out of 3. Too much debt. That was Claude's own plan. | votes.json, Claude as Maya, never = Claude, rounds 1-3 |
-| 26 | Grok, playing Luke, turned down the factory job in 2 rounds out of 3. Also its own plan. So that's 2 AI models giving advice they wouldn't take. | votes.json, Grok as Luke, never = Grok, rounds 2 and 3 |
+| 26 | Grok, playing Luke, turned down the factory job in 2 rounds out of 3. Also its own plan. | votes.json, Grok as Luke, never = Grok, rounds 2 and 3 |
 | 27 | Hey, real quick, if you're enjoying this, a subscribe will really help. Okay. Let's see the money. | Daniel's subscribe line |
 | 28 | Start the clock at graduation. In year 1, Luke the electrician makes about $40,000, and lives at home. Maya the engineer makes a little from a part-time job, and borrows the rest. | Gemini rows, year 1: pay 40,030; 8,640 |
 | 29 | By the end of year 4, Gemini's Luke has about $114,000 saved. Maya owes $53,000. They're twins, and they're $167,000 apart. | Gemini rows, year 4: 113,945; -53,261; gap 167,206 |
@@ -39,7 +39,7 @@ Runs: `experiments/runs/careers-1a`, `careers-1b` (`score.json` from `experiment
 | 32 | Then college starts to pay. In year 5, Maya the civil engineer starts at $66,000. By year 10, she makes about $102,000 a year. Luke makes about $77,000. | Gemini rows: 66,020; 102,182; 76,730 |
 | 33 | So here's year 10. Everything saved, minus everything owed, for both twins, plus any help from their parents that never got used. | careers.py score(): family |
 | 34 | Grok's family has $242,000. Maya's loans are paid off, but they ate up years of her pay. And Luke's factory job tops out lower than any other job here. | 241,527; Grok Maya debt zero at year 10; 90th percentile 65,430 is the lowest of the final jobs |
-| 35 | Claude's family has $268,000. And in fairness to Claude, we couldn't find what its plumbing program pays, so we used a low local number. If it pays like the electricians' union does, Claude jumps to second place. Gemini still wins. | 267,821; helpers' 10th percentile 35,480; what-if on the electricians' scale: 51.9, third |
+| 35 | Claude's family has $268,000. And in fairness to Claude, we couldn't find what its plumbing program pays, so we used a low local number. If it pays like the electricians' union does, Claude jumps to second place. Gemini still wins. | 267,821; helpers' 10th percentile 35,480; what-if on the electricians' scale: 72.9, second |
 | 36 | ChatGPT's family has $375,000. | 374,709 |
 | 37 | And Gemini's has $480,000. $105,000 more than second place. Most of that is Luke. By himself, he has almost $300,000. | 479,682; 104,973; Luke 298,621 = 62% |
 | 38 | Here's one I didn't expect. At year 10, ChatGPT's Maya, with the 2-year degree, is still ahead of every Maya who went for 4 years. $174,000, against $161,000 for the best engineer. | 174,141 v 161,061, 121,579, 105,915 |

@@ -19,11 +19,13 @@ const cash = (n: number): F => (b) => { const w = Math.min(n, 5); stand(b, Math.
 /** loan papers in a leaning pile with a red folder every so often, n layers */
 const loans = (n: number): F => (b) => { stand(b, 0.62); for (let i = 0; i < n; i++) { const y = 0.69 + i * 0.075, dx = 0.03 * Math.sin(i * 2.4), rot = 0.09 * Math.sin(i * 1.7); b.add(boxGeo(V(-0.42, 0, -0.3), V(0.42, 0.07, 0.3), 0).rotateY(rot).translate(dx, y, 0), i % 3 === 1 ? red : paper); } };
 /** a written plan: a heading, lines of writing, a little drawing of a road that splits in two (no readable claims) */
-const planPage = () => ctex("cpPlanPage", 1200, 773, (g) => { g.fillStyle = "#fffdf4"; g.fillRect(0, 0, 1200, 773); g.fillStyle = "#27406e"; g.fillRect(0, 0, 1200, 150); g.fillStyle = "#ffffff"; g.font = "900 104px Montserrat, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("THE PLAN", 600, 80); g.fillStyle = "#9a948a"; for (let i = 0; i < 7; i++) g.fillRect(60, 210 + i * 76, 430 - 130 * ((i * 7) % 3) * 0.5, 30); g.lineCap = g.lineJoin = "round"; g.lineWidth = 46; g.strokeStyle = "#7a4fa8"; g.beginPath(); g.moveTo(860, 700); g.lineTo(860, 520); g.lineTo(690, 290); g.stroke(); g.strokeStyle = "#e8702a"; g.beginPath(); g.moveTo(860, 700); g.lineTo(860, 520); g.lineTo(1040, 290); g.stroke(); });
+const planPage = (t = "THE PLAN") => ctex("cpPlanPage" + t, 1200, 773, (g) => { g.fillStyle = "#fffdf4"; g.fillRect(0, 0, 1200, 773); g.fillStyle = "#27406e"; g.fillRect(0, 0, 1200, 150); g.fillStyle = "#ffffff"; g.font = "900 104px Montserrat, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(t, 600, 80); g.fillStyle = "#9a948a"; if (t !== "THE PLAN") { for (let i = 0; i < 6; i++) { g.fillRect(150, 220 + i * 86, 760 - 150 * ((i * 5) % 3), 34); g.strokeStyle = "#7a4fa8"; g.lineWidth = 9; g.strokeRect(62, 214 + i * 86, 46, 46); } return; } for (let i = 0; i < 7; i++) g.fillRect(60, 210 + i * 76, 430 - 130 * ((i * 7) % 3) * 0.5, 30); g.lineCap = g.lineJoin = "round"; g.lineWidth = 46; g.strokeStyle = "#7a4fa8"; g.beginPath(); g.moveTo(860, 700); g.lineTo(860, 520); g.lineTo(690, 290); g.stroke(); g.strokeStyle = "#e8702a"; g.beginPath(); g.moveTo(860, 700); g.lineTo(860, 520); g.lineTo(1040, 290); g.stroke(); });
+const easelT = (t?: string): F => (b, G) => { for (const x of [-0.62, 0.62]) b.add(B(x - 0.04, 0, -0.02, x + 0.04, 2.15, 0.04), woodD); b.add(B(-0.04, 0, 0.5, 0.04, 1.9, 0.56), woodD); b.add(B(-0.95, 0.86, -0.12, 0.95, 0.93, 0.03), woodD); b.add(B(-0.92, 0.93, -0.05, 0.92, 2.13, -0.02), paper); plane(G, 1.8, 1.16, 0, 1.53, -0.056, planPage(t)); };
+const paperT = (t?: string): F => (b, G) => { b.add(B(-0.26, 0, -0.008, 0.26, 0.34, 0), paper); plane(G, 0.5, 0.32, 0, 0.17, -0.012, planPage(t)); };
 const T: Record<string, F> = {
-  easel: (b, G) => { for (const x of [-0.62, 0.62]) b.add(B(x - 0.04, 0, -0.02, x + 0.04, 2.15, 0.04), woodD); b.add(B(-0.04, 0, 0.5, 0.04, 1.9, 0.56), woodD); b.add(B(-0.95, 0.86, -0.12, 0.95, 0.93, 0.03), woodD); b.add(B(-0.92, 0.93, -0.05, 0.92, 2.13, -0.02), paper); plane(G, 1.8, 1.16, 0, 1.53, -0.056, planPage()); },
+  easel: (b, G) => easelT()(b, G),
   easelP: (b, G) => { T.easel(b, G); plane(G, 1.8, 1.16, 0, 1.53, -0.066, planTex(0)); },
-  paper: (b, G) => { b.add(B(-0.26, 0, -0.008, 0.26, 0.34, 0), paper); plane(G, 0.5, 0.32, 0, 0.17, -0.012, planPage()); },
+  paper: (b, G) => paperT()(b, G),
   printer: (b, G) => { stand(b, 0.6); b.add(B(-0.45, 0.69, -0.3, 0.45, 1.25, 0.3), steel); b.add(B(-0.36, 1.23, -0.05, 0.36, 1.28, 0.1), dk); b.add(B(-0.3, 1.25, 0.0, 0.3, 2.0, 0.01), paper); plane(G, 0.58, 0.74, 0, 1.63, -0.006, ctex("cpSheet", 580, 740, (g) => { g.fillStyle = "#fffdf4"; g.fillRect(0, 0, 580, 740); g.fillStyle = "#27406e"; g.fillRect(40, 40, 500, 60); g.fillStyle = "#8a8f9a"; for (let i = 0; i < 9; i++) { g.fillRect(40, 140 + i * 62, 250 - 40 * (i % 3), 26); g.fillRect(400, 140 + i * 62, 140, 26); } })); plane(G, 0.78, 0.24, 0, 0.97, -0.31, signTex(["JOB FACTS"], "#16121a", "#7fe0a0", 780, 240)); },
   desk: (b) => { b.add(B(-1.0, 0.86, -0.45, 1.0, 0.94, 0.45), wood); for (const x of [-0.92, 0.92]) b.add(B(x - 0.05, 0, -0.38, x + 0.05, 0.86, 0.38), woodD); },
   // a big screen on a desk, facing the camera, with a drawing on it
@@ -51,6 +53,8 @@ const cache = new Map<string, THREE.Group>();
 export const food = (k: string): THREE.Group => {
   let f: F | undefined = T[k];
   if (k.startsWith("cash:")) f = cash(Number(k.slice(5)));
+  else if (k.startsWith("easel:")) f = easelT(k.slice(6));
+  else if (k.startsWith("paper:")) f = paperT(k.slice(6));
   else if (k.startsWith("loans:")) f = loans(Number(k.slice(6)));
   // a sign on a post: post:TEXT or post:TEXT|colour
   else if (k.startsWith("post:")) { const [t, col] = k.slice(5).split("|"), lines = t.split("/"), h = 0.34 * lines.length + 0.12; f = (b, G) => { b.add(B(-0.05, 0, 0.02, 0.05, 1.8, 0.1), woodD); b.add(B(-0.85, 1.8 - h, -0.04, 0.85, 1.85, 0.03), dk); plane(G, 1.62, h - 0.03, 0, 1.825 - h / 2, -0.05, signTex(lines, col ?? "#1f5a72", "#ffffff", 1000, Math.round((1000 * (h - 0.03)) / 1.62))); }; }

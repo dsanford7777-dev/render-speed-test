@@ -105,108 +105,107 @@
 | 101 | nvE | 8607-8657 | 4:46.9-4:48.6 | moves | 3 times out of 3. |
 | 102 | nvF | 8658-8753 | 4:48.6-4:51.8 | moves | Too much debt. That was Claude's own plan. |
 | 103 | gn | 8754-8832 | 4:51.8-4:54.4 | moves | Grok, playing Luke, turned down the factory job |
-| 104 | gnB | 8833-8939 | 4:54.4-4:58.0 | moves | in 2 rounds out of 3. Also its own plan. |
-| 105 | gnC | 8940-9055 | 4:58.0-5:01.9 | moves | So that's 2 AI models giving advice they wouldn't take. |
-| 106 | sb | 9056-9175 | 5:01.9-5:05.9 | moves | Hey, real quick, if you're enjoying this, a subscribe will really help. |
-| 107 | sbB | 9176-9242 | 5:05.9-5:08.1 | moves | Okay. Let's see the money. |
-| 108 | y1 | 9243-9317 | 5:08.1-5:10.6 | moves | Start the clock at graduation. |
-| 109 | y1B | 9318-9422 | 5:10.6-5:14.1 | moves | In year 1, Luke the electrician makes about $40,000, |
-| 110 | y1C | 9423-9476 | 5:14.1-5:15.9 | moves | and lives at home. |
-| 111 | y1D | 9477-9560 | 5:15.9-5:18.7 | moves | Maya the engineer makes a little from a part-time job, |
-| 112 | y1E | 9561-9613 | 5:18.7-5:20.5 | moves | and borrows the rest. |
-| 113 | y4 | 9614-9850 | 5:20.5-5:28.4 | moves | By the end of year 4, Gemini's Luke has about $114,000 saved. Maya owes $53,000. |
-| 114 | y4B | 9851-9988 | 5:28.4-5:33.0 | moves | They're twins, and they're $167,000 apart. |
-| 115 | cd | 9989-10058 | 5:33.0-5:35.3 | moves | And that's the cheap way to do college. |
-| 116 | cdB | 10059-10246 | 5:35.3-5:41.6 | moves | Grok's Maya, living on campus, owes about $105,000. Claude's owes about $85,000. |
-| 117 | pl | 10247-10346 | 5:41.6-5:44.9 | moves | Only about $28,000 of that is in Maya's name. |
-| 118 | plB | 10347-10438 | 5:44.9-5:48.0 | moves | That's why the AI models said she was under her limit. |
-| 119 | plC | 10439-10515 | 5:48.0-5:50.5 | moves | The rest is loans in her parents' name. |
-| 120 | plD | 10516-10574 | 5:50.5-5:52.5 | moves | It's still the family's money. |
-| 121 | cp | 10575-10636 | 5:52.5-5:54.6 | moves | Then college starts to pay. |
-| 122 | cpB | 10637-10863 | 5:54.6-6:02.1 | moves | In year 5, Maya the civil engineer starts at $66,000. By year 10, she makes about $102,000 a year. |
-| 123 | cpC | 10864-10939 | 6:02.1-6:04.7 | moves | Luke makes about $77,000. |
-| 124 | tn | 10940-10997 | 6:04.7-6:06.6 | moves | So here's year 10. |
-| 125 | tnB | 10998-11086 | 6:06.6-6:09.6 | moves | Everything saved, minus everything owed, for both twins, |
-| 126 | tnD | 11087-11193 | 6:09.6-6:13.1 | moves | plus any help from their parents that never got used. |
-| 127 | fg | 11194-11315 | 6:13.1-6:17.2 | moves | Grok's family has $242,000. |
-| 128 | fgB | 11316-11360 | 6:17.2-6:18.7 | moves | Maya's loans are paid off, |
-| 129 | fgC | 11361-11425 | 6:18.7-6:20.9 | moves | but they ate up years of her pay. |
-| 130 | fgD | 11426-11556 | 6:20.9-6:25.2 | moves | And Luke's factory job tops out lower than any other job here. |
-| 131 | fc | 11557-11650 | 6:25.2-6:28.4 | moves | Claude's family has $268,000. |
-| 132 | fcB | 11651-11782 | 6:28.4-6:32.8 | moves | And in fairness to Claude, we couldn't find what its plumbing program pays, |
-| 133 | fcC | 11783-11845 | 6:32.8-6:34.9 | moves | so we used a low local number. |
-| 134 | fcD | 11846-11918 | 6:34.9-6:37.3 | moves | If it pays like the electricians' union does, |
-| 135 | fcE | 11919-11984 | 6:37.3-6:39.5 | moves | Claude jumps to second place. |
-| 136 | fcF | 11985-12037 | 6:39.5-6:41.3 | moves | Gemini still wins. |
-| 137 | fp | 12038-12146 | 6:41.3-6:44.9 | moves | ChatGPT's family has $375,000. |
-| 138 | fe | 12147-12348 | 6:44.9-6:51.6 | moves | And Gemini's has $480,000. $105,000 more than second place. |
-| 139 | feB | 12349-12500 | 6:51.6-6:56.7 | moves | Most of that is Luke. By himself, he has almost $300,000. |
-| 140 | un | 12501-12587 | 6:56.7-6:59.6 | moves | Here's one I didn't expect. At year 10, |
-| 141 | unB | 12588-12704 | 6:59.6-7:03.5 | moves | ChatGPT's Maya, with the 2-year degree, is still ahead of |
-| 142 | unC | 12705-12939 | 7:03.5-7:11.3 | moves | every Maya who went for 4 years. $174,000, against $161,000 for the best engineer. |
-| 143 | ou | 12940-13023 | 7:11.3-7:14.1 | moves | Now the outlook points. The state expects |
-| 144 | ouB | 13024-13278 | 7:14.1-7:22.6 | moves | about 920 openings a year for electricians. For civil engineers, about 170. For drafters, 140. |
-| 145 | ai | 13279-13323 | 7:22.6-7:24.1 | moves | And what about AI? |
-| 146 | aiB | 13324-13452 | 7:24.1-7:28.4 | moves | We gave all 4 models the government's official task list for each job, |
-| 147 | aiC | 13453-13567 | 7:28.4-7:32.3 | moves | and asked how much of it machines could do by 2032. |
-| 148 | aiD | 13568-13635 | 7:32.3-7:34.5 | moves | That's their opinion, not a fact. |
-| 149 | sh | 13636-13742 | 7:34.5-7:38.1 | moves | Electrician came out the safest. About a quarter of the work. |
-| 150 | shB | 13743-13802 | 7:38.1-7:40.1 | moves | Diesel mechanic, about a third. |
-| 151 | shC | 13803-13868 | 7:40.1-7:42.3 | moves | Engineering, a little over half. |
-| 152 | shD | 13869-14064 | 7:42.3-7:48.8 | moves | And drafting, the job ChatGPT picked for Maya, was the worst of all. About two thirds. |
-| 153 | gs | 14065-14128 | 7:48.8-7:51.0 | moves | Even Gemini said it about its own pick. |
-| 154 | gsB | 14129-14300 | 7:51.0-7:56.7 | moves | It expects routine drafting, basic calculations and cost estimates to get automated. |
-| 155 | gsC | 14301-14445 | 7:56.7-8:01.5 | moves | So Maya's first job would look less like doing the math, and more like checking it. |
-| 156 | to | 14446-14654 | 8:01.5-8:08.5 | moves | Add it all up. Grok, 25 points. Claude, 39. ChatGPT, 56. |
-| 157 | toB | 14655-14740 | 8:08.5-8:11.4 | moves | And Gemini wins, with almost 80. |
-| 158 | wr | 14741-14818 | 8:11.4-8:14.0 | moves | But that's if everything goes to plan. |
-| 159 | wrB | 14819-14913 | 8:14.0-8:17.1 | moves | So we ran it again, and made it all go wrong. |
-| 160 | wrC | 14914-15007 | 8:17.1-8:20.3 | moves | School or training takes an extra year. |
-| 161 | wrD | 15008-15070 | 8:20.3-8:22.4 | moves | The first job shows up 6 months late. |
-| 162 | wrE | 15071-15139 | 8:22.4-8:24.7 | moves | And the raises never come. |
-| 163 | bd | 15140-15259 | 8:24.7-8:28.7 | moves | Gemini's family drops from $480,000 to $70,000. |
-| 164 | bdB | 15260-15334 | 8:28.7-8:31.2 | moves | Maya still owes money at year 10. |
-| 165 | bdC | 15335-15422 | 8:31.2-8:34.1 | moves | Grok's family ends up $16,000 in the hole. |
-| 166 | nw | 15423-15467 | 8:34.1-8:35.6 | moves | And the winner changes. |
-| 167 | nwB | 15468-15565 | 8:35.6-8:38.9 | moves | ChatGPT comes out on top, by about a point. |
-| 168 | nwC | 15566-15629 | 8:38.9-8:41.0 | moves | 2 short, cheap programs. |
-| 169 | nwD | 15630-15713 | 8:41.0-8:43.8 | moves | Nobody gets rich, but nobody gets buried either. |
-| 170 | gr | 15714-15786 | 8:43.8-8:46.2 | moves | And things do go wrong. |
-| 171 | grB | 15787-16007 | 8:46.2-8:53.6 | moves | At the University of Oklahoma, about 3 out of 4 students graduate within 6 years. A little over half make it in 4. |
-| 172 | ac | 16008-16085 | 8:53.6-8:56.2 | moves | Apprenticeships are no safer. In one count of |
-| 173 | acB | 16086-16312 | 8:56.2-9:03.8 | moves | 335,000 construction apprentices, 40% had quit or been dropped. Only a quarter had finished. |
-| 174 | acC | 16313-16369 | 9:03.8-9:05.7 | moves | The rest were still in it. |
-| 175 | up | 16370-16451 | 9:05.7-9:08.4 | moves | There's one more thing holding up Gemini's win. |
-| 176 | upB | 16452-16585 | 9:08.4-9:12.9 | moves | The union publishes what a fully trained electrician makes, so we used it. |
-| 177 | upC | 16586-16659 | 9:12.9-9:15.3 | moves | Without that number, Gemini still wins. |
-| 178 | upD | 16660-16780 | 9:15.3-9:19.4 | moves | But its lead over ChatGPT shrinks to about 4 points. |
-| 179 | cc | 16781-16889 | 9:19.4-9:23.0 | moves | So, does college ever catch up? We kept the clock running. |
-| 180 | ccB | 16890-17060 | 9:23.0-9:28.7 | moves | In Gemini's plan, Maya the engineer finally passes Luke the electrician in year 16. |
-| 181 | ccC | 17061-17106 | 9:28.7-9:30.2 | moves | They're about 34. |
-| 182 | c2 | 17107-17213 | 9:30.2-9:33.8 | moves | Against ChatGPT's diesel mechanic, it's year 11. |
-| 183 | c2B | 17214-17298 | 9:33.8-9:36.6 | moves | Grok's Maya lived on campus and borrowed more. |
-| 184 | c2C | 17299-17386 | 9:36.6-9:39.6 | moves | She doesn't pass the electrician until year 20. |
-| 185 | sr | 17387-17441 | 9:39.6-9:41.4 | moves | And here's the strangest one. |
-| 186 | srB | 17442-17499 | 9:41.4-9:43.3 | moves | We changed a single thing. |
-| 187 | srC | 17500-17617 | 9:43.3-9:47.3 | moves | What if the parents made $70,000 a year, instead of $105,000? |
-| 188 | on | 17618-17740 | 9:47.3-9:51.4 | moves | The University of Oklahoma has a new program for families in that range. |
-| 189 | onB | 17741-17847 | 9:51.4-9:54.9 | moves | Starting this fall, it can cover the average tuition and fees. |
-| 190 | onC | 17848-17951 | 9:54.9-9:58.4 | moves | In our projection, Maya ends up about $40,000 richer, |
-| 191 | onD | 17952-18013 | 9:58.4-10:00.5 | moves | because her parents earn less. |
-| 192 | gu | 18014-18099 | 10:00.5-10:03.3 | moves | How good were the AI models at guessing all this? |
-| 193 | guB | 18100-18166 | 10:03.3-10:05.6 | moves | We asked them for a number up front. |
-| 194 | guC | 18167-18354 | 10:05.6-10:11.8 | moves | Gemini guessed its electrician would have $125,000 at year 10. It was almost $300,000. |
-| 195 | ng | 18355-18404 | 10:11.8-10:13.5 | moves | ChatGPT wouldn't guess. |
-| 196 | ngB | 18405-18534 | 10:13.5-10:17.8 | moves | It put down 0 for both kids, and said it didn't have enough information. |
-| 197 | ngC | 18535-18673 | 10:17.8-10:22.5 | moves | Honestly? That might be the most responsible thing anybody said all day. |
-| 198 | en1 | 18674-18749 | 10:22.5-10:25.0 | moves | So nobody proved that college is a scam, |
-| 199 | en1B | 18750-18821 | 10:25.0-10:27.4 | moves | or that the trades always win. |
-| 200 | en1C | 18822-18890 | 10:27.4-10:29.7 | moves | What mattered most was how much you borrow, |
-| 201 | en1D | 18891-18966 | 10:29.7-10:32.2 | moves | and how soon you start getting paid. |
-| 202 | wp | 18967-19036 | 10:32.2-10:34.6 | moves | The winning plan used both. |
-| 203 | wpB | 19037-19101 | 10:34.6-10:36.7 | moves | 1 kid in college, living at home. |
-| 204 | wpC | 19102-19198 | 10:36.7-10:40.0 | moves | 1 kid in a trade, getting paid to learn. |
-| 205 | qu | 19199-19252 | 10:40.0-10:41.8 | moves | So what would you tell your kid? |
-| 206 | quB | 19253-19330 | 10:41.8-10:44.4 | moves | College, a trade, or start Monday? |
-| 207 | quC | 19331-19376 | 10:44.4-10:45.9 | moves | Tell me in the comments. |
-| 208 | nx | 19377-19514 | 10:45.9-10:50.5 | moves | Next, 4 AI models get 20 years to end crime. |
+| 104 | gnB | 8833-8941 | 4:54.4-4:58.1 | moves | in 2 rounds out of 3. Also its own plan. |
+| 105 | sb | 8942-9061 | 4:58.1-5:02.1 | moves | Hey, real quick, if you're enjoying this, a subscribe will really help. |
+| 106 | sbB | 9062-9128 | 5:02.1-5:04.3 | moves | Okay. Let's see the money. |
+| 107 | y1 | 9129-9203 | 5:04.3-5:06.8 | moves | Start the clock at graduation. |
+| 108 | y1B | 9204-9308 | 5:06.8-5:10.3 | moves | In year 1, Luke the electrician makes about $40,000, |
+| 109 | y1C | 9309-9362 | 5:10.3-5:12.1 | moves | and lives at home. |
+| 110 | y1D | 9363-9446 | 5:12.1-5:14.9 | moves | Maya the engineer makes a little from a part-time job, |
+| 111 | y1E | 9447-9499 | 5:14.9-5:16.7 | moves | and borrows the rest. |
+| 112 | y4 | 9500-9736 | 5:16.7-5:24.6 | moves | By the end of year 4, Gemini's Luke has about $114,000 saved. Maya owes $53,000. |
+| 113 | y4B | 9737-9874 | 5:24.6-5:29.2 | moves | They're twins, and they're $167,000 apart. |
+| 114 | cd | 9875-9944 | 5:29.2-5:31.5 | moves | And that's the cheap way to do college. |
+| 115 | cdB | 9945-10132 | 5:31.5-5:37.8 | moves | Grok's Maya, living on campus, owes about $105,000. Claude's owes about $85,000. |
+| 116 | pl | 10133-10232 | 5:37.8-5:41.1 | moves | Only about $28,000 of that is in Maya's name. |
+| 117 | plB | 10233-10324 | 5:41.1-5:44.2 | moves | That's why the AI models said she was under her limit. |
+| 118 | plC | 10325-10401 | 5:44.2-5:46.7 | moves | The rest is loans in her parents' name. |
+| 119 | plD | 10402-10460 | 5:46.7-5:48.7 | moves | It's still the family's money. |
+| 120 | cp | 10461-10522 | 5:48.7-5:50.8 | moves | Then college starts to pay. |
+| 121 | cpB | 10523-10749 | 5:50.8-5:58.3 | moves | In year 5, Maya the civil engineer starts at $66,000. By year 10, she makes about $102,000 a year. |
+| 122 | cpC | 10750-10825 | 5:58.3-6:00.9 | moves | Luke makes about $77,000. |
+| 123 | tn | 10826-10883 | 6:00.9-6:02.8 | moves | So here's year 10. |
+| 124 | tnB | 10884-10972 | 6:02.8-6:05.8 | moves | Everything saved, minus everything owed, for both twins, |
+| 125 | tnD | 10973-11079 | 6:05.8-6:09.3 | moves | plus any help from their parents that never got used. |
+| 126 | fg | 11080-11201 | 6:09.3-6:13.4 | moves | Grok's family has $242,000. |
+| 127 | fgB | 11202-11246 | 6:13.4-6:14.9 | moves | Maya's loans are paid off, |
+| 128 | fgC | 11247-11311 | 6:14.9-6:17.1 | moves | but they ate up years of her pay. |
+| 129 | fgD | 11312-11442 | 6:17.1-6:21.4 | moves | And Luke's factory job tops out lower than any other job here. |
+| 130 | fc | 11443-11536 | 6:21.4-6:24.6 | moves | Claude's family has $268,000. |
+| 131 | fcB | 11537-11668 | 6:24.6-6:29.0 | moves | And in fairness to Claude, we couldn't find what its plumbing program pays, |
+| 132 | fcC | 11669-11731 | 6:29.0-6:31.1 | moves | so we used a low local number. |
+| 133 | fcD | 11732-11804 | 6:31.1-6:33.5 | moves | If it pays like the electricians' union does, |
+| 134 | fcE | 11805-11870 | 6:33.5-6:35.7 | moves | Claude jumps to second place. |
+| 135 | fcF | 11871-11923 | 6:35.7-6:37.5 | moves | Gemini still wins. |
+| 136 | fp | 11924-12032 | 6:37.5-6:41.1 | moves | ChatGPT's family has $375,000. |
+| 137 | fe | 12033-12234 | 6:41.1-6:47.8 | moves | And Gemini's has $480,000. $105,000 more than second place. |
+| 138 | feB | 12235-12386 | 6:47.8-6:52.9 | moves | Most of that is Luke. By himself, he has almost $300,000. |
+| 139 | un | 12387-12473 | 6:52.9-6:55.8 | moves | Here's one I didn't expect. At year 10, |
+| 140 | unB | 12474-12590 | 6:55.8-6:59.7 | moves | ChatGPT's Maya, with the 2-year degree, is still ahead of |
+| 141 | unC | 12591-12825 | 6:59.7-7:07.5 | moves | every Maya who went for 4 years. $174,000, against $161,000 for the best engineer. |
+| 142 | ou | 12826-12909 | 7:07.5-7:10.3 | moves | Now the outlook points. The state expects |
+| 143 | ouB | 12910-13164 | 7:10.3-7:18.8 | moves | about 920 openings a year for electricians. For civil engineers, about 170. For drafters, 140. |
+| 144 | ai | 13165-13209 | 7:18.8-7:20.3 | moves | And what about AI? |
+| 145 | aiB | 13210-13338 | 7:20.3-7:24.6 | moves | We gave all 4 models the government's official task list for each job, |
+| 146 | aiC | 13339-13453 | 7:24.6-7:28.5 | moves | and asked how much of it machines could do by 2032. |
+| 147 | aiD | 13454-13521 | 7:28.5-7:30.7 | moves | That's their opinion, not a fact. |
+| 148 | sh | 13522-13628 | 7:30.7-7:34.3 | moves | Electrician came out the safest. About a quarter of the work. |
+| 149 | shB | 13629-13688 | 7:34.3-7:36.3 | moves | Diesel mechanic, about a third. |
+| 150 | shC | 13689-13754 | 7:36.3-7:38.5 | moves | Engineering, a little over half. |
+| 151 | shD | 13755-13950 | 7:38.5-7:45.0 | moves | And drafting, the job ChatGPT picked for Maya, was the worst of all. About two thirds. |
+| 152 | gs | 13951-14014 | 7:45.0-7:47.2 | moves | Even Gemini said it about its own pick. |
+| 153 | gsB | 14015-14186 | 7:47.2-7:52.9 | moves | It expects routine drafting, basic calculations and cost estimates to get automated. |
+| 154 | gsC | 14187-14331 | 7:52.9-7:57.7 | moves | So Maya's first job would look less like doing the math, and more like checking it. |
+| 155 | to | 14332-14540 | 7:57.7-8:04.7 | moves | Add it all up. Grok, 25 points. Claude, 39. ChatGPT, 56. |
+| 156 | toB | 14541-14626 | 8:04.7-8:07.6 | moves | And Gemini wins, with almost 80. |
+| 157 | wr | 14627-14704 | 8:07.6-8:10.2 | moves | But that's if everything goes to plan. |
+| 158 | wrB | 14705-14799 | 8:10.2-8:13.3 | moves | So we ran it again, and made it all go wrong. |
+| 159 | wrC | 14800-14893 | 8:13.3-8:16.5 | moves | School or training takes an extra year. |
+| 160 | wrD | 14894-14956 | 8:16.5-8:18.6 | moves | The first job shows up 6 months late. |
+| 161 | wrE | 14957-15025 | 8:18.6-8:20.9 | moves | And the raises never come. |
+| 162 | bd | 15026-15145 | 8:20.9-8:24.9 | moves | Gemini's family drops from $480,000 to $70,000. |
+| 163 | bdB | 15146-15220 | 8:24.9-8:27.4 | moves | Maya still owes money at year 10. |
+| 164 | bdC | 15221-15308 | 8:27.4-8:30.3 | moves | Grok's family ends up $16,000 in the hole. |
+| 165 | nw | 15309-15353 | 8:30.3-8:31.8 | moves | And the winner changes. |
+| 166 | nwB | 15354-15451 | 8:31.8-8:35.1 | moves | ChatGPT comes out on top, by about a point. |
+| 167 | nwC | 15452-15515 | 8:35.1-8:37.2 | moves | 2 short, cheap programs. |
+| 168 | nwD | 15516-15599 | 8:37.2-8:40.0 | moves | Nobody gets rich, but nobody gets buried either. |
+| 169 | gr | 15600-15672 | 8:40.0-8:42.4 | moves | And things do go wrong. |
+| 170 | grB | 15673-15893 | 8:42.4-8:49.8 | moves | At the University of Oklahoma, about 3 out of 4 students graduate within 6 years. A little over half make it in 4. |
+| 171 | ac | 15894-15971 | 8:49.8-8:52.4 | moves | Apprenticeships are no safer. In one count of |
+| 172 | acB | 15972-16198 | 8:52.4-8:60.0 | moves | 335,000 construction apprentices, 40% had quit or been dropped. Only a quarter had finished. |
+| 173 | acC | 16199-16255 | 8:60.0-9:01.9 | moves | The rest were still in it. |
+| 174 | up | 16256-16337 | 9:01.9-9:04.6 | moves | There's one more thing holding up Gemini's win. |
+| 175 | upB | 16338-16471 | 9:04.6-9:09.1 | moves | The union publishes what a fully trained electrician makes, so we used it. |
+| 176 | upC | 16472-16545 | 9:09.1-9:11.5 | moves | Without that number, Gemini still wins. |
+| 177 | upD | 16546-16666 | 9:11.5-9:15.6 | moves | But its lead over ChatGPT shrinks to about 4 points. |
+| 178 | cc | 16667-16775 | 9:15.6-9:19.2 | moves | So, does college ever catch up? We kept the clock running. |
+| 179 | ccB | 16776-16946 | 9:19.2-9:24.9 | moves | In Gemini's plan, Maya the engineer finally passes Luke the electrician in year 16. |
+| 180 | ccC | 16947-16992 | 9:24.9-9:26.4 | moves | They're about 34. |
+| 181 | c2 | 16993-17099 | 9:26.4-9:30.0 | moves | Against ChatGPT's diesel mechanic, it's year 11. |
+| 182 | c2B | 17100-17184 | 9:30.0-9:32.8 | moves | Grok's Maya lived on campus and borrowed more. |
+| 183 | c2C | 17185-17272 | 9:32.8-9:35.8 | moves | She doesn't pass the electrician until year 20. |
+| 184 | sr | 17273-17327 | 9:35.8-9:37.6 | moves | And here's the strangest one. |
+| 185 | srB | 17328-17385 | 9:37.6-9:39.5 | moves | We changed a single thing. |
+| 186 | srC | 17386-17503 | 9:39.5-9:43.5 | moves | What if the parents made $70,000 a year, instead of $105,000? |
+| 187 | on | 17504-17626 | 9:43.5-9:47.6 | moves | The University of Oklahoma has a new program for families in that range. |
+| 188 | onB | 17627-17733 | 9:47.6-9:51.1 | moves | Starting this fall, it can cover the average tuition and fees. |
+| 189 | onC | 17734-17837 | 9:51.1-9:54.6 | moves | In our projection, Maya ends up about $40,000 richer, |
+| 190 | onD | 17838-17899 | 9:54.6-9:56.7 | moves | because her parents earn less. |
+| 191 | gu | 17900-17985 | 9:56.7-9:59.5 | moves | How good were the AI models at guessing all this? |
+| 192 | guB | 17986-18052 | 9:59.5-10:01.8 | moves | We asked them for a number up front. |
+| 193 | guC | 18053-18240 | 10:01.8-10:08.0 | moves | Gemini guessed its electrician would have $125,000 at year 10. It was almost $300,000. |
+| 194 | ng | 18241-18290 | 10:08.0-10:09.7 | moves | ChatGPT wouldn't guess. |
+| 195 | ngB | 18291-18420 | 10:09.7-10:14.0 | moves | It put down 0 for both kids, and said it didn't have enough information. |
+| 196 | ngC | 18421-18559 | 10:14.0-10:18.7 | moves | Honestly? That might be the most responsible thing anybody said all day. |
+| 197 | en1 | 18560-18635 | 10:18.7-10:21.2 | moves | So nobody proved that college is a scam, |
+| 198 | en1B | 18636-18707 | 10:21.2-10:23.6 | moves | or that the trades always win. |
+| 199 | en1C | 18708-18776 | 10:23.6-10:25.9 | moves | What mattered most was how much you borrow, |
+| 200 | en1D | 18777-18852 | 10:25.9-10:28.4 | moves | and how soon you start getting paid. |
+| 201 | wp | 18853-18922 | 10:28.4-10:30.8 | moves | The winning plan used both. |
+| 202 | wpB | 18923-18987 | 10:30.8-10:32.9 | moves | 1 kid in college, living at home. |
+| 203 | wpC | 18988-19084 | 10:32.9-10:36.2 | moves | 1 kid in a trade, getting paid to learn. |
+| 204 | qu | 19085-19138 | 10:36.2-10:38.0 | moves | So what would you tell your kid? |
+| 205 | quB | 19139-19216 | 10:38.0-10:40.6 | moves | College, a trade, or start Monday? |
+| 206 | quC | 19217-19262 | 10:40.6-10:42.1 | moves | Tell me in the comments. |
+| 207 | nx | 19263-19400 | 10:42.1-10:46.7 | moves | Next, 4 AI models get 20 years to end crime. |

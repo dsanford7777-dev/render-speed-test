@@ -15,7 +15,7 @@ export const race = (key: string, title: string, lines: Line[], n: number, lo: n
   const X = (y: number) => 215 + (y / years) * 930, Y = (v: number) => 700 - ((v / 1000 - lo) / (hi - lo)) * 440;
   if (mark >= 0) rect(g, "#ffd23a", X(mark) - 26, 250, 52, 450);
   for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) { rect(g, v === 0 ? INK : "#d8ccaa", 215, Y(v * 1000) - (v === 0 ? 4 : 2), 930, v === 0 ? 8 : 4); txt(g, v < 0 ? `-$${-v}K` : `$${v}K`, 200, Y(v * 1000), 46, 180, "#4a4234", "right"); }
-  for (let y = 0; y <= years; y += years > 12 ? 4 : 2) txt(g, y ? `YR ${y}` : "START", X(y) - (y === years ? 26 : 0), 745, 44, 130, "#4a4234");
+  for (let y = 0; y <= years; y += years > 12 ? 4 : 2) txt(g, y ? `YR ${y}` : "START", X(y) - (y === years ? (years > 12 ? 40 : 26) : 0), 752, years > 12 ? 37 : 44, 130, "#4a4234");
   lines.forEach((l, i) => {
     g.strokeStyle = l.col; g.lineWidth = 18; g.lineJoin = "round"; g.lineCap = "round";
     g.beginPath(); g.moveTo(X(0), Y(0)); l.v.slice(0, n).forEach((v, k) => g.lineTo(X(k + 1), Y(v))); g.stroke();

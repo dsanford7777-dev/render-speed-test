@@ -48,9 +48,11 @@ Recomputed from the run files. A board is listed by its title, with its rows in 
 | BAD LUCK POINTS | verified | run `careers-1b/score.json` | ChatGPT 77.1, Gemini 75.7, Claude 70.8, Grok 51.6 |
 | OU: WHO GRADUATES | verified | `experiments/cfp/careers-okc-final` (make_options.py sources) | 75% in 6 years, 56% in 4 (2017 cohort) |
 | 335,000 APPRENTICES | verified | `experiments/cfp/careers-okc-final` (make_options.py sources) | 335,212: 40.1% cancelled, 24.8% completed |
-| WITHOUT UNION PAY | verified | claims.md what-ifs | Gemini 80.6, ChatGPT 76.8 |
+| RESCORED, NO UNION PAY | verified | claims.md what-ifs | Gemini 80.6, ChatGPT 76.8 |
+| 80 POINTS | verified | score.json | Gemini 79.6, the voice says almost 80 |
+| Gemini | verified | score.json | names whose points the label shows |
 | GROK'S MAYA CATCHES UP | verified | run `careers-1b/score.json` | Grok's Maya passes Gemini's electrician in year 20 (666,893 v 645,641) |
 | WHAT IF THEY MADE | verified | sheet `family` | $105K v $70K |
 | LUKE AT YEAR 10 | verified | run `careers-1b/score.json` | Gemini's guess 125,000; our code 298,621 |
 | CHATGPT'S GUESS | verified | run careers-1b finals | 0 for both |
-| Signs in the sets | verified | claims.md | THE PLAN, JOB FACTS, OKLAHOMA CITY, CLASS OF 2027, ENGINEERING, WHICH PATH?, TULSA, TULSA AREA 115 MILES, COMMUNITY COLLEGE, JOB OPENINGS, NOT HIRING, HELP WANTED, TUITION AND FEES HELP, COLLEGE / A TRADE / MONDAY: names or words from the line; 115 miles is the distance in claims.md |
+| Signs in the sets | verified | claims.md | THE PLAN, JOB FACTS, TASK LIST, UNION PAY, "YEAR 10: $?" (the page headings), "80 POINTS / Gemini" (79.6, spoken as almost 80), RESCORED NO UNION PAY (80.6 v 76.8), OKLAHOMA CITY, CLASS OF 2027, ENGINEERING, WHICH PATH?, TULSA, TULSA AREA 115 MILES, COMMUNITY COLLEGE, JOB OPENINGS, NOT HIRING, HELP WANTED, TUITION AND FEES HELP, COLLEGE / A TRADE / MONDAY: names or words from the line; 115 miles is the distance in claims.md |

@@ -35,7 +35,8 @@ const SAD: Expr[] = ["nervous", "nervous", "sad", "nervous"];
 const one = (k: string, s = 1.15, x = -0.7, z = 17, ry = 0): PR[] => [[k, x, 0, z, s, ry]];
 const PANEL = one("panel", 1.0), SPOOL = one("spool", 1.5, -0.7, 17, 0.5), ENG = one("engine", 1.15, -0.75), PRESS = one("press", 0.95, -0.75, 17.2), PIPE = one("pipework", 1.05), MODEL = one("model", 1.1, -0.75), SCR = one("screen", 1.0, -0.8), SCRB = one("screenB", 1.0, -0.8), SCRM = one("screenM", 1.0, -0.8), ROBOT = one("robot", 1.05, -0.8), BOOKS = one("books", 1.2, -0.6), TOOLS = one("toolbox", 1.25, -0.65), EASEL = one("easel", 1.05), PRINTER = one("printer", 1.15, -0.7, 16.9), BOX = one("ballot", 1.1, -0.7, 16.9), SAFE = one("safe", 1.15);
 const cash = (n: number): PR[] => one("cash:" + n, 1.1, -0.75), loans = (n: number): PR[] => one("loans:" + n, 1.15, -0.65), post = (t: string): PR[] => one("post:" + t, 1.15, -0.75);
-const PAPERS = [0, 1, 2, 3].map((i) => ({ k: "paper", p: [2.4 - i * 1.6, 0.84, 15.95] as [number, number, number], s: 1.2 }));
+const sheets = (k: string) => [0, 1, 2, 3].map((i) => ({ k, p: [2.4 - i * 1.6, 0.84, 15.95] as [number, number, number], s: 1.2 }));
+const PAPERS = sheets("paper"), TASKS = sheets("paper:TASK LIST"), CARD = (t: string) => one("easel:" + t, 1.05);
 const NS: X = { nosign: true };
 // the yearly money lines (experiments/cfp/careers.py; years 11 to 20 by the same rules)
 const GM = [-12324, -25301, -38943, -53261, -33096, -5928, 27815, 67492, 112988, 161061, 211736, 265039, 320998, 379637, 440985, 505068, 571913, 641504, 713848, 786915];
@@ -72,7 +73,7 @@ const C: [string, number, Spec][] = [
   // 12 Claude
   ["cu", A(12), cl("office", "claude", "smile")], ["cuB", w(12, "for") + 4, hp("studio", SCRB, ["claude", "maya"], ["smile", "smile"], -1)], ["cuC", w(12, "roads"), st("bridge", "mayaC", "beam")], ["cuD", w(12, "she'd"), pp("campus", ["maya", "claude"], ["smile", "smile"])],
   // 13 the wrong local
-  ["wl", A(13), hp("site", PANEL, ["claude", "lukeE"], ["smile", "smile"])], ["wlB", w(13, "one"), hp("home", post("TULSA"), ["claude"], ["shock"], -1)], ["wlC", w(13, "the", 2), ro("home", ["maya", "luke"], ["nervous", "nervous"])],
+  ["wl", A(13), hp("site", PANEL, ["claude", "lukeE"], ["smile", "smile"])], ["wlB", w(13, "one"), hp("site", post("TULSA"), ["claude"], ["shock"], -1)], ["wlC", w(13, "the", 2), ro("home", ["maya", "luke"], ["nervous", "nervous"])],
   // 14 plumbing
   ["pb", A(14), tw("office", "claude", HOST, "nervous", "resolve")], ["pbB", w(14, "switched"), hp("pipes", PIPE, ["lukeP", "claude"], ["smile", "smile"])], ["pbC", w(14, "it", 2), hp("pipes", cash(1), ["lukeP"], ["beam"], -1)], ["pbD", w(14, "but"), le("pipes", "lukeP", br("ap", "PLUMBING PROGRAM", [["APPLY", "300-400", 1, BLUE], ["GET IN", "10-25", 0.05, RED]], [W(14, "300"), W(14, "10")]), "nervous")],
   // 15 Grok
@@ -84,11 +85,11 @@ const C: [string, number, Spec][] = [
   // 18 ChatGPT
   ["cg", A(18), hp("studio", SCR, ["gpt", "maya"], ["smile", "smile"])], ["cgB", w(18, "then"), hp("office", loans(14), ["gpt"], ["shock"], -1)], ["cgC", w(18, "and"), cl("studio", "gpt", "resolve")], ["cgD", w(18, "it", 3), pp("campus", ["gpt", "maya"], ["resolve", "shock"])],
   // 19
-  ["dr", A(19), hp("campus", post("COMMUNITY/COLLEGE"), ["maya"], ["smile"], -1)], ["drB", w(19, "living"), tw("kitchen", "maya", "dana", "smile", "smile")], ["drC", w(19, "that's"), hp("studio", SCRB, ["mayaD"], ["smile"])], ["drD", w(19, "into"), hp("site", one("easelP", 1.05), ["mayaC", "lukeE"], ["beam", "smile"], -1)],
+  ["dr", A(19), hp("campus", post("COMMUNITY/COLLEGE"), ["maya"], ["smile"], -1)], ["drB", w(19, "living"), tw("kitchen", "maya", "dana", "smile", "smile")], ["drC", w(19, "that's"), hp("studio", SCRB, ["mayaD"], ["smile"])], ["drD", w(19, "into"), hp("site", one("easelP", 1.05), ["mayaD"], ["beam"], -1)],
   // 20
   ["dm", A(20), hp("garage", ENG, ["lukeD"], ["beam"])], ["dmB", w(20, "for"), le("garage", "lukeD", bg("dt", "DIESEL TRAINING", "$3,000", "ABOUT 9 MONTHS", W(20, "3000"), GPT), "smile")], ["dmC", w(20, "chatgpt"), hp("garage", TOOLS, ["gpt", "lukeD"], ["resolve", "smile"], -1)],
   // 21 Gemini
-  ["ge", A(21), hp("bridge", MODEL, ["gemini", "mayaC"], ["smile", "smile"])], ["geB", w(21, "but"), pp("campus", ["maya"], ["smile"], -1)], ["geC", w(21, "living"), dv("home", 8, -7, ["maya"], ["smile"])], ["geD", w(21, "for", 2), hp("site", PANEL, ["lukeE"], ["beam"], -1)], ["geE", w(21, "and", 3), cl("site", "gemini", "beam")],
+  ["ge", A(21), hp("bridge", MODEL, ["gemini", "mayaC"], ["smile", "smile"])], ["geB", w(21, "but"), pp("campus", ["maya"], ["smile"], -1)], ["geC", w(21, "living"), (s, f) => DRIVE("home", 8, -7, ["maya"], ["smile"], s, f, { props: [{ k: "car", p: [-1.7, 0.05, 20.2], ry: Math.PI, s: 1.25 }] })], ["geD", w(21, "for", 2), hp("site", PANEL, ["lukeE"], ["beam"], -1)], ["geE", w(21, "and", 3), cl("site", "gemini", "beam")],
   // 22 the twins choose
   ["ch", A(22), hp("kitchen", SAFE, ["maya", "luke"], ["resolve", "resolve"])], ["chB", w(22, "we"), fo("vote", "resolve", 1, { props: PAPERS })], ["chC", w(22, "as"), hp("vote", EASEL, ["gpt", "gemini"], ["resolve", "resolve"], -1)], ["chD", w(22, "no"), hp("vote", BOX, ["claude"], ["resolve"])],
   // 23
@@ -98,9 +99,9 @@ const C: [string, number, Spec][] = [
   // 25 its own plan
   ["nv", A(25), hp("vote", EASEL, ["grok", "gpt"], ["resolve", "resolve"])], ["nvB", w(25, "and"), cl("office", HOST, "smile")], ["nvC", w(25, "claude"), hp("vote", EASEL, ["claude"], ["resolve"], -1)], ["nvD", w(25, "and", 2), pp("campus", ["claude"], ["shock"])], ["nvE", w(25, "3"), le("vote", "claude", bg("nv", "CLAUDE SAID NEVER", "3 OF 3", "TO THE STILLWATER PLAN", W(25, "3"), CLA), "resolve")], ["nvF", w(25, "too"), hp("office", loans(14), ["claude"], ["shock"])],
   // 26
-  ["gn", A(26), hp("plant", PRESS, ["grok"], ["nervous"])], ["gnB", w(26, "in"), le("plant", "grok", bg("gn", "GROK SAID NEVER", "2 OF 3", "TO THE FACTORY JOB", W(26, "2"), GRO), "nervous", -1)], ["gnC", w(26, "so"), tw("vote", "claude", "grok", "nervous", "nervous")],
+  ["gn", A(26), hp("plant", PRESS, ["grok"], ["nervous"])], ["gnB", w(26, "in"), le("plant", "grok", bg("gn", "GROK SAID NEVER", "2 OF 3", "TO THE FACTORY JOB", W(26, "2"), GRO), "nervous", -1)],
   // 27 subscribe (people on the left, the card is on the right)
-  ["sb", A(27), st("kitchen", "dana", "smile")], ["sbB", w(27, "okay"), st("office", "gemini", "smile", 1)],
+  ["sb", A(27), st("kitchen", "dana", "smile")], ["sbB", w(27, "okay"), hp("office", SAFE, ["gemini"], ["smile"], 1)],
   // 28 year 1
   ["y1", A(28), pp("grad", ["mayaG", "lukeG"], ["smile", "smile"], 1, { nosign: false })], ["y1B", w(28, "in"), hp("site", SPOOL, ["lukeE"], ["beam"])], ["y1C", w(28, "and"), tw("kitchen", "luke", "mark", "smile", "smile", -1)], ["y1D", w(28, "maya"), hp("campus", BOOKS, ["maya"], ["resolve"], -1)], ["y1E", w(28, "and", 2), hp("kitchen", loans(3), ["maya", "dana"], ["nervous", "nervous"])],
   // 29 year 4
@@ -126,7 +127,7 @@ const C: [string, number, Spec][] = [
   // 39 the outlook
   ["ou", A(39), hp("site", post("JOB/OPENINGS"), ["lukeE"], ["smile"])], ["ouB", w(39, "about"), le("office", "gemini", br("ou", "OPENINGS A YEAR", [["ELECTRICIAN", "920", 1, LUKE], ["CIVIL ENG.", "170", 0.185, MAYA], ["DRAFTER", "140", 0.152, GPT]], [W(39, "920"), W(39, "170"), W(39, "140")]), "resolve")],
   // 40 what about AI
-  ["ai", A(40), hp("studio", ROBOT, ["gemini"], ["resolve"], -1)], ["aiB", w(40, "we"), fo("office", "resolve", 1, { props: PAPERS })], ["aiC", w(40, "and", 2), hp("site", ROBOT, ["grok", "claude"], ["resolve", "resolve"])], ["aiD", w(40, "that's"), cl("office", HOST, "resolve", -1)],
+  ["ai", A(40), hp("studio", ROBOT, ["gemini"], ["resolve"], -1)], ["aiB", w(40, "we"), fo("office", "resolve", 1, { props: TASKS })], ["aiC", w(40, "and", 2), hp("site", ROBOT, ["grok", "claude"], ["resolve", "resolve"])], ["aiD", w(40, "that's"), cl("office", HOST, "resolve", -1)],
   // 41
   ["sh", A(41), hp("site", PANEL, ["lukeE"], ["beam"])], ["shB", w(41, "diesel"), hp("garage", ENG, ["lukeD"], ["smile"], -1)], ["shC", w(41, "engineering"), hp("bridge", MODEL, ["mayaC"], ["nervous"])], ["shD", w(41, "and"), le("studio", "gpt", br("sh", "TASKS AI COULD DO", [["ELECTRICIAN", "25%", 0.253, LUKE], ["DIESEL", "34%", 0.343, BLUE], ["CIVIL ENG.", "53%", 0.531, MAYA], ["DRAFTER", "65%", 0.654, GPT]], [w(41, "and"), w(41, "and"), w(41, "and"), W(41, "worst")]), "nervous")],
   // 42
@@ -144,7 +145,7 @@ const C: [string, number, Spec][] = [
   // 48
   ["ac", A(48), hp("site", SPOOL, ["lukeE"], ["nervous"])], ["acB", w(48, "335000"), le("site", "lukeE", br("ac", "335,000 APPRENTICES", [["QUIT OR CUT", "40%", 0.401, RED], ["FINISHED", "25%", 0.248, GREEN]], [W(48, "40"), W(48, "quarter")]), "nervous")], ["acC", w(48, "the"), hp("site", PANEL, ["lukeE", HOST], ["resolve", "resolve"], -1)],
   // 49
-  ["up", A(49), cl("site", "gemini", "nervous", -1)], ["upB", w(49, "the"), hp("site", EASEL, ["lukeE", HOST], ["smile", "resolve"])], ["upC", w(49, "without"), tw("vote", "gemini", "gpt", "smile", "nervous")], ["upD", w(49, "but"), le("vote", "gpt", br("up", "WITHOUT UNION PAY", [["GEMINI", "81", 0.806, GEM], ["CHATGPT", "77", 0.768, GPT]], [w(49, "but"), w(49, "but") + 8]), "resolve")],
+  ["up", A(49), cl("site", "gemini", "nervous", -1)], ["upB", w(49, "the"), hp("site", CARD("UNION PAY"), ["lukeE", HOST], ["smile", "resolve"])], ["upC", w(49, "without"), tw("vote", "gemini", "gpt", "smile", "nervous")], ["upD", w(49, "but"), le("vote", "gpt", br("up", "RESCORED, NO UNION PAY", [["GEMINI", "81", 0.806, GEM], ["CHATGPT", "77", 0.768, GPT]], [w(49, "but"), w(49, "but") + 8]), "resolve")],
   // 50 does college catch up
   ["cc", A(50), pp("campus", ["mayaC", "lukeE"], ["resolve", "resolve"])], ["ccB", w(50, "in"), le("bridge", "mayaC", rc("cc", "GEMINI'S TWINS", [{ name: "LUKE", col: LUKE, v: GL }, { name: "MAYA", col: MAYA, v: GM }], 4, 17, w(50, "in"), W(50, "16"), -100, 600, 200, 20, 16), "beam")], ["ccC", w(50, "they're") - 3, tw("home", "mayaC", "lukeE", "beam", "resolve", -1)],
   // 51
@@ -154,7 +155,7 @@ const C: [string, number, Spec][] = [
   // 53
   ["on", A(53), ro("campus", ["dana", "maya", "mark"], ["smile"], 1, NS)], ["onB", w(53, "starting"), hp("campus", post("TUITION/AND FEES/HELP"), ["maya"], ["beam"], -1)], ["onC", w(53, "in", 2), hp("home", cash(8), ["mayaC"], ["beam"])], ["onD", w(53, "because"), tw("kitchen", "mark", "dana", "shock", "shock", -1)],
   // 54
-  ["gu", A(54), fo("office", "nervous", -1)], ["guB", w(54, "we"), hp("office", EASEL, ["gemini"], ["resolve"])], ["guC", w(54, "gemini"), le("site", "gemini", br("gu", "LUKE AT YEAR 10", [["GUESS", "$125K", 0.418, BLUE], ["OUR CODE", "$299K", 1, GEM]], [W(54, "125000"), W(54, "300000")]), "shock")],
+  ["gu", A(54), fo("office", "nervous", -1)], ["guB", w(54, "we"), hp("office", CARD("YEAR 10: $?"), ["gemini"], ["resolve"])], ["guC", w(54, "gemini"), le("site", "gemini", br("gu", "LUKE AT YEAR 10", [["GUESS", "$125K", 0.418, BLUE], ["OUR CODE", "$299K", 1, GEM]], [W(54, "125000"), W(54, "300000")]), "shock")],
   // 55
   ["ng", A(55), cl("office", "gpt", "resolve")], ["ngB", w(55, "it"), le("office", "gpt", bg("ng", "CHATGPT'S GUESS", "$0", "FOR BOTH TWINS", W(55, "0"), GPT), "resolve")], ["ngC", w(55, "honestly"), tw("office", "gpt", HOST, "smile", "smile", -1)],
   // 56
@@ -164,7 +165,7 @@ const C: [string, number, Spec][] = [
   // 58
   ["qu", A(58), tw("kitchen", "mark", "dana", "resolve", "resolve")], ["quB", w(58, "college"), hp("home", [["post:COLLEGE", 0.75, 0, 17.6, 0.8], ["post:A TRADE|#b8521a", -0.68, 0, 17.6, 0.8], ["post:MONDAY|#3f8a5a", -2.1, 0, 17.6, 0.8]], ["luke"], ["resolve"], 1, { people: [{ who: "maya", p: [2.9, 0.05, 17.1], expr: "resolve", look: -1, heading: Math.PI }, { who: "luke", p: [1.9, 0.05, 17.1], expr: "resolve", look: -1, heading: Math.PI }] })], ["quC", w(58, "tell", 2) - 3, st("home", "dana", "smile", 1, NS)],
   // 59 the next test; the end card is on the right
-  ["nx", A(59), st("vote", "claude", "resolve", 1, NS)],
+  ["nx", A(59), st("vote", "gemini", "resolve", 1, { nosign: true, people: ["gemini", "gpt", "grok"].map((who, i) => ({ who, p: [2.9 - i * 1.05, 0.05, 16.6] as [number, number, number], expr: "resolve" as Expr, look: -1, heading: Math.PI })) })],
 ];
 export const STORY = makeStory(C.map(([g, a]) => [g, a]), TOTAL, Object.fromEntries(C.map(([g, , s]) => [g, s])));
 export const { SHOTS, shotAt, specAt, whipAt } = STORY;
@@ -174,5 +175,5 @@ const pill = (g: string, text: string, sub: string, x: number, f0 = 0, y = 15): 
 const name = (g: string, seg: number, q: string, x: number): Item => ({ key: "nm_" + g + q, kind: "pill", text: q.toUpperCase(), f0: Math.max(at(g).a, W(seg, q)), f1: at(g).b, y: 14, x, size: 48 });
 export const ITEMS = (): Item[] => [
   name("fa", 2, "Mark", 23), name("fa", 2, "Dana", 41), name("faB", 2, "Maya", 35), name("faB", 2, "Luke", 65),
-  pill("cuD", "STILLWATER", "", 68), pill("nvD", "STILLWATER", "", 68), pill("fp", "$375,000", "ChatGPT's family", 32), pill("bdC", "-$16,000", "Grok's family", 32),
+  pill("cuD", "STILLWATER", "", 68), pill("nvD", "STILLWATER", "", 68), pill("fp", "$375,000", "ChatGPT's family", 32), pill("toB", "80 POINTS", "Gemini", 32), pill("bdC", "-$16,000", "Grok's family", 32),
 ];
