@@ -80,4 +80,79 @@ None open. The fixes for 29 and 55 are in the script, and 45 now says "the hours
 - 53: this plan runs on 3,543 hours and the AIs were held to 3,500. The city's real shifts also touch 36 on duty for a moment on one day. Too small to matter; the description could say it.
 - 38: the plan that got 22 points worse is GPT's from segments 29 to 31. Segment 29 now tells the missing step, so the line stands.
 - say and show match in all 60 segments (compared by script; only numbers and "A.I." differ).
-- The replay was not re-run; its scores are read from its output files. On-screen labels were not checked, there are none yet.
+- The replay was not re-run; its scores are read from its output files. On-screen labels: see the last section.
+
+## On-screen text
+
+| label | status | source | note |
+|---|---|---|---|
+| SIMULATION: TODAY | verified | story.ts REPLAY; trace.py | Clips `today` (a Tuesday) and `massT` (the disaster Friday): city's 2026 shifts, guessed waiting places. Fits the words each time |
+| SIMULATION: GEMINI | verified | trace.py; summary.json | Gemini try 1 final; over the disaster line it is the same plan on the disaster Friday |
+| SIMULATION: GPT, REWRITE | verified | trace.py; summary.json | GPT try 1 final, a Saturday from 1 PM |
+| SIMULATION: GPT, FIRST PLAN | verified | trace.py; summary.json | GPT try 1 first plan, a Saturday from 1 PM |
+| SIMULATION: CLAUDE | verified | trace.py; summary.json | Claude try 1 final |
+| SIMULATION: GROK | verified | trace.py; summary.json | Grok try 2 final; Lakeshore 65.6 against 65.7 today, so 'about as well' fits |
+| SIMULATION: CLAUDE'S LEAN FLEET | verified | trace.py; summary.json | Claude try 2, plan with no hours limit |
+| SIMULATION: OUR LIST | verified | trace.py | City's shifts with our simple list |
+| REAL 2025: GREEN = 90% ON TIME, RED = 60% | verified | data.ts AREAS; city.ts heat(); prompt.txt | Changed: the map is now coloured from the 2025 shares in prompt.txt (Lakeshore 62, Visitacion Valley 57). Was: TODAY: GREEN = ON TIME MORE OFTEN |
+| CLAUDE: GREEN = 90% ON TIME, RED = 60% | verified | data.ts AREAS; city.ts heat() | Changed as the checker asked. Was: CLAUDE: GREEN = ON TIME MORE OFTEN |
+| GEMINI: GREEN = 90% ON TIME, RED = 60% | verified | data.ts AREAS; city.ts heat() | Changed as the checker asked. Was: GEMINI: GREEN = ON TIME MORE OFTEN |
+| OUR LIST: GREEN = 90% ON TIME, RED = 60% | verified | data.ts AREAS; replay-2026-simple-list.json | Changed as the checker asked. Was: OUR LIST: GREEN = ON TIME MORE OFTEN |
+| CITY'S GOAL LAST MET: 2023, IN JULY | verified | city-score.csv | July 2023 90.47%; no month since is at 90% |
+| EVERY AMBULANCE CALL: CAME IN, NEAREST CORNER, ARRIVED, FREE AGAIN | verified | prep.py; README-ambulance.md | Changed as the checker asked. Was: EVERY 911 CALL: CAME IN, NEAREST CORNER, ARRIVED, FREE AGAIN |
+| 2ND HALF OF 2025: REAL LIFE 84.7%, OUR COPY 84.2% | verified | real.pkl recomputed; README-ambulance.md | 84.68% of 24,344 calls; 84.2% read from the gate result, not re-run |
+| 2 LIMITS: 3,500 HOURS A WEEK, 35 ON DUTY AT ONCE | verified | prompt.txt | City ambulances only |
+| CALLS IN THE TEST: 135,000, JAN 1 TO DEC 29, 2026 | verified | real.pkl recomputed | 134,963, rounded; the voice says 'about' |
+| THE NUMBER TO BEAT: 84%, TODAY'S SETUP, REPLAYED | verified | replay-2026.json | 84.03 |
+| REAL LIFE, OUR COUNT: 85.4%, SAME CALLS, 2026 | verified | real.pkl recomputed; replay-2026.json | 85.37 of 49,833. The replay scores 50,327: calls with no usable arrival time are missing here. Under 1% |
+| THE TENDERLOIN: 194, WORST CALLS A WEEK, 2025 | verified | real.pkl recomputed; prompt.txt | 194.3 life-threatening calls a week |
+| THE TENDERLOIN, IN 10 MIN: TODAY 88%, CLAUDE 96% | verified | replay-2026.json | 88.0; mean of finals 96.4. TODAY is the replay's; the voice says 'in our replay' |
+| LAKESHORE, IN 10 MIN: TODAY 66%, CLAUDE 33% | verified | replay-2026.json | 65.7; mean of finals 32.6. TODAY is the replay's (62% in the 2025 records) |
+| EACH AI REVIEWED: THE OTHER 3 PLANS, NAMES REMOVED | verified | ambulance.py review_prompt |  |
+| LAKESHORE, TRY 1: FIRST PLAN 31%, AFTER REVIEW 34% | verified | replay-2026.json | 31.42; 33.504 |
+| CLAUDE'S SCORES: 84.5, 85.4, 82.5, average 84.1 | verified | replay-2026.json | 84.53, 85.44, 82.48, mean 84.15 (84.149); green, green, red against 84.03 |
+| GROK, TRY 2: "OUTER POSTS, PEAK CREWS" | verified | try2-1-plan.json | Exact name of its first plan; the final one has a new name |
+| GROK'S FIRST 2 TRIES: TODAY 84.0%, TRY 1 87.5%, TRY 2 86.3% | verified | replay-2026.json | 84.03, 87.54, 86.29; final plans |
+| GROK, TRY 3: 76.1%, TODAY: 84.0% | verified | replay-2026.json | 76.13, final plan |
+| GPT ON CLAUDE'S PLAN: 43 ON DUTY, LIMIT: 35 | verified | try1-2-review.json | GPT's claim, and it is wrong; the title makes it GPT's |
+| WHAT WE COUNTED: CLAUDE: 29 ON DUTY, GROK: 3,500 HOURS, GEMINI: 34 ON DUTY | verified | hours() and peak() recomputed | Try 1 first plans, the ones GPT reviewed |
+| GPT'S FIRST VERSION: 84.9%, 3,480 HOURS A WEEK | verified | replay-2026.json; hours() recomputed | 84.93 |
+| GPT'S CITY CREWS, SATURDAY: CREWS PLANNED (15 every hour) | verified | summary.json shifts recomputed; prompt.txt | Changed as the checker asked. Was: GPT'S SATURDAY, TRY 1: CREWS PLANNED (15 every hour) |
+| GPT WROTE: 14 ON WEEKDAYS, 10 ON WEEKDAY EVENINGS, 13 ON WEEKENDS | verified | try1-3-final.json | Shortened from its what_changed, no quote marks; the 14 and 13 are daytime crews |
+| GPT SAID: 3,464 HOURS A WEEK | verified | try1-3-final.json | 'totals 3,464 weekly ambulance-hours' |
+| HOURS A WEEK: GPT SAID 3,464, WE COUNTED 2,456 | verified | try1-3-final.json; hours() recomputed |  |
+| GPT'S CITY CREWS, SATURDAY: FIRST PLAN, REWRITE | verified | summary.json shifts recomputed; shifts.pkl | Changed as the checker asked. Was: GPT'S SATURDAY, TRY 1: FIRST PLAN, REWRITE |
+| GPT, TRY 1: 62.9%, EXPECTED: 86.5% | verified | replay-2026.json; try1-3-final.json | 62.91 |
+| GPT'S SCORES: 62.9, 81.4, 78.1, average 74.1 | verified | replay-2026.json | 62.91, 81.41, 78.10, mean 74.14; all red |
+| GEMINI'S SCORES: 88.6, 87.6, 87.4, average 87.9 | verified | replay-2026.json | 88.58, 87.59, 87.40, mean 87.86; all green |
+| AFTER THE REVIEWS: BETTER 9, SAME 1, WORSE 2 | verified | replay-2026.json | Final minus first: 9 up, Claude try 2 the same, GPT try 1 and Grok try 2 down |
+| SLOW HOSPITALS, NORMAL and SLOW: TODAY 84%, 79%; GEMINI 88%, 83% | verified | replay-2026.json | 84.03, 78.88; 87.86, 82.69 |
+| 15% OF CREWS MISSING: TODAY 78%, GEMINI 82%, GPT 64% | verified | replay-2026.json | 78.14, 81.69, 64.02; city crews |
+| 20 HURT, FRIDAYS 7-11 PM: TODAY 47%, GEMINI 57% | verified | replay-2026.json; replay.py mass() | Changed as the checker asked. Was: FRIDAY, 7 TO 11 PM: TODAY 47%, GEMINI 57% |
+| 12 PLANS, GOAL: 90 (all scores and averages) | verified | replay-2026.json | All 16 numbers match; Grok mean 83.32. Green means 'beat 84.0', as the small key says, not 'reached 90' |
+| HOURS A WEEK: TODAY 3,543, CLAUDE 1,744 | verified | replay-2026.json; hours() recomputed | 3,542.7, worked out from the records; Claude try 2, no hours limit |
+| CLAUDE'S LEAN FLEET: 35%, EXPECTED: 90% | verified | replay-2026.json; summary.json | 35.13 |
+| CLAUDE WROTE: "I DID NOT SIMULATE THIS" | verified | try2-4-no-limit.json | Exact opening words of its weak_spot |
+| PAST 90%: HOURS A WEEK: GEMINI 3,940, GEMINI 4,052, GROK 4,180 | verified | hours() recomputed; replay-2026.json | 91.69, 91.26, 91.51. Bars slightly off scale: with 0.83 for 3,940 the others are 0.854 and 0.881 |
+| OUR SIMPLE LIST: 90.6%, THE GOAL: 90% | verified | replay-2026-simple-list.json | 90.56 |
+| IF HALF DON'T GO, ALL GO and HALF GO: OUR LIST 90.6%, 87.7%; GEMINI 87.9%, 85.8% | verified | replay-2026-simple-list.json; replay-2026.json | 90.56, 87.70; 87.86, 85.84 |
+| AI LISTS, CITY SHIFTS: TODAY 84.0%, LOWEST OF 12 85.4%, GEMINI 89.5%+ | verified | replay-2026-mix.json | 85.39; Gemini 89.64, 89.80, 89.49, so the lowest is 89.5 only when rounded |
+| TENDERLOIN (map) | verified | geo.json; prompt.txt | In the right place; the most calls |
+| SOUTH OF MARKET (map) | verified | geo.json; prompt.txt | Right place; second most calls |
+| MISSION (map) | verified | geo.json; prompt.txt | Right place; third most calls |
+| LAKESHORE (map) | verified | geo.json | Right place, southwest corner |
+| VISITACION VALLEY (map) | verified | geo.json; try1-2-review.json | Right place; named by Grok and Gemini as left out |
+| OUTER RICHMOND (map) | verified | geo.json; try1-2-review.json; replay-2026.json | Right place; named by Gemini; -7.0 under Gemini's plans |
+| BAYVIEW (map) | verified | geo.json; try2-3-final.json | Grok's 4th place, S17, is in it |
+| SUNSET (map) | verified | geo.json; try2-3-final.json | Grok's 5th place, S18, is in it |
+| RICHMOND (map) | verified | geo.json; try2-3-final.json | Grok's 6th place, S14, is in the Outer Richmond |
+| INNER SUNSET (map) | verified | geo.json; replay-2026.json | Right place; -9.5 |
+| MARKET & POWELL (map) | verified | replay.py SPOT; trace.json | Changed as the checker asked. Was: MARKET & POWELL (map) |
+| Numbered pins, Claude (1 to 20) | verified | summary.json | Try 1 final, noon to 4 PM; Lakeshore S19 is number 19 of 20 |
+| Numbered pins, Claude before the reviews (1 to 18) | verified | summary.json | Try 1 first plan; no Lakeshore, Visitacion Valley or Outer Richmond |
+| Numbered pins, Grok (up to 7) | verified | summary.json | Try 2 final |
+| Numbered pins, Grok try 3 (5, then 10) | verified | summary.json | First plan 5, final 10 |
+| Numbered pins, Gemini (up to 14) | verified | summary.json | Try 1 final. Repeats are dropped, so pins 12 to 14 are really places 14 to 16; 1 to 11 are exact |
+| Numbered pins, GPT (up to 12) | verified | summary.json | Try 1 first plan |
+| Numbered pins, our list (up to 18) | verified | sim.py greedy_posts recomputed | Weekday noon to 4 PM, from the 2025 calls; same order |
+| GOAL 10:00 MINUTES; 911; OUR PLAN and the building and street signs in the sets | verified | paint.ts; sets.ts | The goal is 10 minutes; the rest is scenery |
