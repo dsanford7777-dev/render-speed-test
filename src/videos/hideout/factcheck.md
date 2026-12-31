@@ -155,7 +155,7 @@ Checked against `experiments/runs/hideout-1/`, by an agent that did not write th
 | `THE 12 GAMES / ALIVE AT THE END: / 19 OF 48` | verified | 55 res | g01-g12 results, recounted | OK. 40%, "about 4 times out of 10" |
 | `REMEMBER / A PLAN FOR A GAME / NOT FOR REAL LIFE` | verified | 58 lmC | README-hideout.md | OK |
 | `IRIS'S BACKUP` | verified | 15 m1T, map note on Hilltop | g02 setup Iris: backup Hilltop | OK |
-| `SOMEBODY HERE?` | verified | 32 n3S, map note on Harbor; 54 bdS, map note on Airport | g03 day 1 scan by Theo; t02 day 3 scan by Iris | OK. Each scan found decoys that look like a human |
+| `DAY 1: SOMEBODY?` / `SOMEBODY HERE?` | verified | 32 n3S, map note on Harbor; 54 bdS, map note on Airport | g03 day 1 scan by Theo; t02 day 3 scan by Iris | OK. Each scan found decoys that look like a human |
 
 ### Maps: humans, taken and named districts, drones
 

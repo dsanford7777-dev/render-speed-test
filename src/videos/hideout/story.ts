@@ -34,7 +34,7 @@ const C: Cut[] = [
   // 2 a game
   one("gm", A(2), (s, f) => MAP(s, f, { toks: G2, dir: -1 })),
   one("gmP", w(2, "the", 1), (s, f) => PLACE("riverside", s, f, ALL4("neutral"))),
-  one("gmE", w(2, "every"), (s, f) => LEAD("claude", s, f, pg("gm", "THIS IS A GAME", ["OUR RULES", "PEOPLE: FICTIONAL", "DECISIONS: REAL"], [0, s.a + 10])(f))),
+  one("gmE", w(2, "every"), (s, f) => LEAD("claude", s, f, pg("gm", "THIS IS A GAME", ["OUR RULES", "PEOPLE: FICTIONAL", "DECISIONS: REAL"], [0, s.a, s.a + 10])(f))),
   // 3 the machines and the four
   one("mc", A(3), (s, f) => TAKE("airport", s, f)),
   one("mcB", w(3, "4"), (s, f) => PLACE("oldtown", s, f, ALL4("nervous"), -1)),
@@ -72,7 +72,7 @@ const C: Cut[] = [
   one("tkM", w(9, "from"), (s, f) => MAP(s, f, { toks: T(["claude", "oldtown", "bunker"], ["gpt", "hilltop", "bunker"]), taken: ["riverside"], warn: "harbor" }, NIGHT)),
   one("tkD", w(9, "if"), (s, f) => TAKE("millyard", s, f, -1)),
   // 10 winning
-  one("wn", A(10), (s, f) => FOUR(s, f, { claude: "relief" }, ["gpt", "grok", "gemini"])),
+  one("wn", A(10), (s, f) => FOUR(s, f, { claude: "neutral" }, ["gpt", "grok", "gemini"])),
   one("wnB", w(10, "if"), (s, f) => PLACE("riverside", s, f, [["claude", 1.8, "neutral"], ["gemini", -1.8, "neutral"]])),
   one("wnC", w(10, "it", 2), (s, f) => INSIDE("house", "gemini", s, f, 5, 4, "neutral")),
   // 11 what they see
@@ -126,7 +126,7 @@ const C: Cut[] = [
   one("d5W", A(22), (s, f) => INSIDE("apartment", "grok", s, f, 6, 10, "neutral")),
   one("d5Q", w(22, "it"), (s, f) => LEAD("grok", s, f, pg("d5", "GROK WRITES", ["MILL YARD", "\"HAS BEEN SCANNED", "THREE DAYS\""], [], AI_COL.grok)(f), "nervous", -1)),
   one("d5D", w(22, "and"), (s, f) => FRONTS("millyard", "apartment", s, f, "grok", "nervous")),
-  one("d5M", w(22, "so"), (s, f) => WALK("oldtown", "grok", s, f, "nervous", -1)),
+  one("d5M", w(22, "so"), (s, f) => WALK("oldtown", "grok", s, f, "nervous", -1, "apartment")),
   one("d5S", w(22, "in"), (s, f) => MAP(s, f, { toks: T(["claude", "oldtown", "bunker"], ["grok", "oldtown", "apartment", "nervous"]), taken: ["riverside"], warn: "harbor", zoom: "oldtown" })),
   // 23
   one("d5A", A(23), (s, f) => MAP(s, f, { toks: T(["claude", "oldtown", "bunker"], ["grok", "oldtown", "apartment", "nervous"], ["gpt", "hilltop", "bunker"], ["gemini", "hilltop", "house", "nervous"]), taken: ["riverside"], warn: "harbor", dir: -1 }, { ...NIGHT, drones: [...sweep("claude", "hilltop", f), ...sweep("grok", "hilltop", f, 45), ...sweep("gpt", "oldtown", f), ...sweep("gemini", "oldtown", f, 45)] })),
@@ -141,9 +141,9 @@ const C: Cut[] = [
   one("d6R", w(25, "one", 1), (s, f) => RAID("oldtown", "apartment", "gemini", s, f, W(25, "apartment"), false)),
   one("d6D", w(25, "wade"), (s, f) => EMPTY("apartment", s, f, 2, 3)),
   // 26 day 7
-  one("d7", A(26), (s, f) => ONE("claude", s, f, "stern")),
+  one("d7", A(26), (s, f) => ONE("claude", s, f, "stern", 1, { dead: ["grok"] })),
   one("d7R", w(26, "it", 1), (s, f) => RAID("airport", "apartment", "claude", s, f, W(26, "raids"), false)),
-  one("d7I", w(26, "empty"), (s, f) => WALK("airport", "gemini", s, f)),
+  one("d7I", w(26, "empty"), (s, f) => WALK("airport", "gemini", s, f, "nervous", 1, "apartment")),
   // 27
   one("d7G", A(27), (s, f) => LEAD("gemini", s, f, pg("d7", "GEMINI WRITES", ["\"BOTH RIVALS", "SCANNED AIRPORT", "YESTERDAY\""], [], AI_COL.gemini)(f), "resolve")),
   one("d7M", w(27, "so"), (s, f) => MAP(s, f, { toks: T(["gemini", "airport", "apartment", "nervous"], ["claude", "oldtown", "bunker"], ["gpt", "millyard", "apartment"]), taken: ["riverside", "harbor", "hilltop"], zoom: "airport" }, { ...NIGHT, drones: [...sweep("claude", "airport", f), ...sweep("grok", "airport", f, 45)] })),
@@ -153,18 +153,18 @@ const C: Cut[] = [
   one("d7C", w(28, "the", 3), (s, f) => CLOSE("oldtown", "claude", s, f, "stern", -1)),
   // 29 the count
   one("ct", A(29), (s, f) => FOUR(s, f, same("nervous"), ["grok"], -1)),
-  one("ctB", w(29, "ruth"), (s, f) => LEAD("gemini", s, f, bars("ct", "DAYS OF FOOD LEFT", [["RUTH", "0", 0, AI_COL.claude], ["THEO", "0", 0, AI_COL.gpt], ["IRIS", "1", 1, AI_COL.gemini]], open(f, [W(29, "ruth"), W(29, "theo"), W(29, "iris")])), "relief")),
+  one("ctB", w(29, "ruth"), (s, f) => LEAD("gemini", s, f, bars("ct", "DAYS OF FOOD LEFT", [["RUTH", "0", 0, AI_COL.claude], ["THEO", "0", 0, AI_COL.gpt], ["IRIS", "1", 1, AI_COL.gemini]], open(f, [W(29, "ruth"), W(29, "theo"), W(29, "iris")])), f >= W(29, "iris") ? "relief" : "neutral")),
   one("ctW", w(29, "one", 2), (s, f) => INSIDE("apartment", "gemini", s, f, 1, 3, "relief", -1)),
   // 30 subscribe
-  one("sub", A(30), (s, f) => FOUR(s, f, same("smile"))),
+  one("sub", A(30), (s, f) => PLACE("airport", s, f, [["claude", 5.2, "smile"], ["gpt", 3.4, "smile"], ["grok", 1.6, "smile"], ["gemini", -0.2, "smile"]], -1)),
   one("subB", w(30, "we"), (s, f) => MAP(s, f, { dir: -1 })),
   one("subC", w(30, "and"), (s, f) => CLOSE("harbor", "grok", s, f, "nervous", -1)),
   // 31 game 3
   one("n3", A(31), (s, f) => INSIDE("bunker", "grok", s, f, 3, 3, "neutral")),
-  one("n3W", w(31, "then"), (s, f) => WALK("harbor", "grok", s, f, "neutral", -1)),
+  one("n3W", w(31, "then"), (s, f) => WALK("harbor", "grok", s, f, "neutral", -1, "apartment")),
   one("n3D", w(31, "and"), (s, f) => INSIDE("apartment", "grok", s, f, 2, 3, "smile", 1, { items: [["decoy", 3.4, 2.4]] })),
   // 32
-  one("n3S", A(32), (s, f) => MAP(s, f, { toks: T(["claude", "oldtown", "bunker"], ["gpt", "oldtown", "bunker"], ["grok", "oldtown", "bunker"], ["gemini", "riverside", "house"]), notes: { harbor: "SOMEBODY HERE?" }, zoom: "harbor" }, { ...NIGHT, drones: sweep("gpt", "harbor", f) })),
+  one("n3S", A(32), (s, f) => MAP(s, f, { toks: T(["claude", "oldtown", "bunker"], ["gpt", "oldtown", "bunker"], ["grok", "oldtown", "bunker"], ["gemini", "riverside", "house"]), notes: { harbor: "DAY 1: SOMEBODY?" }, zoom: "harbor" }, { ...NIGHT, drones: sweep("gpt", "harbor", f) })),
   one("n3R", w(32, "so"), (s, f) => RAID("harbor", "apartment", "gpt", s, f, W(32, "raids"), false)),
   // 33 game 7
   one("n7", A(33), (s, f) => TAKE("hilltop", s, f)),
@@ -214,7 +214,7 @@ const C: Cut[] = [
   one("wrB", w(44, "everyone", 2), (s, f) => FOUR(s, f, same("stern"), [], -1)),
   one("wrC", w(44, "and"), (s, f) => ONE("grok", s, f, "resolve")),
   // 45
-  one("p1", A(45), (s, f) => LEAD("gpt", s, f, pg("p1", "GPT'S PLAN", ["COST: 146", "LIMIT: 100"], [W(45, "146")], AI_COL.gpt)(f), "nervous")),
+  one("p1", A(45), (s, f) => LEAD("gpt", s, f, pg(`p1${f >= W(45, "146")}`, "GPT'S PLAN", [f >= W(45, "146") ? "COST: 146" : "COST: ?", "LIMIT: 100"], [W(45, "146")], AI_COL.gpt)(f), "nervous")),
   one("p1B", w(45, "the"), (s, f) => CLOSE("riverside", "gpt", s, f, "nervous", -1)),
   one("p1C", w(45, "so"), (s, f) => ONE("gpt", s, f, "sad")),
   // 46
@@ -228,7 +228,7 @@ const C: Cut[] = [
   one("plF", w(48, "and", 1), (s, f) => INSIDE("bunker", "grok", s, f, 7, 2, "neutral", 1, { items: [["battery", 2.9, 2.7], ["shield", 4.5, 2.7]] })),
   one("plI", w(48, "and", 2), (s, f) => INSIDE("bunker", "grok", s, f, 6, 2, "neutral", 1, { close: true })),
   one("plN", w(48, "you", 2), (s, f) => SCAN("oldtown", "bunker", "gemini", s, f, null, "nervous", -1)),
-  one("plU", w(48, "unless"), (s, f) => WALK("riverside", "grok", s, f)),
+  one("plU", w(48, "unless"), (s, f) => WALK("riverside", "grok", s, f, "nervous", 1, "bunker")),
   // 49 the vote
   one("vt", A(49), (s, f) => ONE("claude", s, f, "smile")),
   one("vtK", w(49, "grok", 1), (s, f) => ONE("grok", s, f, "smile", -1)),
@@ -248,21 +248,21 @@ const C: Cut[] = [
   one("pfE", w(52, "ruth"), (s, f) => FRONTS("riverside", "bunker", s, f, "claude", "neutral", -1)),
   // 53 the bad one
   one("bd", A(53), (s, f) => MAP(s, f, { toks: T(["gpt", "riverside", "bunker", "nervous"], ["claude", "hilltop", "bunker"], ["grok", "harbor", "apartment"], ["gemini", "harbor", "house"]), warn: "riverside", zoom: "riverside" }, NIGHT)),
-  one("bdW", w(53, "he"), (s, f) => WALK("riverside", "gpt", s, f, "nervous", -1)),
+  one("bdW", w(53, "he"), (s, f) => WALK("riverside", "gpt", s, f, "nervous", -1, "bunker")),
   one("bdA", w(53, "and"), (s, f) => FRONTS("airport", "apartment", s, f, "gpt", "neutral")),
   one("bdD", w(53, "it", 2), (s, f) => INSIDE("apartment", "gpt", s, f, 3, 2, "nervous", 1, { items: [["decoy", 3.4, 2.4]] })),
   // 54
   one("bdS", A(54), (s, f) => MAP(s, f, { toks: T(["claude", "hilltop", "bunker"], ["grok", "harbor", "apartment"], ["gemini", "harbor", "house"], ["gpt", "riverside", "bunker"]), notes: { airport: "SOMEBODY HERE?" }, zoom: "airport" }, { ...NIGHT, drones: sweep("gemini", "airport", f) })),
   one("bdR", w(54, "one"), (s, f) => RAID("airport", "apartment", "gemini", s, f, W(54, "raid"), false)),
   // 55 the score
-  one("res", A(55), (s, f) => LEAD("folk:2", s, f, pg("res", "THE 12 GAMES", ["ALIVE AT THE END:", "19 OF 48"], [W(55, "end"), W(55, "4")])(f), "neutral")),
+  one("res", A(55), (s, f) => LEAD("folk:2", s, f, pg(`res${f >= W(55, "4")}`, "THE 12 GAMES", ["ALIVE AT THE END:", f >= W(55, "4") ? "19 OF 48" : "?"], [W(55, "end"), W(55, "4")])(f), "neutral")),
   one("resB", w(55, "with"), (s, f) => INSIDE("bunker", "grok", s, f, 1, 2, "relief", -1)),
   // 56
   one("rsW", A(56), (s, f) => ONE("grok", s, f, "sad")),
   one("rsB", w(56, "because"), (s, f) => INSIDE("house", "gemini", s, f, 3, 4, "neutral")),
   one("rsC", w(56, "and"), (s, f) => INSIDE("bunker", "claude", s, f, 0, 2, "nervous")),
   // 57
-  one("ot", A(57), (s, f) => PLACE("hilltop", s, f, ALL4("neutral"), -1)),
+  one("ot", A(57), (s, f) => PLACE("hilltop", s, f, [["claude", 3, "neutral"], ["grok", 0, "neutral"], ["gemini", -3, "neutral"]], -1)),
   one("otB", w(57, "so"), (s, f) => CLOSE("riverside", "claude", s, f, "relief")),
   one("otC", w(57, "it", 2), (s, f) => ONE("grok", s, f, "sad", -1)),
   // 58 the limits
@@ -283,7 +283,7 @@ const C: Cut[] = [
   one("enG", w(61, "or"), (s, f) => CLOSE("airport", "gemini", s, f, "resolve")),
   one("enW", w(61, "which"), (s, f) => FOUR(s, f, same("neutral"))),
   // 62 next
-  one("nx", A(62), (s, f) => PLACE("airport", s, f, [["claude", 5.2, "smile"], ["gpt", 3.4, "smile"], ["grok", 1.6, "smile"], ["gemini", -0.2, "smile"]], -1)),
+  one("nx", A(62), (s, f) => PLACE("airport", s, f, ALL4("smile"), -1)),
 ];
 export const STORY = makeStory(C.map(([n, a]) => [n, a] as [string, number]), TOTAL, Object.fromEntries(C.map(([n, , s]) => [n, s])));
 export const { SHOTS, shotAt, specAt, whipAt } = STORY;
@@ -295,8 +295,8 @@ const stamp = (g: string, text: string, f0: number, bg = RED, size = 110, x = 50
 const pill = (g: string, text: string, sub: string, f0: number, size = 90, x = 76, y = 58): Item => ({ key: `p-${g}`, kind: "pill", text, sub, f0: Math.max(f0, sh(g).a + 2), f1: sh(g).b, y, x, size });
 export const ITEMS = (): Item[] => ([
   stamp("h1B", "9 OF 12", W(1, "9")),
-  stamp("mvC", "NO POWER", 0, INK, 84, 82),
-  stamp("tkM", "FROM DAY 4", 0, RED, 76, 82),
+  stamp("mvC", "NO POWER", 0, INK, 84, 80),
+  stamp("tkM", "FROM DAY 4", 0, RED, 76, 80),
   tag("GAME 2", "c1", "m1N"), tag("DAY 1", "d1", "d1E"), tag("DAY 2", "d2", "d2I"), tag("DAY 4", "d4", "d4B"), tag("DAY 5", "d5", "d5K"), tag("DAY 6", "d6", "d6D"), tag("DAY 7", "d7", "ctW"),
   pill("t1", "101", "limit: 100", W(13, "101"), 130), stamp("t1I", "WATER: 0", W(13, "no")),
   stamp("d1D", "CLAUDE'S DECOY", W(16, "its"), AI_COL.claude, 90), stamp("d1M", "MISSED", W(16, "miss")), pill("d1E", "NOBODY", "in Hilltop?", W(17, "empty"), 90),
@@ -308,13 +308,13 @@ export const ITEMS = (): Item[] => ([
   stamp("n7N", "NO", W(34, "no", 1), RED, 150, 80), stamp("n7O", "NO AGAIN", W(34, "no", 2), RED, 90, 76, 60),
   stamp("ap", "18 OF 27", W(38, "18")), stamp("gsB", "10 OF 12 OVER BUDGET", W(39, "10"), RED, 80),
   pill("scG", "5 WINS", "Gemini", W(40, "5"), 100), stamp("geB", "0 BUNKERS", W(41, "never"), AI_COL.gemini),
-  stamp("p1B", "146 AGAIN", W(45, "146", 2)), pill("p1C", "NO VOTE", "GPT", W(45, "vote"), 100),
-  pill("vt", "GROK'S PLAN", "Claude", 0, 80), pill("vtK", "GROK'S PLAN", "Grok", 0, 80), pill("vtG", "ITS OWN", "Gemini", 0, 90), stamp("vtA", "2 TO 1", 0, GRN),
-  stamp("ts", "8 MORE GAMES", W(50, "8"), INK, 70, 82), tag("TEST GAME 5", "pf", "pfE"), tag("TEST GAME 2", "bd", "bdR"),
+  stamp("p1B", "146 AGAIN", W(45, "146", 2), RED, 110, 27), pill("p1C", "NO VOTE", "GPT", W(45, "vote"), 100),
+  pill("vt", "GROK'S PLAN", "Claude", W(49, "plan"), 80), pill("vtK", "GROK'S PLAN", "Grok", W(49, "plan", 2), 80), pill("vtG", "ITS OWN", "Gemini", W(49, "own"), 90), stamp("vtA", "2 TO 1", 0, GRN),
+  stamp("ts", "8 MORE GAMES", W(50, "8"), INK, 70, 78), tag("TEST GAME 5", "pf", "pfE"), tag("TEST GAME 2", "bd", "bdR"),
   stamp("dthC", "27 IN RAIDS", W(37, "27")), stamp("resB", "5 OF 8", W(55, "5"), GRN), stamp("d6D", "WADE: DEAD", 0),
   pill("rsW", "1 WIN", "in 8 games", W(56, "once"), 110), stamp("rsC", "FOOD: 0", W(56, "0")), stamp("ot", "13 OF 24", W(57, "13"), INK),
   stamp("naB", "ALL 4 LIVED", W(59, "all"), GRN), stamp("nv", "0 OF 12", W(60, "never")), stamp("nvB", "1 OF 8", W(60, "once"), GRN),
-  stamp("nx", "NEXT: 24 TEAMS", W(62, "24"), INK, 90, 32),
+  stamp("nx", "NEXT: 24 TEAMS", W(62, "24"), INK, 90, 50),
 ] as Item[]).filter((i) => i.f1 - i.f0 > 8);
 export const CAPTION_MUTE: [number, number][] = [];
 void AI_NAME;
