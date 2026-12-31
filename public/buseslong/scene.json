@@ -1,0 +1,119 @@
+[
+ {
+  "sound": "horse_wagon",
+  "shot": "hack",
+  "gain": -15,
+  "loop": true
+ },
+ {
+  "sound": "horse_wagon",
+  "shot": "horsewagon",
+  "gain": -15,
+  "loop": true
+ },
+ {
+  "sound": "horse_wagon",
+  "shot": "schoolcar",
+  "gain": -16,
+  "loop": true
+ },
+ {
+  "sound": "oldtruck_engine",
+  "shot": "engines",
+  "gain": -15,
+  "loop": true
+ },
+ {
+  "sound": "oldtruck_engine",
+  "shot": "wyoming",
+  "gain": -17,
+  "loop": true
+ },
+ {
+  "sound": "oldtruck_engine",
+  "shot": "slow",
+  "gain": -17,
+  "loop": true
+ },
+ {
+  "sound": "wind_open",
+  "shot": "prairie",
+  "gain": -17,
+  "loop": true
+ },
+ {
+  "sound": "wind_open",
+  "shot": "sod",
+  "gain": -18,
+  "loop": true
+ },
+ {
+  "sound": "horse_wagon",
+  "shot": "wagon",
+  "gain": -16,
+  "loop": true
+ },
+ {
+  "sound": "room_murmur",
+  "shot": "dodge",
+  "gain": -18,
+  "loop": true,
+  "to": "days"
+ },
+ {
+  "sound": "paper_shuffle",
+  "shot": "days",
+  "gain": -15,
+  "loop": false,
+  "offset": 0.4
+ },
+ {
+  "sound": "room_murmur",
+  "shot": "agree",
+  "gain": -17,
+  "loop": true,
+  "to": "std44"
+ },
+ {
+  "sound": "bus_passby",
+  "shot": "dawn",
+  "gain": -15,
+  "loop": false,
+  "offset": 0.2
+ },
+ {
+  "sound": "bus_door",
+  "shot": "stuck",
+  "gain": -15,
+  "loop": false,
+  "offset": 0.2
+ },
+ {
+  "sound": "bus_idle",
+  "shot": "flash",
+  "gain": -18,
+  "loop": true,
+  "to": "y1992"
+ },
+ {
+  "sound": "stoparm_swing",
+  "shot": "stoparm",
+  "gain": -14,
+  "loop": false,
+  "offset": 0.3
+ },
+ {
+  "sound": "stoparm_swing",
+  "shot": "cross",
+  "gain": -15,
+  "loop": false,
+  "offset": 0.3
+ },
+ {
+  "sound": "bus_door",
+  "shot": "kids26",
+  "gain": -16,
+  "loop": false,
+  "offset": 0.4
+ }
+]

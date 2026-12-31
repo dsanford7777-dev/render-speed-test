@@ -259,6 +259,7 @@ export class CrWorld {
   private gems: Gem[] = []; private shovels: Shovel[] = []; private sieve = new Sieve(); private bucket = new Bucket();
   private flames: THREE.Sprite[] = []; private smoke: THREE.Sprite[] = []; private glows: THREE.Sprite[] = []; private grips: THREE.Mesh[] = []; private heaps: THREE.Mesh[] = []; private holes: THREE.Mesh[] = [];
   private gemShadow: THREE.Mesh; private roomSign: THREE.Mesh; private pools: THREE.Mesh[] = [];
+  private sunDisc!: THREE.Sprite; private sunHalo!: THREE.Sprite; private haze!: THREE.Mesh;
   private wagon = new Wagon(); private horses: Horse[] = []; private feet: V3[] = [];
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
@@ -284,6 +285,41 @@ export class CrWorld {
       const h = new Horse(c, 0, "clst" + k, "#5a4a32"); h.western(); h.g.visible = false;
       if (k === 0) h.g.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && m.geometry instanceof THREE.ConeGeometry && (m.geometry.parameters.height ?? 0) < 0.2) m.scale.set(1.5, 2.3, 1.5); });
       R.add(h.g); this.steeds.push(h); }
+    // steed 4: the mule for #23 (contact review 4, fault 3: steed 0, a re-coated horse, still read as a horse: short ears, a long
+    // flowing mane, a full tail). Long upright ears (about twice the head's depth above the poll), a short upright brush mane, a
+    // thin tail with a dark tuft at its end, a heavier head with a pale (mealy) muzzle
+    { const h = new Horse({ body: "#6e5444", dark: "#2e2018", legs: "#4a3a2e" }, 0, "clst4", "#5a4a32"); h.western(); h.g.visible = false;
+      const body = lam("hsBody_clst4", () => ({})), dark = lam("hsDark_clst4", () => ({})), pale = lam("clMuleMuzzle", () => ({ color: "#c8b49a" }));
+      const mk = (g: THREE.BufferGeometry, m: THREE.Material, p: V3, r: V3 = [0, 0, 0]) => { const ms = new THREE.Mesh(g, m); ms.position.set(...p); ms.rotation.set(...r); ms.castShadow = ms.receiveShadow = true; return ms; };
+      // the horse's ears, mane boxes and tail go
+      h.head.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && m.geometry instanceof THREE.ConeGeometry) m.visible = false; });
+      h.neck.children.forEach((o) => { const m = o as THREE.Mesh; if (m.isMesh && m.geometry instanceof THREE.BoxGeometry) m.visible = false; });
+      h.tail.children.forEach((o) => (o.visible = false));
+      // ears: long, upright, a little apart and back
+      for (const sd of [-1, 1]) { const e = new THREE.ConeGeometry(0.07, 0.6, 8); e.translate(0, 0.3, 0); e.scale(1, 1, 0.6); h.head.add(mk(e, body, [-0.03, 0.08, sd * 0.065], [sd * 0.16, 0, 0.05]));
+        const ein = new THREE.ConeGeometry(0.04, 0.44, 6); ein.translate(0, 0.25, 0); ein.scale(1, 1, 0.4); h.head.add(mk(ein, dark, [0.012, 0.1, sd * 0.07], [sd * 0.16, 0, 0.05])); }
+      // a heavier head, a pale muzzle
+      h.head.scale.setScalar(1.14);
+      h.head.add(mk(new THREE.SphereGeometry(0.1, 12, 8), pale, [Math.sin(0.75) * 0.6, -Math.cos(0.75) * 0.6, 0]));
+      // the mane: a short dark brush standing straight up along the crest
+      { const n = 7; for (let k = 0; k < n; k++) { const u = k / (n - 1), cx = Math.sin(0.62) * 0.8 * u - 0.12, cy = Math.cos(0.62) * 0.8 * u + 0.12;
+          h.neck.add(mk(new THREE.BoxGeometry(0.045, 0.13, 0.05), dark, [cx - 0.03, cy + 0.03, 0], [0, 0, 0.35])); } }
+      // the tail: a thin rope ending in a dark tuft
+      { const r = new THREE.CylinderGeometry(0.022, 0.03, 0.55, 8); r.translate(0, -0.275, 0); h.tail.add(mk(r, body, [0, 0, 0]));
+        const tf = new THREE.SphereGeometry(0.07, 10, 8); tf.scale(0.8, 1.9, 0.8); h.tail.add(mk(tf, dark, [0, -0.62, 0])); }
+      R.add(h.g); this.steeds.push(h); }
+    // a hot day: a blazing sun disc and its halo, and a pale wash over the sky (a sheet far out that only the sky lies behind)
+    { const sc = document.createElement("canvas"); sc.width = sc.height = 256; const g = sc.getContext("2d")!;
+      let gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, "rgba(255,250,200,1)"); gr.addColorStop(0.3, "rgba(255,240,140,1)"); gr.addColorStop(0.42, "rgba(255,214,60,1)"); gr.addColorStop(0.47, "rgba(255,190,50,0.85)"); gr.addColorStop(0.7, "rgba(255,170,60,0.3)"); gr.addColorStop(1, "rgba(255,210,120,0)");
+      g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+      this.sunDisc = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false, fog: false })); this.sunDisc.layers.set(NOINK); this.sunDisc.renderOrder = -3; this.sunDisc.visible = false; R.add(this.sunDisc);
+      const hc = document.createElement("canvas"); hc.width = hc.height = 256; const h2 = hc.getContext("2d")!;
+      gr = h2.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, "rgba(255,250,220,0.95)"); gr.addColorStop(0.25, "rgba(255,238,170,0.55)"); gr.addColorStop(1, "rgba(255,226,170,0)"); h2.fillStyle = gr; h2.fillRect(0, 0, 256, 256);
+      this.sunHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(hc), transparent: true, depthWrite: false, fog: false })); this.sunHalo.layers.set(NOINK); this.sunHalo.renderOrder = -4; this.sunHalo.visible = false; R.add(this.sunHalo);
+      const zc = document.createElement("canvas"); zc.width = 8; zc.height = 256; const z2 = zc.getContext("2d")!;
+      gr = z2.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, "rgba(255,226,150,0.8)"); gr.addColorStop(0.55, "rgba(255,214,120,0.86)"); gr.addColorStop(1, "rgba(255,200,104,0.92)"); z2.fillStyle = gr; z2.fillRect(0, 0, 8, 256);
+      this.haze = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(zc), transparent: true, depthWrite: false, depthTest: true, fog: false }));
+      this.haze.layers.set(NOINK); this.haze.renderOrder = -5; this.haze.visible = false; R.add(this.haze); }
     // grass is cut low round everyone's feet (Sixth Sinks review; Crater review 1: blades in front of a standing figure cut his legs)
     const turf = this.farm.turf;
     // (Crater review 2: a 1.2 m circle cut round the feet drew a straight cut edge across the tall grass; now a small ragged clearing)
@@ -347,6 +383,7 @@ export class CrWorld {
     sc.left = -Rr; sc.right = Rr; sc.top = Rr; sc.bottom = -Rr; sc.near = 1; sc.far = 420; sc.updateProjectionMatrix();
     this.sun.shadow.bias = L.bias; this.sun.shadow.normalBias = L.normalBias * (Rr / 12);
     TONE.uLitCol.value.set(...L.lit); TONE.uShadeCol.value.set(...L.shade); TONE.uShadeLift.value.set(...L.lift);
+    if (st.haze) TONE.uLitCol.value.set(L.lit[0] * 1.06, L.lit[1] * 1.0, L.lit[2] * 0.88);
     TONE.uLambert.value = L.lambert; TONE.uSideK.value = L.sideK; TONE.uTerm.value = L.term; TONE.uBounce.value.set(...LK.bounce); TONE.uSat.value = LK.sat;
     CHAR.uCharTint.value.set(...L.charTint); CHAR.uCharShade.value = L.charShade; CHAR.uGrad.value = L.charGrad;
     CHAR.uBodyGrad.value = L.bodyGrad; CHAR.uSideTint.value.set(...L.sideTint); CHAR.uLamp.value.x = LAMPLIT.has(light) ? 1 : 0;
@@ -400,6 +437,12 @@ export class CrWorld {
       s.scale.set(q.s * 0.62 * (0.9 + 0.1 * Math.sin(ph * 1.3)), q.s * 1.25 * k, 1); (s.material as THREE.SpriteMaterial).rotation = 0.08 * Math.sin(ph * 0.7); (s.material as THREE.SpriteMaterial).opacity = 0.95; });
     this.smoke.forEach((s, i) => { const q = st.smoke?.[i]; s.visible = !!q; if (!q) return; s.position.set(...q.p); s.scale.setScalar(q.s); (s.material as THREE.SpriteMaterial).opacity = q.a; (s.material as THREE.SpriteMaterial).rotation = i * 1.3; (s.material as THREE.SpriteMaterial).color.set(light === "night" ? "#5a4a46" : "#8a8288"); });
 
+    // the hot day's sun and haze
+    { const hz = st.haze ?? 0; this.haze.visible = hz > 0 && !!st.sun; this.sunDisc.visible = this.sunHalo.visible = !!st.sun;
+      if (st.sun) { const d = cam.position.distanceTo(V(...st.sun)), ang = 2 * d * Math.tan((cam.fov * Math.PI) / 360);
+        this.sunDisc.position.set(...st.sun); this.sunDisc.scale.setScalar(ang * 0.36); this.sunHalo.position.set(...st.sun); this.sunHalo.scale.setScalar(ang * (1.0 + 0.04 * Math.sin(f * 0.21)));
+        if (hz > 0) { const fw = V(0, 0, 0); cam.getWorldDirection(fw); const dd = 1200; this.haze.position.copy(cam.position).addScaledVector(fw, dd); this.haze.quaternion.copy(cam.quaternion);
+          const hh = 2 * dd * Math.tan((cam.fov * Math.PI) / 360); this.haze.scale.set(hh * cam.aspect * 1.3, hh * 1.3, 1); (this.haze.material as THREE.MeshBasicMaterial).opacity = hz; } } }
     this.glows.forEach((s, i) => { const q = st.glows?.[i]; s.visible = !!q; if (!q) return; s.position.set(...q.p); s.scale.setScalar(q.s * (0.92 + 0.08 * Math.sin(f * 0.7 + i))); });
     // hands on a held card: ink dots on its two side edges, in front of it (the figure's arms end at the same points)
     this.grips.forEach((m, i) => { const q = st.grips?.[i]; m.visible = !!q; if (!q) return; m.position.set(...q); m.quaternion.copy(cam.quaternion); m.translateZ(0.012); m.scale.setScalar(0.026); });

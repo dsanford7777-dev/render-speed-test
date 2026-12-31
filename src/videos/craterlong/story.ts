@@ -135,6 +135,8 @@ export type St3 = {
   props?: Prop[]; signs?: Sign[]; rain?: boolean; horses?: HorseSt[];
   /** leave today's park sign and booth out (the 1950s field, the drill tests) */
   noPark?: boolean;
+  /** a hot day: a blazing sun disc at this far point, and the sky washed pale (0..1) */
+  sun?: V3; haze?: number;
 };
 
 // ---------------- helpers (the house kit) ----------------
@@ -156,6 +158,11 @@ const orbit = (s: ShotDef, f: number, c: V3, a: [number, number], r: [number, nu
   return { pos: [c[0] + R * Math.sin(A), c[1] + H, c[2] - R * Math.cos(A)], look: add(c, 0, ly, 0), fov, roll: roll[0] + (roll[1] - roll[0]) * k }; };
 /** a straight slide of the camera and its aim, both moved by d (x, y, z) over the shot */
 const slide = (s: ShotDef, f: number, pos: V3, look: V3, d: V3, fov = 34, roll = 0.01): Cam => { const k = smooth(u01(s, f)) - 0.5; return { pos: add(pos, d[0] * k, d[1] * k, d[2] * k), look: add(look, d[0] * k, d[1] * k, d[2] * k), fov, roll: roll * (1 - 2 * Math.abs(k)) }; };
+/** a far point in the sky at screen position (nx, ny) (-1..1, +y up) of camera c (16:9), d metres out */
+const skyPt = (c: Cam, nx: number, ny: number, d = 1000): V3 => { const fx = c.look[0] - c.pos[0], fy = c.look[1] - c.pos[1], fz = c.look[2] - c.pos[2], fl = Math.hypot(fx, fy, fz) || 1;
+  const F: V3 = [fx / fl, fy / fl, fz / fl], R = camRight(c), U: V3 = [R[1] * F[2] - R[2] * F[1], R[2] * F[0] - R[0] * F[2], R[0] * F[1] - R[1] * F[0]], ty = Math.tan((c.fov * Math.PI) / 360), tx = ty * 16 / 9;
+  const D: V3 = [F[0] + R[0] * nx * tx + U[0] * ny * ty, F[1] + R[1] * nx * tx + U[1] * ny * ty, F[2] + R[2] * nx * tx + U[2] * ny * ty], dl = Math.hypot(...D);
+  return [c.pos[0] + (D[0] / dl) * d, c.pos[1] + (D[1] / dl) * d, c.pos[2] + (D[2] / dl) * d]; };
 const camRight = (c: Cam): V3 => { const fx = c.look[0] - c.pos[0], fz = c.look[2] - c.pos[2], l = Math.hypot(fx, fz) || 1; return [-fz / l, 0, fx / l]; };
 const CARD_W: Record<CardKind, number> = { ledger: 0.3, report: 0.3, bill: 0.3, deed: 0.3, deed06: 0.3, ticket: 0.12, cash: 0.2, memo: 0.3, folder: 0.3, letter: 0.3, check: 0.36, offer: 0.3, notebook: 0.3, plan: 0.5 };
 /** a paper held up in front of a standing figure at p, at height y, both hands on its side edges */
@@ -301,7 +308,14 @@ const SS: Record<string, (s: ShotDef, f: number) => St3> = {
       pools: [{ p: YARD(0, -2), r: 16, k: 0.6 }], subjects: [["plant 1", Fm(PLANT1.x, 5, PLANT1.z), 4], ["plant 2", Fm(PLANT2.x, 5, PLANT2.z), 4]] }); },
   // A manager was accused of wrecking his own mine.: the manager in front of his shut plant, nervous; two locals face him,
   // one pointing at him
-  accused: (s, f) => { const M0 = YARD(0.6, -1), L1 = YARD(-1.4, -1.6), L2 = YARD(-2.5, -1.2), cam = gcam(s, f, YARD(-0.9, -1.3), [-8, 6], 6.2, 34);
+  accused: (s, f) => {
+    // (contact review 4, fault 1: the planks across the boarded door ran into and out of heads on the first, middle and last
+    // frames, and the pointer's head covered half the CLOSED sign): the door's planks span x -1.7..+1.7 m on the wall 9 m
+    // behind the men; over this camera's whole move they cover screen positions that, at the men's depth, run from about
+    // YARD x -0.6 to +1.3 m. So the manager stands at +2.0 (left of the door on screen), the pointer at -1.95 and the other
+    // local at -3.0 (both right of it), each head 0.35 m+ clear of the planks' screen band; the camera move is smaller
+    // ([-4, 4] degrees) so the band stays narrow; the pointer points across, under the sign
+    const M0 = YARD(2.0, -1), L1 = YARD(-1.95, -1.5), L2 = YARD(-3.0, -1.2), cam = gcam(s, f, YARD(-0.4, -1.25), [-4, 4], 6.8, 34);
     return farm("day", cam, [P("fuller", M0, "nervous", -0.4), P("fs3", L1, "angry", 0, { side: { phase: 0, mirror: false, stand: true, point: add(M0, 0, 1.3, 0) } }), P("mauney", L2, "nervous", 0.5)],
       { closed: true, subjects: [["the manager", head(M0), 0.25], ["local 1", head(L1), 0.25]] }); },
   // Henry Ford wanted the diamonds,: a lean man in a grey suit beside his black car on the road by the field, looking at it
@@ -342,9 +356,16 @@ const SS: Record<string, (s: ShotDef, f: number) => St3> = {
   gold: (s, f) => { const K = gF(-4, 9), cam = gcam(s, f, K, [20, 8], 4.0, 34, 1.15, 0.75), w = 0.03 * Math.sin(f * 0.4), pn = add(K, 0.42 + w, 0.62, -0.04);
     return farm("day", cam, [P("hud", K, "smile", 0, { side: { phase: 0, mirror: false, stand: true, kneel: true, carry: add(pn, 0.18, 0.03, 0), carry2: add(pn, -0.16, 0.03, 0) } })],
       { props: [{ k: "pan", p: pn, tilt: 0.15 * Math.sin(f * 0.4) }], subjects: [["Huddleston", add(K, 0, 0.95, 0), 0.25]] }); },
-  // in August 1906, on a hot day,: the whole field under a high summer sun, the farmhouse behind; he walks along its edge
-  hot: (s, f) => { const q = walkOn("hud", 14, 3, -1.0, t(f - s.a), "weary"), u = smooth(u01(s, f));
-    return farm("day", { pos: Fm(4 - 3 * u, 3.2, -14), look: Fm(4 - 3 * u, 1.6, 30), fov: 40, roll: 0.006 }, [q], { subjects: [["Huddleston", head(q.p), 0.25]] }); },
+  // in August 1906, on a hot day,: (contact review 4, fault 2: he was a 6 % figure at the far left of an ordinary blue-sky field,
+  // nothing hot) Huddleston stands big in the middle of his field, about 38 % of the frame, squinting, his hand up at his brow
+  // against the glare; a blazing white sun in a pale, washed-out sky at the top right (clear of the AUGUST 1906 stamp, which
+  // sits over a gap above his crown); the farmhouse behind; a slow push in
+  hot: (s, f) => { const H0 = gF(1, 4), oc = (ff: number) => orbit(s, ff, H0, [-7, -4], [8.0, 7.4], [1.0, 1.0], 34, 1.13), cam = oc(f);
+    const r = camRight(cam), wipe = 0.025 * Math.sin(f * 0.3);
+    // in profile facing screen right (toward the sun), his near hand flat at his brow under the hat brim, wiping across it
+    const hb = add(H0, r[0] * (0.4 + wipe), 1.44, r[2] * (0.4 + wipe)), hf = add(H0, r[0] * 0.1, 0.82, r[2] * 0.1);
+    return farm("day", cam, [P("hud", H0, "weary", 0, { side: { phase: 0, mirror: true, stand: true, carry: hb, carry2: hf } })], { sun: skyPt(oc((s.a + s.b) / 2), 0.78, 0.7), haze: 1, shadowR: 60,
+      subjects: [["Huddleston", head(H0), 0.25]] }); },
   // he was crawling across his land: on his hands and knees in profile (contact review 1, fault 19: he knelt upright on one knee
   // with two stick arms to the ground, like canes): the side-on crawl pose, torso level, both knees down, both hands flat under the
   // shoulders and stepping in turn; a low camera beside him, tracking
@@ -364,16 +385,18 @@ const SS: Record<string, (s: ShotDef, f: number) => St3> = {
   fiery: (s, f) => { const H0 = gF(-3, 10), G = gemUp(s, f, H0, [-26, 8], 0.055);
     return farm("day", G.cam, [P("hud", H0, "smile", 0.25, { hw: G.hw })], { closeup: true, dof: 0.2, focus: G.at, grips: G.grips,
       gems: [{ p: G.at, s: 0.055, spark: 1.2 + 0.6 * Math.abs(Math.sin(f * 0.15)) }], subjects: [["Huddleston", head(H0), 0.25], ["the stone", G.at, 0.055]] }); },
-  // He rode his mule toward town to show someone. On the way,: on his mule on the dirt road, tracking alongside
+  // He rode his mule toward town to show someone. On the way,: on his mule on the dirt road, tracking alongside (contact review 4,
+  // fault 3: steed 0 read as a horse): steed 4, the mule build (long upright ears, a short upright mane, a thin tufted tail,
+  // a heavier head with a pale muzzle)
   mule: (s, f) => { const tt = t(f - s.a), x = -30 - 1.4 * tt, p = gF(x, ROAD.z);
-    return farm("day", { pos: Fm(x + 1.2, 1.9, ROAD.z - 9.5), look: Fm(x - 0.6, 1.4, ROAD.z), fov: 34, roll: 0.01 }, [], { horses: [{ k: 0, p, yaw: PI, gait: "walk", phase: (Math.abs(x) / 1.7) % 1, rider: { who: "hud", expr: "smile" } }],
+    return farm("day", { pos: Fm(x + 1.2, 1.9, ROAD.z - 9.5), look: Fm(x - 0.6, 1.4, ROAD.z), fov: 34, roll: 0.01 }, [], { horses: [{ k: 4, p, yaw: PI, gait: "walk", phase: (Math.abs(x) / 1.7) % 1, rider: { who: "hud", expr: "smile" } }],
       focus: add(p, 0, 1.8, 0), subjects: [["Huddleston", add(p, 0, 2.2, 0), 0.3]] }); },
   // he spotted a second stone, lying in the lane.: low on the wheel rut: the second stone glinting in it; beyond, he has got
   // down from the mule and points at it
   lane: (s, f) => { const G = add(gF(LANE.x, LANE.z), 0, 0.012, 0), H0 = gF(LANE.x - 2.0, LANE.z + 1.5), Mp = gF(LANE.x - 4.4, LANE.z + 2.3);
-    return farm("day", low(s, f, G, [8, -4], [1.6, 1.3], [0.35, 0.3], 40), [P("hud", H0, "smile", 0, { side: { phase: 0, mirror: false, stand: true, point: add(G, 0, 0.2, 0) } })], { closeup: true, dof: 0.1, focus: G,
-      horses: [{ k: 0, p: Mp, yaw: PI * 0.92, gait: "stand", phase: 0, head: -0.4 }], gems: [{ p: G, s: 0.028, spark: 1.3 }], gemShadow: { p: gF(LANE.x, LANE.z), s: 0.03 },
-      subjects: [["the stone", G, 0.03], ["Huddleston", head(H0), 0.25]] }); },
+    return farm("day", low(s, f, add(G, -1.9, 0.5, 0.9), [10, 6], [6.6, 6.2], [1.5, 1.4], 40), [P("hud", H0, "smile", 0, { side: { phase: 0, mirror: false, stand: true, point: add(G, 0, 0.2, 0) } })], {
+      horses: [{ k: 4, p: Mp, yaw: PI * 0.92, gait: "stand", phase: 0, head: -0.4 }], gems: [{ p: G, s: 0.05, spark: 2.2 }], gemShadow: { p: gF(LANE.x, LANE.z), s: 0.05 },
+      subjects: [["the stone", G, 0.05], ["Huddleston", head(H0), 0.25]] }); },
   // On a local lawyer's advice,: the lawyer's office: the lawyer, one hand raised, telling Huddleston what to do
   advice: (s, f) => { const L0 = RP(0.55, 0.7), H0 = RP(-0.55, 0.7), cam = rcam(s, f, RP(0, 0.7), [-8, 4], 4.4);
     return room("law", cam, [P("lawyer", L0, "talk", -0.4, { hw: [add(L0, -0.35, 1.25, -0.2)] }), P("hud", H0, "smile", 0.4)], { subjects: [["the lawyer", head(L0), 0.25], ["Huddleston", head(H0), 0.25]] }); },
