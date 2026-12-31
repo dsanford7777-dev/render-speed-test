@@ -18,7 +18,7 @@ export type { Person3 };
 export type Light = "day" | "hot" | "snow" | "storm" | "dusk" | "night";
 /** one house on the lot: where its front wall's middle stands; `cut` = roof off, `lit` = its windows (the stove's glow or lamps) */
 export type HousePose = { id: HouseId; x?: number; z?: number; ry?: number; s?: number; cut?: boolean; solar?: boolean; stove?: boolean; shelter?: boolean; lit?: "lamp" | "fire" | "dark" };
-export type PropName = "menu" | "truck" | "stove" | "panels" | "ac" | "shelter" | "ballot" | "garage" | "frame" | "paint" | "pegs";
+export type PropName = "menu" | "truck" | "stove" | "panels" | "ac" | "tank" | "heater" | "shelter" | "ballot" | "garage" | "frame" | "paint" | "pegs";
 export type IsSt = { light?: Light; cam: { pos: V3; look: V3; fov: number; roll?: number }; focus?: V3; dof?: number; shadowR?: number; people?: Person3[];
   houses?: HousePose[]; props?: { p: PropName; x?: number; y?: number; z?: number; ry?: number; s?: number }[];
   /** snow on the ground, the roofs and in the air; a tornado far off */
@@ -97,7 +97,7 @@ export class LotWorld {
     for (const q of st.houses ?? []) { const h = S.houses[q.id], fl = 0.9 + 0.1 * Math.sin(t * 9) + 0.08 * Math.sin(t * 23); h.group.visible = true; h.group.position.set(q.x ?? 0, 0.03, q.z ?? FRONT); h.group.rotation.y = q.ry ?? 0; h.group.scale.setScalar(q.s ?? 1); h.shell.visible = !q.cut; h.cut.visible = !!q.cut; h.solar.visible = !!q.solar; h.flue.visible = !!q.stove; h.stoveIn.visible = !!q.stove; h.shelter.visible = !!q.shelter; h.snow.visible = !!st.snow;
       const lit = q.lit ?? (dim || light === "dusk" ? "lamp" : undefined); if (lit === "lamp") h.win.color.setRGB(1.4, 1.05, 0.5); else if (lit === "fire") h.win.color.setRGB(2.1 * fl, 0.95 * fl, 0.28); else if (lit === "dark") h.win.color.set("#10131f"); else h.win.color.set("#7f9fb8"); h.hearth.color.setRGB(2.4 * fl, 1.1 * fl, 0.25); }
     S.fire.color.setRGB(2.4 + 0.4 * Math.sin(t * 11), 1.1 + 0.2 * Math.sin(t * 13), 0.25);
-    const props: Record<PropName, THREE.Group> = { menu: S.menu, truck: S.truck, stove: S.stove, panels: S.panels, ac: S.ac, shelter: S.shelter, ballot: S.ballot, garage: S.garage, frame: S.job.frame, paint: S.job.paint, pegs: S.pegs };
+    const props: Record<PropName, THREE.Group> = { menu: S.menu, truck: S.truck, stove: S.stove, panels: S.panels, ac: S.ac, tank: S.tank, heater: S.heater, shelter: S.shelter, ballot: S.ballot, garage: S.garage, frame: S.job.frame, paint: S.job.paint, pegs: S.pegs };
     for (const g of Object.values(props)) g.visible = false; for (const q of st.props ?? []) { const g = props[q.p]; g.visible = true; g.position.set(q.x ?? 0, q.y ?? 0.04, q.z ?? 18); g.rotation.y = q.ry ?? 0; g.scale.setScalar(q.s ?? 1); }
     S.thermo.group.visible = !!st.thermo; if (st.thermo) { S.thermo.group.position.set(st.thermo.x, 0.04, st.thermo.z); S.thermo.group.scale.setScalar(st.thermo.s ?? 1); S.thermo.set(st.thermo.v); }
     S.cash.forEach((c2, i) => { const q = st.cash?.[i]; c2.group.visible = !!q; if (q) { c2.group.position.set(q.x, 0.04, q.z); c2.set(q.h, q.label); } });

@@ -2,8 +2,8 @@
 // the saved run (experiments/runs/house-1) at their real sizes and room plans (data.ts); the family, the truck, the weather
 // and the lot are illustration. Boards, piles and thermometers repeat numbers from the run: claims.md, check_claims.py.
 import { FPS, SEG_TIMES, TOTAL, wordAt, words } from "./timeline";
-import { makeStory, cuesFor, smooth, H, HERO, TOP, ROW, LEAD, BOARDS, CLOSE, TWO, LINE, FOUR, THERMO, THING, WORK, MENU, TRUCK, CASH, P, Item, ShotDef, Spec, Board, Hs } from "./kit";
-import { page, bars, plan } from "./paint";
+import { makeStory, cuesFor, smooth, H, HERO, TOP, TOPL, ROW, LEAD, BOARDS, CLOSE, TWO, LINE, FOUR, THERMO, THING, WORK, MENU, TRUCK, CASH, P, Item, ShotDef, Spec, Board, Hs } from "./kit";
+import { page, bars, plan, clash } from "./paint";
 import { AI, AI_COL, AI_NAME } from "./looks";
 import { HOUSES, BAD_PLAN, HouseId } from "./data";
 
@@ -31,7 +31,7 @@ const C: Cut[] = [
   one("hookS", w(0, "and"), (s, f) => HERO("all", s, f, [["mark", "nervous"], ["dana", "nervous"]], -1, { light: "storm", tornado: true })),
   // 1 what the money covers
   one("pay", A(1), (s, f) => THING("pegs", null, s, f, [["dana", "neutral"], ["mark", "neutral"]], 1, {}, -3.2)),
-  one("payB", w(1, "septic") - 14, (s, f) => TOP("con", s, f, [["mark", "neutral"]])),
+  one("payB", w(1, "septic") - 14, (s, f) => THING("tank", null, s, f, [["mark", "neutral"]], -1, { props: [{ p: "tank", x: -1.3, z: 18.4 }, { p: "pegs", x: 0, z: 23 }], cam: { pos: [-3.4 + 0.8 * smooth((f - s.a) / 60), 4.6, 9.4], look: [-0.1, 1.1, 18.2], fov: 38, roll: 0 } })),
   one("payC", w(1, "the", 2), (s, f) => LINE(["mark", "dana"], null, s, f, "nervous", -1, 1, { props: [{ p: "pegs", x: 0, z: 22 }] })),
   // 2 the honest part
   one("hon", A(2), (s, f) => LEAD("claude", null, s, f, PL("claude", "ON PAPER"), "set")),
@@ -79,15 +79,15 @@ const C: Cut[] = [
   one("fac", A(15), (s, f) => TRUCK(s, f, [["crew", "smile"]])),
   one("facB", w(15, "gemini"), (s, f) => WORK("frame", s, f, [["gemini", "smile"], ["mark", "smile"]], 1)),
   // 16
-  one("fc", A(16), (s, f) => MENU(s, f, 3, 5, [["crew", 3.5, "sad"], ["luke", 4.5, "sad"]], { light: "dusk" })),
+  one("fc", A(16), (s, f) => MENU(s, f, 4.1, 2.7, [["crew", 3.5, "sad"], ["luke", 4.5, "sad"]], { light: "dusk" })),
   one("fcB", w(16, "on"), (s, f) => TOP("gpt1", s, f, [["gpt", "smile"]])),
   one("fcC", w(16, "it's"), (s, f) => LINE(["claude", "gpt", "grok"], "gpt1", s, f, "grin")),
   // 17 GPT's first draft
   one("d1", A(17), (s, f) => HERO("gpt1", s, f, [["gpt", "smile"]], -1)),
-  one("d1B", w(17, "400"), (s, f) => TOP("gpt1", s, f, [["gpt", "smile"]], -1)),
+  one("d1B", w(17, "400"), (s, f) => TOPL("gpt1", s, f, [["gpt", "smile"]], -1)),
   // 18 Claude's
   one("d2", A(18), (s, f) => HERO("claude1", s, f, [["claude", "smile"]])),
-  one("d2B", w(18, "480"), (s, f) => TOP("claude1", s, f, [["claude", "smile"]])),
+  one("d2B", w(18, "480"), (s, f) => TOPL("claude1", s, f, [["claude", "smile"]])),
   one("d2C", w(18, "and"), (s, f) => THING("stove", "claude1", s, f, [["claude", "smile"]])),
   // 19 Grok's
   one("d3", A(19), (s, f) => HERO("grok1", s, f, [["grok", "grin"]], -1, { cam: { pos: [5.4 - 1.2 * smooth((f - s.a) / 90), 6.6, 11.4], look: [-0.4, 2.0, 24.5], fov: 38, roll: 0 } })),
@@ -99,7 +99,7 @@ const C: Cut[] = [
   // 21
   one("d5", A(21), (s, f) => HERO("gemini1", s, f, [["gemini", "beam"]])),
   one("d5B", w(21, "because"), (s, f) => WORK("frame", s, f, [["mark", "set"], ["dana", "set"]])),
-  one("d5C", w(21, "700"), (s, f) => TOP("gemini1", s, f, [["gemini", "smile"], ["mark", "nervous"]], -1)),
+  one("d5C", w(21, "700"), (s, f) => TOPL("gemini1", s, f, [["gemini", "smile"], ["mark", "nervous"]], -1)),
   one("d5D", w(21, "that's"), (s, f) => WORK("paint", s, f, [["dana", "sad"], ["mark", "sad"]], -1, { light: "dusk" })),
   // 22 the heat
   one("t1", A(22), (s, f) => ROW(D4, s, f, -1, HOT)),
@@ -141,7 +141,7 @@ const C: Cut[] = [
   one("sub", A(32), (s, f) => LINE(["claude", "gpt", "grok", "gemini"], "all", s, f, { claude: "smile", gpt: "smile", grok: "grin", gemini: "beam" }, -1, -1)),
   one("subB", w(32, "subscribe"), (s, f) => TWO("grok", "claude", "grok", s, f, "grin", "smile", -1, 1)),
   // 33 the scores
-  one("s1", A(33), (s, f) => BOARDS(["boss", "gemini"], s, f, by("s1", "FINAL SCORES", [["con", 58.3, "58.3"], ["gemini", 63.3, "63.3"], ["gpt", 64.3, "64.3"], ["claude", 64.9, "64.9"], ["grok", 65.7, "?"]], 70, open(f, [W(33, "58"), W(33, "63"), W(33, "64"), W(33, "65")]), 40))),
+  one("s1", A(33), (s, f) => BOARDS(["boss", "gemini"], s, f, by("s1", "FINAL SCORES", [["con", 58.3, "58.3"], ["gemini", 63.3, "63.3"], ["gpt", 64.3, "64.3"], ["claude", 64.9, "64.9"], ["grok", 65.7, "?"]], 70, open(f, [W(33, "58"), W(33, "63"), W(33, "64"), W(33, "65")])))),
   // 34 the winner
   one("s2", A(34), (s, f) => CLOSE("grok", "grok", s, f, "beam", W(34, "66"))),
   one("s2B", w(34, "20"), (s, f) => TOP("grok", s, f, [["grok", "beam"]], -1)),
@@ -150,7 +150,7 @@ const C: Cut[] = [
   one("l1", A(35), (s, f) => BOARDS(["claude", "grok"], s, f, pg("l1", "WHO WON EACH RUN", ["RUN 1: GROK", "RUN 2: GPT", "RUN 3: CLAUDE"], [A(35), W(35, "gpt"), W(35, "claude")])(f))),
   one("l1B", w(35, "so"), (s, f) => LINE(["mark", "dana"], "grok", s, f, "neutral")),
   // 36
-  one("l2", A(36), (s, f) => LEAD("grok", null, s, f, plan("bad", "RUN 2: GROK'S PLAN", BAD_PLAN.l, BAD_PLAN.w, BAD_PLAN.rooms, AI_COL.grok, f >= W(36, "couldn't")), "nervous")),
+  one("l2", A(36), (s, f) => LEAD("grok", null, s, f, clash("bad", "RUN 2: GROK'S PLAN", BAD_PLAN.rooms, "KITCHEN", "BATH", AI_COL.grok, f >= W(36, "couldn't")), "nervous")),
   one("l2B", w(36, "4"), (s, f) => CLOSE("grok", null, s, f, "sad", W(36, "disqualified"), 1, { props: [{ p: "pegs", x: -2, z: 22 }] })),
   // 37 the catch
   one("c1", A(37), (s, f) => ROW(R4, s, f)),
@@ -161,7 +161,7 @@ const C: Cut[] = [
   one("c2B", w(38, "all"), (s, f) => BOARDS(["boss", "gpt"], s, f, by("c2", "IF A CONTRACTOR DOES IT ALL", [["gpt", 107449, "$107K"], ["grok", 108657, "$109K"], ["claude", 111094, "$111K"], ["gemini", 131654, "$132K"]], 135000, 4))),
   // 39 fifty years
   one("y1", A(39), (s, f) => HERO("con", s, f, [["boss", "neutral"]], 1, { light: "dusk" })),
-  one("y1B", w(39, "new"), (s, f) => THING("ac", "con", s, f, [["crew", "smile"], ["dana", "nervous"]])),
+  one("y1B", w(39, "new"), (s, f) => THING("ac", "con", s, f, [["crew", "smile"], ["dana", "nervous"]], 1, { props: [{ p: "ac", x: -0.9, z: 18.2 }, { p: "heater", x: -3.0, z: 18 }] })),
   one("y1C", w(39, "the"), (s, f) => CASH(s, f, [2.24, "$224K"], null, [["boss", "neutral"], ["dana", "nervous"]])),
   // 40
   one("y2", A(40), (s, f) => CASH(s, f, [2.24, "$224K"], [2.1, "$210K"], [["boss", "neutral"], ["grok", "smile"]], -1)),
@@ -190,8 +190,8 @@ const C: Cut[] = [
   one("v3B", w(46, "gpt"), (s, f) => THING("ballot", "all", s, f, [["gpt", "smile"]], 1)),
   one("v3C", w(46, "grok"), (s, f) => THING("ballot", "all", s, f, [["grok", "smile"]], -1)),
   // 47
-  one("v4", A(47), (s, f) => THING("ballot", "claude", s, f, [["gemini", "smile"]], 1)),
-  one("v4B", w(47, "its", 2), (s, f) => TWO("gemini", "claude", "claude", s, f, "nervous", "smile")),
+  one("v4", A(47), (s, f) => THING("ballot", null, s, f, [["gemini", "smile"]], 1, { houses: [H("claude2", { x: -0.2, z: 27 })], props: [{ p: "ballot", x: 3.4, z: 18 }] })),
+  one("v4B", w(47, "its", 2), (s, f) => TWO("gemini", "claude", null, s, f, "nervous", "smile", -1, 1, { houses: [H("claude2", { x: 0.1, z: 25.5 })] })),
   // 48
   one("v5", A(48), (s, f) => FOUR("all", s, f, "smile", -1, 1)),
   // 49 the tour
@@ -203,7 +203,7 @@ const C: Cut[] = [
   one("x2C", w(50, "there's"), (s, f) => THING("stove", "all", s, f, [["dana", "smile"], ["mark", "smile"]])),
   // 51
   one("x3", A(51), (s, f) => CLOSE("dana", "all", s, f, "smile", W(51, "719"), -1)),
-  one("x3B", w(51, "and"), (s, f) => BOARDS(["grok", "gemini"], s, f, by("x3", "SCORE", [["all", 66.2, "66.2"], ["grok", 65.7, "65.7"], ["claude", 64.9, "64.9"], ["gpt", 64.3, "64.3"], ["gemini", 63.3, "63.3"]], 70, 5, 40), "smile")),
+  one("x3B", w(51, "and"), (s, f) => BOARDS(["grok", "gemini"], s, f, by("x3", "SCORE", [["all", 66.2, "66.2"], ["grok", 65.7, "65.7"], ["claude", 64.9, "64.9"], ["gpt", 64.3, "64.3"], ["gemini", 63.3, "63.3"]], 70, 5), "smile")),
   // 52
   one("x4", A(52), (s, f) => HERO("all", s, f, [["dana", "smile"]], 1, { light: "dusk" })),
   one("x4B", w(52, "the"), (s, f) => HERO("con", s, f, [["boss", "nervous"]], -1, { light: "dusk" })),
@@ -229,7 +229,7 @@ const C: Cut[] = [
   one("e1D", w(58, "they", 2), (s, f) => TRUCK(s, f, [["mark", "set"], ["dana", "smile"]])),
   // 59 the question
   one("ask", A(59), (s, f) => CLOSE("mark", "all", s, f, "neutral")),
-  one("askB", w(59, "do"), (s, f) => TOP("all", s, f, [["dana", "smile"]], -1)),
+  one("askB", w(59, "do"), (s, f) => TOPL("all", s, f, [["dana", "smile"]], -1)),
   one("askC", w(59, "or"), (s, f) => THING("shelter", "grok", s, f, [["mark", "neutral"], ["dana", "neutral"]], 1)),
   // 60 next
   one("next", A(60), (s, f) => LINE(["mark", "dana", "maya", "luke"], "all", s, f, { mark: "smile", dana: "smile", maya: "grin", luke: "beam" }, -1, -1, { light: "dusk", cam: { pos: [-2.6 + 0.7 * smooth((f - s.a) / 120), 2.0, 7.4], look: [-2.1, 1.75, 16.5], fov: 42, roll: 0 } })),

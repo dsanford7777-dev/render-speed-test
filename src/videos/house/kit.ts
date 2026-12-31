@@ -37,7 +37,7 @@ export type X = Partial<St3>;
 /** a house by its id with the parts its designer chose at that point: `1` = first draft, no mark = final */
 export type Hs = HouseId | "claude1" | "gpt1" | "grok1" | "gemini1";
 export const H = (h: Hs, x: Partial<HousePose> = {}): HousePose => { const id = h.replace("1", "") as HouseId, first = h.endsWith("1");
-  return { id, stove: id === "claude" || id === "all" || (!first && (id === "gpt" || id === "grok")), solar: h === "grok1", shelter: id === "gpt" || id === "grok", ...x }; };
+  return { id, stove: id === "claude" || id === "claude2" || id === "all" || (!first && (id === "gpt" || id === "grok")), solar: h === "grok1", shelter: id === "claude2" || id === "gpt" || id === "grok", ...x }; };
 const base = (h: Hs | HousePose): HousePose => (typeof h === "string" ? H(h) : h);
 type HX = Hs | HousePose;
 /** a whole house from the front corner; `who` stand on the gravel beside the door */
@@ -48,6 +48,8 @@ export const HERO = (h: HX, s: ShotDef, f: number, who: [string, Expr][] = [], d
 export const TOP = (h: HX, s: ShotDef, f: number, who: [string, Expr][] = [], dir = 1, x: X = {}): St3 => ({ light: "day", houses: [{ ...base(h), cut: true }], dof: 0, shadowR: 40, focus: [0, 0.6, 26],
   people: who.map(([p, e], i) => P(p, dir * (4.6 - i * 1.5), 21.3 - i * 0.2, e, -dir)),
   cam: mv(s, f, { pos: [-2.6 * dir, 9.8, 15.6], look: [0.35 * dir, 0.2, 25.7], fov: 35.5 }, { pos: [-1.0 * dir, 9.2, 16.2], look: [0.35 * dir, 0.2, 25.6], fov: 35.5 }), ...x });
+/** TOP with the house lower in the frame, so a stamp at the top covers grass and not rooms */
+export const TOPL = (h: HX, s: ShotDef, f: number, who: [string, Expr][] = [], dir = 1): St3 => TOP(h, s, f, who, dir, { cam: mv(s, f, { pos: [-2.6 * dir, 10.0, 15.4], look: [0.35 * dir, 0.2, 26.7], fov: 37 }, { pos: [-1.0 * dir, 9.4, 16.0], look: [0.35 * dir, 0.2, 26.6], fov: 37 }) });
 /** several houses side by side from the air, each designer before its own */
 export const ROW = (hs: Hs[], s: ShotDef, f: number, dir = 1, x: X = {}): St3 => { const n = hs.length, st = 10.4, X0 = ((n - 1) * st) / 2; return { light: "day", houses: hs.map((h, i) => H(h, { x: X0 - i * st })), dof: 0, shadowR: 60, focus: [0, 1, 24],
   people: hs.filter((h) => h !== "con" && h !== "all").map((h) => P(h.replace("1", ""), X0 - hs.indexOf(h) * st - 1.6, 20.6, "set", 0, { extra: true, s: 1.25 })),
