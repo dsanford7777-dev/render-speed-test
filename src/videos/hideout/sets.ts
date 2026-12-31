@@ -11,13 +11,10 @@ import { skyTex } from "../country/spaint";
 import { nightTex, asphaltTex } from "../endcrime/paint";
 import { AI, AIS, AI_COL, Dist, DISTS, Kind } from "./looks";
 import { brickTex, sidingTex, concTex, groundTex, paveTex, waterTex, streetSign, screenTex, plate, page } from "./paint";
-export type V3 = [number, number, number];
+import { V3, TW, TD, at, KX, FRONT, ROOM, DEPOT, CONTROL, Item, SX } from "./geo";
+export { TW, TD, at, KX, FRONT, ROOM, DEPOT, CONTROL, SX };
+export type { V3, Item };
 export type SkyKind = "day" | "storm" | "dusk" | "night";
-export const TW = 44, TD = 58;
-/** a district's origin: Harbor, Old Town, Riverside in the near row, left to right on screen */
-export const at = (d: Dist): V3 => { const i = DISTS.indexOf(d); return [(1 - (i % 3)) * TW, 0, Math.floor(i / 3) * TD]; };
-export const KX: Record<Kind, number> = { apartment: 13, house: 0, bunker: -12.5 };
-export const FRONT = 10, ROOM = 500, DEPOT = 560, CONTROL = 640;
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const rr = (k: number) => { const s = Math.sin(k * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 const cyl = (r0: number, r1: number, h: number, x: number, y: number, z: number, seg = 18) => new THREE.CylinderGeometry(r0, r1, h, seg).translate(x, y + h / 2, z);
@@ -85,7 +82,6 @@ function buildDistrict(d: Dist): THREE.Group { const G = new THREE.Group(), b = 
   b.build(G, true); noInk(G); G.position.set(...at(d)); return G; }
 
 // ---------------- things ----------------
-export type Item = "shield" | "battery" | "medkit" | "decoy" | "backup" | "food" | "water";
 /** one piece of gear, standing at the origin, about 0.7 m high */
 export function gear(k: Item): THREE.Group { const G = new THREE.Group(), b = new Batch(), sv = M("hoSilver", "#c4d0dc"), dk = DK();
   if (k === "food") for (const [x, y] of [[-0.24, 0], [0.24, 0], [0, 0.36]]) can(b, x, y, 0, 1.5); else if (k === "water") for (const x of [-0.25, 0.25]) jug(b, x, 0, 0, 1.4);
@@ -124,7 +120,6 @@ function buildDepot(): DepotSet { const G = new THREE.Group(), b = new Batch(); 
 
 export type ControlSet = { group: THREE.Group; screens: Record<AI, { mat: THREE.MeshLambertMaterial; dead: boolean }> };
 /** the control room: four big screens, one per AI, each over the place where its human stands */
-export const SX: Record<AI, number> = { claude: 4.8, gpt: 1.6, grok: -1.6, gemini: -4.8 };
 function buildControl(): ControlSet { const G = new THREE.Group(), b = new Batch(), screens = {} as ControlSet["screens"]; b.add(B(-16, -0.3, -10, 16, 0.05, 6, 3), M("hoCtlF", "#4a5060")); b.add(B(-16, 0, 5.4, 16, 11, 6, 3), M("hoCtlW", "#59627a")); for (let i = 0; i < 17; i++) b.add(B(-15.6 + i * 1.85, 0, 5.32, -15.5 + i * 1.85, 11, 5.4), M("hoCtlT", "#424a5e"));
   for (const a of AIS) { const x = SX[a]; b.add(B(x - 1.5, 2.3, 4.7, x + 1.5, 4.5, 5.0), DK()); b.add(B(x - 0.12, 4.4, 4.85, x + 0.12, 11, 5.0), IR()); const mat = new THREE.MeshLambertMaterial({ map: screenTex(a), emissive: new THREE.Color(0.55, 0.55, 0.55), emissiveMap: screenTex(a) }); plane(G, 2.8, 1.96, x, 3.4, 4.67, mat); screens[a] = { mat, dead: false }; b.add(B(x - 1.2, 0, 4.5, x + 1.2, 0.9, 5.3), IR()); for (let i = 0; i < 6; i++) b.add(ball(0.06, x - 0.8 + i * 0.32, 0.7, 4.48), i % 2 ? FIRE : LAMP); }
   b.build(G, true); noInk(G); G.position.x = CONTROL; return { group: G, screens }; }

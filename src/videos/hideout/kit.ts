@@ -1,8 +1,8 @@
 // The survival video's shot kit (16:9): the camera moves and the places. A story lists its cuts and a spec per cut
 // (makeStory). Cameras look toward +z, so world +x is screen LEFT. Low camera shake (shared/shake.ts).
 import type { HoSt, Drone, Puff, Tag, Bot } from "./world";
-import type { V3, Item } from "./sets";
-import { at, KX, FRONT, ROOM, DEPOT, CONTROL, SX, TW, TD } from "./sets";
+import type { V3, Item } from "./geo";
+import { at, KX, FRONT, ROOM, DEPOT, CONTROL, SX, TW, TD } from "./geo";
 import type { Expr } from "../bridge/toon";
 import type { Person3 } from "../cfp/story";
 import { AI, AIS, AI_COL, AI_LIT, AI_NAME, HUMAN, Dist, DISTS, Kind } from "./looks";
@@ -23,22 +23,25 @@ const hd = (x: number, z: number): V3 => [x, 1.5, z];
 /** where a human hides, on the map */
 export type Spot = [Dist, Kind];
 export const spot = ([d, k]: Spot): V3 => { const o = at(d); return [o[0] + KX[k], 0, o[2] + 3]; };
-export type Tok = { a: AI; at: Spot; expr?: Expr; dead?: boolean; shield?: boolean; label?: boolean };
+export type Tok = { dx?: number; up?: number; a: AI; at: Spot; expr?: Expr; dead?: boolean; shield?: boolean; label?: boolean };
 const TS = 8.4;
+const tokAt = (t: Tok): V3 => add(spot(t.at), t.dx ?? 0, 0, 0);
+/** humans in the same hiding place stand side by side, not inside each other */
+const spread = (T: Tok[]): Tok[] => T.map((t) => { const m = T.filter((q) => q.at[0] === t.at[0] && q.at[1] === t.at[1]), i = m.indexOf(t); return m.length > 1 ? { ...t, dx: (i - (m.length - 1) / 2) * 7.6, up: i * 4.4 } : t; });
 /** tokens: each human stands six times life size on a disc of their AI's colour, with a name plate over them */
 const toks = (T: Tok[]): X => ({
-  people: T.filter((t) => !t.dead).map((t) => { const p = spot(t.at); return { ...P(t.a, p[0], p[2], t.expr ?? "neutral", 0, { extra: true, s: TS }), p: [p[0], 0.3, p[2]] as V3 }; }),
-  discs: T.map((t) => ({ p: add(spot(t.at), 0, 0.15, 0), r: 5, col: t.dead ? "#55555f" : AI_LIT[t.a] })),
-  domes: T.filter((t) => t.shield && !t.dead).map((t) => ({ p: spot(t.at), r: 9, col: "#4fd0ff", a: 0.24 })) });
-const tokTag = (t: Tok): Tag => ({ p: add(spot(t.at), 0, t.dead ? 4 : 18.6, 0), tex: () => plate(t.dead ? `${HUMAN[t.a]} OUT` : HUMAN[t.a], t.dead ? "#a8182a" : AI_COL[t.a]), key: `tok_${t.a}_${!!t.dead}`, w: 0.095, ar: 0.2 });
-const distTag = (d: Dist, note = "", bg?: string): Tag => { const o = at(d); return { p: [o[0], 1, o[2] - (note ? 5 : 4)], tex: () => distTex(d, note, bg), key: `d_${d}_${note}_${bg}`, w: note ? 0.135 : 0.118, ar: note ? 0.34 : 0.2 }; };
+  people: T.filter((t) => !t.dead).map((t) => { const p = tokAt(t); return { ...P(t.a, p[0], p[2], t.expr ?? "neutral", 0, { extra: true, s: TS }), p: [p[0], 0.3, p[2]] as V3 }; }),
+  discs: T.map((t) => ({ p: add(tokAt(t), 0, 0.15, 0), r: 5, col: t.dead ? "#55555f" : AI_LIT[t.a] })),
+  domes: T.filter((t) => t.shield && !t.dead).map((t) => ({ p: tokAt(t), r: 9, col: "#4fd0ff", a: 0.24 })) });
+const tokTag = (t: Tok): Tag => ({ p: add(tokAt(t), 0, (t.dead ? 4 : 18.6) + (t.up ?? 0), 0), tex: () => plate(t.dead ? `${HUMAN[t.a]} OUT` : HUMAN[t.a], t.dead ? "#a8182a" : AI_COL[t.a]), key: `tok_${t.a}_${!!t.dead}`, w: 0.082, ar: 0.2 });
+const distTag = (d: Dist, note = "", bg?: string): Tag => { const o = at(d); return { p: [o[0], 1, o[2] - (note ? 5 : 4)], tex: () => distTex(d, note, bg), key: `d_${d}_${note}_${bg}`, w: note ? 0.19 : 0.118, ar: note ? 0.34 : 0.2 }; };
 export type MapO = { toks?: Tok[]; taken?: Dist[]; warn?: Dist; dark?: Dist; notes?: Partial<Record<Dist, string>>; names?: boolean; zoom?: Dist; dir?: number };
 /** the whole city from above; `zoom` leans toward one district */
-export const MAP = (s: ShotDef, f: number, o: MapO = {}, x: X = {}): St3 => { const u = (f - s.a) / Math.max(1, s.b - s.a), dir = o.dir ?? 1, th = dir * (0.06 - 0.12 * u), c: V3 = [0, 0, 45], z = o.zoom ? at(o.zoom) : null, k = z ? 0.42 : 0, R = 129 * (1 - 0.32 * (z ? smooth(u * 1.4) : 0)) - 4 * u;
-  const e = z ? smooth(u * 1.4) : 0, look: V3 = [c[0] + (z ? z[0] - c[0] : 0) * k * e * 1.6, 0, c[2] + (z ? z[2] + 6 - c[2] : 0) * k * e * 1.6];
+export const MAP = (s: ShotDef, f: number, o: MapO = {}, x: X = {}): St3 => { const u = (f - s.a) / Math.max(1, s.b - s.a), dir = o.dir ?? 1, th = dir * (0.06 - 0.12 * u), c: V3 = [0, 0, 45], z = o.zoom ? at(o.zoom) : null, k = z ? 0.42 : 0, R = 134 * (1 - (z && z[2] > 40 ? 0.13 : 0.32) * (z ? smooth(u * 1.4) : 0)) - 4 * u;
+  const e = z ? smooth(u * 1.4) : 0, far = !!z && z[2] > 40, look: V3 = [c[0] + (z ? z[0] - c[0] : 0) * k * e * (far ? 0.7 : 1.6), 0, c[2] - (z ? (far ? 7 + 5 * e : 7 * (1 - e)) : 7) + (z ? z[2] + 6 - c[2] : 0) * e * (far ? 0.12 : 0.67)];
   const zones: HoSt["zones"] = {}; for (const d of o.taken ?? []) zones[d] = { col: "#d81408", a: 0.5 }; if (o.warn) zones[o.warn] = { col: "#ff3010", a: 0.2 + 0.22 * (0.5 + 0.5 * Math.sin(f * 0.25)) }; if (o.dark) zones[o.dark] = { col: "#060a24", a: 0.62 };
   const bots: Bot[] = (o.taken ?? []).slice(0, 4).flatMap((d) => { const q = at(d); return [-9, 9].map((dx) => ({ p: [q[0] + dx, 0.05, q[2] + 1] as V3, s: 4.2 })); });
-  const T = o.toks ?? [];
+  const T = spread(o.toks ?? []);
   return { light: "day", dof: 0, shadowR: 140, focus: [0, 0, 45], zones, bots, ...toks(T), tags: [...(o.names === false ? [] : DISTS.map((d) => distTag(d, o.notes?.[d], (o.taken ?? []).includes(d) ? "#b8140c" : undefined))), ...T.filter((t) => t.label !== false).map(tokTag)].slice(0, 14),
     cam: { pos: [look[0] + Math.sin(th) * R * 0.72, R * 0.74, look[2] - Math.cos(th) * R * 0.72], look: [look[0], 0, look[2] - 13], fov: 46, roll: 0 }, ...x }; };
 /** a drone of `a` sweeping one district on the map */
@@ -53,21 +56,21 @@ export const strike = (a: AI, sp: Spot, f: number, f0: number): X => { const p =
 const dz = (d: Dist, x: number, y: number, z: number): V3 => add(at(d), x, y, z);
 /** a hiding place from the street, a human in front of it (or nobody: who = null) */
 export const FRONTS = (d: Dist, k: Kind, s: ShotDef, f: number, who: string | null, expr: Expr = "neutral", dir = 1, x: X = {}): St3 => { const bx = KX[k], px = bx + 2.2 * dir, tall = k === "apartment" ? 1 : 0; return { light: "day", dof: 0.1, shadowR: 50, focus: dz(d, bx, 1.8, 6),
-  people: who ? [{ ...P(who, 0, 0, expr, -dir), p: dz(d, px, G, 3.2) }] : [], cam: mv(s, f, { pos: dz(d, bx + 1.4 * dir, 2.2, -7.2 - 1.8 * tall), look: dz(d, bx + 0.2 * dir, 2.75 + 0.9 * tall, 8), fov: 44 }, { pos: dz(d, bx - 0.2 * dir, 2.1, -6.4 - 1.8 * tall), look: dz(d, bx + 0.2 * dir, 2.7 + 0.9 * tall, 8), fov: 44 }), ...x }; };
+  people: who ? [{ ...P(who, 0, 0, expr, -dir), p: dz(d, px, G, 3.2) }] : [], cam: mv(s, f, { pos: dz(d, bx + 1.4 * dir, 2.2, -7.2 - 1.8 * tall), look: dz(d, bx + 0.2 * dir, 2.2 + 0.7 * tall, 8), fov: 44 }, { pos: dz(d, bx - 0.2 * dir, 2.1, -6.4 - 1.8 * tall), look: dz(d, bx + 0.2 * dir, 2.15 + 0.7 * tall, 8), fov: 44 }), ...x }; };
 /** a district's landmark, wide, people crossing in front */
 export const PLACE = (d: Dist, s: ShotDef, f: number, ppl: [string, number, Expr][] = [], dir = 1, x: X = {}): St3 => ({ light: "day", dof: 0, shadowR: 70, focus: dz(d, 0, 3, 14), people: ppl.map(([w, px, e]) => ({ ...P(w, 0, 0, e), p: dz(d, px, G, 1.6) })),
-  cam: mv(s, f, { pos: dz(d, 3 * dir, 3.0, -8.4), look: dz(d, 0.8 * dir, 5.4, 22), fov: 52 }, { pos: dz(d, 0.6 * dir, 2.8, -7.6), look: dz(d, 0, 5.4, 22), fov: 52 }), ...x });
+  cam: mv(s, f, { pos: dz(d, 3 * dir, 3.0, -8.4), look: dz(d, 0.8 * dir, 2.6, 22), fov: 52 }, { pos: dz(d, 0.6 * dir, 2.8, -7.8), look: dz(d, 0, 2.5, 22), fov: 52 }), ...x });
 /** one human close up on the street */
 export const CLOSE = (d: Dist, who: string, s: ShotDef, f: number, expr: Expr, dir = 1, kAt = -1, x: X = {}): St3 => { const px = -5.2 + 0.8 * dir; return { light: "day", dof: 0.55, closeup: true, shadowR: 30, focus: dz(d, px, 1.5, 2), people: [{ ...P(who, 0, 0, expr), p: dz(d, px, G, 2) }],
   subjects: [[who, dz(d, px, 1.5, 2), 0.3]], cam: kick(mv(s, f, { pos: dz(d, px - 0.7 * dir, 1.62, -2.9), look: dz(d, px - 0.75 * dir, 1.38, 2), fov: 38 }, { pos: dz(d, px - 0.4 * dir, 1.58, -2.5), look: dz(d, px - 0.75 * dir, 1.38, 2), fov: 38 }), f, kAt), ...x }; };
 /** a human on the move: walking along the pavement with the camera beside them */
 export const WALK = (d: Dist, who: string, s: ShotDef, f: number, expr: Expr = "nervous", dir = 1, x: X = {}): St3 => { const u = f - (s.a + s.b) / 2, px = -1 + dir * u * 0.045, cx = -1 + dir * u * 0.036; return { light: "dusk", dof: 0.15, shadowR: 44, focus: dz(d, px, 1.5, 2.6), people: [{ ...P(who, 0, 0, expr), p: dz(d, px, G, 2.6), side: { phase: (((f - s.a) * 0.034) % 1 + 1) % 1, mirror: dir < 0, stride: 0.8 } }],
-  cam: { pos: dz(d, cx - 0.8 * dir, 1.9, -4.8), look: dz(d, cx + 0.2 * dir, 2.1, 6), fov: 42, roll: 0 }, ...x }; };
+  cam: { pos: dz(d, cx - 0.8 * dir, 1.9, -4.8), look: dz(d, cx + 0.2 * dir, 1.55, 6), fov: 42, roll: 0 }, ...x }; };
 /** drones sweep a street with their beams while a human hides behind the rubble or stands in the light */
 export const SCAN = (d: Dist, k: Kind, a: AI, s: ShotDef, f: number, who: string | null, expr: Expr = "nervous", dir = 1, x: X = {}): St3 => { const bx = KX[k], u = (f - s.a) / Math.max(1, s.b - s.a), D: Drone[] = [0, 1, 2].map((i) => { const px = bx + (i - 1) * 5.4 + 2.2 * Math.sin(f * 0.05 + i * 2), y = 5.6 + 0.7 * Math.sin(f * 0.07 + i) + (i === 1 ? 1.3 : 0); return { p: dz(d, px, y, 5.4 + i * 0.4), s: 1.5, col: AI_LIT[a], yaw: 0.2 * Math.sin(f * 0.04 + i), beam: dz(d, px + 1.5 * Math.sin(f * 0.06 + i * 1.7), 0.05, 6.2), r: 1.5 }; }); void u;
   return { ...FRONTS(d, k, s, f, who, expr, dir), light: "night", drones: D, ...x }; };
 /** a raid on a hiding place: `held` = the door stops it (a blue flash), else smoke */
-export const RAID = (d: Dist, k: Kind, a: AI, s: ShotDef, f: number, f0: number, held: boolean, x: X = {}): St3 => { const bx = KX[k], p = dz(d, bx, 0.6, FRONT - 0.8), u = clamp01((f - f0 + 20) / 20), back = Math.max(0, f - f0), D: Drone[] = [-1, 1].map((q) => ({ p: dz(d, bx + q * (3.6 - 1.6 * u) + q * back * 0.05, 6.4 - 3.6 * u * u + back * 0.07, 1 + 6.4 * u - back * 0.05), s: 1.7, col: AI_LIT[a], tilt: 0.25 }));
+export const RAID = (d: Dist, k: Kind, a: AI, s: ShotDef, f: number, f0: number, held: boolean, x: X = {}): St3 => { const bx = KX[k], p = dz(d, bx, 0.6, FRONT - 0.8), u = clamp01((f - f0 + 20) / 20), back = Math.max(0, f - f0), D: Drone[] = [-1, 1].map((q) => ({ p: dz(d, bx + q * (3.6 - 1.6 * u) + q * back * 0.05, 5.3 - 2.5 * u * u + back * 0.07, 1 + 6.4 * u - back * 0.05), s: 1.7, col: AI_LIT[a], tilt: 0.25 }));
   const c = mv(s, f, { pos: dz(d, bx + 1.6, 2.3, -7.6), look: dz(d, bx, 3.1, 9), fov: 44 }, { pos: dz(d, bx - 0.4, 2.2, -6.8), look: dz(d, bx, 3.0, 9), fov: 44 });
   return { light: "night", dof: 0, shadowR: 50, focus: dz(d, bx, 2, FRONT), drones: D, puffs: blast(p, f, f0, held ? 0.55 : 1.35).map((q) => q.add ? q : { ...q, c: [q.c[0] * 0.55, q.c[1] * 0.55, q.c[2] * 0.6] as V3 }), domes: held && f >= f0 ? [{ p: dz(d, bx, 0, FRONT + 1), r: 5.4, col: "#4fd0ff", a: 0.4 * Math.exp(-(f - f0) / 26) + 0.1 }] : [], cam: kick(c, f, f0, 0.8), ...x }; };
 /** the machines walk into a district under a red sky of drones */
@@ -84,7 +87,7 @@ export const SHOP = (s: ShotDef, f: number, show?: Item[], ppl: [string, number,
 /** the control room: the four humans under their AIs' screens (`dead` = that screen is dark and nobody stands there) */
 export const FOUR = (s: ShotDef, f: number, ex: Partial<Record<AI, Expr>> = {}, dead: AI[] = [], dir = 1, x: X = {}): St3 => ({ light: "day", dof: 0, shadowR: 34, focus: [CONTROL, 2, 2.6], dead, people: AIS.filter((a) => !dead.includes(a)).map((a) => P(a, CONTROL + SX[a], 2.6, ex[a] ?? "neutral")), cam: mv(s, f, { pos: [CONTROL + 0.8 * dir, 2.4, -5.9], look: [CONTROL + 0.15 * dir, 2.25, 3], fov: 46 }, { pos: [CONTROL - 0.2 * dir, 2.3, -5.4], look: [CONTROL, 2.25, 3], fov: 46 }), ...x });
 /** one human under their AI's screen */
-export const ONE = (a: AI, s: ShotDef, f: number, expr: Expr = "neutral", dir = 1, x: X = {}): St3 => { const px = CONTROL + SX[a]; return { light: "day", dof: 0, shadowR: 24, focus: [px, 2, 2.6], people: [P(a, px, 2.6, expr)], cam: mv(s, f, { pos: [px + 0.7 * dir, 2.0, -3.6], look: [px, 2.35, 3], fov: 44 }, { pos: [px + 0.1 * dir, 1.95, -3.0], look: [px, 2.35, 3], fov: 44 }), ...x }; };
+export const ONE = (a: AI, s: ShotDef, f: number, expr: Expr = "neutral", dir = 1, x: X = {}): St3 => { const px = CONTROL + SX[a]; return { light: "day", dof: 0, shadowR: 24, focus: [px, 2, 2.6], people: [P(a, px, 2.6, expr)], cam: mv(s, f, { pos: [px + 0.8 * dir, 1.9, -4.7], look: [px, 1.62, 3], fov: 43 }, { pos: [px + 0.1 * dir, 1.85, -4.1], look: [px, 1.6, 3], fov: 43 }), ...x }; };
 /** a human (left) beside the notice board (right) in the control room or on a street */
 export const LEAD = (who: string, s: ShotDef, f: number, b: Board, expr: Expr = "neutral", dir = 1, d?: Dist, x: X = {}): St3 => { const o: V3 = d ? at(d) : [DEPOT, 0, 0]; const q = (a1: number, b1: number, c1: number): V3 => add(o, a1, b1, c1), z = d ? 2 : -1; return { light: "day", dof: 0.12, shadowR: 30, focus: q(0, 1.8, z), board: { b, x: o[0] - 1.75, z: o[2] + z + 1.6 }, people: [{ ...P(who, 0, 0, expr, 1), p: q(3.1, G, z) }], depot: { show: [], tags: false },
   subjects: [["the board", q(-1.75, 3, z + 1.5), 0.4]], cam: mv(s, f, { pos: q(0.5 * dir, 2.2, z - 9.6), look: q(0.1, 2.28, z + 1), fov: 38 }, { pos: q(-0.3 * dir, 2.15, z - 9.1), look: q(0.1, 2.28, z + 1), fov: 38 }), ...x }; };

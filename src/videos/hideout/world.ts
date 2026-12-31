@@ -147,6 +147,8 @@ export class HideoutWorld {
       }
       act.mesh.visible = true; act.mesh.position.set(...q.p);
       act.mesh.rotation.set(0, Math.atan2(cam.position.x - q.p[0], cam.position.z - q.p[2]), q.tilt ?? 0);
+      // map figures stand parallel to the picture (turned to the camera's own yaw and leaned back a little), or they tip over near the edges
+      if (ks > 4) act.mesh.rotation.set(-0.38, Math.atan2(st.cam.pos[0] - st.cam.look[0], st.cam.pos[2] - st.cam.look[2]), 0);
       act.mesh.scale.set((mirror ? -1 : 1) * ks, ks, 1); act.mesh.castShadow = false; act.mesh.receiveShadow = false;
       act.caster.visible = !q.air; act.caster.position.set(...q.p); act.caster.scale.copy(act.mesh.scale); act.caster.rotation.set(0, Math.atan2(sunDir.x, sunDir.z), 0);
     }
