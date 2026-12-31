@@ -36,3 +36,17 @@ Say "meets the published targets", never healthy or safe. Compare with the USDA 
 1. The family is settled: the Bennetts, Mark 44, Dana 43, twins Maya and Luke 17 (Daniel, Dec 31 2026). `draft_family` is false.
 2. `python3 experiments/cfp/grocery.py --gate` passes. It includes our own test plan: **$441.58** for this family (no optimizing), $512.40 without sales. So $500 is possible but not free.
 3. `python3 experiments/cfp/build_pack.py experiments/cfp/grocery-mv`, then `bracket.json`: name grocery-1, format grocery, season grocery-mv, tries 3, kie_wait_minutes 20.
+
+## The make-up run (added after grocery-1; only runs if Daniel approves it)
+
+In grocery-1, claude-haiku-5-5 was cut off by our 24,000-token answer limit in all 45 answers, before it wrote a word: its thinking counts against that limit.
+The other three had no such limit and were asked at low effort. So its blank result is our fault, not a loss. `grocery-mv/makeup.json` sets the repair: it redoes
+its three tries with a 64,000-token limit at low effort, with the same prompt, price sheet and checks. The other three keep their grocery-1 plans, and all four
+vote on the menus again. To start: `bracket.json` name grocery-2, everything else as in grocery-1. **The video must say this happened.**
+
+## Known error on the price sheet
+
+The sheet lists `tuna` as a 26 oz pack for $2.49. It is almost certainly a 2.6 oz pouch. All four AIs saw the same line.
+Ten saved plans across both runs bought it, and all ten failed; they still fail with a 2.6 oz pouch, so no passing total,
+middle score or rank depends on it. The sheet is left as it was sent. Fix the size before using this sheet again, and say so in
+the video description.

@@ -50,7 +50,7 @@ Script checked: /tmp/cl/script.md. `diff /tmp/cl/script-v3.md /tmp/cl/script.md`
 | 40 | (L31) The world's diamond trade was controlled by a cartel run from London, led by Ernest Oppenheimer of De Beers | verified | https://time.com/archive/6789641/monopoly-tightest-of-all ; https://www.smithsonianmag.com/history/the-curious-case-of-the-arkansas-diamonds-43575867/ | T45: Oppenheimer chaired De Beers and Diamond Corp.; "the little grey building in London" from which the cartel rules; 95% of supply. SMI: "London-based Diamond Syndicate". |
 | 41 | (L32) In 1943 and 1944 the Bureau of Mines dug out hundreds of tons of rock and found 32 diamonds | verified | https://encyclopediaofarkansas.net/entries/Diamond-Mining-2146 ; https://archive.org/download/sim_earth-science_1950-01_4_6/sim_earth-science_1950-01_4_6.pdf ; https://en.wikipedia.org/wiki/Crater_of_Diamonds_State_Park | EDM: Bureau of Mines evaluation "in 1943-1944". ES50 (Bureau of Mines authors): "samples washed totaled 435 tons"; "total recovery of stones numbered 32". WP: 435 tons, 32 diamonds by 1944. |
 | 42 | (L33) The Justice Department was already asking questions about the cartel, and about Arkansas | verified | https://24carat.co.uk/theriseandfallofdiamondsedwardjayepstein9.html ; https://time.com/archive/6789641/monopoly-tightest-of-all ; https://secure.northernminer.com/news/sabotage/1000141275/ | EPS: the Justice Department launched its own investigation of the diamond monopoly; a 1944 memo covers Arkansas. T45: Biddle's antitrust charges, Feb 1945. NM: investigators heard Vitt in 1942. |
-| 43 | (L34) According to a writer who later went through Justice Department files, in 1942 engineer George Vitt told investigators that a worker ordered to destroy the mine's papers hid them under a building | verified (as Roberts' account) | https://secure.northernminer.com/news/sabotage/1000141275/ ; https://minesandcommunities.org/article.php?a=525 | NM: "An engineer employed at the mine" told Justice Department investigators in 1942; the employee "ordered to destroy the mine's papers" hid them "under a building". The author describes her "trawl through U.S. Justice Department records". MAC confirms the book is Roberts'. Credited to her, as required. |
+| 43 | (L34) According to a writer who later went through Justice Department files, in 1942 engineer George Vitt told investigators that a worker ordered to destroy the mine's papers hid them under a building | verified (as Roberts' account) | https://secure.northernminer.com/news/sabotage/1000141275/ ; https://minesandcommunities.org/article.php?a=525 | NM: "An engineer employed at the mine" told Justice Department investigators in 1942; the employee "ordered to destroy the mine's papers" hid them "under a building". The author describes her "trawl through U.S. Justice Department records". MAC confirms the book is Roberts'. Credited to her, as required: on screen by the JANINE ROBERTS name pill at "a writer" (#94) and at "She writes" (#104), and by an attribution pill on the shots acting out L34-L37's claims (#96-99, #101-103) (MP4 review 1, fault 1). Name and spelling: "Janine Roberts", author of *Glitter & Greed* (Disinformation, 2003), per MAC (her byline) and factcheck2/3's source notes; the NM excerpt is from that book and its author describes her "trawl through U.S. Justice Department records". |
 | 44 | (L35) Vitt also said the rock Zimmerman's plant threw away as waste was rich in diamonds | verified (as Vitt's statement, in Roberts' account) | https://secure.northernminer.com/news/sabotage/1000141275/ | NM: Vitt checked the "waste" from Zimmerman's separation plant and "found it rich in diamonds". Said as Vitt's claim, inside the L34 frame. |
 | 45 | (L36) Justice Department lawyer Thomas Daly wrote that the evidence indicated a secret sabotage deal with Oppenheimer | verified (as his statement, in Roberts' account) | https://secure.northernminer.com/news/sabotage/1000141275/ ; https://24carat.co.uk/theriseandfallofdiamondsedwardjayepstein9.html | NM: "Thomas H. Daly of the U.S. Justice Department's Antitrust division"; "a secret sabotage deal with Oppenheimer". EPS confirms, without naming him, a Justice Department memo suggesting sabotage. |
 | 46 | (L37) He pointed to how secretly the mine was shut, and to Arkansas diamonds sold to a Fifth Avenue firm in New York | verified (as his statement, in Roberts' account) | https://secure.northernminer.com/news/sabotage/1000141275/ | NM: "the secrecy surrounding the mine's closure"; "50,000 of these were sold to a diamond firm on Fifth Avenue". Said as what Daly pointed to. |
@@ -85,7 +85,9 @@ None
 Every word the long-form shows: the labels (pills and stamps at the top of the frame) and the words painted on signs, papers and
 props in the 3D world. Each one only repeats a name, place, date or number from a verified claim above. Lines 34-38 (the writer's
 account of the Justice Department files) are shown as files, offices and people reading; nothing on screen says the sabotage was
-proven (the only stamp there is NEVER PROVEN, #48).
+proven (the only stamp there is NEVER PROVEN, #48). The writer is named on screen (JANINE ROBERTS, shots 94 and 104), the
+shots acting out Vitt's claims (96-99) and Daly's memo (101-103) carry a pill crediting Roberts' account (MP4 review 1, fault 1),
+and no shot shows a person carrying out the alleged sabotage (fault 2).
 
 | Text | verified | Claim # |
 |---|---|---|
@@ -146,14 +148,16 @@ proven (the only stamp there is NEVER PROVEN, #48).
 | 1943-1944 | verified | 41 |
 | 32 DIAMONDS | verified | 41 |
 | 1942 | verified | 43 |
-| JUSTICE DEPARTMENT FILES | verified | 43 |
-| a writer's account | verified | 43 |
+| JANINE ROBERTS | verified | 43, 47 (the writer of the account; name and spelling per MAC) |
+| writer · her account of Justice Dept. files | verified | 43 |
 | GEORGE VITT | verified | 43 |
 | VITT'S CLAIM | verified | 43, 44 |
+| in Roberts' account | verified | 43, 44 (sub-line of VITT'S CLAIM; her full name is on screen two shots before) |
 | THOMAS DALY | verified | 45 |
 | Justice Department lawyer | verified | 45 |
+| DALY'S MEMO | verified | 45, 46 (what Daly wrote, in Roberts' account) |
+| in Janine Roberts' account | verified | 45, 46 (sub-line of DALY'S MEMO and FIFTH AVENUE) |
 | FIFTH AVENUE | verified | 46 |
-| New York | verified | 46 |
 | NEVER PROVEN | verified | 48 |
 | 1972 | verified | 50 |
 | $750,000 | verified | 50 |

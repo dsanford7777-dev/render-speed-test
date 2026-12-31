@@ -339,7 +339,7 @@ export class BsWorld {
         for (const [dx, dy] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1]]) { p.set(c[0], c[1] + dy, c[2]).addScaledVector(right, dx); if (p.clone().sub(cam.position).dot(cam.getWorldDirection(this.v)) < 0.15) return null; p.project(cam); a = Math.min(a, p.x); b = Math.max(b, p.x); cc = Math.min(cc, p.y); d = Math.max(d, p.y); }
         return [a, cc, b, d]; };
       const ppl: QaPerson[] = this.lastPeople.map((q) => ({ name: q.name, head: rect(q.p, -0.25 * q.s, 0.25 * q.s, 1.2 * q.s, 1.68 * q.s), body: rect(q.p, -0.17 * q.s, 0.17 * q.s, 0.72 * q.s, 1.12 * q.s), extra: q.extra, holds: q.holds, mode: q.mode, seated: q.seated }));
-      out.push(...screenChecks({ f, people: ppl, labels: f >= 0 ? this.labels : [], echoes: this.echoes })); }
+      out.push(...screenChecks({ f, people: ppl, labels: f >= 0 ? this.labels : [], echoes: this.echoes, wide: true, frame: [1920, 1080] })); }
     const set = SETOF[st.light], ground = (x: number, z: number) => set === "road" ? roadY(x - SET.road[0], z) : -1e9;
     // nobody stands in a building or inside a vehicle (riders in a truck bed or a wagon box are marked air and checked by eye)
     if (set === "road") { const inV = (q: { p: V3 }, c: V3, yaw: number, x0: number, x1: number, hw: number) => { const dx = q.p[0] - c[0], dz = q.p[2] - c[2], lx = dx * Math.cos(yaw) - dz * Math.sin(yaw), lz = dx * Math.sin(yaw) + dz * Math.cos(yaw); return lx > x0 && lx < x1 && Math.abs(lz) < hw; };

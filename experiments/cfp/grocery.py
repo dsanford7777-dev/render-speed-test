@@ -287,6 +287,16 @@ def reference(P):
     with open(os.path.join(HERE, "grocery-mv", "reference-plan.json"), encoding="utf-8") as f: return json.load(f)
 
 
+def makeup(a, folder):
+    """The make-up run: one AI that our own answer limit cut off redoes its tries; the other three keep the plans of the first run, and all four vote again."""
+    path = os.path.join(folder, "makeup.json")
+    if not os.path.isfile(path): return None
+    with open(path, encoding="utf-8") as f: d = json.load(f)
+    if os.path.basename(os.path.normpath(a.out)) != d["run"]: return None
+    with open(os.path.join(HERE, "..", "runs", d["base_run"], "summary.json"), encoding="utf-8") as f: d["base"] = json.load(f)
+    return d
+
+
 def run(a, B):
     import draft
     draft.MAX_TOKENS = 24000                               # a full plan is about 5,000 tokens; the room is for thinking
@@ -296,12 +306,20 @@ def run(a, B):
         if p not in ("anthropic", "kie") or m not in (B.PRICES if p == "anthropic" else B.KIE_MODELS): sys.exit(f'unknown model "{p}:{m}"')
     if len(set(specs)) != 4: sys.exit("this needs exactly four different models")
     if a.tries != P["tries"] and not a.dry_run: sys.exit(f'set "tries": {P["tries"]} in bracket.json')
+    redo = makeup(a, folder)
+    if redo:
+        draft.MAX_TOKENS, draft.EFFORT = redo["max_tokens"], redo["effort"]; P["max_usd"] = redo["max_usd"]
+        if redo["model"] not in [m for _, m in specs]: sys.exit(f'the make-up model {redo["model"]} is not in "models"')
     ctx = draft.Ctx(a, B, "grocery", float(P["max_usd"]), float(P["max_minutes"]))
     for p, _ in specs:
         if not a.dry_run and not ctx.keys[p]: sys.exit(f"the API key for {p} is not set")
     os.makedirs(a.out, exist_ok=True); names = [m for _, m in specs]; first = plan_prompt(P)
     with open(os.path.join(a.out, "prompt.txt"), "w", encoding="utf-8") as f: f.write(first)
     summ = {"experiment": "grocery-mv", "format": "grocery", "season": a.season, "dry_run": a.dry_run, "max_usd": ctx.max_usd, "prompt_sha256": hashlib.sha256(first.encode()).hexdigest(), "completed": False, "tries": []}
+
+    if redo:
+        if redo["base"]["prompt_sha256"] != summ["prompt_sha256"]: sys.exit("the prompt is not the one the first run used")
+        summ["makeup"] = {k: redo[k] for k in ("base_run", "model", "max_tokens", "effort", "why")}
 
     def write(name, x):
         with open(os.path.join(a.out, name), "w", encoding="utf-8") as f: json.dump(x, f, indent=1, ensure_ascii=False)
@@ -326,7 +344,8 @@ def run(a, B):
                 "history": [[r["round"], r["check"]["receipt"]["total"], r["check"]["passes"]] if r.get("check") else None for r in rounds]}
 
     def attempt(t):
-        with ThreadPoolExecutor(4) as ex: rows = list(ex.map(lambda k: one(t, k), range(4)))
+        kept = {r["who"]: r for x in redo["base"]["tries"] if x["try"] == t for r in x["ai"] if r["who"] != redo["model"]} if redo else {}
+        with ThreadPoolExecutor(4) as ex: rows = list(ex.map(lambda k: kept.get(names[k]) or one(t, k), range(4)))
         have = [k for k in range(4) if rows[k]["plan"]]; votes = []
         def cast(k):
             o = have[:]; random.Random(f"menus:{t}:{k}").shuffle(o); L = dict(zip("ABCD", o))

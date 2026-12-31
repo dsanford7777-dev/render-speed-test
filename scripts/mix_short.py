@@ -56,7 +56,14 @@ voice = np.zeros((N, 2), np.float32); v = load(f"{ROOT}/public/{folder}/voice.mp
 music = np.zeros((N, 2), np.float32); sfx = np.zeros((N, 2), np.float32)
 # the bed: from frame 0 to the end, looped if it is shorter, faded in fast (the hook starts at once) and out over the end card
 m = load(LIB + bed + ".mp3")
-while len(m) < N: m = np.concatenate([m, m])
+# trim the bed's silent head and tail, so a loop never leaves a hole in the music (Crater, Dec 31: m2_history starts with
+# 0.72 s of silence, and the third pass of the loop put 0.3 s of dead air in a pause of the voice)
+loud = np.nonzero(np.abs(m).max(axis=1) > db(-60))[0]
+if len(loud): m = m[loud[0]:loud[-1] + 1]
+xf = int(1.0 * SR); one = m
+while len(m) < N:
+    ramp = np.linspace(0, 1, xf, dtype=np.float32)[:, None]
+    m = np.concatenate([m[:-xf], m[-xf:] * (1 - ramp) + one[:xf] * ramp, one[xf:]])
 place(music, m, 0.0, bed_db, dur=TOTAL, fin=0.3, fout=2.5)
 # transitions: a whoosh on each whip cut, a thud on each stamp as it slams in (never two within 0.4 s)
 whoosh, thud = load(LIB + "sfx_whoosh.mp3"), load(LIB + "sfx_stamp.mp3")
