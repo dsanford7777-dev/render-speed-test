@@ -1,0 +1,134 @@
+[
+ {
+  "who": "claude-haiku-5-5",
+  "plan": {
+   "reviews": {
+    "A": {
+     "best_part": "Staffing follows the afternoon curve: weekday 13:00 reaches the 35-crew cap, and the 7:00 shift of 10 plus the 8:00 shift of 8 cover the 11-urgent-calls-an-hour peak. The 3,500-hour total matches the cap exactly.",
+     "biggest_flaw": "At weekday 13:00 the roster sits exactly at the 35-ambulance limit, so there is no headroom if crews run late or ambulances break down during the busiest urgent hours. Weekend 00:00 also has about 18 crews on duty (9+5+4) against 7.8 urgent calls, which is generous for that hour."
+    },
+    "B": {
+     "best_part": "The shifts cover the 08:00-20:00 peak with 8 ambulances from 08:00 and 12:00, reaching 33 on duty at weekday 13:00, and the total of 3,494 hours is within the cap. Reserve 4 holds back only non-urgent calls.",
+     "biggest_flaw": "Weekend 04:00-06:00 has only 6 ambulances on duty (the 0:00 shift), against 11.4 busy ambulances at midnight and 4.2 urgent calls at 04:00, so calls at those hours can queue. The b00 and b04 lists also repeat S3, S1, S7 and S25 twice, which spends placement slots on duplicates."
+    },
+    "C": {
+     "best_part": "The 0:00 shift of 18 ambulances gives strong overnight coverage, and the posts pair central stations (S3, S1, S49) with Bayview, Sunset, and Richmond stations.",
+     "biggest_flaw": "The stated peak of 30 crews is wrong: 12:00-16:00 has only 12 on duty (the 8:00 and 12:00 shifts of 6 each) against 27.6 on duty today and 11.3 urgent calls at 13:00, and 16:00-20:00 has 18. The roster has no weekday or weekend split, so weekend mornings are overstaffed while the weekday afternoon peak is badly under-covered."
+    }
+   },
+   "best_plan": "A",
+   "why_best": "Plan A puts the most crews into the weekday afternoon and weekend evening peaks that carry the most life-threatening calls, while Plan C leaves the 12:00-16:00 peak with only 12 crews."
+  },
+  "problem": null,
+  "said": {},
+  "calls": [
+   {
+    "reply": "{\"reviews\": [{\"plan\": \"A\", \"best_part\": \"Staffing follows the afternoon curve: weekday 13:00 reaches the 35-crew cap, and the 7:00 shift of 10 plus the 8:00 shift of 8 cover the 11-urgent-calls-an-hour peak. The 3,500-hour total matches the cap exactly.\", \"biggest_flaw\": \"At weekday 13:00 the roster sits exactly at the 35-ambulance limit, so there is no headroom if crews run late or ambulances break down during the busiest urgent hours. Weekend 00:00 also has about 18 crews on duty (9+5+4) against 7.8 urgent calls, which is generous for that hour.\"}, {\"plan\": \"B\", \"best_part\": \"The shifts cover the 08:00-20:00 peak with 8 ambulances from 08:00 and 12:00, reaching 33 on duty at weekday 13:00, and the total of 3,494 hours is within the cap. Reserve 4 holds back only non-urgent calls.\", \"biggest_flaw\": \"Weekend 04:00-06:00 has only 6 ambulances on duty (the 0:00 shift), against 11.4 busy ambulances at midnight and 4.2 urgent calls at 04:00, so calls at those hours can queue. The b00 and b04 lists also repeat S3, S1, S7 and S25 twice, which spends placement slots on duplicates.\"}, {\"plan\": \"C\", \"best_part\": \"The 0:00 shift of 18 ambulances gives strong overnight coverage, and the posts pair central stations (S3, S1, S49) with Bayview, Sunset, and Richmond stations.\", \"biggest_flaw\": \"The stated peak of 30 crews is wrong: 12:00-16:00 has only 12 on duty (the 8:00 and 12:00 shifts of 6 each) against 27.6 on duty today and 11.3 urgent calls at 13:00, and 16:00-20:00 has 18. The roster has no weekday or weekend split, so weekend mornings are overstaffed while the weekday afternoon peak is badly under-covered.\"}], \"best_plan\": \"A\", \"why_best\": \"Plan A puts the most crews into the weekday afternoon and weekend evening peaks that carry the most life-threatening calls, while Plan C leaves the 12:00-16:00 peak with only 12 crews.\"}",
+    "input_tokens": 14189,
+    "output_tokens": 5441,
+    "usd": 0.00414,
+    "seconds": 25.6,
+    "asked_at": "2026-12-31T05:24:41Z"
+   }
+  ]
+ },
+ {
+  "who": "gpt-6-1-terra",
+  "plan": {
+   "reviews": {
+    "A": {
+     "best_part": "A adds substantial weekday daytime coverage, including 8 ambulances starting at 6 and another 8 at 10, matching the high urgent-call demand from 08–16. Its central S3/S1/S7 posts are close to the busiest Tenderloin, SoMa, and Mission areas.",
+     "biggest_flaw": "The weekday 22:00 start of 5 ambulances overlaps with 10 ambulances starting at 16 and risks exceeding the 35-on-duty limit; at 22:00 the plan can have 35 on duty before counting other overlapping shifts. Its posts also leave weaker outer areas such as Lakeshore and Visitacion Valley far down the list."
+    },
+    "B": {
+     "best_part": "B gives meaningful geographic breadth: S19 (Lakeshore), S44 (Visitacion Valley), and S14 (Outer Richmond) are included early, addressing areas with low baseline 10-minute performance. It also has 20 ambulances scheduled overnight, when weekend urgent demand is high.",
+     "biggest_flaw": "Its 19 all-days 12-hour crews overlap from 07–19, and the added shifts can push the roster beyond 35 on duty—especially around 08–15 on weekdays. The b12 list repeats S3 and S7, wasting ranked slots instead of adding distinct coverage locations."
+    },
+    "C": {
+     "best_part": "C schedules extra coverage through the daytime peak, with 8 all-days crews starting at 08 and another 8 at 12; its 3,494 hours are within the weekly limit. Outer anchors such as S25, S18, S14, S43, and S44 are represented.",
+     "biggest_flaw": "The all-days shifts overlap heavily: at 12:00, the 6 crews from 06, 8 from 08, 8 from 12, and 5 weekday crews from 07 can already total 27 before other overlapping shifts, making the 35-ambulance cap vulnerable later in the day. Its lists also repeat S3, S1, S7, and S25, reducing distinct post coverage."
+    }
+   },
+   "best_plan": "B",
+   "why_best": "B best balances peak-oriented staffing with early posts in underserved outer areas, while its 3-ambulance reserve can protect urgent calls from non-urgent demand when the system is tight."
+  },
+  "problem": null,
+  "said": {},
+  "calls": [
+   {
+    "reply": "{\"best_plan\":\"B\",\"reviews\":[{\"best_part\":\"A adds substantial weekday daytime coverage, including 8 ambulances starting at 6 and another 8 at 10, matching the high urgent-call demand from 08–16. Its central S3/S1/S7 posts are close to the busiest Tenderloin, SoMa, and Mission areas.\",\"biggest_flaw\":\"The weekday 22:00 start of 5 ambulances overlaps with 10 ambulances starting at 16 and risks exceeding the 35-on-duty limit; at 22:00 the plan can have 35 on duty before counting other overlapping shifts. Its posts also leave weaker outer areas such as Lakeshore and Visitacion Valley far down the list.\" ,\"plan\":\"A\"},{\"best_part\":\"B gives meaningful geographic breadth: S19 (Lakeshore), S44 (Visitacion Valley), and S14 (Outer Richmond) are included early, addressing areas with low baseline 10-minute performance. It also has 20 ambulances scheduled overnight, when weekend urgent demand is high.\",\"biggest_flaw\":\"Its 19 all-days 12-hour crews overlap from 07–19, and the added shifts can push the roster beyond 35 on duty—especially around 08–15 on weekdays. The b12 list repeats S3 and S7, wasting ranked slots instead of adding distinct coverage locations.\" ,\"plan\":\"B\"},{\"best_part\":\"C schedules extra coverage through the daytime peak, with 8 all-days crews starting at 08 and another 8 at 12; its 3,494 hours are within the weekly limit. Outer anchors such as S25, S18, S14, S43, and S44 are represented.\",\"biggest_flaw\":\"The all-days shifts overlap heavily: at 12:00, the 6 crews from 06, 8 from 08, 8 from 12, and 5 weekday crews from 07 can already total 27 before other overlapping shifts, making the 35-ambulance cap vulnerable later in the day. Its lists also repeat S3, S1, S7, and S25, reducing distinct post coverage.\" ,\"plan\":\"C\"}],\"why_best\":\"B best balances peak-oriented staffing with early posts in underserved outer areas, while its 3-ambulance reserve can protect urgent calls from non-urgent demand when the system is tight.\"}",
+    "input_tokens": 21031,
+    "output_tokens": 967,
+    "usd": 0.00775,
+    "seconds": 11.5,
+    "asked_at": "2026-12-31T05:24:27Z"
+   }
+  ]
+ },
+ {
+  "who": "grok-4-7",
+  "plan": {
+   "reviews": {
+    "A": {
+     "best_part": "The b00 and b04 posts include S25 in Bayview and S43 in Excelsior, directly addressing the low 72% response rate and 7.8-minute median in N13 and N5.",
+     "biggest_flaw": "17 duplicate post listings of S3 and S1 when only 6 ambulances start at 0:00 reduce effective overnight capacity."
+    },
+    "B": {
+     "best_part": "The b08 posts include S25 in Bayview, S18 in Sunset, and S43 in Excelsior, hitting underserved neighborhoods like N5 (73%), N6 (73%), and N13 (72%).",
+     "biggest_flaw": "18 ambulances posted at S3 from 00:00-12:00 waste scarce overnight hours when urgent calls average only 4-5 per hour."
+    },
+    "C": {
+     "best_part": "Weekday shifts with 10 ambulances on duty 16:00-20:00 align with peak urgent call volumes of 10-11 per hour in the 12-16 and 16-20 periods.",
+     "biggest_flaw": "move_up set to false means lower posts like S44 do not move up when ambulances leave S3 or S1, leaving gaps for outer neighborhoods like N5."
+    }
+   },
+   "best_plan": "A",
+   "why_best": "Plan A uses the highest number of scheduled hours (3494, near the 3500 limit) with move_up true and targeted outer posts, maximizing first-arrival coverage for the 70k life-threatening calls."
+  },
+  "problem": null,
+  "said": {},
+  "calls": [
+   {
+    "reply": "{\n  \"best_plan\": \"A\",\n  \"reviews\": [\n    {\n      \"best_part\": \"The b00 and b04 posts include S25 in Bayview and S43 in Excelsior, directly addressing the low 72% response rate and 7.8-minute median in N13 and N5.\",\n      \"plan\": \"A\",\n      \"biggest_flaw\": \"17 duplicate post listings of S3 and S1 when only 6 ambulances start at 0:00 reduce effective overnight capacity.\"\n    },\n    {\n      \"best_part\": \"The b08 posts include S25 in Bayview, S18 in Sunset, and S43 in Excelsior, hitting underserved neighborhoods like N5 (73%), N6 (73%), and N13 (72%).\",\n      \"plan\": \"B\",\n      \"biggest_flaw\": \"18 ambulances posted at S3 from 00:00-12:00 waste scarce overnight hours when urgent calls average only 4-5 per hour.\"\n    },\n    {\n      \"best_part\": \"Weekday shifts with 10 ambulances on duty 16:00-20:00 align with peak urgent call volumes of 10-11 per hour in the 12-16 and 16-20 periods.\",\n      \"plan\": \"C\",\n      \"biggest_flaw\": \"move_up set to false means lower posts like S44 do not move up when ambulances leave S3 or S1, leaving gaps for outer neighborhoods like N5.\"\n    }\n  ],\n  \"why_best\": \"Plan A uses the highest number of scheduled hours (3494, near the 3500 limit) with move_up true and targeted outer posts, maximizing first-arrival coverage for the 70k life-threatening calls.\"\n}",
+    "input_tokens": 12670,
+    "output_tokens": 2768,
+    "usd": 0.0118,
+    "seconds": 36.4,
+    "asked_at": "2026-12-31T05:24:52Z"
+   }
+  ]
+ },
+ {
+  "who": "gemini-4-hydrogen",
+  "plan": {
+   "reviews": {
+    "A": {
+     "best_part": "Setting move_up to true with top posts in S3 (Tenderloin), S1 (SoMa), S49/S25 (Bayview), and S18 (Sunset) balances high-volume central demand with underserved outer neighborhoods.",
+     "biggest_flaw": "It leaves 476 of the 3,500 weekly hours unused, and because 18 overnight crews end at 12:00, only 12 ambulances are on duty from 12:00 to 16:00 during the busiest part of the day while 24 are on duty from 00:00 to 04:00."
+    },
+    "B": {
+     "best_part": "It uses 3,392 weekly hours to ramp up staffing during the midday and evening peaks and sets reserve to 2 so non-urgent calls cannot take the last free ambulances.",
+     "biggest_flaw": "With move_up set to false and posts clustered downtown (S3, S1, S7, S41, S13, S5), outer neighborhoods with the worst 2025 response rates like Lakeshore (N21, 62%) and Visitacion Valley (N23, 57%) are left uncovered or pushed to the bottom of the list."
+    },
+    "C": {
+     "best_part": "It uses the full 3,500-hour budget to peak at 35 ambulances during weekday afternoons (12:00-14:00), pairs reserve 3 with move_up true, and places early posts in both the busiest core (S3, S1, S7) and lagging outer areas like Bayview (S17), Sunset (S18), and Visitacion Valley (S44).",
+     "biggest_flaw": "Staffing drops to just 9 ambulances on duty from 02:00 to 06:00 on weekdays (and 04:00 to 06:00 on weekends), which leaves little cushion for overnight surges or multiple simultaneous transports."
+    }
+   },
+   "best_plan": "C",
+   "why_best": "Plan C uses all 3,500 weekly hours to match the midday and evening demand curve while combining move_up, a 3-ambulance reserve, and early posts in both the busiest central neighborhoods and the slowest outer neighborhoods."
+  },
+  "problem": null,
+  "said": {},
+  "calls": [
+   {
+    "reply": "{\"reviews\": [{\"plan\": \"A\", \"best_part\": \"Setting move_up to true with top posts in S3 (Tenderloin), S1 (SoMa), S49/S25 (Bayview), and S18 (Sunset) balances high-volume central demand with underserved outer neighborhoods.\", \"biggest_flaw\": \"It leaves 476 of the 3,500 weekly hours unused, and because 18 overnight crews end at 12:00, only 12 ambulances are on duty from 12:00 to 16:00 during the busiest part of the day while 24 are on duty from 00:00 to 04:00.\"}, {\"plan\": \"B\", \"best_part\": \"It uses 3,392 weekly hours to ramp up staffing during the midday and evening peaks and sets reserve to 2 so non-urgent calls cannot take the last free ambulances.\", \"biggest_flaw\": \"With move_up set to false and posts clustered downtown (S3, S1, S7, S41, S13, S5), outer neighborhoods with the worst 2025 response rates like Lakeshore (N21, 62%) and Visitacion Valley (N23, 57%) are left uncovered or pushed to the bottom of the list.\"}, {\"plan\": \"C\", \"best_part\": \"It uses the full 3,500-hour budget to peak at 35 ambulances during weekday afternoons (12:00-14:00), pairs reserve 3 with move_up true, and places early posts in both the busiest core (S3, S1, S7) and lagging outer areas like Bayview (S17), Sunset (S18), and Visitacion Valley (S44).\", \"biggest_flaw\": \"Staffing drops to just 9 ambulances on duty from 02:00 to 06:00 on weekdays (and 04:00 to 06:00 on weekends), which leaves little cushion for overnight surges or multiple simultaneous transports.\"}], \"best_plan\": \"C\", \"why_best\": \"Plan C uses all 3,500 weekly hours to match the midday and evening demand curve while combining move_up, a 3-ambulance reserve, and early posts in both the busiest central neighborhoods and the slowest outer neighborhoods.\"}",
+    "input_tokens": 14862,
+    "output_tokens": 3185,
+    "usd": 0.01845,
+    "seconds": 14.4,
+    "asked_at": "2026-12-31T05:24:30Z"
+   }
+  ]
+ }
+]
