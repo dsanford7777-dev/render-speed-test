@@ -108,11 +108,13 @@ export const CraterLong: React.FC = () => {
   );
 };
 
-/** the thumbnail background (1920 x 1080 still) */
-export const CraterLongThumb: React.FC = () => {
+/** the thumbnail background (1920 x 1080 still); v picks the concept (story.ts "thumb", "thumb2", "thumb3") */
+export const CraterLongThumb: React.FC<{ v?: number }> = ({ v = 1 }) => {
   const kit = useKit();
   if (!kit) return null;
-  const shot = { id: 9001, g: "thumb", a: 0, b: 10, k: "3d" } as ShotDef;
+  const shot = { id: 9001, g: v === 1 ? "thumb" : `thumb${v}`, a: 0, b: 10, k: "3d" } as ShotDef;
   return <AbsoluteFill style={{ background: "#000" }}><View3D kit={kit} shot={shot} f={4} visible /></AbsoluteFill>;
 };
+export const CraterLongThumb2: React.FC = () => <CraterLongThumb v={2} />;
+export const CraterLongThumb3: React.FC = () => <CraterLongThumb v={3} />;
 void C; void FPS;

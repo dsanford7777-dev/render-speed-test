@@ -1016,6 +1016,18 @@ const LONG: Record<string, (s: ShotDef, f: number) => St3> = {
   // the end card is drawn over this
   endcard: R("today"),
 };
+// Long-form thumbnail concepts (Dec 31, 2026; PRODUCTION.md "Long-form title and thumbnail").
+const heldAt = (g: string, u: number) => { const k = SHOTS.find((x) => x.g === g)!; return LONG[g](k, Math.round(k.a + u * (k.b - k.a))); };
+/** 1: the B-17, low and head-on, flying at the snowy ridge in daylight (the Nov 29 Bomber thumbnail, rebuilt on this world) */
+LONG.thumb = () => { const p: V3 = Pk(WRECK_X - 6, crestY(WRECK_X) - 4, 150);
+  return { light: "alpine", dof: 0, focus: p, snow: "light", planes: [flying(p, 0.9, { roll: -0.15, pitch: 0.06, prop: 1 })],
+    cam: { pos: add(p, 4, -7, -44), look: add(p, -2, 0, 20), fov: 26, roll: 0.02 } }; };
+/** 2: the B-17 at night, lights on, flying at the dark rock ridge ("more than 100 miles off its route") */
+LONG.thumb2 = () => heldAt("offroute", 0.5);
+/** 3: the ten men lined up in front of their B-17 at sunset ("With ten men still on board.") */
+LONG.thumb3 = () => { const st = heldAt("tenB", 0.5), c = st.cam, ppl = st.people!, z = Math.min(...ppl.map((q) => q.p[2]));
+  // one row (nobody behind anybody), the camera brought in so the faces read small
+  return { ...st, people: ppl.map((q) => ({ ...q, p: [q.p[0], q.p[1], z] as V3, expr: "neutral" as const })), cam: { ...c, pos: add(L3(c.pos, c.look, 0.4), 0, 1.4, 0) } }; };
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = LONG;
 
 /** the house kit, for the long-form */
