@@ -66,15 +66,18 @@ def run(ct,site,p3,kind,dur,end,call,z,u, ss,se,styp,sloc, posts,npost, D,Q3,Q2,
                     if loc[j]!=best: moves[j]+=1
                     org[j]=loc[j]; left[j]=t0; arr[j]=t0+1.6*D[loc[j],best]+1; post[j]=best; loc[j]=best
         # serve waiting, urgent first
+        nofree=False
         for pas in (1,0):
             i=0
             while i<nw:
                 c=wait[i]
                 if p3[c]!=pas: i+=1; continue
+                if nofree: break                       # speed only: nobody is free, so no waiting call can be served
                 nf=0
                 for a in range(k):
                     if free[idx[a]]<=t: nf+=1
-                if nf==0 or (pas==0 and nf<=reserve and t-ct[c]<30): i+=1; continue
+                if nf==0: nofree=True; break
+                if (pas==0 and nf<=reserve and t-ct[c]<30): i+=1; continue
                 best=-1; bd=INF
                 for a in range(k):
                     j=idx[a]
@@ -131,7 +134,9 @@ def go(x,shifts,posts,reserve=0,pstay=0.,pavail=1.,sig=.25,blsok=6.,seed=3,Q3=Q3
 def score(x,r,clock='assign'):
     asg,out=r[0],r[1]; y=x[['call_number','ct','scored','p3','i']].copy(); y['asg']=asg; y['out']=out
     g=y.groupby('call_number',sort=False).agg(ct=('ct','first'),scored=('scored','first'),p3=('p3','first'),i=('i','first'),a=('asg','min'),o=('out','min'))
-    g['rt']=g.o-(g.a if clock=='assign' else g.ct); return g
+    g['rt']=g.o-(g.a if clock=='assign' else g.ct)
+    if clock=='call': g.loc[g.a.isna(),'rt']=1e9        # never served before the replay stopped: a miss
+    return g
 def greedy_posts(a,b,n=45,cover=6.,decay=.45):
     """posts that cover the past life-threatening calls best, one block at a time (used for today's setup, whose real posts are not published)"""
     c=PL.i.values; x=J[(J.ct>=a*1440)&(J.ct<b*1440)&(J.k==0)&(J.dp3==1)]; day=(x.ct//1440).astype(int); we=((day+2)%7>=5).astype(int); bl=((x.ct//240)%6).astype(int)

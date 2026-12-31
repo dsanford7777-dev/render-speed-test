@@ -26,7 +26,7 @@ If any fails, the paid run does not start and Daniel is told.
 ## Rules of the contest (written Dec 31 2026, before the paid run; do not change after it)
 
 The AIs are asked by `ambulance.py` (`"format": "ambulance"`, folder `ambulance-sf`), three tries each. The replay is
-`experiments/ambulance_sim/replay.py`, free, on the calls of Jan 1 to Dec 28 2026. The AIs see 2025 facts only.
+`experiments/ambulance_sim/replay.py`, free, on the calls of Jan 1 to Dec 29 2026. The AIs see 2025 facts only.
 
 - **Score**: share of life-threatening calls (not upgraded on the way) with the first ambulance there within 10 minutes of the call being ready
   to send. Waiting for a free ambulance counts. Mean of three seeds, then of the AI's three final plans. Highest wins. A gap under 0.3 points is a tie.
