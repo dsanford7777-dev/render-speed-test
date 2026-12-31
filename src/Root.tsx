@@ -103,6 +103,7 @@ import { Ideology, IDEOLOGY_FRAMES } from "./videos/ideology/Ideology";
 import { IdeologyLooks, SHEET_FRAMES } from "./videos/ideology/Sheet";
 import { EndCrime, END_CRIME_FRAMES } from "./videos/endcrime/EndCrime";
 import { EndCrimeLooks, EC_SHEET_FRAMES } from "./videos/endcrime/Sheet";
+import { Hideout, HIDEOUT_FRAMES } from "./videos/hideout/Hideout";
 import { HideoutLooks, HO_SHEET_FRAMES } from "./videos/hideout/Sheet";
 import { Movies, MOVIES_FRAMES } from "./videos/movies/Movies";
 import { MoviesLooks, MV_SHEET_FRAMES } from "./videos/movies/Sheet";
@@ -295,6 +296,7 @@ const IdeologyLooksPadded = padded(IdeologyLooks);
 const IdeologyPadded = padded(Ideology);
 const EndCrimePadded = padded(EndCrime);
 const EndCrimeLooksPadded = padded(EndCrimeLooks);
+const HideoutPadded = padded(Hideout);
 const HideoutLooksPadded = padded(HideoutLooks);
 const MoviesPadded = padded(Movies);
 const MoviesLooksPadded = padded(MoviesLooks);
@@ -579,6 +581,8 @@ export const Root: React.FC = () => (<>
   <Composition id="EndCrime" component={EndCrime} durationInFrames={END_CRIME_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="EndCrimePadded" component={EndCrimePadded} durationInFrames={END_CRIME_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="EndCrimeLooksPadded" component={EndCrimeLooksPadded} durationInFrames={EC_SHEET_FRAMES + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="Hideout" component={Hideout} durationInFrames={HIDEOUT_FRAMES} fps={30} width={1920} height={1080} />
+  <Composition id="HideoutPadded" component={HideoutPadded} durationInFrames={HIDEOUT_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="HideoutLooksPadded" component={HideoutLooksPadded} durationInFrames={HO_SHEET_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="Movies" component={Movies} durationInFrames={MOVIES_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="MoviesPadded" component={MoviesPadded} durationInFrames={MOVIES_FRAMES + PAD} fps={30} width={1920} height={1080} />

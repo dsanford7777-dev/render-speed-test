@@ -89,3 +89,7 @@ export const ONE = (a: AI, s: ShotDef, f: number, expr: Expr = "neutral", dir = 
 export const LEAD = (who: string, s: ShotDef, f: number, b: Board, expr: Expr = "neutral", dir = 1, d?: Dist, x: X = {}): St3 => { const o: V3 = d ? at(d) : [DEPOT, 0, 0]; const q = (a1: number, b1: number, c1: number): V3 => add(o, a1, b1, c1), z = d ? 2 : -1; return { light: "day", dof: 0.12, shadowR: 30, focus: q(0, 1.8, z), board: { b, x: o[0] - 1.75, z: o[2] + z + 1.6 }, people: [{ ...P(who, 0, 0, expr, 1), p: q(3.1, G, z) }], depot: { show: [], tags: false },
   subjects: [["the board", q(-1.75, 3, z + 1.5), 0.4]], cam: mv(s, f, { pos: q(0.5 * dir, 2.2, z - 9.6), look: q(0.1, 2.28, z + 1), fov: 38 }, { pos: q(-0.3 * dir, 2.15, z - 9.1), look: q(0.1, 2.28, z + 1), fov: 38 }), ...x }; };
 void L3; void AI_NAME; void TW; void TD;
+/** two humans in the same hiding place */
+export const DUO = (k: Kind, a: string, b: string, s: ShotDef, f: number, food: number, water: number, expr: Expr = "nervous", dir = 1, x: X = {}): St3 => ({ ...INSIDE(k, a, s, f, food, water, expr, dir), people: [P(a, ROOM + 2.7, 3, expr, -1), P(b, ROOM + 0.7, 3, expr, 1)], subjects: [[a, hd(ROOM + 2.7, 3), 0.3], [b, hd(ROOM + 0.7, 3), 0.3]], ...x });
+/** a hiding place with nobody in it */
+export const EMPTY = (k: Kind, s: ShotDef, f: number, food: number, water: number, items?: [Item, number, number, number?][], dir = 1, x: X = {}): St3 => ({ ...INSIDE(k, "claude", s, f, food, water, "neutral", dir, { items }), people: [], subjects: [], ...x });
