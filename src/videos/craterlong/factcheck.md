@@ -79,3 +79,134 @@ Script checked: /tmp/cl/script.md. `diff /tmp/cl/script-v3.md /tmp/cl/script.md`
 ## Wording changes needed
 
 None
+
+## On-screen text
+
+Every word the long-form shows: the labels (pills and stamps at the top of the frame) and the words painted on signs, papers and
+props in the 3D world. Each one only repeats a name, place, date or number from a verified claim above. Lines 34-38 (the writer's
+account of the Justice Department files) are shown as files, offices and people reading; nothing on screen says the sabotage was
+proven (the only stamp there is NEVER PROVEN, #48).
+
+| Text | verified | Claim # |
+|---|---|---|
+| ARKANSAS | verified | 1 |
+| 60+ YEARS | verified | 2 |
+| HENRY FORD | verified | 5, 37 |
+| U.S. JUSTICE DEPARTMENT | verified | 6 |
+| 1905 | verified | 7 |
+| JOHN WESLEY HUDDLESTON | verified | 7 |
+| farmer | verified | 7 |
+| 243 ACRES | verified | 7 |
+| PIKE COUNTY, ARKANSAS | verified | 7 |
+| $2,000 | verified | 7 |
+| AUGUST 1906 | verified | 9 |
+| "A FIERY EYE" | verified | 11 |
+| LITTLE ROCK | verified | 13 |
+| NEW YORK | verified | 14 |
+| REAL DIAMONDS | verified | 14 |
+| SOUTH AFRICA | verified | 15 |
+| VOLCANIC PIPE | verified | 16 |
+| 100 MILLION YEARS | verified | 16 |
+| $36,000 | verified | 17 |
+| SAMUEL REYBURN | verified | 17 |
+| Little Rock banker | verified | 17 |
+| MURFREESBORO | verified | 19 |
+| boom town | verified | 19 |
+| MILLARD MAUNEY | verified | 20 |
+| local landowner | verified | 20 |
+| KIMBERLEY, ARKANSAS | verified | 20 |
+| after South Africa's diamond city | verified | 20 |
+| JANUARY 1909 | verified | 21 |
+| ARKANSAS DIAMOND COMPANY | verified | 25 |
+| Reyburn's group | verified | 25 |
+| JOHN FULLER | verified | 25 |
+| engineer | verified | 25, 43 |
+| DE BEERS | verified | 25, 40 |
+| South Africa | verified | 25 |
+| 1912 | verified | 26 |
+| AUSTIN & HOWARD MILLAR | verified | 28 |
+| father and son | verified | 28 |
+| JANUARY 1919 | verified | 29 |
+| NO PROOF | verified | 31 |
+| ARSON? | verified | 32 (a suspicion, shown with a question mark) |
+| STANLEY ZIMMERMAN | verified | 33 |
+| HOPELESS | verified | 34 (his word) |
+| 1924 | verified | 35 |
+| WESLEY BASHAM | verified | 35 |
+| 40 CARATS | verified | 35 |
+| UNCLE SAM | verified | 35 |
+| BIGGEST IN THE U.S. | verified | 35 |
+| OVER $1 MILLION | verified | 37 (with the sub "reported offer") |
+| reported offer | verified | 37 |
+| 1932 | verified | 38 |
+| WORLD WAR 2 | verified | 39 |
+| LONDON | verified | 40 |
+| ERNEST OPPENHEIMER | verified | 40 |
+| De Beers | verified | 40 |
+| 1943-1944 | verified | 41 |
+| 32 DIAMONDS | verified | 41 |
+| 1942 | verified | 43 |
+| JUSTICE DEPARTMENT FILES | verified | 43 |
+| a writer's account | verified | 43 |
+| GEORGE VITT | verified | 43 |
+| VITT'S CLAIM | verified | 43, 44 |
+| THOMAS DALY | verified | 45 |
+| Justice Department lawyer | verified | 45 |
+| FIFTH AVENUE | verified | 46 |
+| New York | verified | 46 |
+| NEVER PROVEN | verified | 48 |
+| 1972 | verified | 50 |
+| $750,000 | verified | 50 |
+| YOURS TO KEEP | verified | 51 |
+| 1977 | verified | 53 |
+| 4.25 CARATS | verified | 53 |
+| canary yellow | verified | 53 |
+| HILLARY CLINTON | verified | 53 |
+| 1993 | verified | 53 |
+| INAUGURAL BALL | verified | 53 |
+| 1990 | verified | 54 |
+| SHIRLEY STRAWN | verified | 54 |
+| 2015 | verified | 55 |
+| BOBBIE OSKARSON | verified | 55 |
+| from Colorado | verified | 55 |
+| 8.52 CARATS | verified | 55 |
+| ESPERANZA | verified | 56 |
+| 37,000+ | verified | 57 |
+| 1990s | verified | 59 |
+| TOO FEW | verified | 60 |
+| BANNED | verified | 61 |
+| 20 YEARS | verified | 61 |
+| PERMANENT | verified | 61 |
+| 1941 | verified | 65 |
+| 3 MILES FROM THE FIELD | verified | 65 |
+| A farmer's pebble (chapter tag) | verified | 7, 9 |
+| The diamond town (chapter tag) | verified | 19, 20 |
+| The mine that never paid (chapter tag) | verified | 2 |
+| Fire in the night (chapter tag) | verified | 29 |
+| Uncle Sam (chapter tag) | verified | 35 |
+| The investigation (chapter tag) | verified | 42, 45 |
+| Finders keepers (chapter tag) | verified | 49, 51 |
+| Deeper down (chapter tag) | verified | 59 |
+| The farmer (chapter tag) | verified | 62, 63, 64, 65 |
+| MURFREESBORO (road sign on posts) | verified | 7, 19 |
+| LOT 1 (stake sign at the lot sale) | verified | 21 |
+| KIMBERLEY, HOTEL, GENERAL STORE (town signs, from the Short) | verified | 20, 22 |
+| BANK (sign on the Kimberley bank's false front, #45) | verified | 22 |
+| BANK (sign in the bank office) | verified | 17, 22 |
+| ATTORNEY AT LAW (sign in the lawyer's office) | verified | 13 |
+| JEWELER (sign in the jeweler's shop) | verified | 13 |
+| ARKANSAS DIAMOND COMPANY (sign in the company office) | verified | 25 |
+| DIAMOND MINING CO., OFFICE (plant and office signs, from the Short) | verified | 25 (the company's mine; a generic name, no claim of a different firm) |
+| CLOSED (plant sign, from the Short) | verified | 26 |
+| SORTING (sorting shed sign, from the Short) | verified | 34 |
+| LEDGER, LOSS (the manager's ledger, from the Short) | verified | 2 |
+| BUREAU OF MINES (truck door sign) | verified | 41 |
+| DEPARTMENT OF JUSTICE (office sign; memo letterhead) | verified | 42, 45 |
+| MEMORANDUM (Daly's memo) | verified | 45 |
+| ARKANSAS (file folder tab) | verified | 42 |
+| FIFTH AVE (street sign) | verified | 46 |
+| PIKE COUNTY (county office sign) | verified | 7, 63 |
+| STATE OF ARKANSAS, $750,000 (the state's check) | verified | 50 |
+| DEED, STATE OF ARKANSAS (deed papers, from the Short) | verified | 7, 50 |
+| CRATER OF DIAMONDS, STATE PARK, PARK ADMISSION, ADMIT ONE (park signs and fee ticket, from the Short) | verified | 1, 50 |
+| HUDDLESTON, 1941 (headstone) | verified | 65 |

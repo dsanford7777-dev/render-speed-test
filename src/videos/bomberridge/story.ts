@@ -24,12 +24,12 @@ const C = (seg: number, w: string) => W(seg, w) - 2;
 const Cn = (seg: number, w: string, n: number) => Wn(seg, w, n) - 2;
 const CUTS: [string, number][] = [
   // cold open: the recovery party climbing to the wreck, the search, the cowboys, the flash
-  ["open", 0], ["climb", C(0, "soldiers")], ["high", C(0, "13,000")], ["noidea", C(0, "they")],
+  ["open", 0], ["climb", C(0, "soldiers") - 6], ["high", C(0, "13,000")], ["noidea", C(0, "they")],
   ["wreckup", A(1)], ["tenB", C(1, "with")],
-  ["week0", A(2)], ["searchers0", W(2, "planes") - 26], ["threeR", C(2, "3")], ["cowboys0", C(2, "in")], ["flash0", C(2, "flash")],
+  ["week0", A(2)], ["searchers0", W(2, "planes") - 26], ["threeR", C(2, "3")], ["cowboys0", C(2, "in")], ["flash0", C(2, "and")],
   ["because", A(3)], ["sub1", C(3, "if")],
   // 1 A brand-new plane
-  ["new", A(4)], ["ferry", C(4, "built")], ["fieldday", C(4, "pendleton")],
+  ["new", A(4)], ["ferry", C(4, "built")], ["fieldday", C(4, "pendleton") - 6],
   ["crewwalk", A(5)], ["meet", C(5, "and")],
   ["row30", A(6)], ["slot", C(6, "after")],
   ["rush", A(7)], ["europe", C(7, "crews")], ["brief", C(7, "parts")], ["notime", C(7, "one")],
@@ -39,12 +39,12 @@ const CUTS: [string, number][] = [
   ["navi", A(10)], ["suppes", C(10, "bombardier")], ["cartoon", C(10, "drew")],
   ["hinds", A(11)],
   ["miller", A(12)], ["bridge", C(12, "a")],
-  ["bell", A(13)], ["newburn", C(13, "his")], ["dishes", C(13, "mother")],
-  ["penick", A(14)], ["shepard", C(14, "and")], ["letter", C(14, "wrote")], ["metpilot", C(14, "that")],
-  ["ten", A(15)], ["tenclose", C(15, "most")],
+  ["bell", A(13)], ["newburn", C(13, "his")], ["dishes", C(13, "mother") - 7],
+  ["penick", A(14)], ["shepard", C(14, "and")], ["letter", C(14, "wrote")], ["metpilot", Cn(14, "and", 3)],
+  ["tenclose", A(15)],
   // 3 The last call
   ["route", A(16)], ["europe2", C(16, "after")],
-  ["night", A(17)], ["takeoff", C(17, "took")], ["plan", C(17, "plan")],
+  ["night", A(17)], ["takeoff", C(17, "took") - 6], ["plan", C(17, "plan") + 11],
   ["second", A(18)], ["late", C(18, "but")], ["onlyone", C(18, "and")],
   ["cockpit", A(19)], ["powder", C(19, "near")],
   ["radio", A(20)],
@@ -60,12 +60,12 @@ const CUTS: [string, number][] = [
   ["span", A(28)],
   ["wrong", A(29)], ["offroute", C(29, "more")],
   ["trees", A(30)], ["pines", C(30, "there")],
-  ["painted", A(31)], ["rocks", C(31, "on")], ["mountain", C(31, "it")],
+  ["painted", A(31)], ["rocks", C(31, "on")], ["mountain", C(31, "it") - 14],
   // 6 The glint
-  ["cowboys", A(32)], ["names", C(32, "cowboys")], ["cattle", C(32, "working")],
-  ["look", A(33)], ["flash", C(33, "something")],
+  ["cowboys", A(32)], ["names", C(32, "cowboys")], ["cattle", C(32, "working") - 12],
+  ["look", A(33)], ["flash", C(33, "something") - 3],
   ["worn", A(34)], ["bare", C(34, "bare")],
-  ["cclimb", A(35)], ["found", C(35, "and")], ["report", C(35, "then")],
+  ["cclimb", A(35)], ["found", C(35, "and")], ["report", C(35, "then") + 18],
   // 7 Bringing them home
   ["army", A(36)], ["onway", C(36, "men")],
   ["lakeride", A(37)], ["ride", C(37, "then")], ["hikers", C(37, "hikers")],
@@ -76,10 +76,10 @@ const CUTS: [string, number][] = [
   // 8 What happened?
   ["course", A(42)], ["report2", C(42, "army's")],
   ["clue", A(43)], ["mask", C(43, "oxygen") - 20], ["climbing", C(43, "that")],
-  ["dark", A(44)], ["saw", C(44, "ronaghan")], ["pullup", C(44, "pulled")],
-  ["almost", A(45)], ["feet", C(45, "by")],
+  ["dark", A(44)], ["saw", C(44, "ronaghan")], ["pullup", C(44, "pulled") - 8],
+  ["almost", A(45)], ["feet", C(45, "by") + 9],
   ["ridgen", A(46)], ["tenmem", C(46, "report")],
-  ["weather", A(47)], ["compass", C(47, "bad")], ["crew2", C(47, "crew")], ["nobody", C(47, "nobody")],
+  ["weather", A(47) - 11], ["compass", C(47, "bad")], ["crew2", C(47, "crew") + 6], ["nobody", C(47, "nobody") - 8],
   ["myth", A(48)], ["historian", C(48, "historian") - 6], ["payroll", C(48, "as")],
   // END Bomber Mountain
   ["plaque", A(49)], ["plaquec", C(49, "near")],
@@ -106,7 +106,7 @@ export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?
 export type HorseSt = { k: number; p: V3; yaw: number; gait: Gait; phase: number; head?: number; rider?: { who: string; expr: Expr; pose?: number } };
 export type CowSt = { p: V3; yaw: number; gait?: Gait; phase?: number; head?: number };
 export type Puff = { p: V3; s: number; c: [number, number, number]; a: number; add?: boolean };
-export type CardKind = "paper" | "news" | "telegram" | "cartoon" | "salvage";
+export type CardKind = "paper" | "news" | "telegram" | "cartoon" | "salvage" | "litter";
 export type Card = { kind: CardKind; p: V3; spin: number; s: number; flat?: boolean };
 export type St3 = {
   light: "alpine" | "search" | "winter" | "night" | "today" | "dawn" | "afternoon" | "dusk" | "skydusk" | "skynight" | "cockpit" | "radio" | "ops" | "parlour" | "museum";
@@ -630,22 +630,20 @@ const LONG: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: mv(s, f, { pos: add(p, 0.6, 1.4, -4.2), look: add(p, 0.4, 1.4, 0), fov: 40, roll: -0.03 }, { pos: add(p, 0.5, 1.45, -3.7), look: add(p, 0.4, 1.45, 0), fov: 40, roll: 0.02 }),
       subjects: [["Shepard", head(p, 1.7), 0.2]] }; },
   // ...wrote to his mother: his mother at the window reading his letter
-  letter: (s, f) => { const m = PAR(1.2, 2.8), hand = add(m, -0.05, 1.05, -0.28);
-    return { light: "parlour", dof: 0.7, focus: L3(head(m), hand, 0.5), people: [P("mother", m, "grin", 0, { hw: [add(hand, -0.12, 0, 0), add(hand, 0.12, 0, 0)] })], cards: [{ kind: "paper", p: add(hand, 0, 0.06, -0.02), spin: 0.05, s: 1 }],
+  letter: (s, f) => { const m = PAR(1.2, 2.8), hand = add(m, -0.05, 0.9, -0.28);
+    return { light: "parlour", dof: 0.7, focus: L3(head(m), hand, 0.5), people: [P("mother", m, "smile", 0, { hw: [add(hand, -0.12, 0, 0), add(hand, 0.12, 0, 0)] })], cards: [{ kind: "paper", p: add(hand, 0, 0.06, -0.02), spin: 0.05, s: 1 }],
       cam: parlourCam(s, f, add(m, 0, 1.25, 0), 2.9, -0.5), subjects: [["his mother", head(m), 0.2], ["the letter", add(hand, 0, 0.06, -0.02), 0.1]] }; },
   // ...that he'd just met the pilot, and that he seemed responsible.: Shepard and Ronaghan side by side by the nose
   metpilot: (s, f) => { const a = Fd(8.2, 0.04, 12.6), b = Fd(9.3, 0.04, 12.8), m = L3(a, b, 0.5);
-    return { light: "afternoon", dof: 0.6, focus: head(m), planes: DAYPLANES(), people: [P("shepard", a, "grin", 1, { s: 1.1 }), P("ronaghan", b, "neutral", -1)],
+    return { light: "afternoon", dof: 0.6, focus: head(m), planes: DAYPLANES(), people: [P("shepard", a, "grin", 1, { s: 1.1 }), P("ronaghan", b, "smile", -1)],
       cam: mv(s, f, { pos: add(m, -0.6, 1.4, -4.0), look: add(m, 0, 1.45, 0), fov: 40, roll: 0.03 }, { pos: add(m, -0.4, 1.45, -3.5), look: add(m, 0, 1.5, 0), fov: 40, roll: -0.02 }),
       subjects: [["Shepard", head(a, 1.7), 0.2], ["Ronaghan", head(b), 0.2]] }; },
-  // 10 men.: the ten in a row under the wing
-  ten: R("ten"),
-  // Most of them 21 or 22.: along the faces, close
-  // (its own five in one row with gaps and a camera that only drifts: a tracking move over the two rows cut a face)
+  // 10 men. Most of them 21 or 22.: all ten in one row with gaps under the wing, one slow drift in (one shot, so no flash
+  // cut; every man stays whole, the row's ends 8 % inside the frame at the end)
   tenclose: (s, f) => { const st = wide(SS.ten(s, f));
     return { ...st, light: "afternoon",
-      people: ["penick", "shepard", "miller", "newburn", "bell"].map((w, i) => P(w, Fd(2.1 - 1.05 * i, 0.04, 4.2), i % 2 ? "set" : "smile", 0)),
-      cam: mv(s, f, { pos: Fd(0.5, 1.72, -0.7), look: Fd(0, 1.5, 4.2), fov: 40, roll: 0.02 }, { pos: Fd(-0.2, 1.7, -0.3), look: Fd(0, 1.5, 4.2), fov: 41, roll: -0.02 }),
+      people: CREW_LINE.map(([w], i) => P(w, Fd(4.5 - i, 0.04, 4.2), "smile", 0)),
+      cam: mv(s, f, { pos: Fd(0.5, 3.1, -6.3), look: Fd(0, 1.15, 4.2), fov: 40, roll: 0.02 }, { pos: Fd(-0.2, 2.9, -4.6), look: Fd(0, 1.15, 4.2), fov: 40, roll: -0.02 }),
       subjects: [["the crew", Fd(0, 1.6, 4.2), 1.5]] }; },
 
   // ===== 3 The last call =====
@@ -722,36 +720,68 @@ const LONG: Record<string, (s: ShotDef, f: number) => St3> = {
   climbers: R("climbers", (st) => far(mirrorRoll(st), 1.1)),
   // The Bighorn forest supervisor even told them the one place nobody had checked: the supervisor at the board
   ring: R("ring", (st) => far(st, 1.15)),
-  // ...the area within 5 miles of Cloud Peak: the red ring, close
-  ringc: R("ringc", (st) => far(st, 1.5)),
-  // ...the highest point in the range.: Cloud Peak itself, high and bare
-  cloudpk: (s, f) => ({ light: "search", dof: 0, focus: Pk(-150, 160, 265), wreck: "worn", snow: "light", shadowR: 260,
-    cam: mv(s, f, { pos: Pk(-60, 110, 80), look: Pk(-150, 170, 265), fov: 40, roll: -0.03 }, { pos: Pk(-70, 116, 90), look: Pk(-150, 172, 265), fov: 38, roll: 0.03 }),
-    subjects: [["Cloud Peak", Pk(-150, 170, 265), 30]] }),
+  // ...the area within 5 miles of Cloud Peak: the red ring, closer, the forest supervisor from #69 still at the board,
+  // his hand on the CLOUD PEAK ring (a person in this run: FAULTS.md, Bomber r4 #70-80)
+  ringc: (s, f) => { const p = Rm(0.42, 0, 3.32), hand = add(ringAt, 0.1, -0.04, -0.06);
+    return { light: "ops", dof: 0.4, focus: L3(head(p), ringAt, 0.6), page: "ring", key: Rm(0, 2.6, 1), people: [P("ranger", p, "set", 1, { hw: [hand] })],
+      cam: kick(mv(s, f, { pos: Rm(-0.75, 1.78, 1.0), look: Rm(0.08, 1.7, 3.7), fov: 42, roll: -0.04 }, { pos: Rm(-0.65, 1.78, 1.3), look: Rm(0.06, 1.72, 3.7), fov: 42, roll: 0.02 }), f, W(26, "cloud"), 0.6),
+      subjects: [["the ring", ringAt, 0.12], ["the forest supervisor", head(p), 0.2]] }; },
+  // ...the highest point in the range.: the two Utah climbers from #68 on the slope below, one shading his eyes, and
+  // Cloud Peak high above them
+  cloudpk: (s, f) => { const a = gP(-40, 38), b = gP(-42.6, 39.6), u = smooth((f - s.a) / Math.max(1, s.b - s.a));
+    const cam0: V3 = add(gP(-37.6, 33.2), 0, 1.4, 0), cam1: V3 = add(gP(-38.0, 33.9), 0, 1.4, 0), cp = L3(cam0, cam1, u);
+    const dx = cp[0] - b[0], dz = cp[2] - b[2], n = Math.hypot(dx, dz) || 1, tx = dx / n, tz = dz / n;
+    const shade: V3 = [b[0] + 0.18 * tx - 0.27 * tz, b[1] + 1.7, b[2] + 0.18 * tz + 0.27 * tx];
+    return { light: "search", dof: 0, focus: head(a), wreck: "worn", snow: "light", shadowR: 160,
+      people: [P("sol1", a, "set", 1, { headTilt: -0.12 }), P("sol2", b, "nervous", 1, { headTilt: -0.15, hw: [shade] })],
+      cam: mv(s, f, { pos: cam0, look: add(cam0, -4.4, 2.0, 9.0), fov: 62, roll: -0.03 }, { pos: cam1, look: add(cam1, -4.6, 2.1, 9.0), fov: 60, roll: 0.03 }),
+      subjects: [["Cloud Peak", Pk(-150, 158, 265), 30], ["the climbers", head(a), 0.3]] }; },
   // And still, they found nothing.: the search plane overhead, the wreck right under it
   still: R("still"),
 
   // ===== 5 Hiding in plain sight =====
-  // So how do you lose a bomber with wings more than 100 feet across?: the whole bomber from the front, wingtip to wingtip
-  span: (s, f) => ({ light: "afternoon", dof: 0, focus: PARKED.p, planes: DAYPLANES(), shadowR: 120,
-    cam: mv(s, f, { pos: Fd(38, 3.2, 24), look: Fd(0, 2.8, 24), fov: 46, roll: 0.02 }, { pos: Fd(34, 3.6, 24), look: Fd(0, 2.8, 24), fov: 46, roll: -0.02 }),
-    subjects: [["the wings", Fd(0, 3, 24), 3]] }),
-  // First, it was in the wrong place.: the route on the board, the plan straight east
-  wrong: R("route", (st) => mirrorRoll(far(st, 0.85))),
+  // So how do you lose a bomber with wings more than 100 feet across?: the whole bomber from the front, wingtip to wingtip,
+  // three ground crew standing in front of the wing for scale
+  span: (s, f) => { const g1 = Fd(11.6, 0.04, 16.4), g2 = Fd(12.3, 0.04, 18.0), g3 = Fd(11.3, 0.04, 31.8);
+    return { light: "afternoon", dof: 0, focus: PARKED.p, planes: DAYPLANES(), shadowR: 120,
+      people: [P("gc1", g1, "set", 1), P("gc2", g2, "set", 0), P("gc3", g3, "set", -1)],
+      cam: mv(s, f, { pos: Fd(23, 1.9, 23.2), look: Fd(0, 3.4, 24), fov: 56, roll: 0.02 }, { pos: Fd(21.2, 2.0, 23.6), look: Fd(0, 3.4, 24), fov: 56, roll: -0.02 }),
+      subjects: [["the wings", Fd(0, 3, 24), 3], ["the ground crew", head(g1), 0.2]] }; },
+  // First, it was in the wrong place.: the operations officer at the route board, his finger on the gap between the
+  // planned line and the Bighorns
+  wrong: (s, f) => { const o = Rm(0.78, 0, 3.3), hand = Rm(0.2, 1.78, 3.8);
+    return { light: "ops", dof: 0.4, focus: L3(head(o), hand, 0.5), page: "route", key: Rm(0, 2.6, 1), people: [P("officer", o, "set", 1, { hw: [hand] })],
+      cam: mv(s, f, { pos: Rm(-0.9, 1.72, -0.5), look: Rm(0.1, 1.62, 3.86), fov: 42, roll: -0.03 }, { pos: Rm(-0.8, 1.72, -0.1), look: Rm(0.1, 1.62, 3.86), fov: 42, roll: 0.02 }),
+      subjects: [["the route", BOARD, 0.4], ["the officer", head(o), 0.2]] }; },
   // More than 100 miles off its route.: at night, the bomber heading toward mountains it was never meant to see
   offroute: R("course", mirrorRoll),
-  // Second, it hit way up above the tree line.: from the wreck down to the lake and the trees far below
-  trees: R("trees"),
-  // There were no snapped trees and no burned forest to point the way.: the pines below the slope, whole and green
-  pines: (s, f) => ({ light: "search", dof: 0, focus: Pk(-100, 6, -100), shadowR: 160, wreck: "worn", snow: "light",
-    cam: mv(s, f, { pos: Pk(-40, 8, -150), look: Pk(-120, 6, -60), fov: 40, roll: 0.03 }, { pos: Pk(-48, 9, -146), look: Pk(-128, 6, -60), fov: 40, roll: -0.02 }),
-    subjects: [["the trees", Pk(-120, 6, -60), 20]] }),
-  // And third, its own paint.: the drab fin on the grey granite
-  painted: R("painted", (st) => far(st, 1.15)),
+  // Second, it hit way up above the tree line.: the two searchers walking under the last pines, the grey ridge far above
+  trees: (s, f) => { const u = t(f - s.a), a = gP(72 - 0.9 * u, 26), b = gP(74.4 - 0.9 * u, 27.0), mid = L3(a, b, 0.5);
+    return { light: "search", dof: 0, focus: head(a), wreck: "worn", snow: "light", shadowR: 160,
+      people: [walker("sol1", a[0], a[1], a[2], -0.01, 0, "set", { side: { phase: (u * 0.6) % 1, mirror: true, stride: 0.55 } }), walker("sol2", b[0], b[1], b[2], -0.01, 0, "nervous", { side: { phase: (u * 0.6 + 0.45) % 1, mirror: true, stride: 0.55 } })],
+      cam: mv(s, f, { pos: add(mid, -1.0, 1.0, -9.5), look: add(mid, -4, 7.5, 30), fov: 50, roll: 0.03 }, { pos: add(mid, -1.4, 1.0, -8.8), look: add(mid, -4.4, 8.5, 30), fov: 50, roll: -0.02 }),
+      subjects: [["the searchers", head(a), 0.3], ["the ridge", Pk(WRECK_X, crestY(WRECK_X) - 8, CREST_Z), 20]] }; },
+  // There were no snapped trees and no burned forest to point the way.: two searchers on horseback at the edge of the
+  // pines, the forest below the slope whole and green
+  pines: (s, f) => { const u = t(f - s.a), x = -53.6 - 0.5 * u;
+    return { light: "search", dof: 0, focus: Pk(x - 1.5, 2.2, -109.5), shadowR: 160, wreck: "worn", snow: "light",
+      horses: [horse(2, x, -110.5, -0.5, "walk", "hiker1", "nervous"), horse(3, x - 2.3, -112.6, -0.5, "walk", "hiker2", "set")],
+      cam: mv(s, f, { pos: Pk(-49.0, 2.3, -117.5), look: Pk(-110, 8, -40), fov: 44, roll: 0.03 }, { pos: Pk(-51.2, 2.5, -116.0), look: Pk(-113, 8, -40), fov: 42, roll: -0.02 }),
+      subjects: [["the searchers", Pk(x - 1.5, 2.4, -109.5), 0.6], ["the trees", Pk(-120, 6, -60), 20]] }; },
+  // And third, its own paint.: back at Pendleton, a ground crewman by the bomber's olive-drab tail, the paint fresh
+  painted: (s, f) => { const g = Fd(-10.9, 0.04, 15.9);
+    return { light: "afternoon", dof: 0.4, focus: Fd(-12, 3.2, 24), planes: DAYPLANES(), shadowR: 120, people: [P("gc1", g, "set", -1)],
+      cam: kick(mv(s, f, { pos: Fd(-3.5, 3.4, 12.0), look: Fd(-11.5, 1.6, 24), fov: 46, roll: -0.03 }, { pos: Fd(-4.2, 3.4, 12.8), look: Fd(-11.5, 1.6, 24), fov: 46, roll: 0.02 }), f, W(31, "paint"), 0.6),
+      subjects: [["the tail", Fd(-12, 3.2, 24), 2], ["the ground crewman", head(g), 0.2]] }; },
   // On a gray ridge of broken rock, the bomber's paint blended right in.: across the rubble, the drab skin among the stones
   rocks: R("rocks", (st) => far(st, 1.15)),
-  // It looked like more rock.: the ridge from the lake: nothing to see
-  mountain: R("mountain", (st) => mirrorRoll(st)),
+  // It looked like more rock.: a searcher in the meadow shades his eyes and looks up at the grey ridge: nothing to see
+  mountain: (s, f) => { const p = gP(-10.6, -226.5), u = smooth((f - s.a) / Math.max(1, s.b - s.a)), cp: V3 = Pk(-12.6 + 0.3 * u, 1.2, -233.5 + 0.4 * u);
+    const dx = cp[0] - p[0], dz = cp[2] - p[2], n = Math.hypot(dx, dz) || 1, tx = dx / n, tz = dz / n;
+    return { light: "alpine", dof: 0, focus: head(p), wreck: "od", snow: "light", shadowR: 200,
+      people: [P("sol3", p, "set", 0, { headTilt: -0.15, hw: [[p[0] + 0.18 * tx - 0.27 * tz, p[1] + 1.7, p[2] + 0.18 * tz + 0.27 * tx]] })],
+      cam: { pos: cp, look: L3(head(p), RIDGE_LOOK, 0.035), fov: 40, roll: 0.03 - 0.04 * u },
+      subjects: [["the searcher", head(p), 0.2], ["the ridge", RIDGE_LOOK, 6]] }; },
 
   // ===== 6 The glint =====
   cowboys: R("cowboys", (st) => far(st, 1.1)),
@@ -799,14 +829,24 @@ const LONG: Record<string, (s: ShotDef, f: number) => St3> = {
       horses: [horse(2, x, z, 1.8, "walk", "capt", "stern"), horse(3, x - 3.6, z + 0.4, 1.8, "walk", "sol1", "neutral"), horse(4, x - 7.2, z, 1.8, "walk", "sol2", "neutral"), horse(5, x - 10.8, z + 0.4, 1.8, "walk", "hiker1", "neutral")],
       cam: { pos: Pk(mid + 2.4, 5.6, z - 17), look: Pk(mid + 0.3, 1.7, z), fov: 40, roll: 0.03 - 0.05 * smooth(u / 2) },
       subjects: [["the recovery party", Pk(mid, 2.0, z), 1]] }; },
-  // ...then climbed through boulder fields to the ridge.: on foot in the boulders
-  ride: R("ride"),
-  // Hikers in the mountains were asked to help carry the men down.: two hikers in fedoras climbing with the soldiers
-  hikers: (s, f) => { const u = t(f - s.a), base = gP(WRECK_X - 30 + 0.7 * u, WRECK_Z - 40);
-    return { light: "alpine", dof: 0.4, focus: head(base), wreck: "bare", snow: "light",
-      people: ["hiker1", "hiker2", "sol3"].map((w, i) => { const q = gP(base[0] - i * 1.7, base[2] - i * 0.8); return walker(w, q[0], q[1], q[2], 0.01, 0, i === 2 ? "stern" : "neutral", { side: { phase: (u * 0.7 + i * 0.33) % 1, mirror: false, stride: 0.55 } }); }),
-      cam: mv(s, f, { pos: add(base, -3.4, 4.2, -12.5), look: add(base, -1.7, -0.9, -0.4), fov: 40, roll: 0.03 }, { pos: add(base, -2.8, 4.0, -11.6), look: add(base, -1.6, -0.9, -0.4), fov: 40, roll: -0.02 }),
-      subjects: [["the hikers", head(base), 0.6]] }; },
+  // ...then climbed through boulder fields to the ridge.: on foot in the boulders, on a strip computed clear of every
+  // boulder (0.6 m round each walker, nothing between them and the lens on any frame), slow, camera a little higher
+  ride: R("ride", (st, s, f) => { const u = t(f - s.a), base = gP(WRECK_X + 25.5 + 0.55 * u, WRECK_Z - 29);
+    const people = st.people!.map((q, i) => ({ ...q, p: gP(base[0] - 1.6 * i, base[2] - 0.9 * i) }));
+    return { ...st, focus: head(base), people,
+      cam: { ...mv(s, f, { pos: add(base, -5, 3.6, -11), look: add(base, -3, 1.6, 0), fov: 52, roll: 0.04 }, { pos: add(base, -3.5, 3.2, -10.4), look: add(base, -2.5, 1.6, 0), fov: 52, roll: -0.03 }), fov: st.cam.fov * 0.85 },
+      subjects: [["the recovery party", head(base), 0.6]] }; }),
+  // Hikers in the mountains were asked to help carry the men down.: two hikers in fedoras carry an empty stretcher up
+  // behind a soldier (a strip of ground with no boulder on it or between it and the lens)
+  hikers: (s, f) => { const u = t(f - s.a), x = -32 + 0.5 * u, z = 203, gap = 2.3;
+    const a = gP(x + gap / 2, z), b = gP(x - gap / 2, z), lead = gP(x + 2.9, z), mid = gP(x, z), ha = a[1] + 0.82, hb = b[1] + 0.82;
+    const bearer = (who: string, p: V3, hand: V3, off: number) => walker(who, p[0], p[1], p[2], 0.01, 0, "set", { side: { phase: (u * 0.7 + off) % 1, mirror: false, stride: 0.5, carry: hand } });
+    return { light: "alpine", dof: 0.3, focus: head(mid), wreck: "bare", snow: "light",
+      people: [bearer("hiker1", a, [a[0] - 0.36, ha, z], 0), bearer("hiker2", b, [b[0] + 0.36, hb, z], 0.45),
+        walker("sol3", lead[0], lead[1], lead[2], 0.01, 0, "set", { side: { phase: (u * 0.7 + 0.2) % 1, mirror: false, stride: 0.55 } })],
+      cards: [{ kind: "litter", p: [x, (ha + hb) / 2, z - 0.06], spin: -Math.atan2(ha - hb, gap - 0.72), s: 1 }],
+      cam: mv(s, f, { pos: add(mid, -0.3, 3.7, -8.2), look: add(mid, 0.5, 0.8, 0), fov: 40, roll: 0.03 }, { pos: add(mid, 0.2, 3.4, -7.4), look: add(mid, 0.5, 0.8, 0), fov: 40, roll: -0.02 }),
+      subjects: [["the hikers", head(mid), 0.6], ["the stretcher", [x, (ha + hb) / 2, z], 0.3]] }; },
   // The wreck was spread across about a third of a mile.: high over the ridge, the pieces scattered down the slope
   spread: (s, f) => ({ light: "alpine", dof: 0, focus: WMID, wreck: "bare", snow: "light", shadowR: 200,
     cam: mv(s, f, { pos: add(WMID, 16, 12, -24), look: add(WMID, -2, 0, 3), fov: 44, roll: 0.03 }, { pos: add(WMID, 12, 11, -21), look: add(WMID, -3, 0, 3), fov: 44, roll: -0.02 }),

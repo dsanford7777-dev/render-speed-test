@@ -16,7 +16,7 @@ import { M, waterMat } from "../frozen/fsets";
 import { puffTex, sheetTex } from "../frozen/paint";
 import { V3, FPS, SET, PEAK_SUN, FIELD_SUN, SKY_SUN, WRECK_X, WRECK_Z, fineY, peakY, fieldY, BRIDGE, CREEK_Y, creekHW, PLAQUE, PLAQUE_SHORE } from "./place";
 import { buildPeak, buildField, buildRoom, buildSky, PeakSet, FieldSet, RoomSet, SkySet, RoomKind, PEAK_ROCKS } from "./bsets";
-import { boardTex, cartoonTex, salvageTex } from "./bpaint";
+import { boardTex, cartoonTex, litterTex, salvageTex } from "./bpaint";
 import { buildFuneral } from "./funeral";
 import { B17, Cub, Wreck, Breakup } from "./b17";
 import { Cow } from "./cow";
@@ -100,6 +100,10 @@ const OUT: Record<string, Who> = {
   hiker: who({ jacket: "#d8502a", pants: "#4a4a52", boots: "#5a3a24", hat: "cap", cap: "#2a4a6a", buttons: "#d8502a", skin: "#f2d0ae", shirt: "#f2f2f2" }, 660, "hiker"),
   visitor: who({ jacket: "#2a8ad8", pants: "#c8b890", boots: "#f2f2f2", hat: "hair", hair: "#3a2a1a", buttons: "#2a8ad8", skin: "#e8c4a0", shirt: "#f2f2f2" }, 661, "visitor"),
   man: who(RANCH("#5a5a5a"), 699, "man"),
+  // long-form: the Pendleton ground crew (olive coveralls, garrison caps): unnamed, never one of the ten
+  gc1: who(ENL({ jacket: "#4e5236", pants: "#4e5236", buttons: "#4e5236", cap: "#4e5236", skin: "#ecc8a6", shirt: "#4e5236" }), 700, "gc1"),
+  gc2: who(ENL({ jacket: "#5c5a44", pants: "#5c5a44", buttons: "#5c5a44", cap: "#3e4430", skin: "#e2b892", shirt: "#5c5a44", moustache: "#4a3424" }), 701, "gc2"),
+  gc3: who(ENL({ jacket: "#46503a", pants: "#46503a", buttons: "#46503a", cap: "#5a5a3a", skin: "#f2d4b8", shirt: "#46503a" }), 702, "gc3"),
   // the War Dads of 1945 (long-form): three older civilians in town clothes
   dad1: who({ jacket: "#4a4038", pants: "#3a332c", boots: "#2a1e18", hat: "fedora", cap: "#3a3028", buttons: "#4a4038", skin: "#f0d2b0", hair: "#8e8a86", shirt: "#e8e4da", tie: "#6a2a24", moustache: "#8e8a86" }, 690, "dad1"),
   dad2: who({ jacket: "#2e3a4a", pants: "#2e3a4a", boots: "#2a1e18", hat: "hair", buttons: "#2e3a4a", skin: "#f0d2b0", hair: "#8e8a86", shirt: "#e8e4da", tie: "#2a3a5a", glasses: true }, 691, "dad2"),
@@ -172,7 +176,7 @@ export class BmWorld {
     for (const h of HORSES) { const hr = new Horse(h.coat, 0, h.key, "#5a4a32"); hr.western(); hr.g.visible = false; R.add(hr.g); this.horses.push(hr); }
     // cattle: Herefords and Angus (cow.ts)
     for (let i = 0; i < 12; i++) { const c = new Cow(i % 3 === 0 ? "angus" : "hereford"); c.g.visible = false; R.add(c.g); this.cows.push(c); }
-    this.cards = { paper: new CardPool(R, sheetTex(), 12, 0.24, 0.3, NOINK), news: new CardPool(R, newsTex(), 2, 0.52, 0.35, NOINK), cartoon: new CardPool(R, cartoonTex(), 2, 0.24, 0.3, NOINK), telegram: new CardPool(R, teleTex(), 2, 0.3, 0.2, NOINK), salvage: new CardPool(R, salvageTex(), 1, 1.9, 0.72, NOINK) };
+    this.cards = { paper: new CardPool(R, sheetTex(), 12, 0.24, 0.3, NOINK), news: new CardPool(R, newsTex(), 2, 0.52, 0.35, NOINK), cartoon: new CardPool(R, cartoonTex(), 2, 0.24, 0.3, NOINK), telegram: new CardPool(R, teleTex(), 2, 0.3, 0.2, NOINK), salvage: new CardPool(R, salvageTex(), 1, 1.9, 0.72, NOINK), litter: new CardPool(R, litterTex(), 1, 2.0, 0.3, NOINK) };
     // long-form extras: a stack of new dishes on the parlour's side table; a plank bridge washed out by a flooded creek
     { const g = this.dishes, ox = SET.room[0], top = 0.70;
       const plate = new THREE.MeshLambertMaterial({ color: "#f4f1e8" }), rim = new THREE.MeshLambertMaterial({ color: "#2f5a9a" });
