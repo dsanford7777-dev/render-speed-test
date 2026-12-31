@@ -43,3 +43,10 @@ In grocery-1, claude-haiku-5-5 was cut off by our 24,000-token answer limit in a
 The other three had no such limit and were asked at low effort. So its blank result is our fault, not a loss. `grocery-mv/makeup.json` sets the repair: it redoes
 its three tries with a 64,000-token limit at low effort, with the same prompt, price sheet and checks. The other three keep their grocery-1 plans, and all four
 vote on the menus again. To start: `bracket.json` name grocery-2, everything else as in grocery-1. **The video must say this happened.**
+
+## Known error on the price sheet
+
+The sheet lists `tuna` as a 26 oz pack for $2.49. It is almost certainly a 2.6 oz pouch. All four AIs saw the same line.
+Ten saved plans across both runs bought it, and all ten failed; they still fail with a 2.6 oz pouch, so no passing total,
+middle score or rank depends on it. The sheet is left as it was sent. Fix the size before using this sheet again, and say so in
+the video description.
