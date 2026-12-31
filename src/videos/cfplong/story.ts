@@ -188,8 +188,8 @@ const ROWS: Row[] = [
   [42, 0, C(DEB, "set", "far", undefined, ["Georgia", "Alabama"])],
   [42, "texas", CC(SARK, "grin", DEB, "dazed", "beat", ["Texas", "Alabama"]), tag("gemini", ", QUARTERFINAL"), over("27-20", "Texas over Alabama", "27-20", 104)],
   [43, 0, CC(SMART, "grin", FRE, "dazed", "georgia", ["Georgia", "Notre Dame"]), tag("gemini", "'S FINAL"), over("34-24", "Georgia over Notre Dame", "10", 104)],
-  [43, "we", D(["smile", "set", "smile", "set"], "argument")],
-  [43, "subscribe", asideOf(D(["grin", "smile", "grin", "smile"], "tell"), -1.3), over("SUBSCRIBE", "tell us the next argument", "subscribe", 72)],
+  [43, "hey", D(["smile", "set", "smile", "set"], "enjoying")],
+  [43, "subscribe", asideOf(D(["grin", "smile", "grin", "smile"], "help"), -1.3), over("SUBSCRIBE", "next test: USC gets in", "subscribe", 72)],
   // all 11
   [44, 0, TURN, FOUR],
   [44, "what", SC("chg", "12 MORE TEAMS", GOLD, ["WHAT", "CHANGED?"], ["change"])],

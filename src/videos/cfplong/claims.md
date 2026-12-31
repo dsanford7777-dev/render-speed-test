@@ -29,4 +29,4 @@ Lines (numbers are the segments in timeline.ts):
 - 59: lower seed (the model's own seeding) won 26 of 253 = 10.3%. 60-62: the committee's final top 24 played each other 47 times (title games included); the lower ranked won 12 = 25.5%; the better ranked at home 27 times, lost 9.
 - 64-69: the models' same matchups (round and site can differ from the real game): Tennessee v Iowa 7, Indiana v BYU 6 (4-2), Miami v Texas Tech 7 (by 4 or 7 points), Utah v Miami 7, Texas v Wake Forest 4 (GPT 3 Texas, Grok 1 Wake Forest), Georgia v BYU 2. **67 to 69 hold made-up test scores until Jan 1, 2027.**
 - 72: opinion. 73: the USC episode is uploaded for Sat Jan 9 (Ey8xhxVcayw).
-- 43, last two sentences: the subscribe line. "Most days", not "every day": some episodes are not about football.
+- 43, last three sentences: the subscribe line, in Daniel's words (Dec 30). The next test is the USC episode, uploaded for Sat Jan 9 (Ey8xhxVcayw), where USC takes Boise State's place.
