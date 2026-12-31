@@ -1,0 +1,86 @@
+[
+ {
+  "who": "claude-haiku-5-5",
+  "letters": {
+   "A": "gpt-6-1-terra",
+   "B": "grok-4-7",
+   "C": "gemini-4-hydrogen"
+  },
+  "serve": "gemini-4-hydrogen",
+  "least": "gpt-6-1-terra",
+  "why": "Menu C gives the most variety across proteins, vegetables, fruit, dairy, whole grains, and snacks, which a growing teen and two adults need, while Menu A repeats the same three meals for 30 days.",
+  "calls": [
+   {
+    "reply": "{\"serve\": \"C\", \"why\": \"Menu C gives the most variety across proteins, vegetables, fruit, dairy, whole grains, and snacks, which a growing teen and two adults need, while Menu A repeats the same three meals for 30 days.\", \"least\": \"A\"}",
+    "input_tokens": 6422,
+    "output_tokens": 598,
+    "usd": 0.00094,
+    "seconds": 3.5,
+    "asked_at": "2026-12-31T06:44:41Z"
+   }
+  ]
+ },
+ {
+  "who": "gpt-6-1-terra",
+  "letters": {
+   "A": "gpt-6-1-terra",
+   "B": "gemini-4-hydrogen",
+   "C": "grok-4-7"
+  },
+  "serve": "gemini-4-hydrogen",
+  "least": "gpt-6-1-terra",
+  "why": "Menu B provides the best balance of varied protein sources, grains, fruits, vegetables, dairy, calories, and snacks for the whole family.",
+  "calls": [
+   {
+    "reply": "{\"least\":\"A\",\"serve\":\"B\",\"why\":\"Menu B provides the best balance of varied protein sources, grains, fruits, vegetables, dairy, calories, and snacks for the whole family.\"}",
+    "input_tokens": 5606,
+    "output_tokens": 361,
+    "usd": 0.0022,
+    "seconds": 5.7,
+    "asked_at": "2026-12-31T06:44:43Z"
+   }
+  ]
+ },
+ {
+  "who": "grok-4-7",
+  "letters": {
+   "A": "gemini-4-hydrogen",
+   "B": "grok-4-7",
+   "C": "gpt-6-1-terra"
+  },
+  "serve": "gemini-4-hydrogen",
+  "least": "gpt-6-1-terra",
+  "why": "Menu A for its balanced variety in breakfast lunch dinner and snacks to keep family meals engaging",
+  "calls": [
+   {
+    "reply": "{\"least\":\"C\",\"why\":\"Menu A for its balanced variety in breakfast lunch dinner and snacks to keep family meals engaging\",\"serve\":\"A\"}",
+    "input_tokens": 3391,
+    "output_tokens": 722,
+    "usd": 0.00435,
+    "seconds": 6.6,
+    "asked_at": "2026-12-31T06:44:44Z"
+   }
+  ]
+ },
+ {
+  "who": "gemini-4-hydrogen",
+  "letters": {
+   "A": "gemini-4-hydrogen",
+   "B": "grok-4-7",
+   "C": "gpt-6-1-terra"
+  },
+  "serve": "gemini-4-hydrogen",
+  "least": "gpt-6-1-terra",
+  "why": "Menu A offers the best variety of appetizing, balanced meals and snacks that a family with teenagers would actually enjoy eating.",
+  "calls": [
+   {
+    "reply": "{\"serve\": \"A\", \"why\": \"Menu A offers the best variety of appetizing, balanced meals and snacks that a family with teenagers would actually enjoy eating.\", \"least\": \"C\"}",
+    "input_tokens": 3175,
+    "output_tokens": 446,
+    "usd": 0.00325,
+    "seconds": 11.6,
+    "asked_at": "2026-12-31T06:44:49Z"
+   }
+  ]
+ }
+]
