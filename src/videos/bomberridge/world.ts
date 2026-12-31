@@ -90,7 +90,7 @@ const OUT: Record<string, Who> = {
   mourner: who({ jacket: "#2a2a32", pants: "#22222a", boots: "#1a1614", hat: "hair", hair: "#8a7a6a", dress: "#33333d", buttons: "#2a2a32", skin: "#f2d0b4" }, 683, "mourner"),
   mournerM: who({ jacket: "#2e2e34", pants: "#2a2a30", boots: "#1a1614", hat: "hair", hair: "#9a948c", buttons: "#2e2e34", skin: "#eccaaa", shirt: "#e8e4da", tie: "#1a1a20" }, 684, "mournerM"),
   // the two cowboys, Berl Bader and Albert Kirkpatrick
-  bader: who(RANCH("#7a3a2a", { cap: "#a07a4a", moustache: "#5a4030" }), 630, "bader"), kirk: who(RANCH("#3a5a7a", { cap: "#c8a878", skin: "#f0d2b0" }), 631, "kirk"),
+  bader: who(RANCH("#7a3a2a", { cap: "#a07a4a", moustache: "#5a4030", noDrop: true }), 630, "bader"), kirk: who(RANCH("#3a5a7a", { cap: "#c8a878", skin: "#f0d2b0" }), 631, "kirk"),
   // the recovery party: soldiers and local hikers
   sol1: who(SOL(), 640, "sol1"), sol2: who(SOL({ skin: "#e8c4a0" }), 641, "sol2"), sol3: who(SOL({ skin: "#f2d4b8", moustache: "#6a4a30" }), 642, "sol3"),
   capt: who(OFF({ jacket: "#a8946a", buttons: "#a8946a", shirt: "#a8946a" }), 643, "capt"),
@@ -100,6 +100,10 @@ const OUT: Record<string, Who> = {
   hiker: who({ jacket: "#d8502a", pants: "#4a4a52", boots: "#5a3a24", hat: "cap", cap: "#2a4a6a", buttons: "#d8502a", skin: "#f2d0ae", shirt: "#f2f2f2" }, 660, "hiker"),
   visitor: who({ jacket: "#2a8ad8", pants: "#c8b890", boots: "#f2f2f2", hat: "hair", hair: "#3a2a1a", buttons: "#2a8ad8", skin: "#e8c4a0", shirt: "#f2f2f2" }, 661, "visitor"),
   man: who(RANCH("#5a5a5a"), 699, "man"),
+  // the War Dads of 1945 (long-form): three older civilians in town clothes
+  dad1: who({ jacket: "#4a4038", pants: "#3a332c", boots: "#2a1e18", hat: "fedora", cap: "#3a3028", buttons: "#4a4038", skin: "#f0d2b0", hair: "#8e8a86", shirt: "#e8e4da", tie: "#6a2a24", moustache: "#8e8a86" }, 690, "dad1"),
+  dad2: who({ jacket: "#2e3a4a", pants: "#2e3a4a", boots: "#2a1e18", hat: "hair", buttons: "#2e3a4a", skin: "#f0d2b0", hair: "#8e8a86", shirt: "#e8e4da", tie: "#2a3a5a", glasses: true }, 691, "dad2"),
+  dad3: who({ jacket: "#5a5a4a", pants: "#44443a", boots: "#2a1e18", hat: "fedora", cap: "#5a4a3a", buttons: "#5a5a4a", skin: "#e4bc96", hair: "#6a5a4a", shirt: "#e8e4da", tie: "#3a3022" }, 692, "dad3"),
   // long-form: Ronaghan as a New York City policeman before the war, his two older brothers in uniform
   ronacop: who({ jacket: "#22304e", pants: "#22304e", boots: "#1a1614", hat: "visor", cap: "#1c2640", band: "#101420", buttons: "#c8a23a", skin: "#f2d4b4", hair: "#3a2a1a", shirt: "#dfe4ea", tie: "#141a2a" }, 670, "ronacop"),
   bro1: who(ENL({ skin: "#f0d0ae", hair: "#3a2a1a", moustache: "#3a2a1a" }), 671, "bro1"), bro2: who(OFF({ skin: "#ecccaa", hair: "#2a1e14", jacket: "#5a3a22", buttons: "#5a3a22" }), 672, "bro2"),
