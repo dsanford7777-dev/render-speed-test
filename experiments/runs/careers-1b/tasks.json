@@ -1,0 +1,1126 @@
+[
+ {
+  "who": "claude-haiku-5-5",
+  "occ": "17-2051",
+  "answer": {
+   "shares": [
+    30.0,
+    15.0,
+    45.0,
+    70.0,
+    55.0,
+    20.0,
+    60.0,
+    45.0,
+    65.0,
+    50.0,
+    45.0
+   ],
+   "why": "AI and robots can already handle much of the calculation, data analysis, cost estimating, and drone or sensor-based inspection work, while on-site management, professional sign-off, and advising people still need a human."
+  },
+  "problem": null,
+  "prompt_sha256": "29cf68f123c1e0611658624942ca16325efa67afee30373957012620187a9a86",
+  "calls": [
+   {
+    "reply": "{\"shares\": [30, 15, 45, 70, 55, 20, 60, 45, 65, 50, 45], \"why\": \"AI and robots can already handle much of the calculation, data analysis, cost estimating, and drone or sensor-based inspection work, while on-site management, professional sign-off, and advising people still need a human.\"}",
+    "input_tokens": 525,
+    "output_tokens": 518,
+    "usd": 0.00031,
+    "seconds": 2.9,
+    "asked_at": "2026-12-31T19:10:03Z"
+   }
+  ]
+ },
+ {
+  "who": "gpt-6-1-terra",
+  "occ": "17-2051",
+  "answer": {
+   "shares": [
+    30.0,
+    15.0,
+    35.0,
+    70.0,
+    65.0,
+    25.0,
+    65.0,
+    25.0,
+    65.0,
+    45.0,
+    60.0
+   ],
+   "why": "AI can automate much of the analysis, calculation, drafting, and estimating, while fieldwork, accountability, coordination, and professional judgment will still require people."
+  },
+  "problem": null,
+  "prompt_sha256": "29cf68f123c1e0611658624942ca16325efa67afee30373957012620187a9a86",
+  "calls": [
+   {
+    "reply": "{\"shares\":[30,15,35,70,65,25,65,25,65,45,60],\"why\":\"AI can automate much of the analysis, calculation, drafting, and estimating, while fieldwork, accountability, coordination, and professional judgment will still require people.\"}",
+    "input_tokens": 347,
+    "output_tokens": 67,
+    "usd": 0.0002,
+    "seconds": 3.1,
+    "asked_at": "2026-12-31T19:10:03Z"
+   }
+  ]
+ },
+ {
+  "who": "grok-4-7",
+  "occ": "17-2051",
+  "answer": {
+   "shares": [
+    30.0,
+    20.0,
+    50.0,
+    85.0,
+    90.0,
+    75.0,
+    95.0,
+    65.0,
+    90.0,
+    85.0,
+    80.0
+   ],
+   "why": "Scores reflect projected 2032 capabilities with low values for physical on-site management and inspection needing real-time human judgment and high values for computational design analysis and data handling"
+  },
+  "problem": null,
+  "prompt_sha256": "29cf68f123c1e0611658624942ca16325efa67afee30373957012620187a9a86",
+  "calls": [
+   {
+    "reply": "{\n  \"shares\": [30, 20, 50, 85, 90, 75, 95, 65, 90, 85, 80],\n  \"why\": \"Scores reflect projected 2032 capabilities with low values for physical on-site management and inspection needing real-time human judgment and high values for computational design analysis and data handling\"\n}",
+    "input_tokens": 574,
+    "output_tokens": 1609,
+    "usd": 0.00425,
+    "seconds": 22.7,
+    "asked_at": "2026-12-31T19:10:22Z"
+   }
+  ]
+ },
+ {
+  "who": "gemini-4-hydrogen",
+  "occ": "17-2051",
+  "answer": {
+   "shares": [
+    25.0,
+    20.0,
+    45.0,
+    75.0,
+    60.0,
+    35.0,
+    75.0,
+    45.0,
+    75.0,
+    55.0,
+    60.0
+   ],
+   "why": "AI and robotics will heavily automate data analysis, cost estimation, and routine calculations by 2032, while on-site management, regulatory accountability, and stakeholder communication will still require human oversight."
+  },
+  "problem": null,
+  "prompt_sha256": "29cf68f123c1e0611658624942ca16325efa67afee30373957012620187a9a86",
+  "calls": [
+   {
+    "reply": "{\"shares\": [25, 20, 45, 75, 60, 35, 75, 45, 75, 55, 60], \"why\": \"AI and robotics will heavily automate data analysis, cost estimation, and routine calculations by 2032, while on-site management, regulatory accountability, and stakeholder communication will still require human oversight.\"}",
+    "input_tokens": 360,
+    "output_tokens": 675,
+    "usd": 0.00225,
+    "seconds": 6.6,
+    "asked_at": "2026-12-31T19:10:06Z"
+   }
+  ]
+ },
+ {
+  "who": "claude-haiku-5-5",
+  "occ": "17-2141",
+  "answer": {
+   "shares": [
+    60.0,
+    35.0,
+    45.0,
+    25.0,
+    40.0,
+    40.0,
+    50.0,
+    40.0,
+    30.0,
+    65.0,
+    40.0,
+    45.0,
+    20.0,
+    45.0,
+    55.0,
+    40.0
+   ],
+   "why": "AI will likely automate document-heavy and computational tasks such as drawing interpretation, CAD assistance, and cost estimating far more than the hands-on, on-site, and interpersonal parts of the job."
+  },
+  "problem": null,
+  "prompt_sha256": "558ab840003c936fcb71446e3d5d0f29117b2df48ea7c07866eff17d85c47d49",
+  "calls": [
+   {
+    "reply": "{\"shares\": [60, 35, 45, 25, 40, 40, 50, 40, 30, 65, 40, 45, 20, 45, 55, 40], \"why\": \"AI will likely automate document-heavy and computational tasks such as drawing interpretation, CAD assistance, and cost estimating far more than the hands-on, on-site, and interpersonal parts of the job.\"}",
+    "input_tokens": 721,
+    "output_tokens": 620,
+    "usd": 0.00038,
+    "seconds": 3.4,
+    "asked_at": "2026-12-31T19:10:03Z"
+   }
+  ]
+ },
+ {
+  "who": "gpt-6-1-terra",
+  "occ": "17-2141",
+  "answer": {
+   "shares": [
+    75.0,
+    55.0,
+    50.0,
+    35.0,
+    45.0,
+    50.0,
+    70.0,
+    35.0,
+    30.0,
+    75.0,
+    55.0,
+    60.0,
+    40.0,
+    65.0,
+    60.0,
+    55.0
+   ],
+   "why": "These estimates reflect strong 2032 automation of digital analysis and drafting, but lower automation where physical work, accountability, coordination, or customer judgment is central."
+  },
+  "problem": null,
+  "prompt_sha256": "558ab840003c936fcb71446e3d5d0f29117b2df48ea7c07866eff17d85c47d49",
+  "calls": [
+   {
+    "reply": "{\"shares\":[75,55,50,35,45,50,70,35,30,75,55,60,40,65,60,55],\"why\":\"These estimates reflect strong 2032 automation of digital analysis and drafting, but lower automation where physical work, accountability, coordination, or customer judgment is central.\"}",
+    "input_tokens": 460,
+    "output_tokens": 77,
+    "usd": 0.00025,
+    "seconds": 3.9,
+    "asked_at": "2026-12-31T19:10:04Z"
+   }
+  ]
+ },
+ {
+  "who": "grok-4-7",
+  "occ": "17-2141",
+  "answer": {
+   "shares": [
+    70.0,
+    45.0,
+    60.0,
+    40.0,
+    50.0,
+    65.0,
+    70.0,
+    50.0,
+    35.0,
+    75.0,
+    60.0,
+    70.0,
+    45.0,
+    72.0,
+    60.0,
+    45.0
+   ],
+   "why": "By 2032 ordinary workplaces can automate much document, CAD, simulation, specification, and cost work, while physical installation, oversight, diagnosis, and interpersonal coordination still need people."
+  },
+  "problem": null,
+  "prompt_sha256": "558ab840003c936fcb71446e3d5d0f29117b2df48ea7c07866eff17d85c47d49",
+  "calls": [
+   {
+    "reply": "{\"shares\":[70,45,60,40,50,65,70,50,35,75,60,70,45,72,60,45],\"why\":\"By 2032 ordinary workplaces can automate much document, CAD, simulation, specification, and cost work, while physical installation, oversight, diagnosis, and interpersonal coordination still need people.\"}",
+    "input_tokens": 1736,
+    "output_tokens": 830,
+    "usd": 0.0027,
+    "seconds": 10.3,
+    "asked_at": "2026-12-31T19:10:10Z"
+   }
+  ]
+ },
+ {
+  "who": "gemini-4-hydrogen",
+  "occ": "17-2141",
+  "answer": {
+   "shares": [
+    85.0,
+    40.0,
+    70.0,
+    45.0,
+    55.0,
+    70.0,
+    80.0,
+    65.0,
+    30.0,
+    80.0,
+    60.0,
+    75.0,
+    70.0,
+    75.0,
+    80.0,
+    40.0
+   ],
+   "why": "By 2032, AI will heavily automate digital design, simulation, documentation, and cost estimation, while physical installation, on-site oversight, and complex human coordination will still require people."
+  },
+  "problem": null,
+  "prompt_sha256": "558ab840003c936fcb71446e3d5d0f29117b2df48ea7c07866eff17d85c47d49",
+  "calls": [
+   {
+    "reply": "{\"shares\": [85, 40, 70, 45, 55, 70, 80, 65, 30, 80, 60, 75, 70, 75, 80, 40], \"why\": \"By 2032, AI will heavily automate digital design, simulation, documentation, and cost estimation, while physical installation, on-site oversight, and complex human coordination will still require people.\"}",
+    "input_tokens": 477,
+    "output_tokens": 936,
+    "usd": 0.0031,
+    "seconds": 6.3,
+    "asked_at": "2026-12-31T19:10:06Z"
+   }
+  ]
+ },
+ {
+  "who": "claude-haiku-5-5",
+  "occ": "17-3011",
+  "answer": {
+   "shares": [
+    70.0,
+    65.0,
+    45.0,
+    55.0,
+    60.0,
+    60.0,
+    15.0,
+    40.0,
+    80.0,
+    60.0,
+    45.0,
+    60.0,
+    45.0,
+    15.0,
+    25.0,
+    20.0,
+    50.0,
+    65.0,
+    45.0,
+    70.0,
+    75.0,
+    60.0
+   ],
+   "why": "Repetitive drawing, CAD, and documentation tasks are highly automatable, while site visits, field work, supervision, and judgment-heavy coordination are likely to remain with people through 2032."
+  },
+  "problem": null,
+  "prompt_sha256": "6d7aba282a472162cb202c5d10a61a61564ea8b913ce110e38bc7d53ff810be0",
+  "calls": [
+   {
+    "reply": "{\"shares\": [70, 65, 45, 55, 60, 60, 15, 40, 80, 60, 45, 60, 45, 15, 25, 20, 50, 65, 45, 70, 75, 60], \"why\": \"Repetitive drawing, CAD, and documentation tasks are highly automatable, while site visits, field work, supervision, and judgment-heavy coordination are likely to remain with people through 2032.\"}",
+    "input_tokens": 1010,
+    "output_tokens": 756,
+    "usd": 0.00048,
+    "seconds": 3.4,
+    "asked_at": "2026-12-31T19:10:06Z"
+   }
+  ]
+ },
+ {
+  "who": "gpt-6-1-terra",
+  "occ": "17-3011",
+  "answer": {
+   "shares": [
+    85.0,
+    82.0,
+    70.0,
+    68.0,
+    88.0,
+    84.0,
+    25.0,
+    78.0,
+    92.0,
+    86.0,
+    65.0,
+    90.0,
+    75.0,
+    45.0,
+    60.0,
+    72.0,
+    68.0,
+    82.0,
+    88.0,
+    85.0,
+    80.0,
+    72.0
+   ],
+   "why": "By 2032, AI and robotics should automate most CAD production, calculations, documentation, and data interpretation, while human judgment remains important for supervision, fieldwork, coordination, client communication, and unusual or safety-critical decisions."
+  },
+  "problem": null,
+  "prompt_sha256": "6d7aba282a472162cb202c5d10a61a61564ea8b913ce110e38bc7d53ff810be0",
+  "calls": [
+   {
+    "reply": "{\"shares\":[85,82,70,68,88,84,25,78,92,86,65,90,75,45,60,72,68,82,88,85,80,72],\"why\":\"By 2032, AI and robotics should automate most CAD production, calculations, documentation, and data interpretation, while human judgment remains important for supervision, fieldwork, coordination, client communication, and unusual or safety-critical decisions.\"}",
+    "input_tokens": 636,
+    "output_tokens": 152,
+    "usd": 0.0004,
+    "seconds": 5.4,
+    "asked_at": "2026-12-31T19:10:08Z"
+   }
+  ]
+ },
+ {
+  "who": "grok-4-7",
+  "occ": "17-3011",
+  "answer": {
+   "shares": [
+    55.0,
+    70.0,
+    80.0,
+    85.0,
+    65.0,
+    75.0,
+    0.0,
+    55.0,
+    70.0,
+    60.0,
+    90.0,
+    75.0,
+    60.0,
+    30.0,
+    0.0,
+    55.0,
+    80.0,
+    85.0,
+    25.0,
+    85.0,
+    70.0,
+    90.0
+   ],
+   "why": "Estimates reflect AI automating design generation analysis and code interpretation while manual physical tasks supervision and site work remain largely human-only by 2032."
+  },
+  "problem": null,
+  "prompt_sha256": "6d7aba282a472162cb202c5d10a61a61564ea8b913ce110e38bc7d53ff810be0",
+  "calls": [
+   {
+    "reply": "{\"shares\": [55, 70, 80, 85, 65, 75, 0, 55, 70, 60, 90, 75, 60, 30, 0, 55, 80, 85, 25, 85, 70, 90], \"why\": \"Estimates reflect AI automating design generation analysis and code interpretation while manual physical tasks supervision and site work remain largely human-only by 2032.\"}",
+    "input_tokens": 857,
+    "output_tokens": 1513,
+    "usd": 0.00425,
+    "seconds": 14.4,
+    "asked_at": "2026-12-31T19:10:18Z"
+   }
+  ]
+ },
+ {
+  "who": "gemini-4-hydrogen",
+  "occ": "17-3011",
+  "answer": {
+   "shares": [
+    80.0,
+    75.0,
+    70.0,
+    85.0,
+    85.0,
+    80.0,
+    20.0,
+    85.0,
+    85.0,
+    75.0,
+    80.0,
+    90.0,
+    75.0,
+    35.0,
+    35.0,
+    45.0,
+    85.0,
+    90.0,
+    80.0,
+    95.0,
+    90.0,
+    90.0
+   ],
+   "why": "By 2032, AI and CAD automation will handle most digital drafting, calculations, code checks, and renderings, while tasks requiring physical site visits, supervision, and client or team communication will still need human involvement."
+  },
+  "problem": null,
+  "prompt_sha256": "6d7aba282a472162cb202c5d10a61a61564ea8b913ce110e38bc7d53ff810be0",
+  "calls": [
+   {
+    "reply": "{\"shares\": [80, 75, 70, 85, 85, 80, 20, 85, 85, 75, 80, 90, 75, 35, 35, 45, 85, 90, 80, 95, 90, 90], \"why\": \"By 2032, AI and CAD automation will handle most digital drafting, calculations, code checks, and renderings, while tasks requiring physical site visits, supervision, and client or team communication will still need human involvement.\"}",
+    "input_tokens": 659,
+    "output_tokens": 1008,
+    "usd": 0.0034,
+    "seconds": 7.2,
+    "asked_at": "2026-12-31T19:10:11Z"
+   }
+  ]
+ },
+ {
+  "who": "claude-haiku-5-5",
+  "occ": "47-2111",
+  "answer": {
+   "shares": [
+    35.0,
+    10.0,
+    5.0,
+    10.0,
+    15.0,
+    10.0,
+    5.0,
+    30.0,
+    10.0,
+    30.0,
+    25.0,
+    25.0,
+    10.0,
+    15.0,
+    10.0,
+    35.0,
+    60.0,
+    65.0,
+    15.0,
+    10.0
+   ],
+   "why": "Office-based tasks like estimating, records, and planning are most automatable by 2032, while hands-on work in unpredictable, concealed, and physically demanding site conditions remains largely human."
+  },
+  "problem": null,
+  "prompt_sha256": "87e176aac320359fd77feb8bce6d1276d27e7da9180cbc2818d4477401fe4d1e",
+  "calls": [
+   {
+    "reply": "{\"shares\": [35, 10, 5, 10, 15, 10, 5, 30, 10, 30, 25, 25, 10, 15, 10, 35, 60, 65, 15, 10], \"why\": \"Office-based tasks like estimating, records, and planning are most automatable by 2032, while hands-on work in unpredictable, concealed, and physically demanding site conditions remains largely human.\"}",
+    "input_tokens": 961,
+    "output_tokens": 563,
+    "usd": 0.00038,
+    "seconds": 2.9,
+    "asked_at": "2026-12-31T19:10:09Z"
+   }
+  ]
+ },
+ {
+  "who": "gpt-6-1-terra",
+  "occ": "47-2111",
+  "answer": {
+   "shares": [
+    12.0,
+    25.0,
+    18.0,
+    35.0,
+    22.0,
+    20.0,
+    0.0,
+    15.0,
+    8.0,
+    30.0,
+    18.0,
+    20.0,
+    25.0,
+    10.0,
+    20.0,
+    35.0,
+    40.0,
+    55.0,
+    45.0,
+    30.0
+   ],
+   "why": "By 2032, AI and robots may automate planning, measurement, documentation, testing, and some repetitive installation, but licensing, judgment, troubleshooting, supervision, and varied physical work will usually still require electricians."
+  },
+  "problem": null,
+  "prompt_sha256": "87e176aac320359fd77feb8bce6d1276d27e7da9180cbc2818d4477401fe4d1e",
+  "calls": [
+   {
+    "reply": "{\"shares\":[12,25,18,35,22,20,0,15,8,30,18,20,25,10,20,35,40,55,45,30],\"why\":\"By 2032, AI and robots may automate planning, measurement, documentation, testing, and some repetitive installation, but licensing, judgment, troubleshooting, supervision, and varied physical work will usually still require electricians.\"}",
+    "input_tokens": 600,
+    "output_tokens": 154,
+    "usd": 0.0004,
+    "seconds": 4.8,
+    "asked_at": "2026-12-31T19:10:11Z"
+   }
+  ]
+ },
+ {
+  "who": "grok-4-7",
+  "occ": "47-2111",
+  "answer": {
+   "shares": [
+    45.0,
+    12.0,
+    8.0,
+    15.0,
+    12.0,
+    15.0,
+    0.0,
+    55.0,
+    30.0,
+    25.0,
+    30.0,
+    35.0,
+    12.0,
+    60.0,
+    12.0,
+    30.0,
+    75.0,
+    80.0,
+    18.0,
+    20.0
+   ],
+   "why": "By 2032 AI can handle much planning, estimating, records, and advisory judgment, but ordinary-site physical electrical work and personal licensing stay mostly human."
+  },
+  "problem": null,
+  "prompt_sha256": "87e176aac320359fd77feb8bce6d1276d27e7da9180cbc2818d4477401fe4d1e",
+  "calls": [
+   {
+    "reply": "{\"shares\":[45,12,8,15,12,15,0,55,30,25,30,35,12,60,12,30,75,80,18,20],\"why\":\"By 2032 AI can handle much planning, estimating, records, and advisory judgment, but ordinary-site physical electrical work and personal licensing stay mostly human.\"}",
+    "input_tokens": 1876,
+    "output_tokens": 835,
+    "usd": 0.0035,
+    "seconds": 10.5,
+    "asked_at": "2026-12-31T19:10:17Z"
+   }
+  ]
+ },
+ {
+  "who": "gemini-4-hydrogen",
+  "occ": "47-2111",
+  "answer": {
+   "shares": [
+    70.0,
+    5.0,
+    5.0,
+    10.0,
+    5.0,
+    5.0,
+    10.0,
+    65.0,
+    20.0,
+    15.0,
+    25.0,
+    30.0,
+    5.0,
+    50.0,
+    5.0,
+    10.0,
+    75.0,
+    80.0,
+    10.0,
+    20.0
+   ],
+   "why": "AI can automate most planning, estimating, and administrative tasks by 2032, while physical installation and repair in unstructured workplaces will still require human dexterity."
+  },
+  "problem": null,
+  "prompt_sha256": "87e176aac320359fd77feb8bce6d1276d27e7da9180cbc2818d4477401fe4d1e",
+  "calls": [
+   {
+    "reply": "{\"shares\": [70, 5, 5, 10, 5, 5, 10, 65, 20, 15, 25, 30, 5, 50, 5, 10, 75, 80, 10, 20], \"why\": \"AI can automate most planning, estimating, and administrative tasks by 2032, while physical installation and repair in unstructured workplaces will still require human dexterity.\"}",
+    "input_tokens": 623,
+    "output_tokens": 1414,
+    "usd": 0.0046,
+    "seconds": 9.9,
+    "asked_at": "2026-12-31T19:10:18Z"
+   }
+  ]
+ },
+ {
+  "who": "claude-haiku-5-5",
+  "occ": "47-2152",
+  "answer": {
+   "shares": [
+    35.0,
+    20.0,
+    30.0,
+    40.0,
+    50.0,
+    60.0,
+    45.0,
+    55.0,
+    60.0,
+    45.0,
+    10.0,
+    40.0,
+    25.0,
+    25.0,
+    30.0,
+    25.0,
+    40.0,
+    70.0,
+    75.0,
+    35.0,
+    15.0,
+    20.0,
+    25.0,
+    25.0
+   ],
+   "why": "Office tasks like estimating, records, drawings, and code review are the most automatable by 2032, while hands-on work in varied, unstructured buildings such as repairs, fixture installs, and directing crews stays mostly human."
+  },
+  "problem": null,
+  "prompt_sha256": "1776dec1370ada300faba8eccac70911fe141959ed1a47cc29e8d1decc339147",
+  "calls": [
+   {
+    "reply": "{\"shares\": [35, 20, 30, 40, 50, 60, 45, 55, 60, 45, 10, 40, 25, 25, 30, 25, 40, 70, 75, 35, 15, 20, 25, 25], \"why\": \"Office tasks like estimating, records, drawings, and code review are the most automatable by 2032, while hands-on work in varied, unstructured buildings such as repairs, fixture installs, and directing crews stays mostly human.\"}",
+    "input_tokens": 1077,
+    "output_tokens": 801,
+    "usd": 0.00051,
+    "seconds": 3.8,
+    "asked_at": "2026-12-31T19:10:13Z"
+   }
+  ]
+ },
+ {
+  "who": "gpt-6-1-terra",
+  "occ": "47-2152",
+  "answer": {
+   "shares": [
+    60.0,
+    20.0,
+    35.0,
+    45.0,
+    40.0,
+    55.0,
+    50.0,
+    75.0,
+    65.0,
+    45.0,
+    15.0,
+    50.0,
+    25.0,
+    20.0,
+    25.0,
+    30.0,
+    35.0,
+    75.0,
+    85.0,
+    40.0,
+    25.0,
+    25.0,
+    15.0,
+    30.0
+   ],
+   "why": "Estimates reflect likely automation of routine digital planning and recordkeeping, while physical work in varied sites, troubleshooting, and safety-critical decisions will often still require human oversight."
+  },
+  "problem": null,
+  "prompt_sha256": "1776dec1370ada300faba8eccac70911fe141959ed1a47cc29e8d1decc339147",
+  "calls": [
+   {
+    "reply": "{\"shares\":[60,20,35,45,40,55,50,75,65,45,15,50,25,20,25,30,35,75,85,40,25,25,15,30],\"why\":\"Estimates reflect likely automation of routine digital planning and recordkeeping, while physical work in varied sites, troubleshooting, and safety-critical decisions will often still require human oversight.\"}",
+    "input_tokens": 679,
+    "output_tokens": 95,
+    "usd": 0.00035,
+    "seconds": 3.5,
+    "asked_at": "2026-12-31T19:10:14Z"
+   }
+  ]
+ },
+ {
+  "who": "grok-4-7",
+  "occ": "47-2152",
+  "answer": {
+   "shares": [
+    85.0,
+    55.0,
+    75.0,
+    90.0,
+    80.0,
+    95.0,
+    85.0,
+    95.0,
+    80.0,
+    75.0,
+    60.0,
+    80.0,
+    65.0,
+    70.0,
+    65.0,
+    70.0,
+    50.0,
+    90.0,
+    95.0,
+    75.0,
+    50.0,
+    60.0,
+    80.0,
+    60.0
+   ],
+   "why": "Estimates reflect the extent to which AI and robots can perform each task autonomously in a workplace setting by 2032 based on technological trends."
+  },
+  "problem": null,
+  "prompt_sha256": "1776dec1370ada300faba8eccac70911fe141959ed1a47cc29e8d1decc339147",
+  "calls": [
+   {
+    "reply": "{\"shares\": [85, 55, 75, 90, 80, 95, 85, 95, 80, 75, 60, 80, 65, 70, 65, 70, 50, 90, 95, 75, 50, 60, 80, 60], \"why\": \"Estimates reflect the extent to which AI and robots can perform each task autonomously in a workplace setting by 2032 based on technological trends.\"}",
+    "input_tokens": 901,
+    "output_tokens": 1701,
+    "usd": 0.00475,
+    "seconds": 17.0,
+    "asked_at": "2026-12-31T19:10:28Z"
+   }
+  ]
+ },
+ {
+  "who": "gemini-4-hydrogen",
+  "occ": "47-2152",
+  "answer": {
+   "shares": [
+    10.0,
+    10.0,
+    5.0,
+    25.0,
+    20.0,
+    75.0,
+    65.0,
+    80.0,
+    75.0,
+    25.0,
+    20.0,
+    30.0,
+    5.0,
+    10.0,
+    5.0,
+    5.0,
+    10.0,
+    80.0,
+    90.0,
+    35.0,
+    5.0,
+    5.0,
+    10.0,
+    5.0
+   ],
+   "why": "By 2032, AI will handle most digital planning, estimating, code review, and recordkeeping tasks, while robots will struggle with physical installation and repair in unstructured, tight spaces."
+  },
+  "problem": null,
+  "prompt_sha256": "1776dec1370ada300faba8eccac70911fe141959ed1a47cc29e8d1decc339147",
+  "calls": [
+   {
+    "reply": "{\"shares\": [10, 10, 5, 25, 20, 75, 65, 80, 75, 25, 20, 30, 5, 10, 5, 5, 10, 80, 90, 35, 5, 5, 10, 5], \"why\": \"By 2032, AI will handle most digital planning, estimating, code review, and recordkeeping tasks, while robots will struggle with physical installation and repair in unstructured, tight spaces.\"}",
+    "input_tokens": 703,
+    "output_tokens": 1458,
+    "usd": 0.0048,
+    "seconds": 9.6,
+    "asked_at": "2026-12-31T19:10:20Z"
+   }
+  ]
+ },
+ {
+  "who": "claude-haiku-5-5",
+  "occ": "49-3031",
+  "answer": {
+   "shares": [
+    20.0,
+    35.0,
+    35.0,
+    15.0,
+    40.0,
+    30.0,
+    20.0,
+    40.0,
+    15.0,
+    25.0,
+    20.0,
+    15.0,
+    50.0,
+    15.0,
+    35.0,
+    12.0,
+    20.0,
+    30.0,
+    15.0,
+    12.0,
+    35.0,
+    35.0,
+    15.0
+   ],
+   "why": "Diagnosis, measurement, and tire or alignment work are the most automatable because they follow repeatable procedures with sensors and fixed equipment, while hands-on repair in varied, cramped vehicle spaces stays hard for robots by 2032."
+  },
+  "problem": null,
+  "prompt_sha256": "e97ae985fe8980148632fa2d1cee2751dd7d918bd2a03d0730ee685910c10781",
+  "calls": [
+   {
+    "reply": "{\"shares\": [20, 35, 35, 15, 40, 30, 20, 40, 15, 25, 20, 15, 50, 15, 35, 12, 20, 30, 15, 12, 35, 35, 15], \"why\": \"Diagnosis, measurement, and tire or alignment work are the most automatable because they follow repeatable procedures with sensors and fixed equipment, while hands-on repair in varied, cramped vehicle spaces stays hard for robots by 2032.\"}",
+    "input_tokens": 913,
+    "output_tokens": 925,
+    "usd": 0.00055,
+    "seconds": 4.4,
+    "asked_at": "2026-12-31T19:10:17Z"
+   }
+  ]
+ },
+ {
+  "who": "gpt-6-1-terra",
+  "occ": "49-3031",
+  "answer": {
+   "shares": [
+    25.0,
+    35.0,
+    55.0,
+    30.0,
+    45.0,
+    60.0,
+    50.0,
+    45.0,
+    25.0,
+    20.0,
+    35.0,
+    40.0,
+    45.0,
+    25.0,
+    40.0,
+    20.0,
+    35.0,
+    30.0,
+    30.0,
+    35.0,
+    45.0,
+    40.0,
+    25.0
+   ],
+   "why": "By 2032, robots and AI should handle inspection, measurement, routine servicing, lifting, and diagnostics relatively well, but most hands-on repairs, disassembly, judgment-intensive work, and varied vehicle conditions will still require people."
+  },
+  "problem": null,
+  "prompt_sha256": "e97ae985fe8980148632fa2d1cee2751dd7d918bd2a03d0730ee685910c10781",
+  "calls": [
+   {
+    "reply": "{\"shares\":[25,35,55,30,45,60,50,45,25,20,35,40,45,25,40,20,35,30,30,35,45,40,25],\"why\":\"By 2032, robots and AI should handle inspection, measurement, routine servicing, lifting, and diagnostics relatively well, but most hands-on repairs, disassembly, judgment-intensive work, and varied vehicle conditions will still require people.\"}",
+    "input_tokens": 560,
+    "output_tokens": 147,
+    "usd": 0.0004,
+    "seconds": 5.8,
+    "asked_at": "2026-12-31T19:10:19Z"
+   }
+  ]
+ },
+ {
+  "who": "grok-4-7",
+  "occ": "49-3031",
+  "answer": {
+   "shares": [
+    85.0,
+    75.0,
+    60.0,
+    70.0,
+    80.0,
+    90.0,
+    75.0,
+    85.0,
+    35.0,
+    55.0,
+    70.0,
+    80.0,
+    90.0,
+    40.0,
+    65.0,
+    45.0,
+    50.0,
+    35.0,
+    75.0,
+    70.0,
+    30.0,
+    55.0,
+    60.0
+   ],
+   "why": "Estimates based on current robotics/AI progress projected to 2032, factoring in dexterous manipulation for mechanical work, sensor-based diagnostics, and task complexity in auto repair environments."
+  },
+  "problem": null,
+  "prompt_sha256": "e97ae985fe8980148632fa2d1cee2751dd7d918bd2a03d0730ee685910c10781",
+  "calls": [
+   {
+    "reply": "{\"shares\":[85,75,60,70,80,90,75,85,35,55,70,80,90,40,65,45,50,35,75,70,30,55,60],\"why\":\"Estimates based on current robotics/AI progress projected to 2032, factoring in dexterous manipulation for mechanical work, sensor-based diagnostics, and task complexity in auto repair environments.\"}",
+    "input_tokens": 780,
+    "output_tokens": 1537,
+    "usd": 0.00425,
+    "seconds": 15.5,
+    "asked_at": "2026-12-31T19:10:32Z"
+   }
+  ]
+ },
+ {
+  "who": "gemini-4-hydrogen",
+  "occ": "49-3031",
+  "answer": {
+   "shares": [
+    5.0,
+    15.0,
+    15.0,
+    5.0,
+    20.0,
+    15.0,
+    10.0,
+    25.0,
+    5.0,
+    15.0,
+    10.0,
+    10.0,
+    20.0,
+    5.0,
+    15.0,
+    5.0,
+    10.0,
+    5.0,
+    5.0,
+    5.0,
+    15.0,
+    15.0,
+    10.0
+   ],
+   "why": "By 2032, AI will assist with diagnostics and sensor-based inspections, but robots will still struggle with the heavy, cramped, and unpredictable physical repairs required in ordinary diesel repair shops."
+  },
+  "problem": null,
+  "prompt_sha256": "e97ae985fe8980148632fa2d1cee2751dd7d918bd2a03d0730ee685910c10781",
+  "calls": [
+   {
+    "reply": "{\"shares\": [5, 15, 15, 5, 20, 15, 10, 25, 5, 15, 10, 10, 20, 5, 15, 5, 10, 5, 5, 5, 15, 15, 10], \"why\": \"By 2032, AI will assist with diagnostics and sensor-based inspections, but robots will still struggle with the heavy, cramped, and unpredictable physical repairs required in ordinary diesel repair shops.\"}",
+    "input_tokens": 576,
+    "output_tokens": 1399,
+    "usd": 0.00455,
+    "seconds": 8.8,
+    "asked_at": "2026-12-31T19:10:26Z"
+   }
+  ]
+ },
+ {
+  "who": "claude-haiku-5-5",
+  "occ": "51-4031",
+  "answer": {
+   "shares": [
+    60.0,
+    55.0,
+    35.0,
+    75.0,
+    65.0,
+    50.0,
+    30.0,
+    70.0,
+    35.0,
+    55.0,
+    70.0,
+    50.0,
+    35.0,
+    70.0,
+    30.0,
+    50.0,
+    50.0,
+    60.0
+   ],
+   "why": "Tasks that are routine, data-driven, or already handled by CNC controls, sensors, vision inspection, and robotic loading are estimated as most automatable, while hands-on setup, fixture alignment, and cleaning remain harder to fully remove from people by 2032."
+  },
+  "problem": null,
+  "prompt_sha256": "e89594f22f89ff33e449430540d6e71063811a0ca47626df53eacbde7db27477",
+  "calls": [
+   {
+    "reply": "{\"shares\": [60, 55, 35, 75, 65, 50, 30, 70, 35, 55, 70, 50, 35, 70, 30, 50, 50, 60], \"why\": \"Tasks that are routine, data-driven, or already handled by CNC controls, sensors, vision inspection, and robotic loading are estimated as most automatable, while hands-on setup, fixture alignment, and cleaning remain harder to fully remove from people by 2032.\"}",
+    "input_tokens": 715,
+    "output_tokens": 778,
+    "usd": 0.00046,
+    "seconds": 3.7,
+    "asked_at": "2026-12-31T19:10:21Z"
+   }
+  ]
+ },
+ {
+  "who": "gpt-6-1-terra",
+  "occ": "51-4031",
+  "answer": {
+   "shares": [
+    85.0,
+    90.0,
+    75.0,
+    90.0,
+    70.0,
+    75.0,
+    70.0,
+    95.0,
+    70.0,
+    70.0,
+    75.0,
+    70.0,
+    65.0,
+    85.0,
+    70.0,
+    65.0,
+    75.0,
+    70.0
+   ],
+   "why": "These estimates reflect substantial potential for automation by 2032, tempered by varied equipment, materials, exceptions, and safety needs in ordinary workplaces."
+  },
+  "problem": null,
+  "prompt_sha256": "e89594f22f89ff33e449430540d6e71063811a0ca47626df53eacbde7db27477",
+  "calls": [
+   {
+    "reply": "{\"shares\":[85,90,75,90,70,75,70,95,70,70,75,70,65,85,70,65,75,70],\"why\":\"These estimates reflect substantial potential for automation by 2032, tempered by varied equipment, materials, exceptions, and safety needs in ordinary workplaces.\"}",
+    "input_tokens": 487,
+    "output_tokens": 78,
+    "usd": 0.00025,
+    "seconds": 3.6,
+    "asked_at": "2026-12-31T19:10:22Z"
+   }
+  ]
+ },
+ {
+  "who": "grok-4-7",
+  "occ": "51-4031",
+  "answer": {
+   "shares": [
+    85.0,
+    75.0,
+    55.0,
+    70.0,
+    45.0,
+    35.0,
+    25.0,
+    95.0,
+    40.0,
+    50.0,
+    80.0,
+    25.0,
+    85.0,
+    60.0,
+    90.0,
+    75.0,
+    65.0,
+    35.0
+   ],
+   "why": "Estimates based on projected 2032 AI/robotics capabilities in manufacturing tasks, factoring in current sensor/vision/AI limits and human skill needs for physical manipulation and judgment."
+  },
+  "problem": null,
+  "prompt_sha256": "e89594f22f89ff33e449430540d6e71063811a0ca47626df53eacbde7db27477",
+  "calls": [
+   {
+    "reply": "{\"shares\":[85,75,55,70,45,35,25,95,40,50,80,25,85,60,90,75,65,35],\"why\":\"Estimates based on projected 2032 AI/robotics capabilities in manufacturing tasks, factoring in current sensor/vision/AI limits and human skill needs for physical manipulation and judgment.\"}",
+    "input_tokens": 708,
+    "output_tokens": 1053,
+    "usd": 0.003,
+    "seconds": 9.6,
+    "asked_at": "2026-12-31T19:10:29Z"
+   }
+  ]
+ },
+ {
+  "who": "gemini-4-hydrogen",
+  "occ": "51-4031",
+  "answer": {
+   "shares": [
+    75.0,
+    70.0,
+    35.0,
+    90.0,
+    60.0,
+    55.0,
+    25.0,
+    90.0,
+    30.0,
+    50.0,
+    75.0,
+    40.0,
+    40.0,
+    90.0,
+    45.0,
+    80.0,
+    65.0,
+    85.0
+   ],
+   "why": "By 2032, AI and automation will easily handle data monitoring, inspection, planning, and material feeding, while dexterous mechanical setups, die changes, and hand-tool adjustments in ordinary shops will remain harder to fully automate."
+  },
+  "problem": null,
+  "prompt_sha256": "e89594f22f89ff33e449430540d6e71063811a0ca47626df53eacbde7db27477",
+  "calls": [
+   {
+    "reply": "{\"shares\": [75, 70, 35, 90, 60, 55, 25, 90, 30, 50, 75, 40, 40, 90, 45, 80, 65, 85], \"why\": \"By 2032, AI and automation will easily handle data monitoring, inspection, planning, and material feeding, while dexterous mechanical setups, die changes, and hand-tool adjustments in ordinary shops will remain harder to fully automate.\"}",
+    "input_tokens": 501,
+    "output_tokens": 1143,
+    "usd": 0.00375,
+    "seconds": 9.9,
+    "asked_at": "2026-12-31T19:10:30Z"
+   }
+  ]
+ }
+]
