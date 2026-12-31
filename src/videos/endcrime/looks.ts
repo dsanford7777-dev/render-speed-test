@@ -52,6 +52,10 @@ const T: Record<string, Outfit> = {
   "folk:1": B({ jacket: "#8f7bb0", shirt: "#ffffff", tie: "#5a4a78", pants: "#4a4a58", boots: "#2a2420", hat: "hair", hairTop: 0.3, noParting: true, browY: 17, hair: "#6a4a2c", skin: "#f0d2b0" }),
   "folk:2": B({ jacket: "#9a9aa4", pants: "#5a5a66", boots: "#2a2420", hat: "hair", hairTop: 0.3, noParting: true, browY: 17, hair: "#c9a050", skin: "#e2b48c" }),
   "folk:3": B({ jacket: "#3f5a86", pants: "#2c4066", boots: "#1a1a22", buttons: "#d8dce4", tie: "#d8dce4", shirt: "#dfe6f2", belt: "#1a1a22", hat: "visor", cap: "#2c4066", band: "#d8dce4", hatLevel: true, browUnderBrim: true, skin: "#f0d2b0", hair: "#8a5a34" }),
+  // the ambulance video's crews (navy with a lime reflective band) and two more people of the city
+  "folk:4": B({ jacket: "#27406e", pants: "#1d2f52", boots: "#14141a", buttons: "#dfe6f2", collar: "#dfe6f2", sash: "#d8f04a", hat: "hair", hairTop: 0.3, noParting: true, browY: 17, hair: "#3a2a20", skin: "#a87048" }),
+  "folk:5": B({ jacket: "#27406e", pants: "#1d2f52", boots: "#14141a", buttons: "#dfe6f2", collar: "#dfe6f2", sash: "#d8f04a", hat: "hair", hairTop: 0.3, noParting: true, browY: 17, hair: "#b8763a", skin: "#f0d2b0" }),
+  "folk:6": B({ jacket: "#b8434a", pants: "#3f4a5e", boots: "#2a2420", collar: "#f4e8d8", hat: "hair", hairTop: 0.3, noParting: true, browY: 17, hair: "#d8d4cc", skin: "#c99a6c" }),
 };
 const seeds: Record<AI, number> = { claude: 951, gpt: 961, grok: 971, gemini: 981 };
 /** "claude" = the mayor; "claude:1".."claude:3" = people of the city; "claude:p1", "claude:p2" = its police */

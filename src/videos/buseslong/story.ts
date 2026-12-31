@@ -440,7 +440,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     subjects: [["Cyr", head(CO), 0.25]] }),
   // In the 1930s, he set out to learn how country children actually got to school.: Cyr by the road with a notebook,
   // watching a truck full of children go by
-  survey: (s, f) => { const tt = t(f - s.a), tx = 14 - 3.0 * tt, c = gR(4.5, 2.6), { hand, card } = holdUp(c, "paper", f, s.a - 10);
+  survey: (s, f) => { const tt = t(f - s.a), tx = 12.0 - 1.25 * tt, c = gR(4.5, 2.6), { hand, card } = holdUp(c, "paper", f, s.a - 10);
     const kid = (who: string, lx: number, k: number): Person3 => P(who, Rd(tx - lx, 1.44 + 0.015 * Math.sin(tt * 9 + k), RZ - 0.62), "smile", 1 - k, { mode: "sit", seated: true, air: true });
     return { light: "road", dof: 0.3, focus: head(c), truck: { p: gR(tx, RZ), yaw: PI }, cards: [card], people: [P("cyr", c, "smile", -1, { hw: [hand] }), kid("k1", -2.25, 0), kid("k2", -1.45, 1)],
       cam: mv(s, f, { pos: add(c, -1.6, 1.2, -6.2), look: add(c, 2.6, 1.3, 2.4), fov: 32, roll: 0.03 }, { pos: add(c, -1.2, 1.25, -5.6), look: add(c, 2.4, 1.3, 2.4), fov: 32, roll: -0.02 }),
@@ -509,7 +509,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   bulbs: (s, f) => { const d = Rm(0.95, 0, 1.4), up = smooth((f - s.a) / 12), hand = add(d, -0.46, 1.02 + 0.22 * up, -0.22);
     return { light: "office", dof: 0.3, focus: head(d), key: KEYL, bulb: { p: add(hand, 0, 0.02, -0.03), s: 1.05 }, people: [P("cyr", CO, "set", 1), P("dean", d, "grin", -1, { hw: [hand] })],
       cam: mv(s, f, { pos: Rm(2.0, 1.55, -1.5), look: Rm(0.15, 1.35, 1.7), fov: 32, roll: -0.03 }, { pos: Rm(1.6, 1.55, -1.0), look: Rm(0.15, 1.35, 1.7), fov: 32, roll: 0.02 }),
-      subjects: [["Cyr", head(CO), 0.25], ["the dean", head(d), 0.25], ["the bulb", add(hand, 0, 0.27, -0.03), 0.1]] }; },
+      subjects: [["Cyr", head(CO), 0.25], ["the dean", head(d), 0.25], ["the bulb", add(hand, 0, 0.27, -0.03), 0.16]] }; },
 
   // ================= 3 Seven days in New York =================
   // With a $5,000 Rockefeller grant...: Cyr holds up the grant letter
@@ -580,7 +580,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "college", dof: 0.8, focus: head(c), key: KEYL, closeup: true, people: [P("cyr", c, "smile", 0)], cam: close(s, f, c, -1, -1, 28), subjects: [["Cyr", head(c), 0.25]] }; },
   // By the end of the week, they had agreed...: handshakes across the room
   agree: (s, f) => { const a = Rm(-0.2, 0, 1.2), b = Rm(-1.3, 0, 1.2), mid = Rm(-0.75, 1.08, 1.05), sh = 0.03 * Math.sin(t(f - s.a) * 9);
-    return { light: "college", dof: 0.3, focus: head(L3(a, b, 0.5)), key: KEYL, people: [P("off2", a, "smile", -1, { hw: [add(mid, 0, sh, 0)] }), P("off4", b, "smile", 1, { hw: [add(mid, 0, sh, 0)] }), P("cyr", Rm(1.2, 0, 1.6), "smile", -1)],
+    return { light: "college", dof: 0.3, focus: head(L3(a, b, 0.5)), key: KEYL, people: [P("off2", a, "smile", -1, { hw: [add(mid, 0, sh, 0)] }), P("off4", b, "smile", 1, { hw: [add(mid, 0, sh, 0)] }), P("cyr", Rm(1.05, 0, 1.6), "smile", -1)],
       cam: mv(s, f, { pos: Rm(-0.4, 1.7, -2.4), look: Rm(-0.4, 1.35, 1.4), fov: 32, roll: 0.03 }, { pos: Rm(-0.6, 1.68, -1.9), look: Rm(-0.4, 1.35, 1.4), fov: 32, roll: -0.02 }),
       subjects: [["the officials", head(a), 0.25]] }; },
   // ...44 standards.: everyone at the table pleased, the camera rising
@@ -668,7 +668,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // So did every bus in America turn yellow overnight?: one yellow bus among the coloured ones on the road
   overnight: (s, f) => { const tt = t(f - s.a), gx = -10 + 5 * tt;
     return { light: "road", dof: 0, focus: Rd(gx, 1.8, RZ), shadowR: 50, buses: [bus(0, gx, "yellow"), bus(1, gx - 11.5, "purple"), bus(2, gx - 23, "red")],
-      cam: { pos: Rd(gx + 8, 2.6, -3.5), look: Rd(gx - 8, 1.6, RZ + 0.3), fov: 30, roll: -0.03 + 0.05 * smooth(tt / 1.6) }, subjects: [["the yellow bus", Rd(gx + 2.4, 2.2, RZ - 1.2), 0.3]] }; },
+      cam: { pos: Rd(gx + 8, 2.6, -3.5), look: Rd(gx - 5, 1.6, RZ + 0.3), fov: 30, roll: -0.03 + 0.05 * smooth(tt / 1.6) }, subjects: [["the yellow bus", Rd(gx + 2.4, 2.2, RZ - 1.2), 0.3]] }; },
   // Not even close.: the four coloured buses nose to camera, one yellow among them
   notclose: (s, f) => { const P4: Paint[] = ["purple", "yellow", "red", "white"], b = P4.map((p, k) => ({ k, p: gR(12 + k * 2.9, 20), yaw: PI / 2, paint: p }));
     return { light: "road", dof: 0, focus: Rd(16, 1.8, 16), shadowR: 40, buses: b,
@@ -838,7 +838,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   catskill: (s, f) => { const c = CYV;
     return { light: "road", village: true, dof: 0.3, focus: head(c), shadowR: 30, people: [P("cyrold", c, "smile", 1, { eyes: 0 })],
       cam: mv(s, f, { pos: Rd(VX - 4.05, 1.3, -9.45), look: Rd(VX + 2.47, 2.3, 2.94), fov: 30, roll: -0.025 }, { pos: Rd(VX - 3.75, 1.33, -9.0), look: Rd(VX + 2.47, 2.3, 2.94), fov: 30, roll: 0.02 }),
-      subjects: [["Cyr", head(c), 0.25], ["the hills", Rd(VX + 75, 15, 150), 20]] }; },
+      subjects: [["Cyr", head(c), 0.25], ["the hills", Rd(VX + 75, 34, 150), 20]] }; },
   // The same town that, back in the 1930s, ran purple school buses.: the purple bus again, close along its side
   purple2: (s, f) => { const u = smooth((f - s.a) / (s.b - s.a));
     return { light: "road", dof: 0, focus: Rd(SB, 2.0, DOOR_Z), buses: [bus(0, SB, "purple", PI)],

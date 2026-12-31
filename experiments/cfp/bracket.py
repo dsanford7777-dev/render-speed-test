@@ -62,6 +62,8 @@ Another, "zombies" (folder zombies-26), is a survival game: four AIs share one f
 zombies.py and README-zombies.md).
 Another, "hideout" (folder hideout-2027), is the survival tournament: each AI hides one human for seven days and hunts the other
 three, then all four agree on one plan (see hideout.py and README-hideout.md).
+Another, "house" (folder house-2027), is the $100,000 house: each AI designs a home, fixed code measures it (see house.py and README-house.md).
+Another, "grocery" (folder grocery-mv), is 30 days of food for a family of four: each AI plans, fixed code writes the receipt (see grocery.py and README-grocery.md).
 
 Another, "dream" (folder dream-2026): a college champion against the NFL's worst team of the same season, four games,
 each AI coaching each side once, on the football draft's engine and coaching code (see dream.py and README-dream.md).
@@ -166,7 +168,7 @@ SCHEMA_SEC = {"type": "object", "additionalProperties": False, "required": SCHEM
 SCHEMA_FULL = {"type": "object", "additionalProperties": False, "required": SCHEMA_NR["required"] + ["stats_effect", "history_effect", "awards_effect"],
                "properties": {**SCHEMA_NR["properties"], "stats_effect": {"type": "string"}, "history_effect": {"type": "string"}, "awards_effect": {"type": "string"}}}
 NR_FORMATS = {"cfp12nr": "prompt-norank.md", "cfp12sec": "prompt-secbias.md", "cfp12blind": "prompt-blind.md"}
-FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp12easy", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks", "cfpswapin", "cfprepicks", "dream", "bowls", "fiesta", "crossing", "mascots", "alltime", "dominant", "uniforms", "qbtiers", "greatcoach", "relegation", "takeover", "street", "zombies", "virus", "heisrob", "electric", "offer", "dreamoff", "island", "crime", "ambulance", "champs", "flips", "undefeated", "movies", "gamegrade", "hideout")
+FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp12easy", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks", "cfpswapin", "cfprepicks", "dream", "bowls", "fiesta", "crossing", "mascots", "alltime", "dominant", "uniforms", "qbtiers", "greatcoach", "relegation", "takeover", "street", "zombies", "virus", "heisrob", "electric", "offer", "dreamoff", "island", "crime", "ambulance", "champs", "flips", "undefeated", "movies", "gamegrade", "hideout", "house", "grocery", "careers")
 
 
 SCHEMA24 = {"type": "object", "additionalProperties": False,
@@ -198,7 +200,7 @@ def post(url, headers, body, timeout=600):
         return json.load(r)
 
 
-def call_anthropic(model, prompt, key, max_tokens=MAX_TOKENS, images=None):
+def call_anthropic(model, prompt, key, max_tokens=MAX_TOKENS, images=None, effort=None):
     """Returns (text, input_tokens, output_tokens, usd, raw usage). images: [(label, media type, base64, url or None)], shown after the prompt."""
     content = prompt
     if images:
@@ -206,6 +208,8 @@ def call_anthropic(model, prompt, key, max_tokens=MAX_TOKENS, images=None):
         for label, media, b64, _ in images:
             content += [{"type": "text", "text": label}, {"type": "image", "source": {"type": "base64", "media_type": media, "data": b64}}]
     body = {"model": model, "max_tokens": max_tokens, "messages": [{"role": "user", "content": content}]}
+    if effort:                                             # left out, the model uses its own default (medium for claude-haiku-5-5); thinking counts against max_tokens
+        body["output_config"] = {"effort": effort}
     last = ""
     for attempt in range(7):
         try:
@@ -604,6 +608,18 @@ def main():
         sys.path.insert(0, HERE)
         import relegation
         return relegation.run(a, sys.modules[__name__])
+    if a.format == "careers":
+        sys.path.insert(0, HERE)
+        import careers
+        return careers.run(a, sys.modules[__name__])
+    if a.format == "grocery":
+        sys.path.insert(0, HERE)
+        import grocery
+        return grocery.run(a, sys.modules[__name__])
+    if a.format == "house":
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import house
+        return house.run(a, sys.modules[__name__])
     if a.format == "hideout":
         sys.path.insert(0, HERE)
         import hideout

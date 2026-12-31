@@ -86,6 +86,21 @@ if os.path.isfile(os.path.join(folder, "zombies.json")):     # the zombie game: 
     import zombies
     zombies.write_pack(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "careers.json")):     # careers for two kids: its brief is printed by careers.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import careers
+    careers.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "grocery.json")):     # 30 days of food for a family of four: its brief is printed by grocery.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import grocery
+    grocery.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "house.json")):       # the $100,000 house: its brief is printed by house.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import house
+    house.write_pack(folder)
+    sys.exit(0)
 if os.path.isfile(os.path.join(folder, "hideout.json")):     # the survival tournament: its rules sheet is printed by hideout.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import hideout

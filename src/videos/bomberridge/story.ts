@@ -298,7 +298,7 @@ const SS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Still nothing.: the search plane drones over the ridge, and right under the camera the wreck lies in the rocks
   still: (s, f) => { const u = t(f - s.a), cp: V3 = add(TAILMID, 9 - 18 * u, 13, 19);
     return { light: "search", dof: 0, focus: L3(TAILMID, cp, 0.4), cub: { p: cp, yaw: Math.PI, bank: 0.1 }, wreck: "worn", snow: "light",
-      cam: mv(s, f, { pos: add(TAILMID, -1.5, 3.4, -9.0), look: add(TAILMID, 1.0, 5.0, 14), fov: 74, roll: -0.05 }, { pos: add(TAILMID, -1.0, 3.6, -8.4), look: add(TAILMID, 0.5, 5.4, 14), fov: 74, roll: 0.03 }),
+      cam: mv(s, f, { pos: add(TAILMID, -1.5, 3.4, -9.0), look: add(TAILMID, 1.0, 3.8, 14), fov: 74, roll: -0.05 }, { pos: add(TAILMID, -1.0, 3.6, -8.4), look: add(TAILMID, 0.5, 2.2, 14), fov: 74, roll: 0.03 }),
       subjects: [["the search plane", cp, 3], ["the tail fin", FIN, 4.5]] }; },
   // Because that bomber was painted to blend in: the drab fin against the grey granite, close
   painted: (s, f) => ({ light: "alpine", dof: 0.7, focus: FIN, wreck: "od", snow: "light",
@@ -310,7 +310,7 @@ const SS: Record<string, (s: ShotDef, f: number) => St3> = {
     subjects: [["the trees far below", Pk(-60, 8, 0), 300]] }),
   // ...under snow: winter, the pieces half buried, snow blowing
   snow: (s, f) => ({ light: "winter", dof: 0.3, focus: FIN, wreck: "od", snow: "heavy",
-    cam: mv(s, f, { pos: add(FIN, 7.5, 4.5, -13), look: add(FIN, 0.5, -0.8, 0), fov: 50, roll: 0.05 }, { pos: add(FIN, 6.2, 4.0, -11.5), look: add(FIN, 0.5, -0.8, 0), fov: 50, roll: -0.03 }),
+    cam: mv(s, f, { pos: add(FIN, 7.5, 6.5, -13), look: add(FIN, 0.5, -0.8, 0), fov: 50, roll: 0.05 }, { pos: add(FIN, 6.2, 6.0, -11.5), look: add(FIN, 0.5, -0.8, 0), fov: 50, roll: -0.03 }),
     subjects: [["the fin", FIN, 4.5]] }),
   // ...it looked just like the rocks: a slow slide across the rubble, the drab skin among the stones
   rocks: (s, f) => ({ light: "alpine", dof: 0.6, focus: add(WMID, -3, 0.5, 3), wreck: "od", snow: "light",
@@ -355,7 +355,7 @@ const SS: Record<string, (s: ShotDef, f: number) => St3> = {
     cam: kick(snap(add(FIN, 2.6, 1.4, -5.6), FIN, f, s.a, { fov: 46, roll: 0.06 }, 1.6, 6), f, W(34, "shining"), 0.8),
     subjects: [["the fin", FIN, 4.5]] }),
   // They'd found it.: the two cowboys come up over the boulders and stop, the wreck spread out in front of them
-  found: (s, f) => { const u = t(f - s.a), a = gP(WRECK_X + 8.4 - 0.15 * Math.min(u, 1), WRECK_Z - 10), b = gP(WRECK_X + 10.0 - 0.15 * Math.min(u, 1), WRECK_Z - 11.4);
+  found: (s, f) => { const u = t(f - s.a), a = gP(WRECK_X + 8.4 - 0.15 * Math.min(u, 1), WRECK_Z - 10), b = gP(WRECK_X + 9.4 - 0.15 * Math.min(u, 1), WRECK_Z - 10.4);
     return { light: "alpine", dof: 0.3, focus: L3(head(a), WMID, 0.5), wreck: "bare", glint: 0.4, glintSize: 1.6, snow: "light",
       people: [P("bader", a, "shock", -1, { facing: -1 }), P("kirk", b, "shock", -1, { facing: -1 })],
       cam: mv(s, f, { pos: add(gP(WRECK_X + 13, WRECK_Z - 19), 0, 4.4, 0), look: add(gP(WRECK_X + 3, WRECK_Z - 2), 0, -1.7, 0), fov: 50, roll: 0.04 }, { pos: add(gP(WRECK_X + 12.5, WRECK_Z - 18), 0, 4.5, 0), look: add(gP(WRECK_X + 3, WRECK_Z - 2), 0, -1.6, 0), fov: 50, roll: -0.03 }),
@@ -432,6 +432,11 @@ const R = (k: string, mod?: (st: St3, s: ShotDef, f: number) => St3) => (s: Shot
 /** pull the camera back (k > 1) along its line of sight; shift camera and target together */
 const far = (st: St3, k: number): St3 => ({ ...st, cam: { ...st.cam, pos: L3(st.cam.look, st.cam.pos, k) } });
 const shift = (st: St3, x: number, y: number, z: number): St3 => ({ ...st, cam: { ...st.cam, pos: add(st.cam.pos, x, y, z), look: add(st.cam.look, x, y, z) } });
+/** re-route a walk on the peak: the people move (dx, dz) over the ground to a strip clear of boulders, the camera, focus and
+ *  subjects come along (raised or lowered with the ground under the first walker), so the framing stays the same */
+const reroute = (st: St3, dx: number, dz: number): St3 => { const q0 = st.people![0].p, dy = gP(q0[0] + dx, q0[2] + dz)[1] - q0[1];
+  return { ...shift(st, dx, dy, dz), focus: st.focus && add(st.focus, dx, dy, dz), people: st.people!.map((q) => ({ ...q, p: gP(q.p[0] + dx, q.p[2] + dz) })),
+    subjects: st.subjects?.map(([n, at, r]) => [n, add(at, dx, dy, dz), r] as [string, V3, number]) }; };
 /** lightning: a flash at each frame in `at` (counted from the cut), dying away over 8 frames */
 const bolt = (d: number, at: number[]) => Math.max(0, ...at.map((a) => (d >= a && d < a + 8 ? 1 - (d - a) / 8 : 0)));
 const mirrorRoll = (st: St3): St3 => ({ ...st, cam: { ...st.cam, roll: -st.cam.roll } });
@@ -467,13 +472,18 @@ const LONG: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...almost 13,000 feet up in Wyoming: the ridge from the lake, the crest high above the meadow
   high: R("mountain", (st) => ({ ...st, wreck: "bare" })),
   // They had no idea the war was over.: two soldiers stop for breath and look up the slope, unaware
-  noidea: R("ride", (st) => ({ ...far(st, 0.5), cam: { ...far(st, 0.5).cam, look: add(st.cam.look, 0, -0.7, 0) }, dof: 0.6, people: (st.people ?? []).slice(0, 2).map((q, i) => ({ ...q, expr: i === 1 ? "dazed" : "neutral" })) })),
+  // (the pair walks 1.4 m further down the slope and to screen right: the captain's old line crossed two boulders)
+  noidea: R("ride", (st) => reroute({ ...far(st, 0.5), cam: { ...far(st, 0.5).cam, look: add(st.cam.look, 0, -0.7, 0) }, dof: 0.6, people: (st.people ?? []).slice(0, 2).map((q, i) => ({ ...q, expr: i === 1 ? "dazed" : "neutral" })) }, -0.8, -1.2)),
   // They were climbing to a bomber that had been missing for two years.: the tail in the rocks above them, bare metal
-  wreckup: (s, f) => ({ light: "alpine", dof: 0.3, focus: TAILMID, wreck: "bare", snow: "light",
-    cam: mv(s, f, { pos: add(TAILMID, -6, 1.5, -16), look: add(TAILMID, 0, 1.0, 0), fov: 40, roll: 0.03 }, { pos: add(TAILMID, -4.8, 1.9, -14), look: add(TAILMID, 0, 1.2, 0), fov: 40, roll: -0.02 }),
-    subjects: [["the tail", TAILMID, 4]] }),
+  // (aimed at the fin: the tail's fuselage lies half sunk in the rubble hump left of it, so from below only the fin shows)
+  wreckup: (s, f) => ({ light: "alpine", dof: 0.3, focus: FIN, wreck: "bare", snow: "light",
+    cam: mv(s, f, { pos: add(FIN, -6, 3.0, -16), look: add(FIN, 0, 1.0, 0), fov: 40, roll: 0.03 }, { pos: add(FIN, -4.8, 3.2, -14), look: add(FIN, 0, 1.2, 0), fov: 40, roll: -0.02 }),
+    subjects: [["the tail", FIN, 4]] }),
   // With ten men still on board.: back to 1943, the ten in a row under the wing
-  tenB: R("ten", (st) => { const q = far(st, 1.15); return { ...q, people: q.people!.map((p) => ({ ...p, expr: "set" as const })) }; }), // no grin over "still on board"
+  // no grin over "still on board"; all ten in one row at the same depth with 1 m gaps (as tenclose), so nobody stands behind
+  // anybody, and the camera raised 1.4 m so every head sits below the wing, the gear legs and the prop tips
+  tenB: R("ten", (st) => { const q = far(st, 1.15);
+    return { ...q, cam: { ...q.cam, pos: add(q.cam.pos, 0, 1.4, 0), look: add(q.cam.look, 0, -0.2, 0) }, people: q.people!.map((p, i) => ({ ...p, p: Fd(4.5 - i, 0.04, 4.2), expr: "set" as const })) }; }),
   // The Army had searched for it twice.: a search plane over the sagebrush hills
   week0: R("week"),
   // Planes, climbers,: one shot holds both (never a cut per comma of a list): two climbers on the crest against the sky,
@@ -801,7 +811,7 @@ const LONG: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: kick(mv(s, f, { pos: add(ENGINE, -1.0, 1.4, -4.4), look: add(ENGINE, -0.25, -0.05, 0), fov: 40, roll: 0.04 }, { pos: add(ENGINE, -0.9, 1.3, -3.9), look: add(ENGINE, -0.25, -0.05, 0), fov: 40, roll: -0.02 }), f, W(34, "shining"), 0.6),
       subjects: [["the engine", ENGINE, 1.3]] }; },
   // The 2 men climbed up: the two cowboys on foot in the boulders, climbing
-  cclimb: (s, f) => { const u = t(f - s.a), base = gP(WRECK_X + 18 - 0.6 * u, WRECK_Z - 24);
+  cclimb: (s, f) => { const u = t(f - s.a), base = gP(WRECK_X + 21.4 - 0.6 * u, WRECK_Z - 22.8); // a strip clear of boulders (the old one ran through two)
     return { light: "alpine", dof: 0.4, focus: head(base), wreck: "bare", snow: "light",
       people: [walker("bader", base[0], base[1], base[2], -0.01, 0, "stern", { side: { phase: (u * 0.7) % 1, mirror: true, stride: 0.55 } }), (() => { const q = gP(base[0] + 1.8, base[2] - 1.0); return walker("kirk", q[0], q[1], q[2], -0.01, 0, "neutral", { side: { phase: (u * 0.7 + 0.4) % 1, mirror: true, stride: 0.55 } }); })()],
       cam: mv(s, f, { pos: add(base, 5, 5.2, -10.5), look: add(base, 1, 0.6, 0), fov: 40, roll: -0.04 }, { pos: add(base, 3.8, 4.9, -9.8), look: add(base, 0.6, 0.6, 0), fov: 40, roll: 0.03 }),
@@ -809,7 +819,7 @@ const LONG: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...and they found the wreck.: they stop, the wreck spread out in front of them
   found: R("found"),
   // Then they went to the nearest Forest Service work site to report it.: the two ride into the Forest Service camp, the ranger comes out
-  report: (s, f) => { const u = t(f - s.a), x = CAMP[0] - 12 + 1.6 * u, z = CAMP[2] - 4, r = gP(CAMP[0] - 1.5, CAMP[2] - 5.0);
+  report: (s, f) => { const u = t(f - s.a), x = CAMP[0] - 10.5 + 1.6 * u, z = CAMP[2] - 3, r = gP(CAMP[0] - 1.5, CAMP[2] - 5.0);
     return { light: "alpine", dof: 0, focus: Pk(x, 2.2, z), wreck: "bare", camp: true, snow: "light",
       horses: [horse(0, x, z, 1.6, "walk", "bader", "nervous"), horse(1, x - 3.0, z + 1.2, 1.6, "walk", "kirk", "neutral")], people: [P("ranger", r, "neutral", -1)],
       cam: mv(s, f, { pos: Pk(CAMP[0] - 6, 2.6, CAMP[2] - 18), look: Pk(CAMP[0] - 5, 2.0, CAMP[2] - 3), fov: 40, roll: 0.03 }, { pos: Pk(CAMP[0] - 5, 2.6, CAMP[2] - 16.5), look: Pk(CAMP[0] - 4, 2.0, CAMP[2] - 3), fov: 40, roll: -0.02 }),
@@ -824,7 +834,7 @@ const LONG: Record<string, (s: ShotDef, f: number) => St3> = {
   // By the next day, men from the air base at Rapid City and from Air Force headquarters in Colorado were on their way.: the party riding out past the lake
   onway: R("twist"),
   // They rode horses up to Misty Moon Lake: the riders along the shore, closer, the water beside them
-  lakeride: (s, f) => { const u = t(f - s.a), x = -8 + 1.8 * u, z = LAKE.z - LAKE.rz * 1.36, mid = x - 5.4;
+  lakeride: (s, f) => { const u = t(f - s.a), x = -8 + 1.8 * u, z = LAKE.z - LAKE.rz * 1.36 + 0.8, mid = x - 5.4;
     return { light: "alpine", dof: 0, focus: Pk(mid, 1.6, z), wreck: "bare", snow: "light", shadowR: 60,
       horses: [horse(2, x, z, 1.8, "walk", "capt", "stern"), horse(3, x - 3.6, z + 0.4, 1.8, "walk", "sol1", "neutral"), horse(4, x - 7.2, z, 1.8, "walk", "sol2", "neutral"), horse(5, x - 10.8, z + 0.4, 1.8, "walk", "hiker1", "neutral")],
       cam: { pos: Pk(mid + 2.4, 5.6, z - 17), look: Pk(mid + 0.3, 1.7, z), fov: 40, roll: 0.03 - 0.05 * smooth(u / 2) },
@@ -852,10 +862,12 @@ const LONG: Record<string, (s: ShotDef, f: number) => St3> = {
     cam: mv(s, f, { pos: add(WMID, 16, 12, -24), look: add(WMID, -2, 0, 3), fov: 44, roll: 0.03 }, { pos: add(WMID, 12, 11, -21), look: add(WMID, -3, 0, 3), fov: 44, roll: -0.02 }),
     subjects: [["the wreck", WMID, 4]] }),
   // The recovery crew worked to make sure every family got something of their son back.: two soldiers kneeling by the wreck, heads bowed
-  work: (s, f) => { const a = gP(WRECK_X - 5, WRECK_Z - 7), b = gP(WRECK_X - 6.6, WRECK_Z - 7.6), m = L3(a, b, 0.5);
+  // (the captain stands 0.6 m right of his old spot, which was inside a boulder; the camera is higher and further back,
+  // looking down, so the rubble in front no longer hides the wreck and the captain stays above the captions)
+  work: (s, f) => { const a = gP(WRECK_X - 5, WRECK_Z - 7), b = gP(WRECK_X - 7.2, WRECK_Z - 7.2), m = L3(a, b, 0.5);
     return { light: "alpine", dof: 0.3, focus: L3(head(m), WMID, 0.3), wreck: "bare", snow: "light",
       people: [P("sol1", a, "stern", 0, { headTilt: 0.12 }), P("capt", b, "stern", 0, { headTilt: 0.1 })],
-      cam: mv(s, f, { pos: add(m, -2.4, 2.6, -8.6), look: L3(add(m, 0, -0.2, 0), WMID, 0.3), fov: 40, roll: 0.03 }, { pos: add(m, -2.0, 2.5, -8.0), look: L3(add(m, 0, -0.2, 0), WMID, 0.3), fov: 40, roll: -0.02 }),
+      cam: mv(s, f, { pos: add(m, -2.4, 5.6, -11.6), look: L3(add(m, 0, -1.4, 0), WMID, 0.3), fov: 44, roll: 0.03 }, { pos: add(m, -2.0, 6.0, -11.0), look: L3(add(m, 0, -1.4, 0), WMID, 0.3), fov: 44, roll: -0.02 }),
       subjects: [["the soldiers", head(a), 0.3], ["the wreck", WMID, 4]] }; },
   // And while they were up there, Japan surrendered.: the headline in the ranger's hands at the camp
   over: R("over", (st) => shift(far(st, 1.25), 0.9, 0.05, 0)),
@@ -942,7 +954,7 @@ const LONG: Record<string, (s: ShotDef, f: number) => St3> = {
     cam: mv(s, f, { pos: Rm(0.25, 1.2, 0.75), look: Rm(0.1, 0.74, -0.55), fov: 44, roll: 0.03 }, { pos: Rm(0.15, 1.12, 0.45), look: Rm(0.05, 0.74, -0.55), fov: 44, roll: -0.02 }),
     subjects: [["the panel", Rm(0, 0.72, -0.55), 0.3]] }),
   // A crew that never had enough time to train together?: the crew walking out to the plane, not quite in step
-  crew2: (s, f) => { const st = LONG.crewwalk(s, f); return { ...st, light: "dusk", cam: { ...st.cam, roll: -st.cam.roll } }; },
+  crew2: (s, f) => { const st = shift(LONG.crewwalk(s, f), 1.0, 0, 0); return { ...st, light: "dusk", cam: { ...st.cam, roll: -st.cam.roll } }; }, // 1 m to screen left: Penick whole at the start
   // Nobody knows.: the ridge, quiet, today's light
   nobody: R("mountain", (st) => ({ ...shift(st, 10, 0, 0), light: "today" })),
   // And the stories people tell, about a lone survivor, or gold on board?: the wreck at evening, nobody there
@@ -1012,7 +1024,8 @@ const LONG: Record<string, (s: ShotDef, f: number) => St3> = {
   // The same flash that brought them home.: from the meadow, the flash on the skyline
   flashT: R("flash", (st) => ({ ...st, light: "today" })),
   // So, what do you think sent them more than 100 miles off course?: at night, the bomber flying on toward the dark ridge
-  q: R("course", (st) => far(st, 1.1)),
+  // (the bomber flies at 3/4 speed: at full speed it reached the slope and flew into it on the last frames)
+  q: (s, f) => R("course", (st) => far(st, 1.1))(s, s.a + 0.75 * (f - s.a)),
   // the end card is drawn over this
   endcard: R("today"),
 };
@@ -1025,7 +1038,7 @@ LONG.thumb = () => { const p: V3 = Pk(WRECK_X - 6, crestY(WRECK_X) - 4, 150);
 /** 2: the B-17 at night, lights on, flying at the dark rock ridge ("more than 100 miles off its route") */
 LONG.thumb2 = () => heldAt("offroute", 0.5);
 /** 3: the ten men lined up in front of their B-17 at sunset ("With ten men still on board.") */
-LONG.thumb3 = () => { const st = heldAt("tenB", 0.5), c = st.cam, ppl = st.people!, z = Math.min(...ppl.map((q) => q.p[2]));
+LONG.thumb3 = () => { const k = SHOTS.find((x) => x.g === "tenB")!, st = far(wide(SS.ten(k, Math.round(k.a + 0.5 * (k.b - k.a)))), 1.15), c = st.cam, ppl = st.people!, z = Math.min(...ppl.map((q) => q.p[2]));
   // one row (nobody behind anybody), the camera brought in so the faces read small
   return { ...st, people: ppl.map((q) => ({ ...q, p: [q.p[0], q.p[1], z] as V3, expr: "neutral" as const })), cam: { ...c, pos: add(L3(c.pos, c.look, 0.4), 0, 1.4, 0) } }; };
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = LONG;

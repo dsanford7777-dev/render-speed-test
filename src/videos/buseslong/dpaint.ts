@@ -75,7 +75,7 @@ const SPOT: Record<string, [number, number]> = { mass: [1064, 288], utah: [372, 
 /** the wall board (1300 x 880):
  *  states:    the map with 48 dots, a line from each to New York
  *  standards: a bus drawn side-on with three measurements: AISLE, CEILING, DOOR
- *  law:       the federal rule as it stands: REQUIRED struck through, RECOMMENDED stamped */
+ *  law:       the federal guideline (NHTSA Guideline 17; a guideline, not a rule): REQUIRED struck through, RECOMMENDED stamped */
 export const boardTex = (kind: PageKind) => ctex("bsBoard_" + kind, 1300, 880, (g, r) => {
   oldPaper(g, r, 1300, 880);
   g.strokeStyle = "#3a2a1c"; g.lineWidth = 8; g.strokeRect(24, 24, 1252, 832);
@@ -184,7 +184,7 @@ export const boardTex = (kind: PageKind) => ctex("bsBoard_" + kind, 1300, 880, (
     return;
   }
   // law: the federal rule
-  fitText(g, "FEDERAL RULE", 650, 104, 76, 1100, INK);
+  fitText(g, "FEDERAL GUIDELINE", 650, 104, 76, 1100, INK);
   fitText(g, "SCHOOL BUS YELLOW", 650, 250, 80, 1100, INK, undefined, "400");
   g.fillStyle = INK; g.fillRect(250, 300, 800, 5);
   fitText(g, "REQUIRED", 650, 430, 130, 1000, INK); g.strokeStyle = RED; g.lineWidth = 22; g.beginPath(); g.moveTo(330, 470); g.lineTo(970, 395); g.stroke();

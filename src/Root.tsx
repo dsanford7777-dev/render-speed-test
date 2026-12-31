@@ -107,6 +107,9 @@ import { Hideout, HIDEOUT_FRAMES } from "./videos/hideout/Hideout";
 import { HideoutLooks, HO_SHEET_FRAMES } from "./videos/hideout/Sheet";
 import { Movies, MOVIES_FRAMES } from "./videos/movies/Movies";
 import { MoviesLooks, MV_SHEET_FRAMES } from "./videos/movies/Sheet";
+import { Ambulance, AMB_FRAMES } from "./videos/ambulance/Ambulance";
+import { Grocery, GROCERY_FRAMES } from "./videos/grocery/Grocery";
+import { AmbulanceLooks, AMB_SHEET_FRAMES } from "./videos/ambulance/Sheet";
 import { BracketLong, BRACKETLONG_FRAMES } from "./videos/bracketlong/BracketLong";
 import { EasyWins, EASYWINS_FRAMES } from "./videos/easywins/EasyWins";
 import { UscIn, USCIN_FRAMES } from "./videos/uscin/UscIn";
@@ -300,6 +303,9 @@ const HideoutPadded = padded(Hideout);
 const HideoutLooksPadded = padded(HideoutLooks);
 const MoviesPadded = padded(Movies);
 const MoviesLooksPadded = padded(MoviesLooks);
+const AmbulancePadded = padded(Ambulance);
+const GroceryPadded = padded(Grocery);
+const AmbulanceLooksPadded = padded(AmbulanceLooks);
 const EasyWinsPadded = padded(EasyWins);
 const UscInPadded = padded(UscIn);
 const BamaInPadded = padded(BamaIn);
@@ -587,6 +593,11 @@ export const Root: React.FC = () => (<>
   <Composition id="Movies" component={Movies} durationInFrames={MOVIES_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="MoviesPadded" component={MoviesPadded} durationInFrames={MOVIES_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="MoviesLooksPadded" component={MoviesLooksPadded} durationInFrames={MV_SHEET_FRAMES + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="Ambulance" component={Ambulance} durationInFrames={AMB_FRAMES} fps={30} width={1920} height={1080} />
+  <Composition id="AmbulancePadded" component={AmbulancePadded} durationInFrames={AMB_FRAMES + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="Grocery" component={Grocery} durationInFrames={GROCERY_FRAMES} fps={30} width={1920} height={1080} />
+  <Composition id="GroceryPadded" component={GroceryPadded} durationInFrames={GROCERY_FRAMES + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="AmbulanceLooksPadded" component={AmbulanceLooksPadded} durationInFrames={AMB_SHEET_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="BracketLong" component={BracketLong} durationInFrames={BRACKETLONG_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="BracketLongPadded" component={BracketLongPadded} durationInFrames={BRACKETLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="EasyWins" component={EasyWins} durationInFrames={EASYWINS_FRAMES} fps={30} width={1080} height={1920} />
