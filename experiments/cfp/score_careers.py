@@ -20,8 +20,9 @@ if missing: print("NO TASK RATING FOR", missing)
 for x in plans.values():
     for p in x.values(): p["facts"]["ai_share"] = ai.get(p["occ"], 0)
 S = C.score(M, F, plans)
-kept, dropped = {k: collections.Counter() for k in C.KIDS}, 0
+kept, dropped, blank = {k: collections.Counter() for k in C.KIDS}, 0, 0
 for v in votes:
+    if not v["answer"]: blank += 1; continue                            # no usable vote after three asks: left out, never asked again
     a = v["letters"][v["answer"]["take"]]
     if a == v["who"]: dropped += 1
     else: kept[v["kid"]][a] += 1
@@ -31,5 +32,5 @@ if __name__ == "__main__":
         s = S[n]; print(f"\n{n}: total {s['total']} (money {s['money']}, outlook {s['outlook']}) family ${s['family']:,} | bad luck {s['total_bad']}, ${s['family_bad']:,}")
         for k in C.KIDS: print(f"  {k}: {keys[n][k]} (chose {fin[n][k]['choice']}) net ${s[k]['net']:,} bad ${s[k]['net_bad']:,} unused help {s[k]['unused']} {s[k]['outlook']} guess {fin[n]['guess_' + k.lower()]:,.0f}")
     print("\nswapped by rule:", swapped, "\nAI share by job:", {o: {**{w: round(x) for w, x in share[o].items()}, "mean": round(ai[o], 1)} for o in share})
-    print("votes:", {k: dict(v) for k, v in kept.items()}, "own votes dropped", dropped); print("Maya's path passes Luke's in year:", cross)
-    json.dump({"score": S, "final_paths": keys, "swapped": swapped, "ai_share": share, "votes": kept, "own_votes_dropped": dropped, "passes_in_year": cross}, open(os.path.join(OUT, "score.json"), "w"), indent=1)
+    print("votes:", {k: dict(v) for k, v in kept.items()}, "own votes dropped", dropped, "no usable vote", blank); print("Maya's path passes Luke's in year:", cross)
+    json.dump({"score": S, "final_paths": keys, "swapped": swapped, "ai_share": share, "votes": kept, "own_votes_dropped": dropped, "no_usable_vote": blank, "passes_in_year": cross}, open(os.path.join(OUT, "score.json"), "w"), indent=1)

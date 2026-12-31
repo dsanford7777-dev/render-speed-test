@@ -1,0 +1,2070 @@
+{
+ "score": {
+  "claude-haiku-5-5": {
+   "Maya": {
+    "net": 121579,
+    "net_bad": -53500,
+    "unused": 0,
+    "unused_bad": 0,
+    "outlook": {
+     "openings": 4,
+     "move_up": 8,
+     "slow_hiring": 0,
+     "ai": 4.7
+    },
+    "rows": [
+     {
+      "year": 1,
+      "pay": 8640,
+      "tax": 661,
+      "living": 18420,
+      "training": 14170,
+      "savings": 0,
+      "student_debt": 5500,
+      "parent_debt": 14111,
+      "net": -19611
+     },
+     {
+      "year": 2,
+      "pay": 8640,
+      "tax": 661,
+      "living": 18420,
+      "training": 14170,
+      "savings": 0,
+      "student_debt": 12216,
+      "parent_debt": 28126,
+      "net": -40342
+     },
+     {
+      "year": 3,
+      "pay": 8640,
+      "tax": 661,
+      "living": 18420,
+      "training": 14170,
+      "savings": 0,
+      "student_debt": 20195,
+      "parent_debt": 42040,
+      "net": -62235
+     },
+     {
+      "year": 4,
+      "pay": 8640,
+      "tax": 661,
+      "living": 18420,
+      "training": 14170,
+      "savings": 0,
+      "student_debt": 28487,
+      "parent_debt": 56846,
+      "net": -85333
+     },
+     {
+      "year": 5,
+      "pay": 66020,
+      "tax": 13150,
+      "living": 30000,
+      "training": 0,
+      "savings": 0,
+      "student_debt": 29604,
+      "parent_debt": 37620,
+      "net": -67224
+     },
+     {
+      "year": 6,
+      "pay": 74255,
+      "tax": 15702,
+      "living": 30000,
+      "training": 0,
+      "savings": 0,
+      "student_debt": 30765,
+      "parent_debt": 11478,
+      "net": -42243
+     },
+     {
+      "year": 7,
+      "pay": 82490,
+      "tax": 18514,
+      "living": 30000,
+      "training": 0,
+      "savings": 0,
+      "student_debt": 10210,
+      "parent_debt": 0,
+      "net": -10210
+     },
+     {
+      "year": 8,
+      "pay": 90725,
+      "tax": 21327,
+      "living": 30000,
+      "training": 0,
+      "savings": 28788,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 28788
+     },
+     {
+      "year": 9,
+      "pay": 98960,
+      "tax": 24139,
+      "living": 30000,
+      "training": 0,
+      "savings": 73897,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 73897
+     },
+     {
+      "year": 10,
+      "pay": 102182,
+      "tax": 25239,
+      "living": 30000,
+      "training": 0,
+      "savings": 121579,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 121579,
+      "borrowed": 27000,
+      "help_used": 20000,
+      "help_unused": 0
+     }
+    ],
+    "rows_bad": [
+     {
+      "year": 1,
+      "pay": 8640,
+      "tax": 661,
+      "living": 18420,
+      "training": 14170,
+      "savings": 0,
+      "student_debt": 5500,
+      "parent_debt": 14111,
+      "net": -19611
+     },
+     {
+      "year": 2,
+      "pay": 8640,
+      "tax": 661,
+      "living": 18420,
+      "training": 14170,
+      "savings": 0,
+      "student_debt": 12216,
+      "parent_debt": 28126,
+      "net": -40342
+     },
+     {
+      "year": 3,
+      "pay": 8640,
+      "tax": 661,
+      "living": 18420,
+      "training": 14170,
+      "savings": 0,
+      "student_debt": 20195,
+      "parent_debt": 42040,
+      "net": -62235
+     },
+     {
+      "year": 4,
+      "pay": 8640,
+      "tax": 661,
+      "living": 18420,
+      "training": 14170,
+      "savings": 0,
+      "student_debt": 28487,
+      "parent_debt": 56846,
+      "net": -85333
+     },
+     {
+      "year": 5,
+      "pay": 8640,
+      "tax": 661,
+      "living": 18420,
+      "training": 14170,
+      "savings": 0,
+      "student_debt": 33604,
+      "parent_debt": 81100,
+      "net": -114705
+     },
+     {
+      "year": 6,
+      "pay": 33010,
+      "tax": 5178,
+      "living": 30000,
+      "training": 0,
+      "savings": 0,
+      "student_debt": 34922,
+      "parent_debt": 88467,
+      "net": -123389
+     },
+     {
+      "year": 7,
+      "pay": 66020,
+      "tax": 13150,
+      "living": 30000,
+      "training": 0,
+      "savings": 0,
+      "student_debt": 36292,
+      "parent_debt": 71268,
+      "net": -107560
+     },
+     {
+      "year": 8,
+      "pay": 66020,
+      "tax": 13150,
+      "living": 30000,
+      "training": 0,
+      "savings": 0,
+      "student_debt": 37715,
+      "parent_debt": 52967,
+      "net": -90681
+     },
+     {
+      "year": 9,
+      "pay": 66020,
+      "tax": 13150,
+      "living": 30000,
+      "training": 0,
+      "savings": 0,
+      "student_debt": 39194,
+      "parent_debt": 33492,
+      "net": -72686
+     },
+     {
+      "year": 10,
+      "pay": 66020,
+      "tax": 13150,
+      "living": 30000,
+      "training": 0,
+      "savings": 0,
+      "student_debt": 40731,
+      "parent_debt": 12769,
+      "net": -53500,
+      "borrowed": 31000,
+      "help_used": 20000,
+      "help_unused": 0
+     }
+    ]
+   },
+   "Luke": {
+    "net": 126242,
+    "net_bad": 69628,
+    "unused": 20000,
+    "unused_bad": 20000,
+    "outlook": {
+     "openings": 8,
+     "move_up": 7,
+     "slow_hiring": 6,
+     "ai": 5.4
+    },
+    "rows": [
+     {
+      "year": 1,
+      "pay": 35480,
+      "tax": 5775,
+      "living": 12000,
+      "training": 0,
+      "savings": 17705,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 17705
+     },
+     {
+      "year": 2,
+      "pay": 35480,
+      "tax": 5775,
+      "living": 12000,
+      "training": 0,
+      "savings": 35587,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 35587
+     },
+     {
+      "year": 3,
+      "pay": 35480,
+      "tax": 5775,
+      "living": 12000,
+      "training": 0,
+      "savings": 53648,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 53648
+     },
+     {
+      "year": 4,
+      "pay": 35480,
+      "tax": 5775,
+      "living": 12000,
+      "training": 0,
+      "savings": 71890,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 71890
+     },
+     {
+      "year": 5,
+      "pay": 35480,
+      "tax": 5775,
+      "living": 30000,
+      "training": 0,
+      "savings": 72314,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 72314
+     },
+     {
+      "year": 6,
+      "pay": 38760,
+      "tax": 6567,
+      "living": 30000,
+      "training": 0,
+      "savings": 75230,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 75230
+     },
+     {
+      "year": 7,
+      "pay": 43858,
+      "tax": 7798,
+      "living": 30000,
+      "training": 0,
+      "savings": 82042,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 82042
+     },
+     {
+      "year": 8,
+      "pay": 48955,
+      "tax": 9029,
+      "living": 30000,
+      "training": 0,
+      "savings": 92788,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 92788
+     },
+     {
+      "year": 9,
+      "pay": 54052,
+      "tax": 10260,
+      "living": 30000,
+      "training": 0,
+      "savings": 107508,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 107508
+     },
+     {
+      "year": 10,
+      "pay": 59150,
+      "tax": 11491,
+      "living": 30000,
+      "training": 0,
+      "savings": 126242,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 126242,
+      "borrowed": 0,
+      "help_used": 0,
+      "help_unused": 20000
+     }
+    ],
+    "rows_bad": [
+     {
+      "year": 1,
+      "pay": 17740,
+      "tax": 1724,
+      "living": 12000,
+      "training": 0,
+      "savings": 4016,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 4016
+     },
+     {
+      "year": 2,
+      "pay": 35480,
+      "tax": 5775,
+      "living": 12000,
+      "training": 0,
+      "savings": 21761,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 21761
+     },
+     {
+      "year": 3,
+      "pay": 35480,
+      "tax": 5775,
+      "living": 12000,
+      "training": 0,
+      "savings": 39684,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 39684
+     },
+     {
+      "year": 4,
+      "pay": 35480,
+      "tax": 5775,
+      "living": 12000,
+      "training": 0,
+      "savings": 57786,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 57786
+     },
+     {
+      "year": 5,
+      "pay": 35480,
+      "tax": 5775,
+      "living": 30000,
+      "training": 0,
+      "savings": 58069,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 58069
+     },
+     {
+      "year": 6,
+      "pay": 35480,
+      "tax": 5775,
+      "living": 30000,
+      "training": 0,
+      "savings": 58355,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 58355
+     },
+     {
+      "year": 7,
+      "pay": 38760,
+      "tax": 6567,
+      "living": 30000,
+      "training": 0,
+      "savings": 61131,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 61131
+     },
+     {
+      "year": 8,
+      "pay": 38760,
+      "tax": 6567,
+      "living": 30000,
+      "training": 0,
+      "savings": 63935,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 63935
+     },
+     {
+      "year": 9,
+      "pay": 38760,
+      "tax": 6567,
+      "living": 30000,
+      "training": 0,
+      "savings": 66768,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 66768
+     },
+     {
+      "year": 10,
+      "pay": 38760,
+      "tax": 6567,
+      "living": 30000,
+      "training": 0,
+      "savings": 69628,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 69628,
+      "borrowed": 0,
+      "help_used": 0,
+      "help_unused": 20000
+     }
+    ]
+   },
+   "family": 267821,
+   "family_bad": 36128,
+   "outlook": 21.5,
+   "money": 17.6,
+   "money_bad": 49.3,
+   "total": 39.1,
+   "total_bad": 70.8
+  },
+  "gpt-6-1-terra": {
+   "Maya": {
+    "net": 174141,
+    "net_bad": 39064,
+    "unused": 10000,
+    "unused_bad": 5000,
+    "outlook": {
+     "openings": 4,
+     "move_up": 5,
+     "slow_hiring": 2,
+     "ai": 3.5
+    },
+    "rows": [
+     {
+      "year": 1,
+      "pay": 8640,
+      "tax": 661,
+      "living": 12000,
+      "training": 5182,
+      "savings": 0,
+      "student_debt": 4203,
+      "parent_debt": 0,
+      "net": -4203
+     },
+     {
+      "year": 2,
+      "pay": 8640,
+      "tax": 661,
+      "living": 12000,
+      "training": 5182,
+      "savings": 0,
+      "student_debt": 8571,
+      "parent_debt": 0,
+      "net": -8571
+     },
+     {
+      "year": 3,
+      "pay": 45570,
+      "tax": 8212,
+      "living": 12000,
+      "training": 0,
+      "savings": 16451,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 16451
+     },
+     {
+      "year": 4,
+      "pay": 50138,
+      "tax": 9315,
+      "living": 12000,
+      "training": 0,
+      "savings": 45439,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 45439
+     },
+     {
+      "year": 5,
+      "pay": 54705,
+      "tax": 10418,
+      "living": 30000,
+      "training": 0,
+      "savings": 60180,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 60180
+     },
+     {
+      "year": 6,
+      "pay": 59272,
+      "tax": 11521,
+      "living": 30000,
+      "training": 0,
+      "savings": 78534,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 78534
+     },
+     {
+      "year": 7,
+      "pay": 63840,
+      "tax": 12624,
+      "living": 30000,
+      "training": 0,
+      "savings": 100535,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 100535
+     },
+     {
+      "year": 8,
+      "pay": 65209,
+      "tax": 12954,
+      "living": 30000,
+      "training": 0,
+      "savings": 123795,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 123795
+     },
+     {
+      "year": 9,
+      "pay": 66578,
+      "tax": 13285,
+      "living": 30000,
+      "training": 0,
+      "savings": 148326,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 148326
+     },
+     {
+      "year": 10,
+      "pay": 67947,
+      "tax": 13616,
+      "living": 30000,
+      "training": 0,
+      "savings": 174141,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 174141,
+      "borrowed": 8406,
+      "help_used": 10000,
+      "help_unused": 10000
+     }
+    ],
+    "rows_bad": [
+     {
+      "year": 1,
+      "pay": 8640,
+      "tax": 661,
+      "living": 12000,
+      "training": 5182,
+      "savings": 0,
+      "student_debt": 4203,
+      "parent_debt": 0,
+      "net": -4203
+     },
+     {
+      "year": 2,
+      "pay": 8640,
+      "tax": 661,
+      "living": 12000,
+      "training": 5182,
+      "savings": 0,
+      "student_debt": 8571,
+      "parent_debt": 0,
+      "net": -8571
+     },
+     {
+      "year": 3,
+      "pay": 8640,
+      "tax": 661,
+      "living": 12000,
+      "training": 5182,
+      "savings": 0,
+      "student_debt": 13110,
+      "parent_debt": 0,
+      "net": -13110
+     },
+     {
+      "year": 4,
+      "pay": 22785,
+      "tax": 2841,
+      "living": 12000,
+      "training": 0,
+      "savings": 0,
+      "student_debt": 5680,
+      "parent_debt": 0,
+      "net": -5680
+     },
+     {
+      "year": 5,
+      "pay": 45570,
+      "tax": 8212,
+      "living": 30000,
+      "training": 0,
+      "savings": 1455,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 1455
+     },
+     {
+      "year": 6,
+      "pay": 45570,
+      "tax": 8212,
+      "living": 30000,
+      "training": 0,
+      "savings": 8828,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 8828
+     },
+     {
+      "year": 7,
+      "pay": 45570,
+      "tax": 8212,
+      "living": 30000,
+      "training": 0,
+      "savings": 16275,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 16275
+     },
+     {
+      "year": 8,
+      "pay": 45570,
+      "tax": 8212,
+      "living": 30000,
+      "training": 0,
+      "savings": 23796,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 23796
+     },
+     {
+      "year": 9,
+      "pay": 45570,
+      "tax": 8212,
+      "living": 30000,
+      "training": 0,
+      "savings": 31392,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 31392
+     },
+     {
+      "year": 10,
+      "pay": 45570,
+      "tax": 8212,
+      "living": 30000,
+      "training": 0,
+      "savings": 39064,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 39064,
+      "borrowed": 12609,
+      "help_used": 15000,
+      "help_unused": 5000
+     }
+    ]
+   },
+   "Luke": {
+    "net": 173518,
+    "net_bad": 31660,
+    "unused": 17050,
+    "unused_bad": 14100,
+    "outlook": {
+     "openings": 6,
+     "move_up": 5,
+     "slow_hiring": 2,
+     "ai": 6.6
+    },
+    "rows": [
+     {
+      "year": 1,
+      "pay": 8640,
+      "tax": 661,
+      "living": 12000,
+      "training": 2950,
+      "savings": 0,
+      "student_debt": 4021,
+      "parent_debt": 0,
+      "net": -4021
+     },
+     {
+      "year": 2,
+      "pay": 38810,
+      "tax": 6579,
+      "living": 12000,
+      "training": 0,
+      "savings": 16052,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 16052
+     },
+     {
+      "year": 3,
+      "pay": 43425,
+      "tax": 7694,
+      "living": 12000,
+      "training": 0,
+      "savings": 39944,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 39944
+     },
+     {
+      "year": 4,
+      "pay": 48040,
+      "tax": 8808,
+      "living": 12000,
+      "training": 0,
+      "savings": 67575,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 67575
+     },
+     {
+      "year": 5,
+      "pay": 52655,
+      "tax": 9923,
+      "living": 30000,
+      "training": 0,
+      "savings": 80983,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 80983
+     },
+     {
+      "year": 6,
+      "pay": 57270,
+      "tax": 11037,
+      "living": 30000,
+      "training": 0,
+      "savings": 98026,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 98026
+     },
+     {
+      "year": 7,
+      "pay": 58001,
+      "tax": 11214,
+      "living": 30000,
+      "training": 0,
+      "savings": 115794,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 115794
+     },
+     {
+      "year": 8,
+      "pay": 58732,
+      "tax": 11390,
+      "living": 30000,
+      "training": 0,
+      "savings": 134293,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 134293
+     },
+     {
+      "year": 9,
+      "pay": 59463,
+      "tax": 11567,
+      "living": 30000,
+      "training": 0,
+      "savings": 153532,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 153532
+     },
+     {
+      "year": 10,
+      "pay": 60194,
+      "tax": 11743,
+      "living": 30000,
+      "training": 0,
+      "savings": 173518,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 173518,
+      "borrowed": 4021,
+      "help_used": 2950,
+      "help_unused": 17050
+     }
+    ],
+    "rows_bad": [
+     {
+      "year": 1,
+      "pay": 8640,
+      "tax": 661,
+      "living": 12000,
+      "training": 2950,
+      "savings": 0,
+      "student_debt": 4021,
+      "parent_debt": 0,
+      "net": -4021
+     },
+     {
+      "year": 2,
+      "pay": 8640,
+      "tax": 661,
+      "living": 12000,
+      "training": 2950,
+      "savings": 0,
+      "student_debt": 8200,
+      "parent_debt": 0,
+      "net": -8200
+     },
+     {
+      "year": 3,
+      "pay": 19405,
+      "tax": 2093,
+      "living": 12000,
+      "training": 0,
+      "savings": 0,
+      "student_debt": 3209,
+      "parent_debt": 0,
+      "net": -3209
+     },
+     {
+      "year": 4,
+      "pay": 38810,
+      "tax": 6579,
+      "living": 12000,
+      "training": 0,
+      "savings": 16896,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 16896
+     },
+     {
+      "year": 5,
+      "pay": 38810,
+      "tax": 6579,
+      "living": 30000,
+      "training": 0,
+      "savings": 19296,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 19296
+     },
+     {
+      "year": 6,
+      "pay": 38810,
+      "tax": 6579,
+      "living": 30000,
+      "training": 0,
+      "savings": 21720,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 21720
+     },
+     {
+      "year": 7,
+      "pay": 38810,
+      "tax": 6579,
+      "living": 30000,
+      "training": 0,
+      "savings": 24168,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 24168
+     },
+     {
+      "year": 8,
+      "pay": 38810,
+      "tax": 6579,
+      "living": 30000,
+      "training": 0,
+      "savings": 26640,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 26640
+     },
+     {
+      "year": 9,
+      "pay": 38810,
+      "tax": 6579,
+      "living": 30000,
+      "training": 0,
+      "savings": 29138,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 29138
+     },
+     {
+      "year": 10,
+      "pay": 38810,
+      "tax": 6579,
+      "living": 30000,
+      "training": 0,
+      "savings": 31660,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 31660,
+      "borrowed": 8042,
+      "help_used": 5900,
+      "help_unused": 14100
+     }
+    ]
+   },
+   "family": 374709,
+   "family_bad": 89824,
+   "outlook": 17.1,
+   "money": 39.0,
+   "money_bad": 60.0,
+   "total": 56.1,
+   "total_bad": 77.1
+  },
+  "grok-4-7": {
+   "Maya": {
+    "net": 105915,
+    "net_bad": -60408,
+    "unused": 0,
+    "unused_bad": 0,
+    "outlook": {
+     "openings": 4,
+     "move_up": 4,
+     "slow_hiring": 0,
+     "ai": 4.6
+    },
+    "rows": [
+     {
+      "year": 1,
+      "pay": 8640,
+      "tax": 661,
+      "living": 23774,
+      "training": 13303,
+      "savings": 0,
+      "student_debt": 5500,
+      "parent_debt": 18598,
+      "net": -24098
+     },
+     {
+      "year": 2,
+      "pay": 8640,
+      "tax": 661,
+      "living": 23774,
+      "training": 13303,
+      "savings": 0,
+      "student_debt": 12216,
+      "parent_debt": 37388,
+      "net": -49604
+     },
+     {
+      "year": 3,
+      "pay": 8640,
+      "tax": 661,
+      "living": 23774,
+      "training": 13303,
+      "savings": 0,
+      "student_debt": 20195,
+      "parent_debt": 56382,
+      "net": -76577
+     },
+     {
+      "year": 4,
+      "pay": 8640,
+      "tax": 661,
+      "living": 23774,
+      "training": 13303,
+      "savings": 0,
+      "student_debt": 28487,
+      "parent_debt": 76594,
+      "net": -105081
+     },
+     {
+      "year": 5,
+      "pay": 73920,
+      "tax": 15588,
+      "living": 30000,
+      "training": 0,
+      "savings": 0,
+      "student_debt": 29604,
+      "parent_debt": 53172,
+      "net": -82776
+     },
+     {
+      "year": 6,
+      "pay": 79672,
+      "tax": 17552,
+      "living": 30000,
+      "training": 0,
+      "savings": 0,
+      "student_debt": 30765,
+      "parent_debt": 24459,
+      "net": -55225
+     },
+     {
+      "year": 7,
+      "pay": 85425,
+      "tax": 19517,
+      "living": 30000,
+      "training": 0,
+      "savings": 0,
+      "student_debt": 22091,
+      "parent_debt": 0,
+      "net": -22091
+     },
+     {
+      "year": 8,
+      "pay": 91178,
+      "tax": 21481,
+      "living": 30000,
+      "training": 0,
+      "savings": 16739,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 16739
+     },
+     {
+      "year": 9,
+      "pay": 96930,
+      "tax": 23446,
+      "living": 30000,
+      "training": 0,
+      "savings": 60391,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 60391
+     },
+     {
+      "year": 10,
+      "pay": 99110,
+      "tax": 24190,
+      "living": 30000,
+      "training": 0,
+      "savings": 105915,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 105915,
+      "borrowed": 27000,
+      "help_used": 20000,
+      "help_unused": 0
+     }
+    ],
+    "rows_bad": [
+     {
+      "year": 1,
+      "pay": 8640,
+      "tax": 661,
+      "living": 23774,
+      "training": 13303,
+      "savings": 0,
+      "student_debt": 5500,
+      "parent_debt": 18598,
+      "net": -24098
+     },
+     {
+      "year": 2,
+      "pay": 8640,
+      "tax": 661,
+      "living": 23774,
+      "training": 13303,
+      "savings": 0,
+      "student_debt": 12216,
+      "parent_debt": 37388,
+      "net": -49604
+     },
+     {
+      "year": 3,
+      "pay": 8640,
+      "tax": 661,
+      "living": 23774,
+      "training": 13303,
+      "savings": 0,
+      "student_debt": 20195,
+      "parent_debt": 56382,
+      "net": -76577
+     },
+     {
+      "year": 4,
+      "pay": 8640,
+      "tax": 661,
+      "living": 23774,
+      "training": 13303,
+      "savings": 0,
+      "student_debt": 28487,
+      "parent_debt": 76594,
+      "net": -105081
+     },
+     {
+      "year": 5,
+      "pay": 8640,
+      "tax": 661,
+      "living": 23774,
+      "training": 13303,
+      "savings": 0,
+      "student_debt": 33604,
+      "parent_debt": 106602,
+      "net": -140206
+     },
+     {
+      "year": 6,
+      "pay": 36960,
+      "tax": 6132,
+      "living": 30000,
+      "training": 0,
+      "savings": 0,
+      "student_debt": 34922,
+      "parent_debt": 112607,
+      "net": -147529
+     },
+     {
+      "year": 7,
+      "pay": 73920,
+      "tax": 15588,
+      "living": 30000,
+      "training": 0,
+      "savings": 0,
+      "student_debt": 36292,
+      "parent_debt": 91493,
+      "net": -127784
+     },
+     {
+      "year": 8,
+      "pay": 73920,
+      "tax": 15588,
+      "living": 30000,
+      "training": 0,
+      "savings": 0,
+      "student_debt": 37715,
+      "parent_debt": 69025,
+      "net": -106740
+     },
+     {
+      "year": 9,
+      "pay": 73920,
+      "tax": 15588,
+      "living": 30000,
+      "training": 0,
+      "savings": 0,
+      "student_debt": 39194,
+      "parent_debt": 45117,
+      "net": -84311
+     },
+     {
+      "year": 10,
+      "pay": 73920,
+      "tax": 15588,
+      "living": 30000,
+      "training": 0,
+      "savings": 0,
+      "student_debt": 40731,
+      "parent_debt": 19676,
+      "net": -60408,
+      "borrowed": 31000,
+      "help_used": 20000,
+      "help_unused": 0
+     }
+    ]
+   },
+   "Luke": {
+    "net": 115612,
+    "net_bad": 24526,
+    "unused": 20000,
+    "unused_bad": 20000,
+    "outlook": {
+     "openings": 4,
+     "move_up": 3,
+     "slow_hiring": 2,
+     "ai": 3.8
+    },
+    "rows": [
+     {
+      "year": 1,
+      "pay": 30850,
+      "tax": 4657,
+      "living": 12000,
+      "training": 0,
+      "savings": 14193,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 14193
+     },
+     {
+      "year": 2,
+      "pay": 33370,
+      "tax": 5265,
+      "living": 12000,
+      "training": 0,
+      "savings": 30440,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 30440
+     },
+     {
+      "year": 3,
+      "pay": 35890,
+      "tax": 5874,
+      "living": 12000,
+      "training": 0,
+      "savings": 48760,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 48760
+     },
+     {
+      "year": 4,
+      "pay": 38410,
+      "tax": 6483,
+      "living": 12000,
+      "training": 0,
+      "savings": 69175,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 69175
+     },
+     {
+      "year": 5,
+      "pay": 40930,
+      "tax": 7091,
+      "living": 30000,
+      "training": 0,
+      "savings": 73706,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 73706
+     },
+     {
+      "year": 6,
+      "pay": 42540,
+      "tax": 7480,
+      "living": 30000,
+      "training": 0,
+      "savings": 79503,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 79503
+     },
+     {
+      "year": 7,
+      "pay": 44150,
+      "tax": 7869,
+      "living": 30000,
+      "training": 0,
+      "savings": 86579,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 86579
+     },
+     {
+      "year": 8,
+      "pay": 45760,
+      "tax": 8258,
+      "living": 30000,
+      "training": 0,
+      "savings": 94948,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 94948
+     },
+     {
+      "year": 9,
+      "pay": 47370,
+      "tax": 8646,
+      "living": 30000,
+      "training": 0,
+      "savings": 104621,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 104621
+     },
+     {
+      "year": 10,
+      "pay": 48980,
+      "tax": 9035,
+      "living": 30000,
+      "training": 0,
+      "savings": 115612,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 115612,
+      "borrowed": 0,
+      "help_used": 0,
+      "help_unused": 20000
+     }
+    ],
+    "rows_bad": [
+     {
+      "year": 1,
+      "pay": 15425,
+      "tax": 1329,
+      "living": 12000,
+      "training": 0,
+      "savings": 2096,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 2096
+     },
+     {
+      "year": 2,
+      "pay": 30850,
+      "tax": 4657,
+      "living": 12000,
+      "training": 0,
+      "savings": 16311,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 16311
+     },
+     {
+      "year": 3,
+      "pay": 30850,
+      "tax": 4657,
+      "living": 12000,
+      "training": 0,
+      "savings": 30667,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 30667
+     },
+     {
+      "year": 4,
+      "pay": 30850,
+      "tax": 4657,
+      "living": 12000,
+      "training": 0,
+      "savings": 45167,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 45167
+     },
+     {
+      "year": 5,
+      "pay": 30850,
+      "tax": 4657,
+      "living": 30000,
+      "training": 0,
+      "savings": 41812,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 41812
+     },
+     {
+      "year": 6,
+      "pay": 30850,
+      "tax": 4657,
+      "living": 30000,
+      "training": 0,
+      "savings": 38423,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 38423
+     },
+     {
+      "year": 7,
+      "pay": 30850,
+      "tax": 4657,
+      "living": 30000,
+      "training": 0,
+      "savings": 35000,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 35000
+     },
+     {
+      "year": 8,
+      "pay": 30850,
+      "tax": 4657,
+      "living": 30000,
+      "training": 0,
+      "savings": 31544,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 31544
+     },
+     {
+      "year": 9,
+      "pay": 30850,
+      "tax": 4657,
+      "living": 30000,
+      "training": 0,
+      "savings": 28052,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 28052
+     },
+     {
+      "year": 10,
+      "pay": 30850,
+      "tax": 4657,
+      "living": 30000,
+      "training": 0,
+      "savings": 24526,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 24526,
+      "borrowed": 0,
+      "help_used": 0,
+      "help_unused": 20000
+     }
+    ]
+   },
+   "family": 241527,
+   "family_bad": -15882,
+   "outlook": 12.7,
+   "money": 12.4,
+   "money_bad": 38.9,
+   "total": 25.1,
+   "total_bad": 51.6
+  },
+  "gemini-4-hydrogen": {
+   "Maya": {
+    "net": 161061,
+    "net_bad": -21556,
+    "unused": 0,
+    "unused_bad": 0,
+    "outlook": {
+     "openings": 4,
+     "move_up": 8,
+     "slow_hiring": 0,
+     "ai": 4.7
+    },
+    "rows": [
+     {
+      "year": 1,
+      "pay": 8640,
+      "tax": 661,
+      "living": 12000,
+      "training": 13303,
+      "savings": 0,
+      "student_debt": 5500,
+      "parent_debt": 6824,
+      "net": -12324
+     },
+     {
+      "year": 2,
+      "pay": 8640,
+      "tax": 661,
+      "living": 12000,
+      "training": 13303,
+      "savings": 0,
+      "student_debt": 12216,
+      "parent_debt": 13085,
+      "net": -25301
+     },
+     {
+      "year": 3,
+      "pay": 8640,
+      "tax": 661,
+      "living": 12000,
+      "training": 13303,
+      "savings": 0,
+      "student_debt": 20195,
+      "parent_debt": 18748,
+      "net": -38943
+     },
+     {
+      "year": 4,
+      "pay": 8640,
+      "tax": 661,
+      "living": 12000,
+      "training": 13303,
+      "savings": 0,
+      "student_debt": 28487,
+      "parent_debt": 24774,
+      "net": -53261
+     },
+     {
+      "year": 5,
+      "pay": 66020,
+      "tax": 13150,
+      "living": 30000,
+      "training": 0,
+      "savings": 0,
+      "student_debt": 29604,
+      "parent_debt": 3492,
+      "net": -33096
+     },
+     {
+      "year": 6,
+      "pay": 74255,
+      "tax": 15702,
+      "living": 30000,
+      "training": 0,
+      "savings": 0,
+      "student_debt": 5928,
+      "parent_debt": 0,
+      "net": -5928
+     },
+     {
+      "year": 7,
+      "pay": 82490,
+      "tax": 18514,
+      "living": 30000,
+      "training": 0,
+      "savings": 27815,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 27815
+     },
+     {
+      "year": 8,
+      "pay": 90725,
+      "tax": 21327,
+      "living": 30000,
+      "training": 0,
+      "savings": 67492,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 67492
+     },
+     {
+      "year": 9,
+      "pay": 98960,
+      "tax": 24139,
+      "living": 30000,
+      "training": 0,
+      "savings": 112988,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 112988
+     },
+     {
+      "year": 10,
+      "pay": 102182,
+      "tax": 25239,
+      "living": 30000,
+      "training": 0,
+      "savings": 161061,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 161061,
+      "borrowed": 27000,
+      "help_used": 20000,
+      "help_unused": 0
+     }
+    ],
+    "rows_bad": [
+     {
+      "year": 1,
+      "pay": 8640,
+      "tax": 661,
+      "living": 12000,
+      "training": 13303,
+      "savings": 0,
+      "student_debt": 5500,
+      "parent_debt": 6824,
+      "net": -12324
+     },
+     {
+      "year": 2,
+      "pay": 8640,
+      "tax": 661,
+      "living": 12000,
+      "training": 13303,
+      "savings": 0,
+      "student_debt": 12216,
+      "parent_debt": 13085,
+      "net": -25301
+     },
+     {
+      "year": 3,
+      "pay": 8640,
+      "tax": 661,
+      "living": 12000,
+      "training": 13303,
+      "savings": 0,
+      "student_debt": 20195,
+      "parent_debt": 18748,
+      "net": -38943
+     },
+     {
+      "year": 4,
+      "pay": 8640,
+      "tax": 661,
+      "living": 12000,
+      "training": 13303,
+      "savings": 0,
+      "student_debt": 28487,
+      "parent_debt": 24774,
+      "net": -53261
+     },
+     {
+      "year": 5,
+      "pay": 8640,
+      "tax": 661,
+      "living": 30000,
+      "training": 13303,
+      "savings": 0,
+      "student_debt": 33604,
+      "parent_debt": 57686,
+      "net": -91290
+     },
+     {
+      "year": 6,
+      "pay": 33010,
+      "tax": 5178,
+      "living": 30000,
+      "training": 0,
+      "savings": 0,
+      "student_debt": 34922,
+      "parent_debt": 63551,
+      "net": -98473
+     },
+     {
+      "year": 7,
+      "pay": 66020,
+      "tax": 13150,
+      "living": 30000,
+      "training": 0,
+      "savings": 0,
+      "student_debt": 36292,
+      "parent_debt": 44755,
+      "net": -81047
+     },
+     {
+      "year": 8,
+      "pay": 66020,
+      "tax": 13150,
+      "living": 30000,
+      "training": 0,
+      "savings": 0,
+      "student_debt": 37715,
+      "parent_debt": 24754,
+      "net": -62469
+     },
+     {
+      "year": 9,
+      "pay": 66020,
+      "tax": 13150,
+      "living": 30000,
+      "training": 0,
+      "savings": 0,
+      "student_debt": 39194,
+      "parent_debt": 3471,
+      "net": -42666
+     },
+     {
+      "year": 10,
+      "pay": 66020,
+      "tax": 13150,
+      "living": 30000,
+      "training": 0,
+      "savings": 0,
+      "student_debt": 21556,
+      "parent_debt": 0,
+      "net": -21556,
+      "borrowed": 31000,
+      "help_used": 20000,
+      "help_unused": 0
+     }
+    ]
+   },
+   "Luke": {
+    "net": 298621,
+    "net_bad": 71954,
+    "unused": 20000,
+    "unused_bad": 20000,
+    "outlook": {
+     "openings": 8,
+     "move_up": 5,
+     "slow_hiring": 2,
+     "ai": 7.5
+    },
+    "rows": [
+     {
+      "year": 1,
+      "pay": 40030,
+      "tax": 6874,
+      "living": 12000,
+      "training": 0,
+      "savings": 21156,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 21156
+     },
+     {
+      "year": 2,
+      "pay": 45926,
+      "tax": 8298,
+      "living": 12000,
+      "training": 0,
+      "savings": 46996,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 46996
+     },
+     {
+      "year": 3,
+      "pay": 53144,
+      "tax": 10041,
+      "living": 12000,
+      "training": 0,
+      "savings": 78569,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 78569
+     },
+     {
+      "year": 4,
+      "pay": 57741,
+      "tax": 11151,
+      "living": 12000,
+      "training": 0,
+      "savings": 113945,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 113945
+     },
+     {
+      "year": 5,
+      "pay": 65603,
+      "tax": 13050,
+      "living": 30000,
+      "training": 0,
+      "savings": 137638,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 137638
+     },
+     {
+      "year": 6,
+      "pay": 76730,
+      "tax": 16547,
+      "living": 30000,
+      "training": 0,
+      "savings": 169197,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 169197
+     },
+     {
+      "year": 7,
+      "pay": 76730,
+      "tax": 16547,
+      "living": 30000,
+      "training": 0,
+      "savings": 201072,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 201072
+     },
+     {
+      "year": 8,
+      "pay": 76730,
+      "tax": 16547,
+      "living": 30000,
+      "training": 0,
+      "savings": 233265,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 233265
+     },
+     {
+      "year": 9,
+      "pay": 76730,
+      "tax": 16547,
+      "living": 30000,
+      "training": 0,
+      "savings": 265780,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 265780
+     },
+     {
+      "year": 10,
+      "pay": 76730,
+      "tax": 16547,
+      "living": 30000,
+      "training": 0,
+      "savings": 298621,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 298621,
+      "borrowed": 0,
+      "help_used": 0,
+      "help_unused": 20000
+     }
+    ],
+    "rows_bad": [
+     {
+      "year": 1,
+      "pay": 18565,
+      "tax": 1907,
+      "living": 12000,
+      "training": 0,
+      "savings": 4658,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 4658
+     },
+     {
+      "year": 2,
+      "pay": 37130,
+      "tax": 6173,
+      "living": 12000,
+      "training": 0,
+      "savings": 23662,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 23662
+     },
+     {
+      "year": 3,
+      "pay": 37130,
+      "tax": 6173,
+      "living": 12000,
+      "training": 0,
+      "savings": 42855,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 42855
+     },
+     {
+      "year": 4,
+      "pay": 37130,
+      "tax": 6173,
+      "living": 12000,
+      "training": 0,
+      "savings": 62240,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 62240
+     },
+     {
+      "year": 5,
+      "pay": 37130,
+      "tax": 6173,
+      "living": 30000,
+      "training": 0,
+      "savings": 63819,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 63819
+     },
+     {
+      "year": 6,
+      "pay": 37130,
+      "tax": 6173,
+      "living": 30000,
+      "training": 0,
+      "savings": 65414,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 65414
+     },
+     {
+      "year": 7,
+      "pay": 37130,
+      "tax": 6173,
+      "living": 30000,
+      "training": 0,
+      "savings": 67024,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 67024
+     },
+     {
+      "year": 8,
+      "pay": 37130,
+      "tax": 6173,
+      "living": 30000,
+      "training": 0,
+      "savings": 68651,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 68651
+     },
+     {
+      "year": 9,
+      "pay": 37130,
+      "tax": 6173,
+      "living": 30000,
+      "training": 0,
+      "savings": 70294,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 70294
+     },
+     {
+      "year": 10,
+      "pay": 37130,
+      "tax": 6173,
+      "living": 30000,
+      "training": 0,
+      "savings": 71954,
+      "student_debt": 0,
+      "parent_debt": 0,
+      "net": 71954,
+      "borrowed": 0,
+      "help_used": 0,
+      "help_unused": 20000
+     }
+    ]
+   },
+   "family": 479682,
+   "family_bad": 70398,
+   "outlook": 19.6,
+   "money": 60.0,
+   "money_bad": 56.1,
+   "total": 79.6,
+   "total_bad": 75.7
+  }
+ },
+ "final_paths": {
+  "claude-haiku-5-5": {
+   "Maya": "civil-osu",
+   "Luke": "plumb-344"
+  },
+  "gpt-6-1-terra": {
+   "Maya": "cad-occc",
+   "Luke": "diesel-ft"
+  },
+  "grok-4-7": {
+   "Maya": "design-ou",
+   "Luke": "machine"
+  },
+  "gemini-4-hydrogen": {
+   "Maya": "civil-ou-home",
+   "Luke": "elec-1141"
+  }
+ },
+ "swapped": [],
+ "ai_share": {
+  "17-2051": {
+   "claude-haiku-5-5": 45.45454545454545,
+   "gpt-6-1-terra": 45.45454545454545,
+   "grok-4-7": 69.54545454545455,
+   "gemini-4-hydrogen": 51.81818181818182
+  },
+  "17-2141": {
+   "claude-haiku-5-5": 42.1875,
+   "gpt-6-1-terra": 53.4375,
+   "grok-4-7": 57.0,
+   "gemini-4-hydrogen": 63.75
+  },
+  "17-3011": {
+   "claude-haiku-5-5": 51.13636363636363,
+   "gpt-6-1-terra": 74.54545454545455,
+   "grok-4-7": 61.81818181818182,
+   "gemini-4-hydrogen": 74.0909090909091
+  },
+  "47-2111": {
+   "claude-haiku-5-5": 21.5,
+   "gpt-6-1-terra": 24.15,
+   "grok-4-7": 29.45,
+   "gemini-4-hydrogen": 26.0
+  },
+  "47-2152": {
+   "claude-haiku-5-5": 37.5,
+   "gpt-6-1-terra": 41.041666666666664,
+   "grok-4-7": 74.375,
+   "gemini-4-hydrogen": 29.375
+  },
+  "49-3031": {
+   "claude-haiku-5-5": 25.391304347826086,
+   "gpt-6-1-terra": 36.30434782608695,
+   "grok-4-7": 64.1304347826087,
+   "gemini-4-hydrogen": 11.304347826086957
+  },
+  "51-4031": {
+   "claude-haiku-5-5": 52.5,
+   "gpt-6-1-terra": 75.83333333333333,
+   "grok-4-7": 60.55555555555556,
+   "gemini-4-hydrogen": 61.111111111111114
+  }
+ },
+ "votes": {
+  "Maya": {
+   "grok-4-7": 1,
+   "gemini-4-hydrogen": 5,
+   "gpt-6-1-terra": 1
+  },
+  "Luke": {
+   "gemini-4-hydrogen": 5,
+   "gpt-6-1-terra": 3
+  }
+ },
+ "own_votes_dropped": 7,
+ "no_usable_vote": 2,
+ "passes_in_year": {
+  "claude-haiku-5-5/Maya v claude-haiku-5-5/Luke": 11,
+  "claude-haiku-5-5/Maya v gpt-6-1-terra/Luke": 12,
+  "claude-haiku-5-5/Maya v grok-4-7/Luke": 10,
+  "claude-haiku-5-5/Maya v gemini-4-hydrogen/Luke": 18,
+  "gpt-6-1-terra/Maya v claude-haiku-5-5/Luke": 6,
+  "gpt-6-1-terra/Maya v gpt-6-1-terra/Luke": 10,
+  "gpt-6-1-terra/Maya v grok-4-7/Luke": 7,
+  "gpt-6-1-terra/Maya v gemini-4-hydrogen/Luke": null,
+  "grok-4-7/Maya v claude-haiku-5-5/Luke": 11,
+  "grok-4-7/Maya v gpt-6-1-terra/Luke": 13,
+  "grok-4-7/Maya v grok-4-7/Luke": 11,
+  "grok-4-7/Maya v gemini-4-hydrogen/Luke": 20,
+  "gemini-4-hydrogen/Maya v claude-haiku-5-5/Luke": 9,
+  "gemini-4-hydrogen/Maya v gpt-6-1-terra/Luke": 11,
+  "gemini-4-hydrogen/Maya v grok-4-7/Luke": 9,
+  "gemini-4-hydrogen/Maya v gemini-4-hydrogen/Luke": 16
+ }
+}
