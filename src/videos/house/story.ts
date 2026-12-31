@@ -240,7 +240,7 @@ const sh = (g: string) => { const s = SHOTS.find((x) => x.g === g); if (!s) thro
 const NAME: Record<AI, string> = { claude: "CLAUDE HAIKU 5.5", gpt: "GPT-6.1 TERRA", grok: "GROK 4.7", gemini: "GEMINI 4 HYDROGEN" };
 const RED = "#d2262a", GRN = "#1f8a4c", BLK = "#22222a";
 const tag = (t: AI, a: string, b = a): Item => ({ key: `t-${a}`, kind: "tag", text: NAME[t], f0: sh(a).a, f1: sh(b).b, y: 7, bg: AI_COL[t] });
-const pill = (g: string, text: string, sub: string, f0: number, size = 90, x = 74): Item => ({ key: `p-${g}`, kind: "pill", text, sub, f0, f1: sh(g).b, y: 36, x, size });
+const pill = (g: string, text: string, sub: string, f0: number, size = 90, x = 74): Item => ({ key: `p-${g}`, kind: "pill", text, sub, f0, f1: sh(g).b, y: 19, x, size });
 const stamp = (g: string, text: string, f0: number, bg = RED, size = 110): Item => ({ key: `s-${g}`, kind: "stamp", text, f0, f1: sh(g).b, y: 13, x: 50, rot: -3, bg, fg: "#ffffff", size });
 export const ITEMS = (): Item[] => ([
   stamp("hookW", "WINNER: GROK", W(0, "won"), BLK), stamp("payC", "$100,000 LIMIT", W(1, "barely"), BLK), stamp("honB", "NOT BUILDING PLANS", W(2, "engineer"), RED, 100),

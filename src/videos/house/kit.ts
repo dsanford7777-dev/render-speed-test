@@ -46,12 +46,12 @@ export const HERO = (h: HX, s: ShotDef, f: number, who: [string, Expr][] = [], d
   cam: mv(s, f, { pos: [-6.4 * dir, 3.3, 10.6], look: [0.7 * dir, 1.9, 24], fov: 40 }, { pos: [-4.6 * dir, 3.0, 11.2], look: [0.5 * dir, 1.9, 24], fov: 40 }), ...x });
 /** the same house from above with its roof off: the real rooms */
 export const TOP = (h: HX, s: ShotDef, f: number, who: [string, Expr][] = [], dir = 1, x: X = {}): St3 => ({ light: "day", houses: [{ ...base(h), cut: true }], dof: 0, shadowR: 40, focus: [0, 0.6, 26],
-  people: who.map(([p, e], i) => P(p, dir * (4.9 + (i % 2) * 0.95), 21.6 + i * 1.1, e, -dir)),
-  cam: mv(s, f, { pos: [-2.6 * dir, 9.8, 15.6], look: [0.35 * dir, 0.2, 26.4], fov: 40 }, { pos: [-1.0 * dir, 9.2, 16.2], look: [0.35 * dir, 0.2, 26.3], fov: 40 }), ...x });
+  people: who.map(([p, e], i) => P(p, dir * (4.6 - i * 1.5), 21.3 - i * 0.2, e, -dir)),
+  cam: mv(s, f, { pos: [-2.6 * dir, 9.8, 15.6], look: [0.35 * dir, 0.2, 25.7], fov: 35.5 }, { pos: [-1.0 * dir, 9.2, 16.2], look: [0.35 * dir, 0.2, 25.6], fov: 35.5 }), ...x });
 /** several houses side by side from the air, each designer before its own */
 export const ROW = (hs: Hs[], s: ShotDef, f: number, dir = 1, x: X = {}): St3 => { const n = hs.length, st = 10.4, X0 = ((n - 1) * st) / 2; return { light: "day", houses: hs.map((h, i) => H(h, { x: X0 - i * st })), dof: 0, shadowR: 60, focus: [0, 1, 24],
   people: hs.filter((h) => h !== "con" && h !== "all").map((h) => P(h.replace("1", ""), X0 - hs.indexOf(h) * st - 1.6, 20.6, "set", 0, { extra: true, s: 1.25 })),
-  cam: mv(s, f, { pos: [6 * dir, 10.5, -3.4 - (n - 4) * 5], look: [0.8 * dir, 1.2, 25], fov: 42 }, { pos: [2 * dir, 9.6, -2.2 - (n - 4) * 5], look: [0, 1.2, 25], fov: 42 }), ...x }; };
+  cam: mv(s, f, { pos: [6 * dir, 10.5, -3.4 - (n - 4) * 5], look: [0.4 * dir, 0.2, 25], fov: 48 }, { pos: [2 * dir, 9.6, -2.2 - (n - 4) * 5], look: [0, 0.2, 25], fov: 48 }), ...x }; };
 /** a person (left) beside the notice board (right), a house behind */
 export const LEAD = (who: string, h: HX | null, s: ShotDef, f: number, b: Board, expr: Expr = "set", kAt = -1, dir = 1, x: X = {}): St3 => ({ light: "day", houses: h ? [{ ...base(h), x: 3.6, z: 27 }] : [], dof: 0.15, shadowR: 34, focus: [0, 1.8, 18],
   board: { b, x: -1.75, z: 18.6 }, people: [P(who, 3.1, 16.9, expr, 1)], subjects: [["the board", [-1.75, 3.0, 18.5], 0.4], [who, hd(3.1, 16.9), 0.3]],
@@ -87,8 +87,8 @@ export const WORK = (p: "frame" | "paint", s: ShotDef, f: number, who: [string, 
 export const MENU = (s: ShotDef, f: number, i0: number, i1: number, who: [string, number, Expr][] = [], x: X = {}): St3 => { const X0 = (i: number) => (3 - i) * 3.3; return { light: "day", dof: 0, shadowR: 40, focus: [X0((i0 + i1) / 2), 1, 19], props: [{ p: "menu", x: 0, z: 19 }],
   people: who.map(([q, i, e]) => P(q, X0(i), 18.1, e, 0)), cam: mv(s, f, { pos: [X0(i0), 2.5, 9.8], look: [X0(i0), 1.35, 19], fov: 38 }, { pos: [X0(i1), 2.4, 9.9], look: [X0(i1), 1.35, 19], fov: 38 }), ...x }; };
 /** half a house arrives on a truck */
-export const TRUCK = (s: ShotDef, f: number, who: [string, Expr][], x: X = {}): St3 => { const u = smooth((f - s.a) / Math.min(50, s.b - s.a)); return { light: "day", dof: 0, shadowR: 46, focus: [0, 1.6, 19], props: [{ p: "truck", x: -2.6 + 2.6 * u, z: 20 }], people: who.map(([q, e], i) => P(q, -5.2 - i * 1.25, 18.2, e, -1)),
-  cam: mv(s, f, { pos: [1.2, 2.4, 5.6], look: [0.6, 1.95, 19], fov: 40 }, { pos: [0.2, 2.3, 6.2], look: [0.4, 1.95, 19], fov: 40 }), ...x }; };
+export const TRUCK = (s: ShotDef, f: number, who: [string, Expr][], x: X = {}): St3 => { const u = smooth((f - s.a) / Math.min(50, s.b - s.a)); return { light: "day", dof: 0, shadowR: 46, focus: [0, 1.6, 19], props: [{ p: "truck", x: -2.6 + 2.6 * u, z: 20 }], people: who.map(([q, e], i) => P(q, -5.95 - i * 1.15, 17.9, e, -1)),
+  cam: mv(s, f, { pos: [0.6, 2.4, 5.2], look: [-0.3, 1.95, 19], fov: 42 }, { pos: [-0.2, 2.3, 5.8], look: [-0.4, 1.95, 19], fov: 42 }), ...x }; };
 /** two piles of money; h = their heights */
 export const CASH = (s: ShotDef, f: number, a: [number, string], b: [number, string] | null, who: [string, Expr][], dir = 1, x: X = {}): St3 => ({ light: "day", dof: 0.1, shadowR: 32, focus: [0, 1.4, 18], cash: [{ h: a[0], label: a[1], x: 1.0, z: 18 }, ...(b ? [{ h: b[0], label: b[1], x: -1.6, z: 18 }] : [])],
   people: who.map(([q, e], i) => P(q, i ? -3.7 : 3.1, 17.8, e, i ? -1 : 1)), cam: mv(s, f, { pos: [0.8 * dir, 2.0, 8.6], look: [-0.2, 1.5, 18], fov: 38 }, { pos: [-0.4 * dir, 1.9, 9.2], look: [-0.2, 1.5, 18], fov: 38 }), ...x });
