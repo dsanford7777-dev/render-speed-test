@@ -1,0 +1,26 @@
+// Painted faces for the grocery video: signs, package labels and the notice boards (1200 x 800). Our own designs, no real brands.
+import * as THREE from "three";
+import { ctex } from "../bridge/paint";
+import { page, pair, big, txt, signTex, tileTex, asphaltTex, nightTex, speckTex, Board } from "../ambulance/paint";
+import { AI, AI_COL, AI_NAME } from "./looks";
+export { page, pair, big, signTex, tileTex, asphaltTex, nightTex, speckTex };
+export type { Board };
+type G2 = CanvasRenderingContext2D;
+const INK = "#16121a", PAPER = "#fdf6e0", HI = "#ffd23a";
+const rect = (g: G2, c: string, x: number, y: number, w: number, h: number) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+const head = (g: G2, title: string, col: string) => { rect(g, PAPER, 0, 0, 1200, 800); rect(g, col, 0, 0, 1200, 160); txt(g, title, 600, 86, 100, 1100, "#ffffff"); g.strokeStyle = INK; g.lineWidth = 16; g.strokeRect(8, 8, 1184, 784); };
+/** bars with a wide column for the figures: [label, text, share of the full width, colour]; `n` rows open */
+export const bars = (key: string, title: string, rows: [string, string, number, string][], n: number): Board => ({ key: `b_${key}_${n}`, tex: () => ctex(`grBars_${key}_${n}`, 1200, 800, (g) => { head(g, title, INK); const dy = 610 / rows.length; rows.forEach(([l, t, u, c], i) => { const y = 176 + i * dy, h = Math.min(170, dy - 24), y0 = y + (dy - 16 - h) / 2, on = i < n; txt(g, l, 40, y0 + h / 2 + 3, 76, 370, INK, "left"); rect(g, "#e4d9b8", 430, y0, 400, h); if (on) rect(g, c, 430, y0, 400 * u, h); txt(g, on ? t : "?", 1160, y0 + h / 2 + 3, 100, 310, INK, "right"); }); }) });
+/** the front of a package: a colour, a band and its plain name */
+export const packTex = (name: string, bg: string, band: string, fg = "#ffffff") => ctex(`grPack_${name}_${bg}`, 512, 640, (g) => { rect(g, bg, 0, 0, 512, 640); rect(g, band, 0, 190, 512, 260); const l = name.split("/"); l.forEach((s, i) => txt(g, s, 256, 320 + (i - (l.length - 1) / 2) * 112, 112, 460, fg)); g.strokeStyle = "rgba(0,0,0,0.25)"; g.lineWidth = 12; g.strokeRect(6, 6, 500, 628); });
+/** a till receipt: rows of [item, price], a total; `n` rows printed */
+export const receipt = (key: string, title: string, rows: [string, string][], total: string, n: number, col = INK): Board => ({ key: `rc_${key}_${n}`, tex: () => ctex(`grRec_${key}_${n}`, 1200, 800, (g) => { head(g, title, col); const dy = 460 / rows.length; rows.forEach(([a, b], i) => { if (i >= n) return; const y = 190 + (i + 0.5) * dy; txt(g, a, 60, y, Math.min(84, dy * 0.7), 720, INK, "left"); txt(g, b, 1140, y, Math.min(84, dy * 0.7), 330, INK, "right"); }); rect(g, INK, 50, 655, 1100, 8); if (n > rows.length) { txt(g, "TOTAL", 60, 725, 104, 420, INK, "left"); txt(g, total, 1140, 725, 112, 600, "#b3261e", "right"); } }) });
+/** a month of 30 dinners: `n` days filled in with the same dish */
+export const month = (key: string, title: string, dish: string, n: number, col: string, days: number[] | null = null): Board => ({ key: `mo_${key}_${n}`, tex: () => ctex(`grMon_${key}_${n}`, 1200, 800, (g) => { head(g, title, col); for (let i = 0; i < 30; i++) { const x = 34 + (i % 6) * 190, y = 182 + Math.floor(i / 6) * 118, on = days ? days.slice(0, n).includes(i + 1) : i < n; rect(g, on ? HI : "#e4d9b8", x, y, 180, 108); if (on) txt(g, dish, x + 90, y + 68, 54, 170, INK); txt(g, String(i + 1), x + 12, y + 24, 32, 50, "#6a6048", "left"); } }) });
+/** three tries of one AI and which one counts: [text, passed] */
+export const tries = (key: string, title: string, rows: [string, boolean][], n: number, mid = -1, col = INK): Board => ({ key: `tr_${key}_${n}_${mid}`, tex: () => ctex(`grTry_${key}_${n}_${mid}`, 1200, 800, (g) => { head(g, title, col); rows.forEach(([v, ok], i) => { const y = 190 + i * 196, on = i < n; if (i === mid) rect(g, HI, 26, y - 8, 1148, 188); txt(g, `TRY ${i + 1}`, 60, y + 88, 92, 330, INK, "left"); rect(g, on ? (ok ? "#1f8a4c" : "#b3261e") : "#e4d9b8", 430, y + 8, 700, 156); txt(g, on ? v : "?", 780, y + 90, 116, 660, on ? "#ffffff" : INK); }); }) });
+/** votes: [AI, count of 12] */
+export const votes = (key: string, title: string, rows: [AI, number][], n: number): Board => ({ key: `vo_${key}_${n}`, tex: () => ctex(`grVote_${key}_${n}`, 1200, 800, (g) => { head(g, title, INK); const dy = 610 / rows.length; rows.forEach(([a, v], i) => { const y = 176 + i * dy, h = dy - 16, on = i < n; rect(g, AI_COL[a], 26, y, 300, h); txt(g, AI_NAME[a], 176, y + h / 2 + 3, 66, 270, "#ffffff"); for (let k = 0; k < 12; k++) { const x = 368 + k * 50; g.beginPath(); g.arc(x, y + h / 2, 20, 0, 6.3); g.fillStyle = on && k < v ? AI_COL[a] : "#e4d9b8"; g.fill(); } txt(g, on ? String(v) : "?", 1075, y + h / 2 + 3, 104, 180, INK); }); }) });
+/** the season standings after one episode: [AI, points shown] */
+export const season = (key: string, rows: [AI, string][], n: number): Board => ({ key: `se_${key}_${n}`, tex: () => ctex(`grSea_${key}_${n}`, 1200, 800, (g) => { head(g, "SEASON SCOREBOARD", INK); const dy = 610 / rows.length; rows.forEach(([a, v], i) => { const y = 176 + i * dy, h = dy - 16, on = i < n; rect(g, AI_COL[a], 26, y, 340, h); txt(g, AI_NAME[a], 196, y + h / 2 + 3, 72, 300, "#ffffff"); rect(g, on && v !== "-" ? HI : "#e4d9b8", 380, y, 794, h); txt(g, on ? v : "?", 777, y + h / 2 + 3, 72, 740, INK); }); }) });
+export const _T = THREE;
