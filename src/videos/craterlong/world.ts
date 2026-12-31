@@ -19,7 +19,7 @@ import { Grass } from "../bridge/grass";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { M } from "../frozen/fsets";
 import { V3, FPS, SET, SUN, groundY, BUILDINGS } from "../crater/place";
-import { SET as SETL, SetKey } from "./clplace";
+import { SET as SETL, SetKey, HOLE, CITY } from "./clplace";
 import { buildCity, buildPipe, buildHole, buildFactory, buildBall, PROP, PropKind, signMesh, CitySet, HallSet, BallSet } from "./clsets";
 import { memoTex, folderTex, letterTex, checkTex, offerTex, notebookTex, planTex, rainTex } from "./clpaint";
 import { buildFarm, buildRoom, FarmSet, RoomSet, RoomKind, BLOCKS, PLANT_SIGNS } from "../crater/csets";
@@ -244,6 +244,12 @@ class Sieve { g = new THREE.Group();
 class Bucket { g = new THREE.Group();
   constructor() { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.12, 0.3, 18), M("crBucket", "#3a7ac0")); b.position.y = 0.15; this.g.add(b); this.g.visible = false; } }
 
+/** the caption band Captions.tsx draws on the 1920 x 1080 frame, in NDC: lines start 858 px down, 74 px type at line height
+ *  1.08 with a 10 px outline, a 7 px drop shadow and a 1.1x pop-in (about 850-950 px down, 79-88 %); the widest group (18
+ *  characters) measured 700 px across on a still (f420, "Its plants burned"), 770 px at the pop, so 440 px either side of the middle
+ *  keeps a margin. */
+const CAP = { y0: 1 - 2 * (955 / 1080), y1: 1 - 2 * (846 / 1080), x: 440 / 960, label: "the captions sit 78-88 % down, the middle 46 % across" };
+
 export class CrWorld {
   root = new THREE.Group();
   private pool = new Pool();
@@ -262,7 +268,7 @@ export class CrWorld {
   private sunDisc!: THREE.Sprite; private sunHalo!: THREE.Sprite; private haze!: THREE.Mesh;
   private wagon = new Wagon(); private horses: Horse[] = []; private feet: V3[] = [];
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
-  private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
+  private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; v: number; mode?: string; seated: boolean; holds: boolean }[] = [];
   private ray = new THREE.Raycaster();
   private frustum = new THREE.Frustum(); private m4 = new THREE.Matrix4(); private sph = new THREE.Sphere(); private v = new THREE.Vector3();
 
@@ -486,7 +492,10 @@ export class CrWorld {
     const lightA = Math.round(Math.atan2(-sunDir.y, sunDir.dot(right)) / (Math.PI / 4)) * (Math.PI / 4);
     // no blinks: a frame that lands on a blink reads as shut, bored eyes
     const people = [...(st.people ?? []), ...riders].map((q0) => { const w = OUT[q0.who] ?? OUT.man; return { q: w.o.moustache && q0.expr === "shock" ? { ...q0, expr: "nervous" as const } : q0, w }; });
-    this.lastPeople = people.map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.side?.sit ? [q.p[0], q.p[1] - sideSitUp((OUT[q.who] ?? OUT.man).o) * SUc, q.p[2]] : q.mode === "sit" ? [q.p[0], q.p[1] - 0.8, q.p[2]] : q.side?.crawl ? [q.p[0], q.p[1] - 1.05, q.p[2]] : q.side?.kneel ? [q.p[0], q.p[1] - KNEEL_DROP, q.p[2]] : q.mode === "kneel" || q.mode === "kneel2" ? [q.p[0], q.p[1] - (q.mode === "kneel2" ? KNEEL_DROP + 0.08 : KNEEL_DROP), q.p[2]] : q.p) as V3, low: !!q.low || !!q.ride, extra: !!q.extra || !!q.side || !!q.ride, s: q.s ?? (OUT[q.who]?.o.build === "kid" ? 0.72 : 1), mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry }));
+    this.lastPeople = people.map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.side?.sit ? [q.p[0], q.p[1] - sideSitUp((OUT[q.who] ?? OUT.man).o) * SUc, q.p[2]] : q.mode === "sit" ? [q.p[0], q.p[1] - 0.8, q.p[2]] : q.side?.crawl ? [q.p[0], q.p[1] - 1.05, q.p[2]] : q.side?.kneel ? [q.p[0], q.p[1] - KNEEL_DROP, q.p[2]] : q.mode === "kneel" || q.mode === "kneel2" ? [q.p[0], q.p[1] - (q.mode === "kneel2" ? KNEEL_DROP + 0.08 : KNEEL_DROP), q.p[2]] : q.p) as V3, low: !!q.low || !!q.ride, extra: !!q.extra || !!q.side || !!q.ride, s: q.s ?? (OUT[q.who]?.o.build === "kid" ? 0.72 : 1),
+      // heights for the checks: the kid build is drawn with a shorter torso and legs than an adult, so a kid's head sits at
+      // about 0.72 of an adult's (measured on the park booth still, #113) on top of the 0.72 actor scale
+      v: (q.s ?? (OUT[q.who]?.o.build === "kid" ? 0.72 : 1)) * (OUT[q.who]?.o.build === "kid" ? 0.72 : 1), mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry }));
     const key = st.key ?? [focus.x, focus.y + 2.2, focus.z - 1.5] as V3;
     let ai = 0;
     for (const { q, w } of people) {
@@ -563,7 +572,7 @@ export class CrWorld {
       return { frac: (ix * iy) / Math.max(1e-6, (b - a) * (d - cc)), h: d - cc, vcut: cc < -1 || d > 1, inX: b > -1 && a < 1 };
     };
     for (const q of this.lastPeople) {
-      const k = q.s, head = box(q.p, -0.27 * k, 0.27 * k, 1.16 * k, 1.84 * k), body = box(q.p, -0.3 * k, 0.3 * k, (q.low ? 1.0 : 0.05) * k, 1.16 * k);
+      const k = q.s, kv = q.v, head = box(q.p, -0.27 * k, 0.27 * k, 1.16 * kv, 1.84 * kv), body = box(q.p, -0.3 * k, 0.3 * k, (q.low ? 1.0 : 0.05) * kv, 1.16 * kv);
       if (head.frac < 0 && body.frac !== 0) out.push(`${q.name}: too close to the camera`);
       else if (head.frac > 0.02 && head.frac < 0.97) out.push(`${q.name}: head cut off by the frame edge (${Math.round(head.frac * 100)}% in shot)`);
       else if (head.frac <= 0.02 && body.frac > 0.12) out.push(`${q.name}: body in shot without the head`);
@@ -576,15 +585,35 @@ export class CrWorld {
     { const rect = (c: V3, x0: number, x1: number, y0: number, y1: number): Rect | null => { let a = 9, b = -9, cc = 9, d = -9;
         for (const [dx, dy] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1]]) { p.set(c[0], c[1] + dy, c[2]).addScaledVector(right, dx); if (p.clone().sub(cam.position).dot(cam.getWorldDirection(this.v)) < 0.15) return null; p.project(cam); a = Math.min(a, p.x); b = Math.max(b, p.x); cc = Math.min(cc, p.y); d = Math.max(d, p.y); }
         return [a, cc, b, d]; };
-      const ppl: QaPerson[] = this.lastPeople.map((q) => ({ name: q.name, head: rect(q.p, -0.25 * q.s, 0.25 * q.s, 1.2 * q.s, 1.68 * q.s), body: rect(q.p, -0.17 * q.s, 0.17 * q.s, 0.72 * q.s, 1.12 * q.s), extra: q.extra, holds: q.holds, mode: q.mode, seated: q.seated }));
-      out.push(...screenChecks({ f, people: ppl, labels: f >= 0 ? this.labels : [], echoes: this.echoes, strictRight: true }));
-      // heads above the captions (61 %): a head whose chin reaches into the caption band
-      for (const q of ppl) if (!q.extra && q.head && q.head[2] > -1 && q.head[0] < 1 && q.head[1] < 1 - 2 * 0.61 && q.head[3] > -1) out.push(`${q.name}: head in the caption band (below 61 %)`);
+      const ppl: QaPerson[] = this.lastPeople.map((q) => ({ name: q.name, head: rect(q.p, -0.25 * q.s, 0.25 * q.s, 1.2 * q.v, 1.68 * q.v), body: rect(q.p, -0.17 * q.s, 0.17 * q.s, 0.72 * q.v, 1.12 * q.v), extra: q.extra, holds: q.holds, mode: q.mode, seated: q.seated }));
+      // an extra seen as a speck (head under 6 px of the 1080) has no face a label could cover: left out of the label check
+      // (the long-form's pipe cutaways show the farmer as a dot on the field 260 m off, under the VOLCANIC PIPE pill)
+      for (const q of ppl) if (q.extra && q.head && q.head[3] - q.head[1] < 0.011) q.head = null;
+      // a 16:9 long-form: no YouTube buttons over the picture, labels measured on the 1920 x 1080 frame
+      out.push(...screenChecks({ f, people: ppl, labels: f >= 0 ? this.labels : [], echoes: this.echoes, wide: true, frame: [1920, 1080] }));
+      // heads clear of the captions: a head that reaches into the caption band (CAP, the box Captions.tsx draws)
+      for (const q of ppl) if (!q.extra && q.head && q.head[0] < CAP.x && q.head[2] > -CAP.x && q.head[1] < CAP.y1 && q.head[3] > CAP.y0) out.push(`${q.name}: head in the caption band (${CAP.label})`);
     }
     const set = SETOF[st.light], ground = (x: number, z: number) => set === "farm" ? groundY(x - SET.farm[0], z) : -1e9;
+    /** the floor levels a person may stand on in each long-form set (null: no floor there to measure against) */
+    const floors = (x: number, z: number): number[] | null => {
+      if (set === "farm") return [groundY(x - SET.farm[0], z)];
+      if (set === "city") { const lx = x - SETL.city[0], lz = z - SETL.city[2];
+        // the Justice Department's and the Capitol's six marble steps (clsets.ts buildCity), top step 1.8 m
+        for (const cx of [CITY.dc, CITY.capitol]) for (let k = 5; k >= 0; k--) if (Math.abs(lx - cx) < 22 - k * 0.6 && lz > -8.5 + k * 0.5 && lz < 2) return [0.3 + 0.3 * k];
+        return [0, 0.15, 0.16]; }                                     // the street, the pavement and the kerb
+      if (set === "factory" || set === "ball") return [0];
+      if (set === "pipe") return z - SETL.pipe[2] >= 0 ? [0, 0.04] : null;   // the field on top of the cut (nothing in front of it)
+      if (set === "hole") { const r = Math.hypot(x - SETL.hole[0], z - SETL.hole[2]), { r: R, water, steps } = HOLE;
+        if (r >= R) return [0];
+        for (let k = steps; k >= 1; k--) { const rad = R * (0.35 + 0.65 * k / steps); if (r >= rad - 3.5 && r <= rad) return [water + -water * (k / steps) + 0.06]; }
+        return null; }
+      return null; };
     if (set === "farm") for (const q of st.people ?? []) { if (q.air) continue;
       if (BLOCKS.some(([x0, x1, z0, z1]) => q.p[0] > x0 && q.p[0] < x1 && q.p[2] > z0 && q.p[2] < z1)) out.push(`${q.who}: standing inside a building`); }
-    if (set !== "room") for (const q of st.people ?? []) { if (q.air || q.onBoard) continue; const g = ground(q.p[0], q.p[2]); if (Math.abs(q.p[1] - g) > 0.12) out.push(`${q.who}: ${(q.p[1] - g).toFixed(2)} m off the ground`); }
+    if (set !== "room") for (const q of st.people ?? []) { if (q.air || q.onBoard) continue; const fl = floors(q.p[0], q.p[2]);
+      if (!fl) { out.push(`${q.who}: standing where the set has no floor`); continue; }
+      const g = fl.reduce((b, y) => (Math.abs(q.p[1] - y) < Math.abs(q.p[1] - b) ? y : b)); if (Math.abs(q.p[1] - g) > 0.12) out.push(`${q.who}: ${(q.p[1] - g).toFixed(2)} m off the ground`); }
     { const c = cam.position, g = ground(c.x, c.z); if (c.y < g + 0.08) out.push(`camera: under the ground (${(g - c.y).toFixed(1)} m)`); }
     // a building or sign is whole in frame or fully out of it, never cut by a side edge (Crater review 3)
     if (set === "farm") for (const b of BUILDINGS) {
@@ -599,14 +628,18 @@ export class CrWorld {
       if (!front || x1 < -1 || x0 > 1 || y1 < -1 || y0 > 1) continue;
       // a wall that runs past both side edges is the backdrop of a close shot (the sorting table at plant 1): no corner shows
       if (x0 < -1 && x1 > 1) continue;
+      // in 16:9 a near building is the backdrop of a group shot and runs off the frame on purpose: one that rises past the top
+      // edge, or is wider than half the frame, is too big to frame whole. The rule is for the ones small enough to fit.
+      if (y1 > 1 || x1 - x0 > 1) continue;
       if (behind || (x0 < -1 && x1 > -0.995) || (x1 > 1 && x0 < 0.995)) out.push(`${b.name}: cut by the frame edge (a building or sign is whole or fully out)`); }
     this.root.updateMatrixWorld(true);
     for (const [name, at, r] of st.subjects ?? []) {
       const v3 = V(...at);
       p.copy(v3).project(cam);
       if (p.z > 1 || Math.abs(p.x) > 0.92 || Math.abs(p.y) > 0.9) { out.push(`${name}: not in shot`); continue; }
-      if (p.y < -0.22 && Math.abs(p.x) < 0.75) out.push(`${name}: under the captions (below 61 %)`);
-      if (p.y > 1 - 2 * 0.2) out.push(`${name}: under the top label band (above 20 %)`);
+      if (p.y < CAP.y1 && p.y > CAP.y0 && Math.abs(p.x) < CAP.x) out.push(`${name}: under the captions (${CAP.label})`);
+      // (a 16:9 long-form has no top bar of YouTube's: the band is only off limits while a label is up in it)
+      if (p.y > 1 - 2 * 0.2 && this.labels.some((i) => f >= i.f0 && f < i.f1)) out.push(`${name}: under the top label band (above 20 %)`);
       const dir = v3.clone().sub(cam.position), dist = dir.length();
       this.ray.set(cam.position, dir.normalize()); this.ray.far = dist; this.ray.camera = cam; this.ray.layers.set(0); this.ray.layers.enable(NOINK);
       const hit = this.ray.intersectObject(this.root, true).find((h) => {

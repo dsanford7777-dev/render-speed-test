@@ -154,7 +154,7 @@ export class BmWorld {
   private horses: Horse[] = []; private cows: Cow[] = []; private v2 = new THREE.Vector3();
   private cards: Record<CardKind, CardPool>;
   private puffs: THREE.Sprite[] = [];
-  private lastPeople: { name: string; p: V3; low: boolean; extra: boolean; s: number }[] = [];
+  private lastPeople: { name: string; p: V3; low: boolean; extra: boolean; s: number; sit: boolean }[] = [];
   private ray = new THREE.Raycaster();
   private frustum = new THREE.Frustum(); private m4 = new THREE.Matrix4(); private sph = new THREE.Sphere(); private v = new THREE.Vector3();
 
@@ -324,7 +324,7 @@ export class BmWorld {
       riders.push({ who: q.rider.who, p: [base.x, base.y, base.z], expr: q.rider.expr, ride: { pose: q.rider.pose ?? 0, mirror: !screenR, tilt: 0 } });
     });
     const people = [...(st.people ?? []), ...riders].map((q0) => { const w = OUT[q0.who] ?? OUT.man; return { q: w.o.moustache && q0.expr === "shock" ? { ...q0, expr: "nervous" as const } : q0, w }; });
-    this.lastPeople = people.map(({ q }) => ({ name: q.who, p: q.p, low: !!q.low || !!q.ride, extra: !!q.extra || !!q.side || !!q.ride, s: q.s ?? (OUT[q.who]?.o.build === "kid" ? 0.72 : 1) }));
+    this.lastPeople = people.map(({ q }) => ({ name: q.who, p: q.p, low: !!q.low || !!q.ride, extra: !!q.extra || !!q.side || !!q.ride, s: q.s ?? (OUT[q.who]?.o.build === "kid" ? 0.72 : 1), sit: q.mode === "sit" && !q.ride }));
     const key = st.key ?? [focus.x, focus.y + 2.2, focus.z - 1.5] as V3;
     let ai = 0;
     for (const { q, w } of people) {
@@ -390,7 +390,9 @@ export class BmWorld {
       const ix = Math.max(0, Math.min(b, 1) - Math.max(a, -1)), iy = Math.max(0, Math.min(d, 1) - Math.max(cc, -1));
       return { frac: (ix * iy) / Math.max(1e-6, (b - a) * (d - cc)), h: d - cc, vcut: cc < -1 || d > 1, inX: b > -1 && a < 1 };
     };
-    for (const q of this.lastPeople) {
+    for (const q0 of this.lastPeople) {
+      // a seated figure's head is about 0.52 m lower than a standing one's (as barcode/world.ts measures it): measure it there
+      const q = q0.sit ? { ...q0, p: [q0.p[0], q0.p[1] - 0.52, q0.p[2]] as V3 } : q0;
       const k = q.s, head = box(q.p, -0.27 * k, 0.27 * k, 1.16 * k, 1.84 * k), body = box(q.p, -0.3 * k, 0.3 * k, (q.low ? 1.0 : 0.05) * k, 1.16 * k);
       if (head.frac < 0 && body.frac !== 0) out.push(`${q.name}: too close to the camera`);
       else if (head.frac > 0.02 && head.frac < 0.97) out.push(`${q.name}: head cut off by the frame edge (${Math.round(head.frac * 100)}% in shot)`);
@@ -411,6 +413,9 @@ export class BmWorld {
       const pts: [string, THREE.Object3D, [number, number, number][]][] = [];
       this.planes.forEach((pl, i) => { if (pl.g.visible) pts.push([i ? `parked B-17 ${i}` : "the B-17", pl.body, [[11, 0, 0], [-12.5, 0, 0], [-12, 3.6, 0], [0, -1, 0], [-1, 0.6, 15.8], [-1, 0.6, -15.8], [6, 0, 7], [6, 0, -7]]]); });
       if (this.cub.g.visible) pts.push(["the search plane", this.cub.g, [[1.6, 0, 0], [-4, 0, 0], [0, 0.6, 5.3], [0, 0.6, -5.3], [0, -0.9, 0]]]);
+      // update from the plane's own root: its world matrix is otherwise last frame's (or, on a fresh tab's first frame, the
+      // origin's), which put a just-posed plane "inside the mountain" on the first sample of a shot
+      this.planes.forEach((pl) => pl.g.updateMatrixWorld(true)); this.cub.g.updateMatrixWorld(true);
       for (const [name, o, list] of pts) { o.updateMatrixWorld(true); let worst = 0;
         for (const q of list) { const w = V(...q).applyMatrix4(o.matrixWorld), g = ground(w.x, w.z); worst = Math.max(worst, g - w.y); }
         if (worst > 0.2) out.push(`${name}: inside the mountain (${worst.toFixed(1)} m under the ground)`); }
@@ -422,7 +427,12 @@ export class BmWorld {
       p.copy(v3).project(cam);
       if (p.z > 1 || Math.abs(p.x) > 0.92 || Math.abs(p.y) > 0.9) { out.push(`${name}: not in shot`); continue; }
       if (p.y < -0.48 && Math.abs(p.x) < 0.6) out.push(`${name}: under the subtitles`);
-      const dir = v3.clone().sub(cam.position), dist = dir.length();
+      // a landform subject (a point on or inside the terrain: the ridge, the crest, a peak) is measured at its top: the
+      // ground's surface above that point, raised by half the landform's size (its scree and rubble are part of it). A ray
+      // to a point inside the mountain always meets the mountain's own nearer face first. Something really standing in
+      // front of the ridge's top (a closer slope, trees, a plane) still counts.
+      const gy = ground(at[0], at[2]), landform = r >= 6 && at[1] <= gy + 1, tgt = landform ? V(at[0], gy + 1.5 + 0.5 * r, at[2]) : v3;
+      const dir = tgt.clone().sub(cam.position), dist = dir.length();
       this.ray.set(cam.position, dir.normalize()); this.ray.far = dist; this.ray.camera = cam; this.ray.layers.set(0); this.ray.layers.enable(NOINK);
       const hit = this.ray.intersectObject(this.root, true).find((h) => {
         const m = h.object as THREE.Mesh, mat = m.material as THREE.Material;
