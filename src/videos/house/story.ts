@@ -232,7 +232,7 @@ const C: Cut[] = [
   one("askB", w(59, "do"), (s, f) => TOP("all", s, f, [["dana", "smile"]], -1)),
   one("askC", w(59, "or"), (s, f) => THING("shelter", "grok", s, f, [["mark", "neutral"], ["dana", "neutral"]], 1)),
   // 60 next
-  one("next", A(60), (s, f) => LINE(["mark", "dana", "maya", "luke"], "all", s, f, { mark: "smile", dana: "smile", maya: "grin", luke: "beam" }, -1, -1, { light: "dusk" })),
+  one("next", A(60), (s, f) => LINE(["mark", "dana", "maya", "luke"], "all", s, f, { mark: "smile", dana: "smile", maya: "grin", luke: "beam" }, -1, -1, { light: "dusk", cam: { pos: [-2.6 + 0.7 * smooth((f - s.a) / 120), 2.0, 7.4], look: [-2.1, 1.75, 16.5], fov: 42, roll: 0 } })),
 ];
 export const STORY = makeStory(C.map(([n, a]) => [n, a] as [string, number]), TOTAL, Object.fromEntries(C.map(([n, , s]) => [n, s])));
 export const { SHOTS, shotAt, specAt, whipAt } = STORY;
@@ -243,14 +243,14 @@ const tag = (t: AI, a: string, b = a): Item => ({ key: `t-${a}`, kind: "tag", te
 const pill = (g: string, text: string, sub: string, f0: number, size = 90, x = 74): Item => ({ key: `p-${g}`, kind: "pill", text, sub, f0, f1: sh(g).b, y: 19, x, size });
 /** shots with a model-name tag at the top left: their stamp sits right of it */
 const TAGGED = ["d1B", "d2B", "d3B", "d4C"];
-const stamp = (g: string, text: string, f0: number, bg = RED, size = 110): Item => ({ key: `s-${g}`, kind: "stamp", text, f0, f1: sh(g).b, y: 13, x: TAGGED.includes(g) ? 64 : 50, rot: -3, bg, fg: "#ffffff", size });
+const stamp = (g: string, text: string, f0: number, bg = RED, size = 110): Item => ({ key: `s-${g}`, kind: "stamp", text, f0, f1: sh(g).b, y: 13, x: g === "d4C" ? 69 : TAGGED.includes(g) ? 64 : 50, rot: -3, bg, fg: "#ffffff", size });
 export const ITEMS = (): Item[] => ([
   stamp("hookW", "WINNER: GROK", W(0, "won"), BLK), stamp("payC", "$100,000 LIMIT", W(1, "barely"), BLK), stamp("honB", "NOT BUILDING PLANS", W(2, "engineer"), RED, 100),
   { key: "c-gpt", kind: "tag", text: "GPT-6.1 TERRA", f0: sh("g0").a, f1: sh("g0").b, y: 7, bg: AI_COL.gpt }, pill("fam", "THE BENNETTS", "two adults, 44 and 43", W(3, "mark"), 70, 50),
   stamp("conC", "$1,939 OVER", W(9, "over"), RED), stamp("jobC", "1,000 HOURS MAX", W(11, "1000"), BLK, 100),
   stamp("fac", "MODULAR HOUSE", W(15, "factory"), "#7a4fa8", 100),
   tag("gpt", "d1", "d1B"), tag("claude", "d2", "d2C"), tag("grok", "d3", "d3B"), tag("gemini", "d4", "d4C"), tag("gemini", "d5"),
-  stamp("d1B", "$87,659", W(17, "87700"), AI_COL.gpt), stamp("d2B", "$93,033", W(18, "93000"), AI_COL.claude), stamp("d3B", "$372 A YEAR", W(19, "lowest"), AI_COL.grok, 100), stamp("d4C", "REJECTED TWICE", W(20, "sent"), RED, 100), stamp("d5C", "701 OWNER HOURS", W(21, "700"), AI_COL.gemini, 90),
+  stamp("d1B", "$87,659", W(17, "87700"), AI_COL.gpt), stamp("d2B", "$93,033", W(18, "93000"), AI_COL.claude), stamp("d3B", "$372 A YEAR", W(19, "lowest"), AI_COL.grok, 100), stamp("d4C", "REJECTED TWICE", W(20, "sent"), RED, 84), stamp("d5C", "701 OWNER HOURS", W(21, "700"), AI_COL.gemini, 90),
   stamp("t1C", "HOTTEST INSIDE: 79°F", W(22, "80"), GRN, 90), stamp("t2B", "INSIDE: 61.6°F", W(23, "62"), "#1f56b8", 100), stamp("t3C", "NO POWER NEEDED", W(24, "lit"), GRN, 90),
   stamp("a2B", "$7,680 OF PANELS", W(26, "price"), RED, 90), stamp("f1B", "NO MORE SOLAR", W(27, "pulls"), AI_COL.grok, 100), stamp("f2C", "18,000 BTU", W(28, "bigger"), AI_COL.gemini, 110), stamp("f4B", "NO SHELTER", W(30, "down", 2), RED),
   stamp("s2", "65.7", W(34, "66"), GRN, 160), stamp("s2C", "$94,484", W(34, "94484"), GRN), stamp("l2B", "DISQUALIFIED", W(36, "disqualified"), RED),
