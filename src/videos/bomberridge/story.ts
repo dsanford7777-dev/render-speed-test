@@ -26,7 +26,7 @@ const CUTS: [string, number][] = [
   // cold open: the recovery party climbing to the wreck, the search, the cowboys, the flash
   ["open", 0], ["climb", C(0, "soldiers")], ["high", C(0, "13,000")], ["noidea", C(0, "they")],
   ["wreckup", A(1)], ["tenB", C(1, "with")],
-  ["week0", A(2)], ["ranges0", C(2, "planes")], ["climbers0", C(2, "climbers")], ["threeR", C(2, "3")], ["cowboys0", C(2, "in")], ["flash0", C(2, "flash")],
+  ["week0", A(2)], ["searchers0", W(2, "planes") - 26], ["threeR", C(2, "3")], ["cowboys0", C(2, "in")], ["flash0", C(2, "flash")],
   ["because", A(3)], ["sub1", C(3, "if")],
   // 1 A brand-new plane
   ["new", A(4)], ["ferry", C(4, "built")], ["fieldday", C(4, "pendleton")],
@@ -283,7 +283,7 @@ const SS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...with climbers from Utah helping: three men climbing the boulder slope, packs and ropes
   climbers: (s, f) => { const u = t(f - s.a), base = (dx: number, dz: number): V3 => gP(-60 + dx + 0.9 * u, 165 + dz);
     return { light: "search", dof: 0.6, focus: head(base(0, 0)), wreck: "worn", snow: "light",
-      people: [walker("sol1", base(0, 0)[0], base(0, 0)[1], base(0, 0)[2], 0.01, 0, "stern", { side: { phase: (u * 0.8) % 1, mirror: false, stride: 0.6 } }), walker("sol2", base(-2.6, -1.2)[0], base(-2.6, -1.2)[1], base(-2.6, -1.2)[2], 0.01, 0, "neutral", { side: { phase: (u * 0.8 + 0.4) % 1, mirror: false, stride: 0.6 } })],
+      people: [walker("sol1", base(0, 0)[0], base(0, 0)[1], base(0, 0)[2], 0.01, 0, "set", { side: { phase: (u * 0.8) % 1, mirror: false, stride: 0.6 } }), walker("sol2", base(-2.6, -1.2)[0], base(-2.6, -1.2)[1], base(-2.6, -1.2)[2], 0.01, 0, "set", { side: { phase: (u * 0.8 + 0.4) % 1, mirror: false, stride: 0.6 } })],
       cam: mv(s, f, { pos: add(base(-2, -1), -3.5, 2.6, -10.5), look: add(base(-2, -1), 0, 1.4, 0), fov: 50, roll: 0.04 }, { pos: add(base(-2, -1), -2.0, 2.2, -9.8), look: add(base(-2, -1), 0.5, 1.4, 0), fov: 50, roll: -0.04 }),
       subjects: [["the climbers", head(base(0, 0)), 0.4]] }; },
   // They were even told the one spot they'd missed: a ring around Cloud Peak: the board, the forest supervisor's ring
@@ -451,6 +451,9 @@ const parlourCam = (s: ShotDef, f: number, look: V3, d = 3.4, side = 0.6): Cam =
 /** a museum visitor or the historian among the blades */
 const MUS = (x: number, z: number): V3 => Rm(x, 0, z);
 const TODAY: Partial<St3> = { wreck: "bare", snow: "light" };
+/** the War Dads at their stone on the near shore: three older men, calm (a memorial: no grins) */
+const warDads = (): Person3[] => { const q = PLAQUE_SHORE, y = peakY(q[0], q[2]), at = (dx: number): V3 => [q[0] + dx, y, q[2] - 0.3];
+  return [P("dad1", at(1.5), "set", -1, { hw: [[q[0] + 0.9, y + 1.5, q[2] - 0.35]] }), P("dad2", at(2.7), "set", -1), P("dad3", at(-1.8), "set", 1)]; };
 
 const LONG: Record<string, (s: ShotDef, f: number) => St3> = {
   // ===== cold open =====
@@ -470,13 +473,18 @@ const LONG: Record<string, (s: ShotDef, f: number) => St3> = {
     cam: mv(s, f, { pos: add(TAILMID, -6, 1.5, -16), look: add(TAILMID, 0, 1.0, 0), fov: 40, roll: 0.03 }, { pos: add(TAILMID, -4.8, 1.9, -14), look: add(TAILMID, 0, 1.2, 0), fov: 40, roll: -0.02 }),
     subjects: [["the tail", TAILMID, 4]] }),
   // With ten men still on board.: back to 1943, the ten in a row under the wing
-  tenB: R("ten", (st) => far(st, 1.15)),
+  tenB: R("ten", (st) => { const q = far(st, 1.15); return { ...q, people: q.people!.map((p) => ({ ...p, expr: "set" as const })) }; }), // no grin over "still on board"
   // The Army had searched for it twice.: a search plane over the sagebrush hills
   week0: R("week"),
-  // Planes,: the search plane over the Bighorns
-  ranges0: R("ranges", mirrorRoll),
-  // climbers,: men on the boulder slope
-  climbers0: R("climbers"),
+  // Planes, climbers,: one shot holds both (never a cut per comma of a list): two climbers on the crest against the sky,
+  // the search plane crossing above them
+  searchers0: (s, f) => { const u = t(f - s.a), a = add(gP(-73, 230), 0, 0.55, 0), b = add(gP(-75.6, 229.4), 0, 0.4, 0), g0 = gP(-74.3, 230), c0 = gP(-74.3, 222.5), c1 = gP(-74.0, 223.2);
+    const cp: V3 = [g0[0] - 3 + 6 * u, g0[1] + 19, g0[2] + 24], side = (ph: number) => ({ side: { phase: ph % 1, mirror: false, stride: 0.6 } });
+    return { light: "search", dof: 0.2, focus: head(a), wreck: "worn", snow: "light",
+      people: [walker("sol1", a[0], a[1], a[2], 0.01, 0, "set", side(u * 0.8)), walker("sol2", b[0], b[1], b[2], 0.01, 0, "set", side(u * 0.8 + 0.4))],
+      cub: { p: cp, yaw: 0, bank: 0.12 },
+      cam: mv(s, f, { pos: add(c0, 0.6, 1.2, 0), look: add(g0, 0, 1.9, 0), fov: 38, roll: 0.03 }, { pos: add(c1, 0.2, 1.25, 0), look: add(g0, 0, 1.9, 0), fov: 38, roll: -0.03 }),
+      subjects: [["the climbers", head(a), 0.4], ["the search plane", cp, 3]] }; },
   // 3 whole mountain ranges.: high and wide over the peaks, ridge after ridge
   threeR: (s, f) => ({ light: "search", dof: 0, focus: Pk(-40, 110, 200), wreck: "worn", snow: "light", shadowR: 260,
     cam: mv(s, f, { pos: Pk(220, 170, -120), look: Pk(-60, 95, 220), fov: 42, roll: 0.03 }, { pos: Pk(200, 176, -100), look: Pk(-80, 98, 220), fov: 40, roll: -0.03 }),
@@ -633,8 +641,12 @@ const LONG: Record<string, (s: ShotDef, f: number) => St3> = {
   // 10 men.: the ten in a row under the wing
   ten: R("ten"),
   // Most of them 21 or 22.: along the faces, close
-  tenclose: (s, f) => { const st = wide(SS.ten(s, f)); const u = smooth((f - s.a) / Math.max(1, s.b - s.a));
-    return { ...st, light: "afternoon", cam: { pos: Fd(3.2 - 4.4 * u, 1.65, 1.0), look: Fd(1.6 - 4.4 * u, 1.6, 4.4), fov: 40, roll: 0.02 } }; },
+  // (its own five in one row with gaps and a camera that only drifts: a tracking move over the two rows cut a face)
+  tenclose: (s, f) => { const st = wide(SS.ten(s, f));
+    return { ...st, light: "afternoon",
+      people: ["penick", "shepard", "miller", "newburn", "bell"].map((w, i) => P(w, Fd(2.1 - 1.05 * i, 0.04, 4.2), i % 2 ? "set" : "smile", 0)),
+      cam: mv(s, f, { pos: Fd(0.5, 1.72, -0.7), look: Fd(0, 1.5, 4.2), fov: 40, roll: 0.02 }, { pos: Fd(-0.2, 1.7, -0.3), look: Fd(0, 1.5, 4.2), fov: 41, roll: -0.02 }),
+      subjects: [["the crew", Fd(0, 1.6, 4.2), 1.5]] }; },
 
   // ===== 3 The last call =====
   // Their orders were to fly to Grand Island, Nebraska: the route on the board
@@ -897,26 +909,26 @@ const LONG: Record<string, (s: ShotDef, f: number) => St3> = {
   myth: (s, f) => { const st = LONG.wrecktoday(s, f); return { ...st, light: "alpine", cam: { ...st.cam, roll: -st.cam.roll } }; },
   // The historian who has studied this crash says neither is true.: the historian in the museum among the blades
   historian: (s, f) => { const p = MUS(-1.9, 2.0);
-    return { light: "museum", dof: 0.5, focus: head(p), people: [P("historian", p, "neutral", -1)],
+    return { light: "museum", dof: 0.5, focus: head(p), people: [P("historian", p, "set", -1)],
       cam: mv(s, f, { pos: Rm(-1.0, 1.45, -1.6), look: Rm(-1.0, 1.4, 2.4), fov: 40, roll: 0.03 }, { pos: Rm(-1.0, 1.45, -1.2), look: Rm(-1.0, 1.4, 2.4), fov: 40, roll: -0.02 }),
       subjects: [["the historian", head(p), 0.2]] }; },
   // As she put it, you didn't send payroll with a bombing crew.: the historian, close, calm
   payroll: (s, f) => { const p = MUS(-1.9, 2.0);
-    return { light: "museum", dof: 0.7, focus: head(p), people: [P("historian", p, "neutral", -1)],
+    return { light: "museum", dof: 0.7, focus: head(p), people: [P("historian", p, "set", -1)],
       cam: kick(snap(add(p, 0.5, 1.5, -2.2), add(p, 0, 1.5, 0), f, s.a, { fov: 40, roll: -0.03 }, 1.5, 6), f, W(48, "payroll"), 0.5),
       subjects: [["the historian", head(p), 0.2]] }; },
 
   // ===== END Bomber Mountain =====
-  // A local group called the War Dads put up a plaque for the crew near Florence Lake: the plaque on its boulder by the lake
+  // A local group called the War Dads put up a plaque for the crew: the three War Dads at the stone by the lake, one with
+  // his hand on it (the line's subject is on screen, not only its object)
   plaque: (s, f) => { const q = PLAQUE_SHORE, pl: V3 = [q[0], peakY(q[0], q[2]) + 1.0, q[2]];
-    return { light: "alpine", dof: 0, focus: pl, ...TODAY, plaque: true, plaqueAt: q, shadowR: 160,
-      // close, looking a little under it: the plaque sits large in the upper middle, the caption on the grass below
-      cam: mv(s, f, { pos: add(pl, 2.3, 0.55, -4.4), look: add(pl, 0, -0.3, 0), fov: 40, roll: 0.03 }, { pos: add(pl, 1.9, 0.5, -3.9), look: add(pl, 0, -0.3, 0), fov: 40, roll: -0.02 }),
+    return { light: "alpine", dof: 0, focus: pl, ...TODAY, plaque: true, plaqueAt: q, shadowR: 160, people: warDads(),
+      cam: mv(s, f, { pos: add(pl, 0.9, 1.0, -7.0), look: add(pl, 0.4, 0.1, 0), fov: 34, roll: 0.03 }, { pos: add(pl, 0.6, 0.95, -6.4), look: add(pl, 0.4, 0.1, 0), fov: 34, roll: -0.02 }),
       subjects: [["the plaque", pl, 0.5]] }; },
-  // ...below the ridge.: the plaque close, the lake behind it, the ridge above
+  // ...near Florence Lake, below the ridge.: the wide, from the other side and higher, the men still at the stone
   plaquec: (s, f) => { const q = PLAQUE_SHORE, pl: V3 = [q[0], peakY(q[0], q[2]) + 1.0, q[2]];
-    return { light: "alpine", dof: 0.3, focus: pl, ...TODAY, plaque: true, plaqueAt: q, shadowR: 160,
-      cam: mv(s, f, { pos: add(pl, 0.8, 1.5, -5.2), look: add(pl, -0.3, 0.3, 0), fov: 44, roll: -0.03 }, { pos: add(pl, 0.7, 1.4, -4.6), look: add(pl, -0.3, 0.3, 0), fov: 44, roll: 0.02 }),
+    return { light: "alpine", dof: 0.3, focus: pl, ...TODAY, plaque: true, plaqueAt: q, shadowR: 160, people: warDads(),
+      cam: mv(s, f, { pos: add(pl, -4.5, 3.4, -10.5), look: add(pl, 0.5, 0.2, 6), fov: 40, roll: -0.03 }, { pos: add(pl, -4.1, 3.2, -9.8), look: add(pl, 0.5, 0.2, 6), fov: 40, roll: 0.02 }),
       subjects: [["the plaque", pl, 0.5]] }; },
   // And on August 22nd, 1946, the Forest Service gave that unnamed ridge a name. Bomber Mountain.: the ridge from the lake, held through the name
   todayR: R("today"),

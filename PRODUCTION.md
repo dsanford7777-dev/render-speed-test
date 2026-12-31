@@ -2,6 +2,8 @@
 
 > **Working on AIRunsEverything? Read `AI-CHANNEL.md` first.** It says which parts of this file apply there.
 
+> **Before planning any shot list, read `FAULTS.md`** (Daniel, Dec 30, 2026): the faults that failed reviews and the fix that cleared each one. After every fix round, add the new faults and their fixes there.
+
 This file and the Claude project doc `claude/production-checklist.md` hold the same checklist (synced Dec 4, 2026).
 
 ## Long-forms are back, on Paradox Town, made before the Short (Daniel, Dec 22, 2026)

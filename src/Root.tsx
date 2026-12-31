@@ -100,6 +100,8 @@ import { FiestaGrok, FIESTAGROK_FRAMES } from "./videos/fiestagrok/FiestaGrok";
 import { FiestaGem, FIESTAGEM_FRAMES } from "./videos/fiestagem/FiestaGem";
 import { Ideology, IDEOLOGY_FRAMES } from "./videos/ideology/Ideology";
 import { IdeologyLooks, SHEET_FRAMES } from "./videos/ideology/Sheet";
+import { EndCrime, END_CRIME_FRAMES } from "./videos/endcrime/EndCrime";
+import { EndCrimeLooks, EC_SHEET_FRAMES } from "./videos/endcrime/Sheet";
 import { BracketLong, BRACKETLONG_FRAMES } from "./videos/bracketlong/BracketLong";
 import { EasyWins, EASYWINS_FRAMES } from "./videos/easywins/EasyWins";
 import { UscIn, USCIN_FRAMES } from "./videos/uscin/UscIn";
@@ -117,6 +119,7 @@ import { ElecFour, ELECFOUR_FRAMES } from "./videos/elecfour/ElecFour";
 import { ElecLong, ELECLONG_FRAMES } from "./videos/eleclong/ElecLong";
 import { HeisRob, HEISROB_FRAMES } from "./videos/heisrob/HeisRob";
 import { Offer, OFFER_FRAMES } from "./videos/offer/Offer";
+import { Flips, FLIPS_FRAMES } from "./videos/flips/Flips";
 import { GreatCoach, GREATCOACH_FRAMES } from "./videos/greatcoach/GreatCoach";
 import { GreatLong, GREATLONG_FRAMES } from "./videos/greatlong/GreatLong";
 import { Uniforms, UNIFORMS_FRAMES } from "./videos/uniforms/Uniforms";
@@ -278,6 +281,8 @@ const FiestaGemPadded = padded(FiestaGem);
 const BracketLongPadded = padded(BracketLong);
 const IdeologyLooksPadded = padded(IdeologyLooks);
 const IdeologyPadded = padded(Ideology);
+const EndCrimePadded = padded(EndCrime);
+const EndCrimeLooksPadded = padded(EndCrimeLooks);
 const EasyWinsPadded = padded(EasyWins);
 const UscInPadded = padded(UscIn);
 const BamaInPadded = padded(BamaIn);
@@ -294,6 +299,7 @@ const ElecFourPadded = padded(ElecFour);
 const ElecLongPadded = padded(ElecLong);
 const HeisRobPadded = padded(HeisRob);
 const OfferPadded = padded(Offer);
+const FlipsPadded = padded(Flips);
 const GreatCoachPadded = padded(GreatCoach);
 const GreatLongPadded = padded(GreatLong);
 const UniformsPadded = padded(Uniforms);
@@ -539,6 +545,9 @@ export const Root: React.FC = () => (<>
   <Composition id="Ideology" component={Ideology} durationInFrames={IDEOLOGY_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="IdeologyPadded" component={IdeologyPadded} durationInFrames={IDEOLOGY_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="IdeologyLooksPadded" component={IdeologyLooksPadded} durationInFrames={SHEET_FRAMES + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="EndCrime" component={EndCrime} durationInFrames={END_CRIME_FRAMES} fps={30} width={1920} height={1080} />
+  <Composition id="EndCrimePadded" component={EndCrimePadded} durationInFrames={END_CRIME_FRAMES + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="EndCrimeLooksPadded" component={EndCrimeLooksPadded} durationInFrames={EC_SHEET_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="BracketLong" component={BracketLong} durationInFrames={BRACKETLONG_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="BracketLongPadded" component={BracketLongPadded} durationInFrames={BRACKETLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="EasyWins" component={EasyWins} durationInFrames={EASYWINS_FRAMES} fps={30} width={1080} height={1920} />
@@ -561,6 +570,7 @@ export const Root: React.FC = () => (<>
   <Composition id="ElecLong" component={ElecLong} durationInFrames={ELECLONG_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="HeisRob" component={HeisRob} durationInFrames={HEISROB_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Offer" component={Offer} durationInFrames={OFFER_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Flips" component={Flips} durationInFrames={FLIPS_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="GreatCoach" component={GreatCoach} durationInFrames={GREATCOACH_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="GreatLong" component={GreatLong} durationInFrames={GREATLONG_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="Uniforms" component={Uniforms} durationInFrames={UNIFORMS_FRAMES} fps={30} width={1080} height={1920} />
@@ -578,6 +588,7 @@ export const Root: React.FC = () => (<>
   <Composition id="ElecLongPadded" component={ElecLongPadded} durationInFrames={ELECLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="HeisRobPadded" component={HeisRobPadded} durationInFrames={HEISROB_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="OfferPadded" component={OfferPadded} durationInFrames={OFFER_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="FlipsPadded" component={FlipsPadded} durationInFrames={FLIPS_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="GreatCoachPadded" component={GreatCoachPadded} durationInFrames={GREATCOACH_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="GreatLongPadded" component={GreatLongPadded} durationInFrames={GREATLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="UniformsPadded" component={UniformsPadded} durationInFrames={UNIFORMS_FRAMES + PAD} fps={30} width={1080} height={1920} />

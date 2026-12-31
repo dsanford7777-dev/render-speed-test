@@ -43,27 +43,6 @@
   },
   {
     "channel": "ai",
-    "videoId": "k7y4dbNhHfM",
-    "release": "Fiesta-20261222-1837",
-    "publishAt": "2026-12-30T16:00:00Z",
-    "comment": "Utah or Miami tonight?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "A5iMLOs-bJY",
-    "release": "FiestaGrok-20261222-1843",
-    "publishAt": "2026-12-30T22:00:00Z",
-    "comment": "Go for it on 4th and 10, or punt?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "I3WamzbDDB4",
-    "release": "FiestaGem-20261222-1828",
-    "publishAt": "2026-12-31T01:00:00Z",
-    "comment": "Onside kick or kick it deep?"
-  },
-  {
-    "channel": "ai",
     "videoId": "IDNJdBjG-_E",
     "release": "MascotCfb-20261223-2112",
     "publishAt": "2027-01-05T16:00:00Z",
@@ -267,13 +246,6 @@
   },
   {
     "channel": "shorts",
-    "videoId": "LexXJU-9mnM",
-    "release": "Libertybell-20261227-2358",
-    "publishAt": "2026-12-30T16:00:00Z",
-    "comment": "Should they have left that first crack alone? And if you've seen the bell in person, did you notice the thin crack running up from the wide one?"
-  },
-  {
-    "channel": "shorts",
     "videoId": "oYSZlYbUpfs",
     "release": "Monument-20261227-2319",
     "publishAt": "2026-12-31T16:00:00Z",
@@ -306,5 +278,19 @@
     "release": "BamaLong-20261230-0322",
     "publishAt": "2027-01-03T18:00:00Z",
     "comment": "Should a loss in the SEC count less than a loss anywhere else? And if Alabama goes in, who comes out?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "EXkSNqw-Qwk",
+    "release": "Flips-20261230-1415",
+    "publishAt": "2027-02-02T16:00:00Z",
+    "comment": "Which decommitment hurt your school the most?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "LCOq4jbxpDM",
+    "release": "EndCrime-20261230-0426",
+    "publishAt": "2027-02-21T18:00:00Z",
+    "comment": "12 out of 12 votes went to the mayor with the worst grade. Which city would you move to?"
   }
 ]
