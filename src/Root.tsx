@@ -102,6 +102,8 @@ import { Ideology, IDEOLOGY_FRAMES } from "./videos/ideology/Ideology";
 import { IdeologyLooks, SHEET_FRAMES } from "./videos/ideology/Sheet";
 import { EndCrime, END_CRIME_FRAMES } from "./videos/endcrime/EndCrime";
 import { EndCrimeLooks, EC_SHEET_FRAMES } from "./videos/endcrime/Sheet";
+import { Movies, MOVIES_FRAMES } from "./videos/movies/Movies";
+import { MoviesLooks, MV_SHEET_FRAMES } from "./videos/movies/Sheet";
 import { BracketLong, BRACKETLONG_FRAMES } from "./videos/bracketlong/BracketLong";
 import { EasyWins, EASYWINS_FRAMES } from "./videos/easywins/EasyWins";
 import { UscIn, USCIN_FRAMES } from "./videos/uscin/UscIn";
@@ -283,6 +285,8 @@ const IdeologyLooksPadded = padded(IdeologyLooks);
 const IdeologyPadded = padded(Ideology);
 const EndCrimePadded = padded(EndCrime);
 const EndCrimeLooksPadded = padded(EndCrimeLooks);
+const MoviesPadded = padded(Movies);
+const MoviesLooksPadded = padded(MoviesLooks);
 const EasyWinsPadded = padded(EasyWins);
 const UscInPadded = padded(UscIn);
 const BamaInPadded = padded(BamaIn);
@@ -548,6 +552,9 @@ export const Root: React.FC = () => (<>
   <Composition id="EndCrime" component={EndCrime} durationInFrames={END_CRIME_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="EndCrimePadded" component={EndCrimePadded} durationInFrames={END_CRIME_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="EndCrimeLooksPadded" component={EndCrimeLooksPadded} durationInFrames={EC_SHEET_FRAMES + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="Movies" component={Movies} durationInFrames={MOVIES_FRAMES} fps={30} width={1920} height={1080} />
+  <Composition id="MoviesPadded" component={MoviesPadded} durationInFrames={MOVIES_FRAMES + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="MoviesLooksPadded" component={MoviesLooksPadded} durationInFrames={MV_SHEET_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="BracketLong" component={BracketLong} durationInFrames={BRACKETLONG_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="BracketLongPadded" component={BracketLongPadded} durationInFrames={BRACKETLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="EasyWins" component={EasyWins} durationInFrames={EASYWINS_FRAMES} fps={30} width={1080} height={1920} />
