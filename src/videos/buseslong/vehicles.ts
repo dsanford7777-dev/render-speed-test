@@ -88,8 +88,11 @@ export class Bus {
       // the crossing arm: a yellow bar on the right front corner of the bumper, folded across the bumper; it swings out to
       // point straight ahead
       const cp = new THREE.Group(); cp.position.set(xh + 0.24, 0.68, 0.95); G.add(cp); this.crossPivot = cp;
-      const bar = lam("bsCross", () => ({ color: "#f2c21c" }));
-      mesh(cp, box(-0.03, -0.035, -1.75, 0.03, 0.035, 0), bar, false); mesh(cp, box(-0.035, -0.04, -1.78, 0.035, 0.04, -1.7), black, false);
+      // a thick bar (8 x 14 cm) in five bands, yellow and black, with a red end cap: it reads against the bus, the road
+      // and the grass (a plain yellow bar on a yellow bus read as a bumper stripe)
+      const bar = lam("bsCross", () => ({ color: "#f2c21c" })), cap = lam("bsCrossCap", () => ({ color: "#d8342a" }));
+      for (let k = 0; k < 5; k++) mesh(cp, box(-0.04, -0.07, -0.35 * (k + 1), 0.04, 0.07, -0.35 * k), k % 2 ? black : bar, false);
+      mesh(cp, box(-0.045, -0.075, -1.8, 0.045, 0.075, -1.74), cap, false);
       mesh(cp, box(-0.06, -0.08, -0.06, 0.06, 0.08, 0.06), black, false); }
     // "SCHOOL BUS": a board on the roof at the front, and one along the left side under the windows
     // the front board: on a 1930s bus a board on the roof; on today's, painted into the front above the windshield
@@ -135,6 +138,36 @@ export class Cabin {
       for (const x of [a + 0.03, b - 0.03]) mesh(G, new THREE.SphereGeometry(0.11, 14, 10).translate(x, CABIN.top - 0.1, z), pad);
       for (const x of [a + 0.15, b - 0.15]) mesh(G, box(x - 0.04, 0, z - 0.04, x + 0.04, 0.3, z + 0.04), black);
     }
+  }
+}
+
+/** the inside of the horse-drawn school car (Wayne Works, 1892): plank walls, posts with open window gaps above, and a
+ *  long wooden bench along each side wall. Same local frame as Cabin: the aisle along z, the camera's end at -z, the
+ *  floor at y = 0, open above and at the camera's end */
+export class HackCabin {
+  g = new THREE.Group();
+  /** the benches' seat height (local y of the plank's top) and their inner edge (|x|) */
+  static SEAT = { y: 0.46, x: 0.43 };
+  constructor() {
+    const G = this.g, floor = lam("bsHkFloor", () => ({ color: "#5a3a26" })), wall = lam("bsHkWall", () => ({ color: "#8a5a34" })), plank = lam("bsHkSeat", () => ({ color: "#c8a26a" })),
+      seam = lam("bsHkSeam", () => ({ color: "#5a3a22" }));
+    mesh(G, box(-0.85, -0.12, -1.9, 0.85, 0, 1.9), floor, false);
+    for (const s of [-1, 1]) {
+      // the side wall up to the sill, posts every 0.62 m above it, the top rail
+      mesh(G, box(s * 0.85 - 0.04, 0, -1.9, s * 0.85 + 0.04, 1.2, 1.9), wall, false);
+      for (let z = -1.9; z <= 1.92; z += 0.62) mesh(G, box(s * 0.85 - 0.04, 1.2, z - 0.04, s * 0.85 + 0.04, 1.9, z + 0.04), wall, false);
+      mesh(G, box(s * 0.85 - 0.05, 1.9, -1.9, s * 0.85 + 0.05, 2.0, 1.9), wall, false);
+      mesh(G, box(s * 0.85 - 0.06, 1.17, -1.9, s * 0.85 + 0.06, 1.22, 1.9), seam, false);
+      // the bench: a light plank seat, a front apron under its edge, four legs to the floor, three seams across it
+      const a = Math.min(s * 0.83, s * 0.43), b = Math.max(s * 0.83, s * 0.43), ie = s * 0.43;
+      mesh(G, box(a, 0.40, -1.7, b, 0.46, 1.7), plank);
+      mesh(G, box(ie - 0.025, 0.32, -1.7, ie + 0.025, 0.40, 1.7), wall);
+      for (const z of [-1.6, -0.55, 0.55, 1.6]) mesh(G, box(ie + s * 0.04 - 0.035, 0, z - 0.035, ie + s * 0.04 + 0.035, 0.40, z + 0.035), seam);
+      for (const z of [-0.85, 0, 0.85]) mesh(G, box(a, 0.461, z - 0.012, b, 0.463, z + 0.012), seam, false);
+    }
+    // the end wall with one small open window (no glass: a dark pane read as a black hole behind the children)
+    mesh(G, box(-0.85, 0, 1.86, 0.85, 1.2, 1.94), wall, false); mesh(G, box(-0.85, 1.75, 1.86, 0.85, 2.0, 1.94), wall, false);
+    mesh(G, box(-0.85, 1.2, 1.86, -0.25, 1.75, 1.94), wall, false); mesh(G, box(0.25, 1.2, 1.86, 0.85, 1.75, 1.94), wall, false);
   }
 }
 

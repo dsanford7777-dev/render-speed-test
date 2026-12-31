@@ -86,6 +86,7 @@ README-qbtiers.md).
 a single game (see greatcoach.py and README-greatcoach.md).
 "heisrob" (folder heisman-robbed): vote again in eight Heisman races, before and after the bowl games (see heisrob.py and
 README-heisrob.md).
+"movies" (folder movies-10): ten movie futures, and three villains judged as an AI and as a human (see movies.py and README-movies.md).
 "flips" (folder flips-12): twelve recruiting flips, which one hurt the old school most, and one undo (see flips.py and README-flips.md).
 "electric" (folder electric-16): a 16-player bracket for the most electrifying college football player, voted head to head
 (see electric.py and README-electric.md).
@@ -163,7 +164,7 @@ SCHEMA_SEC = {"type": "object", "additionalProperties": False, "required": SCHEM
 SCHEMA_FULL = {"type": "object", "additionalProperties": False, "required": SCHEMA_NR["required"] + ["stats_effect", "history_effect", "awards_effect"],
                "properties": {**SCHEMA_NR["properties"], "stats_effect": {"type": "string"}, "history_effect": {"type": "string"}, "awards_effect": {"type": "string"}}}
 NR_FORMATS = {"cfp12nr": "prompt-norank.md", "cfp12sec": "prompt-secbias.md", "cfp12blind": "prompt-blind.md"}
-FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp12easy", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks", "cfpswapin", "cfprepicks", "dream", "bowls", "fiesta", "crossing", "mascots", "alltime", "dominant", "uniforms", "qbtiers", "greatcoach", "relegation", "takeover", "street", "zombies", "virus", "heisrob", "electric", "offer", "dreamoff", "island", "crime", "champs", "flips", "undefeated", "gamegrade")
+FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp12easy", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks", "cfpswapin", "cfprepicks", "dream", "bowls", "fiesta", "crossing", "mascots", "alltime", "dominant", "uniforms", "qbtiers", "greatcoach", "relegation", "takeover", "street", "zombies", "virus", "heisrob", "electric", "offer", "dreamoff", "island", "crime", "champs", "flips", "undefeated", "movies", "gamegrade")
 
 
 SCHEMA24 = {"type": "object", "additionalProperties": False,
@@ -629,6 +630,10 @@ def main():
         sys.path.insert(0, HERE)
         import electric
         return electric.run(a, sys.modules[__name__])
+    if a.format == "movies":
+        sys.path.insert(0, HERE)
+        import movies
+        return movies.run(a, sys.modules[__name__])
     if a.format == "flips":
         sys.path.insert(0, HERE)
         import flips

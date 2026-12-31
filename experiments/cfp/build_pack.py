@@ -116,6 +116,11 @@ if os.path.isfile(os.path.join(folder, "electrifying.csv")):     # the most elec
     import electric
     electric.write_pack(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "movies.json")):    # the movie futures: their sheet is printed by movies.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import movies
+    movies.write_pack(folder)
+    sys.exit(0)
 if os.path.isfile(os.path.join(folder, "flips.json")):     # the recruiting flips: their sheet is printed by flips.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import flips
