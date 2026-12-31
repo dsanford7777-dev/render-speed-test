@@ -162,3 +162,12 @@ export const salvageTex = () => ctex("bmSalvage", 512, 192, (g, r) => {
   g.beginPath(); g.moveTo(52, 100); g.lineTo(466, 92); g.stroke();
   g.fillStyle = "#4a525c"; for (let x = 70; x <= 450; x += 34) for (const y of [56, 116, 146]) { g.beginPath(); g.arc(x + 4 * r(), y - x * 0.02, 5, 0, 6.3); g.fill(); }
 });
+
+/** an empty rescue stretcher seen from its side and a little above: khaki canvas between two wooden poles with grips */
+export const litterTex = () => ctex("bmLitter", 512, 80, (g) => {
+  g.clearRect(0, 0, 512, 80);
+  g.fillStyle = "#a39466"; g.strokeStyle = INK; g.lineWidth = 7; g.lineJoin = "round";
+  g.beginPath(); g.moveTo(58, 22); g.lineTo(454, 22); g.lineTo(440, 62); g.lineTo(72, 62); g.closePath(); g.fill(); g.stroke();
+  for (const y of [20, 58]) { g.lineCap = "round"; g.strokeStyle = INK; g.lineWidth = 18; g.beginPath(); g.moveTo(12, y); g.lineTo(500, y); g.stroke();
+    g.strokeStyle = "#8a5a30"; g.lineWidth = 9; g.beginPath(); g.moveTo(12, y); g.lineTo(500, y); g.stroke(); }
+});
