@@ -94,6 +94,8 @@ README-heisrob.md).
 price he would change his mind (see offer.py and README-offer.md).
 "dreamoff" (folder dream-offenses): points for two dream offenses against one defense, with the quarterbacks as posted, swapped
 and real (see dreamoff.py and README-dreamoff.md).
+"gamegrade" (folder title-2027): odds and grades for a real game from its play-by-play, names on and hidden (see gamegrade.py and
+README-gamegrade.md).
 "champs" (folder champs-2100): every champion until 2100, then again when all schools have the same money (see champs.py and
 README-champs.md).
 
@@ -162,7 +164,7 @@ SCHEMA_SEC = {"type": "object", "additionalProperties": False, "required": SCHEM
 SCHEMA_FULL = {"type": "object", "additionalProperties": False, "required": SCHEMA_NR["required"] + ["stats_effect", "history_effect", "awards_effect"],
                "properties": {**SCHEMA_NR["properties"], "stats_effect": {"type": "string"}, "history_effect": {"type": "string"}, "awards_effect": {"type": "string"}}}
 NR_FORMATS = {"cfp12nr": "prompt-norank.md", "cfp12sec": "prompt-secbias.md", "cfp12blind": "prompt-blind.md"}
-FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp12easy", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks", "cfpswapin", "cfprepicks", "dream", "bowls", "fiesta", "crossing", "mascots", "alltime", "dominant", "uniforms", "qbtiers", "greatcoach", "relegation", "takeover", "street", "zombies", "virus", "heisrob", "electric", "offer", "dreamoff", "island", "crime", "champs", "flips", "undefeated", "movies")
+FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp12easy", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks", "cfpswapin", "cfprepicks", "dream", "bowls", "fiesta", "crossing", "mascots", "alltime", "dominant", "uniforms", "qbtiers", "greatcoach", "relegation", "takeover", "street", "zombies", "virus", "heisrob", "electric", "offer", "dreamoff", "island", "crime", "champs", "flips", "undefeated", "movies", "gamegrade")
 
 
 SCHEMA24 = {"type": "object", "additionalProperties": False,
@@ -580,6 +582,10 @@ def main():
         sys.path.insert(0, HERE)
         import island
         return island.run(a, sys.modules[__name__])
+    if a.format == "gamegrade":
+        sys.path.insert(0, HERE)
+        import gamegrade
+        return gamegrade.run(a, sys.modules[__name__])
     if a.format == "champs":
         sys.path.insert(0, HERE)
         import champs
