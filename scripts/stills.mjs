@@ -14,7 +14,9 @@ const serveUrl = await bundle({
   webpackOverride: (c) => BX ? { ...c, resolve: { ...c.resolve, alias: { ...(c.resolve?.alias ?? {}), "@remotion/google-fonts/Montserrat": path.resolve("scripts/font-stub.js") } } } : c,
 });
 const composition = await selectComposition({ serveUrl, id: `${comp}Padded`, chromiumOptions: { gl: "swangle" }, ...(BX ? { browserExecutable: BX } : {}) });
-for (const f of list.split(",").map(Number)) {
+const todo = list.split(",").map(Number);
+// STILLS_JOBS=3: that many frames at a time from the one bundle (three separate runs of this script ran a 15 GB machine out of memory)
+await Promise.all(Array.from({ length: Number(process.env.STILLS_JOBS) || 1 }, async () => { for (let f = todo.shift(); f !== undefined; f = todo.shift()) {
   const t0 = Date.now(), dir = path.join(out, `tmp_${f}`);
   await renderFrames({
     composition, serveUrl, outputDir: dir, imageFormat: "jpeg", jpegQuality: 88, scale: Number(scale), concurrency: 1,
@@ -26,4 +28,4 @@ for (const f of list.split(",").map(Number)) {
   fs.renameSync(path.join(dir, files[files.length - 1]), path.join(out, `f${String(f).padStart(4, "0")}.jpg`));
   fs.rmSync(dir, { recursive: true });
   console.log("still", f, ((Date.now() - t0) / 1000).toFixed(1) + "s");
-}
+} }));

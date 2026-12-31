@@ -30,7 +30,7 @@ export type SetG = { group: THREE.Group; tick?: (t: number) => void };
 const floor = (b: Batch, key: string, tex: () => THREE.Texture, tile: number) => b.add(B(-70, -0.3, -8, 70, 0.05, 90, tile), lam("gsFl_" + key, () => ({ map: tex() })));
 const put = (G: THREE.Object3D, k: string, x: number, y: number, z: number, s = 1, ry = 0) => { const o = food(k); o.position.set(x, y, z); o.scale.setScalar(s); o.rotation.y = ry; G.add(o); };
 
-const kitchen = (): SetG => { const G = new THREE.Group(), b = new Batch(); floor(b, "kit", () => tileTex("kit", "#d8b98c", "#c4a274"), 5);
+export const kitchen = (): SetG => { const G = new THREE.Group(), b = new Batch(); floor(b, "kit", () => tileTex("kit", "#d8b98c", "#c4a274"), 5);
   const wall = M("gsKW", "#f3dfae"), cab = M("gsCab", "#4f8f8a"), cabD = M("gsCabD", "#3f7672"), top = M("gsTop", "#f7f3ea"), tile = lam("gsKT", () => ({ map: tileTex("ktile", "#fdfaf2", "#d6e4e0") })), kn = M("gsKn", "#e0b33a"), wh = M("gsWh", "#f6f4ee"), dk = M("gsDk", "#33373f");
   b.add(B(-16, 0, 23, 16, 12, 23.4), wall); for (const s of [-1, 1]) b.add(B(s * 13 - 0.2, 0, -8, s * 13 + 0.2, 12, 23), wall);
   // counter run, tiles, wall cupboards with a window in the middle
