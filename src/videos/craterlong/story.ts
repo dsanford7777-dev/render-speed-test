@@ -2,7 +2,7 @@
 // is still). Cuts come from the narration (timeline.ts) and are snapped onto caption-group starts, so no caption runs across a
 // cut. The shot plan is /mnt/project-files/longforms/craterlong/shotplan.md. Sets: the Short's farm and office
 // (../crater/place.ts) and the long-form's own (clplace.ts); cameras mostly sit on the -z side looking toward +z (world +x
-// is screen LEFT). Lines 34-38 (a writer's account of Justice Department files) are shown as files, offices and people
+// is screen LEFT). Lines 34-38 (Janine Roberts' account of Justice Department files, credited to her on screen) are shown as files, offices and people
 // reading, never as proven fact. Plain data only: the plan check bundles this file without three.js.
 import type { Expr } from "../bridge/toon";
 import type { Gait } from "../hayes/horse";
@@ -765,12 +765,15 @@ const SS: Record<string, (s: ShotDef, f: number) => St3> = {
   daly: (s, f) => { const D0 = RP(-0.3, 0.7), cam = orbit(s, f, D0, [-10, -2], [4.5, 4.4], [2.2, 2.2], 36, 1.2);
     return room("justice", cam, [P("daly", D0, "resolve", 0.1)], { roomSign: undefined, subjects: [["Daly", head(D0), 0.25]] }); },
   // wrote that the evidence indicated a secret sabotage deal with Oppenheimer.: closer: he reads his memo through, troubled
-  memo: (s, f) => { const D0 = RP(-0.3, 0.7), cam = orbit(s, f, D0, [16, 6], [3.0, 2.5], [1.5, 1.5], 34, 1.25), H = held(cam, D0, "memo", 1.08);
-    return room("justice", cam, [P("daly", D0, "nervous", 0.2, { low: true, hw: H.hw })], { cards: [H.card], grips: H.grips, subjects: [["Daly", head(D0), 0.25], ["the memo", H.card.p, 0.05]] }); },
-  // He pointed to how secretly the mine had been shut,: dusk, the plant behind a chained gate, a man in a hat closing it quietly
-  secretly: (s, f) => { const G0 = gF(GATE.gx, GATE.z), W0 = add(G0, -1.4, 0, -0.5), fence: Prop[] = [-15, -5, 9, 19].map((dx) => ({ k: "fence" as const, p: add(G0, dx, 0, 0) }));
-    return farm("night", gcam(s, f, add(G0, 0, 0, -0.5), [14, 4], 8.0, 38, 2.0, 1.8), [P("manager", W0, "nervous", 0.3, { side: { phase: 0, mirror: true, stand: true, carry: add(G0, -0.2, 1.0, 0) } })], { closed: true, noSigns: true, noEngine: true,
-      props: [...fence, { k: "post", p: add(G0, -2, 0, 0), s: 0.62 }, { k: "post", p: add(G0, 2, 0, 0), s: 0.62 }], glows: [{ p: add(W0, 0.3, 1.1, -0.2), s: 0.7 }], subjects: [["the man", head(W0), 0.25]] }); },
+  // (MP4 review 1, fault 1: the new DALY'S MEMO pill touched his crown at the end of the push-in): the push ends 0.6 m further back
+  memo: (s, f) => { const D0 = RP(-0.3, 0.7), cam = orbit(s, f, D0, [16, 6], [3.4, 3.1], [1.5, 1.5], 34, 1.25), H = held(cam, D0, "memo", 1.08);
+    return room("justice", cam, [P("daly", D0, "nervous", 0.2, { low: true, hw: H.hw })], { roomSign: undefined, cards: [H.card], grips: H.grips, subjects: [["Daly", head(D0), 0.25], ["the memo", H.card.p, 0.05]] }); },
+  // He pointed to how secretly the mine had been shut,: the closed plant in daylight behind its chained gate, nobody there.
+  // (MP4 review 1, fault 2: a lone nervous man with a lantern at the gate at night acted out the unproven secret shutdown and read
+  // as the culprit): no person does the deed; the claim stays Daly's, in Roberts' account (the attribution pill over it)
+  secretly: (s, f) => { const G0 = gF(GATE.gx, GATE.z), fence: Prop[] = [-15, -5, 9, 19].map((dx) => ({ k: "fence" as const, p: add(G0, dx, 0, 0) }));
+    return farm("day", gcam(s, f, add(G0, 0, 0, 2), [-12, -4], 13.0, 40, 2.2, 3.0), [], { closed: true, noSigns: true, noEngine: true,
+      props: [...fence, { k: "post", p: add(G0, -2, 0, 0), s: 0.62 }, { k: "post", p: add(G0, 2, 0, 0), s: 0.62 }], subjects: [["the closed plant", Fm(PLANT1.x, 4, PLANT1.z), 4]] }); },
   // and to Arkansas diamonds being sold to a Fifth Avenue firm in New York.: Fifth Avenue: a dealer carrying a small box past its street sign
   fifth: (s, f) => { const tt = t(f - s.a), D0 = walkFlat("dealer", Cy(CITY.fifth + 4, 0, 0)[0], 0.15, -1.4, -0.9, tt, "smile"), SG = Cy(CITY.fifth - 1.8, 0.15, KERB + 0.5); // ahead of where he stops (fault 16: the post ran through his face)
    
@@ -946,10 +949,12 @@ const SS: Record<string, (s: ShotDef, f: number) => St3> = {
   buried: (s, f) => { const u = smooth(u01(s, f)), S0 = gv(0, 0);
     return farm("day", { pos: add(S0, 6 - 6 * u, 3.0, -16), look: add(S0, -1, 1.2, 2), fov: 38, roll: 0.01 }, [P("wife", gv(1.4, -0.6), "sad", -0.4, { extra: true })], { props: [{ k: "headstone", p: S0 }, { k: "flowers", p: add(S0, 0, 0, -0.45) }, { k: "stones", p: gv(-6, 2) }, { k: "stones", p: gv(4, 3) }],
       subjects: [["the headstone", add(S0, 0, 0.8, 0), 0.4]] }); },
-  // Bad luck, or sabotage?: the burnt-out plant at dusk, a man in a hat looking at it
-  badluck: (s, f) => { const A0 = YARD2(-2, -6), u = smooth(u01(s, f));
-    return farm("night", { pos: add(A0, 2.5 - 3 * u, 1.75, -4.5), look: add(A0, 0.5, 2.6, 10), fov: 38, roll: 0.01 }, [P("austin", A0, "weary", 0.3, { heading: 0, extra: true, low: true })], { plants: ["closed" as never, "burnt"].map((x, i) => (i === 0 ? "whole" : x)) as St3["plants"], noSigns: true, noEngine: true,
-      smoke: smokeFrom([Fm(PLANT2.x, 4, PLANT2.z + 3)], f, 0.5, 4), subjects: [["the ruin", Fm(PLANT2.x, 4, PLANT2.z), 4]] }); },
+  // Bad luck, or sabotage?: the morning after, father and son facing the camera in front of their burnt plant, dismayed.
+  // (MP4 review 1, note: Austin was a faceless, back-turned dark figure alone at night by the ruin, under "sabotage?", and read as
+  // the culprit): both victims together in daylight, faces to the lens, the smoking ruin behind them
+  badluck: (s, f) => { const A0 = YARD2(-1.6, -3), H0 = YARD2(-2.8, -3.2), cam = gcam(s, f, YARD2(-1.2, -3), [-18, -10], 6.6, 38, 1.7, 1.75);
+    return farm("day", cam, [P("austin", A0, "sad", -0.15), P("howard", H0, "nervous", 0.25)], { plants: ["whole", "burnt"], noSigns: true, noEngine: true,
+      smoke: smokeFrom([Fm(PLANT2.x, 4, PLANT2.z + 3)], f, 0.5, 4), subjects: [["Austin", head(A0), 0.25], ["Howard", head(H0), 0.25], ["the ruin", Fm(PLANT2.x, 4, PLANT2.z), 4]] }); },
   // Either way, the companies lost.: the Short's manager with the LOSS ledger, seen again further back
   lost2: RS("company", (st) => far(st, 1.25)),
   // And the farmer's field ended up belonging to anyone with a shovel.: today's field full of diggers; the camera cranes up and back
@@ -988,6 +993,7 @@ export const whipAt = (s: ShotDef, f: number) => (WHIP.has(s.g) ? Math.max(0, 1 
 export type Item = { /* a solid pill is at full size from its first frame (a label carried across cuts) */ key: string; kind: "stamp" | "pill" | "call"; text: string; sub?: string; f0: number; f1: number; y: number; x?: number; solid?: boolean; subSize?: number; rot?: number; bg?: string; fg?: string; size?: number };
 const B = (g: string) => SHOTS.find((x) => x.g === g)!.b;
 const S0 = (g: string) => SHOTS.find((x) => x.g === g)!.a;
+const ROBERTS_SUB = "writer · her account of Justice Dept. files";
 const DARK = "#2a2230", RED = "#c0302a", GREEN = "#2e6a3e";
 /** a pill from a word (or its shot's start) to the end of a shot */
 const pill = (key: string, text: string, sub: string | undefined, f0: number, g: string, size = 60): Item => ({ key, kind: "pill", text, sub, f0, f1: B(g), y: 18, size, subSize: 58 });
@@ -1049,14 +1055,22 @@ export const ITEMS = (): Item[] => ([
   { ...pill("oppen", "ERNEST OPPENHEIMER", "De Beers", W(31, "ernest"), "london"), x: 36 },
   stamp("4344", "1943-1944", W(32, "1943"), "bureau", DARK, -3),
   { ...stamp("32", "32 DIAMONDS", W(32, "32"), "found32", GREEN, 3), x: 74 },
-  { ...pill("jdfiles", "JUSTICE DEPARTMENT FILES", "a writer's account", W(34, "justice"), "files", 54), x: 28 },
+  // (MP4 review 1, fault 1: the writer was never named, so "She writes" pointed at no one): her name pill where the voice says
+  // "a writer", and again at "She writes"
+  { ...pill("roberts1", "JANINE ROBERTS", ROBERTS_SUB, S0("files"), "files"), y: 14, solid: true },
   { ...pill("vitt", "GEORGE VITT", "engineer", W(34, "george"), "vitt"), x: 60.5 },
   stamp("1942", "1942", W(34, "1942,"), "writer", DARK, 3, 120),
   // (contact review 1, fault 15: Vitt's claims were acted out as plain events): each acted shot carries the attribution, one
-  // item per shot (a label ends with its shot), right of the action
-  ...(["destroy", "hidden", "waste", "rich"] as const).map((g): Item => ({ ...pill("claim-" + g, "VITT'S CLAIM", "a writer's account", S0(g), g, 66), x: 76, solid: g !== "destroy" })),
+  // item per shot (a label ends with its shot), right of the action. (MP4 review 1, fault 1: the sub named no one): "in Roberts'
+  // account", her full name pill having come up two shots before; "in Janine Roberts' account" made the pill too wide and it
+  // landed on Vitt's head in #97 and #99
+  ...(["destroy", "hidden", "waste", "rich"] as const).map((g): Item => ({ ...pill("claim-" + g, "VITT'S CLAIM", "in Roberts' account", S0(g), g, 66), x: 76, solid: g !== "destroy" })),
   pill("daly", "THOMAS DALY", "Justice Department lawyer", W(36, "thomas"), "daly"),
-  pill("fifth", "FIFTH AVENUE", "New York", W(37, "fifth"), "fifth"),
+  // (MP4 review 1, fault 1: Daly's memo shots carried no attribution and played as fact): one pill per shot, solid so it reads as
+  // one label across the cuts; on Fifth Avenue it gives way to the street's name pill, which keeps the attribution
+  ...(["memo", "secretly", "fifth"] as const).map((g): Item => ({ ...pill("dalymemo-" + g, "DALY'S MEMO", "in Janine Roberts' account", S0(g), g), y: 14, solid: true, ...(g === "fifth" ? { f1: W(37, "fifth") } : {}) })),
+  { ...pill("fifth", "FIFTH AVENUE", "in Janine Roberts' account", W(37, "fifth"), "fifth"), y: 14, solid: true },
+  { ...pill("roberts2", "JANINE ROBERTS", ROBERTS_SUB, S0("shewrites"), "shewrites"), y: 14, solid: true },
   stamp("never", "NEVER PROVEN", W(38, "never"), "proven", DARK, -3),
   stamp("1972", "1972", W(41, "1972,"), "bought72", DARK, 3, 120),
   stamp("750", "$750,000", W(41, "$750,000"), "price", GREEN, -3, 120),
