@@ -75,7 +75,7 @@ I = [
  ("tomato-sauce", "Tomato sauce, can", S, "8 oz", 0.69, 0.69, 227, 365, 40, 1.6, 1.6, 16, 0.4, "shelf", "2026-08-11", "produce"),
 ]
 KEYS = ("code", "name", "store", "pack", "price", "regular", "grams", "keeps", "kcal", "protein", "fiber", "calcium", "iron", "source", "date", "group")
-FAMILIES = {   # calories: Dietary Guidelines, moderately active. The rest: National Academies daily recommendations (fiber: adequate intake). People are a DRAFT until Daniel settles the shared family
+FAMILIES = {   # calories: Dietary Guidelines, moderately active. The rest: National Academies daily recommendations (fiber: adequate intake). The Bennetts are the family of the house, vacation and career episodes too (Daniel, Dec 31 2026)
  "bennetts": [("Mark", 44, 2600, 56, 38, 1000, 8), ("Dana", 43, 2000, 46, 25, 1000, 18), ("Maya", 17, 2000, 46, 26, 1300, 15), ("Luke", 17, 2800, 52, 38, 1300, 11)],
  "young": [("Dad", 35, 2600, 56, 38, 1000, 8), ("Mom", 35, 2000, 46, 25, 1000, 18), ("Child 10", 10, 1800, 34, 31, 1300, 8), ("Child 7", 7, 1600, 19, 25, 1000, 10)]}
 THRIFTY = {"bennetts": 1163.20, "young": 1027.60}      # USDA Thrifty Food Plan, a month, November 2026
@@ -88,7 +88,7 @@ def miles(a, b): return 1.3 * 3958.8 * math.hypot(math.radians(a[0] - b[0]), mat
 
 def build(family="bennetts"):
     spots = {"home": HOME, **AT}
-    return {"draft_family": True, "days": 30, "target_usd": 500, "tries": 3, "rounds": 5, "max_usd": 6.0, "max_minutes": 110, "thrifty_usd": THRIFTY[family],
+    return {"draft_family": False, "days": 30, "target_usd": 500, "tries": 3, "rounds": 5, "max_usd": 6.0, "max_minutes": 110, "thrifty_usd": THRIFTY[family],
             "mile_usd": 0.765, "membership": {C: 65.0}, "sale_limit": 4, "leftover_days": 3, "item_share": 0.20, "produce_grams": 400, "max_batch": 4, "max_trips": 12,
             "family": [dict(zip(("name", "age", "kcal", "protein", "fiber", "calcium", "iron"), p)) for p in FAMILIES[family]],
             "miles": {f"{a}|{b}": round(miles(x, y), 2) for a, x in spots.items() for b, y in spots.items() if a != b},
