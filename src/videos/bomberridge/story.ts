@@ -829,8 +829,13 @@ const LONG: Record<string, (s: ShotDef, f: number) => St3> = {
       horses: [horse(2, x, z, 1.8, "walk", "capt", "stern"), horse(3, x - 3.6, z + 0.4, 1.8, "walk", "sol1", "neutral"), horse(4, x - 7.2, z, 1.8, "walk", "sol2", "neutral"), horse(5, x - 10.8, z + 0.4, 1.8, "walk", "hiker1", "neutral")],
       cam: { pos: Pk(mid + 2.4, 5.6, z - 17), look: Pk(mid + 0.3, 1.7, z), fov: 40, roll: 0.03 - 0.05 * smooth(u / 2) },
       subjects: [["the recovery party", Pk(mid, 2.0, z), 1]] }; },
-  // ...then climbed through boulder fields to the ridge.: on foot in the boulders
-  ride: R("ride"),
+  // ...then climbed through boulder fields to the ridge.: on foot in the boulders, on a strip computed clear of every
+  // boulder (0.6 m round each walker, nothing between them and the lens on any frame), slow, camera a little higher
+  ride: R("ride", (st, s, f) => { const u = t(f - s.a), base = gP(WRECK_X + 25.5 + 0.55 * u, WRECK_Z - 29);
+    const people = st.people!.map((q, i) => ({ ...q, p: gP(base[0] - 1.6 * i, base[2] - 0.9 * i) }));
+    return { ...st, focus: head(base), people,
+      cam: { ...mv(s, f, { pos: add(base, -5, 3.6, -11), look: add(base, -3, 1.6, 0), fov: 52, roll: 0.04 }, { pos: add(base, -3.5, 3.2, -10.4), look: add(base, -2.5, 1.6, 0), fov: 52, roll: -0.03 }), fov: st.cam.fov * 0.85 },
+      subjects: [["the recovery party", head(base), 0.6]] }; }),
   // Hikers in the mountains were asked to help carry the men down.: two hikers in fedoras carry an empty stretcher up
   // behind a soldier (a strip of ground with no boulder on it or between it and the lens)
   hikers: (s, f) => { const u = t(f - s.a), x = -32 + 0.5 * u, z = 203, gap = 2.3;

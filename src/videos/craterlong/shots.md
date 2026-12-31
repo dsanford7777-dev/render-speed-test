@@ -63,7 +63,7 @@
 | 59 | millars | 4618-4699 | 2:33.9-2:36.7 | moves | A father and son, Austin and Howard Millar, |
 | 60 | volcano | 4700-4753 | 2:36.7-2:38.5 | moves | worked another part of the old volcano. |
 | 61 | night19 | 4754-4890 | 2:38.5-2:43.0 | moves, whip | Then, on a single night in January 1919, |
-| 62 | fires | 4891-4987 | 2:43.0-2:46.3 | moves | fires tore through two rival diamond plants. |
+| 62 | fires | 4891-4987 | 2:43.0-2:46.3 | still | fires tore through two rival diamond plants. |
 | 63 | machines | 4988-5061 | 2:46.3-2:48.7 | still | Buildings and machines were destroyed, |
 | 64 | endmill | 5062-5129 | 2:48.7-2:51.0 | moves | and that was the end of the Millars' mining. |
 | 65 | blamed | 5130-5236 | 2:51.0-2:54.6 | moves | The Millars reportedly blamed the big diamond dealers overseas, |

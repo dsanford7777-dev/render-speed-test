@@ -312,7 +312,7 @@ const SS: Record<string, (s: ShotDef, f: number) => St3> = {
     return farm("day", cam, [P("own1", O1, "firm", -0.5, { headTilt: 0.06 * Math.sin(f * 0.25) }), P("own2", O2, "firm", -0.6), P("fordman", FM, "talk", 0.4, { hw: H.hw })], { cards: [H.card], grips: H.grips,
       subjects: [["owner 1", head(O1), 0.25], ["owner 2", head(O2), 0.25], ["Ford's man", head(FM), 0.25]] }); },
   // And a lawyer at the U.S. Justice Department wrote that the: a lawyer in a 1940s Justice Department office, a memo in his hands
-  lawyer0: (s, f) => { const D0 = RP(0.3, 0.7), cam = pcam(s, f, RP(0.3, 0.7), [-10, 2]), H = held(cam, D0, "memo", 1.05);
+  lawyer0: (s, f) => { const D0 = RP(0.3, 0.7), cam = orbit(s, f, D0, [-10, 2], [4.5, 4.4], [2.2, 2.2], 36, 1.17), H = held(cam, D0, "memo", 1.05);
     return room("justice", cam, [P("daly", D0, "resolve", -0.2, { hw: H.hw })], { roomSign: undefined, cards: [H.card], grips: H.grips, subjects: [["the lawyer", head(D0), 0.25], ["the memo", H.card.p, 0.05]] }); },
   // evidence pointed to a secret deal to sabotage it.: close: he and an investigator over the open ARKANSAS file
   memo0: (s, f) => { const D0 = RP(-0.45, 0.8), I0 = RP(0.55, 0.8), cam = rcam(s, f, RP(0.05, 0.8), [8, -4], 3.4, 34, 1.3), H = swap(cam, D0, I0, "folder", 1.1);
@@ -334,7 +334,7 @@ const SS: Record<string, (s: ShotDef, f: number) => St3> = {
     return farm("day", cam, [P("hud", H0, "smile", 0.3, { hw: [D1.b, C1.a] }), P("man", S0, "smile", -0.3, { hw: [D1.a, C1.b] })], { cards: [D1.card, C1.card], grips: [D1.a, D1.b, C1.a, C1.b],
       subjects: [["Huddleston", head(H0), 0.25], ["the deed", D1.card.p, 0.05]] }); },
   // Murfreesboro, in Pike County, for $2,000.: the road by his land and its sign pointing to MURFREESBORO, Huddleston walking past
-  murf: (s, f) => { const q = walkOn("hud", -1, ROAD.z + 1.0, -1.0, t(f - s.a), "smile"), SG = gF(-6, ROAD.z + 3.2);
+  murf: (s, f) => { const q = walkOn("hud", -0.8, ROAD.z + 1.0, -0.8, t(f - s.a), "smile"), SG = gF(-6, ROAD.z + 3.2);
     return farm("day", { pos: add(SG, 1.6, 1.6, -9.5), look: add(SG, 0.4, 1.4, 0), fov: 34, roll: 0.008 }, [q], {
       props: [{ k: "post", p: add(SG, -1.1, 0, 0) }, { k: "post", p: add(SG, 1.1, 0, 0) }], signs: [{ text: "MURFREESBORO", p: add(SG, 0, 2.25, -0.08), w: 2.6 }],
       subjects: [["the sign", add(SG, 0, 2.25, 0), 0.3], ["Huddleston", head(q.p), 0.25]] }); },
@@ -378,8 +378,8 @@ const SS: Record<string, (s: ShotDef, f: number) => St3> = {
   advice: (s, f) => { const L0 = RP(0.55, 0.7), H0 = RP(-0.55, 0.7), cam = rcam(s, f, RP(0, 0.7), [-8, 4], 4.4);
     return room("law", cam, [P("lawyer", L0, "talk", -0.4, { hw: [add(L0, -0.35, 1.25, -0.2)] }), P("hud", H0, "smile", 0.4)], { subjects: [["the lawyer", head(L0), 0.25], ["Huddleston", head(H0), 0.25]] }); },
   // he sent the stones to a jeweler in Little Rock,: the jeweller behind his glass counter, one of the stones on his palm
-  jeweler: (s, f) => { const J0 = RP(0, 0.8), cam = orbit(s, f, RP(0, 0.8), [6, -6], [3.6, 3.5], [2.0, 2.0], 34, 1.05), pm = palm(cam, J0, 1.28, 0.45, 0.1);
-    return room("jeweler", cam, [P("exp1", J0, "smile", 0.1, { hw: pm.hw })], { gems: [{ p: pm.at, s: 0.026, spark: 1.2 }], subjects: [["the jeweller", head(J0), 0.25], ["the stone", pm.at, 0.03]] }); },
+  jeweler: (s, f) => { const J0 = RP(0, 0.8), cam = orbit(s, f, RP(0, 0.8), [6, -6], [3.6, 3.5], [2.0, 2.0], 34, 1.25), pm = palm(cam, J0, 1.28, 0.45, 0.1);
+    return room("jeweler", cam, [P("exp1", J0, "smile", 0.1, { hw: pm.hw })], { roomSign: undefined, gems: [{ p: pm.at, s: 0.026, spark: 1.2 }], subjects: [["the jeweller", head(J0), 0.25], ["the stone", pm.at, 0.03]] }); },
   // and from there they went to New York.: a New York street of brownstones: a man hurrying along the sidewalk with a small parcel
   newyork: (s, f) => { const q = walkFlat("exp2", Cy(CITY.ny + 6, 0, 0)[0], 0.15, -1.3, -1.3, t(f - s.a), "resolve"), p0 = q.p, u = u01(s, f);
     return { light: "city", dof: 0.02, focus: head(p0), people: [q, P("man", Cy(CITY.ny - 8, 0.15, -1.0), "neutral", 0, { extra: true })], cam: { pos: Cy(CITY.ny + 4 - 2 * u, 2.4, -16), look: Cy(CITY.ny + 1 - 2 * u, 6, 0), fov: 40, roll: 0.01 },
@@ -545,15 +545,24 @@ const SS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["digger", head(D1.q.p), 0.25]] }); },
 
   // 4 ---- one night in 1919 ----
-  // Then, on a single night in January 1919,: the two plants dark under the moon, a watchman's lamp; the camera eases in
-  night19: (s, f) => { const u = smooth(u01(s, f)), W0 = YARD(-4, -4);
-    return farm("night", { pos: Fm(PLANT1.x + 14 - 4 * u, 6 - 2 * u, PLANT1.z - 44 + 8 * u), look: Fm(PLANT1.x + 3, 4.5, PLANT1.z + 20), fov: 40, roll: 0.01 }, [P("worker", W0, "neutral", 0, { extra: true })],
-      { noEngine: true, shadowR: 120, glows: [{ p: add(W0, 0.4, 1.0, -0.2), s: 0.8 }], subjects: [["plant 1", Fm(PLANT1.x, 5, PLANT1.z), 4]] }); },
-  // fires tore through two rival diamond plants.: both burning, from across the field, closer and lower than the opening's
+  // Then, on a single night in January 1919,: the two plants dark under the moon; the camera eases in. (Contact review 3, fault 5:
+  // the lone lantern-man in the dark yard could read as the arsonist, and the fires are not proven arson: nobody stands there now;
+  // the people are the big firelit watchers in the next shot)
+  night19: (s, f) => { const u = smooth(u01(s, f));
+    return farm("night", { pos: Fm(PLANT1.x + 14 - 4 * u, 6 - 2 * u, PLANT1.z - 44 + 8 * u), look: Fm(PLANT1.x + 3, 4.5, PLANT1.z + 20), fov: 40, roll: 0.01 }, [],
+      { noEngine: true, shadowR: 120, subjects: [["plant 1", Fm(PLANT1.x, 5, PLANT1.z), 4]] }); },
+  // fires tore through two rival diamond plants.: both burning behind two watchers big in the near foreground, faces lit orange by
+  // the fire, worried (contact review 3, fault 5: one 8 % watcher, nobody readable two shots running). Low camera, slow push in.
   fires: (s, f) => { const u = smooth(u01(s, f)), F1 = fireAt(0, f, 3.6), F2 = fireAt(1, f, 3.2);
-    return farm("night", { pos: Fm(PLANT1.x + 30 - 8 * u, 7, PLANT1.z - 40), look: Fm(PLANT1.x + 4, 5.5, PLANT1.z + 22), fov: 42, roll: -0.01 }, [P("worker", YARD(14, -8), "nervous", 0.4, { extra: true })], { noEngine: true, glow: 1, shadowR: 140,
-      fire: [...F1.fire, ...F2.fire], smoke: [...F1.smoke, ...F2.smoke], fireLight: [[Fm(PLANT1.x, 6, PLANT1.z - 2), 44], [Fm(PLANT2.x, 6, PLANT2.z - 2), 34]], pools: [{ p: YARD(0, -2), r: 18, k: 0.6 }],
-      subjects: [["plant 1", Fm(PLANT1.x, 5, PLANT1.z), 4]] }); },
+    const bx = PLANT1.x + 24, bz = PLANT1.z - 36, B0 = gF(bx, bz), look = Fm(PLANT1.x + 4, B0[1] + 2.6, PLANT1.z + 22);
+    const fx = look[0] - B0[0], fz = look[2] - B0[2], l = Math.hypot(fx, fz), d = [fx / l, fz / l], r = [-d[1], d[0]];
+    // the watchers stand still, one each side of the burning plants; the camera only pushes in 0.8 m straight ahead, so both stay whole
+    const WA = gF(bx + d[0] * 4.6 - r[0] * 2.0, bz + d[1] * 4.6 - r[1] * 2.0), WB = gF(bx + d[0] * 5.0 + r[0] * 2.2, bz + d[1] * 5.0 + r[1] * 2.2);
+    const C0 = gF(bx + d[0] * 0.8 * u, bz + d[1] * 0.8 * u), cam: Cam = { pos: add(C0, 0, 1.35, 0), look: add(look, d[0] * 0.8 * u, 0, d[1] * 0.8 * u), fov: 42, roll: -0.008 };
+    return farm("night", cam, [P("worker", WA, "nervous", 0.3, { extra: true }), P("worker2", WB, "set", -0.3, { extra: true })], { noEngine: true, glow: 1, shadowR: 140, focus: head(WA),
+      fire: [...F1.fire, ...F2.fire], smoke: [...F1.smoke, ...F2.smoke],
+      fireLight: [[Fm(PLANT1.x, 6, PLANT1.z - 2), 44], [Fm(PLANT2.x, 6, PLANT2.z - 2), 34], [add(L3(WA, WB, 0.5), -d[0] * 2.2, 2.2, -d[1] * 2.2), 9]], pools: [{ p: YARD(0, -2), r: 18, k: 0.6 }],
+      subjects: [["plant 1", Fm(PLANT1.x, 5, PLANT1.z), 4], ["watcher 1", head(WA), 0.25], ["watcher 2", head(WB), 0.25]] }); },
   // Buildings and machines were destroyed,: the Short's burning machines
   machines: RS("machines"),
   // and that was the end of the Millars' mining.: next morning: their plant a black shell, father and son in front of it
@@ -627,8 +636,8 @@ const SS: Record<string, (s: ShotDef, f: number) => St3> = {
   turned: (s, f) => { const O1 = YARD(1.5, -3), O2 = YARD(2.6, -2.8), tt = t(f - s.a), FM = walkOn("fordman", PLANT1.x - 1.5 - 0.9 * tt, PLANT1.z - 11.6, -0.9, tt, "sad"), cam = gcam(s, f, YARD(0.8, -3), [-4, 8], 6.4, 36);
     return farm("day", cam, [P("own1", O1, "firm", -0.3, { headTilt: 0.07 * Math.sin(f * 0.3) }), P("own2", O2, "firm", -0.4), FM], { noSigns: true, subjects: [["owner 1", head(O1), 0.25], ["owner 2", head(O2), 0.25]] }); },
   // And by 1932, the last commercial mining had stopped.: a watchman swings the yard's gate shut and chains it
-  stopped: (s, f) => { const G0 = gF(GATE.gx, GATE.z), W0 = add(G0, 1.4, 0, -0.6), fence: Prop[] = [-15, -5, 9, 19].map((dx) => ({ k: "fence" as const, p: add(G0, dx, 0, 0) }));
-    return farm("day", gcam(s, f, add(G0, 0, 0, -0.5), [-6, 8], 9.0, 38, 2.0, 1.8), [P("worker2", W0, "sad", -0.3, { side: { phase: 0, mirror: false, stand: true, carry: add(G0, 0.2, 1.0, 0) } })], { closed: true, noSigns: true,
+  stopped: (s, f) => { const G0 = gF(GATE.gx, GATE.z), W0 = add(G0, 1.0, 0, -0.6), fence: Prop[] = [-15, -5, 9, 19].map((dx) => ({ k: "fence" as const, p: add(G0, dx, 0, 0) }));
+    return farm("day", gcam(s, f, add(G0, 0, 0, -0.5), [-6, 8], 9.0, 38, 2.0, 1.8), [P("worker2", W0, "sad", -0.3, { side: { phase: 0, mirror: true, stand: true, carry: add(W0, -0.5, 1.25, 0.15) } })], { closed: true, noSigns: true,
       props: [...fence, { k: "post", p: add(G0, -2, 0, 0), s: 0.62 }, { k: "post", p: add(G0, 2, 0, 0), s: 0.62 }], subjects: [["the watchman", head(W0), 0.25]] }); },
 
   // 6 ---- the war and the cartel ----
@@ -657,24 +666,29 @@ const SS: Record<string, (s: ShotDef, f: number) => St3> = {
   govt: (s, f) => { const tt = t(f - s.a), k = smooth(u01(s, f) * 1.4), x = -30 + 12 * k, T0 = gF(x, ROAD.z);
     return farm("day", { pos: Fm(-14, 2.2, ROAD.z - 11), look: Fm(-20, 1.6, ROAD.z + 4), fov: 38, roll: 0.01 }, [P("bm2", gF(-12, ROAD.z + 3.4), "resolve", 0.3)], { props: [{ k: "truck", p: T0, yaw: 0 }], subjects: [["the truck", add(T0, 0, 1.4, 0), 1]] }); },
   // In 1943 and 1944, the Bureau of: the Bureau of Mines men at their truck, unloading shovels
-  bureau: (s, f) => { const T0 = gF(-18, ROAD.z), B1 = gF(-19.6, ROAD.z + 2.0), B2 = gF(-18.3, ROAD.z + 2.2), cam = orbit(s, f, gF(-18.5, ROAD.z + 1), [-28, -18], [8.0, 7.6], [1.6, 1.6], 36, 1.3);
-    return farm("day", cam, [P("bm1", B1, "resolve", 0.3), P("bm2", B2, "smile", -0.2)], { props: [{ k: "truck", p: T0, yaw: 0 }], subjects: [["the truck", add(T0, -1.3, 1.36, 1.07), 0.5], ["man 1", head(B1), 0.25]] }); },
+  bureau: (s, f) => { const T0 = gF(-18, ROAD.z), B1 = gF(-22.4, ROAD.z - 1.5), B2 = gF(-23.3, ROAD.z - 1.0), cam = orbit(s, f, gF(-19.9, ROAD.z + 1), [-28, -18], [9.2, 8.8], [1.6, 1.6], 36, 1.3);
+    return farm("day", cam, [P("bm1", B1, "resolve", 0.3), P("bm2", B2, "smile", -0.2)], { props: [{ k: "truck", p: T0, yaw: 0 }], subjects: [["the truck", add(T0, -1.3, 1.36, 1.07), 0.5], ["man 1", head(B1), 0.25], ["man 2", head(B2), 0.25]] }); },
   // Mines dug out hundreds of tons of rock.: wide and low over the field: trenches, heaps of rock, the men shovelling
   tons: (s, f) => { const u = u01(s, f), cam: Cam = { pos: Fm(-4 + 3 * smooth(u), 1.6, 4), look: Fm(-4 + 3 * smooth(u), 1.2, 30), fov: 40, roll: 0.01 };
     const D1 = digger("bm1", gF(-6, 12), (u * 1.5) % 1, cam, true, "resolve"), D2 = digger("bm3", gF(1.5, 15), (u * 1.5 + 0.5) % 1, cam, false, "resolve");
     return farm("day", cam, [D1.q, D2.q], { shovels: [D1.sh, D2.sh], holes: [D1.hole, D2.hole], heaps: [{ p: gF(-10, 18), r: 3.4 }, { p: gF(5, 22), r: 4.2 }, { p: gF(-2, 28), r: 3.8 }, { p: gF(10, 16), r: 2.8 }],
       subjects: [["digger 1", head(D1.q.p), 0.25]] }); },
-  // They found 32 diamonds.: close: a tray on a crate holding the 32 stones they found (contact review 1, fault 13: a man behind
-  // it was cut off by the top edge, headless: nobody stands there)
-  found32: (s, f) => { const C0 = gF(-12, 4), top = add(C0, 0, 0.72, 0), gems: St3["gems"] = [];
-    for (let i = 0; i < 32; i++) gems.push({ p: add(top, -0.24 + (i % 8) * 0.068, 0.03, -0.12 + Math.floor(i / 8) * 0.075), s: 0.014, spark: 0.7 });
-    return farm("day", orbit(s, f, top, [-8, 8], [1.15, 1.05], [0.75, 0.7], 34, 0), [], { closeup: true, dof: 0.12, focus: top,
-      props: [{ k: "crate", p: C0 }, { k: "tray", p: top }], gems, subjects: [["the tray", top, 0.1]] }); },
-  // But the Justice Department was already asking questions about: the department's columned front in Washington, men on its steps
-  justice: (s, f) => { const u = smooth(u01(s, f)), I0 = Cy(CITY.dc - 1.5, 1.8, -4.5), D0 = Cy(CITY.dc + 1.2, 1.8, -4.4);
-    return { light: "city", dof: 0, focus: Cy(CITY.dc, 10, 0), shadowR: 120, people: [P("inv", I0, "resolve", 0.2, { extra: true }), P("daly", D0, "resolve", -0.2, { extra: true })],
-      signs: [{ text: "DEPARTMENT OF JUSTICE", p: Cy(CITY.dc, 15.6, -2.3), w: 7.6, bg: "#e8e4da", fg: "#2a2a2a" }],
-      cam: { pos: Cy(CITY.dc - 6 + 12 * u, 3.2, -48), look: Cy(CITY.dc, 10.5, 0), fov: 34, roll: 0.008 }, subjects: [["the sign", Cy(CITY.dc, 15.6, -2.3), 1]] }; },
+  // They found 32 diamonds.: a Bureau of Mines man stands waist-up beside the tray of the 32 stones on a crate, his near hand on its
+  // rim (contact review 3, fault 6: the tray alone, then 7 % men, nobody readable two shots running). He stands beside the crate,
+  // never behind it, whole, face to camera (review 1, fault 13: a body cut off behind a close-up tray)
+  found32: (s, f) => { const C0 = gF(-12, 4), top = add(C0, 0, 0.72, 0), gems: St3["gems"] = [], M0 = add(C0, 0.62, 0, 0.02);
+    for (let i = 0; i < 32; i++) gems.push({ p: add(top, -0.24 + (i % 8) * 0.068, 0.03, -0.12 + Math.floor(i / 8) * 0.075), s: 0.018, spark: 0.8 });
+    const rim = add(top, 0.3, 0.05, -0.04), cam = orbit(s, f, add(C0, 0.08, 0, 0), [-12, -4], [3.0, 2.85], [1.7, 1.68], 36, 1.12);
+    return farm("day", cam, [P("bm1", M0, "resolve", -0.3, { hw: [rim] })], { dof: 0.06, focus: add(top, 0.3, 0.4, 0), grips: [rim],
+      props: [{ k: "crate", p: C0 }, { k: "tray", p: top }], gems, subjects: [["the tray", top, 0.1], ["the Bureau man", head(M0), 0.25]] }); },
+  // But the Justice Department was already asking questions about: the department's columned front in Washington, two officials big
+  // on its top step, the DEPARTMENT OF JUSTICE name cut in the stone band between them at the columns' feet (contact review 3, fault 6:
+  // the two men were 7 % tall at the foot of the steps, under the caption; the sign now sits low, so it and the men share the frame)
+  justice: (s, f) => { const u = smooth(u01(s, f)), I0 = Cy(CITY.dc - 3.1, 1.8, -4.6), D0 = Cy(CITY.dc + 3.1, 1.8, -4.5);
+    return { light: "city", dof: 0, focus: head(I0), shadowR: 120, people: [P("inv", I0, "resolve", 0.25), P("daly", D0, "resolve", -0.25)],
+      signs: [{ text: "DEPARTMENT OF JUSTICE", p: Cy(CITY.dc, 2.42, -2.08), w: 4.2, bg: "#e8e4da", fg: "#2a2a2a" }],
+      cam: { pos: Cy(CITY.dc - 1.6 + 3.2 * u, 2.7, -13.5), look: Cy(CITY.dc + 0.4 * u, 3.6, 0), fov: 40, roll: 0.008 },
+      subjects: [["the sign", Cy(CITY.dc, 2.42, -2.08), 1], ["the investigator", head(I0), 0.25], ["Daly", head(D0), 0.25]] }; },
   // the cartel, and about Arkansas.: the office: the investigator opens the ARKANSAS file
   arkansas: (s, f) => { const I0 = RP(0.4, 0.7), cam = rcam(s, f, I0, [8, -2], 3.9), H = held(cam, I0, "folder", 1.08);
     return room("justice", cam, [P("inv", I0, "nervous", -0.1, { hw: H.hw })], { cards: [H.card], grips: H.grips, subjects: [["the investigator", head(I0), 0.25], ["the file", H.card.p, 0.05]] }); },
@@ -850,7 +864,7 @@ const SS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "pipe", dof: 0, focus: Pp(0, -50, 0), shadowR: 260, props: dr, people: [P("geo90", Pp(10, 0, 4), "smile", 0, { extra: true })],
       cam: { pos: Pp(14 - 20 * u, -40 - 20 * u, -150), look: Pp(0, -50 - 10 * u, 0), fov: 42, roll: 0.01 }, subjects: [["the pipe", Pp(0, -60, 0), 20]] }; },
   // But the tests found too few diamonds to pay. Again.: at the test plant, the geologist and the crew, weary, an almost empty tray
-  toofew: (s, f) => { const T0 = gF(TPLANT.x, TPLANT.z), G0 = add(T0, -7, 0, -8), C0 = add(T0, -5.8, 0, -8.2), cam = gcam(s, f, add(T0, -6.4, 0, -8.1), [-10, 4], 5.6, 34), H = swap(cam, G0, C0, "ledger", 1.05);
+  toofew: (s, f) => { const T0 = gF(TPLANT.x, TPLANT.z), G0 = add(T0, -9, 0, -8), C0 = add(T0, -7.8, 0, -8.2), cam = gcam(s, f, add(T0, -8.4, 0, -8.1), [4, 14], 5.6, 34), H = swap(cam, G0, C0, "ledger", 1.05);
     return farm("today", cam, [P("geo90", G0, "weary", 0.4, { hw: [H.a] }), P("crew2", C0, "sad", -0.4, { hw: [H.b] })], { noPark: true, cards: [H.card], grips: [H.a, H.b], props: [{ k: "tplant", p: T0 }],
       subjects: [["geologist", head(G0), 0.25], ["the ledger", H.card.p, 0.05]] }); },
   // Soon after, Arkansas banned commercial mining tests at the: a hearing room: officials at their tables, one holding up the order
@@ -926,7 +940,7 @@ const B = (g: string) => SHOTS.find((x) => x.g === g)!.b;
 const S0 = (g: string) => SHOTS.find((x) => x.g === g)!.a;
 const DARK = "#2a2230", RED = "#c0302a", GREEN = "#2e6a3e";
 /** a pill from a word (or its shot's start) to the end of a shot */
-const pill = (key: string, text: string, sub: string | undefined, f0: number, g: string, size = 60): Item => ({ key, kind: "pill", text, sub, f0, f1: B(g), y: 18, size });
+const pill = (key: string, text: string, sub: string | undefined, f0: number, g: string, size = 60): Item => ({ key, kind: "pill", text, sub, f0, f1: B(g), y: 18, size, subSize: 58 });
 const stamp = (key: string, text: string, f0: number, g: string, bg = DARK, rot = -3, size = 110): Item => ({ key, kind: "stamp", text, f0, f1: B(g), y: 18, rot, bg, fg: "#ffffff", size });
 export const ITEMS = (): Item[] => ([
   pill("ark", "ARKANSAS", undefined, S0("open") + 6, "open"),
@@ -934,7 +948,8 @@ export const ITEMS = (): Item[] => ([
   pill("ford0", "HENRY FORD", undefined, S0("ford0") + 4, "ford0"),
   pill("doj0", "U.S. JUSTICE DEPARTMENT", undefined, W(3, "justice"), "lawyer0", 54),
   stamp("1905", "1905", W(4, "1905,"), "rough", DARK, -3, 120),
-  pill("hud", "JOHN WESLEY HUDDLESTON", "farmer", W(4, "john"), "farmer", 58),
+  // (the 58 px sub line made the pill taller: slid right, clear of the chapter tag)
+  { ...pill("hud", "JOHN WESLEY HUDDLESTON", "farmer", W(4, "john"), "farmer", 58), x: 58 },
   stamp("243", "243 ACRES", W(4, "243"), "buy05", GREEN, 3),
   // (contact review 2, fault 1: the $2,000 stamp landed on this pill): the pill ends where the stamp starts
   { ...pill("pike", "PIKE COUNTY, ARKANSAS", undefined, W(4, "pike"), "murf", 54), f1: Math.min(W(4, "$2,000."), B("murf") - 40) },
@@ -950,10 +965,11 @@ export const ITEMS = (): Item[] => ([
   stamp("36000", "$36,000", W(12, "$36,000,"), "sell", GREEN, 3, 130),
   pill("reyburn", "SAMUEL REYBURN", "Little Rock banker", W(12, "samuel"), "reyburn"),
   pill("boom", "MURFREESBORO", "boom town", S0("boom") + 3, "boom"),
-  pill("mauney", "MILLARD MAUNEY", "local landowner", W(14, "millard"), "mauney"),
+  { ...pill("mauney", "MILLARD MAUNEY", "local landowner", W(14, "millard"), "mauney"), x: 54 },
   // (contact review 1, fault 5: the pill said South Africa over the Arkansas town): names the town shown; higher, off the HOTEL sign
-  { ...pill("kimar", "KIMBERLEY, ARKANSAS", "after South Africa's diamond city", W(14, "after"), "kimb", 60), y: 14, subSize: 48 },
-  stamp("1909", "JANUARY 1909", W(15, "january"), "lotsale", DARK, -3),
+  { ...pill("kimar", "KIMBERLEY, ARKANSAS", "after South Africa's diamond city", W(14, "after"), "kimb", 60), y: 14 },
+  // (contact review 3, fault 4: the stamp came down on the auctioneer's hat): higher, and a small pop-in
+  { ...stamp("1909", "JANUARY 1909", W(15, "january"), "lotsale", DARK, -3), y: 14, solid: true },
   pill("adc", "ARKANSAS DIAMOND COMPANY", "Reyburn's group", W(18, "reyburn's"), "adc", 54),
   pill("fuller", "JOHN FULLER", "engineer", W(18, "john"), "fuller"),
   pill("debeers", "DE BEERS", "South Africa", W(18, "de"), "debeers"),
@@ -982,13 +998,13 @@ export const ITEMS = (): Item[] => ([
   { ...pill("london", "LONDON", undefined, W(31, "london,"), "london"), f1: W(31, "ernest"), x: 72 },
   { ...pill("oppen", "ERNEST OPPENHEIMER", "De Beers", W(31, "ernest"), "london"), x: 36 },
   stamp("4344", "1943-1944", W(32, "1943"), "bureau", DARK, -3),
-  stamp("32", "32 DIAMONDS", W(32, "32"), "found32", GREEN, 3),
-  { ...pill("jdfiles", "JUSTICE DEPARTMENT FILES", "a writer's account", W(34, "justice"), "files", 54), x: 28, subSize: 48 },
+  { ...stamp("32", "32 DIAMONDS", W(32, "32"), "found32", GREEN, 3), x: 74 },
+  { ...pill("jdfiles", "JUSTICE DEPARTMENT FILES", "a writer's account", W(34, "justice"), "files", 54), x: 28 },
   { ...pill("vitt", "GEORGE VITT", "engineer", W(34, "george"), "vitt"), x: 60.5 },
   stamp("1942", "1942", W(34, "1942,"), "writer", DARK, 3, 120),
   // (contact review 1, fault 15: Vitt's claims were acted out as plain events): each acted shot carries the attribution, one
   // item per shot (a label ends with its shot), right of the action
-  ...(["destroy", "hidden", "waste", "rich"] as const).map((g): Item => ({ ...pill("claim-" + g, "VITT'S CLAIM", "a writer's account", S0(g), g, 66), x: 74, subSize: 52, solid: g !== "destroy" })),
+  ...(["destroy", "hidden", "waste", "rich"] as const).map((g): Item => ({ ...pill("claim-" + g, "VITT'S CLAIM", "a writer's account", S0(g), g, 66), x: 76, solid: g !== "destroy" })),
   pill("daly", "THOMAS DALY", "Justice Department lawyer", W(36, "thomas"), "daly"),
   pill("fifth", "FIFTH AVENUE", "New York", W(37, "fifth"), "fifth"),
   stamp("never", "NEVER PROVEN", W(38, "never"), "proven", DARK, -3),
@@ -1000,7 +1016,7 @@ export const ITEMS = (): Item[] => ([
   pill("425", "4.25 CARATS", "canary yellow", W(44, "4.25-carat"), "canary", 66),
   // (contact review 1, fault 20: the 1993 line was too small to read on a phone): the sub line at 58 px
   // (contact review 2, fault 3: the pill was caught mid pop-in, tiny): solid, full size from its first frame
-  { ...pill("hrc", "HILLARY CLINTON", "1993", W(44, "hillary"), "ring"), subSize: 58, solid: true },
+  { ...pill("hrc", "HILLARY CLINTON", "1993", W(44, "hillary"), "ring"), solid: true },
   pill("ball", "INAUGURAL BALL", undefined, W(44, "inaugural"), "ball"),
   // (contact review 2, fault 6: the stamp met her head): right of her, over the sky, opaque from its first frame
   { ...stamp("1990", "1990", W(45, "1990,"), "strawn", DARK, 3, 120), x: 66, solid: true },
