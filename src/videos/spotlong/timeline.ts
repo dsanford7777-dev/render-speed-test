@@ -8,8 +8,8 @@ export const FPS = 30;
 /** one narration line per segment: `say` is what the voice reads, `show` is the caption text (numbers as digits) */
 export type Segment = { say: string; show: string };
 export const SEGMENTS: Segment[] = [
-  { say: "Boise State got the last playoff spot, and lost by twenty-six. So we gave it to USC, then Alabama, and had four A.I. models pick the game again.", show: "Boise State got the last playoff spot, and lost by 26. So we gave it to USC, then Alabama, and had 4 AI models pick the game again." },
-  { say: "Only one of the three ever won. It's the one those same models kept leaving out: Alabama.", show: "Only 1 of the 3 ever won. It's the one those same models kept leaving out: Alabama." },
+  { say: "Boise State got the last playoff spot, and lost to Texas by twenty-six. So we gave it to USC, then Alabama, and had four A.I. models pick the game again.", show: "Boise State got the last playoff spot, and lost to Texas by 26. So we gave it to USC, then Alabama, and had 4 AI models pick the game again." },
+  { say: "Only Alabama ever beat Texas. And it's the team those same models kept leaving out.", show: "Only Alabama ever beat Texas. And it's the team those same models kept leaving out." },
   { say: "So who deserved it? Three teams. Three tests. And every test gives a different answer.", show: "So who deserved it? 3 teams. 3 tests. And every test gives a different answer." },
   { say: "Then we checked the reasons the models gave. Some of them were about wins that never happened.", show: "Then we checked the reasons the models gave. Some of them were about wins that never happened." },
   { say: "The four models: Claude, GPT, Grok and Gemini. Each one read this season's scores, through the conference title games.", show: "The 4 models: Claude, GPT, Grok and Gemini. Each one read this season's scores, through the conference title games." },
@@ -59,7 +59,7 @@ export const SEGMENTS: Segment[] = [
   { say: "Still, that's three wins for Alabama. None for USC. None for Boise State. And in the nine games Alabama lost, it lost by about seven. That's the closest of the three.", show: "Still, that's 3 wins for Alabama. None for USC. None for Boise State. And in the 9 games Alabama lost, it lost by about 7. That's the closest of the 3." },
   { say: "Test three goes to Alabama.", show: "Test 3 goes to Alabama." },
   { say: "So it's a tie. USC has the ranking. Boise State has the brackets. Alabama has the game.", show: "So it's a tie. USC has the ranking. Boise State has the brackets. Alabama has the game." },
-  { say: "If you like watching A.I. models argue about your team, subscribe. There's a new one every day.", show: "If you like watching AI models argue about your team, subscribe. There's a new one every day." },
+  { say: "Hey, real quick: If you're enjoying this, a subscribe really helps. Next test, the two worst teams in the NFL get kicked out.", show: "Hey, real quick: if you're enjoying this, a subscribe really helps. Next test, the 2 worst teams in the NFL get kicked out." },
   { say: "That's where we could have stopped. But the models had to give a reason for every pick. So we checked those reasons against the real scores.", show: "That's where we could have stopped. But the models had to give a reason for every pick. So we checked those reasons against the real scores." },
   { say: "Start with Alabama's three wins. On two of those three tries, GPT said Alabama had beaten Georgia. It hadn't. Georgia won that game, twenty to seventeen.", show: "Start with Alabama's 3 wins. On 2 of those 3 tries, GPT said Alabama had beaten Georgia. It hadn't. Georgia won that game, 20 to 17." },
   { say: "But it goes both ways. On Grok's first try, Texas won because of its \"head-to-head win over Alabama.\" Texas and Alabama didn't play each other this season.", show: "But it goes both ways. On Grok's first try, Texas won because of its \"head-to-head win over Alabama.\" Texas and Alabama didn't play each other this season." },
@@ -83,7 +83,7 @@ export const SEGMENTS: Segment[] = [
   { say: "If it goes to the next team on the list, USC. If it goes to whoever could win that game, Alabama.", show: "If it goes to the next team on the list, USC. If it goes to whoever could win that game, Alabama." },
   { say: "But if you ask who had the best season, the models picked Boise State more than either of them. And it was still ahead after we took out the made-up wins.", show: "But if you ask who had the best season, the models picked Boise State more than either of them. And it was still ahead after we took out the made-up wins." },
   { say: "So the question isn't really about Boise State. It's what that last spot is for. The team that earned it? Or the team that gives Texas a better game?", show: "So the question isn't really about Boise State. It's what that last spot is for. The team that earned it? Or the team that gives Texas a better game?" },
-  { say: "Tell us who you'd put in: Boise State, USC, or Alabama. Next, we kick the two worst teams out of the NFL.", show: "Tell us who you'd put in: Boise State, USC, or Alabama. Next, we kick the 2 worst teams out of the NFL." },
+  { say: "Tell us who you'd put in: Boise State, USC, or Alabama. Next, the NFL: Does kicking out the worst teams stop tanking?", show: "Tell us who you'd put in: Boise State, USC, or Alabama. Next, the NFL: does kicking out the worst teams stop tanking?" },
 ];
 const WPS = 3.0, PAUSE = 0.35;
 const spoken = (s: string) => s.split(/[\s-]+/).filter(Boolean).length;

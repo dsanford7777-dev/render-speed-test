@@ -77,8 +77,8 @@ const ROWS: Row[] = [
   [0, "so", C(RIL, "grin", "usc"), pill("9-3", "USC gets the spot", "gave", 104)],
   [0, "then", C(DEB, "grin", "alabama"), pill("9-3", "then Alabama", "alabama", 104)],
   [0, "had", TURN, FOUR],
-  [1, 0, PG("hook", "WON THE GAME?", DARKB, ["BOISE STATE", "USC", "ALABAMA"])],
-  [1, "it's", C(DEB, "stern", "leaving", ["alabama", "grin"]), stamp("ALABAMA", "alabama", 140, BAMA)],
+  [1, 0, PG("hook", "PICKED TO BEAT TEXAS", DARKB, ["BOISE STATE: 0 OF 12", "USC: 0 OF 12", "ALABAMA: 3 OF 12"], ["alabama"], true)],
+  [1, "and", C(DEB, "stern", "leaving"), stamp("LEFT OUT", "leaving", 140, BAMA)],
   [2, 0, CC(DAN, "set", RIL, "set", "deserved")],
   [2, "3", SC("three", "3 TESTS", NAVY, ["THE RANKING", "THE BRACKETS", "THE GAME"], [["3", 2], "every", "different"])],
   [3, 0, H("gpt", "smile", "reasons")],
@@ -182,8 +182,9 @@ const ROWS: Row[] = [
   [50, 0, PG("tie", "A TIE", GOLD, ["RANKING: USC", "BRACKETS: BOISE ST"], ["usc", "boise"], true)],
   [50, "alabama", C(DEB, "grin", "game"), pill("TEST 3", "Alabama", "game", 88)],
   // the spoken reason to subscribe: the card comes up at the right (SpotLong.tsx), the slap on the word
-  [51, 0, D(["stern", "grin", "stern", "grin"], "argue")],
-  [51, "about", asideOf(D(["grin", "smile", "grin", "smile"], "subscribe"), -1.3)],
+  [51, 0, D(["stern", "grin", "stern", "grin"], "quick")],
+  [51, "enjoying", asideOf(D(["grin", "smile", "grin", "smile"], "subscribe"), -1.3)],
+  [51, "worst", SC("nfl", "NEXT TEST", NAVY, ["2 WORST NFL TEAMS", "GET KICKED OUT"], ["worst", "kicked"])],
   // the reasons
   [52, 0, TURN, FOUR],
   [52, "so", SC("check", "WE CHECKED", RED, ["THEIR REASONS", "V", "THE REAL SCORES"])],

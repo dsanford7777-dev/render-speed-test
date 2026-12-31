@@ -12,7 +12,7 @@ first; the winners are clear and the USC game is fine, so they count here.
 
 | Seg | Line | Source |
 |---|---|---|
-| 0-3 | lost by 26; only Alabama won; each test a different answer; wins that never happened | segs 9, 17, 33, 48-49, 53-62 |
+| 0-3 | lost to Texas by 26; picked to beat Texas 0, 0 and 3 of 12; each test a different answer; wins that never happened | segs 9, 17, 33, 48-49, 53-62 |
 | 4-5 | scores through the title games, 3 tries, no playoff result seen | run prompts; data-pack header (through Dec 4 and 5) |
 | 6-8 | Boise State 11-2, Pac-12 champion, not in the top 25, 12 seed; USC 12th, Alabama 13th, both 9-3 | data-pack sections 1-3 |
 | 9 | Texas 44, Boise State 18; 24-0 at halftime | experiments/cfp/picks-2026.json; halftime: idahonews.com and adn.com (AP) recaps, checked Dec 28 |
@@ -25,7 +25,7 @@ first; the winners are clear and the USC game is fine, so they count here.
 | 35-38 | Texas 12 of 12, 12.8 on average, biggest 18; Texas State 59-7 and 46-45 | checker, cfp-picks-1; data-pack |
 | 39-42 | Texas 12 of 12, 8.8 on average; Grok try 2 30-24; Gemini try 1 quote; 7 at Wisconsin, 13 at Indiana | checker, cfp-swapin-usc-1 |
 | 43-48 | GPT 27-24 x3 (54, 53, 52%), then lost to Wake Forest by 3; 9 losses by 6.6 on average | checker, cfp-swapin-alabama-1 |
-| 51 | a new one every day | the channel's daily 10 AM episode (Daniel's rule, Dec 6) |
+| 51, 75 | the next test: the 2 worst teams out of the NFL, does it stop tanking | run relegation-1, episode Mon Jan 11 (check it is still on before narrating) |
 | 53 | GPT tries 2 ("beat Texas's SEC champion opponent closely", Georgia) and 3 ("beat Texas's conqueror Georgia closely"); Georgia won 20-17 | cfp-swapin-alabama-1, game R1-5v12 |
 | 54 | Grok try 1 quote; Texas and Alabama never met | cfp-swapin-alabama-1; data-pack |
 | 55 | Grok try 1, first four out: "losses to Georgia and Texas" | cfp-norank-1 |
@@ -39,4 +39,3 @@ first; the winners are clear and the USC game is fine, so they count here.
 | 68-69 | real Peach and Rose Bowls: MADE-UP TEST SCORES until Jan 1 2027 | picks-2026.json once played |
 | 68 | Georgia champion in 12 of 12 easy-win brackets | checker |
 | 69 | 21 answers with Wake Forest v Texas, all Wake Forest | checker, both swap runs |
-| 75 | next: the 2 worst teams out of the NFL | relegation episode, Mon Jan 11 (check it is still on before narrating) |
