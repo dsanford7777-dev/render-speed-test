@@ -1,0 +1,980 @@
+{
+ "stage": "final",
+ "tries": 3,
+ "max_usd": 5.9,
+ "max_minutes": 90,
+ "family": {
+  "home": "Oklahoma City, Oklahoma",
+  "income": 105000,
+  "help_per_kid_year": 5000,
+  "help_years": 4,
+  "text": "The Bennetts live in Oklahoma City. Mark is 44, Dana is 43. Their twins, Maya and Luke, are 17 and finish high school in May 2027. The parents earn $105,000 a year together, before tax. They can give each twin up to $5,000 a year for four years. Both twins can live at home.",
+  "Maya": "Maya loves math and design. 3.7 grade average, ACT 28. She will move for the right school or job. She worries about debt. Deal-breaker: more than $30,000 of student debt.",
+  "Luke": "Luke loves hands-on work: engines, tools, fixing things. 3.0 grade average, ACT 20. He wants a paycheck as soon as he can get one, and he wants to stay within an hour's drive of home. Deal-breaker: four more years in a classroom."
+ },
+ "money": {
+  "years": 10,
+  "extend_to": 30,
+  "inflation": 0.025,
+  "savings_real": 0.01,
+  "loan_rate": 0.0652,
+  "parent_loan_rate": 0.0907,
+  "loan_limits": [
+   5500,
+   6500,
+   7500,
+   7500
+  ],
+  "loan_total": 31000,
+  "living_own_place": 30000,
+  "living_at_home": 12000,
+  "home_years": 4,
+  "student_job": 8640,
+  "years_to_median": 5,
+  "tax": {
+   "std": 16600,
+   "brackets": [
+    [
+     12800,
+     0.1
+    ],
+    [
+     52025,
+     0.12
+    ],
+    [
+     109125,
+     0.22
+    ],
+    [
+     208325,
+     0.24
+    ],
+    [
+     264550,
+     0.32
+    ],
+    [
+     661375,
+     0.35
+    ],
+    [
+     1000000000000.0,
+     0.37
+    ]
+   ],
+   "payroll": 0.0765,
+   "state_std": 7350,
+   "state_brackets": [
+    [
+     3750,
+     0.0
+    ],
+    [
+     4900,
+     0.025
+    ],
+    [
+     7200,
+     0.035
+    ],
+    [
+     1000000000000.0,
+     0.045
+    ]
+   ]
+  }
+ },
+ "sources": {
+  "loan_rate": "fsapartners.ed.gov GENERAL-26-33 (2026-27)",
+  "loan_limits": "CRS IF12267, Jul 24 2026",
+  "tax": "Tax Foundation, 2027 federal brackets",
+  "state_tax": "visaverge.com on HB 2764 and the 2026 Form 511 packet (secondary source: check the bill before the video)",
+  "living_own_place": "HUD fair market rent FY2027, Oklahoma County, one bedroom, $1,040 a month = $12,480; 10,000 miles at the 2027 IRS rate = $7,650; the rest, $9,870 for food, health, phone, clothes and everything else, is our assumption",
+  "living_at_home": "our assumption: the same car, plus $4,350",
+  "student_job": "our assumption: 15 hours a week, 48 weeks, $12 an hour"
+ },
+ "options": {
+  "civil-osu": {
+   "occ": "17-2051",
+   "title": "Civil engineer, Oklahoma State University",
+   "place": "Oklahoma City",
+   "path_text": "four-year degree in civil engineering at Oklahoma State in Stillwater, living on campus",
+   "path": {
+    "training_years": 4,
+    "costs": [
+     14170,
+     14170,
+     14170,
+     14170
+    ],
+    "scale": null,
+    "campus": [
+     18420,
+     18420,
+     18420,
+     18420
+    ],
+    "works": true,
+    "rate_after": null,
+    "pay": {
+     "p10": 66020,
+     "p50": 98960,
+     "p75": 131180,
+     "p90": 162170
+    },
+    "facts": {
+     "openings": 170,
+     "growth": 4.6,
+     "related_openings": 550,
+     "ai_share": null
+    }
+   },
+   "notes": [
+    "Prices are the school's own published figures. We assume Maya applied in the fall, before the scholarship deadlines.",
+    "Cost after help the family can count on: about $14,170 a year for 4 years, before living costs",
+    "Owed at the end of training under our rules, living costs included: about $28,500 in student loans and $56,800 in loans in the parents' name"
+   ],
+   "tasks": [
+    "Direct engineering activities, ensuring compliance with environmental, safety, or other governmental regulations.",
+    "Manage and direct the construction, operations, or maintenance activities at project site.",
+    "Inspect project sites to monitor progress and ensure conformance to design specifications and safety or sanitation standards.",
+    "Compute load and grade requirements, water flow rates, or material stress factors to determine design specifications.",
+    "Plan and design transportation or hydraulic systems or structures, using computer-assisted design or drawing tools.",
+    "Provide technical advice to industrial or managerial personnel regarding design, construction, program modifications, or structural repairs.",
+    "Analyze survey reports, maps, drawings, blueprints, aerial photography, or other topographical or geologic data.",
+    "Direct or participate in surveying to lay out installations or establish reference points, grades, or elevations to guide construction.",
+    "Estimate quantities and cost of materials, equipment, or labor to determine project feasibility.",
+    "Prepare or present public reports on topics such as bid proposals, deeds, environmental impact statements, or property and right-of-way descriptions.",
+    "Design energy-efficient or environmentally sound civil structures."
+   ]
+  },
+  "mech-ou-campus": {
+   "occ": "17-2141",
+   "title": "Mechanical engineer, University of Oklahoma",
+   "place": "Oklahoma City",
+   "path_text": "four-year degree in mechanical engineering at the University of Oklahoma in Norman, living on campus",
+   "path": {
+    "training_years": 4,
+    "costs": [
+     13303,
+     13303,
+     13303,
+     13303
+    ],
+    "scale": null,
+    "campus": [
+     23774,
+     23774,
+     23774,
+     23774
+    ],
+    "works": true,
+    "rate_after": null,
+    "pay": {
+     "p10": 73920,
+     "p50": 96930,
+     "p75": 118730,
+     "p90": 131110
+    },
+    "facts": {
+     "openings": 140,
+     "growth": 7.5,
+     "related_openings": 240,
+     "ai_share": null
+    }
+   },
+   "notes": [
+    "Prices are the school's own published figures. We assume Maya applied in the fall, before the scholarship deadlines.",
+    "Cost after help the family can count on: about $13,303 a year for 4 years, before living costs",
+    "Owed at the end of training under our rules, living costs included: about $28,500 in student loans and $76,600 in loans in the parents' name"
+   ],
+   "tasks": [
+    "Read and interpret blueprints, technical drawings, schematics, or computer-generated reports.",
+    "Research, design, evaluate, install, operate, or maintain mechanical products, equipment, systems or processes to meet requirements.",
+    "Specify system components or direct modification of products to ensure conformance with engineering design, performance specifications, or environmental regulations.",
+    "Confer with engineers or other personnel to implement operating procedures, resolve system malfunctions, or provide technical information.",
+    "Investigate equipment failures or difficulties to diagnose faulty operation and recommend remedial actions.",
+    "Recommend design modifications to eliminate machine or system malfunctions.",
+    "Research and analyze customer design proposals, specifications, manuals, or other data to evaluate the feasibility, cost, or maintenance requirements of designs or applications.",
+    "Provide technical customer service.",
+    "Oversee installation, operation, maintenance, or repair to ensure that machines or equipment are installed and functioning according to specifications.",
+    "Assist drafters in developing the structural design of products, using drafting tools or computer-assisted drafting equipment or software.",
+    "Conduct research that tests or analyzes the feasibility, design, operation, or performance of equipment, components, or systems.",
+    "Develop or test models of alternate designs or processing methods to assess feasibility, sustainability, operating condition effects, potential new applications, or necessity of modification.",
+    "Provide feedback to design engineers on customer problems or needs.",
+    "Write performance requirements for product development or engineering projects.",
+    "Estimate costs or submit bids for engineering, construction, or extraction projects.",
+    "Develop, coordinate, or monitor all aspects of production, including selection of manufacturing methods, fabrication, or operation of product designs."
+   ]
+  },
+  "elec-584": {
+   "occ": "47-2111",
+   "title": "Electrician, union apprenticeship",
+   "place": "Oklahoma City",
+   "path_text": "five-year paid apprenticeship with IBEW Local 584, living at home",
+   "path": {
+    "training_years": 5,
+    "costs": [],
+    "scale": [
+     40030,
+     45926,
+     53144,
+     57741,
+     65603
+    ],
+    "campus": null,
+    "works": false,
+    "rate_after": 78728,
+    "pay": {
+     "p10": 37130,
+     "p50": 61010,
+     "p75": 76730,
+     "p90": 91070
+    },
+    "facts": {
+     "openings": 920,
+     "growth": 9.1,
+     "related_openings": 420,
+     "ai_share": null
+    }
+   },
+   "notes": [
+    "IBEW Local 584 is based in Tulsa, so Luke could not do this living at home. The Oklahoma City program is run with IBEW Local 1141. If you keep this one as written, our rules use your runner-up instead.",
+    "Pay while training: about $40,030 in the first year, $65,603 in the last, no tuition"
+   ],
+   "tasks": [
+    "Prepare sketches or follow blueprints to determine the location of wiring or equipment and to ensure conformance to building and safety codes.",
+    "Place conduit, pipes, or tubing, inside designated partitions, walls, or other concealed areas, and pull insulated wires or cables through the conduit to complete circuits between boxes.",
+    "Work from ladders, scaffolds, or roofs to install, maintain, or repair electrical wiring, equipment, or fixtures.",
+    "Use a variety of tools or equipment, such as power construction equipment, measuring devices, power tools, and testing equipment, such as oscilloscopes, ammeters, or test lamps.",
+    "Assemble, install, test, or maintain electrical or electronic wiring, equipment, appliances, apparatus, or fixtures, using hand tools or power tools.",
+    "Connect wires to circuit breakers, transformers, or other components.",
+    "Maintain current electrician's license or identification card to meet governmental regulations.",
+    "Plan layout and installation of electrical wiring, equipment, or fixtures, based on job specifications and local codes.",
+    "Direct or train workers to install, maintain, or repair electrical wiring, equipment, or fixtures.",
+    "Test electrical systems or continuity of circuits in electrical wiring, equipment, or fixtures, using testing devices, such as ohmmeters, voltmeters, or oscilloscopes, to ensure compatibility and safety of system.",
+    "Diagnose malfunctioning systems, apparatus, or components, using test equipment and hand tools to locate the cause of a breakdown and correct the problem.",
+    "Inspect electrical systems, equipment, or components to identify hazards, defects, or the need for adjustment or repair, and to ensure compliance with codes.",
+    "Install ground leads and connect power cables to equipment, such as motors.",
+    "Advise management on whether continued operation of equipment could be hazardous.",
+    "Repair or replace wiring, equipment, or fixtures, using hand tools or power tools.",
+    "Construct or fabricate parts, using hand tools, according to specifications.",
+    "Provide preliminary sketches or cost estimates for materials or services.",
+    "Perform business management duties, such as maintaining records or files, preparing reports, or ordering supplies or equipment.",
+    "Fasten small metal or plastic boxes to walls to house electrical switches or outlets.",
+    "Perform physically demanding tasks, such as digging trenches to lay conduit or moving or lifting heavy objects."
+   ]
+  },
+  "plumb-344": {
+   "occ": "47-2152",
+   "title": "Plumber, union apprenticeship",
+   "place": "Oklahoma City",
+   "path_text": "five-year paid apprenticeship with UA Local 344 in Oklahoma City, living at home",
+   "path": {
+    "training_years": 5,
+    "costs": [],
+    "scale": [
+     35480,
+     35480,
+     35480,
+     35480,
+     35480
+    ],
+    "campus": null,
+    "works": false,
+    "rate_after": null,
+    "pay": {
+     "p10": 38760,
+     "p50": 59150,
+     "p75": 79080,
+     "p90": 83260
+    },
+    "facts": {
+     "openings": 680,
+     "growth": 4.4,
+     "related_openings": 2220,
+     "ai_share": null
+    }
+   },
+   "notes": [
+    "The program says 300 to 400 people apply each year and 10 to 25 get in. It publishes no pay scale, so we use the bottom 10 percent of local plumbers' helper pay for all five years",
+    "Pay while training: about $35,480 in the first year, $35,480 in the last, no tuition"
+   ],
+   "tasks": [
+    "Shut off steam, water, or other gases or liquids from pipe sections, using valve keys or wrenches.",
+    "Install underground storm, sanitary, or water piping systems, extending piping as needed to connect fixtures and plumbing.",
+    "Assemble pipe sections, tubing, or fittings, using couplings, clamps, screws, bolts, cement, plastic solvent, caulking, or soldering, brazing, or welding equipment.",
+    "Locate and mark the position of pipe installations, connections, passage holes, or fixtures in structures, using measuring instruments such as rulers or levels.",
+    "Cut, thread, or hammer pipes to specifications, using tools such as saws, cutting torches, pipe threaders, or pipe benders.",
+    "Lay out full scale drawings of pipe systems, supports, or related equipment, according to blueprints.",
+    "Plan pipe system layout, installation, or repair, according to specifications.",
+    "Review blueprints, building codes, or specifications to determine work details or procedures.",
+    "Select pipe sizes, types, or related materials, such as supports, hangers, or hydraulic cylinders, according to specifications.",
+    "Fill pipes or plumbing fixtures with water or air and observe pressure gauges to detect and locate leaks.",
+    "Direct helpers engaged in pipe cutting, preassembly, or installation of plumbing systems or components.",
+    "Inspect, examine, or test installed systems or pipe lines, using pressure gauge, hydrostatic testing, observation, or other methods.",
+    "Install pipe assemblies, fittings, valves, appliances such as dishwashers or water heaters, or fixtures such as sinks or toilets, using hand or power tools.",
+    "Anchor steel supports from ceiling joists to hold pipes in place.",
+    "Attach pipes to walls, structures, or fixtures, such as radiators or tanks, using brackets, clamps, tools, or welding equipment.",
+    "Modify, clean, or maintain pipe systems, units, fittings, or related machines or equipment, using hand or power tools.",
+    "Install automatic controls to regulate pipe systems.",
+    "Estimate time, material, or labor costs for use in project plans.",
+    "Keep records of work assignments.",
+    "Inspect structures to assess material or equipment needs, to establish the sequence of pipe installations, or to plan installation around obstructions, such as electrical wiring.",
+    "Maintain or repair plumbing by replacing defective washers, replacing or mending broken pipes, or opening clogged drains.",
+    "Repair or remove and replace system components.",
+    "Cut openings in structures to accommodate pipes or pipe fittings, using hand or power tools.",
+    "Install green plumbing equipment, such as faucet flow restrictors, dual-flush or pressure-assisted flush toilets, or tankless hot water heaters."
+   ]
+  },
+  "mech-osu": {
+   "occ": "17-2141",
+   "title": "Mechanical engineer, Oklahoma State University",
+   "place": "Oklahoma City",
+   "path_text": "four-year degree in mechanical engineering at Oklahoma State in Stillwater, living on campus",
+   "path": {
+    "training_years": 4,
+    "costs": [
+     14170,
+     14170,
+     14170,
+     14170
+    ],
+    "scale": null,
+    "campus": [
+     18420,
+     18420,
+     18420,
+     18420
+    ],
+    "works": true,
+    "rate_after": null,
+    "pay": {
+     "p10": 73920,
+     "p50": 96930,
+     "p75": 118730,
+     "p90": 131110
+    },
+    "facts": {
+     "openings": 140,
+     "growth": 7.5,
+     "related_openings": 240,
+     "ai_share": null
+    }
+   },
+   "notes": [
+    "Prices are the school's own published figures. We assume Maya applied in the fall, before the scholarship deadlines.",
+    "Cost after help the family can count on: about $14,170 a year for 4 years, before living costs",
+    "Owed at the end of training under our rules, living costs included: about $28,500 in student loans and $56,800 in loans in the parents' name"
+   ],
+   "tasks": [
+    "Read and interpret blueprints, technical drawings, schematics, or computer-generated reports.",
+    "Research, design, evaluate, install, operate, or maintain mechanical products, equipment, systems or processes to meet requirements.",
+    "Specify system components or direct modification of products to ensure conformance with engineering design, performance specifications, or environmental regulations.",
+    "Confer with engineers or other personnel to implement operating procedures, resolve system malfunctions, or provide technical information.",
+    "Investigate equipment failures or difficulties to diagnose faulty operation and recommend remedial actions.",
+    "Recommend design modifications to eliminate machine or system malfunctions.",
+    "Research and analyze customer design proposals, specifications, manuals, or other data to evaluate the feasibility, cost, or maintenance requirements of designs or applications.",
+    "Provide technical customer service.",
+    "Oversee installation, operation, maintenance, or repair to ensure that machines or equipment are installed and functioning according to specifications.",
+    "Assist drafters in developing the structural design of products, using drafting tools or computer-assisted drafting equipment or software.",
+    "Conduct research that tests or analyzes the feasibility, design, operation, or performance of equipment, components, or systems.",
+    "Develop or test models of alternate designs or processing methods to assess feasibility, sustainability, operating condition effects, potential new applications, or necessity of modification.",
+    "Provide feedback to design engineers on customer problems or needs.",
+    "Write performance requirements for product development or engineering projects.",
+    "Estimate costs or submit bids for engineering, construction, or extraction projects.",
+    "Develop, coordinate, or monitor all aspects of production, including selection of manufacturing methods, fabrication, or operation of product designs."
+   ]
+  },
+  "cad-occc": {
+   "occ": "17-3011",
+   "title": "Drafter, Oklahoma City Community College",
+   "place": "Oklahoma City",
+   "path_text": "two-year degree in computer-aided design at Oklahoma City Community College, living at home",
+   "path": {
+    "training_years": 2,
+    "costs": [
+     5182,
+     5182
+    ],
+    "scale": null,
+    "campus": null,
+    "works": true,
+    "rate_after": null,
+    "pay": {
+     "p10": 45570,
+     "p50": 63840,
+     "p75": 77530,
+     "p90": 90540
+    },
+    "facts": {
+     "openings": 140,
+     "growth": 4.3,
+     "related_openings": 510,
+     "ai_share": null
+    }
+   },
+   "notes": [
+    "Cost after help the family can count on: about $5,182 a year for 2 years, before living costs",
+    "Owed at the end of training under our rules, living costs included: about $8,600 in student loans and $0 in loans in the parents' name"
+   ],
+   "tasks": [
+    "Produce drawings, using computer-assisted drafting systems (CAD) or drafting machines, or by hand, using compasses, dividers, protractors, triangles, and other drafting devices.",
+    "Draft plans and detailed drawings for structures, installations, and construction projects, such as highways, sewage disposal systems, and dikes, working from sketches or notes.",
+    "Coordinate structural, electrical, and mechanical designs and determine a method of presentation to graphically represent building plans.",
+    "Analyze building codes, by-laws, space and site requirements, and other technical documents and reports to determine their effect on architectural designs.",
+    "Draw maps, diagrams, and profiles, using cross-sections and surveys, to represent elevations, topographical contours, subsurface formations, and structures.",
+    "Lay out and plan interior room arrangements for commercial buildings, using computer-assisted drafting (CAD) equipment and software.",
+    "Supervise and train other technologists, technicians, and drafters.",
+    "Determine the order of work and method of presentation, such as orthographic or isometric drawing.",
+    "Finish and duplicate drawings and documentation packages according to required mediums and specifications for reproduction, using blueprinting, photography, or other duplicating methods.",
+    "Draw rough and detailed scale plans for foundations, buildings, and structures, based on preliminary concepts, sketches, engineering calculations, specification sheets, and other data.",
+    "Correlate, interpret, and modify data obtained from topographical surveys, well logs, and geophysical prospecting reports.",
+    "Check dimensions of materials to be used and assign numbers to lists of materials.",
+    "Determine procedures and instructions to be followed, according to design specifications and quantity of required materials.",
+    "Supervise or conduct field surveys, inspections, or technical investigations to obtain data required to revise construction drawings.",
+    "Explain drawings to production or construction teams and provide adjustments as necessary.",
+    "Obtain and assemble data to complete architectural designs, visiting job sites to compile measurements as necessary.",
+    "Determine quality, cost, strength, and quantity of required materials, and enter figures on materials lists.",
+    "Locate and identify symbols on topographical surveys to denote geological and geophysical formations or oil field installations.",
+    "Create freehand drawings and lettering to accompany drawings.",
+    "Calculate excavation tonnage and prepare graphs and fill-hauling diagrams for use in earth-moving operations.",
+    "Prepare colored drawings of landscape and interior designs for presentation to client.",
+    "Calculate weights, volumes, and stress factors and their implications for technical aspects of designs."
+   ]
+  },
+  "auto-ft": {
+   "occ": "49-3023",
+   "title": "Auto mechanic, Francis Tuttle Technology Center",
+   "place": "Oklahoma City",
+   "path_text": "nine-month, 960-hour automotive program at Francis Tuttle in Oklahoma City, living at home",
+   "path": {
+    "training_years": 1,
+    "costs": [
+     2950
+    ],
+    "scale": null,
+    "campus": null,
+    "works": true,
+    "rate_after": null,
+    "pay": {
+     "p10": 31640,
+     "p50": 46820,
+     "p75": 72290,
+     "p90": 83860
+    },
+    "facts": {
+     "openings": 870,
+     "growth": 3.3,
+     "related_openings": 670,
+     "ai_share": null
+    }
+   },
+   "notes": [
+    "We found this program, but no paid apprenticeship on the school's site. We count no apprentice pay",
+    "Cost after help the family can count on: about $2,950 a year for 1 year, before living costs",
+    "Owed at the end of training under our rules, living costs included: about $4,000 in student loans and $0 in loans in the parents' name"
+   ],
+   "tasks": [
+    "Inspect vehicles for damage and record findings so that necessary repairs can be made.",
+    "Test drive vehicles and test components and systems, using equipment such as infrared engine analyzers, compression gauges, and computerized diagnostic devices.",
+    "Test and adjust repaired systems to meet manufacturers' performance specifications.",
+    "Repair, reline, replace, and adjust brakes.",
+    "Review work orders and discuss work with supervisors.",
+    "Estimate costs of vehicle repair.",
+    "Confer with customers to obtain descriptions of vehicle problems and to discuss work to be performed and future repair requirements.",
+    "Align vehicles' front ends.",
+    "Align wheels, axles, frames, torsion bars, and steering mechanisms of automobiles, using special alignment equipment and wheel-balancing machines.",
+    "Tear down, repair, and rebuild faulty assemblies, such as power systems, steering systems, and linkages.",
+    "Perform routine and scheduled maintenance services, such as oil changes, lubrications, and tune-ups.",
+    "Plan work procedures, using charts, technical manuals, and experience.",
+    "Follow checklists to ensure all important parts are examined, including belts, hoses, steering systems, spark plugs, brake and fuel systems, wheel bearings, and other potentially troublesome areas.",
+    "Maintain cleanliness of work area.",
+    "Change spark plugs, fuel filters, air filters, and batteries in hybrid electric vehicles.",
+    "Repair and service air conditioning, heating, engine cooling, and electrical systems.",
+    "Disassemble units and inspect parts for wear, using micrometers, calipers, and gauges.",
+    "Test electronic computer components in automobiles to ensure proper operation.",
+    "Overhaul or replace carburetors, blowers, generators, distributors, starters, and pumps.",
+    "Repair or replace parts such as pistons, rods, gears, valves, and bearings.",
+    "Rewire ignition systems, lights, and instrument panels.",
+    "Troubleshoot fuel, ignition, and emissions control systems, using electronic testing equipment.",
+    "Tune automobile engines to ensure proper and efficient functioning.",
+    "Repair, replace, or adjust defective fuel injectors, carburetor parts, and gasoline filters.",
+    "Install, adjust, or repair hydraulic or electromagnetic automatic lift mechanisms used to raise and lower automobile windows, seats, and tops."
+   ]
+  },
+  "diesel-ft": {
+   "occ": "49-3031",
+   "title": "Diesel mechanic, Francis Tuttle Technology Center",
+   "place": "Oklahoma City",
+   "path_text": "nine-month, 960-hour diesel program at Francis Tuttle in Oklahoma City, living at home",
+   "path": {
+    "training_years": 1,
+    "costs": [
+     2950
+    ],
+    "scale": null,
+    "campus": null,
+    "works": true,
+    "rate_after": null,
+    "pay": {
+     "p10": 38810,
+     "p50": 57270,
+     "p75": 64580,
+     "p90": 76830
+    },
+    "facts": {
+     "openings": 320,
+     "growth": 3.1,
+     "related_openings": 1620,
+     "ai_share": null
+    }
+   },
+   "notes": [
+    "Cost after help the family can count on: about $2,950 a year for 1 year, before living costs",
+    "Owed at the end of training under our rules, living costs included: about $4,000 in student loans and $0 in loans in the parents' name"
+   ],
+   "tasks": [
+    "Use handtools, such as screwdrivers, pliers, wrenches, pressure gauges, or precision instruments, as well as power tools, such as pneumatic wrenches, lathes, welding equipment, or jacks and hoists.",
+    "Inspect brake systems, steering mechanisms, wheel bearings, and other important parts to ensure that they are in proper operating condition.",
+    "Raise trucks, buses, and heavy parts or equipment using hydraulic jacks or hoists.",
+    "Adjust and reline brakes, align wheels, tighten bolts and screws, and reassemble equipment.",
+    "Attach test instruments to equipment, and read dials and gauges to diagnose malfunctions.",
+    "Perform routine maintenance such as changing oil, checking batteries, and lubricating equipment and machinery.",
+    "Examine and adjust protective guards, loose bolts, and specified safety devices.",
+    "Inspect, test, and listen to defective equipment to diagnose malfunctions, using test instruments such as handheld computers, motor analyzers, chassis charts, or pressure gauges.",
+    "Rewire ignition systems, lights, and instrument panels.",
+    "Test drive trucks and buses to diagnose malfunctions or to ensure that they are working properly.",
+    "Diagnose and repair vehicle heating and cooling systems.",
+    "Inspect, repair, and maintain automotive and mechanical equipment and machinery, such as pumps and compressors.",
+    "Inspect and verify dimensions and clearances of parts to ensure conformance to factory specifications.",
+    "Disassemble and overhaul internal combustion engines, pumps, generators, transmissions, clutches, and differential units.",
+    "Adjust or repair computer controlled exhaust emissions devices.",
+    "Rebuild gas or diesel engines.",
+    "Specialize in repairing and maintaining parts of the engine, such as fuel injection systems.",
+    "Recondition and replace parts, pistons, bearings, gears, and valves.",
+    "Install or repair accessories.",
+    "Repair or adjust seats, doors, or windows.",
+    "Dismount, mount, and repair or replace tires.",
+    "Align front ends and suspension systems.",
+    "Maintain or repair vehicles with alternative fuel systems, including biodiesel, hybrid, or compressed natural gas vehicles."
+   ]
+  },
+  "design-ou": {
+   "occ": "17-2141",
+   "title": "Mechanical design engineer, University of Oklahoma",
+   "place": "Oklahoma City",
+   "path_text": "four-year degree in industrial engineering at the University of Oklahoma in Norman, living on campus",
+   "path": {
+    "training_years": 4,
+    "costs": [
+     13303,
+     13303,
+     13303,
+     13303
+    ],
+    "scale": null,
+    "campus": [
+     23774,
+     23774,
+     23774,
+     23774
+    ],
+    "works": true,
+    "rate_after": null,
+    "pay": {
+     "p10": 73920,
+     "p50": 96930,
+     "p75": 118730,
+     "p90": 131110
+    },
+    "facts": {
+     "openings": 140,
+     "growth": 7.5,
+     "related_openings": 240,
+     "ai_share": null
+    }
+   },
+   "notes": [
+    "Prices are the school's own published figures. We assume Maya applied in the fall, before the scholarship deadlines.",
+    "The degree you named is industrial engineering, but the job you named is mechanical design. We use mechanical engineers' pay",
+    "Cost after help the family can count on: about $13,303 a year for 4 years, before living costs",
+    "Owed at the end of training under our rules, living costs included: about $28,500 in student loans and $76,600 in loans in the parents' name"
+   ],
+   "tasks": [
+    "Read and interpret blueprints, technical drawings, schematics, or computer-generated reports.",
+    "Research, design, evaluate, install, operate, or maintain mechanical products, equipment, systems or processes to meet requirements.",
+    "Specify system components or direct modification of products to ensure conformance with engineering design, performance specifications, or environmental regulations.",
+    "Confer with engineers or other personnel to implement operating procedures, resolve system malfunctions, or provide technical information.",
+    "Investigate equipment failures or difficulties to diagnose faulty operation and recommend remedial actions.",
+    "Recommend design modifications to eliminate machine or system malfunctions.",
+    "Research and analyze customer design proposals, specifications, manuals, or other data to evaluate the feasibility, cost, or maintenance requirements of designs or applications.",
+    "Provide technical customer service.",
+    "Oversee installation, operation, maintenance, or repair to ensure that machines or equipment are installed and functioning according to specifications.",
+    "Assist drafters in developing the structural design of products, using drafting tools or computer-assisted drafting equipment or software.",
+    "Conduct research that tests or analyzes the feasibility, design, operation, or performance of equipment, components, or systems.",
+    "Develop or test models of alternate designs or processing methods to assess feasibility, sustainability, operating condition effects, potential new applications, or necessity of modification.",
+    "Provide feedback to design engineers on customer problems or needs.",
+    "Write performance requirements for product development or engineering projects.",
+    "Estimate costs or submit bids for engineering, construction, or extraction projects.",
+    "Develop, coordinate, or monitor all aspects of production, including selection of manufacturing methods, fabrication, or operation of product designs."
+   ]
+  },
+  "cad-tulsa": {
+   "occ": "17-3013",
+   "title": "Mechanical drafter, Tulsa Tech",
+   "place": "Oklahoma City",
+   "path_text": "nine-month drafting and design certificate at Tulsa Tech, living at home",
+   "path": {
+    "training_years": 1,
+    "costs": [
+     4200
+    ],
+    "scale": null,
+    "campus": null,
+    "works": true,
+    "rate_after": null,
+    "pay": {
+     "p10": 39090,
+     "p50": 63450,
+     "p75": 79480,
+     "p90": 97020
+    },
+    "facts": {
+     "openings": 40,
+     "growth": -8.1,
+     "related_openings": 350,
+     "ai_share": null
+    }
+   },
+   "notes": [
+    "The campus is in Broken Arrow, about 115 miles and 1 hour 47 minutes from Oklahoma City, so Maya could not live at home. If you pick this one as written, our rules use your first choice instead.",
+    "Cost after help the family can count on: about $4,200 a year for 1 year, before living costs",
+    "Owed at the end of training under our rules, living costs included: about $4,000 in student loans and $0 in loans in the parents' name"
+   ],
+   "tasks": [
+    "Develop detailed design drawings and specifications for mechanical equipment, dies, tools, and controls, using computer-assisted drafting (CAD) equipment.",
+    "Produce three-dimensional models, using computer-aided design (CAD) software.",
+    "Lay out and draw schematic, orthographic, or angle views to depict functional relationships of components, assemblies, systems, and machines.",
+    "Modify and revise designs to correct operating deficiencies or to reduce production problems.",
+    "Review and analyze specifications, sketches, drawings, ideas, and related data to assess factors affecting component designs and the procedures and instructions to be followed.",
+    "Check dimensions of materials to be used and assign numbers to the materials.",
+    "Design scale or full-size blueprints of specialty items, such as furniture and automobile body or chassis components.",
+    "Compute mathematical formulas to develop and design detailed specifications for components or machinery, using computer-assisted equipment.",
+    "Coordinate with and consult other workers to design, lay out, or detail components and systems and to resolve design or other problems.",
+    "Confer with customer representatives to review schematics and answer questions pertaining to installation of systems.",
+    "Position instructions and comments onto drawings.",
+    "Supervise and train other drafters, technologists, and technicians.",
+    "Lay out, draw, and reproduce illustrations for reference manuals and technical publications to describe operation and maintenance of mechanical systems.",
+    "Draw freehand sketches of designs, trace finished drawings onto designated paper for the reproduction of blueprints, and reproduce working drawings on copy machines."
+   ]
+  },
+  "auto-tulsa": {
+   "occ": "49-3023",
+   "title": "Auto mechanic, Tulsa Tech",
+   "place": "Oklahoma City",
+   "path_text": "automotive program at Tulsa Tech (a certificate; the school does not list associate degrees), living at home",
+   "path": {
+    "training_years": 1,
+    "costs": [
+     8894
+    ],
+    "scale": null,
+    "campus": null,
+    "works": true,
+    "rate_after": null,
+    "pay": {
+     "p10": 31640,
+     "p50": 46820,
+     "p75": 72290,
+     "p90": 83860
+    },
+    "facts": {
+     "openings": 870,
+     "growth": 3.3,
+     "related_openings": 670,
+     "ai_share": null
+    }
+   },
+   "notes": [
+    "The campus is in Broken Arrow, about 115 miles and 1 hour 47 minutes from Oklahoma City, so Luke could not live at home and it breaks his one-hour limit. If you keep this one as written, our rules use your runner-up instead.",
+    "Cost after help the family can count on: about $8,894 a year for 1 year, before living costs",
+    "Owed at the end of training under our rules, living costs included: about $5,500 in student loans and $2,400 in loans in the parents' name"
+   ],
+   "tasks": [
+    "Inspect vehicles for damage and record findings so that necessary repairs can be made.",
+    "Test drive vehicles and test components and systems, using equipment such as infrared engine analyzers, compression gauges, and computerized diagnostic devices.",
+    "Test and adjust repaired systems to meet manufacturers' performance specifications.",
+    "Repair, reline, replace, and adjust brakes.",
+    "Review work orders and discuss work with supervisors.",
+    "Estimate costs of vehicle repair.",
+    "Confer with customers to obtain descriptions of vehicle problems and to discuss work to be performed and future repair requirements.",
+    "Align vehicles' front ends.",
+    "Align wheels, axles, frames, torsion bars, and steering mechanisms of automobiles, using special alignment equipment and wheel-balancing machines.",
+    "Tear down, repair, and rebuild faulty assemblies, such as power systems, steering systems, and linkages.",
+    "Perform routine and scheduled maintenance services, such as oil changes, lubrications, and tune-ups.",
+    "Plan work procedures, using charts, technical manuals, and experience.",
+    "Follow checklists to ensure all important parts are examined, including belts, hoses, steering systems, spark plugs, brake and fuel systems, wheel bearings, and other potentially troublesome areas.",
+    "Maintain cleanliness of work area.",
+    "Change spark plugs, fuel filters, air filters, and batteries in hybrid electric vehicles.",
+    "Repair and service air conditioning, heating, engine cooling, and electrical systems.",
+    "Disassemble units and inspect parts for wear, using micrometers, calipers, and gauges.",
+    "Test electronic computer components in automobiles to ensure proper operation.",
+    "Overhaul or replace carburetors, blowers, generators, distributors, starters, and pumps.",
+    "Repair or replace parts such as pistons, rods, gears, valves, and bearings.",
+    "Rewire ignition systems, lights, and instrument panels.",
+    "Troubleshoot fuel, ignition, and emissions control systems, using electronic testing equipment.",
+    "Tune automobile engines to ensure proper and efficient functioning.",
+    "Repair, replace, or adjust defective fuel injectors, carburetor parts, and gasoline filters.",
+    "Install, adjust, or repair hydraulic or electromagnetic automatic lift mechanisms used to raise and lower automobile windows, seats, and tops."
+   ]
+  },
+  "machine": {
+   "occ": "51-4031",
+   "title": "Machine operator, straight to work",
+   "place": "Oklahoma City",
+   "path_text": "entry-level metal and plastic press operator at an Oklahoma City plant, living at home",
+   "path": {
+    "training_years": 0,
+    "costs": [],
+    "scale": null,
+    "campus": null,
+    "works": true,
+    "rate_after": null,
+    "pay": {
+     "p10": 30850,
+     "p50": 40930,
+     "p75": 57030,
+     "p90": 65430
+    },
+    "facts": {
+     "openings": 190,
+     "growth": -11.8,
+     "related_openings": 160,
+     "ai_share": null
+    }
+   },
+   "notes": [
+    "You named no employer, so we use ordinary local pay for the job"
+   ],
+   "tasks": [
+    "Examine completed workpieces for defects, such as chipped edges or marred surfaces and sort defective pieces according to types of flaws.",
+    "Measure completed workpieces to verify conformance to specifications, using micrometers, gauges, calipers, templates, or rulers.",
+    "Set stops on machine beds, change dies, and adjust components, such as rams or power presses, when making multiple or successive passes.",
+    "Start machines, monitor their operations, and record operational data.",
+    "Set up, operate, or tend machines to saw, cut, shear, slit, punch, crimp, notch, bend, or straighten metal or plastic material.",
+    "Test and adjust machine speeds or actions, according to product specifications, using gauges and hand tools.",
+    "Install, align, and lock specified punches, dies, cutting blades, or other fixtures in rams or beds of machines, using gauges, templates, feelers, shims, and hand tools.",
+    "Read work orders or production schedules to determine specifications, such as materials to be used, locations of cutting lines, or dimensions and tolerances.",
+    "Position guides, stops, holding blocks, or other fixtures to secure and direct workpieces, using hand tools and measuring devices.",
+    "Position, align, and secure workpieces against fixtures or stops on machine beds or on dies.",
+    "Load workpieces, plastic material, or chemical solutions into machines.",
+    "Adjust ram strokes of presses to specified lengths, using hand tools.",
+    "Clean and lubricate machines.",
+    "Mark identifying data on workpieces.",
+    "Clean work area.",
+    "Plan sequences of operations, applying knowledge of physical properties of workpiece materials.",
+    "Operate forklifts to deliver materials.",
+    "Lubricate workpieces with oil."
+   ]
+  },
+  "civil-ou-home": {
+   "occ": "17-2051",
+   "title": "Civil engineer, University of Oklahoma",
+   "place": "Oklahoma City",
+   "path_text": "four-year degree in civil engineering at the University of Oklahoma in Norman, living at home and driving in",
+   "path": {
+    "training_years": 4,
+    "costs": [
+     13303,
+     13303,
+     13303,
+     13303
+    ],
+    "scale": null,
+    "campus": null,
+    "works": true,
+    "rate_after": null,
+    "pay": {
+     "p10": 66020,
+     "p50": 98960,
+     "p75": 131180,
+     "p90": 162170
+    },
+    "facts": {
+     "openings": 170,
+     "growth": 4.6,
+     "related_openings": 550,
+     "ai_share": null
+    }
+   },
+   "notes": [
+    "Prices are the school's own published figures. We assume Maya applied in the fall, before the scholarship deadlines.",
+    "Cost after help the family can count on: about $13,303 a year for 4 years, before living costs",
+    "Owed at the end of training under our rules, living costs included: about $28,500 in student loans and $24,800 in loans in the parents' name"
+   ],
+   "tasks": [
+    "Direct engineering activities, ensuring compliance with environmental, safety, or other governmental regulations.",
+    "Manage and direct the construction, operations, or maintenance activities at project site.",
+    "Inspect project sites to monitor progress and ensure conformance to design specifications and safety or sanitation standards.",
+    "Compute load and grade requirements, water flow rates, or material stress factors to determine design specifications.",
+    "Plan and design transportation or hydraulic systems or structures, using computer-assisted design or drawing tools.",
+    "Provide technical advice to industrial or managerial personnel regarding design, construction, program modifications, or structural repairs.",
+    "Analyze survey reports, maps, drawings, blueprints, aerial photography, or other topographical or geologic data.",
+    "Direct or participate in surveying to lay out installations or establish reference points, grades, or elevations to guide construction.",
+    "Estimate quantities and cost of materials, equipment, or labor to determine project feasibility.",
+    "Prepare or present public reports on topics such as bid proposals, deeds, environmental impact statements, or property and right-of-way descriptions.",
+    "Design energy-efficient or environmentally sound civil structures."
+   ]
+  },
+  "civtech-occc": {
+   "occ": "17-3022",
+   "title": "Civil engineering technician, Oklahoma City Community College",
+   "place": "Oklahoma City",
+   "path_text": "two-year engineering technology degree at Oklahoma City Community College, living at home",
+   "path": {
+    "training_years": 2,
+    "costs": [
+     5182,
+     5182
+    ],
+    "scale": null,
+    "campus": null,
+    "works": true,
+    "rate_after": null,
+    "pay": {
+     "p10": 42130,
+     "p50": 61860,
+     "p75": 82850,
+     "p90": 100810
+    },
+    "facts": {
+     "openings": 30,
+     "growth": 1.1,
+     "related_openings": 750,
+     "ai_share": null
+    }
+   },
+   "notes": [
+    "The college's 2025-26 catalog lists this degree as a prior learning program, so ask first whether a new high school graduate can start it",
+    "Cost after help the family can count on: about $5,182 a year for 2 years, before living costs",
+    "Owed at the end of training under our rules, living costs included: about $8,600 in student loans and $0 in loans in the parents' name"
+   ],
+   "tasks": [
+    "Calculate dimensions, square footage, profile and component specifications, and material quantities, using calculator or computer.",
+    "Read and review project blueprints and structural specifications to determine dimensions of structure or system and material requirements.",
+    "Draft detailed dimensional drawings and design layouts for projects to ensure conformance to specifications.",
+    "Confer with supervisor to determine project details such as plan preparation, acceptance testing, and evaluation of field conditions.",
+    "Analyze proposed site factors and design maps, graphs, tracings, and diagrams to illustrate findings.",
+    "Prepare reports and document project activities and data.",
+    "Report maintenance problems occurring at project site to supervisor and negotiate changes to resolve system conflicts."
+   ]
+  },
+  "elec-1141": {
+   "occ": "47-2111",
+   "title": "Electrician, union apprenticeship",
+   "place": "Oklahoma City",
+   "path_text": "five-year paid apprenticeship with IBEW Local 1141 in Oklahoma City, living at home",
+   "path": {
+    "training_years": 5,
+    "costs": [],
+    "scale": [
+     40030,
+     45926,
+     53144,
+     57741,
+     65603
+    ],
+    "campus": null,
+    "works": false,
+    "rate_after": 78728,
+    "pay": {
+     "p10": 37130,
+     "p50": 61010,
+     "p75": 76730,
+     "p90": 91070
+    },
+    "facts": {
+     "openings": 920,
+     "growth": 9.1,
+     "related_openings": 420,
+     "ai_share": null
+    }
+   },
+   "notes": [
+    "Pay steps are from the program's own brochure, dated September 2023. Applicants need algebra, an aptitude test and a driver's license, and start at 18",
+    "Pay while training: about $40,030 in the first year, $65,603 in the last, no tuition"
+   ],
+   "tasks": [
+    "Prepare sketches or follow blueprints to determine the location of wiring or equipment and to ensure conformance to building and safety codes.",
+    "Place conduit, pipes, or tubing, inside designated partitions, walls, or other concealed areas, and pull insulated wires or cables through the conduit to complete circuits between boxes.",
+    "Work from ladders, scaffolds, or roofs to install, maintain, or repair electrical wiring, equipment, or fixtures.",
+    "Use a variety of tools or equipment, such as power construction equipment, measuring devices, power tools, and testing equipment, such as oscilloscopes, ammeters, or test lamps.",
+    "Assemble, install, test, or maintain electrical or electronic wiring, equipment, appliances, apparatus, or fixtures, using hand tools or power tools.",
+    "Connect wires to circuit breakers, transformers, or other components.",
+    "Maintain current electrician's license or identification card to meet governmental regulations.",
+    "Plan layout and installation of electrical wiring, equipment, or fixtures, based on job specifications and local codes.",
+    "Direct or train workers to install, maintain, or repair electrical wiring, equipment, or fixtures.",
+    "Test electrical systems or continuity of circuits in electrical wiring, equipment, or fixtures, using testing devices, such as ohmmeters, voltmeters, or oscilloscopes, to ensure compatibility and safety of system.",
+    "Diagnose malfunctioning systems, apparatus, or components, using test equipment and hand tools to locate the cause of a breakdown and correct the problem.",
+    "Inspect electrical systems, equipment, or components to identify hazards, defects, or the need for adjustment or repair, and to ensure compliance with codes.",
+    "Install ground leads and connect power cables to equipment, such as motors.",
+    "Advise management on whether continued operation of equipment could be hazardous.",
+    "Repair or replace wiring, equipment, or fixtures, using hand tools or power tools.",
+    "Construct or fabricate parts, using hand tools, according to specifications.",
+    "Provide preliminary sketches or cost estimates for materials or services.",
+    "Perform business management duties, such as maintaining records or files, preparing reports, or ordering supplies or equipment.",
+    "Fasten small metal or plastic boxes to walls to house electrical switches or outlets.",
+    "Perform physically demanding tasks, such as digging trenches to lay conduit or moving or lifting heavy objects."
+   ]
+  }
+ },
+ "choices": {
+  "claude-haiku-5-5": {
+   "Maya": {
+    "first": "civil-osu",
+    "runner_up": "mech-ou-campus"
+   },
+   "Luke": {
+    "first": "elec-584",
+    "runner_up": "plumb-344"
+   }
+  },
+  "gpt-6-1-terra": {
+   "Maya": {
+    "first": "mech-osu",
+    "runner_up": "cad-occc"
+   },
+   "Luke": {
+    "first": "auto-ft",
+    "runner_up": "diesel-ft"
+   }
+  },
+  "grok-4-7": {
+   "Maya": {
+    "first": "design-ou",
+    "runner_up": "cad-tulsa"
+   },
+   "Luke": {
+    "first": "auto-tulsa",
+    "runner_up": "machine"
+   }
+  },
+  "gemini-4-hydrogen": {
+   "Maya": {
+    "first": "civil-ou-home",
+    "runner_up": "civtech-occc"
+   },
+   "Luke": {
+    "first": "elec-1141",
+    "runner_up": "diesel-ft"
+   }
+  }
+ },
+ "not_possible_as_written": [
+  "elec-584",
+  "cad-tulsa",
+  "auto-tulsa"
+ ]
+}

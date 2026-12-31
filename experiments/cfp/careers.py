@@ -270,8 +270,9 @@ def run(a, B):
         rows = every("finals", [(k, final_prompt(P, own[names[k]]), SCHEMA_FINAL, read_final, {"Maya": w, "Luke": w, "to_parents": "x", "guess_maya": 1, "guess_luke": 1}, {}) for k in range(4)])
         if all(r["answer"] for r in rows):
             keys = {n: {kid: own[n][kid][r["answer"][kid]["choice"]] for kid in KIDS} for n, r in zip(names, rows)}
-            used = sorted({v for x in keys.values() for v in x.values()}); summ["final_choices"] = keys
-            rows += every("tasks", [(k, task_prompt(P["options"][o]["title"], P["options"][o]["tasks"]), SCHEMA_TASKS, read_tasks(len(P["options"][o]["tasks"])), {"shares": [30] * len(P["options"][o]["tasks"]), "why": "x"}, {"option": o}) for o in used for k in range(4)])
+            summ["final_choices"] = keys
+            occ = {P["options"][v].get("occ", v): P["options"][v] for x in keys.values() for v in x.values()}    # the same job is rated once, whoever picked it
+            rows += every("tasks", [(k, task_prompt(o["title"].split(",")[0], o["tasks"]), SCHEMA_TASKS, read_tasks(len(o["tasks"])), {"shares": [30] * len(o["tasks"]), "why": "x"}, {"occ": c}) for c, o in sorted(occ.items()) for k in range(4)])
             jobs = []
             for t in range(1, 4):
                 for kid in KIDS:
