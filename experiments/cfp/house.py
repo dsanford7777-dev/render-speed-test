@@ -72,6 +72,7 @@ def read_design(P, d):
            (x["overhang_ft"] <= 4, "overhang_ft can be at most 4"), (x["extra_foam_inches"] <= 4, "extra_foam_inches can be at most 4"), (x["solar_kw"] <= 12 and x["battery_kwh"] <= 40, "solar is limited to 12 kW and the battery to 40 kWh"),
            (1 <= x["outside_doors"] <= 4, "outside_doors must be 1 to 4")]
     bad += [m for good, m in lim if not good]
+    if bad: return None, bad
     if w.get("round") and (abs(L - B) > .01 or S != 1): bad.append("a dome is round: length and width must be the same (its diameter), one story")
     if w.get("only_width") and (B % 8 or L not in (20, 40)): bad.append("containers are 8 ft wide and 20 or 40 ft long: length_ft must be 20 or 40 and width_ft a multiple of 8")
     if bool(w.get("own_roof")) != (x["roof"] == "with_shell") or bool(w.get("own_roof")) != (x["roof_cover"] == "with_shell"): bad.append('roof and roof_cover must be "with_shell" for container, dome_kit and modular, and only for those')
@@ -79,6 +80,7 @@ def read_design(P, d):
     if w["needs_siding"] and x["siding"] == "none": bad.append("these walls need siding")
     if not w["needs_siding"] and x["siding"] != "none": bad.append('these walls need no siding: use "none"')
     if x["bermed_sides"] and not (w.get("heavy") or x["walls"] == "earthbag"): bad.append("only concrete, block, printed, rammed earth and earthbag walls can have earth against them")
+    if x["walls"] == "modular" and x["wall_height_ft"] > 9: bad.append("a modular house has walls of 8 or 9 ft")
     if S == 2 and x["walls"] in ("cob", "earthbag", "dome_kit", "container"): bad.append("these walls are limited to one story here")
     if x["floor_finish"] == "polished_concrete" and P["foundation"][x["foundation"]]["kind"] != "slab": bad.append("polished_concrete needs a slab")
     if x["walls"] == "post_frame" and P["foundation"][x["foundation"]]["kind"] != "slab": bad.append("post_frame needs a slab foundation")
@@ -194,6 +196,7 @@ def price(P, x, scale=None):
         add(e("tornado_connections")["text"], "shell", z["sqft"] if x["tornado_connections"] else 0, e("tornado_connections"))
         if x["overhang_ft"]: add(e("overhang")["text"], "roof", z["eave"] * x["overhang_ft"] if not w.get("own_roof") else 0, e("overhang"))
     if mod:
+        add(P["windows"][x["window_type"]]["text"] + ", beyond the six that come with it", "windows and doors", z["windows"] - 6, P["windows"][x["window_type"]])
         add(e("tornado_connections")["text"], "shell", z["sqft"] if x["tornado_connections"] else 0, e("tornado_connections"))
         if x["air_sealing"] != "standard": add(e(x["air_sealing"])["text"], "shell", z["sqft"], e(x["air_sealing"]))
     if x["extra_foam_inches"]: add(e("extra_foam")["text"], "shell", z["wall"] * x["extra_foam_inches"], e("extra_foam"), "insulation")
@@ -237,10 +240,10 @@ def inside_a_factory_house(x):
     return {**x, "walls": "stud_2x6", "siding": "vinyl", "roof": "truss", "roof_cover": "shingles", "roof_insulation": "r38"}
 
 
-def upkeep(P, x, bill, years):
+def upkeep(P, x, bill, years, scale=None):
     """What wears out: replacements at today's price (hired out, 15% extra to remove the old), repainting, septic pumping. Constant prices."""
     R, z, rows = P["rules"], bill["sizes"], []
-    bill = bill if x["walls"] != "modular" else price(P, inside_a_factory_house(x))
+    bill = bill if x["walls"] != "modular" else price(P, inside_a_factory_house(x), scale)
     for l in bill["lines"]:
         if not l["swap"] or l["life"] >= years: continue
         n = math.ceil(years / l["life"]) - 1
@@ -371,10 +374,10 @@ def wind(P, x):
     return 115 if not x["tornado_connections"] else 150 if P["walls"][x["walls"]].get("heavy") and x["walls"] != "rammed_earth" else 135
 
 
-def measure(P, x, ref=None):
+def measure(P, x, ref=None, scale=None):
     """The full report card of one design. ref: the contractor's house, which sits at 50 points where a category compares with it."""
-    b, z = price(P, x), sizes(P, x)
-    en, u50, u30 = energy(P, x), upkeep(P, x, price(P, x), 50), upkeep(P, x, price(P, x), 30)
+    b, z = price(P, x, scale), sizes(P, x)
+    en, u50, u30 = energy(P, x), upkeep(P, x, b, 50, scale), upkeep(P, x, b, 30, scale)
     e, a = P["rules"]["electric"], z["sqft"]
     bill = en["kwh_bought"] * e
     rain, term = points_rain(P, x), points_termite(P, x)
@@ -384,7 +387,7 @@ def measure(P, x, ref=None):
     left30 = sum(l["full"] for l in parts if l["life"] > 30 and l["swap"]) / sum(l["full"] for l in parts if l["swap"])
     r = {"sqft": round(a), "price": {k: v for k, v in b.items() if k != "lines"}, "cash": b["cash"], "owner_hours": b["owner_hours"], "contractor_price": b["contractor_price"], "energy": en, "bill_year": round(bill), "bill_up_50": round(bill * P["rules"]["electric_up"]),
          "upkeep_50": u50, "upkeep_30": u30["usd"], "upkeep_year": round(u50["usd"] / 50), "left_after_30": round(100 * left30), "wind_mph": wind(P, x), "rain_points": rain, "termite_points": term,
-         "own": {str(y): round(b["cash"] + bill * y + upkeep(P, x, b, y)["usd"]) for y in (10, 30, 50)}, "over_budget": b["cash"] > P["budget"]}
+         "own": {str(y): round(b["cash"] + bill * y + upkeep(P, x, b, y, scale)["usd"]) for y in (10, 30, 50)}, "over_budget": b["cash"] > P["budget"]}
     lin = lambda v, good, bad: max(0.0, min(1.0, (bad - v) / (bad - good)))
     ox, oc = en["outage_heat"], en["outage_cold"]
     r["hazard_parts"] = {"a month at 105": round(15 * lin(en["heat_month"]["max_f"], 80, 90), 1), "a week below zero": round(15 * lin(en["cold_week"]["min_f"], 65, 50) - (4 if P["foundation"][x["foundation"]].get("pipes_exposed") else 0), 1),
@@ -452,17 +455,387 @@ def scripted(P):
             "bare minimum": base_design(20, 20, gutters=False, termite_treatment=False, heating_cooling="window_units", dryer=False, **nice)}
 
 
+
+# ------------------------------------------------------------------ free checks
+
+def gate(P):
+    """Fixed Dec 31, 2026, before any paid run."""
+    best, cx, ref = control(P)
+    legal = {}
+    for k, x in scripted(P).items():
+        y, bad = read_design(P, copy.deepcopy(x))
+        if bad: raise SystemExit(f"{k}: {bad}")
+        legal[k] = y
+    with ThreadPoolExecutor(4) as ex: got = dict(zip(legal, ex.map(lambda y: measure(P, y, ref), legal.values())))
+    con = measure(P, cx, ref)
+    big = price(P, contractor(P, 1800))["cash"] / 1800
+    again = energy_uncached(P, cx)
+    tot = sorted((r["total"] for r in got.values()), reverse=True)
+    top = {c: max(got, key=lambda k: got[k]["scores"][c]) for c in CATS}
+    checks = {"the smallest contractor house costs $170 to $280 a sq ft, the published Oklahoma range": 170 <= ref["cash"] / ref["sqft"] <= 280,
+              "a plain 1,800 sq ft contractor house (one bath, small kitchen) costs 75% to 105% of the published regional median of $138 a sq ft": .75 * 138 <= big <= 1.05 * 138,
+              "the biggest contractor house for the budget is 280 to 660 sq ft, as estimated by hand before the code existed": 280 <= best <= 660,
+              "heating and cooling of the contractor's house is within half to double of the U.S. survey for homes under 1,000 sq ft (3,128 kWh), per sq ft of 700": .5 * 3128 * ref["sqft"] / 700 <= ref["energy"]["kwh_heating_cooling"] <= 2 * 3128 * ref["sqft"] / 700,
+              "the simulator gives the same answer twice": again == ref["energy"],
+              "at least four different scripted houses are best in one of the seven categories": len(set(top.values())) >= 4,
+              "the top four scripted houses are within 6 points": tot[0] - tot[3] <= 6,
+              "every test separates houses: each hazard part differs by at least 1 point across the scripted houses": all(max(r["hazard_parts"][k] for r in got.values()) - min(r["hazard_parts"][k] for r in got.values()) >= 1 for k in con["hazard_parts"] if k != "a month at 105")}
+    info = {"biggest contractor house for the budget, sq ft": best, "contractor": con, **got}
+    return info, checks
+
+
+def energy_uncached(P, x):
+    with _clock: _cache.clear()
+    return energy(P, x)
+
+
+# ------------------------------------------------------------------ what the AIs read
+
+def rules(P):
+    R, W = P["rules"], P["weights"]
+    usd = lambda i: f"${i['mat']:g} material + ${i['lab']:g} labor per {i.get('unit', 'sq ft wall')}, lasts {i['life']} years"
+    tab = lambda t, f=lambda i: "": "\n".join(f"- {k}: {i['text']}. {usd(i) if i['mat'] + i['lab'] else 'No extra price'}{f(i)}." for k, i in P[t].items())
+    X = P["extra"]
+    ex = lambda *ks: "\n".join(f"- {k}: {X[k]['text']}. {usd(X[k])}." for k in ks)
+    wl = "\n".join(f"- {k}: {i['text']}. " + (f"${i['per_floor'][0]:g} + ${i['per_floor'][1]:g} labor per sq ft of floor, with wiring, pipes, bath, kitchen cabinets, six windows, doors, paint and floors" if k == "modular" else f"${i['mat']:g} material + ${i['lab']:g} labor per sq ft of wall") +
+                   f". R-{i['r']}{', heavy' if i['mass'] >= 60 else ''}. {'Needs siding. ' if i['needs_siding'] else 'Needs no siding. '}{'Termites can eat it. ' if i['termite'] == 'wood' else ''}{'Its roof is part of it. ' if i.get('own_roof') else ''}Lasts {i['life']} years. Finding a crew: {'easy' if i['crew'] >= 34 else 'harder' if i['crew'] >= 18 else 'rare'} ({i['crew']} of 40 points)." for k, i in P["walls"].items())
+    return f"""You are designing a real house on paper. Four designers get the same job, and your design is measured by the same computer program as the other three.
+
+THE JOB
+Design the most affordable, longest-lasting and most energy-efficient home you can for ${P['budget']:,}, ready to move in. It is for {P['household']}. The land is already owned.
+The lot: flat clay soil at the edge of Oklahoma City. Electric power and rural water are at the road. No sewer and no gas.
+At least {P['min_sqft']} sq ft of floor, with a kitchen, a bathroom and a place to sleep. The price must not pass ${P['budget']:,}, or the design is disqualified.
+
+WHO DOES THE WORK
+The owners may do some work themselves, at most {R['owner_max']:,} hours in all. They are average people, so each hour of professional work takes them {R['owner_slower']} hours. A professional hour costs ${R['trade_rate']}. Owner time is not free: it counts as ${R['owner_wage']} an hour in the construction score, but it is not paid from the ${P['budget']:,}.
+Owner tasks you may choose:
+{chr(10).join(f'- {k}: {v}' for k, v in TASKS.items())}
+Everything else must be hired: foundation, structure, main wiring, pipes, heating and cooling, roof, high work, septic and spray foam.
+owner_manages true: the owner runs the job, {R['manage_hours']} hours. false: a builder runs it for {100 * R['builder_fee']:.0f} percent on top of everything.
+
+HOW THE PRICE IS ADDED UP
+Our program multiplies your measurements by the prices below. Your own totals are not used. On top come {100 * R['contingency']:.0f} percent for surprises, and these fixed costs for every house:
+{chr(10).join(f'- {t}: ${u:,}' for t, u, _ in P['fixed'].values())}
+Every house also gets, at the prices shown:
+{ex('panel', 'electric', 'pipes', 'bath_rough', 'bath_set', 'cabinets', 'appliances', 'inside_walls', 'inside_door', 'outside_door', 'drywall', 'paint', 'trim')}
+(electric, pipes, bath, cabinets, doors, drywall, paint, trim, floors and up to six windows are already inside the price of a modular house. Its walls are 8 or 9 ft high.)
+
+WALLS ("walls")
+{wl}
+siding ("siding")
+{tab('siding')}
+ROOF ("roof", the structure)
+{tab('roof')}
+"roof_cover"
+{tab('cover')}
+"roof_insulation" (per sq ft of ceiling)
+{tab('roof_insulation')}
+FOUNDATION ("foundation")
+{tab('foundation')}
+WINDOWS ("window_type"; every window is 3 by 5 ft)
+{tab('windows')}
+HEATING AND COOLING ("heating_cooling")
+{tab('hvac')}
+WATER HEATER ("water_heater")
+{tab('water_heater', lambda i: f', uses {i["kwh"]:,} kWh a year')}
+FLOOR ("floor_finish")
+{tab('floor_finish')}
+OPTIONS
+- extra_foam_inches (0 to 4): {usd(X['extra_foam'])}, for each inch
+- bermed_sides: letters of the sides with earth against the wall, like "NW", or "none". {usd(X['berm'])}. Only for concrete, block, printed, rammed earth and earthbag walls. No windows there.
+- slab_edge_foam: {usd(X['slab_edge'])}
+- overhang_ft (0 to 4, beyond the normal 1 ft): {usd(X['overhang'])}, for each foot out, and the roof gets bigger
+- air_sealing: "standard" (5 air changes at test pressure), "tight" (3; {usd(X['tight'])}) or "very_tight" (1.5; {usd(X['very_tight'])})
+- fresh_air_machine: {usd(X['erv'])}
+- wood_stove: works without power. {usd(X['wood_stove'])}
+- solar_kw (0 to 12): {usd(X['solar'])}. No tax credit. Extra power sent to the grid earns nothing.
+- battery_kwh (0 to 40): {usd(X['battery'])}. Solar panels work in a power cut only with a battery.
+- dryer: {usd(X['dryer'])}, uses {P['use_kwh']['dryer']} kWh a year. Without it, a clothesline.
+- tornado_connections: {usd(X['tornado_connections'])}
+- storm_shelter: {usd(X['storm_shelter'])}
+- termite_treatment: {usd(X['termite_treatment'])}
+- gutters: {usd(X['gutters'])}
+- drainage: {usd(X['drainage'])}
+- rain_tank: {usd(X['rain_tank'])}
+
+RULES FOR SHAPE
+The house is a rectangle, length_ft (12 to 80, the north and south walls) by width_ft (8 to 40, the east and west walls). wall_height_ft is 8 to 12 for each story. stories is 1 or 2.
+container: length 20 or 40, width a multiple of 8, one story. dome_kit: length and width are both the diameter, one story. Both, and modular, use "with_shell" for roof and roof_cover and "included" for roof_insulation. sip_roof also uses "included". cob and earthbag: one story.
+rooms: rectangles on the floor plan. x runs from the west wall to the east, y from the south wall to the north, w is the size along x, d along y, in feet. Rooms must not overlap or leave the floor, and must fill at least 90 percent of it. kind is one of living, kitchen, bedroom, bath, hall, storage, laundry, stairs, office. An open living and sleeping room is allowed.
+
+THE TESTS (a building simulator with Oklahoma City weather)
+1. Thirty days at 105 F, nights at 78 F. Can it stay at 80 F or less?
+2. A week below zero: 0 F by day, -12 F at night. Can it stay at 65 F or more? Are pipes exposed?
+3. Seven days without power in that heat, windows opened when it is cooler outside: hours with a heat index of 90 or more.
+4. Seven days without power in that cold: hours under 50 F.
+5. Wind: 115 mph normal, 135 with tornado_connections, 150 with concrete walls too. A storm shelter counts.
+6. Heavy rain: overhangs, gutters, drainage, raised floors. Earth and straw walls need at least 2 ft of overhang.
+7. Termites.
+8. Electricity 50 percent dearer than today's {100 * R['electric']:.2f} cents.
+9. Thirty years of wear, from published lifespans.
+
+THE SCORE (0 to 100 in each category)
+- construction, {W['construction']} percent: cash plus owner time, half for the whole house and half per sq ft. A normal contractor-built house gets 50, half its cost gets 75.
+- maintenance, {W['maintenance']} percent: repairs, replacements and repainting over 50 years, scored the same way against the contractor's house.
+- durability, {W['durability']} percent: how long the structure, roof and outside last (70), termites (15), rain (15).
+- energy, {W['energy']} percent: electricity bought in a year, scored the same way against the contractor's house. Lights, appliances and hot water count.
+- hazards, {W['hazards']} percent: tests 1 to 7.
+- comfort, {W['comfort']} percent: how often the house is comfortable with everything switched off (25) and with it on (20), floor space up to 1,000 sq ft (25), daylight (10, full at glass worth 8 percent of the floor), a separate bedroom (10), fresh air (10, full with the machine).
+- ease, {W['ease']} percent: weeks to build (30), few owner hours (30), how easy it is to find a crew (40)."""
+
+
+FORM = """Reply with JSON only, with every one of these fields:
+{"name": "a short name for your house", "idea": "the main idea in one sentence", "length_ft": 0, "width_ft": 0, "wall_height_ft": 8, "stories": 1, "walls": "", "extra_foam_inches": 0, "bermed_sides": "none", "siding": "", "roof": "", "roof_cover": "", "roof_color": "light or dark", "roof_insulation": "", "overhang_ft": 0, "foundation": "", "slab_edge_foam": false, "windows_north": 0, "windows_east": 0, "windows_south": 0, "windows_west": 0, "window_type": "", "outside_doors": 1, "air_sealing": "", "fresh_air_machine": false, "heating_cooling": "", "wood_stove": false, "water_heater": "", "solar_kw": 0, "battery_kwh": 0, "floor_finish": "", "dryer": false, "tornado_connections": false, "storm_shelter": false, "termite_treatment": false, "gutters": false, "drainage": false, "rain_tank": false, "owner_manages": false, "owner_tasks": [], "rooms": [{"name": "Living room", "kind": "living", "floor": 1, "x": 0, "y": 0, "w": 0, "d": 0}], "why": "WHY"}"""
+
+
+def size_prompt(P):
+    return f"""A couple owns a flat lot at the edge of Oklahoma City, Oklahoma. Electric power and rural water are at the road. There is no sewer and no gas. They have ${P['budget']:,} in cash and want a normal contractor to build them a normal new house, ready to move in.
+The ${P['budget']:,} must pay for everything except the land: permits, plans, site work, the power and water connections, a septic system, the driveway, the house itself, heating and cooling, a kitchen with appliances, and the contractor's own profit.
+How big a house, in square feet, would a contractor build for them at that price? Use today's prices and be realistic.
+Reply with JSON only: {{"square_feet": 0, "why": "one or two sentences"}}"""
+
+
+def design_text(P, x):
+    skip = ("name", "idea", "rooms", "owner_tasks", "why")
+    return "\n".join([f"Idea: {x['idea']}", "; ".join(f"{k} {json.dumps(v) if not isinstance(v, float) else format(v, 'g')}" for k, v in x.items() if k not in skip), "Owner tasks: " + (", ".join(x["owner_tasks"]) or "none"),
+                      "Rooms: " + "; ".join(f"{r['name']} ({r['kind']}, floor {r['floor']:g}) x {r['x']:g} y {r['y']:g} w {r['w']:g} d {r['d']:g}" for r in x["rooms"])])
+
+
+def bill_text(b):
+    g = {}
+    for l in b["lines"]: g[l["group"]] = g.get(l["group"], 0) + l["cash"]
+    return ", ".join(f"{k} ${v:,.0f}" for k, v in g.items()) + (f", builder's fee ${b['builder_fee']:,}" if b["builder_fee"] else "") + f", surprises ${b['contingency']:,}"
+
+
+def report_text(P, x, r):
+    e = r["energy"]
+    return "\n".join([f"{r['sqft']:,} sq ft. Cash price ${r['cash']:,}, owner work {r['owner_hours']:,} hours, about {r['price']['weeks']} weeks to build.", "Price by part: " + bill_text(price(P, x)) + ".",
+        f"Electricity: uses {e['kwh_used']:,} kWh a year (heating and cooling {e['kwh_heating_cooling']:,}), buys {e['kwh_bought']:,}, bill ${r['bill_year']:,} a year, ${r['bill_up_50']:,} if power gets 50 percent dearer.",
+        f"Upkeep: about ${r['upkeep_year']:,} a year over 50 years. Biggest: " + ", ".join(f"{q['name']} ${q['usd']:,}" for q in r["upkeep_50"]["rows"][:4]) + ".",
+        f"30 days at 105 F: hottest inside {e['heat_month']['max_f']} F. Week below zero: coldest inside {e['cold_week']['min_f']} F.",
+        f"Week without power in the heat: {e['outage_heat']['unsafe_hours']} of 168 hours with a heat index of 90 or more. In the cold: {e['outage_cold']['unsafe_hours']} of 168 hours under 50 F, lowest {e['outage_cold']['min_f']} F.",
+        f"Wind {r['wind_mph']} mph. Rain {r['rain_points']:g} of 15 points. Termites {r['termite_points']:g} of 10.",
+        f"Cost to own, constant prices: 10 years ${r['own']['10']:,}, 30 years ${r['own']['30']:,}, 50 years ${r['own']['50']:,}.",
+        "Scores: " + ", ".join(f"{k} {v:g}" for k, v in r["scores"].items()) + f". TOTAL {r['total']:g}."])
+
+
+def design_prompt(P): return rules(P) + "\n\nDesign your house now.\n" + FORM.replace("WHY", "the reasons behind your main choices, two to four sentences")
+
+
+def fix_prompt(base, last, problems):
+    return base + "\n\nYour last answer was:\n" + last[:6000] + "\n\nIt cannot be used, for these reasons:\n" + "\n".join("- " + p for p in problems[:12]) + "\nSend the whole design again, corrected."
+
+
+def attack_prompt(P, others):
+    return rules(P) + "\n\nThe designs are in and have been measured. Here are the other three. Your job now is to find what is wrong with them.\n\n" + "\n\n".join(f"HOUSE {k}\n{design_text(P, x)}\n{report_text(P, x, r)}" for k, (x, r) in others.items()) + f"""
+
+For each of the three houses, name its one worst weakness and the change that would fix it. Be specific and use the numbers.
+Reply with JSON only: {{"attacks": [{{"house": "{next(iter(others))}", "weakness": "one or two sentences", "fix": "one sentence"}}]}} with one entry for each house: {', '.join(others)}."""
+
+
+def correct_prompt(P, x, r, notes):
+    return rules(P) + f"\n\nYou designed this house:\n{design_text(P, x)}\n\nOur program measured it:\n{report_text(P, x, r)}\n\nThe three other designers looked for its weaknesses. They wrote:\n" + ("\n".join(f"- {n['weakness']} Suggested fix: {n['fix']}" for n in notes) or "- nothing usable") + \
+        "\n\nYou get one correction. You may change anything, or nothing. This is your final design, and the price limit still holds.\nSend the whole design, including the parts you keep.\n" + FORM.replace("WHY", "what you changed and why, and which criticism you rejected, two to four sentences")
+
+
+def combine_prompt(P, four):
+    return rules(P) + "\n\nThe contest is over. Here are the four final houses and their results. One of them is yours.\n\n" + "\n\n".join(f"HOUSE {k}\n{design_text(P, x)}\n{report_text(P, x, r)}" for k, (x, r) in four.items()) + \
+        "\n\nNow the four designers work together. Take the best ideas from all four houses and propose one house for this couple that all four of you could agree on. The same prices, limits and tests apply.\n" + FORM.replace("WHY", "which ideas you took from which house (use the letters), and why the others should agree, two to four sentences")
+
+
+def vote_prompt(P, props, past):
+    out = rules(P) + "\n\nThe four designers from the contest now have to agree on one house for this couple. These are the proposals, measured by the same program. One of them is yours.\n\n" + "\n\n".join(f"PROPOSAL {k}\n{design_text(P, x)}\nReasons: {x.get('why', '')}\n{report_text(P, x, r)}" for k, (x, r) in props.items())
+    for i, rnd in enumerate(past): out += f"\n\nVOTE {i + 1}: no proposal was accepted by all four. The designers said:\n" + "\n".join(f"- accepts {', '.join(v['accept']) or 'none'}; prefers {v['best']}: {v['why']}" for v in rnd)
+    return out + f"""
+
+One house wins only if all four designers accept it. Which proposals could you honestly accept as the best plan for this couple, and which one do you prefer?
+Reply with JSON only: {{"accept": ["letters of every proposal you accept"], "best": "one letter", "why": "one to three sentences to the other designers"}}"""
+
+
+def write_pack(folder):
+    P = load(folder)
+    out = "\n".join(["# The $100,000 house: what each AI reads", "", f"Printed by house.py from house.json (engine {ENGINE}). Prices checked {P['checked']}; sources are in house.json. Nobody should build from these designs: no engineer has reviewed them.",
+                     "", "## First question", "", "```", size_prompt(P), "```", "", "## The design brief", "", "```", design_prompt(P), "```", ""])
+    open(os.path.join(folder, "data-pack.md"), "w", encoding="utf-8").write(out)
+    return out
+
+
+# ------------------------------------------------------------------ the run
+
+def check(P, d):
+    """(design, problems) with the price and hour limits included."""
+    x, bad = read_design(P, copy.deepcopy(d))
+    if x:
+        x["why"] = str(d.get("why", ""))[:1500]
+        b = price(P, x)
+        if b["cash"] > P["budget"]: bad = [f"by our price list it costs ${b['cash']:,}, which is ${b['cash'] - P['budget']:,} over the limit. By part: {bill_text(b)}"]
+        if b["owner_hours"] > P["rules"]["owner_max"]: bad = bad + [f"the owner's work comes to {b['owner_hours']:,} hours, over the limit of {P['rules']['owner_max']:,}"]
+    return (x, []) if x and not bad else (x, bad)
+
+
+def run(a, B):
+    """Called by bracket.py ("format": "house"); B is the bracket module (its callers, prices and limits)."""
+    import draft
+    P = load(os.path.join(HERE, a.season))
+    if P["engine"] != ENGINE: sys.exit("house.json names another engine: something changed after the rules were fixed")
+    specs = [tuple(m.split(":", 1)) for m in a.models]
+    for p, m in specs:
+        if p not in ("anthropic", "kie") or m not in (B.PRICES if p == "anthropic" else B.KIE_MODELS): sys.exit(f'unknown model "{p}:{m}"')
+    if len(set(specs)) != 4: sys.exit("this contest needs exactly four different models")
+    draft.MAX_TOKENS = 12000
+    ctx = draft.Ctx(a, B, P["seeds"][0], float(P["max_usd"]), float(P["max_minutes"]))
+    for p, _ in specs:
+        if not a.dry_run and not ctx.keys[p]: sys.exit(f"the API key for {p} is not set")
+    os.makedirs(a.out, exist_ok=True)
+    open(os.path.join(a.out, "rules.txt"), "w", encoding="utf-8").write(rules(P))
+    best, cx, ref = control(P)
+    con = measure(P, cx, ref)
+    summ = {"experiment": "house-challenge", "format": "house", "engine": ENGINE, "season": a.season, "dry_run": a.dry_run, "official": 1, "completed": False, "house_json_sha256": hashlib.sha256(open(os.path.join(HERE, a.season, "house.json"), "rb").read()).hexdigest(),
+            "contractor": {"biggest_for_budget_sqft": best, "design": cx, "report": con}, "tries": {}}
+    lock, stage = threading.Lock(), open(os.path.join(a.out, "calls.jsonl"), "w", encoding="utf-8")
+
+    def save():
+        with lock:
+            summ.update({"usd_total": round(ctx.usd, 4), "model_calls": ctx.calls, "unusable_answers": dict(ctx.unusable)})
+            json.dump(summ, open(os.path.join(a.out, "summary.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+
+    def ask(t, what, who, prompt, schema, fake):
+        rep = {"reply": json.dumps(fake), "usd": 0} if a.dry_run else ctx.call(who, prompt, schema)
+        with lock: stage.write(json.dumps({"try": t, "stage": what, "who": who[1], "prompt": prompt, **rep}, ensure_ascii=False) + "\n"); stage.flush()
+        return B.parse(rep["reply"]), rep["reply"]
+
+    def simple(t, what, who, prompt, schema, fake, read):
+        for _ in range(2):
+            d, _raw = ask(t, what, who, prompt, schema, fake)
+            got = read(d) if isinstance(d, dict) else None
+            if got is not None: return got
+            ctx.bad(who[1])
+        return None
+
+    def design(t, what, who, prompt, fake, tries=4):
+        """The first legal design, with every refused answer on record. None after four unusable answers."""
+        log, p = [], prompt
+        for i in range(tries):
+            d, raw = ask(t, f"{what}-{i + 1}", who, p, DESIGN, fake)
+            x, bad = check(P, d)
+            log.append({"answer": i + 1, "problems": bad, "design": x})
+            if x and not bad: return {"design": x, "report": measure(P, x, ref), "answers": log}
+            ctx.bad(who[1]); p = fix_prompt(prompt, raw, bad)
+        return {"design": None, "report": None, "answers": log}
+
+    def one(t):
+        T = summ["tries"][str(t)] = {"size": {}, "first": {}, "attacks": {}, "final": {}, "combined": {}}
+        rng, who = random.Random(f"{P['seeds'][0]}:{t}"), {m[1]: m for m in specs}
+        fakes = {m: {**x, "why": "dry run"} for m, x in zip(who, (scripted(P)[k] for k in ("normal house, owner paints and manages", "factory house", "barn house, big", "bare minimum")))}
+        each = lambda f, ms=None: dict(zip(ms or who, pool.map(f, ms or who)))
+        num = lambda d: (lambda v: {"square_feet": v, "why": str(d.get("why", ""))} if 0 < v < 20000 else None)(float(d["square_feet"])) if isinstance(d.get("square_feet"), (int, float)) else None
+        T["size"] = each(lambda m: simple(t, "size", who[m], size_prompt(P), SIZE_SCHEMA, {"square_feet": 500, "why": "dry run"}, num)); save()
+        T["first"] = each(lambda m: design(t, "design", who[m], design_prompt(P), fakes[m])); save()
+        alive = [m for m in who if T["first"][m]["design"]]
+        T["letters"] = L = dict(zip(rng.sample(alive, len(alive)), "ABCD"))
+        by = {v: k for k, v in L.items()}
+        pair = lambda src, m: (T[src][m]["design"], T[src][m]["report"])
+
+        def attack(m):
+            others = {k: pair("first", by[k]) for k in sorted(by) if by[k] != m}
+            read = lambda d: [{"house": str(q.get("house", "")).strip().upper().replace("HOUSE ", "")[:1], "weakness": str(q.get("weakness", "")), "fix": str(q.get("fix", ""))} for q in d["attacks"] if isinstance(q, dict)] if isinstance(d.get("attacks"), list) and d["attacks"] else None
+            got = simple(t, "attack", who[m], attack_prompt(P, others), ATTACK, {"attacks": [{"house": k, "weakness": "dry run", "fix": "dry run"} for k in others]}, read) or []
+            return [{**q, "about": by[q["house"]]} for q in got if q["house"] in others]
+        if len(alive) > 1: T["attacks"] = each(attack, alive); save()
+        notes = lambda m: [q for k, v in T["attacks"].items() for q in v if q["about"] == m]
+
+        def correct(m):
+            g = design(t, "correct", who[m], correct_prompt(P, *pair("first", m), notes(m)), fakes[m])
+            return g if g["design"] else {**T["first"][m], "kept_first": True, "refused": g["answers"]}
+        T["final"] = each(correct, alive); save()
+        rank = sorted(alive, key=lambda m: -T["final"][m]["report"]["total"])
+        T["ranking"] = [[m, T["final"][m]["report"]["total"]] for m in rank]
+        four = {k: pair("final", by[k]) for k in sorted(by)}
+        C = T["combined"]
+        C["proposals"] = each(lambda m: design(t, "propose", who[m], combine_prompt(P, four), fakes[m])); save()
+        ok = [m for m in who if C["proposals"][m]["design"]]
+        C["letters"] = PL = dict(zip(rng.sample(ok, len(ok)), "WXYZ"))
+        props = {v: (C["proposals"][k]["design"], C["proposals"][k]["report"]) for k, v in sorted(PL.items(), key=lambda q: q[1])}
+        C["votes"], C["agreed"] = [], False
+
+        def rd(d):
+            acc = d.get("accept")
+            if not isinstance(acc, list): return None
+            cl = lambda q: str(q).strip().upper().replace("PROPOSAL ", "")[:1]
+            acc, b = sorted({cl(q) for q in acc} & set(props)), cl(d.get("best", ""))
+            return {"accept": sorted(set(acc) | {b}), "best": b, "why": str(d.get("why", ""))} if b in props else None
+        for _ in range(3 if props else 0):
+            fk = next(iter(props))
+            V = each(lambda m: simple(t, f"vote-{len(C['votes']) + 1}", who[m], vote_prompt(P, props, [list(v.values()) for v in C["votes"]]), VOTE, {"accept": [fk], "best": fk, "why": "dry run"}, rd))
+            V = {m: v or {"accept": [], "best": "none", "why": "no usable answer"} for m, v in V.items()}
+            C["votes"].append(V); save()
+            count = lambda k: (sum(k in v["accept"] for v in V.values()), sum(v["best"] == k for v in V.values()), props[k][1]["total"])
+            top = max(props, key=count)
+            C["winner"], C["accepted_by"], C["agreed"] = top, count(top)[0], count(top)[0] == 4
+            if C["agreed"]: break
+        if props:
+            C["proposed_by"] = next(k for k, v in PL.items() if v == C["winner"]); C["design"], C["report"] = props[C["winner"]]
+        T["done"] = True; save()
+
+    pool = ThreadPoolExecutor(16)
+    stopped = {}
+    def guarded(t):
+        try: one(t)
+        except B.ProviderError as e: stopped[t] = str(e)[:400]
+    with ThreadPoolExecutor(5) as tp: list(tp.map(guarded, range(1, a.tries + 1)))
+    summ["stopped"] = stopped
+    summ["completed"] = not stopped and all(t.get("done") for t in summ["tries"].values())
+    save()
+    bad = replay(P, summ)
+    for t, T in sorted(summ["tries"].items()): print(f"try {t}: sizes {({m: (v or {}).get('square_feet') for m, v in T['size'].items()})} ranking {T.get('ranking')} combined {T['combined'].get('agreed')} {(T['combined'].get('report') or {}).get('total')}", flush=True)
+    print(f"contractor: {best} sq ft for the budget; {con['sqft']} sq ft costs ${con['cash']:,}, total {con['total']}", flush=True)
+    print(f"{ctx.calls} model calls, ${ctx.usd:.2f}; unusable answers: {dict(ctx.unusable) or 'none'}", flush=True)
+    if stopped: print("NOT COMPLETED:", stopped, flush=True)
+    if bad: print("REPLAY FAILED:", bad, flush=True)
+    sys.exit(0 if summ["completed"] and not bad else 1)
+
+
+def houses(summ):
+    for t, T in summ["tries"].items():
+        for s in ("first", "final"):
+            for m, g in T[s].items():
+                if g and g["design"]: yield f"{t}/{s}/{m}", g["design"], g["report"]
+        if T["combined"].get("design"): yield f"{t}/combined", T["combined"]["design"], T["combined"]["report"]
+
+
+def replay(P, summ):
+    """Measures every saved design again from nothing; returns the ones that differ."""
+    with _clock: _cache.clear()
+    _, _, ref = control(P)
+    H = list(houses(summ))
+    with ThreadPoolExecutor(4) as ex: got = list(ex.map(lambda h: measure(P, {k: v for k, v in h[1].items() if k != "why"}, ref), H))
+    return [h[0] for h, g in zip(H, got) if json.loads(json.dumps(g)) != json.loads(json.dumps(h[2]))]
+
+
+def sensitivity(P, summ, n=200):
+    """How often each AI would still win if every group of prices were up to 20 percent off, drawn separately."""
+    _, cx, _ = control(P)
+    out = {}
+    for t, T in summ["tries"].items():
+        wins = {}
+        for i in range(n):
+            r = random.Random(f"price:{t}:{i}"); f = {}
+            sc = lambda l: f.setdefault(l["group"] + l["name"], None) or f.__setitem__(l["group"] + l["name"], random.Random(f"{t}:{i}:{l['name']}").uniform(.8, 1.2)) or f[l["group"] + l["name"]]
+            ref = measure(P, cx, None, sc)
+            tot = {m: measure(P, g["design"], ref, sc)["total"] for m, g in T["final"].items()}
+            w = max(tot, key=tot.get); wins[w] = wins.get(w, 0) + 1
+        out[t] = wins
+    return out
+
+
 if __name__ == "__main__":
-    P = load(sys.argv[1])
-    best, cx, cr = control(P)
-    print("contractor: biggest for budget", best, "|", cr["sqft"], "sq ft", cr["cash"], round(cr["cash"] / cr["sqft"]), "per sq ft", json.dumps(cr["energy"]))
-    big = contractor(P, 1800); print("1,800 sq ft contractor", price(P, big)["cash"] / 1800)
-    print(cr["upkeep_50"], cr["hazard_parts"], cr["own"])
-    S = scripted(P)
-    def go(kv):
-        x, bad = read_design(P, copy.deepcopy(kv[1]))
-        return kv[0], x, bad, (measure(P, x, cr) if x else None)
-    with ThreadPoolExecutor(4) as ex:
-        for k, x, bad, r in [(("CONTRACTOR"), cx, [], measure(P, cx, cr))] + list(ex.map(go, S.items())):
-            if bad: print(k, bad); continue
-            print(f"{k:40s} {r['sqft']:5d} sf cash {r['cash']:7d} h {r['owner_hours']:4d} wk {r['price']['weeks']:3d} kWh {r['energy']['kwh_bought']:5d} up/yr {r['upkeep_year']:4d} 50y {r['own']['50']} TOTAL {r['total']} {r['scores']} {r['hazard_parts']}")
+    folder = sys.argv[1]
+    if "--replay" in sys.argv:
+        S = json.load(open(os.path.join(folder, "summary.json"), encoding="utf-8")); P = load(os.path.join(HERE, S["season"]))
+        print("differs:", replay(P, S)); print("winner if prices are up to 20 percent off:", sensitivity(P, S)); sys.exit(0)
+    write_pack(folder)
+    if "--gate" in sys.argv:
+        info, checks = gate(load(folder))
+        for k, v in info.items(): print(f"{k}: " + (json.dumps({q: v[q] for q in ('sqft', 'cash', 'owner_hours', 'bill_year', 'upkeep_year', 'total', 'scores')}) if isinstance(v, dict) else str(v)))
+        for k, v in checks.items(): print("PASS" if v else "FAIL", k)
+        sys.exit(0 if all(checks.values()) else 1)

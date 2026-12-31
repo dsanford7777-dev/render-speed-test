@@ -1,5 +1,6 @@
 {
  "engine": "house-1.0",
+ "household": "two adults",
  "budget": 100000,
  "min_sqft": 400,
  "seeds": [
@@ -52,6 +53,7 @@
   "eia": "https://www.eia.gov/electricity/monthly/",
   "recs": "https://www.eia.gov/consumption/residential/data/2020/",
   "bls": "https://www.bls.gov/oes/",
+  "hg_pole": "https://homeguide.com/costs/pole-barn-prices",
   "est": "our estimate"
  },
  "walls": {
@@ -152,8 +154,8 @@
    "needs_inside": 1,
    "termite": "wood",
    "crew": 38,
-   "src": "est",
-   "note": "estimate below the steel kit price",
+   "src": "hg_pole",
+   "note": "shell $15 to $40 per sq ft of floor installed, spread over wall and roof; insulation added",
    "life": 60
   },
   "container": {
