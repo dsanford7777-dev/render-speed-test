@@ -44,7 +44,7 @@ if __name__=='__main__':
     from multiprocessing import get_context
     keys=[(i,who,w) for i,t in enumerate(run['tries']) for who,v in t['plans'].items() for w in('first','final','no_limit') if v[w]]
     def job(k):
-        v=run['tries'][k[0]]['plans'][k[1]][k[2]]; return ev(plan_shifts(v['shifts'],A,B_),posts(v),{**OBEY,'reserve':v['reserve'],'moveup':v['move_up']})
+        v=run['tries'][k[0]]['plans'][k[1]][k[2]]; return ev(plan_shifts(v['shifts'],A,B_),posts(v),{**OBEY,'reserve':v['reserve'],'moveup':v['move_up']},full=k[2]!='no_limit')
     globals()['job']=job; job.__qualname__='job'
     R['tries']=[{} for _ in run['tries']]
     with get_context('fork').Pool() as p:
