@@ -66,6 +66,20 @@ class Grocery(unittest.TestCase):
         text = G.plan_prompt(P); self.assertNotIn("Reference plan", text)
         with open(os.path.join(FOLDER, "data-pack.md"), encoding="utf-8") as f: self.assertIn(text, f.read())
 
+    def test_makeup_keeps_the_other_three(self):
+        import tempfile, types, bracket as B
+        base = json.load(open(os.path.join(G.HERE, "..", "runs", "grocery-1", "summary.json"), encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "grocery-2"); models = ["anthropic:claude-haiku-5-5", "kie:gpt-6-1-terra", "kie:grok-4-7", "kie:gemini-4-hydrogen"]
+            with self.assertRaises(SystemExit) as e: G.run(types.SimpleNamespace(season="grocery-mv", models=models, dry_run=True, tries=3, out=out, kie_wait_minutes=1), B)
+            self.assertFalse(e.exception.code)
+            s = json.load(open(os.path.join(out, "summary.json"), encoding="utf-8"))
+            self.assertEqual(sorted(f for f in os.listdir(out) if "votes" not in f), ["prompt.txt", "summary.json"] + [f"try{t}-claude-haiku-5-5.json" for t in (1, 2, 3)])
+        for x, y in zip(base["tries"], s["tries"]):
+            self.assertEqual([r for r in x["ai"] if "claude" not in r["who"]], [r for r in y["ai"] if "claude" not in r["who"]]); self.assertEqual(len(y["votes"]), 4)
+            self.assertTrue([r for r in y["ai"] if "claude" in r["who"]][0]["best_round"])
+        self.assertEqual(s["prompt_sha256"], base["prompt_sha256"]); self.assertEqual(s["max_usd"], 2.0)
+
     def test_middle_total(self):
         t = [{"ai": [{"who": "m", "best_round": 1, "check": {"receipt": {"total": v}}} if v else {"who": "m", "best_round": None}], "votes": [{"serve": "m"}]} for v in (400, None, 450)]
         self.assertEqual(G.result(P, t, ["m"])["m"], {"totals": [400, None, 450], "middle": 450, "passed": 2, "votes": 3})
