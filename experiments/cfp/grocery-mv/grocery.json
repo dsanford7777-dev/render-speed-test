@@ -1,5 +1,5 @@
 {
- "draft_family": true,
+ "draft_family": false,
  "days": 30,
  "target_usd": 500,
  "tries": 3,

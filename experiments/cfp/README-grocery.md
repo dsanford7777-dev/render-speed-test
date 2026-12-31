@@ -33,6 +33,6 @@ Say "meets the published targets", never healthy or safe. Compare with the USDA 
 
 ## Before the paid run
 
-1. The family is a DRAFT (`draft_family` in `grocery.json`); the run refuses to start until it is settled. Change it in `make_prices.py`, set the flag to false.
-2. `python3 experiments/cfp/grocery.py --gate` passes. It includes our own test plan: **$441.58** for the draft family (no optimizing), $512.40 without sales. So $500 is possible but not free.
+1. The family is settled: the Bennetts, Mark 44, Dana 43, twins Maya and Luke 17 (Daniel, Dec 31 2026). `draft_family` is false.
+2. `python3 experiments/cfp/grocery.py --gate` passes. It includes our own test plan: **$441.58** for this family (no optimizing), $512.40 without sales. So $500 is possible but not free.
 3. `python3 experiments/cfp/build_pack.py experiments/cfp/grocery-mv`, then `bracket.json`: name grocery-1, format grocery, season grocery-mv, tries 3, kie_wait_minutes 20.
