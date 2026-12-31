@@ -54,8 +54,8 @@ both = {c: tuple(a + b for a, b in zip(SEASON_P4[c], r(c, P4))) for c in P4}
 LINES = [
 # hook
 "Which conference is the toughest in college football? We asked 4 AI models, 12 times. All 12 times, they said the SEC.",
-"So we made them argue against it. And when we checked the scores, we found a 3-9 team that played a harder schedule than anybody in the SEC.",
-"Then the bowl games came, and the SEC had to prove it.",
+"But the hardest schedule in the country? That went to a team that finished 3-9. And it isn't in the SEC. It's Purdue.",
+"So we made the models argue against their own pick. Then the bowl games came, and the SEC had to prove it.",
 # setup
 "The 4 models: Claude, GPT, Grok and Gemini. Each one read all 901 games of this season, through the conference title games. So until we get to the bowls, every record is from before them.",
 "No polls. No rankings. Nothing about who made the playoff. Just the scores.",
@@ -103,7 +103,7 @@ LINES = [
 "But maybe {number one|number 1} is the wrong question. Tough can mean 3 different things. So we asked about all 3.",
 "First. Whose best teams are the best? The SEC almost lost this one. 7 answers said the SEC. 5 said the Big 12. Gemini said the Big 12 every time.",
 "Second. Which conference is hardest from top to bottom? This time the SEC did lose. The Big Ten got 6 votes. The Big 12 got 3. And the SEC got 3.",
-"Think about that. Half of the answers said the Big Ten was the deepest conference in the country. The same Big Ten whose losing teams went 3-6. And not one answer made it number 1. Think they got your conference wrong? Subscribe, and tell us what to test next.",
+"Think about that. Half of the answers said the Big Ten was the deepest conference in the country. The same Big Ten whose losing teams went 3-6. And not one answer made it number 1. Hey, real quick. If you're enjoying this, a subscribe really helps. Our next test is 4 of the best teams ever, in one playoff.",
 "And third. Which team played the hardest schedule in the country? Half of the answers said Texas.",
 "That's a good pick. Texas played 10 teams with winning records. Nobody in the country played more.",
 "But Gemini picked a team that went 3-9. It picked it all 3 times. Purdue.",
