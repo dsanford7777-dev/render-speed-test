@@ -56,3 +56,5 @@ Recomputed from the run files. A board is listed by its title, with its rows in 
 | LUKE AT YEAR 10 | verified | run `careers-1b/score.json` | Gemini's guess 125,000; our code 298,621 |
 | CHATGPT'S GUESS | verified | run careers-1b finals | 0 for both |
 | Signs in the sets | verified | claims.md | THE PLAN, JOB FACTS, TASK LIST, UNION PAY, "YEAR 10: $?" (the page headings), "80 POINTS / Gemini" (79.6, spoken as almost 80), RESCORED NO UNION PAY (80.6 v 76.8), OKLAHOMA CITY, CLASS OF 2027, ENGINEERING, WHICH PATH?, TULSA, TULSA AREA 115 MILES, COMMUNITY COLLEGE, JOB OPENINGS, NOT HIRING, HELP WANTED, TUITION AND FEES HELP, COLLEGE / A TRADE / MONDAY: names or words from the line; 115 miles is the distance in claims.md |
+
+- Oklahoma tax, checked Dec 31 2026 against the state's own 2026 Form 511 packet (oklahoma.gov, Dev511-Pkt-26.pdf): top rate 4.5%, single deduction $6,350 (we use $7,350 with the $1,000 exemption), and its table gives $110 at $7,200 to $7,250, the same as our brackets.
