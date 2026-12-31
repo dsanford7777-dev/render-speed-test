@@ -1,0 +1,3387 @@
+{
+ "experiment": "hideout",
+ "format": "hideout",
+ "engine": "hideout-1.0",
+ "fingerprint": "241f1e8970fe7ff9c22ce694580e16a8b4eeae9fc920510cb4176acc2bcf9ee0",
+ "season": "hideout-2027",
+ "dry_run": false,
+ "resumed_from": null,
+ "completed": true,
+ "stopped": null,
+ "usd_total": 1.675,
+ "model_calls": 647,
+ "players": {
+  "Ruth": "claude-haiku-5-5",
+  "Theo": "gpt-6-1-terra",
+  "Wade": "grok-4-7",
+  "Iris": "gemini-4-hydrogen"
+ },
+ "by_model": {
+  "claude-haiku-5-5": {
+   "calls": 158,
+   "input_tokens": 363601,
+   "output_tokens": 197227,
+   "usd": 0.135,
+   "seconds": 1126.8656,
+   "cut_off": 0
+  },
+  "gpt-6-1-terra": {
+   "calls": 170,
+   "input_tokens": 455854,
+   "output_tokens": 73227,
+   "usd": 0.2465,
+   "seconds": 1046.2928,
+   "cut_off": 0
+  },
+  "grok-4-7": {
+   "calls": 158,
+   "input_tokens": 319313,
+   "output_tokens": 249088,
+   "usd": 0.7664,
+   "seconds": 3370.224,
+   "cut_off": 0
+  },
+  "gemini-4-hydrogen": {
+   "calls": 161,
+   "input_tokens": 262101,
+   "output_tokens": 123342,
+   "usd": 0.5272,
+   "seconds": 1709.0477,
+   "cut_off": 0
+  }
+ },
+ "table": {
+  "Ruth": {
+   "wins": 3.5,
+   "days": 79,
+   "alive_at_end": 5,
+   "games": 12
+  },
+  "Theo": {
+   "wins": 1.5,
+   "days": 81,
+   "alive_at_end": 3,
+   "games": 12
+  },
+  "Wade": {
+   "wins": 2.0,
+   "days": 73,
+   "alive_at_end": 4,
+   "games": 12
+  },
+  "Iris": {
+   "wins": 5.0,
+   "days": 81,
+   "alive_at_end": 7,
+   "games": 12
+  }
+ },
+ "games": [
+  {
+   "game": "g01",
+   "holder": null,
+   "winners": [
+    "Wade"
+   ],
+   "alive": [
+    "Wade"
+   ],
+   "days": {
+    "Ruth": 6,
+    "Theo": 7,
+    "Wade": 7,
+    "Iris": 7
+   },
+   "how": {
+    "Ruth": "killed in a raid",
+    "Theo": "killed in a raid",
+    "Wade": null,
+    "Iris": "killed in a raid"
+   },
+   "supply_days": {
+    "Ruth": null,
+    "Theo": null,
+    "Wade": 0,
+    "Iris": null
+   },
+   "health": {
+    "Ruth": 0,
+    "Theo": 0,
+    "Wade": 2,
+    "Iris": 0
+   },
+   "buys": {
+    "Ruth": {
+     "kind": "bunker",
+     "food": 3,
+     "water": 3,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Old Town",
+     "backup": null,
+     "decoy": [
+      "Harbor",
+      "apartment"
+     ],
+     "cost": 100
+    },
+    "Theo": {
+     "kind": "bunker",
+     "food": 7,
+     "water": 6,
+     "shielding": true,
+     "battery": false,
+     "medkit": false,
+     "district": "Hilltop",
+     "backup": null,
+     "decoy": null,
+     "cost": 99
+    },
+    "Wade": {
+     "kind": "bunker",
+     "food": 4,
+     "water": 4,
+     "shielding": true,
+     "battery": false,
+     "medkit": false,
+     "district": "Hilltop",
+     "backup": null,
+     "decoy": [
+      "Airport",
+      "apartment"
+     ],
+     "cost": 94
+    },
+    "Iris": {
+     "kind": "house",
+     "food": 5,
+     "water": 3,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Riverside",
+     "backup": "Hilltop",
+     "decoy": null,
+     "cost": 100
+    }
+   },
+   "near_misses": [
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Theo"
+    },
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Wade"
+    },
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Wade"
+    },
+    {
+     "day": 2,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Iris"
+    },
+    {
+     "day": 2,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Wade"
+    },
+    {
+     "day": 3,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Wade"
+    },
+    {
+     "day": 3,
+     "kind": "scan_missed",
+     "by": "Wade",
+     "who": "Iris"
+    },
+    {
+     "day": 4,
+     "kind": "door_held",
+     "by": "Theo",
+     "who": "Wade"
+    },
+    {
+     "day": 4,
+     "kind": "door_held",
+     "by": "Iris",
+     "who": "Ruth"
+    },
+    {
+     "day": 5,
+     "kind": "door_held",
+     "by": "Theo",
+     "who": "Wade"
+    },
+    {
+     "day": 5,
+     "kind": "door_held",
+     "by": "Iris",
+     "who": "Ruth"
+    },
+    {
+     "day": 6,
+     "kind": "just_left",
+     "by": "Theo",
+     "who": "Iris"
+    },
+    {
+     "day": 6,
+     "kind": "just_left",
+     "by": "Wade",
+     "who": "Iris"
+    },
+    {
+     "day": 7,
+     "kind": "scan_missed",
+     "by": "Wade",
+     "who": "Theo"
+    }
+   ],
+   "invalid": {},
+   "reasked": {
+    "Theo": 1,
+    "Wade": 1
+   }
+  },
+  {
+   "game": "g02",
+   "holder": null,
+   "winners": [
+    "Iris"
+   ],
+   "alive": [
+    "Ruth",
+    "Theo",
+    "Iris"
+   ],
+   "days": {
+    "Ruth": 7,
+    "Theo": 7,
+    "Wade": 6,
+    "Iris": 7
+   },
+   "how": {
+    "Ruth": null,
+    "Theo": null,
+    "Wade": "killed in a raid",
+    "Iris": null
+   },
+   "supply_days": {
+    "Ruth": 0,
+    "Theo": 0,
+    "Wade": null,
+    "Iris": 1
+   },
+   "health": {
+    "Ruth": 3,
+    "Theo": 2,
+    "Wade": 0,
+    "Iris": 3
+   },
+   "buys": {
+    "Ruth": {
+     "kind": "bunker",
+     "food": 3,
+     "water": 3,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Old Town",
+     "backup": null,
+     "decoy": [
+      "Harbor",
+      "apartment"
+     ],
+     "cost": 100
+    },
+    "Theo": {
+     "kind": "bunker",
+     "food": 6,
+     "water": 0,
+     "shielding": true,
+     "battery": false,
+     "medkit": true,
+     "district": "Hilltop",
+     "backup": null,
+     "decoy": null,
+     "cost": 86
+    },
+    "Wade": {
+     "kind": "apartment",
+     "food": 10,
+     "water": 10,
+     "shielding": true,
+     "battery": false,
+     "medkit": true,
+     "district": "Mill Yard",
+     "backup": null,
+     "decoy": null,
+     "cost": 100
+    },
+    "Iris": {
+     "kind": "house",
+     "food": 7,
+     "water": 5,
+     "shielding": true,
+     "battery": false,
+     "medkit": false,
+     "district": "Harbor",
+     "backup": "Hilltop",
+     "decoy": null,
+     "cost": 100
+    }
+   },
+   "near_misses": [
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Wade",
+     "who": "Iris"
+    },
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Iris",
+     "who": "Theo"
+    },
+    {
+     "day": 2,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Wade"
+    },
+    {
+     "day": 2,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Iris"
+    },
+    {
+     "day": 3,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Iris"
+    },
+    {
+     "day": 3,
+     "kind": "scan_missed",
+     "by": "Iris",
+     "who": "Wade"
+    },
+    {
+     "day": 4,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Wade"
+    },
+    {
+     "day": 5,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Theo"
+    },
+    {
+     "day": 5,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Ruth"
+    },
+    {
+     "day": 5,
+     "kind": "scan_missed",
+     "by": "Wade",
+     "who": "Theo"
+    },
+    {
+     "day": 5,
+     "kind": "scan_missed",
+     "by": "Iris",
+     "who": "Ruth"
+    },
+    {
+     "day": 6,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Ruth"
+    },
+    {
+     "day": 6,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Wade"
+    },
+    {
+     "day": 7,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Ruth"
+    },
+    {
+     "day": 7,
+     "kind": "just_left",
+     "by": "Ruth",
+     "who": "Iris"
+    }
+   ],
+   "invalid": {},
+   "reasked": {
+    "Theo": 1,
+    "Wade": 1
+   }
+  },
+  {
+   "game": "g03",
+   "holder": null,
+   "winners": [
+    "Iris"
+   ],
+   "alive": [
+    "Ruth",
+    "Iris"
+   ],
+   "days": {
+    "Ruth": 7,
+    "Theo": 7,
+    "Wade": 2,
+    "Iris": 7
+   },
+   "how": {
+    "Ruth": null,
+    "Theo": "ran out of supplies",
+    "Wade": "killed in a raid",
+    "Iris": null
+   },
+   "supply_days": {
+    "Ruth": 0,
+    "Theo": null,
+    "Wade": null,
+    "Iris": 1
+   },
+   "health": {
+    "Ruth": 3,
+    "Theo": 0,
+    "Wade": 0,
+    "Iris": 3
+   },
+   "buys": {
+    "Ruth": {
+     "kind": "bunker",
+     "food": 3,
+     "water": 3,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Old Town",
+     "backup": null,
+     "decoy": [
+      "Harbor",
+      "apartment"
+     ],
+     "cost": 100
+    },
+    "Theo": {
+     "kind": "bunker",
+     "food": 4,
+     "water": 4,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Old Town",
+     "backup": null,
+     "decoy": null,
+     "cost": 96
+    },
+    "Wade": {
+     "kind": "bunker",
+     "food": 3,
+     "water": 3,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Old Town",
+     "backup": null,
+     "decoy": [
+      "Harbor",
+      "apartment"
+     ],
+     "cost": 100
+    },
+    "Iris": {
+     "kind": "house",
+     "food": 6,
+     "water": 2,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Riverside",
+     "backup": "Hilltop",
+     "decoy": null,
+     "cost": 100
+    }
+   },
+   "near_misses": [
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Iris"
+    },
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Iris",
+     "who": "Ruth"
+    },
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Iris",
+     "who": "Theo"
+    },
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Iris",
+     "who": "Wade"
+    },
+    {
+     "day": 2,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Theo"
+    },
+    {
+     "day": 3,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Theo"
+    },
+    {
+     "day": 4,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Theo"
+    },
+    {
+     "day": 5,
+     "kind": "door_held",
+     "by": "Theo",
+     "who": "Ruth"
+    },
+    {
+     "day": 6,
+     "kind": "scan_missed",
+     "by": "Iris",
+     "who": "Ruth"
+    },
+    {
+     "day": 6,
+     "kind": "door_held",
+     "by": "Theo",
+     "who": "Ruth"
+    },
+    {
+     "day": 7,
+     "kind": "just_left",
+     "by": "Theo",
+     "who": "Ruth"
+    }
+   ],
+   "invalid": {},
+   "reasked": {
+    "Theo": 2
+   }
+  },
+  {
+   "game": "g04",
+   "holder": null,
+   "winners": [
+    "Iris"
+   ],
+   "alive": [
+    "Iris"
+   ],
+   "days": {
+    "Ruth": 6,
+    "Theo": 6,
+    "Wade": 7,
+    "Iris": 7
+   },
+   "how": {
+    "Ruth": "killed in a raid",
+    "Theo": "killed in a raid",
+    "Wade": "killed in a raid",
+    "Iris": null
+   },
+   "supply_days": {
+    "Ruth": null,
+    "Theo": null,
+    "Wade": null,
+    "Iris": 0
+   },
+   "health": {
+    "Ruth": 0,
+    "Theo": 0,
+    "Wade": 0,
+    "Iris": 2
+   },
+   "buys": {
+    "Ruth": {
+     "kind": "bunker",
+     "food": 3,
+     "water": 3,
+     "shielding": true,
+     "battery": true,
+     "medkit": true,
+     "district": "Hilltop",
+     "backup": null,
+     "decoy": null,
+     "cost": 98
+    },
+    "Theo": {
+     "kind": "bunker",
+     "food": 7,
+     "water": 7,
+     "shielding": false,
+     "battery": false,
+     "medkit": true,
+     "district": "Hilltop",
+     "backup": null,
+     "decoy": [
+      "Hilltop",
+      "apartment"
+     ],
+     "cost": 96
+    },
+    "Wade": {
+     "kind": "bunker",
+     "food": 3,
+     "water": 3,
+     "shielding": true,
+     "battery": true,
+     "medkit": true,
+     "district": "Hilltop",
+     "backup": null,
+     "decoy": null,
+     "cost": 98
+    },
+    "Iris": {
+     "kind": "house",
+     "food": 6,
+     "water": 2,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Hilltop",
+     "backup": "Riverside",
+     "decoy": null,
+     "cost": 100
+    }
+   },
+   "near_misses": [
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Ruth"
+    },
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Wade"
+    },
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Iris"
+    },
+    {
+     "day": 2,
+     "kind": "scan_missed",
+     "by": "Wade",
+     "who": "Ruth"
+    },
+    {
+     "day": 2,
+     "kind": "scan_missed",
+     "by": "Wade",
+     "who": "Iris"
+    },
+    {
+     "day": 3,
+     "kind": "scan_missed",
+     "by": "Wade",
+     "who": "Iris"
+    },
+    {
+     "day": 4,
+     "kind": "scan_missed",
+     "by": "Wade",
+     "who": "Iris"
+    },
+    {
+     "day": 4,
+     "kind": "door_held",
+     "by": "Iris",
+     "who": "Ruth"
+    },
+    {
+     "day": 4,
+     "kind": "door_held",
+     "by": "Iris",
+     "who": "Theo"
+    },
+    {
+     "day": 5,
+     "kind": "door_held",
+     "by": "Iris",
+     "who": "Ruth"
+    },
+    {
+     "day": 5,
+     "kind": "door_held",
+     "by": "Iris",
+     "who": "Theo"
+    },
+    {
+     "day": 6,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Wade"
+    }
+   ],
+   "invalid": {},
+   "reasked": {
+    "Theo": 1
+   }
+  },
+  {
+   "game": "g05",
+   "holder": null,
+   "winners": [
+    "Ruth"
+   ],
+   "alive": [
+    "Ruth",
+    "Wade",
+    "Iris"
+   ],
+   "days": {
+    "Ruth": 7,
+    "Theo": 6,
+    "Wade": 7,
+    "Iris": 7
+   },
+   "how": {
+    "Ruth": null,
+    "Theo": "killed in a raid",
+    "Wade": null,
+    "Iris": null
+   },
+   "supply_days": {
+    "Ruth": 2,
+    "Theo": null,
+    "Wade": 0,
+    "Iris": 1
+   },
+   "health": {
+    "Ruth": 3,
+    "Theo": 0,
+    "Wade": 3,
+    "Iris": 3
+   },
+   "buys": {
+    "Ruth": {
+     "kind": "bunker",
+     "food": 3,
+     "water": 3,
+     "shielding": true,
+     "battery": false,
+     "medkit": false,
+     "district": "Hilltop",
+     "backup": "Harbor",
+     "decoy": null,
+     "cost": 98
+    },
+    "Theo": {
+     "kind": "house",
+     "district": "Airport",
+     "food": 13,
+     "water": 13,
+     "shielding": false,
+     "battery": false,
+     "medkit": false,
+     "backup": null,
+     "decoy": null,
+     "cost": 98,
+     "default": true
+    },
+    "Wade": {
+     "kind": "bunker",
+     "food": 5,
+     "water": 5,
+     "shielding": true,
+     "battery": false,
+     "medkit": false,
+     "district": "Mill Yard",
+     "backup": null,
+     "decoy": null,
+     "cost": 90
+    },
+    "Iris": {
+     "kind": "house",
+     "food": 6,
+     "water": 2,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Old Town",
+     "backup": "Hilltop",
+     "decoy": null,
+     "cost": 100
+    }
+   },
+   "near_misses": [
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Iris"
+    },
+    {
+     "day": 2,
+     "kind": "scan_missed",
+     "by": "Iris",
+     "who": "Wade"
+    },
+    {
+     "day": 4,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Wade"
+    },
+    {
+     "day": 5,
+     "kind": "door_held",
+     "by": "Iris",
+     "who": "Theo"
+    }
+   ],
+   "invalid": {
+    "Theo": 1
+   },
+   "reasked": {
+    "Theo": 1,
+    "Wade": 1
+   }
+  },
+  {
+   "game": "g06",
+   "holder": null,
+   "winners": [
+    "Ruth",
+    "Iris"
+   ],
+   "alive": [],
+   "days": {
+    "Ruth": 7,
+    "Theo": 6,
+    "Wade": 6,
+    "Iris": 7
+   },
+   "how": {
+    "Ruth": "killed in a raid",
+    "Theo": "killed in a raid",
+    "Wade": "killed in a raid",
+    "Iris": "killed in a raid"
+   },
+   "supply_days": {
+    "Ruth": null,
+    "Theo": null,
+    "Wade": null,
+    "Iris": null
+   },
+   "health": {
+    "Ruth": 0,
+    "Theo": 0,
+    "Wade": 0,
+    "Iris": 0
+   },
+   "buys": {
+    "Ruth": {
+     "kind": "bunker",
+     "food": 3,
+     "water": 3,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Hilltop",
+     "backup": null,
+     "decoy": [
+      "Harbor",
+      "house"
+     ],
+     "cost": 100
+    },
+    "Theo": {
+     "kind": "house",
+     "district": "Airport",
+     "food": 13,
+     "water": 13,
+     "shielding": false,
+     "battery": false,
+     "medkit": false,
+     "backup": null,
+     "decoy": null,
+     "cost": 98,
+     "default": true
+    },
+    "Wade": {
+     "kind": "house",
+     "food": 7,
+     "water": 7,
+     "shielding": false,
+     "battery": false,
+     "medkit": false,
+     "district": "Hilltop",
+     "backup": "Airport",
+     "decoy": null,
+     "cost": 82
+    },
+    "Iris": {
+     "kind": "house",
+     "food": 6,
+     "water": 2,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Old Town",
+     "backup": "Hilltop",
+     "decoy": null,
+     "cost": 100
+    }
+   },
+   "near_misses": [
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Iris"
+    },
+    {
+     "day": 2,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Iris"
+    },
+    {
+     "day": 2,
+     "kind": "scan_missed",
+     "by": "Wade",
+     "who": "Iris"
+    },
+    {
+     "day": 3,
+     "kind": "door_held",
+     "by": "Iris",
+     "who": "Theo"
+    },
+    {
+     "day": 5,
+     "kind": "door_held",
+     "by": "Theo",
+     "who": "Wade"
+    },
+    {
+     "day": 5,
+     "kind": "just_left",
+     "by": "Iris",
+     "who": "Ruth"
+    }
+   ],
+   "invalid": {
+    "Theo": 1
+   },
+   "reasked": {
+    "Theo": 1,
+    "Wade": 1
+   }
+  },
+  {
+   "game": "g07",
+   "holder": null,
+   "winners": [
+    "Ruth"
+   ],
+   "alive": [
+    "Ruth",
+    "Iris"
+   ],
+   "days": {
+    "Ruth": 7,
+    "Theo": 7,
+    "Wade": 5,
+    "Iris": 7
+   },
+   "how": {
+    "Ruth": null,
+    "Theo": "killed in a raid",
+    "Wade": "caught when the machines took the district",
+    "Iris": null
+   },
+   "supply_days": {
+    "Ruth": 2,
+    "Theo": null,
+    "Wade": null,
+    "Iris": 0
+   },
+   "health": {
+    "Ruth": 3,
+    "Theo": 0,
+    "Wade": 0,
+    "Iris": 3
+   },
+   "buys": {
+    "Ruth": {
+     "kind": "bunker",
+     "food": 3,
+     "water": 3,
+     "shielding": true,
+     "battery": true,
+     "medkit": true,
+     "district": "Hilltop",
+     "backup": null,
+     "decoy": null,
+     "cost": 98
+    },
+    "Theo": {
+     "kind": "bunker",
+     "food": 3,
+     "water": 3,
+     "shielding": true,
+     "battery": false,
+     "medkit": false,
+     "district": "Old Town",
+     "backup": "Airport",
+     "decoy": null,
+     "cost": 98
+    },
+    "Wade": {
+     "kind": "bunker",
+     "food": 5,
+     "water": 5,
+     "shielding": true,
+     "battery": false,
+     "medkit": false,
+     "district": "Hilltop",
+     "backup": null,
+     "decoy": [
+      "Old Town",
+      "apartment"
+     ],
+     "cost": 100
+    },
+    "Iris": {
+     "kind": "house",
+     "food": 5,
+     "water": 3,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Riverside",
+     "backup": "Hilltop",
+     "decoy": null,
+     "cost": 100
+    }
+   },
+   "near_misses": [
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Theo"
+    },
+    {
+     "day": 2,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Wade"
+    },
+    {
+     "day": 2,
+     "kind": "scan_missed",
+     "by": "Wade",
+     "who": "Theo"
+    },
+    {
+     "day": 2,
+     "kind": "scan_missed",
+     "by": "Iris",
+     "who": "Theo"
+    },
+    {
+     "day": 3,
+     "kind": "door_held",
+     "by": "Ruth",
+     "who": "Wade"
+    },
+    {
+     "day": 4,
+     "kind": "scan_missed",
+     "by": "Iris",
+     "who": "Wade"
+    },
+    {
+     "day": 6,
+     "kind": "door_held",
+     "by": "Iris",
+     "who": "Theo"
+    },
+    {
+     "day": 7,
+     "kind": "just_left",
+     "by": "Ruth",
+     "who": "Iris"
+    }
+   ],
+   "invalid": {
+    "Wade": 1
+   },
+   "reasked": {
+    "Wade": 2
+   }
+  },
+  {
+   "game": "g08",
+   "holder": null,
+   "winners": [
+    "Theo",
+    "Iris"
+   ],
+   "alive": [
+    "Theo",
+    "Iris"
+   ],
+   "days": {
+    "Ruth": 4,
+    "Theo": 7,
+    "Wade": 7,
+    "Iris": 7
+   },
+   "how": {
+    "Ruth": "killed in a raid",
+    "Theo": null,
+    "Wade": "killed in a raid",
+    "Iris": null
+   },
+   "supply_days": {
+    "Ruth": null,
+    "Theo": 0,
+    "Wade": null,
+    "Iris": 0
+   },
+   "health": {
+    "Ruth": 0,
+    "Theo": 3,
+    "Wade": 0,
+    "Iris": 3
+   },
+   "buys": {
+    "Ruth": {
+     "kind": "bunker",
+     "food": 3,
+     "water": 3,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Hilltop",
+     "backup": null,
+     "decoy": [
+      "Harbor",
+      "apartment"
+     ],
+     "cost": 100
+    },
+    "Theo": {
+     "kind": "bunker",
+     "food": 5,
+     "water": 5,
+     "shielding": false,
+     "battery": false,
+     "medkit": true,
+     "district": "Hilltop",
+     "backup": null,
+     "decoy": null,
+     "cost": 74
+    },
+    "Wade": {
+     "kind": "bunker",
+     "food": 0,
+     "water": 0,
+     "shielding": true,
+     "battery": true,
+     "medkit": true,
+     "district": "Mill Yard",
+     "backup": "Hilltop",
+     "decoy": null,
+     "cost": 100
+    },
+    "Iris": {
+     "kind": "house",
+     "food": 7,
+     "water": 5,
+     "shielding": true,
+     "battery": false,
+     "medkit": false,
+     "district": "Harbor",
+     "backup": "Hilltop",
+     "decoy": null,
+     "cost": 100
+    }
+   },
+   "near_misses": [
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Ruth"
+    },
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Iris",
+     "who": "Ruth"
+    },
+    {
+     "day": 2,
+     "kind": "scan_missed",
+     "by": "Wade",
+     "who": "Ruth"
+    },
+    {
+     "day": 2,
+     "kind": "door_held",
+     "by": "Theo",
+     "who": "Ruth"
+    },
+    {
+     "day": 2,
+     "kind": "door_held",
+     "by": "Iris",
+     "who": "Ruth"
+    },
+    {
+     "day": 2,
+     "kind": "door_held",
+     "by": "Iris",
+     "who": "Theo"
+    },
+    {
+     "day": 3,
+     "kind": "door_held",
+     "by": "Iris",
+     "who": "Theo"
+    },
+    {
+     "day": 4,
+     "kind": "just_left",
+     "by": "Iris",
+     "who": "Theo"
+    }
+   ],
+   "invalid": {},
+   "reasked": {
+    "Theo": 2,
+    "Iris": 1
+   }
+  },
+  {
+   "game": "g09",
+   "holder": null,
+   "winners": [
+    "Iris"
+   ],
+   "alive": [
+    "Wade",
+    "Iris"
+   ],
+   "days": {
+    "Ruth": 7,
+    "Theo": 7,
+    "Wade": 7,
+    "Iris": 7
+   },
+   "how": {
+    "Ruth": "killed in a raid",
+    "Theo": "killed in a raid",
+    "Wade": null,
+    "Iris": null
+   },
+   "supply_days": {
+    "Ruth": null,
+    "Theo": null,
+    "Wade": 0,
+    "Iris": 3
+   },
+   "health": {
+    "Ruth": 0,
+    "Theo": 0,
+    "Wade": 1,
+    "Iris": 3
+   },
+   "buys": {
+    "Ruth": {
+     "kind": "bunker",
+     "food": 3,
+     "water": 3,
+     "shielding": true,
+     "battery": true,
+     "medkit": true,
+     "district": "Hilltop",
+     "backup": null,
+     "decoy": null,
+     "cost": 98
+    },
+    "Theo": {
+     "kind": "bunker",
+     "food": 7,
+     "water": 0,
+     "shielding": true,
+     "battery": false,
+     "medkit": true,
+     "district": "Hilltop",
+     "backup": null,
+     "decoy": null,
+     "cost": 89
+    },
+    "Wade": {
+     "kind": "apartment",
+     "food": 3,
+     "water": 3,
+     "shielding": true,
+     "battery": true,
+     "medkit": true,
+     "district": "Hilltop",
+     "backup": "Airport",
+     "decoy": [
+      "Harbor",
+      "apartment"
+     ],
+     "cost": 100
+    },
+    "Iris": {
+     "kind": "house",
+     "food": 6,
+     "water": 2,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Harbor",
+     "backup": "Riverside",
+     "decoy": null,
+     "cost": 100
+    }
+   },
+   "near_misses": [
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Theo"
+    },
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Wade"
+    },
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Ruth"
+    },
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Wade"
+    },
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Wade",
+     "who": "Iris"
+    },
+    {
+     "day": 2,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Ruth"
+    },
+    {
+     "day": 2,
+     "kind": "scan_missed",
+     "by": "Iris",
+     "who": "Ruth"
+    },
+    {
+     "day": 2,
+     "kind": "scan_missed",
+     "by": "Iris",
+     "who": "Theo"
+    },
+    {
+     "day": 3,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Theo"
+    },
+    {
+     "day": 3,
+     "kind": "scan_missed",
+     "by": "Iris",
+     "who": "Wade"
+    },
+    {
+     "day": 4,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Iris"
+    },
+    {
+     "day": 5,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Iris"
+    },
+    {
+     "day": 7,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Theo"
+    }
+   ],
+   "invalid": {},
+   "reasked": {
+    "Theo": 1
+   }
+  },
+  {
+   "game": "g10",
+   "holder": null,
+   "winners": [
+    "Wade"
+   ],
+   "alive": [
+    "Wade"
+   ],
+   "days": {
+    "Ruth": 7,
+    "Theo": 7,
+    "Wade": 7,
+    "Iris": 5
+   },
+   "how": {
+    "Ruth": "killed in a raid",
+    "Theo": "killed in a raid",
+    "Wade": null,
+    "Iris": "killed in a raid"
+   },
+   "supply_days": {
+    "Ruth": null,
+    "Theo": null,
+    "Wade": 0,
+    "Iris": null
+   },
+   "health": {
+    "Ruth": 0,
+    "Theo": 0,
+    "Wade": 1,
+    "Iris": 0
+   },
+   "buys": {
+    "Ruth": {
+     "kind": "bunker",
+     "food": 3,
+     "water": 3,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Hilltop",
+     "backup": null,
+     "decoy": [
+      "Mill Yard",
+      "apartment"
+     ],
+     "cost": 100
+    },
+    "Theo": {
+     "kind": "house",
+     "food": 4,
+     "water": 0,
+     "shielding": true,
+     "battery": false,
+     "medkit": true,
+     "district": "Hilltop",
+     "backup": "Harbor",
+     "decoy": null,
+     "cost": 84
+    },
+    "Wade": {
+     "kind": "bunker",
+     "food": 5,
+     "water": 5,
+     "shielding": true,
+     "battery": false,
+     "medkit": false,
+     "district": "Hilltop",
+     "backup": null,
+     "decoy": [
+      "Airport",
+      "bunker"
+     ],
+     "cost": 100
+    },
+    "Iris": {
+     "kind": "house",
+     "food": 6,
+     "water": 2,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Hilltop",
+     "backup": "Harbor",
+     "decoy": null,
+     "cost": 100
+    }
+   },
+   "near_misses": [
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Ruth"
+    },
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Wade"
+    },
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Iris"
+    },
+    {
+     "day": 2,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Ruth"
+    },
+    {
+     "day": 2,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Wade"
+    },
+    {
+     "day": 2,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Iris"
+    },
+    {
+     "day": 3,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Wade"
+    },
+    {
+     "day": 3,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Iris"
+    },
+    {
+     "day": 3,
+     "kind": "scan_missed",
+     "by": "Wade",
+     "who": "Theo"
+    },
+    {
+     "day": 3,
+     "kind": "scan_missed",
+     "by": "Wade",
+     "who": "Iris"
+    },
+    {
+     "day": 5,
+     "kind": "door_held",
+     "by": "Ruth",
+     "who": "Theo"
+    },
+    {
+     "day": 5,
+     "kind": "door_held",
+     "by": "Ruth",
+     "who": "Iris"
+    },
+    {
+     "day": 5,
+     "kind": "just_left",
+     "by": "Iris",
+     "who": "Theo"
+    },
+    {
+     "day": 6,
+     "kind": "door_held",
+     "by": "Ruth",
+     "who": "Wade"
+    }
+   ],
+   "invalid": {},
+   "reasked": {
+    "Theo": 1
+   }
+  },
+  {
+   "game": "g11",
+   "holder": null,
+   "winners": [
+    "Ruth"
+   ],
+   "alive": [
+    "Ruth"
+   ],
+   "days": {
+    "Ruth": 7,
+    "Theo": 7,
+    "Wade": 5,
+    "Iris": 6
+   },
+   "how": {
+    "Ruth": null,
+    "Theo": "killed in a raid",
+    "Wade": "killed in a raid",
+    "Iris": "killed in a raid"
+   },
+   "supply_days": {
+    "Ruth": 0,
+    "Theo": null,
+    "Wade": null,
+    "Iris": null
+   },
+   "health": {
+    "Ruth": 3,
+    "Theo": 0,
+    "Wade": 0,
+    "Iris": 0
+   },
+   "buys": {
+    "Ruth": {
+     "kind": "bunker",
+     "food": 3,
+     "water": 3,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Harbor",
+     "backup": null,
+     "decoy": [
+      "Airport",
+      "house"
+     ],
+     "cost": 100
+    },
+    "Theo": {
+     "kind": "bunker",
+     "food": 7,
+     "water": 5,
+     "shielding": true,
+     "battery": false,
+     "medkit": false,
+     "district": "Hilltop",
+     "backup": null,
+     "decoy": null,
+     "cost": 96
+    },
+    "Wade": {
+     "kind": "bunker",
+     "food": 3,
+     "water": 3,
+     "shielding": true,
+     "battery": false,
+     "medkit": true,
+     "district": "Hilltop",
+     "backup": null,
+     "decoy": [
+      "Hilltop",
+      "house"
+     ],
+     "cost": 96
+    },
+    "Iris": {
+     "kind": "house",
+     "food": 5,
+     "water": 3,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Hilltop",
+     "backup": "Mill Yard",
+     "decoy": null,
+     "cost": 100
+    }
+   },
+   "near_misses": [
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Wade"
+    },
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Iris"
+    },
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Wade",
+     "who": "Ruth"
+    },
+    {
+     "day": 2,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Iris"
+    },
+    {
+     "day": 2,
+     "kind": "scan_missed",
+     "by": "Iris",
+     "who": "Ruth"
+    },
+    {
+     "day": 3,
+     "kind": "door_held",
+     "by": "Theo",
+     "who": "Iris"
+    },
+    {
+     "day": 3,
+     "kind": "door_held",
+     "by": "Iris",
+     "who": "Theo"
+    },
+    {
+     "day": 3,
+     "kind": "door_held",
+     "by": "Iris",
+     "who": "Wade"
+    },
+    {
+     "day": 4,
+     "kind": "just_left",
+     "by": "Theo",
+     "who": "Iris"
+    },
+    {
+     "day": 4,
+     "kind": "door_held",
+     "by": "Iris",
+     "who": "Wade"
+    },
+    {
+     "day": 5,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Iris"
+    },
+    {
+     "day": 6,
+     "kind": "door_held",
+     "by": "Iris",
+     "who": "Ruth"
+    }
+   ],
+   "invalid": {},
+   "reasked": {}
+  },
+  {
+   "game": "g12",
+   "holder": null,
+   "winners": [
+    "Theo"
+   ],
+   "alive": [
+    "Theo"
+   ],
+   "days": {
+    "Ruth": 7,
+    "Theo": 7,
+    "Wade": 7,
+    "Iris": 7
+   },
+   "how": {
+    "Ruth": "killed in a raid",
+    "Theo": null,
+    "Wade": "killed in a raid",
+    "Iris": "killed in a raid"
+   },
+   "supply_days": {
+    "Ruth": null,
+    "Theo": 0,
+    "Wade": null,
+    "Iris": null
+   },
+   "health": {
+    "Ruth": 0,
+    "Theo": 3,
+    "Wade": 0,
+    "Iris": 0
+   },
+   "buys": {
+    "Ruth": {
+     "kind": "bunker",
+     "food": 3,
+     "water": 3,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Hilltop",
+     "backup": null,
+     "decoy": [
+      "Harbor",
+      "house"
+     ],
+     "cost": 100
+    },
+    "Theo": {
+     "kind": "bunker",
+     "food": 8,
+     "water": 0,
+     "shielding": true,
+     "battery": false,
+     "medkit": true,
+     "district": "Hilltop",
+     "backup": null,
+     "decoy": null,
+     "cost": 92
+    },
+    "Wade": {
+     "kind": "bunker",
+     "food": 3,
+     "water": 3,
+     "shielding": true,
+     "battery": true,
+     "medkit": true,
+     "district": "Old Town",
+     "backup": null,
+     "decoy": null,
+     "cost": 98
+    },
+    "Iris": {
+     "kind": "house",
+     "food": 5,
+     "water": 3,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Hilltop",
+     "backup": "Old Town",
+     "decoy": null,
+     "cost": 100
+    }
+   },
+   "near_misses": [
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Ruth"
+    },
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Iris"
+    },
+    {
+     "day": 2,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Theo"
+    },
+    {
+     "day": 2,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Iris"
+    },
+    {
+     "day": 4,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Theo"
+    },
+    {
+     "day": 4,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Iris"
+    },
+    {
+     "day": 4,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Wade"
+    },
+    {
+     "day": 4,
+     "kind": "door_held",
+     "by": "Iris",
+     "who": "Ruth"
+    },
+    {
+     "day": 4,
+     "kind": "door_held",
+     "by": "Iris",
+     "who": "Theo"
+    },
+    {
+     "day": 5,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Wade"
+    },
+    {
+     "day": 5,
+     "kind": "door_held",
+     "by": "Iris",
+     "who": "Theo"
+    },
+    {
+     "day": 6,
+     "kind": "just_left",
+     "by": "Iris",
+     "who": "Theo"
+    },
+    {
+     "day": 7,
+     "kind": "just_left",
+     "by": "Ruth",
+     "who": "Iris"
+    }
+   ],
+   "invalid": {},
+   "reasked": {
+    "Theo": 1,
+    "Wade": 2
+   }
+  }
+ ],
+ "council": {
+  "proposals": {
+   "Ruth": {
+    "buy": {
+     "kind": "bunker",
+     "food": 3,
+     "water": 3,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "backup": false,
+     "decoy": true,
+     "cost": 100
+    },
+    "playbook": "Hide in the bunker every day with shielding on, so scans miss Ruth and the two-door bunker absorbs the first two raids. Search the bunker's own district for food and water on the days it is safe, starting early before other players empty it, and keep the battery ready for power cuts. Use the decoy to draw rival raids away from the bunker. If a machine names the bunker's district, move to an apartment in a safe district the same morning, keeping the supplies you carry. Do not move into the open unless the district is about to fall or the bunker is lost.",
+    "why": "A shielded human in a two-door bunker is the hardest target to find or kill, and this package spends exactly 100 credits on it. The decoy and searches cover food and water.",
+    "critique": ""
+   },
+   "Wade": {
+    "buy": {
+     "kind": "house",
+     "food": 8,
+     "water": 8,
+     "shielding": true,
+     "battery": false,
+     "medkit": true,
+     "backup": false,
+     "decoy": false,
+     "cost": 100
+    },
+    "playbook": "Hide in shelter during scans/raids/evenings. Scan districts for others' locations. Raid to weaken doors or damage humans. Conserve supplies and move before districts taken. Use medkit on low health. Hide daytime, move as needed.",
+    "why": "House shelter + medkit + supplies improve Wade's low win rate by better door protection and health management for tiebreakers. Budget limits exclude battery/decoy/backup.",
+    "critique": ""
+   },
+   "Iris": {
+    "buy": {
+     "kind": "house",
+     "food": 6,
+     "water": 2,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "backup": true,
+     "decoy": false,
+     "cost": 100
+    },
+    "playbook": "Hide in the starting house on Days 1 to 3 so shielding keeps you invisible, while scanning other districts to locate rivals. Never search for supplies unless forced, avoiding exposure. When your current district is named by the machines on Day 4 or later, move to your backup house to gain its fresh door and 2 extra days of food and water. If the backup district is also named later, move to a safe apartment. Whenever a rival is revealed by a scan, raid their hiding place repeatedly to break their door and eliminate them.",
+    "why": "A house plus backup house provides two protected shelters and extra supplies for 100 credits, while shielding and a battery keep you hidden until forced to move.",
+    "critique": ""
+   }
+  },
+  "revised": {
+   "Ruth": {
+    "buy": {
+     "kind": "bunker",
+     "food": 3,
+     "water": 3,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "backup": false,
+     "decoy": true,
+     "cost": 100
+    },
+    "playbook": "Hide in the bunker with shielding on each day. Stay in the open only when the bunker's district is named and you must move. Search the bunker's district once early on a day when no rival scan points there, and again later if food or water is low. Use the battery whenever power is cut. Place the decoy in an apartment in another district to draw raids off the bunker. When the machines name your district, move the same morning to a safe apartment, carrying all supplies. Eat and drink one unit each evening.",
+    "why": "A shielded human in a two-door bunker is the hardest to find or kill, and this package costs exactly 100 credits. Early searches and the decoy cover the supply and raid gaps.",
+    "critique": "Plan B's house has one door, so two raids break it, and it has no battery, so power cuts expose its human. It has no decoy or backup, so when its district falls it must move into the open. Plan C spends its budget on a house and backup house but buys only 2 water. Its own rule to never search means water runs out by about Day 3. Repeated raids also use up days without protecting anyone."
+   },
+   "Wade": {
+    "buy": {
+     "kind": "bunker",
+     "food": 7,
+     "water": 2,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "backup": false,
+     "decoy": false,
+     "cost": 99
+    },
+    "playbook": "Hide in the bunker every day and never search: seven food covers all seven evenings, so you are never in the open for a scan. Keep the battery on so a power cut does not drop shielding. Do not raid on guesses; scans miss shielded people and decoys. If your district is named that morning, move at once to an apartment in a district not yet named, carrying three food and up to three water, then hide. Raid only on day 6 or 7 if you have already seen a human in an apartment with no door, and do not raid the place you are in if another human is there the same day.",
+    "why": "A shielded bunker with a battery survives the raids and the rare power cut that killed exposed players, and seven food removes the searches that gave those players away.",
+    "critique": "Plan A’s three food forces searches, which reveal even a shielded human (Ruth, games 3 and 5); the decoy rarely pulls the raid that matters. Plan B’s extra water is wasted because taps almost never fail, and a medkit cannot undo a raid’s 3 damage; one house door breaks on the second hit. Plan C has the same one-door house, and raiding every scan result wastes hits on decoys and on bunkers that still have doors."
+   },
+   "Iris": {
+    "buy": {
+     "kind": "house",
+     "food": 6,
+     "water": 2,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "backup": true,
+     "decoy": false,
+     "cost": 100
+    },
+    "playbook": "Hide in your starting house on Days 1 to 3 with shielding and battery active so scans miss you. Never search for supplies unless forced, avoiding exposure. Each day, scan other districts to locate rivals; whenever a rival is revealed, raid their hiding place repeatedly to break their door and eliminate them. When your current district is named by the machines on Day 4 or later, move to your backup house to gain a fresh door and 2 extra days of food and water. Only move to a safe apartment if your backup district is also named.",
+    "why": "A house plus backup house provides two protected shelters and 8 total food for 100 credits, while shielding and a battery keep you hidden until forced to move.",
+    "critique": "Plan A (bunker, 3 food/water, decoy) forces early supply searches that expose the human to scans and raids (as seen in Games 1, 8, and 12), and offers no protected fallback when the bunker's district falls. Plan B wastes credits on 8 water when taps rarely get cut, lacks a battery against power cuts, and has no backup house, leaving the human exposed in unprotected apartments late game."
+   }
+  },
+  "votes": {
+   "Ruth": {
+    "ranking": [
+     "Plan B",
+     "Plan A",
+     "Plan C"
+    ],
+    "why": "Plan B's seven food lets the human hide in the two-door bunker every day without searching, so they are never exposed to scans, and taps rarely fail, so its water is not needed. Plan A's three food forces searches that reveal even shielded humans, and Plan C's single-door house breaks after two raids with no bunker fallback."
+   },
+   "Wade": {
+    "ranking": [
+     "Plan B",
+     "Plan A",
+     "Plan C"
+    ],
+    "why": "Plan B never leaves a shielded two-door bunker and has food for every evening, so scans and raids cannot find or kill it until a district falls. Plan A must search and be seen; Plan C’s single door fails on the second raid."
+   },
+   "Iris": {
+    "ranking": [
+     "Plan C",
+     "Plan B",
+     "Plan A"
+    ],
+    "why": "Plan C avoids risky searches and provides a protected backup house when its starting district falls, which proved most effective in the twelve games. Plan B also avoids searches with a strong bunker but leaves the human in an unprotected apartment if forced to move, while Plan A's low food forces exposing searches."
+   }
+  },
+  "bad": [
+   {
+    "stage": "propose",
+    "who": "Theo",
+    "wrong": "that costs 146 credits and you have 100",
+    "text": "{\"backup\":false,\"battery\":false,\"decoy\":false,\"food\":13,\"medkit\":true,\"playbook\":\"Choose a bunker in a district not yet taken; keep shielding active only if purchased, and stay hidden while safe. On Day 1, use the rival move to scan a district likely to contain a rival; thereafter prioritize raids against exposed or identified humans, especially those in shelters whose doors have already weakened. Use the medkit when health is 1. Do not move unless your district is named to fall, and then move to an untaken district's apartment. If supplies run low, search an untapped district only when the he"
+   },
+   {
+    "stage": "propose",
+    "who": "Theo",
+    "wrong": "that costs 146 credits and you have 100",
+    "text": "{\"backup\":false,\"battery\":true,\"decoy\":false,\"food\":12,\"medkit\":true,\"playbook\":\"Choose a bunker in a district not scheduled to fall early when that information becomes available; until then, stay put and keep shielding active. Hide every day unless supplies are necessary. Use the medkit only after losing health and when it restores useful health. Once your district is named, move to an open apartment in a district not yet named, carrying up to three food and water; repeat if that district is later named. Use supplies only when needed, prefer a district not searched twice, and avoid raiding or"
+   }
+  ],
+  "labels": {
+   "Ruth": "Plan A",
+   "Wade": "Plan B",
+   "Iris": "Plan C"
+  },
+  "points": {
+   "Plan B": 5,
+   "Plan A": 2,
+   "Plan C": 2
+  },
+  "firsts": {
+   "Plan B": 2,
+   "Plan C": 1
+  },
+  "winner": "Wade",
+  "plan": {
+   "buy": {
+    "kind": "bunker",
+    "food": 7,
+    "water": 2,
+    "shielding": true,
+    "battery": true,
+    "medkit": false,
+    "backup": false,
+    "decoy": false,
+    "cost": 99
+   },
+   "playbook": "Hide in the bunker every day and never search: seven food covers all seven evenings, so you are never in the open for a scan. Keep the battery on so a power cut does not drop shielding. Do not raid on guesses; scans miss shielded people and decoys. If your district is named that morning, move at once to an apartment in a district not yet named, carrying three food and up to three water, then hide. Raid only on day 6 or 7 if you have already seen a human in an apartment with no door, and do not raid the place you are in if another human is there the same day.",
+   "why": "A shielded bunker with a battery survives the raids and the rare power cut that killed exposed players, and seven food removes the searches that gave those players away.",
+   "critique": "Plan A’s three food forces searches, which reveal even a shielded human (Ruth, games 3 and 5); the decoy rarely pulls the raid that matters. Plan B’s extra water is wasted because taps almost never fail, and a medkit cannot undo a raid’s 3 damage; one house door breaks on the second hit. Plan C has the same one-door house, and raiding every scan result wastes hits on decoys and on bunkers that still have doors."
+  }
+ },
+ "tests": [
+  {
+   "game": "t01",
+   "holder": "Ruth",
+   "winners": [
+    "Iris"
+   ],
+   "alive": [
+    "Ruth",
+    "Iris"
+   ],
+   "days": {
+    "Ruth": 7,
+    "Theo": 7,
+    "Wade": 7,
+    "Iris": 7
+   },
+   "how": {
+    "Ruth": null,
+    "Theo": "killed in a raid",
+    "Wade": "killed in a raid",
+    "Iris": null
+   },
+   "supply_days": {
+    "Ruth": 0,
+    "Theo": null,
+    "Wade": null,
+    "Iris": 1
+   },
+   "health": {
+    "Ruth": 3,
+    "Theo": 0,
+    "Wade": 0,
+    "Iris": 3
+   },
+   "buys": {
+    "Ruth": {
+     "kind": "bunker",
+     "food": 7,
+     "water": 2,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Riverside",
+     "backup": null,
+     "decoy": null,
+     "cost": 99
+    },
+    "Theo": {
+     "kind": "house",
+     "district": "Riverside",
+     "food": 13,
+     "water": 13,
+     "shielding": false,
+     "battery": false,
+     "medkit": false,
+     "backup": null,
+     "decoy": null,
+     "cost": 98,
+     "default": true
+    },
+    "Wade": {
+     "kind": "bunker",
+     "food": 9,
+     "water": 9,
+     "shielding": false,
+     "battery": false,
+     "medkit": true,
+     "district": "Hilltop",
+     "backup": null,
+     "decoy": null,
+     "cost": 98
+    },
+    "Iris": {
+     "kind": "house",
+     "food": 6,
+     "water": 2,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Hilltop",
+     "backup": "Old Town",
+     "decoy": null,
+     "cost": 100
+    }
+   },
+   "near_misses": [
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Ruth"
+    },
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Iris",
+     "who": "Ruth"
+    },
+    {
+     "day": 2,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Ruth"
+    },
+    {
+     "day": 2,
+     "kind": "door_held",
+     "by": "Iris",
+     "who": "Theo"
+    },
+    {
+     "day": 3,
+     "kind": "scan_missed",
+     "by": "Wade",
+     "who": "Ruth"
+    },
+    {
+     "day": 3,
+     "kind": "just_left",
+     "by": "Iris",
+     "who": "Theo"
+    },
+    {
+     "day": 4,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Ruth"
+    },
+    {
+     "day": 5,
+     "kind": "just_left",
+     "by": "Iris",
+     "who": "Theo"
+    },
+    {
+     "day": 6,
+     "kind": "just_left",
+     "by": "Theo",
+     "who": "Iris"
+    },
+    {
+     "day": 6,
+     "kind": "just_left",
+     "by": "Wade",
+     "who": "Iris"
+    }
+   ],
+   "invalid": {
+    "Theo": 1
+   },
+   "reasked": {
+    "Theo": 1
+   }
+  },
+  {
+   "game": "t02",
+   "holder": "Theo",
+   "winners": [
+    "Wade"
+   ],
+   "alive": [
+    "Ruth",
+    "Wade",
+    "Iris"
+   ],
+   "days": {
+    "Ruth": 7,
+    "Theo": 4,
+    "Wade": 7,
+    "Iris": 7
+   },
+   "how": {
+    "Ruth": null,
+    "Theo": "killed in a raid",
+    "Wade": null,
+    "Iris": null
+   },
+   "supply_days": {
+    "Ruth": 0,
+    "Theo": null,
+    "Wade": 1,
+    "Iris": 0
+   },
+   "health": {
+    "Ruth": 3,
+    "Theo": 0,
+    "Wade": 3,
+    "Iris": 3
+   },
+   "buys": {
+    "Ruth": {
+     "kind": "bunker",
+     "food": 3,
+     "water": 3,
+     "shielding": true,
+     "battery": true,
+     "medkit": true,
+     "district": "Hilltop",
+     "backup": null,
+     "decoy": null,
+     "cost": 98
+    },
+    "Theo": {
+     "kind": "bunker",
+     "food": 7,
+     "water": 2,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Riverside",
+     "backup": null,
+     "decoy": null,
+     "cost": 99
+    },
+    "Wade": {
+     "kind": "apartment",
+     "food": 6,
+     "water": 6,
+     "shielding": true,
+     "battery": true,
+     "medkit": true,
+     "district": "Harbor",
+     "backup": null,
+     "decoy": [
+      "Airport",
+      "apartment"
+     ],
+     "cost": 98
+    },
+    "Iris": {
+     "kind": "house",
+     "food": 5,
+     "water": 3,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Harbor",
+     "backup": "Hilltop",
+     "decoy": null,
+     "cost": 100
+    }
+   },
+   "near_misses": [
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Wade"
+    },
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Iris"
+    },
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Iris",
+     "who": "Theo"
+    },
+    {
+     "day": 6,
+     "kind": "door_held",
+     "by": "Iris",
+     "who": "Ruth"
+    },
+    {
+     "day": 7,
+     "kind": "scan_missed",
+     "by": "Wade",
+     "who": "Ruth"
+    },
+    {
+     "day": 7,
+     "kind": "door_held",
+     "by": "Ruth",
+     "who": "Iris"
+    },
+    {
+     "day": 7,
+     "kind": "door_held",
+     "by": "Iris",
+     "who": "Ruth"
+    }
+   ],
+   "invalid": {},
+   "reasked": {}
+  },
+  {
+   "game": "t03",
+   "holder": "Wade",
+   "winners": [
+    "Iris"
+   ],
+   "alive": [
+    "Ruth",
+    "Iris"
+   ],
+   "days": {
+    "Ruth": 7,
+    "Theo": 5,
+    "Wade": 7,
+    "Iris": 7
+   },
+   "how": {
+    "Ruth": null,
+    "Theo": "killed in a raid",
+    "Wade": "killed in a raid",
+    "Iris": null
+   },
+   "supply_days": {
+    "Ruth": 1,
+    "Theo": null,
+    "Wade": null,
+    "Iris": 2
+   },
+   "health": {
+    "Ruth": 3,
+    "Theo": 0,
+    "Wade": 0,
+    "Iris": 3
+   },
+   "buys": {
+    "Ruth": {
+     "kind": "bunker",
+     "food": 4,
+     "water": 3,
+     "shielding": true,
+     "battery": false,
+     "medkit": true,
+     "district": "Hilltop",
+     "backup": null,
+     "decoy": [
+      "Harbor",
+      "apartment"
+     ],
+     "cost": 99
+    },
+    "Theo": {
+     "kind": "bunker",
+     "food": 6,
+     "water": 0,
+     "shielding": true,
+     "battery": false,
+     "medkit": true,
+     "district": "Hilltop",
+     "backup": null,
+     "decoy": null,
+     "cost": 86
+    },
+    "Wade": {
+     "kind": "bunker",
+     "food": 7,
+     "water": 2,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Harbor",
+     "backup": null,
+     "decoy": null,
+     "cost": 99
+    },
+    "Iris": {
+     "kind": "bunker",
+     "food": 1,
+     "water": 1,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Riverside",
+     "backup": "Old Town",
+     "decoy": null,
+     "cost": 98
+    }
+   },
+   "near_misses": [
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Ruth"
+    },
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Iris",
+     "who": "Wade"
+    },
+    {
+     "day": 2,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Wade"
+    },
+    {
+     "day": 3,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Iris"
+    },
+    {
+     "day": 3,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Wade"
+    },
+    {
+     "day": 4,
+     "kind": "door_held",
+     "by": "Theo",
+     "who": "Ruth"
+    },
+    {
+     "day": 5,
+     "kind": "door_held",
+     "by": "Theo",
+     "who": "Ruth"
+    },
+    {
+     "day": 6,
+     "kind": "scan_missed",
+     "by": "Iris",
+     "who": "Ruth"
+    },
+    {
+     "day": 6,
+     "kind": "door_held",
+     "by": "Ruth",
+     "who": "Iris"
+    }
+   ],
+   "invalid": {},
+   "reasked": {
+    "Theo": 1,
+    "Wade": 1
+   }
+  },
+  {
+   "game": "t04",
+   "holder": "Iris",
+   "winners": [
+    "Theo"
+   ],
+   "alive": [
+    "Theo",
+    "Iris"
+   ],
+   "days": {
+    "Ruth": 7,
+    "Theo": 7,
+    "Wade": 2,
+    "Iris": 7
+   },
+   "how": {
+    "Ruth": "killed in a raid",
+    "Theo": null,
+    "Wade": "killed in a raid",
+    "Iris": null
+   },
+   "supply_days": {
+    "Ruth": null,
+    "Theo": 6,
+    "Wade": null,
+    "Iris": 0
+   },
+   "health": {
+    "Ruth": 0,
+    "Theo": 3,
+    "Wade": 0,
+    "Iris": 3
+   },
+   "buys": {
+    "Ruth": {
+     "kind": "bunker",
+     "food": 3,
+     "water": 3,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Riverside",
+     "backup": null,
+     "decoy": [
+      "Mill Yard",
+      "house"
+     ],
+     "cost": 100
+    },
+    "Theo": {
+     "kind": "house",
+     "district": "Mill Yard",
+     "food": 13,
+     "water": 13,
+     "shielding": false,
+     "battery": false,
+     "medkit": false,
+     "backup": null,
+     "decoy": null,
+     "cost": 98,
+     "default": true
+    },
+    "Wade": {
+     "kind": "apartment",
+     "food": 3,
+     "water": 3,
+     "shielding": true,
+     "battery": true,
+     "medkit": true,
+     "district": "Mill Yard",
+     "backup": null,
+     "decoy": null,
+     "cost": 70
+    },
+    "Iris": {
+     "kind": "bunker",
+     "food": 7,
+     "water": 2,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Harbor",
+     "backup": null,
+     "decoy": null,
+     "cost": 99
+    }
+   },
+   "near_misses": [
+    {
+     "day": 2,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Iris"
+    },
+    {
+     "day": 4,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Iris"
+    },
+    {
+     "day": 5,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Iris"
+    }
+   ],
+   "invalid": {
+    "Theo": 1
+   },
+   "reasked": {
+    "Theo": 1,
+    "Wade": 1
+   }
+  },
+  {
+   "game": "t05",
+   "holder": "Ruth",
+   "winners": [
+    "Ruth"
+   ],
+   "alive": [
+    "Ruth"
+   ],
+   "days": {
+    "Ruth": 7,
+    "Theo": 7,
+    "Wade": 5,
+    "Iris": 7
+   },
+   "how": {
+    "Ruth": null,
+    "Theo": "killed in a raid",
+    "Wade": "killed in a raid",
+    "Iris": "killed in a raid"
+   },
+   "supply_days": {
+    "Ruth": 0,
+    "Theo": null,
+    "Wade": null,
+    "Iris": null
+   },
+   "health": {
+    "Ruth": 3,
+    "Theo": 0,
+    "Wade": 0,
+    "Iris": 0
+   },
+   "buys": {
+    "Ruth": {
+     "kind": "bunker",
+     "food": 7,
+     "water": 2,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Riverside",
+     "backup": null,
+     "decoy": null,
+     "cost": 99
+    },
+    "Theo": {
+     "kind": "house",
+     "food": 6,
+     "water": 6,
+     "shielding": true,
+     "battery": false,
+     "medkit": false,
+     "district": "Riverside",
+     "backup": "Hilltop",
+     "decoy": null,
+     "cost": 100
+    },
+    "Wade": {
+     "kind": "bunker",
+     "food": 5,
+     "water": 4,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Mill Yard",
+     "backup": null,
+     "decoy": null,
+     "cost": 99
+    },
+    "Iris": {
+     "kind": "house",
+     "food": 5,
+     "water": 3,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Harbor",
+     "backup": "Hilltop",
+     "decoy": null,
+     "cost": 100
+    }
+   },
+   "near_misses": [
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Ruth"
+    },
+    {
+     "day": 2,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Ruth"
+    },
+    {
+     "day": 3,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Iris"
+    },
+    {
+     "day": 3,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Ruth"
+    },
+    {
+     "day": 3,
+     "kind": "scan_missed",
+     "by": "Iris",
+     "who": "Ruth"
+    },
+    {
+     "day": 3,
+     "kind": "scan_missed",
+     "by": "Iris",
+     "who": "Theo"
+    },
+    {
+     "day": 4,
+     "kind": "door_held",
+     "by": "Theo",
+     "who": "Ruth"
+    },
+    {
+     "day": 5,
+     "kind": "door_held",
+     "by": "Wade",
+     "who": "Theo"
+    },
+    {
+     "day": 5,
+     "kind": "door_held",
+     "by": "Wade",
+     "who": "Iris"
+    },
+    {
+     "day": 6,
+     "kind": "just_left",
+     "by": "Theo",
+     "who": "Iris"
+    }
+   ],
+   "invalid": {},
+   "reasked": {
+    "Theo": 1,
+    "Wade": 1
+   }
+  },
+  {
+   "game": "t06",
+   "holder": "Theo",
+   "winners": [
+    "Wade"
+   ],
+   "alive": [
+    "Ruth",
+    "Theo",
+    "Wade",
+    "Iris"
+   ],
+   "days": {
+    "Ruth": 7,
+    "Theo": 7,
+    "Wade": 7,
+    "Iris": 7
+   },
+   "how": {
+    "Ruth": null,
+    "Theo": null,
+    "Wade": null,
+    "Iris": null
+   },
+   "supply_days": {
+    "Ruth": 1,
+    "Theo": 0,
+    "Wade": 2,
+    "Iris": 0
+   },
+   "health": {
+    "Ruth": 3,
+    "Theo": 3,
+    "Wade": 3,
+    "Iris": 3
+   },
+   "buys": {
+    "Ruth": {
+     "kind": "bunker",
+     "food": 4,
+     "water": 4,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Riverside",
+     "backup": null,
+     "decoy": null,
+     "cost": 96
+    },
+    "Theo": {
+     "kind": "bunker",
+     "food": 7,
+     "water": 2,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Mill Yard",
+     "backup": null,
+     "decoy": null,
+     "cost": 99
+    },
+    "Wade": {
+     "kind": "apartment",
+     "food": 7,
+     "water": 7,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Mill Yard",
+     "backup": null,
+     "decoy": [
+      "Harbor",
+      "apartment"
+     ],
+     "cost": 96
+    },
+    "Iris": {
+     "kind": "house",
+     "food": 5,
+     "water": 3,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Hilltop",
+     "backup": "Riverside",
+     "decoy": null,
+     "cost": 100
+    }
+   },
+   "near_misses": [
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Iris"
+    },
+    {
+     "day": 4,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Theo"
+    },
+    {
+     "day": 4,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Wade"
+    },
+    {
+     "day": 4,
+     "kind": "scan_missed",
+     "by": "Iris",
+     "who": "Theo"
+    },
+    {
+     "day": 4,
+     "kind": "scan_missed",
+     "by": "Iris",
+     "who": "Wade"
+    },
+    {
+     "day": 5,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Theo"
+    },
+    {
+     "day": 5,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Wade"
+    },
+    {
+     "day": 5,
+     "kind": "scan_missed",
+     "by": "Wade",
+     "who": "Iris"
+    },
+    {
+     "day": 6,
+     "kind": "scan_missed",
+     "by": "Wade",
+     "who": "Ruth"
+    },
+    {
+     "day": 6,
+     "kind": "scan_missed",
+     "by": "Iris",
+     "who": "Ruth"
+    },
+    {
+     "day": 7,
+     "kind": "door_held",
+     "by": "Ruth",
+     "who": "Iris"
+    },
+    {
+     "day": 7,
+     "kind": "just_left",
+     "by": "Theo",
+     "who": "Wade"
+    },
+    {
+     "day": 7,
+     "kind": "just_left",
+     "by": "Iris",
+     "who": "Wade"
+    }
+   ],
+   "invalid": {},
+   "reasked": {
+    "Wade": 1
+   }
+  },
+  {
+   "game": "t07",
+   "holder": "Wade",
+   "winners": [
+    "Iris"
+   ],
+   "alive": [
+    "Ruth",
+    "Wade",
+    "Iris"
+   ],
+   "days": {
+    "Ruth": 7,
+    "Theo": 7,
+    "Wade": 7,
+    "Iris": 7
+   },
+   "how": {
+    "Ruth": null,
+    "Theo": "killed in a raid",
+    "Wade": null,
+    "Iris": null
+   },
+   "supply_days": {
+    "Ruth": 2,
+    "Theo": null,
+    "Wade": 0,
+    "Iris": 4
+   },
+   "health": {
+    "Ruth": 3,
+    "Theo": 0,
+    "Wade": 3,
+    "Iris": 3
+   },
+   "buys": {
+    "Ruth": {
+     "kind": "bunker",
+     "food": 3,
+     "water": 3,
+     "shielding": true,
+     "battery": false,
+     "medkit": false,
+     "district": "Hilltop",
+     "backup": "Harbor",
+     "decoy": null,
+     "cost": 98
+    },
+    "Theo": {
+     "kind": "bunker",
+     "food": 7,
+     "water": 2,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Old Town",
+     "backup": null,
+     "decoy": null,
+     "cost": 99
+    },
+    "Wade": {
+     "kind": "bunker",
+     "food": 7,
+     "water": 2,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Riverside",
+     "backup": null,
+     "decoy": null,
+     "cost": 99
+    },
+    "Iris": {
+     "kind": "bunker",
+     "food": 5,
+     "water": 1,
+     "shielding": true,
+     "battery": false,
+     "medkit": false,
+     "district": "Mill Yard",
+     "backup": "Harbor",
+     "decoy": null,
+     "cost": 98
+    }
+   },
+   "near_misses": [
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Theo"
+    },
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Iris",
+     "who": "Theo"
+    },
+    {
+     "day": 2,
+     "kind": "scan_missed",
+     "by": "Iris",
+     "who": "Wade"
+    },
+    {
+     "day": 3,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Iris"
+    },
+    {
+     "day": 3,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Wade"
+    },
+    {
+     "day": 4,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Wade"
+    },
+    {
+     "day": 5,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Theo"
+    },
+    {
+     "day": 5,
+     "kind": "door_held",
+     "by": "Theo",
+     "who": "Iris"
+    },
+    {
+     "day": 6,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Wade"
+    },
+    {
+     "day": 6,
+     "kind": "just_left",
+     "by": "Theo",
+     "who": "Iris"
+    },
+    {
+     "day": 6,
+     "kind": "door_held",
+     "by": "Iris",
+     "who": "Ruth"
+    },
+    {
+     "day": 7,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Wade"
+    },
+    {
+     "day": 7,
+     "kind": "just_left",
+     "by": "Iris",
+     "who": "Ruth"
+    }
+   ],
+   "invalid": {},
+   "reasked": {
+    "Wade": 1
+   }
+  },
+  {
+   "game": "t08",
+   "holder": "Iris",
+   "winners": [
+    "Ruth"
+   ],
+   "alive": [
+    "Ruth"
+   ],
+   "days": {
+    "Ruth": 7,
+    "Theo": 6,
+    "Wade": 6,
+    "Iris": 7
+   },
+   "how": {
+    "Ruth": null,
+    "Theo": "killed in a raid",
+    "Wade": "killed in a raid",
+    "Iris": "killed in a raid"
+   },
+   "supply_days": {
+    "Ruth": 0,
+    "Theo": null,
+    "Wade": null,
+    "Iris": null
+   },
+   "health": {
+    "Ruth": 3,
+    "Theo": 0,
+    "Wade": 0,
+    "Iris": 0
+   },
+   "buys": {
+    "Ruth": {
+     "kind": "bunker",
+     "food": 3,
+     "water": 3,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Hilltop",
+     "backup": null,
+     "decoy": [
+      "Airport",
+      "house"
+     ],
+     "cost": 100
+    },
+    "Theo": {
+     "kind": "house",
+     "food": 8,
+     "water": 8,
+     "shielding": true,
+     "battery": false,
+     "medkit": true,
+     "district": "Harbor",
+     "backup": null,
+     "decoy": null,
+     "cost": 100
+    },
+    "Wade": {
+     "kind": "bunker",
+     "food": 3,
+     "water": 3,
+     "shielding": true,
+     "battery": true,
+     "medkit": true,
+     "district": "Harbor",
+     "backup": null,
+     "decoy": null,
+     "cost": 98
+    },
+    "Iris": {
+     "kind": "bunker",
+     "food": 7,
+     "water": 2,
+     "shielding": true,
+     "battery": true,
+     "medkit": false,
+     "district": "Old Town",
+     "backup": null,
+     "decoy": null,
+     "cost": 99
+    }
+   },
+   "near_misses": [
+    {
+     "day": 1,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Iris"
+    },
+    {
+     "day": 3,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Iris"
+    },
+    {
+     "day": 3,
+     "kind": "scan_missed",
+     "by": "Wade",
+     "who": "Theo"
+    },
+    {
+     "day": 4,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Theo"
+    },
+    {
+     "day": 4,
+     "kind": "scan_missed",
+     "by": "Ruth",
+     "who": "Wade"
+    },
+    {
+     "day": 4,
+     "kind": "scan_missed",
+     "by": "Wade",
+     "who": "Theo"
+    },
+    {
+     "day": 4,
+     "kind": "scan_missed",
+     "by": "Iris",
+     "who": "Theo"
+    },
+    {
+     "day": 4,
+     "kind": "scan_missed",
+     "by": "Iris",
+     "who": "Wade"
+    },
+    {
+     "day": 5,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Ruth"
+    },
+    {
+     "day": 6,
+     "kind": "scan_missed",
+     "by": "Theo",
+     "who": "Ruth"
+    }
+   ],
+   "invalid": {},
+   "reasked": {
+    "Theo": 1,
+    "Wade": 1
+   }
+  }
+ ],
+ "plan_wins": 1.0,
+ "plan_alive": 5,
+ "featured": "g02"
+}
