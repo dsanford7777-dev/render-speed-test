@@ -480,7 +480,10 @@ const LONG: Record<string, (s: ShotDef, f: number) => St3> = {
     cam: mv(s, f, { pos: add(FIN, -6, 3.0, -16), look: add(FIN, 0, 1.0, 0), fov: 40, roll: 0.03 }, { pos: add(FIN, -4.8, 3.2, -14), look: add(FIN, 0, 1.2, 0), fov: 40, roll: -0.02 }),
     subjects: [["the tail", FIN, 4]] }),
   // With ten men still on board.: back to 1943, the ten in a row under the wing
-  tenB: R("ten", (st) => { const q = far(st, 1.15); return { ...q, people: q.people!.map((p) => ({ ...p, expr: "set" as const })) }; }), // no grin over "still on board"
+  // no grin over "still on board"; all ten in one row at the same depth with 1 m gaps (as tenclose), so nobody stands behind
+  // anybody, and the camera raised 1.4 m so every head sits below the wing, the gear legs and the prop tips
+  tenB: R("ten", (st) => { const q = far(st, 1.15);
+    return { ...q, cam: { ...q.cam, pos: add(q.cam.pos, 0, 1.4, 0), look: add(q.cam.look, 0, -0.2, 0) }, people: q.people!.map((p, i) => ({ ...p, p: Fd(4.5 - i, 0.04, 4.2), expr: "set" as const })) }; }),
   // The Army had searched for it twice.: a search plane over the sagebrush hills
   week0: R("week"),
   // Planes, climbers,: one shot holds both (never a cut per comma of a list): two climbers on the crest against the sky,
@@ -1035,7 +1038,7 @@ LONG.thumb = () => { const p: V3 = Pk(WRECK_X - 6, crestY(WRECK_X) - 4, 150);
 /** 2: the B-17 at night, lights on, flying at the dark rock ridge ("more than 100 miles off its route") */
 LONG.thumb2 = () => heldAt("offroute", 0.5);
 /** 3: the ten men lined up in front of their B-17 at sunset ("With ten men still on board.") */
-LONG.thumb3 = () => { const st = heldAt("tenB", 0.5), c = st.cam, ppl = st.people!, z = Math.min(...ppl.map((q) => q.p[2]));
+LONG.thumb3 = () => { const k = SHOTS.find((x) => x.g === "tenB")!, st = far(wide(SS.ten(k, Math.round(k.a + 0.5 * (k.b - k.a)))), 1.15), c = st.cam, ppl = st.people!, z = Math.min(...ppl.map((q) => q.p[2]));
   // one row (nobody behind anybody), the camera brought in so the faces read small
   return { ...st, people: ppl.map((q) => ({ ...q, p: [q.p[0], q.p[1], z] as V3, expr: "neutral" as const })), cam: { ...c, pos: add(L3(c.pos, c.look, 0.4), 0, 1.4, 0) } }; };
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = LONG;
