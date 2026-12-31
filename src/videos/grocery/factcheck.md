@@ -1,6 +1,6 @@
 VERIFIED
 
-Fourth independent check, Dec 31 2026: line 5, rewritten after the third check, was checked from source. The other 54 lines were read once against their rows and every row describes the current text; their sources were not all reopened. All other rows are carried over from the first three checks. "#" is the index in `SEGMENTS`, from 0. "R1" = `experiments/runs/grocery-1`, "R2" = `experiments/runs/grocery-2`, "sheet" = `experiments/cfp/grocery-mv/grocery.json`. There is no `story.ts` yet, so no on-screen labels were checked.
+Fourth independent check, Dec 31 2026: line 5, rewritten after the third check, was checked from source. The other 54 lines were read once against their rows and every row describes the current text; their sources were not all reopened. All other rows are carried over from the first three checks. "#" is the index in `SEGMENTS`, from 0. "R1" = `experiments/runs/grocery-1`, "R2" = `experiments/runs/grocery-2`, "sheet" = `experiments/cfp/grocery-mv/grocery.json`. The on-screen text was checked separately on Dec 31 2026, from the run files and the price sheet; see "On-screen text".
 
 ## Claims
 
@@ -67,4 +67,51 @@ Fourth independent check, Dec 31 2026: line 5, rewritten after the third check, 
 | 53 | Full list is in the description; save $800 | verified, on a condition | R2; USDA above | $838 against the government's plan. No description exists in the repo yet, so the list must be there at upload |
 | 54 | The city with the most votes is next | verified | n/a | A promise, not a fact |
 
+## On-screen text
+
+Recomputed from the run files. A board is listed by its title, with its rows in the note.
+
+| label | status | source | note |
+|---|---|---|---|
+| MARK | verified | sheet `family` | Father, 44 |
+| DANA | verified | sheet `family` | Mother, 43 |
+| MAYA | verified | sheet `family` | Twin, 17 |
+| LUKE | verified | sheet `family` | Twin, 17 |
+| 31 BAGS | verified | R2 try2-claude | 31 bags x 3 lb = 93 lb |
+| $80.40 | verified | R2 try2-claude | 24 gallons x $3.35 |
+| for the milk | verified | R2 try2-claude | All 24 gallons, whole month |
+| A MONTH OF FOOD | verified | USDA Thrifty plan (row 3); sheet | U.S. PLAN $1,163; OUR TARGET $500. Bar 0.43 = 500 / 1,163 |
+| 62 PRICES | verified | sheet `source`; row 5 above | PHOTOS 30, STORE ADS 27, SURVEYS 5. PHOTOS is true: all 30 have a photo, 26 of a price tag and 4 of a receipt. It must not become "price tags". Bars 0.9 and 0.17 are right |
+| EACH PERSON NEEDS | verified | grocery.py `NUTS` | CALORIES, PROTEIN, FIBER, CALCIUM, IRON. Fruit and vegetables come in the next line |
+| 3 TRIES, 1 SCORE | verified | grocery.py `result` | BEST TRY, MIDDLE TRY (highlighted), WORST TRY |
+| MARK'S CALORIES | verified | R1 try3-grok; sheet | NEEDS 2,600; GROK'S PLAN UNDER 900 (874). Bar 0.34 = 874 / 2,600 |
+| GROK, TRY 3, DRAFT 1 | verified | R1 try3-grok, round 1 | 136 PROBLEMS |
+| DINNER, GROK'S TRY 2 | verified | R1 try2-grok, round 5 | PRODUCE on days 3, 6, 9 ... 30: exactly the ten "Produce mix" nights |
+| CHATGPT, TRY 2 | verified | R1 try2-gpt | $441 (440.61). ONE GOOD TRY is a judgment; try 1 also passed, at $661 |
+| CHATGPT, TRY 1 | verified | R1 try1-gpt | OATS, 12 $82.56; YOGURT, 20 $69.80; TOMATOES, 29 $46.40; OTHER FOOD $432.56; DRIVING $30.14; TOTAL $661.46. The rows add up. No tax: the program charges none |
+| CHATGPT, TRY 3 | verified | R1 try3-gpt, rounds 1-3 | Empty calendar. Rounds 4 and 5 did have menus, as the voice says later |
+| CHATGPT'S 3 TRIES | verified | R2 summary.json | $661, $441, MISS; the middle score, $661, is highlighted |
+| DINNER, GEMINI'S TRY 1 | verified | R1 try1-gemini | ROAST on all 30 days. Short for "Roasted Chicken Leg Quarters with Mashed Potatoes and Veg"; the voice says roast chicken just before |
+| GEMINI, TRY 2 | verified | R1 try2-gemini | MILK, 18 GAL $60.30; BANANAS $41.25; CHICKEN LEGS $32.80; OTHER FOOD $301.06; DRIVING $9.56; TOTAL $444.97. The rows add up |
+| GEMINI'S 3 TRIES | verified | R2 summary.json | $434, $445, $465 (433.93, 444.97, 465.17); middle highlighted |
+| THINKING PER PLAN | verified | R1, R2 `output_tokens` | GEMINI 1x, CLAUDE ABOUT 10x: medians 5,133 and 50,868, ratio 9.9; bar 0.1. Tokens of the accepted answer, the written plan included |
+| DINNER, CLAUDE'S PLAN | verified | R2 try2-claude | BEANS on all 30 days (pinto beans and pasta) |
+| CLAUDE, TRY 2 | verified | R2 try2-claude | MILK, 24 GAL $80.40; CHEESE, 18 LB $55.53; ONIONS, 93 LB $30.69; OTHER FOOD $152.42; DRIVING $5.74; TOTAL $324.78. The rows add up |
+| CLAUDE'S 3 TRIES | verified | R2 summary.json | $331, $325, $292 (331.49, 324.78, 292.02); middle highlighted |
+| ONE MONTH | verified | R2; USDA | CLAUDE $325, GEMINI $445, U.S. PLAN $1,163. Bars 0.28 and 0.38 are right |
+| HOURS OF COOKING | verified | R1, R2 try 2 `minutes` | GEMINI 24 (24.1), CLAUDE 77.5; bar 0.31. The AIs' own estimates, as the voice says |
+| ADDED SUGAR A DAY | verified | R2 try2-claude; FDA | CLAUDE'S PLAN ABOUT 50 g, DAILY VALUE 50 g; equal bars. Per person, before the cereal, as the voice says |
+| WOULD SERVE THIS ONE | verified | R2 votes | gemini 8, gpt 2, grok 2, claude 0, of 12 dots |
+| VOTED LAST | verified | R2 votes | 11 OF 12 VOTES, for Claude's menu |
+| WITHOUT SALES | verified | R2 `without_sales` | CLAUDE $355, GEMINI $527, TARGET $500; bars 0.67 and 0.95 are right. Only known shelf sales are removed; the voice says the ad averages stay |
+| SEASON SCOREBOARD | verified | README-grocery.md; R2 | claude WIN + BONUS, gemini BONUS, gpt and grok NONE YET. The official score decides the bonus, so ChatGPT's $441 try earns none |
+| 3 LB  99¢ | verified | sheet `onions-3` | Shot `onB`. An average ad price; the voice only says it is on the price sheet |
+| $3.99 | verified | sheet `lentils`; Open Prices dump | Over the lentils in shots `tnC` and `shB`. A photographed price tag, Safeway, Aug 11 2026 |
+| $2.99 | verified | sheet `raisin-bran`; Open Prices dump | Over the raisin bran in `tnC` and `shB`. A photographed price tag, Safeway, Jul 24 2026; a sale price, regular $6.99 |
+| $0.99 | verified | sheet `onions-3` | Over the onions, now only in shot `on` ("went down the price sheet"). An average ad price, so not for a shot about photographed prices |
+| $3.35 | verified | sheet `milk` | Over the milk, now only in shot `on`. An average ad price, same limit |
+| SALE | verified | sheet `raisin-bran`, `ww-pasta` | Shot `sl`, between raisin bran ($2.99, regular $6.99) and wheat pasta ($1.67, regular $1.99); both are shelf sale prices |
+
 ## Fixes
+
+None open. Fixed in `story.ts` and rechecked Dec 31 2026: the price tags in `tnC` and `shB` (were ad averages), the three receipts (rows did not add up to the total), the title over 136 problems (did not say which try), and the cheese under SALE (no known sale).
