@@ -299,5 +299,12 @@
     "release": "Hideout-20261231-1115",
     "publishAt": "2027-01-06T18:00:00Z",
     "comment": "Which AI would you trust to keep you alive for a week? And would you hide the whole time or go looking for the others?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "WMjYijxoBVE",
+    "release": "Ambulance-20261231-0905",
+    "publishAt": "2027-01-20T18:00:00Z",
+    "comment": "Which city should the four AIs plan next? Leave your city and state. The most requested one with public 911 records gets the next test."
   }
 ]
