@@ -101,6 +101,7 @@ import { FiestaGrok, FIESTAGROK_FRAMES } from "./videos/fiestagrok/FiestaGrok";
 import { FiestaGem, FIESTAGEM_FRAMES } from "./videos/fiestagem/FiestaGem";
 import { Ideology, IDEOLOGY_FRAMES } from "./videos/ideology/Ideology";
 import { IdeologyLooks, SHEET_FRAMES } from "./videos/ideology/Sheet";
+import { House, HOUSE_FRAMES } from "./videos/house/House";
 import { EndCrime, END_CRIME_FRAMES } from "./videos/endcrime/EndCrime";
 import { EndCrimeLooks, EC_SHEET_FRAMES } from "./videos/endcrime/Sheet";
 import { Hideout, HIDEOUT_FRAMES } from "./videos/hideout/Hideout";
@@ -297,6 +298,7 @@ const FiestaGemPadded = padded(FiestaGem);
 const BracketLongPadded = padded(BracketLong);
 const IdeologyLooksPadded = padded(IdeologyLooks);
 const IdeologyPadded = padded(Ideology);
+const HousePadded = padded(House);
 const EndCrimePadded = padded(EndCrime);
 const EndCrimeLooksPadded = padded(EndCrimeLooks);
 const HideoutPadded = padded(Hideout);
@@ -584,6 +586,8 @@ export const Root: React.FC = () => (<>
   <Composition id="Ideology" component={Ideology} durationInFrames={IDEOLOGY_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="IdeologyPadded" component={IdeologyPadded} durationInFrames={IDEOLOGY_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="IdeologyLooksPadded" component={IdeologyLooksPadded} durationInFrames={SHEET_FRAMES + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="House" component={House} durationInFrames={HOUSE_FRAMES} fps={30} width={1920} height={1080} />
+  <Composition id="HousePadded" component={HousePadded} durationInFrames={HOUSE_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="EndCrime" component={EndCrime} durationInFrames={END_CRIME_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="EndCrimePadded" component={EndCrimePadded} durationInFrames={END_CRIME_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="EndCrimeLooksPadded" component={EndCrimeLooksPadded} durationInFrames={EC_SHEET_FRAMES + PAD} fps={30} width={1920} height={1080} />
