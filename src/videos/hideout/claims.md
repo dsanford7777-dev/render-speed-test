@@ -20,7 +20,7 @@ Check every number and quote: `python3 src/videos/hideout/check_claims.py`.
 | 11 | Now remember. You're going to see everything. They see almost nothing. | prompt-rules.txt WHAT YOU KNOW |
 | 12 | This is game 2. Claude spends every credit. A bunker in Old Town. Shielding. A battery. 3 days of food. And a decoy across town, in an apartment in Harbor. | g02 setup Ruth: 100 credits |
 | 13 | GPT tries to spend 101. Rejected. So it buys a bunker in Hilltop, with shielding, a medkit, 6 days of food, and no water at all. | g02 bad_reply 101; setup Theo food 6 water 0 |
-| 14 | Grok saves money on the walls. It takes an apartment in Mill Yard, with no protection, and packs 10 days of food. For a 7 day game. | g02 setup Wade: apartment, food 10, water 10 |
+| 14 | Grok saves money on the walls. It takes an apartment in Mill Yard, where nothing stops a raid. Then it gives Wade shielding, a medkit, and 10 days of food. For a 7 day game. | g02 setup Wade: apartment, food 10, water 10 |
 | 15 | And Gemini buys 2 homes. A house in Harbor for now. And a backup house in Hilltop, for later. That's the same district where GPT is hiding Theo. Gemini has no idea. | g02 setup Iris; Theo Hilltop bunker |
 | 16 | Day 1. Grok's drones sweep Harbor, and they find somebody in the apartment. It's Claude's decoy. Iris is in the same district, in the house. The drones miss her. | g02 day 1 scan by Wade: missed Iris, decoy Ruth |
 | 17 | Gemini's drones sweep Hilltop, to check on that backup house. Theo is right there, in the bunker. The scan comes back empty. | g02 day 1 scan by Iris: missed Theo; why: check our backup district |
@@ -63,9 +63,9 @@ Check every number and quote: `python3 src/videos/hideout/check_claims.py`.
 | 54 | Gemini's drones had seen something there the day before. One raid. Theo is dead. | t02 day 3 scan by Iris decoys Wade; day 4 raid by Iris hit Theo |
 | 55 | So here's the score. In the tournament, humans made it to the end about 4 times out of 10. With the plan, it was 5 out of 8. | 12 games: 19 of 48 alive = 40%; tests plan_alive 5 of 8 |
 | 56 | But the plan only won once. Because a tie goes to whoever has supplies left. And everyone who survived on this plan finished with 0 days of food. | plan_wins 1 of 8; surviving holders' supply_days all 0 |
-| 57 | So the plan they settled on was good at staying alive, and bad at winning. Maybe that's how it should be. | plan_alive 5, plan_wins 1 |
+| 57 | And in those same 8 games, the humans without the plan made it 13 times out of 24. So the plan may have helped with staying alive. A little. It didn't help with winning. | tests: 13 of 24 others alive; plan 5 of 8, 1 win |
 | 58 | Now, 12 games and 8 tests are a story. They don't prove that one AI is better than another. And this is a plan for our game, not for a real disaster. | README-hideout.md: what the video may not claim |
 | 59 | But there's one more thing. Before any of this, we tested the rules with simple computer players. When nobody attacked anybody, all 4 humans lived. Every time. | hideout.py --calibrate: nobody attacks, 100% all four alive |
-| 60 | In the tournament, that never happened. Not in one game out of 12. | 12 games: most alive is 3 |
-| 61 | So. Claude, who hides. GPT, who can't stick to a budget. Grok, who wrote the plan, and forgot what it bought. Or Gemini, who wins by hunting everybody else. Which one gets your life? | tables above; g07 |
+| 60 | In the tournament, that never happened. Not in one game out of 12. In the 8 test games, it happened once. | 12 games: most alive is 3; t06 all four alive |
+| 61 | So. Claude, who buys the bunker every time. GPT, who can't stick to a budget. Grok, who wrote the plan, and forgot what it bought. Or Gemini, who hunts more than anybody. Which one gets your life? | tables above; g07 |
 | 62 | Next, the playoff gets 24 teams. Same 4 AIs. | longform-24team, Fri Jan 8 |

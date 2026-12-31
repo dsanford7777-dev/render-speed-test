@@ -65,4 +65,6 @@ ok("t05", ([e["survival"] for e in ev("t05", "locked", who="Ruth")], [e["who"] f
 ok("t02", (ev("t02", "taken")[0]["district"], buy("t02", "Theo")[1], ev("t02", "moved", 4, who="Theo")[0]["to"], ev("t02", "setup", who="Wade")[0]["buy"]["decoy"], s("t02", 3, "Iris")[0], s("t02", 3, "Iris")[3], [(e["by"], e["who"]) for e in ev("t02", "raid", 4)]), ("Riverside", "Riverside", ["Airport", "apartment"], ["Airport", "apartment"], "Airport", ["Wade"], [("Iris", ["Theo"])]))
 ok("alive 12 games", (sum(len(g["alive"]) for g in G), round(100 * sum(len(g["alive"]) for g in G) / 48)), (19, 40))
 ok("plan", (sum(g["holder"] in g["alive"] for g in T), sum((g["holder"] in g["winners"]) / len(g["winners"]) for g in T), {g["supply_days"][g["holder"]] for g in T if g["holder"] in g["alive"]}), (5, 1.0, {0}))
+ok("others in tests", (sum(len([p for p in g["alive"] if p != g["holder"]]) for g in T), [g["game"] for g in T if len(g["alive"]) == 4]), (13, ["t06"]))
+ok("Ruth always a bunker", {g["buys"]["Ruth"]["kind"] for g in G + T}, {"bunker"})
 print(f"{n - bad} of {n} checks right"); raise SystemExit(bool(bad))
