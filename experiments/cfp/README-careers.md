@@ -36,3 +36,11 @@ Bad-luck version: training one year longer, the first full-time job six months l
   - AI, 10: 10 minus one point for every 10% of the tasks the four AIs say could be automated. This is the AIs' opinion, and the video says so.
 - Tie: the higher bad-luck family total wins.
 - Also shown, not scored: the bad-luck scoreboard, the twins' votes, each AI's money guess, when one path catches another (followed to Year 30), and the same plans if the parents earned $70,000.
+
+## Lookup decisions (Dec 31 2026, written before part 2 and before any ten-year total was worked out for the picks)
+Every number and its source is in `careers-okc-final/make_options.py`. Three of try 1's picks cannot be done as written: Claude's IBEW Local 584 (a Tulsa local) and Grok's two Tulsa Tech programs (about 115 miles away, while the plan says living at home). The AIs are told, and may switch.
+- College price: each school's own published average tuition and fees plus books. Engineering courses can cost more, and a laptop is not counted.
+- We assume Maya applied before the fall scholarship deadlines. Awards counted: $3,000 a year at the University of Oklahoma, $2,000 at Oklahoma State.
+- Apprentice pay: the Oklahoma City electricians' brochure of September 2023, six steps spread evenly over five years, 2,080 hours a year. It is older than the other numbers, so it is likely low.
+- O*NET lists related jobs alphabetically, so "the first five" is partly luck. We keep the rule, and also work out the score with all ten to see whether the winner changes.
+- Task lists are from O*NET 29.3, the newest full copy we could open.
