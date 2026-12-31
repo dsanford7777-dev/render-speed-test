@@ -42,7 +42,7 @@ const kitchen = (): SetG => { const G = new THREE.Group(), b = new Batch(); floo
   b.add(B(3.1, 0, 21.1, 5.7, 1.36, 23), wh); b.add(B(3.35, 0.3, 21.05, 5.45, 0.95, 21.1), dk); b.add(B(3.35, 1.05, 21.0, 5.45, 1.11, 21.1), kn); for (const x of [3.8, 5.0]) { b.add(cyl(0.3, 0.3, 0.36, x, 1.36, 21.9), x < 4 ? M("gsPotR", "#c8322a") : M("gsPotS", "#aab2bd")); b.add(cyl(0.32, 0.32, 0.04, x, 1.72, 21.9), dk); }
   b.add(B(8.0, 0, 21.0, 10.4, 4.6, 23), wh); b.add(B(7.98, 3.0, 20.97, 10.42, 3.06, 21.0), dk); for (const [a, c] of [[1.6, 2.8], [3.3, 4.2]]) b.add(B(8.25, a, 20.86, 8.35, c, 20.97), dk); for (const [x, y, c] of [[9.4, 2.2, "#ffd23a"], [9.7, 3.7, "#7fc0e0"], [9.0, 3.9, "#f0a0a8"]] as [number, number, string][]) b.add(B(x - 0.2, y - 0.2, 20.94, x + 0.2, y + 0.2, 20.98), M("gsMag" + c, c));
   b.add(cyl(0.03, 0.03, 4, 0, 6.2, 19), dk); b.add(cyl(0.2, 0.9, 0.6, 0, 5.7, 19, 24), M("gsShade", "#c8493a")); b.build(G, true);
-  put(G, "onionbag", -3.6, 1.34, 22, 1.5); put(G, "flour", -5.2, 1.34, 22.2, 1.5, 0.1); put(G, "rice", -6, 1.34, 22.1, 1.5, -0.1); put(G, "apples", -2.5, 1.34, 21.9, 1.6); return { group: G }; };
+   put(G, "flour", -5.2, 1.34, 22.2, 1.5, 0.1); put(G, "rice", -6, 1.34, 22.1, 1.5, -0.1);  return { group: G }; };
 
 const LAB: [string, string, string][] = [["OATS", "#c8492a", "#7a2418"], ["RICE", "#3f6fb8", "#23457c"], ["PASTA", "#e0b33a", "#a86a1a"], ["BEANS", "#7a4426", "#4a2614"], ["CEREAL", "#5a3f9a", "#3a2670"], ["SOUP", "#c8262a", "#7a1418"], ["CRACKERS", "#e07a2a", "#9a4a14"], ["FLOUR", "#4f8f8a", "#2f5f5a"], ["TOMATO", "#b8322a", "#4f7a34"], ["SUGAR", "#d2568a", "#8a2a54"]];
 /** one shelf of packages: boxes with a round mark, tins, jars with lids and bags, two to four of a kind side by side */
