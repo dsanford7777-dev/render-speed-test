@@ -198,4 +198,4 @@
 | 194 | enK | 17546-17629 | 9:44.9-9:47.7 | moves | Grok, who wrote the plan, and forgot what it bought. |
 | 195 | enG | 17630-17715 | 9:47.7-9:50.5 | moves | Or Gemini, who hunts more than anybody. |
 | 196 | enW | 17716-17772 | 9:50.5-9:52.4 | moves | Which one gets your life? |
-| 197 | nx | 17773-17885 | 9:52.4-9:56.2 | moves | Next, the playoff gets 24 teams. Same 4 AIs. |
+| 197 | nx | 17773-17922 | 9:52.4-9:57.4 | moves | Next, the playoff gets 24 teams. Same 4 AIs. |
