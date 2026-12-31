@@ -84,11 +84,19 @@ const OUT: Record<string, Who> = {
   // today: two children with backpacks drawn as plain coats
   now1: who(KID("#3a6ab0", { pants: "#2a3a5a", hair: "#2a1e18", skin: "#b07c54" }), 741, "now1"),
   now2: who(KID("#e05a4a", { dress: "#6a4a9a", hair: "#3a2a20", skin: "#f0c8a0" }), 742, "now2"),
+  // a body builder at the works, about 1930: blue overalls and a cap
+  builder: who({ jacket: "#4a6a8a", pants: "#4a6a8a", boots: "#3a2a20", hat: "cap", cap: "#3a4a5a", buttons: "#4a6a8a", skin: "#eec6a2", hair: "#3a2a20", shirt: "#d8c8a0", braces: "#2a3a5a" }, 723, "builder"),
   // the homesteader's wife at the sod house (Cyr's mother, 1900): a long dress, hair up
   ma: who({ jacket: "#6a5a7a", pants: "#6a5a7a", boots: "#3a2a20", hat: "hair", hair: "#5a3a24", buttons: "#6a5a7a", skin: "#f0d2b0", dress: "#6a5a7a" }, 722, "ma"),
   man: who(SUIT("#5a5a5a"), 799, "man"),
   // a second state official (today): green suit, glasses
   insp: who(SUIT("#3a5a4a", { hair: "#2a1e18", skin: "#b07c54", glasses: true, tie: "#7a2a24" }), 798, "insp"),
+  // the Blue Bird executive (years later): a navy suit, a pale blue shirt, a school-bus-yellow tie, grey hair
+  exec: who(SUIT("#1f3466", { hair: "#8e8a86", shirt: "#d8e6f4", tie: "#f2b21c" }), 751, "exec"),
+  // a Minnesota state official (the golden orange years): a blue-grey suit and a grey fedora
+  mnoff: who(SUIT("#4a5a6a", { hat: "fedora", cap: "#5a5a60", hair: "#5a3a24", tie: "#e8781c" }), 752, "mnoff"),
+  // a member of Congress, 1974: a tan suit, a wide red tie, dark hair
+  rep: who(SUIT("#8a7048", { hair: "#2a1e18", tie: "#b02a22", skin: "#e8c4a0" }), 753, "rep"),
 };
 // nobody carries the "nervous" sweat drop; brows sit under every cap
 for (const w of Object.values(OUT)) { w.o.noDrop = true; if (w.o.hat === "cap" || w.o.hat === "visor") w.o.browLow = true; }
@@ -172,7 +180,8 @@ export class BsWorld {
     this.cards = { paper: new CardPool(R, sheetTex(), 6, 0.24, 0.3, NOINK), form: new CardPool(R, formTex(), 3, 0.3, 0.38, NOINK), strip: new CardPool(R, stripCardTex(), 2, 0.12, 0.5, NOINK), bill: new CardPool(R, billTex(), 1, 0.3, 0.38, NOINK), tape: new CardPool(R, tapeTex(), 1, 1, 0.07, NOINK),
       sw0: new CardPool(R, swatchTex(0), 1, 0.3, 0.4, NOINK), sw1: new CardPool(R, swatchTex(1), 1, 0.3, 0.4, NOINK), sw2: new CardPool(R, swatchTex(2), 1, 0.3, 0.4, NOINK),
       // two board pages held up on a sheet, and the officials' two books
-      pgEach: new CardPool(R, boardTex("each"), 1, 0.62, 0.42, NOINK), pgStds: new CardPool(R, boardTex("standards"), 1, 0.62, 0.42, NOINK), rules: new CardPool(R, rulesTex(), 2, 0.3, 0.4, NOINK) };
+      pgEach: new CardPool(R, boardTex("each"), 1, 0.62, 0.42, NOINK), pgStds: new CardPool(R, boardTex("standards"), 1, 0.62, 0.42, NOINK), pgLaw: new CardPool(R, boardTex("law"), 1, 0.62, 0.42, NOINK),
+      pgChrome: new CardPool(R, boardTex("chrome"), 1, 0.62, 0.42, NOINK), pgMinn: new CardPool(R, boardTex("minn"), 1, 0.62, 0.42, NOINK), pg1974: new CardPool(R, boardTex("y1974"), 1, 0.62, 0.42, NOINK), rules: new CardPool(R, rulesTex(), 2, 0.3, 0.4, NOINK) };
     this.bulb = makeBulb(); this.bulb.visible = false; R.add(this.bulb);
     const puffT = puffTex();
     for (let i = 0; i < 60; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffT, transparent: true, depthWrite: false, fog: false })); s.visible = false; s.layers.set(AFTERINK); R.add(s); this.puffs.push(s); }
@@ -215,7 +224,7 @@ export class BsWorld {
       Rm.ring.visible = !!st.ring;
       const pg = Rm.pages[st.page ?? "states"]; if (Rm.map.map !== pg) { Rm.map.map = pg; Rm.map.needsUpdate = true; } }
     // ---------------- vehicles ----------------
-    this.buses.forEach((b, i) => { const q = st.buses?.find((x) => x.k === i); b.g.visible = !!q; if (!q) return; b.g.position.set(...q.p); b.g.rotation.set(0, q.yaw, 0); b.paint(q.paint); });
+    this.buses.forEach((b, i) => { const q = st.buses?.find((x) => x.k === i); b.g.visible = !!q; if (!q) return; b.g.position.set(...q.p); b.g.rotation.set(0, q.yaw, 0); b.paint(q.paint); b.openDoor.visible = !!q.door; });
     this.modern.forEach((b, i) => { const q = st.modern?.find((x) => x.k === i); b.g.visible = !!q; if (!q) return; b.g.position.set(...q.p); b.g.rotation.set(0, q.yaw, 0); b.paint(q.paint ?? "yellow"); b.gear(!!q.flash, q.arm ?? 0, q.cross ?? 0); });
     this.cabin.g.visible = !!st.cabin; if (st.cabin) this.cabin.g.position.set(...st.cabin);
     this.hackcab.g.visible = !!st.hackcab; if (st.hackcab) this.hackcab.g.position.set(...st.hackcab);

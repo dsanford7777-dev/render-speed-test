@@ -93,11 +93,11 @@ export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?
 /** a horse at p (its hooves on the ground), heading yaw (0: toward +x); gait and stride phase; an optional rider */
 export type HorseSt = { k: number; p: V3; yaw: number; gait: Gait; phase: number; head?: number; rider?: { who: string; expr: Expr; pose?: number } };
 export type Puff = { p: V3; s: number; c: [number, number, number]; a: number; add?: boolean };
-export type CardKind = "paper" | "form" | "strip" | "bill" | "tape" | "sw0" | "sw1" | "sw2" | "pgEach" | "pgStds" | "rules";
+export type CardKind = "paper" | "form" | "strip" | "bill" | "tape" | "sw0" | "sw1" | "sw2" | "pgEach" | "pgStds" | "pgLaw" | "pgChrome" | "pgMinn" | "pg1974" | "rules";
 /** w: stretches the card sideways only (the measuring tape's length in metres) */
 export type Card = { kind: CardKind; p: V3; spin: number; s: number; flat?: boolean; w?: number };
 /** a 1930s bus (k: which of the four), its paint; today's buses (k: which of the depot's, the last one is the stop's) */
-export type BusSt = { k: number; p: V3; yaw: number; paint: Paint };
+export type BusSt = { k: number; p: V3; yaw: number; paint: Paint; door?: boolean };
 /** today's buses: paint (default yellow), the red lamps flashing, the stop arm and the crossing arm swung out (0..1) */
 export type VehSt = { k: number; p: V3; yaw: number; paint?: Paint; flash?: boolean; arm?: number; cross?: number };
 export type St3 = {
@@ -225,6 +225,10 @@ const swing = (f: number, f0: number, n = 16) => smooth((f - f0) / n);
 const BENCH_Y = 1.0;
 /** exhaust from an engine at p */
 const exhaust = (p: V3, tt: number, n = 5): Puff[] => Array.from({ length: n }, (_, i) => { const u = (tt * 1.6 + i / n) % 1; return { p: add(p, 0.8 * u, 0.3 + 0.9 * u, 0.2 * Math.sin(i * 2.1)), s: 0.25 + 0.9 * u, c: [0.7, 0.7, 0.72] as [number, number, number], a: 0.45 * (1 - u) }; });
+/** a standing person (facing the camera, -z) holds a board page in front of him in both hands: the page centred at 0.91 m
+ *  (its top under the chin), a hand gripping each side edge just outside it (the page is drawn over anything behind it) */
+const holdPg = (p: V3, kind: CardKind, s = 1.2): { card: Card; hands: V3[] } => { const c = add(p, 0, 0.91, -0.26), hx = 0.31 * s + 0.03;
+  return { card: { kind, p: c, spin: 0, s }, hands: [add(c, hx, -0.1, -0.02), add(c, -hx, -0.1, -0.02)] }; };
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ================= cold open =================
@@ -233,8 +237,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     cam: kick(mv(s, f, { pos: Rm(0.5, 1.62, 0.0), look: Rm(0.1, 1.5, 3.9), fov: 34, roll: -0.03 }, { pos: Rm(0.2, 1.6, 0.9), look: Rm(0.05, 1.5, 3.9), fov: 34, roll: 0.02 }), f, W(0, "50"), 0.7),
     subjects: [["the wall", SP(12), 0.1]] }),
   // Lemon yellow at one end.: along the top row at the lemon end (screen left)
-  lemon: (s, f) => ({ light: "strips", dof: 0.3, focus: SP(1), key: KEYL,
-    cam: mv(s, f, { pos: Rm(2.6, 1.75, 2.2), look: Rm(2.0, 1.62, 3.96), fov: 30, roll: 0.04 }, { pos: Rm(2.2, 1.7, 2.4), look: Rm(1.55, 1.6, 3.96), fov: 30, roll: -0.02 }), subjects: [["the lemon strips", SP(1), 0.05]] }),
+  // (Cyr at that end, his hand on the lemon strip, so the cold open is not three empty shots)
+  lemon: (s, f) => { const c = Rm(2.52, 0, 3.55), hand = add(SP(0), 0.02, -0.25, -0.03);
+    return { light: "strips", dof: 0.3, focus: SP(1), key: KEYL, people: [P("cyr", c, "smile", 0, { hw: [hand] })],
+      cam: mv(s, f, { pos: Rm(1.45, 1.65, 0.5), look: Rm(1.95, 1.58, 3.9), fov: 30, roll: 0.04 }, { pos: Rm(1.6, 1.65, 0.9), look: Rm(1.95, 1.58, 3.9), fov: 30, roll: -0.02 }),
+      subjects: [["the lemon strips", SP(1), 0.05], ["Cyr", head(c), 0.25]] }; },
   // Deep orange-red at the other.: the red end (screen right)
   redend: (s, f) => ({ light: "strips", dof: 0.3, focus: SP(48), key: KEYL,
     cam: mv(s, f, { pos: Rm(-1.3, 1.45, 2.1), look: Rm(-1.7, 1.45, 3.96), fov: 30, roll: -0.04 }, { pos: Rm(-1.75, 1.4, 2.35), look: Rm(-2.15, 1.42, 3.96), fov: 30, roll: 0.02 }), subjects: [["the red strips", SP(48), 0.05]] }),
@@ -256,16 +263,23 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "road", dof: 0, focus: Rd(bx + 2, 1.9, RZ), shadowR: 50, buses: [bus(0, bx, "yellow")],
       cam: { pos: Rd(bx + 13, 1.0, 0.8), look: Rd(bx + 1.5, 1.9, RZ), fov: 30, roll: 0.03 - 0.04 * smooth(tt / 2) }, subjects: [["the bus", Rd(bx + 2.45, 2.2, RZ - 1.2), 0.3]] }; },
   // You know which one they picked.: the black frame goes round the picked strip
-  picked: (s, f) => { const x = stripAt(PICK)[0];
-    return { light: "strips", dof: 0.3, focus: SP(PICK), key: KEYL, ring: f >= s.a + 8,
-      cam: kick(mv(s, f, { pos: Rm(x + 0.5, 1.95, 1.6), look: SP(PICK), fov: 30, roll: -0.03 }, { pos: Rm(x + 0.35, 1.92, 2.2), look: SP(PICK), fov: 30, roll: 0.02 }), f, s.a + 8, 0.9),
-      subjects: [["the picked strip", SP(PICK), 0.05]] }; },
+  picked: (s, f) => { const x = stripAt(PICK)[0], c = Rm(x - 0.5, 0, 3.55), hand = add(SP(PICK), -0.11, -0.28, -0.03);
+    return { light: "strips", dof: 0.3, focus: SP(PICK), key: KEYL, ring: f >= s.a + 8, people: [P("off2", c, "smile", 1, { hw: [hand] })],
+      cam: kick(mv(s, f, { pos: Rm(x + 0.7, 1.75, 0.5), look: Rm(x - 0.2, 1.62, 3.9), fov: 30, roll: -0.03 }, { pos: Rm(x + 0.55, 1.75, 0.95), look: Rm(x - 0.2, 1.62, 3.9), fov: 30, roll: 0.02 }), f, s.a + 8, 0.9),
+      subjects: [["the picked strip", SP(PICK), 0.05], ["the official", head(c), 0.25]] }; },
   // But here's the strange part. Almost 90 years later...: today's bus on the same road
-  strange: (s, f) => { const tt = t(f - s.a), bx = -20 + 6 * tt;
-    return { light: "today", dof: 0, focus: Rd(bx + 1.5, 1.8, RZ), shadowR: 50, modern: [{ k: STOPBUS, p: gR(bx, RZ), yaw: 0 }],
-      cam: { pos: Rd(bx + 9.5, 1.3, -2.4), look: Rd(bx + 0.4, 2.0, RZ), fov: 32, roll: -0.03 + 0.05 * smooth(tt / 2) }, subjects: [["the bus", Rd(bx + 1.0, 2.2, RZ - 1.2), 0.3]] }; },
+  // (today's bus at the school stop, two of today's children climbing aboard)
+  strange: (s, f) => { const DX = SB - 1.56, n1 = gR(DX + 0.25, DOOR_Z - 0.42);
+    return { light: "today", dof: 0.2, focus: add(n1, 0, 1, 0), shadowR: 40, modern: [{ k: STOPBUS, p: gR(SB, RZ), yaw: PI }],
+      people: [P("now2", n1, "smile", 0, { hw: [Rd(DX, 1.0, DOOR_Z - 0.03)] }), P("now1", gR(DX + 1.35, DOOR_Z - 0.8), "smile", -1)],
+      cam: mv(s, f, { pos: Rd(DX - 1.4, 1.35, -2.6), look: Rd(DX + 0.2, 1.1, DOOR_Z + 0.4), fov: 30, roll: -0.03 }, { pos: Rd(DX - 1.0, 1.4, -1.7), look: Rd(DX + 0.2, 1.05, DOOR_Z + 0.4), fov: 30, roll: 0.02 }),
+      subjects: [["the bus", Rd(SB, 2.2, DOOR_Z), 0.3], ["the children", head(n1, 1.0), 0.2]] }; },
   // ...no federal law that says a school bus has to be yellow.: the board: REQUIRED struck through
-  nolaw0: bshot("law", bpx(650, 430), 3.0, 0.5),
+  // (a state official of today holding the rule, beside today's bus)
+  nolaw0: (s, f) => { const m = add(LOT, 2.2, 0, -6.4), hand = add(m, -0.62, 1.08, -0.2), card: Card = { kind: "pgLaw", p: add(hand, -0.14, 0.27, -0.03), spin: -0.03, s: 1.45 };
+    return { light: "today", dof: 0.3, focus: head(m), shadowR: 40, modern: [lotBus()], cards: [card], people: [P("insp", m, "smile", 0, { hw: [hand] })],
+      cam: mv(s, f, { pos: add(m, -0.1, 1.55, -4.3), look: add(m, -0.5, 1.3, 0), fov: 30, roll: 0.03 }, { pos: add(m, -0.3, 1.55, -3.7), look: add(m, -0.5, 1.3, 0), fov: 30, roll: -0.02 }),
+      subjects: [["the official", head(m), 0.25], ["the rule", card.p, 0.3]] }; },
   // So how did one color end up on about half a million buses?: the depot, the camera rising over the rows
   depot0: (s, f) => { const u = smooth((f - s.a) / (s.b - s.a));
     return { light: "today", dof: 0, focus: Rd(DEPOT.x, 1.5, DEPOT.z + 10), shadowR: 70, modern: DEPOT_ALL(),
@@ -352,18 +366,21 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: kick(mv(s, f, { pos: Rd(-1.2, 1.6, -3.0), look: Rd(2.8, 1.9, 8), fov: 32, roll: -0.03 }, { pos: Rd(-0.7, 1.62, -2.4), look: Rd(2.8, 1.9, 8), fov: 32, roll: 0.02 }), f, W(10, "blue"), 0.8),
       subjects: [["Luce", head(d), 0.25], ["the sign", Rd(3.4, 3.05, 9.6), 1.4]] }; },
   // Around 1930, builders like Wayne began making buses all of steel.: round a parked bus, close on its steel side
-  steel: (s, f) => ({ light: "road", dof: 0.2, focus: Rd(-1.5, 1.8, RZ - 1.2), shadowR: 30, buses: [bus(0, -1.5, "green")],
-    cam: orbit(s, f, Rd(-1.0, 1.7, RZ), [-38, -12], [7.4, 6.6], [0.2, 0.5], 32, [0.04, -0.03]), subjects: [["the bus", Rd(-1.5, 2.0, RZ - 1.2), 0.3]] }),
+  steel: (s, f) => { const b = gR(-2.3, RZ - 1.6);
+    return { light: "road", dof: 0.2, focus: head(b), shadowR: 30, buses: [bus(0, -1.5, "green")], people: [P("builder", b, "smile", 0, { hw: [Rd(-2.85, 1.2, RZ - 1.24)] })],
+      cam: orbit(s, f, Rd(-1.0, 1.6, RZ), [-34, -12], [7.4, 6.8], [0.2, 0.4], 32, [0.04, -0.03]), subjects: [["the bus", Rd(-0.5, 2.0, RZ - 1.2), 0.3], ["the builder", head(b), 0.25]] }; },
   // But every district bought whatever it liked.: four buses nose to camera, four colours
   nocolor: (s, f) => { const P4: Paint[] = ["purple", "green", "red", "white"], b = P4.map((p, k) => ({ k, p: gR(12 + k * 2.9, 20), yaw: PI / 2, paint: p }));
     return { light: "road", dof: 0, focus: Rd(16, 1.8, 16), shadowR: 40, buses: b,
       cam: kick(mv(s, f, { pos: Rd(20.5, 1.3, 5.0), look: Rd(16.3, 1.6, 16.5), fov: 32, roll: -0.04 }, { pos: Rd(19.8, 1.4, 6.0), look: Rd(16.3, 1.6, 16.5), fov: 32, roll: 0.03 }), f, W(12, "whatever"), 0.6),
       subjects: [["the buses", Rd(16.3, 2.0, 15.9), 0.3]] }; },
   // In Wyoming, some children rode to school in covered wagons with engines.: a truck under a canvas cover on hoops
-  wyoming: (s, f) => { const tt = t(f - s.a), tx = -5 + 3.4 * tt;
-    return { light: "road", dof: 0, focus: Rd(tx, 1.8, RZ), shadowR: 40, truck: { p: gR(tx, RZ), yaw: 0, body: "covered" }, puffs: exhaust(Rd(tx - 3.0, 0.5, RZ - 0.6), tt, 4),
-      cam: { pos: Rd(tx + 6.5, 1.5, -1.8), look: Rd(tx - 0.3, 1.8, RZ), fov: 32, roll: 0.03 - 0.05 * smooth(tt / 2.5) },
-      subjects: [["the covered truck", Rd(tx - 1.2, 2.2, RZ - 1.1), 0.3]] }; },
+  wyoming: (s, f) => { const tt = t(f - s.a), tx = 4 - 1.6 * tt;
+    const kid = (who: string, z: number, k: number): Person3 => P(who, Rd(tx + 2.72, 1.42 + 0.012 * Math.sin(tt * 9 + k * 1.7), RZ + z), "smile", 0, { mode: "sit", seated: true, air: true });
+    return { light: "road", dof: 0, focus: Rd(tx + 2, 1.9, RZ), shadowR: 40, truck: { p: gR(tx, RZ), yaw: PI, body: "covered" }, people: [kid("k1", -0.55, 0), kid("k2", 0.02, 1), kid("k3", 0.58, 2)],
+      puffs: exhaust(Rd(tx + 3.0, 0.5, RZ + 0.6), tt, 4),
+      cam: mv(s, f, { pos: Rd(tx + 8.6, 2.3, RZ - 3.6), look: Rd(tx + 1.0, 1.75, RZ), fov: 32, roll: 0.02 }, { pos: Rd(tx + 8.0, 2.25, RZ - 3.3), look: Rd(tx + 1.0, 1.75, RZ), fov: 32, roll: -0.02 }),
+      subjects: [["the covered truck", Rd(tx + 1.0, 2.5, RZ - 1.05), 0.4], ["the children", Rd(tx + 2.72, 2.2, RZ), 0.3]] }; },
   // One New York town ran purple buses.: a purple bus at the school stop, children at its door
   purple: (s, f) => { const k1 = gR(DOOR_X + 0.3, DOOR_Z - 0.42);
     return { light: "road", dof: 0.3, focus: add(k1, 0, 1, 0), buses: [bus(0, SB, "purple", PI)],
@@ -383,18 +400,20 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     cam: mv(s, f, { pos: Rd(17.5, 1.5, 3.0), look: Rd(14.5, 1.5, 16), fov: 32, roll: 0.03 }, { pos: Rd(16.6, 1.6, 4.2), look: Rd(14.5, 1.5, 16), fov: 32, roll: -0.02 }),
     subjects: [["the vehicles", Rd(14.5, 1.8, 15), 0.5]] }),
   // ...no standard door...: close on a bus door
-  doorclose: (s, f) => ({ light: "road", dof: 0.3, focus: Rd(DOOR_X, 1.7, DOOR_Z), buses: [bus(0, SB, "red", PI)],
-    cam: mv(s, f, { pos: Rd(DOOR_X - 4.2, 1.3, DOOR_Z - 6.4), look: Rd(DOOR_X + 0.6, 1.5, DOOR_Z), fov: 30, roll: 0.04 }, { pos: Rd(DOOR_X - 3.6, 1.35, DOOR_Z - 5.6), look: Rd(DOOR_X + 0.6, 1.5, DOOR_Z), fov: 30, roll: -0.02 }),
-    subjects: [["the door", Rd(DOOR_X, 1.7, DOOR_Z), 0.1]] }),
+  doorclose: (s, f) => { const c = Rd(DOOR_X, 0.58, DOOR_Z - 0.22);
+    return { light: "road", dof: 0.3, focus: head(c, 1.0), buses: [{ ...bus(0, SB, "red", PI), door: true }],
+      people: [P("k3", c, "smile", 0, { air: true, hw: [Rd(DOOR_X - 0.36, 1.45, DOOR_Z - 0.06)] })],
+      cam: mv(s, f, { pos: Rd(DOOR_X - 4.2, 1.5, DOOR_Z - 6.4), look: Rd(DOOR_X + 0.3, 1.45, DOOR_Z), fov: 30, roll: 0.04 }, { pos: Rd(DOOR_X - 3.6, 1.5, DOOR_Z - 5.6), look: Rd(DOOR_X + 0.3, 1.45, DOOR_Z), fov: 30, roll: -0.02 }),
+      subjects: [["the door", Rd(DOOR_X + 0.3, 2.3, DOOR_Z - 0.05), 0.4], ["the child", head(c, 1.05), 0.25]] }; },
   // ...and no standard color.: a green, a red and a white bus coming down the road
   colors: (s, f) => { const tt = t(f - s.a), gx = -14 + 5 * tt;
     return { light: "road", dof: 0, focus: Rd(gx, 1.8, RZ), shadowR: 50, buses: [bus(0, gx, "green"), bus(1, gx - 11.5, "red"), bus(2, gx - 23, "white")],
       cam: { pos: Rd(gx + 12.5, 1.4, 0.4), look: Rd(gx - 6, 1.9, RZ + 0.3), fov: 30, roll: -0.03 + 0.05 * smooth(tt / 1.6) }, subjects: [["the green bus", Rd(gx + 2.4, 2.2, RZ - 1.2), 0.3]] }; },
   // And the earliest buses could barely go 20 miles an hour.: a bus crawling past, the grass barely moving by
-  slow: (s, f) => { const tt = t(f - s.a), bx = 3 - 1.2 * tt;
-    return { light: "road", dof: 0, focus: Rd(bx, 1.8, RZ), shadowR: 40, buses: [bus(0, bx, "white", PI)],
-      cam: mv(s, f, { pos: Rd(bx - 4.5, 1.6, -2.4), look: Rd(bx + 0.4, 1.8, RZ), fov: 32, roll: 0.03 }, { pos: Rd(bx - 4.0, 1.6, -2.0), look: Rd(bx + 0.4, 1.8, RZ), fov: 32, roll: -0.02 }),
-      subjects: [["the bus", Rd(bx, 2.2, RZ - 1.2), 0.3]] }; },
+  slow: (s, f) => { const tt = t(f - s.a), bx = 3 - 0.9 * tt, a = gR(-4.9, RZ - 3.05), b = gR(-4.0, RZ - 3.3);
+    return { light: "road", dof: 0, focus: head(b, 1.0), shadowR: 40, buses: [bus(0, bx, "white", PI)], people: [P("k4", a, "smile", 1), P("k1", b, "smile", 1)],
+      cam: mv(s, f, { pos: Rd(-7.5, 1.6, -2.6), look: Rd(-2.6, 1.05, RZ - 0.5), fov: 32, roll: 0.03 }, { pos: Rd(-7.2, 1.6, -2.1), look: Rd(-2.6, 1.05, RZ - 0.5), fov: 32, roll: -0.02 }),
+      subjects: [["the bus", Rd(bx, 2.2, RZ - 1.2), 0.3], ["the children", head(b, 1.0), 0.25]] }; },
 
   // ================= 2 The man from the sod house =================
   // The man who fixed it grew up a long way from New York.: the open prairie, the sod house small and far off
@@ -633,11 +652,17 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: kick(mv(s, f, { pos: Rm(-0.5, 1.5, -3.6), look: Rm(0.0, 1.27, 1.3), fov: 32, roll: 0.02 }, { pos: Rm(-0.2, 1.5, -3.0), look: Rm(0.0, 1.27, 1.3), fov: 32, roll: -0.02 }), f, W(35, "3"), 0.7),
       subjects: [["Cyr", head(Rm(0.1, 0, 1.35)), 0.25], ["the middle swatch", add(hands[1], 0, 0.17, -0.04), 0.1]] }; },
   // The color got an official name: National School Bus Chrome.: in on the name
-  chrome: bshot("chrome", bpx(650, 160), 2.2, -0.4, 30, W(36, "chrome")),
-  // Today, it's called National School Bus Glossy Yellow.: today's bus, close along its glossy side
+  // (an official holds the CHROME page up in front of the strip wall, the three shades on it; not a wall board)
+  chrome: (s, f) => { const p = Rm(-0.55, 0, 3.0), { card, hands } = holdPg(p, "pgChrome", 1.35);
+    return { light: "strips", dof: 0.3, focus: head(p), key: KEYL, cards: [card], people: [P("off1", p, "smile", 0, { hw: hands })],
+      cam: kick(mv(s, f, { pos: add(p, 0.75, 1.2, -4.2), look: add(p, 0.1, 1.05, 0), fov: 32, roll: 0.03 }, { pos: add(p, 0.55, 1.2, -3.6), look: add(p, 0.1, 1.05, 0), fov: 32, roll: -0.02 }), f, W(36, "chrome"), 0.7),
+      subjects: [["the official", head(p), 0.25], ["the page", card.p, 0.3]] }; },
+  // Today, it's called National School Bus Glossy Yellow.: today's bus, close along its glossy side, two children waiting
+  // by its front (clear of the SCHOOL BUS lettering)
   glossy: (s, f) => { const u = smooth((f - s.a) / (s.b - s.a));
     return { light: "today", dof: 0, focus: Rd(-1, 1.8, RZ - 1.2), shadowR: 30, modern: [{ k: STOPBUS, p: gR(0, RZ), yaw: 0 }],
-      cam: { pos: Rd(2.6 - 3.0 * u, 1.6, -3.8), look: Rd(0.3 - 1.0 * u, 1.8, RZ - 1.2), fov: 30, roll: -0.04 + 0.07 * u }, subjects: [["the bus", Rd(-0.5, 2.0, RZ - 1.2), 0.3]] }; },
+      people: [P("now1", gR(1.0, RZ - 4.5), "smile", 0), P("now2", gR(1.85, RZ - 4.7), "smile", 0)],
+      cam: { pos: Rd(2.6 - 1.6 * u, 0.6, -3.8), look: Rd(0.3 - 0.5 * u, 1.6, RZ - 1.2), fov: 30, roll: -0.04 + 0.07 * u }, subjects: [["the bus", Rd(-0.5, 2.0, RZ - 1.2), 0.3], ["the children", Rd(1.4, 1.0, RZ - 3.1), 0.2]] }; },
 
   // ================= 5 State by state =================
   // So did every bus in America turn yellow overnight?: one yellow bus among the coloured ones on the road
@@ -673,12 +698,21 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "road", dof: 0, focus: Rd(gx + 6, 1.8, RZ), shadowR: 60, buses: b,
       cam: mv(s, f, { pos: Rd(gx - 12, 6.0, RZ - 13.5), look: Rd(gx + 6, 1.2, RZ), fov: 32, roll: 0.03 }, { pos: Rd(gx - 11, 5.4, RZ - 12.6), look: Rd(gx + 6, 1.2, RZ), fov: 32, roll: -0.02 }),
       subjects: [["the first bus", Rd(gx - 1.0, 2.0, RZ - 1.2), 0.3]] }; },
-  // Years later, a Blue Bird executive put it this way...: the rows of today's buses, low along a row
-  industry: (s, f) => { const u = smooth((f - s.a) / (s.b - s.a));
-    return { light: "today", dof: 0, focus: Rd(DEPOT.x, 1.6, DEPOT.z + 4), shadowR: 70, modern: DEPOT_ALL(),
-      cam: { pos: Rd(DEPOT.x + 16 - 6 * u, 1.6, DEPOT.z - 6), look: Rd(DEPOT.x - 2 - 4 * u, 1.7, DEPOT.z + 2), fov: 32, roll: 0.03 - 0.05 * u }, subjects: [["the buses", Rd(DEPOT.x, 2.2, DEPOT.z - 3), 6]] }; },
-  // But one state held out.: Minnesota marked in orange
-  minn: bshot("minn", bpx(640, 330), 2.4, -0.5, 30, W(40, "minnesota")),
+  // Years later, a Blue Bird executive put it this way...: the executive (his own navy suit, a yellow tie) stands in front
+  // of the depot's front row, the noses of the buses behind him, his face to the camera; the camera drifts slowly in
+  industry: (s, f) => { const e = gR(DEPOT.x + 1.8, DEPOT.z - 7.0);
+    return { light: "today", dof: 0.2, focus: head(e), shadowR: 50, modern: DEPOT_ALL(), people: [P("exec", e, "talk", 0)],
+      // square on, centred on the gap he stands in: the frame's edges fall in the gaps two buses out on each side (half
+      // width 6.5-7.2 m at the front signs, 10-11 m off), so no front sign is cut by an edge
+      cam: mv(s, f, { pos: add(e, 0, 1.6, -7.2), look: add(e, 0, 1.75, 4), fov: 40, roll: 0.02 }, { pos: add(e, 0, 1.6, -6.2), look: add(e, 0, 1.75, 4), fov: 40, roll: -0.015 }),
+      subjects: [["the executive", head(e), 0.25], ["the buses", Rd(DEPOT.x, 2.2, DEPOT.z - 1), 6]] }; },
+  // But one state held out.: a Minnesota official (his own grey fedora) holds up the MINNESOTA map at the roadside, an
+  // orange bus parked behind him
+  minn: (s, f) => { const p = gR(22, 2.0), { card, hands } = holdPg(p, "pgMinn", 1.35);
+    return { light: "road", dof: 0.2, focus: head(p), shadowR: 40, cards: [card], modern: [{ k: STOPBUS, p: gR(24.5, RZ + 1.0), yaw: PI - 0.35, paint: "orange" }],
+      people: [P("mnoff", p, "smile", 0, { hw: hands })],
+      cam: kick(mv(s, f, { pos: add(p, 1.1, 1.3, -5.2), look: add(p, 0.3, 1.05, 3), fov: 32, roll: -0.03 }, { pos: add(p, 0.8, 1.3, -4.5), look: add(p, 0.3, 1.05, 3), fov: 32, roll: 0.02 }), f, W(40, "minnesota"), 0.7),
+      subjects: [["the official", head(p), 0.25], ["the map", card.p, 0.3]] }; },
   // ...Minnesota Golden Orange...: an orange bus of the later kind on the road
   orangebus: (s, f) => { const tt = t(f - s.a), bx = -18 + 5 * tt;
     return { light: "road", dof: 0, focus: Rd(bx + 1.5, 1.8, RZ), shadowR: 50, modern: [{ k: STOPBUS, p: gR(bx, RZ), yaw: 0, paint: "orange" }],
@@ -689,15 +723,23 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: { pos: Rd(bx - 9, 1.3, -1.2), look: Rd(bx - 0.4, 2.0, RZ), fov: 30, roll: 0.03 - 0.05 * smooth(tt / 2) }, subjects: [["the bus", Rd(bx - 1.0, 2.2, RZ - 1.2), 0.3]] }; },
 
   // ================= 6 Everything else changed =================
-  // The color stuck.: today's bus head-on, parked, the camera rising to it
-  stuck: (s, f) => ({ light: "today", dof: 0, focus: Rd(LOT[0], 2.0, LOT[2] - 3.5), shadowR: 40, modern: [lotBus()],
-    cam: mv(s, f, { pos: Rd(LOT[0] - 2.0, 0.8, LOT[2] - 12), look: Rd(LOT[0], 2.0, LOT[2] - 3.5), fov: 32, roll: 0.03 }, { pos: Rd(LOT[0] - 1.6, 1.4, LOT[2] - 11), look: Rd(LOT[0], 2.0, LOT[2] - 3.5), fov: 32, roll: -0.02 }),
-    subjects: [["the bus", Rd(LOT[0], 2.2, LOT[2] - 3.6), 0.2]] }),
+  // The color stuck.: today's bus parked nose-on, children boarding at its door (the door side, from the front quarter)
+  stuck: (s, f) => { const n1 = add(LOT, 1.62, 0, -1.85);
+    return { light: "today", dof: 0, focus: add(n1, 0, 1.0, 0), shadowR: 40, modern: [lotBus()],
+      people: [P("now1", n1, "smile", 1, { hw: [add(LOT, 1.24, 1.0, -1.42)] }), P("now2", add(LOT, 2.45, 0, -2.55), "smile", 1), P("k3", add(LOT, 3.3, 0, -2.1), "smile", 0)],
+      cam: mv(s, f, { pos: add(LOT, 7.2, 1.5, -9.8), look: add(LOT, 1.4, 1.5, -2.0), fov: 32, roll: 0.03 }, { pos: add(LOT, 6.4, 1.6, -8.8), look: add(LOT, 1.4, 1.5, -2.0), fov: 32, roll: -0.02 }),
+      subjects: [["the bus", Rd(LOT[0], 2.2, LOT[2] - 3.6), 0.2], ["the children", add(n1, 0, 1.0, 0), 0.2]] }; },
   // Almost everything else about the bus kept changing.: round the bus
   changing: (s, f) => ({ light: "today", dof: 0, focus: Rd(LOT[0], 1.8, LOT[2]), shadowR: 40, modern: [lotBus()],
     cam: orbit(s, f, Rd(LOT[0], 1.6, LOT[2] - 1), [-60, -20], [13, 12], [1.0, 1.6], 32, [0.04, -0.03]), subjects: [["the bus", Rd(LOT[0], 2.2, LOT[2] - 3.6), 0.2]] }),
-  // In 1974, Congress ordered federal safety rules just for school buses.: the board
-  y1974: bshot("y1974", bpx(650, 440), 3.0, 0.5, 32, W(42, "1974")),
+  // In 1974, Congress ordered federal safety rules just for school buses.: a member of Congress (tan suit, wide red tie)
+  // holds up the 1974 rules in front of a bus parked nose-on at the roadside (away from the schoolhouse, whose sign would
+  // be cut by the frame)
+  y1974: (s, f) => { const p = gR(30, 2.3), { card, hands } = holdPg(p, "pg1974", 1.35);
+    return { light: "today", dof: 0.2, focus: head(p), shadowR: 40, cards: [card], modern: [{ k: STOPBUS, p: gR(32.6, RZ + 1.6), yaw: PI / 2 - 0.25 }],
+      people: [P("rep", p, "smile", 0, { hw: hands })],
+      cam: kick(mv(s, f, { pos: add(p, 0.6, 1.3, -5.6), look: add(p, 1.4, 1.1, 3), fov: 32, roll: 0.03 }, { pos: add(p, 0.4, 1.3, -4.9), look: add(p, 1.4, 1.1, 3), fov: 32, roll: -0.02 }), f, W(42, "1974"), 0.7),
+      subjects: [["the congressman", head(p), 0.25], ["the rules", card.p, 0.3]] }; },
   // And in 1977 came tall padded seats, set close together...: the board's drawing of the seats
   seats: (s, f) => { const C0: V3 = Rd(60, 0.7, 30), tt = t(f - s.a), bob = (k: number) => 0.012 * Math.sin(tt * 8 + k * 1.9);
     const kid = (who: string, x: number, row: number, k: number, expr: Expr = "smile"): Person3 => P(who, add(C0, x, 0.84 + bob(k), CABIN.rows[row] + 0.3), expr, x > 0 ? -1 : 1, { mode: "sit", seated: true, air: true });
@@ -711,9 +753,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   flash: (s, f) => ({ light: "today", dof: 0.2, focus: Rd(LOT[0], 2.6, LOT[2] - 3.5), shadowR: 40, modern: [lotBus({ flash: blinkOn(f) })],
     cam: mv(s, f, { pos: Rd(LOT[0] + 1.8, 1.9, LOT[2] - 9.5), look: Rd(LOT[0], 2.4, LOT[2] - 3.5), fov: 30, roll: -0.03 }, { pos: Rd(LOT[0] + 1.4, 2.0, LOT[2] - 8.5), look: Rd(LOT[0], 2.4, LOT[2] - 3.5), fov: 30, roll: 0.02 }),
     subjects: [["the lamps", Rd(LOT[0] + 0.93, 3.14, LOT[2] - 3.5), 0.1]] }),
-  // ...and a stop arm that swings out from the side.: the driver's side, the stop arm swinging out
+  // ...and a stop arm that swings out from the side.: the driver's side, the stop arm swinging out, a child waiting on the
+  // roadside just ahead of it (the arm is there for her)
   stoparm: (s, f) => { const bp = gR(-40, RZ), arm = swing(f, W(43, "swings"), 14), ap = add(bp, 1.0, 1.72, -1.25);
-    return { light: "today", dof: 0.3, focus: ap, shadowR: 30, modern: [{ k: STOPBUS, p: bp, yaw: 0, flash: blinkOn(f), arm }],
+    return { light: "today", dof: 0.3, focus: ap, shadowR: 30, modern: [{ k: STOPBUS, p: bp, yaw: 0, flash: blinkOn(f), arm }], people: [P("now2", add(bp, 1.8, 0, -3.6), "smile", 1)],
       cam: mv(s, f, { pos: add(bp, 10.0, 1.8, -2.6), look: add(bp, 0.5, 1.6, -1.3), fov: 30, roll: 0.03 }, { pos: add(bp, 9.0, 1.8, -2.4), look: add(bp, 0.5, 1.6, -1.3), fov: 30, roll: -0.02 }),
       subjects: [["the stop arm", add(ap, 0, 0, -0.36 * arm), 0.1]] }; },
   // In 1992, federal rules required a stop arm on every new school bus.: the bus stopped, arm out, two children by it
@@ -854,7 +897,7 @@ export const ITEMS = (): Item[] => ([
   { key: "hack", kind: "stamp", text: "KID HACK", f0: W(5, "kid"), f1: B("hack"), y: 15, rot: 3, bg: YEL, fg: "#1c1a20", size: 96 },
   { key: "wy", kind: "pill", text: "WYOMING", f0: W(13, "wyoming"), f1: B("wyoming"), y: 15, size: 72 },
   { key: "5st", kind: "stamp", text: "5 STATES", f0: W(13, "5"), f1: B("rwb"), y: 15, rot: -3, bg: RED, fg: "#ffffff", size: 96 },
-  { key: "20", kind: "stamp", text: "20 MPH", f0: W(14, "20"), f1: B("slow"), y: 15, rot: 3, bg: DARK, fg: "#ffffff", size: 100 },
+  { key: "20", kind: "stamp", text: "20 MPH", f0: W(14, "20"), f1: B("slow") - 10, y: 15, rot: 3, bg: DARK, fg: "#ffffff", size: 100 },
   { key: "cyr", kind: "pill", text: "FRANK W. CYR", sub: "born 1900, Nebraska", f0: W(16, "frank"), f1: B("cyr"), y: 15, size: 68 },
   { key: "chap", kind: "pill", text: "CHAPPELL, NEBRASKA", f0: W(17, "chappell"), f1: B("chappell"), y: 15, size: 64 },
   { key: "tc", kind: "pill", text: "TEACHERS COLLEGE", sub: "Columbia University", f0: W(17, "teachers"), f1: B("professor"), y: 15, size: 64 },

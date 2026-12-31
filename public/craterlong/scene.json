@@ -1,0 +1,126 @@
+[
+ {
+  "sound": "digging",
+  "shot": "dirt",
+  "gain": -17,
+  "loop": false,
+  "dur": 2.0
+ },
+ {
+  "sound": "fire_crackle",
+  "shot": "burned",
+  "gain": -15,
+  "loop": true
+ },
+ {
+  "sound": "horses_walk",
+  "shot": "mule",
+  "gain": -17,
+  "loop": true
+ },
+ {
+  "sound": "crowd_cheer",
+  "shot": "hailed",
+  "gain": -15,
+  "loop": false,
+  "offset": 0.2
+ },
+ {
+  "sound": "crowd_outdoor",
+  "shot": "seekers",
+  "gain": -17,
+  "loop": true,
+  "to": "boom"
+ },
+ {
+  "sound": "crowd_outdoor",
+  "shot": "lotsale",
+  "gain": -17,
+  "loop": true
+ },
+ {
+  "sound": "digging",
+  "shot": "profit",
+  "gain": -16,
+  "loop": true
+ },
+ {
+  "sound": "night_winter",
+  "shot": "night19",
+  "gain": -18,
+  "loop": true
+ },
+ {
+  "sound": "fire_crackle",
+  "shot": "fires",
+  "gain": -14,
+  "loop": true,
+  "to": "machines"
+ },
+ {
+  "sound": "rock_crusher",
+  "shot": "crusher",
+  "gain": -16,
+  "loop": true
+ },
+ {
+  "sound": "digging",
+  "shot": "basham",
+  "gain": -17,
+  "loop": true
+ },
+ {
+  "sound": "crowd_cheer",
+  "shot": "biggest",
+  "gain": -16,
+  "loop": false,
+  "offset": 0.3
+ },
+ {
+  "sound": "gate_chain",
+  "shot": "stopped",
+  "gain": -14,
+  "loop": false,
+  "offset": 0.5
+ },
+ {
+  "sound": "lathe_metal",
+  "shot": "lathe",
+  "gain": -16,
+  "loop": true
+ },
+ {
+  "sound": "oldtruck_engine",
+  "shot": "govt",
+  "gain": -17,
+  "loop": true
+ },
+ {
+  "sound": "digging",
+  "shot": "tons",
+  "gain": -16,
+  "loop": true
+ },
+ {
+  "sound": "gate_chain",
+  "shot": "secretly",
+  "gain": -16,
+  "loop": false,
+  "offset": 0.6
+ },
+ {
+  "sound": "rain",
+  "shot": "rain",
+  "gain": -15,
+  "loop": true,
+  "to": "surface"
+ },
+ {
+  "sound": "digging",
+  "shot": "shovel",
+  "gain": -18,
+  "loop": false,
+  "offset": 0.3,
+  "dur": 3.0
+ }
+]

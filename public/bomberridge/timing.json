@@ -5852,13 +5852,13 @@
    "id": 1,
    "g": "open",
    "a": 0,
-   "b": 178,
+   "b": 172,
    "whip": false
   },
   {
    "id": 2,
    "g": "climb",
-   "a": 178,
+   "a": 172,
    "b": 217,
    "whip": false
   },
@@ -5915,13 +5915,13 @@
    "id": 10,
    "g": "cowboys0",
    "a": 734,
-   "b": 825,
+   "b": 803,
    "whip": false
   },
   {
    "id": 11,
    "g": "flash0",
-   "a": 825,
+   "a": 803,
    "b": 850,
    "whip": false
   },
@@ -5950,13 +5950,13 @@
    "id": 15,
    "g": "ferry",
    "a": 1161,
-   "b": 1265,
+   "b": 1259,
    "whip": false
   },
   {
    "id": 16,
    "g": "fieldday",
-   "a": 1265,
+   "a": 1259,
    "b": 1306,
    "whip": false
   },
@@ -6111,13 +6111,13 @@
    "id": 38,
    "g": "newburn",
    "a": 3206,
-   "b": 3305,
+   "b": 3298,
    "whip": false
   },
   {
    "id": 39,
    "g": "dishes",
-   "a": 3305,
+   "a": 3298,
    "b": 3345,
    "whip": false
   },
@@ -6139,655 +6139,648 @@
    "id": 42,
    "g": "letter",
    "a": 3628,
-   "b": 3649,
+   "b": 3699,
    "whip": false
   },
   {
    "id": 43,
    "g": "metpilot",
-   "a": 3649,
+   "a": 3699,
    "b": 3762,
    "whip": false
   },
   {
    "id": 44,
-   "g": "ten",
-   "a": 3762,
-   "b": 3786,
-   "whip": false
-  },
-  {
-   "id": 45,
    "g": "tenclose",
-   "a": 3786,
+   "a": 3762,
    "b": 3855,
    "whip": false
   },
   {
-   "id": 46,
+   "id": 45,
    "g": "route",
    "a": 3855,
    "b": 3968,
    "whip": true
   },
   {
-   "id": 47,
+   "id": 46,
    "g": "europe2",
    "a": 3968,
    "b": 4044,
    "whip": false
   },
   {
-   "id": 48,
+   "id": 47,
    "g": "night",
    "a": 4044,
-   "b": 4099,
+   "b": 4093,
+   "whip": true
+  },
+  {
+   "id": 48,
+   "g": "takeoff",
+   "a": 4093,
+   "b": 4140,
    "whip": true
   },
   {
    "id": 49,
-   "g": "takeoff",
-   "a": 4099,
-   "b": 4129,
-   "whip": true
-  },
-  {
-   "id": 50,
    "g": "plan",
-   "a": 4129,
+   "a": 4140,
    "b": 4247,
    "whip": false
   },
   {
-   "id": 51,
+   "id": 50,
    "g": "second",
    "a": 4247,
    "b": 4323,
    "whip": false
   },
   {
-   "id": 52,
+   "id": 51,
    "g": "late",
    "a": 4323,
    "b": 4397,
    "whip": false
   },
   {
-   "id": 53,
+   "id": 52,
    "g": "onlyone",
    "a": 4397,
    "b": 4477,
    "whip": false
   },
   {
-   "id": 54,
+   "id": 53,
    "g": "cockpit",
    "a": 4477,
    "b": 4605,
    "whip": true
   },
   {
-   "id": 55,
+   "id": 54,
    "g": "powder",
    "a": 4605,
    "b": 4677,
    "whip": false
   },
   {
-   "id": 56,
+   "id": 55,
    "g": "radio",
    "a": 4677,
    "b": 4773,
    "whip": true
   },
   {
-   "id": 57,
+   "id": 56,
    "g": "nomoon",
    "a": 4773,
    "b": 4882,
    "whip": false
   },
   {
-   "id": 58,
+   "id": 57,
    "g": "empty",
    "a": 4882,
    "b": 4967,
    "whip": false
   },
   {
-   "id": 59,
+   "id": 58,
    "g": "week",
    "a": 4967,
    "b": 5035,
    "whip": true
   },
   {
-   "id": 60,
+   "id": 59,
    "g": "hills",
    "a": 5035,
    "b": 5201,
    "whip": false
   },
   {
-   "id": 61,
+   "id": 60,
    "g": "nothing",
    "a": 5201,
    "b": 5270,
    "whip": false
   },
   {
-   "id": 62,
+   "id": 61,
    "g": "calledoff",
    "a": 5270,
    "b": 5326,
    "whip": false
   },
   {
-   "id": 63,
+   "id": 62,
    "g": "telegram",
    "a": 5326,
    "b": 5443,
    "whip": false
   },
   {
-   "id": 64,
+   "id": 63,
    "g": "snow",
    "a": 5443,
    "b": 5565,
    "whip": false
   },
   {
-   "id": 65,
+   "id": 64,
    "g": "again",
    "a": 5565,
    "b": 5622,
    "whip": false
   },
   {
-   "id": 66,
+   "id": 65,
    "g": "ranges",
    "a": 5622,
    "b": 5688,
    "whip": true
   },
   {
-   "id": 67,
+   "id": 66,
    "g": "rangesB",
    "a": 5688,
    "b": 5791,
    "whip": false
   },
   {
-   "id": 68,
+   "id": 67,
    "g": "climbers",
    "a": 5791,
    "b": 5891,
    "whip": false
   },
   {
-   "id": 69,
+   "id": 68,
    "g": "ring",
    "a": 5891,
    "b": 6043,
    "whip": false
   },
   {
-   "id": 70,
+   "id": 69,
    "g": "ringc",
    "a": 6043,
    "b": 6129,
    "whip": false
   },
   {
-   "id": 71,
+   "id": 70,
    "g": "cloudpk",
    "a": 6129,
    "b": 6180,
    "whip": false
   },
   {
-   "id": 72,
+   "id": 71,
    "g": "still",
    "a": 6180,
    "b": 6233,
    "whip": false
   },
   {
-   "id": 73,
+   "id": 72,
    "g": "span",
    "a": 6233,
    "b": 6384,
    "whip": false
   },
   {
-   "id": 74,
+   "id": 73,
    "g": "wrong",
    "a": 6384,
    "b": 6452,
    "whip": false
   },
   {
-   "id": 75,
+   "id": 74,
    "g": "offroute",
    "a": 6452,
    "b": 6533,
    "whip": false
   },
   {
-   "id": 76,
+   "id": 75,
    "g": "trees",
    "a": 6533,
    "b": 6621,
    "whip": false
   },
   {
-   "id": 77,
+   "id": 76,
    "g": "pines",
    "a": 6621,
    "b": 6731,
    "whip": false
   },
   {
-   "id": 78,
+   "id": 77,
    "g": "painted",
    "a": 6731,
    "b": 6807,
    "whip": true
   },
   {
-   "id": 79,
+   "id": 78,
    "g": "rocks",
    "a": 6807,
-   "b": 6940,
+   "b": 6926,
    "whip": false
   },
   {
-   "id": 80,
+   "id": 79,
    "g": "mountain",
-   "a": 6940,
+   "a": 6926,
    "b": 6972,
    "whip": true
   },
   {
-   "id": 81,
+   "id": 80,
    "g": "cowboys",
    "a": 6972,
    "b": 7112,
    "whip": true
   },
   {
-   "id": 82,
+   "id": 81,
    "g": "names",
    "a": 7112,
-   "b": 7234,
+   "b": 7222,
    "whip": false
   },
   {
-   "id": 83,
+   "id": 82,
    "g": "cattle",
-   "a": 7234,
+   "a": 7222,
    "b": 7267,
    "whip": false
   },
   {
-   "id": 84,
+   "id": 83,
    "g": "look",
    "a": 7267,
-   "b": 7321,
+   "b": 7318,
    "whip": false
   },
   {
-   "id": 85,
+   "id": 84,
    "g": "flash",
-   "a": 7321,
+   "a": 7318,
    "b": 7364,
    "whip": false
   },
   {
-   "id": 86,
+   "id": 85,
    "g": "worn",
    "a": 7364,
    "b": 7501,
    "whip": true
   },
   {
-   "id": 87,
+   "id": 86,
    "g": "bare",
    "a": 7501,
    "b": 7583,
    "whip": false
   },
   {
-   "id": 88,
+   "id": 87,
    "g": "cclimb",
    "a": 7583,
    "b": 7628,
    "whip": false
   },
   {
-   "id": 89,
+   "id": 88,
    "g": "found",
    "a": 7628,
-   "b": 7657,
+   "b": 7675,
    "whip": false
   },
   {
-   "id": 90,
+   "id": 89,
    "g": "report",
-   "a": 7657,
+   "a": 7675,
    "b": 7784,
    "whip": false
   },
   {
-   "id": 91,
+   "id": 90,
    "g": "army",
    "a": 7784,
    "b": 7866,
    "whip": false
   },
   {
-   "id": 92,
+   "id": 91,
    "g": "onway",
    "a": 7866,
    "b": 8025,
    "whip": false
   },
   {
-   "id": 93,
+   "id": 92,
    "g": "lakeride",
    "a": 8025,
    "b": 8094,
    "whip": false
   },
   {
-   "id": 94,
+   "id": 93,
    "g": "ride",
    "a": 8094,
    "b": 8177,
    "whip": false
   },
   {
-   "id": 95,
+   "id": 94,
    "g": "hikers",
    "a": 8177,
    "b": 8264,
    "whip": false
   },
   {
-   "id": 96,
+   "id": 95,
    "g": "spread",
    "a": 8264,
    "b": 8358,
    "whip": false
   },
   {
-   "id": 97,
+   "id": 96,
    "g": "work",
    "a": 8358,
    "b": 8503,
    "whip": false
   },
   {
-   "id": 98,
+   "id": 97,
    "g": "over",
    "a": 8503,
    "b": 8589,
    "whip": false
   },
   {
-   "id": 99,
+   "id": 98,
    "g": "tailq",
    "a": 8589,
    "b": 8700,
    "whip": false
   },
   {
-   "id": 100,
+   "id": 99,
    "g": "down",
    "a": 8700,
    "b": 8793,
    "whip": false
   },
   {
-   "id": 101,
+   "id": 100,
    "g": "answer",
    "a": 8793,
    "b": 8892,
    "whip": false
   },
   {
-   "id": 102,
+   "id": 101,
    "g": "home",
    "a": 8892,
    "b": 8997,
    "whip": false
   },
   {
-   "id": 103,
+   "id": 102,
    "g": "sub2",
    "a": 8997,
    "b": 9104,
    "whip": false
   },
   {
-   "id": 104,
+   "id": 103,
    "g": "course",
    "a": 9104,
    "b": 9173,
    "whip": true
   },
   {
-   "id": 105,
+   "id": 104,
    "g": "report2",
    "a": 9173,
    "b": 9250,
    "whip": false
   },
   {
-   "id": 106,
+   "id": 105,
    "g": "clue",
    "a": 9250,
    "b": 9325,
    "whip": false
   },
   {
-   "id": 107,
+   "id": 106,
    "g": "mask",
    "a": 9325,
    "b": 9382,
    "whip": false
   },
   {
-   "id": 108,
+   "id": 107,
    "g": "climbing",
    "a": 9382,
    "b": 9449,
    "whip": false
   },
   {
-   "id": 109,
+   "id": 108,
    "g": "dark",
    "a": 9449,
    "b": 9531,
    "whip": false
   },
   {
-   "id": 110,
+   "id": 109,
    "g": "saw",
    "a": 9531,
-   "b": 9614,
+   "b": 9606,
    "whip": false
   },
   {
-   "id": 111,
+   "id": 110,
    "g": "pullup",
-   "a": 9614,
+   "a": 9606,
    "b": 9651,
    "whip": false
   },
   {
-   "id": 112,
+   "id": 111,
    "g": "almost",
    "a": 9651,
-   "b": 9687,
+   "b": 9696,
    "whip": false
   },
   {
-   "id": 113,
+   "id": 112,
    "g": "feet",
-   "a": 9687,
+   "a": 9696,
    "b": 9809,
    "whip": false
   },
   {
-   "id": 114,
+   "id": 113,
    "g": "ridgen",
    "a": 9809,
    "b": 9923,
    "whip": false
   },
   {
-   "id": 115,
+   "id": 114,
    "g": "tenmem",
    "a": 9923,
-   "b": 10016,
+   "b": 10005,
    "whip": false
   },
   {
-   "id": 116,
+   "id": 115,
    "g": "weather",
-   "a": 10016,
+   "a": 10005,
    "b": 10050,
    "whip": false
   },
   {
-   "id": 117,
+   "id": 116,
    "g": "compass",
    "a": 10050,
-   "b": 10089,
+   "b": 10095,
+   "whip": false
+  },
+  {
+   "id": 117,
+   "g": "crew2",
+   "a": 10095,
+   "b": 10158,
    "whip": false
   },
   {
    "id": 118,
-   "g": "crew2",
-   "a": 10089,
-   "b": 10166,
-   "whip": false
-  },
-  {
-   "id": 119,
    "g": "nobody",
-   "a": 10166,
+   "a": 10158,
    "b": 10203,
    "whip": false
   },
   {
-   "id": 120,
+   "id": 119,
    "g": "myth",
    "a": 10203,
    "b": 10336,
    "whip": false
   },
   {
-   "id": 121,
+   "id": 120,
    "g": "historian",
    "a": 10336,
    "b": 10437,
    "whip": false
   },
   {
-   "id": 122,
+   "id": 121,
    "g": "payroll",
    "a": 10437,
    "b": 10561,
    "whip": false
   },
   {
-   "id": 123,
+   "id": 122,
    "g": "plaque",
    "a": 10561,
    "b": 10651,
    "whip": false
   },
   {
-   "id": 124,
+   "id": 123,
    "g": "plaquec",
    "a": 10651,
    "b": 10720,
    "whip": false
   },
   {
-   "id": 125,
+   "id": 124,
    "g": "todayR",
    "a": 10720,
    "b": 10947,
    "whip": false
   },
   {
-   "id": 126,
+   "id": 125,
    "g": "wrecktoday",
    "a": 10947,
    "b": 11016,
    "whip": false
   },
   {
-   "id": 127,
+   "id": 126,
    "g": "engines",
    "a": 11016,
    "b": 11113,
    "whip": false
   },
   {
-   "id": 128,
+   "id": 127,
    "g": "haul",
    "a": 11113,
    "b": 11214,
    "whip": false
   },
   {
-   "id": 129,
+   "id": 128,
    "g": "museum",
    "a": 11214,
    "b": 11330,
    "whip": false
   },
   {
-   "id": 130,
+   "id": 129,
    "g": "gun",
    "a": 11330,
    "b": 11408,
    "whip": false
   },
   {
-   "id": 131,
+   "id": 130,
    "g": "hiker",
    "a": 11408,
    "b": 11511,
    "whip": false
   },
   {
-   "id": 132,
+   "id": 131,
    "g": "shines",
    "a": 11511,
    "b": 11579,
    "whip": false
   },
   {
-   "id": 133,
+   "id": 132,
    "g": "flashT",
    "a": 11579,
    "b": 11648,
    "whip": false
   },
   {
-   "id": 134,
+   "id": 133,
    "g": "q",
    "a": 11648,
    "b": 11776,
    "whip": false
   },
   {
-   "id": 135,
+   "id": 134,
    "g": "endcard",
    "a": 11776,
    "b": 12016,
@@ -6863,7 +6856,7 @@
    "kind": "pill",
    "text": "JUNIOR NEWBURN",
    "f0": 3229,
-   "f1": 3305
+   "f1": 3298
   },
   {
    "key": "penick",
@@ -6912,7 +6905,7 @@
    "kind": "pill",
    "text": "BERL BADER & ALBERT KIRKPATRICK",
    "f0": 7130,
-   "f1": 7234
+   "f1": 7222
   },
   {
    "key": "mml",

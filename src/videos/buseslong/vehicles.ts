@@ -37,6 +37,8 @@ export class Bus {
   /** the front sign board's middle and the side board's middle (local), for cameras and the framing check */
   frontSign = new THREE.Vector3(); sideSign = new THREE.Vector3();
   length: number;
+  /** a 1930s bus with its door standing open: the dark doorway, the step and the leaf swung out on its rear edge */
+  openDoor = new THREE.Group();
   /** today's bus: the red warning lamps (flash), the stop arm and the crossing arm on their hinges (0 folded, 1 out) */
   private redLamp?: THREE.MeshLambertMaterial; private armPivot?: THREE.Group; private crossPivot?: THREE.Group;
   constructor(key: string, public modern = false) {
@@ -64,6 +66,12 @@ export class Bus {
     for (const dx of [0, 0.42]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 1.6), glass); p.position.set(xf - 0.95 + dx, 1.75, hw + 0.007); G.add(p); }
     { const gh = modern ? 0.72 : wy1 - wy0 + 0.1, gy = modern ? 2.2 : (wy0 + wy1) / 2; const p = new THREE.Mesh(new THREE.PlaneGeometry(2.0, gh), glass); p.position.set(xf + 0.006, gy, 0); p.rotation.y = Math.PI / 2; G.add(p); }
     { const p = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.7), glass); p.position.set(xb - 0.006, 2.2, 0); p.rotation.y = -Math.PI / 2; G.add(p); }
+    { const D = this.openDoor, dark = lam("bsDoorway", () => ({ color: "#2a2228" }));
+      mesh(D, box(xf - 1.15, 0.92, hw, xf - 0.33, 2.58, hw + 0.03), dark, false);
+      mesh(D, box(xf - 1.15, 0.5, hw, xf - 0.33, 0.58, hw + 0.36), black);
+      const lx = xf - 1.18; mesh(D, box(lx - 0.02, 0.92, hw, lx + 0.02, 2.58, hw + 0.42), this.lower);
+      mesh(D, box(lx - 0.026, 1.6, hw + 0.06, lx + 0.026, 2.45, hw + 0.36), glass, false);
+      D.visible = false; G.add(D); }
     // the hood, the grille, the fenders, the lamps, the bumper
     if (modern) { mesh(G, box(xf, 0.9, -1.0, xh, 1.75, 1.0), this.hood); mesh(G, box(xh, 0.95, -0.8, xh + 0.04, 1.6, 0.8), black, false); }
     else { mesh(G, box(xf, 0.95, -0.62, xh, 1.85, 0.62), this.hood); mesh(G, box(xh, 1.0, -0.5, xh + 0.05, 1.82, 0.5), black, false); for (let k = 0; k < 7; k++) mesh(G, box(xh + 0.05, 1.08, -0.44 + k * 0.14, xh + 0.07, 1.74, -0.41 + k * 0.14), chrome, false);

@@ -1280,7 +1280,7 @@ const SLING_KNOT = 0.34;
 export const slingKnotUp = (o: Outfit, seed = 1) => { const H = headBlob(seed, BUILD[o.build ?? "adult"].a, 0), HH = 2 * H.b; return (0.62 + BUILD[o.build ?? "adult"].torso + 1 + SLING_KNOT) * HH; };
 
 export type SideOpts = {
-  phase?: number; expr?: Expr; mode?: "march" | "stand" | "swing" | "push" | "ride" | "sit" | "kneel"; blink?: boolean | number; stomp?: number; pose?: number;
+  phase?: number; expr?: Expr; mode?: "march" | "stand" | "swing" | "push" | "ride" | "sit" | "kneel" | "crawl"; blink?: boolean | number; stomp?: number; pose?: number;
   /** step length as a multiple of 0.8 m (370 units): matches 1.6 m/s at 2 steps/s; scale by the view's foreshortening */
   stride?: number; light?: number; seed?: number;
   /** ride mode: "race" = a jockey on short stirrups (Hayes); "upright" = a stock / cavalry seat (Dubois, Nov 28): sitting up
@@ -1305,6 +1305,9 @@ const ik = (hip: P2, ank: P2, l1: number, l2: number): P2 => {
 
 /** ride mode draws the figure this far left of the canvas centre (design units): the hip sits at x = 300 - RIDE_DX */
 export const RIDE_DX = 110;
+/** crawl mode (on hands and knees, Crater long-form review 1): the figure is drawn this far left of the canvas centre, so the
+ *  hip sits at x = 300 - CRAWL_DX and the figure's point (canvas x 300) is under the chest; the hands land near it */
+export const CRAWL_DX = 135;
 /** ride mode: the seat (hip) height above the soles in design units: half the leg (short stirrups) */
 /** `sit` mode in profile: the hip's height above the soles, design units (the figure's point is the floor under the seat) */
 export const sideSitUp = (o: Outfit) => { const H = headBlob(1, BUILD[o.build ?? "adult"].a, 1), HH = 2 * H.b, u = (2 * H.a) / 100, legLen = (BUILD[o.build ?? "adult"].legs + 0.12) * HH - 4 * u; return 4 * u + legLen / 2 + 6 * u; };
@@ -1323,6 +1326,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   const W = 2 * H.a, HH = 2 * H.b, u = W / 100, sole = 975, ankY = sole - 4 * u;
   // ride mode leans the body far forward over the hip: shift the whole figure back so the head stays on the canvas
   if (mode === "ride") { p.g.save(); p.g.translate(-RIDE_DX, 0); }
+  if (mode === "crawl") { p.g.save(); p.g.translate(-CRAWL_DX, 0); }
   const thick = thickAngle(light), ow = 5 * u * LOOK.ink;
   const legLen = (Bd.legs + 0.12) * HH - 4 * u, l1 = legLen / 2, l2 = legLen / 2;
   const nearCol = mix(o.pants, INK, Math.max(0.55, LOOK.limbInk)), farCol = mix(o.pants, INK, Math.max(0.75, LOOK.limbInk)), footCol = o.boots;
@@ -1366,6 +1370,13 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     // the soles on the card's foot line, so the figure's point is the floor under the seat
     hipY = ankY - l2 - 6 * u;
     for (const [dx, near] of [[-6, false], [0, true]] as const) legs.push({ ank: [300 + l1 * 1.02 + dx * u, ankY], pitch: 0, near });
+  } else if (mode === "crawl") {
+    // on hands and knees in profile (Crater long-form review 1: a one-knee kneel with two straight arms to the ground read as a
+    // man leaning on two canes): both knees on the ground under the hip, the shins back along the ground with the feet tipped
+    // up, the torso near level (lean 76), both hands flat on the ground under the shoulders (or one lifted: carry)
+    hipY = ankY - 3 * u - 0.97 * l1;
+    for (const [dx, near] of [[-4, false], [0, true]] as const) legs.push({ ank: [300 + 0.25 * l1 - 0.86 * l2 + dx * u, ankY - 3 * u - 0.45 * l2], pitch: rad(222), near });
+    lean = 76;
   } else if (mode === "kneel") {
     // down on one knee in profile (Crater review 3: a front-on kneel read as a short man standing): the near knee on the ground
     // under the hip with its shin and boot lying back along the ground, the far foot planted ahead with its knee up
@@ -1377,11 +1388,12 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     legs.push({ ank: [300 - 16 * u, ankY], pitch: 0, near: false }, { ank: [300 + 14 * u, ankY], pitch: 0, near: true });
     hipY = ankY - Math.sqrt(Math.max(1, legLen * legLen * 0.99 - 15 * u * 15 * u));
   }
-  const torsoBot = hipY + 0.12 * HH, chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hip: P2 = [300, hipY];
+  const torsoBot = hipY + 0.12 * HH, chin = torsoBot - Bd.torso * HH, hc0 = chin - H.b, crown = hc0 - H.b, hip: P2 = [300, hipY];
   p.rot = null;
   if (upright) { const A = legs[0].ank; p.stroke([[300 - 4 * u, hipY + 6 * u], [A[0] + 5 * u, A[1] - 6 * u]], 4.5 * u, "#3a2618"); }   // the stirrup leather, behind the leg
   for (const L of legs) {
-    const knee = mode === "swing" || mode === "sit" ? ([300 + l1 * 0.98 + (L.near ? 0 : -6 * u), hipY + 6 * u] as P2) : ik(hip, L.ank, l1, l2);
+    const knee = mode === "swing" || mode === "sit" ? ([300 + l1 * 0.98 + (L.near ? 0 : -6 * u), hipY + 6 * u] as P2)
+      : mode === "crawl" ? ([300 + 0.25 * l1 + (L.near ? 0 : -4 * u), ankY - 3 * u] as P2) : ik(hip, L.ank, l1, l2);
     // the far leg sits a little behind the near one along the whole leg (Crater review 2: at the passing phase of a walk the
     // two legs drew over each other and read as one stick leg), so both legs always show
     const fo = L.near || mode === "ride" || mode === "swing" || mode === "sit" ? 0 : -9 * u;
@@ -1435,6 +1447,16 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     }
     near = [S, [(S[0] + hN[0]) / 2, (S[1] + hN[1]) / 2 + 0.06 * HH], hN];
     far = [S, [(S[0] + hN[0]) / 2 - 4 * u, (S[1] + hN[1]) / 2 - 0.02 * HH], [hN[0] - 6 * u, hN[1] - 0.08 * HH]];
+  } else if (mode === "crawl") {
+    // hands flat on the ground under the shoulders, a little apart; the near one lifted to opts.carry when given (final canvas
+    // units, as the world sends them: undo the translate and the lean, as push mode does)
+    const A = rad(lean), c = Math.cos(A), s = Math.sin(A), R = (q: P2): P2 => [300 + (q[0] - 300) * c - (q[1] - hipY) * s, hipY + (q[0] - 300) * s + (q[1] - hipY) * c];
+    const Ri = (q: P2): P2 => [300 + (q[0] - 300) * c + (q[1] - hipY) * s, hipY - (q[0] - 300) * s + (q[1] - hipY) * c];
+    const Sr = R(S), gy = ankY - 1 * u, sw = 9 * u * Math.sin(phase * two);
+    const hN0: P2 = opts.carry ? [opts.carry[0] + CRAWL_DX, opts.carry[1]] : [Sr[0] + 14 * u + sw, gy], hF0: P2 = opts.carry2 ? [opts.carry2[0] + CRAWL_DX, opts.carry2[1]] : [Sr[0] - 10 * u - sw, gy];
+    const elbow = (h: P2, k: number): P2 => { const m: P2 = [(S[0] + h[0]) / 2, (S[1] + h[1]) / 2], dx = h[0] - S[0], dy = h[1] - S[1], d = Math.hypot(dx, dy) || 1, bend = Math.max(0, Math.sqrt(Math.max(0, aLen * aLen - d * d)) / 2) * k; return [m[0] - (dy / d) * bend, m[1] + (dx / d) * bend]; };
+    const hN = Ri(hN0), hF = Ri(hF0);
+    near = [S, elbow(hN, 0.6), hN]; far = [S, elbow(hF, 0.6), hF];
   } else if (opts.point) {
     // one arm straight out toward a point (final canvas units), as far as the arm reaches; the far arm hangs behind the body
     const dx = opts.point[0] - S[0], dy = opts.point[1] - S[1], d = Math.hypot(dx, dy) || 1, r = Math.min(d, 0.9 * aLen), hN: P2 = [S[0] + (dx / d) * r, S[1] + (dy / d) * r];
@@ -1485,12 +1507,15 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   }
   p.stroke(curve(near[0], near[1], near[2]), 5.2 * u * LOOK.limb, armCol); p.dot(near[2][0], near[2][1], 5.5 * u);
   // ---- head ----
-  const hx = 300 + 4 * u;
+  // crawl: the head is drawn upright at the end of the level torso, looking ahead (not face-down with the lean)
+  const crawlHead = mode === "crawl" ? (() => { const A = rad(lean), dy = chin - hipY; return [300 - dy * Math.sin(A) + 0.3 * HH, hipY + dy * Math.cos(A) - 0.3 * HH] as P2; })() : null;
+  if (crawlHead) p.rot = null;
+  const hx = crawlHead ? crawlHead[0] : 300 + 4 * u, hc = crawlHead ? crawlHead[1] : hc0;
   hatBehind(p, o, H, hx, hc, light, thick, ow, true);
   const hp = blobPts(hx, hc, H);
   p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
   p.inkRing(hp, ow, thick);
-  hatOn(p, o, hp, H, hx, hc, light, seed, 1, true, lean ? rad(lean) : 0);
+  hatOn(p, o, hp, H, hx, hc, light, seed, 1, true, lean && !crawlHead ? rad(lean) : 0);
   const brim = !!o.browLow || (!!o.hat && o.hat !== "hair" && o.hat !== "balding" && o.hat !== "wisps" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "visor");
   // (noseOut: the nose's middle just inside the face's outline at nose height, so the bump stands out past it)
   const noseY = hc + 6.5 * (W / 100), noseAt: P2 | undefined = o.noseOut ? [Math.max(...hp.filter(([, y]) => Math.abs(y - noseY) < 6 * (W / 100)).map(([x]) => x)) - 1.5 * (W / 100), noseY] : undefined;
@@ -1500,7 +1525,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   if (o.beard) { const u0 = W / 100, kk = LOOK.face; beard(p, hp, hx, hc, W, o.beard, 1, expr, hx + (33 - 4 * (kk - 1)) * u0, hc + (21 + 8 * (kk - 1)) * u0, true, o.moustache, o.beardNoPatch, o.beardShort); }
   goateeOn(p, o, hp, H, hx, hc, true, 1); helmetMask(p, o, H, hx, hc, true); headsetOn(p, o, hp, H, hx, hc, true);
   p.rot = null;
-  if (mode === "ride") p.g.restore();
+  if (mode === "ride" || mode === "crawl") p.g.restore();
 };
 
 /** rope + seat + seated kid on a 700 x 2300 canvas; the pivot is design (350, 20); kid drawn at 0.92 scale */
