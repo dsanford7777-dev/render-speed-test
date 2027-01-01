@@ -313,5 +313,12 @@
     "release": "BusesLong-20261231-1149",
     "publishAt": "2027-01-01T18:00:00Z",
     "comment": "Frank Cyr always said school bus yellow looked more orange to him. What do you see: yellow or orange?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "kh8PzhaO358",
+    "release": "Grocery-20261231-2016",
+    "publishAt": "2027-01-27T18:00:00Z",
+    "comment": "Comment your city. The one with the most votes is the next city the AIs shop."
   }
 ]
