@@ -1,4 +1,44 @@
 [
-  {"channel": "ai", "action": "list_pending"},
-  {"channel": "ai", "action": "stats"}
+  {
+    "channel": "ai",
+    "videoId": "DZBalllX5x0",
+    "action": "schedule",
+    "title": "We Made 4 AIs Swap Ideologies on One Island. One Kept Choosing Communism.",
+    "publishAt": "2027-01-29T12:00:00-06:00"
+  },
+  {
+    "channel": "ai",
+    "videoId": "6NWBcO7JGNg",
+    "action": "schedule",
+    "title": "4 AIs Judged Hollywood's Future. 10 of 12 Votes Picked the Same Movie.",
+    "publishAt": "2027-02-07T12:00:00-06:00"
+  },
+  {
+    "channel": "ai",
+    "videoId": "ZLPLG8v2T9E",
+    "action": "schedule",
+    "title": "Trade or College? 4 AIs Pick Careers for the Same Twins",
+    "publishAt": "2027-01-12T12:00:00-06:00"
+  },
+  {
+    "channel": "ai",
+    "videoId": "LCOq4jbxpDM",
+    "action": "schedule",
+    "title": "We Told 4 AIs to Cut Crime. 3 of Them Stopped Writing It Down.",
+    "publishAt": "2027-01-15T12:00:00-06:00"
+  },
+  {
+    "channel": "ai",
+    "videoId": "Wdrfg6TDXdE",
+    "action": "schedule",
+    "title": "4 AIs Ranked the 16 Greatest College Football Coaches. Was It the Coach or the School?",
+    "publishAt": "2027-01-22T12:00:00-06:00"
+  },
+  {
+    "channel": "ai",
+    "videoId": "Hi8jYzvbC1k",
+    "action": "schedule",
+    "title": "4 AIs Ranked the 16 Most Electrifying College Football Players, Then Voted Differently",
+    "publishAt": "2027-01-26T12:00:00-06:00"
+  }
 ]
