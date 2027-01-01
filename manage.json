@@ -1,9 +1,20 @@
 [
   {
     "channel": "ai",
-    "videoId": "Wdrfg6TDXdE",
+    "videoId": "Hi8jYzvbC1k",
     "action": "schedule",
-    "title": "4 AIs Ranked the 16 Greatest College Football Coaches. Was It the Coach or the School?",
-    "publishAt": "2027-02-28T12:00:00-06:00"
+    "title": "4 AIs Ranked the 16 Most Electrifying College Football Players, Then Voted Differently",
+    "publishAt": "2027-02-17T12:00:00-06:00"
+  },
+  {
+    "channel": "ai",
+    "videoId": "7VBAOxHEwLk",
+    "action": "schedule",
+    "title": "4 AIs Got $100,000 Each to Design a House. Look What They Left Out.",
+    "publishAt": "2027-01-24T12:00:00-06:00"
+  },
+  {
+    "channel": "ai",
+    "action": "list_pending"
   }
 ]
