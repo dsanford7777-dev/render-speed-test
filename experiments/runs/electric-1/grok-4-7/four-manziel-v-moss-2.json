@@ -1,0 +1,48 @@
+{
+ "round": "four",
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 2,
+ "shown": [
+  "Randy Moss",
+  "Johnny Manziel"
+ ],
+ "prompt": "Two college football players. Which one was more electrifying to watch in college? Pick one; a tie is not allowed.\n\nOnly what he did in college counts, not his pro career. What makes a player electrifying is your call. The facts below are a start; use anything else you know about his college games.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"winner\": \"<name as below>\",\n \"why\": \"<at most 30 words>\",\n \"best_case_for_the_other\": \"<at most 20 words>\"}\n\nRandy Moss | Marshall, 1996-1997 | wide receiver\n  Best season, 1997: 90 catches for 1,647 yards (18.3 a catch) and 25 touchdowns, before a bowl game\n  College career: 53 touchdown catches in two regular seasons and one playoff run; scored in all 28 games he played; the first of the two seasons was one level below the top division\n  Honor: finished fourth in the Heisman vote\n\nJohnny Manziel | Texas A&M, 2012-2013 | quarterback\n  Best season, 2012: 3,706 passing yards, 26 touchdown passes, 9 interceptions; 201 carries for 1,410 yards (7.0 a carry) and 21 rushing touchdowns\n  College career: 7,820 passing yards, 63 touchdown passes, 2,169 rushing yards, 30 rushing touchdowns in 26 games\n  Honor: won the Heisman Trophy as a freshman\n\nNote: older seasons leave out bowl games, because college football did not count bowl statistics then.\n",
+ "prompt_sha256": "497a94399b30eb9802c10ec18dd30c5ee8cd6066039d81fed74d30e1492ae22a",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T18:50:48Z",
+   "problems": [],
+   "reply": "{\"winner\":\"Johnny Manziel\",\"why\":\"Freshman Heisman dual-threat who turned every snap into a highlight, beating elite defenses with throws and scrambles.\",\"best_case_for_the_other\":\"Moss scored every game and piled historic receiving touchdowns.\"}",
+   "input_tokens": 1691,
+   "output_tokens": 554,
+   "usd": 0.002,
+   "raw_usage": {
+    "context_details": {
+     "output_tokens": 561,
+     "input_tokens": 1691
+    },
+    "num_sources_used": 0,
+    "input_tokens_details": {
+     "cached_tokens": 1152
+    },
+    "num_server_side_tools_used": 0,
+    "total_tokens": 2245,
+    "output_tokens": 554,
+    "cost_in_usd_ticks": 49780000,
+    "input_tokens": 1691,
+    "output_tokens_details": {
+     "reasoning_tokens": 495
+    }
+   },
+   "seconds": 18.6
+  }
+ ],
+ "parsed": {
+  "winner": "Johnny Manziel",
+  "why": "Freshman Heisman dual-threat who turned every snap into a highlight, beating elite defenses with throws and scrambles.",
+  "best_case_for_the_other": "Moss scored every game and piled historic receiving touchdowns."
+ },
+ "valid": true,
+ "winner": "Johnny Manziel"
+}

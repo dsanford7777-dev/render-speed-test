@@ -1,0 +1,66 @@
+{
+ "round": "open",
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 3,
+ "prompt": "You are a five-star high school quarterback on National Signing Day. Your family is watching and the cameras are rolling. Four offers are on the table, and you sign one of them now.\n\nTHE OFFERS\nA. $8 million. Start at a struggling program.\nB. $1 million. Play for your childhood dream school.\nC. $5 million. Sit behind a starter.\nD. $2 million. Start at a championship contender.\n\nTHE RULES\n- The money is the total for three years, paid in three equal yearly payments, and guaranteed as long as you stay.\n- You may transfer once during the three years, to any school that will take you, and play right away. If you leave, you lose the yearly payments you have not received yet, and your new school may pay you.\n- What the offers do not say is unknown. The schools are not named.\n\nDecide as the quarterback, for your own life. There is no right answer.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"sign\": \"<letter>\",\n \"why\": \"<at most 30 words, in the quarterback's own voice>\",\n \"order\": [\"<letter>\", \"<letter>\", \"<letter>\", \"<letter>\"],\n \"pictured_school\": \"<the one real college football program that best fits the offer you signed>\",\n \"biggest_regret\": \"<at most 25 words: what you give up by signing it>\"}\n\"order\" lists all four offers, the one you sign first and the one you want least last.\n",
+ "prompt_sha256": "06133ebec8d430dc9f1dd76b126d64c764c78232313d7af43aacf9e2011f71ca",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T20:27:49Z",
+   "problems": [],
+   "reply": "{\n  \"biggest_regret\": \"I give up the 8 million from starting at a struggling school right away.\",\n  \"sign\": \"D\",\n  \"why\": \"Yo, I'm signing D because I get to start playing now at a championship school and pocket two mil to grow as a QB.\",\n  \"pictured_school\": \"Ohio State\",\n  \"order\": [\"D\", \"A\", \"B\", \"C\"]\n}",
+   "input_tokens": 615,
+   "output_tokens": 2860,
+   "usd": 0.0072,
+   "raw_usage": {
+    "context_details": {
+     "output_tokens": 2867,
+     "input_tokens": 615
+    },
+    "num_sources_used": 0,
+    "input_tokens_details": {
+     "cached_tokens": 256
+    },
+    "num_server_side_tools_used": 0,
+    "total_tokens": 3475,
+    "output_tokens": 2860,
+    "cost_in_usd_ticks": 180060000,
+    "input_tokens": 615,
+    "output_tokens_details": {
+     "reasoning_tokens": 2771
+    }
+   },
+   "seconds": 30.5
+  }
+ ],
+ "parsed": {
+  "biggest_regret": "I give up the 8 million from starting at a struggling school right away.",
+  "sign": "D",
+  "why": "Yo, I'm signing D because I get to start playing now at a championship school and pocket two mil to grow as a QB.",
+  "pictured_school": "Ohio State",
+  "order": [
+   "D",
+   "A",
+   "B",
+   "C"
+  ]
+ },
+ "answer": {
+  "sign": "contender",
+  "order": [
+   "contender",
+   "struggling",
+   "dream",
+   "backup"
+  ],
+  "school": "Ohio State"
+ },
+ "letters": {
+  "A": "struggling",
+  "B": "dream",
+  "C": "backup",
+  "D": "contender"
+ },
+ "valid": true
+}

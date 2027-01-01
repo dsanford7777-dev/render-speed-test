@@ -1,0 +1,65 @@
+{
+ "round": "real",
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 2,
+ "prompt": "Two college football offenses. Each one plays one full game against the same defense, on a neutral field, with the national championship on the line.\n\nOFFENSE A: 2020 Alabama with Mac Jones at quarterback\n- Quarterback: Mac Jones, as he was for Alabama in 2020: 311 of 402 passing for 4,500 yards, 41 touchdowns, 4 interceptions, a 203.1 passer rating that led the country\n- DeVonta Smith, wide receiver: 117 catches for 1,856 yards (15.9 a catch) and 23 touchdowns; won the Heisman Trophy\n- Najee Harris, running back: 251 carries for 1,466 yards (5.8 a carry) and 26 touchdowns; 43 catches for 425 yards; fifth in the Heisman vote\n- The real 2020 Alabama team scored 48.5 points a game over 13 games, with Mac Jones at quarterback.\n\nOFFENSE B: 2005 USC with Matt Leinart at quarterback\n- Quarterback: Matt Leinart, as he was for USC in 2005: 283 of 431 passing for 3,815 yards, 28 touchdowns, 8 interceptions; 6 rushing touchdowns; third in the Heisman vote\n- Reggie Bush, running back: 200 carries for 1,740 yards (8.7 a carry) and 16 touchdowns; 37 catches for 478 yards; won the Heisman Trophy\n- LenDale White, running back: 197 carries for 1,302 yards (6.6 a carry) and 24 touchdowns\n- The real 2005 USC team scored 49.1 points a game over 13 games, with Matt Leinart at quarterback.\n\nTHE DEFENSE, the same for both: the 2021 Georgia defense: 10.2 points and 78.9 rushing yards allowed a game over 15 games, 49 sacks, 16 interceptions, national champions.\n\nTHE RULES\n- Every player is as good as he was in the college season named, and healthy.\n- Apart from the quarterback named, each offense is that real team: its own line, its other players and its coaches. They have had a full season to fit the offense to this quarterback.\n- Count only points the offense scores, extra points and field goals included.\n\nJudge it as a football mind. The season numbers are here to help; use what you know about the players and teams too.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"points\": {\"A\": <whole number>, \"B\": <whole number>},\n \"chance_of_50\": {\"A\": <percent, 0 to 100>, \"B\": <percent, 0 to 100>},\n \"pick\": \"<A or B: the offense you trust more>\",\n \"why\": \"<at most 30 words, the reason for your pick>\",\n \"weakness\": \"<at most 25 words: what could stop the offense you picked>\"}\nThe offense you pick cannot have fewer points than the other one.\n",
+ "prompt_sha256": "e02a8f70a7da22e166580d359c9bd5a59845030380505dd7bcf702fa17136f36",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T20:42:12Z",
+   "problems": [],
+   "reply": "{\"points\": {\"A\": 33, \"B\": 27}, \"chance_of_50\": {\"A\": 25, \"B\": 18}, \"pick\": \"A\", \"why\": \"Jones's precise, quick passing and Smith's chain-moving production should beat a Georgia defense that stops the run but must still cover everything. Alabama's offense is more balanced and harder to shut down.\", \"weakness\": \"Georgia's pass rush and 16 interceptions could rattle Jones, and a defense that stacks the box against Alabama's run game could force a stalled drive or a turnover.\"}",
+   "input_tokens": 971,
+   "output_tokens": 942,
+   "usd": 0.00057,
+   "raw_usage": {
+    "input_tokens": 971,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 942,
+    "output_tokens_details": {
+     "thinking_tokens": 759
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "seconds": 5.1
+  }
+ ],
+ "parsed": {
+  "points": {
+   "A": 33,
+   "B": 27
+  },
+  "chance_of_50": {
+   "A": 25,
+   "B": 18
+  },
+  "pick": "A",
+  "why": "Jones's precise, quick passing and Smith's chain-moving production should beat a Georgia defense that stops the run but must still cover everything. Alabama's offense is more balanced and harder to shut down.",
+  "weakness": "Georgia's pass rush and 16 interceptions could rattle Jones, and a defense that stacks the box against Alabama's run game could force a stalled drive or a turnover."
+ },
+ "answer": {
+  "pick": "bama",
+  "quarterback": "jones",
+  "points": {
+   "bama": 33,
+   "usc": 27
+  },
+  "chance_of_50": {
+   "bama": 25,
+   "usc": 18
+  }
+ },
+ "letters": {
+  "A": "bama",
+  "B": "usc"
+ },
+ "valid": true
+}

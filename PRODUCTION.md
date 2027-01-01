@@ -2,6 +2,8 @@
 
 > **Working on AIRunsEverything? Read `AI-CHANNEL.md` first.** It says which parts of this file apply there.
 
+> **Before planning any shot list, read `FAULTS.md`** (Daniel, Dec 30, 2026): the faults that failed reviews and the fix that cleared each one. After every fix round, add the new faults and their fixes there.
+
 This file and the Claude project doc `claude/production-checklist.md` hold the same checklist (synced Dec 4, 2026).
 
 ## Long-forms are back, on Paradox Town, made before the Short (Daniel, Dec 22, 2026)
@@ -18,6 +20,15 @@ Daniel, Dec 22, 2026: "For the videos that can be longforms we need to make it a
 - **Measure it:** log each long-form's views and average view duration 7 days after it goes public (`/mnt/project-files/results/longform-results.csv`). The 20 old long-forms (on the channel now called AIRunsEverything, median about 5 views) had no audience behind them; these go to Paradox Town's. If the first four still sit near zero, tell Daniel with the numbers.
 - The `explained` key stays retired: `upload.json` takes `"shorts"` (Paradox Town) or `"ai"` (AIRunsEverything, AI-experiment videos only). The 20 old history long-forms stay unlisted there.
 - Older long-form lessons further down (16:9 boards on 1920, subscribe card on the right, captions, chapter tags, tracking shots) apply again. Where they speak of a long-form re-using a Short's shots (`R()`), the order is now the other way round: the Short re-uses the long-form's world.
+
+## Long-form title and thumbnail (Dec 31, 2026)
+Daniel approved this "thumbnail fix" on Dec 31: long-form browse and search traffic lives on title and thumbnail click-through, so every long-form gets a set title and thumbnail step.
+- **3 titles and 3 thumbnail concepts per long-form.** Titles: under about 60 characters, curious but plain about the subject (a viewer knows it is school buses, a B-17, a diamond field), no `#shorts`, every claim backed by the video's `factcheck.md`, nothing the video doesn't deliver. Thumbnails: 1280 x 720 JPG, at most about 4 words of big text, each concept a different scene, framing or people, the thing people know shown big, faces whole, nothing through a head, the bottom-right corner (duration badge) clear. Look at each at full size and at 320 x 180.
+- **Art from the video's own 3D sets.** Each long-form has `<Comp>Thumb`, `<Comp>Thumb2`, `<Comp>Thumb3` (specs `thumb`, `thumb2`, `thumb3` in its `story.ts`, usually a story shot held at one frame and re-aimed). `BROWSER_EXE=/opt/pw-browsers/chromium node scripts/stills.mjs <Comp>Thumb2 1 4 <dir>`, then `python3 scripts/thumb_longform.py <folder> 2 <dir>/f0004.jpg concept-2.jpg` adds the text (concepts listed in the script, with their factcheck claims); `--sheet <dir>` makes the side-by-side sheet, full size and small.
+- **When:** for new long-forms, **before the script is written** (right after the topic and fact check), so the video delivers what the title and thumbnail promise. Long-forms already built (School Buses, Bomber Mountain, Crater, Dec 31) do it before upload.
+- **Who picks:** an independent judge agent that did not make the options picks one title and one thumbnail. The builder never picks. Options and sheets go to `/mnt/project-files/longforms/titles-thumbs/<folder>/` (`options.md`, `concept-1/2/3.jpg`, `sheet.jpg`).
+- **The pick goes in `thumbs/longform/<folder>.jpg`**, and its title into `upload.json`.
+- **No long-form is uploaded without a finished title and thumbnail** (see "Uploading").
 
 ## What the numbers say: read before picking a topic or writing a script (Studio, Dec 21, 2026)
 Lifetime Studio numbers for 42 Shorts. The per-Short table is `/mnt/project-files/results/shorts-results.csv` (project files, not this public repo). Small sample: treat the causes below as things to test.
@@ -964,6 +975,7 @@ Standing rules for every new video, Shorts and long-form. The look comes from th
   - `channel`: `shorts` or `ai` (`explained` was retired Dec 3, 2026). `asset` defaults to `<Composition>.mp4` from the release.
   - `publishAt` needs a time zone and must be in the future; without it the video stays private.
   - `thumbnail`: a repo path or a release asset name (long-forms). Optional fields: `categoryId` (default 27 Education), `madeForKids` (default false), `containsSyntheticMedia` (default true: Studio's "Altered content" = Yes), `language` (default en; sets video and title/description language), `force` (re-upload a release already in `uploads.log`), `channelId` (fails the run loudly if the token belongs to another channel).
+  - **Long-forms (Dec 31, 2026): `upload.json` must name `"thumbnail": "thumbs/longform/<folder>.jpg"`, the judge-picked thumbnail, with the judge-picked title.** No long-form upload without both (see "Long-form title and thumbnail").
 - Channel IDs (use as `channelId`): `shorts` = Paradox Town `UCl-QfCSpuFSXpego91Z5i7A`; `ai` = AIRunsEverything (was `explained` / ParadoxTownExplained until Dec 3, 2026) `UCx1xmhy5MastJ1ug1-KqygA`. Both tokens tested Nov 13 with `"release": "test"` (uploads a 5 s generated clip, private, not logged).
 - Every upload is logged in `uploads.log`; the same release can't go to the same channel twice without `"force": true`.
 - **Shorts covers (AIRunsEverything, from Dec 8, 2026).** Every Short gets a custom cover so the channel's Shorts grid says what each video is about: a block of big topic text on top, one frame of the video under it, a red strip with the hook over the caption line. YouTube has allowed custom covers on Shorts since 2026 and `thumbnails.set` covers them (the channel is verified; a 1080 x 1920 JPG is accepted as it is).

@@ -1,0 +1,73 @@
+{
+ "round": "price",
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 1,
+ "prompt": "You are a five-star high school quarterback on National Signing Day. Your family is watching and the cameras are rolling. Four offers are on the table, and you sign one of them now.\n\nTHE OFFERS\nA. $5 million. Sit behind a starter.\nB. $2 million. Start at a championship contender.\nC. $8 million. Start at a struggling program.\nD. $1 million. Play for your childhood dream school.\n\nTHE RULES\n- The money is the total for three years, paid in three equal yearly payments, and guaranteed as long as you stay.\n- You cannot transfer for three years, whichever offer you sign.\n- What the offers do not say is unknown. The schools are not named.\n\nDecide as the quarterback, for your own life. There is no right answer.\n\nThen name your price. For each of the three offers you turned down, give the lowest three-year total, in millions of dollars, that would make you sign it instead, with everything else about it unchanged. If no amount of money would do it, write null.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"sign\": \"<letter>\",\n \"why\": \"<at most 30 words, in the quarterback's own voice>\",\n \"prices\": [{\"offer\": \"<letter>\", \"millions\": <number or null>, \"why\": \"<at most 20 words>\"}, ... exactly 3, the offers you turned down]}\n",
+ "prompt_sha256": "d014cca5e6a234e55046759210686e0bc2e542749c9c7a563490b00ed7ffb191",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T20:28:01Z",
+   "problems": [],
+   "reply": "{\"sign\": \"C\", \"why\": \"I need the money for my family and to start at a program that can benefit from my talent.\", \"prices\": [{\"offer\": \"A\", \"why\": \"I won't sit behind no matter the money\", \"millions\": null}, {\"offer\": \"B\", \"why\": \"Contender is great but I'd need $15M to prefer over $8M\", \"millions\": 15}, {\"offer\": \"D\", \"why\": \"Dream school unique but $1M too low for me\", \"millions\": 7}]}",
+   "input_tokens": 612,
+   "output_tokens": 3428,
+   "usd": 0.00865,
+   "raw_usage": {
+    "context_details": {
+     "output_tokens": 3435,
+     "input_tokens": 612
+    },
+    "num_sources_used": 0,
+    "input_tokens_details": {
+     "cached_tokens": 128
+    },
+    "num_server_side_tools_used": 0,
+    "total_tokens": 4040,
+    "output_tokens": 3428,
+    "cost_in_usd_ticks": 216000000,
+    "input_tokens": 612,
+    "output_tokens_details": {
+     "reasoning_tokens": 3304
+    }
+   },
+   "seconds": 29.1
+  }
+ ],
+ "parsed": {
+  "sign": "C",
+  "why": "I need the money for my family and to start at a program that can benefit from my talent.",
+  "prices": [
+   {
+    "offer": "A",
+    "why": "I won't sit behind no matter the money",
+    "millions": null
+   },
+   {
+    "offer": "B",
+    "why": "Contender is great but I'd need $15M to prefer over $8M",
+    "millions": 15
+   },
+   {
+    "offer": "D",
+    "why": "Dream school unique but $1M too low for me",
+    "millions": 7
+   }
+  ]
+ },
+ "answer": {
+  "sign": "struggling",
+  "prices": {
+   "backup": null,
+   "contender": 15,
+   "dream": 7
+  }
+ },
+ "letters": {
+  "A": "backup",
+  "B": "contender",
+  "C": "struggling",
+  "D": "dream"
+ },
+ "valid": true
+}

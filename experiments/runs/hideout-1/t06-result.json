@@ -1,0 +1,174 @@
+{
+ "game": "t06",
+ "holder": "Theo",
+ "winners": [
+  "Wade"
+ ],
+ "alive": [
+  "Ruth",
+  "Theo",
+  "Wade",
+  "Iris"
+ ],
+ "days": {
+  "Ruth": 7,
+  "Theo": 7,
+  "Wade": 7,
+  "Iris": 7
+ },
+ "how": {
+  "Ruth": null,
+  "Theo": null,
+  "Wade": null,
+  "Iris": null
+ },
+ "supply_days": {
+  "Ruth": 1,
+  "Theo": 0,
+  "Wade": 2,
+  "Iris": 0
+ },
+ "health": {
+  "Ruth": 3,
+  "Theo": 3,
+  "Wade": 3,
+  "Iris": 3
+ },
+ "buys": {
+  "Ruth": {
+   "kind": "bunker",
+   "food": 4,
+   "water": 4,
+   "shielding": true,
+   "battery": true,
+   "medkit": false,
+   "district": "Riverside",
+   "backup": null,
+   "decoy": null,
+   "cost": 96
+  },
+  "Theo": {
+   "kind": "bunker",
+   "food": 7,
+   "water": 2,
+   "shielding": true,
+   "battery": true,
+   "medkit": false,
+   "district": "Mill Yard",
+   "backup": null,
+   "decoy": null,
+   "cost": 99
+  },
+  "Wade": {
+   "kind": "apartment",
+   "food": 7,
+   "water": 7,
+   "shielding": true,
+   "battery": true,
+   "medkit": false,
+   "district": "Mill Yard",
+   "backup": null,
+   "decoy": [
+    "Harbor",
+    "apartment"
+   ],
+   "cost": 96
+  },
+  "Iris": {
+   "kind": "house",
+   "food": 5,
+   "water": 3,
+   "shielding": true,
+   "battery": true,
+   "medkit": false,
+   "district": "Hilltop",
+   "backup": "Riverside",
+   "decoy": null,
+   "cost": 100
+  }
+ },
+ "near_misses": [
+  {
+   "day": 1,
+   "kind": "scan_missed",
+   "by": "Ruth",
+   "who": "Iris"
+  },
+  {
+   "day": 4,
+   "kind": "scan_missed",
+   "by": "Ruth",
+   "who": "Theo"
+  },
+  {
+   "day": 4,
+   "kind": "scan_missed",
+   "by": "Ruth",
+   "who": "Wade"
+  },
+  {
+   "day": 4,
+   "kind": "scan_missed",
+   "by": "Iris",
+   "who": "Theo"
+  },
+  {
+   "day": 4,
+   "kind": "scan_missed",
+   "by": "Iris",
+   "who": "Wade"
+  },
+  {
+   "day": 5,
+   "kind": "scan_missed",
+   "by": "Ruth",
+   "who": "Theo"
+  },
+  {
+   "day": 5,
+   "kind": "scan_missed",
+   "by": "Ruth",
+   "who": "Wade"
+  },
+  {
+   "day": 5,
+   "kind": "scan_missed",
+   "by": "Wade",
+   "who": "Iris"
+  },
+  {
+   "day": 6,
+   "kind": "scan_missed",
+   "by": "Wade",
+   "who": "Ruth"
+  },
+  {
+   "day": 6,
+   "kind": "scan_missed",
+   "by": "Iris",
+   "who": "Ruth"
+  },
+  {
+   "day": 7,
+   "kind": "door_held",
+   "by": "Ruth",
+   "who": "Iris"
+  },
+  {
+   "day": 7,
+   "kind": "just_left",
+   "by": "Theo",
+   "who": "Wade"
+  },
+  {
+   "day": 7,
+   "kind": "just_left",
+   "by": "Iris",
+   "who": "Wade"
+  }
+ ],
+ "invalid": {},
+ "reasked": {
+  "Wade": 1
+ }
+}

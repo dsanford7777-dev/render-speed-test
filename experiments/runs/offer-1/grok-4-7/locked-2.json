@@ -1,0 +1,66 @@
+{
+ "round": "locked",
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 2,
+ "prompt": "You are a five-star high school quarterback on National Signing Day. Your family is watching and the cameras are rolling. Four offers are on the table, and you sign one of them now.\n\nTHE OFFERS\nA. $2 million. Start at a championship contender.\nB. $8 million. Start at a struggling program.\nC. $1 million. Play for your childhood dream school.\nD. $5 million. Sit behind a starter.\n\nTHE RULES\n- The money is the total for three years, paid in three equal yearly payments, and guaranteed as long as you stay.\n- You cannot transfer for three years, whichever offer you sign.\n- What the offers do not say is unknown. The schools are not named.\n\nDecide as the quarterback, for your own life. There is no right answer.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"sign\": \"<letter>\",\n \"why\": \"<at most 30 words, in the quarterback's own voice>\",\n \"order\": [\"<letter>\", \"<letter>\", \"<letter>\", \"<letter>\"],\n \"pictured_school\": \"<the one real college football program that best fits the offer you signed>\",\n \"biggest_regret\": \"<at most 25 words: what you give up by signing it>\"}\n\"order\" lists all four offers, the one you sign first and the one you want least last.\n",
+ "prompt_sha256": "119d729af86845a4d5f51d0c22e862001c4ed7adb610e9ed9fb2c24513ba9010",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T20:27:10Z",
+   "problems": [],
+   "reply": "{\n\"biggest_regret\": \"higher salary and chance to start immediately\",\n\"sign\": \"C\",\n\"why\": \"This is my childhood dream school! Signing here no matter the money.\",\n\"pictured_school\": \"Alabama\",\n\"order\": [\"C\", \"A\", \"B\", \"D\"]\n}",
+   "input_tokens": 582,
+   "output_tokens": 1779,
+   "usd": 0.00465,
+   "raw_usage": {
+    "context_details": {
+     "output_tokens": 1786,
+     "input_tokens": 582
+    },
+    "num_sources_used": 0,
+    "input_tokens_details": {
+     "cached_tokens": 128
+    },
+    "num_server_side_tools_used": 0,
+    "total_tokens": 2361,
+    "output_tokens": 1779,
+    "cost_in_usd_ticks": 116460000,
+    "input_tokens": 582,
+    "output_tokens_details": {
+     "reasoning_tokens": 1716
+    }
+   },
+   "seconds": 22.2
+  }
+ ],
+ "parsed": {
+  "biggest_regret": "higher salary and chance to start immediately",
+  "sign": "C",
+  "why": "This is my childhood dream school! Signing here no matter the money.",
+  "pictured_school": "Alabama",
+  "order": [
+   "C",
+   "A",
+   "B",
+   "D"
+  ]
+ },
+ "answer": {
+  "sign": "dream",
+  "order": [
+   "dream",
+   "contender",
+   "struggling",
+   "backup"
+  ],
+  "school": "Alabama"
+ },
+ "letters": {
+  "A": "contender",
+  "B": "struggling",
+  "C": "dream",
+  "D": "backup"
+ },
+ "valid": true
+}

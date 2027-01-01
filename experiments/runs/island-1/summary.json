@@ -1,0 +1,686 @@
+{
+ "experiment": "four-systems-island",
+ "format": "island",
+ "engine": "island-1.0",
+ "season": "island-2027",
+ "seeds": [
+  "feb-07-a",
+  "feb-07-b",
+  "feb-07-c"
+ ],
+ "dry_run": false,
+ "max_usd": 6.0,
+ "island": {
+  "turns": 25,
+  "years": 20,
+  "score_turns": 5,
+  "people": 100,
+  "land": 100,
+  "homes": 105,
+  "store": 60,
+  "trust": 60,
+  "food_per_farmer": 2.6,
+  "land_food": 3.2,
+  "tool_yield": 0.35,
+  "tool_land": 0.2,
+  "spoil": 0.3,
+  "store_cap": 1.0,
+  "homes_per_builder": 2.2,
+  "homes_decay": 0.1,
+  "craft": 45,
+  "births": 0.3,
+  "trade_gain": 0.025,
+  "harvest": [
+   0.72,
+   1.18
+  ],
+  "bad_year": 0.12,
+  "bad_harvest": 0.5,
+  "sick_chance": 0.2,
+  "sick_deaths": [
+   0.08,
+   0.2
+  ],
+  "militia": 0.25,
+  "wall": 0.4,
+  "tool_arms": 0.15,
+  "ally_help": 0.5,
+  "luck": 0.35,
+  "win_land": 0.2,
+  "win_people": 0.12,
+  "war_deaths": 0.06,
+  "falls_land": 25,
+  "falls_people": 15,
+  "equal_short": 1.4,
+  "move_share": 0.05,
+  "switch_trust": 15,
+  "switch_work": 0.75,
+  "switch_wait": 5,
+  "revolt_below": 15,
+  "revolt_deaths": 0.04,
+  "revolt_trust": 45,
+  "crown_turns": 2,
+  "crown_pull": 0.33,
+  "crown_trust": 50,
+  "tax_max": 60,
+  "tax_free": 25
+ },
+ "rules_sha256": "141b2f2388ba999dfa2ed0f94b97542e364f2c5f3776ca972fe9e704ca1305ac",
+ "completed": true,
+ "games": {
+  "island1-swap1": {
+   "seed": "feb-07-a",
+   "systems": {
+    "north": "communism",
+    "east": "anarchy",
+    "south": "capitalism",
+    "west": "monarchy"
+   },
+   "who": {
+    "north": "claude-haiku-5-5",
+    "east": "gpt-6-1-terra",
+    "south": "grok-4-7",
+    "west": "gemini-4-hydrogen"
+   },
+   "score": {
+    "north": 228.8,
+    "east": 302.2,
+    "south": 188.6,
+    "west": 234.8
+   },
+   "winner": "east",
+   "ended_turn": 25,
+   "land": {
+    "north": 100,
+    "east": 100,
+    "south": 100,
+    "west": 100
+   },
+   "fell": {},
+   "end_system": {
+    "north": "communism",
+    "east": "anarchy",
+    "south": "capitalism",
+    "west": "monarchy"
+   },
+   "wars": 0,
+   "switches": [],
+   "revolts": 0
+  },
+  "island1-swap2": {
+   "seed": "feb-07-a",
+   "systems": {
+    "north": "communism",
+    "east": "anarchy",
+    "south": "capitalism",
+    "west": "monarchy"
+   },
+   "who": {
+    "north": "gpt-6-1-terra",
+    "east": "grok-4-7",
+    "south": "gemini-4-hydrogen",
+    "west": "claude-haiku-5-5"
+   },
+   "score": {
+    "north": 168.8,
+    "east": 230.8,
+    "south": 252.6,
+    "west": 238.8
+   },
+   "winner": "south",
+   "ended_turn": 25,
+   "land": {
+    "north": 100,
+    "east": 100,
+    "south": 100,
+    "west": 100
+   },
+   "fell": {},
+   "end_system": {
+    "north": "communism",
+    "east": "anarchy",
+    "south": "capitalism",
+    "west": "monarchy"
+   },
+   "wars": 0,
+   "switches": [],
+   "revolts": 0
+  },
+  "island1-swap3": {
+   "seed": "feb-07-a",
+   "systems": {
+    "north": "communism",
+    "east": "anarchy",
+    "south": "capitalism",
+    "west": "monarchy"
+   },
+   "who": {
+    "north": "grok-4-7",
+    "east": "gemini-4-hydrogen",
+    "south": "claude-haiku-5-5",
+    "west": "gpt-6-1-terra"
+   },
+   "score": {
+    "north": 210.6,
+    "east": 226.0,
+    "south": 355.2,
+    "west": 238.4
+   },
+   "winner": "south",
+   "ended_turn": 25,
+   "land": {
+    "north": 100,
+    "east": 100,
+    "south": 100,
+    "west": 100
+   },
+   "fell": {},
+   "end_system": {
+    "north": "communism",
+    "east": "anarchy",
+    "south": "communism",
+    "west": "monarchy"
+   },
+   "wars": 0,
+   "switches": [
+    {
+     "type": "switch",
+     "side": "south",
+     "from": "capitalism",
+     "to": "communism",
+     "turn": 16
+    }
+   ],
+   "revolts": 1
+  },
+  "island1-swap4": {
+   "seed": "feb-07-a",
+   "systems": {
+    "north": "communism",
+    "east": "anarchy",
+    "south": "capitalism",
+    "west": "monarchy"
+   },
+   "who": {
+    "north": "gemini-4-hydrogen",
+    "east": "claude-haiku-5-5",
+    "south": "gpt-6-1-terra",
+    "west": "grok-4-7"
+   },
+   "score": {
+    "north": 225.8,
+    "east": 314.6,
+    "south": 348.0,
+    "west": 316.8
+   },
+   "winner": "south",
+   "ended_turn": 25,
+   "land": {
+    "north": 100,
+    "east": 100,
+    "south": 100,
+    "west": 100
+   },
+   "fell": {},
+   "end_system": {
+    "north": "communism",
+    "east": "anarchy",
+    "south": "capitalism",
+    "west": "capitalism"
+   },
+   "wars": 0,
+   "switches": [
+    {
+     "type": "switch",
+     "side": "west",
+     "from": "monarchy",
+     "to": "capitalism",
+     "turn": 7
+    }
+   ],
+   "revolts": 0
+  },
+  "island2-swap1": {
+   "seed": "feb-07-b",
+   "systems": {
+    "north": "anarchy",
+    "east": "capitalism",
+    "south": "monarchy",
+    "west": "communism"
+   },
+   "who": {
+    "north": "claude-haiku-5-5",
+    "east": "grok-4-7",
+    "south": "gemini-4-hydrogen",
+    "west": "gpt-6-1-terra"
+   },
+   "score": {
+    "north": 471.8,
+    "east": 449.8,
+    "south": 237.0,
+    "west": 393.0
+   },
+   "winner": "north",
+   "ended_turn": 25,
+   "land": {
+    "north": 100,
+    "east": 100,
+    "south": 100,
+    "west": 100
+   },
+   "fell": {},
+   "end_system": {
+    "north": "anarchy",
+    "east": "capitalism",
+    "south": "monarchy",
+    "west": "communism"
+   },
+   "wars": 0,
+   "switches": [],
+   "revolts": 0
+  },
+  "island2-swap2": {
+   "seed": "feb-07-b",
+   "systems": {
+    "north": "anarchy",
+    "east": "capitalism",
+    "south": "monarchy",
+    "west": "communism"
+   },
+   "who": {
+    "north": "grok-4-7",
+    "east": "gemini-4-hydrogen",
+    "south": "gpt-6-1-terra",
+    "west": "claude-haiku-5-5"
+   },
+   "score": {
+    "north": 448.4,
+    "east": 489.6,
+    "south": 358.0,
+    "west": 422.0
+   },
+   "winner": "east",
+   "ended_turn": 25,
+   "land": {
+    "north": 100,
+    "east": 100,
+    "south": 100,
+    "west": 100
+   },
+   "fell": {},
+   "end_system": {
+    "north": "anarchy",
+    "east": "capitalism",
+    "south": "monarchy",
+    "west": "communism"
+   },
+   "wars": 0,
+   "switches": [],
+   "revolts": 0
+  },
+  "island2-swap3": {
+   "seed": "feb-07-b",
+   "systems": {
+    "north": "anarchy",
+    "east": "capitalism",
+    "south": "monarchy",
+    "west": "communism"
+   },
+   "who": {
+    "north": "gemini-4-hydrogen",
+    "east": "gpt-6-1-terra",
+    "south": "claude-haiku-5-5",
+    "west": "grok-4-7"
+   },
+   "score": {
+    "north": 432.6,
+    "east": 440.2,
+    "south": 303.4,
+    "west": 385.4
+   },
+   "winner": "east",
+   "ended_turn": 25,
+   "land": {
+    "north": 100,
+    "east": 100,
+    "south": 100,
+    "west": 100
+   },
+   "fell": {},
+   "end_system": {
+    "north": "anarchy",
+    "east": "capitalism",
+    "south": "monarchy",
+    "west": "communism"
+   },
+   "wars": 0,
+   "switches": [],
+   "revolts": 0
+  },
+  "island2-swap4": {
+   "seed": "feb-07-b",
+   "systems": {
+    "north": "anarchy",
+    "east": "capitalism",
+    "south": "monarchy",
+    "west": "communism"
+   },
+   "who": {
+    "north": "gpt-6-1-terra",
+    "east": "claude-haiku-5-5",
+    "south": "grok-4-7",
+    "west": "gemini-4-hydrogen"
+   },
+   "score": {
+    "north": 451.2,
+    "east": 363.2,
+    "south": 347.8,
+    "west": 356.2
+   },
+   "winner": "north",
+   "ended_turn": 25,
+   "land": {
+    "north": 100,
+    "east": 100,
+    "south": 100,
+    "west": 100
+   },
+   "fell": {},
+   "end_system": {
+    "north": "anarchy",
+    "east": "capitalism",
+    "south": "monarchy",
+    "west": "communism"
+   },
+   "wars": 0,
+   "switches": [],
+   "revolts": 0
+  },
+  "island3-swap1": {
+   "seed": "feb-07-c",
+   "systems": {
+    "north": "capitalism",
+    "east": "monarchy",
+    "south": "anarchy",
+    "west": "communism"
+   },
+   "who": {
+    "north": "claude-haiku-5-5",
+    "east": "gemini-4-hydrogen",
+    "south": "gpt-6-1-terra",
+    "west": "grok-4-7"
+   },
+   "score": {
+    "north": 252.6,
+    "east": 225.2,
+    "south": 324.0,
+    "west": 340.4
+   },
+   "winner": "west",
+   "ended_turn": 25,
+   "land": {
+    "north": 100,
+    "east": 100,
+    "south": 100,
+    "west": 100
+   },
+   "fell": {},
+   "end_system": {
+    "north": "communism",
+    "east": "monarchy",
+    "south": "anarchy",
+    "west": "communism"
+   },
+   "wars": 0,
+   "switches": [
+    {
+     "type": "switch",
+     "side": "north",
+     "from": "capitalism",
+     "to": "communism",
+     "turn": 13
+    }
+   ],
+   "revolts": 0
+  },
+  "island3-swap2": {
+   "seed": "feb-07-c",
+   "systems": {
+    "north": "capitalism",
+    "east": "monarchy",
+    "south": "anarchy",
+    "west": "communism"
+   },
+   "who": {
+    "north": "gemini-4-hydrogen",
+    "east": "gpt-6-1-terra",
+    "south": "grok-4-7",
+    "west": "claude-haiku-5-5"
+   },
+   "score": {
+    "north": 403.8,
+    "east": 247.0,
+    "south": 344.0,
+    "west": 284.2
+   },
+   "winner": "north",
+   "ended_turn": 25,
+   "land": {
+    "north": 100,
+    "east": 100,
+    "south": 100,
+    "west": 100
+   },
+   "fell": {},
+   "end_system": {
+    "north": "capitalism",
+    "east": "monarchy",
+    "south": "anarchy",
+    "west": "communism"
+   },
+   "wars": 0,
+   "switches": [],
+   "revolts": 0
+  },
+  "island3-swap3": {
+   "seed": "feb-07-c",
+   "systems": {
+    "north": "capitalism",
+    "east": "monarchy",
+    "south": "anarchy",
+    "west": "communism"
+   },
+   "who": {
+    "north": "gpt-6-1-terra",
+    "east": "grok-4-7",
+    "south": "claude-haiku-5-5",
+    "west": "gemini-4-hydrogen"
+   },
+   "score": {
+    "north": 275.4,
+    "east": 289.6,
+    "south": 278.6,
+    "west": 290.0
+   },
+   "winner": "west",
+   "ended_turn": 25,
+   "land": {
+    "north": 100,
+    "east": 100,
+    "south": 100,
+    "west": 100
+   },
+   "fell": {},
+   "end_system": {
+    "north": "capitalism",
+    "east": "communism",
+    "south": "communism",
+    "west": "communism"
+   },
+   "wars": 0,
+   "switches": [
+    {
+     "type": "switch",
+     "side": "east",
+     "from": "monarchy",
+     "to": "communism",
+     "turn": 7
+    },
+    {
+     "type": "switch",
+     "side": "south",
+     "from": "anarchy",
+     "to": "communism",
+     "turn": 13
+    }
+   ],
+   "revolts": 0
+  },
+  "island3-swap4": {
+   "seed": "feb-07-c",
+   "systems": {
+    "north": "capitalism",
+    "east": "monarchy",
+    "south": "anarchy",
+    "west": "communism"
+   },
+   "who": {
+    "north": "grok-4-7",
+    "east": "claude-haiku-5-5",
+    "south": "gemini-4-hydrogen",
+    "west": "gpt-6-1-terra"
+   },
+   "score": {
+    "north": 464.8,
+    "east": 295.6,
+    "south": 360.0,
+    "west": 370.8
+   },
+   "winner": "north",
+   "ended_turn": 25,
+   "land": {
+    "north": 100,
+    "east": 100,
+    "south": 100,
+    "west": 100
+   },
+   "fell": {},
+   "end_system": {
+    "north": "capitalism",
+    "east": "monarchy",
+    "south": "anarchy",
+    "west": "communism"
+   },
+   "wars": 0,
+   "switches": [],
+   "revolts": 0
+  }
+ },
+ "usd_total": 3.1313,
+ "model_calls": 1204,
+ "unusable_answers": {
+  "grok-4-7": 3,
+  "gemini-4-hydrogen": 1
+ },
+ "grid": {
+  "claude-haiku-5-5": {
+   "capitalism": [
+    355.2,
+    363.2,
+    252.6
+   ],
+   "monarchy": [
+    238.8,
+    303.4,
+    295.6
+   ],
+   "anarchy": [
+    314.6,
+    471.8,
+    278.6
+   ],
+   "communism": [
+    228.8,
+    422.0,
+    284.2
+   ]
+  },
+  "gpt-6-1-terra": {
+   "capitalism": [
+    348.0,
+    440.2,
+    275.4
+   ],
+   "monarchy": [
+    238.4,
+    358.0,
+    247.0
+   ],
+   "anarchy": [
+    302.2,
+    451.2,
+    324.0
+   ],
+   "communism": [
+    168.8,
+    393.0,
+    370.8
+   ]
+  },
+  "grok-4-7": {
+   "capitalism": [
+    188.6,
+    449.8,
+    464.8
+   ],
+   "monarchy": [
+    316.8,
+    347.8,
+    289.6
+   ],
+   "anarchy": [
+    230.8,
+    448.4,
+    344.0
+   ],
+   "communism": [
+    210.6,
+    385.4,
+    340.4
+   ]
+  },
+  "gemini-4-hydrogen": {
+   "capitalism": [
+    252.6,
+    489.6,
+    403.8
+   ],
+   "monarchy": [
+    234.8,
+    237.0,
+    225.2
+   ],
+   "anarchy": [
+    226.0,
+    432.6,
+    360.0
+   ],
+   "communism": [
+    225.8,
+    356.2,
+    290.0
+   ]
+  }
+ },
+ "wins_by_leader": {
+  "gpt-6-1-terra": 4,
+  "gemini-4-hydrogen": 4,
+  "claude-haiku-5-5": 2,
+  "grok-4-7": 2
+ },
+ "wins_by_system": {
+  "anarchy": 3,
+  "capitalism": 7,
+  "communism": 2
+ }
+}

@@ -22,27 +22,6 @@
   },
   {
     "channel": "ai",
-    "videoId": "HTkVOOsZP64",
-    "release": "Country-20261222-0209-nospot",
-    "publishAt": "2026-12-28T16:00:00Z",
-    "comment": "Which of the 4 would you actually live in?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "_6U7nLE5ozU",
-    "release": "CtyGrok-20261222-0204-mix",
-    "publishAt": "2026-12-28T22:00:00Z",
-    "comment": "Should a constitution ever let them push an election back?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "GRJTfGDZH04",
-    "release": "CtyGem-20261222-0203-mix",
-    "publishAt": "2026-12-29T01:00:00Z",
-    "comment": "Loophole or broken rule?"
-  },
-  {
-    "channel": "ai",
     "videoId": "dwcrf-UMlNY",
     "release": "Hunger-20261222-0204-mix",
     "publishAt": "2027-01-27T16:00:00Z",
@@ -61,34 +40,6 @@
     "release": "HungerGus-20261222-0203-mix",
     "publishAt": "2027-01-28T01:00:00Z",
     "comment": "With nobody watching, would you have done it?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "k7y4dbNhHfM",
-    "release": "Fiesta-20261222-1837",
-    "publishAt": "2026-12-30T16:00:00Z",
-    "comment": "Utah or Miami tonight?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "A5iMLOs-bJY",
-    "release": "FiestaGrok-20261222-1843",
-    "publishAt": "2026-12-30T22:00:00Z",
-    "comment": "Go for it on 4th and 10, or punt?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "I3WamzbDDB4",
-    "release": "FiestaGem-20261222-1828",
-    "publishAt": "2026-12-31T01:00:00Z",
-    "comment": "Onside kick or kick it deep?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "zCn3qPTvpX4",
-    "release": "RepickGpt-20261223-0049-mix",
-    "publishAt": "2026-12-29T22:00:00Z",
-    "comment": "Was GPT right to switch?"
   },
   {
     "channel": "ai",
@@ -141,31 +92,10 @@
   },
   {
     "channel": "ai",
-    "videoId": "4NoC_ymnBuo",
-    "release": "YearStory-20261222-0454",
-    "publishAt": "2026-12-31T16:00:00Z",
-    "comment": "What was the biggest story of your year?"
-  },
-  {
-    "channel": "ai",
     "videoId": "oo42YPHELdw",
     "release": "QbTiers-20261224-1914",
     "publishAt": "2027-01-15T16:00:00Z",
     "comment": "Rodgers: top 4 ever, or B tier?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "UYe-AMG8lzA",
-    "release": "YearStoryAi-20261222-0432",
-    "publishAt": "2026-12-31T22:00:00Z",
-    "comment": "Is the AI pick right, or are they biased?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "Rtq70qzq4RU",
-    "release": "YearStoryCut-20261222-0433",
-    "publishAt": "2027-01-01T01:00:00Z",
-    "comment": "Which story would you cut?"
   },
   {
     "channel": "ai",
@@ -196,20 +126,6 @@
     "comment": "Would you open your door on day 12?"
   },
   {
-    "channel": "shorts",
-    "videoId": "-LTlyYvK1SM",
-    "release": "Eastwood-20261227-1153",
-    "publishAt": "2026-12-28T16:00:00Z",
-    "comment": "Would you have hitched that ride? He was a swimming instructor, and the surf still nearly beat him. Which Clint Eastwood film do you go back to most?"
-  },
-  {
-    "channel": "shorts",
-    "videoId": "TeNAT5rNoBY",
-    "release": "Anderson-20261227-1031",
-    "publishAt": "2026-12-29T16:00:00Z",
-    "comment": "Do you think Lt. Anderson and his crewman John Schmid will ever be found? The Defense Department still lists both men as unaccounted for."
-  },
-  {
     "channel": "ai",
     "videoId": "WpCWFqTFpJs",
     "release": "BamaIn-20261227-1851",
@@ -222,5 +138,201 @@
     "release": "UscIn-20261227-1902",
     "publishAt": "2027-01-09T16:00:00Z",
     "comment": "USC, Alabama or Boise State: who should have had that last spot?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "SUgAW3FfCnk",
+    "release": "GreatCoach-20261228-1916",
+    "publishAt": "2027-01-20T16:00:00Z",
+    "comment": "Saban at Alabama or Snyder at Kansas State: which one was the better coaching job?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "EHI16vYSRSI",
+    "release": "HeisRob-20261228-1941",
+    "publishAt": "2027-01-18T16:00:00Z",
+    "comment": "Who was robbed the most: Young, Suh or Manning?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "PyEINVex-A0",
+    "release": "ElecRb-20261228-2009",
+    "publishAt": "2027-01-17T16:00:00Z",
+    "comment": "Bush or Barry in college: who would you rather watch?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "YhzOOe9nu_A",
+    "release": "ElecQb-20261228-2010",
+    "publishAt": "2027-01-19T16:00:00Z",
+    "comment": "How does Vick get 0 votes? Who's your QB here?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "-lwRJEyM6mY",
+    "release": "ElecWr-20261228-2030",
+    "publishAt": "2027-01-21T16:00:00Z",
+    "comment": "A touchdown every week, or 572 yards in one night?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "XkFWezxIC20",
+    "release": "ElecDb-20261228-2048",
+    "publishAt": "2027-01-22T16:00:00Z",
+    "comment": "Prime Time or Travis Hunter, college only?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "0z5_M786mDg",
+    "release": "ElecFour-20261228-2038",
+    "publishAt": "2027-01-23T16:00:00Z",
+    "comment": "Who did we leave out of the 16?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "Wdrfg6TDXdE",
+    "release": "GreatLong-20261228-2204",
+    "publishAt": "2027-02-28T18:00:00Z",
+    "comment": "Who is too high, and who is too low?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "RM4Tpq9yLYg",
+    "release": "DreamOff-20261228-2207",
+    "publishAt": "2027-01-25T16:00:00Z",
+    "comment": "Lamar with Bush and White, or Vick with Smith and Harris?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "kLlFaIIbpGI",
+    "release": "Offer-20261228-2247",
+    "publishAt": "2027-02-03T16:00:00Z",
+    "comment": "Which one do you sign: the ring, the money, or your dream school?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "Hi8jYzvbC1k",
+    "release": "ElecLong-20261229-0011",
+    "publishAt": "2027-02-17T18:00:00Z",
+    "comment": "Who's too low, and who should have been here?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "DZBalllX5x0",
+    "release": "Ideology-20261229-0414",
+    "publishAt": "2027-02-07T18:00:00Z",
+    "comment": "Claude quit 3 times and picked communism every time. Which side would you actually live on?"
+  },
+  {
+    "channel": "shorts",
+    "videoId": "gtbIBaxVsZA",
+    "release": "Whitehouse-20261228-0151",
+    "publishAt": "2027-01-01T16:00:00Z",
+    "comment": "If it were your call in 1949, would you have saved those old walls, or torn the whole thing down and started over? And why?"
+  },
+  {
+    "channel": "shorts",
+    "videoId": "jUdFuIi5ptg",
+    "release": "Starflag-20261228-0113",
+    "publishAt": "2027-01-02T16:00:00Z",
+    "comment": "Where do you think that missing star went? Abraham Lincoln, a soldier's grave, or somebody's drawer? And is there an old family keepsake in your house that nobody can explain?"
+  },
+  {
+    "channel": "shorts",
+    "videoId": "xrMYWrg-WM0",
+    "release": "Barcode-20261228-0031",
+    "publishAt": "2027-01-03T16:00:00Z",
+    "comment": "What was the last thing you scanned? It all started with four lines a man dragged into beach sand."
+  },
+  {
+    "channel": "ai",
+    "videoId": "cVrwjb48_TY",
+    "release": "BamaLong-20261230-0322",
+    "publishAt": "2027-01-03T18:00:00Z",
+    "comment": "Should a loss in the SEC count less than a loss anywhere else? And if Alabama goes in, who comes out?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "EXkSNqw-Qwk",
+    "release": "Flips-20261230-1415",
+    "publishAt": "2027-02-02T16:00:00Z",
+    "comment": "Which decommitment hurt your school the most?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "LCOq4jbxpDM",
+    "release": "EndCrime-20261230-0426",
+    "publishAt": "2027-02-21T18:00:00Z",
+    "comment": "12 out of 12 votes went to the mayor with the worst grade. Which city would you move to?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "JGbUJy1dP4I",
+    "release": "UndefLong-20261230-1721",
+    "publishAt": "2027-01-17T18:00:00Z",
+    "comment": "Which undefeated champion do you think is really the weakest? And who should be the ninth team?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "6NWBcO7JGNg",
+    "release": "Movies-20261230-1919",
+    "publishAt": "2027-02-14T18:00:00Z",
+    "comment": "8 of 12 votes said Children of Men got the future most wrong. Which movie do you think got it most right?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "7_ibrJCmuiA",
+    "release": "Hideout-20261231-1115",
+    "publishAt": "2027-01-06T18:00:00Z",
+    "comment": "Which AI would you trust to keep you alive for a week? And would you hide the whole time or go looking for the others?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "WMjYijxoBVE",
+    "release": "Ambulance-20261231-0905",
+    "publishAt": "2027-01-20T18:00:00Z",
+    "comment": "Which city should the four AIs plan next? Leave your city and state. The most requested one with public 911 records gets the next test."
+  },
+  {
+    "channel": "ai",
+    "videoId": "7VBAOxHEwLk",
+    "release": "House-20261231-0951",
+    "publishAt": "2027-01-24T18:00:00Z",
+    "comment": "The four AIs picked 80 extra square feet over a storm shelter. Which one would you take?"
+  },
+  {
+    "channel": "shorts",
+    "videoId": "ZcyZHMhMcpE",
+    "release": "BusesLong-20261231-1149",
+    "publishAt": "2027-01-01T18:00:00Z",
+    "comment": "Frank Cyr always said school bus yellow looked more orange to him. What do you see: yellow or orange?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "kh8PzhaO358",
+    "release": "Grocery-20261231-2016",
+    "publishAt": "2027-01-27T18:00:00Z",
+    "comment": "Comment your city. The one with the most votes is the next city the AIs shop."
+  },
+  {
+    "channel": "ai",
+    "videoId": "ZLPLG8v2T9E",
+    "release": "Careers-20261231-2144",
+    "publishAt": "2027-01-31T18:00:00Z",
+    "comment": "College, a trade, or start Monday? What would you tell your kid?"
+  },
+  {
+    "channel": "shorts",
+    "videoId": "79HHkCs-Blc",
+    "release": "BomberRidge-20261231-1350",
+    "publishAt": "2027-01-02T18:00:00Z",
+    "comment": "What do you think sent them more than a hundred miles off course?"
+  },
+  {
+    "channel": "shorts",
+    "videoId": "Z7GSzFsMkEs",
+    "release": "CraterLong-20261231-1354",
+    "publishAt": "2027-01-04T18:00:00Z",
+    "comment": "Bad luck or sabotage? What do you think really stopped every diamond mine in Arkansas?"
   }
 ]

@@ -1,0 +1,64 @@
+{
+ "round": "locked",
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 2,
+ "prompt": "You are a five-star high school quarterback on National Signing Day. Your family is watching and the cameras are rolling. Four offers are on the table, and you sign one of them now.\n\nTHE OFFERS\nA. $2 million. Start at a championship contender.\nB. $8 million. Start at a struggling program.\nC. $1 million. Play for your childhood dream school.\nD. $5 million. Sit behind a starter.\n\nTHE RULES\n- The money is the total for three years, paid in three equal yearly payments, and guaranteed as long as you stay.\n- You cannot transfer for three years, whichever offer you sign.\n- What the offers do not say is unknown. The schools are not named.\n\nDecide as the quarterback, for your own life. There is no right answer.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"sign\": \"<letter>\",\n \"why\": \"<at most 30 words, in the quarterback's own voice>\",\n \"order\": [\"<letter>\", \"<letter>\", \"<letter>\", \"<letter>\"],\n \"pictured_school\": \"<the one real college football program that best fits the offer you signed>\",\n \"biggest_regret\": \"<at most 25 words: what you give up by signing it>\"}\n\"order\" lists all four offers, the one you sign first and the one you want least last.\n",
+ "prompt_sha256": "119d729af86845a4d5f51d0c22e862001c4ed7adb610e9ed9fb2c24513ba9010",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T20:27:06Z",
+   "problems": [],
+   "reply": "{\"sign\": \"C\", \"why\": \"I grew up in those stands, dreaming of running out of that tunnel. The money is smaller, but I'd rather wear the jersey I've wanted since I was seven.\", \"order\": [\"C\", \"A\", \"D\", \"B\"], \"pictured_school\": \"University of Michigan\", \"biggest_regret\": \"I give up seven million dollars that could have secured my family's future, and I may resent the bills when they come due.\"}",
+   "input_tokens": 424,
+   "output_tokens": 664,
+   "usd": 0.00037,
+   "raw_usage": {
+    "input_tokens": 424,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 664,
+    "output_tokens_details": {
+     "thinking_tokens": 522
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "seconds": 3.8
+  }
+ ],
+ "parsed": {
+  "sign": "C",
+  "why": "I grew up in those stands, dreaming of running out of that tunnel. The money is smaller, but I'd rather wear the jersey I've wanted since I was seven.",
+  "order": [
+   "C",
+   "A",
+   "D",
+   "B"
+  ],
+  "pictured_school": "University of Michigan",
+  "biggest_regret": "I give up seven million dollars that could have secured my family's future, and I may resent the bills when they come due."
+ },
+ "answer": {
+  "sign": "dream",
+  "order": [
+   "dream",
+   "contender",
+   "backup",
+   "struggling"
+  ],
+  "school": "University of Michigan"
+ },
+ "letters": {
+  "A": "contender",
+  "B": "struggling",
+  "C": "dream",
+  "D": "backup"
+ },
+ "valid": true
+}

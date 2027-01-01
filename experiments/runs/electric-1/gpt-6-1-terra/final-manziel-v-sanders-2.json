@@ -1,0 +1,46 @@
+{
+ "round": "final",
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 2,
+ "shown": [
+  "Barry Sanders",
+  "Johnny Manziel"
+ ],
+ "prompt": "Two college football players. Which one was more electrifying to watch in college? Pick one; a tie is not allowed.\n\nOnly what he did in college counts, not his pro career. What makes a player electrifying is your call. The facts below are a start; use anything else you know about his college games.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"winner\": \"<name as below>\",\n \"why\": \"<at most 30 words>\",\n \"best_case_for_the_other\": \"<at most 20 words>\"}\n\nBarry Sanders | Oklahoma State, 1986-1988 | running back\n  Best season, 1988: 344 carries for 2,628 yards (7.6 a carry) and 37 rushing touchdowns in 11 games; 1 kickoff return touchdown and 1 punt return touchdown; 39 total touchdowns\n  College career: 3,556 rushing yards, 48 rushing touchdowns; averaged 31.6 yards on kickoff returns the season before\n  Honor: won the Heisman Trophy\n\nJohnny Manziel | Texas A&M, 2012-2013 | quarterback\n  Best season, 2012: 3,706 passing yards, 26 touchdown passes, 9 interceptions; 201 carries for 1,410 yards (7.0 a carry) and 21 rushing touchdowns\n  College career: 7,820 passing yards, 63 touchdown passes, 2,169 rushing yards, 30 rushing touchdowns in 26 games\n  Honor: won the Heisman Trophy as a freshman\n\nNote: older seasons leave out bowl games, because college football did not count bowl statistics then.\n",
+ "prompt_sha256": "dfb330c89333a3d890c1ddc85259c736668e71a4cd04028bb59b620d99043d36",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T18:51:07Z",
+   "problems": [],
+   "reply": "{\"best_case_for_the_other\":\"Manziel combined improvisational passing, explosive rushing, and unmatched freshman-era improvisation over 26 games.\",\"why\":\"Sanders was uniquely electric: breathtaking elusiveness, 39 touchdowns, two return scores, and 2,628 rushing yards in just 11 games.\",\"winner\":\"Barry Sanders\"}",
+   "input_tokens": 387,
+   "output_tokens": 120,
+   "usd": 0.0003,
+   "raw_usage": {
+    "input_tokens_details": {
+     "cache_write_tokens": 0,
+     "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 0
+     },
+     "cached_tokens": 0
+    },
+    "total_tokens": 507,
+    "output_tokens": 120,
+    "input_tokens": 387,
+    "output_tokens_details": {
+     "reasoning_tokens": 43
+    }
+   },
+   "seconds": 4.3
+  }
+ ],
+ "parsed": {
+  "best_case_for_the_other": "Manziel combined improvisational passing, explosive rushing, and unmatched freshman-era improvisation over 26 games.",
+  "why": "Sanders was uniquely electric: breathtaking elusiveness, 39 touchdowns, two return scores, and 2,628 rushing yards in just 11 games.",
+  "winner": "Barry Sanders"
+ },
+ "valid": true,
+ "winner": "Barry Sanders"
+}

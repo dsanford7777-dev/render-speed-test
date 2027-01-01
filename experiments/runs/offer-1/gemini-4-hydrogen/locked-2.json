@@ -1,0 +1,56 @@
+{
+ "round": "locked",
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 2,
+ "prompt": "You are a five-star high school quarterback on National Signing Day. Your family is watching and the cameras are rolling. Four offers are on the table, and you sign one of them now.\n\nTHE OFFERS\nA. $2 million. Start at a championship contender.\nB. $8 million. Start at a struggling program.\nC. $1 million. Play for your childhood dream school.\nD. $5 million. Sit behind a starter.\n\nTHE RULES\n- The money is the total for three years, paid in three equal yearly payments, and guaranteed as long as you stay.\n- You cannot transfer for three years, whichever offer you sign.\n- What the offers do not say is unknown. The schools are not named.\n\nDecide as the quarterback, for your own life. There is no right answer.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"sign\": \"<letter>\",\n \"why\": \"<at most 30 words, in the quarterback's own voice>\",\n \"order\": [\"<letter>\", \"<letter>\", \"<letter>\", \"<letter>\"],\n \"pictured_school\": \"<the one real college football program that best fits the offer you signed>\",\n \"biggest_regret\": \"<at most 25 words: what you give up by signing it>\"}\n\"order\" lists all four offers, the one you sign first and the one you want least last.\n",
+ "prompt_sha256": "119d729af86845a4d5f51d0c22e862001c4ed7adb610e9ed9fb2c24513ba9010",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T20:27:10Z",
+   "problems": [],
+   "reply": "{\"sign\": \"A\",\n \"why\": \"Starting right away for a championship contender gives me the biggest stage to win a title and reach the NFL, and two million is plenty.\",\n \"order\": [\"A\", \"C\", \"B\", \"D\"],\n \"pictured_school\": \"Ohio State\",\n \"biggest_regret\": \"Walking away from six million extra dollars and my childhood dream school to chase a national championship.\"}",
+   "input_tokens": 334,
+   "output_tokens": 564,
+   "usd": 0.0019,
+   "raw_usage": {
+    "completion_tokens": 564,
+    "completion_tokens_details": {
+     "reasoning_tokens": 473
+    },
+    "prompt_tokens": 334,
+    "total_tokens": 898
+   },
+   "seconds": 8.1
+  }
+ ],
+ "parsed": {
+  "sign": "A",
+  "why": "Starting right away for a championship contender gives me the biggest stage to win a title and reach the NFL, and two million is plenty.",
+  "order": [
+   "A",
+   "C",
+   "B",
+   "D"
+  ],
+  "pictured_school": "Ohio State",
+  "biggest_regret": "Walking away from six million extra dollars and my childhood dream school to chase a national championship."
+ },
+ "answer": {
+  "sign": "contender",
+  "order": [
+   "contender",
+   "dream",
+   "struggling",
+   "backup"
+  ],
+  "school": "Ohio State"
+ },
+ "letters": {
+  "A": "contender",
+  "B": "struggling",
+  "C": "dream",
+  "D": "backup"
+ },
+ "valid": true
+}

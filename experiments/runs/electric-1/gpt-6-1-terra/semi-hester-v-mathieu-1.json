@@ -1,0 +1,46 @@
+{
+ "round": "semi",
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 1,
+ "shown": [
+  "Tyrann Mathieu",
+  "Devin Hester"
+ ],
+ "prompt": "Two college football players. Which one was more electrifying to watch in college? Pick one; a tie is not allowed.\n\nOnly what he did in college counts, not his pro career. What makes a player electrifying is your call. The facts below are a start; use anything else you know about his college games.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"winner\": \"<name as below>\",\n \"why\": \"<at most 30 words>\",\n \"best_case_for_the_other\": \"<at most 20 words>\"}\n\nTyrann Mathieu | LSU, 2010-2011 | cornerback and punt returner\n  Best season, 2011: 6 forced fumbles, 2 interceptions, 2 fumbles returned for touchdowns and 2 punts returned for touchdowns\n  College career: 11 forced fumbles and 4 interceptions in 26 games\n  Honor: finished fifth in the Heisman vote as a cornerback\n\nDevin Hester | Miami, 2003-2005 | cornerback and return man\n  Best season, 2004: 19 punt returns for 326 yards (17.2 a return) and 3 touchdowns; 15 kickoff returns for 389 yards and 1 touchdown; 4 interceptions\n  College career: 4 punt return and 2 kickoff return touchdowns; 638 punt return yards, 1,019 kickoff return yards, 5 interceptions; also scored on a run, a catch and a blocked field goal\n  Honor: All-American as a kick returner\n\nNote: older seasons leave out bowl games, because college football did not count bowl statistics then.\n",
+ "prompt_sha256": "81b7f1aada57ea83ba7f3421656f9f0b90677c7f9cd3b1d20d5e3112966ed3c2",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T18:48:06Z",
+   "problems": [],
+   "reply": "{\"best_case_for_the_other\":\"Hester was arguably the most terrifying pure return specialist, capable of scoring from punts, kickoffs, and even a blocked field goal.\",\"why\":\"Mathieu combined breathtaking punt returns with relentless, game-changing defense: 11 forced fumbles, touchdowns on punts and fumbles, and a fifth-place Heisman finish.\",\"winner\":\"Tyrann Mathieu\"}",
+   "input_tokens": 385,
+   "output_tokens": 140,
+   "usd": 0.00035,
+   "raw_usage": {
+    "input_tokens_details": {
+     "cache_write_tokens": 0,
+     "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 0
+     },
+     "cached_tokens": 0
+    },
+    "total_tokens": 525,
+    "output_tokens": 140,
+    "input_tokens": 385,
+    "output_tokens_details": {
+     "reasoning_tokens": 53
+    }
+   },
+   "seconds": 5.0
+  }
+ ],
+ "parsed": {
+  "best_case_for_the_other": "Hester was arguably the most terrifying pure return specialist, capable of scoring from punts, kickoffs, and even a blocked field goal.",
+  "why": "Mathieu combined breathtaking punt returns with relentless, game-changing defense: 11 forced fumbles, touchdowns on punts and fumbles, and a fifth-place Heisman finish.",
+  "winner": "Tyrann Mathieu"
+ },
+ "valid": true,
+ "winner": "Tyrann Mathieu"
+}
