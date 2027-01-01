@@ -1,0 +1,26 @@
+name: Vacation fare test
+# Free: asks the Aviasales Data API for fares and no AI. Rules: experiments/vacation/README.md. Push fare-test.json to run it.
+on:
+  push:
+    branches: [claude/project-thread-n153ci]
+    paths: [fare-test.json]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python experiments/vacation/fare_test.py --selftest
+      - env:
+          AVIASALES_TOKEN: ${{ secrets.AVIASALES_TOKEN }}
+        run: python experiments/vacation/fare_test.py experiments/vacation/fare-test-result.json
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experiments/vacation/fare-test-result.json
+          git commit -m "Vacation fare test result"
+          git push
