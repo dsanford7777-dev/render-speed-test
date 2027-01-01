@@ -1,46 +1,20 @@
 [
   {
     "channel": "ai",
-    "action": "list_pending",
-    "videoIds": [
-      "dwcrf-UMlNY",
-      "ixTMt8W9T_4",
-      "B1A6ByuSYTU",
-      "IDNJdBjG-_E",
-      "agm6ccp0fsk",
-      "lRhOGoLFLEk",
-      "W4Cq4hJ9Oog",
-      "r7hlrfzHMVQ",
-      "XpWa6mpmB44",
-      "oo42YPHELdw",
-      "8mRLIykekCM",
-      "SprcdqfTsvc",
-      "pdWoxCq4w6w",
-      "QzqfCp13XXg",
-      "WpCWFqTFpJs",
-      "Ey8xhxVcayw",
-      "SUgAW3FfCnk",
-      "EHI16vYSRSI",
-      "PyEINVex-A0",
-      "YhzOOe9nu_A",
-      "-lwRJEyM6mY",
-      "XkFWezxIC20",
-      "0z5_M786mDg",
-      "Wdrfg6TDXdE",
-      "RM4Tpq9yLYg",
-      "kLlFaIIbpGI",
-      "Hi8jYzvbC1k",
-      "DZBalllX5x0",
-      "cVrwjb48_TY",
-      "EXkSNqw-Qwk",
-      "LCOq4jbxpDM",
-      "JGbUJy1dP4I",
-      "6NWBcO7JGNg",
-      "7_ibrJCmuiA",
-      "WMjYijxoBVE",
-      "7VBAOxHEwLk",
-      "kh8PzhaO358",
-      "ZLPLG8v2T9E"
-    ]
+    "videoId": "Hi8jYzvbC1k",
+    "action": "schedule",
+    "title": "4 AIs Ranked the 16 Most Electrifying College Football Players, Then Voted Differently",
+    "publishAt": "2027-02-17T12:00:00-06:00"
+  },
+  {
+    "channel": "ai",
+    "videoId": "7VBAOxHEwLk",
+    "action": "schedule",
+    "title": "4 AIs Got $100,000 Each to Design a House. Look What They Left Out.",
+    "publishAt": "2027-01-24T12:00:00-06:00"
+  },
+  {
+    "channel": "ai",
+    "action": "list_pending"
   }
 ]
