@@ -1,0 +1,86 @@
+{
+ "experiment": "undefeated-eight",
+ "format": "undefeated",
+ "season": "undefeated-8",
+ "part": 2,
+ "first_round_run": "undefeated-1a",
+ "seed": "0117",
+ "dry_run": false,
+ "max_usd": 2.5,
+ "rules_version": "1",
+ "sha256": "c52075a388b85b1bfc9fd7d627cf37e98875f274358452f450c29d803c551517",
+ "coaches": {
+  "2001 Miami": "gemini-4-hydrogen",
+  "2019 LSU": "grok-4-7",
+  "2005 Texas": "gpt-6-1-terra",
+  "2010 Auburn": "claude-haiku-5-5",
+  "2018 Clemson": "gpt-6-1-terra",
+  "2020 Alabama": "claude-haiku-5-5",
+  "2013 Florida State": "grok-4-7",
+  "2025 Indiana": "gemini-4-hydrogen"
+ },
+ "completed": true,
+ "weakest": "2018 Clemson",
+ "games": {
+  "round-2-game-1": {
+   "teams": [
+    "2001 Miami",
+    "2010 Auburn"
+   ],
+   "models": [
+    "gemini-4-hydrogen",
+    "claude-haiku-5-5"
+   ],
+   "score": [
+    20,
+    39
+   ],
+   "winner": "2010 Auburn",
+   "loser": "2001 Miami",
+   "overtimes": 0,
+   "decisions": 58,
+   "chart_coach_calls": 0
+  },
+  "round-2-game-2": {
+   "teams": [
+    "2018 Clemson",
+    "2025 Indiana"
+   ],
+   "models": [
+    "gpt-6-1-terra",
+    "gemini-4-hydrogen"
+   ],
+   "score": [
+    17,
+    45
+   ],
+   "winner": "2025 Indiana",
+   "loser": "2018 Clemson",
+   "overtimes": 0,
+   "decisions": 62,
+   "chart_coach_calls": 0
+  },
+  "round-3-last-game": {
+   "teams": [
+    "2001 Miami",
+    "2018 Clemson"
+   ],
+   "models": [
+    "gemini-4-hydrogen",
+    "gpt-6-1-terra"
+   ],
+   "score": [
+    38,
+    31
+   ],
+   "winner": "2001 Miami",
+   "loser": "2018 Clemson",
+   "overtimes": 0,
+   "decisions": 71,
+   "chart_coach_calls": 0
+  }
+ },
+ "usd_total": 0.4571,
+ "model_calls": 191,
+ "unusable_answers": {}
+}

@@ -11,7 +11,7 @@ through the title games of Dec 4 and 5).
 |---|---|---|
 | 0, 7 | SEC 1st 12 of 12, ACC 4th 12 of 12 | checker, summary.json of both runs |
 | 1 | Purdue, 3-9, hardest schedule in the country | seg 49 (opponents' records v all 138 teams) |
-| 44 | next test: the all-time 4-team playoff | the Jan 14 episode; check again before narrating |
+| 44 | next long one: 16 coaches, the coach or the school | the coaches long video, Fri Jan 22 (Wdrfg6TDXdE); check again before narrating |
 | 3-6 | 901 games, no polls, no rankings, no playoff; rank ten; own meaning of tough; 3 tries | the run prompt |
 | 8-10 | 31-3 in all 12 answers; 24-8, 31-11, 20-19 (FBS teams outside the conference); winning record v all 9 | checker; pack section 2 |
 | 11-13 | power v power 7-12, 4-7, 5-7, 13-3; Notre Dame is an independent and is not in it | checker, counted from games.csv |
@@ -30,7 +30,7 @@ through the title games of Dec 4 and 5).
 | 59-62 | 9-3, GPT x3; Pac-12 3-0 v Mountain West, 0-12 v power; Mountain West 1-9 v power, UNLV 39-31 California; MAC 10, CUSA 2 | checker |
 | 63-71 | the real bowls and playoff | bowls-2026/results.json, picks-2026.json (two sources each); counted twice |
 | 72-75 | the verdict | segs 8-13, 30, 43, 49 |
-| 76 | next: the all-time 4-team playoff | Thu Jan 14 episode, uploaded; check again before narrating |
+| 76 | next: the 16 coaches | same as seg 44 |
 
 For the description: Grok's tries 1 and 3 of the trade question broke its rules and are left out. Claude's first three trade
 answers were cut off by our length limit, so its answers come from a second run of the same prompt with a higher limit.

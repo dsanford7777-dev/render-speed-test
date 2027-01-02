@@ -103,7 +103,7 @@ LINES = [
 "But maybe {number one|number 1} is the wrong question. Tough can mean 3 different things. So we asked about all 3.",
 "First. Whose best teams are the best? The SEC almost lost this one. 7 answers said the SEC. 5 said the Big 12. Gemini said the Big 12 every time.",
 "Second. Which conference is hardest from top to bottom? This time the SEC did lose. The Big Ten got 6 votes. The Big 12 got 3. And the SEC got 3.",
-"Think about that. Half of the answers said the Big Ten was the deepest conference in the country. The same Big Ten whose losing teams went 3-6. And not one answer made it number 1. Hey, real quick. If you're enjoying this, a subscribe really helps. Our next test is 4 of the best teams ever, in one playoff.",
+"Think about that. Half of the answers said the Big Ten was the deepest conference in the country. The same Big Ten whose losing teams went 3-6. And not one answer made it number 1. Hey, real quick. If you're enjoying this, a subscribe really helps. Our next long one takes 16 of the greatest coaches ever, and asks if it was the coach or the school.",
 "And third. Which team played the hardest schedule in the country? Half of the answers said Texas.",
 "That's a good pick. Texas played 10 teams with winning records. Nobody in the country played more.",
 "But Gemini picked a team that went 3-9. It picked it all 3 times. Purdue.",
@@ -139,7 +139,7 @@ f"Put that together with the season, power conferences only, and the SEC goes fr
 "If you mean the best record against everybody else, it's the SEC. 12 answers out of 12, and the scores back it up.",
 "If you mean the best 3 teams, the Big 12 has a real case. If you mean week after week, with no easy games, half of these answers said the Big Ten.",
 "And if you mean the worst schedule to be handed, don't ask Texas. Ask Purdue.",
-"So tell us what tough means to you. And tell us who's number 2. Next, 4 of the best teams ever play a playoff.",
+"So tell us what tough means to you. And tell us who's number 2. Next, 16 great coaches. Was it the coach, or the school?",
 ]
 
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()

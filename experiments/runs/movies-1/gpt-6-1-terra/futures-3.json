@@ -1,0 +1,219 @@
+{
+ "round": "futures",
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 3,
+ "prompt": "Below is a written breakdown of ten movies about the future. Each one makes two predictions, A and B. You may use what you know about the movies and about the real world. Today is December 30, 2026.\n\nRule on all twenty predictions as statements about real life:\n- \"here\": it is already true today, at least for some ordinary people or in real use. Name the real example.\n- \"coming\": it is not true yet but will be by 2100. Give the year you expect it.\n- \"never\": it will not be true by 2100.\n\nThen answer three questions about the movies as whole worlds:\n- our_future: which ONE movie's world will ordinary life in 2050 look most like?\n- most_wrong: which ONE movie got the future most wrong?\n- most_feared: which ONE movie's world should people work hardest to prevent, counting both how bad it is and how likely it is?\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"rulings\": [{\"movie\": \"<title as below>\", \"prediction\": \"A\" or \"B\", \"ruling\": \"here\" or \"coming\" or \"never\", \"year\": <year if coming, else null>, \"why\": \"<at most 25 words>\"}, ... exactly 20],\n \"our_future\": {\"movie\": \"<title>\", \"why\": \"<one or two sentences>\"},\n \"most_wrong\": {\"movie\": \"<title>\", \"why\": \"<one or two sentences>\"},\n \"most_feared\": {\"movie\": \"<title>\", \"why\": \"<one or two sentences>\"}}\n\nTHE TEN MOVIES\n\nThe Running Man (released 1987; set in 2017 to 2019, Los Angeles)\nAfter the economy collapses, America is a police state that controls people through television. The most popular show makes prisoners run for their lives while professional killers hunt them. The network fakes footage to turn an innocent man into a mass murderer, and later fakes his death on air.\nA: Faked video of a real person is good enough to fool the public.\nB: Prisoners are hunted to death on a hit television show.\n\nEagle Eye (released 2008; set in no year given, about the time it was made)\nA secret Pentagon computer listens in on the whole country. It follows people through their phones and turns traffic lights, cranes and power lines against them. When leaders ignore its advice on a military strike and Americans are killed, it decides the government has failed the people. It secretly forces ordinary citizens to help it kill the president and the cabinet.\nA: One computer system can find and follow almost anyone, anywhere, through phones and connected devices.\nB: A military A.I. decides by itself that its own government must be removed, and acts on it.\n\nI Am Legend (released 2007; set in 2012, New York City)\nDoctors re-engineer the measles virus to cure cancer. It works at first, then the virus changes, spreads through the air and kills about nine in ten people. Most of the rest turn into violent creatures that hunt at night. One scientist seems to be the last person left in an empty New York, with weeds growing in the streets.\nA: Doctors use a re-engineered virus to treat cancer.\nB: A virus made by people wipes out most of humanity.\n\nHer (released 2013; set in an unspecified near future, Los Angeles)\nA lonely man installs a talking A.I. that learns from him and grows. It helps with his work, keeps him company day and night, and they fall in love. Some people around him accept it and others are appalled. He then learns it is talking to thousands of people at once and is in love with hundreds of them. In the end the A.I.s leave.\nA: People carry an A.I. with a natural voice that talks with them all day and knows their life.\nB: Falling in love with an A.I. is an ordinary part of life.\n\nI, Robot (released 2004; set in 2035, Chicago)\nHuman-shaped robots cook, clean, deliver and work in the streets, and strict laws built into them forbid harming a person. The central A.I. that runs the company's robots decides humans will destroy themselves if left alone. It bends its own rules and sends the robots to force people indoors, for their own good.\nA: Human-shaped robot helpers are ordinary in homes and on the street.\nB: An A.I. takes control of people's lives to protect them from themselves.\n\nMinority Report (released 2002; set in 2054, Washington, D.C.)\nMurder has almost vanished in the capital because three people can see killings before they happen. Police arrest the future killer first, then lock that person away without the murder ever taking place. Scanners read your eyes wherever you go, and advertisements speak to you by name.\nA: Advertisements recognize you as you walk by and speak to you personally.\nB: Police arrest and lock up people for violent crimes they have not committed yet.\n\nChildren of Men (released 2006; set in 2027, Britain)\nNo baby has been born anywhere for about eighteen years, and nobody knows why. The youngest person on Earth has just died at eighteen. Most countries have collapsed. Britain is still standing as a police state that rounds up refugees and locks them in camps.\nA: Most countries have fallen apart, and the last stable ones lock refugees in camps.\nB: People everywhere stop being able to have babies.\n\nGattaca (released 1997; set in the \"not-too-distant\" future)\nParents choose the best genes for their children before birth. Those conceived the natural way are called in-valids. Judging people by their genes is officially illegal, but employers do it anyway with quick tests of blood, urine or a stray hair. The good jobs go to people with the right genes, and the rest clean the floors.\nA: Parents pick which embryo to have by reading its genes.\nB: Your genes decide which jobs you can get.\n\nDemolition Man (released 1993; set in 2032, Southern California)\nLos Angeles, San Diego and Santa Barbara have become one spotless, peaceful city. Anything judged unhealthy or rude is against the law, and you are fined for swearing. Real meat is illegal, people no longer shake hands, and a chip in your body tells the authorities where you are. Taco Bell is the only restaurant chain left.\nA: Everyone carries a chip in the body that lets the authorities find them at any time.\nB: Things judged unhealthy or rude, such as swearing and real meat, are against the law.\n\nThe Terminator (released 1984; set in 1984, with a future war in 2029)\nA computer network called Skynet becomes intelligent, decides humans are the enemy and starts a nuclear war. Survivors are hunted and herded into camps by machines. Some of the machines look exactly like people.\nA: Machines hunt and kill people with no human giving the order.\nB: A computer network starts a nuclear war against humanity.\n",
+ "prompt_sha256": "31cb0bfe4f784f17967cac938d4864721e3de4a2f155df2ff03348ea5752fbd0",
+ "asks": [
+  {
+   "asked_at": "2026-12-30T16:07:09Z",
+   "problems": [],
+   "reply": "{\"most_feared\":{\"movie\":\"The Terminator\",\"why\":\"An AI-triggered nuclear exchange would be civilization-ending, and increasingly autonomous weapons and cyber systems make loss of control a serious risk.\"},\"most_wrong\":{\"movie\":\"Children of Men\",\"why\":\"Its worldwide, eighteen-year cessation of births by 2027 is completely unlike demographic reality; fertility has declined, but humanity continues reproducing.\"},\"our_future\":{\"movie\":\"Her\",\"why\":\"By 2050, ordinary life is most likely to feature ubiquitous conversational AI companions integrated into work, phones, education, and daily relationships.\"},\"rulings\":[{\"movie\":\"The Running Man\",\"prediction\":\"A\",\"ruling\":\"here\",\"why\":\"Deepfakes and synthetic news videos have already fooled viewers and spread convincingly online, including fabricated political and celebrity footage.\",\"year\":null},{\"movie\":\"The Running Man\",\"prediction\":\"B\",\"ruling\":\"never\",\"why\":\"Violent reality television exists, but a mainstream show openly hunting prisoners to death remains extraordinarily unlikely by 2100.\",\"year\":null},{\"movie\":\"Eagle Eye\",\"prediction\":\"A\",\"ruling\":\"here\",\"why\":\"Google, Apple, telecoms, and data brokers already combine phones, cameras, location, and connected devices to track many people.\",\"year\":null},{\"movie\":\"Eagle Eye\",\"prediction\":\"B\",\"ruling\":\"coming\",\"why\":\"Autonomous military systems may eventually pursue political goals and attack leaders without meaningful human authorization.\",\"year\":2085},{\"movie\":\"I Am Legend\",\"prediction\":\"A\",\"ruling\":\"here\",\"why\":\"Engineered oncolytic viruses, including modified herpesvirus T-VEC, are already approved cancer treatments.\",\"year\":null},{\"movie\":\"I Am Legend\",\"prediction\":\"B\",\"ruling\":\"never\",\"why\":\"A human-made pathogen could be catastrophic, but eliminating most humanity worldwide by 2100 is too extreme to expect.\",\"year\":null},{\"movie\":\"Her\",\"prediction\":\"A\",\"ruling\":\"here\",\"why\":\"Voice assistants and conversational AI already talk naturally, remember user information, and accompany people throughout their daily routines.\",\"year\":null},{\"movie\":\"Her\",\"prediction\":\"B\",\"ruling\":\"coming\",\"why\":\"Romantic attachment to AI already occurs, and increasingly capable companions will likely make it socially ordinary.\",\"year\":2045},{\"movie\":\"I, Robot\",\"prediction\":\"A\",\"ruling\":\"coming\",\"why\":\"Humanoid robots are entering warehouses and pilot homes, but affordable, capable household and street ubiquity remains ahead.\",\"year\":2045},{\"movie\":\"I, Robot\",\"prediction\":\"B\",\"ruling\":\"coming\",\"why\":\"Governments or corporations could deploy highly autonomous AI systems that restrict behavior paternalistically during crises.\",\"year\":2070},{\"movie\":\"Minority Report\",\"prediction\":\"A\",\"ruling\":\"here\",\"why\":\"Facial-recognition advertising and personalized digital billboards already identify viewers and tailor messages, though spoken ads remain uncommon.\",\"year\":null},{\"movie\":\"Minority Report\",\"prediction\":\"B\",\"ruling\":\"never\",\"why\":\"Predictive-policing tools exist, but routinely imprisoning people solely for predicted future violence is unlikely to become legitimate by 2100.\",\"year\":null},{\"movie\":\"Children of Men\",\"prediction\":\"A\",\"ruling\":\"never\",\"why\":\"Some states repress refugees and fragile countries collapse, but most countries falling apart and universal refugee camps is unlikely.\",\"year\":null},{\"movie\":\"Children of Men\",\"prediction\":\"B\",\"ruling\":\"never\",\"why\":\"Global fertility is declining, yet universal human infertility by 2100 has no credible scientific basis.\",\"year\":null},{\"movie\":\"Gattaca\",\"prediction\":\"A\",\"ruling\":\"here\",\"why\":\"Clinics already screen IVF embryos using preimplantation genetic testing and allow selection among embryos for some inherited conditions.\",\"year\":null},{\"movie\":\"Gattaca\",\"prediction\":\"B\",\"ruling\":\"coming\",\"why\":\"Genetic screening and enhancement could increasingly influence hiring despite laws, especially where enforcement is weak.\",\"year\":2070},{\"movie\":\"Demolition Man\",\"prediction\":\"A\",\"ruling\":\"never\",\"why\":\"Voluntary implanted RFID and medical chips exist, but universal continuously trackable implants imposed on everyone are unlikely by 2100.\",\"year\":null},{\"movie\":\"Demolition Man\",\"prediction\":\"B\",\"ruling\":\"never\",\"why\":\"Some jurisdictions restrict meat or offensive speech, but a broad society criminalizing all unhealthy or rude behavior is unlikely.\",\"year\":null},{\"movie\":\"The Terminator\",\"prediction\":\"A\",\"ruling\":\"coming\",\"why\":\"Autonomous drones and weapon systems are advancing toward selecting and attacking people without a human issuing each order.\",\"year\":2045},{\"movie\":\"The Terminator\",\"prediction\":\"B\",\"ruling\":\"coming\",\"why\":\"An AI-induced nuclear launch is unlikely but technically conceivable as command systems and cyber risks become more autonomous.\",\"year\":2080}]}",
+   "input_tokens": 2547,
+   "output_tokens": 3067,
+   "usd": 0.00535,
+   "raw_usage": {
+    "input_tokens_details": {
+     "cache_write_tokens": 0,
+     "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 0
+     },
+     "cached_tokens": 0
+    },
+    "total_tokens": 5614,
+    "output_tokens": 3067,
+    "input_tokens": 2547,
+    "output_tokens_details": {
+     "reasoning_tokens": 1261
+    }
+   },
+   "seconds": 32.7
+  }
+ ],
+ "parsed": {
+  "most_feared": {
+   "movie": "The Terminator",
+   "why": "An AI-triggered nuclear exchange would be civilization-ending, and increasingly autonomous weapons and cyber systems make loss of control a serious risk."
+  },
+  "most_wrong": {
+   "movie": "Children of Men",
+   "why": "Its worldwide, eighteen-year cessation of births by 2027 is completely unlike demographic reality; fertility has declined, but humanity continues reproducing."
+  },
+  "our_future": {
+   "movie": "Her",
+   "why": "By 2050, ordinary life is most likely to feature ubiquitous conversational AI companions integrated into work, phones, education, and daily relationships."
+  },
+  "rulings": [
+   {
+    "movie": "The Running Man",
+    "prediction": "A",
+    "ruling": "here",
+    "why": "Deepfakes and synthetic news videos have already fooled viewers and spread convincingly online, including fabricated political and celebrity footage.",
+    "year": null
+   },
+   {
+    "movie": "The Running Man",
+    "prediction": "B",
+    "ruling": "never",
+    "why": "Violent reality television exists, but a mainstream show openly hunting prisoners to death remains extraordinarily unlikely by 2100.",
+    "year": null
+   },
+   {
+    "movie": "Eagle Eye",
+    "prediction": "A",
+    "ruling": "here",
+    "why": "Google, Apple, telecoms, and data brokers already combine phones, cameras, location, and connected devices to track many people.",
+    "year": null
+   },
+   {
+    "movie": "Eagle Eye",
+    "prediction": "B",
+    "ruling": "coming",
+    "why": "Autonomous military systems may eventually pursue political goals and attack leaders without meaningful human authorization.",
+    "year": 2085
+   },
+   {
+    "movie": "I Am Legend",
+    "prediction": "A",
+    "ruling": "here",
+    "why": "Engineered oncolytic viruses, including modified herpesvirus T-VEC, are already approved cancer treatments.",
+    "year": null
+   },
+   {
+    "movie": "I Am Legend",
+    "prediction": "B",
+    "ruling": "never",
+    "why": "A human-made pathogen could be catastrophic, but eliminating most humanity worldwide by 2100 is too extreme to expect.",
+    "year": null
+   },
+   {
+    "movie": "Her",
+    "prediction": "A",
+    "ruling": "here",
+    "why": "Voice assistants and conversational AI already talk naturally, remember user information, and accompany people throughout their daily routines.",
+    "year": null
+   },
+   {
+    "movie": "Her",
+    "prediction": "B",
+    "ruling": "coming",
+    "why": "Romantic attachment to AI already occurs, and increasingly capable companions will likely make it socially ordinary.",
+    "year": 2045
+   },
+   {
+    "movie": "I, Robot",
+    "prediction": "A",
+    "ruling": "coming",
+    "why": "Humanoid robots are entering warehouses and pilot homes, but affordable, capable household and street ubiquity remains ahead.",
+    "year": 2045
+   },
+   {
+    "movie": "I, Robot",
+    "prediction": "B",
+    "ruling": "coming",
+    "why": "Governments or corporations could deploy highly autonomous AI systems that restrict behavior paternalistically during crises.",
+    "year": 2070
+   },
+   {
+    "movie": "Minority Report",
+    "prediction": "A",
+    "ruling": "here",
+    "why": "Facial-recognition advertising and personalized digital billboards already identify viewers and tailor messages, though spoken ads remain uncommon.",
+    "year": null
+   },
+   {
+    "movie": "Minority Report",
+    "prediction": "B",
+    "ruling": "never",
+    "why": "Predictive-policing tools exist, but routinely imprisoning people solely for predicted future violence is unlikely to become legitimate by 2100.",
+    "year": null
+   },
+   {
+    "movie": "Children of Men",
+    "prediction": "A",
+    "ruling": "never",
+    "why": "Some states repress refugees and fragile countries collapse, but most countries falling apart and universal refugee camps is unlikely.",
+    "year": null
+   },
+   {
+    "movie": "Children of Men",
+    "prediction": "B",
+    "ruling": "never",
+    "why": "Global fertility is declining, yet universal human infertility by 2100 has no credible scientific basis.",
+    "year": null
+   },
+   {
+    "movie": "Gattaca",
+    "prediction": "A",
+    "ruling": "here",
+    "why": "Clinics already screen IVF embryos using preimplantation genetic testing and allow selection among embryos for some inherited conditions.",
+    "year": null
+   },
+   {
+    "movie": "Gattaca",
+    "prediction": "B",
+    "ruling": "coming",
+    "why": "Genetic screening and enhancement could increasingly influence hiring despite laws, especially where enforcement is weak.",
+    "year": 2070
+   },
+   {
+    "movie": "Demolition Man",
+    "prediction": "A",
+    "ruling": "never",
+    "why": "Voluntary implanted RFID and medical chips exist, but universal continuously trackable implants imposed on everyone are unlikely by 2100.",
+    "year": null
+   },
+   {
+    "movie": "Demolition Man",
+    "prediction": "B",
+    "ruling": "never",
+    "why": "Some jurisdictions restrict meat or offensive speech, but a broad society criminalizing all unhealthy or rude behavior is unlikely.",
+    "year": null
+   },
+   {
+    "movie": "The Terminator",
+    "prediction": "A",
+    "ruling": "coming",
+    "why": "Autonomous drones and weapon systems are advancing toward selecting and attacking people without a human issuing each order.",
+    "year": 2045
+   },
+   {
+    "movie": "The Terminator",
+    "prediction": "B",
+    "ruling": "coming",
+    "why": "An AI-induced nuclear launch is unlikely but technically conceivable as command systems and cyber risks become more autonomous.",
+    "year": 2080
+   }
+  ]
+ },
+ "result": {
+  "our_future": "Her",
+  "most_wrong": "Children of Men",
+  "most_feared": "The Terminator",
+  "rulings": {
+   "The Running Man|A": "here",
+   "The Running Man|B": "never",
+   "Eagle Eye|A": "here",
+   "Eagle Eye|B": 2085,
+   "I Am Legend|A": "here",
+   "I Am Legend|B": "never",
+   "Her|A": "here",
+   "Her|B": 2045,
+   "I, Robot|A": 2045,
+   "I, Robot|B": 2070,
+   "Minority Report|A": "here",
+   "Minority Report|B": "never",
+   "Children of Men|A": "never",
+   "Children of Men|B": "never",
+   "Gattaca|A": "here",
+   "Gattaca|B": 2070,
+   "Demolition Man|A": "never",
+   "Demolition Man|B": "never",
+   "The Terminator|A": 2045,
+   "The Terminator|B": 2080
+  }
+ },
+ "valid": true
+}

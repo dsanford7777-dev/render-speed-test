@@ -51,6 +51,31 @@ if os.path.isfile(os.path.join(folder, "virus.json")):       # the virus town: i
     import virus
     virus.write_pack(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "game.json")):        # grading a real game: its questions are printed by gamegrade.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import gamegrade
+    gamegrade.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "champs.json")):      # every champion until 2100: its questions are printed by champs.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import champs
+    champs.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "ambulance.json")):   # San Francisco's ambulances: the questions are printed by ambulance.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import ambulance
+    ambulance.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "crime.json")):       # twenty years to end crime: the rules are printed by crime.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import crime
+    crime.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "island.json")):      # four systems on one island: the rules are printed by island.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import island
+    island.write_pack(folder)
+    sys.exit(0)
 if os.path.isfile(os.path.join(folder, "relegation.json")):  # NFL relegation: its questions are printed by relegation.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import relegation
@@ -60,6 +85,26 @@ if os.path.isfile(os.path.join(folder, "zombies.json")):     # the zombie game: 
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import zombies
     zombies.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "careers.json")):     # careers for two kids: its brief is printed by careers.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import careers
+    careers.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "grocery.json")):     # 30 days of food for a family of four: its brief is printed by grocery.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import grocery
+    grocery.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "house.json")):       # the $100,000 house: its brief is printed by house.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import house
+    house.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "hideout.json")):     # the survival tournament: its rules sheet is printed by hideout.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import hideout
+    hideout.write_pack(folder)
     sys.exit(0)
 if os.path.isfile(os.path.join(folder, "uniforms.json")):    # the iconic-uniform experiment: its questions are printed by uniforms.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -95,6 +140,16 @@ if os.path.isfile(os.path.join(folder, "electrifying.csv")):     # the most elec
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import electric
     electric.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "movies.json")):    # the movie futures: their sheet is printed by movies.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import movies
+    movies.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "flips.json")):     # the recruiting flips: their sheet is printed by flips.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import flips
+    flips.write_pack(folder)
     sys.exit(0)
 if os.path.isfile(os.path.join(folder, "races.json")):     # the Heisman re-vote: its sheet is printed by heisrob.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -150,6 +205,11 @@ if os.path.isfile(os.path.join(folder, "dream.json")):     # the college v NFL d
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import dream
     dream.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "undefeated.json")):     # eight undefeated champions: its pack is built by undefeated.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import undefeated
+    undefeated.write_pack(folder)
     sys.exit(0)
 if os.path.isfile(os.path.join(folder, "fiesta.json")):     # the Fiesta Bowl coached by AIs: its pack is built by fiesta.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

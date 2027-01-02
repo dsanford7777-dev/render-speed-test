@@ -26,3 +26,8 @@ numbers say, the script rules and the review steps for that channel. `PRODUCTION
 Paradox Town.
 
 Before paying for narration, run `python3 scripts/scriptcheck.py <folder>`.
+
+## Faults and fixes
+
+Before planning shots for any video, read `FAULTS.md`. After any fix round, add each fault and the fix that worked to it
+(Daniel, Dec 30 2026: "always remember what was wrong and what the fix was so it won't keep happening").

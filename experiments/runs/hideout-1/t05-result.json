@@ -1,0 +1,151 @@
+{
+ "game": "t05",
+ "holder": "Ruth",
+ "winners": [
+  "Ruth"
+ ],
+ "alive": [
+  "Ruth"
+ ],
+ "days": {
+  "Ruth": 7,
+  "Theo": 7,
+  "Wade": 5,
+  "Iris": 7
+ },
+ "how": {
+  "Ruth": null,
+  "Theo": "killed in a raid",
+  "Wade": "killed in a raid",
+  "Iris": "killed in a raid"
+ },
+ "supply_days": {
+  "Ruth": 0,
+  "Theo": null,
+  "Wade": null,
+  "Iris": null
+ },
+ "health": {
+  "Ruth": 3,
+  "Theo": 0,
+  "Wade": 0,
+  "Iris": 0
+ },
+ "buys": {
+  "Ruth": {
+   "kind": "bunker",
+   "food": 7,
+   "water": 2,
+   "shielding": true,
+   "battery": true,
+   "medkit": false,
+   "district": "Riverside",
+   "backup": null,
+   "decoy": null,
+   "cost": 99
+  },
+  "Theo": {
+   "kind": "house",
+   "food": 6,
+   "water": 6,
+   "shielding": true,
+   "battery": false,
+   "medkit": false,
+   "district": "Riverside",
+   "backup": "Hilltop",
+   "decoy": null,
+   "cost": 100
+  },
+  "Wade": {
+   "kind": "bunker",
+   "food": 5,
+   "water": 4,
+   "shielding": true,
+   "battery": true,
+   "medkit": false,
+   "district": "Mill Yard",
+   "backup": null,
+   "decoy": null,
+   "cost": 99
+  },
+  "Iris": {
+   "kind": "house",
+   "food": 5,
+   "water": 3,
+   "shielding": true,
+   "battery": true,
+   "medkit": false,
+   "district": "Harbor",
+   "backup": "Hilltop",
+   "decoy": null,
+   "cost": 100
+  }
+ },
+ "near_misses": [
+  {
+   "day": 1,
+   "kind": "scan_missed",
+   "by": "Theo",
+   "who": "Ruth"
+  },
+  {
+   "day": 2,
+   "kind": "scan_missed",
+   "by": "Theo",
+   "who": "Ruth"
+  },
+  {
+   "day": 3,
+   "kind": "scan_missed",
+   "by": "Ruth",
+   "who": "Iris"
+  },
+  {
+   "day": 3,
+   "kind": "scan_missed",
+   "by": "Theo",
+   "who": "Ruth"
+  },
+  {
+   "day": 3,
+   "kind": "scan_missed",
+   "by": "Iris",
+   "who": "Ruth"
+  },
+  {
+   "day": 3,
+   "kind": "scan_missed",
+   "by": "Iris",
+   "who": "Theo"
+  },
+  {
+   "day": 4,
+   "kind": "door_held",
+   "by": "Theo",
+   "who": "Ruth"
+  },
+  {
+   "day": 5,
+   "kind": "door_held",
+   "by": "Wade",
+   "who": "Theo"
+  },
+  {
+   "day": 5,
+   "kind": "door_held",
+   "by": "Wade",
+   "who": "Iris"
+  },
+  {
+   "day": 6,
+   "kind": "just_left",
+   "by": "Theo",
+   "who": "Iris"
+  }
+ ],
+ "invalid": {},
+ "reasked": {
+  "Theo": 1,
+  "Wade": 1
+ }
+}

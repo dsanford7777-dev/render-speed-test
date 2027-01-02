@@ -181,7 +181,7 @@ const ROWS: Row[] = [
   [44, "same", C(ct("Rutgers"), "dazed", "number"), pill("3-6", "Big Ten losers, outside", "3-6", 104)],
   [44, ["and", 1], C(SMART, "smile", "number"), pill("0 OF 12", "Big Ten at number 1", "not", 104)],
   [44, "hey", H("claude", "smile", "subscribe"), pill("SUBSCRIBE", "if you're enjoying this", "subscribe", 96)],
-  [44, "our", CC(ct("Nebraska"), "stern", ct("LSU"), "stern", "best", ["Nebraska", "LSU"]), over("NEXT TEST", "4 of the best teams ever", "next", 84)],
+  [44, "our", CC(ct("Alabama"), "stern", ct("Michigan"), "stern", "greatest", ["Alabama", "Michigan"]), over("16 COACHES", "the coach or the school?", "16", 84)],
   [45, 0, SC("sched", "WHICH TEAM?", GOLD, ["HARDEST", "SCHEDULE"], ["hardest", "schedule"])],
   [45, "half", C(SARK, "grin", "texas"), pill("6 OF 12", "said Texas", "half", 104)],
   [46, 0, C(SARK, "smile", "10"), pill("10", "winning opponents", "10", 120)],
@@ -253,7 +253,7 @@ const ROWS: Row[] = [
 ];
 // the last line: the Subscribe card comes up at the right at the end, so the desk sits left of it
 const asideOf = (p: Pic, dx = 0.5): Pic => (seg) => { const sp = p(seg); return (s, f) => aside(sp(s, f), dx); };
-ROWS.push([76, 0, D(["smile", "set", "smile", "set"], "tough")], [76, "and", CC(UTAH, "smile", CIG, "smile", "2"), over("NUMBER 2?", "", "2")], [76, "next", asideOf(D(["grin", "smile", "grin", "smile"], "best"), -1.3)]);
+ROWS.push([76, 0, D(["smile", "set", "smile", "set"], "tough")], [76, "and", CC(UTAH, "smile", CIG, "smile", "2"), over("NUMBER 2?", "", "2")], [76, "next", asideOf(D(["grin", "smile", "grin", "smile"], "coaches"), -1.3)]);
 const COUNT: Record<number, number> = {};
 const NAMED = ROWS.map(([seg, c, pic, ...labs]) => { const k = (COUNT[seg] = (COUNT[seg] ?? 0) + 1), g = `s${seg}_${k}`; return { g, seg, f0: seg === 0 && c === 0 ? 0 : q(seg, c) - (c === 0 ? 0 : 2), spec: pic(seg), labs }; });
 NAMED.forEach((r, i) => { if (i && r.f0 <= NAMED[i - 1].f0) throw new Error(`conflong: shot ${r.g} starts before the one in front of it`); });
