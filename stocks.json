@@ -1,2 +1,0 @@
-{"enabled": false, "name": "stocks-rehearsal", "days": ["2027-01-07"], "accounts": 5, "feed": "sip", "max_usd": 1.5,
- "models": ["kie:gpt-6-1-terra", "anthropic:claude-haiku-5-5", "kie:gemini-4-hydrogen", "kie:grok-4-7"]}

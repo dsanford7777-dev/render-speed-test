@@ -1,5 +1,0 @@
-{
- "what": "The conference-swap experiment's season folder. The pack is the no-rankings pack of the folder named in \"pack_from\", byte for byte, plus a section 5 that sets out the trades below (built by swap.py). No ranking, no poll, no playoff field.",
- "pack_from": "season-2026-norank",
- "trades": [["Utah", "Georgia"], ["Indiana", "Texas"], ["Boise State", "Alabama"]]
-}
