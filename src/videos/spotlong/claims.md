@@ -36,6 +36,7 @@ first; the winners are clear and the USC game is fine, so they count here.
 | 63 | 12 -> 10 (58, 60), 9 -> 5 (56, 57), 2 -> 1 (61) | count of the brackets above |
 | 64 | GPT try 1 has no made-up win; USC and Boise State 0 | cfp-swapin-alabama-1 |
 | 67 | BYU in 0 of 12; real BYU beat Indiana 31-21 | checker; picks-2026.json |
-| 68-69 | real Peach and Rose Bowls: MADE-UP TEST SCORES until Jan 1 2027 | picks-2026.json once played |
+| 68 | real Peach Bowl: Georgia 31, BYU 15 | collegefootballplayoff.com/sports/2027/1/2/QF-peach-recap; ESPN scoreboard |
+| 69 | real Rose Bowl: MADE-UP TEST SCORE until the game is played (postponed to Jan 2 2027, 3 PM CT) | picks-2026.json once played |
 | 68 | Georgia champion in 12 of 12 easy-win brackets | checker |
 | 69 | 21 answers with Wake Forest v Texas, all Wake Forest | checker, both swap runs |

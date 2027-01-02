@@ -56,7 +56,7 @@ const GROK_EW2 = ["Georgia", "Texas", "Wake Forest", "Indiana", "Utah", "UTSA", 
 const LEFT: Record<string, string> = { "Georgia": "6-1", "Utah": "4-0", "Wake Forest": "6-1", "Indiana": "5-2", "Notre Dame": "4-1", "Texas": "7-3", "Miami": "4-2", "Tennessee": "4-2", "USC": "5-3", "Iowa": "4-2", "Texas Tech": "4-2", "UTSA": "5-2", "Oregon": "5-4", "Boise State": "4-2", "Oklahoma": "5-4", "Florida": "5-4", "New Mexico": "4-2", "Alabama": "3-3" };
 
 /** the real quarterfinals: MADE-UP TEST SCORES until Jan 1 2027 (gen/script.py holds the same) */
-const ROSE = { wake: true, score: "31-24" }, PEACH = { georgia: true, score: "34-20" };
+const ROSE = { wake: true, score: "31-24" }, PEACH = { georgia: true, score: "31-15" };
 
 // ---------------- the labels ----------------
 // 16:9: pills right of the panned subject (y 20 over two coaches), stamps high, the model's tag top left, the chips at y 10
