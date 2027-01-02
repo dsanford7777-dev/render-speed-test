@@ -19,9 +19,9 @@ export type Prop = { k: string; p: V3; ry?: number; s?: number; rz?: number };
 export type Light = "day" | "storm" | "dusk" | "night";
 export type IsSt = { light?: Light; place: Place; /** things in the shot: kind (food.ts), place, turn, size */ props?: Prop[]; /** close shots: the big front sign would be cut off, so it is away */ nosign?: boolean; cam: { pos: V3; look: V3; fov: number; roll?: number }; focus?: V3; dof?: number; shadowR?: number; people?: Person3[];
   /** the notice board: what it shows, where it stands */
-  board?: { b: Board; x: number; z: number; ry?: number; s?: number };
+  board?: { b: Board; x: number; z: number; ry?: number; s?: number; /** lifted on its posts (upright videos) */ y?: number };
   closeup?: boolean; subjects?: [string, V3, number][] };
-export type QaFeed = { labels: QaLabel[]; words: { w: string; f: number }[]; muted: (f: number) => boolean };
+export type QaFeed = { labels: QaLabel[]; words: { w: string; f: number }[]; muted: (f: number) => boolean; /** the frame in px (default 1920 x 1080) */ frame?: [number, number] };
 
 const D = LIGHTS.day;
 const LP: Record<Light, LightPreset> = {
@@ -47,11 +47,11 @@ export class GroWorld {
   private fog = new THREE.Fog("#2a2024", 80, 600); private bg = new THREE.Color();
   private frustum = new THREE.Frustum(); private m4 = new THREE.Matrix4(); private sph = new THREE.Sphere(); private v = new THREE.Vector3();
   private propPool = new Map<string, THREE.Group[]>(); private faceKey = "";
-  private labels: QaLabel[]; private echoes: Map<string, string>; private ray = new THREE.Raycaster();
+  private frame: [number, number]; private labels: QaLabel[]; private echoes: Map<string, string>; private ray = new THREE.Raycaster();
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
 
   constructor(feed: QaFeed) {
-    this.labels = feed.labels; this.echoes = labelEchoes(feed.labels, feed.words, feed.muted);
+    this.frame = feed.frame ?? [1920, 1080]; this.labels = feed.labels; this.echoes = labelEchoes(feed.labels, feed.words, feed.muted);
     const R = this.root;
     this.hemi = new THREE.HemisphereLight("#ffe9d0", "#5c4a44", 0.6);
     this.sun = new THREE.DirectionalLight("#fff0d6", 2.4); this.sun.castShadow = true; this.sun.shadow.mapSize.set(4096, 4096);
@@ -90,7 +90,7 @@ export class GroWorld {
     S.places[st.place].group.traverse((o) => { if (o.name === "signA") o.visible = !st.board && !st.nosign; else if (o.name === "signB") o.visible = !st.board && !(st.nosign && st.place === "town"); });
     { const used = new Map<string, number>(); for (const l of this.propPool.values()) for (const o of l) o.visible = false; for (const q of st.props ?? []) { const l = this.propPool.get(q.k) ?? []; this.propPool.set(q.k, l); const i = used.get(q.k) ?? 0; used.set(q.k, i + 1); if (!l[i]) { l[i] = food(q.k); S.props.add(l[i]); } const o = l[i]; o.visible = true; o.position.set(...q.p); o.rotation.set(0, q.ry ?? 0, q.rz ?? 0); o.scale.setScalar(q.s ?? 1); } }
     S.board.group.visible = !!st.board; S.board.mat.color.setScalar(light === "night" ? 0.8 : light === "storm" ? 0.86 : 0.93);
-    if (st.board) { const bd = st.board; S.board.group.position.set(bd.x, 0.05, bd.z); S.board.group.rotation.y = bd.ry ?? 0; S.board.group.scale.setScalar(bd.s ?? 1); if (this.faceKey !== bd.b.key) { this.faceKey = bd.b.key; S.board.mat.map = bd.b.tex(); S.board.mat.needsUpdate = true; } }
+    if (st.board) { const bd = st.board; S.board.group.position.set(bd.x, bd.y ?? 0.05, bd.z); S.board.group.rotation.y = bd.ry ?? 0; S.board.group.scale.setScalar(bd.s ?? 1); if (this.faceKey !== bd.b.key) { this.faceKey = bd.b.key; S.board.mat.map = bd.b.tex(); S.board.mat.needsUpdate = true; } }
     // ---- cast ----
     this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
@@ -163,7 +163,7 @@ export class GroWorld {
         for (const [dx, dy] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1]]) { p.set(c[0], c[1] + dy, c[2]).addScaledVector(right, dx); if (p.clone().sub(cam.position).dot(cam.getWorldDirection(this.v)) < 0.15) return null; p.project(cam); a = Math.min(a, p.x); b = Math.max(b, p.x); cc = Math.min(cc, p.y); d = Math.max(d, p.y); }
         return [a, cc, b, d]; };
       const ppl: QaPerson[] = this.lastPeople.map((q) => ({ name: q.name, head: rect(q.p, -0.25 * q.s, 0.25 * q.s, 1.2 * q.s, 1.68 * q.s), body: rect(q.p, -0.17 * q.s, 0.17 * q.s, 0.72 * q.s, 1.12 * q.s), extra: q.extra, holds: q.holds, mode: q.mode, seated: q.seated }));
-      out.push(...screenChecks({ f, people: ppl, labels: f >= 0 ? this.labels : [], echoes: this.echoes, frame: [1920, 1080] })); }
+      out.push(...screenChecks({ f, people: ppl, labels: f >= 0 ? this.labels : [], echoes: this.echoes, frame: this.frame })); }
     // everyone stands on the ground (the field, the desk's stage, the war room's floor), not sunk or floating
     for (const q of st.people ?? []) { if (q.air) continue; const g = 0.05; if (Math.abs(q.p[1] - g) > 0.12) out.push(`${q.who}: ${(q.p[1] - g).toFixed(2)} m off the ground`); }
     { const c = cam.position, g = 0; if (c.y < g + 0.3) out.push(`camera: under the ground (${(g - c.y).toFixed(1)} m)`); }

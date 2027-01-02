@@ -157,6 +157,7 @@ import { DraftGrok, DRAFTGROK_FRAMES } from "./videos/draftgrok/DraftGrok";
 import { DraftPunt, DRAFTPUNT_FRAMES } from "./videos/draftpunt/DraftPunt";
 import { Virus, VIRUS_FRAMES } from "./videos/virus/Virus";
 import { Hunger, HUNGER_FRAMES } from "./videos/hunger/Hunger";
+import { CrimeMayor, CRIME_MAYOR_FRAMES } from "./videos/crimemayor/CrimeMayor";
 import { Takeover, TAKEOVER_FRAMES } from "./videos/takeover/Takeover";
 import { HungerGrocer, HUNGER_GROCER_FRAMES } from "./videos/hungergrocer/HungerGrocer";
 import { HungerGus, HUNGER_GUS_FRAMES } from "./videos/hungergus/HungerGus";
@@ -186,6 +187,7 @@ const DraftGrokPadded = padded(DraftGrok);
 const DraftPuntPadded = padded(DraftPunt);
 const VirusPadded = padded(Virus);
 const HungerPadded = padded(Hunger);
+const CrimeMayorPadded = padded(CrimeMayor);
 const TakeoverPadded = padded(Takeover);
 const HungerGrocerPadded = padded(HungerGrocer);
 const HungerGusPadded = padded(HungerGus);
@@ -740,6 +742,8 @@ export const Root: React.FC = () => (<>
   <Composition id="VirusPadded" component={VirusPadded} durationInFrames={VIRUS_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Hunger" component={Hunger} durationInFrames={HUNGER_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="HungerPadded" component={HungerPadded} durationInFrames={HUNGER_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="CrimeMayor" component={CrimeMayor} durationInFrames={CRIME_MAYOR_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="CrimeMayorPadded" component={CrimeMayorPadded} durationInFrames={CRIME_MAYOR_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Takeover" component={Takeover} durationInFrames={TAKEOVER_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="TakeoverPadded" component={TakeoverPadded} durationInFrames={TAKEOVER_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="HungerGrocer" component={HungerGrocer} durationInFrames={HUNGER_GROCER_FRAMES} fps={30} width={1080} height={1920} />

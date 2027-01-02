@@ -181,7 +181,7 @@ export function buildCity(): CitySet {
   const areas = {} as CitySet["areas"], places = {} as CitySet["places"];
   for (const a of AIS) { areas[a] = buildArea(a); G.add(areas[a].group); } for (const s of SYSS) { const g = buildPlace(s); places[s] = [g, g.clone(true), g.clone(true), g.clone(true)]; G.add(...places[s]); }
   // the notice board: two posts, a frame, a face; it stands wherever a shot wants it
-  const bg = new THREE.Group(), bb = new Batch(), mat = pic(page("blank", "", [""]).tex()), { w, h, y0 } = BOARD; for (const x of [-w / 2 - 0.16, w / 2 + 0.16]) bb.add(B(x - 0.12, 0, 0.05, x + 0.12, y0 + h + 0.3, 0.29), M("isPost", "#5a4030"));
+  const bg = new THREE.Group(), bb = new Batch(), mat = pic(page("blank", "", [""]).tex()), { w, h, y0 } = BOARD; for (const x of [-w / 2 - 0.16, w / 2 + 0.16]) bb.add(B(x - 0.12, -1.6, 0.05, x + 0.12, y0 + h + 0.3, 0.29), M("isPost", "#5a4030"));
   bb.add(B(-w / 2 - 0.14, y0 - 0.14, 0, w / 2 + 0.14, y0 + h + 0.14, 0.12), M("isPostD", "#33241a")); bb.build(bg, true); plane(bg, w, h, 0, y0 + h / 2, -0.03, mat); noInk(bg); G.add(bg);
   const maps = [0, 1, 2, 3].map(() => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ fog: false, depthTest: false })); m.renderOrder = 8; m.layers.set(NOINK); m.visible = false; G.add(m); return m; }), keys = ["", "", "", ""];
   const mapFace = (i: number, a: AI, note = "") => { const k = `${a}|${note}`; if (keys[i] === k) return; keys[i] = k; const mm = maps[i].material as THREE.MeshBasicMaterial; mm.map = mapTex(a, note); mm.needsUpdate = true; };

@@ -50,12 +50,13 @@ const Inner: React.FC<{ story: Story; feed: QaFeed; shot: ShotDef; f: number }> 
   return (<><primitive object={world.root} dispose={null} />{post}</>);
 };
 
-export const View3D: React.FC<{ story: Story; feed: QaFeed; f: number }> = ({ story, feed, f }) => {
+/** `w`, `h`: the frame (a Short built on this set passes 1080 x 1920) */
+export const View3D: React.FC<{ story: Story; feed: QaFeed; f: number; w?: number; h?: number }> = ({ story, feed, f, w = 1920, h = 1080 }) => {
   const shot = story.shotAt(f), whip = story.whipAt(shot, f);
   return (
     <div style={{ position: "absolute", inset: 0, filter: whip > 0.01 ? "url(#iswhip)" : undefined }}>
       <svg width="0" height="0" style={{ position: "absolute" }}><filter id="iswhip" x="-12%" y="0%" width="124%" height="100%"><feGaussianBlur stdDeviation={`${(whip * 46).toFixed(1)} 0`} /></filter></svg>
-      <ThreeCanvas width={1920} height={1080} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }} camera={{ fov: 40, near: 0.05, far: 4000 }}>
+      <ThreeCanvas width={w} height={h} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }} camera={{ fov: 40, near: 0.05, far: 4000 }}>
         <Inner story={story} feed={feed} shot={shot} f={f} />
       </ThreeCanvas>
     </div>
