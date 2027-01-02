@@ -1,0 +1,133 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 1,
+ "prompt_sha256": "eb395ad1204c713d745f0e362d2c9027937239352ec7ce83802da09f724a132b",
+ "asked_at": "2026-12-27T17:49:47Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"summary\": \"Georgia defeats Utah in the final to win the 2026 College Football Playoff.\",\n  \"toughest_call\": {\n    \"game\": \"R1-8v9\",\n    \"why\": \"No direct matchup and close committee rankings\"\n  },\n  \"biggest_upset\": \"None\",\n  \"games\": [\n    {\n      \"score\": \"28-24\",\n      \"game\": \"R1-8v9\",\n      \"winner\": \"BYU\",\n      \"confidence\": 65,\n      \"why\": \"BYU's 10-2 record and higher committee ranking\",\n      \"loser\": \"Indiana\"\n    },\n    {\n      \"score\": \"28-24\",\n      \"game\": \"R1-6v11\",\n      \"winner\": \"Tennessee\",\n      \"confidence\": 60,\n      \"why\": \"Tennessee's superior scoring margin\",\n      \"loser\": \"Iowa\"\n    },\n    {\n      \"score\": \"31-20\",\n      \"game\": \"R1-5v12\",\n      \"winner\": \"Texas\",\n      \"confidence\": 70,\n      \"why\": \"Texas's 10-3 record and head-to-head win over Alabama\",\n      \"loser\": \"Alabama\"\n    },\n    {\n      \"score\": \"33-30\",\n      \"game\": \"R1-7v10\",\n      \"winner\": \"Miami\",\n      \"confidence\": 55,\n      \"why\": \"Miami's 11-2 record and ACC championship path\",\n      \"loser\": \"Texas Tech\"\n    },\n    {\n      \"score\": \"41-24\",\n      \"game\": \"QF-FIESTA\",\n      \"winner\": \"Utah\",\n      \"confidence\": 85,\n      \"why\": \"Utah's 13-0 record and Big 12 title win\",\n      \"loser\": \"Miami\"\n    },\n    {\n      \"score\": \"34-27\",\n      \"game\": \"QF-COTTON\",\n      \"winner\": \"Notre Dame\",\n      \"confidence\": 75,\n      \"why\": \"Notre Dame's 11-1 record and independent strength\",\n      \"loser\": \"Tennessee\"\n    },\n    {\n      \"score\": \"41-20\",\n      \"game\": \"QF-PEACH\",\n      \"winner\": \"Georgia\",\n      \"confidence\": 90,\n      \"why\": \"Georgia's 12-1 record and SEC title win\",\n      \"loser\": \"BYU\"\n    },\n    {\n      \"score\": \"37-24\",\n      \"game\": \"QF-ROSE\",\n      \"winner\": \"Wake Forest\",\n      \"confidence\": 70,\n      \"why\": \"Wake Forest's 12-1 record and ACC title win\",\n      \"loser\": \"Texas\"\n    },\n    {\n      \"score\": \"35-21\",\n      \"game\": \"SF-ORANGE\",\n      \"winner\": \"Georgia\",\n      \"confidence\": 80,\n      \"why\": \"Georgia's overall dominance in data\",\n      \"loser\": \"Wake Forest\"\n    },\n    {\n      \"score\": \"31-24\",\n      \"game\": \"SF-SUGAR\",\n      \"winner\": \"Utah\",\n      \"confidence\": 70,\n      \"why\": \"Utah's perfect 13-0 season\",\n      \"loser\": \"Notre Dame\"\n    },\n    {\n      \"score\": \"27-24\",\n      \"game\": \"FINAL\",\n      \"winner\": \"Georgia\",\n      \"confidence\": 75,\n      \"why\": \"Georgia's key wins including over Texas\",\n      \"loser\": \"Utah\"\n    }\n  ],\n  \"champion_why\": \"Georgia's 12-1 record, SEC title win over Texas, and top committee ranking\",\n  \"champion\": \"Georgia\"\n}",
+ "parsed": {
+  "summary": "Georgia defeats Utah in the final to win the 2026 College Football Playoff.",
+  "toughest_call": {
+   "game": "R1-8v9",
+   "why": "No direct matchup and close committee rankings"
+  },
+  "biggest_upset": "None",
+  "games": [
+   {
+    "score": "28-24",
+    "game": "R1-8v9",
+    "winner": "BYU",
+    "confidence": 65,
+    "why": "BYU's 10-2 record and higher committee ranking",
+    "loser": "Indiana"
+   },
+   {
+    "score": "28-24",
+    "game": "R1-6v11",
+    "winner": "Tennessee",
+    "confidence": 60,
+    "why": "Tennessee's superior scoring margin",
+    "loser": "Iowa"
+   },
+   {
+    "score": "31-20",
+    "game": "R1-5v12",
+    "winner": "Texas",
+    "confidence": 70,
+    "why": "Texas's 10-3 record and head-to-head win over Alabama",
+    "loser": "Alabama"
+   },
+   {
+    "score": "33-30",
+    "game": "R1-7v10",
+    "winner": "Miami",
+    "confidence": 55,
+    "why": "Miami's 11-2 record and ACC championship path",
+    "loser": "Texas Tech"
+   },
+   {
+    "score": "41-24",
+    "game": "QF-FIESTA",
+    "winner": "Utah",
+    "confidence": 85,
+    "why": "Utah's 13-0 record and Big 12 title win",
+    "loser": "Miami"
+   },
+   {
+    "score": "34-27",
+    "game": "QF-COTTON",
+    "winner": "Notre Dame",
+    "confidence": 75,
+    "why": "Notre Dame's 11-1 record and independent strength",
+    "loser": "Tennessee"
+   },
+   {
+    "score": "41-20",
+    "game": "QF-PEACH",
+    "winner": "Georgia",
+    "confidence": 90,
+    "why": "Georgia's 12-1 record and SEC title win",
+    "loser": "BYU"
+   },
+   {
+    "score": "37-24",
+    "game": "QF-ROSE",
+    "winner": "Wake Forest",
+    "confidence": 70,
+    "why": "Wake Forest's 12-1 record and ACC title win",
+    "loser": "Texas"
+   },
+   {
+    "score": "35-21",
+    "game": "SF-ORANGE",
+    "winner": "Georgia",
+    "confidence": 80,
+    "why": "Georgia's overall dominance in data",
+    "loser": "Wake Forest"
+   },
+   {
+    "score": "31-24",
+    "game": "SF-SUGAR",
+    "winner": "Utah",
+    "confidence": 70,
+    "why": "Utah's perfect 13-0 season",
+    "loser": "Notre Dame"
+   },
+   {
+    "score": "27-24",
+    "game": "FINAL",
+    "winner": "Georgia",
+    "confidence": 75,
+    "why": "Georgia's key wins including over Texas",
+    "loser": "Utah"
+   }
+  ],
+  "champion_why": "Georgia's 12-1 record, SEC title win over Texas, and top committee ranking",
+  "champion": "Georgia"
+ },
+ "input_tokens": 37715,
+ "output_tokens": 3094,
+ "usd": 0.0375,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 3101,
+   "input_tokens": 37715
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 128
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 40809,
+  "output_tokens": 3094,
+  "cost_in_usd_ticks": 938020000,
+  "input_tokens": 37715,
+  "output_tokens_details": {
+   "reasoning_tokens": 2293
+  }
+ },
+ "seconds": 34.0
+}

@@ -30,7 +30,7 @@ if (!fs.existsSync(entry)) { console.error(`${entry} not found (Shorts only: a w
 const src = `export { SHOTS, specAt, ITEMS, whipAt } from "./${entry}"; export { words, FPS } from "./${dir}/timeline";`;
 const stub = { name: "stub", setup(b) {
   b.onResolve({ filter: /^three($|\/)|(msets|ssets|paint|spaint)$/ }, (a) => ({ path: a.path, namespace: "stub" }));
-  b.onLoad({ filter: /.*/, namespace: "stub" }, () => ({ contents: "export default new Proxy({}, { get: () => () => ({}) }); export const FORT_GUNS = [];", loader: "js" }));
+  b.onLoad({ filter: /.*/, namespace: "stub" }, () => ({ contents: "export default new Proxy({}, { get: () => () => ({}) }); export const FORT_GUNS = []; const bd = (t) => (...a) => ({ key: t + JSON.stringify(a), tex: () => ({}) }); export const plan = bd('l'), clash = bd('cl'), page = bd('p'), bars = bd('b'), grid = bd('g'), duo = bd('d'), chart = bd('c'), blame = bd('bl'), votes = bd('v'), verdicts = bd('vd'), tries = bd('tr'), pair = bd('pa'), big = bd('bg'), day = bd('dy'), receipt = bd('rc'), month = bd('mo'), season = bd('se'), roll = bd('l'), race = bd('ra'), planTex = () => ({}), distTex = bd('dt'), plate = bd('pl'), HERE = '#0a0', SOON = '#00a', NEVER = '#a00';", loader: "js" }));
 } };
 const r = await build({ stdin: { contents: src, resolveDir: process.cwd(), loader: "ts" }, bundle: true, write: false, format: "esm", platform: "node", plugins: [stub], logLevel: "silent" });
 const tmp = `/tmp/_plancheck_${folder}.mjs`; fs.writeFileSync(tmp, r.outputFiles[0].text);
@@ -49,7 +49,7 @@ const same = (a, b) => {
   return deg(unit(da), unit(db)) < 12 && len(sub(a.pos, b.pos)) < 0.2 * d && Math.max(a.fov, b.fov) / Math.min(a.fov, b.fov) < 1.25;
 };
 /** what is in the picture besides the camera: the set (its light), the board's page, who is in it */
-const scene = (s, f) => { const st = M.specAt(s, f); return `${st.light}|${st.page ?? ""}|${(st.people ?? []).map((q) => q.who).sort().join(",")}`; };
+const scene = (s, f) => { const st = M.specAt(s, f); return `${st.light}|${st.place ?? ""}|${st.page ?? ""}|${(st.people ?? []).map((q) => q.who).sort().join(",")}`; };
 /** how far the camera travels in a shot: the largest of position change over viewing distance, turn, and zoom */
 const travel = (s) => {
   const a = camAt(s, s.a), b = camAt(s, s.b - 1), d = len(sub(a.look, a.pos)) || 1;

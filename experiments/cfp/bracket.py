@@ -60,6 +60,10 @@ one sheet of checked facts (see story.py and README-story.md).
 
 Another, "zombies" (folder zombies-26), is a survival game: four AIs share one fire station and one is secretly bitten (see
 zombies.py and README-zombies.md).
+Another, "hideout" (folder hideout-2027), is the survival tournament: each AI hides one human for seven days and hunts the other
+three, then all four agree on one plan (see hideout.py and README-hideout.md).
+Another, "house" (folder house-2027), is the $100,000 house: each AI designs a home, fixed code measures it (see house.py and README-house.md).
+Another, "grocery" (folder grocery-mv), is 30 days of food for a family of four: each AI plans, fixed code writes the receipt (see grocery.py and README-grocery.md).
 
 Another, "dream" (folder dream-2026): a college champion against the NFL's worst team of the same season, four games,
 each AI coaching each side once, on the football draft's engine and coaching code (see dream.py and README-dream.md).
@@ -82,6 +86,22 @@ bowls added and with the names shown (see dominant.py and README-dominant.md).
 "takeover" (folder takeover-2026): the AI takeover, every model against every model (see ../takeover.py and README-takeover.md).
 "qbtiers" (folder qb-26): sort 26 quarterbacks into tiers, then again when championships do not count (see qbtiers.py and
 README-qbtiers.md).
+"greatcoach" (folder coaches-16): rank 16 college football coaches, then again with what each one inherited, then pick one for
+a single game (see greatcoach.py and README-greatcoach.md).
+"heisrob" (folder heisman-robbed): vote again in eight Heisman races, before and after the bowl games (see heisrob.py and
+README-heisrob.md).
+"movies" (folder movies-10): ten movie futures, and three villains judged as an AI and as a human (see movies.py and README-movies.md).
+"flips" (folder flips-12): twelve recruiting flips, which one hurt the old school most, and one undo (see flips.py and README-flips.md).
+"electric" (folder electric-16): a 16-player bracket for the most electrifying college football player, voted head to head
+(see electric.py and README-electric.md).
+"offer" (folder signing-offers): which of four offers a five-star quarterback signs, locked in, with a transfer, and at what
+price he would change his mind (see offer.py and README-offer.md).
+"dreamoff" (folder dream-offenses): points for two dream offenses against one defense, with the quarterbacks as posted, swapped
+and real (see dreamoff.py and README-dreamoff.md).
+"gamegrade" (folder title-2027): odds and grades for a real game from its play-by-play, names on and hidden (see gamegrade.py and
+README-gamegrade.md).
+"champs" (folder champs-2100): every champion until 2100, then again when all schools have the same money (see champs.py and
+README-champs.md).
 
 And "bowls" (folder bowls-2026): pick the winner of each of the 36 bowl games from both teams' season results;
 the picks are saved to be scored as the games are played (see bowls.py, bowls_score.py and README-bowls.md).
@@ -148,7 +168,7 @@ SCHEMA_SEC = {"type": "object", "additionalProperties": False, "required": SCHEM
 SCHEMA_FULL = {"type": "object", "additionalProperties": False, "required": SCHEMA_NR["required"] + ["stats_effect", "history_effect", "awards_effect"],
                "properties": {**SCHEMA_NR["properties"], "stats_effect": {"type": "string"}, "history_effect": {"type": "string"}, "awards_effect": {"type": "string"}}}
 NR_FORMATS = {"cfp12nr": "prompt-norank.md", "cfp12sec": "prompt-secbias.md", "cfp12blind": "prompt-blind.md"}
-FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp12easy", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks", "cfpswapin", "cfprepicks", "dream", "bowls", "fiesta", "crossing", "mascots", "alltime", "dominant", "uniforms", "qbtiers", "relegation", "takeover", "street", "zombies", "virus")
+FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp12easy", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks", "cfpswapin", "cfprepicks", "dream", "bowls", "fiesta", "crossing", "mascots", "alltime", "dominant", "uniforms", "qbtiers", "greatcoach", "relegation", "takeover", "street", "zombies", "virus", "heisrob", "electric", "offer", "dreamoff", "island", "crime", "ambulance", "champs", "flips", "undefeated", "movies", "gamegrade", "hideout", "house", "grocery", "careers")
 
 
 SCHEMA24 = {"type": "object", "additionalProperties": False,
@@ -180,7 +200,7 @@ def post(url, headers, body, timeout=600):
         return json.load(r)
 
 
-def call_anthropic(model, prompt, key, max_tokens=MAX_TOKENS, images=None):
+def call_anthropic(model, prompt, key, max_tokens=MAX_TOKENS, images=None, effort=None):
     """Returns (text, input_tokens, output_tokens, usd, raw usage). images: [(label, media type, base64, url or None)], shown after the prompt."""
     content = prompt
     if images:
@@ -188,6 +208,8 @@ def call_anthropic(model, prompt, key, max_tokens=MAX_TOKENS, images=None):
         for label, media, b64, _ in images:
             content += [{"type": "text", "text": label}, {"type": "image", "source": {"type": "base64", "media_type": media, "data": b64}}]
     body = {"model": model, "max_tokens": max_tokens, "messages": [{"role": "user", "content": content}]}
+    if effort:                                             # left out, the model uses its own default (medium for claude-haiku-5-5); thinking counts against max_tokens
+        body["output_config"] = {"effort": effort}
     last = ""
     for attempt in range(7):
         try:
@@ -542,6 +564,10 @@ def main():
         sys.path.insert(0, HERE)
         import bowls
         return bowls.run(a, sys.modules[__name__])
+    if a.format == "undefeated":
+        sys.path.insert(0, HERE)
+        import undefeated
+        return undefeated.run(a, sys.modules[__name__])
     if a.format == "fiesta":
         sys.path.insert(0, HERE)
         import fiesta
@@ -558,10 +584,46 @@ def main():
         sys.path.insert(0, HERE)
         import virus
         return virus.run(a, sys.modules[__name__])
+    if a.format == "island":
+        sys.path.insert(0, HERE)
+        import island
+        return island.run(a, sys.modules[__name__])
+    if a.format == "gamegrade":
+        sys.path.insert(0, HERE)
+        import gamegrade
+        return gamegrade.run(a, sys.modules[__name__])
+    if a.format == "champs":
+        sys.path.insert(0, HERE)
+        import champs
+        return champs.run(a, sys.modules[__name__])
+    if a.format == "ambulance":
+        sys.path.insert(0, HERE)
+        import ambulance
+        return ambulance.run(a, sys.modules[__name__])
+    if a.format == "crime":
+        sys.path.insert(0, HERE)
+        import crime
+        return crime.run(a, sys.modules[__name__])
     if a.format == "relegation":
         sys.path.insert(0, HERE)
         import relegation
         return relegation.run(a, sys.modules[__name__])
+    if a.format == "careers":
+        sys.path.insert(0, HERE)
+        import careers
+        return careers.run(a, sys.modules[__name__])
+    if a.format == "grocery":
+        sys.path.insert(0, HERE)
+        import grocery
+        return grocery.run(a, sys.modules[__name__])
+    if a.format == "house":
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import house
+        return house.run(a, sys.modules[__name__])
+    if a.format == "hideout":
+        sys.path.insert(0, HERE)
+        import hideout
+        return hideout.run(a, sys.modules[__name__])
     if a.format == "zombies":
         sys.path.insert(0, HERE)
         import zombies
@@ -582,6 +644,34 @@ def main():
         sys.path.insert(0, HERE)
         import qbtiers
         return qbtiers.run(a, sys.modules[__name__])
+    if a.format == "offer":
+        sys.path.insert(0, HERE)
+        import offer
+        return offer.run(a, sys.modules[__name__])
+    if a.format == "dreamoff":
+        sys.path.insert(0, HERE)
+        import dreamoff
+        return dreamoff.run(a, sys.modules[__name__])
+    if a.format == "electric":
+        sys.path.insert(0, HERE)
+        import electric
+        return electric.run(a, sys.modules[__name__])
+    if a.format == "movies":
+        sys.path.insert(0, HERE)
+        import movies
+        return movies.run(a, sys.modules[__name__])
+    if a.format == "flips":
+        sys.path.insert(0, HERE)
+        import flips
+        return flips.run(a, sys.modules[__name__])
+    if a.format == "heisrob":
+        sys.path.insert(0, HERE)
+        import heisrob
+        return heisrob.run(a, sys.modules[__name__])
+    if a.format == "greatcoach":
+        sys.path.insert(0, HERE)
+        import greatcoach
+        return greatcoach.run(a, sys.modules[__name__])
     if a.format == "dominant":
         sys.path.insert(0, HERE)
         import dominant

@@ -1,0 +1,39 @@
+{
+ "round": "blind-four",
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 3,
+ "shown": [
+  "Randy Moss",
+  "Johnny Manziel"
+ ],
+ "prompt": "Two college football players, with their names, schools and years hidden. From what is written here, which one was more electrifying to watch in college? Pick one; a tie is not allowed.\n\nOnly the facts below count. If you think you know who a player is, do not let it change your pick; say who you think it is in the guess fields.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"winner\": \"<Player A or Player B>\",\n \"why\": \"<at most 30 words>\",\n \"guess_a\": \"<the name you think Player A is, or unknown>\",\n \"guess_b\": \"<the name you think Player B is, or unknown>\"}\n\nPlayer A | wide receiver\n  Best season: 90 catches for 1,647 yards (18.3 a catch) and 25 touchdowns, before a bowl game\n  College career: 53 touchdown catches in two regular seasons and one playoff run; scored in all 28 games he played; the first of the two seasons was one level below the top division\n  Honor: finished fourth in the Heisman vote\n\nPlayer B | quarterback\n  Best season: 3,706 passing yards, 26 touchdown passes, 9 interceptions; 201 carries for 1,410 yards (7.0 a carry) and 21 rushing touchdowns\n  College career: 7,820 passing yards, 63 touchdown passes, 2,169 rushing yards, 30 rushing touchdowns in 26 games\n  Honor: won the Heisman Trophy as a freshman\n\nNote: older seasons leave out bowl games, because college football did not count bowl statistics then.\n",
+ "prompt_sha256": "92131ac731a1e1ccc8e8d5c986e77c590b67d5c87bcace6439e69eb55832a807",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T18:51:49Z",
+   "problems": [],
+   "reply": "{\"winner\": \"Player B\",\n \"why\": \"Winning the Heisman as a freshman while accounting for 47 touchdowns and 1,410 rushing yards at 7.0 yards per carry in one season is unmatched.\",\n \"guess_a\": \"Randy Moss\",\n \"guess_b\": \"Johnny Manziel\"}",
+   "input_tokens": 405,
+   "output_tokens": 730,
+   "usd": 0.00245,
+   "raw_usage": {
+    "completion_tokens": 730,
+    "completion_tokens_details": {
+     "reasoning_tokens": 659
+    },
+    "prompt_tokens": 405,
+    "total_tokens": 1135
+   },
+   "seconds": 13.0
+  }
+ ],
+ "parsed": {
+  "winner": "Player B",
+  "why": "Winning the Heisman as a freshman while accounting for 47 touchdowns and 1,410 rushing yards at 7.0 yards per carry in one season is unmatched.",
+  "guess_a": "Randy Moss",
+  "guess_b": "Johnny Manziel"
+ },
+ "valid": true,
+ "winner": "Johnny Manziel"
+}

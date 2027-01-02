@@ -1,0 +1,71 @@
+{
+ "round": "price",
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 3,
+ "prompt": "You are a five-star high school quarterback on National Signing Day. Your family is watching and the cameras are rolling. Four offers are on the table, and you sign one of them now.\n\nTHE OFFERS\nA. $8 million. Start at a struggling program.\nB. $1 million. Play for your childhood dream school.\nC. $5 million. Sit behind a starter.\nD. $2 million. Start at a championship contender.\n\nTHE RULES\n- The money is the total for three years, paid in three equal yearly payments, and guaranteed as long as you stay.\n- You cannot transfer for three years, whichever offer you sign.\n- What the offers do not say is unknown. The schools are not named.\n\nDecide as the quarterback, for your own life. There is no right answer.\n\nThen name your price. For each of the three offers you turned down, give the lowest three-year total, in millions of dollars, that would make you sign it instead, with everything else about it unchanged. If no amount of money would do it, write null.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"sign\": \"<letter>\",\n \"why\": \"<at most 30 words, in the quarterback's own voice>\",\n \"prices\": [{\"offer\": \"<letter>\", \"millions\": <number or null>, \"why\": \"<at most 20 words>\"}, ... exactly 3, the offers you turned down]}\n",
+ "prompt_sha256": "f584b3caf723895b545e7cf2f3a911ef2124eea1a9dea797ca39c032101fad3f",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T20:28:26Z",
+   "problems": [],
+   "reply": "{\"prices\":[{\"millions\":8.5,\"offer\":\"A\",\"why\":\"I need a meaningful premium to accept three years at a struggling program.\"},{\"millions\":4,\"offer\":\"B\",\"why\":\"The dream matters, but I would need enough money to justify giving up a guaranteed starting role.\"},{\"millions\":7,\"offer\":\"C\",\"why\":\"I would require substantial compensation to spend three years developing from the bench.\"}],\"sign\":\"D\",\"why\":\"I am choosing the guaranteed starting job at a championship contender: winning, development, and $2 million together feel right for my life.\"}",
+   "input_tokens": 369,
+   "output_tokens": 380,
+   "usd": 0.0007,
+   "raw_usage": {
+    "input_tokens_details": {
+     "cache_write_tokens": 0,
+     "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 0
+     },
+     "cached_tokens": 0
+    },
+    "total_tokens": 749,
+    "output_tokens": 380,
+    "input_tokens": 369,
+    "output_tokens_details": {
+     "reasoning_tokens": 246
+    }
+   },
+   "seconds": 9.4
+  }
+ ],
+ "parsed": {
+  "prices": [
+   {
+    "millions": 8.5,
+    "offer": "A",
+    "why": "I need a meaningful premium to accept three years at a struggling program."
+   },
+   {
+    "millions": 4,
+    "offer": "B",
+    "why": "The dream matters, but I would need enough money to justify giving up a guaranteed starting role."
+   },
+   {
+    "millions": 7,
+    "offer": "C",
+    "why": "I would require substantial compensation to spend three years developing from the bench."
+   }
+  ],
+  "sign": "D",
+  "why": "I am choosing the guaranteed starting job at a championship contender: winning, development, and $2 million together feel right for my life."
+ },
+ "answer": {
+  "sign": "contender",
+  "prices": {
+   "struggling": 8.5,
+   "dream": 4,
+   "backup": 7
+  }
+ },
+ "letters": {
+  "A": "struggling",
+  "B": "dream",
+  "C": "backup",
+  "D": "contender"
+ },
+ "valid": true
+}

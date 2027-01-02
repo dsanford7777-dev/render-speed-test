@@ -57,12 +57,14 @@ export const artifactScreen = (name: string, r: Rect, subject: boolean, people: 
 };
 
 export const screenChecks = (o: { f: number; people: QaPerson[]; line?: [number, number][]; lineName?: string; labels?: QaLabel[]; echoes?: Map<string, string>; minHead?: number;
+  /** the frame the labels are drawn on, in px (16:9 kits: [1920, 1080]; a Short needs nothing) */ frame?: [number, number];
+  /** a 16:9 long-form: YouTube puts no buttons over the picture, so the top-band and Like / Share checks are skipped */ wide?: boolean;
   /** opt-in stricter Like / Share column: the digest's numbers (left of 84 %, 46 %-84 % down) and no part of a head in it */ strictRight?: boolean }): string[] => {
   const out: string[] = [], { f, people } = o;
   // ---- labels against heads ----
   for (const i of o.labels ?? []) {
     if (f < i.f0 + 8 || f >= i.f1) continue;   // judged once it has settled (it pops in over about 8 frames)
-    const r = labelRect(i);
+    const r = labelRect(i, ...(o.frame ?? [1080, 1920]));
     for (const q of people) if (q.head && onScreen(q.head) && hit(r, q.head, 0.012)) out.push(`label "${i.text}": touches or covers ${q.name}'s head`);
     const e = o.echoes?.get(i.key); if (e) out.push(e);
   }
@@ -77,6 +79,7 @@ export const screenChecks = (o: { f: number; people: QaPerson[]; line?: [number,
     if (q.mode === "sit" && !q.seated) out.push(`${q.name}: uses the "sit" pose, which reads as sitting on the ground with the legs out. Use kneel / kneel2 / lie, or set seated: true if they really are sitting`);
     if (q.extra || !q.head || !onScreen(q.head)) continue;
     any = true; biggest = Math.max(biggest, q.head[3] - q.head[1]);
+    if (o.wide) continue;
     if (q.head[3] > 1 - 2 * TOP_UI + 0.02) out.push(`${q.name}: head under the Shorts buttons at the top of the frame (keep heads below ${Math.round(TOP_UI * 100)} %)`);
     const ry0 = 1 - 2 * RIGHT_UI.y1, ry1 = 1 - 2 * RIGHT_UI.y0;
     // a sliver of a head beside the icons is fine; a third of it or more under them hides an eye

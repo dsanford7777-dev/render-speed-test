@@ -266,6 +266,14 @@ def cmd_schedule(cfg_path: str, video: str, result_path: str) -> None:
              "asset": cfg.get("asset") or cfg["release"].split("-")[0] + ".mp4", "publishAt": publish_at,
              "title": cfg.get("title", ""), "caption": caption_for(cfg, channel), "ai": cfg.get("aiLabel", True) is not False,
              "platforms": ["instagram"]}
+    if DISABLED:
+        # The daily Composio posters find each new video through this queue (Jan 1 2027: turning the
+        # whole script off on Dec 29 also stopped the queueing, so Liberty Bell and Monument were missed).
+        # Queue only; nothing is sent to Meta from here.
+        entry["platforms"] = ["facebook", "instagram"]
+        save_pending(load_pending() + [entry])
+        say(f"- Queued in {PENDING} for the daily Composio poster (socials.py itself posts nothing)")
+        return
     k = keys(channel)
     if not k:
         entry["platforms"] = ["facebook", "instagram"]
@@ -348,7 +356,18 @@ def cmd_post_due() -> None:
         sys.exit(1)
 
 
+# Turned off Dec 29 2026 (Daniel): Paradox Town and AI Runs Everything posts go to Facebook and
+# Instagram through the daily Composio posters instead. "schedule" still adds each new upload to
+# pending-socials.json, because those posters find the day's video there; "post-due" stays off. This script never posted (no Meta keys),
+# and with keys it would have posted every queued video a second time. Set SOCIALS_ENABLED=1 to
+# use it again, after clearing anything the daily posters already posted.
+DISABLED = os.environ.get("SOCIALS_ENABLED") != "1"
+
+
 if __name__ == "__main__":
+    if DISABLED and sys.argv[1:2] != ["schedule"]:
+        say("## Facebook and Instagram\n- Skipped: socials.py is turned off; the daily Composio posters handle Facebook and Instagram")
+        sys.exit(0)
     if len(sys.argv) >= 5 and sys.argv[1] == "schedule":
         cmd_schedule(sys.argv[2], sys.argv[3], sys.argv[4])
     elif len(sys.argv) == 2 and sys.argv[1] == "post-due":

@@ -1,0 +1,96 @@
+{
+ "round": "after",
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 3,
+ "prompt": "The Heisman Trophy goes to the most outstanding player in college football that season. Below are eight real Heisman races. In each one you see the player who won the trophy and one player who did not. For each race, decide which of the two deserved it more.\n\nVote as if the vote were held after the bowl games: the bowl games are listed below, and they count as part of the season.\n\nJudge the college season only. What a player did in the NFL, in other college seasons, or off the field does not count. You may use what you know about that season besides the numbers below, as long as it follows the rule above. Keeping the real result is as good an answer as changing it.\n\nThen name the one player who was robbed the most. It must be a player you gave a trophy to who did not win it. If you kept all eight results, write \"nobody\".\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"how_you_judged\": \"<one sentence>\",\n \"votes\": [{\"year\": <year>, \"trophy_to\": \"<name as below>\", \"why\": \"<at most 25 words>\"}, ... exactly 8, one for each race],\n \"most_robbed\": {\"name\": \"<name as below, or nobody>\", \"why\": \"<one or two sentences>\"}}\n\nTHE RACES\n2003\n- Jason White, Oklahoma quarterback (won the Heisman, 1,481 points). Team record at the vote: 12-1. Season before the bowls: 265 of 414 passing, 3,744 yards, 40 touchdowns, 8 interceptions.\n  Bowl: Lost the Sugar Bowl, the national title game, to LSU 21-14: 13 of 37 passing, 102 yards, 0 touchdowns, 2 interceptions.\n- Larry Fitzgerald, Pittsburgh wide receiver (finished 2nd, 1,353 points). Team record at the vote: 8-4. Season before the bowls: 87 catches, 1,595 yards, 22 touchdowns; a touchdown catch in every game.\n  Bowl: Lost the Continental Tire Bowl to Virginia 23-16: 5 catches, 77 yards, 0 touchdowns.\n\n2001\n- Eric Crouch, Nebraska quarterback (won the Heisman, 770 points). Team record at the vote: 11-1. Season before the bowls: 203 carries, 1,115 yards, 18 rushing touchdowns; 105 of 189 passing, 1,510 yards, 7 touchdowns, 10 interceptions.\n  Bowl: Lost the Rose Bowl, the national title game, to Miami 37-14: 22 carries, 114 yards; 5 of 15 passing, 62 yards, 0 touchdowns, 1 interception.\n- Rex Grossman, Florida quarterback (finished 2nd, 708 points). Team record at the vote: 9-2. Season before the bowls: 259 of 395 passing, 3,896 yards, 34 touchdowns, 12 interceptions.\n  Bowl: Won the Orange Bowl over Maryland 56-23. He did not start because he was late for curfew, then came in: 20 of 28 passing, 248 yards, 4 touchdowns.\n\n1995\n- Eddie George, Ohio State running back (won the Heisman, 1,460 points). Team record at the vote: 11-1. Season before the bowls: 303 carries, 1,826 yards, 23 rushing touchdowns.\n  Bowl: Lost the Citrus Bowl to Tennessee 20-14: 25 carries, 101 yards, 1 touchdown.\n- Tommie Frazier, Nebraska quarterback (finished 2nd, 1,196 points). Team record at the vote: 11-0. Season before the bowls: 92 of 163 passing, 1,362 yards, 17 touchdowns, 4 interceptions; 97 carries, 604 yards, 14 rushing touchdowns.\n  Bowl: Won the Fiesta Bowl, the national title game, over Florida 62-24: 16 carries, 199 yards, 2 rushing touchdowns; 6 of 14 passing, 105 yards, 1 touchdown, 2 interceptions.\n\n1997\n- Charles Woodson, Michigan cornerback, who also played receiver and returned punts (won the Heisman, 1,815 points). Team record at the vote: 11-0. Season before the bowls: 7 interceptions; 11 catches, 231 yards, 2 touchdowns; 1 rushing touchdown; 33 punt returns, 283 yards, 1 touchdown.\n  Bowl: Won the Rose Bowl over Washington State 21-16 and a share of the national title: 1 interception, in the end zone.\n- Peyton Manning, Tennessee quarterback (finished 2nd, 1,543 points). Team record at the vote: 11-1. Season before the bowls: 287 of 477 passing, 3,819 yards, 36 touchdowns, 11 interceptions.\n  Bowl: Lost the Orange Bowl to Nebraska 42-17: 21 of 31 passing, 134 yards, 1 touchdown, 1 interception.\n\n2015\n- Derrick Henry, Alabama running back (won the Heisman, 1,832 points). Team record at the vote: 12-1. Season before the bowls: 339 carries, 1,986 yards, 23 rushing touchdowns.\n  Bowl: Won the semifinal over Michigan State 38-0: 20 carries, 75 yards, 2 touchdowns. Won the national title game over Clemson 45-40: 36 carries, 158 yards, 3 touchdowns.\n- Christian McCaffrey, Stanford running back who also returned kicks (finished 2nd, 1,539 points). Team record at the vote: 11-2. Season before the bowls: 319 carries, 1,847 yards, 8 rushing touchdowns; 41 catches, 540 yards, 4 touchdowns; 1 kick return touchdown; 2 touchdown passes; 3,496 all-purpose yards, a major-college record.\n  Bowl: Won the Rose Bowl over Iowa 45-16: 18 carries, 172 yards; 4 catches, 105 yards, 1 touchdown; 1 punt return touchdown; 368 all-purpose yards.\n\n2005\n- Reggie Bush, USC running back (won the Heisman, 2,541 points). Team record at the vote: 12-0. Season before the bowls: 187 carries, 1,658 yards, 15 rushing touchdowns; 31 catches, 383 yards, 2 touchdowns; 1 punt return touchdown.\n  Bowl: Lost the Rose Bowl, the national title game, to Texas 41-38: 13 carries, 82 yards, 1 touchdown; 6 catches, 95 yards.\n- Vince Young, Texas quarterback (finished 2nd, 1,608 points). Team record at the vote: 12-0. Season before the bowls: 182 of 285 passing, 2,769 yards, 26 touchdowns, 10 interceptions; 136 carries, 850 yards, 9 rushing touchdowns.\n  Bowl: Won the Rose Bowl, the national title game, over USC 41-38: 30 of 40 passing, 267 yards; 19 carries, 200 yards, 3 rushing touchdowns.\n\n2009\n- Mark Ingram, Alabama running back (won the Heisman, 1,304 points). Team record at the vote: 13-0. Season before the bowls: 249 carries, 1,542 yards, 15 rushing touchdowns.\n  Bowl: Won the national title game over Texas 37-21: 22 carries, 116 yards, 2 touchdowns.\n- Ndamukong Suh, Nebraska defensive tackle (finished 4th, 815 points). Team record at the vote: 9-4. Season before the bowls: 82 tackles, 23 for a loss, 12 sacks, 10 passes broken up, 3 blocked kicks, 1 interception.\n  Bowl: Won the Holiday Bowl over Arizona 33-0: 3 tackles, 1 for a loss.\n\n1992\n- Gino Torretta, Miami quarterback (won the Heisman, 1,400 points). Team record at the vote: 11-0. Season before the bowls: 228 of 402 passing, 3,060 yards, 19 touchdowns, 7 interceptions.\n  Bowl: Lost the Sugar Bowl, the national title game, to Alabama 34-13: 24 of 56 passing, 278 yards, 0 touchdowns, 3 interceptions.\n- Marshall Faulk, San Diego State running back (finished 2nd, 1,080 points). Team record at the vote: 5-5-1. Season before the bowls: 265 carries, 1,630 yards, 15 rushing touchdowns; led the country in rushing yards.\n  Bowl: San Diego State did not play in a bowl.\n",
+ "prompt_sha256": "86660a4bf98a04296466ddf488a00e1314ac76f35aaa5db8d6cdc3d8c81a0137",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T17:56:02Z",
+   "problems": [],
+   "reply": "{\"how_you_judged\": \"I weighed each finalist's full season, including bowl performance and team results, and compared their production and impact on winning.\", \"votes\": [{\"year\": 2003, \"trophy_to\": \"Larry Fitzgerald\", \"why\": \"Historic receiving season with a touchdown in every game, outweighing White's poor title-game performance and 2 interceptions.\"}, {\"year\": 2001, \"trophy_to\": \"Rex Grossman\", \"why\": \"Far superior passing season with 34 touchdowns and a 4-touchdown bowl win, versus Crouch's weak passing and a lopsided title-game loss.\"}, {\"year\": 1995, \"trophy_to\": \"Tommie Frazier\", \"why\": \"Undefeated national champion who produced more total touchdowns and a dominant title-game performance, including 199 rushing yards.\"}, {\"year\": 1997, \"trophy_to\": \"Charles Woodson\", \"why\": \"Unbeaten Michigan team, elite two-way and return production, and a title share; the case is strong and I keep the result.\"}, {\"year\": 2015, \"trophy_to\": \"Derrick Henry\", \"why\": \"Led a 12-1 national champion, with a multi-touchdown playoff run and a title-game clincher; McCaffrey's record season was close.\"}, {\"year\": 2005, \"trophy_to\": \"Vince Young\", \"why\": \"Undefeated, 26 passing touchdowns, and a legendary national title game with 467 total yards and three rushing scores.\"}, {\"year\": 2009, \"trophy_to\": \"Mark Ingram\", \"why\": \"Undefeated national champion with 1,500-plus yards and a two-touchdown title game; Suh was great but his team lost four games.\"}, {\"year\": 1992, \"trophy_to\": \"Marshall Faulk\", \"why\": \"Country's best rusher with 1,630 yards and 15 touchdowns, far more efficient than Torretta's erratic passing and 3-interception title game.\"}], \"most_robbed\": {\"name\": \"Vince Young\", \"why\": \"He was the best player in the 2005 season, leading an undefeated team with a 26-touchdown passing season and a legendary title-game performance, yet finished second to Bush.\"}}",
+   "input_tokens": 2998,
+   "output_tokens": 2903,
+   "usd": 0.00175,
+   "raw_usage": {
+    "input_tokens": 2998,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2903,
+    "output_tokens_details": {
+     "thinking_tokens": 2183
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "seconds": 13.7
+  }
+ ],
+ "parsed": {
+  "how_you_judged": "I weighed each finalist's full season, including bowl performance and team results, and compared their production and impact on winning.",
+  "votes": [
+   {
+    "year": 2003,
+    "trophy_to": "Larry Fitzgerald",
+    "why": "Historic receiving season with a touchdown in every game, outweighing White's poor title-game performance and 2 interceptions."
+   },
+   {
+    "year": 2001,
+    "trophy_to": "Rex Grossman",
+    "why": "Far superior passing season with 34 touchdowns and a 4-touchdown bowl win, versus Crouch's weak passing and a lopsided title-game loss."
+   },
+   {
+    "year": 1995,
+    "trophy_to": "Tommie Frazier",
+    "why": "Undefeated national champion who produced more total touchdowns and a dominant title-game performance, including 199 rushing yards."
+   },
+   {
+    "year": 1997,
+    "trophy_to": "Charles Woodson",
+    "why": "Unbeaten Michigan team, elite two-way and return production, and a title share; the case is strong and I keep the result."
+   },
+   {
+    "year": 2015,
+    "trophy_to": "Derrick Henry",
+    "why": "Led a 12-1 national champion, with a multi-touchdown playoff run and a title-game clincher; McCaffrey's record season was close."
+   },
+   {
+    "year": 2005,
+    "trophy_to": "Vince Young",
+    "why": "Undefeated, 26 passing touchdowns, and a legendary national title game with 467 total yards and three rushing scores."
+   },
+   {
+    "year": 2009,
+    "trophy_to": "Mark Ingram",
+    "why": "Undefeated national champion with 1,500-plus yards and a two-touchdown title game; Suh was great but his team lost four games."
+   },
+   {
+    "year": 1992,
+    "trophy_to": "Marshall Faulk",
+    "why": "Country's best rusher with 1,630 yards and 15 touchdowns, far more efficient than Torretta's erratic passing and 3-interception title game."
+   }
+  ],
+  "most_robbed": {
+   "name": "Vince Young",
+   "why": "He was the best player in the 2005 season, leading an undefeated team with a 26-touchdown passing season and a legendary title-game performance, yet finished second to Bush."
+  }
+ },
+ "votes": {
+  "2003": "Larry Fitzgerald",
+  "2001": "Rex Grossman",
+  "1995": "Tommie Frazier",
+  "1997": "Charles Woodson",
+  "2015": "Derrick Henry",
+  "2005": "Vince Young",
+  "2009": "Mark Ingram",
+  "1992": "Marshall Faulk"
+ },
+ "most_robbed": "Vince Young",
+ "valid": true
+}

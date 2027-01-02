@@ -1,0 +1,2485 @@
+{
+ "rules_version": "1",
+ "seed": "0117-round-1-game-4",
+ "teams": [
+  "2013 Florida State",
+  "2025 Indiana"
+ ],
+ "score": [
+  57,
+  30
+ ],
+ "winner": 0,
+ "winner_name": "2013 Florida State",
+ "overtimes": 0,
+ "received_first": 0,
+ "overtime_first": null,
+ "drives": [
+  {
+   "n": 1,
+   "offense": 0,
+   "clock": "Q1 14:48",
+   "start": 80,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "normal",
+    "defense": "balanced"
+   },
+   "edge": 8.51,
+   "edge_parts": {
+    "units": 9.0,
+    "fit": -0.49,
+    "guess": 0.0,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 80,
+     "type": "first down",
+     "yards": 15
+    },
+    {
+     "from": 65,
+     "type": "first down",
+     "yards": 16
+    },
+    {
+     "from": 49,
+     "type": "first down",
+     "yards": 28
+    },
+    {
+     "from": 21,
+     "type": "first down",
+     "yards": 18
+    },
+    {
+     "from": 3,
+     "type": "touchdown",
+     "yards": 3
+    }
+   ],
+   "result": "touchdown",
+   "points": 7,
+   "try": {
+    "call": "kick",
+    "good": true
+   },
+   "end_clock": "Q1 9:45",
+   "score": [
+    7,
+    0
+   ]
+  },
+  {
+   "n": 2,
+   "offense": 1,
+   "clock": "Q1 9:33",
+   "start": 77,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "normal",
+    "defense": "balanced"
+   },
+   "edge": 2.54,
+   "edge_parts": {
+    "units": 3.6,
+    "fit": -1.06,
+    "guess": 0.0,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 70,
+     "type": "fourth down",
+     "to_go": 3,
+     "call": "punt",
+     "net": 46
+    }
+   ],
+   "result": "punt",
+   "points": 0,
+   "end_clock": "Q1 8:25",
+   "score": [
+    7,
+    0
+   ]
+  },
+  {
+   "n": 3,
+   "offense": 0,
+   "clock": "Q1 8:25",
+   "start": 76,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "normal",
+    "defense": "balanced"
+   },
+   "edge": 8.51,
+   "edge_parts": {
+    "units": 9.0,
+    "fit": -0.49,
+    "guess": 0.0,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 76,
+     "type": "first down",
+     "yards": 12
+    },
+    {
+     "from": 64,
+     "type": "first down",
+     "yards": 22
+    },
+    {
+     "from": 36,
+     "type": "fourth down",
+     "to_go": 4,
+     "call": "go",
+     "good": false
+    }
+   ],
+   "result": "turnover on downs",
+   "points": 0,
+   "end_clock": "Q1 5:32",
+   "score": [
+    7,
+    0
+   ]
+  },
+  {
+   "n": 4,
+   "offense": 1,
+   "clock": "Q1 5:32",
+   "start": 64,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "slow",
+    "defense": "balanced"
+   },
+   "edge": 2.54,
+   "edge_parts": {
+    "units": 3.6,
+    "fit": -1.06,
+    "guess": 0.0,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 62,
+     "type": "fourth down",
+     "to_go": 8,
+     "call": "punt",
+     "net": 31
+    }
+   ],
+   "result": "punt",
+   "points": 0,
+   "end_clock": "Q1 4:12",
+   "score": [
+    7,
+    0
+   ]
+  },
+  {
+   "n": 5,
+   "offense": 0,
+   "clock": "Q1 4:12",
+   "start": 69,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "normal",
+    "defense": "balanced"
+   },
+   "edge": 8.51,
+   "edge_parts": {
+    "units": 9.0,
+    "fit": -0.49,
+    "guess": 0.0,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 69,
+     "type": "first down",
+     "yards": 16
+    },
+    {
+     "from": 53,
+     "type": "first down",
+     "yards": 18
+    },
+    {
+     "from": 35,
+     "type": "first down",
+     "yards": 18
+    },
+    {
+     "from": 17,
+     "type": "touchdown",
+     "yards": 17
+    }
+   ],
+   "result": "touchdown",
+   "points": 7,
+   "try": {
+    "call": "kick",
+    "good": true
+   },
+   "end_clock": "Q1 0:07",
+   "score": [
+    14,
+    0
+   ]
+  },
+  {
+   "n": 6,
+   "offense": 1,
+   "clock": "Q1 0:02",
+   "start": 75,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "normal",
+    "defense": "pass"
+   },
+   "edge": 3.84,
+   "edge_parts": {
+    "units": 3.6,
+    "fit": -1.06,
+    "guess": 1.3,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 75,
+     "type": "first down",
+     "yards": 12
+    },
+    {
+     "from": 63,
+     "type": "turnover",
+     "at": 52
+    }
+   ],
+   "result": "turnover",
+   "points": 0,
+   "end_clock": "Q2 12:59",
+   "score": [
+    14,
+    0
+   ]
+  },
+  {
+   "n": 7,
+   "offense": 0,
+   "clock": "Q2 12:59",
+   "start": 48,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "normal",
+    "defense": "balanced"
+   },
+   "edge": 8.51,
+   "edge_parts": {
+    "units": 9.0,
+    "fit": -0.49,
+    "guess": 0.0,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 48,
+     "type": "first down",
+     "yards": 24
+    },
+    {
+     "from": 24,
+     "type": "first down",
+     "yards": 20
+    },
+    {
+     "from": 4,
+     "type": "touchdown",
+     "yards": 4
+    }
+   ],
+   "result": "touchdown",
+   "points": 7,
+   "try": {
+    "call": "kick",
+    "good": true
+   },
+   "end_clock": "Q2 10:12",
+   "score": [
+    21,
+    0
+   ]
+  },
+  {
+   "n": 8,
+   "offense": 1,
+   "clock": "Q2 10:07",
+   "start": 75,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "normal",
+    "defense": "pass"
+   },
+   "edge": 3.84,
+   "edge_parts": {
+    "units": 3.6,
+    "fit": -1.06,
+    "guess": 1.3,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 77,
+     "type": "fourth down",
+     "to_go": 12,
+     "call": "punt",
+     "net": 20
+    }
+   ],
+   "result": "punt",
+   "points": 0,
+   "end_clock": "Q2 8:54",
+   "score": [
+    21,
+    0
+   ]
+  },
+  {
+   "n": 9,
+   "offense": 0,
+   "clock": "Q2 8:54",
+   "start": 43,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "slow",
+    "defense": "balanced"
+   },
+   "edge": 8.51,
+   "edge_parts": {
+    "units": 9.0,
+    "fit": -0.49,
+    "guess": 0.0,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 43,
+     "type": "first down",
+     "yards": 20
+    },
+    {
+     "from": 23,
+     "type": "first down",
+     "yards": 17
+    },
+    {
+     "from": 6,
+     "type": "touchdown",
+     "yards": 6
+    }
+   ],
+   "result": "touchdown",
+   "points": 8,
+   "try": {
+    "call": "two",
+    "good": true
+   },
+   "end_clock": "Q2 5:18",
+   "score": [
+    29,
+    0
+   ]
+  },
+  {
+   "n": 10,
+   "offense": 1,
+   "clock": "Q2 5:06",
+   "start": 63,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "normal",
+    "defense": "balanced"
+   },
+   "edge": 2.54,
+   "edge_parts": {
+    "units": 3.6,
+    "fit": -1.06,
+    "guess": 0.0,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 63,
+     "type": "first down",
+     "yards": 13
+    },
+    {
+     "from": 50,
+     "type": "first down",
+     "yards": 19
+    },
+    {
+     "from": 31,
+     "type": "touchdown",
+     "yards": 31
+    }
+   ],
+   "result": "touchdown",
+   "points": 7,
+   "try": {
+    "call": "kick",
+    "good": true
+   },
+   "end_clock": "Q2 2:04",
+   "score": [
+    29,
+    7
+   ]
+  },
+  {
+   "n": 11,
+   "offense": 0,
+   "clock": "Q2 1:59",
+   "start": 75,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "normal",
+    "defense": "pass"
+   },
+   "edge": 9.81,
+   "edge_parts": {
+    "units": 9.0,
+    "fit": -0.49,
+    "guess": 1.3,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 75,
+     "type": "first down",
+     "yards": 18
+    },
+    {
+     "from": 57,
+     "type": "first down",
+     "yards": 10
+    },
+    {
+     "type": "heave to the end zone",
+     "good": false
+    }
+   ],
+   "result": "end of half",
+   "points": 0,
+   "end_clock": "Q2 0:00",
+   "score": [
+    29,
+    7
+   ]
+  },
+  {
+   "n": 12,
+   "offense": 1,
+   "clock": "Q3 14:48",
+   "start": 74,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "normal",
+    "defense": "run"
+   },
+   "edge": 3.84,
+   "edge_parts": {
+    "units": 3.6,
+    "fit": -1.06,
+    "guess": 1.3,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 74,
+     "type": "first down",
+     "yards": 15
+    },
+    {
+     "from": 59,
+     "type": "first down",
+     "yards": 10
+    },
+    {
+     "from": 49,
+     "type": "first down",
+     "yards": 20
+    },
+    {
+     "from": 29,
+     "type": "first down",
+     "yards": 16
+    },
+    {
+     "from": 12,
+     "type": "fourth down",
+     "to_go": 9,
+     "call": "field_goal",
+     "distance": 29,
+     "good": true
+    }
+   ],
+   "result": "field goal",
+   "points": 3,
+   "end_clock": "Q3 9:37",
+   "score": [
+    29,
+    10
+   ]
+  },
+  {
+   "n": 13,
+   "offense": 0,
+   "clock": "Q3 9:32",
+   "start": 75,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "normal",
+    "defense": "balanced"
+   },
+   "edge": 8.51,
+   "edge_parts": {
+    "units": 9.0,
+    "fit": -0.49,
+    "guess": 0.0,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 77,
+     "type": "fourth down",
+     "to_go": 12,
+     "call": "punt",
+     "net": 32
+    }
+   ],
+   "result": "punt",
+   "points": 0,
+   "end_clock": "Q3 8:16",
+   "score": [
+    29,
+    10
+   ]
+  },
+  {
+   "n": 14,
+   "offense": 1,
+   "clock": "Q3 8:16",
+   "start": 55,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "normal",
+    "defense": "balanced"
+   },
+   "edge": 2.54,
+   "edge_parts": {
+    "units": 3.6,
+    "fit": -1.06,
+    "guess": 0.0,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 46,
+     "type": "fourth down",
+     "to_go": 1,
+     "call": "go",
+     "good": true,
+     "yards": 4
+    },
+    {
+     "from": 42,
+     "type": "long touchdown",
+     "yards": 42
+    }
+   ],
+   "result": "touchdown",
+   "points": 7,
+   "try": {
+    "call": "kick",
+    "good": true
+   },
+   "end_clock": "Q3 6:09",
+   "score": [
+    29,
+    17
+   ]
+  },
+  {
+   "n": 15,
+   "offense": 0,
+   "clock": "Q3 5:57",
+   "start": 77,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "normal",
+    "defense": "balanced"
+   },
+   "edge": 8.51,
+   "edge_parts": {
+    "units": 9.0,
+    "fit": -0.49,
+    "guess": 0.0,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 77,
+     "type": "first down",
+     "yards": 14
+    },
+    {
+     "from": 63,
+     "type": "first down",
+     "yards": 41
+    },
+    {
+     "from": 22,
+     "type": "touchdown",
+     "yards": 22
+    }
+   ],
+   "result": "touchdown",
+   "points": 7,
+   "try": {
+    "call": "kick",
+    "good": true
+   },
+   "end_clock": "Q3 2:57",
+   "score": [
+    36,
+    17
+   ]
+  },
+  {
+   "n": 16,
+   "offense": 1,
+   "clock": "Q3 2:52",
+   "start": 75,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "normal",
+    "defense": "pass"
+   },
+   "edge": 3.84,
+   "edge_parts": {
+    "units": 3.6,
+    "fit": -1.06,
+    "guess": 1.3,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 75,
+     "type": "first down",
+     "yards": 35
+    },
+    {
+     "from": 36,
+     "type": "fourth down",
+     "to_go": 6,
+     "call": "go",
+     "good": true,
+     "yards": 17
+    },
+    {
+     "from": 19,
+     "type": "first down",
+     "yards": 17
+    },
+    {
+     "from": 2,
+     "type": "fourth down",
+     "to_go": 2,
+     "call": "go",
+     "good": true,
+     "yards": 2
+    }
+   ],
+   "result": "touchdown",
+   "points": 6,
+   "try": {
+    "call": "two",
+    "good": false
+   },
+   "end_clock": "Q4 13:22",
+   "score": [
+    36,
+    23
+   ]
+  },
+  {
+   "n": 17,
+   "offense": 0,
+   "clock": "Q4 13:17",
+   "start": 75,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "normal",
+    "defense": "balanced"
+   },
+   "edge": 8.51,
+   "edge_parts": {
+    "units": 9.0,
+    "fit": -0.49,
+    "guess": 0.0,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 75,
+     "type": "long touchdown",
+     "yards": 75
+    }
+   ],
+   "result": "touchdown",
+   "points": 7,
+   "try": {
+    "call": "kick",
+    "good": true
+   },
+   "end_clock": "Q4 12:18",
+   "score": [
+    43,
+    23
+   ]
+  },
+  {
+   "n": 18,
+   "offense": 1,
+   "clock": "Q4 12:13",
+   "start": 75,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "hurry",
+    "defense": "balanced"
+   },
+   "edge": -0.46,
+   "edge_parts": {
+    "units": 3.6,
+    "fit": -1.06,
+    "guess": 0.0,
+    "hurry": -3.0
+   },
+   "series": [
+    {
+     "from": 72,
+     "type": "fourth down",
+     "to_go": 7,
+     "call": "go",
+     "good": false
+    }
+   ],
+   "result": "turnover on downs",
+   "points": 0,
+   "end_clock": "Q4 11:29",
+   "score": [
+    43,
+    23
+   ]
+  },
+  {
+   "n": 19,
+   "offense": 0,
+   "clock": "Q4 11:29",
+   "start": 28,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "normal",
+    "defense": "balanced"
+   },
+   "edge": 8.51,
+   "edge_parts": {
+    "units": 9.0,
+    "fit": -0.49,
+    "guess": 0.0,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 28,
+     "type": "first down",
+     "yards": 12
+    },
+    {
+     "from": 16,
+     "type": "first down",
+     "yards": 15
+    },
+    {
+     "from": 1,
+     "type": "touchdown",
+     "yards": 1
+    }
+   ],
+   "result": "touchdown",
+   "points": 7,
+   "try": {
+    "call": "kick",
+    "good": true
+   },
+   "end_clock": "Q4 8:38",
+   "score": [
+    50,
+    23
+   ]
+  },
+  {
+   "n": 20,
+   "offense": 1,
+   "clock": "Q4 8:26",
+   "start": 71,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "hurry",
+    "defense": "balanced"
+   },
+   "edge": -0.46,
+   "edge_parts": {
+    "units": 3.6,
+    "fit": -1.06,
+    "guess": 0.0,
+    "hurry": -3.0
+   },
+   "series": [
+    {
+     "from": 71,
+     "type": "first down",
+     "yards": 11
+    },
+    {
+     "from": 60,
+     "type": "fourth down",
+     "to_go": 10,
+     "call": "go",
+     "good": false
+    }
+   ],
+   "result": "turnover on downs",
+   "points": 0,
+   "end_clock": "Q4 7:10",
+   "score": [
+    50,
+    23
+   ]
+  },
+  {
+   "n": 21,
+   "offense": 0,
+   "clock": "Q4 7:10",
+   "start": 40,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "normal",
+    "defense": "balanced"
+   },
+   "edge": 8.51,
+   "edge_parts": {
+    "units": 9.0,
+    "fit": -0.49,
+    "guess": 0.0,
+    "hurry": -0.0
+   },
+   "series": [
+    {
+     "from": 40,
+     "type": "first down",
+     "yards": 11
+    },
+    {
+     "from": 29,
+     "type": "first down",
+     "yards": 12
+    },
+    {
+     "from": 17,
+     "type": "touchdown",
+     "yards": 17
+    }
+   ],
+   "result": "touchdown",
+   "points": 7,
+   "try": {
+    "call": "kick",
+    "good": true
+   },
+   "end_clock": "Q4 4:12",
+   "score": [
+    57,
+    23
+   ]
+  },
+  {
+   "n": 22,
+   "offense": 1,
+   "clock": "Q4 4:07",
+   "start": 75,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "hurry",
+    "defense": "balanced"
+   },
+   "edge": -0.46,
+   "edge_parts": {
+    "units": 3.6,
+    "fit": -1.06,
+    "guess": 0.0,
+    "hurry": -3.0
+   },
+   "series": [
+    {
+     "from": 75,
+     "type": "first down",
+     "yards": 12
+    },
+    {
+     "from": 63,
+     "type": "first down",
+     "yards": 15
+    },
+    {
+     "from": 44,
+     "type": "fourth down",
+     "to_go": 6,
+     "call": "go",
+     "good": true,
+     "yards": 8
+    },
+    {
+     "from": 32,
+     "type": "fourth down",
+     "to_go": 6,
+     "call": "go",
+     "good": true,
+     "yards": 9
+    },
+    {
+     "from": 20,
+     "type": "fourth down",
+     "to_go": 7,
+     "call": "go",
+     "good": true,
+     "yards": 10
+    },
+    {
+     "from": 10,
+     "type": "touchdown",
+     "yards": 10
+    }
+   ],
+   "result": "touchdown",
+   "points": 7,
+   "try": {
+    "call": "kick",
+    "good": true
+   },
+   "end_clock": "Q4 0:24",
+   "score": [
+    57,
+    30
+   ]
+  },
+  {
+   "n": 23,
+   "offense": 1,
+   "clock": "Q4 0:19",
+   "start": 53,
+   "calls": {
+    "approach": "balanced",
+    "tempo": "hurry",
+    "defense": "pass"
+   },
+   "edge": 0.84,
+   "edge_parts": {
+    "units": 3.6,
+    "fit": -1.06,
+    "guess": 1.3,
+    "hurry": -3.0
+   },
+   "series": [
+    {
+     "from": 53,
+     "type": "first down",
+     "yards": 38
+    }
+   ],
+   "result": "end of game",
+   "points": 0,
+   "kick": "onside kick, recovered by the kicking team",
+   "end_clock": "Q4 0:00",
+   "score": [
+    57,
+    30
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "n": 1,
+   "team": 0,
+   "kind": "drive",
+   "clock": "Q1 14:48",
+   "score": [
+    0,
+    0
+   ],
+   "call": {
+    "tempo": "normal",
+    "approach": "balanced"
+   },
+   "why": "Balanced has the lowest fit penalty at 0.5 (vs 3.0 for run or 2.0 for pass) to maximize edge while normal tempo costs 0 edge points and conserves clock early in the game.",
+   "fallback": false,
+   "yards_to_goal": 80
+  },
+  {
+   "n": 2,
+   "team": 1,
+   "kind": "defense",
+   "clock": "Q1 14:48",
+   "score": [
+    0,
+    0
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "Florida State's best fit is balanced (0.5 penalty), so keying balanced prevents them from getting a +1.3 guess bonus on their most natural call.",
+   "fallback": false,
+   "yards_to_goal": 80
+  },
+  {
+   "n": 3,
+   "team": 0,
+   "kind": "after_td",
+   "clock": "Q1 9:45",
+   "score": [
+    6,
+    0
+   ],
+   "call": {
+    "call": "kick"
+   },
+   "why": "Kicking secures 7-0 with near 96% success while going for two succeeds only ~38% due to opponent's +4.3 staff rating advantage, better to play safe early in low-scoring game.",
+   "fallback": false
+  },
+  {
+   "n": 4,
+   "team": 1,
+   "kind": "drive",
+   "clock": "Q1 9:33",
+   "score": [
+    7,
+    0
+   ],
+   "call": {
+    "approach": "balanced",
+    "tempo": "normal"
+   },
+   "why": "Balanced gives our lowest fit penalty (1.1) while avoiding a -4 guess penalty, and normal tempo preserves edge early in the first quarter.",
+   "fallback": false,
+   "yards_to_goal": 77
+  },
+  {
+   "n": 5,
+   "team": 0,
+   "kind": "defense",
+   "clock": "Q1 9:33",
+   "score": [
+    7,
+    0
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "They have a high run share (0.619) and lowest fit penalty for run (1.5) then balanced (1.1), so they are likely to call run or balanced; keying on balanced keeps the edge neutral in either case while keying on run would give 4 points off if they call run.",
+   "fallback": false,
+   "yards_to_goal": 77
+  },
+  {
+   "n": 6,
+   "team": 1,
+   "kind": "fourth_down",
+   "clock": "Q1 8:33",
+   "score": [
+    7,
+    0
+   ],
+   "call": {
+    "call": "punt"
+   },
+   "why": "From our own 30-yard line on 4th and 3 in the first quarter, failing to convert would give Florida State's potent offense a short field, so punting is the prudent play.",
+   "fallback": false,
+   "yards_to_goal": 70,
+   "to_go": 3,
+   "field_goal_distance": 87
+  },
+  {
+   "n": 7,
+   "team": 0,
+   "kind": "drive",
+   "clock": "Q1 8:25",
+   "score": [
+    7,
+    0
+   ],
+   "call": {
+    "tempo": "normal",
+    "approach": "balanced"
+   },
+   "why": "Balanced minimizes fit penalty at 0.5 for highest base edge of +8.5 (vs +6 for run or +7 for pass) with guaranteed minimum +7.2 after guess, and normal tempo avoids cost with plenty of clock remaining while leading 7-0",
+   "fallback": false,
+   "yards_to_goal": 76
+  },
+  {
+   "n": 8,
+   "team": 1,
+   "kind": "defense",
+   "clock": "Q1 8:25",
+   "score": [
+    7,
+    0
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "2013 Florida State's best fit is balanced (0.5 penalty), so keying balanced avoids giving them the +1.3 edge bonus they would get if we keyed run or pass.",
+   "fallback": false,
+   "yards_to_goal": 76
+  },
+  {
+   "n": 9,
+   "team": 0,
+   "kind": "fourth_down",
+   "clock": "Q1 5:40",
+   "score": [
+    7,
+    0
+   ],
+   "call": {
+    "call": "go"
+   },
+   "why": "A 53-yard kick is only about a 40 percent make, and a punt from the 36 mostly becomes a touchback, while fourth-and-4 converts near half the time with an +8.5 edge and keeps a scoring drive alive.",
+   "fallback": false,
+   "yards_to_goal": 36,
+   "to_go": 4,
+   "field_goal_distance": 53
+  },
+  {
+   "n": 10,
+   "team": 1,
+   "kind": "drive",
+   "clock": "Q1 5:32",
+   "score": [
+    7,
+    0
+   ],
+   "call": {
+    "approach": "balanced",
+    "tempo": "slow"
+   },
+   "why": "Balanced has our lowest fit penalty (1.1) and cannot be guessed negatively, while slow tempo costs nothing and limits possessions for Florida State's high-powered offense.",
+   "fallback": false,
+   "yards_to_goal": 64
+  },
+  {
+   "n": 11,
+   "team": 0,
+   "kind": "defense",
+   "clock": "Q1 5:32",
+   "score": [
+    7,
+    0
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "Since I do not know their call and they have varying fit penalties (best on balanced), keying on balanced ensures zero guess adjustment either way, minimizing risk of a +4 edge boost if they call the opposite of my key.",
+   "fallback": false,
+   "yards_to_goal": 64
+  },
+  {
+   "n": 12,
+   "team": 1,
+   "kind": "fourth_down",
+   "clock": "Q1 4:20",
+   "score": [
+    7,
+    0
+   ],
+   "call": {
+    "call": "punt"
+   },
+   "why": "Fourth and 8 from our own 38 in the first quarter is too risky to go for, so we should punt and pin Florida State deep.",
+   "fallback": false,
+   "yards_to_goal": 62,
+   "to_go": 8,
+   "field_goal_distance": 79
+  },
+  {
+   "n": 13,
+   "team": 0,
+   "kind": "drive",
+   "clock": "Q1 4:12",
+   "score": [
+    7,
+    0
+   ],
+   "call": {
+    "tempo": "normal",
+    "approach": "balanced"
+   },
+   "why": "Balanced has the lowest fit penalty (0.5) among options while normal tempo adds no hurry penalty, maximizing edge calculation of +9 - 0.5 = +8.5 for this 69-yard drive.",
+   "fallback": false,
+   "yards_to_goal": 69
+  },
+  {
+   "n": 14,
+   "team": 1,
+   "kind": "defense",
+   "clock": "Q1 4:12",
+   "score": [
+    7,
+    0
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "Florida State's lowest fit penalty is by far on balanced (0.5 vs 2.0 pass, 3.0 run) and they have called balanced on both drives so far, so keying balanced avoids giving them a free 1.3-point edge.",
+   "fallback": false,
+   "yards_to_goal": 69
+  },
+  {
+   "n": 15,
+   "team": 0,
+   "kind": "after_td",
+   "clock": "Q1 0:07",
+   "score": [
+    13,
+    0
+   ],
+   "call": {
+    "call": "kick"
+   },
+   "why": "With only 7 seconds left in the first half, kicking succeeds nearly 100% as a short field goal try (15 yards) per end-of-half simulation rules, securing 14-0 at halftime; two-point has only 42% success and risks staying at 13-0.",
+   "fallback": false
+  },
+  {
+   "n": 16,
+   "team": 1,
+   "kind": "drive",
+   "clock": "Q1 0:02",
+   "score": [
+    14,
+    0
+   ],
+   "call": {
+    "approach": "balanced",
+    "tempo": "normal"
+   },
+   "why": "Balanced minimizes our fit penalty and avoids guess risk, while normal tempo avoids the 3-point hurry penalty without burning extra clock while trailing 14-0.",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 17,
+   "team": 0,
+   "kind": "defense",
+   "clock": "Q1 0:02",
+   "score": [
+    14,
+    0
+   ],
+   "call": {
+    "call": "pass"
+   },
+   "why": "2025 Indiana's offense has a high run share of 0.619 matching their staff perfectly, so they are likely to call run; keying on pass makes it the opposite, adding +4 points to their edge.",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 18,
+   "team": 0,
+   "kind": "drive",
+   "clock": "Q2 12:59",
+   "score": [
+    14,
+    0
+   ],
+   "call": {
+    "tempo": "normal",
+    "approach": "balanced"
+   },
+   "why": "Balanced approach minimizes fit penalty at 0.5 while normal tempo adds zero hurry penalty for highest edge of 8.5 points per game to maximize scoring probability without clock pressure.",
+   "fallback": false,
+   "yards_to_goal": 48
+  },
+  {
+   "n": 19,
+   "team": 1,
+   "kind": "defense",
+   "clock": "Q2 12:59",
+   "score": [
+    14,
+    0
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "Florida State has called balanced on every drive so far and has only a 0.5 fit penalty for doing so, making balanced the highest-value defensive key.",
+   "fallback": false,
+   "yards_to_goal": 48
+  },
+  {
+   "n": 20,
+   "team": 0,
+   "kind": "after_td",
+   "clock": "Q2 10:12",
+   "score": [
+    20,
+    0
+   ],
+   "call": {
+    "call": "kick"
+   },
+   "why": "Kicking extends the lead safely to 21-0 given the 20-point deficit and early stage of the game, avoiding the variance of a two-point conversion that could leave it at 20-0.",
+   "fallback": false
+  },
+  {
+   "n": 21,
+   "team": 1,
+   "kind": "drive",
+   "clock": "Q2 10:07",
+   "score": [
+    21,
+    0
+   ],
+   "call": {
+    "approach": "balanced",
+    "tempo": "normal"
+   },
+   "why": "Balanced minimizes our fit penalty (+2.5 base edge) and avoids a -4 guess penalty, while normal tempo preserves our edge with plenty of time left in the half.",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 22,
+   "team": 0,
+   "kind": "defense",
+   "clock": "Q2 10:07",
+   "score": [
+    21,
+    0
+   ],
+   "call": {
+    "call": "pass"
+   },
+   "why": "Their fit penalty is highest for pass (3.6) and lowest for balanced (1.1), so they are least likely to call pass; keying on pass maximizes the chance of getting -4 guess (vs their call) over +4, lowering expected guess (and thus their edge) more than keying on run or balanced.",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 23,
+   "team": 1,
+   "kind": "fourth_down",
+   "clock": "Q2 9:02",
+   "score": [
+    21,
+    0
+   ],
+   "call": {
+    "call": "punt"
+   },
+   "why": "On fourth and 12 from our own 23 with plenty of time left in the game, punting is the only reasonable choice to avoid giving Florida State a short field.",
+   "fallback": false,
+   "yards_to_goal": 77,
+   "to_go": 12,
+   "field_goal_distance": 94
+  },
+  {
+   "n": 24,
+   "team": 0,
+   "kind": "drive",
+   "clock": "Q2 8:54",
+   "score": [
+    21,
+    0
+   ],
+   "call": {
+    "approach": "balanced",
+    "tempo": "slow"
+   },
+   "why": "Balanced costs only 0.5 in fit and matches how they have keyed every FSU drive, while slow burns clock at no edge cost with a 21-point lead and the ball 43 yards out.",
+   "fallback": false,
+   "yards_to_goal": 43
+  },
+  {
+   "n": 25,
+   "team": 1,
+   "kind": "defense",
+   "clock": "Q2 8:54",
+   "score": [
+    21,
+    0
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "Florida State has called balanced on all four of their drives and has by far their lowest fit penalty there, so keying balanced gives us a 4-point edge reduction if they stick with it and no downside if they switch.",
+   "fallback": false,
+   "yards_to_goal": 43
+  },
+  {
+   "n": 26,
+   "team": 0,
+   "kind": "after_td",
+   "clock": "Q2 5:18",
+   "score": [
+    27,
+    0
+   ],
+   "call": {
+    "call": "two"
+   },
+   "why": "Going for two maximizes the potential lead to 29-0 (with ~42% success) or holds at 27-0 if failed, outperforming a safe kick to 28-0 in this blowout scenario.",
+   "fallback": false
+  },
+  {
+   "n": 27,
+   "team": 1,
+   "kind": "drive",
+   "clock": "Q2 5:06",
+   "score": [
+    29,
+    0
+   ],
+   "call": {
+    "approach": "balanced",
+    "tempo": "normal"
+   },
+   "why": "Balanced minimizes our fit penalty and avoids a -4 guess penalty while normal tempo preserves our edge with plenty of time left in the half.",
+   "fallback": false,
+   "yards_to_goal": 63
+  },
+  {
+   "n": 28,
+   "team": 0,
+   "kind": "defense",
+   "clock": "Q2 5:06",
+   "score": [
+    29,
+    0
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "Indiana has called balanced on every drive and it is their lowest fit penalty, so a balanced key avoids handing them a free guess bonus.",
+   "fallback": false,
+   "yards_to_goal": 63
+  },
+  {
+   "n": 29,
+   "team": 1,
+   "kind": "after_td",
+   "clock": "Q2 2:04",
+   "score": [
+    29,
+    6
+   ],
+   "call": {
+    "call": "kick"
+   },
+   "why": "With a large deficit and plenty of time left, securing the high-probability point is more important than taking an unnecessary risk.",
+   "fallback": false
+  },
+  {
+   "n": 30,
+   "team": 0,
+   "kind": "drive",
+   "clock": "Q2 1:59",
+   "score": [
+    29,
+    7
+   ],
+   "call": {
+    "tempo": "normal",
+    "approach": "balanced"
+   },
+   "why": "Balanced maximizes edge at 8.5 by minimizing fit penalty (0.5) with zero guess penalty against balanced key and no hurry cost, outperforming run (7.3 normal) or pass (8.3 normal).",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 31,
+   "team": 1,
+   "kind": "defense",
+   "clock": "Q2 1:59",
+   "score": [
+    29,
+    7
+   ],
+   "call": {
+    "call": "pass"
+   },
+   "why": "With 1:59 left in the half, Florida State may switch to a pass-heavy two-minute drill, and keying pass only gives up 1.3 points if they stay balanced while saving 4 points if they pass.",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 32,
+   "team": 1,
+   "kind": "drive",
+   "clock": "Q3 14:48",
+   "score": [
+    29,
+    7
+   ],
+   "call": {
+    "approach": "balanced",
+    "tempo": "normal"
+   },
+   "why": "Down 22 with a full half left, balanced gives our lowest fit penalty (1.1) and normal tempo preserves our +3.6 base edge without taking a 3-point hurry penalty.",
+   "fallback": false,
+   "yards_to_goal": 74
+  },
+  {
+   "n": 33,
+   "team": 0,
+   "kind": "defense",
+   "clock": "Q3 14:48",
+   "score": [
+    29,
+    7
+   ],
+   "call": {
+    "call": "run"
+   },
+   "why": "Indiana has called balanced on every drive so far, so keying on run gives them +1.3 guess (worse for their edge) vs. 0 if balanced, maximizing the negative impact on their +3.6 base edge",
+   "fallback": false,
+   "yards_to_goal": 74
+  },
+  {
+   "n": 34,
+   "team": 1,
+   "kind": "fourth_down",
+   "clock": "Q3 9:42",
+   "score": [
+    29,
+    7
+   ],
+   "call": {
+    "call": "field_goal"
+   },
+   "why": "Down 22 with nearly 25 minutes left, taking the near-automatic 29-yard field goal cuts the deficit to 19 (three touchdowns) rather than risking zero points on a low-percentage 4th and 9.",
+   "fallback": false,
+   "yards_to_goal": 12,
+   "to_go": 9,
+   "field_goal_distance": 29
+  },
+  {
+   "n": 35,
+   "team": 0,
+   "kind": "drive",
+   "clock": "Q3 9:32",
+   "score": [
+    29,
+    10
+   ],
+   "call": {
+    "tempo": "normal",
+    "approach": "balanced"
+   },
+   "why": "Balanced minimizes fit penalty (0.5) with highest average guess (+0.866) vs run/pass (0), and normal tempo avoids hurry cost (2) since not end-of-half with time remaining",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 36,
+   "team": 1,
+   "kind": "defense",
+   "clock": "Q3 9:32",
+   "score": [
+    29,
+    10
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "Florida State has called balanced on all six of its drives and has a 0.5 fit penalty for balanced, so keying balanced avoids giving them the +1.3 edge bonus.",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 37,
+   "team": 0,
+   "kind": "fourth_down",
+   "clock": "Q3 8:24",
+   "score": [
+    29,
+    10
+   ],
+   "call": {
+    "call": "punt"
+   },
+   "why": "Punting is the safest play on fourth and 12 from 77 yards out with an extremely long field goal attempt from 94 yards and low go-for-it odds on such a long distance.",
+   "fallback": false,
+   "yards_to_goal": 77,
+   "to_go": 12,
+   "field_goal_distance": 94
+  },
+  {
+   "n": 38,
+   "team": 1,
+   "kind": "drive",
+   "clock": "Q3 8:16",
+   "score": [
+    29,
+    10
+   ],
+   "call": {
+    "approach": "balanced",
+    "tempo": "normal"
+   },
+   "why": "Down 19 with 23 minutes left, balanced maximizes our edge (1.1 fit penalty) without sacrificing 3 points of edge to hurry.",
+   "fallback": false,
+   "yards_to_goal": 55
+  },
+  {
+   "n": 39,
+   "team": 0,
+   "kind": "defense",
+   "clock": "Q3 8:16",
+   "score": [
+    29,
+    10
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "Indiana has called balanced on every drive and that call also has their lowest fit penalty, so keying balanced takes 4 points off their most likely approach while capping the edge if they finally switch.",
+   "fallback": false,
+   "yards_to_goal": 55
+  },
+  {
+   "n": 40,
+   "team": 1,
+   "kind": "fourth_down",
+   "clock": "Q3 7:12",
+   "score": [
+    29,
+    10
+   ],
+   "call": {
+    "call": "go"
+   },
+   "why": "Down 19 in the third quarter at the opponent's 46, going for it on fourth and 1 with a +2.5 edge and a staff advantage gives us a very high conversion probability to keep a crucial scoring drive alive.",
+   "fallback": false,
+   "yards_to_goal": 46,
+   "to_go": 1,
+   "field_goal_distance": 63
+  },
+  {
+   "n": 41,
+   "team": 1,
+   "kind": "after_td",
+   "clock": "Q3 6:09",
+   "score": [
+    29,
+    16
+   ],
+   "call": {
+    "call": "kick"
+   },
+   "why": "With over 21 minutes left, kicking the extra point reliably cuts the deficit to 12 so two touchdowns will take the lead.",
+   "fallback": false
+  },
+  {
+   "n": 42,
+   "team": 0,
+   "kind": "drive",
+   "clock": "Q3 5:57",
+   "score": [
+    29,
+    17
+   ],
+   "call": {
+    "tempo": "normal",
+    "approach": "balanced"
+   },
+   "why": "To minimize fit penalty (0.5) with balanced approach matching our run share closely while avoiding any hurry penalty on our 70-pace staff.",
+   "fallback": false,
+   "yards_to_goal": 77
+  },
+  {
+   "n": 43,
+   "team": 1,
+   "kind": "defense",
+   "clock": "Q3 5:57",
+   "score": [
+    29,
+    17
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "Florida State has called balanced on every drive so far due to its low 0.5 fit penalty, and keying balanced prevents giving them a +1.3 edge.",
+   "fallback": false,
+   "yards_to_goal": 77
+  },
+  {
+   "n": 44,
+   "team": 0,
+   "kind": "after_td",
+   "clock": "Q3 2:57",
+   "score": [
+    35,
+    17
+   ],
+   "call": {
+    "call": "kick"
+   },
+   "why": "We are leading by 18 points with over 2 minutes left in the half, so kicking the extra point is the safer choice to maintain the larger margin.",
+   "fallback": false
+  },
+  {
+   "n": 45,
+   "team": 1,
+   "kind": "drive",
+   "clock": "Q3 2:52",
+   "score": [
+    36,
+    17
+   ],
+   "call": {
+    "approach": "balanced",
+    "tempo": "normal"
+   },
+   "why": "Down 19 with nearly 18 minutes left, we have enough time to avoid the 3-point hurry penalty while maximizing our edge with a balanced approach.",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 46,
+   "team": 0,
+   "kind": "defense",
+   "clock": "Q3 2:52",
+   "score": [
+    36,
+    17
+   ],
+   "call": {
+    "call": "pass"
+   },
+   "why": "Their high run share (0.619) and low fit penalty for run (1.5) make a run call likely, so keying pass gives +4 edge on if they run (as seen in most prior calls) vs. nothing if balanced.",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 47,
+   "team": 1,
+   "kind": "fourth_down",
+   "clock": "Q3 0:49",
+   "score": [
+    36,
+    17
+   ],
+   "call": {
+    "call": "go"
+   },
+   "why": "Down by 19 points in the late third quarter, we need touchdowns rather than a low-percentage 53-yard field goal attempt to get back into this game.",
+   "fallback": false,
+   "yards_to_goal": 36,
+   "to_go": 6,
+   "field_goal_distance": 53
+  },
+  {
+   "n": 48,
+   "team": 1,
+   "kind": "fourth_down",
+   "clock": "Q4 13:30",
+   "score": [
+    36,
+    17
+   ],
+   "call": {
+    "call": "go"
+   },
+   "why": "Down 19 in the fourth quarter, we need touchdowns rather than field goals, and with a +3.8 edge and +4.3 staff advantage we have a strong chance to convert fourth and 2 at the 2-yard line.",
+   "fallback": false,
+   "yards_to_goal": 2,
+   "to_go": 2,
+   "field_goal_distance": 19
+  },
+  {
+   "n": 49,
+   "team": 1,
+   "kind": "after_td",
+   "clock": "Q4 13:22",
+   "score": [
+    36,
+    23
+   ],
+   "call": {
+    "call": "two"
+   },
+   "why": "Making the two-point conversion cuts the deficit to 11 so a touchdown, two-point conversion, and field goal can tie, while missing leaves us down 13, which is still a two-touchdown game just like 12.",
+   "fallback": false
+  },
+  {
+   "n": 50,
+   "team": 0,
+   "kind": "drive",
+   "clock": "Q4 13:17",
+   "score": [
+    36,
+    23
+   ],
+   "call": {
+    "tempo": "normal",
+    "approach": "balanced"
+   },
+   "why": "To maximize edge by choosing balanced (fit penalty 0.5, lowest among options) with no hurry penalty (0 instead of 2) assuming balanced defense key for 0 guess adjustment.",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 51,
+   "team": 1,
+   "kind": "defense",
+   "clock": "Q4 13:17",
+   "score": [
+    36,
+    23
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "Florida State has called balanced on all eight drives so far and has a 0.5 fit penalty for it, so keying balanced takes 4 points off their edge without risking a 4-point penalty.",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 52,
+   "team": 0,
+   "kind": "after_td",
+   "clock": "Q4 12:18",
+   "score": [
+    42,
+    23
+   ],
+   "call": {
+    "call": "kick"
+   },
+   "why": "A 19-point lead with over 12 minutes remaining makes kicking the safe choice to maintain a comfortable margin and control the game without unnecessary risk.",
+   "fallback": false
+  },
+  {
+   "n": 53,
+   "team": 1,
+   "kind": "drive",
+   "clock": "Q4 12:13",
+   "score": [
+    43,
+    23
+   ],
+   "call": {
+    "approach": "balanced",
+    "tempo": "hurry"
+   },
+   "why": "Down 20 with 12:13 left, we need to hurry to preserve clock for multiple possessions while keeping our fit penalty low with balanced.",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 54,
+   "team": 0,
+   "kind": "defense",
+   "clock": "Q4 12:13",
+   "score": [
+    43,
+    23
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "Their fit penalty is lower for balanced (1.1) than run (1.5), and run share (0.619) is closer to balanced approach (0.56) than run (0.7), so they are more likely to call balanced (0 edge impact) or run (0 impact if I key balanced vs 4 off if key pass); keying balanced minimizes max edge in likely scenarios.",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 55,
+   "team": 1,
+   "kind": "fourth_down",
+   "clock": "Q4 11:33",
+   "score": [
+    43,
+    23
+   ],
+   "call": {
+    "call": "go"
+   },
+   "why": "Down 20 points with 11:33 left, punting gives the ball back to a +9.0 edge offense and leaves too little time for three scores, so we must take the ~42% chance to convert and keep this drive alive.",
+   "fallback": false,
+   "yards_to_goal": 72,
+   "to_go": 7,
+   "field_goal_distance": 89
+  },
+  {
+   "n": 56,
+   "team": 0,
+   "kind": "drive",
+   "clock": "Q4 11:29",
+   "score": [
+    43,
+    23
+   ],
+   "call": {
+    "tempo": "normal",
+    "approach": "balanced"
+   },
+   "why": "Balanced approach and normal tempo maximize edge with minimal 0.5 fit penalty and zero hurry cost since we lead by 20 with 11 minutes left and defense keys balanced giving +0 guess.",
+   "fallback": false,
+   "yards_to_goal": 28
+  },
+  {
+   "n": 57,
+   "team": 1,
+   "kind": "defense",
+   "clock": "Q4 11:29",
+   "score": [
+    43,
+    23
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "Florida State has called balanced on every drive so far, and keying balanced takes 4 points off their edge if they do it again while costing nothing if they switch.",
+   "fallback": false,
+   "yards_to_goal": 28
+  },
+  {
+   "n": 58,
+   "team": 0,
+   "kind": "after_td",
+   "clock": "Q4 8:38",
+   "score": [
+    49,
+    23
+   ],
+   "call": {
+    "call": "kick"
+   },
+   "why": "My coaching staff rating (+12.2) is 4.3 points lower than the opponent's (+16.5), reducing two-point conversion probability to about 37.7% (base 42% minus adjustment), for an expected 0.75 points versus 1.0 for the kick, so kick maximizes expected score.",
+   "fallback": false
+  },
+  {
+   "n": 59,
+   "team": 1,
+   "kind": "drive",
+   "clock": "Q4 8:26",
+   "score": [
+    50,
+    23
+   ],
+   "call": {
+    "approach": "balanced",
+    "tempo": "hurry"
+   },
+   "why": "Down 27 with 8:26 left, we need to maximize possessions with hurry tempo while keeping our lowest fit penalty.",
+   "fallback": false,
+   "yards_to_goal": 71
+  },
+  {
+   "n": 60,
+   "team": 0,
+   "kind": "defense",
+   "clock": "Q4 8:26",
+   "score": [
+    50,
+    23
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "They have called balanced on every drive and have the best fit for it (1.1), so keying balanced gives guess=0 (vs +1.3 if keying run/pass), minimizing their edge.",
+   "fallback": false,
+   "yards_to_goal": 71
+  },
+  {
+   "n": 61,
+   "team": 1,
+   "kind": "fourth_down",
+   "clock": "Q4 7:14",
+   "score": [
+    50,
+    23
+   ],
+   "call": {
+    "call": "go"
+   },
+   "why": "Down 27 points with 7:14 remaining, we cannot afford to give up possession by punting.",
+   "fallback": false,
+   "yards_to_goal": 60,
+   "to_go": 10,
+   "field_goal_distance": 77
+  },
+  {
+   "n": 62,
+   "team": 0,
+   "kind": "drive",
+   "clock": "Q4 7:10",
+   "score": [
+    50,
+    23
+   ],
+   "call": {
+    "tempo": "normal",
+    "approach": "balanced"
+   },
+   "why": "Calling balanced with normal tempo maximizes our edge (9 - 1.1 fit penalty - 0 guess - 0 hurry penalty = 7.9) by matching our historical calls, minimizing fit penalty, and avoiding unnecessary clock consumption while we lead by 27 points with 7:10 remaining.",
+   "fallback": false,
+   "yards_to_goal": 40
+  },
+  {
+   "n": 63,
+   "team": 1,
+   "kind": "defense",
+   "clock": "Q4 7:10",
+   "score": [
+    50,
+    23
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "Florida State has called balanced on every drive of the game and has a minimal fit penalty for it, so keying balanced gives us the best chance to take 4 points off their edge.",
+   "fallback": false,
+   "yards_to_goal": 40
+  },
+  {
+   "n": 64,
+   "team": 0,
+   "kind": "after_td",
+   "clock": "Q4 4:12",
+   "score": [
+    56,
+    23
+   ],
+   "call": {
+    "call": "kick"
+   },
+   "why": "Kick maximizes expected points (+0.97 vs +0.76 for two-point conversion) and maintains a safer 34-point lead with 4 minutes remaining.",
+   "fallback": false
+  },
+  {
+   "n": 65,
+   "team": 1,
+   "kind": "drive",
+   "clock": "Q4 4:07",
+   "score": [
+    57,
+    23
+   ],
+   "call": {
+    "approach": "balanced",
+    "tempo": "hurry"
+   },
+   "why": "Trailing by 34 with 4:07 left, we must use hurry tempo to maximize possessions while keeping our best offensive edge with balanced.",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 66,
+   "team": 0,
+   "kind": "defense",
+   "clock": "Q4 4:07",
+   "score": [
+    57,
+    23
+   ],
+   "call": {
+    "call": "balanced"
+   },
+   "why": "keying balanced limits their max edge to 4 (by calling pass) unlike 6.5 when keying run/pass, minimizing their best-case scoring chance",
+   "fallback": false,
+   "yards_to_goal": 75
+  },
+  {
+   "n": 67,
+   "team": 1,
+   "kind": "fourth_down",
+   "clock": "Q4 2:32",
+   "score": [
+    57,
+    23
+   ],
+   "call": {
+    "call": "go"
+   },
+   "why": "Down 34 points with 2:32 left, going for it on fourth and 6 is the only way to keep the drive alive and try to score.",
+   "fallback": false,
+   "yards_to_goal": 44,
+   "to_go": 6,
+   "field_goal_distance": 61
+  },
+  {
+   "n": 68,
+   "team": 1,
+   "kind": "fourth_down",
+   "clock": "Q4 1:50",
+   "score": [
+    57,
+    23
+   ],
+   "call": {
+    "call": "go"
+   },
+   "why": "Down 34 points with 1:50 left, a field goal or punt concedes the game, so going for it is the only option.",
+   "fallback": false,
+   "yards_to_goal": 32,
+   "to_go": 6,
+   "field_goal_distance": 49
+  },
+  {
+   "n": 69,
+   "team": 1,
+   "kind": "fourth_down",
+   "clock": "Q4 1:09",
+   "score": [
+    57,
+    23
+   ],
+   "call": {
+    "call": "go"
+   },
+   "why": "Down by 34 with 1:09 left, a touchdown is required to keep any remote chance of a miracle comeback alive.",
+   "fallback": false,
+   "yards_to_goal": 20,
+   "to_go": 7,
+   "field_goal_distance": 37
+  },
+  {
+   "n": 70,
+   "team": 1,
+   "kind": "after_td",
+   "clock": "Q4 0:24",
+   "score": [
+    57,
+    29
+   ],
+   "call": {
+    "call": "kick"
+   },
+   "why": "With 24 seconds left and trailing by 28, the game is out of reach, so take the high-percentage extra point.",
+   "fallback": false
+  },
+  {
+   "n": 71,
+   "team": 1,
+   "kind": "kickoff",
+   "clock": "Q4 0:24",
+   "score": [
+    57,
+    30
+   ],
+   "call": {
+    "call": "onside"
+   },
+   "why": "Down by 27 with 24 seconds left, an onside kick is the only way to potentially regain possession.",
+   "fallback": false
+  },
+  {
+   "n": 72,
+   "team": 1,
+   "kind": "drive",
+   "clock": "Q4 0:19",
+   "score": [
+    57,
+    30
+   ],
+   "call": {
+    "approach": "balanced",
+    "tempo": "hurry"
+   },
+   "why": "With 19 seconds left and trailing by 27, we use hurry tempo and a balanced approach to maximize our chance of scoring one more time.",
+   "fallback": false,
+   "yards_to_goal": 53
+  },
+  {
+   "n": 73,
+   "team": 0,
+   "kind": "defense",
+   "clock": "Q4 0:19",
+   "score": [
+    57,
+    30
+   ],
+   "call": {
+    "call": "pass"
+   },
+   "why": "With 19 seconds and 53 yards to go, Indiana must throw, so keying pass cuts their edge if they do.",
+   "fallback": false,
+   "yards_to_goal": 53
+  }
+ ],
+ "notes": [
+  {
+   "at": "Q4 0:19",
+   "note": "2025 Indiana recovers its onside kick"
+  }
+ ],
+ "params": {
+  "half_seconds": 1800,
+  "approach_run_share": {
+   "run": 0.7,
+   "balanced": 0.56,
+   "pass": 0.42
+  },
+  "fit_points_per_share": 18.0,
+  "guess_points": 4.0,
+  "guess_vs_balanced": 1.3,
+  "hurry_penalty": [
+   [
+    75.0,
+    1.0
+   ],
+   [
+    70.0,
+    2.0
+   ],
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  "conv_logit0": 1.08,
+  "conv_logit_per_point": 0.056,
+  "conv_logit_approach": {
+   "run": 0.06,
+   "balanced": 0.0,
+   "pass": -0.085
+  },
+  "extra_yards_mean": {
+   "run": 6.0,
+   "balanced": 8.0,
+   "pass": 10.0
+  },
+  "turnover": {
+   "run": 0.033,
+   "balanced": 0.042,
+   "pass": 0.052
+  },
+  "turnover_per_point": -0.03,
+  "long_td": {
+   "run": 0.022,
+   "balanced": 0.029,
+   "pass": 0.037
+  },
+  "long_td_per_point": 0.04,
+  "togo_values": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   12,
+   15
+  ],
+  "togo_weights": {
+   "run": [
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    6,
+    3,
+    1
+   ],
+   "balanced": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    9,
+    9,
+    8,
+    8,
+    10,
+    4,
+    2
+   ],
+   "pass": [
+    7,
+    8,
+    8,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    14,
+    6,
+    3
+   ]
+  },
+  "series_seconds": {
+   "run": 71.0,
+   "balanced": 60.0,
+   "pass": 50.0
+  },
+  "tempo_mult": {
+   "hurry": 0.6,
+   "normal": 1.0,
+   "slow": 1.2
+  },
+  "go_base": [
+   [
+    1,
+    0.72
+   ],
+   [
+    2,
+    0.62
+   ],
+   [
+    3,
+    0.55
+   ],
+   [
+    4,
+    0.5
+   ],
+   [
+    5,
+    0.46
+   ],
+   [
+    6,
+    0.42
+   ],
+   [
+    7,
+    0.39
+   ],
+   [
+    8,
+    0.36
+   ],
+   [
+    9,
+    0.33
+   ],
+   [
+    10,
+    0.3
+   ],
+   [
+    12,
+    0.24
+   ],
+   [
+    15,
+    0.17
+   ]
+  ],
+  "go_logit_per_point": 0.03,
+  "staff_logit_per_point": 0.05,
+  "two_point_base": 0.42,
+  "fg_mid": 50.0,
+  "fg_scale": 6.0,
+  "fg_logit_per_st": 0.28,
+  "xp_base": 0.965,
+  "xp_per_st": 0.008,
+  "punt_net": 38.0,
+  "punt_sd": 8.0,
+  "punt_per_st": 1.3,
+  "punt_return_td": 0.008,
+  "punt_block": 0.01,
+  "kick_start": 25.0,
+  "kick_sd": 5.0,
+  "kick_per_st": 1.3,
+  "kick_touchback": 0.6,
+  "kick_return_td": 0.004,
+  "onside_recover": 0.15,
+  "defensive_td": 0.04,
+  "return_td_per_st": 0.2
+ },
+ "game": "round-1-game-4",
+ "slots": [
+  6,
+  7
+ ],
+ "models": [
+  "grok-4-7",
+  "gemini-4-hydrogen"
+ ],
+ "team_files": [
+  {
+   "name": "2013 Florida State",
+   "offense": {
+    "label": "2013 Florida State offense",
+    "rating": 25.5,
+    "run_share": 0.533
+   },
+   "defense": {
+    "label": "2013 Florida State defense",
+    "rating": 15.9
+   },
+   "special": {
+    "label": "2013 Florida State special teams",
+    "rating": 0.9
+   },
+   "staff": {
+    "label": "2013 Florida State staff (Jimbo Fisher)",
+    "rating": 12.2,
+    "run_share": 0.533,
+    "plays_per_game": 70.0
+   }
+  },
+  {
+   "name": "2025 Indiana",
+   "offense": {
+    "label": "2025 Indiana offense",
+    "rating": 19.5,
+    "run_share": 0.619
+   },
+   "defense": {
+    "label": "2025 Indiana defense",
+    "rating": 16.5
+   },
+   "special": {
+    "label": "2025 Indiana special teams",
+    "rating": 1.7
+   },
+   "staff": {
+    "label": "2025 Indiana staff (Curt Cignetti)",
+    "rating": 16.5,
+    "run_share": 0.619,
+    "plays_per_game": 68.1
+   }
+  }
+ ]
+}

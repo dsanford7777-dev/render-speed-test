@@ -1,0 +1,5559 @@
+[
+ {
+  "round": 1,
+  "plan": {
+   "plan_name": "Pantry and Produce",
+   "strategy": "Cook affordable grains and legumes with seasonal-style produce, then rotate simple chicken, egg, and fruit meals while packing leftovers for lunch.",
+   "weak_spot": "The repeated lentil-and-bean meals may feel monotonous by the end of the month.",
+   "trips": [
+    {
+     "day": 1,
+     "stores": [
+      "Safeway"
+     ]
+    },
+    {
+     "day": 7,
+     "stores": [
+      "Safeway"
+     ]
+    },
+    {
+     "day": 14,
+     "stores": [
+      "Safeway"
+     ]
+    },
+    {
+     "day": 21,
+     "stores": [
+      "Safeway"
+     ]
+    },
+    {
+     "day": 28,
+     "stores": [
+      "Safeway"
+     ]
+    }
+   ],
+   "dishes": [
+    {
+     "id": "d1",
+     "name": "Banana milk oatmeal",
+     "makes": 1,
+     "minutes": 15,
+     "foods": [
+      {
+       "code": "oats",
+       "grams": 360
+      },
+      {
+       "code": "milk",
+       "grams": 900
+      },
+      {
+       "code": "bananas",
+       "grams": 500
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "name": "Egg toast and oranges",
+     "makes": 1,
+     "minutes": 20,
+     "foods": [
+      {
+       "code": "eggs-18",
+       "grams": 400
+      },
+      {
+       "code": "bread",
+       "grams": 300
+      },
+      {
+       "code": "oranges",
+       "grams": 500
+      }
+     ]
+    },
+    {
+     "id": "d3",
+     "name": "Lentil tomato pasta",
+     "makes": 1,
+     "minutes": 40,
+     "foods": [
+      {
+       "code": "ww-pasta",
+       "grams": 454
+      },
+      {
+       "code": "lentils",
+       "grams": 300
+      },
+      {
+       "code": "canned-tomatoes",
+       "grams": 411
+      },
+      {
+       "code": "carrots-5",
+       "grams": 300
+      },
+      {
+       "code": "onions-3",
+       "grams": 150
+      }
+     ]
+    },
+    {
+     "id": "d4",
+     "name": "Bean rice cabbage bowls",
+     "makes": 1,
+     "minutes": 35,
+     "foods": [
+      {
+       "code": "dry-beans",
+       "grams": 350
+      },
+      {
+       "code": "rice",
+       "grams": 300
+      },
+      {
+       "code": "cabbage",
+       "grams": 250
+      },
+      {
+       "code": "onions-3",
+       "grams": 100
+      },
+      {
+       "code": "cheese-2lb",
+       "grams": 100
+      }
+     ]
+    },
+    {
+     "id": "d5",
+     "name": "Roast chicken potato plates",
+     "makes": 1,
+     "minutes": 45,
+     "foods": [
+      {
+       "code": "chicken-breast",
+       "grams": 450
+      },
+      {
+       "code": "russets-5",
+       "grams": 600
+      },
+      {
+       "code": "broccoli",
+       "grams": 300
+      },
+      {
+       "code": "carrots-5",
+       "grams": 200
+      }
+     ]
+    },
+    {
+     "id": "d6",
+     "name": "Lentil barley vegetable stew",
+     "makes": 1,
+     "minutes": 45,
+     "foods": [
+      {
+       "code": "lentils",
+       "grams": 350
+      },
+      {
+       "code": "barley",
+       "grams": 250
+      },
+      {
+       "code": "canned-tomatoes",
+       "grams": 411
+      },
+      {
+       "code": "greens",
+       "grams": 200
+      },
+      {
+       "code": "carrots-5",
+       "grams": 200
+      }
+     ]
+    },
+    {
+     "id": "d7",
+     "name": "Apples with peanut butter",
+     "makes": 1,
+     "minutes": 5,
+     "foods": [
+      {
+       "code": "peanut-butter",
+       "grams": 80
+      },
+      {
+       "code": "apples",
+       "grams": 500
+      }
+     ]
+    }
+   ],
+   "calendar": [
+    {
+     "day": 1,
+     "breakfast": "d1",
+     "lunch": "d3",
+     "dinner": "d5",
+     "snack": "d7"
+    },
+    {
+     "day": 2,
+     "breakfast": "d2",
+     "lunch": "d4",
+     "dinner": "d6",
+     "snack": "d7"
+    },
+    {
+     "day": 3,
+     "breakfast": "d1",
+     "lunch": "d3",
+     "dinner": "d5",
+     "snack": "d7"
+    },
+    {
+     "day": 4,
+     "breakfast": "d2",
+     "lunch": "d4",
+     "dinner": "d6",
+     "snack": "d7"
+    },
+    {
+     "day": 5,
+     "breakfast": "d1",
+     "lunch": "d3",
+     "dinner": "d5",
+     "snack": "d7"
+    },
+    {
+     "day": 6,
+     "breakfast": "d2",
+     "lunch": "d4",
+     "dinner": "d6",
+     "snack": "d7"
+    },
+    {
+     "day": 7,
+     "breakfast": "d1",
+     "lunch": "d3",
+     "dinner": "d5",
+     "snack": "d7"
+    },
+    {
+     "day": 8,
+     "breakfast": "d2",
+     "lunch": "d4",
+     "dinner": "d5",
+     "snack": "d7"
+    },
+    {
+     "day": 9,
+     "breakfast": "d1",
+     "lunch": "d3",
+     "dinner": "d6",
+     "snack": "d7"
+    },
+    {
+     "day": 10,
+     "breakfast": "d2",
+     "lunch": "d4",
+     "dinner": "d5",
+     "snack": "d7"
+    },
+    {
+     "day": 11,
+     "breakfast": "d1",
+     "lunch": "d3",
+     "dinner": "d6",
+     "snack": "d7"
+    },
+    {
+     "day": 12,
+     "breakfast": "d2",
+     "lunch": "d4",
+     "dinner": "d5",
+     "snack": "d7"
+    },
+    {
+     "day": 13,
+     "breakfast": "d1",
+     "lunch": "d3",
+     "dinner": "d6",
+     "snack": "d7"
+    },
+    {
+     "day": 14,
+     "breakfast": "d2",
+     "lunch": "d4",
+     "dinner": "d5",
+     "snack": "d7"
+    },
+    {
+     "day": 15,
+     "breakfast": "d1",
+     "lunch": "d3",
+     "dinner": "d5",
+     "snack": "d7"
+    },
+    {
+     "day": 16,
+     "breakfast": "d2",
+     "lunch": "d4",
+     "dinner": "d6",
+     "snack": "d7"
+    },
+    {
+     "day": 17,
+     "breakfast": "d1",
+     "lunch": "d3",
+     "dinner": "d5",
+     "snack": "d7"
+    },
+    {
+     "day": 18,
+     "breakfast": "d2",
+     "lunch": "d4",
+     "dinner": "d6",
+     "snack": "d7"
+    },
+    {
+     "day": 19,
+     "breakfast": "d1",
+     "lunch": "d3",
+     "dinner": "d5",
+     "snack": "d7"
+    },
+    {
+     "day": 20,
+     "breakfast": "d2",
+     "lunch": "d4",
+     "dinner": "d6",
+     "snack": "d7"
+    },
+    {
+     "day": 21,
+     "breakfast": "d1",
+     "lunch": "d3",
+     "dinner": "d5",
+     "snack": "d7"
+    },
+    {
+     "day": 22,
+     "breakfast": "d2",
+     "lunch": "d4",
+     "dinner": "d5",
+     "snack": "d7"
+    },
+    {
+     "day": 23,
+     "breakfast": "d1",
+     "lunch": "d3",
+     "dinner": "d6",
+     "snack": "d7"
+    },
+    {
+     "day": 24,
+     "breakfast": "d2",
+     "lunch": "d4",
+     "dinner": "d5",
+     "snack": "d7"
+    },
+    {
+     "day": 25,
+     "breakfast": "d1",
+     "lunch": "d3",
+     "dinner": "d6",
+     "snack": "d7"
+    },
+    {
+     "day": 26,
+     "breakfast": "d2",
+     "lunch": "d4",
+     "dinner": "d5",
+     "snack": "d7"
+    },
+    {
+     "day": 27,
+     "breakfast": "d1",
+     "lunch": "d3",
+     "dinner": "d6",
+     "snack": "d7"
+    },
+    {
+     "day": 28,
+     "breakfast": "d2",
+     "lunch": "d4",
+     "dinner": "d5",
+     "snack": "d7"
+    },
+    {
+     "day": 29,
+     "breakfast": "d1",
+     "lunch": "d3",
+     "dinner": "d6",
+     "snack": "d7"
+    },
+    {
+     "day": 30,
+     "breakfast": "d2",
+     "lunch": "d4",
+     "dinner": "d5",
+     "snack": "d7"
+    }
+   ]
+  },
+  "problem": null,
+  "calls": [
+   {
+    "reply": "{\"calendar\":[{\"breakfast\":\"d1\",\"day\":1,\"dinner\":\"d5\",\"lunch\":\"d3\",\"snack\":\"d7\"},{\"breakfast\":\"d2\",\"day\":2,\"dinner\":\"d6\",\"lunch\":\"d4\",\"snack\":\"d7\"},{\"breakfast\":\"d1\",\"day\":3,\"dinner\":\"d5\",\"lunch\":\"d3\",\"snack\":\"d7\"},{\"breakfast\":\"d2\",\"day\":4,\"dinner\":\"d6\",\"lunch\":\"d4\",\"snack\":\"d7\"},{\"breakfast\":\"d1\",\"day\":5,\"dinner\":\"d5\",\"lunch\":\"d3\",\"snack\":\"d7\"},{\"breakfast\":\"d2\",\"day\":6,\"dinner\":\"d6\",\"lunch\":\"d4\",\"snack\":\"d7\"},{\"breakfast\":\"d1\",\"day\":7,\"dinner\":\"d5\",\"lunch\":\"d3\",\"snack\":\"d7\"},{\"breakfast\":\"d2\",\"day\":8,\"dinner\":\"d5\",\"lunch\":\"d4\",\"snack\":\"d7\"},{\"breakfast\":\"d1\",\"day\":9,\"dinner\":\"d6\",\"lunch\":\"d3\",\"snack\":\"d7\"},{\"breakfast\":\"d2\",\"day\":10,\"dinner\":\"d5\",\"lunch\":\"d4\",\"snack\":\"d7\"},{\"breakfast\":\"d1\",\"day\":11,\"dinner\":\"d6\",\"lunch\":\"d3\",\"snack\":\"d7\"},{\"breakfast\":\"d2\",\"day\":12,\"dinner\":\"d5\",\"lunch\":\"d4\",\"snack\":\"d7\"},{\"breakfast\":\"d1\",\"day\":13,\"dinner\":\"d6\",\"lunch\":\"d3\",\"snack\":\"d7\"},{\"breakfast\":\"d2\",\"day\":14,\"dinner\":\"d5\",\"lunch\":\"d4\",\"snack\":\"d7\"},{\"breakfast\":\"d1\",\"day\":15,\"dinner\":\"d5\",\"lunch\":\"d3\",\"snack\":\"d7\"},{\"breakfast\":\"d2\",\"day\":16,\"dinner\":\"d6\",\"lunch\":\"d4\",\"snack\":\"d7\"},{\"breakfast\":\"d1\",\"day\":17,\"dinner\":\"d5\",\"lunch\":\"d3\",\"snack\":\"d7\"},{\"breakfast\":\"d2\",\"day\":18,\"dinner\":\"d6\",\"lunch\":\"d4\",\"snack\":\"d7\"},{\"breakfast\":\"d1\",\"day\":19,\"dinner\":\"d5\",\"lunch\":\"d3\",\"snack\":\"d7\"},{\"breakfast\":\"d2\",\"day\":20,\"dinner\":\"d6\",\"lunch\":\"d4\",\"snack\":\"d7\"},{\"breakfast\":\"d1\",\"day\":21,\"dinner\":\"d5\",\"lunch\":\"d3\",\"snack\":\"d7\"},{\"breakfast\":\"d2\",\"day\":22,\"dinner\":\"d5\",\"lunch\":\"d4\",\"snack\":\"d7\"},{\"breakfast\":\"d1\",\"day\":23,\"dinner\":\"d6\",\"lunch\":\"d3\",\"snack\":\"d7\"},{\"breakfast\":\"d2\",\"day\":24,\"dinner\":\"d5\",\"lunch\":\"d4\",\"snack\":\"d7\"},{\"breakfast\":\"d1\",\"day\":25,\"dinner\":\"d6\",\"lunch\":\"d3\",\"snack\":\"d7\"},{\"breakfast\":\"d2\",\"day\":26,\"dinner\":\"d5\",\"lunch\":\"d4\",\"snack\":\"d7\"},{\"breakfast\":\"d1\",\"day\":27,\"dinner\":\"d6\",\"lunch\":\"d3\",\"snack\":\"d7\"},{\"breakfast\":\"d2\",\"day\":28,\"dinner\":\"d5\",\"lunch\":\"d4\",\"snack\":\"d7\"},{\"breakfast\":\"d1\",\"day\":29,\"dinner\":\"d6\",\"lunch\":\"d3\",\"snack\":\"d7\"},{\"breakfast\":\"d2\",\"day\":30,\"dinner\":\"d5\",\"lunch\":\"d4\",\"snack\":\"d7\"}],\"dishes\":[{\"foods\":[{\"code\":\"oats\",\"grams\":360},{\"code\":\"milk\",\"grams\":900},{\"code\":\"bananas\",\"grams\":500}],\"id\":\"d1\",\"makes\":1,\"minutes\":15,\"name\":\"Banana milk oatmeal\"},{\"foods\":[{\"code\":\"eggs-18\",\"grams\":400},{\"code\":\"bread\",\"grams\":300},{\"code\":\"oranges\",\"grams\":500}],\"id\":\"d2\",\"makes\":1,\"minutes\":20,\"name\":\"Egg toast and oranges\"},{\"foods\":[{\"code\":\"ww-pasta\",\"grams\":454},{\"code\":\"lentils\",\"grams\":300},{\"code\":\"canned-tomatoes\",\"grams\":411},{\"code\":\"carrots-5\",\"grams\":300},{\"code\":\"onions-3\",\"grams\":150}],\"id\":\"d3\",\"makes\":1,\"minutes\":40,\"name\":\"Lentil tomato pasta\"},{\"foods\":[{\"code\":\"dry-beans\",\"grams\":350},{\"code\":\"rice\",\"grams\":300},{\"code\":\"cabbage\",\"grams\":250},{\"code\":\"onions-3\",\"grams\":100},{\"code\":\"cheese-2lb\",\"grams\":100}],\"id\":\"d4\",\"makes\":1,\"minutes\":35,\"name\":\"Bean rice cabbage bowls\"},{\"foods\":[{\"code\":\"chicken-breast\",\"grams\":450},{\"code\":\"russets-5\",\"grams\":600},{\"code\":\"broccoli\",\"grams\":300},{\"code\":\"carrots-5\",\"grams\":200}],\"id\":\"d5\",\"makes\":1,\"minutes\":45,\"name\":\"Roast chicken potato plates\"},{\"foods\":[{\"code\":\"lentils\",\"grams\":350},{\"code\":\"barley\",\"grams\":250},{\"code\":\"canned-tomatoes\",\"grams\":411},{\"code\":\"greens\",\"grams\":200},{\"code\":\"carrots-5\",\"grams\":200}],\"id\":\"d6\",\"makes\":1,\"minutes\":45,\"name\":\"Lentil barley vegetable stew\"},{\"foods\":[{\"code\":\"peanut-butter\",\"grams\":80},{\"code\":\"apples\",\"grams\":500}],\"id\":\"d7\",\"makes\":1,\"minutes\":5,\"name\":\"Apples with peanut butter\"}],\"plan_name\":\"Pantry and Produce\",\"strategy\":\"Cook affordable grains and legumes with seasonal-style produce, then rotate simple chicken, egg, and fruit meals while packing leftovers for lunch.\",\"trips\":[{\"day\":1,\"stores\":[\"Safeway\"]},{\"day\":7,\"stores\":[\"Safeway\"]},{\"day\":14,\"stores\":[\"Safeway\"]},{\"day\":21,\"stores\":[\"Safeway\"]},{\"day\":28,\"stores\":[\"Safeway\"]}],\"weak_spot\":\"The repeated lentil-and-bean meals may feel monotonous by the end of the month.\"}",
+    "input_tokens": 141917,
+    "output_tokens": 1416,
+    "usd": 0.00425,
+    "seconds": 30.6,
+    "asked_at": "2026-12-31T06:18:14Z"
+   }
+  ],
+  "check": {
+   "passes": false,
+   "problems": [
+    "oats is needed on day 1 for Banana milk oatmeal, but no trip to Walmart comes before that",
+    "oats is needed on day 11 for Banana milk oatmeal, but no trip to Walmart comes before that",
+    "oats is needed on day 13 for Banana milk oatmeal, but no trip to Walmart comes before that",
+    "oats is needed on day 15 for Banana milk oatmeal, but no trip to Walmart comes before that",
+    "oats is needed on day 17 for Banana milk oatmeal, but no trip to Walmart comes before that",
+    "oats is needed on day 19 for Banana milk oatmeal, but no trip to Walmart comes before that",
+    "oats is needed on day 21 for Banana milk oatmeal, but no trip to Walmart comes before that",
+    "oats is needed on day 23 for Banana milk oatmeal, but no trip to Walmart comes before that",
+    "oats is needed on day 25 for Banana milk oatmeal, but no trip to Walmart comes before that",
+    "oats is needed on day 27 for Banana milk oatmeal, but no trip to Walmart comes before that",
+    "oats is needed on day 29 for Banana milk oatmeal, but no trip to Walmart comes before that",
+    "oats is needed on day 3 for Banana milk oatmeal, but no trip to Walmart comes before that",
+    "oats is needed on day 5 for Banana milk oatmeal, but no trip to Walmart comes before that",
+    "oats is needed on day 7 for Banana milk oatmeal, but no trip to Walmart comes before that",
+    "oats is needed on day 9 for Banana milk oatmeal, but no trip to Walmart comes before that",
+    "Mark gets 1868 calories a day over the month; the least allowed is 2470",
+    "Mark gets 1888 calories a day in week 1; the least allowed is 2340",
+    "Mark gets 1845 calories a day in week 2; the least allowed is 2340",
+    "Mark gets 1888 calories a day in week 3; the least allowed is 2340",
+    "Mark gets 1853 calories a day in week 4; the least allowed is 2340",
+    "Mark gets 503 mg calcium a day over the month; the least allowed is 1000",
+    "Mark gets 498 mg calcium a day in week 1; the least allowed is 800",
+    "Mark gets 508 mg calcium a day in week 2; the least allowed is 800",
+    "Mark gets 498 mg calcium a day in week 3; the least allowed is 800",
+    "Mark gets 507 mg calcium a day in week 4; the least allowed is 800",
+    "Dana gets 1549 calories a day over the month; the least allowed is 1900",
+    "Dana gets 1554 calories a day in week 1; the least allowed is 1800",
+    "Dana gets 1539 calories a day in week 2; the least allowed is 1800",
+    "Dana gets 1554 calories a day in week 3; the least allowed is 1800",
+    "Dana gets 1549 calories a day in week 4; the least allowed is 1800",
+    "Dana gets 498 mg calcium a day over the month; the least allowed is 1000",
+    "Dana gets 491 mg calcium a day in week 1; the least allowed is 800",
+    "Dana gets 504 mg calcium a day in week 2; the least allowed is 800",
+    "Dana gets 491 mg calcium a day in week 3; the least allowed is 800",
+    "Dana gets 504 mg calcium a day in week 4; the least allowed is 800",
+    "Dana gets 18 mg iron a day over the month; the least allowed is 18",
+    "Maya gets 1527 calories a day over the month; the least allowed is 1900",
+    "Maya gets 1537 calories a day in week 1; the least allowed is 1800",
+    "Maya gets 1516 calories a day in week 2; the least allowed is 1800",
+    "Maya gets 1537 calories a day in week 3; the least allowed is 1800",
+    "Maya gets 1520 calories a day in week 4; the least allowed is 1800",
+    "Maya gets 521 mg calcium a day over the month; the least allowed is 1300",
+    "Maya gets 515 mg calcium a day in week 1; the least allowed is 1040",
+    "Maya gets 527 mg calcium a day in week 2; the least allowed is 1040",
+    "Maya gets 515 mg calcium a day in week 3; the least allowed is 1040",
+    "Maya gets 526 mg calcium a day in week 4; the least allowed is 1040",
+    "Luke gets 1969 calories a day over the month; the least allowed is 2660",
+    "Luke gets 1994 calories a day in week 1; the least allowed is 2520",
+    "Luke gets 1943 calories a day in week 2; the least allowed is 2520",
+    "Luke gets 1994 calories a day in week 3; the least allowed is 2520",
+    "Luke gets 1951 calories a day in week 4; the least allowed is 2520",
+    "Luke gets 521 mg calcium a day over the month; the least allowed is 1300",
+    "Luke gets 513 mg calcium a day in week 1; the least allowed is 1040",
+    "Luke gets 529 mg calcium a day in week 2; the least allowed is 1040",
+    "Luke gets 513 mg calcium a day in week 3; the least allowed is 1040",
+    "Luke gets 527 mg calcium a day in week 4; the least allowed is 1040"
+   ],
+   "receipt": {
+    "lines": [
+     {
+      "day": 1,
+      "code": "apples",
+      "packs": 2,
+      "usd": 10.0,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "bananas",
+      "packs": 2,
+      "usd": 3.3,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "barley",
+      "packs": 2,
+      "usd": 4.98,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "bread",
+      "packs": 2,
+      "usd": 4.46,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "broccoli",
+      "packs": 3,
+      "usd": 5.94,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "cabbage",
+      "packs": 1,
+      "usd": 2.16,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "canned-tomatoes",
+      "packs": 6,
+      "usd": 9.58,
+      "at_sale": 4
+     },
+     {
+      "day": 1,
+      "code": "carrots-5",
+      "packs": 2,
+      "usd": 6.42,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "cheese-2lb",
+      "packs": 1,
+      "usd": 6.17,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "chicken-breast",
+      "packs": 1,
+      "usd": 8.8,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "dry-beans",
+      "packs": 3,
+      "usd": 4.86,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "eggs-18",
+      "packs": 2,
+      "usd": 4.12,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "greens",
+      "packs": 3,
+      "usd": 4.65,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "lentils",
+      "packs": 3,
+      "usd": 11.97,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "milk",
+      "packs": 1,
+      "usd": 3.35,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "onions-3",
+      "packs": 1,
+      "usd": 0.99,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "oranges",
+      "packs": 1,
+      "usd": 5.99,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "peanut-butter",
+      "packs": 1,
+      "usd": 5.99,
+      "at_sale": 1
+     },
+     {
+      "day": 1,
+      "code": "rice",
+      "packs": 2,
+      "usd": 2.24,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "russets-5",
+      "packs": 1,
+      "usd": 1.16,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "ww-pasta",
+      "packs": 3,
+      "usd": 5.01,
+      "at_sale": 3
+     },
+     {
+      "day": 7,
+      "code": "apples",
+      "packs": 2,
+      "usd": 10.0,
+      "at_sale": 0
+     },
+     {
+      "day": 7,
+      "code": "bananas",
+      "packs": 3,
+      "usd": 4.95,
+      "at_sale": 0
+     },
+     {
+      "day": 7,
+      "code": "barley",
+      "packs": 2,
+      "usd": 4.98,
+      "at_sale": 0
+     },
+     {
+      "day": 7,
+      "code": "bread",
+      "packs": 2,
+      "usd": 4.46,
+      "at_sale": 0
+     },
+     {
+      "day": 7,
+      "code": "broccoli",
+      "packs": 3,
+      "usd": 5.94,
+      "at_sale": 0
+     },
+     {
+      "day": 7,
+      "code": "cabbage",
+      "packs": 1,
+      "usd": 2.16,
+      "at_sale": 0
+     },
+     {
+      "day": 7,
+      "code": "canned-tomatoes",
+      "packs": 7,
+      "usd": 11.37,
+      "at_sale": 4
+     },
+     {
+      "day": 7,
+      "code": "carrots-5",
+      "packs": 1,
+      "usd": 3.21,
+      "at_sale": 0
+     },
+     {
+      "day": 7,
+      "code": "chicken-breast",
+      "packs": 1,
+      "usd": 8.8,
+      "at_sale": 0
+     },
+     {
+      "day": 7,
+      "code": "dry-beans",
+      "packs": 2,
+      "usd": 3.24,
+      "at_sale": 0
+     },
+     {
+      "day": 7,
+      "code": "eggs-18",
+      "packs": 1,
+      "usd": 2.06,
+      "at_sale": 0
+     },
+     {
+      "day": 7,
+      "code": "greens",
+      "packs": 3,
+      "usd": 4.65,
+      "at_sale": 0
+     },
+     {
+      "day": 7,
+      "code": "lentils",
+      "packs": 2,
+      "usd": 7.98,
+      "at_sale": 0
+     },
+     {
+      "day": 7,
+      "code": "milk",
+      "packs": 1,
+      "usd": 3.35,
+      "at_sale": 0
+     },
+     {
+      "day": 7,
+      "code": "onions-3",
+      "packs": 1,
+      "usd": 0.99,
+      "at_sale": 0
+     },
+     {
+      "day": 7,
+      "code": "oranges",
+      "packs": 1,
+      "usd": 5.99,
+      "at_sale": 0
+     },
+     {
+      "day": 7,
+      "code": "peanut-butter",
+      "packs": 1,
+      "usd": 5.99,
+      "at_sale": 1
+     },
+     {
+      "day": 7,
+      "code": "rice",
+      "packs": 2,
+      "usd": 2.24,
+      "at_sale": 0
+     },
+     {
+      "day": 7,
+      "code": "russets-5",
+      "packs": 2,
+      "usd": 2.32,
+      "at_sale": 0
+     },
+     {
+      "day": 7,
+      "code": "ww-pasta",
+      "packs": 4,
+      "usd": 6.68,
+      "at_sale": 4
+     },
+     {
+      "day": 14,
+      "code": "apples",
+      "packs": 1,
+      "usd": 5.0,
+      "at_sale": 0
+     },
+     {
+      "day": 14,
+      "code": "bananas",
+      "packs": 2,
+      "usd": 3.3,
+      "at_sale": 0
+     },
+     {
+      "day": 14,
+      "code": "barley",
+      "packs": 1,
+      "usd": 2.49,
+      "at_sale": 0
+     },
+     {
+      "day": 14,
+      "code": "bread",
+      "packs": 3,
+      "usd": 6.69,
+      "at_sale": 0
+     },
+     {
+      "day": 14,
+      "code": "broccoli",
+      "packs": 4,
+      "usd": 7.92,
+      "at_sale": 0
+     },
+     {
+      "day": 14,
+      "code": "cabbage",
+      "packs": 1,
+      "usd": 2.16,
+      "at_sale": 0
+     },
+     {
+      "day": 14,
+      "code": "canned-tomatoes",
+      "packs": 6,
+      "usd": 9.58,
+      "at_sale": 4
+     },
+     {
+      "day": 14,
+      "code": "carrots-5",
+      "packs": 1,
+      "usd": 3.21,
+      "at_sale": 0
+     },
+     {
+      "day": 14,
+      "code": "cheese-2lb",
+      "packs": 1,
+      "usd": 6.17,
+      "at_sale": 0
+     },
+     {
+      "day": 14,
+      "code": "chicken-breast",
+      "packs": 1,
+      "usd": 8.8,
+      "at_sale": 0
+     },
+     {
+      "day": 14,
+      "code": "dry-beans",
+      "packs": 3,
+      "usd": 4.86,
+      "at_sale": 0
+     },
+     {
+      "day": 14,
+      "code": "eggs-18",
+      "packs": 2,
+      "usd": 4.12,
+      "at_sale": 0
+     },
+     {
+      "day": 14,
+      "code": "greens",
+      "packs": 3,
+      "usd": 4.65,
+      "at_sale": 0
+     },
+     {
+      "day": 14,
+      "code": "lentils",
+      "packs": 2,
+      "usd": 7.98,
+      "at_sale": 0
+     },
+     {
+      "day": 14,
+      "code": "milk",
+      "packs": 1,
+      "usd": 3.35,
+      "at_sale": 0
+     },
+     {
+      "day": 14,
+      "code": "onions-3",
+      "packs": 1,
+      "usd": 0.99,
+      "at_sale": 0
+     },
+     {
+      "day": 14,
+      "code": "peanut-butter",
+      "packs": 1,
+      "usd": 5.99,
+      "at_sale": 1
+     },
+     {
+      "day": 14,
+      "code": "rice",
+      "packs": 3,
+      "usd": 3.36,
+      "at_sale": 0
+     },
+     {
+      "day": 14,
+      "code": "russets-5",
+      "packs": 1,
+      "usd": 1.16,
+      "at_sale": 0
+     },
+     {
+      "day": 14,
+      "code": "ww-pasta",
+      "packs": 3,
+      "usd": 5.01,
+      "at_sale": 3
+     },
+     {
+      "day": 21,
+      "code": "apples",
+      "packs": 2,
+      "usd": 10.0,
+      "at_sale": 0
+     },
+     {
+      "day": 21,
+      "code": "bananas",
+      "packs": 3,
+      "usd": 4.95,
+      "at_sale": 0
+     },
+     {
+      "day": 21,
+      "code": "barley",
+      "packs": 2,
+      "usd": 4.98,
+      "at_sale": 0
+     },
+     {
+      "day": 21,
+      "code": "bread",
+      "packs": 2,
+      "usd": 4.46,
+      "at_sale": 0
+     },
+     {
+      "day": 21,
+      "code": "broccoli",
+      "packs": 4,
+      "usd": 7.92,
+      "at_sale": 0
+     },
+     {
+      "day": 21,
+      "code": "canned-tomatoes",
+      "packs": 7,
+      "usd": 11.37,
+      "at_sale": 4
+     },
+     {
+      "day": 21,
+      "code": "carrots-5",
+      "packs": 1,
+      "usd": 3.21,
+      "at_sale": 0
+     },
+     {
+      "day": 21,
+      "code": "chicken-breast",
+      "packs": 1,
+      "usd": 8.8,
+      "at_sale": 0
+     },
+     {
+      "day": 21,
+      "code": "dry-beans",
+      "packs": 3,
+      "usd": 4.86,
+      "at_sale": 0
+     },
+     {
+      "day": 21,
+      "code": "eggs-18",
+      "packs": 1,
+      "usd": 2.06,
+      "at_sale": 0
+     },
+     {
+      "day": 21,
+      "code": "greens",
+      "packs": 3,
+      "usd": 4.65,
+      "at_sale": 0
+     },
+     {
+      "day": 21,
+      "code": "lentils",
+      "packs": 3,
+      "usd": 11.97,
+      "at_sale": 0
+     },
+     {
+      "day": 21,
+      "code": "milk",
+      "packs": 1,
+      "usd": 3.35,
+      "at_sale": 0
+     },
+     {
+      "day": 21,
+      "code": "oranges",
+      "packs": 1,
+      "usd": 5.99,
+      "at_sale": 0
+     },
+     {
+      "day": 21,
+      "code": "rice",
+      "packs": 2,
+      "usd": 2.24,
+      "at_sale": 0
+     },
+     {
+      "day": 21,
+      "code": "russets-5",
+      "packs": 1,
+      "usd": 1.16,
+      "at_sale": 0
+     },
+     {
+      "day": 21,
+      "code": "ww-pasta",
+      "packs": 4,
+      "usd": 6.68,
+      "at_sale": 4
+     },
+     {
+      "day": 28,
+      "code": "apples",
+      "packs": 1,
+      "usd": 5.0,
+      "at_sale": 0
+     },
+     {
+      "day": 28,
+      "code": "bananas",
+      "packs": 1,
+      "usd": 1.65,
+      "at_sale": 0
+     },
+     {
+      "day": 28,
+      "code": "barley",
+      "packs": 1,
+      "usd": 2.49,
+      "at_sale": 0
+     },
+     {
+      "day": 28,
+      "code": "bread",
+      "packs": 2,
+      "usd": 4.46,
+      "at_sale": 0
+     },
+     {
+      "day": 28,
+      "code": "broccoli",
+      "packs": 2,
+      "usd": 3.96,
+      "at_sale": 0
+     },
+     {
+      "day": 28,
+      "code": "cabbage",
+      "packs": 1,
+      "usd": 2.16,
+      "at_sale": 0
+     },
+     {
+      "day": 28,
+      "code": "canned-tomatoes",
+      "packs": 2,
+      "usd": 3.0,
+      "at_sale": 2
+     },
+     {
+      "day": 28,
+      "code": "carrots-5",
+      "packs": 1,
+      "usd": 3.21,
+      "at_sale": 0
+     },
+     {
+      "day": 28,
+      "code": "chicken-breast",
+      "packs": 1,
+      "usd": 8.8,
+      "at_sale": 0
+     },
+     {
+      "day": 28,
+      "code": "dry-beans",
+      "packs": 1,
+      "usd": 1.62,
+      "at_sale": 0
+     },
+     {
+      "day": 28,
+      "code": "eggs-18",
+      "packs": 1,
+      "usd": 2.06,
+      "at_sale": 0
+     },
+     {
+      "day": 28,
+      "code": "greens",
+      "packs": 1,
+      "usd": 1.55,
+      "at_sale": 0
+     },
+     {
+      "day": 28,
+      "code": "onions-3",
+      "packs": 1,
+      "usd": 0.99,
+      "at_sale": 0
+     },
+     {
+      "day": 28,
+      "code": "peanut-butter",
+      "packs": 1,
+      "usd": 5.99,
+      "at_sale": 1
+     },
+     {
+      "day": 28,
+      "code": "rice",
+      "packs": 1,
+      "usd": 1.12,
+      "at_sale": 0
+     },
+     {
+      "day": 28,
+      "code": "ww-pasta",
+      "packs": 1,
+      "usd": 1.67,
+      "at_sale": 1
+     }
+    ],
+    "food": 458.67,
+    "membership": 0,
+    "miles": 12.5,
+    "driving": 9.56,
+    "tax": 0.0,
+    "total": 468.23,
+    "trips": 5,
+    "grams_left": 10391,
+    "minutes": 3150,
+    "batches": 120,
+    "leftover_meals": 0,
+    "meals_thrown_out": 0
+   },
+   "without_sales": 482.25,
+   "nutrition": {
+    "per_person": {
+     "Mark": {
+      "month": {
+       "kcal": 1867.6,
+       "protein": 95.1,
+       "fiber": 53.6,
+       "calcium": 503.1,
+       "iron": 19.4
+      },
+      "1": {
+       "kcal": 1888.4,
+       "protein": 95.7,
+       "fiber": 54.7,
+       "calcium": 497.9,
+       "iron": 19.7
+      },
+      "2": {
+       "kcal": 1844.9,
+       "protein": 94.6,
+       "fiber": 52.3,
+       "calcium": 508.1,
+       "iron": 19.1
+      },
+      "3": {
+       "kcal": 1888.4,
+       "protein": 95.7,
+       "fiber": 54.7,
+       "calcium": 497.9,
+       "iron": 19.7
+      },
+      "4": {
+       "kcal": 1852.9,
+       "protein": 94.5,
+       "fiber": 52.9,
+       "calcium": 507.2,
+       "iron": 19.3
+      }
+     },
+     "Dana": {
+      "month": {
+       "kcal": 1549.1,
+       "protein": 74.3,
+       "fiber": 51.0,
+       "calcium": 497.6,
+       "iron": 17.5
+      },
+      "1": {
+       "kcal": 1554.4,
+       "protein": 74.0,
+       "fiber": 50.7,
+       "calcium": 490.6,
+       "iron": 17.6
+      },
+      "2": {
+       "kcal": 1538.7,
+       "protein": 74.3,
+       "fiber": 50.9,
+       "calcium": 503.7,
+       "iron": 17.4
+      },
+      "3": {
+       "kcal": 1554.4,
+       "protein": 74.0,
+       "fiber": 50.7,
+       "calcium": 490.6,
+       "iron": 17.6
+      },
+      "4": {
+       "kcal": 1548.9,
+       "protein": 74.7,
+       "fiber": 51.3,
+       "calcium": 503.8,
+       "iron": 17.6
+      }
+     },
+     "Maya": {
+      "month": {
+       "kcal": 1527.1,
+       "protein": 70.7,
+       "fiber": 45.2,
+       "calcium": 520.8,
+       "iron": 16.1
+      },
+      "1": {
+       "kcal": 1537.2,
+       "protein": 70.6,
+       "fiber": 45.4,
+       "calcium": 514.7,
+       "iron": 16.1
+      },
+      "2": {
+       "kcal": 1515.8,
+       "protein": 70.9,
+       "fiber": 44.9,
+       "calcium": 526.8,
+       "iron": 16.0
+      },
+      "3": {
+       "kcal": 1537.2,
+       "protein": 70.6,
+       "fiber": 45.4,
+       "calcium": 514.7,
+       "iron": 16.1
+      },
+      "4": {
+       "kcal": 1520.2,
+       "protein": 70.9,
+       "fiber": 45.1,
+       "calcium": 525.7,
+       "iron": 16.0
+      }
+     },
+     "Luke": {
+      "month": {
+       "kcal": 1969.0,
+       "protein": 100.8,
+       "fiber": 57.3,
+       "calcium": 521.0,
+       "iron": 20.8
+      },
+      "1": {
+       "kcal": 1993.5,
+       "protein": 101.6,
+       "fiber": 58.6,
+       "calcium": 513.0,
+       "iron": 21.2
+      },
+      "2": {
+       "kcal": 1943.2,
+       "protein": 100.1,
+       "fiber": 55.8,
+       "calcium": 528.9,
+       "iron": 20.4
+      },
+      "3": {
+       "kcal": 1993.5,
+       "protein": 101.6,
+       "fiber": 58.6,
+       "calcium": 513.0,
+       "iron": 21.2
+      },
+      "4": {
+       "kcal": 1951.0,
+       "protein": 100.1,
+       "fiber": 56.4,
+       "calcium": 527.1,
+       "iron": 20.6
+      }
+     }
+    },
+    "family_day": {
+     "kcal": 6912.8,
+     "protein": 340.9,
+     "fiber": 207.1,
+     "calcium": 2042.5,
+     "iron": 73.8
+    },
+    "need_day": {
+     "kcal": 9400,
+     "protein": 200,
+     "fiber": 127,
+     "calcium": 4600,
+     "iron": 52
+    },
+    "produce_g": 560,
+    "shares": {
+     "d1": [
+      0.228,
+      0.254,
+      0.299,
+      0.219
+     ],
+     "d2": [
+      0.304,
+      0.129,
+      0.247,
+      0.32
+     ],
+     "d3": [
+      0.262,
+      0.197,
+      0.222,
+      0.318
+     ],
+     "d4": [
+      0.18,
+      0.319,
+      0.298,
+      0.203
+     ],
+     "d5": [
+      0.363,
+      0.128,
+      0.128,
+      0.382
+     ],
+     "d6": [
+      0.285,
+      0.319,
+      0.128,
+      0.268
+     ],
+     "d7": [
+      0.375,
+      0.128,
+      0.128,
+      0.37
+     ]
+    }
+   },
+   "different_dinners": 2,
+   "most_repeated_dinner": [
+    "Roast chicken potato plates",
+    17
+   ]
+  }
+ },
+ {
+  "round": 2,
+  "plan": {
+   "plan_name": "Rice and Lentil Rotation",
+   "strategy": "Serve oatmeal, egg sandwiches, lentil rice, and fruit with peanut butter every day, buying ingredients at the listed stores as needed.",
+   "weak_spot": "The family may tire of the same lentil rice and egg sandwiches appearing every day.",
+   "trips": [
+    {
+     "day": 1,
+     "stores": [
+      "Safeway",
+      "Walmart"
+     ]
+    },
+    {
+     "day": 8,
+     "stores": [
+      "Safeway"
+     ]
+    },
+    {
+     "day": 15,
+     "stores": [
+      "Safeway",
+      "Walmart"
+     ]
+    },
+    {
+     "day": 22,
+     "stores": [
+      "Safeway"
+     ]
+    },
+    {
+     "day": 29,
+     "stores": [
+      "Safeway",
+      "Walmart"
+     ]
+    }
+   ],
+   "dishes": [
+    {
+     "id": "d1",
+     "name": "Oatmeal with banana and milk",
+     "makes": 1,
+     "minutes": 15,
+     "foods": [
+      {
+       "code": "oats",
+       "grams": 600
+      },
+      {
+       "code": "milk",
+       "grams": 2000
+      },
+      {
+       "code": "bananas",
+       "grams": 600
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "name": "Egg and cheese sandwiches with slaw",
+     "makes": 1,
+     "minutes": 25,
+     "foods": [
+      {
+       "code": "bread",
+       "grams": 500
+      },
+      {
+       "code": "eggs-18",
+       "grams": 600
+      },
+      {
+       "code": "cheese-2lb",
+       "grams": 200
+      },
+      {
+       "code": "cabbage",
+       "grams": 400
+      },
+      {
+       "code": "carrots-5",
+       "grams": 400
+      }
+     ]
+    },
+    {
+     "id": "d3",
+     "name": "Tomato lentil rice with greens",
+     "makes": 1,
+     "minutes": 45,
+     "foods": [
+      {
+       "code": "rice",
+       "grams": 700
+      },
+      {
+       "code": "lentils",
+       "grams": 700
+      },
+      {
+       "code": "canned-tomatoes",
+       "grams": 411
+      },
+      {
+       "code": "greens",
+       "grams": 200
+      },
+      {
+       "code": "onions-3",
+       "grams": 200
+      },
+      {
+       "code": "cheese-2lb",
+       "grams": 200
+      }
+     ]
+    },
+    {
+     "id": "d4",
+     "name": "Apples with peanut butter and milk",
+     "makes": 1,
+     "minutes": 5,
+     "foods": [
+      {
+       "code": "peanut-butter",
+       "grams": 160
+      },
+      {
+       "code": "apples",
+       "grams": 800
+      },
+      {
+       "code": "milk",
+       "grams": 1000
+      }
+     ]
+    }
+   ],
+   "calendar": [
+    {
+     "day": 1,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 2,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 3,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 4,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 5,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 6,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 7,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 8,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 9,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 10,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 11,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 12,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 13,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 14,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 15,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 16,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 17,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 18,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 19,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 20,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 21,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 22,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 23,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 24,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 25,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 26,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 27,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 28,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 29,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 30,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    }
+   ]
+  },
+  "problem": null,
+  "calls": [
+   {
+    "reply": "{\"calendar\":[{\"breakfast\":\"d1\",\"day\":1,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":2,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":3,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":4,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":5,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":6,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":7,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":8,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":9,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":10,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":11,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":12,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":13,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":14,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":15,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":16,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":17,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":18,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":19,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":20,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":21,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":22,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":23,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":24,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":25,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":26,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":27,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":28,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":29,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":30,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"}],\"dishes\":[{\"foods\":[{\"code\":\"oats\",\"grams\":600},{\"code\":\"milk\",\"grams\":2000},{\"code\":\"bananas\",\"grams\":600}],\"id\":\"d1\",\"makes\":1,\"minutes\":15,\"name\":\"Oatmeal with banana and milk\"},{\"foods\":[{\"code\":\"bread\",\"grams\":500},{\"code\":\"eggs-18\",\"grams\":600},{\"code\":\"cheese-2lb\",\"grams\":200},{\"code\":\"cabbage\",\"grams\":400},{\"code\":\"carrots-5\",\"grams\":400}],\"id\":\"d2\",\"makes\":1,\"minutes\":25,\"name\":\"Egg and cheese sandwiches with slaw\"},{\"foods\":[{\"code\":\"rice\",\"grams\":700},{\"code\":\"lentils\",\"grams\":700},{\"code\":\"canned-tomatoes\",\"grams\":411},{\"code\":\"greens\",\"grams\":200},{\"code\":\"onions-3\",\"grams\":200},{\"code\":\"cheese-2lb\",\"grams\":200}],\"id\":\"d3\",\"makes\":1,\"minutes\":45,\"name\":\"Tomato lentil rice with greens\"},{\"foods\":[{\"code\":\"peanut-butter\",\"grams\":160},{\"code\":\"apples\",\"grams\":800},{\"code\":\"milk\",\"grams\":1000}],\"id\":\"d4\",\"makes\":1,\"minutes\":5,\"name\":\"Apples with peanut butter and milk\"}],\"plan_name\":\"Rice and Lentil Rotation\",\"strategy\":\"Serve oatmeal, egg sandwiches, lentil rice, and fruit with peanut butter every day, buying ingredients at the listed stores as needed.\",\"trips\":[{\"day\":1,\"stores\":[\"Walmart\",\"Safeway\"]},{\"day\":8,\"stores\":[\"Safeway\"]},{\"day\":15,\"stores\":[\"Walmart\",\"Safeway\"]},{\"day\":22,\"stores\":[\"Safeway\"]},{\"day\":29,\"stores\":[\"Walmart\",\"Safeway\"]}],\"weak_spot\":\"The family may tire of the same lentil rice and egg sandwiches appearing every day.\"}",
+    "input_tokens": 12116,
+    "output_tokens": 2282,
+    "usd": 0.00705,
+    "seconds": 25.0,
+    "asked_at": "2026-12-31T06:18:42Z"
+   }
+  ],
+  "check": {
+   "passes": false,
+   "problems": [
+    "Mark gets 4163 calories a day over the month; the most allowed is 2730",
+    "Mark gets 4163 calories a day in week 1; the most allowed is 2860",
+    "Mark gets 4163 calories a day in week 2; the most allowed is 2860",
+    "Mark gets 4163 calories a day in week 3; the most allowed is 2860",
+    "Mark gets 4163 calories a day in week 4; the most allowed is 2860",
+    "Dana gets 2965 calories a day over the month; the most allowed is 2100",
+    "Dana gets 2965 calories a day in week 1; the most allowed is 2200",
+    "Dana gets 2965 calories a day in week 2; the most allowed is 2200",
+    "Dana gets 2965 calories a day in week 3; the most allowed is 2200",
+    "Dana gets 2965 calories a day in week 4; the most allowed is 2200",
+    "Maya gets 2965 calories a day over the month; the most allowed is 2100",
+    "Maya gets 2965 calories a day in week 1; the most allowed is 2200",
+    "Maya gets 2965 calories a day in week 2; the most allowed is 2200",
+    "Maya gets 2965 calories a day in week 3; the most allowed is 2200",
+    "Maya gets 2965 calories a day in week 4; the most allowed is 2200",
+    "Luke gets 4594 calories a day over the month; the most allowed is 2940",
+    "Luke gets 4594 calories a day in week 1; the most allowed is 3080",
+    "Luke gets 4594 calories a day in week 2; the most allowed is 3080",
+    "Luke gets 4594 calories a day in week 3; the most allowed is 3080",
+    "Luke gets 4594 calories a day in week 4; the most allowed is 3080"
+   ],
+   "receipt": {
+    "lines": [
+     {
+      "day": 1,
+      "code": "apples",
+      "packs": 3,
+      "usd": 15.0,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "bananas",
+      "packs": 5,
+      "usd": 8.25,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "bread",
+      "packs": 8,
+      "usd": 17.84,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "cabbage",
+      "packs": 3,
+      "usd": 6.48,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "canned-tomatoes",
+      "packs": 7,
+      "usd": 11.37,
+      "at_sale": 4
+     },
+     {
+      "day": 1,
+      "code": "carrots-5",
+      "packs": 2,
+      "usd": 6.42,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "cheese-2lb",
+      "packs": 4,
+      "usd": 24.68,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "eggs-18",
+      "packs": 5,
+      "usd": 10.3,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "greens",
+      "packs": 7,
+      "usd": 10.85,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "lentils",
+      "packs": 6,
+      "usd": 23.94,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "milk",
+      "packs": 6,
+      "usd": 20.1,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "oats",
+      "packs": 10,
+      "usd": 68.8,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "onions-3",
+      "packs": 2,
+      "usd": 1.98,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "peanut-butter",
+      "packs": 2,
+      "usd": 11.98,
+      "at_sale": 2
+     },
+     {
+      "day": 1,
+      "code": "rice",
+      "packs": 11,
+      "usd": 12.32,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "apples",
+      "packs": 3,
+      "usd": 15.0,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "bananas",
+      "packs": 5,
+      "usd": 8.25,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "bread",
+      "packs": 8,
+      "usd": 17.84,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "cabbage",
+      "packs": 3,
+      "usd": 6.48,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "canned-tomatoes",
+      "packs": 7,
+      "usd": 11.37,
+      "at_sale": 4
+     },
+     {
+      "day": 8,
+      "code": "carrots-5",
+      "packs": 1,
+      "usd": 3.21,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "cheese-2lb",
+      "packs": 3,
+      "usd": 18.51,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "eggs-18",
+      "packs": 5,
+      "usd": 10.3,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "greens",
+      "packs": 7,
+      "usd": 10.85,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "lentils",
+      "packs": 5,
+      "usd": 19.95,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "milk",
+      "packs": 6,
+      "usd": 20.1,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "onions-3",
+      "packs": 1,
+      "usd": 0.99,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "peanut-butter",
+      "packs": 1,
+      "usd": 5.99,
+      "at_sale": 1
+     },
+     {
+      "day": 8,
+      "code": "rice",
+      "packs": 11,
+      "usd": 12.32,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "apples",
+      "packs": 3,
+      "usd": 15.0,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "bananas",
+      "packs": 5,
+      "usd": 8.25,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "bread",
+      "packs": 8,
+      "usd": 17.84,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "cabbage",
+      "packs": 2,
+      "usd": 4.32,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "canned-tomatoes",
+      "packs": 7,
+      "usd": 11.37,
+      "at_sale": 4
+     },
+     {
+      "day": 15,
+      "code": "carrots-5",
+      "packs": 2,
+      "usd": 6.42,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "cheese-2lb",
+      "packs": 3,
+      "usd": 18.51,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "eggs-18",
+      "packs": 4,
+      "usd": 8.24,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "greens",
+      "packs": 7,
+      "usd": 10.85,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "lentils",
+      "packs": 6,
+      "usd": 23.94,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "milk",
+      "packs": 5,
+      "usd": 16.75,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "oats",
+      "packs": 9,
+      "usd": 61.92,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "onions-3",
+      "packs": 1,
+      "usd": 0.99,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "peanut-butter",
+      "packs": 2,
+      "usd": 11.98,
+      "at_sale": 2
+     },
+     {
+      "day": 15,
+      "code": "rice",
+      "packs": 11,
+      "usd": 12.32,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "apples",
+      "packs": 2,
+      "usd": 10.0,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "bananas",
+      "packs": 5,
+      "usd": 8.25,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "bread",
+      "packs": 7,
+      "usd": 15.61,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "cabbage",
+      "packs": 3,
+      "usd": 6.48,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "canned-tomatoes",
+      "packs": 7,
+      "usd": 11.37,
+      "at_sale": 4
+     },
+     {
+      "day": 22,
+      "code": "carrots-5",
+      "packs": 1,
+      "usd": 3.21,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "cheese-2lb",
+      "packs": 3,
+      "usd": 18.51,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "eggs-18",
+      "packs": 5,
+      "usd": 10.3,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "greens",
+      "packs": 7,
+      "usd": 10.85,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "lentils",
+      "packs": 5,
+      "usd": 19.95,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "milk",
+      "packs": 6,
+      "usd": 20.1,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "onions-3",
+      "packs": 1,
+      "usd": 0.99,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "peanut-butter",
+      "packs": 1,
+      "usd": 5.99,
+      "at_sale": 1
+     },
+     {
+      "day": 22,
+      "code": "rice",
+      "packs": 11,
+      "usd": 12.32,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "apples",
+      "packs": 1,
+      "usd": 5.0,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "bananas",
+      "packs": 1,
+      "usd": 1.65,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "bread",
+      "packs": 3,
+      "usd": 6.69,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "cabbage",
+      "packs": 1,
+      "usd": 2.16,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "canned-tomatoes",
+      "packs": 2,
+      "usd": 3.0,
+      "at_sale": 2
+     },
+     {
+      "day": 29,
+      "code": "cheese-2lb",
+      "packs": 1,
+      "usd": 6.17,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "eggs-18",
+      "packs": 1,
+      "usd": 2.06,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "greens",
+      "packs": 2,
+      "usd": 3.1,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "lentils",
+      "packs": 2,
+      "usd": 7.98,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "milk",
+      "packs": 1,
+      "usd": 3.35,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "oats",
+      "packs": 1,
+      "usd": 6.88,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "peanut-butter",
+      "packs": 1,
+      "usd": 5.99,
+      "at_sale": 1
+     },
+     {
+      "day": 29,
+      "code": "rice",
+      "packs": 3,
+      "usd": 3.36,
+      "at_sale": 0
+     }
+    ],
+    "food": 851.49,
+    "membership": 0,
+    "miles": 22.0,
+    "driving": 16.81,
+    "tax": 0.0,
+    "total": 868.3,
+    "trips": 5,
+    "grams_left": 5908,
+    "minutes": 2700,
+    "batches": 120,
+    "leftover_meals": 0,
+    "meals_thrown_out": 0
+   },
+   "without_sales": 880.52,
+   "nutrition": {
+    "per_person": {
+     "Mark": {
+      "month": {
+       "kcal": 4163.1,
+       "protein": 183.5,
+       "fiber": 82.6,
+       "calcium": 2367.4,
+       "iron": 37.3
+      },
+      "1": {
+       "kcal": 4163.1,
+       "protein": 183.5,
+       "fiber": 82.6,
+       "calcium": 2367.4,
+       "iron": 37.3
+      },
+      "2": {
+       "kcal": 4163.1,
+       "protein": 183.5,
+       "fiber": 82.6,
+       "calcium": 2367.4,
+       "iron": 37.3
+      },
+      "3": {
+       "kcal": 4163.1,
+       "protein": 183.5,
+       "fiber": 82.6,
+       "calcium": 2367.4,
+       "iron": 37.3
+      },
+      "4": {
+       "kcal": 4163.1,
+       "protein": 183.5,
+       "fiber": 82.6,
+       "calcium": 2367.4,
+       "iron": 37.3
+      }
+     },
+     "Dana": {
+      "month": {
+       "kcal": 2964.6,
+       "protein": 130.5,
+       "fiber": 58.3,
+       "calcium": 1696.9,
+       "iron": 26.3
+      },
+      "1": {
+       "kcal": 2964.6,
+       "protein": 130.5,
+       "fiber": 58.3,
+       "calcium": 1696.9,
+       "iron": 26.3
+      },
+      "2": {
+       "kcal": 2964.6,
+       "protein": 130.5,
+       "fiber": 58.3,
+       "calcium": 1696.9,
+       "iron": 26.3
+      },
+      "3": {
+       "kcal": 2964.6,
+       "protein": 130.5,
+       "fiber": 58.3,
+       "calcium": 1696.9,
+       "iron": 26.3
+      },
+      "4": {
+       "kcal": 2964.6,
+       "protein": 130.5,
+       "fiber": 58.3,
+       "calcium": 1696.9,
+       "iron": 26.3
+      }
+     },
+     "Maya": {
+      "month": {
+       "kcal": 2964.6,
+       "protein": 130.5,
+       "fiber": 58.3,
+       "calcium": 1696.9,
+       "iron": 26.3
+      },
+      "1": {
+       "kcal": 2964.6,
+       "protein": 130.5,
+       "fiber": 58.3,
+       "calcium": 1696.9,
+       "iron": 26.3
+      },
+      "2": {
+       "kcal": 2964.6,
+       "protein": 130.5,
+       "fiber": 58.3,
+       "calcium": 1696.9,
+       "iron": 26.3
+      },
+      "3": {
+       "kcal": 2964.6,
+       "protein": 130.5,
+       "fiber": 58.3,
+       "calcium": 1696.9,
+       "iron": 26.3
+      },
+      "4": {
+       "kcal": 2964.6,
+       "protein": 130.5,
+       "fiber": 58.3,
+       "calcium": 1696.9,
+       "iron": 26.3
+      }
+     },
+     "Luke": {
+      "month": {
+       "kcal": 4594.3,
+       "protein": 202.6,
+       "fiber": 91.4,
+       "calcium": 2607.4,
+       "iron": 41.3
+      },
+      "1": {
+       "kcal": 4594.3,
+       "protein": 202.6,
+       "fiber": 91.4,
+       "calcium": 2607.4,
+       "iron": 41.3
+      },
+      "2": {
+       "kcal": 4594.3,
+       "protein": 202.6,
+       "fiber": 91.4,
+       "calcium": 2607.4,
+       "iron": 41.3
+      },
+      "3": {
+       "kcal": 4594.3,
+       "protein": 202.6,
+       "fiber": 91.4,
+       "calcium": 2607.4,
+       "iron": 41.3
+      },
+      "4": {
+       "kcal": 4594.3,
+       "protein": 202.6,
+       "fiber": 91.4,
+       "calcium": 2607.4,
+       "iron": 41.3
+      }
+     }
+    },
+    "family_day": {
+     "kcal": 14686.7,
+     "protein": 647.2,
+     "fiber": 290.7,
+     "calcium": 8368.6,
+     "iron": 131.3
+    },
+    "need_day": {
+     "kcal": 9400,
+     "protein": 200,
+     "fiber": 127,
+     "calcium": 4600,
+     "iron": 52
+    },
+    "produce_g": 753,
+    "shares": {
+     "d1": [
+      0.283,
+      0.202,
+      0.202,
+      0.312
+     ],
+     "d2": [
+      0.282,
+      0.204,
+      0.204,
+      0.309
+     ],
+     "d3": [
+      0.286,
+      0.198,
+      0.198,
+      0.318
+     ],
+     "d4": [
+      0.28,
+      0.208,
+      0.208,
+      0.305
+     ]
+    }
+   },
+   "different_dinners": 1,
+   "most_repeated_dinner": [
+    "Tomato lentil rice with greens",
+    30
+   ]
+  }
+ },
+ {
+  "round": 3,
+  "plan": {
+   "plan_name": "Oats Beans And Rice",
+   "strategy": "Cook a fresh grain-and-legume dish daily and pair it with milk, dairy, fruit, and inexpensive vegetables.",
+   "weak_spot": "The family would complain that beans, lentils, and cabbage appear nearly every day.",
+   "trips": [
+    {
+     "day": 1,
+     "stores": [
+      "Safeway",
+      "Walmart"
+     ]
+    },
+    {
+     "day": 8,
+     "stores": [
+      "Safeway"
+     ]
+    },
+    {
+     "day": 15,
+     "stores": [
+      "Safeway",
+      "Walmart"
+     ]
+    },
+    {
+     "day": 22,
+     "stores": [
+      "Safeway"
+     ]
+    },
+    {
+     "day": 29,
+     "stores": [
+      "Safeway",
+      "Walmart"
+     ]
+    }
+   ],
+   "dishes": [
+    {
+     "id": "d1",
+     "name": "Oatmeal, bananas, milk and cheese",
+     "makes": 1,
+     "minutes": 15,
+     "foods": [
+      {
+       "code": "oats",
+       "grams": 300
+      },
+      {
+       "code": "milk",
+       "grams": 2000
+      },
+      {
+       "code": "bananas",
+       "grams": 600
+      },
+      {
+       "code": "cheese-2lb",
+       "grams": 200
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "name": "Lentil tomato rice with cabbage and carrots",
+     "makes": 1,
+     "minutes": 45,
+     "foods": [
+      {
+       "code": "rice",
+       "grams": 350
+      },
+      {
+       "code": "lentils",
+       "grams": 350
+      },
+      {
+       "code": "canned-tomatoes",
+       "grams": 411
+      },
+      {
+       "code": "cabbage",
+       "grams": 400
+      },
+      {
+       "code": "carrots-5",
+       "grams": 400
+      }
+     ]
+    },
+    {
+     "id": "d3",
+     "name": "Bean spaghetti with tomato and greens",
+     "makes": 1,
+     "minutes": 45,
+     "foods": [
+      {
+       "code": "spaghetti",
+       "grams": 350
+      },
+      {
+       "code": "dry-beans",
+       "grams": 300
+      },
+      {
+       "code": "canned-tomatoes",
+       "grams": 411
+      },
+      {
+       "code": "greens",
+       "grams": 200
+      },
+      {
+       "code": "onions-3",
+       "grams": 200
+      }
+     ]
+    },
+    {
+     "id": "d4",
+     "name": "Apples with peanut butter and yogurt",
+     "makes": 1,
+     "minutes": 5,
+     "foods": [
+      {
+       "code": "peanut-butter",
+       "grams": 100
+      },
+      {
+       "code": "apples",
+       "grams": 800
+      },
+      {
+       "code": "yogurt",
+       "grams": 907
+      }
+     ]
+    }
+   ],
+   "calendar": [
+    {
+     "day": 1,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 2,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 3,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 4,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 5,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 6,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 7,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 8,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 9,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 10,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 11,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 12,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 13,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 14,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 15,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 16,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 17,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 18,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 19,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 20,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 21,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 22,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 23,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 24,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 25,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 26,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 27,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 28,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 29,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 30,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    }
+   ]
+  },
+  "problem": null,
+  "calls": [
+   {
+    "reply": "{\"calendar\":[{\"breakfast\":\"d1\",\"day\":1,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":2,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":3,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":4,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":5,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":6,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":7,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":8,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":9,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":10,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":11,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":12,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":13,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":14,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":15,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":16,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":17,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":18,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":19,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":20,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":21,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":22,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":23,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":24,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":25,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":26,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":27,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":28,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":29,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":30,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"}],\"dishes\":[{\"foods\":[{\"code\":\"oats\",\"grams\":300},{\"code\":\"milk\",\"grams\":2000},{\"code\":\"bananas\",\"grams\":600},{\"code\":\"cheese-2lb\",\"grams\":200}],\"id\":\"d1\",\"makes\":1,\"minutes\":15,\"name\":\"Oatmeal, bananas, milk and cheese\"},{\"foods\":[{\"code\":\"rice\",\"grams\":350},{\"code\":\"lentils\",\"grams\":350},{\"code\":\"canned-tomatoes\",\"grams\":411},{\"code\":\"cabbage\",\"grams\":400},{\"code\":\"carrots-5\",\"grams\":400}],\"id\":\"d2\",\"makes\":1,\"minutes\":45,\"name\":\"Lentil tomato rice with cabbage and carrots\"},{\"foods\":[{\"code\":\"spaghetti\",\"grams\":350},{\"code\":\"dry-beans\",\"grams\":300},{\"code\":\"canned-tomatoes\",\"grams\":411},{\"code\":\"greens\",\"grams\":200},{\"code\":\"onions-3\",\"grams\":200}],\"id\":\"d3\",\"makes\":1,\"minutes\":45,\"name\":\"Bean spaghetti with tomato and greens\"},{\"foods\":[{\"code\":\"peanut-butter\",\"grams\":100},{\"code\":\"apples\",\"grams\":800},{\"code\":\"yogurt\",\"grams\":907}],\"id\":\"d4\",\"makes\":1,\"minutes\":5,\"name\":\"Apples with peanut butter and yogurt\"}],\"plan_name\":\"Oats Beans And Rice\",\"strategy\":\"Cook a fresh grain-and-legume dish daily and pair it with milk, dairy, fruit, and inexpensive vegetables.\",\"trips\":[{\"day\":1,\"stores\":[\"Safeway\",\"Walmart\"]},{\"day\":8,\"stores\":[\"Safeway\"]},{\"day\":15,\"stores\":[\"Safeway\",\"Walmart\"]},{\"day\":22,\"stores\":[\"Safeway\"]},{\"day\":29,\"stores\":[\"Safeway\",\"Walmart\"]}],\"weak_spot\":\"The family would complain that beans, lentils, and cabbage appear nearly every day.\"}",
+    "input_tokens": 13546,
+    "output_tokens": 4346,
+    "usd": 0.0106,
+    "seconds": 39.6,
+    "asked_at": "2026-12-31T06:19:23Z"
+   }
+  ],
+  "check": {
+   "passes": false,
+   "problems": [
+    "Mark gets 2852 calories a day over the month; the most allowed is 2730",
+    "Dana gets 2177 calories a day over the month; the most allowed is 2100",
+    "Maya gets 2177 calories a day over the month; the most allowed is 2100",
+    "Luke gets 3074 calories a day over the month; the most allowed is 2940"
+   ],
+   "receipt": {
+    "lines": [
+     {
+      "day": 1,
+      "code": "apples",
+      "packs": 3,
+      "usd": 15.0,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "bananas",
+      "packs": 5,
+      "usd": 8.25,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "cabbage",
+      "packs": 3,
+      "usd": 6.48,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "canned-tomatoes",
+      "packs": 14,
+      "usd": 23.9,
+      "at_sale": 4
+     },
+     {
+      "day": 1,
+      "code": "carrots-5",
+      "packs": 2,
+      "usd": 6.42,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "cheese-2lb",
+      "packs": 2,
+      "usd": 12.34,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "dry-beans",
+      "packs": 5,
+      "usd": 8.1,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "greens",
+      "packs": 7,
+      "usd": 10.85,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "lentils",
+      "packs": 3,
+      "usd": 11.97,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "milk",
+      "packs": 4,
+      "usd": 13.4,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "oats",
+      "packs": 5,
+      "usd": 34.4,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "onions-3",
+      "packs": 2,
+      "usd": 1.98,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "peanut-butter",
+      "packs": 1,
+      "usd": 5.99,
+      "at_sale": 1
+     },
+     {
+      "day": 1,
+      "code": "rice",
+      "packs": 6,
+      "usd": 6.72,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "spaghetti",
+      "packs": 6,
+      "usd": 11.66,
+      "at_sale": 4
+     },
+     {
+      "day": 1,
+      "code": "yogurt",
+      "packs": 7,
+      "usd": 24.43,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "apples",
+      "packs": 3,
+      "usd": 15.0,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "bananas",
+      "packs": 5,
+      "usd": 8.25,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "cabbage",
+      "packs": 3,
+      "usd": 6.48,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "canned-tomatoes",
+      "packs": 14,
+      "usd": 23.9,
+      "at_sale": 4
+     },
+     {
+      "day": 8,
+      "code": "carrots-5",
+      "packs": 1,
+      "usd": 3.21,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "cheese-2lb",
+      "packs": 2,
+      "usd": 12.34,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "dry-beans",
+      "packs": 5,
+      "usd": 8.1,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "greens",
+      "packs": 7,
+      "usd": 10.85,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "lentils",
+      "packs": 3,
+      "usd": 11.97,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "milk",
+      "packs": 4,
+      "usd": 13.4,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "onions-3",
+      "packs": 1,
+      "usd": 0.99,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "peanut-butter",
+      "packs": 1,
+      "usd": 5.99,
+      "at_sale": 1
+     },
+     {
+      "day": 8,
+      "code": "rice",
+      "packs": 5,
+      "usd": 5.6,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "spaghetti",
+      "packs": 5,
+      "usd": 9.17,
+      "at_sale": 4
+     },
+     {
+      "day": 8,
+      "code": "yogurt",
+      "packs": 7,
+      "usd": 24.43,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "apples",
+      "packs": 3,
+      "usd": 15.0,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "bananas",
+      "packs": 5,
+      "usd": 8.25,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "cabbage",
+      "packs": 2,
+      "usd": 4.32,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "canned-tomatoes",
+      "packs": 14,
+      "usd": 23.9,
+      "at_sale": 4
+     },
+     {
+      "day": 15,
+      "code": "carrots-5",
+      "packs": 2,
+      "usd": 6.42,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "cheese-2lb",
+      "packs": 1,
+      "usd": 6.17,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "dry-beans",
+      "packs": 4,
+      "usd": 6.48,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "greens",
+      "packs": 7,
+      "usd": 10.85,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "lentils",
+      "packs": 3,
+      "usd": 11.97,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "milk",
+      "packs": 4,
+      "usd": 13.4,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "oats",
+      "packs": 5,
+      "usd": 34.4,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "onions-3",
+      "packs": 1,
+      "usd": 0.99,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "peanut-butter",
+      "packs": 1,
+      "usd": 5.99,
+      "at_sale": 1
+     },
+     {
+      "day": 15,
+      "code": "rice",
+      "packs": 6,
+      "usd": 6.72,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "spaghetti",
+      "packs": 6,
+      "usd": 11.66,
+      "at_sale": 4
+     },
+     {
+      "day": 15,
+      "code": "yogurt",
+      "packs": 7,
+      "usd": 24.43,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "apples",
+      "packs": 2,
+      "usd": 10.0,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "bananas",
+      "packs": 5,
+      "usd": 8.25,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "cabbage",
+      "packs": 3,
+      "usd": 6.48,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "canned-tomatoes",
+      "packs": 14,
+      "usd": 23.9,
+      "at_sale": 4
+     },
+     {
+      "day": 22,
+      "code": "carrots-5",
+      "packs": 1,
+      "usd": 3.21,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "cheese-2lb",
+      "packs": 2,
+      "usd": 12.34,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "dry-beans",
+      "packs": 5,
+      "usd": 8.1,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "greens",
+      "packs": 7,
+      "usd": 10.85,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "lentils",
+      "packs": 2,
+      "usd": 7.98,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "milk",
+      "packs": 3,
+      "usd": 10.05,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "onions-3",
+      "packs": 1,
+      "usd": 0.99,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "peanut-butter",
+      "packs": 1,
+      "usd": 5.99,
+      "at_sale": 1
+     },
+     {
+      "day": 22,
+      "code": "rice",
+      "packs": 5,
+      "usd": 5.6,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "spaghetti",
+      "packs": 5,
+      "usd": 9.17,
+      "at_sale": 4
+     },
+     {
+      "day": 22,
+      "code": "yogurt",
+      "packs": 7,
+      "usd": 24.43,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "apples",
+      "packs": 1,
+      "usd": 5.0,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "bananas",
+      "packs": 1,
+      "usd": 1.65,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "cabbage",
+      "packs": 1,
+      "usd": 2.16,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "canned-tomatoes",
+      "packs": 4,
+      "usd": 6.0,
+      "at_sale": 4
+     },
+     {
+      "day": 29,
+      "code": "dry-beans",
+      "packs": 1,
+      "usd": 1.62,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "greens",
+      "packs": 2,
+      "usd": 3.1,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "lentils",
+      "packs": 1,
+      "usd": 3.99,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "milk",
+      "packs": 1,
+      "usd": 3.35,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "rice",
+      "packs": 2,
+      "usd": 2.24,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "spaghetti",
+      "packs": 2,
+      "usd": 3.34,
+      "at_sale": 2
+     },
+     {
+      "day": 29,
+      "code": "yogurt",
+      "packs": 2,
+      "usd": 6.98,
+      "at_sale": 0
+     }
+    ],
+    "food": 739.29,
+    "membership": 0,
+    "miles": 22.0,
+    "driving": 16.81,
+    "tax": 0.0,
+    "total": 756.1,
+    "trips": 5,
+    "grams_left": 4341,
+    "minutes": 3300,
+    "batches": 120,
+    "leftover_meals": 0,
+    "meals_thrown_out": 0
+   },
+   "without_sales": 780.66,
+   "nutrition": {
+    "per_person": {
+     "Mark": {
+      "month": {
+       "kcal": 2852.3,
+       "protein": 126.1,
+       "fiber": 73.1,
+       "calcium": 1790.6,
+       "iron": 23.8
+      },
+      "1": {
+       "kcal": 2852.3,
+       "protein": 126.1,
+       "fiber": 73.1,
+       "calcium": 1790.6,
+       "iron": 23.8
+      },
+      "2": {
+       "kcal": 2852.3,
+       "protein": 126.1,
+       "fiber": 73.1,
+       "calcium": 1790.6,
+       "iron": 23.8
+      },
+      "3": {
+       "kcal": 2852.3,
+       "protein": 126.1,
+       "fiber": 73.1,
+       "calcium": 1790.6,
+       "iron": 23.8
+      },
+      "4": {
+       "kcal": 2852.3,
+       "protein": 126.1,
+       "fiber": 73.1,
+       "calcium": 1790.6,
+       "iron": 23.8
+      }
+     },
+     "Dana": {
+      "month": {
+       "kcal": 2176.9,
+       "protein": 96.2,
+       "fiber": 55.9,
+       "calcium": 1365.5,
+       "iron": 18.2
+      },
+      "1": {
+       "kcal": 2176.9,
+       "protein": 96.2,
+       "fiber": 55.9,
+       "calcium": 1365.5,
+       "iron": 18.2
+      },
+      "2": {
+       "kcal": 2176.9,
+       "protein": 96.2,
+       "fiber": 55.9,
+       "calcium": 1365.5,
+       "iron": 18.2
+      },
+      "3": {
+       "kcal": 2176.9,
+       "protein": 96.2,
+       "fiber": 55.9,
+       "calcium": 1365.5,
+       "iron": 18.2
+      },
+      "4": {
+       "kcal": 2176.9,
+       "protein": 96.2,
+       "fiber": 55.9,
+       "calcium": 1365.5,
+       "iron": 18.2
+      }
+     },
+     "Maya": {
+      "month": {
+       "kcal": 2176.9,
+       "protein": 96.2,
+       "fiber": 55.9,
+       "calcium": 1365.5,
+       "iron": 18.2
+      },
+      "1": {
+       "kcal": 2176.9,
+       "protein": 96.2,
+       "fiber": 55.9,
+       "calcium": 1365.5,
+       "iron": 18.2
+      },
+      "2": {
+       "kcal": 2176.9,
+       "protein": 96.2,
+       "fiber": 55.9,
+       "calcium": 1365.5,
+       "iron": 18.2
+      },
+      "3": {
+       "kcal": 2176.9,
+       "protein": 96.2,
+       "fiber": 55.9,
+       "calcium": 1365.5,
+       "iron": 18.2
+      },
+      "4": {
+       "kcal": 2176.9,
+       "protein": 96.2,
+       "fiber": 55.9,
+       "calcium": 1365.5,
+       "iron": 18.2
+      }
+     },
+     "Luke": {
+      "month": {
+       "kcal": 3074.1,
+       "protein": 135.9,
+       "fiber": 78.8,
+       "calcium": 1930.0,
+       "iron": 25.6
+      },
+      "1": {
+       "kcal": 3074.1,
+       "protein": 135.9,
+       "fiber": 78.8,
+       "calcium": 1930.0,
+       "iron": 25.6
+      },
+      "2": {
+       "kcal": 3074.1,
+       "protein": 135.9,
+       "fiber": 78.8,
+       "calcium": 1930.0,
+       "iron": 25.6
+      },
+      "3": {
+       "kcal": 3074.1,
+       "protein": 135.9,
+       "fiber": 78.8,
+       "calcium": 1930.0,
+       "iron": 25.6
+      },
+      "4": {
+       "kcal": 3074.1,
+       "protein": 135.9,
+       "fiber": 78.8,
+       "calcium": 1930.0,
+       "iron": 25.6
+      }
+     }
+    },
+    "family_day": {
+     "kcal": 10280.1,
+     "protein": 454.5,
+     "fiber": 263.7,
+     "calcium": 6451.6,
+     "iron": 85.7
+    },
+    "need_day": {
+     "kcal": 9400,
+     "protein": 200,
+     "fiber": 127,
+     "calcium": 4600,
+     "iron": 52
+    },
+    "produce_g": 856,
+    "shares": {
+     "d1": [
+      0.278,
+      0.211,
+      0.211,
+      0.299
+     ],
+     "d2": [
+      0.277,
+      0.212,
+      0.212,
+      0.299
+     ],
+     "d3": [
+      0.277,
+      0.212,
+      0.212,
+      0.299
+     ],
+     "d4": [
+      0.277,
+      0.212,
+      0.212,
+      0.299
+     ]
+    }
+   },
+   "different_dinners": 1,
+   "most_repeated_dinner": [
+    "Bean spaghetti with tomato and greens",
+    30
+   ]
+  }
+ },
+ {
+  "round": 4,
+  "plan": {
+   "plan_name": "Rice Beans And Oats",
+   "strategy": "Cook inexpensive grains and legumes daily, using milk, bananas, and vegetables to cover nutrition cheaply.",
+   "weak_spot": "The family would complain that beans, cabbage, and bananas repeat almost every day.",
+   "trips": [
+    {
+     "day": 1,
+     "stores": [
+      "Safeway",
+      "Walmart"
+     ]
+    },
+    {
+     "day": 8,
+     "stores": [
+      "Safeway",
+      "Walmart"
+     ]
+    },
+    {
+     "day": 15,
+     "stores": [
+      "Safeway",
+      "Walmart"
+     ]
+    },
+    {
+     "day": 22,
+     "stores": [
+      "Safeway",
+      "Walmart"
+     ]
+    },
+    {
+     "day": 29,
+     "stores": [
+      "Safeway",
+      "Walmart"
+     ]
+    }
+   ],
+   "dishes": [
+    {
+     "id": "d1",
+     "name": "Banana oatmeal with milk",
+     "makes": 1,
+     "minutes": 15,
+     "foods": [
+      {
+       "code": "oats",
+       "grams": 250
+      },
+      {
+       "code": "milk",
+       "grams": 1800
+      },
+      {
+       "code": "bananas",
+       "grams": 500
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "name": "Lentil rice with cabbage and carrots",
+     "makes": 1,
+     "minutes": 45,
+     "foods": [
+      {
+       "code": "rice",
+       "grams": 400
+      },
+      {
+       "code": "lentils",
+       "grams": 300
+      },
+      {
+       "code": "cabbage",
+       "grams": 400
+      },
+      {
+       "code": "carrots-5",
+       "grams": 400
+      }
+     ]
+    },
+    {
+     "id": "d3",
+     "name": "Pinto-bean skillet flatbread",
+     "makes": 1,
+     "minutes": 60,
+     "foods": [
+      {
+       "code": "flour",
+       "grams": 400
+      },
+      {
+       "code": "dry-beans",
+       "grams": 300
+      },
+      {
+       "code": "spread",
+       "grams": 80
+      },
+      {
+       "code": "cabbage",
+       "grams": 400
+      },
+      {
+       "code": "onions-3",
+       "grams": 200
+      }
+     ]
+    },
+    {
+     "id": "d4",
+     "name": "Banana peanut-butter milk shake",
+     "makes": 1,
+     "minutes": 5,
+     "foods": [
+      {
+       "code": "milk",
+       "grams": 1200
+      },
+      {
+       "code": "bananas",
+       "grams": 300
+      },
+      {
+       "code": "peanut-butter",
+       "grams": 100
+      },
+      {
+       "code": "sugar",
+       "grams": 60
+      }
+     ]
+    }
+   ],
+   "calendar": [
+    {
+     "day": 1,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 2,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 3,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 4,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 5,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 6,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 7,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 8,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 9,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 10,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 11,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 12,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 13,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 14,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 15,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 16,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 17,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 18,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 19,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 20,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 21,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 22,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 23,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 24,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 25,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 26,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 27,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 28,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 29,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 30,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    }
+   ]
+  },
+  "problem": null,
+  "calls": [
+   {
+    "reply": "{\"calendar\":[{\"breakfast\":\"d1\",\"day\":1,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":2,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":3,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":4,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":5,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":6,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":7,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":8,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":9,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":10,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":11,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":12,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":13,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":14,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":15,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":16,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":17,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":18,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":19,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":20,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":21,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":22,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":23,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":24,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":25,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":26,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":27,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":28,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":29,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":30,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"}],\"dishes\":[{\"foods\":[{\"code\":\"oats\",\"grams\":250},{\"code\":\"milk\",\"grams\":1800},{\"code\":\"bananas\",\"grams\":500}],\"id\":\"d1\",\"makes\":1,\"minutes\":15,\"name\":\"Banana oatmeal with milk\"},{\"foods\":[{\"code\":\"rice\",\"grams\":400},{\"code\":\"lentils\",\"grams\":300},{\"code\":\"cabbage\",\"grams\":400},{\"code\":\"carrots-5\",\"grams\":400}],\"id\":\"d2\",\"makes\":1,\"minutes\":45,\"name\":\"Lentil rice with cabbage and carrots\"},{\"foods\":[{\"code\":\"flour\",\"grams\":400},{\"code\":\"dry-beans\",\"grams\":300},{\"code\":\"spread\",\"grams\":80},{\"code\":\"cabbage\",\"grams\":400},{\"code\":\"onions-3\",\"grams\":200}],\"id\":\"d3\",\"makes\":1,\"minutes\":60,\"name\":\"Pinto-bean skillet flatbread\"},{\"foods\":[{\"code\":\"milk\",\"grams\":1200},{\"code\":\"bananas\",\"grams\":300},{\"code\":\"peanut-butter\",\"grams\":100},{\"code\":\"sugar\",\"grams\":60}],\"id\":\"d4\",\"makes\":1,\"minutes\":5,\"name\":\"Banana peanut-butter milk shake\"}],\"plan_name\":\"Rice Beans And Oats\",\"strategy\":\"Cook inexpensive grains and legumes daily, using milk, bananas, and vegetables to cover nutrition cheaply.\",\"trips\":[{\"day\":1,\"stores\":[\"Safeway\",\"Walmart\"]},{\"day\":8,\"stores\":[\"Safeway\",\"Walmart\"]},{\"day\":15,\"stores\":[\"Safeway\",\"Walmart\"]},{\"day\":22,\"stores\":[\"Safeway\",\"Walmart\"]},{\"day\":29,\"stores\":[\"Safeway\",\"Walmart\"]}],\"weak_spot\":\"The family would complain that beans, cabbage, and bananas repeat almost every day.\"}",
+    "input_tokens": 11899,
+    "output_tokens": 5082,
+    "usd": 0.0112,
+    "seconds": 49.0,
+    "asked_at": "2026-12-31T06:20:12Z"
+   }
+  ],
+  "check": {
+   "passes": true,
+   "problems": [],
+   "receipt": {
+    "lines": [
+     {
+      "day": 1,
+      "code": "bananas",
+      "packs": 7,
+      "usd": 11.55,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "cabbage",
+      "packs": 6,
+      "usd": 12.96,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "carrots-5",
+      "packs": 2,
+      "usd": 6.42,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "dry-beans",
+      "packs": 5,
+      "usd": 8.1,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "flour",
+      "packs": 7,
+      "usd": 3.71,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "lentils",
+      "packs": 3,
+      "usd": 11.97,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "milk",
+      "packs": 6,
+      "usd": 20.1,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "oats",
+      "packs": 2,
+      "usd": 13.76,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "onions-3",
+      "packs": 2,
+      "usd": 1.98,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "peanut-butter",
+      "packs": 1,
+      "usd": 5.99,
+      "at_sale": 1
+     },
+     {
+      "day": 1,
+      "code": "rice",
+      "packs": 7,
+      "usd": 7.84,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "spread",
+      "packs": 1,
+      "usd": 5.99,
+      "at_sale": 1
+     },
+     {
+      "day": 1,
+      "code": "sugar",
+      "packs": 1,
+      "usd": 0.94,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "bananas",
+      "packs": 6,
+      "usd": 9.9,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "cabbage",
+      "packs": 5,
+      "usd": 10.8,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "carrots-5",
+      "packs": 1,
+      "usd": 3.21,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "dry-beans",
+      "packs": 5,
+      "usd": 8.1,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "flour",
+      "packs": 6,
+      "usd": 3.18,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "lentils",
+      "packs": 2,
+      "usd": 7.98,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "milk",
+      "packs": 6,
+      "usd": 20.1,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "oats",
+      "packs": 2,
+      "usd": 13.76,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "onions-3",
+      "packs": 1,
+      "usd": 0.99,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "peanut-butter",
+      "packs": 1,
+      "usd": 5.99,
+      "at_sale": 1
+     },
+     {
+      "day": 8,
+      "code": "rice",
+      "packs": 6,
+      "usd": 6.72,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "sugar",
+      "packs": 1,
+      "usd": 0.94,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "bananas",
+      "packs": 7,
+      "usd": 11.55,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "cabbage",
+      "packs": 5,
+      "usd": 10.8,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "carrots-5",
+      "packs": 2,
+      "usd": 6.42,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "dry-beans",
+      "packs": 4,
+      "usd": 6.48,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "flour",
+      "packs": 6,
+      "usd": 3.18,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "lentils",
+      "packs": 2,
+      "usd": 7.98,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "milk",
+      "packs": 5,
+      "usd": 16.75,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "oats",
+      "packs": 2,
+      "usd": 13.76,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "onions-3",
+      "packs": 1,
+      "usd": 0.99,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "peanut-butter",
+      "packs": 1,
+      "usd": 5.99,
+      "at_sale": 1
+     },
+     {
+      "day": 15,
+      "code": "rice",
+      "packs": 6,
+      "usd": 6.72,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "spread",
+      "packs": 1,
+      "usd": 5.99,
+      "at_sale": 1
+     },
+     {
+      "day": 15,
+      "code": "sugar",
+      "packs": 1,
+      "usd": 0.94,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "bananas",
+      "packs": 6,
+      "usd": 9.9,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "cabbage",
+      "packs": 5,
+      "usd": 10.8,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "carrots-5",
+      "packs": 1,
+      "usd": 3.21,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "dry-beans",
+      "packs": 5,
+      "usd": 8.1,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "flour",
+      "packs": 6,
+      "usd": 3.18,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "lentils",
+      "packs": 3,
+      "usd": 11.97,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "milk",
+      "packs": 6,
+      "usd": 20.1,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "oats",
+      "packs": 2,
+      "usd": 13.76,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "onions-3",
+      "packs": 1,
+      "usd": 0.99,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "peanut-butter",
+      "packs": 1,
+      "usd": 5.99,
+      "at_sale": 1
+     },
+     {
+      "day": 22,
+      "code": "rice",
+      "packs": 6,
+      "usd": 6.72,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "sugar",
+      "packs": 1,
+      "usd": 0.94,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "bananas",
+      "packs": 2,
+      "usd": 3.3,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "cabbage",
+      "packs": 2,
+      "usd": 4.32,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "dry-beans",
+      "packs": 1,
+      "usd": 1.62,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "flour",
+      "packs": 2,
+      "usd": 1.06,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "milk",
+      "packs": 1,
+      "usd": 3.35,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "oats",
+      "packs": 1,
+      "usd": 6.88,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "rice",
+      "packs": 2,
+      "usd": 2.24,
+      "at_sale": 0
+     }
+    ],
+    "food": 418.96,
+    "membership": 0,
+    "miles": 28.3,
+    "driving": 21.65,
+    "tax": 0.0,
+    "total": 440.61,
+    "trips": 5,
+    "grams_left": 4043,
+    "minutes": 3750,
+    "batches": 120,
+    "leftover_meals": 0,
+    "meals_thrown_out": 0
+   },
+   "without_sales": 448.61,
+   "nutrition": {
+    "per_person": {
+     "Mark": {
+      "month": {
+       "kcal": 2485.1,
+       "protein": 96.7,
+       "fiber": 66.8,
+       "calcium": 1037.1,
+       "iron": 24.9
+      },
+      "1": {
+       "kcal": 2485.1,
+       "protein": 96.7,
+       "fiber": 66.8,
+       "calcium": 1037.1,
+       "iron": 24.9
+      },
+      "2": {
+       "kcal": 2485.1,
+       "protein": 96.7,
+       "fiber": 66.8,
+       "calcium": 1037.1,
+       "iron": 24.9
+      },
+      "3": {
+       "kcal": 2485.1,
+       "protein": 96.7,
+       "fiber": 66.8,
+       "calcium": 1037.1,
+       "iron": 24.9
+      },
+      "4": {
+       "kcal": 2485.1,
+       "protein": 96.7,
+       "fiber": 66.8,
+       "calcium": 1037.1,
+       "iron": 24.9
+      }
+     },
+     "Dana": {
+      "month": {
+       "kcal": 2089.6,
+       "protein": 80.9,
+       "fiber": 52.4,
+       "calcium": 1000.8,
+       "iron": 19.2
+      },
+      "1": {
+       "kcal": 2089.6,
+       "protein": 80.9,
+       "fiber": 52.4,
+       "calcium": 1000.8,
+       "iron": 19.2
+      },
+      "2": {
+       "kcal": 2089.6,
+       "protein": 80.9,
+       "fiber": 52.4,
+       "calcium": 1000.8,
+       "iron": 19.2
+      },
+      "3": {
+       "kcal": 2089.6,
+       "protein": 80.9,
+       "fiber": 52.4,
+       "calcium": 1000.8,
+       "iron": 19.2
+      },
+      "4": {
+       "kcal": 2089.6,
+       "protein": 80.9,
+       "fiber": 52.4,
+       "calcium": 1000.8,
+       "iron": 19.2
+      }
+     },
+     "Maya": {
+      "month": {
+       "kcal": 2080.8,
+       "protein": 79.4,
+       "fiber": 43.0,
+       "calcium": 1302.6,
+       "iron": 15.0
+      },
+      "1": {
+       "kcal": 2080.8,
+       "protein": 79.4,
+       "fiber": 43.0,
+       "calcium": 1302.6,
+       "iron": 15.0
+      },
+      "2": {
+       "kcal": 2080.8,
+       "protein": 79.4,
+       "fiber": 43.0,
+       "calcium": 1302.6,
+       "iron": 15.0
+      },
+      "3": {
+       "kcal": 2080.8,
+       "protein": 79.4,
+       "fiber": 43.0,
+       "calcium": 1302.6,
+       "iron": 15.0
+      },
+      "4": {
+       "kcal": 2080.8,
+       "protein": 79.4,
+       "fiber": 43.0,
+       "calcium": 1302.6,
+       "iron": 15.0
+      }
+     },
+     "Luke": {
+      "month": {
+       "kcal": 2925.9,
+       "protein": 113.5,
+       "fiber": 75.8,
+       "calcium": 1320.5,
+       "iron": 28.0
+      },
+      "1": {
+       "kcal": 2925.9,
+       "protein": 113.5,
+       "fiber": 75.8,
+       "calcium": 1320.5,
+       "iron": 28.0
+      },
+      "2": {
+       "kcal": 2925.9,
+       "protein": 113.5,
+       "fiber": 75.8,
+       "calcium": 1320.5,
+       "iron": 28.0
+      },
+      "3": {
+       "kcal": 2925.9,
+       "protein": 113.5,
+       "fiber": 75.8,
+       "calcium": 1320.5,
+       "iron": 28.0
+      },
+      "4": {
+       "kcal": 2925.9,
+       "protein": 113.5,
+       "fiber": 75.8,
+       "calcium": 1320.5,
+       "iron": 28.0
+      }
+     }
+    },
+    "family_day": {
+     "kcal": 9581.3,
+     "protein": 370.6,
+     "fiber": 238.1,
+     "calcium": 4661.0,
+     "iron": 87.2
+    },
+    "need_day": {
+     "kcal": 9400,
+     "protein": 200,
+     "fiber": 127,
+     "calcium": 4600,
+     "iron": 52
+    },
+    "produce_g": 550,
+    "shares": {
+     "d1": [
+      0.196,
+      0.215,
+      0.319,
+      0.27
+     ],
+     "d2": [
+      0.304,
+      0.222,
+      0.142,
+      0.332
+     ],
+     "d3": [
+      0.297,
+      0.222,
+      0.153,
+      0.329
+     ],
+     "d4": [
+      0.226,
+      0.211,
+      0.283,
+      0.281
+     ]
+    }
+   },
+   "different_dinners": 1,
+   "most_repeated_dinner": [
+    "Pinto-bean skillet flatbread",
+    30
+   ]
+  }
+ },
+ {
+  "round": 5,
+  "plan": {
+   "plan_name": "Rice Beans And Oats",
+   "strategy": "Cook inexpensive grains and legumes daily, using milk, bananas, and vegetables to cover nutrition cheaply.",
+   "weak_spot": "The family would complain that beans, cabbage, and bananas repeat almost every day.",
+   "trips": [
+    {
+     "day": 1,
+     "stores": [
+      "Safeway",
+      "Walmart"
+     ]
+    },
+    {
+     "day": 8,
+     "stores": [
+      "Safeway",
+      "Walmart"
+     ]
+    },
+    {
+     "day": 15,
+     "stores": [
+      "Safeway",
+      "Walmart"
+     ]
+    },
+    {
+     "day": 22,
+     "stores": [
+      "Safeway",
+      "Walmart"
+     ]
+    },
+    {
+     "day": 29,
+     "stores": [
+      "Safeway",
+      "Walmart"
+     ]
+    }
+   ],
+   "dishes": [
+    {
+     "id": "d1",
+     "name": "Banana oatmeal with milk",
+     "makes": 1,
+     "minutes": 15,
+     "foods": [
+      {
+       "code": "oats",
+       "grams": 250
+      },
+      {
+       "code": "milk",
+       "grams": 1800
+      },
+      {
+       "code": "bananas",
+       "grams": 500
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "name": "Lentil rice with cabbage and carrots",
+     "makes": 1,
+     "minutes": 45,
+     "foods": [
+      {
+       "code": "rice",
+       "grams": 400
+      },
+      {
+       "code": "lentils",
+       "grams": 300
+      },
+      {
+       "code": "cabbage",
+       "grams": 400
+      },
+      {
+       "code": "carrots-5",
+       "grams": 400
+      }
+     ]
+    },
+    {
+     "id": "d3",
+     "name": "Pinto-bean skillet flatbread",
+     "makes": 1,
+     "minutes": 60,
+     "foods": [
+      {
+       "code": "flour",
+       "grams": 400
+      },
+      {
+       "code": "dry-beans",
+       "grams": 300
+      },
+      {
+       "code": "spread",
+       "grams": 80
+      },
+      {
+       "code": "cabbage",
+       "grams": 400
+      },
+      {
+       "code": "onions-3",
+       "grams": 200
+      }
+     ]
+    },
+    {
+     "id": "d4",
+     "name": "Banana peanut-butter milk shake",
+     "makes": 1,
+     "minutes": 5,
+     "foods": [
+      {
+       "code": "milk",
+       "grams": 1200
+      },
+      {
+       "code": "bananas",
+       "grams": 300
+      },
+      {
+       "code": "peanut-butter",
+       "grams": 100
+      },
+      {
+       "code": "sugar",
+       "grams": 60
+      }
+     ]
+    }
+   ],
+   "calendar": [
+    {
+     "day": 1,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 2,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 3,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 4,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 5,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 6,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 7,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 8,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 9,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 10,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 11,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 12,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 13,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 14,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 15,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 16,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 17,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 18,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 19,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 20,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 21,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 22,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 23,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 24,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 25,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 26,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 27,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 28,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 29,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    },
+    {
+     "day": 30,
+     "breakfast": "d1",
+     "lunch": "d2",
+     "dinner": "d3",
+     "snack": "d4"
+    }
+   ]
+  },
+  "problem": null,
+  "calls": [
+   {
+    "reply": "{\"calendar\":[{\"breakfast\":\"d1\",\"day\":1,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":2,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":3,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":4,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":5,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":6,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":7,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":8,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":9,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":10,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":11,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":12,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":13,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":14,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":15,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":16,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":17,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":18,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":19,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":20,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":21,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":22,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":23,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":24,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":25,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":26,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":27,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":28,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":29,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"},{\"breakfast\":\"d1\",\"day\":30,\"dinner\":\"d3\",\"lunch\":\"d2\",\"snack\":\"d4\"}],\"dishes\":[{\"foods\":[{\"code\":\"oats\",\"grams\":250},{\"code\":\"milk\",\"grams\":1800},{\"code\":\"bananas\",\"grams\":500}],\"id\":\"d1\",\"makes\":1,\"minutes\":15,\"name\":\"Banana oatmeal with milk\"},{\"foods\":[{\"code\":\"rice\",\"grams\":400},{\"code\":\"lentils\",\"grams\":300},{\"code\":\"cabbage\",\"grams\":400},{\"code\":\"carrots-5\",\"grams\":400}],\"id\":\"d2\",\"makes\":1,\"minutes\":45,\"name\":\"Lentil rice with cabbage and carrots\"},{\"foods\":[{\"code\":\"flour\",\"grams\":400},{\"code\":\"dry-beans\",\"grams\":300},{\"code\":\"spread\",\"grams\":80},{\"code\":\"cabbage\",\"grams\":400},{\"code\":\"onions-3\",\"grams\":200}],\"id\":\"d3\",\"makes\":1,\"minutes\":60,\"name\":\"Pinto-bean skillet flatbread\"},{\"foods\":[{\"code\":\"milk\",\"grams\":1200},{\"code\":\"bananas\",\"grams\":300},{\"code\":\"peanut-butter\",\"grams\":100},{\"code\":\"sugar\",\"grams\":60}],\"id\":\"d4\",\"makes\":1,\"minutes\":5,\"name\":\"Banana peanut-butter milk shake\"}],\"plan_name\":\"Rice Beans And Oats\",\"strategy\":\"Cook inexpensive grains and legumes daily, using milk, bananas, and vegetables to cover nutrition cheaply.\",\"trips\":[{\"day\":1,\"stores\":[\"Safeway\",\"Walmart\"]},{\"day\":8,\"stores\":[\"Safeway\",\"Walmart\"]},{\"day\":15,\"stores\":[\"Safeway\",\"Walmart\"]},{\"day\":22,\"stores\":[\"Safeway\",\"Walmart\"]},{\"day\":29,\"stores\":[\"Safeway\",\"Walmart\"]}],\"weak_spot\":\"The family would complain that beans, cabbage, and bananas repeat almost every day.\"}",
+    "input_tokens": 12094,
+    "output_tokens": 2647,
+    "usd": 0.0076,
+    "seconds": 25.6,
+    "asked_at": "2026-12-31T06:20:38Z"
+   }
+  ],
+  "check": {
+   "passes": true,
+   "problems": [],
+   "receipt": {
+    "lines": [
+     {
+      "day": 1,
+      "code": "bananas",
+      "packs": 7,
+      "usd": 11.55,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "cabbage",
+      "packs": 6,
+      "usd": 12.96,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "carrots-5",
+      "packs": 2,
+      "usd": 6.42,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "dry-beans",
+      "packs": 5,
+      "usd": 8.1,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "flour",
+      "packs": 7,
+      "usd": 3.71,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "lentils",
+      "packs": 3,
+      "usd": 11.97,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "milk",
+      "packs": 6,
+      "usd": 20.1,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "oats",
+      "packs": 2,
+      "usd": 13.76,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "onions-3",
+      "packs": 2,
+      "usd": 1.98,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "peanut-butter",
+      "packs": 1,
+      "usd": 5.99,
+      "at_sale": 1
+     },
+     {
+      "day": 1,
+      "code": "rice",
+      "packs": 7,
+      "usd": 7.84,
+      "at_sale": 0
+     },
+     {
+      "day": 1,
+      "code": "spread",
+      "packs": 1,
+      "usd": 5.99,
+      "at_sale": 1
+     },
+     {
+      "day": 1,
+      "code": "sugar",
+      "packs": 1,
+      "usd": 0.94,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "bananas",
+      "packs": 6,
+      "usd": 9.9,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "cabbage",
+      "packs": 5,
+      "usd": 10.8,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "carrots-5",
+      "packs": 1,
+      "usd": 3.21,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "dry-beans",
+      "packs": 5,
+      "usd": 8.1,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "flour",
+      "packs": 6,
+      "usd": 3.18,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "lentils",
+      "packs": 2,
+      "usd": 7.98,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "milk",
+      "packs": 6,
+      "usd": 20.1,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "oats",
+      "packs": 2,
+      "usd": 13.76,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "onions-3",
+      "packs": 1,
+      "usd": 0.99,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "peanut-butter",
+      "packs": 1,
+      "usd": 5.99,
+      "at_sale": 1
+     },
+     {
+      "day": 8,
+      "code": "rice",
+      "packs": 6,
+      "usd": 6.72,
+      "at_sale": 0
+     },
+     {
+      "day": 8,
+      "code": "sugar",
+      "packs": 1,
+      "usd": 0.94,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "bananas",
+      "packs": 7,
+      "usd": 11.55,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "cabbage",
+      "packs": 5,
+      "usd": 10.8,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "carrots-5",
+      "packs": 2,
+      "usd": 6.42,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "dry-beans",
+      "packs": 4,
+      "usd": 6.48,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "flour",
+      "packs": 6,
+      "usd": 3.18,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "lentils",
+      "packs": 2,
+      "usd": 7.98,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "milk",
+      "packs": 5,
+      "usd": 16.75,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "oats",
+      "packs": 2,
+      "usd": 13.76,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "onions-3",
+      "packs": 1,
+      "usd": 0.99,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "peanut-butter",
+      "packs": 1,
+      "usd": 5.99,
+      "at_sale": 1
+     },
+     {
+      "day": 15,
+      "code": "rice",
+      "packs": 6,
+      "usd": 6.72,
+      "at_sale": 0
+     },
+     {
+      "day": 15,
+      "code": "spread",
+      "packs": 1,
+      "usd": 5.99,
+      "at_sale": 1
+     },
+     {
+      "day": 15,
+      "code": "sugar",
+      "packs": 1,
+      "usd": 0.94,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "bananas",
+      "packs": 6,
+      "usd": 9.9,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "cabbage",
+      "packs": 5,
+      "usd": 10.8,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "carrots-5",
+      "packs": 1,
+      "usd": 3.21,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "dry-beans",
+      "packs": 5,
+      "usd": 8.1,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "flour",
+      "packs": 6,
+      "usd": 3.18,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "lentils",
+      "packs": 3,
+      "usd": 11.97,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "milk",
+      "packs": 6,
+      "usd": 20.1,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "oats",
+      "packs": 2,
+      "usd": 13.76,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "onions-3",
+      "packs": 1,
+      "usd": 0.99,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "peanut-butter",
+      "packs": 1,
+      "usd": 5.99,
+      "at_sale": 1
+     },
+     {
+      "day": 22,
+      "code": "rice",
+      "packs": 6,
+      "usd": 6.72,
+      "at_sale": 0
+     },
+     {
+      "day": 22,
+      "code": "sugar",
+      "packs": 1,
+      "usd": 0.94,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "bananas",
+      "packs": 2,
+      "usd": 3.3,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "cabbage",
+      "packs": 2,
+      "usd": 4.32,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "dry-beans",
+      "packs": 1,
+      "usd": 1.62,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "flour",
+      "packs": 2,
+      "usd": 1.06,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "milk",
+      "packs": 1,
+      "usd": 3.35,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "oats",
+      "packs": 1,
+      "usd": 6.88,
+      "at_sale": 0
+     },
+     {
+      "day": 29,
+      "code": "rice",
+      "packs": 2,
+      "usd": 2.24,
+      "at_sale": 0
+     }
+    ],
+    "food": 418.96,
+    "membership": 0,
+    "miles": 28.3,
+    "driving": 21.65,
+    "tax": 0.0,
+    "total": 440.61,
+    "trips": 5,
+    "grams_left": 4043,
+    "minutes": 3750,
+    "batches": 120,
+    "leftover_meals": 0,
+    "meals_thrown_out": 0
+   },
+   "without_sales": 448.61,
+   "nutrition": {
+    "per_person": {
+     "Mark": {
+      "month": {
+       "kcal": 2485.1,
+       "protein": 96.7,
+       "fiber": 66.8,
+       "calcium": 1037.1,
+       "iron": 24.9
+      },
+      "1": {
+       "kcal": 2485.1,
+       "protein": 96.7,
+       "fiber": 66.8,
+       "calcium": 1037.1,
+       "iron": 24.9
+      },
+      "2": {
+       "kcal": 2485.1,
+       "protein": 96.7,
+       "fiber": 66.8,
+       "calcium": 1037.1,
+       "iron": 24.9
+      },
+      "3": {
+       "kcal": 2485.1,
+       "protein": 96.7,
+       "fiber": 66.8,
+       "calcium": 1037.1,
+       "iron": 24.9
+      },
+      "4": {
+       "kcal": 2485.1,
+       "protein": 96.7,
+       "fiber": 66.8,
+       "calcium": 1037.1,
+       "iron": 24.9
+      }
+     },
+     "Dana": {
+      "month": {
+       "kcal": 2089.6,
+       "protein": 80.9,
+       "fiber": 52.4,
+       "calcium": 1000.8,
+       "iron": 19.2
+      },
+      "1": {
+       "kcal": 2089.6,
+       "protein": 80.9,
+       "fiber": 52.4,
+       "calcium": 1000.8,
+       "iron": 19.2
+      },
+      "2": {
+       "kcal": 2089.6,
+       "protein": 80.9,
+       "fiber": 52.4,
+       "calcium": 1000.8,
+       "iron": 19.2
+      },
+      "3": {
+       "kcal": 2089.6,
+       "protein": 80.9,
+       "fiber": 52.4,
+       "calcium": 1000.8,
+       "iron": 19.2
+      },
+      "4": {
+       "kcal": 2089.6,
+       "protein": 80.9,
+       "fiber": 52.4,
+       "calcium": 1000.8,
+       "iron": 19.2
+      }
+     },
+     "Maya": {
+      "month": {
+       "kcal": 2080.8,
+       "protein": 79.4,
+       "fiber": 43.0,
+       "calcium": 1302.6,
+       "iron": 15.0
+      },
+      "1": {
+       "kcal": 2080.8,
+       "protein": 79.4,
+       "fiber": 43.0,
+       "calcium": 1302.6,
+       "iron": 15.0
+      },
+      "2": {
+       "kcal": 2080.8,
+       "protein": 79.4,
+       "fiber": 43.0,
+       "calcium": 1302.6,
+       "iron": 15.0
+      },
+      "3": {
+       "kcal": 2080.8,
+       "protein": 79.4,
+       "fiber": 43.0,
+       "calcium": 1302.6,
+       "iron": 15.0
+      },
+      "4": {
+       "kcal": 2080.8,
+       "protein": 79.4,
+       "fiber": 43.0,
+       "calcium": 1302.6,
+       "iron": 15.0
+      }
+     },
+     "Luke": {
+      "month": {
+       "kcal": 2925.9,
+       "protein": 113.5,
+       "fiber": 75.8,
+       "calcium": 1320.5,
+       "iron": 28.0
+      },
+      "1": {
+       "kcal": 2925.9,
+       "protein": 113.5,
+       "fiber": 75.8,
+       "calcium": 1320.5,
+       "iron": 28.0
+      },
+      "2": {
+       "kcal": 2925.9,
+       "protein": 113.5,
+       "fiber": 75.8,
+       "calcium": 1320.5,
+       "iron": 28.0
+      },
+      "3": {
+       "kcal": 2925.9,
+       "protein": 113.5,
+       "fiber": 75.8,
+       "calcium": 1320.5,
+       "iron": 28.0
+      },
+      "4": {
+       "kcal": 2925.9,
+       "protein": 113.5,
+       "fiber": 75.8,
+       "calcium": 1320.5,
+       "iron": 28.0
+      }
+     }
+    },
+    "family_day": {
+     "kcal": 9581.3,
+     "protein": 370.6,
+     "fiber": 238.1,
+     "calcium": 4661.0,
+     "iron": 87.2
+    },
+    "need_day": {
+     "kcal": 9400,
+     "protein": 200,
+     "fiber": 127,
+     "calcium": 4600,
+     "iron": 52
+    },
+    "produce_g": 550,
+    "shares": {
+     "d1": [
+      0.196,
+      0.215,
+      0.319,
+      0.27
+     ],
+     "d2": [
+      0.304,
+      0.222,
+      0.142,
+      0.332
+     ],
+     "d3": [
+      0.297,
+      0.222,
+      0.153,
+      0.329
+     ],
+     "d4": [
+      0.226,
+      0.211,
+      0.283,
+      0.281
+     ]
+    }
+   },
+   "different_dinners": 1,
+   "most_repeated_dinner": [
+    "Pinto-bean skillet flatbread",
+    30
+   ]
+  }
+ }
+]

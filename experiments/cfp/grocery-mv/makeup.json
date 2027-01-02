@@ -1,0 +1,9 @@
+{
+ "run": "grocery-2",
+ "base_run": "grocery-1",
+ "model": "claude-haiku-5-5",
+ "max_tokens": 64000,
+ "effort": "low",
+ "max_usd": 2.0,
+ "why": "In grocery-1 our 24,000-token answer limit cut this AI off in all 45 answers before it wrote a word. The other three had no such limit and were asked at low effort."
+}

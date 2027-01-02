@@ -1,0 +1,133 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 3,
+ "prompt_sha256": "eb395ad1204c713d745f0e362d2c9027937239352ec7ce83802da09f724a132b",
+ "asked_at": "2026-12-27T17:50:44Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"summary\": \"Georgia defeats Utah in the championship to win the 2026 College Football Playoff.\",\n  \"toughest_call\": {\n    \"game\": \"SF-SUGAR\",\n    \"why\": \"Close records and performance metrics between Utah and Notre Dame\"\n  },\n  \"biggest_upset\": \"None; all picks favored stronger records and performances\",\n  \"games\": [\n    {\n      \"score\": \"28-24\",\n      \"game\": \"R1-8v9\",\n      \"winner\": \"Indiana\",\n      \"confidence\": 65,\n      \"why\": \"Better record and points scored\",\n      \"loser\": \"BYU\"\n    },\n    {\n      \"score\": \"27-20\",\n      \"game\": \"R1-6v11\",\n      \"winner\": \"Tennessee\",\n      \"confidence\": 60,\n      \"why\": \"Similar records but Tennessee's offense\",\n      \"loser\": \"Iowa\"\n    },\n    {\n      \"score\": \"31-27\",\n      \"game\": \"R1-5v12\",\n      \"winner\": \"Texas\",\n      \"confidence\": 55,\n      \"why\": \"Texas 10-3 record vs Alabama 9-3\",\n      \"loser\": \"Alabama\"\n    },\n    {\n      \"score\": \"35-27\",\n      \"game\": \"R1-7v10\",\n      \"winner\": \"Miami\",\n      \"confidence\": 70,\n      \"why\": \"Miami's superior record, offense, and defense\",\n      \"loser\": \"Texas Tech\"\n    },\n    {\n      \"score\": \"45-21\",\n      \"game\": \"QF-FIESTA\",\n      \"winner\": \"Utah\",\n      \"confidence\": 80,\n      \"why\": \"Utah's perfect 13-0 record dominates\",\n      \"loser\": \"Miami\"\n    },\n    {\n      \"score\": \"35-20\",\n      \"game\": \"QF-COTTON\",\n      \"winner\": \"Notre Dame\",\n      \"confidence\": 75,\n      \"why\": \"Notre Dame's elite defense and 11-1 record\",\n      \"loser\": \"Tennessee\"\n    },\n    {\n      \"score\": \"42-18\",\n      \"game\": \"QF-PEACH\",\n      \"winner\": \"Georgia\",\n      \"confidence\": 85,\n      \"why\": \"Georgia's dominant 12-1 with high scoring\",\n      \"loser\": \"Indiana\"\n    },\n    {\n      \"score\": \"38-24\",\n      \"game\": \"QF-ROSE\",\n      \"winner\": \"Wake Forest\",\n      \"confidence\": 65,\n      \"why\": \"Wake Forest's 12-1 and strong offense\",\n      \"loser\": \"Texas\"\n    },\n    {\n      \"score\": \"34-24\",\n      \"game\": \"SF-ORANGE\",\n      \"winner\": \"Georgia\",\n      \"confidence\": 80,\n      \"why\": \"Georgia's better overall record and defense\",\n      \"loser\": \"Wake Forest\"\n    },\n    {\n      \"score\": \"28-24\",\n      \"game\": \"SF-SUGAR\",\n      \"winner\": \"Utah\",\n      \"confidence\": 70,\n      \"why\": \"Utah's perfect season edges Notre Dame\",\n      \"loser\": \"Notre Dame\"\n    },\n    {\n      \"score\": \"35-28\",\n      \"game\": \"FINAL\",\n      \"winner\": \"Georgia\",\n      \"confidence\": 70,\n      \"why\": \"Georgia's superior record and points\",\n      \"loser\": \"Utah\"\n    }\n  ],\n  \"champion_why\": \"Georgia's dominant 12-1 record and impressive performance throughout the season\",\n  \"champion\": \"Georgia\"\n}",
+ "parsed": {
+  "summary": "Georgia defeats Utah in the championship to win the 2026 College Football Playoff.",
+  "toughest_call": {
+   "game": "SF-SUGAR",
+   "why": "Close records and performance metrics between Utah and Notre Dame"
+  },
+  "biggest_upset": "None; all picks favored stronger records and performances",
+  "games": [
+   {
+    "score": "28-24",
+    "game": "R1-8v9",
+    "winner": "Indiana",
+    "confidence": 65,
+    "why": "Better record and points scored",
+    "loser": "BYU"
+   },
+   {
+    "score": "27-20",
+    "game": "R1-6v11",
+    "winner": "Tennessee",
+    "confidence": 60,
+    "why": "Similar records but Tennessee's offense",
+    "loser": "Iowa"
+   },
+   {
+    "score": "31-27",
+    "game": "R1-5v12",
+    "winner": "Texas",
+    "confidence": 55,
+    "why": "Texas 10-3 record vs Alabama 9-3",
+    "loser": "Alabama"
+   },
+   {
+    "score": "35-27",
+    "game": "R1-7v10",
+    "winner": "Miami",
+    "confidence": 70,
+    "why": "Miami's superior record, offense, and defense",
+    "loser": "Texas Tech"
+   },
+   {
+    "score": "45-21",
+    "game": "QF-FIESTA",
+    "winner": "Utah",
+    "confidence": 80,
+    "why": "Utah's perfect 13-0 record dominates",
+    "loser": "Miami"
+   },
+   {
+    "score": "35-20",
+    "game": "QF-COTTON",
+    "winner": "Notre Dame",
+    "confidence": 75,
+    "why": "Notre Dame's elite defense and 11-1 record",
+    "loser": "Tennessee"
+   },
+   {
+    "score": "42-18",
+    "game": "QF-PEACH",
+    "winner": "Georgia",
+    "confidence": 85,
+    "why": "Georgia's dominant 12-1 with high scoring",
+    "loser": "Indiana"
+   },
+   {
+    "score": "38-24",
+    "game": "QF-ROSE",
+    "winner": "Wake Forest",
+    "confidence": 65,
+    "why": "Wake Forest's 12-1 and strong offense",
+    "loser": "Texas"
+   },
+   {
+    "score": "34-24",
+    "game": "SF-ORANGE",
+    "winner": "Georgia",
+    "confidence": 80,
+    "why": "Georgia's better overall record and defense",
+    "loser": "Wake Forest"
+   },
+   {
+    "score": "28-24",
+    "game": "SF-SUGAR",
+    "winner": "Utah",
+    "confidence": 70,
+    "why": "Utah's perfect season edges Notre Dame",
+    "loser": "Notre Dame"
+   },
+   {
+    "score": "35-28",
+    "game": "FINAL",
+    "winner": "Georgia",
+    "confidence": 70,
+    "why": "Georgia's superior record and points",
+    "loser": "Utah"
+   }
+  ],
+  "champion_why": "Georgia's dominant 12-1 record and impressive performance throughout the season",
+  "champion": "Georgia"
+ },
+ "input_tokens": 37715,
+ "output_tokens": 3687,
+ "usd": 0.03895,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 3694,
+   "input_tokens": 37715
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 128
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 41402,
+  "output_tokens": 3687,
+  "cost_in_usd_ticks": 973600000,
+  "input_tokens": 37715,
+  "output_tokens_details": {
+   "reasoning_tokens": 2901
+  }
+ },
+ "seconds": 33.8
+}

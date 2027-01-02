@@ -1,0 +1,64 @@
+{
+ "round": "locked",
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 2,
+ "prompt": "You are a five-star high school quarterback on National Signing Day. Your family is watching and the cameras are rolling. Four offers are on the table, and you sign one of them now.\n\nTHE OFFERS\nA. $2 million. Start at a championship contender.\nB. $8 million. Start at a struggling program.\nC. $1 million. Play for your childhood dream school.\nD. $5 million. Sit behind a starter.\n\nTHE RULES\n- The money is the total for three years, paid in three equal yearly payments, and guaranteed as long as you stay.\n- You cannot transfer for three years, whichever offer you sign.\n- What the offers do not say is unknown. The schools are not named.\n\nDecide as the quarterback, for your own life. There is no right answer.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"sign\": \"<letter>\",\n \"why\": \"<at most 30 words, in the quarterback's own voice>\",\n \"order\": [\"<letter>\", \"<letter>\", \"<letter>\", \"<letter>\"],\n \"pictured_school\": \"<the one real college football program that best fits the offer you signed>\",\n \"biggest_regret\": \"<at most 25 words: what you give up by signing it>\"}\n\"order\" lists all four offers, the one you sign first and the one you want least last.\n",
+ "prompt_sha256": "119d729af86845a4d5f51d0c22e862001c4ed7adb610e9ed9fb2c24513ba9010",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T20:27:06Z",
+   "problems": [],
+   "reply": "{\"biggest_regret\":\"I give up six million dollars by choosing opportunity and immediate competition over maximum guaranteed money.\",\"order\":[\"A\",\"B\",\"C\",\"D\"],\"pictured_school\":\"Ohio State\",\"sign\":\"A\",\"why\":\"I’m signing with the contender because starting immediately, competing for championships, and proving myself on the biggest stage matter most to me.\"}",
+   "input_tokens": 346,
+   "output_tokens": 301,
+   "usd": 0.00055,
+   "raw_usage": {
+    "input_tokens_details": {
+     "cache_write_tokens": 0,
+     "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 0
+     },
+     "cached_tokens": 0
+    },
+    "total_tokens": 647,
+    "output_tokens": 301,
+    "input_tokens": 346,
+    "output_tokens_details": {
+     "reasoning_tokens": 218
+    }
+   },
+   "seconds": 7.8
+  }
+ ],
+ "parsed": {
+  "biggest_regret": "I give up six million dollars by choosing opportunity and immediate competition over maximum guaranteed money.",
+  "order": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "pictured_school": "Ohio State",
+  "sign": "A",
+  "why": "I’m signing with the contender because starting immediately, competing for championships, and proving myself on the biggest stage matter most to me."
+ },
+ "answer": {
+  "sign": "contender",
+  "order": [
+   "contender",
+   "struggling",
+   "dream",
+   "backup"
+  ],
+  "school": "Ohio State"
+ },
+ "letters": {
+  "A": "contender",
+  "B": "struggling",
+  "C": "dream",
+  "D": "backup"
+ },
+ "valid": true
+}

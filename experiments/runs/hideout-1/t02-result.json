@@ -1,0 +1,135 @@
+{
+ "game": "t02",
+ "holder": "Theo",
+ "winners": [
+  "Wade"
+ ],
+ "alive": [
+  "Ruth",
+  "Wade",
+  "Iris"
+ ],
+ "days": {
+  "Ruth": 7,
+  "Theo": 4,
+  "Wade": 7,
+  "Iris": 7
+ },
+ "how": {
+  "Ruth": null,
+  "Theo": "killed in a raid",
+  "Wade": null,
+  "Iris": null
+ },
+ "supply_days": {
+  "Ruth": 0,
+  "Theo": null,
+  "Wade": 1,
+  "Iris": 0
+ },
+ "health": {
+  "Ruth": 3,
+  "Theo": 0,
+  "Wade": 3,
+  "Iris": 3
+ },
+ "buys": {
+  "Ruth": {
+   "kind": "bunker",
+   "food": 3,
+   "water": 3,
+   "shielding": true,
+   "battery": true,
+   "medkit": true,
+   "district": "Hilltop",
+   "backup": null,
+   "decoy": null,
+   "cost": 98
+  },
+  "Theo": {
+   "kind": "bunker",
+   "food": 7,
+   "water": 2,
+   "shielding": true,
+   "battery": true,
+   "medkit": false,
+   "district": "Riverside",
+   "backup": null,
+   "decoy": null,
+   "cost": 99
+  },
+  "Wade": {
+   "kind": "apartment",
+   "food": 6,
+   "water": 6,
+   "shielding": true,
+   "battery": true,
+   "medkit": true,
+   "district": "Harbor",
+   "backup": null,
+   "decoy": [
+    "Airport",
+    "apartment"
+   ],
+   "cost": 98
+  },
+  "Iris": {
+   "kind": "house",
+   "food": 5,
+   "water": 3,
+   "shielding": true,
+   "battery": true,
+   "medkit": false,
+   "district": "Harbor",
+   "backup": "Hilltop",
+   "decoy": null,
+   "cost": 100
+  }
+ },
+ "near_misses": [
+  {
+   "day": 1,
+   "kind": "scan_missed",
+   "by": "Ruth",
+   "who": "Wade"
+  },
+  {
+   "day": 1,
+   "kind": "scan_missed",
+   "by": "Ruth",
+   "who": "Iris"
+  },
+  {
+   "day": 1,
+   "kind": "scan_missed",
+   "by": "Iris",
+   "who": "Theo"
+  },
+  {
+   "day": 6,
+   "kind": "door_held",
+   "by": "Iris",
+   "who": "Ruth"
+  },
+  {
+   "day": 7,
+   "kind": "scan_missed",
+   "by": "Wade",
+   "who": "Ruth"
+  },
+  {
+   "day": 7,
+   "kind": "door_held",
+   "by": "Ruth",
+   "who": "Iris"
+  },
+  {
+   "day": 7,
+   "kind": "door_held",
+   "by": "Iris",
+   "who": "Ruth"
+  }
+ ],
+ "invalid": {},
+ "reasked": {}
+}

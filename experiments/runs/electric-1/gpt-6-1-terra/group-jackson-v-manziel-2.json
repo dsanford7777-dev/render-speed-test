@@ -1,0 +1,46 @@
+{
+ "round": "group",
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 2,
+ "shown": [
+  "Lamar Jackson",
+  "Johnny Manziel"
+ ],
+ "prompt": "Two college football players. Which one was more electrifying to watch in college? Pick one; a tie is not allowed.\n\nOnly what he did in college counts, not his pro career. What makes a player electrifying is your call. The facts below are a start; use anything else you know about his college games.\n\nReply with ONE JSON object and nothing else, in this shape:\n{\"winner\": \"<name as below>\",\n \"why\": \"<at most 30 words>\",\n \"best_case_for_the_other\": \"<at most 20 words>\"}\n\nLamar Jackson | Louisville, 2015-2017 | quarterback\n  Best season, 2016: 3,543 passing yards, 30 touchdown passes, 9 interceptions; 260 carries for 1,571 yards (6.0 a carry) and 21 rushing touchdowns\n  College career: 9,043 passing yards, 69 touchdown passes, 4,132 rushing yards, 50 rushing touchdowns in 38 games\n  Honor: won the Heisman Trophy\n\nJohnny Manziel | Texas A&M, 2012-2013 | quarterback\n  Best season, 2012: 3,706 passing yards, 26 touchdown passes, 9 interceptions; 201 carries for 1,410 yards (7.0 a carry) and 21 rushing touchdowns\n  College career: 7,820 passing yards, 63 touchdown passes, 2,169 rushing yards, 30 rushing touchdowns in 26 games\n  Honor: won the Heisman Trophy as a freshman\n\nNote: older seasons leave out bowl games, because college football did not count bowl statistics then.\n",
+ "prompt_sha256": "611a8ce424413efba0aa5d8d356125c4f7143150c081221b56fb260aafb81cb8",
+ "asks": [
+  {
+   "asked_at": "2026-12-28T18:49:01Z",
+   "problems": [],
+   "reply": "{\"best_case_for_the_other\":\"Jackson produced greater sustained dominance, with more rushing yardage and touchdowns over his college career.\",\"why\":\"Manziel’s improvisation, fearless scrambling, and spectacular broken-play highlights made nearly every Texas A&M snap feel unpredictable.\",\"winner\":\"Johnny Manziel\"}",
+   "input_tokens": 384,
+   "output_tokens": 155,
+   "usd": 0.00035,
+   "raw_usage": {
+    "input_tokens_details": {
+     "cache_write_tokens": 0,
+     "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 0
+     },
+     "cached_tokens": 0
+    },
+    "total_tokens": 539,
+    "output_tokens": 155,
+    "input_tokens": 384,
+    "output_tokens_details": {
+     "reasoning_tokens": 88
+    }
+   },
+   "seconds": 6.1
+  }
+ ],
+ "parsed": {
+  "best_case_for_the_other": "Jackson produced greater sustained dominance, with more rushing yardage and touchdowns over his college career.",
+  "why": "Manziel’s improvisation, fearless scrambling, and spectacular broken-play highlights made nearly every Texas A&M snap feel unpredictable.",
+  "winner": "Johnny Manziel"
+ },
+ "valid": true,
+ "winner": "Johnny Manziel"
+}

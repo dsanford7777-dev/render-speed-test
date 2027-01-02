@@ -1,29 +1,17 @@
 [
   {
     "channel": "ai",
-    "videoId": "gbk5ztVfKoU",
-    "action": "replace_text",
-    "find": "jOzjM1KHFdg",
-    "replace": "TKy6hVBH_EU"
+    "videoId": "Hi8jYzvbC1k",
+    "action": "schedule",
+    "title": "4 AIs Ranked the 16 Most Electrifying College Football Players, Then Voted Differently",
+    "publishAt": "2027-02-17T12:00:00-06:00"
   },
   {
     "channel": "ai",
-    "videoId": "dSDAlR9KXkg",
-    "action": "replace_text",
-    "find": "jOzjM1KHFdg",
-    "replace": "TKy6hVBH_EU"
-  },
-  {
-    "channel": "ai",
-    "videoId": "jOzjM1KHFdg",
-    "action": "delete",
-    "title": "We Put 4 AIs in the Trenches of Christmas 1914. One Never Lost a Man #ai #shorts"
-  },
-  {
-    "channel": "ai",
-    "videoId": "32jughVnp2Y",
-    "action": "delete",
-    "title": "Texas Won by 26. Then GPT Dropped Texas. #ai #shorts"
+    "videoId": "7VBAOxHEwLk",
+    "action": "schedule",
+    "title": "4 AIs Got $100,000 Each to Design a House. Look What They Left Out.",
+    "publishAt": "2027-01-24T12:00:00-06:00"
   },
   {
     "channel": "ai",
