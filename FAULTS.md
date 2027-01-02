@@ -160,3 +160,8 @@ Do these on the shot plan, before any still:
 | Careers review #178 | A what-if score (81) was higher than the real one (almost 80) with nothing to explain it | The board heading says RESCORED |
 | Careers review #84 | "Driving to class" showed a car passing while the driver stood on the lawn | Park the car beside the person who drives it |
 | Careers review #208 | The end card's mascot is Claude, and Claude also stood in the scene | On the end card shot the cast is the other three AIs |
+| Cut crime Short, framing check 1 | Six spots with a head cut by the frame edge: the back row of a crowd and a walking patrol. `headcheck` had listed them and they were waved through as extras | In a 9:16 frame extras count too: back row inside x 1.5 at z 19, a patrol travels 1 m, not 2.2. Every line of `headcheck.mjs <folder> --tall` is fixed before the render |
+| Groceries Short stills | The red lamp over the kitchen table hung in front of the notice board's title | In the kitchen the board stands at z 17.6, before the lamp (`LEAD` in `onions/kit.ts`) |
+| House Short stills | The tornado stood outside the upright frame | `tornadoX: 40` in the shot puts it behind the house; the default is for wide frames |
+| House Short stills | People beside a house in a 9:16 shot were cut by the edge, and the garage board ran off both sides | The camera looks across, so the free strip is off centre: work out the frame's width at the people's depth first. A wide prop is filmed from 27 m with people 1.5 x in front |
+| Three Shorts, voice timing | `align.yml` stopped: the newest PyAV no longer takes the option faster-whisper passes | `scripts/align.py` reads the voice with ffmpeg itself (`load()`) |
