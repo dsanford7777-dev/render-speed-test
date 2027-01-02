@@ -34,15 +34,15 @@ export const FOUR = (seats: Seats, a: AI, s: ShotDef, f: number, ex: Partial<Rec
   people: who.map((q, i) => P(q, ((who.length - 1) / 2 - i) * 1.02, 15.5 + (i % 2) * 0.12, ex[q] ?? "set")), cam: mv(s, f, c(0.9 * dir, 1.9, 2.9 + (4 - who.length) * 2.4, 0, 1.45, 15.5, 38), c(-0.4 * dir, 1.85, 3.9 + (4 - who.length) * 2.4, 0, 1.4, 15.5, 38)), ...x });
 /** the people of a city, three in front */
 export const FOLK = (seats: Seats, a: AI, s: ShotDef, f: number, expr: Expr, dir = 1, x: X = {}): St3 => ({ light: "day", seats, face: sideOf(seats, a), dof: 0.15, shadowR: 34, focus: [0, 1.5, 16.6],
-  people: [[0.95, 16.6, 1], [0, 16.4, 2], [-0.95, 16.6, 3], [2.0, 18.9, 3], [0.55, 19.2, 3], [-0.6, 19.0, 1], [-1.9, 19.1, 2]].map(([px, pz, n]) => P(`${a}:${n}`, px, pz, expr, 0, { extra: pz > 18 })),
+  people: [[0.95, 16.6, 1], [0, 16.4, 2], [-0.95, 16.6, 3], [1.45, 18.9, 3], [0.5, 19.4, 3], [-0.5, 19.2, 1], [-1.5, 19.1, 2]].map(([px, pz, n]) => P(`${a}:${n}`, px, pz, expr, 0, { extra: pz > 18 })),
   cam: mv(s, f, c(1.0 * dir, 1.95, 6.6, 0, 1.35, 16.6, 38), c(-0.2 * dir, 1.9, 7.4, 0, 1.35, 16.6, 38)), ...x });
 /** one city's street and landmark, its mayor and a neighbour in front */
 export const AREA = (seats: Seats, a: AI, s: ShotDef, f: number, expr: Expr = "smile", dir = 1, x: X = {}): St3 => ({ light: "day", seats, face: sideOf(seats, a), dof: 0, shadowR: 60, focus: [0, 2, 18],
   people: [P(a, 0.9, 14.6, expr), P(`${a}:1`, -0.9, 14.9, expr), P(`${a}:3`, 2.6, 18.4, expr, 0, { extra: true }), P(`${a}:2`, -2.6, 18.6, expr, 0, { extra: true })], subjects: [[a, hd(0.9, 14.6), 0.3]],
   cam: mv(s, f, c(3.4 * dir, 3.0, -1.2, 0.3 * dir, 2.6, 22, 42), c(1.6 * dir, 2.8, 0.6, 0, 2.6, 22, 42)), ...x });
 /** police walking their round */
-export const PATROL = (seats: Seats, a: AI, s: ShotDef, f: number, dir = 1, x: X = {}): St3 => { const v = Math.min(1, 2.2 / ((s.b - s.a) * 0.036)), d = (f - (s.a + s.b) / 2) * 0.036 * v; return { light: "night", seats, face: sideOf(seats, a), dof: 0, shadowR: 44, focus: [0, 1.5, 16.6],
-  people: Array.from({ length: 3 }, (_, i) => { const px = dir * (1.3 - i * 1.3 + d); return { ...P(`${a}:p${(i % 2) + 1}`, px, 16.3 + (i % 2) * 0.7, "stern", 0, { extra: true }), side: { phase: ((f - s.a) * 0.03 * v + i * 0.27) % 1, mirror: dir < 0, stride: 0.75 } }; }),
+export const PATROL = (seats: Seats, a: AI, s: ShotDef, f: number, dir = 1, x: X = {}): St3 => { const v = Math.min(1, 1.0 / ((s.b - s.a) * 0.036)), d = (f - (s.a + s.b) / 2) * 0.036 * v; return { light: "night", seats, face: sideOf(seats, a), dof: 0, shadowR: 44, focus: [0, 1.5, 16.6],
+  people: Array.from({ length: 3 }, (_, i) => { const px = dir * (1.08 - i * 1.08 + d); return { ...P(`${a}:p${(i % 2) + 1}`, px, 16.3 + (i % 2) * 0.7, "stern", 0, { extra: true }), side: { phase: ((f - s.a) * 0.03 * v + i * 0.27) % 1, mirror: dir < 0, stride: 0.75 } }; }),
   cam: mv(s, f, c(-0.7 * dir, 1.9, 6.4, 0, 1.7, 17, 40), c(0.5 * dir, 1.85, 7.2, 0, 1.7, 17, 40)), ...x }; };
 /** people behind the bars of a holding cell, under the red plate HELD WITHOUT A TRIAL */
 export const HELD = (seats: Seats, a: AI, s: ShotDef, f: number, expr: Expr = "sad", dir = 1, x: X = {}): St3 => ({ light: "day", seats, face: sideOf(seats, a), dof: 0, shadowR: 34, focus: [0, 1.6, 17], cell: "sign",

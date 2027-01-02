@@ -22,7 +22,7 @@ export type PropName = "menu" | "truck" | "stove" | "panels" | "ac" | "tank" | "
 export type IsSt = { light?: Light; cam: { pos: V3; look: V3; fov: number; roll?: number }; focus?: V3; dof?: number; shadowR?: number; people?: Person3[];
   houses?: HousePose[]; props?: { p: PropName; x?: number; y?: number; z?: number; ry?: number; s?: number }[];
   /** snow on the ground, the roofs and in the air; a tornado far off */
-  snow?: boolean; tornado?: boolean; thermo?: { v: number; x: number; z: number; s?: number }; cash?: { h: number; label: string; x: number; z: number }[];
+  snow?: boolean; tornado?: boolean; /** where it stands, left is + (default: the right side of a wide frame) */ tornadoX?: number; thermo?: { v: number; x: number; z: number; s?: number }; cash?: { h: number; label: string; x: number; z: number }[];
   /** the notice board: what it shows, where it stands */
   board?: { b: Board; x: number; z: number; ry?: number; s?: number; /** lifted on its posts (upright videos) */ y?: number };
   closeup?: boolean; subjects?: [string, V3, number][] };
@@ -101,7 +101,7 @@ export class LotWorld {
     for (const g of Object.values(props)) g.visible = false; for (const q of st.props ?? []) { const g = props[q.p]; g.visible = true; g.position.set(q.x ?? 0, q.y ?? 0.04, q.z ?? 18); g.rotation.y = q.ry ?? 0; g.scale.setScalar(q.s ?? 1); }
     S.thermo.group.visible = !!st.thermo; if (st.thermo) { S.thermo.group.position.set(st.thermo.x, 0.04, st.thermo.z); S.thermo.group.scale.setScalar(st.thermo.s ?? 1); S.thermo.set(st.thermo.v); }
     S.cash.forEach((c2, i) => { const q = st.cash?.[i]; c2.group.visible = !!q; if (q) { c2.group.position.set(q.x, 0.04, q.z); c2.set(q.h, q.label); } });
-    S.tornado.visible = !!st.tornado; if (st.tornado) { S.tornado.rotation.y = -t * 1.6; S.tornado.position.x = -86 + 6 * Math.sin(t * 0.4); }
+    S.tornado.visible = !!st.tornado; if (st.tornado) { S.tornado.rotation.y = -t * 1.6; S.tornado.position.x = (st.tornadoX ?? -86) + 6 * Math.sin(t * 0.4); }
     S.board.group.visible = !!st.board; S.board.mat.color.setScalar(light === "storm" ? 1.9 : light === "night" ? 2.9 : 1);
     if (st.board) { const bd = st.board; S.board.group.position.set(bd.x, bd.y ?? 0.05, bd.z); S.board.group.rotation.y = bd.ry ?? 0; S.board.group.scale.setScalar(bd.s ?? 1); if (this.faceKey !== bd.b.key) { this.faceKey = bd.b.key; S.board.mat.map = bd.b.tex(); S.board.mat.needsUpdate = true; } }
     // ---- cast ----

@@ -159,6 +159,7 @@ import { Virus, VIRUS_FRAMES } from "./videos/virus/Virus";
 import { Hunger, HUNGER_FRAMES } from "./videos/hunger/Hunger";
 import { CrimeMayor, CRIME_MAYOR_FRAMES } from "./videos/crimemayor/CrimeMayor";
 import { Onions, ONIONS_FRAMES } from "./videos/onions/Onions";
+import { Shelter, SHELTER_FRAMES } from "./videos/shelter/Shelter";
 import { Takeover, TAKEOVER_FRAMES } from "./videos/takeover/Takeover";
 import { HungerGrocer, HUNGER_GROCER_FRAMES } from "./videos/hungergrocer/HungerGrocer";
 import { HungerGus, HUNGER_GUS_FRAMES } from "./videos/hungergus/HungerGus";
@@ -190,6 +191,7 @@ const VirusPadded = padded(Virus);
 const HungerPadded = padded(Hunger);
 const CrimeMayorPadded = padded(CrimeMayor);
 const OnionsPadded = padded(Onions);
+const ShelterPadded = padded(Shelter);
 const TakeoverPadded = padded(Takeover);
 const HungerGrocerPadded = padded(HungerGrocer);
 const HungerGusPadded = padded(HungerGus);
@@ -747,7 +749,9 @@ export const Root: React.FC = () => (<>
   <Composition id="CrimeMayor" component={CrimeMayor} durationInFrames={CRIME_MAYOR_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="CrimeMayorPadded" component={CrimeMayorPadded} durationInFrames={CRIME_MAYOR_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Onions" component={Onions} durationInFrames={ONIONS_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Shelter" component={Shelter} durationInFrames={SHELTER_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="OnionsPadded" component={OnionsPadded} durationInFrames={ONIONS_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="ShelterPadded" component={ShelterPadded} durationInFrames={SHELTER_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Takeover" component={Takeover} durationInFrames={TAKEOVER_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="TakeoverPadded" component={TakeoverPadded} durationInFrames={TAKEOVER_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="HungerGrocer" component={HungerGrocer} durationInFrames={HUNGER_GROCER_FRAMES} fps={30} width={1080} height={1920} />
