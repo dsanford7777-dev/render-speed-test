@@ -57,7 +57,7 @@ const GK = ["Georgia", "Utah", "Notre Dame", "Wake Forest", "Texas", "Tennessee"
 const NUMS = Array.from({ length: 24 }, () => "");
 
 /** the real quarterfinals: MADE-UP TEST SCORES until Jan 1 2027 (gen/script.py holds the same) */
-const FIESTA = { utah: true, score: "31-27" }, PEACH = { georgia: true, score: "34-20" }, ROSE = { texas: true, score: "28-24" };
+const FIESTA = { utah: true, score: "35-18" }, PEACH = { georgia: true, score: "31-15" }, ROSE = { texas: true, score: "28-24" };
 
 // ---------------- the labels ----------------
 // 16:9: pills right of the panned subject (y 20 over two coaches), stamps high, the model's tag top left, the chips at y 10
