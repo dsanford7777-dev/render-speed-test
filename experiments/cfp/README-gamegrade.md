@@ -1,4 +1,4 @@
-# Four AIs grade the national title game (`"format": "gamegrade"`, AIRunsEverything, slot Thu Feb 4 2027)
+# Four AIs grade the national title game (`"format": "gamegrade"`, AIRunsEverything, slot Thu Jan 28 2027, 4 PM CT)
 
 A viewer asked for AI to judge players and coaches from actual game play and turn it into odds of winning. Do not name the viewer.
 
@@ -25,5 +25,7 @@ seeing only the plays so far, then the A to F grades from the whole game. The hi
    Read data-pack.md: scores, order, and that nobody can be named from the hidden text.
 5. Set `final` to true, pack again, run test_gamegrade.py, then
    `bracket.json`: {"name": "gamegrade-1", "format": "gamegrade", "season": "title-2027", "tries": 3, "models": [the usual four]}
+
+The review copy and upload card go to Daniel by the evening of Wed Jan 27. The title game scorecard airs Jan 26 at 10 AM: do not repeat it.
 
 `title-2027-test` is Army 27, Navy 24 (Dec 12 2026), only for the free tests. Never run it for money.
