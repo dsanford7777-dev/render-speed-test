@@ -1,4 +1,4 @@
-# Which school is Quarterback U? (`"format": "qbu"`, AIRunsEverything, Sat Jan 30 2027)
+# Which school is Quarterback U? (`"format": "qbu"`, AIRunsEverything, Mon Feb 1 2027)
 
 From a picture Daniel sent on Dec 29 2026 (its art and logos are never used). Six schools: the picture's five plus USC.
 Question: who is QBU, and does the answer survive when every transfer goes back to his first school?
