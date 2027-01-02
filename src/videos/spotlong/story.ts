@@ -184,7 +184,7 @@ const ROWS: Row[] = [
   // the spoken reason to subscribe: the card comes up at the right (SpotLong.tsx), the slap on the word
   [51, 0, D(["stern", "grin", "stern", "grin"], "quick")],
   [51, "enjoying", asideOf(D(["grin", "smile", "grin", "smile"], "subscribe"), -1.3)],
-  [51, "worst", SC("nfl", "NEXT TEST", NAVY, ["2 WORST NFL TEAMS", "GET KICKED OUT"], ["worst", "kicked"])],
+  [51, "worst", SC("nfl", "COMING SOON", NAVY, ["2 WORST NFL TEAMS", "GET KICKED OUT"], ["worst", "kicked"])],
   // the reasons
   [52, 0, TURN, FOUR],
   [52, "so", SC("check", "WE CHECKED", RED, ["THEIR REASONS", "V", "THE REAL SCORES"])],
@@ -242,7 +242,7 @@ const ROWS: Row[] = [
   [74, "or", C(DEB, "set", "better"), pill("BETTER GAME?", "", "better", 80)],
 ];
 // 75: the Subscribe card comes up at the right at the end, so the desk sits left of it
-ROWS.push([75, 0, CC(DAN, "smile", RIL, "smile", "usc")], [75, "or", C(DEB, "grin", "alabama")], [75, "next", asideOf(D(["grin", "smile", "grin", "smile"], "kick"), -1.3)]);
+ROWS.push([75, 0, CC(DAN, "smile", RIL, "smile", "usc")], [75, "or", C(DEB, "grin", "alabama")], [75, "coming", asideOf(D(["grin", "smile", "grin", "smile"], "kick"), -1.3)]);
 
 const COUNT: Record<number, number> = {};
 const NAMED = ROWS.map(([seg, c, pic, ...labs]) => { const k = (COUNT[seg] = (COUNT[seg] ?? 0) + 1), g = `s${seg}_${k}`; return { g, seg, f0: seg === 0 && c === 0 ? 0 : q(seg, c) - (c === 0 ? 0 : 2), spec: pic(seg), labs }; });

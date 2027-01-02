@@ -25,7 +25,7 @@ first; the winners are clear and the USC game is fine, so they count here.
 | 35-38 | Texas 12 of 12, 12.8 on average, biggest 18; Texas State 59-7 and 46-45 | checker, cfp-picks-1; data-pack |
 | 39-42 | Texas 12 of 12, 8.8 on average; Grok try 2 30-24; Gemini try 1 quote; 7 at Wisconsin, 13 at Indiana | checker, cfp-swapin-usc-1 |
 | 43-48 | GPT 27-24 x3 (54, 53, 52%), then lost to Wake Forest by 3; 9 losses by 6.6 on average | checker, cfp-swapin-alabama-1 |
-| 51, 75 | the next test: the 2 worst teams out of the NFL, does it stop tanking | run relegation-1, episode Mon Jan 11 (check it is still on before narrating) |
+| 51, 75 | coming soon (not "next": other videos may air between Jan 9 and 11): the 2 worst teams out of the NFL, does it stop tanking | run relegation-1, episode Mon Jan 11 (check it is still on before narrating) |
 | 53 | GPT tries 2 ("beat Texas's SEC champion opponent closely", Georgia) and 3 ("beat Texas's conqueror Georgia closely"); Georgia won 20-17 | cfp-swapin-alabama-1, game R1-5v12 |
 | 54 | Grok try 1 quote; Texas and Alabama never met | cfp-swapin-alabama-1; data-pack |
 | 55 | Grok try 1, first four out: "losses to Georgia and Texas" | cfp-norank-1 |
