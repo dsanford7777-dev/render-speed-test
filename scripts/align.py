@@ -9,8 +9,10 @@ timeline.ts. Shots, camera keys and captions all follow from those two tables.
 import difflib
 import json
 import re
+import subprocess
 import sys
 
+import numpy as np
 from faster_whisper import WhisperModel
 
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
@@ -59,6 +61,13 @@ def toks(text):
     return out
 
 
+def load(audio):
+    """the voice as 16 kHz mono samples, read by ffmpeg: faster-whisper's own reader broke with PyAV's Jan 2027 release
+    (open() got an unexpected keyword argument 'metadata_errors')"""
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", audio, "-f", "s16le", "-ac", "1", "-ar", "16000", "-"], stdout=subprocess.PIPE, check=True).stdout
+    return np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
+
+
 def main(audio, ts_path):
     src = open(ts_path, encoding="utf-8").read()
     segs = [(json.loads(a), json.loads(b)) for a, b in re.findall(r'\{ say: ("(?:[^"\\]|\\.)*"), show: ("(?:[^"\\]|\\.)*") \}', src)]
@@ -66,7 +75,7 @@ def main(audio, ts_path):
     full = " ".join(s for s, _ in segs)
 
     model = WhisperModel("small.en", device="cpu", compute_type="int8")
-    parts, _ = model.transcribe(audio, word_timestamps=True, initial_prompt=full, vad_filter=False)
+    parts, _ = model.transcribe(load(audio), word_timestamps=True, initial_prompt=full, vad_filter=False)
     heard = []  # (token, start, end)
     for p in parts:
         for w in p.words:
