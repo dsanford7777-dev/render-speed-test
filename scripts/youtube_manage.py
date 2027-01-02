@@ -41,6 +41,7 @@ Reads manage.json: a list of actions, run in order:
       first. Data API numbers only (no watch time or subscribers: those need the Analytics API). Costs ~1 quota unit per 50.
   {"channel": ..., "action": "list_pending"}
       read-only: every upload that is not public yet, with its privacy status and publishAt.
+      The uploads list can skip a video (seen Jan 1 2027): "videoIds": [...] reads exactly those instead.
       "followUps": true also prints each comment the channel did reply under where the newest reply is a viewer's
       (the comment, the channel's last reply and every reply after it), so a viewer answering us is not missed.
       Hearts can't be given through the API: do those in Studio.
@@ -270,8 +271,8 @@ def main():
             # read-only: every upload that is not public yet (private/unlisted, with its publishAt if scheduled)
             me = my_channel(yt, ch)
             ups = yt.channels().list(part="contentDetails", id=me).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
-            ids, page = [], None
-            while True:
+            ids, page = list(it.get("videoIds") or []), None  # "videoIds": only these (the uploads list can skip some)
+            while not it.get("videoIds"):
                 res = yt.playlistItems().list(part="contentDetails", playlistId=ups, maxResults=50, pageToken=page).execute()
                 ids += [x["contentDetails"]["videoId"] for x in res.get("items", [])]
                 page = res.get("nextPageToken")
